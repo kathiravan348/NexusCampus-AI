@@ -178,6 +178,14 @@ export const SupportSessionSchema = z.strictObject({
 });
 export type SupportSession = z.infer<typeof SupportSessionSchema>;
 
+export const SupportSessionInputSchema = SupportSessionSchema.pick({
+  goalId: true,
+  date: true,
+  minutes: true,
+  note: true,
+});
+export type SupportSessionInput = z.infer<typeof SupportSessionInputSchema>;
+
 export const GoalProgressRatingSchema = z.enum([
   "not_started",
   "emerging",
@@ -197,3 +205,10 @@ export const GoalProgressSchema = z.strictObject({
   recordedByStaffProfileId: IdSchema,
 });
 export type GoalProgress = z.infer<typeof GoalProgressSchema>;
+
+export const GoalProgressInputSchema = GoalProgressSchema.pick({
+  recordedOn: true,
+  rating: true,
+  note: true,
+});
+export type GoalProgressInput = z.infer<typeof GoalProgressInputSchema>;
