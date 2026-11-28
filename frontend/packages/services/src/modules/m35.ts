@@ -6,9 +6,12 @@ import {
   TutorSessionSchema,
   TutorSettingsSchema,
   pageSchema,
+  type TutorSettingsInput,
 } from "@nexus/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const MasteryRecordPage = pageSchema(MasteryRecordSchema);
@@ -46,6 +49,35 @@ export function useTutorSettings(courseSpaceId: string | null) {
     (c, signal) => c.get(path, TutorSettingsSchema, undefined, { signal }),
     courseSpaceId !== null,
   );
+}
+
+export function useSaveTutorSettings() {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    mutationFn: async ({
+      courseSpaceId,
+      input,
+    }: {
+      courseSpaceId: string;
+      input: TutorSettingsInput;
+    }) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const settings = await client.send(
+        "PUT",
+        `/course-spaces/${encodeURIComponent(courseSpaceId)}/tutor`,
+        input,
+        TutorSettingsSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m35.tutorSettings(scope, courseSpaceId) });
+      return settings;
+    },
+  });
 }
 
 export function useTutorSessions(courseSpaceId: string | null = null) {
