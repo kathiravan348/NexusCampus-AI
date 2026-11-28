@@ -1,18 +1,168 @@
 import {
+  ConsentSchema,
   LearnerMediaConsentSchema,
+  MediaConsentAnswerSchema,
   MediaItemSchema,
   PortfolioEntrySchema,
   PortfolioExportSchema,
   PortfolioSchema,
   pageSchema,
+  type LearnerMediaConsent,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { HttpResponse, http } from "msw";
+import {
+  ApiFailure,
+  apiError,
+  entitled,
+  failureResponse,
+  ofTenant,
+  readViewer,
+  type Viewer,
+} from "../context";
 import { mockDb } from "../db";
+import { applyScenario, readScenario } from "../scenarios";
 import { ownLearnerIds } from "./m37";
-import { found, get, list, ok, param } from "./route";
+import { API_BASE, found, get, list, ok, param } from "./route";
 
 const MEDIA = { module: "M91", permission: "m91.media.read" } as const;
 const PORTFOLIO = { module: "M91", permission: "m91.portfolio.read" } as const;
+const INVALID_FIELD = "Invalid media consent field";
+
+type AnswerReplayMap = Map<string, LearnerMediaConsent>;
+const answerReplays = new WeakMap<readonly LearnerMediaConsent[], AnswerReplayMap>();
+
+function invalidFields(paths: string[]): Response {
+  return apiError(
+    422,
+    "invalid_request",
+    paths.map((path) => ({ path, message: INVALID_FIELD })),
+  );
+}
+
+function replayStore(): AnswerReplayMap {
+  let store = answerReplays.get(mockDb.learnerMediaConsents);
+  if (!store) {
+    store = new Map();
+    answerReplays.set(mockDb.learnerMediaConsents, store);
+  }
+  return store;
+}
+
+function findMediaConsentIndex(
+  tenantId: string,
+  personId: string,
+  consentId: string | null,
+): number {
+  if (consentId !== null) {
+    const byId = mockDb.consents.findIndex(
+      (row) => row.tenantId === tenantId && row.id === consentId,
+    );
+    if (byId >= 0) return byId;
+  }
+  return mockDb.consents.findIndex(
+    (row) =>
+      row.tenantId === tenantId && row.personId === personId && row.purpose === "media_sharing",
+  );
+}
+
+async function answerMediaConsent(request: Request, learnerId: string): Promise<Response> {
+  const early = await applyScenario(readScenario(request));
+  if (early) return early;
+
+  try {
+    const viewer = readViewer(request);
+    if (!entitled(viewer.tenantId, PORTFOLIO.module)) throw new ApiFailure("module_disabled");
+    if (!viewer.permissions.has(PORTFOLIO.permission)) throw new ApiFailure("forbidden");
+
+    const learner = found(
+      ofTenant(mockDb.learners, viewer.tenantId).find((row) => row.id === learnerId),
+    );
+    const today = new Date().toISOString().slice(0, 10);
+    const isResponsibleGuardian = ofTenant(mockDb.guardianRelationships, viewer.tenantId).some(
+      (row) =>
+        row.guardianPersonId === viewer.personId &&
+        row.learnerPersonId === learner.personId &&
+        row.parentalResponsibility &&
+        row.effectiveFrom <= today &&
+        (row.effectiveTo === null || row.effectiveTo >= today),
+    );
+    if (!isResponsibleGuardian) throw new ApiFailure("not_found");
+
+    const key = request.headers.get("Idempotency-Key")?.trim();
+    if (!key) {
+      throw new ApiFailure("invalid_request", [
+        { path: "Idempotency-Key", message: "Idempotency-Key is required" },
+      ]);
+    }
+
+    const replayKey = JSON.stringify([viewer.tenantId, viewer.userId, learner.id, key]);
+    const replays = replayStore();
+    const raw: unknown = await request.json().catch(() => undefined);
+    const saved = replays.get(replayKey);
+    if (saved) return HttpResponse.json(saved, { status: 200 });
+
+    const parsed = MediaConsentAnswerSchema.safeParse(raw);
+    if (!parsed.success) {
+      return invalidFields(parsed.error.issues.map((issue) => issue.path.join(".")));
+    }
+
+    const now = new Date().toISOString();
+    const { status } = parsed.data;
+    const existingMediaIndex = mockDb.learnerMediaConsents.findIndex(
+      (row) => row.tenantId === viewer.tenantId && row.learnerId === learner.id,
+    );
+    const existingMedia =
+      existingMediaIndex >= 0 ? mockDb.learnerMediaConsents[existingMediaIndex] : undefined;
+    const existingConsentIndex = findMediaConsentIndex(
+      viewer.tenantId,
+      learner.personId,
+      existingMedia?.consentId ?? null,
+    );
+    const existingConsent =
+      existingConsentIndex >= 0 ? mockDb.consents[existingConsentIndex] : undefined;
+
+    const recordedAt =
+      status === "allowed" ||
+      !existingConsent ||
+      Date.parse(existingConsent.recordedAt) > Date.parse(now)
+        ? now
+        : existingConsent.recordedAt;
+    const nextConsent = ConsentSchema.parse({
+      id: existingConsent?.id ?? `consent-${globalThis.crypto.randomUUID()}`,
+      tenantId: viewer.tenantId,
+      personId: learner.personId,
+      purpose: "media_sharing",
+      status: status === "allowed" ? "granted" : "withdrawn",
+      givenByPersonId: viewer.personId,
+      method: "in_app",
+      recordedAt,
+      withdrawnAt: status === "allowed" ? null : now,
+    });
+    const nextMediaConsent = LearnerMediaConsentSchema.parse({
+      tenantId: viewer.tenantId,
+      learnerId: learner.id,
+      status,
+      consentId: nextConsent.id,
+      updatedAt: now,
+    });
+
+    if (existingConsentIndex >= 0) {
+      mockDb.consents[existingConsentIndex] = nextConsent;
+    } else {
+      mockDb.consents.push(nextConsent);
+    }
+    if (existingMediaIndex >= 0) {
+      mockDb.learnerMediaConsents[existingMediaIndex] = nextMediaConsent;
+    } else {
+      mockDb.learnerMediaConsents.push(nextMediaConsent);
+    }
+    replays.set(replayKey, nextMediaConsent);
+    return HttpResponse.json(nextMediaConsent, { status: 200 });
+  } catch (error) {
+    if (error instanceof ApiFailure) return failureResponse(error);
+    throw error;
+  }
+}
 
 function isMediaClearedForFamily(tenantId: string, mediaItemId: string): boolean {
   const item = ofTenant(mockDb.mediaItems, tenantId).find((row) => row.id === mediaItemId);
@@ -50,6 +200,9 @@ function portfolioAccess(viewer: Viewer) {
 }
 
 export const m91Handlers = [
+  http.put(`*${API_BASE}/learners/:learnerId/media-consent`, ({ request, params }) =>
+    answerMediaConsent(request, String(params["learnerId"])),
+  ),
   get("/media-items", MEDIA, (ctx) => {
     const rows = ofTenant(mockDb.mediaItems, ctx.viewer.tenantId).filter(
       (row) => row.status !== "deleted",
