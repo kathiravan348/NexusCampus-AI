@@ -61,7 +61,7 @@
 | NEX-273 | M36 live class data: schedule a session, publish its AI summary (contracts, mocks, hooks) — split from NEX-233 | B | done | Codex | 223 |
 | NEX-274 | M37 diary capture data: record a day entry offline (contracts, mocks, hook) — split from NEX-234 | B | done | Codex | 264 |
 | NEX-275 | M38 support records data: log a support session and goal progress (contracts, mocks, hooks) — split from NEX-235 | B | done | Codex | 264 |
-| NEX-276 | M91 guardian media opt-out data: allow / opt out of media sharing (contracts, mocks, hook) — split from NEX-236 | B | ready-for-review | Gemini | 264 |
+| NEX-276 | M91 guardian media opt-out data: allow / opt out of media sharing (contracts, mocks, hook) — split from NEX-236 | B | done | Gemini | 264 |
 | NEX-277 | M46 early-warning data: review a risk score, record an intervention (contracts, mocks, hooks) — split from NEX-237 | B | planned | — | 224 |
 | NEX-231 | M34 Online proctoring (flags for human review only) | C | draft | — | 223, 230 |
 | NEX-232 | M35 AI tutor & learning paths (guardian consent for minors) | C | draft | — | 223, 231 |
