@@ -4,6 +4,7 @@ import {
   MasteryRecordSchema,
   TutorMessageSchema,
   TutorSessionSchema,
+  TutorSettingsInputSchema,
   TutorSettingsSchema,
   type LearningPath,
   type MasteryLevel,
@@ -201,6 +202,27 @@ describe("tutor settings and sessions", () => {
     expect(TutorSettingsSchema.safeParse({ ...settings, audience: "toddlers" }).success).toBe(
       false,
     );
+  });
+
+  it("accepts only the editable tutor settings and enforces their constraints", () => {
+    const input = {
+      enabled: settings.enabled,
+      mode: settings.mode,
+      audience: settings.audience,
+      sourceContentIds: settings.sourceContentIds,
+      dailyMessageLimit: settings.dailyMessageLimit,
+      transcriptsVisibleToStaff: settings.transcriptsVisibleToStaff,
+    };
+    expect(TutorSettingsInputSchema.parse(input)).toEqual(input);
+    expect(TutorSettingsInputSchema.safeParse(settings).success).toBe(false);
+    expect(
+      TutorSettingsInputSchema.safeParse({ ...input, sourceContentIds: ["c", "c"] }).success,
+    ).toBe(false);
+    for (const dailyMessageLimit of [0, 201]) {
+      expect(TutorSettingsInputSchema.safeParse({ ...input, dailyMessageLimit }).success).toBe(
+        false,
+      );
+    }
   });
 
   it("accepts a minor's session with consent and an adult's open session without", () => {

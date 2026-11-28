@@ -3,13 +3,25 @@ import {
   MasteryRecordSchema,
   TutorMessageSchema,
   TutorSessionSchema,
+  TutorSettingsInputSchema,
   TutorSettingsSchema,
   pageSchema,
   type CourseSpace,
+  type TutorSettings,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { http } from "msw";
+import {
+  ApiFailure,
+  apiError,
+  entitled,
+  failureResponse,
+  ofTenant,
+  readViewer,
+  type Viewer,
+} from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { applyScenario, readScenario } from "../scenarios";
+import { API_BASE, found, get, list, ok, param } from "./route";
 
 const MASTERY = { module: "M35", permission: "m35.mastery.read" } as const;
 const MANAGE = { module: "M35", permission: "m35.tutor.manage" } as const;
@@ -63,6 +75,99 @@ function m35Access(viewer: Viewer) {
   return { spaceIds, spaceById, learnerIds, checkLearner };
 }
 
+function tutorSpace(tenantId: string, id: unknown) {
+  return found(ofTenant(mockDb.courseSpaces, tenantId).find((row) => row.id === id));
+}
+
+function activeStaffProfile(viewer: Viewer) {
+  const today = new Date().toISOString().slice(0, 10);
+  const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
+    (row) =>
+      row.kind === "staff" &&
+      row.personId === viewer.personId &&
+      row.status === "active" &&
+      row.effectiveFrom <= today &&
+      (row.effectiveTo === null || row.effectiveTo >= today),
+  );
+  if (!staff) throw new ApiFailure("forbidden");
+  return staff;
+}
+
+// Keep each successful response for replay while its course space is in the mock DB.
+const tutorReceipts = new WeakMap<CourseSpace, Map<string, TutorSettings>>();
+
+async function saveTutorSettings(request: Request, id: unknown) {
+  const early = await applyScenario(readScenario(request));
+  if (early) return early;
+
+  try {
+    const viewer = readViewer(request);
+    const { tenantId } = viewer;
+    if (!entitled(tenantId, MANAGE.module)) throw new ApiFailure("module_disabled");
+    if (!viewer.permissions.has(MANAGE.permission)) throw new ApiFailure("forbidden");
+    const key = request.headers.get("Idempotency-Key");
+    if (!key) throw new ApiFailure("invalid_request");
+    const space = tutorSpace(tenantId, id);
+    const staffId = activeStaffProfile(viewer).id;
+    const receiptKey = JSON.stringify([staffId, key]);
+    const raw: unknown = await request.json().catch(() => undefined);
+
+    const receipts = tutorReceipts.get(space) ?? new Map<string, TutorSettings>();
+    const replay = receipts.get(receiptKey);
+    if (replay) return ok(TutorSettingsSchema, replay);
+    const input = TutorSettingsInputSchema.safeParse(raw);
+    if (!input.success) {
+      return apiError(
+        422,
+        "invalid_request",
+        input.error.issues.map((issue) => ({
+          path: issue.path.join(".") || "body",
+          message: "Invalid tutor settings field",
+        })),
+      );
+    }
+
+    const ai = mockDb.aiSettings.find((row) => row.tenantId === tenantId);
+    if (
+      input.data.enabled &&
+      (!ai?.enabled || ai.modules["M35"] !== true || ai.blockedModules.includes("M35"))
+    ) {
+      throw new ApiFailure("conflict");
+    }
+    const publishedIds = new Set(
+      ofTenant(mockDb.contentItems, tenantId)
+        .filter((row) => row.status === "published")
+        .map((row) => row.id),
+    );
+    const invalidSources = input.data.sourceContentIds.flatMap((contentId, index) =>
+      publishedIds.has(contentId)
+        ? []
+        : [{ path: `sourceContentIds.${index}`, message: "Invalid tutor settings field" }],
+    );
+    if (invalidSources.length > 0) return apiError(422, "invalid_request", invalidSources);
+
+    const updated: TutorSettings = {
+      ...input.data,
+      tenantId,
+      courseSpaceId: space.id,
+      updatedByStaffProfileId: staffId,
+      updatedAt: new Date().toISOString(),
+    };
+    const response = ok(TutorSettingsSchema, updated);
+    const index = mockDb.tutorSettings.findIndex(
+      (row) => row.tenantId === tenantId && row.courseSpaceId === space.id,
+    );
+    if (index === -1) mockDb.tutorSettings.push(updated);
+    else mockDb.tutorSettings[index] = updated;
+    receipts.set(receiptKey, updated);
+    tutorReceipts.set(space, receipts);
+    return response;
+  } catch (error) {
+    if (error instanceof ApiFailure) return failureResponse(error);
+    throw error;
+  }
+}
+
 export const m35Handlers = [
   get("/mastery", MASTERY, (ctx) => {
     const { tenantId } = ctx.viewer;
@@ -94,14 +199,15 @@ export const m35Handlers = [
   }),
   get("/course-spaces/:id/tutor", MANAGE, (ctx) => {
     const { tenantId } = ctx.viewer;
-    const space = found(
-      ofTenant(mockDb.courseSpaces, tenantId).find((row) => row.id === ctx.params["id"]),
-    );
+    const space = tutorSpace(tenantId, ctx.params["id"]);
     const settings = found(
       ofTenant(mockDb.tutorSettings, tenantId).find((row) => row.courseSpaceId === space.id),
     );
     return ok(TutorSettingsSchema, settings);
   }),
+  http.put(`*${API_BASE}/course-spaces/:id/tutor`, ({ request, params }) =>
+    saveTutorSettings(request, params["id"]),
+  ),
   get("/tutor-sessions", TRANSCRIPT, (ctx) => {
     const { tenantId } = ctx.viewer;
     const { spaceIds, spaceById } = m35Access(ctx.viewer);

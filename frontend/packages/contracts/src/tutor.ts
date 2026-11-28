@@ -130,6 +130,16 @@ export const TutorSettingsSchema = z.strictObject({
 });
 export type TutorSettings = z.infer<typeof TutorSettingsSchema>;
 
+export const TutorSettingsInputSchema = TutorSettingsSchema.pick({
+  enabled: true,
+  mode: true,
+  audience: true,
+  sourceContentIds: true,
+  dailyMessageLimit: true,
+  transcriptsVisibleToStaff: true,
+});
+export type TutorSettingsInput = z.infer<typeof TutorSettingsInputSchema>;
+
 export const TutorSessionSchema = z
   .strictObject({
     id: IdSchema,
