@@ -18,28 +18,46 @@ const isNotBefore = (later: string, earlier: string) => Date.parse(later) >= Dat
 export const LiveSessionStatusSchema = z.enum(["scheduled", "live", "ended", "cancelled"]);
 export type LiveSessionStatus = z.infer<typeof LiveSessionStatusSchema>;
 
+const liveSessionInputFields = {
+  courseSpaceId: IdSchema.nullable(),
+  title: z.string().trim().min(1).max(200),
+  scheduledStart: UtcDateTimeSchema,
+  scheduledEnd: UtcDateTimeSchema,
+  hostStaffProfileIds: z
+    .array(IdSchema)
+    .min(1)
+    .max(10)
+    .refine((ids) => new Set(ids).size === ids.length, { message: "ids must be unique" }),
+  recordingEnabled: z.boolean(),
+  attendanceFromJoins: z.boolean(),
+};
+
+const endsAfterStart = (session: { scheduledStart: string; scheduledEnd: string }) =>
+  Date.parse(session.scheduledEnd) > Date.parse(session.scheduledStart);
+
+const scheduledEndIssue = {
+  message: "scheduledEnd must be after scheduledStart",
+  path: ["scheduledEnd"],
+};
+
+/** Scheduling accepts only the fields the host controls. */
+export const LiveSessionInputSchema = z
+  .strictObject(liveSessionInputFields)
+  .refine(endsAfterStart, scheduledEndIssue);
+export type LiveSessionInput = z.infer<typeof LiveSessionInputSchema>;
+
 export const LiveSessionSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    courseSpaceId: IdSchema.nullable(),
+    ...liveSessionInputFields,
     timetableSlotId: IdSchema.nullable(),
-    title: z.string().trim().min(1).max(200),
     /** Settings key of the provider, never a secret. */
     provider: z.string().regex(/^[a-z][a-z0-9_-]{1,31}$/),
     externalMeetingId: z.string().trim().min(1).max(200).nullable(),
-    scheduledStart: UtcDateTimeSchema,
-    scheduledEnd: UtcDateTimeSchema,
-    hostStaffProfileIds: z
-      .array(IdSchema)
-      .min(1)
-      .max(10)
-      .refine((ids) => new Set(ids).size === ids.length, { message: "ids must be unique" }),
     status: LiveSessionStatusSchema,
     actualStart: UtcDateTimeSchema.nullable(),
     actualEnd: UtcDateTimeSchema.nullable(),
-    recordingEnabled: z.boolean(),
-    attendanceFromJoins: z.boolean(),
     createdAt: UtcDateTimeSchema,
     updatedAt: UtcDateTimeSchema,
   })
@@ -47,10 +65,7 @@ export const LiveSessionSchema = z
     message: "updatedAt is before createdAt",
     path: ["updatedAt"],
   })
-  .refine((session) => Date.parse(session.scheduledEnd) > Date.parse(session.scheduledStart), {
-    message: "scheduledEnd must be after scheduledStart",
-    path: ["scheduledEnd"],
-  })
+  .refine(endsAfterStart, scheduledEndIssue)
   .refine(
     (session) =>
       (session.status === "live" || session.status === "ended") === (session.actualStart !== null),
