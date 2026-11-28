@@ -53,7 +53,7 @@
 | NEX-228 | M31 Content studio: library, item view, accessibility check, publish (offline L2) | C | done | Gemini | 222, 227 |
 | NEX-268 | M31 lesson block editor: create / edit drafts, blocks, alt text and captions (AI drafts labelled) — split from NEX-228 | C | done | Codex | 228 |
 | NEX-229 | M32 Homework & assignments (offline L2 submit) | C | done | Codex | 223, 228 |
-| NEX-230 | M33 Online tests screens (read): list, test view, attempts, item statistics | C | ready-for-review | Gemini | 223, 229 |
+| NEX-230 | M33 Online tests screens (read): list, test view, attempts, item statistics | C | done | Gemini | 223, 229 |
 | NEX-269 | M33 test taking data: contracts, mocks, hooks (start, deliver, answer, submit; offline L2) — split from NEX-230 | B | done | Codex | 223 |
 | NEX-270 | M33 learner test-taking screen + API guide for the NEX-269 endpoints | C | planned | — | 230, 269 |
 | NEX-271 | M34 proctoring data: staff flag review and identity decision (contracts, mocks, hooks) — split from NEX-231 | B | done | Codex | 223 |
