@@ -60,11 +60,12 @@
 | NEX-272 | M35 tutor settings write: staff configure a space's AI tutor (contracts, mocks, hook) — split from NEX-232 | B | done | Codex | 262 |
 | NEX-273 | M36 live class data: schedule a session, publish its AI summary (contracts, mocks, hooks) — split from NEX-233 | B | done | Codex | 223 |
 | NEX-274 | M37 diary capture data: record a day entry offline (contracts, mocks, hook) — split from NEX-234 | B | done | Codex | 264 |
+| NEX-275 | M38 support records data: log a support session and goal progress (contracts, mocks, hooks) — split from NEX-235 | B | planned | — | 264 |
 | NEX-231 | M34 Online proctoring (flags for human review only) | C | draft | — | 223, 230 |
 | NEX-232 | M35 AI tutor & learning paths (guardian consent for minors) | C | draft | — | 223, 231 |
 | NEX-233 | M36 Live classes | C | draft | — | 224, 232 |
 | NEX-234 | M37 Early years (offline L2, mobile first) | C | draft | — | 224, 233, 274 |
-| NEX-235 | M38 Special education & inclusion | C | draft | — | 224, 234 |
+| NEX-235 | M38 Special education & inclusion | C | draft | — | 224, 234, 275 |
 | NEX-236 | M91 Media, portfolios & learning evidence (guardian media opt-out) | C | draft | — | 224, 235 |
 | NEX-237 | M46 Learning analytics & early warning (reasons shown, human action) | C | draft | — | 224, 236 |
 | NEX-238 | M39 Library | C | draft | — | 225, 237 |
