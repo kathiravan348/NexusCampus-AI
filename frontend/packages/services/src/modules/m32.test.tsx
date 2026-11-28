@@ -1,6 +1,7 @@
-import { TENANT, USER, resetMockDb } from "@nexus/mocks";
-import { renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { TENANT, USER, mockDb, resetMockDb, roleId } from "@nexus/mocks";
+import { listOutbox } from "@nexus/offline";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   useAiMarkingSuggestions,
   useAssignment,
@@ -8,6 +9,7 @@ import {
   useAssignments,
   useOriginalitySignals,
   usePeerReviews,
+  useSaveSubmission,
   useSubmissionFeedback,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
@@ -62,4 +64,71 @@ describe("M32 hooks", () => {
       expect(suggestions.data?.items[0]?.aiGenerated).toBe(true);
     });
   });
+});
+
+it("queues a learner submission and refreshes its list when connectivity returns", async () => {
+  const tenantId = TENANT.riverside;
+  const userId = USER.rvHelen;
+  const seed = mockDb.assignmentSubmissions.find((s) => s.tenantId === tenantId)!;
+  const learner = mockDb.learners.find((l) => l.id === seed.learnerId)!;
+  const assignment = mockDb.assignments.find((a) => a.id === seed.assignmentId)!;
+  const user = mockDb.users.find((u) => u.id === userId)!;
+  user.personId = learner.personId;
+  const grant = mockDb.roleAssignments.find((r) => r.userId === userId)!;
+  mockDb.roleAssignments = mockDb.roleAssignments.filter((r) => r.userId !== userId);
+  mockDb.roleAssignments.push({ ...grant, roleId: roleId(tenantId, "learner") });
+  Object.assign(assignment, {
+    status: "published",
+    openAt: "2020-01-01T00:00:00Z",
+    dueAt: "2099-02-01T00:00:00Z",
+    peerReview: null,
+    lateUntil: null,
+    submissionKinds: ["text"],
+  });
+  mockDb.assignmentSubmissions = mockDb.assignmentSubmissions.filter(
+    (s) => s.assignmentId !== assignment.id,
+  );
+  signInAs({ ...ADMIN, tenantId, userId });
+  const db = freshDb();
+  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  try {
+    const { result } = renderHook(
+      () => ({
+        save: useSaveSubmission(),
+        rows: useAssignmentSubmissions(assignment.id, true),
+      }),
+      { wrapper: wrapper({ db }) },
+    );
+    await waitFor(() => expect(result.current.rows.data?.items).toEqual([]));
+    online.mockReturnValue(false);
+    await act(async () => {
+      const response = await result.current.save.mutateAsync({
+        assignmentId: assignment.id,
+        text: "Offline homework",
+        linkUrl: null,
+        submit: true,
+      });
+      expect(response.queued).toBe(true);
+    });
+    const queued = await listOutbox(db, { tenantId, userId });
+    expect(queued).toHaveLength(1);
+    expect(queued[0]).toMatchObject({
+      moduleId: "M32",
+      mergeRule: "lww-audited",
+      payload: { assignmentId: assignment.id },
+    });
+    const clientId = queued[0]!.idempotencyKey;
+    expect(result.current.rows.data?.total).toBe(0);
+    online.mockReturnValue(true);
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    await waitFor(() =>
+      expect(result.current.rows.data?.items).toEqual([
+        expect.objectContaining({ clientId, learnerId: learner.id, status: "submitted" }),
+      ]),
+    );
+  } finally {
+    online.mockRestore();
+  }
 });

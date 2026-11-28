@@ -9251,6 +9251,178 @@
     "message": "That action could not be completed. Try again.",
     "description": "Generic error shown when running an accessibility check or publishing fails unexpectedly."
   },
+  "m32.nav.title": {
+    "message": "Assignments",
+    "description": "Campus menu label and page heading."
+  },
+  "m32.nav.summary": {
+    "message": "View coursework, send answers and track submissions.",
+    "description": "Assignments home tile description."
+  },
+  "m32.page.intro": {
+    "message": "Choose an assignment from your course space to see its instructions and deadlines.",
+    "description": "Instructions above the course assignment list."
+  },
+  "m32.list.filter": {
+    "message": "Filter by status",
+    "description": "Assignment status filter label."
+  },
+  "m32.list.all": {
+    "message": "All statuses",
+    "description": "Option to show every assignment status."
+  },
+  "m32.list.empty": {
+    "message": "No assignments to show",
+    "description": "Empty assignment list or filter result."
+  },
+  "m32.item.group": {
+    "message": "Group work",
+    "description": "Assignment badge for collaborative work."
+  },
+  "m32.item.peer": {
+    "message": "Peer review",
+    "description": "Assignment badge for peer reviews."
+  },
+  "m32.item.back": {
+    "message": "Back to assignments",
+    "description": "Link back to the assignment list."
+  },
+  "m32.item.opens": {
+    "message": "Opens {time}",
+    "description": "Opening time in the institution’s time zone."
+  },
+  "m32.item.due": {
+    "message": "Due {time}",
+    "description": "Due date and time."
+  },
+  "m32.item.lateUntil": {
+    "message": "Late work accepted until {time}",
+    "description": "Last time a late submission is accepted."
+  },
+  "m32.item.feedbackOnly": {
+    "message": "Feedback only",
+    "description": "Assignment has no numerical marks."
+  },
+  "m32.item.marks": {
+    "message": "Maximum marks: {marks}",
+    "description": "Maximum available marks."
+  },
+  "m32.item.kinds": {
+    "message": "Allowed answer formats",
+    "description": "Heading for supported submission formats."
+  },
+  "m32.kind.text": {
+    "message": "Text",
+    "description": "Written answer format."
+  },
+  "m32.kind.link": {
+    "message": "Link",
+    "description": "Web link answer format."
+  },
+  "m32.kind.file": {
+    "message": "File",
+    "description": "File answer format."
+  },
+  "m32.kind.audio": {
+    "message": "Audio",
+    "description": "Audio answer format."
+  },
+  "m32.kind.photo": {
+    "message": "Photo",
+    "description": "Photograph answer format."
+  },
+  "m32.status.draft": {
+    "message": "Draft",
+    "description": "Unpublished assignment or unsubmitted answer."
+  },
+  "m32.status.published": {
+    "message": "Published",
+    "description": "Published assignment."
+  },
+  "m32.status.closed": {
+    "message": "Closed",
+    "description": "Closed assignment."
+  },
+  "m32.status.archived": {
+    "message": "Archived",
+    "description": "Archived assignment."
+  },
+  "m32.status.submitted": {
+    "message": "Submitted",
+    "description": "On-time submission."
+  },
+  "m32.status.late": {
+    "message": "Late",
+    "description": "Late submission or warning before sending after the due time."
+  },
+  "m32.status.returned": {
+    "message": "Returned",
+    "description": "Work returned to the learner."
+  },
+  "m32.status.resubmissionRequested": {
+    "message": "Resubmission requested",
+    "description": "The learner has been asked to submit again."
+  },
+  "m32.form.title": {
+    "message": "Your submission",
+    "description": "Heading for the learner’s own answer."
+  },
+  "m32.form.text": {
+    "message": "Answer text",
+    "description": "Learner’s text answer field."
+  },
+  "m32.form.link": {
+    "message": "Answer link (HTTPS)",
+    "description": "Learner’s secure link field."
+  },
+  "m32.form.https": {
+    "message": "Enter a valid HTTPS link.",
+    "description": "Validation message for an insecure or invalid answer URL."
+  },
+  "m32.form.notOpen": {
+    "message": "This assignment is not open yet.",
+    "description": "Explains why the learner cannot edit before opening."
+  },
+  "m32.form.closed": {
+    "message": "Submissions are closed.",
+    "description": "Read-only reason after closure or the final deadline."
+  },
+  "m32.form.upload": {
+    "message": "Upload comes later",
+    "description": "File, photo and audio uploads are unavailable in the prototype."
+  },
+  "m32.form.save": {
+    "message": "Save draft",
+    "description": "Save an editable answer."
+  },
+  "m32.form.submit": {
+    "message": "Submit",
+    "description": "Send the completed answer."
+  },
+  "m32.form.queued": {
+    "message": "Queued — will send when online",
+    "description": "Offline write waiting for synchronisation."
+  },
+  "m32.form.failed": {
+    "message": "Your work could not be saved. Check the deadline and try again.",
+    "description": "Generic save error that never includes answers."
+  },
+  "m32.list.submissions": {
+    "message": "Submissions",
+    "description": "Heading for staff submission tracking."
+  },
+  "m32.list.noSubmissions": {
+    "message": "No submissions yet",
+    "description": "Empty staff submission list."
+  },
+  "m32.list.attempt": {
+    "message": "Attempt {number}",
+    "description": "Learner’s submission attempt number."
+  },
+  "m32.list.submittedAt": {
+    "message": "Submitted {time}",
+    "description": "Time the learner submitted the work."
+  },
   "m32.permission.assignmentRead": {
     "message": "View assignments",
     "description": "Permission description: View homework and assignments."

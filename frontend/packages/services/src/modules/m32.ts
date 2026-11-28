@@ -7,9 +7,13 @@ import {
   SubmissionFeedbackSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type AssignmentSubmission,
 } from "@nexus/contracts";
+import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useScopedQuery } from "../query";
+import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const AssignmentPage = pageSchema(AssignmentSchema);
@@ -43,14 +47,14 @@ export function useAssignment(assignmentId: string | null) {
   );
 }
 
-export function useAssignmentSubmissions(assignmentId: string | null) {
+export function useAssignmentSubmissions(assignmentId: string | null, ownOnly = false) {
   return useScopedQuery(
-    (s) => queryKeys.m32.assignmentSubmissions(s, assignmentId),
+    (s) => [...queryKeys.m32.assignmentSubmissions(s, assignmentId), ...(ownOnly ? ["self"] : [])],
     (c, signal) =>
       c.get(
         `/assignments/${encodeURIComponent(assignmentId ?? "")}/submissions`,
         AssignmentSubmissionPage,
-        all,
+        ownOnly ? { ...all, author: "self" } : all,
         { signal },
       ),
     assignmentId !== null,
@@ -111,4 +115,36 @@ export function useAiMarkingSuggestions(submissionId: string | null) {
       ),
     submissionId !== null,
   );
+}
+
+interface SaveSubmission {
+  assignmentId: string;
+  text: string | null;
+  linkUrl: string | null;
+  submit: boolean;
+}
+
+export function useSaveSubmission() {
+  const { session } = useSession();
+  const cache = useQueryClient();
+  return useOutboxMutation<SaveSubmission, AssignmentSubmission>({
+    moduleId: "M32",
+    operation: "submission.save",
+    mergeRule: "lww-audited",
+    send: async (client, { assignmentId, ...answer }, clientId) => {
+      const row = await client.send(
+        "POST",
+        `/assignments/${encodeURIComponent(assignmentId)}/submissions`,
+        { ...answer, clientId },
+        AssignmentSubmissionSchema,
+        { headers: idempotencyHeaders(clientId) },
+      );
+      if (session) {
+        await cache.invalidateQueries({
+          queryKey: queryKeys.m32.assignmentSubmissions(session, assignmentId),
+        });
+      }
+      return row;
+    },
+  });
 }
