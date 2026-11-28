@@ -864,6 +864,10 @@
     "valid": true
   },
   {
+    "text": "Allowed answer formats",
+    "valid": true
+  },
+  {
     "text": "Already revoked. Close this dialog and reload to see the latest status.",
     "valid": true
   },
@@ -893,6 +897,14 @@
   },
   {
     "text": "Android",
+    "valid": true
+  },
+  {
+    "text": "Answer link (HTTPS)",
+    "valid": true
+  },
+  {
+    "text": "Answer text",
     "valid": true
   },
   {
@@ -1052,6 +1064,10 @@
     "valid": true
   },
   {
+    "text": "Assignments",
+    "valid": true
+  },
+  {
     "text": "Assist could not answer. Try again.",
     "valid": true
   },
@@ -1101,6 +1117,10 @@
   },
   {
     "text": "At most {max} hours, as requested.",
+    "valid": true
+  },
+  {
+    "text": "Attempt {number}",
     "valid": true
   },
   {
@@ -1165,6 +1185,10 @@
   },
   {
     "text": "Back",
+    "valid": true
+  },
+  {
+    "text": "Back to assignments",
     "valid": true
   },
   {
@@ -1553,6 +1577,10 @@
   },
   {
     "text": "Choose active accounts for all lines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an assignment from your course space to see its instructions and deadlines.",
     "valid": true
   },
   {
@@ -2620,6 +2648,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid HTTPS link.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid code starting with a letter or number.",
     "valid": true
   },
@@ -2872,6 +2904,10 @@
     "valid": true
   },
   {
+    "text": "Feedback only",
+    "valid": true
+  },
+  {
     "text": "Fees",
     "valid": true
   },
@@ -3069,6 +3105,10 @@
   },
   {
     "text": "Group",
+    "valid": true
+  },
+  {
+    "text": "Group work",
     "valid": true
   },
   {
@@ -3613,6 +3653,10 @@
   },
   {
     "text": "Late",
+    "valid": true
+  },
+  {
+    "text": "Late work accepted until {time}",
     "valid": true
   },
   {
@@ -4440,6 +4484,10 @@
     "valid": true
   },
   {
+    "text": "No assignments to show",
+    "valid": true
+  },
+  {
     "text": "No attendance sessions for this class group",
     "valid": true
   },
@@ -4824,6 +4872,10 @@
     "valid": true
   },
   {
+    "text": "No submissions yet",
+    "valid": true
+  },
+  {
     "text": "No syllabus topics are available for this subject offering.",
     "valid": true
   },
@@ -5112,6 +5164,10 @@
     "valid": true
   },
   {
+    "text": "Opens {time}",
+    "valid": true
+  },
+  {
     "text": "Option key",
     "valid": true
   },
@@ -5325,6 +5381,10 @@
   },
   {
     "text": "Payroll",
+    "valid": true
+  },
+  {
+    "text": "Peer review",
     "valid": true
   },
   {
@@ -5652,6 +5712,10 @@
     "valid": true
   },
   {
+    "text": "Queued — will send when online",
+    "valid": true
+  },
+  {
     "text": "Quick links",
     "valid": true
   },
@@ -5949,6 +6013,10 @@
   },
   {
     "text": "Restricted",
+    "valid": true
+  },
+  {
+    "text": "Resubmission requested",
     "valid": true
   },
   {
@@ -6748,6 +6816,14 @@
     "valid": true
   },
   {
+    "text": "Submissions",
+    "valid": true
+  },
+  {
+    "text": "Submissions are closed.",
+    "valid": true
+  },
+  {
     "text": "Submit",
     "valid": true
   },
@@ -6761,6 +6837,10 @@
   },
   {
     "text": "Submitted on {date}",
+    "valid": true
+  },
+  {
+    "text": "Submitted {time}",
     "valid": true
   },
   {
@@ -7184,6 +7264,10 @@
     "valid": true
   },
   {
+    "text": "This assignment is not open yet.",
+    "valid": true
+  },
+  {
     "text": "This class group already has a slot at this day and time.",
     "valid": true
   },
@@ -7584,6 +7668,10 @@
     "valid": true
   },
   {
+    "text": "Upload comes later",
+    "valid": true
+  },
+  {
     "text": "Uploaded",
     "valid": true
   },
@@ -7733,6 +7821,10 @@
   },
   {
     "text": "View attendance",
+    "valid": true
+  },
+  {
+    "text": "View coursework, send answers and track submissions.",
     "valid": true
   },
   {
@@ -8153,6 +8245,14 @@
   },
   {
     "text": "Your role does not allow you to open this page. Ask your administrator if you need access.",
+    "valid": true
+  },
+  {
+    "text": "Your submission",
+    "valid": true
+  },
+  {
+    "text": "Your work could not be saved. Check the deadline and try again.",
     "valid": true
   },
   {
@@ -9604,6 +9704,10 @@
     "valid": true
   },
   {
+    "text": "अपलोड की सुविधा बाद में उपलब्ध होगी",
+    "valid": true
+  },
+  {
     "text": "अप्रकाशित",
     "valid": true
   },
@@ -9649,6 +9753,10 @@
   },
   {
     "text": "अभी कोई कक्ष नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई काम जमा नहीं हुआ है",
     "valid": true
   },
   {
@@ -9852,6 +9960,10 @@
     "valid": true
   },
   {
+    "text": "असाइनमेंट सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
     "text": "असिस्ट से पूछें",
     "valid": true
   },
@@ -9969,6 +10081,14 @@
   },
   {
     "text": "आपका उत्तर पोस्ट नहीं हो सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "आपका काम सहेजा नहीं जा सका। समय सीमा देखकर फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "आपका जमा किया गया कार्य",
     "valid": true
   },
   {
@@ -10189,6 +10309,10 @@
   },
   {
     "text": "आयु पात्रता",
+    "valid": true
+  },
+  {
+    "text": "आरंभ {time}",
     "valid": true
   },
   {
@@ -10529,6 +10653,14 @@
   },
   {
     "text": "उत्तर ऑफ़लाइन कतार में है। पुनः जुड़ने पर यह सिंक हो जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "उत्तर का पाठ",
+    "valid": true
+  },
+  {
+    "text": "उत्तर का लिंक (HTTPS)",
     "valid": true
   },
   {
@@ -10912,6 +11044,10 @@
     "valid": true
   },
   {
+    "text": "कतार में है — ऑनलाइन होने पर भेजा जाएगा",
+    "valid": true
+  },
+  {
     "text": "कनेक्शन चाहिए",
     "valid": true
   },
@@ -11009,6 +11145,10 @@
   },
   {
     "text": "कानूनी आदेश",
+    "valid": true
+  },
+  {
+    "text": "काम जमा करने का समय समाप्त हो गया है।",
     "valid": true
   },
   {
@@ -11197,6 +11337,10 @@
   },
   {
     "text": "केवल पढ़ने योग्य। अंक तभी बदले जा सकते हैं जब मूल्यांकन खुला हो या मूल्यांकन जारी हो।",
+    "valid": true
+  },
+  {
+    "text": "केवल प्रतिक्रिया",
     "valid": true
   },
   {
@@ -11864,7 +12008,15 @@
     "valid": true
   },
   {
+    "text": "जमा करने का समय {time}",
+    "valid": true
+  },
+  {
     "text": "जमा करें",
+    "valid": true
+  },
+  {
+    "text": "जमा किए गए कार्य",
     "valid": true
   },
   {
@@ -12344,6 +12496,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई असाइनमेंट नहीं है",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई जारी दस्तावेज़ नहीं है",
     "valid": true
   },
@@ -12389,6 +12545,10 @@
   },
   {
     "text": "देर से आए",
+    "valid": true
+  },
+  {
+    "text": "देर से जमा करने की समय सीमा {time}",
     "valid": true
   },
   {
@@ -12577,6 +12737,10 @@
   },
   {
     "text": "निर्णय सहेजें",
+    "valid": true
+  },
+  {
+    "text": "निर्देश और अंतिम तिथियाँ देखने के लिए अपने पाठ्यक्रम का असाइनमेंट चुनें।",
     "valid": true
   },
   {
@@ -12889,6 +13053,10 @@
   },
   {
     "text": "पाठ्य",
+    "valid": true
+  },
+  {
+    "text": "पाठ्यकार्य देखें, उत्तर भेजें और जमा किए गए काम की स्थिति जानें।",
     "valid": true
   },
   {
@@ -13352,6 +13520,10 @@
     "valid": true
   },
   {
+    "text": "प्रयास {number}",
+    "valid": true
+  },
+  {
     "text": "प्रयोगशाला",
     "valid": true
   },
@@ -13629,6 +13801,10 @@
   },
   {
     "text": "फिर से कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "फिर से जमा करने का अनुरोध",
     "valid": true
   },
   {
@@ -14096,6 +14272,10 @@
     "valid": true
   },
   {
+    "text": "मसौदा सहेजें",
+    "valid": true
+  },
+  {
     "text": "माता",
     "valid": true
   },
@@ -14125,6 +14305,10 @@
   },
   {
     "text": "मान्य HTTPS पता दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य HTTPS लिंक दर्ज करें।",
     "valid": true
   },
   {
@@ -14293,6 +14477,10 @@
   },
   {
     "text": "यह अवधि",
+    "valid": true
+  },
+  {
+    "text": "यह असाइनमेंट अभी शुरू नहीं हुआ है।",
     "valid": true
   },
   {
@@ -14732,6 +14920,10 @@
     "valid": true
   },
   {
+    "text": "लौटाया गया",
+    "valid": true
+  },
+  {
     "text": "वयस्क भाई-बहन",
     "valid": true
   },
@@ -14881,6 +15073,10 @@
   },
   {
     "text": "विभाग",
+    "valid": true
+  },
+  {
+    "text": "विलंबित",
     "valid": true
   },
   {
@@ -15752,6 +15948,10 @@
     "valid": true
   },
   {
+    "text": "समूह कार्य",
+    "valid": true
+  },
+  {
     "text": "समूह थीम द्वारा लॉक है। केवल समूह व्यवस्थापक ही यह टोकन बदल सकता है।",
     "valid": true
   },
@@ -15761,6 +15961,10 @@
   },
   {
     "text": "सर्वर का रखें",
+    "valid": true
+  },
+  {
+    "text": "सहपाठी समीक्षा",
     "valid": true
   },
   {
@@ -16204,6 +16408,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत उत्तर प्रारूप",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत करने पर Nexus सहायता को ठीक यही मिलता है। व्यक्तिगत डेटा हटा दिया गया है। आपकी स्वीकृति के बिना आपके इंस्टॉल से कुछ भी बाहर नहीं जाता, और कोई भी चुनाव पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
@@ -16468,6 +16676,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்ச மதிப்பெண்கள்: {marks}",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்சம்",
     "valid": true
   },
@@ -16541,6 +16753,10 @@
   },
   {
     "text": "அனுமதிகள்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதிக்கப்பட்ட பதில் வடிவங்கள்",
     "valid": true
   },
   {
@@ -17056,6 +17272,10 @@
     "valid": true
   },
   {
+    "text": "இதுவரை சமர்ப்பிப்புகள் எதுவும் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இதுவரை சேர்க்கைச் சலுகைகள் இல்லை",
     "valid": true
   },
@@ -17121,6 +17341,10 @@
   },
   {
     "text": "இந்த உரையாடல் காப்பகப்படுத்தப்பட்டது; இனி பதில்களைப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஒப்படைப்பு இன்னும் தொடங்கவில்லை.",
     "valid": true
   },
   {
@@ -17776,6 +18000,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் சமர்ப்பிப்பு",
+    "valid": true
+  },
+  {
     "text": "உங்கள் சுருக்க எண்ணிக்கைகளைப் பார்த்து, உங்கள் பக்கங்களைத் திறக்கவும்.",
     "valid": true
   },
@@ -17881,6 +18109,10 @@
   },
   {
     "text": "உங்கள் பங்கு இந்தப் பக்கத்தைத் திறக்க அனுமதிக்கவில்லை. தேவைப்பட்டால் உங்கள் நிர்வாகியிடம் கேளுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பணியைச் சேமிக்க முடியவில்லை. காலக்கெடுவைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -18172,6 +18404,10 @@
     "valid": true
   },
   {
+    "text": "எல்லா நிலைகளும்",
+    "valid": true
+  },
+  {
     "text": "எழுத்து அல்லது எண்ணுடன் தொடங்கும் சரியான குறியீட்டை உள்ளிடவும்.",
     "valid": true
   },
@@ -18273,6 +18509,14 @@
   },
   {
     "text": "ஒப்படைப்பு",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்புகளுக்குத் திரும்பவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்புகள்",
     "valid": true
   },
   {
@@ -18624,6 +18868,10 @@
     "valid": true
   },
   {
+    "text": "கருத்து மட்டும்",
+    "valid": true
+  },
+  {
     "text": "கற்பவருடன் வசிக்கிறார்",
     "valid": true
   },
@@ -18844,6 +19092,10 @@
     "valid": true
   },
   {
+    "text": "காட்ட ஒப்படைப்புகள் எதுவும் இல்லை",
+    "valid": true
+  },
+  {
     "text": "காட்ட சந்திப்பு முன்பதிவுகள் எதுவும் இல்லை",
     "valid": true
   },
@@ -18953,6 +19205,10 @@
   },
   {
     "text": "கால அளவு",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு {time}",
     "valid": true
   },
   {
@@ -19136,6 +19392,10 @@
     "valid": true
   },
   {
+    "text": "குழுப்பணி",
+    "valid": true
+  },
+  {
     "text": "குழும மேலெழுதலால் பூட்டப்பட்டது",
     "valid": true
   },
@@ -19268,6 +19528,10 @@
     "valid": true
   },
   {
+    "text": "சக மாணவர் மதிப்பாய்வு",
+    "valid": true
+  },
+  {
     "text": "சங்கிலியைச் சரிபார்க்க வடிகட்டிகளை நீக்கவும்.",
     "valid": true
   },
@@ -19324,7 +19588,19 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிக்கும் காலம் முடிந்தது.",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பித்த நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பித்த நேரம் {time}",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பிப்புகள்",
     "valid": true
   },
   {
@@ -19669,6 +19945,10 @@
   },
   {
     "text": "செலுத்தியது",
+    "valid": true
+  },
+  {
+    "text": "செல்லுபடியாகும் HTTPS இணைப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -20088,6 +20368,10 @@
     "valid": true
   },
   {
+    "text": "தாமதமாகச் சமர்ப்பிக்க இறுதி நேரம் {time}",
+    "valid": true
+  },
+  {
     "text": "தாமதமான நிமிடங்கள்",
     "valid": true
   },
@@ -20496,6 +20780,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கம் {time}",
+    "valid": true
+  },
+  {
     "text": "தொடங்கவில்லை",
     "valid": true
   },
@@ -20841,6 +21129,10 @@
   },
   {
     "text": "நிலை மாறியுள்ளது. தற்போதைய நிலையைக் காண இந்த உரையாடலை மூடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிலைப்படி வடிகட்டவும்",
     "valid": true
   },
   {
@@ -21328,6 +21620,14 @@
     "valid": true
   },
   {
+    "text": "பதில் இணைப்பு (HTTPS)",
+    "valid": true
+  },
+  {
+    "text": "பதில் உரை",
+    "valid": true
+  },
+  {
     "text": "பதில் பதிவிடப்பட்டது.",
     "valid": true
   },
@@ -21393,6 +21693,10 @@
   },
   {
     "text": "பதிவேட்டில் பதிவுகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பதிவேற்ற வசதி பின்னர் கிடைக்கும்",
     "valid": true
   },
   {
@@ -21737,6 +22041,10 @@
   },
   {
     "text": "பாடப் பணி",
+    "valid": true
+  },
+  {
+    "text": "பாடப்பணிகளைப் பார்க்கவும், பதில்களை அனுப்பவும், சமர்ப்பிப்புகளின் நிலையைக் காணவும்.",
     "valid": true
   },
   {
@@ -22416,6 +22724,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் சமர்ப்பிக்கக் கோரப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் செயல்படுத்து",
     "valid": true
   },
@@ -22596,6 +22908,10 @@
     "valid": true
   },
   {
+    "text": "முயற்சி {number}",
+    "valid": true
+  },
+  {
     "text": "முரண்பாடு தீர்க்கப்பட்டது.",
     "valid": true
   },
@@ -22625,6 +22941,10 @@
   },
   {
     "text": "முழுமையானது",
+    "valid": true
+  },
+  {
+    "text": "மூடப்பட்டது",
     "valid": true
   },
   {
@@ -22964,6 +23284,10 @@
     "valid": true
   },
   {
+    "text": "வரிசையில் உள்ளது — இணைய இணைப்பு கிடைத்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "வரியை அகற்றவும்",
     "valid": true
   },
@@ -23037,6 +23361,10 @@
   },
   {
     "text": "வரைவைச் சேமிக்கலாம். வெளியிடுவதற்கு முன் வசனவரிகளைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வரைவைச் சேமிக்கவும்",
     "valid": true
   },
   {
@@ -23149,6 +23477,10 @@
   },
   {
     "text": "வழிசெலுத்தல் பட்டி",
+    "valid": true
+  },
+  {
+    "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {

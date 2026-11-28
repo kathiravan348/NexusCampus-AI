@@ -9,9 +9,19 @@ import {
   type AssignmentSubmission,
   type CourseSpace,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { http } from "msw";
+import { z } from "zod";
+import {
+  ApiFailure,
+  entitled,
+  failureResponse,
+  ofTenant,
+  readViewer,
+  type Viewer,
+} from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { applyScenario, readScenario } from "../scenarios";
+import { API_BASE, found, get, list, ok, param } from "./route";
 
 const M = { module: "M32", permission: "m32.assignment.read" } as const;
 const MARK = "m32.submission.mark";
@@ -80,10 +90,127 @@ function assignmentAccess(viewer: Viewer) {
     return { submission, staff, author };
   }
 
-  return { assignments, assignmentById, spaceById, isAuthor, canReadClass, submissionAccess };
+  return {
+    assignments,
+    assignmentById,
+    spaceById,
+    learnerIds,
+    isAuthor,
+    canReadClass,
+    submissionAccess,
+  };
+}
+
+const SubmissionInput = z.strictObject({
+  clientId: z.uuid(),
+  text: z.string().max(20000).nullable(),
+  linkUrl: z.url({ protocol: /^https$/ }).nullable(),
+  submit: z.boolean(),
+});
+
+// Keep replay receipts scoped to the stored row. Resetting the mock database drops the receipts.
+const receipts = new WeakMap<AssignmentSubmission, Set<string>>();
+
+async function saveSubmission(request: Request, assignmentId: unknown) {
+  const early = await applyScenario(readScenario(request));
+  if (early) return early;
+  try {
+    const viewer = readViewer(request);
+    const { tenantId, personId, permissions } = viewer;
+    if (!entitled(tenantId, M.module)) throw new ApiFailure("module_disabled");
+    if (!permissions.has(M.permission)) throw new ApiFailure("forbidden");
+    if (
+      ofTenant(mockDb.roleProfiles, tenantId).some(
+        (p) => p.personId === personId && p.kind === "staff",
+      )
+    )
+      throw new ApiFailure("not_found");
+    const assignment = found(
+      ofTenant(mockDb.assignments, tenantId).find((a) => a.id === assignmentId),
+    );
+    const space = found(
+      ofTenant(mockDb.courseSpaces, tenantId).find(
+        (s) => s.id === assignment.courseSpaceId && s.status === "published",
+      ),
+    );
+    const learners = ofTenant(mockDb.learners, tenantId).filter((l) => l.personId === personId);
+    const enrolment = found(
+      ofTenant(mockDb.enrolments, tenantId).find(
+        (e) =>
+          e.status === "active" &&
+          learners.some((l) => l.id === e.learnerId) &&
+          e.classGroupId !== null &&
+          space.classGroupIds.includes(e.classGroupId) &&
+          (space.academicYearId === null || e.academicYearId === space.academicYearId),
+      ),
+    );
+    const parsed = SubmissionInput.safeParse(await request.json().catch(() => undefined));
+    if (!parsed.success) throw new ApiFailure("invalid_request");
+    const { clientId, text, linkUrl, submit } = parsed.data;
+    const own = ofTenant(mockDb.assignmentSubmissions, tenantId).filter(
+      (s) => s.assignmentId === assignment.id && s.learnerId === enrolment.learnerId,
+    );
+    const key = `${clientId}:${submit}`;
+    const replay = own.find(
+      (s) =>
+        receipts.get(s)?.has(key) || (s.clientId === clientId && (s.status !== "draft" || !submit)),
+    );
+    if (replay) return ok(AssignmentSubmissionSchema, replay);
+    const now = new Date();
+    if (
+      assignment.status !== "published" ||
+      now.getTime() < Date.parse(assignment.openAt) ||
+      (assignment.lateUntil !== null && now.getTime() > Date.parse(assignment.lateUntil))
+    )
+      throw new ApiFailure("conflict");
+    if (
+      (text !== null && !assignment.submissionKinds.includes("text")) ||
+      (linkUrl !== null && !assignment.submissionKinds.includes("link")) ||
+      (submit && !text?.trim() && !linkUrl)
+    )
+      throw new ApiFailure("invalid_request");
+    const latest = own.sort((a, b) => b.attempt - a.attempt)[0];
+    if (latest?.status === "submitted" || latest?.status === "late")
+      throw new ApiFailure("conflict");
+    const draft = latest?.status === "draft" ? latest : undefined;
+    const at = now.toISOString();
+    const row = AssignmentSubmissionSchema.safeParse({
+      id: draft?.id ?? `sub-${crypto.randomUUID()}`,
+      tenantId,
+      assignmentId: assignment.id,
+      learnerId: enrolment.learnerId,
+      groupLearnerIds: draft?.groupLearnerIds ?? [],
+      attempt: draft?.attempt ?? (latest?.attempt ?? 0) + 1,
+      clientId,
+      text,
+      linkUrl,
+      files: draft?.files ?? [],
+      deviceId: draft?.deviceId ?? null,
+      status: submit
+        ? now.getTime() > Date.parse(assignment.dueAt)
+          ? "late"
+          : "submitted"
+        : "draft",
+      submittedAt: submit ? at : null,
+      createdAt: draft?.createdAt ?? at,
+      updatedAt: at,
+    });
+    if (!row.success) throw new ApiFailure("invalid_request");
+    const keys = draft && receipts.get(draft);
+    receipts.set(row.data, (keys ?? new Set<string>()).add(key));
+    if (draft) mockDb.assignmentSubmissions[mockDb.assignmentSubmissions.indexOf(draft)] = row.data;
+    else mockDb.assignmentSubmissions.push(row.data);
+    return ok(AssignmentSubmissionSchema, row.data);
+  } catch (error) {
+    if (error instanceof ApiFailure) return failureResponse(error);
+    throw error;
+  }
 }
 
 export const m32Handlers = [
+  http.post(`*${API_BASE}/assignments/:id/submissions`, ({ request, params }) =>
+    saveSubmission(request, params["id"]),
+  ),
   get("/assignments", M, (ctx) => {
     const { assignments, spaceById } = assignmentAccess(ctx.viewer);
     const courseSpaceId = param(ctx.url, "courseSpaceId");
@@ -97,11 +224,15 @@ export const m32Handlers = [
     ok(AssignmentSchema, assignmentAccess(ctx.viewer).assignmentById(ctx.params["id"])),
   ),
   get("/assignments/:id/submissions", M, (ctx) => {
-    const { assignmentById, canReadClass, isAuthor } = assignmentAccess(ctx.viewer);
+    const { assignmentById, canReadClass, learnerIds, isAuthor } = assignmentAccess(ctx.viewer);
+    const ownOnly = param(ctx.url, "author") === "self";
     const assignment = assignmentById(ctx.params["id"]);
     const staff = canReadClass(assignment.courseSpaceId);
     const rows = ofTenant(mockDb.assignmentSubmissions, ctx.viewer.tenantId).filter(
-      (row) => row.assignmentId === assignment.id && (staff || isAuthor(row)),
+      (row) =>
+        row.assignmentId === assignment.id &&
+        (staff || isAuthor(row)) &&
+        (!ownOnly || learnerIds.has(row.learnerId)),
     );
     return list(ctx, rows, pageSchema(AssignmentSubmissionSchema));
   }),
