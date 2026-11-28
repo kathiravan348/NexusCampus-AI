@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DaySummarySchema,
+  DiaryEntryInputSchema,
   DiaryEntrySchema,
   MilestoneProgressSchema,
   ObservationSchema,
@@ -8,6 +9,7 @@ import {
   RatioSnapshotSchema,
   type DaySummary,
   type DiaryEntry,
+  type DiaryEntryInput,
   type DiaryEntryKind,
   type MilestoneProgress,
   type Observation,
@@ -19,12 +21,10 @@ const offline = {
   deviceId: "device-room-sunflower",
   recordedByStaffProfileId: "staff-carer-anu",
 };
-const meal: DiaryEntry = {
-  ...offline,
-  id: "diary-1",
-  tenantId: "tenant-playschool",
+const mealInput: DiaryEntryInput = {
+  clientId: offline.clientId,
+  deviceId: offline.deviceId,
   learnerId: "learner-kavin",
-  date: "2026-07-06",
   kind: "meal",
   occurredAt: "2026-07-06T06:30:00Z",
   amount: "most",
@@ -32,6 +32,13 @@ const meal: DiaryEntry = {
   nappyState: null,
   note: "Asked for more dal.",
   sharedWithFamily: true,
+};
+const meal: DiaryEntry = {
+  ...mealInput,
+  id: "diary-1",
+  tenantId: "tenant-playschool",
+  date: "2026-07-06",
+  recordedByStaffProfileId: offline.recordedByStaffProfileId,
   createdAt: "2026-07-06T06:31:00Z",
 };
 const observation: Observation = {
@@ -113,6 +120,35 @@ describe("diary entries", () => {
     expect(DiaryEntrySchema.safeParse({ ...meal, kind: "medication" }).success).toBe(false);
     expect(DiaryEntrySchema.safeParse({ ...meal, nappyState: "dry" }).success).toBe(false);
     expect(DiaryEntrySchema.safeParse({ ...meal, clientId: "client-1" }).success).toBe(false);
+  });
+});
+
+describe("diary entry input", () => {
+  it("accepts capture fields and rejects server-owned and medication fields", () => {
+    expect(DiaryEntryInputSchema.parse(mealInput)).toEqual(mealInput);
+    for (const key of ["id", "tenantId", "recordedByStaffProfileId", "date", "medication"]) {
+      const parsed = DiaryEntryInputSchema.safeParse({ ...mealInput, [key]: "extra" });
+      expect(parsed.success).toBe(false);
+    }
+  });
+
+  it("applies the same kind rules as the stored entry", () => {
+    const nap = {
+      ...mealInput,
+      kind: "nap",
+      amount: null,
+      napEndedAt: "2026-07-06T07:45:00Z",
+    };
+    expect(DiaryEntryInputSchema.safeParse(nap).success).toBe(true);
+    for (const [input, field] of [
+      [{ ...mealInput, amount: null }, "amount"],
+      [{ ...nap, napEndedAt: null }, "napEndedAt"],
+      [{ ...nap, napEndedAt: nap.occurredAt }, "napEndedAt"],
+      [{ ...mealInput, nappyState: "dry" }, "nappyState"],
+    ] as const) {
+      const parsed = DiaryEntryInputSchema.safeParse(input);
+      expect(parsed.error?.issues.map((issue) => issue.path)).toContainEqual([field]);
+    }
   });
 });
 
