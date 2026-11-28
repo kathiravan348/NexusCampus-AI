@@ -39,6 +39,11 @@ const PlainFileNameSchema = z
 export const MediaConsentStatusSchema = z.enum(["allowed", "opted_out", "pending"]);
 export type MediaConsentStatus = z.infer<typeof MediaConsentStatusSchema>;
 
+export const MediaConsentAnswerSchema = z.strictObject({
+  status: MediaConsentStatusSchema.exclude(["pending"]),
+});
+export type MediaConsentAnswer = z.infer<typeof MediaConsentAnswerSchema>;
+
 export const LearnerMediaConsentSchema = z
   .strictObject({
     tenantId: IdSchema,

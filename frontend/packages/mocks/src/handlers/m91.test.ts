@@ -1,4 +1,5 @@
 import {
+  ConsentSchema,
   LearnerMediaConsentSchema,
   MediaItemSchema,
   PortfolioEntrySchema,
@@ -28,6 +29,25 @@ const ls = TENANT.littleSteps;
 function get(path: string, userId: string = USER.lsPriya, tenantId: string = ls) {
   return fetch(`http://localhost/api/v1${path}`, {
     headers: { [MOCK_HEADER.tenant]: tenantId, [MOCK_HEADER.user]: userId },
+  });
+}
+
+function putConsent(
+  learnerId: string,
+  body: unknown,
+  options: { key?: string; userId?: string; tenantId?: string } = {},
+) {
+  const { key, userId = USER.lsPriya, tenantId = ls } = options;
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    [MOCK_HEADER.tenant]: tenantId,
+    [MOCK_HEADER.user]: userId,
+  };
+  if (key !== undefined) headers["Idempotency-Key"] = key;
+  return fetch(`http://localhost/api/v1/learners/${learnerId}/media-consent`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
   });
 }
 
@@ -232,6 +252,163 @@ describe("M91 read handlers", () => {
       (row) => row.tenantId !== ls || row.moduleId !== "M91",
     );
     const disabled = await get("/portfolios");
+    expect(disabled.status).toBe(403);
+    expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+  });
+});
+
+describe("M91 guardian media consent write", () => {
+  it("updates linked consent, replays keys, creates rows and toggles media", async () => {
+    const ishaan = mockDb.learners.find((row) => row.id === LEARNER.lsIshaan)!;
+    const rel = mockDb.guardianRelationships.find(
+      (row) => row.tenantId === ls && row.learnerPersonId === ishaan.personId,
+    )!;
+    signInAs(ls, USER.lsPriya, rel.guardianPersonId, "guardian");
+
+    const entryIds = async () => {
+      const page = await parse(
+        await get(`/portfolios/${PORTFOLIO.lsIshaan}/entries`),
+        pageSchema(PortfolioEntrySchema),
+      );
+      return page.items.map((row) => row.id);
+    };
+    expect(await entryIds()).toEqual([PORTFOLIO_ENTRY.media, PORTFOLIO_ENTRY.observation]);
+
+    const optedOut = await parse(
+      await putConsent(LEARNER.lsIshaan, { status: "opted_out" }, { key: "key-opt-out" }),
+      LearnerMediaConsentSchema,
+    );
+    expect(optedOut.status).toBe("opted_out");
+    expect(optedOut.consentId).not.toBeNull();
+    const withdrawn = ConsentSchema.parse(
+      mockDb.consents.find((row) => row.id === optedOut.consentId),
+    );
+    expect(withdrawn.status).toBe("withdrawn");
+    expect(withdrawn.withdrawnAt).not.toBeNull();
+    expect(withdrawn.givenByPersonId).toBe(rel.guardianPersonId);
+    expect(withdrawn.method).toBe("in_app");
+    expect(await entryIds()).toEqual([PORTFOLIO_ENTRY.observation]);
+
+    const allowed = await parse(
+      await putConsent(LEARNER.lsIshaan, { status: "allowed" }, { key: "key-allow" }),
+      LearnerMediaConsentSchema,
+    );
+    expect(allowed.status).toBe("allowed");
+    expect(allowed.consentId).toBe(optedOut.consentId);
+    const granted = ConsentSchema.parse(
+      mockDb.consents.find((row) => row.id === allowed.consentId),
+    );
+    expect(granted.status).toBe("granted");
+    expect(granted.withdrawnAt).toBeNull();
+    expect(granted.recordedAt).not.toBe(withdrawn.recordedAt);
+    expect(granted.givenByPersonId).toBe(rel.guardianPersonId);
+    expect(granted.method).toBe("in_app");
+    expect(await entryIds()).toEqual([PORTFOLIO_ENTRY.media, PORTFOLIO_ENTRY.observation]);
+
+    // Deny by default without a consent row; creating from scratch and replaying stores one row.
+    mockDb.learnerMediaConsents = mockDb.learnerMediaConsents.filter(
+      (row) => row.tenantId !== ls || row.learnerId !== LEARNER.lsIshaan,
+    );
+    mockDb.consents = mockDb.consents.filter(
+      (row) =>
+        row.tenantId !== ls || row.personId !== ishaan.personId || row.purpose !== "media_sharing",
+    );
+    expect(await entryIds()).toEqual([PORTFOLIO_ENTRY.observation]);
+
+    const created = await parse(
+      await putConsent(LEARNER.lsIshaan, { status: "allowed" }, { key: "key-create" }),
+      LearnerMediaConsentSchema,
+    );
+    const replayed = await parse(
+      await putConsent(LEARNER.lsIshaan, { status: "opted_out" }, { key: "key-create" }),
+      LearnerMediaConsentSchema,
+    );
+    expect(replayed).toEqual(created);
+    const mediaConsents = mockDb.consents.filter(
+      (row) =>
+        row.tenantId === ls && row.personId === ishaan.personId && row.purpose === "media_sharing",
+    );
+    expect(mediaConsents).toHaveLength(1);
+    expect(ConsentSchema.parse(mediaConsents[0]).status).toBe("granted");
+    expect(await entryIds()).toEqual([PORTFOLIO_ENTRY.media, PORTFOLIO_ENTRY.observation]);
+  });
+
+  it("enforces deny order, relationship checks, idempotency key and 422 body", async () => {
+    const ishaan = mockDb.learners.find((row) => row.id === LEARNER.lsIshaan)!;
+    const rel = mockDb.guardianRelationships.find(
+      (row) => row.tenantId === ls && row.learnerPersonId === ishaan.personId,
+    )!;
+    const kavya = mockDb.learners.find((row) => row.id === LEARNER.lsKavya)!;
+    const kavyaRel = mockDb.guardianRelationships.find(
+      (row) => row.tenantId === ls && row.learnerPersonId === kavya.personId,
+    )!;
+    const putStatus = async (...args: Parameters<typeof putConsent>) =>
+      (await putConsent(...args)).status;
+
+    // Staff (not guardian) -> 404 even without an idempotency key.
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" })).toBe(404);
+
+    // Learner -> 404.
+    signInAs(ls, USER.lsPriya, PERSON.lsIshaan, "learner");
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k1" })).toBe(404);
+
+    // Other guardian -> 404.
+    signInAs(ls, USER.lsPriya, kavyaRel.guardianPersonId, "guardian");
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k2" })).toBe(404);
+
+    // Responsible guardian checks: other tenant, no parental responsibility, ended/future dates.
+    signInAs(ls, USER.lsPriya, rel.guardianPersonId, "guardian");
+    expect(await putStatus(LEARNER.rvMia, { status: "opted_out" }, { key: "k3" })).toBe(404);
+
+    rel.parentalResponsibility = false;
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k4" })).toBe(404);
+    rel.parentalResponsibility = true;
+
+    rel.effectiveTo = "2026-06-30";
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k5" })).toBe(404);
+    rel.effectiveTo = null;
+
+    const originalFrom = rel.effectiveFrom;
+    rel.effectiveFrom = "2099-01-01";
+    expect(await putStatus(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k6" })).toBe(404);
+    rel.effectiveFrom = originalFrom;
+
+    // Missing Idempotency-Key -> 400.
+    const missingKey = await putConsent(LEARNER.lsIshaan, { status: "opted_out" });
+    expect(missingKey.status).toBe(400);
+    expect(await missingKey.json()).toMatchObject({ error: { code: "invalid_request" } });
+
+    // Invalid body -> 422 with field path and fixed message only (never echoes body).
+    const pending = await putConsent(LEARNER.lsIshaan, { status: "pending" }, { key: "k7" });
+    expect(pending.status).toBe(422);
+    const pendingText = await pending.text();
+    expect(pendingText).not.toContain("pending");
+    expect(JSON.parse(pendingText)).toMatchObject({
+      error: {
+        code: "invalid_request",
+        details: [{ path: "status", message: "Invalid media consent field" }],
+      },
+    });
+
+    const extra = await putConsent(
+      LEARNER.lsIshaan,
+      { status: "allowed", tenantId: ls },
+      { key: "k8" },
+    );
+    expect(extra.status).toBe(422);
+    expect(await extra.text()).not.toContain(ls);
+
+    // No m91.portfolio.read -> 403 forbidden.
+    mockDb.roleAssignments = mockDb.roleAssignments.filter((row) => row.userId !== USER.lsPriya);
+    const forbidden = await putConsent(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k9" });
+    expect(forbidden.status).toBe(403);
+    expect(await forbidden.json()).toMatchObject({ error: { code: "forbidden" } });
+
+    // M91 disabled -> 403 module_disabled (checked before permission).
+    mockDb.entitlements = mockDb.entitlements.filter(
+      (row) => row.tenantId !== ls || row.moduleId !== "M91",
+    );
+    const disabled = await putConsent(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k10" });
     expect(disabled.status).toBe(403);
     expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
   });

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   LearnerMediaConsentSchema,
+  MediaConsentAnswerSchema,
   MediaItemSchema,
   PortfolioEntrySchema,
   PortfolioExportSchema,
   PortfolioSchema,
+  type MediaConsentAnswer,
   type MediaConsentStatus,
   type MediaItem,
   type Portfolio,
@@ -88,6 +90,18 @@ describe("media consent and items", () => {
     expect(
       LearnerMediaConsentSchema.safeParse({ ...base, status: "allowed", consentId: null }).success,
     ).toBe(false);
+  });
+
+  it("accepts guardian media consent answers and rejects pending or extra fields", () => {
+    const valid = (raw: unknown) => MediaConsentAnswerSchema.safeParse(raw).success;
+    const answers: MediaConsentAnswer[] = [{ status: "allowed" }, { status: "opted_out" }];
+    for (const answer of answers) {
+      expect(valid(answer)).toBe(true);
+    }
+    expect(valid({ status: "pending" })).toBe(false);
+    expect(valid({ status: "allowed", learnerId: "learner-kavin" })).toBe(false);
+    expect(valid({ status: "allowed", consentId: "consent-1" })).toBe(false);
+    expect(valid({ status: "allowed", tenantId: "tenant-playschool" })).toBe(false);
   });
 
   it("accepts a cleared class photo, a blocked staff-only photo and a video with an AI caption", () => {
