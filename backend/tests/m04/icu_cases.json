@@ -688,6 +688,10 @@
     "valid": true
   },
   {
+    "text": "Adaptive",
+    "valid": true
+  },
+  {
     "text": "Add a language…",
     "valid": true
   },
@@ -797,6 +801,10 @@
   },
   {
     "text": "Adult sibling",
+    "valid": true
+  },
+  {
+    "text": "After close",
     "valid": true
   },
   {
@@ -1124,6 +1132,18 @@
     "valid": true
   },
   {
+    "text": "Attempts",
+    "valid": true
+  },
+  {
+    "text": "Attempts allowed",
+    "valid": true
+  },
+  {
+    "text": "Attempts could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "Attendance",
     "valid": true
   },
@@ -1180,6 +1200,10 @@
     "valid": true
   },
   {
+    "text": "Auto-submitted",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -1213,6 +1237,10 @@
   },
   {
     "text": "Back to messages",
+    "valid": true
+  },
+  {
+    "text": "Back to online tests",
     "valid": true
   },
   {
@@ -1305,6 +1333,10 @@
   },
   {
     "text": "Browse learning content, review lesson blocks and assets, check accessibility, and publish ready items.",
+    "valid": true
+  },
+  {
+    "text": "Browse online tests in your course spaces, inspect their rules and sections, and review attempts.",
     "valid": true
   },
   {
@@ -1657,6 +1689,14 @@
   },
   {
     "text": "Closed",
+    "valid": true
+  },
+  {
+    "text": "Closes",
+    "valid": true
+  },
+  {
+    "text": "Closes {time}",
     "valid": true
   },
   {
@@ -2284,6 +2324,10 @@
     "valid": true
   },
   {
+    "text": "Discrimination",
+    "valid": true
+  },
+  {
     "text": "Discussion",
     "valid": true
   },
@@ -2840,6 +2884,14 @@
     "valid": true
   },
   {
+    "text": "Facility",
+    "valid": true
+  },
+  {
+    "text": "Facility is the percentage of learners who answered the item correctly. Discrimination shows how well the item separates higher- and lower-scoring attempts (from -1.00 to 1.00, or — when not available).",
+    "valid": true
+  },
+  {
     "text": "Failed",
     "valid": true
   },
@@ -3048,6 +3100,10 @@
     "valid": true
   },
   {
+    "text": "General tests",
+    "valid": true
+  },
+  {
     "text": "Generate seating plan",
     "valid": true
   },
@@ -3077,6 +3133,10 @@
   },
   {
     "text": "Gradebook",
+    "valid": true
+  },
+  {
+    "text": "Graded",
     "valid": true
   },
   {
@@ -3273,6 +3333,10 @@
   },
   {
     "text": "Images and text",
+    "valid": true
+  },
+  {
+    "text": "Immediately",
     "valid": true
   },
   {
@@ -3521,6 +3585,14 @@
   },
   {
     "text": "Item",
+    "valid": true
+  },
+  {
+    "text": "Item statistics",
+    "valid": true
+  },
+  {
+    "text": "Item statistics could not be loaded.",
     "valid": true
   },
   {
@@ -4028,6 +4100,10 @@
     "valid": true
   },
   {
+    "text": "Marked",
+    "valid": true
+  },
+  {
     "text": "Marketing",
     "valid": true
   },
@@ -4488,6 +4564,10 @@
     "valid": true
   },
   {
+    "text": "No attempts yet",
+    "valid": true
+  },
+  {
     "text": "No attendance sessions for this class group",
     "valid": true
   },
@@ -4680,6 +4760,10 @@
     "valid": true
   },
   {
+    "text": "No item statistics yet",
+    "valid": true
+  },
+  {
     "text": "No items in this module yet.",
     "valid": true
   },
@@ -4765,6 +4849,14 @@
   },
   {
     "text": "No offers yet",
+    "valid": true
+  },
+  {
+    "text": "No online tests match this status",
+    "valid": true
+  },
+  {
+    "text": "No online tests yet",
     "valid": true
   },
   {
@@ -4896,6 +4988,10 @@
     "valid": true
   },
   {
+    "text": "No time limit",
+    "valid": true
+  },
+  {
     "text": "No timetable slots yet",
     "valid": true
   },
@@ -4936,6 +5032,10 @@
     "valid": true
   },
   {
+    "text": "None",
+    "valid": true
+  },
+  {
     "text": "Normal",
     "valid": true
   },
@@ -4956,6 +5056,10 @@
     "valid": true
   },
   {
+    "text": "Not released",
+    "valid": true
+  },
+  {
     "text": "Not required",
     "valid": true
   },
@@ -4973,6 +5077,10 @@
   },
   {
     "text": "Not started",
+    "valid": true
+  },
+  {
+    "text": "Not submitted yet",
     "valid": true
   },
   {
@@ -5100,6 +5208,22 @@
     "valid": true
   },
   {
+    "text": "Online test could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Online tests",
+    "valid": true
+  },
+  {
+    "text": "Online tests could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Online tests for your course spaces will appear here.",
+    "valid": true
+  },
+  {
     "text": "Only draft or returned lesson plans can be edited.",
     "valid": true
   },
@@ -5161,6 +5285,10 @@
   },
   {
     "text": "OpenID Connect",
+    "valid": true
+  },
+  {
+    "text": "Opens",
     "valid": true
   },
   {
@@ -5353,6 +5481,10 @@
   },
   {
     "text": "Pass at {percent}%",
+    "valid": true
+  },
+  {
+    "text": "Pass mark",
     "valid": true
   },
   {
@@ -5552,6 +5684,10 @@
     "valid": true
   },
   {
+    "text": "Practice, graded and adaptive tests, attempts and item statistics.",
+    "valid": true
+  },
+  {
     "text": "Preferences saved.",
     "valid": true
   },
@@ -5589,6 +5725,14 @@
   },
   {
     "text": "Priority",
+    "valid": true
+  },
+  {
+    "text": "Proctored",
+    "valid": true
+  },
+  {
+    "text": "Proctored test. Sessions follow your institution's proctoring rules.",
     "valid": true
   },
   {
@@ -5876,6 +6020,10 @@
     "valid": true
   },
   {
+    "text": "Released",
+    "valid": true
+  },
+  {
     "text": "Reload",
     "valid": true
   },
@@ -6009,6 +6157,10 @@
   },
   {
     "text": "Resources",
+    "valid": true
+  },
+  {
+    "text": "Responses",
     "valid": true
   },
   {
@@ -6348,6 +6500,10 @@
     "valid": true
   },
   {
+    "text": "Score: {score}",
+    "valid": true
+  },
+  {
     "text": "Search",
     "valid": true
   },
@@ -6393,6 +6549,10 @@
   },
   {
     "text": "Section",
+    "valid": true
+  },
+  {
+    "text": "Sections",
     "valid": true
   },
   {
@@ -6756,6 +6916,10 @@
     "valid": true
   },
   {
+    "text": "Started {time}",
+    "valid": true
+  },
+  {
     "text": "Starter",
     "valid": true
   },
@@ -6972,6 +7136,10 @@
     "valid": true
   },
   {
+    "text": "Taking tests comes later",
+    "valid": true
+  },
+  {
     "text": "Target",
     "valid": true
   },
@@ -7033,6 +7201,10 @@
   },
   {
     "text": "Test",
+    "valid": true
+  },
+  {
+    "text": "Test not found",
     "valid": true
   },
   {
@@ -7332,6 +7504,10 @@
     "valid": true
   },
   {
+    "text": "This online test is not available in your institution or you do not have access to it.",
+    "valid": true
+  },
+  {
     "text": "This page works only online. Connect to the internet and try again.",
     "valid": true
   },
@@ -7409,6 +7585,10 @@
   },
   {
     "text": "Time",
+    "valid": true
+  },
+  {
+    "text": "Time limit",
     "valid": true
   },
   {
@@ -8024,6 +8204,14 @@
     "valid": true
   },
   {
+    "text": "When released by staff",
+    "valid": true
+  },
+  {
+    "text": "When results show",
+    "valid": true
+  },
+  {
     "text": "Where",
     "valid": true
   },
@@ -8484,6 +8672,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# item} other {# items}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# lost} other {# lost}}",
     "valid": true
   },
@@ -8593,6 +8785,10 @@
   },
   {
     "text": "{count, plural, one {# प्रतीक्षा में} other {# प्रतीक्षा में}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# प्रश्न} other {# प्रश्न}}",
     "valid": true
   },
   {
@@ -8716,6 +8912,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# வினா} other {# வினாக்கள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {Applied # text override} other {Applied # text overrides}}",
     "valid": true
   },
@@ -8745,6 +8945,10 @@
   },
   {
     "text": "{count} / {max}",
+    "valid": true
+  },
+  {
+    "text": "{count} from pool",
     "valid": true
   },
   {
@@ -9172,6 +9376,10 @@
     "valid": true
   },
   {
+    "text": "{score} / {max}",
+    "valid": true
+  },
+  {
     "text": "{score} — {descriptor}",
     "valid": true
   },
@@ -9392,6 +9600,14 @@
     "valid": true
   },
   {
+    "text": "अंक: {score}",
+    "valid": true
+  },
+  {
+    "text": "अंकित",
+    "valid": true
+  },
+  {
     "text": "अंतिम अपडेट",
     "valid": true
   },
@@ -9556,6 +9772,10 @@
     "valid": true
   },
   {
+    "text": "अनुकूली",
+    "valid": true
+  },
+  {
     "text": "अनुपस्थित",
     "valid": true
   },
@@ -9569,6 +9789,10 @@
   },
   {
     "text": "अनुमत",
+    "valid": true
+  },
+  {
+    "text": "अनुमत प्रयास",
     "valid": true
   },
   {
@@ -9657,6 +9881,10 @@
   },
   {
     "text": "अपने पाठ्यक्रम कक्ष देखें, मॉड्यूल और सामग्री का अनुसरण करें और कक्षा की चर्चाओं में भाग लें।",
+    "valid": true
+  },
+  {
+    "text": "अपने पाठ्यक्रम कक्षों की ऑनलाइन परीक्षाएँ देखें, उनके नियम और अनुभाग जाँचें और प्रयासों की समीक्षा करें।",
     "valid": true
   },
   {
@@ -9752,6 +9980,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई ऑनलाइन परीक्षा नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई कक्ष नहीं है",
     "valid": true
   },
@@ -9797,6 +10029,14 @@
   },
   {
     "text": "अभी कोई पाठ्यक्रम कक्ष नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रयास नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रश्न सांख्यिकी नहीं है",
     "valid": true
   },
   {
@@ -9880,6 +10120,10 @@
     "valid": true
   },
   {
+    "text": "अभी जमा नहीं हुआ",
+    "valid": true
+  },
+  {
     "text": "अभी तक वर्षांत कक्षा परिवर्तन की कोई प्रक्रिया नहीं है।",
     "valid": true
   },
@@ -9897,6 +10141,10 @@
   },
   {
     "text": "अभ्यास",
+    "valid": true
+  },
+  {
+    "text": "अभ्यास, अंकित और अनुकूली परीक्षाएँ, प्रयास और प्रश्न सांख्यिकी।",
     "valid": true
   },
   {
@@ -10176,6 +10424,10 @@
     "valid": true
   },
   {
+    "text": "आपके पाठ्यक्रम कक्षों की ऑनलाइन परीक्षाएँ यहाँ दिखाई देंगी।",
+    "valid": true
+  },
+  {
     "text": "आपके पास नवीनतम संस्करण है।",
     "valid": true
   },
@@ -10313,6 +10565,10 @@
   },
   {
     "text": "आरंभ {time}",
+    "valid": true
+  },
+  {
+    "text": "आरंभ समय",
     "valid": true
   },
   {
@@ -10596,6 +10852,10 @@
     "valid": true
   },
   {
+    "text": "इस स्थिति से कोई ऑनलाइन परीक्षा मेल नहीं खाती",
+    "valid": true
+  },
+  {
     "text": "इस स्थिति से कोई सामग्री मेल नहीं खाती",
     "valid": true
   },
@@ -10685,6 +10945,10 @@
   },
   {
     "text": "उत्तीर्ण",
+    "valid": true
+  },
+  {
+    "text": "उत्तीर्ण अंक",
     "valid": true
   },
   {
@@ -10928,6 +11192,22 @@
     "valid": true
   },
   {
+    "text": "ऑनलाइन परीक्षा लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "ऑनलाइन परीक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऑनलाइन परीक्षाएँ लोड नहीं हो सकीं।",
+    "valid": true
+  },
+  {
+    "text": "ऑनलाइन परीक्षाओं पर वापस जाएँ",
+    "valid": true
+  },
+  {
     "text": "ऑफ़लाइन",
     "valid": true
   },
@@ -11089,6 +11369,10 @@
   },
   {
     "text": "कर्ता",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों द्वारा जारी करने पर",
     "valid": true
   },
   {
@@ -11472,6 +11756,10 @@
     "valid": true
   },
   {
+    "text": "कोई नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई नामांकन दर्ज नहीं है।",
     "valid": true
   },
@@ -11569,6 +11857,10 @@
   },
   {
     "text": "कोई सक्रिय सत्र नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई समय सीमा नहीं",
     "valid": true
   },
   {
@@ -12068,7 +12360,15 @@
     "valid": true
   },
   {
+    "text": "जारी किया गया",
+    "valid": true
+  },
+  {
     "text": "जारी दस्तावेज़ों की सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "जारी नहीं हुआ",
     "valid": true
   },
   {
@@ -12384,6 +12684,10 @@
     "valid": true
   },
   {
+    "text": "तुरंत",
+    "valid": true
+  },
+  {
     "text": "तेज़",
     "valid": true
   },
@@ -12688,6 +12992,14 @@
     "valid": true
   },
   {
+    "text": "निगरानी युक्त",
+    "valid": true
+  },
+  {
+    "text": "निगरानी युक्त परीक्षा। सत्र आपके संस्थान के निगरानी नियमों के अनुसार चलते हैं।",
+    "valid": true
+  },
+  {
     "text": "निम्न",
     "valid": true
   },
@@ -12840,6 +13152,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम कब दिखेंगे",
+    "valid": true
+  },
+  {
     "text": "परिणाम लंबित",
     "valid": true
   },
@@ -12897,6 +13213,14 @@
   },
   {
     "text": "परीक्षा तैयारी और कोचिंग",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा देने की सुविधा बाद में आएगी",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा नहीं मिली",
     "valid": true
   },
   {
@@ -13336,6 +13660,10 @@
     "valid": true
   },
   {
+    "text": "पूल से {count}",
+    "valid": true
+  },
+  {
     "text": "पृष्ठ",
     "valid": true
   },
@@ -13520,7 +13848,15 @@
     "valid": true
   },
   {
+    "text": "प्रयास",
+    "valid": true
+  },
+  {
     "text": "प्रयास {number}",
+    "valid": true
+  },
+  {
+    "text": "प्रयास लोड नहीं हो सके।",
     "valid": true
   },
   {
@@ -13601,6 +13937,14 @@
   },
   {
     "text": "प्रश्न आईडी: {id}",
+    "valid": true
+  },
+  {
+    "text": "प्रश्न सांख्यिकी",
+    "valid": true
+  },
+  {
+    "text": "प्रश्न सांख्यिकी लोड नहीं हो सकी।",
     "valid": true
   },
   {
@@ -13853,6 +14197,10 @@
   },
   {
     "text": "बंद हुई",
+    "valid": true
+  },
+  {
+    "text": "बंद होने के बाद",
     "valid": true
   },
   {
@@ -14496,6 +14844,10 @@
     "valid": true
   },
   {
+    "text": "यह ऑनलाइन परीक्षा आपके संस्थान में उपलब्ध नहीं है या आपको इसे देखने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह ओवरराइड वापस नहीं लाया जा सका।",
     "valid": true
   },
@@ -15076,6 +15428,10 @@
     "valid": true
   },
   {
+    "text": "विभेदन",
+    "valid": true
+  },
+  {
     "text": "विलंबित",
     "valid": true
   },
@@ -15309,6 +15665,10 @@
   },
   {
     "text": "शुरुआत और समाप्ति अलग होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "शुरू {time}",
     "valid": true
   },
   {
@@ -15832,6 +16192,10 @@
     "valid": true
   },
   {
+    "text": "समय सीमा",
+    "valid": true
+  },
+  {
     "text": "समय सीमा पार",
     "valid": true
   },
@@ -15896,6 +16260,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति {time}",
+    "valid": true
+  },
+  {
     "text": "समाप्ति समय",
     "valid": true
   },
@@ -15957,6 +16325,14 @@
   },
   {
     "text": "समूह द्वारा लॉक",
+    "valid": true
+  },
+  {
+    "text": "सरलता",
+    "valid": true
+  },
+  {
+    "text": "सरलता उन शिक्षार्थियों का प्रतिशत है जिन्होंने प्रश्न का सही उत्तर दिया। विभेदन यह दर्शाता है कि प्रश्न उच्च और निम्न अंक वाले प्रयासों को कितनी अच्छी तरह अलग करता है (-1.00 से 1.00 तक, या उपलब्ध न होने पर —)।",
     "valid": true
   },
   {
@@ -16061,6 +16437,10 @@
   },
   {
     "text": "सामान्य",
+    "valid": true
+  },
+  {
+    "text": "सामान्य परीक्षाएँ",
     "valid": true
   },
   {
@@ -16361,6 +16741,10 @@
   },
   {
     "text": "स्लॉट जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "स्वतः जमा",
     "valid": true
   },
   {
@@ -16757,6 +17141,10 @@
   },
   {
     "text": "அனுமதிக்கப்பட்ட பதில் வடிவங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதிக்கப்பட்ட முயற்சிகள்",
     "valid": true
   },
   {
@@ -17256,6 +17644,22 @@
     "valid": true
   },
   {
+    "text": "இணையத் தேர்வுகளுக்குத் திரும்புக",
+    "valid": true
+  },
+  {
+    "text": "இணையத் தேர்வுகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இணையத் தேர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "இணையத் தேர்வை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இது ஆண்டு மாற்றத்துக்கு முந்தைய அனைத்து சேர்க்கைகளையும் கற்பவர் நிலைகளையும் மீட்டெடுக்கும்.",
     "valid": true
   },
@@ -17313,6 +17717,10 @@
   },
   {
     "text": "இந்த ஆண்டுக்கு விடுமுறைகள் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இணையத் தேர்வு உங்கள் நிறுவனத்தில் இல்லை அல்லது அதைப் பார்க்க உங்களுக்கு அனுமதி இல்லை.",
     "valid": true
   },
   {
@@ -17389,6 +17797,10 @@
   },
   {
     "text": "இந்த நிறுவல் தனிமைப்படுத்தப்பட்டது: NexusCampus உடன் ஒருபோதும் இணையாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிலைக்குப் பொருந்தும் இணையத் தேர்வுகள் இல்லை",
     "valid": true
   },
   {
@@ -17672,6 +18084,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் இணையத் தேர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் இறக்குமதிப் பணிகள் இல்லை",
     "valid": true
   },
@@ -17724,6 +18140,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் சமர்ப்பிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் செயல்பாடுகள் எதுவும் சேர்க்கப்படவில்லை.",
     "valid": true
   },
@@ -17772,11 +18192,19 @@
     "valid": true
   },
   {
+    "text": "இன்னும் முயற்சிகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வளாகங்கள் சேர்க்கப்படவில்லை.",
     "valid": true
   },
   {
     "text": "இன்னும் வார்ப்புருக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் வினாப் புள்ளிவிவரங்கள் இல்லை",
     "valid": true
   },
   {
@@ -18124,6 +18552,14 @@
     "valid": true
   },
   {
+    "text": "உங்கள் பாடநெறி இடங்களிலுள்ள இணையத் தேர்வுகளைப் பாருங்கள், அவற்றின் விதிகளையும் பிரிவுகளையும் அறிந்து முயற்சிகளை மதிப்பாய்வு செய்யுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பாடநெறி இடங்களுக்கான இணையத் தேர்வுகள் இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பாடநெறி இடங்களைப் பாருங்கள், அலகுகளையும் உள்ளடக்கங்களையும் பின்தொடருங்கள், வகுப்புக் கலந்துரையாடல்களில் இணையுங்கள்.",
     "valid": true
   },
@@ -18161,6 +18597,10 @@
   },
   {
     "text": "உங்கள் விசாரணையை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உடனடியாக",
     "valid": true
   },
   {
@@ -18408,6 +18848,14 @@
     "valid": true
   },
   {
+    "text": "எளிமை",
+    "valid": true
+  },
+  {
+    "text": "எளிமை என்பது வினாவிற்குச் சரியாகப் பதிலளித்த கற்பவர்களின் சதவீதம். வேறுபடுத்தும் திறன் என்பது அதிக மற்றும் குறைந்த மதிப்பெண் முயற்சிகளை இந்த வினா எவ்வளவு நன்றாகப் பிரிக்கிறது என்பதைக் காட்டுகிறது (-1.00 முதல் 1.00 வரை, அல்லது கிடைக்காதபோது —).",
+    "valid": true
+  },
+  {
     "text": "எழுத்து அல்லது எண்ணுடன் தொடங்கும் சரியான குறியீட்டை உள்ளிடவும்.",
     "valid": true
   },
@@ -18425,6 +18873,10 @@
   },
   {
     "text": "எழுந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஏதுமில்லை",
     "valid": true
   },
   {
@@ -18853,6 +19305,14 @@
   },
   {
     "text": "கணினிப் பங்குகள் தயாரிப்புடன் வருகின்றன; அவற்றைப் படிக்க மட்டுமே முடியும். உங்கள் தேவைக்குத் தனிப்பயன் பங்குகளை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிக்கப்படும்",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிக்கப்படும் தேர்வு. அமர்வுகள் உங்கள் நிறுவனத்தின் கண்காணிப்பு விதிகளைப் பின்பற்றும்.",
     "valid": true
   },
   {
@@ -20152,6 +20612,10 @@
     "valid": true
   },
   {
+    "text": "தகவமைப்பு",
+    "valid": true
+  },
+  {
     "text": "தகவல்",
     "valid": true
   },
@@ -20364,6 +20828,10 @@
     "valid": true
   },
   {
+    "text": "தானாகச் சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "தானாகச் சேர்க்கை",
     "valid": true
   },
@@ -20572,6 +21040,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ச்சி மதிப்பெண்",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுக்கப்பட்ட ஒன்று அல்லது அதற்கு மேற்பட்ட கற்றல் விளைவுகள் இந்த நிறுவனத்திற்குச் செல்லாது.",
     "valid": true
   },
@@ -20641,6 +21113,14 @@
   },
   {
     "text": "தேர்வு அட்டவணைகள், இருக்கைத் திட்டங்கள் மற்றும் தேர்வு நுழைவுச்சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு எழுதும் வசதி பின்னர் வரும்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு கிடைக்கவில்லை",
     "valid": true
   },
   {
@@ -20724,6 +21204,10 @@
     "valid": true
   },
   {
+    "text": "தொகுப்பிலிருந்து {count}",
+    "valid": true
+  },
+  {
     "text": "தொகுப்பு",
     "valid": true
   },
@@ -20788,7 +21272,15 @@
     "valid": true
   },
   {
+    "text": "தொடங்கியது {time}",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் நாள்",
+    "valid": true
+  },
+  {
+    "text": "தொடங்கும் நேரம்",
     "valid": true
   },
   {
@@ -21292,6 +21784,14 @@
     "valid": true
   },
   {
+    "text": "நேர வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "நேர வரம்பு இல்லை",
+    "valid": true
+  },
+  {
     "text": "நேரங்கள் {timeZone} இல் உள்ளன. அவசரப் பாதுகாப்புச் செய்திகள் இருந்தாலும் வரும்.",
     "valid": true
   },
@@ -21576,6 +22076,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர்கள் வெளியிடும்போது",
+    "valid": true
+  },
+  {
     "text": "பணியைத் தொடங்கு",
     "valid": true
   },
@@ -21793,6 +22297,10 @@
   },
   {
     "text": "பயிற்சி பெறுபவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சி, மதிப்பெண் மற்றும் தகவமைப்புத் தேர்வுகள், முயற்சிகள் மற்றும் வினாப் புள்ளிவிவரங்கள்.",
     "valid": true
   },
   {
@@ -22128,6 +22636,10 @@
     "valid": true
   },
   {
+    "text": "பிரிவுகள்",
+    "valid": true
+  },
+  {
     "text": "பிற",
     "valid": true
   },
@@ -22312,6 +22824,10 @@
     "valid": true
   },
   {
+    "text": "பொதுத் தேர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "பொதுப் படிவ இணைப்பை நகலெடு",
     "valid": true
   },
@@ -22404,6 +22920,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பிடப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மதிப்பிடல் நடைபெறுகிறது",
     "valid": true
   },
@@ -22461,6 +22981,10 @@
   },
   {
     "text": "மதிப்பெண் மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்: {score}",
     "valid": true
   },
   {
@@ -22780,6 +23304,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த பிறகு",
+    "valid": true
+  },
+  {
     "text": "முடிந்ததாகக் குறி",
     "valid": true
   },
@@ -22792,11 +23320,19 @@
     "valid": true
   },
   {
+    "text": "முடியும் நேரம்",
+    "valid": true
+  },
+  {
     "text": "முடிவடைந்தது",
     "valid": true
   },
   {
     "text": "முடிவு",
+    "valid": true
+  },
+  {
+    "text": "முடிவு {time}",
     "valid": true
   },
   {
@@ -22809,6 +23345,10 @@
   },
   {
     "text": "முடிவு நேரம் தொடக்க நேரத்திற்குப் பிறகு இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "முடிவுகள் எப்போது தெரியும்",
     "valid": true
   },
   {
@@ -22909,6 +23449,14 @@
   },
   {
     "text": "முயற்சி {number}",
+    "valid": true
+  },
+  {
+    "text": "முயற்சிகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "முயற்சிகள்",
     "valid": true
   },
   {
@@ -23628,6 +24176,14 @@
     "valid": true
   },
   {
+    "text": "வினாப் புள்ளிவிவரங்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "வினாப் புள்ளிவிவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "வியாழன்",
     "valid": true
   },
@@ -23740,6 +24296,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "வெளியிடப்படாதது",
     "valid": true
   },
@@ -23797,6 +24357,10 @@
   },
   {
     "text": "வேறு பெயர் அல்லது கற்பவர் எண்ணை முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "வேறுபடுத்தும் திறன்",
     "valid": true
   },
   {

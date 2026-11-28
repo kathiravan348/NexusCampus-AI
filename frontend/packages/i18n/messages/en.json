@@ -9435,6 +9435,278 @@
     "message": "Mark assignment submissions",
     "description": "Permission description: Mark learners' assignment submissions."
   },
+  "m33.nav.title": {
+    "message": "Online tests",
+    "description": "Campus menu label and page heading for the Online tests screen (M33)."
+  },
+  "m33.nav.summary": {
+    "message": "Practice, graded and adaptive tests, attempts and item statistics.",
+    "description": "Home tile summary for the Online tests module."
+  },
+  "m33.page.intro": {
+    "message": "Browse online tests in your course spaces, inspect their rules and sections, and review attempts.",
+    "description": "Introductory text under the Online tests page heading."
+  },
+  "m33.list.filter": {
+    "message": "Filter by status",
+    "description": "Select label to filter online tests by status."
+  },
+  "m33.list.all": {
+    "message": "All statuses",
+    "description": "Filter option showing online tests of every status."
+  },
+  "m33.list.empty": {
+    "message": "No online tests yet",
+    "description": "Empty state heading when no online tests are available for the viewer."
+  },
+  "m33.list.emptyBody": {
+    "message": "Online tests for your course spaces will appear here.",
+    "description": "Empty state description when no online tests are available."
+  },
+  "m33.list.noMatch": {
+    "message": "No online tests match this status",
+    "description": "Empty state heading when the selected status filter matches no online tests."
+  },
+  "m33.list.error": {
+    "message": "Online tests could not be loaded.",
+    "description": "Error heading when loading the online tests list fails."
+  },
+  "m33.list.unassignedSpace": {
+    "message": "General tests",
+    "description": "Section heading for tests not linked to a specific course space."
+  },
+  "m33.mode.practice": {
+    "message": "Practice",
+    "description": "Online test mode label: ungraded practice test."
+  },
+  "m33.mode.graded": {
+    "message": "Graded",
+    "description": "Online test mode label: graded assessment test."
+  },
+  "m33.mode.adaptive": {
+    "message": "Adaptive",
+    "description": "Online test mode label: adaptive pool-based test."
+  },
+  "m33.status.draft": {
+    "message": "Draft",
+    "description": "Online test status badge: draft and visible only to test managers."
+  },
+  "m33.status.scheduled": {
+    "message": "Scheduled",
+    "description": "Online test status badge: scheduled to open later."
+  },
+  "m33.status.open": {
+    "message": "Open",
+    "description": "Online test status badge: currently open."
+  },
+  "m33.status.closed": {
+    "message": "Closed",
+    "description": "Online test status badge: closed for new attempts."
+  },
+  "m33.status.archived": {
+    "message": "Archived",
+    "description": "Online test status badge: archived and read-only."
+  },
+  "m33.item.opens": {
+    "message": "Opens {time}",
+    "description": "Opening date and time of an online test. {time} is a formatted date and time."
+  },
+  "m33.item.closes": {
+    "message": "Closes {time}",
+    "description": "Closing date and time of an online test. {time} is a formatted date and time."
+  },
+  "m33.item.proctored": {
+    "message": "Proctored",
+    "description": "Badge label marking an online test that uses proctoring."
+  },
+  "m33.view.back": {
+    "message": "Back to online tests",
+    "description": "Link returning from a test view to the online tests list."
+  },
+  "m33.view.notFound": {
+    "message": "Test not found",
+    "description": "Heading shown when the requested online test does not exist or belongs to another institution."
+  },
+  "m33.view.notFoundBody": {
+    "message": "This online test is not available in your institution or you do not have access to it.",
+    "description": "Description shown when the requested online test cannot be found."
+  },
+  "m33.view.error": {
+    "message": "Online test could not be loaded.",
+    "description": "Error heading when loading a single online test fails."
+  },
+  "m33.view.opensLabel": {
+    "message": "Opens",
+    "description": "Metadata label for when the online test opens."
+  },
+  "m33.view.closesLabel": {
+    "message": "Closes",
+    "description": "Metadata label for when the online test closes."
+  },
+  "m33.view.timeLimit": {
+    "message": "Time limit",
+    "description": "Metadata label for the test duration limit."
+  },
+  "m33.view.timeLimitMinutes": {
+    "message": "{minutes} min",
+    "description": "Formatted time limit in minutes. {minutes} is a formatted number."
+  },
+  "m33.view.noTimeLimit": {
+    "message": "No time limit",
+    "description": "Shown when an online test has no time limit."
+  },
+  "m33.view.attemptsAllowed": {
+    "message": "Attempts allowed",
+    "description": "Metadata label for the number of attempts allowed."
+  },
+  "m33.view.unlimited": {
+    "message": "Unlimited",
+    "description": "Shown when an online test allows unlimited attempts."
+  },
+  "m33.view.passMark": {
+    "message": "Pass mark",
+    "description": "Metadata label for the test pass mark percentage."
+  },
+  "m33.view.percent": {
+    "message": "{percent}%",
+    "description": "Formatted percentage value for pass mark or item facility. {percent} is a formatted number."
+  },
+  "m33.view.noPassMark": {
+    "message": "None",
+    "description": "Shown when an online test has no pass mark."
+  },
+  "m33.view.resultsRule": {
+    "message": "When results show",
+    "description": "Metadata label for the test's result release rule."
+  },
+  "m33.showResults.immediately": {
+    "message": "Immediately",
+    "description": "Result release rule: scores show immediately after submission."
+  },
+  "m33.showResults.afterClose": {
+    "message": "After close",
+    "description": "Result release rule: scores show after the test closes."
+  },
+  "m33.showResults.manual": {
+    "message": "When released by staff",
+    "description": "Result release rule: staff release scores manually."
+  },
+  "m33.view.proctoredNote": {
+    "message": "Proctored test. Sessions follow your institution's proctoring rules.",
+    "description": "Informational note shown on proctored online tests."
+  },
+  "m33.view.takingLater": {
+    "message": "Taking tests comes later",
+    "description": "Notice shown to learners in place of a start button while test-taking is not yet built."
+  },
+  "m33.sections.heading": {
+    "message": "Sections",
+    "description": "Card heading for the ordered sections of an online test."
+  },
+  "m33.sections.itemCount": {
+    "message": "{count, plural, one {# item} other {# items}}",
+    "description": "Count of fixed items in a test section."
+  },
+  "m33.sections.fromPool": {
+    "message": "{count} from pool",
+    "description": "Label for a test section that draws items from a question pool. {count} is a formatted number."
+  },
+  "m33.attempts.heading": {
+    "message": "Attempts",
+    "description": "Card heading for the list of test attempts."
+  },
+  "m33.attempts.empty": {
+    "message": "No attempts yet",
+    "description": "Empty message when no attempts have been recorded for this test."
+  },
+  "m33.attempts.error": {
+    "message": "Attempts could not be loaded.",
+    "description": "Error heading when loading attempts for a test fails."
+  },
+  "m33.attempts.number": {
+    "message": "Attempt {number}",
+    "description": "Label showing an attempt's 1-based sequence number. {number} is a formatted integer."
+  },
+  "m33.attempts.started": {
+    "message": "Started {time}",
+    "description": "Time when the attempt was started. {time} is a formatted date and time."
+  },
+  "m33.attempts.submitted": {
+    "message": "Submitted {time}",
+    "description": "Time when the attempt was submitted. {time} is a formatted date and time."
+  },
+  "m33.attempts.notSubmitted": {
+    "message": "Not submitted yet",
+    "description": "Shown for an in-progress attempt with no submission timestamp."
+  },
+  "m33.attempts.score": {
+    "message": "Score: {score}",
+    "description": "Score summary on an attempt row. {score} is either a formatted x / max score or Not released."
+  },
+  "m33.attempts.scoreValue": {
+    "message": "{score} / {max}",
+    "description": "Formatted attempt score out of maximum points. Both values are locale-formatted numbers."
+  },
+  "m33.attempts.notReleased": {
+    "message": "Not released",
+    "description": "Shown in place of a numeric score when results have not been released."
+  },
+  "m33.attemptStatus.inProgress": {
+    "message": "In progress",
+    "description": "Attempt status badge: learner is still taking the test."
+  },
+  "m33.attemptStatus.submitted": {
+    "message": "Submitted",
+    "description": "Attempt status badge: submitted by the learner."
+  },
+  "m33.attemptStatus.autoSubmitted": {
+    "message": "Auto-submitted",
+    "description": "Attempt status badge: automatically submitted when time expired."
+  },
+  "m33.attemptStatus.marked": {
+    "message": "Marked",
+    "description": "Attempt status badge: marked by staff or auto-marked."
+  },
+  "m33.attemptStatus.released": {
+    "message": "Released",
+    "description": "Attempt status badge: score released to the learner."
+  },
+  "m33.stats.heading": {
+    "message": "Item statistics",
+    "description": "Card heading for classical item analysis statistics on a test."
+  },
+  "m33.stats.caption": {
+    "message": "Facility is the percentage of learners who answered the item correctly. Discrimination shows how well the item separates higher- and lower-scoring attempts (from -1.00 to 1.00, or — when not available).",
+    "description": "Plain-language table caption explaining facility and discrimination."
+  },
+  "m33.stats.colItem": {
+    "message": "Item",
+    "description": "Table column header for the question item ID."
+  },
+  "m33.stats.colResponses": {
+    "message": "Responses",
+    "description": "Table column header for the count of scored responses to the item."
+  },
+  "m33.stats.colFacility": {
+    "message": "Facility",
+    "description": "Table column header for item facility percentage."
+  },
+  "m33.stats.colDiscrimination": {
+    "message": "Discrimination",
+    "description": "Table column header for item discrimination index."
+  },
+  "m33.stats.notAvailable": {
+    "message": "—",
+    "description": "Em-dash placeholder when discrimination is not available."
+  },
+  "m33.stats.empty": {
+    "message": "No item statistics yet",
+    "description": "Empty message when no item statistics have been computed for this test."
+  },
+  "m33.stats.error": {
+    "message": "Item statistics could not be loaded.",
+    "description": "Error heading when loading item statistics fails."
+  },
   "m33.permission.testRead": {
     "message": "View online tests",
     "description": "Permission description: View online tests."
