@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   LiveJoinSchema,
   LiveRecordingSchema,
+  LiveSessionInputSchema,
   LiveSessionSchema,
   LiveSummarySchema,
   type LiveJoin,
@@ -108,6 +109,42 @@ describe("live sessions", () => {
     expect(LiveSessionSchema.safeParse({ ...ended, provider: "Big Blue Button" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("live session scheduling input", () => {
+  const input = {
+    courseSpaceId: ended.courseSpaceId,
+    title: ended.title,
+    scheduledStart: ended.scheduledStart,
+    scheduledEnd: ended.scheduledEnd,
+    hostStaffProfileIds: ended.hostStaffProfileIds,
+    recordingEnabled: ended.recordingEnabled,
+    attendanceFromJoins: ended.attendanceFromJoins,
+  };
+
+  it("accepts only scheduling fields", () => {
+    expect(LiveSessionInputSchema.parse(input)).toEqual(input);
+    for (const key of ["provider", "externalMeetingId", "status"] as const) {
+      const result = LiveSessionInputSchema.safeParse({ ...input, [key]: ended[key] });
+      expect(result.success).toBe(false);
+    }
+  });
+
+  it.each([ended.scheduledStart, "2026-08-04T08:00:00Z"])(
+    "rejects a scheduled end at %s",
+    (scheduledEnd) => {
+      const result = LiveSessionInputSchema.safeParse({ ...input, scheduledEnd });
+      expect(result.error?.issues).toMatchObject([{ path: ["scheduledEnd"] }]);
+    },
+  );
+
+  it("rejects duplicate hosts and more than ten hosts", () => {
+    const hosts = Array.from({ length: 11 }, (_, index) => `staff-${index}`);
+    for (const hostStaffProfileIds of [["staff-lecturer", "staff-lecturer"], hosts]) {
+      const result = LiveSessionInputSchema.safeParse({ ...input, hostStaffProfileIds });
+      expect(result.error?.issues).toMatchObject([{ path: ["hostStaffProfileIds"] }]);
+    }
   });
 });
 
