@@ -1,4 +1,5 @@
 import { TENANT, mockDb, permissionsOf, resetMockDb } from "@nexus/mocks";
+import { useIsRestoring } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -83,13 +84,17 @@ describe("M34 hooks", () => {
 
   it("rejects flag reviews offline without sending a request", async () => {
     signInManager();
-    const { result } = renderHook(useReviewFlag, { wrapper: wrapper({ db: freshDb() }) });
+    const { result } = renderHook(
+      () => ({ restoring: useIsRestoring(), review: useReviewFlag() }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(() => expect(result.current.restoring).toBe(false));
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     try {
       await act(async () => {
         await expect(
-          result.current.mutateAsync({
+          result.current.review.mutateAsync({
             flagId: "flag-offline",
             sessionId: "session-offline",
             input: { review: "dismissed", note: null },

@@ -167,3 +167,133 @@ describe("M38 read handlers", () => {
     expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
   });
 });
+
+const sessionsRoute = (planId: string) => `/support-plans/${planId}/sessions`;
+const progressRoute = (planId: string, goalId: string) =>
+  `/support-plans/${planId}/goals/${goalId}/progress`;
+const readingPlan = () => mockDb.supportPlans.find((row) => row.id === SUPPORT_PLAN.rvReading)!;
+const readingGoal = () => mockDb.supportGoals.find((row) => row.planId === SUPPORT_PLAN.rvReading)!;
+
+function post(path: string, body: unknown, key: string | null = "support-write") {
+  return fetch(`http://localhost/api/v1${path}`, {
+    method: "POST",
+    headers: {
+      [MOCK_HEADER.tenant]: tenant,
+      [MOCK_HEADER.user]: USER.rvHelen,
+      "Content-Type": "application/json",
+      ...(key === null ? {} : { "Idempotency-Key": key }),
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+describe("M38 support record writes", () => {
+  it.each(["coordinator", "manager"])("records and replays both writes for a %s", async (actor) => {
+    const plan = readingPlan();
+    const goal = readingGoal();
+    if (actor === "coordinator") signInAs(PERSON.rvAmira, "teacher");
+    else plan.teamStaffProfileIds = [plan.coordinatorStaffProfileId];
+    const user = mockDb.users.find((row) => row.id === USER.rvHelen)!;
+    const staff = mockDb.roleProfiles.find(
+      (row) => row.tenantId === tenant && row.kind === "staff" && row.personId === user.personId,
+    )!;
+    const sessionRoute = sessionsRoute(plan.id);
+    const goalRoute = progressRoute(plan.id, goal.id);
+    const sessionInput = { goalId: goal.id, date: plan.startOn, minutes: 30, note: null };
+    const progressInput = { recordedOn: plan.startOn, rating: "progressing", note: null };
+
+    const sessionsBefore = mockDb.supportSessions.length;
+    const [sessionResponse, otherResponse] = await Promise.all([
+      post(sessionRoute, sessionInput),
+      post(sessionRoute, sessionInput),
+    ]);
+    const created = sessionResponse.status === 201 ? sessionResponse : otherResponse;
+    const replay = sessionResponse.status === 200 ? sessionResponse : otherResponse;
+    expect(created.status).toBe(201);
+    const session = SupportSessionSchema.parse(await created.json());
+    expect(session).toMatchObject({
+      ...sessionInput,
+      tenantId: tenant,
+      planId: plan.id,
+      deliveredByStaffProfileId: staff.id,
+    });
+    expect(await parse(replay, SupportSessionSchema)).toEqual(session);
+    expect(mockDb.supportSessions).toHaveLength(sessionsBefore + 1);
+
+    const progressBefore = mockDb.goalProgress.length;
+    const response = await post(goalRoute, progressInput);
+    expect(response.status).toBe(201);
+    const progress = GoalProgressSchema.parse(await response.json());
+    expect(progress).toMatchObject({
+      ...progressInput,
+      tenantId: tenant,
+      goalId: goal.id,
+      recordedByStaffProfileId: staff.id,
+    });
+    expect(await parse(await post(goalRoute, progressInput), GoalProgressSchema)).toEqual(progress);
+    expect(mockDb.goalProgress).toHaveLength(progressBefore + 1);
+  });
+
+  it("applies the shared deny order before validating the body", async () => {
+    const routes = [sessionsRoute, (planId: string) => progressRoute(planId, readingGoal().id)];
+    for (const route of routes) {
+      resetMockDb();
+      const plan = readingPlan();
+      const path = route(plan.id);
+      expect((await post(route(SUPPORT_PLAN.nbAccess), {}, null)).status).toBe(404);
+      for (const status of ["closed", "draft"] as const) {
+        plan.status = status;
+        expect((await post(path, {}, null)).status).toBe(400);
+        expect((await post(path, {})).status).toBe(409);
+      }
+      signInAs(PERSON.rvAmira, "teacher");
+      expect((await post(route(SUPPORT_PLAN.rvReview), {}, null)).status).toBe(404);
+      for (const role of ["learner", "guardian"] as const) {
+        signInAs(PERSON.rvMia, role);
+        expect((await post(path, {}, null)).status).toBe(403);
+        const assignedRole = mockDb.roles.find((row) => row.id === roleId(tenant, role))!;
+        assignedRole.permissions = [...assignedRole.permissions, "m38.plan.read"];
+        expect((await post(path, {}, null)).status).toBe(403);
+      }
+      mockDb.entitlements = mockDb.entitlements.filter(
+        (row) => row.tenantId !== tenant || row.moduleId !== "M38",
+      );
+      const disabled = await post(path, {}, null);
+      expect(disabled.status).toBe(403);
+      expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+    }
+  });
+
+  it("validates goals and date bounds without exposing notes in errors", async () => {
+    const plan = readingPlan();
+    const goal = readingGoal();
+    const otherGoal = mockDb.supportGoals.find((row) => row.planId !== plan.id)!;
+    const note = "Private test note";
+    const session = { date: plan.startOn, minutes: 30, note, goalId: null };
+    const progress = { recordedOn: plan.startOn, rating: "emerging", note };
+    const sessionPath = sessionsRoute(plan.id);
+    const progressPath = progressRoute(plan.id, goal.id);
+    expect((await post(progressRoute(plan.id, otherGoal.id), progress)).status).toBe(404);
+    goal.status = "discontinued";
+    expect((await post(progressPath, progress)).status).toBe(409);
+    const inactiveGoal = await post(sessionPath, { ...session, goalId: goal.id });
+    expect(inactiveGoal.status).toBe(422);
+    goal.status = "active";
+    for (const [response, path] of [
+      [await post(sessionPath, { ...session, goalId: otherGoal.id }), "goalId"],
+      [await post(sessionPath, { ...session, date: "9999-12-31" }), "date"],
+      [await post(sessionPath, { ...session, minutes: 0 }), "minutes"],
+      [await post(progressPath, { ...progress, recordedOn: "2000-01-01" }), "recordedOn"],
+      [await post(progressPath, { ...progress, recordedOn: "9999-12-31" }), "recordedOn"],
+      [await post(progressPath, { ...progress, rating: note }), "rating"],
+    ] as const) {
+      expect(response.status).toBe(422);
+      const body = await response.text();
+      expect(body).not.toContain(note);
+      expect(JSON.parse(body)).toMatchObject({
+        error: { details: [{ path, message: "Invalid support record field" }] },
+      });
+    }
+    expect((await post(sessionPath, session)).status).toBe(201);
+  });
+});

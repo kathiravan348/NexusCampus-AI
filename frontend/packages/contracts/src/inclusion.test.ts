@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   AccommodationSchema,
+  GoalProgressInputSchema,
   GoalProgressSchema,
   SupportGoalSchema,
   SupportPlanSchema,
+  SupportSessionInputSchema,
   SupportSessionSchema,
   type Accommodation,
   type AccommodationCategory,
@@ -178,6 +180,39 @@ describe("accommodations, sessions and progress", () => {
         recordedByStaffProfileId: "staff-senco",
       };
       expect(GoalProgressSchema.safeParse(progress).success).toBe(true);
+    }
+  });
+});
+
+describe("support record inputs", () => {
+  it("accepts session fields and rejects server-owned fields", () => {
+    const input = { goalId: null, date: iep.startOn, minutes: 30, note: "  Practice  " };
+    expect(SupportSessionInputSchema.parse(input)).toEqual({ ...input, note: "Practice" });
+    for (const field of [
+      "id",
+      "tenantId",
+      "planId",
+      "deliveredByStaffProfileId",
+      "recordedByStaffProfileId",
+    ]) {
+      const result = SupportSessionInputSchema.safeParse({ ...input, [field]: "staff-senco" });
+      expect(result.success).toBe(false);
+    }
+  });
+
+  it("accepts progress fields and rejects server-owned fields and route IDs", () => {
+    const input = { recordedOn: iep.startOn, rating: "emerging", note: null };
+    expect(GoalProgressInputSchema.parse(input)).toEqual(input);
+    for (const field of [
+      "id",
+      "tenantId",
+      "planId",
+      "goalId",
+      "deliveredByStaffProfileId",
+      "recordedByStaffProfileId",
+    ]) {
+      const result = GoalProgressInputSchema.safeParse({ ...input, [field]: "staff-senco" });
+      expect(result.success).toBe(false);
     }
   });
 });

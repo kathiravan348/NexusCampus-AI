@@ -6,9 +6,13 @@ import {
   SupportPlanSchema,
   SupportSessionSchema,
   pageSchema,
+  type GoalProgressInput,
+  type SupportSessionInput,
 } from "@nexus/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const SupportPlanPage = pageSchema(SupportPlanSchema);
@@ -68,4 +72,54 @@ export function useSupportPlanProgress(planId: string | null) {
     (c, signal) => c.get(path, GoalProgressPage, all, { signal }),
     planId !== null,
   );
+}
+
+function requireOnline() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new Error("Connect to save");
+  }
+}
+
+export function useRecordSupportSession(planId: string) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async ({ input }: { input: SupportSessionInput }) => {
+      if (!scope) throw new Error("Sign in before writing");
+      requireOnline();
+      const session = await client.send(
+        "POST",
+        `/support-plans/${encodeURIComponent(planId)}/sessions`,
+        input,
+        SupportSessionSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m38.supportPlanSessions(scope, planId) });
+      return session;
+    },
+  });
+}
+
+export function useRecordGoalProgress(planId: string) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async ({ goalId, input }: { goalId: string; input: GoalProgressInput }) => {
+      if (!scope) throw new Error("Sign in before writing");
+      requireOnline();
+      const progress = await client.send(
+        "POST",
+        `/support-plans/${encodeURIComponent(planId)}/goals/${encodeURIComponent(goalId)}/progress`,
+        input,
+        GoalProgressSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m38.supportPlanProgress(scope, planId) });
+      return progress;
+    },
+  });
 }
