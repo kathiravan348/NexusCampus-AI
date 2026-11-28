@@ -1,5 +1,6 @@
 import { PAGE_SIZE_MAX } from "@nexus/contracts";
 import { TENANT, USER, resetMockDb } from "@nexus/mocks";
+import { useIsRestoring } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -160,12 +161,17 @@ describe("M36 online writes", () => {
 
   it("rejects both writes offline without making a request", async () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
-    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
-    const fetch = vi.spyOn(globalThis, "fetch");
     const { result } = renderHook(
-      () => ({ schedule: useScheduleLiveSession(), publish: usePublishLiveSummary() }),
+      () => ({
+        restoring: useIsRestoring(),
+        schedule: useScheduleLiveSession(),
+        publish: usePublishLiveSummary(),
+      }),
       { wrapper: wrapper({ db: freshDb() }) },
     );
+    await waitFor(() => expect(result.current.restoring).toBe(false));
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const fetch = vi.spyOn(globalThis, "fetch");
     await act(async () => {
       await expect(result.current.schedule.mutateAsync({ input: liveInput })).rejects.toThrow(
         "Connect to save",
