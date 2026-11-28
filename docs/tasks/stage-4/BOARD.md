@@ -59,7 +59,7 @@
 | NEX-271 | M34 proctoring data: staff flag review and identity decision (contracts, mocks, hooks) — split from NEX-231 | B | done | Codex | 223 |
 | NEX-272 | M35 tutor settings write: staff configure a space's AI tutor (contracts, mocks, hook) — split from NEX-232 | B | done | Codex | 262 |
 | NEX-273 | M36 live class data: schedule a session, publish its AI summary (contracts, mocks, hooks) — split from NEX-233 | B | done | Codex | 223 |
-| NEX-274 | M37 diary capture data: record a day entry offline (contracts, mocks, hook) — split from NEX-234 | B | planned | — | 264 |
+| NEX-274 | M37 diary capture data: record a day entry offline (contracts, mocks, hook) — split from NEX-234 | B | ready-for-review | Codex | 264 |
 | NEX-231 | M34 Online proctoring (flags for human review only) | C | draft | — | 223, 230 |
 | NEX-232 | M35 AI tutor & learning paths (guardian consent for minors) | C | draft | — | 223, 231 |
 | NEX-233 | M36 Live classes | C | draft | — | 224, 232 |

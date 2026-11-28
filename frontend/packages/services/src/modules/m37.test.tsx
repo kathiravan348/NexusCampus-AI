@@ -1,6 +1,7 @@
-import { TENANT, USER, resetMockDb } from "@nexus/mocks";
-import { renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import type { DiaryEntryInput } from "@nexus/contracts";
+import { LEARNER, TENANT, USER, resetMockDb } from "@nexus/mocks";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   useDaySummaries,
   useDiaryEntries,
@@ -8,6 +9,7 @@ import {
   useObservations,
   usePickupChecks,
   useRatioSnapshots,
+  useRecordDiaryEntry,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
@@ -76,5 +78,83 @@ describe("M37 hooks", () => {
       expect(pickupsFiltered.data?.items).toHaveLength(3);
       expect(ratios.data?.total).toBe(2);
     });
+  });
+});
+
+function setupDiaryRecording() {
+  signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+  const input: DiaryEntryInput = {
+    clientId: globalThis.crypto.randomUUID(),
+    deviceId: null,
+    learnerId: LEARNER.lsIshaan,
+    kind: "activity",
+    occurredAt: new Date().toISOString(),
+    amount: null,
+    napEndedAt: null,
+    nappyState: null,
+    note: null,
+    sharedWithFamily: false,
+  };
+  const hook = renderHook(
+    () => ({
+      diary: useDiaryEntries(),
+      filtered: useDiaryEntries(input.learnerId, input.occurredAt.slice(0, 10)),
+      record: useRecordDiaryEntry(),
+    }),
+    { wrapper: wrapper({ db: freshDb() }) },
+  );
+  return { ...hook, input };
+}
+
+describe("useRecordDiaryEntry", () => {
+  it("sends online and refreshes both diary lists", async () => {
+    const { result, input } = setupDiaryRecording();
+    await waitFor(() => expect(result.current.filtered.isSuccess).toBe(true));
+
+    await act(async () => {
+      expect(await result.current.record.mutateAsync(input)).toMatchObject({
+        queued: false,
+        data: { clientId: input.clientId },
+      });
+    });
+
+    await waitFor(() => {
+      const entry = expect.objectContaining({ clientId: input.clientId });
+      expect(result.current.diary.data?.items).toContainEqual(entry);
+      expect(result.current.filtered.data?.items).toContainEqual(entry);
+    });
+  });
+
+  it("queues offline without sending and sends once on online", async () => {
+    const reachable = vi.spyOn(window.navigator, "onLine", "get");
+    const requests = vi.spyOn(globalThis, "fetch");
+    const posts = () =>
+      requests.mock.calls.filter(
+        ([request, options]) =>
+          (options?.method ?? (request instanceof Request ? request.method : null)) === "POST",
+      );
+    try {
+      const { result, input } = setupDiaryRecording();
+      await waitFor(() => expect(result.current.filtered.isSuccess).toBe(true));
+
+      reachable.mockReturnValue(false);
+      await act(async () => {
+        expect(await result.current.record.mutateAsync(input)).toMatchObject({ queued: true });
+      });
+      expect(posts()).toHaveLength(0);
+
+      reachable.mockReturnValue(true);
+      act(() => {
+        window.dispatchEvent(new Event("online"));
+      });
+      await waitFor(() => {
+        const rows = result.current.filtered.data?.items ?? [];
+        expect(rows.filter((row) => row.clientId === input.clientId)).toHaveLength(1);
+      });
+      expect(posts()).toHaveLength(1);
+    } finally {
+      requests.mockRestore();
+      reachable.mockRestore();
+    }
   });
 });

@@ -7,9 +7,14 @@ import {
   PickupCheckSchema,
   RatioSnapshotSchema,
   pageSchema,
+  type DiaryEntry,
+  type DiaryEntryInput,
 } from "@nexus/contracts";
+import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useScopedQuery } from "../query";
+import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const DiaryEntryPage = pageSchema(DiaryEntrySchema);
@@ -29,6 +34,28 @@ export function useDiaryEntries(learnerId: string | null = null, date: string | 
     (s) => queryKeys.m37.diaryEntries(s, learnerId, date),
     (c, signal) => c.get("/diary-entries", DiaryEntryPage, query, { signal }),
   );
+}
+
+/** Records a diary entry via the L2 outbox (M37). */
+export function useRecordDiaryEntry() {
+  const { session } = useSession();
+  const qc = useQueryClient();
+
+  return useOutboxMutation<DiaryEntryInput, DiaryEntry>({
+    moduleId: "M37",
+    operation: "diary.record",
+    mergeRule: "append-only",
+    send: async (client, body, idempotencyKey) => {
+      const entry = await client.send("POST", "/diary-entries", body, DiaryEntrySchema, {
+        headers: idempotencyHeaders(idempotencyKey),
+      });
+      if (session) {
+        const diaryPrefix = queryKeys.m37.diaryEntries(session, null, null).slice(0, -2);
+        await qc.invalidateQueries({ queryKey: diaryPrefix });
+      }
+      return entry;
+    },
+  });
 }
 
 export function useObservations(learnerId: string | null = null) {

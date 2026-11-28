@@ -44,12 +44,11 @@ export type DiaryAmount = z.infer<typeof DiaryAmountSchema>;
 export const NappyStateSchema = z.enum(["wet", "dirty", "dry"]);
 export type NappyState = z.infer<typeof NappyStateSchema>;
 
-export const DiaryEntrySchema = z
+export const DiaryEntryInputSchema = z
   .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
+    clientId: offlineFields.clientId,
+    deviceId: offlineFields.deviceId,
     learnerId: IdSchema,
-    date: IsoDateSchema,
     kind: DiaryEntryKindSchema,
     occurredAt: UtcDateTimeSchema,
     /** Set exactly for meals and drinks. */
@@ -61,8 +60,6 @@ export const DiaryEntrySchema = z
     /** Personal data (V-7). */
     note: z.string().trim().max(500).nullable(),
     sharedWithFamily: z.boolean(),
-    ...offlineFields,
-    createdAt: UtcDateTimeSchema,
   })
   .refine(
     (entry) => (entry.kind === "meal" || entry.kind === "drink") === (entry.amount !== null),
@@ -83,6 +80,15 @@ export const DiaryEntrySchema = z
     message: "nappyState is set exactly for nappy changes",
     path: ["nappyState"],
   });
+export type DiaryEntryInput = z.infer<typeof DiaryEntryInputSchema>;
+
+export const DiaryEntrySchema = DiaryEntryInputSchema.safeExtend({
+  id: IdSchema,
+  tenantId: IdSchema,
+  date: IsoDateSchema,
+  recordedByStaffProfileId: offlineFields.recordedByStaffProfileId,
+  createdAt: UtcDateTimeSchema,
+});
 export type DiaryEntry = z.infer<typeof DiaryEntrySchema>;
 
 export const ObservationSchema = z
