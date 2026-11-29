@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   EngagementSnapshotSchema,
+  InterventionCreateSchema,
   InterventionSchema,
+  InterventionUpdateSchema,
+  RiskReviewInputSchema,
   RiskScoreSchema,
   type EngagementSnapshot,
   type Intervention,
@@ -185,5 +188,61 @@ describe("interventions", () => {
     expect(InterventionSchema.safeParse({ ...intervention, kind: "suspension" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("M46 write contracts", () => {
+  const review = { status: "confirmed", reviewNote: null };
+  const create = {
+    learnerId: intervention.learnerId,
+    riskScoreId: intervention.riskScoreId,
+    kind: intervention.kind,
+    title: intervention.title,
+    plan: intervention.plan,
+    ownerStaffProfileId: intervention.ownerStaffProfileId,
+    startOn: intervention.startOn,
+    reviewOn: intervention.reviewOn,
+  };
+  const update = {
+    status: "completed",
+    reviewOn: intervention.reviewOn,
+    outcome: "The learner completed the work.",
+  };
+
+  it("accepts valid inputs and enforces the stored record rules", () => {
+    expect(RiskReviewInputSchema.safeParse(review).success).toBe(true);
+    expect(RiskReviewInputSchema.safeParse({ ...review, status: "open" }).success).toBe(false);
+    expect(RiskReviewInputSchema.safeParse({ ...review, status: "dismissed" }).success).toBe(false);
+    const dismissed = RiskReviewInputSchema.parse({
+      status: "dismissed",
+      reviewNote: "  Checked with staff.  ",
+    });
+    expect(dismissed.reviewNote).toBe("Checked with staff.");
+    expect(InterventionCreateSchema.safeParse(create).success).toBe(true);
+    const unlinked = { ...create, riskScoreId: null };
+    expect(InterventionCreateSchema.safeParse(unlinked).success).toBe(true);
+    expect(InterventionCreateSchema.safeParse({ ...create, reviewOn: "2026-08-15" }).success).toBe(
+      false,
+    );
+    expect(InterventionUpdateSchema.safeParse(update).success).toBe(true);
+    expect(InterventionUpdateSchema.safeParse({ ...update, outcome: null }).success).toBe(false);
+  });
+
+  it("rejects server-owned fields on every write", () => {
+    for (const [schema, input] of [
+      [RiskReviewInputSchema, review],
+      [InterventionCreateSchema, create],
+      [InterventionUpdateSchema, update],
+    ] as const) {
+      for (const [field, value] of Object.entries({
+        id: "client-id",
+        tenantId: "other-tenant",
+        reviewedByStaffProfileId: "other-reviewer",
+        createdByStaffProfileId: "other-creator",
+        aiGenerated: true,
+      })) {
+        expect(schema.safeParse({ ...input, [field]: value }).success).toBe(false);
+      }
+    }
   });
 });
