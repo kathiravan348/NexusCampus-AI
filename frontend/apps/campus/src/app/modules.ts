@@ -416,6 +416,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m33/OnlineTestsPage"),
   },
   {
+    moduleId: "M34",
+    path: "teaching/proctoring",
+    navKey: "m34.nav.title",
+    summaryKey: "m34.nav.summary",
+    icon: ShieldCheck,
+    permission: "m34.flag.review",
+    offlineLevel: "L1",
+    load: () => import("../modules/m34/ProctoringReviewPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",
