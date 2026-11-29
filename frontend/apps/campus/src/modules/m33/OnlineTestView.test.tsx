@@ -1,8 +1,8 @@
 import { ONLINE_TEST, TENANT, USER, mockDb, type DemoPersona } from "@nexus/mocks";
 import { createNexusQueryClient } from "@nexus/services";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AppProviders } from "../../App";
 import { LOCALE_STORAGE_KEY } from "../../app/TenantRuntime";
 import { freshDb, persona, signInAs } from "../../test/renderApp";
@@ -40,7 +40,7 @@ describe("OnlineTestView (M33)", () => {
     expect(screen.getByText("2")).toBeInTheDocument();
     expect(screen.getByText("70%")).toBeInTheDocument();
     expect(screen.getByText("After close")).toBeInTheDocument();
-    expect(screen.queryByText("Taking tests comes later")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /start test|resume/i })).not.toBeInTheDocument();
 
     const sectionsList = screen.getByRole("list", { name: "Sections" });
     const sectionItems = within(sectionsList).getAllByRole("listitem");
@@ -95,7 +95,9 @@ describe("OnlineTestView (M33)", () => {
     expect(screen.getByText("2 items")).toBeInTheDocument();
   });
 
-  it("shows learner notice without start or stats, and not-found across tenants", async () => {
+  it("shows the closed-test reason without start or stats, and not-found across tenants", async () => {
+    const test = mockDb.onlineTests.find((row) => row.id === ONLINE_TEST.nbCsMidterm)!;
+    test.status = "closed";
     const learnerView = renderTestView(
       ONLINE_TEST.nbCsMidterm,
       persona(TENANT.northbridge, "learner"),
@@ -103,7 +105,7 @@ describe("OnlineTestView (M33)", () => {
     expect(
       await screen.findByRole("heading", { level: 2, name: "CS101 Midterm" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Taking tests comes later")).toBeInTheDocument();
+    expect(await screen.findByText("This test is closed.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /start/i })).not.toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { level: 3, name: "Item statistics" }),
@@ -117,6 +119,62 @@ describe("OnlineTestView (M33)", () => {
     };
     renderTestView(ONLINE_TEST.nbCsMidterm, amira);
     expect(await screen.findByRole("heading", { name: "Test not found" })).toBeInTheDocument();
+  });
+
+  it("disables start offline and resumes an existing attempt without starting another", async () => {
+    const test = mockDb.onlineTests.find((row) => row.id === ONLINE_TEST.nbCsMidterm)!;
+    test.opensAt = "2020-01-01T00:00:00Z";
+    test.closesAt = "2099-01-01T00:00:00Z";
+    test.status = "open";
+    test.attemptsAllowed = 2;
+    const who = persona(TENANT.northbridge, "learner");
+    const first = renderTestView(test.id, who);
+    const start = await screen.findByRole("button", { name: "Start test" });
+    const network = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    try {
+      act(() => {
+        window.dispatchEvent(new Event("offline"));
+      });
+      expect(start).toBeDisabled();
+      expect(await screen.findByText("Starting a test needs a connection.")).toBeVisible();
+    } finally {
+      network.mockRestore();
+      act(() => {
+        window.dispatchEvent(new Event("online"));
+      });
+    }
+    fireEvent.click(start);
+    expect(await screen.findByRole("button", { name: "Submit test" })).toBeEnabled();
+    const count = mockDb.testAttempts.length;
+    first.unmount();
+    renderTestView(test.id, who);
+    fireEvent.click(await screen.findByRole("button", { name: "Resume" }));
+    expect(await screen.findByRole("button", { name: "Submit test" })).toBeEnabled();
+    expect(mockDb.testAttempts).toHaveLength(count);
+  });
+
+  it("explains a future opening and an exhausted attempt allowance", async () => {
+    const test = mockDb.onlineTests.find((row) => row.id === ONLINE_TEST.nbCsMidterm)!;
+    const who = persona(TENANT.northbridge, "learner");
+    test.status = "open";
+    test.attemptsAllowed = 1;
+    test.opensAt = "2098-01-01T00:00:00Z";
+    test.closesAt = "2099-01-01T00:00:00Z";
+    const first = renderTestView(test.id, who);
+    expect(await screen.findByText("This test is not open yet.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Start test" })).not.toBeInTheDocument();
+    first.unmount();
+    test.opensAt = "2020-01-01T00:00:00Z";
+    renderTestView(test.id, who);
+    expect(await screen.findByText("No attempts left.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Start test" })).not.toBeInTheDocument();
+  });
+
+  it("offers no learner action to a guardian", async () => {
+    renderTestView(ONLINE_TEST.rvFracQuiz, persona(TENANT.riverside, "guardian"));
+    await screen.findByRole("link", { name: "Back to online tests" });
+    await screen.findAllByRole("heading");
+    expect(screen.queryByRole("button", { name: /start test|resume/i })).not.toBeInTheDocument();
   });
 
   it("applies RTL direction when the active locale is RTL", async () => {

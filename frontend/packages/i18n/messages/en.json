@@ -9599,6 +9599,154 @@
     "message": "Taking tests comes later",
     "description": "Notice shown to learners in place of a start button while test-taking is not yet built."
   },
+  "m33.take.start": {
+    "message": "Start test",
+    "description": "Button to begin a new attempt."
+  },
+  "m33.take.resume": {
+    "message": "Resume",
+    "description": "Button to reopen the learner’s active attempt."
+  },
+  "m33.take.closed": {
+    "message": "This test is closed.",
+    "description": "Reason a new attempt is unavailable after closing."
+  },
+  "m33.take.notOpen": {
+    "message": "This test is not open yet.",
+    "description": "Reason the learner must wait to start."
+  },
+  "m33.take.exhausted": {
+    "message": "No attempts left.",
+    "description": "The learner has used the allowed number of attempts."
+  },
+  "m33.take.startOffline": {
+    "message": "Starting a test needs a connection.",
+    "description": "Explains the disabled start button while offline."
+  },
+  "m33.take.startError": {
+    "message": "Could not start the test. Try again.",
+    "description": "Generic start failure."
+  },
+  "m33.take.items": {
+    "message": "Questions",
+    "description": "Accessible name of the question navigation."
+  },
+  "m33.take.item": {
+    "message": "Question {current} of {total}",
+    "description": "Current question and total count, both formatted numbers."
+  },
+  "m33.take.answered": {
+    "message": "Answered",
+    "description": "Question navigation status when an answer exists."
+  },
+  "m33.take.unanswered": {
+    "message": "Unanswered",
+    "description": "Question navigation status when no answer exists."
+  },
+  "m33.take.flagged": {
+    "message": "Flagged",
+    "description": "Question navigation status when marked for review."
+  },
+  "m33.take.flag": {
+    "message": "Flag for review",
+    "description": "Toggle the learner’s review flag on the current question."
+  },
+  "m33.take.time": {
+    "message": "Time left: {minutes} min {seconds} sec",
+    "description": "Visible countdown, with formatted whole minutes and remaining seconds."
+  },
+  "m33.take.warning": {
+    "message": "{minutes, plural, one {One minute left} other {# minutes left}}",
+    "description": "Polite countdown warning at five minutes and one minute."
+  },
+  "m33.take.expired": {
+    "message": "Time is up. Answers are locked.",
+    "description": "Notice at the deadline or when the server rejects a late save."
+  },
+  "m33.take.points": {
+    "message": "Marks available: {points}",
+    "description": "Maximum marks for the current question. The value is formatted."
+  },
+  "m33.take.penalty": {
+    "message": "Wrong answer penalty: {points}",
+    "description": "Points deducted for an incorrect response, formatted as a positive number."
+  },
+  "m33.take.previous": {
+    "message": "Previous",
+    "description": "Button to go to the preceding question."
+  },
+  "m33.take.invalidNumber": {
+    "message": "Enter a valid number.",
+    "description": "Numeric answer validation error."
+  },
+  "m33.take.up": {
+    "message": "Move up",
+    "description": "Move an option earlier in the order."
+  },
+  "m33.take.down": {
+    "message": "Move down",
+    "description": "Move an option later in the order."
+  },
+  "m33.take.moveUp": {
+    "message": "Move {option} up",
+    "description": "Accessible reorder button name, including the displayed option text."
+  },
+  "m33.take.moveDown": {
+    "message": "Move {option} down",
+    "description": "Accessible reorder button name, including the displayed option text."
+  },
+  "m33.take.keepOrder": {
+    "message": "Use this order",
+    "description": "Select the displayed order without moving any option."
+  },
+  "m33.take.saving": {
+    "message": "Saving…",
+    "description": "An answer is awaiting its save or queue receipt."
+  },
+  "m33.take.saved": {
+    "message": "Saved",
+    "description": "The server has acknowledged this answer."
+  },
+  "m33.take.queued": {
+    "message": "Saved on this device — will sync",
+    "description": "An answer has been saved to the offline outbox."
+  },
+  "m33.take.failed": {
+    "message": "Not saved, retry",
+    "description": "An answer could not be saved. A retry button follows."
+  },
+  "m33.take.submit": {
+    "message": "Submit test",
+    "description": "Opens the submission confirmation."
+  },
+  "m33.take.confirmTitle": {
+    "message": "Submit this test?",
+    "description": "Title of the final submission confirmation dialog."
+  },
+  "m33.take.unansweredCount": {
+    "message": "Unanswered questions: {count, number}",
+    "description": "Number of unanswered questions shown before submission."
+  },
+  "m33.take.flaggedCount": {
+    "message": "Flagged questions: {count, number}",
+    "description": "Number of questions the learner flagged for review."
+  },
+  "m33.take.confirm": {
+    "message": "Confirm submission",
+    "description": "Final action to submit the attempt."
+  },
+  "m33.take.submitError": {
+    "message": "Could not submit. Check your answers and try again.",
+    "description": "Generic failure when saving or submitting an attempt."
+  },
+  "m33.take.submitQueued": {
+    "message": "Submission saved on this device — will sync",
+    "description": "Offline submission receipt, pending server acknowledgement."
+  },
+  "m33.take.hidden": {
+    "message": "Results not released yet",
+    "description": "Confirmation when the response has no released score."
+  },
   "m33.sections.heading": {
     "message": "Sections",
     "description": "Card heading for the ordered sections of an online test."

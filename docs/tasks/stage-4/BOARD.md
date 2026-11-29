@@ -55,7 +55,7 @@
 | NEX-229 | M32 Homework & assignments (offline L2 submit) | C | done | Codex | 223, 228 |
 | NEX-230 | M33 Online tests screens (read): list, test view, attempts, item statistics | C | done | Gemini | 223, 229 |
 | NEX-269 | M33 test taking data: contracts, mocks, hooks (start, deliver, answer, submit; offline L2) — split from NEX-230 | B | done | Codex | 223 |
-| NEX-270 | M33 learner test-taking screen + API guide for the NEX-269 endpoints | C | planned | — | 230, 269 |
+| NEX-270 | M33 learner test-taking screen + API guide for the NEX-269 endpoints | C | done | Codex | 230, 269 |
 | NEX-271 | M34 proctoring data: staff flag review and identity decision (contracts, mocks, hooks) — split from NEX-231 | B | done | Codex | 223 |
 | NEX-272 | M35 tutor settings write: staff configure a space's AI tutor (contracts, mocks, hook) — split from NEX-232 | B | done | Codex | 262 |
 | NEX-273 | M36 live class data: schedule a session, publish its AI summary (contracts, mocks, hooks) — split from NEX-233 | B | done | Codex | 223 |

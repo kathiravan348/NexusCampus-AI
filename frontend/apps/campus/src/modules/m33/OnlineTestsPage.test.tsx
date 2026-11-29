@@ -130,6 +130,8 @@ describe("OnlineTestsPage (M33)", () => {
   it("shows learner non-draft tests, own attempts only, and hides unreleased scores", async () => {
     const { who, learner } = enrolRiversideLearner();
     const base = mockDb.onlineTests.find((row) => row.id === ONLINE_TEST.rvFracQuiz)!;
+    base.opensAt = "2020-01-01T00:00:00Z";
+    base.closesAt = "2099-01-01T00:00:00Z";
     mockDb.onlineTests.push(
       { ...base, id: "tst-rv-draft-hidden", title: "Fractions Hidden Draft", status: "draft" },
       {
@@ -159,10 +161,9 @@ describe("OnlineTestsPage (M33)", () => {
     expect(screen.queryByRole("link", { name: "Fractions Hidden Draft" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("link", { name: "Fractions Practice" }));
-    expect(await screen.findByText("Taking tests comes later")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Start test" })).toBeEnabled();
     expect(await screen.findByText("No attempts yet")).toBeInTheDocument();
     expect(screen.queryByText("Mia Bennett")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /start/i })).not.toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { level: 3, name: "Item statistics" }),
     ).not.toBeInTheDocument();
