@@ -22,6 +22,42 @@ function get(path: string, userId: string = USER.rvHelen, tenantId: string = ten
   });
 }
 
+function send(path: string, body: unknown, key = "m46-test", method = "POST") {
+  return fetch(`http://localhost/api/v1${path}`, {
+    method,
+    headers: {
+      [MOCK_HEADER.tenant]: tenant,
+      [MOCK_HEADER.user]: USER.rvHelen,
+      "Content-Type": "application/json",
+      "Idempotency-Key": key,
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+function writeFixture() {
+  const rows = riverside();
+  const { ownerStaffProfileId } = rows.intervention;
+  const staff = mockDb.roleProfiles.find((row) => row.id === ownerStaffProfileId)!;
+  const viewer = mockDb.users.find((row) => row.id === USER.rvHelen)!;
+  viewer.personId = staff.personId;
+  staff.effectiveFrom = "2000-01-01";
+  staff.effectiveTo = null;
+  rows.activeScore.computedAt = "2000-01-01T00:00:00Z";
+  Object.assign(rows.activeScore, { status: "open", reviewedAt: null, reviewNote: null });
+  rows.activeScore.reviewedByStaffProfileId = null;
+  return { ...rows, staff, viewer, review: `/risk-scores/${rows.activeScore.id}/review` };
+}
+
+async function expectPrivate422(response: Response, field: string, privateText: string) {
+  expect(response.status).toBe(422);
+  const body: unknown = await response.json();
+  expect(JSON.stringify(body)).not.toContain(privateText);
+  expect(body).toMatchObject({
+    error: { code: "invalid_request", details: [{ path: field }] },
+  });
+}
+
 function signInAs(personId: string, role: SystemRoleKey) {
   const user = mockDb.users.find((row) => row.id === USER.rvHelen)!;
   user.personId = personId;
@@ -167,5 +203,97 @@ describe("M46 read handlers", () => {
     const disabled = await get("/risk-scores");
     expect(disabled.status).toBe(403);
     expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+  });
+});
+
+describe("M46 write handlers", () => {
+  it.each(["confirmed", "dismissed"] as const)("lets a teacher mark a score %s", async (status) => {
+    const { staff, review } = writeFixture();
+    signInAs(staff.personId, "teacher");
+    const input = { status, reviewNote: status === "dismissed" ? "Checked the attendance." : null };
+    const saved = await parse(await send(review, input), RiskScoreSchema);
+    expect(saved).toMatchObject({ ...input, reviewedByStaffProfileId: staff.id });
+    expect(await parse(await send(review, { status: "open" }), RiskScoreSchema)).toEqual(saved);
+    expect((await send(review, input, "another-key")).status).toBe(409);
+  });
+
+  it("checks write access before the idempotency header or body", async () => {
+    const { activeScore, miaSnapshot, staff, viewer, review } = writeFixture();
+    const learner = mockDb.learners.find((row) => row.id === activeScore.learnerId)!;
+    viewer.personId = learner.personId;
+    expect((await send(review, {}, "")).status).toBe(403);
+    for (const role of ["learner", "guardian"] as const) {
+      signInAs(learner.personId, role);
+      expect((await send(review, {}, "")).status).toBe(403);
+    }
+    signInAs(staff.personId, "teacher");
+    mockDb.riskScores.push({ ...activeScore, id: "other-score", learnerId: miaSnapshot.learnerId });
+    expect((await send("/risk-scores/other-score/review", {}, "")).status).toBe(404);
+    expect((await send(review, {}, "")).status).toBe(400);
+    expect((await send("/interventions", {}, "")).status).toBe(403);
+    mockDb.entitlements = mockDb.entitlements.filter(
+      (row) => row.tenantId !== tenant || row.moduleId !== "M46",
+    );
+    const disabled = await send(review, {}, "");
+    expect(disabled.status).toBe(403);
+    expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+  });
+
+  it("creates and completes an intervention once, with or without an attached score", async () => {
+    const { activeScore, expiredScore, staff, review } = writeFixture();
+    const privateText = "Private note for the support team";
+    expect((await send(`/risk-scores/${expiredScore.id}/review`, {})).status).toBe(409);
+    await expectPrivate422(
+      await send(review, { status: "dismissed", reviewNote: { text: privateText } }),
+      "reviewNote",
+      privateText,
+    );
+    expect((await send(review, { status: "dismissed", reviewNote: null })).status).toBe(422);
+    const input = {
+      learnerId: activeScore.learnerId,
+      riskScoreId: activeScore.id,
+      kind: "meeting",
+      title: "Check-in",
+      plan: privateText,
+      ownerStaffProfileId: staff.id,
+      startOn: "2026-11-29",
+      reviewOn: null,
+    };
+    await expectPrivate422(
+      await send("/interventions", { ...input, riskScoreId: expiredScore.id }),
+      "riskScoreId",
+      privateText,
+    );
+    await expectPrivate422(
+      await send("/interventions", { ...input, ownerStaffProfileId: "unknown-staff" }),
+      "ownerStaffProfileId",
+      privateText,
+    );
+    const created = await send("/interventions", input);
+    expect(created.status).toBe(201);
+    const saved = InterventionSchema.parse(await created.json());
+    expect(saved).toMatchObject({ ...input, status: "planned", createdByStaffProfileId: staff.id });
+    expect(await parse(await send("/interventions", input), InterventionSchema)).toEqual(saved);
+    const unlinked = await send("/interventions", { ...input, riskScoreId: null }, "unlinked");
+    expect(unlinked.status).toBe(201);
+    expect(mockDb.interventions.filter((row) => row.tenantId === tenant)).toHaveLength(3);
+    const path = `/interventions/${saved.id}`;
+    const update = { status: "completed", reviewOn: null, outcome: privateText };
+    await expectPrivate422(
+      await send(path, { ...update, outcome: { text: privateText } }, "complete", "PATCH"),
+      "outcome",
+      privateText,
+    );
+    expect((await send(path, { ...update, outcome: null }, "complete", "PATCH")).status).toBe(422);
+    const response = await send(path, update, "complete", "PATCH");
+    const completed = await parse(response, InterventionSchema);
+    expect(completed).toMatchObject(update);
+    expect(
+      await parse(
+        await send(path, { ...update, outcome: "Changed", status: "planned" }, "complete", "PATCH"),
+        InterventionSchema,
+      ),
+    ).toEqual(completed);
+    expect((await send(path, update, "new-key", "PATCH")).status).toBe(409);
   });
 });
