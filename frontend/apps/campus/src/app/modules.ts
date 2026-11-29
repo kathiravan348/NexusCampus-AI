@@ -426,6 +426,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m34/ProctoringReviewPage"),
   },
   {
+    moduleId: "M35",
+    path: "teaching/learning",
+    navKey: "m35.nav.title",
+    summaryKey: "m35.nav.summary",
+    icon: GraduationCap,
+    permission: "m35.mastery.read",
+    offlineLevel: "L2",
+    load: () => import("../modules/m35/LearningPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",

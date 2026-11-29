@@ -10139,6 +10139,258 @@
     "message": "Review proctoring flags",
     "description": "Permission description: Perform the human review of flagged events in a proctored exam."
   },
+  "m35.nav.title": {
+    "message": "AI tutor and learning paths",
+    "description": "Navigation entry and page heading"
+  },
+  "m35.nav.summary": {
+    "message": "View mastery, learning paths and tutor sessions.",
+    "description": "Home tile summary"
+  },
+  "m35.page.intro": {
+    "message": "Choose a course space to explore progress and suggested next steps.",
+    "description": "Introduction above the space picker"
+  },
+  "m35.page.space": {
+    "message": "Course space",
+    "description": "Space picker label"
+  },
+  "m35.page.empty": {
+    "message": "No course spaces available",
+    "description": "Viewer has no accessible spaces"
+  },
+  "m35.page.learnerNumber": {
+    "message": "Learner {number, number}",
+    "description": "Numbered label when the viewer cannot see a name"
+  },
+  "m35.page.ai": {
+    "message": "AI",
+    "description": "Badge identifying an adaptive path or a tutor answer"
+  },
+  "m35.tabs.mastery": {
+    "message": "Mastery",
+    "description": "Tab showing mastery by outcome"
+  },
+  "m35.tabs.paths": {
+    "message": "Learning paths",
+    "description": "Tab showing ordered learning steps"
+  },
+  "m35.tabs.settings": {
+    "message": "Tutor settings",
+    "description": "Manager tab"
+  },
+  "m35.tabs.sessions": {
+    "message": "Tutor sessions",
+    "description": "Transcript reader tab"
+  },
+  "m35.mastery.empty": {
+    "message": "No mastery records yet",
+    "description": "Empty mastery list"
+  },
+  "m35.mastery.score": {
+    "message": "Score {score}",
+    "description": "Score with a localized percentage"
+  },
+  "m35.mastery.evidence": {
+    "message": "Evidence count {count}",
+    "description": "Number of pieces of evidence"
+  },
+  "m35.mastery.updated": {
+    "message": "Updated {time}",
+    "description": "Last update with formatted date and time"
+  },
+  "m35.level.notStarted": {
+    "message": "Not started",
+    "description": "Mastery level with no evidence"
+  },
+  "m35.level.emerging": {
+    "message": "Emerging",
+    "description": "First demonstrated mastery level"
+  },
+  "m35.level.developing": {
+    "message": "Developing",
+    "description": "Intermediate mastery level"
+  },
+  "m35.level.secure": {
+    "message": "Secure",
+    "description": "Consistently demonstrated mastery level"
+  },
+  "m35.level.mastered": {
+    "message": "Mastered",
+    "description": "Highest mastery level"
+  },
+  "m35.paths.empty": {
+    "message": "No learning paths yet",
+    "description": "Empty learning path list"
+  },
+  "m35.paths.adaptive": {
+    "message": "Adaptive learning path",
+    "description": "Heading for an AI-suggested path"
+  },
+  "m35.paths.assigned": {
+    "message": "Teacher-assigned path",
+    "description": "Heading for a path assigned by staff"
+  },
+  "m35.kind.content": {
+    "message": "Content",
+    "description": "Learning step using course material"
+  },
+  "m35.kind.test": {
+    "message": "Test",
+    "description": "Learning step with a test"
+  },
+  "m35.kind.practice": {
+    "message": "Practice",
+    "description": "Learning step for practice"
+  },
+  "m35.kind.assignment": {
+    "message": "Assignment",
+    "description": "Learning step with an assignment"
+  },
+  "m35.kind.liveSession": {
+    "message": "Live session",
+    "description": "Learning step with a live session"
+  },
+  "m35.status.locked": {
+    "message": "Locked",
+    "description": "Unavailable learning step"
+  },
+  "m35.status.available": {
+    "message": "Available",
+    "description": "Available learning step"
+  },
+  "m35.status.done": {
+    "message": "Done",
+    "description": "Completed learning step"
+  },
+  "m35.status.skipped": {
+    "message": "Skipped",
+    "description": "Skipped learning step"
+  },
+  "m35.settings.enabled": {
+    "message": "Enable the AI tutor",
+    "description": "Tutor on/off checkbox"
+  },
+  "m35.settings.mode": {
+    "message": "Tutor mode",
+    "description": "Teaching style selection"
+  },
+  "m35.settings.audience": {
+    "message": "Audience",
+    "description": "Learner age group selection"
+  },
+  "m35.settings.sources": {
+    "message": "Published sources",
+    "description": "Published materials the tutor may use"
+  },
+  "m35.settings.noSources": {
+    "message": "No published sources available",
+    "description": "Empty source list"
+  },
+  "m35.settings.removeUnavailable": {
+    "message": "Remove unavailable sources",
+    "description": "Remove previously selected sources missing from the published list"
+  },
+  "m35.settings.limit": {
+    "message": "Daily message limit",
+    "description": "Maximum messages per day"
+  },
+  "m35.settings.visibility": {
+    "message": "Allow staff to read new session transcripts",
+    "description": "Visibility checkbox for future sessions"
+  },
+  "m35.settings.empty": {
+    "message": "Choose settings to set up this tutor.",
+    "description": "First-time settings form"
+  },
+  "m35.settings.invalid": {
+    "message": "Check this field and try again.",
+    "description": "Field-level validation error"
+  },
+  "m35.settings.offline": {
+    "message": "Saving settings needs a connection",
+    "description": "Offline notice beside disabled save"
+  },
+  "m35.settings.saved": {
+    "message": "Tutor settings saved.",
+    "description": "Confirmation after a successful save"
+  },
+  "m35.settings.conflict": {
+    "message": "AI is switched off for your institution",
+    "description": "Reason that enabling the tutor was rejected"
+  },
+  "m35.mode.hintsOnly": {
+    "message": "Hints only",
+    "description": "Tutor gives hints"
+  },
+  "m35.mode.explain": {
+    "message": "Explain",
+    "description": "Tutor provides explanations"
+  },
+  "m35.mode.socratic": {
+    "message": "Guiding questions",
+    "description": "Socratic tutor mode"
+  },
+  "m35.audience.children": {
+    "message": "Children",
+    "description": "Age profile for children"
+  },
+  "m35.audience.teens": {
+    "message": "Teens",
+    "description": "Age profile for teens"
+  },
+  "m35.audience.adults": {
+    "message": "Adults",
+    "description": "Age profile for adults"
+  },
+  "m35.sessions.private": {
+    "message": "This transcript is private",
+    "description": "Privacy notice for an inaccessible transcript"
+  },
+  "m35.sessions.noMessages": {
+    "message": "No messages in this session",
+    "description": "Empty transcript"
+  },
+  "m35.sessions.empty": {
+    "message": "No tutor sessions yet",
+    "description": "Empty session list"
+  },
+  "m35.sessions.flagged": {
+    "message": "Flagged for review",
+    "description": "Session needs designated review"
+  },
+  "m35.sessions.started": {
+    "message": "Started {time}",
+    "description": "Session start date and time"
+  },
+  "m35.sessions.ended": {
+    "message": "Ended {time}",
+    "description": "Session end date and time"
+  },
+  "m35.sessions.open": {
+    "message": "Session in progress",
+    "description": "Session has no end time yet"
+  },
+  "m35.sessions.count": {
+    "message": "Messages {count}",
+    "description": "Number of messages in a session"
+  },
+  "m35.sessions.show": {
+    "message": "Open transcript",
+    "description": "Expand the selected session"
+  },
+  "m35.sessions.hide": {
+    "message": "Close transcript",
+    "description": "Collapse the selected session"
+  },
+  "m35.sessions.sources": {
+    "message": "Cited sources",
+    "description": "Material cited by an AI answer"
+  },
+  "m35.sessions.sourceNumber": {
+    "message": "Source {number, number}",
+    "description": "Numbered citation when its source has no display label"
+  },
   "m35.permission.tutorManage": {
     "message": "Manage AI tutor settings",
     "description": "Permission description: Manage settings for the AI tutor."
