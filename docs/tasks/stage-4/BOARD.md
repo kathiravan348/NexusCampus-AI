@@ -66,7 +66,7 @@
 | NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | done | Codex | 271, 230, 270 |
 | NEX-232 | M35 AI tutor & learning paths screens: mastery, paths, tutor settings, session transcripts | C | changes-requested | Codex | 231, 272 |
 | NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | planned | — | 224, 232, 273 |
-| NEX-234 | M37 Early years (offline L2, mobile first) | C | draft | — | 224, 233, 274 |
+| NEX-234 | M37 early years diary screens: a child's day, record an entry offline (L2, mobile first) | C | planned | — | 224, 233, 274 |
 | NEX-235 | M38 Special education & inclusion | C | draft | — | 224, 234, 275 |
 | NEX-236 | M91 Media, portfolios & learning evidence (guardian media opt-out) | C | draft | — | 224, 235, 276 |
 | NEX-237 | M46 Learning analytics & early warning (reasons shown, human action) | C | draft | — | 224, 236, 277 |
