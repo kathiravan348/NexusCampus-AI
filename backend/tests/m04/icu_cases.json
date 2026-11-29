@@ -388,6 +388,10 @@
     "valid": true
   },
   {
+    "text": "AI is switched off for your institution",
+    "valid": true
+  },
+  {
     "text": "AI never reads this data.",
     "valid": true
   },
@@ -413,6 +417,10 @@
   },
   {
     "text": "AI suggestion",
+    "valid": true
+  },
+  {
+    "text": "AI tutor and learning paths",
     "valid": true
   },
   {
@@ -505,6 +513,14 @@
   },
   {
     "text": "AI அம்சங்கள்",
+    "valid": true
+  },
+  {
+    "text": "AI ஆசிரியரும் கற்றல் பாதைகளும்",
+    "valid": true
+  },
+  {
+    "text": "AI ஆசிரியரை இயக்கவும்",
     "valid": true
   },
   {
@@ -712,6 +728,10 @@
     "valid": true
   },
   {
+    "text": "Adaptive learning path",
+    "valid": true
+  },
+  {
     "text": "Add a language…",
     "valid": true
   },
@@ -824,6 +844,10 @@
     "valid": true
   },
   {
+    "text": "Adults",
+    "valid": true
+  },
+  {
     "text": "After close",
     "valid": true
   },
@@ -885,6 +909,10 @@
   },
   {
     "text": "Allow AI for safeguarding",
+    "valid": true
+  },
+  {
+    "text": "Allow staff to read new session transcripts",
     "valid": true
   },
   {
@@ -1196,6 +1224,10 @@
     "valid": true
   },
   {
+    "text": "Audience",
+    "valid": true
+  },
+  {
     "text": "Audio",
     "valid": true
   },
@@ -1233,6 +1265,10 @@
   },
   {
     "text": "Auto-submitted",
+    "valid": true
+  },
+  {
+    "text": "Available",
     "valid": true
   },
   {
@@ -1568,6 +1604,10 @@
     "valid": true
   },
   {
+    "text": "Check this field and try again.",
+    "valid": true
+  },
+  {
     "text": "Check this page",
     "valid": true
   },
@@ -1632,6 +1672,10 @@
     "valid": true
   },
   {
+    "text": "Choose a course space to explore progress and suggested next steps.",
+    "valid": true
+  },
+  {
     "text": "Choose a file",
     "valid": true
   },
@@ -1664,6 +1708,10 @@
     "valid": true
   },
   {
+    "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
     "text": "Choose two different academic years.",
     "valid": true
   },
@@ -1677,6 +1725,10 @@
   },
   {
     "text": "Choose…",
+    "valid": true
+  },
+  {
+    "text": "Cited sources",
     "valid": true
   },
   {
@@ -1721,6 +1773,10 @@
   },
   {
     "text": "Close notification",
+    "valid": true
+  },
+  {
+    "text": "Close transcript",
     "valid": true
   },
   {
@@ -2040,6 +2096,10 @@
     "valid": true
   },
   {
+    "text": "Course space",
+    "valid": true
+  },
+  {
     "text": "Course space sections",
     "valid": true
   },
@@ -2165,6 +2225,10 @@
   },
   {
     "text": "Daily briefing",
+    "valid": true
+  },
+  {
+    "text": "Daily message limit",
     "valid": true
   },
   {
@@ -2329,6 +2393,10 @@
   },
   {
     "text": "Detected format: {format}",
+    "valid": true
+  },
+  {
+    "text": "Developing",
     "valid": true
   },
   {
@@ -2648,6 +2716,14 @@
     "valid": true
   },
   {
+    "text": "Emerging",
+    "valid": true
+  },
+  {
+    "text": "Enable the AI tutor",
+    "valid": true
+  },
+  {
     "text": "Enabled",
     "valid": true
   },
@@ -2920,6 +2996,10 @@
     "valid": true
   },
   {
+    "text": "Evidence count {count}",
+    "valid": true
+  },
+  {
     "text": "Exam",
     "valid": true
   },
@@ -2953,6 +3033,10 @@
   },
   {
     "text": "Expires on {date}",
+    "valid": true
+  },
+  {
+    "text": "Explain",
     "valid": true
   },
   {
@@ -3136,6 +3220,10 @@
     "valid": true
   },
   {
+    "text": "Flagged for review",
+    "valid": true
+  },
+  {
     "text": "Flagged questions: {count, number}",
     "valid": true
   },
@@ -3308,6 +3396,10 @@
     "valid": true
   },
   {
+    "text": "Guiding questions",
+    "valid": true
+  },
+  {
     "text": "Hall",
     "valid": true
   },
@@ -3385,6 +3477,10 @@
   },
   {
     "text": "Hijri (Umm al-Qura)",
+    "valid": true
+  },
+  {
+    "text": "Hints only",
     "valid": true
   },
   {
@@ -3908,6 +4004,10 @@
     "valid": true
   },
   {
+    "text": "Learner {number, number}",
+    "valid": true
+  },
+  {
     "text": "Learner {roll}",
     "valid": true
   },
@@ -3921,6 +4021,10 @@
   },
   {
     "text": "Learning package",
+    "valid": true
+  },
+  {
+    "text": "Learning paths",
     "valid": true
   },
   {
@@ -4045,6 +4149,10 @@
   },
   {
     "text": "Live preview",
+    "valid": true
+  },
+  {
+    "text": "Live session",
     "valid": true
   },
   {
@@ -4272,6 +4380,14 @@
     "valid": true
   },
   {
+    "text": "Mastered",
+    "valid": true
+  },
+  {
+    "text": "Mastery",
+    "valid": true
+  },
+  {
     "text": "Max {max}",
     "valid": true
   },
@@ -4369,6 +4485,10 @@
   },
   {
     "text": "Messages could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Messages {count}",
     "valid": true
   },
   {
@@ -4804,6 +4924,10 @@
     "valid": true
   },
   {
+    "text": "No course spaces available",
+    "valid": true
+  },
+  {
     "text": "No course spaces yet",
     "valid": true
   },
@@ -4952,6 +5076,10 @@
     "valid": true
   },
   {
+    "text": "No learning paths yet",
+    "valid": true
+  },
+  {
     "text": "No ledger accounts yet.",
     "valid": true
   },
@@ -4961,6 +5089,10 @@
   },
   {
     "text": "No limit",
+    "valid": true
+  },
+  {
+    "text": "No mastery records yet",
     "valid": true
   },
   {
@@ -4977,6 +5109,10 @@
   },
   {
     "text": "No message threads yet",
+    "valid": true
+  },
+  {
+    "text": "No messages in this session",
     "valid": true
   },
   {
@@ -5073,6 +5209,10 @@
   },
   {
     "text": "No provider access has been granted.",
+    "valid": true
+  },
+  {
+    "text": "No published sources available",
     "valid": true
   },
   {
@@ -5173,6 +5313,10 @@
   },
   {
     "text": "No transform",
+    "valid": true
+  },
+  {
+    "text": "No tutor sessions yet",
     "valid": true
   },
   {
@@ -5473,6 +5617,10 @@
   },
   {
     "text": "Open menu",
+    "valid": true
+  },
+  {
+    "text": "Open transcript",
     "valid": true
   },
   {
@@ -6052,6 +6200,10 @@
     "valid": true
   },
   {
+    "text": "Published sources",
+    "valid": true
+  },
+  {
     "text": "Published {date}",
     "valid": true
   },
@@ -6301,6 +6453,10 @@
   },
   {
     "text": "Remove this block from the lesson?",
+    "valid": true
+  },
+  {
+    "text": "Remove unavailable sources",
     "valid": true
   },
   {
@@ -6736,6 +6892,10 @@
     "valid": true
   },
   {
+    "text": "Saving settings needs a connection",
+    "valid": true
+  },
+  {
     "text": "Saving…",
     "valid": true
   },
@@ -6761,6 +6921,10 @@
   },
   {
     "text": "School stage",
+    "valid": true
+  },
+  {
+    "text": "Score {score}",
     "valid": true
   },
   {
@@ -6817,6 +6981,10 @@
   },
   {
     "text": "Sections",
+    "valid": true
+  },
+  {
+    "text": "Secure",
     "valid": true
   },
   {
@@ -6976,6 +7144,10 @@
     "valid": true
   },
   {
+    "text": "Session in progress",
+    "valid": true
+  },
+  {
     "text": "Session not found",
     "valid": true
   },
@@ -7097,6 +7269,10 @@
   },
   {
     "text": "Source",
+    "valid": true
+  },
+  {
+    "text": "Source {number, number}",
     "valid": true
   },
   {
@@ -7464,7 +7640,15 @@
     "valid": true
   },
   {
+    "text": "Teacher-assigned path",
+    "valid": true
+  },
+  {
     "text": "Teachers",
+    "valid": true
+  },
+  {
+    "text": "Teens",
     "valid": true
   },
   {
@@ -7876,6 +8060,10 @@
     "valid": true
   },
   {
+    "text": "This transcript is private",
+    "valid": true
+  },
+  {
     "text": "This user has no roles yet.",
     "valid": true
   },
@@ -8084,6 +8272,22 @@
     "valid": true
   },
   {
+    "text": "Tutor mode",
+    "valid": true
+  },
+  {
+    "text": "Tutor sessions",
+    "valid": true
+  },
+  {
+    "text": "Tutor settings",
+    "valid": true
+  },
+  {
+    "text": "Tutor settings saved.",
+    "valid": true
+  },
+  {
     "text": "Type",
     "valid": true
   },
@@ -8169,6 +8373,10 @@
   },
   {
     "text": "Update on-brand ({onBrand}) and brand-primary-text ({brandText}) so buttons and links pass contrast checks.",
+    "valid": true
+  },
+  {
+    "text": "Updated {time}",
     "valid": true
   },
   {
@@ -8393,6 +8601,10 @@
   },
   {
     "text": "View learner records",
+    "valid": true
+  },
+  {
+    "text": "View mastery, learning paths and tutor sessions.",
     "valid": true
   },
   {
@@ -9868,7 +10080,19 @@
     "valid": true
   },
   {
+    "text": "{time} को अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "{time} को जाँचा गया",
+    "valid": true
+  },
+  {
+    "text": "{time} को शुरू हुआ",
+    "valid": true
+  },
+  {
+    "text": "{time} को समाप्त हुआ",
     "valid": true
   },
   {
@@ -10204,11 +10428,19 @@
     "valid": true
   },
   {
+    "text": "अनुकूली सीखने का पथ",
+    "valid": true
+  },
+  {
     "text": "अनुत्तरित",
     "valid": true
   },
   {
     "text": "अनुत्तरित प्रश्न: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "अनुपलब्ध स्रोत हटाएँ",
     "valid": true
   },
   {
@@ -10460,6 +10692,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई ट्यूटर सत्र नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई निगरानी सत्र नहीं है",
     "valid": true
   },
@@ -10564,11 +10800,19 @@
     "valid": true
   },
   {
+    "text": "अभी कोई सीखने का पथ नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी जमा नहीं हुआ",
     "valid": true
   },
   {
     "text": "अभी तक वर्षांत कक्षा परिवर्तन की कोई प्रक्रिया नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी दक्षता का कोई रिकॉर्ड नहीं है",
     "valid": true
   },
   {
@@ -10912,6 +11156,10 @@
     "valid": true
   },
   {
+    "text": "आपके संस्थान में एआई बंद है",
+    "valid": true
+  },
+  {
     "text": "आपके सभी बच्चों का कुल योग",
     "valid": true
   },
@@ -11028,6 +11276,10 @@
     "valid": true
   },
   {
+    "text": "आरंभिक",
+    "valid": true
+  },
+  {
     "text": "आरामदायक",
     "valid": true
   },
@@ -11137,6 +11389,10 @@
   },
   {
     "text": "इस चेतावनी को मान्य ठहराने के लिए एक टिप्पणी दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "इस ट्यूटर को सेट अप करने के लिए सेटिंग्स चुनें।",
     "valid": true
   },
   {
@@ -11304,6 +11560,10 @@
     "valid": true
   },
   {
+    "text": "इस सत्र में कोई संदेश नहीं है",
+    "valid": true
+  },
+  {
     "text": "इस सप्ताह की अनुपस्थितियाँ",
     "valid": true
   },
@@ -11428,6 +11688,10 @@
     "valid": true
   },
   {
+    "text": "उद्धृत स्रोत",
+    "valid": true
+  },
+  {
     "text": "उन्होंने क्या किया",
     "valid": true
   },
@@ -11492,6 +11756,10 @@
     "valid": true
   },
   {
+    "text": "उपलब्ध",
+    "valid": true
+  },
+  {
     "text": "उपलब्ध अंक: {points}",
     "valid": true
   },
@@ -11537,6 +11805,18 @@
   },
   {
     "text": "एंटरप्राइज़ संस्करण",
+    "valid": true
+  },
+  {
+    "text": "एआई",
+    "valid": true
+  },
+  {
+    "text": "एआई ट्यूटर और सीखने के पथ",
+    "valid": true
+  },
+  {
+    "text": "एआई ट्यूटर चालू करें",
     "valid": true
   },
   {
@@ -11984,6 +12264,10 @@
     "valid": true
   },
   {
+    "text": "किशोर",
+    "valid": true
+  },
+  {
     "text": "किश्तें",
     "valid": true
   },
@@ -12117,6 +12401,10 @@
   },
   {
     "text": "केवल फ़ील्ड के नाम दर्ज होते हैं, मान कभी नहीं।",
+    "valid": true
+  },
+  {
+    "text": "केवल संकेत",
     "valid": true
   },
   {
@@ -12268,7 +12556,15 @@
     "valid": true
   },
   {
+    "text": "कोई पाठ्यक्रम स्थान उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई पुनर्मूल्यांकन अनुरोध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई प्रकाशित स्रोत उपलब्ध नहीं है",
     "valid": true
   },
   {
@@ -13060,6 +13356,22 @@
     "valid": true
   },
   {
+    "text": "ट्यूटर मोड",
+    "valid": true
+  },
+  {
+    "text": "ट्यूटर सत्र",
+    "valid": true
+  },
+  {
+    "text": "ट्यूटर सेटिंग्स",
+    "valid": true
+  },
+  {
+    "text": "ट्यूटर सेटिंग्स सहेजी गईं।",
+    "valid": true
+  },
+  {
     "text": "ट्राइमेस्टर",
     "valid": true
   },
@@ -13292,6 +13604,14 @@
     "valid": true
   },
   {
+    "text": "दक्षता",
+    "valid": true
+  },
+  {
+    "text": "दक्षता, सीखने के पथ और ट्यूटर सत्र देखें।",
+    "valid": true
+  },
+  {
     "text": "दर्ज",
     "valid": true
   },
@@ -13437,6 +13757,10 @@
   },
   {
     "text": "दैनिक",
+    "valid": true
+  },
+  {
+    "text": "दैनिक संदेश सीमा",
     "valid": true
   },
   {
@@ -14088,6 +14412,10 @@
     "valid": true
   },
   {
+    "text": "पाठ्यक्रम स्थान",
+    "valid": true
+  },
+  {
     "text": "पाठ्यक्रमों पर वापस जाएँ",
     "valid": true
   },
@@ -14260,6 +14588,10 @@
     "valid": true
   },
   {
+    "text": "पूर्ण दक्षता",
+    "valid": true
+  },
+  {
     "text": "पूर्णता आवश्यक नहीं",
     "valid": true
   },
@@ -14376,7 +14708,15 @@
     "valid": true
   },
   {
+    "text": "प्रकाशित स्रोत",
+    "valid": true
+  },
+  {
     "text": "प्रक्रिया में प्रवेश आवेदन",
+    "valid": true
+  },
+  {
+    "text": "प्रगति और सुझाए गए अगले चरण देखने के लिए पाठ्यक्रम स्थान चुनें।",
     "valid": true
   },
   {
@@ -14984,6 +15324,14 @@
     "valid": true
   },
   {
+    "text": "बातचीत खोलें",
+    "valid": true
+  },
+  {
+    "text": "बातचीत बंद करें",
+    "valid": true
+  },
+  {
     "text": "बाद में",
     "valid": true
   },
@@ -15372,6 +15720,10 @@
     "valid": true
   },
   {
+    "text": "मार्गदर्शक प्रश्न",
+    "valid": true
+  },
+  {
     "text": "मिटाना लंबित",
     "valid": true
   },
@@ -15588,7 +15940,15 @@
     "valid": true
   },
   {
+    "text": "यह फ़ील्ड जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "यह बंडल हटाएँ? यह कभी नहीं भेजा जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "यह बातचीत निजी है",
     "valid": true
   },
   {
@@ -15836,6 +16196,10 @@
     "valid": true
   },
   {
+    "text": "लक्षित समूह",
+    "valid": true
+  },
+  {
     "text": "लक्ष्य",
     "valid": true
   },
@@ -15861,6 +16225,10 @@
   },
   {
     "text": "लाइव पूर्वावलोकन",
+    "valid": true
+  },
+  {
+    "text": "लाइव सत्र",
     "valid": true
   },
   {
@@ -15932,6 +16300,10 @@
     "valid": true
   },
   {
+    "text": "लॉक है",
+    "valid": true
+  },
+  {
     "text": "लॉन्च पथ: {path}",
     "valid": true
   },
@@ -15957,6 +16329,10 @@
   },
   {
     "text": "लौटाया गया",
+    "valid": true
+  },
+  {
+    "text": "वयस्क",
     "valid": true
   },
   {
@@ -16084,11 +16460,19 @@
     "valid": true
   },
   {
+    "text": "विकासशील",
+    "valid": true
+  },
+  {
     "text": "वित्त फ़ील्ड",
     "valid": true
   },
   {
     "text": "विद्यार्थी",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी {number, number}",
     "valid": true
   },
   {
@@ -16265,6 +16649,10 @@
   },
   {
     "text": "शिक्षक कार्यभार लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक द्वारा निर्धारित पथ",
     "valid": true
   },
   {
@@ -16525,6 +16913,10 @@
   },
   {
     "text": "संदेश",
+    "valid": true
+  },
+  {
+    "text": "संदेश {count}",
     "valid": true
   },
   {
@@ -16796,6 +17188,10 @@
     "valid": true
   },
   {
+    "text": "सत्र जारी है",
+    "valid": true
+  },
+  {
     "text": "सत्र नहीं मिला",
     "valid": true
   },
@@ -16881,6 +17277,10 @@
   },
   {
     "text": "समग्र टिप्पणी",
+    "valid": true
+  },
+  {
+    "text": "समझाएँ",
     "valid": true
   },
   {
@@ -16997,6 +17397,10 @@
   },
   {
     "text": "समीक्षा करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा के लिए चिह्नित",
     "valid": true
   },
   {
@@ -17148,6 +17552,10 @@
     "valid": true
   },
   {
+    "text": "साक्ष्यों की संख्या {count}",
+    "valid": true
+  },
+  {
     "text": "साप्ताहिक कक्षा समय-सारणी, कक्ष, घंटी समय-सारणी और शिक्षक कार्यभार।",
     "valid": true
   },
@@ -17157,6 +17565,10 @@
   },
   {
     "text": "साप्ताहिक समय-सारणी में एक विषय स्लॉट निर्धारित करें। कक्ष, शिक्षक और कक्षा टकराव की जाँच स्वतः होती है।",
+    "valid": true
+  },
+  {
+    "text": "सामग्री",
     "valid": true
   },
   {
@@ -17284,6 +17696,10 @@
     "valid": true
   },
   {
+    "text": "सीखने के पथ",
+    "valid": true
+  },
+  {
     "text": "सीधा संदेश",
     "valid": true
   },
@@ -17317,6 +17733,10 @@
   },
   {
     "text": "सुझाव लागू करें",
+    "valid": true
+  },
+  {
+    "text": "सुदृढ़",
     "valid": true
   },
   {
@@ -17396,6 +17816,10 @@
     "valid": true
   },
   {
+    "text": "सेटिंग्स सहेजने के लिए कनेक्शन चाहिए",
+    "valid": true
+  },
+  {
     "text": "सेमेस्टर",
     "valid": true
   },
@@ -17404,11 +17828,23 @@
     "valid": true
   },
   {
+    "text": "सौंपा गया कार्य",
+    "valid": true
+  },
+  {
     "text": "सौतेले माता-पिता",
     "valid": true
   },
   {
+    "text": "स्कोर {score}",
+    "valid": true
+  },
+  {
     "text": "स्टाफ़",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ़ को नए सत्रों की बातचीत पढ़ने दें",
     "valid": true
   },
   {
@@ -17485,6 +17921,10 @@
   },
   {
     "text": "स्रोत",
+    "valid": true
+  },
+  {
+    "text": "स्रोत {number, number}",
     "valid": true
   },
   {
@@ -17980,6 +18420,10 @@
     "valid": true
   },
   {
+    "text": "அமர்வு நடைபெறுகிறது",
+    "valid": true
+  },
+  {
     "text": "அமர்வு முடிக்கப்பட்டது.",
     "valid": true
   },
@@ -18005,6 +18449,10 @@
   },
   {
     "text": "அமைதி நேரம்",
+    "valid": true
+  },
+  {
+    "text": "அமைப்புகளைச் சேமிக்க இணைய இணைப்பு தேவை",
     "valid": true
   },
   {
@@ -18164,11 +18612,31 @@
     "valid": true
   },
   {
+    "text": "ஆசிரியர் அமர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் அமைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் அமைப்புகள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
     "text": "ஆசிரியர் பணிச்சுமை",
     "valid": true
   },
   {
     "text": "ஆசிரியர் பணிச்சுமையை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் முறை",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் வழங்கிய பாதை",
     "valid": true
   },
   {
@@ -18244,6 +18712,10 @@
     "valid": true
   },
   {
+    "text": "ஆதாரம் {number, number}",
+    "valid": true
+  },
+  {
     "text": "ஆதாரம்: {source}",
     "valid": true
   },
@@ -18285,6 +18757,10 @@
   },
   {
     "text": "ஆரம்ப ஆண்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆரம்ப நிலை",
     "valid": true
   },
   {
@@ -18480,11 +18956,19 @@
     "valid": true
   },
   {
+    "text": "இந்த அமர்வில் செய்திகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்த அறை இந்த நாளிலும் நேரத்திலும் ஏற்கனவே ஒதுக்கப்பட்டுள்ளது.",
     "valid": true
   },
   {
     "text": "இந்த அலகில் இன்னும் உள்ளடக்கங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆசிரியரை அமைக்க விருப்பங்களைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -18529,6 +19013,10 @@
   },
   {
     "text": "இந்த உரையாடல் காப்பகப்படுத்தப்பட்டது; இனி பதில்களைப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரையாடல் தனிப்பட்டது",
     "valid": true
   },
   {
@@ -18868,6 +19356,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் புலத்தைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் புலம் தேவை",
     "valid": true
   },
@@ -18885,6 +19377,10 @@
   },
   {
     "text": "இன்னும் அலகுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் ஆசிரியர் அமர்வுகள் இல்லை",
     "valid": true
   },
   {
@@ -18936,6 +19432,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் கற்றல் பாதைகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் கற்றல் விளைவு கட்டமைப்புகள் இல்லை",
     "valid": true
   },
@@ -18973,6 +19473,10 @@
   },
   {
     "text": "இன்னும் செய்திகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் தேர்ச்சிப் பதிவுகள் இல்லை",
     "valid": true
   },
   {
@@ -19348,6 +19852,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனத்தில் AI அணைக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனத்தைப் பற்றிக் கேளுங்கள். பதில்கள் உங்கள் பதிவுகளிலிருந்து AI ஆல் உருவாக்கப்படுகின்றன, எப்போதும் மூலங்களைக் காட்டும்.",
     "valid": true
   },
@@ -19540,6 +20048,14 @@
     "valid": true
   },
   {
+    "text": "உரையாடலை மூடவும்",
+    "valid": true
+  },
+  {
+    "text": "உரையாடலைத் திறக்கவும்",
+    "valid": true
+  },
+  {
     "text": "உரையாடல் கிடைக்கவில்லை",
     "valid": true
   },
@@ -19553,6 +20069,10 @@
   },
   {
     "text": "உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "உறுதியான தேர்ச்சி",
     "valid": true
   },
   {
@@ -19597,6 +20117,10 @@
   },
   {
     "text": "உள்ளடக்கத்திற்குத் திரும்புக",
+    "valid": true
+  },
+  {
+    "text": "உள்ளடக்கம்",
     "valid": true
   },
   {
@@ -20224,6 +20748,10 @@
     "valid": true
   },
   {
+    "text": "கற்பவர் {number, number}",
+    "valid": true
+  },
+  {
     "text": "கற்பவர் {roll}",
     "valid": true
   },
@@ -20233,6 +20761,10 @@
   },
   {
     "text": "கற்பவர் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "கற்பவர் குழு",
     "valid": true
   },
   {
@@ -20297,6 +20829,10 @@
   },
   {
     "text": "கற்றல் தொகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "கற்றல் பாதைகள்",
     "valid": true
   },
   {
@@ -20580,6 +21116,14 @@
     "valid": true
   },
   {
+    "text": "கிடைக்காத ஆதாரங்களை நீக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கிடைக்கிறது",
+    "valid": true
+  },
+  {
     "text": "கிரெகோரியன்",
     "valid": true
   },
@@ -20681,6 +21225,10 @@
   },
   {
     "text": "குறிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "குறிப்புகள் மட்டும்",
     "valid": true
   },
   {
@@ -21088,6 +21636,10 @@
     "valid": true
   },
   {
+    "text": "சான்றுகளின் எண்ணிக்கை {count}",
+    "valid": true
+  },
+  {
     "text": "சாளரக் கவனம் மாறியது",
     "valid": true
   },
@@ -21289,6 +21841,10 @@
   },
   {
     "text": "செய்திகள் & அறிவிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "செய்திகள் {count}",
     "valid": true
   },
   {
@@ -21557,6 +22113,10 @@
   },
   {
     "text": "தகவமைப்பு",
+    "valid": true
+  },
+  {
+    "text": "தகவமைப்புக் கற்றல் பாதை",
     "valid": true
   },
   {
@@ -21852,6 +22412,10 @@
     "valid": true
   },
   {
+    "text": "தினசரி செய்தி வரம்பு",
+    "valid": true
+  },
+  {
     "text": "திருத்தத்திற்குத் திருப்பி அனுப்பவும்",
     "valid": true
   },
@@ -21992,7 +22556,15 @@
     "valid": true
   },
   {
+    "text": "தேர்ச்சி",
+    "valid": true
+  },
+  {
     "text": "தேர்ச்சி மதிப்பெண்",
+    "valid": true
+  },
+  {
+    "text": "தேர்ச்சி, கற்றல் பாதைகள் மற்றும் ஆசிரியர் அமர்வுகளைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -22237,6 +22809,10 @@
   },
   {
     "text": "தொடங்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தொடங்கிய நேரம் {time}",
     "valid": true
   },
   {
@@ -22808,6 +23384,10 @@
     "valid": true
   },
   {
+    "text": "நேரலை அமர்வு",
+    "valid": true
+  },
+  {
     "text": "நேரலை வகுப்பு",
     "valid": true
   },
@@ -23073,6 +23653,10 @@
   },
   {
     "text": "பணியைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பதின்பருவத்தினர்",
     "valid": true
   },
   {
@@ -23572,6 +24156,14 @@
     "valid": true
   },
   {
+    "text": "பாடவெளி",
+    "valid": true
+  },
+  {
+    "text": "பாடவெளிகள் எதுவும் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "பாடவேளை",
     "valid": true
   },
@@ -23696,6 +24288,10 @@
     "valid": true
   },
   {
+    "text": "புதிய அமர்வுகளின் உரையாடல்களைப் பணியாளர்கள் படிக்க அனுமதிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "புதிய அறிவிப்பு",
     "valid": true
   },
@@ -23725,6 +24321,10 @@
   },
   {
     "text": "புதியது",
+    "valid": true
+  },
+  {
+    "text": "புதுப்பித்த நேரம் {time}",
     "valid": true
   },
   {
@@ -23781,6 +24381,10 @@
   },
   {
     "text": "பெரிய எழுத்துகள், எண்கள் மற்றும் இணைப்புக்கோடுகள் (அதிகபட்சம் 16 எழுத்துகள்).",
+    "valid": true
+  },
+  {
+    "text": "பெரியவர்கள்",
     "valid": true
   },
   {
@@ -23944,6 +24548,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வுக்குக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -23977,6 +24585,10 @@
   },
   {
     "text": "மதிப்பெண்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் {score}",
     "valid": true
   },
   {
@@ -24344,6 +24956,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த நேரம் {time}",
+    "valid": true
+  },
+  {
     "text": "முடிந்த பிறகு",
     "valid": true
   },
@@ -24472,6 +25088,10 @@
     "valid": true
   },
   {
+    "text": "முன்னேற்றத்தையும் பரிந்துரைக்கப்பட்ட அடுத்த படிகளையும் பார்க்க ஒரு பாடவெளியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முன்னோட்ட",
     "valid": true
   },
@@ -24540,6 +25160,10 @@
     "valid": true
   },
   {
+    "text": "முழுத் தேர்ச்சி",
+    "valid": true
+  },
+  {
     "text": "முழுப் பெயரைப் பிரி",
     "valid": true
   },
@@ -24585,6 +25209,10 @@
   },
   {
     "text": "மேனிஃபெஸ்ட் ஐடி: {id}",
+    "valid": true
+  },
+  {
+    "text": "மேற்கோள் ஆதாரங்கள்",
     "valid": true
   },
   {
@@ -24984,6 +25612,10 @@
     "valid": true
   },
   {
+    "text": "வளர்ந்து வருகிறது",
+    "valid": true
+  },
+  {
     "text": "வளர்ப்புப் பராமரிப்பாளர்",
     "valid": true
   },
@@ -25085,6 +25717,10 @@
   },
   {
     "text": "வழி",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டும் கேள்விகள்",
     "valid": true
   },
   {
@@ -25324,6 +25960,10 @@
     "valid": true
   },
   {
+    "text": "விளக்கமளித்தல்",
+    "valid": true
+  },
+  {
     "text": "விளையாட்டு",
     "valid": true
   },
@@ -25365,6 +26005,14 @@
   },
   {
     "text": "வெளியிடப்படாதது",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட ஆதாரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட ஆதாரங்கள் இல்லை",
     "valid": true
   },
   {

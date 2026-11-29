@@ -55,20 +55,39 @@ function outcomesOfSpace(tenantId: string, courseSpaceId: string): Set<string> {
 
 function m35Access(viewer: Viewer) {
   const { tenantId, personId, permissions } = viewer;
-  const all = permissions.has("m35.tutor.manage");
   const staffIds = new Set(
     ofTenant(mockDb.roleProfiles, tenantId)
       .filter((row) => row.kind === "staff" && row.personId === personId)
       .map((row) => row.id),
   );
-  const spaces = ofTenant(mockDb.courseSpaces, tenantId).filter(
+  const learners = ofTenant(mockDb.learners, tenantId);
+  const ownIds = new Set(learners.filter((row) => row.personId === personId).map((row) => row.id));
+  const all = permissions.has("m35.tutor.manage") && (ownIds.size === 0 || staffIds.size > 0);
+  const tenantSpaces = ofTenant(mockDb.courseSpaces, tenantId);
+  const staffSpaces = tenantSpaces.filter(
     (space) => all || space.staffProfileIds.some((id) => staffIds.has(id)),
   );
-  const spaceIds = new Set(spaces.map((space) => space.id));
-  const spaceById = (id: string | undefined) => found(spaces.find((space) => space.id === id));
   const learnerIds = all
-    ? new Set(ofTenant(mockDb.learners, tenantId).map((row) => row.id))
-    : learnersOfSpaces(tenantId, spaces);
+    ? new Set(learners.map((row) => row.id))
+    : learnersOfSpaces(tenantId, staffSpaces);
+  for (const id of ownIds) learnerIds.add(id);
+
+  // Transcript lists and messages retain their staff-space scope.
+  const spaceIds = new Set(staffSpaces.map((space) => space.id));
+  const enrolments = ofTenant(mockDb.enrolments, tenantId).filter(
+    (row) => ownIds.has(row.learnerId) && row.status === "active",
+  );
+  const spaces = tenantSpaces.filter(
+    (space) =>
+      spaceIds.has(space.id) ||
+      enrolments.some(
+        (row) =>
+          row.classGroupId !== null &&
+          space.classGroupIds.includes(row.classGroupId) &&
+          (space.academicYearId === null || space.academicYearId === row.academicYearId),
+      ),
+  );
+  const spaceById = (id: string | undefined) => found(spaces.find((space) => space.id === id));
   const checkLearner = (id: string) => {
     if (!learnerIds.has(id)) throw new ApiFailure("not_found");
   };

@@ -6,7 +6,6 @@ import {
   TutorSettingsSchema,
   pageSchema,
   type CourseSpace,
-  type TutorSettingsInput,
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER, permissionsOf } from "../context";
@@ -23,7 +22,7 @@ function get(path: string, userId: string = USER.rvHelen, tenantId: string = ten
   });
 }
 
-const tutorInput: TutorSettingsInput = {
+const tutorInput = {
   enabled: false,
   mode: "socratic",
   audience: "teens",
@@ -61,13 +60,8 @@ function signInAs(personId: string, role: SystemRoleKey) {
 }
 
 function teacherOf(own: CourseSpace, other: CourseSpace) {
-  return mockDb.roleProfiles.find(
-    (row) =>
-      row.tenantId === tenant &&
-      row.kind === "staff" &&
-      own.staffProfileIds.includes(row.id) &&
-      !other.staffProfileIds.includes(row.id),
-  )!;
+  const id = own.staffProfileIds.find((profile) => !other.staffProfileIds.includes(profile));
+  return mockDb.roleProfiles.find((profile) => profile.tenantId === tenant && profile.id === id)!;
 }
 
 function riverside() {
@@ -82,10 +76,35 @@ function riverside() {
     (row) => row.tenantId === tenant && row.outcomeIds.includes(ellaMastery.outcomeId),
   )!;
   const ellaSpace = mockDb.courseSpaces.find((row) => row.id === ellaModule.courseSpaceId)!;
-  return { mastery, path, miaMastery, ellaMastery, settings, session, miaSpace, ellaSpace };
+  const tutor = `/course-spaces/${miaSpace.id}/tutor`;
+  const messages = `/tutor-sessions/${session.id}/messages`;
+  const staffReads = [tutor, "/tutor-sessions", messages];
+  const space = `courseSpaceId=${miaSpace.id}`;
+  const learner = `learnerId=${path.learnerId}`;
+  const filtered = [
+    `/mastery?${learner}`,
+    `/mastery?${space}`,
+    `/learning-paths?${learner}`,
+    tutor,
+    `/tutor-sessions?${space}`,
+    messages,
+  ] as const;
+  return {
+    mastery,
+    path,
+    miaMastery,
+    ellaMastery,
+    settings,
+    session,
+    miaSpace,
+    ellaSpace,
+    staffReads,
+    filtered,
+  };
 }
 
-async function parse<T>(response: Response, schema: Parser<T>): Promise<T> {
+async function parse<T>(request: Promise<Response>, schema: Parser<T>): Promise<T> {
+  const response = await request;
   expect(response.status).toBe(200);
   return schema.parse(await response.json());
 }
@@ -103,48 +122,65 @@ afterAll(() => server.close());
 
 describe("M35 read handlers", () => {
   it("serves all M35 endpoints to an admin", async () => {
-    const { mastery, path, miaMastery, settings, session, miaSpace } = riverside();
-    const tutorPath = `/course-spaces/${miaSpace.id}/tutor`;
-    const paths = await parse(await get(`/learning-paths?learnerId=${path.learnerId}`), PathPage);
-    const sessionPath = `/tutor-sessions?courseSpaceId=${miaSpace.id}`;
-    const sessions = await parse(await get(sessionPath), SessionPage);
-    expect(await parse(await get(tutorPath), TutorSettingsSchema)).toEqual(settings);
-    expect(paths.items).toEqual([path]);
-    expect(sessions.items).toEqual([session]);
-    expect((await parse(await get("/mastery"), MasteryPage)).items).toEqual(mastery);
-    for (const query of [`learnerId=${miaMastery.learnerId}`, `courseSpaceId=${miaSpace.id}`]) {
-      const filtered = await parse(await get(`/mastery?${query}`), MasteryPage);
-      expect(filtered.items).toEqual([miaMastery]);
+    const { mastery, path, miaMastery, settings, session, filtered } = riverside();
+    const [byLearner, bySpace, paths, tutor, sessions, transcript] = filtered;
+    expect(await parse(get(tutor), TutorSettingsSchema)).toEqual(settings);
+    expect((await parse(get(paths), PathPage)).items).toEqual([path]);
+    expect((await parse(get(sessions), SessionPage)).items).toEqual([session]);
+    expect((await parse(get("/mastery"), MasteryPage)).items).toEqual(mastery);
+    for (const route of [byLearner, bySpace]) {
+      expect((await parse(get(route), MasteryPage)).items).toEqual([miaMastery]);
     }
-    const messages = await parse(await get(`/tutor-sessions/${session.id}/messages`), MessagePage);
+    const messages = await parse(get(transcript), MessagePage);
     expect(messages.total).toBe(2);
     expect(messages.items[1]?.role).toBe("tutor");
   });
 
-  it("limits a teacher to own spaces and denies tutor settings and transcripts", async () => {
-    const { path, miaMastery, ellaMastery, session, miaSpace, ellaSpace } = riverside();
-    const staff = teacherOf(miaSpace, ellaSpace);
-    mockDb.learningPaths.push({
-      ...path,
-      id: "lpa-rv-ella",
-      learnerId: ellaMastery.learnerId,
-      courseSpaceId: ellaSpace.id,
-    });
-    signInAs(staff.personId, "teacher");
-
-    for (const route of ["/mastery", `/mastery?courseSpaceId=${miaSpace.id}`]) {
-      expect((await parse(await get(route), MasteryPage)).items).toEqual([miaMastery]);
-    }
-    expect((await get(`/mastery?courseSpaceId=${ellaSpace.id}`)).status).toBe(404);
-    expect((await get(`/mastery?learnerId=${ellaMastery.learnerId}`)).status).toBe(404);
-    const paths = await parse(await get("/learning-paths"), PathPage);
-    expect(paths.items).toEqual([path]);
-    expect((await get(`/learning-paths?learnerId=${ellaMastery.learnerId}`)).status).toBe(404);
-    await expectError(await put(miaSpace.id), 403, "forbidden");
-    await expectError(await get(`/course-spaces/${miaSpace.id}/tutor`), 403, "forbidden");
-    await expectError(await get("/tutor-sessions"), 403, "forbidden");
-    await expectError(await get(`/tutor-sessions/${session.id}/messages`), 403, "forbidden");
-  });
+  it.each(["teacher", "learner"] as const)(
+    "scopes a %s to permitted mastery and paths",
+    async (role) => {
+      const { path, miaMastery, ellaMastery, staffReads, miaSpace, ellaSpace, filtered } =
+        riverside();
+      const other = ellaMastery.learnerId;
+      mockDb.learningPaths.push({
+        ...path,
+        id: "lpa-rv-ella",
+        learnerId: other,
+        courseSpaceId: ellaSpace.id,
+      });
+      if (role === "teacher") {
+        signInAs(teacherOf(miaSpace, ellaSpace).personId, role);
+      } else {
+        const learner = mockDb.learners.find((row) => row.id === path.learnerId)!;
+        signInAs(learner.personId, role);
+        mockDb.roles
+          .find((r) => r.id === roleId(tenant, role))!
+          .permissions.push("m35.mastery.read");
+        const own = mockDb.enrolments.find(
+          (e) =>
+            e.learnerId === learner.id &&
+            e.classGroupId !== null &&
+            miaSpace.classGroupIds.includes(e.classGroupId),
+        )!;
+        mockDb.enrolments.push({ ...own, id: "enr-classmate", learnerId: other });
+      }
+      const [byLearner, bySpace, paths] = filtered;
+      for (const route of ["/mastery", bySpace, byLearner]) {
+        expect((await parse(get(route), MasteryPage)).items).toEqual([miaMastery]);
+      }
+      for (const route of ["/learning-paths", paths]) {
+        expect((await parse(get(route), PathPage)).items).toEqual([path]);
+      }
+      expect((await get(`/mastery?courseSpaceId=${ellaSpace.id}`)).status).toBe(404);
+      for (const route of ["/mastery", "/learning-paths"]) {
+        await expectError(await get(`${route}?learnerId=${other}`), 404, "not_found");
+      }
+      await expectError(await put(miaSpace.id), 403, "forbidden");
+      for (const route of staffReads) {
+        await expectError(await get(route), 403, "forbidden");
+      }
+    },
+  );
 
   it("scopes transcripts to staff spaces and enforces transcript visibility", async () => {
     const { ellaMastery, session, miaSpace, ellaSpace } = riverside();
@@ -153,11 +189,8 @@ describe("M35 read handlers", () => {
       (row) =>
         row.tenantId === TENANT.northbridge && permissionsOf(row.id).has("m35.transcript.read"),
     )!;
-    const flaggedMessages = await parse(
-      await get(`/tutor-sessions/${nbSession.id}/messages`, nbAdmin.id, TENANT.northbridge),
-      MessagePage,
-    );
-    expect(flaggedMessages.total).toBe(4);
+    const flagged = get(`/tutor-sessions/${nbSession.id}/messages`, nbAdmin.id, TENANT.northbridge);
+    expect((await parse(flagged, MessagePage)).total).toBe(4);
     session.transcriptsVisibleToStaff = false;
     await expectError(await get(`/tutor-sessions/${session.id}/messages`), 403, "forbidden");
     session.transcriptsVisibleToStaff = true;
@@ -171,27 +204,18 @@ describe("M35 read handlers", () => {
     signInAs(teacherOf(miaSpace, ellaSpace).personId, "teacher");
     const teacherRole = mockDb.roles.find((row) => row.id === roleId(tenant, "teacher"))!;
     teacherRole.permissions.push("m35.transcript.read");
-    const sessions = await parse(await get("/tutor-sessions"), SessionPage);
+    const sessions = await parse(get("/tutor-sessions"), SessionPage);
     expect(sessions.items).toEqual([session]);
     expect((await get(`/tutor-sessions?courseSpaceId=${ellaSpace.id}`)).status).toBe(404);
-    const ownMessages = await parse(
-      await get(`/tutor-sessions/${session.id}/messages`),
-      MessagePage,
-    );
+    const ownMessages = await parse(get(`/tutor-sessions/${session.id}/messages`), MessagePage);
     expect(ownMessages.total).toBe(2);
     expect((await get(`/tutor-sessions/${ellaSession.id}/messages`)).status).toBe(404);
   });
 
   it("denies learners and guardians on every M35 endpoint", async () => {
-    const { miaMastery, session, miaSpace } = riverside();
+    const { miaMastery, miaSpace, staffReads } = riverside();
     const learner = mockDb.learners.find((row) => row.id === miaMastery.learnerId)!;
-    const routes = [
-      "/mastery",
-      "/learning-paths",
-      `/course-spaces/${miaSpace.id}/tutor`,
-      "/tutor-sessions",
-      `/tutor-sessions/${session.id}/messages`,
-    ];
+    const routes = ["/mastery", "/learning-paths", ...staffReads];
     for (const role of ["learner", "guardian"] as const) {
       signInAs(learner.personId, role);
       await expectError(await put(miaSpace.id), 403, "forbidden");
@@ -200,15 +224,7 @@ describe("M35 read handlers", () => {
   });
 
   it("returns 404 for foreign learner, course space and session IDs", async () => {
-    const { path, miaMastery, session, miaSpace } = riverside();
-    for (const route of [
-      `/mastery?learnerId=${miaMastery.learnerId}`,
-      `/mastery?courseSpaceId=${miaSpace.id}`,
-      `/learning-paths?learnerId=${path.learnerId}`,
-      `/course-spaces/${miaSpace.id}/tutor`,
-      `/tutor-sessions?courseSpaceId=${miaSpace.id}`,
-      `/tutor-sessions/${session.id}/messages`,
-    ]) {
+    for (const route of riverside().filtered) {
       expect((await get(route, USER.lsPriya, TENANT.littleSteps)).status).toBe(404);
     }
   });
@@ -237,18 +253,16 @@ describe("M35 tutor settings writes", () => {
     const { settings, id, staff } = manager();
     mockDb.tutorSettings.splice(mockDb.tutorSettings.indexOf(settings), 1);
     const before = Date.now();
-    const saved = await parse(await put(id), TutorSettingsSchema);
+    const saved = await parse(put(id), TutorSettingsSchema);
     expect(saved).toMatchObject({ ...tutorInput, updatedByStaffProfileId: staff.id });
     expect(Date.parse(saved.updatedAt)).toBeGreaterThanOrEqual(before);
     expect(Date.parse(saved.updatedAt)).toBeLessThanOrEqual(Date.now());
-    const updated = await parse(
-      await put(id, { ...tutorInput, dailyMessageLimit: 25 }, "second-save"),
-      TutorSettingsSchema,
-    );
+    const change = put(id, { ...tutorInput, dailyMessageLimit: 25 }, "second-save");
+    const updated = await parse(change, TutorSettingsSchema);
     expect(updated.dailyMessageLimit).toBe(25);
-    expect(await parse(await put(id), TutorSettingsSchema)).toEqual(saved);
+    expect(await parse(put(id), TutorSettingsSchema)).toEqual(saved);
     const path = `/course-spaces/${id}/tutor`;
-    expect(await parse(await get(path), TutorSettingsSchema)).toEqual(updated);
+    expect(await parse(get(path), TutorSettingsSchema)).toEqual(updated);
   });
 
   it("requires the key, a tenant-owned space and an active staff profile", async () => {
@@ -271,7 +285,7 @@ describe("M35 tutor settings writes", () => {
       if (gate === "blocked M35") ai.blockedModules.push("M35");
       await expectError(await put(id, { ...tutorInput, enabled: true }), 409, "conflict");
       expect(riverside().settings).toEqual(settings);
-      expect((await parse(await put(id), TutorSettingsSchema)).enabled).toBe(false);
+      expect((await parse(put(id), TutorSettingsSchema)).enabled).toBe(false);
     },
   );
 
