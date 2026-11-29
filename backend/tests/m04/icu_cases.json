@@ -340,6 +340,10 @@
     "valid": true
   },
   {
+    "text": "A person decides every identity check. Automated face matching is never used.",
+    "valid": true
+  },
+  {
     "text": "A queued payment could not sync. Check the open invoices and try again.",
     "valid": true
   },
@@ -353,6 +357,10 @@
   },
   {
     "text": "A selected teacher is already scheduled at this day and time.",
+    "valid": true
+  },
+  {
+    "text": "AI",
     "valid": true
   },
   {
@@ -404,6 +412,10 @@
     "valid": true
   },
   {
+    "text": "AI suggestion",
+    "valid": true
+  },
+  {
     "text": "AI की सहायता से तैयार किया गया। इसे प्रकाशित करने से पहले किसी व्यक्ति द्वारा समीक्षा आवश्यक है।",
     "valid": true
   },
@@ -441,6 +453,10 @@
   },
   {
     "text": "AI यह डेटा कभी नहीं पढ़ता।",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव",
     "valid": true
   },
   {
@@ -513,6 +529,10 @@
   },
   {
     "text": "AI க்குப் பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரை",
     "valid": true
   },
   {
@@ -876,6 +896,10 @@
     "valid": true
   },
   {
+    "text": "Already reviewed",
+    "valid": true
+  },
+  {
     "text": "Already revoked. Close this dialog and reload to see the latest status.",
     "valid": true
   },
@@ -905,6 +929,10 @@
   },
   {
     "text": "Android",
+    "valid": true
+  },
+  {
+    "text": "Another person visible",
     "valid": true
   },
   {
@@ -1245,6 +1273,10 @@
   },
   {
     "text": "Back to online tests",
+    "valid": true
+  },
+  {
+    "text": "Back to proctoring review",
     "valid": true
   },
   {
@@ -1768,6 +1800,14 @@
     "valid": true
   },
   {
+    "text": "Confidence: {percent}%",
+    "valid": true
+  },
+  {
+    "text": "Confirm decision",
+    "valid": true
+  },
+  {
     "text": "Confirm rollover",
     "valid": true
   },
@@ -1785,6 +1825,10 @@
   },
   {
     "text": "Conflicts",
+    "valid": true
+  },
+  {
+    "text": "Connect to review",
     "valid": true
   },
   {
@@ -1845,6 +1889,10 @@
   },
   {
     "text": "Contrast guard",
+    "valid": true
+  },
+  {
+    "text": "Copy or paste",
     "valid": true
   },
   {
@@ -2188,6 +2236,10 @@
     "valid": true
   },
   {
+    "text": "Decided by {person} · {time}",
+    "valid": true
+  },
+  {
     "text": "Decision",
     "valid": true
   },
@@ -2284,6 +2336,10 @@
     "valid": true
   },
   {
+    "text": "Device disconnected",
+    "valid": true
+  },
+  {
     "text": "Devices",
     "valid": true
   },
@@ -2365,6 +2421,14 @@
   },
   {
     "text": "Discussions could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Dismiss",
+    "valid": true
+  },
+  {
+    "text": "Dismissed",
     "valid": true
   },
   {
@@ -2616,6 +2680,10 @@
     "valid": true
   },
   {
+    "text": "Ended {time}",
+    "valid": true
+  },
+  {
     "text": "Ends in {hours} h {minutes} min",
     "valid": true
   },
@@ -2665,6 +2733,10 @@
   },
   {
     "text": "Enter a name up to 200 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a note to uphold this flag.",
     "valid": true
   },
   {
@@ -3068,6 +3140,18 @@
     "valid": true
   },
   {
+    "text": "Flags",
+    "valid": true
+  },
+  {
+    "text": "Flags are signals for a person to check. They never change a score.",
+    "valid": true
+  },
+  {
+    "text": "Flags could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "Follow up on {date}",
     "valid": true
   },
@@ -3357,6 +3441,18 @@
   },
   {
     "text": "ID proof",
+    "valid": true
+  },
+  {
+    "text": "Identity check",
+    "valid": true
+  },
+  {
+    "text": "Identity has already been decided.",
+    "valid": true
+  },
+  {
+    "text": "Identity: {status}",
     "valid": true
   },
   {
@@ -3673,6 +3769,10 @@
   },
   {
     "text": "Keep server",
+    "valid": true
+  },
+  {
+    "text": "Keep the note at 1,000 characters or fewer.",
     "valid": true
   },
   {
@@ -4129,6 +4229,14 @@
   },
   {
     "text": "Mark sheet",
+    "valid": true
+  },
+  {
+    "text": "Mark this learner's identity as not verified? This decision cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Mark this learner's identity as verified? This decision cannot be undone.",
     "valid": true
   },
   {
@@ -4636,6 +4744,10 @@
     "valid": true
   },
   {
+    "text": "No browser, AI or staff flags were recorded for this session.",
+    "valid": true
+  },
+  {
     "text": "No budgets yet.",
     "valid": true
   },
@@ -4764,6 +4876,10 @@
     "valid": true
   },
   {
+    "text": "No flags recorded",
+    "valid": true
+  },
+  {
     "text": "No forms",
     "valid": true
   },
@@ -4888,6 +5004,10 @@
     "valid": true
   },
   {
+    "text": "No note recorded.",
+    "valid": true
+  },
+  {
     "text": "No notices to show",
     "valid": true
   },
@@ -4936,7 +5056,15 @@
     "valid": true
   },
   {
+    "text": "No person visible",
+    "valid": true
+  },
+  {
     "text": "No preference",
+    "valid": true
+  },
+  {
+    "text": "No proctoring sessions yet",
     "valid": true
   },
   {
@@ -5092,6 +5220,10 @@
     "valid": true
   },
   {
+    "text": "Not ended yet",
+    "valid": true
+  },
+  {
     "text": "Not entered",
     "valid": true
   },
@@ -5132,7 +5264,15 @@
     "valid": true
   },
   {
+    "text": "Not started yet",
+    "valid": true
+  },
+  {
     "text": "Not submitted yet",
+    "valid": true
+  },
+  {
+    "text": "Not verified",
     "valid": true
   },
   {
@@ -5217,6 +5357,10 @@
   },
   {
     "text": "Offline — receipt will queue as Waiting to sync until you reconnect.",
+    "valid": true
+  },
+  {
+    "text": "Offset {offset}",
     "valid": true
   },
   {
@@ -5385,6 +5529,10 @@
   },
   {
     "text": "Other document",
+    "valid": true
+  },
+  {
+    "text": "Other voices",
     "valid": true
   },
   {
@@ -5581,6 +5729,10 @@
   },
   {
     "text": "Pending offline receipt",
+    "valid": true
+  },
+  {
+    "text": "Pending review",
     "valid": true
   },
   {
@@ -5788,7 +5940,19 @@
     "valid": true
   },
   {
+    "text": "Proctored test sessions for your institution will appear here.",
+    "valid": true
+  },
+  {
     "text": "Proctored test. Sessions follow your institution's proctoring rules.",
+    "valid": true
+  },
+  {
+    "text": "Proctoring review",
+    "valid": true
+  },
+  {
+    "text": "Proctoring sessions could not be loaded.",
     "valid": true
   },
   {
@@ -6037,6 +6201,10 @@
   },
   {
     "text": "Recorded receipts will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Recorded {time}",
     "valid": true
   },
   {
@@ -6300,7 +6468,15 @@
     "valid": true
   },
   {
+    "text": "Review note",
+    "valid": true
+  },
+  {
     "text": "Review past import jobs, inspect column mappings and validation issues, or register a new file.",
+    "valid": true
+  },
+  {
+    "text": "Review proctoring sessions, flags and identity checks.",
     "valid": true
   },
   {
@@ -6317,6 +6493,10 @@
   },
   {
     "text": "Review the tamper-evident audit log, consent records, data requests and the privacy rules that apply.",
+    "valid": true
+  },
+  {
+    "text": "Reviewed by {person} · {time}",
     "valid": true
   },
   {
@@ -6796,6 +6976,10 @@
     "valid": true
   },
   {
+    "text": "Session not found",
+    "valid": true
+  },
+  {
     "text": "Sessions",
     "valid": true
   },
@@ -6913,6 +7097,10 @@
   },
   {
     "text": "Source",
+    "valid": true
+  },
+  {
+    "text": "Source: {source}",
     "valid": true
   },
   {
@@ -7236,6 +7424,10 @@
     "valid": true
   },
   {
+    "text": "Tab switch",
+    "valid": true
+  },
+  {
     "text": "Take roll call and see attendance by class group.",
     "valid": true
   },
@@ -7424,6 +7616,10 @@
     "valid": true
   },
   {
+    "text": "The identity decision could not be saved. Try again.",
+    "valid": true
+  },
+  {
     "text": "The import job could not be registered. Check your selections and try again.",
     "valid": true
   },
@@ -7469,6 +7665,10 @@
   },
   {
     "text": "The report is being prepared.",
+    "valid": true
+  },
+  {
+    "text": "The review could not be saved. Try again.",
     "valid": true
   },
   {
@@ -7617,6 +7817,10 @@
   },
   {
     "text": "This period",
+    "valid": true
+  },
+  {
+    "text": "This proctoring session does not exist in your institution or you do not have access to it.",
     "valid": true
   },
   {
@@ -7969,6 +8173,14 @@
   },
   {
     "text": "Updates",
+    "valid": true
+  },
+  {
+    "text": "Upheld",
+    "valid": true
+  },
+  {
+    "text": "Uphold",
     "valid": true
   },
   {
@@ -8360,6 +8572,10 @@
     "valid": true
   },
   {
+    "text": "Window lost focus",
+    "valid": true
+  },
+  {
     "text": "Wipe devices and resolve conflicts",
     "valid": true
   },
@@ -8720,6 +8936,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {No pending flags} one {# pending flag} other {# pending flags}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {No replies} one {# reply} other {# replies}}",
     "valid": true
   },
@@ -8744,11 +8964,19 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {कोई लंबित चेतावनी नहीं} one {# लंबित चेतावनी} other {# लंबित चेतावनियाँ}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {இந்தச் சாதனத்தில் எந்த மாற்றமும் காத்திருக்கவில்லை.} one {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றம் இழக்கப்படும்.} other {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றங்கள் இழக்கப்படும்.}}",
     "valid": true
   },
   {
     "text": "{count, plural, =0 {இன்னும் எந்தக் கற்பவரின் முன்னேற்றமும் பதிவாகவில்லை} one {# கற்பவரின் முன்னேற்றம் பதிவாகியுள்ளது} other {# கற்பவர்களின் முன்னேற்றம் பதிவாகியுள்ளது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {நிலுவை எச்சரிக்கைகள் இல்லை} one {# நிலுவை எச்சரிக்கை} other {# நிலுவை எச்சரிக்கைகள்}}",
     "valid": true
   },
   {
@@ -9084,6 +9312,18 @@
     "valid": true
   },
   {
+    "text": "{count} / {max} characters. Required to uphold.",
+    "valid": true
+  },
+  {
+    "text": "{count} / {max} अक्षर। मान्य ठहराने के लिए आवश्यक।",
+    "valid": true
+  },
+  {
+    "text": "{count} / {max} எழுத்துகள். உறுதிப்படுத்தக் கட்டாயம்.",
+    "valid": true
+  },
+  {
     "text": "{count} from pool",
     "valid": true
   },
@@ -9332,6 +9572,10 @@
     "valid": true
   },
   {
+    "text": "{learner} — {test}",
+    "valid": true
+  },
+  {
     "text": "{limit} में से {used}",
     "valid": true
   },
@@ -9517,6 +9761,22 @@
   },
   {
     "text": "{percent}% மதிப்பெண்ணில் தேர்ச்சி",
+    "valid": true
+  },
+  {
+    "text": "{person} द्वारा निर्णित · {time}",
+    "valid": true
+  },
+  {
+    "text": "{person} द्वारा समीक्षित · {time}",
+    "valid": true
+  },
+  {
+    "text": "{person} மதிப்பாய்வு செய்தது · {time}",
+    "valid": true
+  },
+  {
+    "text": "{person} முடிவெடுத்தது · {time}",
     "valid": true
   },
   {
@@ -9772,6 +10032,10 @@
     "valid": true
   },
   {
+    "text": "अंतराल {offset}",
+    "valid": true
+  },
+  {
     "text": "अंतिम अपडेट",
     "valid": true
   },
@@ -10012,6 +10276,10 @@
     "valid": true
   },
   {
+    "text": "अन्य आवाज़ें",
+    "valid": true
+  },
+  {
     "text": "अन्य दस्तावेज़",
     "valid": true
   },
@@ -10192,6 +10460,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई निगरानी सत्र नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई परिवार नहीं",
     "valid": true
   },
@@ -10305,6 +10577,14 @@
   },
   {
     "text": "अभी रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "अभी शुरू नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "अभी समाप्त नहीं हुआ",
     "valid": true
   },
   {
@@ -10624,6 +10904,10 @@
     "valid": true
   },
   {
+    "text": "आपके संस्थान की निगरानी युक्त परीक्षाओं के सत्र यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
     "text": "आपके संस्थान के पाठ, मीडिया और शिक्षण पैकेज यहाँ दिखाई देंगे।",
     "valid": true
   },
@@ -10852,6 +11136,10 @@
     "valid": true
   },
   {
+    "text": "इस चेतावनी को मान्य ठहराने के लिए एक टिप्पणी दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "इस डिवाइस पर सहेजा गया — कनेक्शन मिलने पर सिंक होगा",
     "valid": true
   },
@@ -11009,6 +11297,10 @@
   },
   {
     "text": "इस संस्थान में मिलता-जुलता नाम पहले से मौजूद है।",
+    "valid": true
+  },
+  {
+    "text": "इस सत्र के लिए ब्राउज़र, AI या स्टाफ़ की कोई चेतावनी दर्ज नहीं की गई।",
     "valid": true
   },
   {
@@ -11860,6 +12152,10 @@
     "valid": true
   },
   {
+    "text": "कॉपी या पेस्ट",
+    "valid": true
+  },
+  {
     "text": "कोई अंतिम तिथि नहीं",
     "valid": true
   },
@@ -11912,7 +12208,15 @@
     "valid": true
   },
   {
+    "text": "कोई चेतावनी दर्ज नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई छवि कॉन्फ़िगर नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई टिप्पणी दर्ज नहीं की गई।",
     "valid": true
   },
   {
@@ -12040,6 +12344,10 @@
     "valid": true
   },
   {
+    "text": "कोई व्यक्ति दिखाई नहीं दिया",
+    "valid": true
+  },
+  {
     "text": "कोई शिक्षक प्रोफ़ाइल उपलब्ध नहीं है।",
     "valid": true
   },
@@ -12089,6 +12397,14 @@
   },
   {
     "text": "कौशल और शौक अकादमी",
+    "valid": true
+  },
+  {
+    "text": "क्या इस विद्यार्थी की पहचान को सत्यापित के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "क्या इस विद्यार्थी की पहचान को सत्यापित नहीं के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
     "valid": true
   },
   {
@@ -12145,6 +12461,14 @@
   },
   {
     "text": "क्षेत्र",
+    "valid": true
+  },
+  {
+    "text": "ख़ारिज",
+    "valid": true
+  },
+  {
+    "text": "ख़ारिज करें",
     "valid": true
   },
   {
@@ -12424,6 +12748,14 @@
     "valid": true
   },
   {
+    "text": "चेतावनियाँ किसी व्यक्ति द्वारा जाँच के लिए संकेत हैं। वे कभी अंक नहीं बदलतीं।",
+    "valid": true
+  },
+  {
+    "text": "चेतावनियाँ लोड नहीं हो सकीं।",
+    "valid": true
+  },
+  {
     "text": "चेतावनी",
     "valid": true
   },
@@ -12656,6 +12988,10 @@
     "valid": true
   },
   {
+    "text": "टिप्पणी को 1,000 अक्षरों या उससे कम रखें।",
+    "valid": true
+  },
+  {
     "text": "टेक्स्ट",
     "valid": true
   },
@@ -12713,6 +13049,10 @@
   },
   {
     "text": "टेम्पलेट सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "टैब बदलना",
     "valid": true
   },
   {
@@ -12789,6 +13129,10 @@
   },
   {
     "text": "डिवाइस का रखें",
+    "valid": true
+  },
+  {
+    "text": "डिवाइस डिस्कनेक्ट हुआ",
     "valid": true
   },
   {
@@ -12968,6 +13312,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज समय {time}",
+    "valid": true
+  },
+  {
     "text": "दवा",
     "valid": true
   },
@@ -13049,6 +13397,10 @@
   },
   {
     "text": "दूरस्थ रूप से उपस्थित",
+    "valid": true
+  },
+  {
+    "text": "दूसरा व्यक्ति दिखाई दिया",
     "valid": true
   },
   {
@@ -13220,6 +13572,22 @@
     "valid": true
   },
   {
+    "text": "निगरानी सत्र लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "निगरानी सत्र, चेतावनियाँ और पहचान जाँच की समीक्षा करें।",
+    "valid": true
+  },
+  {
+    "text": "निगरानी समीक्षा",
+    "valid": true
+  },
+  {
+    "text": "निगरानी समीक्षा पर वापस जाएँ",
+    "valid": true
+  },
+  {
     "text": "निम्न",
     "valid": true
   },
@@ -13257,6 +13625,10 @@
   },
   {
     "text": "निर्णय",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की पुष्टि करें",
     "valid": true
   },
   {
@@ -13488,11 +13860,27 @@
     "valid": true
   },
   {
+    "text": "पहचान जाँच",
+    "valid": true
+  },
+  {
     "text": "पहचान दस्तावेज़ फ़ील्ड",
     "valid": true
   },
   {
+    "text": "पहचान निर्णय सहेजा नहीं जा सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "पहचान पत्र",
+    "valid": true
+  },
+  {
+    "text": "पहचान पर निर्णय पहले ही हो चुका है।",
+    "valid": true
+  },
+  {
+    "text": "पहचान: {status}",
     "valid": true
   },
   {
@@ -13505,6 +13893,10 @@
   },
   {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
+    "valid": true
+  },
+  {
+    "text": "पहले ही समीक्षित",
     "valid": true
   },
   {
@@ -14048,11 +14440,19 @@
     "valid": true
   },
   {
+    "text": "प्रतीक्षारत",
+    "valid": true
+  },
+  {
     "text": "प्रत्यक्ष भेंट",
     "valid": true
   },
   {
     "text": "प्रत्येक पंक्ति में एक राशि भरें। कुल डेबिट और कुल क्रेडिट बराबर होने चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "प्रत्येक पहचान जाँच का निर्णय कोई व्यक्ति करता है। स्वचालित चेहरा मिलान कभी उपयोग नहीं होता।",
     "valid": true
   },
   {
@@ -14908,6 +15308,10 @@
     "valid": true
   },
   {
+    "text": "मान्य",
+    "valid": true
+  },
+  {
     "text": "मान्य HTTPS पता दर्ज करें।",
     "valid": true
   },
@@ -14921,6 +15325,10 @@
   },
   {
     "text": "मान्य उत्तर दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य ठहराएँ",
     "valid": true
   },
   {
@@ -15141,6 +15549,10 @@
   },
   {
     "text": "यह नहीं हो सका। पेज फिर से लोड करके कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह निगरानी सत्र आपके संस्थान में नहीं है या आपको इसे देखने की अनुमति नहीं है।",
     "valid": true
   },
   {
@@ -15648,6 +16060,10 @@
     "valid": true
   },
   {
+    "text": "विंडो से फ़ोकस हटना",
+    "valid": true
+  },
+  {
     "text": "विकल्प",
     "valid": true
   },
@@ -15713,6 +16129,10 @@
   },
   {
     "text": "विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "विश्वसनीयता: {percent}%",
     "valid": true
   },
   {
@@ -16364,11 +16784,19 @@
     "valid": true
   },
   {
+    "text": "सत्यापित नहीं",
+    "valid": true
+  },
+  {
     "text": "सत्र",
     "valid": true
   },
   {
     "text": "सत्र के परिणाम और रिपोर्ट कार्ड देखें।",
+    "valid": true
+  },
+  {
+    "text": "सत्र नहीं मिला",
     "valid": true
   },
   {
@@ -16536,6 +16964,10 @@
     "valid": true
   },
   {
+    "text": "समाप्त {time}",
+    "valid": true
+  },
+  {
     "text": "समाप्त होती है",
     "valid": true
   },
@@ -16560,6 +16992,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षा करने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
     "text": "समीक्षा करें",
     "valid": true
   },
@@ -16568,7 +17004,19 @@
     "valid": true
   },
   {
+    "text": "समीक्षा टिप्पणी",
+    "valid": true
+  },
+  {
     "text": "समीक्षा में",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा लंबित",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा सहेजी नहीं जा सकी। फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -16960,6 +17408,10 @@
     "valid": true
   },
   {
+    "text": "स्टाफ़",
+    "valid": true
+  },
+  {
     "text": "स्टाफ़ पोर्टल",
     "valid": true
   },
@@ -17033,6 +17485,10 @@
   },
   {
     "text": "स्रोत",
+    "valid": true
+  },
+  {
+    "text": "स्रोत: {source}",
     "valid": true
   },
   {
@@ -17268,7 +17724,23 @@
     "valid": true
   },
   {
+    "text": "அடையாள முடிவு ஏற்கனவே எடுக்கப்பட்டுவிட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அடையாள முடிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அடையாளச் சரிபார்ப்பு",
+    "valid": true
+  },
+  {
     "text": "அடையாளச் சான்று",
+    "valid": true
+  },
+  {
+    "text": "அடையாளம்: {status}",
     "valid": true
   },
   {
@@ -17501,6 +17973,10 @@
   },
   {
     "text": "அமர்வு",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு கிடைக்கவில்லை",
     "valid": true
   },
   {
@@ -17768,6 +18244,10 @@
     "valid": true
   },
   {
+    "text": "ஆதாரம்: {source}",
+    "valid": true
+  },
+  {
     "text": "ஆன்லைன்",
     "valid": true
   },
@@ -17996,6 +18476,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அமர்விற்கு உலாவி, AI அல்லது பணியாளர் எச்சரிக்கைகள் எதுவும் பதிவாகவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த அறை இந்த நாளிலும் நேரத்திலும் ஏற்கனவே ஒதுக்கப்பட்டுள்ளது.",
     "valid": true
   },
@@ -18045,6 +18529,10 @@
   },
   {
     "text": "இந்த உரையாடல் காப்பகப்படுத்தப்பட்டது; இனி பதில்களைப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த எச்சரிக்கையை உறுதிப்படுத்த ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -18181,6 +18669,18 @@
   },
   {
     "text": "இந்தக் கணக்கிற்கு எந்த நிறுவனமும் அமைக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கண்காணிப்பு அமர்வு உங்கள் நிறுவனத்தில் இல்லை அல்லது அதைப் பார்க்க உங்களுக்கு அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவரின் அடையாளத்தை சரிபார்க்கப்படவில்லை எனக் குறிக்கவா? இந்த முடிவை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவரின் அடையாளத்தை சரிபார்க்கப்பட்டது எனக் குறிக்கவா? இந்த முடிவை மாற்ற முடியாது.",
     "valid": true
   },
   {
@@ -18428,6 +18928,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் கண்காணிப்பு அமர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் கற்பவர்கள் இல்லை",
     "valid": true
   },
@@ -18476,6 +18980,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் தொடங்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பங்குகள் இல்லை.",
     "valid": true
   },
@@ -18505,6 +19013,10 @@
   },
   {
     "text": "இன்னும் மணி அட்டவணைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் முடியவில்லை",
     "valid": true
   },
   {
@@ -18812,6 +19324,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனத்தின் கண்காணிக்கப்படும் தேர்வு அமர்வுகள் இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனத்தின் திட்டத்தில் இந்தத் தொகுதி இல்லை. தேவைப்பட்டால் உங்கள் நிர்வாகியிடம் கேளுங்கள்.",
     "valid": true
   },
@@ -19032,6 +19548,14 @@
     "valid": true
   },
   {
+    "text": "உறுதிப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "உறுப்பினர்",
     "valid": true
   },
@@ -19097,6 +19621,22 @@
   },
   {
     "text": "எச்சரிக்கை",
+    "valid": true
+  },
+  {
+    "text": "எச்சரிக்கைகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "எச்சரிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "எச்சரிக்கைகள் எதுவும் பதிவாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "எச்சரிக்கைகள் ஒருவர் சரிபார்ப்பதற்கான சமிக்ஞைகள் மட்டுமே. அவை ஒருபோதும் மதிப்பெண்ணை மாற்றாது.",
     "valid": true
   },
   {
@@ -19197,6 +19737,10 @@
   },
   {
     "text": "ஏதோ தவறு நடந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கனவே மதிப்பாய்வு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -19389,6 +19933,10 @@
   },
   {
     "text": "ஒவ்வாமை",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு அடையாளச் சரிபார்ப்பையும் ஒரு மனிதரே தீர்மானிக்கிறார். தானியங்கி முகப் பொருத்தம் ஒருபோதும் பயன்படுத்தப்படுவதில்லை.",
     "valid": true
   },
   {
@@ -19629,6 +20177,22 @@
   },
   {
     "text": "கண்காணிக்கப்படும் தேர்வு. அமர்வுகள் உங்கள் நிறுவனத்தின் கண்காணிப்பு விதிகளைப் பின்பற்றும்.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பு அமர்வுகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பு அமர்வுகள், எச்சரிக்கைகள் மற்றும் அடையாளச் சரிபார்ப்புகளை மதிப்பாய்வு செய்யுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பு மதிப்பாய்வு",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பு மதிப்பாய்வுக்குத் திரும்புக",
     "valid": true
   },
   {
@@ -20112,7 +20676,15 @@
     "valid": true
   },
   {
+    "text": "குறிப்பு எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "குறிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பை 1,000 எழுத்துகளுக்கு மிகாமல் வைக்கவும்.",
     "valid": true
   },
   {
@@ -20500,6 +21072,10 @@
     "valid": true
   },
   {
+    "text": "சாதனம் துண்டிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சாதாரண கோப்புப் பெயர் கொண்ட கோப்பைத் தேர்ந்தெடுக்கவும் (அதிகபட்சம் 200 எழுத்துகள்).",
     "valid": true
   },
@@ -20509,6 +21085,10 @@
   },
   {
     "text": "சான்றிதழ்",
+    "valid": true
+  },
+  {
+    "text": "சாளரக் கவனம் மாறியது",
     "valid": true
   },
   {
@@ -21220,6 +21800,10 @@
     "valid": true
   },
   {
+    "text": "தாவல் மாற்றம்",
+    "valid": true
+  },
+  {
     "text": "திங்கள்",
     "valid": true
   },
@@ -21756,6 +22340,10 @@
     "valid": true
   },
   {
+    "text": "நகல் அல்லது ஒட்டுதல்",
+    "valid": true
+  },
+  {
     "text": "நடத்தப்பட்டது",
     "valid": true
   },
@@ -21801,6 +22389,10 @@
   },
   {
     "text": "நபர்களை அழைக்கவும், பங்குகளை வழங்கவும், யார் உள்நுழைந்துள்ளனர் எனப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நம்பகத்தன்மை: {percent}%",
     "valid": true
   },
   {
@@ -22004,6 +22596,10 @@
     "valid": true
   },
   {
+    "text": "நிலுவையில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "நிலை",
     "valid": true
   },
@@ -22165,6 +22761,10 @@
   },
   {
     "text": "நேர அட்டவணை கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "நேர இடைவெளி {offset}",
     "valid": true
   },
   {
@@ -22545,6 +23145,10 @@
   },
   {
     "text": "பதில்கள்",
+    "valid": true
+  },
+  {
+    "text": "பதிவான நேரம் {time}",
     "valid": true
   },
   {
@@ -23052,6 +23656,10 @@
     "valid": true
   },
   {
+    "text": "பிற குரல்கள்",
+    "valid": true
+  },
+  {
     "text": "பிறகு",
     "valid": true
   },
@@ -23320,7 +23928,23 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வு செய்ய இணையத்தில் இணையுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வு நிலுவையில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வு மற்றும் வெளியீடு",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வுக் குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -23465,6 +24089,10 @@
   },
   {
     "text": "மற்றவை",
+    "valid": true
+  },
+  {
+    "text": "மற்றொரு நபர் தெரிந்தார்",
     "valid": true
   },
   {
@@ -23728,6 +24356,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்தது {time}",
+    "valid": true
+  },
+  {
     "text": "முடியும் நாள்",
     "valid": true
   },
@@ -23773,6 +24405,10 @@
   },
   {
     "text": "முடிவுத் தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "முடிவை உறுதிப்படுத்து",
     "valid": true
   },
   {
@@ -24037,6 +24673,10 @@
   },
   {
     "text": "யாரும்",
+    "valid": true
+  },
+  {
+    "text": "யாரும் தெரியவில்லை",
     "valid": true
   },
   {

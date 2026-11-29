@@ -101,7 +101,7 @@ export const m34Handlers = [
     );
     return ok(ProctoringSettingsSchema, settings);
   }),
-  get("/proctoring-sessions", MANAGE, (ctx) => {
+  get("/proctoring-sessions", REVIEW, (ctx) => {
     const testId = param(ctx.url, "testId");
     if (testId !== null) testById(ctx.viewer.tenantId, testId);
     const rows = ofTenant(mockDb.proctoringSessions, ctx.viewer.tenantId).filter(
