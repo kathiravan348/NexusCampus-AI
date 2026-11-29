@@ -35,6 +35,7 @@ import {
   Sparkles,
   Target,
   Users,
+  Video,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -434,6 +435,16 @@ export const MODULES: readonly ModuleEntry[] = [
     permission: "m35.mastery.read",
     offlineLevel: "L2",
     load: () => import("../modules/m35/LearningPage"),
+  },
+  {
+    moduleId: "M36",
+    path: "teaching/live",
+    navKey: "m36.nav.title",
+    summaryKey: "m36.nav.summary",
+    icon: Video,
+    permission: "m36.live.read",
+    offlineLevel: "L1",
+    load: () => import("../modules/m36/LiveClassesPage"),
   },
   {
     moduleId: "M83",

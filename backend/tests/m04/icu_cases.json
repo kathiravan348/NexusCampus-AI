@@ -388,6 +388,10 @@
     "valid": true
   },
   {
+    "text": "AI generated",
+    "valid": true
+  },
+  {
     "text": "AI is switched off for your institution",
     "valid": true
   },
@@ -417,6 +421,10 @@
   },
   {
     "text": "AI suggestion",
+    "valid": true
+  },
+  {
+    "text": "AI summaries are switched off for your institution",
     "valid": true
   },
   {
@@ -921,6 +929,10 @@
   },
   {
     "text": "Allowed answer formats",
+    "valid": true
+  },
+  {
+    "text": "Already published",
     "valid": true
   },
   {
@@ -1672,6 +1684,10 @@
     "valid": true
   },
   {
+    "text": "Choose a course space or open a session to see its details.",
+    "valid": true
+  },
+  {
     "text": "Choose a course space to explore progress and suggested next steps.",
     "valid": true
   },
@@ -1693,6 +1709,10 @@
   },
   {
     "text": "Choose an assignment from your course space to see its instructions and deadlines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an end time after the start time.",
     "valid": true
   },
   {
@@ -2104,6 +2124,10 @@
     "valid": true
   },
   {
+    "text": "Course space {number}",
+    "valid": true
+  },
+  {
     "text": "Course spaces",
     "valid": true
   },
@@ -2341,6 +2365,14 @@
   },
   {
     "text": "Delete",
+    "valid": true
+  },
+  {
+    "text": "Deleted",
+    "valid": true
+  },
+  {
+    "text": "Deleted on {date, date, long}",
     "valid": true
   },
   {
@@ -2605,6 +2637,10 @@
   },
   {
     "text": "Duration",
+    "valid": true
+  },
+  {
+    "text": "Duration in seconds: {seconds, number}",
     "valid": true
   },
   {
@@ -2945,6 +2981,10 @@
   },
   {
     "text": "Enter the number with its country code, for example +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "Enter times in your device time zone ({zone}).",
     "valid": true
   },
   {
@@ -3708,6 +3748,10 @@
     "valid": true
   },
   {
+    "text": "Institution-wide",
+    "valid": true
+  },
+  {
     "text": "Instruction",
     "valid": true
   },
@@ -4144,7 +4188,15 @@
     "valid": true
   },
   {
+    "text": "Live classes",
+    "valid": true
+  },
+  {
     "text": "Live format preview",
+    "valid": true
+  },
+  {
+    "text": "Live now",
     "valid": true
   },
   {
@@ -5092,6 +5144,10 @@
     "valid": true
   },
   {
+    "text": "No live sessions to show",
+    "valid": true
+  },
+  {
     "text": "No mastery records yet",
     "valid": true
   },
@@ -5184,6 +5240,10 @@
     "valid": true
   },
   {
+    "text": "No participation recorded for you",
+    "valid": true
+  },
+  {
     "text": "No payments recorded yet",
     "valid": true
   },
@@ -5217,6 +5277,10 @@
   },
   {
     "text": "No re-evaluation requests.",
+    "valid": true
+  },
+  {
+    "text": "No recordings to show",
     "valid": true
   },
   {
@@ -5281,6 +5345,10 @@
   },
   {
     "text": "No submissions yet",
+    "valid": true
+  },
+  {
+    "text": "No summary yet",
     "valid": true
   },
   {
@@ -5828,6 +5896,14 @@
     "valid": true
   },
   {
+    "text": "Participants were told this session was recorded.",
+    "valid": true
+  },
+  {
+    "text": "Participation",
+    "valid": true
+  },
+  {
     "text": "Pass at {percent}%",
     "valid": true
   },
@@ -5881,6 +5957,10 @@
   },
   {
     "text": "Pending review",
+    "valid": true
+  },
+  {
+    "text": "People: {people, number} · Total minutes: {minutes, number}",
     "valid": true
   },
   {
@@ -6084,6 +6164,10 @@
     "valid": true
   },
   {
+    "text": "Processing",
+    "valid": true
+  },
+  {
     "text": "Proctored",
     "valid": true
   },
@@ -6208,6 +6292,10 @@
     "valid": true
   },
   {
+    "text": "Publishing needs a connection",
+    "valid": true
+  },
+  {
     "text": "Purpose",
     "valid": true
   },
@@ -6284,6 +6372,10 @@
     "valid": true
   },
   {
+    "text": "Ready",
+    "valid": true
+  },
+  {
     "text": "Ready to work offline",
     "valid": true
   },
@@ -6344,6 +6436,10 @@
     "valid": true
   },
   {
+    "text": "Record this session",
+    "valid": true
+  },
+  {
     "text": "Record type",
     "valid": true
   },
@@ -6357,6 +6453,10 @@
   },
   {
     "text": "Recorded {time}",
+    "valid": true
+  },
+  {
+    "text": "Recordings",
     "valid": true
   },
   {
@@ -6904,6 +7004,10 @@
     "valid": true
   },
   {
+    "text": "Schedule a session",
+    "valid": true
+  },
+  {
     "text": "Schedule a subject offering into the weekly timetable. Room, teacher and class clashes are checked automatically.",
     "valid": true
   },
@@ -6913,6 +7017,10 @@
   },
   {
     "text": "Scheduled",
+    "valid": true
+  },
+  {
+    "text": "Scheduling needs a connection",
     "valid": true
   },
   {
@@ -7152,6 +7260,14 @@
     "valid": true
   },
   {
+    "text": "Session summary",
+    "valid": true
+  },
+  {
+    "text": "Session title",
+    "valid": true
+  },
+  {
     "text": "Sessions",
     "valid": true
   },
@@ -7232,6 +7348,10 @@
     "valid": true
   },
   {
+    "text": "Size in bytes: {bytes, number}",
+    "valid": true
+  },
+  {
     "text": "Skills",
     "valid": true
   },
@@ -7273,6 +7393,10 @@
   },
   {
     "text": "Source {number, number}",
+    "valid": true
+  },
+  {
+    "text": "Source: Session recording",
     "valid": true
   },
   {
@@ -7477,6 +7601,10 @@
   },
   {
     "text": "Succeeded",
+    "valid": true
+  },
+  {
+    "text": "Suggest attendance from participation",
     "valid": true
   },
   {
@@ -8632,6 +8760,10 @@
     "valid": true
   },
   {
+    "text": "View sessions, recordings and class summaries.",
+    "valid": true
+  },
+  {
     "text": "View term results and report cards.",
     "valid": true
   },
@@ -8944,6 +9076,10 @@
     "valid": true
   },
   {
+    "text": "You joined at {time} · Minutes: {minutes, number}",
+    "valid": true
+  },
+  {
     "text": "You were told",
     "valid": true
   },
@@ -8997,6 +9133,10 @@
   },
   {
     "text": "Your role does not allow you to open this page. Ask your administrator if you need access.",
+    "valid": true
+  },
+  {
+    "text": "Your staff profile cannot host this session.",
     "valid": true
   },
   {
@@ -10060,6 +10200,14 @@
     "valid": true
   },
   {
+    "text": "{start} से {end} तक",
+    "valid": true
+  },
+  {
+    "text": "{start} முதல் {end} வரை",
+    "valid": true
+  },
+  {
     "text": "{start} – {end}",
     "valid": true
   },
@@ -10552,6 +10700,10 @@
     "valid": true
   },
   {
+    "text": "अपने डिवाइस के समय क्षेत्र ({zone}) में समय दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अपने पाठ्यक्रम कक्ष देखें, मॉड्यूल और सामग्री का अनुसरण करें और कक्षा की चर्चाओं में भाग लें।",
     "valid": true
   },
@@ -10796,6 +10948,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई सारांश नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई सिंगल साइन-ऑन प्रदाता सेट नहीं है।",
     "valid": true
   },
@@ -10821,6 +10977,10 @@
   },
   {
     "text": "अभी रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "अभी लाइव",
     "valid": true
   },
   {
@@ -10873,6 +11033,10 @@
   },
   {
     "text": "अवधि",
+    "valid": true
+  },
+  {
+    "text": "अवधि (सेकंड): {seconds, number}",
     "valid": true
   },
   {
@@ -10944,6 +11108,10 @@
     "valid": true
   },
   {
+    "text": "आकार (बाइट): {bytes, number}",
+    "valid": true
+  },
+  {
     "text": "आगे",
     "valid": true
   },
@@ -10965,6 +11133,10 @@
   },
   {
     "text": "आप",
+    "valid": true
+  },
+  {
+    "text": "आप {time} पर शामिल हुए · मिनट: {minutes, number}",
     "valid": true
   },
   {
@@ -11072,6 +11244,10 @@
     "valid": true
   },
   {
+    "text": "आपकी भागीदारी दर्ज नहीं है",
+    "valid": true
+  },
+  {
     "text": "आपकी भूमिका आपको यह पृष्ठ खोलने की अनुमति नहीं देती। ज़रूरत हो तो अपने व्यवस्थापक से पूछें।",
     "valid": true
   },
@@ -11105,6 +11281,10 @@
   },
   {
     "text": "आपकी सहायता में शामिल",
+    "valid": true
+  },
+  {
+    "text": "आपकी स्टाफ़ प्रोफ़ाइल इस सत्र की मेज़बानी नहीं कर सकती।",
     "valid": true
   },
   {
@@ -11153,6 +11333,10 @@
   },
   {
     "text": "आपके संस्थान के पाठ, मीडिया और शिक्षण पैकेज यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "आपके संस्थान के लिए एआई सारांश बंद हैं",
     "valid": true
   },
   {
@@ -11269,6 +11453,10 @@
   },
   {
     "text": "आरंभ {time}",
+    "valid": true
+  },
+  {
+    "text": "आरंभ का समय",
     "valid": true
   },
   {
@@ -11436,6 +11624,10 @@
     "valid": true
   },
   {
+    "text": "इस फ़ील्ड को जाँचकर फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "इस ब्लॉक को पाठ से हटाएँ?",
     "valid": true
   },
@@ -11557,6 +11749,10 @@
   },
   {
     "text": "इस सत्र के लिए ब्राउज़र, AI या स्टाफ़ की कोई चेतावनी दर्ज नहीं की गई।",
+    "valid": true
+  },
+  {
+    "text": "इस सत्र को रिकॉर्ड करें",
     "valid": true
   },
   {
@@ -11817,6 +12013,10 @@
   },
   {
     "text": "एआई ट्यूटर चालू करें",
+    "valid": true
+  },
+  {
+    "text": "एआई द्वारा तैयार",
     "valid": true
   },
   {
@@ -13568,6 +13768,10 @@
     "valid": true
   },
   {
+    "text": "तैयार",
+    "valid": true
+  },
+  {
     "text": "तैयार हो रहा है",
     "valid": true
   },
@@ -13700,7 +13904,15 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई रिकॉर्डिंग नहीं है",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई रिपोर्ट कार्ड नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई लाइव सत्र नहीं है",
     "valid": true
   },
   {
@@ -14220,6 +14432,10 @@
     "valid": true
   },
   {
+    "text": "पहले ही प्रकाशित हो चुका है",
+    "valid": true
+  },
+  {
     "text": "पहले ही समीक्षित",
     "valid": true
   },
@@ -14388,6 +14604,10 @@
     "valid": true
   },
   {
+    "text": "पाठ्यक्रम का स्थान चुनें या सत्र का विवरण देखने के लिए उसे खोलें।",
+    "valid": true
+  },
+  {
     "text": "पाठ्यक्रम की रूपरेखा लोड नहीं हो सकी।",
     "valid": true
   },
@@ -14413,6 +14633,10 @@
   },
   {
     "text": "पाठ्यक्रम स्थान",
+    "valid": true
+  },
+  {
+    "text": "पाठ्यक्रम स्थान {number}",
     "valid": true
   },
   {
@@ -14584,6 +14808,10 @@
     "valid": true
   },
   {
+    "text": "पूरे संस्थान के लिए",
+    "valid": true
+  },
+  {
     "text": "पूर्ण",
     "valid": true
   },
@@ -14696,6 +14924,10 @@
     "valid": true
   },
   {
+    "text": "प्रकाशित करने के लिए इंटरनेट कनेक्शन चाहिए",
+    "valid": true
+  },
+  {
     "text": "प्रकाशित करने के लिए त्रुटियाँ ठीक करें",
     "valid": true
   },
@@ -14749,6 +14981,10 @@
   },
   {
     "text": "प्रतिबंधित व्यक्तिगत डेटा देखें",
+    "valid": true
+  },
+  {
+    "text": "प्रतिभागियों को बताया गया था कि यह सत्र रिकॉर्ड किया जा रहा है।",
     "valid": true
   },
   {
@@ -14945,6 +15181,10 @@
   },
   {
     "text": "प्रश्नपत्र",
+    "valid": true
+  },
+  {
+    "text": "प्रसंस्करण जारी है",
     "valid": true
   },
   {
@@ -15445,6 +15685,14 @@
   },
   {
     "text": "ब्लॉक हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "भागीदारी",
+    "valid": true
+  },
+  {
+    "text": "भागीदारी के आधार पर उपस्थिति सुझाएँ",
     "valid": true
   },
   {
@@ -16104,7 +16352,15 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्ड किया जाता है",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्ड में बदलाव",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डिंग",
     "valid": true
   },
   {
@@ -16224,6 +16480,10 @@
     "valid": true
   },
   {
+    "text": "लाइव कक्षाएँ",
+    "valid": true
+  },
+  {
     "text": "लाइव पूर्वावलोकन",
     "valid": true
   },
@@ -16305,6 +16565,10 @@
   },
   {
     "text": "लॉन्च पथ: {path}",
+    "valid": true
+  },
+  {
+    "text": "लोग: {people, number} · कुल मिनट: {minutes, number}",
     "valid": true
   },
   {
@@ -17184,6 +17448,14 @@
     "valid": true
   },
   {
+    "text": "सत्र का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "सत्र का सारांश",
+    "valid": true
+  },
+  {
     "text": "सत्र के परिणाम और रिपोर्ट कार्ड देखें।",
     "valid": true
   },
@@ -17196,7 +17468,19 @@
     "valid": true
   },
   {
+    "text": "सत्र निर्धारित करने के लिए इंटरनेट कनेक्शन चाहिए",
+    "valid": true
+  },
+  {
+    "text": "सत्र निर्धारित करें",
+    "valid": true
+  },
+  {
     "text": "सत्र समाप्त किया गया।",
+    "valid": true
+  },
+  {
+    "text": "सत्र, रिकॉर्डिंग और कक्षा के सारांश देखें।",
     "valid": true
   },
   {
@@ -17296,6 +17580,10 @@
     "valid": true
   },
   {
+    "text": "समय निर्धारित करें",
+    "valid": true
+  },
+  {
     "text": "समय समाप्त। अब उत्तर बदले नहीं जा सकते।",
     "valid": true
   },
@@ -17373,6 +17661,14 @@
   },
   {
     "text": "समाप्ति {time}",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति का समय",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति का समय आरंभ के बाद का चुनें।",
     "valid": true
   },
   {
@@ -17932,6 +18228,10 @@
     "valid": true
   },
   {
+    "text": "स्रोत: सत्र की रिकॉर्डिंग",
+    "valid": true
+  },
+  {
     "text": "स्लॉट जोड़ें",
     "valid": true
   },
@@ -18000,11 +18300,19 @@
     "valid": true
   },
   {
+    "text": "हटा दी गई",
+    "valid": true
+  },
+  {
     "text": "हटाएँ",
     "valid": true
   },
   {
     "text": "हटाना",
+    "valid": true
+  },
+  {
+    "text": "हटाने की तारीख: {date, date, long}",
     "valid": true
   },
   {
@@ -18412,6 +18720,10 @@
     "valid": true
   },
   {
+    "text": "அமர்வின் தலைப்பு",
+    "valid": true
+  },
+  {
     "text": "அமர்வு",
     "valid": true
   },
@@ -18429,6 +18741,22 @@
   },
   {
     "text": "அமர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வுகள், பதிவுகள் மற்றும் வகுப்புச் சுருக்கங்களைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "அமர்வுச் சுருக்கம்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைத் திட்டமிட இணைய இணைப்பு தேவை",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைத் திட்டமிடுங்கள்",
     "valid": true
   },
   {
@@ -18537,6 +18865,10 @@
   },
   {
     "text": "அறைகள்: {rooms}",
+    "valid": true
+  },
+  {
+    "text": "அளவு (பைட்டுகள்): {bytes, number}",
     "valid": true
   },
   {
@@ -18717,6 +19049,10 @@
   },
   {
     "text": "ஆதாரம்: {source}",
+    "valid": true
+  },
+  {
+    "text": "ஆதாரம்: அமர்வுப் பதிவு",
     "valid": true
   },
   {
@@ -18957,6 +19293,14 @@
   },
   {
     "text": "இந்த அமர்வில் செய்திகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்த அமர்வு பதிவு செய்யப்படுவதாகப் பங்கேற்பாளர்களுக்குத் தெரிவிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அமர்வைப் பதிவு செய்யவும்",
     "valid": true
   },
   {
@@ -19464,6 +19808,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் சுருக்கம் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் செயல்பாடுகள் எதுவும் சேர்க்கப்படவில்லை.",
     "valid": true
   },
@@ -19557,6 +19905,10 @@
   },
   {
     "text": "இப்போது ஒத்திசை",
+    "valid": true
+  },
+  {
+    "text": "இப்போது நேரலையில்",
     "valid": true
   },
   {
@@ -19764,6 +20116,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் சாதனத்தின் நேர மண்டலத்தில் ({zone}) நேரங்களை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் சுருக்க எண்ணிக்கைகளைப் பார்த்து, உங்கள் பக்கங்களைத் திறக்கவும்.",
     "valid": true
   },
@@ -19856,6 +20212,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனத்தில் செயற்கை நுண்ணறிவுச் சுருக்கங்கள் முடக்கப்பட்டுள்ளன",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனத்தைப் பற்றிக் கேளுங்கள். பதில்கள் உங்கள் பதிவுகளிலிருந்து AI ஆல் உருவாக்கப்படுகின்றன, எப்போதும் மூலங்களைக் காட்டும்.",
     "valid": true
   },
@@ -19877,6 +20237,14 @@
   },
   {
     "text": "உங்கள் பங்கு இந்தப் பக்கத்தைத் திறக்க அனுமதிக்கவில்லை. தேவைப்பட்டால் உங்கள் நிர்வாகியிடம் கேளுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பங்கேற்பு பதிவாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பணியாளர் சுயவிவரத்தால் இந்த அமர்வை நடத்த முடியாது.",
     "valid": true
   },
   {
@@ -20273,6 +20641,10 @@
   },
   {
     "text": "ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கெனவே வெளியிடப்பட்டது",
     "valid": true
   },
   {
@@ -20976,6 +21348,14 @@
     "valid": true
   },
   {
+    "text": "காட்ட நேரலை அமர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "காட்டு",
     "valid": true
   },
@@ -21081,6 +21461,10 @@
   },
   {
     "text": "கால அளவு",
+    "valid": true
+  },
+  {
+    "text": "கால அளவு (வினாடிகள்): {seconds, number}",
     "valid": true
   },
   {
@@ -21720,7 +22104,15 @@
     "valid": true
   },
   {
+    "text": "செயற்கை நுண்ணறிவு உருவாக்கியது",
+    "valid": true
+  },
+  {
     "text": "செயலற்றது",
+    "valid": true
+  },
+  {
+    "text": "செயலாக்கத்தில் உள்ளது",
     "valid": true
   },
   {
@@ -22188,6 +22580,10 @@
     "valid": true
   },
   {
+    "text": "தயார்",
+    "valid": true
+  },
+  {
     "text": "தரநிலை",
     "valid": true
   },
@@ -22389,6 +22785,10 @@
   },
   {
     "text": "திட்டமிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திட்டமிடு",
     "valid": true
   },
   {
@@ -22824,6 +23224,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்கும் நேரத்திற்குப் பிறகு முடியும் நேரத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் நேரம்",
     "valid": true
   },
@@ -22909,6 +23313,10 @@
   },
   {
     "text": "தோல்வி",
+    "valid": true
+  },
+  {
+    "text": "தோல்வியடைந்தது",
     "valid": true
   },
   {
@@ -23128,6 +23536,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனம் முழுவதும்",
+    "valid": true
+  },
+  {
     "text": "நிறுவல் & புதுப்பிப்புகள்",
     "valid": true
   },
@@ -23212,6 +23624,14 @@
     "valid": true
   },
   {
+    "text": "நீக்கப்படும் தேதி: {date, date, long}",
+    "valid": true
+  },
+  {
+    "text": "நீக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நீக்கம்",
     "valid": true
   },
@@ -23257,6 +23677,10 @@
   },
   {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். மீண்டும் இணையும் வரை நிறுவன அமைப்பு மாற்றங்களைச் சேமிக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் இணைந்த நேரம்: {time} · நிமிடங்கள்: {minutes, number}",
     "valid": true
   },
   {
@@ -23392,6 +23816,10 @@
     "valid": true
   },
   {
+    "text": "நேரலை வகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "நேரில்",
     "valid": true
   },
@@ -23489,6 +23917,18 @@
   },
   {
     "text": "பங்கேற்பாளர்",
+    "valid": true
+  },
+  {
+    "text": "பங்கேற்பின் அடிப்படையில் வருகையைப் பரிந்துரைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பங்கேற்பு",
+    "valid": true
+  },
+  {
+    "text": "பங்கேற்றவர்கள்: {people, number} · மொத்த நிமிடங்கள்: {minutes, number}",
     "valid": true
   },
   {
@@ -23756,6 +24196,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்யப்படும்",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்யப்பட்ட CSV மற்றும் Excel இறக்குமதிப் பணிகள் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -23769,6 +24213,10 @@
   },
   {
     "text": "பதிவு மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுகள்",
     "valid": true
   },
   {
@@ -24141,6 +24589,18 @@
   },
   {
     "text": "பாடப் பணி",
+    "valid": true
+  },
+  {
+    "text": "பாடப்பகுதி",
+    "valid": true
+  },
+  {
+    "text": "பாடப்பகுதி {number}",
+    "valid": true
+  },
+  {
+    "text": "பாடப்பகுதியைத் தேர்ந்தெடுக்கவும் அல்லது ஓர் அமர்வைத் திறந்து அதன் விவரங்களைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -25993,6 +26453,10 @@
   },
   {
     "text": "வெற்றி",
+    "valid": true
+  },
+  {
+    "text": "வெளியிட இணைய இணைப்பு தேவை",
     "valid": true
   },
   {
