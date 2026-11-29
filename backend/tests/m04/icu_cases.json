@@ -916,6 +916,10 @@
     "valid": true
   },
   {
+    "text": "Answered",
+    "valid": true
+  },
+  {
     "text": "Answers",
     "valid": true
   },
@@ -1768,6 +1772,10 @@
     "valid": true
   },
   {
+    "text": "Confirm submission",
+    "valid": true
+  },
+  {
     "text": "Confirm that you consent to be contacted.",
     "valid": true
   },
@@ -1949,6 +1957,14 @@
   },
   {
     "text": "Could not save this lesson. Check your access and try again.",
+    "valid": true
+  },
+  {
+    "text": "Could not start the test. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Could not submit. Check your answers and try again.",
     "valid": true
   },
   {
@@ -2720,6 +2736,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid number.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid positive amount.",
     "valid": true
   },
@@ -3033,6 +3053,18 @@
   },
   {
     "text": "Fixed amount",
+    "valid": true
+  },
+  {
+    "text": "Flag for review",
+    "valid": true
+  },
+  {
+    "text": "Flagged",
+    "valid": true
+  },
+  {
+    "text": "Flagged questions: {count, number}",
     "valid": true
   },
   {
@@ -4116,6 +4148,10 @@
     "valid": true
   },
   {
+    "text": "Marks available: {points}",
+    "valid": true
+  },
+  {
     "text": "Marks cannot be more than {max}.",
     "valid": true
   },
@@ -4317,6 +4353,14 @@
   },
   {
     "text": "Move up",
+    "valid": true
+  },
+  {
+    "text": "Move {option} down",
+    "valid": true
+  },
+  {
+    "text": "Move {option} up",
     "valid": true
   },
   {
@@ -4561,6 +4605,10 @@
   },
   {
     "text": "No assignments to show",
+    "valid": true
+  },
+  {
+    "text": "No attempts left.",
     "valid": true
   },
   {
@@ -5061,6 +5109,10 @@
   },
   {
     "text": "Not required",
+    "valid": true
+  },
+  {
+    "text": "Not saved, retry",
     "valid": true
   },
   {
@@ -5712,6 +5764,10 @@
     "valid": true
   },
   {
+    "text": "Previous",
+    "valid": true
+  },
+  {
     "text": "Previous page",
     "valid": true
   },
@@ -5849,6 +5905,14 @@
   },
   {
     "text": "Question ID: {id}",
+    "valid": true
+  },
+  {
+    "text": "Question {current} of {total}",
+    "valid": true
+  },
+  {
+    "text": "Questions",
     "valid": true
   },
   {
@@ -6172,7 +6236,15 @@
     "valid": true
   },
   {
+    "text": "Results not released yet",
+    "valid": true
+  },
+  {
     "text": "Results pending",
+    "valid": true
+  },
+  {
+    "text": "Resume",
     "valid": true
   },
   {
@@ -6472,7 +6544,19 @@
     "valid": true
   },
   {
+    "text": "Saved",
+    "valid": true
+  },
+  {
+    "text": "Saved on this device — will sync",
+    "valid": true
+  },
+  {
     "text": "Saved on this device. It will sync when you are back online.",
+    "valid": true
+  },
+  {
+    "text": "Saving…",
     "valid": true
   },
   {
@@ -6908,6 +6992,10 @@
     "valid": true
   },
   {
+    "text": "Start test",
+    "valid": true
+  },
+  {
     "text": "Start time",
     "valid": true
   },
@@ -6921,6 +7009,10 @@
   },
   {
     "text": "Starter",
+    "valid": true
+  },
+  {
+    "text": "Starting a test needs a connection.",
     "valid": true
   },
   {
@@ -6980,6 +7072,10 @@
     "valid": true
   },
   {
+    "text": "Submission saved on this device — will sync",
+    "valid": true
+  },
+  {
     "text": "Submissions",
     "valid": true
   },
@@ -6989,6 +7085,14 @@
   },
   {
     "text": "Submit",
+    "valid": true
+  },
+  {
+    "text": "Submit test",
+    "valid": true
+  },
+  {
+    "text": "Submit this test?",
     "valid": true
   },
   {
@@ -7544,6 +7648,14 @@
     "valid": true
   },
   {
+    "text": "This test is closed.",
+    "valid": true
+  },
+  {
+    "text": "This test is not open yet.",
+    "valid": true
+  },
+  {
     "text": "This thread is archived and can no longer receive replies.",
     "valid": true
   },
@@ -7585,6 +7697,14 @@
   },
   {
     "text": "Time",
+    "valid": true
+  },
+  {
+    "text": "Time is up. Answers are locked.",
+    "valid": true
+  },
+  {
+    "text": "Time left: {minutes} min {seconds} sec",
     "valid": true
   },
   {
@@ -7784,6 +7904,14 @@
     "valid": true
   },
   {
+    "text": "Unanswered",
+    "valid": true
+  },
+  {
+    "text": "Unanswered questions: {count, number}",
+    "valid": true
+  },
+  {
     "text": "Unassigned",
     "valid": true
   },
@@ -7885,6 +8013,10 @@
   },
   {
     "text": "Use the account your institution gave you. You sign in on your institution's sign-in page and come back here.",
+    "valid": true
+  },
+  {
+    "text": "Use this order",
     "valid": true
   },
   {
@@ -8265,6 +8397,10 @@
   },
   {
     "text": "Written off",
+    "valid": true
+  },
+  {
+    "text": "Wrong answer penalty: {points}",
     "valid": true
   },
   {
@@ -9244,6 +9380,10 @@
     "valid": true
   },
   {
+    "text": "{minutes, plural, one {One minute left} other {# minutes left}}",
+    "valid": true
+  },
+  {
     "text": "{minutes} min",
     "valid": true
   },
@@ -9252,7 +9392,15 @@
     "valid": true
   },
   {
+    "text": "{minutes} मिनट शेष",
+    "valid": true
+  },
+  {
     "text": "{minutes} நிமி",
+    "valid": true
+  },
+  {
+    "text": "{minutes} நிமிடங்கள் மீதமுள்ளன",
     "valid": true
   },
   {
@@ -9317,6 +9465,22 @@
   },
   {
     "text": "{name} விடுமுறையை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{option} को ऊपर करें",
+    "valid": true
+  },
+  {
+    "text": "{option} को नीचे करें",
+    "valid": true
+  },
+  {
+    "text": "{option} என்பதை கீழே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "{option} என்பதை மேலே நகர்த்து",
     "valid": true
   },
   {
@@ -9773,6 +9937,14 @@
   },
   {
     "text": "अनुकूली",
+    "valid": true
+  },
+  {
+    "text": "अनुत्तरित",
+    "valid": true
+  },
+  {
+    "text": "अनुत्तरित प्रश्न: {count, number}",
     "valid": true
   },
   {
@@ -10680,6 +10852,10 @@
     "valid": true
   },
   {
+    "text": "इस डिवाइस पर सहेजा गया — कनेक्शन मिलने पर सिंक होगा",
+    "valid": true
+  },
+  {
     "text": "इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर यह सिंक हो जाएगा।",
     "valid": true
   },
@@ -10924,6 +11100,10 @@
     "valid": true
   },
   {
+    "text": "उत्तर दिया गया",
+    "valid": true
+  },
+  {
     "text": "उत्तर दें",
     "valid": true
   },
@@ -11020,6 +11200,10 @@
     "valid": true
   },
   {
+    "text": "उपलब्ध अंक: {points}",
+    "valid": true
+  },
+  {
     "text": "उपस्थित",
     "valid": true
   },
@@ -11048,6 +11232,10 @@
     "valid": true
   },
   {
+    "text": "ऊपर करें",
+    "valid": true
+  },
+  {
     "text": "ऊपर ले जाएँ",
     "valid": true
   },
@@ -11069,6 +11257,10 @@
   },
   {
     "text": "एक मान्य ईमेल पता दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य संख्या दर्ज करें।",
     "valid": true
   },
   {
@@ -11776,6 +11968,10 @@
     "valid": true
   },
   {
+    "text": "कोई प्रयास शेष नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई प्रवेश पत्र जारी नहीं हुआ है।",
     "valid": true
   },
@@ -12032,6 +12228,10 @@
     "valid": true
   },
   {
+    "text": "गलत उत्तर पर कटने वाले अंक: {points}",
+    "valid": true
+  },
+  {
     "text": "गिनती",
     "valid": true
   },
@@ -12137,6 +12337,14 @@
   },
   {
     "text": "चित्र",
+    "valid": true
+  },
+  {
+    "text": "चिह्नित",
+    "valid": true
+  },
+  {
+    "text": "चिह्नित प्रश्न: {count, number}",
     "valid": true
   },
   {
@@ -12304,6 +12512,10 @@
     "valid": true
   },
   {
+    "text": "जमा करने की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "जमा करें",
     "valid": true
   },
@@ -12317,6 +12529,10 @@
   },
   {
     "text": "जमा की गई",
+    "valid": true
+  },
+  {
+    "text": "जमा नहीं हो सका। अपने उत्तर जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -12369,6 +12585,10 @@
   },
   {
     "text": "जारी नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "जारी रखें",
     "valid": true
   },
   {
@@ -13080,6 +13300,10 @@
     "valid": true
   },
   {
+    "text": "नीचे करें",
+    "valid": true
+  },
+  {
     "text": "नीचे ले जाएँ",
     "valid": true
   },
@@ -13152,6 +13376,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम अभी जारी नहीं हुए हैं",
+    "valid": true
+  },
+  {
     "text": "परिणाम कब दिखेंगे",
     "valid": true
   },
@@ -13204,11 +13432,19 @@
     "valid": true
   },
   {
+    "text": "परीक्षा इस डिवाइस पर सहेजी गई — कनेक्शन मिलने पर जमा होगी",
+    "valid": true
+  },
+  {
     "text": "परीक्षा कार्यक्रम, बैठक योजना और प्रवेश पत्र",
     "valid": true
   },
   {
     "text": "परीक्षा की तारीखें, प्रवेश पत्र और पुनर्मूल्यांकन की स्थिति देखें।",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा जमा करें",
     "valid": true
   },
   {
@@ -13225,6 +13461,18 @@
   },
   {
     "text": "परीक्षा निर्धारित",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा शुरू करने के लिए इंटरनेट चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा शुरू नहीं हो सकी। फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -13477,6 +13725,10 @@
   },
   {
     "text": "पिक्सेल मान दर्ज करें (जैसे 8px)।",
+    "valid": true
+  },
+  {
+    "text": "पिछला",
     "valid": true
   },
   {
@@ -13929,6 +14181,10 @@
   },
   {
     "text": "प्रश्न",
+    "valid": true
+  },
+  {
+    "text": "प्रश्न {current}, कुल {total}",
     "valid": true
   },
   {
@@ -14892,6 +15148,18 @@
     "valid": true
   },
   {
+    "text": "यह परीक्षा अभी शुरू नहीं हुई है।",
+    "valid": true
+  },
+  {
+    "text": "यह परीक्षा जमा करें?",
+    "valid": true
+  },
+  {
+    "text": "यह परीक्षा समाप्त हो गई है।",
+    "valid": true
+  },
+  {
     "text": "यह पूछताछ लिंक किसी सक्रिय प्रवेश फ़ॉर्म से मेल नहीं खाता। लिंक जाँचें और फिर से कोशिश करें।",
     "valid": true
   },
@@ -14961,6 +15229,10 @@
   },
   {
     "text": "यहाँ लिखें…",
+    "valid": true
+  },
+  {
+    "text": "यही क्रम चुनें",
     "valid": true
   },
   {
@@ -15744,6 +16016,10 @@
     "valid": true
   },
   {
+    "text": "शेष समय: {minutes} मिनट {seconds} सेकंड",
+    "valid": true
+  },
+  {
     "text": "शैक्षणिक अवधियाँ",
     "valid": true
   },
@@ -16192,6 +16468,10 @@
     "valid": true
   },
   {
+    "text": "समय समाप्त। अब उत्तर बदले नहीं जा सकते।",
+    "valid": true
+  },
+  {
     "text": "समय सीमा",
     "valid": true
   },
@@ -16281,6 +16561,10 @@
   },
   {
     "text": "समीक्षा करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा के लिए चिह्नित करें",
     "valid": true
   },
   {
@@ -16381,6 +16665,18 @@
   },
   {
     "text": "सहेजने से पहले नीचे की हर विफल रंग जोड़ी ठीक करें या सुझाव का उपयोग करें।",
+    "valid": true
+  },
+  {
+    "text": "सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "सहेजा जा रहा है…",
+    "valid": true
+  },
+  {
+    "text": "सहेजा नहीं गया, फिर कोशिश करें",
     "valid": true
   },
   {
@@ -17860,6 +18156,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வரிசையைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
     "text": "இந்த வரைவை வெளியிட ஒப்புதல் அளிக்கவா?",
     "valid": true
   },
@@ -17948,6 +18248,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. மீண்டும் ஆன்லைனுக்கு வந்ததும் ஒத்திசைக்கப்படும்.",
     "valid": true
   },
@@ -17972,11 +18276,23 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தேர்வு இன்னும் தொடங்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேர்வு முடிந்துவிட்டது.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தேர்வுக்குத் தாள்கள் இல்லை.",
     "valid": true
   },
   {
     "text": "இந்தத் தேர்வுத் தாளுக்கான தற்போதைய இருக்கை ஒதுக்கீடுகள் மாற்றப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேர்வைச் சமர்ப்பிக்கவா?",
     "valid": true
   },
   {
@@ -19696,6 +20012,10 @@
     "valid": true
   },
   {
+    "text": "கிடைக்கக்கூடிய மதிப்பெண்கள்: {points}",
+    "valid": true
+  },
+  {
     "text": "கிரெகோரியன்",
     "valid": true
   },
@@ -19757,6 +20077,14 @@
   },
   {
     "text": "குடும்பம்",
+    "valid": true
+  },
+  {
+    "text": "குறிக்கப்பட்ட கேள்விகள்: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "குறிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -19896,7 +20224,15 @@
     "valid": true
   },
   {
+    "text": "கேள்வி {current} / {total}",
+    "valid": true
+  },
+  {
     "text": "கேள்வி அடையாளம்",
+    "valid": true
+  },
+  {
+    "text": "கேள்விகள்",
     "valid": true
   },
   {
@@ -20040,6 +20376,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிக்க முடியவில்லை. பதில்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -20060,7 +20400,15 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிப்பு இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பிப்பை உறுதிப்படுத்து",
     "valid": true
   },
   {
@@ -20420,6 +20768,10 @@
     "valid": true
   },
   {
+    "text": "செல்லுபடியாகும் எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "செல்லுபடியாகும் கேள்வி அடையாளத்தை உள்ளிடவும்.",
     "valid": true
   },
@@ -20437,6 +20789,18 @@
   },
   {
     "text": "சேமி",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கப்படவில்லை, மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -20816,6 +21180,10 @@
     "valid": true
   },
   {
+    "text": "தவறான பதிலுக்குக் கழிக்கப்படும் மதிப்பெண்கள்: {points}",
+    "valid": true
+  },
+  {
     "text": "தவிர்க்கப்பட்டது",
     "valid": true
   },
@@ -21164,6 +21532,22 @@
     "valid": true
   },
   {
+    "text": "தேர்வைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "தேர்வைத் தொடங்க இணைய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "தேர்வைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "தேர்வைத் தொடங்கு",
+    "valid": true
+  },
+  {
     "text": "தேவை",
     "valid": true
   },
@@ -21281,6 +21665,10 @@
   },
   {
     "text": "தொடங்கும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "தொடரவும்",
     "valid": true
   },
   {
@@ -21816,6 +22204,10 @@
     "valid": true
   },
   {
+    "text": "நேரம் முடிந்தது. பதில்களை இனி மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "நேரலை வகுப்பு",
     "valid": true
   },
@@ -22101,6 +22493,18 @@
   },
   {
     "text": "பதிலளி",
+    "valid": true
+  },
+  {
+    "text": "பதிலளிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பதிலளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதிலளிக்காத கேள்விகள்: {count, number}",
     "valid": true
   },
   {
@@ -23268,7 +23672,15 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் பார்க்கக் குறிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "மீதமுள்ள நேரம்: {minutes} நிமி {seconds} வி",
     "valid": true
   },
   {
@@ -23348,6 +23760,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுகள் இன்னும் வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள் எப்போது தெரியும்",
     "valid": true
   },
@@ -23404,6 +23820,10 @@
     "valid": true
   },
   {
+    "text": "முந்தையது",
+    "valid": true
+  },
+  {
     "text": "முன் தேவைகள்: {modules}",
     "valid": true
   },
@@ -23457,6 +23877,10 @@
   },
   {
     "text": "முயற்சிகள்",
+    "valid": true
+  },
+  {
+    "text": "முயற்சிகள் எதுவும் மீதமில்லை.",
     "valid": true
   },
   {

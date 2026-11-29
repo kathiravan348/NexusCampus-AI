@@ -7,7 +7,13 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { ApiRequestError, useMe, useOnlineTest } from "@nexus/services";
+import {
+  ApiRequestError,
+  useMe,
+  useOnlineTest,
+  useStartAttempt,
+  useTestAttempts,
+} from "@nexus/services";
 import { Badge, Button, Card, EmptyState, type BadgeProps } from "@nexus/ui-core";
 import {
   Archive,
@@ -19,10 +25,12 @@ import {
   Lock,
   type LucideIcon,
 } from "lucide-react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AttemptList } from "./AttemptList";
 import { ItemStatistics } from "./ItemStatistics";
+import { TakeTest, useTestWindow } from "./TakeTest";
 
 export interface OnlineTestViewProps {
   readonly testId: string;
@@ -81,6 +89,12 @@ export function OnlineTestView({ testId, spaceTitle }: OnlineTestViewProps) {
   const isStaff = hasStaff || (canManage && !hasLearner);
   const isLearnerOnly = hasLearner && !hasStaff;
 
+  const attempts = useTestAttempts(isLearnerOnly ? testId : null);
+  const start = useStartAttempt();
+  const [attemptId, setAttemptId] = useState<string | null>(null);
+  const clientId = useRef<string | null>(null);
+  const { online, now } = useTestWindow(testQuery.data?.opensAt, testQuery.data?.closesAt);
+
   const isNotFound =
     testQuery.isError &&
     testQuery.error instanceof ApiRequestError &&
@@ -88,6 +102,37 @@ export function OnlineTestView({ testId, spaceTitle }: OnlineTestViewProps) {
 
   const test = testQuery.data;
   const StatusIcon = test ? testStatusIcon[test.status] : null;
+
+  const active = attempts.data?.items.find((attempt) => attempt.status === "in_progress");
+  const reason =
+    !test ||
+    test.status === "closed" ||
+    test.status === "archived" ||
+    now >= Date.parse(test.closesAt)
+      ? "m33.take.closed"
+      : test.status !== "open" || now < Date.parse(test.opensAt)
+        ? "m33.take.notOpen"
+        : test.attemptsAllowed !== null &&
+            (attempts.data?.items.length ?? 0) >= test.attemptsAllowed
+          ? "m33.take.exhausted"
+          : null;
+
+  function begin() {
+    if (start.isPending) return;
+    clientId.current ??= crypto.randomUUID();
+    start.mutate(
+      { testId, input: { clientId: clientId.current } },
+      {
+        onSuccess: (delivery) => {
+          clientId.current = null;
+          setAttemptId(delivery.attempt.id);
+        },
+        onError: () => {
+          void attempts.refetch();
+        },
+      },
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -99,7 +144,9 @@ export function OnlineTestView({ testId, spaceTitle }: OnlineTestViewProps) {
         {t("m33.view.back")}
       </Link>
 
-      {testQuery.isPending ? (
+      {test && isLearnerOnly && attemptId ? (
+        <TakeTest key={attemptId} attemptId={attemptId} title={test.title} testId={test.id} />
+      ) : testQuery.isPending ? (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("common.loading")}
         </p>
@@ -135,10 +182,26 @@ export function OnlineTestView({ testId, spaceTitle }: OnlineTestViewProps) {
               <p className="mt-3 text-body-sm text-text-secondary">{t("m33.view.proctoredNote")}</p>
             )}
 
-            {isLearnerOnly && (
-              <p className="mt-3 rounded-md border border-border-default bg-bg-raised px-3 py-2 text-body-sm text-text-secondary">
-                {t("m33.view.takingLater")}
-              </p>
+            {isLearnerOnly && attempts.data && (
+              <div className="mt-3 space-y-2">
+                {active ? (
+                  <Button onClick={() => setAttemptId(active.id)}>{t("m33.take.resume")}</Button>
+                ) : reason ? (
+                  <p>{t(reason)}</p>
+                ) : (
+                  <>
+                    <Button
+                      disabled={!online || start.isPending}
+                      aria-describedby={!online ? "m33-offline-start" : undefined}
+                      onClick={begin}
+                    >
+                      {t("m33.take.start")}
+                    </Button>
+                    {!online && <p id="m33-offline-start">{t("m33.take.startOffline")}</p>}
+                  </>
+                )}
+                {start.isError && <p role="alert">{t("m33.take.startError")}</p>}
+              </div>
             )}
 
             <dl className="mt-4 grid gap-3 text-body-sm sm:grid-cols-2 lg:grid-cols-3">
