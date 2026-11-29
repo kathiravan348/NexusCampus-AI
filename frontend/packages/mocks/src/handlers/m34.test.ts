@@ -130,13 +130,18 @@ describe("M34 read handlers", () => {
     expect(recordings.items.every((row) => row.sessionId === session.id)).toBe(true);
   });
 
-  it("allows a flag reviewer to read flags and recordings", async () => {
+  it("allows a flag reviewer to read sessions, flags and recordings", async () => {
     const { userId } = staffViewer("reviewer");
-    const { settings, sessionPath, settingsPath } = midterm();
+    const { settings, sessions, sessionPath, settingsPath } = midterm();
 
     const sessionsPath = `/proctoring-sessions?testId=${settings.testId}`;
     expect((await get(settingsPath, userId)).status).toBe(403);
-    expect((await get(sessionsPath, userId)).status).toBe(403);
+    const listed = await parse(
+      await get(sessionsPath, userId),
+      pageSchema(ProctoringSessionSchema),
+    );
+    expect(listed.items).toEqual(sessions);
+    expect((await get("/proctoring-sessions", userId)).status).toBe(200);
     expect((await get(`${sessionPath}/flags`, userId)).status).toBe(200);
     expect((await get(`${sessionPath}/recordings`, userId)).status).toBe(200);
   });
@@ -147,6 +152,7 @@ describe("M34 read handlers", () => {
     const learner = mockDb.learners.find((row) => row.tenantId === tenant)!;
     const routes = [
       settingsPath,
+      "/proctoring-sessions",
       `/proctoring-sessions?testId=${settings.testId}`,
       `${sessionPath}/flags`,
       `${sessionPath}/recordings`,

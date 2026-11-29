@@ -63,7 +63,7 @@
 | NEX-275 | M38 support records data: log a support session and goal progress (contracts, mocks, hooks) — split from NEX-235 | B | done | Codex | 264 |
 | NEX-276 | M91 guardian media opt-out data: allow / opt out of media sharing (contracts, mocks, hook) — split from NEX-236 | B | done | Gemini | 264 |
 | NEX-277 | M46 early-warning data: review a risk score, record an intervention (contracts, mocks, hooks) — split from NEX-237 | B | done | Codex | 224 |
-| NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | planned | — | 271, 230, 270 |
+| NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | done | Codex | 271, 230, 270 |
 | NEX-232 | M35 AI tutor & learning paths screens: mastery, paths, tutor settings, session transcripts | C | planned | — | 231, 272 |
 | NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | planned | — | 224, 232, 273 |
 | NEX-234 | M37 Early years (offline L2, mobile first) | C | draft | — | 224, 233, 274 |
