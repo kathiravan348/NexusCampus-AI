@@ -10403,6 +10403,206 @@
     "message": "View tutor transcripts",
     "description": "Permission description: View transcripts of learners' conversations with the AI tutor."
   },
+  "m36.nav.title": {
+    "message": "Live classes",
+    "description": "Module name in navigation and page heading."
+  },
+  "m36.nav.summary": {
+    "message": "View sessions, recordings and class summaries.",
+    "description": "Short description on the module tile."
+  },
+  "m36.page.intro": {
+    "message": "Choose a course space or open a session to see its details.",
+    "description": "Instruction above the session list."
+  },
+  "m36.page.space": {
+    "message": "Course space",
+    "description": "Label for the course space selector."
+  },
+  "m36.page.all": {
+    "message": "All",
+    "description": "Include every accessible course space in the filter."
+  },
+  "m36.page.unnamedSpace": {
+    "message": "Course space {number}",
+    "description": "Ordinal for an accessible space whose title is unavailable."
+  },
+  "m36.page.institution": {
+    "message": "Institution-wide",
+    "description": "Session without a specific course space."
+  },
+  "m36.list.empty": {
+    "message": "No live sessions to show",
+    "description": "Empty result after applying the space filter."
+  },
+  "m36.list.range": {
+    "message": "{start} – {end}",
+    "description": "Scheduled start and end, both formatted in the institution time zone."
+  },
+  "m36.list.recorded": {
+    "message": "Recorded",
+    "description": "Badge for sessions with recording enabled."
+  },
+  "m36.status.scheduled": {
+    "message": "Scheduled",
+    "description": "Session scheduled to take place."
+  },
+  "m36.status.live": {
+    "message": "Live now",
+    "description": "Session currently in progress."
+  },
+  "m36.status.ended": {
+    "message": "Ended",
+    "description": "Session that has finished."
+  },
+  "m36.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Session that was cancelled."
+  },
+  "m36.joins.heading": {
+    "message": "Participation",
+    "description": "Heading for session join information."
+  },
+  "m36.joins.total": {
+    "message": "People: {people, number} · Total minutes: {minutes, number}",
+    "description": "Staff aggregate of distinct participants and minutes across joins."
+  },
+  "m36.joins.own": {
+    "message": "You joined at {time} · Minutes: {minutes, number}",
+    "description": "One join belonging to the signed-in learner."
+  },
+  "m36.joins.empty": {
+    "message": "No participation recorded for you",
+    "description": "Learner has no joins for this session."
+  },
+  "m36.recordings.heading": {
+    "message": "Recordings",
+    "description": "Section heading for session recording metadata."
+  },
+  "m36.recordings.empty": {
+    "message": "No recordings to show",
+    "description": "No recording available to this viewer."
+  },
+  "m36.recordingStatus.processing": {
+    "message": "Processing",
+    "description": "Recording is being prepared."
+  },
+  "m36.recordingStatus.ready": {
+    "message": "Ready",
+    "description": "Recording is ready."
+  },
+  "m36.recordingStatus.failed": {
+    "message": "Failed",
+    "description": "Recording processing failed."
+  },
+  "m36.recordingStatus.deleted": {
+    "message": "Deleted",
+    "description": "Recording was deleted."
+  },
+  "m36.recordings.duration": {
+    "message": "Duration in seconds: {seconds, number}",
+    "description": "Duration of the recording in seconds."
+  },
+  "m36.recordings.size": {
+    "message": "Size in bytes: {bytes, number}",
+    "description": "Recording file size in bytes."
+  },
+  "m36.recordings.deleted": {
+    "message": "Deleted on {date, date, long}",
+    "description": "Calendar date set for recording deletion."
+  },
+  "m36.recordings.notice": {
+    "message": "Participants were told this session was recorded.",
+    "description": "Recording notice shown to participants."
+  },
+  "m36.schedule.action": {
+    "message": "Schedule a session",
+    "description": "Open the scheduling form, also its heading."
+  },
+  "m36.schedule.title": {
+    "message": "Session title",
+    "description": "Title input for a new live session."
+  },
+  "m36.schedule.zone": {
+    "message": "Enter times in your device time zone ({zone}).",
+    "description": "Explains the time zone of the date and time inputs."
+  },
+  "m36.schedule.start": {
+    "message": "Start time",
+    "description": "Start date and time input."
+  },
+  "m36.schedule.end": {
+    "message": "End time",
+    "description": "End date and time input."
+  },
+  "m36.schedule.record": {
+    "message": "Record this session",
+    "description": "Allow recording for a new live session."
+  },
+  "m36.schedule.attendance": {
+    "message": "Suggest attendance from participation",
+    "description": "Use joins for attendance suggestions."
+  },
+  "m36.schedule.endAfter": {
+    "message": "Choose an end time after the start time.",
+    "description": "Validation for an invalid time interval."
+  },
+  "m36.schedule.invalid": {
+    "message": "Check this field and try again.",
+    "description": "Fixed validation message for a field rejected by the service."
+  },
+  "m36.schedule.staffError": {
+    "message": "Your staff profile cannot host this session.",
+    "description": "Validation of the automatic host profile."
+  },
+  "m36.schedule.submit": {
+    "message": "Schedule",
+    "description": "Submit the completed session form."
+  },
+  "m36.schedule.offline": {
+    "message": "Scheduling needs a connection",
+    "description": "Reason scheduling is unavailable offline."
+  },
+  "m36.summary.heading": {
+    "message": "Session summary",
+    "description": "Heading for the summary and chapters."
+  },
+  "m36.summary.empty": {
+    "message": "No summary yet",
+    "description": "No summary available to this viewer."
+  },
+  "m36.summary.ai": {
+    "message": "AI generated",
+    "description": "Badge identifying AI-generated summary and chapters."
+  },
+  "m36.summary.draft": {
+    "message": "Draft",
+    "description": "Unpublished summary status."
+  },
+  "m36.summary.published": {
+    "message": "Published",
+    "description": "Published summary status."
+  },
+  "m36.summary.source": {
+    "message": "Source: Session recording",
+    "description": "Identifies the source of the summary."
+  },
+  "m36.summary.publish": {
+    "message": "Publish",
+    "description": "Publish the reviewed draft to learners."
+  },
+  "m36.summary.offline": {
+    "message": "Publishing needs a connection",
+    "description": "Reason summary publication is unavailable offline."
+  },
+  "m36.summary.disabled": {
+    "message": "AI summaries are switched off for your institution",
+    "description": "Institution AI settings prevented publication."
+  },
+  "m36.summary.already": {
+    "message": "Already published",
+    "description": "Another publisher completed the draft first."
+  },
   "m36.permission.liveRead": {
     "message": "View live classes",
     "description": "Permission description: View live class sessions."

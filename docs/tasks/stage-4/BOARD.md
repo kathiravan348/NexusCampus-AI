@@ -65,7 +65,7 @@
 | NEX-277 | M46 early-warning data: review a risk score, record an intervention (contracts, mocks, hooks) — split from NEX-237 | B | done | Codex | 224 |
 | NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | done | Codex | 271, 230, 270 |
 | NEX-232 | M35 AI tutor & learning paths screens: mastery, paths, tutor settings, session transcripts | C | done | Codex | 231, 272 |
-| NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | planned | — | 224, 232, 273 |
+| NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | done | Codex | 224, 232, 273 |
 | NEX-234 | M37 early years diary screens: a child's day, record an entry offline (L2, mobile first) | C | planned | — | 224, 233, 274 |
 | NEX-235 | M38 inclusion screens: support plans, goals, accommodations, record a session and goal progress | C | planned | — | 224, 234, 275 |
 | NEX-236 | M91 Media, portfolios & learning evidence (guardian media opt-out) | C | draft | — | 224, 235, 276 |
