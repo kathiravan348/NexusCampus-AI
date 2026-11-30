@@ -11207,6 +11207,310 @@
     "message": "Manage library circulation",
     "description": "Permission description: Manage library loans, holds and fines."
   },
+  "m39.nav.title": {
+    "message": "Library",
+    "description": "Navigation label for the library module."
+  },
+  "m39.nav.summary": {
+    "message": "Search the catalogue and follow loans, holds and fines.",
+    "description": "Short summary of the library module in navigation."
+  },
+  "m39.page.intro": {
+    "message": "Find a title, see which copies are on the shelf and follow your own borrowing.",
+    "description": "Instruction under the library page heading."
+  },
+  "m39.tabs.catalogue": {
+    "message": "Catalogue",
+    "description": "Tab that shows the library catalogue."
+  },
+  "m39.tabs.mine": {
+    "message": "My library",
+    "description": "Tab that shows the viewer's own loans, holds, fines and suggestions."
+  },
+  "m39.tabs.desk": {
+    "message": "Circulation",
+    "description": "Tab for library staff with every current loan and open fine."
+  },
+  "m39.catalogue.search": {
+    "message": "Search title, author or subject",
+    "description": "Label of the catalogue search box."
+  },
+  "m39.catalogue.kind": {
+    "message": "Kind",
+    "description": "Label of the catalogue kind filter."
+  },
+  "m39.catalogue.allKinds": {
+    "message": "All kinds",
+    "description": "Filter option that shows every kind of catalogue record."
+  },
+  "m39.catalogue.label": {
+    "message": "Catalogue records",
+    "description": "Accessible name of the catalogue list."
+  },
+  "m39.catalogue.empty": {
+    "message": "The catalogue has no titles yet.",
+    "description": "Empty state when the library catalogue has no records."
+  },
+  "m39.catalogue.noMatch": {
+    "message": "No titles match your search.",
+    "description": "Empty state when the search or filter matches nothing."
+  },
+  "m39.catalogue.digital": {
+    "message": "Digital",
+    "description": "Badge on a catalogue record that is read online."
+  },
+  "m39.catalogue.open": {
+    "message": "Open",
+    "description": "Button that opens a catalogue record."
+  },
+  "m39.kind.book": {
+    "message": "Book",
+    "description": "Catalogue record kind: printed book."
+  },
+  "m39.kind.ebook": {
+    "message": "E-book",
+    "description": "Catalogue record kind: electronic book."
+  },
+  "m39.kind.journal": {
+    "message": "Journal",
+    "description": "Catalogue record kind: journal or magazine."
+  },
+  "m39.kind.audio": {
+    "message": "Audio",
+    "description": "Catalogue record kind: audio recording."
+  },
+  "m39.kind.video": {
+    "message": "Video",
+    "description": "Catalogue record kind: video recording."
+  },
+  "m39.kind.digitalResource": {
+    "message": "Digital resource",
+    "description": "Catalogue record kind: online resource."
+  },
+  "m39.source.isbnLookup": {
+    "message": "Catalogued from an ISBN lookup and checked by library staff.",
+    "description": "Note on a record that came from an ISBN lookup."
+  },
+  "m39.source.aiPhoto": {
+    "message": "Catalogued with AI from a photo and checked by library staff.",
+    "description": "Note on a record that AI drafted from a photo."
+  },
+  "m39.record.back": {
+    "message": "Back to the catalogue",
+    "description": "Button that returns from a record to the catalogue."
+  },
+  "m39.record.kind": {
+    "message": "Kind",
+    "description": "Label for a record's kind."
+  },
+  "m39.record.authors": {
+    "message": "Authors",
+    "description": "Label for a record's authors."
+  },
+  "m39.record.isbn": {
+    "message": "ISBN",
+    "description": "Label for a record's ISBN."
+  },
+  "m39.record.publisher": {
+    "message": "Publisher",
+    "description": "Label for a record's publisher."
+  },
+  "m39.record.year": {
+    "message": "Year",
+    "description": "Label for a record's publication year."
+  },
+  "m39.record.subjects": {
+    "message": "Subjects",
+    "description": "Label for a record's subjects."
+  },
+  "m39.record.classification": {
+    "message": "Classification",
+    "description": "Label for a record's shelf classification."
+  },
+  "m39.copies.title": {
+    "message": "Copies",
+    "description": "Heading of a record's copy list."
+  },
+  "m39.copies.digital": {
+    "message": "Read online through the library's digital provider; there are no copies to borrow.",
+    "description": "Note on a digital record without physical copies."
+  },
+  "m39.copies.empty": {
+    "message": "No copies on the shelves yet.",
+    "description": "Empty state when a record has no copies."
+  },
+  "m39.copies.available": {
+    "message": "{available} of {total} copies available",
+    "description": "How many copies of a record can be borrowed now."
+  },
+  "m39.copyStatus.available": {
+    "message": "Available",
+    "description": "Copy status: on the shelf."
+  },
+  "m39.copyStatus.onLoan": {
+    "message": "On loan",
+    "description": "Copy status: borrowed."
+  },
+  "m39.copyStatus.onHold": {
+    "message": "On hold",
+    "description": "Copy status: kept for a reservation."
+  },
+  "m39.copyStatus.inRepair": {
+    "message": "In repair",
+    "description": "Copy status: being repaired."
+  },
+  "m39.copyStatus.lost": {
+    "message": "Lost",
+    "description": "Copy status: lost."
+  },
+  "m39.copyStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Copy status: removed from the collection."
+  },
+  "m39.mine.you": {
+    "message": "You",
+    "description": "Heading over the viewer's own borrowing."
+  },
+  "m39.mine.empty": {
+    "message": "Nothing borrowed, reserved or suggested yet.",
+    "description": "Empty state of the My library tab."
+  },
+  "m39.mine.unknownTitle": {
+    "message": "Title not available",
+    "description": "Fallback when a loan's title cannot be loaded."
+  },
+  "m39.mine.loans": {
+    "message": "Loans",
+    "description": "Heading of a borrower's loans."
+  },
+  "m39.mine.holds": {
+    "message": "Holds",
+    "description": "Heading of a borrower's reservations."
+  },
+  "m39.mine.fines": {
+    "message": "Fines",
+    "description": "Heading of a borrower's fines."
+  },
+  "m39.mine.suggestions": {
+    "message": "Reading suggestions",
+    "description": "Heading of AI reading suggestions for the viewer."
+  },
+  "m39.borrower.number": {
+    "message": "Borrower {number}",
+    "description": "Fallback name for a borrower the viewer may not identify."
+  },
+  "m39.loanStatus.active": {
+    "message": "On loan",
+    "description": "Loan status: still borrowed."
+  },
+  "m39.loanStatus.overdue": {
+    "message": "Overdue",
+    "description": "Loan status: past its due date."
+  },
+  "m39.loanStatus.returned": {
+    "message": "Returned",
+    "description": "Loan status: given back."
+  },
+  "m39.loanStatus.lost": {
+    "message": "Lost",
+    "description": "Loan status: the copy was lost."
+  },
+  "m39.loan.dates": {
+    "message": "Borrowed {issued} · due {due}",
+    "description": "Issue and due dates of a loan."
+  },
+  "m39.loan.returned": {
+    "message": "Returned {date}",
+    "description": "Date a loan was returned."
+  },
+  "m39.holdStatus.waiting": {
+    "message": "Waiting",
+    "description": "Hold status: in the queue."
+  },
+  "m39.holdStatus.ready": {
+    "message": "Ready to collect",
+    "description": "Hold status: a copy is kept at the desk."
+  },
+  "m39.holdStatus.fulfilled": {
+    "message": "Collected",
+    "description": "Hold status: the borrower collected the copy."
+  },
+  "m39.holdStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Hold status: cancelled."
+  },
+  "m39.holdStatus.expired": {
+    "message": "Expired",
+    "description": "Hold status: not collected in time."
+  },
+  "m39.hold.position": {
+    "message": "Number {position} in the queue",
+    "description": "A waiting hold's place in the queue."
+  },
+  "m39.hold.readyUntil": {
+    "message": "Collect by {time}",
+    "description": "Last time to collect a ready hold."
+  },
+  "m39.fineStatus.open": {
+    "message": "Open",
+    "description": "Fine status: not yet paid."
+  },
+  "m39.fineStatus.invoiced": {
+    "message": "Added to fees",
+    "description": "Fine status: added to a fee invoice."
+  },
+  "m39.fineStatus.paid": {
+    "message": "Paid",
+    "description": "Fine status: paid."
+  },
+  "m39.fineStatus.waived": {
+    "message": "Waived",
+    "description": "Fine status: cancelled by library staff."
+  },
+  "m39.fineReason.overdue": {
+    "message": "Returned late",
+    "description": "Fine reason: the loan was overdue."
+  },
+  "m39.fineReason.lost": {
+    "message": "Lost item",
+    "description": "Fine reason: the copy was lost."
+  },
+  "m39.fineReason.damage": {
+    "message": "Damaged item",
+    "description": "Fine reason: the copy was damaged."
+  },
+  "m39.suggestion.ai": {
+    "message": "AI suggestion",
+    "description": "Label that marks a reading suggestion as AI-generated."
+  },
+  "m39.suggestion.reason": {
+    "message": "Why: {reason}",
+    "description": "The reason an AI reading suggestion was made."
+  },
+  "m39.desk.loans": {
+    "message": "Current loans",
+    "description": "Heading of every current loan at the circulation desk."
+  },
+  "m39.desk.noLoans": {
+    "message": "No books are out on loan.",
+    "description": "Empty state when no loan is current."
+  },
+  "m39.desk.due": {
+    "message": "Due {date}",
+    "description": "Due date of a current loan."
+  },
+  "m39.desk.fines": {
+    "message": "Open fines",
+    "description": "Heading of unpaid fines at the circulation desk."
+  },
+  "m39.desk.noFines": {
+    "message": "No open fines.",
+    "description": "Empty state when no fine is open."
+  },
+  "m39.desk.total": {
+    "message": "Total open: {amount}",
+    "description": "Sum of open fines in one currency."
+  },
   "m40.permission.seriesRead": {
     "message": "View test series",
     "description": "Permission description: View test series for coaching and test preparation."
