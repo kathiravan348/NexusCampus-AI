@@ -808,6 +808,10 @@
     "valid": true
   },
   {
+    "text": "Add when the nap ended, after it started.",
+    "valid": true
+  },
+  {
     "text": "Add-on",
     "valid": true
   },
@@ -953,6 +957,10 @@
   },
   {
     "text": "Alumni",
+    "valid": true
+  },
+  {
+    "text": "Amount",
     "valid": true
   },
   {
@@ -1652,6 +1660,10 @@
     "valid": true
   },
   {
+    "text": "Child {number}",
+    "valid": true
+  },
+  {
     "text": "Children",
     "valid": true
   },
@@ -1724,11 +1736,19 @@
     "valid": true
   },
   {
+    "text": "Choose how much the child had.",
+    "valid": true
+  },
+  {
     "text": "Choose how you hear from your institution. Administrators also edit the messages and see what was sent.",
     "valid": true
   },
   {
     "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
+    "text": "Choose the nappy state.",
     "valid": true
   },
   {
@@ -2312,6 +2332,10 @@
     "valid": true
   },
   {
+    "text": "Day",
+    "valid": true
+  },
+  {
     "text": "Deadline for data requests",
     "valid": true
   },
@@ -2452,6 +2476,10 @@
     "valid": true
   },
   {
+    "text": "Diary entries",
+    "valid": true
+  },
+  {
     "text": "Dietary",
     "valid": true
   },
@@ -2469,6 +2497,10 @@
   },
   {
     "text": "Direct message",
+    "valid": true
+  },
+  {
+    "text": "Dirty",
     "valid": true
   },
   {
@@ -2604,6 +2636,14 @@
     "valid": true
   },
   {
+    "text": "Drink",
+    "valid": true
+  },
+  {
+    "text": "Dry",
+    "valid": true
+  },
+  {
     "text": "Dry run ready",
     "valid": true
   },
@@ -2661,6 +2701,10 @@
   },
   {
     "text": "Early years & preschool",
+    "valid": true
+  },
+  {
+    "text": "Early years diary",
     "valid": true
   },
   {
@@ -2880,6 +2924,10 @@
     "valid": true
   },
   {
+    "text": "Enter a time from the last 7 days, not in the future.",
+    "valid": true
+  },
+  {
     "text": "Enter a title of up to 200 characters.",
     "valid": true
   },
@@ -3001,6 +3049,14 @@
   },
   {
     "text": "Enterprise edition",
+    "valid": true
+  },
+  {
+    "text": "Entry saved.",
+    "valid": true
+  },
+  {
+    "text": "Entry type",
     "valid": true
   },
   {
@@ -3916,6 +3972,10 @@
     "valid": true
   },
   {
+    "text": "Keep the note to 500 characters.",
+    "valid": true
+  },
+  {
     "text": "Keep the server's",
     "valid": true
   },
@@ -4456,6 +4516,10 @@
     "valid": true
   },
   {
+    "text": "Meal",
+    "valid": true
+  },
+  {
     "text": "Medical",
     "valid": true
   },
@@ -4616,6 +4680,10 @@
     "valid": true
   },
   {
+    "text": "Most",
+    "valid": true
+  },
+  {
     "text": "Mother",
     "valid": true
   },
@@ -4672,6 +4740,22 @@
     "valid": true
   },
   {
+    "text": "Nap",
+    "valid": true
+  },
+  {
+    "text": "Nap ended at",
+    "valid": true
+  },
+  {
+    "text": "Nappy",
+    "valid": true
+  },
+  {
+    "text": "Nappy: {state}",
+    "valid": true
+  },
+  {
     "text": "Navigation menu",
     "valid": true
   },
@@ -4709,6 +4793,10 @@
   },
   {
     "text": "New custom role",
+    "valid": true
+  },
+  {
+    "text": "New diary entry",
     "valid": true
   },
   {
@@ -4932,6 +5020,10 @@
     "valid": true
   },
   {
+    "text": "No children to show.",
+    "valid": true
+  },
+  {
     "text": "No class for the next level yet",
     "valid": true
   },
@@ -5025,6 +5117,10 @@
   },
   {
     "text": "No enrolments recorded.",
+    "valid": true
+  },
+  {
+    "text": "No entries for this day.",
     "valid": true
   },
   {
@@ -5485,6 +5581,10 @@
   },
   {
     "text": "Not verified",
+    "valid": true
+  },
+  {
+    "text": "Note",
     "valid": true
   },
   {
@@ -6024,6 +6124,10 @@
     "valid": true
   },
   {
+    "text": "Pick a child and a day to see the diary.",
+    "valid": true
+  },
+  {
     "text": "Pick an institution and a role. This prototype uses fictional demo data and needs no password.",
     "valid": true
   },
@@ -6421,6 +6525,14 @@
   },
   {
     "text": "Record a cash, cheque or bank-transfer receipt against open invoices for one learner.",
+    "valid": true
+  },
+  {
+    "text": "Record an entry",
+    "valid": true
+  },
+  {
+    "text": "Record and share each child's day.",
     "valid": true
   },
   {
@@ -6980,11 +7092,19 @@
     "valid": true
   },
   {
+    "text": "Save entry",
+    "valid": true
+  },
+  {
     "text": "Saved",
     "valid": true
   },
   {
     "text": "Saved on this device — will sync",
+    "valid": true
+  },
+  {
+    "text": "Saved on this device. It will send when you are back online.",
     "valid": true
   },
   {
@@ -7276,6 +7396,14 @@
     "valid": true
   },
   {
+    "text": "Share with family",
+    "valid": true
+  },
+  {
+    "text": "Shared with family",
+    "valid": true
+  },
+  {
     "text": "Short text",
     "valid": true
   },
@@ -7376,6 +7504,10 @@
     "valid": true
   },
   {
+    "text": "Some",
+    "valid": true
+  },
+  {
     "text": "Some file or outcome choices could not be loaded.",
     "valid": true
   },
@@ -7445,6 +7577,10 @@
   },
   {
     "text": "Staff member {number}",
+    "valid": true
+  },
+  {
+    "text": "Staff only",
     "valid": true
   },
   {
@@ -7912,6 +8048,10 @@
     "valid": true
   },
   {
+    "text": "The diary could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "The document could not be revoked.",
     "valid": true
   },
@@ -7921,6 +8061,10 @@
   },
   {
     "text": "The enquiry form could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "The entry could not be saved. Try again.",
     "valid": true
   },
   {
@@ -8288,6 +8432,10 @@
     "valid": true
   },
   {
+    "text": "Toilet",
+    "valid": true
+  },
+  {
     "text": "Total",
     "valid": true
   },
@@ -8493,6 +8641,10 @@
   },
   {
     "text": "Until",
+    "valid": true
+  },
+  {
+    "text": "Until {time}",
     "valid": true
   },
   {
@@ -8877,6 +9029,10 @@
   },
   {
     "text": "Welcome, {name}",
+    "valid": true
+  },
+  {
+    "text": "Wet",
     "valid": true
   },
   {
@@ -9960,6 +10116,10 @@
     "valid": true
   },
   {
+    "text": "{max} இல் {count} எழுத்துகள்",
+    "valid": true
+  },
+  {
     "text": "{max} எழுத்துகளில் {count}",
     "valid": true
   },
@@ -10256,6 +10416,10 @@
     "valid": true
   },
   {
+    "text": "{time} வரை",
+    "valid": true
+  },
+  {
     "text": "{title} खोलें",
     "valid": true
   },
@@ -10533,6 +10697,10 @@
   },
   {
     "text": "अधिकतम: {max} / सप्ताह",
+    "valid": true
+  },
+  {
+    "text": "अधिकांश",
     "valid": true
   },
   {
@@ -11588,6 +11756,10 @@
     "valid": true
   },
   {
+    "text": "इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर यह भेज दिया जाएगा।",
+    "valid": true
+  },
+  {
     "text": "इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर यह सिंक हो जाएगा।",
     "valid": true
   },
@@ -11597,6 +11769,10 @@
   },
   {
     "text": "इस ढाँचे में अभी कोई अधिगम परिणाम नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस दिन की कोई प्रविष्टि नहीं है।",
     "valid": true
   },
   {
@@ -12532,6 +12708,10 @@
     "valid": true
   },
   {
+    "text": "कुछ नहीं",
+    "valid": true
+  },
+  {
     "text": "कुछ फ़ाइलों या परिणामों के विकल्प लोड नहीं हो सके।",
     "valid": true
   },
@@ -12573,6 +12753,10 @@
   },
   {
     "text": "केवल ओवरराइड किए गए",
+    "valid": true
+  },
+  {
+    "text": "केवल कर्मचारी",
     "valid": true
   },
   {
@@ -13016,6 +13200,10 @@
     "valid": true
   },
   {
+    "text": "गंदी",
+    "valid": true
+  },
+  {
     "text": "गंभीर",
     "valid": true
   },
@@ -13053,6 +13241,10 @@
   },
   {
     "text": "गिनती",
+    "valid": true
+  },
+  {
+    "text": "गीली",
     "valid": true
   },
   {
@@ -13229,6 +13421,10 @@
   },
   {
     "text": "चुनें कि आपकी संस्था आपसे कैसे संपर्क करे। व्यवस्थापक संदेश संपादित भी करते हैं और देखते हैं कि क्या भेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "चुनें कि बच्चे ने कितना लिया।",
     "valid": true
   },
   {
@@ -13452,6 +13648,18 @@
     "valid": true
   },
   {
+    "text": "झपकी",
+    "valid": true
+  },
+  {
+    "text": "झपकी समाप्त होने का समय",
+    "valid": true
+  },
+  {
+    "text": "झपकी समाप्त होने का समय जोड़ें, शुरू होने के बाद का।",
+    "valid": true
+  },
+  {
     "text": "टकराव",
     "valid": true
   },
@@ -13476,7 +13684,15 @@
     "valid": true
   },
   {
+    "text": "टिप्पणी",
+    "valid": true
+  },
+  {
     "text": "टिप्पणी (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणी 500 अक्षरों तक रखें।",
     "valid": true
   },
   {
@@ -13581,6 +13797,18 @@
   },
   {
     "text": "डायग्नोस्टिक्स · {date} · {size}",
+    "valid": true
+  },
+  {
+    "text": "डायरी देखने के लिए एक बच्चा और एक दिन चुनें।",
+    "valid": true
+  },
+  {
+    "text": "डायरी प्रविष्टियाँ",
+    "valid": true
+  },
+  {
+    "text": "डायरी लोड नहीं हो सकी।",
     "valid": true
   },
   {
@@ -13808,6 +14036,10 @@
     "valid": true
   },
   {
+    "text": "थोड़ा",
+    "valid": true
+  },
+  {
     "text": "दक्षता",
     "valid": true
   },
@@ -13900,6 +14132,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई बच्चा नहीं है।",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई बैठक बुकिंग नहीं है",
     "valid": true
   },
@@ -13917,6 +14153,10 @@
   },
   {
     "text": "दिखाने के लिए कोई सूचना नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिन",
     "valid": true
   },
   {
@@ -14005,6 +14245,10 @@
   },
   {
     "text": "नई घोषणा",
+    "valid": true
+  },
+  {
+    "text": "नई डायरी प्रविष्टि",
     "valid": true
   },
   {
@@ -14220,6 +14464,18 @@
     "valid": true
   },
   {
+    "text": "नैपी",
+    "valid": true
+  },
+  {
+    "text": "नैपी की स्थिति चुनें।",
+    "valid": true
+  },
+  {
+    "text": "नैपी: {state}",
+    "valid": true
+  },
+  {
     "text": "न्यायालय आदेश टिप्पणी",
     "valid": true
   },
@@ -14301,6 +14557,14 @@
   },
   {
     "text": "परिवार",
+    "valid": true
+  },
+  {
+    "text": "परिवार के साथ साझा",
+    "valid": true
+  },
+  {
+    "text": "परिवार के साथ साझा करें",
     "valid": true
   },
   {
@@ -14684,6 +14948,10 @@
     "valid": true
   },
   {
+    "text": "पिछले 7 दिनों का समय दर्ज करें, भविष्य का नहीं।",
+    "valid": true
+  },
+  {
     "text": "पिछले आयात कार्य देखें, स्तंभ मानचित्रण और सत्यापन समस्याएँ जाँचें, या नई फ़ाइल दर्ज करें।",
     "valid": true
   },
@@ -14892,6 +15160,10 @@
     "valid": true
   },
   {
+    "text": "पेय",
+    "valid": true
+  },
+  {
     "text": "पैकेज",
     "valid": true
   },
@@ -15092,6 +15364,10 @@
     "valid": true
   },
   {
+    "text": "प्रविष्टि का प्रकार",
+    "valid": true
+  },
+  {
     "text": "प्रविष्टि की तारीख",
     "valid": true
   },
@@ -15101,6 +15377,18 @@
   },
   {
     "text": "प्रविष्टि दर्ज नहीं हो सकी। विवरण जाँचें और फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि सहेजी गई।",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि सहेजी नहीं जा सकी। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि सहेजें",
     "valid": true
   },
   {
@@ -15241,6 +15529,10 @@
   },
   {
     "text": "प्रारंभ समय",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभिक बाल्यावस्था डायरी",
     "valid": true
   },
   {
@@ -15457,6 +15749,10 @@
   },
   {
     "text": "बच्चा",
+    "valid": true
+  },
+  {
+    "text": "बच्चा {number}",
     "valid": true
   },
   {
@@ -15848,6 +16144,10 @@
     "valid": true
   },
   {
+    "text": "भोजन",
+    "valid": true
+  },
+  {
     "text": "मंगलवार",
     "valid": true
   },
@@ -15889,6 +16189,14 @@
   },
   {
     "text": "माता-पिता या अभिभावक",
+    "valid": true
+  },
+  {
+    "text": "मात्रा",
+    "valid": true
+  },
+  {
+    "text": "मात्रा: {amount}",
     "valid": true
   },
   {
@@ -17132,6 +17440,10 @@
     "valid": true
   },
   {
+    "text": "शौचालय",
+    "valid": true
+  },
+  {
     "text": "श्रृंखला जाँचने के लिए फ़िल्टर हटाएँ।",
     "valid": true
   },
@@ -17505,6 +17817,10 @@
   },
   {
     "text": "सफल",
+    "valid": true
+  },
+  {
+    "text": "सब",
     "valid": true
   },
   {
@@ -18068,6 +18384,10 @@
     "valid": true
   },
   {
+    "text": "सूखी",
+    "valid": true
+  },
+  {
     "text": "सूचना टेम्पलेट",
     "valid": true
   },
@@ -18325,6 +18645,10 @@
   },
   {
     "text": "हमारे वॉल्ट में आपकी कुंजी (BYOK)",
+    "valid": true
+  },
+  {
+    "text": "हर बच्चे का दिन दर्ज करें और साझा करें।",
     "valid": true
   },
   {
@@ -18868,7 +19192,15 @@
     "valid": true
   },
   {
+    "text": "அளவு",
+    "valid": true
+  },
+  {
     "text": "அளவு (பைட்டுகள்): {bytes, number}",
+    "valid": true
+  },
+  {
+    "text": "அளவு: {amount}",
     "valid": true
   },
   {
@@ -18881,6 +19213,10 @@
   },
   {
     "text": "அழிப்பு நிலுவையில்",
+    "valid": true
+  },
+  {
+    "text": "அழுக்கு",
     "valid": true
   },
   {
@@ -19376,6 +19712,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நாளுக்குப் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவனத்தின் {locale} மேலெழுதல்களை JSON கோப்பாகப் பதிவிறக்கவும்.",
     "valid": true
   },
@@ -19585,6 +19925,10 @@
   },
   {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. மீண்டும் ஆன்லைனுக்கு வந்ததும் ஒத்திசைக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. மீண்டும் இணைந்ததும் அனுப்பப்படும்.",
     "valid": true
   },
   {
@@ -20072,6 +20416,10 @@
     "valid": true
   },
   {
+    "text": "ஈரம்",
+    "valid": true
+  },
+  {
     "text": "உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.",
     "valid": true
   },
@@ -20336,6 +20684,10 @@
     "valid": true
   },
   {
+    "text": "உணவு",
+    "valid": true
+  },
+  {
     "text": "உணவு முறை",
     "valid": true
   },
@@ -20452,6 +20804,10 @@
     "valid": true
   },
   {
+    "text": "உலர்ந்தது",
+    "valid": true
+  },
+  {
     "text": "உலாவி",
     "valid": true
   },
@@ -20497,6 +20853,10 @@
   },
   {
     "text": "ஊதியப் பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "ஊழியர்களுக்கு மட்டும்",
     "valid": true
   },
   {
@@ -20561,6 +20921,10 @@
   },
   {
     "text": "எண்ணை நாட்டுக் குறியீட்டுடன் உள்ளிடவும், எ.கா. +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "எதுவும் இல்லை",
     "valid": true
   },
   {
@@ -20848,6 +21212,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு குழந்தையின் நாளையும் பதிவுசெய்து பகிருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு செயல்பாட்டிற்கும் தலைப்பும் சரியான நேர அளவும் உள்ளதா எனச் சரிபார்க்கவும்.",
     "valid": true
   },
@@ -20857,6 +21225,10 @@
   },
   {
     "text": "ஒவ்வொரு விருப்பத்திற்கும் தனித்துவமான செல்லுபடியாகும் குறியீடும் குறைந்தது ஒரு பெயரும் தேவை. குறைந்தது ஒரு விருப்பத்தைச் சேருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "கடந்த 7 நாட்களுக்குள் உள்ள நேரத்தை உள்ளிடவும், எதிர்காலம் வேண்டாம்.",
     "valid": true
   },
   {
@@ -21312,6 +21684,10 @@
     "valid": true
   },
   {
+    "text": "கழிப்பறை",
+    "valid": true
+  },
+  {
     "text": "கவனமாகக் கையாள வேண்டியது",
     "valid": true
   },
@@ -21341,6 +21717,10 @@
   },
   {
     "text": "காட்ட ஒப்படைப்புகள் எதுவும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட குழந்தைகள் இல்லை.",
     "valid": true
   },
   {
@@ -21560,6 +21940,14 @@
     "valid": true
   },
   {
+    "text": "குடும்பத்துடன் பகிரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்துடன் பகிர்",
+    "valid": true
+  },
+  {
     "text": "குடும்பப் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -21620,6 +22008,10 @@
     "valid": true
   },
   {
+    "text": "குறிப்பை 500 எழுத்துகளுக்குள் வைக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறியீடு",
     "valid": true
   },
@@ -21668,6 +22060,14 @@
     "valid": true
   },
   {
+    "text": "குழந்தை {number}",
+    "valid": true
+  },
+  {
+    "text": "குழந்தை எவ்வளவு எடுத்தது என்பதைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குழந்தை பக்கங்கள்",
     "valid": true
   },
@@ -21677,6 +22077,10 @@
   },
   {
     "text": "குழந்தைகள் மற்றும் விரைவு இணைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "குழந்தைப் பருவ நாட்குறிப்பு",
     "valid": true
   },
   {
@@ -22049,6 +22453,10 @@
   },
   {
     "text": "சிறார் வயது வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "சிறிது",
     "valid": true
   },
   {
@@ -22473,6 +22881,18 @@
   },
   {
     "text": "ஞாயிறு",
+    "valid": true
+  },
+  {
+    "text": "டயப்பர்",
+    "valid": true
+  },
+  {
+    "text": "டயப்பர் நிலையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "டயப்பர்: {state}",
     "valid": true
   },
   {
@@ -22929,6 +23349,18 @@
   },
   {
     "text": "துறை",
+    "valid": true
+  },
+  {
+    "text": "தூக்கம்",
+    "valid": true
+  },
+  {
+    "text": "தூக்கம் முடிந்த நேரத்தைச் சேர்க்கவும், தொடங்கிய பிறகு.",
+    "valid": true
+  },
+  {
+    "text": "தூக்கம் முடிந்த நேரம்",
     "valid": true
   },
   {
@@ -23404,7 +23836,23 @@
     "valid": true
   },
   {
+    "text": "நாட்குறிப்புப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "நாட்குறிப்பை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "நாட்குறிப்பைப் பார்க்க ஒரு குழந்தையையும் ஒரு நாளையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "நாணயம்",
+    "valid": true
+  },
+  {
+    "text": "நாள்",
     "valid": true
   },
   {
@@ -24208,11 +24656,19 @@
     "valid": true
   },
   {
+    "text": "பதிவு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பதிவு தேதி",
     "valid": true
   },
   {
     "text": "பதிவு மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "பதிவு வகை",
     "valid": true
   },
   {
@@ -24245,6 +24701,18 @@
   },
   {
     "text": "பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதிவைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "பதிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "பதிவைச் சேர்",
     "valid": true
   },
   {
@@ -24668,6 +25136,10 @@
     "valid": true
   },
   {
+    "text": "பானம்",
+    "valid": true
+  },
+  {
     "text": "பார்",
     "valid": true
   },
@@ -24764,6 +25236,10 @@
     "valid": true
   },
   {
+    "text": "புதிய நாட்குறிப்புப் பதிவு",
+    "valid": true
+  },
+  {
     "text": "புதிய பங்கு",
     "valid": true
   },
@@ -24845,6 +25321,10 @@
   },
   {
     "text": "பெரியவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பெரும்பாலும்",
     "valid": true
   },
   {
@@ -25633,6 +26113,10 @@
   },
   {
     "text": "முழுமையானது",
+    "valid": true
+  },
+  {
+    "text": "முழுவதும்",
     "valid": true
   },
   {

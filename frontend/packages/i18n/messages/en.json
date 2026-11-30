@@ -10623,6 +10623,202 @@
     "message": "Verify child pickup",
     "description": "Permission description: Verify the person collecting a child."
   },
+  "m37.nav.title": {
+    "message": "Early years diary",
+    "description": "Module name in navigation and page heading."
+  },
+  "m37.nav.summary": {
+    "message": "Record and share each child's day.",
+    "description": "Short description on the module tile."
+  },
+  "m37.page.intro": {
+    "message": "Pick a child and a day to see the diary.",
+    "description": "Instruction under the page heading."
+  },
+  "m37.page.child": {
+    "message": "Child",
+    "description": "Label for the child picker."
+  },
+  "m37.page.childNumber": {
+    "message": "Child {number}",
+    "description": "Fallback name for a child whose name the viewer may not see."
+  },
+  "m37.page.date": {
+    "message": "Day",
+    "description": "Label for the day picker."
+  },
+  "m37.page.noChildren": {
+    "message": "No children to show.",
+    "description": "Empty state when the viewer may see no children."
+  },
+  "m37.page.record": {
+    "message": "Record an entry",
+    "description": "Button that opens the new diary entry form."
+  },
+  "m37.page.queued": {
+    "message": "Saved on this device. It will send when you are back online.",
+    "description": "Notice after an entry was saved offline to the outbox."
+  },
+  "m37.page.saved": {
+    "message": "Entry saved.",
+    "description": "Notice after an entry was sent."
+  },
+  "m37.list.label": {
+    "message": "Diary entries",
+    "description": "Accessible name of the day's entry list."
+  },
+  "m37.list.empty": {
+    "message": "No entries for this day.",
+    "description": "Empty state of the day list."
+  },
+  "m37.list.error": {
+    "message": "The diary could not be loaded.",
+    "description": "Error state of the day list."
+  },
+  "m37.list.waiting": {
+    "message": "Waiting to send",
+    "description": "Badge on an entry still waiting in the offline outbox."
+  },
+  "m37.list.shared": {
+    "message": "Shared with family",
+    "description": "Entry is visible to the child's family."
+  },
+  "m37.list.staffOnly": {
+    "message": "Staff only",
+    "description": "Entry is visible to staff only."
+  },
+  "m37.list.amount": {
+    "message": "Amount: {amount}",
+    "description": "How much of a meal or drink the child had."
+  },
+  "m37.list.napUntil": {
+    "message": "Until {time}",
+    "description": "When a nap ended."
+  },
+  "m37.list.nappy": {
+    "message": "Nappy: {state}",
+    "description": "State of a nappy change."
+  },
+  "m37.kind.meal": {
+    "message": "Meal",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.drink": {
+    "message": "Drink",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.nap": {
+    "message": "Nap",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.nappy": {
+    "message": "Nappy",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.toilet": {
+    "message": "Toilet",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.activity": {
+    "message": "Activity",
+    "description": "Diary entry kind."
+  },
+  "m37.kind.note": {
+    "message": "Note",
+    "description": "Diary entry kind."
+  },
+  "m37.amount.label": {
+    "message": "Amount",
+    "description": "Legend for the meal or drink amount choice."
+  },
+  "m37.amount.none": {
+    "message": "None",
+    "description": "Meal or drink amount."
+  },
+  "m37.amount.some": {
+    "message": "Some",
+    "description": "Meal or drink amount."
+  },
+  "m37.amount.most": {
+    "message": "Most",
+    "description": "Meal or drink amount."
+  },
+  "m37.amount.all": {
+    "message": "All",
+    "description": "Meal or drink amount."
+  },
+  "m37.nappy.label": {
+    "message": "Nappy",
+    "description": "Legend for the nappy state choice."
+  },
+  "m37.nappy.wet": {
+    "message": "Wet",
+    "description": "Nappy state."
+  },
+  "m37.nappy.dirty": {
+    "message": "Dirty",
+    "description": "Nappy state."
+  },
+  "m37.nappy.dry": {
+    "message": "Dry",
+    "description": "Nappy state."
+  },
+  "m37.form.title": {
+    "message": "New diary entry",
+    "description": "Heading of the new entry form."
+  },
+  "m37.form.kind": {
+    "message": "Entry type",
+    "description": "Legend for the entry kind choice."
+  },
+  "m37.form.time": {
+    "message": "Time",
+    "description": "Label for when the entry happened."
+  },
+  "m37.form.napEnd": {
+    "message": "Nap ended at",
+    "description": "Label for the nap end time."
+  },
+  "m37.form.note": {
+    "message": "Note",
+    "description": "Label for the optional note."
+  },
+  "m37.form.noteCount": {
+    "message": "{count} of {max} characters",
+    "description": "Character counter under the note."
+  },
+  "m37.form.share": {
+    "message": "Share with family",
+    "description": "Checkbox that shares the entry with the child's family."
+  },
+  "m37.form.save": {
+    "message": "Save entry",
+    "description": "Submit button of the entry form."
+  },
+  "m37.form.failed": {
+    "message": "The entry could not be saved. Try again.",
+    "description": "Error when saving failed for another reason."
+  },
+  "m37.form.timeError": {
+    "message": "Enter a time from the last 7 days, not in the future.",
+    "description": "Error for an invalid entry time."
+  },
+  "m37.form.amountError": {
+    "message": "Choose how much the child had.",
+    "description": "Error when a meal or drink has no amount."
+  },
+  "m37.form.napEndError": {
+    "message": "Add when the nap ended, after it started.",
+    "description": "Error when a nap has no or an early end time."
+  },
+  "m37.form.nappyError": {
+    "message": "Choose the nappy state.",
+    "description": "Error when a nappy change has no state."
+  },
+  "m37.form.noteError": {
+    "message": "Keep the note to 500 characters.",
+    "description": "Error when the note is too long."
+  },
   "m38.permission.planRead": {
     "message": "View individual support plans",
     "description": "Permission description: View individual education or learning support plans."
