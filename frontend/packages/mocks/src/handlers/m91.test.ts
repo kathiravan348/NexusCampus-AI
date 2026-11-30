@@ -153,11 +153,16 @@ describe("M91 read handlers", () => {
 
     signInAs(ls, USER.lsPriya, rel.guardianPersonId, "guardian");
 
-    for (const route of ["/media-items", "/learner-media-consents"]) {
-      const res = await get(route);
-      expect(res.status).toBe(403);
-      expect(await res.json()).toMatchObject({ error: { code: "forbidden" } });
-    }
+    const media = await get("/media-items");
+    expect(media.status).toBe(403);
+    expect(await media.json()).toMatchObject({ error: { code: "forbidden" } });
+    // D93: a guardian reads only the media-sharing answers of their responsible children.
+    const ownConsents = await parse(
+      await get("/learner-media-consents"),
+      pageSchema(LearnerMediaConsentSchema),
+    );
+    expect(ownConsents.items.map((row) => row.learnerId)).toContain(LEARNER.lsIshaan);
+    expect(ownConsents.items.some((row) => row.learnerId === LEARNER.lsKavya)).toBe(false);
 
     const portfolios = await parse(await get("/portfolios"), pageSchema(PortfolioSchema));
     expect(portfolios.items.map((row) => row.id)).toEqual([PORTFOLIO.lsIshaan]);
@@ -207,11 +212,14 @@ describe("M91 read handlers", () => {
 
     signInAs(ls, USER.lsPriya, PERSON.lsIshaan, "learner");
 
-    for (const route of ["/media-items", "/learner-media-consents"]) {
-      const res = await get(route);
-      expect(res.status).toBe(403);
-      expect(await res.json()).toMatchObject({ error: { code: "forbidden" } });
-    }
+    const media = await get("/media-items");
+    expect(media.status).toBe(403);
+    expect(await media.json()).toMatchObject({ error: { code: "forbidden" } });
+    const consents = await parse(
+      await get("/learner-media-consents"),
+      pageSchema(LearnerMediaConsentSchema),
+    );
+    expect(consents.items).toEqual([]);
 
     const portfolios = await parse(await get("/portfolios"), pageSchema(PortfolioSchema));
     expect(portfolios.items.map((row) => row.id)).toEqual([PORTFOLIO.lsIshaan]);
@@ -411,5 +419,62 @@ describe("M91 guardian media consent write", () => {
     const disabled = await putConsent(LEARNER.lsIshaan, { status: "opted_out" }, { key: "k10" });
     expect(disabled.status).toBe(403);
     expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+  });
+});
+
+describe("M91 guardian media consent read (D93)", () => {
+  const Page = pageSchema(LearnerMediaConsentSchema);
+  const sunita = (path: string) => get(path, USER.lsSunita);
+  const sunitaRelationships = () => {
+    const personId = mockDb.users.find((row) => row.id === USER.lsSunita)!.personId;
+    return mockDb.guardianRelationships.filter(
+      (row) => row.tenantId === ls && row.guardianPersonId === personId,
+    );
+  };
+
+  it("serves a guardian only their responsible children's rows", async () => {
+    const page = await parse(await sunita("/learner-media-consents"), Page);
+    expect(page.items.length).toBeGreaterThan(0);
+    for (const row of page.items) {
+      expect([LEARNER.lsIshaan, LEARNER.lsRohan]).toContain(row.learnerId);
+    }
+    const own = await parse(
+      await sunita(`/learner-media-consents?learnerId=${LEARNER.lsIshaan}`),
+      Page,
+    );
+    expect(own.items.map((row) => row.learnerId)).toEqual([LEARNER.lsIshaan]);
+    expect((await sunita(`/learner-media-consents?learnerId=${LEARNER.lsKavya}`)).status).toBe(404);
+  });
+
+  it("serves nothing without parental responsibility or after the relationship ended", async () => {
+    for (const row of sunitaRelationships()) row.parentalResponsibility = false;
+    expect((await parse(await sunita("/learner-media-consents"), Page)).items).toEqual([]);
+    resetMockDb();
+    for (const row of sunitaRelationships()) row.effectiveTo = "2020-01-01";
+    expect((await parse(await sunita("/learner-media-consents"), Page)).items).toEqual([]);
+  });
+
+  it("shows the guardian's new answer and refuses a viewer without either permission", async () => {
+    const put = await putConsent(
+      LEARNER.lsIshaan,
+      { status: "opted_out" },
+      {
+        key: "d93-read-after-write",
+        userId: USER.lsSunita,
+      },
+    );
+    expect(put.status).toBe(200);
+    const page = await parse(
+      await sunita(`/learner-media-consents?learnerId=${LEARNER.lsIshaan}`),
+      Page,
+    );
+    expect(page.items[0]).toMatchObject({ learnerId: LEARNER.lsIshaan, status: "opted_out" });
+
+    for (const role of mockDb.roles.filter((row) => row.tenantId === ls)) {
+      role.permissions = role.permissions.filter((code) => !code.startsWith("m91."));
+    }
+    const denied = await sunita("/learner-media-consents");
+    expect(denied.status).toBe(403);
+    expect(await denied.json()).toMatchObject({ error: { code: "forbidden" } });
   });
 });

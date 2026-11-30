@@ -120,4 +120,14 @@ describe("M91 hooks", () => {
     expect(writeKeys).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/\S/)]);
     expect(new Set(writeKeys).size).toBe(2);
   });
+
+  it("lets a guardian read their own child's media-sharing answer (D93)", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsSunita });
+    const { result } = renderHook(() => useLearnerMediaConsents(LEARNER.lsIshaan), {
+      wrapper: wrapper({ db: freshDb() }),
+    });
+    await waitFor(() =>
+      expect(result.current.data?.items.map((row) => row.learnerId)).toEqual([LEARNER.lsIshaan]),
+    );
+  });
 });

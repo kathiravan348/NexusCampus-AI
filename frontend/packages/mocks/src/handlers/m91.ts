@@ -65,6 +65,27 @@ function findMediaConsentIndex(
   );
 }
 
+/** Learners the viewer is a guardian of with parental responsibility in effect today (NEX-276, D93). */
+function responsibleLearnerIds(viewer: Viewer): Set<string> {
+  const today = new Date().toISOString().slice(0, 10);
+  const personIds = new Set(
+    ofTenant(mockDb.guardianRelationships, viewer.tenantId)
+      .filter(
+        (row) =>
+          row.guardianPersonId === viewer.personId &&
+          row.parentalResponsibility &&
+          row.effectiveFrom <= today &&
+          (row.effectiveTo === null || row.effectiveTo >= today),
+      )
+      .map((row) => row.learnerPersonId),
+  );
+  return new Set(
+    ofTenant(mockDb.learners, viewer.tenantId)
+      .filter((row) => personIds.has(row.personId))
+      .map((row) => row.id),
+  );
+}
+
 async function answerMediaConsent(request: Request, learnerId: string): Promise<Response> {
   const early = await applyScenario(readScenario(request));
   if (early) return early;
@@ -77,16 +98,7 @@ async function answerMediaConsent(request: Request, learnerId: string): Promise<
     const learner = found(
       ofTenant(mockDb.learners, viewer.tenantId).find((row) => row.id === learnerId),
     );
-    const today = new Date().toISOString().slice(0, 10);
-    const isResponsibleGuardian = ofTenant(mockDb.guardianRelationships, viewer.tenantId).some(
-      (row) =>
-        row.guardianPersonId === viewer.personId &&
-        row.learnerPersonId === learner.personId &&
-        row.parentalResponsibility &&
-        row.effectiveFrom <= today &&
-        (row.effectiveTo === null || row.effectiveTo >= today),
-    );
-    if (!isResponsibleGuardian) throw new ApiFailure("not_found");
+    if (!responsibleLearnerIds(viewer).has(learner.id)) throw new ApiFailure("not_found");
 
     const key = request.headers.get("Idempotency-Key")?.trim();
     if (!key) {
@@ -209,16 +221,21 @@ export const m91Handlers = [
     );
     return list(ctx, rows, pageSchema(MediaItemSchema));
   }),
-  get("/learner-media-consents", MEDIA, (ctx) => {
-    const tenantLearnerIds = new Set(
-      ofTenant(mockDb.learners, ctx.viewer.tenantId).map((row) => row.id),
-    );
+  /** Staff with `m91.media.read` read every row; a guardian reads only their responsible children's rows (D93). */
+  get("/learner-media-consents", { module: MEDIA.module }, (ctx) => {
+    const { permissions } = ctx.viewer;
+    const staff = permissions.has(MEDIA.permission);
+    if (!staff && !permissions.has(PORTFOLIO.permission)) throw new ApiFailure("forbidden");
+    const visibleLearnerIds = staff
+      ? new Set(ofTenant(mockDb.learners, ctx.viewer.tenantId).map((row) => row.id))
+      : responsibleLearnerIds(ctx.viewer);
     const learnerId = param(ctx.url, "learnerId");
-    if (learnerId !== null && !tenantLearnerIds.has(learnerId)) {
+    if (learnerId !== null && !visibleLearnerIds.has(learnerId)) {
       throw new ApiFailure("not_found");
     }
     const rows = ofTenant(mockDb.learnerMediaConsents, ctx.viewer.tenantId).filter(
-      (row) => learnerId === null || row.learnerId === learnerId,
+      (row) =>
+        visibleLearnerIds.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
     );
     return list(ctx, rows, pageSchema(LearnerMediaConsentSchema));
   }),
