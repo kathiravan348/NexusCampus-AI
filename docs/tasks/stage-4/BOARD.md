@@ -63,12 +63,13 @@
 | NEX-275 | M38 support records data: log a support session and goal progress (contracts, mocks, hooks) — split from NEX-235 | B | done | Codex | 264 |
 | NEX-276 | M91 guardian media opt-out data: allow / opt out of media sharing (contracts, mocks, hook) — split from NEX-236 | B | done | Gemini | 264 |
 | NEX-277 | M46 early-warning data: review a risk score, record an intervention (contracts, mocks, hooks) — split from NEX-237 | B | done | Codex | 224 |
+| NEX-278 | M91 guardian media-consent read: a guardian reads their own child's answer (mock) — split from NEX-236 | B | planned | — | 276 |
 | NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | done | Codex | 271, 230, 270 |
 | NEX-232 | M35 AI tutor & learning paths screens: mastery, paths, tutor settings, session transcripts | C | done | Codex | 231, 272 |
 | NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | done | Codex | 224, 232, 273 |
 | NEX-234 | M37 early years diary screens: a child's day, record an entry offline (L2, mobile first) | C | done | Claude | 224, 233, 274 |
 | NEX-235 | M38 inclusion screens: support plans, goals, accommodations, record a session and goal progress | C | done | Claude | 224, 234, 275 |
-| NEX-236 | M91 Media, portfolios & learning evidence (guardian media opt-out) | C | draft | — | 224, 235, 276 |
+| NEX-236 | M91 Media, portfolios & learning evidence (portfolios, media library, guardian media opt-out) | C | planned | — | 224, 235, 276, 278 |
 | NEX-237 | M46 Learning analytics & early warning (reasons shown, human action) | C | draft | — | 224, 236, 277 |
 | NEX-238 | M39 Library | C | draft | — | 225, 237 |
 | NEX-239 | M40 Coaching & test prep | C | draft | — | 225, 238 |
