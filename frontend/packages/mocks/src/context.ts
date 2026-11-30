@@ -157,3 +157,15 @@ export function maskPerson(person: Person, viewer: Viewer): Person {
   if (viewer.permissions.has(READ_RESTRICTED) || familyOf(viewer).has(person.id)) return person;
   return { ...person, dateOfBirth: null, phone: null, email: null };
 }
+
+/** Calendar day (`YYYY-MM-DD`) of `at` in the tenant's institution time zone, not the UTC day (NEX-279). */
+export function tenantDate(tenantId: string, at: Date | string = new Date()): string {
+  const institution = ofTenant(mockDb.institutions, tenantId)[0];
+  if (!institution) throw new ApiFailure("not_found");
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: institution.locale.timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(typeof at === "string" ? new Date(at) : at);
+}

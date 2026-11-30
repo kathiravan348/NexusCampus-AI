@@ -6,7 +6,7 @@ import {
   SupportSessionSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { LEARNER, PERSON, SUPPORT_PLAN, TENANT, USER } from "../fixtures";
@@ -295,5 +295,33 @@ describe("M38 support record writes", () => {
       });
     }
     expect((await post(sessionPath, session)).status).toBe(201);
+  });
+});
+
+describe("M38 dates in the institution's time zone (NEX-279)", () => {
+  it("accepts the local today just after midnight in London and still refuses tomorrow", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-20T23:30:00Z"));
+    try {
+      signInAs(PERSON.rvAmira, "teacher");
+      const plan = readingPlan();
+      const goal = readingGoal();
+      const session = (date: string, key: string) =>
+        post(sessionsRoute(plan.id), { goalId: null, date, minutes: 20, note: null }, key);
+      const progress = (recordedOn: string, key: string) =>
+        post(progressRoute(plan.id, goal.id), { recordedOn, rating: "emerging", note: null }, key);
+
+      expect((await session("2026-09-21", "tz-session-today")).status).toBe(201);
+      const tomorrow = await session("2026-09-22", "tz-session-tomorrow");
+      expect(tomorrow.status).toBe(422);
+      expect(await tomorrow.json()).toMatchObject({ error: { details: [{ path: "date" }] } });
+
+      expect((await progress("2026-09-21", "tz-progress-today")).status).toBe(201);
+      const late = await progress("2026-09-22", "tz-progress-tomorrow");
+      expect(late.status).toBe(422);
+      expect(await late.json()).toMatchObject({ error: { details: [{ path: "recordedOn" }] } });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

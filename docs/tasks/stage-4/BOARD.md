@@ -64,7 +64,7 @@
 | NEX-276 | M91 guardian media opt-out data: allow / opt out of media sharing (contracts, mocks, hook) — split from NEX-236 | B | done | Gemini | 264 |
 | NEX-277 | M46 early-warning data: review a risk score, record an intervention (contracts, mocks, hooks) — split from NEX-237 | B | done | Codex | 224 |
 | NEX-278 | M91 guardian media-consent read: a guardian reads their own child's answer (mock) — split from NEX-236 | B | done | Claude | 276 |
-| NEX-279 | M37 / M38 mock dates follow the institution's time zone, not UTC (NEX-234 / NEX-235 review follow-up) | B | planned | — | 234, 235 |
+| NEX-279 | M37 / M38 mock dates follow the institution's time zone, not UTC (NEX-234 / NEX-235 review follow-up) | B | done | Claude | 234, 235 |
 | NEX-231 | M34 Proctoring review screens: sessions, flags for human review, identity decision | C | done | Codex | 271, 230, 270 |
 | NEX-232 | M35 AI tutor & learning paths screens: mastery, paths, tutor settings, session transcripts | C | done | Codex | 231, 272 |
 | NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | done | Codex | 224, 232, 273 |

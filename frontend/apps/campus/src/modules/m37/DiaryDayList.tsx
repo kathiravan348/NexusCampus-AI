@@ -74,6 +74,16 @@ export function usePendingDiaryEntries(): readonly PendingDiaryEntry[] {
 
 type Row = DiaryEntryInput & { readonly key: string; readonly waiting: boolean };
 
+/** Calendar day (`YYYY-MM-DD`) of a UTC instant in the institution's time zone, as the server stores `date`. */
+function dayIn(timeZone: string, instant: string): string {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(instant));
+}
+
 export function DiaryDayList({
   learnerId,
   date,
@@ -106,7 +116,7 @@ export function DiaryDayList({
       .filter(
         (p) =>
           p.input.learnerId === learnerId &&
-          p.input.occurredAt.slice(0, 10) === date &&
+          dayIn(timeZone, p.input.occurredAt) === date &&
           !saved.has(p.input.clientId),
       )
       .map((p) => ({ ...p.input, key: p.entryId, waiting: true })),

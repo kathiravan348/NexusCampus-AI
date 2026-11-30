@@ -17,6 +17,7 @@ import {
   failureResponse,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
@@ -79,7 +80,7 @@ async function recordDiaryEntry(request: Request): Promise<Response> {
 
     const now = new Date();
     const createdAt = now.toISOString();
-    const today = createdAt.slice(0, 10);
+    const today = tenantDate(tenantId, now);
     const staff = ofTenant(mockDb.roleProfiles, tenantId).find(
       (row) =>
         row.kind === "staff" &&
@@ -124,7 +125,7 @@ async function recordDiaryEntry(request: Request): Promise<Response> {
       ...input,
       id: `diary-${globalThis.crypto.randomUUID()}`,
       tenantId,
-      date: input.occurredAt.slice(0, 10),
+      date: tenantDate(tenantId, input.occurredAt),
       recordedByStaffProfileId: staff.id,
       createdAt,
     });

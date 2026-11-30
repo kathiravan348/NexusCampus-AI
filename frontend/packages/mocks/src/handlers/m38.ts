@@ -19,6 +19,7 @@ import {
   failureResponse,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
@@ -90,7 +91,7 @@ async function recordSupport<T extends SupportRecord>(
     if (!entitled(viewer.tenantId, M.module)) throw new ApiFailure("module_disabled");
     if (!viewer.permissions.has(M.permission)) throw new ApiFailure("forbidden");
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = tenantDate(viewer.tenantId);
     const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
       (row) =>
         row.kind === "staff" &&
