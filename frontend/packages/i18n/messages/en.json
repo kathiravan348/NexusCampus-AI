@@ -11283,6 +11283,314 @@
     "message": "Manage learner interventions",
     "description": "Permission description: Manage actions that staff take to support learners after an early warning."
   },
+  "m46.nav.title": {
+    "message": "Early warning",
+    "description": "Module name in navigation and page heading."
+  },
+  "m46.nav.summary": {
+    "message": "Spot learners who may need support, with reasons.",
+    "description": "Short description on the module tile."
+  },
+  "m46.page.intro": {
+    "message": "AI estimates are suggestions. A person reviews each one before acting.",
+    "description": "Instruction under the page heading."
+  },
+  "m46.page.level": {
+    "message": "Risk level",
+    "description": "Label for the level filter."
+  },
+  "m46.page.allLevels": {
+    "message": "All levels",
+    "description": "Filter option that shows every level."
+  },
+  "m46.page.back": {
+    "message": "Back to the list",
+    "description": "Button that returns to the score list."
+  },
+  "m46.list.label": {
+    "message": "Risk scores",
+    "description": "Accessible name of the score list."
+  },
+  "m46.list.empty": {
+    "message": "No risk scores to review.",
+    "description": "Empty state of the score list."
+  },
+  "m46.list.error": {
+    "message": "Risk scores could not be loaded.",
+    "description": "Error state of the score list."
+  },
+  "m46.list.open": {
+    "message": "Open",
+    "description": "Button that opens a learner's score."
+  },
+  "m46.score.level": {
+    "message": "{level} risk · {score, number, percent}",
+    "description": "Risk level and score as a percentage."
+  },
+  "m46.score.ai": {
+    "message": "AI estimate",
+    "description": "Label that marks a score as produced by AI."
+  },
+  "m46.score.computed": {
+    "message": "Estimated on {date}",
+    "description": "When the score was computed."
+  },
+  "m46.level.low": {
+    "message": "Low",
+    "description": "Risk level."
+  },
+  "m46.level.medium": {
+    "message": "Medium",
+    "description": "Risk level."
+  },
+  "m46.level.high": {
+    "message": "High",
+    "description": "Risk level."
+  },
+  "m46.status.open": {
+    "message": "Waiting for a person's review",
+    "description": "Review status of a score."
+  },
+  "m46.status.confirmed": {
+    "message": "Confirmed by staff",
+    "description": "Review status of a score."
+  },
+  "m46.status.dismissed": {
+    "message": "Dismissed by staff",
+    "description": "Review status of a score."
+  },
+  "m46.factor.attendanceDrop": {
+    "message": "Attendance has dropped",
+    "description": "Risk factor."
+  },
+  "m46.factor.missingWork": {
+    "message": "Work is missing",
+    "description": "Risk factor."
+  },
+  "m46.factor.lateWork": {
+    "message": "Work is often late",
+    "description": "Risk factor."
+  },
+  "m46.factor.lowScores": {
+    "message": "Scores are low",
+    "description": "Risk factor."
+  },
+  "m46.factor.scoreDecline": {
+    "message": "Scores are falling",
+    "description": "Risk factor."
+  },
+  "m46.factor.lowEngagement": {
+    "message": "Low engagement",
+    "description": "Risk factor."
+  },
+  "m46.review.title": {
+    "message": "Why this estimate",
+    "description": "Heading of the score detail."
+  },
+  "m46.review.model": {
+    "message": "Model {version}",
+    "description": "Version of the model that produced the score."
+  },
+  "m46.review.why": {
+    "message": "Reasons, strongest first",
+    "description": "Heading above the list of factors."
+  },
+  "m46.review.factor": {
+    "message": "{factor} · {weight, number, percent}",
+    "description": "A factor and its weight."
+  },
+  "m46.review.source": {
+    "message": "From {module}",
+    "description": "Module the factor came from."
+  },
+  "m46.review.reviewedAt": {
+    "message": "Reviewed {time}",
+    "description": "When a person reviewed the score."
+  },
+  "m46.review.decision": {
+    "message": "Your decision",
+    "description": "Legend of the review choice."
+  },
+  "m46.review.confirm": {
+    "message": "Confirm",
+    "description": "Review option: agree with the estimate."
+  },
+  "m46.review.dismiss": {
+    "message": "Dismiss",
+    "description": "Review option: reject the estimate."
+  },
+  "m46.review.note": {
+    "message": "Note",
+    "description": "Label for the review note."
+  },
+  "m46.review.noteCount": {
+    "message": "{count} of {max} characters",
+    "description": "Character counter under the note."
+  },
+  "m46.review.save": {
+    "message": "Save review",
+    "description": "Submit button of the review form."
+  },
+  "m46.review.error": {
+    "message": "This score could not be loaded.",
+    "description": "Error state of the score detail."
+  },
+  "m46.review.errors.choose": {
+    "message": "Choose Confirm or Dismiss.",
+    "description": "Error when no decision was chosen."
+  },
+  "m46.review.errors.note": {
+    "message": "Add a note to dismiss a score.",
+    "description": "Error when a dismissal has no note."
+  },
+  "m46.review.errors.reviewed": {
+    "message": "This score was already reviewed.",
+    "description": "Error when someone reviewed it first."
+  },
+  "m46.review.errors.failed": {
+    "message": "The review could not be saved. Try again.",
+    "description": "Error when saving failed."
+  },
+  "m46.intervention.title": {
+    "message": "Interventions",
+    "description": "Heading of the intervention list."
+  },
+  "m46.intervention.empty": {
+    "message": "No interventions yet.",
+    "description": "Empty state of the intervention list."
+  },
+  "m46.intervention.error": {
+    "message": "Interventions could not be loaded.",
+    "description": "Error state of the intervention list."
+  },
+  "m46.intervention.dates": {
+    "message": "Starts {start}",
+    "description": "Intervention start date."
+  },
+  "m46.intervention.datesReview": {
+    "message": "Starts {start} · Review {review}",
+    "description": "Intervention start and review dates."
+  },
+  "m46.intervention.outcomeValue": {
+    "message": "Outcome: {outcome}",
+    "description": "Recorded outcome of an intervention."
+  },
+  "m46.intervention.newStatus": {
+    "message": "Status",
+    "description": "Label for the intervention status selector."
+  },
+  "m46.intervention.outcome": {
+    "message": "Outcome",
+    "description": "Label for the outcome text."
+  },
+  "m46.intervention.update": {
+    "message": "Update",
+    "description": "Button that saves a status change."
+  },
+  "m46.intervention.errors.outcome": {
+    "message": "Record the outcome to complete an intervention.",
+    "description": "Error when completing without an outcome."
+  },
+  "m46.interventionStatus.planned": {
+    "message": "Planned",
+    "description": "Intervention status."
+  },
+  "m46.interventionStatus.inProgress": {
+    "message": "In progress",
+    "description": "Intervention status."
+  },
+  "m46.interventionStatus.completed": {
+    "message": "Completed",
+    "description": "Intervention status."
+  },
+  "m46.interventionStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Intervention status."
+  },
+  "m46.kind.meeting": {
+    "message": "Meeting",
+    "description": "Intervention kind."
+  },
+  "m46.kind.tutoring": {
+    "message": "Tutoring",
+    "description": "Intervention kind."
+  },
+  "m46.kind.familyContact": {
+    "message": "Family contact",
+    "description": "Intervention kind."
+  },
+  "m46.kind.learningPlan": {
+    "message": "Learning plan",
+    "description": "Intervention kind."
+  },
+  "m46.kind.counsellingReferral": {
+    "message": "Counselling referral",
+    "description": "Intervention kind."
+  },
+  "m46.kind.other": {
+    "message": "Other",
+    "description": "Intervention kind."
+  },
+  "m46.form.title": {
+    "message": "Plan an intervention",
+    "description": "Heading of the new intervention form."
+  },
+  "m46.form.kind": {
+    "message": "Type",
+    "description": "Label for the intervention kind."
+  },
+  "m46.form.name": {
+    "message": "Title",
+    "description": "Label for the intervention title."
+  },
+  "m46.form.plan": {
+    "message": "Plan",
+    "description": "Label for the intervention plan."
+  },
+  "m46.form.start": {
+    "message": "Start date",
+    "description": "Label for the start date."
+  },
+  "m46.form.review": {
+    "message": "Review date",
+    "description": "Label for the optional review date."
+  },
+  "m46.form.linked": {
+    "message": "Link to this risk score",
+    "description": "Checkbox that links the intervention to the score."
+  },
+  "m46.form.save": {
+    "message": "Save intervention",
+    "description": "Submit button of the new intervention form."
+  },
+  "m46.form.titleError": {
+    "message": "Enter a title of up to 200 characters.",
+    "description": "Error for a missing or long title."
+  },
+  "m46.form.planError": {
+    "message": "Keep the plan to 2,000 characters.",
+    "description": "Error when the plan is too long."
+  },
+  "m46.form.startError": {
+    "message": "Choose a start date.",
+    "description": "Error for a missing start date."
+  },
+  "m46.form.reviewError": {
+    "message": "The review date cannot be before the start date.",
+    "description": "Error when the review is before the start."
+  },
+  "m46.form.result.saved": {
+    "message": "Intervention saved.",
+    "description": "Confirmation after saving an intervention."
+  },
+  "m46.form.result.closed": {
+    "message": "This intervention is closed.",
+    "description": "Error when the intervention was completed or cancelled."
+  },
+  "m46.form.result.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when saving failed."
+  },
   "m91.permission.mediaRead": {
     "message": "View learning media",
     "description": "Permission description: View learning photos and videos under the media consent rules."
