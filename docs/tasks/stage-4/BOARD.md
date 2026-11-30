@@ -69,7 +69,7 @@
 | NEX-233 | M36 Live classes screens: sessions, schedule, joins, recordings, AI summary publish | C | done | Codex | 224, 232, 273 |
 | NEX-234 | M37 early years diary screens: a child's day, record an entry offline (L2, mobile first) | C | done | Claude | 224, 233, 274 |
 | NEX-235 | M38 inclusion screens: support plans, goals, accommodations, record a session and goal progress | C | done | Claude | 224, 234, 275 |
-| NEX-236 | M91 Media, portfolios & learning evidence (portfolios, media library, guardian media opt-out) | C | planned | — | 224, 235, 276, 278 |
+| NEX-236 | M91 Media, portfolios & learning evidence (portfolios, media library, guardian media opt-out) | C | done | Claude | 224, 235, 276, 278 |
 | NEX-237 | M46 Learning analytics & early warning (reasons shown, human action) | C | draft | — | 224, 236, 277 |
 | NEX-238 | M39 Library | C | draft | — | 225, 237 |
 | NEX-239 | M40 Coaching & test prep | C | draft | — | 225, 238 |

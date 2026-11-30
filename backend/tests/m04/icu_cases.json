@@ -372,6 +372,10 @@
     "valid": true
   },
   {
+    "text": "AI caption",
+    "valid": true
+  },
+  {
     "text": "AI credits",
     "valid": true
   },
@@ -445,6 +449,10 @@
   },
   {
     "text": "AI के लिए अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "AI कैप्शन",
     "valid": true
   },
   {
@@ -565,6 +573,10 @@
   },
   {
     "text": "AI க்குப் பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "AI தலைப்பு",
     "valid": true
   },
   {
@@ -840,6 +852,10 @@
     "valid": true
   },
   {
+    "text": "Added by {role}",
+    "valid": true
+  },
+  {
     "text": "Additional details",
     "valid": true
   },
@@ -945,6 +961,10 @@
   },
   {
     "text": "Allow AI for safeguarding",
+    "valid": true
+  },
+  {
+    "text": "Allow sharing",
     "valid": true
   },
   {
@@ -1324,6 +1344,10 @@
     "valid": true
   },
   {
+    "text": "Available until {date}",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -1421,6 +1445,10 @@
   },
   {
     "text": "Block {number}",
+    "valid": true
+  },
+  {
+    "text": "Blocked by a family",
     "valid": true
   },
   {
@@ -1768,6 +1796,10 @@
     "valid": true
   },
   {
+    "text": "Choose an answer first.",
+    "valid": true
+  },
+  {
     "text": "Choose an assignment from your course space to see its instructions and deadlines.",
     "valid": true
   },
@@ -1812,6 +1844,10 @@
     "valid": true
   },
   {
+    "text": "Choose whether photos and videos of your child may be shared with families. You can change this at any time.",
+    "valid": true
+  },
+  {
     "text": "Choose…",
     "valid": true
   },
@@ -1845,6 +1881,10 @@
   },
   {
     "text": "Clear the filters to check the chain.",
+    "valid": true
+  },
+  {
+    "text": "Cleared to share",
     "valid": true
   },
   {
@@ -2252,6 +2292,10 @@
     "valid": true
   },
   {
+    "text": "Credential",
+    "valid": true
+  },
+  {
     "text": "Credit",
     "valid": true
   },
@@ -2269,6 +2313,10 @@
   },
   {
     "text": "Current",
+    "valid": true
+  },
+  {
+    "text": "Current answer: {answer}",
     "valid": true
   },
   {
@@ -2621,6 +2669,10 @@
   },
   {
     "text": "Display calendar",
+    "valid": true
+  },
+  {
+    "text": "Do not share",
     "valid": true
   },
   {
@@ -3112,6 +3164,10 @@
     "valid": true
   },
   {
+    "text": "Entries",
+    "valid": true
+  },
+  {
     "text": "Entry saved.",
     "valid": true
   },
@@ -3212,6 +3268,10 @@
     "valid": true
   },
   {
+    "text": "Exports",
+    "valid": true
+  },
+  {
     "text": "Extra time",
     "valid": true
   },
@@ -3245,6 +3305,14 @@
   },
   {
     "text": "Families could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Families in the class",
+    "valid": true
+  },
+  {
+    "text": "Families of tagged learners",
     "valid": true
   },
   {
@@ -4256,6 +4324,10 @@
     "valid": true
   },
   {
+    "text": "Learning portfolios, photos and sharing choices.",
+    "valid": true
+  },
+  {
     "text": "Leave request",
     "valid": true
   },
@@ -4649,6 +4721,18 @@
   },
   {
     "text": "Measure: {measure}",
+    "valid": true
+  },
+  {
+    "text": "Media items",
+    "valid": true
+  },
+  {
+    "text": "Media library",
+    "valid": true
+  },
+  {
+    "text": "Media sharing",
     "valid": true
   },
   {
@@ -5172,6 +5256,10 @@
     "valid": true
   },
   {
+    "text": "No children to answer for.",
+    "valid": true
+  },
+  {
     "text": "No children to show.",
     "valid": true
   },
@@ -5276,7 +5364,15 @@
     "valid": true
   },
   {
+    "text": "No entries yet.",
+    "valid": true
+  },
+  {
     "text": "No exams scheduled.",
+    "valid": true
+  },
+  {
+    "text": "No exports yet.",
     "valid": true
   },
   {
@@ -5508,6 +5604,14 @@
     "valid": true
   },
   {
+    "text": "No photos or videos yet.",
+    "valid": true
+  },
+  {
+    "text": "No portfolios to show.",
+    "valid": true
+  },
+  {
     "text": "No preference",
     "valid": true
   },
@@ -5696,6 +5800,10 @@
     "valid": true
   },
   {
+    "text": "Not answered yet",
+    "valid": true
+  },
+  {
     "text": "Not checked",
     "valid": true
   },
@@ -5741,6 +5849,10 @@
   },
   {
     "text": "Not set up by your institution.",
+    "valid": true
+  },
+  {
+    "text": "Not shared",
     "valid": true
   },
   {
@@ -6108,6 +6220,18 @@
     "valid": true
   },
   {
+    "text": "PDF file",
+    "valid": true
+  },
+  {
+    "text": "PDF फ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "PDF கோப்பு",
+    "valid": true
+  },
+  {
     "text": "PDPA (Singapore)",
     "valid": true
   },
@@ -6312,6 +6436,10 @@
     "valid": true
   },
   {
+    "text": "Photo or video",
+    "valid": true
+  },
+  {
     "text": "Photos and media",
     "valid": true
   },
@@ -6377,6 +6505,26 @@
   },
   {
     "text": "Platform default",
+    "valid": true
+  },
+  {
+    "text": "Portfolio",
+    "valid": true
+  },
+  {
+    "text": "Portfolio and media sections",
+    "valid": true
+  },
+  {
+    "text": "Portfolios",
+    "valid": true
+  },
+  {
+    "text": "Portfolios and media",
+    "valid": true
+  },
+  {
+    "text": "Portfolios could not be loaded.",
     "valid": true
   },
   {
@@ -6801,6 +6949,10 @@
   },
   {
     "text": "Referral",
+    "valid": true
+  },
+  {
+    "text": "Reflection",
     "valid": true
   },
   {
@@ -7308,6 +7460,10 @@
     "valid": true
   },
   {
+    "text": "Save answer",
+    "valid": true
+  },
+  {
     "text": "Save changes",
     "valid": true
   },
@@ -7349,6 +7505,10 @@
   },
   {
     "text": "Saved.",
+    "valid": true
+  },
+  {
+    "text": "Saving needs a connection.",
     "valid": true
   },
   {
@@ -7469,6 +7629,10 @@
   },
   {
     "text": "See devices and sync",
+    "valid": true
+  },
+  {
+    "text": "See learning portfolios and choose how photos and videos are shared.",
     "valid": true
   },
   {
@@ -7648,11 +7812,19 @@
     "valid": true
   },
   {
+    "text": "Share photos and videos of this child?",
+    "valid": true
+  },
+  {
     "text": "Share with family",
     "valid": true
   },
   {
     "text": "Shared with family",
+    "valid": true
+  },
+  {
+    "text": "Sharing allowed",
     "valid": true
   },
   {
@@ -8389,6 +8561,10 @@
   },
   {
     "text": "The licence is checked on this server, without calling us.",
+    "valid": true
+  },
+  {
+    "text": "The media library could not be loaded.",
     "valid": true
   },
   {
@@ -9260,6 +9436,10 @@
     "valid": true
   },
   {
+    "text": "Waiting for families",
+    "valid": true
+  },
+  {
     "text": "Waiting for you",
     "valid": true
   },
@@ -9512,6 +9692,10 @@
     "valid": true
   },
   {
+    "text": "You cannot answer for this child.",
+    "valid": true
+  },
+  {
     "text": "You cannot remove your own last admin role.",
     "valid": true
   },
@@ -9541,6 +9725,14 @@
   },
   {
     "text": "Your administrator can switch it on in AI settings. Everything else works as usual.",
+    "valid": true
+  },
+  {
+    "text": "Your answer could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Your answer was saved.",
     "valid": true
   },
   {
@@ -9601,6 +9793,22 @@
   },
   {
     "text": "Your work could not be saved. Check the deadline and try again.",
+    "valid": true
+  },
+  {
+    "text": "ZIP archive",
+    "valid": true
+  },
+  {
+    "text": "ZIP संग्रह",
+    "valid": true
+  },
+  {
+    "text": "ZIP தொகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "a family member",
     "valid": true
   },
   {
@@ -9688,7 +9896,15 @@
     "valid": true
   },
   {
+    "text": "staff",
+    "valid": true
+  },
+  {
     "text": "support until {date}",
+    "valid": true
+  },
+  {
+    "text": "the learner",
     "valid": true
   },
   {
@@ -9736,6 +9952,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {No learners tagged} one {# learner tagged} other {# learners tagged}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {No learners with recorded progress yet} one {# learner with recorded progress} other {# learners with recorded progress}}",
     "valid": true
   },
@@ -9776,6 +9996,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {कोई विद्यार्थी टैग नहीं} one {# विद्यार्थी टैग} other {# विद्यार्थी टैग}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {இந்தச் சாதனத்தில் எந்த மாற்றமும் காத்திருக்கவில்லை.} one {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றம் இழக்கப்படும்.} other {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றங்கள் இழக்கப்படும்.}}",
     "valid": true
   },
@@ -9789,6 +10013,10 @@
   },
   {
     "text": "{count, plural, =0 {பதில்கள் இல்லை} one {# பதில்} other {# பதில்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {மாணவர்கள் குறிக்கப்படவில்லை} one {# மாணவர் குறிக்கப்பட்டார்} other {# மாணவர்கள் குறிக்கப்பட்டனர்}}",
     "valid": true
   },
   {
@@ -9849,6 +10077,10 @@
   },
   {
     "text": "{count, plural, one {# lost} other {# lost}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# outcome} other {# outcomes}}",
     "valid": true
   },
   {
@@ -9949,6 +10181,10 @@
   },
   {
     "text": "{count, plural, one {# त्रुटि} other {# त्रुटियाँ}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# परिणाम} other {# परिणाम}}",
     "valid": true
   },
   {
@@ -10088,6 +10324,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# விளைவு} other {# விளைவுகள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {Applied # text override} other {Applied # text overrides}}",
     "valid": true
   },
@@ -10204,6 +10444,10 @@
     "valid": true
   },
   {
+    "text": "{date} तक उपलब्ध",
+    "valid": true
+  },
+  {
     "text": "{date} तक बदलाव वापस लिए जा सकते हैं",
     "valid": true
   },
@@ -10257,6 +10501,10 @@
   },
   {
     "text": "{date} வரை ஆதரவு",
+    "valid": true
+  },
+  {
+    "text": "{date} வரை கிடைக்கும்",
     "valid": true
   },
   {
@@ -10380,7 +10628,15 @@
     "valid": true
   },
   {
+    "text": "{kind} · {date}",
+    "valid": true
+  },
+  {
     "text": "{learner} — {test}",
+    "valid": true
+  },
+  {
+    "text": "{learner}: {title}",
     "valid": true
   },
   {
@@ -10616,11 +10872,19 @@
     "valid": true
   },
   {
+    "text": "{role} द्वारा जोड़ा गया",
+    "valid": true
+  },
+  {
     "text": "{role} हटाएँ",
     "valid": true
   },
   {
     "text": "{role} ஐ நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{role} சேர்த்தது",
     "valid": true
   },
   {
@@ -11056,6 +11320,14 @@
     "valid": true
   },
   {
+    "text": "अधिगम पोर्टफ़ोलियो देखें और चुनें कि फ़ोटो और वीडियो कैसे साझा हों।",
+    "valid": true
+  },
+  {
+    "text": "अधिगम पोर्टफ़ोलियो, फ़ोटो और साझा करने के विकल्प।",
+    "valid": true
+  },
+  {
     "text": "अनिवार्य",
     "valid": true
   },
@@ -11272,6 +11544,10 @@
     "valid": true
   },
   {
+    "text": "अभी उत्तर नहीं दिया गया",
+    "valid": true
+  },
+  {
     "text": "अभी कोई अधिगम परिणाम उपलब्ध नहीं है।",
     "valid": true
   },
@@ -11344,6 +11620,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई निर्यात नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई परिवार नहीं",
     "valid": true
   },
@@ -11364,11 +11644,19 @@
     "valid": true
   },
   {
+    "text": "अभी कोई प्रविष्टि नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई प्रश्न सांख्यिकी नहीं है",
     "valid": true
   },
   {
     "text": "अभी कोई प्रस्ताव नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई फ़ोटो या वीडियो नहीं।",
     "valid": true
   },
   {
@@ -11656,6 +11944,10 @@
     "valid": true
   },
   {
+    "text": "आप इस बच्चे के लिए उत्तर नहीं दे सकते।",
+    "valid": true
+  },
+  {
     "text": "आप ऑफ़लाइन हैं",
     "valid": true
   },
@@ -11709,6 +12001,14 @@
   },
   {
     "text": "आपका उत्तर पोस्ट नहीं हो सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "आपका उत्तर सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "आपका उत्तर सहेजा नहीं जा सका। फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -12152,6 +12452,10 @@
     "valid": true
   },
   {
+    "text": "इस बच्चे की फ़ोटो और वीडियो साझा करें?",
+    "valid": true
+  },
+  {
     "text": "इस ब्लॉक को पाठ से हटाएँ?",
     "valid": true
   },
@@ -12380,6 +12684,10 @@
     "valid": true
   },
   {
+    "text": "उत्तर देने के लिए कोई बच्चा नहीं है।",
+    "valid": true
+  },
+  {
     "text": "उत्तर पोस्ट करें",
     "valid": true
   },
@@ -12393,6 +12701,10 @@
   },
   {
     "text": "उत्तर लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "उत्तर सहेजें",
     "valid": true
   },
   {
@@ -12781,6 +13093,10 @@
   },
   {
     "text": "कक्षा",
+    "valid": true
+  },
+  {
+    "text": "कक्षा के परिवार",
     "valid": true
   },
   {
@@ -13728,6 +14044,10 @@
     "valid": true
   },
   {
+    "text": "चिंतन",
+    "valid": true
+  },
+  {
     "text": "चिकित्सा दस्तावेज़",
     "valid": true
   },
@@ -13805,6 +14125,10 @@
   },
   {
     "text": "चुनें कि आपकी संस्था आपसे कैसे संपर्क करे। व्यवस्थापक संदेश संपादित भी करते हैं और देखते हैं कि क्या भेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "चुनें कि आपके बच्चे की फ़ोटो और वीडियो परिवारों के साथ साझा हो सकती हैं या नहीं। आप इसे कभी भी बदल सकते हैं।",
     "valid": true
   },
   {
@@ -14149,6 +14473,10 @@
   },
   {
     "text": "टेम्पलेट सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "टैग किए गए विद्यार्थियों के परिवार",
     "valid": true
   },
   {
@@ -14525,6 +14853,10 @@
   },
   {
     "text": "दिखाने के लिए कोई जारी दस्तावेज़ नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई पोर्टफ़ोलियो नहीं है।",
     "valid": true
   },
   {
@@ -14960,6 +15292,10 @@
     "valid": true
   },
   {
+    "text": "परिवार का सदस्य",
+    "valid": true
+  },
+  {
     "text": "परिवार की सहमति आवश्यक नहीं",
     "valid": true
   },
@@ -14973,6 +15309,10 @@
   },
   {
     "text": "परिवार को भाग लेने के लिए आमंत्रित किया गया",
+    "valid": true
+  },
+  {
+    "text": "परिवार द्वारा रोका गया",
     "valid": true
   },
   {
@@ -15001,6 +15341,10 @@
   },
   {
     "text": "परिवारों की प्रतिबंधित जानकारी देखें",
+    "valid": true
+  },
+  {
+    "text": "परिवारों की प्रतीक्षा",
     "valid": true
   },
   {
@@ -15105,6 +15449,10 @@
   },
   {
     "text": "पहला पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "पहले एक उत्तर चुनें।",
     "valid": true
   },
   {
@@ -15588,6 +15936,22 @@
     "valid": true
   },
   {
+    "text": "पोर्टफ़ोलियो",
+    "valid": true
+  },
+  {
+    "text": "पोर्टफ़ोलियो और मीडिया",
+    "valid": true
+  },
+  {
+    "text": "पोर्टफ़ोलियो और मीडिया के भाग",
+    "valid": true
+  },
+  {
+    "text": "पोर्टफ़ोलियो लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
     "text": "पोस्ट करने से पहले उत्तर लिखें।",
     "valid": true
   },
@@ -15768,6 +16132,10 @@
     "valid": true
   },
   {
+    "text": "प्रमाण-पत्र",
+    "valid": true
+  },
+  {
     "text": "प्रमाणपत्र",
     "valid": true
   },
@@ -15817,6 +16185,10 @@
   },
   {
     "text": "प्रविष्टि सहेजें",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टियाँ",
     "valid": true
   },
   {
@@ -16069,6 +16441,10 @@
   },
   {
     "text": "फ़ोटो और मीडिया के लिए अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो या वीडियो",
     "valid": true
   },
   {
@@ -16729,6 +17105,22 @@
   },
   {
     "text": "मिलाया गया",
+    "valid": true
+  },
+  {
+    "text": "मीडिया आइटम",
+    "valid": true
+  },
+  {
+    "text": "मीडिया लाइब्रेरी",
+    "valid": true
+  },
+  {
+    "text": "मीडिया लाइब्रेरी लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "मीडिया साझा करना",
     "valid": true
   },
   {
@@ -17401,6 +17793,10 @@
   },
   {
     "text": "वर्तमान अनुपात {ratio}:1 · कम से कम {minRatio}:1 आवश्यक",
+    "valid": true
+  },
+  {
+    "text": "वर्तमान उत्तर: {answer}",
     "valid": true
   },
   {
@@ -18676,6 +19072,10 @@
     "valid": true
   },
   {
+    "text": "सहेजने के लिए कनेक्शन आवश्यक है।",
+    "valid": true
+  },
+  {
     "text": "सहेजने तक केवल इस पूर्वावलोकन पर लागू होता है।",
     "valid": true
   },
@@ -18729,6 +19129,26 @@
   },
   {
     "text": "साक्ष्यों की संख्या {count}",
+    "valid": true
+  },
+  {
+    "text": "साझा करने की अनुमति",
+    "valid": true
+  },
+  {
+    "text": "साझा करने की अनुमति है",
+    "valid": true
+  },
+  {
+    "text": "साझा करने दें",
+    "valid": true
+  },
+  {
+    "text": "साझा न करें",
+    "valid": true
+  },
+  {
+    "text": "साझा नहीं किया जाता",
     "valid": true
   },
   {
@@ -20524,6 +20944,14 @@
     "valid": true
   },
   {
+    "text": "இந்தக் குழந்தைக்காக நீங்கள் பதிலளிக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் குழந்தையின் புகைப்படங்களையும் வீடியோக்களையும் பகிரலாமா?",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை செல்லாது. உங்கள் தேர்வுகளைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -20732,6 +21160,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் ஏற்றுமதிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் ஒற்றை உள்நுழைவு வழங்குநர் அமைக்கப்படவில்லை.",
     "valid": true
   },
@@ -20820,7 +21252,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் பதிலளிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பதிவாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பதிவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -20841,6 +21281,10 @@
   },
   {
     "text": "இன்னும் பாடநெறி இடங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் புகைப்படங்கள் அல்லது வீடியோக்கள் இல்லை.",
     "valid": true
   },
   {
@@ -21124,6 +21568,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் குழந்தையின் புகைப்படங்களும் வீடியோக்களும் குடும்பங்களுடன் பகிரப்படலாமா என்பதைத் தேர்ந்தெடுக்கவும். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் கேள்வி",
     "valid": true
   },
@@ -21272,7 +21720,15 @@
     "valid": true
   },
   {
+    "text": "உங்கள் பதிலைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பதிலைப் பதிவிட முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதில் சேமிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -21524,11 +21980,31 @@
     "valid": true
   },
   {
+    "text": "ஊடக உருப்படிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஊடக நூலகத்தை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஊடக நூலகம்",
+    "valid": true
+  },
+  {
+    "text": "ஊடகப் பகிர்வு",
+    "valid": true
+  },
+  {
     "text": "ஊடாடும் பாடங்கள், ஊடகங்கள், தொகுப்புகள், அணுகல்தன்மை சரிபார்ப்பு மற்றும் வெளியீடு.",
     "valid": true
   },
   {
     "text": "ஊதியப் பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "ஊழியர்",
     "valid": true
   },
   {
@@ -21709,6 +22185,10 @@
   },
   {
     "text": "ஏற்றுமதி",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுமதிகள்",
     "valid": true
   },
   {
@@ -22280,6 +22760,14 @@
     "valid": true
   },
   {
+    "text": "கற்றல் பணிக்கோப்புகளைப் பார்த்து, புகைப்படங்களும் வீடியோக்களும் எப்படிப் பகிரப்படும் என்பதைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கற்றல் பணிக்கோப்புகள், புகைப்படங்கள், பகிர்வுத் தேர்வுகள்.",
+    "valid": true
+  },
+  {
     "text": "கற்றல் பாதைகள்",
     "valid": true
   },
@@ -22437,6 +22925,10 @@
   },
   {
     "text": "காட்ட நேரலை அமர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட பணிக்கோப்புகள் இல்லை.",
     "valid": true
   },
   {
@@ -22620,6 +23112,10 @@
     "valid": true
   },
   {
+    "text": "குடும்ப உறுப்பினர்",
+    "valid": true
+  },
+  {
     "text": "குடும்ப ஒப்புதல் தேவையில்லை",
     "valid": true
   },
@@ -22629,6 +23125,10 @@
   },
   {
     "text": "குடும்பங்களின் கட்டுப்படுத்தப்பட்ட தரவைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "குடும்பங்களுக்காகக் காத்திருக்கிறது",
     "valid": true
   },
   {
@@ -22645,6 +23145,10 @@
   },
   {
     "text": "குடும்பங்கள், பாதுகாவலர்கள், அழைத்துச் செல்லும் உரிமைகள் மற்றும் அங்கீகரிக்கப்பட்டவர்கள்.",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்தால் தடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -22685,6 +23189,10 @@
   },
   {
     "text": "குறிக்கப்பட்ட கேள்விகள்: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "குறிக்கப்பட்ட மாணவர்களின் குடும்பங்கள்",
     "valid": true
   },
   {
@@ -23168,6 +23676,10 @@
     "valid": true
   },
   {
+    "text": "சான்று",
+    "valid": true
+  },
+  {
     "text": "சான்றுகளின் எண்ணிக்கை {count}",
     "valid": true
   },
@@ -23193,6 +23705,10 @@
   },
   {
     "text": "சிதைவைக் காட்டும் தணிக்கைப் பதிவு, ஒப்புதல் பதிவுகள், தரவுக் கோரிக்கைகள் மற்றும் பொருந்தும் தனியுரிமை விதிகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சிந்தனைக் குறிப்பு",
     "valid": true
   },
   {
@@ -23473,6 +23989,10 @@
   },
   {
     "text": "சேமி",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க இணைப்பு தேவை.",
     "valid": true
   },
   {
@@ -23853,6 +24373,10 @@
   },
   {
     "text": "தற்போதைய நிலையிலேயே தொடர்தல்",
+    "valid": true
+  },
+  {
+    "text": "தற்போதைய பதில்: {answer}",
     "valid": true
   },
   {
@@ -25080,6 +25604,26 @@
     "valid": true
   },
   {
+    "text": "பகிர அனுமதி",
+    "valid": true
+  },
+  {
+    "text": "பகிர அனுமதி உண்டு",
+    "valid": true
+  },
+  {
+    "text": "பகிர அனுமதிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பகிர வேண்டாம்",
+    "valid": true
+  },
+  {
+    "text": "பகிரப்படாது",
+    "valid": true
+  },
+  {
     "text": "பகுதி {number}",
     "valid": true
   },
@@ -25288,6 +25832,26 @@
     "valid": true
   },
   {
+    "text": "பணிக்கோப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கோப்பு மற்றும் ஊடகப் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கோப்புகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கோப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கோப்புகள் மற்றும் ஊடகம்",
+    "valid": true
+  },
+  {
     "text": "பணிச் சுருக்கம்",
     "valid": true
   },
@@ -25368,6 +25932,10 @@
     "valid": true
   },
   {
+    "text": "பதிலளிக்க குழந்தைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பதிலளிக்கப்படவில்லை",
     "valid": true
   },
@@ -25377,6 +25945,10 @@
   },
   {
     "text": "பதிலளிக்காத கேள்விகள்: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "பதிலைச் சேமி",
     "valid": true
   },
   {
@@ -26033,6 +26605,10 @@
   },
   {
     "text": "புகைப்படம்",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் அல்லது வீடியோ",
     "valid": true
   },
   {
@@ -26824,6 +27400,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் ஒரு பதிலைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முதல்",
     "valid": true
   },
@@ -27137,6 +27717,10 @@
   },
   {
     "text": "வகுப்பறை",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பின் குடும்பங்கள்",
     "valid": true
   },
   {
@@ -27789,6 +28373,10 @@
   },
   {
     "text": "விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வீடியோ",
     "valid": true
   },
   {
