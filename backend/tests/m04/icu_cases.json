@@ -888,6 +888,10 @@
     "valid": true
   },
   {
+    "text": "Added to fees",
+    "valid": true
+  },
+  {
     "text": "Additional details",
     "valid": true
   },
@@ -1376,6 +1380,10 @@
     "valid": true
   },
   {
+    "text": "Authors",
+    "valid": true
+  },
+  {
     "text": "Auto-submitted",
     "valid": true
   },
@@ -1437,6 +1445,10 @@
   },
   {
     "text": "Back to report cards",
+    "valid": true
+  },
+  {
+    "text": "Back to the catalogue",
     "valid": true
   },
   {
@@ -1504,7 +1516,19 @@
     "valid": true
   },
   {
+    "text": "Book",
+    "valid": true
+  },
+  {
     "text": "Booked",
+    "valid": true
+  },
+  {
+    "text": "Borrowed {issued} · due {due}",
+    "valid": true
+  },
+  {
+    "text": "Borrower {number}",
     "valid": true
   },
   {
@@ -1665,6 +1689,22 @@
   },
   {
     "text": "Cash",
+    "valid": true
+  },
+  {
+    "text": "Catalogue",
+    "valid": true
+  },
+  {
+    "text": "Catalogue records",
+    "valid": true
+  },
+  {
+    "text": "Catalogued from an ISBN lookup and checked by library staff.",
+    "valid": true
+  },
+  {
+    "text": "Catalogued with AI from a photo and checked by library staff.",
     "valid": true
   },
   {
@@ -1904,6 +1944,10 @@
     "valid": true
   },
   {
+    "text": "Circulation",
+    "valid": true
+  },
+  {
     "text": "Cited sources",
     "valid": true
   },
@@ -1925,6 +1969,10 @@
   },
   {
     "text": "Class next year",
+    "valid": true
+  },
+  {
+    "text": "Classification",
     "valid": true
   },
   {
@@ -1977,6 +2025,14 @@
   },
   {
     "text": "Cohort",
+    "valid": true
+  },
+  {
+    "text": "Collect by {time}",
+    "valid": true
+  },
+  {
+    "text": "Collected",
     "valid": true
   },
   {
@@ -2137,6 +2193,10 @@
   },
   {
     "text": "Contrast guard",
+    "valid": true
+  },
+  {
+    "text": "Copies",
     "valid": true
   },
   {
@@ -2384,6 +2444,10 @@
     "valid": true
   },
   {
+    "text": "Current loans",
+    "valid": true
+  },
+  {
     "text": "Current plan",
     "valid": true
   },
@@ -2437,6 +2501,10 @@
   },
   {
     "text": "Daily message limit",
+    "valid": true
+  },
+  {
+    "text": "Damaged item",
     "valid": true
   },
   {
@@ -2648,7 +2716,15 @@
     "valid": true
   },
   {
+    "text": "Digital",
+    "valid": true
+  },
+  {
     "text": "Digital certificate",
+    "valid": true
+  },
+  {
+    "text": "Digital resource",
     "valid": true
   },
   {
@@ -2857,6 +2933,10 @@
   },
   {
     "text": "Duration in seconds: {seconds, number}",
+    "valid": true
+  },
+  {
+    "text": "E-book",
     "valid": true
   },
   {
@@ -3516,6 +3596,14 @@
     "valid": true
   },
   {
+    "text": "Find a title, see which copies are on the shelf and follow your own borrowing.",
+    "valid": true
+  },
+  {
+    "text": "Fines",
+    "valid": true
+  },
+  {
     "text": "First page",
     "valid": true
   },
@@ -3832,6 +3920,10 @@
     "valid": true
   },
   {
+    "text": "Holds",
+    "valid": true
+  },
+  {
     "text": "Holiday name",
     "valid": true
   },
@@ -3881,6 +3973,18 @@
   },
   {
     "text": "ID proof",
+    "valid": true
+  },
+  {
+    "text": "ISBN",
+    "valid": true
+  },
+  {
+    "text": "ISBN खोज से सूचीबद्ध और पुस्तकालय कर्मचारियों द्वारा जाँचा गया।",
+    "valid": true
+  },
+  {
+    "text": "ISBN தேடலில் இருந்து பட்டியலிடப்பட்டு நூலகப் பணியாளர்களால் சரிபார்க்கப்பட்டது.",
     "valid": true
   },
   {
@@ -3949,6 +4053,10 @@
   },
   {
     "text": "In progress",
+    "valid": true
+  },
+  {
+    "text": "In repair",
     "valid": true
   },
   {
@@ -4584,6 +4692,10 @@
     "valid": true
   },
   {
+    "text": "Loans",
+    "valid": true
+  },
+  {
     "text": "Locale & formats",
     "valid": true
   },
@@ -4625,6 +4737,10 @@
   },
   {
     "text": "Lost",
+    "valid": true
+  },
+  {
+    "text": "Lost item",
     "valid": true
   },
   {
@@ -5072,6 +5188,10 @@
     "valid": true
   },
   {
+    "text": "My library",
+    "valid": true
+  },
+  {
     "text": "My portal",
     "valid": true
   },
@@ -5364,6 +5484,10 @@
     "valid": true
   },
   {
+    "text": "No books are out on loan.",
+    "valid": true
+  },
+  {
     "text": "No browser, AI or staff flags were recorded for this session.",
     "valid": true
   },
@@ -5429,6 +5553,10 @@
   },
   {
     "text": "No content yet",
+    "valid": true
+  },
+  {
+    "text": "No copies on the shelves yet.",
     "valid": true
   },
   {
@@ -5696,6 +5824,10 @@
     "valid": true
   },
   {
+    "text": "No open fines.",
+    "valid": true
+  },
+  {
     "text": "No outcome frameworks yet",
     "valid": true
   },
@@ -5884,6 +6016,10 @@
     "valid": true
   },
   {
+    "text": "No titles match your search.",
+    "valid": true
+  },
+  {
     "text": "No transform",
     "valid": true
   },
@@ -6016,6 +6152,10 @@
     "valid": true
   },
   {
+    "text": "Nothing borrowed, reserved or suggested yet.",
+    "valid": true
+  },
+  {
     "text": "Nothing here yet",
     "valid": true
   },
@@ -6053,6 +6193,10 @@
   },
   {
     "text": "Number",
+    "valid": true
+  },
+  {
+    "text": "Number {position} in the queue",
     "valid": true
   },
   {
@@ -6104,7 +6248,15 @@
     "valid": true
   },
   {
+    "text": "On hold",
+    "valid": true
+  },
+  {
     "text": "On leave",
+    "valid": true
+  },
+  {
+    "text": "On loan",
     "valid": true
   },
   {
@@ -6205,6 +6357,10 @@
   },
   {
     "text": "Open capacity",
+    "valid": true
+  },
+  {
+    "text": "Open fines",
     "valid": true
   },
   {
@@ -6888,6 +7044,10 @@
     "valid": true
   },
   {
+    "text": "Publisher",
+    "valid": true
+  },
+  {
     "text": "Publishing needs a connection",
     "valid": true
   },
@@ -6956,6 +7116,10 @@
     "valid": true
   },
   {
+    "text": "Read online through the library's digital provider; there are no copies to borrow.",
+    "valid": true
+  },
+  {
     "text": "Read only",
     "valid": true
   },
@@ -6976,7 +7140,15 @@
     "valid": true
   },
   {
+    "text": "Reading suggestions",
+    "valid": true
+  },
+  {
     "text": "Ready",
+    "valid": true
+  },
+  {
+    "text": "Ready to collect",
     "valid": true
   },
   {
@@ -7325,6 +7497,14 @@
   },
   {
     "text": "Returned",
+    "valid": true
+  },
+  {
+    "text": "Returned late",
+    "valid": true
+  },
+  {
+    "text": "Returned {date}",
     "valid": true
   },
   {
@@ -7777,6 +7957,14 @@
   },
   {
     "text": "Search learners and view profiles, enrolments, documents and guardians.",
+    "valid": true
+  },
+  {
+    "text": "Search the catalogue and follow loans, holds and fines.",
+    "valid": true
+  },
+  {
+    "text": "Search title, author or subject",
     "valid": true
   },
   {
@@ -8688,6 +8876,10 @@
     "valid": true
   },
   {
+    "text": "The catalogue has no titles yet.",
+    "valid": true
+  },
+  {
     "text": "The change could not be saved. Try again.",
     "valid": true
   },
@@ -9112,6 +9304,10 @@
     "valid": true
   },
   {
+    "text": "Title not available",
+    "valid": true
+  },
+  {
     "text": "To",
     "valid": true
   },
@@ -9145,6 +9341,10 @@
   },
   {
     "text": "Total debit",
+    "valid": true
+  },
+  {
+    "text": "Total open: {amount}",
     "valid": true
   },
   {
@@ -9700,6 +9900,10 @@
     "valid": true
   },
   {
+    "text": "Waived",
+    "valid": true
+  },
+  {
     "text": "Walk-in",
     "valid": true
   },
@@ -9792,6 +9996,10 @@
     "valid": true
   },
   {
+    "text": "Why: {reason}",
+    "valid": true
+  },
+  {
     "text": "Window lost focus",
     "valid": true
   },
@@ -9845,6 +10053,10 @@
   },
   {
     "text": "Wrong answer penalty: {points}",
+    "valid": true
+  },
+  {
+    "text": "Year",
     "valid": true
   },
   {
@@ -10173,6 +10385,10 @@
   },
   {
     "text": "{attempts, plural, =0 {இன்னும் முயலவில்லை} one {ஒருமுறை முயன்றது} other {# முறை முயன்றது}} · வரிசையில் சேர்த்தது {created}",
+    "valid": true
+  },
+  {
+    "text": "{available} of {total} copies available",
     "valid": true
   },
   {
@@ -10696,6 +10912,10 @@
     "valid": true
   },
   {
+    "text": "{date} को लौटाया गया",
+    "valid": true
+  },
+  {
     "text": "{date} को समाप्त",
     "valid": true
   },
@@ -10721,6 +10941,10 @@
   },
   {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று திருப்பியளிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -11288,11 +11512,19 @@
     "valid": true
   },
   {
+    "text": "{time} तक ले लें",
+    "valid": true
+  },
+  {
     "text": "{time} அன்று சரிபார்க்கப்பட்டது",
     "valid": true
   },
   {
     "text": "{time} அன்று மறுஆய்வு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} க்குள் பெற்றுக்கொள்ளுங்கள்",
     "valid": true
   },
   {
@@ -11352,11 +11584,19 @@
     "valid": true
   },
   {
+    "text": "{total} में से {available} प्रतियाँ उपलब्ध",
+    "valid": true
+  },
+  {
     "text": "{total} में से {done} पूर्ण",
     "valid": true
   },
   {
     "text": "{total} இல் {done} முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "{total} படிகளில் {available} கிடைக்கின்றன",
     "valid": true
   },
   {
@@ -11964,7 +12204,15 @@
     "valid": true
   },
   {
+    "text": "अभी कोई पुस्तक उधार पर नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई प्रगति दर्ज नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रति उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -12089,6 +12337,10 @@
   },
   {
     "text": "अभी जमा नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "अभी तक कुछ भी उधार, आरक्षित या सुझाया नहीं गया।",
     "valid": true
   },
   {
@@ -12368,6 +12620,10 @@
     "valid": true
   },
   {
+    "text": "आपकी खोज से कोई शीर्षक मेल नहीं खाता।",
+    "valid": true
+  },
+  {
     "text": "आपकी ड्राफ़्ट थीम में मुख्य टेक्स्ट और एक नमूना लिंक का पूर्वावलोकन।",
     "valid": true
   },
@@ -12621,6 +12877,14 @@
   },
   {
     "text": "आरंभिक",
+    "valid": true
+  },
+  {
+    "text": "आरक्षण",
+    "valid": true
+  },
+  {
+    "text": "आरक्षित",
     "valid": true
   },
   {
@@ -12984,6 +13248,10 @@
     "valid": true
   },
   {
+    "text": "ई-पुस्तक",
+    "valid": true
+  },
+  {
     "text": "ईमेल",
     "valid": true
   },
@@ -13073,6 +13341,22 @@
   },
   {
     "text": "उद्धृत स्रोत",
+    "valid": true
+  },
+  {
+    "text": "उधार",
+    "valid": true
+  },
+  {
+    "text": "उधार {issued} · देय {due}",
+    "valid": true
+  },
+  {
+    "text": "उधार पर",
+    "valid": true
+  },
+  {
+    "text": "उधारकर्ता {number}",
     "valid": true
   },
   {
@@ -13500,6 +13784,10 @@
     "valid": true
   },
   {
+    "text": "कतार में {position} नंबर",
+    "valid": true
+  },
+  {
     "text": "कतार में रखा गया भुगतान सिंक नहीं हो सका। खुले चालान जाँचें और फिर प्रयास करें।",
     "valid": true
   },
@@ -13812,6 +14100,10 @@
     "valid": true
   },
   {
+    "text": "कुल बकाया: {amount}",
+    "valid": true
+  },
+  {
     "text": "कुल संख्या और प्रत्येक विद्यार्थी का निर्णय देखने के लिए एक प्रक्रिया चुनें।",
     "valid": true
   },
@@ -14052,6 +14344,10 @@
     "valid": true
   },
   {
+    "text": "कोई बकाया जुर्माना नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई बदलाव नहीं",
     "valid": true
   },
@@ -14120,6 +14416,10 @@
     "valid": true
   },
   {
+    "text": "कोई शीर्षक खोजें, देखें कि कौन-सी प्रतियाँ उपलब्ध हैं और अपने उधार पर नज़र रखें।",
+    "valid": true
+  },
+  {
     "text": "कोई संदेश मेल नहीं खाता।",
     "valid": true
   },
@@ -14176,6 +14476,10 @@
     "valid": true
   },
   {
+    "text": "क्यों: {reason}",
+    "valid": true
+  },
+  {
     "text": "क्रमांक {position}",
     "valid": true
   },
@@ -14209,6 +14513,10 @@
   },
   {
     "text": "क्लाउड सेवा",
+    "valid": true
+  },
+  {
+    "text": "क्षतिग्रस्त वस्तु",
     "valid": true
   },
   {
@@ -14277,6 +14585,18 @@
   },
   {
     "text": "खेल",
+    "valid": true
+  },
+  {
+    "text": "खो गया",
+    "valid": true
+  },
+  {
+    "text": "खोई हुई",
+    "valid": true
+  },
+  {
+    "text": "खोई हुई वस्तु",
     "valid": true
   },
   {
@@ -14744,6 +15064,10 @@
     "valid": true
   },
   {
+    "text": "जुर्माने",
+    "valid": true
+  },
+  {
     "text": "जैसे m02.user.invited",
     "valid": true
   },
@@ -14952,7 +15276,15 @@
     "valid": true
   },
   {
+    "text": "डिजिटल",
+    "valid": true
+  },
+  {
     "text": "डिजिटल प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "डिजिटल संसाधन",
     "valid": true
   },
   {
@@ -15328,7 +15660,15 @@
     "valid": true
   },
   {
+    "text": "देय {date}",
+    "valid": true
+  },
+  {
     "text": "देय तिथि {date}",
+    "valid": true
+  },
+  {
+    "text": "देय तिथि बीत गई",
     "valid": true
   },
   {
@@ -15341,6 +15681,10 @@
   },
   {
     "text": "देर से जमा करने की समय सीमा {time}",
+    "valid": true
+  },
+  {
+    "text": "देर से लौटाया",
     "valid": true
   },
   {
@@ -15656,6 +16000,10 @@
     "valid": true
   },
   {
+    "text": "पढ़ने के सुझाव",
+    "valid": true
+  },
+  {
     "text": "पढ़ाई गई",
     "valid": true
   },
@@ -15677,6 +16025,10 @@
   },
   {
     "text": "पत्र",
+    "valid": true
+  },
+  {
+    "text": "पत्रिका",
     "valid": true
   },
   {
@@ -16180,7 +16532,15 @@
     "valid": true
   },
   {
+    "text": "पुस्तक",
+    "valid": true
+  },
+  {
     "text": "पुस्तकालय",
+    "valid": true
+  },
+  {
+    "text": "पुस्तकालय के डिजिटल प्रदाता के माध्यम से ऑनलाइन पढ़ें; उधार लेने के लिए कोई प्रति नहीं है।",
     "valid": true
   },
   {
@@ -16404,6 +16764,10 @@
     "valid": true
   },
   {
+    "text": "प्रकाशक",
+    "valid": true
+  },
+  {
     "text": "प्रकाशन ऑफ़लाइन कतार में है। पुनः जुड़ने पर यह सिंक हो जाएगा।",
     "valid": true
   },
@@ -16489,6 +16853,10 @@
   },
   {
     "text": "प्रतिभागी",
+    "valid": true
+  },
+  {
+    "text": "प्रतियाँ",
     "valid": true
   },
   {
@@ -16888,6 +17256,10 @@
     "valid": true
   },
   {
+    "text": "फ़ोटो से AI द्वारा सूचीबद्ध और पुस्तकालय कर्मचारियों द्वारा जाँचा गया।",
+    "valid": true
+  },
+  {
     "text": "फ़ोन",
     "valid": true
   },
@@ -16981,6 +17353,14 @@
   },
   {
     "text": "बंद होने पर Assist छिप जाता है और हर स्क्रीन सामान्य रूप से काम करती है।",
+    "valid": true
+  },
+  {
+    "text": "बकाया",
+    "valid": true
+  },
+  {
+    "text": "बकाया जुर्माने",
     "valid": true
   },
   {
@@ -17320,6 +17700,10 @@
     "valid": true
   },
   {
+    "text": "भुगतान हो गया",
+    "valid": true
+  },
+  {
     "text": "भूमिका",
     "valid": true
   },
@@ -17425,6 +17809,10 @@
   },
   {
     "text": "मध्यम (2)",
+    "valid": true
+  },
+  {
+    "text": "मरम्मत में",
     "valid": true
   },
   {
@@ -17536,6 +17924,10 @@
     "valid": true
   },
   {
+    "text": "माफ़ किया गया",
+    "valid": true
+  },
+  {
     "text": "मार्केटिंग",
     "valid": true
   },
@@ -17621,6 +18013,10 @@
   },
   {
     "text": "मेनू बंद करें",
+    "valid": true
+  },
+  {
+    "text": "मेरा पुस्तकालय",
     "valid": true
   },
   {
@@ -18180,6 +18576,10 @@
     "valid": true
   },
   {
+    "text": "ले लिया गया",
+    "valid": true
+  },
+  {
     "text": "लेआउट घनत्व",
     "valid": true
   },
@@ -18201,6 +18601,14 @@
   },
   {
     "text": "लेखा रिकॉर्ड लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "लेन-देन",
+    "valid": true
+  },
+  {
+    "text": "लेने के लिए तैयार",
     "valid": true
   },
   {
@@ -18260,6 +18668,10 @@
     "valid": true
   },
   {
+    "text": "वर्गीकरण",
+    "valid": true
+  },
+  {
     "text": "वर्तमान",
     "valid": true
   },
@@ -18269,6 +18681,10 @@
   },
   {
     "text": "वर्तमान उत्तर: {answer}",
+    "valid": true
+  },
+  {
+    "text": "वर्तमान उधार",
     "valid": true
   },
   {
@@ -18285,6 +18701,10 @@
   },
   {
     "text": "वर्तमान स्तर पर रखें",
+    "valid": true
+  },
+  {
+    "text": "वर्ष",
     "valid": true
   },
   {
@@ -18676,7 +19096,15 @@
     "valid": true
   },
   {
+    "text": "शीर्षक उपलब्ध नहीं",
+    "valid": true
+  },
+  {
     "text": "शीर्षक स्तर छूटा हुआ है",
+    "valid": true
+  },
+  {
+    "text": "शीर्षक, लेखक या विषय खोजें",
     "valid": true
   },
   {
@@ -18741,6 +19169,10 @@
   },
   {
     "text": "शुल्क मदें",
+    "valid": true
+  },
+  {
+    "text": "शुल्क में जोड़ा गया",
     "valid": true
   },
   {
@@ -19916,7 +20348,23 @@
     "valid": true
   },
   {
+    "text": "सूची",
+    "valid": true
+  },
+  {
+    "text": "सूची के रिकॉर्ड",
+    "valid": true
+  },
+  {
+    "text": "सूची खोजें और उधार, आरक्षण व जुर्माने देखें।",
+    "valid": true
+  },
+  {
     "text": "सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "सूची में अभी कोई शीर्षक नहीं है।",
     "valid": true
   },
   {
@@ -20121,6 +20569,10 @@
   },
   {
     "text": "हटा दी गई",
+    "valid": true
+  },
+  {
+    "text": "हटाई गई",
     "valid": true
   },
   {
@@ -20580,6 +21032,10 @@
     "valid": true
   },
   {
+    "text": "அபராதங்கள்",
+    "valid": true
+  },
+  {
     "text": "அமர்வின் தலைப்பு",
     "valid": true
   },
@@ -20736,6 +21192,10 @@
     "valid": true
   },
   {
+    "text": "அலமாரியில் இன்னும் படிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "அளவீடு: {measure}",
     "valid": true
   },
@@ -20857,6 +21317,10 @@
   },
   {
     "text": "ஆசிரியர்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு",
     "valid": true
   },
   {
@@ -21172,6 +21636,10 @@
     "valid": true
   },
   {
+    "text": "இதழ்",
+    "valid": true
+  },
+  {
     "text": "இது ஆண்டு மாற்றத்துக்கு முந்தைய அனைத்து சேர்க்கைகளையும் கற்பவர் நிலைகளையும் மீட்டெடுக்கும்.",
     "valid": true
   },
@@ -21185,6 +21653,10 @@
   },
   {
     "text": "இது நீங்கள் இப்போது பயன்படுத்தும் சாதனம். நீங்கள் வெளியேற்றப்படுவீர்கள், அதன் தரவு நீக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "இதுவரை எதுவும் இரவல், முன்பதிவு அல்லது பரிந்துரை இல்லை.",
     "valid": true
   },
   {
@@ -21964,6 +22436,22 @@
     "valid": true
   },
   {
+    "text": "இரவலர் {number}",
+    "valid": true
+  },
+  {
+    "text": "இரவலில்",
+    "valid": true
+  },
+  {
+    "text": "இரவல் {issued} · திருப்ப வேண்டியது {due}",
+    "valid": true
+  },
+  {
+    "text": "இரவல்கள்",
+    "valid": true
+  },
+  {
     "text": "இருக்கை ஏற்பாடு",
     "valid": true
   },
@@ -22197,6 +22685,10 @@
   },
   {
     "text": "உங்கள் திட்டத்தைப் பார்க்கவும், விருப்பத் தொகுதிகளை இயக்கவும் அல்லது அணைக்கவும், இந்தக் காலத்தின் பயன்பாட்டைக் கவனிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் தேடலுக்குப் பொருந்தும் தலைப்புகள் இல்லை.",
     "valid": true
   },
   {
@@ -22688,11 +23180,19 @@
     "valid": true
   },
   {
+    "text": "எந்தப் புத்தகமும் இரவலில் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "எந்தப் புலமும் மாறவில்லை.",
     "valid": true
   },
   {
     "text": "எனது விருப்பங்கள்",
+    "valid": true
+  },
+  {
+    "text": "என் நூலகம்",
     "valid": true
   },
   {
@@ -22757,6 +23257,10 @@
   },
   {
     "text": "ஏதோ தவறு நடந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஏன்: {reason}",
     "valid": true
   },
   {
@@ -22901,6 +23405,10 @@
   },
   {
     "text": "ஒரு கற்பவரின் திறந்த பட்டியல்களுக்கு பணம், காசோலை அல்லது வங்கிப் பரிமாற்ற ரசீதைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு தலைப்பைக் கண்டறிந்து, எந்தப் படிகள் அலமாரியில் உள்ளன என்று பார்த்து, உங்கள் இரவல்களைப் பின்தொடருங்கள்.",
     "valid": true
   },
   {
@@ -23117,6 +23625,10 @@
   },
   {
     "text": "கட்டணத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத்தில் சேர்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -23568,6 +24080,10 @@
     "valid": true
   },
   {
+    "text": "காத்திருப்பில்",
+    "valid": true
+  },
+  {
     "text": "காத்திருப்புப் பட்டியலில்",
     "valid": true
   },
@@ -23673,6 +24189,10 @@
   },
   {
     "text": "காலம்",
+    "valid": true
+  },
+  {
+    "text": "காலம் கடந்தது",
     "valid": true
   },
   {
@@ -24380,6 +24900,10 @@
     "valid": true
   },
   {
+    "text": "சுழற்சி",
+    "valid": true
+  },
+  {
     "text": "சூழலில் முன்னோட்டம்",
     "valid": true
   },
@@ -24608,6 +25132,10 @@
     "valid": true
   },
   {
+    "text": "சேதமடைந்த பொருள்",
+    "valid": true
+  },
+  {
     "text": "சேமி",
     "valid": true
   },
@@ -24796,7 +25324,15 @@
     "valid": true
   },
   {
+    "text": "டிஜிட்டல்",
+    "valid": true
+  },
+  {
     "text": "டிஜிட்டல் கையொப்பம்",
+    "valid": true
+  },
+  {
+    "text": "டிஜிட்டல் வளம்",
     "valid": true
   },
   {
@@ -25016,7 +25552,15 @@
     "valid": true
   },
   {
+    "text": "தலைப்பு கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "தலைப்பு நிலை தவிர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தலைப்பு, ஆசிரியர் அல்லது பாடத்தைத் தேடுங்கள்",
     "valid": true
   },
   {
@@ -25105,6 +25649,10 @@
   },
   {
     "text": "தாமதமாகச் சமர்ப்பிக்க இறுதி நேரம் {time}",
+    "valid": true
+  },
+  {
+    "text": "தாமதமாகத் திருப்பியது",
     "valid": true
   },
   {
@@ -25220,7 +25768,15 @@
     "valid": true
   },
   {
+    "text": "திருப்ப வேண்டியது {date}",
+    "valid": true
+  },
+  {
     "text": "திருப்பி அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திருப்பியளிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -25688,6 +26244,14 @@
     "valid": true
   },
   {
+    "text": "தொலைந்த பொருள்",
+    "valid": true
+  },
+  {
+    "text": "தொலைந்தது",
+    "valid": true
+  },
+  {
     "text": "தொலைபேசி",
     "valid": true
   },
@@ -25745,6 +26309,10 @@
   },
   {
     "text": "நடந்தது",
+    "valid": true
+  },
+  {
+    "text": "நடப்பு இரவல்கள்",
     "valid": true
   },
   {
@@ -26004,6 +26572,14 @@
     "valid": true
   },
   {
+    "text": "நிலுவை அபராதங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிலுவை அபராதங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "நிலுவைக் கட்டணம்",
     "valid": true
   },
@@ -26169,6 +26745,10 @@
   },
   {
     "text": "நுழைவுச்சீட்டுகள் மற்றும் மறுமதிப்பீடு",
+    "valid": true
+  },
+  {
+    "text": "நூலகத்தின் டிஜிட்டல் வழங்குநர் மூலம் இணையத்தில் படியுங்கள்; இரவல் பெற படிகள் இல்லை.",
     "valid": true
   },
   {
@@ -26412,6 +26992,10 @@
     "valid": true
   },
   {
+    "text": "படிகள்",
+    "valid": true
+  },
+  {
     "text": "படிக்க மட்டும்",
     "valid": true
   },
@@ -26468,7 +27052,23 @@
     "valid": true
   },
   {
+    "text": "பட்டியலில் இன்னும் தலைப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பட்டியலுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "பட்டியலைத் தேடி, இரவல்கள், முன்பதிவுகள், அபராதங்களைப் பின்தொடருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "பட்டியல் பதிவுகள்",
     "valid": true
   },
   {
@@ -26585,6 +27185,10 @@
   },
   {
     "text": "பதின்பருவத்தினர்",
+    "valid": true
+  },
+  {
+    "text": "பதிப்பாளர்",
     "valid": true
   },
   {
@@ -26940,6 +27544,10 @@
     "valid": true
   },
   {
+    "text": "பழுதுபார்ப்பில்",
+    "valid": true
+  },
+  {
     "text": "பாட அமைப்பு",
     "valid": true
   },
@@ -27280,6 +27888,10 @@
     "valid": true
   },
   {
+    "text": "புகைப்படத்தில் இருந்து AI மூலம் பட்டியலிடப்பட்டு நூலகப் பணியாளர்களால் சரிபார்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "புகைப்படம்",
     "valid": true
   },
@@ -27341,6 +27953,10 @@
   },
   {
     "text": "புதுப்பிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "புத்தகம்",
     "valid": true
   },
   {
@@ -27421,6 +28037,14 @@
   },
   {
     "text": "பெற்ற நாள் மற்றும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "பெற்றுக்கொள்ளத் தயார்",
+    "valid": true
+  },
+  {
+    "text": "பெற்றுக்கொள்ளப்பட்டது",
     "valid": true
   },
   {
@@ -27956,6 +28580,10 @@
     "valid": true
   },
   {
+    "text": "மின்னூல்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் ஏற்று",
     "valid": true
   },
@@ -28200,7 +28828,15 @@
     "valid": true
   },
   {
+    "text": "முன்பதிவில்",
+    "valid": true
+  },
+  {
     "text": "முன்பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவுகள்",
     "valid": true
   },
   {
@@ -28345,6 +28981,10 @@
   },
   {
     "text": "மொத்த எண்ணிக்கையையும் ஒவ்வொரு மாணவருக்கான முடிவையும் பார்க்க ஒரு செயலாக்கத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மொத்த நிலுவை: {amount}",
     "valid": true
   },
   {
@@ -28504,6 +29144,10 @@
     "valid": true
   },
   {
+    "text": "வகைப்பாடு",
+    "valid": true
+  },
+  {
     "text": "வங்கிப் பரிமாற்றம்",
     "valid": true
   },
@@ -28625,6 +29269,10 @@
   },
   {
     "text": "வரிசையில்",
+    "valid": true
+  },
+  {
+    "text": "வரிசையில் {position}-வது",
     "valid": true
   },
   {
@@ -28845,6 +29493,10 @@
   },
   {
     "text": "வாசிப்பாளர்",
+    "valid": true
+  },
+  {
+    "text": "வாசிப்புப் பரிந்துரைகள்",
     "valid": true
   },
   {
