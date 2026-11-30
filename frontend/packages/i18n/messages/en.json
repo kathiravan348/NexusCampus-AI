@@ -11523,6 +11523,238 @@
     "message": "Answer learner questions",
     "description": "Permission description: Answer questions from learners preparing for tests."
   },
+  "m40.nav.title": {
+    "message": "Test prep",
+    "description": "Navigation label for the coaching and test prep module."
+  },
+  "m40.nav.summary": {
+    "message": "Test series, ranks, doubts and learner reports.",
+    "description": "Short summary of the test prep module in navigation."
+  },
+  "m40.page.intro": {
+    "message": "Follow mock test series, answer quality and each learner's progress. AI plans and answers are labelled.",
+    "description": "Instruction under the test prep page heading."
+  },
+  "m40.tabs.series": {
+    "message": "Test series",
+    "description": "Tab that lists test series."
+  },
+  "m40.tabs.doubts": {
+    "message": "Doubts",
+    "description": "Tab that lists learners' doubts."
+  },
+  "m40.tabs.learners": {
+    "message": "Learners",
+    "description": "Tab with each learner's plans and parent reports."
+  },
+  "m40.series.empty": {
+    "message": "No test series yet.",
+    "description": "Empty state when the institute has no test series."
+  },
+  "m40.series.label": {
+    "message": "Test series",
+    "description": "Accessible name of the test series list."
+  },
+  "m40.series.meta": {
+    "message": "{code} · {exam}",
+    "description": "Series code and the exam it prepares for."
+  },
+  "m40.series.tests": {
+    "message": "{count, plural, one {# test} other {# tests}}",
+    "description": "Number of tests in a series."
+  },
+  "m40.series.open": {
+    "message": "Open",
+    "description": "Button that opens a series and its ranks."
+  },
+  "m40.seriesStatus.draft": {
+    "message": "Draft",
+    "description": "Series status: not started yet."
+  },
+  "m40.seriesStatus.active": {
+    "message": "Running",
+    "description": "Series status: tests are running."
+  },
+  "m40.seriesStatus.completed": {
+    "message": "Completed",
+    "description": "Series status: finished."
+  },
+  "m40.ranks.back": {
+    "message": "Back to the series",
+    "description": "Button that returns from ranks to the series list."
+  },
+  "m40.ranks.test": {
+    "message": "Test",
+    "description": "Label of the test picker on the ranks view."
+  },
+  "m40.ranks.testNumber": {
+    "message": "Test {number}",
+    "description": "Fallback name for a test whose title cannot be loaded."
+  },
+  "m40.ranks.empty": {
+    "message": "No ranks published for this test yet.",
+    "description": "Empty state when a test has no ranks."
+  },
+  "m40.ranks.label": {
+    "message": "Ranks",
+    "description": "Accessible name of the ranks list."
+  },
+  "m40.ranks.rank": {
+    "message": "Rank {rank} of {participants}",
+    "description": "A learner's rank among all participants."
+  },
+  "m40.ranks.score": {
+    "message": "Score {score} of {max}",
+    "description": "A learner's signed score and the maximum."
+  },
+  "m40.ranks.percentile": {
+    "message": "Percentile {percentile}",
+    "description": "A learner's percentile in the test."
+  },
+  "m40.ranks.section": {
+    "message": "{section}: {score} of {max}",
+    "description": "Score in one section of a test."
+  },
+  "m40.ranks.sectionNumber": {
+    "message": "Section {number}",
+    "description": "Fallback name for a test section."
+  },
+  "m40.answers.empty": {
+    "message": "No answers yet.",
+    "description": "Shown when a doubt has no answers."
+  },
+  "m40.answers.label": {
+    "message": "Answers",
+    "description": "Accessible name of a doubt's answer list."
+  },
+  "m40.answers.ai": {
+    "message": "AI answer",
+    "description": "Label that marks an answer as AI-generated."
+  },
+  "m40.answers.staff": {
+    "message": "Teacher answer",
+    "description": "Label that marks an answer written by a teacher."
+  },
+  "m40.answers.verified": {
+    "message": "Checked by a teacher",
+    "description": "Badge on an AI answer a teacher has checked."
+  },
+  "m40.answers.sources": {
+    "message": "Sources",
+    "description": "Heading of the sources an AI answer used."
+  },
+  "m40.doubts.status": {
+    "message": "Status",
+    "description": "Label of the doubt status filter."
+  },
+  "m40.doubts.allStatuses": {
+    "message": "All statuses",
+    "description": "Filter option that shows every doubt."
+  },
+  "m40.doubts.empty": {
+    "message": "No doubts to show.",
+    "description": "Empty state when no doubt matches the filter."
+  },
+  "m40.doubts.label": {
+    "message": "Doubts",
+    "description": "Accessible name of the doubt list."
+  },
+  "m40.doubts.open": {
+    "message": "Show answers",
+    "description": "Button that shows a doubt's answers."
+  },
+  "m40.doubts.hide": {
+    "message": "Hide answers",
+    "description": "Button that hides a doubt's answers."
+  },
+  "m40.doubtStatus.open": {
+    "message": "Waiting for an answer",
+    "description": "Doubt status: not answered yet."
+  },
+  "m40.doubtStatus.aiAnswered": {
+    "message": "Answered by AI",
+    "description": "Doubt status: an AI answer was given."
+  },
+  "m40.doubtStatus.answered": {
+    "message": "Answered by a teacher",
+    "description": "Doubt status: a teacher answered."
+  },
+  "m40.doubtStatus.closed": {
+    "message": "Closed",
+    "description": "Doubt status: closed."
+  },
+  "m40.learners.empty": {
+    "message": "No plans or reports yet.",
+    "description": "Empty state of the learners tab."
+  },
+  "m40.learners.unknownSeries": {
+    "message": "Series not available",
+    "description": "Fallback when a series name cannot be loaded."
+  },
+  "m40.learners.percent": {
+    "message": "{percent}%",
+    "description": "A percentage value in a learner report."
+  },
+  "m40.plans.title": {
+    "message": "Weak-topic plans",
+    "description": "Heading of a learner's AI weak-topic plans."
+  },
+  "m40.plans.ai": {
+    "message": "AI plan",
+    "description": "Label that marks a weak-topic plan as AI-generated."
+  },
+  "m40.plans.shared": {
+    "message": "Shared with the learner on {date}",
+    "description": "When a teacher shared the plan."
+  },
+  "m40.plans.draft": {
+    "message": "Draft — not shared with the learner",
+    "description": "A plan a teacher has not shared yet."
+  },
+  "m40.plans.unknownOutcome": {
+    "message": "Outcome not available",
+    "description": "Fallback when a plan's outcome cannot be loaded."
+  },
+  "m40.plans.items": {
+    "message": "{count, plural, one {# practice item suggested} other {# practice items suggested}}",
+    "description": "Number of practice items a plan suggests for a topic."
+  },
+  "m40.plans.empty": {
+    "message": "No weak-topic plans.",
+    "description": "Shown when a learner has no weak-topic plan."
+  },
+  "m40.reports.title": {
+    "message": "Parent reports",
+    "description": "Heading of a learner's parent reports."
+  },
+  "m40.reports.period": {
+    "message": "{series}: {start} – {end}",
+    "description": "Series and period a parent report covers."
+  },
+  "m40.reports.tests": {
+    "message": "{count, plural, one {# test taken} other {# tests taken}}",
+    "description": "Number of tests a learner took in the period."
+  },
+  "m40.reports.percentile": {
+    "message": "Average percentile: {percentile}",
+    "description": "A learner's average percentile in the period."
+  },
+  "m40.reports.attendance": {
+    "message": "Attendance: {percent}",
+    "description": "A learner's attendance in the period."
+  },
+  "m40.reports.sent": {
+    "message": "Sent on {date}",
+    "description": "When a parent report was sent."
+  },
+  "m40.reports.draft": {
+    "message": "Draft — not sent",
+    "description": "A parent report that has not been sent."
+  },
+  "m40.reports.empty": {
+    "message": "No parent reports.",
+    "description": "Shown when a learner has no parent report."
+  },
   "m41.permission.courseRead": {
     "message": "View catalogue courses",
     "description": "Permission description: View catalogue courses offered with sessions or packages."

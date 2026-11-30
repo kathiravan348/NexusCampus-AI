@@ -376,6 +376,10 @@
     "valid": true
   },
   {
+    "text": "AI answer",
+    "valid": true
+  },
+  {
     "text": "AI caption",
     "valid": true
   },
@@ -424,6 +428,10 @@
     "valid": true
   },
   {
+    "text": "AI plan",
+    "valid": true
+  },
+  {
     "text": "AI provider: {provider}",
     "valid": true
   },
@@ -464,6 +472,10 @@
     "valid": true
   },
   {
+    "text": "AI उत्तर",
+    "valid": true
+  },
+  {
     "text": "AI की सहायता से तैयार किया गया। इसे प्रकाशित करने से पहले किसी व्यक्ति द्वारा समीक्षा आवश्यक है।",
     "valid": true
   },
@@ -492,6 +504,10 @@
     "valid": true
   },
   {
+    "text": "AI द्वारा उत्तर दिया गया",
+    "valid": true
+  },
+  {
     "text": "AI द्वारा बनाया गया",
     "valid": true
   },
@@ -509,6 +525,10 @@
   },
   {
     "text": "AI यह डेटा कभी नहीं पढ़ता।",
+    "valid": true
+  },
+  {
+    "text": "AI योजना",
     "valid": true
   },
   {
@@ -597,6 +617,18 @@
   },
   {
     "text": "AI தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "AI திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "AI பதிலளித்தது",
+    "valid": true
+  },
+  {
+    "text": "AI பதில்",
     "valid": true
   },
   {
@@ -1080,6 +1112,14 @@
     "valid": true
   },
   {
+    "text": "Answered by AI",
+    "valid": true
+  },
+  {
+    "text": "Answered by a teacher",
+    "valid": true
+  },
+  {
     "text": "Answers",
     "valid": true
   },
@@ -1336,6 +1376,10 @@
     "valid": true
   },
   {
+    "text": "Attendance: {percent}",
+    "valid": true
+  },
+  {
     "text": "Attended",
     "valid": true
   },
@@ -1396,6 +1440,10 @@
     "valid": true
   },
   {
+    "text": "Average percentile: {percentile}",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -1453,6 +1501,10 @@
   },
   {
     "text": "Back to the list",
+    "valid": true
+  },
+  {
+    "text": "Back to the series",
     "valid": true
   },
   {
@@ -1789,6 +1841,10 @@
   },
   {
     "text": "Check your updates and open your timetable, attendance, report cards, documents and messages.",
+    "valid": true
+  },
+  {
+    "text": "Checked by a teacher",
     "valid": true
   },
   {
@@ -2860,6 +2916,10 @@
     "valid": true
   },
   {
+    "text": "Doubts",
+    "valid": true
+  },
+  {
     "text": "Download this institution's overrides for {locale} as a JSON file.",
     "valid": true
   },
@@ -2877,6 +2937,14 @@
   },
   {
     "text": "Draft lesson plans for this subject offering will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Draft — not sent",
+    "valid": true
+  },
+  {
+    "text": "Draft — not shared with the learner",
     "valid": true
   },
   {
@@ -3660,6 +3728,10 @@
     "valid": true
   },
   {
+    "text": "Follow mock test series, answer quality and each learner's progress. AI plans and answers are labelled.",
+    "valid": true
+  },
+  {
     "text": "Follow up on {date}",
     "valid": true
   },
@@ -3889,6 +3961,10 @@
   },
   {
     "text": "Hidden",
+    "valid": true
+  },
+  {
+    "text": "Hide answers",
     "valid": true
   },
   {
@@ -5440,6 +5516,10 @@
     "valid": true
   },
   {
+    "text": "No answers yet.",
+    "valid": true
+  },
+  {
     "text": "No applications yet",
     "valid": true
   },
@@ -5597,6 +5677,10 @@
   },
   {
     "text": "No documents recorded.",
+    "valid": true
+  },
+  {
+    "text": "No doubts to show.",
     "valid": true
   },
   {
@@ -5848,6 +5932,10 @@
     "valid": true
   },
   {
+    "text": "No parent reports.",
+    "valid": true
+  },
+  {
     "text": "No participation recorded for you",
     "valid": true
   },
@@ -5865,6 +5953,10 @@
   },
   {
     "text": "No photos or videos yet.",
+    "valid": true
+  },
+  {
+    "text": "No plans or reports yet.",
     "valid": true
   },
   {
@@ -5893,6 +5985,10 @@
   },
   {
     "text": "No published sources available",
+    "valid": true
+  },
+  {
+    "text": "No ranks published for this test yet.",
     "valid": true
   },
   {
@@ -6004,6 +6100,10 @@
     "valid": true
   },
   {
+    "text": "No test series yet.",
+    "valid": true
+  },
+  {
     "text": "No theme is configured for this institution.",
     "valid": true
   },
@@ -6041,6 +6141,10 @@
   },
   {
     "text": "No validation issues reported for this job.",
+    "valid": true
+  },
+  {
+    "text": "No weak-topic plans.",
     "valid": true
   },
   {
@@ -6464,6 +6568,10 @@
     "valid": true
   },
   {
+    "text": "Outcome not available",
+    "valid": true
+  },
+  {
     "text": "Outcome: {outcome}",
     "valid": true
   },
@@ -6596,6 +6704,10 @@
     "valid": true
   },
   {
+    "text": "Parent reports",
+    "valid": true
+  },
+  {
     "text": "Parental responsibility",
     "valid": true
   },
@@ -6681,6 +6793,10 @@
   },
   {
     "text": "Percentage",
+    "valid": true
+  },
+  {
+    "text": "Percentile {percentile}",
     "valid": true
   },
   {
@@ -7093,6 +7209,14 @@
   },
   {
     "text": "Raised",
+    "valid": true
+  },
+  {
+    "text": "Rank {rank} of {participants}",
+    "valid": true
+  },
+  {
+    "text": "Ranks",
     "valid": true
   },
   {
@@ -7916,6 +8040,10 @@
     "valid": true
   },
   {
+    "text": "Score {score} of {max}",
+    "valid": true
+  },
+  {
     "text": "Score: {score}",
     "valid": true
   },
@@ -7985,6 +8113,10 @@
   },
   {
     "text": "Section",
+    "valid": true
+  },
+  {
+    "text": "Section {number}",
     "valid": true
   },
   {
@@ -8144,11 +8276,19 @@
     "valid": true
   },
   {
+    "text": "Sent on {date}",
+    "valid": true
+  },
+  {
     "text": "Separate domains with commas, for example riverside.example.edu",
     "valid": true
   },
   {
     "text": "Separate room",
+    "valid": true
+  },
+  {
+    "text": "Series not available",
     "valid": true
   },
   {
@@ -8200,6 +8340,10 @@
     "valid": true
   },
   {
+    "text": "Shared with the learner on {date}",
+    "valid": true
+  },
+  {
     "text": "Sharing allowed",
     "valid": true
   },
@@ -8209,6 +8353,10 @@
   },
   {
     "text": "Show",
+    "valid": true
+  },
+  {
+    "text": "Show answers",
     "valid": true
   },
   {
@@ -8744,6 +8892,10 @@
     "valid": true
   },
   {
+    "text": "Teacher answer",
+    "valid": true
+  },
+  {
     "text": "Teacher load",
     "valid": true
   },
@@ -8800,11 +8952,27 @@
     "valid": true
   },
   {
+    "text": "Test prep",
+    "valid": true
+  },
+  {
     "text": "Test preparation & coaching",
     "valid": true
   },
   {
     "text": "Test scheduled",
+    "valid": true
+  },
+  {
+    "text": "Test series",
+    "valid": true
+  },
+  {
+    "text": "Test series, ranks, doubts and learner reports.",
+    "valid": true
+  },
+  {
+    "text": "Test {number}",
     "valid": true
   },
   {
@@ -9872,6 +10040,10 @@
     "valid": true
   },
   {
+    "text": "Waiting for an answer",
+    "valid": true
+  },
+  {
     "text": "Waiting for families",
     "valid": true
   },
@@ -9913,6 +10085,10 @@
   },
   {
     "text": "Warning",
+    "valid": true
+  },
+  {
+    "text": "Weak-topic plans",
     "valid": true
   },
   {
@@ -10408,6 +10584,10 @@
     "valid": true
   },
   {
+    "text": "{code} · {exam}",
+    "valid": true
+  },
+  {
     "text": "{count, number}",
     "valid": true
   },
@@ -10560,6 +10740,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# practice item suggested} other {# practice items suggested}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# rejected} other {# rejected}}",
     "valid": true
   },
@@ -10573,6 +10757,14 @@
   },
   {
     "text": "{count, plural, one {# sync conflict} other {# sync conflicts}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# test taken} other {# tests taken}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# test} other {# tests}}",
     "valid": true
   },
   {
@@ -10601,6 +10793,10 @@
   },
   {
     "text": "{count, plural, one {# अपरिवर्तित} other {# अपरिवर्तित}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# अभ्यास प्रश्न सुझाया गया} other {# अभ्यास प्रश्न सुझाए गए}}",
     "valid": true
   },
   {
@@ -10645,6 +10841,14 @@
   },
   {
     "text": "{count, plural, one {# टेक्स्ट ओवरराइड लागू किया गया} other {# टेक्स्ट ओवरराइड लागू किए गए}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# टेस्ट दिया} other {# टेस्ट दिए}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# टेस्ट} other {# टेस्ट}}",
     "valid": true
   },
   {
@@ -10736,6 +10940,14 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# தேர்வு எழுதப்பட்டது} other {# தேர்வுகள் எழுதப்பட்டன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# தேர்வு} other {# தேர்வுகள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# நிராகரிக்கப்பட்டது} other {# நிராகரிக்கப்பட்டன}}",
     "valid": true
   },
@@ -10745,6 +10957,10 @@
   },
   {
     "text": "{count, plural, one {# படி} other {# படிகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பயிற்சிக் கேள்வி பரிந்துரைக்கப்பட்டது} other {# பயிற்சிக் கேள்விகள் பரிந்துரைக்கப்பட்டன}}",
     "valid": true
   },
   {
@@ -10912,7 +11128,15 @@
     "valid": true
   },
   {
+    "text": "{date} को भेजा गया",
+    "valid": true
+  },
+  {
     "text": "{date} को लौटाया गया",
+    "valid": true
+  },
+  {
+    "text": "{date} को विद्यार्थी के साथ साझा किया गया",
     "valid": true
   },
   {
@@ -10940,6 +11164,10 @@
     "valid": true
   },
   {
+    "text": "{date} அன்று அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
     "valid": true
   },
@@ -10961,6 +11189,10 @@
   },
   {
     "text": "{date} அன்று மதிப்பிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று மாணவருடன் பகிரப்பட்டது",
     "valid": true
   },
   {
@@ -11316,6 +11548,14 @@
     "valid": true
   },
   {
+    "text": "{participants} में से रैंक {rank}",
+    "valid": true
+  },
+  {
+    "text": "{participants} பேரில் தரவரிசை {rank}",
+    "valid": true
+  },
+  {
     "text": "{percent}%",
     "valid": true
   },
@@ -11416,6 +11656,18 @@
     "valid": true
   },
   {
+    "text": "{section}: {max} में से {score}",
+    "valid": true
+  },
+  {
+    "text": "{section}: {max}-இல் {score}",
+    "valid": true
+  },
+  {
+    "text": "{section}: {score} of {max}",
+    "valid": true
+  },
+  {
     "text": "{sent, plural, =0 {Nothing was sent.} one {# change sent.} other {# changes sent.}}",
     "valid": true
   },
@@ -11425,6 +11677,10 @@
   },
   {
     "text": "{sent, plural, =0 {எதுவும் அனுப்பப்படவில்லை.} one {# மாற்றம் அனுப்பப்பட்டது.} other {# மாற்றங்கள் அனுப்பப்பட்டன.}}",
+    "valid": true
+  },
+  {
+    "text": "{series}: {start} – {end}",
     "valid": true
   },
   {
@@ -11657,6 +11913,10 @@
   },
   {
     "text": "अंक",
+    "valid": true
+  },
+  {
+    "text": "अंक {max} में से {score}",
     "valid": true
   },
   {
@@ -12104,6 +12364,10 @@
     "valid": true
   },
   {
+    "text": "अभिभावक रिपोर्ट",
+    "valid": true
+  },
+  {
     "text": "अभिभावक लोड नहीं हो सके।",
     "valid": true
   },
@@ -12137,6 +12401,10 @@
   },
   {
     "text": "अभी कोई आवेदन नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई उत्तर नहीं।",
     "valid": true
   },
   {
@@ -12177,6 +12445,10 @@
   },
   {
     "text": "अभी कोई टेम्पलेट नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई टेस्ट सीरीज़ नहीं है।",
     "valid": true
   },
   {
@@ -12261,6 +12533,10 @@
   },
   {
     "text": "अभी कोई मॉड्यूल नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई योजना या रिपोर्ट नहीं।",
     "valid": true
   },
   {
@@ -13012,6 +13288,10 @@
     "valid": true
   },
   {
+    "text": "इस टेस्ट की रैंक अभी प्रकाशित नहीं हुई है।",
+    "valid": true
+  },
+  {
     "text": "इस ट्यूटर को सेट अप करने के लिए सेटिंग्स चुनें।",
     "valid": true
   },
@@ -13296,6 +13576,18 @@
     "valid": true
   },
   {
+    "text": "उत्तर की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "उत्तर छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "उत्तर दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "उत्तर दिया गया",
     "valid": true
   },
@@ -13469,6 +13761,10 @@
   },
   {
     "text": "उपस्थिति स्थिति",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति: {percent}",
     "valid": true
   },
   {
@@ -13708,6 +14004,10 @@
     "valid": true
   },
   {
+    "text": "औसत पर्सेंटाइल: {percentile}",
+    "valid": true
+  },
+  {
     "text": "कंट्रास्ट गार्ड",
     "valid": true
   },
@@ -13833,6 +14133,10 @@
   },
   {
     "text": "कम से कम एक ब्लॉक जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "कमज़ोर विषय योजनाएँ",
     "valid": true
   },
   {
@@ -14220,6 +14524,10 @@
     "valid": true
   },
   {
+    "text": "कोई अभिभावक रिपोर्ट नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई अवधि कॉन्फ़िगर नहीं (निरंतर कैलेंडर)।",
     "valid": true
   },
@@ -14241,6 +14549,10 @@
   },
   {
     "text": "कोई कक्षा समूह उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई कमज़ोर विषय योजना नहीं।",
     "valid": true
   },
   {
@@ -14540,6 +14852,10 @@
     "valid": true
   },
   {
+    "text": "खंड {number}",
+    "valid": true
+  },
+  {
     "text": "ख़ारिज",
     "valid": true
   },
@@ -14733,6 +15049,10 @@
   },
   {
     "text": "चर्चाएँ लोड नहीं हो सकीं।",
+    "valid": true
+  },
+  {
+    "text": "चल रही है",
     "valid": true
   },
   {
@@ -15208,6 +15528,26 @@
     "valid": true
   },
   {
+    "text": "टेस्ट",
+    "valid": true
+  },
+  {
+    "text": "टेस्ट {number}",
+    "valid": true
+  },
+  {
+    "text": "टेस्ट तैयारी",
+    "valid": true
+  },
+  {
+    "text": "टेस्ट सीरीज़",
+    "valid": true
+  },
+  {
+    "text": "टेस्ट सीरीज़, रैंक, शंकाएँ और विद्यार्थी रिपोर्ट।",
+    "valid": true
+  },
+  {
     "text": "टैग किए गए विद्यार्थियों के परिवार",
     "valid": true
   },
@@ -15424,6 +15764,18 @@
     "valid": true
   },
   {
+    "text": "ड्राफ़्ट",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट — भेजा नहीं गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट — विद्यार्थी के साथ साझा नहीं",
+    "valid": true
+  },
+  {
     "text": "तक",
     "valid": true
   },
@@ -15621,6 +15973,10 @@
   },
   {
     "text": "दिखाने के लिए कोई लाइव सत्र नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई शंका नहीं।",
     "valid": true
   },
   {
@@ -16048,6 +16404,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम उपलब्ध नहीं",
+    "valid": true
+  },
+  {
     "text": "परिणाम कब दिखेंगे",
     "valid": true
   },
@@ -16197,6 +16557,10 @@
   },
   {
     "text": "परीक्षाएँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "पर्सेंटाइल {percentile}",
     "valid": true
   },
   {
@@ -18052,6 +18416,10 @@
     "valid": true
   },
   {
+    "text": "मॉक टेस्ट सीरीज़, उत्तरों और हर विद्यार्थी की प्रगति पर नज़र रखें। AI योजनाएँ और उत्तर चिह्नित हैं।",
+    "valid": true
+  },
+  {
     "text": "मॉडल {version}",
     "valid": true
   },
@@ -18445,6 +18813,10 @@
   },
   {
     "text": "रूपरेखा",
+    "valid": true
+  },
+  {
+    "text": "रैंक",
     "valid": true
   },
   {
@@ -18976,6 +19348,10 @@
     "valid": true
   },
   {
+    "text": "शंकाएँ",
+    "valid": true
+  },
+  {
     "text": "शनिवार",
     "valid": true
   },
@@ -19004,11 +19380,23 @@
     "valid": true
   },
   {
+    "text": "शिक्षक का उत्तर",
+    "valid": true
+  },
+  {
     "text": "शिक्षक कार्यभार",
     "valid": true
   },
   {
     "text": "शिक्षक कार्यभार लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक द्वारा उत्तर दिया गया",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक द्वारा जाँचा गया",
     "valid": true
   },
   {
@@ -20232,6 +20620,14 @@
     "valid": true
   },
   {
+    "text": "सीरीज़ उपलब्ध नहीं",
+    "valid": true
+  },
+  {
+    "text": "सीरीज़ पर वापस जाएँ",
+    "valid": true
+  },
+  {
     "text": "सुगम्यता",
     "valid": true
   },
@@ -21284,6 +21680,10 @@
     "valid": true
   },
   {
+    "text": "ஆசிரியரால் சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஆசிரியர்",
     "valid": true
   },
@@ -21305,6 +21705,14 @@
   },
   {
     "text": "ஆசிரியர் பணிச்சுமையை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் பதிலளித்தார்",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் பதில்",
     "valid": true
   },
   {
@@ -21413,6 +21821,10 @@
   },
   {
     "text": "ஆதரிக்கப்படும் மொழிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆதாரங்கள்",
     "valid": true
   },
   {
@@ -22056,6 +22468,10 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தேர்வுக்கு இன்னும் தரவரிசை வெளியிடப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தேர்வுக்குத் தாள்கள் இல்லை.",
     "valid": true
   },
@@ -22284,7 +22700,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் திட்டங்களோ அறிக்கைகளோ இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் தேர்ச்சிப் பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் தேர்வுத் தொடர்கள் இல்லை.",
     "valid": true
   },
   {
@@ -22301,6 +22725,10 @@
   },
   {
     "text": "இன்னும் பதிலளிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பதில்கள் இல்லை.",
     "valid": true
   },
   {
@@ -24040,6 +24468,10 @@
     "valid": true
   },
   {
+    "text": "காட்ட சந்தேகங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "காட்ட நேரலை அமர்வுகள் இல்லை",
     "valid": true
   },
@@ -24632,6 +25064,10 @@
     "valid": true
   },
   {
+    "text": "சதமானம் {percentile}",
+    "valid": true
+  },
+  {
     "text": "சதவீதம்",
     "valid": true
   },
@@ -24657,6 +25093,10 @@
   },
   {
     "text": "சந்திப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "சந்தேகங்கள்",
     "valid": true
   },
   {
@@ -24713,6 +25153,10 @@
   },
   {
     "text": "சமூகம்",
+    "valid": true
+  },
+  {
+    "text": "சராசரி சதமானம்: {percentile}",
     "valid": true
   },
   {
@@ -25464,6 +25908,10 @@
     "valid": true
   },
   {
+    "text": "தரவரிசைகள்",
+    "valid": true
+  },
+  {
     "text": "தரவு அணுகல்",
     "valid": true
   },
@@ -25984,6 +26432,10 @@
     "valid": true
   },
   {
+    "text": "தேர்வு {number}",
+    "valid": true
+  },
+  {
     "text": "தேர்வு அட்டவணைகள், இருக்கைத் திட்டங்கள் மற்றும் தேர்வு நுழைவுச்சீட்டுகள்",
     "valid": true
   },
@@ -26024,6 +26476,10 @@
     "valid": true
   },
   {
+    "text": "தேர்வுத் தயாரிப்பு",
+    "valid": true
+  },
+  {
     "text": "தேர்வுத் தயாரிப்பு மற்றும் பயிற்சி",
     "valid": true
   },
@@ -26033,6 +26489,14 @@
   },
   {
     "text": "தேர்வுத் தாள்கள்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வுத் தொடர்கள்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வுத் தொடர்கள், தரவரிசைகள், சந்தேகங்கள், மாணவர் அறிக்கைகள்.",
     "valid": true
   },
   {
@@ -26197,6 +26661,14 @@
   },
   {
     "text": "தொடரவும்",
+    "valid": true
+  },
+  {
+    "text": "தொடர் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தொடர்களுக்குத் திரும்பு",
     "valid": true
   },
   {
@@ -27228,6 +27700,10 @@
     "valid": true
   },
   {
+    "text": "பதிலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "பதிலைச் சேமி",
     "valid": true
   },
@@ -27265,6 +27741,14 @@
   },
   {
     "text": "பதில்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பதில்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "பதில்களைக் காட்டு",
     "valid": true
   },
   {
@@ -27537,6 +28021,14 @@
   },
   {
     "text": "பலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பலவீனமான தலைப்புத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பலவீனமான தலைப்புத் திட்டங்கள் இல்லை.",
     "valid": true
   },
   {
@@ -27840,6 +28332,10 @@
     "valid": true
   },
   {
+    "text": "பிரிவு {number}",
+    "valid": true
+  },
+  {
     "text": "பிரிவுகள்",
     "valid": true
   },
@@ -28052,6 +28548,14 @@
     "valid": true
   },
   {
+    "text": "பெற்றோர் அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "பெற்றோர் அறிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பெற்றோர் அல்லது பாதுகாவலர்",
     "valid": true
   },
@@ -28229,6 +28733,10 @@
   },
   {
     "text": "மதிப்பெண்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் {max}-இல் {score}",
     "valid": true
   },
   {
@@ -28441,6 +28949,10 @@
   },
   {
     "text": "மாதிரிச் சுருக்கம்",
+    "valid": true
+  },
+  {
+    "text": "மாதிரித் தேர்வுத் தொடர்கள், பதில்கள், ஒவ்வொரு மாணவரின் முன்னேற்றத்தைப் பின்தொடருங்கள். AI திட்டங்களும் பதில்களும் குறிக்கப்பட்டுள்ளன.",
     "valid": true
   },
   {
@@ -29316,6 +29828,10 @@
     "valid": true
   },
   {
+    "text": "வருகை: {percent}",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவு",
     "valid": true
   },
@@ -29353,6 +29869,14 @@
   },
   {
     "text": "வரைவு அல்லது திருப்பி அனுப்பப்பட்ட பாடத் திட்டங்களை மட்டுமே திருத்த முடியும்.",
+    "valid": true
+  },
+  {
+    "text": "வரைவு — அனுப்பப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "வரைவு — மாணவருடன் பகிரப்படவில்லை",
     "valid": true
   },
   {
@@ -29737,6 +30261,10 @@
   },
   {
     "text": "விளைவு",
+    "valid": true
+  },
+  {
+    "text": "விளைவு கிடைக்கவில்லை",
     "valid": true
   },
   {
