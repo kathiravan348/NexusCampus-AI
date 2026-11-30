@@ -11294,5 +11294,265 @@
   "m91.permission.portfolioRead": {
     "message": "View learner portfolios",
     "description": "Permission description: View portfolios of learners' work and evidence."
+  },
+  "m91.nav.title": {
+    "message": "Portfolios and media",
+    "description": "Module name in navigation and page heading."
+  },
+  "m91.nav.summary": {
+    "message": "Learning portfolios, photos and sharing choices.",
+    "description": "Short description on the module tile."
+  },
+  "m91.page.intro": {
+    "message": "See learning portfolios and choose how photos and videos are shared.",
+    "description": "Instruction under the page heading."
+  },
+  "m91.page.tabs": {
+    "message": "Portfolio and media sections",
+    "description": "Accessible name of the page tabs."
+  },
+  "m91.tab.portfolios": {
+    "message": "Portfolios",
+    "description": "Tab with learner portfolios."
+  },
+  "m91.tab.media": {
+    "message": "Media library",
+    "description": "Tab with the staff media library."
+  },
+  "m91.tab.sharing": {
+    "message": "Media sharing",
+    "description": "Tab where a guardian answers the sharing question."
+  },
+  "m91.portfolio.error": {
+    "message": "Portfolios could not be loaded.",
+    "description": "Error state of the portfolio tab."
+  },
+  "m91.portfolio.empty": {
+    "message": "No portfolios to show.",
+    "description": "Empty state of the portfolio tab."
+  },
+  "m91.portfolio.choose": {
+    "message": "Portfolio",
+    "description": "Label for the portfolio picker."
+  },
+  "m91.portfolio.option": {
+    "message": "{learner}: {title}",
+    "description": "Portfolio picker option: learner name and portfolio title."
+  },
+  "m91.entries.title": {
+    "message": "Entries",
+    "description": "Heading of the portfolio entry list."
+  },
+  "m91.entries.empty": {
+    "message": "No entries yet.",
+    "description": "Empty state of the entry list."
+  },
+  "m91.entries.addedBy": {
+    "message": "Added by {role}",
+    "description": "Who added a portfolio entry."
+  },
+  "m91.entries.outcomes": {
+    "message": "{count, plural, one {# outcome} other {# outcomes}}",
+    "description": "How many learning outcomes an entry is tagged with."
+  },
+  "m91.entryKind.media": {
+    "message": "Photo or video",
+    "description": "Portfolio entry kind."
+  },
+  "m91.entryKind.observation": {
+    "message": "Observation",
+    "description": "Portfolio entry kind."
+  },
+  "m91.entryKind.assignmentSubmission": {
+    "message": "Assignment",
+    "description": "Portfolio entry kind."
+  },
+  "m91.entryKind.credential": {
+    "message": "Credential",
+    "description": "Portfolio entry kind."
+  },
+  "m91.entryKind.reflection": {
+    "message": "Reflection",
+    "description": "Portfolio entry kind."
+  },
+  "m91.addedBy.learner": {
+    "message": "the learner",
+    "description": "Role that added an entry."
+  },
+  "m91.addedBy.guardian": {
+    "message": "a family member",
+    "description": "Role that added an entry."
+  },
+  "m91.addedBy.staff": {
+    "message": "staff",
+    "description": "Role that added an entry."
+  },
+  "m91.exports.title": {
+    "message": "Exports",
+    "description": "Heading of the portfolio export list."
+  },
+  "m91.exports.empty": {
+    "message": "No exports yet.",
+    "description": "Empty state of the export list."
+  },
+  "m91.exports.expires": {
+    "message": "Available until {date}",
+    "description": "When an export file expires."
+  },
+  "m91.exportFormat.pdf": {
+    "message": "PDF file",
+    "description": "Export file format."
+  },
+  "m91.exportFormat.zip": {
+    "message": "ZIP archive",
+    "description": "Export file format."
+  },
+  "m91.exportStatus.queued": {
+    "message": "Being prepared",
+    "description": "Export status."
+  },
+  "m91.exportStatus.ready": {
+    "message": "Ready",
+    "description": "Export status."
+  },
+  "m91.exportStatus.failed": {
+    "message": "Failed",
+    "description": "Export status."
+  },
+  "m91.exportStatus.expired": {
+    "message": "Expired",
+    "description": "Export status."
+  },
+  "m91.media.error": {
+    "message": "The media library could not be loaded.",
+    "description": "Error state of the media library."
+  },
+  "m91.media.empty": {
+    "message": "No photos or videos yet.",
+    "description": "Empty state of the media library."
+  },
+  "m91.media.label": {
+    "message": "Media items",
+    "description": "Accessible name of the media list."
+  },
+  "m91.media.archived": {
+    "message": "Archived",
+    "description": "Media item is archived."
+  },
+  "m91.media.meta": {
+    "message": "{kind} · {date}",
+    "description": "Media kind and capture time."
+  },
+  "m91.media.tagged": {
+    "message": "{count, plural, =0 {No learners tagged} one {# learner tagged} other {# learners tagged}}",
+    "description": "How many learners are tagged; names are never shown here."
+  },
+  "m91.media.aiCaption": {
+    "message": "AI caption",
+    "description": "Label on a caption written by AI."
+  },
+  "m91.consentState.cleared": {
+    "message": "Cleared to share",
+    "description": "Media consent state."
+  },
+  "m91.consentState.blocked": {
+    "message": "Blocked by a family",
+    "description": "Media consent state."
+  },
+  "m91.consentState.pending": {
+    "message": "Waiting for families",
+    "description": "Media consent state."
+  },
+  "m91.mediaKind.photo": {
+    "message": "Photo",
+    "description": "Media kind."
+  },
+  "m91.mediaKind.video": {
+    "message": "Video",
+    "description": "Media kind."
+  },
+  "m91.mediaKind.audio": {
+    "message": "Audio",
+    "description": "Media kind."
+  },
+  "m91.mediaKind.document": {
+    "message": "Document",
+    "description": "Media kind."
+  },
+  "m91.visibility.staffOnly": {
+    "message": "Staff only",
+    "description": "Who can see a media item."
+  },
+  "m91.visibility.taggedFamilies": {
+    "message": "Families of tagged learners",
+    "description": "Who can see a media item."
+  },
+  "m91.visibility.classFamilies": {
+    "message": "Families in the class",
+    "description": "Who can see a media item."
+  },
+  "m91.sharing.intro": {
+    "message": "Choose whether photos and videos of your child may be shared with families. You can change this at any time.",
+    "description": "Explanation above the media sharing form."
+  },
+  "m91.sharing.child": {
+    "message": "Child",
+    "description": "Label for the child picker."
+  },
+  "m91.sharing.noChildren": {
+    "message": "No children to answer for.",
+    "description": "Empty state when the guardian has no children here."
+  },
+  "m91.sharing.current": {
+    "message": "Current answer: {answer}",
+    "description": "The child's current media sharing answer."
+  },
+  "m91.sharing.question": {
+    "message": "Share photos and videos of this child?",
+    "description": "Legend of the answer choice."
+  },
+  "m91.sharing.status.allowed": {
+    "message": "Sharing allowed",
+    "description": "Current answer value."
+  },
+  "m91.sharing.status.optedOut": {
+    "message": "Not shared",
+    "description": "Current answer value."
+  },
+  "m91.sharing.status.pending": {
+    "message": "Not answered yet",
+    "description": "Current answer value when nobody answered."
+  },
+  "m91.sharing.answer.allowed": {
+    "message": "Allow sharing",
+    "description": "Answer option."
+  },
+  "m91.sharing.answer.optedOut": {
+    "message": "Do not share",
+    "description": "Answer option."
+  },
+  "m91.sharing.outcome.saved": {
+    "message": "Your answer was saved.",
+    "description": "Confirmation after saving."
+  },
+  "m91.sharing.outcome.notYours": {
+    "message": "You cannot answer for this child.",
+    "description": "The viewer may not answer for this child."
+  },
+  "m91.sharing.outcome.failed": {
+    "message": "Your answer could not be saved. Try again.",
+    "description": "Error when saving failed."
+  },
+  "m91.sharing.outcome.choose": {
+    "message": "Choose an answer first.",
+    "description": "Error when no answer was chosen."
+  },
+  "m91.sharing.offline": {
+    "message": "Saving needs a connection.",
+    "description": "Why save is disabled offline."
+  },
+  "m91.sharing.save": {
+    "message": "Save answer",
+    "description": "Submit button of the sharing form."
   }
 }
