@@ -72,9 +72,9 @@
 | NEX-235 | M38 inclusion screens: support plans, goals, accommodations, record a session and goal progress | C | done | Claude | 224, 234, 275 |
 | NEX-236 | M91 Media, portfolios & learning evidence (portfolios, media library, guardian media opt-out) | C | done | Claude | 224, 235, 276, 278 |
 | NEX-237 | M46 Learning analytics & early warning (reasons shown, human review, interventions) | C | done | Claude | 224, 236, 277 |
-| NEX-238 | M39 Library | C | draft | — | 225, 237 |
-| NEX-239 | M40 Coaching & test prep | C | draft | — | 225, 238 |
-| NEX-240 | M41 Courses, sessions & packages | C | draft | — | 225, 239 |
+| NEX-238 | M39 Library: catalogue, copies, my library, circulation desk (read, D94) | C | planned | — | 225, 237 |
+| NEX-239 | M40 Coaching & test prep: series, ranks, doubts, weak-topic plans, parent reports (read, D94) | C | planned | — | 225, 238 |
+| NEX-240 | M41 Courses, sessions & packages: courses, packs, sessions, bookings, learner packs (read, D94) | C | planned | — | 225, 239 |
 | NEX-241 | M42 Higher-ed academics | C | draft | — | 225, 240 |
 | NEX-242 | M43 Online academy store | C | draft | — | 225, 241 |
 | NEX-243 | M44 Surveys & feedback | C | draft | — | 225, 242 |
