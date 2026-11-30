@@ -1,6 +1,6 @@
 # User guide
 
-> State as of: 2026-11-30 (Stage 1 prototype — app shell, Institution setup, Users & access, Plan & usage, Theme studio, Text & language studio, Audit & privacy, Sync centre, Nexus Assist, Data vault & access, and Notifications; Stage 2 — Install & updates with support diagnostics review and audit history for your own server, support access requests from Nexus, leaving or moving an institution; Stage 3 — Forms & fields, Import data, Admissions with public enquiry form, Academic structure, Timetable, Attendance, Fees, Accounting, Gradebook, Exams, Report cards, Issued documents, Messages & notices, Family portal, Learner portal, Staff portal, Dashboards, Year-end rollover, Learners, Families, role-based portal links, weekly absence cards, and formatted enquiry phone entry; Stage 4 prototype — Curriculum with outcome frameworks, syllabus coverage, and offline lesson-plan drafting, review and delivery, Courses with outlines, progress and offline discussion replies, Content with lesson draft editing, library filtering, item details, assets, accessibility checks, and offline publishing, Assignments with offline drafts and submissions, and Online tests with learner test-taking, offline answers and submission, attempts, and item statistics, and Proctoring review for staff flag and identity decisions, AI tutor and learning paths, Live classes, and Early years diary with offline entries)
+> State as of: 2026-11-30 (Stage 1 prototype — app shell, Institution setup, Users & access, Plan & usage, Theme studio, Text & language studio, Audit & privacy, Sync centre, Nexus Assist, Data vault & access, and Notifications; Stage 2 — Install & updates with support diagnostics review and audit history for your own server, support access requests from Nexus, leaving or moving an institution; Stage 3 — Forms & fields, Import data, Admissions with public enquiry form, Academic structure, Timetable, Attendance, Fees, Accounting, Gradebook, Exams, Report cards, Issued documents, Messages & notices, Family portal, Learner portal, Staff portal, Dashboards, Year-end rollover, Learners, Families, role-based portal links, weekly absence cards, and formatted enquiry phone entry; Stage 4 prototype — Curriculum with outcome frameworks, syllabus coverage, and offline lesson-plan drafting, review and delivery, Courses with outlines, progress and offline discussion replies, Content with lesson draft editing, library filtering, item details, assets, accessibility checks, and offline publishing, Assignments with offline drafts and submissions, and Online tests with learner test-taking, offline answers and submission, attempts, and item statistics, and Proctoring review for staff flag and identity decisions, AI tutor and learning paths, Live classes, Early years diary with offline entries, and Inclusion support plans with online session and progress recording)
 
 This guide explains each screen in plain language as it is built. Names of buttons and labels match the default English text in **bold**.
 
@@ -424,6 +424,20 @@ Carers can choose **Record an entry**, pick an **Entry type** (**Meal**, **Drink
 Without a connection the entry is **Saved on this device. It will send when you are back online.** It shows **Waiting to send** until it has been sent, once, when you reconnect.
 
 Parents and guardians see only shared entries of their own children and cannot record entries. Learners have no access. The diary has no medication or health fields: those belong in health records.
+
+## Inclusion support
+
+Open **Inclusion support** to see the support plans you may see: plans where you are the coordinator or on the team, or every plan in the institution if you manage support plans. Each plan shows the learner, the plan type, its status, and when it started and is due for review. **Last synced** shows when the list was last refreshed. Plans already loaded on this device can be read offline.
+
+Choose **Open plan** to see the plan's **Strengths** and **Needs**, and the **Goals**, **Accommodations**, **Sessions** and **Progress** tabs. **Back to plans** returns to the list. A goal marked **AI draft** was first suggested by AI. While it is still a draft it shows **Needs a person's approval** and does not count until a person approves it. Accommodations show where they apply, any extra time, and whether they are **In use**.
+
+On an **Active** plan, staff can record work while connected:
+- In **Sessions**, choose a goal or **No specific goal**, the **Session date** and **Minutes** (1 to 600), add an optional **Note** of up to 2,000 characters and choose **Save session**.
+- In **Progress**, choose an active goal, the **Recorded on** date and a **Rating**, then choose **Save progress**.
+
+Dates must be between the plan's start and today. Plans that are drafts, under review or closed show no recording forms. If a plan stops being active while you record, you see **This plan is not active.** Offline, the save buttons are turned off and **Recording needs a connection.** appears.
+
+Plan details are private: learners and families have no access to this screen, and creating or changing plans, goals and accommodations is not available here yet.
 
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.

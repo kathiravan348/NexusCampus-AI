@@ -458,6 +458,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m37/DiaryPage"),
   },
   {
+    moduleId: "M38",
+    path: "teaching/inclusion",
+    navKey: "m38.nav.title",
+    summaryKey: "m38.nav.summary",
+    icon: HeartHandshake,
+    permission: "m38.plan.read",
+    offlineLevel: "L1",
+    load: () => import("../modules/m38/InclusionPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",

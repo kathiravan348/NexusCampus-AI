@@ -10827,6 +10827,374 @@
     "message": "Manage individual support plans",
     "description": "Permission description: Manage individual education or learning support plans."
   },
+  "m38.nav.title": {
+    "message": "Inclusion support",
+    "description": "Module name in navigation and page heading."
+  },
+  "m38.nav.summary": {
+    "message": "Support plans, goals and accommodations.",
+    "description": "Short description on the module tile."
+  },
+  "m38.page.intro": {
+    "message": "Open a support plan to see its goals, accommodations, sessions and progress.",
+    "description": "Instruction under the page heading."
+  },
+  "m38.page.error": {
+    "message": "Support plans could not be loaded.",
+    "description": "Error state of the plan list."
+  },
+  "m38.page.back": {
+    "message": "Back to plans",
+    "description": "Button that returns from a plan to the list."
+  },
+  "m38.list.learnerNumber": {
+    "message": "Learner {number}",
+    "description": "Fallback name for a learner whose name the viewer may not see."
+  },
+  "m38.list.empty": {
+    "message": "No support plans to show.",
+    "description": "Empty state of the plan list."
+  },
+  "m38.list.label": {
+    "message": "Support plans",
+    "description": "Accessible name of the plan list."
+  },
+  "m38.list.dates": {
+    "message": "Started {start} · Review {review}",
+    "description": "Plan start and review dates."
+  },
+  "m38.list.open": {
+    "message": "Open plan",
+    "description": "Button that opens a support plan."
+  },
+  "m38.kind.iep": {
+    "message": "Individual education plan",
+    "description": "Support plan kind."
+  },
+  "m38.kind.ilp": {
+    "message": "Individual learning plan",
+    "description": "Support plan kind."
+  },
+  "m38.kind.accommodationPlan": {
+    "message": "Accommodation plan",
+    "description": "Support plan kind."
+  },
+  "m38.kind.other": {
+    "message": "Other plan",
+    "description": "Support plan kind."
+  },
+  "m38.status.draft": {
+    "message": "Draft",
+    "description": "Support plan status."
+  },
+  "m38.status.active": {
+    "message": "Active",
+    "description": "Support plan status."
+  },
+  "m38.status.underReview": {
+    "message": "Under review",
+    "description": "Support plan status."
+  },
+  "m38.status.closed": {
+    "message": "Closed",
+    "description": "Support plan status."
+  },
+  "m38.guardian.invited": {
+    "message": "Family invited to take part",
+    "description": "Guardian participation in the plan."
+  },
+  "m38.guardian.agreed": {
+    "message": "Family agreed",
+    "description": "Guardian participation in the plan."
+  },
+  "m38.guardian.declined": {
+    "message": "Family declined",
+    "description": "Guardian participation in the plan."
+  },
+  "m38.guardian.notApplicable": {
+    "message": "Family agreement not needed",
+    "description": "Guardian participation in the plan."
+  },
+  "m38.plan.strengths": {
+    "message": "Strengths",
+    "description": "Heading for the learner's strengths."
+  },
+  "m38.plan.needs": {
+    "message": "Needs",
+    "description": "Heading for the restricted needs summary."
+  },
+  "m38.plan.tabs": {
+    "message": "Support plan sections",
+    "description": "Accessible name of the plan tabs."
+  },
+  "m38.plan.loadError": {
+    "message": "This section could not be loaded.",
+    "description": "Error state inside a plan tab."
+  },
+  "m38.tab.goals": {
+    "message": "Goals",
+    "description": "Plan tab label shown to staff."
+  },
+  "m38.tab.accommodations": {
+    "message": "Accommodations",
+    "description": "Plan tab label shown to staff."
+  },
+  "m38.tab.sessions": {
+    "message": "Sessions",
+    "description": "Plan tab label shown to staff."
+  },
+  "m38.tab.progress": {
+    "message": "Progress",
+    "description": "Plan tab label shown to staff."
+  },
+  "m38.goal.empty": {
+    "message": "No goals yet.",
+    "description": "Empty goals tab."
+  },
+  "m38.goal.aiDraft": {
+    "message": "AI draft",
+    "description": "Label on a goal first drafted by AI."
+  },
+  "m38.goal.needsApproval": {
+    "message": "Needs a person's approval",
+    "description": "An AI-drafted goal is not active until a person approves it."
+  },
+  "m38.goal.measure": {
+    "message": "Measure: {measure}",
+    "description": "How goal progress is measured."
+  },
+  "m38.goal.target": {
+    "message": "Target date: {date}",
+    "description": "Goal target date."
+  },
+  "m38.area.communication": {
+    "message": "Communication",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.literacy": {
+    "message": "Literacy",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.numeracy": {
+    "message": "Numeracy",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.socialEmotional": {
+    "message": "Social and emotional",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.motor": {
+    "message": "Motor skills",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.independence": {
+    "message": "Independence",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.area.other": {
+    "message": "Other",
+    "description": "Goal area label shown to staff."
+  },
+  "m38.goalStatus.draft": {
+    "message": "Draft",
+    "description": "Goal status."
+  },
+  "m38.goalStatus.active": {
+    "message": "Active",
+    "description": "Goal status."
+  },
+  "m38.goalStatus.achieved": {
+    "message": "Achieved",
+    "description": "Goal status."
+  },
+  "m38.goalStatus.discontinued": {
+    "message": "Discontinued",
+    "description": "Goal status."
+  },
+  "m38.acc.empty": {
+    "message": "No accommodations yet.",
+    "description": "Empty accommodations tab."
+  },
+  "m38.acc.appliesTo": {
+    "message": "Applies to: {scope}",
+    "description": "Where an accommodation applies."
+  },
+  "m38.acc.extraTime": {
+    "message": "Extra time: {percent, number, percent}",
+    "description": "Extra time as a percentage."
+  },
+  "m38.acc.active": {
+    "message": "In use",
+    "description": "The accommodation is active."
+  },
+  "m38.acc.inactive": {
+    "message": "Not in use",
+    "description": "The accommodation is not active."
+  },
+  "m38.category.extraTime": {
+    "message": "Extra time",
+    "description": "Accommodation category."
+  },
+  "m38.category.separateRoom": {
+    "message": "Separate room",
+    "description": "Accommodation category."
+  },
+  "m38.category.reader": {
+    "message": "Reader",
+    "description": "Accommodation category."
+  },
+  "m38.category.scribe": {
+    "message": "Scribe",
+    "description": "Accommodation category."
+  },
+  "m38.category.assistiveTechnology": {
+    "message": "Assistive technology",
+    "description": "Accommodation category."
+  },
+  "m38.category.restBreaks": {
+    "message": "Rest breaks",
+    "description": "Accommodation category."
+  },
+  "m38.category.modifiedMaterials": {
+    "message": "Modified materials",
+    "description": "Accommodation category."
+  },
+  "m38.category.seating": {
+    "message": "Seating",
+    "description": "Accommodation category."
+  },
+  "m38.category.other": {
+    "message": "Other",
+    "description": "Accommodation category."
+  },
+  "m38.applies.classroom": {
+    "message": "Classroom",
+    "description": "Accommodation scope."
+  },
+  "m38.applies.tests": {
+    "message": "Tests",
+    "description": "Accommodation scope."
+  },
+  "m38.applies.exams": {
+    "message": "Exams",
+    "description": "Accommodation scope."
+  },
+  "m38.applies.all": {
+    "message": "Everywhere",
+    "description": "Accommodation scope."
+  },
+  "m38.session.noGoal": {
+    "message": "No specific goal",
+    "description": "Session or record without a goal."
+  },
+  "m38.session.empty": {
+    "message": "No sessions recorded yet.",
+    "description": "Empty sessions tab."
+  },
+  "m38.session.minutes": {
+    "message": "{minutes, plural, one {# minute} other {# minutes}}",
+    "description": "Length of a support session."
+  },
+  "m38.progress.empty": {
+    "message": "No progress recorded yet.",
+    "description": "Empty progress tab."
+  },
+  "m38.rating.notStarted": {
+    "message": "Not started",
+    "description": "Goal progress rating."
+  },
+  "m38.rating.emerging": {
+    "message": "Emerging",
+    "description": "Goal progress rating."
+  },
+  "m38.rating.progressing": {
+    "message": "Progressing",
+    "description": "Goal progress rating."
+  },
+  "m38.rating.achieved": {
+    "message": "Achieved",
+    "description": "Goal progress rating."
+  },
+  "m38.form.sessionTitle": {
+    "message": "Record a support session",
+    "description": "Heading of the session form."
+  },
+  "m38.form.progressTitle": {
+    "message": "Record goal progress",
+    "description": "Heading of the progress form."
+  },
+  "m38.form.goal": {
+    "message": "Goal",
+    "description": "Label for the goal selector."
+  },
+  "m38.form.date": {
+    "message": "Session date",
+    "description": "Label for the session date."
+  },
+  "m38.form.recordedOn": {
+    "message": "Recorded on",
+    "description": "Label for the progress date."
+  },
+  "m38.form.minutes": {
+    "message": "Minutes",
+    "description": "Label for the session length."
+  },
+  "m38.form.rating": {
+    "message": "Rating",
+    "description": "Legend for the progress rating."
+  },
+  "m38.form.note": {
+    "message": "Note",
+    "description": "Label for the optional note."
+  },
+  "m38.form.noteCount": {
+    "message": "{count} of {max} characters",
+    "description": "Character counter under the note."
+  },
+  "m38.form.saveSession": {
+    "message": "Save session",
+    "description": "Submit button of the session form."
+  },
+  "m38.form.saveProgress": {
+    "message": "Save progress",
+    "description": "Submit button of the progress form."
+  },
+  "m38.form.saved": {
+    "message": "Saved.",
+    "description": "Confirmation after a record was saved."
+  },
+  "m38.form.inactive": {
+    "message": "This plan is not active.",
+    "description": "Error when the plan or goal is no longer active."
+  },
+  "m38.form.failed": {
+    "message": "The record could not be saved. Try again.",
+    "description": "Error when saving failed for another reason."
+  },
+  "m38.form.offline": {
+    "message": "Recording needs a connection.",
+    "description": "Why save is disabled offline."
+  },
+  "m38.form.goalError": {
+    "message": "Choose an active goal.",
+    "description": "Error for a missing or inactive goal."
+  },
+  "m38.form.dateError": {
+    "message": "Choose a date from the plan start up to today.",
+    "description": "Error for a date outside the allowed range."
+  },
+  "m38.form.minutesError": {
+    "message": "Enter 1 to 600 minutes.",
+    "description": "Error for an invalid session length."
+  },
+  "m38.form.noteError": {
+    "message": "Keep the note to 2,000 characters.",
+    "description": "Error when the note is too long."
+  },
+  "m38.form.ratingError": {
+    "message": "Choose a rating.",
+    "description": "Error when no rating was chosen."
+  },
   "m39.permission.libraryRead": {
     "message": "View the library catalogue",
     "description": "Permission description: View titles in the library catalogue."
