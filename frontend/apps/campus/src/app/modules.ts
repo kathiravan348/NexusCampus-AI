@@ -1,6 +1,7 @@
 import type { ModuleId, RoleProfileKind } from "@nexus/contracts";
 import type { MessageKey } from "@nexus/i18n";
 import {
+  Activity,
   Award,
   Baby,
   Bell,
@@ -477,6 +478,16 @@ export const MODULES: readonly ModuleEntry[] = [
     permission: "m91.portfolio.read",
     offlineLevel: "L2",
     load: () => import("../modules/m91/PortfolioPage"),
+  },
+  {
+    moduleId: "M46",
+    path: "teaching/early-warning",
+    navKey: "m46.nav.title",
+    summaryKey: "m46.nav.summary",
+    icon: Activity,
+    permission: "m46.risk.read",
+    offlineLevel: "L0",
+    load: () => import("../modules/m46/EarlyWarningPage"),
   },
   {
     moduleId: "M83",

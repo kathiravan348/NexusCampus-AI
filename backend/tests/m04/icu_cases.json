@@ -320,6 +320,10 @@
     "valid": true
   },
   {
+    "text": "200 எழுத்துகள் வரையிலான தலைப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "2–40 अंग्रेज़ी अक्षर या अंक लिखें। पहला अक्षर छोटा होना चाहिए।",
     "valid": true
   },
@@ -396,6 +400,14 @@
     "valid": true
   },
   {
+    "text": "AI estimate",
+    "valid": true
+  },
+  {
+    "text": "AI estimates are suggestions. A person reviews each one before acting.",
+    "valid": true
+  },
+  {
     "text": "AI features",
     "valid": true
   },
@@ -441,6 +453,14 @@
   },
   {
     "text": "AI tutor and learning paths",
+    "valid": true
+  },
+  {
+    "text": "AI अनुमान",
+    "valid": true
+  },
+  {
+    "text": "AI अनुमान केवल सुझाव हैं। कार्रवाई से पहले एक व्यक्ति हर अनुमान की समीक्षा करता है।",
     "valid": true
   },
   {
@@ -585,6 +605,14 @@
   },
   {
     "text": "AI பார்ப்பதற்கு முன் தனிப்பட்ட தரவு எப்போதும் மறைக்கப்படும்; குழந்தைகளின் AI பயன்பாட்டுக்கு எப்போதும் பாதுகாவலரின் ஒப்புதல் தேவை.",
+    "valid": true
+  },
+  {
+    "text": "AI மதிப்பீடு",
+    "valid": true
+  },
+  {
+    "text": "AI மதிப்பீடுகள் பரிந்துரைகள் மட்டுமே. செயல்படும் முன் ஒருவர் ஒவ்வொன்றையும் மறுஆய்வு செய்கிறார்.",
     "valid": true
   },
   {
@@ -780,6 +808,10 @@
     "valid": true
   },
   {
+    "text": "Add a note to dismiss a score.",
+    "valid": true
+  },
+  {
     "text": "Add a provider",
     "valid": true
   },
@@ -941,6 +973,10 @@
   },
   {
     "text": "All learners",
+    "valid": true
+  },
+  {
+    "text": "All levels",
     "valid": true
   },
   {
@@ -1280,6 +1316,10 @@
     "valid": true
   },
   {
+    "text": "Attendance has dropped",
+    "valid": true
+  },
+  {
     "text": "Attendance rate",
     "valid": true
   },
@@ -1397,6 +1437,10 @@
   },
   {
     "text": "Back to report cards",
+    "valid": true
+  },
+  {
+    "text": "Back to the list",
     "valid": true
   },
   {
@@ -1736,6 +1780,10 @@
     "valid": true
   },
   {
+    "text": "Choose Confirm or Dismiss.",
+    "valid": true
+  },
+  {
     "text": "Choose JSON file",
     "valid": true
   },
@@ -1785,6 +1833,10 @@
   },
   {
     "text": "Choose a score for each rubric criterion.",
+    "valid": true
+  },
+  {
+    "text": "Choose a start date.",
     "valid": true
   },
   {
@@ -1992,6 +2044,10 @@
     "valid": true
   },
   {
+    "text": "Confirm",
+    "valid": true
+  },
+  {
     "text": "Confirm decision",
     "valid": true
   },
@@ -2005,6 +2061,10 @@
   },
   {
     "text": "Confirm that you consent to be contacted.",
+    "valid": true
+  },
+  {
+    "text": "Confirmed by staff",
     "valid": true
   },
   {
@@ -2205,6 +2265,10 @@
   },
   {
     "text": "Couldn’t save the mark. Check the session and try again.",
+    "valid": true
+  },
+  {
+    "text": "Counselling referral",
     "valid": true
   },
   {
@@ -2668,6 +2732,10 @@
     "valid": true
   },
   {
+    "text": "Dismissed by staff",
+    "valid": true
+  },
+  {
     "text": "Display calendar",
     "valid": true
   },
@@ -2801,6 +2869,10 @@
   },
   {
     "text": "EU AI சட்டம்",
+    "valid": true
+  },
+  {
+    "text": "Early warning",
     "valid": true
   },
   {
@@ -3188,6 +3260,10 @@
     "valid": true
   },
   {
+    "text": "Estimated on {date}",
+    "valid": true
+  },
+  {
     "text": "Europe (EU)",
     "valid": true
   },
@@ -3325,6 +3401,10 @@
   },
   {
     "text": "Family agreement not needed",
+    "valid": true
+  },
+  {
+    "text": "Family contact",
     "valid": true
   },
   {
@@ -3541,6 +3621,10 @@
   },
   {
     "text": "From {date}",
+    "valid": true
+  },
+  {
+    "text": "From {module}",
     "valid": true
   },
   {
@@ -4004,6 +4088,18 @@
     "valid": true
   },
   {
+    "text": "Intervention saved.",
+    "valid": true
+  },
+  {
+    "text": "Interventions",
+    "valid": true
+  },
+  {
+    "text": "Interventions could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "Introduction",
     "valid": true
   },
@@ -4161,6 +4257,10 @@
   },
   {
     "text": "Keep the note to 500 characters.",
+    "valid": true
+  },
+  {
+    "text": "Keep the plan to 2,000 characters.",
     "valid": true
   },
   {
@@ -4324,6 +4424,10 @@
     "valid": true
   },
   {
+    "text": "Learning plan",
+    "valid": true
+  },
+  {
     "text": "Learning portfolios, photos and sharing choices.",
     "valid": true
   },
@@ -4440,6 +4544,10 @@
     "valid": true
   },
   {
+    "text": "Link to this risk score",
+    "valid": true
+  },
+  {
     "text": "Literacy",
     "valid": true
   },
@@ -4529,6 +4637,10 @@
   },
   {
     "text": "Low colour contrast",
+    "valid": true
+  },
+  {
+    "text": "Low engagement",
     "valid": true
   },
   {
@@ -4744,7 +4856,15 @@
     "valid": true
   },
   {
+    "text": "Medium",
+    "valid": true
+  },
+  {
     "text": "Medium (2)",
+    "valid": true
+  },
+  {
+    "text": "Meeting",
     "valid": true
   },
   {
@@ -4861,6 +4981,10 @@
   },
   {
     "text": "Missing video captions",
+    "valid": true
+  },
+  {
+    "text": "Model {version}",
     "valid": true
   },
   {
@@ -5440,6 +5564,10 @@
     "valid": true
   },
   {
+    "text": "No interventions yet.",
+    "valid": true
+  },
+  {
     "text": "No invoices match",
     "valid": true
   },
@@ -5653,6 +5781,10 @@
   },
   {
     "text": "No report cards to show",
+    "valid": true
+  },
+  {
+    "text": "No risk scores to review.",
     "valid": true
   },
   {
@@ -6156,6 +6288,10 @@
     "valid": true
   },
   {
+    "text": "Outcome",
+    "valid": true
+  },
+  {
     "text": "Outcome framework",
     "valid": true
   },
@@ -6169,6 +6305,10 @@
   },
   {
     "text": "Outcome mappings could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Outcome: {outcome}",
     "valid": true
   },
   {
@@ -6477,6 +6617,10 @@
   },
   {
     "text": "Plan & usage",
+    "valid": true
+  },
+  {
+    "text": "Plan an intervention",
     "valid": true
   },
   {
@@ -6856,6 +7000,10 @@
     "valid": true
   },
   {
+    "text": "Reasons, strongest first",
+    "valid": true
+  },
+  {
     "text": "Receipt",
     "valid": true
   },
@@ -6909,6 +7057,10 @@
   },
   {
     "text": "Record receipt",
+    "valid": true
+  },
+  {
+    "text": "Record the outcome to complete an intervention.",
     "valid": true
   },
   {
@@ -7200,6 +7352,10 @@
     "valid": true
   },
   {
+    "text": "Review date",
+    "valid": true
+  },
+  {
     "text": "Review enquiries and follow each application through to an offer or a waitlist place.",
     "valid": true
   },
@@ -7248,6 +7404,10 @@
     "valid": true
   },
   {
+    "text": "Reviewed {time}",
+    "valid": true
+  },
+  {
     "text": "Reviewer note",
     "valid": true
   },
@@ -7289,6 +7449,18 @@
   },
   {
     "text": "Revoked",
+    "valid": true
+  },
+  {
+    "text": "Risk level",
+    "valid": true
+  },
+  {
+    "text": "Risk scores",
+    "valid": true
+  },
+  {
+    "text": "Risk scores could not be loaded.",
     "valid": true
   },
   {
@@ -7480,7 +7652,15 @@
     "valid": true
   },
   {
+    "text": "Save intervention",
+    "valid": true
+  },
+  {
     "text": "Save progress",
+    "valid": true
+  },
+  {
+    "text": "Save review",
     "valid": true
   },
   {
@@ -7557,6 +7737,14 @@
   },
   {
     "text": "Score: {score}",
+    "valid": true
+  },
+  {
+    "text": "Scores are falling",
+    "valid": true
+  },
+  {
+    "text": "Scores are low",
     "valid": true
   },
   {
@@ -7980,6 +8168,10 @@
     "valid": true
   },
   {
+    "text": "Spot learners who may need support, with reasons.",
+    "valid": true
+  },
+  {
     "text": "Spreadsheet file",
     "valid": true
   },
@@ -8040,6 +8232,10 @@
     "valid": true
   },
   {
+    "text": "Start date",
+    "valid": true
+  },
+  {
     "text": "Start dry run",
     "valid": true
   },
@@ -8073,6 +8269,14 @@
   },
   {
     "text": "Starts on",
+    "valid": true
+  },
+  {
+    "text": "Starts {start}",
+    "valid": true
+  },
+  {
+    "text": "Starts {start} · Review {review}",
     "valid": true
   },
   {
@@ -8596,6 +8800,10 @@
     "valid": true
   },
   {
+    "text": "The review date cannot be before the start date.",
+    "valid": true
+  },
+  {
     "text": "The selected academic year is not valid for this institution.",
     "valid": true
   },
@@ -8672,6 +8880,10 @@
     "valid": true
   },
   {
+    "text": "This could not be saved. Try again.",
+    "valid": true
+  },
+  {
     "text": "This device",
     "valid": true
   },
@@ -8705,6 +8917,10 @@
   },
   {
     "text": "This institution is frozen",
+    "valid": true
+  },
+  {
+    "text": "This intervention is closed.",
     "valid": true
   },
   {
@@ -8773,6 +8989,14 @@
   },
   {
     "text": "This row has a validation issue.",
+    "valid": true
+  },
+  {
+    "text": "This score could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "This score was already reviewed.",
     "valid": true
   },
   {
@@ -9040,6 +9264,10 @@
     "valid": true
   },
   {
+    "text": "Tutoring",
+    "valid": true
+  },
+  {
     "text": "Type",
     "valid": true
   },
@@ -9125,6 +9353,10 @@
   },
   {
     "text": "Unverified",
+    "valid": true
+  },
+  {
+    "text": "Update",
     "valid": true
   },
   {
@@ -9436,6 +9668,10 @@
     "valid": true
   },
   {
+    "text": "Waiting for a person's review",
+    "valid": true
+  },
+  {
     "text": "Waiting for families",
     "valid": true
   },
@@ -9552,6 +9788,10 @@
     "valid": true
   },
   {
+    "text": "Why this estimate",
+    "valid": true
+  },
+  {
     "text": "Window lost focus",
     "valid": true
   },
@@ -9577,6 +9817,14 @@
   },
   {
     "text": "Withdrawn",
+    "valid": true
+  },
+  {
+    "text": "Work is missing",
+    "valid": true
+  },
+  {
+    "text": "Work is often late",
     "valid": true
   },
   {
@@ -9741,6 +9989,10 @@
   },
   {
     "text": "Your data is encrypted with these keys. When you leave, the keys are destroyed so the data can never be read again.",
+    "valid": true
+  },
+  {
+    "text": "Your decision",
     "valid": true
   },
   {
@@ -10412,6 +10664,10 @@
     "valid": true
   },
   {
+    "text": "{date} को अनुमानित",
+    "valid": true
+  },
+  {
     "text": "{date} को अपलोड",
     "valid": true
   },
@@ -10477,6 +10733,10 @@
   },
   {
     "text": "{date} அன்று பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று மதிப்பிடப்பட்டது",
     "valid": true
   },
   {
@@ -10553,6 +10813,10 @@
   },
   {
     "text": "{event} · {channel}",
+    "valid": true
+  },
+  {
+    "text": "{factor} · {weight, number, percent}",
     "valid": true
   },
   {
@@ -10637,6 +10901,18 @@
   },
   {
     "text": "{learner}: {title}",
+    "valid": true
+  },
+  {
+    "text": "{level} risk · {score, number, percent}",
+    "valid": true
+  },
+  {
+    "text": "{level} जोखिम · {score, number, percent}",
+    "valid": true
+  },
+  {
+    "text": "{level} இடர் · {score, number, percent}",
     "valid": true
   },
   {
@@ -10748,11 +11024,19 @@
     "valid": true
   },
   {
+    "text": "{module} से",
+    "valid": true
+  },
+  {
     "text": "{module} அணைக்கப்பட்டு பட்டியிலிருந்து மறைக்கப்பட்டது.",
     "valid": true
   },
   {
     "text": "{module} இயக்கத்தில் உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "{module} இலிருந்து",
     "valid": true
   },
   {
@@ -10940,6 +11224,22 @@
     "valid": true
   },
   {
+    "text": "{start} से शुरू",
+    "valid": true
+  },
+  {
+    "text": "{start} से शुरू · समीक्षा {review}",
+    "valid": true
+  },
+  {
+    "text": "{start} அன்று தொடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "{start} அன்று தொடக்கம் · மறுஆய்வு {review}",
+    "valid": true
+  },
+  {
     "text": "{start} முதல் {end} வரை",
     "valid": true
   },
@@ -10980,11 +11280,19 @@
     "valid": true
   },
   {
+    "text": "{time} को समीक्षा की गई",
+    "valid": true
+  },
+  {
     "text": "{time} तक",
     "valid": true
   },
   {
     "text": "{time} அன்று சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} அன்று மறுஆய்வு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -11117,6 +11425,18 @@
   },
   {
     "text": "अंक अपरिवर्तित",
+    "valid": true
+  },
+  {
+    "text": "अंक कम हैं",
+    "valid": true
+  },
+  {
+    "text": "अंक खारिज करने के लिए टिप्पणी जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "अंक गिर रहे हैं",
     "valid": true
   },
   {
@@ -11328,6 +11648,10 @@
     "valid": true
   },
   {
+    "text": "अधिगम योजना",
+    "valid": true
+  },
+  {
     "text": "अनिवार्य",
     "valid": true
   },
@@ -11433,6 +11757,10 @@
   },
   {
     "text": "अपडेट",
+    "valid": true
+  },
+  {
+    "text": "अपडेट करें",
     "valid": true
   },
   {
@@ -11756,6 +12084,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई हस्तक्षेप नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी जमा नहीं हुआ",
     "valid": true
   },
@@ -12024,6 +12356,10 @@
     "valid": true
   },
   {
+    "text": "आपका निर्णय",
+    "valid": true
+  },
+  {
     "text": "आपका पोर्टल लोड नहीं हो सका।",
     "valid": true
   },
@@ -12272,6 +12608,14 @@
     "valid": true
   },
   {
+    "text": "आरंभ तिथि",
+    "valid": true
+  },
+  {
+    "text": "आरंभ तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "आरंभ समय",
     "valid": true
   },
@@ -12336,6 +12680,10 @@
     "valid": true
   },
   {
+    "text": "इस अंक की समीक्षा पहले ही हो चुकी है।",
+    "valid": true
+  },
+  {
     "text": "इस अनुमति के तहत कुछ नहीं किया गया।",
     "valid": true
   },
@@ -12393,6 +12741,10 @@
   },
   {
     "text": "इस चेतावनी को मान्य ठहराने के लिए एक टिप्पणी दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "इस जोखिम अंक से जोड़ें",
     "valid": true
   },
   {
@@ -12812,6 +13164,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति घटी है",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति दर",
     "valid": true
   },
@@ -13168,6 +13524,14 @@
     "valid": true
   },
   {
+    "text": "कम",
+    "valid": true
+  },
+  {
+    "text": "कम भागीदारी",
+    "valid": true
+  },
+  {
     "text": "कम रंग कंट्रास्ट",
     "valid": true
   },
@@ -13205,6 +13569,14 @@
   },
   {
     "text": "कर्मचारी {number}",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी द्वारा खारिज",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी द्वारा पुष्टि",
     "valid": true
   },
   {
@@ -13272,7 +13644,23 @@
     "valid": true
   },
   {
+    "text": "कारण, सबसे प्रबल पहले",
+    "valid": true
+  },
+  {
+    "text": "कारणों सहित उन विद्यार्थियों को पहचानें जिन्हें सहायता चाहिए।",
+    "valid": true
+  },
+  {
     "text": "कार्ड",
+    "valid": true
+  },
+  {
+    "text": "कार्य अक्सर देर से",
+    "valid": true
+  },
+  {
+    "text": "कार्य जमा नहीं हुआ",
     "valid": true
   },
   {
@@ -13373,6 +13761,10 @@
   },
   {
     "text": "किसी प्रदाता को पहुँच नहीं दी गई है।",
+    "valid": true
+  },
+  {
+    "text": "किसी व्यक्ति की समीक्षा की प्रतीक्षा",
     "valid": true
   },
   {
@@ -13868,6 +14260,10 @@
     "valid": true
   },
   {
+    "text": "खारिज करें",
+    "valid": true
+  },
+  {
     "text": "खुला",
     "valid": true
   },
@@ -14352,6 +14748,18 @@
     "valid": true
   },
   {
+    "text": "जोखिम अंक",
+    "valid": true
+  },
+  {
+    "text": "जोखिम अंक लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "जोखिम स्तर",
+    "valid": true
+  },
+  {
     "text": "जोड़े जाएँगे",
     "valid": true
   },
@@ -14501,6 +14909,10 @@
   },
   {
     "text": "ट्यूटर सेटिंग्स सहेजी गईं।",
+    "valid": true
+  },
+  {
+    "text": "ट्यूशन",
     "valid": true
   },
   {
@@ -15268,7 +15680,15 @@
     "valid": true
   },
   {
+    "text": "परामर्श हेतु रेफ़रल",
+    "valid": true
+  },
+  {
     "text": "परिचय",
+    "valid": true
+  },
+  {
+    "text": "परिणाम",
     "valid": true
   },
   {
@@ -15281,6 +15701,10 @@
   },
   {
     "text": "परिणाम लंबित",
+    "valid": true
+  },
+  {
+    "text": "परिणाम: {outcome}",
     "valid": true
   },
   {
@@ -15329,6 +15753,10 @@
   },
   {
     "text": "परिवार सहमत",
+    "valid": true
+  },
+  {
+    "text": "परिवार से संपर्क",
     "valid": true
   },
   {
@@ -15741,6 +16169,14 @@
   },
   {
     "text": "पुरस्कार क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें या खारिज करें चुनें।",
     "valid": true
   },
   {
@@ -16332,6 +16768,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभिक चेतावनी",
+    "valid": true
+  },
+  {
     "text": "प्रारंभिक बाल्यावस्था डायरी",
     "valid": true
   },
@@ -16720,6 +17160,10 @@
     "valid": true
   },
   {
+    "text": "बैठक",
+    "valid": true
+  },
+  {
     "text": "बैठक की बुकिंग प्रबंधित करें",
     "valid": true
   },
@@ -16976,6 +17420,10 @@
     "valid": true
   },
   {
+    "text": "मध्यम",
+    "valid": true
+  },
+  {
     "text": "मध्यम (2)",
     "valid": true
   },
@@ -17208,6 +17656,10 @@
     "valid": true
   },
   {
+    "text": "मॉडल {version}",
+    "valid": true
+  },
+  {
     "text": "मॉड्यूल",
     "valid": true
   },
@@ -17217,6 +17669,14 @@
   },
   {
     "text": "मौखिक",
+    "valid": true
+  },
+  {
+    "text": "यह अंक लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "यह अनुमान क्यों",
     "valid": true
   },
   {
@@ -17376,6 +17836,10 @@
     "valid": true
   },
   {
+    "text": "यह सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह सामग्री अपनी वर्तमान स्थिति में प्रकाशित नहीं की जा सकती।",
     "valid": true
   },
@@ -17385,6 +17849,10 @@
   },
   {
     "text": "यह स्लॉट किसी मौजूदा समय-सारणी स्लॉट से टकराता है।",
+    "valid": true
+  },
+  {
+    "text": "यह हस्तक्षेप बंद है।",
     "valid": true
   },
   {
@@ -17413,6 +17881,10 @@
   },
   {
     "text": "योजना",
+    "valid": true
+  },
+  {
+    "text": "योजना 2,000 अक्षरों तक रखें।",
     "valid": true
   },
   {
@@ -18796,6 +19268,10 @@
     "valid": true
   },
   {
+    "text": "सभी स्तर",
+    "valid": true
+  },
+  {
     "text": "सभी स्थितियाँ",
     "valid": true
   },
@@ -18940,6 +19416,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षा के लिए कोई जोखिम अंक नहीं।",
+    "valid": true
+  },
+  {
     "text": "समीक्षा के लिए चिह्नित",
     "valid": true
   },
@@ -18952,6 +19432,14 @@
     "valid": true
   },
   {
+    "text": "समीक्षा तिथि",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा तिथि आरंभ तिथि से पहले नहीं हो सकती।",
+    "valid": true
+  },
+  {
     "text": "समीक्षा में",
     "valid": true
   },
@@ -18961,6 +19449,14 @@
   },
   {
     "text": "समीक्षा सहेजी नहीं जा सकी। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा सहेजी नहीं जा सकी। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा सहेजें",
     "valid": true
   },
   {
@@ -19420,6 +19916,10 @@
     "valid": true
   },
   {
+    "text": "सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
     "text": "से",
     "valid": true
   },
@@ -19665,6 +20165,30 @@
   },
   {
     "text": "हर शिक्षार्थी के लिए अगले वर्ष की कक्षा तय करें। पुष्टि करने तक कुछ नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप की योजना बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप पूरा करने के लिए परिणाम दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "हस्तक्षेप सहेजें",
     "valid": true
   },
   {
@@ -19925,6 +20449,10 @@
   },
   {
     "text": "அதிகப் பணிச்சுமை",
+    "valid": true
+  },
+  {
+    "text": "அதிகம்",
     "valid": true
   },
   {
@@ -20400,6 +20928,10 @@
     "valid": true
   },
   {
+    "text": "ஆதரவு தேவைப்படும் மாணவர்களைக் காரணங்களுடன் கண்டறியுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "ஆதரவுத் திட்டங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -20480,6 +21012,10 @@
     "valid": true
   },
   {
+    "text": "ஆலோசனைப் பரிந்துரை",
+    "valid": true
+  },
+  {
     "text": "ஆவண எண்",
     "valid": true
   },
@@ -20553,6 +21089,18 @@
   },
   {
     "text": "இடமாற்றம் ஆனார்",
+    "valid": true
+  },
+  {
+    "text": "இடர் நிலை",
+    "valid": true
+  },
+  {
+    "text": "இடர் மதிப்பெண்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இடர் மதிப்பெண்கள்",
     "valid": true
   },
   {
@@ -20660,6 +21208,10 @@
     "valid": true
   },
   {
+    "text": "இதைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அனுமதியின் கீழ் எதுவும் செய்யப்படவில்லை.",
     "valid": true
   },
@@ -20701,6 +21253,10 @@
   },
   {
     "text": "இந்த ஆண்டுக்கு விடுமுறைகள் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இடர் மதிப்பெண்ணுடன் இணை",
     "valid": true
   },
   {
@@ -20808,7 +21364,19 @@
     "valid": true
   },
   {
+    "text": "இந்த மதிப்பீடு ஏன்",
+    "valid": true
+  },
+  {
     "text": "இந்த மதிப்பீடு மூடப்பட்டுவிட்டது; இனி திருத்த முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மதிப்பெண் ஏற்கனவே மறுஆய்வு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மதிப்பெண்ணை ஏற்ற முடியவில்லை.",
     "valid": true
   },
   {
@@ -20997,6 +21565,10 @@
   },
   {
     "text": "இந்தச் செயலைச் செய்ய உங்களுக்கு அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தலையீடு மூடப்பட்டது.",
     "valid": true
   },
   {
@@ -21233,6 +21805,10 @@
   },
   {
     "text": "இன்னும் செய்திகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் தலையீடுகள் இல்லை.",
     "valid": true
   },
   {
@@ -21760,6 +22336,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் முடிவு",
+    "valid": true
+  },
+  {
     "text": "உங்கள் முன்னேற்றம்",
     "valid": true
   },
@@ -21912,6 +22492,14 @@
     "valid": true
   },
   {
+    "text": "உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "உறுதிசெய் அல்லது நிராகரி என்பதைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்தப்பட்டது",
     "valid": true
   },
@@ -22001,6 +22589,14 @@
   },
   {
     "text": "ஊதியப் பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "ஊழியரால் உறுதிசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஊழியரால் நிராகரிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -22337,6 +22933,10 @@
   },
   {
     "text": "ஒருவரின் ஒப்புதல் தேவை",
+    "valid": true
+  },
+  {
+    "text": "ஒருவரின் மறுஆய்வுக்குக் காத்திருக்கிறது",
     "valid": true
   },
   {
@@ -22756,6 +23356,10 @@
     "valid": true
   },
   {
+    "text": "கற்றல் திட்டம்",
+    "valid": true
+  },
+  {
     "text": "கற்றல் தொகுப்பு",
     "valid": true
   },
@@ -22992,6 +23596,10 @@
     "valid": true
   },
   {
+    "text": "காரணங்கள், வலுவானது முதலில்",
+    "valid": true
+  },
+  {
     "text": "காரணம்",
     "valid": true
   },
@@ -23148,6 +23756,10 @@
     "valid": true
   },
   {
+    "text": "குடும்பத் தொடர்பு",
+    "valid": true
+  },
+  {
     "text": "குடும்பத்தால் தடுக்கப்பட்டது",
     "valid": true
   },
@@ -23265,6 +23877,10 @@
   },
   {
     "text": "குறைகிறது",
+    "valid": true
+  },
+  {
+    "text": "குறைந்த ஈடுபாடு",
     "valid": true
   },
   {
@@ -23497,6 +24113,10 @@
   },
   {
     "text": "சதவீதம்",
+    "valid": true
+  },
+  {
+    "text": "சந்திப்பு",
     "valid": true
   },
   {
@@ -24280,6 +24900,10 @@
     "valid": true
   },
   {
+    "text": "தனிப்பயிற்சி",
+    "valid": true
+  },
+  {
     "text": "தனியுரிமைத் தாக்க மதிப்பீட்டுக்குப் பிறகே இதை இயக்கவும்.",
     "valid": true
   },
@@ -24396,6 +25020,30 @@
     "valid": true
   },
   {
+    "text": "தலையீடு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "தலையீடுகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "தலையீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "தலையீட்டை முடிக்க விளைவைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "தலையீட்டைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "தலையீட்டைத் திட்டமிடு",
+    "valid": true
+  },
+  {
     "text": "தள இயல்புநிலை",
     "valid": true
   },
@@ -24493,6 +25141,10 @@
   },
   {
     "text": "திட்டத் தொடக்கம் முதல் இன்று வரையிலான தேதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தை 2,000 எழுத்துகளுக்குள் வைக்கவும்.",
     "valid": true
   },
   {
@@ -24936,6 +25588,14 @@
     "valid": true
   },
   {
+    "text": "தொடக்கத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "தொடக்கப் பாதை: {path}",
     "valid": true
   },
@@ -25093,6 +25753,10 @@
   },
   {
     "text": "நடவடிக்கையின்படி வடிகட்டவும்",
+    "valid": true
+  },
+  {
+    "text": "நடுத்தரம்",
     "valid": true
   },
   {
@@ -25804,6 +26468,10 @@
     "valid": true
   },
   {
+    "text": "பட்டியலுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
     "text": "பட்டியல் விவரங்கள்",
     "valid": true
   },
@@ -25829,6 +26497,14 @@
   },
   {
     "text": "பணம், காசோலை அல்லது வங்கிப் பரிமாற்றத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பணிகள் அடிக்கடி தாமதம்",
+    "valid": true
+  },
+  {
+    "text": "பணிகள் சமர்ப்பிக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -26656,6 +27332,10 @@
     "valid": true
   },
   {
+    "text": "புதுப்பி",
+    "valid": true
+  },
+  {
     "text": "புதுப்பித்த நேரம் {time}",
     "valid": true
   },
@@ -26984,7 +27664,19 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண்கள் குறைகின்றன",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் குறைவு",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண்ணில் மாற்றமில்லை",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்ணை நிராகரிக்க ஒரு குறிப்பைச் சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -27013,6 +27705,26 @@
   },
   {
     "text": "மறுஆய்வில்",
+    "valid": true
+  },
+  {
+    "text": "மறுஆய்வு செய்ய இடர் மதிப்பெண்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "மறுஆய்வுத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "மறுஆய்வுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்கக்கூடாது.",
+    "valid": true
+  },
+  {
+    "text": "மறுஆய்வைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "மறுஆய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -27089,6 +27801,10 @@
   },
   {
     "text": "மாதத்திற்கான AI வரவுகள்",
+    "valid": true
+  },
+  {
+    "text": "மாதிரி {version}",
     "valid": true
   },
   {
@@ -27444,6 +28160,10 @@
     "valid": true
   },
   {
+    "text": "முன்னெச்சரிக்கை",
+    "valid": true
+  },
+  {
     "text": "முன்னேறுகிறது",
     "valid": true
   },
@@ -27712,6 +28432,10 @@
     "valid": true
   },
   {
+    "text": "ரத்துசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "லோகோ URL",
     "valid": true
   },
@@ -27921,6 +28645,10 @@
   },
   {
     "text": "வருகை",
+    "valid": true
+  },
+  {
+    "text": "வருகை குறைந்துள்ளது",
     "valid": true
   },
   {
@@ -28353,6 +29081,14 @@
   },
   {
     "text": "விளையாட்டு",
+    "valid": true
+  },
+  {
+    "text": "விளைவு",
+    "valid": true
+  },
+  {
+    "text": "விளைவு: {outcome}",
     "valid": true
   },
   {
