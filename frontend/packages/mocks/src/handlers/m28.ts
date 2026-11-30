@@ -6,7 +6,7 @@ import {
   type Kpi,
   type RoleHome,
 } from "@nexus/contracts";
-import { ApiFailure, entitled, familyOf, ofTenant, type Viewer } from "../context";
+import { ApiFailure, entitled, familyOf, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { MESSAGES_READ, NOTICES_READ, viewerNotices, viewerThreads } from "./m24";
 import { found, get, ok } from "./route";
@@ -34,15 +34,6 @@ function card(
 
 function tenantLocale(tenantId: string) {
   return found(ofTenant(mockDb.institutions, tenantId)[0]).locale;
-}
-
-function tenantDate(tenantId: string, now: Date) {
-  return new Intl.DateTimeFormat("sv-SE", {
-    timeZone: tenantLocale(tenantId).timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
 }
 
 function mondayOf(date: string) {

@@ -8,8 +8,8 @@ import {
   pageSchema,
   type DiaryEntryInput,
 } from "@nexus/contracts";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { MOCK_HEADER } from "../context";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { MOCK_HEADER, tenantDate } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { LEARNER, OBSERVATION, TENANT, USER } from "../fixtures";
 import { roleId, type SystemRoleKey } from "../fixtures/ids";
@@ -239,7 +239,7 @@ describe("M37 diary recording", () => {
     expect(saved).toMatchObject({
       ...input,
       tenantId: tenant,
-      date: input.occurredAt.slice(0, 10),
+      date: tenantDate(tenant, input.occurredAt),
       recordedByStaffProfileId: staff.id,
       createdAt: expect.any(String),
     });
@@ -295,6 +295,31 @@ describe("M37 diary recording", () => {
       expect(JSON.parse(payload)).toMatchObject({
         error: { details: [{ path: field, message: "Invalid diary entry field" }] },
       });
+    }
+  });
+});
+
+describe("M37 diary dates in the institution's time zone (NEX-279)", () => {
+  it("stores an entry made at 01:30 in India on that local day, not the UTC day", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-30T20:00:00Z"));
+    try {
+      signInAsTeacher();
+      const input = { ...diaryInput(), occurredAt: "2026-11-30T19:45:00Z" };
+      const saved = await parse(await post(input), DiaryEntrySchema, 201);
+      expect(saved.date).toBe("2026-12-01");
+      const onDay = await parse(
+        await get(`/diary-entries?learnerId=${input.learnerId}&date=2026-12-01`),
+        pageSchema(DiaryEntrySchema),
+      );
+      expect(onDay.items.map((row) => row.id)).toContain(saved.id);
+      const dayBefore = await parse(
+        await get(`/diary-entries?learnerId=${input.learnerId}&date=2026-11-30`),
+        pageSchema(DiaryEntrySchema),
+      );
+      expect(dayBefore.items.map((row) => row.id)).not.toContain(saved.id);
+    } finally {
+      vi.useRealTimers();
     }
   });
 });

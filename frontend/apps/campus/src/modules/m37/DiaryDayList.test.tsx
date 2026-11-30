@@ -62,6 +62,28 @@ describe("DiaryDayList", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("matches a waiting entry to the day in the institution's time zone (NEX-279)", async () => {
+    const input = {
+      clientId: "6c1f8c1e-2f7a-4c55-9d0e-0b7f2c9a1e13",
+      deviceId: null,
+      learnerId: LEARNER.lsRohan,
+      kind: "toilet" as const,
+      // 01:30 on 14 Sep in Little Steps (Asia/Kolkata), still 13 Sep in UTC.
+      occurredAt: "2026-09-13T20:00:00Z",
+      amount: null,
+      napEndedAt: null,
+      nappyState: null,
+      note: null,
+      sharedWithFamily: false,
+    };
+    const local = renderList(LEARNER.lsRohan, "2026-09-14", [{ entryId: "obx-3", input }]);
+    expect(await screen.findByText("Waiting to send")).toBeInTheDocument();
+    local.unmount();
+    renderList(LEARNER.lsRohan, "2026-09-13", [{ entryId: "obx-3", input }]);
+    expect(await screen.findByText("No entries for this day.")).toBeInTheDocument();
+    expect(screen.queryByText("Waiting to send")).not.toBeInTheDocument();
+  });
+
   it("shows the empty state for a day without entries", async () => {
     renderList(LEARNER.lsAnaya, "2026-01-05");
     expect(await screen.findByText("No entries for this day.")).toBeInTheDocument();
