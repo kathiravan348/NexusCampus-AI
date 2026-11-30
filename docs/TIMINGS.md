@@ -82,6 +82,7 @@ two `control` page tests can time out and pass when re-run alone. Budget review:
 
 NEX-259 (2026-11-28, 2,211 tests): `check:test` 3m 57.5s, **over the 2m soft budget**.
 `review:check` passed in 4m 39.2s (format 3.12s, lint 14.40s, typecheck 11.87s, build 12.29s).
+NEX-235 (2026-11-30, 2,732 tests): `check:test` 2m 04.4s, **just over the 2m soft budget**; `review:check` 2m 54.0s.
 
 ## Backend (NEX-042)
 

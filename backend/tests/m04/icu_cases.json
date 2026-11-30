@@ -280,11 +280,19 @@
     "valid": true
   },
   {
+    "text": "1 से 600 मिनट दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 1,000 எழுத்துகளுக்குள் மதிப்பாய்வுக் குறிப்பை எழுதவும்.",
     "valid": true
   },
   {
     "text": "1 முதல் 2,000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 600 நிமிடங்களை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -465,6 +473,10 @@
   },
   {
     "text": "AI प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "AI मसौदा",
     "valid": true
   },
   {
@@ -672,6 +684,14 @@
     "valid": true
   },
   {
+    "text": "Accommodation plan",
+    "valid": true
+  },
+  {
+    "text": "Accommodations",
+    "valid": true
+  },
+  {
     "text": "Account",
     "valid": true
   },
@@ -689,6 +709,10 @@
   },
   {
     "text": "Accounts",
+    "valid": true
+  },
+  {
+    "text": "Achieved",
     "valid": true
   },
   {
@@ -1032,6 +1056,10 @@
     "valid": true
   },
   {
+    "text": "Applies to: {scope}",
+    "valid": true
+  },
+  {
     "text": "Apply suggestions",
     "valid": true
   },
@@ -1204,6 +1232,10 @@
     "valid": true
   },
   {
+    "text": "Assistive technology",
+    "valid": true
+  },
+  {
     "text": "At most {max} hours, as requested.",
     "valid": true
   },
@@ -1329,6 +1361,10 @@
   },
   {
     "text": "Back to online tests",
+    "valid": true
+  },
+  {
+    "text": "Back to plans",
     "valid": true
   },
   {
@@ -1704,6 +1740,10 @@
     "valid": true
   },
   {
+    "text": "Choose a date from the plan start up to today.",
+    "valid": true
+  },
+  {
     "text": "Choose a file",
     "valid": true
   },
@@ -1712,11 +1752,19 @@
     "valid": true
   },
   {
+    "text": "Choose a rating.",
+    "valid": true
+  },
+  {
     "text": "Choose a score for each rubric criterion.",
     "valid": true
   },
   {
     "text": "Choose active accounts for all lines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an active goal.",
     "valid": true
   },
   {
@@ -1861,6 +1909,10 @@
   },
   {
     "text": "Comfortable",
+    "valid": true
+  },
+  {
+    "text": "Communication",
     "valid": true
   },
   {
@@ -2524,6 +2576,10 @@
     "valid": true
   },
   {
+    "text": "Discontinued",
+    "valid": true
+  },
+  {
     "text": "Discount: {amount}",
     "valid": true
   },
@@ -2880,6 +2936,10 @@
     "valid": true
   },
   {
+    "text": "Enter 1 to 600 minutes.",
+    "valid": true
+  },
+  {
     "text": "Enter a label of up to 120 characters.",
     "valid": true
   },
@@ -3092,6 +3152,10 @@
     "valid": true
   },
   {
+    "text": "Everywhere",
+    "valid": true
+  },
+  {
     "text": "Evidence count {count}",
     "valid": true
   },
@@ -3148,6 +3212,14 @@
     "valid": true
   },
   {
+    "text": "Extra time",
+    "valid": true
+  },
+  {
+    "text": "Extra time: {percent, number, percent}",
+    "valid": true
+  },
+  {
     "text": "Extra use is billed after the credits run out.",
     "valid": true
   },
@@ -3180,11 +3252,27 @@
     "valid": true
   },
   {
+    "text": "Family agreed",
+    "valid": true
+  },
+  {
+    "text": "Family agreement not needed",
+    "valid": true
+  },
+  {
+    "text": "Family declined",
+    "valid": true
+  },
+  {
     "text": "Family details are not available for this learner.",
     "valid": true
   },
   {
     "text": "Family home could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Family invited to take part",
     "valid": true
   },
   {
@@ -3421,6 +3509,14 @@
   },
   {
     "text": "Go to home",
+    "valid": true
+  },
+  {
+    "text": "Goal",
+    "valid": true
+  },
+  {
+    "text": "Goals",
     "valid": true
   },
   {
@@ -3712,6 +3808,10 @@
     "valid": true
   },
   {
+    "text": "In use",
+    "valid": true
+  },
+  {
     "text": "In-context preview",
     "valid": true
   },
@@ -3728,6 +3828,10 @@
     "valid": true
   },
   {
+    "text": "Inclusion support",
+    "valid": true
+  },
+  {
     "text": "Income",
     "valid": true
   },
@@ -3736,11 +3840,23 @@
     "valid": true
   },
   {
+    "text": "Independence",
+    "valid": true
+  },
+  {
     "text": "India (IN)",
     "valid": true
   },
   {
     "text": "Indian National",
+    "valid": true
+  },
+  {
+    "text": "Individual education plan",
+    "valid": true
+  },
+  {
+    "text": "Individual learning plan",
     "valid": true
   },
   {
@@ -3972,6 +4088,10 @@
     "valid": true
   },
   {
+    "text": "Keep the note to 2,000 characters.",
+    "valid": true
+  },
+  {
     "text": "Keep the note to 500 characters.",
     "valid": true
   },
@@ -4112,6 +4232,10 @@
     "valid": true
   },
   {
+    "text": "Learner {number}",
+    "valid": true
+  },
+  {
     "text": "Learner {roll}",
     "valid": true
   },
@@ -4241,6 +4365,10 @@
   },
   {
     "text": "Link",
+    "valid": true
+  },
+  {
+    "text": "Literacy",
     "valid": true
   },
   {
@@ -4520,6 +4648,10 @@
     "valid": true
   },
   {
+    "text": "Measure: {measure}",
+    "valid": true
+  },
+  {
     "text": "Medical",
     "valid": true
   },
@@ -4652,6 +4784,10 @@
     "valid": true
   },
   {
+    "text": "Modified materials",
+    "valid": true
+  },
+  {
     "text": "Module",
     "valid": true
   },
@@ -4685,6 +4821,10 @@
   },
   {
     "text": "Mother",
+    "valid": true
+  },
+  {
+    "text": "Motor skills",
     "valid": true
   },
   {
@@ -4764,11 +4904,19 @@
     "valid": true
   },
   {
+    "text": "Needs",
+    "valid": true
+  },
+  {
     "text": "Needs a connection",
     "valid": true
   },
   {
     "text": "Needs a decision",
+    "valid": true
+  },
+  {
+    "text": "Needs a person's approval",
     "valid": true
   },
   {
@@ -4949,6 +5097,10 @@
   },
   {
     "text": "No accessibility issues found",
+    "valid": true
+  },
+  {
+    "text": "No accommodations yet.",
     "valid": true
   },
   {
@@ -5153,6 +5305,10 @@
   },
   {
     "text": "No forms",
+    "valid": true
+  },
+  {
+    "text": "No goals yet.",
     "valid": true
   },
   {
@@ -5364,6 +5520,10 @@
     "valid": true
   },
   {
+    "text": "No progress recorded yet.",
+    "valid": true
+  },
+  {
     "text": "No provider access has been granted.",
     "valid": true
   },
@@ -5412,6 +5572,10 @@
     "valid": true
   },
   {
+    "text": "No sessions recorded yet.",
+    "valid": true
+  },
+  {
     "text": "No single sign-on provider is set up yet.",
     "valid": true
   },
@@ -5421,6 +5585,10 @@
   },
   {
     "text": "No specific campus",
+    "valid": true
+  },
+  {
+    "text": "No specific goal",
     "valid": true
   },
   {
@@ -5445,6 +5613,10 @@
   },
   {
     "text": "No summary yet",
+    "valid": true
+  },
+  {
+    "text": "No support plans to show.",
     "valid": true
   },
   {
@@ -5537,6 +5709,10 @@
   },
   {
     "text": "Not helpful",
+    "valid": true
+  },
+  {
+    "text": "Not in use",
     "valid": true
   },
   {
@@ -5641,6 +5817,10 @@
   },
   {
     "text": "Numbers and code font",
+    "valid": true
+  },
+  {
+    "text": "Numeracy",
     "valid": true
   },
   {
@@ -5768,6 +5948,10 @@
     "valid": true
   },
   {
+    "text": "Open a support plan to see its goals, accommodations, sessions and progress.",
+    "valid": true
+  },
+  {
     "text": "Open admissions",
     "valid": true
   },
@@ -5785,6 +5969,10 @@
   },
   {
     "text": "Open menu",
+    "valid": true
+  },
+  {
+    "text": "Open plan",
     "valid": true
   },
   {
@@ -5845,6 +6033,10 @@
   },
   {
     "text": "Other document",
+    "valid": true
+  },
+  {
+    "text": "Other plan",
     "valid": true
   },
   {
@@ -6320,6 +6512,14 @@
     "valid": true
   },
   {
+    "text": "Progress",
+    "valid": true
+  },
+  {
+    "text": "Progressing",
+    "valid": true
+  },
+  {
     "text": "Project",
     "valid": true
   },
@@ -6444,6 +6644,10 @@
     "valid": true
   },
   {
+    "text": "Rating",
+    "valid": true
+  },
+  {
     "text": "Re-evaluation requests",
     "valid": true
   },
@@ -6473,6 +6677,10 @@
   },
   {
     "text": "Read-only. Marks can only be changed while the assessment is open or being marked.",
+    "valid": true
+  },
+  {
+    "text": "Reader",
     "valid": true
   },
   {
@@ -6528,6 +6736,10 @@
     "valid": true
   },
   {
+    "text": "Record a support session",
+    "valid": true
+  },
+  {
     "text": "Record an entry",
     "valid": true
   },
@@ -6537,6 +6749,10 @@
   },
   {
     "text": "Record change",
+    "valid": true
+  },
+  {
+    "text": "Record goal progress",
     "valid": true
   },
   {
@@ -6560,11 +6776,19 @@
     "valid": true
   },
   {
+    "text": "Recorded on",
+    "valid": true
+  },
+  {
     "text": "Recorded receipts will appear here.",
     "valid": true
   },
   {
     "text": "Recorded {time}",
+    "valid": true
+  },
+  {
+    "text": "Recording needs a connection.",
     "valid": true
   },
   {
@@ -6761,6 +6985,10 @@
   },
   {
     "text": "Responses",
+    "valid": true
+  },
+  {
+    "text": "Rest breaks",
     "valid": true
   },
   {
@@ -7096,6 +7324,14 @@
     "valid": true
   },
   {
+    "text": "Save progress",
+    "valid": true
+  },
+  {
+    "text": "Save session",
+    "valid": true
+  },
+  {
     "text": "Saved",
     "valid": true
   },
@@ -7109,6 +7345,10 @@
   },
   {
     "text": "Saved on this device. It will sync when you are back online.",
+    "valid": true
+  },
+  {
+    "text": "Saved.",
     "valid": true
   },
   {
@@ -7157,6 +7397,10 @@
   },
   {
     "text": "Score: {score}",
+    "valid": true
+  },
+  {
+    "text": "Scribe",
     "valid": true
   },
   {
@@ -7364,7 +7608,15 @@
     "valid": true
   },
   {
+    "text": "Separate room",
+    "valid": true
+  },
+  {
     "text": "Session",
+    "valid": true
+  },
+  {
+    "text": "Session date",
     "valid": true
   },
   {
@@ -7504,6 +7756,10 @@
     "valid": true
   },
   {
+    "text": "Social and emotional",
+    "valid": true
+  },
+  {
     "text": "Some",
     "valid": true
   },
@@ -7628,6 +7884,10 @@
     "valid": true
   },
   {
+    "text": "Started {start} · Review {review}",
+    "valid": true
+  },
+  {
     "text": "Started {time}",
     "valid": true
   },
@@ -7657,6 +7917,10 @@
   },
   {
     "text": "Storage",
+    "valid": true
+  },
+  {
+    "text": "Strengths",
     "valid": true
   },
   {
@@ -7757,6 +8021,22 @@
   },
   {
     "text": "Support diagnostics have personal data removed. Nothing is sent until an admin approves it.",
+    "valid": true
+  },
+  {
+    "text": "Support plan sections",
+    "valid": true
+  },
+  {
+    "text": "Support plans",
+    "valid": true
+  },
+  {
+    "text": "Support plans could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Support plans, goals and accommodations.",
     "valid": true
   },
   {
@@ -7884,6 +8164,10 @@
     "valid": true
   },
   {
+    "text": "Target date: {date}",
+    "valid": true
+  },
+  {
     "text": "Tax {rate}",
     "valid": true
   },
@@ -7957,6 +8241,10 @@
   },
   {
     "text": "Test scheduled",
+    "valid": true
+  },
+  {
+    "text": "Tests",
     "valid": true
   },
   {
@@ -8113,6 +8401,10 @@
   },
   {
     "text": "The preview appears once the message is valid.",
+    "valid": true
+  },
+  {
+    "text": "The record could not be saved. Try again.",
     "valid": true
   },
   {
@@ -8276,6 +8568,10 @@
     "valid": true
   },
   {
+    "text": "This plan is not active.",
+    "valid": true
+  },
+  {
     "text": "This proctoring session does not exist in your institution or you do not have access to it.",
     "valid": true
   },
@@ -8301,6 +8597,10 @@
   },
   {
     "text": "This row has a validation issue.",
+    "valid": true
+  },
+  {
+    "text": "This section could not be loaded.",
     "valid": true
   },
   {
@@ -10128,11 +10428,23 @@
     "valid": true
   },
   {
+    "text": "{minutes, plural, one {# minute} other {# minutes}}",
+    "valid": true
+  },
+  {
     "text": "{minutes, plural, one {# मिनट की देरी} other {# मिनट की देरी}}",
     "valid": true
   },
   {
+    "text": "{minutes, plural, one {# मिनट} other {# मिनट}}",
+    "valid": true
+  },
+  {
     "text": "{minutes, plural, one {# நிமிடம் தாமதம்} other {# நிமிடங்கள் தாமதம்}}",
+    "valid": true
+  },
+  {
+    "text": "{minutes, plural, one {# நிமிடம்} other {# நிமிடங்கள்}}",
     "valid": true
   },
   {
@@ -10664,6 +10976,14 @@
     "valid": true
   },
   {
+    "text": "अतिरिक्त समय",
+    "valid": true
+  },
+  {
+    "text": "अतिरिक्त समय: {percent, number, percent}",
+    "valid": true
+  },
+  {
     "text": "अधिकतम",
     "valid": true
   },
@@ -10829,6 +11149,10 @@
   },
   {
     "text": "अन्य दस्तावेज़",
+    "valid": true
+  },
+  {
+    "text": "अन्य योजना",
     "valid": true
   },
   {
@@ -11032,6 +11356,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई प्रगति दर्ज नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई प्रयास नहीं है",
     "valid": true
   },
@@ -11072,6 +11400,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई लक्ष्य नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई वर्ष स्तर या कक्षा समूह नहीं।",
     "valid": true
   },
@@ -11108,6 +11440,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई सत्र दर्ज नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई समय-सारणी स्लॉट नहीं है",
     "valid": true
   },
@@ -11125,6 +11461,10 @@
   },
   {
     "text": "अभी कोई सीखने का पथ नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई सुविधा नहीं।",
     "valid": true
   },
   {
@@ -11181,6 +11521,10 @@
   },
   {
     "text": "अमान्य JSON। संदेश कुंजियों को टेक्स्ट से जोड़ने वाला JSON ऑब्जेक्ट दें।",
+    "valid": true
+  },
+  {
+    "text": "अलग कमरा",
     "valid": true
   },
   {
@@ -11660,6 +12004,10 @@
     "valid": true
   },
   {
+    "text": "आवश्यकताएँ",
+    "valid": true
+  },
+  {
     "text": "आवेदन",
     "valid": true
   },
@@ -12076,6 +12424,14 @@
     "valid": true
   },
   {
+    "text": "उपयोग में",
+    "valid": true
+  },
+  {
+    "text": "उपयोग में नहीं",
+    "valid": true
+  },
+  {
     "text": "उपयोगकर्ता",
     "valid": true
   },
@@ -12164,6 +12520,10 @@
     "valid": true
   },
   {
+    "text": "उभरता हुआ",
+    "valid": true
+  },
+  {
     "text": "ऊपर करें",
     "valid": true
   },
@@ -12216,6 +12576,10 @@
     "valid": true
   },
   {
+    "text": "एक मूल्यांकन चुनें।",
+    "valid": true
+  },
+  {
     "text": "एक या अधिक उत्तर भेजे नहीं जा सके।",
     "valid": true
   },
@@ -12233,6 +12597,10 @@
   },
   {
     "text": "एक संस्थान और एक भूमिका चुनें। यह प्रोटोटाइप काल्पनिक डेमो डेटा का उपयोग करता है और इसमें पासवर्ड नहीं चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "एक सक्रिय लक्ष्य चुनें।",
     "valid": true
   },
   {
@@ -12692,6 +13060,10 @@
     "valid": true
   },
   {
+    "text": "किसी व्यक्ति की स्वीकृति आवश्यक",
+    "valid": true
+  },
+  {
     "text": "कुंजियाँ",
     "valid": true
   },
@@ -13024,6 +13396,10 @@
     "valid": true
   },
   {
+    "text": "कोई विशेष लक्ष्य नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई व्यक्ति दिखाई नहीं दिया",
     "valid": true
   },
@@ -13140,6 +13516,10 @@
     "valid": true
   },
   {
+    "text": "क्षमताएँ",
+    "valid": true
+  },
+  {
     "text": "क्षेत्र",
     "valid": true
   },
@@ -13205,6 +13585,10 @@
   },
   {
     "text": "गंभीर",
+    "valid": true
+  },
+  {
+    "text": "गतिक कौशल",
     "valid": true
   },
   {
@@ -13692,6 +14076,10 @@
     "valid": true
   },
   {
+    "text": "टिप्पणी 2,000 अक्षरों तक रखें।",
+    "valid": true
+  },
+  {
     "text": "टिप्पणी 500 अक्षरों तक रखें।",
     "valid": true
   },
@@ -14052,6 +14440,14 @@
     "valid": true
   },
   {
+    "text": "दर्ज करने की तिथि",
+    "valid": true
+  },
+  {
+    "text": "दर्ज करने के लिए कनेक्शन आवश्यक है।",
+    "valid": true
+  },
+  {
     "text": "दर्ज करें",
     "valid": true
   },
@@ -14149,6 +14545,10 @@
   },
   {
     "text": "दिखाने के लिए कोई लाइव सत्र नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई सहायता योजना नहीं है।",
     "valid": true
   },
   {
@@ -14560,6 +14960,10 @@
     "valid": true
   },
   {
+    "text": "परिवार की सहमति आवश्यक नहीं",
+    "valid": true
+  },
+  {
     "text": "परिवार के साथ साझा",
     "valid": true
   },
@@ -14568,11 +14972,23 @@
     "valid": true
   },
   {
+    "text": "परिवार को भाग लेने के लिए आमंत्रित किया गया",
+    "valid": true
+  },
+  {
+    "text": "परिवार ने अस्वीकार किया",
+    "valid": true
+  },
+  {
     "text": "परिवार पृष्ठ लोड नहीं हो सका।",
     "valid": true
   },
   {
     "text": "परिवार लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "परिवार सहमत",
     "valid": true
   },
   {
@@ -14817,6 +15233,10 @@
   },
   {
     "text": "पाठ सहेजा नहीं जा सका। अपनी अनुमति जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "पाठक",
     "valid": true
   },
   {
@@ -15220,6 +15640,10 @@
     "valid": true
   },
   {
+    "text": "प्रगति",
+    "valid": true
+  },
+  {
     "text": "प्रगति और सुझाए गए अगले चरण देखने के लिए पाठ्यक्रम स्थान चुनें।",
     "valid": true
   },
@@ -15237,6 +15661,10 @@
   },
   {
     "text": "प्रगति में",
+    "valid": true
+  },
+  {
+    "text": "प्रगति सहेजें",
     "valid": true
   },
   {
@@ -15724,6 +16152,10 @@
     "valid": true
   },
   {
+    "text": "बंद किया गया",
+    "valid": true
+  },
+  {
     "text": "बंद हुई",
     "valid": true
   },
@@ -15945,6 +16377,10 @@
   },
   {
     "text": "बैठकें",
+    "valid": true
+  },
+  {
+    "text": "बैठने की व्यवस्था",
     "valid": true
   },
   {
@@ -16272,6 +16708,10 @@
     "valid": true
   },
   {
+    "text": "माप: {measure}",
+    "valid": true
+  },
+  {
     "text": "मार्केटिंग",
     "valid": true
   },
@@ -16508,11 +16948,19 @@
     "valid": true
   },
   {
+    "text": "यह भाग लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
     "text": "यह भुगतान दर्ज नहीं हो सका। अपनी प्रविष्टियाँ जाँचें और फिर प्रयास करें।",
     "valid": true
   },
   {
     "text": "यह मूल्यांकन बंद है और अब इसमें बदलाव नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "यह योजना सक्रिय नहीं है।",
     "valid": true
   },
   {
@@ -16588,11 +17036,23 @@
     "valid": true
   },
   {
+    "text": "योजना की शुरुआत से आज तक की तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "योजना के भाग",
     "valid": true
   },
   {
+    "text": "योजना खोलें",
+    "valid": true
+  },
+  {
     "text": "योजनाएँ और रिफ़ंड",
+    "valid": true
+  },
+  {
+    "text": "योजनाओं पर वापस जाएँ",
     "valid": true
   },
   {
@@ -16665,6 +17125,10 @@
   },
   {
     "text": "रिकॉर्ड में बदलाव",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्ड सहेजा नहीं जा सका। फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -16772,6 +17236,18 @@
     "valid": true
   },
   {
+    "text": "लक्ष्य तिथि: {date}",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य प्रगति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य, सुविधाएँ, सत्र और प्रगति देखने के लिए सहायता योजना खोलें।",
+    "valid": true
+  },
+  {
     "text": "लाइट",
     "valid": true
   },
@@ -16820,6 +17296,10 @@
     "valid": true
   },
   {
+    "text": "लागू: {scope}",
+    "valid": true
+  },
+  {
     "text": "लिंक",
     "valid": true
   },
@@ -16837,6 +17317,10 @@
   },
   {
     "text": "लेआउट घनत्व",
+    "valid": true
+  },
+  {
+    "text": "लेखक",
     "valid": true
   },
   {
@@ -17048,6 +17532,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी {number}",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी {roll}",
     "valid": true
   },
@@ -17085,6 +17573,10 @@
   },
   {
     "text": "विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "विश्राम अंतराल",
     "valid": true
   },
   {
@@ -17172,7 +17664,15 @@
     "valid": true
   },
   {
+    "text": "व्यक्तिगत अधिगम योजना",
+    "valid": true
+  },
+  {
     "text": "व्यक्तिगत भेंट",
+    "valid": true
+  },
+  {
+    "text": "व्यक्तिगत शिक्षा योजना",
     "valid": true
   },
   {
@@ -17320,7 +17820,15 @@
     "valid": true
   },
   {
+    "text": "शुरू {start} · समीक्षा {review}",
+    "valid": true
+  },
+  {
     "text": "शुरू {time}",
+    "valid": true
+  },
+  {
+    "text": "शुरू नहीं",
     "valid": true
   },
   {
@@ -17457,6 +17965,10 @@
   },
   {
     "text": "संख्या और कोड फ़ॉन्ट",
+    "valid": true
+  },
+  {
+    "text": "संख्यात्मकता",
     "valid": true
   },
   {
@@ -17608,6 +18120,10 @@
     "valid": true
   },
   {
+    "text": "संवाद",
+    "valid": true
+  },
+  {
     "text": "संवाद उपलब्ध नहीं है",
     "valid": true
   },
@@ -17621,6 +18137,10 @@
   },
   {
     "text": "संशोधित अंक: {marks}",
+    "valid": true
+  },
+  {
+    "text": "संशोधित सामग्री",
     "valid": true
   },
   {
@@ -17768,6 +18288,10 @@
     "valid": true
   },
   {
+    "text": "सत्र की तिथि",
+    "valid": true
+  },
+  {
     "text": "सत्र के परिणाम और रिपोर्ट कार्ड देखें।",
     "valid": true
   },
@@ -17789,6 +18313,10 @@
   },
   {
     "text": "सत्र समाप्त किया गया।",
+    "valid": true
+  },
+  {
+    "text": "सत्र सहेजें",
     "valid": true
   },
   {
@@ -17996,6 +18524,10 @@
     "valid": true
   },
   {
+    "text": "समावेशन सहायता",
+    "valid": true
+  },
+  {
     "text": "समीक्षक की टिप्पणी",
     "valid": true
   },
@@ -18108,6 +18640,10 @@
     "valid": true
   },
   {
+    "text": "सहायक तकनीक",
+    "valid": true
+  },
+  {
     "text": "सहायता अनुबंध आवश्यक",
     "valid": true
   },
@@ -18117,6 +18653,26 @@
   },
   {
     "text": "सहायता डायग्नोस्टिक्स से व्यक्तिगत डेटा हटाया जाता है। व्यवस्थापक की स्वीकृति तक कुछ नहीं भेजा जाता।",
+    "valid": true
+  },
+  {
+    "text": "सहायता योजना के भाग",
+    "valid": true
+  },
+  {
+    "text": "सहायता योजनाएँ",
+    "valid": true
+  },
+  {
+    "text": "सहायता योजनाएँ लोड नहीं हो सकीं।",
+    "valid": true
+  },
+  {
+    "text": "सहायता योजनाएँ, लक्ष्य और सुविधाएँ।",
+    "valid": true
+  },
+  {
+    "text": "सहायता सत्र दर्ज करें",
     "valid": true
   },
   {
@@ -18133,6 +18689,10 @@
   },
   {
     "text": "सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "सहेजा गया।",
     "valid": true
   },
   {
@@ -18161,6 +18721,10 @@
   },
   {
     "text": "साइन-इन तरीका",
+    "valid": true
+  },
+  {
+    "text": "साक्षरता",
     "valid": true
   },
   {
@@ -18201,6 +18765,10 @@
   },
   {
     "text": "सामग्री प्रकाशित की गई।",
+    "valid": true
+  },
+  {
+    "text": "सामाजिक और भावनात्मक",
     "valid": true
   },
   {
@@ -18384,6 +18952,14 @@
     "valid": true
   },
   {
+    "text": "सुविधा योजना",
+    "valid": true
+  },
+  {
+    "text": "सुविधाएँ",
+    "valid": true
+  },
+  {
     "text": "सूखी",
     "valid": true
   },
@@ -18556,6 +19132,10 @@
     "valid": true
   },
   {
+    "text": "स्वतंत्रता",
+    "valid": true
+  },
+  {
     "text": "स्वतः जमा",
     "valid": true
   },
@@ -18645,6 +19225,10 @@
   },
   {
     "text": "हमारे वॉल्ट में आपकी कुंजी (BYOK)",
+    "valid": true
+  },
+  {
+    "text": "हर जगह",
     "valid": true
   },
   {
@@ -18789,6 +19373,10 @@
   },
   {
     "text": "அடுத்து",
+    "valid": true
+  },
+  {
+    "text": "அடையப்பட்டது",
     "valid": true
   },
   {
@@ -19076,6 +19664,14 @@
     "valid": true
   },
   {
+    "text": "அமர்வுத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "அமர்வைத் திட்டமிட இணைய இணைப்பு தேவை",
     "valid": true
   },
@@ -19189,6 +19785,10 @@
   },
   {
     "text": "அறைகள்: {rooms}",
+    "valid": true
+  },
+  {
+    "text": "அளவீடு: {measure}",
     "valid": true
   },
   {
@@ -19364,6 +19964,10 @@
     "valid": true
   },
   {
+    "text": "ஆதரவு அமர்வைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "ஆதரவு ஒப்பந்தம் தேவை",
     "valid": true
   },
@@ -19373,6 +19977,22 @@
   },
   {
     "text": "ஆதரவு கண்டறிதல்களிலிருந்து தனிப்பட்ட தரவு நீக்கப்படுகிறது. நிர்வாகி ஒப்புதல் தரும் வரை எதுவும் அனுப்பப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "ஆதரவுத் திட்டங்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஆதரவுத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆதரவுத் திட்டங்கள், இலக்குகள் மற்றும் வசதிகள்.",
+    "valid": true
+  },
+  {
+    "text": "ஆதரவுத் திட்டப் பிரிவுகள்",
     "valid": true
   },
   {
@@ -19952,6 +20572,10 @@
     "valid": true
   },
   {
+    "text": "இந்தத் திட்டம் செயலில் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தேர்வு இன்னும் தொடங்கவில்லை.",
     "valid": true
   },
@@ -20044,6 +20668,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பிரிவை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் புலத்தைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -20057,6 +20685,10 @@
   },
   {
     "text": "இந்தியா (IN)",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் அமர்வுகள் பதிவுசெய்யப்படவில்லை.",
     "valid": true
   },
   {
@@ -20089,6 +20721,10 @@
   },
   {
     "text": "இன்னும் இறக்குமதிப் பணிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் இலக்குகள் இல்லை.",
     "valid": true
   },
   {
@@ -20216,7 +20852,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் முன்னேற்றம் பதிவுசெய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் முயற்சிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் வசதிகள் இல்லை.",
     "valid": true
   },
   {
@@ -20260,6 +20904,10 @@
     "valid": true
   },
   {
+    "text": "இயக்கத் திறன்கள்",
+    "valid": true
+  },
+  {
     "text": "இயக்கத்தில்",
     "valid": true
   },
@@ -20293,6 +20941,10 @@
   },
   {
     "text": "இரண்டு வெவ்வேறு கல்வியாண்டுகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இருக்கை ஏற்பாடு",
     "valid": true
   },
   {
@@ -20409,6 +21061,22 @@
   },
   {
     "text": "இலக்கு",
+    "valid": true
+  },
+  {
+    "text": "இலக்கு முன்னேற்றத்தைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "இலக்குகள்",
+    "valid": true
+  },
+  {
+    "text": "இலக்குகள், வசதிகள், அமர்வுகள், முன்னேற்றம் பார்க்க ஆதரவுத் திட்டத்தைத் திறக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இலக்குத் தேதி: {date}",
     "valid": true
   },
   {
@@ -20696,6 +21364,10 @@
     "valid": true
   },
   {
+    "text": "உதவித் தொழில்நுட்பம்",
+    "valid": true
+  },
+  {
     "text": "உயர்",
     "valid": true
   },
@@ -20824,6 +21496,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளடக்க ஆதரவு",
+    "valid": true
+  },
+  {
     "text": "உள்ளடக்க உருப்படி வெளியிடப்பட்டது.",
     "valid": true
   },
@@ -20916,6 +21592,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணறிவு",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கை",
     "valid": true
   },
@@ -20956,6 +21636,10 @@
     "valid": true
   },
   {
+    "text": "எல்லா இடங்களிலும்",
+    "valid": true
+  },
+  {
     "text": "எல்லா நிலைகளும்",
     "valid": true
   },
@@ -20965,6 +21649,14 @@
   },
   {
     "text": "எளிமை என்பது வினாவிற்குச் சரியாகப் பதிலளித்த கற்பவர்களின் சதவீதம். வேறுபடுத்தும் திறன் என்பது அதிக மற்றும் குறைந்த மதிப்பெண் முயற்சிகளை இந்த வினா எவ்வளவு நன்றாகப் பிரிக்கிறது என்பதைக் காட்டுகிறது (-1.00 முதல் 1.00 வரை, அல்லது கிடைக்காதபோது —).",
+    "valid": true
+  },
+  {
+    "text": "எழுத்தர்",
+    "valid": true
+  },
+  {
+    "text": "எழுத்தறிவு",
     "valid": true
   },
   {
@@ -21148,6 +21840,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -21157,6 +21853,10 @@
   },
   {
     "text": "ஒருமுறை கடவுச்சொல்",
+    "valid": true
+  },
+  {
+    "text": "ஒருவரின் ஒப்புதல் தேவை",
     "valid": true
   },
   {
@@ -21225,6 +21925,10 @@
   },
   {
     "text": "ஒவ்வொரு விருப்பத்திற்கும் தனித்துவமான செல்லுபடியாகும் குறியீடும் குறைந்தது ஒரு பெயரும் தேவை. குறைந்தது ஒரு விருப்பத்தைச் சேருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ஓய்வு இடைவேளைகள்",
     "valid": true
   },
   {
@@ -21716,6 +22420,10 @@
     "valid": true
   },
   {
+    "text": "காட்ட ஆதரவுத் திட்டங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "காட்ட ஒப்படைப்புகள் எதுவும் இல்லை",
     "valid": true
   },
@@ -21912,6 +22620,10 @@
     "valid": true
   },
   {
+    "text": "குடும்ப ஒப்புதல் தேவையில்லை",
+    "valid": true
+  },
+  {
     "text": "குடும்ப முகப்பை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -21960,11 +22672,27 @@
     "valid": true
   },
   {
+    "text": "குடும்பம் ஒப்புக்கொண்டது",
+    "valid": true
+  },
+  {
+    "text": "குடும்பம் பங்கேற்க அழைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குடும்பம் மறுத்தது",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட கேள்விகள்: {count, number}",
     "valid": true
   },
   {
     "text": "குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பிட்ட இலக்கு இல்லை",
     "valid": true
   },
   {
@@ -22005,6 +22733,10 @@
   },
   {
     "text": "குறிப்பை 1,000 எழுத்துகளுக்கு மிகாமல் வைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பை 2,000 எழுத்துகளுக்குள் வைக்கவும்.",
     "valid": true
   },
   {
@@ -22113,6 +22845,14 @@
   },
   {
     "text": "கூடுதல்",
+    "valid": true
+  },
+  {
+    "text": "கூடுதல் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "கூடுதல் நேரம்: {percent, number, percent}",
     "valid": true
   },
   {
@@ -22317,6 +23057,10 @@
   },
   {
     "text": "சமர்ப்பிப்பை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "சமூக மற்றும் உணர்வு",
     "valid": true
   },
   {
@@ -22548,6 +23292,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள இலக்கைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள கற்பவர்கள்",
     "valid": true
   },
@@ -22740,6 +23488,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கும் முன் கீழே தோல்வியடைந்த ஒவ்வொரு நிற இணையையும் சரிசெய்யவும் அல்லது பரிந்துரையைப் பயன்படுத்தவும்.",
     "valid": true
   },
@@ -22880,6 +23632,10 @@
     "valid": true
   },
   {
+    "text": "சோதனைகள்",
+    "valid": true
+  },
+  {
     "text": "ஞாயிறு",
     "valid": true
   },
@@ -22972,7 +23728,19 @@
     "valid": true
   },
   {
+    "text": "தனி அறை",
+    "valid": true
+  },
+  {
     "text": "தனி நேர மண்டலம்",
+    "valid": true
+  },
+  {
+    "text": "தனிநபர் கற்றல் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "தனிநபர் கல்வித் திட்டம்",
     "valid": true
   },
   {
@@ -22993,6 +23761,10 @@
   },
   {
     "text": "தனியுரிமைத் தாக்க மதிப்பீட்டுக்குப் பிறகே இதை இயக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தன்னிறைவு",
     "valid": true
   },
   {
@@ -23188,7 +23960,19 @@
     "valid": true
   },
   {
+    "text": "திட்டங்களுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
     "text": "திட்டங்கள் & பணம் திரும்பப்பெறுதல்",
+    "valid": true
+  },
+  {
+    "text": "திட்டத் தொடக்கம் முதல் இன்று வரையிலான தேதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தைத் திற",
     "valid": true
   },
   {
@@ -23544,6 +24328,10 @@
     "valid": true
   },
   {
+    "text": "தேவைகள்",
+    "valid": true
+  },
+  {
     "text": "தேவையில்லை",
     "valid": true
   },
@@ -23636,6 +24424,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கம் {start} · மறுஆய்வு {review}",
+    "valid": true
+  },
+  {
     "text": "தொடக்கம் {time}",
     "valid": true
   },
@@ -23669,6 +24461,10 @@
   },
   {
     "text": "தொடர்ச்சியானது",
+    "valid": true
+  },
+  {
+    "text": "தொடர்பாடல்",
     "valid": true
   },
   {
@@ -23901,6 +24697,10 @@
   },
   {
     "text": "நிறப் பயன்முறை",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தப்பட்டது",
     "valid": true
   },
   {
@@ -24680,6 +25480,14 @@
     "valid": true
   },
   {
+    "text": "பதிவுசெய்த தேதி",
+    "valid": true
+  },
+  {
+    "text": "பதிவுசெய்ய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
     "text": "பதிவுசெய்யப்பட்ட சாதனங்கள் இல்லை.",
     "valid": true
   },
@@ -24796,6 +25604,10 @@
     "valid": true
   },
   {
+    "text": "பயன்பாட்டில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "பயிற்சி",
     "valid": true
   },
@@ -24869,6 +25681,10 @@
   },
   {
     "text": "பல வளாகக் குழுமம்",
+    "valid": true
+  },
+  {
+    "text": "பலங்கள்",
     "valid": true
   },
   {
@@ -25184,6 +26000,10 @@
     "valid": true
   },
   {
+    "text": "பிற திட்டம்",
+    "valid": true
+  },
+  {
     "text": "பிறகு",
     "valid": true
   },
@@ -25400,6 +26220,10 @@
     "valid": true
   },
   {
+    "text": "பொருந்தும் இடம்: {scope}",
+    "valid": true
+  },
+  {
     "text": "பொருந்தும் ஒப்புதல் பதிவுகள் இல்லை.",
     "valid": true
   },
@@ -25612,6 +26436,10 @@
     "valid": true
   },
   {
+    "text": "மறுஆய்வில்",
+    "valid": true
+  },
+  {
     "text": "மறுக்கப்பட்டது",
     "valid": true
   },
@@ -25649,6 +26477,10 @@
   },
   {
     "text": "மாணவர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் {number}",
     "valid": true
   },
   {
@@ -25765,6 +26597,10 @@
   },
   {
     "text": "மாற்றப்பட்ட புலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மாற்றப்பட்ட பொருட்கள்",
     "valid": true
   },
   {
@@ -26028,7 +26864,19 @@
     "valid": true
   },
   {
+    "text": "முன்னேறுகிறது",
+    "valid": true
+  },
+  {
+    "text": "முன்னேற்றத்தைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "முன்னேற்றத்தையும் பரிந்துரைக்கப்பட்ட அடுத்த படிகளையும் பார்க்க ஒரு பாடவெளியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "முன்னேற்றம்",
     "valid": true
   },
   {
@@ -26349,6 +27197,14 @@
   },
   {
     "text": "வங்கிப் பரிமாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "வசதிகள்",
+    "valid": true
+  },
+  {
+    "text": "வசதித் திட்டம்",
     "valid": true
   },
   {
@@ -26673,6 +27529,10 @@
   },
   {
     "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வாசிப்பாளர்",
     "valid": true
   },
   {
