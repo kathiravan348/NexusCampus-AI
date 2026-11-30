@@ -2,6 +2,7 @@ import type { ModuleId, RoleProfileKind } from "@nexus/contracts";
 import type { MessageKey } from "@nexus/i18n";
 import {
   Award,
+  Baby,
   Bell,
   BriefcaseBusiness,
   Building2,
@@ -445,6 +446,16 @@ export const MODULES: readonly ModuleEntry[] = [
     permission: "m36.live.read",
     offlineLevel: "L1",
     load: () => import("../modules/m36/LiveClassesPage"),
+  },
+  {
+    moduleId: "M37",
+    path: "teaching/early-years",
+    navKey: "m37.nav.title",
+    summaryKey: "m37.nav.summary",
+    icon: Baby,
+    permission: "m37.diary.read",
+    offlineLevel: "L2",
+    load: () => import("../modules/m37/DiaryPage"),
   },
   {
     moduleId: "M83",
