@@ -7,6 +7,8 @@ for (const theme of ["light", "dark"] as const) {
   test(`a11y: every screen in ${theme} has no serious or critical axe violations`, async ({
     page,
   }) => {
+    // One axe run per menu page; Stage 4 roughly doubled the admin menu (NEX-245).
+    test.setTimeout(4 * 60_000);
     await setTheme(page, theme);
     await signInAs(page, TENANTS.littleSteps.id, ADMINS.littleSteps);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);

@@ -22,6 +22,7 @@
 │  ├─ review/           STAGE-1-WALKTHROUGH.md (run + click path per persona/type), STAGE-1-FEEDBACK.md (NEX-021),
 │  │                    STAGE-1-RELEASE.md (NEX-065), STAGE-2-SECURITY.md (NEX-110), STAGE-2-RELEASE.md (NEX-137),
 │  │                    STAGE-3-WALKTHROUGH.md (institution and persona checks), STAGE-3-FEEDBACK.md (module feedback, NEX-179),
+│  │                    STAGE-4-WALKTHROUGH.md, STAGE-4-FEEDBACK.md (Stage 4 review build, NEX-245),
 │  │                    OWNER-AWAY-DECISIONS.md (decisions taken without the Owner, D49)
 │  ├─ tasks/            BOARD.md (index) + stage-N/ (BOARD.md + task files NEX-###.md per stage)
 │  └─ templates/        TASK.md, HANDOFF.md, REVIEW.md

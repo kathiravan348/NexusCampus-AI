@@ -79,5 +79,5 @@
 | NEX-242 | M43 Online academy store: products, coupons, orders, subscriptions, affiliates (read, D94) | C | done | Claude | 225, 241 |
 | NEX-243 | M44 Surveys & feedback: surveys, suppressed results, AI theme summaries (staff read, D95) | C | done | Claude | 225, 242 |
 | NEX-244 | M45 Credentials & badges: templates, issued, own and children's credentials, code check (read, D95) | C | done | Claude | 225, 243 |
-| NEX-245 | Stage 4 review build: walkthrough per persona × institution type, Playwright smoke | C | planned | — | 226–244 |
+| NEX-245 | Stage 4 review build: walkthrough per persona × institution type, Playwright smoke | C | ready-for-review | Claude | 226–244 |
 | NEX-246 | Stage 4 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 245 |
