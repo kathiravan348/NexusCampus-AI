@@ -12923,6 +12923,182 @@
     "message": "Issue credentials",
     "description": "Permission description: Issue certificates, badges and other credentials."
   },
+  "m45.nav.title": {
+    "message": "Credentials",
+    "description": "Navigation label for the credentials and badges module."
+  },
+  "m45.nav.summary": {
+    "message": "Certificates, badges and diplomas, and checking a code.",
+    "description": "Short summary of the credentials module in navigation."
+  },
+  "m45.page.intro": {
+    "message": "See the certificates, badges and diplomas you may view, and check whether a verification code is genuine.",
+    "description": "Instruction under the credentials page heading."
+  },
+  "m45.tabs.credentials": {
+    "message": "Credentials",
+    "description": "Tab label for issued credentials."
+  },
+  "m45.tabs.templates": {
+    "message": "Templates",
+    "description": "Tab label for credential templates (issuers only)."
+  },
+  "m45.tabs.verify": {
+    "message": "Check a code",
+    "description": "Tab label for checking a verification code."
+  },
+  "m45.templates.empty": {
+    "message": "No templates yet.",
+    "description": "Empty state when there are no credential templates."
+  },
+  "m45.templates.label": {
+    "message": "Credential templates",
+    "description": "Accessible name of the template list."
+  },
+  "m45.templates.noExpiry": {
+    "message": "Does not expire",
+    "description": "A credential template without an expiry."
+  },
+  "m45.templates.validity": {
+    "message": "Valid for {months, plural, one {# month} other {# months}}",
+    "description": "How long credentials from a template stay valid."
+  },
+  "m45.templates.criteria": {
+    "message": "Criteria: {criteria}",
+    "description": "What a learner must do to earn the credential."
+  },
+  "m45.templateStatus.draft": {
+    "message": "Draft",
+    "description": "Template status: not yet used."
+  },
+  "m45.templateStatus.active": {
+    "message": "Active",
+    "description": "Template status: in use."
+  },
+  "m45.templateStatus.retired": {
+    "message": "Retired",
+    "description": "Template status: no longer issued."
+  },
+  "m45.kind.certificate": {
+    "message": "Certificate",
+    "description": "Credential kind: certificate."
+  },
+  "m45.kind.badge": {
+    "message": "Badge",
+    "description": "Credential kind: badge."
+  },
+  "m45.kind.diploma": {
+    "message": "Diploma",
+    "description": "Credential kind: diploma."
+  },
+  "m45.kind.microCredential": {
+    "message": "Micro-credential",
+    "description": "Credential kind: micro-credential."
+  },
+  "m45.format.openBadges3": {
+    "message": "Open Badges 3.0",
+    "description": "Credential format: Open Badges 3.0 (a standard name)."
+  },
+  "m45.format.w3cVc": {
+    "message": "W3C verifiable credential",
+    "description": "Credential format: W3C verifiable credential (a standard name)."
+  },
+  "m45.format.pdfOnly": {
+    "message": "PDF only",
+    "description": "Credential format: a PDF without a digital proof."
+  },
+  "m45.credentials.all": {
+    "message": "All issued credentials",
+    "description": "Heading of the credential list for issuers."
+  },
+  "m45.credentials.mine": {
+    "message": "Your credentials",
+    "description": "Heading of the credential list for learners and families."
+  },
+  "m45.credentials.empty": {
+    "message": "No credentials yet.",
+    "description": "Empty state when there are no credentials to show."
+  },
+  "m45.credentials.label": {
+    "message": "Issued credentials",
+    "description": "Accessible name of the issued credential list."
+  },
+  "m45.credentials.unknown": {
+    "message": "Unknown credential",
+    "description": "Shown when a credential's template cannot be found."
+  },
+  "m45.credentials.issued": {
+    "message": "Issued on {date}",
+    "description": "Date a credential was issued."
+  },
+  "m45.credentials.expires": {
+    "message": "Expires on {date}",
+    "description": "Date a credential expires."
+  },
+  "m45.credentials.revoked": {
+    "message": "Revoked on {date}: {reason}",
+    "description": "Date and reason a credential was revoked."
+  },
+  "m45.credentials.code": {
+    "message": "Verification code {code}",
+    "description": "The code anyone can use to check this credential."
+  },
+  "m45.credentialStatus.issued": {
+    "message": "Valid",
+    "description": "Credential status: issued and valid."
+  },
+  "m45.credentialStatus.revoked": {
+    "message": "Revoked",
+    "description": "Credential status: revoked."
+  },
+  "m45.credentialStatus.expired": {
+    "message": "Expired",
+    "description": "Credential status: expired."
+  },
+  "m45.verify.intro": {
+    "message": "Enter the code printed on a certificate or badge. The answer shows only the credential, the institution and its dates — never who holds it.",
+    "description": "Explains the public code check."
+  },
+  "m45.verify.label": {
+    "message": "Verification code",
+    "description": "Label of the verification code field."
+  },
+  "m45.verify.check": {
+    "message": "Check",
+    "description": "Button that checks a verification code."
+  },
+  "m45.verify.offline": {
+    "message": "Checking a code needs a connection.",
+    "description": "Shown offline on the code check."
+  },
+  "m45.verify.issued": {
+    "message": "Issued on {date}",
+    "description": "Issue date in a verification answer."
+  },
+  "m45.verify.expires": {
+    "message": "Expires on {date}",
+    "description": "Expiry date in a verification answer."
+  },
+  "m45.verify.result.valid": {
+    "message": "Valid",
+    "description": "Verification answer: the credential is genuine and current."
+  },
+  "m45.verify.result.revoked": {
+    "message": "Revoked",
+    "description": "Verification answer: the credential was revoked."
+  },
+  "m45.verify.result.expired": {
+    "message": "Expired",
+    "description": "Verification answer: the credential has expired."
+  },
+  "m45.verify.result.notFound": {
+    "message": "No credential matches this code",
+    "description": "Verification answer: unknown or malformed code."
+  },
+  "m45.credentials.family": {
+    "message": "Your children's credentials",
+    "description": "Heading of the credential list for guardians."
+  },
   "m46.permission.riskRead": {
     "message": "View learner risk assessments",
     "description": "Permission description: View early warning risk scores and their contributing factors."

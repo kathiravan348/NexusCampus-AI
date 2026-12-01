@@ -1092,6 +1092,10 @@
     "valid": true
   },
   {
+    "text": "All issued credentials",
+    "valid": true
+  },
+  {
     "text": "All kinds",
     "valid": true
   },
@@ -1636,6 +1640,10 @@
     "valid": true
   },
   {
+    "text": "Badge",
+    "valid": true
+  },
+  {
     "text": "Balance",
     "valid": true
   },
@@ -1940,6 +1948,10 @@
     "valid": true
   },
   {
+    "text": "Certificates, badges and diplomas, and checking a code.",
+    "valid": true
+  },
+  {
     "text": "Change",
     "valid": true
   },
@@ -1988,6 +2000,14 @@
     "valid": true
   },
   {
+    "text": "Check",
+    "valid": true
+  },
+  {
+    "text": "Check a code",
+    "valid": true
+  },
+  {
     "text": "Check each activity has a title and valid duration.",
     "valid": true
   },
@@ -2021,6 +2041,10 @@
   },
   {
     "text": "Checked {time}",
+    "valid": true
+  },
+  {
+    "text": "Checking a code needs a connection.",
     "valid": true
   },
   {
@@ -2684,6 +2708,14 @@
     "valid": true
   },
   {
+    "text": "Credential templates",
+    "valid": true
+  },
+  {
+    "text": "Credentials",
+    "valid": true
+  },
+  {
     "text": "Credit",
     "valid": true
   },
@@ -2697,6 +2729,10 @@
   },
   {
     "text": "Credits renew at the start of next month, or your administrator can add more.",
+    "valid": true
+  },
+  {
+    "text": "Criteria: {criteria}",
     "valid": true
   },
   {
@@ -3141,6 +3177,10 @@
   },
   {
     "text": "Documents could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Does not expire",
     "valid": true
   },
   {
@@ -3625,6 +3665,10 @@
   },
   {
     "text": "Enter one amount per line and make the debit and credit totals match.",
+    "valid": true
+  },
+  {
+    "text": "Enter the code printed on a certificate or badge. The answer shows only the credential, the institution and its dates — never who holds it.",
     "valid": true
   },
   {
@@ -4676,6 +4720,10 @@
     "valid": true
   },
   {
+    "text": "Issued credentials",
+    "valid": true
+  },
+  {
     "text": "Issued documents",
     "valid": true
   },
@@ -5484,6 +5532,10 @@
     "valid": true
   },
   {
+    "text": "Micro-credential",
+    "valid": true
+  },
+  {
     "text": "Middle East (ME)",
     "valid": true
   },
@@ -6021,6 +6073,14 @@
   },
   {
     "text": "No courses yet.",
+    "valid": true
+  },
+  {
+    "text": "No credential matches this code",
+    "valid": true
+  },
+  {
+    "text": "No credentials yet.",
     "valid": true
   },
   {
@@ -6932,6 +6992,10 @@
     "valid": true
   },
   {
+    "text": "Open Badges 3.0",
+    "valid": true
+  },
+  {
     "text": "Open Nexus Assist",
     "valid": true
   },
@@ -7136,11 +7200,19 @@
     "valid": true
   },
   {
+    "text": "PDF only",
+    "valid": true
+  },
+  {
     "text": "PDF फ़ाइल",
     "valid": true
   },
   {
     "text": "PDF கோப்பு",
+    "valid": true
+  },
+  {
+    "text": "PDF மட்டும்",
     "valid": true
   },
   {
@@ -8372,6 +8444,10 @@
     "valid": true
   },
   {
+    "text": "Revoked on {date}: {reason}",
+    "valid": true
+  },
+  {
     "text": "Risk level",
     "valid": true
   },
@@ -8785,6 +8861,10 @@
   },
   {
     "text": "See the audit log and compliance",
+    "valid": true
+  },
+  {
+    "text": "See the certificates, badges and diplomas you may view, and check whether a verification code is genuine.",
     "valid": true
   },
   {
@@ -10400,6 +10480,10 @@
     "valid": true
   },
   {
+    "text": "Unknown credential",
+    "valid": true
+  },
+  {
     "text": "Unknown message key",
     "valid": true
   },
@@ -10588,6 +10672,14 @@
     "valid": true
   },
   {
+    "text": "Valid",
+    "valid": true
+  },
+  {
+    "text": "Valid for {months, plural, one {# month} other {# months}}",
+    "valid": true
+  },
+  {
     "text": "Valid from {from}",
     "valid": true
   },
@@ -10613,6 +10705,10 @@
   },
   {
     "text": "Verification code",
+    "valid": true
+  },
+  {
+    "text": "Verification code {code}",
     "valid": true
   },
   {
@@ -10789,6 +10885,18 @@
   },
   {
     "text": "Void",
+    "valid": true
+  },
+  {
+    "text": "W3C verifiable credential",
+    "valid": true
+  },
+  {
+    "text": "W3C सत्यापन-योग्य क्रेडेंशियल",
+    "valid": true
+  },
+  {
+    "text": "W3C சரிபார்க்கக்கூடிய சான்று",
     "valid": true
   },
   {
@@ -11144,7 +11252,15 @@
     "valid": true
   },
   {
+    "text": "Your children's credentials",
+    "valid": true
+  },
+  {
     "text": "Your colours, fonts and logo, with a live preview.",
+    "valid": true
+  },
+  {
+    "text": "Your credentials",
     "valid": true
   },
   {
@@ -12004,6 +12120,10 @@
     "valid": true
   },
   {
+    "text": "{date} को जारी",
+    "valid": true
+  },
+  {
     "text": "{date} को पूरा हुआ",
     "valid": true
   },
@@ -12025,6 +12145,10 @@
   },
   {
     "text": "{date} को भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "{date} को रद्द: {reason}",
     "valid": true
   },
   {
@@ -12096,6 +12220,10 @@
     "valid": true
   },
   {
+    "text": "{date} அன்று திரும்பப் பெறப்பட்டது: {reason}",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று திறக்கும்",
     "valid": true
   },
@@ -12121,6 +12249,10 @@
   },
   {
     "text": "{date} அன்று முடிகிறது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று வழங்கப்பட்டது",
     "valid": true
   },
   {
@@ -12505,6 +12637,14 @@
   },
   {
     "text": "{module} ஐ இயக்கு",
+    "valid": true
+  },
+  {
+    "text": "{months, plural, one {# महीने} other {# महीने}} के लिए मान्य",
+    "valid": true
+  },
+  {
+    "text": "{months, plural, one {# மாதம்} other {# மாதங்கள்}} செல்லும்",
     "valid": true
   },
   {
@@ -13228,6 +13368,10 @@
     "valid": true
   },
   {
+    "text": "अज्ञात प्रमाण-पत्र",
+    "valid": true
+  },
+  {
     "text": "अज्ञात विषय",
     "valid": true
   },
@@ -13721,6 +13865,10 @@
   },
   {
     "text": "अभी कोई प्रति उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रमाण-पत्र नहीं।",
     "valid": true
   },
   {
@@ -14260,6 +14408,14 @@
     "valid": true
   },
   {
+    "text": "आपके प्रमाण-पत्र",
+    "valid": true
+  },
+  {
+    "text": "आपके बच्चों के प्रमाण-पत्र",
+    "valid": true
+  },
+  {
     "text": "आपके मॉड्यूल",
     "valid": true
   },
@@ -14549,6 +14705,10 @@
   },
   {
     "text": "इस कुंजी के लिए अभी कोई ओवरराइड बदलाव दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस कोड से कोई प्रमाण-पत्र मेल नहीं खाता",
     "valid": true
   },
   {
@@ -15788,6 +15948,10 @@
     "valid": true
   },
   {
+    "text": "केवल PDF",
+    "valid": true
+  },
+  {
     "text": "केवल अपने रिकॉर्ड",
     "valid": true
   },
@@ -16157,6 +16321,14 @@
   },
   {
     "text": "कोड",
+    "valid": true
+  },
+  {
+    "text": "कोड जाँचने के लिए कनेक्शन चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "कोड जाँचें",
     "valid": true
   },
   {
@@ -16776,6 +16948,10 @@
     "valid": true
   },
   {
+    "text": "जाँचें",
+    "valid": true
+  },
+  {
     "text": "जाँचें कि प्रत्येक गतिविधि का शीर्षक और मान्य अवधि है।",
     "valid": true
   },
@@ -16813,6 +16989,10 @@
   },
   {
     "text": "जारी नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "जारी प्रमाण-पत्र",
     "valid": true
   },
   {
@@ -18868,6 +19048,18 @@
     "valid": true
   },
   {
+    "text": "प्रमाण-पत्र टेम्पलेट",
+    "valid": true
+  },
+  {
+    "text": "प्रमाण-पत्र या बैज पर छपा कोड दर्ज करें। उत्तर में केवल प्रमाण-पत्र, संस्थान और तिथियाँ दिखती हैं — धारक का नाम कभी नहीं।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाण-पत्र, बैज और डिप्लोमा, और कोड की जाँच।",
+    "valid": true
+  },
+  {
     "text": "प्रमाणपत्र",
     "valid": true
   },
@@ -19492,6 +19684,10 @@
     "valid": true
   },
   {
+    "text": "बैज",
+    "valid": true
+  },
+  {
     "text": "बैठक",
     "valid": true
   },
@@ -19792,6 +19988,10 @@
     "valid": true
   },
   {
+    "text": "माइक्रो-क्रेडेंशियल",
+    "valid": true
+  },
+  {
     "text": "माता",
     "valid": true
   },
@@ -19825,6 +20025,10 @@
   },
   {
     "text": "मानचित्रित",
+    "valid": true
+  },
+  {
+    "text": "मानदंड: {criteria}",
     "valid": true
   },
   {
@@ -20952,6 +21156,10 @@
     "valid": true
   },
   {
+    "text": "वे प्रमाण-पत्र, बैज और डिप्लोमा देखें जिन्हें आप देख सकते हैं, और जाँचें कि सत्यापन कोड असली है या नहीं।",
+    "valid": true
+  },
+  {
     "text": "वेतन",
     "valid": true
   },
@@ -21648,6 +21856,10 @@
     "valid": true
   },
   {
+    "text": "सत्यापन कोड {code}",
+    "valid": true
+  },
+  {
     "text": "सत्यापन कोड, हस्ताक्षर और स्थिति देखने के लिए जारी दस्तावेज़ खोलें।",
     "valid": true
   },
@@ -21796,6 +22008,10 @@
     "valid": true
   },
   {
+    "text": "सभी जारी प्रमाण-पत्र",
+    "valid": true
+  },
+  {
     "text": "सभी पंक्तियों के लिए सक्रिय खाते चुनें।",
     "valid": true
   },
@@ -21921,6 +22137,10 @@
   },
   {
     "text": "समाप्त {time}",
+    "valid": true
+  },
+  {
+    "text": "समाप्त नहीं होता",
     "valid": true
   },
   {
@@ -23348,6 +23568,10 @@
     "valid": true
   },
   {
+    "text": "அறியப்படாத சான்று",
+    "valid": true
+  },
+  {
     "text": "அறியப்படாத செய்திச் சாவி",
     "valid": true
   },
@@ -23457,6 +23681,10 @@
   },
   {
     "text": "அளவுகோல் புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல்: {criteria}",
     "valid": true
   },
   {
@@ -24300,6 +24528,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் குறியீட்டுக்குப் பொருந்தும் சான்று இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தக் குழந்தைக்காக நீங்கள் பதிலளிக்க முடியாது.",
     "valid": true
   },
@@ -24625,6 +24857,10 @@
   },
   {
     "text": "இன்னும் சமர்ப்பிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் சான்றுகள் இல்லை.",
     "valid": true
   },
   {
@@ -25032,6 +25268,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் குழந்தைகளின் சான்றுகள்",
+    "valid": true
+  },
+  {
     "text": "உங்கள் குழந்தைகளின் சுருக்க எண்ணிக்கைகளையும் பக்கங்களையும் பார்க்கவும்.",
     "valid": true
   },
@@ -25053,6 +25293,10 @@
   },
   {
     "text": "உங்கள் சாதனத்தின் நேர மண்டலத்தில் ({zone}) நேரங்களை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் சான்றுகள்",
     "valid": true
   },
   {
@@ -26716,6 +26960,10 @@
     "valid": true
   },
   {
+    "text": "காலாவதியாகாது",
+    "valid": true
+  },
+  {
     "text": "காலாவதியானது",
     "valid": true
   },
@@ -26921,6 +27169,14 @@
   },
   {
     "text": "குறியீடு",
+    "valid": true
+  },
+  {
+    "text": "குறியீட்டைச் சரிபார்",
+    "valid": true
+  },
+  {
+    "text": "குறியீட்டைச் சரிபார்க்க இணைப்பு தேவை.",
     "valid": true
   },
   {
@@ -27292,6 +27548,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்",
+    "valid": true
+  },
+  {
     "text": "சரிபார்க்கப்படவில்லை",
     "valid": true
   },
@@ -27301,6 +27561,10 @@
   },
   {
     "text": "சரிபார்ப்புக் குறியீடு",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்புக் குறியீடு {code}",
     "valid": true
   },
   {
@@ -27392,6 +27656,14 @@
     "valid": true
   },
   {
+    "text": "சான்றிதழ் அல்லது பதக்கத்தில் அச்சிடப்பட்ட குறியீட்டை உள்ளிடுங்கள். பதிலில் சான்று, நிறுவனம், தேதிகள் மட்டுமே தெரியும் — அதை வைத்திருப்பவர் ஒருபோதும் தெரியமாட்டார்.",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ்கள், பதக்கங்கள், பட்டயங்கள் மற்றும் குறியீட்டைச் சரிபார்த்தல்.",
+    "valid": true
+  },
+  {
     "text": "சான்று",
     "valid": true
   },
@@ -27400,7 +27672,15 @@
     "valid": true
   },
   {
+    "text": "சான்று வார்ப்புருக்கள்",
+    "valid": true
+  },
+  {
     "text": "சான்றுகளின் எண்ணிக்கை {count}",
+    "valid": true
+  },
+  {
+    "text": "சான்றுகள்",
     "valid": true
   },
   {
@@ -27685,6 +27965,10 @@
   },
   {
     "text": "செலுத்தியது",
+    "valid": true
+  },
+  {
+    "text": "செல்லுபடியாகும்",
     "valid": true
   },
   {
@@ -29408,6 +29692,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் பார்க்கக்கூடிய சான்றிதழ்கள், பதக்கங்கள், பட்டயங்களைப் பாருங்கள்; ஒரு சரிபார்ப்புக் குறியீடு உண்மையானதா எனச் சரிபாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் பார்க்கக்கூடிய பாதை ஆலோசனை இல்லை.",
     "valid": true
   },
@@ -29429,6 +29717,10 @@
   },
   {
     "text": "நீதிமன்றக் கட்டுப்பாடு",
+    "valid": true
+  },
+  {
+    "text": "நுண் சான்று",
     "valid": true
   },
   {
@@ -29901,6 +30193,10 @@
   },
   {
     "text": "பணியைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பதக்கம்",
     "valid": true
   },
   {
@@ -32336,6 +32632,10 @@
     "valid": true
   },
   {
+    "text": "வழங்கப்பட்ட அனைத்துச் சான்றுகள்",
+    "valid": true
+  },
+  {
     "text": "வழங்கப்பட்ட ஆவணங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -32353,6 +32653,10 @@
   },
   {
     "text": "வழங்கப்பட்ட சான்றிதழ்களையும் கடிதங்களையும் பார்த்துச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட சான்றுகள்",
     "valid": true
   },
   {
