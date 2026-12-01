@@ -11767,6 +11767,326 @@
     "message": "Manage session bookings",
     "description": "Permission description: Manage reservations for course sessions."
   },
+  "m41.nav.title": {
+    "message": "Courses & sessions",
+    "description": "Navigation label for the courses, sessions and packages module."
+  },
+  "m41.nav.summary": {
+    "message": "Rolling courses, session packs, bookings and learner progress.",
+    "description": "Short summary of the courses and sessions module in navigation."
+  },
+  "m41.page.intro": {
+    "message": "See courses and their packs, upcoming and past sessions with bookings, and each learner's packs, level exams and practice feedback. AI feedback is labelled.",
+    "description": "Instruction under the courses and sessions page heading."
+  },
+  "m41.tabs.courses": {
+    "message": "Courses",
+    "description": "Tab label for the course catalogue."
+  },
+  "m41.tabs.sessions": {
+    "message": "Sessions",
+    "description": "Tab label for the class session schedule."
+  },
+  "m41.tabs.learners": {
+    "message": "Learners",
+    "description": "Tab label for each learner's packs, exams and feedback."
+  },
+  "m41.courses.empty": {
+    "message": "No courses yet.",
+    "description": "Empty state when the institution has no courses."
+  },
+  "m41.courses.label": {
+    "message": "Courses",
+    "description": "Accessible name of the course list."
+  },
+  "m41.courses.meta": {
+    "message": "{code} · {mode} · {minutes, plural, one {# minute} other {# minutes}} per session",
+    "description": "Course code, delivery mode and length of one session."
+  },
+  "m41.courses.allAges": {
+    "message": "All ages",
+    "description": "Shown when a course is open to every age."
+  },
+  "m41.courses.agesFrom": {
+    "message": "Ages {min, number} and up",
+    "description": "Minimum age of a course without a maximum."
+  },
+  "m41.courses.ages": {
+    "message": "Ages {min, number}–{max, number}",
+    "description": "Age range of a course."
+  },
+  "m41.deliveryMode.inPerson": {
+    "message": "In person",
+    "description": "Delivery mode: classes held in person."
+  },
+  "m41.deliveryMode.online": {
+    "message": "Online",
+    "description": "Delivery mode: classes held online."
+  },
+  "m41.deliveryMode.hybrid": {
+    "message": "Hybrid",
+    "description": "Delivery mode: classes both in person and online."
+  },
+  "m41.courseStatus.draft": {
+    "message": "Draft",
+    "description": "Course status: not yet offered."
+  },
+  "m41.courseStatus.active": {
+    "message": "Active",
+    "description": "Course status: being offered."
+  },
+  "m41.courseStatus.retired": {
+    "message": "Retired",
+    "description": "Course status: no longer offered."
+  },
+  "m41.packs.empty": {
+    "message": "No session packs for this course.",
+    "description": "Shown when a course has no session packs."
+  },
+  "m41.packs.label": {
+    "message": "Session packs",
+    "description": "Accessible name of a course's list of session packs."
+  },
+  "m41.packs.trial": {
+    "message": "Trial",
+    "description": "Badge on a trial session pack."
+  },
+  "m41.packs.notOnSale": {
+    "message": "Not on sale",
+    "description": "Badge on a session pack that is not sold any more."
+  },
+  "m41.packs.meta": {
+    "message": "{sessions, plural, one {# session} other {# sessions}} · valid {days, plural, one {# day} other {# days}} · {price}",
+    "description": "Number of sessions, validity and price of a session pack."
+  },
+  "m41.sessions.when": {
+    "message": "Show sessions",
+    "description": "Accessible name of the upcoming / past switch."
+  },
+  "m41.sessions.upcoming": {
+    "message": "Upcoming",
+    "description": "Switch button: sessions from today on."
+  },
+  "m41.sessions.past": {
+    "message": "Past",
+    "description": "Switch button: sessions before today."
+  },
+  "m41.sessions.noneUpcoming": {
+    "message": "No upcoming sessions.",
+    "description": "Empty state when no sessions are scheduled from today on."
+  },
+  "m41.sessions.nonePast": {
+    "message": "No past sessions.",
+    "description": "Empty state when there are no sessions before today."
+  },
+  "m41.sessions.label": {
+    "message": "Class sessions",
+    "description": "Accessible name of the class session list."
+  },
+  "m41.sessions.unknownCourse": {
+    "message": "Unknown course",
+    "description": "Shown when a course cannot be found."
+  },
+  "m41.sessions.time": {
+    "message": "{start} – {end}",
+    "description": "Start and end time of a class session."
+  },
+  "m41.sessions.meta": {
+    "message": "Teacher: {teacher} · {capacity, plural, one {# place} other {# places}}",
+    "description": "Teacher and number of places in a class session."
+  },
+  "m41.sessions.open": {
+    "message": "Open",
+    "description": "Button that opens a session's bookings."
+  },
+  "m41.sessionKind.regular": {
+    "message": "Regular",
+    "description": "Session kind: a regular class."
+  },
+  "m41.sessionKind.trial": {
+    "message": "Trial",
+    "description": "Session kind: a trial class."
+  },
+  "m41.sessionKind.makeUp": {
+    "message": "Make-up",
+    "description": "Session kind: a make-up for a missed class."
+  },
+  "m41.sessionStatus.scheduled": {
+    "message": "Scheduled",
+    "description": "Session status: planned."
+  },
+  "m41.sessionStatus.done": {
+    "message": "Done",
+    "description": "Session status: held."
+  },
+  "m41.sessionStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Session status: cancelled."
+  },
+  "m41.bookings.back": {
+    "message": "Back to sessions",
+    "description": "Button that returns from a session's bookings to the list."
+  },
+  "m41.bookings.title": {
+    "message": "{course}, {start}",
+    "description": "Heading of a session's bookings: course name and start time."
+  },
+  "m41.bookings.count": {
+    "message": "{booked, number} of {capacity, plural, one {# place} other {# places}} booked",
+    "description": "How many places of a session are booked."
+  },
+  "m41.bookings.empty": {
+    "message": "No bookings for this session.",
+    "description": "Shown when a session has no bookings."
+  },
+  "m41.bookings.label": {
+    "message": "Bookings",
+    "description": "Accessible name of a session's booking list."
+  },
+  "m41.bookings.makeUp": {
+    "message": "Make-up for an earlier booking",
+    "description": "Badge on a booking that replaces a missed one."
+  },
+  "m41.bookings.deducts": {
+    "message": "Uses a session from the pack",
+    "description": "The booking counts against the learner's pack."
+  },
+  "m41.bookings.free": {
+    "message": "No session used",
+    "description": "The booking does not count against the learner's pack."
+  },
+  "m41.bookingStatus.booked": {
+    "message": "Booked",
+    "description": "Booking status: place reserved."
+  },
+  "m41.bookingStatus.attended": {
+    "message": "Attended",
+    "description": "Booking status: the learner came."
+  },
+  "m41.bookingStatus.noShow": {
+    "message": "No-show",
+    "description": "Booking status: the learner did not come."
+  },
+  "m41.bookingStatus.cancelledByLearner": {
+    "message": "Cancelled by the learner",
+    "description": "Booking status: the learner cancelled."
+  },
+  "m41.bookingStatus.cancelledByInstitution": {
+    "message": "Cancelled by the institution",
+    "description": "Booking status: the institution cancelled."
+  },
+  "m41.learners.empty": {
+    "message": "No learner has a pack, exam or feedback yet.",
+    "description": "Empty state of the learners tab."
+  },
+  "m41.learners.unknownPack": {
+    "message": "Unknown pack",
+    "description": "Shown when a session pack cannot be found."
+  },
+  "m41.purchases.title": {
+    "message": "Session packs",
+    "description": "Heading of a learner's bought session packs."
+  },
+  "m41.purchases.empty": {
+    "message": "No session packs.",
+    "description": "Shown when a learner has no session packs."
+  },
+  "m41.purchases.used": {
+    "message": "{used, number} of {total, plural, one {# session} other {# sessions}} used",
+    "description": "How many sessions of a pack are used."
+  },
+  "m41.purchases.expires": {
+    "message": "Expires on {date}",
+    "description": "Date a session pack expires."
+  },
+  "m41.purchaseStatus.active": {
+    "message": "Active",
+    "description": "Pack status: sessions left and not expired."
+  },
+  "m41.purchaseStatus.exhausted": {
+    "message": "All sessions used",
+    "description": "Pack status: every session used."
+  },
+  "m41.purchaseStatus.expired": {
+    "message": "Expired",
+    "description": "Pack status: past its expiry date."
+  },
+  "m41.purchaseStatus.refunded": {
+    "message": "Refunded",
+    "description": "Pack status: money returned."
+  },
+  "m41.exams.title": {
+    "message": "Level exams",
+    "description": "Heading of a learner's level exams."
+  },
+  "m41.exams.empty": {
+    "message": "No level exams.",
+    "description": "Shown when a learner has no level exams."
+  },
+  "m41.exams.level": {
+    "message": "{course} — level {level, number}",
+    "description": "Course and level of a level exam."
+  },
+  "m41.exams.meta": {
+    "message": "{date} · {board}",
+    "description": "Date and examining board of a level exam."
+  },
+  "m41.exams.internal": {
+    "message": "Institution exam",
+    "description": "Shown when a level exam has no external board."
+  },
+  "m41.exams.credential": {
+    "message": "Credential issued",
+    "description": "Badge when a passed exam has a credential."
+  },
+  "m41.examResult.pending": {
+    "message": "Result pending",
+    "description": "Exam result: not yet known."
+  },
+  "m41.examResult.pass": {
+    "message": "Pass",
+    "description": "Exam result: passed."
+  },
+  "m41.examResult.merit": {
+    "message": "Merit",
+    "description": "Exam result: passed with merit."
+  },
+  "m41.examResult.distinction": {
+    "message": "Distinction",
+    "description": "Exam result: passed with distinction."
+  },
+  "m41.examResult.fail": {
+    "message": "Not passed",
+    "description": "Exam result: not passed."
+  },
+  "m41.feedback.title": {
+    "message": "Practice feedback",
+    "description": "Heading of a learner's AI practice feedback."
+  },
+  "m41.feedback.empty": {
+    "message": "No practice feedback.",
+    "description": "Shown when a learner has no practice feedback."
+  },
+  "m41.feedback.ai": {
+    "message": "AI feedback",
+    "description": "Label on feedback written by AI."
+  },
+  "m41.feedback.shared": {
+    "message": "Shared with the learner on {date}",
+    "description": "Date a teacher shared AI feedback with the learner."
+  },
+  "m41.feedback.draft": {
+    "message": "Draft — not shared with the learner",
+    "description": "AI feedback a teacher has not shared yet."
+  },
+  "m41.feedback.focus": {
+    "message": "Focus points",
+    "description": "Heading of the points to practise."
+  },
+  "m41.sessions.staff": {
+    "message": "Staff member",
+    "description": "Shown instead of a staff name the viewer cannot look up."
+  },
   "m42.permission.registrationRead": {
     "message": "View elective registrations",
     "description": "Permission description: View elective course registrations in higher education."
