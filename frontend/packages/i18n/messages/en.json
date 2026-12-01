@@ -12731,6 +12731,190 @@
     "message": "View survey results",
     "description": "Permission description: View survey results under the survey's anonymity rules."
   },
+  "m44.nav.title": {
+    "message": "Surveys",
+    "description": "Navigation label for the surveys and feedback module."
+  },
+  "m44.nav.summary": {
+    "message": "Survey results and AI theme summaries.",
+    "description": "Short summary of the surveys module in navigation."
+  },
+  "m44.page.intro": {
+    "message": "See surveys, their questions and results. Small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
+    "description": "Instruction under the surveys page heading."
+  },
+  "m44.surveyStatus.draft": {
+    "message": "Draft",
+    "description": "Survey status: not yet sent."
+  },
+  "m44.surveyStatus.open": {
+    "message": "Open",
+    "description": "Survey status: accepting answers."
+  },
+  "m44.surveyStatus.closed": {
+    "message": "Closed",
+    "description": "Survey status: no longer accepting answers."
+  },
+  "m44.surveyStatus.archived": {
+    "message": "Archived",
+    "description": "Survey status: archived."
+  },
+  "m44.kind.courseFeedback": {
+    "message": "Course feedback",
+    "description": "Survey kind: about a course."
+  },
+  "m44.kind.facultyFeedback": {
+    "message": "Teacher feedback",
+    "description": "Survey kind: about one staff member."
+  },
+  "m44.kind.parent": {
+    "message": "Parent survey",
+    "description": "Survey kind: for parents."
+  },
+  "m44.kind.staff": {
+    "message": "Staff survey",
+    "description": "Survey kind: for staff."
+  },
+  "m44.kind.general": {
+    "message": "General",
+    "description": "Survey kind: anything else."
+  },
+  "m44.audience.learners": {
+    "message": "For learners",
+    "description": "Survey audience: learners."
+  },
+  "m44.audience.guardians": {
+    "message": "For families",
+    "description": "Survey audience: guardians."
+  },
+  "m44.audience.staff": {
+    "message": "For staff",
+    "description": "Survey audience: staff."
+  },
+  "m44.anonymity.anonymous": {
+    "message": "Anonymous — no names are stored",
+    "description": "Anonymity level: no one's identity is kept."
+  },
+  "m44.anonymity.confidential": {
+    "message": "Confidential — only the survey owner sees answers",
+    "description": "Anonymity level: names kept but only the owner sees them."
+  },
+  "m44.anonymity.named": {
+    "message": "Named",
+    "description": "Anonymity level: answers carry names."
+  },
+  "m44.surveys.dates": {
+    "message": "Open {opens} to {closes}",
+    "description": "When a survey opens and closes."
+  },
+  "m44.surveys.about": {
+    "message": "About: {person}",
+    "description": "The staff member a teacher feedback survey is about."
+  },
+  "m44.surveys.empty": {
+    "message": "No surveys you can see.",
+    "description": "Empty state when the viewer can see no surveys."
+  },
+  "m44.surveys.label": {
+    "message": "Surveys",
+    "description": "Accessible name of the survey list."
+  },
+  "m44.surveys.open": {
+    "message": "Open",
+    "description": "Button that opens a survey's results."
+  },
+  "m44.surveys.back": {
+    "message": "Back to surveys",
+    "description": "Button that returns from a survey to the list."
+  },
+  "m44.results.title": {
+    "message": "Results",
+    "description": "Heading of a survey's results."
+  },
+  "m44.results.average": {
+    "message": "Average {average} of {max, number}",
+    "description": "Average rating and the top of the scale."
+  },
+  "m44.results.distribution": {
+    "message": "Answers",
+    "description": "Accessible name of the answer counts."
+  },
+  "m44.results.count": {
+    "message": "{label}: {count, plural, one {# answer} other {# answers}}",
+    "description": "How many people chose a rating or option."
+  },
+  "m44.results.restricted": {
+    "message": "Only the staff member and their manager see these results.",
+    "description": "Shown when teacher feedback results are restricted."
+  },
+  "m44.results.text": {
+    "message": "Free-text answers are summarised below; they are never listed.",
+    "description": "Shown for a free-text question instead of its answers."
+  },
+  "m44.results.none": {
+    "message": "No results yet.",
+    "description": "Shown when a question has no results."
+  },
+  "m44.results.suppressed": {
+    "message": "Hidden — fewer than {min, number} responses",
+    "description": "Results hidden because too few people answered."
+  },
+  "m44.results.responses": {
+    "message": "{count, plural, one {# response} other {# responses}}",
+    "description": "Number of responses to a question."
+  },
+  "m44.themes.title": {
+    "message": "AI theme summaries",
+    "description": "Heading of the AI summaries of free-text answers."
+  },
+  "m44.themes.empty": {
+    "message": "No theme summaries yet.",
+    "description": "Shown when a survey has no AI summaries."
+  },
+  "m44.themes.ai": {
+    "message": "AI summary",
+    "description": "Label on a summary written by AI."
+  },
+  "m44.themes.published": {
+    "message": "Published on {date}",
+    "description": "Date a person published an AI summary."
+  },
+  "m44.themes.draft": {
+    "message": "Draft — not published",
+    "description": "An AI summary no one has published."
+  },
+  "m44.themes.wholeSurvey": {
+    "message": "Whole survey",
+    "description": "Shown when a summary covers the whole survey."
+  },
+  "m44.themes.based": {
+    "message": "Based on {count, plural, one {# response} other {# responses}}",
+    "description": "How many responses an AI summary used."
+  },
+  "m44.themes.list": {
+    "message": "Themes",
+    "description": "Accessible name of a summary's theme list."
+  },
+  "m44.themes.mentions": {
+    "message": "{label} ({count, plural, one {# mention} other {# mentions}})",
+    "description": "A theme and how often it was mentioned."
+  },
+  "m44.sentiment.positive": {
+    "message": "Positive",
+    "description": "Theme sentiment: positive."
+  },
+  "m44.sentiment.neutral": {
+    "message": "Neutral",
+    "description": "Theme sentiment: neutral."
+  },
+  "m44.sentiment.negative": {
+    "message": "Negative",
+    "description": "Theme sentiment: negative."
+  },
+  "m44.sentiment.mixed": {
+    "message": "Mixed",
+    "description": "Theme sentiment: mixed."
+  },
   "m45.permission.credentialRead": {
     "message": "View credentials",
     "description": "Permission description: View certificates, badges and other issued credentials."

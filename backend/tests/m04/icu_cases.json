@@ -468,6 +468,14 @@
     "valid": true
   },
   {
+    "text": "AI summary",
+    "valid": true
+  },
+  {
+    "text": "AI theme summaries",
+    "valid": true
+  },
+  {
     "text": "AI tutor and learning paths",
     "valid": true
   },
@@ -548,7 +556,15 @@
     "valid": true
   },
   {
+    "text": "AI विषय सारांश",
+    "valid": true
+  },
+  {
     "text": "AI सलाह",
+    "valid": true
+  },
+  {
+    "text": "AI सारांश",
     "valid": true
   },
   {
@@ -640,7 +656,15 @@
     "valid": true
   },
   {
+    "text": "AI கருப்பொருள் சுருக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "AI க்குப் பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "AI சுருக்கம்",
     "valid": true
   },
   {
@@ -713,6 +737,10 @@
   },
   {
     "text": "Ability enhancement",
+    "valid": true
+  },
+  {
+    "text": "About: {person}",
     "valid": true
   },
   {
@@ -1168,6 +1196,10 @@
     "valid": true
   },
   {
+    "text": "Anonymous — no names are stored",
+    "valid": true
+  },
+  {
     "text": "Another person visible",
     "valid": true
   },
@@ -1520,6 +1552,10 @@
     "valid": true
   },
   {
+    "text": "Average {average} of {max, number}",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -1576,6 +1612,10 @@
     "valid": true
   },
   {
+    "text": "Back to surveys",
+    "valid": true
+  },
+  {
     "text": "Back to the catalogue",
     "valid": true
   },
@@ -1605,6 +1645,10 @@
   },
   {
     "text": "Bank transfer",
+    "valid": true
+  },
+  {
+    "text": "Based on {count, plural, one {# response} other {# responses}}",
     "valid": true
   },
   {
@@ -2292,6 +2336,10 @@
     "valid": true
   },
   {
+    "text": "Confidential — only the survey owner sees answers",
+    "valid": true
+  },
+  {
     "text": "Confirm",
     "valid": true
   },
@@ -2545,6 +2593,10 @@
   },
   {
     "text": "Course",
+    "valid": true
+  },
+  {
+    "text": "Course feedback",
     "valid": true
   },
   {
@@ -3121,6 +3173,10 @@
   },
   {
     "text": "Draft lesson plans for this subject offering will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Draft — not published",
     "valid": true
   },
   {
@@ -3972,6 +4028,18 @@
     "valid": true
   },
   {
+    "text": "For families",
+    "valid": true
+  },
+  {
+    "text": "For learners",
+    "valid": true
+  },
+  {
+    "text": "For staff",
+    "valid": true
+  },
+  {
     "text": "Form",
     "valid": true
   },
@@ -3985,6 +4053,10 @@
   },
   {
     "text": "Foster carer",
+    "valid": true
+  },
+  {
+    "text": "Free-text answers are summarised below; they are never listed.",
     "valid": true
   },
   {
@@ -4201,6 +4273,10 @@
   },
   {
     "text": "Hidden",
+    "valid": true
+  },
+  {
+    "text": "Hidden — fewer than {min, number} responses",
     "valid": true
   },
   {
@@ -5444,6 +5520,10 @@
     "valid": true
   },
   {
+    "text": "Mixed",
+    "valid": true
+  },
+  {
     "text": "Model {version}",
     "valid": true
   },
@@ -5552,6 +5632,10 @@
     "valid": true
   },
   {
+    "text": "Named",
+    "valid": true
+  },
+  {
     "text": "Nap",
     "valid": true
   },
@@ -5597,6 +5681,14 @@
   },
   {
     "text": "Needs the safeguarding switch below.",
+    "valid": true
+  },
+  {
+    "text": "Negative",
+    "valid": true
+  },
+  {
+    "text": "Neutral",
     "valid": true
   },
   {
@@ -6344,6 +6436,10 @@
     "valid": true
   },
   {
+    "text": "No results yet.",
+    "valid": true
+  },
+  {
     "text": "No risk scores to review.",
     "valid": true
   },
@@ -6436,6 +6532,10 @@
     "valid": true
   },
   {
+    "text": "No surveys you can see.",
+    "valid": true
+  },
+  {
     "text": "No syllabus topics are available for this subject offering.",
     "valid": true
   },
@@ -6457,6 +6557,10 @@
   },
   {
     "text": "No theme is configured for this institution.",
+    "valid": true
+  },
+  {
+    "text": "No theme summaries yet.",
     "valid": true
   },
   {
@@ -6816,6 +6920,10 @@
     "valid": true
   },
   {
+    "text": "Only the staff member and their manager see these results.",
+    "valid": true
+  },
+  {
     "text": "Only you (HYOK)",
     "valid": true
   },
@@ -6869,6 +6977,10 @@
   },
   {
     "text": "Open transcript",
+    "valid": true
+  },
+  {
+    "text": "Open {opens} to {closes}",
     "valid": true
   },
   {
@@ -7113,6 +7225,10 @@
   },
   {
     "text": "Parent reports",
+    "valid": true
+  },
+  {
+    "text": "Parent survey",
     "valid": true
   },
   {
@@ -7380,6 +7496,10 @@
     "valid": true
   },
   {
+    "text": "Positive",
+    "valid": true
+  },
+  {
     "text": "Post",
     "valid": true
   },
@@ -7601,6 +7721,10 @@
   },
   {
     "text": "Published by {person}",
+    "valid": true
+  },
+  {
+    "text": "Published on {date}",
     "valid": true
   },
   {
@@ -8073,6 +8197,10 @@
   },
   {
     "text": "Result pending",
+    "valid": true
+  },
+  {
+    "text": "Results",
     "valid": true
   },
   {
@@ -8652,6 +8780,10 @@
     "valid": true
   },
   {
+    "text": "See surveys, their questions and results. Small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
+    "valid": true
+  },
+  {
     "text": "See the audit log and compliance",
     "valid": true
   },
@@ -9076,6 +9208,10 @@
     "valid": true
   },
   {
+    "text": "Staff survey",
+    "valid": true
+  },
+  {
     "text": "Standard",
     "valid": true
   },
@@ -9308,6 +9444,14 @@
     "valid": true
   },
   {
+    "text": "Survey results and AI theme summaries.",
+    "valid": true
+  },
+  {
+    "text": "Surveys",
+    "valid": true
+  },
+  {
     "text": "Suspend",
     "valid": true
   },
@@ -9441,6 +9585,10 @@
   },
   {
     "text": "Teacher answer",
+    "valid": true
+  },
+  {
+    "text": "Teacher feedback",
     "valid": true
   },
   {
@@ -9769,6 +9917,10 @@
   },
   {
     "text": "Theme studio",
+    "valid": true
+  },
+  {
+    "text": "Themes",
     "valid": true
   },
   {
@@ -10784,6 +10936,10 @@
     "valid": true
   },
   {
+    "text": "Whole survey",
+    "valid": true
+  },
+  {
     "text": "Why this estimate",
     "valid": true
   },
@@ -11432,6 +11588,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# response} other {# responses}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# step} other {# steps}}",
     "valid": true
   },
@@ -11481,6 +11641,14 @@
   },
   {
     "text": "{count, plural, one {# अस्वीकृत} other {# अस्वीकृत}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# उत्तर} other {# उत्तर}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# उत्तर} other {# उत्तरों}} पर आधारित",
     "valid": true
   },
   {
@@ -11645,6 +11813,14 @@
   },
   {
     "text": "{count, plural, one {# படி} other {# படிகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பதிலின்} other {# பதில்களின்}} அடிப்படையில்",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பதில்} other {# பதில்கள்}}",
     "valid": true
   },
   {
@@ -11832,6 +12008,10 @@
     "valid": true
   },
   {
+    "text": "{date} को प्रकाशित",
+    "valid": true
+  },
+  {
     "text": "{date} को फिर संपर्क करें",
     "valid": true
   },
@@ -11941,6 +12121,10 @@
   },
   {
     "text": "{date} அன்று முடிகிறது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று வெளியிடப்பட்டது",
     "valid": true
   },
   {
@@ -12120,6 +12304,30 @@
     "valid": true
   },
   {
+    "text": "{label} ({count, plural, one {# mention} other {# mentions}})",
+    "valid": true
+  },
+  {
+    "text": "{label} ({count, plural, one {# उल्लेख} other {# उल्लेख}})",
+    "valid": true
+  },
+  {
+    "text": "{label} ({count, plural, one {# குறிப்பு} other {# குறிப்புகள்}})",
+    "valid": true
+  },
+  {
+    "text": "{label}: {count, plural, one {# answer} other {# answers}}",
+    "valid": true
+  },
+  {
+    "text": "{label}: {count, plural, one {# उत्तर} other {# उत्तर}}",
+    "valid": true
+  },
+  {
+    "text": "{label}: {count, plural, one {# பதில்} other {# பதில்கள்}}",
+    "valid": true
+  },
+  {
     "text": "{learner} — {test}",
     "valid": true
   },
@@ -12172,7 +12380,15 @@
     "valid": true
   },
   {
+    "text": "{max, number} में से औसत {average}",
+    "valid": true
+  },
+  {
     "text": "{max, number} இல் {used, number} முறை பயன்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{max, number} இல் சராசரி {average}",
     "valid": true
   },
   {
@@ -12356,7 +12572,15 @@
     "valid": true
   },
   {
+    "text": "{opens} से {closes} तक खुला",
+    "valid": true
+  },
+  {
     "text": "{opens} முதல் {closes} வரை",
+    "valid": true
+  },
+  {
+    "text": "{opens} முதல் {closes} வரை திறந்திருக்கும்",
     "valid": true
   },
   {
@@ -13340,6 +13564,10 @@
     "valid": true
   },
   {
+    "text": "अभिभावक सर्वेक्षण",
+    "valid": true
+  },
+  {
     "text": "अभियान",
     "valid": true
   },
@@ -13468,6 +13696,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई परिणाम नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई परिवार नहीं",
     "valid": true
   },
@@ -13557,6 +13789,10 @@
   },
   {
     "text": "अभी कोई विषय पेशकश नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई विषय सारांश नहीं।",
     "valid": true
   },
   {
@@ -14009,6 +14245,10 @@
   },
   {
     "text": "आपके देखने योग्य कोई पथ सलाह नहीं।",
+    "valid": true
+  },
+  {
+    "text": "आपके देखने योग्य कोई सर्वेक्षण नहीं।",
     "valid": true
   },
   {
@@ -15936,6 +16176,10 @@
     "valid": true
   },
   {
+    "text": "कोर्स प्रतिक्रिया",
+    "valid": true
+  },
+  {
     "text": "कौशल",
     "valid": true
   },
@@ -16172,7 +16416,15 @@
     "valid": true
   },
   {
+    "text": "गुमनाम — कोई नाम सहेजा नहीं जाता",
+    "valid": true
+  },
+  {
     "text": "गुरुवार",
+    "valid": true
+  },
+  {
+    "text": "गोपनीय — उत्तर केवल सर्वेक्षण स्वामी देखते हैं",
     "valid": true
   },
   {
@@ -16405,6 +16657,10 @@
   },
   {
     "text": "छात्रवृत्ति",
+    "valid": true
+  },
+  {
+    "text": "छिपा — {min, number} से कम उत्तर",
     "valid": true
   },
   {
@@ -16980,6 +17236,10 @@
     "valid": true
   },
   {
+    "text": "ड्राफ़्ट — प्रकाशित नहीं",
+    "valid": true
+  },
+  {
     "text": "ड्राफ़्ट — भेजा नहीं गया",
     "valid": true
   },
@@ -16993,6 +17253,10 @@
   },
   {
     "text": "तक",
+    "valid": true
+  },
+  {
+    "text": "तटस्थ",
     "valid": true
   },
   {
@@ -17344,6 +17608,10 @@
     "valid": true
   },
   {
+    "text": "नकारात्मक",
+    "valid": true
+  },
+  {
     "text": "नमूना फ़ील्ड",
     "valid": true
   },
@@ -17401,6 +17669,10 @@
   },
   {
     "text": "नाम या शिक्षार्थी संख्या से खोजें…",
+    "valid": true
+  },
+  {
+    "text": "नाम सहित",
     "valid": true
   },
   {
@@ -17729,6 +18001,10 @@
   },
   {
     "text": "परिवारों की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "परिवारों के लिए",
     "valid": true
   },
   {
@@ -18261,6 +18537,10 @@
   },
   {
     "text": "पूरा नाम विभाजित करें",
+    "valid": true
+  },
+  {
+    "text": "पूरा सर्वेक्षण",
     "valid": true
   },
   {
@@ -19636,6 +19916,10 @@
     "valid": true
   },
   {
+    "text": "मिश्रित",
+    "valid": true
+  },
+  {
     "text": "मीडिया आइटम",
     "valid": true
   },
@@ -19649,6 +19933,10 @@
   },
   {
     "text": "मीडिया साझा करना",
+    "valid": true
+  },
+  {
+    "text": "मुक्त-पाठ उत्तरों का सारांश नीचे है; उन्हें कभी सूचीबद्ध नहीं किया जाता।",
     "valid": true
   },
   {
@@ -19969,6 +20257,10 @@
   },
   {
     "text": "यूरोप (EU)",
+    "valid": true
+  },
+  {
+    "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
     "valid": true
   },
   {
@@ -20532,6 +20824,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थियों के लिए",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी",
     "valid": true
   },
@@ -20621,6 +20917,10 @@
   },
   {
     "text": "विषय पेशकश लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "विषय: {person}",
     "valid": true
   },
   {
@@ -20769,6 +21069,10 @@
   },
   {
     "text": "शिक्षक द्वारा निर्धारित पथ",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक प्रतिक्रिया",
     "valid": true
   },
   {
@@ -21316,6 +21620,10 @@
     "valid": true
   },
   {
+    "text": "सकारात्मक",
+    "valid": true
+  },
+  {
     "text": "सक्रिय",
     "valid": true
   },
@@ -21753,6 +22061,22 @@
   },
   {
     "text": "सर्वर का रखें",
+    "valid": true
+  },
+  {
+    "text": "सर्वेक्षण",
+    "valid": true
+  },
+  {
+    "text": "सर्वेक्षण परिणाम और AI विषय सारांश।",
+    "valid": true
+  },
+  {
+    "text": "सर्वेक्षण, उनके प्रश्न और परिणाम देखें। छोटे समूह छिपे रहते हैं ताकि किसी की पहचान न हो, और AI सारांश किसी को उद्धृत किए बिना विषय बताते हैं।",
+    "valid": true
+  },
+  {
+    "text": "सर्वेक्षणों पर वापस जाएँ",
     "valid": true
   },
   {
@@ -22232,6 +22556,10 @@
     "valid": true
   },
   {
+    "text": "स्टाफ़ के लिए",
+    "valid": true
+  },
+  {
     "text": "स्टाफ़ को नए सत्रों की बातचीत पढ़ने दें",
     "valid": true
   },
@@ -22245,6 +22573,10 @@
   },
   {
     "text": "स्टाफ़ सदस्य",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ़ सर्वेक्षण",
     "valid": true
   },
   {
@@ -22788,6 +23120,10 @@
     "valid": true
   },
   {
+    "text": "அநாமதேயம் — பெயர்கள் சேமிக்கப்படுவதில்லை",
+    "valid": true
+  },
+  {
     "text": "அந்த நபரே",
     "valid": true
   },
@@ -23209,6 +23545,10 @@
   },
   {
     "text": "ஆசிரியர் அமைப்புகள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் கருத்து",
     "valid": true
   },
   {
@@ -23832,6 +24172,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முடிவுகளை அந்தப் பணியாளரும் அவரது மேலாளரும் மட்டுமே பார்ப்பார்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மேலெழுதலைத் திரும்பப் பெற முடியவில்லை.",
     "valid": true
   },
@@ -24232,6 +24576,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் கருப்பொருள் சுருக்கங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் கற்பவர்கள் இல்லை",
     "valid": true
   },
@@ -24392,6 +24740,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் முடிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் முன்னேற்றம் பதிவுசெய்யப்படவில்லை.",
     "valid": true
   },
@@ -24473,6 +24825,10 @@
   },
   {
     "text": "இயல்புநிலைப் பதில் தரம்",
+    "valid": true
+  },
+  {
+    "text": "இரகசியம் — பதில்களைக் கருத்தாய்வு உரிமையாளர் மட்டுமே பார்ப்பார்",
     "valid": true
   },
   {
@@ -25224,6 +25580,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்மறை",
+    "valid": true
+  },
+  {
     "text": "எதுவும் இல்லை",
     "valid": true
   },
@@ -25776,6 +26136,10 @@
     "valid": true
   },
   {
+    "text": "கட்டற்ற உரைப் பதில்கள் கீழே சுருக்கப்பட்டுள்ளன; அவை ஒருபோதும் பட்டியலிடப்படாது.",
+    "valid": true
+  },
+  {
     "text": "கட்டாய மதிப்பு விடுபட்டுள்ளது.",
     "valid": true
   },
@@ -25876,7 +26240,27 @@
     "valid": true
   },
   {
+    "text": "கருத்தாய்வு முடிவுகள் மற்றும் AI கருப்பொருள் சுருக்கங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "கருத்தாய்வுகளுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "கருத்தாய்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "கருத்தாய்வுகள், அவற்றின் கேள்விகள் மற்றும் முடிவுகளைப் பாருங்கள். யாரையும் அடையாளம் காண முடியாதபடி சிறிய குழுக்கள் மறைக்கப்படும்; AI சுருக்கங்கள் யாரையும் மேற்கோள் காட்டாமல் கருப்பொருள்களை விவரிக்கும்.",
+    "valid": true
+  },
+  {
     "text": "கருத்து மட்டும்",
+    "valid": true
+  },
+  {
+    "text": "கருப்பொருள்கள்",
     "valid": true
   },
   {
@@ -25937,6 +26321,10 @@
   },
   {
     "text": "கற்பவர்களின் கட்டுப்படுத்தப்பட்ட தரவைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "கற்பவர்களுக்கு",
     "valid": true
   },
   {
@@ -26049,6 +26437,10 @@
   },
   {
     "text": "கலப்பு",
+    "valid": true
+  },
+  {
+    "text": "கலவை",
     "valid": true
   },
   {
@@ -26397,6 +26789,10 @@
   },
   {
     "text": "குடும்பங்களுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "குடும்பங்களுக்கு",
     "valid": true
   },
   {
@@ -28600,6 +28996,10 @@
     "valid": true
   },
   {
+    "text": "நடுநிலை",
+    "valid": true
+  },
+  {
     "text": "நடைபெறுகிறது",
     "valid": true
   },
@@ -28996,6 +29396,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் பார்க்கக்கூடிய கருத்தாய்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் பார்க்கக்கூடிய கற்பவர் பதிவுகள் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -29129,6 +29533,10 @@
   },
   {
     "text": "நேரில்",
+    "valid": true
+  },
+  {
+    "text": "நேர்மறை",
     "valid": true
   },
   {
@@ -29448,6 +29856,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் கருத்தாய்வு",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் குழந்தை",
     "valid": true
   },
@@ -29469,6 +29881,10 @@
   },
   {
     "text": "பணியாளர் முகப்பை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர்களுக்கு",
     "valid": true
   },
   {
@@ -29864,6 +30280,10 @@
     "valid": true
   },
   {
+    "text": "பற்றி: {person}",
+    "valid": true
+  },
+  {
     "text": "பற்று",
     "valid": true
   },
@@ -30077,6 +30497,10 @@
   },
   {
     "text": "பாடநெறிகள் மற்றும் அவற்றின் தொகுப்புகள், முன்பதிவுகளுடன் வரவிருக்கும் மற்றும் முந்தைய அமர்வுகள், ஒவ்வொரு கற்பவரின் தொகுப்புகள், நிலைத் தேர்வுகள் மற்றும் பயிற்சிக் கருத்துகளைப் பாருங்கள். AI கருத்து குறிக்கப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "பாடநெறிக் கருத்து",
     "valid": true
   },
   {
@@ -30360,6 +30784,10 @@
     "valid": true
   },
   {
+    "text": "பெயருடன்",
+    "valid": true
+  },
+  {
     "text": "பெயர்",
     "valid": true
   },
@@ -30433,6 +30861,10 @@
   },
   {
     "text": "பெற்றோர் அல்லது பாதுகாவலர்",
+    "valid": true
+  },
+  {
+    "text": "பெற்றோர் கருத்தாய்வு",
     "valid": true
   },
   {
@@ -30765,6 +31197,10 @@
   },
   {
     "text": "மறைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மறைக்கப்பட்டது — {min, number} க்கும் குறைவான பதில்கள்",
     "valid": true
   },
   {
@@ -31112,6 +31548,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுகள்",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள் இன்னும் வெளியிடப்படவில்லை",
     "valid": true
   },
@@ -31309,6 +31749,10 @@
   },
   {
     "text": "முழு வரிசை",
+    "valid": true
+  },
+  {
+    "text": "முழுக் கருத்தாய்வு",
     "valid": true
   },
   {
@@ -31825,6 +32269,10 @@
   },
   {
     "text": "வரைவு — மாணவருடன் பகிரப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "வரைவு — வெளியிடப்படவில்லை",
     "valid": true
   },
   {
