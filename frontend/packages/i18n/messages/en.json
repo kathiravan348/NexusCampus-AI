@@ -12403,6 +12403,322 @@
     "message": "View store orders",
     "description": "Permission description: View customer orders in the academy store."
   },
+  "m43.nav.title": {
+    "message": "Online store",
+    "description": "Navigation label for the online academy store module."
+  },
+  "m43.nav.summary": {
+    "message": "Products, coupons, orders and subscriptions.",
+    "description": "Short summary of the online store module in navigation."
+  },
+  "m43.page.intro": {
+    "message": "See what the store sells, its coupons, orders and subscriptions. Payments happen on the provider's page; card details never reach NexusCampus.",
+    "description": "Instruction under the online store page heading."
+  },
+  "m43.tabs.products": {
+    "message": "Products",
+    "description": "Tab label for store products."
+  },
+  "m43.tabs.coupons": {
+    "message": "Coupons",
+    "description": "Tab label for store coupons."
+  },
+  "m43.tabs.orders": {
+    "message": "Orders",
+    "description": "Tab label for store orders."
+  },
+  "m43.tabs.subscriptions": {
+    "message": "Subscriptions",
+    "description": "Tab label for store subscriptions."
+  },
+  "m43.tabs.affiliates": {
+    "message": "Affiliates",
+    "description": "Tab label for store affiliates."
+  },
+  "m43.products.unknown": {
+    "message": "Unknown product",
+    "description": "Shown when a store product cannot be found."
+  },
+  "m43.products.empty": {
+    "message": "No products yet.",
+    "description": "Empty state when the store has no products."
+  },
+  "m43.products.label": {
+    "message": "Products",
+    "description": "Accessible name of the product list."
+  },
+  "m43.products.aiCopy": {
+    "message": "AI-drafted copy",
+    "description": "Badge: the product text was drafted by AI."
+  },
+  "m43.products.was": {
+    "message": "was {price}",
+    "description": "Earlier price shown next to the current price."
+  },
+  "m43.products.monthly": {
+    "message": "Billed every month",
+    "description": "Subscription billing interval: monthly."
+  },
+  "m43.products.yearly": {
+    "message": "Billed every year",
+    "description": "Subscription billing interval: yearly."
+  },
+  "m43.products.trial": {
+    "message": "{days, plural, one {# day} other {# days}} free trial",
+    "description": "Length of a subscription's free trial."
+  },
+  "m43.products.items": {
+    "message": "{count, plural, one {Includes # item} other {Includes # items}}",
+    "description": "How many courses, packs or products a product includes."
+  },
+  "m43.products.publishedBy": {
+    "message": "Published by {person}",
+    "description": "Who published a product; a person publishes AI-drafted copy."
+  },
+  "m43.productKind.course": {
+    "message": "Course",
+    "description": "Product kind: a course."
+  },
+  "m43.productKind.sessionPack": {
+    "message": "Session pack",
+    "description": "Product kind: a pack of sessions."
+  },
+  "m43.productKind.bundle": {
+    "message": "Bundle",
+    "description": "Product kind: several products together."
+  },
+  "m43.productKind.subscription": {
+    "message": "Subscription",
+    "description": "Product kind: a recurring subscription."
+  },
+  "m43.productStatus.draft": {
+    "message": "Draft",
+    "description": "Product status: not on sale yet."
+  },
+  "m43.productStatus.published": {
+    "message": "Published",
+    "description": "Product status: on sale."
+  },
+  "m43.productStatus.archived": {
+    "message": "Archived",
+    "description": "Product status: no longer sold."
+  },
+  "m43.coupons.empty": {
+    "message": "No coupons yet.",
+    "description": "Empty state when there are no coupons."
+  },
+  "m43.coupons.label": {
+    "message": "Coupons",
+    "description": "Accessible name of the coupon list."
+  },
+  "m43.coupons.active": {
+    "message": "Active",
+    "description": "Coupon state: can be used."
+  },
+  "m43.coupons.inactive": {
+    "message": "Inactive",
+    "description": "Coupon state: cannot be used."
+  },
+  "m43.coupons.percent": {
+    "message": "{percent}% off",
+    "description": "Percentage discount of a coupon."
+  },
+  "m43.coupons.amount": {
+    "message": "{amount} off",
+    "description": "Fixed amount discount of a coupon."
+  },
+  "m43.coupons.allProducts": {
+    "message": "All products",
+    "description": "A coupon that applies to every product."
+  },
+  "m43.coupons.valid": {
+    "message": "Valid {from} to {until}",
+    "description": "Validity period of a coupon."
+  },
+  "m43.coupons.validFrom": {
+    "message": "Valid from {from}",
+    "description": "Start of a coupon without an end date."
+  },
+  "m43.coupons.used": {
+    "message": "Used {used, number} of {max, number} times",
+    "description": "How often a coupon was used of its limit."
+  },
+  "m43.coupons.usedNoLimit": {
+    "message": "Used {used, plural, one {# time} other {# times}} · no limit",
+    "description": "How often a coupon without a limit was used."
+  },
+  "m43.orders.lines": {
+    "message": "Order lines",
+    "description": "Accessible name of an order's line list."
+  },
+  "m43.orders.line": {
+    "message": "{product} × {quantity, number} at {price}",
+    "description": "One order line: product, quantity and unit price."
+  },
+  "m43.orders.lineDiscount": {
+    "message": "{amount} off",
+    "description": "Discount on one order line."
+  },
+  "m43.orders.subtotal": {
+    "message": "Subtotal",
+    "description": "Order sum before discount and tax."
+  },
+  "m43.orders.discount": {
+    "message": "Discount",
+    "description": "Order discount total."
+  },
+  "m43.orders.tax": {
+    "message": "Tax",
+    "description": "Order tax total."
+  },
+  "m43.orders.total": {
+    "message": "Total",
+    "description": "Order total to pay."
+  },
+  "m43.orders.coupon": {
+    "message": "Coupon {code}",
+    "description": "Coupon code used on an order."
+  },
+  "m43.orders.provider": {
+    "message": "Paid through {provider} · reference {reference}",
+    "description": "Payment provider and its payment reference (never card data)."
+  },
+  "m43.orders.noReference": {
+    "message": "none yet",
+    "description": "Shown when an order has no payment reference."
+  },
+  "m43.orders.paidAt": {
+    "message": "Paid {time}",
+    "description": "When an order was paid."
+  },
+  "m43.orders.empty": {
+    "message": "No orders yet.",
+    "description": "Empty state when there are no orders."
+  },
+  "m43.orders.label": {
+    "message": "Orders",
+    "description": "Accessible name of the order list."
+  },
+  "m43.orders.buyer": {
+    "message": "Buyer: {email}",
+    "description": "Buyer e-mail of an order (masked unless the viewer manages the store)."
+  },
+  "m43.orders.open": {
+    "message": "Show details",
+    "description": "Button that shows an order's lines and totals."
+  },
+  "m43.orders.hide": {
+    "message": "Hide details",
+    "description": "Button that hides an order's lines and totals."
+  },
+  "m43.orderStatus.pending": {
+    "message": "Waiting for payment",
+    "description": "Order status: not paid yet."
+  },
+  "m43.orderStatus.paid": {
+    "message": "Paid",
+    "description": "Order status: paid."
+  },
+  "m43.orderStatus.fulfilled": {
+    "message": "Fulfilled",
+    "description": "Order status: access given."
+  },
+  "m43.orderStatus.refunded": {
+    "message": "Refunded",
+    "description": "Order status: money returned."
+  },
+  "m43.orderStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Order status: cancelled."
+  },
+  "m43.orderStatus.failed": {
+    "message": "Payment failed",
+    "description": "Order status: payment failed."
+  },
+  "m43.subscriptions.empty": {
+    "message": "No subscriptions yet.",
+    "description": "Empty state when there are no subscriptions."
+  },
+  "m43.subscriptions.label": {
+    "message": "Subscriptions",
+    "description": "Accessible name of the subscription list."
+  },
+  "m43.subscriptions.period": {
+    "message": "Current period {start} to {end}",
+    "description": "Current billing period of a subscription."
+  },
+  "m43.subscriptions.cancels": {
+    "message": "Ends at the end of this period",
+    "description": "The subscription will not renew."
+  },
+  "m43.subscriptionStatus.trialing": {
+    "message": "Trial",
+    "description": "Subscription status: in its free trial."
+  },
+  "m43.subscriptionStatus.active": {
+    "message": "Active",
+    "description": "Subscription status: active."
+  },
+  "m43.subscriptionStatus.pastDue": {
+    "message": "Payment overdue",
+    "description": "Subscription status: renewal payment failed."
+  },
+  "m43.subscriptionStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Subscription status: cancelled."
+  },
+  "m43.subscriptionStatus.expired": {
+    "message": "Expired",
+    "description": "Subscription status: ended."
+  },
+  "m43.affiliates.empty": {
+    "message": "No affiliates yet.",
+    "description": "Empty state when there are no affiliates."
+  },
+  "m43.affiliates.label": {
+    "message": "Affiliates",
+    "description": "Accessible name of the affiliate list."
+  },
+  "m43.affiliates.meta": {
+    "message": "{code} · {percent}% commission · payouts to {email}",
+    "description": "Affiliate code, commission rate and masked payout e-mail."
+  },
+  "m43.affiliates.none": {
+    "message": "No sales through this affiliate yet.",
+    "description": "Shown when an affiliate has no conversions."
+  },
+  "m43.affiliates.conversions": {
+    "message": "Sales through this affiliate",
+    "description": "Accessible name of an affiliate's conversion list."
+  },
+  "m43.affiliates.commission": {
+    "message": "Commission {amount}",
+    "description": "Commission earned on one sale."
+  },
+  "m43.affiliateStatus.active": {
+    "message": "Active",
+    "description": "Affiliate status: active."
+  },
+  "m43.affiliateStatus.paused": {
+    "message": "Paused",
+    "description": "Affiliate status: paused."
+  },
+  "m43.conversionStatus.pending": {
+    "message": "Pending",
+    "description": "Commission status: waiting for approval."
+  },
+  "m43.conversionStatus.approved": {
+    "message": "Approved",
+    "description": "Commission status: approved."
+  },
+  "m43.conversionStatus.paid": {
+    "message": "Paid out",
+    "description": "Commission status: paid to the affiliate."
+  },
+  "m43.conversionStatus.reversed": {
+    "message": "Reversed",
+    "description": "Commission status: reversed after a refund."
+  },
   "m44.permission.surveyRead": {
     "message": "View surveys",
     "description": "Permission description: View surveys and their questions."

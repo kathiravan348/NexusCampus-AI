@@ -520,6 +520,10 @@
     "valid": true
   },
   {
+    "text": "AI द्वारा लिखा पाठ",
+    "valid": true
+  },
+  {
     "text": "AI प्रतिक्रिया",
     "valid": true
   },
@@ -680,6 +684,10 @@
     "valid": true
   },
   {
+    "text": "AI வரைந்த உரை",
+    "valid": true
+  },
+  {
     "text": "AI வரைவு",
     "valid": true
   },
@@ -689,6 +697,10 @@
   },
   {
     "text": "AI-assisted",
+    "valid": true
+  },
+  {
+    "text": "AI-drafted copy",
     "valid": true
   },
   {
@@ -1000,6 +1012,10 @@
     "valid": true
   },
   {
+    "text": "Affiliates",
+    "valid": true
+  },
+  {
     "text": "After close",
     "valid": true
   },
@@ -1057,6 +1073,10 @@
   },
   {
     "text": "All levels",
+    "valid": true
+  },
+  {
+    "text": "All products",
     "valid": true
   },
   {
@@ -1604,6 +1624,14 @@
     "valid": true
   },
   {
+    "text": "Billed every month",
+    "valid": true
+  },
+  {
+    "text": "Billed every year",
+    "valid": true
+  },
+  {
     "text": "Birth certificate",
     "valid": true
   },
@@ -1708,6 +1736,10 @@
     "valid": true
   },
   {
+    "text": "Bundle",
+    "valid": true
+  },
+  {
     "text": "Bundle approved for sending",
     "valid": true
   },
@@ -1717,6 +1749,10 @@
   },
   {
     "text": "Bundle discarded",
+    "valid": true
+  },
+  {
+    "text": "Buyer: {email}",
     "valid": true
   },
   {
@@ -2212,6 +2248,10 @@
     "valid": true
   },
   {
+    "text": "Commission {amount}",
+    "valid": true
+  },
+  {
     "text": "Communication",
     "valid": true
   },
@@ -2496,6 +2536,14 @@
     "valid": true
   },
   {
+    "text": "Coupon {code}",
+    "valid": true
+  },
+  {
+    "text": "Coupons",
+    "valid": true
+  },
+  {
     "text": "Course",
     "valid": true
   },
@@ -2617,6 +2665,10 @@
   },
   {
     "text": "Current loans",
+    "valid": true
+  },
+  {
+    "text": "Current period {start} to {end}",
     "valid": true
   },
   {
@@ -2945,6 +2997,10 @@
   },
   {
     "text": "Discontinued",
+    "valid": true
+  },
+  {
+    "text": "Discount",
     "valid": true
   },
   {
@@ -3317,6 +3373,10 @@
   },
   {
     "text": "Ended {time}",
+    "valid": true
+  },
+  {
+    "text": "Ends at the end of this period",
     "valid": true
   },
   {
@@ -3952,6 +4012,10 @@
     "valid": true
   },
   {
+    "text": "Fulfilled",
+    "valid": true
+  },
+  {
     "text": "Full name",
     "valid": true
   },
@@ -4141,6 +4205,10 @@
   },
   {
     "text": "Hide answers",
+    "valid": true
+  },
+  {
+    "text": "Hide details",
     "valid": true
   },
   {
@@ -5716,6 +5784,10 @@
     "valid": true
   },
   {
+    "text": "No affiliates yet.",
+    "valid": true
+  },
+  {
     "text": "No answers yet.",
     "valid": true
   },
@@ -5841,6 +5913,10 @@
   },
   {
     "text": "No copies on the shelves yet.",
+    "valid": true
+  },
+  {
+    "text": "No coupons yet.",
     "valid": true
   },
   {
@@ -6140,6 +6216,10 @@
     "valid": true
   },
   {
+    "text": "No orders yet.",
+    "valid": true
+  },
+  {
     "text": "No outcome frameworks yet",
     "valid": true
   },
@@ -6212,6 +6292,10 @@
     "valid": true
   },
   {
+    "text": "No products yet.",
+    "valid": true
+  },
+  {
     "text": "No programs yet",
     "valid": true
   },
@@ -6280,6 +6364,10 @@
     "valid": true
   },
   {
+    "text": "No sales through this affiliate yet.",
+    "valid": true
+  },
+  {
     "text": "No seats assigned.",
     "valid": true
   },
@@ -6333,6 +6421,10 @@
   },
   {
     "text": "No submissions yet",
+    "valid": true
+  },
+  {
+    "text": "No subscriptions yet.",
     "valid": true
   },
   {
@@ -6684,6 +6776,10 @@
     "valid": true
   },
   {
+    "text": "Online store",
+    "valid": true
+  },
+  {
     "text": "Online test could not be loaded.",
     "valid": true
   },
@@ -6813,6 +6909,14 @@
   },
   {
     "text": "Oral",
+    "valid": true
+  },
+  {
+    "text": "Order lines",
+    "valid": true
+  },
+  {
+    "text": "Orders",
     "valid": true
   },
   {
@@ -6984,6 +7088,18 @@
     "valid": true
   },
   {
+    "text": "Paid out",
+    "valid": true
+  },
+  {
+    "text": "Paid through {provider} · reference {reference}",
+    "valid": true
+  },
+  {
+    "text": "Paid {time}",
+    "valid": true
+  },
+  {
     "text": "Paper",
     "valid": true
   },
@@ -7052,7 +7168,19 @@
     "valid": true
   },
   {
+    "text": "Paused",
+    "valid": true
+  },
+  {
+    "text": "Payment failed",
+    "valid": true
+  },
+  {
     "text": "Payment method",
+    "valid": true
+  },
+  {
+    "text": "Payment overdue",
     "valid": true
   },
   {
@@ -7356,6 +7484,14 @@
     "valid": true
   },
   {
+    "text": "Products",
+    "valid": true
+  },
+  {
+    "text": "Products, coupons, orders and subscriptions.",
+    "valid": true
+  },
+  {
     "text": "Profile",
     "valid": true
   },
@@ -7461,6 +7597,10 @@
   },
   {
     "text": "Published",
+    "valid": true
+  },
+  {
+    "text": "Published by {person}",
     "valid": true
   },
   {
@@ -8264,6 +8404,10 @@
     "valid": true
   },
   {
+    "text": "Sales through this affiliate",
+    "valid": true
+  },
+  {
     "text": "Sample amount",
     "valid": true
   },
@@ -8524,6 +8668,10 @@
     "valid": true
   },
   {
+    "text": "See what the store sells, its coupons, orders and subscriptions. Payments happen on the provider's page; card details never reach NexusCampus.",
+    "valid": true
+  },
+  {
     "text": "See what this device still has to send, sync it, and manage the institution's devices and conflicts.",
     "valid": true
   },
@@ -8668,6 +8816,10 @@
     "valid": true
   },
   {
+    "text": "Session pack",
+    "valid": true
+  },
+  {
     "text": "Session packs",
     "valid": true
   },
@@ -8717,6 +8869,10 @@
   },
   {
     "text": "Show answers",
+    "valid": true
+  },
+  {
+    "text": "Show details",
     "valid": true
   },
   {
@@ -9084,6 +9240,18 @@
     "valid": true
   },
   {
+    "text": "Subscription",
+    "valid": true
+  },
+  {
+    "text": "Subscriptions",
+    "valid": true
+  },
+  {
+    "text": "Subtotal",
+    "valid": true
+  },
+  {
     "text": "Succeeded",
     "valid": true
   },
@@ -9253,6 +9421,10 @@
   },
   {
     "text": "Target date: {date}",
+    "valid": true
+  },
+  {
+    "text": "Tax",
     "valid": true
   },
   {
@@ -10084,6 +10256,10 @@
     "valid": true
   },
   {
+    "text": "Unknown product",
+    "valid": true
+  },
+  {
     "text": "Unknown programme",
     "valid": true
   },
@@ -10212,6 +10388,14 @@
     "valid": true
   },
   {
+    "text": "Used {used, number} of {max, number} times",
+    "valid": true
+  },
+  {
+    "text": "Used {used, plural, one {# time} other {# times}} · no limit",
+    "valid": true
+  },
+  {
     "text": "User",
     "valid": true
   },
@@ -10257,6 +10441,10 @@
   },
   {
     "text": "Valid rows",
+    "valid": true
+  },
+  {
+    "text": "Valid {from} to {until}",
     "valid": true
   },
   {
@@ -10465,6 +10653,10 @@
   },
   {
     "text": "Waiting for families",
+    "valid": true
+  },
+  {
+    "text": "Waiting for payment",
     "valid": true
   },
   {
@@ -10932,6 +11124,10 @@
     "valid": true
   },
   {
+    "text": "none yet",
+    "valid": true
+  },
+  {
     "text": "on-brand ({onBrand}) और brand-primary-text ({brandText}) अपडेट करें ताकि बटन और लिंक कंट्रास्ट जाँच पास करें।",
     "valid": true
   },
@@ -10980,7 +11176,23 @@
     "valid": true
   },
   {
+    "text": "was {price}",
+    "valid": true
+  },
+  {
     "text": "xAPI",
+    "valid": true
+  },
+  {
+    "text": "{amount} off",
+    "valid": true
+  },
+  {
+    "text": "{amount} छूट",
+    "valid": true
+  },
+  {
+    "text": "{amount} தள்ளுபடி",
     "valid": true
   },
   {
@@ -11041,6 +11253,18 @@
   },
   {
     "text": "{code} · {mode} · ஒரு அமர்வுக்கு {minutes, plural, one {# நிமிடம்} other {# நிமிடங்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{code} · {percent}% commission · payouts to {email}",
+    "valid": true
+  },
+  {
+    "text": "{code} · {percent}% कमीशन · भुगतान {email} पर",
+    "valid": true
+  },
+  {
+    "text": "{code} · {percent}% தரகு · கொடுப்பனவு {email} க்கு",
     "valid": true
   },
   {
@@ -11344,6 +11568,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# विषय} other {# विषय}}",
     "valid": true
   },
@@ -11361,6 +11589,10 @@
   },
   {
     "text": "{count, plural, one {# இழந்தது} other {# இழந்தவை}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# உருப்படி அடங்கும்} other {# உருப்படிகள் அடங்கும்}}",
     "valid": true
   },
   {
@@ -11469,6 +11701,10 @@
   },
   {
     "text": "{count, plural, one {Applied # text override} other {Applied # text overrides}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {Includes # item} other {Includes # items}}",
     "valid": true
   },
   {
@@ -11732,6 +11968,18 @@
     "valid": true
   },
   {
+    "text": "{days, plural, one {# day} other {# days}} free trial",
+    "valid": true
+  },
+  {
+    "text": "{days, plural, one {# दिन} other {# दिन}} का निःशुल्क ट्रायल",
+    "valid": true
+  },
+  {
+    "text": "{days, plural, one {# நாள்} other {# நாட்கள்}} இலவச சோதனை",
+    "valid": true
+  },
+  {
     "text": "{device} को मिटाने का अनुरोध किया गया।",
     "valid": true
   },
@@ -11792,7 +12040,15 @@
     "valid": true
   },
   {
+    "text": "{from} से {until} तक मान्य",
+    "valid": true
+  },
+  {
     "text": "{from} से मान्य",
+    "valid": true
+  },
+  {
+    "text": "{from} முதல் {until} வரை செல்லும்",
     "valid": true
   },
   {
@@ -11909,6 +12165,14 @@
   },
   {
     "text": "{marks} / {max}",
+    "valid": true
+  },
+  {
+    "text": "{max, number} में से {used, number} बार उपयोग",
+    "valid": true
+  },
+  {
+    "text": "{max, number} இல் {used, number} முறை பயன்படுத்தப்பட்டது",
     "valid": true
   },
   {
@@ -12148,7 +12412,19 @@
     "valid": true
   },
   {
+    "text": "{percent}% off",
+    "valid": true
+  },
+  {
+    "text": "{percent}% छूट",
+    "valid": true
+  },
+  {
     "text": "{percent}% पर उत्तीर्ण",
+    "valid": true
+  },
+  {
+    "text": "{percent}% தள்ளுபடி",
     "valid": true
   },
   {
@@ -12161,6 +12437,10 @@
   },
   {
     "text": "{person} द्वारा निर्णित · {time}",
+    "valid": true
+  },
+  {
+    "text": "{person} द्वारा प्रकाशित",
     "valid": true
   },
   {
@@ -12180,6 +12460,22 @@
     "valid": true
   },
   {
+    "text": "{person} வெளியிட்டார்",
+    "valid": true
+  },
+  {
+    "text": "{product} × {quantity, number} at {price}",
+    "valid": true
+  },
+  {
+    "text": "{product} × {quantity, number}, {price} प्रति",
+    "valid": true
+  },
+  {
+    "text": "{product} × {quantity, number}, ஒன்றுக்கு {price}",
+    "valid": true
+  },
+  {
     "text": "{promote} learners move up, {detain} stay in their level, {graduate} graduate, {transfer} leave and {skip} stay unchanged. You can roll back for 14 days.",
     "valid": true
   },
@@ -12189,6 +12485,14 @@
   },
   {
     "text": "{promote} கற்பவர்கள் அடுத்த நிலைக்குச் செல்வார்கள், {detain} அதே நிலையில் இருப்பார்கள், {graduate} பட்டம் பெறுவார்கள், {transfer} வெளியேறுவார்கள், {skip} மாறாமல் இருப்பார்கள். 14 நாட்கள் வரை திரும்பப் பெறலாம்.",
+    "valid": true
+  },
+  {
+    "text": "{provider} से भुगतान · संदर्भ {reference}",
+    "valid": true
+  },
+  {
+    "text": "{provider} வழியாகக் கட்டணம் · குறிப்பு {reference}",
     "valid": true
   },
   {
@@ -12356,6 +12660,10 @@
     "valid": true
   },
   {
+    "text": "{time} को भुगतान",
+    "valid": true
+  },
+  {
     "text": "{time} को शुरू हुआ",
     "valid": true
   },
@@ -12381,6 +12689,10 @@
   },
   {
     "text": "{time} அன்று சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} அன்று செலுத்தப்பட்டது",
     "valid": true
   },
   {
@@ -12473,6 +12785,14 @@
   },
   {
     "text": "{used, number} of {total, plural, one {# session} other {# sessions}} used",
+    "valid": true
+  },
+  {
+    "text": "{used, plural, one {# बार} other {# बार}} उपयोग · कोई सीमा नहीं",
+    "valid": true
+  },
+  {
+    "text": "{used, plural, one {# முறை} other {# முறை}} பயன்படுத்தப்பட்டது · வரம்பு இல்லை",
     "valid": true
   },
   {
@@ -12665,6 +12985,10 @@
   },
   {
     "text": "अज्ञात आवश्यकता",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात उत्पाद",
     "valid": true
   },
   {
@@ -13060,7 +13384,15 @@
     "valid": true
   },
   {
+    "text": "अभी कोई उत्पाद नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई ऑनलाइन परीक्षा नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई ऑर्डर नहीं।",
     "valid": true
   },
   {
@@ -13073,6 +13405,10 @@
   },
   {
     "text": "अभी कोई कार्यक्रम नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई कूपन नहीं।",
     "valid": true
   },
   {
@@ -13252,7 +13588,15 @@
     "valid": true
   },
   {
+    "text": "अभी कोई सदस्यता नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई समय-सारणी स्लॉट नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई सहयोगी नहीं।",
     "valid": true
   },
   {
@@ -13293,6 +13637,10 @@
   },
   {
     "text": "अभी दक्षता का कोई रिकॉर्ड नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी नहीं",
     "valid": true
   },
   {
@@ -13920,6 +14268,10 @@
     "valid": true
   },
   {
+    "text": "इस अवधि के अंत में समाप्त होगी",
+    "valid": true
+  },
+  {
     "text": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
     "valid": true
   },
@@ -14188,6 +14540,14 @@
     "valid": true
   },
   {
+    "text": "इस सहयोगी से अभी कोई बिक्री नहीं।",
+    "valid": true
+  },
+  {
+    "text": "इस सहयोगी से बिक्री",
+    "valid": true
+  },
+  {
     "text": "इस सामग्री से कोई फ़ाइल जुड़ी नहीं है।",
     "valid": true
   },
@@ -14332,6 +14692,14 @@
     "valid": true
   },
   {
+    "text": "उत्पाद",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद, कूपन, ऑर्डर और सदस्यताएँ।",
+    "valid": true
+  },
+  {
     "text": "उद्देश्य",
     "valid": true
   },
@@ -14357,6 +14725,10 @@
   },
   {
     "text": "उन्होंने क्या किया",
+    "valid": true
+  },
+  {
+    "text": "उप-योग",
     "valid": true
   },
   {
@@ -14680,6 +15052,10 @@
     "valid": true
   },
   {
+    "text": "ऑनलाइन स्टोर",
+    "valid": true
+  },
+  {
     "text": "ऑफ़लाइन",
     "valid": true
   },
@@ -14693,6 +15069,14 @@
   },
   {
     "text": "ऑफ़लाइन — कनेक्शन लौटने तक रसीद सिंक होने की प्रतीक्षा में रहेगी।",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर पंक्तियाँ",
     "valid": true
   },
   {
@@ -14861,6 +15245,14 @@
   },
   {
     "text": "कमज़ोर विषय योजनाएँ",
+    "valid": true
+  },
+  {
+    "text": "कमीशन {amount}",
+    "valid": true
+  },
+  {
+    "text": "कर",
     "valid": true
   },
   {
@@ -15141,6 +15533,14 @@
   },
   {
     "text": "कुल सक्रिय",
+    "valid": true
+  },
+  {
+    "text": "कूपन",
+    "valid": true
+  },
+  {
+    "text": "कूपन {code}",
     "valid": true
   },
   {
@@ -15636,6 +16036,10 @@
     "valid": true
   },
   {
+    "text": "खरीदार: {email}",
+    "valid": true
+  },
+  {
     "text": "ख़ारिज",
     "valid": true
   },
@@ -16025,6 +16429,10 @@
   },
   {
     "text": "छुट्टी जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "छूट",
     "valid": true
   },
   {
@@ -16824,6 +17232,10 @@
     "valid": true
   },
   {
+    "text": "देखें कि स्टोर क्या बेचता है, उसके कूपन, ऑर्डर और सदस्यताएँ। भुगतान प्रदाता के पेज पर होता है; कार्ड विवरण कभी NexusCampus तक नहीं पहुँचते।",
+    "valid": true
+  },
+  {
     "text": "देय {date}",
     "valid": true
   },
@@ -17433,6 +17845,10 @@
   },
   {
     "text": "पहला पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "पहले {price}",
     "valid": true
   },
   {
@@ -18540,6 +18956,10 @@
     "valid": true
   },
   {
+    "text": "बंडल",
+    "valid": true
+  },
+  {
     "text": "बंडल {id} की समीक्षा करें",
     "valid": true
   },
@@ -18924,6 +19344,10 @@
     "valid": true
   },
   {
+    "text": "भुगतान की प्रतीक्षा",
+    "valid": true
+  },
+  {
     "text": "भुगतान के लिए कोई खुला चालान उपलब्ध नहीं है।",
     "valid": true
   },
@@ -18933,6 +19357,10 @@
   },
   {
     "text": "भुगतान पूर्ण",
+    "valid": true
+  },
+  {
+    "text": "भुगतान बकाया",
     "valid": true
   },
   {
@@ -18949,6 +19377,14 @@
   },
   {
     "text": "भुगतान लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "भुगतान विफल",
+    "valid": true
+  },
+  {
+    "text": "भुगतान हुआ",
     "valid": true
   },
   {
@@ -19704,6 +20140,10 @@
     "valid": true
   },
   {
+    "text": "रुका हुआ",
+    "valid": true
+  },
+  {
     "text": "रुब्रिक स्कोर",
     "valid": true
   },
@@ -19948,6 +20388,10 @@
     "valid": true
   },
   {
+    "text": "वर्तमान अवधि {start} से {end}",
+    "valid": true
+  },
+  {
     "text": "वर्तमान उत्तर: {answer}",
     "valid": true
   },
@@ -20137,6 +20581,14 @@
   },
   {
     "text": "विवरण",
+    "valid": true
+  },
+  {
+    "text": "विवरण छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "विवरण दिखाएँ",
     "valid": true
   },
   {
@@ -20972,6 +21424,14 @@
     "valid": true
   },
   {
+    "text": "सदस्यता",
+    "valid": true
+  },
+  {
+    "text": "सदस्यताएँ",
+    "valid": true
+  },
+  {
     "text": "सप्ताह",
     "valid": true
   },
@@ -21005,6 +21465,10 @@
   },
   {
     "text": "सभी आयु",
+    "valid": true
+  },
+  {
+    "text": "सभी उत्पाद",
     "valid": true
   },
   {
@@ -21309,6 +21773,10 @@
   },
   {
     "text": "सहमतियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "सहयोगी",
     "valid": true
   },
   {
@@ -21988,11 +22456,19 @@
     "valid": true
   },
   {
+    "text": "हर महीने बिल",
+    "valid": true
+  },
+  {
     "text": "हर विकल्प को एक अलग मान्य कुंजी और कम से कम एक लेबल दें। कम से कम एक विकल्प जोड़ें।",
     "valid": true
   },
   {
     "text": "हर शिक्षार्थी के लिए अगले वर्ष की कक्षा तय करें। पुष्टि करने तक कुछ नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "हर साल बिल",
     "valid": true
   },
   {
@@ -22093,6 +22569,10 @@
   },
   {
     "text": "ஃபேவிகான் URL",
+    "valid": true
+  },
+  {
+    "text": "அங்காடி விற்பவை, அதன் கூப்பன்கள், ஆர்டர்கள் மற்றும் சந்தாக்களைப் பாருங்கள். பணம் செலுத்துதல் வழங்குநரின் பக்கத்தில் நடக்கும்; அட்டை விவரங்கள் NexusCampus-ஐ ஒருபோதும் அடையாது.",
     "valid": true
   },
   {
@@ -22464,6 +22944,10 @@
     "valid": true
   },
   {
+    "text": "அமர்வுத் தொகுப்பு",
+    "valid": true
+  },
+  {
     "text": "அமர்வுத் தொகுப்புகள்",
     "valid": true
   },
@@ -22549,6 +23033,10 @@
   },
   {
     "text": "அறியப்படாத பாடம்",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத பொருள்",
     "valid": true
   },
   {
@@ -22924,6 +23412,14 @@
     "valid": true
   },
   {
+    "text": "ஆர்டர் வரிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர்கள்",
+    "valid": true
+  },
+  {
     "text": "ஆலோசனைப் பரிந்துரை",
     "valid": true
   },
@@ -23048,6 +23544,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பாளர்கள்",
+    "valid": true
+  },
+  {
     "text": "இணைப்பு",
     "valid": true
   },
@@ -23057,6 +23557,10 @@
   },
   {
     "text": "இணைப்பை நகலெடுக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இணைய அங்காடி",
     "valid": true
   },
   {
@@ -23185,6 +23689,14 @@
   },
   {
     "text": "இந்த இடர் மதிப்பெண்ணுடன் இணை",
+    "valid": true
+  },
+  {
+    "text": "இந்த இணைப்பாளர் மூலம் இன்னும் விற்பனை இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இணைப்பாளர் மூலம் விற்பனை",
     "valid": true
   },
   {
@@ -23432,6 +23944,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் காலத்தின் முடிவில் முடியும்",
+    "valid": true
+  },
+  {
     "text": "இந்தக் காலத்தில் பயன்பாடு பதிவாகவில்லை.",
     "valid": true
   },
@@ -23652,7 +24168,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் ஆர்டர்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் இணக்கத் தொகுப்பு எதுவும் பொருந்தவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் இணைப்பாளர்கள் இல்லை.",
     "valid": true
   },
   {
@@ -23665,6 +24189,10 @@
   },
   {
     "text": "இன்னும் இலக்குகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் இல்லை",
     "valid": true
   },
   {
@@ -23737,6 +24265,14 @@
   },
   {
     "text": "இன்னும் குடும்பங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் கூப்பன்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் சந்தாக்கள் இல்லை.",
     "valid": true
   },
   {
@@ -23841,6 +24377,10 @@
   },
   {
     "text": "இன்னும் புகைப்படங்கள் அல்லது வீடியோக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பொருட்கள் இல்லை.",
     "valid": true
   },
   {
@@ -24744,6 +25284,10 @@
     "valid": true
   },
   {
+    "text": "எல்லாப் பொருட்களும்",
+    "valid": true
+  },
+  {
     "text": "எளிமை",
     "valid": true
   },
@@ -25032,6 +25576,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு ஆண்டும் கட்டணம்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு கற்பவருக்கும் அடுத்த ஆண்டு வகுப்பைத் திட்டமிடுங்கள். நீங்கள் உறுதிசெய்யும் வரை எதுவும் மாறாது.",
     "valid": true
   },
@@ -25045,6 +25593,10 @@
   },
   {
     "text": "ஒவ்வொரு செயல்பாட்டிற்கும் தலைப்பும் சரியான நேர அளவும் உள்ளதா எனச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு மாதமும் கட்டணம்",
     "valid": true
   },
   {
@@ -25168,6 +25720,10 @@
     "valid": true
   },
   {
+    "text": "கட்டணத்திற்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "கட்டணத்தில் சேர்க்கப்பட்டது",
     "valid": true
   },
@@ -25201,6 +25757,14 @@
   },
   {
     "text": "கட்டணம் செலுத்த திறந்த பட்டியல்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "கட்டணம் தோல்வி",
+    "valid": true
+  },
+  {
+    "text": "கட்டணம் நிலுவையில்",
     "valid": true
   },
   {
@@ -26084,6 +26648,18 @@
     "valid": true
   },
   {
+    "text": "கூட்டுத்தொகை",
+    "valid": true
+  },
+  {
+    "text": "கூப்பன் {code}",
+    "valid": true
+  },
+  {
+    "text": "கூப்பன்கள்",
+    "valid": true
+  },
+  {
     "text": "கெடு",
     "valid": true
   },
@@ -26221,6 +26797,14 @@
   },
   {
     "text": "சதவீதம்",
+    "valid": true
+  },
+  {
+    "text": "சந்தா",
+    "valid": true
+  },
+  {
+    "text": "சந்தாக்கள்",
     "valid": true
   },
   {
@@ -26545,6 +27129,10 @@
   },
   {
     "text": "செயலில்",
+    "valid": true
+  },
+  {
+    "text": "செயலில் இல்லை",
     "valid": true
   },
   {
@@ -27060,6 +27648,10 @@
     "valid": true
   },
   {
+    "text": "தரகு {amount}",
+    "valid": true
+  },
+  {
     "text": "தரநிலை",
     "valid": true
   },
@@ -27136,6 +27728,10 @@
     "valid": true
   },
   {
+    "text": "தற்போதைய காலம் {start} முதல் {end} வரை",
+    "valid": true
+  },
+  {
     "text": "தற்போதைய திட்டம்",
     "valid": true
   },
@@ -27205,6 +27801,10 @@
   },
   {
     "text": "தளவமைப்பு அடர்த்தி",
+    "valid": true
+  },
+  {
+    "text": "தள்ளுபடி",
     "valid": true
   },
   {
@@ -28241,6 +28841,10 @@
   },
   {
     "text": "நிறைவுச் சான்றிதழ்",
+    "valid": true
+  },
+  {
+    "text": "நிறைவேற்றப்பட்டது",
     "valid": true
   },
   {
@@ -29872,6 +30476,14 @@
     "valid": true
   },
   {
+    "text": "பொருட்கள்",
+    "valid": true
+  },
+  {
+    "text": "பொருட்கள், கூப்பன்கள், ஆர்டர்கள் மற்றும் சந்தாக்கள்.",
+    "valid": true
+  },
+  {
     "text": "பொருத்தப்பட்டது",
     "valid": true
   },
@@ -30316,6 +30928,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றியமைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மாற்று",
     "valid": true
   },
@@ -30641,6 +31257,10 @@
   },
   {
     "text": "முன்பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "முன்பு {price}",
     "valid": true
   },
   {
@@ -31060,6 +31680,10 @@
     "valid": true
   },
   {
+    "text": "வரி",
+    "valid": true
+  },
+  {
     "text": "வரி {ordinal}",
     "valid": true
   },
@@ -31341,6 +31965,10 @@
   },
   {
     "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வாங்குபவர்: {email}",
     "valid": true
   },
   {
