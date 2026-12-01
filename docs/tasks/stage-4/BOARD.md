@@ -6,7 +6,7 @@
 > Lanes: **A** UI/theme/text · **B** contracts/mocks · **C** screens · **D** backend / deploy.
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
 
-**Step:** design (D87; `docs/PLAN.md` → Stage 4) · **Modules:** M29–M46, M91 ·
+**Step:** build (frozen D96; design D87; `docs/PLAN.md` → Stage 4) · **Modules:** M29–M46, M91 ·
 **Module list and order:** approved by the Owner 2026-11-26 (D88).
 
 | ID | Title | Lane | Status | Owner | Depends on |
@@ -80,4 +80,27 @@
 | NEX-243 | M44 Surveys & feedback: surveys, suppressed results, AI theme summaries (staff read, D95) | C | done | Claude | 225, 242 |
 | NEX-244 | M45 Credentials & badges: templates, issued, own and children's credentials, code check (read, D95) | C | done | Claude | 225, 243 |
 | NEX-245 | Stage 4 review build: walkthrough per persona × institution type, Playwright smoke | C | done | Claude | 226–244 |
-| NEX-246 | Stage 4 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 245 |
+| NEX-246 | Stage 4 freeze (planner + Owner); build tasks planned at the freeze | — | done | Claude | 245 |
+| NEX-280 | Build: Stage 4 access goes real + DB + API for M29 curriculum and lesson planning | D | planned | — | 246 |
+| NEX-281 | Build: DB + API for M30 course spaces, modules, items, progress, discussions | D | planned | — | 280 |
+| NEX-282 | Build: DB + API for M31 content items, assets, lesson blocks, accessibility checks, publish | D | draft | — | 281 |
+| NEX-283 | Build: DB + API for M32 assignments, submissions, feedback, AI marking suggestions, peer reviews | D | draft | — | 282 |
+| NEX-284 | Build: DB + API for M33 question banks, online tests, attempts, responses, item statistics (offline replay) | D | draft | — | 282 |
+| NEX-285 | Build: DB + API for M34 proctoring sessions, flags and identity decisions (no biometric data) | D | draft | — | 284 |
+| NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and sessions (AI via M11, consent A-3) | D | draft | — | 280, 281 |
+| NEX-287 | Build: DB + API for M36 live classes, recordings and AI summaries (demo provider) | D | draft | — | 281 |
+| NEX-288 | Build: DB + API for M37 early years diary and M38 inclusion support plans | D | draft | — | 280 |
+| NEX-289 | Build: DB + API for M91 media, consent and portfolios (S3 storage) | D | draft | — | 288 |
+| NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families) | D | draft | — | 283, 284 |
+| NEX-291 | Write contracts + mocks: M39 loans and holds, M40 doubts and plan sharing, M41 bookings and purchases (D94) | B | draft | — | 246 |
+| NEX-292 | Write contracts + mocks: M42 registration decisions, M43 publish and refunds, M44 answering surveys, M45 issue / revoke / share (D95) | B | draft | — | 291 |
+| NEX-293 | Screens: M39–M41 writes (D94) | C | draft | — | 291 |
+| NEX-294 | Screens: M42–M45 writes, learner / family survey view (D95) | C | draft | — | 292, 293 |
+| NEX-295 | Build: DB + API for M39 library and M40 test prep | D | draft | — | 291, 280 |
+| NEX-296 | Build: DB + API for M41 session courses and M43 store (payment provider demo, D87 rule 1) | D | draft | — | 292, 295 |
+| NEX-297 | Build: DB + API for M42 higher-ed, M44 surveys and M45 credentials (signing keys in OpenBao) | D | draft | — | 292, 296 |
+| NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297 |
+| NEX-299 | Stage 4 contract parity: API responses match the frozen contracts | D | draft | — | 298 |
+| NEX-300 | Switch Stage 4 screens to real data: M29–M36 | C | draft | — | 299 |
+| NEX-301 | Switch Stage 4 screens to real data: M37–M46, M91 | C | draft | — | 299, 300, 293, 294 |
+| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 301 |

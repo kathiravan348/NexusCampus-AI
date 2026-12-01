@@ -62,7 +62,7 @@ in Tamil (D42); the Group exercises inherited/locked themes and text overrides.
 | 2. Data layer | 259 Stage 4 access (mock only) · 220, 221, 257, 258 fixtures for the 5 demo tenants and the Group · 222–225 MSW handlers + services | Demo courses, content, homework, tests, diaries, library and credentials served through MSW |
 | 3. Screens | 226–244: one task per module (M29, M30, M31, M32, M33, M34, M35, M36, M37, M38, M91, M46, M39, M40, M41, M42, M43, M44, M45) with its offline level and its AI helper mocked behind M11 | Every Stage 4 screen clickable in demo mode, per persona and institution type |
 | 4. Review | 245 review build + walkthrough · 246 freeze | Frozen Stage 4 scope; build tasks planned at the freeze |
-| 5. Build, harden & release | planned at the freeze (DB + API per module group, provider adapters when the Owner supplies accounts, seed, parity, real data, AI evaluations, release) | Stage 4 released |
+| 5. Build, harden & release | 280–302 (D96): DB + API per module group, M39–M45 writes (D94, D95), seed, parity, real data, harden & release; provider adapters when the Owner supplies accounts | Stage 4 released |
 
 ## Stage 2 — Nexus Control & delivery (outline; detail at Stage 1 freeze)
 Prototype `apps/control`: accounts → plans and quotes → SaaS provisioning → billing and metering → licence files →
