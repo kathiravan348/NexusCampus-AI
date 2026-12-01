@@ -12099,6 +12099,298 @@
     "message": "View degree audits",
     "description": "Permission description: View a learner's progress against degree requirements."
   },
+  "m42.nav.title": {
+    "message": "Academics",
+    "description": "Navigation label for the higher-ed academics module."
+  },
+  "m42.nav.summary": {
+    "message": "Credit rules, elective registration, degree audits and theses.",
+    "description": "Short summary of the higher-ed academics module in navigation."
+  },
+  "m42.page.intro": {
+    "message": "Follow programme credit rules, elective requests, each learner's degree audit, thesis supervision and AI path advice. AI advice is labelled and never registers anyone.",
+    "description": "Instruction under the academics page heading."
+  },
+  "m42.tabs.requirements": {
+    "message": "Requirements",
+    "description": "Tab label for programme credit rules."
+  },
+  "m42.tabs.registration": {
+    "message": "Registration",
+    "description": "Tab label for elective registration windows."
+  },
+  "m42.tabs.learners": {
+    "message": "Learners",
+    "description": "Tab label for each learner's degree progress."
+  },
+  "m42.subjects.unknown": {
+    "message": "Unknown subject",
+    "description": "Shown when a subject cannot be found."
+  },
+  "m42.requirements.empty": {
+    "message": "No credit rules yet.",
+    "description": "Empty state when there are no programme credit rules."
+  },
+  "m42.requirements.label": {
+    "message": "Credit rules",
+    "description": "Accessible name of the list of programme credit rules."
+  },
+  "m42.requirements.unknownProgram": {
+    "message": "Unknown programme",
+    "description": "Shown when a programme cannot be found."
+  },
+  "m42.requirements.unknown": {
+    "message": "Unknown requirement",
+    "description": "Shown when a credit rule cannot be found."
+  },
+  "m42.requirements.atLeast": {
+    "message": "At least {min} {system}",
+    "description": "Minimum credits of a rule without a maximum, with the credit system."
+  },
+  "m42.requirements.range": {
+    "message": "{min}–{max} {system}",
+    "description": "Credit range of a rule, with the credit system."
+  },
+  "m42.category.core": {
+    "message": "Core",
+    "description": "Requirement category: compulsory subjects."
+  },
+  "m42.category.elective": {
+    "message": "Elective",
+    "description": "Requirement category: chosen within the programme."
+  },
+  "m42.category.openElective": {
+    "message": "Open elective",
+    "description": "Requirement category: chosen from any programme."
+  },
+  "m42.category.abilityEnhancement": {
+    "message": "Ability enhancement",
+    "description": "Requirement category: ability enhancement courses (CBCS)."
+  },
+  "m42.category.skill": {
+    "message": "Skill",
+    "description": "Requirement category: skill courses."
+  },
+  "m42.category.project": {
+    "message": "Project",
+    "description": "Requirement category: project or capstone."
+  },
+  "m42.category.other": {
+    "message": "Other",
+    "description": "Requirement category: anything else."
+  },
+  "m42.creditSystem.cbcs": {
+    "message": "CBCS credits",
+    "description": "Credit system: choice based credit system."
+  },
+  "m42.creditSystem.ects": {
+    "message": "ECTS credits",
+    "description": "Credit system: European credit transfer system."
+  },
+  "m42.creditSystem.semesterHours": {
+    "message": "semester hours",
+    "description": "Credit system: semester hours (lower case, follows a number)."
+  },
+  "m42.creditSystem.custom": {
+    "message": "credits",
+    "description": "Credit system: the institution's own credits (lower case, follows a number)."
+  },
+  "m42.windows.back": {
+    "message": "Back to windows",
+    "description": "Button that returns from a window's requests to the list."
+  },
+  "m42.windows.dates": {
+    "message": "{opens} to {closes}",
+    "description": "Opening and closing time of a registration window."
+  },
+  "m42.windows.empty": {
+    "message": "No registration windows yet.",
+    "description": "Empty state when there are no registration windows."
+  },
+  "m42.windows.label": {
+    "message": "Registration windows",
+    "description": "Accessible name of the registration window list."
+  },
+  "m42.windows.credits": {
+    "message": "{min}–{max} credits per learner",
+    "description": "Credit range a learner may register in a window."
+  },
+  "m42.windows.open": {
+    "message": "View requests",
+    "description": "Button that opens a window's elective requests."
+  },
+  "m42.windowStatus.draft": {
+    "message": "Draft",
+    "description": "Window status: not yet published."
+  },
+  "m42.windowStatus.open": {
+    "message": "Open",
+    "description": "Window status: learners can register."
+  },
+  "m42.windowStatus.closed": {
+    "message": "Closed",
+    "description": "Window status: registration ended."
+  },
+  "m42.requests.empty": {
+    "message": "No requests in this window.",
+    "description": "Shown when a window has no elective requests."
+  },
+  "m42.requests.label": {
+    "message": "Elective requests",
+    "description": "Accessible name of a window's request list."
+  },
+  "m42.requests.submitted": {
+    "message": "Submitted {time}",
+    "description": "When a learner submitted an elective request."
+  },
+  "m42.requests.decided": {
+    "message": "Decided by {person}, {time}",
+    "description": "Who decided an elective request and when."
+  },
+  "m42.requestStatus.submitted": {
+    "message": "Submitted",
+    "description": "Request status: waiting for a decision."
+  },
+  "m42.requestStatus.confirmed": {
+    "message": "Confirmed",
+    "description": "Request status: places confirmed."
+  },
+  "m42.requestStatus.waitlisted": {
+    "message": "Waitlisted",
+    "description": "Request status: on the waiting list."
+  },
+  "m42.requestStatus.rejected": {
+    "message": "Not accepted",
+    "description": "Request status: not accepted."
+  },
+  "m42.requestStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Request status: withdrawn by the learner."
+  },
+  "m42.learners.empty": {
+    "message": "No learner has an audit, thesis or advice yet.",
+    "description": "Empty state of the learners tab."
+  },
+  "m42.audit.title": {
+    "message": "Degree audit",
+    "description": "Heading of a learner's degree audit."
+  },
+  "m42.audit.empty": {
+    "message": "No degree audit yet.",
+    "description": "Shown when a learner has no degree audit."
+  },
+  "m42.audit.credits": {
+    "message": "{earned} of {required} credits earned",
+    "description": "Credits a learner earned of those required."
+  },
+  "m42.audit.gpa": {
+    "message": "GPA {gpa} of {scale, number}",
+    "description": "Grade point average and its scale."
+  },
+  "m42.audit.ruleCredits": {
+    "message": "{earned} of {required}",
+    "description": "Credits earned of those required for one rule."
+  },
+  "m42.audit.met": {
+    "message": "Met",
+    "description": "Badge: a credit rule is satisfied."
+  },
+  "m42.audit.notMet": {
+    "message": "Not met",
+    "description": "Badge: a credit rule is not yet satisfied."
+  },
+  "m42.audit.eligible": {
+    "message": "Eligible to graduate — a person confirms graduation",
+    "description": "Audit result: every rule met; a person still confirms."
+  },
+  "m42.audit.notEligible": {
+    "message": "Not yet eligible to graduate",
+    "description": "Audit result: rules or credits missing."
+  },
+  "m42.audit.computed": {
+    "message": "Calculated on {date}",
+    "description": "Date the degree audit was calculated."
+  },
+  "m42.theses.title": {
+    "message": "Theses",
+    "description": "Heading of a learner's theses."
+  },
+  "m42.theses.empty": {
+    "message": "No theses.",
+    "description": "Shown when a learner has no thesis."
+  },
+  "m42.theses.supervisors": {
+    "message": "Supervisors: {names}",
+    "description": "Names of a thesis's supervisors."
+  },
+  "m42.theses.examiner": {
+    "message": "External examiner: {name}",
+    "description": "Name of a thesis's external examiner."
+  },
+  "m42.theses.done": {
+    "message": "{name} — done on {date}",
+    "description": "A completed thesis milestone and its date."
+  },
+  "m42.theses.due": {
+    "message": "{name} — due on {date}",
+    "description": "An open thesis milestone and its due date."
+  },
+  "m42.thesisStage.proposal": {
+    "message": "Proposal",
+    "description": "Thesis stage: proposal."
+  },
+  "m42.thesisStage.inProgress": {
+    "message": "In progress",
+    "description": "Thesis stage: research under way."
+  },
+  "m42.thesisStage.submitted": {
+    "message": "Submitted",
+    "description": "Thesis stage: submitted."
+  },
+  "m42.thesisStage.underExamination": {
+    "message": "Under examination",
+    "description": "Thesis stage: with the examiners."
+  },
+  "m42.thesisStage.revisions": {
+    "message": "Revisions",
+    "description": "Thesis stage: changes requested."
+  },
+  "m42.thesisStage.accepted": {
+    "message": "Accepted",
+    "description": "Thesis stage: accepted."
+  },
+  "m42.thesisStage.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Thesis stage: withdrawn."
+  },
+  "m42.advice.title": {
+    "message": "Path advice",
+    "description": "Heading of a learner's AI degree-path advice."
+  },
+  "m42.advice.note": {
+    "message": "An advisor reviews AI advice. It never registers a learner.",
+    "description": "Explains that AI path advice is reviewed and never acts."
+  },
+  "m42.advice.empty": {
+    "message": "No path advice you can see.",
+    "description": "Shown when a learner has no visible advice."
+  },
+  "m42.advice.ai": {
+    "message": "AI advice",
+    "description": "Label on degree-path advice written by AI."
+  },
+  "m42.advice.reviewed": {
+    "message": "Reviewed by an advisor on {date}",
+    "description": "Date an advisor reviewed AI path advice."
+  },
+  "m42.advice.draft": {
+    "message": "Draft — not reviewed",
+    "description": "AI path advice no advisor has reviewed yet."
+  },
+  "m42.advice.warnings": {
+    "message": "Warnings",
+    "description": "Accessible name of the warnings in AI path advice."
+  },
   "m43.permission.storeRead": {
     "message": "View the academy store",
     "description": "Permission description: View the academy store catalogue."
