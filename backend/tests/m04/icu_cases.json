@@ -416,6 +416,10 @@
     "valid": true
   },
   {
+    "text": "AI feedback",
+    "valid": true
+  },
+  {
     "text": "AI generated",
     "valid": true
   },
@@ -509,6 +513,10 @@
   },
   {
     "text": "AI द्वारा बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "AI प्रतिक्रिया",
     "valid": true
   },
   {
@@ -609,6 +617,10 @@
   },
   {
     "text": "AI ஐ இயக்கவும் அணைக்கவும், Assist எதைப் பயன்படுத்தலாம் என்பதை நிர்வகிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "AI கருத்து",
     "valid": true
   },
   {
@@ -980,6 +992,14 @@
     "valid": true
   },
   {
+    "text": "Ages {min, number} and up",
+    "valid": true
+  },
+  {
+    "text": "Ages {min, number}–{max, number}",
+    "valid": true
+  },
+  {
     "text": "Alerts",
     "valid": true
   },
@@ -989,6 +1009,10 @@
   },
   {
     "text": "All academic years",
+    "valid": true
+  },
+  {
+    "text": "All ages",
     "valid": true
   },
   {
@@ -1017,6 +1041,10 @@
   },
   {
     "text": "All purposes",
+    "valid": true
+  },
+  {
+    "text": "All sessions used",
     "valid": true
   },
   {
@@ -1496,6 +1524,10 @@
     "valid": true
   },
   {
+    "text": "Back to sessions",
+    "valid": true
+  },
+  {
     "text": "Back to the catalogue",
     "valid": true
   },
@@ -1573,6 +1605,10 @@
   },
   {
     "text": "Booked",
+    "valid": true
+  },
+  {
+    "text": "Bookings",
     "valid": true
   },
   {
@@ -1709,6 +1745,14 @@
   },
   {
     "text": "Cancelled",
+    "valid": true
+  },
+  {
+    "text": "Cancelled by the institution",
+    "valid": true
+  },
+  {
+    "text": "Cancelled by the learner",
     "valid": true
   },
   {
@@ -2025,6 +2069,10 @@
   },
   {
     "text": "Class next year",
+    "valid": true
+  },
+  {
+    "text": "Class sessions",
     "valid": true
   },
   {
@@ -2440,6 +2488,10 @@
     "valid": true
   },
   {
+    "text": "Courses & sessions",
+    "valid": true
+  },
+  {
     "text": "Court order note",
     "valid": true
   },
@@ -2473,6 +2525,10 @@
   },
   {
     "text": "Credential",
+    "valid": true
+  },
+  {
+    "text": "Credential issued",
     "valid": true
   },
   {
@@ -2869,6 +2925,10 @@
   },
   {
     "text": "Display calendar",
+    "valid": true
+  },
+  {
+    "text": "Distinction",
     "valid": true
   },
   {
@@ -3728,6 +3788,10 @@
     "valid": true
   },
   {
+    "text": "Focus points",
+    "valid": true
+  },
+  {
     "text": "Follow mock test series, answer quality and each learner's progress. AI plans and answers are labelled.",
     "valid": true
   },
@@ -4036,6 +4100,10 @@
     "valid": true
   },
   {
+    "text": "Hybrid",
+    "valid": true
+  },
+  {
     "text": "I consent to {institution} contacting me about this admissions enquiry.",
     "valid": true
   },
@@ -4217,6 +4285,10 @@
   },
   {
     "text": "Institution",
+    "valid": true
+  },
+  {
+    "text": "Institution exam",
     "valid": true
   },
   {
@@ -4700,6 +4772,10 @@
     "valid": true
   },
   {
+    "text": "Level exams",
+    "valid": true
+  },
+  {
     "text": "Liability",
     "valid": true
   },
@@ -4845,6 +4921,14 @@
   },
   {
     "text": "Main navigation",
+    "valid": true
+  },
+  {
+    "text": "Make-up",
+    "valid": true
+  },
+  {
+    "text": "Make-up for an earlier booking",
     "valid": true
   },
   {
@@ -5564,6 +5648,10 @@
     "valid": true
   },
   {
+    "text": "No bookings for this session.",
+    "valid": true
+  },
+  {
     "text": "No books are out on loan.",
     "valid": true
   },
@@ -5645,6 +5733,10 @@
   },
   {
     "text": "No course spaces yet",
+    "valid": true
+  },
+  {
+    "text": "No courses yet.",
     "valid": true
   },
   {
@@ -5804,6 +5896,10 @@
     "valid": true
   },
   {
+    "text": "No learner has a pack, exam or feedback yet.",
+    "valid": true
+  },
+  {
     "text": "No learners match",
     "valid": true
   },
@@ -5825,6 +5921,10 @@
   },
   {
     "text": "No lesson plans yet",
+    "valid": true
+  },
+  {
+    "text": "No level exams.",
     "valid": true
   },
   {
@@ -5940,6 +6040,10 @@
     "valid": true
   },
   {
+    "text": "No past sessions.",
+    "valid": true
+  },
+  {
     "text": "No payments recorded yet",
     "valid": true
   },
@@ -5961,6 +6065,10 @@
   },
   {
     "text": "No portfolios to show.",
+    "valid": true
+  },
+  {
+    "text": "No practice feedback.",
     "valid": true
   },
   {
@@ -6033,6 +6141,18 @@
   },
   {
     "text": "No seats assigned.",
+    "valid": true
+  },
+  {
+    "text": "No session packs for this course.",
+    "valid": true
+  },
+  {
+    "text": "No session packs.",
+    "valid": true
+  },
+  {
+    "text": "No session used",
     "valid": true
   },
   {
@@ -6128,6 +6248,10 @@
     "valid": true
   },
   {
+    "text": "No upcoming sessions.",
+    "valid": true
+  },
+  {
     "text": "No usage recorded this period.",
     "valid": true
   },
@@ -6197,6 +6321,14 @@
   },
   {
     "text": "Not in your plan",
+    "valid": true
+  },
+  {
+    "text": "Not on sale",
+    "valid": true
+  },
+  {
+    "text": "Not passed",
     "valid": true
   },
   {
@@ -6728,6 +6860,10 @@
     "valid": true
   },
   {
+    "text": "Pass",
+    "valid": true
+  },
+  {
     "text": "Pass at {percent}%",
     "valid": true
   },
@@ -6741,6 +6877,10 @@
   },
   {
     "text": "Password",
+    "valid": true
+  },
+  {
+    "text": "Past",
     "valid": true
   },
   {
@@ -6973,6 +7113,10 @@
   },
   {
     "text": "Practice",
+    "valid": true
+  },
+  {
+    "text": "Practice feedback",
     "valid": true
   },
   {
@@ -7408,6 +7552,10 @@
     "valid": true
   },
   {
+    "text": "Refunded",
+    "valid": true
+  },
+  {
     "text": "Refunds",
     "valid": true
   },
@@ -7421,6 +7569,10 @@
   },
   {
     "text": "Registered CSV and Excel import jobs will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Regular",
     "valid": true
   },
   {
@@ -7600,6 +7752,10 @@
     "valid": true
   },
   {
+    "text": "Result pending",
+    "valid": true
+  },
+  {
     "text": "Results not released yet",
     "valid": true
   },
@@ -7613,6 +7769,10 @@
   },
   {
     "text": "Retain in current level",
+    "valid": true
+  },
+  {
+    "text": "Retired",
     "valid": true
   },
   {
@@ -7825,6 +7985,10 @@
   },
   {
     "text": "Rolling",
+    "valid": true
+  },
+  {
+    "text": "Rolling courses, session packs, bookings and learner progress.",
     "valid": true
   },
   {
@@ -8136,6 +8300,10 @@
     "valid": true
   },
   {
+    "text": "See courses and their packs, upcoming and past sessions with bookings, and each learner's packs, level exams and practice feedback. AI feedback is labelled.",
+    "valid": true
+  },
+  {
     "text": "See devices and sync",
     "valid": true
   },
@@ -8312,6 +8480,10 @@
     "valid": true
   },
   {
+    "text": "Session packs",
+    "valid": true
+  },
+  {
     "text": "Session summary",
     "valid": true
   },
@@ -8361,6 +8533,10 @@
   },
   {
     "text": "Show lines",
+    "valid": true
+  },
+  {
+    "text": "Show sessions",
     "valid": true
   },
   {
@@ -8529,6 +8705,10 @@
   },
   {
     "text": "Staff letter",
+    "valid": true
+  },
+  {
+    "text": "Staff member",
     "valid": true
   },
   {
@@ -8905,6 +9085,10 @@
   },
   {
     "text": "Teacher-assigned path",
+    "valid": true
+  },
+  {
+    "text": "Teacher: {teacher} · {capacity, plural, one {# place} other {# places}}",
     "valid": true
   },
   {
@@ -9684,7 +9868,15 @@
     "valid": true
   },
   {
+    "text": "Unknown course",
+    "valid": true
+  },
+  {
     "text": "Unknown message key",
+    "valid": true
+  },
+  {
+    "text": "Unknown pack",
     "valid": true
   },
   {
@@ -9721,6 +9913,10 @@
   },
   {
     "text": "Unverified",
+    "valid": true
+  },
+  {
+    "text": "Upcoming",
     "valid": true
   },
   {
@@ -9829,6 +10025,10 @@
   },
   {
     "text": "Users and access sections",
+    "valid": true
+  },
+  {
+    "text": "Uses a session from the pack",
     "valid": true
   },
   {
@@ -10576,6 +10776,18 @@
     "valid": true
   },
   {
+    "text": "{booked, number} of {capacity, plural, one {# place} other {# places}} booked",
+    "valid": true
+  },
+  {
+    "text": "{capacity, plural, one {# स्थान} other {# स्थानों}} में से {booked, number} बुक",
+    "valid": true
+  },
+  {
+    "text": "{capacity, plural, one {# இடத்தில்} other {# இடங்களில்}} {booked, number} முன்பதிவு",
+    "valid": true
+  },
+  {
     "text": "{cap} में से {used}",
     "valid": true
   },
@@ -10585,6 +10797,18 @@
   },
   {
     "text": "{code} · {exam}",
+    "valid": true
+  },
+  {
+    "text": "{code} · {mode} · {minutes, plural, one {# minute} other {# minutes}} per session",
+    "valid": true
+  },
+  {
+    "text": "{code} · {mode} · प्रति सत्र {minutes, plural, one {# मिनट} other {# मिनट}}",
+    "valid": true
+  },
+  {
+    "text": "{code} · {mode} · ஒரு அமர்வுக்கு {minutes, plural, one {# நிமிடம்} other {# நிமிடங்கள்}}",
     "valid": true
   },
   {
@@ -11076,6 +11300,22 @@
     "valid": true
   },
   {
+    "text": "{course} — level {level, number}",
+    "valid": true
+  },
+  {
+    "text": "{course} — स्तर {level, number}",
+    "valid": true
+  },
+  {
+    "text": "{course} — நிலை {level, number}",
+    "valid": true
+  },
+  {
+    "text": "{course}, {start}",
+    "valid": true
+  },
+  {
     "text": "{credits} credits",
     "valid": true
   },
@@ -11085,6 +11325,10 @@
   },
   {
     "text": "{credits} மதிப்புப் புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "{date} · {board}",
     "valid": true
   },
   {
@@ -11136,6 +11380,10 @@
     "valid": true
   },
   {
+    "text": "{date} को विद्यार्थी के साथ साझा किया",
+    "valid": true
+  },
+  {
     "text": "{date} को विद्यार्थी के साथ साझा किया गया",
     "valid": true
   },
@@ -11169,6 +11417,14 @@
   },
   {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று கற்பவருடன் பகிரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று காலாவதியாகும்",
     "valid": true
   },
   {
@@ -11409,6 +11665,14 @@
   },
   {
     "text": "{max} எழுத்துகளில் {count}",
+    "valid": true
+  },
+  {
+    "text": "{min, number} वर्ष और अधिक",
+    "valid": true
+  },
+  {
+    "text": "{min, number} வயதும் அதற்கு மேலும்",
     "valid": true
   },
   {
@@ -11684,6 +11948,18 @@
     "valid": true
   },
   {
+    "text": "{sessions, plural, one {# session} other {# sessions}} · valid {days, plural, one {# day} other {# days}} · {price}",
+    "valid": true
+  },
+  {
+    "text": "{sessions, plural, one {# सत्र} other {# सत्र}} · {days, plural, one {# दिन} other {# दिन}} मान्य · {price}",
+    "valid": true
+  },
+  {
+    "text": "{sessions, plural, one {# அமர்வு} other {# அமர்வுகள்}} · {days, plural, one {# நாள்} other {# நாட்கள்}} செல்லும் · {price}",
+    "valid": true
+  },
+  {
     "text": "{shown, number} of {total, number} keys · {overridden, number} overridden",
     "valid": true
   },
@@ -11840,6 +12116,14 @@
     "valid": true
   },
   {
+    "text": "{total, plural, one {# सत्र} other {# सत्रों}} में से {used, number} उपयोग हुए",
+    "valid": true
+  },
+  {
+    "text": "{total, plural, one {# அமர்வில்} other {# அமர்வுகளில்}} {used, number} பயன்படுத்தப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "{total} में से {available} प्रतियाँ उपलब्ध",
     "valid": true
   },
@@ -11853,6 +12137,10 @@
   },
   {
     "text": "{total} படிகளில் {available} கிடைக்கின்றன",
+    "valid": true
+  },
+  {
+    "text": "{used, number} of {total, plural, one {# session} other {# sessions}} used",
     "valid": true
   },
   {
@@ -12041,6 +12329,14 @@
   },
   {
     "text": "अगले स्तर के लिए अभी कोई कक्षा नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात कोर्स",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात पैक",
     "valid": true
   },
   {
@@ -12380,6 +12676,10 @@
     "valid": true
   },
   {
+    "text": "अभी किसी विद्यार्थी के पास पैक, परीक्षा या प्रतिक्रिया नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई अधिगम परिणाम उपलब्ध नहीं है।",
     "valid": true
   },
@@ -12425,6 +12725,10 @@
   },
   {
     "text": "अभी कोई कैंपस नहीं जोड़ा गया।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई कोर्स नहीं है।",
     "valid": true
   },
   {
@@ -12656,6 +12960,10 @@
     "valid": true
   },
   {
+    "text": "अभ्यास प्रतिक्रिया",
+    "valid": true
+  },
+  {
     "text": "अभ्यास, अंकित और अनुकूली परीक्षाएँ, प्रयास और प्रश्न सांख्यिकी।",
     "valid": true
   },
@@ -12789,6 +13097,10 @@
   },
   {
     "text": "आज के उपस्थिति सत्र, लंबित अवकाश अनुरोध और नए संदेश व सूचनाएँ देखें।",
+    "valid": true
+  },
+  {
+    "text": "आने वाले",
     "valid": true
   },
   {
@@ -13128,6 +13440,10 @@
     "valid": true
   },
   {
+    "text": "आयु {min, number}–{max, number}",
+    "valid": true
+  },
+  {
     "text": "आयु पात्रता",
     "valid": true
   },
@@ -13269,6 +13585,10 @@
   },
   {
     "text": "इस कुंजी के लिए अभी कोई ओवरराइड बदलाव दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस कोर्स के लिए कोई सत्र पैक नहीं।",
     "valid": true
   },
   {
@@ -13472,6 +13792,10 @@
     "valid": true
   },
   {
+    "text": "इस सत्र की कोई बुकिंग नहीं।",
+    "valid": true
+  },
+  {
     "text": "इस सत्र के लिए ब्राउज़र, AI या स्टाफ़ की कोई चेतावनी दर्ज नहीं की गई।",
     "valid": true
   },
@@ -13625,6 +13949,10 @@
   },
   {
     "text": "उत्तीर्ण अंक",
+    "valid": true
+  },
+  {
+    "text": "उत्तीर्ण नहीं",
     "valid": true
   },
   {
@@ -14045,6 +14373,10 @@
   },
   {
     "text": "कक्षा परिवर्तन प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षा सत्र",
     "valid": true
   },
   {
@@ -14528,7 +14860,15 @@
     "valid": true
   },
   {
+    "text": "कोई अभ्यास प्रतिक्रिया नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई अवधि कॉन्फ़िगर नहीं (निरंतर कैलेंडर)।",
+    "valid": true
+  },
+  {
+    "text": "कोई आने वाला सत्र नहीं।",
     "valid": true
   },
   {
@@ -14625,6 +14965,10 @@
   },
   {
     "text": "कोई पाठ्यक्रम स्थान उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई पिछला सत्र नहीं।",
     "valid": true
   },
   {
@@ -14740,6 +15084,14 @@
     "valid": true
   },
   {
+    "text": "कोई सत्र उपयोग नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "कोई सत्र पैक नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई समय सीमा नहीं",
     "valid": true
   },
@@ -14760,11 +15112,27 @@
     "valid": true
   },
   {
+    "text": "कोई स्तर परीक्षा नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोड",
     "valid": true
   },
   {
     "text": "कोने की गोलाई",
+    "valid": true
+  },
+  {
+    "text": "कोर्स",
+    "valid": true
+  },
+  {
+    "text": "कोर्स और उनके पैक, आने वाले और पिछले सत्र उनकी बुकिंग सहित, और हर विद्यार्थी के पैक, स्तर परीक्षाएँ और अभ्यास प्रतिक्रिया देखें। AI प्रतिक्रिया चिह्नित है।",
+    "valid": true
+  },
+  {
+    "text": "कोर्स और सत्र",
     "valid": true
   },
   {
@@ -15053,6 +15421,10 @@
   },
   {
     "text": "चल रही है",
+    "valid": true
+  },
+  {
+    "text": "चलते कोर्स, सत्र पैक, बुकिंग और विद्यार्थी प्रगति।",
     "valid": true
   },
   {
@@ -15584,6 +15956,10 @@
     "valid": true
   },
   {
+    "text": "ट्रायल",
+    "valid": true
+  },
+  {
     "text": "ठुकराया गया",
     "valid": true
   },
@@ -16076,6 +16452,14 @@
     "valid": true
   },
   {
+    "text": "धनवापसी हुई",
+    "valid": true
+  },
+  {
+    "text": "ध्यान देने योग्य बातें",
+    "valid": true
+  },
+  {
     "text": "नंबर देश के कोड के साथ लिखें, जैसे +91 98765 43210।",
     "valid": true
   },
@@ -16221,6 +16605,10 @@
   },
   {
     "text": "नियत तिथि",
+    "valid": true
+  },
+  {
+    "text": "नियमित",
     "valid": true
   },
   {
@@ -16856,7 +17244,15 @@
     "valid": true
   },
   {
+    "text": "पिछली बुकिंग का मेक-अप",
+    "valid": true
+  },
+  {
     "text": "पिछली रिपोर्ट",
+    "valid": true
+  },
+  {
+    "text": "पिछले",
     "valid": true
   },
   {
@@ -17092,6 +17488,10 @@
     "valid": true
   },
   {
+    "text": "पैक से एक सत्र लेता है",
+    "valid": true
+  },
+  {
     "text": "पैकेज",
     "valid": true
   },
@@ -17305,6 +17705,10 @@
   },
   {
     "text": "प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र जारी",
     "valid": true
   },
   {
@@ -17864,6 +18268,10 @@
     "valid": true
   },
   {
+    "text": "बिक्री में नहीं",
+    "valid": true
+  },
+  {
     "text": "बिना रोल नंबर का शिक्षार्थी",
     "valid": true
   },
@@ -17880,7 +18288,15 @@
     "valid": true
   },
   {
+    "text": "बुक",
+    "valid": true
+  },
+  {
     "text": "बुक किया गया",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग",
     "valid": true
   },
   {
@@ -18372,6 +18788,10 @@
     "valid": true
   },
   {
+    "text": "मेक-अप",
+    "valid": true
+  },
+  {
     "text": "मेनू खोलें",
     "valid": true
   },
@@ -18389,6 +18809,10 @@
   },
   {
     "text": "मेरा रखें",
+    "valid": true
+  },
+  {
+    "text": "मेरिट",
     "valid": true
   },
   {
@@ -19204,6 +19628,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी ने रद्द किया",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी सीमा",
     "valid": true
   },
@@ -19233,6 +19661,10 @@
   },
   {
     "text": "विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "विशिष्टता",
     "valid": true
   },
   {
@@ -19332,6 +19764,10 @@
     "valid": true
   },
   {
+    "text": "व्यक्तिगत रूप से",
+    "valid": true
+  },
+  {
     "text": "व्यक्तिगत शिक्षा योजना",
     "valid": true
   },
@@ -19401,6 +19837,10 @@
   },
   {
     "text": "शिक्षक द्वारा निर्धारित पथ",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक: {teacher} · {capacity, plural, one {# स्थान} other {# स्थान}}",
     "valid": true
   },
   {
@@ -19888,7 +20328,15 @@
     "valid": true
   },
   {
+    "text": "संस्थान की परीक्षा",
+    "valid": true
+  },
+  {
     "text": "संस्थान की पहचान",
+    "valid": true
+  },
+  {
+    "text": "संस्थान ने रद्द किया",
     "valid": true
   },
   {
@@ -19988,6 +20436,10 @@
     "valid": true
   },
   {
+    "text": "सत्र दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "सत्र नहीं मिला",
     "valid": true
   },
@@ -19997,6 +20449,10 @@
   },
   {
     "text": "सत्र निर्धारित करें",
+    "valid": true
+  },
+  {
+    "text": "सत्र पैक",
     "valid": true
   },
   {
@@ -20013,6 +20469,10 @@
   },
   {
     "text": "सत्रीय कार्य",
+    "valid": true
+  },
+  {
+    "text": "सत्रों पर वापस जाएँ",
     "valid": true
   },
   {
@@ -20052,6 +20512,10 @@
     "valid": true
   },
   {
+    "text": "सभी आयु",
+    "valid": true
+  },
+  {
     "text": "सभी उद्देश्य",
     "valid": true
   },
@@ -20085,6 +20549,10 @@
   },
   {
     "text": "सभी शैक्षणिक वर्ष",
+    "valid": true
+  },
+  {
+    "text": "सभी सत्र उपयोग हुए",
     "valid": true
   },
   {
@@ -20812,6 +21280,10 @@
     "valid": true
   },
   {
+    "text": "स्टाफ़ सदस्य",
+    "valid": true
+  },
+  {
     "text": "स्टार्टर",
     "valid": true
   },
@@ -20837,6 +21309,10 @@
   },
   {
     "text": "स्तंभ: {column}",
+    "valid": true
+  },
+  {
+    "text": "स्तर परीक्षाएँ",
     "valid": true
   },
   {
@@ -21072,6 +21548,10 @@
     "valid": true
   },
   {
+    "text": "हाइब्रिड",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी",
     "valid": true
   },
@@ -21093,6 +21573,10 @@
   },
   {
     "text": "हिब्रू",
+    "valid": true
+  },
+  {
+    "text": "हो गया",
     "valid": true
   },
   {
@@ -21452,6 +21936,14 @@
     "valid": true
   },
   {
+    "text": "அமர்வுகளுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "அமர்வுகளைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "அமர்வுகள்",
     "valid": true
   },
@@ -21465,6 +21957,14 @@
   },
   {
     "text": "அமர்வுத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "அமர்வுத் தொகுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வுத் தொகுப்புகள் இல்லை.",
     "valid": true
   },
   {
@@ -21525,6 +22025,14 @@
   },
   {
     "text": "அறியப்படாத செய்திச் சாவி",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத தொகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத பாடநெறி",
     "valid": true
   },
   {
@@ -21721,6 +22229,10 @@
   },
   {
     "text": "ஆசிரியர் வழங்கிய பாதை",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர்: {teacher} · {capacity, plural, one {# இடம்} other {# இடங்கள்}}",
     "valid": true
   },
   {
@@ -22048,6 +22560,10 @@
     "valid": true
   },
   {
+    "text": "இணையவழி",
+    "valid": true
+  },
+  {
     "text": "இதழ்",
     "valid": true
   },
@@ -22109,6 +22625,10 @@
   },
   {
     "text": "இந்த அமர்வு பதிவு செய்யப்படுவதாகப் பங்கேற்பாளர்களுக்குத் தெரிவிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அமர்வுக்கு முன்பதிவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -22556,6 +23076,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பாடநெறிக்கு அமர்வுத் தொகுப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பிரிவை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -22617,6 +23141,10 @@
   },
   {
     "text": "இன்னும் உள்ளடக்கம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் எந்தக் கற்பவருக்கும் தொகுப்பு, தேர்வு அல்லது கருத்து இல்லை.",
     "valid": true
   },
   {
@@ -22757,6 +23285,10 @@
   },
   {
     "text": "இன்னும் பாடநெறி இடங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பாடநெறிகள் இல்லை.",
     "valid": true
   },
   {
@@ -23017,6 +23549,10 @@
   },
   {
     "text": "இல்லை",
+    "valid": true
+  },
+  {
+    "text": "ஈடுசெய் வகுப்பு",
     "valid": true
   },
   {
@@ -23600,6 +24136,10 @@
     "valid": true
   },
   {
+    "text": "எந்த அமர்வும் பயன்படுத்தப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "எந்த நிலையும்",
     "valid": true
   },
@@ -23636,11 +24176,19 @@
     "valid": true
   },
   {
+    "text": "எல்லா அமர்வுகளும் பயன்படுத்தப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "எல்லா இடங்களிலும்",
     "valid": true
   },
   {
     "text": "எல்லா நிலைகளும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா வயதினருக்கும்",
     "valid": true
   },
   {
@@ -24256,6 +24804,10 @@
     "valid": true
   },
   {
+    "text": "கற்பவர் ரத்து செய்தார்",
+    "valid": true
+  },
+  {
     "text": "கற்பவர்களின் கட்டுப்படுத்தப்பட்ட தரவைப் பார்",
     "valid": true
   },
@@ -24340,6 +24892,10 @@
     "valid": true
   },
   {
+    "text": "கலந்துகொண்டார்",
+    "valid": true
+  },
+  {
     "text": "கலந்துரையாடலுக்குப் பதிலளி",
     "valid": true
   },
@@ -24361,6 +24917,10 @@
   },
   {
     "text": "கலந்துரையாடல்கள்",
+    "valid": true
+  },
+  {
+    "text": "கலப்பு",
     "valid": true
   },
   {
@@ -24425,6 +24985,10 @@
   },
   {
     "text": "கவனமாகக் கையாள வேண்டியது",
+    "valid": true
+  },
+  {
+    "text": "கவனிக்க வேண்டியவை",
     "valid": true
   },
   {
@@ -25264,6 +25828,10 @@
     "valid": true
   },
   {
+    "text": "சான்று வழங்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சான்றுகளின் எண்ணிக்கை {count}",
     "valid": true
   },
@@ -25293,6 +25861,10 @@
   },
   {
     "text": "சிந்தனைக் குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "சிறப்புத் தேர்ச்சி",
     "valid": true
   },
   {
@@ -26356,6 +26928,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ச்சி பெறவில்லை",
+    "valid": true
+  },
+  {
     "text": "தேர்ச்சி மதிப்பெண்",
     "valid": true
   },
@@ -26564,6 +27140,10 @@
     "valid": true
   },
   {
+    "text": "தொகுப்பிலிருந்து ஒரு அமர்வைப் பயன்படுத்துகிறது",
+    "valid": true
+  },
+  {
     "text": "தொகுப்பு",
     "valid": true
   },
@@ -26665,6 +27245,10 @@
   },
   {
     "text": "தொடர் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தொடர் பாடநெறிகள், அமர்வுத் தொகுப்புகள், முன்பதிவுகள் மற்றும் கற்பவர் முன்னேற்றம்.",
     "valid": true
   },
   {
@@ -26984,6 +27568,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனத் தேர்வு",
+    "valid": true
+  },
+  {
     "text": "நிறுவனத்திடமிருந்து பெறு",
     "valid": true
   },
@@ -27013,6 +27601,10 @@
   },
   {
     "text": "நிறுவனம் முழுவதும்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் ரத்து செய்தது",
     "valid": true
   },
   {
@@ -27077,6 +27669,14 @@
   },
   {
     "text": "நிலை மாறியுள்ளது. தற்போதைய நிலையைக் காண இந்த உரையாடலை மூடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிலைத் தேர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிலைத் தேர்வுகள் இல்லை.",
     "valid": true
   },
   {
@@ -27560,6 +28160,10 @@
     "valid": true
   },
   {
+    "text": "பணம் திருப்பித் தரப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பணம் திரும்பப்பெறுதல்",
     "valid": true
   },
@@ -27960,6 +28564,14 @@
     "valid": true
   },
   {
+    "text": "பயிற்சிக் கருத்து",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிக் கருத்து இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பயிற்றுநர்",
     "valid": true
   },
@@ -28213,6 +28825,14 @@
   },
   {
     "text": "பாடநெறிகள்",
+    "valid": true
+  },
+  {
+    "text": "பாடநெறிகள் & அமர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "பாடநெறிகள் மற்றும் அவற்றின் தொகுப்புகள், முன்பதிவுகளுடன் வரவிருக்கும் மற்றும் முந்தைய அமர்வுகள், ஒவ்வொரு கற்பவரின் தொகுப்புகள், நிலைத் தேர்வுகள் மற்றும் பயிற்சிக் கருத்துகளைப் பாருங்கள். AI கருத்து குறிக்கப்பட்டுள்ளது.",
     "valid": true
   },
   {
@@ -29068,6 +29688,10 @@
     "valid": true
   },
   {
+    "text": "மிகச் சிறப்புத் தேர்ச்சி",
+    "valid": true
+  },
+  {
     "text": "மின்னஞ்சல்",
     "valid": true
   },
@@ -29208,6 +29832,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு நிலுவையில்",
+    "valid": true
+  },
+  {
     "text": "முடிவு நேரம்",
     "valid": true
   },
@@ -29268,6 +29896,10 @@
     "valid": true
   },
   {
+    "text": "முந்தைய அமர்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "முந்தைய அறிக்கை",
     "valid": true
   },
@@ -29284,7 +29916,15 @@
     "valid": true
   },
   {
+    "text": "முந்தைய முன்பதிவுக்கான ஈடு",
+    "valid": true
+  },
+  {
     "text": "முந்தையது",
+    "valid": true
+  },
+  {
+    "text": "முந்தையவை",
     "valid": true
   },
   {
@@ -29604,6 +30244,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்பு அமர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு மாற்ற முடிவுகள்",
     "valid": true
   },
@@ -29692,6 +30336,10 @@
     "valid": true
   },
   {
+    "text": "வயது {min, number}–{max, number}",
+    "valid": true
+  },
+  {
     "text": "வயது தகுதி",
     "valid": true
   },
@@ -29709,6 +30357,14 @@
   },
   {
     "text": "வரம்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வரவிருக்கும் அமர்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "வரவிருப்பவை",
     "valid": true
   },
   {
@@ -29876,6 +30532,10 @@
     "valid": true
   },
   {
+    "text": "வரைவு — கற்பவருடன் பகிரப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "வரைவு — மாணவருடன் பகிரப்படவில்லை",
     "valid": true
   },
@@ -29929,6 +30589,10 @@
   },
   {
     "text": "வளாகம் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "வழக்கமானது",
     "valid": true
   },
   {
@@ -30233,6 +30897,10 @@
   },
   {
     "text": "விரைவு இணைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "விற்பனையில் இல்லை",
     "valid": true
   },
   {
