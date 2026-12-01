@@ -18,6 +18,8 @@ from nexus.core.models import Base
 from nexus.modules.m12 import public, ratelimit
 from nexus.modules.m12.models import EnquiryForm
 from nexus.modules.m12.ratelimit import ValkeyLimiter, Window
+from nexus.seed.demo import load_fixtures
+from nexus.seed.rbac import seed_rbac
 from nexus.settings import get_settings
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls, downgrade, migrate
@@ -286,6 +288,13 @@ def test_backfill_gives_every_institution_one_unique_form(test_db: DbUrls) -> No
     password = make_url(test_db.app_url).password or ""
     downgrade(test_db.owner_url, password, "0028_admissions")
     migrate(test_db.owner_url, password)
+    # Later migrations' downgrades removed seeded grants (Stage 4 access, 0040); restore them for the shared database.
+    fixtures = load_fixtures()
+    rbac = create_engine(test_db.owner_url)
+    with rbac.begin() as conn:
+        for tenant in fixtures["tenants"]:
+            seed_rbac(conn, fixtures, tenant["id"])
+    rbac.dispose()
     engine = create_engine(test_db.owner_url)
     try:
         with engine.begin() as conn:
