@@ -75,7 +75,7 @@
 | NEX-238 | M39 Library: catalogue, copies, my library, circulation desk (read, D94) | C | done | Claude | 225, 237 |
 | NEX-239 | M40 Coaching & test prep: series, ranks, doubts, weak-topic plans, parent reports (read, D94) | C | done | Claude | 225, 238 |
 | NEX-240 | M41 Courses, sessions & packages: courses, packs, sessions, bookings, learner packs (read, D94) | C | done | Claude | 225, 239 |
-| NEX-241 | M42 Higher-ed academics: requirements, elective registration, degree audits, theses, AI path advice (read, D94) | C | planned | — | 225, 240 |
+| NEX-241 | M42 Higher-ed academics: requirements, elective registration, degree audits, theses, AI path advice (read, D94) | C | ready-for-review | Claude | 225, 240 |
 | NEX-242 | M43 Online academy store: products, coupons, orders, subscriptions, affiliates (read, D94) | C | planned | — | 225, 241 |
 | NEX-243 | M44 Surveys & feedback: surveys, suppressed results, AI theme summaries (staff read, D95) | C | planned | — | 225, 242 |
 | NEX-244 | M45 Credentials & badges: templates, issued, own and children's credentials, code check (read, D95) | C | planned | — | 225, 243 |

@@ -376,6 +376,10 @@
     "valid": true
   },
   {
+    "text": "AI advice",
+    "valid": true
+  },
+  {
     "text": "AI answer",
     "valid": true
   },
@@ -540,6 +544,10 @@
     "valid": true
   },
   {
+    "text": "AI सलाह",
+    "valid": true
+  },
+  {
     "text": "AI सुझाव",
     "valid": true
   },
@@ -597,6 +605,10 @@
   },
   {
     "text": "AI ஆசிரியரை இயக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "AI ஆலோசனை",
     "valid": true
   },
   {
@@ -688,6 +700,10 @@
     "valid": true
   },
   {
+    "text": "Ability enhancement",
+    "valid": true
+  },
+  {
     "text": "Absences this week",
     "valid": true
   },
@@ -721,6 +737,10 @@
   },
   {
     "text": "Academic year",
+    "valid": true
+  },
+  {
+    "text": "Academics",
     "valid": true
   },
   {
@@ -1120,6 +1140,10 @@
     "valid": true
   },
   {
+    "text": "An advisor reviews AI advice. It never registers a learner.",
+    "valid": true
+  },
+  {
     "text": "Android",
     "valid": true
   },
@@ -1364,6 +1388,10 @@
     "valid": true
   },
   {
+    "text": "At least {min} {system}",
+    "valid": true
+  },
+  {
     "text": "At most {max} hours, as requested.",
     "valid": true
   },
@@ -1540,6 +1568,10 @@
     "valid": true
   },
   {
+    "text": "Back to windows",
+    "valid": true
+  },
+  {
     "text": "Backups",
     "valid": true
   },
@@ -1700,11 +1732,27 @@
     "valid": true
   },
   {
+    "text": "CBCS credits",
+    "valid": true
+  },
+  {
+    "text": "CBCS क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "CBCS கிரெடிட்கள்",
+    "valid": true
+  },
+  {
     "text": "COPPA (US)",
     "valid": true
   },
   {
     "text": "CSV",
+    "valid": true
+  },
+  {
+    "text": "Calculated on {date}",
     "valid": true
   },
   {
@@ -2224,6 +2272,10 @@
     "valid": true
   },
   {
+    "text": "Confirmed",
+    "valid": true
+  },
+  {
     "text": "Confirmed by staff",
     "valid": true
   },
@@ -2536,6 +2588,14 @@
     "valid": true
   },
   {
+    "text": "Credit rules",
+    "valid": true
+  },
+  {
+    "text": "Credit rules, elective registration, degree audits and theses.",
+    "valid": true
+  },
+  {
     "text": "Credits renew at the start of next month, or your administrator can add more.",
     "valid": true
   },
@@ -2696,6 +2756,10 @@
     "valid": true
   },
   {
+    "text": "Decided by {person}, {time}",
+    "valid": true
+  },
+  {
     "text": "Decision",
     "valid": true
   },
@@ -2729,6 +2793,10 @@
   },
   {
     "text": "Degree",
+    "valid": true
+  },
+  {
+    "text": "Degree audit",
     "valid": true
   },
   {
@@ -3000,6 +3068,10 @@
     "valid": true
   },
   {
+    "text": "Draft — not reviewed",
+    "valid": true
+  },
+  {
     "text": "Draft — not sent",
     "valid": true
   },
@@ -3065,6 +3137,18 @@
   },
   {
     "text": "E-book",
+    "valid": true
+  },
+  {
+    "text": "ECTS credits",
+    "valid": true
+  },
+  {
+    "text": "ECTS क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "ECTS கிரெடிட்கள்",
     "valid": true
   },
   {
@@ -3149,6 +3233,14 @@
   },
   {
     "text": "Elective",
+    "valid": true
+  },
+  {
+    "text": "Elective requests",
+    "valid": true
+  },
+  {
+    "text": "Eligible to graduate — a person confirms graduation",
     "valid": true
   },
   {
@@ -3556,6 +3648,10 @@
     "valid": true
   },
   {
+    "text": "External examiner: {name}",
+    "valid": true
+  },
+  {
     "text": "Extra time",
     "valid": true
   },
@@ -3796,6 +3892,10 @@
     "valid": true
   },
   {
+    "text": "Follow programme credit rules, elective requests, each learner's degree audit, thesis supervision and AI path advice. AI advice is labelled and never registers anyone.",
+    "valid": true
+  },
+  {
     "text": "Follow up on {date}",
     "valid": true
   },
@@ -3857,6 +3957,18 @@
   },
   {
     "text": "GDPR (EU)",
+    "valid": true
+  },
+  {
+    "text": "GPA {gpa} of {scale, number}",
+    "valid": true
+  },
+  {
+    "text": "GPA {scale, number} में से {gpa}",
+    "valid": true
+  },
+  {
+    "text": "GPA {scale, number} இல் {gpa}",
     "valid": true
   },
   {
@@ -5220,6 +5332,10 @@
     "valid": true
   },
   {
+    "text": "Met",
+    "valid": true
+  },
+  {
     "text": "Method",
     "valid": true
   },
@@ -5740,6 +5856,10 @@
     "valid": true
   },
   {
+    "text": "No credit rules yet.",
+    "valid": true
+  },
+  {
     "text": "No data requests.",
     "valid": true
   },
@@ -5749,6 +5869,10 @@
   },
   {
     "text": "No decisions match this filter.",
+    "valid": true
+  },
+  {
+    "text": "No degree audit yet.",
     "valid": true
   },
   {
@@ -5900,6 +6024,10 @@
     "valid": true
   },
   {
+    "text": "No learner has an audit, thesis or advice yet.",
+    "valid": true
+  },
+  {
     "text": "No learners match",
     "valid": true
   },
@@ -6044,6 +6172,10 @@
     "valid": true
   },
   {
+    "text": "No path advice you can see.",
+    "valid": true
+  },
+  {
     "text": "No payments recorded yet",
     "valid": true
   },
@@ -6112,11 +6244,19 @@
     "valid": true
   },
   {
+    "text": "No registration windows yet.",
+    "valid": true
+  },
+  {
     "text": "No replies in this thread yet.",
     "valid": true
   },
   {
     "text": "No report cards to show",
+    "valid": true
+  },
+  {
+    "text": "No requests in this window.",
     "valid": true
   },
   {
@@ -6228,6 +6368,10 @@
     "valid": true
   },
   {
+    "text": "No theses.",
+    "valid": true
+  },
+  {
     "text": "No time limit",
     "valid": true
   },
@@ -6296,6 +6440,10 @@
     "valid": true
   },
   {
+    "text": "Not accepted",
+    "valid": true
+  },
+  {
     "text": "Not answered yet",
     "valid": true
   },
@@ -6321,6 +6469,10 @@
   },
   {
     "text": "Not in your plan",
+    "valid": true
+  },
+  {
+    "text": "Not met",
     "valid": true
   },
   {
@@ -6373,6 +6525,10 @@
   },
   {
     "text": "Not verified",
+    "valid": true
+  },
+  {
+    "text": "Not yet eligible to graduate",
     "valid": true
   },
   {
@@ -6593,6 +6749,10 @@
   },
   {
     "text": "Open capacity",
+    "valid": true
+  },
+  {
+    "text": "Open elective",
     "valid": true
   },
   {
@@ -6885,6 +7045,10 @@
   },
   {
     "text": "Paste JSON mapping message keys to text…",
+    "valid": true
+  },
+  {
+    "text": "Path advice",
     "valid": true
   },
   {
@@ -7240,6 +7404,10 @@
     "valid": true
   },
   {
+    "text": "Proposal",
+    "valid": true
+  },
+  {
     "text": "Protects",
     "valid": true
   },
@@ -7572,6 +7740,14 @@
     "valid": true
   },
   {
+    "text": "Registration",
+    "valid": true
+  },
+  {
+    "text": "Registration windows",
+    "valid": true
+  },
+  {
     "text": "Regular",
     "valid": true
   },
@@ -7713,6 +7889,10 @@
   },
   {
     "text": "Required",
+    "valid": true
+  },
+  {
+    "text": "Requirements",
     "valid": true
   },
   {
@@ -7864,6 +8044,10 @@
     "valid": true
   },
   {
+    "text": "Reviewed by an advisor on {date}",
+    "valid": true
+  },
+  {
     "text": "Reviewed by {person} · {time}",
     "valid": true
   },
@@ -7881,6 +8065,10 @@
   },
   {
     "text": "Revised marks: {marks}",
+    "valid": true
+  },
+  {
+    "text": "Revisions",
     "valid": true
   },
   {
@@ -8604,6 +8792,10 @@
     "valid": true
   },
   {
+    "text": "Skill",
+    "valid": true
+  },
+  {
     "text": "Skills",
     "valid": true
   },
@@ -8909,6 +9101,10 @@
   },
   {
     "text": "Sunday",
+    "valid": true
+  },
+  {
+    "text": "Supervisors: {names}",
     "valid": true
   },
   {
@@ -9408,6 +9604,10 @@
     "valid": true
   },
   {
+    "text": "Theses",
+    "valid": true
+  },
+  {
     "text": "This address does not match any page. Check the link or go back to home.",
     "valid": true
   },
@@ -9856,6 +10056,10 @@
     "valid": true
   },
   {
+    "text": "Under examination",
+    "valid": true
+  },
+  {
     "text": "Under review",
     "valid": true
   },
@@ -9877,6 +10081,18 @@
   },
   {
     "text": "Unknown pack",
+    "valid": true
+  },
+  {
+    "text": "Unknown programme",
+    "valid": true
+  },
+  {
+    "text": "Unknown requirement",
+    "valid": true
+  },
+  {
+    "text": "Unknown subject",
     "valid": true
   },
   {
@@ -10176,6 +10392,10 @@
     "valid": true
   },
   {
+    "text": "View requests",
+    "valid": true
+  },
+  {
     "text": "View restricted family data",
     "valid": true
   },
@@ -10285,6 +10505,10 @@
   },
   {
     "text": "Warning",
+    "valid": true
+  },
+  {
+    "text": "Warnings",
     "valid": true
   },
   {
@@ -10660,6 +10884,10 @@
     "valid": true
   },
   {
+    "text": "credits",
+    "valid": true
+  },
+  {
     "text": "e.g. m02.user.invited",
     "valid": true
   },
@@ -10729,6 +10957,10 @@
   },
   {
     "text": "runs on your own servers",
+    "valid": true
+  },
+  {
+    "text": "semester hours",
     "valid": true
   },
   {
@@ -11352,6 +11584,10 @@
     "valid": true
   },
   {
+    "text": "{date} को गणना की गई",
+    "valid": true
+  },
+  {
     "text": "{date} को जमा किया गया",
     "valid": true
   },
@@ -11392,6 +11628,10 @@
     "valid": true
   },
   {
+    "text": "{date} को सलाहकार ने समीक्षा की",
+    "valid": true
+  },
+  {
     "text": "{date} तक उपलब्ध",
     "valid": true
   },
@@ -11416,7 +11656,15 @@
     "valid": true
   },
   {
+    "text": "{date} அன்று ஆலோசகர் சரிபார்த்தார்",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று கணக்கிடப்பட்டது",
     "valid": true
   },
   {
@@ -11517,6 +11765,14 @@
   },
   {
     "text": "{done} of {total} done",
+    "valid": true
+  },
+  {
+    "text": "{earned} of {required}",
+    "valid": true
+  },
+  {
+    "text": "{earned} of {required} credits earned",
     "valid": true
   },
   {
@@ -11724,6 +11980,14 @@
     "valid": true
   },
   {
+    "text": "{min}–{max} credits per learner",
+    "valid": true
+  },
+  {
+    "text": "{min}–{max} {system}",
+    "valid": true
+  },
+  {
     "text": "{module} is off and hidden from the menu.",
     "valid": true
   },
@@ -11796,6 +12060,42 @@
     "valid": true
   },
   {
+    "text": "{name} — done on {date}",
+    "valid": true
+  },
+  {
+    "text": "{name} — due on {date}",
+    "valid": true
+  },
+  {
+    "text": "{name} — {date} को पूरा",
+    "valid": true
+  },
+  {
+    "text": "{name} — {date} तक",
+    "valid": true
+  },
+  {
+    "text": "{name} — {date} அன்று முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "{name} — {date} க்குள்",
+    "valid": true
+  },
+  {
+    "text": "{opens} to {closes}",
+    "valid": true
+  },
+  {
+    "text": "{opens} से {closes} तक",
+    "valid": true
+  },
+  {
+    "text": "{opens} முதல் {closes} வரை",
+    "valid": true
+  },
+  {
     "text": "{option} को ऊपर करें",
     "valid": true
   },
@@ -11856,6 +12156,10 @@
     "valid": true
   },
   {
+    "text": "{person} द्वारा निर्णय, {time}",
+    "valid": true
+  },
+  {
     "text": "{person} द्वारा निर्णित · {time}",
     "valid": true
   },
@@ -11865,6 +12169,10 @@
   },
   {
     "text": "{person} மதிப்பாய்வு செய்தது · {time}",
+    "valid": true
+  },
+  {
+    "text": "{person} முடிவு செய்தார், {time}",
     "valid": true
   },
   {
@@ -11881,6 +12189,22 @@
   },
   {
     "text": "{promote} கற்பவர்கள் அடுத்த நிலைக்குச் செல்வார்கள், {detain} அதே நிலையில் இருப்பார்கள், {graduate} பட்டம் பெறுவார்கள், {transfer} வெளியேறுவார்கள், {skip} மாறாமல் இருப்பார்கள். 14 நாட்கள் வரை திரும்பப் பெறலாம்.",
+    "valid": true
+  },
+  {
+    "text": "{required} में से {earned}",
+    "valid": true
+  },
+  {
+    "text": "{required} में से {earned} क्रेडिट अर्जित",
+    "valid": true
+  },
+  {
+    "text": "{required} இல் {earned}",
+    "valid": true
+  },
+  {
+    "text": "{required} இல் {earned} கிரெடிட்கள் பெறப்பட்டன",
     "valid": true
   },
   {
@@ -12024,6 +12348,10 @@
     "valid": true
   },
   {
+    "text": "{time} को जमा किया",
+    "valid": true
+  },
+  {
     "text": "{time} को जाँचा गया",
     "valid": true
   },
@@ -12045,6 +12373,10 @@
   },
   {
     "text": "{time} तक ले लें",
+    "valid": true
+  },
+  {
+    "text": "{time} அன்று சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -12332,11 +12664,23 @@
     "valid": true
   },
   {
+    "text": "अज्ञात आवश्यकता",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात कार्यक्रम",
+    "valid": true
+  },
+  {
     "text": "अज्ञात कोर्स",
     "valid": true
   },
   {
     "text": "अज्ञात पैक",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात विषय",
     "valid": true
   },
   {
@@ -12528,6 +12872,10 @@
     "valid": true
   },
   {
+    "text": "अनुरोध देखें",
+    "valid": true
+  },
+  {
     "text": "अनुरोधित",
     "valid": true
   },
@@ -12676,6 +13024,10 @@
     "valid": true
   },
   {
+    "text": "अभी किसी विद्यार्थी का ऑडिट, शोध-प्रबंध या सलाह नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी किसी विद्यार्थी के पास पैक, परीक्षा या प्रतिक्रिया नहीं है।",
     "valid": true
   },
@@ -12732,6 +13084,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई क्रेडिट नियम नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई गतिविधि नहीं जोड़ी गई है।",
     "valid": true
   },
@@ -12760,11 +13116,19 @@
     "valid": true
   },
   {
+    "text": "अभी कोई डिग्री ऑडिट नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई निगरानी सत्र नहीं है",
     "valid": true
   },
   {
     "text": "अभी कोई निर्यात नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई पंजीकरण विंडो नहीं।",
     "valid": true
   },
   {
@@ -12953,6 +13317,10 @@
   },
   {
     "text": "अभी सिंक करें",
+    "valid": true
+  },
+  {
+    "text": "अभी स्नातक के योग्य नहीं",
     "valid": true
   },
   {
@@ -13289,6 +13657,10 @@
   },
   {
     "text": "आपके अपने सर्वर पर चलता है",
+    "valid": true
+  },
+  {
+    "text": "आपके देखने योग्य कोई पथ सलाह नहीं।",
     "valid": true
   },
   {
@@ -13721,6 +14093,10 @@
   },
   {
     "text": "इस वर्ष स्तर में अभी कोई कक्षा समूह नहीं।",
+    "valid": true
+  },
+  {
+    "text": "इस विंडो में कोई अनुरोध नहीं।",
     "valid": true
   },
   {
@@ -14180,6 +14556,10 @@
     "valid": true
   },
   {
+    "text": "एक सलाहकार AI सलाह की समीक्षा करता है। यह कभी किसी विद्यार्थी का पंजीकरण नहीं करती।",
+    "valid": true
+  },
+  {
     "text": "एज सर्वर",
     "valid": true
   },
@@ -14209,6 +14589,14 @@
   },
   {
     "text": "एसेट",
+    "valid": true
+  },
+  {
+    "text": "ऐच्छिक",
+    "valid": true
+  },
+  {
+    "text": "ऐच्छिक अनुरोध",
     "valid": true
   },
   {
@@ -14456,6 +14844,10 @@
     "valid": true
   },
   {
+    "text": "कम से कम {min} {system}",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक खुला चालान चुनें।",
     "valid": true
   },
@@ -14597,6 +14989,10 @@
   },
   {
     "text": "कार्यक्रम और कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम के क्रेडिट नियम, ऐच्छिक अनुरोध, हर विद्यार्थी का डिग्री ऑडिट, शोध-प्रबंध पर्यवेक्षण और AI पथ सलाह देखें। AI सलाह चिह्नित है और कभी किसी का पंजीकरण नहीं करती।",
     "valid": true
   },
   {
@@ -15076,6 +15472,10 @@
     "valid": true
   },
   {
+    "text": "कोई शोध-प्रबंध नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई संदेश मेल नहीं खाता।",
     "valid": true
   },
@@ -15184,6 +15584,14 @@
     "valid": true
   },
   {
+    "text": "क्रेडिट नियम",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट नियम, ऐच्छिक पंजीकरण, डिग्री ऑडिट और शोध-प्रबंध।",
+    "valid": true
+  },
+  {
     "text": "क्लाइंट ID",
     "valid": true
   },
@@ -15201,6 +15609,10 @@
   },
   {
     "text": "क्षमता",
+    "valid": true
+  },
+  {
+    "text": "क्षमता संवर्धन",
     "valid": true
   },
   {
@@ -15257,6 +15669,14 @@
   },
   {
     "text": "खुला",
+    "valid": true
+  },
+  {
+    "text": "खुला ऐच्छिक",
+    "valid": true
+  },
+  {
+    "text": "खुली",
     "valid": true
   },
   {
@@ -15648,6 +16068,10 @@
     "valid": true
   },
   {
+    "text": "जमा",
+    "valid": true
+  },
+  {
     "text": "जमा करने का समय {time}",
     "valid": true
   },
@@ -15992,6 +16416,10 @@
     "valid": true
   },
   {
+    "text": "डिग्री ऑडिट",
+    "valid": true
+  },
+  {
     "text": "डिजिटल",
     "valid": true
   },
@@ -16149,6 +16577,10 @@
   },
   {
     "text": "ड्राफ़्ट — विद्यार्थी के साथ साझा नहीं",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट — समीक्षा नहीं हुई",
     "valid": true
   },
   {
@@ -16736,6 +17168,14 @@
     "valid": true
   },
   {
+    "text": "पंजीकरण",
+    "valid": true
+  },
+  {
+    "text": "पंजीकरण विंडो",
+    "valid": true
+  },
+  {
     "text": "पड़ाव",
     "valid": true
   },
@@ -16773,6 +17213,10 @@
   },
   {
     "text": "पत्रिका",
+    "valid": true
+  },
+  {
+    "text": "पथ सलाह",
     "valid": true
   },
   {
@@ -16924,6 +17368,10 @@
     "valid": true
   },
   {
+    "text": "परीक्षा में",
+    "valid": true
+  },
+  {
     "text": "परीक्षा शुरू करने के लिए इंटरनेट चाहिए।",
     "valid": true
   },
@@ -16945,6 +17393,10 @@
   },
   {
     "text": "परीक्षाएँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "पर्यवेक्षक: {names}",
     "valid": true
   },
   {
@@ -17284,6 +17736,10 @@
     "valid": true
   },
   {
+    "text": "पुष्ट",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें",
     "valid": true
   },
@@ -17393,6 +17849,14 @@
   },
   {
     "text": "पूरा हुआ",
+    "valid": true
+  },
+  {
+    "text": "पूरी",
+    "valid": true
+  },
+  {
+    "text": "पूरी नहीं",
     "valid": true
   },
   {
@@ -17601,6 +18065,10 @@
   },
   {
     "text": "प्रति माह AI क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति विद्यार्थी {min}–{max} क्रेडिट",
     "valid": true
   },
   {
@@ -18265,6 +18733,10 @@
   },
   {
     "text": "बाद में",
+    "valid": true
+  },
+  {
+    "text": "बाहरी परीक्षक: {name}",
     "valid": true
   },
   {
@@ -19552,6 +20024,10 @@
     "valid": true
   },
   {
+    "text": "वापस लिया",
+    "valid": true
+  },
+  {
     "text": "वापस लिया गया",
     "valid": true
   },
@@ -19573,6 +20049,10 @@
   },
   {
     "text": "वास्तविक छात्र प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "विंडो पर वापस जाएँ",
     "valid": true
   },
   {
@@ -20036,6 +20516,10 @@
     "valid": true
   },
   {
+    "text": "शैक्षणिक",
+    "valid": true
+  },
+  {
     "text": "शैक्षणिक अवधियाँ",
     "valid": true
   },
@@ -20073,6 +20557,10 @@
   },
   {
     "text": "शैक्षणिक संरचना लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "शोध-प्रबंध",
     "valid": true
   },
   {
@@ -20261,6 +20749,10 @@
   },
   {
     "text": "संवेदनशील",
+    "valid": true
+  },
+  {
+    "text": "संशोधन",
     "valid": true
   },
   {
@@ -21248,6 +21740,10 @@
     "valid": true
   },
   {
+    "text": "सेमेस्टर घंटे",
+    "valid": true
+  },
+  {
     "text": "सोमवार",
     "valid": true
   },
@@ -21348,6 +21844,10 @@
     "valid": true
   },
   {
+    "text": "स्नातक के योग्य — स्नातक की पुष्टि एक व्यक्ति करता है",
+    "valid": true
+  },
+  {
     "text": "स्प्रेडशीट फ़ाइल",
     "valid": true
   },
@@ -21417,6 +21917,10 @@
   },
   {
     "text": "स्वास्थ्य स्थिति",
+    "valid": true
+  },
+  {
+    "text": "स्वीकार नहीं",
     "valid": true
   },
   {
@@ -22028,11 +22532,23 @@
     "valid": true
   },
   {
+    "text": "அறியப்படாத திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத தேவை",
+    "valid": true
+  },
+  {
     "text": "அறியப்படாத தொகுப்பு",
     "valid": true
   },
   {
     "text": "அறியப்படாத பாடநெறி",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத பாடம்",
     "valid": true
   },
   {
@@ -22385,6 +22901,14 @@
   },
   {
     "text": "ஆய்வகம்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வேடுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வேடுகள் இல்லை.",
     "valid": true
   },
   {
@@ -22964,6 +23488,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாளரத்தில் கோரிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாவிக்கு இன்னும் மேலெழுதல் மாற்றங்கள் பதிவாகவில்லை.",
     "valid": true
   },
@@ -23144,6 +23672,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் எந்தக் கற்பவருக்கும் தணிக்கை, ஆய்வேடு அல்லது ஆலோசனை இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் எந்தக் கற்பவருக்கும் தொகுப்பு, தேர்வு அல்லது கருத்து இல்லை.",
     "valid": true
   },
@@ -23200,6 +23732,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் கிரெடிட் விதிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் குடும்பங்கள் இல்லை",
     "valid": true
   },
@@ -23252,6 +23788,14 @@
     "valid": true
   },
   {
+    "text": "இன்னும் பட்டத் தணிக்கை இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பட்டம் பெறத் தகுதி இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பதிலளிக்கப்படவில்லை",
     "valid": true
   },
@@ -23265,6 +23809,10 @@
   },
   {
     "text": "இன்னும் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பதிவுச் சாளரங்கள் இல்லை.",
     "valid": true
   },
   {
@@ -23956,6 +24504,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்தப்பட்டது",
     "valid": true
   },
@@ -24248,6 +24800,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "ஏற்கப்பட்டது",
     "valid": true
   },
@@ -24380,7 +24936,15 @@
     "valid": true
   },
   {
+    "text": "ஒரு ஆலோசகர் AI ஆலோசனையைச் சரிபார்க்கிறார். அது ஒருபோதும் கற்பவரைப் பதிவு செய்யாது.",
+    "valid": true
+  },
+  {
     "text": "ஒரு கற்பவரின் திறந்த பட்டியல்களுக்கு பணம், காசோலை அல்லது வங்கிப் பரிமாற்ற ரசீதைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு கற்பவருக்கு {min}–{max} கிரெடிட்கள்",
     "valid": true
   },
   {
@@ -24980,6 +25544,10 @@
     "valid": true
   },
   {
+    "text": "கல்வியியல்",
+    "valid": true
+  },
+  {
     "text": "கழிப்பறை",
     "valid": true
   },
@@ -25216,6 +25784,18 @@
     "valid": true
   },
   {
+    "text": "கிரெடிட் விதிகள்",
+    "valid": true
+  },
+  {
+    "text": "கிரெடிட் விதிகள், விருப்பப் பாடப் பதிவு, பட்டத் தணிக்கைகள் மற்றும் ஆய்வேடுகள்.",
+    "valid": true
+  },
+  {
+    "text": "கிரெடிட்கள்",
+    "valid": true
+  },
+  {
     "text": "கிளையன்ட் ID",
     "valid": true
   },
@@ -25401,6 +25981,10 @@
   },
   {
     "text": "குறைந்த நிற வேறுபாடு",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது {min} {system}",
     "valid": true
   },
   {
@@ -25593,6 +26177,10 @@
   },
   {
     "text": "கோரிக்கை மறுக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கைகளைப் பார்",
     "valid": true
   },
   {
@@ -26700,6 +27288,10 @@
     "valid": true
   },
   {
+    "text": "திட்டக் கிரெடிட் விதிகள், விருப்பப் பாடக் கோரிக்கைகள், ஒவ்வொரு கற்பவரின் பட்டத் தணிக்கை, ஆய்வேட்டு மேற்பார்வை மற்றும் AI பாதை ஆலோசனையைப் பின்தொடருங்கள். AI ஆலோசனை குறிக்கப்பட்டுள்ளது; அது யாரையும் பதிவு செய்யாது.",
+    "valid": true
+  },
+  {
     "text": "திட்டங்களுக்குத் திரும்பு",
     "valid": true
   },
@@ -26761,6 +27353,10 @@
   },
   {
     "text": "தினசரி செய்தி வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "திருத்தங்கள்",
     "valid": true
   },
   {
@@ -26832,6 +27428,10 @@
     "valid": true
   },
   {
+    "text": "திறந்த விருப்பப் பாடம்",
+    "valid": true
+  },
+  {
     "text": "திறந்தது",
     "valid": true
   },
@@ -26844,7 +27444,15 @@
     "valid": true
   },
   {
+    "text": "திறன்",
+    "valid": true
+  },
+  {
     "text": "திறன் மற்றும் பொழுதுபோக்கு அகாடமி",
+    "valid": true
+  },
+  {
+    "text": "திறன் மேம்பாடு",
     "valid": true
   },
   {
@@ -27001,6 +27609,10 @@
   },
   {
     "text": "தேர்ந்தெடு…",
+    "valid": true
+  },
+  {
+    "text": "தேர்வில்",
     "valid": true
   },
   {
@@ -27788,6 +28400,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் பார்க்கக்கூடிய பாதை ஆலோசனை இல்லை.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் மட்டும் (HYOK)",
     "valid": true
   },
@@ -28112,7 +28728,15 @@
     "valid": true
   },
   {
+    "text": "பட்டத் தணிக்கை",
+    "valid": true
+  },
+  {
     "text": "பட்டம்",
+    "valid": true
+  },
+  {
+    "text": "பட்டம் பெறத் தகுதி — பட்டத்தை ஒருவர் உறுதிசெய்வார்",
     "valid": true
   },
   {
@@ -28380,6 +29004,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்யப்படவில்லை",
     "valid": true
   },
@@ -28429,6 +29057,14 @@
   },
   {
     "text": "பதிவுசெய்யப்பட்ட சாதனங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பதிவுச் சாளரங்களுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "பதிவுச் சாளரங்கள்",
     "valid": true
   },
   {
@@ -28605,6 +29241,10 @@
   },
   {
     "text": "பரிந்துரையைப் பயன்படுத்து ({color})",
+    "valid": true
+  },
+  {
+    "text": "பருவ மணிநேரங்கள்",
     "valid": true
   },
   {
@@ -28920,6 +29560,10 @@
     "valid": true
   },
   {
+    "text": "பாதை ஆலோசனை",
+    "valid": true
+  },
+  {
     "text": "பானம்",
     "valid": true
   },
@@ -29101,6 +29745,14 @@
   },
   {
     "text": "பூட்டப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பூர்த்தி",
+    "valid": true
+  },
+  {
+    "text": "பூர்த்தியாகவில்லை",
     "valid": true
   },
   {
@@ -29992,6 +30644,10 @@
     "valid": true
   },
   {
+    "text": "முன்மொழிவு",
+    "valid": true
+  },
+  {
     "text": "மும்மாதப் பருவங்கள்",
     "valid": true
   },
@@ -30093,6 +30749,10 @@
   },
   {
     "text": "மேற்கோள் ஆதாரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மேற்பார்வையாளர்கள்: {names}",
     "valid": true
   },
   {
@@ -30536,6 +31196,10 @@
     "valid": true
   },
   {
+    "text": "வரைவு — சரிபார்க்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "வரைவு — மாணவருடன் பகிரப்படவில்லை",
     "valid": true
   },
@@ -30888,6 +31552,10 @@
     "valid": true
   },
   {
+    "text": "விருப்பப் பாடக் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "விருப்பப் பாடம்",
     "valid": true
   },
@@ -30969,6 +31637,10 @@
   },
   {
     "text": "வெற்றி",
+    "valid": true
+  },
+  {
+    "text": "வெளித் தேர்வாளர்: {name}",
     "valid": true
   },
   {
