@@ -63,7 +63,7 @@ import {
   TEST_RESPONSES,
 } from "./fixtures/question-tests";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
-import { stage4AccessFixtures } from "./fixtures/stage4-access";
+import { withStage4Access } from "./fixtures/stage4-access";
 import {
   LEARNING_PATHS,
   MASTERY_RECORDS,
@@ -78,13 +78,7 @@ function clone<T>(items: readonly T[]): T[] {
 }
 
 function createDb() {
-  const access = demoAccessFixtures();
-  const stage4 = stage4AccessFixtures();
-  const stage4Grants = new Map(stage4.roles.map((role) => [role.id, role.permissions]));
-  const roles = access.roles.map((role) => ({
-    ...role,
-    permissions: [...role.permissions, ...(stage4Grants.get(role.id) ?? [])],
-  }));
+  const access = withStage4Access(demoAccessFixtures());
   return {
     groups: clone(F.GROUPS),
     institutions: clone(F.INSTITUTIONS),
@@ -97,8 +91,8 @@ function createDb() {
     users: clone(F.USERS),
     sessions: clone(F.SESSIONS),
     ssoProviders: clone(F.SSO_PROVIDERS),
-    permissions: clone([...access.permissions, ...stage4.permissions]),
-    roles: clone(roles),
+    permissions: clone(access.permissions),
+    roles: clone(access.roles),
     roleAssignments: clone(F.ROLE_ASSIGNMENTS),
     demoTenants: clone(F.DEMO_TENANTS),
     demoPersonas: clone(F.DEMO_PERSONAS),
@@ -108,11 +102,7 @@ function createDb() {
     textOverrideRevisions: clone(F.TEXT_OVERRIDE_REVISIONS),
     plans: clone(F.PLANS),
     tenantPlans: { ...F.TENANT_PLANS } as Record<string, string>,
-    entitlements: clone([
-      ...access.entitlements,
-      ...stage4.entitlements,
-      ...F.INSTALL_ENTITLEMENTS,
-    ]),
+    entitlements: clone([...access.entitlements, ...F.INSTALL_ENTITLEMENTS]),
     installs: structuredClone(F.INSTALLS) as Record<string, F.DemoInstall>,
     usageMeters: clone(F.USAGE_METERS),
     auditEvents: clone(F.AUDIT_EVENTS),

@@ -81,7 +81,7 @@
 | NEX-244 | M45 Credentials & badges: templates, issued, own and children's credentials, code check (read, D95) | C | done | Claude | 225, 243 |
 | NEX-245 | Stage 4 review build: walkthrough per persona × institution type, Playwright smoke | C | done | Claude | 226–244 |
 | NEX-246 | Stage 4 freeze (planner + Owner); build tasks planned at the freeze | — | done | Claude | 245 |
-| NEX-280 | Build: Stage 4 access goes real + DB + API for M29 curriculum and lesson planning | D | planned | — | 246 |
+| NEX-280 | Build: Stage 4 access goes real + DB + API for M29 curriculum and lesson planning | D | ready-for-review | Claude | 246 |
 | NEX-281 | Build: DB + API for M30 course spaces, modules, items, progress, discussions | D | planned | — | 280 |
 | NEX-282 | Build: DB + API for M31 content items, assets, lesson blocks, accessibility checks, publish | D | draft | — | 281 |
 | NEX-283 | Build: DB + API for M32 assignments, submissions, feedback, AI marking suggestions, peer reviews | D | draft | — | 282 |

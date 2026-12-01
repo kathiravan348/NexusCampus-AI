@@ -174,6 +174,29 @@ export const STAGE4_ENTITLEMENTS: readonly Entitlement[] = DEMO_TENANTS.flatMap(
     })),
 );
 
+/**
+ * Earlier access (Stage 1–3) plus Stage 4: permissions and entitlements appended, Stage 4 grants added to each system
+ * role. The mock database and the backend export (NEX-280) both use this, so the rows are added once.
+ */
+export function withStage4Access<
+  A extends {
+    permissions: readonly Permission[];
+    roles: readonly (typeof ROLES)[number][];
+    entitlements: readonly Entitlement[];
+  },
+>(access: A) {
+  const stage4 = stage4AccessFixtures();
+  const grants = new Map(stage4.roles.map((role) => [role.id, role.permissions]));
+  return {
+    permissions: [...access.permissions, ...stage4.permissions],
+    roles: access.roles.map((role) => ({
+      ...role,
+      permissions: [...role.permissions, ...(grants.get(role.id) ?? [])],
+    })),
+    entitlements: [...access.entitlements, ...stage4.entitlements],
+  };
+}
+
 /** Stage 4 access additions for the mock database. Roles carry only their Stage 4 grants. */
 export function stage4AccessFixtures() {
   return {

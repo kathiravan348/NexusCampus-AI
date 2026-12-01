@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-11-25 (Stage 3 build, M12 staff admissions, NEX-185) · Migrations: product `0028_admissions`, Nexus Control
+> State as of: 2026-12-01 (Stage 4 build, M29 curriculum and Stage 4 permissions, NEX-280) · Migrations: product `0041_curriculum`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -406,6 +406,25 @@ policy and composite tenant references.
 The application role may insert into both and update only run status, counts and window, and the decision columns.
 For applying and reversing a run it may insert and delete enrolments and update their `status`, `effective_to` and
 `updated_at`, and update a learner's `status`, `left_on` and `updated_at` (D84). Nothing else on those tables.
+
+## Curriculum and lesson planning (M29 — `0040_stage4_access`, `0041_curriculum`)
+
+Migration `0040_stage4_access` adds the 54 Stage 4 permissions (M29–M46, M91); demo seeding applies the exported
+Stage 4 system-role grants and module entitlements (D96). Every M29 table has an opaque `id`, a `tenant_id`, forced RLS
+with the `tenant_isolation` policy and composite tenant references. Id lists are checked by `m29_ids_valid` (no
+duplicates, no empty ids, a maximum length).
+
+| Table | Columns and constraints |
+|---|---|
+| `outcome_frameworks` | Optional institution, code, name, kind, source (`local` / `case_import`, the CASE document URI exactly for imports), version, active, timestamps. |
+| `outcomes` | Framework, optional parent (never itself), code (unique per framework), statement (1–2,000), order ≥ 1, optional CASE item id, subject and year-level id lists (≤ 20 each), timestamps. |
+| `outcome_mappings` | From and to outcome (different), strength 1–3, `created_at`. |
+| `syllabus_units` | Subject, optional year level, code, title, order, planned hours 0–500, outcome ids (≤ 50), `topics` as a JSON array of `{ id, title, order, outcomeIds }`, timestamps. |
+| `lesson_plans` | Subject offering, author staff profile, optional `date` and timetable slot, title, topic ids (1–20), outcome ids (≤ 20), objectives and resources (≤ 2,000), `activities` JSON array, source (`manual` / `ai_draft`), status (`draft`, `submitted`, `approved`, `returned`, `delivered`), reviewer and review time together, review note required when returned, timestamps. |
+| `coverage_entries` | Subject offering and topic (unique together), status, `covered_on` exactly when covered, delivering lesson plan, `updated_at`. |
+
+The application role reads every table and may insert and update `lesson_plans` and `coverage_entries`. Frameworks,
+outcomes, mappings and syllabus units are read-only in this step.
 
 ## Demo data
 
