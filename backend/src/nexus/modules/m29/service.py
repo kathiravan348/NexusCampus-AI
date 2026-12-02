@@ -3,6 +3,7 @@ transaction; `Idempotency-Key` replays are handled by the guard (`core/idempoten
 
 from datetime import UTC, date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
@@ -14,6 +15,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.modules.m01.models import Institution
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m16.models import TimetableSlot
 from nexus.modules.m17.service import active_staff
@@ -265,14 +267,27 @@ async def review_plan(auth: Authorized, plan_id: str, body: bytes) -> LessonPlan
     return plan_out(plan)
 
 
+def _now() -> datetime:
+    # The clock behind "today" in day rules; tests freeze it (D103). Stored timestamps keep the real time.
+    return datetime.now(UTC)
+
+
+async def _today(auth: Authorized) -> date:
+    # "Today" is the institution's date, not the UTC or server date (D103), as `m28.service._today`.
+    zone = await auth.ctx.db.scalar(select(Institution.time_zone).order_by(Institution.id).limit(1))
+    if zone is None:
+        raise ApiError(403, "forbidden", "You do not have permission to do this.")
+    return _now().astimezone(ZoneInfo(zone)).date()
+
+
 async def deliver_plan(auth: Authorized, plan_id: str, body: bytes) -> LessonPlanOut:
     plan, _ = await _own_plan(auth, plan_id, reviewer=False)
     if plan.status != "approved":
         raise conflict()
     data = parse(LessonPlanDeliveredIn, body)
-    now = datetime.now(UTC)
-    if data.delivered_on > now.date():
+    if data.delivered_on > await _today(auth):
         raise bad_field("deliveredOn", "Date is in the future")
+    now = datetime.now(UTC)
     plan.status = "delivered"
     plan.updated_at = now
     await _cover(auth, plan, data.delivered_on, now)

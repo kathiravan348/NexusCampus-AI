@@ -1,7 +1,7 @@
 import type { DiaryEntryInput } from "@nexus/contracts";
 import { LEARNER, TENANT, USER, resetMockDb } from "@nexus/mocks";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   useDaySummaries,
   useDiaryEntries,
@@ -98,7 +98,8 @@ function setupDiaryRecording() {
   const hook = renderHook(
     () => ({
       diary: useDiaryEntries(),
-      filtered: useDiaryEntries(input.learnerId, input.occurredAt.slice(0, 10)),
+      // The entry's `date` is Little Steps' date (Asia/Kolkata), not the UTC date of `occurredAt` (D103).
+      filtered: useDiaryEntries(input.learnerId, INSTITUTION_DATE),
       record: useRecordDiaryEntry(),
     }),
     { wrapper: wrapper({ db: freshDb() }) },
@@ -106,7 +107,17 @@ function setupDiaryRecording() {
   return { ...hook, input };
 }
 
+// 01:30 on 3 December in Asia/Kolkata, still 2 December in UTC: the clock is frozen so the test passes at any hour.
+const FROZEN_AT = new Date("2026-12-02T20:00:00Z");
+const INSTITUTION_DATE = "2026-12-03";
+
 describe("useRecordDiaryEntry", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(FROZEN_AT);
+  });
+  afterEach(() => vi.useRealTimers());
+
   it("sends online and refreshes both diary lists", async () => {
     const { result, input } = setupDiaryRecording();
     await waitFor(() => expect(result.current.filtered.isSuccess).toBe(true));

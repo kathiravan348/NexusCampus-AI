@@ -8,6 +8,7 @@ import {
   failureResponse,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb as db } from "../db";
@@ -174,7 +175,10 @@ function transition(action: Action, plan: LessonPlan, { raw, staffId }: WriteCtx
     case "delivered": {
       if (plan.status !== "approved") throw new ApiFailure("conflict");
       const { deliveredOn } = parseInput(schemas.LessonPlanDeliveredInputSchema, raw);
-      if (deliveredOn > updatedAt.slice(0, 10)) badField("deliveredOn", "Date is in the future");
+      // "Today" is the institution's date, not the UTC date (D103).
+      if (deliveredOn > tenantDate(plan.tenantId, updatedAt)) {
+        badField("deliveredOn", "Date is in the future");
+      }
       const delivered = { ...plan, status: "delivered" as const, updatedAt };
       coverTopics(delivered, deliveredOn);
       return delivered;
