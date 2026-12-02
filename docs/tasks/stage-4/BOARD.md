@@ -91,8 +91,9 @@
 | NEX-285 | Build: DB + API for M34 proctoring settings, sessions, recordings, flags and identity decisions (no biometric data) | D | done | Claude | 284, 303 |
 | NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and transcripts (reads + settings write; consent A-3) | D | planned | — | 281, 285 |
 | NEX-287 | Build: DB + API for M36 live classes, joins, recordings and AI summaries (demo provider) | D | planned | — | 281, 286 |
-| NEX-288 | Build: DB + API for M37 early years diary and M38 inclusion support plans | D | draft | — | 280 |
-| NEX-289 | Build: DB + API for M91 media, consent and portfolios (S3 storage) | D | draft | — | 288 |
+| NEX-288 | Build: DB + API for M37 early years diary, observations, milestones, pickup checks, ratios, day summaries (D102) | D | planned | — | 280, 287 |
+| NEX-305 | Build: DB + API for M38 inclusion support plans, goals, accommodations, sessions and goal progress — split from NEX-288 (D102) | D | draft | — | 280, 288 |
+| NEX-289 | Build: DB + API for M91 media, consent and portfolios (S3 storage) | D | draft | — | 288, 305 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families) | D | draft | — | 283, 284 |
 | NEX-291 | Write contracts + mocks: M39 loans and holds, M40 doubts and plan sharing, M41 bookings and purchases (D94) | B | draft | — | 246 |
 | NEX-292 | Write contracts + mocks: M42 registration decisions, M43 publish and refunds, M44 answering surveys, M45 issue / revoke / share (D95) | B | draft | — | 291 |
