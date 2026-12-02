@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M34 proctoring, NEX-285) · Migrations: product `0047_proctoring`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M35 tutor, NEX-286) · Migrations: product `0048_tutor`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -98,7 +98,7 @@ All three use forced RLS (`tenant_isolation`). No grant row is ever deleted; gra
 
 | Table | Key columns | Rules |
 |---|---|---|
-| `consents` | `id`, `tenant_id`, `person_id`, `purpose`, `status`, `given_by_person_id`, `method`, `recorded_at`, `withdrawn_at` | `withdrawn_at` set exactly when withdrawn, not before `recorded_at` |
+| `consents` | `id`, `tenant_id`, `person_id`, `purpose`, `status`, `given_by_person_id`, `method`, `recorded_at`, `withdrawn_at` | `withdrawn_at` set exactly when withdrawn, not before `recorded_at`; unique `(id, tenant_id)` reference key (`0048_tutor`) |
 | `data_subject_requests` | `id`, `tenant_id`, `person_id`, `kind`, `status`, `received_at`, `due_at`, `completed_at`, `handled_by`, `rejection_reason` | due after received; `completed_at` set exactly when completed or rejected; reason only when rejected |
 | `tenant_compliance` | `tenant_id`, `pack_code` (PK) | Which packs a tenant follows; the app only reads it. Pack rules live in code (`m06/packs.py`, = mock fixtures) |
 
@@ -507,6 +507,23 @@ The application role has `SELECT` on all four tables and column-level `UPDATE` o
 `proctoring_flags` (`review`, `reviewed_by_staff_profile_id`, `reviewed_at`, `review_note`, `decision_key`) and
 `proctoring_sessions` (`identity_result`, `identity_checked_by_staff_profile_id`, `identity_checked_at`, `identity_key`).
 Nothing is inserted or deleted by the API; recording deletion on `delete_on` is a later job (NEX-285).
+
+## AI tutor and learning paths (M35 — `0048_tutor`)
+
+Every M35 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
+(`learners`, `outcomes`, `course_spaces`, `role_profiles`, `consents`, `tutor_sessions`). Message text is the learner’s
+personal data: it is never logged or audited.
+
+| Table | Columns and constraints |
+|---|---|
+| `mastery_records` | Key `(learner_id, outcome_id)`, `level` (`not_started`, `emerging`, `developing`, `secure`, `mastered`; `not_started` exactly when `evidence_count` is 0), `score_bps` (0–10,000; 0 without evidence), `evidence_count` ≥ 0, `last_evidence_at` (set exactly when there is evidence), `updated_at`. |
+| `learning_paths` | `id`, learner, course space, `source` (`teacher`, `adaptive`), `assigned_by_staff_profile_id` (set exactly for `teacher`), `status` (`active`, `paused`, `completed`), `steps` (JSONB array of 1–100 steps), `created_at`, `updated_at >= created_at`. |
+| `tutor_settings` | Key `(tenant_id, course_space_id)`, `enabled`, `mode` (`hints_only`, `explain`, `socratic`), `audience` (`children`, `teens`, `adults`), `source_content_ids` (≤ 200 distinct), `daily_message_limit` (1–200), `transcripts_visible_to_staff`, `updated_by_staff_profile_id`, `updated_at`, server-only `request_key` (1–255, the last save’s `Idempotency-Key`). |
+| `tutor_sessions` | `id`, learner, course space, `learner_is_minor`, `consent_id` (required for a minor: a guardian’s consent in the same tenant), `status` (`open`, `closed`), `started_at`, `ended_at` (set exactly when `closed`, ≥ `started_at`), `message_count` ≥ 0, `transcripts_visible_to_staff` (as shown to the learner at the start), `flagged_for_review`. |
+| `tutor_messages` | `id`, session, `role` (`learner`, `tutor`), `text` (1–4,000 for a learner, 1–8,000 for the tutor), `created_at`. Tutor rows only: `ai_generated` (always true), `tier`, `sources` (JSONB array ≤ 10, at least one unless `blocked`), `locale`, `blocked`, `safety_category` (set exactly when blocked), `feedback` (`helpful`, `not_helpful`). Learner rows leave the tutor columns empty. |
+
+The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `tutor_settings` only; nothing is
+deleted by the API. Sessions, messages, mastery and paths are written by later tasks (M11 gateway, mastery jobs).
 
 ## Demo data
 
