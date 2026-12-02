@@ -93,7 +93,7 @@
 | NEX-287 | Build: DB + API for M36 live classes, joins, recordings and AI summaries (demo provider) | D | planned | — | 281, 286 |
 | NEX-288 | Build: DB + API for M37 early years diary, observations, milestones, pickup checks, ratios, day summaries (D102) | D | planned | — | 280, 287 |
 | NEX-305 | Build: DB + API for M38 inclusion support plans, goals, accommodations, sessions and goal progress — split from NEX-288 (D102) | D | planned | — | 280, 288 |
-| NEX-306 | Fix: M29 delivery date follows the institution's date; date tests freeze the clock (D103) | D | ready-for-review | Claude | 280, 279 |
+| NEX-306 | Fix: M29 delivery date follows the institution's date; date tests freeze the clock (D103) | D | done | Claude | 280, 279 |
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (S3 storage) | D | draft | — | 288, 305 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families) | D | draft | — | 283, 284 |
 | NEX-291 | Write contracts + mocks: M39 loans and holds, M40 doubts and plan sharing, M41 bookings and purchases (D94) | B | draft | — | 246 |
