@@ -16,6 +16,7 @@ import {
   failureResponse,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
@@ -57,7 +58,8 @@ function liveAccess(viewer: Viewer) {
 const invalidField = (path: string) => ({ path, message: "Invalid live class field" });
 
 function activeStaff(tenantId: string, now: string) {
-  const today = now.slice(0, 10);
+  // "Today" is the institution's date, not the UTC date (D103).
+  const today = tenantDate(tenantId, now);
   return ofTenant(mockDb.roleProfiles, tenantId).filter(
     (row) =>
       row.kind === "staff" &&
