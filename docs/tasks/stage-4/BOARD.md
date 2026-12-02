@@ -85,7 +85,7 @@
 | NEX-281 | Build: DB + API for M30 course spaces, modules, items, progress, discussions | D | done | Claude | 280 |
 | NEX-282 | Build: DB + API for M31 content items, assets, lesson blocks, accessibility checks, publish | D | done | Claude | 281 |
 | NEX-283 | Build: DB + API for M32 assignments, submissions, feedback, AI marking suggestions, peer reviews | D | done | Claude | 282 |
-| NEX-284 | Build: DB + API for M33 question banks, online tests, attempts, responses, item statistics (reads; D98) | D | planned | — | 283 |
+| NEX-284 | Build: DB + API for M33 question banks, online tests, attempts, responses, item statistics (reads; D98) | D | done | Claude | 283 |
 | NEX-303 | Build: API for M33 learner attempts — start, delivery, answers, submit with auto-scoring and negative marking, offline replay (D98) | D | planned | — | 284 |
 | NEX-285 | Build: DB + API for M34 proctoring sessions, flags and identity decisions (no biometric data) | D | draft | — | 284 |
 | NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and sessions (AI via M11, consent A-3) | D | draft | — | 280, 281 |
