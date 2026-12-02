@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M33 online tests, NEX-284) · Migrations: product `0045_online_tests`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M33 learner attempt writes, NEX-303) · Migrations: product `0046_test_attempt_writes`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -474,7 +474,7 @@ references (`course_spaces`, `assessments`, `rubrics`, `role_profiles`, `learner
 The application role reads every table and may insert and update `assignment_submissions` only. Assignments, feedback,
 AI marking suggestions, peer reviews and originality signals are read-only in this step.
 
-## Online tests (M33 — `0045_online_tests`)
+## Online tests (M33 — `0045_online_tests`, `0046_test_attempt_writes`)
 
 Every M33 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
 references (`institutions`, `role_profiles`, `course_spaces`, `assessments`, `learners`); id lists use `m29_ids_valid`.
@@ -484,11 +484,11 @@ references (`institutions`, `role_profiles`, `course_spaces`, `assessments`, `le
 | `question_banks` | Optional institution (null = group-shared), academic `code`, `name` (1–200), `subject_ids` (≤ 20), `editor_staff_profile_ids` (1–20), timestamps (`updated_at >= created_at`). |
 | `question_items` | Bank, `kind` (`single_choice`, `multiple_choice`, `true_false`, `short_text`, `numeric`, `essay`, `order`), `stem` (1–10,000), BCP 47 `language`, `options` JSON array (count and `correct` flags checked per kind), `accepted_answers` JSON array (1–20 for `short_text`, empty otherwise), `numeric_answer` JSON object (`value`, `tolerance` ≥ 0, set exactly for `numeric`), half-step `max_points` (0.5–100), `negative_points` (0–100, ≤ `max_points`, 0 for `essay` and `order`), optional `difficulty`, `outcome_ids` (≤ 20), optional `qti_identifier` (1–200) and `explanation` (≤ 5,000), `source` (`manual`, `ai_generated`), `status` (`draft`, `in_review`, `approved`, `retired`), `version` ≥ 1, creator profile, timestamps (`updated_at >= created_at`). |
 | `online_tests` | Optional course space and M20 `assessment_id`, `title` (1–200), `mode` (`practice`, `graded`, `adaptive`), `sections` JSON array (1–20; every section has a pool in `adaptive` mode), optional `time_limit_minutes` (1–600), `opens_at`, `closes_at > opens_at`, optional `attempts_allowed` (1–10; null only for `practice`), `shuffle_options`, `show_results` (`immediately`, `after_close`, `manual`), optional `pass_mark_bps` (1–10,000), `proctored` (never for `practice`), `status` (`draft`, `scheduled`, `open`, `closed`, `archived`), timestamps (`updated_at >= created_at`). |
-| `test_attempts` | Test, learner, `attempt_number` ≥ 1 (unique per test and learner), `status` (`in_progress`, `submitted`, `auto_submitted`, `marked`, `released`), `started_at`, `submitted_at` (set exactly when not `in_progress`, ≥ `started_at`), signed `score_points` in 0.01 steps (null when `in_progress`, required when `marked` or `released`, within `−max_points`…`max_points`), half-step `max_points` ≥ 0.5, UUID `client_id` (unique per test and learner), optional `device_id`. |
-| `test_responses` | Attempt, item (unique together), `selected_option_ids` (≤ 10), optional `text_answer` (≤ 20,000), optional finite `numeric_answer`, `flagged`, signed `auto_score` and `manual_score` in 0.01 steps, `marked_by_staff_profile_id` set together with `manual_score`, `answered_at`. |
+| `test_attempts` | Test, learner, `attempt_number` ≥ 1 (unique per test and learner), `status` (`in_progress`, `submitted`, `auto_submitted`, `marked`, `released`), `started_at`, `submitted_at` (set exactly when not `in_progress`, ≥ `started_at`), signed `score_points` in 0.01 steps (null when `in_progress`, required when `marked` or `released`, within `−max_points`…`max_points`), half-step `max_points` ≥ 0.5, UUID `client_id` (unique per test and learner), optional `device_id`; server-only `delivery` JSON array (the delivered sections with learner-safe items and options in the delivered order, required while `in_progress`, never holding `correct`, `acceptedAnswers`, `numericAnswer` or `explanation` anywhere) and `deadline_at` (set together with `delivery`, after `started_at`; NEX-303, D99). |
+| `test_responses` | Attempt, item (unique together), `selected_option_ids` (≤ 10), optional `text_answer` (≤ 20,000), optional finite `numeric_answer`, `flagged`, signed `auto_score` and `manual_score` in 0.01 steps, `marked_by_staff_profile_id` set together with `manual_score`, `answered_at`, server-only `request_key` (1–255, the `Idempotency-Key` of the latest save, for outbox replays after the 24 h key window; NEX-303, D99). |
 | `item_statistics` | Surrogate server-only `id`, item, optional test (null = across all tests; unique `(item_id, test_id)` with `NULLS NOT DISTINCT`), `responses` ≥ 0, `facility_bps` (0–10,000), optional finite `discrimination` (−1…1), `option_counts` JSON object, `computed_at`. |
 
-The application role has `SELECT` only on all six tables in this step; attempt and response writes are granted in NEX-303.
+The application role has `SELECT` on all six tables and `INSERT`, `UPDATE` on `test_attempts` and `test_responses` (learner attempt writes, NEX-303); nothing is deleted.
 
 ## Demo data
 
