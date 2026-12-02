@@ -1,4 +1,4 @@
-"""SQLAlchemy mappings for migration 0045_online_tests (M33, NEX-284)."""
+"""SQLAlchemy mappings for migrations 0045_online_tests (M33, NEX-284) and 0046_test_attempt_writes (NEX-303)."""
 
 from datetime import datetime
 from decimal import Decimal
@@ -212,6 +212,17 @@ class TestAttempt(OnlineTestRow, Base):
             "score_points IS NULL OR (score_points >= -max_points AND score_points <= max_points)", name="score_range"
         ),
         CheckConstraint(f"client_id ~ '{UUID_REGEX}'", name="client_id_valid"),
+        CheckConstraint(
+            "(delivery IS NULL) = (deadline_at IS NULL) AND (status <> 'in_progress' OR delivery IS NOT NULL) AND "
+            "(delivery IS NULL OR jsonb_typeof(delivery) = 'array') AND "
+            "(deadline_at IS NULL OR deadline_at > started_at)",
+            name="delivery_valid",
+        ),
+        CheckConstraint(
+            "delivery IS NULL OR NOT jsonb_path_exists(delivery, '$.** ? (exists(@.correct) || "
+            "exists(@.acceptedAnswers) || exists(@.numericAnswer) || exists(@.explanation))')",
+            name="delivery_no_key",
+        ),
         Index("ix_test_attempts_test", "test_id"),
         Index("ix_test_attempts_learner", "learner_id"),
     )
@@ -225,6 +236,9 @@ class TestAttempt(OnlineTestRow, Base):
     max_points: Mapped[Decimal] = mapped_column(Numeric(9, 1))
     client_id: Mapped[str] = mapped_column(String(36))
     device_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
+    # Server-only (D99): the learner-safe sections as delivered, and when answers stop being accepted.
+    delivery: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB(none_as_null=True))
+    deadline_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class TestResponse(OnlineTestRow, Base):
@@ -244,6 +258,7 @@ class TestResponse(OnlineTestRow, Base):
         CheckConstraint(
             "(manual_score IS NOT NULL) = (marked_by_staff_profile_id IS NOT NULL)", name="manual_marker_valid"
         ),
+        CheckConstraint("request_key IS NULL OR length(request_key) BETWEEN 1 AND 255", name="request_key_valid"),
         Index("ix_test_responses_attempt", "attempt_id"),
     )
     attempt_id: Mapped[str] = mapped_column(String(ID_LENGTH))
@@ -256,6 +271,8 @@ class TestResponse(OnlineTestRow, Base):
     manual_score: Mapped[Decimal | None] = mapped_column(Numeric(7, 2))
     marked_by_staff_profile_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     answered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Server-only (D99): the `Idempotency-Key` of the latest save, for outbox replays after the 24 h key window.
+    request_key: Mapped[str | None] = mapped_column(String(255))
 
 
 class ItemStatistic(OnlineTestRow, Base):

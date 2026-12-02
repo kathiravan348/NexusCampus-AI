@@ -1,4 +1,4 @@
-"""Frozen M33 wire shapes from contracts/src/questions.ts and online-tests.ts (D96, NEX-284)."""
+"""Frozen M33 wire shapes from contracts/src/questions.ts and online-tests.ts (D96, NEX-284, NEX-303)."""
 
 import math
 from datetime import datetime
@@ -8,7 +8,9 @@ from typing import Annotated, Literal, Self
 from pydantic import (
     AfterValidator,
     BeforeValidator,
+    ConfigDict,
     Field,
+    StrictBool,
     StrictFloat,
     StrictInt,
     StrictStr,
@@ -278,3 +280,55 @@ class ItemStatisticOut(Contract):
     def _finite(cls, value: float | None) -> float | None:
         check(value is None or math.isfinite(value), "discrimination must be finite")
         return value
+
+
+class StartAttemptIn(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True, validate_by_alias=True, validate_by_name=False)
+    client_id: UuidText
+
+
+class TestAnswerIn(Contract):
+    """`TestAnswerInput`; the text answer is personal data (V-7), so errors carry field paths only."""
+
+    model_config = ConfigDict(hide_input_in_errors=True, validate_by_alias=True, validate_by_name=False)
+    selected_option_ids: UniqueOptions10
+    text_answer: StrictStr | None
+    numeric_answer: Annotated[StrictFloat, Field(allow_inf_nan=False)] | None
+    flagged: StrictBool
+
+    @field_validator("text_answer")
+    @classmethod
+    def _text(cls, value: str | None) -> str | None:
+        # The frozen limit counts UTF-16 code units (zod `.max`); PostgreSQL text cannot hold NUL.
+        check(value is None or (chr(0) not in value and len(value.encode("utf-16-le")) // 2 <= 20000), "too long")
+        return value
+
+
+class QuestionOptionDeliveryOut(Contract):
+    id: OptionId
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+
+
+class QuestionDeliveryOut(Contract):
+    """`QuestionDelivery`: what a learner sees of an item, never the answer key or the explanation (D99)."""
+
+    id: Id
+    kind: QuestionKind
+    stem: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10000)]
+    language: str
+    options: Annotated[list[QuestionOptionDeliveryOut], Field(max_length=10)]
+    max_points: Annotated[Number, Field(ge=0.5, le=100)]
+    negative_points: Annotated[Number, Field(ge=0, le=100)]
+
+
+class DeliverySectionOut(Contract):
+    id: Id
+    title: Name
+    items: list[QuestionDeliveryOut]
+
+
+class AttemptDeliveryOut(Contract):
+    attempt: TestAttemptOut
+    deadline_at: datetime | None
+    sections: list[DeliverySectionOut]
+    answers: list[TestResponseOut]

@@ -1433,7 +1433,8 @@ def test_models_forced_rls_and_grants(test_db: DbUrls) -> None:
                 ),
                 {"n": name},
             ).one()
-            assert tuple(privs) == (True, False, False, False)
+            writes = name in ("test_attempts", "test_responses")  # learner attempt writes (NEX-303)
+            assert tuple(privs) == (True, writes, writes, False)
     engine.dispose()
 
 
