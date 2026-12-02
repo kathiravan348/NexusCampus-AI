@@ -90,7 +90,7 @@
 | NEX-303 | Build: API for M33 learner attempts — start, delivery, answers, submit with auto-scoring and negative marking, offline replay (D98) | D | done | Claude | 284, 304 |
 | NEX-285 | Build: DB + API for M34 proctoring settings, sessions, recordings, flags and identity decisions (no biometric data) | D | planned | — | 284, 303 |
 | NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and transcripts (reads + settings write; consent A-3) | D | planned | — | 281, 285 |
-| NEX-287 | Build: DB + API for M36 live classes, recordings and AI summaries (demo provider) | D | draft | — | 281 |
+| NEX-287 | Build: DB + API for M36 live classes, joins, recordings and AI summaries (demo provider) | D | planned | — | 281, 286 |
 | NEX-288 | Build: DB + API for M37 early years diary and M38 inclusion support plans | D | draft | — | 280 |
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (S3 storage) | D | draft | — | 288 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families) | D | draft | — | 283, 284 |
