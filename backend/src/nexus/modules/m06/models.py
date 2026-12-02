@@ -3,7 +3,7 @@ compares these models with the migrated database."""
 
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base, id_column
@@ -21,6 +21,8 @@ class Consent(Base):
         CheckConstraint("method IN ('form', 'digital_signature', 'in_app', 'paper')", name="method_known"),
         CheckConstraint("(withdrawn_at IS NULL) = (status <> 'withdrawn')", name="withdrawn_at_when_withdrawn"),
         CheckConstraint("withdrawn_at IS NULL OR withdrawn_at >= recorded_at", name="withdrawn_after_recorded"),
+        # Reference key for tenant-bound links such as an M35 tutor session's consent (0048_tutor, NEX-286).
+        UniqueConstraint("id", "tenant_id", name="uq_consents_ref_tenant"),
     )
     id: Mapped[str] = id_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(String(ID_LENGTH), ForeignKey("tenants.id"), index=True)
