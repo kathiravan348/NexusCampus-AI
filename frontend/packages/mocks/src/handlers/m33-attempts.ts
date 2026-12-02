@@ -24,6 +24,10 @@ export function resultsVisible(test: OnlineTest): boolean {
   );
 }
 
+export function resultsReleased(test: OnlineTest, attempt: Pick<TestAttempt, "status">): boolean {
+  return resultsVisible(test) || attempt.status === "released";
+}
+
 function shuffled<T>(values: readonly T[], seed: string): T[] {
   let state = 2166136261;
   for (const char of seed) state = Math.imul(state ^ char.charCodeAt(0), 16777619);
@@ -99,16 +103,18 @@ function answersOf(attempt: TestAttempt) {
   return ofTenant(db.testResponses, attempt.tenantId).filter((row) => row.attemptId === attempt.id);
 }
 
-function learnerAttempt(attempt: TestAttempt, test: OnlineTest): TestAttempt {
-  if (resultsVisible(test) || attempt.scorePoints === null) return attempt;
-  if (attempt.status === "marked" || attempt.status === "released")
-    throw new ApiFailure("not_found");
-  return { ...attempt, scorePoints: null };
+export function learnerAttempt(attempt: TestAttempt, test: OnlineTest): TestAttempt {
+  if (resultsReleased(test, attempt) || attempt.scorePoints === null) return attempt;
+  return {
+    ...attempt,
+    status: attempt.status === "marked" ? "submitted" : attempt.status,
+    scorePoints: null,
+  };
 }
 
 function delivery(attempt: TestAttempt, test: OnlineTest) {
   const { sections, deadlineAt } = snapshotOf(attempt, test);
-  const visible = resultsVisible(test);
+  const visible = resultsReleased(test, attempt);
   return AttemptDeliverySchema.parse({
     attempt: learnerAttempt(attempt, test),
     sections,

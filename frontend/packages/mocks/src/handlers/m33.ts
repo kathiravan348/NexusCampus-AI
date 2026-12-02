@@ -22,7 +22,8 @@ import { applyScenario, readScenario } from "../scenarios";
 import { learningSpaceAccess } from "./m32";
 import {
   getDelivery,
-  resultsVisible,
+  learnerAttempt,
+  resultsReleased,
   saveAnswer,
   startAttempt,
   submitAttempt,
@@ -173,8 +174,14 @@ export const m33Handlers = [
     ok(OnlineTestSchema, testAccess(ctx.viewer).testById(ctx.params["id"])),
   ),
   get("/online-tests/:id/attempts", M, (ctx) => {
-    const { testById, attemptsOf } = testAccess(ctx.viewer);
-    return list(ctx, attemptsOf(testById(ctx.params["id"])), pageSchema(TestAttemptSchema));
+    const { testById, canReadClass, attemptsOf } = testAccess(ctx.viewer);
+    const test = testById(ctx.params["id"]);
+    const rows = attemptsOf(test);
+    return list(
+      ctx,
+      canReadClass(test) ? rows : rows.map((row) => learnerAttempt(row, test)),
+      pageSchema(TestAttemptSchema),
+    );
   }),
   get("/attempts/:id/responses", M, (ctx) => {
     const { tenantId } = ctx.viewer;
@@ -187,7 +194,7 @@ export const m33Handlers = [
     const rows = ofTenant(mockDb.testResponses, tenantId).filter(
       (row) => row.attemptId === attempt.id,
     );
-    const visible = canReadClass(test) || resultsVisible(test);
+    const visible = canReadClass(test) || resultsReleased(test, attempt);
     return list(
       ctx,
       visible

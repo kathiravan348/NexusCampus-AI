@@ -90,7 +90,7 @@ describe("AttemptList (M33)", () => {
 
     const hiddenView = renderAttemptList(test, false, learner);
     expect(await screen.findByText("Attempt 1")).toBeInTheDocument();
-    expect(screen.getByText("Marked")).toBeInTheDocument();
+    expect(screen.getByText("Submitted")).toBeInTheDocument();
     expect(screen.getByText("Score: Not released")).toBeInTheDocument();
     expect(screen.queryByText(/13 \/ 14/)).not.toBeInTheDocument();
     expect(screen.queryByText("Sofia Gomez")).not.toBeInTheDocument();
