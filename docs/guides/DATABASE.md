@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M35 tutor, NEX-286) · Migrations: product `0048_tutor`, Nexus Control
+> State as of: 2026-12-03 (Stage 4 build, M36 live classes, NEX-287) · Migrations: product `0049_live_classes`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -524,6 +524,23 @@ personal data: it is never logged or audited.
 
 The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `tutor_settings` only; nothing is
 deleted by the API. Sessions, messages, mastery and paths are written by later tasks (M11 gateway, mastery jobs).
+
+## Live classes (M36 — `0049_live_classes`)
+
+Every M36 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
+(`course_spaces`, `timetable_slots`, `role_profiles`, `live_sessions`, `live_recordings`). No column holds a join link,
+meeting password, provider secret or recording storage key; titles and summaries are never logged or audited.
+
+| Table | Columns and constraints |
+|---|---|
+| `live_sessions` | `id`, `course_space_id` (empty for an institution-wide session), `title` (trimmed, 1–200), `scheduled_start`, `scheduled_end` (after the start), `host_staff_profile_ids` (1–10 distinct), `recording_enabled`, `attendance_from_joins`, `timetable_slot_id`, `provider` (settings key, `^[a-z][a-z0-9_-]{1,31}$`), `external_meeting_id`, `status` (`scheduled`, `live`, `ended`, `cancelled`), `actual_start` (set exactly when `live` or `ended`), `actual_end` (set exactly when `ended`, ≥ `actual_start`), `created_at`, `updated_at >= created_at`; server-only `scheduled_by_staff_profile_id` and `request_key` (both or neither, key 1–255, unique per tenant, scheduler and key). |
+| `live_joins` | `id`, session, `profile_id` (a role profile), `role` (`host`, `participant`), `joined_at`, `left_at` (≥ `joined_at`), `duration_seconds` (≥ 0 and not longer than the time between joining and leaving). |
+| `live_recordings` | `id`, session, `status` (`processing`, `ready`, `failed`, `deleted`), `duration_seconds` ≥ 0, `size_bytes` ≥ 1 (bigint), `delete_on` (on or after the recording's UTC day), `visible_to_learners`, `notice_shown_to_participants` (always true), `created_at`. Metadata only. |
+| `live_summaries` | `id`, session (one summary per session), recording (of the same session), `ai_generated` (always true), `tier`, `language`, `summary` (trimmed, 1–5,000), `chapters` (JSONB array ≤ 50), `status` (`draft`, `published`), `published_by_staff_profile_id` and `published_at` (set exactly when published, ≥ `created_at`), `created_at`; server-only `publish_key` (1–255, only on a published summary). |
+
+The application role has `SELECT` on all four tables, `INSERT` on `live_sessions` and column `UPDATE` of `status`,
+`published_by_staff_profile_id`, `published_at` and `publish_key` on `live_summaries` only; nothing is deleted by the
+API. Joins, recordings and summaries are written by later tasks (provider integration, recording jobs, M11 gateway).
 
 ## Demo data
 
