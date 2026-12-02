@@ -51,6 +51,9 @@ class Access:
     def teaches(self, space: CourseSpace) -> bool:
         return any(profile in self.staff_ids for profile in space.staff_profile_ids)
 
+    def reads_class(self, space: CourseSpace | None) -> bool:
+        return (self.manage and not self.learner_ids) or (space is not None and self.teaches(space))
+
     def visible(self) -> ColumnElement[bool]:
         if self.manage:
             return true()
@@ -73,11 +76,11 @@ class Access:
         return and_(CourseSpace.status == "published", or_(teaching, enrolled))
 
 
-async def access(auth: Authorized) -> Access:
+async def access(auth: Authorized, manage: str = MANAGE) -> Access:
     db, person = auth.ctx.db, auth.ctx.person_id
     staff = await db.scalars(select(RoleProfile.id).where(RoleProfile.person_id == person, RoleProfile.kind == "staff"))
     learners = await db.scalars(select(Learner.id).where(Learner.person_id == person))
-    return Access(auth.grants.has(MANAGE), list(staff), list(learners))
+    return Access(auth.grants.has(manage), list(staff), list(learners))
 
 
 async def space_by_id(auth: Authorized, view: Access, space_id: str) -> CourseSpace:
