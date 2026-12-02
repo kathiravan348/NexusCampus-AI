@@ -83,7 +83,7 @@
 | NEX-246 | Stage 4 freeze (planner + Owner); build tasks planned at the freeze | — | done | Claude | 245 |
 | NEX-280 | Build: Stage 4 access goes real + DB + API for M29 curriculum and lesson planning | D | done | Claude | 246 |
 | NEX-281 | Build: DB + API for M30 course spaces, modules, items, progress, discussions | D | planned | — | 280 |
-| NEX-282 | Build: DB + API for M31 content items, assets, lesson blocks, accessibility checks, publish | D | draft | — | 281 |
+| NEX-282 | Build: DB + API for M31 content items, assets, lesson blocks, accessibility checks, publish | D | planned | — | 281 |
 | NEX-283 | Build: DB + API for M32 assignments, submissions, feedback, AI marking suggestions, peer reviews | D | draft | — | 282 |
 | NEX-284 | Build: DB + API for M33 question banks, online tests, attempts, responses, item statistics (offline replay) | D | draft | — | 282 |
 | NEX-285 | Build: DB + API for M34 proctoring sessions, flags and identity decisions (no biometric data) | D | draft | — | 284 |
