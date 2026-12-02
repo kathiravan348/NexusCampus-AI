@@ -10,7 +10,7 @@ import {
   pageSchema,
   type LessonPlanInput,
 } from "@nexus/contracts";
-import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 import { MOCK_HEADER, permissionsOf } from "../context";
 import { mockDb as db, resetMockDb } from "../db";
 import * as fixtures from "../fixtures";
@@ -295,4 +295,23 @@ it("forbids a reviewer from reviewing their own submission", async () => {
   db.lessonPlans[db.lessonPlans.indexOf(plan)] = { ...plan, staffProfileId };
   const path = planPath + "/" + plan.id + "/review";
   await status(send("POST", path, riverside, USER.rvHelen, decision), 403);
+});
+
+it("refuses a delivery date after the institution's today, not the UTC date (D103)", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-02T20:00:00Z")); // 01:30 on 3 December in Asia/Kolkata
+  try {
+    const institution = db.institutions.find((row) => row.tenantId === riverside)!;
+    institution.locale = { ...institution.locale, timeZone: "Asia/Kolkata" };
+    const plan = db.lessonPlans.find((row) => row.id === LESSON_PLAN.rvApproved)!;
+    const author = db.roleProfiles.find((row) => row.id === plan.staffProfileId)!;
+    const user = db.users.find(
+      (row) => row.tenantId === riverside && row.personId === author.personId,
+    )!;
+    const path = `/lesson-plans/${plan.id}/delivered`;
+    await status(send("POST", path, riverside, user.id, { deliveredOn: "2026-12-04" }), 400);
+    await status(send("POST", path, riverside, user.id, { deliveredOn: "2026-12-03" }), 200);
+  } finally {
+    vi.useRealTimers();
+  }
 });

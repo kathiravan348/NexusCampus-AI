@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import Iterator
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,6 +10,7 @@ from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.modules.m29 import service as m29_service
 from nexus.modules.m29.models import CoverageEntry, LessonPlan, Outcome, OutcomeFramework, OutcomeMapping, SyllabusUnit
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
@@ -148,7 +149,11 @@ def test_reads_filters_and_tenant_boundaries(client: TestClient, kc: FakeKeycloa
 
 
 @pytest.mark.usefixtures("curriculum")
-def test_workflow_review_delivery_and_coverage(client: TestClient, kc: FakeKeycloak, curriculum: Engine) -> None:
+def test_workflow_review_delivery_and_coverage(
+    client: TestClient, kc: FakeKeycloak, curriculum: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Frozen at 01:30 on 3 December in Little Steps' zone (Asia/Kolkata), still 2 December in UTC (D103).
+    monkeypatch.setattr(m29_service, "_now", lambda: datetime(2026, 12, 2, 20, 0, tzinfo=UTC))
     sign_in(client, kc, **TEACHER)
     created = client.post(API + "lesson-plans", json=PLAN, headers=csrf(client))
     assert created.status_code == 201, created.text
@@ -174,11 +179,9 @@ def test_workflow_review_delivery_and_coverage(client: TestClient, kc: FakeKeycl
     assert client.post(url + "/delivered", json={"deliveredOn": "2026-11-30"}, headers=csrf(client)).status_code == 403
 
     sign_in(client, kc, **TEACHER)
-    future = (datetime.now(UTC).date() + timedelta(days=2)).isoformat()
-    late = client.post(url + "/delivered", json={"deliveredOn": future}, headers=csrf(client))
+    late = client.post(url + "/delivered", json={"deliveredOn": "2026-12-04"}, headers=csrf(client))
     assert late.status_code == 400 and late.json()["error"]["details"][0]["path"] == "deliveredOn"
-    today = date.today().isoformat()
-    delivered = client.post(url + "/delivered", json={"deliveredOn": today}, headers=csrf(client))
+    delivered = client.post(url + "/delivered", json={"deliveredOn": "2026-12-03"}, headers=csrf(client))
     assert delivered.status_code == 200 and delivered.json()["status"] == "delivered"
     again = client.post(url + "/submit", json={}, headers=csrf(client))
     assert again.status_code == 409 and again.json()["error"]["code"] == "conflict"
