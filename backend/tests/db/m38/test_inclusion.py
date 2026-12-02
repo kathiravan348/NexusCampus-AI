@@ -349,7 +349,10 @@ PLAN_PATHS = ("", "/goals", "/accommodations", "/sessions", "/progress")
 
 
 @pytest.mark.usefixtures("m38")
-def test_a_manager_reads_every_plan_with_filters_and_paging(client: TestClient, kc: FakeKeycloak) -> None:
+def test_a_manager_reads_every_plan_with_filters_and_paging(
+    client: TestClient, kc: FakeKeycloak, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
     as_user(client, kc)  # Priya: m38.plan.manage
     plans = get(client, "support-plans")
     assert ids(plans) == [PL1, PL2, PL3, PL4] and all(set(row) == PLAN_KEYS for row in items(plans))
@@ -390,6 +393,7 @@ def test_a_manager_reads_every_plan_with_filters_and_paging(client: TestClient, 
     for path in PLAN_PATHS:
         for plan in ("missing", PL_RV):
             assert get(client, f"support-plans/{plan}{path}").status_code == 404, (plan, path)
+    assert NEEDS not in caplog.text and NOTE_TEXT not in caplog.text  # plan texts are read, never logged
 
 
 @pytest.mark.usefixtures("m38")
