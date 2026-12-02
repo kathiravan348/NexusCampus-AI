@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M30 courses and discussions, NEX-281) · Migrations: product `0042_courses`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M31 content studio, NEX-282) · Migrations: product `0043_content`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -442,6 +442,20 @@ lists use `m29_ids_valid`. Staff profiles and class groups of a space are id lis
 
 The application role reads every table, inserts `discussion_posts` and updates `discussion_threads` (post count and
 last post time). Spaces, modules, items and progress are read-only in this step.
+
+## Content studio (M31 — `0043_content`)
+
+Every M31 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
+references; id lists use `m29_ids_valid`.
+
+| Table | Columns and constraints |
+|---|---|
+| `content_assets` | Kind (`image`, `video`, `audio`, `document`, `package`, `captions`), plain file name (1–200, no `/ : \` or control characters), content type (1–100), `size_bytes` (1–2,000,000,000), `sha256` (64 lowercase hex), server-only nullable `storage_key` (never returned by the API), `created_at`. |
+| `content_items` | Institution, kind (`lesson`, `video`, `audio`, `document`, `scorm12`, `scorm2004`, `xapi`, `cmi5`), title (1–200), BCP 47 `language`, `outcome_ids` (≤ 20), status (`draft`, `in_review`, `published`, `archived`), `version` ≥ 1, `blocks` JSON array (1–200) exactly for lessons, `asset_id` exactly for video/audio/document, `text_track_asset_ids` (≤ 10, empty outside video/audio), `package` JSON object exactly for package kinds, nullable `duration_seconds` ≥ 0, `ai_assisted`, `accessibility` JSON object (required without `error` issues when `published`), `created_by_profile_id`, timestamps (`updated_at >= created_at`). |
+| `content_attempts` | Content item, learner, UUID `registration`, status (`incomplete`, `completed`, `passed`, `failed`), optional `score_bps` (0–10,000), `time_spent_seconds` ≥ 0, `started_at`, `finished_at` (set exactly when not `incomplete` and not before `started_at`). |
+
+The application role reads every table and may insert and update `content_items`. Assets and attempts are read-only
+in this step.
 
 ## Demo data
 
