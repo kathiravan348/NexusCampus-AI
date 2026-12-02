@@ -92,7 +92,7 @@
 | NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and transcripts (reads + settings write; consent A-3) | D | done | Claude | 281, 285 |
 | NEX-287 | Build: DB + API for M36 live classes, joins, recordings and AI summaries (demo provider) | D | done | Claude | 281, 286 |
 | NEX-288 | Build: DB + API for M37 early years diary, observations, milestones, pickup checks, ratios, day summaries (D102) | D | done | Claude | 280, 287 |
-| NEX-305 | Build: DB + API for M38 inclusion support plans, goals, accommodations, sessions and goal progress — split from NEX-288 (D102) | D | planned | — | 280, 288 |
+| NEX-305 | Build: DB + API for M38 inclusion support plans, goals, accommodations, sessions and goal progress — split from NEX-288 (D102) | D | done | Claude | 280, 288 |
 | NEX-306 | Fix: M29 delivery date follows the institution's date; date tests freeze the clock (D103) | D | done | Claude | 280, 279 |
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | planned | — | 288, 305, 290 |
 | NEX-307 | Build: S3-compatible file storage — M31 assets, M91 media and portfolio exports (signed upload / fetch; image and client library need the Owner's OK, D105) | D | draft | — | 289 |
