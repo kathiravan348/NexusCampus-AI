@@ -159,6 +159,14 @@ class SubmissionIn(Contract):
     link_url: StrictStr | None
     submit: StrictBool
 
+    @field_validator("text")
+    @classmethod
+    def _text(cls, value: str | None) -> str | None:
+        # The frozen limit counts UTF-16 code units (zod `.max`); PostgreSQL text cannot hold NUL.
+        if value is not None and ("\x00" in value or len(value.encode("utf-16-le")) // 2 > 20000):
+            raise ValueError("text is too long or not storable")
+        return value
+
     @field_validator("link_url")
     @classmethod
     def _link(cls, value: str | None) -> str | None:

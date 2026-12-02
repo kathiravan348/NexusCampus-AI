@@ -884,6 +884,9 @@ def test_submission_writes_order_conflicts_replay_and_audit(
     bad_bodies: list[Any] = [
         {"clientId": "not-a-uuid", "text": essay_text, "linkUrl": None, "submit": False},
         {"clientId": U4, "text": "x" * 20001, "linkUrl": None, "submit": False},
+        # 10 001 emoji = 20 002 UTF-16 units: over the frozen limit although only 10 001 code points.
+        {"clientId": U4, "text": "\U0001f600" * 10001, "linkUrl": None, "submit": False},
+        {"clientId": U4, "text": essay_text + "\x00", "linkUrl": None, "submit": False},
         {"clientId": U4, "text": essay_text, "linkUrl": "http://insecure.example.edu/a", "submit": False},
         {"clientId": U4, "text": essay_text, "linkUrl": essay_link, "submit": "true"},
         {"clientId": U4, "text": essay_text, "linkUrl": essay_link, "submit": False, "extra": 1},

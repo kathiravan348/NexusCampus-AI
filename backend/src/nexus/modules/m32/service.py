@@ -5,6 +5,7 @@ later ones by the submission's stored `client_id`."""
 from datetime import UTC, datetime
 
 from sqlalchemy import ColumnElement, and_, false, or_, select, true
+from sqlalchemy import text as sa_text
 from sqlalchemy.dialects.postgresql import array
 
 from nexus.core.audit import AuditInput, changes, record_audit
@@ -218,6 +219,9 @@ async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> 
         raise not_found()
 
     data = parse_submission(body)
+    # Serialise saves per learner and assignment: the row lock below cannot cover a first attempt that does not exist.
+    lock = "SELECT pg_advisory_xact_lock(hashtext('m32.submission:' || :t || ':' || :a || ':' || :l))"
+    await db.execute(sa_text(lock), {"t": auth.ctx.tenant.tenant_id, "a": target.id, "l": learner_id})
     own = list(
         await db.scalars(
             select(AssignmentSubmission)
