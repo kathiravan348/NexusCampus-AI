@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-01 (Stage 4 build, M29 curriculum and Stage 4 permissions, NEX-280) · Migrations: product `0041_curriculum`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M30 courses and discussions, NEX-281) · Migrations: product `0042_courses`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -425,6 +425,23 @@ duplicates, no empty ids, a maximum length).
 
 The application role reads every table and may insert and update `lesson_plans` and `coverage_entries`. Frameworks,
 outcomes, mappings and syllabus units are read-only in this step.
+
+## Courses and discussions (M30 — `0042_courses`)
+
+Every M30 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references; id
+lists use `m29_ids_valid`. Staff profiles and class groups of a space are id lists (no foreign key), as in M15.
+
+| Table | Columns and constraints |
+|---|---|
+| `course_spaces` | Institution, kind (`class`, `course`, `community`), subject offering exactly for a class, academic year (required for a class), code, title (1–200), summary (≤ 2,000), staff profile ids (1–20), class group ids (≤ 20), status (`draft`, `published`, `archived`), optional start and end (end not before start), `self_enrol` only for a course, timestamps. |
+| `course_modules` | Space, title, order ≥ 1 (unique per space), optional unlock date, prerequisite module ids (≤ 10, never itself), outcome ids (≤ 20). |
+| `course_items` | Module, kind (`page`, `file`, `link`, `content`, `assignment`, `test`, `live_session`, `discussion`), title, order, `ref_id` exactly for content, assignment, test, live session and discussion items, https `url` exactly for links, required, completion (`none`, `view`, `submit` for assignments, `pass` for tests, content and assignments with `pass_mark_bps` 1–10,000), optional due time, published. |
+| `course_progress` | Space and learner (primary key), completed item ids, `percent_bps` 0–10,000, last activity time. |
+| `discussion_threads` | Space, title, author profile, pinned, locked, `post_count` ≥ 0, last post time, `created_at`. |
+| `discussion_posts` | Thread, optional parent post (never itself), author profile, body (1–5,000), hidden exactly with the hiding profile, `created_at`, optional `edited_at` (not before creation), server-only `client_id` (the offline `Idempotency-Key`, unique per author). |
+
+The application role reads every table, inserts `discussion_posts` and updates `discussion_threads` (post count and
+last post time). Spaces, modules, items and progress are read-only in this step.
 
 ## Demo data
 
