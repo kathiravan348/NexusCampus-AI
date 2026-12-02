@@ -134,3 +134,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-02 | NEX-282 | `backend:check` passed 687 tests in 4m 15.5s total (test 4m 12.3s), over the 3m soft budget while `review:check` also ran in parallel. |
 | 2026-12-02 | NEX-283 | `backend:check` passed 691 tests in 2m 45.0s (OK); `review:check` passed in 2m 42.5s (`check:test` 2m 11.7s, over the 2m soft budget while running concurrently with `backend:check`). |
 | 2026-12-02 | NEX-284 | `backend:check` passed 695 tests in 4m 27.3s (over the 3m soft budget while running concurrently with `review:check`); `review:check` passed in 2m 28.6s (OK). |
+| 2026-12-02 | NEX-304 | `backend:check` passed 696 tests in 3m 29.6s (test 3m 22.2s, over the 3m soft budget while running concurrently with `review:check`); `review:check` passed in 2m 26.3s (OK). |

@@ -29,9 +29,13 @@ function get(
   return fetch(`http://localhost/api/v1${path}`, { ...init, headers });
 }
 function writeAttempt(path: string, body: unknown = {}, key?: string) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(key ? { "Idempotency-Key": key } : {}),
+  };
   return get(path, USER.rvHelen, tenant, {
     method: key ? "PUT" : "POST",
-    headers: { "Content-Type": "application/json", ...(key ? { "Idempotency-Key": key } : {}) },
+    headers,
     body: JSON.stringify(body),
   });
 }
@@ -54,9 +58,7 @@ function practice() {
 }
 
 function addOtherAttempt(attempt: ReturnType<typeof practice>["attempt"]) {
-  const learner = mockDb.learners.find(
-    (row) => row.tenantId === tenant && row.id !== attempt.learnerId,
-  )!;
+  const learner = mockDb.learners.find((r) => r.tenantId === tenant && r.id !== attempt.learnerId)!;
   const other = {
     ...attempt,
     id: "attempt-other",
@@ -71,6 +73,9 @@ async function parse<T>(response: Response, schema: Parser<T>, status = 200): Pr
   expect(response.status).toBe(status);
   return schema.parse(await response.json());
 }
+const attemptPage = pageSchema(TestAttemptSchema);
+const responsePage = pageSchema(TestResponseSchema);
+const read = async <T>(path: string, schema: Parser<T>) => parse(await get(path), schema);
 
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
@@ -83,32 +88,20 @@ afterAll(() => server.close());
 describe("M33 read handlers", () => {
   it("serves all question-bank and test endpoints to an admin", async () => {
     const { attempt, test, bank, path } = practice();
-    const banks = await parse(await get("/question-banks"), pageSchema(QuestionBankSchema));
-    expect(banks.items).toEqual([bank]);
-    const items = await parse(
-      await get(`/question-items?bankId=${bank.id}`),
-      pageSchema(QuestionItemSchema),
-    );
+    expect((await read("/question-banks", pageSchema(QuestionBankSchema))).items).toEqual([bank]);
+    const items = await read(`/question-items?bankId=${bank.id}`, pageSchema(QuestionItemSchema));
     expect(items.total).toBe(4);
     expect(items.items.every((row) => row.bankId === bank.id)).toBe(true);
-    const tests = await parse(
-      await get(`/online-tests?courseSpaceId=${test.courseSpaceId}`),
+    const tests = await read(
+      `/online-tests?courseSpaceId=${test.courseSpaceId}`,
       pageSchema(OnlineTestSchema),
     );
     expect(tests.items).toEqual([test]);
-    expect(await parse(await get(path), OnlineTestSchema)).toEqual(test);
-    const attempts = await parse(await get(`${path}/attempts`), pageSchema(TestAttemptSchema));
-    expect(attempts.items).toEqual([attempt]);
-    const responses = await parse(
-      await get(`/attempts/${attempt.id}/responses`),
-      pageSchema(TestResponseSchema),
-    );
-    expect(responses.total).toBe(3);
-    const statistics = await parse(
-      await get(`${path}/item-statistics`),
-      pageSchema(ItemStatisticSchema),
-    );
-    expect(statistics.items[0]?.testId).toBe(test.id);
+    expect(await read(path, OnlineTestSchema)).toEqual(test);
+    expect((await read(`${path}/attempts`, attemptPage)).items).toEqual([attempt]);
+    expect((await read(`/attempts/${attempt.id}/responses`, responsePage)).total).toBe(3);
+    const stats = await read(`${path}/item-statistics`, pageSchema(ItemStatisticSchema));
+    expect(stats.items[0]?.testId).toBe(test.id);
   });
 
   it("limits learners to their visible tests and own attempts without bank access", async () => {
@@ -116,11 +109,9 @@ describe("M33 read handlers", () => {
     signInAs(learner.personId, "learner");
     const other = addOtherAttempt(attempt);
     mockDb.onlineTests.push({ ...test, id: "test-draft", status: "draft" });
-    const tests = await parse(await get("/online-tests"), pageSchema(OnlineTestSchema));
-    expect(tests.items).toEqual([test]);
+    expect((await read("/online-tests", pageSchema(OnlineTestSchema))).items).toEqual([test]);
     expect((await get("/online-tests/test-draft")).status).toBe(404);
-    const attempts = await parse(await get(`${path}/attempts`), pageSchema(TestAttemptSchema));
-    expect(attempts.items).toEqual([attempt]);
+    expect((await read(`${path}/attempts`, attemptPage)).items).toEqual([attempt]);
     expect((await get(`/attempts/${other.id}/responses`)).status).toBe(404);
     expect((await get("/question-banks")).status).toBe(403);
     expect((await get(`/question-items?bankId=${bank.id}`)).status).toBe(403);
@@ -128,22 +119,24 @@ describe("M33 read handlers", () => {
   });
 
   it.each([
-    ["immediately", "open", true],
-    ["after_close", "open", false],
-    ["after_close", "closed", true],
-    ["manual", "closed", false],
-  ] as const)("applies %s result visibility when the test is %s", async (policy, status, shown) => {
-    const { attempt, test, learner, space } = practice();
+    ["immediately", "open", "marked", true],
+    ["after_close", "open", "submitted", false],
+    ["after_close", "open", "marked", false],
+    ["after_close", "closed", "marked", true],
+    ["manual", "closed", "submitted", false],
+    ["manual", "closed", "marked", false],
+    ["manual", "closed", "released", true],
+  ] as const)("applies %s/%s/%s release visibility", async (policy, status, attStatus, shown) => {
+    const { attempt, test, learner, space, path } = practice();
     signInAs(learner.personId, "learner");
-    test.showResults = policy;
-    test.status = status;
+    Object.assign(test, { showResults: policy, status });
+    attempt.status = attStatus;
     const response = mockDb.testResponses.find((row) => row.attemptId === attempt.id)!;
-    response.manualScore = 1;
-    response.markedByStaffProfileId = space.staffProfileIds[0]!;
-    const responses = await parse(
-      await get(`/attempts/${attempt.id}/responses`),
-      pageSchema(TestResponseSchema),
-    );
+    Object.assign(response, { manualScore: 1, markedByStaffProfileId: space.staffProfileIds[0]! });
+    const maskedStatus = attStatus === "marked" ? "submitted" : attStatus;
+    const expected = shown ? attempt : { ...attempt, status: maskedStatus, scorePoints: null };
+    expect((await read(`${path}/attempts`, attemptPage)).items).toEqual([expected]);
+    const responses = await read(`/attempts/${attempt.id}/responses`, responsePage);
     expect(responses.items[0]).toEqual(
       shown
         ? response
@@ -157,15 +150,11 @@ describe("M33 read handlers", () => {
     signInAs(staff.personId, "teacher");
     const teacherRole = mockDb.roles.find((row) => row.id === roleId(tenant, "teacher"))!;
     teacherRole.permissions = teacherRole.permissions.filter((code) => code !== "m33.test.manage");
+    attempt.status = "marked";
     const other = addOtherAttempt(attempt);
     test.showResults = "manual";
-    const attempts = await parse(await get(`${path}/attempts`), pageSchema(TestAttemptSchema));
-    expect(attempts.items).toEqual([attempt, other]);
-    const responses = await parse(
-      await get(`/attempts/${attempt.id}/responses`),
-      pageSchema(TestResponseSchema),
-    );
-    expect(responses.items).toEqual(
+    expect((await read(`${path}/attempts`, attemptPage)).items).toEqual([attempt, other]);
+    expect((await read(`/attempts/${attempt.id}/responses`, responsePage)).items).toEqual(
       mockDb.testResponses.filter((row) => row.attemptId === attempt.id),
     );
   });
@@ -255,6 +244,9 @@ it("starts, saves and submits an attempt with results hidden until close", async
   const submitted = await parse(await submit(), TestAttemptSchema);
   expect(submitted).toMatchObject({ status: "submitted", scorePoints: null });
   expect(await parse(await submit(), TestAttemptSchema)).toEqual(submitted);
+  const stored = mockDb.testAttempts.find((row) => row.id === submitted.id)!;
+  Object.assign(stored, { status: "marked", scorePoints: item.maxPoints });
+  expect(await parse(await submit(), TestAttemptSchema)).toEqual(submitted);
   expect((await begin(path, nextId)).status).toBe(409);
   const responses = () => get(`${attemptPath}/responses`);
   const page = pageSchema(TestResponseSchema);
@@ -262,6 +254,10 @@ it("starts, saves and submits an attempt with results hidden until close", async
   expect(await score()).toBeNull();
   test.status = "closed";
   expect(await score()).toBe(item.maxPoints);
+  test.showResults = "manual";
+  expect(await parse(await submit(), TestAttemptSchema)).toEqual(submitted);
+  stored.status = "released";
+  expect(await parse(await submit(), TestAttemptSchema)).toEqual(stored);
 });
 
 it("rejects late answers and auto-submits after the deadline", async () => {

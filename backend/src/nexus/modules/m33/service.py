@@ -1,4 +1,4 @@
-"""M33 question bank and online test reads (visibility, masking and errors as `m33.ts`, NEX-284)."""
+"""M33 question bank and online test reads (visibility, masking and errors as `m33.ts`, NEX-284, NEX-304)."""
 
 from sqlalchemy import ColumnElement, and_, false, select, true
 
@@ -37,6 +37,22 @@ def _forbidden() -> ApiError:
 
 def results_visible(test: OnlineTest) -> bool:
     return test.show_results == "immediately" or (test.show_results == "after_close" and test.status == "closed")
+
+
+def results_released(test: OnlineTest, attempt: TestAttempt | TestAttemptOut) -> bool:
+    return results_visible(test) or attempt.status == "released"
+
+
+def learner_attempt(row: TestAttempt | TestAttemptOut, test: OnlineTest) -> TestAttemptOut:
+    out = row if isinstance(row, TestAttemptOut) else TestAttemptOut.model_validate(row, from_attributes=True)
+    if results_released(test, out) or out.score_points is None:
+        return out
+    return out.model_copy(
+        update={
+            "status": "submitted" if out.status == "marked" else out.status,
+            "score_points": None,
+        }
+    )
 
 
 async def _require_bank_access(auth: Authorized) -> None:
@@ -106,10 +122,14 @@ async def online_test(auth: Authorized, test_id: str) -> OnlineTestOut:
 async def attempts(auth: Authorized, test_id: str, page: PageQuery) -> Page[TestAttemptOut]:
     view = await space_access(auth, MANAGE)
     found, space = await _test(auth, view, test_id)
+    staff = view.reads_class(space)
     stmt = select(TestAttempt).where(TestAttempt.test_id == found.id).order_by(TestAttempt.id)
-    if not view.reads_class(space):
+    if not staff:
         stmt = stmt.where(TestAttempt.learner_id.in_(view.learner_ids) if view.learner_ids else false())
-    return await page_of(auth, stmt, TestAttemptOut, page)
+    result = await page_of(auth, stmt, TestAttemptOut, page)
+    if staff:
+        return result
+    return result.model_copy(update={"items": [learner_attempt(item, found) for item in result.items]})
 
 
 async def responses(auth: Authorized, attempt_id: str, page: PageQuery) -> Page[TestResponseOut]:
@@ -130,7 +150,7 @@ async def responses(auth: Authorized, attempt_id: str, page: PageQuery) -> Page[
         raise not_found()
     stmt = select(TestResponse).where(TestResponse.attempt_id == attempt.id).order_by(TestResponse.id)
     result = await page_of(auth, stmt, TestResponseOut, page)
-    if staff or results_visible(test):
+    if staff or results_released(test, attempt):
         return result
     masked = [
         item.model_copy(update={"auto_score": None, "manual_score": None, "marked_by_staff_profile_id": None})

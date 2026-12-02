@@ -20,6 +20,7 @@ from nexus.modules.m33.models import (
 )
 from nexus.modules.m33.models import TestAttempt as AttemptModel
 from nexus.modules.m33.models import TestResponse as ResponseModel
+from nexus.modules.m33.service import learner_attempt
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
 from tests.fake_keycloak import FakeKeycloak
@@ -55,7 +56,13 @@ T_DRAFT, T_NOSPACE, T_INDRAFT, T_OTHER, T_RV = (
     "m33-t-rv",
 )
 ATT_IMM_ROHAN, ATT_IMM_PEER = "m33-att-imm-rohan", "m33-att-imm-peer"
-ATT_AO_ROHAN, ATT_AC_ROHAN, ATT_MAN_ROHAN = "m33-att-ao-rohan", "m33-att-ac-rohan", "m33-att-man-rohan"
+ATT_AO_ROHAN, ATT_AO_MARKED = "m33-att-ao-rohan", "m33-att-ao-marked"
+ATT_AC_ROHAN = "m33-att-ac-rohan"
+ATT_MAN_ROHAN, ATT_MAN_MARKED, ATT_MAN_RELEASED = (
+    "m33-att-man-rohan",
+    "m33-att-man-marked",
+    "m33-att-man-released",
+)
 ATT_NOSPACE, ATT_RV = "m33-att-nospace", "m33-att-rv"
 
 U1 = "11111111-1111-4111-8111-111111111133"
@@ -65,6 +72,9 @@ U4 = "44444444-4444-4444-8444-444444444433"
 U5 = "55555555-5555-4555-8555-555555555533"
 U6 = "66666666-6666-4666-8666-666666666633"
 U7 = "77777777-7777-4777-8777-777777777733"
+U8 = "88888888-8888-4888-8888-888888888834"
+U9 = "99999999-9999-4999-8999-999999999934"
+U10 = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa34"
 
 BANK_KEYS = {
     "id",
@@ -591,7 +601,7 @@ def _seed_m33(conn: Any) -> None:
             "tl": 60,
             "op": past,
             "cl": soon,
-            "att": 1,
+            "att": 3,
             "sr": "manual",
             "proc": False,
             "st": "closed",
@@ -692,7 +702,7 @@ def _seed_m33(conn: Any) -> None:
 
     att_sql = text(
         "INSERT INTO test_attempts (id, tenant_id, test_id, learner_id, attempt_number, status, started_at, "
-        "submitted_at, score_points, max_points, client_id, device_id) VALUES (:id, :t, :tid, :lid, 1, :st, "
+        "submitted_at, score_points, max_points, client_id, device_id) VALUES (:id, :t, :tid, :lid, :num, :st, "
         ":sat, :sub, :sc, :mp, :cid, NULL)"
     )
     for arow in (
@@ -701,6 +711,7 @@ def _seed_m33(conn: Any) -> None:
             "t": "ten-ls",
             "tid": T_IMM,
             "lid": "m33-l-rohan",
+            "num": 1,
             "st": "marked",
             "sat": past,
             "sub": past + timedelta(minutes=10),
@@ -713,6 +724,7 @@ def _seed_m33(conn: Any) -> None:
             "t": "ten-ls",
             "tid": T_IMM,
             "lid": "m33-l-peer",
+            "num": 1,
             "st": "released",
             "sat": past,
             "sub": past + timedelta(minutes=12),
@@ -725,18 +737,33 @@ def _seed_m33(conn: Any) -> None:
             "t": "ten-ls",
             "tid": T_AO,
             "lid": "m33-l-rohan",
+            "num": 1,
             "st": "submitted",
             "sat": past,
             "sub": past + timedelta(minutes=15),
-            "sc": None,
+            "sc": 2.25,
             "mp": 7.0,
             "cid": U3,
+        },
+        {
+            "id": ATT_AO_MARKED,
+            "t": "ten-ls",
+            "tid": T_AO,
+            "lid": "m33-l-rohan",
+            "num": 2,
+            "st": "marked",
+            "sat": past + timedelta(minutes=30),
+            "sub": past + timedelta(minutes=45),
+            "sc": 3.50,
+            "mp": 7.0,
+            "cid": U8,
         },
         {
             "id": ATT_AC_ROHAN,
             "t": "ten-ls",
             "tid": T_AC,
             "lid": "m33-l-rohan",
+            "num": 1,
             "st": "marked",
             "sat": past,
             "sub": past + timedelta(minutes=15),
@@ -749,18 +776,46 @@ def _seed_m33(conn: Any) -> None:
             "t": "ten-ls",
             "tid": T_MAN,
             "lid": "m33-l-rohan",
+            "num": 1,
             "st": "submitted",
             "sat": past,
             "sub": past + timedelta(minutes=20),
-            "sc": None,
+            "sc": 4.00,
             "mp": 9.0,
             "cid": U5,
+        },
+        {
+            "id": ATT_MAN_MARKED,
+            "t": "ten-ls",
+            "tid": T_MAN,
+            "lid": "m33-l-rohan",
+            "num": 2,
+            "st": "marked",
+            "sat": past + timedelta(minutes=30),
+            "sub": past + timedelta(minutes=50),
+            "sc": 7.50,
+            "mp": 9.0,
+            "cid": U9,
+        },
+        {
+            "id": ATT_MAN_RELEASED,
+            "t": "ten-ls",
+            "tid": T_MAN,
+            "lid": "m33-l-rohan",
+            "num": 3,
+            "st": "released",
+            "sat": past + timedelta(hours=1),
+            "sub": past + timedelta(hours=1, minutes=20),
+            "sc": 8.25,
+            "mp": 9.0,
+            "cid": U10,
         },
         {
             "id": ATT_NOSPACE,
             "t": "ten-ls",
             "tid": T_NOSPACE,
             "lid": "m33-l-rohan",
+            "num": 1,
             "st": "released",
             "sat": past,
             "sub": past + timedelta(minutes=5),
@@ -773,6 +828,7 @@ def _seed_m33(conn: Any) -> None:
             "t": "ten-rv",
             "tid": T_RV,
             "lid": "m33-l-rv",
+            "num": 1,
             "st": "marked",
             "sat": past,
             "sub": past + timedelta(minutes=5),
@@ -846,6 +902,20 @@ def _seed_m33(conn: Any) -> None:
             "at": past + timedelta(minutes=5),
         },
         {
+            "id": "m33-res-ao-marked",
+            "t": "ten-ls",
+            "aid": ATT_AO_MARKED,
+            "iid": Q_SC,
+            "sel": ["A"],
+            "txt": None,
+            "num": None,
+            "flg": False,
+            "auto": 4.00,
+            "man": 3.50,
+            "by": "rp-ls-arjun-staff",
+            "at": past + timedelta(minutes=35),
+        },
+        {
             "id": "m33-res-ac-1",
             "t": "ten-ls",
             "aid": ATT_AC_ROHAN,
@@ -886,6 +956,34 @@ def _seed_m33(conn: Any) -> None:
             "man": 3.75,
             "by": "rp-ls-arjun-staff",
             "at": past + timedelta(minutes=7),
+        },
+        {
+            "id": "m33-res-man-marked",
+            "t": "ten-ls",
+            "aid": ATT_MAN_MARKED,
+            "iid": Q_SC,
+            "sel": ["A"],
+            "txt": None,
+            "num": None,
+            "flg": False,
+            "auto": 4.00,
+            "man": 3.50,
+            "by": "rp-ls-arjun-staff",
+            "at": past + timedelta(minutes=37),
+        },
+        {
+            "id": "m33-res-man-released",
+            "t": "ten-ls",
+            "aid": ATT_MAN_RELEASED,
+            "iid": Q_SC,
+            "sel": ["A"],
+            "txt": None,
+            "num": None,
+            "flg": False,
+            "auto": 4.00,
+            "man": 3.75,
+            "by": "rp-ls-arjun-staff",
+            "at": past + timedelta(hours=1, minutes=7),
         },
         {
             "id": "m33-res-rv-1",
@@ -1040,6 +1138,14 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     rohan_att = imm_atts.json()["items"][1]
     assert rohan_att["clientId"] == U1 and rohan_att["scorePoints"] == -0.75 and rohan_att["maxPoints"] == 6.5
     assert ids(client.get(API + f"online-tests/{T_NOSPACE}/attempts")) == [ATT_NOSPACE]
+    assert [
+        (a["id"], a["status"], a["scorePoints"])
+        for a in client.get(API + f"online-tests/{T_AO}/attempts").json()["items"]
+    ] == [(ATT_AO_MARKED, "marked", 3.5), (ATT_AO_ROHAN, "submitted", 2.25)]
+    assert [
+        (a["id"], a["status"], a["scorePoints"])
+        for a in client.get(API + f"online-tests/{T_MAN}/attempts").json()["items"]
+    ] == [(ATT_MAN_MARKED, "marked", 7.5), (ATT_MAN_RELEASED, "released", 8.25), (ATT_MAN_ROHAN, "submitted", 4.0)]
     ao_res = client.get(API + f"attempts/{ATT_AO_ROHAN}/responses")
     assert set(ao_res.json()["items"][0].keys()) == RESPONSE_KEYS
     assert ao_res.json()["items"][0]["autoScore"] == -1.25 and ao_res.json()["items"][0]["manualScore"] == 3.5
@@ -1088,7 +1194,17 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     assert ids(client.get(API + f"online-tests/{T_IMM}/attempts")) == [ATT_IMM_PEER, ATT_IMM_ROHAN]
     assert client.get(API + f"online-tests/{T_NOSPACE}/attempts").status_code == 404
     assert client.get(API + f"attempts/{ATT_NOSPACE}/responses").status_code == 404
+    assert [
+        (a["id"], a["status"], a["scorePoints"])
+        for a in client.get(API + f"online-tests/{T_AO}/attempts").json()["items"]
+    ] == [(ATT_AO_MARKED, "marked", 3.5), (ATT_AO_ROHAN, "submitted", 2.25)]
+    assert [
+        (a["id"], a["status"], a["scorePoints"])
+        for a in client.get(API + f"online-tests/{T_MAN}/attempts").json()["items"]
+    ] == [(ATT_MAN_MARKED, "marked", 7.5), (ATT_MAN_RELEASED, "released", 8.25), (ATT_MAN_ROHAN, "submitted", 4.0)]
     assert client.get(API + f"attempts/{ATT_MAN_ROHAN}/responses").json()["items"][0]["manualScore"] == 3.75
+    assert client.get(API + f"attempts/{ATT_MAN_MARKED}/responses").json()["items"][0]["manualScore"] == 3.5
+    assert client.get(API + f"attempts/{ATT_MAN_RELEASED}/responses").json()["items"][0]["manualScore"] == 3.75
 
     # Seeded teacher (Arjun) has m33.test.manage + m33.bank.manage -> reads banks, all ten-ls tests, and stats.
     sign_in(client, kc, **TEACHER)
@@ -1116,6 +1232,7 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     rohan_imm_atts = client.get(API + f"online-tests/{T_IMM}/attempts")
     assert ids(rohan_imm_atts) == [ATT_IMM_ROHAN]
     assert rohan_imm_atts.json()["items"][0]["clientId"] == U1
+    assert rohan_imm_atts.json()["items"][0]["status"] == "marked"
     assert rohan_imm_atts.json()["items"][0]["scorePoints"] == -0.75
     learner_payloads.append(rohan_imm_atts.text)
 
@@ -1130,27 +1247,59 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     assert imm_rows[1]["numericAnswer"] == 9.82
     learner_payloads.append(imm_res.text)
 
-    # showResults=after_close while status=open -> scores and marker masked.
-    ao_learner = client.get(API + f"attempts/{ATT_AO_ROHAN}/responses")
-    assert ao_learner.status_code == 200
-    assert ao_learner.json()["items"][0]["autoScore"] is None
-    assert ao_learner.json()["items"][0]["manualScore"] is None
-    assert ao_learner.json()["items"][0]["markedByStaffProfileId"] is None
-    learner_payloads.append(ao_learner.text)
+    # showResults=after_close while status=open -> attempts hide scores (marked -> submitted) and responses masked.
+    ao_atts = client.get(API + f"online-tests/{T_AO}/attempts")
+    assert ao_atts.status_code == 200
+    assert [(a["id"], a["status"], a["scorePoints"]) for a in ao_atts.json()["items"]] == [
+        (ATT_AO_MARKED, "submitted", None),
+        (ATT_AO_ROHAN, "submitted", None),
+    ]
+    learner_payloads.append(ao_atts.text)
+    for aid in (ATT_AO_ROHAN, ATT_AO_MARKED):
+        ao_learner = client.get(API + f"attempts/{aid}/responses")
+        assert ao_learner.status_code == 200
+        assert ao_learner.json()["items"][0]["autoScore"] is None
+        assert ao_learner.json()["items"][0]["manualScore"] is None
+        assert ao_learner.json()["items"][0]["markedByStaffProfileId"] is None
+        learner_payloads.append(ao_learner.text)
 
-    # showResults=after_close while status=closed -> scores visible (exact negative scores).
+    # showResults=after_close while status=closed -> attempt and response scores visible (exact negative scores).
+    ac_atts = client.get(API + f"online-tests/{T_AC}/attempts")
+    assert ac_atts.status_code == 200
+    assert [(a["id"], a["status"], a["scorePoints"]) for a in ac_atts.json()["items"]] == [
+        (ATT_AC_ROHAN, "marked", -1.5),
+    ]
+    learner_payloads.append(ac_atts.text)
     ac_learner = client.get(API + f"attempts/{ATT_AC_ROHAN}/responses")
     assert ac_learner.status_code == 200
     assert [r["autoScore"] for r in ac_learner.json()["items"]] == [-1.25, -0.25]
     learner_payloads.append(ac_learner.text)
 
-    # showResults=manual -> scores and marker masked even when closed.
-    man_learner = client.get(API + f"attempts/{ATT_MAN_ROHAN}/responses")
-    assert man_learner.status_code == 200
-    assert man_learner.json()["items"][0]["autoScore"] is None
-    assert man_learner.json()["items"][0]["manualScore"] is None
-    assert man_learner.json()["items"][0]["markedByStaffProfileId"] is None
-    learner_payloads.append(man_learner.text)
+    # showResults=manual -> submitted and marked attempts hidden (marked -> submitted), released shown (D100).
+    man_atts = client.get(API + f"online-tests/{T_MAN}/attempts")
+    assert man_atts.status_code == 200
+    assert [(a["id"], a["status"], a["scorePoints"]) for a in man_atts.json()["items"]] == [
+        (ATT_MAN_MARKED, "submitted", None),
+        (ATT_MAN_RELEASED, "released", 8.25),
+        (ATT_MAN_ROHAN, "submitted", None),
+    ]
+    learner_payloads.append(man_atts.text)
+    for aid in (ATT_MAN_ROHAN, ATT_MAN_MARKED):
+        man_learner = client.get(API + f"attempts/{aid}/responses")
+        assert man_learner.status_code == 200
+        assert man_learner.json()["items"][0]["autoScore"] is None
+        assert man_learner.json()["items"][0]["manualScore"] is None
+        assert man_learner.json()["items"][0]["markedByStaffProfileId"] is None
+        learner_payloads.append(man_learner.text)
+    man_rel_res = client.get(API + f"attempts/{ATT_MAN_RELEASED}/responses")
+    assert man_rel_res.status_code == 200
+    man_rel_row = man_rel_res.json()["items"][0]
+    assert (man_rel_row["autoScore"], man_rel_row["manualScore"], man_rel_row["markedByStaffProfileId"]) == (
+        4.0,
+        3.75,
+        "rp-ls-arjun-staff",
+    )
+    learner_payloads.append(man_rel_res.text)
 
     # Peer's attempt is hidden from Rohan.
     assert client.get(API + f"attempts/{ATT_IMM_PEER}/responses").status_code == 404
@@ -1169,10 +1318,13 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     ):
         assert forbidden_token not in joined
 
-    # 5. Other learner in class (Peer) sees only own attempt; Outsider sees nothing.
+    # 5. Other learner in class (Peer) sees only own attempt (never Rohan's marked or released attempts); Outsider none.
     sign_in(client, kc, **PEER)
     assert ids(client.get(API + f"online-tests/{T_IMM}/attempts")) == [ATT_IMM_PEER]
-    assert client.get(API + f"attempts/{ATT_IMM_ROHAN}/responses").status_code == 404
+    assert ids(client.get(API + f"online-tests/{T_AO}/attempts")) == []
+    assert ids(client.get(API + f"online-tests/{T_MAN}/attempts")) == []
+    for foreign_att in (ATT_IMM_ROHAN, ATT_AO_MARKED, ATT_MAN_MARKED, ATT_MAN_RELEASED):
+        assert client.get(API + f"attempts/{foreign_att}/responses").status_code == 404
     assert ids(client.get(API + f"attempts/{ATT_IMM_PEER}/responses")) == ["m33-res-peer-1"]
 
     sign_in(client, kc, **OUTSIDER)
@@ -1283,3 +1435,50 @@ def test_models_forced_rls_and_grants(test_db: DbUrls) -> None:
             ).one()
             assert tuple(privs) == (True, False, False, False)
     engine.dispose()
+
+
+def test_learner_attempt_masks_orm_rows() -> None:
+    now = datetime.now(UTC)
+    manual = OnlineTest(
+        id=T_MAN,
+        tenant_id="ten-ls",
+        course_space_id=SP_CLASS,
+        assessment_id=None,
+        title="Manual",
+        mode="graded",
+        sections=[{"id": "s1", "title": "S1", "itemIds": [Q_SC], "pool": None}],
+        time_limit_minutes=30,
+        opens_at=now - timedelta(hours=2),
+        closes_at=now - timedelta(hours=1),
+        attempts_allowed=3,
+        shuffle_options=False,
+        show_results="manual",
+        pass_mark_bps=None,
+        proctored=False,
+        status="closed",
+        created_at=now - timedelta(days=1),
+        updated_at=now - timedelta(days=1),
+    )
+
+    def row(status: str, score: Any) -> AttemptModel:
+        return AttemptModel(
+            id="att-1",
+            tenant_id="ten-ls",
+            test_id=T_MAN,
+            learner_id="m33-l-rohan",
+            attempt_number=1,
+            status=status,
+            started_at=now - timedelta(minutes=20),
+            submitted_at=now - timedelta(minutes=5),
+            score_points=score,
+            max_points=10.0,
+            client_id=U1,
+            device_id=None,
+        )
+
+    marked = learner_attempt(row("marked", 7.5), manual)
+    assert (marked.status, marked.score_points) == ("submitted", None)
+    auto_sub = learner_attempt(row("auto_submitted", -1.25), manual)
+    assert (auto_sub.status, auto_sub.score_points) == ("auto_submitted", None)
+    released = learner_attempt(row("released", 8.25), manual)
+    assert (released.status, released.score_points) == ("released", 8.25)
