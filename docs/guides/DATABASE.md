@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M33 learner attempt writes, NEX-303) · Migrations: product `0046_test_attempt_writes`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M34 proctoring, NEX-285) · Migrations: product `0047_proctoring`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -489,6 +489,24 @@ references (`institutions`, `role_profiles`, `course_spaces`, `assessments`, `le
 | `item_statistics` | Surrogate server-only `id`, item, optional test (null = across all tests; unique `(item_id, test_id)` with `NULLS NOT DISTINCT`), `responses` ≥ 0, `facility_bps` (0–10,000), optional finite `discrimination` (−1…1), `option_counts` JSON object, `computed_at`. |
 
 The application role has `SELECT` on all six tables and `INSERT`, `UPDATE` on `test_attempts` and `test_responses` (learner attempt writes, NEX-303); nothing is deleted.
+
+## Proctoring (M34 — `0047_proctoring`)
+
+Every M34 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
+references (`online_tests`, `test_attempts`, `learners`, `role_profiles`, `proctoring_sessions`). Nothing biometric is
+stored: no image, face template, match score, gaze, emotion or behaviour inference, and no recording storage key or URL.
+
+| Table | Columns and constraints |
+|---|---|
+| `proctoring_settings` | Server-only `id`, test (unique per tenant and test), `provider` settings key (`^[a-z][a-z0-9_-]{1,31}$`, never a secret), `identity_check` (`none`, `staff_photo_match`, `id_document_view`), `browser_lock`, `recording` (`none`, `screen`, `screen_and_camera`), `retention_days` (1–365, set exactly when something is recorded), `ai_flagging` (only with a recording), `notice_version` (1–32), `updated_by_staff_profile_id`, `updated_at`. |
+| `proctoring_sessions` | Test, attempt (unique), learner, `status` (`waiting`, `in_progress`, `ended`), `notice_version` (1–32), `notice_accepted_at` and `started_at` (set exactly when not `waiting`), `identity_result` (`not_required`, `pending`, `verified`, `not_verified`), `identity_checked_by_staff_profile_id` and `identity_checked_at` (set exactly when `verified` or `not_verified`), `ended_at` (set exactly when `ended`, ≥ `started_at`), server-only `identity_key` (1–255, the decision’s `Idempotency-Key`, only with a decider). |
+| `recording_segments` | Session, `kind` (`screen`, `camera`), `started_at`, `ended_at > started_at`, `size_bytes` (1–10,000,000,000), `delete_on` (on or after the UTC start day). Metadata only. |
+| `proctoring_flags` | Session, `kind` (`tab_switch`, `window_blur`, `copy_paste`, `device_disconnected`, `no_person_visible`, `another_person_visible`, `other_voices`, `other`), `source` (`browser`, `ai`, `staff`), `ai_generated` (true exactly for `ai`), `confidence_bps` (0–10,000, set exactly for `ai`), `reason` (1–300), `occurred_at`, `offset_seconds` ≥ 0, `review` (`pending`, `dismissed`, `upheld`), `reviewed_by_staff_profile_id` and `reviewed_at` (set exactly when not `pending`, `reviewed_at >= occurred_at`), `review_note` (1–1,000, required when `upheld`), server-only `decision_key` (1–255, only with a reviewer). |
+
+The application role has `SELECT` on all four tables and column-level `UPDATE` only on the decision columns:
+`proctoring_flags` (`review`, `reviewed_by_staff_profile_id`, `reviewed_at`, `review_note`, `decision_key`) and
+`proctoring_sessions` (`identity_result`, `identity_checked_by_staff_profile_id`, `identity_checked_at`, `identity_key`).
+Nothing is inserted or deleted by the API; recording deletion on `delete_on` is a later job (NEX-285).
 
 ## Demo data
 
