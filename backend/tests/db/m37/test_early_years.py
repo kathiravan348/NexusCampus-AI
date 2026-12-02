@@ -582,6 +582,28 @@ def test_record_order_of_checks_replay_and_institution_date(
 
 
 @pytest.mark.usefixtures("m37")
+def test_a_concurrent_capture_of_the_same_client_id_answers_as_a_replay(
+    client: TestClient, kc: FakeKeycloak, m37: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    as_user(client, kc, TEACHER)
+    first = record(client, VALID, "k-first")
+    assert first.status_code == 201, first.text
+    lookups: list[str | None] = []
+    stored = m37_service._stored
+
+    async def missed_once(auth: Any, client_id: str | None) -> Any:
+        # The second request's replay lookup runs before the first one committed: it sees nothing.
+        lookups.append(client_id)
+        return None if len(lookups) == 1 else await stored(auth, client_id)
+
+    monkeypatch.setattr(m37_service, "_stored", missed_once)
+    second = record(client, {**VALID, "note": None}, "k-second")
+    assert second.status_code == 200 and second.json() == first.json()
+    assert lookups == [NEW_CLIENT, NEW_CLIENT]  # the unique key refused the insert; the stored entry is returned
+    assert len(audits(m37, first.json()["id"])) == 1
+
+
+@pytest.mark.usefixtures("m37")
 def test_module_switch_blocks_all_routes_before_the_body(client: TestClient, kc: FakeKeycloak, m37: Engine) -> None:
     as_user(client, kc)
     switch = text("UPDATE entitlements SET enabled = :on WHERE tenant_id = 'ten-ls' AND module_id = 'M37'")
