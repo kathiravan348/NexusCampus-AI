@@ -163,7 +163,8 @@ async def review_flag(auth: Authorized, flag_id: str, key: str | None, body: byt
         raise _conflict()
     data = parse(FlagReviewIn, body, model_path="note")
     flag.review, flag.review_note = data.review, data.note
-    flag.reviewed_by_staff_profile_id, flag.reviewed_at = staff_id, datetime.now(UTC)
+    # Never before the event (DB check): a flag stamped by a device whose clock runs ahead must not fail with a 500.
+    flag.reviewed_by_staff_profile_id, flag.reviewed_at = staff_id, max(datetime.now(UTC), flag.occurred_at)
     flag.decision_key = key
     await auth.ctx.db.flush()
     await _audit(auth, "m34.flag.reviewed", ("proctoringFlag", flag.id), "review", "note", sensitive=("note",))

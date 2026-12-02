@@ -459,8 +459,12 @@ def test_flag_review_decisions_replays_and_privacy(client: TestClient, kc: FakeK
         patch(client, f"proctoring-flags/{F_TAB}/review", {"review": "dismissed", "note": None}, "k-up").status_code
         == 409
     )
+    future = datetime.now(UTC) + timedelta(minutes=5)  # a device clock running ahead: review time never precedes it
+    with m34.begin() as conn:
+        conn.execute(text("UPDATE proctoring_flags SET occurred_at = :at WHERE id = :id"), {"at": future, "id": F_AI})
     res = patch(client, f"proctoring-flags/{F_AI}/review", {"review": "dismissed", "note": None}, "k-ai")
     assert res.status_code == 200 and (res.json()["review"], res.json()["reviewNote"]) == ("dismissed", None)
+    assert res.json()["reviewedAt"] == res.json()["occurredAt"]
 
     with m34.connect() as conn:  # the attempt and its score never change
         attempt = conn.execute(
