@@ -132,3 +132,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-11-23 | NEX-137 | Control & agent real-mode budgets (`control:backend:start`, `control:compose:up`, `control:api:list:p95`, `agent:api:p95`, `control:load:4g`, `preview:control`) added and measured. |
 | 2026-11-23 | NEX-145 | `backend:check` passed 515 tests in 3m 09.4s total, 9.4s over the 3m soft budget while the frontend gate and live checks also ran. |
 | 2026-12-02 | NEX-282 | `backend:check` passed 687 tests in 4m 15.5s total (test 4m 12.3s), over the 3m soft budget while `review:check` also ran in parallel. |
+| 2026-12-02 | NEX-283 | `backend:check` passed 691 tests in 2m 45.0s (OK); `review:check` passed in 2m 42.5s (`check:test` 2m 11.7s, over the 2m soft budget while running concurrently with `backend:check`). |

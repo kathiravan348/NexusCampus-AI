@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-02 (Stage 4 build, M31 content studio, NEX-282) · Migrations: product `0043_content`, Nexus Control
+> State as of: 2026-12-02 (Stage 4 build, M32 assignments, NEX-283) · Migrations: product `0044_assignments`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -456,6 +456,23 @@ references; id lists use `m29_ids_valid`.
 
 The application role reads every table and may insert and update `content_items`. Assets and attempts are read-only
 in this step.
+
+## Assignments (M32 — `0044_assignments`)
+
+Every M32 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
+references (`course_spaces`, `assessments`, `rubrics`, `role_profiles`, `learners`); id lists use `m29_ids_valid`.
+
+| Table | Columns and constraints |
+|---|---|
+| `assignments` | Course space, title (1–200), instructions (≤ 10,000), `outcome_ids` (≤ 20), optional M20 `assessment_id` and `rubric_id`, optional half-step `max_marks` (1–1,000), distinct `submission_kinds` (1–5 from `text`, `file`, `audio`, `photo`, `link`), `open_at`, `due_at > open_at`, optional `late_until >= due_at`, `group_work`, optional `peer_review` JSON object, `originality_check`, status (`draft`, `published`, `closed`, `archived`), creator staff profile, timestamps (`updated_at >= created_at`). |
+| `assignment_submissions` | Assignment, learner, `group_learner_ids` (≤ 10, never includes `learner_id`), `attempt` ≥ 1 (unique per assignment and learner), status (`draft`, `submitted`, `late`, `returned`, `resubmission_requested`), nullable `text` (≤ 20,000), `files` JSON array (≤ 10), optional https `link_url`, `submitted_at` set exactly when not a draft (non-draft requires non-blank text, a file or a link), UUID `client_id` (unique per assignment and learner, kept for offline replay), optional `device_id`, timestamps (`updated_at >= created_at`). |
+| `submission_feedback` | Submission, optional half-step `marks` ≥ 0, optional `rubric_scores` JSON object, optional `comment` (≤ 5,000), marking staff profile, `marked_at`, optional `released_at >= marked_at`. |
+| `ai_marking_suggestions` | Submission, `ai_generated` (always `true`), `tier` (`fast`, `balanced`, `reasoning`, `embedding`, `multimodal`), optional half-step `suggested_marks` ≥ 0, optional `suggested_rubric_scores` JSON object, `reasons` text array (1–10), `created_at`, `decision` (`pending`, `accepted`, `edited`, `rejected`), deciding staff profile and `decided_at >= created_at` set together exactly when not `pending`. |
+| `peer_reviews` | Assignment, submission, `reviewer_learner_id`, `anonymous`, status (`assigned`, `submitted`), optional `rubric_scores` JSON object, optional `comment` (≤ 2,000), `submitted_at` set exactly when `submitted`. |
+| `originality_signals` | Submission, `provider` (`^[a-z][a-z0-9_-]{1,31}$`), status (`pending`, `ready`, `failed`, `not_configured`), `similarity_bps` (0–10,000, set exactly when `ready`), optional `external_id` (1–200), `checked_at` set exactly when `ready` or `failed`. |
+
+The application role reads every table and may insert and update `assignment_submissions` only. Assignments, feedback,
+AI marking suggestions, peer reviews and originality signals are read-only in this step.
 
 ## Demo data
 
