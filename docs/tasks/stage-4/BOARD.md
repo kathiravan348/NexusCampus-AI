@@ -88,7 +88,7 @@
 | NEX-284 | Build: DB + API for M33 question banks, online tests, attempts, responses, item statistics (reads; D98) | D | done | Claude | 283 |
 | NEX-304 | Build: M33 learner scores hidden until results are released — mock + real reads (D100) | D | done | Gemini | 284 |
 | NEX-303 | Build: API for M33 learner attempts — start, delivery, answers, submit with auto-scoring and negative marking, offline replay (D98) | D | done | Claude | 284, 304 |
-| NEX-285 | Build: DB + API for M34 proctoring settings, sessions, recordings, flags and identity decisions (no biometric data) | D | planned | — | 284, 303 |
+| NEX-285 | Build: DB + API for M34 proctoring settings, sessions, recordings, flags and identity decisions (no biometric data) | D | done | Claude | 284, 303 |
 | NEX-286 | Build: DB + API for M35 mastery, learning paths, tutor settings and transcripts (reads + settings write; consent A-3) | D | planned | — | 281, 285 |
 | NEX-287 | Build: DB + API for M36 live classes, joins, recordings and AI summaries (demo provider) | D | planned | — | 281, 286 |
 | NEX-288 | Build: DB + API for M37 early years diary and M38 inclusion support plans | D | draft | — | 280 |
