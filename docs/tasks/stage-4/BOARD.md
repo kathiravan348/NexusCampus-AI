@@ -102,15 +102,20 @@
 | NEX-309 | M41 bookings and purchases data: record pack purchases, book (offline) and cancel sessions (contracts, mocks, hooks; staff only, D106, D108) | B | done | Claude | 308 |
 | NEX-292 | M42 registration decisions data: confirm, waitlist, reject electives; review AI path advice (contracts, mocks, hooks; staff only, D95, D109) | B | done | Claude | 309 |
 | NEX-310 | M43 store writes data: publish and archive products and bundles, switch coupons, refund orders (contracts, mocks, hooks; staff only, demo provider, D95, D109, D110) — split from NEX-292 | B | planned | — | 292 |
-| NEX-311 | M44 answering surveys data: learners, families and staff answer (anonymity kept, offline L2; contracts, mocks, hooks; D95, D109) — split from NEX-292 | B | draft | — | 310 |
-| NEX-312 | M45 credential writes data: issue, revoke, share credentials (contracts, mocks, hooks; D95, D109) — split from NEX-292 | B | draft | — | 311 |
-| NEX-293 | Screens: M39–M41 writes (D94) | C | draft | — | 291, 308, 309 |
-| NEX-294 | Screens: M42–M45 writes, learner / family survey view (D95) | C | draft | — | 292, 293, 310–312 |
+| NEX-311 | M44 answering surveys data: learners, families and staff answer (anonymity kept, offline L2; contracts, mocks, hooks; D95, D109, D111) — split from NEX-292 | B | planned | — | 310 |
+| NEX-312 | M45 credential writes data: issue, revoke, share credentials (contracts, mocks, hooks; D95, D109, D111) — split from NEX-292 | B | planned | — | 311 |
+| NEX-293 | Screens: M39 circulation desk writes — issue, return, renew, holds (D94, D112) | C | draft | — | 291, 312 |
+| NEX-313 | Screens: M40 doubts and plan sharing writes (D112) — split from NEX-293 | C | draft | — | 308, 293 |
+| NEX-314 | Screens: M41 purchases and bookings writes, offline booking (D112) — split from NEX-293 | C | draft | — | 309, 313 |
+| NEX-294 | Screens: M42 registrar decisions and path-advice review (D95, D112) | C | draft | — | 292, 314 |
+| NEX-315 | Screens: M43 store publish, archive, coupons, refunds (D112) — split from NEX-294 | C | draft | — | 310, 294 |
+| NEX-316 | Screens: M44 survey view and answering for learners, families and staff, offline (D112) — split from NEX-294 | C | draft | — | 311, 315 |
+| NEX-317 | Screens: M45 issue, revoke, learner share / hide (D112) — split from NEX-294 | C | draft | — | 312, 316 |
 | NEX-295 | Build: DB + API for M39 library and M40 test prep | D | draft | — | 291, 308, 280 |
 | NEX-296 | Build: DB + API for M41 session courses and M43 store (payment provider demo, D87 rule 1) | D | draft | — | 292, 295, 309, 310 |
 | NEX-297 | Build: DB + API for M42 higher-ed, M44 surveys and M45 credentials (signing keys in OpenBao) | D | draft | — | 292, 296, 311, 312 |
 | NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303 |
 | NEX-299 | Stage 4 contract parity: API responses match the frozen contracts | D | draft | — | 298 |
 | NEX-300 | Switch Stage 4 screens to real data: M29–M36 | C | draft | — | 299 |
-| NEX-301 | Switch Stage 4 screens to real data: M37–M46, M91 | C | draft | — | 299, 300, 293, 294 |
+| NEX-301 | Switch Stage 4 screens to real data: M37–M46, M91 | C | draft | — | 299, 300, 293, 294, 313–317 |
 | NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 301 |
