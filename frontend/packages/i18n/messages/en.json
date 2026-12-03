@@ -13188,11 +13188,11 @@
     "description": "Navigation label for the surveys and feedback module."
   },
   "m44.nav.summary": {
-    "message": "Survey results and AI theme summaries.",
+    "message": "Answer surveys and view results and AI theme summaries.",
     "description": "Short summary of the surveys module in navigation."
   },
   "m44.page.intro": {
-    "message": "See surveys, their questions and results. Small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
+    "message": "Answer open surveys meant for you, even offline. Where your role allows it, view results — small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
     "description": "Instruction under the surveys page heading."
   },
   "m44.surveyStatus.draft": {
@@ -13275,9 +13275,73 @@
     "message": "Open",
     "description": "Button that opens a survey's results."
   },
+  "m44.surveys.answer": {
+    "message": "Answer",
+    "description": "Button that opens an open survey to answer it."
+  },
+  "m44.surveys.answered": {
+    "message": "Answered",
+    "description": "Badge shown on a survey the viewer has already answered."
+  },
   "m44.surveys.back": {
     "message": "Back to surveys",
     "description": "Button that returns from a survey to the list."
+  },
+  "m44.answer.title": {
+    "message": "Your answers",
+    "description": "Heading above the form to answer a survey."
+  },
+  "m44.answer.required": {
+    "message": "Required",
+    "description": "Marks a survey question that must be answered before sending."
+  },
+  "m44.answer.textLabel": {
+    "message": "Your answer",
+    "description": "Label for a free-text survey answer field."
+  },
+  "m44.answer.counter": {
+    "message": "{count} of {max} characters",
+    "description": "Live character counter for a free-text survey answer. {count} is the current length and {max} is the limit."
+  },
+  "m44.answer.submit": {
+    "message": "Send answers",
+    "description": "Button that sends the viewer's survey answers."
+  },
+  "m44.answer.sending": {
+    "message": "Sending…",
+    "description": "Shown on the survey submit button while answers are being sent."
+  },
+  "m44.answer.sent": {
+    "message": "Thank you, your answers were sent.",
+    "description": "Shown after a survey response is sent to the server."
+  },
+  "m44.answer.queued": {
+    "message": "Saved on this device. It will be sent when you are back online.",
+    "description": "Shown when a survey response is saved offline in the outbox to send later."
+  },
+  "m44.answer.missingRequired": {
+    "message": "Answer every required question before sending.",
+    "description": "Error shown when the viewer tries to send a survey with a required question left unanswered."
+  },
+  "m44.answer.empty": {
+    "message": "Answer at least one question before sending.",
+    "description": "Error shown when a survey has no required questions and the viewer tries to send without answering any."
+  },
+  "m44.answer.conflict": {
+    "message": "This survey is closed or you have already answered it.",
+    "description": "Error shown when the server rejects a survey answer with 409 conflict."
+  },
+  "m44.answer.forbidden": {
+    "message": "You cannot answer this survey.",
+    "description": "Error shown when the viewer's role or profile does not match the survey audience."
+  },
+  "m44.answer.invalid": {
+    "message": "Check your answers and try again.",
+    "description": "Error shown when the survey answers fail validation."
+  },
+  "m44.answer.failed": {
+    "message": "Your answers could not be sent. Try again.",
+    "description": "Error shown when sending survey answers fails for an unexpected reason."
   },
   "m44.results.title": {
     "message": "Results",

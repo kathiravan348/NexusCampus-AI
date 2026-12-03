@@ -1,22 +1,27 @@
 import { getCached } from "@nexus/offline";
-import { TENANT } from "@nexus/mocks";
+import { mockDb, SURVEY, TENANT } from "@nexus/mocks";
 import { PERSIST_CACHE_KEY } from "@nexus/services";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
 
 const route = "/teaching/surveys";
-const open = async (title: string) => {
+const open = async (title: string, action: "Open" | "Answer" = "Open") => {
   const list = await screen.findByRole("list", { name: "Surveys" });
   const row = within(list).getByText(title).closest("li")!;
-  fireEvent.click(within(row).getByRole("button", { name: "Open" }));
+  fireEvent.click(within(row).getByRole("button", { name: action }));
 };
 
 describe("SurveysPage", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("shows a Northbridge admin results, a published AI summary and the instructor survey", async () => {
     renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
     expect(await screen.findByRole("heading", { level: 1, name: "Surveys" })).toBeInTheDocument();
+    expect(screen.getByText("Demo data. Nothing on this screen is real.")).toBeInTheDocument();
     await open("CS101 Lab Experience Check-in");
     expect(await screen.findByText("Average 4.4 of 5")).toBeInTheDocument();
     expect(screen.getByText("Live walkthrough: 3 answers")).toBeInTheDocument();
@@ -39,6 +44,8 @@ describe("SurveysPage", () => {
   });
 
   it("hides a Riverside question with too few responses", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-01T10:00:00Z"));
     renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
     await open("Autumn Term Staff Workload Pulse");
     expect(await screen.findByText("Hidden — fewer than 5 responses")).toBeInTheDocument();
@@ -48,10 +55,101 @@ describe("SurveysPage", () => {
     expect(screen.queryByText(/^Average /)).not.toBeInTheDocument();
   });
 
-  it.each(["guardian", "learner"] as const)("gives a Northbridge %s no access", async (role) => {
-    renderApp(route, { as: persona(TENANT.northbridge, role), modules: MODULES });
-    expect(await screen.findByRole("heading", { name: "No access" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Surveys" })).not.toBeInTheDocument();
+  it("lets a Riverside admin answer the open staff pulse and then see Answered, as the teacher does at once", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-10T10:00:00Z"));
+    const adminView = renderApp(route, {
+      as: persona(TENANT.riverside, "admin"),
+      modules: MODULES,
+    });
+    await open("Autumn Term Staff Workload Pulse", "Answer");
+    const rating = await screen.findByRole("group", {
+      name: /How manageable is your weekly planning workload\?/,
+    });
+    fireEvent.click(within(rating).getByRole("radio", { name: "4" }));
+    fireEvent.click(screen.getByRole("button", { name: "Send answers" }));
+    expect(await screen.findByText("Thank you, your answers were sent.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Send answers" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to surveys" }));
+    const list = await screen.findByRole("list", { name: "Surveys" });
+    const row = within(list).getByText("Autumn Term Staff Workload Pulse").closest("li")!;
+    expect(await within(row).findByText("Answered")).toBeInTheDocument();
+    expect(within(row).getByRole("button", { name: "Open" })).toBeInTheDocument();
+    adminView.unmount();
+
+    renderApp(route, { as: persona(TENANT.riverside, "teacher"), modules: MODULES });
+    const teacherList = await screen.findByRole("list", { name: "Surveys" });
+    const teacherRow = within(teacherList)
+      .getByText("Autumn Term Staff Workload Pulse")
+      .closest("li")!;
+    expect(within(teacherRow).getByText("Answered")).toBeInTheDocument();
+    expect(within(teacherRow).getByRole("button", { name: "Open" })).toBeInTheDocument();
+  });
+
+  it("lets a Northbridge learner answer an open survey across all four question types without seeing results or themes", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-10T10:00:00Z"));
+    const index = mockDb.surveys.findIndex((row) => row.id === SURVEY.nbCourseFeedback);
+    mockDb.surveys[index] = { ...mockDb.surveys[index]!, status: "open" };
+    const before = mockDb.surveyResponses.length;
+
+    renderApp(route, { as: persona(TENANT.northbridge, "learner"), modules: MODULES });
+    expect(await screen.findByRole("heading", { level: 1, name: "Surveys" })).toBeInTheDocument();
+    expect(screen.getByText("Demo data. Nothing on this screen is real.")).toBeInTheDocument();
+    await open("CS101 Lab Experience Check-in", "Answer");
+
+    expect(screen.queryByRole("heading", { name: "Results" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "AI theme summaries" })).not.toBeInTheDocument();
+
+    fireEvent.click(
+      within(
+        screen.getByRole("group", { name: /How clearly were the CS101 lab exercises explained\?/ }),
+      ).getByRole("radio", { name: "5" }),
+    );
+    fireEvent.click(
+      within(screen.getByRole("group", { name: /Which format helped you learn most\?/ })).getByRole(
+        "radio",
+        { name: "Pair lab" },
+      ),
+    );
+    const topics = screen.getByRole("group", { name: /Which topics need practice\?/ });
+    fireEvent.click(within(topics).getByRole("checkbox", { name: "Loops" }));
+    fireEvent.click(within(topics).getByRole("checkbox", { name: "Debugging" }));
+    fireEvent.change(
+      within(
+        screen.getByRole("group", { name: /What would improve the lab sessions next term\?/ }),
+      ).getByRole("textbox"),
+      { target: { value: "More debugging drills." } },
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Send answers" }));
+    expect(await screen.findByText("Thank you, your answers were sent.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Results" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "AI theme summaries" })).not.toBeInTheDocument();
+
+    expect(mockDb.surveyResponses).toHaveLength(before + 1);
+    expect(mockDb.surveyResponses[before]!.answers).toEqual([
+      expect.objectContaining({ rating: 5 }),
+      expect.objectContaining({ optionIndexes: [2] }),
+      expect.objectContaining({ optionIndexes: [0, 2] }),
+      expect.objectContaining({ text: "More debugging drills." }),
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to surveys" }));
+    const list = await screen.findByRole("list", { name: "Surveys" });
+    const row = within(list).getByText("CS101 Lab Experience Check-in").closest("li")!;
+    expect(await within(row).findByText("Answered")).toBeInTheDocument();
+    expect(within(row).getByRole("button", { name: "Open" })).toBeInTheDocument();
+  });
+
+  it("lets a guardian open Surveys with DemoBanner and shows no results or themes", async () => {
+    renderApp(route, { as: persona(TENANT.northbridge, "guardian"), modules: MODULES });
+    expect(await screen.findByRole("heading", { level: 1, name: "Surveys" })).toBeInTheDocument();
+    expect(screen.getByText("Demo data. Nothing on this screen is real.")).toBeInTheDocument();
+    expect(await screen.findByText("No surveys you can see.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Results" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "AI theme summaries" })).not.toBeInTheDocument();
   });
 
   it("keeps cached surveys readable offline (L2)", async () => {
