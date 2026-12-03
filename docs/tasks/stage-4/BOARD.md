@@ -109,7 +109,7 @@
 | NEX-314 | Screens: M41 purchases and bookings writes, offline booking (D112) — split from NEX-293 | C | done | Claude | 309, 313 |
 | NEX-318 | i18n bundle: load languages on demand, keep descriptions out of the entry chunk (D113) | C | planned | — | — |
 | NEX-294 | Screens: M42 registrar decisions and path-advice review (D95, D112) | C | done | Claude | 292, 314 |
-| NEX-315 | Screens: M43 store publish, archive, coupons, refunds (D112) — split from NEX-294 | C | draft | — | 310, 294 |
+| NEX-315 | Screens: M43 store publish, archive, coupons, refunds (D112) — split from NEX-294 | C | planned | — | 310, 294 |
 | NEX-316 | Screens: M44 survey view and answering for learners, families and staff, offline (D112) — split from NEX-294 | C | draft | — | 311, 315 |
 | NEX-317 | Screens: M45 issue, revoke, learner share / hide (D112) — split from NEX-294 | C | draft | — | 312, 316 |
 | NEX-295 | Build: DB + API for M39 library and M40 test prep | D | draft | — | 291, 308, 280 |
