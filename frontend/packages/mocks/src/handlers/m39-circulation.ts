@@ -113,13 +113,20 @@ function issueLoan(ctx: WriteContext): Response {
   });
   if (!loan.success) return invalidBody(loan.error);
 
-  if (copy.status === "on_hold" && readyHold) {
+  if (readyHold) {
     replace(mockDb.libraryHolds, readyHold, {
       ...readyHold,
       status: "fulfilled",
       readyUntil: null,
     });
     closeGap(tenantId, readyHold.recordId, readyHold.position);
+    // Lent a shelf copy instead: the copy kept for this borrower passes to the next hold or is freed.
+    const kept = ofTenant(mockDb.libraryCopies, tenantId).find(
+      (row) => row.recordId === copy.recordId && row.status === "on_hold" && row.id !== copy.id,
+    );
+    if (copy.status === "available" && kept && !readyNextHold(tenantId, copy.recordId, now)) {
+      setCopyStatus(kept, "available");
+    }
   }
   setCopyStatus(copy, "on_loan");
   return HttpResponse.json(insert(mockDb.libraryLoans, loan.data, key), { status: 201 });

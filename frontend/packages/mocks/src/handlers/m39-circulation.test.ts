@@ -248,6 +248,15 @@ describe("M39 circulation writes — borrowers", () => {
     expect(loan("lln-rv-mia-active").renewals).toBe(0);
   });
 
+  it("fulfils a ready hold when its borrower takes a shelf copy instead", async () => {
+    const staffBorrower = hold(LIBRARY_HOLD.rvReady).borrowerProfileId;
+    const issued = await send("/loans", issueBody(LIBRARY_COPY.rvAvailable, staffBorrower));
+    expect(issued.status).toBe(201);
+    expect(hold(LIBRARY_HOLD.rvReady)).toMatchObject({ status: "fulfilled", readyUntil: null });
+    expect(hold(LIBRARY_HOLD.rvWaiting)).toMatchObject({ status: "ready", position: 1 });
+    expect(copy(LIBRARY_COPY.rvHeld).status).toBe("on_hold");
+  });
+
   it("passes a cancelled ready hold's copy to the next in line", async () => {
     const key = "cancel-ready";
     const cancelled = await send(`/holds/${LIBRARY_HOLD.rvReady}/cancel`, undefined, { key });
