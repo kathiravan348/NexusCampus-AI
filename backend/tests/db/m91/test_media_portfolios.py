@@ -463,6 +463,9 @@ def test_answer_order_of_checks_and_an_opt_out_hides_media_at_once(
     back = answer(client, ROHAN_L, {"status": "allowed"}, "k-in")
     assert back.status_code == 200 and back.json()["status"] == "allowed"
     assert ids(get(client, f"portfolios/{P1}/entries")) == [E1, E4, E5]
+    refused = answer(client, ISHAAN_L, {"status": "pending"}, "k-ishaan-bad")
+    assert refused.status_code == 422  # the locked pending row is rolled back with the refused answer
+    assert items(get(client, "learner-media-consents", learnerId=ISHAAN_L)) == []
     first = answer(client, ISHAAN_L, {"status": "allowed"}, "k-ishaan")  # no row and no consent yet
     assert first.status_code == 200, first.text
     created = first.json()
