@@ -12,11 +12,17 @@ from nexus.core.schemas import Contract
 from nexus.core.validation import check
 
 Id = Annotated[str, StringConstraints(strict=True, min_length=1, max_length=128)]
-ClientId = Annotated[str, StringConstraints(pattern=(
-    r"(?i)^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
-    r"|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-))]
+ClientId = Annotated[
+    str,
+    StringConstraints(
+        pattern=(
+            r"(?i)^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
+            r"|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        )
+    ),
+]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Subject = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 Reason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 BorrowerKind = Literal["staff", "learner"]
@@ -39,9 +45,9 @@ class CatalogueRecordOut(Contract):
     publisher: ShortText | None
     year: Annotated[int, Field(ge=1000, le=2100)] | None
     language: str
-    subjects: Annotated[list[Annotated[str, StringConstraints(strip_whitespace=True,min_length=1,max_length=100)]],Field(max_length=20)]
+    subjects: Annotated[list[Subject], Field(max_length=20)]
     classification: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)] | None
-    summary: Annotated[str, StringConstraints(strip_whitespace=True,max_length=4000)]
+    summary: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]
     digital_access: DigitalAccess | None
     source: Literal["manual", "ai_photo", "isbn_lookup"]
     confirmed_by_staff_profile_id: Id | None
@@ -55,13 +61,15 @@ class CatalogueRecordOut(Contract):
             check(bool(re.fullmatch(r"[0-9]{9}[0-9X]|[0-9]{13}", value)), "Invalid ISBN")
             digits = [10 if digit == "X" else int(digit) for digit in value]
             weights = range(10, 0, -1) if len(value) == 10 else [1, 3] * 6 + [1]
-            check(sum(a*b for a,b in zip(digits, weights, strict=True)) % (11 if len(value)==10 else 10)==0, "Invalid ISBN")
+            divisor = 11 if len(value) == 10 else 10
+            check(sum(a * b for a, b in zip(digits, weights, strict=True)) % divisor == 0, "Invalid ISBN")
         return value
 
     @model_validator(mode="after")
     def _rules(self) -> Self:
         check(self.updated_at >= self.created_at, "Invalid update time")
-        check((self.kind in {"ebook","digital_resource"}) == (self.digital_access is not None), "Invalid digital access")
+        digital = self.kind in {"ebook", "digital_resource"}
+        check(digital == (self.digital_access is not None), "Invalid digital access")
         check((self.source != "manual") == (self.confirmed_by_staff_profile_id is not None), "Invalid confirmation")
         return self
 
@@ -72,10 +80,10 @@ class LibraryCopyOut(Contract):
     record_id: Id
     barcode: Annotated[str, StringConstraints(pattern=r"^[A-Z0-9-]{4,32}$")]
     campus_id: Id | None
-    shelf: Annotated[str, StringConstraints(strip_whitespace=True,min_length=1,max_length=50)] | None
-    status: Literal["available","on_loan","on_hold","in_repair","lost","withdrawn"]
+    shelf: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)] | None
+    status: Literal["available", "on_loan", "on_hold", "in_repair", "lost", "withdrawn"]
     acquired_on: date | None
-    price: Annotated[int,Field(ge=0)] | None
+    price: Annotated[int, Field(ge=0)] | None
     currency: Currency | None
 
     @model_validator(mode="after")
@@ -95,7 +103,7 @@ class LoanIssueIn(Contract):
     @field_validator("due_on", mode="before")
     @classmethod
     def _date(cls, value: object) -> object:
-        if not isinstance(value,str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",value):
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
             raise ValueError("Expected an ISO date")
         return value
 
@@ -108,8 +116,8 @@ class LoanOut(Contract):
     borrower_kind: BorrowerKind
     issued_at: datetime
     due_on: date
-    renewals: Annotated[int, Field(ge=0,le=10)]
-    status: Literal["active","overdue","lost","returned"]
+    renewals: Annotated[int, Field(ge=0, le=10)]
+    status: Literal["active", "overdue", "lost", "returned"]
     returned_at: datetime | None
     issued_by_staff_profile_id: Id
     client_id: ClientId
@@ -118,7 +126,7 @@ class LoanOut(Contract):
     @model_validator(mode="after")
     def _dates(self) -> Self:
         check(self.due_on >= self.issued_at.astimezone(UTC).date(), "Invalid due date")
-        check((self.status=="returned") == (self.returned_at is not None), "Invalid return")
+        check((self.status == "returned") == (self.returned_at is not None), "Invalid return")
         check(self.returned_at is None or self.returned_at >= self.issued_at, "Invalid return time")
         return self
 
@@ -135,13 +143,13 @@ class HoldOut(Contract):
     record_id: Id
     borrower_profile_id: Id
     placed_at: datetime
-    position: Annotated[int,Field(ge=1)]
-    status: Literal["waiting","ready","fulfilled","cancelled","expired"]
+    position: Annotated[int, Field(ge=1)]
+    status: Literal["waiting", "ready", "fulfilled", "cancelled", "expired"]
     ready_until: datetime | None
 
     @model_validator(mode="after")
     def _ready(self) -> Self:
-        check((self.status=="ready") == (self.ready_until is not None), "Invalid ready state")
+        check((self.status == "ready") == (self.ready_until is not None), "Invalid ready state")
         check(self.ready_until is None or self.ready_until > self.placed_at, "Invalid ready time")
         return self
 
@@ -151,12 +159,12 @@ class LibraryFineOut(Contract):
     tenant_id: Id
     loan_id: Id
     borrower_profile_id: Id
-    reason: Literal["overdue","lost","damage"]
-    amount: Annotated[int,Field(ge=1)]
+    reason: Literal["overdue", "lost", "damage"]
+    amount: Annotated[int, Field(ge=1)]
     currency: Currency
-    status: Literal["open","invoiced","paid","waived"]
+    status: Literal["open", "invoiced", "paid", "waived"]
     fee_invoice_id: Id | None
-    desk_receipt_number: Annotated[str,StringConstraints(pattern=r"^[A-Z0-9-]{3,32}$")] | None
+    desk_receipt_number: Annotated[str, StringConstraints(pattern=r"^[A-Z0-9-]{3,32}$")] | None
     waived_by_staff_profile_id: Id | None
     waive_reason: Reason | None
 
@@ -168,7 +176,9 @@ class LibraryFineOut(Contract):
         else:
             check(not receipt and invoice == (self.status == "invoiced"), "Invalid invoice")
         waived = self.status == "waived"
-        check(waived == (self.waived_by_staff_profile_id is not None) == (self.waive_reason is not None), "Invalid waiver")
+        check(
+            waived == (self.waived_by_staff_profile_id is not None) == (self.waive_reason is not None), "Invalid waiver"
+        )
         return self
 
 
@@ -178,7 +188,7 @@ class ReadingRecommendationOut(Contract):
     record_id: Id
     reason: Reason
     ai_generated: Literal[True]
-    tier: Literal["fast","balanced","reasoning","embedding","multimodal"]
+    tier: Literal["fast", "balanced", "reasoning", "embedding", "multimodal"]
     created_at: datetime
 
 
@@ -202,5 +212,5 @@ def parse[T: Contract](schema: type[T], body: bytes) -> T:
         paths = []
         for error in exc.errors(include_input=False):
             loc = error["loc"]
-            paths.append("body" if error["type"] == "extra_forbidden" or not loc else ".".join(map(str,loc)))
-        raise invalid(*paths) from None
+            paths.append("body" if error["type"] == "extra_forbidden" or not loc else ".".join(map(str, loc)))
+        raise invalid(*dict.fromkeys(paths)) from None

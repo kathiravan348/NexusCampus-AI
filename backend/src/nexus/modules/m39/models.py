@@ -2,7 +2,21 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Integer, String, Text, UniqueConstraint, Uuid, text)
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    Uuid,
+    text,
+)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,7 +38,10 @@ class CatalogueRecord(LibraryRow, Base):
         _fk("institution_id", "institutions"),
         _fk("confirmed_by_staff_profile_id", "role_profiles"),
         UniqueConstraint("id", "tenant_id", name="uq_catalogue_records_ref_tenant"),
-        CheckConstraint("kind IN ('book', 'ebook', 'journal', 'audio', 'video', 'digital_resource')", name="kind_valid"),
+        CheckConstraint(
+            "kind IN ('book', 'ebook', 'journal', 'audio', 'video', 'digital_resource')",
+            name="kind_valid",
+        ),
         CheckConstraint("source IN ('manual', 'isbn_lookup', 'ai_photo')", name="source_valid"),
         CheckConstraint("title = btrim(title) AND length(title) BETWEEN 1 AND 500", name="title_valid"),
         CheckConstraint("m39_text_list_valid(authors, 200)", name="authors_valid"),
@@ -32,7 +49,10 @@ class CatalogueRecord(LibraryRow, Base):
         CheckConstraint("m39_isbn_valid(isbn)", name="isbn_valid"),
         CheckConstraint("year BETWEEN 1000 AND 2100", name="year_valid"),
         CheckConstraint("publisher = btrim(publisher) AND length(publisher) BETWEEN 1 AND 200", name="publisher_valid"),
-        CheckConstraint("classification = btrim(classification) AND length(classification) BETWEEN 1 AND 50", name="classification_valid"),
+        CheckConstraint(
+            "classification = btrim(classification) AND length(classification) BETWEEN 1 AND 50",
+            name="classification_valid",
+        ),
         CheckConstraint("summary = btrim(summary) AND length(summary) BETWEEN 0 AND 4000", name="summary_valid"),
         CheckConstraint("(kind IN ('ebook','digital_resource')) = (digital_access IS NOT NULL)", name="digital_kind"),
         CheckConstraint(
@@ -44,7 +64,10 @@ class CatalogueRecord(LibraryRow, Base):
             "length(btrim(digital_access->>'externalId')) BETWEEN 1 AND 200",
             name="digital_valid",
         ),
-        CheckConstraint("(source <> 'manual') = (confirmed_by_staff_profile_id IS NOT NULL)", name="confirmation_valid"),
+        CheckConstraint(
+            "(source <> 'manual') = (confirmed_by_staff_profile_id IS NOT NULL)",
+            name="confirmation_valid",
+        ),
         CheckConstraint("updated_at >= created_at", name="updated_valid"),
     )
     institution_id: Mapped[str] = mapped_column(String(ID_LENGTH))
@@ -74,8 +97,14 @@ class LibraryCopy(LibraryRow, Base):
         UniqueConstraint("tenant_id", "barcode", name="uq_library_copies_barcode"),
         CheckConstraint("barcode ~ '^[A-Z0-9-]{4,32}$'", name="barcode_valid"),
         CheckConstraint("shelf = btrim(shelf) AND length(shelf) BETWEEN 1 AND 50", name="shelf_valid"),
-        CheckConstraint("status IN ('available', 'on_loan', 'on_hold', 'in_repair', 'lost', 'withdrawn')", name="status_valid"),
-        CheckConstraint("(price IS NULL) = (currency IS NULL) AND price >= 0 AND currency ~ '^[A-Z]{3}$'", name="price_valid"),
+        CheckConstraint(
+            "status IN ('available', 'on_loan', 'on_hold', 'in_repair', 'lost', 'withdrawn')",
+            name="status_valid",
+        ),
+        CheckConstraint(
+            "(price IS NULL) = (currency IS NULL) AND price >= 0 AND currency ~ '^[A-Z]{3}$'",
+            name="price_valid",
+        ),
     )
     record_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     barcode: Mapped[str] = mapped_column(String(32))
@@ -101,10 +130,12 @@ class Loan(LibraryRow, Base):
         CheckConstraint("due_on >= (issued_at AT TIME ZONE 'UTC')::date", name="due_valid"),
         CheckConstraint("renewals BETWEEN 0 AND 3", name="renewals_valid"),
         CheckConstraint("status IN ('active', 'overdue', 'returned', 'lost')", name="status_valid"),
-        CheckConstraint("(status = 'returned') = (returned_at IS NOT NULL) AND returned_at >= issued_at", name="return_valid"),
         CheckConstraint(
-            "(request_key IS NULL) = (request_user_id IS NULL) AND length(request_key) BETWEEN 1 AND "
-            "255",
+            "(status = 'returned') = (returned_at IS NOT NULL) AND returned_at >= issued_at",
+            name="return_valid",
+        ),
+        CheckConstraint(
+            "(request_key IS NULL) = (request_user_id IS NULL) AND length(request_key) BETWEEN 1 AND 255",
             name="request_key_valid",
         ),
     )
@@ -133,10 +164,12 @@ class Hold(LibraryRow, Base):
         UniqueConstraint("tenant_id", "request_user_id", "request_key", name="uq_holds_request"),
         CheckConstraint("position >= 1", name="position_valid"),
         CheckConstraint("status IN ('waiting', 'ready', 'fulfilled', 'cancelled', 'expired')", name="status_valid"),
-        CheckConstraint("(status = 'ready') = (ready_until IS NOT NULL) AND ready_until > placed_at", name="ready_valid"),
         CheckConstraint(
-            "(request_key IS NULL) = (request_user_id IS NULL) AND length(request_key) BETWEEN 1 AND "
-            "255",
+            "(status = 'ready') = (ready_until IS NOT NULL) AND ready_until > placed_at",
+            name="ready_valid",
+        ),
+        CheckConstraint(
+            "(request_key IS NULL) = (request_user_id IS NULL) AND length(request_key) BETWEEN 1 AND 255",
             name="request_key_valid",
         ),
     )
@@ -156,7 +189,10 @@ class LibraryFine(LibraryRow, Base):
     __table_args__ = (
         _fk("borrower_profile_id", "role_profiles"),
         _fk("waived_by_staff_profile_id", "role_profiles"),
-        ForeignKeyConstraint(["loan_id", "borrower_profile_id", "tenant_id"], ["loans.id", "loans.borrower_profile_id", "loans.tenant_id"]),
+        ForeignKeyConstraint(
+            ["loan_id", "borrower_profile_id", "tenant_id"],
+            ["loans.id", "loans.borrower_profile_id", "loans.tenant_id"],
+        ),
         UniqueConstraint("id", "tenant_id", name="uq_library_fines_ref_tenant"),
         CheckConstraint("reason IN ('overdue', 'lost', 'damage')", name="reason_valid"),
         CheckConstraint("amount >= 1 AND currency ~ '^[A-Z]{3}$'", name="amount_valid"),
@@ -173,7 +209,10 @@ class LibraryFine(LibraryRow, Base):
             "= (waive_reason IS NOT NULL)",
             name="waiver_valid",
         ),
-        CheckConstraint("waive_reason = btrim(waive_reason) AND length(waive_reason) BETWEEN 1 AND 300", name="waive_reason_valid"),
+        CheckConstraint(
+            "waive_reason = btrim(waive_reason) AND length(waive_reason) BETWEEN 1 AND 300",
+            name="waive_reason_valid",
+        ),
     )
     loan_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     borrower_profile_id: Mapped[str] = mapped_column(String(ID_LENGTH))
