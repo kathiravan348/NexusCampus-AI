@@ -116,7 +116,7 @@
 | NEX-319 | Build: DB + API for M40 test prep: series, ranks, doubts, answers, weak-topic plans — split from NEX-295 (D116) | D | done | Codex | 295, 308 |
 | NEX-296 | Build: DB + API for M41 session courses: catalogue, packs, purchases, sessions, bookings (D117) | D | done | Codex | 319, 309 |
 | NEX-320 | Build: DB + API for M43 store, demo payment provider (D87 rule 1) — split from NEX-296 (D117) | D | done | Codex | 296, 310 |
-| NEX-297 | Build: DB + API for M42 higher-ed: requirements, windows, electives, audits, theses, path advice (D119) | D | in-progress | Codex | 320, 292 |
+| NEX-297 | Build: DB + API for M42 higher-ed: requirements, windows, electives, audits, theses, path advice (D119) | D | ready-for-review | Codex | 320, 292 |
 | NEX-321 | Build: DB + API for M44 surveys: surveys, questions, anonymous responses (offline answering) — split from NEX-297 (D119, D120) | D | planned | — | 297, 311 |
 | NEX-322 | Build: DB + API for M45 credentials: templates, issued credentials, hidden set, public check (reads) — split from NEX-297 (D119, D121) | D | planned | — | 321, 312 |
 | NEX-323 | Build: API for M45 credential writes: issue (OpenBao signing), revoke, share — split from NEX-322 (D121) | D | planned | — | 322 |

@@ -21,6 +21,12 @@ TABLES = (
     "path_advice",
     "path_advice_suggestions",
 )
+REQUIRED_CHILDREN = {
+    "elective_registrations": ("elective_registration_choices", "registration_id"),
+    "degree_audits": ("degree_audit_requirements", "audit_id"),
+    "theses": ("thesis_supervisors", "thesis_id"),
+    "path_advice": ("path_advice_suggestions", "advice_id"),
+}
 TENANT = "tenant_id = current_setting('app.tenant_id', true)"
 ID = "varchar(128)"
 
@@ -58,6 +64,10 @@ def _credits(first: str, second: str) -> tuple[str, str]:
     return "credits_valid", f"m42_credits_valid({first}) AND m42_credits_valid({second})"
 
 
+def _enum(column: str, values: str) -> tuple[str, str]:
+    return f"{column}_valid", f"{column} IN ({', '.join(map(repr, values.split()))})"
+
+
 def _registration() -> None:
     _table(
         "program_requirements",
@@ -67,9 +77,8 @@ def _registration() -> None:
         refs=(("program_id", "programs"),),
         checks=(
             _text("name", 200),
-            ("category_valid", "category IN ('core', 'elective', 'open_elective', 'ability_enhancement', "
-             "'skill', 'project', 'other')"),
-            ("credit_system_valid", "credit_system IN ('cbcs', 'ects', 'semester_hours', 'custom')"),
+            _enum("category", "core elective open_elective ability_enhancement skill project other"),
+            _enum("credit_system", "cbcs ects semester_hours custom"),
             _credits("min_credits", "max_credits"),
             ("credit_range_valid", "max_credits >= min_credits"),
         ),
@@ -92,7 +101,7 @@ def _registration() -> None:
             _credits("min_credits", "max_credits"),
             ("credit_range_valid", "max_credits >= min_credits"),
             ("closes_valid", "closes_at > opens_at"),
-            ("status_valid", "status IN ('draft', 'open', 'closed')"),
+            _enum("status", "draft open closed"),
         ),
     )
     _table(
@@ -100,12 +109,18 @@ def _registration() -> None:
         f"""window_id {ID} NOT NULL, learner_id {ID} NOT NULL, status varchar(10) NOT NULL,
         decided_by_staff_profile_id {ID}, decided_at timestamptz, client_id uuid NOT NULL,
         submitted_at timestamptz NOT NULL, decision_keys varchar(64)[] NOT NULL DEFAULT '{{}}'""",
-        refs=(("window_id", "registration_windows"), ("learner_id", "learners"),
-              ("decided_by_staff_profile_id", "role_profiles")),
+        refs=(
+            ("window_id", "registration_windows"),
+            ("learner_id", "learners"),
+            ("decided_by_staff_profile_id", "role_profiles"),
+        ),
         checks=(
-            ("status_valid", "status IN ('submitted', 'confirmed', 'waitlisted', 'rejected', 'withdrawn')"),
-            ("decision_valid", "(status IN ('confirmed', 'rejected')) = (decided_by_staff_profile_id IS NOT NULL) "
-             "AND (status IN ('confirmed', 'rejected')) = (decided_at IS NOT NULL)"),
+            _enum("status", "submitted confirmed waitlisted rejected withdrawn"),
+            (
+                "decision_valid",
+                "(status IN ('confirmed', 'rejected')) = (decided_by_staff_profile_id IS NOT NULL) "
+                "AND (status IN ('confirmed', 'rejected')) = (decided_at IS NOT NULL)",
+            ),
         ),
     )
     _table(
@@ -155,8 +170,7 @@ def _theses_and_advice() -> None:
         checks=(
             _text("title", 300),
             _text("external_examiner_name", 200),
-            ("stage_valid", "stage IN ('proposal', 'in_progress', 'submitted', 'under_examination', "
-             "'revisions', 'accepted', 'withdrawn')"),
+            _enum("stage", "proposal in_progress submitted under_examination revisions accepted withdrawn"),
             ("updated_valid", "updated_at >= created_at"),
         ),
     )
@@ -184,10 +198,13 @@ def _theses_and_advice() -> None:
         refs=(("learner_id", "learners"), ("reviewed_by_staff_profile_id", "role_profiles")),
         checks=(
             ("ai_valid", "ai_generated"),
-            ("tier_valid", "tier IN ('fast', 'balanced', 'reasoning', 'embedding', 'multimodal')"),
-            ("status_valid", "status IN ('draft', 'reviewed')"),
-            ("review_valid", "(status = 'reviewed') = (reviewed_by_staff_profile_id IS NOT NULL) "
-             "AND (status = 'reviewed') = (reviewed_at IS NOT NULL)"),
+            _enum("tier", "fast balanced reasoning embedding multimodal"),
+            _enum("status", "draft reviewed"),
+            (
+                "review_valid",
+                "(status = 'reviewed') = (reviewed_by_staff_profile_id IS NOT NULL) "
+                "AND (status = 'reviewed') = (reviewed_at IS NOT NULL)",
+            ),
             ("warnings_valid", "m42_warnings_valid(warnings)"),
         ),
     )
@@ -200,44 +217,37 @@ def _theses_and_advice() -> None:
     )
 
 
-def _children_check(parent: str, child: str, parent_key: str, *, degree_audit: bool = False) -> None:
+def _children_check(parent: str, child: str, parent_key: str) -> None:
     # Check the final transaction state, after the parent and ordered children have been written.
     function = f"m42_check_{parent}"
-    consistency = f"""OR EXISTS (
+    parent_events = "INSERT"
+    consistency = ""
+    if parent == "degree_audits":
+        parent_events += " OR UPDATE OF credits_earned, credits_required, eligible_to_graduate"
+        consistency = f"""OR EXISTS (
         SELECT 1 FROM {parent} p WHERE p.id = parent_id AND p.tenant_id = tenant
         AND p.eligible_to_graduate <> (p.credits_earned >= p.credits_required AND NOT EXISTS (
             SELECT 1 FROM {child} c WHERE c.{parent_key} = parent_id AND c.tenant_id = tenant AND NOT c.satisfied
-        ))
-    )""" if degree_audit else ""
+        )))"""
     op.execute(f"""
         CREATE FUNCTION {function}() RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, public AS $$
-        DECLARE
-            parent_id text;
-            tenant text;
-            parent_ids text[] := ARRAY[]::text[];
-            tenants text[] := ARRAY[]::text[];
-            i integer;
+        DECLARE parent_id text; tenant text;
+            parent_ids text[];
         BEGIN
             IF TG_TABLE_NAME = '{parent}' THEN
                 parent_ids := ARRAY[NEW.id];
-                tenants := ARRAY[NEW.tenant_id];
             ELSE
-                IF TG_OP <> 'INSERT' THEN
-                    parent_ids := array_append(parent_ids, OLD.{parent_key}::text);
-                    tenants := array_append(tenants, OLD.tenant_id::text);
-                END IF;
-                IF TG_OP <> 'DELETE' THEN
-                    parent_ids := array_append(parent_ids, NEW.{parent_key}::text);
-                    tenants := array_append(tenants, NEW.tenant_id::text);
-                END IF;
+                parent_ids := CASE TG_OP
+                    WHEN 'INSERT' THEN ARRAY[NEW.{parent_key}]
+                    WHEN 'DELETE' THEN ARRAY[OLD.{parent_key}]
+                    ELSE ARRAY[OLD.{parent_key}, NEW.{parent_key}] END;
             END IF;
-            FOR i IN 1..cardinality(parent_ids) LOOP
-                parent_id := parent_ids[i];
-                tenant := tenants[i];
-                PERFORM 1 FROM {parent} WHERE id = parent_id AND tenant_id = tenant FOR NO KEY UPDATE;
-                IF FOUND AND (NOT EXISTS (
+            FOR parent_id, tenant IN SELECT id, tenant_id FROM {parent}
+                WHERE id = ANY(parent_ids) AND tenant_id IN (OLD.tenant_id, NEW.tenant_id)
+                ORDER BY id FOR NO KEY UPDATE LOOP
+                IF NOT EXISTS (
                     SELECT 1 FROM {child} WHERE {parent_key} = parent_id AND tenant_id = tenant
-                ) {consistency}) THEN
+                ) {consistency} THEN
                     RAISE EXCEPTION USING ERRCODE = 'check_violation', MESSAGE = 'Invalid M42 child records',
                         CONSTRAINT = '{function}';
                 END IF;
@@ -245,21 +255,19 @@ def _children_check(parent: str, child: str, parent_key: str, *, degree_audit: b
             RETURN NULL;
         END
         $$""")
-    parent_events = (
-        "INSERT OR UPDATE OF credits_earned, credits_required, eligible_to_graduate" if degree_audit else "INSERT"
-    )
     for table, events in ((parent, parent_events), (child, "INSERT OR UPDATE OR DELETE")):
-        op.execute(f"CREATE CONSTRAINT TRIGGER {function} AFTER {events} ON {table} "
-                   f"DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION {function}()")
+        op.execute(
+            f"CREATE CONSTRAINT TRIGGER {function} AFTER {events} ON {table} "
+            f"DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION {function}()"
+        )
 
 
 def upgrade() -> None:
     op.create_unique_constraint("uq_year_levels_ref_tenant", "year_levels", ["id", "tenant_id"])
     op.execute("""
-        CREATE FUNCTION m42_credits_valid(value numeric) RETURNS boolean
-        LANGUAGE sql IMMUTABLE STRICT SET search_path = pg_catalog
-        AS $$ SELECT value BETWEEN 0 AND 600 AND mod(value, 0.5) = 0 $$
-        """)
+        CREATE FUNCTION m42_credits_valid(value numeric) RETURNS boolean LANGUAGE sql IMMUTABLE STRICT
+        SET search_path = pg_catalog AS $$ SELECT value BETWEEN 0 AND 600 AND mod(value, 0.5) = 0 $$
+    """)
     op.execute("""
         CREATE FUNCTION m42_warnings_valid(warnings varchar[]) RETURNS boolean
         LANGUAGE sql IMMUTABLE STRICT SET search_path = pg_catalog AS $$
@@ -267,31 +275,26 @@ def upgrade() -> None:
                 AND NOT EXISTS (
                     SELECT 1 FROM unnest(warnings) AS item
                     WHERE item IS NULL OR item <> btrim(item) OR length(item) NOT BETWEEN 1 AND 300
-                )
-        $$
-        """)
+                ) $$
+    """)
     _registration()
     _audits()
     _theses_and_advice()
-    _children_check("elective_registrations", "elective_registration_choices", "registration_id")
-    _children_check("degree_audits", "degree_audit_requirements", "audit_id", degree_audit=True)
-    _children_check("theses", "thesis_supervisors", "thesis_id")
-    _children_check("path_advice", "path_advice_suggestions", "advice_id")
-    for table in ("elective_registrations", "degree_audits", "theses", "path_advice"):
+    for table, (child, parent_key) in REQUIRED_CHILDREN.items():
+        _children_check(table, child, parent_key)
         op.execute(f"CREATE INDEX ix_{table}_learner ON {table} (learner_id)")
     op.execute("CREATE INDEX ix_elective_registrations_window ON elective_registrations (window_id)")
-    op.execute("GRANT UPDATE (status, decided_by_staff_profile_id, decided_at, decision_keys) "
-               "ON elective_registrations TO nexus_app")
-    op.execute(
-        "GRANT UPDATE (status, reviewed_by_staff_profile_id, reviewed_at, review_key) ON path_advice TO nexus_app"
-    )
+    decision_columns = "status, decided_by_staff_profile_id, decided_at, decision_keys"
+    op.execute(f"GRANT UPDATE ({decision_columns}) ON elective_registrations TO nexus_app")
+    review_columns = "status, reviewed_by_staff_profile_id, reviewed_at, review_key"
+    op.execute(f"GRANT UPDATE ({review_columns}) ON path_advice TO nexus_app")
 
 
 def downgrade() -> None:
     for table in reversed(TABLES):
         op.drop_table(table)
     op.drop_constraint("uq_year_levels_ref_tenant", "year_levels", type_="unique")
-    for table in ("elective_registrations", "degree_audits", "theses", "path_advice"):
+    for table in REQUIRED_CHILDREN:
         op.execute(f"DROP FUNCTION m42_check_{table}()")
     op.execute("DROP FUNCTION m42_warnings_valid(varchar[])")
     op.execute("DROP FUNCTION m42_credits_valid(numeric)")

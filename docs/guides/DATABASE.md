@@ -685,8 +685,8 @@ session row for seat counting.
 
 All 12 tables enforce forced RLS using `tenant_isolation` for reads and writes. References to academic records,
 learners, staff profiles and other M42 rows include the tenant ID. The migration makes the ID and tenant pair
-on `year_levels` unique for this purpose. Academic year and period IDs are stored as references to the calendar
-contract.
+on `year_levels` unique for this purpose. The effective year, academic year and period IDs are stored as calendar
+contract identifiers without foreign keys.
 
 | Table | Columns and constraints |
 |---|---|

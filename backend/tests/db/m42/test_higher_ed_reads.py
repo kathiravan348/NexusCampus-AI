@@ -56,7 +56,12 @@ def _seed(db: Connection, tenant: str) -> None:
     )
     ids = {name: f"{tenant}-{name}" for name in names.split()}
     values = {
-        "t": tenant, "email": f"{tenant}@example.test", "uuid": uuid4(), "reason": REASON, "warning": WARNING, **ids
+        "t": tenant,
+        "email": f"{tenant}@example.test",
+        "uuid": uuid4(),
+        "reason": REASON,
+        "warning": WARNING,
+        **ids,
     }
     statements = (
         """INSERT INTO tenants (id, name, type, region)

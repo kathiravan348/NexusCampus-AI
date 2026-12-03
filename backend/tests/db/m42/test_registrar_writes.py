@@ -3,7 +3,7 @@ from typing import Protocol
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import inspect, text
+from sqlalchemy import CheckConstraint, UniqueConstraint, inspect, text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
 
 from nexus.modules.m42 import service
@@ -174,20 +174,33 @@ def test_database_policy_constraints_and_model_parity(data: Data) -> None:
         db.execute(text("SELECT set_config('app.tenant_id', :t, true)"), {"t": data.tenant})
         assert db.execute(text("SELECT tenant_id FROM program_requirements")).scalars().all() == [data.tenant]
         assert set(TABLES) <= set(db.execute(policy_query).scalars())
-        assert db.execute(
-            text("UPDATE path_advice SET status = 'draft' WHERE tenant_id = :other"),
-            {"other": data.other},
-        ).rowcount == 0
+        assert (
+            db.execute(
+                text("UPDATE path_advice SET status = 'draft' WHERE tenant_id = :other"),
+                {"other": data.other},
+            ).rowcount
+            == 0
+        )
         with pytest.raises(ProgrammingError, match="permission denied"):
             db.execute(text("UPDATE path_advice SET warnings = '{}'"))
     for statement, message in (
         ("UPDATE program_requirements SET max_credits = 1 WHERE tenant_id = :t", "credit_range_valid"),
+        ("UPDATE registration_windows SET closes_at = opens_at WHERE tenant_id = :t", "closes_valid"),
+        ("UPDATE elective_registrations SET status = 'confirmed' WHERE tenant_id = :t", "decision_valid"),
+        ("UPDATE degree_audits SET gpa = gpa_scale + 1 WHERE tenant_id = :t", "gpa_valid"),
         ("UPDATE degree_audit_requirements SET satisfied = false WHERE tenant_id = :t", "satisfied_valid"),
         ("UPDATE degree_audits SET eligible_to_graduate = false WHERE tenant_id = :t", "Invalid M42 child records"),
         ("DELETE FROM elective_registration_choices WHERE tenant_id = :t", "Invalid M42 child records"),
+        ("UPDATE theses SET updated_at = created_at - interval '1 day' WHERE tenant_id = :t", "updated_valid"),
+        ("UPDATE path_advice SET status = 'draft' WHERE tenant_id = :t AND status = 'reviewed'", "review_valid"),
     ):
         with pytest.raises(IntegrityError, match=message):
             data.sql(statement)
+    with pytest.raises(IntegrityError, match="foreign key constraint"):
+        data.sql(
+            "UPDATE program_requirement_subjects SET subject_id = :subject WHERE tenant_id = :t",
+            subject=f"{data.other}-subject",
+        )
     inspector = inspect(data.owner)
     dialect = data.owner.dialect
     for name in TABLES:
@@ -199,6 +212,14 @@ def test_database_policy_constraints_and_model_parity(data: Data) -> None:
             assert column["nullable"] == expected.nullable
             assert column["type"].compile(dialect=dialect) == expected.type.compile(dialect=dialect)
         assert inspector.get_pk_constraint(name)["constrained_columns"] == [column.name for column in table.primary_key]
+        assert {check["name"] for check in inspector.get_check_constraints(name)} == {
+            constraint.name for constraint in table.constraints if isinstance(constraint, CheckConstraint)
+        }
+        assert {tuple(unique["column_names"]) for unique in inspector.get_unique_constraints(name)} == {
+            tuple(constraint.columns.keys())
+            for constraint in table.constraints
+            if isinstance(constraint, UniqueConstraint)
+        }
         assert {
             (tuple(fk["constrained_columns"]), fk["referred_table"], tuple(fk["referred_columns"]))
             for fk in inspector.get_foreign_keys(name)

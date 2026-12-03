@@ -117,9 +117,7 @@ async def decide_registration(
     auth: RegistrationReader, registration_id: str, request: Request
 ) -> ElectiveRegistrationOut:
     writer = await service.writer(auth)
-    row = await service.decide_registration(
-        writer, registration_id, _request_key(request), await request.body()
-    )
+    row = await service.decide_registration(writer, registration_id, _request_key(request), await request.body())
     return ElectiveRegistrationOut.model_validate(row, from_attributes=True)
 
 
