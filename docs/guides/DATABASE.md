@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-03 (Stage 4 build, M39 library, NEX-295) · Migrations: product `0054_library`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M40 test prep storage, NEX-319) · Migrations: product `0055_test_prep`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -636,6 +636,29 @@ recommendation ID is internal and supplies stable paging.
 Loans and holds store the creating user and a server-only request key of up to 255 characters, unique per tenant
 and user on each table. Action-key digests record return, renew and cancel replays without exposing keys on the wire.
 The application role can read all six tables and can insert and update loans, holds and copies.
+
+## Coaching and test prep (M40 — `0055_test_prep`)
+
+All nine tables have forced RLS with the `tenant_isolation` policy. Foreign keys to institutions, class groups,
+online tests, learners, course spaces, question items, subjects, role profiles, outcomes and M40 records include
+the tenant ID. Doubt and answer text, plan reasons and report comments are personal data (G-6, V-7).
+
+| Table | Columns and constraints |
+|---|---|
+| `test_series` | ID, institution, academic code, name, target exam, status (`draft`, `active`, `completed`), and timestamps with update at or after creation. |
+| `test_series_class_groups` | Series and class group, unique together. Each series has 1–50 ordered class groups. |
+| `test_series_tests` | Series and online test, unique together. Each series has 1–100 ordered tests. |
+| `test_ranks` | Internal paging ID, series, test, learner, signed score and positive maximum in hundredths, participants, rank from 1 to participants, percentile from 0 to 10,000 basis points, publish time and up to 20 section scores with distinct section IDs. Every score fits between the negative and positive maximum. |
+| `doubts` | ID, learner, optional course space, question item and subject, text, 0–5 attachments, status (`open`, `ai_answered`, `answered`, `closed`), client UUID, optional device and creation time. |
+| `doubt_answers` | ID, doubt, kind, text, AI flag, tier, sources, staff author, checking staff profile and creation time. An AI answer requires a tier and sources and may name its checker. A staff answer requires its author. |
+| `weak_topic_plans` | ID, learner, series, AI flag (true), tier, creation time and status (`draft`, `shared`). Staff sharer and sharing time are set exactly when shared. |
+| `weak_topic_plan_topics` | Plan, outcome, position, reason and suggested item count (1–50). Each plan has 1–10 ordered topics and each outcome can occur once per plan. |
+| `parent_reports` | ID, learner, series, reporting period, nonnegative tests taken, optional average percentile and attendance (0–10,000 basis points), comment and status (`draft`, `sent`). The sender and sending time are set exactly when sent. |
+
+Staff answer insertion stores a server-only `request_user_id` and `request_key` (1–255 characters, unique per
+tenant and user). Server-only digests track close, verify and share. The application role has `SELECT` on every
+table and `INSERT` on `doubt_answers`. It can update only the close, verify and share columns on their respective
+tables, including setting a doubt's status to answered when a staff answer is added. Audits contain IDs only.
 
 ## Demo data
 
