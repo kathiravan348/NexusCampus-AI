@@ -1,7 +1,7 @@
 import { getCached } from "@nexus/offline";
 import { mockDb, TENANT } from "@nexus/mocks";
 import { PERSIST_CACHE_KEY } from "@nexus/services";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
@@ -69,9 +69,9 @@ describe("LibraryPage", () => {
     renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
     await screen.findByRole("heading", { level: 1, name: "Library" });
     openTab("Circulation");
-    expect(await screen.findByRole("heading", { name: "Current loans" })).toBeInTheDocument();
-    expect(await screen.findByText("Pond Life Sketchbook")).toBeInTheDocument();
-    expect(await screen.findByText(person.legalName)).toBeInTheDocument();
+    const loans = (await screen.findByRole("heading", { name: "Current loans" })).parentElement!;
+    expect(await within(loans).findByText("Pond Life Sketchbook")).toBeInTheDocument();
+    expect(await within(loans).findByText(person.legalName)).toBeInTheDocument();
     expect(screen.getByText("No open fines.")).toBeInTheDocument();
   });
 

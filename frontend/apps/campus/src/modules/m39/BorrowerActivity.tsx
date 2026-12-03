@@ -17,13 +17,16 @@ import {
   useLoans,
   useMe,
   usePeople,
+  useCancelHold,
   useReadingRecommendations,
+  useRenewLoan,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import type { ReactElement } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { useCalendarDate } from "../m38/SupportPlanList";
+import { CirculationActionButton } from "./CirculationActionButton";
 
 /** "You" for the viewer's own borrower profiles, a learner's name, else a numbered borrower. */
 export function useBorrowerName() {
@@ -80,6 +83,8 @@ export function BorrowerActivity() {
   const holds = useHolds();
   const fines = useLibraryFines();
   const suggestions = useReadingRecommendations();
+  const renew = useRenewLoan();
+  const cancelHold = useCancelHold();
   const queries = [loans, holds, fines, suggestions];
 
   if (queries.some(readFailed))
@@ -116,6 +121,13 @@ export function BorrowerActivity() {
           {t("m39.loan.returned", { date: formatDate(row.returnedAt, { locale: safe, timeZone }) })}
         </p>
       )}
+      {row.status === "active" && own.has(row.borrowerProfileId) && (
+        <CirculationActionButton
+          label={t("m39.loan.renew")}
+          conflict="m39.loan.renewConflict"
+          run={() => renew.mutateAsync({ loanId: row.id })}
+        />
+      )}
     </li>
   );
   const hold = (row: Hold) => (
@@ -133,6 +145,14 @@ export function BorrowerActivity() {
             time: formatDateTime(row.readyUntil, { locale: safe, timeZone }),
           })}
         </p>
+      )}
+      {(row.status === "waiting" || row.status === "ready") && own.has(row.borrowerProfileId) && (
+        <CirculationActionButton
+          label={t("m39.hold.cancel")}
+          confirm={t("m39.hold.cancelConfirm")}
+          conflict="m39.hold.conflict"
+          run={() => cancelHold.mutateAsync({ holdId: row.id })}
+        />
       )}
     </li>
   );

@@ -1,14 +1,19 @@
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useLibraryFines, useLoans } from "@nexus/services";
+import { useLibraryFines, useLoans, useRenewLoan, useReturnLoan } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { useCalendarDate } from "../m38/SupportPlanList";
 import { useBorrowerName, useTitles } from "./BorrowerActivity";
+import { CirculationActionButton } from "./CirculationActionButton";
+import { IssueLoanForm } from "./IssueLoanForm";
 
 const card = "space-y-1 rounded-md border border-border-default p-3";
 
-/** Circulation staff: every current loan (overdue first) and every open fine. No returned-loan history. */
+/**
+ * Circulation staff: issue a copy (offline too), every current loan (overdue first) with return and renew, and every
+ * open fine. No returned-loan history.
+ */
 export function CirculationDesk() {
   const t = useText();
   const { locale } = useRuntime();
@@ -18,6 +23,8 @@ export function CirculationDesk() {
   const { ofCopy } = useTitles();
   const loans = useLoans();
   const fines = useLibraryFines();
+  const giveBack = useReturnLoan();
+  const renew = useRenewLoan();
 
   if (readFailed(loans) || readFailed(fines))
     return (
@@ -44,6 +51,7 @@ export function CirculationDesk() {
 
   return (
     <div className="space-y-6">
+      <IssueLoanForm />
       <section className="space-y-2">
         <h2 className="text-section-title font-semibold">{t("m39.desk.loans")}</h2>
         {current.length === 0 ? (
@@ -60,6 +68,21 @@ export function CirculationDesk() {
                 <Badge tone={row.status === "overdue" ? "danger" : "info"}>
                   {t(`m39.loanStatus.${row.status}`)}
                 </Badge>
+                <div className="flex flex-wrap gap-2">
+                  <CirculationActionButton
+                    label={t("m39.loan.return")}
+                    confirm={t("m39.loan.returnConfirm")}
+                    conflict="m39.loan.conflict"
+                    run={() => giveBack.mutateAsync({ loanId: row.id })}
+                  />
+                  {row.status === "active" && (
+                    <CirculationActionButton
+                      label={t("m39.loan.renew")}
+                      conflict="m39.loan.renewConflict"
+                      run={() => renew.mutateAsync({ loanId: row.id })}
+                    />
+                  )}
+                </div>
               </li>
             ))}
           </ul>

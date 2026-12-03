@@ -1728,6 +1728,10 @@
     "valid": true
   },
   {
+    "text": "Borrower",
+    "valid": true
+  },
+  {
     "text": "Borrower {number}",
     "valid": true
   },
@@ -1880,6 +1884,10 @@
     "valid": true
   },
   {
+    "text": "Cancel hold",
+    "valid": true
+  },
+  {
     "text": "Cancelled",
     "valid": true
   },
@@ -2016,6 +2024,10 @@
     "valid": true
   },
   {
+    "text": "Check the copy, borrower and due date.",
+    "valid": true
+  },
+  {
     "text": "Check this field and try again.",
     "valid": true
   },
@@ -2088,6 +2100,10 @@
     "valid": true
   },
   {
+    "text": "Choose a borrower",
+    "valid": true
+  },
+  {
     "text": "Choose a class group and a session to take roll call.",
     "valid": true
   },
@@ -2100,6 +2116,14 @@
     "valid": true
   },
   {
+    "text": "Choose a copy and a borrower.",
+    "valid": true
+  },
+  {
+    "text": "Choose a copy on the shelf",
+    "valid": true
+  },
+  {
     "text": "Choose a course space or open a session to see its details.",
     "valid": true
   },
@@ -2109,6 +2133,10 @@
   },
   {
     "text": "Choose a date from the plan start up to today.",
+    "valid": true
+  },
+  {
+    "text": "Choose a due date from today up to 120 days ahead.",
     "valid": true
   },
   {
@@ -2404,6 +2432,10 @@
     "valid": true
   },
   {
+    "text": "Connect to save this change.",
+    "valid": true
+  },
+  {
     "text": "Consent records",
     "valid": true
   },
@@ -2465,6 +2497,10 @@
   },
   {
     "text": "Copies",
+    "valid": true
+  },
+  {
+    "text": "Copy",
     "valid": true
   },
   {
@@ -3269,6 +3305,10 @@
   },
   {
     "text": "Due",
+    "valid": true
+  },
+  {
+    "text": "Due date",
     "valid": true
   },
   {
@@ -4712,6 +4752,14 @@
     "valid": true
   },
   {
+    "text": "Issue a copy",
+    "valid": true
+  },
+  {
+    "text": "Issue copy",
+    "valid": true
+  },
+  {
     "text": "Issue documents",
     "valid": true
   },
@@ -4993,6 +5041,10 @@
   },
   {
     "text": "Leave request",
+    "valid": true
+  },
+  {
+    "text": "Leave the queue for this book?",
     "valid": true
   },
   {
@@ -6340,6 +6392,10 @@
     "valid": true
   },
   {
+    "text": "No more renewals, or someone is waiting for this book.",
+    "valid": true
+  },
+  {
     "text": "No note recorded.",
     "valid": true
   },
@@ -7500,6 +7556,10 @@
     "valid": true
   },
   {
+    "text": "Place hold",
+    "valid": true
+  },
+  {
     "text": "Placeholders are filled with sample values.",
     "valid": true
   },
@@ -8161,6 +8221,10 @@
   },
   {
     "text": "Remove {role}",
+    "valid": true
+  },
+  {
+    "text": "Renew",
     "valid": true
   },
   {
@@ -9632,6 +9696,10 @@
     "valid": true
   },
   {
+    "text": "Take this copy back now?",
+    "valid": true
+  },
+  {
     "text": "Taking tests comes later",
     "valid": true
   },
@@ -9840,6 +9908,10 @@
     "valid": true
   },
   {
+    "text": "The copy is issued.",
+    "valid": true
+  },
+  {
     "text": "The current class has no year level",
     "valid": true
   },
@@ -10028,6 +10100,10 @@
     "valid": true
   },
   {
+    "text": "This copy is no longer on the shelf. Refresh and try again.",
+    "valid": true
+  },
+  {
     "text": "This could not be saved. Try again.",
     "valid": true
   },
@@ -10053,6 +10129,10 @@
   },
   {
     "text": "This field is required",
+    "valid": true
+  },
+  {
+    "text": "This hold cannot be changed now. Refresh and try again.",
     "valid": true
   },
   {
@@ -10093,6 +10173,10 @@
   },
   {
     "text": "This learner record does not exist or is outside your access.",
+    "valid": true
+  },
+  {
+    "text": "This loan changed. Refresh and try again.",
     "valid": true
   },
   {
@@ -11148,6 +11232,10 @@
     "valid": true
   },
   {
+    "text": "Yes, continue",
+    "valid": true
+  },
+  {
     "text": "Yes, discard",
     "valid": true
   },
@@ -11157,6 +11245,10 @@
   },
   {
     "text": "You",
+    "valid": true
+  },
+  {
+    "text": "You are number {position} in the queue.",
     "valid": true
   },
   {
@@ -13076,6 +13168,10 @@
     "valid": true
   },
   {
+    "text": "{title} · {barcode}",
+    "valid": true
+  },
+  {
     "text": "{title} खोलें",
     "valid": true
   },
@@ -14200,6 +14296,10 @@
     "valid": true
   },
   {
+    "text": "आज से 120 दिनों तक की वापसी तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "आने वाले",
     "valid": true
   },
@@ -14592,6 +14692,14 @@
     "valid": true
   },
   {
+    "text": "आरक्षण करें",
+    "valid": true
+  },
+  {
+    "text": "आरक्षण रद्द करें",
+    "valid": true
+  },
+  {
     "text": "आरक्षित",
     "valid": true
   },
@@ -14741,6 +14849,10 @@
   },
   {
     "text": "इस डिवाइस पर सहेजा गया — कनेक्शन मिलने पर सिंक होगा",
+    "valid": true
+  },
+  {
+    "text": "इस डिवाइस पर सहेजा गया। ऑनलाइन होने पर भेजा जाएगा।",
     "valid": true
   },
   {
@@ -15120,7 +15232,15 @@
     "valid": true
   },
   {
+    "text": "उधारकर्ता",
+    "valid": true
+  },
+  {
     "text": "उधारकर्ता {number}",
+    "valid": true
+  },
+  {
+    "text": "उधारकर्ता चुनें",
     "valid": true
   },
   {
@@ -15281,6 +15401,10 @@
   },
   {
     "text": "एक अनिवार्य मान गायब है।",
+    "valid": true
+  },
+  {
+    "text": "एक प्रति और एक उधारकर्ता चुनें।",
     "valid": true
   },
   {
@@ -15504,6 +15628,10 @@
     "valid": true
   },
   {
+    "text": "और नवीनीकरण संभव नहीं, या कोई इस पुस्तक की प्रतीक्षा कर रहा है।",
+    "valid": true
+  },
+  {
     "text": "औसत पर्सेंटाइल: {percentile}",
     "valid": true
   },
@@ -15589,6 +15717,10 @@
   },
   {
     "text": "कतार में {position} नंबर",
+    "valid": true
+  },
+  {
+    "text": "कतार में आपका क्रमांक {position} है।",
     "valid": true
   },
   {
@@ -16360,11 +16492,19 @@
     "valid": true
   },
   {
+    "text": "क्या इस पुस्तक की कतार छोड़ें?",
+    "valid": true
+  },
+  {
     "text": "क्या इस विद्यार्थी की पहचान को सत्यापित के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
     "valid": true
   },
   {
     "text": "क्या इस विद्यार्थी की पहचान को सत्यापित नहीं के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह प्रति अभी वापस लें?",
     "valid": true
   },
   {
@@ -17820,6 +17960,10 @@
     "valid": true
   },
   {
+    "text": "नवीनीकरण करें",
+    "valid": true
+  },
+  {
     "text": "नष्ट",
     "valid": true
   },
@@ -18936,6 +19080,18 @@
     "valid": true
   },
   {
+    "text": "प्रति",
+    "valid": true
+  },
+  {
+    "text": "प्रति जारी कर दी गई।",
+    "valid": true
+  },
+  {
+    "text": "प्रति जारी करें",
+    "valid": true
+  },
+  {
     "text": "प्रति पृष्ठ पंक्तियाँ",
     "valid": true
   },
@@ -18945,6 +19101,10 @@
   },
   {
     "text": "प्रति विद्यार्थी {min}–{max} क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति, उधारकर्ता और वापसी तिथि जाँचें।",
     "valid": true
   },
   {
@@ -20292,7 +20452,15 @@
     "valid": true
   },
   {
+    "text": "यह आरक्षण अभी बदला नहीं जा सकता। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह इंस्टॉल एयर-गैप्ड है: यह कभी NexusCampus से नहीं जुड़ता।",
+    "valid": true
+  },
+  {
+    "text": "यह उधार बदल गया है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -20372,6 +20540,10 @@
     "valid": true
   },
   {
+    "text": "यह प्रति अब शेल्फ़ पर नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह फ़ील्ड आवश्यक है",
     "valid": true
   },
@@ -20381,6 +20553,10 @@
   },
   {
     "text": "यह बंडल हटाएँ? यह कभी नहीं भेजा जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "यह बदलाव सहेजने के लिए कनेक्ट करें।",
     "valid": true
   },
   {
@@ -20980,6 +21156,10 @@
     "valid": true
   },
   {
+    "text": "वापसी की तिथि",
+    "valid": true
+  },
+  {
     "text": "वापसी योग्य",
     "valid": true
   },
@@ -21469,6 +21649,10 @@
   },
   {
     "text": "शुल्क शेष आगे ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "शेल्फ़ पर रखी प्रति चुनें",
     "valid": true
   },
   {
@@ -23072,6 +23256,10 @@
     "valid": true
   },
   {
+    "text": "हाँ, जारी रखें",
+    "valid": true
+  },
+  {
     "text": "हाँ, यही डिवाइस",
     "valid": true
   },
@@ -23664,6 +23852,10 @@
     "valid": true
   },
   {
+    "text": "அலமாரியில் உள்ள பிரதியைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
     "text": "அளவீடு: {measure}",
     "valid": true
   },
@@ -23949,6 +24141,10 @@
   },
   {
     "text": "ஆம், இந்தச் சாதனம்",
+    "valid": true
+  },
+  {
+    "text": "ஆம், தொடரவும்",
     "valid": true
   },
   {
@@ -24368,6 +24564,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நூலுக்கான வரிசையிலிருந்து விலகவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த நேரம் ஏற்கனவே உள்ள கால அட்டவணை நேரத்துடன் மோதுகிறது.",
     "valid": true
   },
@@ -24392,6 +24592,10 @@
     "valid": true
   },
   {
+    "text": "இந்த மாற்றத்தைச் சேமிக்க இணைக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மின்னஞ்சலுக்கு ஏற்கனவே கணக்கு உள்ளது.",
     "valid": true
   },
@@ -24401,6 +24605,10 @@
   },
   {
     "text": "இந்த முடிவுகளை அந்தப் பணியாளரும் அவரது மேலாளரும் மட்டுமே பார்ப்பார்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த முன்பதிவை இப்போது மாற்ற முடியாது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -24449,6 +24657,10 @@
   },
   {
     "text": "இந்த விசாரணை இணைப்பு செயலில் உள்ள சேர்க்கைப் படிவத்துடன் பொருந்தவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கடன் மாறியுள்ளது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -24557,6 +24769,10 @@
   },
   {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. இணைப்பு வந்ததும் அனுப்பப்படும்.",
     "valid": true
   },
   {
@@ -24697,6 +24913,14 @@
   },
   {
     "text": "இந்தப் பாடநெறிக்கு அமர்வுத் தொகுப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பிரதி இப்போது அலமாரியில் இல்லை. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பிரதியை இப்போது திரும்பப் பெறவா?",
     "valid": true
   },
   {
@@ -25001,6 +25225,10 @@
   },
   {
     "text": "இன்னும் வினாப் புள்ளிவிவரங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்று முதல் 120 நாட்களுக்குள் ஒரு தேதியைத் தேர்வுசெய்க.",
     "valid": true
   },
   {
@@ -26112,6 +26340,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பிரதியையும் கடன் பெறுபவரையும் தேர்வுசெய்க.",
+    "valid": true
+  },
+  {
     "text": "ஒரு மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -26217,6 +26449,14 @@
   },
   {
     "text": "கடந்த 7 நாட்களுக்குள் உள்ள நேரத்தை உள்ளிடவும், எதிர்காலம் வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "கடன் பெறுபவரைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
+    "text": "கடன் பெறுபவர்",
     "valid": true
   },
   {
@@ -28032,6 +28272,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கிறது…",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கும் முன் கீழே தோல்வியடைந்த ஒவ்வொரு நிற இணையையும் சரிசெய்யவும் அல்லது பரிந்துரையைப் பயன்படுத்தவும்.",
     "valid": true
   },
@@ -28669,6 +28913,10 @@
   },
   {
     "text": "திருப்பி அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திருப்பித் தர வேண்டிய தேதி",
     "valid": true
   },
   {
@@ -30908,6 +31156,26 @@
     "valid": true
   },
   {
+    "text": "பிரதி",
+    "valid": true
+  },
+  {
+    "text": "பிரதி வழங்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பிரதி, கடன் பெறுபவர், தேதியைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பிரதியை வழங்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பிரதியை வழங்கு",
+    "valid": true
+  },
+  {
     "text": "பிராண்ட்",
     "valid": true
   },
@@ -31988,11 +32256,19 @@
     "valid": true
   },
   {
+    "text": "முன்பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "முன்பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
     "text": "முன்பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவை ரத்துசெய்",
     "valid": true
   },
   {
@@ -32113,6 +32389,10 @@
   },
   {
     "text": "மேற்பார்வையாளர்கள்: {names}",
+    "valid": true
+  },
+  {
+    "text": "மேலும் புதுப்பிக்க முடியாது, அல்லது யாரோ இந்த நூலுக்குக் காத்திருக்கிறார்கள்.",
     "valid": true
   },
   {
@@ -32473,6 +32753,10 @@
   },
   {
     "text": "வரிசையில் உள்ளது — இணைய இணைப்பு கிடைத்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
+    "text": "வரிசையில் நீங்கள் {position}-ஆவது இடத்தில் உள்ளீர்கள்.",
     "valid": true
   },
   {

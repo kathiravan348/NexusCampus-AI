@@ -5,6 +5,7 @@ import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
+import { HoldButton } from "./HoldButton";
 
 const COPY_TONE: Record<LibraryCopyStatus, "success" | "warning" | "danger" | "neutral"> = {
   available: "success",
@@ -85,6 +86,7 @@ export function CatalogueRecordView({ recordId }: { recordId: string }) {
             </ul>
           </>
         )}
+        {copies.data && !row.digitalAccess && available === 0 && <HoldButton recordId={row.id} />}
       </section>
     </article>
   );
