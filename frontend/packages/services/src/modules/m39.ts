@@ -7,9 +7,14 @@ import {
   PAGE_SIZE_MAX,
   ReadingRecommendationSchema,
   pageSchema,
+  type HoldPlaceInput,
+  type Loan,
+  type LoanIssueInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const CatalogueRecordPage = pageSchema(CatalogueRecordSchema);
@@ -72,5 +77,92 @@ export function useReadingRecommendations(borrowerProfileId: string | null = nul
   return useScopedQuery(
     (s) => queryKeys.m39.readingRecommendations(s, borrowerProfileId),
     (c, signal) => c.get("/reading-recommendations", ReadingRecommendationPage, query, { signal }),
+  );
+}
+
+/** Refreshes every M39 loans, holds and library-copies list after a circulation write. */
+function refreshCirculation(qc: QueryClient, scope: KeyScope) {
+  return Promise.all([
+    qc.invalidateQueries({ queryKey: queryKeys.m39.loans(scope, null).slice(0, -1) }),
+    qc.invalidateQueries({ queryKey: queryKeys.m39.holds(scope, null).slice(0, -1) }),
+    qc.invalidateQueries({ queryKey: queryKeys.m39.libraryCopies(scope, null).slice(0, -1) }),
+  ]);
+}
+
+/** Issues a copy at the desk via the L2 outbox (M39); replays keep the `clientId`, so a copy is issued once. */
+export function useIssueLoan() {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+  return useOutboxMutation<LoanIssueInput, Loan>({
+    moduleId: "M39",
+    operation: "loan.issue",
+    mergeRule: "append-only",
+    send: async (client, body, idempotencyKey) => {
+      const loan = await client.send("POST", "/loans", body, LoanSchema, {
+        headers: idempotencyHeaders(idempotencyKey),
+      });
+      if (scope) await refreshCirculation(qc, scope);
+      return loan;
+    },
+  });
+}
+
+/** An online-only M39 write with a new `Idempotency-Key` per call. */
+function useCirculationWrite<Input, Result>(
+  send: (
+    client: ReturnType<typeof useServices>["client"],
+    input: Input,
+    options: { headers: ReturnType<typeof idempotencyHeaders> },
+  ) => Promise<Result>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await send(client, input, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await refreshCirculation(qc, scope);
+      return result;
+    },
+  });
+}
+
+const loanPath = (loanId: string, action: "return" | "renew") =>
+  `/loans/${encodeURIComponent(loanId)}/${action}`;
+
+export function useReturnLoan() {
+  return useCirculationWrite((client, { loanId }: { loanId: string }, options) =>
+    client.send("POST", loanPath(loanId, "return"), undefined, LoanSchema, options),
+  );
+}
+
+export function useRenewLoan() {
+  return useCirculationWrite((client, { loanId }: { loanId: string }, options) =>
+    client.send("POST", loanPath(loanId, "renew"), undefined, LoanSchema, options),
+  );
+}
+
+export function usePlaceHold() {
+  return useCirculationWrite((client, { input }: { input: HoldPlaceInput }, options) =>
+    client.send("POST", "/holds", input, HoldSchema, options),
+  );
+}
+
+export function useCancelHold() {
+  return useCirculationWrite((client, { holdId }: { holdId: string }, options) =>
+    client.send(
+      "POST",
+      `/holds/${encodeURIComponent(holdId)}/cancel`,
+      undefined,
+      HoldSchema,
+      options,
+    ),
   );
 }
