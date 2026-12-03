@@ -135,6 +135,38 @@ export const IssuedCredentialSchema = z
   });
 export type IssuedCredential = z.infer<typeof IssuedCredentialSchema>;
 
+/**
+ * Staff issue and revoke credentials; a learner shares or hides their own (NEX-312, D111). The server sets every
+ * identifier, hash, code, date and proof: a proof only references the institution's public key, never key material.
+ */
+export const CredentialIssueInputSchema = z.strictObject({
+  templateId: IdSchema,
+  learnerId: IdSchema,
+  evidenceEntryIds: z
+    .array(IdSchema)
+    .max(10)
+    .refine((ids) => new Set(ids).size === ids.length, { message: "ids must be unique" }),
+});
+export type CredentialIssueInput = z.infer<typeof CredentialIssueInputSchema>;
+
+export const CredentialRevokeInputSchema = z.strictObject({
+  reason: z.string().trim().min(1).max(300),
+});
+export type CredentialRevokeInput = z.infer<typeof CredentialRevokeInputSchema>;
+
+/** `shared: false` hides the credential from the learner's family view; `true` shows it again. */
+export const CredentialShareInputSchema = z.strictObject({ shared: z.boolean() });
+export type CredentialShareInput = z.infer<typeof CredentialShareInputSchema>;
+
+/** The viewer's own hidden credential ids. */
+export const HiddenCredentialsSchema = z.strictObject({
+  credentialIds: z
+    .array(IdSchema)
+    .max(500)
+    .refine((ids) => new Set(ids).size === ids.length, { message: "ids must be unique" }),
+});
+export type HiddenCredentials = z.infer<typeof HiddenCredentialsSchema>;
+
 export const VerificationResultSchema = z.enum(["valid", "revoked", "expired", "not_found"]);
 export type VerificationResult = z.infer<typeof VerificationResultSchema>;
 
