@@ -552,7 +552,7 @@ export const MODULES: readonly ModuleEntry[] = [
     navKey: "m44.nav.title",
     summaryKey: "m44.nav.summary",
     icon: MessageSquareText,
-    permission: "m44.results.read",
+    permission: "m44.survey.read",
     offlineLevel: "L2",
     load: () => import("../modules/m44/SurveysPage"),
   },

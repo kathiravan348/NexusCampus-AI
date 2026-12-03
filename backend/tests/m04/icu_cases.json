@@ -1216,7 +1216,27 @@
     "valid": true
   },
   {
+    "text": "Answer",
+    "valid": true
+  },
+  {
+    "text": "Answer at least one question before sending.",
+    "valid": true
+  },
+  {
+    "text": "Answer every required question before sending.",
+    "valid": true
+  },
+  {
     "text": "Answer link (HTTPS)",
+    "valid": true
+  },
+  {
+    "text": "Answer open surveys meant for you, even offline. Where your role allows it, view results — small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
+    "valid": true
+  },
+  {
+    "text": "Answer surveys and view results and AI theme summaries.",
     "valid": true
   },
   {
@@ -2069,6 +2089,10 @@
   },
   {
     "text": "Check updates for your children and jump to their attendance, fees, report cards and documents.",
+    "valid": true
+  },
+  {
+    "text": "Check your answers and try again.",
     "valid": true
   },
   {
@@ -8880,6 +8904,10 @@
     "valid": true
   },
   {
+    "text": "Saved on this device. It will be sent when you are back online.",
+    "valid": true
+  },
+  {
     "text": "Saved on this device. It will send when you are back online.",
     "valid": true
   },
@@ -9056,10 +9084,6 @@
     "valid": true
   },
   {
-    "text": "See surveys, their questions and results. Small groups stay hidden so no one can be identified, and AI summaries describe themes without quoting anyone.",
-    "valid": true
-  },
-  {
     "text": "See the audit log and compliance",
     "valid": true
   },
@@ -9160,6 +9184,10 @@
     "valid": true
   },
   {
+    "text": "Send answers",
+    "valid": true
+  },
+  {
     "text": "Send enquiry",
     "valid": true
   },
@@ -9185,6 +9213,10 @@
   },
   {
     "text": "Sending an enquiry needs a connection. Connect to the internet and try again.",
+    "valid": true
+  },
+  {
+    "text": "Sending…",
     "valid": true
   },
   {
@@ -9732,10 +9764,6 @@
     "valid": true
   },
   {
-    "text": "Survey results and AI theme summaries.",
-    "valid": true
-  },
-  {
     "text": "Surveys",
     "valid": true
   },
@@ -10013,6 +10041,10 @@
   },
   {
     "text": "Thank you for your enquiry",
+    "valid": true
+  },
+  {
+    "text": "Thank you, your answers were sent.",
     "valid": true
   },
   {
@@ -10465,6 +10497,10 @@
   },
   {
     "text": "This slot clashes with an existing timetable slot.",
+    "valid": true
+  },
+  {
+    "text": "This survey is closed or you have already answered it.",
     "valid": true
   },
   {
@@ -11548,6 +11584,10 @@
     "valid": true
   },
   {
+    "text": "You cannot answer this survey.",
+    "valid": true
+  },
+  {
     "text": "You cannot remove your own last admin role.",
     "valid": true
   },
@@ -11593,6 +11633,14 @@
   },
   {
     "text": "Your answer was saved.",
+    "valid": true
+  },
+  {
+    "text": "Your answers",
+    "valid": true
+  },
+  {
+    "text": "Your answers could not be sent. Try again.",
     "valid": true
   },
   {
@@ -13996,6 +14044,10 @@
     "valid": true
   },
   {
+    "text": "अपने उत्तर जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "अपने डिवाइस के समय क्षेत्र ({zone}) में समय दर्ज करें।",
     "valid": true
   },
@@ -14592,6 +14644,10 @@
     "valid": true
   },
   {
+    "text": "आप इस सर्वेक्षण का उत्तर नहीं दे सकते।",
+    "valid": true
+  },
+  {
     "text": "आप ऑफ़लाइन हैं",
     "valid": true
   },
@@ -14772,6 +14828,14 @@
     "valid": true
   },
   {
+    "text": "आपके उत्तर",
+    "valid": true
+  },
+  {
+    "text": "आपके उत्तर भेजे नहीं जा सके। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "आपके देखने योग्य कोई पथ सलाह नहीं।",
     "valid": true
   },
@@ -14809,6 +14873,10 @@
   },
   {
     "text": "आपके लिए उपलब्ध शिक्षार्थियों के रिकॉर्ड यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "आपके लिए खुले सर्वेक्षणों के उत्तर दें, ऑफ़लाइन भी। जहाँ आपकी भूमिका अनुमति दे, परिणाम देखें — छोटे समूह छिपे रहते हैं ताकि किसी की पहचान न हो, और AI सारांश किसी को उद्धृत किए बिना विषय बताते हैं।",
     "valid": true
   },
   {
@@ -18228,6 +18296,10 @@
     "valid": true
   },
   {
+    "text": "धन्यवाद, आपके उत्तर भेज दिए गए।",
+    "valid": true
+  },
+  {
     "text": "ध्यान देने योग्य बातें",
     "valid": true
   },
@@ -20484,11 +20556,23 @@
     "valid": true
   },
   {
+    "text": "भेजने से पहले कम से कम एक प्रश्न का उत्तर दें।",
+    "valid": true
+  },
+  {
+    "text": "भेजने से पहले सभी आवश्यक प्रश्नों के उत्तर दें।",
+    "valid": true
+  },
+  {
     "text": "भेजा गया",
     "valid": true
   },
   {
     "text": "भेजा जा रहा है",
+    "valid": true
+  },
+  {
+    "text": "भेजा जा रहा है…",
     "valid": true
   },
   {
@@ -21029,6 +21113,10 @@
   },
   {
     "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह सर्वेक्षण बंद है या आप इसका उत्तर पहले ही दे चुके हैं।",
     "valid": true
   },
   {
@@ -22964,11 +23052,7 @@
     "valid": true
   },
   {
-    "text": "सर्वेक्षण परिणाम और AI विषय सारांश।",
-    "valid": true
-  },
-  {
-    "text": "सर्वेक्षण, उनके प्रश्न और परिणाम देखें। छोटे समूह छिपे रहते हैं ताकि किसी की पहचान न हो, और AI सारांश किसी को उद्धृत किए बिना विषय बताते हैं।",
+    "text": "सर्वेक्षणों के उत्तर दें और परिणाम व AI विषय सारांश देखें।",
     "valid": true
   },
   {
@@ -24061,6 +24145,18 @@
   },
   {
     "text": "அனுப்புகிறது",
+    "valid": true
+  },
+  {
+    "text": "அனுப்புகிறது…",
+    "valid": true
+  },
+  {
+    "text": "அனுப்புவதற்கு முன் குறைந்தது ஒரு கேள்விக்காவது பதிலளியுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "அனுப்புவதற்கு முன் தேவையான அனைத்துக் கேள்விகளுக்கும் பதிலளியுங்கள்.",
     "valid": true
   },
   {
@@ -25232,6 +25328,14 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கருத்தாய்வு மூடப்பட்டுள்ளது அல்லது நீங்கள் ஏற்கெனவே பதிலளித்துவிட்டீர்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கருத்தாய்வுக்கு நீங்கள் பதிலளிக்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கற்பவரின் அடையாளத்தை சரிபார்க்கப்படவில்லை எனக் குறிக்கவா? இந்த முடிவை மாற்ற முடியாது.",
     "valid": true
   },
@@ -26080,6 +26184,10 @@
     "valid": true
   },
   {
+    "text": "உங்களுக்கான திறந்த கருத்தாய்வுகளுக்கு இணையமின்றி கூட பதிலளியுங்கள். உங்கள் பங்கு அனுமதித்தால் முடிவுகளைப் பாருங்கள் — யாரையும் அடையாளம் காண முடியாதபடி சிறிய குழுக்கள் மறைக்கப்படும்; AI சுருக்கங்கள் யாரையும் மேற்கோள் காட்டாமல் கருப்பொருள்களை விவரிக்கும்.",
+    "valid": true
+  },
+  {
     "text": "உங்களுக்குத் தெரிவித்தது",
     "valid": true
   },
@@ -26289,6 +26397,18 @@
   },
   {
     "text": "உங்கள் பதில் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதில்களை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதில்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதில்கள்",
     "valid": true
   },
   {
@@ -27344,19 +27464,15 @@
     "valid": true
   },
   {
-    "text": "கருத்தாய்வு முடிவுகள் மற்றும் AI கருப்பொருள் சுருக்கங்கள்.",
-    "valid": true
-  },
-  {
     "text": "கருத்தாய்வுகளுக்குத் திரும்பு",
     "valid": true
   },
   {
-    "text": "கருத்தாய்வுகள்",
+    "text": "கருத்தாய்வுகளுக்குப் பதிலளியுங்கள்; முடிவுகளையும் AI கருப்பொருள் சுருக்கங்களையும் பாருங்கள்.",
     "valid": true
   },
   {
-    "text": "கருத்தாய்வுகள், அவற்றின் கேள்விகள் மற்றும் முடிவுகளைப் பாருங்கள். யாரையும் அடையாளம் காண முடியாதபடி சிறிய குழுக்கள் மறைக்கப்படும்; AI சுருக்கங்கள் யாரையும் மேற்கோள் காட்டாமல் கருப்பொருள்களை விவரிக்கும்.",
+    "text": "கருத்தாய்வுகள்",
     "valid": true
   },
   {
@@ -30232,6 +30348,10 @@
     "valid": true
   },
   {
+    "text": "நன்றி, உங்கள் பதில்கள் அனுப்பப்பட்டன.",
+    "valid": true
+  },
+  {
     "text": "நபர்",
     "valid": true
   },
@@ -31233,6 +31353,10 @@
   },
   {
     "text": "பதில் பதிவிடப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதில்களை அனுப்பு",
     "valid": true
   },
   {
