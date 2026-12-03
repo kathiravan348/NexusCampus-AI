@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   QuestionResultSchema,
   SurveyQuestionSchema,
+  SurveyResponseInputSchema,
   SurveyResponseSchema,
   SurveySchema,
+  SurveysAnsweredSchema,
   ThemeSummarySchema,
   type QuestionResult,
   type Survey,
@@ -219,5 +221,47 @@ describe("results and theme summaries", () => {
       ThemeSummarySchema.safeParse({ ...summary, publishedByStaffProfileId: null }).success,
     ).toBe(false);
     expect(ThemeSummarySchema.safeParse({ ...summary, aiGenerated: false }).success).toBe(false);
+  });
+});
+
+describe("answering inputs (NEX-311)", () => {
+  const input = {
+    clientId: "4b8f2c1e-7a3d-4e5f-9a6b-0c1d2e3f4a5b",
+    deviceId: null,
+    answers: response.answers,
+  };
+
+  it("accepts answers with a client id and nothing the server decides", () => {
+    expect(SurveyResponseInputSchema.safeParse(input).success).toBe(true);
+    expect(SurveyResponseInputSchema.safeParse({ ...input, deviceId: "device-1" }).success).toBe(
+      true,
+    );
+    const extras = {
+      id: "response-1",
+      tenantId: "tenant-school",
+      surveyId: "survey-1",
+      respondentProfileId: "learner-ravi",
+      anonymous: false,
+      submittedAt: "2026-11-03T10:03:00Z",
+    };
+    for (const [field, value] of Object.entries(extras)) {
+      expect(SurveyResponseInputSchema.safeParse({ ...input, [field]: value }).success).toBe(false);
+    }
+    expect(SurveyResponseInputSchema.safeParse({ ...input, clientId: "client-1" }).success).toBe(
+      false,
+    );
+    expect(SurveyResponseInputSchema.safeParse({ ...input, answers: [] }).success).toBe(false);
+    const repeated = [response.answers[0], response.answers[0]];
+    expect(SurveyResponseInputSchema.safeParse({ ...input, answers: repeated }).success).toBe(
+      false,
+    );
+  });
+
+  it("lists answered survey ids once each", () => {
+    expect(SurveysAnsweredSchema.safeParse({ surveyIds: ["survey-1"] }).success).toBe(true);
+    expect(SurveysAnsweredSchema.safeParse({ surveyIds: ["s-1", "s-1"] }).success).toBe(false);
+    expect(SurveysAnsweredSchema.safeParse({ surveyIds: [], learnerId: "l-1" }).success).toBe(
+      false,
+    );
   });
 });

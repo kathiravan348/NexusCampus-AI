@@ -166,6 +166,27 @@ export const SurveyResponseSchema = z
   });
 export type SurveyResponse = z.infer<typeof SurveyResponseSchema>;
 
+/**
+ * A learner, guardian or staff member answers a survey (NEX-311, D111) through the L2 outbox. The server decides
+ * `anonymous`, the respondent and the time from the survey: an anonymous answer keeps no person, no device and only the
+ * institution's day, and a separate "has answered" marker (never joined to the response) stops a second answer.
+ */
+export const SurveyResponseInputSchema = z
+  .strictObject({
+    clientId: z.uuid(),
+    deviceId: IdSchema.nullable(),
+    answers: z.array(SurveyAnswerSchema).min(1).max(50),
+  })
+  .refine((input) => isUnique(input.answers.map((answer) => answer.questionId)), {
+    message: "one answer per question",
+    path: ["answers"],
+  });
+export type SurveyResponseInput = z.infer<typeof SurveyResponseInputSchema>;
+
+/** The surveys the viewer has answered: their own markers only, never anyone else's. */
+export const SurveysAnsweredSchema = z.strictObject({ surveyIds: uniqueIds(500) });
+export type SurveysAnswered = z.infer<typeof SurveysAnsweredSchema>;
+
 export const QuestionResultSchema = z
   .strictObject({
     surveyId: IdSchema,
