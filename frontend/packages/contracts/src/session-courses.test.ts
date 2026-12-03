@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  BookingCancelInputSchema,
   CatalogueCourseSchema,
   ClassSessionSchema,
   LevelExamSchema,
+  PackPurchaseInputSchema,
   PackPurchaseSchema,
   PracticeFeedbackSchema,
+  SessionBookingInputSchema,
   SessionBookingSchema,
   SessionPackSchema,
   type CatalogueCourse,
@@ -201,5 +204,53 @@ describe("level exams and practice feedback", () => {
     );
     const six = Array.from({ length: 6 }, (_, index) => `Point ${index}`);
     expect(PracticeFeedbackSchema.safeParse({ ...feedback, focusPoints: six }).success).toBe(false);
+  });
+});
+
+describe("M41 staff write inputs (NEX-309)", () => {
+  const serverFields = [
+    { id: "pp-1" },
+    { tenantId: "tenant-harmony" },
+    { status: "active" },
+    { sessionsUsed: 0 },
+    { deductsSession: false },
+    { bookedAt: "2026-12-01T08:00:00Z" },
+  ];
+
+  it("accepts a purchase input and refuses server fields", () => {
+    const input = { packId: "pack-1", learnerId: "learner-1", feeInvoiceId: null };
+    expect(PackPurchaseInputSchema.parse(input)).toEqual(input);
+    for (const extra of serverFields) {
+      expect(PackPurchaseInputSchema.safeParse({ ...input, ...extra }).success).toBe(false);
+    }
+    expect(PackPurchaseInputSchema.safeParse({ packId: "pack-1" }).success).toBe(false);
+  });
+
+  it("accepts a booking input with an outbox client id and refuses server fields", () => {
+    const input = {
+      clientId: "6f1c2b9e-3a4d-4e5f-8a7b-9c0d1e2f3a4b",
+      deviceId: null,
+      sessionId: "session-1",
+      learnerId: "learner-1",
+      purchaseId: "pp-1",
+      makeUpForBookingId: null,
+    };
+    expect(SessionBookingInputSchema.parse(input)).toEqual(input);
+    for (const extra of serverFields) {
+      expect(SessionBookingInputSchema.safeParse({ ...input, ...extra }).success).toBe(false);
+    }
+    expect(SessionBookingInputSchema.safeParse({ ...input, clientId: "not-a-uuid" }).success).toBe(
+      false,
+    );
+  });
+
+  it("accepts only who cancels", () => {
+    expect(BookingCancelInputSchema.parse({ by: "learner" })).toEqual({ by: "learner" });
+    expect(BookingCancelInputSchema.safeParse({ by: "guardian" }).success).toBe(false);
+    for (const extra of serverFields) {
+      expect(BookingCancelInputSchema.safeParse({ by: "institution", ...extra }).success).toBe(
+        false,
+      );
+    }
   });
 });
