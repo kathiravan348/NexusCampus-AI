@@ -12263,6 +12263,162 @@
     "message": "Staff member",
     "description": "Shown instead of a staff name the viewer cannot look up."
   },
+  "m41.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a booking button while the change is being saved."
+  },
+  "m41.action.offline": {
+    "message": "Connect to save this change.",
+    "description": "Shown under a booking write that needs a connection."
+  },
+  "m41.action.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a booking change fails for an unknown reason."
+  },
+  "m41.purchase.title": {
+    "message": "Record a pack",
+    "description": "Heading of the form that records a learner's session pack."
+  },
+  "m41.purchase.learner": {
+    "message": "Learner",
+    "description": "Label of the learner picker when recording a pack."
+  },
+  "m41.purchase.learnerPlaceholder": {
+    "message": "Choose a learner",
+    "description": "Empty choice of the learner picker."
+  },
+  "m41.purchase.pack": {
+    "message": "Pack",
+    "description": "Label of the session pack picker."
+  },
+  "m41.purchase.packPlaceholder": {
+    "message": "Choose a pack",
+    "description": "Empty choice of the pack picker."
+  },
+  "m41.purchase.packOption": {
+    "message": "{pack} · {price}",
+    "description": "One pack in the picker: its name and price."
+  },
+  "m41.purchase.free": {
+    "message": "Free",
+    "description": "Price shown for a free pack."
+  },
+  "m41.purchase.invoice": {
+    "message": "Fee invoice",
+    "description": "Label of the picker for the fee invoice that pays a paid pack."
+  },
+  "m41.purchase.invoicePlaceholder": {
+    "message": "Choose the invoice that pays for it",
+    "description": "Empty choice of the invoice picker."
+  },
+  "m41.purchase.noInvoice": {
+    "message": "No usable invoice — raise one in Fees first",
+    "description": "Shown when the learner has no invoice that can pay for this pack."
+  },
+  "m41.purchase.invoiceOption": {
+    "message": "{number} · {total}",
+    "description": "One invoice in the picker: its number and total."
+  },
+  "m41.purchase.choose": {
+    "message": "Choose a learner, a pack and, for a paid pack, its invoice.",
+    "description": "Error when the purchase form is incomplete."
+  },
+  "m41.purchase.conflict": {
+    "message": "This pack cannot be recorded for this learner (not on sale, or a second trial).",
+    "description": "Error when the pack is inactive or the learner already had a trial."
+  },
+  "m41.purchase.invalid": {
+    "message": "Check the learner, pack and invoice.",
+    "description": "Error when the server refuses the purchase details."
+  },
+  "m41.purchase.saved": {
+    "message": "The pack is recorded.",
+    "description": "Shown when a pack purchase was saved."
+  },
+  "m41.purchase.submit": {
+    "message": "Record pack",
+    "description": "Button that records the pack purchase."
+  },
+  "m41.book.title": {
+    "message": "Book a learner",
+    "description": "Heading of the form that books a learner into a session."
+  },
+  "m41.book.learner": {
+    "message": "Learner",
+    "description": "Label of the learner picker when booking."
+  },
+  "m41.book.learnerPlaceholder": {
+    "message": "Choose a learner with a pack",
+    "description": "Empty choice of the booking learner picker."
+  },
+  "m41.book.nobody": {
+    "message": "No learner has a usable pack for this session",
+    "description": "Shown when no learner can be booked into this session."
+  },
+  "m41.book.makeUp": {
+    "message": "Make-up for",
+    "description": "Label of the picker for the missed booking this one makes up."
+  },
+  "m41.book.notMakeUp": {
+    "message": "Not a make-up",
+    "description": "Empty choice of the make-up picker."
+  },
+  "m41.book.missedOption": {
+    "message": "Missed session on {start}",
+    "description": "One missed booking in the make-up picker."
+  },
+  "m41.book.choose": {
+    "message": "Choose a learner.",
+    "description": "Error when no learner is chosen."
+  },
+  "m41.book.conflict": {
+    "message": "This session is full, started or not open to this pack. Refresh and try again.",
+    "description": "Error when the booking cannot be made."
+  },
+  "m41.book.invalid": {
+    "message": "Check the learner and the make-up choice.",
+    "description": "Error when the server refuses the booking details."
+  },
+  "m41.book.queued": {
+    "message": "Saved on this device. It will send when you are back online.",
+    "description": "Shown when a booking was saved offline in the outbox."
+  },
+  "m41.book.sent": {
+    "message": "The learner is booked.",
+    "description": "Shown when a booking was saved."
+  },
+  "m41.book.submit": {
+    "message": "Book",
+    "description": "Button that books the chosen learner."
+  },
+  "m41.cancel.open": {
+    "message": "Cancel booking",
+    "description": "Button that starts cancelling a booked place."
+  },
+  "m41.cancel.who": {
+    "message": "Who cancels?",
+    "description": "Question in the cancel step."
+  },
+  "m41.cancel.rule": {
+    "message": "The institution always returns the pack session. A learner who cancels less than a day before the start keeps it used.",
+    "description": "Explains when a cancelled booking gives the pack session back."
+  },
+  "m41.cancel.byInstitution": {
+    "message": "The institution cancels",
+    "description": "Button that cancels the booking on the institution's side."
+  },
+  "m41.cancel.byLearner": {
+    "message": "The learner asked to cancel",
+    "description": "Button that cancels the booking at the learner's request."
+  },
+  "m41.cancel.keep": {
+    "message": "Keep the booking",
+    "description": "Button that leaves the booking as it is."
+  },
+  "m41.cancel.conflict": {
+    "message": "This booking changed or the session has started. Refresh and try again.",
+    "description": "Error when a booking can no longer be cancelled."
+  },
   "m42.permission.registrationRead": {
     "message": "View elective registrations",
     "description": "Permission description: View elective course registrations in higher education."

@@ -1,9 +1,11 @@
 import type { ClassSession } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useSessionBookings } from "@nexus/services";
+import { useMe, useSessionBookings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
+import { BookingCancelButton } from "./BookingCancelButton";
+import { BookSessionForm } from "./BookSessionForm";
 
 const ACTIVE = new Set(["booked", "attended", "no_show"]);
 const STATUS_TONE = {
@@ -14,11 +16,21 @@ const STATUS_TONE = {
   cancelled_by_institution: "neutral",
 } as const;
 
-/** Bookings of one class session: who, status, whether a pack session was used, make-ups. */
+/** Staff with `m41.booking.manage` record packs, book and cancel (NEX-309); learners and families never do. */
+export function useCanBook(): boolean {
+  return useMe().data?.permissions.includes("m41.booking.manage") ?? false;
+}
+
+/**
+ * Bookings of one class session: who, status, whether a pack session was used, make-ups. Booking staff book a learner
+ * into a scheduled session that has not started and cancel a booked place.
+ */
 export function SessionBookings({ session, title }: { session: ClassSession; title: string }) {
   const t = useText();
   const name = usePlanLearnerName();
   const bookings = useSessionBookings(session.id);
+  const canBook = useCanBook();
+  const open = session.status === "scheduled" && Date.parse(session.startsAt) > Date.now();
 
   return (
     <section className="min-w-0 space-y-3" aria-labelledby="m41-bookings-title">
@@ -35,6 +47,7 @@ export function SessionBookings({ session, title }: { session: ClassSession; tit
               capacity: session.capacity,
             })}
           </p>
+          {canBook && open && <BookSessionForm session={session} />}
           {bookings.data.items.length === 0 ? (
             <EmptyState title={t("m41.bookings.empty")} />
           ) : (
@@ -53,6 +66,9 @@ export function SessionBookings({ session, title }: { session: ClassSession; tit
                   <p className="text-body-sm text-text-secondary">
                     {t(row.deductsSession ? "m41.bookings.deducts" : "m41.bookings.free")}
                   </p>
+                  {canBook && open && row.status === "booked" && (
+                    <BookingCancelButton bookingId={row.id} />
+                  )}
                 </li>
               ))}
             </ul>

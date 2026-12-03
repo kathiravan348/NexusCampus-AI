@@ -1724,6 +1724,10 @@
     "valid": true
   },
   {
+    "text": "Book a learner",
+    "valid": true
+  },
+  {
     "text": "Booked",
     "valid": true
   },
@@ -1892,6 +1896,10 @@
     "valid": true
   },
   {
+    "text": "Cancel booking",
+    "valid": true
+  },
+  {
     "text": "Cancel hold",
     "valid": true
   },
@@ -2036,6 +2044,14 @@
     "valid": true
   },
   {
+    "text": "Check the learner and the make-up choice.",
+    "valid": true
+  },
+  {
+    "text": "Check the learner, pack and invoice.",
+    "valid": true
+  },
+  {
     "text": "Check this field and try again.",
     "valid": true
   },
@@ -2156,6 +2172,26 @@
     "valid": true
   },
   {
+    "text": "Choose a learner",
+    "valid": true
+  },
+  {
+    "text": "Choose a learner with a pack",
+    "valid": true
+  },
+  {
+    "text": "Choose a learner, a pack and, for a paid pack, its invoice.",
+    "valid": true
+  },
+  {
+    "text": "Choose a learner.",
+    "valid": true
+  },
+  {
+    "text": "Choose a pack",
+    "valid": true
+  },
+  {
     "text": "Choose a rating.",
     "valid": true
   },
@@ -2205,6 +2241,10 @@
   },
   {
     "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
+    "text": "Choose the invoice that pays for it",
     "valid": true
   },
   {
@@ -3968,6 +4008,10 @@
     "valid": true
   },
   {
+    "text": "Fee invoice",
+    "valid": true
+  },
+  {
     "text": "Fee invoices",
     "valid": true
   },
@@ -4153,6 +4197,10 @@
   },
   {
     "text": "Foster carer",
+    "valid": true
+  },
+  {
+    "text": "Free",
     "valid": true
   },
   {
@@ -4872,6 +4920,10 @@
     "valid": true
   },
   {
+    "text": "Keep the booking",
+    "valid": true
+  },
+  {
     "text": "Keep the note at 1,000 characters or fewer.",
     "valid": true
   },
@@ -5300,6 +5352,10 @@
     "valid": true
   },
   {
+    "text": "Make-up for",
+    "valid": true
+  },
+  {
     "text": "Make-up for an earlier booking",
     "valid": true
   },
@@ -5629,6 +5685,10 @@
   },
   {
     "text": "Minutes late",
+    "valid": true
+  },
+  {
+    "text": "Missed session on {start}",
     "valid": true
   },
   {
@@ -6324,6 +6384,10 @@
     "valid": true
   },
   {
+    "text": "No learner has a usable pack for this session",
+    "valid": true
+  },
+  {
     "text": "No learner has an audit, thesis or advice yet.",
     "valid": true
   },
@@ -6728,6 +6792,10 @@
     "valid": true
   },
   {
+    "text": "No usable invoice — raise one in Fees first",
+    "valid": true
+  },
+  {
     "text": "No usage recorded this period.",
     "valid": true
   },
@@ -6769,6 +6837,10 @@
   },
   {
     "text": "Normal",
+    "valid": true
+  },
+  {
+    "text": "Not a make-up",
     "valid": true
   },
   {
@@ -7313,6 +7385,10 @@
   },
   {
     "text": "POPIA (தென்னாப்பிரிக்கா)",
+    "valid": true
+  },
+  {
+    "text": "Pack",
     "valid": true
   },
   {
@@ -8056,6 +8132,10 @@
     "valid": true
   },
   {
+    "text": "Record a pack",
+    "valid": true
+  },
+  {
     "text": "Record a support session",
     "valid": true
   },
@@ -8073,6 +8153,10 @@
   },
   {
     "text": "Record goal progress",
+    "valid": true
+  },
+  {
+    "text": "Record pack",
     "valid": true
   },
   {
@@ -9988,7 +10072,23 @@
     "valid": true
   },
   {
+    "text": "The institution always returns the pack session. A learner who cancels less than a day before the start keeps it used.",
+    "valid": true
+  },
+  {
+    "text": "The institution cancels",
+    "valid": true
+  },
+  {
     "text": "The issuer URL must start with https://",
+    "valid": true
+  },
+  {
+    "text": "The learner asked to cancel",
+    "valid": true
+  },
+  {
+    "text": "The learner is booked.",
     "valid": true
   },
   {
@@ -10009,6 +10109,10 @@
   },
   {
     "text": "The media library could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "The pack is recorded.",
     "valid": true
   },
   {
@@ -10128,6 +10232,10 @@
     "valid": true
   },
   {
+    "text": "This booking changed or the session has started. Refresh and try again.",
+    "valid": true
+  },
+  {
     "text": "This class group already has a slot at this day and time.",
     "valid": true
   },
@@ -10220,6 +10328,10 @@
     "valid": true
   },
   {
+    "text": "This pack cannot be recorded for this learner (not on sale, or a second trial).",
+    "valid": true
+  },
+  {
     "text": "This page works only online. Connect to the internet and try again.",
     "valid": true
   },
@@ -10277,6 +10389,10 @@
   },
   {
     "text": "This section could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "This session is full, started or not open to this pack. Refresh and try again.",
     "valid": true
   },
   {
@@ -11161,6 +11277,10 @@
   },
   {
     "text": "Where Assist may help",
+    "valid": true
+  },
+  {
+    "text": "Who cancels?",
     "valid": true
   },
   {
@@ -12852,6 +12972,10 @@
     "valid": true
   },
   {
+    "text": "{number} · {total}",
+    "valid": true
+  },
+  {
     "text": "{opens} to {closes}",
     "valid": true
   },
@@ -12885,6 +13009,10 @@
   },
   {
     "text": "{option} என்பதை மேலே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "{pack} · {price}",
     "valid": true
   },
   {
@@ -13116,6 +13244,10 @@
     "valid": true
   },
   {
+    "text": "{start} को छूटा सत्र",
+    "valid": true
+  },
+  {
     "text": "{start} से {end} तक",
     "valid": true
   },
@@ -13125,6 +13257,10 @@
   },
   {
     "text": "{start} से शुरू · समीक्षा {review}",
+    "valid": true
+  },
+  {
+    "text": "{start} அன்று தவறிய அமர்வு",
     "valid": true
   },
   {
@@ -15144,6 +15280,10 @@
     "valid": true
   },
   {
+    "text": "इसकी भरपाई",
+    "valid": true
+  },
+  {
     "text": "इसके लिए नीचे का सुरक्षा स्विच चाहिए।",
     "valid": true
   },
@@ -16080,6 +16220,10 @@
     "valid": true
   },
   {
+    "text": "किसी शिक्षार्थी के पास इस सत्र के लिए उपयोगी पैक नहीं है",
+    "valid": true
+  },
+  {
     "text": "कुंजियाँ",
     "valid": true
   },
@@ -16273,6 +16417,10 @@
   },
   {
     "text": "कोई उपयोगकर्ता मेल नहीं खाता।",
+    "valid": true
+  },
+  {
+    "text": "कोई उपयोगी चालान नहीं — पहले शुल्क में बनाएँ",
     "valid": true
   },
   {
@@ -16545,6 +16693,10 @@
   },
   {
     "text": "कोर्स प्रतिक्रिया",
+    "valid": true
+  },
+  {
+    "text": "कौन रद्द कर रहा है?",
     "valid": true
   },
   {
@@ -18084,6 +18236,10 @@
     "valid": true
   },
   {
+    "text": "निःशुल्क",
+    "valid": true
+  },
+  {
     "text": "निगरानी युक्त",
     "valid": true
   },
@@ -19044,6 +19200,26 @@
     "valid": true
   },
   {
+    "text": "पैक",
+    "valid": true
+  },
+  {
+    "text": "पैक चुनें",
+    "valid": true
+  },
+  {
+    "text": "पैक दर्ज कर दिया गया।",
+    "valid": true
+  },
+  {
+    "text": "पैक दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "पैक वाले शिक्षार्थी को चुनें",
+    "valid": true
+  },
+  {
     "text": "पैक से एक सत्र लेता है",
     "valid": true
   },
@@ -19888,11 +20064,23 @@
     "valid": true
   },
   {
+    "text": "बुक करें",
+    "valid": true
+  },
+  {
     "text": "बुक किया गया",
     "valid": true
   },
   {
     "text": "बुकिंग",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग रहने दें",
     "valid": true
   },
   {
@@ -20000,6 +20188,10 @@
     "valid": true
   },
   {
+    "text": "भरपाई नहीं",
+    "valid": true
+  },
+  {
     "text": "भागीदारी",
     "valid": true
   },
@@ -20085,6 +20277,10 @@
   },
   {
     "text": "भुगतान लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "भुगतान वाला चालान चुनें",
     "valid": true
   },
   {
@@ -20616,6 +20812,10 @@
     "valid": true
   },
   {
+    "text": "यह पैक इस शिक्षार्थी के लिए दर्ज नहीं हो सकता (बिक्री में नहीं, या दूसरा परीक्षण)।",
+    "valid": true
+  },
+  {
     "text": "यह प्रति अब शेल्फ़ पर नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -20637,6 +20837,10 @@
   },
   {
     "text": "यह बातचीत निजी है",
+    "valid": true
+  },
+  {
+    "text": "यह बुकिंग बदल गई है या सत्र शुरू हो चुका है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -20685,6 +20889,10 @@
   },
   {
     "text": "यह संस्थान फ़्रीज़ किया गया है",
+    "valid": true
+  },
+  {
+    "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -21608,6 +21816,18 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी और भरपाई का चुनाव जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी की बुकिंग करें",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी की बुकिंग हो गई।",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी के साथ रहते हैं",
     "valid": true
   },
@@ -21616,7 +21836,19 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी चुनें",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी नहीं मिला",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी ने रद्द करने को कहा",
     "valid": true
   },
   {
@@ -21633,6 +21865,14 @@
   },
   {
     "text": "शिक्षार्थी संख्या",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी, पैक और चालान जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी, पैक और सशुल्क पैक के लिए उसका चालान चुनें।",
     "valid": true
   },
   {
@@ -22088,6 +22328,10 @@
     "valid": true
   },
   {
+    "text": "संस्थान रद्द करता है",
+    "valid": true
+  },
+  {
     "text": "संस्थान लोगो का पूर्वावलोकन",
     "valid": true
   },
@@ -22105,6 +22349,10 @@
   },
   {
     "text": "संस्थान सेटअप लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "संस्थान हमेशा पैक सत्र लौटाता है। शुरुआत से एक दिन से कम पहले रद्द करने वाले शिक्षार्थी का सत्र उपयोग में गिना जाता है।",
     "valid": true
   },
   {
@@ -24452,6 +24700,14 @@
     "valid": true
   },
   {
+    "text": "இதற்கான ஈடு",
+    "valid": true
+  },
+  {
+    "text": "இதற்குச் செலுத்தும் விலைப்பட்டியலைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
     "text": "இதழ்",
     "valid": true
   },
@@ -24512,11 +24768,19 @@
     "valid": true
   },
   {
+    "text": "இந்த அமர்வு நிரம்பியது, தொடங்கியது அல்லது இந்தத் தொகுப்புக்குத் திறக்கப்படவில்லை. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அமர்வு பதிவு செய்யப்படுவதாகப் பங்கேற்பாளர்களுக்குத் தெரிவிக்கப்பட்டது.",
     "valid": true
   },
   {
     "text": "இந்த அமர்வுக்கு முன்பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அமர்வுக்குப் பயன்படும் தொகுப்பு எந்தக் கற்பவரிடமும் இல்லை",
     "valid": true
   },
   {
@@ -24712,6 +24976,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முன்பதிவு மாறியது அல்லது அமர்வு தொடங்கியது. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த முன்பதிவை இப்போது மாற்ற முடியாது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -24793,6 +25061,10 @@
   },
   {
     "text": "இந்தக் கற்பவருக்கான குடும்ப விவரங்கள் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவருக்கு இந்தத் தொகுப்பைப் பதிவுசெய்ய முடியாது (விற்பனையில் இல்லை, அல்லது இரண்டாவது சோதனை).",
     "valid": true
   },
   {
@@ -25572,7 +25844,15 @@
     "valid": true
   },
   {
+    "text": "இலவசம்",
+    "valid": true
+  },
+  {
     "text": "இல்லை",
+    "valid": true
+  },
+  {
+    "text": "ஈடு அல்ல",
     "valid": true
   },
   {
@@ -26664,6 +26944,10 @@
     "valid": true
   },
   {
+    "text": "கட்டண விலைப்பட்டியல்",
+    "valid": true
+  },
+  {
     "text": "கட்டணங்களையும் செலுத்திய தொகைகளையும் நிர்வகி",
     "valid": true
   },
@@ -26884,6 +27168,22 @@
     "valid": true
   },
   {
+    "text": "கற்பவரை முன்பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "கற்பவரைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
+    "text": "கற்பவரைத் தேர்வுசெய்க.",
+    "valid": true
+  },
+  {
+    "text": "கற்பவரையும் ஈடு தேர்வையும் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "கற்பவர்",
     "valid": true
   },
@@ -26928,7 +27228,23 @@
     "valid": true
   },
   {
+    "text": "கற்பவர் முன்பதிவு செய்யப்பட்டார்.",
+    "valid": true
+  },
+  {
     "text": "கற்பவர் ரத்து செய்தார்",
+    "valid": true
+  },
+  {
+    "text": "கற்பவர் ரத்துசெய்யக் கேட்டார்",
+    "valid": true
+  },
+  {
+    "text": "கற்பவர், தொகுப்பு, கட்டணத் தொகுப்பெனில் அதன் விலைப்பட்டியலைத் தேர்வுசெய்க.",
+    "valid": true
+  },
+  {
+    "text": "கற்பவர், தொகுப்பு, விலைப்பட்டியலைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -29436,11 +29752,27 @@
     "valid": true
   },
   {
+    "text": "தொகுப்பு பதிவுசெய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "தொகுப்புள்ள கற்பவரைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
     "text": "தொகுப்பை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
   {
     "text": "தொகுப்பை மதிப்பாய்வு செய்ய உங்கள் நிறுவலுடன் இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "தொகுப்பைத் தேர்வுசெய்க",
+    "valid": true
+  },
+  {
+    "text": "தொகுப்பைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -29880,11 +30212,19 @@
     "valid": true
   },
   {
+    "text": "நிறுவனம் எப்போதும் தொகுப்பு அமர்வைத் திருப்பித் தரும். தொடக்கத்துக்கு ஒரு நாளுக்குள் ரத்துசெய்யும் கற்பவருக்கு அது பயன்படுத்தியதாகவே கணக்கிடப்படும்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனம் முழுவதும்",
     "valid": true
   },
   {
     "text": "நிறுவனம் ரத்து செய்தது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் ரத்துசெய்கிறது",
     "valid": true
   },
   {
@@ -30865,6 +31205,10 @@
   },
   {
     "text": "பயனுள்ளது",
+    "valid": true
+  },
+  {
+    "text": "பயன்படுத்தக்கூடிய விலைப்பட்டியல் இல்லை — முதலில் கட்டணங்களில் உருவாக்கவும்",
     "valid": true
   },
   {
@@ -32412,6 +32756,10 @@
     "valid": true
   },
   {
+    "text": "முன்பதிவை வைத்திரு",
+    "valid": true
+  },
+  {
     "text": "முன்பு {price}",
     "valid": true
   },
@@ -32629,6 +32977,10 @@
   },
   {
     "text": "யாரும் தெரியவில்லை",
+    "valid": true
+  },
+  {
+    "text": "யார் ரத்துசெய்கிறார்?",
     "valid": true
   },
   {

@@ -10,6 +10,8 @@ import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LearnerPicker, LoadState, readFailed } from "../m35/MasteryList";
 import { useCalendarDate } from "../m38/SupportPlanList";
+import { PackPurchaseForm } from "./PackPurchaseForm";
+import { useCanBook } from "./SessionBookings";
 
 const card = "space-y-1 rounded-md border border-border-default p-3";
 const PURCHASE_TONE = {
@@ -26,8 +28,19 @@ const RESULT_TONE = {
   fail: "danger",
 } as const;
 
-/** One learner's session packs, level exams and AI practice feedback (a teacher shares it, A-4). */
+/** Booking staff record a learner's pack above the history (NEX-309). */
 export function LearnerPacks() {
+  const canBook = useCanBook();
+  return (
+    <div className="space-y-6">
+      {canBook && <PackPurchaseForm />}
+      <PackHistory />
+    </div>
+  );
+}
+
+/** One learner's session packs, level exams and AI practice feedback (a teacher shares it, A-4). */
+function PackHistory() {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
