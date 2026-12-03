@@ -98,7 +98,7 @@
 | NEX-307 | Build: S3-compatible file storage — M31 assets, M91 media and portfolio exports (signed upload / fetch; image and client library need the Owner's OK, D105) | D | draft | — | 289 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | done | Claude | 283, 284, 305 |
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | done | Claude | 246 |
-| NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | ready-for-review | Claude | 291 |
+| NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | done | Claude | 291 |
 | NEX-309 | M41 bookings and purchases data: record pack purchases, book (offline) and cancel sessions (contracts, mocks, hooks; staff only, D106, D108) | B | planned | — | 308 |
 | NEX-292 | M42 registration decisions data: confirm, waitlist, reject electives; review AI path advice (contracts, mocks, hooks; staff only, D95, D109) | B | planned | — | 309 |
 | NEX-310 | M43 store writes data: publish products, bundles and coupons; refund orders (contracts, mocks, hooks; D95, D109) — split from NEX-292 | B | draft | — | 292 |
