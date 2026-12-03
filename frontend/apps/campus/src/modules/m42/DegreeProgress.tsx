@@ -5,6 +5,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { LearnerPicker, LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
+import { AdviceReviewButton } from "./AdviceReviewButton";
+import { useCanDecide } from "./RegistrationWindows";
 import { useCredits, useSubjectName } from "./RequirementList";
 
 const card = "space-y-2 rounded-md border border-border-default p-3";
@@ -30,6 +32,7 @@ export function DegreeProgress() {
   const audits = useDegreeAudits();
   const theses = useTheses();
   const advice = usePathAdvice();
+  const canReview = useCanDecide();
   const rules = useProgramRequirements();
   const queries = [audits, theses, advice];
 
@@ -177,6 +180,7 @@ export function DegreeProgress() {
                       ))}
                     </ul>
                   )}
+                  {canReview && row.status === "draft" && <AdviceReviewButton adviceId={row.id} />}
                 </article>
               ))}
             </section>
