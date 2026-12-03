@@ -96,7 +96,7 @@
 | NEX-306 | Fix: M29 delivery date follows the institution's date; date tests freeze the clock (D103) | D | done | Claude | 280, 279 |
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | planned | — | 288, 305, 290 |
 | NEX-307 | Build: S3-compatible file storage — M31 assets, M91 media and portfolio exports (signed upload / fetch; image and client library need the Owner's OK, D105) | D | draft | — | 289 |
-| NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | planned | — | 283, 284, 305 |
+| NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | done | Claude | 283, 284, 305 |
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | planned | — | 246 |
 | NEX-308 | Write contracts + mocks: M40 doubts and answers, weak-topic plan sharing — split from NEX-291 (D106) | B | draft | — | 291 |
 | NEX-309 | Write contracts + mocks: M41 bookings and purchases — split from NEX-291 (D106) | B | draft | — | 308 |
