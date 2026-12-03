@@ -6,14 +6,20 @@ import {
   SOURCE_LOCALE,
   useText,
 } from "@nexus/i18n";
-import { useStoreProducts } from "@nexus/services";
+import { useMe, useStoreProducts } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
+import { ProductActions } from "./ProductActions";
 
 const STATUS_TONE = { draft: "neutral", published: "success", archived: "warning" } as const;
+
+/** Store administrators with `m43.store.manage` publish, archive, switch coupons and refund (NEX-310). */
+export function useCanManageStore(): boolean {
+  return useMe().data?.permissions.includes("m43.store.manage") ?? false;
+}
 
 /** Money, dates and times in the viewer's locale and the institution's time zone. */
 export function useStoreFormat() {
@@ -46,6 +52,7 @@ export function ProductList() {
   const products = useStoreProducts();
   const staffName = useStaffName();
   const { money } = useStoreFormat();
+  const manage = useCanManageStore();
 
   if (!products.data || readFailed(products))
     return <LoadState {...(products.isError && { retry: products.refetch })} />;
@@ -86,6 +93,7 @@ export function ProductList() {
               {t("m43.products.publishedBy", { person: staffName(row.publishedByStaffProfileId) })}
             </p>
           )}
+          {manage && <ProductActions product={row} />}
         </li>
       ))}
     </ul>

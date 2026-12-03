@@ -13103,6 +13103,74 @@
     "message": "Reversed",
     "description": "Commission status: reversed after a refund."
   },
+  "m43.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a store button while the change is being saved."
+  },
+  "m43.action.offline": {
+    "message": "Connect to save this change.",
+    "description": "Shown under a store write that needs a connection."
+  },
+  "m43.action.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a store change fails for an unknown reason."
+  },
+  "m43.product.publish": {
+    "message": "Publish",
+    "description": "Button that publishes a draft product on the store."
+  },
+  "m43.product.publishConfirm": {
+    "message": "Publish this product on the store now?",
+    "description": "Question before a manually written product is published."
+  },
+  "m43.product.publishConfirmAi": {
+    "message": "Its page copy was drafted by AI and will be published as written. Publish now?",
+    "description": "Question before a product with AI-drafted copy is published."
+  },
+  "m43.product.archive": {
+    "message": "Archive",
+    "description": "Button that takes a published product off sale."
+  },
+  "m43.product.archiveConfirm": {
+    "message": "Take this product off sale? Existing buyers keep their access.",
+    "description": "Question before a product is archived."
+  },
+  "m43.product.conflict": {
+    "message": "This product changed, is part of a published bundle, or its bundle items are not all published. Refresh and try again.",
+    "description": "Error when a product cannot be published or archived."
+  },
+  "m43.coupon.switchOff": {
+    "message": "Switch off",
+    "description": "Button that stops a coupon from being used."
+  },
+  "m43.coupon.switchOn": {
+    "message": "Switch on",
+    "description": "Button that lets a coupon be used again."
+  },
+  "m43.coupon.conflict": {
+    "message": "This coupon cannot be switched on: it has expired or has no redemptions left.",
+    "description": "Error when a coupon cannot be switched."
+  },
+  "m43.refund.open": {
+    "message": "Refund",
+    "description": "Button that starts a full refund of an order."
+  },
+  "m43.refund.confirm": {
+    "message": "Refund {total} in full?",
+    "description": "Question before an order is refunded, with its total."
+  },
+  "m43.refund.yes": {
+    "message": "Yes, refund",
+    "description": "Button that confirms the refund."
+  },
+  "m43.refund.provider": {
+    "message": "Refunds for this payment provider are not available yet.",
+    "description": "Error when the order's payment provider cannot refund in this version."
+  },
+  "m43.refund.conflict": {
+    "message": "This order can no longer be refunded. Refresh and try again.",
+    "description": "Error when the order is no longer paid or fulfilled."
+  },
   "m44.permission.surveyRead": {
     "message": "View surveys",
     "description": "Permission description: View surveys and their questions."
