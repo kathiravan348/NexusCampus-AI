@@ -59,6 +59,7 @@ from nexus.modules.m37 import router as m37
 from nexus.modules.m38 import router as m38
 from nexus.modules.m39 import router as m39
 from nexus.modules.m40 import router as m40
+from nexus.modules.m41 import router as m41
 from nexus.modules.m46 import router as m46
 from nexus.modules.m83 import access as m83_access
 from nexus.modules.m83 import broker_stub
@@ -126,6 +127,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.grant_signer = GrantSigner.from_settings(cfg)
     install_error_handling(app)
     install_idempotency(app)
+    app.add_middleware(m41.WriteIdempotency)
     setup_telemetry(app, cfg)
     app.include_router(auth.router)
     app.include_router(me.router)
@@ -166,6 +168,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m38.router)
     app.include_router(m39.router)
     app.include_router(m40.router)
+    app.include_router(m41.router)
     app.include_router(m46.router)
     app.include_router(m91.router)
     app.include_router(m86.router)
