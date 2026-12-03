@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M40 test prep storage, NEX-319) · Migrations: product `0055_test_prep`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M41 session courses storage, NEX-296) · Migrations: product `0056_session_courses`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -659,6 +659,27 @@ Staff answer insertion stores a server-only `request_user_id` and `request_key` 
 tenant and user). Server-only digests track close, verify and share. The application role has `SELECT` on every
 table and `INSERT` on `doubt_answers`. It can update only the close, verify and share columns on their respective
 tables, including setting a doubt's status to answered when a staff answer is added. Audits contain IDs only.
+
+## Courses, sessions and packages (M41 — `0056_session_courses`)
+
+All seven tables enforce forced RLS with the `tenant_isolation` policy. References to institutions, programs,
+learners, staff profiles, users, rooms, invoices, live sessions, media items and M41 records include the tenant ID.
+
+| Table | Columns and constraints |
+|---|---|
+| `catalogue_courses` | Institution, academic code, name, optional program, delivery mode, session length (15–480 minutes), optional ordered ages (0–120), status and ordered timestamps. |
+| `session_packs` | Course, name, sessions (1–200, at most 2 for trials), validity (1–730 days), nonnegative minor-unit price, three-letter currency, trial and active flags. |
+| `pack_purchases` | Pack, learner, purchase timestamp, expiry date at or after the UTC purchase date, total and used counts, optional unique invoice and status. A purchase is exhausted exactly when every session is used. |
+| `class_sessions` | Course, staff profile, kind, start and end in order, optional room and live session, capacity (1–500) and status. |
+| `session_bookings` | Session, learner, purchase, status, deduction flag, optional preceding booking, tenant-unique client UUID, optional device and booking timestamp. A make-up cannot reference itself. Make-ups and institution-cancelled bookings cannot deduct a session. |
+| `level_exams` | Course, learner, level (1–50), date, optional external board and examiner, and result. A credential UUID is allowed for pass, merit or distinction. The M45 reference has no foreign key yet. |
+| `practice_feedback` | Learner, course, media item, AI flag (true), tier, feedback text, at most five focus points, and status. Sharing staff profile and time are present exactly when shared. Feedback text and focus points are excluded from audits and logs. |
+
+Purchases and bookings store server-only request-key digests (columns bounded to 255 characters), unique per
+tenant and user on each table. Cancellation stores its digest and user on the booking. The application role can
+read all seven tables and insert purchases and bookings. It can update only the purchase count and status and the
+booking status, deduction flag and cancellation replay fields. A tenant-scoped database function locks the
+session row for seat counting.
 
 ## Demo data
 
