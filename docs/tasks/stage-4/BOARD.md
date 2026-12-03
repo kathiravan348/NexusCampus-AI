@@ -114,7 +114,7 @@
 | NEX-317 | Screens: M45 issue, revoke, learner share / hide (D112) — split from NEX-294 | C | done | Gemini | 312, 316 |
 | NEX-295 | Build: DB + API for M39 library: catalogue, copies, loans, holds, fines, suggestions (D116) | D | done | Codex | 291, 289, 280 |
 | NEX-319 | Build: DB + API for M40 test prep: series, ranks, doubts, answers, weak-topic plans — split from NEX-295 (D116) | D | done | Codex | 295, 308 |
-| NEX-296 | Build: DB + API for M41 session courses: catalogue, packs, purchases, sessions, bookings (D117) | D | planned | — | 319, 309 |
+| NEX-296 | Build: DB + API for M41 session courses: catalogue, packs, purchases, sessions, bookings (D117) | D | in-progress | Codex | 319, 309 |
 | NEX-320 | Build: DB + API for M43 store, demo payment provider (D87 rule 1) — split from NEX-296 (D117) | D | planned | — | 296, 310 |
 | NEX-297 | Build: DB + API for M42 higher-ed, M44 surveys and M45 credentials (signing keys in OpenBao) | D | draft | — | 292, 320, 311, 312 |
 | NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303, 319, 320 |
