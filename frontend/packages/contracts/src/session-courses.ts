@@ -73,24 +73,24 @@ export type SessionPack = z.infer<typeof SessionPackSchema>;
 export const PackPurchaseStatusSchema = z.enum(["active", "exhausted", "expired", "refunded"]);
 export type PackPurchaseStatus = z.infer<typeof PackPurchaseStatusSchema>;
 
-export const PackPurchaseSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    packId: IdSchema,
-    learnerId: IdSchema,
-    purchasedAt: UtcDateTimeSchema,
-    expiresOn: IsoDateSchema,
-    sessionsTotal: z.int().min(1).max(200),
-    sessionsUsed: z.int().min(0),
-    /** M18 fee invoice; null for a free trial. */
-    feeInvoiceId: IdSchema.nullable(),
-    status: PackPurchaseStatusSchema,
-  })
-  .refine((purchase) => purchase.sessionsUsed <= purchase.sessionsTotal, {
-    message: "sessionsUsed is more than sessionsTotal",
-    path: ["sessionsUsed"],
-  })
+const PackPurchaseFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  packId: IdSchema,
+  learnerId: IdSchema,
+  purchasedAt: UtcDateTimeSchema,
+  expiresOn: IsoDateSchema,
+  sessionsTotal: z.int().min(1).max(200),
+  sessionsUsed: z.int().min(0),
+  /** M18 fee invoice; null for a free trial. */
+  feeInvoiceId: IdSchema.nullable(),
+  status: PackPurchaseStatusSchema,
+});
+
+export const PackPurchaseSchema = PackPurchaseFields.refine(
+  (purchase) => purchase.sessionsUsed <= purchase.sessionsTotal,
+  { message: "sessionsUsed is more than sessionsTotal", path: ["sessionsUsed"] },
+)
   .refine(
     (purchase) =>
       (purchase.status === "exhausted") === (purchase.sessionsUsed === purchase.sessionsTotal),
@@ -135,26 +135,26 @@ export const SessionBookingStatusSchema = z.enum([
 ]);
 export type SessionBookingStatus = z.infer<typeof SessionBookingStatusSchema>;
 
-export const SessionBookingSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    sessionId: IdSchema,
-    learnerId: IdSchema,
-    purchaseId: IdSchema,
-    status: SessionBookingStatusSchema,
-    deductsSession: z.boolean(),
-    /** The missed booking this make-up replaces. */
-    makeUpForBookingId: IdSchema.nullable(),
-    /** Offline outbox client id (L2). */
-    clientId: z.uuid(),
-    deviceId: IdSchema.nullable(),
-    bookedAt: UtcDateTimeSchema,
-  })
-  .refine((booking) => booking.status !== "cancelled_by_institution" || !booking.deductsSession, {
-    message: "a session cancelled by the institution is never deducted",
-    path: ["deductsSession"],
-  })
+const SessionBookingFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  sessionId: IdSchema,
+  learnerId: IdSchema,
+  purchaseId: IdSchema,
+  status: SessionBookingStatusSchema,
+  deductsSession: z.boolean(),
+  /** The missed booking this make-up replaces. */
+  makeUpForBookingId: IdSchema.nullable(),
+  /** Offline outbox client id (L2). */
+  clientId: z.uuid(),
+  deviceId: IdSchema.nullable(),
+  bookedAt: UtcDateTimeSchema,
+});
+
+export const SessionBookingSchema = SessionBookingFields.refine(
+  (booking) => booking.status !== "cancelled_by_institution" || !booking.deductsSession,
+  { message: "a session cancelled by the institution is never deducted", path: ["deductsSession"] },
+)
   .refine((booking) => booking.makeUpForBookingId === null || !booking.deductsSession, {
     message: "a make-up does not deduct a second session",
     path: ["deductsSession"],
@@ -164,6 +164,33 @@ export const SessionBookingSchema = z
     path: ["makeUpForBookingId"],
   });
 export type SessionBooking = z.infer<typeof SessionBookingSchema>;
+
+/**
+ * Staff writes (NEX-309, D108). M41 never takes a payment: a paid pack names an M18 fee invoice, a free pack none.
+ * The server sets the status, counts, dates and the deduction; a booking is an offline outbox write (L2).
+ */
+export const PackPurchaseInputSchema = PackPurchaseFields.pick({
+  packId: true,
+  learnerId: true,
+  feeInvoiceId: true,
+});
+export type PackPurchaseInput = z.infer<typeof PackPurchaseInputSchema>;
+
+export const SessionBookingInputSchema = SessionBookingFields.pick({
+  clientId: true,
+  deviceId: true,
+  sessionId: true,
+  learnerId: true,
+  purchaseId: true,
+  makeUpForBookingId: true,
+});
+export type SessionBookingInput = z.infer<typeof SessionBookingInputSchema>;
+
+/** Who cancels: the institution always returns the session; a learner only within the window (D108). */
+export const BookingCancelInputSchema = z.strictObject({
+  by: z.enum(["learner", "institution"]),
+});
+export type BookingCancelInput = z.infer<typeof BookingCancelInputSchema>;
 
 export const LevelExamResultSchema = z.enum(["pending", "pass", "merit", "distinction", "fail"]);
 export type LevelExamResult = z.infer<typeof LevelExamResultSchema>;

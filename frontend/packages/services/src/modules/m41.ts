@@ -8,9 +8,16 @@ import {
   SessionBookingSchema,
   SessionPackSchema,
   pageSchema,
+  type BookingCancelInput,
+  type PackPurchaseInput,
+  type SessionBooking,
+  type SessionBookingInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
+import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const CatalogueCoursePage = pageSchema(CatalogueCourseSchema);
@@ -76,5 +83,79 @@ export function usePracticeFeedback(learnerId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m41.practiceFeedback(s, learnerId),
     (c, signal) => c.get("/practice-feedback", PracticeFeedbackPage, query, { signal }),
+  );
+}
+
+/** Pack purchases, class sessions and bookings share these prefixes, whatever the filter. */
+function refreshM41(qc: QueryClient, scope: KeyScope) {
+  return Promise.all([
+    qc.invalidateQueries({ queryKey: queryKeys.m41.packPurchases(scope, null).slice(0, -1) }),
+    qc.invalidateQueries({ queryKey: queryKeys.m41.classSessions(scope, null, null).slice(0, -2) }),
+    qc.invalidateQueries({ queryKey: queryKeys.m41.sessionBookings(scope, null).slice(0, -1) }),
+  ]);
+}
+
+/** Books a class session via the L2 outbox (NEX-309, D108); the same `clientId` never books twice. */
+export function useBookSession() {
+  const { session } = useSession();
+  const qc = useQueryClient();
+
+  return useOutboxMutation<SessionBookingInput, SessionBooking>({
+    moduleId: "M41",
+    operation: "booking.create",
+    mergeRule: "append-only",
+    send: async (client, body, idempotencyKey) => {
+      const booking = await client.send("POST", "/session-bookings", body, SessionBookingSchema, {
+        headers: idempotencyHeaders(idempotencyKey),
+      });
+      if (session) await refreshM41(qc, session);
+      return booking;
+    },
+  });
+}
+
+/** Staff writes that need a connection (NEX-309): a new `Idempotency-Key` per call. */
+function useM41Write<Input, Result>(
+  send: (
+    client: ReturnType<typeof useServices>["client"],
+    input: Input,
+    options: { headers: ReturnType<typeof idempotencyHeaders> },
+  ) => Promise<Result>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await send(client, input, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await refreshM41(qc, scope);
+      return result;
+    },
+  });
+}
+
+export function useRecordPackPurchase() {
+  return useM41Write((client, input: PackPurchaseInput, options) =>
+    client.send("POST", "/pack-purchases", input, PackPurchaseSchema, options),
+  );
+}
+
+export function useCancelBooking() {
+  return useM41Write(
+    (client, { bookingId, input }: { bookingId: string; input: BookingCancelInput }, options) =>
+      client.send(
+        "POST",
+        `/session-bookings/${encodeURIComponent(bookingId)}/cancel`,
+        input,
+        SessionBookingSchema,
+        options,
+      ),
   );
 }
