@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, Query, Request
+from fastapi import APIRouter, Depends, Query, Request
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from nexus.core.pagination import Page, PageQuery, page_query
@@ -53,11 +53,6 @@ class RegistrarIdempotency:
                     "state": {**scope.get("state", {}), "m42_request_key": key.decode("latin-1") if key else None},
                 }
         await self.app(scope, receive, send)
-
-
-def with_registrar_idempotency(app: FastAPI) -> APIRouter:
-    app.add_middleware(RegistrarIdempotency)
-    return router
 
 
 def _request_key(request: Request) -> str | None:
