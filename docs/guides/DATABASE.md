@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-03 (Stage 4 build, M46 early warning, NEX-290) · Migrations: product `0052_early_warning`, Nexus Control
+> State as of: 2026-12-03 (Stage 4 build, M91 media and portfolios, NEX-289) · Migrations: product `0053_media_portfolios`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -597,6 +597,26 @@ The application role has `SELECT` on all three tables, `UPDATE` on the review co
 reviewer, review time, note, `review_key`) and `INSERT` and `UPDATE` on `interventions`; nothing is deleted by the API.
 Snapshots and scores are written by the scoring job through the M11 gateway in a later task; expired scores are deleted
 by M06 retention later.
+
+## Media and portfolios (M91 — `0053_media_portfolios`)
+
+Every M91 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
+(`institutions`, `learners`, `role_profiles`, `consents`, `portfolios`). Metadata only (D105): no column holds file
+bytes, a storage key or a URL, and no column stores a media item's consent state (worked out on read from
+`learner_media_consents` and `consents`). Captions and reflections are personal data (V-7) and are never logged or
+audited. Texts are trimmed.
+
+| Table | Columns and constraints |
+|---|---|
+| `media_items` | `id`, `institution_id`, `kind` (`photo`, `video`, `audio`, `document`), `file_name` (plain name ≤ 200: no `/`, `:`, `\` or control character, not blank, `.` or `..`), `content_type` (1–100), `size_bytes` (1–2,000,000,000), `sha256` (64 lower-case hex), `captured_at`, `uploaded_by_profile_id`, `tagged_learner_ids` (≤ 30 distinct), `visibility` (`staff_only`, `tagged_families`, `class_families`; anything beyond `staff_only` needs a tagged learner), `caption` (≤ 500 or empty), `ai_caption_text` (1–500) and `ai_caption_tier` (both or neither), `outcome_ids` and `ai_suggested_outcome_ids` (≤ 10 distinct each), `status` (`active`, `archived`, `deleted`), `created_at`. |
+| `learner_media_consents` | Key `(tenant_id, learner_id)` (no `id`): `status` (`allowed`, `opted_out`, `pending`), `consent_id` (a `consents` row; set exactly when answered), `updated_at`; server-only `answer_keys` (`m46_keys_valid`: at most 50 replay keys `<user id>:<key>`, newest last). |
+| `portfolios` | `id`, learner, `title` (1–200), `visibility` (`learner_and_family`, `staff_only`), `status` (`open`, `archived`), `created_at`, `updated_at >= created_at`. Indexed by learner. |
+| `portfolio_entries` | `id`, portfolio, `kind` (`media`, `observation`, `assignment_submission`, `credential`, `reflection`), `ref_id` (empty exactly for a reflection), `reflection` (1–4,000; set exactly for a reflection), `outcome_ids` (≤ 10 distinct), `added_by_profile_id`, `added_by_role` (`learner`, `guardian`, `staff`), `added_at`. Indexed by portfolio. |
+| `portfolio_exports` | `id`, portfolio, `format` (`pdf`, `zip`), `status` (`queued`, `ready`, `failed`, `expired`), `requested_by_profile_id`, `requested_at`, `ready_at` and `expires_at` (set exactly when `ready` or `expired`; ready not before requested; expiry after ready and within 7 days), `other_learners_excluded` (always true). Indexed by portfolio. |
+
+The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `learner_media_consents` only (it
+already writes `consents`); nothing is deleted by the API. Media, portfolios, entries and exports are written by later
+tasks (uploads and export files with NEX-307).
 
 ## Demo data
 
