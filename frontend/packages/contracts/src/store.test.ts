@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   AffiliateConversionSchema,
   AffiliateSchema,
+  CouponActiveInputSchema,
   CouponSchema,
   StoreOrderSchema,
   StoreProductSchema,
@@ -207,5 +208,28 @@ describe("subscriptions and affiliates", () => {
         currentPeriodEnd: subscription.currentPeriodStart,
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("store write inputs (NEX-310)", () => {
+  it("accepts only the coupon switch", () => {
+    expect(CouponActiveInputSchema.parse({ active: false })).toEqual({ active: false });
+    expect(CouponActiveInputSchema.parse({ active: true })).toEqual({ active: true });
+    for (const active of ["true", 1, null]) {
+      expect(CouponActiveInputSchema.safeParse({ active }).success).toBe(false);
+    }
+    const extras = {
+      id: "coupon-1",
+      tenantId: "tenant-academy",
+      status: "published",
+      redemptions: 0,
+      publishedByStaffProfileId: "staff-1",
+      paidAt: "2026-09-10T06:05:00Z",
+    };
+    for (const [field, value] of Object.entries(extras)) {
+      expect(CouponActiveInputSchema.safeParse({ active: true, [field]: value }).success).toBe(
+        false,
+      );
+    }
   });
 });

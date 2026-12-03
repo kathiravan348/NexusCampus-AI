@@ -120,6 +120,13 @@ export const CouponSchema = z
   );
 export type Coupon = z.infer<typeof CouponSchema>;
 
+/**
+ * Store staff switch a coupon on or off (NEX-310, D110). Publishing, archiving and refunding take no body: the server
+ * records the publisher, and a refund is a full refund through the tenant's provider (demo only until NEX-296).
+ */
+export const CouponActiveInputSchema = z.strictObject({ active: z.boolean() });
+export type CouponActiveInput = z.infer<typeof CouponActiveInputSchema>;
+
 export const OrderLineSchema = z
   .strictObject({
     productId: IdSchema,
