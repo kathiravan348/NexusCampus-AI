@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-03 (Stage 4 build, M91 media and portfolios, NEX-289) · Migrations: product `0053_media_portfolios`, Nexus Control
+> State as of: 2026-12-03 (Stage 4 build, M39 library, NEX-295) · Migrations: product `0054_library`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -617,6 +617,25 @@ audited. Texts are trimmed.
 The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `learner_media_consents` only (it
 already writes `consents`); nothing is deleted by the API. Media, portfolios, entries and exports are written by later
 tasks (uploads and export files with NEX-307).
+
+## Library (M39 — `0054_library`)
+
+All six tables enforce the `tenant_isolation` policy with forced RLS. Foreign keys to institutions, campuses,
+profiles and library records include the tenant ID. Each table has an indexed tenant ID and a primary ID. The
+recommendation ID is internal and supplies stable paging.
+
+| Table | Columns and constraints |
+|---|---|
+| `catalogue_records` | Institution, kind, title, authors, checksum-validated ISBN, publisher, year, language, subjects, classification, summary, digital access (provider and external ID for an ebook or digital resource), source, confirming staff profile for ISBN lookup or AI photo records, creation and update times. |
+| `library_copies` | Catalogue record, tenant-unique barcode, campus, shelf, status, acquisition date, nonnegative minor-unit price and its currency. |
+| `loans` | Copy, borrower profile and kind, issuing staff profile, issue time, due date on or after the UTC issue date, 0–3 renewals, status, return time exactly when returned and at or after issue, tenant-unique client UUID, optional device ID. |
+| `holds` | Catalogue record, borrower profile, placement time, queue position starting at one, status and ready-until time. A ready hold has a deadline after placement. |
+| `library_fines` | Loan and matching borrower, reason, positive minor-unit amount, currency, status, invoice ID, desk receipt number, waiving staff profile and waiver reason. Invoiced fines require an invoice. Paid fines require exactly one payment reference. Waived fines require both waiver fields. |
+| `reading_recommendations` | Borrower profile, catalogue record, reason, AI-generated flag (true), capability tier and creation time. Borrower and circulation staff access only. |
+
+Loans and holds store the creating user and a server-only request key of up to 255 characters, unique per tenant
+and user on each table. Action-key digests record return, renew and cancel replays without exposing keys on the wire.
+The application role can read all six tables and can insert and update loans, holds and copies.
 
 ## Demo data
 
