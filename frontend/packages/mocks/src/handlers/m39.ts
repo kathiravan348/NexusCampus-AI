@@ -22,7 +22,7 @@ function isCurrentLoan(loan: Loan): boolean {
   return loan.status === "active" || loan.status === "overdue";
 }
 
-function m39Scope(viewer: Viewer) {
+export function m39Scope(viewer: Viewer) {
   const canManage = viewer.permissions.has("m39.circulation.manage");
   const borrowerProfiles = ofTenant(mockDb.roleProfiles, viewer.tenantId).filter((row) =>
     isBorrowerProfile(row.kind),

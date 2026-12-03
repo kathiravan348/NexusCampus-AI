@@ -36,6 +36,7 @@ import { m36Handlers } from "./m36";
 import { m37Handlers } from "./m37";
 import { m38Handlers } from "./m38";
 import { m39Handlers } from "./m39";
+import { m39CirculationHandlers } from "./m39-circulation";
 import { m40Handlers } from "./m40";
 import { m41Handlers } from "./m41";
 import { m42Handlers } from "./m42";
@@ -94,6 +95,7 @@ export const handlers: HttpHandler[] = [
   ...m37Handlers,
   ...m38Handlers,
   ...m39Handlers,
+  ...m39CirculationHandlers,
   ...m40Handlers,
   ...m41Handlers,
   ...m42Handlers,

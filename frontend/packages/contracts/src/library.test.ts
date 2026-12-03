@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   CatalogueRecordSchema,
+  HoldPlaceInputSchema,
   HoldSchema,
   IsbnSchema,
   LibraryCopySchema,
   LibraryFineSchema,
+  LoanIssueInputSchema,
   LoanSchema,
   ReadingRecommendationSchema,
   type CatalogueKind,
@@ -228,5 +230,47 @@ describe("fines and recommendations", () => {
     expect(LibraryFineSchema.safeParse({ ...fine, deskReceiptNumber: "LIB-R-0042" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("M39 circulation inputs (NEX-291)", () => {
+  const issue = {
+    clientId: "8d0f6a52-5c1e-4f7a-9b8e-2f4d6c1a3b5e",
+    deviceId: "device-desk-1",
+    copyId: "copy-wonder-1",
+    borrowerProfileId: "profile-learner-ana",
+    dueOn: "2026-12-17",
+  };
+  const hold = { recordId: "record-wonder", borrowerProfileId: "profile-learner-ana" };
+
+  it("accepts an issue and a hold with only the client fields", () => {
+    expect(LoanIssueInputSchema.parse(issue)).toEqual(issue);
+    expect(LoanIssueInputSchema.safeParse({ ...issue, deviceId: null }).success).toBe(true);
+    expect(HoldPlaceInputSchema.parse(hold)).toEqual(hold);
+  });
+
+  it("rejects server-set fields and bad values", () => {
+    for (const extra of [
+      { id: "loan-1" },
+      { tenantId: "tenant-school" },
+      { status: "active" },
+      { issuedByStaffProfileId: "profile-staff-1" },
+      { renewals: 0 },
+    ]) {
+      expect(LoanIssueInputSchema.safeParse({ ...issue, ...extra }).success).toBe(false);
+    }
+    for (const extra of [
+      { id: "hold-1" },
+      { tenantId: "tenant-school" },
+      { status: "waiting" },
+      { position: 1 },
+    ]) {
+      expect(HoldPlaceInputSchema.safeParse({ ...hold, ...extra }).success).toBe(false);
+    }
+    expect(LoanIssueInputSchema.safeParse({ ...issue, clientId: "not-a-uuid" }).success).toBe(
+      false,
+    );
+    expect(LoanIssueInputSchema.safeParse({ ...issue, dueOn: "17/12/2026" }).success).toBe(false);
+    expect(HoldPlaceInputSchema.safeParse({ recordId: "record-wonder" }).success).toBe(false);
   });
 });

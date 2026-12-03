@@ -139,27 +139,27 @@ export type LibraryCopy = z.infer<typeof LibraryCopySchema>;
 export const LoanStatusSchema = z.enum(["active", "overdue", "returned", "lost"]);
 export type LoanStatus = z.infer<typeof LoanStatusSchema>;
 
-export const LoanSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    copyId: IdSchema,
-    borrowerProfileId: IdSchema,
-    borrowerKind: z.enum(["learner", "staff"]),
-    issuedAt: UtcDateTimeSchema,
-    dueOn: IsoDateSchema,
-    renewals: z.int().min(0).max(10),
-    status: LoanStatusSchema,
-    returnedAt: UtcDateTimeSchema.nullable(),
-    issuedByStaffProfileId: IdSchema,
-    /** Offline outbox client id (L2). */
-    clientId: z.uuid(),
-    deviceId: IdSchema.nullable(),
-  })
-  .refine((loan) => loan.dueOn >= loan.issuedAt.slice(0, 10), {
-    message: "dueOn is before the issue date",
-    path: ["dueOn"],
-  })
+const LoanFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  copyId: IdSchema,
+  borrowerProfileId: IdSchema,
+  borrowerKind: z.enum(["learner", "staff"]),
+  issuedAt: UtcDateTimeSchema,
+  dueOn: IsoDateSchema,
+  renewals: z.int().min(0).max(10),
+  status: LoanStatusSchema,
+  returnedAt: UtcDateTimeSchema.nullable(),
+  issuedByStaffProfileId: IdSchema,
+  /** Offline outbox client id (L2). */
+  clientId: z.uuid(),
+  deviceId: IdSchema.nullable(),
+});
+
+export const LoanSchema = LoanFields.refine((loan) => loan.dueOn >= loan.issuedAt.slice(0, 10), {
+  message: "dueOn is before the issue date",
+  path: ["dueOn"],
+})
   .refine((loan) => (loan.status === "returned") === (loan.returnedAt !== null), {
     message: "returnedAt is set exactly when the loan is returned",
     path: ["returnedAt"],
@@ -173,29 +173,48 @@ export type Loan = z.infer<typeof LoanSchema>;
 export const HoldStatusSchema = z.enum(["waiting", "ready", "fulfilled", "cancelled", "expired"]);
 export type HoldStatus = z.infer<typeof HoldStatusSchema>;
 
-export const HoldSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    recordId: IdSchema,
-    borrowerProfileId: IdSchema,
-    placedAt: UtcDateTimeSchema,
-    position: z.int().min(1),
-    status: HoldStatusSchema,
-    readyUntil: UtcDateTimeSchema.nullable(),
-  })
-  .refine((hold) => (hold.status === "ready") === (hold.readyUntil !== null), {
+const HoldFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  recordId: IdSchema,
+  borrowerProfileId: IdSchema,
+  placedAt: UtcDateTimeSchema,
+  position: z.int().min(1),
+  status: HoldStatusSchema,
+  readyUntil: UtcDateTimeSchema.nullable(),
+});
+
+export const HoldSchema = HoldFields.refine(
+  (hold) => (hold.status === "ready") === (hold.readyUntil !== null),
+  {
     message: "readyUntil is set exactly when the hold is ready",
     path: ["readyUntil"],
-  })
-  .refine(
-    (hold) => hold.readyUntil === null || Date.parse(hold.readyUntil) > Date.parse(hold.placedAt),
-    {
-      message: "readyUntil must be after placedAt",
-      path: ["readyUntil"],
-    },
-  );
+  },
+).refine(
+  (hold) => hold.readyUntil === null || Date.parse(hold.readyUntil) > Date.parse(hold.placedAt),
+  {
+    message: "readyUntil must be after placedAt",
+    path: ["readyUntil"],
+  },
+);
 export type Hold = z.infer<typeof HoldSchema>;
+
+/**
+ * Issue a copy at the desk (L2 outbox, NEX-291, D106). The server sets the issuer, status, renewals and issue time;
+ * `dueOn` runs from the institution's date (D103) to + 120 days. Return, renew and cancel take no body.
+ */
+export const LoanIssueInputSchema = LoanFields.pick({
+  clientId: true,
+  deviceId: true,
+  copyId: true,
+  borrowerProfileId: true,
+  dueOn: true,
+});
+export type LoanIssueInput = z.infer<typeof LoanIssueInputSchema>;
+
+/** Place a hold on a record with no copy on the shelf; the server sets the position and status. */
+export const HoldPlaceInputSchema = HoldFields.pick({ recordId: true, borrowerProfileId: true });
+export type HoldPlaceInput = z.infer<typeof HoldPlaceInputSchema>;
 
 export const LibraryFineStatusSchema = z.enum(["open", "invoiced", "paid", "waived"]);
 export type LibraryFineStatus = z.infer<typeof LibraryFineStatusSchema>;
