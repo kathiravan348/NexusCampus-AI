@@ -11867,6 +11867,70 @@
     "message": "No parent reports.",
     "description": "Shown when a learner has no parent report."
   },
+  "m40.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a test prep button while the change is being saved."
+  },
+  "m40.action.offline": {
+    "message": "Connect to save this change.",
+    "description": "Shown under a test prep write that needs a connection."
+  },
+  "m40.action.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a test prep change fails for an unknown reason."
+  },
+  "m40.answer.label": {
+    "message": "Your answer",
+    "description": "Label of the text area where a teacher answers a doubt."
+  },
+  "m40.answer.counter": {
+    "message": "{count} of {max} characters",
+    "description": "Character count under the answer text area."
+  },
+  "m40.answer.invalid": {
+    "message": "Write an answer of up to 4000 characters.",
+    "description": "Error when the answer is empty or too long."
+  },
+  "m40.answer.sent": {
+    "message": "Your answer is sent.",
+    "description": "Shown when a teacher's answer was saved."
+  },
+  "m40.answer.submit": {
+    "message": "Send answer",
+    "description": "Button that sends a teacher's answer to a doubt."
+  },
+  "m40.answer.verify": {
+    "message": "Mark as checked",
+    "description": "Button that marks an AI answer as checked by a teacher."
+  },
+  "m40.answer.conflict": {
+    "message": "This answer is already checked.",
+    "description": "Error when an AI answer was checked meanwhile."
+  },
+  "m40.doubt.close": {
+    "message": "Close doubt",
+    "description": "Button that closes a learner's doubt."
+  },
+  "m40.doubt.closeConfirm": {
+    "message": "Close this doubt? No more answers can be added.",
+    "description": "Question before a doubt is closed."
+  },
+  "m40.doubt.conflict": {
+    "message": "This doubt changed. Refresh and try again.",
+    "description": "Error when a doubt was closed meanwhile."
+  },
+  "m40.plan.share": {
+    "message": "Share plan",
+    "description": "Button that shares an AI weak-topic plan with the learner."
+  },
+  "m40.plan.shareConfirm": {
+    "message": "This plan was made by AI. Share it with the learner?",
+    "description": "Question before an AI plan is shown to the learner."
+  },
+  "m40.plan.conflict": {
+    "message": "This plan is already shared.",
+    "description": "Error when a plan was shared meanwhile."
+  },
   "m41.permission.courseRead": {
     "message": "View catalogue courses",
     "description": "Permission description: View catalogue courses offered with sessions or packages."
