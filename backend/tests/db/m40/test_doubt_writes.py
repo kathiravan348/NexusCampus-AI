@@ -159,20 +159,50 @@ def test_m40_mutations_replay_and_audit(
     assert all(value not in caplog.text for value in (DOUBT_TEXT, ANSWER_TEXT))
 
 
-def test_m40_replay_is_path_scoped_and_precedes_validation(staff: TestClient, data: Data) -> None:
+def test_m40_replay_is_path_scoped_and_precedes_validation(staff: TestClient, data: Data, owner: Engine) -> None:
     path = data.path("doubts/{doubt}/answers")
-    other_path = data.path(f"doubts/{data.id('doubt-two')}/answers")
+    other_doubt_id = data.id("doubt-two")
+    other_path = data.path(f"doubts/{other_doubt_id}/answers")
     headers = csrf(staff, "same-key")
     body = {"text": ANSWER_TEXT}
     created = staff.post(path, json=body, headers=headers)
     assert created.status_code == 201
 
-    same_body = staff.post(path, json=body, headers=headers)
-    bad_body = staff.post(path, content=b"{", headers=headers)
+    cached = staff.post(path, json=body, headers=headers)
+    assert cached.status_code == 201 and cached.json() == created.json()
+    assert staff.post(path, content=b"{", headers=headers).status_code == 409
+    assert staff.post(other_path, json=body, headers=headers).status_code == 409
+
+    def expire_guard_entry() -> None:
+        # Removing the guard entry simulates the end of its 24-hour window.
+        with owner.begin() as db:
+            tenant_context(db, TENANT)
+            run(
+                db,
+                "DELETE FROM idempotency_keys WHERE tenant_id = :tenant AND user_id = :user",
+                tenant=TENANT,
+                user=data.id("user"),
+            )
+
+    expire_guard_entry()
+    stored = staff.post(path, content=b"{", headers=headers)
+    assert stored.status_code == 200 and stored.json() == created.json()
+
+    expire_guard_entry()
     other_doubt = staff.post(other_path, json=body, headers=headers)
-    assert (same_body.status_code, bad_body.status_code, other_doubt.status_code) == (200, 200, 201)
-    assert same_body.json() == bad_body.json() == created.json()
+    assert other_doubt.status_code == 201
     assert other_doubt.json()["id"] != created.json()["id"]
+
+    with owner.begin() as db:
+        tenant_context(db, TENANT)
+        answered = db.scalars(
+            text("""
+                SELECT target_id FROM audit_events
+                WHERE actor_id = :user AND action = 'm40.doubt.answered' ORDER BY seq
+            """),
+            {"user": data.id("user")},
+        ).all()
+    assert answered == [data.id("doubt"), other_doubt_id]
 
 
 def test_m40_database_rejects_invalid_share(app_db: Engine, data: Data) -> None:

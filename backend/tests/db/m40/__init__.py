@@ -161,7 +161,7 @@ def _doubt(db: Connection, tenant: str, doubt: str, learner: str, status: str = 
 
 
 @pytest.fixture
-def data(owner: Engine) -> Data:
+def data(owner: Engine) -> Iterator[Data]:
     data = Data(f"m40-{uuid4().hex[:8]}")
     with owner.begin() as db:
         tenant_context(db, TENANT)
@@ -175,24 +175,38 @@ def data(owner: Engine) -> Data:
         other = _learner(db, data, OTHER, "foreign-learner")
         _doubt(db, OTHER, data.id("foreign-doubt"), other)
         _series(db, data, OTHER, "foreign-series")
-    return data
+    yield data
+
+    # Remove fixture rows in dependency order before the shared demo seed resets their parent tables.
+    for tenant, learners in ((TENANT, [learner, second_learner]), (OTHER, [other])):
+        with owner.begin() as db:
+            tenant_context(db, tenant)
+            for table, key in (
+                ("doubt_answers", "doubt_id"),
+                ("doubts", "id"),
+                ("weak_topic_plan_topics", "plan_id"),
+                ("weak_topic_plans", "id"),
+                ("parent_reports", "id"),
+                ("test_ranks", "id"),
+                ("test_series_tests", "series_id"),
+                ("test_series_class_groups", "series_id"),
+                ("test_series", "id"),
+                ("online_tests", "id"),
+                ("class_groups", "id"),
+                ("programs", "id"),
+                ("outcomes", "id"),
+                ("outcome_frameworks", "id"),
+            ):
+                statement = f"DELETE FROM {table} WHERE tenant_id = :tenant AND {key} LIKE :prefix"  # noqa: S608
+                run(db, statement, tenant=tenant, prefix=f"{data.prefix}-%")
+            for table in ("learners", "role_profiles", "people"):
+                statement = f"DELETE FROM {table} WHERE tenant_id = :tenant AND id = ANY(:learners)"  # noqa: S608
+                run(db, statement, tenant=tenant, learners=learners)
 
 
 def _write_rows(db: Connection, data: Data, learner: str, series: str) -> None:
-    params = {
-        "tenant": TENANT,
-        "ai": data.id("ai"),
-        "rank": data.id("rank"),
-        "report": data.id("report"),
-        "learner": learner,
-        "series": series,
-        "test": data.id("series-b"),
-        "doubt": data.id("doubt"),
-        "framework": data.id("framework"),
-        "outcome": data.id("outcome"),
-        "plan": data.id("plan"),
-        "private_text": ANSWER_TEXT,
-    }
+    params = {name: data.id(name) for name in ("ai", "rank", "report", "doubt", "framework", "outcome", "plan")}
+    params.update(tenant=TENANT, learner=learner, series=series, test=data.id("series-b"), private_text=ANSWER_TEXT)
     for statement in (
         """
         INSERT INTO doubt_answers (id, tenant_id, doubt_id, kind, text, ai_generated, tier, sources, created_at)
@@ -233,20 +247,11 @@ def _write_rows(db: Connection, data: Data, learner: str, series: str) -> None:
 @pytest.fixture
 def staff(client: TestClient, kc: FakeKeycloak, owner: Engine, data: Data) -> TestClient:
     user = data.id("user")
-    person = data.id("person")
-    profile = data.id("staff")
-    role = data.id("role")
     email = f"{user}@example.test"
+    params = {name: data.id(name) for name in ("user", "person", "role")}
+    params.update(tenant=TENANT, profile=data.id("staff"), email=email)
     with owner.begin() as db:
         tenant_context(db, TENANT)
-        params: dict[str, object] = {
-            "tenant": TENANT,
-            "user": user,
-            "person": person,
-            "profile": profile,
-            "role": role,
-            "email": email,
-        }
         for statement in (
             """
                 INSERT INTO people (id, tenant_id, legal_name, is_minor, preferred_locale, retention_state)
