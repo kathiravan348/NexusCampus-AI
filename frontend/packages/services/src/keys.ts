@@ -382,6 +382,7 @@ export const queryKeys = {
     survey: (s: KeyScope, surveyId: string) => scoped(s, "m44", "surveys", "detail", surveyId),
     results: (s: KeyScope, surveyId: string) => scoped(s, "m44", "surveys", surveyId, "results"),
     themes: (s: KeyScope, surveyId: string) => scoped(s, "m44", "surveys", surveyId, "themes"),
+    answered: (s: KeyScope) => scoped(s, "m44", "surveys", "answered"),
   },
   m45: {
     templates: (s: KeyScope) => scoped(s, "m45", "credential-templates"),
