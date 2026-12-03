@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-03 (Stage 4 build, M38 inclusion, NEX-305) · Migrations: product `0051_inclusion`, Nexus Control
+> State as of: 2026-12-03 (Stage 4 build, M46 early warning, NEX-290) · Migrations: product `0052_early_warning`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -580,6 +580,23 @@ trimmed (`= btrim(...)`).
 The application role has `SELECT` on all five tables and `INSERT` on `support_sessions` and `support_goal_progress`
 only; nothing is updated or deleted by the API. Plans, goals (including AI drafts and their approval) and
 accommodations are written by later tasks.
+
+## Early warning (M46 — `0052_early_warning`)
+
+Every M46 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
+(`learners`, `course_spaces`, `role_profiles`, `risk_scores`). Risk data is never shown to learners or families (A-3);
+review notes, plans, titles and outcomes are personal data (V-7) and are never logged or audited. Texts are trimmed.
+
+| Table | Columns and constraints |
+|---|---|
+| `engagement_snapshots` | Server-only `id`, learner, `course_space_id` (empty = all courses), `period_start`, `period_end >= period_start`, `logins`, `active_minutes`, `items_completed`, `submissions_on_time`, `submissions_late`, `submissions_missing` (all ≥ 0), `attendance_bps` and `average_score_bps` (0–10,000 or empty), `computed_at`. Unique per learner, course space and period (`NULLS NOT DISTINCT`). |
+| `risk_scores` | `id`, learner, `ai_generated` (always true), `tier`, `model_version` (1–64), `score_bps` (0–10,000), `level` (`low`, `medium`, `high`), `factors` JSONB (`m46_factors_valid`: 1–8 objects of `code`, `weightBps`, `detail`, `sourceModule` only; codes distinct, weights whole 1–10,000, highest first and at most 10,000 together, details 1–300, sources `M17`, `M20`, `M30`, `M32`, `M33`, `M35` — never health or safeguarding), `computed_at`, `valid_until > computed_at`, `status` (`open`, `confirmed`, `dismissed`), `reviewed_by_staff_profile_id` and `reviewed_at` (set exactly when reviewed; not before `computed_at`), `review_note` (1–1,000; required when dismissed); server-only `review_key` (1–255). Unique `(id, learner_id, tenant_id)` for intervention references. Indexed by learner. |
+| `interventions` | `id`, learner, `risk_score_id` (empty or a score of the same learner), `kind` (`meeting`, `tutoring`, `family_contact`, `learning_plan`, `counselling_referral`, `other`), `title` (1–200), `plan` (≤ 2,000), `owner_staff_profile_id`, `created_by_staff_profile_id`, `status` (`planned`, `in_progress`, `completed`, `cancelled`), `start_on`, `review_on` (≥ `start_on` or empty), `outcome` (1–2,000; required when completed), `created_at`, `updated_at >= created_at`; server-only `request_keys` (`m46_keys_valid`: at most 50 replay keys of 1–260 characters). Indexed by learner. |
+
+The application role has `SELECT` on all three tables, `UPDATE` on the review columns of `risk_scores` only (`status`,
+reviewer, review time, note, `review_key`) and `INSERT` and `UPDATE` on `interventions`; nothing is deleted by the API.
+Snapshots and scores are written by the scoring job through the M11 gateway in a later task; expired scores are deleted
+by M06 retention later.
 
 ## Demo data
 
