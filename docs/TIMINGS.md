@@ -149,3 +149,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-03 | NEX-310 | `review:check` passed 2,898 tests in 3m 20.8s (`check:test` 2m 30.6s, over the 2m soft budget, known). Frontend only. |
 | 2026-12-03 | NEX-311 | `review:check` passed 2,907 tests in 3m 21.1s (`check:test` 2m 34.0s, over the 2m soft budget, known). Frontend only. |
 | 2026-12-03 | NEX-312 | `review:check` passed 2,918 tests in 3m 01.7s (`check:test` 2m 19.3s, over the 2m soft budget, known). Frontend only. |
+| 2026-12-03 | NEX-293 | `review:check` passed 2,926 tests in 2m 55.7s (`check:test` 2m 25.9s, over the 2m soft budget, known). Frontend only. |

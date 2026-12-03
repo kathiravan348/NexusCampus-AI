@@ -11511,6 +11511,118 @@
     "message": "Total open: {amount}",
     "description": "Sum of open fines in one currency."
   },
+  "m39.action.confirm": {
+    "message": "Yes, continue",
+    "description": "Button that confirms a circulation action after its question."
+  },
+  "m39.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a circulation button while the change is being saved."
+  },
+  "m39.action.offline": {
+    "message": "Connect to save this change.",
+    "description": "Shown under a circulation button that needs a connection."
+  },
+  "m39.action.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a library change fails for an unknown reason."
+  },
+  "m39.issue.title": {
+    "message": "Issue a copy",
+    "description": "Heading of the form that lends a copy at the circulation desk."
+  },
+  "m39.issue.copy": {
+    "message": "Copy",
+    "description": "Label of the copy picker when issuing a loan."
+  },
+  "m39.issue.copyPlaceholder": {
+    "message": "Choose a copy on the shelf",
+    "description": "Empty choice of the copy picker."
+  },
+  "m39.issue.copyOption": {
+    "message": "{title} · {barcode}",
+    "description": "One copy in the picker: the record title and the copy barcode."
+  },
+  "m39.issue.borrower": {
+    "message": "Borrower",
+    "description": "Label of the borrower picker when issuing a loan."
+  },
+  "m39.issue.borrowerPlaceholder": {
+    "message": "Choose a borrower",
+    "description": "Empty choice of the borrower picker."
+  },
+  "m39.issue.due": {
+    "message": "Due date",
+    "description": "Label of the due-date field when issuing a loan."
+  },
+  "m39.issue.choose": {
+    "message": "Choose a copy and a borrower.",
+    "description": "Error when the copy or borrower is missing."
+  },
+  "m39.issue.dueError": {
+    "message": "Choose a due date from today up to 120 days ahead.",
+    "description": "Error when the due date is outside the allowed range."
+  },
+  "m39.issue.conflict": {
+    "message": "This copy is no longer on the shelf. Refresh and try again.",
+    "description": "Error when the chosen copy was lent or held meanwhile."
+  },
+  "m39.issue.invalid": {
+    "message": "Check the copy, borrower and due date.",
+    "description": "Error when the server refuses the loan details."
+  },
+  "m39.issue.queued": {
+    "message": "Saved on this device. It will send when you are back online.",
+    "description": "Shown when a loan was saved offline in the outbox."
+  },
+  "m39.issue.sent": {
+    "message": "The copy is issued.",
+    "description": "Shown when a loan was saved."
+  },
+  "m39.issue.submit": {
+    "message": "Issue copy",
+    "description": "Button that lends the chosen copy."
+  },
+  "m39.loan.return": {
+    "message": "Return",
+    "description": "Button that takes a lent copy back at the desk."
+  },
+  "m39.loan.returnConfirm": {
+    "message": "Take this copy back now?",
+    "description": "Question before a loan is returned."
+  },
+  "m39.loan.conflict": {
+    "message": "This loan changed. Refresh and try again.",
+    "description": "Error when a loan was already returned or changed."
+  },
+  "m39.loan.renew": {
+    "message": "Renew",
+    "description": "Button that extends a loan's due date."
+  },
+  "m39.loan.renewConflict": {
+    "message": "No more renewals, or someone is waiting for this book.",
+    "description": "Error when a loan cannot be renewed."
+  },
+  "m39.hold.place": {
+    "message": "Place hold",
+    "description": "Button that joins the waiting list for a book with no copy on the shelf."
+  },
+  "m39.hold.placed": {
+    "message": "You are number {position} in the queue.",
+    "description": "Shown after placing a hold, with the queue position."
+  },
+  "m39.hold.conflict": {
+    "message": "This hold cannot be changed now. Refresh and try again.",
+    "description": "Error when a hold cannot be placed or cancelled."
+  },
+  "m39.hold.cancel": {
+    "message": "Cancel hold",
+    "description": "Button that leaves the waiting list for a book."
+  },
+  "m39.hold.cancelConfirm": {
+    "message": "Leave the queue for this book?",
+    "description": "Question before a hold is cancelled."
+  },
   "m40.permission.seriesRead": {
     "message": "View test series",
     "description": "Permission description: View test series for coaching and test preparation."

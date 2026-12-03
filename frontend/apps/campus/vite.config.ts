@@ -60,6 +60,9 @@ export default defineConfig(({ mode }) => {
           // The MSW worker is a dev/demo tool, never part of the precache (mock builds import it instead).
           globIgnores: ["**/mockServiceWorker.js"],
           rollupFormat: "iife",
+          // The entry chunk must stay precached for offline use (O-1); it carries every locale's texts until they
+          // load per locale (NEX-318). 3 MiB, up from the 2 MiB default (NEX-293).
+          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         },
       }),
     ],
