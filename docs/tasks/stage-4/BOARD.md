@@ -118,8 +118,9 @@
 | NEX-320 | Build: DB + API for M43 store, demo payment provider (D87 rule 1) — split from NEX-296 (D117) | D | done | Codex | 296, 310 |
 | NEX-297 | Build: DB + API for M42 higher-ed: requirements, windows, electives, audits, theses, path advice (D119) | D | planned | — | 320, 292 |
 | NEX-321 | Build: DB + API for M44 surveys: surveys, questions, anonymous responses (offline answering) — split from NEX-297 (D119, D120) | D | planned | — | 297, 311 |
-| NEX-322 | Build: DB + API for M45 credentials: issue, revoke, share, public check (signing keys in OpenBao) — split from NEX-297 (D119) | D | draft | — | 321, 312 |
-| NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303, 319–322 |
+| NEX-322 | Build: DB + API for M45 credentials: templates, issued credentials, hidden set, public check (reads) — split from NEX-297 (D119, D121) | D | planned | — | 321, 312 |
+| NEX-323 | Build: API for M45 credential writes: issue (OpenBao signing), revoke, share — split from NEX-322 (D121) | D | planned | — | 322 |
+| NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303, 319–323 |
 | NEX-299 | Stage 4 contract parity: API responses match the frozen contracts | D | draft | — | 298 |
 | NEX-300 | Switch Stage 4 screens to real data: M29–M36 | C | draft | — | 299 |
 | NEX-301 | Switch Stage 4 screens to real data: M37–M46, M91 | C | draft | — | 299, 300, 293, 294, 313–317 |
