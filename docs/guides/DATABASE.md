@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M41 session courses storage, NEX-296) · Migrations: product `0056_session_courses`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M43 store storage, NEX-320) · Migrations: product `0057_store`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -680,6 +680,27 @@ tenant and user on each table. Cancellation stores its digest and user on the bo
 read all seven tables and insert purchases and bookings. It can update only the purchase count and status and the
 booking status, deduction flag and cancellation replay fields. A tenant-scoped database function locks the
 session row for seat counting.
+
+## Online academy store (M43 — `0057_store`)
+
+All nine tables have forced RLS with the `tenant_isolation` policy. References to institutions, role profiles, learners
+and store rows include the tenant ID. Money uses `bigint` minor units and a three-letter currency.
+
+| Table | Columns and constraints |
+|---|---|
+| `store_products` | Institution, kind, tenant-unique slug, title, description, copy source, price and optional higher comparison price, currency, billing interval and trial days for subscriptions, status, publisher and ordered timestamps. A published product requires a publisher and a draft has none. Archived products can retain their publisher. |
+| `store_product_refs` | Product and 1–20 distinct target IDs in position order. The publish service checks references to course spaces for courses and subscriptions, to session packs for pack products, and to other store products for bundles. A bundle cannot reference itself. |
+| `coupons` | Code, kind, either basis points or amount and currency, validity times, redemption count and optional limit, and active flag. Redemptions cannot exceed the limit. |
+| `coupon_products` | Coupon and up to 50 distinct products in position order. No rows means all products. |
+| `store_orders` | Optional buyer profile and learner, buyer e-mail, optional coupon and affiliate, subtotal, discount, tax and total, currency, status, provider and optional payment reference, payment and creation times. The total equals subtotal minus discount plus tax. A payment time is required exactly for paid, fulfilled and refunded orders. |
+| `store_order_lines` | Order and 1–20 lines in position order, each with a product, unit price, quantity and bounded discount. Deferred constraints reconcile the lines to the order subtotal and discount. |
+| `store_subscriptions` | Product, learner, status, ordered period times, cancellation flag, provider and optional external subscription ID. |
+| `affiliates` | Name, code, commission rate in basis points, payout e-mail and status. |
+| `affiliate_conversions` | Affiliate, one conversion per order, commission, currency and status. Refunds reverse the conversion in the same transaction as the order update. |
+
+`nexus_app` can read all nine tables. It can update only the product status, publisher, update time and replay digests,
+the coupon active flag and replay digests, the order status and replay digests, and the conversion status.
+Buyer and payout e-mails follow the M12 e-mail check and are excluded from audits and logs. Store rows carry provider references.
 
 ## Demo data
 
