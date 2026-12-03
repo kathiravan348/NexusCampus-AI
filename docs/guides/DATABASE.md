@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M43 store storage, NEX-320) · Migrations: product `0057_store`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M42 higher-ed storage, NEX-297) · Migrations: product `0058_higher_ed`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -680,6 +680,33 @@ tenant and user on each table. Cancellation stores its digest and user on the bo
 read all seven tables and insert purchases and bookings. It can update only the purchase count and status and the
 booking status, deduction flag and cancellation replay fields. A tenant-scoped database function locks the
 session row for seat counting.
+
+## Higher-ed academics (M42 — `0058_higher_ed`)
+
+All 12 tables enforce forced RLS using `tenant_isolation` for reads and writes. References to academic records,
+learners, staff profiles and other M42 rows include the tenant ID. The migration makes the ID and tenant pair
+on `year_levels` unique for this purpose. Academic year and period IDs are stored as references to the calendar
+contract.
+
+| Table | Columns and constraints |
+|---|---|
+| `program_requirements` | Programme, name, category, credit system, minimum and optional maximum credits, and effective year. Maximum credits are at least the minimum. |
+| `program_requirement_subjects` | Requirement and up to 200 distinct subjects in position order. |
+| `registration_windows` | Programme, optional year level, academic year and optional period, opening and closing times, minimum and maximum credits, and status. Closing is after opening and maximum credits are at least the minimum. |
+| `elective_registrations` | Window, learner, status, submitting client UUID and submission time. Staff profile and decision time are present exactly when confirmed or rejected. The server stores successful decision key digests. |
+| `elective_registration_choices` | Registration and 1–20 distinct offerings with distinct priorities from 1 to 20. |
+| `degree_audits` | Learner, programme, computation time, earned and required credits, optional GPA on a scale of 4, 5 or 10, and graduation eligibility. GPA cannot exceed its scale. Eligibility requires sufficient total credits and every requirement to be satisfied. |
+| `degree_audit_requirements` | Audit and 1–50 distinct ordered requirements with earned and required credits. A requirement is satisfied when earned credits meet the requirement. |
+| `theses` | Learner, title, stage, optional external examiner and originality signal ID, and creation and update times in order. |
+| `thesis_supervisors` | Thesis and 1–3 distinct staff profiles in position order. |
+| `thesis_milestones` | Thesis and up to 20 ordered milestones with names, due dates and optional completion dates. |
+| `path_advice` | Learner, AI flag (true), capability tier, up to five warnings, status and creation time. Staff reviewer and review time are present exactly when reviewed. A server-only key digest records the review. |
+| `path_advice_suggestions` | Advice and 1–10 ordered suggestions, each with a subject and reason. |
+
+Credits are 0–600 in half-credit increments. Deferred checks enforce minimum child counts and reconcile
+graduation eligibility at transaction end. The app can read all 12 tables and update only status, staff profile,
+decision or review time, and replay digests on the two registrar write tables. Audits record IDs and omit
+advice reasons and warnings.
 
 ## Online academy store (M43 — `0057_store`)
 
