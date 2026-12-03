@@ -4,6 +4,7 @@ import {
   ElectiveRegistrationSchema,
   PathAdviceSchema,
   ProgramRequirementSchema,
+  RegistrationDecisionInputSchema,
   RegistrationWindowSchema,
   ThesisSchema,
   type DegreeAudit,
@@ -238,5 +239,31 @@ describe("thesis and advice", () => {
       false,
     );
     expect(PathAdviceSchema.safeParse({ ...advice, aiGenerated: false }).success).toBe(false);
+  });
+});
+
+describe("registration decision input (NEX-292)", () => {
+  it("accepts each decision and nothing the server records", () => {
+    for (const status of ["confirmed", "waitlisted", "rejected"] as const) {
+      expect(RegistrationDecisionInputSchema.parse({ status })).toEqual({ status });
+    }
+    for (const status of ["submitted", "withdrawn", "approved", ""]) {
+      expect(RegistrationDecisionInputSchema.safeParse({ status }).success).toBe(false);
+    }
+    const extras = {
+      id: "registration-1",
+      tenantId: "tenant-university",
+      decidedByStaffProfileId: "staff-1",
+      decidedAt: "2026-11-20T10:00:00Z",
+      choices: [{ subjectOfferingId: "offering-1", priority: 1 }],
+      submitted: true,
+      withdrawn: true,
+    };
+    for (const [field, value] of Object.entries(extras)) {
+      expect(
+        RegistrationDecisionInputSchema.safeParse({ status: "confirmed", [field]: value }).success,
+      ).toBe(false);
+    }
+    expect(RegistrationDecisionInputSchema.safeParse({}).success).toBe(false);
   });
 });

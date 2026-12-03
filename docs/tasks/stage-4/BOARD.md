@@ -100,7 +100,7 @@
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | done | Claude | 246 |
 | NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | done | Claude | 291 |
 | NEX-309 | M41 bookings and purchases data: record pack purchases, book (offline) and cancel sessions (contracts, mocks, hooks; staff only, D106, D108) | B | done | Claude | 308 |
-| NEX-292 | M42 registration decisions data: confirm, waitlist, reject electives; review AI path advice (contracts, mocks, hooks; staff only, D95, D109) | B | planned | — | 309 |
+| NEX-292 | M42 registration decisions data: confirm, waitlist, reject electives; review AI path advice (contracts, mocks, hooks; staff only, D95, D109) | B | ready-for-review | Claude | 309 |
 | NEX-310 | M43 store writes data: publish and archive products and bundles, switch coupons, refund orders (contracts, mocks, hooks; staff only, demo provider, D95, D109, D110) — split from NEX-292 | B | planned | — | 292 |
 | NEX-311 | M44 answering surveys data: learners, families and staff answer (anonymity kept, offline L2; contracts, mocks, hooks; D95, D109) — split from NEX-292 | B | draft | — | 310 |
 | NEX-312 | M45 credential writes data: issue, revoke, share credentials (contracts, mocks, hooks; D95, D109) — split from NEX-292 | B | draft | — | 311 |
