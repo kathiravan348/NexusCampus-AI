@@ -13615,6 +13615,158 @@
     "message": "Your children's credentials",
     "description": "Heading of the credential list for guardians."
   },
+  "m45.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown when a credential action is unavailable offline."
+  },
+  "m45.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a credential action button while saving."
+  },
+  "m45.action.forbidden": {
+    "message": "You are not allowed to make this change.",
+    "description": "Error shown when the server refuses a credential write with 403."
+  },
+  "m45.action.notFound": {
+    "message": "This record could not be found. Refresh and try again.",
+    "description": "Error shown when the server answers 404 to a credential write."
+  },
+  "m45.action.invalid": {
+    "message": "Check the details and try again.",
+    "description": "Error shown when the server rejects a credential write with 422."
+  },
+  "m45.action.failed": {
+    "message": "This change could not be saved. Try again.",
+    "description": "Error shown when a credential write fails unexpectedly."
+  },
+  "m45.issue.open": {
+    "message": "Issue credential",
+    "description": "Button that opens the form to issue a credential."
+  },
+  "m45.issue.title": {
+    "message": "Issue credential",
+    "description": "Heading of the issue credential dialog."
+  },
+  "m45.issue.intro": {
+    "message": "Choose an active template, a learner and up to 10 portfolio entries as evidence.",
+    "description": "Short description at the top of the issue credential dialog."
+  },
+  "m45.issue.template": {
+    "message": "Template",
+    "description": "Label for the active credential template select."
+  },
+  "m45.issue.chooseTemplate": {
+    "message": "Choose a template",
+    "description": "Placeholder option for the template select."
+  },
+  "m45.issue.noTemplates": {
+    "message": "No active templates are available.",
+    "description": "Shown when the institution has no active credential templates to issue."
+  },
+  "m45.issue.templateRequired": {
+    "message": "Choose an active template.",
+    "description": "Validation error when no credential template is selected."
+  },
+  "m45.issue.learner": {
+    "message": "Learner",
+    "description": "Label for the learner select when issuing a credential."
+  },
+  "m45.issue.chooseLearner": {
+    "message": "Choose a learner",
+    "description": "Placeholder option for the learner select."
+  },
+  "m45.issue.learnerRequired": {
+    "message": "Choose a learner.",
+    "description": "Validation error when no learner is selected."
+  },
+  "m45.issue.evidence": {
+    "message": "Portfolio evidence (optional)",
+    "description": "Legend above the portfolio entry checkboxes."
+  },
+  "m45.issue.evidenceCount": {
+    "message": "{count, number} of {max, number} selected",
+    "description": "Counter showing how many portfolio entries are selected as evidence out of the maximum."
+  },
+  "m45.issue.evidencePickLearner": {
+    "message": "Choose a learner to see their portfolio entries.",
+    "description": "Hint shown in the evidence section before a learner is chosen."
+  },
+  "m45.issue.noEvidence": {
+    "message": "No portfolio entries available for this learner.",
+    "description": "Shown when the chosen learner has no portfolio entries or portfolios are not available."
+  },
+  "m45.issue.evidenceLimit": {
+    "message": "Maximum of 10 evidence entries selected.",
+    "description": "Notice shown when the maximum number of portfolio evidence entries is reached."
+  },
+  "m45.issue.evidenceItem": {
+    "message": "{kind} · {date}",
+    "description": "Checkbox label for one portfolio entry used as evidence: entry kind and formatted date."
+  },
+  "m45.issue.submit": {
+    "message": "Issue credential",
+    "description": "Submit button of the issue credential form."
+  },
+  "m45.issue.another": {
+    "message": "Issue another",
+    "description": "Button shown after issuing a credential to reset the form and issue another."
+  },
+  "m45.issue.success": {
+    "message": "Credential issued.",
+    "description": "Confirmation message shown after issuing a credential."
+  },
+  "m45.issue.conflict": {
+    "message": "This template is not active or the evidence is not this learner's.",
+    "description": "Error shown when issuing fails with 409 conflict."
+  },
+  "m45.revoke.open": {
+    "message": "Revoke",
+    "description": "Button on an issued credential row that opens the revoke dialog."
+  },
+  "m45.revoke.title": {
+    "message": "Revoke credential",
+    "description": "Heading of the revoke credential dialog."
+  },
+  "m45.revoke.confirm": {
+    "message": "Revoke {credential}? Public verification will show it as revoked. This cannot be undone.",
+    "description": "Confirmation prompt naming the credential being revoked."
+  },
+  "m45.revoke.reason": {
+    "message": "Revocation reason",
+    "description": "Label for the required revocation reason textarea."
+  },
+  "m45.revoke.counter": {
+    "message": "{count, number} of {max, number} characters",
+    "description": "Live character counter under the revocation reason field."
+  },
+  "m45.revoke.reasonRequired": {
+    "message": "Enter a reason to revoke this credential.",
+    "description": "Validation error when the revocation reason is empty."
+  },
+  "m45.revoke.reasonTooLong": {
+    "message": "Keep the reason to 300 characters.",
+    "description": "Validation error when the revocation reason exceeds 300 characters."
+  },
+  "m45.revoke.submit": {
+    "message": "Revoke credential",
+    "description": "Confirm button inside the revoke credential dialog."
+  },
+  "m45.revoke.conflict": {
+    "message": "Already revoked or expired.",
+    "description": "Error shown when revoking fails with 409 conflict."
+  },
+  "m45.share.hide": {
+    "message": "Hide from family",
+    "description": "Toggle button shown to a learner when a credential is currently visible to their family."
+  },
+  "m45.share.show": {
+    "message": "Show to family",
+    "description": "Toggle button shown to a learner when a credential is currently hidden from their family."
+  },
+  "m45.share.hiddenBadge": {
+    "message": "Hidden from family",
+    "description": "Badge shown to a learner on a credential they have hidden from the family view."
+  },
   "m46.permission.riskRead": {
     "message": "View learner risk assessments",
     "description": "Permission description: View early warning risk scores and their contributing factors."

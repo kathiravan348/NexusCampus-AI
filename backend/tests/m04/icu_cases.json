@@ -1168,6 +1168,10 @@
     "valid": true
   },
   {
+    "text": "Already revoked or expired.",
+    "valid": true
+  },
+  {
     "text": "Already revoked. Close this dialog and reload to see the latest status.",
     "valid": true
   },
@@ -2068,6 +2072,10 @@
     "valid": true
   },
   {
+    "text": "Check the details and try again.",
+    "valid": true
+  },
+  {
     "text": "Check the learner and the make-up choice.",
     "valid": true
   },
@@ -2204,6 +2212,10 @@
     "valid": true
   },
   {
+    "text": "Choose a learner to see their portfolio entries.",
+    "valid": true
+  },
+  {
     "text": "Choose a learner with a pack",
     "valid": true
   },
@@ -2232,11 +2244,23 @@
     "valid": true
   },
   {
+    "text": "Choose a template",
+    "valid": true
+  },
+  {
     "text": "Choose active accounts for all lines.",
     "valid": true
   },
   {
     "text": "Choose an active goal.",
+    "valid": true
+  },
+  {
+    "text": "Choose an active template, a learner and up to 10 portfolio entries as evidence.",
+    "valid": true
+  },
+  {
+    "text": "Choose an active template.",
     "valid": true
   },
   {
@@ -2513,6 +2537,10 @@
   },
   {
     "text": "Connect to review",
+    "valid": true
+  },
+  {
+    "text": "Connect to save",
     "valid": true
   },
   {
@@ -2825,6 +2853,10 @@
   },
   {
     "text": "Credential issued",
+    "valid": true
+  },
+  {
+    "text": "Credential issued.",
     "valid": true
   },
   {
@@ -3672,6 +3704,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason to revoke this credential.",
+    "valid": true
+  },
+  {
     "text": "Enter a reply before sending.",
     "valid": true
   },
@@ -4452,6 +4488,10 @@
     "valid": true
   },
   {
+    "text": "Hidden from family",
+    "valid": true
+  },
+  {
     "text": "Hidden — fewer than {min, number} responses",
     "valid": true
   },
@@ -4461,6 +4501,10 @@
   },
   {
     "text": "Hide details",
+    "valid": true
+  },
+  {
+    "text": "Hide from family",
     "valid": true
   },
   {
@@ -4848,7 +4892,15 @@
     "valid": true
   },
   {
+    "text": "Issue another",
+    "valid": true
+  },
+  {
     "text": "Issue copy",
+    "valid": true
+  },
+  {
+    "text": "Issue credential",
     "valid": true
   },
   {
@@ -4969,6 +5021,10 @@
   },
   {
     "text": "Keep the plan to 2,000 characters.",
+    "valid": true
+  },
+  {
+    "text": "Keep the reason to 300 characters.",
     "valid": true
   },
   {
@@ -5572,6 +5628,10 @@
     "valid": true
   },
   {
+    "text": "Maximum of 10 evidence entries selected.",
+    "valid": true
+  },
+  {
     "text": "Meal",
     "valid": true
   },
@@ -6092,6 +6152,10 @@
     "valid": true
   },
   {
+    "text": "No active templates are available.",
+    "valid": true
+  },
+  {
     "text": "No activities added yet.",
     "valid": true
   },
@@ -6601,6 +6665,10 @@
   },
   {
     "text": "No plans or reports yet.",
+    "valid": true
+  },
+  {
+    "text": "No portfolio entries available for this learner.",
     "valid": true
   },
   {
@@ -7744,6 +7812,10 @@
     "valid": true
   },
   {
+    "text": "Portfolio evidence (optional)",
+    "valid": true
+  },
+  {
     "text": "Portfolios",
     "valid": true
   },
@@ -8656,11 +8728,19 @@
     "valid": true
   },
   {
+    "text": "Revoke credential",
+    "valid": true
+  },
+  {
     "text": "Revoke document",
     "valid": true
   },
   {
     "text": "Revoke now",
+    "valid": true
+  },
+  {
+    "text": "Revoke {credential}? Public verification will show it as revoked. This cannot be undone.",
     "valid": true
   },
   {
@@ -9336,6 +9416,10 @@
     "valid": true
   },
   {
+    "text": "Show to family",
+    "valid": true
+  },
+  {
     "text": "Showing {start, number}–{end, number} of {total, number}",
     "valid": true
   },
@@ -9948,6 +10032,10 @@
     "valid": true
   },
   {
+    "text": "Template",
+    "valid": true
+  },
+  {
     "text": "Template saved.",
     "valid": true
   },
@@ -10320,6 +10408,10 @@
     "valid": true
   },
   {
+    "text": "This change could not be saved. Try again.",
+    "valid": true
+  },
+  {
     "text": "This class group already has a slot at this day and time.",
     "valid": true
   },
@@ -10452,6 +10544,10 @@
     "valid": true
   },
   {
+    "text": "This record could not be found. Refresh and try again.",
+    "valid": true
+  },
+  {
     "text": "This replaces the existing seat assignments for this paper.",
     "valid": true
   },
@@ -10501,6 +10597,10 @@
   },
   {
     "text": "This survey is closed or you have already answered it.",
+    "valid": true
+  },
+  {
+    "text": "This template is not active or the evidence is not this learner's.",
     "valid": true
   },
   {
@@ -11528,6 +11628,10 @@
     "valid": true
   },
   {
+    "text": "You are not allowed to make this change.",
+    "valid": true
+  },
+  {
     "text": "You are number {position} in the queue.",
     "valid": true
   },
@@ -11933,6 +12037,14 @@
   },
   {
     "text": "{count, number}",
+    "valid": true
+  },
+  {
+    "text": "{count, number} of {max, number} characters",
+    "valid": true
+  },
+  {
+    "text": "{count, number} of {max, number} selected",
     "valid": true
   },
   {
@@ -12468,6 +12580,10 @@
     "valid": true
   },
   {
+    "text": "{credential} என்பதைத் திரும்பப் பெறவா? பொதுச் சரிபார்ப்பில் இது திரும்பப் பெறப்பட்டதாகக் காட்டும். இதை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "{credits} credits",
     "valid": true
   },
@@ -12900,11 +13016,27 @@
     "valid": true
   },
   {
+    "text": "{max, number} में से {count, number} अक्षर",
+    "valid": true
+  },
+  {
+    "text": "{max, number} में से {count, number} चयनित",
+    "valid": true
+  },
+  {
     "text": "{max, number} में से {used, number} बार उपयोग",
     "valid": true
   },
   {
     "text": "{max, number} में से औसत {average}",
+    "valid": true
+  },
+  {
+    "text": "{max, number} இல் {count, number} எழுத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "{max, number} இல் {count, number} தேர்ந்தெடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -13817,6 +13949,10 @@
   },
   {
     "text": "अधिकतम",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम 10 प्रमाण प्रविष्टियाँ चुनी जा चुकी हैं।",
     "valid": true
   },
   {
@@ -14916,6 +15052,10 @@
     "valid": true
   },
   {
+    "text": "आपको यह बदलाव करने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आपातकालीन पहुँच",
     "valid": true
   },
@@ -15244,6 +15384,10 @@
     "valid": true
   },
   {
+    "text": "इस प्रमाण-पत्र को रद्द करने का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "इस प्रश्नपत्र के लिए पहले से आवंटित सीटों की जगह नई सीटें आवंटित होंगी।",
     "valid": true
   },
@@ -15317,6 +15461,10 @@
   },
   {
     "text": "इस विंडो में कोई अनुरोध नहीं।",
+    "valid": true
+  },
+  {
+    "text": "इस विद्यार्थी के लिए कोई पोर्टफ़ोलियो प्रविष्टि उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -15772,6 +15920,10 @@
     "valid": true
   },
   {
+    "text": "एक और जारी करें",
+    "valid": true
+  },
+  {
     "text": "एक प्रति और एक उधारकर्ता चुनें।",
     "valid": true
   },
@@ -15808,11 +15960,23 @@
     "valid": true
   },
   {
+    "text": "एक विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "एक शिक्षार्थी के खुले चालानों के लिए नकद, चेक या बैंक ट्रांसफ़र रसीद दर्ज करें।",
     "valid": true
   },
   {
     "text": "एक संस्थान और एक भूमिका चुनें। यह प्रोटोटाइप काल्पनिक डेमो डेटा का उपयोग करता है और इसमें पासवर्ड नहीं चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "एक सक्रिय टेम्पलेट चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक सक्रिय टेम्पलेट, एक विद्यार्थी और प्रमाण के रूप में अधिकतम 10 पोर्टफ़ोलियो प्रविष्टियाँ चुनें।",
     "valid": true
   },
   {
@@ -16245,6 +16409,10 @@
   },
   {
     "text": "कारण",
+    "valid": true
+  },
+  {
+    "text": "कारण 300 अक्षरों तक रखें।",
     "valid": true
   },
   {
@@ -16792,6 +16960,10 @@
     "valid": true
   },
   {
+    "text": "कोई सक्रिय टेम्पलेट उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई सक्रिय सत्र नहीं।",
     "valid": true
   },
@@ -16869,6 +17041,10 @@
   },
   {
     "text": "कौशल और शौक अकादमी",
+    "valid": true
+  },
+  {
+    "text": "क्या {credential} रद्द करें? सार्वजनिक जाँच में यह रद्द दिखेगा। इसे पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -17709,6 +17885,10 @@
   },
   {
     "text": "टेम्पलेट {id} संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "टेम्पलेट चुनें",
     "valid": true
   },
   {
@@ -18704,6 +18884,10 @@
     "valid": true
   },
   {
+    "text": "परिवार को दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "परिवार को भाग लेने के लिए आमंत्रित किया गया",
     "valid": true
   },
@@ -18725,6 +18909,14 @@
   },
   {
     "text": "परिवार सहमत",
+    "valid": true
+  },
+  {
+    "text": "परिवार से छिपा हुआ",
+    "valid": true
+  },
+  {
+    "text": "परिवार से छिपाएँ",
     "valid": true
   },
   {
@@ -18881,6 +19073,10 @@
   },
   {
     "text": "पहले ही प्रकाशित हो चुका है",
+    "valid": true
+  },
+  {
+    "text": "पहले ही रद्द या समाप्त हो चुका है।",
     "valid": true
   },
   {
@@ -19432,6 +19628,14 @@
     "valid": true
   },
   {
+    "text": "पोर्टफ़ोलियो प्रमाण (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "पोर्टफ़ोलियो प्रविष्टियाँ देखने के लिए विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "पोर्टफ़ोलियो लोड नहीं हो सके।",
     "valid": true
   },
@@ -19652,11 +19856,23 @@
     "valid": true
   },
   {
+    "text": "प्रमाण-पत्र जारी करें",
+    "valid": true
+  },
+  {
+    "text": "प्रमाण-पत्र जारी किया गया।",
+    "valid": true
+  },
+  {
     "text": "प्रमाण-पत्र टेम्पलेट",
     "valid": true
   },
   {
     "text": "प्रमाण-पत्र या बैज पर छपा कोड दर्ज करें। उत्तर में केवल प्रमाण-पत्र, संस्थान और तिथियाँ दिखती हैं — धारक का नाम कभी नहीं।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाण-पत्र रद्द करें",
     "valid": true
   },
   {
@@ -20988,6 +21204,10 @@
     "valid": true
   },
   {
+    "text": "यह टेम्पलेट सक्रिय नहीं है या प्रमाण इस विद्यार्थी का नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह डिवाइस",
     "valid": true
   },
@@ -21056,6 +21276,10 @@
     "valid": true
   },
   {
+    "text": "यह बदलाव सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह बातचीत निजी है",
     "valid": true
   },
@@ -21085,6 +21309,10 @@
   },
   {
     "text": "यह योजना सक्रिय नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह रिकॉर्ड नहीं मिला। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -21229,6 +21457,10 @@
   },
   {
     "text": "रद्द",
+    "valid": true
+  },
+  {
+    "text": "रद्द करने का कारण",
     "valid": true
   },
   {
@@ -21760,6 +21992,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी चुनें",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी ने रद्द किया",
     "valid": true
   },
@@ -21793,6 +22029,10 @@
   },
   {
     "text": "विवरण छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "विवरण जाँचें और फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -23120,6 +23360,10 @@
     "valid": true
   },
   {
+    "text": "सहेजने के लिए कनेक्ट करें",
+    "valid": true
+  },
+  {
     "text": "सहेजने के लिए कनेक्शन आवश्यक है।",
     "valid": true
   },
@@ -24077,6 +24321,10 @@
   },
   {
     "text": "அதிகபட்சம்",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் 10 சான்றுப் பதிவுகள் தேர்ந்தெடுக்கப்பட்டன.",
     "valid": true
   },
   {
@@ -25228,11 +25476,23 @@
     "valid": true
   },
   {
+    "text": "இந்த மாணவருக்குப் பணிக்கோப்புப் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த மாத AI வரவுகள்",
     "valid": true
   },
   {
+    "text": "இந்த மாற்றத்தைச் செய்ய உங்களுக்கு அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த மாற்றத்தைச் சேமிக்க இணைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -25297,6 +25557,10 @@
   },
   {
     "text": "இந்த வார வருகையின்மைகள்",
+    "valid": true
+  },
+  {
+    "text": "இந்த வார்ப்புரு செயலில் இல்லை அல்லது இந்தச் சான்று இந்த மாணவருடையது அல்ல.",
     "valid": true
   },
   {
@@ -25468,6 +25732,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சான்றைத் திரும்பப் பெற ஒரு காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாளரத்தில் கோரிக்கைகள் இல்லை.",
     "valid": true
   },
@@ -25569,6 +25837,10 @@
   },
   {
     "text": "இந்தப் பதில் ஏற்கெனவே சரிபார்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு கிடைக்கவில்லை. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -26916,6 +27188,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே திரும்பப் பெறப்பட்டது அல்லது காலாவதியானது.",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே வெளியிடப்பட்டது",
     "valid": true
   },
@@ -27081,6 +27357,10 @@
   },
   {
     "text": "ஒரு மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -27896,6 +28176,10 @@
     "valid": true
   },
   {
+    "text": "காரணத்தை 300 எழுத்துகளுக்குள் வைக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "காரணம்",
     "valid": true
   },
@@ -28084,7 +28368,19 @@
     "valid": true
   },
   {
+    "text": "குடும்பத்திடமிருந்து மறை",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்திடமிருந்து மறைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "குடும்பத்தினர் பார்வையிலிருந்து இந்த அறிக்கையைத் திரும்பப் பெறவா? இதுவே இறுதி நிலை.",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்திற்குக் காட்டு",
     "valid": true
   },
   {
@@ -28692,6 +28988,14 @@
     "valid": true
   },
   {
+    "text": "சான்று வழங்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "சான்று வழங்கு",
+    "valid": true
+  },
+  {
     "text": "சான்று வார்ப்புருக்கள்",
     "valid": true
   },
@@ -28701,6 +29005,10 @@
   },
   {
     "text": "சான்றுகள்",
+    "valid": true
+  },
+  {
+    "text": "சான்றைத் திரும்பப் பெறு",
     "valid": true
   },
   {
@@ -28845,6 +29153,18 @@
   },
   {
     "text": "செயலில் உள்ள கற்பவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வார்ப்புரு, ஒரு கற்பவர் மற்றும் சான்றாக அதிகபட்சம் 10 பணிக்கோப்புப் பதிவுகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வார்ப்புருக்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வார்ப்புருவைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -29029,6 +29349,10 @@
   },
   {
     "text": "சேமி",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க இணைக்கவும்",
     "valid": true
   },
   {
@@ -29721,6 +30045,10 @@
   },
   {
     "text": "திரும்பப் பெறு",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெறும் காரணம்",
     "valid": true
   },
   {
@@ -31200,6 +31528,14 @@
     "valid": true
   },
   {
+    "text": "பணிக்கோப்புச் சான்று (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கோப்புப் பதிவுகளைப் பார்க்க ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பணிச் சுருக்கம்",
     "valid": true
   },
@@ -32612,7 +32948,15 @@
     "valid": true
   },
   {
+    "text": "மற்றொன்று வழங்கு",
+    "valid": true
+  },
+  {
     "text": "மற்றொரு நபர் தெரிந்தார்",
+    "valid": true
+  },
+  {
+    "text": "மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -33884,6 +34228,10 @@
     "valid": true
   },
   {
+    "text": "வார்ப்புரு",
+    "valid": true
+  },
+  {
     "text": "வார்ப்புரு {id} இயக்கத்தில்",
     "valid": true
   },
@@ -33897,6 +34245,10 @@
   },
   {
     "text": "வார்ப்புருக்கள்",
+    "valid": true
+  },
+  {
+    "text": "வார்ப்புருவைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -34125,6 +34477,10 @@
   },
   {
     "text": "விவரங்களைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "விவரங்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
