@@ -3,7 +3,8 @@ import { useCoupons } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
-import { useProductTitle, useStoreFormat } from "./ProductList";
+import { CouponToggle } from "./CouponToggle";
+import { useCanManageStore, useProductTitle, useStoreFormat } from "./ProductList";
 
 /** Coupons: discount, products, validity, redemptions and whether they can be used. */
 export function CouponList() {
@@ -13,6 +14,7 @@ export function CouponList() {
   const coupons = useCoupons();
   const title = useProductTitle();
   const { money, date } = useStoreFormat();
+  const manage = useCanManageStore();
 
   if (!coupons.data || readFailed(coupons))
     return <LoadState {...(coupons.isError && { retry: coupons.refetch })} />;
@@ -55,6 +57,7 @@ export function CouponList() {
               ? t("m43.coupons.usedNoLimit", { used: row.redemptions })
               : t("m43.coupons.used", { used: row.redemptions, max: row.maxRedemptions })}
           </p>
+          {manage && <CouponToggle coupon={row} />}
         </li>
       ))}
     </ul>

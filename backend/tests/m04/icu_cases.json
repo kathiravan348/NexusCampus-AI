@@ -1328,6 +1328,10 @@
     "valid": true
   },
   {
+    "text": "Archive",
+    "valid": true
+  },
+  {
     "text": "Archived",
     "valid": true
   },
@@ -4872,6 +4876,10 @@
     "valid": true
   },
   {
+    "text": "Its page copy was drafted by AI and will be published as written. Publish now?",
+    "valid": true
+  },
+  {
     "text": "JSON निर्यात करें",
     "valid": true
   },
@@ -7944,6 +7952,10 @@
     "valid": true
   },
   {
+    "text": "Publish this product on the store now?",
+    "valid": true
+  },
+  {
     "text": "Publish this report card so the learner and their guardians can see it?",
     "valid": true
   },
@@ -8220,6 +8232,14 @@
     "valid": true
   },
   {
+    "text": "Refund",
+    "valid": true
+  },
+  {
+    "text": "Refund {total} in full?",
+    "valid": true
+  },
+  {
     "text": "Refundable",
     "valid": true
   },
@@ -8229,6 +8249,10 @@
   },
   {
     "text": "Refunds",
+    "valid": true
+  },
+  {
+    "text": "Refunds for this payment provider are not available yet.",
     "valid": true
   },
   {
@@ -9732,6 +9756,14 @@
     "valid": true
   },
   {
+    "text": "Switch off",
+    "valid": true
+  },
+  {
+    "text": "Switch on",
+    "valid": true
+  },
+  {
     "text": "Switch to dark theme",
     "valid": true
   },
@@ -9817,6 +9849,10 @@
   },
   {
     "text": "Take this copy back now?",
+    "valid": true
+  },
+  {
+    "text": "Take this product off sale? Existing buyers keep their access.",
     "valid": true
   },
   {
@@ -10264,6 +10300,10 @@
     "valid": true
   },
   {
+    "text": "This coupon cannot be switched on: it has expired or has no redemptions left.",
+    "valid": true
+  },
+  {
     "text": "This device",
     "valid": true
   },
@@ -10344,6 +10384,10 @@
     "valid": true
   },
   {
+    "text": "This order can no longer be refunded. Refresh and try again.",
+    "valid": true
+  },
+  {
     "text": "This pack cannot be recorded for this learner (not on sale, or a second trial).",
     "valid": true
   },
@@ -10369,6 +10413,10 @@
   },
   {
     "text": "This proctoring session does not exist in your institution or you do not have access to it.",
+    "valid": true
+  },
+  {
+    "text": "This product changed, is part of a published bundle, or its bundle items are not all published. Refresh and try again.",
     "valid": true
   },
   {
@@ -11425,6 +11473,10 @@
   },
   {
     "text": "Yes, discard",
+    "valid": true
+  },
+  {
+    "text": "Yes, refund",
     "valid": true
   },
   {
@@ -13460,6 +13512,10 @@
     "valid": true
   },
   {
+    "text": "{total} முழுவதையும் திருப்பித் தரவா?",
+    "valid": true
+  },
+  {
     "text": "{used, number} of {total, plural, one {# session} other {# sessions}} used",
     "valid": true
   },
@@ -15012,6 +15068,10 @@
     "valid": true
   },
   {
+    "text": "इस ऑर्डर की धनवापसी अब नहीं हो सकती। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा समूह का इस दिन और समय पर पहले से एक स्लॉट है।",
     "valid": true
   },
@@ -15141,6 +15201,10 @@
   },
   {
     "text": "इस भाषा के लिए अपने शब्द दर्ज करें…",
+    "valid": true
+  },
+  {
+    "text": "इस भुगतान प्रदाता के लिए धनवापसी अभी उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -15305,6 +15369,10 @@
   },
   {
     "text": "इस स्थिति से कोई सामग्री मेल नहीं खाती",
+    "valid": true
+  },
+  {
+    "text": "इसकी पेज सामग्री AI ने तैयार की है और जैसी लिखी है वैसी ही प्रकाशित होगी। अभी प्रकाशित करें?",
     "valid": true
   },
   {
@@ -16736,6 +16804,14 @@
     "valid": true
   },
   {
+    "text": "क्या {total} पूरी धनवापसी करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस उत्पाद को बिक्री से हटाएँ? मौजूदा खरीदारों की पहुँच बनी रहेगी।",
+    "valid": true
+  },
+  {
     "text": "क्या इस पुस्तक की कतार छोड़ें?",
     "valid": true
   },
@@ -16749,6 +16825,10 @@
   },
   {
     "text": "क्या यह अनुरोध अस्वीकार करें? शिक्षार्थी देखेगा कि इसे स्वीकार नहीं किया गया।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह उत्पाद अभी स्टोर पर प्रकाशित करें?",
     "valid": true
   },
   {
@@ -17089,6 +17169,10 @@
   },
   {
     "text": "चालू",
+    "valid": true
+  },
+  {
+    "text": "चालू करें",
     "valid": true
   },
   {
@@ -18133,6 +18217,10 @@
   },
   {
     "text": "द्वितीयक",
+    "valid": true
+  },
+  {
+    "text": "धनवापसी करें",
     "valid": true
   },
   {
@@ -20772,6 +20860,10 @@
     "valid": true
   },
   {
+    "text": "यह उत्पाद बदल गया है, किसी प्रकाशित बंडल का हिस्सा है, या इसके बंडल की सभी वस्तुएँ प्रकाशित नहीं हैं। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह उधार बदल गया है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -20793,6 +20885,10 @@
   },
   {
     "text": "यह कार्य पूरा नहीं हो सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह कूपन चालू नहीं हो सकता: इसकी अवधि समाप्त हो गई है या कोई उपयोग शेष नहीं है।",
     "valid": true
   },
   {
@@ -22113,6 +22209,10 @@
   },
   {
     "text": "संगठन पदानुक्रम",
+    "valid": true
+  },
+  {
+    "text": "संग्रहित करें",
     "valid": true
   },
   {
@@ -23656,6 +23756,10 @@
     "valid": true
   },
   {
+    "text": "हाँ, धनवापसी करें",
+    "valid": true
+  },
+  {
     "text": "हाँ, यही डिवाइस",
     "valid": true
   },
@@ -24540,6 +24644,10 @@
     "valid": true
   },
   {
+    "text": "ஆம், திருப்பித் தா",
+    "valid": true
+  },
+  {
     "text": "ஆம், தொடரவும்",
     "valid": true
   },
@@ -24752,6 +24860,10 @@
     "valid": true
   },
   {
+    "text": "இதன் பக்க உள்ளடக்கம் AI வரைந்தது; எழுதியபடியே வெளியிடப்படும். இப்போது வெளியிடவா?",
+    "valid": true
+  },
+  {
     "text": "இதற்கான ஈடு",
     "valid": true
   },
@@ -24861,6 +24973,10 @@
   },
   {
     "text": "இந்த ஆண்டுக்கு விடுமுறைகள் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆர்டருக்கு இனி திருப்பித் தர முடியாது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -25096,6 +25212,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கட்டண வழங்குநருக்குத் திருப்பித் தருதல் இன்னும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கட்டணத்தைப் பதிவு செய்ய முடியவில்லை. உங்கள் உள்ளீடுகளைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -25188,6 +25308,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கூப்பனை இயக்க முடியாது: காலாவதியானது அல்லது பயன்பாடுகள் மீதமில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை செல்லாது. உங்கள் தேர்வுகளைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -25249,6 +25373,18 @@
   },
   {
     "text": "இந்தச் செயலைச் செய்ய உங்களுக்கு அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தயாரிப்பு மாறியது, வெளியிட்ட தொகுப்பின் பகுதி, அல்லது அதன் தொகுப்புப் பொருட்கள் அனைத்தும் வெளியிடப்படவில்லை. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தயாரிப்பை இப்போது கடையில் வெளியிடவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தயாரிப்பை விற்பனையிலிருந்து நீக்கவா? ஏற்கெனவே வாங்கியவர்களுக்கு அணுகல் தொடரும்.",
     "valid": true
   },
   {
@@ -25725,6 +25861,10 @@
   },
   {
     "text": "இயக்கம்",
+    "valid": true
+  },
+  {
+    "text": "இயக்கு",
     "valid": true
   },
   {
@@ -27625,6 +27765,10 @@
   },
   {
     "text": "காப்பகப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "காப்பகப்படுத்து",
     "valid": true
   },
   {
@@ -30200,6 +30344,10 @@
     "valid": true
   },
   {
+    "text": "நிறுத்து",
+    "valid": true
+  },
+  {
     "text": "நிறுவன ஃபேவிகான் முன்னோட்டம்",
     "valid": true
   },
@@ -30877,6 +31025,10 @@
   },
   {
     "text": "பட்டியைத் திற",
+    "valid": true
+  },
+  {
+    "text": "பணத்தைத் திருப்பு",
     "valid": true
   },
   {

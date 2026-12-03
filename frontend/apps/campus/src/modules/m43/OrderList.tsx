@@ -5,6 +5,7 @@ import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { maskEmail, useProductTitle, useStoreFormat } from "./ProductList";
+import { RefundButton } from "./RefundButton";
 
 const STATUS_TONE = {
   pending: "info",
@@ -103,6 +104,9 @@ export function OrderList() {
             {t(open === row.id ? "m43.orders.hide" : "m43.orders.open")}
           </Button>
           {open === row.id && <OrderDetail order={row} />}
+          {manager && (row.status === "paid" || row.status === "fulfilled") && (
+            <RefundButton order={row} />
+          )}
         </li>
       ))}
     </ul>
