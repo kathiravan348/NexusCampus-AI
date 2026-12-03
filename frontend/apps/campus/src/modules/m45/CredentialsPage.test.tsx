@@ -1,5 +1,5 @@
 import { getCached } from "@nexus/offline";
-import { mockDb, TENANT } from "@nexus/mocks";
+import { CREDENTIAL_TEMPLATE, ISSUED_CREDENTIAL, LEARNER, mockDb, TENANT } from "@nexus/mocks";
 import { PERSIST_CACHE_KEY } from "@nexus/services";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -12,12 +12,26 @@ const templateOf = (credentialId: string) => {
   return mockDb.credentialTemplates.find((row) => row.id === credential.templateId)!.name;
 };
 
+/** Riverside's plan has no M91; tests that pick M91 portfolio evidence switch it on. */
+function enableRiversideM91() {
+  mockDb.entitlements.push({
+    tenantId: TENANT.riverside,
+    moduleId: "M91",
+    enabled: true,
+    source: "plan",
+    expiresAt: null,
+  });
+}
+
 describe("CredentialsPage", () => {
   it("shows a Northbridge admin every credential with a revocation reason, and templates", async () => {
     renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
     expect(
       await screen.findByRole("heading", { level: 1, name: "Credentials" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "Demo data. Nothing on this screen is real.",
+    );
     expect(
       await screen.findByRole("heading", { name: "All issued credentials" }),
     ).toBeInTheDocument();
@@ -33,15 +47,33 @@ describe("CredentialsPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows a Riverside learner only their own credentials and no templates", async () => {
+  it("shows a Riverside learner only their own credentials and lets them hide then show", async () => {
     const own = mockDb.issuedCredentials.filter((row) => row.status === "expired");
     renderApp(route, { as: persona(TENANT.riverside, "learner"), modules: MODULES });
     expect(await screen.findByRole("heading", { name: "Your credentials" })).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "Demo data. Nothing on this screen is real.",
+    );
     const list = await screen.findByRole("list", { name: "Issued credentials" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(own.length);
     expect(within(list).getByText(templateOf(own[0]!.id))).toBeInTheDocument();
     expect(within(list).getByText("Expired")).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "Templates" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Issue credential" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Revoke" })).not.toBeInTheDocument();
+
+    const hide = await within(list).findByRole("button", { name: "Hide from family" });
+    await waitFor(() => expect(hide).toBeEnabled());
+    fireEvent.click(hide);
+    const show = await within(list).findByRole("button", { name: "Show to family" });
+    expect(show).toHaveAttribute("aria-pressed", "true");
+    expect(mockDb.hiddenCredentialIds).toContain(ISSUED_CREDENTIAL.rvOliverExpired);
+    fireEvent.click(show);
+    expect(await within(list).findByRole("button", { name: "Hide from family" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(mockDb.hiddenCredentialIds).not.toContain(ISSUED_CREDENTIAL.rvOliverExpired);
   });
 
   it("never shows a Northbridge guardian a credential the learner hid", async () => {
@@ -69,7 +101,77 @@ describe("CredentialsPage", () => {
     expect(await screen.findByText("No credential matches this code")).toBeInTheDocument();
   });
 
-  it("keeps cached credentials readable offline (L2) and disables the code check", async () => {
+  it("lets a Riverside admin issue with two evidence entries, see it listed, and revoke it", async () => {
+    enableRiversideM91();
+    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    fireEvent.click(await screen.findByRole("button", { name: "Issue credential" }));
+
+    const issueDialog = await screen.findByRole("dialog");
+    fireEvent.change(await within(issueDialog).findByLabelText(/Template/), {
+      target: { value: CREDENTIAL_TEMPLATE.rvFracBadge },
+    });
+    fireEvent.change(within(issueDialog).getByLabelText(/Learner/), {
+      target: { value: LEARNER.rvMia },
+    });
+    const boxes = await within(issueDialog).findAllByRole("checkbox");
+    fireEvent.click(boxes[0]!);
+    fireEvent.click(boxes[1]!);
+    fireEvent.click(within(issueDialog).getByRole("button", { name: "Issue credential" }));
+
+    expect(await within(issueDialog).findByText("Credential issued.")).toBeInTheDocument();
+    const codeText = within(issueDialog).getByText(/^Verification code [A-Z0-9]+$/).textContent!;
+    fireEvent.click(within(issueDialog).getAllByRole("button", { name: "Close" }).at(-1)!);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    const list = await screen.findByRole("list", { name: "Issued credentials" });
+    const createdRow = (await within(list).findByText(codeText)).closest("li")!;
+    fireEvent.click(within(createdRow).getByRole("button", { name: "Revoke" }));
+
+    const revokeDialog = await screen.findByRole("dialog");
+    fireEvent.click(within(revokeDialog).getByRole("button", { name: "Revoke credential" }));
+    expect(
+      await within(revokeDialog).findByText("Enter a reason to revoke this credential."),
+    ).toBeInTheDocument();
+    fireEvent.change(within(revokeDialog).getByLabelText(/Revocation reason/), {
+      target: { value: "Issued in error" },
+    });
+    fireEvent.click(within(revokeDialog).getByRole("button", { name: "Revoke credential" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    const refreshedRow = (await within(list).findByText(codeText)).closest("li")!;
+    expect(await within(refreshedRow).findByText("Revoked")).toBeInTheDocument();
+    expect(within(refreshedRow).getByText(/^Revoked on .+: Issued in error$/)).toBeInTheDocument();
+  });
+
+  it("hides Issue credential and Revoke when an issuer lacks an active staff profile", async () => {
+    const admin = persona(TENANT.riverside, "admin");
+    const user = mockDb.users.find((row) => row.id === admin.userId)!;
+    for (let i = 0; i < mockDb.roleProfiles.length; i += 1) {
+      const profile = mockDb.roleProfiles[i]!;
+      if (profile.personId === user.personId && profile.kind === "staff") {
+        mockDb.roleProfiles[i] = { ...profile, status: "inactive" };
+      }
+    }
+    renderApp(route, { as: admin, modules: MODULES });
+    await screen.findByRole("list", { name: "Issued credentials" });
+    expect(screen.queryByRole("button", { name: "Issue credential" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Revoke" })).not.toBeInTheDocument();
+  });
+
+  it.each(["guardian", "teacher"] as const)(
+    "shows a Riverside %s no issue, revoke or share controls",
+    async (role) => {
+      renderApp(route, { as: persona(TENANT.riverside, role), modules: MODULES });
+      await screen.findByRole("heading", { level: 1, name: "Credentials" });
+      await screen.findByRole("heading", { level: 2, name: /credentials/i });
+      expect(screen.queryByRole("button", { name: "Issue credential" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Revoke" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Hide from family" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Show to family" })).not.toBeInTheDocument();
+    },
+  );
+
+  it("keeps cached credentials readable offline (L2) and disables writes and code check", async () => {
     const who = persona(TENANT.riverside, "learner");
     const db = freshDb();
     const original = renderApp(route, { as: who, modules: MODULES, db });
@@ -98,6 +200,8 @@ describe("CredentialsPage", () => {
       renderApp(route, { as: who, modules: MODULES, db });
       expect(await screen.findByText("Expired")).toBeInTheDocument();
       expect(await screen.findByTestId("last-synced")).toHaveTextContent(/^Last synced /);
+      expect(screen.getByText("Connect to save")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Hide from family" })).toBeDisabled();
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Check a code" }));
       expect(await screen.findByText("Checking a code needs a connection.")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
