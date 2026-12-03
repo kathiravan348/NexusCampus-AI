@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  CredentialIssueInputSchema,
+  CredentialRevokeInputSchema,
+  CredentialShareInputSchema,
+  HiddenCredentialsSchema,
+} from "./index";
+import {
   CredentialTemplateSchema,
   CredentialVerificationSchema,
   IssuedCredentialSchema,
@@ -190,6 +196,51 @@ describe("public verification", () => {
       false,
     );
     expect(CredentialVerificationSchema.safeParse({ ...valid, learnerName: "Sam" }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe("credential write inputs (NEX-312)", () => {
+  const issue = { templateId: "template-1", learnerId: "learner-1", evidenceEntryIds: ["entry-1"] };
+  const serverOwned = {
+    id: "credential-1",
+    tenantId: "tenant-1",
+    status: "issued",
+    proof: { type: "DataIntegrityProof" },
+    credentialUri: "urn:uuid:e2651000-0000-4000-8000-000000000009",
+    recipientIdentityHash: `sha256$${"0".repeat(64)}`,
+    verificationCode: "ABCDEFGH",
+    issuedByStaffProfileId: "staff-1",
+  };
+
+  it("accepts issue, revoke and share inputs", () => {
+    expect(CredentialIssueInputSchema.safeParse(issue).success).toBe(true);
+    expect(CredentialRevokeInputSchema.parse({ reason: "  Issued in error.  " })).toEqual({
+      reason: "Issued in error.",
+    });
+    expect(CredentialShareInputSchema.safeParse({ shared: false }).success).toBe(true);
+    expect(HiddenCredentialsSchema.safeParse({ credentialIds: ["credential-1"] }).success).toBe(
+      true,
+    );
+  });
+
+  it("rejects server-owned fields and bad values", () => {
+    for (const [field, value] of Object.entries(serverOwned)) {
+      for (const [schema, base] of [
+        [CredentialIssueInputSchema, issue],
+        [CredentialRevokeInputSchema, { reason: "Wrong learner" }],
+        [CredentialShareInputSchema, { shared: true }],
+      ] as const) {
+        expect(schema.safeParse({ ...base, [field]: value }).success).toBe(false);
+      }
+    }
+    const twice = { ...issue, evidenceEntryIds: ["entry-1", "entry-1"] };
+    expect(CredentialIssueInputSchema.safeParse(twice).success).toBe(false);
+    expect(CredentialRevokeInputSchema.safeParse({ reason: "   " }).success).toBe(false);
+    expect(CredentialRevokeInputSchema.safeParse({ reason: "x".repeat(301) }).success).toBe(false);
+    expect(CredentialShareInputSchema.safeParse({ shared: "no" }).success).toBe(false);
+    expect(HiddenCredentialsSchema.safeParse({ credentialIds: ["a-1", "a-1"] }).success).toBe(
       false,
     );
   });

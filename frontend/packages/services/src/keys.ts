@@ -387,6 +387,7 @@ export const queryKeys = {
   m45: {
     templates: (s: KeyScope) => scoped(s, "m45", "credential-templates"),
     issuedCredentials: (s: KeyScope) => scoped(s, "m45", "issued-credentials", "list"),
+    hidden: (s: KeyScope) => scoped(s, "m45", "issued-credentials", "hidden"),
     issuedCredential: (s: KeyScope, credentialId: string) =>
       scoped(s, "m45", "issued-credentials", "detail", credentialId),
     verification: (code: string): QueryKey => ["public", "m45", "credential-verifications", code],
