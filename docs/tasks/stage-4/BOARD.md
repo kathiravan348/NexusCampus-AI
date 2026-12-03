@@ -97,12 +97,14 @@
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | planned | — | 288, 305, 290 |
 | NEX-307 | Build: S3-compatible file storage — M31 assets, M91 media and portfolio exports (signed upload / fetch; image and client library need the Owner's OK, D105) | D | draft | — | 289 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | planned | — | 283, 284, 305 |
-| NEX-291 | Write contracts + mocks: M39 loans and holds, M40 doubts and plan sharing, M41 bookings and purchases (D94) | B | draft | — | 246 |
-| NEX-292 | Write contracts + mocks: M42 registration decisions, M43 publish and refunds, M44 answering surveys, M45 issue / revoke / share (D95) | B | draft | — | 291 |
-| NEX-293 | Screens: M39–M41 writes (D94) | C | draft | — | 291 |
+| NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | planned | — | 246 |
+| NEX-308 | Write contracts + mocks: M40 doubts and answers, weak-topic plan sharing — split from NEX-291 (D106) | B | draft | — | 291 |
+| NEX-309 | Write contracts + mocks: M41 bookings and purchases — split from NEX-291 (D106) | B | draft | — | 308 |
+| NEX-292 | Write contracts + mocks: M42 registration decisions, M43 publish and refunds, M44 answering surveys, M45 issue / revoke / share (D95) | B | draft | — | 309 |
+| NEX-293 | Screens: M39–M41 writes (D94) | C | draft | — | 291, 308, 309 |
 | NEX-294 | Screens: M42–M45 writes, learner / family survey view (D95) | C | draft | — | 292, 293 |
-| NEX-295 | Build: DB + API for M39 library and M40 test prep | D | draft | — | 291, 280 |
-| NEX-296 | Build: DB + API for M41 session courses and M43 store (payment provider demo, D87 rule 1) | D | draft | — | 292, 295 |
+| NEX-295 | Build: DB + API for M39 library and M40 test prep | D | draft | — | 291, 308, 280 |
+| NEX-296 | Build: DB + API for M41 session courses and M43 store (payment provider demo, D87 rule 1) | D | draft | — | 292, 295, 309 |
 | NEX-297 | Build: DB + API for M42 higher-ed, M44 surveys and M45 credentials (signing keys in OpenBao) | D | draft | — | 292, 296 |
 | NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303 |
 | NEX-299 | Stage 4 contract parity: API responses match the frozen contracts | D | draft | — | 298 |
