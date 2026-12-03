@@ -103,40 +103,47 @@ export const DoubtSchema = z.strictObject({
 });
 export type Doubt = z.infer<typeof DoubtSchema>;
 
-export const DoubtAnswerSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    doubtId: IdSchema,
-    kind: z.enum(["ai", "staff"]),
-    text: z.string().trim().min(1).max(8000),
-    aiGenerated: z.boolean(),
-    tier: CapabilityTierSchema.nullable(),
-    sources: z.array(AssistSourceSchema).max(10),
-    answeredByStaffProfileId: IdSchema.nullable(),
-    /** A teacher may mark an AI answer as checked. */
-    verifiedByStaffProfileId: IdSchema.nullable(),
-    createdAt: UtcDateTimeSchema,
-  })
-  .refine(
-    (answer) =>
-      answer.kind === "ai"
-        ? answer.aiGenerated &&
-          answer.tier !== null &&
-          answer.sources.length > 0 &&
-          answer.answeredByStaffProfileId === null
-        : !answer.aiGenerated &&
-          answer.tier === null &&
-          answer.sources.length === 0 &&
-          answer.answeredByStaffProfileId !== null &&
-          answer.verifiedByStaffProfileId === null,
-    {
-      message:
-        "an AI answer is labelled, tiered and cited; a staff answer names its author and is not verified",
-      path: ["kind"],
-    },
-  );
+const DoubtAnswerFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  doubtId: IdSchema,
+  kind: z.enum(["ai", "staff"]),
+  text: z.string().trim().min(1).max(8000),
+  aiGenerated: z.boolean(),
+  tier: CapabilityTierSchema.nullable(),
+  sources: z.array(AssistSourceSchema).max(10),
+  answeredByStaffProfileId: IdSchema.nullable(),
+  /** A teacher may mark an AI answer as checked. */
+  verifiedByStaffProfileId: IdSchema.nullable(),
+  createdAt: UtcDateTimeSchema,
+});
+
+export const DoubtAnswerSchema = DoubtAnswerFields.refine(
+  (answer) =>
+    answer.kind === "ai"
+      ? answer.aiGenerated &&
+        answer.tier !== null &&
+        answer.sources.length > 0 &&
+        answer.answeredByStaffProfileId === null
+      : !answer.aiGenerated &&
+        answer.tier === null &&
+        answer.sources.length === 0 &&
+        answer.answeredByStaffProfileId !== null &&
+        answer.verifiedByStaffProfileId === null,
+  {
+    message:
+      "an AI answer is labelled, tiered and cited; a staff answer names its author and is not verified",
+    path: ["kind"],
+  },
+);
 export type DoubtAnswer = z.infer<typeof DoubtAnswerSchema>;
+
+/**
+ * A staff answer to a doubt (NEX-308, D107). The server sets the kind, author and AI fields; verify, close and plan
+ * sharing take no body.
+ */
+export const DoubtAnswerInputSchema = DoubtAnswerFields.pick({ text: true });
+export type DoubtAnswerInput = z.infer<typeof DoubtAnswerInputSchema>;
 
 export const WeakTopicSchema = z.strictObject({
   outcomeId: IdSchema,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DoubtAnswerInputSchema,
   DoubtAnswerSchema,
   DoubtSchema,
   ParentReportSchema,
@@ -211,5 +212,43 @@ describe("plans and reports", () => {
       false,
     );
     expect(ParentReportSchema.safeParse({ ...report, sentAt: null }).success).toBe(false);
+  });
+});
+
+describe("M40 staff write inputs (NEX-308)", () => {
+  it("accepts only the answer text", () => {
+    expect(DoubtAnswerInputSchema.parse({ text: "  Use energy conservation.  " })).toEqual({
+      text: "Use energy conservation.",
+    });
+    for (const extra of [
+      { kind: "ai" },
+      { aiGenerated: true },
+      { sources: [] },
+      { answeredByStaffProfileId: "staff-1" },
+      { doubtId: "doubt-1" },
+      { tenantId: "tenant-coaching" },
+    ]) {
+      expect(DoubtAnswerInputSchema.safeParse({ text: "Answer", ...extra }).success).toBe(false);
+    }
+    expect(DoubtAnswerInputSchema.safeParse({ text: "   " }).success).toBe(false);
+    expect(DoubtAnswerInputSchema.safeParse({}).success).toBe(false);
+  });
+
+  it("keeps the refined answer read schema", () => {
+    const staffAnswer = {
+      id: "answer-staff",
+      tenantId: "tenant-coaching",
+      doubtId: "doubt-1",
+      kind: "staff",
+      text: "Check the sign of the work term.",
+      aiGenerated: false,
+      tier: null,
+      sources: [],
+      answeredByStaffProfileId: "staff-1",
+      verifiedByStaffProfileId: null,
+      createdAt: "2026-09-20T10:00:00Z",
+    };
+    expect(DoubtAnswerSchema.safeParse(staffAnswer).success).toBe(true);
+    expect(DoubtAnswerSchema.safeParse({ ...staffAnswer, aiGenerated: true }).success).toBe(false);
   });
 });

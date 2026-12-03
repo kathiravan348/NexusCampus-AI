@@ -7,9 +7,12 @@ import {
   TestSeriesSchema,
   WeakTopicPlanSchema,
   pageSchema,
+  type DoubtAnswerInput,
 } from "@nexus/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const TestSeriesPage = pageSchema(TestSeriesSchema);
@@ -65,5 +68,76 @@ export function useParentReports(learnerId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m40.parentReports(s, learnerId),
     (c, signal) => c.get("/parent-reports", ParentReportPage, query, { signal }),
+  );
+}
+
+/** Staff writes (NEX-308, D107): online only, a new `Idempotency-Key` per call. */
+function useM40Write<Input, Result>(
+  send: (
+    client: ReturnType<typeof useServices>["client"],
+    input: Input,
+    options: { headers: ReturnType<typeof idempotencyHeaders> },
+  ) => Promise<Result>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await send(client, input, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all([
+        // Doubt lists and every doubt's answers share the `doubts` prefix.
+        qc.invalidateQueries({ queryKey: queryKeys.m40.doubts(scope, null).slice(0, -2) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m40.weakTopicPlans(scope, null).slice(0, -1) }),
+      ]);
+      return result;
+    },
+  });
+}
+
+const doubtPath = (doubtId: string) => `/doubts/${encodeURIComponent(doubtId)}`;
+
+export function useAnswerDoubt() {
+  return useM40Write(
+    (client, { doubtId, input }: { doubtId: string; input: DoubtAnswerInput }, options) =>
+      client.send("POST", `${doubtPath(doubtId)}/answers`, input, DoubtAnswerSchema, options),
+  );
+}
+
+export function useVerifyDoubtAnswer() {
+  return useM40Write(
+    (client, { doubtId, answerId }: { doubtId: string; answerId: string }, options) =>
+      client.send(
+        "POST",
+        `${doubtPath(doubtId)}/answers/${encodeURIComponent(answerId)}/verify`,
+        undefined,
+        DoubtAnswerSchema,
+        options,
+      ),
+  );
+}
+
+export function useCloseDoubt() {
+  return useM40Write((client, { doubtId }: { doubtId: string }, options) =>
+    client.send("POST", `${doubtPath(doubtId)}/close`, undefined, DoubtSchema, options),
+  );
+}
+
+export function useShareWeakTopicPlan() {
+  return useM40Write((client, { planId }: { planId: string }, options) =>
+    client.send(
+      "POST",
+      `/weak-topic-plans/${encodeURIComponent(planId)}/share`,
+      undefined,
+      WeakTopicPlanSchema,
+      options,
+    ),
   );
 }
