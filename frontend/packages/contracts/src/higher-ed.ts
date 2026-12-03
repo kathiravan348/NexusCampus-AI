@@ -122,6 +122,15 @@ export const ElectiveRegistrationSchema = z
   );
 export type ElectiveRegistration = z.infer<typeof ElectiveRegistrationSchema>;
 
+/**
+ * A registrar's decision on an elective registration (NEX-292, D109): staff only. `confirmed` and `rejected` record the
+ * deciding staff profile and time on the server; `waitlisted` keeps both empty. Path-advice review takes no body.
+ */
+export const RegistrationDecisionInputSchema = z.strictObject({
+  status: z.enum(["confirmed", "waitlisted", "rejected"]),
+});
+export type RegistrationDecisionInput = z.infer<typeof RegistrationDecisionInputSchema>;
+
 export const RequirementProgressSchema = z
   .strictObject({
     requirementId: IdSchema,

@@ -7,9 +7,12 @@ import {
   RegistrationWindowSchema,
   ThesisSchema,
   pageSchema,
+  type RegistrationDecisionInput,
 } from "@nexus/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const ProgramRequirementPage = pageSchema(ProgramRequirementSchema);
@@ -69,5 +72,66 @@ export function usePathAdvice(learnerId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m42.pathAdvice(s, learnerId),
     (c, signal) => c.get("/path-advice", PathAdvicePage, query, { signal }),
+  );
+}
+
+/** Registrar writes (NEX-292, D109): online only, a new `Idempotency-Key` per call. */
+function useM42Write<Input, Result>(
+  send: (
+    client: ReturnType<typeof useServices>["client"],
+    input: Input,
+    options: { headers: ReturnType<typeof idempotencyHeaders> },
+  ) => Promise<Result>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await send(client, input, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all([
+        qc.invalidateQueries({
+          queryKey: queryKeys.m42.electiveRegistrations(scope, null, null).slice(0, -2),
+        }),
+        qc.invalidateQueries({ queryKey: queryKeys.m42.pathAdvice(scope, null).slice(0, -1) }),
+      ]);
+      return result;
+    },
+  });
+}
+
+export function useDecideRegistration() {
+  return useM42Write(
+    (
+      client,
+      { registrationId, input }: { registrationId: string; input: RegistrationDecisionInput },
+      options,
+    ) =>
+      client.send(
+        "POST",
+        `/elective-registrations/${encodeURIComponent(registrationId)}/decision`,
+        input,
+        ElectiveRegistrationSchema,
+        options,
+      ),
+  );
+}
+
+export function useReviewPathAdvice() {
+  return useM42Write((client, { adviceId }: { adviceId: string }, options) =>
+    client.send(
+      "POST",
+      `/path-advice/${encodeURIComponent(adviceId)}/review`,
+      undefined,
+      PathAdviceSchema,
+      options,
+    ),
   );
 }
