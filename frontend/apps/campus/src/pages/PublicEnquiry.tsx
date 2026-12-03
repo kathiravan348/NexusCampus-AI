@@ -4,7 +4,7 @@ import {
   baseLanguage,
   I18nProvider,
   isPseudoLocale,
-  LOCALE_CATALOGS,
+  hasTranslationCatalog,
   SOURCE_LOCALE,
   useText,
 } from "@nexus/i18n";
@@ -46,7 +46,7 @@ function detectBrowserLocale(): string {
       const canonical = Intl.getCanonicalLocales(candidate)[0];
       if (!canonical || isPseudoLocale(canonical)) continue;
       const lang = baseLanguage(canonical);
-      if (lang === SOURCE_LOCALE || Object.hasOwn(LOCALE_CATALOGS, lang)) return canonical;
+      if (lang === SOURCE_LOCALE || hasTranslationCatalog(lang)) return canonical;
     } catch {
       // Ignore malformed browser language tags.
     }

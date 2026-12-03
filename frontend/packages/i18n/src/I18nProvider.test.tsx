@@ -3,6 +3,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "./I18nProvider";
 import { useText } from "./useText";
 
+// Exercise the same empty initial translation cache as the split campus entry.
+vi.mock("../vite/english-messages", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../vite/english-messages")>()),
+  bundledTranslations: {},
+}));
+
 function Probe() {
   const t = useText();
   return (
@@ -12,6 +18,11 @@ function Probe() {
       <p>{t("common.syncPending", { count: 2 })}</p>
     </>
   );
+}
+
+function DismissButton() {
+  const t = useText();
+  return <button type="button" aria-label={t("common.closeNotification")} />;
 }
 
 function TypedKeysOnly() {
@@ -38,26 +49,34 @@ describe("I18nProvider + useText", () => {
     expect(document.documentElement.dir).toBe("ltr");
   });
 
-  it("renders Tamil and Hindi with their plural rules and terms (D42)", () => {
-    const { unmount } = render(
+  it("renders Tamil and Hindi with their plural rules and terms (D42)", async () => {
+    const { rerender } = render(
       <I18nProvider locale="ta-IN" typePack="ey">
         <Probe />
       </I18nProvider>,
     );
-    expect(screen.getByRole("button", { name: "சேமி" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "சேமி" })).toBeInTheDocument();
     expect(screen.getByText("குழந்தைகள்")).toBeInTheDocument();
     expect(screen.getByText("2 மாற்றங்கள் ஒத்திசைக்கக் காத்திருக்கின்றன")).toBeInTheDocument();
     expect(document.documentElement.dir).toBe("ltr");
     expect(document.documentElement.lang).toBe("ta-IN");
-    unmount();
-    render(
+    rerender(
       <I18nProvider locale="hi-IN" typePack="ey">
         <Probe />
       </I18nProvider>,
     );
-    expect(screen.getByRole("button", { name: "सहेजें" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "सहेजें" })).toBeInTheDocument();
     expect(screen.getByText("बच्चे")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("hi-IN");
+
+    // Switching back to a ready catalog must translate accessible labels on the first render.
+    rerender(
+      <I18nProvider locale="ta-IN">
+        <DismissButton />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "அறிவிப்பை மூடு" })).toBeInTheDocument();
   });
 
   it("keeps right-to-left support for a locale without a catalogue (English fallback)", () => {

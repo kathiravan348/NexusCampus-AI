@@ -50,6 +50,9 @@ apps/control          Nexus Control (provider platform, Stage 2) — same ui-cor
 
 ## 4. Texts and languages (C-2, G-1)
 - Every string = message key + ICU message in the platform catalogue (`en` source; translations as language packs).
+- The campus entry contains a flat map of English messages. The provider shows English while it loads the selected
+  Hindi or Tamil catalogue, then applies the tenant’s overrides. Opening a key in the Text & language studio loads
+  translator descriptions. The service worker precaches these JavaScript chunks for offline language switching.
 - Terminology packs are **locale-scoped** (`terminology/<locale>/<type>`), so an English pack never overwrites another
   language. Resolution order: institution/campus override → group override → locale terminology pack → platform
   translation → `en` terminology pack → platform `en`. Missing keys fall back and are reported, never shown as raw keys.

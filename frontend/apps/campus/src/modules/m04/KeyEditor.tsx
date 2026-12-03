@@ -1,7 +1,8 @@
 import {
   formatMessagePreview,
   getDirection,
-  MESSAGE_DESCRIPTIONS,
+  loadDescriptions,
+  type Messages,
   MESSAGE_LAYERS,
   useText,
   validateMessage,
@@ -10,7 +11,7 @@ import {
   type MessageLayer,
 } from "@nexus/i18n";
 import { useDeleteOverride, useSaveOverride } from "@nexus/services";
-import { Badge, Button, Modal, Textarea, useToast } from "@nexus/ui-core";
+import { Badge, Button, Modal, Skeleton, Textarea, useToast } from "@nexus/ui-core";
 import { Lock, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { HistoryPanel } from "./HistoryPanel";
@@ -52,6 +53,19 @@ export function KeyEditor({
   const saveOverride = useSaveOverride();
   const deleteOverride = useDeleteOverride();
 
+  const [descriptions, setDescriptions] = useState<Messages | null>();
+  useEffect(() => {
+    if (!open) return;
+    let current = true;
+    const update = (notes: Messages | null) => {
+      if (current) setDescriptions(notes);
+    };
+    void loadDescriptions().then(update, () => update(null));
+    return () => {
+      current = false;
+    };
+  }, [open]);
+
   const initialDraft = explanation.layers.institution ?? "";
   const [draft, setDraft] = useState(initialDraft);
 
@@ -86,8 +100,6 @@ export function KeyEditor({
     !saveOverride.isPending;
 
   const textDir = getDirection(locale);
-  const description = MESSAGE_DESCRIPTIONS[messageKey];
-
   const handleSave = async () => {
     if (!canSave) return;
     try {
@@ -172,7 +184,15 @@ export function KeyEditor({
       footer={footer}
     >
       <div className="space-y-5">
-        <p className="text-body-sm text-text-secondary">{description}</p>
+        {descriptions === undefined ? (
+          <div role="status" aria-busy="true" aria-label={t("common.loading")}>
+            <Skeleton className="h-4 w-full" />
+          </div>
+        ) : (
+          <p className="text-body-sm text-text-secondary">
+            {descriptions?.[messageKey] ?? t("common.error")}
+          </p>
+        )}
 
         {lockedByGroup && (
           <div

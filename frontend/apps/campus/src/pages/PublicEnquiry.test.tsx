@@ -1,4 +1,4 @@
-import { resolveMessages } from "@nexus/i18n";
+import { loadCatalog, resolveMessages } from "@nexus/i18n";
 import { PUBLIC_ENQUIRY_FORM, TENANT, mockDb } from "@nexus/mocks";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ describe("PublicEnquiry", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Riverside School" }),
     ).toBeVisible();
-    expect(screen.getByText("प्रवेश पूछताछ")).toBeVisible();
+    expect(await screen.findByText("प्रवेश पूछताछ")).toBeVisible();
     expect(document.documentElement.lang).toBe("hi-IN");
     expect(document.documentElement.dir).toBe("ltr");
     expect(localStorage.getItem(`${PUBLIC_LOCALE_KEY_PREFIX}${RIVERSIDE}`)).toBeNull();
@@ -62,7 +62,7 @@ describe("PublicEnquiry", () => {
   it("opens Apex in Tamil by default with a Language select", async () => {
     renderApp(`/apply/${APEX}`, { modules: MODULES });
     expect(await screen.findByRole("heading", { level: 1, name: "Apex Coaching" })).toBeVisible();
-    expect(screen.getByText("சேர்க்கை விசாரணை")).toBeVisible();
+    expect(await screen.findByText("சேர்க்கை விசாரணை")).toBeVisible();
     expect(screen.getByRole("button", { name: "விசாரணையை அனுப்பு" })).toBeVisible();
     expect(document.documentElement.lang).toBe("ta-IN");
     expect(document.documentElement.dir).toBe("ltr");
@@ -105,6 +105,33 @@ describe("PublicEnquiry", () => {
     expect(await screen.findByRole("button", { name: "पूछताछ भेजें" })).toBeVisible();
     expect(localStorage.getItem(`${PUBLIC_LOCALE_KEY_PREFIX}${RIVERSIDE}`)).toBe("hi-IN");
   });
+
+  it.each([
+    [RIVERSIDE, "hi-IN", "भाषा", "en-GB", "पूछताछ भेजें"],
+    [APEX, "ta-IN", "மொழி", "en-IN", "விசாரணையை அனுப்பு"],
+  ])(
+    "switches the loaded form %s back to its default language while offline",
+    async (formId, locale, label, englishLocale, submit) => {
+      const connection = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+      try {
+        renderApp(`/apply/${formId}`, { modules: MODULES });
+        const select = await screen.findByLabelText(label);
+        connection.mockReturnValue(false);
+        act(() => {
+          window.dispatchEvent(new Event("offline"));
+        });
+        fireEvent.change(select, { target: { value: englishLocale } });
+        expect(await screen.findByRole("button", { name: "Send enquiry" })).toBeDisabled();
+        fireEvent.change(screen.getByLabelText("Language"), { target: { value: locale } });
+        expect(await screen.findByRole("button", { name: submit })).toBeDisabled();
+      } finally {
+        connection.mockRestore();
+        act(() => {
+          window.dispatchEvent(new Event("online"));
+        });
+      }
+    },
+  );
 
   it("falls back to the institution default when a saved locale is unsupported", async () => {
     localStorage.setItem(`${PUBLIC_LOCALE_KEY_PREFIX}${RIVERSIDE}`, "ta-IN");
@@ -201,7 +228,8 @@ describe("PublicEnquiry", () => {
     expect(mockDb.enquiries).toHaveLength(before);
   });
 
-  it("provides Hindi and Tamil translations for public enquiry messages (D42)", () => {
+  it("provides Hindi and Tamil translations for public enquiry messages (D42)", async () => {
+    await Promise.all([loadCatalog("hi"), loadCatalog("ta")]);
     const hi = resolveMessages({ locale: "hi-IN" });
     const ta = resolveMessages({ locale: "ta-IN" });
     for (const key of [
