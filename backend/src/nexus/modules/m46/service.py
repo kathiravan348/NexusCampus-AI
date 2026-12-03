@@ -2,10 +2,11 @@
 No model is called: scores are read only (scoring through the M11 gateway comes later). A person reviews every score
 and plans every intervention (A-4).
 
-Visibility is the mock's `m46Access`: `m46.intervention.manage` holders see every tenant learner; everyone else only
-learners enrolled (M13 enrolment: class group and academic year) in course spaces one of their staff profiles active on
-the institution's date (D103) teaches. Guardians and learners hold no M46 permission and get `403` from the guard
-(A-3). Review notes, plans, titles and outcomes are never logged, audited or echoed in errors (V-7)."""
+Visibility is the mock's `m46Access`, counting only staff profiles active on the institution's date (D103):
+`m46.intervention.manage` holders with such a profile see every tenant learner; everyone else only learners enrolled
+(M13 enrolment: class group and academic year) in course spaces one of those profiles teaches. Guardians and learners
+hold no M46 permission and get `403` from the guard (A-3). Review notes, plans, titles and outcomes are never logged,
+audited or echoed in errors (V-7)."""
 
 import json
 from dataclasses import dataclass
@@ -120,8 +121,11 @@ class Access:
 
 
 async def access(auth: Authorized) -> Access:
+    """`m46.intervention.manage` widens the view only for a caller with an active staff profile: risk data never reaches
+    anyone who is not staff today, whatever role a tenant builds (A-3, deny by default)."""
     today = await _today(auth)
-    return Access(auth.grants.has(MANAGE), await _staff_profiles(auth, today), today)
+    staff = await _staff_profiles(auth, today)
+    return Access(auth.grants.has(MANAGE) and bool(staff), staff, today)
 
 
 async def _check_learner(auth: Authorized, view: Access, learner_id: str | None) -> None:

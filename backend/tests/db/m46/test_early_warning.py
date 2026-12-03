@@ -419,7 +419,7 @@ def test_staff_see_only_learners_of_spaces_they_teach_and_families_get_nothing(
             assert get(client, path, learnerId=ANAYA_L).status_code == 404, path
         assert get(client, f"risk-scores/{RS3}").status_code == 404
 
-    for who in (OTHER, NOSTAFF):  # teaches no space; has no staff profile
+    for who in (OTHER, NOSTAFF, LATER):  # teaches no space; no staff profile; manages but is staff only from tomorrow
         as_user(client, kc, who)
         for path in ("engagement", "risk-scores", "interventions"):
             assert items(get(client, path)) == [], (who, path)
@@ -662,7 +662,7 @@ def test_db_checks_grants_and_isolation(m46: Engine, test_db: DbUrls) -> None:
         "UPDATE engagement_snapshots SET learner_id = 'm46-l-rohan' WHERE id = 'm46-es3'",  # same period, both null
     ):
         statement, params = sql if isinstance(sql, tuple) else (sql, {})
-        with pytest.raises((IntegrityError, DBAPIError)), m46.begin() as conn:
+        with pytest.raises(IntegrityError), m46.begin() as conn:
             conn.execute(text(statement), params)
 
     app = create_engine(test_db.app_url)

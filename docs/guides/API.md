@@ -853,7 +853,7 @@ Missing authentication returns `401`. Missing permission or entitlement returns 
 
 ## Learning analytics & early warning (M46) — real backend (NEX-290; mock NEX-224, NEX-277, NEX-237)
 
-Paths are relative to `/api/v1`. Every route requires M46 to be enabled and `m46.risk.read`. Lists accept `page` and `pageSize` and are ordered by `id`. No route calls an AI model: scores are read only. A viewer sees learners enrolled (class group and academic year) in course spaces where one of their staff profiles active on the institution's date teaches; `m46.intervention.manage` holders see every tenant learner. Families and learners hold no M46 permission and never receive risk data (A-3). Review notes, plans, titles and outcomes are personal data: never echoed in errors, logged or audited.
+Paths are relative to `/api/v1`. Every route requires M46 to be enabled and `m46.risk.read`. Lists accept `page` and `pageSize` and are ordered by `id`. No route calls an AI model: scores are read only. A viewer sees learners enrolled (class group and academic year) in course spaces where one of their staff profiles active on the institution's date teaches; `m46.intervention.manage` holders with such an active staff profile see every tenant learner; nobody without one sees any risk data. Families and learners hold no M46 permission and never receive risk data (A-3). Review notes, plans, titles and outcomes are personal data: never echoed in errors, logged or audited.
 
 | Method and path | Request and response |
 |---|---|
