@@ -106,7 +106,8 @@
 | NEX-312 | M45 credential writes data: issue, revoke, share credentials (contracts, mocks, hooks; D95, D109, D111) — split from NEX-292 | B | done | Claude | 311 |
 | NEX-293 | Screens: M39 circulation desk writes — issue, return, renew, holds (D94, D112) | C | done | Claude | 291, 312 |
 | NEX-313 | Screens: M40 doubts and plan sharing writes (D112) — split from NEX-293 | C | planned | — | 308, 293 |
-| NEX-314 | Screens: M41 purchases and bookings writes, offline booking (D112) — split from NEX-293 | C | draft | — | 309, 313 |
+| NEX-314 | Screens: M41 purchases and bookings writes, offline booking (D112) — split from NEX-293 | C | planned | — | 309, 313 |
+| NEX-318 | i18n bundle: load languages on demand, keep descriptions out of the entry chunk (D113) | C | planned | — | — |
 | NEX-294 | Screens: M42 registrar decisions and path-advice review (D95, D112) | C | draft | — | 292, 314 |
 | NEX-315 | Screens: M43 store publish, archive, coupons, refunds (D112) — split from NEX-294 | C | draft | — | 310, 294 |
 | NEX-316 | Screens: M44 survey view and answering for learners, families and staff, offline (D112) — split from NEX-294 | C | draft | — | 311, 315 |
