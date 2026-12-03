@@ -5456,6 +5456,10 @@
     "valid": true
   },
   {
+    "text": "Mark as reviewed",
+    "valid": true
+  },
+  {
     "text": "Mark attendance",
     "valid": true
   },
@@ -8260,6 +8264,10 @@
     "valid": true
   },
   {
+    "text": "Reject this request? The learner will see it was not accepted.",
+    "valid": true
+  },
+  {
     "text": "Rejected",
     "valid": true
   },
@@ -10220,6 +10228,14 @@
     "valid": true
   },
   {
+    "text": "This advice is already reviewed.",
+    "valid": true
+  },
+  {
+    "text": "This advice was made by AI. Mark it as reviewed by you?",
+    "valid": true
+  },
+  {
     "text": "This answer is already checked.",
     "valid": true
   },
@@ -10357,6 +10373,10 @@
   },
   {
     "text": "This replaces the existing seat assignments for this paper.",
+    "valid": true
+  },
+  {
+    "text": "This request changed or its window is not open. Refresh and try again.",
     "valid": true
   },
   {
@@ -11405,6 +11425,10 @@
   },
   {
     "text": "Yes, discard",
+    "valid": true
+  },
+  {
+    "text": "Yes, reject",
     "valid": true
   },
   {
@@ -15252,6 +15276,10 @@
     "valid": true
   },
   {
+    "text": "इस सलाह की समीक्षा पहले ही हो चुकी है।",
+    "valid": true
+  },
+  {
     "text": "इस सहयोगी से अभी कोई बिक्री नहीं।",
     "valid": true
   },
@@ -16717,6 +16745,10 @@
   },
   {
     "text": "क्या इस विद्यार्थी की पहचान को सत्यापित नहीं के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह अनुरोध अस्वीकार करें? शिक्षार्थी देखेगा कि इसे स्वीकार नहीं किया गया।",
     "valid": true
   },
   {
@@ -19400,6 +19432,10 @@
     "valid": true
   },
   {
+    "text": "प्रतीक्षा सूची में रखें",
+    "valid": true
+  },
+  {
     "text": "प्रतीक्षारत",
     "valid": true
   },
@@ -20700,6 +20736,10 @@
     "valid": true
   },
   {
+    "text": "यह अनुरोध बदल गया है या इसकी अवधि खुली नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह अनुरोध मान्य नहीं है। अपने विकल्प जाँचें और फिर से कोशिश करें।",
     "valid": true
   },
@@ -20893,6 +20933,10 @@
   },
   {
     "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह सलाह AI ने बनाई है। क्या इसे आपके द्वारा समीक्षित चिह्नित करें?",
     "valid": true
   },
   {
@@ -22768,6 +22812,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षित चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "समुदाय",
     "valid": true
   },
@@ -23597,6 +23645,10 @@
   },
   {
     "text": "हाँ या नहीं",
+    "valid": true
+  },
+  {
+    "text": "हाँ, अस्वीकार करें",
     "valid": true
   },
   {
@@ -24812,6 +24864,14 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆலோசனை ஏற்கெனவே மதிப்பாய்வு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆலோசனையை AI உருவாக்கியது. நீங்கள் மதிப்பாய்வு செய்ததாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த இடர் மதிப்பெண்ணுடன் இணை",
     "valid": true
   },
@@ -25132,11 +25192,19 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோரிக்கை மாறியது அல்லது அதன் காலம் திறக்கப்படவில்லை. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை மூடப்பட்டது.",
     "valid": true
   },
   {
     "text": "இந்தக் கோரிக்கைக்கு அந்தப் படி அனுமதிக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கையை நிராகரிக்கவா? அது ஏற்கப்படவில்லை என்பதைக் கற்பவர் பார்ப்பார்.",
     "valid": true
   },
   {
@@ -27533,6 +27601,10 @@
   },
   {
     "text": "காத்திருப்புப் பட்டியலில்",
+    "valid": true
+  },
+  {
+    "text": "காத்திருப்புப் பட்டியலில் வை",
     "valid": true
   },
   {
@@ -32041,6 +32113,10 @@
   },
   {
     "text": "மதிப்பாய்வு செய்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வு செய்ததாகக் குறி",
     "valid": true
   },
   {

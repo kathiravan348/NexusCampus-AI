@@ -2,6 +2,7 @@ import type { RegistrationWindow } from "@nexus/contracts";
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   useElectiveRegistrations,
+  useMe,
   useRegistrationWindows,
   useSubjectOfferings,
 } from "@nexus/services";
@@ -11,6 +12,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { usePlanLearnerName } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
+import { RegistrationDecision } from "./RegistrationDecision";
 import { useCredits, useSubjectName } from "./RequirementList";
 
 const WINDOW_TONE = { draft: "neutral", open: "success", closed: "info" } as const;
@@ -28,7 +30,15 @@ function useTime() {
   return (instant: string) => formatDateTime(instant, { locale: safe, timeZone });
 }
 
-/** Elective requests of one window: learner, status, choices by priority, who decided and when. */
+/** Registrars with `m42.registration.decide` decide requests and review AI advice (NEX-292); a teacher only reads. */
+export function useCanDecide(): boolean {
+  return useMe().data?.permissions.includes("m42.registration.decide") ?? false;
+}
+
+/**
+ * Elective requests of one window: learner, status, choices by priority, who decided and when. A registrar decides a
+ * submitted or waitlisted request in an open or closed window, never in a draft one.
+ */
 function WindowRequests({ win }: { win: RegistrationWindow }) {
   const t = useText();
   const time = useTime();
@@ -37,6 +47,7 @@ function WindowRequests({ win }: { win: RegistrationWindow }) {
   const subjectName = useSubjectName();
   const learnerName = usePlanLearnerName();
   const staffName = useStaffName();
+  const canDecide = useCanDecide() && win.status !== "draft";
   const choiceName = (offeringId: string) => {
     const offering = offerings.data?.items.find((row) => row.id === offeringId);
     return offering ? subjectName(offering.subjectId) : t("m42.subjects.unknown");
@@ -72,6 +83,9 @@ function WindowRequests({ win }: { win: RegistrationWindow }) {
                 time: time(row.decidedAt),
               })}
             </p>
+          )}
+          {canDecide && (row.status === "submitted" || row.status === "waitlisted") && (
+            <RegistrationDecision registration={row} />
           )}
         </li>
       ))}

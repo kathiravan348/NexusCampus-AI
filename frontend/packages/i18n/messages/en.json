@@ -12723,6 +12723,58 @@
     "message": "Warnings",
     "description": "Accessible name of the warnings in AI path advice."
   },
+  "m42.action.saving": {
+    "message": "Saving…",
+    "description": "Shown on a registrar button while the change is being saved."
+  },
+  "m42.action.offline": {
+    "message": "Connect to save this change.",
+    "description": "Shown under a registrar write that needs a connection."
+  },
+  "m42.action.failed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a registrar change fails for an unknown reason."
+  },
+  "m42.decision.label": {
+    "message": "Decision",
+    "description": "Accessible name of the group of decision buttons on an elective request."
+  },
+  "m42.decision.confirm": {
+    "message": "Confirm",
+    "description": "Button that confirms a learner's elective request."
+  },
+  "m42.decision.waitlist": {
+    "message": "Waitlist",
+    "description": "Button that puts an elective request on the waiting list."
+  },
+  "m42.decision.reject": {
+    "message": "Reject",
+    "description": "Button that starts rejecting an elective request."
+  },
+  "m42.decision.rejectConfirm": {
+    "message": "Reject this request? The learner will see it was not accepted.",
+    "description": "Question before an elective request is rejected."
+  },
+  "m42.decision.rejectYes": {
+    "message": "Yes, reject",
+    "description": "Button that confirms rejecting an elective request."
+  },
+  "m42.decision.conflict": {
+    "message": "This request changed or its window is not open. Refresh and try again.",
+    "description": "Error when a request can no longer be decided."
+  },
+  "m42.advice.review": {
+    "message": "Mark as reviewed",
+    "description": "Button that marks AI path advice as reviewed by an advisor."
+  },
+  "m42.advice.reviewConfirm": {
+    "message": "This advice was made by AI. Mark it as reviewed by you?",
+    "description": "Question before AI path advice is marked as reviewed."
+  },
+  "m42.advice.conflict": {
+    "message": "This advice is already reviewed.",
+    "description": "Error when the advice was reviewed meanwhile."
+  },
   "m43.permission.storeRead": {
     "message": "View the academy store",
     "description": "Permission description: View the academy store catalogue."
