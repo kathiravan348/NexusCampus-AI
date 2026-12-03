@@ -99,7 +99,7 @@
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | done | Claude | 283, 284, 305 |
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | planned | — | 246 |
 | NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | planned | — | 291 |
-| NEX-309 | Write contracts + mocks: M41 bookings and purchases — split from NEX-291 (D106) | B | draft | — | 308 |
+| NEX-309 | M41 bookings and purchases data: record pack purchases, book (offline) and cancel sessions (contracts, mocks, hooks; staff only, D106, D108) | B | planned | — | 308 |
 | NEX-292 | Write contracts + mocks: M42 registration decisions, M43 publish and refunds, M44 answering surveys, M45 issue / revoke / share (D95) | B | draft | — | 309 |
 | NEX-293 | Screens: M39–M41 writes (D94) | C | draft | — | 291, 308, 309 |
 | NEX-294 | Screens: M42–M45 writes, learner / family survey view (D95) | C | draft | — | 292, 293 |
