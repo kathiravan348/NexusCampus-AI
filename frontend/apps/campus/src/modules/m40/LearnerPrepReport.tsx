@@ -4,6 +4,8 @@ import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LearnerPicker, LoadState, readFailed } from "../m35/MasteryList";
 import { useCalendarDate } from "../m38/SupportPlanList";
+import { useCanAnswer } from "./DoubtList";
+import { PlanShareButton } from "./PlanShareButton";
 
 const card = "space-y-2 rounded-md border border-border-default p-3";
 
@@ -17,6 +19,7 @@ export function LearnerPrepReport() {
   const reports = useParentReports();
   const series = useTestSeries();
   const outcomes = useOutcomes();
+  const canShare = useCanAnswer();
 
   if (readFailed(plans) || readFailed(reports))
     return (
@@ -78,6 +81,7 @@ export function LearnerPrepReport() {
                       );
                     })}
                   </ul>
+                  {canShare && plan.status === "draft" && <PlanShareButton planId={plan.id} />}
                 </article>
               ))}
             {!plans.data.items.some((plan) => plan.learnerId === learnerId) && (

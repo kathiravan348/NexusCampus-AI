@@ -332,6 +332,14 @@
     "valid": true
   },
   {
+    "text": "4000 अक्षरों तक का उत्तर लिखें।",
+    "valid": true
+  },
+  {
+    "text": "4000 எழுத்துகள் வரை பதில் எழுதவும்.",
+    "valid": true
+  },
+  {
     "text": "A class group with this code already exists for this academic year.",
     "valid": true
   },
@@ -2280,11 +2288,19 @@
     "valid": true
   },
   {
+    "text": "Close doubt",
+    "valid": true
+  },
+  {
     "text": "Close menu",
     "valid": true
   },
   {
     "text": "Close notification",
+    "valid": true
+  },
+  {
+    "text": "Close this doubt? No more answers can be added.",
     "valid": true
   },
   {
@@ -5377,6 +5393,10 @@
   },
   {
     "text": "Mark all present",
+    "valid": true
+  },
+  {
+    "text": "Mark as checked",
     "valid": true
   },
   {
@@ -9020,6 +9040,10 @@
     "valid": true
   },
   {
+    "text": "Send answer",
+    "valid": true
+  },
+  {
     "text": "Send enquiry",
     "valid": true
   },
@@ -9117,6 +9141,10 @@
   },
   {
     "text": "Share photos and videos of this child?",
+    "valid": true
+  },
+  {
+    "text": "Share plan",
     "valid": true
   },
   {
@@ -10088,6 +10116,10 @@
     "valid": true
   },
   {
+    "text": "This answer is already checked.",
+    "valid": true
+  },
+  {
     "text": "This assessment is closed and can no longer be edited.",
     "valid": true
   },
@@ -10117,6 +10149,10 @@
   },
   {
     "text": "This discussion thread is not available.",
+    "valid": true
+  },
+  {
+    "text": "This doubt changed. Refresh and try again.",
     "valid": true
   },
   {
@@ -10192,7 +10228,15 @@
     "valid": true
   },
   {
+    "text": "This plan is already shared.",
+    "valid": true
+  },
+  {
     "text": "This plan is not active.",
+    "valid": true
+  },
+  {
+    "text": "This plan was made by AI. Share it with the learner?",
     "valid": true
   },
   {
@@ -11184,6 +11228,10 @@
     "valid": true
   },
   {
+    "text": "Write an answer of up to 4000 characters.",
+    "valid": true
+  },
+  {
     "text": "Write your reply…",
     "valid": true
   },
@@ -11336,7 +11384,15 @@
     "valid": true
   },
   {
+    "text": "Your answer",
+    "valid": true
+  },
+  {
     "text": "Your answer could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Your answer is sent.",
     "valid": true
   },
   {
@@ -14372,7 +14428,15 @@
     "valid": true
   },
   {
+    "text": "आपका उत्तर",
+    "valid": true
+  },
+  {
     "text": "आपका उत्तर पोस्ट नहीं हो सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "आपका उत्तर भेज दिया गया।",
     "valid": true
   },
   {
@@ -16508,6 +16572,10 @@
     "valid": true
   },
   {
+    "text": "क्या यह संदेह बंद करें? इसके बाद कोई उत्तर नहीं जोड़ा जा सकेगा।",
+    "valid": true
+  },
+  {
     "text": "क्या सुरक्षित करती है",
     "valid": true
   },
@@ -17085,6 +17153,10 @@
   },
   {
     "text": "जाँच नहीं हुई",
+    "valid": true
+  },
+  {
+    "text": "जाँचा गया चिह्नित करें",
     "valid": true
   },
   {
@@ -20460,6 +20532,10 @@
     "valid": true
   },
   {
+    "text": "यह उत्तर पहले ही जाँचा जा चुका है।",
+    "valid": true
+  },
+  {
     "text": "यह उधार बदल गया है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -20576,6 +20652,14 @@
     "valid": true
   },
   {
+    "text": "यह योजना AI ने बनाई है। क्या इसे शिक्षार्थी के साथ साझा करें?",
+    "valid": true
+  },
+  {
+    "text": "यह योजना पहले ही साझा की जा चुकी है।",
+    "valid": true
+  },
+  {
     "text": "यह योजना सक्रिय नहीं है।",
     "valid": true
   },
@@ -20585,6 +20669,10 @@
   },
   {
     "text": "यह शिक्षार्थी रिकॉर्ड मौजूद नहीं है या आपकी पहुँच से बाहर है।",
+    "valid": true
+  },
+  {
+    "text": "यह संदेह बदल गया है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -20677,6 +20765,10 @@
   },
   {
     "text": "योजना खोलें",
+    "valid": true
+  },
+  {
+    "text": "योजना साझा करें",
     "valid": true
   },
   {
@@ -21825,6 +21917,10 @@
   },
   {
     "text": "संदेशों पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "संदेह बंद करें",
     "valid": true
   },
   {
@@ -24504,6 +24600,14 @@
     "valid": true
   },
   {
+    "text": "இந்த ஐயத்தை மூடவா? பின்னர் பதில்களைச் சேர்க்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஐயம் மாறியுள்ளது. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஒப்படைப்பு இன்னும் தொடங்கவில்லை.",
     "valid": true
   },
@@ -24812,6 +24916,14 @@
     "valid": true
   },
   {
+    "text": "இந்தத் திட்டத்தை AI உருவாக்கியது. கற்பவருடன் பகிரவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் திட்டம் ஏற்கெனவே பகிரப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் திட்டம் செயலில் இல்லை.",
     "valid": true
   },
@@ -24873,6 +24985,10 @@
   },
   {
     "text": "இந்தப் பணிக்குச் சரிபார்ப்புச் சிக்கல்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதில் ஏற்கெனவே சரிபார்க்கப்பட்டது.",
     "valid": true
   },
   {
@@ -25676,6 +25792,14 @@
     "valid": true
   },
   {
+    "text": "உங்கள் பதில்",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதில் அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பதில் சேமிக்கப்பட்டது.",
     "valid": true
   },
@@ -26197,6 +26321,10 @@
   },
   {
     "text": "ஏற்றுமதிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஐயத்தை மூடு",
     "valid": true
   },
   {
@@ -27796,6 +27924,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்க்கப்பட்டதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "சரிபார்க்கப்பட்டது",
     "valid": true
   },
@@ -28833,6 +28965,10 @@
   },
   {
     "text": "திட்டத்தைத் திற",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தைப் பகிர்",
     "valid": true
   },
   {
@@ -30493,6 +30629,10 @@
   },
   {
     "text": "பதிலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "பதிலை அனுப்பு",
     "valid": true
   },
   {

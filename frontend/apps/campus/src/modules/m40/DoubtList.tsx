@@ -1,45 +1,88 @@
-import { DoubtStatusSchema, type DoubtStatus } from "@nexus/contracts";
+import { DoubtStatusSchema, type Doubt, type DoubtStatus } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useDoubtAnswers, useDoubts } from "@nexus/services";
+import {
+  useCloseDoubt,
+  useDoubtAnswers,
+  useDoubts,
+  useMe,
+  useVerifyDoubtAnswer,
+} from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
+import { CirculationActionButton } from "../m39/CirculationActionButton";
+import { DoubtAnswerForm } from "./DoubtAnswerForm";
 
-/** Answers to one doubt: AI answers are labelled and cite their sources (A-5); staff answers say so. */
-function DoubtAnswers({ doubtId }: { doubtId: string }) {
+/** Teachers with `m40.doubt.answer` answer, check and close doubts and share plans (NEX-308). */
+export function useCanAnswer(): boolean {
+  return useMe().data?.permissions.includes("m40.doubt.answer") ?? false;
+}
+
+/**
+ * Answers to one doubt: AI answers are labelled and cite their sources (A-5); staff answers say so. A teacher marks
+ * an AI answer as checked, adds an answer and closes the doubt; a closed doubt has no write buttons.
+ */
+function DoubtAnswers({ doubt }: { doubt: Doubt }) {
   const t = useText();
+  const doubtId = doubt.id;
   const answers = useDoubtAnswers(doubtId);
+  const canWrite = useCanAnswer() && doubt.status !== "closed";
+  const verify = useVerifyDoubtAnswer();
+  const close = useCloseDoubt();
   if (!answers.data || readFailed(answers))
     return <LoadState {...(answers.isError && { retry: answers.refetch })} />;
-  if (answers.data.items.length === 0) return <p>{t("m40.answers.empty")}</p>;
   return (
-    <ul aria-label={t("m40.answers.label")} className="space-y-2">
-      {answers.data.items.map((answer) => (
-        <li key={answer.id} className="space-y-1 rounded-md bg-bg-raised p-3">
-          <div className="flex flex-wrap gap-2">
-            <Badge tone={answer.aiGenerated ? "info" : "neutral"}>
-              {t(answer.aiGenerated ? "m40.answers.ai" : "m40.answers.staff")}
-            </Badge>
-            {answer.verifiedByStaffProfileId && (
-              <Badge tone="success">{t("m40.answers.verified")}</Badge>
-            )}
-          </div>
-          <p className="whitespace-pre-wrap break-words">{answer.text}</p>
-          {answer.sources.length > 0 && (
-            <div className="text-body-sm text-text-secondary">
-              <p>{t("m40.answers.sources")}</p>
-              <ul className="list-disc ps-5">
-                {answer.sources.map((source) => (
-                  <li key={source.recordId}>{source.label}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-3">
+      {answers.data.items.length === 0 ? (
+        <p>{t("m40.answers.empty")}</p>
+      ) : (
+        <ul aria-label={t("m40.answers.label")} className="space-y-2">
+          {answers.data.items.map((answer) => (
+            <li key={answer.id} className="space-y-1 rounded-md bg-bg-raised p-3">
+              <div className="flex flex-wrap gap-2">
+                <Badge tone={answer.aiGenerated ? "info" : "neutral"}>
+                  {t(answer.aiGenerated ? "m40.answers.ai" : "m40.answers.staff")}
+                </Badge>
+                {answer.verifiedByStaffProfileId && (
+                  <Badge tone="success">{t("m40.answers.verified")}</Badge>
+                )}
+              </div>
+              <p className="whitespace-pre-wrap break-words">{answer.text}</p>
+              {answer.sources.length > 0 && (
+                <div className="text-body-sm text-text-secondary">
+                  <p>{t("m40.answers.sources")}</p>
+                  <ul className="list-disc ps-5">
+                    {answer.sources.map((source) => (
+                      <li key={source.recordId}>{source.label}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {canWrite && answer.aiGenerated && !answer.verifiedByStaffProfileId && (
+                <CirculationActionButton
+                  label={t("m40.answer.verify")}
+                  conflict="m40.answer.conflict"
+                  run={() => verify.mutateAsync({ doubtId, answerId: answer.id })}
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {canWrite && (
+        <>
+          <DoubtAnswerForm doubtId={doubtId} />
+          <CirculationActionButton
+            label={t("m40.doubt.close")}
+            confirm={t("m40.doubt.closeConfirm")}
+            conflict="m40.doubt.conflict"
+            run={() => close.mutateAsync({ doubtId })}
+          />
+        </>
+      )}
+    </div>
   );
 }
 
@@ -101,7 +144,7 @@ export function DoubtList() {
               >
                 {t(openId === row.id ? "m40.doubts.hide" : "m40.doubts.open")}
               </Button>
-              {openId === row.id && <DoubtAnswers doubtId={row.id} />}
+              {openId === row.id && <DoubtAnswers doubt={row} />}
             </li>
           ))}
         </ul>
