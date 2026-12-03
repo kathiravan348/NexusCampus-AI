@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { VitePWA } from "vite-plugin-pwa";
 import { brand } from "../../../brand.config";
 import tailwindcss from "@tailwindcss/vite";
+import { englishCatalogPlugin } from "../../packages/i18n/vite/english-catalog";
 import { nexusAliases } from "../../vite.aliases";
 
 const appDir = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "real") process.env["VITE_DATA_MODE"] ??= "real";
   return {
     plugins: [
+      englishCatalogPlugin(),
       tailwindcss(),
       react(),
       VitePWA({
@@ -60,9 +62,6 @@ export default defineConfig(({ mode }) => {
           // The MSW worker is a dev/demo tool, never part of the precache (mock builds import it instead).
           globIgnores: ["**/mockServiceWorker.js"],
           rollupFormat: "iife",
-          // The entry chunk must stay precached for offline use (O-1); it carries every locale's texts until they
-          // load per locale (NEX-318). 3 MiB, up from the 2 MiB default (NEX-293).
-          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         },
       }),
     ],

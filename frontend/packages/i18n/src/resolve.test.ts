@@ -1,7 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { SOURCE_MESSAGES, baseLanguage, resolveMessages, type MissingMessage } from "./resolve";
+import { loadCatalog } from "./catalogs";
 
 describe("resolveMessages", () => {
+  beforeAll(async () => {
+    await Promise.all([loadCatalog("hi"), loadCatalog("ta")]);
+  });
+
   it("returns English source messages by default", () => {
     expect(resolveMessages({ locale: "en" })).toEqual(SOURCE_MESSAGES);
   });

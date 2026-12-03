@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import hi from "../messages/hi.json";
 import ta from "../messages/ta.json";
-import { INSTITUTION_TYPES, LOCALE_CATALOGS, MESSAGE_KEYS, TERMINOLOGY } from "./resolve";
+import { hasTranslationCatalog } from "./catalogs";
+import { INSTITUTION_TYPES, MESSAGE_KEYS, TERMINOLOGY } from "./resolve";
 
 const KEY_PATTERN = /^(common|term|[mp]\d{2})\.[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)*$/;
 
@@ -62,7 +63,7 @@ describe("message keys", () => {
   });
 
   it("ship exactly the default languages English, Hindi and Tamil (D42)", () => {
-    expect(Object.keys(LOCALE_CATALOGS).sort()).toEqual(["hi", "ta"]);
+    expect(["en", "hi", "ta"].filter(hasTranslationCatalog)).toEqual(["hi", "ta"]);
     expect(Object.keys(TERMINOLOGY).sort()).toEqual(["en", "hi", "ta"]);
   });
 
@@ -81,7 +82,8 @@ describe("message keys", () => {
   it("are valid ICU messages in every catalogue", () => {
     const catalogs: Record<string, Record<string, string | undefined>> = {
       en: Object.fromEntries(MESSAGE_KEYS.map((k) => [k, en[k].message])),
-      ...LOCALE_CATALOGS,
+      hi,
+      ta,
     };
     for (const [locale, messages] of Object.entries(catalogs)) {
       const errors: string[] = [];

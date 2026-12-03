@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { explainMessage, formatMessagePreview, MESSAGE_LAYERS } from "./layers";
 import { resolveMessages } from "./resolve";
+import { loadCatalog } from "./catalogs";
 
 describe("explainMessage", () => {
+  beforeAll(async () => {
+    await loadCatalog("ta");
+  });
+
   it("explains all 5 layers and picks the highest non-null winner", () => {
     const base = explainMessage("term.learner", { locale: "en-US" });
     expect(MESSAGE_LAYERS).toEqual(["platform", "terminology", "group", "institution", "campus"]);

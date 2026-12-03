@@ -52,6 +52,9 @@ describe("KeyEditor", () => {
   it("renders layer breakdown, live ICU preview, and blocks saving invalid ICU", async () => {
     renderEditor({ key: "common.syncPending" });
     expect(await screen.findByText("Resolution layers")).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Sync status: number of changes saved on this device/),
+    ).toBeVisible();
     expect(screen.getByTestId("m04-preview-output")).toHaveTextContent("3 changes waiting to sync");
 
     const textarea = screen.getByLabelText("Institution override");
