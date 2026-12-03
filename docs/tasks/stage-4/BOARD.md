@@ -117,7 +117,7 @@
 | NEX-296 | Build: DB + API for M41 session courses: catalogue, packs, purchases, sessions, bookings (D117) | D | done | Codex | 319, 309 |
 | NEX-320 | Build: DB + API for M43 store, demo payment provider (D87 rule 1) — split from NEX-296 (D117) | D | planned | — | 296, 310 |
 | NEX-297 | Build: DB + API for M42 higher-ed: requirements, windows, electives, audits, theses, path advice (D119) | D | planned | — | 320, 292 |
-| NEX-321 | Build: DB + API for M44 surveys: surveys, questions, anonymous responses (offline answering) — split from NEX-297 (D119) | D | draft | — | 297, 311 |
+| NEX-321 | Build: DB + API for M44 surveys: surveys, questions, anonymous responses (offline answering) — split from NEX-297 (D119, D120) | D | planned | — | 297, 311 |
 | NEX-322 | Build: DB + API for M45 credentials: issue, revoke, share, public check (signing keys in OpenBao) — split from NEX-297 (D119) | D | draft | — | 321, 312 |
 | NEX-298 | Stage 4 demo seed: M29–M46, M91 rows from the fixtures | D | draft | — | 280–290, 295–297, 303, 319–322 |
 | NEX-299 | Stage 4 contract parity: API responses match the frozen contracts | D | draft | — | 298 |
