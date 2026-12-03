@@ -1,6 +1,5 @@
 import { TENANT } from "@nexus/mocks";
 import { createNexusQueryClient, setMockScenario } from "@nexus/services";
-import { useIsRestoring } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
@@ -9,27 +8,6 @@ import { AppProviders } from "../../App";
 import { MODULES } from "../../app/modules";
 import { withInstitutionLocale, freshDb, persona, renderApp, signInAs } from "../../test/renderApp";
 import { TextStudioPage } from "./TextStudioPage";
-
-function CacheRestoreStatus() {
-  return useIsRestoring() ? null : <span>Query cache restored</span>;
-}
-
-async function renderStudioDirectly(scenario: "error" | null = null) {
-  signInAs(persona(TENANT.northbridge, "admin"));
-  const db = freshDb();
-  const createClient = () => createNexusQueryClient({ defaultOptions: { queries: { retry: false } } });
-  const withProviders = (content: ReactNode) => (
-    <AppProviders db={db} createClient={createClient}>
-      <MemoryRouter>{content}</MemoryRouter>
-    </AppProviders>
-  );
-  const view = render(withProviders(<CacheRestoreStatus />));
-  await within(view.container).findByText("Query cache restored");
-  // Boot the app normally so a simulated studio failure only starts once its providers are ready.
-  setMockScenario(scenario);
-  view.rerender(withProviders(<TextStudioPage />));
-  return view;
-}
 
 describe("TextStudioPage (M04)", () => {
   afterEach(() => {
@@ -150,7 +128,16 @@ describe("TextStudioPage (M04)", () => {
 
   it("supports L1 offline reading with disabled writes and recovers from error state", async () => {
     const spy = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
-    const offlineView = await renderStudioDirectly();
+    signInAs(persona(TENANT.northbridge, "admin"));
+    const db = freshDb();
+    const client = createNexusQueryClient({ defaultOptions: { queries: { retry: false } } });
+    const createClient = () => client;
+    const withProviders = (content: ReactNode) => (
+      <AppProviders db={db} createClient={createClient}>
+        <MemoryRouter>{content}</MemoryRouter>
+      </AppProviders>
+    );
+    const view = render(withProviders(<TextStudioPage />));
     expect(
       await screen.findByRole("heading", { level: 1, name: "Text & language studio" }),
     ).toBeInTheDocument();
@@ -169,9 +156,11 @@ describe("TextStudioPage (M04)", () => {
     act(() => {
       window.dispatchEvent(new Event("online"));
     });
-    offlineView.unmount();
-
-    const retryView = await renderStudioDirectly("error");
+    // Reopen the studio with a cold query cache while keeping the app providers mounted.
+    view.rerender(withProviders(null));
+    client.removeQueries({ type: "inactive" });
+    setMockScenario("error");
+    view.rerender(withProviders(<TextStudioPage />));
     expect(
       await screen.findByRole("heading", { name: "Could not load text overrides." }),
     ).toBeInTheDocument();
@@ -185,6 +174,6 @@ describe("TextStudioPage (M04)", () => {
     expect(
       (await within(recoveredTable).findAllByRole("button", { name: "Edit" })).length,
     ).toBeGreaterThan(0);
-    retryView.unmount();
+    view.unmount();
   });
 });
