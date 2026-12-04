@@ -49,6 +49,7 @@ class ObjectStore(Protocol):
     def new_key(self, tenant_id: str, module: str) -> str: ...
     def presign_upload(self, tenant_id: str, key: str, content_type: str, size_bytes: int) -> UploadLink: ...
     def presign_fetch(self, tenant_id: str, key: str, content_type: str, download_name: str) -> FetchLink: ...
+    def promote(self, tenant_id: str, src_key: str) -> str: ...
     def stat(self, tenant_id: str, key: str) -> ObjectStat | None: ...
     def sha256(self, tenant_id: str, key: str) -> str: ...
     def delete(self, tenant_id: str, key: str) -> None: ...
@@ -192,6 +193,20 @@ class S3Store(_Store):
                 raise
         return ObjectStat(response["ContentLength"], response.get("ContentType", "application/octet-stream"))
 
+    def promote(self, tenant_id: str, src_key: str) -> str:
+        _check_key(tenant_id, src_key)
+        key = self.new_key(tenant_id, src_key.split("/")[2])
+        with _storage_errors():
+            try:
+                self._client.copy_object(
+                    Bucket=self._bucket, Key=key, CopySource={"Bucket": self._bucket, "Key": src_key}
+                )
+            except ClientError as exc:
+                if exc.response["Error"]["Code"] in _MISSING_OBJECT:
+                    raise _not_found() from None
+                raise
+        return key
+
     def sha256(self, tenant_id: str, key: str) -> str:
         _check_key(tenant_id, key)
         digest = hashlib.sha256()
@@ -255,6 +270,14 @@ class FakeStore(_Store):
         _check_key(tenant_id, key)
         _check_content_type(content_type)
         self._objects[key] = (data, content_type)
+
+    def promote(self, tenant_id: str, src_key: str) -> str:
+        _check_key(tenant_id, src_key)
+        if (obj := self._objects.get(src_key)) is None:
+            raise _not_found()
+        key = self.new_key(tenant_id, src_key.split("/")[2])
+        self._objects[key] = obj
+        return key
 
     def stat(self, tenant_id: str, key: str) -> ObjectStat | None:
         _check_key(tenant_id, key)

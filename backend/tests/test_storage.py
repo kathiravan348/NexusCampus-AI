@@ -9,6 +9,7 @@ from typing import cast
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from botocore.stub import Stubber
 from pydantic import SecretStr, ValidationError
 
 from nexus.core.errors import ApiError
@@ -55,6 +56,7 @@ def test_object_operations_refuse_out_of_scope_keys(store: ObjectStore) -> None:
         store.stat,
         store.sha256,
         store.delete,
+        store.promote,
         lambda tenant, key: store.presign_upload(tenant, key, _CONTENT_TYPE, 1),
         lambda tenant, key: store.presign_fetch(tenant, key, _CONTENT_TYPE, "download.txt"),
     ]
@@ -100,6 +102,39 @@ def test_fake_round_trip(settings: Settings) -> None:
     assert store.stat(_TENANT, key) is None
     with pytest.raises(ApiError, match="The object was not found"):
         store.sha256(_TENANT, key)
+
+
+def test_fake_promotion_preserves_the_snapshot(settings: Settings) -> None:
+    store = FakeStore(settings)
+    source = store.new_key(_TENANT, "m31")
+    with pytest.raises(ApiError, match="The object was not found"):
+        store.promote(_TENANT, source)
+    store.put(_TENANT, source, _CONTENT_TYPE, b"first")
+    final = store.promote(_TENANT, source)
+    assert final.startswith(f"t/{_TENANT}/m31/") and final != source
+    assert store.promote(_TENANT, source) != final
+    store.delete(_TENANT, source)
+    store.put(_TENANT, source, "image/png", b"later")
+    assert store.stat(_TENANT, final) == ObjectStat(5, _CONTENT_TYPE)
+    assert store.sha256(_TENANT, final) == hashlib.sha256(b"first").hexdigest()
+
+
+def test_s3_promotion_uses_a_server_side_copy(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
+    store = S3Store(settings)
+    source, final = store.new_key(_TENANT, "m91"), store.new_key(_TENANT, "m91")
+    monkeypatch.setattr(store, "new_key", lambda tenant, module: final)
+    params = {
+        "Bucket": settings.s3_bucket,
+        "Key": final,
+        "CopySource": {"Bucket": settings.s3_bucket, "Key": source},
+    }
+    with Stubber(store._client) as stub:
+        stub.add_response("copy_object", {}, params)
+        stub.add_client_error("copy_object", service_error_code="NoSuchKey", expected_params=params)
+        assert store.promote(_TENANT, source) == final
+        with pytest.raises(ApiError, match="The object was not found"):
+            store.promote(_TENANT, source)
+        stub.assert_no_pending_responses()
 
 
 def test_sigv4_policy_and_no_sensitive_signing_logs(settings: Settings, caplog: pytest.LogCaptureFixture) -> None:

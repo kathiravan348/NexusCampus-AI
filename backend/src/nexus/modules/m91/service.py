@@ -1,33 +1,18 @@
-"""M91 reads and the guardian media-consent answer as `m91.ts` (NEX-289, D105). Metadata only: no file, storage key or
-URL; no model is called.
+"""M91 metadata reads, portfolio scope and the guardian media-consent answer (D103, D105)."""
 
-A media item's `consentState` is worked out on every read, never stored (D105): `cleared` when at least one learner is
-tagged and every tagged learner's answer is `allowed` with a `granted` `media_sharing` consent of that learner;
-`blocked` when any tagged learner opted out or their linked consent is withdrawn; otherwise `pending` (deny by
-default). An item that is not `cleared` reads as `staff_only`, so a guardian's opt-out hides it from families at once.
+from datetime import UTC, datetime
 
-Staff (`m91.media.read` or `.manage`) see every portfolio; everyone else only `learner_and_family` portfolios of their
-own learner record and the learners they are a guardian of (`family_of`), and in them a media entry only while its item
-is not deleted and `cleared`. Media-consent answers are read and written by a guardian only for learners they hold
-parental responsibility for on the institution's date (D103). Captions and reflections are never logged or audited."""
-
-from datetime import UTC, date, datetime
-from zoneinfo import ZoneInfo
-
-from pydantic import BaseModel, ValidationError
-from pydantic.alias_generators import to_camel
-from sqlalchemy import ColumnElement, Select, and_, case, func, or_, select, true
+from sqlalchemy import ColumnElement, Date, Select, and_, case, cast, func, or_, select, true
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.audit import AuditInput, changes, record_audit
-from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Institution
-from nexus.modules.m02.service import family_of
 from nexus.modules.m06.models import Consent
 from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import GuardianRelationship
@@ -41,6 +26,8 @@ from nexus.modules.m91.schemas import (
     PortfolioEntryOut,
     PortfolioExportOut,
     PortfolioOut,
+    media_out,
+    parse_body,
 )
 
 MEDIA = "m91.media.read"
@@ -57,14 +44,6 @@ def _forbidden() -> ApiError:
 def _now() -> datetime:
     # The clock behind "today" and consent times; tests freeze it (D103).
     return datetime.now(UTC)
-
-
-async def _today(auth: Authorized) -> date:
-    """The institution's date (D103), not the UTC or server date."""
-    zone = await auth.ctx.db.scalar(select(Institution.time_zone).order_by(Institution.id).limit(1))
-    if zone is None:
-        raise _forbidden()
-    return _now().astimezone(ZoneInfo(zone)).date()
 
 
 def _tagged(column: InstrumentedAttribute[str]) -> ColumnElement[bool]:
@@ -89,7 +68,7 @@ def cleared() -> ColumnElement[bool]:
         .scalar_subquery()
     )
     tagged = func.cardinality(MediaItem.tagged_learner_ids)
-    return and_(tagged > 0, granted == tagged)
+    return and_(MediaItem.upload_state == "stored", tagged > 0, granted == tagged)
 
 
 def _blocked() -> ColumnElement[bool]:
@@ -123,51 +102,24 @@ async def _page[Row, Out: Contract](
     return Page.of([out.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 
-def _media_out(item: MediaItem, state: str) -> MediaItemOut:
-    ai = None if item.ai_caption_text is None else {"text": item.ai_caption_text, "tier": item.ai_caption_tier}
-    return MediaItemOut.model_validate(
-        {
-            "id": item.id,
-            "tenantId": item.tenant_id,
-            "institutionId": item.institution_id,
-            "kind": item.kind,
-            "fileName": item.file_name,
-            "contentType": item.content_type,
-            "sizeBytes": item.size_bytes,
-            "sha256": item.sha256,
-            "capturedAt": item.captured_at,
-            "uploadedByProfileId": item.uploaded_by_profile_id,
-            "taggedLearnerIds": item.tagged_learner_ids,
-            # Not cleared → staff only, whatever visibility was chosen (deny by default).
-            "visibility": item.visibility if state == "cleared" else "staff_only",
-            "consentState": state,
-            "caption": item.caption,
-            "aiCaption": ai,
-            "outcomeIds": item.outcome_ids,
-            "aiSuggestedOutcomeIds": item.ai_suggested_outcome_ids,
-            "status": item.status,
-            "createdAt": item.created_at,
-        }
-    )
-
-
 async def media_items(auth: Authorized, page: PageQuery) -> Page[MediaItemOut]:
     statement = (
         select(MediaItem, consent_state().label("consent_state"))
-        .where(MediaItem.status != "deleted")
+        .where(MediaItem.upload_state == "stored", MediaItem.status != "deleted")
         .order_by(MediaItem.id)
     )
     total = await _count(auth, statement)
     rows = await auth.ctx.db.execute(statement.limit(page.page_size).offset(page.offset))
-    return Page.of([_media_out(item, state) for item, state in rows], total, page)
+    return Page.of([media_out(item, state) for item, state in rows], total, page)
 
 
 async def responsible_learners(auth: Authorized) -> set[str]:
     """Learners the caller is a guardian of with parental responsibility in effect on the institution's date."""
-    today = await _today(auth)
+    today = cast(func.timezone(Institution.time_zone, _now()), Date)
     rows = await auth.ctx.db.scalars(
         select(Learner.id)
         .join(GuardianRelationship, GuardianRelationship.learner_person_id == Learner.person_id)
+        .join(Institution, Institution.id == Learner.institution_id)
         .where(
             GuardianRelationship.guardian_person_id == auth.ctx.person_id,
             GuardianRelationship.parental_responsibility.is_(True),
@@ -214,9 +166,12 @@ class View:
 async def view(auth: Authorized) -> View:
     if auth.grants.has(MEDIA) or auth.grants.has(MANAGE):
         return View(True, None)
-    family = await family_of(auth.ctx.db, auth.ctx.person_id)
-    own = await auth.ctx.db.scalars(select(Learner.id).where(Learner.person_id.in_(family)).order_by(Learner.id))
-    return View(False, list(own))
+    return await family_view(auth)
+
+
+async def family_view(auth: Authorized) -> View:
+    own = await auth.ctx.db.scalars(select(Learner.id).where(Learner.person_id == auth.ctx.person_id))
+    return View(False, sorted(set(own) | await responsible_learners(auth)))
 
 
 async def portfolios(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[PortfolioOut]:
@@ -248,13 +203,13 @@ async def entries(auth: Authorized, portfolio_id: str, page: PageQuery) -> Page[
     v = await view(auth)
     found = await _portfolio(auth, v, portfolio_id)
     statement = select(PortfolioEntry).where(PortfolioEntry.portfolio_id == found.id)
-    if not v.staff:
-        shown = (
-            select(MediaItem.id)
-            .where(MediaItem.id == PortfolioEntry.ref_id, MediaItem.status != "deleted", cleared())
-            .exists()
-        )
-        statement = statement.where(or_(PortfolioEntry.kind != "media", shown))
+    media = select(MediaItem.id).where(MediaItem.id == PortfolioEntry.ref_id)
+    shown = (
+        ~media.where(MediaItem.upload_state == "pending").exists()
+        if v.staff
+        else media.where(MediaItem.status != "deleted", cleared()).exists()
+    )
+    statement = statement.where(or_(PortfolioEntry.kind != "media", shown))
     return await _page(auth, statement.order_by(PortfolioEntry.id), page, PortfolioEntryOut)
 
 
@@ -262,22 +217,6 @@ async def exports(auth: Authorized, portfolio_id: str, page: PageQuery) -> Page[
     found = await _portfolio(auth, await view(auth), portfolio_id)
     statement = select(PortfolioExport).where(PortfolioExport.portfolio_id == found.id)
     return await _page(auth, statement.order_by(PortfolioExport.id), page, PortfolioExportOut)
-
-
-def parse[In: BaseModel](schema: type[In], body: bytes) -> In:
-    """`422` with field paths only (never the submitted values); a non-object body or unknown key reports `body`."""
-    try:
-        return schema.model_validate_json(body or b"null")
-    except ValidationError as exc:
-        paths: list[str] = []
-        for issue in exc.errors(include_input=False):
-            loc = issue["loc"]
-            if issue["type"] in {"extra_forbidden", "json_invalid", "model_type", "model_attributes_type"} or not loc:
-                paths.append("body")
-            else:
-                paths.append(".".join(to_camel(part) if isinstance(part, str) else str(part) for part in loc))
-        details = [ApiErrorDetail(path=path, message=INVALID) for path in paths]
-        raise ApiError(422, "invalid_request", "The request is not valid.", details) from None
 
 
 async def _consent(auth: Authorized, learner: Learner, linked: str | None) -> Consent | None:
@@ -319,7 +258,7 @@ async def answer_media_consent(
     ).one()
     if replay in row.answer_keys:  # the same user and key after the 24 h key window: no write, no audit
         return LearnerMediaConsentOut.model_validate(row, from_attributes=True)
-    data = parse(MediaConsentAnswerIn, body)
+    data = parse_body(MediaConsentAnswerIn, body, INVALID)
     allowed = data.status == "allowed"
     consent = await _consent(auth, learner, row.consent_id)
     if consent is None:

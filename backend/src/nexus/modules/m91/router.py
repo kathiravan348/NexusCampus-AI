@@ -1,17 +1,22 @@
-"""M91 endpoints: media items, learner media-consent answers, portfolios, entries and exports, and the guardian's
-media-consent answer (shapes, access and errors as `m91.ts`, NEX-289). Metadata only (D105); no route calls a model."""
+"""M91 endpoints for media files, consent answers, portfolios, entries and exports."""
 
+from collections.abc import Callable, Coroutine
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
+from fastapi.routing import APIRoute
 
+from nexus.core.idempotency import HEADER
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m91 import service
+from nexus.modules.m91 import files, service
 from nexus.modules.m91.schemas import (
     LearnerMediaConsentOut,
     MediaConsentAnswerIn,
+    MediaFileOut,
     MediaItemOut,
+    MediaUploadIn,
+    MediaUploadOut,
     PortfolioEntryOut,
     PortfolioExportOut,
     PortfolioOut,
@@ -19,6 +24,7 @@ from nexus.modules.m91.schemas import (
 
 router = APIRouter(prefix="/api/v1", tags=["m91 media and portfolios"])
 Media = Annotated[Authorized, Depends(require(service.MEDIA, "M91"), scope="function")]
+Manager = Annotated[Authorized, Depends(require(service.MANAGE, "M91"), scope="function")]
 # Staff with `m91.media.read` or a guardian with `m91.portfolio.read`: the service decides (`403` otherwise).
 Member = Annotated[Authorized, Depends(require(None, "M91"), scope="function")]
 Reader = Annotated[Authorized, Depends(require(service.PORTFOLIO, "M91"), scope="function")]
@@ -30,6 +36,54 @@ ANSWER_BODY: dict[str, Any] = {
         "content": {"application/json": {"schema": MediaConsentAnswerIn.model_json_schema(by_alias=True)}},
     }
 }
+UPLOAD_BODY: dict[str, Any] = {
+    "requestBody": {
+        "required": True,
+        "content": {"application/json": {"schema": MediaUploadIn.model_json_schema(by_alias=True)}},
+    }
+}
+
+
+class _ScopedMediaWrite(APIRoute):
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
+        handler = super().get_route_handler()
+
+        async def scoped(request: Request) -> Response:
+            # The shared permission dependency claims a supplied header immediately. File writes check staff
+            # institution scope first, then the upload claims its caller-scoped key.
+            key = request.headers.get(HEADER)
+            headers = [(name, value) for name, value in request.headers.raw if name != HEADER.lower().encode()]
+            scope = {**request.scope, "headers": headers, "m91_upload_key": key}
+            scope["state"] = request.scope.setdefault("state", {})
+            return await handler(Request(scope, request.receive))
+
+        return scoped
+
+
+async def upload_media(auth: Manager, request: Request) -> MediaUploadOut:
+    return await files.upload(auth, request, request.scope.get("m91_upload_key"))
+
+
+async def complete_media(auth: Manager, item_id: str, request: Request) -> MediaItemOut:
+    return await files.complete(auth, item_id, request.app.state.settings)
+
+
+router.add_api_route(
+    "/media-items/uploads",
+    upload_media,
+    methods=["POST"],
+    status_code=201,
+    openapi_extra=UPLOAD_BODY,
+    route_class_override=_ScopedMediaWrite,
+)
+router.add_api_route(
+    "/media-items/{item_id}/complete", complete_media, methods=["POST"], route_class_override=_ScopedMediaWrite
+)
+
+
+@router.get("/media-items/{item_id}/file")
+async def media_file(auth: Member, item_id: str, request: Request) -> MediaFileOut:
+    return await files.fetch(auth, item_id, request.app.state.settings)
 
 
 @router.get("/media-items")
