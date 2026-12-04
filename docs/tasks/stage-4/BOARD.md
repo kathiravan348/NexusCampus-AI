@@ -103,7 +103,8 @@
 | NEX-331 | M31 content asset upload contracts, mocks and services (D127, D129) | B | done | Gemini | 328, 329 |
 | NEX-332 | M91 media upload and file-open screens, en/hi/ta keys (D127, D129, D130) | B | planned | — | 329 |
 | NEX-333 | M91 portfolio export request and file-link contracts, mocks and services (D127, D129, D130) | B | planned | — | 330, 329 |
-| NEX-334 | M31 asset upload / file-open screens and portfolio export request / download screens, en/hi/ta keys (D127, D130) | B | draft | — | 331, 332, 333 |
+| NEX-334 | M31 content asset upload and file-open screens, en/hi/ta keys (D127, D130, D131) | C | planned | — | 331, 332 |
+| NEX-335 | M91 portfolio export request and download screens, en/hi/ta keys (D127, D129, D131) | C | planned | — | 332, 333, 334 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | done | Claude | 283, 284, 305 |
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | done | Claude | 246 |
 | NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | done | Claude | 291 |
