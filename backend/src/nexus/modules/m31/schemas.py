@@ -2,11 +2,12 @@
 
 import json
 import re
+import unicodedata
 from collections.abc import Mapping
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from pydantic import AnyUrl, Field, StringConstraints, TypeAdapter, ValidationError, field_validator
+from pydantic import AnyUrl, Field, StringConstraints, TypeAdapter, ValidationError, ValidationInfo, field_validator
 from pydantic.alias_generators import to_camel
 
 from nexus.core.errors import ApiError, ApiErrorDetail
@@ -17,6 +18,8 @@ from nexus.core.validation import check, is_locale
 Id = Annotated[str, StringConstraints(min_length=1, max_length=128)]
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 AssetKind = Literal["image", "video", "audio", "document", "package", "captions"]
+FileName = Annotated[str, StringConstraints(min_length=1, max_length=200)]
+Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 ContentKind = Literal["lesson", "video", "audio", "document", "scorm12", "scorm2004", "xapi", "cmi5"]
 ContentStatus = Literal["draft", "in_review", "published", "archived"]
 AttemptStatus = Literal["incomplete", "completed", "passed", "failed"]
@@ -31,6 +34,14 @@ _URL = TypeAdapter(AnyUrl)
 _BLOCK_TAGS = frozenset({"text", "image", "video", "question", "embed"})
 _FENCE = re.compile(r"^\s*(?:```|~~~)")
 _HEADING = re.compile(r"^\s*(#{1,6})(?:\s|$)")
+_ASSET_CONTENT_TYPES = {
+    "image": {"image/jpeg", "image/png", "image/webp", "image/svg+xml"},
+    "video": {"video/mp4", "video/webm"},
+    "audio": {"audio/mpeg", "audio/mp4", "audio/webm"},
+    "document": {"application/pdf"},
+    "package": {"application/zip"},
+    "captions": {"text/vtt"},
+}
 
 
 def _unique_ids(values: list[str], limit: int) -> list[str]:
@@ -55,11 +66,34 @@ class Record(Contract):
 
 class ContentAssetOut(Record):
     kind: AssetKind
-    file_name: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+    file_name: FileName
     content_type: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
     size_bytes: Annotated[int, Field(ge=1, le=2_000_000_000)]
-    sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+    sha256: Sha256
     created_at: datetime
+
+
+class ContentAssetUploadIn(Contract):
+    kind: AssetKind
+    file_name: FileName
+    content_type: Annotated[str, StringConstraints(min_length=1, max_length=100)]
+    size_bytes: Annotated[int, Field(strict=True, ge=1, le=2_000_000_000)]
+    sha256: Sha256
+
+    @field_validator("file_name")
+    @classmethod
+    def _file_name(cls, value: str) -> str:
+        plain = value.strip(" ")
+        if plain in ("", ".", "..") or any(ch in "/:\\" or unicodedata.category(ch) in ("Cc", "Cs") for ch in value):
+            raise ValueError("Must be a plain file name")
+        return value
+
+    @field_validator("content_type")
+    @classmethod
+    def _content_type(cls, value: str, info: ValidationInfo) -> str:
+        if (kind := info.data.get("kind")) is not None and value not in _ASSET_CONTENT_TYPES[kind]:
+            raise ValueError("Content type does not match asset kind")
+        return value
 
 
 class TextBlock(Contract):
@@ -210,6 +244,13 @@ def _issue_path(issue: Mapping[str, Any]) -> str:
 def parse_lesson(raw: Any) -> ContentLessonInput:
     try:
         return ContentLessonInput.model_validate(raw)
+    except ValidationError as exc:
+        raise invalid_fields([_issue_path(issue) for issue in exc.errors(include_input=False)]) from None
+
+
+def parse_asset_upload(body: bytes) -> ContentAssetUploadIn:
+    try:
+        return ContentAssetUploadIn.model_validate_json(body)
     except ValidationError as exc:
         raise invalid_fields([_issue_path(issue) for issue in exc.errors(include_input=False)]) from None
 

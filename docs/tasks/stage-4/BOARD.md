@@ -97,7 +97,7 @@
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | done | Claude | 288, 305, 290 |
 | NEX-307 | Build: object storage foundation — SeaweedFS dev service, boto3 store, signed upload / fetch links (D126) | D | done | Codex | 289 |
 | NEX-327 | Build: M91 media upload (two steps) and signed file fetch; migration `0061_media_files` (D126) | D | done | Codex | 307 |
-| NEX-328 | Build: M31 content asset upload (two steps) and signed file fetch; migration `0062_content_asset_files` (D126, D127) | D | planned | — | 327 |
+| NEX-328 | Build: M31 content asset upload (two steps) and signed file fetch; migration `0062_content_asset_files` (D126, D127) | D | done | Codex | 327 |
 | NEX-329 | M91 media upload contracts, mocks, services and browser photo-metadata stripping (frozen-contract change, D126, D127) | B | planned | — | 327 |
 | NEX-330 | Build: M91 portfolio export files — ZIP of cleared entries, signed fetch; migration `0063`; PDF stays `queued` (D105, D127, D129) | D | planned | — | 328 |
 | NEX-331 | M31 content asset upload contracts, mocks and services (D127, D129) | B | planned | — | 328, 329 |

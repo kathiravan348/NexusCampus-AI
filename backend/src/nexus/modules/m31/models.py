@@ -47,14 +47,17 @@ class ContentAsset(ContentRow, Base):
         CheckConstraint(
             "storage_key IS NULL OR length(btrim(storage_key)) BETWEEN 1 AND 512", name="storage_key_valid"
         ),
+        CheckConstraint("upload_state IN ('pending', 'stored')", name="upload_state_valid"),
+        CheckConstraint("upload_state <> 'pending' OR storage_key IS NOT NULL", name="pending_has_key"),
     )
     kind: Mapped[str] = mapped_column(String(16))
     file_name: Mapped[str] = mapped_column(String(200))
     content_type: Mapped[str] = mapped_column(String(100))
     size_bytes: Mapped[int] = mapped_column(BigInteger())
     sha256: Mapped[str] = mapped_column(String(64))
-    #: Server-only object key; never returned by any API response.
+    #: Private key used to construct signed upload and fetch links.
     storage_key: Mapped[str | None] = mapped_column(String(512))
+    upload_state: Mapped[str] = mapped_column(String(7), server_default="stored")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
 
 
