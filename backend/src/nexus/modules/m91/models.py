@@ -1,6 +1,7 @@
-"""SQLAlchemy mappings for migration 0053_media_portfolios (M91, NEX-289, D105). Metadata only: no file bytes, storage
-key or URL. A media item's consent state is never stored (worked out on read, `service.py`). Captions and reflections
-are personal data (V-7) and are never logged or audited. `answer_keys` are server-only replay keys, never a field."""
+"""M91 mappings for 0053_media_portfolios and 0061_media_files. File bytes stay in private object storage.
+
+A media item's consent state is worked out on read. Captions and reflections are never logged or audited.
+Storage keys and consent answer replay keys are server-only."""
 
 from datetime import datetime
 
@@ -73,6 +74,9 @@ class MediaItem(MediaRow, Base):
         CheckConstraint("m29_ids_valid(outcome_ids, 10)", name="outcome_ids_valid"),
         CheckConstraint("m29_ids_valid(ai_suggested_outcome_ids, 10)", name="ai_suggested_outcome_ids_valid"),
         CheckConstraint("status IN ('active', 'archived', 'deleted')", name="status_valid"),
+        CheckConstraint("length(storage_key) <= 512", name="storage_key_valid"),
+        CheckConstraint("upload_state IN ('pending', 'stored')", name="upload_state_valid"),
+        CheckConstraint("upload_state <> 'pending' OR storage_key IS NOT NULL", name="pending_has_key"),
     )
     institution_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     kind: Mapped[str] = mapped_column(String(16))
@@ -91,6 +95,8 @@ class MediaItem(MediaRow, Base):
     ai_suggested_outcome_ids: Mapped[list[str]] = _ids()
     status: Mapped[str] = mapped_column(String(16))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    storage_key: Mapped[str | None] = mapped_column(Text())
+    upload_state: Mapped[str] = mapped_column(String(7), server_default="stored")
 
 
 class LearnerMediaConsent(Base):

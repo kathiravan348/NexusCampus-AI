@@ -585,15 +585,23 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
                 {"n": name},
             ).one()
             writable = name == "learner_media_consents"
-            assert tuple(privileges) == (True, writable, writable, False), name
-        storage = conn.scalar(
+            assert tuple(privileges) == (True, writable or name == "media_items", writable, False), name
+        storage = conn.execute(
             text(
-                "SELECT count(*) FROM information_schema.columns WHERE table_name = ANY(:t) AND (column_name LIKE "
-                "'%url%' OR column_name LIKE '%storage%' OR column_name = 'consent_state')"
+                "SELECT table_name, column_name FROM information_schema.columns WHERE table_name = ANY(:t) "
+                "AND (column_name LIKE '%url%' OR column_name LIKE '%storage%' "
+                "OR column_name IN ('consent_state', 'upload_state'))"
             ),
             {"t": list(TABLES)},
         )
-        assert storage == 0  # no file location and no stored consent state (D105)
+        assert {tuple(row) for row in storage} == {("media_items", "storage_key"), ("media_items", "upload_state")}
+        updates = conn.scalars(
+            text(
+                "SELECT column_name FROM information_schema.columns WHERE table_name = 'media_items' "
+                "AND has_column_privilege('nexus_app', 'media_items', column_name, 'UPDATE')"
+            )
+        )
+        assert set(updates) == {"upload_state", "status", "storage_key"}
 
 
 def test_models_match_the_migration_with_forced_rls(test_db: DbUrls) -> None:
