@@ -5,7 +5,7 @@ import { mockRoutes, mockRoutesJson } from "./routes";
 
 const EXPORTED = path.resolve(__dirname, "../../../../../backend/tests/parity/mock_routes.json");
 
-describe("mock route export (NEX-300)", () => {
+describe("Stage 4 mock route export", () => {
   it("matches the committed backend export (run `bt.cmd keys` to regenerate)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(mockRoutesJson());
   });
@@ -19,6 +19,29 @@ describe("mock route export (NEX-300)", () => {
       expect(mockRoutes([module, module])).toEqual(moduleRoutes);
     },
   );
+
+  it.each([
+    ["m37", "M37", "GET", "/diary-entries"],
+    ["m38", "M38", "GET", "/support-plans"],
+    ["m39", "M39", "GET", "/catalogue-records"],
+    ["m39-circulation", "M39", "POST", "/loans"],
+    ["m40", "M40", "GET", "/test-series"],
+    ["m40-doubts", "M40", "POST", "/doubts/{id}/answers"],
+    ["m41", "M41", "GET", "/catalogue-courses"],
+    ["m41-bookings", "M41", "POST", "/session-bookings"],
+    ["m42", "M42", "GET", "/program-requirements"],
+    ["m42-decisions", "M42", "POST", "/elective-registrations/{id}/decision"],
+    ["m43", "M43", "GET", "/store-products"],
+    ["m43-store", "M43", "POST", "/store-products/{id}/publish"],
+    ["m44", "M44", "GET", "/surveys"],
+    ["m44-answers", "M44", "GET", "/surveys/answered"],
+    ["m45", "M45", "GET", "/issued-credentials"],
+    ["m45-writes", "M45", "GET", "/issued-credentials/hidden"],
+    ["m46", "M46", "GET", "/engagement"],
+    ["m91", "M91", "GET", "/portfolios"],
+  ] as const)("includes a route from %s.ts", (_file, module, method, path) => {
+    expect(mockRoutes()).toContainEqual({ module, method, path });
+  });
 
   it("normalizes paths and includes the M33 learner-attempt routes", () => {
     expect(mockRoutes(["M33"])).toContainEqual({

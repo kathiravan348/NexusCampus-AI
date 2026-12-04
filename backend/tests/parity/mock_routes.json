@@ -323,5 +323,480 @@
     "module": "M36",
     "method": "POST",
     "path": "/live-sessions/{id}/summary/publish"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/day-summaries"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/diary-entries"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/milestone-progress"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/observations"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/pickup-checks"
+  },
+  {
+    "module": "M37",
+    "method": "GET",
+    "path": "/ratio-snapshots"
+  },
+  {
+    "module": "M37",
+    "method": "POST",
+    "path": "/diary-entries"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans/{id}"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans/{id}/accommodations"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans/{id}/goals"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans/{id}/progress"
+  },
+  {
+    "module": "M38",
+    "method": "GET",
+    "path": "/support-plans/{id}/sessions"
+  },
+  {
+    "module": "M38",
+    "method": "POST",
+    "path": "/support-plans/{id}/goals/{goalId}/progress"
+  },
+  {
+    "module": "M38",
+    "method": "POST",
+    "path": "/support-plans/{id}/sessions"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/catalogue-records"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/catalogue-records/{id}"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/holds"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/library-copies"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/library-fines"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/loans"
+  },
+  {
+    "module": "M39",
+    "method": "GET",
+    "path": "/reading-recommendations"
+  },
+  {
+    "module": "M39",
+    "method": "POST",
+    "path": "/holds"
+  },
+  {
+    "module": "M39",
+    "method": "POST",
+    "path": "/holds/{id}/cancel"
+  },
+  {
+    "module": "M39",
+    "method": "POST",
+    "path": "/loans"
+  },
+  {
+    "module": "M39",
+    "method": "POST",
+    "path": "/loans/{id}/renew"
+  },
+  {
+    "module": "M39",
+    "method": "POST",
+    "path": "/loans/{id}/return"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/doubts"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/doubts/{id}/answers"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/parent-reports"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/test-series"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/test-series/{id}/ranks"
+  },
+  {
+    "module": "M40",
+    "method": "GET",
+    "path": "/weak-topic-plans"
+  },
+  {
+    "module": "M40",
+    "method": "POST",
+    "path": "/doubts/{doubtId}/answers/{answerId}/verify"
+  },
+  {
+    "module": "M40",
+    "method": "POST",
+    "path": "/doubts/{id}/answers"
+  },
+  {
+    "module": "M40",
+    "method": "POST",
+    "path": "/doubts/{id}/close"
+  },
+  {
+    "module": "M40",
+    "method": "POST",
+    "path": "/weak-topic-plans/{id}/share"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/catalogue-courses"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/class-sessions"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/level-exams"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/pack-purchases"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/practice-feedback"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/session-bookings"
+  },
+  {
+    "module": "M41",
+    "method": "GET",
+    "path": "/session-packs"
+  },
+  {
+    "module": "M41",
+    "method": "POST",
+    "path": "/pack-purchases"
+  },
+  {
+    "module": "M41",
+    "method": "POST",
+    "path": "/session-bookings"
+  },
+  {
+    "module": "M41",
+    "method": "POST",
+    "path": "/session-bookings/{id}/cancel"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/degree-audits"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/elective-registrations"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/path-advice"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/program-requirements"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/registration-windows"
+  },
+  {
+    "module": "M42",
+    "method": "GET",
+    "path": "/theses"
+  },
+  {
+    "module": "M42",
+    "method": "POST",
+    "path": "/elective-registrations/{id}/decision"
+  },
+  {
+    "module": "M42",
+    "method": "POST",
+    "path": "/path-advice/{id}/review"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/affiliate-conversions"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/affiliates"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/coupons"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/store-orders"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/store-orders/{id}"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/store-products"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/store-products/{id}"
+  },
+  {
+    "module": "M43",
+    "method": "GET",
+    "path": "/store-subscriptions"
+  },
+  {
+    "module": "M43",
+    "method": "POST",
+    "path": "/coupons/{id}/active"
+  },
+  {
+    "module": "M43",
+    "method": "POST",
+    "path": "/store-orders/{id}/refund"
+  },
+  {
+    "module": "M43",
+    "method": "POST",
+    "path": "/store-products/{id}/archive"
+  },
+  {
+    "module": "M43",
+    "method": "POST",
+    "path": "/store-products/{id}/publish"
+  },
+  {
+    "module": "M44",
+    "method": "GET",
+    "path": "/surveys"
+  },
+  {
+    "module": "M44",
+    "method": "GET",
+    "path": "/surveys/{id}"
+  },
+  {
+    "module": "M44",
+    "method": "GET",
+    "path": "/surveys/{id}/results"
+  },
+  {
+    "module": "M44",
+    "method": "GET",
+    "path": "/surveys/{id}/themes"
+  },
+  {
+    "module": "M44",
+    "method": "GET",
+    "path": "/surveys/answered"
+  },
+  {
+    "module": "M44",
+    "method": "POST",
+    "path": "/surveys/{id}/responses"
+  },
+  {
+    "module": "M45",
+    "method": "GET",
+    "path": "/credential-templates"
+  },
+  {
+    "module": "M45",
+    "method": "GET",
+    "path": "/credential-verifications/{code}"
+  },
+  {
+    "module": "M45",
+    "method": "GET",
+    "path": "/issued-credentials"
+  },
+  {
+    "module": "M45",
+    "method": "GET",
+    "path": "/issued-credentials/{id}"
+  },
+  {
+    "module": "M45",
+    "method": "GET",
+    "path": "/issued-credentials/hidden"
+  },
+  {
+    "module": "M45",
+    "method": "POST",
+    "path": "/issued-credentials"
+  },
+  {
+    "module": "M45",
+    "method": "POST",
+    "path": "/issued-credentials/{id}/revoke"
+  },
+  {
+    "module": "M45",
+    "method": "POST",
+    "path": "/issued-credentials/{id}/share"
+  },
+  {
+    "module": "M46",
+    "method": "GET",
+    "path": "/engagement"
+  },
+  {
+    "module": "M46",
+    "method": "GET",
+    "path": "/interventions"
+  },
+  {
+    "module": "M46",
+    "method": "GET",
+    "path": "/risk-scores"
+  },
+  {
+    "module": "M46",
+    "method": "GET",
+    "path": "/risk-scores/{id}"
+  },
+  {
+    "module": "M46",
+    "method": "PATCH",
+    "path": "/interventions/{id}"
+  },
+  {
+    "module": "M46",
+    "method": "POST",
+    "path": "/interventions"
+  },
+  {
+    "module": "M46",
+    "method": "POST",
+    "path": "/risk-scores/{id}/review"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/learner-media-consents"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/media-items"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/portfolios"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/portfolios/{id}"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/portfolios/{id}/entries"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
+    "path": "/portfolios/{id}/exports"
+  },
+  {
+    "module": "M91",
+    "method": "PUT",
+    "path": "/learners/{learnerId}/media-consent"
   }
 ]
