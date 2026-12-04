@@ -6,7 +6,7 @@ from typing import Any
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
-from sqlalchemy import ColumnElement, Select, false, func, or_, select, true
+from sqlalchemy import ColumnElement, Select, any_, false, func, or_, select
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail, error_response
@@ -41,7 +41,28 @@ def _not_found() -> ApiError:
 
 
 def _visible_items(auth: Authorized) -> ColumnElement[bool]:
-    return true() if auth.grants.has(MANAGE) else ContentItem.status == "published"
+    stored = _no_pending_assets()
+    return stored if auth.grants.has(MANAGE) else stored & (ContentItem.status == "published")
+
+
+def _no_pending_assets() -> ColumnElement[bool]:
+    # Hide items with out-of-band pending references, including references inside lesson blocks and packages.
+    aid = ContentAsset.id
+    blocks = ContentItem.blocks
+    referenced = or_(
+        ContentItem.asset_id == aid,
+        aid == any_(ContentItem.text_track_asset_ids),
+        ContentItem.package["assetId"].astext == aid,
+        blocks.contains(func.jsonb_build_array(func.jsonb_build_object("type", "image", "assetId", aid))),
+        blocks.contains(func.jsonb_build_array(func.jsonb_build_object("type", "video", "assetId", aid))),
+        blocks.contains(
+            func.jsonb_build_array(
+                func.jsonb_build_object("type", "video", "captionAssetIds", func.jsonb_build_array(aid))
+            )
+        ),
+    )
+    pending = select(aid).where(ContentAsset.upload_state == "pending", referenced).correlate(ContentItem)
+    return ~pending.exists()
 
 
 async def _page_of[Row, Out: Contract](
@@ -57,8 +78,11 @@ def _item_out(row: ContentItem) -> ContentItemOut:
     return ContentItemOut.model_validate(row, from_attributes=True)
 
 
-async def _load_for_update(auth: Authorized, item_id: str) -> ContentItem:
-    row = await auth.ctx.db.scalar(select(ContentItem).where(ContentItem.id == item_id).with_for_update())
+async def _load_for_update(auth: Authorized, item_id: str, *, read_assets: bool = False) -> ContentItem:
+    statement = select(ContentItem).where(ContentItem.id == item_id)
+    if read_assets:
+        statement = statement.where(_no_pending_assets())
+    row = await auth.ctx.db.scalar(statement.with_for_update())
     if row is None:
         raise _not_found()
     return row
@@ -96,14 +120,19 @@ def _asset_ids_of(
     return ids
 
 
-async def assets(auth: Authorized, page: PageQuery) -> Page[ContentAssetOut]:
-    statement = select(ContentAsset).order_by(ContentAsset.id)
+async def visible_assets(auth: Authorized) -> Select[ContentAsset]:
+    statement = select(ContentAsset).where(ContentAsset.upload_state == "stored")
     if not auth.grants.has(MANAGE):
         cols = (ContentItem.asset_id, ContentItem.text_track_asset_ids, ContentItem.package, ContentItem.blocks)
-        rows = (await auth.ctx.db.execute(select(*cols).where(ContentItem.status == "published"))).all()
+        rows = (await auth.ctx.db.execute(select(*cols).where(_visible_items(auth)))).all()
         visible = {aid for row in rows for aid in _asset_ids_of(*row)}
         statement = statement.where(ContentAsset.id.in_(visible) if visible else false())
-    return await _page_of(auth, statement, ContentAssetOut, page)
+    return statement
+
+
+async def assets(auth: Authorized, page: PageQuery) -> Page[ContentAssetOut]:
+    statement = await visible_assets(auth)
+    return await _page_of(auth, statement.order_by(ContentAsset.id), ContentAssetOut, page)
 
 
 async def attempts(auth: Authorized, page: PageQuery, content_item_id: str | None) -> Page[ContentAttemptOut]:
@@ -137,7 +166,9 @@ async def _validate_references(auth: Authorized, data: ContentLessonInput) -> No
     asset_ids.update(cid for b in data.blocks if b.type == "video" for cid in b.caption_asset_ids)
     asset_kinds: dict[str, str] = {}
     if asset_ids:
-        stmt = select(ContentAsset.id, ContentAsset.kind).where(ContentAsset.id.in_(asset_ids))
+        stmt = select(ContentAsset.id, ContentAsset.kind).where(
+            ContentAsset.id.in_(asset_ids), ContentAsset.upload_state == "stored"
+        )
         asset_kinds = {str(aid): str(kind) for aid, kind in (await db.execute(stmt)).all()}
     for index, block in enumerate(data.blocks):
         if block.type in ("image", "video") and asset_kinds.get(block.asset_id) != block.type:
@@ -232,7 +263,7 @@ async def update_lesson(auth: Authorized, item_id: str, body: bytes) -> ContentI
 
 async def check_accessibility(auth: Authorized, item_id: str, body: bytes) -> ContentItemOut:
     require_empty_body(body)
-    row = await _load_for_update(auth, item_id)
+    row = await _load_for_update(auth, item_id, read_assets=True)
     now = datetime.now(UTC)
     check = compute_accessibility(row.kind, row.text_track_asset_ids, row.blocks, now)
     if row.status == "published" and any(issue["severity"] == "error" for issue in check["issues"]):
@@ -245,7 +276,7 @@ async def check_accessibility(auth: Authorized, item_id: str, body: bytes) -> Co
 
 async def publish_item(auth: Authorized, item_id: str, body: bytes, request: Request) -> ContentItemOut | JSONResponse:
     require_empty_body(body)
-    row = await _load_for_update(auth, item_id)
+    row = await _load_for_update(auth, item_id, read_assets=True)
     if row.status in ("published", "archived"):
         msg = "Item is already published or archived"
         raise ApiError(409, "conflict", msg + ".", [ApiErrorDetail(path="status", message=msg)])
