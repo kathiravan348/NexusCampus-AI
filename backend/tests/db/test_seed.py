@@ -138,6 +138,59 @@ _STAFF_READS = {
     ),
 }
 
+_NESTED_FIXTURES = {
+    "test_series_class_groups": "classGroupIds",
+    "test_series_tests": "testIds",
+    "weak_topic_plan_topics": "topics",
+    "program_requirement_subjects": "subjectIds",
+    "elective_registration_choices": "choices",
+    "degree_audit_requirements": "requirements",
+    "thesis_supervisors": "supervisorStaffProfileIds",
+    "thesis_milestones": "milestones",
+    "path_advice_suggestions": "suggestions",
+    "store_product_refs": "refIds",
+    "coupon_products": "productIds",
+    "store_order_lines": "lines",
+    "survey_questions": "questions",
+    "survey_class_groups": "targetClassGroupIds",
+    "survey_course_spaces": "targetCourseSpaceIds",
+    "survey_result_viewers": "resultViewerProfileIds",
+    "survey_answers": "answers",
+    "issued_credential_evidence": "evidenceEntryIds",
+}
+
+_MODULE_READS = (
+    (("ten-rv", "ses-rv-helen-1"), "catalogue-records", "catalogueRecords", "digitalAccess"),
+    (("ten-ax", "ses-ax-karthik-1"), "test-series", "testSeries", "testIds"),
+    (("ten-hm", "ses-hm-seed-test"), "catalogue-courses", "catalogueCourses", "deliveryMode"),
+    (("ten-nb", "ses-nb-robert-1"), "program-requirements", "programRequirements", "subjectIds"),
+    (("ten-ax", "ses-ax-karthik-1"), "store-products", "storeProducts", "refIds"),
+    (("ten-rv", "ses-rv-helen-1"), "surveys", "surveys", "questions"),
+    (("ten-rv", "ses-rv-helen-1"), "issued-credentials", "issuedCredentials", "evidenceEntryIds"),
+)
+
+
+def _assert_module_reads(client: TestClient, sessions: dict[tuple[str, str], str], stage4: Row) -> None:
+    for account, route, collection, field in _MODULE_READS:
+        client.cookies.set("nexus_session", sessions[account])
+        response = client.get(f"/api/v1/{route}")
+        assert response.status_code == 200, (route, response.text)
+        expected = {row["id"]: row[field] for row in stage4[collection] if row["tenantId"] == account[0]}
+        rows = response.json()["items"]
+        assert rows, route
+        for row in rows:
+            assert row[field] == expected[row["id"]], route
+
+
+def _assert_anonymous_responses_and_credentials(rows: dict[str, list[Row]], stage4: Row) -> None:
+    anonymous = [row for row in rows["survey_responses"] if row["anonymous"]]
+    assert anonymous
+    assert {row["id"] for row in anonymous}.isdisjoint(row["id"] for row in stage4["surveyResponses"])
+    for row in anonymous:
+        assert row["respondent_profile_id"] is row["device_id"] is row["request_user_id"] is None
+        assert row["submitted_at"][11:19] == "00:00:00"
+    assert all(row["signature"] is None for row in rows["issued_credentials"])
+
 
 def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]) -> None:
     for account, reads in _STAFF_READS.items():
@@ -155,23 +208,37 @@ def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     engine = create_engine(test_db.owner_url)
     try:
         seed(test_db.owner_url, vault=vault)
+        stage4 = fixtures["stage4"]
         with engine.connect() as conn:
             before = _stage4_rows(conn)
             for key, table in STAGE4_TABLES:
-                fixture_rows = fixtures["stage4"][key]
+                fixture_rows = stage4[key]
                 if table == "consents":
                     fixture_rows = [*fixtures["consents"], *fixture_rows]
-                assert Counter(row["tenant_id"] for row in before[table]) == Counter(
-                    row["tenantId"] for row in fixture_rows
-                ), table
+                nested = _NESTED_FIXTURES.get(table)
+                expected_counts: Counter[str] = Counter()
+                for row in fixture_rows:
+                    expected_counts[row["tenantId"]] += len(row[nested]) if nested is not None else 1
+                assert Counter(row["tenant_id"] for row in before[table]) == expected_counts, table
             _assert_seeded_columns_are_sealed(conn)
+            _assert_anonymous_responses_and_credentials(before, stage4)
         seed(test_db.owner_url, vault=vault)
         with engine.begin() as conn:
             assert _stage4_rows(conn) == before
-            # The test client serves the IN cell. Reset restores Riverside's fixture region.
-            conn.execute(text("UPDATE tenants SET region = 'in' WHERE id = 'ten-rv'"))
-            sessions = {account: _staff_session(conn, *account) for account in _STAFF_READS}
+            # The test client serves the IN cell. Reset restores the fixture regions and sessions.
+            conn.execute(text("UPDATE tenants SET region = 'in' WHERE id IN ('ten-rv', 'ten-nb', 'ten-hm')"))
+            conn.execute(
+                text(
+                    "INSERT INTO sessions (id, tenant_id, user_id, device_id, device_label, auth_method, mfa_verified, "
+                    "ip_address, created_at, last_seen_at, expires_at) VALUES ('ses-hm-seed-test', 'ten-hm', "
+                    "'usr-hm-weiling', 'dev-hm-weiling-pc', 'Demo seed test', 'passkey', true, '192.0.2.1', "
+                    "now(), now(), now() + interval '1 hour')"
+                )
+            )
+            accounts = _STAFF_READS.keys() | {account for account, *_ in _MODULE_READS}
+            sessions = {account: _staff_session(conn, *account) for account in accounts}
         _assert_staff_reads(client, sessions)
+        _assert_module_reads(client, sessions, stage4)
     finally:
         client.cookies.clear()
         engine.dispose()
