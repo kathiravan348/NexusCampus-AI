@@ -14291,6 +14291,98 @@
     "message": "Families in the class",
     "description": "Who can see a media item."
   },
+  "m91.upload.title": {
+    "message": "Upload media",
+    "description": "Heading of the media upload form."
+  },
+  "m91.upload.file": {
+    "message": "File",
+    "description": "Label of the media file picker."
+  },
+  "m91.upload.fileHint": {
+    "message": "Choose a photo, video, audio file or PDF.",
+    "description": "File picker help for media uploads."
+  },
+  "m91.upload.takenAt": {
+    "message": "Taken at",
+    "description": "Label for the local date and time when the media was captured."
+  },
+  "m91.upload.invalidDate": {
+    "message": "Enter a valid date and time.",
+    "description": "Invalid capture date or time on the media upload form."
+  },
+  "m91.upload.visibility": {
+    "message": "Who can see this",
+    "description": "Label for the media visibility selector."
+  },
+  "m91.upload.caption": {
+    "message": "Caption",
+    "description": "Label for the optional media caption."
+  },
+  "m91.upload.learners": {
+    "message": "Tagged learners",
+    "description": "Label for the media upload learner multi-select."
+  },
+  "m91.upload.learnerHint": {
+    "message": "Select up to 30 learners.",
+    "description": "Help for the media upload learner multi-select."
+  },
+  "m91.upload.learnerOption": {
+    "message": "{name} ({number})",
+    "description": "A learner picker option, with a display name and learner number so staff can distinguish learners."
+  },
+  "m91.upload.learnersUnavailable": {
+    "message": "The learner list could not be loaded.",
+    "description": "Shown when learners cannot be loaded for tagging."
+  },
+  "m91.upload.submit": {
+    "message": "Upload",
+    "description": "Button that submits the media file and details."
+  },
+  "m91.upload.offline": {
+    "message": "Uploading media needs a connection.",
+    "description": "Shown when the media upload form is disabled offline."
+  },
+  "m91.upload.unsupportedType": {
+    "message": "Choose a supported photo, video, audio file or PDF.",
+    "description": "Shown when the chosen media file type is unsupported."
+  },
+  "m91.upload.tooLarge": {
+    "message": "Choose a file that is 200 MB or smaller.",
+    "description": "Shown when a chosen file exceeds the upload size limit."
+  },
+  "m91.upload.emptyFile": {
+    "message": "Choose a file that is not empty.",
+    "description": "Shown when the chosen media file has no bytes."
+  },
+  "m91.upload.tooManyTags": {
+    "message": "Select no more than 30 learners.",
+    "description": "Shown when too many learners are tagged for one upload."
+  },
+  "m91.upload.tagRequired": {
+    "message": "Tag at least one learner to share with families.",
+    "description": "Shown when family visibility is selected with no learners tagged."
+  },
+  "m91.upload.fileChanged": {
+    "message": "The file changed or did not arrive. Try again.",
+    "description": "Shown when storage did not receive the file or the uploaded bytes do not match."
+  },
+  "m91.upload.photoPreparation": {
+    "message": "This photo could not be prepared.",
+    "description": "Shown when the browser cannot strip metadata from a photo."
+  },
+  "m91.upload.success": {
+    "message": "Media uploaded.",
+    "description": "Status shown after the media upload completes."
+  },
+  "m91.file.open": {
+    "message": "Open file",
+    "description": "Button to open a media item's stored file in a new tab."
+  },
+  "m91.file.unavailable": {
+    "message": "File not available.",
+    "description": "Shown when the stored file is missing or unavailable to this viewer."
+  },
   "m91.sharing.intro": {
     "message": "Choose whether photos and videos of your child may be shared with families. You can change this at any time.",
     "description": "Explanation above the media sharing form."

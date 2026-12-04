@@ -308,6 +308,14 @@
     "valid": true
   },
   {
+    "text": "200 MB या उससे छोटी फ़ाइल चुनें।",
+    "valid": true
+  },
+  {
+    "text": "200 MB அல்லது அதற்குக் குறைவான அளவுள்ள கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "200 अक्षरों तक का शीर्षक दर्ज करें।",
     "valid": true
   },
@@ -329,6 +337,14 @@
   },
   {
     "text": "2–40 ஆங்கில எழுத்துகள் அல்லது இலக்கங்களைப் பயன்படுத்துங்கள். முதல் எழுத்து சிறிய ஆங்கில எழுத்தாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "30 से अधिक विद्यार्थी न चुनें।",
+    "valid": true
+  },
+  {
+    "text": "30 கற்பவர்களுக்கு மேல் தேர்ந்தெடுக்க வேண்டாம்.",
     "valid": true
   },
   {
@@ -1956,6 +1972,10 @@
     "valid": true
   },
   {
+    "text": "Caption",
+    "valid": true
+  },
+  {
     "text": "Captions",
     "valid": true
   },
@@ -2204,6 +2224,14 @@
     "valid": true
   },
   {
+    "text": "Choose a file that is 200 MB or smaller.",
+    "valid": true
+  },
+  {
+    "text": "Choose a file that is not empty.",
+    "valid": true
+  },
+  {
     "text": "Choose a file with a plain file name (up to 200 characters).",
     "valid": true
   },
@@ -2232,6 +2260,10 @@
     "valid": true
   },
   {
+    "text": "Choose a photo, video, audio file or PDF.",
+    "valid": true
+  },
+  {
     "text": "Choose a rating.",
     "valid": true
   },
@@ -2241,6 +2273,10 @@
   },
   {
     "text": "Choose a start date.",
+    "valid": true
+  },
+  {
+    "text": "Choose a supported photo, video, audio file or PDF.",
     "valid": true
   },
   {
@@ -3752,6 +3788,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid date and time.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid email address.",
     "valid": true
   },
@@ -4129,6 +4169,10 @@
   },
   {
     "text": "File format",
+    "valid": true
+  },
+  {
+    "text": "File not available.",
     "valid": true
   },
   {
@@ -5649,6 +5693,10 @@
   },
   {
     "text": "Media sharing",
+    "valid": true
+  },
+  {
+    "text": "Media uploaded.",
     "valid": true
   },
   {
@@ -7273,6 +7321,10 @@
   },
   {
     "text": "Open elective",
+    "valid": true
+  },
+  {
+    "text": "Open file",
     "valid": true
   },
   {
@@ -9232,6 +9284,14 @@
     "valid": true
   },
   {
+    "text": "Select no more than 30 learners.",
+    "valid": true
+  },
+  {
+    "text": "Select up to 30 learners.",
+    "valid": true
+  },
+  {
     "text": "Selected balance: {amount}",
     "valid": true
   },
@@ -9956,6 +10016,14 @@
     "valid": true
   },
   {
+    "text": "Tag at least one learner to share with families.",
+    "valid": true
+  },
+  {
+    "text": "Tagged learners",
+    "valid": true
+  },
+  {
     "text": "Take roll call and see attendance by class group.",
     "valid": true
   },
@@ -9965,6 +10033,10 @@
   },
   {
     "text": "Take this product off sale? Existing buyers keep their access.",
+    "valid": true
+  },
+  {
+    "text": "Taken at",
     "valid": true
   },
   {
@@ -10220,6 +10292,10 @@
     "valid": true
   },
   {
+    "text": "The file changed or did not arrive. Try again.",
+    "valid": true
+  },
+  {
     "text": "The highest set layer wins. Lower layers remain as fallbacks.",
     "valid": true
   },
@@ -10253,6 +10329,10 @@
   },
   {
     "text": "The learner is booked.",
+    "valid": true
+  },
+  {
+    "text": "The learner list could not be loaded.",
     "valid": true
   },
   {
@@ -10521,6 +10601,10 @@
   },
   {
     "text": "This period",
+    "valid": true
+  },
+  {
+    "text": "This photo could not be prepared.",
     "valid": true
   },
   {
@@ -11020,6 +11104,10 @@
     "valid": true
   },
   {
+    "text": "Upload",
+    "valid": true
+  },
+  {
     "text": "Upload a JSON file or paste JSON below, preview the diff, then apply valid changes to {locale}.",
     "valid": true
   },
@@ -11028,11 +11116,19 @@
     "valid": true
   },
   {
+    "text": "Upload media",
+    "valid": true
+  },
+  {
     "text": "Uploaded",
     "valid": true
   },
   {
     "text": "Uploaded {date}",
+    "valid": true
+  },
+  {
+    "text": "Uploading media needs a connection.",
     "valid": true
   },
   {
@@ -11481,6 +11577,10 @@
   },
   {
     "text": "Where Assist may help",
+    "valid": true
+  },
+  {
+    "text": "Who can see this",
     "valid": true
   },
   {
@@ -13176,6 +13276,10 @@
     "valid": true
   },
   {
+    "text": "{name} ({number})",
+    "valid": true
+  },
+  {
     "text": "{name} (सिस्टम भूमिका)",
     "valid": true
   },
@@ -13972,6 +14076,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 30 विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम 500 अक्षरों में चित्र का वर्णन करें।",
     "valid": true
   },
@@ -14233,6 +14341,10 @@
   },
   {
     "text": "अपने संस्थान द्वारा दिए गए खाते का उपयोग करें। आप अपने संस्थान के साइन-इन पेज पर साइन इन करेंगे और फिर यहाँ लौट आएँगे।",
+    "valid": true
+  },
+  {
+    "text": "अपलोड करें",
     "valid": true
   },
   {
@@ -15608,6 +15720,10 @@
     "valid": true
   },
   {
+    "text": "इसे कौन देख सकता है",
+    "valid": true
+  },
+  {
     "text": "इसे संस्था की योजना में जोड़ने के बारे में अपने व्यवस्थापक से पूछें।",
     "valid": true
   },
@@ -16041,6 +16157,10 @@
   },
   {
     "text": "ऐप में",
+    "valid": true
+  },
+  {
+    "text": "ऐसी फ़ाइल चुनें जो खाली न हो।",
     "valid": true
   },
   {
@@ -16873,6 +16993,10 @@
   },
   {
     "text": "कोई फ़ॉर्म नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई फ़ोटो, वीडियो, ऑडियो फ़ाइल या PDF चुनें।",
     "valid": true
   },
   {
@@ -17920,6 +18044,10 @@
     "valid": true
   },
   {
+    "text": "टैग किए गए विद्यार्थी",
+    "valid": true
+  },
+  {
     "text": "टैब बदलना",
     "valid": true
   },
@@ -18941,6 +19069,10 @@
   },
   {
     "text": "परिवारों के लिए",
+    "valid": true
+  },
+  {
+    "text": "परिवारों के साथ साझा करने के लिए कम से कम एक विद्यार्थी को टैग करें।",
     "valid": true
   },
   {
@@ -20140,11 +20272,23 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल खोलें",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल चुनें",
     "valid": true
   },
   {
     "text": "फ़ाइल प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल बदल गई या पहुँची नहीं। फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -20908,6 +21052,10 @@
     "valid": true
   },
   {
+    "text": "मान्य तारीख और समय दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "मान्य तिथि (YYYY-MM-DD) दर्ज करें।",
     "valid": true
   },
@@ -20973,6 +21121,18 @@
   },
   {
     "text": "मिश्रित",
+    "valid": true
+  },
+  {
+    "text": "मीडिया अपलोड करने के लिए कनेक्शन चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "मीडिया अपलोड करें",
+    "valid": true
+  },
+  {
+    "text": "मीडिया अपलोड हो गया।",
     "valid": true
   },
   {
@@ -21265,6 +21425,10 @@
   },
   {
     "text": "यह फ़ील्ड जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ोटो तैयार नहीं हो सकी।",
     "valid": true
   },
   {
@@ -21748,6 +21912,10 @@
     "valid": true
   },
   {
+    "text": "लेने की तारीख और समय",
+    "valid": true
+  },
+  {
     "text": "लेने के लिए तैयार",
     "valid": true
   },
@@ -21965,6 +22133,10 @@
   },
   {
     "text": "वित्त फ़ील्ड",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थियों की सूची लोड नहीं हो सकी।",
     "valid": true
   },
   {
@@ -23121,6 +23293,10 @@
   },
   {
     "text": "समय-सारणी स्लॉट सहेजा नहीं जा सका। फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "समर्थित फ़ोटो, वीडियो, ऑडियो फ़ाइल या PDF चुनें।",
     "valid": true
   },
   {
@@ -24328,6 +24504,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்சம் 30 கற்பவர்களைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்சம் {max}",
     "valid": true
   },
@@ -24940,6 +25120,10 @@
     "valid": true
   },
   {
+    "text": "ஆதரிக்கப்படும் புகைப்படம், காணொளி, ஒலிக் கோப்பு அல்லது PDF கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஆதரிக்கப்படும் மொழிகள்",
     "valid": true
   },
@@ -25257,6 +25441,10 @@
   },
   {
     "text": "இதே போன்ற பெயர் இந்த நிறுவனத்தில் ஏற்கனவே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இதை யார் பார்க்கலாம்",
     "valid": true
   },
   {
@@ -25893,6 +26081,10 @@
   },
   {
     "text": "இந்தப் பிரிவை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் புகைப்படத்தைத் தயாரிக்க முடியவில்லை.",
     "valid": true
   },
   {
@@ -26960,7 +27152,19 @@
     "valid": true
   },
   {
+    "text": "ஊடகத்தைப் பதிவேற்ற இணைய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "ஊடகத்தைப் பதிவேற்றவும்",
+    "valid": true
+  },
+  {
     "text": "ஊடகப் பகிர்வு",
+    "valid": true
+  },
+  {
+    "text": "ஊடகம் பதிவேற்றப்பட்டது.",
     "valid": true
   },
   {
@@ -27353,6 +27557,10 @@
   },
   {
     "text": "ஒரு பிரதியையும் கடன் பெறுபவரையும் தேர்வுசெய்க.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு புகைப்படம், காணொளி, ஒலிக் கோப்பு அல்லது PDF கோப்பைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -27816,6 +28024,10 @@
     "valid": true
   },
   {
+    "text": "கற்பவர் பட்டியலை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "கற்பவர் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -28268,6 +28480,10 @@
     "valid": true
   },
   {
+    "text": "காலியாக இல்லாத கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "காலை அமர்வு",
     "valid": true
   },
@@ -28341,6 +28557,10 @@
   },
   {
     "text": "குடும்பங்களுக்கு",
+    "valid": true
+  },
+  {
+    "text": "குடும்பங்களுடன் பகிர குறைந்தது ஒரு கற்பவரைக் குறியிடவும்.",
     "valid": true
   },
   {
@@ -28477,6 +28697,10 @@
   },
   {
     "text": "குறிப்பை 500 எழுத்துகளுக்குள் வைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறியிடப்பட்ட கற்பவர்கள்",
     "valid": true
   },
   {
@@ -28688,6 +28912,14 @@
     "valid": true
   },
   {
+    "text": "கோப்பு கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "கோப்பு மாறிவிட்டது அல்லது வந்துசேரவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "கோப்பு வடிவம்",
     "valid": true
   },
@@ -28697,6 +28929,10 @@
   },
   {
     "text": "கோப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பைத் திறக்கவும்",
     "valid": true
   },
   {
@@ -29333,6 +29569,10 @@
   },
   {
     "text": "செல்லுபடியாகும் தேதியை உள்ளிடவும் (YYYY-MM-DD).",
+    "valid": true
+  },
+  {
+    "text": "செல்லுபடியாகும் தேதியையும் நேரத்தையும் உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -31736,6 +31976,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்த தேதியும் நேரமும்",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்யப்படவில்லை",
     "valid": true
   },
@@ -31813,6 +32057,10 @@
   },
   {
     "text": "பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதிவேற்றவும்",
     "valid": true
   },
   {
@@ -34449,6 +34697,10 @@
   },
   {
     "text": "விளக்கமளித்தல்",
+    "valid": true
+  },
+  {
+    "text": "விளக்கவுரை",
     "valid": true
   },
   {
