@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "tenants": [
     {
       "id": "ten-ls",
@@ -27195,6 +27195,2740 @@
         "addedByProfileId": "rp-rv-mia-learner",
         "addedByRole": "learner",
         "addedAt": "2026-09-18T13:00:00Z"
+      }
+    ],
+    "catalogueRecords": [
+      {
+        "kind": "book",
+        "authors": [],
+        "isbn": null,
+        "publisher": null,
+        "year": null,
+        "classification": null,
+        "digitalAccess": null,
+        "source": "ai_photo",
+        "confirmedByStaffProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "language": "en-GB",
+        "id": "lcr-rv-ponds",
+        "title": "Pond Life Sketchbook",
+        "subjects": [
+          "Freshwater habitats"
+        ],
+        "summary": "Illustrated observations of life in a fictional pond."
+      },
+      {
+        "kind": "digital_resource",
+        "authors": [],
+        "isbn": null,
+        "publisher": null,
+        "year": null,
+        "classification": null,
+        "digitalAccess": {
+          "provider": "demo_library",
+          "externalId": "river-field-guide"
+        },
+        "source": "manual",
+        "confirmedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "language": "en-GB",
+        "id": "lcr-rv-rivers",
+        "title": "River Habitats Field Guide",
+        "subjects": [
+          "Freshwater habitats"
+        ],
+        "summary": "Field activities on freshwater plants and insects."
+      },
+      {
+        "kind": "book",
+        "authors": [],
+        "isbn": null,
+        "publisher": null,
+        "year": null,
+        "classification": null,
+        "digitalAccess": null,
+        "source": "manual",
+        "confirmedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "language": "en-US",
+        "id": "lcr-nb-algorithms",
+        "title": "Algorithms by Hand",
+        "subjects": [
+          "Algorithms"
+        ],
+        "summary": "Worked examples with a focus on tracing and testing."
+      },
+      {
+        "kind": "book",
+        "authors": [],
+        "isbn": null,
+        "publisher": null,
+        "year": null,
+        "classification": null,
+        "digitalAccess": null,
+        "source": "manual",
+        "confirmedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "language": "en-US",
+        "id": "lcr-nb-graphs",
+        "title": "Graph Problems for the Lab",
+        "subjects": [
+          "Algorithms"
+        ],
+        "summary": "Graph traversal exercises for introductory computing."
+      }
+    ],
+    "libraryCopies": [
+      {
+        "id": "lcp-rv-available",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "barcode": "RV-101",
+        "campusId": "cmp-rv-south",
+        "shelf": "Study collection",
+        "status": "available",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-rv-loaned",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "barcode": "RV-102",
+        "campusId": "cmp-rv-south",
+        "shelf": "Study collection",
+        "status": "on_loan",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-rv-held",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "barcode": "RV-103",
+        "campusId": "cmp-rv-south",
+        "shelf": "Study collection",
+        "status": "on_hold",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-rv-repair",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "barcode": "RV-104",
+        "campusId": "cmp-rv-south",
+        "shelf": "Study collection",
+        "status": "in_repair",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-nb-overdue",
+        "tenantId": "ten-nb",
+        "recordId": "lcr-nb-algorithms",
+        "barcode": "NB-201",
+        "campusId": "cmp-nb-main",
+        "shelf": "Study collection",
+        "status": "on_loan",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-nb-lost",
+        "tenantId": "ten-nb",
+        "recordId": "lcr-nb-algorithms",
+        "barcode": "NB-202",
+        "campusId": "cmp-nb-main",
+        "shelf": "Study collection",
+        "status": "lost",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      },
+      {
+        "id": "lcp-nb-withdrawn",
+        "tenantId": "ten-nb",
+        "recordId": "lcr-nb-graphs",
+        "barcode": "NB-203",
+        "campusId": "cmp-nb-main",
+        "shelf": "Study collection",
+        "status": "withdrawn",
+        "acquiredOn": "2026-09-02",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "loans": [
+      {
+        "id": "lln-rv-active",
+        "tenantId": "ten-rv",
+        "copyId": "lcp-rv-loaned",
+        "borrowerProfileId": "rp-rv-leo-learner",
+        "borrowerKind": "learner",
+        "issuedAt": "2026-11-24T10:00:00Z",
+        "dueOn": "2026-12-08",
+        "renewals": 0,
+        "status": "active",
+        "returnedAt": null,
+        "issuedByStaffProfileId": "rp-rv-amira-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000001",
+        "deviceId": null
+      },
+      {
+        "id": "lln-rv-returned",
+        "tenantId": "ten-rv",
+        "copyId": "lcp-rv-available",
+        "borrowerProfileId": "rp-rv-mia-learner",
+        "borrowerKind": "learner",
+        "issuedAt": "2026-09-04T10:00:00Z",
+        "dueOn": "2026-09-18",
+        "renewals": 0,
+        "status": "returned",
+        "returnedAt": "2026-09-16T10:00:00Z",
+        "issuedByStaffProfileId": "rp-rv-amira-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000002",
+        "deviceId": null
+      },
+      {
+        "id": "lln-rv-damaged",
+        "tenantId": "ten-rv",
+        "copyId": "lcp-rv-repair",
+        "borrowerProfileId": "rp-rv-tom-staff",
+        "borrowerKind": "staff",
+        "issuedAt": "2026-10-02T10:00:00Z",
+        "dueOn": "2026-10-16",
+        "renewals": 0,
+        "status": "returned",
+        "returnedAt": "2026-10-10T10:00:00Z",
+        "issuedByStaffProfileId": "rp-rv-amira-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000003",
+        "deviceId": null
+      },
+      {
+        "id": "lln-nb-overdue",
+        "tenantId": "ten-nb",
+        "copyId": "lcp-nb-overdue",
+        "borrowerProfileId": "rp-nb-marcus-staff",
+        "borrowerKind": "staff",
+        "issuedAt": "2026-10-21T10:00:00Z",
+        "dueOn": "2026-11-04",
+        "renewals": 0,
+        "status": "overdue",
+        "returnedAt": null,
+        "issuedByStaffProfileId": "rp-nb-elena-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000004",
+        "deviceId": null
+      },
+      {
+        "id": "lln-nb-lost",
+        "tenantId": "ten-nb",
+        "copyId": "lcp-nb-lost",
+        "borrowerProfileId": "rp-nb-aiden-learner",
+        "borrowerKind": "learner",
+        "issuedAt": "2026-10-16T10:00:00Z",
+        "dueOn": "2026-10-30",
+        "renewals": 0,
+        "status": "lost",
+        "returnedAt": null,
+        "issuedByStaffProfileId": "rp-nb-elena-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000005",
+        "deviceId": null
+      },
+      {
+        "id": "lln-nb-returned",
+        "tenantId": "ten-nb",
+        "copyId": "lcp-nb-withdrawn",
+        "borrowerProfileId": "rp-nb-jordan-learner",
+        "borrowerKind": "learner",
+        "issuedAt": "2026-09-03T10:00:00Z",
+        "dueOn": "2026-09-17",
+        "renewals": 0,
+        "status": "returned",
+        "returnedAt": "2026-09-25T10:00:00Z",
+        "issuedByStaffProfileId": "rp-nb-elena-staff",
+        "clientId": "b2580000-0000-4000-8000-000000000006",
+        "deviceId": null
+      }
+    ],
+    "holds": [
+      {
+        "id": "lhd-rv-waiting",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "borrowerProfileId": "rp-rv-mia-learner",
+        "placedAt": "2026-11-25T10:00:00Z",
+        "position": 2,
+        "status": "waiting",
+        "readyUntil": null
+      },
+      {
+        "id": "lhd-rv-ready",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "borrowerProfileId": "rp-rv-tom-staff",
+        "placedAt": "2026-11-23T10:00:00Z",
+        "position": 1,
+        "status": "ready",
+        "readyUntil": "2026-11-30T10:00:00Z"
+      },
+      {
+        "id": "lhd-rv-fulfilled",
+        "tenantId": "ten-rv",
+        "recordId": "lcr-rv-ponds",
+        "borrowerProfileId": "rp-rv-leo-learner",
+        "placedAt": "2026-11-20T10:00:00Z",
+        "position": 1,
+        "status": "fulfilled",
+        "readyUntil": null
+      },
+      {
+        "id": "lhd-nb-cancelled",
+        "tenantId": "ten-nb",
+        "recordId": "lcr-nb-algorithms",
+        "borrowerProfileId": "rp-nb-jordan-learner",
+        "placedAt": "2026-10-02T10:00:00Z",
+        "position": 1,
+        "status": "cancelled",
+        "readyUntil": null
+      },
+      {
+        "id": "lhd-nb-expired",
+        "tenantId": "ten-nb",
+        "recordId": "lcr-nb-algorithms",
+        "borrowerProfileId": "rp-nb-jordan-learner",
+        "placedAt": "2026-11-05T10:00:00Z",
+        "position": 1,
+        "status": "expired",
+        "readyUntil": null
+      }
+    ],
+    "libraryFines": [
+      {
+        "feeInvoiceId": null,
+        "deskReceiptNumber": null,
+        "waivedByStaffProfileId": "rp-rv-amira-staff",
+        "waiveReason": "The binding defect predated the loan.",
+        "id": "lfn-rv-waived",
+        "tenantId": "ten-rv",
+        "loanId": "lln-rv-damaged",
+        "borrowerProfileId": "rp-rv-tom-staff",
+        "reason": "damage",
+        "amount": 600,
+        "currency": "GBP",
+        "status": "waived"
+      },
+      {
+        "feeInvoiceId": null,
+        "deskReceiptNumber": null,
+        "waivedByStaffProfileId": null,
+        "waiveReason": null,
+        "id": "lfn-nb-open",
+        "tenantId": "ten-nb",
+        "loanId": "lln-nb-overdue",
+        "borrowerProfileId": "rp-nb-marcus-staff",
+        "reason": "overdue",
+        "amount": 300,
+        "currency": "USD",
+        "status": "open"
+      },
+      {
+        "feeInvoiceId": "inv-nb-3",
+        "deskReceiptNumber": null,
+        "waivedByStaffProfileId": null,
+        "waiveReason": null,
+        "id": "lfn-nb-invoiced",
+        "tenantId": "ten-nb",
+        "loanId": "lln-nb-lost",
+        "borrowerProfileId": "rp-nb-aiden-learner",
+        "reason": "lost",
+        "amount": 2500,
+        "currency": "USD",
+        "status": "invoiced"
+      },
+      {
+        "feeInvoiceId": null,
+        "deskReceiptNumber": "NB-LIB-001",
+        "waivedByStaffProfileId": null,
+        "waiveReason": null,
+        "id": "lfn-nb-paid",
+        "tenantId": "ten-nb",
+        "loanId": "lln-nb-returned",
+        "borrowerProfileId": "rp-nb-jordan-learner",
+        "reason": "overdue",
+        "amount": 200,
+        "currency": "USD",
+        "status": "paid"
+      }
+    ],
+    "readingRecommendations": [
+      {
+        "tenantId": "ten-rv",
+        "borrowerProfileId": "rp-rv-mia-learner",
+        "recordId": "lcr-rv-rivers",
+        "reason": "Continue exploring freshwater habitats after returning Pond Life Sketchbook.",
+        "aiGenerated": true,
+        "tier": "fast",
+        "createdAt": "2026-09-17T10:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "borrowerProfileId": "rp-nb-jordan-learner",
+        "recordId": "lcr-nb-algorithms",
+        "reason": "Try more algorithm exercises after returning Graph Problems for the Lab.",
+        "aiGenerated": true,
+        "tier": "fast",
+        "createdAt": "2026-09-26T10:00:00Z"
+      }
+    ],
+    "testSeries": [
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "targetExam": "Engineering entrance practice",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "tse-ax-draft",
+        "code": "AX-NEXT",
+        "name": "Next Diagnostic Series",
+        "classGroupIds": [
+          "clg-ax-advanced"
+        ],
+        "testIds": [
+          "tst-ax-adaptive"
+        ],
+        "status": "draft"
+      },
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "targetExam": "Engineering entrance practice",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "tse-ax-active",
+        "code": "AX-PRACTICE",
+        "name": "Engineering Entrance Practice",
+        "classGroupIds": [
+          "clg-ax-foundation",
+          "clg-ax-advanced"
+        ],
+        "testIds": [
+          "tst-ax-mock",
+          "tst-ax-adaptive"
+        ],
+        "status": "active"
+      },
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "targetExam": "Engineering entrance practice",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "tse-ax-completed",
+        "code": "AX-FIRST-MOCK",
+        "name": "September Timed Mock",
+        "classGroupIds": [
+          "clg-ax-foundation"
+        ],
+        "testIds": [
+          "tst-ax-mock"
+        ],
+        "status": "completed"
+      }
+    ],
+    "testRanks": [
+      {
+        "tenantId": "ten-ax",
+        "seriesId": "tse-ax-completed",
+        "testId": "tst-ax-mock",
+        "maxPoints": 12,
+        "participants": 2,
+        "publishedAt": "2026-10-01T08:00:00Z",
+        "learnerId": "lrn-ax-vijay",
+        "scorePoints": 3,
+        "rank": 1,
+        "percentileBps": 10000,
+        "sectionScores": [
+          {
+            "sectionId": "tsc-ax-mock-alg",
+            "scorePoints": 3,
+            "maxPoints": 8
+          },
+          {
+            "sectionId": "tsc-ax-mock-pool",
+            "scorePoints": 0,
+            "maxPoints": 4
+          }
+        ]
+      },
+      {
+        "tenantId": "ten-ax",
+        "seriesId": "tse-ax-completed",
+        "testId": "tst-ax-mock",
+        "maxPoints": 12,
+        "participants": 2,
+        "publishedAt": "2026-10-01T08:00:00Z",
+        "learnerId": "lrn-ax-divya",
+        "scorePoints": -2,
+        "rank": 2,
+        "percentileBps": 5000,
+        "sectionScores": [
+          {
+            "sectionId": "tsc-ax-mock-alg",
+            "scorePoints": -1,
+            "maxPoints": 8
+          },
+          {
+            "sectionId": "tsc-ax-mock-pool",
+            "scorePoints": -1,
+            "maxPoints": 4
+          }
+        ]
+      }
+    ],
+    "doubts": [
+      {
+        "tenantId": "ten-ax",
+        "attachmentCount": 0,
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dbt-ax-open",
+        "learnerId": "lrn-ax-vijay",
+        "courseSpaceId": "csp-ax-algebra",
+        "questionItemId": "qit-ax-quad-mcq",
+        "subjectId": "sub-ax-algebra",
+        "text": "When does a quadratic have a repeated root?",
+        "status": "open",
+        "clientId": "b2580000-0000-4000-8000-000000000007"
+      },
+      {
+        "tenantId": "ten-ax",
+        "attachmentCount": 0,
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dbt-ax-ai-answered",
+        "learnerId": "lrn-ax-arun",
+        "courseSpaceId": null,
+        "questionItemId": "qit-ax-quad-mcq",
+        "subjectId": "sub-ax-algebra",
+        "text": "Which coefficients belong in the discriminant?",
+        "status": "ai_answered",
+        "clientId": "b2580000-0000-4000-8000-000000000008"
+      },
+      {
+        "tenantId": "ten-ax",
+        "attachmentCount": 0,
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dbt-ax-answered",
+        "learnerId": "lrn-ax-divya",
+        "courseSpaceId": "csp-ax-algebra",
+        "questionItemId": "qit-ax-quad-numeric",
+        "subjectId": "sub-ax-algebra",
+        "text": "Can I find the sum of the roots before factoring?",
+        "status": "answered",
+        "clientId": "b2580000-0000-4000-8000-000000000009"
+      },
+      {
+        "tenantId": "ten-ax",
+        "attachmentCount": 0,
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dbt-ax-closed",
+        "learnerId": "lrn-ax-vijay",
+        "courseSpaceId": "csp-ax-algebra",
+        "questionItemId": null,
+        "subjectId": "sub-ax-algebra",
+        "text": "Does dividing both sides by two change the roots?",
+        "status": "closed",
+        "clientId": "b2580000-0000-4000-8000-000000000010"
+      }
+    ],
+    "doubtAnswers": [
+      {
+        "id": "dba-ax-ai",
+        "tenantId": "ten-ax",
+        "doubtId": "dbt-ax-ai-answered",
+        "kind": "ai",
+        "text": "Read the coefficients from ax² + bx + c = 0, then substitute them into b² − 4ac.",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "sources": [
+          {
+            "moduleId": "M33",
+            "recordType": "questionItem",
+            "recordId": "qit-ax-quad-mcq",
+            "label": "Batch practice: quadratic discriminants"
+          }
+        ],
+        "answeredByStaffProfileId": null,
+        "verifiedByStaffProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "kind": "staff",
+        "aiGenerated": false,
+        "tier": null,
+        "sources": [],
+        "answeredByStaffProfileId": "rp-ax-meena-staff",
+        "verifiedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dba-ax-staff",
+        "doubtId": "dbt-ax-answered",
+        "text": "Use −b/a once the equation is written in standard form."
+      },
+      {
+        "tenantId": "ten-ax",
+        "kind": "staff",
+        "aiGenerated": false,
+        "tier": null,
+        "sources": [],
+        "answeredByStaffProfileId": "rp-ax-meena-staff",
+        "verifiedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "dba-ax-closed",
+        "doubtId": "dbt-ax-closed",
+        "text": "Dividing both sides by a nonzero number preserves the solutions."
+      }
+    ],
+    "weakTopicPlans": [
+      {
+        "tenantId": "ten-ax",
+        "seriesId": "tse-ax-active",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "wtp-ax-draft",
+        "learnerId": "lrn-ax-nila",
+        "topics": [
+          {
+            "outcomeId": "out-ax-mech-1",
+            "reason": "Practise identifying the known quantities before choosing an equation.",
+            "suggestedItemCount": 4
+          }
+        ],
+        "status": "draft",
+        "sharedByStaffProfileId": null,
+        "sharedAt": null
+      },
+      {
+        "tenantId": "ten-ax",
+        "seriesId": "tse-ax-active",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "id": "wtp-ax-shared",
+        "learnerId": "lrn-ax-arun",
+        "topics": [
+          {
+            "outcomeId": "out-ax-alg-1",
+            "reason": "Review the signs of the coefficients when computing the discriminant.",
+            "suggestedItemCount": 5
+          }
+        ],
+        "status": "shared",
+        "sharedByStaffProfileId": "rp-ax-meena-staff",
+        "sharedAt": "2026-10-22T08:00:00Z"
+      }
+    ],
+    "catalogueCourses": [
+      {
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "programId": "prg-harmony",
+        "sessionMinutes": 45,
+        "ageMin": null,
+        "ageMax": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "scc-hm-piano",
+        "code": "HM-PIANO",
+        "name": "Piano Studio",
+        "deliveryMode": "in_person",
+        "status": "active"
+      },
+      {
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "programId": "prg-harmony",
+        "sessionMinutes": 45,
+        "ageMin": null,
+        "ageMax": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "scc-hm-draft",
+        "code": "HM-RHYTHM",
+        "name": "Rhythm Workshop",
+        "deliveryMode": "hybrid",
+        "status": "draft"
+      },
+      {
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "programId": "prg-harmony",
+        "sessionMinutes": 45,
+        "ageMin": null,
+        "ageMax": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "id": "scc-hm-retired",
+        "code": "HM-KEYS",
+        "name": "Keyboard Basics",
+        "deliveryMode": "online",
+        "status": "retired"
+      }
+    ],
+    "sessionPacks": [
+      {
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "currency": "SGD",
+        "active": true,
+        "id": "spk-hm-studio",
+        "name": "Four studio sessions",
+        "sessions": 4,
+        "validityDays": 30,
+        "price": 10000,
+        "trial": false
+      },
+      {
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "currency": "SGD",
+        "active": true,
+        "id": "spk-hm-trial",
+        "name": "Introductory trial session",
+        "sessions": 1,
+        "validityDays": 14,
+        "price": 0,
+        "trial": true
+      }
+    ],
+    "packPurchases": [
+      {
+        "tenantId": "ten-hm",
+        "packId": "spk-hm-studio",
+        "sessionsTotal": 4,
+        "id": "spp-hm-active",
+        "learnerId": "lrn-hm-chloe",
+        "purchasedAt": "2026-11-18T15:00:00Z",
+        "expiresOn": "2026-12-18",
+        "sessionsUsed": 2,
+        "feeInvoiceId": "inv-hm-2",
+        "status": "active"
+      },
+      {
+        "tenantId": "ten-hm",
+        "packId": "spk-hm-trial",
+        "sessionsTotal": 1,
+        "id": "spp-hm-exhausted",
+        "learnerId": "lrn-hm-marcus",
+        "purchasedAt": "2026-11-20T02:00:00Z",
+        "expiresOn": "2026-12-04",
+        "sessionsUsed": 1,
+        "feeInvoiceId": null,
+        "status": "exhausted"
+      },
+      {
+        "tenantId": "ten-hm",
+        "packId": "spk-hm-studio",
+        "sessionsTotal": 4,
+        "id": "spp-hm-expired",
+        "learnerId": "lrn-hm-rachel",
+        "purchasedAt": "2026-11-01T06:00:00Z",
+        "expiresOn": "2026-12-01",
+        "sessionsUsed": 0,
+        "feeInvoiceId": "inv-hm-3",
+        "status": "expired"
+      },
+      {
+        "tenantId": "ten-hm",
+        "packId": "spk-hm-studio",
+        "sessionsTotal": 4,
+        "id": "spp-hm-refunded",
+        "learnerId": "lrn-hm-ethan",
+        "purchasedAt": "2026-09-12T11:00:00Z",
+        "expiresOn": "2026-10-12",
+        "sessionsUsed": 0,
+        "feeInvoiceId": "inv-hm-1",
+        "status": "refunded"
+      }
+    ],
+    "classSessions": [
+      {
+        "id": "css-hm-regular",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "regular",
+        "startsAt": "2026-11-23T08:00:00Z",
+        "endsAt": "2026-11-23T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 4,
+        "status": "done"
+      },
+      {
+        "id": "css-hm-trial",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "trial",
+        "startsAt": "2026-11-22T08:00:00Z",
+        "endsAt": "2026-11-22T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 1,
+        "status": "done"
+      },
+      {
+        "id": "css-hm-make-up",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "make_up",
+        "startsAt": "2026-11-27T08:00:00Z",
+        "endsAt": "2026-11-27T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 1,
+        "status": "done"
+      },
+      {
+        "id": "css-hm-scheduled",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "regular",
+        "startsAt": "2026-12-07T08:00:00Z",
+        "endsAt": "2026-12-07T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 4,
+        "status": "scheduled"
+      },
+      {
+        "id": "css-hm-cancelled",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "regular",
+        "startsAt": "2026-12-04T08:00:00Z",
+        "endsAt": "2026-12-04T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 4,
+        "status": "cancelled"
+      },
+      {
+        "id": "css-hm-released",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "regular",
+        "startsAt": "2026-12-02T08:00:00Z",
+        "endsAt": "2026-12-02T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 4,
+        "status": "done"
+      }
+    ],
+    "sessionBookings": [
+      {
+        "id": "sbk-hm-booked",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-scheduled",
+        "learnerId": "lrn-hm-chloe",
+        "purchaseId": "spp-hm-active",
+        "status": "booked",
+        "deductsSession": false,
+        "makeUpForBookingId": null,
+        "clientId": "b2580000-0000-4000-8000-000000000011",
+        "deviceId": null,
+        "bookedAt": "2026-11-27T07:00:00Z"
+      },
+      {
+        "id": "sbk-hm-attended",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-trial",
+        "learnerId": "lrn-hm-marcus",
+        "purchaseId": "spp-hm-exhausted",
+        "status": "attended",
+        "deductsSession": true,
+        "makeUpForBookingId": null,
+        "clientId": "b2580000-0000-4000-8000-000000000012",
+        "deviceId": null,
+        "bookedAt": "2026-11-20T07:00:00Z"
+      },
+      {
+        "id": "sbk-hm-missed",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-regular",
+        "learnerId": "lrn-hm-chloe",
+        "purchaseId": "spp-hm-active",
+        "status": "no_show",
+        "deductsSession": true,
+        "makeUpForBookingId": null,
+        "clientId": "b2580000-0000-4000-8000-000000000013",
+        "deviceId": null,
+        "bookedAt": "2026-11-20T07:00:00Z"
+      },
+      {
+        "id": "sbk-hm-make-up",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-make-up",
+        "learnerId": "lrn-hm-chloe",
+        "purchaseId": "spp-hm-active",
+        "status": "attended",
+        "deductsSession": false,
+        "makeUpForBookingId": "sbk-hm-missed",
+        "clientId": "b2580000-0000-4000-8000-000000000014",
+        "deviceId": null,
+        "bookedAt": "2026-11-24T07:00:00Z"
+      },
+      {
+        "id": "sbk-hm-learner-cancelled",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-released",
+        "learnerId": "lrn-hm-chloe",
+        "purchaseId": "spp-hm-active",
+        "status": "cancelled_by_learner",
+        "deductsSession": true,
+        "makeUpForBookingId": null,
+        "clientId": "b2580000-0000-4000-8000-000000000015",
+        "deviceId": null,
+        "bookedAt": "2026-11-25T07:00:00Z"
+      },
+      {
+        "id": "sbk-hm-institution-cancelled",
+        "tenantId": "ten-hm",
+        "sessionId": "css-hm-cancelled",
+        "learnerId": "lrn-hm-chloe",
+        "purchaseId": "spp-hm-active",
+        "status": "cancelled_by_institution",
+        "deductsSession": false,
+        "makeUpForBookingId": null,
+        "clientId": "b2580000-0000-4000-8000-000000000016",
+        "deviceId": null,
+        "bookedAt": "2026-11-25T07:00:00Z"
+      }
+    ],
+    "programRequirements": [
+      {
+        "id": "prq-nb-core",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "name": "Computing Core",
+        "category": "core",
+        "creditSystem": "semester_hours",
+        "minCredits": 6,
+        "maxCredits": 12,
+        "subjectIds": [
+          "sub-nb-programming",
+          "sub-nb-computing-math"
+        ],
+        "effectiveFromYearId": "cal-nb-2026"
+      },
+      {
+        "id": "prq-nb-electives",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "name": "Systems Electives",
+        "category": "elective",
+        "creditSystem": "semester_hours",
+        "minCredits": 6,
+        "maxCredits": 9,
+        "subjectIds": [
+          "sub-nb-databases",
+          "sub-nb-systems"
+        ],
+        "effectiveFromYearId": "cal-nb-2026"
+      },
+      {
+        "id": "prq-nb-project",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "name": "Honours Capstone",
+        "category": "project",
+        "creditSystem": "ects",
+        "minCredits": 6,
+        "maxCredits": null,
+        "subjectIds": [
+          "sub-nb-systems"
+        ],
+        "effectiveFromYearId": "cal-nb-2026"
+      }
+    ],
+    "registrationWindows": [
+      {
+        "id": "rgw-nb-fall-closed",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "yearLevelId": "ylv-nb-first-year",
+        "academicYearId": "cal-nb-2026",
+        "periodId": "per-nb-fall",
+        "opensAt": "2026-08-25T13:00:00Z",
+        "closesAt": "2026-09-04T21:00:00Z",
+        "minCredits": 6,
+        "maxCredits": 18,
+        "status": "closed"
+      },
+      {
+        "id": "rgw-nb-spring-open",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "yearLevelId": "ylv-nb-second-year",
+        "academicYearId": "cal-nb-2026",
+        "periodId": "per-nb-spring",
+        "opensAt": "2026-11-16T13:00:00Z",
+        "closesAt": "2026-12-04T21:00:00Z",
+        "minCredits": 6,
+        "maxCredits": 18,
+        "status": "open"
+      },
+      {
+        "id": "rgw-nb-spring-draft",
+        "tenantId": "ten-nb",
+        "programId": "prg-northbridge",
+        "yearLevelId": null,
+        "academicYearId": "cal-nb-2026",
+        "periodId": "per-nb-spring",
+        "opensAt": "2027-01-19T13:00:00Z",
+        "closesAt": "2027-01-29T21:00:00Z",
+        "minCredits": 3,
+        "maxCredits": 12,
+        "status": "draft"
+      }
+    ],
+    "electiveRegistrations": [
+      {
+        "id": "elr-nb-confirmed",
+        "tenantId": "ten-nb",
+        "windowId": "rgw-nb-fall-closed",
+        "learnerId": "lrn-nb-jordan",
+        "choices": [
+          {
+            "subjectOfferingId": "off-nb-first-year-1",
+            "priority": 1
+          },
+          {
+            "subjectOfferingId": "off-nb-first-year-2",
+            "priority": 2
+          }
+        ],
+        "status": "confirmed",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-09-02T15:00:00Z",
+        "clientId": "b263a100-c000-4b00-8d00-e000a0000001",
+        "submittedAt": "2026-08-26T14:00:00Z"
+      },
+      {
+        "id": "elr-nb-rejected",
+        "tenantId": "ten-nb",
+        "windowId": "rgw-nb-fall-closed",
+        "learnerId": "lrn-nb-sofia",
+        "choices": [
+          {
+            "subjectOfferingId": "off-nb-second-year-1",
+            "priority": 1
+          }
+        ],
+        "status": "rejected",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-09-03T16:00:00Z",
+        "clientId": "b263a100-c000-4b00-8d00-e000a0000002",
+        "submittedAt": "2026-08-27T14:30:00Z"
+      },
+      {
+        "id": "elr-nb-submitted",
+        "tenantId": "ten-nb",
+        "windowId": "rgw-nb-spring-open",
+        "learnerId": "lrn-nb-aiden",
+        "choices": [
+          {
+            "subjectOfferingId": "off-nb-second-year-1",
+            "priority": 1
+          },
+          {
+            "subjectOfferingId": "off-nb-second-year-2",
+            "priority": 2
+          }
+        ],
+        "status": "submitted",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "clientId": "b263a100-c000-4b00-8d00-e000a0000003",
+        "submittedAt": "2026-11-18T14:00:00Z"
+      },
+      {
+        "id": "elr-nb-waitlisted",
+        "tenantId": "ten-nb",
+        "windowId": "rgw-nb-spring-open",
+        "learnerId": "lrn-nb-nora",
+        "choices": [
+          {
+            "subjectOfferingId": "off-nb-second-year-2",
+            "priority": 1
+          }
+        ],
+        "status": "waitlisted",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "clientId": "b263a100-c000-4b00-8d00-e000a0000004",
+        "submittedAt": "2026-11-19T15:30:00Z"
+      },
+      {
+        "id": "elr-nb-withdrawn",
+        "tenantId": "ten-nb",
+        "windowId": "rgw-nb-spring-open",
+        "learnerId": "lrn-nb-jordan",
+        "choices": [
+          {
+            "subjectOfferingId": "off-nb-second-year-1",
+            "priority": 1
+          }
+        ],
+        "status": "withdrawn",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "clientId": "b263a100-c000-4b00-8d00-e000a0000005",
+        "submittedAt": "2026-11-20T16:00:00Z"
+      }
+    ],
+    "degreeAudits": [
+      {
+        "id": "dau-nb-aiden-progress",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "programId": "prg-northbridge",
+        "computedAt": "2026-11-20T12:00:00Z",
+        "creditsEarned": 12,
+        "creditsRequired": 18,
+        "gpa": 3.6,
+        "gpaScale": 4,
+        "requirements": [
+          {
+            "requirementId": "prq-nb-core",
+            "creditsEarned": 6,
+            "creditsRequired": 6,
+            "satisfied": true
+          },
+          {
+            "requirementId": "prq-nb-electives",
+            "creditsEarned": 6,
+            "creditsRequired": 6,
+            "satisfied": true
+          },
+          {
+            "requirementId": "prq-nb-project",
+            "creditsEarned": 0,
+            "creditsRequired": 6,
+            "satisfied": false
+          }
+        ],
+        "eligibleToGraduate": false
+      },
+      {
+        "id": "dau-nb-nora-eligible",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-nora",
+        "programId": "prg-northbridge",
+        "computedAt": "2026-11-21T12:00:00Z",
+        "creditsEarned": 18,
+        "creditsRequired": 18,
+        "gpa": 3.85,
+        "gpaScale": 4,
+        "requirements": [
+          {
+            "requirementId": "prq-nb-core",
+            "creditsEarned": 6,
+            "creditsRequired": 6,
+            "satisfied": true
+          },
+          {
+            "requirementId": "prq-nb-electives",
+            "creditsEarned": 6,
+            "creditsRequired": 6,
+            "satisfied": true
+          },
+          {
+            "requirementId": "prq-nb-project",
+            "creditsEarned": 6,
+            "creditsRequired": 6,
+            "satisfied": true
+          }
+        ],
+        "eligibleToGraduate": true
+      }
+    ],
+    "theses": [
+      {
+        "id": "ths-nb-proposal",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-sofia",
+        "title": "Queue Scheduler Verification",
+        "supervisorStaffProfileIds": [
+          "rp-nb-elena-staff"
+        ],
+        "stage": "proposal",
+        "milestones": [
+          {
+            "name": "Problem statement",
+            "dueOn": "2026-10-15",
+            "completedOn": null
+          }
+        ],
+        "externalExaminerName": null,
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-in-progress",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "title": "Columnar Storage Compression",
+        "supervisorStaffProfileIds": [
+          "rp-nb-marcus-staff"
+        ],
+        "stage": "in_progress",
+        "milestones": [
+          {
+            "name": "Literature review",
+            "dueOn": "2026-10-01",
+            "completedOn": "2026-09-29"
+          }
+        ],
+        "externalExaminerName": null,
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-submitted",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-jordan",
+        "title": "Loop Invariant Synthesis",
+        "supervisorStaffProfileIds": [
+          "rp-nb-elena-staff",
+          "rp-nb-marcus-staff"
+        ],
+        "stage": "submitted",
+        "milestones": [
+          {
+            "name": "Draft submission",
+            "dueOn": "2026-11-10",
+            "completedOn": "2026-11-09"
+          }
+        ],
+        "externalExaminerName": null,
+        "originalitySignalId": "ors-nb-jordan-ready",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-under-exam",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-nora",
+        "title": "Memory Safety Diagnostics",
+        "supervisorStaffProfileIds": [
+          "rp-nb-marcus-staff"
+        ],
+        "stage": "under_examination",
+        "milestones": [
+          {
+            "name": "Final manuscript",
+            "dueOn": "2026-11-05",
+            "completedOn": "2026-11-04"
+          }
+        ],
+        "externalExaminerName": "Dr. Claire Bennett",
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-revisions",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "title": "Query Plan Visualisation",
+        "supervisorStaffProfileIds": [
+          "rp-nb-elena-staff"
+        ],
+        "stage": "revisions",
+        "milestones": [
+          {
+            "name": "Examiner response",
+            "dueOn": "2027-03-10",
+            "completedOn": null
+          }
+        ],
+        "externalExaminerName": "Dr. Samuel Ortiz",
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-accepted",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-nora",
+        "title": "Fault Injection Benchmarks",
+        "supervisorStaffProfileIds": [
+          "rp-nb-robert-staff",
+          "rp-nb-elena-staff"
+        ],
+        "stage": "accepted",
+        "milestones": [
+          {
+            "name": "Deposit copy",
+            "dueOn": "2027-04-20",
+            "completedOn": "2027-04-18"
+          }
+        ],
+        "externalExaminerName": "Prof. Hannah Cho",
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ths-nb-withdrawn",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-sofia",
+        "title": "Graph Partitioning Study",
+        "supervisorStaffProfileIds": [
+          "rp-nb-robert-staff"
+        ],
+        "stage": "withdrawn",
+        "milestones": [
+          {
+            "name": "Scope review",
+            "dueOn": "2026-09-18",
+            "completedOn": null
+          }
+        ],
+        "externalExaminerName": null,
+        "originalitySignalId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "pathAdvice": [
+      {
+        "id": "pad-nb-draft",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-jordan",
+        "aiGenerated": true,
+        "tier": "reasoning",
+        "suggestions": [
+          {
+            "subjectId": "sub-nb-databases",
+            "reason": "Advances the systems elective requirement."
+          }
+        ],
+        "warnings": [
+          "Confirm prerequisites with your academic advisor before registering."
+        ],
+        "status": "draft",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "createdAt": "2026-11-15T14:00:00Z"
+      },
+      {
+        "id": "pad-nb-reviewed",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "suggestions": [
+          {
+            "subjectId": "sub-nb-systems",
+            "reason": "Completes the capstone project credit block."
+          }
+        ],
+        "warnings": [],
+        "status": "reviewed",
+        "reviewedByStaffProfileId": "rp-nb-marcus-staff",
+        "reviewedAt": "2026-11-17T16:30:00Z",
+        "createdAt": "2026-11-16T13:00:00Z"
+      }
+    ],
+    "storeProducts": [
+      {
+        "id": "prd-ax-course",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "course",
+        "refIds": [
+          "csp-ax-algebra"
+        ],
+        "slug": "apex-foundation-algebra",
+        "title": "Foundation Algebra",
+        "description": "Store listing for Foundation Algebra.",
+        "copySource": "ai_draft",
+        "price": 150000,
+        "currency": "INR",
+        "compareAtPrice": 200000,
+        "billingInterval": null,
+        "trialDays": null,
+        "status": "published",
+        "publishedByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-ax-subscription",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "subscription",
+        "refIds": [
+          "csp-ax-algebra"
+        ],
+        "slug": "apex-monthly-pass",
+        "title": "Apex Monthly Pass",
+        "description": "Store listing for Apex Monthly Pass.",
+        "copySource": "manual",
+        "price": 50000,
+        "currency": "INR",
+        "compareAtPrice": null,
+        "billingInterval": "month",
+        "trialDays": 7,
+        "status": "published",
+        "publishedByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-ax-ai-draft",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "course",
+        "refIds": [
+          "csp-ax-algebra"
+        ],
+        "slug": "apex-algebra-revision-draft",
+        "title": "Algebra Revision Sprint",
+        "description": "Store listing for Algebra Revision Sprint.",
+        "copySource": "ai_draft",
+        "price": 90000,
+        "currency": "INR",
+        "compareAtPrice": null,
+        "billingInterval": null,
+        "trialDays": null,
+        "status": "draft",
+        "publishedByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-hm-course",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "course",
+        "refIds": [
+          "csp-hm-sight-read"
+        ],
+        "slug": "harmony-sight-reading",
+        "title": "Sight-Reading Course",
+        "description": "Store listing for Sight-Reading Course.",
+        "copySource": "manual",
+        "price": 6000,
+        "currency": "SGD",
+        "compareAtPrice": null,
+        "billingInterval": null,
+        "trialDays": null,
+        "status": "published",
+        "publishedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-hm-pack",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "session_pack",
+        "refIds": [
+          "spk-hm-studio"
+        ],
+        "slug": "harmony-four-session-pack",
+        "title": "Four Studio Sessions",
+        "description": "Store listing for Four Studio Sessions.",
+        "copySource": "manual",
+        "price": 10000,
+        "currency": "SGD",
+        "compareAtPrice": 12000,
+        "billingInterval": null,
+        "trialDays": null,
+        "status": "published",
+        "publishedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-hm-bundle",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "bundle",
+        "refIds": [
+          "prd-hm-course",
+          "prd-hm-pack"
+        ],
+        "slug": "harmony-piano-starter-bundle",
+        "title": "Piano Starter Bundle",
+        "description": "Store listing for Piano Starter Bundle.",
+        "copySource": "manual",
+        "price": 14000,
+        "currency": "SGD",
+        "compareAtPrice": 16000,
+        "billingInterval": null,
+        "trialDays": null,
+        "status": "published",
+        "publishedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "prd-hm-archived",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "subscription",
+        "refIds": [
+          "csp-hm-piano"
+        ],
+        "slug": "harmony-annual-archive-pass",
+        "title": "Legacy Annual Pass",
+        "description": "Store listing for Legacy Annual Pass.",
+        "copySource": "manual",
+        "price": 48000,
+        "currency": "SGD",
+        "compareAtPrice": null,
+        "billingInterval": "year",
+        "trialDays": 14,
+        "status": "archived",
+        "publishedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "coupons": [
+      {
+        "id": "cpn-ax-percent",
+        "tenantId": "ten-ax",
+        "code": "APEX10",
+        "kind": "percent",
+        "percentBps": 1000,
+        "amount": null,
+        "currency": null,
+        "productIds": [
+          "prd-ax-course"
+        ],
+        "validFrom": "2026-09-01T00:00:00Z",
+        "validUntil": "2026-12-31T23:59:59Z",
+        "maxRedemptions": 100,
+        "redemptions": 1,
+        "active": true
+      },
+      {
+        "id": "cpn-hm-amount",
+        "tenantId": "ten-hm",
+        "code": "HARMONY20",
+        "kind": "amount",
+        "percentBps": null,
+        "amount": 2000,
+        "currency": "SGD",
+        "productIds": [],
+        "validFrom": "2026-01-15T00:00:00Z",
+        "validUntil": "2026-12-31T23:59:59Z",
+        "maxRedemptions": 50,
+        "redemptions": 1,
+        "active": true
+      }
+    ],
+    "affiliates": [
+      {
+        "id": "aff-ax-partner",
+        "tenantId": "ten-ax",
+        "name": "Chennai STEM Circle",
+        "code": "STEM-REF-01",
+        "commissionBps": 1000,
+        "payoutEmail": "partner@stem.test",
+        "status": "active"
+      },
+      {
+        "id": "aff-hm-partner",
+        "tenantId": "ten-hm",
+        "name": "East Coast Guild",
+        "code": "MUSIC-REF-01",
+        "commissionBps": 1500,
+        "payoutEmail": "guild@music.test",
+        "status": "paused"
+      }
+    ],
+    "storeOrders": [
+      {
+        "id": "ord-ax-fulfilled",
+        "tenantId": "ten-ax",
+        "buyerProfileId": "rp-ax-meena-guardian",
+        "buyerEmail": "meena@apex.example.edu",
+        "learnerProfileId": "rp-ax-vijay-learner",
+        "lines": [
+          {
+            "productId": "prd-ax-course",
+            "unitPrice": 150000,
+            "quantity": 1,
+            "discount": 15000
+          }
+        ],
+        "couponId": "cpn-ax-percent",
+        "subtotal": 150000,
+        "discountTotal": 15000,
+        "taxTotal": 24300,
+        "total": 159300,
+        "currency": "INR",
+        "status": "fulfilled",
+        "provider": "demo_pay_in",
+        "gatewayReference": "payref-ax-ord-01",
+        "affiliateId": "aff-ax-partner",
+        "paidAt": "2026-09-10T06:05:00Z",
+        "createdAt": "2026-09-10T06:00:00Z"
+      },
+      {
+        "id": "ord-ax-paid",
+        "tenantId": "ten-ax",
+        "buyerProfileId": "rp-ax-arun-learner",
+        "buyerEmail": "arun.prakash@apex.example.edu",
+        "learnerProfileId": "rp-ax-arun-learner",
+        "lines": [
+          {
+            "productId": "prd-ax-subscription",
+            "unitPrice": 50000,
+            "quantity": 1,
+            "discount": 0
+          }
+        ],
+        "couponId": null,
+        "subtotal": 50000,
+        "discountTotal": 0,
+        "taxTotal": 9000,
+        "total": 59000,
+        "currency": "INR",
+        "status": "paid",
+        "provider": "demo_pay_in",
+        "gatewayReference": "payref-ax-ord-02",
+        "affiliateId": "aff-ax-partner",
+        "paidAt": "2026-09-14T08:10:00Z",
+        "createdAt": "2026-09-14T08:00:00Z"
+      },
+      {
+        "id": "ord-ax-pending",
+        "tenantId": "ten-ax",
+        "buyerProfileId": "rp-ax-lakshmi-guardian",
+        "buyerEmail": "lakshmi.murugan@family.test",
+        "learnerProfileId": "rp-ax-divya-learner",
+        "lines": [
+          {
+            "productId": "prd-ax-course",
+            "unitPrice": 150000,
+            "quantity": 1,
+            "discount": 0
+          }
+        ],
+        "couponId": null,
+        "subtotal": 150000,
+        "discountTotal": 0,
+        "taxTotal": 27000,
+        "total": 177000,
+        "currency": "INR",
+        "status": "pending",
+        "provider": "demo_pay_in",
+        "gatewayReference": null,
+        "affiliateId": "aff-ax-partner",
+        "paidAt": null,
+        "createdAt": "2026-10-05T09:00:00Z"
+      },
+      {
+        "id": "ord-hm-refunded",
+        "tenantId": "ten-hm",
+        "buyerProfileId": "rp-hm-mei-guardian",
+        "buyerEmail": "mei.chen@family.test",
+        "learnerProfileId": "rp-hm-chloe-learner",
+        "lines": [
+          {
+            "productId": "prd-hm-bundle",
+            "unitPrice": 14000,
+            "quantity": 1,
+            "discount": 2000
+          }
+        ],
+        "couponId": "cpn-hm-amount",
+        "subtotal": 14000,
+        "discountTotal": 2000,
+        "taxTotal": 1080,
+        "total": 13080,
+        "currency": "SGD",
+        "status": "refunded",
+        "provider": "demo_pay_sg",
+        "gatewayReference": "payref-hm-ord-01",
+        "affiliateId": "aff-hm-partner",
+        "paidAt": "2026-06-12T04:10:00Z",
+        "createdAt": "2026-06-12T04:00:00Z"
+      },
+      {
+        "id": "ord-hm-cancelled",
+        "tenantId": "ten-hm",
+        "buyerProfileId": "rp-hm-rachel-learner",
+        "buyerEmail": "rachel.lim@harmony.example.edu",
+        "learnerProfileId": "rp-hm-rachel-learner",
+        "lines": [
+          {
+            "productId": "prd-hm-course",
+            "unitPrice": 6000,
+            "quantity": 1,
+            "discount": 0
+          }
+        ],
+        "couponId": null,
+        "subtotal": 6000,
+        "discountTotal": 0,
+        "taxTotal": 540,
+        "total": 6540,
+        "currency": "SGD",
+        "status": "cancelled",
+        "provider": "demo_pay_sg",
+        "gatewayReference": null,
+        "affiliateId": null,
+        "paidAt": null,
+        "createdAt": "2026-07-03T05:00:00Z"
+      },
+      {
+        "id": "ord-hm-failed",
+        "tenantId": "ten-hm",
+        "buyerProfileId": null,
+        "buyerEmail": "guest.buyer@family.test",
+        "learnerProfileId": "rp-hm-marcus-learner",
+        "lines": [
+          {
+            "productId": "prd-hm-pack",
+            "unitPrice": 10000,
+            "quantity": 1,
+            "discount": 0
+          }
+        ],
+        "couponId": null,
+        "subtotal": 10000,
+        "discountTotal": 0,
+        "taxTotal": 900,
+        "total": 10900,
+        "currency": "SGD",
+        "status": "failed",
+        "provider": "demo_pay_sg",
+        "gatewayReference": "payref-hm-ord-03",
+        "affiliateId": null,
+        "paidAt": null,
+        "createdAt": "2026-08-14T07:00:00Z"
+      }
+    ],
+    "storeSubscriptions": [
+      {
+        "id": "ssb-ax-trialing",
+        "tenantId": "ten-ax",
+        "productId": "prd-ax-subscription",
+        "learnerProfileId": "rp-ax-nila-learner",
+        "status": "trialing",
+        "currentPeriodStart": "2026-10-01T00:00:00Z",
+        "currentPeriodEnd": "2026-10-08T00:00:00Z",
+        "cancelAtPeriodEnd": false,
+        "provider": "demo_pay_in",
+        "externalSubscriptionId": "subref-ax-01"
+      },
+      {
+        "id": "ssb-ax-active",
+        "tenantId": "ten-ax",
+        "productId": "prd-ax-subscription",
+        "learnerProfileId": "rp-ax-arun-learner",
+        "status": "active",
+        "currentPeriodStart": "2026-09-14T08:10:00Z",
+        "currentPeriodEnd": "2026-10-14T08:10:00Z",
+        "cancelAtPeriodEnd": false,
+        "provider": "demo_pay_in",
+        "externalSubscriptionId": "subref-ax-02"
+      },
+      {
+        "id": "ssb-ax-past-due",
+        "tenantId": "ten-ax",
+        "productId": "prd-ax-subscription",
+        "learnerProfileId": "rp-ax-vijay-learner",
+        "status": "past_due",
+        "currentPeriodStart": "2026-09-05T00:00:00Z",
+        "currentPeriodEnd": "2026-10-05T00:00:00Z",
+        "cancelAtPeriodEnd": false,
+        "provider": "demo_pay_in",
+        "externalSubscriptionId": "subref-ax-03"
+      },
+      {
+        "id": "ssb-hm-cancelled",
+        "tenantId": "ten-hm",
+        "productId": "prd-hm-archived",
+        "learnerProfileId": "rp-hm-rachel-learner",
+        "status": "cancelled",
+        "currentPeriodStart": "2026-01-15T00:00:00Z",
+        "currentPeriodEnd": "2026-07-15T00:00:00Z",
+        "cancelAtPeriodEnd": true,
+        "provider": "demo_pay_sg",
+        "externalSubscriptionId": "subref-hm-01"
+      },
+      {
+        "id": "ssb-hm-expired",
+        "tenantId": "ten-hm",
+        "productId": "prd-hm-archived",
+        "learnerProfileId": "rp-hm-marcus-learner",
+        "status": "expired",
+        "currentPeriodStart": "2026-01-10T00:00:00Z",
+        "currentPeriodEnd": "2026-06-10T00:00:00Z",
+        "cancelAtPeriodEnd": false,
+        "provider": "demo_pay_sg",
+        "externalSubscriptionId": "subref-hm-02"
+      }
+    ],
+    "affiliateConversions": [
+      {
+        "id": "afc-ax-pending",
+        "tenantId": "ten-ax",
+        "affiliateId": "aff-ax-partner",
+        "orderId": "ord-ax-pending",
+        "commission": 15000,
+        "currency": "INR",
+        "status": "pending"
+      },
+      {
+        "id": "afc-ax-approved",
+        "tenantId": "ten-ax",
+        "affiliateId": "aff-ax-partner",
+        "orderId": "ord-ax-paid",
+        "commission": 5000,
+        "currency": "INR",
+        "status": "approved"
+      },
+      {
+        "id": "afc-ax-paid",
+        "tenantId": "ten-ax",
+        "affiliateId": "aff-ax-partner",
+        "orderId": "ord-ax-fulfilled",
+        "commission": 13500,
+        "currency": "INR",
+        "status": "paid"
+      },
+      {
+        "id": "afc-hm-reversed",
+        "tenantId": "ten-hm",
+        "affiliateId": "aff-hm-partner",
+        "orderId": "ord-hm-refunded",
+        "commission": 1800,
+        "currency": "SGD",
+        "status": "reversed"
+      }
+    ],
+    "surveys": [
+      {
+        "id": "srv-nb-course-feedback",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "title": "CS101 Lab Experience Check-in",
+        "kind": "course_feedback",
+        "audience": "learners",
+        "targetClassGroupIds": [
+          "clg-nb-first-year"
+        ],
+        "targetCourseSpaceIds": [
+          "csp-nb-cs101"
+        ],
+        "subjectStaffProfileId": null,
+        "anonymity": "anonymous",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-09-01T13:00:00Z",
+        "closesAt": "2026-09-14T23:59:00Z",
+        "status": "closed",
+        "questions": [
+          {
+            "type": "rating",
+            "id": "sqn-nb-course-rating",
+            "prompt": "How clearly were the CS101 lab exercises explained?",
+            "required": true,
+            "scaleMax": 5
+          },
+          {
+            "type": "single_choice",
+            "id": "sqn-nb-course-format",
+            "prompt": "Which format helped you learn most?",
+            "required": true,
+            "options": [
+              "Live walkthrough",
+              "Written guide",
+              "Pair lab"
+            ]
+          },
+          {
+            "type": "multiple_choice",
+            "id": "sqn-nb-course-topics",
+            "prompt": "Which topics need practice?",
+            "required": false,
+            "options": [
+              "Loops",
+              "Testing",
+              "Debugging"
+            ]
+          },
+          {
+            "type": "text",
+            "id": "sqn-nb-course-notes",
+            "prompt": "What would improve the lab sessions next term?",
+            "required": true,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-nb-faculty-elena",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "title": "CS101 Instructor Feedback",
+        "kind": "faculty_feedback",
+        "audience": "learners",
+        "targetClassGroupIds": [
+          "clg-nb-first-year"
+        ],
+        "targetCourseSpaceIds": [
+          "csp-nb-cs101"
+        ],
+        "subjectStaffProfileId": "rp-nb-elena-staff",
+        "anonymity": "anonymous",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-09-02T13:00:00Z",
+        "closesAt": "2026-09-15T21:00:00Z",
+        "status": "closed",
+        "questions": [
+          {
+            "type": "rating",
+            "id": "sqn-nb-fac-clarity",
+            "prompt": "How well does the instructor check understanding during lectures?",
+            "required": true,
+            "scaleMax": 5
+          },
+          {
+            "type": "text",
+            "id": "sqn-nb-fac-notes",
+            "prompt": "Share constructive suggestions for class pacing or support.",
+            "required": false,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": [
+          "rp-nb-elena-staff",
+          "rp-nb-robert-staff"
+        ]
+      },
+      {
+        "id": "srv-rv-staff-wellbeing",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "title": "Autumn Term Staff Workload Pulse",
+        "kind": "staff",
+        "audience": "staff",
+        "targetClassGroupIds": [],
+        "targetCourseSpaceIds": [],
+        "subjectStaffProfileId": null,
+        "anonymity": "confidential",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-09-07T08:00:00Z",
+        "closesAt": "2026-09-25T17:00:00Z",
+        "status": "open",
+        "questions": [
+          {
+            "type": "rating",
+            "id": "sqn-rv-staff-workload",
+            "prompt": "How manageable is your weekly planning workload?",
+            "required": true,
+            "scaleMax": 5
+          },
+          {
+            "type": "text",
+            "id": "sqn-rv-staff-support",
+            "prompt": "What practical support would help your team this term?",
+            "required": false,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-rv-parent-evening",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "title": "Parent Consultation Slot Preference",
+        "kind": "parent",
+        "audience": "guardians",
+        "targetClassGroupIds": [
+          "clg-rv-south-year-five",
+          "clg-rv-north-year-ten"
+        ],
+        "targetCourseSpaceIds": [],
+        "subjectStaffProfileId": null,
+        "anonymity": "named",
+        "minResponsesToShow": 3,
+        "opensAt": "2026-09-02T08:00:00Z",
+        "closesAt": "2026-09-09T18:00:00Z",
+        "status": "archived",
+        "questions": [
+          {
+            "type": "single_choice",
+            "id": "sqn-rv-parent-slot",
+            "prompt": "Which consultation slot suits best?",
+            "required": true,
+            "options": [
+              "Afternoon (16:00)",
+              "Evening (18:00)",
+              "Online call"
+            ]
+          }
+        ],
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-rv-general-library",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "title": "After-School Clubs Interest Poll",
+        "kind": "general",
+        "audience": "learners",
+        "targetClassGroupIds": [
+          "clg-rv-south-year-five",
+          "clg-rv-south-year-seven"
+        ],
+        "targetCourseSpaceIds": [
+          "csp-rv-y5-eng"
+        ],
+        "subjectStaffProfileId": null,
+        "anonymity": "anonymous",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-10-05T08:00:00Z",
+        "closesAt": "2026-10-16T17:00:00Z",
+        "status": "draft",
+        "questions": [
+          {
+            "type": "multiple_choice",
+            "id": "sqn-rv-general-clubs",
+            "prompt": "Which clubs interest you?",
+            "required": true,
+            "options": [
+              "Reading club",
+              "Chess club",
+              "Robotics club"
+            ]
+          }
+        ],
+        "createdByStaffProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      }
+    ],
+    "surveyResponses": [
+      {
+        "id": "srp-nb-course-1",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-course-feedback",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-course-rating",
+            "rating": 5,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-format",
+            "rating": null,
+            "optionIndexes": [
+              0
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-topics",
+            "rating": null,
+            "optionIndexes": [
+              0,
+              1
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Worked loop traces made the lab tasks clear."
+          }
+        ],
+        "submittedAt": "2026-09-04T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000001",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-course-2",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-course-feedback",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-course-rating",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-format",
+            "rating": null,
+            "optionIndexes": [
+              0
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-topics",
+            "rating": null,
+            "optionIndexes": [
+              1
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "More unit-test starter cases would help before hand-in."
+          }
+        ],
+        "submittedAt": "2026-09-06T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000002",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-course-3",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-course-feedback",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-course-rating",
+            "rating": 5,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-format",
+            "rating": null,
+            "optionIndexes": [
+              1
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-topics",
+            "rating": null,
+            "optionIndexes": [
+              0,
+              2
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Stepwise checklists made debugging much faster."
+          }
+        ],
+        "submittedAt": "2026-09-08T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000003",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-course-4",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-course-feedback",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-course-rating",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-format",
+            "rating": null,
+            "optionIndexes": [
+              2
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-topics",
+            "rating": null,
+            "optionIndexes": [
+              1,
+              2
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Extra time on edge-case debugging would be helpful."
+          }
+        ],
+        "submittedAt": "2026-09-10T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000004",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-course-5",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-course-feedback",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-course-rating",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-format",
+            "rating": null,
+            "optionIndexes": [
+              0
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-topics",
+            "rating": null,
+            "optionIndexes": [
+              0
+            ],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-course-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Clear worked examples at the start of every lab."
+          }
+        ],
+        "submittedAt": "2026-09-12T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000005",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-fac-1",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-faculty-elena",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-fac-clarity",
+            "rating": 5,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-fac-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Quick recap slides at the start keep everyone aligned."
+          }
+        ],
+        "submittedAt": "2026-09-05T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000006",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-fac-2",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-faculty-elena",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-fac-clarity",
+            "rating": 5,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-fac-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Pacing fits the syllabus and examples are easy to follow."
+          }
+        ],
+        "submittedAt": "2026-09-07T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000007",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-fac-3",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-faculty-elena",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-fac-clarity",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-fac-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Five extra minutes for questions at the end would help."
+          }
+        ],
+        "submittedAt": "2026-09-09T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000008",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-fac-4",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-faculty-elena",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-fac-clarity",
+            "rating": 5,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-fac-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Live checks for understanding keep lectures engaging."
+          }
+        ],
+        "submittedAt": "2026-09-11T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000009",
+        "deviceId": null
+      },
+      {
+        "id": "srp-nb-fac-5",
+        "tenantId": "ten-nb",
+        "surveyId": "srv-nb-faculty-elena",
+        "respondentProfileId": null,
+        "anonymous": true,
+        "answers": [
+          {
+            "questionId": "sqn-nb-fac-clarity",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-nb-fac-notes",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "More Q&A buffer after difficult topics would be useful."
+          }
+        ],
+        "submittedAt": "2026-09-13T00:00:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000010",
+        "deviceId": null
+      },
+      {
+        "id": "srp-rv-staff-tom",
+        "tenantId": "ten-rv",
+        "surveyId": "srv-rv-staff-wellbeing",
+        "respondentProfileId": "rp-rv-tom-staff",
+        "anonymous": false,
+        "answers": [
+          {
+            "questionId": "sqn-rv-staff-workload",
+            "rating": 3,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-rv-staff-support",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Shared lesson-plan templates save time."
+          }
+        ],
+        "submittedAt": "2026-09-10T11:20:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000011",
+        "deviceId": null
+      },
+      {
+        "id": "srp-rv-staff-amira",
+        "tenantId": "ten-rv",
+        "surveyId": "srv-rv-staff-wellbeing",
+        "respondentProfileId": "rp-rv-amira-staff",
+        "anonymous": false,
+        "answers": [
+          {
+            "questionId": "sqn-rv-staff-workload",
+            "rating": 4,
+            "optionIndexes": [],
+            "text": null
+          },
+          {
+            "questionId": "sqn-rv-staff-support",
+            "rating": null,
+            "optionIndexes": [],
+            "text": "Protected department planning slots help."
+          }
+        ],
+        "submittedAt": "2026-09-11T15:05:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000012",
+        "deviceId": null
+      },
+      {
+        "id": "srp-rv-parent-grace",
+        "tenantId": "ten-rv",
+        "surveyId": "srv-rv-parent-evening",
+        "respondentProfileId": "rp-rv-grace-guardian",
+        "anonymous": false,
+        "answers": [
+          {
+            "questionId": "sqn-rv-parent-slot",
+            "rating": null,
+            "optionIndexes": [
+              0
+            ],
+            "text": null
+          }
+        ],
+        "submittedAt": "2026-09-03T18:10:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000013",
+        "deviceId": null
+      },
+      {
+        "id": "srp-rv-parent-amira",
+        "tenantId": "ten-rv",
+        "surveyId": "srv-rv-parent-evening",
+        "respondentProfileId": "rp-rv-amira-guardian",
+        "anonymous": false,
+        "answers": [
+          {
+            "questionId": "sqn-rv-parent-slot",
+            "rating": null,
+            "optionIndexes": [
+              1
+            ],
+            "text": null
+          }
+        ],
+        "submittedAt": "2026-09-04T09:15:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000014",
+        "deviceId": null
+      },
+      {
+        "id": "srp-rv-parent-daniel",
+        "tenantId": "ten-rv",
+        "surveyId": "srv-rv-parent-evening",
+        "respondentProfileId": "rp-rv-daniel-guardian",
+        "anonymous": false,
+        "answers": [
+          {
+            "questionId": "sqn-rv-parent-slot",
+            "rating": null,
+            "optionIndexes": [
+              2
+            ],
+            "text": null
+          }
+        ],
+        "submittedAt": "2026-09-05T14:40:00Z",
+        "clientId": "e2650000-0000-4000-8000-000000000015",
+        "deviceId": null
+      }
+    ],
+    "credentialTemplates": [
+      {
+        "id": "ctp-rv-frac-badge",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "code": "RV-MATH-Y5",
+        "kind": "badge",
+        "name": "Fractions Explorer Badge",
+        "description": "Recognises consistent mastery of Year 5 equivalent fractions.",
+        "criteria": "Complete the Year 5 fractions assignment and reflection with teacher verification.",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "imageAssetId": "cas-rv-fraction-chart",
+        "format": "open_badges_3",
+        "validityMonths": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ctp-rv-safety-cert",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "code": "RV-LAB-CERT",
+        "kind": "certificate",
+        "name": "Science Lab Safety Certificate",
+        "description": "Annual certificate for completing laboratory safety orientation.",
+        "criteria": "Pass the laboratory safety checklist under staff supervision.",
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ],
+        "imageAssetId": null,
+        "format": "pdf_only",
+        "validityMonths": 12,
+        "status": "retired",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ctp-nb-cs-micro",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-CS101-MC",
+        "kind": "micro_credential",
+        "name": "Foundations of Programming Micro-Credential",
+        "description": "Verifies core competency in control flow, loops and structured testing.",
+        "criteria": "Earn at least 75% on CS101 labs and complete all verified lab exercises.",
+        "outcomeIds": [
+          "out-nb-co-1",
+          "out-nb-co-2"
+        ],
+        "imageAssetId": null,
+        "format": "w3c_vc",
+        "validityMonths": 36,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ctp-nb-bscs-diploma",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-BSCS-DIP",
+        "kind": "diploma",
+        "name": "Bachelor of Science in Computer Science",
+        "description": "Undergraduate degree credential for completing the BSCS programme.",
+        "criteria": "Satisfy all core, elective and capstone requirements in the degree audit.",
+        "outcomeIds": [
+          "out-nb-po-1",
+          "out-nb-po-2"
+        ],
+        "imageAssetId": null,
+        "format": "w3c_vc",
+        "validityMonths": null,
+        "status": "draft",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "issuedCredentials": [
+      {
+        "id": "icr-rv-mia-badge",
+        "tenantId": "ten-rv",
+        "templateId": "ctp-rv-frac-badge",
+        "learnerId": "lrn-rv-mia",
+        "format": "open_badges_3",
+        "credentialUri": "urn:uuid:e2651000-0000-4000-8000-000000000001",
+        "issuerId": "did:web:riverside.example.edu",
+        "recipientIdentityHash": "sha256$0000000000000000000000000000000000000000000000000000000000000001",
+        "issuedAt": "2026-09-18T12:00:00Z",
+        "expiresAt": null,
+        "status": "issued",
+        "revokedAt": null,
+        "revokedReason": null,
+        "verificationCode": "RV5MATH8A2",
+        "statusListIndex": 0,
+        "proof": {
+          "type": "DataIntegrityProof",
+          "verificationMethod": "did:web:riverside.example.edu#key-1",
+          "created": "2026-09-18T12:00:00Z"
+        },
+        "evidenceEntryIds": [
+          "pfe-reflection"
+        ],
+        "issuedByStaffProfileId": "rp-rv-amira-staff",
+        "institutionId": "ins-rv",
+        "proofType": "DataIntegrityProof",
+        "proofVerificationMethod": "did:web:riverside.example.edu#key-1",
+        "proofCreated": "2026-09-18T12:00:00Z",
+        "signature": null
+      },
+      {
+        "id": "icr-rv-oliver-expired",
+        "tenantId": "ten-rv",
+        "templateId": "ctp-rv-safety-cert",
+        "learnerId": "lrn-rv-oliver",
+        "format": "pdf_only",
+        "credentialUri": "urn:uuid:e2651000-0000-4000-8000-000000000002",
+        "issuerId": "did:web:riverside.example.edu",
+        "recipientIdentityHash": "sha256$0000000000000000000000000000000000000000000000000000000000000002",
+        "issuedAt": "2026-09-02T09:00:00Z",
+        "expiresAt": "2026-09-10T23:59:59Z",
+        "status": "expired",
+        "revokedAt": null,
+        "revokedReason": null,
+        "verificationCode": "RVLABEXP14",
+        "statusListIndex": null,
+        "proof": null,
+        "evidenceEntryIds": [],
+        "issuedByStaffProfileId": "rp-rv-tom-staff",
+        "institutionId": "ins-rv",
+        "proofType": null,
+        "proofVerificationMethod": null,
+        "proofCreated": null,
+        "signature": null
+      },
+      {
+        "id": "icr-nb-jordan-revoked",
+        "tenantId": "ten-nb",
+        "templateId": "ctp-nb-cs-micro",
+        "learnerId": "lrn-nb-jordan",
+        "format": "w3c_vc",
+        "credentialUri": "urn:uuid:e2651000-0000-4000-8000-000000000003",
+        "issuerId": "did:web:northbridge.example.edu",
+        "recipientIdentityHash": "sha256$0000000000000000000000000000000000000000000000000000000000000003",
+        "issuedAt": "2026-09-05T14:00:00Z",
+        "expiresAt": "2027-05-01T23:59:59Z",
+        "status": "revoked",
+        "revokedAt": "2026-09-12T16:30:00Z",
+        "revokedReason": "Issued in error prior to final lab verification.",
+        "verificationCode": "NBCSREV092",
+        "statusListIndex": 0,
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "verificationMethod": "did:web:northbridge.example.edu#key-1",
+          "created": "2026-09-05T14:00:00Z"
+        },
+        "evidenceEntryIds": [],
+        "issuedByStaffProfileId": "rp-nb-elena-staff",
+        "institutionId": "ins-nb",
+        "proofType": "Ed25519Signature2020",
+        "proofVerificationMethod": "did:web:northbridge.example.edu#key-1",
+        "proofCreated": "2026-09-05T14:00:00Z",
+        "signature": null
+      },
+      {
+        "id": "icr-nb-aiden-hidden",
+        "tenantId": "ten-nb",
+        "templateId": "ctp-nb-cs-micro",
+        "learnerId": "lrn-nb-aiden",
+        "format": "w3c_vc",
+        "credentialUri": "urn:uuid:e2651000-0000-4000-8000-000000000004",
+        "issuerId": "did:web:northbridge.example.edu",
+        "recipientIdentityHash": "sha256$0000000000000000000000000000000000000000000000000000000000000004",
+        "issuedAt": "2026-09-11T15:00:00Z",
+        "expiresAt": "2027-05-01T23:59:59Z",
+        "status": "issued",
+        "revokedAt": null,
+        "revokedReason": null,
+        "verificationCode": "NBCSHID044",
+        "statusListIndex": 1,
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "verificationMethod": "did:web:northbridge.example.edu#key-1",
+          "created": "2026-09-11T15:00:00Z"
+        },
+        "evidenceEntryIds": [],
+        "issuedByStaffProfileId": "rp-nb-robert-staff",
+        "institutionId": "ins-nb",
+        "proofType": "Ed25519Signature2020",
+        "proofVerificationMethod": "did:web:northbridge.example.edu#key-1",
+        "proofCreated": "2026-09-11T15:00:00Z",
+        "signature": null
+      }
+    ],
+    "credentialHidden": [
+      {
+        "credentialId": "icr-nb-aiden-hidden",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden"
+      }
+    ],
+    "credentialVerifications": [
+      {
+        "verificationCode": "RV5MATH8A2",
+        "result": "valid",
+        "kind": "badge",
+        "credentialName": "Fractions Explorer Badge",
+        "institutionName": "Riverside School",
+        "issuedOn": "2026-09-18",
+        "expiresOn": null,
+        "tenantId": "ten-rv"
+      },
+      {
+        "verificationCode": "NBCSREV092",
+        "result": "revoked",
+        "kind": "micro_credential",
+        "credentialName": "Foundations of Programming Micro-Credential",
+        "institutionName": "Northbridge University",
+        "issuedOn": "2026-09-05",
+        "expiresOn": "2027-05-01",
+        "tenantId": "ten-nb"
+      },
+      {
+        "verificationCode": "RVLABEXP14",
+        "result": "expired",
+        "kind": "certificate",
+        "credentialName": "Science Lab Safety Certificate",
+        "institutionName": "Riverside School",
+        "issuedOn": "2026-09-02",
+        "expiresOn": "2026-09-10",
+        "tenantId": "ten-rv"
       }
     ]
   }
