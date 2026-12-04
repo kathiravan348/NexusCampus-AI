@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
+import { useOpenMediaFile } from "./MediaLibrary";
 
 const card = "space-y-1 rounded-lg border border-border-default bg-bg-surface p-4";
 
@@ -21,6 +22,7 @@ export function PortfolioView() {
   const selected = list.find((p) => p.id === choice) ?? list[0];
   const entries = usePortfolioEntries(selected?.id ?? null);
   const exportsQuery = usePortfolioExports(selected?.id ?? null);
+  const file = useOpenMediaFile();
 
   if (readFailed(portfolios))
     return (
@@ -59,27 +61,46 @@ export function PortfolioView() {
           <EmptyState title={t("m91.entries.empty")} />
         ) : (
           <ul aria-label={t("m91.entries.title")} className="space-y-3">
-            {rows.map((entry) => (
-              <li key={entry.id} className={card}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-text-primary">
-                    {t(`m91.entryKind.${camel(entry.kind)}`)}
-                  </span>
-                  <span className="text-body-sm text-text-secondary">{when(entry.addedAt)}</span>
-                </div>
-                <p className="text-body-sm text-text-secondary">
-                  {t("m91.entries.addedBy", { role: t(`m91.addedBy.${entry.addedByRole}`) })}
-                </p>
-                {entry.outcomeIds.length > 0 && (
+            {rows.map((entry) => {
+              const mediaId = entry.kind === "media" ? entry.refId : null;
+              const error = mediaId ? file.errorFor(mediaId) : null;
+              return (
+                <li key={entry.id} className={card}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-text-primary">
+                      {t(`m91.entryKind.${camel(entry.kind)}`)}
+                    </span>
+                    <span className="text-body-sm text-text-secondary">{when(entry.addedAt)}</span>
+                  </div>
                   <p className="text-body-sm text-text-secondary">
-                    {t("m91.entries.outcomes", { count: entry.outcomeIds.length })}
+                    {t("m91.entries.addedBy", { role: t(`m91.addedBy.${entry.addedByRole}`) })}
                   </p>
-                )}
-                {entry.reflection && (
-                  <p className="break-words text-body text-text-primary">{entry.reflection}</p>
-                )}
-              </li>
-            ))}
+                  {entry.outcomeIds.length > 0 && (
+                    <p className="text-body-sm text-text-secondary">
+                      {t("m91.entries.outcomes", { count: entry.outcomeIds.length })}
+                    </p>
+                  )}
+                  {entry.reflection && (
+                    <p className="break-words text-body text-text-primary">{entry.reflection}</p>
+                  )}
+                  {mediaId && (
+                    <Button
+                      variant="secondary"
+                      loading={file.pendingId === mediaId}
+                      disabled={file.pendingId !== null}
+                      onClick={() => void file.open(mediaId)}
+                    >
+                      {t("m91.file.open")}
+                    </Button>
+                  )}
+                  {error && (
+                    <p role="alert" className="text-body-sm text-danger-text">
+                      {error}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
