@@ -40,6 +40,7 @@ describe("PortfolioView", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(entries.length);
     expect(screen.getAllByText(/^Added by /).length).toBe(entries.length);
     expect(await screen.findByRole("heading", { name: "Exports" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Request export" })).toBeEnabled();
     const exportsCount = mockDb.portfolioExports.filter(
       (x) => x.portfolioId === PORTFOLIO.lsIshaan,
     ).length;
