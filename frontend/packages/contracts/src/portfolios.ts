@@ -17,6 +17,10 @@ const uniqueIds = (max: number) =>
   z.array(IdSchema).max(max).refine(isUnique, { message: "ids must be unique" });
 const isNotBefore = (later: string, earlier: string) => Date.parse(later) >= Date.parse(earlier);
 
+const noNullChar = (value: string) => !value.includes("\0");
+const cleanUniqueIds = (max: number) =>
+  uniqueIds(max).refine((ids) => ids.every(noNullChar), { message: "ids must be valid" });
+
 /** Same rule as a learner document's file name: no path separators, no `.` / `..`, no control characters. */
 const PlainFileNameSchema = z
   .string()
@@ -30,7 +34,10 @@ const PlainFileNameSchema = z
         trimmed !== "." &&
         trimmed !== ".." &&
         !/[/:\\]/.test(name) &&
-        [...name].every((character) => character.charCodeAt(0) >= 32)
+        [...name].every((character) => {
+          const code = character.charCodeAt(0);
+          return code >= 32 && (code < 0x7f || code >= 0xa0);
+        })
       );
     },
     { message: "fileName must be a plain file name" },
@@ -65,12 +72,26 @@ export type MediaVisibility = z.infer<typeof MediaVisibilitySchema>;
 export const MediaConsentStateSchema = z.enum(["cleared", "blocked", "pending"]);
 export type MediaConsentState = z.infer<typeof MediaConsentStateSchema>;
 
+export const MediaKindSchema = z.enum(["photo", "video", "audio", "document"]);
+export type MediaKind = z.infer<typeof MediaKindSchema>;
+
+/** Maximum size for a single M91 media upload (200 MB, NEX-327). */
+export const MEDIA_UPLOAD_MAX_BYTES = 200_000_000;
+
+/** Allowed MIME types per media kind (NEX-327). */
+export const MEDIA_UPLOAD_TYPES: Readonly<Record<MediaKind, readonly string[]>> = {
+  photo: ["image/jpeg", "image/png", "image/webp"],
+  video: ["video/mp4", "video/webm"],
+  audio: ["audio/mpeg", "audio/mp4", "audio/webm"],
+  document: ["application/pdf"],
+};
+
 export const MediaItemSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
     institutionId: IdSchema,
-    kind: z.enum(["photo", "video", "audio", "document"]),
+    kind: MediaKindSchema,
     fileName: PlainFileNameSchema,
     contentType: z.string().trim().min(1).max(100),
     sizeBytes: z.int().min(1).max(2_000_000_000),
@@ -100,6 +121,58 @@ export const MediaItemSchema = z
     path: ["taggedLearnerIds"],
   });
 export type MediaItem = z.infer<typeof MediaItemSchema>;
+
+/** Step-1 upload request (NEX-327, D126): client sends stripped photo size and SHA-256; never a storage key. */
+export const MediaUploadRequestSchema = z
+  .strictObject({
+    kind: MediaKindSchema,
+    fileName: PlainFileNameSchema,
+    contentType: z.string().trim().min(1).max(100),
+    sizeBytes: z.int().min(1).max(MEDIA_UPLOAD_MAX_BYTES),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    capturedAt: UtcDateTimeSchema,
+    taggedLearnerIds: cleanUniqueIds(30),
+    visibility: MediaVisibilitySchema,
+    caption: z
+      .string()
+      .trim()
+      .max(500)
+      .refine(noNullChar, { message: "caption contains control characters" })
+      .nullable(),
+    outcomeIds: cleanUniqueIds(10),
+  })
+  .refine((item) => MEDIA_UPLOAD_TYPES[item.kind].includes(item.contentType), {
+    message: "contentType is not allowed for this media kind",
+    path: ["contentType"],
+  })
+  .refine((item) => item.visibility === "staff_only" || item.taggedLearnerIds.length > 0, {
+    message: "media without tagged learners stays with staff — nobody's consent covers it",
+    path: ["taggedLearnerIds"],
+  });
+export type MediaUploadRequest = z.infer<typeof MediaUploadRequestSchema>;
+
+const SignedUrlSchema = z.url({ protocol: /^https?$/ });
+
+/** Presigned multipart POST form returned by step 1 of an upload (D126); never cached or logged. */
+export const SignedUploadFormSchema = z.strictObject({
+  url: SignedUrlSchema,
+  fields: z.record(z.string(), z.string()),
+  expiresAt: UtcDateTimeSchema,
+});
+export type SignedUploadForm = z.infer<typeof SignedUploadFormSchema>;
+
+export const MediaUploadSchema = z.strictObject({
+  mediaItemId: IdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type MediaUpload = z.infer<typeof MediaUploadSchema>;
+
+/** Short-lived signed download link (D126); never cached, stored or logged. */
+export const FileLinkSchema = z.strictObject({
+  url: SignedUrlSchema,
+  expiresAt: UtcDateTimeSchema,
+});
+export type FileLink = z.infer<typeof FileLinkSchema>;
 
 export const PortfolioSchema = z
   .strictObject({

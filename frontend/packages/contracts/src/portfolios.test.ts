@@ -1,14 +1,23 @@
 import { describe, expect, it } from "vitest";
 import {
+  FileLinkSchema,
   LearnerMediaConsentSchema,
+  MEDIA_UPLOAD_MAX_BYTES,
+  MEDIA_UPLOAD_TYPES,
   MediaConsentAnswerSchema,
   MediaItemSchema,
+  MediaUploadRequestSchema,
+  MediaUploadSchema,
   PortfolioEntrySchema,
   PortfolioExportSchema,
   PortfolioSchema,
+  type FileLink,
   type MediaConsentAnswer,
   type MediaConsentStatus,
   type MediaItem,
+  type MediaKind,
+  type MediaUpload,
+  type MediaUploadRequest,
   type Portfolio,
   type PortfolioEntry,
   type PortfolioEntryKind,
@@ -211,5 +220,104 @@ describe("portfolio exports", () => {
     expect(
       PortfolioExportSchema.safeParse({ ...exportReady, downloadUrl: "https://x/e.pdf" }).success,
     ).toBe(false);
+  });
+});
+
+describe("media upload and file link contracts", () => {
+  const uploadReq: MediaUploadRequest = {
+    kind: "photo",
+    fileName: "tower.jpg",
+    contentType: "image/jpeg",
+    sizeBytes: 120_000,
+    sha256: "a".repeat(64),
+    capturedAt: "2026-07-06T05:01:00Z",
+    taggedLearnerIds: ["learner-kavin"],
+    visibility: "tagged_families",
+    caption: "Tower of blocks.",
+    outcomeIds: ["milestone-counting-5"],
+  };
+
+  it("accepts every allowed kind and contentType pair", () => {
+    const kinds = Object.keys(MEDIA_UPLOAD_TYPES) as MediaKind[];
+    for (const kind of kinds) {
+      for (const contentType of MEDIA_UPLOAD_TYPES[kind]) {
+        expect(
+          MediaUploadRequestSchema.safeParse({ ...uploadReq, kind, contentType }).success,
+        ).toBe(true);
+      }
+    }
+    expect(
+      MediaUploadRequestSchema.safeParse({
+        ...uploadReq,
+        sizeBytes: MEDIA_UPLOAD_MAX_BYTES,
+        visibility: "staff_only",
+        taggedLearnerIds: [],
+        caption: null,
+        outcomeIds: [],
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects disallowed types, oversized files, unshared rules, bad names and storage keys", () => {
+    expect(
+      MediaUploadRequestSchema.safeParse({ ...uploadReq, kind: "photo", contentType: "image/gif" })
+        .success,
+    ).toBe(false);
+    expect(
+      MediaUploadRequestSchema.safeParse({ ...uploadReq, kind: "photo", contentType: "video/mp4" })
+        .success,
+    ).toBe(false);
+    expect(
+      MediaUploadRequestSchema.safeParse({
+        ...uploadReq,
+        kind: "document",
+        contentType: "text/plain",
+      }).success,
+    ).toBe(false);
+    expect(MediaUploadRequestSchema.safeParse({ ...uploadReq, sizeBytes: 0 }).success).toBe(false);
+    expect(
+      MediaUploadRequestSchema.safeParse({ ...uploadReq, sizeBytes: MEDIA_UPLOAD_MAX_BYTES + 1 })
+        .success,
+    ).toBe(false);
+    expect(MediaUploadRequestSchema.safeParse({ ...uploadReq, taggedLearnerIds: [] }).success).toBe(
+      false,
+    );
+    expect(MediaUploadRequestSchema.safeParse({ ...uploadReq, fileName: "../a.jpg" }).success).toBe(
+      false,
+    );
+    expect(
+      MediaUploadRequestSchema.safeParse({ ...uploadReq, storageKey: "t/1/m91/obj" }).success,
+    ).toBe(false);
+  });
+
+  it("validates signed upload forms and file links and rejects extra fields or unsafe urls", () => {
+    const upload: MediaUpload = {
+      mediaItemId: "med-1",
+      upload: {
+        url: "https://storage.invalid/uploads/tok-1",
+        fields: { key: "t/1/m91/obj", "Content-Type": "image/jpeg" },
+        expiresAt: "2026-07-06T05:16:00Z",
+      },
+    };
+    expect(MediaUploadSchema.safeParse(upload).success).toBe(true);
+    expect(MediaUploadSchema.safeParse({ ...upload, storageKey: "t/1/m91/obj" }).success).toBe(
+      false,
+    );
+    expect(
+      MediaUploadSchema.safeParse({
+        ...upload,
+        upload: { ...upload.upload, url: "javascript:alert(1)" },
+      }).success,
+    ).toBe(false);
+
+    const link: FileLink = {
+      url: "https://storage.invalid/files/tok-2",
+      expiresAt: "2026-07-06T05:06:00Z",
+    };
+    expect(FileLinkSchema.safeParse(link).success).toBe(true);
+    expect(FileLinkSchema.safeParse({ ...link, storageKey: "t/1/m91/obj" }).success).toBe(false);
+    expect(FileLinkSchema.safeParse({ ...link, url: "data:text/plain;base64,QQ==" }).success).toBe(
+      false,
+    );
   });
 });
