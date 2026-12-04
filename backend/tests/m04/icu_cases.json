@@ -3400,6 +3400,10 @@
     "valid": true
   },
   {
+    "text": "Download",
+    "valid": true
+  },
+  {
     "text": "Download this institution's overrides for {locale} as a JSON file.",
     "valid": true
   },
@@ -4000,6 +4004,10 @@
     "valid": true
   },
   {
+    "text": "Expired {date}",
+    "valid": true
+  },
+  {
     "text": "Expires on {date}",
     "valid": true
   },
@@ -4016,11 +4024,19 @@
     "valid": true
   },
   {
+    "text": "Export format",
+    "valid": true
+  },
+  {
     "text": "Export overrides",
     "valid": true
   },
   {
     "text": "Exports",
+    "valid": true
+  },
+  {
+    "text": "Exports could not be loaded.",
     "valid": true
   },
   {
@@ -7520,6 +7536,10 @@
     "valid": true
   },
   {
+    "text": "PDF exports are not available yet.",
+    "valid": true
+  },
+  {
     "text": "PDF file",
     "valid": true
   },
@@ -7528,7 +7548,15 @@
     "valid": true
   },
   {
+    "text": "PDF निर्यात अभी उपलब्ध नहीं हैं।",
+    "valid": true
+  },
+  {
     "text": "PDF फ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "PDF ஏற்றுமதிகள் இன்னும் கிடைக்கவில்லை.",
     "valid": true
   },
   {
@@ -8268,6 +8296,10 @@
     "valid": true
   },
   {
+    "text": "Ready {date}",
+    "valid": true
+  },
+  {
     "text": "Reason",
     "valid": true
   },
@@ -8584,11 +8616,23 @@
     "valid": true
   },
   {
+    "text": "Request export",
+    "valid": true
+  },
+  {
     "text": "Request updated.",
     "valid": true
   },
   {
     "text": "Requested",
+    "valid": true
+  },
+  {
+    "text": "Requested {date}",
+    "valid": true
+  },
+  {
+    "text": "Requesting an export needs a connection.",
     "valid": true
   },
   {
@@ -10560,6 +10604,10 @@
     "valid": true
   },
   {
+    "text": "This export could not be prepared. Request a new export.",
+    "valid": true
+  },
+  {
     "text": "This field is required",
     "valid": true
   },
@@ -10649,6 +10697,10 @@
   },
   {
     "text": "This plan was made by AI. Share it with the learner?",
+    "valid": true
+  },
+  {
+    "text": "This portfolio has too many files for one ZIP.",
     "valid": true
   },
   {
@@ -12756,6 +12808,10 @@
     "valid": true
   },
   {
+    "text": "{date} को अनुरोध किया गया",
+    "valid": true
+  },
+  {
     "text": "{date} को अपलोड",
     "valid": true
   },
@@ -12773,6 +12829,10 @@
   },
   {
     "text": "{date} को जारी",
+    "valid": true
+  },
+  {
+    "text": "{date} को तैयार हुआ",
     "valid": true
   },
   {
@@ -12817,6 +12877,10 @@
   },
   {
     "text": "{date} को समाप्त",
+    "valid": true
+  },
+  {
+    "text": "{date} को समाप्त हुआ",
     "valid": true
   },
   {
@@ -12865,6 +12929,18 @@
   },
   {
     "text": "{date} அன்று காலாவதியாகும்",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று காலாவதியானது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று கோரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று தயாரானது",
     "valid": true
   },
   {
@@ -15540,6 +15616,10 @@
     "valid": true
   },
   {
+    "text": "इस पोर्टफ़ोलियो में एक ZIP के लिए बहुत अधिक फ़ाइलें हैं।",
+    "valid": true
+  },
+  {
     "text": "इस प्रमाण-पत्र को रद्द करने का कारण दर्ज करें।",
     "valid": true
   },
@@ -18136,6 +18216,10 @@
     "valid": true
   },
   {
+    "text": "डाउनलोड करें",
+    "valid": true
+  },
+  {
     "text": "डायग्नोस्टिक्स · {date} · {size}",
     "valid": true
   },
@@ -18881,6 +18965,22 @@
   },
   {
     "text": "निर्यात",
+    "valid": true
+  },
+  {
+    "text": "निर्यात का अनुरोध करने के लिए कनेक्शन चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "निर्यात का अनुरोध करें",
+    "valid": true
+  },
+  {
+    "text": "निर्यात प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "निर्यात लोड नहीं हो सके।",
     "valid": true
   },
   {
@@ -21441,6 +21541,10 @@
   },
   {
     "text": "यह निगरानी सत्र आपके संस्थान में नहीं है या आपको इसे देखने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह निर्यात तैयार नहीं हो सका। नया निर्यात अनुरोध करें।",
     "valid": true
   },
   {
@@ -25648,6 +25752,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஏற்றுமதியைத் தயாரிக்க முடியவில்லை. புதிய ஏற்றுமதியைக் கோரவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஐயத்தை மூடவா? பின்னர் பதில்களைச் சேர்க்க முடியாது.",
     "valid": true
   },
@@ -27488,7 +27596,23 @@
     "valid": true
   },
   {
+    "text": "ஏற்றுமதி வடிவம்",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுமதிகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுமதிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுமதியைக் கோர இணைய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுமதியைக் கோரவும்",
     "valid": true
   },
   {
@@ -27605,6 +27729,10 @@
   },
   {
     "text": "ஒப்புதல்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு ZIP கோப்பிற்கு இந்தப் பணிக்கோப்பில் அதிகமான கோப்புகள் உள்ளன.",
     "valid": true
   },
   {
@@ -32077,6 +32205,10 @@
   },
   {
     "text": "பதிவின் வகை",
+    "valid": true
+  },
+  {
+    "text": "பதிவிறக்கவும்",
     "valid": true
   },
   {

@@ -1,15 +1,16 @@
-import { formatDate, formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { usePortfolioEntries, usePortfolioExports, usePortfolios } from "@nexus/services";
-import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
+import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { usePortfolioEntries, usePortfolios } from "@nexus/services";
+import { Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
 import { useOpenMediaFile } from "./MediaLibrary";
+import { PortfolioExports } from "./PortfolioExports";
 
 const card = "space-y-1 rounded-lg border border-border-default bg-bg-surface p-4";
 
-/** A learner's portfolio: entries newest first and its export files (read only). */
+/** A learner's portfolio: entries newest first and its exports. */
 export function PortfolioView() {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -21,7 +22,6 @@ export function PortfolioView() {
   const list = portfolios.data?.items ?? [];
   const selected = list.find((p) => p.id === choice) ?? list[0];
   const entries = usePortfolioEntries(selected?.id ?? null);
-  const exportsQuery = usePortfolioExports(selected?.id ?? null);
   const file = useOpenMediaFile();
 
   if (readFailed(portfolios))
@@ -104,36 +104,7 @@ export function PortfolioView() {
           </ul>
         )}
       </section>
-      <section aria-labelledby="m91-exports" className="space-y-3">
-        <h2 id="m91-exports" className="text-section-title font-semibold text-text-primary">
-          {t("m91.exports.title")}
-        </h2>
-        {!exportsQuery.data || exportsQuery.data.items.length === 0 ? (
-          <p className="text-body-sm text-text-secondary">{t("m91.exports.empty")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {exportsQuery.data.items.map((file) => (
-              <li key={file.id} className={card}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-text-primary">
-                    {t(`m91.exportFormat.${file.format}`)}
-                  </span>
-                  <Badge tone={file.status === "ready" ? "success" : "neutral"}>
-                    {t(`m91.exportStatus.${file.status}`)}
-                  </Badge>
-                </div>
-                {file.expiresAt && (
-                  <p className="text-body-sm text-text-secondary">
-                    {t("m91.exports.expires", {
-                      date: formatDate(file.expiresAt, { locale: safe, timeZone }),
-                    })}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <PortfolioExports key={selected.id} portfolioId={selected.id} />
     </div>
   );
 }

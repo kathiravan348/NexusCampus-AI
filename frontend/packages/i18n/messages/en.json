@@ -14251,6 +14251,50 @@
     "message": "Available until {date}",
     "description": "When an export file expires."
   },
+  "m91.exports.error": {
+    "message": "Exports could not be loaded.",
+    "description": "Error state when portfolio exports fail to load."
+  },
+  "m91.exports.format": {
+    "message": "Export format",
+    "description": "Label for the portfolio export format selector."
+  },
+  "m91.exports.request": {
+    "message": "Request export",
+    "description": "Button that requests a new portfolio export."
+  },
+  "m91.exports.offline": {
+    "message": "Requesting an export needs a connection.",
+    "description": "Shown when requesting a portfolio export is disabled offline."
+  },
+  "m91.exports.tooManyFiles": {
+    "message": "This portfolio has too many files for one ZIP.",
+    "description": "Shown when a ZIP export exceeds the file count or size limit."
+  },
+  "m91.exports.requestedAt": {
+    "message": "Requested {date}",
+    "description": "When a portfolio export was requested."
+  },
+  "m91.exports.readyAt": {
+    "message": "Ready {date}",
+    "description": "When a portfolio export became ready."
+  },
+  "m91.exports.expiredAt": {
+    "message": "Expired {date}",
+    "description": "When an expired portfolio export stopped being available."
+  },
+  "m91.exports.pdfUnavailable": {
+    "message": "PDF exports are not available yet.",
+    "description": "Shown on a queued PDF portfolio export while PDF generation is not yet available."
+  },
+  "m91.exports.failedMessage": {
+    "message": "This export could not be prepared. Request a new export.",
+    "description": "Shown on a failed portfolio export row."
+  },
+  "m91.exports.download": {
+    "message": "Download",
+    "description": "Button that downloads a ready portfolio export."
+  },
   "m91.exportFormat.pdf": {
     "message": "PDF file",
     "description": "Export file format."
