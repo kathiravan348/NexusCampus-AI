@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-325) · Migrations: product `0060_credentials`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-325 and storage foundation NEX-307) · Migrations: product `0060_credentials`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -616,7 +616,18 @@ audited. Texts are trimmed.
 
 The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `learner_media_consents` only (it
 already writes `consents`); nothing is deleted by the API. Media, portfolios, entries and exports are written by later
-tasks (uploads and export files with NEX-307).
+tasks (uploads with NEX-327 and export files with NEX-328).
+
+## Object storage (D126)
+
+Files use a private S3-compatible bucket (`nexus-dev` in local SeaweedFS). Keys have the form
+`t/<tenant id>/<module>/<object id>` and contain no file names or personal data. The backend credential is
+installation-scoped and the storage module checks the tenant prefix for each object operation.
+
+Anonymous requests are refused. The backend can sign a POST for an exact key, byte count and content type
+for up to 15 minutes, or sign an attachment download for up to 5 minutes. Whoever holds a signed link can
+use it until it expires. The calling route must check tenant access and item visibility before issuing a link.
+The storage foundation exposes no routes and grants no access to provider staff.
 
 ## Library (M39 — `0054_library`)
 

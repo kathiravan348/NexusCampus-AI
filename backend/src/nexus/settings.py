@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["dev", "test", "prod"]
@@ -48,6 +48,14 @@ class Settings(BaseSettings):
     vault_url: str = "http://127.0.0.1:58200"
     vault_token: SecretStr = SecretStr("")
     vault_transit_mount: str = "transit"
+    # Private S3-compatible object storage (D126).
+    s3_endpoint_url: str = "http://127.0.0.1:58333"
+    s3_region: str = "us-east-1"
+    s3_bucket: str = "nexus-dev"
+    s3_access_key: SecretStr = SecretStr("")
+    s3_secret_key: SecretStr = SecretStr("")
+    s3_upload_ttl_seconds: int = Field(default=900, ge=1, le=900)
+    s3_fetch_ttl_seconds: int = Field(default=300, ge=1, le=300)
     #: HMAC key for provider grant credentials (NEX-051). Empty in dev/test = a random key per process;
     #: required in prod.
     grant_signing_key: SecretStr = SecretStr("")
