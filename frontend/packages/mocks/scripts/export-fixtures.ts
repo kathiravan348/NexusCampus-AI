@@ -40,6 +40,10 @@ export const CONTROL_PARITY_PATH = path.resolve(
   here,
   "../../../../backend/tests/parity/control_samples.json",
 );
+export const MOCK_ROUTES_PATH = path.resolve(
+  here,
+  "../../../../backend/tests/parity/mock_routes.json",
+);
 
 const server = await createServer({
   root: path.resolve(here, ".."),
@@ -80,6 +84,11 @@ try {
   };
   writeFileSync(CONTROL_PARITY_PATH, controlParity.controlParitySamplesJson(), "utf8");
   console.log(`wrote ${path.relative(process.cwd(), CONTROL_PARITY_PATH)}`);
+  const routes = (await server.ssrLoadModule("/src/fixtures/routes.ts")) as {
+    mockRoutesJson: () => string;
+  };
+  writeFileSync(MOCK_ROUTES_PATH, routes.mockRoutesJson(), "utf8");
+  console.log(`wrote ${path.relative(process.cwd(), MOCK_ROUTES_PATH)}`);
 } finally {
   await server.close();
 }
