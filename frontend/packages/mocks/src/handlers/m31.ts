@@ -23,14 +23,14 @@ const PUBLISH = "m31.content.publish";
 const EmptyBodySchema = z.strictObject({});
 const actionReceipts = new WeakMap<ContentItem, Map<string, ContentItem>>();
 
-function contentItems(viewer: Viewer) {
+export function contentItems(viewer: Viewer) {
   const manage = viewer.permissions.has(MANAGE);
   return ofTenant(mockDb.contentItems, viewer.tenantId).filter(
     (item) => manage || item.status === "published",
   );
 }
 
-function assetIdsOf(item: ContentItem): string[] {
+export function assetIdsOf(item: ContentItem): string[] {
   const ids = [...item.textTrackAssetIds];
   if (item.assetId !== null) ids.push(item.assetId);
   if (item.package) ids.push(item.package.assetId);

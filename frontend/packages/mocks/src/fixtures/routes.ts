@@ -2,6 +2,7 @@ import type { HttpHandler } from "msw";
 import { m29Handlers } from "../handlers/m29";
 import { m30Handlers } from "../handlers/m30";
 import { m31Handlers } from "../handlers/m31";
+import { m31AssetHandlers } from "../handlers/m31-assets";
 import { m32Handlers } from "../handlers/m32";
 import { m33Handlers } from "../handlers/m33";
 import { m34Handlers } from "../handlers/m34";
@@ -31,7 +32,7 @@ import { API_BASE } from "../handlers/route";
 const MODULE_HANDLERS = {
   M29: m29Handlers,
   M30: m30Handlers,
-  M31: m31Handlers,
+  M31: [...m31Handlers, ...m31AssetHandlers],
   M32: m32Handlers,
   M33: m33Handlers,
   M34: m34Handlers,

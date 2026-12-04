@@ -102,6 +102,11 @@
   {
     "module": "M31",
     "method": "GET",
+    "path": "/content-assets/{id}/file"
+  },
+  {
+    "module": "M31",
+    "method": "GET",
     "path": "/content-attempts"
   },
   {
@@ -113,6 +118,16 @@
     "module": "M31",
     "method": "GET",
     "path": "/content-items/{id}"
+  },
+  {
+    "module": "M31",
+    "method": "POST",
+    "path": "/content-assets/{id}/complete"
+  },
+  {
+    "module": "M31",
+    "method": "POST",
+    "path": "/content-assets/uploads"
   },
   {
     "module": "M31",

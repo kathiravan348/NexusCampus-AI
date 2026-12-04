@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
+  CONTENT_ASSET_UPLOAD_MAX_BYTES,
+  CONTENT_ASSET_UPLOAD_TYPES,
   ContentAssetSchema,
+  ContentAssetUploadRequestSchema,
+  ContentAssetUploadSchema,
   ContentAttemptSchema,
   ContentBlockSchema,
   ContentItemSchema,
   ContentLessonInputSchema,
+  FileLinkSchema,
   type ContentAsset,
+  type ContentAssetKind,
   type ContentAttempt,
   type ContentAttemptStatus,
   type ContentBlock,
@@ -250,4 +256,67 @@ it("accepts lesson authoring fields and rejects missing alt text and server fiel
   ]) {
     expect(ContentLessonInputSchema.safeParse(invalid).success).toBe(false);
   }
+});
+
+describe("content asset upload contracts", () => {
+  const req = {
+    kind: "image" as ContentAssetKind,
+    fileName: "diagram.svg",
+    contentType: "image/svg+xml",
+    sizeBytes: 1024,
+    sha256: "b".repeat(64),
+  };
+  const upload = {
+    url: "https://storage.invalid/m31/uploads/tok",
+    fields: { key: "k", "Content-Type": "image/svg+xml" },
+    expiresAt: "2026-06-01T08:15:00Z",
+  };
+
+  it("accepts every allowed kind/type pair, size bounds, upload form and FileLink", () => {
+    for (const [kind, types] of Object.entries(CONTENT_ASSET_UPLOAD_TYPES)) {
+      for (const contentType of types) {
+        expect(
+          ContentAssetUploadRequestSchema.safeParse({ ...req, kind, contentType }).success,
+        ).toBe(true);
+      }
+    }
+    expect(ContentAssetUploadRequestSchema.safeParse({ ...req, sizeBytes: 1 }).success).toBe(true);
+    expect(
+      ContentAssetUploadRequestSchema.safeParse({
+        ...req,
+        sizeBytes: CONTENT_ASSET_UPLOAD_MAX_BYTES,
+      }).success,
+    ).toBe(true);
+    expect(ContentAssetUploadSchema.safeParse({ contentAssetId: "cas-1", upload }).success).toBe(
+      true,
+    );
+    expect(
+      FileLinkSchema.safeParse({
+        url: "https://storage.invalid/m31/files/tok",
+        expiresAt: upload.expiresAt,
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects wrong kind/type, bad size or fileName, and extra keys", () => {
+    for (const bad of [
+      { ...req, kind: "image", contentType: "image/gif" },
+      { ...req, kind: "image", contentType: "application/pdf" },
+      { ...req, kind: "document", contentType: "image/svg+xml" },
+      { ...req, kind: "package", contentType: "text/vtt" },
+      { ...req, kind: "captions", contentType: "application/zip" },
+      { ...req, sizeBytes: 0 },
+      { ...req, sizeBytes: CONTENT_ASSET_UPLOAD_MAX_BYTES + 1 },
+      { ...req, fileName: "sub/diagram.svg" },
+      { ...req, fileName: "bad\x7fname.svg" },
+      { ...req, sha256: "B".repeat(64) },
+      { ...req, storageKey: "t/1/m31/obj" },
+    ]) {
+      expect(ContentAssetUploadRequestSchema.safeParse(bad).success).toBe(false);
+    }
+    expect(
+      ContentAssetUploadSchema.safeParse({ contentAssetId: "cas-1", storageKey: "k", upload })
+        .success,
+    ).toBe(false);
+  });
 });

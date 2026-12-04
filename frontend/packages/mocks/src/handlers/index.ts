@@ -28,6 +28,7 @@ import { m28Handlers } from "./m28";
 import { m29Handlers } from "./m29";
 import { m30Handlers } from "./m30";
 import { m31Handlers } from "./m31";
+import { m31AssetHandlers, m31StorageHandlers } from "./m31-assets";
 import { m32Handlers } from "./m32";
 import { m33Handlers } from "./m33";
 import { m34Handlers } from "./m34";
@@ -93,6 +94,7 @@ export const handlers: HttpHandler[] = [
   ...m29Handlers,
   ...m30Handlers,
   ...m31Handlers,
+  ...m31AssetHandlers,
   ...m32Handlers,
   ...m33Handlers,
   ...m34Handlers,
@@ -119,5 +121,6 @@ export const handlers: HttpHandler[] = [
   ...m84Handlers,
   ...m91Handlers,
   ...m91StorageHandlers,
+  ...m31StorageHandlers,
   ...m83WriteHandlers,
 ];

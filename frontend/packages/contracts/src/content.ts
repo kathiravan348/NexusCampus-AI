@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { IdSchema, LocaleSchema, UtcDateTimeSchema } from "./common";
+import { SignedUploadFormSchema } from "./portfolios";
 
 /**
  * M31 content authoring studio (NEX-212, D87): interactive lessons, media and SCORM 1.2 / 2004, xAPI and cmi5 packages.
@@ -46,6 +47,44 @@ export const ContentAssetKindSchema = z.enum([
   "captions",
 ]);
 export type ContentAssetKind = z.infer<typeof ContentAssetKindSchema>;
+
+export const CONTENT_ASSET_UPLOAD_MAX_BYTES = 2_000_000_000;
+export const CONTENT_ASSET_UPLOAD_TYPES: Readonly<Record<ContentAssetKind, readonly string[]>> = {
+  image: ["image/jpeg", "image/png", "image/webp", "image/svg+xml"],
+  video: ["video/mp4", "video/webm"],
+  audio: ["audio/mpeg", "audio/mp4", "audio/webm"],
+  document: ["application/pdf"],
+  package: ["application/zip"],
+  captions: ["text/vtt"],
+};
+
+const hasNoControlChars = (name: string) =>
+  [...name].every(
+    (ch) => ch.charCodeAt(0) >= 32 && (ch.charCodeAt(0) < 0x7f || ch.charCodeAt(0) >= 0xa0),
+  );
+
+/** Step-1 upload request (NEX-328, D126): client sends stripped image size and SHA-256; never a storage key. */
+export const ContentAssetUploadRequestSchema = z
+  .strictObject({
+    kind: ContentAssetKindSchema,
+    fileName: PlainFileNameSchema.refine(hasNoControlChars, {
+      message: "fileName must be a plain file name",
+    }),
+    contentType: z.string().trim().min(1).max(100),
+    sizeBytes: z.int().min(1).max(CONTENT_ASSET_UPLOAD_MAX_BYTES),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  })
+  .refine((item) => CONTENT_ASSET_UPLOAD_TYPES[item.kind].includes(item.contentType), {
+    message: "contentType is not allowed for this content asset kind",
+    path: ["contentType"],
+  });
+export type ContentAssetUploadRequest = z.infer<typeof ContentAssetUploadRequestSchema>;
+
+export const ContentAssetUploadSchema = z.strictObject({
+  contentAssetId: IdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type ContentAssetUpload = z.infer<typeof ContentAssetUploadSchema>;
 
 /** Metadata of an uploaded teaching file; no storage key or URL. */
 export const ContentAssetSchema = z.strictObject({
