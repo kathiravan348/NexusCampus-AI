@@ -1,13 +1,12 @@
 """Wire shapes from the frozen M40 contracts."""
 
 from datetime import date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal
 
-from pydantic import ConfigDict, Field, StrictStr, StringConstraints, ValidationError, model_validator
+from pydantic import ConfigDict, Field, StrictStr, StringConstraints, ValidationError
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.schemas import Contract
-from nexus.core.validation import check
 from nexus.modules.m35.schemas import TutorSourceOut
 from nexus.modules.m40.models import ACADEMIC_CODE
 
@@ -17,10 +16,6 @@ PercentBps = Annotated[int, Field(ge=0, le=10000)]
 Score = Annotated[float, Field(multiple_of=0.01, allow_inf_nan=False)]
 Maximum = Annotated[float, Field(ge=0.01, multiple_of=0.01, allow_inf_nan=False)]
 AnswerText = Annotated[StrictStr, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
-
-
-def _unique(values: list[str]) -> bool:
-    return len(set(values)) == len(values)
 
 
 class TestSeriesOut(Contract):
@@ -36,21 +31,10 @@ class TestSeriesOut(Contract):
     created_at: datetime
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.updated_at >= self.created_at, "Invalid update time")
-        check(_unique(self.class_group_ids) and _unique(self.test_ids), "Ids must be unique")
-        return self
-
 
 class Scored(Contract):
     score_points: Score
     max_points: Maximum
-
-    @model_validator(mode="after")
-    def _points(self) -> Self:
-        check(abs(self.score_points) <= self.max_points, "Score is outside the maximum")
-        return self
 
 
 class SectionScoreOut(Scored):
@@ -67,12 +51,6 @@ class TestRankOut(Scored):
     percentile_bps: PercentBps
     section_scores: Annotated[list[SectionScoreOut], Field(max_length=20)]
     published_at: datetime
-
-    @model_validator(mode="after")
-    def _ranking(self) -> Self:
-        check(self.rank <= self.participants, "Rank is above the number of participants")
-        check(_unique([section.section_id for section in self.section_scores]), "Section ids must be unique")
-        return self
 
 
 class DoubtOut(Contract):
@@ -103,17 +81,6 @@ class DoubtAnswerOut(Contract):
     verified_by_staff_profile_id: Id | None
     created_at: datetime
 
-    @model_validator(mode="after")
-    def _authorship(self) -> Self:
-        ai = self.kind == "ai"
-        check(
-            ai == self.ai_generated == (self.tier is not None) == bool(self.sources)
-            and ai == (self.answered_by_staff_profile_id is None)
-            and (ai or self.verified_by_staff_profile_id is None),
-            "Invalid answer authorship",
-        )
-        return self
-
 
 class DoubtAnswerIn(Contract):
     model_config = ConfigDict(hide_input_in_errors=True)
@@ -139,15 +106,6 @@ class WeakTopicPlanOut(Contract):
     shared_at: datetime | None
     created_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(_unique([topic.outcome_id for topic in self.topics]), "Outcomes must be unique")
-        check(
-            (self.status == "shared") == (self.shared_by_staff_profile_id is not None) == (self.shared_at is not None),
-            "Invalid sharing state",
-        )
-        return self
-
 
 class ParentReportOut(Contract):
     id: Id
@@ -163,15 +121,6 @@ class ParentReportOut(Contract):
     status: Literal["draft", "sent"]
     sent_by_staff_profile_id: Id | None
     sent_at: datetime | None
-
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.period_end >= self.period_start, "Invalid period end")
-        check(
-            (self.status == "sent") == (self.sent_by_staff_profile_id is not None) == (self.sent_at is not None),
-            "Invalid sending state",
-        )
-        return self
 
 
 def parse_answer(body: bytes) -> DoubtAnswerIn:

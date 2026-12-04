@@ -2,10 +2,10 @@
 
 import json
 import re
-from datetime import UTC, date, datetime
-from typing import Annotated, Literal, Self
+from datetime import date, datetime
+from typing import Annotated, Literal
 
-from pydantic import ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
+from pydantic import ConfigDict, Field, StringConstraints, ValidationError, field_validator
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.schemas import Contract
@@ -65,14 +65,6 @@ class CatalogueRecordOut(Contract):
             check(sum(a * b for a, b in zip(digits, weights, strict=True)) % divisor == 0, "Invalid ISBN")
         return value
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.updated_at >= self.created_at, "Invalid update time")
-        digital = self.kind in {"ebook", "digital_resource"}
-        check(digital == (self.digital_access is not None), "Invalid digital access")
-        check((self.source != "manual") == (self.confirmed_by_staff_profile_id is not None), "Invalid confirmation")
-        return self
-
 
 class LibraryCopyOut(Contract):
     id: Id
@@ -85,11 +77,6 @@ class LibraryCopyOut(Contract):
     acquired_on: date | None
     price: Annotated[int, Field(ge=0)] | None
     currency: Currency | None
-
-    @model_validator(mode="after")
-    def _money(self) -> Self:
-        check((self.price is None) == (self.currency is None), "Invalid price")
-        return self
 
 
 class LoanIssueIn(Contract):
@@ -123,13 +110,6 @@ class LoanOut(Contract):
     client_id: ClientId
     device_id: Id | None
 
-    @model_validator(mode="after")
-    def _dates(self) -> Self:
-        check(self.due_on >= self.issued_at.astimezone(UTC).date(), "Invalid due date")
-        check((self.status == "returned") == (self.returned_at is not None), "Invalid return")
-        check(self.returned_at is None or self.returned_at >= self.issued_at, "Invalid return time")
-        return self
-
 
 class HoldPlaceIn(Contract):
     model_config = STRICT_IN
@@ -147,12 +127,6 @@ class HoldOut(Contract):
     status: Literal["waiting", "ready", "fulfilled", "cancelled", "expired"]
     ready_until: datetime | None
 
-    @model_validator(mode="after")
-    def _ready(self) -> Self:
-        check((self.status == "ready") == (self.ready_until is not None), "Invalid ready state")
-        check(self.ready_until is None or self.ready_until > self.placed_at, "Invalid ready time")
-        return self
-
 
 class LibraryFineOut(Contract):
     id: Id
@@ -167,19 +141,6 @@ class LibraryFineOut(Contract):
     desk_receipt_number: Annotated[str, StringConstraints(pattern=r"^[A-Z0-9-]{3,32}$")] | None
     waived_by_staff_profile_id: Id | None
     waive_reason: Reason | None
-
-    @model_validator(mode="after")
-    def _settlement(self) -> Self:
-        invoice, receipt = self.fee_invoice_id is not None, self.desk_receipt_number is not None
-        if self.status == "paid":
-            check(invoice != receipt, "Invalid payment")
-        else:
-            check(not receipt and invoice == (self.status == "invoiced"), "Invalid invoice")
-        waived = self.status == "waived"
-        check(
-            waived == (self.waived_by_staff_profile_id is not None) == (self.waive_reason is not None), "Invalid waiver"
-        )
-        return self
 
 
 class ReadingRecommendationOut(Contract):

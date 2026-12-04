@@ -111,6 +111,60 @@ from nexus.modules.m38.schemas import (
     SupportPlanOut,
     SupportSessionOut,
 )
+from nexus.modules.m39.schemas import (
+    CatalogueRecordOut,
+    HoldOut,
+    LibraryCopyOut,
+    LibraryFineOut,
+    LoanOut,
+    ReadingRecommendationOut,
+)
+from nexus.modules.m40.schemas import (
+    DoubtAnswerOut,
+    DoubtOut,
+    ParentReportOut,
+    TestRankOut,
+    TestSeriesOut,
+    WeakTopicPlanOut,
+)
+from nexus.modules.m41.schemas import (
+    CatalogueCourseOut,
+    ClassSessionOut,
+    LevelExamOut,
+    PackPurchaseOut,
+    PracticeFeedbackOut,
+    SessionBookingOut,
+    SessionPackOut,
+)
+from nexus.modules.m42.schemas import (
+    DegreeAuditOut,
+    ElectiveRegistrationOut,
+    PathAdviceOut,
+    ProgramRequirementOut,
+    RegistrationWindowOut,
+    ThesisOut,
+)
+from nexus.modules.m43.schemas import (
+    AffiliateConversionOut,
+    AffiliateOut,
+    CouponOut,
+    StoreOrderOut,
+    StoreProductOut,
+    StoreSubscriptionOut,
+)
+from nexus.modules.m44.schemas import (
+    QuestionResultOut,
+    SurveyOut,
+    SurveyResponseOut,
+    SurveysAnsweredOut,
+    ThemeSummaryOut,
+)
+from nexus.modules.m45.schemas import (
+    CredentialTemplateOut,
+    CredentialVerificationOut,
+    HiddenCredentialsOut,
+    IssuedCredentialOut,
+)
 from nexus.modules.m46.schemas import EngagementSnapshotOut, InterventionOut, RiskScoreOut
 from nexus.modules.m83.access import AccessGrantOut, AccessRequestOut, BreakGlassNoticeOut
 from nexus.modules.m83.keys import KeyStatusOut
@@ -297,4 +351,45 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Portfolio": PortfolioOut,
     "PortfolioEntry": PortfolioEntryOut,
     "PortfolioExport": PortfolioExportOut,
+    # Stage 4 (NEX-326): M39-M45.
+    "CatalogueRecord": CatalogueRecordOut,
+    "LibraryCopy": LibraryCopyOut,
+    "Loan": LoanOut,
+    "Hold": HoldOut,
+    "LibraryFine": LibraryFineOut,
+    "ReadingRecommendation": ReadingRecommendationOut,
+    "TestSeries": TestSeriesOut,
+    "TestRank": TestRankOut,
+    "Doubt": DoubtOut,
+    "DoubtAnswer": DoubtAnswerOut,
+    "WeakTopicPlan": WeakTopicPlanOut,
+    "ParentReport": ParentReportOut,
+    "CatalogueCourse": CatalogueCourseOut,
+    "SessionPack": SessionPackOut,
+    "PackPurchase": PackPurchaseOut,
+    "ClassSession": ClassSessionOut,
+    "SessionBooking": SessionBookingOut,
+    "LevelExam": LevelExamOut,
+    "PracticeFeedback": PracticeFeedbackOut,
+    "ProgramRequirement": ProgramRequirementOut,
+    "RegistrationWindow": RegistrationWindowOut,
+    "ElectiveRegistration": ElectiveRegistrationOut,
+    "DegreeAudit": DegreeAuditOut,
+    "Thesis": ThesisOut,
+    "PathAdvice": PathAdviceOut,
+    "StoreProduct": StoreProductOut,
+    "Coupon": CouponOut,
+    "StoreOrder": StoreOrderOut,
+    "StoreSubscription": StoreSubscriptionOut,
+    "Affiliate": AffiliateOut,
+    "AffiliateConversion": AffiliateConversionOut,
+    "Survey": SurveyOut,
+    "SurveyResponse": SurveyResponseOut,
+    "SurveysAnswered": SurveysAnsweredOut,
+    "QuestionResult": QuestionResultOut,
+    "ThemeSummary": ThemeSummaryOut,
+    "CredentialTemplate": CredentialTemplateOut,
+    "IssuedCredential": IssuedCredentialOut,
+    "HiddenCredentials": HiddenCredentialsOut,
+    "CredentialVerification": CredentialVerificationOut,
 }
