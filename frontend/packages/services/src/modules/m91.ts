@@ -12,6 +12,7 @@ import {
   type MediaKind,
   type MediaUploadRequest,
   type MediaVisibility,
+  type PortfolioExportRequest,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
@@ -178,6 +179,46 @@ export function useMediaFileLink() {
     mutationFn: async (mediaItemId: string) => {
       if (!scope) throw new Error("Sign in before reading");
       return client.get(`/media-items/${encodeURIComponent(mediaItemId)}/file`, FileLinkSchema);
+    },
+  });
+}
+
+/**
+ * Online-only portfolio export request (D127, D129): never queues in the offline outbox,
+ * sends an `Idempotency-Key`, and refreshes that portfolio's exports list.
+ */
+export function useRequestPortfolioExport(portfolioId: string) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: PortfolioExportRequest) => {
+      if (!scope) throw new Error("Sign in before writing");
+      requireOnline();
+      const record = await client.send(
+        "POST",
+        `/portfolios/${encodeURIComponent(portfolioId)}/exports`,
+        input,
+        PortfolioExportSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m91.portfolioExports(scope, portfolioId) });
+      return record;
+    },
+  });
+}
+
+/** Requests a short-lived signed download link for a ready portfolio export; never cached, stored or logged (D126). */
+export function usePortfolioExportFileLink() {
+  const { client, scope } = useServices();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    mutationFn: async (exportId: string) => {
+      if (!scope) throw new Error("Sign in before reading");
+      return client.get(`/portfolio-exports/${encodeURIComponent(exportId)}/file`, FileLinkSchema);
     },
   });
 }

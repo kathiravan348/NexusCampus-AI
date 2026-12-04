@@ -694,7 +694,7 @@ describe("M91 media upload, complete and signed file handlers", () => {
     expect(disabled.status).toBe(403);
     expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
 
-    // Route export contains the three /api/v1 routes and excludes storage.invalid.
+    // Route export contains the /api/v1 routes and excludes storage.invalid.
     const routes = mockRoutes(["M91"]);
     expect(routes).toContainEqual({ module: "M91", method: "POST", path: "/media-items/uploads" });
     expect(routes).toContainEqual({
@@ -703,6 +703,202 @@ describe("M91 media upload, complete and signed file handlers", () => {
       path: "/media-items/{id}/complete",
     });
     expect(routes).toContainEqual({ module: "M91", method: "GET", path: "/media-items/{id}/file" });
+    expect(routes).toContainEqual({
+      module: "M91",
+      method: "POST",
+      path: "/portfolios/{id}/exports",
+    });
+    expect(routes).toContainEqual({
+      module: "M91",
+      method: "GET",
+      path: "/portfolio-exports/{id}/file",
+    });
     expect(routes.every((route) => route.path.startsWith("/"))).toBe(true);
+  });
+});
+
+describe("M91 portfolio export request and file-link handlers", () => {
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+  function postExport(
+    portfolioId: string,
+    body: unknown,
+    options: { key?: string; userId?: string; tenantId?: string } = {},
+  ) {
+    const { key, userId = USER.lsPriya, tenantId = ls } = options;
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      [MOCK_HEADER.tenant]: tenantId,
+      [MOCK_HEADER.user]: userId,
+    };
+    if (key !== undefined) headers["Idempotency-Key"] = key;
+    return fetch(`http://localhost/api/v1/portfolios/${portfolioId}/exports`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+  }
+
+  it("creates ready zip (7-day expiry) and queued pdf exports, replays keys and serves signed zip", async () => {
+    const zipRes = await postExport(PORTFOLIO.lsIshaan, { format: "zip" }, { key: "exp-zip-1" });
+    expect(zipRes.status).toBe(201);
+    const zipText = await zipRes.text();
+    expect(zipText).not.toContain("storageKey");
+    const zipExport = PortfolioExportSchema.parse(JSON.parse(zipText));
+    expect(zipExport.format).toBe("zip");
+    expect(zipExport.status).toBe("ready");
+    expect(zipExport.otherLearnersExcluded).toBe(true);
+    expect(zipExport.readyAt).toBe(zipExport.requestedAt);
+    expect(Date.parse(zipExport.expiresAt!) - Date.parse(zipExport.readyAt!)).toBe(SEVEN_DAYS_MS);
+
+    // Same key + same body replays the exact same row; different body -> 409.
+    const replayRes = await postExport(PORTFOLIO.lsIshaan, { format: "zip" }, { key: "exp-zip-1" });
+    expect(replayRes.status).toBe(201);
+    expect(await replayRes.json()).toEqual(zipExport);
+    expect(
+      (await postExport(PORTFOLIO.lsIshaan, { format: "pdf" }, { key: "exp-zip-1" })).status,
+    ).toBe(409);
+
+    // Ready, unexpired ZIP returns a signed storage.invalid link serving a ZIP attachment.
+    const link = await parse(await get(`/portfolio-exports/${zipExport.id}/file`), FileLinkSchema);
+    expect(link.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+    const downloaded = await fetch(link.url);
+    expect(downloaded.status).toBe(200);
+    expect(downloaded.headers.get("content-type")).toBe("application/zip");
+    expect(downloaded.headers.get("content-disposition")).toBe(
+      `attachment; filename="portfolio-${zipExport.id}.zip"`,
+    );
+    const zipBytes = new Uint8Array(await downloaded.arrayBuffer());
+    expect(Array.from(zipBytes.subarray(0, 4))).toEqual([0x50, 0x4b, 0x03, 0x04]);
+
+    // Guardian of Ishaan can fetch the ready export too.
+    const guardianLink = await parse(
+      await get(`/portfolio-exports/${zipExport.id}/file`, USER.lsSunita),
+      FileLinkSchema,
+    );
+    expect(guardianLink.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+
+    // PDF stays queued and returns 404 on /file.
+    const pdfRes = await postExport(PORTFOLIO.lsIshaan, { format: "pdf" }, { key: "exp-pdf-1" });
+    expect(pdfRes.status).toBe(201);
+    const pdfExport = PortfolioExportSchema.parse(await pdfRes.json());
+    expect(pdfExport.format).toBe("pdf");
+    expect(pdfExport.status).toBe("queued");
+    expect(pdfExport.readyAt).toBeNull();
+    expect(pdfExport.expiresAt).toBeNull();
+    expect(pdfExport.otherLearnersExcluded).toBe(true);
+    expect((await get(`/portfolio-exports/${pdfExport.id}/file`)).status).toBe(404);
+
+    // Expired export returns 404 on /file.
+    const storedZip = mockDb.portfolioExports.find((row) => row.id === zipExport.id)!;
+    storedZip.expiresAt = "2020-01-01T00:00:00Z";
+    expect((await get(`/portfolio-exports/${zipExport.id}/file`)).status).toBe(404);
+  });
+
+  it("enforces guardian scope, 200-media limit, check order, body 422 and module 403", async () => {
+    const zipRes = await postExport(PORTFOLIO.lsIshaan, { format: "zip" }, { key: "exp-scope" });
+    expect(zipRes.status).toBe(201);
+    const zipExport = PortfolioExportSchema.parse(await zipRes.json());
+
+    // Guardian of another child (Kavya) -> 404 on both routes (before key check on POST).
+    const kavya = mockDb.learners.find((row) => row.id === LEARNER.lsKavya)!;
+    const kavyaRel = mockDb.guardianRelationships.find(
+      (row) => row.tenantId === ls && row.learnerPersonId === kavya.personId,
+    )!;
+    signInAs(ls, USER.lsPriya, kavyaRel.guardianPersonId, "guardian");
+    expect((await postExport(PORTFOLIO.lsIshaan, { format: "zip" })).status).toBe(404);
+    expect((await get(`/portfolio-exports/${zipExport.id}/file`)).status).toBe(404);
+
+    // Back to admin for validation, limit and check-order checks.
+    resetMockDb();
+    const freshZipRes = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "zip" },
+      { key: "exp-order" },
+    );
+    const freshZip = PortfolioExportSchema.parse(await freshZipRes.json());
+
+    // Foreign tenant portfolio -> 404 before key check.
+    expect((await postExport(PORTFOLIO.rvMia, { format: "zip" })).status).toBe(404);
+
+    // Missing Idempotency-Key -> 400.
+    const missingKey = await postExport(PORTFOLIO.lsIshaan, { format: "zip" });
+    expect(missingKey.status).toBe(400);
+    expect(await missingKey.json()).toMatchObject({ error: { code: "invalid_request" } });
+
+    // Invalid body / extra key -> 422 with fixed message, never echoes input.
+    const badFormat = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "SECRET_FORMAT" },
+      { key: "exp-bad-1" },
+    );
+    expect(badFormat.status).toBe(422);
+    const badText = await badFormat.text();
+    expect(badText).not.toContain("SECRET_FORMAT");
+    expect(JSON.parse(badText)).toMatchObject({
+      error: {
+        code: "invalid_request",
+        details: [{ path: "format", message: "Invalid portfolio export field" }],
+      },
+    });
+    const extraKey = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "zip", storageKey: "t/1/m91/obj" },
+      { key: "exp-bad-2" },
+    );
+    expect(extraKey.status).toBe(422);
+    expect(await extraKey.json()).toMatchObject({
+      error: {
+        details: [{ path: "body", message: "Invalid portfolio export field" }],
+      },
+    });
+
+    // Over 200 media entries -> 422 at portfolio without creating an export.
+    const baseMediaEntry = mockDb.portfolioEntries.find((row) => row.id === PORTFOLIO_ENTRY.media)!;
+    const countBefore = mockDb.portfolioExports.length;
+    for (let i = 0; i < 201; i += 1) {
+      mockDb.portfolioEntries.push({ ...baseMediaEntry, id: `pfe-ls-bulk-${i}` });
+    }
+    const tooMany = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "zip" },
+      { key: "exp-too-many" },
+    );
+    expect(tooMany.status).toBe(422);
+    expect(await tooMany.json()).toMatchObject({
+      error: {
+        code: "invalid_request",
+        details: [{ path: "portfolio", message: "Invalid portfolio export field" }],
+      },
+    });
+    expect(mockDb.portfolioExports).toHaveLength(countBefore);
+
+    // Missing m91.portfolio.read -> 403 forbidden on both routes.
+    mockDb.roleAssignments = mockDb.roleAssignments.filter((row) => row.userId !== USER.lsPriya);
+    const forbiddenPost = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "zip" },
+      { key: "exp-forbid" },
+    );
+    expect(forbiddenPost.status).toBe(403);
+    expect(await forbiddenPost.json()).toMatchObject({ error: { code: "forbidden" } });
+    const forbiddenFile = await get(`/portfolio-exports/${freshZip.id}/file`);
+    expect(forbiddenFile.status).toBe(403);
+    expect(await forbiddenFile.json()).toMatchObject({ error: { code: "forbidden" } });
+
+    // Module off -> 403 module_disabled (before permission) on both routes.
+    mockDb.entitlements = mockDb.entitlements.filter(
+      (row) => row.tenantId !== ls || row.moduleId !== "M91",
+    );
+    const disabledPost = await postExport(
+      PORTFOLIO.lsIshaan,
+      { format: "zip" },
+      { key: "exp-disabled" },
+    );
+    expect(disabledPost.status).toBe(403);
+    expect(await disabledPost.json()).toMatchObject({ error: { code: "module_disabled" } });
+    const disabledFile = await get(`/portfolio-exports/${freshZip.id}/file`);
+    expect(disabledFile.status).toBe(403);
+    expect(await disabledFile.json()).toMatchObject({ error: { code: "module_disabled" } });
   });
 });

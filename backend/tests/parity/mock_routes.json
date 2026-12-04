@@ -797,6 +797,11 @@
   {
     "module": "M91",
     "method": "GET",
+    "path": "/portfolio-exports/{id}/file"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
     "path": "/portfolios"
   },
   {
@@ -823,6 +828,11 @@
     "module": "M91",
     "method": "POST",
     "path": "/media-items/uploads"
+  },
+  {
+    "module": "M91",
+    "method": "POST",
+    "path": "/portfolios/{id}/exports"
   },
   {
     "module": "M91",
