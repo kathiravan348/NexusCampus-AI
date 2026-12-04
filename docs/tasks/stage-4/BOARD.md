@@ -119,7 +119,7 @@
 | NEX-297 | Build: DB + API for M42 higher-ed: requirements, windows, electives, audits, theses, path advice (D119) | D | done | Codex | 320, 292 |
 | NEX-321 | Build: DB + API for M44 surveys: surveys, questions, anonymous responses (offline answering) — split from NEX-297 (D119, D120) | D | done | Codex | 297, 311 |
 | NEX-322 | Build: DB + API for M45 credentials: templates, issued credentials, hidden set, public check (reads) — split from NEX-297 (D119, D121) | D | done | Codex | 321, 312 |
-| NEX-323 | Build: API for M45 credential writes: issue (OpenBao signing), revoke, share — split from NEX-322 (D121) | D | ready-for-review | Codex | 322 |
+| NEX-323 | Build: API for M45 credential writes: issue (OpenBao signing), revoke, share — split from NEX-322 (D121) | D | done | Codex | 322 |
 | NEX-298 | Stage 4 demo seed (part 1): seed plumbing + M29–M33 rows from the fixtures (D122) | D | planned | — | 280–284, 303, 323 |
 | NEX-324 | Stage 4 demo seed (part 2): M34–M38, M46, M91 rows — split from NEX-298 (D122) | D | planned | — | 298, 285–290, 305 |
 | NEX-325 | Stage 4 demo seed (part 3): M39–M45 rows — split from NEX-298 (D122) | D | planned | — | 324, 295–297, 319–323 |
