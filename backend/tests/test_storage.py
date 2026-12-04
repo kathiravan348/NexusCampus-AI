@@ -5,10 +5,12 @@ import logging
 import re
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import cast
+from io import BytesIO
+from typing import BinaryIO, cast
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from botocore.response import StreamingBody
 from botocore.stub import Stubber
 from pydantic import SecretStr, ValidationError
 
@@ -56,7 +58,9 @@ def test_object_operations_refuse_out_of_scope_keys(store: ObjectStore) -> None:
         store.stat,
         store.sha256,
         store.delete,
+        store.open_read,
         store.promote,
+        lambda tenant, key: store.put(tenant, key, BytesIO(b"x"), _CONTENT_TYPE),
         lambda tenant, key: store.presign_upload(tenant, key, _CONTENT_TYPE, 1),
         lambda tenant, key: store.presign_fetch(tenant, key, _CONTENT_TYPE, "download.txt"),
     ]
@@ -94,7 +98,9 @@ def test_fake_round_trip(settings: Settings) -> None:
     key = store.new_key(_TENANT, "m91")
     data = b"private file"
     assert store.stat(_TENANT, key) is None
-    store.put(_TENANT, key, _CONTENT_TYPE, data)
+    store.put(_TENANT, key, BytesIO(data), _CONTENT_TYPE)
+    with store.open_read(_TENANT, key) as stream:
+        assert stream.read(3) + stream.read() == data
     assert store.stat(_TENANT, key) == ObjectStat(len(data), _CONTENT_TYPE)
     assert store.sha256(_TENANT, key) == hashlib.sha256(data).hexdigest()
     store.delete(_TENANT, key)
@@ -102,6 +108,39 @@ def test_fake_round_trip(settings: Settings) -> None:
     assert store.stat(_TENANT, key) is None
     with pytest.raises(ApiError, match="The object was not found"):
         store.sha256(_TENANT, key)
+    with pytest.raises(ApiError) as exc:
+        store.open_read(_TENANT, key)
+    assert exc.value.status == 404
+
+
+def test_s3_streams_reads_and_uploads(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
+    store = S3Store(settings)
+    key = store.new_key(_TENANT, "m91")
+    data = b"private file"
+    source = BytesIO(data)
+    body = StreamingBody(source, len(data))
+    params = {"Bucket": settings.s3_bucket, "Key": key}
+    with Stubber(store._client) as stub:
+        stub.add_response("get_object", {"Body": body}, params)
+        stub.add_client_error("get_object", service_error_code="NoSuchKey", expected_params=params)
+        with store.open_read(_TENANT, key) as stream:
+            assert source.tell() == 0
+            assert stream.read(3) == data[:3]
+            assert source.tell() == 3
+        assert source.closed
+        with pytest.raises(ApiError) as exc:
+            store.open_read(_TENANT, key)
+        assert exc.value.status == 404
+        stub.assert_no_pending_responses()
+
+    uploaded = BytesIO(data)
+
+    def upload(fileobj: BinaryIO, bucket: str, object_key: str, *, ExtraArgs: dict[str, str]) -> None:
+        assert fileobj is uploaded and fileobj.read() == data
+        assert (bucket, object_key, ExtraArgs) == (settings.s3_bucket, key, {"ContentType": _CONTENT_TYPE})
+
+    monkeypatch.setattr(store._client, "upload_fileobj", upload)
+    store.put(_TENANT, key, uploaded, _CONTENT_TYPE)
 
 
 def test_fake_promotion_preserves_the_snapshot(settings: Settings) -> None:

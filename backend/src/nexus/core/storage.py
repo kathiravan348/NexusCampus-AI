@@ -8,7 +8,8 @@ from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
-from typing import Protocol, TypedDict, cast
+from io import BytesIO
+from typing import BinaryIO, Protocol, TypedDict, cast, overload
 from urllib.parse import urlencode
 
 import boto3
@@ -51,6 +52,8 @@ class ObjectStore(Protocol):
     def presign_fetch(self, tenant_id: str, key: str, content_type: str, download_name: str) -> FetchLink: ...
     def promote(self, tenant_id: str, src_key: str) -> str: ...
     def stat(self, tenant_id: str, key: str) -> ObjectStat | None: ...
+    def open_read(self, tenant_id: str, key: str) -> BinaryIO: ...
+    def put(self, tenant_id: str, key: str, fileobj: BinaryIO, content_type: str) -> None: ...
     def sha256(self, tenant_id: str, key: str) -> str: ...
     def delete(self, tenant_id: str, key: str) -> None: ...
     def ensure_bucket(self) -> None: ...
@@ -135,7 +138,7 @@ class S3Store(_Store):
         if not access_key or not secret_key:
             raise _unavailable()
         # SDK diagnostics can include request paths, signing material and response bodies.
-        for name in ("boto3", "botocore", "urllib3.connectionpool"):
+        for name in ("boto3", "botocore", "s3transfer", "urllib3.connectionpool"):
             logging.getLogger(name).setLevel(logging.CRITICAL + 1)
         try:
             self._client = boto3.session.Session().client(
@@ -192,6 +195,23 @@ class S3Store(_Store):
                     return None
                 raise
         return ObjectStat(response["ContentLength"], response.get("ContentType", "application/octet-stream"))
+
+    def open_read(self, tenant_id: str, key: str) -> BinaryIO:
+        _check_key(tenant_id, key)
+        with _storage_errors():
+            try:
+                response = self._client.get_object(Bucket=self._bucket, Key=key)
+            except ClientError as exc:
+                if exc.response["Error"]["Code"] in _MISSING_OBJECT:
+                    raise _not_found() from None
+                raise
+        return cast(BinaryIO, response["Body"])
+
+    def put(self, tenant_id: str, key: str, fileobj: BinaryIO, content_type: str) -> None:
+        _check_key(tenant_id, key)
+        _check_content_type(content_type)
+        with _storage_errors():
+            self._client.upload_fileobj(fileobj, self._bucket, key, ExtraArgs={"ContentType": content_type})
 
     def promote(self, tenant_id: str, src_key: str) -> str:
         _check_key(tenant_id, src_key)
@@ -266,10 +286,39 @@ class FakeStore(_Store):
         )
         return FetchLink(f"https://storage.invalid/{key}?{query}", expires_at)
 
-    def put(self, tenant_id: str, key: str, content_type: str, data: bytes) -> None:
+    def open_read(self, tenant_id: str, key: str) -> BinaryIO:
         _check_key(tenant_id, key)
-        _check_content_type(content_type)
-        self._objects[key] = (data, content_type)
+        if (obj := self._objects.get(key)) is None:
+            raise _not_found()
+        return BytesIO(obj[0])
+
+    @overload
+    def put(self, tenant_id: str, key: str, fileobj: BinaryIO, content_type: str) -> None: ...
+    @overload
+    def put(self, tenant_id: str, key: str, content_type: str, data: bytes) -> None: ...
+
+    def put(
+        self,
+        tenant_id: str,
+        key: str,
+        *args: BinaryIO | str | bytes,
+        fileobj: BinaryIO | None = None,
+        content_type: str | None = None,
+        data: bytes | None = None,
+    ) -> None:
+        # Keep the test helper's bytes form for callers simulating a client upload.
+        _check_key(tenant_id, key)
+        source = args[0] if args else fileobj
+        value = args[1] if len(args) > 1 else content_type
+        if isinstance(source, str):
+            data = value if isinstance(value, bytes) else data
+            value = source
+        assert isinstance(value, str)
+        _check_content_type(value)
+        if data is None:
+            assert source is not None and not isinstance(source, (str, bytes))
+            data = source.read()
+        self._objects[key] = (data, value)
 
     def promote(self, tenant_id: str, src_key: str) -> str:
         _check_key(tenant_id, src_key)
