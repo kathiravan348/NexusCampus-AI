@@ -1,0 +1,327 @@
+[
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/lesson-plans"
+  },
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/outcome-frameworks"
+  },
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/outcome-mappings"
+  },
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/outcomes"
+  },
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/syllabus-coverage"
+  },
+  {
+    "module": "M29",
+    "method": "GET",
+    "path": "/syllabus-units"
+  },
+  {
+    "module": "M29",
+    "method": "POST",
+    "path": "/lesson-plans"
+  },
+  {
+    "module": "M29",
+    "method": "POST",
+    "path": "/lesson-plans/{id}/delivered"
+  },
+  {
+    "module": "M29",
+    "method": "POST",
+    "path": "/lesson-plans/{id}/review"
+  },
+  {
+    "module": "M29",
+    "method": "POST",
+    "path": "/lesson-plans/{id}/submit"
+  },
+  {
+    "module": "M29",
+    "method": "PUT",
+    "path": "/lesson-plans/{id}"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces/{id}"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces/{id}/items"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces/{id}/modules"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces/{id}/progress"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/course-spaces/{id}/threads"
+  },
+  {
+    "module": "M30",
+    "method": "GET",
+    "path": "/threads/{id}/posts"
+  },
+  {
+    "module": "M30",
+    "method": "POST",
+    "path": "/threads/{id}/posts"
+  },
+  {
+    "module": "M31",
+    "method": "GET",
+    "path": "/content-assets"
+  },
+  {
+    "module": "M31",
+    "method": "GET",
+    "path": "/content-attempts"
+  },
+  {
+    "module": "M31",
+    "method": "GET",
+    "path": "/content-items"
+  },
+  {
+    "module": "M31",
+    "method": "GET",
+    "path": "/content-items/{id}"
+  },
+  {
+    "module": "M31",
+    "method": "POST",
+    "path": "/content-items"
+  },
+  {
+    "module": "M31",
+    "method": "POST",
+    "path": "/content-items/{id}/accessibility-check"
+  },
+  {
+    "module": "M31",
+    "method": "POST",
+    "path": "/content-items/{id}/publish"
+  },
+  {
+    "module": "M31",
+    "method": "PUT",
+    "path": "/content-items/{id}"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/assignments"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/assignments/{id}"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/assignments/{id}/submissions"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/submissions/{id}/ai-suggestions"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/submissions/{id}/feedback"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/submissions/{id}/originality"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
+    "path": "/submissions/{id}/peer-reviews"
+  },
+  {
+    "module": "M32",
+    "method": "POST",
+    "path": "/assignments/{id}/submissions"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/attempts/{id}/delivery"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/attempts/{id}/responses"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/online-tests"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/online-tests/{id}"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/online-tests/{id}/attempts"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/online-tests/{id}/item-statistics"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/question-banks"
+  },
+  {
+    "module": "M33",
+    "method": "GET",
+    "path": "/question-items"
+  },
+  {
+    "module": "M33",
+    "method": "POST",
+    "path": "/attempts/{id}/submit"
+  },
+  {
+    "module": "M33",
+    "method": "POST",
+    "path": "/online-tests/{id}/attempts"
+  },
+  {
+    "module": "M33",
+    "method": "PUT",
+    "path": "/attempts/{id}/responses/{itemId}"
+  },
+  {
+    "module": "M34",
+    "method": "GET",
+    "path": "/online-tests/{id}/proctoring"
+  },
+  {
+    "module": "M34",
+    "method": "GET",
+    "path": "/proctoring-sessions"
+  },
+  {
+    "module": "M34",
+    "method": "GET",
+    "path": "/proctoring-sessions/{id}/flags"
+  },
+  {
+    "module": "M34",
+    "method": "GET",
+    "path": "/proctoring-sessions/{id}/recordings"
+  },
+  {
+    "module": "M34",
+    "method": "PATCH",
+    "path": "/proctoring-flags/{id}/review"
+  },
+  {
+    "module": "M34",
+    "method": "PATCH",
+    "path": "/proctoring-sessions/{id}/identity"
+  },
+  {
+    "module": "M35",
+    "method": "GET",
+    "path": "/course-spaces/{id}/tutor"
+  },
+  {
+    "module": "M35",
+    "method": "GET",
+    "path": "/learning-paths"
+  },
+  {
+    "module": "M35",
+    "method": "GET",
+    "path": "/mastery"
+  },
+  {
+    "module": "M35",
+    "method": "GET",
+    "path": "/tutor-sessions"
+  },
+  {
+    "module": "M35",
+    "method": "GET",
+    "path": "/tutor-sessions/{id}/messages"
+  },
+  {
+    "module": "M35",
+    "method": "PUT",
+    "path": "/course-spaces/{id}/tutor"
+  },
+  {
+    "module": "M36",
+    "method": "GET",
+    "path": "/live-sessions"
+  },
+  {
+    "module": "M36",
+    "method": "GET",
+    "path": "/live-sessions/{id}"
+  },
+  {
+    "module": "M36",
+    "method": "GET",
+    "path": "/live-sessions/{id}/joins"
+  },
+  {
+    "module": "M36",
+    "method": "GET",
+    "path": "/live-sessions/{id}/recordings"
+  },
+  {
+    "module": "M36",
+    "method": "GET",
+    "path": "/live-sessions/{id}/summary"
+  },
+  {
+    "module": "M36",
+    "method": "POST",
+    "path": "/live-sessions"
+  },
+  {
+    "module": "M36",
+    "method": "POST",
+    "path": "/live-sessions/{id}/summary/publish"
+  }
+]
