@@ -3,8 +3,9 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import Field, StringConstraints
+from pydantic import Field, StrictBool, StringConstraints, ValidationError, field_validator
 
+from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.schemas import Contract
 
 Id = Annotated[str, StringConstraints(min_length=1, max_length=128)]
@@ -60,6 +61,43 @@ class IssuedCredentialOut(Contract):
 
 class HiddenCredentialsOut(Contract):
     credential_ids: Annotated[list[Id], Field(max_length=500)]
+
+
+class CredentialIssueIn(Contract):
+    template_id: Id
+    learner_id: Id
+    evidence_entry_ids: Annotated[list[Id], Field(max_length=10)]
+
+    @field_validator("evidence_entry_ids")
+    @classmethod
+    def unique_evidence(cls, ids: list[str]) -> list[str]:
+        if len(ids) != len(set(ids)):
+            raise ValueError("Evidence ids must be unique.")
+        return ids
+
+
+class CredentialRevokeIn(Contract):
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+
+
+class CredentialShareIn(Contract):
+    shared: StrictBool
+
+
+def parse_input[Input: Contract](model: type[Input], body: bytes) -> Input:
+    try:
+        return model.model_validate_json(body, strict=True, by_alias=True, by_name=False)
+    except ValidationError as exc:
+        details = [
+            ApiErrorDetail(
+                path=".".join(map(str, error["loc"]))
+                if error["loc"] and error["type"] != "extra_forbidden"
+                else "body",
+                message="Invalid credential field",
+            )
+            for error in exc.errors(include_input=False)
+        ]
+        raise ApiError(422, "invalid_request", "Invalid credential request.", details) from None
 
 
 class CredentialVerificationOut(Contract):
