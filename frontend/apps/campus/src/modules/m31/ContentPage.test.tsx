@@ -87,7 +87,9 @@ describe("ContentPage (M31)", () => {
 
   it("saves a text and image lesson, then edits it to add a video", async () => {
     openContent({ ...persona(TENANT.riverside, "teacher"), userId: USER.rvAmira });
+    expect(await screen.findByRole("form", { name: "Upload a teaching file" })).toBeVisible();
     fireEvent.click(await screen.findByRole("button", { name: "New lesson" }));
+    expect(screen.queryByRole("form", { name: "Upload a teaching file" })).toBeNull();
     const change = (label: string, value: string) =>
       fireEvent.change(screen.getByLabelText(label), { target: { value } });
     const add = (type: string) => {
@@ -105,7 +107,9 @@ describe("ContentPage (M31)", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
     change("Alt text", "A pond and its banks.");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("form", { name: "Upload a teaching file" })).toBeVisible();
     fireEvent.click(await screen.findByRole("button", { name: "Open Local habitats" }));
+    expect(screen.queryByRole("form", { name: "Upload a teaching file" })).toBeNull();
     fireEvent.click(await screen.findByRole("button", { name: "Run accessibility check" }));
     expect(await screen.findByText("No accessibility issues found")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
@@ -133,6 +137,7 @@ describe("ContentPage (M31)", () => {
         name: "Open Equivalent Fractions Interactive Lesson",
       });
       expect(screen.queryByRole("button", { name: "New lesson" })).toBeNull();
+      expect(screen.queryByRole("form", { name: "Upload a teaching file" })).toBeNull();
       fireEvent.click(open);
       expect(await screen.findByRole("heading", { name: "Lesson blocks" })).toBeVisible();
       expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();

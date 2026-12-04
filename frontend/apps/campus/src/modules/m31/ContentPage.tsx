@@ -11,6 +11,7 @@ import { FileStack, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
+import { ContentAssetUploadForm } from "./ContentAssetUploadForm";
 import { CONTENT_KIND_META, CONTENT_STATUS_META, ContentItemView } from "./ContentItemView";
 import { LessonEditor } from "./LessonEditor";
 
@@ -76,7 +77,10 @@ export function ContentPage() {
       </header>
 
       {!selectedItem && !editor && canManage && (
-        <Button onClick={() => setEditor("new")}>{t("m31.editor.newLesson")}</Button>
+        <>
+          <Button onClick={() => setEditor("new")}>{t("m31.editor.newLesson")}</Button>
+          <ContentAssetUploadForm />
+        </>
       )}
 
       {editor && canManage ? (

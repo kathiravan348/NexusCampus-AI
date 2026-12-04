@@ -304,6 +304,14 @@
     "valid": true
   },
   {
+    "text": "2 जीबी या उससे छोटी फ़ाइल चुनें।",
+    "valid": true
+  },
+  {
+    "text": "2 ஜிபி அல்லது அதைவிடச் சிறிய கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "20 கற்றல் விளைவுகள் வரை தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -2221,6 +2229,14 @@
   },
   {
     "text": "Choose a file",
+    "valid": true
+  },
+  {
+    "text": "Choose a file format supported by the selected kind.",
+    "valid": true
+  },
+  {
+    "text": "Choose a file that is 2 GB or smaller.",
     "valid": true
   },
   {
@@ -4169,6 +4185,10 @@
   },
   {
     "text": "File format",
+    "valid": true
+  },
+  {
+    "text": "File kind",
     "valid": true
   },
   {
@@ -10100,6 +10120,14 @@
     "valid": true
   },
   {
+    "text": "Teaching file",
+    "valid": true
+  },
+  {
+    "text": "Teaching file uploaded.",
+    "valid": true
+  },
+  {
     "text": "Teens",
     "valid": true
   },
@@ -10537,6 +10565,10 @@
   },
   {
     "text": "This hold cannot be changed now. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This image could not be prepared.",
     "valid": true
   },
   {
@@ -11112,7 +11144,15 @@
     "valid": true
   },
   {
+    "text": "Upload a teaching file",
+    "valid": true
+  },
+  {
     "text": "Upload comes later",
+    "valid": true
+  },
+  {
+    "text": "Upload file",
     "valid": true
   },
   {
@@ -11129,6 +11169,10 @@
   },
   {
     "text": "Uploading media needs a connection.",
+    "valid": true
+  },
+  {
+    "text": "Uploading teaching files needs a connection.",
     "valid": true
   },
   {
@@ -17600,6 +17644,10 @@
     "valid": true
   },
   {
+    "text": "चुनी गई श्रेणी के लिए समर्थित फ़ाइल प्रारूप चुनें।",
+    "valid": true
+  },
+  {
     "text": "चुने गए एक या अधिक अधिगम परिणाम इस संस्थान के लिए मान्य नहीं हैं।",
     "valid": true
   },
@@ -20272,7 +20320,15 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल अपलोड करें",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल की श्रेणी",
     "valid": true
   },
   {
@@ -21364,6 +21420,10 @@
     "valid": true
   },
   {
+    "text": "यह चित्र तैयार नहीं हो सका।",
+    "valid": true
+  },
+  {
     "text": "यह टेम्पलेट सक्रिय नहीं है या प्रमाण इस विद्यार्थी का नहीं है।",
     "valid": true
   },
@@ -22413,6 +22473,22 @@
   },
   {
     "text": "शिक्षण पैकेज",
+    "valid": true
+  },
+  {
+    "text": "शिक्षण फ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "शिक्षण फ़ाइल अपलोड करें",
+    "valid": true
+  },
+  {
+    "text": "शिक्षण फ़ाइल अपलोड हो गई।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षण फ़ाइलें अपलोड करने के लिए इंटरनेट कनेक्शन चाहिए।",
     "valid": true
   },
   {
@@ -26008,6 +26084,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் படத்தைத் தயாரிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பட்டியலில் கற்பவர்கள் யாரும் இல்லை",
     "valid": true
   },
@@ -28100,6 +28180,22 @@
     "valid": true
   },
   {
+    "text": "கற்பித்தல் கோப்பு",
+    "valid": true
+  },
+  {
+    "text": "கற்பித்தல் கோப்பு பதிவேற்றப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கற்பித்தல் கோப்புகளைப் பதிவேற்ற இணைய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "கற்பித்தல் கோப்பைப் பதிவேற்றவும்",
+    "valid": true
+  },
+  {
     "text": "கற்றல் உள்ளடக்கத்தைப் பாருங்கள், பாடப் பகுதிகளையும் கோப்புகளையும் மதிப்பாய்வு செய்யுங்கள், அணுகல்தன்மையைச் சரிபார்த்து தயாரானவற்றை வெளியிடுங்கள்.",
     "valid": true
   },
@@ -28920,6 +29016,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பு வகை",
+    "valid": true
+  },
+  {
     "text": "கோப்பு வடிவம்",
     "valid": true
   },
@@ -28937,6 +29037,10 @@
   },
   {
     "text": "கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பைப் பதிவேற்றவும்",
     "valid": true
   },
   {
@@ -30457,6 +30561,10 @@
   },
   {
     "text": "தேர்ந்தெடுத்த கல்வியாண்டு இந்த நிறுவனத்திற்குச் செல்லாது.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுத்த கோப்பு வகைக்கு ஏற்ற வடிவத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
