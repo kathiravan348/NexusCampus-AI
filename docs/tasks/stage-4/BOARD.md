@@ -97,8 +97,10 @@
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | done | Claude | 288, 305, 290 |
 | NEX-307 | Build: object storage foundation — SeaweedFS dev service, boto3 store, signed upload / fetch links (D126) | D | done | Codex | 289 |
 | NEX-327 | Build: M91 media upload (two steps) and signed file fetch; migration `0061_media_files` (D126) | D | changes-requested | Codex | 307 |
-| NEX-328 | Build: M31 asset upload / fetch and M91 portfolio export files (signed links, D126) | D | draft | — | 327 |
-| NEX-329 | Upload contracts, mocks and screens for M31 assets and M91 media (browser strips photo EXIF before upload; frozen-contract change, D126) | B | draft | — | 327 |
+| NEX-328 | Build: M31 content asset upload (two steps) and signed file fetch; migration `0062_content_asset_files` (D126, D127) | D | planned | — | 327 |
+| NEX-329 | M91 media upload contracts, mocks, services and browser photo-metadata stripping (frozen-contract change, D126, D127) | B | planned | — | 327 |
+| NEX-330 | Build: M91 portfolio export files — ZIP of cleared entries, signed fetch; PDF format needs an approved PDF library (Owner, D105) (D127) | D | draft | — | 328 |
+| NEX-331 | M31 asset upload contracts and mocks; upload and file-open screens for M91 media library and M31 assets, en/hi/ta keys (D127) | B | draft | — | 328, 329 |
 | NEX-290 | Build: DB + API for M46 engagement signals, risk scores and interventions (never to families; D104) | D | done | Claude | 283, 284, 305 |
 | NEX-291 | M39 circulation data: issue, return, renew loans, place and cancel holds (contracts, mocks, hooks; D94, D106) | B | done | Claude | 246 |
 | NEX-308 | M40 doubts and plan sharing data: answer, verify, close doubts; share weak-topic plans (contracts, mocks, hooks; staff only, D106, D107) | B | done | Claude | 291 |
