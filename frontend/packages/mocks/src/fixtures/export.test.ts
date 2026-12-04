@@ -16,6 +16,46 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     for (const t of demoFixtures().tenants) expect(t.region, t.id).toMatch(/^(in|eu|us|me|apac)$/);
   });
 
+  it("exports every M29–M33 fixture collection with tenant-scoped rows", () => {
+    const fixtures = demoFixtures();
+    const keys: (keyof typeof fixtures.stage4)[] = [
+      "outcomeFrameworks",
+      "outcomes",
+      "outcomeMappings",
+      "syllabusUnits",
+      "lessonPlans",
+      "coverageEntries",
+      "courseSpaces",
+      "courseModules",
+      "courseItems",
+      "courseProgress",
+      "discussionThreads",
+      "discussionPosts",
+      "contentAssets",
+      "contentItems",
+      "contentAttempts",
+      "assignments",
+      "assignmentSubmissions",
+      "submissionFeedback",
+      "aiMarkingSuggestions",
+      "peerReviews",
+      "originalitySignals",
+      "questionBanks",
+      "questionItems",
+      "onlineTests",
+      "testAttempts",
+      "testResponses",
+      "itemStatistics",
+    ];
+    expect(Object.keys(fixtures.stage4)).toEqual(expect.arrayContaining(keys));
+    const tenantIds = new Set(fixtures.tenants.map((tenant) => tenant.id));
+    for (const key of keys) {
+      const rows = fixtures.stage4[key];
+      expect(rows.length, key).toBeGreaterThan(0);
+      for (const row of rows) expect(tenantIds.has(row.tenantId), key).toBe(true);
+    }
+  });
+
   it("matches the committed backend seed file (run `pnpm --filter @nexus/mocks export:fixtures`)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(demoFixturesJson());
   });

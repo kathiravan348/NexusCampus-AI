@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M45 credential storage, NEX-322) · Migrations: product `0060_credentials`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M29–M33 demo data, NEX-298) · Migrations: product `0060_credentials`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -771,10 +771,20 @@ path and grants execute to `nexus_app`. It returns the public fields for one cod
 
 ## Demo data
 
-Stage 3 demo rows (NEX-195, D85): `nexus-seed` also writes the Stage 3 mock fixtures of M08, M09 and M12–M24, M86
-(`demo_fixtures.json` version 16) and the next academic year's calendar per tenant. Personal columns listed in
-`ENCRYPTED_COLUMNS` are sealed through the configured key service (tenant keys are created if missing). The shared
-test database is seeded without Stage 3 rows; `tests/db/test_seed_stage3.py` seeds its own database.
+The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
+each tenant (NEX-195, D85). It reads the M29–M33 fixtures from the `stage4` part of `demo_fixtures.json` version 17
+(NEX-298, D122). The Stage 4 tables are written after Stage 3 and deleted first on reset, in child-first order.
+
+| Module | Seeded tables |
+|---|---|
+| M29 | `outcome_frameworks`, `outcomes`, `outcome_mappings`, `syllabus_units`, `lesson_plans`, `coverage_entries` |
+| M30 | `course_spaces`, `course_modules`, `course_items`, `course_progress`, `discussion_threads`, `discussion_posts` |
+| M31 | `content_assets`, `content_items`, `content_attempts` |
+| M32 | `assignments`, `assignment_submissions`, `submission_feedback`, `ai_marking_suggestions`, `peer_reviews`, `originality_signals` |
+| M33 | `question_banks`, `question_items`, `online_tests`, `test_attempts`, `test_responses`, `item_statistics` |
+
+The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
+The shared test database starts with empty Stage 3 and Stage 4 tables.
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
 `backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with
