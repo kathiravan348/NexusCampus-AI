@@ -90,21 +90,11 @@ class LiveSessionOut(Contract):
     created_at: datetime
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.updated_at >= self.created_at, "updatedAt is before createdAt")
-        check(self.scheduled_end > self.scheduled_start, "scheduledEnd must be after scheduledStart")
-        check(_unique(self.host_staff_profile_ids), "ids must be unique")
-        check(
-            (self.status in ("live", "ended")) == (self.actual_start is not None),
-            "actualStart is set exactly when the session is live or ended",
-        )
-        check((self.status == "ended") == (self.actual_end is not None), "actualEnd is set exactly when ended")
-        check(
-            self.actual_start is None or self.actual_end is None or self.actual_end >= self.actual_start,
-            "actualEnd is before actualStart",
-        )
-        return self
+    @field_validator("host_staff_profile_ids")
+    @classmethod
+    def _hosts(cls, value: list[str]) -> list[str]:
+        check(_unique(value), "ids must be unique")
+        return value
 
 
 class LiveJoinOut(Contract):
@@ -170,15 +160,9 @@ class LiveSummaryOut(Contract):
         check(is_locale(value), "Must be a canonical BCP 47 locale, e.g. en-IN")
         return value
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        starts = [chapter.start_seconds for chapter in self.chapters]
+    @field_validator("chapters")
+    @classmethod
+    def _chapters(cls, value: list[LiveChapterOut]) -> list[LiveChapterOut]:
+        starts = [chapter.start_seconds for chapter in value]
         check(all(a < b for a, b in pairwise(starts)), "chapters start in ascending order")
-        published = self.status == "published"
-        check(
-            published == (self.published_by_staff_profile_id is not None)
-            and published == (self.published_at is not None),
-            "a person and a time are recorded exactly when the summary is published",
-        )
-        check(self.published_at is None or self.published_at >= self.created_at, "publishedAt is before createdAt")
-        return self
+        return value

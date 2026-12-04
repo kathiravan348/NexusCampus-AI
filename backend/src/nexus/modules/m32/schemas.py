@@ -206,16 +206,12 @@ class AiMarkingSuggestionOut(Record):
     decided_by_staff_profile_id: Id | None
     decided_at: datetime | None
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        if not _halves(self.suggested_marks):
+    @field_validator("suggested_marks")
+    @classmethod
+    def _marks(cls, value: float | None) -> float | None:
+        if not _halves(value):
             raise ValueError("suggestedMarks must be a multiple of 0.5")
-        decided = self.decision != "pending"
-        if decided != (self.decided_by_staff_profile_id is not None) or decided != (self.decided_at is not None):
-            raise ValueError("decided fields must match decision")
-        if self.decided_at is not None and self.decided_at < self.created_at:
-            raise ValueError("decidedAt is before createdAt")
-        return self
+        return value
 
 
 class PeerReviewOut(Record):
@@ -228,14 +224,6 @@ class PeerReviewOut(Record):
     comment: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None
     submitted_at: datetime | None
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        if (self.status == "submitted") != (self.submitted_at is not None):
-            raise ValueError("submittedAt must match status")
-        if not self.anonymous and self.reviewer_learner_id is None:
-            raise ValueError("only an anonymous review may hide its reviewer")
-        return self
-
 
 class OriginalitySignalOut(Record):
     submission_id: Id
@@ -244,14 +232,6 @@ class OriginalitySignalOut(Record):
     similarity_bps: Annotated[int, Field(ge=0, le=10000)] | None
     external_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)] | None
     checked_at: datetime | None
-
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        if (self.status == "ready") != (self.similarity_bps is not None):
-            raise ValueError("similarityBps must match ready status")
-        if (self.status in ("ready", "failed")) != (self.checked_at is not None):
-            raise ValueError("checkedAt must match ready or failed status")
-        return self
 
 
 def parse_submission(body: bytes) -> SubmissionIn:

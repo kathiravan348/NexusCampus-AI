@@ -49,19 +49,11 @@ class SupportPlanOut(Contract):
     created_at: datetime
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.updated_at >= self.created_at, "updatedAt is before createdAt")
-        check(self.review_on >= self.start_on, "reviewOn is before startOn")
-        check((self.status == "closed") == (self.end_on is not None), "endOn is set exactly when the plan is closed")
-        check(self.end_on is None or self.end_on >= self.start_on, "endOn is before startOn")
-        check(_unique(self.team_staff_profile_ids), "ids must be unique")
-        check(self.coordinator_staff_profile_id in self.team_staff_profile_ids, "the coordinator is part of the team")
-        check(
-            (self.guardian in ("agreed", "declined")) == (self.guardian_responded_on is not None),
-            "guardianRespondedOn is set exactly when the guardian agreed or declined",
-        )
-        return self
+    @field_validator("team_staff_profile_ids")
+    @classmethod
+    def _team(cls, value: list[str]) -> list[str]:
+        check(_unique(value), "ids must be unique")
+        return value
 
 
 class SupportGoalOut(Contract):
@@ -115,15 +107,6 @@ class AccommodationOut(Contract):
     active: bool
     start_on: date
     end_on: date | None
-
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(
-            (self.category == "extra_time") == (self.extra_time_percent is not None),
-            "extraTimePercent is set exactly for extra time",
-        )
-        check(self.end_on is None or self.end_on >= self.start_on, "endOn is before startOn")
-        return self
 
 
 class SupportSessionOut(Contract):

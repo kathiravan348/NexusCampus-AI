@@ -123,7 +123,7 @@
 | NEX-298 | Stage 4 demo seed (part 1): seed plumbing + M29–M33 rows from the fixtures (D122) | D | done | Codex | 280–284, 303, 323 |
 | NEX-324 | Stage 4 demo seed (part 2): M34–M38, M46, M91 rows — split from NEX-298 (D122) | D | done | Codex | 298, 285–290, 305 |
 | NEX-325 | Stage 4 demo seed (part 3): M39–M45 rows — split from NEX-298 (D122) | D | planned | — | 324, 295–297, 319–323 |
-| NEX-299 | Stage 4 contract parity (part 1): M29–M38, M46, M91 (D123) | D | planned | — | 298, 324 |
+| NEX-299 | Stage 4 contract parity (part 1): M29–M38, M46, M91 (D123) | D | ready-for-review | Gemini | 298, 324 |
 | NEX-326 | Stage 4 contract parity (part 2): M39–M45 — split from NEX-299 (D123) | D | planned | — | 299, 325 |
 | NEX-300 | Switch Stage 4 screens to real data: M29–M36 | C | draft | — | 299 |
 | NEX-301 | Switch Stage 4 screens to real data: M37–M46, M91 | C | draft | — | 299, 326, 300, 293, 294, 313–317 |

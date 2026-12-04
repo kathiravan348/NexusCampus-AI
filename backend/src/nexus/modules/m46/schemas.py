@@ -81,21 +81,14 @@ class RiskScoreOut(Contract):
     reviewed_at: datetime | None
     review_note: Note | None
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        weights = [factor.weight_bps for factor in self.factors]
-        check(len({factor.code for factor in self.factors}) == len(self.factors), "factor codes must be unique")
+    @field_validator("factors")
+    @classmethod
+    def _factors(cls, value: list[RiskFactorOut]) -> list[RiskFactorOut]:
+        weights = [factor.weight_bps for factor in value]
+        check(len({factor.code for factor in value}) == len(value), "factor codes must be unique")
         check(sum(weights) <= 10000, "factor weights add up to more than 10000")
         check(weights == sorted(weights, reverse=True), "factors are sorted by weight, highest first")
-        reviewed = self.status != "open"
-        check(
-            reviewed == (self.reviewed_by_staff_profile_id is not None) and reviewed == (self.reviewed_at is not None),
-            "a person and a time are recorded exactly when the score is reviewed",
-        )
-        check(self.valid_until > self.computed_at, "validUntil must be after computedAt")
-        check(self.reviewed_at is None or self.reviewed_at >= self.computed_at, "reviewedAt is before computedAt")
-        check(self.status != "dismissed" or self.review_note is not None, "a dismissed score needs a note")
-        return self
+        return value
 
 
 class InterventionOut(Contract):

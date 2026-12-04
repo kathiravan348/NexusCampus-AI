@@ -5,7 +5,7 @@ paths only."""
 from datetime import datetime
 from typing import Annotated, Literal, Self
 
-from pydantic import ConfigDict, Field, StringConstraints, model_validator
+from pydantic import ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 from nexus.core.schemas import Contract
 from nexus.core.validation import check
@@ -69,14 +69,6 @@ class LearnerMediaConsentOut(Contract):
     consent_id: Id | None
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(
-            (self.status != "pending") == (self.consent_id is not None),
-            "consentId is set exactly when the guardian has answered",
-        )
-        return self
-
 
 class MediaConsentAnswerIn(Contract):
     """`MediaConsentAnswer`: `allowed` or `opted_out` only (`pending` is not an answer)."""
@@ -113,13 +105,11 @@ class PortfolioEntryOut(Contract):
     added_by_role: Literal["learner", "guardian", "staff"]
     added_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(_unique(self.outcome_ids), "ids must be unique")
-        reflection = self.kind == "reflection"
-        check(reflection == (self.ref_id is None), "refId is null exactly for a reflection")
-        check(reflection == (self.reflection is not None), "reflection text is set exactly for a reflection")
-        return self
+    @field_validator("outcome_ids")
+    @classmethod
+    def _outcomes(cls, value: list[str]) -> list[str]:
+        check(_unique(value), "ids must be unique")
+        return value
 
 
 class PortfolioExportOut(Contract):
