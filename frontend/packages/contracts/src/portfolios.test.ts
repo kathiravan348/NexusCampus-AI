@@ -9,6 +9,7 @@ import {
   MediaUploadRequestSchema,
   MediaUploadSchema,
   PortfolioEntrySchema,
+  PortfolioExportRequestSchema,
   PortfolioExportSchema,
   PortfolioSchema,
   type FileLink,
@@ -22,6 +23,7 @@ import {
   type PortfolioEntry,
   type PortfolioEntryKind,
   type PortfolioExport,
+  type PortfolioExportRequest,
 } from "./index";
 
 const photo: MediaItem = {
@@ -219,6 +221,21 @@ describe("portfolio exports", () => {
     ).toBe(false);
     expect(
       PortfolioExportSchema.safeParse({ ...exportReady, downloadUrl: "https://x/e.pdf" }).success,
+    ).toBe(false);
+  });
+
+  it("validates export requests and rejects unknown formats or extra fields", () => {
+    const requests: PortfolioExportRequest[] = [{ format: "zip" }, { format: "pdf" }];
+    for (const req of requests) {
+      expect(PortfolioExportRequestSchema.safeParse(req).success).toBe(true);
+    }
+    expect(PortfolioExportRequestSchema.safeParse({}).success).toBe(false);
+    expect(PortfolioExportRequestSchema.safeParse({ format: "tar" }).success).toBe(false);
+    expect(
+      PortfolioExportRequestSchema.safeParse({ format: "zip", storageKey: "t/1/m91/obj" }).success,
+    ).toBe(false);
+    expect(
+      PortfolioExportRequestSchema.safeParse({ format: "pdf", portfolioId: portfolio.id }).success,
     ).toBe(false);
   });
 });

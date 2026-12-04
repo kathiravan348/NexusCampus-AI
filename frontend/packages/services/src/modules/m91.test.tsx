@@ -1,4 +1,4 @@
-import { LEARNER, TENANT, USER, mockDb, resetMockDb } from "@nexus/mocks";
+import { LEARNER, PORTFOLIO, TENANT, USER, mockDb, resetMockDb } from "@nexus/mocks";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -9,8 +9,10 @@ import {
   useMediaItems,
   usePortfolio,
   usePortfolioEntries,
+  usePortfolioExportFileLink,
   usePortfolioExports,
   usePortfolios,
+  useRequestPortfolioExport,
   useUploadMediaItem,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
@@ -305,5 +307,78 @@ describe("M91 hooks", () => {
     expect((validationErr as ApiRequestError).error.details).toEqual([
       { path: "taggedLearnerIds", message: "Invalid media upload field" },
     ]);
+  });
+
+  it("requests zip and pdf portfolio exports with idempotency keys, refreshes exports and fetches a signed link", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({
+        exportsQuery: usePortfolioExports(PORTFOLIO.lsIshaan),
+        requestExport: useRequestPortfolioExport(PORTFOLIO.lsIshaan),
+        exportFileLink: usePortfolioExportFileLink(),
+      }),
+      { wrapper: wrapper({ db }) },
+    );
+
+    await waitFor(() => expect(result.current.exportsQuery.data?.total).toBe(2));
+
+    const zip = await act(async () => result.current.requestExport.mutateAsync({ format: "zip" }));
+    expect(zip.format).toBe("zip");
+    expect(zip.status).toBe("ready");
+    expect(zip.otherLearnersExcluded).toBe(true);
+    await waitFor(() => expect(result.current.exportsQuery.data?.total).toBe(3));
+
+    const pdf = await act(async () => result.current.requestExport.mutateAsync({ format: "pdf" }));
+    expect(pdf.format).toBe("pdf");
+    expect(pdf.status).toBe("queued");
+    await waitFor(() => expect(result.current.exportsQuery.data?.total).toBe(4));
+
+    const postKeys = fetchSpy.mock.calls.flatMap(([request, init]) => {
+      const source = request instanceof Request ? request : undefined;
+      if ((init?.method ?? source?.method) !== "POST") return [];
+      return [new Headers(init?.headers ?? source?.headers).get("Idempotency-Key")];
+    });
+    expect(postKeys).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/\S/)]);
+    expect(new Set(postKeys).size).toBe(2);
+
+    const link = await act(async () => result.current.exportFileLink.mutateAsync(zip.id));
+    expect(link.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+    const downloaded = await fetch(link.url);
+    expect(downloaded.status).toBe(200);
+    expect(downloaded.headers.get("content-type")).toBe("application/zip");
+    expect(JSON.stringify(localStorage)).not.toContain(link.url);
+    expect(JSON.stringify(sessionStorage)).not.toContain(link.url);
+    expect(await db.outbox.count()).toBe(0);
+
+    const queuedErr = await act(async () =>
+      result.current.exportFileLink.mutateAsync(pdf.id).catch((e: unknown) => e),
+    );
+    expect(queuedErr).toBeInstanceOf(ApiRequestError);
+    expect((queuedErr as ApiRequestError).status).toBe(404);
+  });
+
+  it("refuses offline portfolio export requests without queueing or fetching", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({
+        exportsQuery: usePortfolioExports(PORTFOLIO.lsIshaan),
+        requestExport: useRequestPortfolioExport(PORTFOLIO.lsIshaan),
+      }),
+      { wrapper: wrapper({ db }) },
+    );
+    await waitFor(() => expect(result.current.exportsQuery.isSuccess).toBe(true));
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const offlineErr = await act(async () =>
+      result.current.requestExport.mutateAsync({ format: "zip" }).catch((e: unknown) => e),
+    );
+    expect(offlineErr).toBeInstanceOf(Error);
+    expect((offlineErr as Error).message).toBe("Connect to save");
+    expect(await db.outbox.count()).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

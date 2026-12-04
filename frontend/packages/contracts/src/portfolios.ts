@@ -228,6 +228,12 @@ export type PortfolioEntry = z.infer<typeof PortfolioEntrySchema>;
 export const PortfolioExportStatusSchema = z.enum(["queued", "ready", "failed", "expired"]);
 export type PortfolioExportStatus = z.infer<typeof PortfolioExportStatusSchema>;
 
+/** Request body for `POST /portfolios/:id/exports` (NEX-330, D129); never carries a storage key. */
+export const PortfolioExportRequestSchema = z.strictObject({
+  format: z.enum(["zip", "pdf"]),
+});
+export type PortfolioExportRequest = z.infer<typeof PortfolioExportRequestSchema>;
+
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** A portable export of one learner's portfolio; downloaded through a signed endpoint, never by URL in the contract. */
