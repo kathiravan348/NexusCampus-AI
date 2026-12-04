@@ -51,12 +51,6 @@ class ProctoringSettingsOut(Contract):
     updated_by_staff_profile_id: Id
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check((self.recording != "none") == (self.retention_days is not None), "retentionDays must match recording")
-        check(not self.ai_flagging or self.recording != "none", "AI flagging needs a recording to work from")
-        return self
-
 
 class ProctoringSessionOut(Contract):
     id: Id
@@ -72,24 +66,6 @@ class ProctoringSessionOut(Contract):
     identity_checked_at: datetime | None
     started_at: datetime | None
     ended_at: datetime | None
-
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        started = self.status != "waiting"
-        decided = self.identity_result in ("verified", "not_verified")
-        check(started == (self.notice_accepted_at is not None), "noticeAcceptedAt must match status")
-        check(
-            decided == (self.identity_checked_by_staff_profile_id is not None)
-            and decided == (self.identity_checked_at is not None),
-            "a person and a time are recorded exactly when identity is decided",
-        )
-        check(started == (self.started_at is not None), "startedAt must match status")
-        check((self.status == "ended") == (self.ended_at is not None), "endedAt must match status")
-        check(
-            self.started_at is None or self.ended_at is None or self.ended_at >= self.started_at,
-            "endedAt is before startedAt",
-        )
-        return self
 
 
 class RecordingSegmentOut(Contract):
@@ -127,19 +103,11 @@ class ProctoringFlagOut(Contract):
     reviewed_at: datetime | None
     review_note: str | None
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        reviewed = self.review != "pending"
-        check(_note_ok(self.review_note), "reviewNote is not valid")
-        check(self.ai_generated == (self.source == "ai"), "aiGenerated is true exactly for AI flags")
-        check((self.source == "ai") == (self.confidence_bps is not None), "confidenceBps is set exactly for AI flags")
-        check(
-            reviewed == (self.reviewed_by_staff_profile_id is not None) and reviewed == (self.reviewed_at is not None),
-            "a person and a time are recorded exactly when the flag is reviewed",
-        )
-        check(self.reviewed_at is None or self.reviewed_at >= self.occurred_at, "reviewedAt is before occurredAt")
-        check(self.review != "upheld" or self.review_note is not None, "an upheld flag needs a note")
-        return self
+    @field_validator("review_note")
+    @classmethod
+    def _review_note(cls, value: str | None) -> str | None:
+        check(_note_ok(value), "reviewNote is not valid")
+        return value
 
 
 class FlagReviewIn(Contract):

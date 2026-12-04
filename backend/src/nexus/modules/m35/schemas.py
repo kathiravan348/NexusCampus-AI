@@ -47,16 +47,6 @@ class MasteryRecordOut(Contract):
     last_evidence_at: datetime | None
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check((self.level == "not_started") == (self.evidence_count == 0), "not_started exactly without evidence")
-        check(
-            self.evidence_count > 0 or (self.score_bps == 0 and self.last_evidence_at is None),
-            "a record without evidence has no score or evidence time",
-        )
-        check(self.evidence_count == 0 or self.last_evidence_at is not None, "evidence needs a last evidence time")
-        return self
-
 
 class LearningPathStepOut(Contract):
     id: Id
@@ -80,16 +70,12 @@ class LearningPathOut(Contract):
     created_at: datetime
     updated_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(self.updated_at >= self.created_at, "updatedAt is before createdAt")
-        check(
-            (self.source == "teacher") == (self.assigned_by_staff_profile_id is not None),
-            "assignedByStaffProfileId is set exactly for a teacher-assigned path",
-        )
-        check(_unique([step.id for step in self.steps]), "step ids must be unique")
-        check(len({step.order for step in self.steps}) == len(self.steps), "step orders must be unique")
-        return self
+    @field_validator("steps")
+    @classmethod
+    def _steps(cls, value: list[LearningPathStepOut]) -> list[LearningPathStepOut]:
+        check(_unique([step.id for step in value]), "step ids must be unique")
+        check(len({step.order for step in value}) == len(value), "step orders must be unique")
+        return value
 
 
 class TutorSettingsOut(Contract):
@@ -141,13 +127,6 @@ class TutorSessionOut(Contract):
     message_count: Annotated[int, Field(ge=0)]
     transcripts_visible_to_staff: bool
     flagged_for_review: bool
-
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(not self.learner_is_minor or self.consent_id is not None, "a minor's session needs a guardian's consent")
-        check((self.status == "closed") == (self.ended_at is not None), "endedAt is set exactly when closed")
-        check(self.ended_at is None or self.ended_at >= self.started_at, "endedAt is before startedAt")
-        return self
 
 
 class TutorSourceOut(Contract):

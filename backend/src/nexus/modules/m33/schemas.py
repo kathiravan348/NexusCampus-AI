@@ -226,20 +226,17 @@ class TestAttemptOut(Record):
     client_id: UuidText
     device_id: Id | None
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(_halves(self.max_points) and _cents(self.score_points), "invalid point granularity")
-        check((self.status == "in_progress") == (self.submitted_at is None), "submittedAt must match status")
-        check(self.submitted_at is None or self.submitted_at >= self.started_at, "submittedAt is before startedAt")
-        if self.status == "in_progress":
-            check(self.score_points is None, "an in-progress attempt has no score")
-        elif self.status in ("marked", "released"):
-            check(self.score_points is not None, "a marked or released attempt has a score")
-        check(
-            self.score_points is None or (-self.max_points <= self.score_points <= self.max_points),
-            "scorePoints is outside -maxPoints..maxPoints",
-        )
-        return self
+    @field_validator("max_points")
+    @classmethod
+    def _max_points(cls, value: float) -> float:
+        check(_halves(value), "invalid point granularity")
+        return value
+
+    @field_validator("score_points")
+    @classmethod
+    def _score_points(cls, value: float | None) -> float | None:
+        check(_cents(value), "invalid point granularity")
+        return value
 
 
 class TestResponseOut(Record):

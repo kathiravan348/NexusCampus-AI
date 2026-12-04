@@ -1,6 +1,6 @@
 """Frozen contract name (`frontend/packages/contracts`, D43) → the backend model that serves it (NEX-059)."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, RootModel
 
 from nexus.core.errors import ApiErrorEnvelope
 from nexus.core.events import DomainEvent
@@ -46,10 +46,88 @@ from nexus.modules.m21.schemas import ExamOut, ExamPaperOut, HallTicketOut, Reva
 from nexus.modules.m22.schemas import IssuedDocumentOut, IssuedDocumentReadOut, ReportCardOut
 from nexus.modules.m24.schemas import MeetingBookingOut, MeetingSlotOut, MessageThreadOut, NoticeOut, ThreadMessageOut
 from nexus.modules.m28.schemas import KpiOut, RoleHomeOut
+from nexus.modules.m29.schemas import (
+    CoverageEntryOut,
+    LessonPlanOut,
+    OutcomeFrameworkOut,
+    OutcomeMappingOut,
+    OutcomeOut,
+    SyllabusCoverage,
+    SyllabusUnitOut,
+)
+from nexus.modules.m30.schemas import (
+    CourseItemOut,
+    CourseModuleOut,
+    CourseProgressOut,
+    CourseSpaceOut,
+    DiscussionPostOut,
+    DiscussionThreadOut,
+)
+from nexus.modules.m31.schemas import ContentAssetOut, ContentAttemptOut, ContentItemOut
+from nexus.modules.m32.schemas import (
+    AiMarkingSuggestionOut,
+    AssignmentOut,
+    AssignmentSubmissionOut,
+    OriginalitySignalOut,
+    PeerReviewOut,
+    SubmissionFeedbackOut,
+)
+from nexus.modules.m33.schemas import (
+    AttemptDeliveryOut,
+    ItemStatisticOut,
+    OnlineTestOut,
+    QuestionBankOut,
+    QuestionDeliveryOut,
+    QuestionItemOut,
+    TestAttemptOut,
+    TestResponseOut,
+)
+from nexus.modules.m34.schemas import (
+    ProctoringFlagOut,
+    ProctoringSessionOut,
+    ProctoringSettingsOut,
+    RecordingSegmentOut,
+)
+from nexus.modules.m35.schemas import (
+    LearningPathOut,
+    MasteryRecordOut,
+    TutorMessageOut,
+    TutorSessionOut,
+    TutorSettingsOut,
+)
+from nexus.modules.m36.schemas import LiveJoinOut, LiveRecordingOut, LiveSessionOut, LiveSummaryOut
+from nexus.modules.m37.schemas import (
+    DaySummaryOut,
+    DiaryEntryOut,
+    MilestoneProgressOut,
+    ObservationOut,
+    PickupCheckOut,
+    RatioSnapshotOut,
+)
+from nexus.modules.m38.schemas import (
+    AccommodationOut,
+    GoalProgressOut,
+    SupportGoalOut,
+    SupportPlanOut,
+    SupportSessionOut,
+)
+from nexus.modules.m46.schemas import EngagementSnapshotOut, InterventionOut, RiskScoreOut
 from nexus.modules.m83.access import AccessGrantOut, AccessRequestOut, BreakGlassNoticeOut
 from nexus.modules.m83.keys import KeyStatusOut
 from nexus.modules.m84.router import DiagnosticBundle, DiagnosticContent
 from nexus.modules.m86.schemas import PromotionDecisionOut, RolloverRunOut
+from nexus.modules.m91.schemas import (
+    LearnerMediaConsentOut,
+    MediaItemOut,
+    PortfolioEntryOut,
+    PortfolioExportOut,
+    PortfolioOut,
+)
+
+
+class _TutorMessageModel(RootModel[TutorMessageOut]):
+    pass
+
 
 CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "ApiError": ApiErrorEnvelope,
@@ -156,4 +234,67 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Kpi": KpiOut,
     "RolloverRun": RolloverRunOut,
     "PromotionDecision": PromotionDecisionOut,
+    # Stage 4 (NEX-299): M29-M38, M46, M91.
+    "OutcomeFramework": OutcomeFrameworkOut,
+    "Outcome": OutcomeOut,
+    "OutcomeMapping": OutcomeMappingOut,
+    "SyllabusUnit": SyllabusUnitOut,
+    "LessonPlan": LessonPlanOut,
+    "CoverageEntry": CoverageEntryOut,
+    "SyllabusCoverage": SyllabusCoverage,
+    "CourseSpace": CourseSpaceOut,
+    "CourseModule": CourseModuleOut,
+    "CourseItem": CourseItemOut,
+    "CourseProgress": CourseProgressOut,
+    "DiscussionThread": DiscussionThreadOut,
+    "DiscussionPost": DiscussionPostOut,
+    "ContentAsset": ContentAssetOut,
+    "ContentItem": ContentItemOut,
+    "ContentAttempt": ContentAttemptOut,
+    "Assignment": AssignmentOut,
+    "AssignmentSubmission": AssignmentSubmissionOut,
+    "SubmissionFeedback": SubmissionFeedbackOut,
+    "AiMarkingSuggestion": AiMarkingSuggestionOut,
+    "PeerReview": PeerReviewOut,
+    "OriginalitySignal": OriginalitySignalOut,
+    "QuestionBank": QuestionBankOut,
+    "QuestionItem": QuestionItemOut,
+    "QuestionDelivery": QuestionDeliveryOut,
+    "OnlineTest": OnlineTestOut,
+    "TestAttempt": TestAttemptOut,
+    "TestResponse": TestResponseOut,
+    "AttemptDelivery": AttemptDeliveryOut,
+    "ItemStatistic": ItemStatisticOut,
+    "ProctoringSettings": ProctoringSettingsOut,
+    "ProctoringSession": ProctoringSessionOut,
+    "RecordingSegment": RecordingSegmentOut,
+    "ProctoringFlag": ProctoringFlagOut,
+    "MasteryRecord": MasteryRecordOut,
+    "LearningPath": LearningPathOut,
+    "TutorSettings": TutorSettingsOut,
+    "TutorSession": TutorSessionOut,
+    "TutorMessage": _TutorMessageModel,
+    "LiveSession": LiveSessionOut,
+    "LiveJoin": LiveJoinOut,
+    "LiveRecording": LiveRecordingOut,
+    "LiveSummary": LiveSummaryOut,
+    "DiaryEntry": DiaryEntryOut,
+    "Observation": ObservationOut,
+    "MilestoneProgress": MilestoneProgressOut,
+    "PickupCheck": PickupCheckOut,
+    "RatioSnapshot": RatioSnapshotOut,
+    "DaySummary": DaySummaryOut,
+    "SupportPlan": SupportPlanOut,
+    "SupportGoal": SupportGoalOut,
+    "Accommodation": AccommodationOut,
+    "SupportSession": SupportSessionOut,
+    "GoalProgress": GoalProgressOut,
+    "EngagementSnapshot": EngagementSnapshotOut,
+    "RiskScore": RiskScoreOut,
+    "Intervention": InterventionOut,
+    "LearnerMediaConsent": LearnerMediaConsentOut,
+    "MediaItem": MediaItemOut,
+    "Portfolio": PortfolioOut,
+    "PortfolioEntry": PortfolioEntryOut,
+    "PortfolioExport": PortfolioExportOut,
 }

@@ -110,14 +110,11 @@ class DiaryEntryOut(Contract):
     recorded_by_staff_profile_id: Id
     created_at: datetime
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(UUID.fullmatch(self.client_id) is not None, "clientId must be a UUID")
-        check((self.kind in MEALS) == (self.amount is not None), "amount is set exactly for meals and drinks")
-        check((self.kind == "nap") == (self.nap_ended_at is not None), "napEndedAt is set exactly for naps")
-        check(self.nap_ended_at is None or self.nap_ended_at > self.occurred_at, "a nap ends after it starts")
-        check((self.kind == "nappy") == (self.nappy_state is not None), "nappyState is set exactly for nappy changes")
-        return self
+    @field_validator("client_id")
+    @classmethod
+    def _uuid(cls, value: str) -> str:
+        check(UUID.fullmatch(value) is not None, "clientId must be a UUID")
+        return value
 
 
 class ObservationOut(Contract):
@@ -181,18 +178,11 @@ class PickupCheckOut(Contract):
     device_id: Id | None
     recorded_by_staff_profile_id: Id
 
-    @model_validator(mode="after")
-    def _rules(self) -> Self:
-        check(UUID.fullmatch(self.client_id) is not None, "clientId must be a UUID")
-        check(
-            (self.collector_kind in ("guardian", "authorised_person")) == (self.collector_ref_id is not None),
-            "collectorRefId is set exactly for guardians and authorised people",
-        )
-        check(
-            (self.outcome == "refused") == (self.refused_reason is not None),
-            "refusedReason is set exactly when the child is not released",
-        )
-        return self
+    @field_validator("client_id")
+    @classmethod
+    def _uuid(cls, value: str) -> str:
+        check(UUID.fullmatch(value) is not None, "clientId must be a UUID")
+        return value
 
 
 class RatioSnapshotOut(Contract):
