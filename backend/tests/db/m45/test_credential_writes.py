@@ -43,7 +43,8 @@ def transit(
     monkeypatch.setattr(service, "_now", lambda: NOW)
     yield vault
     with owner.begin() as db:
-        db.execute(text("DELETE FROM idempotency_keys WHERE tenant_id = :tenant"), records)
+        cached = db.execute(text("DELETE FROM idempotency_keys WHERE tenant_id = :tenant RETURNING 1"), records).all()
+    assert not cached
 
 
 def _headers(client: TestClient, key: str | None = None) -> dict[str, str]:
@@ -129,11 +130,17 @@ def test_issue_replay_and_revoke(
     }
     reason = "Fictional private reason"
     revoke_path = f"{PATH}/{credential_id}/revoke"
-    revoked = _post(client, revoke_path, {"reason": f" {reason} "}, "m45-revoke")
+    revoked = _post(client, revoke_path, {"reason": f" {reason} "})
     assert revoked.status_code == 200, revoked.text
     assert revoked.json() == item | {"status": "revoked", "revokedAt": item["issuedAt"], "revokedReason": reason}
+    assert signature not in revoked.text
     _error(_post(client, revoke_path, {"reason": reason}, "another-revoke"), 409, "conflict")
     assert client.get(verification_path).json() == verified.json() | {"result": "revoked"}
+    replay = _post(client, PATH, BODY)
+    assert replay.status_code == 200 and replay.json() == revoked.json()
+    assert _post(client, revoke_path, {}).json() == revoked.json()
+    mismatched = _post(client, PATH, BODY | {"evidenceEntryIds": []})
+    _error(mismatched, 409, "conflict")
 
     with owner.connect() as db:
         audits = db.execute(
@@ -144,9 +151,7 @@ def test_issue_replay_and_revoke(
     for sensitive in (code, signature, reason, item["recipientIdentityHash"]):
         assert all(sensitive not in row.getMessage() for row in caplog.records if row.name != "httpx2")
         assert all(sensitive not in audit for _, audit in audits)
-    replay = client.post(PATH, content=b"{", headers=_headers(client, "m45-write"))
-    assert replay.status_code == 200 and replay.json() == revoked.json()
-    assert _post(client, revoke_path, {}, "m45-revoke").json() == revoked.json()
+        assert sensitive not in mismatched.text
 
 
 def test_write_checks(
@@ -227,33 +232,44 @@ def test_share_and_replay(
     assert shown.status_code == 200 and shown.json() == {"credentialIds": ["m45-test-2"]}
     _sign_in(client, kc, records["guardian_email"])
     assert client.get(TARGET).status_code == 200
+    _sign_in(client, kc, records["learner_email"])
+    replay = _post(client, path, {"shared": False})
+    assert replay.status_code == 200 and replay.json() == shown.json()
     with owner.connect() as db:
-        cached = db.execute(
-            text("SELECT count(*) FROM idempotency_keys WHERE tenant_id = :tenant"), records
-        ).scalar_one()
         shares = db.execute(
             text(
                 "SELECT count(*) FROM audit_events WHERE action = 'm45.credential.shared' AND target_id = 'm45-test-1'"
             )
         ).scalar_one()
     assert shares == 2
-    assert cached == 0
-    _sign_in(client, kc, records["learner_email"])
-    assert _post(client, path, {"shared": False}).json() == shown.json()
 
 
-def test_concurrent_issue(client: TestClient, kc: FakeKeycloak, records: dict[str, str], transit: FakeVault) -> None:
+@pytest.mark.parametrize("same_body", [True, False])
+def test_concurrent_issue(
+    client: TestClient, kc: FakeKeycloak, records: dict[str, str], transit: FakeVault, same_body: bool
+) -> None:
     _sign_in(client, kc, records["issuer_email"])
+    second_body = BODY if same_body else BODY | {"evidenceEntryIds": []}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(lambda key: _post(client, PATH, BODY, key), ("repeat", "repeat", "another")))
+        results = list(
+            pool.map(
+                lambda body, key: _post(client, PATH, body, key),
+                (BODY, second_body, BODY),
+                ("repeat", "repeat", "another"),
+            )
+        )
     created = [response.json() for response in results if response.status_code == 201]
     assert {item["statusListIndex"] for item in created} == {3, 4}
     assert len({item["verificationCode"] for item in created}) == 2
     assert len({item["recipientIdentityHash"] for item in created}) == 2
-    assert sorted(response.status_code for response in results) == [200, 201, 201]
-    one, repeat, two = (response.json() for response in results)
-    assert one == repeat
-    assert one["id"] != two["id"]
+    assert len({item["id"] for item in created}) == 2
+    first, second, other = results
+    assert other.status_code == 201
+    assert sorted([first.status_code, second.status_code]) == ([200, 201] if same_body else [201, 409])
+    if same_body:
+        assert first.json() == second.json()
+    else:
+        _error(next(response for response in (first, second) if response.status_code == 409), 409, "conflict")
 
 
 def test_pdf_and_signing_failure(

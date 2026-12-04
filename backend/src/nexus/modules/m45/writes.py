@@ -10,6 +10,7 @@ from typing import Literal, cast
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from fastapi import Request
 from sqlalchemy import func, insert, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -94,11 +95,11 @@ class Writer:
         return await self.db.scalar(stmt.options(undefer(IssuedCredential.request_keys)).with_for_update())
 
 
-async def writer(auth: Authorized, kind: Literal["staff", "learner"], route: str, header: str | None) -> Writer:
+async def writer(auth: Authorized, kind: Literal["staff", "learner"], request: Request) -> Writer:
     now = service._now()
     profile_id = await service.active_profile(auth, kind, now)
-    key = require_key((header or "").strip() or None)
-    scope = json.dumps((auth.ctx.tenant.tenant_id, auth.ctx.user_id, route, key), separators=(",", ":"))
+    key = require_key((request.state.m45_request_key or "").strip() or None)
+    scope = json.dumps((auth.ctx.tenant.tenant_id, auth.ctx.user_id, request.url.path, key), separators=(",", ":"))
     return Writer(auth, profile_id, now, hashlib.sha256(scope.encode()).hexdigest())
 
 
@@ -121,7 +122,6 @@ def signing_payload(credential: IssuedCredentialOut) -> bytes:
 async def _insert_issue(
     w: Writer, out: IssuedCredentialOut, template: CredentialTemplate, institution: Institution, signature: str | None
 ) -> bool:
-    fields = out.model_dump(exclude={"proof", "evidence_entry_ids"})
     proof = out.proof
     zone = ZoneInfo(institution.time_zone)
     # A collision in the globally unique verification table must also undo this attempt's issued row.
@@ -129,7 +129,7 @@ async def _insert_issue(
         inserted = await w.db.scalar(
             pg_insert(IssuedCredential)
             .values(
-                **fields,
+                **out.model_dump(exclude={"proof", "evidence_entry_ids"}),
                 institution_id=template.institution_id,
                 request_keys=[w.key],
                 signature=signature,
@@ -178,16 +178,16 @@ async def _insert_issue(
 
 
 async def issue(w: Writer, vault: Vault, body: bytes) -> tuple[IssuedCredentialOut, bool]:
+    input = parse_input(CredentialIssueIn, body)
     await w.lock("issue", w.key)
-    replay = await w.db.scalar(
-        select(IssuedCredential).where(
-            IssuedCredential.tenant_id == w.tenant_id, IssuedCredential.request_keys.contains([w.key])
-        )
-    )
+    issued_in_tenant = select(IssuedCredential).where(IssuedCredential.tenant_id == w.tenant_id)
+    replay = await w.db.scalar(issued_in_tenant.where(IssuedCredential.request_keys.contains([w.key])))
     if replay is not None:
+        submitted = (input.template_id, input.learner_id, input.evidence_entry_ids)
+        if submitted != (replay.template_id, replay.learner_id, replay.evidence_entry_ids):
+            raise _conflict()
         return service._present(replay, w.now), False
 
-    input = parse_input(CredentialIssueIn, body)
     pair = (
         await w.db.execute(
             select(CredentialTemplate, Institution)
