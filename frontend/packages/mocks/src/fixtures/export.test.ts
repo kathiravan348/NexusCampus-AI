@@ -78,6 +78,40 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       "mediaItems",
       "portfolios",
       "portfolioEntries",
+      "catalogueRecords",
+      "libraryCopies",
+      "loans",
+      "holds",
+      "libraryFines",
+      "readingRecommendations",
+      "testSeries",
+      "testRanks",
+      "doubts",
+      "doubtAnswers",
+      "weakTopicPlans",
+      "catalogueCourses",
+      "sessionPacks",
+      "packPurchases",
+      "classSessions",
+      "sessionBookings",
+      "programRequirements",
+      "registrationWindows",
+      "electiveRegistrations",
+      "degreeAudits",
+      "theses",
+      "pathAdvice",
+      "storeProducts",
+      "coupons",
+      "affiliates",
+      "storeOrders",
+      "storeSubscriptions",
+      "affiliateConversions",
+      "surveys",
+      "surveyResponses",
+      "credentialTemplates",
+      "issuedCredentials",
+      "credentialHidden",
+      "credentialVerifications",
     ];
     expect(Object.keys(fixtures.stage4)).toEqual(expect.arrayContaining(keys));
     const tenantIds = new Set(fixtures.tenants.map((tenant) => tenant.id));
@@ -85,6 +119,21 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       const rows = fixtures.stage4[key];
       expect(rows.length, key).toBeGreaterThan(0);
       for (const row of rows) expect(tenantIds.has(row.tenantId), key).toBe(true);
+    }
+  });
+
+  it("exports credential verification rows only for issued demo credentials", () => {
+    const { issuedCredentials, credentialVerifications } = demoFixtures().stage4;
+    for (const row of credentialVerifications) {
+      expect(row.result).not.toBe("not_found");
+      expect(issuedCredentials).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            verificationCode: row.verificationCode,
+            tenantId: row.tenantId,
+          }),
+        ]),
+      );
     }
   });
 
