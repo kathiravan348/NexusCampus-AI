@@ -99,7 +99,7 @@
 | NEX-327 | Build: M91 media upload (two steps) and signed file fetch; migration `0061_media_files` (D126) | D | done | Codex | 307 |
 | NEX-328 | Build: M31 content asset upload (two steps) and signed file fetch; migration `0062_content_asset_files` (D126, D127) | D | done | Codex | 327 |
 | NEX-329 | M91 media upload contracts, mocks, services and browser photo-metadata stripping (frozen-contract change, D126, D127) | B | done | Gemini | 327 |
-| NEX-330 | Build: M91 portfolio export files — ZIP of cleared entries, signed fetch; migration `0063`; PDF stays `queued` (D105, D127, D129) | D | planned | — | 328 |
+| NEX-330 | Build: M91 portfolio export files — ZIP of cleared entries, signed fetch; migration `0063`; PDF stays `queued` (D105, D127, D129) | D | done | Codex | 328 |
 | NEX-331 | M31 content asset upload contracts, mocks and services (D127, D129) | B | planned | — | 328, 329 |
 | NEX-332 | M91 media upload and file-open screens, en/hi/ta keys (D127, D129, D130) | B | planned | — | 329 |
 | NEX-333 | M91 portfolio export request and file-link contracts, mocks and services (D127, D129, D130) | B | planned | — | 330, 329 |

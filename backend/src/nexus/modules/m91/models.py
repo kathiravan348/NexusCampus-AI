@@ -1,4 +1,4 @@
-"""M91 mappings for 0053_media_portfolios and 0061_media_files. File bytes stay in private object storage.
+"""M91 metadata mappings. Media and export bytes stay in private object storage.
 
 A media item's consent state is worked out on read. Captions and reflections are never logged or audited.
 Storage keys and consent answer replay keys are server-only."""
@@ -173,7 +173,7 @@ class PortfolioEntry(MediaRow, Base):
 
 
 class PortfolioExport(MediaRow, Base):
-    """A portable export of one learner's portfolio; the file itself comes with NEX-307 (signed fetch, never a URL)."""
+    """A portable export of one learner's portfolio, fetched through a signed link."""
 
     __tablename__ = "portfolio_exports"
     __table_args__ = (
@@ -193,6 +193,7 @@ class PortfolioExport(MediaRow, Base):
             name="expires_at_valid",
         ),
         CheckConstraint("other_learners_excluded", name="other_learners_excluded_valid"),
+        CheckConstraint("length(storage_key) <= 512", name="storage_key_valid"),
         Index("ix_portfolio_exports_portfolio", "portfolio_id"),
     )
     portfolio_id: Mapped[str] = mapped_column(String(ID_LENGTH))
@@ -203,3 +204,4 @@ class PortfolioExport(MediaRow, Base):
     ready_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     other_learners_excluded: Mapped[bool] = mapped_column(Boolean())
+    storage_key: Mapped[str | None] = mapped_column(Text())

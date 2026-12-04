@@ -244,6 +244,11 @@ class PortfolioEntryOut(Contract):
         return value
 
 
+class PortfolioExportIn(Contract):
+    model_config = STRICT_IN
+    format: Literal["pdf", "zip"]
+
+
 class PortfolioExportOut(Contract):
     id: Id
     tenant_id: Id

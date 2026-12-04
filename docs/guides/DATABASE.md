@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-325, M91 media files NEX-327 and M31 asset files NEX-328) · Migrations: product `0062_content_asset_files`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-325, M91 media and export files NEX-327 and NEX-330, and M31 asset files NEX-328) · Migrations: product `0063_portfolio_export_files`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -599,7 +599,7 @@ reviewer, review time, note, `review_key`) and `INSERT` and `UPDATE` on `interve
 Snapshots and scores are written by the scoring job through the M11 gateway in a later task; expired scores are deleted
 by M06 retention later.
 
-## Media and portfolios (M91 — `0053_media_portfolios`, `0061_media_files`)
+## Media and portfolios (M91 — `0053_media_portfolios`, `0061_media_files`, `0063_portfolio_export_files`)
 
 Every M91 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`institutions`, `learners`, `role_profiles`, `consents`, `portfolios`). Media file bytes stay in private object
@@ -612,7 +612,7 @@ reflections are personal data (V-7) and are never logged or audited.
 | `learner_media_consents` | Key `(tenant_id, learner_id)` (no `id`): `status` (`allowed`, `opted_out`, `pending`), `consent_id` (a `consents` row; set exactly when answered), `updated_at`; server-only `answer_keys` (`m46_keys_valid`: at most 50 replay keys `<user id>:<key>`, newest last). |
 | `portfolios` | `id`, learner, `title` (1–200), `visibility` (`learner_and_family`, `staff_only`), `status` (`open`, `archived`), `created_at`, `updated_at >= created_at`. Indexed by learner. |
 | `portfolio_entries` | `id`, portfolio, `kind` (`media`, `observation`, `assignment_submission`, `credential`, `reflection`), `ref_id` (empty exactly for a reflection), `reflection` (1–4,000; set exactly for a reflection), `outcome_ids` (≤ 10 distinct), `added_by_profile_id`, `added_by_role` (`learner`, `guardian`, `staff`), `added_at`. Indexed by portfolio. |
-| `portfolio_exports` | `id`, portfolio, `format` (`pdf`, `zip`), `status` (`queued`, `ready`, `failed`, `expired`), `requested_by_profile_id`, `requested_at`, `ready_at` and `expires_at` (set exactly when `ready` or `expired`; ready not before requested; expiry after ready and within 7 days), `other_learners_excluded` (always true). Indexed by portfolio. |
+| `portfolio_exports` | `id`, portfolio, `format` (`pdf`, `zip`), `status` (`queued`, `ready`, `failed`, `expired`), `requested_by_profile_id`, `requested_at`, `ready_at` and `expires_at` (set exactly when `ready` or `expired`; ready not before requested; expiry after ready and within 7 days), `other_learners_excluded` (always true), server-only `storage_key` (nullable text, up to 512 characters, points to a ZIP in private object storage). Indexed by portfolio. |
 
 `media_items` also has a server-only `storage_key` (nullable text, up to 512 characters) and `upload_state`
 (`pending` or `stored`, default `stored`). Seeded metadata has a null key. A pending row must have a key, which
@@ -620,8 +620,8 @@ points to the signed upload target. Completion copies the object to a fresh key 
 switching the row to that key and `stored`. The upload object is discarded on completion attempts (D128).
 
 The application role has `SELECT` on all five tables, `INSERT` and `UPDATE` on `learner_media_consents`, and
-`INSERT` and column-level `UPDATE` (`upload_state`, `status`, `storage_key`) on `media_items`. It has no
-`DELETE` on these tables.
+`INSERT` and column-level `UPDATE` on `media_items` (`upload_state`, `status`, `storage_key`) and
+`portfolio_exports` (`status`, `ready_at`, `expires_at`, `storage_key`). It has no `DELETE` on these tables.
 
 ## Object storage (D126)
 

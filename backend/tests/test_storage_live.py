@@ -1,11 +1,27 @@
 """Promotion against the dev S3-compatible store."""
 
 import hashlib
+from io import BytesIO
 
 from urllib3 import PoolManager
 
 from nexus.core.storage import ObjectStat, S3Store
 from nexus.settings import Settings
+
+
+def test_live_streamed_put_and_read() -> None:
+    store = S3Store(Settings())
+    store.ensure_bucket()
+    tenant = "ten-storage-live"
+    key = store.new_key(tenant, "m91")
+    data = b"streamed archive contents"
+    try:
+        store.put(tenant, key, BytesIO(data), "application/zip")
+        assert store.stat(tenant, key) == ObjectStat(len(data), "application/zip")
+        with store.open_read(tenant, key) as body:
+            assert body.read(4) + body.read() == data
+    finally:
+        store.delete(tenant, key)
 
 
 def test_live_promotion_keeps_verified_bytes_when_upload_is_reused() -> None:

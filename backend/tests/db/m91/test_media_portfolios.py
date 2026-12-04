@@ -585,7 +585,8 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
                 {"n": name},
             ).one()
             writable = name == "learner_media_consents"
-            assert tuple(privileges) == (True, writable or name == "media_items", writable, False), name
+            insertable = writable or name in ("media_items", "portfolio_exports")
+            assert tuple(privileges) == (True, insertable, writable, False), name
         storage = conn.execute(
             text(
                 "SELECT table_name, column_name FROM information_schema.columns WHERE table_name = ANY(:t) "
@@ -594,7 +595,11 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
             ),
             {"t": list(TABLES)},
         )
-        assert {tuple(row) for row in storage} == {("media_items", "storage_key"), ("media_items", "upload_state")}
+        assert {tuple(row) for row in storage} == {
+            ("media_items", "storage_key"),
+            ("media_items", "upload_state"),
+            ("portfolio_exports", "storage_key"),
+        }
         updates = conn.scalars(
             text(
                 "SELECT column_name FROM information_schema.columns WHERE table_name = 'media_items' "
@@ -602,6 +607,13 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
             )
         )
         assert set(updates) == {"upload_state", "status", "storage_key"}
+        export_updates = conn.scalars(
+            text(
+                "SELECT column_name FROM information_schema.columns WHERE table_name = 'portfolio_exports' "
+                "AND has_column_privilege('nexus_app', 'portfolio_exports', column_name, 'UPDATE')"
+            )
+        )
+        assert set(export_updates) == {"status", "ready_at", "expires_at", "storage_key"}
 
 
 def test_models_match_the_migration_with_forced_rls(test_db: DbUrls) -> None:

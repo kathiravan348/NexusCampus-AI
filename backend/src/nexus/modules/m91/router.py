@@ -9,6 +9,7 @@ from fastapi.routing import APIRoute
 from nexus.core.idempotency import HEADER
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m91 import exports as export_files
 from nexus.modules.m91 import files, service
 from nexus.modules.m91.schemas import (
     LearnerMediaConsentOut,
@@ -18,6 +19,7 @@ from nexus.modules.m91.schemas import (
     MediaUploadIn,
     MediaUploadOut,
     PortfolioEntryOut,
+    PortfolioExportIn,
     PortfolioExportOut,
     PortfolioOut,
 )
@@ -42,18 +44,24 @@ UPLOAD_BODY: dict[str, Any] = {
         "content": {"application/json": {"schema": MediaUploadIn.model_json_schema(by_alias=True)}},
     }
 }
+EXPORT_BODY: dict[str, Any] = {
+    "requestBody": {
+        "required": True,
+        "content": {"application/json": {"schema": PortfolioExportIn.model_json_schema(by_alias=True)}},
+    }
+}
 
 
-class _ScopedMediaWrite(APIRoute):
+class _ScopedWrite(APIRoute):
     def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
         handler = super().get_route_handler()
 
         async def scoped(request: Request) -> Response:
-            # The shared permission dependency claims a supplied header immediately. File writes check staff
-            # institution scope first, then the upload claims its caller-scoped key.
+            # The shared guard claims a supplied header immediately. File writes first check resource scope,
+            # then the handler claims a caller-scoped key where required.
             key = request.headers.get(HEADER)
             headers = [(name, value) for name, value in request.headers.raw if name != HEADER.lower().encode()]
-            scope = {**request.scope, "headers": headers, "m91_upload_key": key}
+            scope = {**request.scope, "headers": headers, "m91_write_key": key}
             scope["state"] = request.scope.setdefault("state", {})
             return await handler(Request(scope, request.receive))
 
@@ -61,7 +69,7 @@ class _ScopedMediaWrite(APIRoute):
 
 
 async def upload_media(auth: Manager, request: Request) -> MediaUploadOut:
-    return await files.upload(auth, request, request.scope.get("m91_upload_key"))
+    return await files.upload(auth, request, request.scope.get("m91_write_key"))
 
 
 async def complete_media(auth: Manager, item_id: str, request: Request) -> MediaItemOut:
@@ -74,10 +82,10 @@ router.add_api_route(
     methods=["POST"],
     status_code=201,
     openapi_extra=UPLOAD_BODY,
-    route_class_override=_ScopedMediaWrite,
+    route_class_override=_ScopedWrite,
 )
 router.add_api_route(
-    "/media-items/{item_id}/complete", complete_media, methods=["POST"], route_class_override=_ScopedMediaWrite
+    "/media-items/{item_id}/complete", complete_media, methods=["POST"], route_class_override=_ScopedWrite
 )
 
 
@@ -116,6 +124,25 @@ async def entries(auth: Reader, portfolio_id: str, page: Paging) -> Page[Portfol
 @router.get("/portfolios/{portfolio_id}/exports")
 async def exports(auth: Reader, portfolio_id: str, page: Paging) -> Page[PortfolioExportOut]:
     return await service.exports(auth, portfolio_id, page)
+
+
+async def create_export(auth: Reader, portfolio_id: str, request: Request) -> PortfolioExportOut:
+    return await export_files.create(auth, portfolio_id, request, request.scope.get("m91_write_key"))
+
+
+router.add_api_route(
+    "/portfolios/{portfolio_id}/exports",
+    create_export,
+    methods=["POST"],
+    status_code=201,
+    openapi_extra=EXPORT_BODY,
+    route_class_override=_ScopedWrite,
+)
+
+
+@router.get("/portfolio-exports/{export_id}/file")
+async def portfolio_export_file(auth: Reader, export_id: str, request: Request) -> MediaFileOut:
+    return await export_files.fetch(auth, export_id, request.app.state.settings)
 
 
 # The body is read after the guard and the learner check, so malformed JSON cannot mask a disabled module, a missing
