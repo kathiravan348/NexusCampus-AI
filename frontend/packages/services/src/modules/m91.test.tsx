@@ -2,13 +2,16 @@ import { LEARNER, TENANT, USER, mockDb, resetMockDb } from "@nexus/mocks";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  ApiRequestError,
   useAnswerMediaConsent,
   useLearnerMediaConsents,
+  useMediaFileLink,
   useMediaItems,
   usePortfolio,
   usePortfolioEntries,
   usePortfolioExports,
   usePortfolios,
+  useUploadMediaItem,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
@@ -129,5 +132,178 @@ describe("M91 hooks", () => {
     await waitFor(() =>
       expect(result.current.data?.items.map((row) => row.learnerId)).toEqual([LEARNER.lsIshaan]),
     );
+  });
+
+  it("strips photo metadata, hits the three upload calls in order, refreshes media items and fetches a signed link", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({
+        media: useMediaItems(),
+        upload: useUploadMediaItem(),
+        fileLink: useMediaFileLink(),
+      }),
+      { wrapper: wrapper({ db }) },
+    );
+
+    await waitFor(() => expect(result.current.media.data?.total).toBe(2));
+
+    // Minimal valid JPEG with a COM segment ("GPS_SECRET") that must be stripped before hashing/uploading.
+    const secret = new TextEncoder().encode("GPS_SECRET");
+    const comLen = secret.byteLength + 2;
+    const jpegWithComment = new Uint8Array([
+      0xff,
+      0xd8,
+      0xff,
+      0xfe,
+      (comLen >> 8) & 0xff,
+      comLen & 0xff,
+      ...secret,
+      0xff,
+      0xc0,
+      0x00,
+      0x0b,
+      8,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0x11,
+      0,
+      0xff,
+      0xda,
+      0x00,
+      0x08,
+      1,
+      1,
+      0,
+      0,
+      63,
+      0,
+      0x12,
+      0x34,
+      0xff,
+      0xd9,
+    ]);
+
+    const uploaded = await act(async () =>
+      result.current.upload.mutateAsync({
+        file: new Blob([jpegWithComment], { type: "image/jpeg" }),
+        kind: "photo",
+        fileName: "blocks.jpg",
+        contentType: "image/jpeg",
+        capturedAt: "2026-07-06T05:01:00Z",
+        taggedLearnerIds: [LEARNER.lsIshaan],
+        visibility: "tagged_families",
+        caption: "Tower of blocks.",
+        outcomeIds: [],
+      }),
+    );
+
+    expect(uploaded.fileName).toBe("blocks.jpg");
+    expect(uploaded.sizeBytes).toBeLessThan(jpegWithComment.byteLength);
+    await waitFor(() => expect(result.current.media.data?.total).toBe(3));
+
+    const postUrls = fetchSpy.mock.calls.flatMap(([req, init]) => {
+      const method = init?.method ?? (req instanceof Request ? req.method : "GET");
+      if (method !== "POST") return [];
+      return [req instanceof Request ? req.url : String(req)];
+    });
+    expect(postUrls).toEqual([
+      expect.stringMatching(/\/api\/v1\/media-items\/uploads$/),
+      expect.stringMatching(/^https:\/\/storage\.invalid\/uploads\//),
+      expect.stringMatching(new RegExp(`/api/v1/media-items/${uploaded.id}/complete$`)),
+    ]);
+
+    const link = await act(async () => result.current.fileLink.mutateAsync(uploaded.id));
+    expect(link.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+    // Stored bytes in storage.invalid have no secret comment.
+    const downloaded = new Uint8Array(await (await fetch(link.url)).arrayBuffer());
+    expect(new TextDecoder("latin1").decode(downloaded)).not.toContain("GPS_SECRET");
+    // Signed link is never written to localStorage, sessionStorage or offline IndexedDB.
+    expect(JSON.stringify(localStorage)).not.toContain(link.url);
+    expect(JSON.stringify(sessionStorage)).not.toContain(link.url);
+    expect(await db.outbox.count()).toBe(0);
+  });
+
+  it("refuses offline uploads without queueing, rejects broken photos before fetching and surfaces 422 errors", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({
+        media: useMediaItems(),
+        upload: useUploadMediaItem(),
+      }),
+      { wrapper: wrapper({ db }) },
+    );
+    await waitFor(() => expect(result.current.media.isSuccess).toBe(true));
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const pdfBlob = new Blob([new Uint8Array([0x25, 0x50, 0x44, 0x46])], {
+      type: "application/pdf",
+    });
+
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const offlineErr = await act(async () =>
+      result.current.upload
+        .mutateAsync({
+          file: pdfBlob,
+          kind: "document",
+          fileName: "sheet.pdf",
+          contentType: "application/pdf",
+          capturedAt: "2026-07-06T05:01:00Z",
+          taggedLearnerIds: [],
+          visibility: "staff_only",
+          caption: null,
+          outcomeIds: [],
+        })
+        .catch((e: unknown) => e),
+    );
+    expect(offlineErr).toBeInstanceOf(Error);
+    expect((offlineErr as Error).message).toBe("Connect to save");
+    expect(await db.outbox.count()).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    const brokenErr = await act(async () =>
+      result.current.upload
+        .mutateAsync({
+          file: new Blob([new Uint8Array([1, 2, 3, 4])], { type: "image/jpeg" }),
+          kind: "photo",
+          fileName: "broken.jpg",
+          contentType: "image/jpeg",
+          capturedAt: "2026-07-06T05:01:00Z",
+          taggedLearnerIds: [],
+          visibility: "staff_only",
+          caption: null,
+          outcomeIds: [],
+        })
+        .catch((e: unknown) => e),
+    );
+    expect(brokenErr).toBeInstanceOf(Error);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const validationErr = await act(async () =>
+      result.current.upload
+        .mutateAsync({
+          file: pdfBlob,
+          kind: "document",
+          fileName: "sheet.pdf",
+          contentType: "application/pdf",
+          capturedAt: "2026-07-06T05:01:00Z",
+          taggedLearnerIds: ["learner-does-not-exist"],
+          visibility: "staff_only",
+          caption: null,
+          outcomeIds: [],
+        })
+        .catch((e: unknown) => e),
+    );
+    expect(validationErr).toBeInstanceOf(ApiRequestError);
+    expect((validationErr as ApiRequestError).status).toBe(422);
+    expect((validationErr as ApiRequestError).error.details).toEqual([
+      { path: "taggedLearnerIds", message: "Invalid media upload field" },
+    ]);
   });
 });

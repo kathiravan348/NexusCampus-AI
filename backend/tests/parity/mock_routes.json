@@ -777,6 +777,11 @@
   {
     "module": "M91",
     "method": "GET",
+    "path": "/media-items/{id}/file"
+  },
+  {
+    "module": "M91",
+    "method": "GET",
     "path": "/portfolios"
   },
   {
@@ -793,6 +798,16 @@
     "module": "M91",
     "method": "GET",
     "path": "/portfolios/{id}/exports"
+  },
+  {
+    "module": "M91",
+    "method": "POST",
+    "path": "/media-items/{id}/complete"
+  },
+  {
+    "module": "M91",
+    "method": "POST",
+    "path": "/media-items/uploads"
   },
   {
     "module": "M91",

@@ -1,17 +1,23 @@
 import {
+  FileLinkSchema,
   LearnerMediaConsentSchema,
   MediaItemSchema,
+  MediaUploadSchema,
   PAGE_SIZE_MAX,
   PortfolioEntrySchema,
   PortfolioExportSchema,
   PortfolioSchema,
   pageSchema,
   type MediaConsentAnswer,
+  type MediaKind,
+  type MediaUploadRequest,
+  type MediaVisibility,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
 import { idempotencyHeaders } from "../mutation";
 import { useScopedQuery, useServices } from "../query";
+import { postToSignedUpload, readBlobBytes, sha256Hex, stripImageMetadata } from "../upload";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const MediaItemPage = pageSchema(MediaItemSchema);
@@ -97,6 +103,81 @@ export function useAnswerMediaConsent(learnerId: string) {
         qc.invalidateQueries({ queryKey: queryKeys.m91.learnerMediaConsents(scope, null) }),
       ]);
       return consent;
+    },
+  });
+}
+
+export interface UploadMediaItemInput {
+  readonly file: Blob;
+  readonly kind: MediaKind;
+  readonly fileName: string;
+  readonly contentType?: string;
+  readonly capturedAt: string;
+  readonly taggedLearnerIds: readonly string[];
+  readonly visibility: MediaVisibility;
+  readonly caption: string | null;
+  readonly outcomeIds: readonly string[];
+}
+
+/**
+ * Two-step online-only media upload (D126, D127): strips photo metadata in the browser before hashing,
+ * initiates `POST /media-items/uploads`, posts the bytes directly to storage, completes, and refreshes media items.
+ * Never queues files in the offline outbox.
+ */
+export function useUploadMediaItem() {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: UploadMediaItemInput) => {
+      if (!scope) throw new Error("Sign in before writing");
+      requireOnline();
+      const contentType = input.contentType ?? input.file.type;
+      const rawBytes = await readBlobBytes(input.file);
+      const bytes = input.kind === "photo" ? stripImageMetadata(rawBytes, contentType) : rawBytes;
+      const sha256 = await sha256Hex(bytes);
+      const body: MediaUploadRequest = {
+        kind: input.kind,
+        fileName: input.fileName,
+        contentType,
+        sizeBytes: bytes.byteLength,
+        sha256,
+        capturedAt: input.capturedAt,
+        taggedLearnerIds: [...input.taggedLearnerIds],
+        visibility: input.visibility,
+        caption: input.caption,
+        outcomeIds: [...input.outcomeIds],
+      };
+      const initiated = await client.send("POST", "/media-items/uploads", body, MediaUploadSchema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      const copy = new Uint8Array(bytes.byteLength);
+      copy.set(bytes);
+      await postToSignedUpload(initiated.upload, new Blob([copy], { type: contentType }));
+      const item = await client.send(
+        "POST",
+        `/media-items/${encodeURIComponent(initiated.mediaItemId)}/complete`,
+        undefined,
+        MediaItemSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m91.mediaItems(scope) });
+      return item;
+    },
+  });
+}
+
+/** Requests a short-lived signed download link; never cached, stored or logged (D126). */
+export function useMediaFileLink() {
+  const { client, scope } = useServices();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    mutationFn: async (mediaItemId: string) => {
+      if (!scope) throw new Error("Sign in before reading");
+      return client.get(`/media-items/${encodeURIComponent(mediaItemId)}/file`, FileLinkSchema);
     },
   });
 }

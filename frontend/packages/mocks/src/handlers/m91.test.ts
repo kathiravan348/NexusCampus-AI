@@ -1,11 +1,14 @@
 import {
   ConsentSchema,
+  FileLinkSchema,
   LearnerMediaConsentSchema,
   MediaItemSchema,
+  MediaUploadSchema,
   PortfolioEntrySchema,
   PortfolioExportSchema,
   PortfolioSchema,
   pageSchema,
+  type MediaUploadRequest,
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
@@ -20,6 +23,7 @@ import {
   TENANT,
   USER,
 } from "../fixtures";
+import { mockRoutes } from "../fixtures/routes";
 import { roleId, type SystemRoleKey } from "../fixtures/ids";
 import { server } from "../node";
 import type { Parser } from "./route";
@@ -476,5 +480,229 @@ describe("M91 guardian media consent read (D93)", () => {
     const denied = await sunita("/learner-media-consents");
     expect(denied.status).toBe(403);
     expect(await denied.json()).toMatchObject({ error: { code: "forbidden" } });
+  });
+});
+
+describe("M91 media upload, complete and signed file handlers", () => {
+  async function sha256(bytes: Uint8Array): Promise<string> {
+    const copy = new Uint8Array(bytes.byteLength);
+    copy.set(bytes);
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", copy.buffer);
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function postUpload(
+    body: unknown,
+    options: { key?: string; userId?: string; tenantId?: string } = {},
+  ) {
+    const { key, userId = USER.lsPriya, tenantId = ls } = options;
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      [MOCK_HEADER.tenant]: tenantId,
+      [MOCK_HEADER.user]: userId,
+    };
+    if (key !== undefined) headers["Idempotency-Key"] = key;
+    return fetch("http://localhost/api/v1/media-items/uploads", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+  }
+
+  function postComplete(itemId: string, userId: string = USER.lsPriya, tenantId: string = ls) {
+    return fetch(`http://localhost/api/v1/media-items/${itemId}/complete`, {
+      method: "POST",
+      headers: { [MOCK_HEADER.tenant]: tenantId, [MOCK_HEADER.user]: userId },
+    });
+  }
+
+  async function postForm(
+    url: string,
+    fields: Record<string, string>,
+    bytes: Uint8Array,
+    type: string,
+  ) {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(fields)) form.append(k, v);
+    const copy = new Uint8Array(bytes.byteLength);
+    copy.set(bytes);
+    form.append("file", new Blob([copy], { type }));
+    return fetch(url, { method: "POST", body: form });
+  }
+
+  it("runs upload -> signed POST -> complete -> signed fetch and hides pending items", async () => {
+    const payloadBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x01, 0x02, 0xff, 0xd9]);
+    const req: MediaUploadRequest = {
+      kind: "photo",
+      fileName: "blocks.jpg",
+      contentType: "image/jpeg",
+      sizeBytes: payloadBytes.byteLength,
+      sha256: await sha256(payloadBytes),
+      capturedAt: "2026-07-06T05:01:00Z",
+      taggedLearnerIds: [LEARNER.lsIshaan],
+      visibility: "tagged_families",
+      caption: "Blocks on the mat.",
+      outcomeIds: [],
+    };
+
+    const initRes = await postUpload(req, { key: "up-1" });
+    expect(initRes.status).toBe(201);
+    const initiated = MediaUploadSchema.parse(await initRes.json());
+    expect(initiated.upload.url).toMatch(/^https:\/\/storage\.invalid\/uploads\//);
+
+    // Same key + same body replays the exact same response; different body -> 409.
+    const replayRes = await postUpload(req, { key: "up-1" });
+    expect(replayRes.status).toBe(201);
+    expect(await replayRes.json()).toEqual(initiated);
+    const conflictRes = await postUpload({ ...req, fileName: "other.jpg" }, { key: "up-1" });
+    expect(conflictRes.status).toBe(409);
+
+    // Pending item is invisible to list and file fetch.
+    const listBefore = await parse(await get("/media-items"), pageSchema(MediaItemSchema));
+    expect(listBefore.items.some((row) => row.id === initiated.mediaItemId)).toBe(false);
+    expect((await get(`/media-items/${initiated.mediaItemId}/file`)).status).toBe(404);
+
+    // Complete before uploading bytes -> 422 at file, item remains pending.
+    const missingFile = await postComplete(initiated.mediaItemId);
+    expect(missingFile.status).toBe(422);
+    expect(await missingFile.json()).toMatchObject({
+      error: { details: [{ path: "file", message: "Invalid media upload field" }] },
+    });
+
+    // Wrong bytes -> 422 at file.
+    const badPost = await postForm(
+      initiated.upload.url,
+      initiated.upload.fields,
+      new Uint8Array([1, 2, 3]),
+      "image/jpeg",
+    );
+    expect(badPost.status).toBe(204);
+    expect((await postComplete(initiated.mediaItemId)).status).toBe(422);
+
+    // Upload matching bytes and complete.
+    const goodPost = await postForm(
+      initiated.upload.url,
+      initiated.upload.fields,
+      payloadBytes,
+      "image/jpeg",
+    );
+    expect(goodPost.status).toBe(204);
+    const completed = await parse(await postComplete(initiated.mediaItemId), MediaItemSchema);
+    expect(completed.id).toBe(initiated.mediaItemId);
+    expect(completed.consentState).toBe("cleared");
+    expect(completed.visibility).toBe("tagged_families");
+
+    // Re-uploading different bytes to the old form never changes the promoted stored bytes (D128).
+    await postForm(
+      initiated.upload.url,
+      initiated.upload.fields,
+      new Uint8Array([9, 9, 9, 9, 9, 9, 9, 9]),
+      "image/jpeg",
+    );
+
+    const fileLink = await parse(
+      await get(`/media-items/${initiated.mediaItemId}/file`),
+      FileLinkSchema,
+    );
+    expect(fileLink.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+    const fetched = await fetch(fileLink.url);
+    expect(fetched.status).toBe(200);
+    expect(new Uint8Array(await fetched.arrayBuffer())).toEqual(payloadBytes);
+
+    // Seeded metadata-only item returns 404 on /file.
+    expect((await get(`/media-items/${MEDIA_ITEM.lsActivity}/file`)).status).toBe(404);
+
+    // Non-staff guardian cannot fetch until item is linked in a visible portfolio and cleared.
+    expect((await get(`/media-items/${initiated.mediaItemId}/file`, USER.lsSunita)).status).toBe(
+      404,
+    );
+    const baseEntry = mockDb.portfolioEntries.find((row) => row.id === PORTFOLIO_ENTRY.media)!;
+    mockDb.portfolioEntries.push({
+      ...baseEntry,
+      id: "pfe-ls-uploaded",
+      refId: initiated.mediaItemId,
+    });
+    const guardianLink = await parse(
+      await get(`/media-items/${initiated.mediaItemId}/file`, USER.lsSunita),
+      FileLinkSchema,
+    );
+    expect(guardianLink.url).toMatch(/^https:\/\/storage\.invalid\/files\//);
+
+    // Withdrawing consent hides the file from the guardian at once.
+    const ishaanConsent = mockDb.learnerMediaConsents.find(
+      (row) => row.tenantId === ls && row.learnerId === LEARNER.lsIshaan,
+    )!;
+    mockDb.consents.find((row) => row.id === ishaanConsent.consentId)!.status = "withdrawn";
+    expect((await get(`/media-items/${initiated.mediaItemId}/file`, USER.lsSunita)).status).toBe(
+      404,
+    );
+  });
+
+  it("enforces 403 / 404 / 400 / 422 check order and exports only /api/v1 routes", async () => {
+    const validReq: MediaUploadRequest = {
+      kind: "document",
+      fileName: "report.pdf",
+      contentType: "application/pdf",
+      sizeBytes: 100,
+      sha256: "a".repeat(64),
+      capturedAt: "2026-07-06T05:01:00Z",
+      taggedLearnerIds: [],
+      visibility: "staff_only",
+      caption: null,
+      outcomeIds: [],
+    };
+
+    // Missing key -> 400.
+    expect((await postUpload(validReq)).status).toBe(400);
+
+    // Invalid body / unknown learner -> 422 without echoing submitted values.
+    const badType = await postUpload(
+      { ...validReq, kind: "photo", contentType: "image/gif", caption: "SECRET_CAPTION" },
+      { key: "k-bad-type" },
+    );
+    expect(badType.status).toBe(422);
+    const badText = await badType.text();
+    expect(badText).not.toContain("image/gif");
+    expect(badText).not.toContain("SECRET_CAPTION");
+
+    const badLearner = await postUpload(
+      { ...validReq, taggedLearnerIds: [LEARNER.rvMia] },
+      { key: "k-bad-learner" },
+    );
+    expect(badLearner.status).toBe(422);
+    expect(await badLearner.json()).toMatchObject({
+      error: { details: [{ path: "taggedLearnerIds", message: "Invalid media upload field" }] },
+    });
+
+    // Staff permission without a staff role profile -> 404 before key check.
+    const priya = mockDb.users.find((row) => row.id === USER.lsPriya)!;
+    mockDb.roleProfiles = mockDb.roleProfiles.filter(
+      (row) => row.personId !== priya.personId || row.kind !== "staff",
+    );
+    expect((await postUpload(validReq)).status).toBe(404);
+
+    // Guardian lacks m91.media.manage -> 403 forbidden.
+    const forbidden = await postUpload(validReq, { userId: USER.lsSunita });
+    expect(forbidden.status).toBe(403);
+    expect(await forbidden.json()).toMatchObject({ error: { code: "forbidden" } });
+
+    // M91 disabled -> 403 module_disabled (before permission).
+    mockDb.entitlements = mockDb.entitlements.filter(
+      (row) => row.tenantId !== ls || row.moduleId !== "M91",
+    );
+    const disabled = await postUpload(validReq, { userId: USER.lsSunita });
+    expect(disabled.status).toBe(403);
+    expect(await disabled.json()).toMatchObject({ error: { code: "module_disabled" } });
+
+    // Route export contains the three /api/v1 routes and excludes storage.invalid.
+    const routes = mockRoutes(["M91"]);
+    expect(routes).toContainEqual({ module: "M91", method: "POST", path: "/media-items/uploads" });
+    expect(routes).toContainEqual({
+      module: "M91",
+      method: "POST",
+      path: "/media-items/{id}/complete",
+    });
+    expect(routes).toContainEqual({ module: "M91", method: "GET", path: "/media-items/{id}/file" });
+    expect(routes.every((route) => route.path.startsWith("/"))).toBe(true);
   });
 });

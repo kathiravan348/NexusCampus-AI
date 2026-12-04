@@ -67,6 +67,12 @@ export {
   useDeviceHeartbeat,
   useThisDeviceId,
 } from "./device";
+export {
+  postToSignedUpload,
+  sha256Hex,
+  stripImageMetadata,
+  type SignedUploadOptions,
+} from "./upload";
 export * from "./modules/m01";
 export * from "./modules/m02";
 export * from "./modules/m03";
