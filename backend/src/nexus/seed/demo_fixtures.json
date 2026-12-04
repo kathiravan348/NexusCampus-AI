@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "tenants": [
     {
       "id": "ten-ls",
@@ -20921,5 +20921,4084 @@
       "reasonKey": "m86.promotion.extraPractice",
       "overriddenByStaffProfileId": "rp-hm-weiling-staff"
     }
-  ]
+  ],
+  "stage4": {
+    "outcomeFrameworks": [
+      {
+        "id": "ofw-ls-milestones",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "code": "EY-MILE",
+        "name": "EY Milestones",
+        "kind": "milestones",
+        "source": "local",
+        "caseDocumentUri": null,
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofw-rv-standards",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "code": "RV-STD",
+        "name": "Riverside Standards",
+        "kind": "standards",
+        "source": "case_import",
+        "caseDocumentUri": "https://standards.example.edu/case/rv-core-2026",
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofw-nb-cs-co",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "CS-CO",
+        "name": "CS Outcomes",
+        "kind": "course_outcomes",
+        "source": "local",
+        "caseDocumentUri": null,
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofw-nb-bscs-po",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "BSCS-PO",
+        "name": "BSCS PO",
+        "kind": "program_outcomes",
+        "source": "local",
+        "caseDocumentUri": null,
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofw-ax-exam-syllabus",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-EXAM",
+        "name": "STEM Exam Syllabus",
+        "kind": "standards",
+        "source": "local",
+        "caseDocumentUri": null,
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofw-hm-graded-skills",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-GRADES",
+        "name": "Graded Music Skills",
+        "kind": "skills",
+        "source": "local",
+        "caseDocumentUri": null,
+        "version": "2026.1",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "out-ls-lang-1",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.CL.1",
+        "statement": "Listens to short stories.",
+        "order": 1,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-story"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-seedlings"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ls-lang-2",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.CL.2",
+        "statement": "Retells familiar story events.",
+        "order": 2,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-story"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-explorer"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ls-motor-1",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.PD.1",
+        "statement": "Handles safe play tools steadily.",
+        "order": 3,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-play"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-seedlings"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ls-motor-2",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.PD.2",
+        "statement": "Coordinates movement and rhythm.",
+        "order": 4,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-rhythm"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-explorer"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ls-social-1",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.SE.1",
+        "statement": "Takes turns and shares in play.",
+        "order": 5,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-play"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-seedlings"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ls-nature-1",
+        "tenantId": "ten-ls",
+        "frameworkId": "ofw-ls-milestones",
+        "parentId": null,
+        "code": "EY.UW.1",
+        "statement": "Observes plants and weather.",
+        "order": 6,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ls-nature"
+        ],
+        "yearLevelIds": [
+          "ylv-ls-explorer"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-math",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": null,
+        "code": "RV.MATH",
+        "statement": "Number and algebra.",
+        "order": 1,
+        "caseItemId": "11111111-1111-4111-8111-000000000001",
+        "subjectIds": [
+          "sub-rv-maths"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-five"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-math-5-1",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": "out-rv-math",
+        "code": "RV.MATH.5.1",
+        "statement": "Adds fractions.",
+        "order": 2,
+        "caseItemId": "11111111-1111-4111-8111-000000000002",
+        "subjectIds": [
+          "sub-rv-maths"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-five"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-math-9-1",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": "out-rv-math",
+        "code": "RV.MATH.9.1",
+        "statement": "Linear equations.",
+        "order": 3,
+        "caseItemId": "11111111-1111-4111-8111-000000000003",
+        "subjectIds": [
+          "sub-rv-maths"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-nine"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-eng",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": null,
+        "code": "RV.ENG",
+        "statement": "Reading and writing.",
+        "order": 4,
+        "caseItemId": "11111111-1111-4111-8111-000000000004",
+        "subjectIds": [
+          "sub-rv-english"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-five"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-eng-5-1",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": "out-rv-eng",
+        "code": "RV.ENG.5.1",
+        "statement": "Finds main ideas.",
+        "order": 5,
+        "caseItemId": "11111111-1111-4111-8111-000000000005",
+        "subjectIds": [
+          "sub-rv-english"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-five"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-rv-eng-9-1",
+        "tenantId": "ten-rv",
+        "frameworkId": "ofw-rv-standards",
+        "parentId": "out-rv-eng",
+        "code": "RV.ENG.9.1",
+        "statement": "Builds arguments.",
+        "order": 6,
+        "caseItemId": "11111111-1111-4111-8111-000000000006",
+        "subjectIds": [
+          "sub-rv-english"
+        ],
+        "yearLevelIds": [
+          "ylv-rv-year-nine"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-co-1",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-cs-co",
+        "parentId": null,
+        "code": "CO1",
+        "statement": "Designs modular structured programs.",
+        "order": 1,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-programming"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-first-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-co-2",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-cs-co",
+        "parentId": null,
+        "code": "CO2",
+        "statement": "Applies unit tests and debugging.",
+        "order": 2,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-programming"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-first-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-co-3",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-cs-co",
+        "parentId": null,
+        "code": "CO3",
+        "statement": "Models schemas and normalised SQL.",
+        "order": 3,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-databases"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-second-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-po-1",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-bscs-po",
+        "parentId": null,
+        "code": "PO1",
+        "statement": "Analyses computing engineering tasks.",
+        "order": 1,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-programming"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-first-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-po-2",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-bscs-po",
+        "parentId": null,
+        "code": "PO2",
+        "statement": "Builds and tests reliable software.",
+        "order": 2,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-systems"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-second-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-nb-po-3",
+        "tenantId": "ten-nb",
+        "frameworkId": "ofw-nb-bscs-po",
+        "parentId": null,
+        "code": "PO3",
+        "statement": "Evaluates data models and trade-offs.",
+        "order": 3,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-nb-databases"
+        ],
+        "yearLevelIds": [
+          "ylv-nb-second-year"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ax-alg-1",
+        "tenantId": "ten-ax",
+        "frameworkId": "ofw-ax-exam-syllabus",
+        "parentId": null,
+        "code": "AX.ALG.1",
+        "statement": "Solves quadratics on time.",
+        "order": 1,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ax-algebra"
+        ],
+        "yearLevelIds": [
+          "ylv-ax-foundation"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ax-mech-1",
+        "tenantId": "ten-ax",
+        "frameworkId": "ofw-ax-exam-syllabus",
+        "parentId": null,
+        "code": "AX.MECH.1",
+        "statement": "Applies kinematics formulas.",
+        "order": 2,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ax-mechanics"
+        ],
+        "yearLevelIds": [
+          "ylv-ax-foundation"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-ax-calc-1",
+        "tenantId": "ten-ax",
+        "frameworkId": "ofw-ax-exam-syllabus",
+        "parentId": null,
+        "code": "AX.CALC.1",
+        "statement": "Differentiates composite tasks.",
+        "order": 3,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-ax-calculus"
+        ],
+        "yearLevelIds": [
+          "ylv-ax-advanced"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-hm-grade-1",
+        "tenantId": "ten-hm",
+        "frameworkId": "ofw-hm-graded-skills",
+        "parentId": null,
+        "code": "GR1.TECH",
+        "statement": "Grade 1: Plays steady scales.",
+        "order": 1,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-hm-piano"
+        ],
+        "yearLevelIds": [
+          "ylv-hm-beginner"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-hm-grade-2",
+        "tenantId": "ten-hm",
+        "frameworkId": "ofw-hm-graded-skills",
+        "parentId": null,
+        "code": "GR2.EAR",
+        "statement": "Grade 2: Recognises intervals.",
+        "order": 2,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-hm-ear-training"
+        ],
+        "yearLevelIds": [
+          "ylv-hm-beginner"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "out-hm-grade-3",
+        "tenantId": "ten-hm",
+        "frameworkId": "ofw-hm-graded-skills",
+        "parentId": null,
+        "code": "GR3.THEO",
+        "statement": "Grade 3: Reads key signatures.",
+        "order": 3,
+        "caseItemId": null,
+        "subjectIds": [
+          "sub-hm-theory"
+        ],
+        "yearLevelIds": [
+          "ylv-hm-intermediate"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "outcomeMappings": [
+      {
+        "id": "omp-nb-co1-po1",
+        "tenantId": "ten-nb",
+        "fromOutcomeId": "out-nb-co-1",
+        "toOutcomeId": "out-nb-po-1",
+        "strength": 3,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "omp-nb-co1-po2",
+        "tenantId": "ten-nb",
+        "fromOutcomeId": "out-nb-co-1",
+        "toOutcomeId": "out-nb-po-2",
+        "strength": 2,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "omp-nb-co2-po2",
+        "tenantId": "ten-nb",
+        "fromOutcomeId": "out-nb-co-2",
+        "toOutcomeId": "out-nb-po-2",
+        "strength": 3,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "omp-nb-co3-po3",
+        "tenantId": "ten-nb",
+        "fromOutcomeId": "out-nb-co-3",
+        "toOutcomeId": "out-nb-po-3",
+        "strength": 3,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "omp-nb-co3-po1",
+        "tenantId": "ten-nb",
+        "fromOutcomeId": "out-nb-co-3",
+        "toOutcomeId": "out-nb-po-1",
+        "strength": 1,
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "syllabusUnits": [
+      {
+        "id": "syu-rv-math-y5",
+        "tenantId": "ten-rv",
+        "subjectId": "sub-rv-maths",
+        "yearLevelId": "ylv-rv-year-five",
+        "code": "MATH-Y5-U1",
+        "title": "Fractions",
+        "order": 1,
+        "plannedHours": 10,
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "topics": [
+          {
+            "id": "syt-rv-math-1",
+            "title": "Equivalent fractions on a fraction wall",
+            "order": 1,
+            "outcomeIds": [
+              "out-rv-math-5-1"
+            ]
+          },
+          {
+            "id": "syt-rv-math-2",
+            "title": "Adding fractions with related denominators",
+            "order": 2,
+            "outcomeIds": [
+              "out-rv-math-5-1"
+            ]
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "syu-rv-math-y9",
+        "tenantId": "ten-rv",
+        "subjectId": "sub-rv-maths",
+        "yearLevelId": "ylv-rv-year-nine",
+        "code": "MATH-Y9-U1",
+        "title": "Graphs",
+        "order": 2,
+        "plannedHours": 12.5,
+        "outcomeIds": [
+          "out-rv-math-9-1"
+        ],
+        "topics": [
+          {
+            "id": "syt-rv-math-3",
+            "title": "Solving two-step linear equations",
+            "order": 1,
+            "outcomeIds": [
+              "out-rv-math-9-1"
+            ]
+          },
+          {
+            "id": "syt-rv-math-4",
+            "title": "Interpreting gradients and intercepts",
+            "order": 2,
+            "outcomeIds": [
+              "out-rv-math-9-1"
+            ]
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "syu-rv-eng-y5",
+        "tenantId": "ten-rv",
+        "subjectId": "sub-rv-english",
+        "yearLevelId": "ylv-rv-year-five",
+        "code": "ENG-Y5-U1",
+        "title": "Non-Fiction",
+        "order": 1,
+        "plannedHours": 8,
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ],
+        "topics": [
+          {
+            "id": "syt-rv-eng-1",
+            "title": "Locating main ideas and headings",
+            "order": 1,
+            "outcomeIds": [
+              "out-rv-eng-5-1"
+            ]
+          },
+          {
+            "id": "syt-rv-eng-2",
+            "title": "Summarising supporting facts",
+            "order": 2,
+            "outcomeIds": [
+              "out-rv-eng-5-1"
+            ]
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "syu-rv-eng-y9",
+        "tenantId": "ten-rv",
+        "subjectId": "sub-rv-english",
+        "yearLevelId": "ylv-rv-year-nine",
+        "code": "ENG-Y9-U1",
+        "title": "Arguments",
+        "order": 2,
+        "plannedHours": 12,
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ],
+        "topics": [
+          {
+            "id": "syt-rv-eng-3",
+            "title": "Drafting a focused thesis statement",
+            "order": 1,
+            "outcomeIds": [
+              "out-rv-eng-9-1"
+            ]
+          },
+          {
+            "id": "syt-rv-eng-4",
+            "title": "Integrating textual evidence",
+            "order": 2,
+            "outcomeIds": [
+              "out-rv-eng-9-1"
+            ]
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "lessonPlans": [
+      {
+        "id": "lpl-rv-math-delivered",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-south-year-five-2",
+        "staffProfileId": "rp-rv-amira-staff",
+        "date": "2026-09-14",
+        "timetableSlotId": null,
+        "title": "Equivalent Fractions",
+        "topicIds": [
+          "syt-rv-math-1"
+        ],
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "objectives": "Learners practise and apply: Equivalent Fractions.",
+        "activities": [
+          {
+            "order": 1,
+            "title": "Warm-up recap",
+            "minutes": 10,
+            "kind": "intro"
+          },
+          {
+            "order": 2,
+            "title": "Guided walkthrough",
+            "minutes": 20,
+            "kind": "instruction"
+          },
+          {
+            "order": 3,
+            "title": "Independent practice",
+            "minutes": 15,
+            "kind": "practice"
+          }
+        ],
+        "resources": "Class handouts and worked examples.",
+        "source": "manual",
+        "status": "delivered",
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-11T09:30:00Z",
+        "reviewNote": "Approved for autumn term.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "lpl-rv-math-approved",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-south-year-five-2",
+        "staffProfileId": "rp-rv-amira-staff",
+        "date": "2026-09-16",
+        "timetableSlotId": null,
+        "title": "Adding Fractions",
+        "topicIds": [
+          "syt-rv-math-2"
+        ],
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "objectives": "Learners practise and apply: Adding Fractions.",
+        "activities": [
+          {
+            "order": 1,
+            "title": "Warm-up recap",
+            "minutes": 10,
+            "kind": "intro"
+          },
+          {
+            "order": 2,
+            "title": "Guided walkthrough",
+            "minutes": 20,
+            "kind": "instruction"
+          },
+          {
+            "order": 3,
+            "title": "Independent practice",
+            "minutes": 15,
+            "kind": "practice"
+          }
+        ],
+        "resources": "Class handouts and worked examples.",
+        "source": "manual",
+        "status": "approved",
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-12T10:00:00Z",
+        "reviewNote": "Clear worked examples.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "lpl-rv-eng-submitted",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-south-year-five-1",
+        "staffProfileId": "rp-rv-amira-staff",
+        "date": "2026-09-18",
+        "timetableSlotId": null,
+        "title": "Main Ideas",
+        "topicIds": [
+          "syt-rv-eng-1"
+        ],
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ],
+        "objectives": "Learners practise and apply: Main Ideas.",
+        "activities": [
+          {
+            "order": 1,
+            "title": "Warm-up recap",
+            "minutes": 10,
+            "kind": "intro"
+          },
+          {
+            "order": 2,
+            "title": "Guided walkthrough",
+            "minutes": 20,
+            "kind": "instruction"
+          },
+          {
+            "order": 3,
+            "title": "Independent practice",
+            "minutes": 15,
+            "kind": "practice"
+          }
+        ],
+        "resources": "Class handouts and worked examples.",
+        "source": "manual",
+        "status": "submitted",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "reviewNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "lpl-rv-eng-returned",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-north-year-nine-1",
+        "staffProfileId": "rp-rv-tom-staff",
+        "date": "2026-09-21",
+        "timetableSlotId": null,
+        "title": "Evidence Paragraphs",
+        "topicIds": [
+          "syt-rv-eng-4"
+        ],
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ],
+        "objectives": "Learners practise and apply: Evidence Paragraphs.",
+        "activities": [
+          {
+            "order": 1,
+            "title": "Warm-up recap",
+            "minutes": 10,
+            "kind": "intro"
+          },
+          {
+            "order": 2,
+            "title": "Guided walkthrough",
+            "minutes": 20,
+            "kind": "instruction"
+          },
+          {
+            "order": 3,
+            "title": "Independent practice",
+            "minutes": 15,
+            "kind": "practice"
+          }
+        ],
+        "resources": "Class handouts and worked examples.",
+        "source": "manual",
+        "status": "returned",
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-13T11:00:00Z",
+        "reviewNote": "Add a brief formative check.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "lpl-rv-math-ai-draft",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-north-year-nine-2",
+        "staffProfileId": "rp-rv-tom-staff",
+        "date": "2026-09-23",
+        "timetableSlotId": null,
+        "title": "Gradients",
+        "topicIds": [
+          "syt-rv-math-4"
+        ],
+        "outcomeIds": [
+          "out-rv-math-9-1"
+        ],
+        "objectives": "Learners practise and apply: Gradients.",
+        "activities": [
+          {
+            "order": 1,
+            "title": "Warm-up recap",
+            "minutes": 10,
+            "kind": "intro"
+          },
+          {
+            "order": 2,
+            "title": "Guided walkthrough",
+            "minutes": 20,
+            "kind": "instruction"
+          },
+          {
+            "order": 3,
+            "title": "Independent practice",
+            "minutes": 15,
+            "kind": "practice"
+          }
+        ],
+        "resources": "Class handouts and worked examples.",
+        "source": "ai_draft",
+        "status": "draft",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "reviewNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "coverageEntries": [
+      {
+        "id": "cov-rv-y5-math-1",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-south-year-five-2",
+        "topicId": "syt-rv-math-1",
+        "status": "covered",
+        "coveredOn": "2026-09-14",
+        "lessonPlanId": "lpl-rv-math-delivered",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cov-rv-y5-math-2",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-south-year-five-2",
+        "topicId": "syt-rv-math-2",
+        "status": "in_progress",
+        "coveredOn": null,
+        "lessonPlanId": "lpl-rv-math-approved",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cov-rv-y9-eng-3",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-north-year-nine-1",
+        "topicId": "syt-rv-eng-3",
+        "status": "covered",
+        "coveredOn": "2026-09-18",
+        "lessonPlanId": null,
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cov-rv-y9-eng-4",
+        "tenantId": "ten-rv",
+        "subjectOfferingId": "off-rv-north-year-nine-1",
+        "topicId": "syt-rv-eng-4",
+        "status": "not_started",
+        "coveredOn": null,
+        "lessonPlanId": "lpl-rv-eng-returned",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "courseSpaces": [
+      {
+        "id": "csp-ls-story",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "kind": "class",
+        "subjectOfferingId": "off-ls-seedlings-1",
+        "code": "LS-STORY-NUR",
+        "title": "Seedlings Story Circle",
+        "summary": "Class space for Seedlings Story Circle.",
+        "academicYearId": "cal-ls-2026",
+        "staffProfileIds": [
+          "rp-ls-arjun-staff"
+        ],
+        "classGroupIds": [
+          "clg-ls-seedlings"
+        ],
+        "status": "published",
+        "startsOn": "2026-06-01",
+        "endsOn": "2027-03-31",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y5-eng",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-south-year-five-1",
+        "code": "RV-Y5-ENG",
+        "title": "Year 5 South — English",
+        "summary": "Class space for Year 5 South — English.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-amira-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-south-year-five"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y5-math",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-south-year-five-2",
+        "code": "RV-Y5-MATH",
+        "title": "Year 5 South — Mathematics",
+        "summary": "Class space for Year 5 South — Mathematics.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-amira-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-south-year-five"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y7-sci",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-south-year-seven-1",
+        "code": "RV-Y7-SCI",
+        "title": "Year 7 South — Science",
+        "summary": "Class space for Year 7 South — Science.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-amira-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-south-year-seven"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y7-hist",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-south-year-seven-2",
+        "code": "RV-Y7-HIST",
+        "title": "Year 7 South — History",
+        "summary": "Class space for Year 7 South — History.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-amira-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-south-year-seven"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y9-eng",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-north-year-nine-1",
+        "code": "RV-Y9-ENG",
+        "title": "Year 9 North — English",
+        "summary": "Class space for Year 9 North — English.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-tom-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-north-year-nine"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y9-math",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-north-year-nine-2",
+        "code": "RV-Y9-MATH",
+        "title": "Year 9 North — Mathematics",
+        "summary": "Class space for Year 9 North — Mathematics.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-tom-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-north-year-nine"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y10-sci",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-north-year-ten-1",
+        "code": "RV-Y10-SCI",
+        "title": "Year 10 North — Science",
+        "summary": "Class space for Year 10 North — Science.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-tom-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-north-year-ten"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-rv-y10-hist",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "class",
+        "subjectOfferingId": "off-rv-north-year-ten-2",
+        "code": "RV-Y10-HIST",
+        "title": "Year 10 North — History",
+        "summary": "Class space for Year 10 North — History.",
+        "academicYearId": "cal-rv-2026",
+        "staffProfileIds": [
+          "rp-rv-tom-staff"
+        ],
+        "classGroupIds": [
+          "clg-rv-north-year-ten"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-07-21",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-nb-cs101",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "kind": "class",
+        "subjectOfferingId": "off-nb-first-year-1",
+        "code": "NB-CS101",
+        "title": "CS101 Programming Fundamentals",
+        "summary": "Class space for CS101 Programming Fundamentals.",
+        "academicYearId": "cal-nb-2026",
+        "staffProfileIds": [
+          "rp-nb-elena-staff"
+        ],
+        "classGroupIds": [
+          "clg-nb-first-year"
+        ],
+        "status": "published",
+        "startsOn": "2026-08-24",
+        "endsOn": "2027-05-14",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-ax-algebra",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "class",
+        "subjectOfferingId": "off-ax-foundation-1",
+        "code": "AX-ALG-FND",
+        "title": "Foundation Algebra",
+        "summary": "Class space for Foundation Algebra.",
+        "academicYearId": "cal-ax-2026",
+        "staffProfileIds": [
+          "rp-ax-meena-staff"
+        ],
+        "classGroupIds": [
+          "clg-ax-foundation"
+        ],
+        "status": "published",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-06-30",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-hm-piano",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "class",
+        "subjectOfferingId": "off-hm-beginner-1",
+        "code": "HM-PIANO-BEG",
+        "title": "Beginner Piano Studio",
+        "summary": "Class space for Beginner Piano Studio.",
+        "academicYearId": "cal-hm-2026",
+        "staffProfileIds": [
+          "rp-hm-daniel-staff"
+        ],
+        "classGroupIds": [
+          "clg-hm-beginner"
+        ],
+        "status": "published",
+        "startsOn": "2026-01-01",
+        "endsOn": "2026-12-31",
+        "selfEnrol": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "csp-hm-sight-read",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "course",
+        "subjectOfferingId": null,
+        "code": "HM-SIGHT-OPEN",
+        "title": "Self-Paced Sight-Reading Workshop",
+        "summary": "Open-enrolment rhythm and notation drills for Harmony learners.",
+        "academicYearId": null,
+        "staffProfileIds": [
+          "rp-hm-priya-staff"
+        ],
+        "classGroupIds": [],
+        "status": "published",
+        "startsOn": null,
+        "endsOn": null,
+        "selfEnrol": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "courseModules": [
+      {
+        "id": "cmo-ls-story-1",
+        "tenantId": "ten-ls",
+        "courseSpaceId": "csp-ls-story",
+        "title": "Picture Stories",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-ls-lang-1"
+        ]
+      },
+      {
+        "id": "cmo-ls-story-2",
+        "tenantId": "ten-ls",
+        "courseSpaceId": "csp-ls-story",
+        "title": "Retelling",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-ls-lang-2"
+        ]
+      },
+      {
+        "id": "cmo-rv-y5-eng-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-eng",
+        "title": "Main Ideas",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y5-eng-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-eng",
+        "title": "Summary",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y5-math-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "title": "Equivalent Fractions",
+        "order": 1,
+        "unlockOn": "2026-09-14",
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y5-math-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "title": "Adding Fractions",
+        "order": 2,
+        "unlockOn": "2026-09-21",
+        "prerequisiteModuleIds": [
+          "cmo-rv-y5-math-1"
+        ],
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y5-math-3",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "title": "Review",
+        "order": 3,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [
+          "cmo-rv-y5-math-2"
+        ],
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y7-sci-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y7-sci",
+        "title": "The Water Cycle",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y7-sci-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y7-sci",
+        "title": "Weather Patterns",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y7-hist-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y7-hist",
+        "title": "Primary Sources",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y7-hist-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y7-hist",
+        "title": "Timelines and Context",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y9-eng-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y9-eng",
+        "title": "Thesis Building",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y9-eng-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y9-eng",
+        "title": "Evidence",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y9-math-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y9-math",
+        "title": "Linear Equations",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-math-9-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y9-math-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y9-math",
+        "title": "Graphs",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-rv-math-9-1"
+        ]
+      },
+      {
+        "id": "cmo-rv-y10-sci-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y10-sci",
+        "title": "Experimental Design",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y10-sci-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y10-sci",
+        "title": "Data Interpretation",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y10-hist-1",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y10-hist",
+        "title": "Document Analysis",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-rv-y10-hist-2",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y10-hist",
+        "title": "Comparative Essays",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": []
+      },
+      {
+        "id": "cmo-nb-cs101-1",
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "title": "Loops",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-nb-co-1"
+        ]
+      },
+      {
+        "id": "cmo-nb-cs101-2",
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "title": "Testing",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [
+          "cmo-nb-cs101-1"
+        ],
+        "outcomeIds": [
+          "out-nb-co-2"
+        ]
+      },
+      {
+        "id": "cmo-ax-algebra-1",
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "title": "Quadratics",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ]
+      },
+      {
+        "id": "cmo-ax-algebra-2",
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "title": "Speed Drills",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ]
+      },
+      {
+        "id": "cmo-hm-piano-1",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-piano",
+        "title": "Major Scales",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-hm-grade-1"
+        ]
+      },
+      {
+        "id": "cmo-hm-piano-2",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-piano",
+        "title": "Intervals",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-hm-grade-2"
+        ]
+      },
+      {
+        "id": "cmo-hm-sight-1",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-sight-read",
+        "title": "Rhythm",
+        "order": 1,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-hm-grade-1"
+        ]
+      },
+      {
+        "id": "cmo-hm-sight-2",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-sight-read",
+        "title": "Keys",
+        "order": 2,
+        "unlockOn": null,
+        "prerequisiteModuleIds": [],
+        "outcomeIds": [
+          "out-hm-grade-3"
+        ]
+      }
+    ],
+    "courseItems": [
+      {
+        "id": "cit-ls-story-intro",
+        "tenantId": "ten-ls",
+        "moduleId": "cmo-ls-story-1",
+        "kind": "page",
+        "title": "Welcome to Story Circle",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-ls-story-guide",
+        "tenantId": "ten-ls",
+        "moduleId": "cmo-ls-story-1",
+        "kind": "content",
+        "title": "Picture Prompts",
+        "order": 2,
+        "refId": "cnt-ls-story-guide",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-eng-page",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-eng-1",
+        "kind": "page",
+        "title": "Reading Non-Fiction Guide",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-eng-live",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-eng-1",
+        "kind": "live_session",
+        "title": "Main Ideas Live",
+        "order": 2,
+        "refId": "lvs-rv-y5-eng-1",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-lesson",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-1",
+        "kind": "content",
+        "title": "Equivalent Fractions",
+        "order": 1,
+        "refId": "cnt-rv-fractions-lesson",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-link",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-2",
+        "kind": "link",
+        "title": "Fraction Bar",
+        "order": 1,
+        "refId": null,
+        "url": "https://practice.example.edu/fractions",
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-discuss",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-2",
+        "kind": "discussion",
+        "title": "Fractions Q&A",
+        "order": 2,
+        "refId": "dth-rv-math-qna",
+        "url": null,
+        "required": false,
+        "completion": "none",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-assign",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-2",
+        "kind": "assignment",
+        "title": "Fractions Set",
+        "order": 3,
+        "refId": "asg-rv-frac-practice",
+        "url": null,
+        "required": true,
+        "completion": "submit",
+        "passMarkBps": null,
+        "dueAt": "2026-09-25T16:00:00Z",
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-file",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-3",
+        "kind": "file",
+        "title": "Review Worksheet PDF",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y5-math-quiz",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y5-math-3",
+        "kind": "test",
+        "title": "Fractions Quiz",
+        "order": 2,
+        "refId": "tst-rv-frac-quiz",
+        "url": null,
+        "required": true,
+        "completion": "pass",
+        "passMarkBps": 6000,
+        "dueAt": "2026-09-28T16:00:00Z",
+        "published": true
+      },
+      {
+        "id": "cit-rv-y7-sci-video",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y7-sci-1",
+        "kind": "content",
+        "title": "Water Cycle Video",
+        "order": 1,
+        "refId": "cnt-rv-water-video",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y7-hist-page",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y7-hist-1",
+        "kind": "page",
+        "title": "Reading Primary Sources",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y9-eng-file",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y9-eng-1",
+        "kind": "file",
+        "title": "Thesis Checklist Handout",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y9-math-link",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y9-math-1",
+        "kind": "link",
+        "title": "Graphing Explorer",
+        "order": 1,
+        "refId": null,
+        "url": "https://practice.example.edu/graphs",
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y10-sci-page",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y10-sci-1",
+        "kind": "page",
+        "title": "Lab Method Overview",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-rv-y10-hist-file",
+        "tenantId": "ten-rv",
+        "moduleId": "cmo-rv-y10-hist-1",
+        "kind": "file",
+        "title": "Source Evaluation Rubric",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-nb-cs101-intro",
+        "tenantId": "ten-nb",
+        "moduleId": "cmo-nb-cs101-1",
+        "kind": "page",
+        "title": "CS101 Syllabus & Setup",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-nb-cs101-lab",
+        "tenantId": "ten-nb",
+        "moduleId": "cmo-nb-cs101-1",
+        "kind": "content",
+        "title": "SCORM Lab",
+        "order": 2,
+        "refId": "cnt-nb-scorm-lab",
+        "url": null,
+        "required": true,
+        "completion": "pass",
+        "passMarkBps": 7000,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-nb-cs101-discuss",
+        "tenantId": "ten-nb",
+        "moduleId": "cmo-nb-cs101-2",
+        "kind": "discussion",
+        "title": "Loops Lab Forum",
+        "order": 1,
+        "refId": "dth-nb-cs101-lab",
+        "url": null,
+        "required": false,
+        "completion": "none",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-nb-cs101-assign",
+        "tenantId": "ten-nb",
+        "moduleId": "cmo-nb-cs101-2",
+        "kind": "assignment",
+        "title": "Control-Flow Lab",
+        "order": 2,
+        "refId": "asg-nb-algo-lab",
+        "url": null,
+        "required": true,
+        "completion": "submit",
+        "passMarkBps": null,
+        "dueAt": "2026-09-24T16:00:00Z",
+        "published": true
+      },
+      {
+        "id": "cit-nb-cs101-live",
+        "tenantId": "ten-nb",
+        "moduleId": "cmo-nb-cs101-2",
+        "kind": "live_session",
+        "title": "Loops Live Q&A",
+        "order": 3,
+        "refId": "lvs-nb-cs101-1",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-ax-alg-intro",
+        "tenantId": "ten-ax",
+        "moduleId": "cmo-ax-algebra-1",
+        "kind": "page",
+        "title": "Quadratic Formula Sheet",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-ax-alg-drill",
+        "tenantId": "ten-ax",
+        "moduleId": "cmo-ax-algebra-2",
+        "kind": "content",
+        "title": "cmi5 Drill",
+        "order": 1,
+        "refId": "cnt-ax-cmi5-drill",
+        "url": null,
+        "required": true,
+        "completion": "pass",
+        "passMarkBps": 7500,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-ax-alg-mock",
+        "tenantId": "ten-ax",
+        "moduleId": "cmo-ax-algebra-2",
+        "kind": "test",
+        "title": "STEM Timed Mock 1",
+        "order": 2,
+        "refId": "tst-ax-mock",
+        "url": null,
+        "required": true,
+        "completion": "pass",
+        "passMarkBps": 7000,
+        "dueAt": "2026-09-30T16:00:00Z",
+        "published": true
+      },
+      {
+        "id": "cit-hm-piano-intro",
+        "tenantId": "ten-hm",
+        "moduleId": "cmo-hm-piano-1",
+        "kind": "page",
+        "title": "Warm-Up Practice Routine",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-hm-piano-live",
+        "tenantId": "ten-hm",
+        "moduleId": "cmo-hm-piano-1",
+        "kind": "live_session",
+        "title": "Scales Group Recital",
+        "order": 2,
+        "refId": "lvs-hm-piano-1",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-hm-piano-audio",
+        "tenantId": "ten-hm",
+        "moduleId": "cmo-hm-piano-2",
+        "kind": "content",
+        "title": "Interval Track",
+        "order": 1,
+        "refId": "cnt-hm-ear-audio",
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-hm-sight-intro",
+        "tenantId": "ten-hm",
+        "moduleId": "cmo-hm-sight-1",
+        "kind": "page",
+        "title": "Daily Sight-Reading Plan",
+        "order": 1,
+        "refId": null,
+        "url": null,
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      },
+      {
+        "id": "cit-hm-sight-link",
+        "tenantId": "ten-hm",
+        "moduleId": "cmo-hm-sight-2",
+        "kind": "link",
+        "title": "Metronome",
+        "order": 1,
+        "refId": null,
+        "url": "https://practice.example.edu/metronome",
+        "required": true,
+        "completion": "view",
+        "passMarkBps": null,
+        "dueAt": null,
+        "published": true
+      }
+    ],
+    "courseProgress": [
+      {
+        "tenantId": "ten-ls",
+        "courseSpaceId": "csp-ls-story",
+        "learnerId": "lrn-ls-kavya",
+        "completedItemIds": [
+          "cit-ls-story-intro",
+          "cit-ls-story-guide"
+        ],
+        "percentBps": 10000,
+        "lastActivityAt": "2026-07-10T05:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "learnerId": "lrn-rv-mia",
+        "completedItemIds": [
+          "cit-rv-y5-math-lesson",
+          "cit-rv-y5-math-link"
+        ],
+        "percentBps": 4000,
+        "lastActivityAt": "2026-09-16T10:15:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y10-sci",
+        "learnerId": "lrn-rv-oliver",
+        "completedItemIds": [
+          "cit-rv-y10-sci-page"
+        ],
+        "percentBps": 10000,
+        "lastActivityAt": "2026-09-18T11:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "learnerId": "lrn-nb-jordan",
+        "completedItemIds": [
+          "cit-nb-cs101-intro",
+          "cit-nb-cs101-lab"
+        ],
+        "percentBps": 5000,
+        "lastActivityAt": "2026-09-12T15:05:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "learnerId": "lrn-ax-vijay",
+        "completedItemIds": [
+          "cit-ax-alg-intro"
+        ],
+        "percentBps": 3333,
+        "lastActivityAt": "2026-09-18T09:20:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "learnerId": "lrn-ax-divya",
+        "completedItemIds": [],
+        "percentBps": 0,
+        "lastActivityAt": null
+      },
+      {
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-piano",
+        "learnerId": "lrn-hm-ethan",
+        "completedItemIds": [
+          "cit-hm-piano-intro",
+          "cit-hm-piano-audio"
+        ],
+        "percentBps": 6667,
+        "lastActivityAt": "2026-06-12T08:10:00Z"
+      }
+    ],
+    "discussionThreads": [
+      {
+        "id": "dth-rv-math-qna",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "title": "Questions on Equivalent Fractions",
+        "authorProfileId": "rp-rv-amira-staff",
+        "pinned": true,
+        "locked": false,
+        "postCount": 3,
+        "lastPostAt": "2026-09-16T10:30:00Z",
+        "createdAt": "2026-09-15T08:30:00Z"
+      },
+      {
+        "id": "dth-nb-cs101-lab",
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "title": "CS101 Loops Lab Tips",
+        "authorProfileId": "rp-nb-elena-staff",
+        "pinned": false,
+        "locked": false,
+        "postCount": 2,
+        "lastPostAt": "2026-09-12T16:00:00Z",
+        "createdAt": "2026-09-10T12:00:00Z"
+      }
+    ],
+    "discussionPosts": [
+      {
+        "id": "dpo-rv-math-1",
+        "tenantId": "ten-rv",
+        "threadId": "dth-rv-math-qna",
+        "parentPostId": null,
+        "authorProfileId": "rp-rv-mia-learner",
+        "body": "Does 3/6 equal 1/2?",
+        "hidden": false,
+        "hiddenByProfileId": null,
+        "createdAt": "2026-09-16T09:00:00Z",
+        "editedAt": null
+      },
+      {
+        "id": "dpo-rv-math-2",
+        "tenantId": "ten-rv",
+        "threadId": "dth-rv-math-qna",
+        "parentPostId": "dpo-rv-math-1",
+        "authorProfileId": "rp-rv-amira-staff",
+        "body": "Divide by 3.",
+        "hidden": false,
+        "hiddenByProfileId": null,
+        "createdAt": "2026-09-16T10:15:00Z",
+        "editedAt": null
+      },
+      {
+        "id": "dpo-rv-math-3",
+        "tenantId": "ten-rv",
+        "threadId": "dth-rv-math-qna",
+        "parentPostId": null,
+        "authorProfileId": "rp-rv-mia-learner",
+        "body": "Duplicate post.",
+        "hidden": true,
+        "hiddenByProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-09-16T10:30:00Z",
+        "editedAt": null
+      },
+      {
+        "id": "dpo-nb-cs101-1",
+        "tenantId": "ten-nb",
+        "threadId": "dth-nb-cs101-lab",
+        "parentPostId": null,
+        "authorProfileId": "rp-nb-jordan-learner",
+        "body": "Check empty arrays.",
+        "hidden": false,
+        "hiddenByProfileId": null,
+        "createdAt": "2026-09-12T15:00:00Z",
+        "editedAt": null
+      },
+      {
+        "id": "dpo-nb-cs101-2",
+        "tenantId": "ten-nb",
+        "threadId": "dth-nb-cs101-lab",
+        "parentPostId": "dpo-nb-cs101-1",
+        "authorProfileId": "rp-nb-sofia-learner",
+        "body": "Fixed my loop.",
+        "hidden": false,
+        "hiddenByProfileId": null,
+        "createdAt": "2026-09-12T16:00:00Z",
+        "editedAt": null
+      }
+    ],
+    "contentAssets": [
+      {
+        "id": "cas-ls-story-pdf",
+        "tenantId": "ten-ls",
+        "kind": "document",
+        "fileName": "story-guide.pdf",
+        "contentType": "application/pdf",
+        "sizeBytes": 184320,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-fraction-chart",
+        "tenantId": "ten-rv",
+        "kind": "image",
+        "fileName": "fraction-wall.png",
+        "contentType": "image/png",
+        "sizeBytes": 92400,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-fraction-clip",
+        "tenantId": "ten-rv",
+        "kind": "video",
+        "fileName": "fraction-clip.mp4",
+        "contentType": "video/mp4",
+        "sizeBytes": 14200000,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-fraction-captions",
+        "tenantId": "ten-rv",
+        "kind": "captions",
+        "fileName": "fraction-en.vtt",
+        "contentType": "text/vtt",
+        "sizeBytes": 4820,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-essay-diagram",
+        "tenantId": "ten-rv",
+        "kind": "image",
+        "fileName": "essay-outline.png",
+        "contentType": "image/png",
+        "sizeBytes": 64100,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-water-video",
+        "tenantId": "ten-rv",
+        "kind": "video",
+        "fileName": "water-cycle.mp4",
+        "contentType": "video/mp4",
+        "sizeBytes": 22500000,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-rv-water-captions",
+        "tenantId": "ten-rv",
+        "kind": "captions",
+        "fileName": "water-cycle-en.vtt",
+        "contentType": "text/vtt",
+        "sizeBytes": 6340,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-nb-scorm-pkg",
+        "tenantId": "ten-nb",
+        "kind": "package",
+        "fileName": "cs101-scorm2004.zip",
+        "contentType": "application/zip",
+        "sizeBytes": 8420000,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000008",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-ax-cmi5-pkg",
+        "tenantId": "ten-ax",
+        "kind": "package",
+        "fileName": "algebra-cmi5.zip",
+        "contentType": "application/zip",
+        "sizeBytes": 6150000,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000009",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-hm-interval-audio",
+        "tenantId": "ten-hm",
+        "kind": "audio",
+        "fileName": "intervals.mp3",
+        "contentType": "audio/mpeg",
+        "sizeBytes": 3840000,
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000a",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "cas-hm-interval-transcript",
+        "tenantId": "ten-hm",
+        "kind": "captions",
+        "fileName": "intervals-en.vtt",
+        "contentType": "text/vtt",
+        "sizeBytes": 3120,
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "contentItems": [
+      {
+        "id": "cnt-ls-story-guide",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "kind": "document",
+        "title": "Story Circle Picture Prompts",
+        "language": "en-IN",
+        "outcomeIds": [
+          "out-ls-lang-1"
+        ],
+        "status": "published",
+        "version": 1,
+        "blocks": null,
+        "assetId": "cas-ls-story-pdf",
+        "textTrackAssetIds": [],
+        "package": null,
+        "durationSeconds": null,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-rv-fractions-lesson",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "lesson",
+        "title": "Equivalent Fractions Interactive Lesson",
+        "language": "en-GB",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "status": "published",
+        "version": 2,
+        "blocks": [
+          {
+            "type": "text",
+            "markdown": "# Equivalent Fractions\n\nCompare halves and quarters."
+          },
+          {
+            "type": "image",
+            "assetId": "cas-rv-fraction-chart",
+            "altText": "Fraction wall aligning one half, two quarters, and four eighths"
+          },
+          {
+            "type": "video",
+            "assetId": "cas-rv-fraction-clip",
+            "captionAssetIds": [
+              "cas-rv-fraction-captions"
+            ]
+          },
+          {
+            "type": "embed",
+            "url": "https://interactive.example.edu/fractions-wall"
+          },
+          {
+            "type": "question",
+            "questionId": "qit-rv-frac-choice"
+          }
+        ],
+        "assetId": null,
+        "textTrackAssetIds": [],
+        "package": null,
+        "durationSeconds": 900,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-rv-draft-lesson",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "lesson",
+        "title": "Analytical Essay Structure (Draft)",
+        "language": "en-GB",
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ],
+        "status": "draft",
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "markdown": "# Essay Outline Draft\n\nAwaiting alt-text review."
+          },
+          {
+            "type": "image",
+            "assetId": "cas-rv-essay-diagram",
+            "altText": "Diagram placeholder"
+          }
+        ],
+        "assetId": null,
+        "textTrackAssetIds": [],
+        "package": null,
+        "durationSeconds": 600,
+        "aiAssisted": true,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": [
+            {
+              "code": "missing_alt_text",
+              "blockIndex": 1,
+              "severity": "error"
+            }
+          ]
+        },
+        "createdByProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-rv-water-video",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "video",
+        "title": "The Water Cycle Explained",
+        "language": "en-GB",
+        "outcomeIds": [
+          "out-rv-eng-5-1"
+        ],
+        "status": "published",
+        "version": 1,
+        "blocks": null,
+        "assetId": "cas-rv-water-video",
+        "textTrackAssetIds": [
+          "cas-rv-water-captions"
+        ],
+        "package": null,
+        "durationSeconds": 420,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-nb-scorm-lab",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "kind": "scorm2004",
+        "title": "Control Flow and Loops Lab (SCORM 2004)",
+        "language": "en-US",
+        "outcomeIds": [
+          "out-nb-co-1"
+        ],
+        "status": "published",
+        "version": 1,
+        "blocks": null,
+        "assetId": null,
+        "textTrackAssetIds": [],
+        "package": {
+          "assetId": "cas-nb-scorm-pkg",
+          "launchPath": "content/index.html",
+          "manifestIdentifier": "nb-cs101-loops-scorm2004"
+        },
+        "durationSeconds": 1800,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-ax-cmi5-drill",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "cmi5",
+        "title": "Quadratic Discriminant Timed Drill (cmi5)",
+        "language": "en-IN",
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ],
+        "status": "published",
+        "version": 1,
+        "blocks": null,
+        "assetId": null,
+        "textTrackAssetIds": [],
+        "package": {
+          "assetId": "cas-ax-cmi5-pkg",
+          "launchPath": "launch/index.html",
+          "manifestIdentifier": "ax-alg-quadratics-cmi5"
+        },
+        "durationSeconds": 1200,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cnt-hm-ear-audio",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "audio",
+        "title": "Major and Minor Interval Listening Track",
+        "language": "en-SG",
+        "outcomeIds": [
+          "out-hm-grade-2"
+        ],
+        "status": "published",
+        "version": 1,
+        "blocks": null,
+        "assetId": "cas-hm-interval-audio",
+        "textTrackAssetIds": [
+          "cas-hm-interval-transcript"
+        ],
+        "package": null,
+        "durationSeconds": 240,
+        "aiAssisted": false,
+        "accessibility": {
+          "checkedAt": "2026-08-20T10:30:00Z",
+          "issues": []
+        },
+        "createdByProfileId": "rp-hm-daniel-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "contentAttempts": [
+      {
+        "id": "cat-rv-mia-lesson",
+        "tenantId": "ten-rv",
+        "contentItemId": "cnt-rv-fractions-lesson",
+        "learnerId": "lrn-rv-mia",
+        "registration": "22222222-2222-4222-8222-000000000001",
+        "status": "completed",
+        "scoreBps": null,
+        "timeSpentSeconds": 600,
+        "startedAt": "2026-09-15T10:00:00Z",
+        "finishedAt": "2026-09-15T10:10:00Z"
+      },
+      {
+        "id": "cat-nb-jordan-scorm",
+        "tenantId": "ten-nb",
+        "contentItemId": "cnt-nb-scorm-lab",
+        "learnerId": "lrn-nb-jordan",
+        "registration": "22222222-2222-4222-8222-000000000002",
+        "status": "passed",
+        "scoreBps": 8800,
+        "timeSpentSeconds": 1500,
+        "startedAt": "2026-09-10T10:00:00Z",
+        "finishedAt": "2026-09-10T10:25:00Z"
+      },
+      {
+        "id": "cat-nb-sofia-scorm",
+        "tenantId": "ten-nb",
+        "contentItemId": "cnt-nb-scorm-lab",
+        "learnerId": "lrn-nb-sofia",
+        "registration": "22222222-2222-4222-8222-000000000003",
+        "status": "incomplete",
+        "scoreBps": null,
+        "timeSpentSeconds": 420,
+        "startedAt": "2026-09-11T10:00:00Z",
+        "finishedAt": null
+      },
+      {
+        "id": "cat-ax-vijay-cmi5",
+        "tenantId": "ten-ax",
+        "contentItemId": "cnt-ax-cmi5-drill",
+        "learnerId": "lrn-ax-vijay",
+        "registration": "22222222-2222-4222-8222-000000000004",
+        "status": "failed",
+        "scoreBps": 4500,
+        "timeSpentSeconds": 960,
+        "startedAt": "2026-09-18T10:00:00Z",
+        "finishedAt": "2026-09-18T10:16:00Z"
+      },
+      {
+        "id": "cat-hm-ethan-audio",
+        "tenantId": "ten-hm",
+        "contentItemId": "cnt-hm-ear-audio",
+        "learnerId": "lrn-hm-ethan",
+        "registration": "22222222-2222-4222-8222-000000000005",
+        "status": "completed",
+        "scoreBps": null,
+        "timeSpentSeconds": 240,
+        "startedAt": "2026-06-12T10:00:00Z",
+        "finishedAt": "2026-06-12T10:04:00Z"
+      }
+    ],
+    "assignments": [
+      {
+        "id": "asg-ls-story-photo",
+        "tenantId": "ten-ls",
+        "courseSpaceId": "csp-ls-story",
+        "title": "Story Picture Show-and-Tell",
+        "instructions": "Complete and submit: Story Picture Show-and-Tell.",
+        "outcomeIds": [
+          "out-ls-lang-1"
+        ],
+        "assessmentId": null,
+        "rubricId": null,
+        "maxMarks": null,
+        "submissionKinds": [
+          "photo",
+          "audio"
+        ],
+        "openAt": "2026-07-06T04:00:00Z",
+        "dueAt": "2026-07-13T12:00:00Z",
+        "lateUntil": null,
+        "groupWork": false,
+        "peerReview": null,
+        "originalityCheck": false,
+        "status": "published",
+        "createdByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asg-rv-frac-practice",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "title": "Equivalent Fractions Set",
+        "instructions": "Complete and submit: Equivalent Fractions Set.",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "assessmentId": "asm-rv-1",
+        "rubricId": "rub-rv",
+        "maxMarks": 20,
+        "submissionKinds": [
+          "text",
+          "file",
+          "photo"
+        ],
+        "openAt": "2026-09-14T08:00:00Z",
+        "dueAt": "2026-09-25T16:00:00Z",
+        "lateUntil": "2026-09-28T16:00:00Z",
+        "groupWork": false,
+        "peerReview": null,
+        "originalityCheck": false,
+        "status": "published",
+        "createdByStaffProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asg-rv-essay-peer",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y9-eng",
+        "title": "Argumentative Essay & Peer Review",
+        "instructions": "Complete and submit: Argumentative Essay & Peer Review.",
+        "outcomeIds": [
+          "out-rv-eng-9-1"
+        ],
+        "assessmentId": "asm-rv-2",
+        "rubricId": "rub-rv",
+        "maxMarks": 30,
+        "submissionKinds": [
+          "text",
+          "file"
+        ],
+        "openAt": "2026-09-07T08:00:00Z",
+        "dueAt": "2026-09-18T16:00:00Z",
+        "lateUntil": "2026-09-20T16:00:00Z",
+        "groupWork": false,
+        "peerReview": {
+          "reviewsPerSubmission": 1,
+          "anonymous": true,
+          "dueAt": "2026-09-25T16:00:00Z"
+        },
+        "originalityCheck": false,
+        "status": "closed",
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asg-nb-algo-lab",
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "title": "Modular Control-Flow Lab Report",
+        "instructions": "Complete and submit: Modular Control-Flow Lab Report.",
+        "outcomeIds": [
+          "out-nb-co-1",
+          "out-nb-co-2"
+        ],
+        "assessmentId": "asm-nb-1",
+        "rubricId": "rub-nb",
+        "maxMarks": 50,
+        "submissionKinds": [
+          "text",
+          "file",
+          "link"
+        ],
+        "openAt": "2026-09-04T13:00:00Z",
+        "dueAt": "2026-09-24T16:00:00Z",
+        "lateUntil": "2026-09-27T16:00:00Z",
+        "groupWork": true,
+        "peerReview": null,
+        "originalityCheck": true,
+        "status": "published",
+        "createdByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asg-ax-quad-sheet",
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "title": "Quadratic Roots Solutions",
+        "instructions": "Complete and submit: Quadratic Roots Solutions.",
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ],
+        "assessmentId": null,
+        "rubricId": null,
+        "maxMarks": 25,
+        "submissionKinds": [
+          "file",
+          "photo"
+        ],
+        "openAt": "2026-09-22T04:00:00Z",
+        "dueAt": "2026-09-29T14:00:00Z",
+        "lateUntil": null,
+        "groupWork": false,
+        "peerReview": null,
+        "originalityCheck": false,
+        "status": "draft",
+        "createdByStaffProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asg-hm-scale-rec",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-piano",
+        "title": "Major Scales Tempo Recording",
+        "instructions": "Complete and submit: Major Scales Tempo Recording.",
+        "outcomeIds": [
+          "out-hm-grade-1"
+        ],
+        "assessmentId": "asm-hm-1",
+        "rubricId": "rub-hm",
+        "maxMarks": 10,
+        "submissionKinds": [
+          "audio"
+        ],
+        "openAt": "2026-06-01T01:00:00Z",
+        "dueAt": "2026-06-15T12:00:00Z",
+        "lateUntil": "2026-06-18T12:00:00Z",
+        "groupWork": false,
+        "peerReview": null,
+        "originalityCheck": false,
+        "status": "archived",
+        "createdByStaffProfileId": "rp-hm-daniel-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "assignmentSubmissions": [
+      {
+        "id": "asb-ls-kavya-photo",
+        "tenantId": "ten-ls",
+        "assignmentId": "asg-ls-story-photo",
+        "learnerId": "lrn-ls-kavya",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "submitted",
+        "text": null,
+        "files": [
+          {
+            "fileName": "story-drawing.jpg",
+            "contentType": "image/jpeg",
+            "sizeBytes": 245000
+          }
+        ],
+        "linkUrl": null,
+        "submittedAt": "2026-07-10T06:00:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000001",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-rv-mia-frac",
+        "tenantId": "ten-rv",
+        "assignmentId": "asg-rv-frac-practice",
+        "learnerId": "lrn-rv-mia",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "returned",
+        "text": "1/2 = 2/4 = 4/8; 1/4 + 1/2 = 3/4.",
+        "files": [
+          {
+            "fileName": "fraction-steps.pdf",
+            "contentType": "application/pdf",
+            "sizeBytes": 82400
+          }
+        ],
+        "linkUrl": null,
+        "submittedAt": "2026-09-16T15:10:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000002",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-rv-ella-essay",
+        "tenantId": "ten-rv",
+        "assignmentId": "asg-rv-essay-peer",
+        "learnerId": "lrn-rv-ella",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "returned",
+        "text": "Local energy storage aids microgrids.",
+        "files": [
+          {
+            "fileName": "grid-argument.pdf",
+            "contentType": "application/pdf",
+            "sizeBytes": 118000
+          }
+        ],
+        "linkUrl": null,
+        "submittedAt": "2026-09-17T14:30:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000003",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-rv-oliver-essay",
+        "tenantId": "ten-rv",
+        "assignmentId": "asg-rv-essay-peer",
+        "learnerId": "lrn-rv-oliver",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "late",
+        "text": "Public libraries remain vital study spaces.",
+        "files": [],
+        "linkUrl": null,
+        "submittedAt": "2026-09-19T11:20:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000004",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-nb-jordan-lab",
+        "tenantId": "ten-nb",
+        "assignmentId": "asg-nb-algo-lab",
+        "learnerId": "lrn-nb-jordan",
+        "groupLearnerIds": [
+          "lrn-nb-sofia"
+        ],
+        "attempt": 1,
+        "status": "returned",
+        "text": "Loop invariant proofs attached.",
+        "files": [
+          {
+            "fileName": "cs101-lab-report.pdf",
+            "contentType": "application/pdf",
+            "sizeBytes": 312000
+          }
+        ],
+        "linkUrl": "https://repos.example.edu/cs101/lab-one",
+        "submittedAt": "2026-09-14T18:45:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000005",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-nb-aiden-lab",
+        "tenantId": "ten-nb",
+        "assignmentId": "asg-nb-algo-lab",
+        "learnerId": "lrn-nb-aiden",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "resubmission_requested",
+        "text": "Initial loop draft without edge-case tests.",
+        "files": [],
+        "linkUrl": null,
+        "submittedAt": "2026-09-15T16:00:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000006",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-hm-ethan-scale",
+        "tenantId": "ten-hm",
+        "assignmentId": "asg-hm-scale-rec",
+        "learnerId": "lrn-hm-ethan",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "returned",
+        "text": null,
+        "files": [
+          {
+            "fileName": "c-major-scale.mp3",
+            "contentType": "audio/mpeg",
+            "sizeBytes": 1420000
+          }
+        ],
+        "linkUrl": null,
+        "submittedAt": "2026-06-12T08:00:00Z",
+        "clientId": "33333333-3333-4333-8333-000000000007",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asb-hm-chloe-draft",
+        "tenantId": "ten-hm",
+        "assignmentId": "asg-hm-scale-rec",
+        "learnerId": "lrn-hm-chloe",
+        "groupLearnerIds": [],
+        "attempt": 1,
+        "status": "draft",
+        "text": null,
+        "files": [],
+        "linkUrl": null,
+        "submittedAt": null,
+        "clientId": "33333333-3333-4333-8333-000000000008",
+        "deviceId": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "submissionFeedback": [
+      {
+        "id": "sfb-rv-mia-frac",
+        "tenantId": "ten-rv",
+        "submissionId": "asb-rv-mia-frac",
+        "marks": 18,
+        "rubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 3
+        },
+        "comment": "Clear steps.",
+        "markedByStaffProfileId": "rp-rv-amira-staff",
+        "markedAt": "2026-09-17T10:00:00Z",
+        "releasedAt": "2026-09-17T12:00:00Z"
+      },
+      {
+        "id": "sfb-rv-ella-essay",
+        "tenantId": "ten-rv",
+        "submissionId": "asb-rv-ella-essay",
+        "marks": 26,
+        "rubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 2
+        },
+        "comment": "Good thesis.",
+        "markedByStaffProfileId": "rp-rv-tom-staff",
+        "markedAt": "2026-09-18T17:00:00Z",
+        "releasedAt": "2026-09-19T09:00:00Z"
+      },
+      {
+        "id": "sfb-nb-jordan-lab",
+        "tenantId": "ten-nb",
+        "submissionId": "asb-nb-jordan-lab",
+        "marks": 46,
+        "rubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 3
+        },
+        "comment": "Solid proofs.",
+        "markedByStaffProfileId": "rp-nb-elena-staff",
+        "markedAt": "2026-09-15T15:00:00Z",
+        "releasedAt": "2026-09-15T16:00:00Z"
+      },
+      {
+        "id": "sfb-nb-aiden-lab",
+        "tenantId": "ten-nb",
+        "submissionId": "asb-nb-aiden-lab",
+        "marks": null,
+        "rubricScores": {
+          "UNDERSTANDING": 2,
+          "EXECUTION": 1
+        },
+        "comment": "Add tests.",
+        "markedByStaffProfileId": "rp-nb-elena-staff",
+        "markedAt": "2026-09-16T14:00:00Z",
+        "releasedAt": "2026-09-16T15:00:00Z"
+      },
+      {
+        "id": "sfb-hm-ethan-scale",
+        "tenantId": "ten-hm",
+        "submissionId": "asb-hm-ethan-scale",
+        "marks": 9,
+        "rubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 3
+        },
+        "comment": "Even tempo.",
+        "markedByStaffProfileId": "rp-hm-daniel-staff",
+        "markedAt": "2026-06-13T09:00:00Z",
+        "releasedAt": "2026-06-13T10:00:00Z"
+      }
+    ],
+    "aiMarkingSuggestions": [
+      {
+        "id": "ams-rv-mia-accepted",
+        "tenantId": "ten-rv",
+        "submissionId": "asb-rv-mia-frac",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "suggestedMarks": 18,
+        "suggestedRubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 3
+        },
+        "reasons": [
+          "Matches key."
+        ],
+        "createdAt": "2026-09-16T16:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-amira-staff",
+        "decidedAt": "2026-09-17T10:00:00Z"
+      },
+      {
+        "id": "ams-rv-ella-edited",
+        "tenantId": "ten-rv",
+        "submissionId": "asb-rv-ella-essay",
+        "aiGenerated": true,
+        "tier": "reasoning",
+        "suggestedMarks": 23.5,
+        "suggestedRubricScores": {
+          "UNDERSTANDING": 2,
+          "EXECUTION": 2
+        },
+        "reasons": [
+          "Brief."
+        ],
+        "createdAt": "2026-09-17T15:00:00Z",
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "decidedAt": "2026-09-18T17:00:00Z"
+      },
+      {
+        "id": "ams-nb-jordan-rejected",
+        "tenantId": "ten-nb",
+        "submissionId": "asb-nb-jordan-lab",
+        "aiGenerated": true,
+        "tier": "reasoning",
+        "suggestedMarks": 38,
+        "suggestedRubricScores": {
+          "UNDERSTANDING": 2,
+          "EXECUTION": 2
+        },
+        "reasons": [
+          "Unread."
+        ],
+        "createdAt": "2026-09-14T19:00:00Z",
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-09-15T15:00:00Z"
+      },
+      {
+        "id": "ams-rv-oliver-pending",
+        "tenantId": "ten-rv",
+        "submissionId": "asb-rv-oliver-essay",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "suggestedMarks": 21,
+        "suggestedRubricScores": {
+          "UNDERSTANDING": 2,
+          "EXECUTION": 2
+        },
+        "reasons": [
+          "Cite."
+        ],
+        "createdAt": "2026-09-19T12:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      }
+    ],
+    "peerReviews": [
+      {
+        "id": "prw-rv-oliver-ella",
+        "tenantId": "ten-rv",
+        "assignmentId": "asg-rv-essay-peer",
+        "submissionId": "asb-rv-ella-essay",
+        "reviewerLearnerId": "lrn-rv-oliver",
+        "anonymous": true,
+        "status": "submitted",
+        "rubricScores": {
+          "UNDERSTANDING": 3,
+          "EXECUTION": 2
+        },
+        "comment": "Clear thesis; add counter.",
+        "submittedAt": "2026-09-21T10:30:00Z"
+      },
+      {
+        "id": "prw-rv-ella-oliver",
+        "tenantId": "ten-rv",
+        "assignmentId": "asg-rv-essay-peer",
+        "submissionId": "asb-rv-oliver-essay",
+        "reviewerLearnerId": "lrn-rv-ella",
+        "anonymous": true,
+        "status": "assigned",
+        "rubricScores": null,
+        "comment": null,
+        "submittedAt": null
+      }
+    ],
+    "originalitySignals": [
+      {
+        "id": "ors-nb-jordan-ready",
+        "tenantId": "ten-nb",
+        "submissionId": "asb-nb-jordan-lab",
+        "provider": "demo_similarity",
+        "status": "ready",
+        "similarityBps": 820,
+        "externalId": "sim-demo-nb-001",
+        "checkedAt": "2026-09-14T19:05:00Z"
+      },
+      {
+        "id": "ors-nb-aiden-pending",
+        "tenantId": "ten-nb",
+        "submissionId": "asb-nb-aiden-lab",
+        "provider": "demo_similarity",
+        "status": "pending",
+        "similarityBps": null,
+        "externalId": "sim-demo-nb-002",
+        "checkedAt": null
+      }
+    ],
+    "questionBanks": [
+      {
+        "id": "qbk-rv-math",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "code": "RV-MATH",
+        "name": "Riverside Maths",
+        "subjectIds": [
+          "sub-rv-maths"
+        ],
+        "editorStaffProfileIds": [
+          "rp-rv-amira-staff",
+          "rp-rv-tom-staff"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qbk-nb-cs",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-CS",
+        "name": "Northbridge CS",
+        "subjectIds": [
+          "sub-nb-programming",
+          "sub-nb-databases"
+        ],
+        "editorStaffProfileIds": [
+          "rp-nb-elena-staff",
+          "rp-nb-marcus-staff"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qbk-ax-stem",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-STEM",
+        "name": "Apex STEM Bank",
+        "subjectIds": [
+          "sub-ax-algebra",
+          "sub-ax-mechanics"
+        ],
+        "editorStaffProfileIds": [
+          "rp-ax-meena-staff",
+          "rp-ax-suresh-staff"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qbk-hm-music",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-MUS",
+        "name": "Harmony Theory",
+        "subjectIds": [
+          "sub-hm-theory",
+          "sub-hm-ear-training"
+        ],
+        "editorStaffProfileIds": [
+          "rp-hm-daniel-staff",
+          "rp-hm-priya-staff"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "questionItems": [
+      {
+        "id": "qit-rv-frac-choice",
+        "tenantId": "ten-rv",
+        "bankId": "qbk-rv-math",
+        "kind": "single_choice",
+        "stem": "Which fraction equals 1/2?",
+        "language": "en-GB",
+        "options": [
+          {
+            "id": "A",
+            "text": "2/4",
+            "correct": true
+          },
+          {
+            "id": "B",
+            "text": "2/3",
+            "correct": false
+          },
+          {
+            "id": "C",
+            "text": "3/5",
+            "correct": false
+          },
+          {
+            "id": "D",
+            "text": "1/3",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 2,
+        "negativePoints": 0,
+        "difficulty": "easy",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "qtiIdentifier": "qti-qit-rv-frac-choice",
+        "explanation": "Multiply top and bottom of 1/2 by 2 to get 2/4.",
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-rv-frac-tf",
+        "tenantId": "ten-rv",
+        "bankId": "qbk-rv-math",
+        "kind": "true_false",
+        "stem": "3/6 and 4/8 equal the same value.",
+        "language": "en-GB",
+        "options": [
+          {
+            "id": "T",
+            "text": "True",
+            "correct": true
+          },
+          {
+            "id": "F",
+            "text": "False",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 1,
+        "negativePoints": 0,
+        "difficulty": "easy",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "qtiIdentifier": "qti-qit-rv-frac-tf",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-rv-frac-order",
+        "tenantId": "ten-rv",
+        "bankId": "qbk-rv-math",
+        "kind": "order",
+        "stem": "Order fractions smallest to largest.",
+        "language": "en-GB",
+        "options": [
+          {
+            "id": "O1",
+            "text": "1/4",
+            "correct": false
+          },
+          {
+            "id": "O2",
+            "text": "1/2",
+            "correct": false
+          },
+          {
+            "id": "O3",
+            "text": "3/4",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 3,
+        "negativePoints": 0,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-rv-math-5-1"
+        ],
+        "qtiIdentifier": "qti-qit-rv-frac-order",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-rv-alg-ai-review",
+        "tenantId": "ten-rv",
+        "bankId": "qbk-rv-math",
+        "kind": "short_text",
+        "stem": "Name m in y = mx + c.",
+        "language": "en-GB",
+        "options": [],
+        "acceptedAnswers": [
+          "gradient",
+          "slope"
+        ],
+        "numericAnswer": null,
+        "maxPoints": 2,
+        "negativePoints": 0,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-rv-math-9-1"
+        ],
+        "qtiIdentifier": "qti-qit-rv-alg-ai-review",
+        "explanation": null,
+        "source": "ai_generated",
+        "status": "in_review",
+        "version": 1,
+        "createdByProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-nb-loop-multi",
+        "tenantId": "ten-nb",
+        "bankId": "qbk-nb-cs",
+        "kind": "multiple_choice",
+        "stem": "Loop invariant properties?",
+        "language": "en-US",
+        "options": [
+          {
+            "id": "A",
+            "text": "Holds first",
+            "correct": true
+          },
+          {
+            "id": "B",
+            "text": "Preserved",
+            "correct": true
+          },
+          {
+            "id": "C",
+            "text": "Alters index",
+            "correct": false
+          },
+          {
+            "id": "D",
+            "text": "Uses recursion",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 4,
+        "negativePoints": 0,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-nb-co-1"
+        ],
+        "qtiIdentifier": "qti-qit-nb-loop-multi",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-nb-test-essay",
+        "tenantId": "ten-nb",
+        "bankId": "qbk-nb-cs",
+        "kind": "essay",
+        "stem": "How do boundary tests catch loop bugs?",
+        "language": "en-US",
+        "options": [],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 10,
+        "negativePoints": 0,
+        "difficulty": "hard",
+        "outcomeIds": [
+          "out-nb-co-2"
+        ],
+        "qtiIdentifier": "qti-qit-nb-test-essay",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-ax-quad-mcq",
+        "tenantId": "ten-ax",
+        "bankId": "qbk-ax-stem",
+        "kind": "single_choice",
+        "stem": "Discriminant of x^2-5x+6=0?",
+        "language": "en-IN",
+        "options": [
+          {
+            "id": "A",
+            "text": "1",
+            "correct": true
+          },
+          {
+            "id": "B",
+            "text": "25",
+            "correct": false
+          },
+          {
+            "id": "C",
+            "text": "-1",
+            "correct": false
+          },
+          {
+            "id": "D",
+            "text": "49",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 4,
+        "negativePoints": 1,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ],
+        "qtiIdentifier": "qti-qit-ax-quad-mcq",
+        "explanation": "b^2 - 4ac = 25 - 24 = 1.",
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-ax-quad-numeric",
+        "tenantId": "ten-ax",
+        "bankId": "qbk-ax-stem",
+        "kind": "numeric",
+        "stem": "Sum of roots of 2x^2-10x+8=0?",
+        "language": "en-IN",
+        "options": [],
+        "acceptedAnswers": [],
+        "numericAnswer": {
+          "value": 5,
+          "tolerance": 0.01
+        },
+        "maxPoints": 4,
+        "negativePoints": 1,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-ax-alg-1"
+        ],
+        "qtiIdentifier": "qti-qit-ax-quad-numeric",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-ax-mech-mcq",
+        "tenantId": "ten-ax",
+        "bankId": "qbk-ax-stem",
+        "kind": "single_choice",
+        "stem": "a=2 m/s^2 from rest for 5 s?",
+        "language": "en-IN",
+        "options": [
+          {
+            "id": "A",
+            "text": "5 m/s",
+            "correct": false
+          },
+          {
+            "id": "B",
+            "text": "10 m/s",
+            "correct": true
+          },
+          {
+            "id": "C",
+            "text": "20 m/s",
+            "correct": false
+          },
+          {
+            "id": "D",
+            "text": "25 m/s",
+            "correct": false
+          }
+        ],
+        "acceptedAnswers": [],
+        "numericAnswer": null,
+        "maxPoints": 4,
+        "negativePoints": 1,
+        "difficulty": "medium",
+        "outcomeIds": [
+          "out-ax-mech-1"
+        ],
+        "qtiIdentifier": "qti-qit-ax-mech-mcq",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-ax-suresh-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "qit-hm-key-short",
+        "tenantId": "ten-hm",
+        "bankId": "qbk-hm-music",
+        "kind": "short_text",
+        "stem": "Major key with one sharp?",
+        "language": "en-SG",
+        "options": [],
+        "acceptedAnswers": [
+          "G major",
+          "G"
+        ],
+        "numericAnswer": null,
+        "maxPoints": 2,
+        "negativePoints": 0,
+        "difficulty": "easy",
+        "outcomeIds": [
+          "out-hm-grade-3"
+        ],
+        "qtiIdentifier": "qti-qit-hm-key-short",
+        "explanation": null,
+        "source": "manual",
+        "status": "approved",
+        "version": 1,
+        "createdByProfileId": "rp-hm-priya-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "onlineTests": [
+      {
+        "id": "tst-rv-frac-quiz",
+        "tenantId": "ten-rv",
+        "courseSpaceId": "csp-rv-y5-math",
+        "assessmentId": null,
+        "title": "Fractions Practice",
+        "mode": "practice",
+        "sections": [
+          {
+            "id": "tsc-rv-frac-fixed",
+            "title": "Core Fractions",
+            "itemIds": [
+              "qit-rv-frac-choice",
+              "qit-rv-frac-tf",
+              "qit-rv-frac-order"
+            ],
+            "pool": null
+          }
+        ],
+        "timeLimitMinutes": 20,
+        "opensAt": "2026-09-14T08:00:00Z",
+        "closesAt": "2026-09-28T16:00:00Z",
+        "attemptsAllowed": null,
+        "shuffleOptions": true,
+        "showResults": "immediately",
+        "passMarkBps": 6000,
+        "proctored": false,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "tst-nb-cs-midterm",
+        "tenantId": "ten-nb",
+        "courseSpaceId": "csp-nb-cs101",
+        "assessmentId": "asm-nb-1",
+        "title": "CS101 Midterm",
+        "mode": "graded",
+        "sections": [
+          {
+            "id": "tsc-nb-cs-fixed",
+            "title": "Theory & Design",
+            "itemIds": [
+              "qit-nb-loop-multi",
+              "qit-nb-test-essay"
+            ],
+            "pool": null
+          }
+        ],
+        "timeLimitMinutes": 45,
+        "opensAt": "2026-09-10T13:00:00Z",
+        "closesAt": "2026-09-16T22:00:00Z",
+        "attemptsAllowed": 1,
+        "shuffleOptions": true,
+        "showResults": "manual",
+        "passMarkBps": 7000,
+        "proctored": true,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "tst-ax-mock",
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "assessmentId": "asm-ax-1",
+        "title": "STEM Timed Mock 1",
+        "mode": "graded",
+        "sections": [
+          {
+            "id": "tsc-ax-mock-alg",
+            "title": "Section A — Quadratics",
+            "itemIds": [
+              "qit-ax-quad-mcq",
+              "qit-ax-quad-numeric"
+            ],
+            "pool": null
+          },
+          {
+            "id": "tsc-ax-mock-pool",
+            "title": "Section B — Mechanics",
+            "itemIds": [],
+            "pool": {
+              "bankIds": [
+                "qbk-ax-stem"
+              ],
+              "outcomeIds": [
+                "out-ax-mech-1"
+              ],
+              "itemCount": 1
+            }
+          }
+        ],
+        "timeLimitMinutes": 60,
+        "opensAt": "2026-09-15T04:00:00Z",
+        "closesAt": "2026-09-30T15:00:00Z",
+        "attemptsAllowed": 2,
+        "shuffleOptions": true,
+        "showResults": "after_close",
+        "passMarkBps": 7000,
+        "proctored": true,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "tst-ax-adaptive",
+        "tenantId": "ten-ax",
+        "courseSpaceId": "csp-ax-algebra",
+        "assessmentId": null,
+        "title": "Adaptive Diagnostic",
+        "mode": "adaptive",
+        "sections": [
+          {
+            "id": "tsc-ax-adapt-pool",
+            "title": "Adaptive Pool",
+            "itemIds": [],
+            "pool": {
+              "bankIds": [
+                "qbk-ax-stem"
+              ],
+              "outcomeIds": [
+                "out-ax-alg-1",
+                "out-ax-mech-1"
+              ],
+              "itemCount": 3
+            }
+          }
+        ],
+        "timeLimitMinutes": 30,
+        "opensAt": "2026-10-05T04:00:00Z",
+        "closesAt": "2026-10-20T15:00:00Z",
+        "attemptsAllowed": 3,
+        "shuffleOptions": true,
+        "showResults": "immediately",
+        "passMarkBps": 6500,
+        "proctored": false,
+        "status": "scheduled",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "tst-hm-theory-check",
+        "tenantId": "ten-hm",
+        "courseSpaceId": "csp-hm-sight-read",
+        "assessmentId": null,
+        "title": "Key Self-Check",
+        "mode": "practice",
+        "sections": [
+          {
+            "id": "tsc-hm-theory-fixed",
+            "title": "Major Keys",
+            "itemIds": [
+              "qit-hm-key-short"
+            ],
+            "pool": null
+          }
+        ],
+        "timeLimitMinutes": 15,
+        "opensAt": "2026-06-01T01:00:00Z",
+        "closesAt": "2026-12-15T12:00:00Z",
+        "attemptsAllowed": null,
+        "shuffleOptions": false,
+        "showResults": "immediately",
+        "passMarkBps": 5000,
+        "proctored": false,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "testAttempts": [
+      {
+        "id": "tat-rv-mia-practice",
+        "tenantId": "ten-rv",
+        "testId": "tst-rv-frac-quiz",
+        "learnerId": "lrn-rv-mia",
+        "attemptNumber": 1,
+        "status": "released",
+        "startedAt": "2026-09-16T09:00:00Z",
+        "submittedAt": "2026-09-16T09:44:00Z",
+        "scorePoints": 6,
+        "maxPoints": 6,
+        "clientId": "44444444-4444-4444-8444-000000000001",
+        "deviceId": null
+      },
+      {
+        "id": "tat-nb-jordan-mid",
+        "tenantId": "ten-nb",
+        "testId": "tst-nb-cs-midterm",
+        "learnerId": "lrn-nb-jordan",
+        "attemptNumber": 1,
+        "status": "marked",
+        "startedAt": "2026-09-12T14:00:00Z",
+        "submittedAt": "2026-09-12T14:38:00Z",
+        "scorePoints": 13,
+        "maxPoints": 14,
+        "clientId": "44444444-4444-4444-8444-000000000002",
+        "deviceId": null
+      },
+      {
+        "id": "tat-nb-sofia-mid",
+        "tenantId": "ten-nb",
+        "testId": "tst-nb-cs-midterm",
+        "learnerId": "lrn-nb-sofia",
+        "attemptNumber": 1,
+        "status": "submitted",
+        "startedAt": "2026-09-12T14:00:00Z",
+        "submittedAt": "2026-09-12T14:42:00Z",
+        "scorePoints": null,
+        "maxPoints": 14,
+        "clientId": "44444444-4444-4444-8444-000000000003",
+        "deviceId": null
+      },
+      {
+        "id": "tat-ax-vijay-mock",
+        "tenantId": "ten-ax",
+        "testId": "tst-ax-mock",
+        "learnerId": "lrn-ax-vijay",
+        "attemptNumber": 1,
+        "status": "released",
+        "startedAt": "2026-09-16T05:00:00Z",
+        "submittedAt": "2026-09-16T05:52:00Z",
+        "scorePoints": 3,
+        "maxPoints": 12,
+        "clientId": "44444444-4444-4444-8444-000000000004",
+        "deviceId": null
+      },
+      {
+        "id": "tat-ax-divya-mock",
+        "tenantId": "ten-ax",
+        "testId": "tst-ax-mock",
+        "learnerId": "lrn-ax-divya",
+        "attemptNumber": 1,
+        "status": "auto_submitted",
+        "startedAt": "2026-09-17T05:00:00Z",
+        "submittedAt": "2026-09-17T06:00:00Z",
+        "scorePoints": -2,
+        "maxPoints": 12,
+        "clientId": "44444444-4444-4444-8444-000000000005",
+        "deviceId": null
+      },
+      {
+        "id": "tat-hm-rachel-theory",
+        "tenantId": "ten-hm",
+        "testId": "tst-hm-theory-check",
+        "learnerId": "lrn-hm-rachel",
+        "attemptNumber": 1,
+        "status": "in_progress",
+        "startedAt": "2026-06-15T06:00:00Z",
+        "submittedAt": null,
+        "scorePoints": null,
+        "maxPoints": 2,
+        "clientId": "44444444-4444-4444-8444-000000000006",
+        "deviceId": null
+      }
+    ],
+    "testResponses": [
+      {
+        "id": "trp-rv-mia-choice",
+        "tenantId": "ten-rv",
+        "attemptId": "tat-rv-mia-practice",
+        "itemId": "qit-rv-frac-choice",
+        "selectedOptionIds": [
+          "A"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 2,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-16T09:33:00Z"
+      },
+      {
+        "id": "trp-rv-mia-tf",
+        "tenantId": "ten-rv",
+        "attemptId": "tat-rv-mia-practice",
+        "itemId": "qit-rv-frac-tf",
+        "selectedOptionIds": [
+          "T"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 1,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-16T09:36:00Z"
+      },
+      {
+        "id": "trp-rv-mia-order",
+        "tenantId": "ten-rv",
+        "attemptId": "tat-rv-mia-practice",
+        "itemId": "qit-rv-frac-order",
+        "selectedOptionIds": [
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 3,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-16T09:41:00Z"
+      },
+      {
+        "id": "trp-nb-jordan-multi",
+        "tenantId": "ten-nb",
+        "attemptId": "tat-nb-jordan-mid",
+        "itemId": "qit-nb-loop-multi",
+        "selectedOptionIds": [
+          "A",
+          "B"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 4,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-12T14:12:00Z"
+      },
+      {
+        "id": "trp-nb-jordan-essay",
+        "tenantId": "ten-nb",
+        "attemptId": "tat-nb-jordan-mid",
+        "itemId": "qit-nb-test-essay",
+        "selectedOptionIds": [],
+        "textAnswer": "Boundary inputs verify loop index bounds.",
+        "numericAnswer": null,
+        "autoScore": null,
+        "manualScore": 9,
+        "markedByStaffProfileId": "rp-nb-elena-staff",
+        "flagged": false,
+        "answeredAt": "2026-09-12T14:35:00Z"
+      },
+      {
+        "id": "trp-nb-sofia-multi",
+        "tenantId": "ten-nb",
+        "attemptId": "tat-nb-sofia-mid",
+        "itemId": "qit-nb-loop-multi",
+        "selectedOptionIds": [
+          "A",
+          "B"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 4,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-12T14:16:00Z"
+      },
+      {
+        "id": "trp-nb-sofia-essay",
+        "tenantId": "ten-nb",
+        "attemptId": "tat-nb-sofia-mid",
+        "itemId": "qit-nb-test-essay",
+        "selectedOptionIds": [],
+        "textAnswer": "Checks first and last loop iterations.",
+        "numericAnswer": null,
+        "autoScore": null,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": true,
+        "answeredAt": "2026-09-12T14:39:00Z"
+      },
+      {
+        "id": "trp-ax-vijay-quad",
+        "tenantId": "ten-ax",
+        "attemptId": "tat-ax-vijay-mock",
+        "itemId": "qit-ax-quad-mcq",
+        "selectedOptionIds": [
+          "A"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": 4,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-16T05:15:00Z"
+      },
+      {
+        "id": "trp-ax-vijay-num",
+        "tenantId": "ten-ax",
+        "attemptId": "tat-ax-vijay-mock",
+        "itemId": "qit-ax-quad-numeric",
+        "selectedOptionIds": [],
+        "textAnswer": null,
+        "numericAnswer": 4,
+        "autoScore": -1,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": true,
+        "answeredAt": "2026-09-16T05:32:00Z"
+      },
+      {
+        "id": "trp-ax-divya-quad",
+        "tenantId": "ten-ax",
+        "attemptId": "tat-ax-divya-mock",
+        "itemId": "qit-ax-quad-mcq",
+        "selectedOptionIds": [
+          "B"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": -1,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-17T05:20:00Z"
+      },
+      {
+        "id": "trp-ax-divya-mech",
+        "tenantId": "ten-ax",
+        "attemptId": "tat-ax-divya-mock",
+        "itemId": "qit-ax-mech-mcq",
+        "selectedOptionIds": [
+          "A"
+        ],
+        "textAnswer": null,
+        "numericAnswer": null,
+        "autoScore": -1,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-09-17T05:45:00Z"
+      },
+      {
+        "id": "trp-hm-rachel-short",
+        "tenantId": "ten-hm",
+        "attemptId": "tat-hm-rachel-theory",
+        "itemId": "qit-hm-key-short",
+        "selectedOptionIds": [],
+        "textAnswer": "G major",
+        "numericAnswer": null,
+        "autoScore": null,
+        "manualScore": null,
+        "markedByStaffProfileId": null,
+        "flagged": false,
+        "answeredAt": "2026-06-15T06:04:00Z"
+      }
+    ],
+    "itemStatistics": [
+      {
+        "tenantId": "ten-rv",
+        "itemId": "qit-rv-frac-choice",
+        "testId": "tst-rv-frac-quiz",
+        "responses": 24,
+        "facilityBps": 7500,
+        "discrimination": 0.42,
+        "optionCounts": {
+          "A": 18,
+          "B": 3,
+          "C": 2,
+          "D": 1
+        },
+        "computedAt": "2026-09-18T12:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "itemId": "qit-nb-loop-multi",
+        "testId": "tst-nb-cs-midterm",
+        "responses": 40,
+        "facilityBps": 6500,
+        "discrimination": 0.51,
+        "optionCounts": {
+          "A": 34,
+          "B": 30,
+          "C": 8,
+          "D": 4
+        },
+        "computedAt": "2026-09-17T12:00:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "itemId": "qit-ax-quad-mcq",
+        "testId": "tst-ax-mock",
+        "responses": 20,
+        "facilityBps": 6000,
+        "discrimination": 0.48,
+        "optionCounts": {
+          "A": 12,
+          "B": 5,
+          "C": 2,
+          "D": 1
+        },
+        "computedAt": "2026-09-18T12:00:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "itemId": "qit-ax-mech-mcq",
+        "testId": null,
+        "responses": 20,
+        "facilityBps": 5500,
+        "discrimination": 0.39,
+        "optionCounts": {
+          "A": 4,
+          "B": 11,
+          "C": 3,
+          "D": 2
+        },
+        "computedAt": "2026-09-18T12:00:00Z"
+      }
+    ]
+  }
 }

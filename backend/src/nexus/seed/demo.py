@@ -22,12 +22,14 @@ from nexus.core.vault import HttpVault, Vault, key_name
 from nexus.seed.modules import MODULE_TABLES_CHILD_FIRST, seed_modules, seed_shared
 from nexus.seed.rbac import RBAC_TABLES_CHILD_FIRST, seed_rbac
 from nexus.seed.stage3 import STAGE3_TABLES_CHILD_FIRST, Sealer, seed_stage3
+from nexus.seed.stage4 import STAGE4_TABLES_CHILD_FIRST, seed_stage4
 from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
-FIXTURES_VERSION = 16
+FIXTURES_VERSION = 17
 #: Delete order for `--reset` (children first).
 TABLES_CHILD_FIRST = (
+    *STAGE4_TABLES_CHILD_FIRST,
     *STAGE3_TABLES_CHILD_FIRST,
     *MODULE_TABLES_CHILD_FIRST,
     "vault_keys",
@@ -243,13 +245,13 @@ def seed(
 ) -> dict[str, int]:
     """Loads every demo tenant (one transaction each). Returns row counts per table.
 
-    With a key service (`vault`) the Stage 3 demo rows are written too, sealing personal columns (D85). The shared
-    test database is seeded without them, so module tests start from empty Stage 3 tables.
+    With a key service (`vault`) the Stage 3 and Stage 4 demo rows are written too, sealing personal columns (D85).
+    The shared test database is seeded without them, so module tests start from empty tables for those stages.
     """
     fixtures = data if data is not None else load_fixtures()
     engine = create_engine(url)
     sealer = Sealer(vault) if vault is not None else None
-    stage3: dict[str, int] = {}
+    stage_counts: dict[str, int] = {}
     try:
         with engine.begin() as conn:
             seed_shared(conn, fixtures)
@@ -263,8 +265,10 @@ def seed(
                 seed_modules(conn, fixtures, tenant["id"])
                 seed_audit(conn, fixtures, tenant["id"])
                 if sealer is not None:
-                    for table, count in seed_stage3(conn, fixtures, tenant["id"], sealer).items():
-                        stage3[table] = stage3.get(table, 0) + count
+                    stage3 = seed_stage3(conn, fixtures, tenant["id"], sealer)
+                    stage4 = seed_stage4(conn, fixtures.get("stage4", {}), tenant["id"], sealer)
+                    for table, count in (stage3 | stage4).items():
+                        stage_counts[table] = stage_counts.get(table, 0) + count
     finally:
         if sealer is not None:
             sealer.close()
@@ -283,7 +287,7 @@ def seed(
         "roles": len(fixtures["roles"]),
         "role_assignments": len(fixtures["roleAssignments"]),
         "entitlements": len(fixtures["entitlements"]),
-        **stage3,
+        **stage_counts,
     }
 
 
@@ -295,7 +299,7 @@ def main() -> None:
     settings = get_settings()
     if args.reset and settings.environment != "dev":
         sys.exit("--reset is only allowed with NEXUS_ENVIRONMENT=dev")
-    # Stage 3 rows are sealed through the configured key service (OpenBao in the dev stack, D85).
+    # Personal columns are sealed through the configured key service (OpenBao in the dev stack, D85).
     vault = HttpVault(settings, httpx2.AsyncClient(timeout=10.0))
     counts = seed(settings.migrate_database_url.get_secret_value(), reset=args.reset, vault=vault)
     print("seeded " + ", ".join(f"{n} {t}" for t, n in counts.items()))

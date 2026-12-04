@@ -1,8 +1,18 @@
 """The demo seed (D16) loads all five tenants from the exported mock fixtures, idempotently."""
 
-from sqlalchemy import create_engine, text
+from collections import Counter
+from hashlib import sha256
+from secrets import token_bytes, token_urlsafe
+from unittest.mock import AsyncMock
 
+from fastapi.testclient import TestClient
+from sqlalchemy import Connection, create_engine, text
+
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.vault import DataKey, Vault
 from nexus.seed.demo import load_fixtures, seed
+from nexus.seed.stage3 import STAGE3_TABLES, Row
+from nexus.seed.stage4 import STAGE4_TABLES
 from tests.db.conftest import DbUrls
 
 TABLES = {
@@ -69,3 +79,76 @@ def test_seeded_values_round_trip(test_db: DbUrls) -> None:
         engine.dispose()
     assert tuple(row) == ("ta-IN", ["ta-IN", "en-IN"], "Asia/Kolkata", "INR", [0])
     assert holiday == "பொங்கல்"
+
+
+def _stage4_rows(conn: Connection) -> dict[str, list[Row]]:
+    return {
+        table: list(
+            conn.scalars(text(f"SELECT to_jsonb(r) FROM {table} AS r ORDER BY to_jsonb(r)::text"))  # noqa: S608
+        )
+        for _, table in STAGE4_TABLES
+    }
+
+
+def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
+    tables = {table for _, table in (*STAGE3_TABLES, *STAGE4_TABLES)}
+    sealed = 0
+    for table, column in ENCRYPTED_COLUMNS:
+        if table in tables:
+            values = conn.scalars(
+                text(f'SELECT "{column}" FROM {table} WHERE "{column}" IS NOT NULL')  # noqa: S608
+            ).all()
+            assert all(value.startswith("v1:") for value in values), (table, column)
+            sealed += len(values)
+    assert sealed > 0
+
+
+def _staff_session(conn: Connection) -> str:
+    # Give the fictional Apex staff profile a session local to this test database.
+    secret = token_urlsafe(32)
+    token = f"ten-ax.ses-ax-karthik-1.{secret}"
+    conn.execute(
+        text(
+            "UPDATE sessions SET token_hash = :digest, expires_at = now() + interval '1 hour', last_seen_at = now() "
+            "WHERE id = 'ses-ax-karthik-1'"
+        ),
+        {"digest": sha256(secret.encode()).hexdigest()},
+    )
+    return token
+
+
+def _assert_staff_reads(client: TestClient) -> None:
+    for route, row_id in (
+        ("outcome-frameworks", "ofw-ax-exam-syllabus"),
+        ("course-spaces", "csp-ax-algebra"),
+        ("content-items", "cnt-ax-cmi5-drill"),
+        ("assignments", "asg-ax-quad-sheet"),
+        ("online-tests", "tst-ax-mock"),
+    ):
+        response = client.get(f"/api/v1/{route}")
+        assert response.status_code == 200, (route, response.text)
+        assert row_id in {row["id"] for row in response.json()["items"]}, route
+
+
+def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
+    fixtures = load_fixtures()["stage4"]
+    vault = AsyncMock(spec=Vault)
+    vault.data_key.side_effect = lambda _: DataKey(token_bytes(32), "vault:v1:seed-test-key", 1)
+    engine = create_engine(test_db.owner_url)
+    try:
+        seed(test_db.owner_url, vault=vault)
+        with engine.connect() as conn:
+            before = _stage4_rows(conn)
+            for key, table in STAGE4_TABLES:
+                assert Counter(row["tenant_id"] for row in before[table]) == Counter(
+                    row["tenantId"] for row in fixtures[key]
+                ), table
+            _assert_seeded_columns_are_sealed(conn)
+        seed(test_db.owner_url, vault=vault)
+        with engine.begin() as conn:
+            assert _stage4_rows(conn) == before
+            client.cookies.set("nexus_session", _staff_session(conn))
+        _assert_staff_reads(client)
+    finally:
+        engine.dispose()
+        seed(test_db.owner_url, reset=True)
