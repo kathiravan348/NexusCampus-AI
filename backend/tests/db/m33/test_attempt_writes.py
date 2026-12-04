@@ -37,7 +37,14 @@ P1, P2, P3, RV_Q = "m33-w-q-p1", "m33-w-q-p2", "m33-w-q-p3", "m33-w-q-rv"
 T_MAIN, T_ESSAY, T_AC, T_POOL, T_SHORT = "m33-w-t-main", "m33-w-t-essay", "m33-w-t-ac", "m33-w-t-pool", "m33-w-t-short"
 T_UNAPPROVED, T_SCHEDULED, T_FUTURE, T_DRAFT = "m33-w-t-unapp", "m33-w-t-sched", "m33-w-t-future", "m33-w-t-draft"
 T_INDRAFT, T_NOSPACE, T_RV = "m33-w-t-indraft", "m33-w-t-nospace", "m33-w-t-rv"
-SECRETS = ("SECRET_EXPLANATION", "SECRET_ACCEPT", '"correct"', "acceptedAnswers", "explanation", "9.81")
+SECRETS = (
+    "SECRET_EXPLANATION",
+    "SECRET_ACCEPT",
+    '"correct"',
+    "acceptedAnswers",
+    "explanation",
+    ":9.81",
+)  # ':' so a timestamp like 19.817Z never matches
 ITEM_KEYS = {"id", "kind", "stem", "language", "options", "maxPoints", "negativePoints"}
 DELIVERY_KEYS = {"attempt", "deadlineAt", "sections", "answers"}
 
