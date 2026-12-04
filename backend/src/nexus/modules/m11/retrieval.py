@@ -56,7 +56,7 @@ class BedrockEmbedder:
     aws_region: str
 
     async def embed(self, value: str) -> list[float]:  # pragma: no cover - needs AWS
-        import boto3  # type: ignore[import-not-found]
+        import boto3
 
         client = boto3.client("bedrock-runtime", region_name=self.aws_region)
         body = json.dumps({"texts": [value], "input_type": "search_query"})

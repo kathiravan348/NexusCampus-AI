@@ -95,7 +95,7 @@
 | NEX-305 | Build: DB + API for M38 inclusion support plans, goals, accommodations, sessions and goal progress — split from NEX-288 (D102) | D | done | Claude | 280, 288 |
 | NEX-306 | Fix: M29 delivery date follows the institution's date; date tests freeze the clock (D103) | D | done | Claude | 280, 279 |
 | NEX-289 | Build: DB + API for M91 media, consent and portfolios (metadata; files in NEX-307, D105) | D | done | Claude | 288, 305, 290 |
-| NEX-307 | Build: object storage foundation — SeaweedFS dev service, boto3 store, signed upload / fetch links (D126) | D | changes-requested | Codex | 289 |
+| NEX-307 | Build: object storage foundation — SeaweedFS dev service, boto3 store, signed upload / fetch links (D126) | D | ready-for-review | Codex | 289 |
 | NEX-327 | Build: M91 media upload (two steps) and signed file fetch; migration `0061_media_files` (D126) | D | planned | — | 307 |
 | NEX-328 | Build: M31 asset upload / fetch and M91 portfolio export files (signed links, D126) | D | draft | — | 327 |
 | NEX-329 | Upload contracts, mocks and screens for M31 assets and M91 media (browser strips photo EXIF before upload; frozen-contract change, D126) | B | draft | — | 327 |
