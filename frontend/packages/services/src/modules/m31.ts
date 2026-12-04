@@ -1,18 +1,23 @@
 import {
   ContentAssetSchema,
+  ContentAssetUploadSchema,
   ContentAttemptSchema,
   ContentItemSchema,
+  FileLinkSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type ContentAssetKind,
+  type ContentAssetUploadRequest,
   type ContentItem,
   type ContentLessonInput,
 } from "@nexus/contracts";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ApiRequestError } from "../client";
 import { queryKeys } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
-import { useScopedQuery } from "../query";
+import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
+import { postToSignedUpload, readBlobBytes, sha256Hex, stripImageMetadata } from "../upload";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const ContentItemPage = pageSchema(ContentItemSchema);
@@ -137,6 +142,93 @@ export function useUpdateContentLesson() {
       );
       await invalidate(item.id);
       return item;
+    },
+  });
+}
+
+const STRIPPED_IMAGE_TYPES: ReadonlySet<string> = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
+
+function requireOnline() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new Error("Connect to save");
+  }
+}
+
+export interface UploadContentAssetInput {
+  readonly file: Blob;
+  readonly kind: ContentAssetKind;
+  readonly fileName: string;
+  readonly contentType?: string;
+}
+
+/**
+ * Two-step online-only content asset upload (D126, D127): strips JPEG/PNG/WebP metadata in the browser
+ * before hashing (SVG, video, audio, PDF, ZIP and VTT stay untouched), initiates `POST /content-assets/uploads`,
+ * posts bytes directly to storage, completes, and refreshes content assets. Never queues files in the outbox.
+ */
+export function useUploadContentAsset() {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: UploadContentAssetInput) => {
+      if (!scope) throw new Error("Sign in before writing");
+      requireOnline();
+      const contentType = (input.contentType ?? input.file.type).trim();
+      const rawBytes = await readBlobBytes(input.file);
+      const bytes =
+        input.kind === "image" && STRIPPED_IMAGE_TYPES.has(contentType)
+          ? stripImageMetadata(rawBytes, contentType)
+          : rawBytes;
+      const sha256 = await sha256Hex(bytes);
+      const body: ContentAssetUploadRequest = {
+        kind: input.kind,
+        fileName: input.fileName,
+        contentType,
+        sizeBytes: bytes.byteLength,
+        sha256,
+      };
+      const initiated = await client.send(
+        "POST",
+        "/content-assets/uploads",
+        body,
+        ContentAssetUploadSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      const copy = new Uint8Array(bytes.byteLength);
+      copy.set(bytes);
+      await postToSignedUpload(initiated.upload, new Blob([copy], { type: contentType }));
+      const asset = await client.send(
+        "POST",
+        `/content-assets/${encodeURIComponent(initiated.contentAssetId)}/complete`,
+        undefined,
+        ContentAssetSchema,
+        { headers: idempotencyHeaders(globalThis.crypto.randomUUID()) },
+      );
+      await qc.invalidateQueries({ queryKey: queryKeys.m31.contentAssets(scope) });
+      return asset;
+    },
+  });
+}
+
+/** Requests a short-lived signed download link; never cached, stored or logged (D126). */
+export function useContentAssetFileLink() {
+  const { client, scope } = useServices();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    mutationFn: async (contentAssetId: string) => {
+      if (!scope) throw new Error("Sign in before reading");
+      return client.get(
+        `/content-assets/${encodeURIComponent(contentAssetId)}/file`,
+        FileLinkSchema,
+      );
     },
   });
 }
