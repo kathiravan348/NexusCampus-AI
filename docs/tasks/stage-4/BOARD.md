@@ -124,7 +124,7 @@
 | NEX-324 | Stage 4 demo seed (part 2): M34–M38, M46, M91 rows — split from NEX-298 (D122) | D | done | Codex | 298, 285–290, 305 |
 | NEX-325 | Stage 4 demo seed (part 3): M39–M45 rows — split from NEX-298 (D122) | D | done | Codex | 324, 295–297, 319–323 |
 | NEX-299 | Stage 4 contract parity (part 1): M29–M38, M46, M91 (D123) | D | done | Gemini | 298, 324 |
-| NEX-326 | Stage 4 contract parity (part 2): M39–M45 — split from NEX-299 (D123) | D | planned | — | 299, 325 |
+| NEX-326 | Stage 4 contract parity (part 2): M39–M45 — split from NEX-299 (D123) | D | ready-for-review | Gemini | 299, 325 |
 | NEX-300 | Stage 4 screens on real data (part 1): M29–M36 route parity and real-mode spec (D125) | C | planned | — | 299 |
 | NEX-301 | Stage 4 screens on real data (part 2): M37–M46, M91 route parity and real-mode spec (D125) | C | planned | — | 299, 326, 300, 293, 294, 313–317 |
 | NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 301 |
