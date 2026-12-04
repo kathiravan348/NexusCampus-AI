@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M42 higher-ed storage, NEX-297) · Migrations: product `0058_higher_ed`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M44 survey storage, NEX-321) · Migrations: product `0059_surveys`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -728,6 +728,29 @@ and store rows include the tenant ID. Money uses `bigint` minor units and a thre
 `nexus_app` can read all nine tables. It can update only the product status, publisher, update time and replay digests,
 the coupon active flag and replay digests, the order status and replay digests, and the conversion status.
 Buyer and payout e-mails follow the M12 e-mail check and are excluded from audits and logs. Store rows carry provider references.
+
+## Surveys and feedback (M44 — `0059_surveys`)
+
+Every table forces the `tenant_isolation` RLS policy. Institution, profile, person, class, course, and survey
+foreign keys include the tenant ID. Answer references also include the survey ID to keep answers and questions
+within the same survey. The application role reads every table and inserts only responses, answers, and
+answered markers. The write transaction locks the survey through `m44_lock_survey`, a function limited to the
+current tenant. Results are calculated from stored answers when requested.
+
+| Table | Columns and rules |
+|---|---|
+| `surveys` | Institution, title, kind, audience, anonymity, result minimum (3–50, at least 5 for anonymous and confidential surveys), open and close times, status, staff creator, and creation and update times. Faculty feedback requires a staff subject. Closing follows opening, and updates are at or after creation. |
+| `survey_questions` | Survey, position (1–50), prompt, required flag, type, and the type-specific rating scale, distinct choice options, or text limit. Each survey has at least one question. |
+| `survey_class_groups`, `survey_course_spaces` | Survey, position, and target class group or course space. Each list has at most 50 distinct targets. |
+| `survey_result_viewers` | Unique survey and staff profile pairs allowed to see faculty results and themes. |
+| `survey_responses` | Survey, client UUID, submission time, anonymity flag, optional respondent and device, and server-only replay metadata. Client UUIDs are unique per survey. Anonymous rows have a UTC midnight submission date, a ULID based on that date, and no respondent profile, device or request user ID. |
+| `survey_answers` | Response, survey, question, and position (1–50). A response has at least one answer, with one answer per question. Each answer fills exactly one of rating, distinct option indexes or text. |
+| `survey_answered_markers` | Unique tenant, survey and person triples. The marker has no timestamp or reference to a response. |
+| `theme_summaries`, `survey_themes` | Survey, optional question, AI flag and tier, summary, response count, and status. Publisher and publication time are required exactly when published. Each summary has 1–20 ordered themes with a label, mention count and sentiment. |
+
+The response audit targets the survey. Anonymous responses use a system actor. Their replay keys are blind
+indexes under the institution's tenant data key in OpenBao. Anonymous client UUID expiry after the retry window
+is a later worker task (D120).
 
 ## Demo data
 
