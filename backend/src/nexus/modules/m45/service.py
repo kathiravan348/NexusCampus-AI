@@ -1,16 +1,20 @@
 """M45 reads and credential visibility in the signed session's tenant."""
 
 from datetime import UTC, datetime
+from typing import Literal
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import Select, and_, func, or_, select
 
 from nexus.core.errors import ApiError
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
-from nexus.modules.m02.models import GuardianLink, Person
+from nexus.modules.m01.models import Institution
+from nexus.modules.m02.models import GuardianLink, Person, RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m45.models import CredentialHidden, CredentialRow, CredentialTemplate, IssuedCredential
 from nexus.modules.m45.schemas import CredentialTemplateOut, HiddenCredentialsOut, IssuedCredentialOut
+from nexus.modules.m91.models import Portfolio, PortfolioEntry
 
 READ = "m45.credential.read"
 ISSUE = "m45.credential.issue"
@@ -18,6 +22,49 @@ ISSUE = "m45.credential.issue"
 
 def _now() -> datetime:
     return datetime.now(UTC)
+
+
+async def active_profile(auth: Authorized, kind: Literal["staff", "learner"], now: datetime) -> str:
+    forbidden = ApiError(403, "forbidden", "Your role does not allow this.")
+    if kind == "staff" and not auth.grants.has(ISSUE):
+        raise forbidden
+    profiles = await auth.ctx.db.execute(
+        select(RoleProfile.id, RoleProfile.effective_from, RoleProfile.effective_to, Institution.time_zone)
+        .join(
+            Institution,
+            (Institution.id == RoleProfile.institution_id) & (Institution.tenant_id == RoleProfile.tenant_id),
+        )
+        .where(
+            RoleProfile.tenant_id == auth.ctx.tenant.tenant_id,
+            RoleProfile.person_id == auth.ctx.person_id,
+            RoleProfile.kind == kind,
+            RoleProfile.status == "active",
+        )
+        .order_by(RoleProfile.id)
+    )
+    for profile_id, starts, ends, zone in profiles:
+        today = now.astimezone(ZoneInfo(zone)).date()
+        if starts <= today and (ends is None or ends >= today):
+            return profile_id
+    raise forbidden
+
+
+async def owns_evidence(auth: Authorized, learner_id: str, entry_ids: list[str]) -> bool:
+    if not entry_ids:
+        return True
+    ids = await auth.ctx.db.scalars(
+        select(PortfolioEntry.id)
+        .join(
+            Portfolio,
+            (Portfolio.id == PortfolioEntry.portfolio_id) & (Portfolio.tenant_id == PortfolioEntry.tenant_id),
+        )
+        .where(
+            PortfolioEntry.tenant_id == auth.ctx.tenant.tenant_id,
+            Portfolio.learner_id == learner_id,
+            PortfolioEntry.id.in_(entry_ids),
+        )
+    )
+    return set(ids) == set(entry_ids)
 
 
 async def _page[Row: CredentialRow](
