@@ -139,6 +139,7 @@ PUBLIC = {
     # Public enquiry form (D79, NEX-204): no session by design, rate limited and tenant-blind.
     "/api/v1/public/enquiry-forms/{form_id}",
     "/api/v1/public/enquiry-forms/{form_id}/enquiries",
+    "/api/v1/credential-verifications/{code:path}",
 }
 
 

@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M44 survey storage, NEX-321) · Migrations: product `0059_surveys`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, M45 credential storage, NEX-322) · Migrations: product `0060_credentials`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -751,6 +751,23 @@ current tenant. Results are calculated from stored answers when requested.
 The response audit targets the survey. Anonymous responses use a system actor. Their replay keys are blind
 indexes under the institution's tenant data key in OpenBao. Anonymous client UUID expiry after the retry window
 is a later worker task (D120).
+
+## Credentials and badges (M45 — `0060_credentials`)
+
+All five tables force the `tenant_isolation` RLS policy. Foreign keys to institution records include the tenant ID.
+
+| Table | Columns and rules |
+|---|---|
+| `credential_templates` | Institution, academic code, kind, name, description, criteria, up to 20 distinct outcome IDs in order, optional image asset, format, optional validity (1–600 months), status, creation and update times. |
+| `issued_credentials` | Template and its institution, learner, issuing staff profile, format, UUID URN, issuer reference, salted SHA-256 recipient hash, issue and expiry times, status, revocation details and verification code. Verifiable formats require a public-key proof reference and a nonnegative status-list index unique within the tenant and institution. Expiry follows issuance. Revocation requires both a time and a reason. The stored signature and replay digests are internal. |
+| `issued_credential_evidence` | Credential and M91 portfolio entry in positions 1–10, with distinct entries per credential. |
+| `credential_hidden` | Unique tenant, learner and credential triples. The credential must belong to the learner. |
+| `credential_verifications` | Globally unique code linked to the tenant's issued credential, result, kind, credential and institution names, issue date and optional expiry date. The public lookup projects these fields and checks the linked credential's expiry time. |
+
+`nexus_app` can read all five tables, insert issued credentials, evidence, hidden entries and verifications, and
+delete hidden entries. Updates are limited to credential status, revocation details and replay digests, and the
+verification result. The owner-owned `nexus_public_credential_verification` definer function has a pinned search
+path and grants execute to `nexus_app`. It returns the public fields for one code, with no tenant or learner fields.
 
 ## Demo data
 
