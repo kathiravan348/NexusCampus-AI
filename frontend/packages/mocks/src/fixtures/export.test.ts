@@ -16,7 +16,7 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     for (const t of demoFixtures().tenants) expect(t.region, t.id).toMatch(/^(in|eu|us|me|apac)$/);
   });
 
-  it("exports every M29–M33 fixture collection with tenant-scoped rows", () => {
+  it("exports every Stage 4 seed collection with tenant-scoped rows", () => {
     const fixtures = demoFixtures();
     const keys: (keyof typeof fixtures.stage4)[] = [
       "outcomeFrameworks",
@@ -46,6 +46,38 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       "testAttempts",
       "testResponses",
       "itemStatistics",
+      "proctoringSettings",
+      "proctoringSessions",
+      "recordingSegments",
+      "proctoringFlags",
+      "masteryRecords",
+      "learningPaths",
+      "tutorSettings",
+      "tutorSessions",
+      "tutorMessages",
+      "liveSessions",
+      "liveJoins",
+      "liveRecordings",
+      "liveSummaries",
+      "diaryEntries",
+      "observations",
+      "milestoneProgress",
+      "pickupChecks",
+      "ratioSnapshots",
+      "daySummaries",
+      "supportPlans",
+      "supportGoals",
+      "supportAccommodations",
+      "supportSessions",
+      "supportGoalProgress",
+      "engagementSnapshots",
+      "riskScores",
+      "interventions",
+      "mediaSharingConsents",
+      "learnerMediaConsents",
+      "mediaItems",
+      "portfolios",
+      "portfolioEntries",
     ];
     expect(Object.keys(fixtures.stage4)).toEqual(expect.arrayContaining(keys));
     const tenantIds = new Set(fixtures.tenants.map((tenant) => tenant.id));
@@ -53,6 +85,17 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       const rows = fixtures.stage4[key];
       expect(rows.length, key).toBeGreaterThan(0);
       for (const row of rows) expect(tenantIds.has(row.tenantId), key).toBe(true);
+    }
+  });
+
+  it("exports the source consents referenced by tutor sessions and learner media consent", () => {
+    const { consents, stage4 } = demoFixtures();
+    const sourceConsents = [...consents, ...stage4.mediaSharingConsents];
+    for (const row of [...stage4.learnerMediaConsents, ...stage4.tutorSessions]) {
+      if (row.consentId === null) continue;
+      expect(sourceConsents.filter((consent) => consent.id === row.consentId)).toMatchObject([
+        { tenantId: row.tenantId },
+      ]);
     }
   });
 

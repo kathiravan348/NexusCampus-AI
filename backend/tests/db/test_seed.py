@@ -29,6 +29,7 @@ TABLES = {
     "roles": "roles",
     "role_assignments": "roleAssignments",
     "entitlements": "entitlements",
+    "consents": "consents",
 }
 
 
@@ -103,35 +104,52 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
     assert sealed > 0
 
 
-def _staff_session(conn: Connection) -> str:
-    # Give the fictional Apex staff profile a session local to this test database.
+def _staff_session(conn: Connection, tenant_id: str, session_id: str) -> str:
+    # Refresh a fictional staff session locally for the API checks.
     secret = token_urlsafe(32)
-    token = f"ten-ax.ses-ax-karthik-1.{secret}"
     conn.execute(
         text(
             "UPDATE sessions SET token_hash = :digest, expires_at = now() + interval '1 hour', last_seen_at = now() "
-            "WHERE id = 'ses-ax-karthik-1'"
+            "WHERE tenant_id = :tenant_id AND id = :session_id"
         ),
-        {"digest": sha256(secret.encode()).hexdigest()},
+        {"digest": sha256(secret.encode()).hexdigest(), "tenant_id": tenant_id, "session_id": session_id},
     )
-    return token
+    return f"{tenant_id}.{session_id}.{secret}"
 
 
-def _assert_staff_reads(client: TestClient) -> None:
-    for route, row_id in (
+_STAFF_READS = {
+    ("ten-ax", "ses-ax-karthik-1"): (
         ("outcome-frameworks", "ofw-ax-exam-syllabus"),
         ("course-spaces", "csp-ax-algebra"),
         ("content-items", "cnt-ax-cmi5-drill"),
         ("assignments", "asg-ax-quad-sheet"),
         ("online-tests", "tst-ax-mock"),
-    ):
-        response = client.get(f"/api/v1/{route}")
-        assert response.status_code == 200, (route, response.text)
-        assert row_id in {row["id"] for row in response.json()["items"]}, route
+        ("proctoring-sessions?testId=tst-ax-mock", "prs-ax-vijay"),
+        ("learning-paths?learnerId=lrn-ax-vijay", "lpa-ax-vijay-alg"),
+        ("interventions?learnerId=lrn-ax-divya", "itv-ax-divya-tutoring"),
+    ),
+    ("ten-rv", "ses-rv-helen-1"): (
+        ("live-sessions", "lvs-rv-y5-math-1"),
+        ("support-plans", "spl-rv-reading"),
+    ),
+    ("ten-ls", "ses-ls-priya-1"): (
+        ("observations?learnerId=lrn-ls-ishaan", "obs-ls-turn-taking"),
+        ("media-items", "mdi-ls-activity"),
+    ),
+}
+
+
+def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]) -> None:
+    for account, reads in _STAFF_READS.items():
+        client.cookies.set("nexus_session", sessions[account])
+        for route, row_id in reads:
+            response = client.get(f"/api/v1/{route}")
+            assert response.status_code == 200, (route, response.text)
+            assert row_id in {row["id"] for row in response.json()["items"]}, route
 
 
 def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
-    fixtures = load_fixtures()["stage4"]
+    fixtures = load_fixtures()
     vault = AsyncMock(spec=Vault)
     vault.data_key.side_effect = lambda _: DataKey(token_bytes(32), "vault:v1:seed-test-key", 1)
     engine = create_engine(test_db.owner_url)
@@ -140,15 +158,21 @@ def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
         with engine.connect() as conn:
             before = _stage4_rows(conn)
             for key, table in STAGE4_TABLES:
+                fixture_rows = fixtures["stage4"][key]
+                if table == "consents":
+                    fixture_rows = [*fixtures["consents"], *fixture_rows]
                 assert Counter(row["tenant_id"] for row in before[table]) == Counter(
-                    row["tenantId"] for row in fixtures[key]
+                    row["tenantId"] for row in fixture_rows
                 ), table
             _assert_seeded_columns_are_sealed(conn)
         seed(test_db.owner_url, vault=vault)
         with engine.begin() as conn:
             assert _stage4_rows(conn) == before
-            client.cookies.set("nexus_session", _staff_session(conn))
-        _assert_staff_reads(client)
+            # The test client serves the IN cell. Reset restores Riverside's fixture region.
+            conn.execute(text("UPDATE tenants SET region = 'in' WHERE id = 'ten-rv'"))
+            sessions = {account: _staff_session(conn, *account) for account in _STAFF_READS}
+        _assert_staff_reads(client, sessions)
     finally:
+        client.cookies.clear()
         engine.dispose()
         seed(test_db.owner_url, reset=True)

@@ -36,8 +36,56 @@ STAGE4_TABLES = (
     ("testAttempts", "test_attempts"),
     ("testResponses", "test_responses"),
     ("itemStatistics", "item_statistics"),
+    ("proctoringSettings", "proctoring_settings"),
+    ("proctoringSessions", "proctoring_sessions"),
+    ("recordingSegments", "recording_segments"),
+    ("proctoringFlags", "proctoring_flags"),
+    ("masteryRecords", "mastery_records"),
+    ("tutorSettings", "tutor_settings"),
+    ("tutorSessions", "tutor_sessions"),
+    ("tutorMessages", "tutor_messages"),
+    ("liveSessions", "live_sessions"),
+    ("liveJoins", "live_joins"),
+    ("liveRecordings", "live_recordings"),
+    ("liveSummaries", "live_summaries"),
+    ("learningPaths", "learning_paths"),
+    ("mediaSharingConsents", "consents"),
+    ("learnerMediaConsents", "learner_media_consents"),
+    ("mediaItems", "media_items"),
+    ("diaryEntries", "diary_entries"),
+    ("observations", "observations"),
+    ("milestoneProgress", "milestone_progress"),
+    ("pickupChecks", "pickup_checks"),
+    ("ratioSnapshots", "ratio_snapshots"),
+    ("daySummaries", "day_summaries"),
+    ("supportPlans", "support_plans"),
+    ("supportGoals", "support_goals"),
+    ("supportAccommodations", "support_accommodations"),
+    ("supportSessions", "support_sessions"),
+    ("supportGoalProgress", "support_goal_progress"),
+    ("engagementSnapshots", "engagement_snapshots"),
+    ("riskScores", "risk_scores"),
+    ("interventions", "interventions"),
+    ("portfolios", "portfolios"),
+    ("portfolioEntries", "portfolio_entries"),
 )
-STAGE4_TABLES_CHILD_FIRST = tuple(table for _, table in reversed(STAGE4_TABLES))
+# The core reset already removes consents after all Stage 4 references are gone.
+STAGE4_TABLES_CHILD_FIRST = tuple(table for _, table in reversed(STAGE4_TABLES) if table != "consents")
+
+_COMPOSITE_KEYS = {
+    "course_progress": ("course_space_id", "learner_id"),
+    "mastery_records": ("learner_id", "outcome_id"),
+    "tutor_settings": ("tenant_id", "course_space_id"),
+    "learner_media_consents": ("tenant_id", "learner_id"),
+}
+
+# These contracts use natural keys, but their tables also require a server-only id.
+_SURROGATE_KEYS = {
+    "proctoring_settings": ("testId",),
+    "milestone_progress": ("learnerId", "outcomeId"),
+    "ratio_snapshots": ("classGroupId", "at"),
+    "engagement_snapshots": ("learnerId", "courseSpaceId", "periodStart", "periodEnd"),
+}
 
 
 def _test_attempt(data: Row, row: Row) -> Row:
@@ -80,22 +128,38 @@ def _item_statistic(row: Row) -> Row:
     return {**row, "id": str(uuid5(NAMESPACE_URL, name))}
 
 
-def _upsert_course_progress(conn: Connection, row: Row) -> None:
+def _with_surrogate_id(table: str, row: Row) -> Row:
+    natural_key = ":".join(row[key] or "" for key in _SURROGATE_KEYS[table])
+    name = f"nexus-demo:{table}:{row['tenantId']}:{natural_key}"
+    return {**row, "id": str(uuid5(NAMESPACE_URL, name))}
+
+
+def _media_item(row: Row) -> Row:
+    caption = row["aiCaption"]
+    return {
+        **row,
+        "aiCaptionText": caption["text"] if caption else None,
+        "aiCaptionTier": caption["tier"] if caption else None,
+    }
+
+
+def _upsert_composite(conn: Connection, table: str, keys: tuple[str, ...], row: Row) -> None:
+    # Table and column names come from the fixed mapping and the database schema, never bound values.
+    columns = ", ".join(row)
+    binds = ", ".join(f":{name}" for name in row)
+    conflict = ", ".join(keys)
+    updates = ", ".join(f"{name} = EXCLUDED.{name}" for name in row if name not in (*keys, "tenant_id"))
     conn.execute(
         text(
-            "INSERT INTO course_progress "
-            "(tenant_id, course_space_id, learner_id, completed_item_ids, percent_bps, last_activity_at) "
-            "VALUES (:tenant_id, :course_space_id, :learner_id, :completed_item_ids, :percent_bps, :last_activity_at) "
-            "ON CONFLICT (course_space_id, learner_id) DO UPDATE SET "
-            "completed_item_ids = EXCLUDED.completed_item_ids, percent_bps = EXCLUDED.percent_bps, "
-            "last_activity_at = EXCLUDED.last_activity_at"
+            f"INSERT INTO {table} ({columns}) VALUES ({binds}) "  # noqa: S608
+            f"ON CONFLICT ({conflict}) DO UPDATE SET {updates}"
         ),
         row,
     )
 
 
 def seed_stage4(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> dict[str, int]:
-    """Upsert the tenant's M29-M33 rows and return the number written per table."""
+    """Upsert the tenant's Stage 4 rows and return the number written per table."""
     counts: dict[str, int] = {}
     for key, table in STAGE4_TABLES:
         rows = [row for row in data.get(key, []) if row["tenantId"] == tenant_id]
@@ -107,13 +171,21 @@ def seed_stage4(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> 
                 row = _test_attempt(data, row)
             elif table == "item_statistics":
                 row = _item_statistic(row)
+            elif table in _SURROGATE_KEYS:
+                row = _with_surrogate_id(table, row)
+            elif table == "media_items":
+                row = _media_item(row)
+            elif table == "learner_media_consents":
+                row = {**row, "answerKeys": []}
+            elif table == "interventions":
+                row = {**row, "requestKeys": []}
             record = {
                 name: sealer.seal(tenant_id, table, name, value)
                 for name, value in ((_snake(key), value) for key, value in row.items())
                 if name in columns
             }
-            if table == "course_progress":
-                _upsert_course_progress(conn, record)
+            if table in _COMPOSITE_KEYS:
+                _upsert_composite(conn, table, _COMPOSITE_KEYS[table], record)
             else:
                 _upsert(conn, table, columns, record)
         counts[table] = len(rows)

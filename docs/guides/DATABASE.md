@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, M29–M33 demo data, NEX-298) · Migrations: product `0060_credentials`, Nexus Control
+> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-324) · Migrations: product `0060_credentials`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -772,8 +772,11 @@ path and grants execute to `nexus_app`. It returns the public fields for one cod
 ## Demo data
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
-each tenant (NEX-195, D85). It reads the M29–M33 fixtures from the `stage4` part of `demo_fixtures.json` version 17
-(NEX-298, D122). The Stage 4 tables are written after Stage 3 and deleted first on reset, in child-first order.
+each tenant (NEX-195, D85). It reads the M29–M38, M46 and M91 fixtures from the `stage4` part of
+`demo_fixtures.json` version 18 (NEX-298, NEX-324, D122). The Stage 4 tables are written after Stage 3 and deleted
+first on reset, in child-first order. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
+rows are removed.
 
 | Module | Seeded tables |
 |---|---|
@@ -782,6 +785,13 @@ each tenant (NEX-195, D85). It reads the M29–M33 fixtures from the `stage4` pa
 | M31 | `content_assets`, `content_items`, `content_attempts` |
 | M32 | `assignments`, `assignment_submissions`, `submission_feedback`, `ai_marking_suggestions`, `peer_reviews`, `originality_signals` |
 | M33 | `question_banks`, `question_items`, `online_tests`, `test_attempts`, `test_responses`, `item_statistics` |
+| M34 | `proctoring_settings`, `proctoring_sessions`, `recording_segments`, `proctoring_flags` |
+| M35 | `mastery_records`, `learning_paths`, `tutor_settings`, `tutor_sessions`, `tutor_messages` |
+| M36 | `live_sessions`, `live_joins`, `live_recordings`, `live_summaries` |
+| M37 | `diary_entries`, `observations`, `milestone_progress`, `pickup_checks`, `ratio_snapshots`, `day_summaries` |
+| M38 | `support_plans`, `support_goals`, `support_accommodations`, `support_sessions`, `support_goal_progress` |
+| M46 | `engagement_snapshots`, `risk_scores`, `interventions` |
+| M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
 
 The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
 The shared test database starts with empty Stage 3 and Stage 4 tables.
