@@ -1,10 +1,4 @@
-import type {
-  ContentAsset,
-  ContentAssetKind,
-  ContentItem,
-  ContentKind,
-  ContentStatus,
-} from "@nexus/contracts";
+import type { ContentAsset, ContentItem, ContentKind, ContentStatus } from "@nexus/contracts";
 import {
   formatDateTime,
   formatNumber,
@@ -19,13 +13,11 @@ import {
   Archive,
   ArrowLeft,
   BookOpen,
-  Captions,
   CheckCircle2,
   Eye,
   FilePenLine,
   FileText,
   Headphones,
-  Image,
   Package,
   Sparkles,
   Video,
@@ -35,6 +27,7 @@ import { useMemo } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AccessibilityReport } from "./AccessibilityReport";
 import { BlockPreview } from "./BlockPreview";
+import { ContentAssetList } from "./ContentAssetList";
 import { PublishBar } from "./PublishBar";
 
 export const CONTENT_KIND_META: Readonly<
@@ -66,17 +59,6 @@ export const CONTENT_STATUS_META: Readonly<
   archived: { key: "m31.status.archived", icon: Archive, tone: "warning" },
 };
 
-const ASSET_KIND_META: Readonly<
-  Record<ContentAssetKind, { readonly key: MessageKey; readonly icon: LucideIcon }>
-> = {
-  image: { key: "m31.assetKind.image", icon: Image },
-  video: { key: "m31.assetKind.video", icon: Video },
-  audio: { key: "m31.assetKind.audio", icon: Headphones },
-  document: { key: "m31.assetKind.document", icon: FileText },
-  package: { key: "m31.assetKind.package", icon: Package },
-  captions: { key: "m31.assetKind.captions", icon: Captions },
-};
-
 function referencedAssetIds(item: ContentItem): ReadonlySet<string> {
   const ids = new Set<string>(item.textTrackAssetIds);
   if (item.assetId !== null) ids.add(item.assetId);
@@ -88,20 +70,6 @@ function referencedAssetIds(item: ContentItem): ReadonlySet<string> {
     }
   }
   return ids;
-}
-
-function formatFileSize(bytes: number, locale: string, t: ReturnType<typeof useText>): string {
-  if (bytes < 1024) {
-    return t("m31.size.bytes", { value: formatNumber(bytes, locale) });
-  }
-  if (bytes < 1024 * 1024) {
-    return t("m31.size.kb", {
-      value: formatNumber(bytes / 1024, locale, { maximumFractionDigits: 1 }),
-    });
-  }
-  return t("m31.size.mb", {
-    value: formatNumber(bytes / (1024 * 1024), locale, { maximumFractionDigits: 1 }),
-  });
 }
 
 function formatDuration(seconds: number, locale: string, t: ReturnType<typeof useText>): string {
@@ -120,8 +88,8 @@ export interface ContentItemViewProps {
 }
 
 /**
- * Detail view of a single M31 content item: metadata, outcome count, referenced assets (without
- * URLs), lesson block previews, accessibility report, and permission-gated check/publish actions.
+ * Detail view of a single M31 content item: metadata, outcome count, referenced files,
+ * lesson block previews, accessibility report, and permission-gated check/publish actions.
  */
 export function ContentItemView({ item, onBack, onEdit }: ContentItemViewProps) {
   const t = useText();
@@ -258,34 +226,8 @@ export function ContentItemView({ item, onBack, onEdit }: ContentItemViewProps) 
               </Button>
             }
           />
-        ) : assetList.length === 0 ? (
-          <p className="text-body-sm text-text-muted">{t("m31.assets.empty")}</p>
         ) : (
-          <ul className="space-y-2">
-            {assetList.map((asset) => {
-              const assetKind = ASSET_KIND_META[asset.kind];
-              const AssetIcon = assetKind.icon;
-              return (
-                <li
-                  key={asset.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border-default bg-bg-raised px-3 py-2"
-                >
-                  <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="break-all text-body-sm font-medium text-text-primary">
-                      {asset.fileName}
-                    </span>
-                    <Badge tone="neutral">
-                      <AssetIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>{t(assetKind.key)}</span>
-                    </Badge>
-                  </div>
-                  <span className="text-body-sm text-text-secondary">
-                    {formatFileSize(asset.sizeBytes, safeLocale, t)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <ContentAssetList key={current.id} assets={assetList} />
         )}
       </Card>
 

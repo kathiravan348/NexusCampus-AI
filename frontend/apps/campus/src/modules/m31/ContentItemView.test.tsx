@@ -49,6 +49,7 @@ describe("ContentItemView (M31)", () => {
     expect(container.querySelector("img")).toBeNull();
     expect(container.querySelector("iframe")).toBeNull();
     expect(container.querySelector("a")).toBeNull();
+    expect(screen.getAllByRole("button", { name: "Open file" })).toHaveLength(3);
 
     expect(screen.getByRole("heading", { level: 3, name: "Lesson blocks" })).toBeInTheDocument();
     expect(screen.getByText("No accessibility issues found")).toBeInTheDocument();
@@ -86,6 +87,9 @@ describe("ContentItemView (M31)", () => {
     renderView(CONTENT_ITEM.rvFractionsLesson, persona(TENANT.riverside, "learner"));
 
     expect(await screen.findByText("fraction-en.vtt")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Open file", description: "fraction-en.vtt" }),
+    ).toBeEnabled();
     expect(
       screen.queryByRole("heading", { level: 3, name: "Review & publish" }),
     ).not.toBeInTheDocument();

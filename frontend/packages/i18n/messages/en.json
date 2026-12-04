@@ -9075,6 +9075,58 @@
     "message": "Captions",
     "description": "Asset kind label: caption or transcript text track file."
   },
+  "m31.upload.title": {
+    "message": "Upload a teaching file",
+    "description": "Heading for the teaching file upload form."
+  },
+  "m31.upload.kind": {
+    "message": "File kind",
+    "description": "Label for the kind of teaching file to upload."
+  },
+  "m31.upload.file": {
+    "message": "Teaching file",
+    "description": "Label for the teaching file picker."
+  },
+  "m31.upload.submit": {
+    "message": "Upload file",
+    "description": "Button to upload the selected teaching file."
+  },
+  "m31.upload.offline": {
+    "message": "Uploading teaching files needs a connection.",
+    "description": "Shown when the teaching file upload form is disabled offline."
+  },
+  "m31.upload.unsupportedType": {
+    "message": "Choose a file format supported by the selected kind.",
+    "description": "Shown when the file format does not match the selected teaching file kind."
+  },
+  "m31.upload.tooLarge": {
+    "message": "Choose a file that is 2 GB or smaller.",
+    "description": "Shown when a teaching file exceeds the upload size limit."
+  },
+  "m31.upload.emptyFile": {
+    "message": "Choose a file that is not empty.",
+    "description": "Shown when the selected teaching file has no bytes."
+  },
+  "m31.upload.fileChanged": {
+    "message": "The file changed or did not arrive. Try again.",
+    "description": "Shown when storage did not receive the teaching file or the uploaded bytes do not match."
+  },
+  "m31.upload.imagePreparation": {
+    "message": "This image could not be prepared.",
+    "description": "Shown when the browser cannot strip metadata from an image."
+  },
+  "m31.upload.success": {
+    "message": "Teaching file uploaded.",
+    "description": "Status shown after a teaching file upload completes."
+  },
+  "m31.file.open": {
+    "message": "Open file",
+    "description": "Button to open an attached teaching file."
+  },
+  "m31.file.unavailable": {
+    "message": "File not available.",
+    "description": "Shown when an attached teaching file is unavailable."
+  },
   "m31.size.bytes": {
     "message": "{value} B",
     "description": "File size in bytes. {value} is a formatted number."
