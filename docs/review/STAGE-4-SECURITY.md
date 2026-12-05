@@ -35,8 +35,8 @@ Stage 4 columns hold personal free text, much of it about children, and are stor
 tenant key, a `^v1:` CHECK, entries in `ENCRYPTED_COLUMNS`, and the seed sealing them (D85). That means one migration
 per module group, service changes and seed changes, so it is backend work split into its own tasks. The Owner chose
 to seal every row above; the planner added `assignment_submissions.text`. **Planned (D132):** NEX-336 (M38, `0064`), NEX-337 (M37 + `pickup_checks.refused_reason`,
-`0065`), NEX-338 (M35 + `proctoring_flags.review_note`, `0066`), NEX-339 (M30, M32 + `assignment_submissions.text`,
-`0067`), NEX-340 (M36, M44, `0068`).
+`0066`), NEX-338 (M35 + `proctoring_flags.review_note`, `0067`), NEX-339 (M30, M32 + `assignment_submissions.text`,
+`0068`), NEX-340 (M36, M44, `0069`).
 
 ## Database grants
 
@@ -63,6 +63,8 @@ generation wait for the task that connects these modules to M11.**
 ## Open items
 
 - **V-2 gap above:** NEX-336–NEX-340 planned (D132); release waits on them.
+- **Replay cache (found in the NEX-336 review):** `idempotency_keys.response` keeps each write's full response,
+  plaintext of sealed Stage 3 fields included, and old keys were never purged — NEX-341 (D133).
 - Whole-table grants above (Owner review).
 - Live proof of M41 (only in `ten-hm`, region `apac`, which the dev cell does not run) and M42 (only in SSO-only
   `ten-nb`): covered by route parity only.
