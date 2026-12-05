@@ -1,15 +1,25 @@
 """M30 API: visibility per role, progress masking, hidden posts, replies with replay, locked threads, module switch,
 tenant boundaries, audit and schema (NEX-281)."""
 
+import asyncio
+import logging
 from collections.abc import Iterator
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m30.models import (
     CourseItem,
     CourseModule,
@@ -28,6 +38,8 @@ TEACHER = {"email": "arjun.mehta@littlesteps.example.edu", "sub": "kc-arjun"}
 LEARNER = {"email": "rohan.learner@littlesteps.example.edu", "sub": "kc-rohan"}
 GUARDIAN = {"email": "sunita.rao@family.test", "sub": "kc-sunita"}
 CLASS, DRAFT, OTHER, FOREIGN = "m30-sp-class", "m30-sp-draft", "m30-sp-other", "m30-sp-rv"
+WELCOME = "SECRET_POST Welcome"
+HIDDEN_BODY = "SECRET_HIDDEN Moderator only"
 LEARNERS = {"m30-l-rohan": "rp-ls-rohan-learner", "m30-l-anaya": "rp-ls-anaya-learner"}
 SPACE_SQL = (
     "INSERT INTO course_spaces (id, tenant_id, institution_id, kind, subject_offering_id, code, title, summary, "
@@ -109,7 +121,11 @@ def _structure(conn: Any) -> None:
     )
 
 
-def _courses(conn: Any) -> None:
+def _seal_body(vault: Vault, value: str, tenant_id: str = "ten-ls") -> str:
+    return asyncio.run(FieldCipher(vault).encrypt(key_name(tenant_id, "tenant_data"), "discussion_posts.body", value))
+
+
+def _courses(conn: Any, vault: Vault) -> None:
     rows: list[dict[str, Any]] = [
         {"id": CLASS, "kind": "class", "off": "m30-off", "status": "published", "groups": ["m30-cg"]},
         {"id": DRAFT, "kind": "course", "off": None, "status": "draft", "groups": ["m30-cg"]},
@@ -158,23 +174,24 @@ def _courses(conn: Any) -> None:
             ),
             {"id": thread, "s": CLASS, "l": locked},
         )
-    for post, hidden_by in (("m30-po-1", None), ("m30-po-hid", "rp-ls-priya-staff")):
+    for post, hidden_by, body in (("m30-po-1", None, WELCOME), ("m30-po-hid", "rp-ls-priya-staff", HIDDEN_BODY)):
         conn.execute(
             text(
                 "INSERT INTO discussion_posts (id, tenant_id, thread_id, parent_post_id, author_profile_id, body, "
                 "hidden, hidden_by_profile_id, edited_at, client_id) VALUES (:id, 'ten-ls', 'm30-th-open', NULL, "
-                "'rp-ls-arjun-staff', 'Welcome', :h, :by, NULL, NULL)"
+                "'rp-ls-arjun-staff', :body, :h, :by, NULL, NULL)"
             ),
-            {"id": post, "h": hidden_by is not None, "by": hidden_by},
+            {"id": post, "body": _seal_body(vault, body), "h": hidden_by is not None, "by": hidden_by},
         )
 
 
 @pytest.fixture
-def courses(test_db: DbUrls) -> Iterator[Engine]:
+def courses(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _structure(conn)
-        _courses(conn)
+        _courses(conn, vault)
     try:
         yield engine
     finally:
@@ -259,15 +276,19 @@ def test_progress_is_limited_and_masked(client: TestClient, kc: FakeKeycloak) ->
 def test_threads_and_hidden_posts(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc, **TEACHER)  # teachers moderate discussions
     assert ids(client.get(API + f"course-spaces/{CLASS}/threads")) == ["m30-th-lock", "m30-th-open"]
-    assert ids(client.get(API + "threads/m30-th-open/posts")) == ["m30-po-1", "m30-po-hid"]
+    mod_posts = client.get(API + "threads/m30-th-open/posts").json()["items"]
+    assert [(p["id"], p["body"]) for p in mod_posts] == [("m30-po-1", WELCOME), ("m30-po-hid", HIDDEN_BODY)]
     sign_in(client, kc, **LEARNER)
     posts = client.get(API + "threads/m30-th-open/posts").json()["items"]
-    assert [p["id"] for p in posts] == ["m30-po-1"] and posts[0]["hiddenByProfileId"] is None
+    assert [(p["id"], p["body"]) for p in posts] == [("m30-po-1", WELCOME)] and posts[0]["hiddenByProfileId"] is None
     assert client.get(API + "threads/missing/posts").status_code == 404
 
 
 @pytest.mark.usefixtures("courses")
-def test_replies_locks_and_errors(client: TestClient, kc: FakeKeycloak, courses: Engine) -> None:
+def test_replies_locks_and_errors(
+    client: TestClient, kc: FakeKeycloak, courses: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
     url = API + "threads/m30-th-open/posts"
     sign_in(client, kc, **LEARNER)
     created = client.post(url, json={"parentPostId": "m30-po-1", "body": "  My answer  "}, headers=csrf(client))
@@ -275,6 +296,9 @@ def test_replies_locks_and_errors(client: TestClient, kc: FakeKeycloak, courses:
     post = created.json()
     assert post["id"].startswith("dpo_") and post["authorProfileId"] == "rp-ls-rohan-learner"
     assert post["body"] == "My answer" and post["hidden"] is False and post["editedAt"] is None
+    with courses.connect() as conn:
+        stored_body = conn.scalar(text("SELECT body FROM discussion_posts WHERE id = :id"), {"id": post["id"]})
+    assert isinstance(stored_body, str) and stored_body.startswith("v1:") and "My answer" not in stored_body
     cases: list[tuple[object, str]] = [
         ({"parentPostId": "m30-po-hid", "body": "x"}, "parentPostId"),  # hidden from learners
         ({"parentPostId": "missing", "body": "x"}, "parentPostId"),
@@ -306,6 +330,7 @@ def test_replies_locks_and_errors(client: TestClient, kc: FakeKeycloak, courses:
         ).one()
     assert audit.action == "m30.discussionPost.created" and audit.target_type == "discussionPost"
     assert audit.changes == [{"field": "parentPostId", "sensitive": False}, {"field": "body", "sensitive": True}]
+    assert "My answer" not in caplog.text and "Noted" not in caplog.text
 
 
 @pytest.mark.usefixtures("courses")
@@ -316,12 +341,16 @@ def test_replay_writes_once_even_after_the_key_expired(client: TestClient, kc: F
     first = client.post(url, json=body, headers=csrf(client, "m30-key-1"))
     second = client.post(url, json=body, headers=csrf(client, "m30-key-1"))
     assert first.status_code == second.status_code == 201 and first.json() == second.json()
+    assert first.json()["body"] == "Offline reply"
+    with courses.connect() as conn:
+        cached = conn.scalar(text("SELECT response::text FROM idempotency_keys WHERE key = 'm30-key-1'"))
+    assert isinstance(cached, str) and "Offline reply" not in cached
     with courses.begin() as conn:  # past the 24 h guard window: the stored client id still answers
         conn.execute(text("DELETE FROM idempotency_keys WHERE key = 'm30-key-1'"))
     with courses.begin() as conn:
         conn.execute(text("UPDATE discussion_threads SET locked = true WHERE id = 'm30-th-open'"))
     late = client.post(url, json=body, headers=csrf(client, "m30-key-1"))
-    assert late.status_code == 201 and late.json()["id"] == first.json()["id"]
+    assert late.status_code == 201 and late.json() == first.json()
     with courses.connect() as conn:
         count = conn.scalar(text("SELECT count(*) FROM discussion_posts WHERE client_id = 'm30-key-1'"))
         audits = conn.scalar(
@@ -329,6 +358,71 @@ def test_replay_writes_once_even_after_the_key_expired(client: TestClient, kc: F
         )
         posts = conn.scalar(text("SELECT post_count FROM discussion_threads WHERE id = 'm30-th-open'"))
     assert (count, audits, posts) == (1, 1, 3)
+
+
+def test_posts_sealed_at_rest_and_no_sensitive_read_audit(
+    client: TestClient, kc: FakeKeycloak, courses: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    spec = ENCRYPTED_COLUMNS[("discussion_posts", "body")]
+    assert (spec.purpose, spec.field) == ("tenant_data", "discussion_posts.body")
+    assert ("course_spaces", "summary") not in ENCRYPTED_COLUMNS
+    with courses.connect() as conn:
+        raw = conn.scalars(text("SELECT body FROM discussion_posts WHERE thread_id LIKE 'm30-%'")).all()
+        assert len(raw) == 2 and all(v.startswith("v1:") for v in raw)
+        assert all(WELCOME not in v and HIDDEN_BODY not in v for v in raw)
+        before_audits = int(conn.scalar(text("SELECT count(*) FROM audit_events WHERE action LIKE 'm30.%'")) or 0)
+
+    sign_in(client, kc, **TEACHER)
+    assert [p["body"] for p in client.get(API + "threads/m30-th-open/posts").json()["items"]] == [WELCOME, HIDDEN_BODY]
+    sign_in(client, kc, **LEARNER)
+    assert [p["body"] for p in client.get(API + "threads/m30-th-open/posts").json()["items"]] == [WELCOME]
+    with courses.connect() as conn:
+        after_audits = int(conn.scalar(text("SELECT count(*) FROM audit_events WHERE action LIKE 'm30.%'")) or 0)
+    assert after_audits == before_audits  # ordinary course work: no sensitive-read audit
+    assert WELCOME not in caplog.text and HIDDEN_BODY not in caplog.text
+    with pytest.raises(IntegrityError), courses.begin() as conn:
+        conn.execute(text("UPDATE discussion_posts SET body = 'Plain fixture' WHERE id = 'm30-po-1'"))
+
+
+def test_destroyed_key_blocks_post_reads_and_writes(client: TestClient, kc: FakeKeycloak, courses: Engine) -> None:
+    url = API + "threads/m30-th-open/posts"
+    sign_in(client, kc, **LEARNER)
+    created = client.post(
+        url, json={"parentPostId": None, "body": "SECRET_REPLAY"}, headers=csrf(client, "m30-key-del")
+    )
+    assert created.status_code == 201
+    with courses.begin() as conn:
+        conn.execute(text("DELETE FROM idempotency_keys WHERE key = 'm30-key-del'"))
+
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+
+    for res in (
+        client.get(url),
+        client.post(url, json={"parentPostId": None, "body": "SECRET_REPLAY"}, headers=csrf(client, "m30-key-del")),
+        client.post(url, json={"parentPostId": None, "body": "SECRET_NEW"}, headers=csrf(client, "m30-key-new")),
+    ):
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        for plain in (WELCOME, "SECRET_REPLAY", "SECRET_NEW"):
+            assert plain not in res.text
+
+
+def test_seal_migration_refuses_discussion_post_plaintext(courses: Engine) -> None:
+    migration = import_module("migrations.versions.0068_seal_courses_assignments")
+    with courses.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        with conn.begin_nested() as sp:
+            conn.execute(text("UPDATE discussion_posts SET body = 'Plain fixture' WHERE id = 'm30-po-1'"))
+            with (
+                pytest.raises(DBAPIError, match=r"Plaintext in discussion_posts\.body.*nexus-seed --clear"),
+                conn.begin_nested(),
+            ):
+                migration.upgrade()
+            sp.rollback()
+        txn.rollback()
 
 
 def test_module_switch_precedes_body(client: TestClient, kc: FakeKeycloak, test_db: DbUrls) -> None:

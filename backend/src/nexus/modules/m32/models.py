@@ -1,4 +1,4 @@
-"""SQLAlchemy mappings for migration 0044_assignments (M32, NEX-283)."""
+"""SQLAlchemy mappings for migrations 0044_assignments and 0068_seal_courses_assignments (M32, NEX-283, NEX-339)."""
 
 from datetime import datetime
 from decimal import Decimal
@@ -32,6 +32,13 @@ def _ids(column: str, limit: int) -> CheckConstraint:
 
 def _fk(column: str, target: str) -> ForeignKeyConstraint:
     return ForeignKeyConstraint([column, "tenant_id"], [f"{target}.id", f"{target}.tenant_id"])
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class AssignmentRow:
@@ -107,7 +114,7 @@ class AssignmentSubmission(AssignmentRow, Base):
         CheckConstraint(
             "status IN ('draft', 'submitted', 'late', 'returned', 'resubmission_requested')", name="status_valid"
         ),
-        CheckConstraint("text IS NULL OR length(text) <= 20000", name="text_valid"),
+        _sealed("text"),
         CheckConstraint("jsonb_typeof(files) = 'array' AND jsonb_array_length(files) <= 10", name="files_valid"),
         CheckConstraint("link_url IS NULL OR link_url ~ '^https://'", name="link_url_https"),
         CheckConstraint("(status = 'draft') = (submitted_at IS NULL)", name="submitted_at_valid"),
@@ -143,7 +150,7 @@ class SubmissionFeedback(AssignmentRow, Base):
         _fk("marked_by_staff_profile_id", "role_profiles"),
         CheckConstraint("marks IS NULL OR (marks >= 0 AND marks * 2 = trunc(marks * 2))", name="marks_valid"),
         CheckConstraint("rubric_scores IS NULL OR jsonb_typeof(rubric_scores) = 'object'", name="rubric_scores_valid"),
-        CheckConstraint("comment IS NULL OR length(comment) <= 5000", name="comment_valid"),
+        _sealed("comment"),
         CheckConstraint("released_at IS NULL OR released_at >= marked_at", name="released_at_valid"),
         Index("ix_submission_feedback_submission", "submission_id"),
     )
@@ -203,7 +210,7 @@ class PeerReview(AssignmentRow, Base):
         _fk("reviewer_learner_id", "learners"),
         CheckConstraint("status IN ('assigned', 'submitted')", name="status_valid"),
         CheckConstraint("rubric_scores IS NULL OR jsonb_typeof(rubric_scores) = 'object'", name="rubric_scores_valid"),
-        CheckConstraint("comment IS NULL OR length(comment) <= 2000", name="comment_valid"),
+        _sealed("comment"),
         CheckConstraint("(status = 'submitted') = (submitted_at IS NOT NULL)", name="submitted_at_valid"),
         Index("ix_peer_reviews_submission", "submission_id"),
     )

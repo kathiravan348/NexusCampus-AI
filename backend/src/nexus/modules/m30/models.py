@@ -1,4 +1,4 @@
-"""SQLAlchemy mappings for migration 0042_courses (M30, NEX-281)."""
+"""SQLAlchemy mappings for migrations 0042_courses and 0068_seal_courses_assignments (M30, NEX-281, NEX-339)."""
 
 from datetime import date, datetime
 
@@ -29,6 +29,13 @@ def _ids(column: str, limit: int) -> CheckConstraint:
 
 def _profile(column: str) -> ForeignKeyConstraint:
     return ForeignKeyConstraint([column, "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"])
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class CourseRow:
@@ -187,7 +194,7 @@ class DiscussionPost(CourseRow, Base):
         CheckConstraint("parent_post_id <> id", name="parent_not_self"),
         CheckConstraint("hidden = (hidden_by_profile_id IS NOT NULL)", name="hidden_by_valid"),
         CheckConstraint("edited_at >= created_at", name="edited_at_valid"),
-        CheckConstraint("length(btrim(body)) BETWEEN 1 AND 5000", name="body_valid"),
+        _sealed("body"),
         CheckConstraint("length(client_id) BETWEEN 1 AND 128", name="client_id_valid"),
         Index("ix_discussion_posts_thread", "thread_id", "created_at"),
     )

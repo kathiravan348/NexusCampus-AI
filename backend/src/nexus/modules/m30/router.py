@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import HEADER
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
@@ -17,9 +18,11 @@ from nexus.modules.m30.schemas import (
     DiscussionPostOut,
     DiscussionThreadOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m30 courses"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M30"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 POST_BODY = {
     "requestBody": {
@@ -60,12 +63,12 @@ async def threads(auth: Reader, space_id: str, page: Paging) -> Page[DiscussionT
 
 
 @router.get("/threads/{thread_id}/posts")
-async def posts(auth: Reader, thread_id: str, page: Paging) -> Page[DiscussionPostOut]:
-    return await service.posts(auth, thread_id, page)
+async def posts(auth: Reader, thread_id: str, page: Paging, cipher: Cipher) -> Page[DiscussionPostOut]:
+    return await service.posts(auth, thread_id, page, cipher)
 
 
 # The body is read after the guard so malformed JSON cannot mask a disabled module or missing permission; the guard
 # has already checked the `Idempotency-Key` header's length and characters.
 @router.post("/threads/{thread_id}/posts", status_code=201, openapi_extra=POST_BODY)
-async def create_post(auth: Reader, thread_id: str, request: Request) -> DiscussionPostOut:
-    return await service.create_post(auth, thread_id, request.headers.get(HEADER), await request.body())
+async def create_post(auth: Reader, thread_id: str, request: Request, cipher: Cipher) -> DiscussionPostOut:
+    return await service.create_post(auth, thread_id, request.headers.get(HEADER), await request.body(), cipher)

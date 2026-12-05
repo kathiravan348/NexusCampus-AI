@@ -1,17 +1,27 @@
 """M32 API: reads, paging, visibility per role, mark-only routes, anonymous peer-review redaction, submission writes,
 check order, conflicts, replay, module switch, tenant isolation, audit and schema (NEX-283)."""
 
+import asyncio
 import json
+import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m32.models import (
     AiMarkingSuggestion,
     Assignment,
@@ -49,6 +59,16 @@ U6 = "66666666-6666-4666-8666-666666666666"
 U7 = "77777777-7777-4777-8777-777777777777"
 U8 = "88888888-8888-4888-8888-888888888888"
 U9 = "99999999-9999-4999-8999-999999999999"
+ROHAN_TEXT = "SECRET_SUB_ROHAN Rohan group answer"
+PEER_TEXT = "SECRET_SUB_PEER Peer answer"
+FB_REL_TEXT = "SECRET_FB_REL Well argued"
+FB_DRAFT_TEXT = "SECRET_FB_DRAFT Internal note"
+PR_ANON_TEXT = "SECRET_PR_ANON Strong thesis"
+SEALED_COLS = (
+    ("assignment_submissions", "text"),
+    ("submission_feedback", "comment"),
+    ("peer_reviews", "comment"),
+)
 
 ASSIGNMENT_KEYS = {
     "id",
@@ -313,7 +333,11 @@ def _seed_people_and_spaces(conn: Any) -> None:
         conn.execute(sp_sql, row)
 
 
-def _seed_assignments(conn: Any) -> None:
+def _seal(vault: Vault, tenant_id: str, field: str, value: str) -> str:
+    return asyncio.run(FieldCipher(vault).encrypt(key_name(tenant_id, "tenant_data"), field, value))
+
+
+def _seed_assignments(conn: Any, vault: Vault) -> None:
     now = datetime.now(UTC)
     past, soon, later, very_late = (
         now - timedelta(days=5),
@@ -529,7 +553,7 @@ def _seed_assignments(conn: Any) -> None:
             "gl": ["m32-l-anaya"],
             "att": 1,
             "st": "returned",
-            "tx": "Rohan group answer",
+            "tx": _seal(vault, "ten-ls", "assignment_submissions.text", ROHAN_TEXT),
             "fl": sample_files,
             "lu": "https://example.edu/rohan",
             "sat": past + timedelta(hours=1),
@@ -544,7 +568,7 @@ def _seed_assignments(conn: Any) -> None:
             "gl": [],
             "att": 1,
             "st": "submitted",
-            "tx": "Peer answer",
+            "tx": _seal(vault, "ten-ls", "assignment_submissions.text", PEER_TEXT),
             "fl": "[]",
             "lu": None,
             "sat": past + timedelta(hours=2),
@@ -559,7 +583,7 @@ def _seed_assignments(conn: Any) -> None:
             "gl": [],
             "att": 1,
             "st": "submitted",
-            "tx": "Other space answer",
+            "tx": _seal(vault, "ten-ls", "assignment_submissions.text", "Other space answer"),
             "fl": "[]",
             "lu": None,
             "sat": past + timedelta(hours=2),
@@ -574,7 +598,7 @@ def _seed_assignments(conn: Any) -> None:
             "gl": [],
             "att": 1,
             "st": "submitted",
-            "tx": "Foreign answer",
+            "tx": _seal(vault, "ten-rv", "assignment_submissions.text", "Foreign answer"),
             "fl": "[]",
             "lu": None,
             "sat": past + timedelta(hours=2),
@@ -596,7 +620,7 @@ def _seed_assignments(conn: Any) -> None:
             "s": "m32-sub-rohan",
             "m": 18.5,
             "rs": json.dumps({"clarity": 4}),
-            "c": "Well argued",
+            "c": _seal(vault, "ten-ls", "submission_feedback.comment", FB_REL_TEXT),
             "by": "rp-ls-arjun-staff",
             "mat": past + timedelta(hours=3),
             "rat": past + timedelta(hours=4),
@@ -607,7 +631,7 @@ def _seed_assignments(conn: Any) -> None:
             "s": "m32-sub-rohan",
             "m": 19.0,
             "rs": None,
-            "c": "Internal note",
+            "c": _seal(vault, "ten-ls", "submission_feedback.comment", FB_DRAFT_TEXT),
             "by": "rp-ls-arjun-staff",
             "mat": past + timedelta(hours=5),
             "rat": None,
@@ -618,7 +642,7 @@ def _seed_assignments(conn: Any) -> None:
             "s": "m32-sub-rv",
             "m": 9.0,
             "rs": None,
-            "c": "Foreign",
+            "c": _seal(vault, "ten-rv", "submission_feedback.comment", "Foreign"),
             "by": "rp-rv-helen-staff",
             "mat": past + timedelta(hours=3),
             "rat": past + timedelta(hours=4),
@@ -641,7 +665,7 @@ def _seed_assignments(conn: Any) -> None:
             "anon": True,
             "st": "submitted",
             "rs": json.dumps({"clarity": 5}),
-            "c": "Strong thesis",
+            "c": _seal(vault, "ten-ls", "peer_reviews.comment", PR_ANON_TEXT),
             "sat": past + timedelta(hours=6),
         },
         {
@@ -684,11 +708,12 @@ def _seed_assignments(conn: Any) -> None:
 
 
 @pytest.fixture
-def m32_data(test_db: DbUrls) -> Iterator[Engine]:
+def m32_data(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _seed_people_and_spaces(conn)
-        _seed_assignments(conn)
+        _seed_assignments(conn, vault)
     try:
         yield engine
     finally:
@@ -790,13 +815,15 @@ def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycl
     # 3. Enrolled learner (Rohan, author): own submission, released feedback, redacted anon review, 403 mark.
     sign_in(client, kc, **ROHAN)
     assert ids(client.get(API + "assignments")) == visible_class
-    assert ids(client.get(API + f"assignments/{A_PUB}/submissions")) == ["m32-sub-rohan"]
+    rohan_subs = client.get(API + f"assignments/{A_PUB}/submissions").json()["items"]
+    assert [(r["id"], r["text"]) for r in rohan_subs] == [("m32-sub-rohan", ROHAN_TEXT)]
     assert ids(client.get(API + f"assignments/{A_PUB}/submissions", params={"author": "self"})) == ["m32-sub-rohan"]
-    assert ids(client.get(API + "submissions/m32-sub-rohan/feedback")) == ["m32-fb-rel"]
+    rohan_fb = client.get(API + "submissions/m32-sub-rohan/feedback").json()["items"]
+    assert [(r["id"], r["comment"]) for r in rohan_fb] == [("m32-fb-rel", FB_REL_TEXT)]
     rohan_prs = client.get(API + "submissions/m32-sub-rohan/peer-reviews").json()["items"]
-    assert [(r["id"], r["reviewerLearnerId"]) for r in rohan_prs] == [
-        ("m32-pr-anon", None),
-        ("m32-pr-named", "m32-l-peer"),
+    assert [(r["id"], r["reviewerLearnerId"], r["comment"]) for r in rohan_prs] == [
+        ("m32-pr-anon", None, PR_ANON_TEXT),
+        ("m32-pr-named", "m32-l-peer", None),
     ]
     assert client.get(API + "submissions/m32-sub-rohan/originality").status_code == 403
     assert client.get(API + "submissions/m32-sub-rohan/ai-suggestions").status_code == 403
@@ -842,8 +869,9 @@ def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycl
 
 @pytest.mark.usefixtures("m32_data")
 def test_submission_writes_order_conflicts_replay_and_audit(
-    client: TestClient, kc: FakeKeycloak, m32_data: Engine
+    client: TestClient, kc: FakeKeycloak, m32_data: Engine, caplog: pytest.LogCaptureFixture
 ) -> None:
+    caplog.set_level(logging.DEBUG)
     essay_text = "Private learner essay prose"
     essay_link = "https://private.example.edu/essay-doc"
 
@@ -955,6 +983,7 @@ def test_submission_writes_order_conflicts_replay_and_audit(
         headers=csrf(client, "m32-key-d2"),
     )
     assert draft2.status_code == 200 and draft2.json()["id"] == d1["id"] and draft2.json()["attempt"] == 2
+    assert draft2.json()["text"] == essay_text
     submitted = client.post(
         API + f"assignments/{A_PUB}/submissions",
         json={"clientId": U6, "text": essay_text, "linkUrl": essay_link, "submit": True},
@@ -963,7 +992,13 @@ def test_submission_writes_order_conflicts_replay_and_audit(
     assert submitted.status_code == 200, submitted.text
     sub_row = submitted.json()
     assert sub_row["id"] == d1["id"] and sub_row["attempt"] == 2 and sub_row["status"] == "submitted"
+    assert sub_row["text"] == essay_text
     assert sub_row["submittedAt"] is not None and sub_row["submittedAt"].endswith("Z")
+    with m32_data.connect() as conn:
+        stored_text = conn.scalar(text("SELECT text FROM assignment_submissions WHERE id = :id"), {"id": sub_row["id"]})
+        cached = conn.scalar(text("SELECT response::text FROM idempotency_keys WHERE key = 'm32-key-sub'"))
+    assert isinstance(stored_text, str) and stored_text.startswith("v1:") and essay_text not in stored_text
+    assert isinstance(cached, str) and essay_text not in cached
 
     # Replay inside 24 h (via Idempotency-Key) and after key expiry (via clientId, even if assignment is closed).
     replay_guard = client.post(
@@ -1095,6 +1130,110 @@ def test_submission_writes_order_conflicts_replay_and_audit(
     assert essay_text not in dumped and essay_link not in dumped
     assert {"field": "text", "sensitive": True} in audits[-1].changes
     assert {"field": "linkUrl", "sensitive": True} in audits[-1].changes
+    assert essay_text not in caplog.text
+
+
+def test_m32_columns_sealed_at_rest_and_no_sensitive_read_audit(
+    client: TestClient, kc: FakeKeycloak, m32_data: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    for pair in SEALED_COLS:
+        assert ENCRYPTED_COLUMNS[pair].purpose == "tenant_data"
+        assert ENCRYPTED_COLUMNS[pair].field == ".".join(pair)
+    with m32_data.connect() as conn:
+        for table, column in SEALED_COLS:
+            values = conn.scalars(
+                text(f"SELECT {column} FROM {table} WHERE id LIKE 'm32-%' AND {column} IS NOT NULL")  # noqa: S608
+            ).all()
+            assert values and all(v.startswith("v1:") for v in values), (table, column)
+            for plain in (ROHAN_TEXT, PEER_TEXT, FB_REL_TEXT, FB_DRAFT_TEXT, PR_ANON_TEXT):
+                assert all(plain not in v for v in values)
+        before_audits = int(conn.scalar(text("SELECT count(*) FROM audit_events WHERE action LIKE 'm32.%'")) or 0)
+
+    sign_in(client, kc, **MARKER)
+    subs = client.get(API + f"assignments/{A_PUB}/submissions").json()["items"]
+    assert [(r["id"], r["text"]) for r in subs] == [("m32-sub-peer", PEER_TEXT), ("m32-sub-rohan", ROHAN_TEXT)]
+    fbs = client.get(API + "submissions/m32-sub-rohan/feedback").json()["items"]
+    assert [(r["id"], r["comment"]) for r in fbs] == [("m32-fb-draft", FB_DRAFT_TEXT), ("m32-fb-rel", FB_REL_TEXT)]
+    prs = client.get(API + "submissions/m32-sub-rohan/peer-reviews").json()["items"]
+    assert [(r["id"], r["comment"]) for r in prs] == [("m32-pr-anon", PR_ANON_TEXT), ("m32-pr-named", None)]
+
+    sign_in(client, kc, **PEER)  # a learner reads only own submission; 404 on Rohan's feedback and peer reviews
+    peer_subs = client.get(API + f"assignments/{A_PUB}/submissions").json()["items"]
+    assert [(r["id"], r["text"]) for r in peer_subs] == [("m32-sub-peer", PEER_TEXT)]
+    assert client.get(API + "submissions/m32-sub-rohan/feedback").status_code == 404
+    assert client.get(API + "submissions/m32-sub-rohan/peer-reviews").status_code == 404
+
+    with m32_data.connect() as conn:
+        after_audits = int(conn.scalar(text("SELECT count(*) FROM audit_events WHERE action LIKE 'm32.%'")) or 0)
+    assert after_audits == before_audits  # ordinary course work: no sensitive-read audit
+    for plain in (ROHAN_TEXT, PEER_TEXT, FB_REL_TEXT, FB_DRAFT_TEXT, PR_ANON_TEXT):
+        assert plain not in caplog.text
+    for sql in (
+        "UPDATE assignment_submissions SET text = 'Plain fixture' WHERE id = 'm32-sub-rohan'",
+        "UPDATE submission_feedback SET comment = 'Plain fixture' WHERE id = 'm32-fb-rel'",
+        "UPDATE peer_reviews SET comment = 'Plain fixture' WHERE id = 'm32-pr-anon'",
+    ):
+        with pytest.raises(IntegrityError), m32_data.begin() as conn:
+            conn.execute(text(sql))
+
+
+def test_destroyed_key_blocks_sealed_m32_reads_and_writes(
+    client: TestClient, kc: FakeKeycloak, m32_data: Engine
+) -> None:
+    sign_in(client, kc, **ROHAN)
+    saved = client.post(
+        API + f"assignments/{A_PUB}/submissions",
+        json={"clientId": U4, "text": "SECRET_REPLAY_ESSAY", "linkUrl": None, "submit": False},
+        headers=csrf(client, "m32-key-del"),
+    )
+    assert saved.status_code == 200
+    with m32_data.begin() as conn:
+        conn.execute(text("DELETE FROM idempotency_keys WHERE key = 'm32-key-del'"))
+
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+
+    for res in (
+        client.get(API + f"assignments/{A_PUB}/submissions"),
+        client.get(API + "submissions/m32-sub-rohan/feedback"),
+        client.get(API + "submissions/m32-sub-rohan/peer-reviews"),
+        client.post(
+            API + f"assignments/{A_PUB}/submissions",
+            json={"clientId": U4, "text": "SECRET_REPLAY_ESSAY", "linkUrl": None, "submit": False},
+            headers=csrf(client),
+        ),
+        client.post(
+            API + f"assignments/{A_TEXT}/submissions",
+            json={"clientId": U5, "text": "SECRET_NEW_ESSAY", "linkUrl": None, "submit": True},
+            headers=csrf(client),
+        ),
+    ):
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        for plain in (ROHAN_TEXT, FB_REL_TEXT, PR_ANON_TEXT, "SECRET_REPLAY_ESSAY", "SECRET_NEW_ESSAY"):
+            assert plain not in res.text
+
+
+def test_seal_migration_refuses_m32_plaintext(m32_data: Engine) -> None:
+    migration = import_module("migrations.versions.0068_seal_courses_assignments")
+    with m32_data.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        for table, column, row_id in (
+            ("assignment_submissions", "text", "m32-sub-rohan"),
+            ("submission_feedback", "comment", "m32-fb-rel"),
+            ("peer_reviews", "comment", "m32-pr-anon"),
+        ):
+            with conn.begin_nested() as sp:
+                conn.execute(text(f"UPDATE {table} SET {column} = 'Plain fixture' WHERE id = :id"), {"id": row_id})  # noqa: S608
+                with (
+                    pytest.raises(DBAPIError, match=rf"Plaintext in {table}\.{column}.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+        txn.rollback()
 
 
 def test_module_switch_precedes_body(client: TestClient, kc: FakeKeycloak, test_db: DbUrls) -> None:
