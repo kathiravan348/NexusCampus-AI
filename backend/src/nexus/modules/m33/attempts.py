@@ -17,6 +17,7 @@ from sqlalchemy import text as sa_text
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
 from nexus.modules.m13.models import Enrolment, Learner
@@ -33,7 +34,14 @@ from nexus.modules.m33.schemas import (
     TestAttemptOut,
     TestResponseOut,
 )
-from nexus.modules.m33.service import learner_attempt, results_released, results_visible
+from nexus.modules.m33.service import (
+    learner_attempt,
+    read_text_answer,
+    response_view,
+    results_released,
+    results_visible,
+    seal_text_answer,
+)
 
 CENT = Decimal("0.01")
 ANSWER_FIELDS = ("selectedOptionIds", "textAnswer", "numericAnswer", "flagged")
@@ -105,7 +113,9 @@ async def _own_attempt(auth: Authorized, attempt_id: str, *, lock: bool) -> tupl
     return attempt, test
 
 
-async def _delivery(auth: Authorized, attempt: TestAttempt, test: OnlineTest) -> AttemptDeliveryOut:
+async def _delivery(
+    auth: Authorized, attempt: TestAttempt, test: OnlineTest, cipher: FieldCipher
+) -> AttemptDeliveryOut:
     if attempt.delivery is None:  # an attempt that was never delivered by this API (seeded rows)
         raise _conflict("This attempt has no delivered paper.")
     rows = await auth.ctx.db.scalars(
@@ -113,7 +123,7 @@ async def _delivery(auth: Authorized, attempt: TestAttempt, test: OnlineTest) ->
         .where(TestResponse.attempt_id == attempt.id)
         .order_by(TestResponse.answered_at, TestResponse.id)
     )
-    answers = [TestResponseOut.model_validate(row, from_attributes=True) for row in rows]
+    answers = [await response_view(row, cipher) for row in rows]
     if not results_released(test, attempt):
         hidden = {"auto_score": None, "manual_score": None, "marked_by_staff_profile_id": None}
         answers = [answer.model_copy(update=hidden) for answer in answers]
@@ -193,7 +203,9 @@ async def _audit(
     await record_audit(auth.ctx.db, auth.ctx.tenant, event)
 
 
-async def start_attempt(auth: Authorized, test_id: str, body: bytes) -> tuple[int, AttemptDeliveryOut]:
+async def start_attempt(
+    auth: Authorized, test_id: str, body: bytes, cipher: FieldCipher
+) -> tuple[int, AttemptDeliveryOut]:
     test, learner_id = await _learner_test(auth, test_id)
     try:
         data = StartAttemptIn.model_validate_json(body or b"null")
@@ -210,7 +222,7 @@ async def start_attempt(auth: Authorized, test_id: str, body: bytes) -> tuple[in
     )
     retry = next((row for row in own if row.client_id == data.client_id), None)
     if retry is not None:
-        return 200, await _delivery(auth, retry, test)
+        return 200, await _delivery(auth, retry, test, cipher)
     now = datetime.now(UTC)
     if (
         test.status != "open"
@@ -240,17 +252,19 @@ async def start_attempt(auth: Authorized, test_id: str, body: bytes) -> tuple[in
     db.add(attempt)
     await db.flush()
     await _audit(auth, "m33.attempt.started", ("testAttempt", attempt.id), "status", "startedAt", "clientId")
-    return 201, await _delivery(auth, attempt, test)
+    return 201, await _delivery(auth, attempt, test, cipher)
 
 
-async def delivery(auth: Authorized, attempt_id: str) -> AttemptDeliveryOut:
+async def delivery(auth: Authorized, attempt_id: str, cipher: FieldCipher) -> AttemptDeliveryOut:
     attempt, test = await _own_attempt(auth, attempt_id, lock=False)
     if attempt.status != "in_progress":
         raise not_found()
-    return await _delivery(auth, attempt, test)
+    return await _delivery(auth, attempt, test, cipher)
 
 
-async def save_answer(auth: Authorized, attempt_id: str, item_id: str, body: bytes, key: str | None) -> TestResponseOut:
+async def save_answer(
+    auth: Authorized, attempt_id: str, item_id: str, body: bytes, key: str | None, cipher: FieldCipher
+) -> TestResponseOut:
     attempt, _ = await _own_attempt(auth, attempt_id, lock=True)
     if attempt.status != "in_progress" or attempt.delivery is None or attempt.deadline_at is None:
         raise not_found()
@@ -264,7 +278,7 @@ async def save_answer(auth: Authorized, attempt_id: str, item_id: str, body: byt
         select(TestResponse).where(TestResponse.attempt_id == attempt.id, TestResponse.item_id == item_id)
     )
     if existing is not None and existing.request_key == key:  # outbox replay after the 24 h key window (D99)
-        return TestResponseOut.model_validate(existing, from_attributes=True)
+        return await response_view(existing, cipher)
     now = datetime.now(UTC)
     if now >= attempt.deadline_at:
         raise _conflict("The time for this attempt is over.")
@@ -279,7 +293,8 @@ async def save_answer(auth: Authorized, attempt_id: str, item_id: str, body: byt
     row = existing or TestResponse(
         id=new_id("res"), tenant_id=auth.ctx.tenant.tenant_id, attempt_id=attempt.id, item_id=item_id
     )
-    row.selected_option_ids, row.text_answer = list(data.selected_option_ids), data.text_answer
+    row.selected_option_ids = list(data.selected_option_ids)
+    row.text_answer = await seal_text_answer(row.tenant_id, data.text_answer, cipher)
     row.numeric_answer, row.flagged, row.request_key = data.numeric_answer, data.flagged, key
     row.auto_score = row.manual_score = row.marked_by_staff_profile_id = None
     row.answered_at = now
@@ -288,14 +303,14 @@ async def save_answer(auth: Authorized, attempt_id: str, item_id: str, body: byt
     await db.flush()
     sensitive = ("selectedOptionIds", "textAnswer", "numericAnswer")
     await _audit(auth, "m33.response.saved", ("testResponse", row.id), *ANSWER_FIELDS, sensitive=sensitive)
-    return TestResponseOut.model_validate(row, from_attributes=True)
+    return await response_view(row, cipher)
 
 
 def _cents(value: Decimal) -> Decimal:
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
-def score(item: QuestionItem, answer: TestResponse) -> Decimal | None:
+async def score(item: QuestionItem, answer: TestResponse, cipher: FieldCipher) -> Decimal | None:
     """The mock's `score`: exact choice set, numeric tolerance, trimmed lower-case text, partial `order` credit and
     `-negativePoints` for a wrong non-empty answer; essays wait for a person."""
     full, wrong = Decimal(item.max_points), -Decimal(item.negative_points)
@@ -308,7 +323,7 @@ def score(item: QuestionItem, answer: TestResponse) -> Decimal | None:
         hit = abs(answer.numeric_answer - float(target["value"])) <= float(target["tolerance"])
         return full if hit else wrong
     if item.kind == "short_text":
-        text = (answer.text_answer or "").strip()
+        text = ((await read_text_answer(answer, cipher)) or "").strip()
         if not text:
             return Decimal(0)
         return full if any(value.strip().lower() == text.lower() for value in item.accepted_answers) else wrong
@@ -324,7 +339,7 @@ def score(item: QuestionItem, answer: TestResponse) -> Decimal | None:
     return full if len(chosen) == len(correct) and correct.issuperset(chosen) else wrong
 
 
-async def submit_attempt(auth: Authorized, attempt_id: str, body: bytes) -> TestAttemptOut:
+async def submit_attempt(auth: Authorized, attempt_id: str, body: bytes, cipher: FieldCipher) -> TestAttemptOut:
     attempt, test = await _own_attempt(auth, attempt_id, lock=True)
     try:
         empty = json.loads(body) == {} if body else True
@@ -340,7 +355,7 @@ async def submit_attempt(auth: Authorized, attempt_id: str, body: bytes) -> Test
     rows = list(await db.scalars(select(TestResponse).where(TestResponse.attempt_id == attempt.id)))
     total = Decimal(0)
     for row in rows:
-        row.auto_score = score(items[row.item_id], row)
+        row.auto_score = await score(items[row.item_id], row, cipher)
         total += row.auto_score or 0
     now = datetime.now(UTC)
     attempt.status = "auto_submitted" if now > attempt.deadline_at else "submitted"

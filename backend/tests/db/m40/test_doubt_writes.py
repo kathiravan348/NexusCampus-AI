@@ -125,8 +125,12 @@ def test_m40_mutations_replay_and_audit(
     staff_verify = f"doubts/{{doubt}}/answers/{staff_answer['id']}/verify"
     assert staff.post(data.path(staff_verify), headers=csrf(staff, "verify-staff")).status_code == 409
     for key, route, expected in (
-        ("verify", "doubts/{doubt}/answers/{ai}/verify", {"verifiedByStaffProfileId": data.id("staff")}),
-        ("close", "doubts/{doubt}/close", {"status": "closed"}),
+        (
+            "verify",
+            "doubts/{doubt}/answers/{ai}/verify",
+            {"verifiedByStaffProfileId": data.id("staff"), "text": ANSWER_TEXT},
+        ),
+        ("close", "doubts/{doubt}/close", {"status": "closed", "text": DOUBT_TEXT}),
         ("share", "weak-topic-plans/{plan}/share", {"status": "shared", "sharedByStaffProfileId": data.id("staff")}),
     ):
         path = data.path(route)
@@ -143,6 +147,8 @@ def test_m40_mutations_replay_and_audit(
 
     with owner.begin() as db:
         tenant_context(db, TENANT)
+        stored = db.scalar(text("SELECT text FROM doubt_answers WHERE id = :id"), {"id": staff_answer["id"]})
+        assert stored is not None and stored.startswith("v1:") and ANSWER_TEXT not in stored
         events = db.execute(
             text("""
                 SELECT action, target_id, changes FROM audit_events WHERE actor_id = :user AND module_id = 'M40'

@@ -118,8 +118,11 @@ class PracticeFeedbackOut(TenantRowOut):
     media_item_id: Id
     ai_generated: Literal[True]
     tier: Literal["fast", "balanced", "reasoning", "embedding", "multimodal"]
-    feedback: Annotated[str, StringConstraints(min_length=1, max_length=3000)]
-    focus_points: Annotated[list[Annotated[str, StringConstraints(min_length=1, max_length=200)]], Field(max_length=5)]
+    feedback: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=3000)]
+    focus_points: Annotated[
+        list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]],
+        Field(max_length=5),
+    ]
     status: Literal["draft", "shared"]
     shared_by_staff_profile_id: Id | None
     shared_at: datetime | None

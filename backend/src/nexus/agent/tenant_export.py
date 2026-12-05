@@ -83,6 +83,12 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ("peer_reviews", "comment"): EncryptedField("tenant_data", "peer_reviews.comment"),
     ("live_summaries", "summary"): EncryptedField("tenant_data", "live_summaries.summary"),
     ("survey_answers", "text"): EncryptedField("tenant_data", "survey_answers.text"),
+    ("test_responses", "text_answer"): EncryptedField("tenant_data", "test_responses.text_answer"),
+    ("doubts", "text"): EncryptedField("tenant_data", "doubts.text"),
+    ("doubt_answers", "text"): EncryptedField("tenant_data", "doubt_answers.text"),
+    ("parent_reports", "teacher_comment"): EncryptedField("tenant_data", "parent_reports.teacher_comment"),
+    ("practice_feedback", "feedback"): EncryptedField("tenant_data", "practice_feedback.feedback"),
+    ("practice_feedback", "focus_points"): EncryptedField("tenant_data", "practice_feedback.focus_points"),
 }
 
 

@@ -249,7 +249,10 @@ class TestResponse(OnlineTestRow, Base):
         _fk("marked_by_staff_profile_id", "role_profiles"),
         UniqueConstraint("attempt_id", "item_id", name="uq_test_responses_attempt_item"),
         _ids("selected_option_ids", 10),
-        CheckConstraint("text_answer IS NULL OR length(text_answer) <= 20000", name="text_answer_valid"),
+        CheckConstraint(
+            "text_answer IS NULL OR text_answer ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+            name="text_answer_encrypted",
+        ),
         CheckConstraint(
             "numeric_answer IS NULL OR (numeric_answer <> 'NaN'::double precision AND "
             "numeric_answer <> 'Infinity'::double precision AND numeric_answer <> '-Infinity'::double precision)",

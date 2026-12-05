@@ -1,7 +1,10 @@
 """M41 catalogue, session and booking endpoints."""
 
+import json
 import re
+from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime, time
+from functools import partial
 from typing import Annotated
 from zoneinfo import ZoneInfo
 
@@ -13,9 +16,11 @@ from starlette.routing import Match
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.schemas import Contract
+from nexus.core.vault import key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
@@ -42,9 +47,11 @@ from nexus.modules.m41.schemas import (
     SessionBookingOut,
     SessionPackOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m41 session courses"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M41"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -73,13 +80,23 @@ class WriteIdempotency:
 
 
 async def _page[Row: SessionCourseRow, Out: Contract](
-    auth: Authorized, paging: PageQuery, model: type[Row], out: type[Out], *filters: ColumnElement[bool]
+    auth: Authorized,
+    paging: PageQuery,
+    model: type[Row],
+    out: type[Out],
+    *filters: ColumnElement[bool],
+    view: Callable[[Row], Awaitable[Out]] | None = None,
 ) -> Page[Out]:
     statement = select(model).where(model.tenant_id == auth.ctx.tenant.tenant_id, *filters)
     db = auth.ctx.db
     total = (await db.execute(select(func.count()).select_from(statement.subquery()))).scalar_one()
     rows = await db.scalars(statement.order_by(model.id).limit(paging.page_size).offset(paging.offset))
-    return Page.of([out.model_validate(row, from_attributes=True) for row in rows], total, paging)
+    items = (
+        [await view(row) for row in rows]
+        if view is not None
+        else [out.model_validate(row, from_attributes=True) for row in rows]
+    )
+    return Page.of(items, total, paging)
 
 
 async def _learner_page[Row: SessionCourseRow, Out: Contract](
@@ -89,11 +106,13 @@ async def _learner_page[Row: SessionCourseRow, Out: Contract](
     out: type[Out],
     column: InstrumentedAttribute[str],
     learner_id: str | None,
+    *,
+    view: Callable[[Row], Awaitable[Out]] | None = None,
 ) -> Page[Out]:
-    if learner_id is None:
-        return await _page(auth, page, model, out)
-    await service.found(auth.ctx.db, select(Learner.id).where(Learner.id == learner_id))
-    return await _page(auth, page, model, out, column == learner_id)
+    if learner_id is not None:
+        await service.found(auth.ctx.db, select(Learner.id).where(Learner.id == learner_id))
+    filters = () if learner_id is None else (column == learner_id,)
+    return await _page(auth, page, model, out, *filters, view=view)
 
 
 def _invalid_boundary(field: str, message: str) -> ApiError:
@@ -164,10 +183,30 @@ async def exams(auth: Reader, page: Paging, learner_id: LearnerId = None) -> Pag
     return await _learner_page(auth, page, LevelExam, LevelExamOut, LevelExam.learner_id, learner_id)
 
 
+async def _feedback_view(cipher: FieldCipher, row: PracticeFeedback) -> PracticeFeedbackOut:
+    key = key_name(row.tenant_id, "tenant_data")
+    values = {field: getattr(row, field) for field in PracticeFeedbackOut.model_fields}
+    try:
+        values["feedback"] = await cipher.decrypt(key, "practice_feedback.feedback", row.feedback)
+        focus_points = await cipher.decrypt(key, "practice_feedback.focus_points", row.focus_points)
+        values["focus_points"] = json.loads(focus_points)
+        return PracticeFeedbackOut.model_validate(values)
+    except (FieldUnreadable, ValueError):
+        raise ApiError(500, "internal", "Unable to read the practice feedback.") from None
+
+
 @router.get("/practice-feedback")
-async def feedback(auth: Reader, page: Paging, learner_id: LearnerId = None) -> Page[PracticeFeedbackOut]:
+async def feedback(
+    auth: Reader, page: Paging, cipher: Cipher, learner_id: LearnerId = None
+) -> Page[PracticeFeedbackOut]:
     return await _learner_page(
-        auth, page, PracticeFeedback, PracticeFeedbackOut, PracticeFeedback.learner_id, learner_id
+        auth,
+        page,
+        PracticeFeedback,
+        PracticeFeedbackOut,
+        PracticeFeedback.learner_id,
+        learner_id,
+        view=partial(_feedback_view, cipher),
     )
 
 

@@ -38,6 +38,13 @@ def _text(column: str, low: int, high: int) -> str:
     return f"{column} = btrim({column}) AND length({column}) BETWEEN {low} AND {high}"
 
 
+def _encrypted(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
+
+
 TIER_VALID = "tier IN ('fast', 'balanced', 'reasoning', 'embedding', 'multimodal')"
 ACADEMIC_CODE = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
 
@@ -141,7 +148,7 @@ class Doubt(TestPrepRow, Base):
         _fk("question_item_id", "question_items"),
         _fk("subject_id", "subjects"),
         _ref("doubts"),
-        CheckConstraint(_text("text", 1, 4000), name="text_valid"),
+        _encrypted("text"),
         CheckConstraint("attachment_count BETWEEN 0 AND 5", name="attachments_valid"),
         CheckConstraint("status IN ('open', 'ai_answered', 'answered', 'closed')", name="status_valid"),
         Index("ix_doubts_learner", "learner_id"),
@@ -167,7 +174,7 @@ class DoubtAnswer(TestPrepRow, Base):
         _fk("verified_by_staff_profile_id", "role_profiles"),
         UniqueConstraint("tenant_id", "request_user_id", "request_key", name="uq_doubt_answers_request"),
         CheckConstraint("kind IN ('ai', 'staff')", name="kind_valid"),
-        CheckConstraint(_text("text", 1, 8000), name="text_valid"),
+        _encrypted("text"),
         CheckConstraint(TIER_VALID, name="tier_valid"),
         CheckConstraint("m40_sources_valid(sources)", name="sources_valid"),
         CheckConstraint(
@@ -254,7 +261,7 @@ class ParentReport(TestPrepRow, Base):
         CheckConstraint("tests_taken >= 0", name="tests_valid"),
         CheckConstraint("average_percentile_bps BETWEEN 0 AND 10000", name="percentile_valid"),
         CheckConstraint("attendance_bps BETWEEN 0 AND 10000", name="attendance_valid"),
-        CheckConstraint(_text("teacher_comment", 0, 2000), name="comment_valid"),
+        _encrypted("teacher_comment"),
         CheckConstraint("status IN ('draft', 'sent')", name="status_valid"),
         CheckConstraint(
             "(status = 'sent') = (sent_by_staff_profile_id IS NOT NULL) AND (status = 'sent') = (sent_at IS NOT NULL)",

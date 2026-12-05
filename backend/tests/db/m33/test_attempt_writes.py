@@ -372,6 +372,14 @@ def test_start_answer_submit_scoring_and_replays(client: TestClient, kc: FakeKey
         row = res.json()
         assert set(row) == RESPONSE_KEYS and row["itemId"] == item_id and row["attemptId"] == att
         assert (row["autoScore"], row["manualScore"], row["markedByStaffProfileId"]) == (None, None, None)
+    short_answer = saved[ST].json()
+    assert short_answer["textAnswer"] == "  photosynthesis "
+    with m33w.begin() as conn:
+        stored = conn.scalar(text("SELECT text_answer FROM test_responses WHERE id = :id"), {"id": short_answer["id"]})
+        assert stored is not None and stored.startswith("v1:") and "photosynthesis" not in stored
+        conn.execute(text("DELETE FROM idempotency_keys WHERE key = 'k-st'"))
+    assert me.put(att, ST, answer([], "  photosynthesis "), "k-st").json() == short_answer
+    assert short_answer in me.delivery(att).json()["answers"]
     # Upsert keeps one row per item; replay inside 24 h (guard) and after it (stored request key) write nothing.
     first_sc = saved[SC].json()
     changed = me.put(att, SC, answer(["A"]), "k-sc2")
@@ -392,7 +400,9 @@ def test_start_answer_submit_scoring_and_replays(client: TestClient, kc: FakeKey
     assert set(out) == ATTEMPT_KEYS and out["status"] == "submitted" and out["submittedAt"].endswith("Z")
     assert out["scorePoints"] == 7.08  # -1.25 + 3 + 2 + 2.5 + 0.83
     sign_in(client, kc, **TEACHER_READ)
-    scores = {r["itemId"]: r["autoScore"] for r in client.get(API + f"attempts/{att}/responses").json()["items"]}
+    responses = {r["itemId"]: r for r in client.get(API + f"attempts/{att}/responses").json()["items"]}
+    assert responses[ST]["textAnswer"] == short_answer["textAnswer"]
+    scores = {item_id: response["autoScore"] for item_id, response in responses.items()}
     assert scores == {SC: -1.25, MC: 3.0, ST: 2.0, NUM: 2.5, ORD: 0.83}
     sign_in(client, kc, **ROHAN)
     assert me.submit(att).json() == out  # replay: learner view, no second write
