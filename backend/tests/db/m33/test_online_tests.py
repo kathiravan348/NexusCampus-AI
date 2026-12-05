@@ -1,17 +1,24 @@
 """M33 API reads: paging, visibility per role, answer-key secrecy, results masking, negative scores, module switch,
 tenant isolation, DB checks, forced RLS, SELECT-only grants and schema agreement (NEX-284)."""
 
+import asyncio
 import json
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
+from nexus.core.vault import key_name
 from nexus.modules.m33.models import (
     ItemStatistic,
     OnlineTest,
@@ -335,7 +342,7 @@ def _seed_people_and_spaces(conn: Any) -> None:
         conn.execute(sp_sql, row)
 
 
-def _seed_m33(conn: Any) -> None:
+def _seed_m33(conn: Any, cipher: FieldCipher) -> None:
     now = datetime.now(UTC)
     past, soon = now - timedelta(days=2), now + timedelta(days=2)
     bank_sql = text(
@@ -935,7 +942,9 @@ def _seed_m33(conn: Any) -> None:
             "aid": ATT_AC_ROHAN,
             "iid": Q_ST,
             "sel": [],
-            "txt": "respiration",
+            "txt": asyncio.run(
+                cipher.encrypt(key_name("ten-ls", "tenant_data"), "test_responses.text_answer", "respiration")
+            ),
             "num": None,
             "flg": False,
             "auto": -0.25,
@@ -1057,11 +1066,12 @@ def _seed_m33(conn: Any) -> None:
 
 
 @pytest.fixture
-def m33_data(test_db: DbUrls) -> Iterator[Engine]:
+def m33_data(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
     engine = create_engine(test_db.owner_url)
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
     with engine.begin() as conn:
         _seed_people_and_spaces(conn)
-        _seed_m33(conn)
+        _seed_m33(conn, cipher)
     try:
         yield engine
     finally:
@@ -1090,6 +1100,19 @@ def m33_data(test_db: DbUrls) -> Iterator[Engine]:
             ):
                 conn.execute(text(f"DELETE FROM {table} WHERE {col} LIKE :p"), {"p": pat})  # noqa: S608
         engine.dispose()
+
+
+def test_seal_migration_refuses_plaintext_answers(m33_data: Engine) -> None:
+    migration = import_module("migrations.versions.0070_seal_tests_prep_practice")
+    with m33_data.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        conn.execute(text("UPDATE test_responses SET text_answer = 'Plain fixture' WHERE id = 'm33-res-ac-2'"))
+        with (
+            pytest.raises(DBAPIError, match=r"Plaintext in test_responses\.text_answer.*nexus-seed --clear"),
+            conn.begin_nested(),
+        ):
+            migration.upgrade()
+        txn.rollback()
 
 
 @pytest.mark.usefixtures("m33_data")

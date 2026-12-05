@@ -14,10 +14,10 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    Text,
     UniqueConstraint,
     Uuid,
 )
-from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base, id_column
@@ -25,6 +25,13 @@ from nexus.core.models import ID_LENGTH, Base, id_column
 
 def _fk(column: str, target: str) -> ForeignKeyConstraint:
     return ForeignKeyConstraint([column, "tenant_id"], [f"{target}.id", f"{target}.tenant_id"])
+
+
+def _encrypted(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class SessionCourseRow:
@@ -227,8 +234,8 @@ class PracticeFeedback(SessionCourseRow, Base):
         _fk("shared_by_staff_profile_id", "role_profiles"),
         CheckConstraint("ai_generated", name="ai_valid"),
         CheckConstraint("tier IN ('fast', 'balanced', 'reasoning', 'embedding', 'multimodal')", name="tier_valid"),
-        CheckConstraint("feedback = btrim(feedback) AND length(feedback) > 0", name="feedback_valid"),
-        CheckConstraint("m41_focus_points_valid(focus_points)", name="focus_valid"),
+        _encrypted("feedback"),
+        _encrypted("focus_points"),
         CheckConstraint("status IN ('draft', 'shared')", name="status_valid"),
         CheckConstraint(
             "(status = 'shared') = (shared_by_staff_profile_id IS NOT NULL) AND (status = 'shared') "
@@ -242,8 +249,8 @@ class PracticeFeedback(SessionCourseRow, Base):
     media_item_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     ai_generated: Mapped[bool] = mapped_column(Boolean)
     tier: Mapped[str] = mapped_column(String(12))
-    feedback: Mapped[str] = mapped_column(String(3000))
-    focus_points: Mapped[list[str]] = mapped_column(ARRAY(String(200)))
+    feedback: Mapped[str] = mapped_column(Text())
+    focus_points: Mapped[str] = mapped_column(Text())
     status: Mapped[str] = mapped_column(String(8))
     shared_by_staff_profile_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     shared_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

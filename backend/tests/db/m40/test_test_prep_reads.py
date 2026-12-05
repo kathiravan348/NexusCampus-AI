@@ -6,14 +6,14 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, Table, inspect, text
 
 from nexus.modules.m40 import models
-from tests.db.m40 import TENANT, Data, tenant_context
+from tests.db.m40 import ANSWER_TEXT, DOUBT_TEXT, REPORT_TEXT, TENANT, Data, tenant_context
 from tests.db.m40 import app_db as app_db
 from tests.db.m40 import data as data
 from tests.db.m40 import owner as owner
 from tests.db.m40 import staff as staff
 
 
-def test_m40_read_routes(staff: TestClient, data: Data) -> None:
+def test_m40_read_routes(staff: TestClient, data: Data, owner: Engine) -> None:
     series = staff.get(data.path("test-series")).json()
     item = next(item for item in series["items"] if item["id"] == data.id("series"))
     fields = "id tenantId institutionId code name targetExam classGroupIds testIds status createdAt updatedAt"
@@ -67,9 +67,24 @@ def test_m40_read_routes(staff: TestClient, data: Data) -> None:
     assert set(answer) == set(fields.split())
     assert answer["aiGenerated"] is True
     assert answer["sources"][0]["recordId"] == "item-example"
+    assert answer["text"] == ANSWER_TEXT
 
     pages = [staff.get(data.path("doubts"), params={"page": page, "pageSize": 1}).json() for page in (1, 2)]
     all_doubts = staff.get(data.path("doubts")).json()
+    assert next(row["text"] for row in all_doubts["items"] if row["id"] == data.id("doubt")) == DOUBT_TEXT
+    reports = staff.get(data.path("parent-reports"), params={"learnerId": data.id("learner")}).json()
+    assert reports["items"][0]["teacherComment"] == REPORT_TEXT
+    with owner.connect() as db:
+        sealed = db.execute(
+            text("""
+                SELECT d.text, a.text, r.teacher_comment
+                FROM doubts AS d JOIN doubt_answers AS a ON a.doubt_id = d.id
+                JOIN parent_reports AS r ON r.learner_id = d.learner_id
+                WHERE d.id = :id
+            """),
+            {"id": data.id("doubt")},
+        ).one()
+        assert all(value.startswith("v1:") for value in sealed)
     ids = [row["id"] for row in all_doubts["items"]]
     assert ids == sorted(ids)
     assert all(row["tenantId"] == TENANT for row in all_doubts["items"])
@@ -83,6 +98,18 @@ def test_m40_read_routes(staff: TestClient, data: Data) -> None:
         "doubts/missing/answers",
     ):
         assert staff.get(data.path(path)).status_code == 404
+
+
+def test_m40_unreadable_doubt_fails_without_text(staff: TestClient, data: Data, owner: Engine) -> None:
+    with owner.begin() as db:
+        # A correctly shaped ciphertext still fails authentication if copied from another field.
+        db.execute(
+            text("UPDATE doubts SET text = (SELECT text FROM doubt_answers WHERE id = :answer) WHERE id = :doubt"),
+            {"answer": data.id("ai"), "doubt": data.id("doubt")},
+        )
+    response = staff.get(data.path("doubts"), params={"learnerId": data.id("learner")})
+    assert response.status_code == 500 and response.json()["error"]["code"] == "internal"
+    assert ANSWER_TEXT not in response.text and DOUBT_TEXT not in response.text and "v1:" not in response.text
 
 
 def test_m40_tables_match_models_and_force_rls(owner: Engine, app_db: Engine, data: Data) -> None:

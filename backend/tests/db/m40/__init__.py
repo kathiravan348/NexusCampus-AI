@@ -1,21 +1,26 @@
 """Database coverage for M40 test prep."""
 
+import asyncio
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, cast
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Connection, Engine, create_engine, text
 
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import key_name
 from tests.fake_keycloak import FakeKeycloak
 
 TENANT = "ten-ax"
 OTHER = "ten-rv"
 DOUBT_TEXT = "Private example doubt"
 ANSWER_TEXT = "Private example answer"
+REPORT_TEXT = "Private example report comment"
 
 
 class DbUrls(Protocol):
@@ -144,7 +149,7 @@ def _series(db: Connection, data: Data, tenant: str, suffix: str) -> str:
     return series
 
 
-def _doubt(db: Connection, tenant: str, doubt: str, learner: str, status: str = "open") -> None:
+def _doubt(db: Connection, tenant: str, doubt: str, learner: str, private_text: str, status: str = "open") -> None:
     run(
         db,
         """
@@ -154,26 +159,32 @@ def _doubt(db: Connection, tenant: str, doubt: str, learner: str, status: str = 
         id=doubt,
         tenant=tenant,
         learner=learner,
-        private_text=DOUBT_TEXT,
+        private_text=private_text,
         status=status,
         client=uuid4(),
     )
 
 
 @pytest.fixture
-def data(owner: Engine) -> Iterator[Data]:
+def data(owner: Engine, client: TestClient) -> Iterator[Data]:
     data = Data(f"m40-{uuid4().hex[:8]}")
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
+    key = key_name(TENANT, "tenant_data")
+    doubt_text = asyncio.run(cipher.encrypt(key, "doubts.text", DOUBT_TEXT))
+    answer_text = asyncio.run(cipher.encrypt(key, "doubt_answers.text", ANSWER_TEXT))
+    report_text = asyncio.run(cipher.encrypt(key, "parent_reports.teacher_comment", REPORT_TEXT))
+    foreign_text = asyncio.run(cipher.encrypt(key_name(OTHER, "tenant_data"), "doubts.text", DOUBT_TEXT))
     with owner.begin() as db:
         tenant_context(db, TENANT)
         learner = _learner(db, data, TENANT, "learner")
         second_learner = _learner(db, data, TENANT, "learner-two")
         series = _series(db, data, TENANT, "series")
-        _doubt(db, TENANT, data.id("doubt"), learner, "ai_answered")
-        _doubt(db, TENANT, data.id("doubt-two"), second_learner)
-        _write_rows(db, data, learner, series)
+        _doubt(db, TENANT, data.id("doubt"), learner, doubt_text, "ai_answered")
+        _doubt(db, TENANT, data.id("doubt-two"), second_learner, doubt_text)
+        _write_rows(db, data, learner, series, answer_text, report_text)
         tenant_context(db, OTHER)
         other = _learner(db, data, OTHER, "foreign-learner")
-        _doubt(db, OTHER, data.id("foreign-doubt"), other)
+        _doubt(db, OTHER, data.id("foreign-doubt"), other, foreign_text)
         _series(db, data, OTHER, "foreign-series")
     yield data
 
@@ -204,9 +215,16 @@ def data(owner: Engine) -> Iterator[Data]:
                 run(db, statement, tenant=tenant, learners=learners)
 
 
-def _write_rows(db: Connection, data: Data, learner: str, series: str) -> None:
+def _write_rows(db: Connection, data: Data, learner: str, series: str, answer_text: str, report_text: str) -> None:
     params = {name: data.id(name) for name in ("ai", "rank", "report", "doubt", "framework", "outcome", "plan")}
-    params.update(tenant=TENANT, learner=learner, series=series, test=data.id("series-b"), private_text=ANSWER_TEXT)
+    params.update(
+        tenant=TENANT,
+        learner=learner,
+        series=series,
+        test=data.id("series-b"),
+        private_text=answer_text,
+        report_text=report_text,
+    )
     for statement in (
         """
         INSERT INTO doubt_answers (id, tenant_id, doubt_id, kind, text, ai_generated, tier, sources, created_at)
@@ -237,8 +255,8 @@ def _write_rows(db: Connection, data: Data, learner: str, series: str) -> None:
         """,
         """
         INSERT INTO parent_reports (id, tenant_id, learner_id, series_id, period_start, period_end,
-                                    tests_taken, average_percentile_bps, attendance_bps, status)
-        VALUES (:report, :tenant, :learner, :series, '2026-01-01', '2026-01-31', 1, 2000, 10000, 'draft')
+                                    tests_taken, average_percentile_bps, attendance_bps, teacher_comment, status)
+        VALUES (:report, :tenant, :learner, :series, '2026-01-01', '2026-01-31', 1, 2000, 10000, :report_text, 'draft')
         """,
     ):
         run(db, statement, **params)

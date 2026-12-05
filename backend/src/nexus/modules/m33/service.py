@@ -1,10 +1,13 @@
 """M33 question bank and online test reads (visibility, masking and errors as `m33.ts`, NEX-284, NEX-304)."""
 
-from sqlalchemy import ColumnElement, and_, false, select, true
+from pydantic import ValidationError
+from sqlalchemy import ColumnElement, and_, false, func, select, true
 
 from nexus.core.errors import ApiError
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m13.models import Learner
 from nexus.modules.m30.models import CourseSpace
 from nexus.modules.m30.service import Access, not_found, page_of, space_by_id
@@ -29,6 +32,7 @@ from nexus.modules.m33.schemas import (
 READ = "m33.test.read"
 MANAGE = "m33.test.manage"
 BANK = "m33.bank.manage"
+TEXT_ANSWER = "test_responses.text_answer"
 
 
 def _forbidden() -> ApiError:
@@ -132,7 +136,34 @@ async def attempts(auth: Authorized, test_id: str, page: PageQuery) -> Page[Test
     return result.model_copy(update={"items": [learner_attempt(item, found) for item in result.items]})
 
 
-async def responses(auth: Authorized, attempt_id: str, page: PageQuery) -> Page[TestResponseOut]:
+async def seal_text_answer(tenant_id: str, value: str | None, cipher: FieldCipher) -> str | None:
+    if value is None:
+        return None
+    try:
+        return await cipher.encrypt(key_name(tenant_id, "tenant_data"), TEXT_ANSWER, value)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the test response.") from None
+
+
+async def read_text_answer(row: TestResponse, cipher: FieldCipher) -> str | None:
+    if row.text_answer is None:
+        return None
+    try:
+        return await cipher.decrypt(key_name(row.tenant_id, "tenant_data"), TEXT_ANSWER, row.text_answer)
+    except FieldUnreadable:
+        raise ApiError(500, "internal", "Unable to read the test response.") from None
+
+
+async def response_view(row: TestResponse, cipher: FieldCipher) -> TestResponseOut:
+    values = {field: getattr(row, field) for field in TestResponseOut.model_fields}
+    values["text_answer"] = await read_text_answer(row, cipher)
+    try:
+        return TestResponseOut.model_validate(values)
+    except ValidationError:
+        raise ApiError(500, "internal", "Unable to read the test response.") from None
+
+
+async def responses(auth: Authorized, attempt_id: str, page: PageQuery, cipher: FieldCipher) -> Page[TestResponseOut]:
     view = await space_access(auth, MANAGE)
     row = (
         await auth.ctx.db.execute(
@@ -148,15 +179,18 @@ async def responses(auth: Authorized, attempt_id: str, page: PageQuery) -> Page[
     staff = view.reads_class(space)
     if not staff and attempt.learner_id not in view.learner_ids:
         raise not_found()
-    stmt = select(TestResponse).where(TestResponse.attempt_id == attempt.id).order_by(TestResponse.id)
-    result = await page_of(auth, stmt, TestResponseOut, page)
+    db = auth.ctx.db
+    stmt = select(TestResponse).where(TestResponse.attempt_id == attempt.id)
+    total = (await db.execute(select(func.count()).select_from(stmt.subquery()))).scalar_one()
+    rows = await db.scalars(stmt.order_by(TestResponse.id).limit(page.page_size).offset(page.offset))
+    items = [await response_view(row, cipher) for row in rows]
     if staff or results_released(test, attempt):
-        return result
+        return Page.of(items, total, page)
     masked = [
         item.model_copy(update={"auto_score": None, "manual_score": None, "marked_by_staff_profile_id": None})
-        for item in result.items
+        for item in items
     ]
-    return result.model_copy(update={"items": masked})
+    return Page.of(masked, total, page)
 
 
 async def item_statistics(auth: Authorized, test_id: str, page: PageQuery) -> Page[ItemStatisticOut]:

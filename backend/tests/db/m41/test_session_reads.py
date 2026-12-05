@@ -1,13 +1,18 @@
 """M41 lists, tenant isolation and migrated schema."""
 
+import asyncio
+import json
 from datetime import timedelta
 from typing import cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import CheckConstraint, Table, UniqueConstraint, inspect, text
 from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import key_name
 from nexus.modules.m41.models import (
     CatalogueCourse,
     ClassSession,
@@ -26,6 +31,12 @@ def test_catalogue_requires_authentication(client: TestClient) -> None:
 
 
 def test_reads_paging_filters_and_frozen_shapes(site: Site) -> None:
+    cipher: FieldCipher = cast(FastAPI, site.client.app).state.field_cipher
+    key = key_name("ten-hm", "tenant_data")
+    note = "Private practice notes"
+    focus = ["Timing", 'Repeat "slowly"']
+    sealed_note = asyncio.run(cipher.encrypt(key, "practice_feedback.feedback", note))
+    sealed_focus = asyncio.run(cipher.encrypt(key, "practice_feedback.focus_points", json.dumps(focus)))
     with site.owner.begin() as db:
         add_session(db, "m41-session-b", starts_at=NOW + timedelta(days=2))
         db.execute(
@@ -51,9 +62,14 @@ def test_reads_paging_filters_and_frozen_shapes(site: Site) -> None:
                 INSERT INTO practice_feedback (id, tenant_id, learner_id, course_id, media_item_id,
                                                ai_generated, tier, feedback, focus_points, status)
                 VALUES ('m41-feedback', 'ten-hm', 'm41-learner-a', 'm41-course-a', 'm41-media',
-                        true, 'fast', 'Private practice notes', ARRAY['Timing'], 'draft')
-            """)
+                        true, 'fast', :feedback, :focus, 'draft')
+            """),
+            {"feedback": sealed_note, "focus": sealed_focus},
         )
+        stored = db.execute(
+            text("SELECT feedback, focus_points FROM practice_feedback WHERE id = 'm41-feedback'")
+        ).one()
+        assert tuple(stored) == (sealed_note, sealed_focus) and all(value.startswith("v1:") for value in stored)
     saved = site.purchase().json()
     booked = site.post("session-bookings", booking(saved["id"]), "read-booking")
     assert booked.status_code == 201, booked.text
@@ -78,7 +94,12 @@ def test_reads_paging_filters_and_frozen_shapes(site: Site) -> None:
     exam = site.client.get("/api/v1/level-exams", params={"learnerId": LEARNER}).json()["items"][0]
     assert exam["credentialId"] == "f8fe836b-5ad2-4eca-bb83-b6be794655d4"
     feedback = site.client.get("/api/v1/practice-feedback", params={"learnerId": LEARNER}).json()["items"][0]
-    assert (feedback["focusPoints"], feedback["sharedAt"], feedback["aiGenerated"]) == (["Timing"], None, True)
+    assert (feedback["feedback"], feedback["focusPoints"], feedback["sharedAt"], feedback["aiGenerated"]) == (
+        note,
+        focus,
+        None,
+        True,
+    )
 
 
 @pytest.mark.parametrize(

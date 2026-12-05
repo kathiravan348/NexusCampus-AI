@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-05 (Stage 4 build through M36/M44 live-summary and survey-answer sealing, NEX-340) · Migrations: product `0069_seal_live_surveys`, Nexus Control
+> State as of: 2026-12-06 (Stage 4 build through M33/M40/M41 written answers, doubts, report comments and practice feedback sealing, NEX-345) · Migrations: product `0070_seal_tests_prep_practice`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -486,7 +486,7 @@ service; text is never logged or echoed in errors).
 The application role reads every table and may insert and update `assignment_submissions` only. Assignments, feedback,
 AI marking suggestions, peer reviews and originality signals are read-only in this step.
 
-## Online tests (M33 — `0045_online_tests`, `0046_test_attempt_writes`)
+## Online tests (M33 — `0045_online_tests`, `0046_test_attempt_writes`, `0070_seal_tests_prep_practice`)
 
 Every M33 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
 references (`institutions`, `role_profiles`, `course_spaces`, `assessments`, `learners`); id lists use `m29_ids_valid`.
@@ -501,6 +501,10 @@ references (`institutions`, `role_profiles`, `course_spaces`, `assessments`, `le
 | `item_statistics` | Surrogate server-only `id`, item, optional test (null = across all tests; unique `(item_id, test_id)` with `NULLS NOT DISTINCT`), `responses` ≥ 0, `facility_bps` (0–10,000), optional finite `discrimination` (−1…1), `option_counts` JSON object, `computed_at`. |
 
 The application role has `SELECT` on all six tables and `INSERT`, `UPDATE` on `test_attempts` and `test_responses` (learner attempt writes, NEX-303); nothing is deleted.
+
+`test_responses.text_answer` is nullable `text` sealed under the tenant's `tenant_data` key. A validated
+`v1:` ciphertext CHECK guards storage. The API validates the limit of 20,000 UTF-16 code units before sealing and
+unseals short answers before scoring.
 
 ## Proctoring (M34 — `0047_proctoring`, `0067_seal_tutor_proctoring`)
 
@@ -678,7 +682,7 @@ Loans and holds store the creating user and a server-only request key of up to 2
 and user on each table. Action-key digests record return, renew and cancel replays without exposing keys on the wire.
 The application role can read all six tables and can insert and update loans, holds and copies.
 
-## Coaching and test prep (M40 — `0055_test_prep`)
+## Coaching and test prep (M40 — `0055_test_prep`, `0070_seal_tests_prep_practice`)
 
 All nine tables have forced RLS with the `tenant_isolation` policy. Foreign keys to institutions, class groups,
 online tests, learners, course spaces, question items, subjects, role profiles, outcomes and M40 records include
@@ -701,7 +705,11 @@ tenant and user). Server-only digests track close, verify and share. The applica
 table and `INSERT` on `doubt_answers`. It can update only the close, verify and share columns on their respective
 tables, including setting a doubt's status to answered when a staff answer is added. Audits contain IDs only.
 
-## Courses, sessions and packages (M41 — `0056_session_courses`)
+`doubts.text`, `doubt_answers.text` and nullable `parent_reports.teacher_comment` are `text` sealed under
+the tenant's `tenant_data` key with validated `v1:` ciphertext CHECKs. Plaintext limits are 4,000, 8,000 and
+2,000 characters respectively.
+
+## Courses, sessions and packages (M41 — `0056_session_courses`, `0070_seal_tests_prep_practice`)
 
 All seven tables enforce forced RLS with the `tenant_isolation` policy. References to institutions, programs,
 learners, staff profiles, users, rooms, invoices, live sessions, media items and M41 records include the tenant ID.
@@ -715,6 +723,10 @@ learners, staff profiles, users, rooms, invoices, live sessions, media items and
 | `session_bookings` | Session, learner, purchase, status, deduction flag, optional preceding booking, tenant-unique client UUID, optional device and booking timestamp. A make-up cannot reference itself. Make-ups and institution-cancelled bookings cannot deduct a session. |
 | `level_exams` | Course, learner, level (1–50), date, optional external board and examiner, and result. A credential UUID is allowed for pass, merit or distinction. The M45 reference has no foreign key yet. |
 | `practice_feedback` | Learner, course, media item, AI flag (true), tier, feedback text, at most five focus points, and status. Sharing staff profile and time are present exactly when shared. Feedback text and focus points are excluded from audits and logs. |
+
+`practice_feedback.feedback` and `practice_feedback.focus_points` are `text` sealed under `tenant_data`
+with validated `v1:` ciphertext CHECKs. Feedback is 1–3,000 trimmed characters. The focus points are a
+single sealed JSON list with up to five trimmed strings of 1–200 characters each.
 
 Purchases and bookings store server-only request-key digests (columns bounded to 255 characters), unique per
 tenant and user on each table. Cancellation stores its digest and user on the booking. The application role can
