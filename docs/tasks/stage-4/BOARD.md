@@ -136,4 +136,7 @@
 | NEX-326 | Stage 4 contract parity (part 2): M39–M45 — split from NEX-299 (D123) | D | done | Gemini | 299, 325 |
 | NEX-300 | Stage 4 screens on real data (part 1): M29–M36 route parity and real-mode spec (D125) | C | done | Codex | 299 |
 | NEX-301 | Stage 4 screens on real data (part 2): M37–M46, M91 route parity and real-mode spec (D125) | C | done | Codex | 299, 326, 300, 293, 294, 313–317 |
-| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 301 |
+| NEX-336 | Build: seal M38 inclusion free text (`field_health`) + `nexus-seed --clear`; migration `0064` (D132, V-2) | D | planned | — | 305, 324 |
+| NEX-337 | Build: seal M37 early-years free text; migration `0065` (D132, V-2) | D | planned | — | 336 |
+| NEX-338 | Build: seal M35 tutor messages and M34 proctoring flag text; migration `0066` (D132, V-2) | D | planned | — | 337 |
+| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 338 |
