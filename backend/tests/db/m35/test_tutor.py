@@ -2,19 +2,27 @@
 source checks) and transcripts, visibility per role, module switch, tenant isolation, a minor's consent enforced by
 the database, grants and no message text in logs or audit (NEX-286)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m35.models import LearningPath, MasteryRecord, TutorMessage, TutorSession, TutorSettings
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
@@ -34,6 +42,9 @@ LP_ROHAN, LP_OUT, LP_RV = "m35-lp-rohan", "m35-lp-out", "m35-lp-rv"
 TS_OPEN, TS_PRIV, TS_FLAG, TS_B, TS_RV = "m35-ts-open", "m35-ts-priv", "m35-ts-flag", "m35-ts-b", "m35-ts-rv"
 C_PUB, C_DRAFT, C_RV = "m35-c-pub", "m35-c-draft", "m35-c-rv"
 LEARNER_TEXT = "SECRET_TUTOR my home address is"
+TUTOR_TEXT = "Try the first step."
+BLOCKED_TEXT = "I can't help with that here."
+VALID_CIPHER = "v1:1:YWJj:ZGVm"
 TEACHER_STAFF = "rp-m35-teacher-staff"
 MASTERY_KEYS = {
     "tenantId",
@@ -322,7 +333,11 @@ def _seed_learning(conn: Any) -> None:
     )
 
 
-def _seed_tutor(conn: Any) -> None:
+def _seal_text(vault: Vault, tenant_id: str, value: str) -> str:
+    return asyncio.run(FieldCipher(vault).encrypt(key_name(tenant_id, "tenant_data"), "tutor_messages.text", value))
+
+
+def _seed_tutor(conn: Any, vault: Vault) -> None:
     ok_ac = json.dumps({"checkedAt": "2026-11-30T10:00:00Z", "issues": []})
     blocks = json.dumps([{"type": "text", "markdown": "# Lesson"}])
     run(
@@ -387,24 +402,25 @@ def _seed_tutor(conn: Any) -> None:
         conn,
         tutor_sql,
         [
-            {**learner, "id": "m35-m-1", "s": TS_OPEN, "txt": LEARNER_TEXT, "at": started},
-            {**tutor, "id": "m35-m-2", "s": TS_OPEN, "txt": "Try the first step.", "src": source, "blocked": False,
-             "cat": None, "at": started + timedelta(minutes=1)},
-            {**learner, "id": "m35-m-3", "s": TS_PRIV, "txt": LEARNER_TEXT, "at": started},
-            {**learner, "id": "m35-m-4", "s": TS_FLAG, "txt": LEARNER_TEXT, "at": started},
-            {**tutor, "id": "m35-m-5", "s": TS_FLAG, "txt": "I can't help with that here.", "src": "[]",
+            {**learner, "id": "m35-m-1", "s": TS_OPEN, "txt": _seal_text(vault, "ten-ls", LEARNER_TEXT), "at": started},
+            {**tutor, "id": "m35-m-2", "s": TS_OPEN, "txt": _seal_text(vault, "ten-ls", TUTOR_TEXT), "src": source,
+             "blocked": False, "cat": None, "at": started + timedelta(minutes=1)},
+            {**learner, "id": "m35-m-3", "s": TS_PRIV, "txt": _seal_text(vault, "ten-ls", LEARNER_TEXT), "at": started},
+            {**learner, "id": "m35-m-4", "s": TS_FLAG, "txt": _seal_text(vault, "ten-ls", LEARNER_TEXT), "at": started},
+            {**tutor, "id": "m35-m-5", "s": TS_FLAG, "txt": _seal_text(vault, "ten-ls", BLOCKED_TEXT), "src": "[]",
              "blocked": True, "cat": "self_harm", "at": started + timedelta(minutes=1)},
         ],
     )  # fmt: skip
 
 
 @pytest.fixture
-def m35(test_db: DbUrls) -> Iterator[Engine]:
+def m35(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         added = _seed_people(conn)
         _seed_learning(conn)
-        _seed_tutor(conn)
+        _seed_tutor(conn, vault)
     try:
         yield engine
     finally:
@@ -629,6 +645,102 @@ def test_transcripts_visibility_and_no_text_in_logs(
     assert leaked == 0
 
 
+def test_transcripts_sealed_at_rest_and_sensitive_read_audited(
+    client: TestClient, kc: FakeKeycloak, m35: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    spec = ENCRYPTED_COLUMNS[("tutor_messages", "text")]
+    assert (spec.purpose, spec.field) == ("tenant_data", "tutor_messages.text")
+    with m35.connect() as conn:
+        raw = conn.scalars(text("SELECT text FROM tutor_messages WHERE id LIKE 'm35-%'")).all()
+        assert len(raw) == 5 and all(v.startswith("v1:") for v in raw)
+        for plain in (LEARNER_TEXT, TUTOR_TEXT, BLOCKED_TEXT):
+            assert all(plain not in v for v in raw)
+        before = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm35.tutorMessage.sensitiveRead'")) or 0
+        )
+
+    as_user(client, kc)
+    open_msgs = items(client.get(API + f"tutor-sessions/{TS_OPEN}/messages"))
+    assert [m["text"] for m in open_msgs] == [LEARNER_TEXT, TUTOR_TEXT]
+    assert items(client.get(API + f"tutor-sessions/{TS_OPEN}/messages", params={"page": 2, "pageSize": 10})) == []
+    flag_msgs = items(client.get(API + f"tutor-sessions/{TS_FLAG}/messages"))
+    assert [m["text"] for m in flag_msgs] == [LEARNER_TEXT, BLOCKED_TEXT]
+    with m35.connect() as conn:
+        events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm35.tutorMessage.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before:]
+    assert [tuple(r) for r in events] == [("tutorSession", TS_OPEN, "[]"), ("tutorSession", TS_FLAG, "[]")]
+
+    for who in (ROHAN, PEER):  # learners remain excluded from staff transcript routes
+        as_user(client, kc, who)
+        assert client.get(API + f"tutor-sessions/{TS_OPEN}/messages").status_code == 403
+    for plain in (LEARNER_TEXT, TUTOR_TEXT, BLOCKED_TEXT):
+        assert plain not in caplog.text
+
+
+def test_role_length_limits_and_destroyed_key_block_tutor_reads(
+    client: TestClient, kc: FakeKeycloak, m35: Engine
+) -> None:
+    as_user(client, kc)
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    # Role-based limits (4,000 learner / 8,000 tutor) moved from the DB CHECK to the service.
+    with m35.begin() as conn:
+        conn.execute(
+            text("UPDATE tutor_messages SET text = :txt WHERE id = 'm35-m-1'"),
+            {"txt": _seal_text(vault, "ten-ls", "L" * 4001)},
+        )
+    res = client.get(API + f"tutor-sessions/{TS_OPEN}/messages")
+    assert res.status_code == 500 and res.json()["error"]["code"] == "internal" and "LLLL" not in res.text
+    with m35.begin() as conn:
+        conn.execute(
+            text("UPDATE tutor_messages SET text = :txt WHERE id = 'm35-m-1'"),
+            {"txt": _seal_text(vault, "ten-ls", LEARNER_TEXT)},
+        )
+        conn.execute(
+            text("UPDATE tutor_messages SET text = :txt WHERE id = 'm35-m-2'"),
+            {"txt": _seal_text(vault, "ten-ls", "T" * 4001)},
+        )
+    assert len(items(client.get(API + f"tutor-sessions/{TS_OPEN}/messages"))[1]["text"]) == 4001
+    with m35.begin() as conn:
+        conn.execute(
+            text("UPDATE tutor_messages SET text = :txt WHERE id = 'm35-m-2'"),
+            {"txt": _seal_text(vault, "ten-ls", "T" * 8001)},
+        )
+    res = client.get(API + f"tutor-sessions/{TS_OPEN}/messages")
+    assert res.status_code == 500 and res.json()["error"]["code"] == "internal" and "TTTT" not in res.text
+    with m35.begin() as conn:
+        conn.execute(
+            text("UPDATE tutor_messages SET text = :txt WHERE id = 'm35-m-2'"),
+            {"txt": _seal_text(vault, "ten-ls", TUTOR_TEXT)},
+        )
+
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+    res = client.get(API + f"tutor-sessions/{TS_OPEN}/messages")
+    assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+    assert LEARNER_TEXT not in res.text and TUTOR_TEXT not in res.text
+
+
+def test_seal_migration_refuses_tutor_plaintext(m35: Engine) -> None:
+    migration = import_module("migrations.versions.0067_seal_tutor_proctoring")
+    with m35.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        with conn.begin_nested() as sp:
+            conn.execute(text("UPDATE tutor_messages SET text = 'Plain fixture' WHERE id = 'm35-m-1'"))
+            with (
+                pytest.raises(DBAPIError, match=r"Plaintext in tutor_messages\.text.*nexus-seed --clear"),
+                conn.begin_nested(),
+            ):
+                migration.upgrade()
+            sp.rollback()
+        txn.rollback()
+
+
 @pytest.mark.usefixtures("m35")
 def test_module_switch_blocks_all_routes_before_the_body(client: TestClient, kc: FakeKeycloak, m35: Engine) -> None:
     as_user(client, kc)
@@ -668,8 +780,8 @@ def test_db_checks_consent_grants_and_isolation(m35: Engine, test_db: DbUrls) ->
             conn.execute(text(session_sql), bad)
     message_sql = (
         "INSERT INTO tutor_messages (id, tenant_id, session_id, role, text, ai_generated, tier, sources, locale, "
-        "blocked, safety_category, feedback, created_at) VALUES ('m35-m-bad', 'ten-ls', :s, :role, 'Text', :ai, "
-        ":tier, CAST(:src AS jsonb), :loc, :blocked, :cat, NULL, now())"
+        "blocked, safety_category, feedback, created_at) VALUES ('m35-m-bad', 'ten-ls', :s, :role, :txt, "
+        ":ai, :tier, CAST(:src AS jsonb), :loc, :blocked, :cat, NULL, now())"
     )
     tutor: dict[str, Any] = {"s": TS_OPEN, "role": "tutor", "ai": True, "tier": "fast", "loc": "en-IN", "cat": None}
     learner: dict[str, Any] = {
@@ -688,11 +800,12 @@ def test_db_checks_consent_grants_and_isolation(m35: Engine, test_db: DbUrls) ->
         {**learner, "ai": True},  # a learner message carries no AI fields
     ):
         with pytest.raises(IntegrityError), m35.begin() as conn:
-            conn.execute(text(message_sql), bad)
+            conn.execute(text(message_sql), {"txt": VALID_CIPHER, **bad})
     for sql in (
         "UPDATE mastery_records SET level = 'not_started' WHERE learner_id = 'm35-l-peer'",  # evidence but not started
         "UPDATE learning_paths SET assigned_by_staff_profile_id = NULL WHERE id = 'm35-lp-rohan'",
         "UPDATE tutor_settings SET daily_message_limit = 0 WHERE course_space_id = 'm35-sp-a'",
+        "UPDATE tutor_messages SET text = 'Plain fixture' WHERE id = 'm35-m-1'",
     ):
         with pytest.raises(IntegrityError), m35.begin() as conn:
             conn.execute(text(sql))

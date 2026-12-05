@@ -158,6 +158,8 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 "observations",
                 "day_summaries",
                 "pickup_checks",
+                "tutor_messages",
+                "proctoring_flags",
             }:
                 assert values, (table, column)
             sealed += len(values)

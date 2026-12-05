@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m34 import service
@@ -16,11 +17,13 @@ from nexus.modules.m34.schemas import (
     ProctoringSettingsOut,
     RecordingSegmentOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m34 proctoring"])
 Manager = Annotated[Authorized, Depends(require(service.MANAGE, "M34"), scope="function")]
 # Review routes accept `m34.flag.review` or `m34.proctoring.manage`; the service checks either (`require_review`).
 Reviewer = Annotated[Authorized, Depends(require(None, "M34"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
@@ -41,8 +44,8 @@ async def sessions(
 
 
 @router.get("/proctoring-sessions/{session_id}/flags")
-async def flags(auth: Reviewer, session_id: str, page: Paging) -> Page[ProctoringFlagOut]:
-    return await service.flags(auth, session_id, page)
+async def flags(auth: Reviewer, session_id: str, page: Paging, cipher: Cipher) -> Page[ProctoringFlagOut]:
+    return await service.flags(auth, session_id, page, cipher)
 
 
 @router.get("/proctoring-sessions/{session_id}/recordings")
@@ -53,9 +56,9 @@ async def recordings(auth: Reviewer, session_id: str, page: Paging) -> Page[Reco
 # Bodies are read after the guard so malformed JSON cannot mask a disabled module or missing permission;
 # `Idempotency-Key` is required, claimed by the guard and also stored on the decided row for later replays.
 @router.patch("/proctoring-flags/{flag_id}/review", openapi_extra=_body(FlagReviewIn.model_json_schema(by_alias=True)))
-async def review_flag(auth: Reviewer, flag_id: str, request: Request) -> ProctoringFlagOut:
+async def review_flag(auth: Reviewer, flag_id: str, request: Request, cipher: Cipher) -> ProctoringFlagOut:
     key = request.headers.get("Idempotency-Key")
-    return await service.review_flag(auth, flag_id, key, await request.body())
+    return await service.review_flag(auth, flag_id, key, await request.body(), cipher)
 
 
 @router.patch(

@@ -17,8 +17,10 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.vault import key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m11.pipeline import readable_modules, settings_row
 from nexus.modules.m13.models import Enrolment, Learner
@@ -42,6 +44,9 @@ MANAGE = "m35.tutor.manage"
 MASTERY = "m35.mastery.read"
 TRANSCRIPT = "m35.transcript.read"
 INVALID = "Invalid tutor settings field"
+MESSAGE_TEXT = "tutor_messages.text"
+LEARNER_TEXT_MAX = 4000
+TUTOR_TEXT_MAX = 8000
 SETTINGS_FIELDS = (
     "enabled",
     "mode",
@@ -189,13 +194,40 @@ async def sessions(auth: Authorized, page: PageQuery, space_id: str | None) -> P
     return await page_of(auth, statement, TutorSessionOut, page)
 
 
-def _message(row: TutorMessage) -> TutorMessageOut:
-    if row.role == "learner":
-        return LearnerMessageOut.model_validate(row, from_attributes=True)
-    return TutorAnswerOut.model_validate(row, from_attributes=True)
+def validate_message_text(role: str, value: str) -> str:
+    """Enforce the role-based tutor message length limit (4,000 learner / 8,000 tutor) moved out of the DB CHECK."""
+    limit = LEARNER_TEXT_MAX if role == "learner" else TUTOR_TEXT_MAX
+    if not value.strip() or len(value) > limit:
+        raise ValueError("tutor message text is out of range")
+    return value
 
 
-async def messages(auth: Authorized, session_id: str, page: PageQuery) -> Page[TutorMessageOut]:
+async def _message(row: TutorMessage, cipher: FieldCipher) -> TutorMessageOut:
+    schema: type[LearnerMessageOut] | type[TutorAnswerOut] = (
+        LearnerMessageOut if row.role == "learner" else TutorAnswerOut
+    )
+    values = {column: getattr(row, column) for column in schema.model_fields}
+    try:
+        plain = await cipher.decrypt(key_name(row.tenant_id, "tenant_data"), MESSAGE_TEXT, row.text)
+        values["text"] = validate_message_text(row.role, plain)
+        return schema.model_validate(values)
+    except (FieldUnreadable, ValidationError, ValueError):
+        raise ApiError(500, "internal", "Unable to read the tutor message.") from None
+
+
+async def _sensitive_read(auth: Authorized, session_id: str) -> None:
+    event = AuditInput(
+        action="m35.tutorMessage.sensitiveRead",
+        actor_kind="user",
+        actor_id=auth.ctx.user_id,
+        target_type="tutorSession",
+        target_id=session_id,
+        changes=(),
+    )
+    await record_audit(auth.ctx.db, auth.ctx.tenant, event)
+
+
+async def messages(auth: Authorized, session_id: str, page: PageQuery, cipher: FieldCipher) -> Page[TutorMessageOut]:
     view = await scope(auth)
     db = auth.ctx.db
     staff_spaces = select(CourseSpace.id).where(view.staff_space())
@@ -213,8 +245,11 @@ async def messages(auth: Authorized, session_id: str, page: PageQuery) -> Page[T
         .order_by(TutorMessage.created_at, TutorMessage.id)
     )
     total = await db.scalar(select(func.count()).select_from(statement.order_by(None).subquery())) or 0
-    rows = await db.scalars(statement.limit(page.page_size).offset(page.offset))
-    return Page[TutorMessageOut].of([_message(row) for row in rows], int(total), page)
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    items = [await _message(row, cipher) for row in rows]
+    if items:
+        await _sensitive_read(auth, session.id)
+    return Page[TutorMessageOut].of(items, int(total), page)
 
 
 def parse(body: bytes) -> TutorSettingsIn:

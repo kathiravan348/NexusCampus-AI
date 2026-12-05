@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m35 import service
@@ -16,11 +17,13 @@ from nexus.modules.m35.schemas import (
     TutorSettingsIn,
     TutorSettingsOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m35 tutor"])
 Mastery = Annotated[Authorized, Depends(require(service.MASTERY, "M35"), scope="function")]
 Manager = Annotated[Authorized, Depends(require(service.MANAGE, "M35"), scope="function")]
 Transcripts = Annotated[Authorized, Depends(require(service.TRANSCRIPT, "M35"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 SpaceId = Annotated[str | None, Query(alias="courseSpaceId")]
@@ -65,5 +68,5 @@ async def tutor_sessions(auth: Transcripts, page: Paging, space_id: SpaceId = No
 
 
 @router.get("/tutor-sessions/{session_id}/messages")
-async def tutor_messages(auth: Transcripts, session_id: str, page: Paging) -> Page[TutorMessageOut]:
-    return await service.messages(auth, session_id, page)
+async def tutor_messages(auth: Transcripts, session_id: str, page: Paging, cipher: Cipher) -> Page[TutorMessageOut]:
+    return await service.messages(auth, session_id, page, cipher)

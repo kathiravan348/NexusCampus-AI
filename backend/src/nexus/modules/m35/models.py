@@ -1,5 +1,6 @@
-"""SQLAlchemy mappings for migration 0048_tutor (M35, NEX-286). Mastery records and tutor settings have no `id` on the
-wire, so their keys are `(learner_id, outcome_id)` and `(tenant_id, course_space_id)`."""
+"""SQLAlchemy mappings for migrations 0048_tutor and 0067_seal_tutor_proctoring (M35, NEX-286, NEX-338). Mastery
+records and tutor settings have no `id` on the wire, so their keys are `(learner_id, outcome_id)` and
+`(tenant_id, course_space_id)`."""
 
 from datetime import datetime
 from typing import Any
@@ -40,6 +41,13 @@ def _fk(column: str, target: str) -> ForeignKeyConstraint:
 
 def _ref(table: str) -> UniqueConstraint:
     return UniqueConstraint("id", "tenant_id", name=f"uq_{table}_ref_tenant")
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class TenantRow:
@@ -159,10 +167,7 @@ class TutorMessage(TutorRow, Base):
         _fk("session_id", "tutor_sessions"),
         _ref("tutor_messages"),
         CheckConstraint("role IN ('learner', 'tutor')", name="role_valid"),
-        CheckConstraint(
-            "length(btrim(text)) >= 1 AND length(text) <= CASE WHEN role = 'learner' THEN 4000 ELSE 8000 END",
-            name="text_valid",
-        ),
+        _sealed("text"),
         CheckConstraint(f"({LEARNER_ROW}) OR ({TUTOR_ROW})", name="role_fields_valid"),
         CheckConstraint(f"tier IS NULL OR tier IN {TIERS}", name="tier_valid"),
         CheckConstraint(f"safety_category IS NULL OR safety_category IN {SAFETY}", name="safety_category_valid"),
