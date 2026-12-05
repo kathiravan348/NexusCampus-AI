@@ -7,19 +7,21 @@
 > **Updated 2026-12-05** after NEX-336–NEX-342 (`main` at `045439bf`): V-2 closed (§1, §5.1), migrations now `0069`.
 > **Updated 2026-12-05** after NEX-343 (`main` at `c00d3190`, pushed): demo surveys and a Harmony session stay usable
 > into 2027 (D135); latest checks and e2e run (§1), walkthrough finding (§4). Every Stage 4 task except NEX-302 is done.
+> **Updated 2026-12-05 (Owner items 3–4):** M41 / M42 live proof passes (§5.4). Two new findings block the release:
+> more unsealed free text about learners (V-2, §1) and no object store in the self-hosted Compose bundle (§1, §5.5).
 
 ## 1. Result at a glance
 
 | Area | Result |
 |---|---|
-| Security rules V-1…V-7 | **Pass** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): the V-2 gap (Stage 4 free text not sealed) is closed; 18 Stage 4 columns sealed under the tenant keys (NEX-336–NEX-342, D132–D134; §5.1) |
+| Security rules V-1…V-7 | **Gap (V-2)** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): 18 Stage 4 columns are sealed (NEX-336–NEX-342, D132–D134), but a second pass found more free text about learners in plain text (M33, M40, M41, M46, M91; "V-2: still open"). Other rules pass |
 | AI outputs (D87 rule 2) | **Pass** — every stored AI output is labelled with reasons or sources and needs a person's decision; Stage 4 calls no model yet. Assist eval (`nexus-ai-eval`, fake provider): **5 / 5** |
 | Screens on demo data (`pnpm --dir frontend e2e`) | **Pass** — **73 passed** (3 m 01 s; budget 180 s, 1 s over; again 73 passed at NEX-343, 3 m 23 s while the backend check ran): personas open every menu screen for each demo tenant, axe on every screen light and dark, languages en / hi / ta switching, pseudo-locale at 360 px, offline queue and sync, Control |
 | Backend and frontend checks | **Pass per task** — every Stage 4 task merged with a GREEN harness check (`backend-check` with the database, then `review:check`); the last, NEX-343: GREEN, 1,007 backend and 3,070 frontend tests. The full `check-main.sh` run of 2026-12-05 was stopped before it finished and was not repeated |
 | Contract parity and route parity | **Pass** — NEX-299 / NEX-326 (response shapes) and NEX-300 / NEX-301 (160 Stage 4 routes, `MOCK_ONLY` empty) |
-| Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx; M41 and M42 are covered by route parity only (**Owner**, §5.4). Not repeated for this review |
+| Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx. Not repeated for this review. M41 / M42 live API proof: **Pass** (§5.4) |
 | Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0069`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
-| Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Owner** — not run |
+| Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Gap** — `deploy/compose` (and Helm) has no object store and no `NEXUS_S3_*` settings: NEX-307 kept installs out of scope, so file upload / open / export cannot work self-hosted. Not run; run after the packaging task (§5.5) |
 
 ## 2. Stage 4 build tasks
 
@@ -56,7 +58,16 @@ app and through the real API on the seeded dev database.
    tenant a `field_health` key (D134). All merged with GREEN checks and live dev-database proof.
 2. Review the whole-table `INSERT, UPDATE` grants (`STAGE-4-SECURITY.md`, "Database grants").
 3. Native-speaker review of the new Hindi and Tamil texts (`TRANSLATIONS.md`).
-4. Live proof of M41 (`ten-hm`, region `apac`) and M42 (SSO-only `ten-nb`), or accept route parity for them.
-5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0069` and SeaweedFS.
+4. **Live proof of M41 and M42 — done (2026-12-05):** dev database + real OpenBao, sign-in through the test Keycloak.
+   Harmony (cell `apac`): the admin reads all 7 M41 lists, books Chloe into the 31 July 2027 session (`201`) and cancels
+   it (`200`); the teacher reads but cannot book (`403`); the learner cannot read sessions or book (`403`); the same
+   tenant in the `us` cell is refused at sign-in (`503`, region pinning). Northbridge (SSO-only, `us`): the admin reads
+   all 6 M42 lists, waitlists a submitted request and marks draft path advice checked (`200`), a decision on a withdrawn
+   request is refused (`409`); the teacher reads audits and advice but cannot decide (`403`); the learner can read
+   neither registrations nor advice (`403`). Each write left one audit row with ids only (`changes` empty). Demo data
+   reset afterwards (`nexus-seed --clear`, `nexus-seed`). Found: the demo seed has no M41 level exams or practice
+   feedback (fixtures have them; NEX-325 did not list them), so those lists are empty on real data.
+5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0069` and SeaweedFS — **blocked**: the
+   Compose bundle has no object store yet (§1). Run it, upgrading a Stage 3 install, once that is added.
 6. Optional: a full `check-main.sh` run on `main` before tagging the release.
 7. Release approval (records the D number, as D86 did for Stage 3).

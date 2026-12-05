@@ -3,15 +3,15 @@
 > State as of: 2026-12-05 · Covers the Stage 4 build: M29–M46 and M91 (migrations `0040`–`0069`), Stage 4 access
 > (`0040`), object storage and signed file links (D126–D131), the demo seed (D122) and AI outputs (D87 rule 2).
 > **Reviewer:** Claude (planner / reviewer). Static review of the migrations, routes and contracts plus the runs
-> in `STAGE-4-RELEASE.md`. The V-2 gap this review found is **closed** (NEX-336–NEX-342, D132–D134); no
-> release-blocking gap remains.
+> in `STAGE-4-RELEASE.md`. The V-2 gap this review found is closed (NEX-336–NEX-342, D132–D134), but a
+> second pass on 2026-12-05 found more unsealed free text about learners ("V-2: still open"): **V-2 blocks the release**.
 
 ## Vault & boundary rules (V-1 – V-7)
 
 | Rule | What Stage 4 adds | Automated gate | Result |
 |---|---|---|---|
 | **V-1** Zero standing access | Every Stage 4 table has `tenant_id` and the forced `tenant_isolation` RLS policy; every route goes through `require(permission, module)`; disabled modules stay closed. The only new unguarded route is the public credential check `/api/v1/credential-verifications/{code}` (D121), which resolves through the id-only function `nexus_public_credential_verification`. | `test_V1_every_tenant_table_has_forced_rls`, `test_V1_cross_tenant_rows_are_invisible_on_every_table` (both walk every tenant table, Stage 4 included), `test_V1_disabled_module_is_closed_even_to_the_owner_and_a_grant`, `test_V7_no_route_serves_tenant_records_without_a_tenant_guard` (allowlist names the credential check) | Pass |
-| **V-2** Key custody & crypto-shred | **Stage 4 free text is sealed (D132).** `ENCRYPTED_COLUMNS` lists 18 Stage 4 columns (33 in all): the 5 M38 columns under `field_health`, 13 M30–M37 and M44 columns under `tenant_data` (see "V-2: sealed Stage 4 columns"). Migrations `0064`, `0066`–`0069` replace the plaintext CHECKs with `^v1:` ciphertext CHECKs and refuse to run over plaintext; destroying a tenant key makes these columns unreadable. Stored replay responses are sealed and expire after 24 h (`0065`, D133). Every new tenant gets a `field_health` key; older tenants get it on the first M38 note write (D134). M44 also keeps a blind index of anonymous request keys. | `test_V2_destroyed_tenant_key_makes_data_unreadable`; the sealed-at-rest, destroyed-key and migration-guard tests in `tests/db/m30`, `m32`, `m34`–`m38`, `m44`; `tests/db/test_idempotency_sealed.py`; `test_missing_health_key_is_provisioned_on_first_note_write` | Pass |
+| **V-2** Key custody & crypto-shred | **Stage 4 free text is sealed (D132).** `ENCRYPTED_COLUMNS` lists 18 Stage 4 columns (33 in all): the 5 M38 columns under `field_health`, 13 M30–M37 and M44 columns under `tenant_data` (see "V-2: sealed Stage 4 columns"). Migrations `0064`, `0066`–`0069` replace the plaintext CHECKs with `^v1:` ciphertext CHECKs and refuse to run over plaintext; destroying a tenant key makes these columns unreadable. Stored replay responses are sealed and expire after 24 h (`0065`, D133). Every new tenant gets a `field_health` key; older tenants get it on the first M38 note write (D134). M44 also keeps a blind index of anonymous request keys. | `test_V2_destroyed_tenant_key_makes_data_unreadable`; the sealed-at-rest, destroyed-key and migration-guard tests in `tests/db/m30`, `m32`, `m34`–`m38`, `m44`; `tests/db/test_idempotency_sealed.py`; `test_missing_health_key_is_provisioned_on_first_note_write` | **Gap** — 13 more columns, see "V-2: still open" |
 | **V-3** Approved access grants | No change: grants still exclude M83, end after ≤ 72 h and open only the modules they name. | `test_V3_grant_is_scoped_audited_and_ends`, `test_V3_grant_longer_than_72_hours_is_impossible` | Pass |
 | **V-4** Operate without reading | Logs carry ids, counts and outcomes. Support plans, observations and tutor messages are read only by the plan team, staff and the learner (module tests). | `test_V4_logs_carry_no_personal_data`; masking tests in `tests/db/m33`, `m38`, `m44` | Pass |
 | **V-5** Break-glass & four-eyes | No change. AI outputs never change a mark, status or record without a person (see "AI outputs"). | `test_V5_break_glass_needs_two_people_and_the_institution_sees_it` | Pass |
@@ -43,6 +43,22 @@ with real OpenBao: `psql` shows only `^v1:` values, and every value unseals.
 Found in these reviews and also closed: the replay cache kept plaintext responses and never purged old keys (NEX-341,
 `0065`, D133); new tenants had no `field_health` key, so M38 note writes failed (NEX-342, D134).
 
+## V-2: still open (second pass, 2026-12-05)
+
+Checking the Owner items found more free text about learners stored in plain text (RLS only). D132 listed the columns
+the first review found; these were missed:
+
+| Module | Columns | What it holds |
+|---|---|---|
+| M33 online tests | `test_responses.text_answer` | A learner's written answer (like `assignment_submissions.text`, sealed) |
+| M40 test prep | `doubts.text`, `doubt_answers.text`, `parent_reports.teacher_comment` | A learner's question, the answer, a teacher's comment on a learner |
+| M41 session courses | `practice_feedback.feedback`, `practice_feedback.focus_points` | AI feedback on a learner's practice |
+| M46 early warning | `risk_scores.review_note`, `interventions.plan`, `interventions.outcome` | Notes on learners at risk |
+| M91 media | `media_items.caption`, `media_items.ai_caption_text`, `portfolio_entries.reflection` | Captions of children's photos, a learner's reflection |
+
+Course content written by staff (catalogue summaries, store and template text, outcomes, lesson plans, question stems)
+is not about a person and stays plain. Until these are sealed, V-2 is not met for Stage 4.
+
 ## Database grants
 
 `nexus_app` gets `SELECT` on every Stage 4 table. Most writes are column-level `UPDATE` grants (proctoring reviews,
@@ -68,6 +84,7 @@ generation wait for the task that connects these modules to M11.**
 ## Open items
 
 - **V-2 gap and replay cache:** closed — NEX-336–NEX-342 merged on 2026-12-05 (D132–D134); see above.
+- **V-2 second pass:** open — 13 columns in M33, M40, M41, M46 and M91 ("V-2: still open").
 - Whole-table grants above (Owner review).
 - Live proof of M41 (only in `ten-hm`, region `apac`, which the dev cell does not run) and M42 (only in SSO-only
   `ten-nb`): covered by route parity only.
