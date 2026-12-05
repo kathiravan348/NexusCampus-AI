@@ -13,7 +13,7 @@ from sqlalchemy import create_engine, text
 
 from nexus.agent.commands import COMMAND_KEYS, poll_commands
 from nexus.commands.format import DEFAULT_KEY, CommandPayload, new_command_id, public_key_file, sign_command
-from nexus.core.vault import FakeVault
+from nexus.core.vault import FakeVault, key_name
 from nexus.modules.m02.keycloak_admin import FakeKeycloakAdmin
 from nexus.provisioning import tenant as prov_mod
 from nexus.provisioning.tenant import (
@@ -97,8 +97,13 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-new-01', true)"))
             inst = conn.execute(text("SELECT id, name, type FROM institutions")).first()
             assert inst is not None and inst.name == "Newbridge Academy" and inst.type == "k12"
-            key_row = conn.execute(text("SELECT purpose, status FROM vault_keys")).first()
-            assert key_row is not None and key_row.purpose == "tenant_data" and key_row.status == "active"
+            key_rows = {
+                (r.purpose, r.custody, r.status)
+                for r in conn.execute(text("SELECT purpose, custody, status FROM vault_keys")).all()
+            }
+            assert key_rows == {("tenant_data", "platform", "active"), ("field_health", "platform", "active")}
+            assert key_name("ten-new-01", "tenant_data") in vault.keys
+            assert key_name("ten-new-01", "field_health") in vault.keys
             ents = {
                 r.module_id: (r.enabled, r.source)
                 for r in conn.execute(text("SELECT module_id, enabled, source FROM entitlements")).all()
@@ -109,7 +114,7 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
             users = conn.execute(text("SELECT count(*) FROM users")).scalar_one()
             assert users == 1
             audits = conn.execute(text("SELECT count(*) FROM audit_events")).scalar_one()
-            assert audits == 5
+            assert audits == 6
 
         # RLS isolates ten-new-01 from any other tenant
         with app_eng.begin() as conn:
@@ -117,15 +122,16 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
             assert conn.execute(text("SELECT count(*) FROM institutions")).scalar_one() == 0
             assert conn.execute(text("SELECT count(*) FROM users")).scalar_one() == 0
 
-        # Re-running is completely idempotent (no duplicate users, roles, invites, or audit rows)
+        # Re-running is completely idempotent (no duplicate users, roles, invites, keys, or audit rows)
         r2 = await provision_tenant(cfg, vault, kc, _args())
         assert r2.steps_done == list(PROVISIONING_STEPS)
         assert kc.invited == [("ten-new-01", OWNER_EMAIL)]
         with app_eng.begin() as conn:
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-new-01', true)"))
+            assert conn.execute(text("SELECT count(*) FROM vault_keys")).scalar_one() == 2
             assert conn.execute(text("SELECT count(*) FROM users")).scalar_one() == 1
             assert conn.execute(text("SELECT count(*) FROM roles")).scalar_one() == 4
-            assert conn.execute(text("SELECT count(*) FROM audit_events")).scalar_one() == 5
+            assert conn.execute(text("SELECT count(*) FROM audit_events")).scalar_one() == 6
     finally:
         app_eng.dispose()
         owner_eng = create_engine(test_db.owner_url)

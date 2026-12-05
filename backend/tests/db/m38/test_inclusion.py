@@ -24,7 +24,7 @@ from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
-from nexus.core.vault import KeyDestroyed, Vault, key_name
+from nexus.core.vault import FakeVault, KeyDestroyed, Vault, key_name
 from nexus.modules.m38 import service as m38_service
 from nexus.modules.m38 import writes as m38_writes
 from nexus.modules.m38.models import (
@@ -376,6 +376,7 @@ def m38(test_db: DbUrls, m13_vault: Vault, monkeypatch: pytest.MonkeyPatch) -> I
                 ("people", "id", "per-m38-%"),
             ):
                 conn.execute(text(f"DELETE FROM {table} WHERE {col} LIKE :p"), {"p": pat})  # noqa: S608
+            conn.execute(text("DELETE FROM vault_keys WHERE tenant_id = 'ten-ls' AND purpose = 'field_health'"))
         engine.dispose()
 
 
@@ -432,6 +433,109 @@ def test_destroyed_health_key_blocks_page_reads_and_cached_replay(
         assert NOTE_TEXT not in res.text
     replay = session(client, PL1, SESSION, "key-destroyed")
     assert replay.status_code == 500 and NOTE_TEXT not in replay.text
+
+
+def test_missing_health_key_is_provisioned_on_first_note_write(
+    client: TestClient, kc: FakeKeycloak, m38: Engine
+) -> None:
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    health_key = key_name("ten-ls", "field_health")
+    asyncio.run(vault.destroy(health_key))
+    cast(FastAPI, client.app).state.field_cipher = FieldCipher(vault)
+    with m38.begin() as conn:
+        conn.execute(text("DELETE FROM vault_keys WHERE tenant_id = 'ten-ls' AND purpose = 'field_health'"))
+        before_audits = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm83.key.created'")) or 0
+        )
+
+    as_user(client, kc)
+    created = session(client, PL2, {**SESSION, "goalId": G5}, "k-prov-session")
+    assert created.status_code == 201, created.text
+    row = created.json()
+    assert row["note"] == NOTE_TEXT
+
+    with m38.connect() as conn:
+        key_row = conn.execute(
+            text(
+                "SELECT id, custody, status, vault_key_name FROM vault_keys "
+                "WHERE tenant_id = 'ten-ls' AND purpose = 'field_health'"
+            )
+        ).one()
+        after_audits = list(
+            conn.execute(
+                text(
+                    "SELECT target_id FROM audit_events "
+                    "WHERE action = 'm83.key.created' AND target_id = :id ORDER BY seq"
+                ),
+                {"id": key_row.id},
+            ).scalars()
+        )
+        total_created = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm83.key.created'")) or 0
+        )
+        stored_note = conn.scalar(text("SELECT note FROM support_sessions WHERE id = :id"), {"id": row["id"]})
+    assert (key_row.custody, key_row.status, key_row.vault_key_name) == ("platform", "active", health_key)
+    assert health_key in vault.keys
+    assert after_audits == [key_row.id] and total_created == before_audits + 1
+    assert isinstance(stored_note, str) and stored_note.startswith("v1:") and NOTE_TEXT not in stored_note
+    assert [s["note"] for s in items(get(client, f"support-plans/{PL2}/sessions"))] == [NOTE_TEXT]
+
+    # A second note write reuses the provisioned key without adding a second creation audit.
+    progress = rate(client, PL2, G5, PROGRESS, "k-prov-progress")
+    assert progress.status_code == 201 and progress.json()["note"] == NOTE_TEXT
+    with m38.connect() as conn:
+        assert int(conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm83.key.created'")) or 0) == (
+            before_audits + 1
+        )
+
+
+def test_destroyed_health_key_blocks_note_writes_but_allows_null_note(
+    client: TestClient, kc: FakeKeycloak, m38: Engine
+) -> None:
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    health_key = key_name("ten-ls", "field_health")
+    asyncio.run(vault.destroy(health_key))
+    cast(FastAPI, client.app).state.field_cipher = FieldCipher(vault)
+    with m38.begin() as conn:
+        conn.execute(text("DELETE FROM vault_keys WHERE tenant_id = 'ten-ls' AND purpose = 'field_health'"))
+        conn.execute(
+            text(
+                "INSERT INTO vault_keys (id, tenant_id, purpose, custody, status, vault_key_name) "
+                "VALUES ('key-ls-health-destroyed', 'ten-ls', 'field_health', 'platform', 'destroyed', :name)"
+            ),
+            {"name": health_key},
+        )
+
+    as_user(client, kc)
+    blocked_session = session(client, PL2, {**SESSION, "goalId": G5}, "k-shred-session")
+    assert blocked_session.status_code == 409 and blocked_session.json()["error"]["code"] == "conflict"
+    assert "destroyed" in blocked_session.json()["error"]["message"].lower()
+    assert NOTE_TEXT not in blocked_session.text
+
+    blocked_progress = rate(client, PL2, G5, PROGRESS, "k-shred-progress")
+    assert blocked_progress.status_code == 409 and blocked_progress.json()["error"]["code"] == "conflict"
+    assert NOTE_TEXT not in blocked_progress.text
+
+    with m38.connect() as conn:
+        assert conn.scalar(text("SELECT count(*) FROM support_sessions WHERE plan_id = :p"), {"p": PL2}) == 0
+        assert (
+            conn.scalar(
+                text("SELECT count(*) FROM support_goal_progress WHERE goal_id = :g AND note IS NOT NULL"), {"g": G5}
+            )
+            == 0
+        )
+        assert (
+            conn.scalar(text("SELECT status FROM vault_keys WHERE tenant_id = 'ten-ls' AND purpose = 'field_health'"))
+            == "destroyed"
+        )
+    assert health_key not in vault.keys
+
+    # Writes without a note do not need the health key and still succeed.
+    no_note_session = session(client, PL2, {**SESSION, "goalId": G5, "note": None}, "k-shred-null-s")
+    assert no_note_session.status_code == 201 and no_note_session.json()["note"] is None
+    no_note_progress = rate(client, PL2, G5, {**PROGRESS, "note": None}, "k-shred-null-p")
+    assert no_note_progress.status_code == 201 and no_note_progress.json()["note"] is None
+    assert health_key not in vault.keys
 
 
 def test_seal_migration_refuses_existing_plaintext(m38: Engine) -> None:

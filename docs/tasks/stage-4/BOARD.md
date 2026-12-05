@@ -138,7 +138,7 @@
 | NEX-301 | Stage 4 screens on real data (part 2): M37–M46, M91 route parity and real-mode spec (D125) | C | done | Codex | 299, 326, 300, 293, 294, 313–317 |
 | NEX-336 | Build: seal M38 inclusion free text (`field_health`) + `nexus-seed --clear`; migration `0064` (D132, V-2) | D | done | Codex | 305, 324 |
 | NEX-341 | Build: seal stored replay responses, purge expired idempotency keys; migration `0065` (D133, V-2) | D | done | Gemini | 336 |
-| NEX-342 | Build: provision the `field_health` key at tenant creation and on the first M38 note write (D134, V-2) | D | planned | — | 341 |
+| NEX-342 | Build: provision the `field_health` key at tenant creation and on the first M38 note write (D134, V-2) | D | ready-for-review | Gemini | 341 |
 | NEX-337 | Build: seal M37 early-years free text; migration `0066` (D132, V-2) | D | planned | — | 336, 341 |
 | NEX-338 | Build: seal M35 tutor messages and M34 proctoring flag text; migration `0067` (D132, V-2) | D | planned | — | 337 |
 | NEX-339 | Build: seal M30 discussion posts, M32 submission text, feedback and peer comments; migration `0068` (D132, V-2) | D | planned | — | 338 |

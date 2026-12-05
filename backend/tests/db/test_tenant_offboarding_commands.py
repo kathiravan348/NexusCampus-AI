@@ -336,7 +336,7 @@ async def test_offboarding_freeze_export_destroy_end_to_end(
         assert res_dest.done == 1 and reports_dest[0]["status"] == "done"
         dest_result = reports_dest[0]["result"]
         assert set(dest_result) == {"keyIds", "destroyedAt"}
-        assert len(dest_result["keyIds"]) == 1
+        assert len(dest_result["keyIds"]) == 2
 
         # Field-encrypted value is now unreadable
         cipher.forget(tk_name)
