@@ -44,7 +44,7 @@ None in this round. The V-2 gap is a design gap, not a run failure; its fix is n
 ## 5. Owner items before release
 
 1. **V-2 sealing (blocks release unless the Owner accepts it):** seal the M38 inclusion, M37 early-years, M35 tutor
-   and M34 proctoring free-text columns — planned as NEX-336–NEX-338 (D132); decide on M30, M32, M36 and M44 text.
+   and M34 proctoring free-text columns, then M30, M32, M36 and M44 — planned as NEX-336–NEX-340 (D132).
 2. Review the whole-table `INSERT, UPDATE` grants (`STAGE-4-SECURITY.md`, "Database grants").
 3. Native-speaker review of the new Hindi and Tamil texts (`TRANSLATIONS.md`).
 4. Live proof of M41 (`ten-hm`, region `apac`) and M42 (SSO-only `ten-nb`), or accept route parity for them.

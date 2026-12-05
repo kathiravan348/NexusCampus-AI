@@ -31,11 +31,12 @@ Stage 4 columns hold personal free text, much of it about children, and are stor
 | M32 assignments | `submission_feedback.comment`, `peer_reviews.comment` |
 | M30 discussions, M36 live, M44 surveys | `discussion_posts.body`, `live_summaries.summary`, `survey_answers.text` |
 
-**Fix (proposed, not built):** seal the M38, M37, M35 and M34 columns first, as Stage 3 did: `FieldCipher` under the
+**Fix (planned, not built):** seal the columns as Stage 3 did, M38, M37, M35 and M34 first: `FieldCipher` under the
 tenant key, a `^v1:` CHECK, entries in `ENCRYPTED_COLUMNS`, and the seed sealing them (D85). That means one migration
-per module group, service changes and seed changes, so it is backend work split into its own tasks. The other rows
-are for the Owner to decide. **Planned (D132):** NEX-336 (M38, `0064`), NEX-337 (M37 + `pickup_checks.refused_reason`,
-`0065`), NEX-338 (M35 + `proctoring_flags.review_note`, `0066`).
+per module group, service changes and seed changes, so it is backend work split into its own tasks. The Owner chose
+to seal every row above; the planner added `assignment_submissions.text`. **Planned (D132):** NEX-336 (M38, `0064`), NEX-337 (M37 + `pickup_checks.refused_reason`,
+`0065`), NEX-338 (M35 + `proctoring_flags.review_note`, `0066`), NEX-339 (M30, M32 + `assignment_submissions.text`,
+`0067`), NEX-340 (M36, M44, `0068`).
 
 ## Database grants
 
@@ -61,7 +62,7 @@ generation wait for the task that connects these modules to M11.**
 
 ## Open items
 
-- **V-2 gap above:** NEX-336–NEX-338 planned (D132); M30, M32, M36 and M44 text waits for the Owner.
+- **V-2 gap above:** NEX-336–NEX-340 planned (D132); release waits on them.
 - Whole-table grants above (Owner review).
 - Live proof of M41 (only in `ten-hm`, region `apac`, which the dev cell does not run) and M42 (only in SSO-only
   `ten-nb`): covered by route parity only.

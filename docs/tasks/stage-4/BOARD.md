@@ -139,4 +139,6 @@
 | NEX-336 | Build: seal M38 inclusion free text (`field_health`) + `nexus-seed --clear`; migration `0064` (D132, V-2) | D | planned | — | 305, 324 |
 | NEX-337 | Build: seal M37 early-years free text; migration `0065` (D132, V-2) | D | planned | — | 336 |
 | NEX-338 | Build: seal M35 tutor messages and M34 proctoring flag text; migration `0066` (D132, V-2) | D | planned | — | 337 |
-| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 338 |
+| NEX-339 | Build: seal M30 discussion posts, M32 submission text, feedback and peer comments; migration `0067` (D132, V-2) | D | planned | — | 338 |
+| NEX-340 | Build: seal M36 live summaries and M44 survey text answers; migration `0068` (D132, V-2) | D | planned | — | 339 |
+| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 340 |
