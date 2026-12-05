@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m32 import service
@@ -16,9 +17,11 @@ from nexus.modules.m32.schemas import (
     SubmissionFeedbackOut,
     SubmissionIn,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m32 assignments"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M32"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 SUBMISSION_BODY = {
     "requestBody": {
@@ -42,26 +45,32 @@ async def assignment(auth: Reader, assignment_id: str) -> AssignmentOut:
 
 @router.get("/assignments/{assignment_id}/submissions")
 async def submissions(
-    auth: Reader, assignment_id: str, page: Paging, author: Annotated[str | None, Query()] = None
+    auth: Reader,
+    assignment_id: str,
+    page: Paging,
+    cipher: Cipher,
+    author: Annotated[str | None, Query()] = None,
 ) -> Page[AssignmentSubmissionOut]:
-    return await service.submissions(auth, assignment_id, page, author)
+    return await service.submissions(auth, assignment_id, page, author, cipher)
 
 
 # The body is read after the guard so malformed JSON cannot mask a disabled module or missing permission;
 # `Idempotency-Key` is checked and replayed inside 24 h by the guard (`core/idempotency.py`).
 @router.post("/assignments/{assignment_id}/submissions", openapi_extra=SUBMISSION_BODY)
-async def save_submission(auth: Reader, assignment_id: str, request: Request) -> AssignmentSubmissionOut:
-    return await service.save_submission(auth, assignment_id, await request.body())
+async def save_submission(
+    auth: Reader, assignment_id: str, request: Request, cipher: Cipher
+) -> AssignmentSubmissionOut:
+    return await service.save_submission(auth, assignment_id, await request.body(), cipher)
 
 
 @router.get("/submissions/{submission_id}/feedback")
-async def feedback(auth: Reader, submission_id: str, page: Paging) -> Page[SubmissionFeedbackOut]:
-    return await service.feedback(auth, submission_id, page)
+async def feedback(auth: Reader, submission_id: str, page: Paging, cipher: Cipher) -> Page[SubmissionFeedbackOut]:
+    return await service.feedback(auth, submission_id, page, cipher)
 
 
 @router.get("/submissions/{submission_id}/peer-reviews")
-async def peer_reviews(auth: Reader, submission_id: str, page: Paging) -> Page[PeerReviewOut]:
-    return await service.peer_reviews(auth, submission_id, page)
+async def peer_reviews(auth: Reader, submission_id: str, page: Paging, cipher: Cipher) -> Page[PeerReviewOut]:
+    return await service.peer_reviews(auth, submission_id, page, cipher)
 
 
 @router.get("/submissions/{submission_id}/originality")

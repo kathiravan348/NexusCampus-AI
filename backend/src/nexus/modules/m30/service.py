@@ -13,10 +13,12 @@ from sqlalchemy.dialects.postgresql import array
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m30.models import CourseItem, CourseModule, CourseProgress, CourseSpace, DiscussionPost
@@ -34,6 +36,7 @@ from nexus.modules.m30.schemas import (
 READ = "m30.course.read"
 MANAGE = "m30.course.manage"
 MODERATE = "m30.discussion.moderate"
+POST_BODY = "discussion_posts.body"
 
 
 def not_found() -> ApiError:
@@ -174,14 +177,33 @@ def _shown(auth: Authorized) -> ColumnElement[bool]:
     return true() if auth.grants.has(MODERATE) else DiscussionPost.hidden.is_(False)
 
 
-async def posts(auth: Authorized, thread_id: str, page: PageQuery) -> Page[DiscussionPostOut]:
+async def _unseal_post(row: DiscussionPost, cipher: FieldCipher) -> DiscussionPostOut:
+    values = {column: getattr(row, column) for column in DiscussionPostOut.model_fields}
+    try:
+        values["body"] = await cipher.decrypt(key_name(row.tenant_id, "tenant_data"), POST_BODY, row.body)
+        return DiscussionPostOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the discussion post.") from None
+
+
+async def _seal_body(auth: Authorized, cipher: FieldCipher, body: str) -> str:
+    try:
+        return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), POST_BODY, body)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the discussion post.") from None
+
+
+async def posts(auth: Authorized, thread_id: str, page: PageQuery, cipher: FieldCipher) -> Page[DiscussionPostOut]:
     thread, _ = await _thread(auth, await access(auth), thread_id)
     statement = (
         select(DiscussionPost)
         .where(DiscussionPost.thread_id == thread.id, _shown(auth))
         .order_by(DiscussionPost.created_at, DiscussionPost.id)
     )
-    return await page_of(auth, statement, DiscussionPostOut, page)
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    return Page.of([await _unseal_post(row, cipher) for row in rows], int(total), page)
 
 
 async def author_profile(auth: Authorized, space: CourseSpace) -> str:
@@ -218,11 +240,9 @@ def parse(body: bytes) -> DiscussionPostIn:
         raise ApiError(400, "invalid_request", "The request is not valid.", details) from None
 
 
-def _post_out(row: DiscussionPost) -> DiscussionPostOut:
-    return DiscussionPostOut.model_validate(row, from_attributes=True)
-
-
-async def create_post(auth: Authorized, thread_id: str, key: str | None, body: bytes) -> DiscussionPostOut:
+async def create_post(
+    auth: Authorized, thread_id: str, key: str | None, body: bytes, cipher: FieldCipher
+) -> DiscussionPostOut:
     db = auth.ctx.db
     thread, found = await _thread(auth, await access(auth), thread_id, lock=True)
     author = await author_profile(auth, found)
@@ -235,7 +255,7 @@ async def create_post(auth: Authorized, thread_id: str, key: str | None, body: b
             )
         )
         if saved is not None:
-            return _post_out(saved)
+            return await _unseal_post(saved, cipher)
     if thread.locked:
         raise ApiError(
             409, "conflict", "The thread is locked.", [ApiErrorDetail(path="locked", message="Thread is locked")]
@@ -261,7 +281,7 @@ async def create_post(auth: Authorized, thread_id: str, key: str | None, body: b
         thread_id=thread.id,
         parent_post_id=data.parent_post_id,
         author_profile_id=author,
-        body=data.body,
+        body=await _seal_body(auth, cipher, data.body),
         hidden=False,
         hidden_by_profile_id=None,
         created_at=now,
@@ -284,4 +304,4 @@ async def create_post(auth: Authorized, thread_id: str, key: str | None, body: b
             changes=changes("parentPostId", "body", sensitive=["body"]),
         ),
     )
-    return _post_out(row)
+    return await _unseal_post(row, cipher)

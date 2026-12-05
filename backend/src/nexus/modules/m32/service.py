@@ -4,15 +4,19 @@ later ones by the submission's stored `client_id`."""
 
 from datetime import UTC, datetime
 
-from sqlalchemy import ColumnElement, and_, false, or_, select, true
+from pydantic import ValidationError
+from sqlalchemy import ColumnElement, Select, and_, false, func, or_, select, true
 from sqlalchemy import text as sa_text
 from sqlalchemy.dialects.postgresql import array
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.schemas import Contract
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m30.models import CourseSpace
@@ -39,6 +43,9 @@ from nexus.modules.m32.schemas import (
 READ = "m32.assignment.read"
 MANAGE = "m32.assignment.manage"
 MARK = "m32.submission.mark"
+SUBMISSION_TEXT = "assignment_submissions.text"
+FEEDBACK_COMMENT = "submission_feedback.comment"
+PEER_COMMENT = "peer_reviews.comment"
 
 
 def _visible_assignment(view: Access) -> ColumnElement[bool]:
@@ -66,8 +73,33 @@ def _require_mark(auth: Authorized) -> None:
         raise ApiError(403, "forbidden", "Your role does not allow this.")
 
 
-def _submission_out(row: AssignmentSubmission) -> AssignmentSubmissionOut:
-    return AssignmentSubmissionOut.model_validate(row, from_attributes=True)
+async def _unseal[Out: Contract](out: type[Out], row: object, cipher: FieldCipher, field: str) -> Out:
+    values = {column: getattr(row, column) for column in out.model_fields}
+    column = field.split(".")[1]
+    try:
+        if values[column] is not None:
+            values[column] = await cipher.decrypt(key_name(values["tenant_id"], "tenant_data"), field, values[column])
+        return out.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the assignment record.") from None
+
+
+async def _sealed_page[Row, Out: Contract](
+    auth: Authorized, statement: Select[Row], out: type[Out], page: PageQuery, cipher: FieldCipher, field: str
+) -> Page[Out]:
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    return Page.of([await _unseal(out, row, cipher, field) for row in rows], int(total), page)
+
+
+async def _seal_text(auth: Authorized, cipher: FieldCipher, value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), SUBMISSION_TEXT, value)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the assignment submission.") from None
 
 
 async def _assignment(auth: Authorized, view: Access, assignment_id: str) -> tuple[Assignment, CourseSpace]:
@@ -124,7 +156,7 @@ async def assignment(auth: Authorized, assignment_id: str) -> AssignmentOut:
 
 
 async def submissions(
-    auth: Authorized, assignment_id: str, page: PageQuery, author: str | None
+    auth: Authorized, assignment_id: str, page: PageQuery, author: str | None, cipher: FieldCipher
 ) -> Page[AssignmentSubmissionOut]:
     view = await space_access(auth, MANAGE)
     found, space = await _assignment(auth, view, assignment_id)
@@ -138,10 +170,12 @@ async def submissions(
         stmt = stmt.where(_is_author_sql(view.learner_ids))
     if author == "self":
         stmt = stmt.where(AssignmentSubmission.learner_id.in_(view.learner_ids) if view.learner_ids else false())
-    return await page_of(auth, stmt, AssignmentSubmissionOut, page)
+    return await _sealed_page(auth, stmt, AssignmentSubmissionOut, page, cipher, SUBMISSION_TEXT)
 
 
-async def feedback(auth: Authorized, submission_id: str, page: PageQuery) -> Page[SubmissionFeedbackOut]:
+async def feedback(
+    auth: Authorized, submission_id: str, page: PageQuery, cipher: FieldCipher
+) -> Page[SubmissionFeedbackOut]:
     submission, staff, _ = await _submission_access(auth, submission_id)
     stmt = (
         select(SubmissionFeedback)
@@ -150,17 +184,19 @@ async def feedback(auth: Authorized, submission_id: str, page: PageQuery) -> Pag
     )
     if not staff:
         stmt = stmt.where(SubmissionFeedback.released_at.is_not(None))
-    return await page_of(auth, stmt, SubmissionFeedbackOut, page)
+    return await _sealed_page(auth, stmt, SubmissionFeedbackOut, page, cipher, FEEDBACK_COMMENT)
 
 
-async def peer_reviews(auth: Authorized, submission_id: str, page: PageQuery) -> Page[PeerReviewOut]:
+async def peer_reviews(
+    auth: Authorized, submission_id: str, page: PageQuery, cipher: FieldCipher
+) -> Page[PeerReviewOut]:
     submission, _, author = await _submission_access(auth, submission_id)
     stmt = (
         select(PeerReview)
         .where(PeerReview.submission_id == submission.id, PeerReview.assignment_id == submission.assignment_id)
         .order_by(PeerReview.id)
     )
-    result = await page_of(auth, stmt, PeerReviewOut, page)
+    result = await _sealed_page(auth, stmt, PeerReviewOut, page, cipher, PEER_COMMENT)
     if not author:
         return result
     redacted = [row.model_copy(update={"reviewer_learner_id": None}) if row.anonymous else row for row in result.items]
@@ -187,7 +223,9 @@ async def ai_suggestions(auth: Authorized, submission_id: str, page: PageQuery) 
     return await page_of(auth, stmt, AiMarkingSuggestionOut, page)
 
 
-async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> AssignmentSubmissionOut:
+async def save_submission(
+    auth: Authorized, assignment_id: str, body: bytes, cipher: FieldCipher
+) -> AssignmentSubmissionOut:
     db, person = auth.ctx.db, auth.ctx.person_id
     staff_q = select(RoleProfile.id).where(RoleProfile.person_id == person, RoleProfile.kind == "staff").limit(1)
     if await db.scalar(staff_q) is not None:
@@ -232,7 +270,7 @@ async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> 
     )
     replay = next((s for s in own if s.client_id == data.client_id and (s.status != "draft" or not data.submit)), None)
     if replay is not None:
-        return _submission_out(replay)
+        return await _unseal(AssignmentSubmissionOut, replay, cipher, SUBMISSION_TEXT)
 
     now = datetime.now(UTC)
     closed = target.late_until is not None and now > target.late_until
@@ -259,8 +297,9 @@ async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> 
     draft = latest if latest is not None and latest.status == "draft" else None
     status = ("late" if now > target.due_at else "submitted") if data.submit else "draft"
     submitted_at = now if data.submit else None
+    sealed_text = await _seal_text(auth, cipher, data.text)
     if draft is not None:
-        draft.client_id, draft.text, draft.link_url = data.client_id, data.text, data.link_url
+        draft.client_id, draft.text, draft.link_url = data.client_id, sealed_text, data.link_url
         draft.status, draft.submitted_at, draft.updated_at = status, submitted_at, max(now, draft.created_at)
         row = draft
     else:
@@ -272,7 +311,7 @@ async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> 
             group_learner_ids=[],
             attempt=(latest.attempt if latest is not None else 0) + 1,
             status=status,
-            text=data.text,
+            text=sealed_text,
             files=[],
             link_url=data.link_url,
             submitted_at=submitted_at,
@@ -294,4 +333,4 @@ async def save_submission(auth: Authorized, assignment_id: str, body: bytes) -> 
         changes=changes(*fields, sensitive=("text", "linkUrl")),
     )
     await record_audit(db, auth.ctx.tenant, event)
-    return _submission_out(row)
+    return await _unseal(AssignmentSubmissionOut, row, cipher, SUBMISSION_TEXT)

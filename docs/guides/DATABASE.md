@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-05 (Stage 4 build through M34/M35 tutor and proctoring sealing, NEX-338) · Migrations: product `0067_seal_tutor_proctoring`, Nexus Control
+> State as of: 2026-12-05 (Stage 4 build through M30/M32 courses and assignments sealing, NEX-339) · Migrations: product `0068_seal_courses_assignments`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -431,10 +431,13 @@ duplicates, no empty ids, a maximum length).
 The application role reads every table and may insert and update `lesson_plans` and `coverage_entries`. Frameworks,
 outcomes, mappings and syllabus units are read-only in this step.
 
-## Courses and discussions (M30 — `0042_courses`)
+## Courses and discussions (M30 — `0042_courses`, `0068_seal_courses_assignments`)
 
 Every M30 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references; id
 lists use `m29_ids_valid`. Staff profiles and class groups of a space are id lists (no foreign key), as in M15.
+Discussion post bodies are sealed under the tenant's `tenant_data` key with a validated `v1:` ciphertext CHECK
+(plaintext trimming and 1–5,000 length limits live in the API schemas; `course_spaces.summary` is a course description
+and stays plaintext).
 
 | Table | Columns and constraints |
 |---|---|
@@ -443,7 +446,7 @@ lists use `m29_ids_valid`. Staff profiles and class groups of a space are id lis
 | `course_items` | Module, kind (`page`, `file`, `link`, `content`, `assignment`, `test`, `live_session`, `discussion`), title, order, `ref_id` exactly for content, assignment, test, live session and discussion items, https `url` exactly for links, required, completion (`none`, `view`, `submit` for assignments, `pass` for tests, content and assignments with `pass_mark_bps` 1–10,000), optional due time, published. |
 | `course_progress` | Space and learner (primary key), completed item ids, `percent_bps` 0–10,000, last activity time. |
 | `discussion_threads` | Space, title, author profile, pinned, locked, `post_count` ≥ 0, last post time, `created_at`. |
-| `discussion_posts` | Thread, optional parent post (never itself), author profile, body (1–5,000), hidden exactly with the hiding profile, `created_at`, optional `edited_at` (not before creation), server-only `client_id` (the offline `Idempotency-Key`, unique per author). |
+| `discussion_posts` | Thread, optional parent post (never itself), author profile, `body` (sealed `tenant_data` ciphertext, plaintext trimmed 1–5,000), hidden exactly with the hiding profile, `created_at`, optional `edited_at` (not before creation), server-only `client_id` (the offline `Idempotency-Key`, unique per author). |
 
 The application role reads every table, inserts `discussion_posts` and updates `discussion_threads` (post count and
 last post time). Spaces, modules, items and progress are read-only in this step.
@@ -463,18 +466,21 @@ The application role reads every table, may insert and update `content_items`, a
 Its update grant on `content_assets` covers only `upload_state` and `storage_key`, so completion can replace the
 upload key with the verified copy's key as it marks the asset stored. Attempts are read-only.
 
-## Assignments (M32 — `0044_assignments`)
+## Assignments (M32 — `0044_assignments`, `0068_seal_courses_assignments`)
 
 Every M32 table has an opaque `id`, a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant
 references (`course_spaces`, `assessments`, `rubrics`, `role_profiles`, `learners`); id lists use `m29_ids_valid`.
+Submission text, teacher feedback comments and peer-review comments are sealed under the tenant's `tenant_data` key with
+validated `v1:` ciphertext CHECKs (plaintext length limits and the non-empty submission rule live in the API schemas and
+service; text is never logged or echoed in errors).
 
 | Table | Columns and constraints |
 |---|---|
 | `assignments` | Course space, title (1–200), instructions (≤ 10,000), `outcome_ids` (≤ 20), optional M20 `assessment_id` and `rubric_id`, optional half-step `max_marks` (1–1,000), distinct `submission_kinds` (1–5 from `text`, `file`, `audio`, `photo`, `link`), `open_at`, `due_at > open_at`, optional `late_until >= due_at`, `group_work`, optional `peer_review` JSON object, `originality_check`, status (`draft`, `published`, `closed`, `archived`), creator staff profile, timestamps (`updated_at >= created_at`). |
-| `assignment_submissions` | Assignment, learner, `group_learner_ids` (≤ 10, never includes `learner_id`), `attempt` ≥ 1 (unique per assignment and learner), status (`draft`, `submitted`, `late`, `returned`, `resubmission_requested`), nullable `text` (≤ 20,000), `files` JSON array (≤ 10), optional https `link_url`, `submitted_at` set exactly when not a draft (non-draft requires non-blank text, a file or a link), UUID `client_id` (unique per assignment and learner, kept for offline replay), optional `device_id`, timestamps (`updated_at >= created_at`). |
-| `submission_feedback` | Submission, optional half-step `marks` ≥ 0, optional `rubric_scores` JSON object, optional `comment` (≤ 5,000), marking staff profile, `marked_at`, optional `released_at >= marked_at`. |
+| `assignment_submissions` | Assignment, learner, `group_learner_ids` (≤ 10, never includes `learner_id`), `attempt` ≥ 1 (unique per assignment and learner), status (`draft`, `submitted`, `late`, `returned`, `resubmission_requested`), nullable `text` (sealed `tenant_data` ciphertext, plaintext ≤ 20,000), `files` JSON array (≤ 10), optional https `link_url`, `submitted_at` set exactly when not a draft (non-draft requires non-blank text, a file or a link), UUID `client_id` (unique per assignment and learner, kept for offline replay), optional `device_id`, timestamps (`updated_at >= created_at`). |
+| `submission_feedback` | Submission, optional half-step `marks` ≥ 0, optional `rubric_scores` JSON object, optional `comment` (sealed `tenant_data` ciphertext, plaintext ≤ 5,000), marking staff profile, `marked_at`, optional `released_at >= marked_at`. |
 | `ai_marking_suggestions` | Submission, `ai_generated` (always `true`), `tier` (`fast`, `balanced`, `reasoning`, `embedding`, `multimodal`), optional half-step `suggested_marks` ≥ 0, optional `suggested_rubric_scores` JSON object, `reasons` text array (1–10), `created_at`, `decision` (`pending`, `accepted`, `edited`, `rejected`), deciding staff profile and `decided_at >= created_at` set together exactly when not `pending`. |
-| `peer_reviews` | Assignment, submission, `reviewer_learner_id`, `anonymous`, status (`assigned`, `submitted`), optional `rubric_scores` JSON object, optional `comment` (≤ 2,000), `submitted_at` set exactly when `submitted`. |
+| `peer_reviews` | Assignment, submission, `reviewer_learner_id`, `anonymous`, status (`assigned`, `submitted`), optional `rubric_scores` JSON object, optional `comment` (sealed `tenant_data` ciphertext, plaintext ≤ 2,000), `submitted_at` set exactly when `submitted`. |
 | `originality_signals` | Submission, `provider` (`^[a-z][a-z0-9_-]{1,31}$`), status (`pending`, `ready`, `failed`, `not_configured`), `similarity_bps` (0–10,000, set exactly when `ready`), optional `external_id` (1–200), `checked_at` set exactly when `ready` or `failed`. |
 
 The application role reads every table and may insert and update `assignment_submissions` only. Assignments, feedback,
