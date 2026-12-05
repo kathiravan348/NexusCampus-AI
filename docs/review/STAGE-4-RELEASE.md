@@ -5,6 +5,8 @@
 > Items marked **Owner** need a person or a decision, not a local test. The Owner chose a **mock-data screen run** for
 > this review; the real-data browser runs were not repeated (§3).
 > **Updated 2026-12-05** after NEX-336–NEX-342 (`main` at `045439bf`): V-2 closed (§1, §5.1), migrations now `0069`.
+> **Updated 2026-12-05** after NEX-343 (`main` at `c00d3190`, pushed): demo surveys and a Harmony session stay usable
+> into 2027 (D135); latest checks and e2e run (§1), walkthrough finding (§4). Every Stage 4 task except NEX-302 is done.
 
 ## 1. Result at a glance
 
@@ -12,11 +14,11 @@
 |---|---|
 | Security rules V-1…V-7 | **Pass** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): the V-2 gap (Stage 4 free text not sealed) is closed; 18 Stage 4 columns sealed under the tenant keys (NEX-336–NEX-342, D132–D134; §5.1) |
 | AI outputs (D87 rule 2) | **Pass** — every stored AI output is labelled with reasons or sources and needs a person's decision; Stage 4 calls no model yet. Assist eval (`nexus-ai-eval`, fake provider): **5 / 5** |
-| Screens on demo data (`pnpm --dir frontend e2e`) | **Pass** — **73 passed** (3 m 01 s; budget 180 s, 1 s over): personas open every menu screen for each demo tenant, axe on every screen light and dark, languages en / hi / ta switching, pseudo-locale at 360 px, offline queue and sync, Control |
-| Backend and frontend checks | **Pass per task** — every Stage 4 task merged with a GREEN harness check (`backend-check` with the database, then `review:check`); the last, NEX-340: GREEN, 1,007 backend and 3,070 frontend tests. The full `check-main.sh` run of 2026-12-05 was stopped before it finished and was not repeated |
+| Screens on demo data (`pnpm --dir frontend e2e`) | **Pass** — **73 passed** (3 m 01 s; budget 180 s, 1 s over; again 73 passed at NEX-343, 3 m 23 s while the backend check ran): personas open every menu screen for each demo tenant, axe on every screen light and dark, languages en / hi / ta switching, pseudo-locale at 360 px, offline queue and sync, Control |
+| Backend and frontend checks | **Pass per task** — every Stage 4 task merged with a GREEN harness check (`backend-check` with the database, then `review:check`); the last, NEX-343: GREEN, 1,007 backend and 3,070 frontend tests. The full `check-main.sh` run of 2026-12-05 was stopped before it finished and was not repeated |
 | Contract parity and route parity | **Pass** — NEX-299 / NEX-326 (response shapes) and NEX-300 / NEX-301 (160 Stage 4 routes, `MOCK_ONLY` empty) |
 | Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx; M41 and M42 are covered by route parity only (**Owner**, §5.4). Not repeated for this review |
-| Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0069`; sealed columns hold only `^v1:` values |
+| Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0069`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
 | Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Owner** — not run |
 
 ## 2. Stage 4 build tasks
@@ -30,7 +32,8 @@
 | M39–M45 DB + API (library, test prep, session courses, store, higher-ed, surveys, credentials) | NEX-295, NEX-319, NEX-296, NEX-320, NEX-297, NEX-321–NEX-323 |
 | M39–M45 write screens, i18n bundle | NEX-293, NEX-294, NEX-313–NEX-318 |
 | Object storage and files (D126–D131) | NEX-307, NEX-327–NEX-335 |
-| Demo seed, parity, real data | NEX-298, NEX-324, NEX-325, NEX-299, NEX-326, NEX-300, NEX-301 |
+| Demo seed, parity, real data | NEX-298, NEX-324, NEX-325, NEX-299, NEX-326, NEX-300, NEX-301, NEX-343 |
+| Free-text sealing (V-2), replay cache, `field_health` keys | NEX-336–NEX-342 |
 
 ## 3. How the runs were done
 
@@ -41,6 +44,10 @@ mock data only, so the real-mode servers were stopped before the Playwright run.
 ## 4. Fixes found by the release runs
 
 None in this round. The V-2 gap was a design gap, not a run failure; it is closed by new backend tasks (§5.1).
+The mock walkthrough found that no demo survey could be answered (every window ended in September 2026) and the only
+bookable Harmony session was 7 December 2026. NEX-343 added three open surveys (Northbridge learners, Riverside guardians
+and staff; open until 14 May / 21 July 2027) and a Harmony session on 31 July 2027 (D135), checked by hand in the mock
+app and through the real API on the seeded dev database.
 
 ## 5. Owner items before release
 
