@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     vault_transit_mount: str = "transit"
     # Private S3-compatible object storage (D126).
     s3_endpoint_url: str = "http://127.0.0.1:58333"
+    s3_public_url: str = ""
     s3_region: str = "us-east-1"
     s3_bucket: str = "nexus-dev"
     s3_access_key: SecretStr = SecretStr("")

@@ -1,8 +1,9 @@
 # NexusCampus — self-hosted install (Docker Compose)
 
 One set of images (`nexuscampus-api`, used for the API, the worker and migrations, and `nexuscampus-web`) runs
-both a SaaS region cell and this self-hosted install. Stage 1 ships: PostgreSQL 16 + pgvector, Valkey (Redis protocol), Keycloak
-(sign-in), OpenBao (keys; open-source Vault API, D48), the API, the outbox worker and the web app.
+both a SaaS region cell and this self-hosted install. The install includes PostgreSQL 16 + pgvector, Valkey (Redis
+protocol), Keycloak (sign-in), OpenBao (keys; open-source Vault API, D48), SeaweedFS (private file storage), the API,
+the outbox worker and the web app.
 
 ## What you need
 
@@ -19,7 +20,8 @@ NEXUS_SEED=demo deploy/compose/scripts/install.sh   # with the demo institutions
 Windows PowerShell: `powershell -File deploy/compose/scripts/install.ps1 [-Seed demo]`.
 
 The script creates `deploy/compose/.env` with generated secrets (git-ignored), builds the images, starts the
-services, initialises and unseals OpenBao, runs the migrations (and the demo seed), and prints
+services, initialises and unseals OpenBao, runs the migrations, creates the private file bucket (prints `bucket ready`),
+runs the demo seed when requested, and prints
 `[timing] compose:up: …`. Open `http://127.0.0.1:8088`. With the demo seed, sign in as
 `priya.raman@littlesteps.example.edu` with `NEXUS_DEMO_USER_PASSWORD` from `.env`. Demo data is for trying the
 product only; do not use it for a real school.
@@ -38,16 +40,20 @@ and the script will revoke it again as soon as it finishes.
 Every port binds to `127.0.0.1`. Put your reverse proxy (nginx, Caddy, Traefik, a load balancer) in front, terminate
 TLS there, and forward:
 
-- `https://campus.example.org` → `127.0.0.1:8088` (the web container also proxies `/api` to the API)
+- `https://campus.example.org` → `127.0.0.1:8088` (the web container proxies `/api` to the API and `/nexus-files/` to storage)
 - `https://login.example.org` → `127.0.0.1:8089` (Keycloak)
 
 Then set `NEXUS_PUBLIC_URL` and `NEXUS_KEYCLOAK_PUBLIC_URL` to those https addresses in `.env` and run the install
-script again. Pass `X-Forwarded-For` / `X-Forwarded-Proto` headers.
+script again. Pass `X-Forwarded-For` / `X-Forwarded-Proto` headers. File links use the app's public origin. Keep the
+original `Host` header (including any port), path and query string on `/nexus-files/` requests so
+signatures remain valid. Allow bodies up to 2100 MiB on those requests and disable request buffering there. Exclude
+signed URLs from reverse-proxy logs.
 
 ## Start after a reboot, upgrade
 
 Run the install script again. It is idempotent: it unseals OpenBao (sealed after every restart), renews the app's
-key-vault token, rebuilds or pulls the images, runs **forward-only** migrations, and restarts the app. Data is kept.
+key-vault token, rebuilds or pulls the images, runs **forward-only** migrations, and restarts the app. Files stay in
+the `storage-data` volume. Upgrading an install without storage credentials adds them to its existing `.env` once.
 To run released images, set `NEXUS_IMAGE_API` / `NEXUS_IMAGE_WEB` to their digests (`registry/image@sha256:…`).
 
 ### Upgrading an install made before NEX-066 (HashiCorp Vault + Redis → OpenBao + Valkey)
@@ -135,19 +141,37 @@ verifies the audit chain and checkpoints, and removes the file once imported).
 
 ### Volume backups
 
+File bytes are outside `nexus-agent backup`. Back up `storage-data` alongside the database and OpenBao. Stop app
+writes while taking these copies so the database and files describe the same state.
+
 ```bash
 cd deploy/compose
+docker compose stop web api worker storage
 # PostgreSQL (application data and Keycloak):
 docker compose exec -T db pg_dumpall -U nexus > backup-$(date +%F).sql
+# SeaweedFS files (the image itself makes the archive):
+storage_image='chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15'
+docker run --rm --entrypoint sh -v nexuscampus-install_storage-data:/data:ro -v "$PWD":/b "$storage_image" \
+  -c "tar czf /b/storage-$(date +%F).tgz -C /data ."
 # OpenBao key storage (stop it for a consistent copy; the OpenBao image itself makes the archive):
 docker compose stop vault
 docker run --rm --entrypoint sh -v nexuscampus-install_vault-data:/v -v "$PWD":/b openbao/openbao:2.7.2 \
   -c "tar czf /b/vault-$(date +%F).tgz -C /v ."
-docker compose start vault && scripts/install.sh
+scripts/install.sh
 ```
 
-Keep backups with `.env` and `.secrets/vault-init.json`, encrypted and off the machine. Restore = fresh volumes, then
-`psql -U nexus < backup.sql` into `db` and untar into the Vault volume before running the install script.
+Keep backups with `.env` and `.secrets/vault-init.json`, encrypted and off the machine. Restore those settings and
+keys before restoring into fresh volumes. Load the matching database dump into `db` with `psql -U nexus`, and extract
+the OpenBao archive into the Vault volume.
+From `deploy/compose`, extract the matching storage archive into the fresh storage volume before running the install
+script. Use your archive date in place of `YYYY-MM-DD` and your Compose project name if you changed it.
+
+```bash
+docker compose create storage
+docker run --rm --entrypoint sh -v nexuscampus-install_storage-data:/data -v "$PWD":/b:ro "$storage_image" \
+  -c 'tar xzf /b/storage-YYYY-MM-DD.tgz -C /data'
+scripts/install.sh
+```
 
 ## Stop and uninstall
 
@@ -160,14 +184,15 @@ docker compose -f deploy/compose/compose.yaml down -v     # remove everything, i
 
 | Service | Image | Role |
 |---|---|---|
-| `web` | nexuscampus-web | The app (PWA) and the `/api` proxy; port 8088 |
+| `web` | nexuscampus-web | The app (PWA) and the API and file proxies; port 8088 |
 | `api` | nexuscampus-api | The backend API (FastAPI) |
 | `worker` | nexuscampus-api (`nexus-worker`) | Delivers notifications from the event outbox |
-| `migrate` | nexuscampus-api (`alembic upgrade head`) | One-shot, every install / upgrade |
-| `db` | pgvector/pgvector (pg16) | All data, search and AI vectors (D47); Keycloak's own database |
+| `migrate` | nexuscampus-api | One-shot migrations and private bucket setup, every install / upgrade |
+| `db` | pgvector/pgvector (pg16) | Application records, search and AI vectors (D47), and Keycloak's database |
 | `redis` | valkey/valkey (BSD-3, D48) | Sign-in state and short-lived caches (Redis protocol) |
 | `keycloak` | keycloak | Sign-in, SSO, MFA (D44); port 8089 |
 | `vault` | openbao/openbao (MPL-2.0, D48) | Per-tenant encryption keys (D46), raft storage; never published |
+| `storage` | chrislusf/seaweedfs (Apache-2.0, D126) | Private S3-compatible file storage in `storage-data` |
 
 Every service has a memory limit, a health check and (where it keeps data) a named volume; third-party images are
 pinned by digest, and every one is open source. Production hardening beyond Stage 1 (HA, OpenBao auto-unseal with a

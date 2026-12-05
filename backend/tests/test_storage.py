@@ -202,3 +202,26 @@ def test_sigv4_policy_and_no_sensitive_signing_logs(settings: Settings, caplog: 
         query["X-Amz-Signature"][0],
     )
     assert all(value not in caplog.text for value in sensitive_values)
+
+
+@pytest.mark.parametrize("public_url", ["", "http://127.0.0.1:8088", "https://campus.example.org"])
+def test_s3_signs_browser_links_separately_from_server_calls(settings: Settings, public_url: str) -> None:
+    settings.s3_endpoint_url = "http://storage:8333"
+    settings.s3_public_url = public_url
+    store = S3Store(settings)
+    key = store.new_key(_TENANT, "m91")
+    bucket = {"Bucket": settings.s3_bucket}
+    with Stubber(store._client) as stub:
+        stub.add_response("head_bucket", {}, bucket)
+        stub.add_response("head_object", {"ContentLength": 3, "ContentType": _CONTENT_TYPE}, {**bucket, "Key": key})
+        store.ensure_bucket()
+        assert store.stat(_TENANT, key) == ObjectStat(3, _CONTENT_TYPE)
+        stub.assert_no_pending_responses()
+    assert store._client.meta.endpoint_url == settings.s3_endpoint_url
+
+    origin = public_url or settings.s3_endpoint_url
+    upload = store.presign_upload(_TENANT, key, _CONTENT_TYPE, 3)
+    fetch = store.presign_fetch(_TENANT, key, _CONTENT_TYPE, "download.txt")
+    upload_path = f"/{settings.s3_bucket}/" if public_url else f"/{settings.s3_bucket}"
+    assert upload.url == f"{origin}{upload_path}"
+    assert fetch.url.split("?", 1)[0] == f"{origin}/{settings.s3_bucket}/{key}"

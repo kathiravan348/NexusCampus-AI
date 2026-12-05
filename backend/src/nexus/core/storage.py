@@ -18,7 +18,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
-from nexus.settings import Settings
+from nexus.settings import Settings, get_settings
 
 _TENANT = re.compile(r"[A-Za-z0-9_-]{1,128}")
 _MODULE = re.compile(r"m[0-9]{2}")
@@ -141,13 +141,17 @@ class S3Store(_Store):
         for name in ("boto3", "botocore", "s3transfer", "urllib3.connectionpool"):
             logging.getLogger(name).setLevel(logging.CRITICAL + 1)
         try:
-            self._client = boto3.session.Session().client(
-                "s3",
-                endpoint_url=settings.s3_endpoint_url,
+            session = boto3.session.Session(
                 region_name=self._region,
                 aws_access_key_id=access_key,
                 aws_secret_access_key=secret_key,
-                config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+            )
+            config = Config(signature_version="s3v4", s3={"addressing_style": "path"})
+            self._client = session.client("s3", endpoint_url=settings.s3_endpoint_url, config=config)
+            self._signer = (
+                session.client("s3", endpoint_url=settings.s3_public_url, config=config)
+                if settings.s3_public_url
+                else self._client
             )
         except (BotoCoreError, ClientError, ValueError):
             raise _unavailable() from None
@@ -157,7 +161,7 @@ class S3Store(_Store):
         with _storage_errors():
             post = cast(
                 _PresignedPost,
-                self._client.generate_presigned_post(
+                self._signer.generate_presigned_post(
                     Bucket=self._bucket,
                     Key=key,  # The SDK adds the exact key and bucket conditions to the policy.
                     Fields={"Content-Type": content_type},
@@ -165,14 +169,18 @@ class S3Store(_Store):
                     ExpiresIn=self._upload_ttl,
                 ),
             )
-        return UploadLink(post["url"], post["fields"], expires_at)
+        url = post["url"]
+        if self._signer is not self._client:
+            # The POST policy signs the bucket and form fields, so use the public proxy's bucket path.
+            url = f"{url.rstrip('/')}/"
+        return UploadLink(url, post["fields"], expires_at)
 
     def presign_fetch(self, tenant_id: str, key: str, content_type: str, download_name: str) -> FetchLink:
         expires_at = self._fetch_expiry(tenant_id, key, content_type)
         with _storage_errors():
             url = cast(
                 str,
-                self._client.generate_presigned_url(
+                self._signer.generate_presigned_url(
                     "get_object",
                     Params={
                         "Bucket": self._bucket,
@@ -266,6 +274,14 @@ class S3Store(_Store):
             except ClientError as exc:
                 if exc.response["Error"]["Code"] != "BucketAlreadyOwnedByYou":
                     raise
+
+
+def init_main() -> None:
+    try:
+        S3Store(get_settings()).ensure_bucket()
+    except ApiError as exc:
+        raise SystemExit(exc.message) from None
+    print("bucket ready")
 
 
 class FakeStore(_Store):

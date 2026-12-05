@@ -23,7 +23,7 @@
 | Contract parity and route parity | **Pass** — NEX-299 / NEX-326 (response shapes) and NEX-300 / NEX-301 (160 Stage 4 routes, `MOCK_ONLY` empty) |
 | Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx. Not repeated for this review. M41 / M42 live API proof: **Pass** (§5.4) |
 | Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0069`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
-| Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Gap** — `deploy/compose` (and Helm) has no object store and no `NEXUS_S3_*` settings: NEX-307 kept installs out of scope, so file upload / open / export cannot work self-hosted. Not run; run after the packaging task (§5.5) |
+| Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Gap** — Compose now ships private SeaweedFS with same-origin signed links (NEX-344, done 2026-12-05: fresh install, upload / open, re-run and volume restore proved). Helm still has no `NEXUS_S3_*` settings (NEX-348). The full test (§5.5) is not run yet |
 
 ## 2. Stage 4 build tasks
 
@@ -69,7 +69,7 @@ app and through the real API on the seeded dev database.
    neither registrations nor advice (`403`). Each write left one audit row with ids only (`changes` empty). Demo data
    reset afterwards (`nexus-seed --clear`, `nexus-seed`). Found: the demo seed has no M41 level exams or practice
    feedback (fixtures have them; NEX-325 did not list them), so those lists are empty on real data.
-5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0069` and SeaweedFS — **blocked**: the
-   Compose bundle has no object store yet (§1). Run it, upgrading a Stage 3 install, once that is added.
+5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0069` and SeaweedFS — **not run**: Compose
+   storage is in (NEX-344); run it, upgrading a Stage 3 install, once NEX-345 and NEX-346 add `0070` and `0071`.
 6. Optional: a full `check-main.sh` run on `main` before tagging the release.
 7. Release approval (records the D number, as D86 did for Stage 3).

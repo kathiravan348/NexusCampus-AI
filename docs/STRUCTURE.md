@@ -110,7 +110,8 @@
 │     │                 modules/m83/ (VaultPage, RequestsTab, ApproveModal, GrantsTab, KeysTab, BreakGlassTab, NEX-023),
 │     │                 modules/m86/ (RolloverPage, RolloverRunList, PromotionDecisions, NEX-178),
 │     │                 pwa/ (registerPwa → usePwaUpdate, InstallPrompt, UpdateToast; manifest in vite.config, NEX-030),
-│     │                 sw/ (sw.ts: Workbox injectManifest worker; mock builds host MSW in it, own tsconfig, NEX-038)
+│     │                 sw/ (sw.ts: Workbox injectManifest worker; navigations bypass it for API and signed files,
+│     │                 mock builds host MSW in the worker, own tsconfig, NEX-038, NEX-344)
 │     └─ control/       Nexus Control provider app (NEX-071, D50): port 3200, mock mode, `publicDir` = campus public;
 │                       src/ main, App (ControlProviders), app/ (ControlRuntime = locale + theme + D53 texts, modules
 │                       = one line per P-page, router, Shell, StaffGuard = deny by default, StaffSwitch, roles),
@@ -140,9 +141,9 @@
 │                       nexus-lago-dev, nexus-agent; tests/control, tests/db/control, tests/licensing, tests/agent
 ├─ control/             Nexus Control backend (planned, Stage 2)
 ├─ deploy/compose/      self-hosted install (NEX-064): compose.yaml (pinned images), .env.example, keycloak/realm.json,
-│                       vault/vault.hcl, postgres/ init, scripts/install.sh + install.ps1, README (install, upgrade,
-│                       backup, uninstall); images: backend/Dockerfile (api + worker), frontend/apps/campus/Dockerfile
-│                       (+ nginx.conf)
+│                       vault/vault.hcl, postgres/ init, private SeaweedFS (NEX-344), scripts/install.sh + install.ps1,
+│                       README (install, upgrade, backup, uninstall); images: backend/Dockerfile (api + worker),
+│                       frontend/apps/campus/Dockerfile (web + nginx.conf)
 ├─ deploy/helm/         large self-hosted Kubernetes install (NEX-120): nexuscampus/ Helm chart (Chart.yaml, values.yaml,
 │                       values.schema.json, templates/ per service + networkpolicy + ingress + pre-install/pre-upgrade
 │                       migrate Job, README); same pinned images as compose, secrets via existingSecret only, default-deny

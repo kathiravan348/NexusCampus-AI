@@ -18,6 +18,12 @@ if [ ! -f .env ]; then
   while IFS= read -r key; do set_env "$key" "$(rand)"; done < <(grep -E '=generate$' .env | cut -d= -f1)
   echo "created deploy/compose/.env with new secrets"
 fi
+# Upgrades may predate the storage credentials. Keep configured credentials on reruns.
+for key in NEXUS_S3_ACCESS_KEY NEXUS_S3_SECRET_KEY; do
+  if ! grep -Eq "^${key}=.+" .env || grep -qx "${key}=generate" .env; then
+    set_env "$key" "$(rand)"
+  fi
+done
 [ -n "${NEXUS_SEED:-}" ] && set_env NEXUS_SEED "$NEXUS_SEED"
 set -a; . ./.env; set +a
 mkdir -p .secrets && chmod 700 .secrets
@@ -26,7 +32,7 @@ mkdir -p .secrets && chmod 700 .secrets
 dc build migrate web
 
 # 3. Infrastructure.
-dc up -d --wait db redis vault keycloak
+dc up -d --wait db redis vault keycloak storage
 
 # 4. OpenBao (the key vault, D48): initialise once, unseal, Transit engine and an app token that can only use Transit.
 vault() { dc exec -T vault bao "$@"; }
@@ -81,7 +87,7 @@ if [ "$app_ok" = "0" ] || [ -n "$root_token" ]; then
   chmod 600 .secrets/vault-init.json.new && mv .secrets/vault-init.json.new .secrets/vault-init.json
 fi
 
-# 5. Database: forward-only migrations; demo data when asked.
+# 5. Forward-only migrations, then nexus-storage-init in migrate; demo data when asked.
 dc run --rm migrate
 if [ "${NEXUS_SEED:-}" = "demo" ]; then
   demo=(-e NEXUS_ENVIRONMENT=dev -e NEXUS_KEYCLOAK_ADMIN_PASSWORD -e NEXUS_DEMO_USER_PASSWORD -e NEXUS_VAULT_TOKEN)
