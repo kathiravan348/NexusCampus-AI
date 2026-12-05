@@ -16,7 +16,7 @@
 
 | Area | Result |
 |---|---|
-| Security rules V-1…V-7 | **Gap (V-2)** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): 18 Stage 4 columns are sealed (NEX-336–NEX-342, D132–D134), but a second pass found more free text about learners in plain text (M33, M40, M41, M46, M91; "V-2: still open"). Other rules pass |
+| Security rules V-1…V-7 | **Gap (V-2)** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): 24 Stage 4 columns are sealed (NEX-336–NEX-342, NEX-345, D132–D136), but 7 columns of free text about learners are still plain (M46, M91; "V-2: still open", NEX-346). Other rules pass |
 | AI outputs (D87 rule 2) | **Pass** — every stored AI output is labelled with reasons or sources and needs a person's decision; Stage 4 calls no model yet. Assist eval (`nexus-ai-eval`, fake provider): **5 / 5** |
 | Screens on demo data (`pnpm --dir frontend e2e`) | **Pass** — **73 passed** (3 m 01 s; budget 180 s, 1 s over; again 73 passed at NEX-343, 3 m 23 s while the backend check ran): personas open every menu screen for each demo tenant, axe on every screen light and dark, languages en / hi / ta switching, pseudo-locale at 360 px, offline queue and sync, Control |
 | Backend and frontend checks | **Pass per task** — every Stage 4 task merged with a GREEN harness check (`backend-check` with the database, then `review:check`); the last, NEX-343: GREEN, 1,007 backend and 3,070 frontend tests. The full `check-main.sh` run of 2026-12-05 was stopped before it finished and was not repeated |
