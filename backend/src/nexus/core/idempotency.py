@@ -16,6 +16,7 @@ Any guarded unsafe request (`core/permissions.require`) may carry `Idempotency-K
 
 import hashlib
 import json
+import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -38,6 +39,7 @@ TTL = timedelta(hours=24)
 UNSAFE = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 RESPONSE_FIELD = "idempotency_keys.response"
 HEALTH_MODULES = frozenset({"M13", "M38"})
+log = logging.getLogger("nexus.idempotency")
 
 
 @dataclass(frozen=True)
@@ -162,14 +164,27 @@ def answer_replay(response: Response, status: int | None) -> None:
         response.headers["Idempotent-Replay"] = "true"
 
 
+async def _seal_response(request: Request, claim: Claim, body: bytes) -> str | None:
+    """Ciphertext of a 2xx body, or `None` (store no body) when the tenant key cannot seal it.
+
+    The write has already committed: a key-service outage or a missing key must not turn it into a `500` or leave the
+    key stuck at "still running". A later replay then answers the stored status without a body.
+    """
+    raw = body.decode("utf-8")
+    json.loads(raw)
+    cipher: FieldCipher = request.app.state.field_cipher
+    try:
+        return await cipher.encrypt(_response_key(claim.tenant_id, claim.module), RESPONSE_FIELD, raw)
+    except (KeyDestroyed, ApiError):
+        log.warning("idempotency.response_not_sealed purpose=%s", _purpose(claim.module))
+        return None
+
+
 async def _finish(request: Request, claim: Claim, status_code: int, body: bytes) -> None:
     settings = request.app.state.settings
     stored: str | None = None
     if 200 <= status_code < 300 and body and not claim.replay_from_handler:
-        raw = body.decode("utf-8")
-        json.loads(raw)
-        cipher: FieldCipher = request.app.state.field_cipher
-        stored = await cipher.encrypt(_response_key(claim.tenant_id, claim.module), RESPONSE_FIELD, raw)
+        stored = await _seal_response(request, claim, body)
     async with tenant_transaction(db.sessionmaker(), TenantContext(claim.tenant_id), settings) as session:
         if 200 <= status_code < 300:
             payload = json.dumps(stored) if stored is not None else None

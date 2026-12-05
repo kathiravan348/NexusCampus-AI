@@ -160,7 +160,8 @@ stored response (header `Idempotent-Replay: true`), the same key with another re
 → `409 conflict`; a refused write frees its key; keys live 24 h and expired keys of the tenant are purged on the next
 claim. Stored responses are sealed under the tenant key (`field_health` for M13 / M38, `tenant_data` otherwise;
 handler-replay routes store `null`), and an unreadable stored response (e.g. after key destruction) answers
-`409 conflict` so the caller retries with a new key. Guards commit their transaction before the response is sent
+`409 conflict` so the caller retries with a new key; if the key service cannot seal a response, no body is stored and
+a replay answers the status alone. Guards commit their transaction before the response is sent
 (`Depends(…, scope="function")`).
 
 ## Nexus Assist (M11)

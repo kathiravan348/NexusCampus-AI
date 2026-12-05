@@ -150,7 +150,8 @@ Both use forced RLS. `idempotency_keys.response` is nullable (a claimed key has 
 response is stored); the app may update and delete its keys. Migration `0065_idempotency_purge` (D133) adds
 `ix_idempotency_keys_tenant_created` on `(tenant_id, created_at)` and deletes rows older than 24 h; stored 2xx
 responses are sealed as one `FieldCipher` string under the tenant's key (`field_health` for M13 and M38 routes,
-`tenant_data` otherwise; handler-replay routes store `null`), and each claim purges that tenant's keys older than
+`tenant_data` otherwise; handler-replay routes, and a response the key service could not seal, store `null`), and
+each claim purges that tenant's keys older than
 24 h. `idempotency_keys` stays out of tenant export.
 
 ## AI (M11 — `0015_ai`, D47)

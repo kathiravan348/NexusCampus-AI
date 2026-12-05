@@ -128,6 +128,28 @@ def test_sealed_replay_legacy_rows_and_destroyed_key(client: TestClient, kc: Fak
     assert BODY not in shredded.text and sealed_second not in shredded.text
 
 
+def test_unsealable_response_stores_no_body(
+    client: TestClient, kc: FakeKeycloak, thread: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A committed write whose response key is missing (e.g. no `field_health` key provisioned) or whose key service
+    is down still answers 2xx, stores no body (never plaintext), and replays its status without a body — never a
+    `500` or a key stuck "still running" (review fix)."""
+    monkeypatch.setattr("nexus.core.idempotency._response_key", lambda tenant_id, module: "tenant-missing-key")
+    sign_in(client, kc)
+    first = client.post(URL, json={"body": BODY}, headers=_headers(client, "nex341-unsealed"))
+    assert first.status_code == 201 and first.json()["body"] == BODY
+    with thread.connect() as conn:
+        status, stored = conn.execute(
+            text("SELECT status_code, response FROM idempotency_keys WHERE key = 'nex341-unsealed'")
+        ).one()
+    assert status == 201 and stored is None
+    replay = client.post(URL, json={"body": BODY}, headers=_headers(client, "nex341-unsealed"))
+    assert replay.status_code == 201 and replay.headers["idempotent-replay"] == "true"
+    assert replay.content == b""
+    with thread.connect() as conn:
+        assert conn.scalar(text("SELECT count(*) FROM thread_messages WHERE thread_id = :id"), {"id": THREAD}) == 1
+
+
 def test_expired_keys_purged_only_for_request_tenant(client: TestClient, kc: FakeKeycloak, thread: Engine) -> None:
     sign_in(client, kc)
     with thread.begin() as conn:
