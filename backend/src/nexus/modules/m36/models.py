@@ -1,5 +1,5 @@
-"""SQLAlchemy mappings for migration 0049_live_classes (M36, NEX-287). No join link, meeting password, provider secret
-or recording storage key is stored by design."""
+"""SQLAlchemy mappings for migrations 0049_live_classes and 0069_seal_live_surveys (M36, NEX-287, NEX-340). No join
+link, meeting password, provider secret or recording storage key is stored by design."""
 
 from datetime import date, datetime
 from typing import Any
@@ -32,6 +32,13 @@ def _fk(column: str, target: str) -> ForeignKeyConstraint:
 
 def _ref(table: str) -> UniqueConstraint:
     return UniqueConstraint("id", "tenant_id", name=f"uq_{table}_ref_tenant")
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class LiveRow:
@@ -161,7 +168,7 @@ class LiveSummary(LiveRow, Base):
         CheckConstraint("ai_generated", name="ai_generated_valid"),
         CheckConstraint(f"tier IN {TIERS}", name="tier_valid"),
         CheckConstraint("length(language) BETWEEN 2 AND 35", name="language_valid"),
-        CheckConstraint("summary = btrim(summary) AND length(summary) BETWEEN 1 AND 5000", name="summary_valid"),
+        _sealed("summary"),
         CheckConstraint(
             "jsonb_typeof(chapters) = 'array' AND jsonb_array_length(chapters) <= 50", name="chapters_valid"
         ),

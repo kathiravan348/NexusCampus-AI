@@ -1,16 +1,26 @@
 """M44 offline write ordering, replay, targets, and anonymity."""
 
+import asyncio
 import hashlib
 import hmac
+import logging
 import secrets
 from datetime import UTC, datetime
+from importlib import import_module
+from typing import cast
 from uuid import uuid4
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import FakeVault, key_name
 from nexus.modules.m44 import service
 from tests.db.m44 import (
     BASE,
@@ -90,6 +100,13 @@ def test_anonymous_response_keeps_day_and_replays_atomically(
         assert client.get(f"{BASE}/answered").json() == {"surveyIds": []}
 
         with engine.connect() as db:
+            spec = ENCRYPTED_COLUMNS[("survey_answers", "text")]
+            assert (spec.purpose, spec.field) == ("tenant_data", "survey_answers.text")
+            stored_texts = db.scalars(
+                text("SELECT text FROM survey_answers WHERE survey_id = :survey AND text IS NOT NULL"),
+                {"survey": survey},
+            ).all()
+            assert len(stored_texts) == 1 and stored_texts[0].startswith("v1:") and answer_text not in stored_texts[0]
             row = db.execute(
                 text("""
                 SELECT respondent_profile_id, device_id, request_user_id, submitted_at, request_key
@@ -119,6 +136,10 @@ def test_anonymous_response_keeps_day_and_replays_atomically(
                 {"answer": f"%{answer_text}%"},
             )
             assert cached_answers == 0
+        sign_in(client, kc, author)
+        results_res = client.get(f"{BASE}/{survey}/results")
+        assert results_res.status_code == 200
+        assert answer_text not in results_res.text and "v1:" not in results_res.text
         assert answer_text not in caplog.text
 
 
@@ -298,3 +319,104 @@ def test_targets_use_active_enrolment_and_guardian_link(
             monkeypatch.setattr(service, "_now", lambda: NOW)
             answer = client.post(_url(course), json=_body(_answer(f"{course}-rating", rating=5)), headers=headers)
             assert answer.status_code == 201, answer.json()
+
+
+def test_max_length_text_seals_and_db_checks_and_migration_guard(
+    client: TestClient,
+    kc: FakeKeycloak,
+    test_db: DbUrls,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    monkeypatch.setattr(service, "_now", lambda: NOW)
+    long_text = "SECRET_LONG " + ("x" * 1988)  # 2,000 chars: ciphertext exceeds varchar(2000), fits in text
+    assert len(long_text) == 2000
+    with database(test_db) as engine:
+        with engine.begin() as db:
+            staff = viewer(db, "staff")
+            learner = viewer(db, "learner")
+            survey = add_survey(db, staff, "long-text", opens_at=NOW.isoformat())
+            db.execute(text("UPDATE survey_questions SET max_length = 2000 WHERE id = :q"), {"q": f"{survey}-text"})
+        headers = {**sign_in(client, kc, learner), "Idempotency-Key": str(uuid4())}
+        body = _body(_answer(f"{survey}-rating", rating=5), _answer(f"{survey}-text", value=long_text))
+        res = client.post(_url(survey), json=body, headers=headers)
+        assert res.status_code == 201, res.json()
+        assert res.json()["answers"][1]["text"] == long_text
+
+        with engine.connect() as db:
+            stored = db.scalar(
+                text("SELECT text FROM survey_answers WHERE survey_id = :survey AND text IS NOT NULL"),
+                {"survey": survey},
+            )
+        assert (
+            isinstance(stored, str) and stored.startswith("v1:") and len(stored) > 2000 and "SECRET_LONG" not in stored
+        )
+        assert "SECRET_LONG" not in caplog.text
+
+        for sql in (
+            "UPDATE survey_answers SET text = 'Plain fixture' WHERE survey_id = :survey AND text IS NOT NULL",
+            "UPDATE survey_answers SET rating = 4 WHERE survey_id = :survey AND text IS NOT NULL",
+        ):
+            with pytest.raises(IntegrityError), engine.begin() as db:
+                db.execute(text(sql), {"survey": survey})
+
+        migration = import_module("migrations.versions.0069_seal_live_surveys")
+        with engine.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+            migration.downgrade()
+            col_type = conn.scalar(
+                text(
+                    "SELECT data_type FROM information_schema.columns "
+                    "WHERE table_name = 'survey_answers' AND column_name = 'text'"
+                )
+            )
+            assert col_type == "text"
+            with conn.begin_nested() as sp:
+                conn.execute(
+                    text("UPDATE survey_answers SET text = 'Plain fixture' WHERE survey_id = :s AND text IS NOT NULL"),
+                    {"s": survey},
+                )
+                with (
+                    pytest.raises(DBAPIError, match=r"Plaintext in survey_answers\.text.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+            txn.rollback()
+
+
+def test_destroyed_key_blocks_survey_text_replays_and_writes(
+    client: TestClient, kc: FakeKeycloak, test_db: DbUrls, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(service, "_now", lambda: NOW)
+    feedback = "SECRET_SURVEY_ANSWER private feedback"
+    with database(test_db) as engine:
+        with engine.begin() as db:
+            staff = viewer(db, "staff")
+            learner = viewer(db, "learner")
+            s1 = add_survey(db, staff, "destroy-1", anonymity="named", opens_at=NOW.isoformat())
+            s2 = add_survey(db, staff, "destroy-2", anonymity="named", opens_at=NOW.isoformat())
+        csrf = sign_in(client, kc, learner)
+        body = _body(_answer(f"{s1}-rating", rating=4), _answer(f"{s1}-text", value=feedback))
+        headers = {**csrf, "Idempotency-Key": str(uuid4())}
+        created = client.post(_url(s1), json=body, headers=headers)
+        assert created.status_code == 201 and created.json()["answers"][1]["text"] == feedback
+
+        vault: FakeVault = cast(FastAPI, client.app).state.vault
+        data_key = key_name(learner.tenant, "tenant_data")
+        asyncio.run(vault.destroy(data_key))
+        cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+
+        for res in (
+            client.post(_url(s1), content=b"{", headers=headers),
+            client.post(
+                _url(s1), json={"clientId": body["clientId"]}, headers={**csrf, "Idempotency-Key": str(uuid4())}
+            ),
+            client.post(
+                _url(s2),
+                json=_body(_answer(f"{s2}-rating", rating=5), _answer(f"{s2}-text", value="SECRET_NEW_FEEDBACK")),
+                headers={**csrf, "Idempotency-Key": str(uuid4())},
+            ),
+        ):
+            assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+            assert "SECRET_SURVEY_ANSWER" not in res.text and "SECRET_NEW_FEEDBACK" not in res.text

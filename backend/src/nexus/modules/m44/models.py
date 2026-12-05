@@ -13,6 +13,7 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     Integer,
     String,
+    Text,
     UniqueConstraint,
     Uuid,
 )
@@ -38,6 +39,13 @@ def _text(column: str, low: int, high: int) -> str:
 
 def _enum(column: str, values: str) -> CheckConstraint:
     return CheckConstraint(f"{column} IN ({', '.join(map(repr, values.split()))})", name=f"{column}_valid")
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class TenantRow:
@@ -199,7 +207,7 @@ class SurveyAnswer(TenantRow, Base):
         UniqueConstraint("response_id", "position", name="uq_survey_answers_position"),
         CheckConstraint("position BETWEEN 1 AND 50", name="position_valid"),
         CheckConstraint("rating >= 1", name="rating_valid"),
-        CheckConstraint(_text("text", 0, 2000), name="text_valid"),
+        _sealed("text"),
         CheckConstraint("m44_indexes_valid(option_indexes)", name="indexes_valid"),
         CheckConstraint(
             "(rating IS NOT NULL)::int + (cardinality(option_indexes) > 0)::int + (text IS NOT NULL)::int = 1",
@@ -213,7 +221,7 @@ class SurveyAnswer(TenantRow, Base):
     position: Mapped[int] = mapped_column(Integer)
     rating: Mapped[int | None] = mapped_column(Integer)
     option_indexes: Mapped[list[int]] = mapped_column(ARRAY(Integer))
-    text: Mapped[str | None] = mapped_column(String(2000))
+    text: Mapped[str | None] = mapped_column(Text())
 
 
 class SurveyAnsweredMarker(TenantRow, Base):

@@ -1,6 +1,7 @@
 """The demo seed (D16) loads all five tenants from the exported mock fixtures, idempotently."""
 
 import asyncio
+import json
 from collections import Counter
 from hashlib import sha256
 from secrets import token_urlsafe
@@ -125,9 +126,7 @@ def test_seeded_values_round_trip(test_db: DbUrls) -> None:
 
 def _stage4_rows(conn: Connection, vault: Vault) -> dict[str, list[Row]]:
     tables = {
-        table: list(
-            conn.scalars(text(f"SELECT to_jsonb(r) FROM {table} AS r ORDER BY to_jsonb(r)::text"))  # noqa: S608
-        )
+        table: list(conn.scalars(text(f"SELECT to_jsonb(r) FROM {table} AS r")))  # noqa: S608
         for _, table in STAGE4_TABLES
     }
     cipher = FieldCipher(vault)
@@ -141,6 +140,8 @@ def _stage4_rows(conn: Connection, vault: Vault) -> dict[str, list[Row]]:
                     )
 
     asyncio.run(unseal())
+    for rows in tables.values():
+        rows.sort(key=lambda row: json.dumps(row, sort_keys=True))
     return tables
 
 
@@ -164,6 +165,8 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 "assignment_submissions",
                 "submission_feedback",
                 "peer_reviews",
+                "live_summaries",
+                "survey_answers",
             }:
                 assert values, (table, column)
             sealed += len(values)

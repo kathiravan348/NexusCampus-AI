@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-05 (Stage 4 build through M30/M32 courses and assignments sealing, NEX-339) · Migrations: product `0068_seal_courses_assignments`, Nexus Control
+> State as of: 2026-12-05 (Stage 4 build through M36/M44 live-summary and survey-answer sealing, NEX-340) · Migrations: product `0069_seal_live_surveys`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -540,18 +540,21 @@ length limits live in the service and API schemas; never logged or audited).
 The application role has `SELECT` on all five tables and `INSERT` and `UPDATE` on `tutor_settings` only; nothing is
 deleted by the API. Sessions, messages, mastery and paths are written by later tasks (M11 gateway, mastery jobs).
 
-## Live classes (M36 — `0049_live_classes`)
+## Live classes (M36 — `0049_live_classes`, `0069_seal_live_surveys`)
 
 Every M36 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`course_spaces`, `timetable_slots`, `role_profiles`, `live_sessions`, `live_recordings`). No column holds a join link,
 meeting password, provider secret or recording storage key; titles and summaries are never logged or audited.
+AI live-class summaries (`live_summaries.summary`) are sealed under the tenant's `tenant_data` key with a validated
+`v1:` ciphertext CHECK (plaintext trimming and 1–5,000 length limits live in the API schema; publishing updates only
+the publish columns without re-sealing).
 
 | Table | Columns and constraints |
 |---|---|
 | `live_sessions` | `id`, `course_space_id` (empty for an institution-wide session), `title` (trimmed, 1–200), `scheduled_start`, `scheduled_end` (after the start), `host_staff_profile_ids` (1–10 distinct), `recording_enabled`, `attendance_from_joins`, `timetable_slot_id`, `provider` (settings key, `^[a-z][a-z0-9_-]{1,31}$`), `external_meeting_id`, `status` (`scheduled`, `live`, `ended`, `cancelled`), `actual_start` (set exactly when `live` or `ended`), `actual_end` (set exactly when `ended`, ≥ `actual_start`), `created_at`, `updated_at >= created_at`; server-only `scheduled_by_staff_profile_id` and `request_key` (both or neither, key 1–255, unique per tenant, scheduler and key). |
 | `live_joins` | `id`, session, `profile_id` (a role profile), `role` (`host`, `participant`), `joined_at`, `left_at` (≥ `joined_at`), `duration_seconds` (≥ 0 and not longer than the time between joining and leaving). |
 | `live_recordings` | `id`, session, `status` (`processing`, `ready`, `failed`, `deleted`), `duration_seconds` ≥ 0, `size_bytes` ≥ 1 (bigint), `delete_on` (on or after the recording's UTC day), `visible_to_learners`, `notice_shown_to_participants` (always true), `created_at`. Metadata only. |
-| `live_summaries` | `id`, session (one summary per session), recording (of the same session), `ai_generated` (always true), `tier`, `language`, `summary` (trimmed, 1–5,000), `chapters` (JSONB array ≤ 50), `status` (`draft`, `published`), `published_by_staff_profile_id` and `published_at` (set exactly when published, ≥ `created_at`), `created_at`; server-only `publish_key` (1–255, only on a published summary). |
+| `live_summaries` | `id`, session (one summary per session), recording (of the same session), `ai_generated` (always true), `tier`, `language`, `summary` (sealed `tenant_data` ciphertext, plaintext trimmed 1–5,000), `chapters` (JSONB array ≤ 50), `status` (`draft`, `published`), `published_by_staff_profile_id` and `published_at` (set exactly when published, ≥ `created_at`), `created_at`; server-only `publish_key` (1–255, only on a published summary). |
 
 The application role has `SELECT` on all four tables, `INSERT` on `live_sessions` and column `UPDATE` of `status`,
 `published_by_staff_profile_id`, `published_at` and `publish_key` on `live_summaries` only; nothing is deleted by the
@@ -767,13 +770,15 @@ and store rows include the tenant ID. Money uses `bigint` minor units and a thre
 the coupon active flag and replay digests, the order status and replay digests, and the conversion status.
 Buyer and payout e-mails follow the M12 e-mail check and are excluded from audits and logs. Store rows carry provider references.
 
-## Surveys and feedback (M44 — `0059_surveys`)
+## Surveys and feedback (M44 — `0059_surveys`, `0069_seal_live_surveys`)
 
 Every table forces the `tenant_isolation` RLS policy. Institution, profile, person, class, course, and survey
 foreign keys include the tenant ID. Answer references also include the survey ID to keep answers and questions
 within the same survey. The application role reads every table and inserts only responses, answers, and
 answered markers. The write transaction locks the survey through `m44_lock_survey`, a function limited to the
-current tenant. Results are calculated from stored answers when requested.
+current tenant. Results are calculated from stored answers when requested. Free-text answers (`survey_answers.text`,
+`text`) are sealed under the tenant's `tenant_data` key with a validated `v1:` ciphertext CHECK (per-question
+`max_length` and trimming run on plaintext before sealing; anonymous rows add no person ID, key or blind index).
 
 | Table | Columns and rules |
 |---|---|
@@ -782,7 +787,7 @@ current tenant. Results are calculated from stored answers when requested.
 | `survey_class_groups`, `survey_course_spaces` | Survey, position, and target class group or course space. Each list has at most 50 distinct targets. |
 | `survey_result_viewers` | Unique survey and staff profile pairs allowed to see faculty results and themes. |
 | `survey_responses` | Survey, client UUID, submission time, anonymity flag, optional respondent and device, and server-only replay metadata. Client UUIDs are unique per survey. Anonymous rows have a UTC midnight submission date, a ULID based on that date, and no respondent profile, device or request user ID. |
-| `survey_answers` | Response, survey, question, and position (1–50). A response has at least one answer, with one answer per question. Each answer fills exactly one of rating, distinct option indexes or text. |
+| `survey_answers` | Response, survey, question, and position (1–50). A response has at least one answer, with one answer per question. Each answer fills exactly one of rating, distinct option indexes or `text` (`text`, sealed `tenant_data` ciphertext, plaintext trimmed 0–2,000). |
 | `survey_answered_markers` | Unique tenant, survey and person triples. The marker has no timestamp or reference to a response. |
 | `theme_summaries`, `survey_themes` | Survey, optional question, AI flag and tier, summary, response count, and status. Publisher and publication time are required exactly when published. Each summary has 1–20 ordered themes with a label, mention count and sentiment. |
 
