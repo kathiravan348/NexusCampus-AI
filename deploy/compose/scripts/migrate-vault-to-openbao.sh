@@ -14,7 +14,9 @@ if ! docker volume inspect "$data" > /dev/null 2>&1; then echo "No key storage v
 layout=$(docker run --rm --entrypoint sh -v "$data:/d:ro" "$bao" -c 'if [ -f /d/vault.db ]; then echo raft; elif [ -d /d/core ]; then echo file; else echo empty; fi')
 if [ "$layout" != "file" ]; then echo "Key storage is '$layout': no migration needed."; exit 0; fi
 
-docker compose -p "$project" -f compose.yaml stop api worker vault redis > /dev/null 2>&1 || true
+# The old .env has no file-storage keys yet (NEX-344) and Compose refuses to read the file without them; stop does not
+# use them, so pass placeholders. The stop must succeed: the old key storage is copied and converted next.
+NEXUS_S3_ACCESS_KEY=unused-by-stop NEXUS_S3_SECRET_KEY=unused-by-stop   docker compose -p "$project" -f compose.yaml stop api worker vault redis > /dev/null
 mkdir -p backups && chmod 700 backups
 stamp=$(date +%Y%m%d-%H%M%S)
 docker run --rm --entrypoint sh -v "$data:/d:ro" -v "$PWD/backups:/b" "$bao" -c "tar czf /b/vault-file-$stamp.tgz -C /d ."

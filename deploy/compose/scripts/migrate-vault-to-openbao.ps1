@@ -25,7 +25,11 @@ if ($LASTEXITCODE -ne 0) { Write-Output "No key storage volume ($data): nothing 
 $layout = (& docker run --rm --entrypoint sh -v "${data}:/d:ro" $bao -c 'if [ -f /d/vault.db ]; then echo raft; elif [ -d /d/core ]; then echo file; else echo empty; fi').Trim()
 if ($layout -ne "file") { Write-Output "Key storage is '$layout': no migration needed."; exit 0 }
 
-& docker compose -p $project -f compose.yaml stop api worker vault redis 2>$null | Out-Null
+# The old .env has no file-storage keys yet (NEX-344) and Compose refuses to read the file without them; stop does not
+# use them, so pass placeholders. The stop must succeed: the old key storage is copied and converted next.
+$env:NEXUS_S3_ACCESS_KEY = "unused-by-stop"; $env:NEXUS_S3_SECRET_KEY = "unused-by-stop"
+Invoke-Docker compose -p $project -f compose.yaml stop api worker vault redis | Out-Null
+Remove-Item env:NEXUS_S3_ACCESS_KEY, env:NEXUS_S3_SECRET_KEY
 New-Item -ItemType Directory -Force backups | Out-Null
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $backups = (Resolve-Path backups).Path
