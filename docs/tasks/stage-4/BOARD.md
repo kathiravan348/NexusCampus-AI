@@ -142,5 +142,5 @@
 | NEX-337 | Build: seal M37 early-years free text; migration `0066` (D132, V-2) | D | done | Gemini | 336, 341 |
 | NEX-338 | Build: seal M35 tutor messages and M34 proctoring flag text; migration `0067` (D132, V-2) | D | done | Gemini | 337 |
 | NEX-339 | Build: seal M30 discussion posts, M32 submission text, feedback and peer comments; migration `0068` (D132, V-2) | D | done | Gemini | 338 |
-| NEX-340 | Build: seal M36 live summaries and M44 survey text answers; migration `0069` (D132, V-2) | D | planned | — | 339 |
+| NEX-340 | Build: seal M36 live summaries and M44 survey text answers; migration `0069` (D132, V-2) | D | done | Gemini | 339 |
 | NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 340, 341, 342 |

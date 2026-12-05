@@ -24,10 +24,12 @@ from nexus.modules.m44.schemas import (
     SurveysAnsweredOut,
     ThemeSummaryOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m44 surveys"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M44"), scope="function")]
 ResultsReader = Annotated[Authorized, Depends(require(service.RESULTS, "M44"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
@@ -132,11 +134,12 @@ async def themes(auth: ResultsReader, survey_id: str, page: Paging) -> Page[Them
         }
     },
 )
-async def respond(auth: Reader, survey_id: str, request: Request, response: Response) -> SurveyResponseOut:
-    cipher: FieldCipher = request.app.state.field_cipher
-    row, created = await service.respond(
+async def respond(
+    auth: Reader, survey_id: str, request: Request, response: Response, cipher: Cipher
+) -> SurveyResponseOut:
+    out, created = await service.respond(
         auth, survey_id, request.url.path, request.state.m44_request_key, await request.body(), cipher
     )
     if not created:
         response.status_code = 200
-    return SurveyResponseOut.model_validate(row, from_attributes=True)
+    return out

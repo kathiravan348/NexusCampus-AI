@@ -18,9 +18,11 @@ from sqlalchemy import ColumnElement, and_, false, or_, select, true
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.vault import key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m11.pipeline import readable_modules, settings_row
@@ -40,6 +42,7 @@ READ = "m36.live.read"
 HOST = "m36.live.host"
 COURSE_MANAGE = "m30.course.manage"
 INVALID = "Invalid live class field"
+LIVE_SUMMARY = "live_summaries.summary"
 SCHEDULE_FIELDS = (
     "courseSpaceId",
     "title",
@@ -156,7 +159,16 @@ async def recordings(auth: Authorized, session_id: str, page: PageQuery) -> Page
     return await page_of(auth, statement, LiveRecordingOut, page)
 
 
-async def summary(auth: Authorized, session_id: str) -> LiveSummaryOut:
+async def _unseal_summary(row: LiveSummary, cipher: FieldCipher) -> LiveSummaryOut:
+    values = {column: getattr(row, column) for column in LiveSummaryOut.model_fields}
+    try:
+        values["summary"] = await cipher.decrypt(key_name(row.tenant_id, "tenant_data"), LIVE_SUMMARY, row.summary)
+        return LiveSummaryOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the live summary.") from None
+
+
+async def summary(auth: Authorized, session_id: str, cipher: FieldCipher) -> LiveSummaryOut:
     found = await _session(auth, await live_access(auth), session_id)
     statement = select(LiveSummary).where(LiveSummary.session_id == found.session.id)
     if not found.staff:
@@ -164,7 +176,7 @@ async def summary(auth: Authorized, session_id: str) -> LiveSummaryOut:
     row = await auth.ctx.db.scalar(statement)
     if row is None:
         raise not_found()
-    return LiveSummaryOut.model_validate(row, from_attributes=True)
+    return await _unseal_summary(row, cipher)
 
 
 def parse(body: bytes) -> LiveSessionIn:
@@ -282,7 +294,9 @@ async def _ai_on(auth: Authorized) -> bool:
     return bool(row["enabled"]) and "M36" in await readable_modules(auth.ctx.db, row)
 
 
-async def publish(auth: Authorized, session_id: str, key: str | None, body: bytes) -> LiveSummaryOut:
+async def publish(
+    auth: Authorized, session_id: str, key: str | None, body: bytes, cipher: FieldCipher
+) -> LiveSummaryOut:
     """`publishLiveSummary`: a person makes the AI summary visible to learners; the publisher's replay of the same key
     returns the stored row (after the 24 h key window too) while AI stays on."""
     key = require_key(key)
@@ -301,7 +315,7 @@ async def publish(auth: Authorized, session_id: str, key: str | None, body: byte
     if not await _ai_on(auth):
         raise ApiError(409, "conflict", "AI is switched off for this module.")
     if row.publish_key == key and row.published_by_staff_profile_id == publisher:
-        return LiveSummaryOut.model_validate(row, from_attributes=True)
+        return await _unseal_summary(row, cipher)
     if row.status != "draft":
         raise ApiError(409, "conflict", "This summary is already published.")
     row.status = "published"
@@ -310,4 +324,4 @@ async def publish(auth: Authorized, session_id: str, key: str | None, body: byte
     row.publish_key = key
     await db.flush()
     await _audit(auth, "m36.summary.published", ("liveSummary", row.id), "status", "publishedByStaffProfileId")
-    return LiveSummaryOut.model_validate(row, from_attributes=True)
+    return await _unseal_summary(row, cipher)

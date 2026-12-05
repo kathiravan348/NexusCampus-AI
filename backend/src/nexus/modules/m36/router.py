@@ -5,14 +5,17 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m36 import service
 from nexus.modules.m36.schemas import LiveJoinOut, LiveRecordingOut, LiveSessionIn, LiveSessionOut, LiveSummaryOut
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m36 live classes"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M36"), scope="function")]
 Host = Annotated[Authorized, Depends(require(service.HOST, "M36"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
@@ -39,8 +42,8 @@ async def recordings(auth: Reader, session_id: str, page: Paging) -> Page[LiveRe
 
 
 @router.get("/live-sessions/{session_id}/summary")
-async def summary(auth: Reader, session_id: str) -> LiveSummaryOut:
-    return await service.summary(auth, session_id)
+async def summary(auth: Reader, session_id: str, cipher: Cipher) -> LiveSummaryOut:
+    return await service.summary(auth, session_id, cipher)
 
 
 # Bodies are read after the guard so malformed JSON cannot mask a disabled module or missing permission;
@@ -63,6 +66,6 @@ async def schedule(auth: Host, request: Request, response: Response) -> LiveSess
 
 
 @router.post("/live-sessions/{session_id}/summary/publish")
-async def publish(auth: Host, session_id: str, request: Request) -> LiveSummaryOut:
+async def publish(auth: Host, session_id: str, request: Request, cipher: Cipher) -> LiveSummaryOut:
     key = request.headers.get("Idempotency-Key")
-    return await service.publish(auth, session_id, key, await request.body())
+    return await service.publish(auth, session_id, key, await request.body(), cipher)

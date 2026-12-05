@@ -3,19 +3,27 @@ scheduling and summary publishing with their order of checks and replays, the AI
 institution's date (D103), tenant isolation, database checks, grants, no link / password / storage-key column and no
 title text in logs or audit (NEX-287)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m36 import service as m36_service
 from nexus.modules.m36.models import LiveJoin, LiveRecording, LiveSession, LiveSummary
 from tests.db.auth_fixtures import sign_in
@@ -39,6 +47,7 @@ J_HOST, J_ROHAN = "m36-j-host", "m36-j-rohan"
 R_READY, R_HIDDEN, R_PROC, R_A3, R_RV = "m36-r-ready", "m36-r-hidden", "m36-r-proc", "m36-r-a3", "m36-r-rv"
 SUM_DRAFT, SUM_PUB, SUM_RV = "m36-sum-draft", "m36-sum-pub", "m36-sum-rv"
 TITLE_TEXT = "PRIVATE_LIVE algebra revision"
+SUMMARY_TEXT = "SECRET_SUMMARY The class practised fractions."
 SESSION_KEYS = {
     "id",
     "tenantId",
@@ -238,7 +247,11 @@ def _seed_people(conn: Any) -> list[str]:
     return added
 
 
-def _seed_live(conn: Any) -> None:
+def _seal_summary(vault: Vault, tenant_id: str, value: str) -> str:
+    return asyncio.run(FieldCipher(vault).encrypt(key_name(tenant_id, "tenant_data"), "live_summaries.summary", value))
+
+
+def _seed_live(conn: Any, vault: Vault) -> None:
     run(
         conn,
         "INSERT INTO course_spaces (id, tenant_id, institution_id, kind, subject_offering_id, code, title, summary, "
@@ -296,29 +309,33 @@ def _seed_live(conn: Any) -> None:
         ],
     )
     chapters = json.dumps([{"title": "Warm-up", "startSeconds": 0}, {"title": "Practice", "startSeconds": 600}])
+    ls_sum = _seal_summary(vault, "ten-ls", SUMMARY_TEXT)
+    rv_sum = _seal_summary(vault, "ten-rv", SUMMARY_TEXT)
     run(
         conn,
         "INSERT INTO live_summaries (id, tenant_id, session_id, recording_id, ai_generated, tier, language, summary, "
         "chapters, status, published_by_staff_profile_id, published_at, created_at, publish_key) VALUES "
-        "(:id, :t, :s, :r, true, 'balanced', 'en-IN', 'The class practised fractions.', CAST(:ch AS jsonb), :st, "
+        "(:id, :t, :s, :r, true, 'balanced', 'en-IN', :sum, CAST(:ch AS jsonb), :st, "
         ":by, :at, '2026-11-20T11:00:00Z', NULL)",
         [
-            {"id": SUM_DRAFT, "t": "ten-ls", "s": S_A2, "r": R_READY, "ch": chapters, "st": "draft", "by": None,
+            {"id": SUM_DRAFT, "t": "ten-ls", "s": S_A2, "r": R_READY, "sum": ls_sum, "ch": chapters, "st": "draft",
+             "by": None, "at": None},
+            {"id": SUM_PUB, "t": "ten-ls", "s": S_A3, "r": R_A3, "sum": ls_sum, "ch": "[]", "st": "published",
+             "by": ARJUN_STAFF, "at": "2026-11-20T12:00:00Z"},
+            {"id": SUM_RV, "t": "ten-rv", "s": S_RV, "r": R_RV, "sum": rv_sum, "ch": "[]", "st": "draft", "by": None,
              "at": None},
-            {"id": SUM_PUB, "t": "ten-ls", "s": S_A3, "r": R_A3, "ch": "[]", "st": "published", "by": ARJUN_STAFF,
-             "at": "2026-11-20T12:00:00Z"},
-            {"id": SUM_RV, "t": "ten-rv", "s": S_RV, "r": R_RV, "ch": "[]", "st": "draft", "by": None, "at": None},
         ],
     )  # fmt: skip
 
 
 @pytest.fixture
-def m36(test_db: DbUrls, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
+def m36(test_db: DbUrls, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     monkeypatch.setattr(m36_service, "_now", lambda: FROZEN)
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         added = _seed_people(conn)
-        _seed_live(conn)
+        _seed_live(conn, vault)
     try:
         yield engine
     finally:
@@ -404,6 +421,7 @@ def test_reads_per_role_and_masking(client: TestClient, kc: FakeKeycloak) -> Non
     )
     draft = client.get(API + f"live-sessions/{S_A2}/summary")
     assert draft.status_code == 200 and set(draft.json()) == SUMMARY_KEYS
+    assert draft.json()["summary"] == SUMMARY_TEXT
     assert (draft.json()["status"], draft.json()["aiGenerated"], draft.json()["chapters"][1]["startSeconds"]) == (
         "draft",
         True,
@@ -433,6 +451,7 @@ def test_reads_per_role_and_masking(client: TestClient, kc: FakeKeycloak) -> Non
     assert ids(client.get(API + f"live-sessions/{S_A2}/recordings")) == [R_READY]
     published = client.get(API + f"live-sessions/{S_A3}/summary")
     assert published.status_code == 200 and published.json()["publishedByStaffProfileId"] == ARJUN_STAFF
+    assert published.json()["summary"] == SUMMARY_TEXT
 
     as_user(client, kc, GUARDIAN)  # no M36 permission
     for path in ("live-sessions", f"live-sessions/{S_A3}", f"live-sessions/{S_A3}/summary"):
@@ -530,13 +549,24 @@ def test_publish_order_of_checks_ai_switch_and_replay(client: TestClient, kc: Fa
 
 
 @pytest.mark.usefixtures("ai_on")
-def test_publish_with_ai_on(client: TestClient, kc: FakeKeycloak, m36: Engine) -> None:
+def test_publish_with_ai_on(
+    client: TestClient, kc: FakeKeycloak, m36: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    with m36.connect() as conn:
+        raw_before = conn.scalar(text("SELECT summary FROM live_summaries WHERE id = :id"), {"id": SUM_DRAFT})
     as_user(client, kc, TEACHER)  # teaches SP_A
     res = publish(client, S_A2, "k-pub")
     assert res.status_code == 200, res.text
     out = res.json()
     assert set(out) == SUMMARY_KEYS
+    assert out["summary"] == SUMMARY_TEXT
     assert (out["status"], out["publishedByStaffProfileId"], out["aiGenerated"]) == ("published", ARJUN_STAFF, True)
+    with m36.connect() as conn:
+        raw_after = conn.scalar(text("SELECT summary FROM live_summaries WHERE id = :id"), {"id": SUM_DRAFT})
+        cached = conn.scalar(text("SELECT response::text FROM idempotency_keys WHERE key = 'k-pub'"))
+    assert raw_after == raw_before  # publishing updates only the publish columns (no re-seal)
+    assert isinstance(cached, str) and "SECRET_SUMMARY" not in cached
     assert publish(client, S_A2, "k-pub").json() == out  # guard replay
     with m36.begin() as conn:
         conn.execute(text("DELETE FROM idempotency_keys WHERE user_id = 'usr-ls-arjun'"))
@@ -549,12 +579,14 @@ def test_publish_with_ai_on(client: TestClient, kc: FakeKeycloak, m36: Engine) -
     assert publish(client, S_A2, "k-pub").status_code == 409
     rows = audits(m36, SUM_DRAFT)
     assert [row[0] for row in rows] == ["m36.summary.published"]
-    assert "fractions" not in rows[0][1]
+    assert "SECRET_SUMMARY" not in rows[0][1] and "fractions" not in rows[0][1]
 
     as_user(client, kc)
     assert client.get(API + f"live-sessions/{S_A2}/summary").json() == out
     as_user(client, kc, ROHAN)  # learners now read it
-    assert client.get(API + f"live-sessions/{S_A2}/summary").json()["status"] == "published"
+    learner_sum = client.get(API + f"live-sessions/{S_A2}/summary").json()
+    assert learner_sum["status"] == "published" and learner_sum["summary"] == SUMMARY_TEXT
+    assert "SECRET_SUMMARY" not in caplog.text
 
     with m36.begin() as conn:
         conn.execute(
@@ -565,6 +597,52 @@ def test_publish_with_ai_on(client: TestClient, kc: FakeKeycloak, m36: Engine) -
         )
     as_user(client, kc, TEACHER)
     assert publish(client, S_A2, "k-pub").status_code == 409  # M36 blocked for AI: even the replay
+
+
+def test_live_summaries_sealed_at_rest_and_destroyed_key_blocks_reads(
+    client: TestClient, kc: FakeKeycloak, m36: Engine, ai_on: None, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    spec = ENCRYPTED_COLUMNS[("live_summaries", "summary")]
+    assert (spec.purpose, spec.field) == ("tenant_data", "live_summaries.summary")
+    with m36.connect() as conn:
+        raw = conn.scalars(text("SELECT summary FROM live_summaries WHERE id LIKE 'm36-%'")).all()
+    assert len(raw) == 3 and all(v.startswith("v1:") for v in raw)
+    assert all("SECRET_SUMMARY" not in v and "fractions" not in v for v in raw)
+
+    as_user(client, kc, TEACHER)
+    assert client.get(API + f"live-sessions/{S_A2}/summary").json()["summary"] == SUMMARY_TEXT
+    as_user(client, kc, ROHAN)
+    assert client.get(API + f"live-sessions/{S_A3}/summary").json()["summary"] == SUMMARY_TEXT
+    assert "SECRET_SUMMARY" not in caplog.text
+
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+    as_user(client, kc, TEACHER)
+    for res in (
+        client.get(API + f"live-sessions/{S_A2}/summary"),
+        client.get(API + f"live-sessions/{S_A3}/summary"),
+        publish(client, S_A2, "k-destroyed"),
+    ):
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        assert "SECRET_SUMMARY" not in res.text
+
+
+def test_seal_migration_refuses_live_summary_plaintext(m36: Engine) -> None:
+    migration = import_module("migrations.versions.0069_seal_live_surveys")
+    with m36.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        with conn.begin_nested() as sp:
+            conn.execute(text("UPDATE live_summaries SET summary = 'Plain fixture' WHERE id = 'm36-sum-draft'"))
+            with (
+                pytest.raises(DBAPIError, match=r"Plaintext in live_summaries\.summary.*nexus-seed --clear"),
+                conn.begin_nested(),
+            ):
+                migration.upgrade()
+            sp.rollback()
+        txn.rollback()
 
 
 @pytest.mark.usefixtures("m36")
@@ -605,6 +683,7 @@ def test_db_checks_grants_isolation_and_no_secret_columns(m36: Engine, test_db: 
         "UPDATE live_summaries SET status = 'published' WHERE id = 'm36-sum-draft'",  # without a person and time
         "UPDATE live_summaries SET recording_id = 'm36-r-a3' WHERE id = 'm36-sum-draft'",  # another session's
         "UPDATE live_summaries SET session_id = 'm36-s-a3' WHERE id = 'm36-sum-draft'",  # one per session
+        "UPDATE live_summaries SET summary = 'Plain fixture' WHERE id = 'm36-sum-draft'",
         "UPDATE live_joins SET profile_id = 'rp-rv-helen-staff' WHERE id = 'm36-j-host'",  # another tenant's
     ):
         with pytest.raises(IntegrityError), m36.begin() as conn:

@@ -9,14 +9,17 @@ from datetime import UTC, datetime, time
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
+from pydantic import ValidationError
 from sqlalchemy import and_, func, or_, select, text
 
 from nexus.core.audit import AuditInput, record_audit
 from nexus.core.errors import ApiError
-from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.vault import KeyDestroyed
+from nexus.core.vault import key_name as vault_key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m30.service import not_found
@@ -32,6 +35,8 @@ from nexus.modules.m44.models import (
 )
 from nexus.modules.m44.schemas import (
     QuestionResultOut,
+    SurveyAnswerWire,
+    SurveyResponseOut,
     answer_fits,
     parse_response,
 )
@@ -39,6 +44,7 @@ from nexus.modules.m44.schemas import (
 READ = "m44.survey.read"
 RESULTS = "m44.results.read"
 MANAGE = "m44.survey.manage"
+ANSWER_TEXT = "survey_answers.text"
 AUDIENCES = {"learners": "learner", "guardians": "guardian", "staff": "staff"}
 BASE32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
@@ -209,9 +215,50 @@ async def _writer(auth: Authorized, survey_id: str) -> Writer:
     return Writer(auth, survey, profile_id, now, datetime.combine(today, time.min, UTC))
 
 
+async def _seal_text(tenant_id: str, cipher: FieldCipher, value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        return await cipher.encrypt(vault_key_name(tenant_id, "tenant_data"), ANSWER_TEXT, value)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the survey response.") from None
+
+
+async def _answer_out(tenant_id: str, row: SurveyAnswer, cipher: FieldCipher) -> SurveyAnswerWire:
+    plain = (
+        None
+        if row.text is None
+        else await cipher.decrypt(vault_key_name(tenant_id, "tenant_data"), ANSWER_TEXT, row.text)
+    )
+    return SurveyAnswerWire(
+        question_id=row.question_id,
+        rating=row.rating,
+        option_indexes=row.option_indexes,
+        text=plain,
+    )
+
+
+async def _response_out(row: SurveyResponse, cipher: FieldCipher) -> SurveyResponseOut:
+    try:
+        answers = [await _answer_out(row.tenant_id, answer, cipher) for answer in row.answers]
+        return SurveyResponseOut(
+            id=row.id,
+            tenant_id=row.tenant_id,
+            survey_id=row.survey_id,
+            respondent_profile_id=row.respondent_profile_id,
+            anonymous=row.anonymous,
+            submitted_at=row.submitted_at,
+            client_id=row.client_id,
+            device_id=row.device_id,
+            answers=answers,
+        )
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the survey response.") from None
+
+
 async def respond(
     auth: Authorized, survey_id: str, path: str, header: str | None, body: bytes, cipher: FieldCipher
-) -> tuple[SurveyResponse, bool]:
+) -> tuple[SurveyResponseOut, bool]:
     w = await _writer(auth, survey_id)
     ctx, survey = w.auth.ctx, w.survey
     nonce = require_key(header.strip() if header else None)
@@ -223,19 +270,22 @@ async def respond(
     anonymous = survey.anonymity == "anonymous"
     if anonymous:
         # The outbox can use its stored client ID as the header. A public hash would expose the caller by enumeration.
-        key_name = await ctx.db.scalar(
+        transit_key = await ctx.db.scalar(
             text("""
             SELECT vault_key_name FROM vault_keys WHERE tenant_id = :tenant AND purpose = 'tenant_data'
         """),
             {"tenant": survey.tenant_id},
         )
-        if not isinstance(key_name, str):
+        if not isinstance(transit_key, str):
             raise ApiError(503, "internal", "The survey response cannot be recorded.")
-        digest = await cipher.blind_index(key_name, "survey_responses.request_key", key)
+        try:
+            digest = await cipher.blind_index(transit_key, "survey_responses.request_key", key)
+        except KeyDestroyed:
+            raise ApiError(500, "internal", "Unable to store the survey response.") from None
         key = hashlib.sha256(digest.encode()).hexdigest()
     saved = await ctx.db.scalar(rows.where(SurveyResponse.request_key == key))
     if saved is not None:
-        return saved, False
+        return await _response_out(saved, cipher), False
     client_id = client_id_for_replay(body)
     if client_id is not None:
         saved = await ctx.db.scalar(
@@ -245,7 +295,7 @@ async def respond(
             )
         )
         if saved is not None:
-            return saved, False
+            return await _response_out(saved, cipher), False
     data = parse_response(body)
     if survey.status != "open" or not survey.opens_at <= w.now < survey.closes_at:
         raise _conflict()
@@ -261,6 +311,16 @@ async def respond(
         for answer in data.answers
     ):
         raise _conflict()
+    sealed_answers = [
+        SurveyAnswer(
+            position=position,
+            question_id=answer.question_id,
+            rating=answer.rating,
+            option_indexes=answer.option_indexes,
+            text=await _seal_text(survey.tenant_id, cipher, answer.text),
+        )
+        for position, answer in enumerate(data.answers, start=1)
+    ]
     row = SurveyResponse(
         id=_day_id(w.midnight) if anonymous else new_id("srp"),
         tenant_id=survey.tenant_id,
@@ -272,18 +332,9 @@ async def respond(
         device_id=None if anonymous else data.device_id,
         request_key=key,
         request_user_id=None if anonymous else ctx.user_id,
-        answers=[
-            SurveyAnswer(
-                position=position,
-                question_id=answer.question_id,
-                rating=answer.rating,
-                option_indexes=answer.option_indexes,
-                text=answer.text,
-            )
-            for position, answer in enumerate(data.answers, start=1)
-        ],
+        answers=sealed_answers,
     )
     ctx.db.add(row)
     ctx.db.add(SurveyAnsweredMarker(tenant_id=survey.tenant_id, survey_id=survey.id, person_id=ctx.person_id))
     await w.audit(anonymous)
-    return row, True
+    return await _response_out(row, cipher), True
