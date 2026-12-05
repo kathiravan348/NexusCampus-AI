@@ -147,6 +147,8 @@ const sessions: SessionSpec[] = [
   [SESSION.hmScheduled, "regular", "2026-12-07", "scheduled", 4],
   [SESSION.hmCancelled, "regular", "2026-12-04", "cancelled", 4],
   [SESSION.hmReleased, "regular", "2026-12-02", "done", 4],
+  // Bookable on the mock's real clock until 31 July 2027 (D135); no bookings.
+  [SESSION.hmSummer, "regular", "2027-07-31", "scheduled", 4],
 ];
 export const CLASS_SESSIONS: readonly ClassSession[] = sessions.map(
   ([id, kind, day, status, capacity]) => ({

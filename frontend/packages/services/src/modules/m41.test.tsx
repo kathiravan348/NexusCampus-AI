@@ -67,7 +67,7 @@ describe("M41 hooks", () => {
       expect(packs.data?.total).toBe(2);
       expect(purchases.data?.total).toBe(4);
       expect(purchasesByLearner.data?.items).toHaveLength(1);
-      expect(sessions.data?.total).toBe(6);
+      expect(sessions.data?.total).toBe(7);
       expect(sessionsInRange.data?.items).toHaveLength(3);
       expect(bookings.data?.total).toBe(6);
       expect(bookingsBySession.data?.items).toHaveLength(1);

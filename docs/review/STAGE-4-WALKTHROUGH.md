@@ -53,8 +53,8 @@ Roles narrow this further. **Administrators** see every entry their institution 
 ### Riverside School — K–12 group, North and South campuses
 
 1. **Administrator** — **Curriculum**: draft a lesson plan, submit it, then approve or return it. **Content**: open the library, run an accessibility check, publish an item; open the lesson editor and check that AI drafts are labelled; upload a teaching file (pick the kind first; a wrong file type is refused before sending) and use **Open file** on an asset. **Library → Circulation**: issue a copy to a borrower (also offline: it waits, then sends), then **Return** and **Renew** a current loan. **Surveys**: open **Autumn Term Staff Workload Pulse** and check the hidden result. **Credentials**: all issued credentials, **Templates**, and **Check a code** (a valid code shows the credential and institution, never the holder). **Issue credential**: an active template, a learner and up to ten portfolio entries as evidence; the new verification code is shown. **Revoke** an issued one with a reason.
-2. **Teacher** — **Assignments**: open a submission, the feedback and the AI marking suggestion (a person decides). **Online tests**: test list, a test, attempts and item statistics. **Live classes**: schedule a session and publish an AI summary. **Library**: catalogue, a record's copies, **My library**.
-3. **Guardian** — **Library** (own borrowing only, no write buttons), **Credentials** (the linked children's; one the learner hid is not shown), **Portfolios and media** (request and download an export). No risk scores anywhere.
+2. **Teacher** — **Assignments**: open a submission, the feedback and the AI marking suggestion (a person decides). **Online tests**: test list, a test, attempts and item statistics. **Live classes**: schedule a session and publish an AI summary. **Library**: catalogue, a record's copies, **My library**. **Surveys**: **Answer** **Spring Term Staff Pulse** (a rating, an optional comment); it then shows **Answered**.
+3. **Guardian** — **Surveys**: **Answer** **Family Communication Check-in** (also offline: it waits, then sends). **Library** (own borrowing only, no write buttons), **Credentials** (the linked children's; one the learner hid is not shown), **Portfolios and media** (request and download an export). No risk scores anywhere.
 4. **Learner** — **Assignments**: save a draft offline and submit. **Online tests**: take a test, answer offline, submit. **Courses**: open a course and reply in a discussion. **Library**: **Renew** an own loan, **Place hold** on a record with no copy available (the queue position shows), then **Cancel hold**. **Credentials**: **Your credentials** only; **Hide from family**, then switch to the guardian to check it is gone, and **Show to family** again.
 
 ### Northbridge University — higher education
@@ -62,7 +62,7 @@ Roles narrow this further. **Administrators** see every entry their institution 
 1. **Administrator** — **Academics**: **Requirements**, **Registration → View requests** on the open spring window: **Confirm**, **Waitlist** and **Reject** (with a confirm step) submitted requests; a decided request shows who decided and when. **Learners** (degree audit, theses, draft AI path advice): mark draft advice as checked (the confirm says AI made it). **Proctoring review**: open a session, review flags and make an identity decision; check there is no emotion or biometric data. **Surveys**: open **CS101 Lab Experience Check-in** (results, published AI summary) and **CS101 Instructor Feedback** (draft summary). **Credentials**: the revoked credential shows its date and reason.
 2. **Teacher** — **Academics → Learners**: the eligible audit says a person confirms graduation; draft advice is not shown. **Surveys**: only surveys addressed to staff appear.
 3. **Guardian** — **Credentials**: the credential the learner hid does not appear.
-4. **Learner** — **Online tests**, **Courses**, **Assignments**, **Credentials** (own, including the revoked one).
+4. **Learner** — **Online tests**, **Courses**, **Assignments**, **Credentials** (own, including the revoked one). **Surveys**: the two closed CS101 surveys show **Open**; **Answer** **CS101 Spring Lab Pulse** (anonymous — no name is stored).
 
 ### Apex Coaching — test prep
 
@@ -74,7 +74,7 @@ Apex opens in Tamil: compare a few screens in English with **Switch language**.
 
 ### Harmony Music Academy — skills
 
-1. **Administrator** — **Courses & sessions**: courses with packs (trial pack badged), **Sessions → Upcoming / Past**, open the make-up session's bookings. **Learners**: record a pack purchase (a paid pack needs the learner's fee invoice; a second trial is refused). Under the scheduled session on 7 December 2026, book a learner (also offline), then cancel a booking and choose **Who cancels?**. **Online store**: products, coupons, orders, and the same store changes as at Apex. **Portfolios and media**.
+1. **Administrator** — **Courses & sessions**: courses with packs (trial pack badged), **Sessions → Upcoming / Past**, open the make-up session's bookings. **Learners**: record a pack purchase (a paid pack needs the learner's fee invoice; a second trial is refused). Under the scheduled session on 31 July 2027, book a learner with an active pack (also offline; record a purchase first if no pack is active), then cancel a booking and choose **Who cancels?**. **Online store**: products, coupons, orders, and the same store changes as at Apex. **Portfolios and media**.
 2. **Teacher** — **Courses & sessions → Learners**: packs, level exams and AI practice feedback (draft or shared). Other teachers show as **Staff member** in this build.
 3. **Guardian** and **Learner** — no **Courses & sessions** entry in this build; **Library**, **Credentials** and **Portfolios and media** where shown.
 
@@ -83,7 +83,6 @@ Apex opens in Tamil: compare a few screens in English with **Switch language**.
 - All data is fictional demo data held in the browser; changes reset when the build restarts.
 - AI answers, drafts, scores and summaries are fixed mock text behind the AI gateway (M11); no model is called.
 - Test prep, Courses & sessions, Academics and the Online store are staff-only. Learners and families have no requests, purchases or bookings of their own yet, and staff cannot create surveys or templates.
-- **Survey answering cannot be tried in this demo today:** every demo survey's window ended in September 2026, so surveys show **Open** (read) instead of **Answer**. The answer form is covered by the automated tests.
-- The demo has one bookable session (Harmony, 7 December 2026); after that date no session can be booked.
+- **Demo dates (D135):** the surveys you can answer stay open until the end of each academic year (Northbridge 14 May 2027, Riverside 21 July 2027), and Harmony's last bookable session is on 31 July 2027. After that, new demo rows are needed. Each survey can be answered once per person.
 - Other staff members' names show as **Staff member** where the demo data has no staff directory.
 - Outside services (live-class providers, originality checks, payments) use a demo provider.

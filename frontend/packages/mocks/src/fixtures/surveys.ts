@@ -18,7 +18,11 @@ const ts = { createdAt: CREATED_AT, updatedAt: UPDATED_AT };
 const instOf = { [rv]: I.riversideSchool, [nb]: I.northbridge } as const;
 type EngageTenant = keyof typeof instOf;
 const day = (d: string) => `2026-${d}T00:00:00Z`;
-const at = (s: string) => (s.length === 8 ? `2026-${s}:00:00Z` : `2026-${s}:00Z`);
+/** `MM-DDTHH[:mm]` in 2026, or a full `YYYY-MM-DDTHH:mm` for windows that reach into 2027 (D135). */
+const at = (s: string) => {
+  const full = /^\d{4}-/.test(s) ? s : `2026-${s}`;
+  return full.length === 13 ? `${full}:00:00Z` : `${full}:00Z`;
+};
 
 function pid(tenantId: EngageTenant, personId: string, kind: C.RoleProfileKind): string {
   const row = ROLE_PROFILES.find(
@@ -155,6 +159,45 @@ export const SURVEYS: readonly C.Survey[] = [
     rvAmira,
     [qPick("multiple_choice", Q.rvGeneralClubs, "Which clubs interest you?", OPTS.club)],
     { cg: [CG.rvSouthYearFive, CG.rvSouthYearSeven], cs: [CS.rvY5Eng] },
+  ),
+  // Open on the mock's real clock until each academic year ends (D135): one per audience, no responses.
+  survey(
+    S.nbLabPulse,
+    nb,
+    "CS101 Spring Lab Pulse",
+    ["course_feedback", "learners", "anonymous", "open"],
+    ["11-30T08", "2027-05-14T17"],
+    nbElena,
+    [
+      qRate(Q.nbPulseRating, "How confident do you feel about this term's lab work?"),
+      qText(Q.nbPulseNotes, "What one change would help you most in the labs?"),
+    ],
+    { cg: [CG.nbFirstYear], cs: [CS.nbCs101] },
+  ),
+  survey(
+    S.rvFamilyPulse,
+    rv,
+    "Family Communication Check-in",
+    ["parent", "guardians", "anonymous", "open"],
+    ["11-30T08", "2027-07-21T17"],
+    rvHelen,
+    [
+      qPick("single_choice", Q.rvFamilySlot, "When do school updates suit you best?", OPTS.slot),
+      qText(Q.rvFamilyNotes, "Anything else the school should know about how you hear from us?"),
+    ],
+    { cg: [CG.rvSouthYearFive, CG.rvNorthYearTen] },
+  ),
+  survey(
+    S.rvStaffSpring,
+    rv,
+    "Spring Term Staff Pulse",
+    ["staff", "staff", "confidential", "open"],
+    ["11-30T08", "2027-07-21T17"],
+    rvHelen,
+    [
+      qRate(Q.rvSpringWorkload, "How manageable is your workload this term?"),
+      qText(Q.rvSpringNotes, "What would make next term easier for your team?"),
+    ],
   ),
 ];
 

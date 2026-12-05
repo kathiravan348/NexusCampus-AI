@@ -44,7 +44,7 @@ describe("M44 hooks", () => {
 
     await waitFor(() => {
       const { surveys, survey, results, themes } = result.current;
-      expect(surveys.data?.total).toBe(2);
+      expect(surveys.data?.total).toBe(3);
       expect(survey.data?.id).toBe(surveyId);
       expect(results.data?.items).toHaveLength(2);
       expect(themes.data?.items.map((row) => row.id)).toEqual([THEME_SUMMARY.nbCoursePublished]);
