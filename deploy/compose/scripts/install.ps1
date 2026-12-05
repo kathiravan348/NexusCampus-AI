@@ -20,15 +20,19 @@ function Set-EnvValue([string]$Key, [string]$Value) {
 }
 function Read-Env {
   foreach ($line in Get-Content .env) {
-    if ($line -match '^([A-Z_]+)=(.*)$') { Set-Item -Path "env:$($Matches[1])" -Value $Matches[2] }
+    if ($line -match '^([A-Z][A-Z0-9_]*)=(.*)$') { Set-Item -Path "env:$($Matches[1])" -Value $Matches[2] }
   }
 }
 
 # 1. Settings and secrets (.env is git-ignored; secrets are generated once).
 if (-not (Test-Path .env)) {
   Copy-Item .env.example .env
-  foreach ($line in Get-Content .env) { if ($line -match '^([A-Z_]+)=generate$') { Set-EnvValue $Matches[1] (New-Secret) } }
+  foreach ($line in Get-Content .env) { if ($line -match '^([A-Z][A-Z0-9_]*)=generate$') { Set-EnvValue $Matches[1] (New-Secret) } }
   Write-Output "created deploy/compose/.env with new secrets"
+}
+# Upgrades may predate the storage credentials. Keep configured credentials on reruns.
+foreach ($key in @("NEXUS_S3_ACCESS_KEY", "NEXUS_S3_SECRET_KEY")) {
+  if (-not ((Get-Content .env) -match "^${key}=(?!generate$).+$")) { Set-EnvValue $key (New-Secret) }
 }
 if ($Seed) { Set-EnvValue NEXUS_SEED $Seed }
 Read-Env
@@ -36,7 +40,7 @@ New-Item -ItemType Directory -Force .secrets | Out-Null
 
 # 2. Images, 3. infrastructure.
 Invoke-Dc build migrate web
-Invoke-Dc up -d --wait db redis vault keycloak
+Invoke-Dc up -d --wait db redis vault keycloak storage
 
 # 4. OpenBao (the key vault, D48): initialise once (never overwriting the key file), unseal, Transit and a Transit-only app token.
 function Get-VaultState { (& docker compose -f compose.yaml exec -T vault bao status -format=json 2>$null) -join "" }
@@ -90,7 +94,7 @@ if (-not $renewed -or $rootTok) {
   [System.IO.File]::WriteAllText((Join-Path (Get-Location) ".secrets/vault-init.json"), $slim + "`n")
 }
 
-# 5. Database: forward-only migrations; demo data when asked.
+# 5. Forward-only migrations, then nexus-storage-init in migrate; demo data when asked.
 Invoke-Dc run --rm migrate
 if ($env:NEXUS_SEED -eq "demo") {
   $demo = @("-e", "NEXUS_ENVIRONMENT=dev", "-e", "NEXUS_KEYCLOAK_ADMIN_PASSWORD", "-e", "NEXUS_DEMO_USER_PASSWORD", "-e", "NEXUS_VAULT_TOKEN")

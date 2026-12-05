@@ -144,7 +144,7 @@
 | NEX-339 | Build: seal M30 discussion posts, M32 submission text, feedback and peer comments; migration `0068` (D132, V-2) | D | done | Gemini | 338 |
 | NEX-340 | Build: seal M36 live summaries and M44 survey text answers; migration `0069` (D132, V-2) | D | done | Gemini | 339 |
 | NEX-343 | Demo data: open surveys for learners, guardians and staff, a Harmony session to book, current into mid-2027 (D135) | B | done | Claude | — |
-| NEX-344 | Build: self-hosted file storage — SeaweedFS in `deploy/compose`, signed links on the install's own address (D137) | D | planned | — | — |
+| NEX-344 | Build: self-hosted file storage — SeaweedFS in `deploy/compose`, signed links on the install's own address (D137) | D | ready-for-review | Codex | — |
 | NEX-345 | Build: seal M33 written answers, M40 doubts and report comments, M41 practice feedback; migration `0070` (D136, V-2) | D | planned | — | — |
 | NEX-346 | Build: seal M46 early-warning notes, M91 captions and reflections; migration `0071` (D136, V-2) | D | planned | — | 345 |
 | NEX-347 | Demo seed: M41 level exams, practice recordings and practice feedback (D136) | D | planned | — | 345, 346 |

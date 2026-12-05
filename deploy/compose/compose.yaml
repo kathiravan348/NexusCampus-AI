@@ -18,6 +18,12 @@ x-app-env: &app-env
   NEXUS_APP_PUBLIC_URL: ${NEXUS_PUBLIC_URL}
   NEXUS_VAULT_URL: http://vault:8200
   NEXUS_VAULT_TOKEN: ${NEXUS_VAULT_TOKEN:-}
+  NEXUS_S3_ENDPOINT_URL: http://storage:8333
+  NEXUS_S3_PUBLIC_URL: ${NEXUS_PUBLIC_URL}
+  NEXUS_S3_BUCKET: nexus-files
+  NEXUS_S3_REGION: us-east-1
+  NEXUS_S3_ACCESS_KEY: ${NEXUS_S3_ACCESS_KEY:?run the install script to configure file storage}
+  NEXUS_S3_SECRET_KEY: ${NEXUS_S3_SECRET_KEY:?run the install script to configure file storage}
   NEXUS_GRANT_SIGNING_KEY: ${NEXUS_GRANT_SIGNING_KEY}
   NEXUS_AI_PROVIDER: ${NEXUS_AI_PROVIDER:-fake}
   NEXUS_ANTHROPIC_API_KEY: ${NEXUS_ANTHROPIC_API_KEY:-}
@@ -112,15 +118,34 @@ services:
       start_period: 30s
     restart: unless-stopped
 
-  # One-shot: forward-only migrations (and, with the demo profile, the demo seed). Runs on every install / upgrade.
+  storage:
+    image: chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+    command: ["server", "-s3", "-dir=/data"]
+    environment:
+      AWS_ACCESS_KEY_ID: ${NEXUS_S3_ACCESS_KEY:?}
+      AWS_SECRET_ACCESS_KEY: ${NEXUS_S3_SECRET_KEY:?}
+    volumes:
+      - storage-data:/data
+    mem_limit: 512m
+    healthcheck:
+      # An unsigned ListBuckets request must reach S3 and be denied.
+      test: ["CMD-SHELL", "wget -S -O /dev/null http://127.0.0.1:8333/ 2>&1 | grep -Eq 'HTTP/[0-9.]+ 403'"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: forward-only migrations and private bucket setup, on every install / upgrade.
   migrate:
     image: ${NEXUS_IMAGE_API:-nexuscampus-api:dev}
     build:
       context: ../../backend
-    command: ["alembic", "upgrade", "head"]
+    command: ["sh", "-c", "alembic upgrade head && nexus-storage-init"]
     environment: *app-env
     depends_on:
       db:
+        condition: service_healthy
+      storage:
         condition: service_healthy
     mem_limit: 256m
     restart: "no"
@@ -137,6 +162,8 @@ services:
         condition: service_healthy
       vault:
         condition: service_healthy
+      storage:
+        condition: service_healthy
     mem_limit: 512m
     restart: unless-stopped
 
@@ -147,6 +174,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+      storage:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import nexus.workers.outbox"]
       interval: 30s
@@ -165,6 +194,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
+        # nginx resolves the API at startup. Refresh it after Compose replaces the API.
+        restart: true
     mem_limit: 128m
     restart: unless-stopped
 
@@ -172,3 +203,4 @@ volumes:
   db-data:
   redis-data:
   vault-data:
+  storage-data:
