@@ -43,6 +43,8 @@ TABLES_CHILD_FIRST = (
     "users",
     "people",
     "domain_events_outbox",
+    # Written by the running backend, not the seed; without it reset / clear fail on a used dev database.
+    "audit_checkpoints",
     "audit_chain_heads",
     "audit_events",
     "academic_calendars",
