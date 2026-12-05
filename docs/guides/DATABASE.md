@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-05 (Stage 4 build through M38 field sealing, NEX-336) · Migrations: product `0064_seal_inclusion`, Nexus Control
+> State as of: 2026-12-05 (Stage 4 build through sealed replay responses and idempotency key purge, NEX-341) · Migrations: product `0065_idempotency_purge`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -146,8 +146,12 @@ All four use forced RLS. `domain_events_outbox` gained `next_attempt_at` and `la
 | `devices` | `id`, `tenant_id`, `user_id`, `label`, `platform`, `last_sync_at`, `pending_count`, `conflict_count`, `lost_write_count`, `status`, `revoked_at` | `revoked_at` exactly when revoked; counts ≥ 0 |
 | `sync_conflicts` | `id`, `tenant_id`, `device_id`, `module_id`, `operation`, `merge_rule`, `summary_key`, `client_version`, `server_version`, `status`, `resolution`, `created_at`, `resolved_at` | No payload column (privacy); `resolution` / `resolved_at` exactly when resolved |
 
-Both use forced RLS. `idempotency_keys.response` is now nullable (a claimed key has `status_code = 0` until its
-response is stored); the app may update and delete its keys.
+Both use forced RLS. `idempotency_keys.response` is nullable (a claimed key has `status_code = 0` until its
+response is stored); the app may update and delete its keys. Migration `0065_idempotency_purge` (D133) adds
+`ix_idempotency_keys_tenant_created` on `(tenant_id, created_at)` and deletes rows older than 24 h; stored 2xx
+responses are sealed as one `FieldCipher` string under the tenant's key (`field_health` for M13 and M38 routes,
+`tenant_data` otherwise; handler-replay routes store `null`), and each claim purges that tenant's keys older than
+24 h. `idempotency_keys` stays out of tenant export.
 
 ## AI (M11 — `0015_ai`, D47)
 

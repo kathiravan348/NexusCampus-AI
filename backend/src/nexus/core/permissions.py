@@ -288,7 +288,12 @@ def require(
             if permission is not None and not grants.has(permission):
                 raise ApiError(403, "forbidden", "Your role does not allow this.")
             await idempotency.claim(
-                ctx.db, request, ctx.tenant.tenant_id, ctx.user_id, replay_from_handler=replay_from_handler
+                ctx.db,
+                request,
+                ctx.tenant.tenant_id,
+                ctx.user_id,
+                module=module,
+                replay_from_handler=replay_from_handler,
             )
             yield Authorized(ctx=ctx, grants=grants)
 
