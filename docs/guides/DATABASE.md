@@ -776,8 +776,8 @@ Every table forces the `tenant_isolation` RLS policy. Institution, profile, pers
 foreign keys include the tenant ID. Answer references also include the survey ID to keep answers and questions
 within the same survey. The application role reads every table and inserts only responses, answers, and
 answered markers. The write transaction locks the survey through `m44_lock_survey`, a function limited to the
-current tenant. Results are calculated from stored answers when requested. Free-text answers (`survey_answers.text`,
-`text`) are sealed under the tenant's `tenant_data` key with a validated `v1:` ciphertext CHECK (per-question
+current tenant. Results are calculated from stored answers when requested. Free-text answers (`survey_answers.text`, type
+`text` since `0069`) are sealed under the tenant's `tenant_data` key with a validated `v1:` ciphertext CHECK (per-question
 `max_length` and trimming run on plaintext before sealing; anonymous rows add no person ID, key or blind index).
 
 | Table | Columns and rules |
