@@ -1,42 +1,47 @@
 # Stage 4 Security Review (NEX-302)
 
-> State as of: 2026-12-05 · Covers the Stage 4 build: M29–M46 and M91 (migrations `0040`–`0063`), Stage 4 access
+> State as of: 2026-12-05 · Covers the Stage 4 build: M29–M46 and M91 (migrations `0040`–`0069`), Stage 4 access
 > (`0040`), object storage and signed file links (D126–D131), the demo seed (D122) and AI outputs (D87 rule 2).
 > **Reviewer:** Claude (planner / reviewer). Static review of the migrations, routes and contracts plus the runs
-> in `STAGE-4-RELEASE.md`. **One release-blocking gap (V-2, below) needs the Owner's decision.**
+> in `STAGE-4-RELEASE.md`. The V-2 gap this review found is **closed** (NEX-336–NEX-342, D132–D134); no
+> release-blocking gap remains.
 
 ## Vault & boundary rules (V-1 – V-7)
 
 | Rule | What Stage 4 adds | Automated gate | Result |
 |---|---|---|---|
 | **V-1** Zero standing access | Every Stage 4 table has `tenant_id` and the forced `tenant_isolation` RLS policy; every route goes through `require(permission, module)`; disabled modules stay closed. The only new unguarded route is the public credential check `/api/v1/credential-verifications/{code}` (D121), which resolves through the id-only function `nexus_public_credential_verification`. | `test_V1_every_tenant_table_has_forced_rls`, `test_V1_cross_tenant_rows_are_invisible_on_every_table` (both walk every tenant table, Stage 4 included), `test_V1_disabled_module_is_closed_even_to_the_owner_and_a_grant`, `test_V7_no_route_serves_tenant_records_without_a_tenant_guard` (allowlist names the credential check) | Pass |
-| **V-2** Key custody & crypto-shred | **No Stage 4 column is sealed.** `ENCRYPTED_COLUMNS` still lists only the 15 Stage 3 columns; no Stage 4 migration has a `^v1:` ciphertext CHECK. Sensitive free text is stored in plain text (protected by RLS only), so destroying a tenant key would **not** make it unreadable. See "V-2 gap". M44 uses `FieldCipher` only for a blind index of anonymous request keys. | `test_V2_destroyed_tenant_key_makes_data_unreadable` covers sealed columns only | **Gap — Owner** |
+| **V-2** Key custody & crypto-shred | **Stage 4 free text is sealed (D132).** `ENCRYPTED_COLUMNS` lists 18 Stage 4 columns (33 in all): the 5 M38 columns under `field_health`, 13 M30–M37 and M44 columns under `tenant_data` (see "V-2: sealed Stage 4 columns"). Migrations `0064`, `0066`–`0069` replace the plaintext CHECKs with `^v1:` ciphertext CHECKs and refuse to run over plaintext; destroying a tenant key makes these columns unreadable. Stored replay responses are sealed and expire after 24 h (`0065`, D133). Every new tenant gets a `field_health` key; older tenants get it on the first M38 note write (D134). M44 also keeps a blind index of anonymous request keys. | `test_V2_destroyed_tenant_key_makes_data_unreadable`; the sealed-at-rest, destroyed-key and migration-guard tests in `tests/db/m30`, `m32`, `m34`–`m38`, `m44`; `tests/db/test_idempotency_sealed.py`; `test_missing_health_key_is_provisioned_on_first_note_write` | Pass |
 | **V-3** Approved access grants | No change: grants still exclude M83, end after ≤ 72 h and open only the modules they name. | `test_V3_grant_is_scoped_audited_and_ends`, `test_V3_grant_longer_than_72_hours_is_impossible` | Pass |
 | **V-4** Operate without reading | Logs carry ids, counts and outcomes. Support plans, observations and tutor messages are read only by the plan team, staff and the learner (module tests). | `test_V4_logs_carry_no_personal_data`; masking tests in `tests/db/m33`, `m38`, `m44` | Pass |
 | **V-5** Break-glass & four-eyes | No change. AI outputs never change a mark, status or record without a person (see "AI outputs"). | `test_V5_break_glass_needs_two_people_and_the_institution_sees_it` | Pass |
 | **V-6** Self-hosted & request safety | Files live in the private object store (SeaweedFS in dev). Uploads are two steps: a short-lived signed upload policy, then `complete` promotes the bytes to a fresh key and checks size, type and SHA-256 there (D128); only promoted keys are served, through short-lived signed fetch links. Portfolio ZIP exports are capped at 200 files / 500 MB (D129). Browser photo metadata is stripped before upload (NEX-329). Writes take `Idempotency-Key`. | `tests/test_storage.py`, `tests/test_storage_live.py`, `tests/db/m31`, `tests/db/m91`, `test_V6_dev_broker_is_not_mounted_in_production` | Pass |
 | **V-7** Control metadata only | No Stage 4 data reaches Nexus Control. | `test_V7_no_route_serves_tenant_records_without_a_tenant_guard` | Pass |
 
-## V-2 gap: Stage 4 free text is not sealed
+## V-2: sealed Stage 4 columns (gap closed)
 
-`REQUIREMENTS.md` V-2 asks for field-level encryption of sensitive fields and crypto-shred on offboarding. These
-Stage 4 columns hold personal free text, much of it about children, and are stored in plain text:
+`REQUIREMENTS.md` V-2 asks for field-level encryption of sensitive fields and crypto-shred on offboarding. This review
+found these Stage 4 columns, much of their text about children, stored in plain text (RLS only). The Owner chose to
+seal all of them (D132); the planner added `assignment_submissions.text`, `pickup_checks.refused_reason` and
+`proctoring_flags.review_note`. All are now sealed:
 
-| Module | Columns |
-|---|---|
-| M38 inclusion (IEP / ILP) | `support_goals.statement`, `support_goals.ai_draft_statement`, `support_accommodations.details`, `support_sessions.note`, `support_goal_progress.note` |
-| M37 early years | `observations.text`, `diary_entries.note`, `day_summaries.text` |
-| M35 tutor | `tutor_messages.text` |
-| M34 proctoring | `proctoring_flags.reason` |
-| M32 assignments | `submission_feedback.comment`, `peer_reviews.comment` |
-| M30 discussions, M36 live, M44 surveys | `discussion_posts.body`, `live_summaries.summary`, `survey_answers.text` |
+| Module | Columns | Key | Task, migration |
+|---|---|---|---|
+| M38 inclusion (IEP / ILP) | `support_goals.statement`, `support_goals.ai_draft_statement`, `support_accommodations.details`, `support_sessions.note`, `support_goal_progress.note` | `field_health` | NEX-336, `0064` |
+| M37 early years | `observations.text`, `diary_entries.note`, `day_summaries.text`, `pickup_checks.refused_reason` | `tenant_data` | NEX-337, `0066` |
+| M35 tutor, M34 proctoring | `tutor_messages.text`, `proctoring_flags.reason`, `proctoring_flags.review_note` | `tenant_data` | NEX-338, `0067` |
+| M30 discussions, M32 assignments | `discussion_posts.body`, `assignment_submissions.text`, `submission_feedback.comment`, `peer_reviews.comment` | `tenant_data` | NEX-339, `0068` |
+| M36 live, M44 surveys | `live_summaries.summary`, `survey_answers.text` | `tenant_data` | NEX-340, `0069` |
 
-**Fix (planned, not built):** seal the columns as Stage 3 did, M38, M37, M35 and M34 first: `FieldCipher` under the
-tenant key, a `^v1:` CHECK, entries in `ENCRYPTED_COLUMNS`, and the seed sealing them (D85). That means one migration
-per module group, service changes and seed changes, so it is backend work split into its own tasks. The Owner chose
-to seal every row above; the planner added `assignment_submissions.text`. **Planned (D132):** NEX-336 (M38, `0064`), NEX-337 (M37 + `pickup_checks.refused_reason`,
-`0066`), NEX-338 (M35 + `proctoring_flags.review_note`, `0067`), NEX-339 (M30, M32 + `assignment_submissions.text`,
-`0068`), NEX-340 (M36, M44, `0069`).
+Each task follows Stage 3 (D85): `FieldCipher` under the tenant key, a `^v1:` CHECK, an `ENCRYPTED_COLUMNS` entry (so
+tenant export and the seed seal it), length and trim rules in the input models, and a value that cannot be unsealed
+fails the request without echoing any text. M38, M37, M35 and M34 reads write a sensitive-read audit with ids only; M30, M32, M36 and
+M44 do not (ordinary course work). Anonymous survey answers carry no person id, key or blind index, and no `GET` route
+returns answer text. A sealing migration refuses to run while plaintext exists and names the fix (`nexus-seed --clear`,
+`alembic upgrade head`, `nexus-seed`). Each task was merged with GREEN harness checks and proved on the dev database
+with real OpenBao: `psql` shows only `^v1:` values, and every value unseals.
+Found in these reviews and also closed: the replay cache kept plaintext responses and never purged old keys (NEX-341,
+`0065`, D133); new tenants had no `field_health` key, so M38 note writes failed (NEX-342, D134).
 
 ## Database grants
 
@@ -62,9 +67,7 @@ generation wait for the task that connects these modules to M11.**
 
 ## Open items
 
-- **V-2 gap above:** NEX-336–NEX-340 planned (D132); release waits on them.
-- **Replay cache (found in the NEX-336 review):** `idempotency_keys.response` keeps each write's full response,
-  plaintext of sealed Stage 3 fields included, and old keys were never purged — NEX-341 (D133).
+- **V-2 gap and replay cache:** closed — NEX-336–NEX-342 merged on 2026-12-05 (D132–D134); see above.
 - Whole-table grants above (Owner review).
 - Live proof of M41 (only in `ten-hm`, region `apac`, which the dev cell does not run) and M42 (only in SSO-only
   `ten-nb`): covered by route parity only.
