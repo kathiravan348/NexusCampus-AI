@@ -264,7 +264,9 @@ class Authorized:
     grants: Grants
 
 
-def require(permission: str | None, module: str) -> Callable[..., AsyncIterator[Authorized]]:
+def require(
+    permission: str | None, module: str, *, replay_from_handler: bool = False
+) -> Callable[..., AsyncIterator[Authorized]]:
     """Guard for an endpoint of `module`; `permission=None` = any signed-in user of an entitled tenant."""
     if permission is not None and permission not in CODES:
         raise ValueError(f"unknown permission {permission!r}")
@@ -285,7 +287,9 @@ def require(permission: str | None, module: str) -> Callable[..., AsyncIterator[
             grants = await load_grants(ctx.db, ctx.user_id)
             if permission is not None and not grants.has(permission):
                 raise ApiError(403, "forbidden", "Your role does not allow this.")
-            await idempotency.claim(ctx.db, request, ctx.tenant.tenant_id, ctx.user_id)
+            await idempotency.claim(
+                ctx.db, request, ctx.tenant.tenant_id, ctx.user_id, replay_from_handler=replay_from_handler
+            )
             yield Authorized(ctx=ctx, grants=grants)
 
     guard.__nexus_guard__ = (permission, module)  # type: ignore[attr-defined]

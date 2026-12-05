@@ -1,5 +1,5 @@
-"""SQLAlchemy mappings for migration 0051_inclusion (M38, NEX-305). Every M38 record is restricted personal data (G-6,
-V-7): `needs_summary` and notes are never logged, audited or sent to a model."""
+"""M38 mappings for 0051_inclusion and 0064_seal_inclusion. Support records contain restricted personal data
+(G-6, V-7); audit events carry identifiers and metadata only."""
 
 from datetime import date, datetime
 
@@ -32,6 +32,13 @@ def _ref(table: str) -> UniqueConstraint:
 
 def _text(column: str, low: int, high: int) -> str:
     return f"{column} = btrim({column}) AND length({column}) BETWEEN {low} AND {high}"
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 def _ids() -> Mapped[list[str]]:
@@ -102,15 +109,12 @@ class SupportGoal(InclusionRow, Base):
             "area IN ('communication', 'literacy', 'numeracy', 'social_emotional', 'motor', 'independence', 'other')",
             name="area_valid",
         ),
-        CheckConstraint(_text("statement", 1, 1000), name="statement_valid"),
+        _sealed("statement"),
         CheckConstraint(_text("measure", 1, 500), name="measure_valid"),
         CheckConstraint("m29_ids_valid(outcome_ids, 10)", name="outcome_ids_valid"),
         CheckConstraint("source IN ('manual', 'ai_draft')", name="source_valid"),
-        CheckConstraint(
-            "(source = 'ai_draft') = (ai_draft_statement IS NOT NULL) AND "
-            f"(ai_draft_statement IS NULL OR ({_text('ai_draft_statement', 1, 1000)}))",
-            name="ai_draft_valid",
-        ),
+        CheckConstraint("(source = 'ai_draft') = (ai_draft_statement IS NOT NULL)", name="ai_draft_valid"),
+        _sealed("ai_draft_statement"),
         CheckConstraint("status IN ('draft', 'active', 'achieved', 'discontinued')", name="status_valid"),
         CheckConstraint(
             "(status <> 'draft') = (approved_by_staff_profile_id IS NOT NULL) AND "
@@ -144,7 +148,7 @@ class SupportAccommodation(InclusionRow, Base):
             "'modified_materials', 'seating', 'other')",
             name="category_valid",
         ),
-        CheckConstraint(_text("details", 0, 500), name="details_valid"),
+        _sealed("details"),
         CheckConstraint("applies_to IN ('classroom', 'tests', 'exams', 'all')", name="applies_to_valid"),
         CheckConstraint(
             "(category = 'extra_time') = (extra_time_percent IS NOT NULL) AND "
@@ -180,7 +184,7 @@ class SupportSession(InclusionRow, Base):
             "plan_id", "delivered_by_staff_profile_id", "request_key", name="uq_support_sessions_recorder_key"
         ),
         CheckConstraint("minutes BETWEEN 1 AND 600", name="minutes_valid"),
-        CheckConstraint(f"note IS NULL OR ({_text('note', 0, 2000)})", name="note_valid"),
+        _sealed("note"),
         CheckConstraint("request_key IS NULL OR length(request_key) BETWEEN 1 AND 255", name="request_key_valid"),
     )
     plan_id: Mapped[str] = mapped_column(String(ID_LENGTH))
@@ -204,7 +208,7 @@ class SupportGoalProgress(InclusionRow, Base):
             "goal_id", "recorded_by_staff_profile_id", "request_key", name="uq_support_goal_progress_recorder_key"
         ),
         CheckConstraint("rating IN ('not_started', 'emerging', 'progressing', 'achieved')", name="rating_valid"),
-        CheckConstraint(f"note IS NULL OR ({_text('note', 0, 2000)})", name="note_valid"),
+        _sealed("note"),
         CheckConstraint("request_key IS NULL OR length(request_key) BETWEEN 1 AND 255", name="request_key_valid"),
     )
     goal_id: Mapped[str] = mapped_column(String(ID_LENGTH))

@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-04 (Stage 4 build, demo data through NEX-325, M91 media and export files NEX-327 and NEX-330, and M31 asset files NEX-328) · Migrations: product `0063_portfolio_export_files`, Nexus Control
+> State as of: 2026-12-05 (Stage 4 build through M38 field sealing, NEX-336) · Migrations: product `0064_seal_inclusion`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -563,24 +563,30 @@ audited. Offline captures (diary entries, observations, pickup checks) carry `cl
 The application role has `SELECT` on all six tables and `INSERT` on `diary_entries` only; nothing is updated or
 deleted by the API. Observations, milestones, pickup checks, ratios and day summaries are written by later tasks.
 
-## Inclusion (M38 — `0051_inclusion`)
+## Inclusion (M38 — `0051_inclusion`, `0064_seal_inclusion`)
 
 Every M38 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`learners`, `role_profiles`, `support_plans`, `support_goals`). Every row is restricted personal data (G-6, V-7):
-`needs_summary` is health-like, and it, strengths and notes are never logged, audited or sent to a model. Texts are
-trimmed (`= btrim(...)`).
+`needs_summary` is health-like. Support text stays out of logs and audit metadata. The five sealed columns use the
+tenant's `field_health` key and a validated `v1:` ciphertext CHECK. The API validates plaintext lengths and trims
+notes before writing. Offline replay reads the note from the sealed record and stores only request metadata in
+`idempotency_keys`.
 
 | Table | Columns and constraints |
 |---|---|
 | `support_plans` | `id`, learner, `kind` (`iep`, `ilp`, `accommodation_plan`, `other`), `status` (`draft`, `active`, `under_review`, `closed`), `start_on`, `review_on >= start_on`, `end_on` (set exactly when closed, ≥ `start_on`), `coordinator_staff_profile_id` (always in the team), `team_staff_profile_ids` (1–20 distinct; GIN index), `guardian` (`invited`, `agreed`, `declined`, `not_applicable`), `guardian_responded_on` (set exactly when agreed or declined), `strengths` and `needs_summary` (≤ 4,000), `created_at`, `updated_at >= created_at`. Indexed by learner. |
-| `support_goals` | `id`, plan, `area` (`communication`, `literacy`, `numeracy`, `social_emotional`, `motor`, `independence`, `other`), `statement` (1–1,000), `measure` (1–500), `target_date`, `outcome_ids` (≤ 10 distinct), `source` (`manual`, `ai_draft`), `ai_draft_statement` (the AI's original wording, 1–1,000, set exactly for AI drafts), `status` (`draft`, `active`, `achieved`, `discontinued`), `approved_by_staff_profile_id` and `approved_at` (set exactly when the goal left `draft`: a person's approval). Unique `(id, plan_id, tenant_id)` for session references. Indexed by plan. |
-| `support_accommodations` | `id`, plan, `category` (`extra_time`, `separate_room`, `reader`, `scribe`, `assistive_technology`, `rest_breaks`, `modified_materials`, `seating`, `other`), `details` (≤ 500), `applies_to` (`classroom`, `tests`, `exams`, `all`), `extra_time_percent` (1–100, set exactly for extra time), `active`, `start_on`, `end_on` (≥ `start_on` or empty). Indexed by plan. |
-| `support_sessions` | `id`, plan, `goal_id` (empty or a goal of the same plan), `date`, `minutes` (1–600), `delivered_by_staff_profile_id`, `note` (≤ 2,000); server-only `request_key` (1–255), unique per plan, staff profile and key. |
-| `support_goal_progress` | `id`, goal, `recorded_on`, `rating` (`not_started`, `emerging`, `progressing`, `achieved`), `note` (≤ 2,000), `recorded_by_staff_profile_id`; server-only `request_key` (1–255), unique per goal, staff profile and key. |
+| `support_goals` | `id`, plan, `area` (`communication`, `literacy`, `numeracy`, `social_emotional`, `motor`, `independence`, `other`), `statement` (sealed, plaintext 1–1,000), `measure` (1–500), `target_date`, `outcome_ids` (≤ 10 distinct), `source` (`manual`, `ai_draft`), `ai_draft_statement` (sealed original AI wording, plaintext 1–1,000, set exactly for AI drafts), `status` (`draft`, `active`, `achieved`, `discontinued`), `approved_by_staff_profile_id` and `approved_at` (set exactly when the goal left `draft`: a person's approval). Unique `(id, plan_id, tenant_id)` for session references. Indexed by plan. |
+| `support_accommodations` | `id`, plan, `category` (`extra_time`, `separate_room`, `reader`, `scribe`, `assistive_technology`, `rest_breaks`, `modified_materials`, `seating`, `other`), `details` (sealed, plaintext ≤ 500), `applies_to` (`classroom`, `tests`, `exams`, `all`), `extra_time_percent` (1–100, set exactly for extra time), `active`, `start_on`, `end_on` (≥ `start_on` or empty). Indexed by plan. |
+| `support_sessions` | `id`, plan, `goal_id` (empty or a goal of the same plan), `date`, `minutes` (1–600), `delivered_by_staff_profile_id`, `note` (sealed, plaintext ≤ 2,000); server-only `request_key` (1–255), unique per plan, staff profile and key. |
+| `support_goal_progress` | `id`, goal, `recorded_on`, `rating` (`not_started`, `emerging`, `progressing`, `achieved`), `note` (sealed, plaintext ≤ 2,000), `recorded_by_staff_profile_id`; server-only `request_key` (1–255), unique per goal, staff profile and key. |
 
 The application role has `SELECT` on all five tables and `INSERT` on `support_sessions` and `support_goal_progress`
 only; nothing is updated or deleted by the API. Plans, goals (including AI drafts and their approval) and
 accommodations are written by later tasks.
+
+If `0064` finds plaintext in these columns or their offline replay responses, it stops. For the dev demo database,
+run `nexus-seed --clear`, `alembic upgrade head`, then `nexus-seed`. `--clear` deletes the demo tenants and their rows
+and exits. It requires `NEXUS_ENVIRONMENT=dev`.
 
 ## Early warning (M46 — `0052_early_warning`)
 

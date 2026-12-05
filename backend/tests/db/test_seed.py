@@ -1,18 +1,22 @@
 """The demo seed (D16) loads all five tenants from the exported mock fixtures, idempotently."""
 
+import asyncio
 from collections import Counter
 from hashlib import sha256
-from secrets import token_bytes, token_urlsafe
-from unittest.mock import AsyncMock
+from secrets import token_urlsafe
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Connection, create_engine, text
 
 from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
-from nexus.core.vault import DataKey, Vault
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import FakeVault, Vault, key_name
+from nexus.seed import demo
 from nexus.seed.demo import load_fixtures, seed
 from nexus.seed.stage3 import STAGE3_TABLES, Row
 from nexus.seed.stage4 import STAGE4_TABLES
+from nexus.settings import get_settings
 from tests.db.conftest import DbUrls
 
 TABLES = {
@@ -63,6 +67,41 @@ def test_seed_is_idempotent(test_db: DbUrls) -> None:
     assert counts(test_db.owner_url) == before
 
 
+def test_clear_only_removes_demo_tenants(test_db: DbUrls) -> None:
+    engine = create_engine(test_db.owner_url)
+    try:
+        with engine.begin() as conn:
+            conn.execute(
+                text("INSERT INTO tenants (id, name, type, region) VALUES ('ten-clear-other', 'Other', 'school', 'IN')")
+            )
+            conn.execute(
+                text(
+                    "INSERT INTO idempotency_keys (tenant_id, key, user_id, request_hash, status_code) "
+                    "VALUES ('ten-ls', 'clear-test', 'usr-ls-priya', 'fixture', 201)"
+                )
+            )
+        assert demo.clear(test_db.owner_url) == 5
+        with engine.connect() as conn:
+            assert list(conn.scalars(text("SELECT id FROM tenants"))) == ["ten-clear-other"]
+            assert conn.scalar(text("SELECT count(*) FROM idempotency_keys WHERE key = 'clear-test'")) == 0
+    finally:
+        with engine.begin() as conn:
+            conn.execute(text("DELETE FROM tenants WHERE id = 'ten-clear-other'"))
+        engine.dispose()
+        seed(test_db.owner_url)
+
+
+def test_clear_is_refused_outside_dev(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["nexus-seed", "--clear"])
+    monkeypatch.setenv("NEXUS_ENVIRONMENT", "prod")
+    get_settings.cache_clear()
+    try:
+        with pytest.raises(SystemExit, match="--clear is only allowed with NEXUS_ENVIRONMENT=dev"):
+            demo.main()
+    finally:
+        get_settings.cache_clear()
+
+
 def test_seeded_values_round_trip(test_db: DbUrls) -> None:
     engine = create_engine(test_db.owner_url)
     try:
@@ -82,13 +121,25 @@ def test_seeded_values_round_trip(test_db: DbUrls) -> None:
     assert holiday == "பொங்கல்"
 
 
-def _stage4_rows(conn: Connection) -> dict[str, list[Row]]:
-    return {
+def _stage4_rows(conn: Connection, vault: Vault) -> dict[str, list[Row]]:
+    tables = {
         table: list(
             conn.scalars(text(f"SELECT to_jsonb(r) FROM {table} AS r ORDER BY to_jsonb(r)::text"))  # noqa: S608
         )
         for _, table in STAGE4_TABLES
     }
+    cipher = FieldCipher(vault)
+
+    async def unseal() -> None:
+        for (table, column), spec in ENCRYPTED_COLUMNS.items():
+            for row in tables.get(table, []):
+                if row[column] is not None:
+                    row[column] = await cipher.decrypt(
+                        key_name(row["tenant_id"], spec.purpose), spec.field, row[column]
+                    )
+
+    asyncio.run(unseal())
+    return tables
 
 
 def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
@@ -100,6 +151,8 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 text(f'SELECT "{column}" FROM {table} WHERE "{column}" IS NOT NULL')  # noqa: S608
             ).all()
             assert all(value.startswith("v1:") for value in values), (table, column)
+            if table.startswith("support_"):
+                assert values, (table, column)
             sealed += len(values)
     assert sealed > 0
 
@@ -203,14 +256,13 @@ def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]
 
 def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     fixtures = load_fixtures()
-    vault = AsyncMock(spec=Vault)
-    vault.data_key.side_effect = lambda _: DataKey(token_bytes(32), "vault:v1:seed-test-key", 1)
+    vault = FakeVault()
     engine = create_engine(test_db.owner_url)
     try:
         seed(test_db.owner_url, vault=vault)
         stage4 = fixtures["stage4"]
         with engine.connect() as conn:
-            before = _stage4_rows(conn)
+            before = _stage4_rows(conn, vault)
             for key, table in STAGE4_TABLES:
                 fixture_rows = stage4[key]
                 if table == "consents":
@@ -224,7 +276,7 @@ def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
             _assert_anonymous_responses_and_credentials(before, stage4)
         seed(test_db.owner_url, vault=vault)
         with engine.begin() as conn:
-            assert _stage4_rows(conn) == before
+            assert _stage4_rows(conn, vault) == before
             # The test client serves the IN cell. Reset restores the fixture regions and sessions.
             conn.execute(text("UPDATE tenants SET region = 'in' WHERE id IN ('ten-rv', 'ten-nb', 'ten-hm')"))
             conn.execute(

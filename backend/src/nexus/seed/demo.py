@@ -1,9 +1,9 @@
-"""`uv run --project backend nexus-seed [--reset]`: loads the five demo tenants (D16) into the database.
+"""`uv run --project backend nexus-seed [--reset | --clear]`: loads the five demo tenants (D16) into the database.
 
 Reads `demo_fixtures.json`, exported from the frontend mocks
 (`pnpm --filter @nexus/mocks export:fixtures`). Idempotent: rows are upserted by id. Each tenant is written
 inside its own tenant context, so Row-Level Security applies to the seed too. `--reset` deletes the demo
-tenants' rows first and is refused outside `environment=dev`.
+tenants' rows first. `--clear` runs just the delete step. Both require `environment=dev`.
 """
 
 import argparse
@@ -27,7 +27,7 @@ from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
 FIXTURES_VERSION = 19
-#: Delete order for `--reset` (children first).
+#: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
     *STAGE4_TABLES_CHILD_FIRST,
     *STAGE3_TABLES_CHILD_FIRST,
@@ -37,6 +37,7 @@ TABLES_CHILD_FIRST = (
     "sso_providers",
     *RBAC_TABLES_CHILD_FIRST,
     "guardian_links",
+    "idempotency_keys",
     "sessions",
     "role_profiles",
     "users",
@@ -236,6 +237,18 @@ def reset_tenant(conn: Connection, tenant_id: str) -> None:
         conn.execute(text(f"DELETE FROM {table} WHERE {column} = :t"), {"t": tenant_id})  # noqa: S608
 
 
+def clear(url: str) -> int:
+    tenants = load_fixtures()["tenants"]
+    engine = create_engine(url)
+    try:
+        with engine.begin() as conn:
+            for tenant in tenants:
+                reset_tenant(conn, tenant["id"])
+    finally:
+        engine.dispose()
+    return len(tenants)
+
+
 def seed(
     url: str,
     *,
@@ -294,14 +307,21 @@ def seed(
 def main() -> None:
     utf8_console()
     parser = argparse.ArgumentParser(description="Load the NexusCampus demo tenants.")
-    parser.add_argument("--reset", action="store_true", help="delete demo tenants' rows first (dev only)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reset", action="store_true", help="delete demo tenants' rows first (dev only)")
+    mode.add_argument("--clear", action="store_true", help="delete demo tenants' rows and exit (dev only)")
     args = parser.parse_args()
     settings = get_settings()
-    if args.reset and settings.environment != "dev":
-        sys.exit("--reset is only allowed with NEXUS_ENVIRONMENT=dev")
+    if (args.reset or args.clear) and settings.environment != "dev":
+        flag = "--clear" if args.clear else "--reset"
+        sys.exit(f"{flag} is only allowed with NEXUS_ENVIRONMENT=dev")
+    url = settings.migrate_database_url.get_secret_value()
+    if args.clear:
+        print(f"cleared {clear(url)} demo tenants")
+        return
     # Personal columns are sealed through the configured key service (OpenBao in the dev stack, D85).
     vault = HttpVault(settings, httpx2.AsyncClient(timeout=10.0))
-    counts = seed(settings.migrate_database_url.get_secret_value(), reset=args.reset, vault=vault)
+    counts = seed(url, reset=args.reset, vault=vault)
     print("seeded " + ", ".join(f"{n} {t}" for t, n in counts.items()))
 
 
