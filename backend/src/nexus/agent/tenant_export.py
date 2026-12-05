@@ -65,6 +65,11 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ),
     ("learners", "health_flags"): EncryptedField("field_health", "learners.health_flags"),
     ("learners", "sensitive_custom_fields"): EncryptedField("tenant_data", "learners.sensitive_custom_fields"),
+    ("support_goals", "statement"): EncryptedField("field_health", "support_goals.statement"),
+    ("support_goals", "ai_draft_statement"): EncryptedField("field_health", "support_goals.ai_draft_statement"),
+    ("support_accommodations", "details"): EncryptedField("field_health", "support_accommodations.details"),
+    ("support_sessions", "note"): EncryptedField("field_health", "support_sessions.note"),
+    ("support_goal_progress", "note"): EncryptedField("field_health", "support_goal_progress.note"),
 }
 
 

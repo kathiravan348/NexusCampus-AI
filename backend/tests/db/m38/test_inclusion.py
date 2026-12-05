@@ -3,20 +3,30 @@ profile ended, a guardian) with need-to-know visibility, the two staff writes wi
 the institution's date (D103), the module switch, tenant isolation, database checks, grants and no plan text or note
 in logs or audit (NEX-305)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
+from unittest.mock import AsyncMock
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import KeyDestroyed, Vault, key_name
 from nexus.modules.m38 import service as m38_service
+from nexus.modules.m38 import writes as m38_writes
 from nexus.modules.m38.models import (
     SupportAccommodation,
     SupportGoal,
@@ -26,6 +36,7 @@ from nexus.modules.m38.models import (
 )
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
+from tests.db.m13 import test_learner_records as m13
 from tests.fake_keycloak import FakeKeycloak
 
 API = "/api/v1/"
@@ -60,6 +71,7 @@ SS1, SS2, SS_RV = "m38-ss1", "m38-ss2", "m38-ss-rv"
 GP1, GP2, GP5 = "m38-gp1", "m38-gp2", "m38-gp5"
 NEEDS = "PRIVATE_NEEDS autism diagnosis"
 NOTE_TEXT = "PRIVATE_NOTE anxious at drop-off"
+m13_vault = m13.m13_vault
 PLAN_KEYS = {
     "id",
     "tenantId",
@@ -235,7 +247,12 @@ def _seed_people(conn: Any) -> None:
         )
 
 
-def _seed_records(conn: Any) -> None:
+def _seed_records(conn: Any, vault: Vault) -> None:
+    cipher = FieldCipher(vault)
+
+    def seal(field: str, value: str, tenant: str = "ten-ls") -> str:
+        return asyncio.run(cipher.encrypt(key_name(tenant, "field_health"), field, value))
+
     team = [ARJUN_STAFF, TEAM_STAFF, NEW_STAFF, LATER_STAFF, ENDED_STAFF]
     run(
         conn,
@@ -260,10 +277,12 @@ def _seed_records(conn: Any) -> None:
         conn,
         "INSERT INTO support_goals (id, tenant_id, plan_id, area, statement, measure, target_date, outcome_ids, "
         "source, ai_draft_statement, status, approved_by_staff_profile_id, approved_at) VALUES (:id, :t, :p, "
-        "'communication', 'Asks for help with words.', 'Three times a day', '2027-02-01', '{}', :src, :ai, :s, :by, "
+        "'communication', :statement, 'Three times a day', '2027-02-01', '{}', :src, :ai, :s, :by, "
         ":at)",
         [
-            {"id": i, "t": t, "p": p, "src": src, "ai": "AI wording" if src == "ai_draft" else None, "s": s,
+            {"id": i, "t": t, "p": p, "src": src, "s": s,
+             "statement": seal("support_goals.statement", "Asks for help with words.", t),
+             "ai": seal("support_goals.ai_draft_statement", "AI wording", t) if src == "ai_draft" else None,
              "by": by if s != "draft" else None, "at": "2026-09-02T05:00:00Z" if s != "draft" else None}
             for i, t, p, src, s, by in (
                 (G1, "ten-ls", PL1, "manual", "active", ARJUN_STAFF),
@@ -277,11 +296,23 @@ def _seed_records(conn: Any) -> None:
     run(
         conn,
         "INSERT INTO support_accommodations (id, tenant_id, plan_id, category, details, applies_to, "
-        "extra_time_percent, active, start_on, end_on) VALUES (:id, 'ten-ls', :p, :c, 'Quiet corner', 'all', :x, "
+        "extra_time_percent, active, start_on, end_on) VALUES (:id, 'ten-ls', :p, :c, :details, 'all', :x, "
         "true, '2026-09-01', NULL)",
         [
-            {"id": A1, "p": PL1, "c": "extra_time", "x": 25},
-            {"id": A2, "p": PL1, "c": "separate_room", "x": None},
+            {
+                "id": A1,
+                "p": PL1,
+                "c": "extra_time",
+                "x": 25,
+                "details": seal("support_accommodations.details", "Quiet corner"),
+            },
+            {
+                "id": A2,
+                "p": PL1,
+                "c": "separate_room",
+                "x": None,
+                "details": seal("support_accommodations.details", ""),
+            },
         ],
     )
     run(
@@ -289,7 +320,14 @@ def _seed_records(conn: Any) -> None:
         "INSERT INTO support_sessions (id, tenant_id, plan_id, goal_id, date, minutes, delivered_by_staff_profile_id, "
         "note, request_key) VALUES (:id, :t, :p, :g, '2026-11-20', 30, :by, :n, NULL)",
         [
-            {"id": SS1, "t": "ten-ls", "p": PL1, "g": G1, "by": ARJUN_STAFF, "n": NOTE_TEXT},
+            {
+                "id": SS1,
+                "t": "ten-ls",
+                "p": PL1,
+                "g": G1,
+                "by": ARJUN_STAFF,
+                "n": seal("support_sessions.note", NOTE_TEXT),
+            },
             {"id": SS2, "t": "ten-ls", "p": PL1, "g": None, "by": TEAM_STAFF, "n": None},
             {"id": SS_RV, "t": "ten-rv", "p": PL_RV, "g": G_RV, "by": RV_STAFF, "n": None},
         ],
@@ -297,22 +335,28 @@ def _seed_records(conn: Any) -> None:
     run(
         conn,
         "INSERT INTO support_goal_progress (id, tenant_id, goal_id, recorded_on, rating, note, "
-        "recorded_by_staff_profile_id, request_key) VALUES (:id, 'ten-ls', :g, '2026-11-21', :r, NULL, :by, NULL)",
+        "recorded_by_staff_profile_id, request_key) VALUES (:id, 'ten-ls', :g, '2026-11-21', :r, :n, :by, NULL)",
         [
-            {"id": GP1, "g": G1, "r": "emerging", "by": ARJUN_STAFF},
-            {"id": GP2, "g": G3, "r": "achieved", "by": ARJUN_STAFF},
-            {"id": GP5, "g": G5, "r": "not_started", "by": PRIYA_STAFF},
+            {
+                "id": GP1,
+                "g": G1,
+                "r": "emerging",
+                "by": ARJUN_STAFF,
+                "n": seal("support_goal_progress.note", NOTE_TEXT),
+            },
+            {"id": GP2, "g": G3, "r": "achieved", "by": ARJUN_STAFF, "n": None},
+            {"id": GP5, "g": G5, "r": "not_started", "by": PRIYA_STAFF, "n": None},
         ],
     )
 
 
 @pytest.fixture
-def m38(test_db: DbUrls, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
+def m38(test_db: DbUrls, m13_vault: Vault, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     monkeypatch.setattr(m38_service, "_now", lambda: FROZEN)
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _seed_people(conn)
-        _seed_records(conn)
+        _seed_records(conn, m13_vault)
     try:
         yield engine
     finally:
@@ -346,6 +390,61 @@ def audits(engine: Engine, target_id: str) -> list[Any]:
 
 
 PLAN_PATHS = ("", "/goals", "/accommodations", "/sessions", "/progress")
+
+
+def test_reads_unseal_each_column_and_audit_one_event_per_page(
+    client: TestClient, kc: FakeKeycloak, m38: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    with m38.connect() as conn:
+        for table, column in ENCRYPTED_COLUMNS:
+            if table in TABLES:
+                values = conn.scalars(text(f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL")).all()  # noqa: S608
+                assert values and all(value.startswith("v1:") for value in values)
+
+    as_user(client, kc, TEAM)
+    before = len(audits(m38, PL1))
+    goals = items(get(client, f"support-plans/{PL1}/goals", pageSize="2"))
+    assert (goals[0]["statement"], goals[1]["aiDraftStatement"]) == ("Asks for help with words.", "AI wording")
+    details = items(get(client, f"support-plans/{PL1}/accommodations"))
+    assert [row["details"] for row in details] == ["Quiet corner", ""]
+    assert items(get(client, f"support-plans/{PL1}/sessions"))[0]["note"] == NOTE_TEXT
+    assert items(get(client, f"support-plans/{PL1}/progress"))[0]["note"] == NOTE_TEXT
+    assert items(get(client, f"support-plans/{PL1}/sessions", page="2", pageSize="1"))[0]["note"] is None
+    assert items(get(client, f"support-plans/{PL1}/goals", page="3", pageSize="2")) == []
+    trail = audits(m38, PL1)[before:]
+    assert trail == [(f"m38.{thing}.sensitiveRead", "[]") for thing in ("goal", "accommodation", "session", "progress")]
+    for value in ("Asks for help with words.", "AI wording", "Quiet corner", NOTE_TEXT):
+        assert value not in caplog.text
+
+
+@pytest.mark.usefixtures("m38")
+def test_destroyed_health_key_blocks_page_reads_and_cached_replay(
+    client: TestClient, kc: FakeKeycloak, m13_vault: Vault, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    as_user(client, kc, TEAM)
+    assert session(client, PL1, SESSION, "key-destroyed").status_code == 201
+    monkeypatch.setattr(m13_vault, "unwrap", AsyncMock(side_effect=KeyDestroyed))
+    cast(FastAPI, client.app).state.field_cipher.forget(key_name("ten-ls", "field_health"))
+    for path in PLAN_PATHS[1:]:
+        res = get(client, f"support-plans/{PL1}{path}")
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        assert NOTE_TEXT not in res.text
+    replay = session(client, PL1, SESSION, "key-destroyed")
+    assert replay.status_code == 500 and NOTE_TEXT not in replay.text
+
+
+def test_seal_migration_refuses_existing_plaintext(m38: Engine) -> None:
+    migration = import_module("migrations.versions.0064_seal_inclusion")
+    with m38.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        conn.execute(text("UPDATE support_goals SET statement = 'Plain fixture' WHERE id = :id"), {"id": G1})
+        with (
+            pytest.raises(DBAPIError, match=r"Plaintext in support_goals\.statement.*nexus-seed --clear"),
+            conn.begin_nested(),
+        ):
+            migration.upgrade()
+        txn.rollback()
 
 
 @pytest.mark.usefixtures("m38")
@@ -478,8 +577,13 @@ def test_record_a_session_order_of_checks_replay_and_institution_date(
     assert set(row) == SESSION_KEYS
     assert (row["planId"], row["goalId"], row["date"], row["minutes"]) == (PL1, G1, "2026-12-03", 30)
     assert (row["deliveredByStaffProfileId"], row["note"]) == (NEW_STAFF, NOTE_TEXT)
-    assert session(client, PL1, SESSION, "k-new").json() == row  # the guard's stored response inside the key window
+    immediate = session(client, PL1, SESSION, "k-new")
+    assert immediate.status_code == 201 and immediate.headers["Idempotent-Replay"] == "true" and immediate.json() == row
+    assert session(client, PL1, {**SESSION, "minutes": 45}, "k-new").status_code == 409
     with m38.begin() as conn:
+        assert conn.scalar(
+            text("SELECT response IS NULL OR response = 'null'::jsonb FROM idempotency_keys WHERE key = 'k-new'")
+        )
         conn.execute(text("DELETE FROM idempotency_keys WHERE user_id = 'usr-m38-new'"))
     replay = session(client, PL1, {**SESSION, "minutes": 45, "note": None}, "k-new")  # after the key window
     assert replay.status_code == 200 and replay.json() == row
@@ -487,10 +591,10 @@ def test_record_a_session_order_of_checks_replay_and_institution_date(
 
     with m38.connect() as conn:
         stored = conn.execute(
-            text("SELECT count(*), max(request_key) FROM support_sessions WHERE plan_id = :p AND request_key = :k"),
+            text("SELECT count(*), max(note) FROM support_sessions WHERE plan_id = :p AND request_key = :k"),
             {"p": PL1, "k": "k-new"},
         ).one()
-    assert tuple(stored) == (1, "k-new")
+    assert stored[0] == 1 and stored[1].startswith("v1:") and NOTE_TEXT not in stored[1]
     trail = audits(m38, row["id"])
     assert len(trail) == 1 and trail[0][0] == "m38.session.recorded"
     assert '"note"' in trail[0][1] and NOTE_TEXT not in trail[0][1] and NEEDS not in trail[0][1]
@@ -543,7 +647,12 @@ def test_record_goal_progress_order_of_checks_and_replay(
         "progressing",
         TEAM_STAFF,
     )
+    assert row["note"] == NOTE_TEXT
+    immediate = rate(client, PL1, G1, PROGRESS, "k-rate")
+    assert immediate.status_code == 201 and immediate.json() == row
     with m38.begin() as conn:
+        stored = conn.scalar(text("SELECT note FROM support_goal_progress WHERE id = :id"), {"id": row["id"]})
+        assert stored.startswith("v1:") and NOTE_TEXT not in stored
         conn.execute(text("DELETE FROM idempotency_keys WHERE user_id = 'usr-m38-team'"))
     replay = rate(client, PL1, G1, {**PROGRESS, "rating": "achieved"}, "k-rate")
     assert replay.status_code == 200 and replay.json() == row
@@ -561,17 +670,21 @@ def test_a_concurrent_session_with_the_same_key_answers_as_a_replay(
     as_user(client, kc, ARJUN)
     first = session(client, PL1, SESSION, "k-first")
     assert first.status_code == 201, first.text
+    with monkeypatch.context() as patch:
+        patch.setattr(m38_writes, "_stored_session", AsyncMock(return_value=None))
+        unavailable = session(client, PL1, SESSION, "k-first")
+        assert unavailable.status_code == 409 and NOTE_TEXT not in unavailable.text
     with m38.begin() as conn:
         conn.execute(text("DELETE FROM idempotency_keys WHERE user_id = 'usr-ls-arjun'"))
     lookups: list[str] = []
-    stored = m38_service._stored_session
+    stored = m38_writes._stored_session
 
     async def missed_once(auth: Any, w: Any) -> Any:
         # The second request's replay lookup runs before the first one committed: it sees nothing.
         lookups.append(w.key)
         return None if len(lookups) == 1 else await stored(auth, w)
 
-    monkeypatch.setattr(m38_service, "_stored_session", missed_once)
+    monkeypatch.setattr(m38_writes, "_stored_session", missed_once)
     second = session(client, PL1, {**SESSION, "note": None}, "k-first")
     assert second.status_code == 200 and second.json() == first.json()
     assert lookups == ["k-first", "k-first"]  # the unique key refused the insert; the stored session is returned
@@ -608,12 +721,17 @@ def test_db_checks_grants_and_isolation(m38: Engine, test_db: DbUrls) -> None:
         "UPDATE support_plans SET learner_id = 'm38-l-oliver' WHERE id = 'm38-pl1'",  # another tenant's learner
         "UPDATE support_goals SET status = 'active' WHERE id = 'm38-g2'",  # leaves draft without approval
         "UPDATE support_goals SET ai_draft_statement = NULL WHERE id = 'm38-g2'",
+        "UPDATE support_goals SET statement = 'Plain fixture' WHERE id = 'm38-g1'",
+        "UPDATE support_goals SET ai_draft_statement = 'Plain fixture' WHERE id = 'm38-g2'",
         "UPDATE support_goals SET outcome_ids = ARRAY['o', 'o'] WHERE id = 'm38-g1'",
         "UPDATE support_accommodations SET extra_time_percent = NULL WHERE id = 'm38-a1'",
         "UPDATE support_accommodations SET extra_time_percent = 10 WHERE id = 'm38-a2'",
+        "UPDATE support_accommodations SET details = 'Plain fixture' WHERE id = 'm38-a1'",
         "UPDATE support_sessions SET minutes = 0 WHERE id = 'm38-ss1'",
+        "UPDATE support_sessions SET note = 'Plain fixture' WHERE id = 'm38-ss1'",
         "UPDATE support_sessions SET goal_id = 'm38-g5' WHERE id = 'm38-ss1'",  # another plan's goal
         "UPDATE support_goal_progress SET rating = 'great' WHERE id = 'm38-gp1'",
+        "UPDATE support_goal_progress SET note = 'Plain fixture' WHERE id = 'm38-gp1'",
     ):
         with pytest.raises(IntegrityError), m38.begin() as conn:
             conn.execute(text(sql))

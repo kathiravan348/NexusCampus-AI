@@ -4,10 +4,11 @@ Any guarded unsafe request (`core/permissions.require`) may carry `Idempotency-K
 
 1. In the request's own tenant transaction the guard claims the key (row with `status_code = 0`). The claim commits
    with the write, or rolls back with it — a failed write can be retried with the same key.
-2. `IdempotencyRecorder` (middleware) stores the 2xx response on the claimed row after the transaction committed.
-3. A replay with the same key and the same request (method, path, query, body bytes) gets the stored response; the
-   write is not applied again (no second audit row). Same key, other request → `409 conflict`; a replay while the
-   first is still running → `409 conflict` (retry later). Keys expire after 24 h.
+2. `IdempotencyRecorder` (middleware) stores the 2xx status and response on the claimed row after commit.
+   Handlers with their own durable replay record can opt out of storing the response body.
+3. A replay with the same key and request (method, path, query, body bytes) returns the original result. With
+   handler replay the endpoint rechecks access and reads the durable record. Same key, other request or first
+   request still running → `409 conflict`. Keys expire after 24 h.
 """
 
 import hashlib
@@ -36,6 +37,7 @@ UNSAFE = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 class Claim:
     tenant_id: str
     key: str
+    replay_from_handler: bool = False
 
 
 class Replay(Exception):
@@ -68,7 +70,9 @@ async def request_hash(request: Request) -> str:
     return digest.hexdigest()
 
 
-async def claim(session: AsyncSession, request: Request, tenant_id: str, user_id: str) -> None:
+async def claim(
+    session: AsyncSession, request: Request, tenant_id: str, user_id: str, *, replay_from_handler: bool = False
+) -> None:
     """Called by the guard inside the request transaction; raises `Replay` or `409` for a used key."""
     key = request.headers.get(HEADER)
     if key is None or request.method not in UNSAFE:
@@ -87,25 +91,41 @@ async def claim(session: AsyncSession, request: Request, tenant_id: str, user_id
         {"t": tenant_id, "k": key, "u": user_id, "h": digest},
     )
     if getattr(claimed, "rowcount", 0) == 1:
-        request.state.idempotency = Claim(tenant_id, key)
+        request.state.idempotency = Claim(tenant_id, key, replay_from_handler)
         return
     row = (
         await session.execute(
-            text("SELECT request_hash, status_code, response FROM idempotency_keys WHERE key = :k"), {"k": key}
+            text("SELECT user_id, request_hash, status_code, response FROM idempotency_keys WHERE key = :k"),
+            {"k": key},
         )
     ).one()
-    if row.request_hash != digest:
+    if row.request_hash != digest or (replay_from_handler and row.user_id != user_id):
         raise _conflict("This Idempotency-Key was used for a different request")
     if row.status_code == 0:
         raise _conflict("The first request with this Idempotency-Key is still running; retry shortly")
+    if replay_from_handler:
+        # The endpoint rechecks access and reconstructs the response from its own replay record.
+        request.state.idempotent_status = int(row.status_code)
+        return
     raise Replay(int(row.status_code), row.response)
+
+
+def replay_status(request: Request) -> int | None:
+    status: int | None = getattr(request.state, "idempotent_status", None)
+    return status
+
+
+def answer_replay(response: Response, status: int | None) -> None:
+    response.status_code = status if status is not None else 200
+    if status is not None:
+        response.headers["Idempotent-Replay"] = "true"
 
 
 async def _finish(request: Request, claim: Claim, status_code: int, body: bytes) -> None:
     settings = request.app.state.settings
     async with tenant_transaction(db.sessionmaker(), TenantContext(claim.tenant_id), settings) as session:
         if 200 <= status_code < 300:
-            stored = json.loads(body) if body else None
+            stored = json.loads(body) if body and not claim.replay_from_handler else None
             await session.execute(
                 text("UPDATE idempotency_keys SET status_code = :s, response = CAST(:r AS jsonb) WHERE key = :k"),
                 {"s": status_code, "r": json.dumps(stored), "k": claim.key},
