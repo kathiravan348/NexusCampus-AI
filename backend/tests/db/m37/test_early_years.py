@@ -3,19 +3,27 @@ unshared entries, unsent summaries and other children's ids hidden from families
 only, the offline diary-entry write with its order of checks, `clientId` replay and the institution's date (D103), the
 module switch, tenant isolation, database checks, grants and no note text in logs or audit (NEX-288)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m37 import service as m37_service
 from nexus.modules.m37.models import (
     DaySummary,
@@ -54,6 +62,15 @@ S1, S2, S3, S_RV = "m37-s1", "m37-s2", "m37-s3", "m37-s-rv"
 CG_A, CG_B, CG_RV = "m37-cg-a", "m37-cg-b", "m37-cg-rv"
 OUT1, OUT2, OUT_RV = "m37-out-1", "m37-out-2", "m37-out-rv"
 NOTE_TEXT = "PRIVATE_NOTE upset after lunch"
+OBS_TEXT = "Built a tower together."
+SUMMARY_TEXT = "A calm day with lunch and play."
+REFUSED_TEXT = "Not on the list"
+SEALED_COLS = (
+    ("diary_entries", "note"),
+    ("observations", "text"),
+    ("day_summaries", "text"),
+    ("pickup_checks", "refused_reason"),
+)
 NEW_CLIENT = "6f1c2b4a-8d3e-4f5a-9b6c-7d8e9f0a1b2c"
 DIARY_KEYS = {
     "id",
@@ -262,7 +279,14 @@ def _seed_people(conn: Any) -> None:
         )
 
 
-def _seed_records(conn: Any) -> None:
+def _seed_records(conn: Any, vault: Vault) -> None:
+    cipher = FieldCipher(vault)
+
+    def seal(field: str, value: str | None, tenant: str = "ten-ls") -> str | None:
+        if value is None:
+            return None
+        return asyncio.run(cipher.encrypt(key_name(tenant, "tenant_data"), field, value))
+
     for tenant, ins, year, groups in (
         ("ten-ls", "ins-ls", "cal-ls-2026", (CG_A, CG_B)),
         ("ten-rv", "ins-rv", "cal-rv-2026", (CG_RV,)),
@@ -302,7 +326,17 @@ def _seed_records(conn: Any) -> None:
         "request_key) VALUES (:id, :t, :c, NULL, :l, :k, '2026-12-01T05:00:00Z', :a, NULL, NULL, :n, :sh, "
         "'2026-12-01', :by, '2026-12-01T05:01:00Z', NULL)",
         [
-            {"id": i, "t": t, "c": uid(n), "l": lrn, "k": k, "a": a, "n": note, "sh": sh, "by": by}
+            {
+                "id": i,
+                "t": t,
+                "c": uid(n),
+                "l": lrn,
+                "k": k,
+                "a": a,
+                "n": seal("diary_entries.note", note, t),
+                "sh": sh,
+                "by": by,
+            }
             for n, (i, t, lrn, k, a, note, sh, by) in enumerate(
                 (
                     (D1, "ten-ls", ROHAN_L, "meal", "most", None, True, ARJUN_STAFF),
@@ -320,10 +354,19 @@ def _seed_records(conn: Any) -> None:
         "INSERT INTO observations (id, tenant_id, learner_ids, observed_at, text, milestone_outcome_ids, "
         "ai_suggested_outcome_ids, media_item_ids, shared_with_family, client_id, device_id, "
         "recorded_by_staff_profile_id, created_at, updated_at) VALUES (:id, :t, :l, '2026-12-01T06:00:00Z', "
-        "'Built a tower together.', :m, '{}', '{}', :sh, :c, NULL, :by, '2026-12-01T06:05:00Z', "
+        ":txt, :m, '{}', '{}', :sh, :c, NULL, :by, '2026-12-01T06:05:00Z', "
         "'2026-12-01T06:05:00Z')",
         [
-            {"id": i, "t": t, "l": lrn, "m": m, "sh": sh, "c": uid(n), "by": by}
+            {
+                "id": i,
+                "t": t,
+                "l": lrn,
+                "txt": seal("observations.text", OBS_TEXT, t),
+                "m": m,
+                "sh": sh,
+                "c": uid(n),
+                "by": by,
+            }
             for n, (i, t, lrn, m, sh, by) in enumerate(
                 (
                     (O1, "ten-ls", [ROHAN_L, ANAYA_L], [OUT1], True, ARJUN_STAFF),
@@ -358,7 +401,8 @@ def _seed_records(conn: Any) -> None:
             {"id": P1, "t": "ten-ls", "l": ROHAN_L, "d": "2026-12-01", "ck": "guardian", "ref": "grl-ls-rohan",
              "out": "released", "why": None, "c": uid(21), "by": ARJUN_STAFF},
             {"id": P2, "t": "ten-ls", "l": ANAYA_L, "d": "2026-12-02", "ck": "transport", "ref": None,
-             "out": "refused", "why": "Not on the list", "c": uid(22), "by": ARJUN_STAFF},
+             "out": "refused", "why": seal("pickup_checks.refused_reason", REFUSED_TEXT, "ten-ls"), "c": uid(22),
+             "by": ARJUN_STAFF},
             {"id": P_RV, "t": "ten-rv", "l": OLIVER_L, "d": "2026-12-01", "ck": "staff", "ref": None,
              "out": "released", "why": None, "c": uid(23), "by": RV_STAFF},
         ],
@@ -379,10 +423,10 @@ def _seed_records(conn: Any) -> None:
         conn,
         "INSERT INTO day_summaries (id, tenant_id, learner_id, date, ai_generated, tier, locale, text, sources, "
         "status, sent_by_staff_profile_id, sent_at) VALUES (:id, :t, :l, '2026-12-01', true, 'fast', 'en-IN', "
-        "'A calm day with lunch and play.', CAST(:src AS jsonb), :st, :by, :at)",
+        ":txt, CAST(:src AS jsonb), :st, :by, :at)",
         [
-            {"id": i, "t": t, "l": lrn, "src": source, "st": st, "by": by if st == "sent" else None,
-             "at": "2026-12-01T12:00:00Z" if st == "sent" else None}
+            {"id": i, "t": t, "l": lrn, "txt": seal("day_summaries.text", SUMMARY_TEXT, t), "src": source, "st": st,
+             "by": by if st == "sent" else None, "at": "2026-12-01T12:00:00Z" if st == "sent" else None}
             for i, t, lrn, st, by in (
                 (S1, "ten-ls", ROHAN_L, "sent", ARJUN_STAFF),
                 (S2, "ten-ls", ROHAN_L, "draft", None),
@@ -394,12 +438,13 @@ def _seed_records(conn: Any) -> None:
 
 
 @pytest.fixture
-def m37(test_db: DbUrls, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
+def m37(test_db: DbUrls, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     monkeypatch.setattr(m37_service, "_now", lambda: FROZEN)
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _seed_people(conn)
-        _seed_records(conn)
+        _seed_records(conn, vault)
     try:
         yield engine
     finally:
@@ -434,6 +479,95 @@ def audits(engine: Engine, target_id: str) -> list[Any]:
                 {"id": target_id},
             )
         )
+
+
+def test_reads_unseal_columns_and_audit_sensitive_pages(
+    client: TestClient, kc: FakeKeycloak, m37: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    for pair in SEALED_COLS:
+        assert ENCRYPTED_COLUMNS[pair].purpose == "tenant_data"
+        assert ENCRYPTED_COLUMNS[pair].field == ".".join(pair)
+    with m37.connect() as conn:
+        for table, column in SEALED_COLS:
+            values = conn.scalars(text(f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL")).all()  # noqa: S608
+            assert values and all(v.startswith("v1:") for v in values), (table, column)
+            for plain in (NOTE_TEXT, "Painted", OBS_TEXT, SUMMARY_TEXT, REFUSED_TEXT):
+                assert all(plain not in v for v in values)
+
+    as_user(client, kc)
+    with m37.connect() as conn:
+        before_obs = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm37.observation.sensitiveRead'")) or 0
+        )
+        before_sum = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm37.daySummary.sensitiveRead'")) or 0
+        )
+    assert items(get(client, "observations"))[0]["text"] == OBS_TEXT
+    assert items(get(client, "observations", learnerId=ROHAN_L))[0]["text"] == OBS_TEXT
+    assert items(get(client, "observations", page="3", pageSize="2")) == []
+    assert items(get(client, "day-summaries"))[0]["text"] == SUMMARY_TEXT
+    assert items(get(client, "day-summaries", learnerId=ROHAN_L))[0]["text"] == SUMMARY_TEXT
+    assert items(get(client, "day-summaries", page="3", pageSize="2")) == []
+    assert items(get(client, "pickup-checks"))[1]["refusedReason"] == REFUSED_TEXT
+    with m37.connect() as conn:
+        obs_events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm37.observation.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before_obs:]
+        sum_events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm37.daySummary.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before_sum:]
+    assert [tuple(r) for r in obs_events] == [
+        ("observation", "observationList", "[]"),
+        ("observation", ROHAN_L, "[]"),
+    ]
+    assert [tuple(r) for r in sum_events] == [
+        ("daySummary", "daySummaryList", "[]"),
+        ("daySummary", ROHAN_L, "[]"),
+    ]
+    for plain in (NOTE_TEXT, "Painted", OBS_TEXT, SUMMARY_TEXT, REFUSED_TEXT):
+        assert plain not in caplog.text
+
+
+@pytest.mark.usefixtures("m37")
+def test_destroyed_key_blocks_sealed_reads(client: TestClient, kc: FakeKeycloak) -> None:
+    as_user(client, kc)
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+    for path in ("diary-entries", "observations", "day-summaries", "pickup-checks"):
+        res = get(client, path)
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal", path
+        for plain in (NOTE_TEXT, OBS_TEXT, SUMMARY_TEXT, REFUSED_TEXT):
+            assert plain not in res.text
+
+
+def test_seal_migration_refuses_existing_plaintext(m37: Engine) -> None:
+    migration = import_module("migrations.versions.0066_seal_early_years")
+    with m37.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        for table, column, row_id in (
+            ("diary_entries", "note", D2),
+            ("observations", "text", O1),
+            ("day_summaries", "text", S1),
+            ("pickup_checks", "refused_reason", P2),
+        ):
+            with conn.begin_nested() as sp:
+                conn.execute(text(f"UPDATE {table} SET {column} = 'Plain fixture' WHERE id = :id"), {"id": row_id})  # noqa: S608
+                with (
+                    pytest.raises(DBAPIError, match=rf"Plaintext in {table}\.{column}.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+        txn.rollback()
 
 
 @pytest.mark.usefixtures("m37")
@@ -485,14 +619,19 @@ def test_staff_read_every_learner_with_filters_and_paging(client: TestClient, kc
 def test_families_see_only_their_own_children_and_what_is_shared(client: TestClient, kc: FakeKeycloak) -> None:
     as_user(client, kc, SUNITA)  # guardian of Rohan and Ishaan
     assert ids(get(client, "diary-entries")) == [D1, D3]  # Rohan's unshared note is hidden
+    assert [row["note"] for row in items(get(client, "diary-entries"))] == [None, "Painted"]
     assert ids(get(client, "diary-entries", learnerId=ROHAN_L)) == [D1]
     for learner in (ANAYA_L, KAVYA_L, OLIVER_L, "missing"):
         for path in ("diary-entries", "observations", "milestone-progress", "day-summaries"):
             assert get(client, path, learnerId=learner).status_code == 404, (path, learner)
     obs = items(get(client, "observations"))
-    assert [(row["id"], row["learnerIds"]) for row in obs] == [(O1, [ROHAN_L])]  # Anaya's id removed, O3 unshared
+    assert [(row["id"], row["learnerIds"], row["text"]) for row in obs] == [
+        (O1, [ROHAN_L], OBS_TEXT)
+    ]  # Anaya's id removed, O3 unshared
     assert [r["learnerId"] for r in items(get(client, "milestone-progress"))] == [ROHAN_L]
-    assert ids(get(client, "day-summaries")) == [S1]  # the draft is not sent yet
+    assert [(row["id"], row["text"]) for row in items(get(client, "day-summaries"))] == [
+        (S1, SUMMARY_TEXT)
+    ]  # the draft is not sent yet
     for path in ("pickup-checks", "ratio-snapshots"):
         res = get(client, path)
         assert res.status_code == 403 and res.json()["error"]["code"] == "forbidden", path
@@ -569,9 +708,10 @@ def test_record_order_of_checks_replay_and_institution_date(
 
     with m37.connect() as conn:
         stored = conn.execute(
-            text("SELECT count(*), max(request_key) FROM diary_entries WHERE client_id = :c"), {"c": NEW_CLIENT}
+            text("SELECT count(*), max(request_key), max(note) FROM diary_entries WHERE client_id = :c"),
+            {"c": NEW_CLIENT},
         ).one()
-    assert tuple(stored) == (1, "k-new")
+    assert stored[0] == 1 and stored[1] == "k-new" and stored[2].startswith("v1:") and NOTE_TEXT not in stored[2]
     trail = audits(m37, entry["id"])
     assert len(trail) == 1 and trail[0][0] == "m37.diary.recorded"
     assert '"note"' in trail[0][1] and NOTE_TEXT not in trail[0][1] and '"amount"' not in trail[0][1]
@@ -635,8 +775,9 @@ def test_db_checks_grants_and_isolation(m37: Engine, test_db: DbUrls) -> None:
         "UPDATE diary_entries SET nappy_state = 'wet' WHERE id = 'm37-d4'",  # not a nappy change
         "UPDATE diary_entries SET client_id = 'not-a-uuid' WHERE id = 'm37-d1'",
         "UPDATE diary_entries SET client_id = '00000000-0000-4000-8000-000000000002' WHERE id = 'm37-d1'",
-        "UPDATE diary_entries SET note = ' padded ' WHERE id = 'm37-d2'",
+        "UPDATE diary_entries SET note = 'Plain fixture' WHERE id = 'm37-d2'",
         "UPDATE diary_entries SET learner_id = 'm37-l-oliver' WHERE id = 'm37-d1'",  # another tenant's learner
+        "UPDATE observations SET text = 'Plain fixture' WHERE id = 'm37-o1'",
         "UPDATE observations SET learner_ids = '{}' WHERE id = 'm37-o2'",
         "UPDATE observations SET learner_ids = ARRAY['m37-l-anaya', 'm37-l-anaya'] WHERE id = 'm37-o2'",
         "UPDATE milestone_progress SET achieved_on = NULL WHERE id = 'm37-mp-1'",
@@ -644,8 +785,10 @@ def test_db_checks_grants_and_isolation(m37: Engine, test_db: DbUrls) -> None:
         "UPDATE milestone_progress SET learner_id = 'm37-l-rohan', outcome_id = 'm37-out-1' WHERE id = 'm37-mp-2'",
         "UPDATE pickup_checks SET collector_ref_id = NULL WHERE id = 'm37-p1'",  # a guardian without a reference
         "UPDATE pickup_checks SET refused_reason = NULL WHERE id = 'm37-p2'",
+        "UPDATE pickup_checks SET refused_reason = 'Plain fixture' WHERE id = 'm37-p2'",
         "UPDATE ratio_snapshots SET within_ratio = true WHERE id = 'm37-r2'",
         "UPDATE ratio_snapshots SET max_children_per_staff = 31 WHERE id = 'm37-r1'",
+        "UPDATE day_summaries SET text = 'Plain fixture' WHERE id = 'm37-s1'",
         "UPDATE day_summaries SET ai_generated = false WHERE id = 'm37-s1'",
         "UPDATE day_summaries SET status = 'sent' WHERE id = 'm37-s2'",  # without a person and time
         "UPDATE day_summaries SET sources = '[]' WHERE id = 'm37-s1'",

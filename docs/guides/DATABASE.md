@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-05 (Stage 4 build through sealed replay responses and idempotency key purge, NEX-341) · Migrations: product `0065_idempotency_purge`, Nexus Control
+> State as of: 2026-12-05 (Stage 4 build through M37 early-years sealing, NEX-337) · Migrations: product `0066_seal_early_years`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -548,22 +548,24 @@ The application role has `SELECT` on all four tables, `INSERT` on `live_sessions
 `published_by_staff_profile_id`, `published_at` and `publish_key` on `live_summaries` only; nothing is deleted by the
 API. Joins, recordings and summaries are written by later tasks (provider integration, recording jobs, M11 gateway).
 
-## Early years (M37 — `0050_early_years`)
+## Early years (M37 — `0050_early_years`, `0066_seal_early_years`)
 
 Every M37 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`learners`, `outcomes`, `class_groups`, `role_profiles`). No column holds medication or health data (M61) or biometric
-data: a pickup is always confirmed by a person. Notes and observation texts are personal data and are never logged or
-audited. Offline captures (diary entries, observations, pickup checks) carry `client_id` (a UUID, unique per tenant),
-`device_id` (1–128 or empty) and `recorded_by_staff_profile_id`.
+data: a pickup is always confirmed by a person. Notes, observations, day summaries and pickup refusal reasons are
+personal data sealed under the tenant's `tenant_data` key with validated `v1:` ciphertext CHECKs (never logged or
+audited; plaintext trimming and length limits live in the API schemas). Offline captures (diary entries, observations,
+pickup checks) carry `client_id` (a UUID, unique per tenant), `device_id` (1–128 or empty) and
+`recorded_by_staff_profile_id`.
 
 | Table | Columns and constraints |
 |---|---|
-| `diary_entries` | `id`, learner, `kind` (`meal`, `drink`, `nap`, `nappy`, `toilet`, `activity`, `note`), `occurred_at`, `amount` (`none`, `some`, `most`, `all`; set exactly for meals and drinks), `nap_ended_at` (set exactly for naps, after `occurred_at`), `nappy_state` (`wet`, `dirty`, `dry`; set exactly for nappy changes), `note` (trimmed, ≤ 500), `shared_with_family`, `date` (the institution's calendar day of `occurred_at`), `created_at`, offline columns; server-only `request_key` (1–255, the `Idempotency-Key` it was recorded with). Indexed by learner and date. |
-| `observations` | `id`, `learner_ids` (1–10 distinct), `observed_at`, `text` (trimmed, 1–4,000), `milestone_outcome_ids`, `ai_suggested_outcome_ids`, `media_item_ids` (each ≤ 10 distinct), `shared_with_family`, `created_at`, `updated_at >= created_at`, offline columns. GIN index on `learner_ids`. |
+| `diary_entries` | `id`, learner, `kind` (`meal`, `drink`, `nap`, `nappy`, `toilet`, `activity`, `note`), `occurred_at`, `amount` (`none`, `some`, `most`, `all`; set exactly for meals and drinks), `nap_ended_at` (set exactly for naps, after `occurred_at`), `nappy_state` (`wet`, `dirty`, `dry`; set exactly for nappy changes), `note` (sealed `tenant_data` ciphertext, plaintext trimmed ≤ 500), `shared_with_family`, `date` (the institution's calendar day of `occurred_at`), `created_at`, offline columns; server-only `request_key` (1–255, the `Idempotency-Key` it was recorded with). Indexed by learner and date. |
+| `observations` | `id`, `learner_ids` (1–10 distinct), `observed_at`, `text` (sealed `tenant_data` ciphertext, plaintext trimmed 1–4,000), `milestone_outcome_ids`, `ai_suggested_outcome_ids`, `media_item_ids` (each ≤ 10 distinct), `shared_with_family`, `created_at`, `updated_at >= created_at`, offline columns. GIN index on `learner_ids`. |
 | `milestone_progress` | Server-only `id`, learner, outcome (one row per learner and outcome), `status` (`not_yet`, `emerging`, `achieved`), `achieved_on` (set exactly when achieved), `evidence_observation_ids` (≤ 20 distinct), `assessed_by_staff_profile_id`, `updated_at`. |
-| `pickup_checks` | `id`, learner, `date`, `kind` (`drop_off`, `pick_up`), `at`, `collector_kind` (`guardian`, `authorised_person`, `staff`, `transport`), `collector_ref_id` (set exactly for guardians and authorised people), `verification` (`photo_id`, `password`, `known_to_staff`, `pin`), `outcome` (`released`, `refused`), `refused_reason` (restricted; trimmed, 1–300, set exactly when refused), offline columns. Indexed by learner and date. |
+| `pickup_checks` | `id`, learner, `date`, `kind` (`drop_off`, `pick_up`), `at`, `collector_kind` (`guardian`, `authorised_person`, `staff`, `transport`), `collector_ref_id` (set exactly for guardians and authorised people), `verification` (`photo_id`, `password`, `known_to_staff`, `pin`), `outcome` (`released`, `refused`), `refused_reason` (restricted `text`, sealed `tenant_data` ciphertext, set exactly when refused, plaintext trimmed 1–300), offline columns. Indexed by learner and date. |
 | `ratio_snapshots` | Server-only `id`, class group, `at` (one row per group and time), `children_present` ≥ 0, `staff_present` ≥ 0, `max_children_per_staff` (1–30), `within_ratio` (must match the counts). |
-| `day_summaries` | `id`, learner, `date`, `ai_generated` (always true), `tier`, `locale`, `text` (trimmed, 1–3,000), `sources` (JSONB array of 1–20), `status` (`draft`, `sent`), `sent_by_staff_profile_id` and `sent_at` (set exactly when sent). Indexed by learner and date. |
+| `day_summaries` | `id`, learner, `date`, `ai_generated` (always true), `tier`, `locale`, `text` (sealed `tenant_data` ciphertext, plaintext trimmed 1–3,000), `sources` (JSONB array of 1–20), `status` (`draft`, `sent`), `sent_by_staff_profile_id` and `sent_at` (set exactly when sent). Indexed by learner and date. |
 
 The application role has `SELECT` on all six tables and `INSERT` on `diary_entries` only; nothing is updated or
 deleted by the API. Observations, milestones, pickup checks, ratios and day summaries are written by later tasks.

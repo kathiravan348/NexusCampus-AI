@@ -1,5 +1,5 @@
-"""SQLAlchemy mappings for migration 0050_early_years (M37, NEX-288). No medication, health or biometric column
-exists by design; day summaries are always labelled AI."""
+"""SQLAlchemy mappings for migrations 0050_early_years and 0066_seal_early_years (M37, NEX-288, NEX-337). No
+medication, health or biometric column exists by design; day summaries are always labelled AI."""
 
 from datetime import date, datetime
 from typing import Any
@@ -47,6 +47,13 @@ def _offline(table: str) -> tuple[Any, ...]:
     )
 
 
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
+
+
 def _ids() -> Mapped[list[str]]:
     return mapped_column(ARRAY(String(ID_LENGTH)))
 
@@ -87,7 +94,7 @@ class DiaryEntry(EarlyYearsRow, OfflineCapture, Base):
             "(nappy_state IS NULL OR nappy_state IN ('wet', 'dirty', 'dry'))",
             name="nappy_state_valid",
         ),
-        CheckConstraint("note IS NULL OR (note = btrim(note) AND length(note) <= 500)", name="note_valid"),
+        _sealed("note"),
         CheckConstraint("request_key IS NULL OR length(request_key) BETWEEN 1 AND 255", name="request_key_valid"),
         Index("ix_diary_entries_learner_date", "learner_id", "date"),
     )
@@ -113,7 +120,7 @@ class Observation(EarlyYearsRow, OfflineCapture, Base):
         _ref("observations"),
         *_offline("observations"),
         CheckConstraint("cardinality(learner_ids) >= 1 AND m29_ids_valid(learner_ids, 10)", name="learner_ids_valid"),
-        CheckConstraint("text = btrim(text) AND length(text) BETWEEN 1 AND 4000", name="text_valid"),
+        _sealed("text"),
         CheckConstraint("m29_ids_valid(milestone_outcome_ids, 10)", name="milestone_outcome_ids_valid"),
         CheckConstraint("m29_ids_valid(ai_suggested_outcome_ids, 10)", name="ai_suggested_outcome_ids_valid"),
         CheckConstraint("m29_ids_valid(media_item_ids, 10)", name="media_item_ids_valid"),
@@ -172,11 +179,8 @@ class PickupCheck(EarlyYearsRow, OfflineCapture, Base):
         ),
         CheckConstraint("verification IN ('photo_id', 'password', 'known_to_staff', 'pin')", name="verification_valid"),
         CheckConstraint("outcome IN ('released', 'refused')", name="outcome_valid"),
-        CheckConstraint(
-            "(outcome = 'refused') = (refused_reason IS NOT NULL) AND (refused_reason IS NULL OR "
-            "(refused_reason = btrim(refused_reason) AND length(refused_reason) BETWEEN 1 AND 300))",
-            name="refused_reason_valid",
-        ),
+        CheckConstraint("(outcome = 'refused') = (refused_reason IS NOT NULL)", name="refused_reason_valid"),
+        _sealed("refused_reason"),
         Index("ix_pickup_checks_learner_date", "learner_id", "date"),
     )
     learner_id: Mapped[str] = mapped_column(String(ID_LENGTH))
@@ -187,7 +191,7 @@ class PickupCheck(EarlyYearsRow, OfflineCapture, Base):
     collector_ref_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     verification: Mapped[str] = mapped_column(String(16))
     outcome: Mapped[str] = mapped_column(String(16))
-    refused_reason: Mapped[str | None] = mapped_column(String(300))
+    refused_reason: Mapped[str | None] = mapped_column(Text())
 
 
 class RatioSnapshot(EarlyYearsRow, Base):
@@ -224,7 +228,7 @@ class DaySummary(EarlyYearsRow, Base):
         CheckConstraint("ai_generated", name="ai_generated_valid"),
         CheckConstraint(f"tier IN {TIERS}", name="tier_valid"),
         CheckConstraint("length(locale) BETWEEN 2 AND 35", name="locale_valid"),
-        CheckConstraint("text = btrim(text) AND length(text) BETWEEN 1 AND 3000", name="text_valid"),
+        _sealed("text"),
         CheckConstraint(
             "jsonb_typeof(sources) = 'array' AND jsonb_array_length(sources) BETWEEN 1 AND 20", name="sources_valid"
         ),

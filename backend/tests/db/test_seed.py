@@ -4,14 +4,16 @@ import asyncio
 from collections import Counter
 from hashlib import sha256
 from secrets import token_urlsafe
+from typing import cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Connection, create_engine, text
 
 from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.fieldcrypto import FieldCipher
-from nexus.core.vault import FakeVault, Vault, key_name
+from nexus.core.vault import Vault, key_name
 from nexus.seed import demo
 from nexus.seed.demo import load_fixtures, seed
 from nexus.seed.stage3 import STAGE3_TABLES, Row
@@ -151,7 +153,12 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 text(f'SELECT "{column}" FROM {table} WHERE "{column}" IS NOT NULL')  # noqa: S608
             ).all()
             assert all(value.startswith("v1:") for value in values), (table, column)
-            if table.startswith("support_"):
+            if table.startswith("support_") or table in {
+                "diary_entries",
+                "observations",
+                "day_summaries",
+                "pickup_checks",
+            }:
                 assert values, (table, column)
             sealed += len(values)
     assert sealed > 0
@@ -256,7 +263,7 @@ def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]
 
 def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     fixtures = load_fixtures()
-    vault = FakeVault()
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     try:
         seed(test_db.owner_url, vault=vault)

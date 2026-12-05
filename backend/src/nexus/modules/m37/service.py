@@ -9,7 +9,6 @@ Notes and observation texts are never logged or audited."""
 
 import json
 import re
-from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -23,10 +22,12 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.core.vault import key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
@@ -59,6 +60,10 @@ ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 AHEAD = timedelta(minutes=5)
 BACK = timedelta(days=7)
 DIARY_FIELDS = ("learnerId", "kind", "occurredAt", "amount", "napEndedAt", "nappyState", "note", "sharedWithFamily")
+DIARY_NOTE = "diary_entries.note"
+OBSERVATION_TEXT = "observations.text"
+DAY_SUMMARY_TEXT = "day_summaries.text"
+PICKUP_REASON = "pickup_checks.refused_reason"
 
 
 def _forbidden() -> ApiError:
@@ -129,21 +134,38 @@ def _date(value: str | None) -> date | None:
         raise ApiError(400, "invalid_request", "The request is not valid.", details) from None
 
 
-async def _page[Row, Out: Contract](
-    auth: Authorized, statement: Select[Row], page: PageQuery, out: Callable[[Row], Out]
-) -> Page[Out]:
+async def _page_rows[Row](auth: Authorized, statement: Select[Row], page: PageQuery) -> tuple[list[Row], int]:
     db = auth.ctx.db
     total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
-    rows = await db.scalars(statement.limit(page.page_size).offset(page.offset))
-    return Page.of([out(row) for row in rows], total, page)
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    return rows, int(total)
 
 
-def _out[Out: Contract](schema: type[Out]) -> Callable[[object], Out]:
-    return lambda row: schema.model_validate(row, from_attributes=True)
+async def _unseal[Out: Contract](out: type[Out], row: object, cipher: FieldCipher, field: str) -> Out:
+    values = {column: getattr(row, column) for column in out.model_fields}
+    column = field.split(".")[1]
+    try:
+        if values[column] is not None:
+            values[column] = await cipher.decrypt(key_name(values["tenant_id"], "tenant_data"), field, values[column])
+        return out.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the early years record.") from None
+
+
+async def _sensitive_read(auth: Authorized, action: str, target_type: str, target_id: str) -> None:
+    event = AuditInput(
+        action=action,
+        actor_kind="user",
+        actor_id=auth.ctx.user_id,
+        target_type=target_type,
+        target_id=target_id,
+        changes=(),
+    )
+    await record_audit(auth.ctx.db, auth.ctx.tenant, event)
 
 
 async def diary_entries(
-    auth: Authorized, page: PageQuery, learner_id: str | None, day: str | None
+    auth: Authorized, page: PageQuery, learner_id: str | None, day: str | None, cipher: FieldCipher
 ) -> Page[DiaryEntryOut]:
     view = await scope(auth)
     await _check_learner(auth, view, learner_id)
@@ -153,14 +175,17 @@ async def diary_entries(
         statement = statement.where(DiaryEntry.learner_id == learner_id)
     if on is not None:
         statement = statement.where(DiaryEntry.date == on)
-    return await _page(auth, statement.order_by(DiaryEntry.id), page, _out(DiaryEntryOut))
+    rows, total = await _page_rows(auth, statement.order_by(DiaryEntry.id), page)
+    return Page.of([await _unseal(DiaryEntryOut, row, cipher, DIARY_NOTE) for row in rows], total, page)
 
 
 def _ids(values: list[str]) -> ColumnElement[list[str]]:
     return array(values, type_=Observation.learner_ids.type.item_type)
 
 
-async def observations(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[ObservationOut]:
+async def observations(
+    auth: Authorized, page: PageQuery, learner_id: str | None, cipher: FieldCipher
+) -> Page[ObservationOut]:
     view = await scope(auth)
     await _check_learner(auth, view, learner_id)
     statement = select(Observation).where(view.shared(Observation.shared_with_family))
@@ -169,14 +194,16 @@ async def observations(auth: Authorized, page: PageQuery, learner_id: str | None
     if learner_id is not None:
         statement = statement.where(Observation.learner_ids.contains(_ids([learner_id])))
     own = view.learner_ids
-
-    def out(row: Observation) -> ObservationOut:
-        found = ObservationOut.model_validate(row, from_attributes=True)
-        if own is None:
-            return found
-        return found.model_copy(update={"learner_ids": [lid for lid in row.learner_ids if lid in own]})
-
-    return await _page(auth, statement.order_by(Observation.id), page, out)
+    rows, total = await _page_rows(auth, statement.order_by(Observation.id), page)
+    items: list[ObservationOut] = []
+    for row in rows:
+        found = await _unseal(ObservationOut, row, cipher, OBSERVATION_TEXT)
+        if own is not None:
+            found = found.model_copy(update={"learner_ids": [lid for lid in row.learner_ids if lid in own]})
+        items.append(found)
+    if items:
+        await _sensitive_read(auth, "m37.observation.sensitiveRead", "observation", learner_id or "observationList")
+    return Page.of(items, total, page)
 
 
 async def milestone_progress(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[MilestoneProgressOut]:
@@ -185,11 +212,15 @@ async def milestone_progress(auth: Authorized, page: PageQuery, learner_id: str 
     statement = select(MilestoneProgress).where(view.has(MilestoneProgress.learner_id))
     if learner_id is not None:
         statement = statement.where(MilestoneProgress.learner_id == learner_id)
-    statement = statement.order_by(MilestoneProgress.learner_id, MilestoneProgress.outcome_id)
-    return await _page(auth, statement, page, _out(MilestoneProgressOut))
+    rows, total = await _page_rows(
+        auth, statement.order_by(MilestoneProgress.learner_id, MilestoneProgress.outcome_id), page
+    )
+    return Page.of([MilestoneProgressOut.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 
-async def day_summaries(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[DaySummaryOut]:
+async def day_summaries(
+    auth: Authorized, page: PageQuery, learner_id: str | None, cipher: FieldCipher
+) -> Page[DaySummaryOut]:
     view = await scope(auth)
     await _check_learner(auth, view, learner_id)
     statement = select(DaySummary).where(view.has(DaySummary.learner_id))
@@ -197,11 +228,15 @@ async def day_summaries(auth: Authorized, page: PageQuery, learner_id: str | Non
         statement = statement.where(DaySummary.status == "sent")
     if learner_id is not None:
         statement = statement.where(DaySummary.learner_id == learner_id)
-    return await _page(auth, statement.order_by(DaySummary.id), page, _out(DaySummaryOut))
+    rows, total = await _page_rows(auth, statement.order_by(DaySummary.id), page)
+    items = [await _unseal(DaySummaryOut, row, cipher, DAY_SUMMARY_TEXT) for row in rows]
+    if items:
+        await _sensitive_read(auth, "m37.daySummary.sensitiveRead", "daySummary", learner_id or "daySummaryList")
+    return Page.of(items, total, page)
 
 
 async def pickup_checks(
-    auth: Authorized, page: PageQuery, learner_id: str | None, day: str | None
+    auth: Authorized, page: PageQuery, learner_id: str | None, day: str | None, cipher: FieldCipher
 ) -> Page[PickupCheckOut]:
     """Staff only (`m37.pickup.check`): every tenant learner's checks."""
     await _check_learner(auth, Scope(True, None), learner_id)
@@ -211,12 +246,15 @@ async def pickup_checks(
         statement = statement.where(PickupCheck.learner_id == learner_id)
     if on is not None:
         statement = statement.where(PickupCheck.date == on)
-    return await _page(auth, statement.order_by(PickupCheck.id), page, _out(PickupCheckOut))
+    rows, total = await _page_rows(auth, statement.order_by(PickupCheck.id), page)
+    return Page.of([await _unseal(PickupCheckOut, row, cipher, PICKUP_REASON) for row in rows], total, page)
 
 
 async def ratio_snapshots(auth: Authorized, page: PageQuery) -> Page[RatioSnapshotOut]:
-    statement = select(RatioSnapshot).order_by(RatioSnapshot.at, RatioSnapshot.class_group_id)
-    return await _page(auth, statement, page, _out(RatioSnapshotOut))
+    rows, total = await _page_rows(
+        auth, select(RatioSnapshot).order_by(RatioSnapshot.at, RatioSnapshot.class_group_id), page
+    )
+    return Page.of([RatioSnapshotOut.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 
 def parse(body: bytes) -> DiaryEntryIn:
@@ -269,7 +307,13 @@ async def _staff_profile(auth: Authorized, today: date) -> str:
     return profile
 
 
-async def record(auth: Authorized, key: str | None, body: bytes) -> tuple[DiaryEntryOut, bool]:
+async def _seal_note(auth: Authorized, cipher: FieldCipher, note: str | None) -> str | None:
+    if note is None:
+        return None
+    return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), DIARY_NOTE, note)
+
+
+async def record(auth: Authorized, key: str | None, body: bytes, cipher: FieldCipher) -> tuple[DiaryEntryOut, bool]:
     """`recordDiaryEntry`; returns the entry and whether it was created (`201`) or replayed by `clientId` (`200`)."""
     now = _now()
     zone = await _zone(auth)
@@ -277,7 +321,7 @@ async def record(auth: Authorized, key: str | None, body: bytes) -> tuple[DiaryE
     key = require_key(key)
     stored = await _stored(auth, _client_id(body))
     if stored is not None:
-        return DiaryEntryOut.model_validate(stored, from_attributes=True), False
+        return await _unseal(DiaryEntryOut, stored, cipher, DIARY_NOTE), False
     data = parse(body)
     await _check_learner(auth, Scope(True, None), data.learner_id)
     age = now - data.occurred_at
@@ -294,7 +338,7 @@ async def record(auth: Authorized, key: str | None, body: bytes) -> tuple[DiaryE
         amount=data.amount,
         nap_ended_at=data.nap_ended_at,
         nappy_state=data.nappy_state,
-        note=data.note,
+        note=await _seal_note(auth, cipher, data.note),
         shared_with_family=data.shared_with_family,
         date=data.occurred_at.astimezone(zone).date(),
         recorded_by_staff_profile_id=staff,
@@ -311,7 +355,7 @@ async def record(auth: Authorized, key: str | None, body: bytes) -> tuple[DiaryE
         stored = await _stored(auth, data.client_id)
         if stored is None:
             raise
-        return DiaryEntryOut.model_validate(stored, from_attributes=True), False
+        return await _unseal(DiaryEntryOut, stored, cipher, DIARY_NOTE), False
     present = data.model_dump(by_alias=True, exclude_none=True)
     fields = [name for name in DIARY_FIELDS if name in present]  # names only: never the note or other values
     event = AuditInput(
@@ -323,4 +367,4 @@ async def record(auth: Authorized, key: str | None, body: bytes) -> tuple[DiaryE
         changes=changes(*fields, sensitive=["note"]),
     )
     await record_audit(db, auth.ctx.tenant, event)
-    return DiaryEntryOut.model_validate(row, from_attributes=True), True
+    return await _unseal(DiaryEntryOut, row, cipher, DIARY_NOTE), True
