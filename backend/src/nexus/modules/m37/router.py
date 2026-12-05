@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m37 import service
@@ -17,11 +18,13 @@ from nexus.modules.m37.schemas import (
     PickupCheckOut,
     RatioSnapshotOut,
 )
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m37 early years"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M37"), scope="function")]
 Recorder = Annotated[Authorized, Depends(require(service.RECORD, "M37"), scope="function")]
 Pickup = Annotated[Authorized, Depends(require(service.PICKUP, "M37"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 Day = Annotated[str | None, Query(alias="date")]
@@ -29,14 +32,16 @@ Day = Annotated[str | None, Query(alias="date")]
 
 @router.get("/diary-entries")
 async def diary_entries(
-    auth: Reader, page: Paging, learner_id: LearnerId = None, day: Day = None
+    auth: Reader, page: Paging, cipher: Cipher, learner_id: LearnerId = None, day: Day = None
 ) -> Page[DiaryEntryOut]:
-    return await service.diary_entries(auth, page, learner_id, day)
+    return await service.diary_entries(auth, page, learner_id, day, cipher)
 
 
 @router.get("/observations")
-async def observations(auth: Reader, page: Paging, learner_id: LearnerId = None) -> Page[ObservationOut]:
-    return await service.observations(auth, page, learner_id)
+async def observations(
+    auth: Reader, page: Paging, cipher: Cipher, learner_id: LearnerId = None
+) -> Page[ObservationOut]:
+    return await service.observations(auth, page, learner_id, cipher)
 
 
 @router.get("/milestone-progress")
@@ -45,15 +50,17 @@ async def milestone_progress(auth: Reader, page: Paging, learner_id: LearnerId =
 
 
 @router.get("/day-summaries")
-async def day_summaries(auth: Reader, page: Paging, learner_id: LearnerId = None) -> Page[DaySummaryOut]:
-    return await service.day_summaries(auth, page, learner_id)
+async def day_summaries(
+    auth: Reader, page: Paging, cipher: Cipher, learner_id: LearnerId = None
+) -> Page[DaySummaryOut]:
+    return await service.day_summaries(auth, page, learner_id, cipher)
 
 
 @router.get("/pickup-checks")
 async def pickup_checks(
-    auth: Pickup, page: Paging, learner_id: LearnerId = None, day: Day = None
+    auth: Pickup, page: Paging, cipher: Cipher, learner_id: LearnerId = None, day: Day = None
 ) -> Page[PickupCheckOut]:
-    return await service.pickup_checks(auth, page, learner_id, day)
+    return await service.pickup_checks(auth, page, learner_id, day, cipher)
 
 
 @router.get("/ratio-snapshots")
@@ -73,8 +80,8 @@ async def ratio_snapshots(auth: Pickup, page: Paging) -> Page[RatioSnapshotOut]:
         }
     },
 )
-async def record(auth: Recorder, request: Request, response: Response) -> DiaryEntryOut:
-    out, created = await service.record(auth, request.headers.get("Idempotency-Key"), await request.body())
+async def record(auth: Recorder, request: Request, response: Response, cipher: Cipher) -> DiaryEntryOut:
+    out, created = await service.record(auth, request.headers.get("Idempotency-Key"), await request.body(), cipher)
     if not created:
         response.status_code = 200
     return out
