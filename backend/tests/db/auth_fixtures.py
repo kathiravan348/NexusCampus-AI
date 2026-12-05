@@ -1,14 +1,16 @@
 """Shared sign-in fixtures for API tests: a fake Keycloak and an app client on the test database."""
 
 import asyncio
+import os
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 from fastapi.testclient import TestClient
 
-from nexus.core.vault import FakeVault
+from nexus.core.vault import FakeVault, key_name
 from nexus.main import create_app
 from nexus.modules.m02.keycloak_admin import FakeKeycloakAdmin
 from nexus.modules.m02.login_state import MemoryLoginStateStore
@@ -20,6 +22,23 @@ if TYPE_CHECKING:  # conftest imports this module: no runtime import back (impor
     from tests.db.conftest import DbUrls
 
 PRIYA = {"email": "priya.raman@littlesteps.example.edu", "user": "usr-ls-priya", "person": "per-ls-priya"}
+DEMO_TENANTS = ("ten-ls", "ten-rv", "ten-nb", "ten-ax", "ten-hm")
+# Session-stable KEKs matching the session-scoped `test_db`, copied into each test's fresh `FakeVault`.
+_BASE_KEYS: dict[str, bytes] = {
+    key_name(tenant_id, purpose): os.urandom(32)
+    for tenant_id in DEMO_TENANTS
+    for purpose in ("tenant_data", "field_health")
+}
+
+
+def _seeded_vault() -> FakeVault:
+    """In-memory Transit with consistent keys for the five demo tenants seeded into `test_db`."""
+    vault = FakeVault()
+    now = datetime.now(UTC)
+    for name, raw in _BASE_KEYS.items():
+        vault.keys[name] = [raw]
+        vault.created[name] = now
+    return vault
 
 
 @pytest.fixture
@@ -44,7 +63,7 @@ def client(test_db: "DbUrls", kc: FakeKeycloak) -> Iterator[TestClient]:
     app.state.oidc = OidcClient(settings, kc.client())
     app.state.login_states = MemoryLoginStateStore()
     app.state.keycloak_admin = FakeKeycloakAdmin()
-    app.state.vault = FakeVault()
+    app.state.vault = _seeded_vault()
     with TestClient(
         app,
         base_url="https://testserver",  # Secure cookies are only sent back over https

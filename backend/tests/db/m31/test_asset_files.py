@@ -41,13 +41,7 @@ UPLOAD_INPUT = {
 def asset_db(content: Engine) -> Iterator[Engine]:
     yield content
     with content.begin() as conn:
-        conn.execute(
-            text(
-                "DELETE FROM idempotency_keys WHERE response->>'contentAssetId' IN "
-                "(SELECT id FROM content_assets WHERE file_name = :name)"
-            ),
-            {"name": FILE_NAME},
-        )
+        conn.execute(text("DELETE FROM idempotency_keys WHERE tenant_id = :tenant"), {"tenant": TENANT})
         conn.execute(text("DELETE FROM content_assets WHERE file_name = :name"), {"name": FILE_NAME})
 
 
