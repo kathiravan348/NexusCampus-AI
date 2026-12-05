@@ -9,6 +9,8 @@
 > into 2027 (D135); latest checks and e2e run (§1), walkthrough finding (§4). Every Stage 4 task except NEX-302 is done.
 > **Updated 2026-12-05 (Owner items 3–4):** M41 / M42 live proof passes (§5.4). Two new findings block the release:
 > more unsealed free text about learners (V-2, §1) and no object store in the self-hosted Compose bundle (§1, §5.5).
+> Planned (D136, D137): NEX-345–NEX-347 seal the text and seed the missing M41 rows; NEX-344 and NEX-348 add file storage
+> to Compose and Helm. Then item 5 runs; items 2 and 3 carry forward as at Stage 3 (D86).
 
 ## 1. Result at a glance
 

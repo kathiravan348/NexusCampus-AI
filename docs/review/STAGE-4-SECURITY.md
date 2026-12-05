@@ -53,11 +53,12 @@ the first review found; these were missed:
 | M33 online tests | `test_responses.text_answer` | A learner's written answer (like `assignment_submissions.text`, sealed) |
 | M40 test prep | `doubts.text`, `doubt_answers.text`, `parent_reports.teacher_comment` | A learner's question, the answer, a teacher's comment on a learner |
 | M41 session courses | `practice_feedback.feedback`, `practice_feedback.focus_points` | AI feedback on a learner's practice |
-| M46 early warning | `risk_scores.review_note`, `interventions.plan`, `interventions.outcome` | Notes on learners at risk |
+| M46 early warning | `risk_scores.review_note`, `interventions.title`, `interventions.plan`, `interventions.outcome` | Notes on learners at risk |
 | M91 media | `media_items.caption`, `media_items.ai_caption_text`, `portfolio_entries.reflection` | Captions of children's photos, a learner's reflection |
 
 Course content written by staff (catalogue summaries, store and template text, outcomes, lesson plans, question stems)
-is not about a person and stays plain. Until these are sealed, V-2 is not met for Stage 4.
+is not about a person and stays plain. Until these are sealed, V-2 is not met for Stage 4. Planned: NEX-345 (`0070`) and
+NEX-346 (`0071`), D136.
 
 ## Database grants
 
