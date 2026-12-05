@@ -83,6 +83,7 @@ export const CLASS_SESSION = {
   hmScheduled: "css-hm-scheduled",
   hmCancelled: "css-hm-cancelled",
   hmReleased: "css-hm-released",
+  hmSummer: "css-hm-summer",
 } as const;
 
 export const SESSION_BOOKING = {

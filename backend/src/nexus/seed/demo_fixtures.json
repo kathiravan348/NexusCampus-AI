@@ -28050,6 +28050,19 @@
         "liveSessionId": null,
         "capacity": 4,
         "status": "done"
+      },
+      {
+        "id": "css-hm-summer",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "staffProfileId": "rp-hm-priya-staff",
+        "kind": "regular",
+        "startsAt": "2027-07-31T08:00:00Z",
+        "endsAt": "2027-07-31T08:45:00Z",
+        "roomId": null,
+        "liveSessionId": null,
+        "capacity": 4,
+        "status": "scheduled"
       }
     ],
     "sessionBookings": [
@@ -29258,6 +29271,125 @@
           }
         ],
         "createdByStaffProfileId": "rp-rv-amira-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-nb-lab-pulse",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "title": "CS101 Spring Lab Pulse",
+        "kind": "course_feedback",
+        "audience": "learners",
+        "targetClassGroupIds": [
+          "clg-nb-first-year"
+        ],
+        "targetCourseSpaceIds": [
+          "csp-nb-cs101"
+        ],
+        "subjectStaffProfileId": null,
+        "anonymity": "anonymous",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-11-30T08:00:00Z",
+        "closesAt": "2027-05-14T17:00:00Z",
+        "status": "open",
+        "questions": [
+          {
+            "type": "rating",
+            "id": "sqn-nb-pulse-rating",
+            "prompt": "How confident do you feel about this term's lab work?",
+            "required": true,
+            "scaleMax": 5
+          },
+          {
+            "type": "text",
+            "id": "sqn-nb-pulse-notes",
+            "prompt": "What one change would help you most in the labs?",
+            "required": false,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-rv-family-pulse",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "title": "Family Communication Check-in",
+        "kind": "parent",
+        "audience": "guardians",
+        "targetClassGroupIds": [
+          "clg-rv-south-year-five",
+          "clg-rv-north-year-ten"
+        ],
+        "targetCourseSpaceIds": [],
+        "subjectStaffProfileId": null,
+        "anonymity": "anonymous",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-11-30T08:00:00Z",
+        "closesAt": "2027-07-21T17:00:00Z",
+        "status": "open",
+        "questions": [
+          {
+            "type": "single_choice",
+            "id": "sqn-rv-family-slot",
+            "prompt": "When do school updates suit you best?",
+            "required": true,
+            "options": [
+              "Afternoon (16:00)",
+              "Evening (18:00)",
+              "Online call"
+            ]
+          },
+          {
+            "type": "text",
+            "id": "sqn-rv-family-notes",
+            "prompt": "Anything else the school should know about how you hear from us?",
+            "required": false,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z",
+        "resultViewerProfileIds": []
+      },
+      {
+        "id": "srv-rv-staff-spring",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "title": "Spring Term Staff Pulse",
+        "kind": "staff",
+        "audience": "staff",
+        "targetClassGroupIds": [],
+        "targetCourseSpaceIds": [],
+        "subjectStaffProfileId": null,
+        "anonymity": "confidential",
+        "minResponsesToShow": 5,
+        "opensAt": "2026-11-30T08:00:00Z",
+        "closesAt": "2027-07-21T17:00:00Z",
+        "status": "open",
+        "questions": [
+          {
+            "type": "rating",
+            "id": "sqn-rv-spring-workload",
+            "prompt": "How manageable is your workload this term?",
+            "required": true,
+            "scaleMax": 5
+          },
+          {
+            "type": "text",
+            "id": "sqn-rv-spring-notes",
+            "prompt": "What would make next term easier for your team?",
+            "required": false,
+            "maxLength": 500
+          }
+        ],
+        "createdByStaffProfileId": "rp-rv-helen-staff",
         "createdAt": "2026-01-15T09:00:00Z",
         "updatedAt": "2026-08-20T10:30:00Z",
         "resultViewerProfileIds": []

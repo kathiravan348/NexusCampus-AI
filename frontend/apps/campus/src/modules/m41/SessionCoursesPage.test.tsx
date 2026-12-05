@@ -31,8 +31,8 @@ describe("SessionCoursesPage", () => {
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Sessions" }));
     const upcoming = await screen.findByRole("list", { name: "Class sessions" });
-    expect(within(upcoming).getAllByRole("listitem")).toHaveLength(3);
-    expect(within(upcoming).getByText("Scheduled")).toBeInTheDocument();
+    expect(within(upcoming).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(upcoming).getAllByText("Scheduled")).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Past" }));
     const makeUp = (await screen.findByText("Make-up")).closest("li")!;
     fireEvent.click(within(makeUp).getByRole("button", { name: "Open" }));

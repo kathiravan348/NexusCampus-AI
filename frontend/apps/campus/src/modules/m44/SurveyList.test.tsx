@@ -30,11 +30,12 @@ describe("SurveyList", () => {
     const onOpen = vi.fn();
     mount(onOpen);
     const list = await screen.findByRole("list", { name: "Surveys" });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
-    expect(within(list).getByText("Answered")).toBeInTheDocument();
-    expect(within(list).getByText("For staff")).toBeInTheDocument();
-    expect(within(list).getByText(/^Open .+ to .+/)).toBeInTheDocument();
-    fireEvent.click(within(list).getByRole("button", { name: "Open" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
+    const autumn = within(list).getByText("Autumn Term Staff Workload Pulse").closest("li")!;
+    expect(within(autumn).getByText("Answered")).toBeInTheDocument();
+    expect(within(autumn).getByText("For staff")).toBeInTheDocument();
+    expect(within(autumn).getByText(/^Open .+ to .+/)).toBeInTheDocument();
+    fireEvent.click(within(autumn).getByRole("button", { name: "Open" }));
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ kind: "staff" }));
   });
 

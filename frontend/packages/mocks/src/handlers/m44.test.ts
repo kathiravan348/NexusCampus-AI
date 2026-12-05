@@ -56,6 +56,7 @@ describe("M44 read handlers", () => {
     expect(surveys.items.map((row) => row.id)).toEqual([
       SURVEY.nbCourseFeedback,
       SURVEY.nbFacultyElena,
+      SURVEY.nbLabPulse,
     ]);
     expect(SurveySchema.parse(await readBody(await get(course))).id).toBe(SURVEY.nbCourseFeedback);
     const results = pageSchema(QuestionResultSchema).parse(
@@ -91,6 +92,7 @@ describe("M44 read handlers", () => {
     expect(nbLearner.items.map((row) => row.id)).toEqual([
       SURVEY.nbCourseFeedback,
       SURVEY.nbFacultyElena,
+      SURVEY.nbLabPulse,
     ]);
   });
 

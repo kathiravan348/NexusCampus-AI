@@ -6,6 +6,9 @@ export const SURVEY = {
   rvStaffWellbeing: "srv-rv-staff-wellbeing",
   rvParentEvening: "srv-rv-parent-evening",
   rvGeneralLibrary: "srv-rv-general-library",
+  nbLabPulse: "srv-nb-lab-pulse",
+  rvFamilyPulse: "srv-rv-family-pulse",
+  rvStaffSpring: "srv-rv-staff-spring",
 } as const;
 
 export const SURVEY_QUESTION = {
@@ -19,6 +22,12 @@ export const SURVEY_QUESTION = {
   rvStaffSupport: "sqn-rv-staff-support",
   rvParentSlot: "sqn-rv-parent-slot",
   rvGeneralClubs: "sqn-rv-general-clubs",
+  nbPulseRating: "sqn-nb-pulse-rating",
+  nbPulseNotes: "sqn-nb-pulse-notes",
+  rvFamilySlot: "sqn-rv-family-slot",
+  rvFamilyNotes: "sqn-rv-family-notes",
+  rvSpringWorkload: "sqn-rv-spring-workload",
+  rvSpringNotes: "sqn-rv-spring-notes",
 } as const;
 
 export const SURVEY_RESPONSE = {
