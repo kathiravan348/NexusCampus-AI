@@ -1,4 +1,5 @@
-"""SQLAlchemy mappings for migration 0047_proctoring (M34, NEX-285). No biometric column exists by design."""
+"""SQLAlchemy mappings for migrations 0047_proctoring and 0067_seal_tutor_proctoring (M34, NEX-285, NEX-338). No
+biometric column exists by design."""
 
 from datetime import date, datetime
 
@@ -30,6 +31,13 @@ def _fk(column: str, target: str) -> ForeignKeyConstraint:
 
 def _ref(table: str) -> UniqueConstraint:
     return UniqueConstraint("id", "tenant_id", name=f"uq_{table}_ref_tenant")
+
+
+def _sealed(column: str) -> CheckConstraint:
+    return CheckConstraint(
+        f"{column} IS NULL OR {column} ~ '^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'",
+        name=f"{column}_encrypted",
+    )
 
 
 class ProctoringRow:
@@ -154,7 +162,7 @@ class ProctoringFlag(ProctoringRow, Base):
             "(confidence_bps IS NULL OR confidence_bps BETWEEN 0 AND 10000)",
             name="confidence_bps_valid",
         ),
-        CheckConstraint("length(btrim(reason)) BETWEEN 1 AND 300", name="reason_valid"),
+        _sealed("reason"),
         CheckConstraint("offset_seconds >= 0", name="offset_seconds_valid"),
         CheckConstraint("review IN ('pending', 'dismissed', 'upheld')", name="review_valid"),
         CheckConstraint(
@@ -162,9 +170,7 @@ class ProctoringFlag(ProctoringRow, Base):
             name="reviewed_valid",
         ),
         CheckConstraint("reviewed_at IS NULL OR reviewed_at >= occurred_at", name="reviewed_at_order_valid"),
-        CheckConstraint(
-            "review_note IS NULL OR length(btrim(review_note)) BETWEEN 1 AND 1000", name="review_note_valid"
-        ),
+        _sealed("review_note"),
         CheckConstraint("review <> 'upheld' OR review_note IS NOT NULL", name="upheld_note_valid"),
         CheckConstraint(
             "decision_key IS NULL OR (length(decision_key) BETWEEN 1 AND 255 AND "
@@ -178,7 +184,7 @@ class ProctoringFlag(ProctoringRow, Base):
     source: Mapped[str] = mapped_column(String(16))
     ai_generated: Mapped[bool] = mapped_column(Boolean())
     confidence_bps: Mapped[int | None] = mapped_column(Integer())
-    reason: Mapped[str] = mapped_column(String(300))
+    reason: Mapped[str] = mapped_column(Text())
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     offset_seconds: Mapped[int] = mapped_column(Integer())
     review: Mapped[str] = mapped_column(String(16))

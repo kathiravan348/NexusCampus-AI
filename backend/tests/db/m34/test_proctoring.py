@@ -2,18 +2,27 @@
 replays and conflicts, access per role, module switch, tenant isolation, column grants and no biometric storage
 (NEX-285)."""
 
+import asyncio
 import json
+import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m34.models import ProctoringFlag, ProctoringSession, ProctoringSettings, RecordingSegment
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
@@ -29,7 +38,11 @@ T_MAIN, T_NOID, T_BARE, T_RV = "m34-t-main", "m34-t-noid", "m34-t-bare", "m34-t-
 S_ROHAN, S_KAVYA, S_DONE, S_NOID, S_RV = "m34-s-rohan", "m34-s-kavya", "m34-s-done", "m34-s-noid", "m34-s-rv"
 F_TAB, F_AI, F_DONE, F_RV = "m34-f-tab", "m34-f-ai", "m34-f-done", "m34-f-rv"
 REC_1, REC_2 = "m34-r-1", "m34-r-2"
+REASON = "SECRET_REASON Left the test window"
 NOTE = "SECRET_NOTE learner looked away"
+DONE_NOTE = "SECRET_DONE confirmed false alarm"
+VALID_CIPHER = "v1:1:YWJj:ZGVm"
+SEALED_COLS = (("proctoring_flags", "reason"), ("proctoring_flags", "review_note"))
 SETTINGS_KEYS = {
     "tenantId",
     "testId",
@@ -105,7 +118,11 @@ def audits(engine: Engine, target_id: str) -> list[Any]:
         )
 
 
-def _seed(conn: Any) -> list[str]:
+def _seal(vault: Vault, tenant_id: str, field: str, value: str) -> str:
+    return asyncio.run(FieldCipher(vault).encrypt(key_name(tenant_id, "tenant_data"), field, value))
+
+
+def _seed(conn: Any, vault: Vault) -> list[str]:
     added = list(
         conn.execute(
             text(
@@ -257,14 +274,14 @@ def _seed(conn: Any) -> list[str]:
     flag_sql = text(
         "INSERT INTO proctoring_flags (id, tenant_id, session_id, kind, source, ai_generated, confidence_bps, reason, "
         "occurred_at, offset_seconds, review, reviewed_by_staff_profile_id, reviewed_at, review_note, decision_key) "
-        "VALUES (:id, :t, :s, :k, :src, :ai, :conf, 'Left the test window', :at, 120, :rev, :by, :rat, :note, NULL)"
+        "VALUES (:id, :t, :s, :k, :src, :ai, :conf, :reason, :at, 120, :rev, :by, :rat, :note, NULL)"
     )
     occurred = started + timedelta(minutes=2)
-    for fid, tenant, sess, kind, src, conf, rev, reviewer in (
-        (F_TAB, "ten-ls", S_ROHAN, "tab_switch", "browser", None, "pending", None),
-        (F_AI, "ten-ls", S_ROHAN, "another_person_visible", "ai", 7200, "pending", None),
-        (F_DONE, "ten-ls", S_KAVYA, "window_blur", "browser", None, "dismissed", "rp-ls-priya-staff"),
-        (F_RV, "ten-rv", S_RV, "copy_paste", "staff", None, "pending", None),
+    for fid, tenant, sess, kind, src, conf, rev, reviewer, review_note in (
+        (F_TAB, "ten-ls", S_ROHAN, "tab_switch", "browser", None, "pending", None, None),
+        (F_AI, "ten-ls", S_ROHAN, "another_person_visible", "ai", 7200, "pending", None, None),
+        (F_DONE, "ten-ls", S_KAVYA, "window_blur", "browser", None, "dismissed", "rp-ls-priya-staff", DONE_NOTE),
+        (F_RV, "ten-rv", S_RV, "copy_paste", "staff", None, "pending", None, None),
     ):
         conn.execute(
             flag_sql,
@@ -276,11 +293,14 @@ def _seed(conn: Any) -> list[str]:
                 "src": src,
                 "ai": src == "ai",
                 "conf": conf,
+                "reason": _seal(vault, tenant, "proctoring_flags.reason", REASON),
                 "at": occurred,
                 "rev": rev,
                 "by": reviewer,
                 "rat": occurred + timedelta(hours=1) if reviewer else None,
-                "note": None,
+                "note": None
+                if review_note is None
+                else _seal(vault, tenant, "proctoring_flags.review_note", review_note),
             },
         )
     for rid, kind in ((REC_1, "screen"), (REC_2, "camera")):
@@ -302,10 +322,11 @@ def _seed(conn: Any) -> list[str]:
 
 
 @pytest.fixture
-def m34(test_db: DbUrls) -> Iterator[Engine]:
+def m34(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
-        added = _seed(conn)
+        added = _seed(conn, vault)
     try:
         yield engine
     finally:
@@ -392,7 +413,10 @@ def test_reads_paging_shapes_and_access(client: TestClient, kc: FakeKeycloak) ->
 
 
 @pytest.mark.usefixtures("m34")
-def test_flag_review_decisions_replays_and_privacy(client: TestClient, kc: FakeKeycloak, m34: Engine) -> None:
+def test_flag_review_decisions_replays_and_privacy(
+    client: TestClient, kc: FakeKeycloak, m34: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
     sign_in(client, kc, **NOSTAFF)  # manager without a staff profile: may read, may not decide
     assert ids(client.get(API + f"proctoring-sessions/{S_ROHAN}/flags")) == [F_AI, F_TAB]
     res = patch(client, f"proctoring-flags/{F_TAB}/review", {"review": "dismissed", "note": None}, "k-ns")
@@ -427,12 +451,18 @@ def test_flag_review_decisions_replays_and_privacy(client: TestClient, kc: FakeK
     assert res.status_code == 200, res.text
     flag = res.json()
     assert set(flag) == FLAG_KEYS
-    assert (flag["review"], flag["reviewNote"], flag["reviewedByStaffProfileId"]) == (
+    assert (flag["reason"], flag["review"], flag["reviewNote"], flag["reviewedByStaffProfileId"]) == (
+        REASON,
         "upheld",
         NOTE,
         "rp-m34-reviewer-staff",
     )
     assert flag["reviewedAt"].endswith("Z")
+    with m34.connect() as conn:
+        stored_note = conn.scalar(text("SELECT review_note FROM proctoring_flags WHERE id = :id"), {"id": F_TAB})
+        cached = conn.scalar(text("SELECT response::text FROM idempotency_keys WHERE key = 'k-up'"))
+    assert isinstance(stored_note, str) and stored_note.startswith("v1:") and "SECRET_NOTE" not in stored_note
+    assert isinstance(cached, str) and "SECRET_NOTE" not in cached and "SECRET_REASON" not in cached
     # Replay inside the key window (guard) and after it (stored `decision_key`): same row, no second audit.
     assert (
         patch(client, f"proctoring-flags/{F_TAB}/review", {"review": "upheld", "note": f"  {NOTE}  "}, "k-up").json()
@@ -471,6 +501,105 @@ def test_flag_review_decisions_replays_and_privacy(client: TestClient, kc: FakeK
             text("SELECT status, score_points FROM test_attempts WHERE id = :id"), {"id": f"{S_ROHAN}-att"}
         ).one()
     assert tuple(attempt) == ("submitted", None)
+    assert "SECRET_NOTE" not in caplog.text and "SECRET_REASON" not in caplog.text
+
+
+def test_flags_sealed_at_rest_and_sensitive_read_audited(
+    client: TestClient, kc: FakeKeycloak, m34: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    for pair in SEALED_COLS:
+        assert ENCRYPTED_COLUMNS[pair].purpose == "tenant_data"
+        assert ENCRYPTED_COLUMNS[pair].field == ".".join(pair)
+    with m34.connect() as conn:
+        for table, column in SEALED_COLS:
+            values = conn.scalars(
+                text(f"SELECT {column} FROM {table} WHERE id LIKE 'm34-%' AND {column} IS NOT NULL")  # noqa: S608
+            ).all()
+            assert values and all(v.startswith("v1:") for v in values), (table, column)
+            for plain in (REASON, NOTE, DONE_NOTE):
+                assert all(plain not in v for v in values)
+        before = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm34.flag.sensitiveRead'")) or 0
+        )
+
+    sign_in(client, kc)
+    rohan_flags = client.get(API + f"proctoring-sessions/{S_ROHAN}/flags").json()["items"]
+    assert [(f["id"], f["reason"], f["reviewNote"]) for f in rohan_flags] == [
+        (F_AI, REASON, None),
+        (F_TAB, REASON, None),
+    ]
+    kavya_flags = client.get(API + f"proctoring-sessions/{S_KAVYA}/flags").json()["items"]
+    assert [(f["id"], f["reason"], f["reviewNote"]) for f in kavya_flags] == [(F_DONE, REASON, DONE_NOTE)]
+    assert client.get(API + f"proctoring-sessions/{S_DONE}/flags").json()["items"] == []
+    assert (
+        client.get(API + f"proctoring-sessions/{S_ROHAN}/flags", params={"page": 2, "pageSize": 10}).json()["items"]
+        == []
+    )
+    with m34.connect() as conn:
+        events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm34.flag.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before:]
+        leaked = conn.scalar(
+            text(
+                "SELECT count(*) FROM audit_events WHERE changes::text LIKE '%SECRET_REASON%' "
+                "OR changes::text LIKE '%SECRET_DONE%'"
+            )
+        )
+    assert [tuple(r) for r in events] == [("proctoringSession", S_ROHAN, "[]"), ("proctoringSession", S_KAVYA, "[]")]
+    assert leaked == 0
+    for plain in (REASON, DONE_NOTE):
+        assert plain not in caplog.text
+
+
+def test_destroyed_key_blocks_sealed_flag_reads_and_writes(client: TestClient, kc: FakeKeycloak, m34: Engine) -> None:
+    sign_in(client, kc, **REVIEWER)
+    res = patch(client, f"proctoring-flags/{F_TAB}/review", {"review": "upheld", "note": NOTE}, "k-destroy")
+    assert res.status_code == 200
+    with m34.begin() as conn:
+        conn.execute(text("DELETE FROM idempotency_keys WHERE key = 'k-destroy'"))
+
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+
+    for res in (
+        client.get(API + f"proctoring-sessions/{S_ROHAN}/flags"),
+        patch(client, f"proctoring-flags/{F_TAB}/review", {"review": "upheld", "note": NOTE}, "k-destroy"),
+        patch(client, f"proctoring-flags/{F_AI}/review", {"review": "upheld", "note": NOTE}, "k-destroy-write"),
+    ):
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        assert "SECRET_REASON" not in res.text and "SECRET_NOTE" not in res.text
+
+
+def test_seal_migration_refuses_proctoring_plaintext(m34: Engine) -> None:
+    migration = import_module("migrations.versions.0067_seal_tutor_proctoring")
+    with m34.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        col_type = conn.scalar(
+            text(
+                "SELECT data_type FROM information_schema.columns "
+                "WHERE table_name = 'proctoring_flags' AND column_name = 'reason'"
+            )
+        )
+        assert col_type == "text"
+        for table, column, row_id in (
+            ("proctoring_flags", "reason", F_TAB),
+            ("proctoring_flags", "review_note", F_DONE),
+        ):
+            with conn.begin_nested() as sp:
+                conn.execute(text(f"UPDATE {table} SET {column} = 'Plain fixture' WHERE id = :id"), {"id": row_id})  # noqa: S608
+                with (
+                    pytest.raises(DBAPIError, match=rf"Plaintext in {table}\.{column}.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+        txn.rollback()
 
 
 @pytest.mark.usefixtures("m34")
@@ -502,7 +631,7 @@ def test_identity_decisions(client: TestClient, kc: FakeKeycloak, m34: Engine) -
     replay = patch(client, f"proctoring-sessions/{S_ROHAN}/identity", {"result": "verified"}, "k-id")
     assert replay.status_code == 200 and replay.json() == session
     assert patch(client, f"proctoring-sessions/{S_ROHAN}/identity", {"result": "verified"}, "k-2").status_code == 409
-    rows = audits(m34, S_ROHAN)
+    rows = [row for row in audits(m34, S_ROHAN) if row[0] != "m34.flag.sensitiveRead"]
     assert [row[0] for row in rows] == ["m34.identity.decided"] and '"result"' in rows[0][1]
 
 
@@ -533,7 +662,7 @@ def test_db_checks_grants_and_no_biometric_columns(m34: Engine, test_db: DbUrls)
     flag_sql = (
         "INSERT INTO proctoring_flags (id, tenant_id, session_id, kind, source, ai_generated, confidence_bps, reason, "
         "occurred_at, offset_seconds, review, reviewed_by_staff_profile_id, reviewed_at, review_note) VALUES "
-        "('m34-f-bad', 'ten-ls', :s, 'other', :src, :ai, :conf, 'Reason', now(), 0, :rev, :by, :at, :note)"
+        "('m34-f-bad', 'ten-ls', :s, 'other', :src, :ai, :conf, :reason, now(), 0, :rev, :by, :at, :note)"
     )
     later = datetime.now(UTC) + timedelta(days=1)
     priya = "rp-ls-priya-staff"
@@ -548,13 +677,26 @@ def test_db_checks_grants_and_no_biometric_columns(m34: Engine, test_db: DbUrls)
             "note": None,
         },  # no confidence
         {"src": "browser", "ai": True, "conf": None, "rev": "pending", "by": None, "at": None, "note": None},
-        {"src": "browser", "ai": False, "conf": None, "rev": "upheld", "by": priya, "at": None, "note": "N"},  # no time
+        {
+            "src": "browser",
+            "ai": False,
+            "conf": None,
+            "rev": "upheld",
+            "by": priya,
+            "at": None,
+            "note": VALID_CIPHER,
+        },  # no time
         {"src": "browser", "ai": False, "conf": None, "rev": "upheld", "by": priya, "at": later, "note": None},
     ):
         with pytest.raises(IntegrityError), m34.begin() as conn:
-            conn.execute(text(flag_sql), {"s": S_ROHAN, **bad})
-    with pytest.raises(IntegrityError), m34.begin() as conn:  # retention is set exactly when something is recorded
-        conn.execute(text("UPDATE proctoring_settings SET retention_days = NULL WHERE id = 'm34-set-main'"))
+            conn.execute(text(flag_sql), {"s": S_ROHAN, "reason": VALID_CIPHER, **bad})
+    for sql in (
+        "UPDATE proctoring_settings SET retention_days = NULL WHERE id = 'm34-set-main'",
+        "UPDATE proctoring_flags SET reason = 'Plain fixture' WHERE id = 'm34-f-tab'",
+        "UPDATE proctoring_flags SET review_note = 'Plain fixture' WHERE id = 'm34-f-done'",
+    ):
+        with pytest.raises(IntegrityError), m34.begin() as conn:
+            conn.execute(text(sql))
 
     app = create_engine(test_db.app_url)
     try:

@@ -8,12 +8,14 @@ from datetime import UTC, datetime
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m30.service import not_found, page_of
 from nexus.modules.m33.models import OnlineTest
@@ -29,6 +31,8 @@ from nexus.modules.m34.schemas import (
 
 MANAGE = "m34.proctoring.manage"
 REVIEW = "m34.flag.review"
+FLAG_REASON = "proctoring_flags.reason"
+FLAG_NOTE = "proctoring_flags.review_note"
 
 
 def _forbidden() -> ApiError:
@@ -136,11 +140,50 @@ async def sessions(auth: Authorized, page: PageQuery, test_id: str | None) -> Pa
     return await page_of(auth, statement, ProctoringSessionOut, page)
 
 
-async def flags(auth: Authorized, session_id: str, page: PageQuery) -> Page[ProctoringFlagOut]:
+async def _unseal_flag(row: ProctoringFlag, cipher: FieldCipher) -> ProctoringFlagOut:
+    values = {column: getattr(row, column) for column in ProctoringFlagOut.model_fields}
+    key = key_name(row.tenant_id, "tenant_data")
+    try:
+        values["reason"] = await cipher.decrypt(key, FLAG_REASON, row.reason)
+        if row.review_note is not None:
+            values["review_note"] = await cipher.decrypt(key, FLAG_NOTE, row.review_note)
+        return ProctoringFlagOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the proctoring flag.") from None
+
+
+async def _seal_note(auth: Authorized, cipher: FieldCipher, note: str | None) -> str | None:
+    if note is None:
+        return None
+    try:
+        return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), FLAG_NOTE, note)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the proctoring flag.") from None
+
+
+async def _sensitive_read(auth: Authorized, session_id: str) -> None:
+    event = AuditInput(
+        action="m34.flag.sensitiveRead",
+        actor_kind="user",
+        actor_id=auth.ctx.user_id,
+        target_type="proctoringSession",
+        target_id=session_id,
+        changes=(),
+    )
+    await record_audit(auth.ctx.db, auth.ctx.tenant, event)
+
+
+async def flags(auth: Authorized, session_id: str, page: PageQuery, cipher: FieldCipher) -> Page[ProctoringFlagOut]:
     require_review(auth)
     found = await _session(auth, session_id)
     statement = select(ProctoringFlag).where(ProctoringFlag.session_id == found.id).order_by(ProctoringFlag.id)
-    return await page_of(auth, statement, ProctoringFlagOut, page)
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    items = [await _unseal_flag(row, cipher) for row in rows]
+    if items:
+        await _sensitive_read(auth, found.id)
+    return Page.of(items, int(total), page)
 
 
 async def recordings(auth: Authorized, session_id: str, page: PageQuery) -> Page[RecordingSegmentOut]:
@@ -150,7 +193,9 @@ async def recordings(auth: Authorized, session_id: str, page: PageQuery) -> Page
     return await page_of(auth, statement, RecordingSegmentOut, page)
 
 
-async def review_flag(auth: Authorized, flag_id: str, key: str | None, body: bytes) -> ProctoringFlagOut:
+async def review_flag(
+    auth: Authorized, flag_id: str, key: str | None, body: bytes, cipher: FieldCipher
+) -> ProctoringFlagOut:
     require_review(auth)
     key = require_key(key)
     flag = await auth.ctx.db.scalar(select(ProctoringFlag).where(ProctoringFlag.id == flag_id).with_for_update())
@@ -158,17 +203,17 @@ async def review_flag(auth: Authorized, flag_id: str, key: str | None, body: byt
         raise not_found()
     staff_id = await _active_staff(auth)
     if flag.decision_key == key and flag.reviewed_by_staff_profile_id == staff_id:  # replay after the 24 h key window
-        return ProctoringFlagOut.model_validate(flag, from_attributes=True)
+        return await _unseal_flag(flag, cipher)
     if flag.review != "pending":
         raise _conflict()
     data = parse(FlagReviewIn, body, model_path="note")
-    flag.review, flag.review_note = data.review, data.note
+    flag.review, flag.review_note = data.review, await _seal_note(auth, cipher, data.note)
     # Never before the event (DB check): a flag stamped by a device whose clock runs ahead must not fail with a 500.
     flag.reviewed_by_staff_profile_id, flag.reviewed_at = staff_id, max(datetime.now(UTC), flag.occurred_at)
     flag.decision_key = key
     await auth.ctx.db.flush()
     await _audit(auth, "m34.flag.reviewed", ("proctoringFlag", flag.id), "review", "note", sensitive=("note",))
-    return ProctoringFlagOut.model_validate(flag, from_attributes=True)
+    return await _unseal_flag(flag, cipher)
 
 
 async def decide_identity(auth: Authorized, session_id: str, key: str | None, body: bytes) -> ProctoringSessionOut:
