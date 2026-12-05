@@ -181,6 +181,7 @@ async def _step_create_tenant(session: AsyncSession, ctx: TenantContext, args: P
 
 async def _step_create_keys(session: AsyncSession, ctx: TenantContext, vault: Vault) -> None:
     await provision_key(session, ctx, vault, purpose="tenant_data", custody="platform")
+    await provision_key(session, ctx, vault, purpose="field_health", custody="platform")
 
 
 async def _step_apply_profile(

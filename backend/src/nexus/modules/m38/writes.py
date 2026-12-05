@@ -12,7 +12,7 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
-from nexus.core.vault import key_name
+from nexus.core.vault import KeyDestroyed, Vault
 from nexus.modules.m30.service import not_found
 from nexus.modules.m34.service import require_key
 from nexus.modules.m38.models import SupportGoal, SupportGoalProgress, SupportPlan, SupportSession
@@ -29,6 +29,7 @@ from nexus.modules.m38.service import (
     _today,
     _unseal,
 )
+from nexus.modules.m83.keys import ensure_key
 
 INVALID = "Invalid support record field"
 
@@ -103,14 +104,25 @@ async def _stored_session(auth: Authorized, w: Writer) -> SupportSession | None:
     )
 
 
-async def _seal_note(auth: Authorized, cipher: FieldCipher, field: str, note: str | None) -> str | None:
+async def _seal_note(auth: Authorized, cipher: FieldCipher, vault: Vault, field: str, note: str | None) -> str | None:
     if note is None:
         return None
-    return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "field_health"), field, note)
+    try:
+        key = await ensure_key(auth.ctx.db, auth.ctx.tenant, vault, "field_health")
+        return await cipher.encrypt(key, field, note)
+    except KeyDestroyed as exc:
+        raise _conflict("The health key for this institution was destroyed") from exc
 
 
 async def record_session(
-    auth: Authorized, plan_id: str, key: str | None, body: bytes, cipher: FieldCipher, *, replay_only: bool
+    auth: Authorized,
+    plan_id: str,
+    key: str | None,
+    body: bytes,
+    cipher: FieldCipher,
+    vault: Vault,
+    *,
+    replay_only: bool,
 ) -> tuple[SupportSessionOut, bool]:
     """`recordSupportSession`; returns the session and whether it was created (`201`) or replayed (`200`)."""
     w = await _writer(auth, plan_id, key)
@@ -138,7 +150,7 @@ async def record_session(
         date=data.date,
         minutes=data.minutes,
         delivered_by_staff_profile_id=w.staff_id,
-        note=await _seal_note(auth, cipher, SESSION_NOTE, data.note),
+        note=await _seal_note(auth, cipher, vault, SESSION_NOTE, data.note),
         request_key=w.key,
     )
     try:
@@ -174,6 +186,7 @@ async def record_progress(
     key: str | None,
     body: bytes,
     cipher: FieldCipher,
+    vault: Vault,
     *,
     replay_only: bool,
 ) -> tuple[GoalProgressOut, bool]:
@@ -200,7 +213,7 @@ async def record_progress(
         goal_id=goal.id,
         recorded_on=data.recorded_on,
         rating=data.rating,
-        note=await _seal_note(auth, cipher, PROGRESS_NOTE, data.note),
+        note=await _seal_note(auth, cipher, vault, PROGRESS_NOTE, data.note),
         recorded_by_staff_profile_id=w.staff_id,
         request_key=w.key,
     )

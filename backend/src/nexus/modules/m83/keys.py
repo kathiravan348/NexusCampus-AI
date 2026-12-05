@@ -16,7 +16,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.schemas import Contract
 from nexus.core.tenancy import TenantContext
-from nexus.core.vault import Vault, key_name
+from nexus.core.vault import KeyDestroyed, Vault, key_name
 
 router = APIRouter(prefix="/api/v1", tags=["m83 data vault"])
 Reader = Annotated[Authorized, Depends(require("m83.vault.read", "M83"), scope="function")]
@@ -86,6 +86,21 @@ async def provision_key(
     if created.first() is not None:
         await _audit(db, ctx, "m83.key.created", key_id, ["purpose", "custody"])
     return name
+
+
+async def ensure_key(db: AsyncSession, ctx: TenantContext, vault: Vault, purpose: str) -> str:
+    """Returns the tenant's Transit key name for `purpose`, creating it when absent; refuses a destroyed key."""
+    row = (
+        await db.execute(
+            text("SELECT status, vault_key_name FROM vault_keys WHERE tenant_id = :t AND purpose = :p"),
+            {"t": ctx.tenant_id, "p": purpose},
+        )
+    ).first()
+    if row is None:
+        return await provision_key(db, ctx, vault, purpose=purpose, custody="platform")
+    if row.status == "destroyed":
+        raise KeyDestroyed(str(row.vault_key_name))
+    return str(row.vault_key_name)
 
 
 async def rotate_key(db: AsyncSession, ctx: TenantContext, vault: Vault, cipher: FieldCipher, purpose: str) -> None:

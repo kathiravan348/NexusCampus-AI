@@ -9,6 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import answer_replay, replay_status
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.vault import Vault
 from nexus.modules.m38 import service, writes
 from nexus.modules.m38.schemas import (
     AccommodationOut,
@@ -19,12 +20,13 @@ from nexus.modules.m38.schemas import (
     SupportSessionIn,
     SupportSessionOut,
 )
-from nexus.modules.m83.keys import cipher_of
+from nexus.modules.m83.keys import cipher_of, vault_of
 
 router = APIRouter(prefix="/api/v1", tags=["m38 inclusion"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M38"), scope="function")]
 Writer = Annotated[Authorized, Depends(require(service.READ, "M38", replay_from_handler=True), scope="function")]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
+KeyVault = Annotated[Vault, Depends(vault_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 
@@ -72,12 +74,12 @@ async def progress(auth: Reader, plan_id: str, page: Paging, cipher: Cipher) -> 
 # The guard checks the replay key and request hash. The handler always reads the sealed note from its own record.
 @router.post("/support-plans/{plan_id}/sessions", status_code=201, openapi_extra=_body(SupportSessionIn))
 async def record_session(
-    auth: Writer, plan_id: str, request: Request, response: Response, cipher: Cipher
+    auth: Writer, plan_id: str, request: Request, response: Response, cipher: Cipher, vault: KeyVault
 ) -> SupportSessionOut:
     key = request.headers.get("Idempotency-Key")
     status = replay_status(request)
     out, created = await writes.record_session(
-        auth, plan_id, key, await request.body(), cipher, replay_only=status is not None
+        auth, plan_id, key, await request.body(), cipher, vault, replay_only=status is not None
     )
     if not created:
         answer_replay(response, status)
@@ -86,12 +88,12 @@ async def record_session(
 
 @router.post("/support-plans/{plan_id}/goals/{goal_id}/progress", status_code=201, openapi_extra=_body(GoalProgressIn))
 async def record_progress(
-    auth: Writer, plan_id: str, goal_id: str, request: Request, response: Response, cipher: Cipher
+    auth: Writer, plan_id: str, goal_id: str, request: Request, response: Response, cipher: Cipher, vault: KeyVault
 ) -> GoalProgressOut:
     key = request.headers.get("Idempotency-Key")
     status = replay_status(request)
     out, created = await writes.record_progress(
-        auth, plan_id, goal_id, key, await request.body(), cipher, replay_only=status is not None
+        auth, plan_id, goal_id, key, await request.body(), cipher, vault, replay_only=status is not None
     )
     if not created:
         answer_replay(response, status)
