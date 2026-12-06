@@ -6,9 +6,11 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Query, Request, Response
 from fastapi.routing import APIRoute
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import HEADER
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m83.keys import cipher_of
 from nexus.modules.m91 import exports as export_files
 from nexus.modules.m91 import files, service
 from nexus.modules.m91.schemas import (
@@ -30,6 +32,7 @@ Manager = Annotated[Authorized, Depends(require(service.MANAGE, "M91"), scope="f
 # Staff with `m91.media.read` or a guardian with `m91.portfolio.read`: the service decides (`403` otherwise).
 Member = Annotated[Authorized, Depends(require(None, "M91"), scope="function")]
 Reader = Annotated[Authorized, Depends(require(service.PORTFOLIO, "M91"), scope="function")]
+Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 ANSWER_BODY: dict[str, Any] = {
@@ -68,12 +71,12 @@ class _ScopedWrite(APIRoute):
         return scoped
 
 
-async def upload_media(auth: Manager, request: Request) -> MediaUploadOut:
-    return await files.upload(auth, request, request.scope.get("m91_write_key"))
+async def upload_media(auth: Manager, request: Request, cipher: Cipher) -> MediaUploadOut:
+    return await files.upload(auth, request, request.scope.get("m91_write_key"), cipher)
 
 
-async def complete_media(auth: Manager, item_id: str, request: Request) -> MediaItemOut:
-    return await files.complete(auth, item_id, request.app.state.settings)
+async def complete_media(auth: Manager, item_id: str, request: Request, cipher: Cipher) -> MediaItemOut:
+    return await files.complete(auth, item_id, request.app.state.settings, cipher)
 
 
 router.add_api_route(
@@ -95,8 +98,8 @@ async def media_file(auth: Member, item_id: str, request: Request) -> MediaFileO
 
 
 @router.get("/media-items")
-async def media_items(auth: Media, page: Paging) -> Page[MediaItemOut]:
-    return await service.media_items(auth, page)
+async def media_items(auth: Media, page: Paging, cipher: Cipher) -> Page[MediaItemOut]:
+    return await service.media_items(auth, page, cipher)
 
 
 @router.get("/learner-media-consents")
@@ -117,8 +120,8 @@ async def portfolio(auth: Reader, portfolio_id: str) -> PortfolioOut:
 
 
 @router.get("/portfolios/{portfolio_id}/entries")
-async def entries(auth: Reader, portfolio_id: str, page: Paging) -> Page[PortfolioEntryOut]:
-    return await service.entries(auth, portfolio_id, page)
+async def entries(auth: Reader, portfolio_id: str, page: Paging, cipher: Cipher) -> Page[PortfolioEntryOut]:
+    return await service.entries(auth, portfolio_id, page, cipher)
 
 
 @router.get("/portfolios/{portfolio_id}/exports")
@@ -126,8 +129,8 @@ async def exports(auth: Reader, portfolio_id: str, page: Paging) -> Page[Portfol
     return await service.exports(auth, portfolio_id, page)
 
 
-async def create_export(auth: Reader, portfolio_id: str, request: Request) -> PortfolioExportOut:
-    return await export_files.create(auth, portfolio_id, request, request.scope.get("m91_write_key"))
+async def create_export(auth: Reader, portfolio_id: str, request: Request, cipher: Cipher) -> PortfolioExportOut:
+    return await export_files.create(auth, portfolio_id, request, request.scope.get("m91_write_key"), cipher)
 
 
 router.add_api_route(

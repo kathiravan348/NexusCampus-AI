@@ -4,19 +4,27 @@ with their order of checks and replays, the institution's date with a frozen clo
 isolation, database checks (factor sources, review and outcome rules), grants and no note, plan, title or outcome in
 logs or audit (NEX-290)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.operations import Operations
+from alembic.runtime.migration import MigrationContext
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m46 import service as m46_service
 from nexus.modules.m46.models import EngagementSnapshot, Intervention, RiskScore
 from tests.db.auth_fixtures import sign_in
@@ -42,9 +50,18 @@ ES1, ES2, ES3, ES_RV = "m46-es1", "m46-es2", "m46-es3", "m46-es-rv"
 RS1, RS2, RS3, RS4, RS_RV = "m46-rs1", "m46-rs2", "m46-rs3", "m46-rs4", "m46-rs-rv"
 IV1, IV2, IV_RV = "m46-iv1", "m46-iv2", "m46-iv-rv"
 NOTE = "PRIVATE_NOTE family bereavement"
+REVIEWED_NOTE = "PRIVATE_CONFIRMED_NOTE verified with class teacher"
 PLAN = "PRIVATE_PLAN weekly check-in with counsellor"
 TITLE = "PRIVATE_TITLE support for Rohan"
 OUTCOME = "PRIVATE_OUTCOME attendance back to normal"
+SEED_TITLE = "Reading support"
+SEED_OUTCOME = "Reading level improved"
+SEALED_COLS = (
+    ("risk_scores", "review_note"),
+    ("interventions", "title"),
+    ("interventions", "plan"),
+    ("interventions", "outcome"),
+)
 SNAPSHOT_KEYS = {
     "tenantId",
     "learnerId",
@@ -259,7 +276,12 @@ def _user(conn: Any, user: str, who: dict[str, str], role: str, person: str | No
     )
 
 
-def _seed_records(conn: Any) -> None:
+def _seed_records(conn: Any, vault: Vault) -> None:
+    cipher = FieldCipher(vault)
+
+    def seal(field: str, plain: str, tenant: str) -> str:
+        return asyncio.run(cipher.encrypt(key_name(tenant, "tenant_data"), field, plain))
+
     run(
         conn,
         "INSERT INTO engagement_snapshots (id, tenant_id, learner_id, course_space_id, period_start, period_end, "
@@ -278,44 +300,52 @@ def _seed_records(conn: Any) -> None:
         "INSERT INTO risk_scores (id, tenant_id, learner_id, ai_generated, tier, model_version, score_bps, level, "
         "factors, computed_at, valid_until, status, reviewed_by_staff_profile_id, reviewed_at, review_note, "
         "review_key) VALUES (:id, :t, :l, true, 'balanced', 'ew-2026.11', :s, :lv, CAST(:f AS jsonb), "
-        "'2026-12-01T02:00:00Z', :until, :st, :by, :at, NULL, NULL)",
+        "'2026-12-01T02:00:00Z', :until, :st, :by, :at, :note, NULL)",
         [
             {"id": RS1, "t": "ten-ls", "l": ROHAN_L, "s": 7200, "lv": "high", "until": "2026-12-31T00:00:00Z",
-             "st": "open", "by": None, "at": None, "f": json.dumps(FACTORS)},
+             "st": "open", "by": None, "at": None, "note": None, "f": json.dumps(FACTORS)},
             {"id": RS2, "t": "ten-ls", "l": ROHAN_L, "s": 5000, "lv": "medium", "until": "2026-12-02T19:59:59Z",
-             "st": "open", "by": None, "at": None, "f": json.dumps(FACTORS[:1])},  # expired a second before now
+             "st": "open", "by": None, "at": None, "note": None, "f": json.dumps(FACTORS[:1])},  # expired 1 s ago
             {"id": RS3, "t": "ten-ls", "l": ANAYA_L, "s": 2100, "lv": "low", "until": "2026-12-31T00:00:00Z",
-             "st": "open", "by": None, "at": None, "f": json.dumps(FACTORS[1:])},
+             "st": "open", "by": None, "at": None, "note": None, "f": json.dumps(FACTORS[1:])},
             {"id": RS4, "t": "ten-ls", "l": ROHAN_L, "s": 5500, "lv": "medium", "until": "2026-12-02T20:00:00Z",
-             "st": "confirmed", "by": PRIYA_STAFF, "at": "2026-12-01T05:00:00Z", "f": json.dumps(FACTORS)},
+             "st": "confirmed", "by": PRIYA_STAFF, "at": "2026-12-01T05:00:00Z",
+             "note": seal("risk_scores.review_note", REVIEWED_NOTE, "ten-ls"), "f": json.dumps(FACTORS)},
             {"id": RS_RV, "t": "ten-rv", "l": OLIVER_L, "s": 8000, "lv": "high", "until": "2026-12-31T00:00:00Z",
-             "st": "open", "by": None, "at": None, "f": json.dumps(FACTORS)},
+             "st": "open", "by": None, "at": None, "note": None, "f": json.dumps(FACTORS)},
         ],
     )  # fmt: skip
     run(
         conn,
         "INSERT INTO interventions (id, tenant_id, learner_id, risk_score_id, kind, title, plan, "
         "owner_staff_profile_id, created_by_staff_profile_id, status, start_on, review_on, outcome, created_at, "
-        "updated_at, request_keys) VALUES (:id, :t, :l, :rs, 'tutoring', 'Reading support', '', :owner, :owner, :st, "
+        "updated_at, request_keys) VALUES (:id, :t, :l, :rs, 'tutoring', :title, :plan, :owner, :owner, :st, "
         "'2026-11-20', NULL, :outcome, '2026-11-20T05:00:00Z', '2026-11-25T05:00:00Z', '{}')",
         [
-            {"id": IV1, "t": "ten-ls", "l": ROHAN_L, "rs": RS1, "owner": ARJUN_STAFF, "st": "planned",
+            {"id": IV1, "t": "ten-ls", "l": ROHAN_L, "rs": RS1,
+             "title": seal("interventions.title", SEED_TITLE, "ten-ls"),
+             "plan": seal("interventions.plan", "", "ten-ls"), "owner": ARJUN_STAFF, "st": "planned",
              "outcome": None},
-            {"id": IV2, "t": "ten-ls", "l": ANAYA_L, "rs": None, "owner": PRIYA_STAFF, "st": "completed",
-             "outcome": "Reading level improved"},
-            {"id": IV_RV, "t": "ten-rv", "l": OLIVER_L, "rs": RS_RV, "owner": "rp-rv-helen-staff", "st": "planned",
+            {"id": IV2, "t": "ten-ls", "l": ANAYA_L, "rs": None,
+             "title": seal("interventions.title", SEED_TITLE, "ten-ls"),
+             "plan": seal("interventions.plan", "", "ten-ls"), "owner": PRIYA_STAFF, "st": "completed",
+             "outcome": seal("interventions.outcome", SEED_OUTCOME, "ten-ls")},
+            {"id": IV_RV, "t": "ten-rv", "l": OLIVER_L, "rs": RS_RV,
+             "title": seal("interventions.title", SEED_TITLE, "ten-rv"),
+             "plan": seal("interventions.plan", "", "ten-rv"), "owner": "rp-rv-helen-staff", "st": "planned",
              "outcome": None},
         ],
     )  # fmt: skip
 
 
 @pytest.fixture
-def m46(test_db: DbUrls, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
+def m46(test_db: DbUrls, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     monkeypatch.setattr(m46_service, "_now", lambda: FROZEN)
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _seed_people(conn)
-        _seed_records(conn)
+        _seed_records(conn, vault)
     try:
         yield engine
     finally:
@@ -481,6 +511,9 @@ def test_review_a_score_order_of_checks_replay_and_audit(
         "2026-12-02T20:00:00Z",
     )
     assert row["factors"] == FACTORS and row["scoreBps"] == 7200  # the prediction itself is unchanged
+    with m46.connect() as conn:
+        raw_note = conn.scalar(text("SELECT review_note FROM risk_scores WHERE id = :id"), {"id": RS1})
+    assert isinstance(raw_note, str) and raw_note.startswith("v1:") and NOTE not in raw_note
     assert review(client, RS1, body, "k-review").json() == row  # the guard's stored response
     forget_keys(m46, "usr-ls-arjun")
     replay = review(client, RS1, {"status": "confirmed", "reviewNote": None}, "k-review")  # after the window
@@ -549,11 +582,16 @@ def test_create_an_intervention_order_of_checks_replay_and_audit(
     forget_keys(m46, "usr-ls-priya")
     replay = create(client, {**CREATE, "riskScoreId": None, "title": "Other"}, "k-new")
     assert replay.status_code == 200 and replay.json() == row
-    free = create(client, {**CREATE, "riskScoreId": None, "reviewOn": None}, "k-free")
-    assert free.status_code == 201 and free.json()["riskScoreId"] is None
+    free = create(client, {**CREATE, "riskScoreId": None, "reviewOn": None, "plan": "   "}, "k-free")
+    assert free.status_code == 201 and free.json()["riskScoreId"] is None and free.json()["plan"] == ""
     with m46.connect() as conn:
         count = conn.scalar(text("SELECT count(*) FROM interventions WHERE learner_id = :l"), {"l": ROHAN_L})
+        saved = conn.execute(text("SELECT title, plan FROM interventions WHERE id = :id"), {"id": row["id"]}).one()
+        empty_plan = conn.scalar(text("SELECT plan FROM interventions WHERE id = :id"), {"id": free.json()["id"]})
     assert count == 3  # IV1, the new one and the free one: the replay added no row
+    assert saved[0].startswith("v1:") and TITLE not in saved[0]
+    assert saved[1].startswith("v1:") and PLAN not in saved[1]
+    assert isinstance(empty_plan, str) and empty_plan.startswith("v1:")
     trail = audits(m46, row["id"])
     assert [t[0] for t in trail] == ["m46.intervention.created"]
     assert '"plan"' in trail[0][1] and PLAN not in trail[0][1] and TITLE not in trail[0][1]
@@ -602,6 +640,9 @@ def test_update_an_intervention_order_of_checks_replay_and_closing(
     assert replay.status_code == 200 and replay.json() == row
     closed = update(client, IV1, {"status": "completed", "reviewOn": None, "outcome": OUTCOME}, "k-close")
     assert closed.status_code == 200 and closed.json()["outcome"] == OUTCOME
+    with m46.connect() as conn:
+        raw_outcome = conn.scalar(text("SELECT outcome FROM interventions WHERE id = :id"), {"id": IV1})
+    assert isinstance(raw_outcome, str) and raw_outcome.startswith("v1:") and OUTCOME not in raw_outcome
     assert update(client, IV1, start, "k-again").status_code == 409
     trail = audits(m46, IV1)
     assert [t[0] for t in trail] == ["m46.intervention.updated", "m46.intervention.updated"]
@@ -649,9 +690,13 @@ def test_db_checks_grants_and_isolation(m46: Engine, test_db: DbUrls) -> None:
         "UPDATE risk_scores SET status = 'dismissed' WHERE id = 'm46-rs1'",  # no reviewer
         "UPDATE risk_scores SET valid_until = computed_at WHERE id = 'm46-rs1'",
         "UPDATE risk_scores SET review_note = NULL, status = 'dismissed' WHERE id = 'm46-rs4'",
+        "UPDATE risk_scores SET review_note = 'plain note' WHERE id = 'm46-rs4'",
         "UPDATE risk_scores SET reviewed_at = '2026-11-30T00:00:00Z' WHERE id = 'm46-rs4'",  # before computed
         "UPDATE risk_scores SET learner_id = 'm46-l-oliver' WHERE id = 'm46-rs1'",  # another tenant's learner
         "UPDATE interventions SET risk_score_id = 'm46-rs3' WHERE id = 'm46-iv1'",  # another learner's score
+        "UPDATE interventions SET title = 'plain title' WHERE id = 'm46-iv1'",
+        "UPDATE interventions SET plan = 'plain plan' WHERE id = 'm46-iv1'",
+        "UPDATE interventions SET outcome = 'plain outcome' WHERE id = 'm46-iv2'",
         "UPDATE interventions SET outcome = NULL WHERE id = 'm46-iv2'",  # completed without an outcome
         "UPDATE interventions SET review_on = '2026-11-01' WHERE id = 'm46-iv1'",
         "UPDATE interventions SET updated_at = '2026-11-01T00:00:00Z' WHERE id = 'm46-iv1'",
@@ -705,6 +750,117 @@ def test_db_checks_grants_and_isolation(m46: Engine, test_db: DbUrls) -> None:
             )
         ).scalars()
         assert list(columns) == ["review_key", "review_note", "reviewed_at", "reviewed_by_staff_profile_id", "status"]
+
+
+def test_reads_unseal_columns_and_audit_sensitive_pages(
+    client: TestClient, kc: FakeKeycloak, m46: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    for pair in SEALED_COLS:
+        assert ENCRYPTED_COLUMNS[pair].purpose == "tenant_data"
+        assert ENCRYPTED_COLUMNS[pair].field == ".".join(pair)
+    with m46.connect() as conn:
+        for table, column in SEALED_COLS:
+            values = conn.scalars(text(f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL")).all()  # noqa: S608
+            assert values and all(v.startswith("v1:") for v in values), (table, column)
+            for plain in (REVIEWED_NOTE, SEED_TITLE, SEED_OUTCOME):
+                assert all(plain not in v for v in values)
+
+    as_user(client, kc)
+    with m46.connect() as conn:
+        before_score = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm46.riskScore.sensitiveRead'")) or 0
+        )
+        before_itv = int(
+            conn.scalar(text("SELECT count(*) FROM audit_events WHERE action = 'm46.intervention.sensitiveRead'")) or 0
+        )
+    assert items(get(client, "risk-scores"))[2]["reviewNote"] == REVIEWED_NOTE
+    assert items(get(client, "risk-scores", learnerId=ROHAN_L))[1]["reviewNote"] == REVIEWED_NOTE
+    assert get(client, f"risk-scores/{RS4}").json()["reviewNote"] == REVIEWED_NOTE
+    assert items(get(client, "risk-scores", level="high"))[0]["reviewNote"] is None  # no note returned: no audit
+    assert get(client, f"risk-scores/{RS1}").json()["reviewNote"] is None  # no note returned: no audit
+    assert items(get(client, "risk-scores", page="3", pageSize="2")) == []
+    assert [(i["title"], i["plan"], i["outcome"]) for i in items(get(client, "interventions"))] == [
+        (SEED_TITLE, "", None),
+        (SEED_TITLE, "", SEED_OUTCOME),
+    ]
+    assert items(get(client, "interventions", learnerId=ROHAN_L))[0]["title"] == SEED_TITLE
+    assert items(get(client, "interventions", page="3", pageSize="2")) == []
+
+    as_user(client, kc, SUNITA)  # denied role gets nothing and writes no audit
+    for path in ("risk-scores", f"risk-scores/{RS4}", "interventions"):
+        denied = get(client, path)
+        assert denied.status_code == 403
+        for plain in (REVIEWED_NOTE, SEED_TITLE, SEED_OUTCOME):
+            assert plain not in denied.text
+
+    with m46.connect() as conn:
+        score_events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm46.riskScore.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before_score:]
+        itv_events = conn.execute(
+            text(
+                "SELECT target_type, target_id, changes::text FROM audit_events "
+                "WHERE action = 'm46.intervention.sensitiveRead' ORDER BY seq"
+            )
+        ).all()[before_itv:]
+    assert [tuple(r) for r in score_events] == [
+        ("riskScore", "riskScoreList", "[]"),
+        ("riskScore", ROHAN_L, "[]"),
+        ("riskScore", RS4, "[]"),
+    ]
+    assert [tuple(r) for r in itv_events] == [
+        ("intervention", "interventionList", "[]"),
+        ("intervention", ROHAN_L, "[]"),
+    ]
+    for plain in (REVIEWED_NOTE, SEED_TITLE, SEED_OUTCOME):
+        assert plain not in caplog.text
+
+
+@pytest.mark.usefixtures("m46")
+def test_destroyed_key_blocks_sealed_reads_and_writes(client: TestClient, kc: FakeKeycloak) -> None:
+    as_user(client, kc)
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+    for path in ("risk-scores", f"risk-scores/{RS4}", "interventions"):
+        res = get(client, path)
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal", path
+        for plain in (REVIEWED_NOTE, SEED_TITLE, SEED_OUTCOME):
+            assert plain not in res.text
+    for res in (
+        review(client, RS1, {"status": "dismissed", "reviewNote": NOTE}, "k-destroyed-rev"),
+        create(client, CREATE, "k-destroyed-crt"),
+        update(client, IV1, {"status": "completed", "reviewOn": None, "outcome": OUTCOME}, "k-destroyed-upd"),
+    ):
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal"
+        for plain in (NOTE, TITLE, PLAN, OUTCOME):
+            assert plain not in res.text
+
+
+def test_seal_migration_refuses_existing_plaintext(m46: Engine) -> None:
+    migration = import_module("migrations.versions.0071_seal_early_warning_media")
+    with m46.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        for table, column, row_id in (
+            ("risk_scores", "review_note", RS4),
+            ("interventions", "title", IV1),
+            ("interventions", "plan", IV1),
+            ("interventions", "outcome", IV2),
+        ):
+            with conn.begin_nested() as sp:
+                conn.execute(text(f"UPDATE {table} SET {column} = 'Plain fixture' WHERE id = :id"), {"id": row_id})  # noqa: S608
+                with (
+                    pytest.raises(DBAPIError, match=rf"Plaintext in {table}\.{column}.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+        txn.rollback()
 
 
 def test_models_match_the_migration_with_forced_rls(test_db: DbUrls) -> None:

@@ -22,10 +22,12 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
@@ -48,6 +50,10 @@ MANAGE = "m46.intervention.manage"
 INVALID = "Invalid early warning field"
 MAX_KEYS = 50
 ID_MAX = 128
+REVIEW_NOTE = "risk_scores.review_note"
+INTERVENTION_TITLE = "interventions.title"
+INTERVENTION_PLAN = "interventions.plan"
+INTERVENTION_OUTCOME = "interventions.outcome"
 
 
 def _forbidden() -> ApiError:
@@ -137,13 +143,62 @@ async def _check_learner(auth: Authorized, view: Access, learner_id: str | None)
         raise not_found()
 
 
+async def _page_rows[Row](auth: Authorized, statement: Select[Row], page: PageQuery) -> tuple[list[Row], int]:
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
+    rows = list((await db.scalars(statement.limit(page.page_size).offset(page.offset))).all())
+    return rows, int(total)
+
+
 async def _page[Row, Out: Contract](
     auth: Authorized, statement: Select[Row], page: PageQuery, out: type[Out]
 ) -> Page[Out]:
-    db = auth.ctx.db
-    total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
-    rows = await db.scalars(statement.limit(page.page_size).offset(page.offset))
+    rows, total = await _page_rows(auth, statement, page)
     return Page.of([out.model_validate(row, from_attributes=True) for row in rows], total, page)
+
+
+async def _seal(auth: Authorized, cipher: FieldCipher, field: str, value: str) -> str:
+    try:
+        return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), field, value)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the early warning record.") from None
+
+
+async def _unseal_score(row: RiskScore, cipher: FieldCipher) -> RiskScoreOut:
+    values = {column: getattr(row, column) for column in RiskScoreOut.model_fields}
+    try:
+        if values["review_note"] is not None:
+            values["review_note"] = await cipher.decrypt(
+                key_name(row.tenant_id, "tenant_data"), REVIEW_NOTE, values["review_note"]
+            )
+        return RiskScoreOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the early warning record.") from None
+
+
+async def _unseal_intervention(row: Intervention, cipher: FieldCipher) -> InterventionOut:
+    values = {column: getattr(row, column) for column in InterventionOut.model_fields}
+    key = key_name(row.tenant_id, "tenant_data")
+    try:
+        values["title"] = await cipher.decrypt(key, INTERVENTION_TITLE, values["title"])
+        values["plan"] = await cipher.decrypt(key, INTERVENTION_PLAN, values["plan"])
+        if values["outcome"] is not None:
+            values["outcome"] = await cipher.decrypt(key, INTERVENTION_OUTCOME, values["outcome"])
+        return InterventionOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the early warning record.") from None
+
+
+async def _sensitive_read(auth: Authorized, action: str, target_type: str, target_id: str) -> None:
+    event = AuditInput(
+        action=action,
+        actor_kind="user",
+        actor_id=auth.ctx.user_id,
+        target_type=target_type,
+        target_id=target_id,
+        changes=(),
+    )
+    await record_audit(auth.ctx.db, auth.ctx.tenant, event)
 
 
 def _level(level: str | None) -> str | None:
@@ -171,7 +226,7 @@ async def engagement(auth: Authorized, page: PageQuery, learner_id: str | None) 
 
 
 async def risk_scores(
-    auth: Authorized, page: PageQuery, learner_id: str | None, level: str | None
+    auth: Authorized, page: PageQuery, learner_id: str | None, level: str | None, cipher: FieldCipher
 ) -> Page[RiskScoreOut]:
     view = await access(auth)
     await _check_learner(auth, view, learner_id)
@@ -181,26 +236,39 @@ async def risk_scores(
         statement = statement.where(RiskScore.learner_id == learner_id)
     if wanted is not None:
         statement = statement.where(RiskScore.level == wanted)
-    return await _page(auth, statement.order_by(RiskScore.id), page, RiskScoreOut)
+    rows, total = await _page_rows(auth, statement.order_by(RiskScore.id), page)
+    items = [await _unseal_score(row, cipher) for row in rows]
+    if any(item.review_note is not None for item in items):
+        await _sensitive_read(auth, "m46.riskScore.sensitiveRead", "riskScore", learner_id or "riskScoreList")
+    return Page.of(items, total, page)
 
 
-async def risk_score(auth: Authorized, score_id: str) -> RiskScoreOut:
+async def risk_score(auth: Authorized, score_id: str, cipher: FieldCipher) -> RiskScoreOut:
     view = await access(auth)
     found = await auth.ctx.db.scalar(
         select(RiskScore).where(RiskScore.id == score_id, _active_score(), view.learners(RiskScore.learner_id))
     )
     if found is None:
         raise not_found()
-    return RiskScoreOut.model_validate(found, from_attributes=True)
+    out = await _unseal_score(found, cipher)
+    if out.review_note is not None:
+        await _sensitive_read(auth, "m46.riskScore.sensitiveRead", "riskScore", out.id)
+    return out
 
 
-async def interventions(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[InterventionOut]:
+async def interventions(
+    auth: Authorized, page: PageQuery, learner_id: str | None, cipher: FieldCipher
+) -> Page[InterventionOut]:
     view = await access(auth)
     await _check_learner(auth, view, learner_id)
     statement = select(Intervention).where(view.learners(Intervention.learner_id))
     if learner_id is not None:
         statement = statement.where(Intervention.learner_id == learner_id)
-    return await _page(auth, statement.order_by(Intervention.id), page, InterventionOut)
+    rows, total = await _page_rows(auth, statement.order_by(Intervention.id), page)
+    items = [await _unseal_intervention(row, cipher) for row in rows]
+    if items:
+        await _sensitive_read(auth, "m46.intervention.sensitiveRead", "intervention", learner_id or "interventionList")
+    return Page.of(items, total, page)
 
 
 def parse[In: BaseModel](schema: type[In], body: bytes) -> In:
@@ -258,7 +326,9 @@ def _present(data: BaseModel, names: tuple[str, ...]) -> list[str]:
     return [name for name in names if name in present]
 
 
-async def review_score(auth: Authorized, score_id: str, key: str | None, body: bytes) -> RiskScoreOut:
+async def review_score(
+    auth: Authorized, score_id: str, key: str | None, body: bytes, cipher: FieldCipher
+) -> RiskScoreOut:
     """`POST /risk-scores/:id/review`: a person confirms or dismisses an open, unexpired score (A-4)."""
     w = await _writer(auth, needs_manage=False)
     db = auth.ctx.db
@@ -269,22 +339,25 @@ async def review_score(auth: Authorized, score_id: str, key: str | None, body: b
     checked = require_key(key)
     replay = _replay_key(auth, "u", checked)
     if score.review_key == replay:  # the same user and key after the 24 h key window
-        return RiskScoreOut.model_validate(score, from_attributes=True)
+        return await _unseal_score(score, cipher)
     if score.valid_until < w.now or score.status != "open":
         raise _conflict("This risk score is no longer open for review.")
     data = parse(RiskReviewIn, body)
     if data.status == "dismissed" and data.review_note is None:
         raise _invalid("reviewNote")
-    score.status, score.review_note = data.status, data.review_note
+    score.status = data.status
+    score.review_note = None if data.review_note is None else await _seal(auth, cipher, REVIEW_NOTE, data.review_note)
     # Never before the score was computed (DB check), even when the scorer's clock ran ahead.
     score.reviewed_by_staff_profile_id, score.reviewed_at = w.staff_id, max(w.now, score.computed_at)
     score.review_key = replay
     await db.flush()
     await _audit(auth, "m46.risk.reviewed", ("riskScore", score.id), _present(data, ("status", "reviewNote")))
-    return RiskScoreOut.model_validate(score, from_attributes=True)
+    return await _unseal_score(score, cipher)
 
 
-async def create_intervention(auth: Authorized, key: str | None, body: bytes) -> tuple[InterventionOut, bool]:
+async def create_intervention(
+    auth: Authorized, key: str | None, body: bytes, cipher: FieldCipher
+) -> tuple[InterventionOut, bool]:
     """`POST /interventions`; returns the intervention and whether it was created (`201`) or replayed (`200`)."""
     w = await _writer(auth, needs_manage=True)
     db = auth.ctx.db
@@ -294,7 +367,7 @@ async def create_intervention(auth: Authorized, key: str | None, body: bytes) ->
     replay = _replay_key(auth, "c", require_key(key))
     stored = await db.scalar(select(Intervention).where(Intervention.request_keys.any_() == replay))
     if stored is not None:
-        return InterventionOut.model_validate(stored, from_attributes=True), False
+        return await _unseal_intervention(stored, cipher), False
     data = parse(InterventionCreateIn, body)
     if data.review_on is not None and data.review_on < data.start_on:
         raise _invalid("reviewOn")
@@ -317,8 +390,8 @@ async def create_intervention(auth: Authorized, key: str | None, body: bytes) ->
         learner_id=data.learner_id,
         risk_score_id=data.risk_score_id,
         kind=data.kind,
-        title=data.title,
-        plan=data.plan,
+        title=await _seal(auth, cipher, INTERVENTION_TITLE, data.title),
+        plan=await _seal(auth, cipher, INTERVENTION_PLAN, data.plan),
         owner_staff_profile_id=data.owner_staff_profile_id,
         created_by_staff_profile_id=w.staff_id,
         status="planned",
@@ -333,7 +406,7 @@ async def create_intervention(auth: Authorized, key: str | None, body: bytes) ->
     await db.flush()
     fields = _present(data, ("learnerId", "riskScoreId", "kind", "title", "plan", "ownerStaffProfileId", "startOn"))
     await _audit(auth, "m46.intervention.created", ("intervention", row.id), [*fields, "reviewOn", "status"])
-    return InterventionOut.model_validate(row, from_attributes=True), True
+    return await _unseal_intervention(row, cipher), True
 
 
 def _learner_id(body: bytes) -> str | None:
@@ -346,7 +419,9 @@ def _learner_id(body: bytes) -> str | None:
     return learner if isinstance(learner, str) and 1 <= len(learner) <= ID_MAX else None
 
 
-async def update_intervention(auth: Authorized, intervention_id: str, key: str | None, body: bytes) -> InterventionOut:
+async def update_intervention(
+    auth: Authorized, intervention_id: str, key: str | None, body: bytes, cipher: FieldCipher
+) -> InterventionOut:
     """`PATCH /interventions/:id`: status, review date and outcome; never from `completed` or `cancelled`."""
     w = await _writer(auth, needs_manage=True)
     db = auth.ctx.db
@@ -356,7 +431,7 @@ async def update_intervention(auth: Authorized, intervention_id: str, key: str |
     await _check_learner(auth, w.view, row.learner_id)
     replay = _replay_key(auth, "u", require_key(key))
     if replay in row.request_keys:
-        return InterventionOut.model_validate(row, from_attributes=True)
+        return await _unseal_intervention(row, cipher)
     if row.status in ("completed", "cancelled"):
         raise _conflict("This intervention is closed.")
     data = parse(InterventionUpdateIn, body)
@@ -364,9 +439,10 @@ async def update_intervention(auth: Authorized, intervention_id: str, key: str |
         raise _invalid("outcome")
     if data.review_on is not None and data.review_on < row.start_on:
         raise _invalid("reviewOn")
-    row.status, row.review_on, row.outcome = data.status, data.review_on, data.outcome
+    row.status, row.review_on = data.status, data.review_on
+    row.outcome = None if data.outcome is None else await _seal(auth, cipher, INTERVENTION_OUTCOME, data.outcome)
     row.updated_at = max(w.now, row.created_at)
     row.request_keys = [*row.request_keys[-(MAX_KEYS - 1) :], replay]
     await db.flush()
     await _audit(auth, "m46.intervention.updated", ("intervention", row.id), ["status", "reviewOn", "outcome"])
-    return InterventionOut.model_validate(row, from_attributes=True)
+    return await _unseal_intervention(row, cipher)

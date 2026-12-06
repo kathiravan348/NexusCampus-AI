@@ -170,6 +170,10 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 "test_responses",
                 "doubts",
                 "doubt_answers",
+                "risk_scores",
+                "interventions",
+                "media_items",
+                "portfolio_entries",
             }:
                 assert values, (table, column)
             sealed += len(values)
@@ -207,6 +211,7 @@ _STAFF_READS = {
     ("ten-ls", "ses-ls-priya-1"): (
         ("observations?learnerId=lrn-ls-ishaan", "obs-ls-turn-taking"),
         ("media-items", "mdi-ls-activity"),
+        ("portfolios/pfl-ls-ishaan/entries", "pfe-media"),
     ),
 }
 

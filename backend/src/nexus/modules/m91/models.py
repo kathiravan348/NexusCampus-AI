@@ -23,6 +23,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base, id_column
 
+CIPHER = "'^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'"
 TIERS = "('fast', 'balanced', 'reasoning', 'embedding', 'multimodal')"
 FILE_NAME = r"file_name !~ '[\x01-\x1f/:\\]' AND btrim(file_name) NOT IN ('', '.', '..') AND length(file_name) <= 200"
 PRODUCED = "status IN ('ready', 'expired')"
@@ -65,12 +66,13 @@ class MediaItem(MediaRow, Base):
         CheckConstraint("m29_ids_valid(tagged_learner_ids, 30)", name="tagged_learner_ids_valid"),
         CheckConstraint("visibility IN ('staff_only', 'tagged_families', 'class_families')", name="visibility_valid"),
         CheckConstraint("visibility = 'staff_only' OR cardinality(tagged_learner_ids) > 0", name="shared_tagged"),
-        CheckConstraint(f"caption IS NULL OR ({_text('caption', 0, 500)})", name="caption_valid"),
+        CheckConstraint(f"caption IS NULL OR caption ~ {CIPHER}", name="caption_encrypted"),
         CheckConstraint(
-            f"(ai_caption_text IS NULL) = (ai_caption_tier IS NULL) AND (ai_caption_text IS NULL OR "
-            f"({_text('ai_caption_text', 1, 500)} AND ai_caption_tier IN {TIERS}))",
+            f"(ai_caption_text IS NULL) = (ai_caption_tier IS NULL) "
+            f"AND (ai_caption_tier IS NULL OR ai_caption_tier IN {TIERS})",
             name="ai_caption_valid",
         ),
+        CheckConstraint(f"ai_caption_text IS NULL OR ai_caption_text ~ {CIPHER}", name="ai_caption_text_encrypted"),
         CheckConstraint("m29_ids_valid(outcome_ids, 10)", name="outcome_ids_valid"),
         CheckConstraint("m29_ids_valid(ai_suggested_outcome_ids, 10)", name="ai_suggested_outcome_ids_valid"),
         CheckConstraint("status IN ('active', 'archived', 'deleted')", name="status_valid"),
@@ -153,11 +155,8 @@ class PortfolioEntry(MediaRow, Base):
         CheckConstraint(
             "(kind = 'reflection') = (ref_id IS NULL) AND (ref_id IS NULL OR length(ref_id) > 0)", name="ref_valid"
         ),
-        CheckConstraint(
-            f"(kind = 'reflection') = (reflection IS NOT NULL) AND (reflection IS NULL OR "
-            f"({_text('reflection', 1, 4000)}))",
-            name="reflection_valid",
-        ),
+        CheckConstraint("(kind = 'reflection') = (reflection IS NOT NULL)", name="reflection_valid"),
+        CheckConstraint(f"reflection IS NULL OR reflection ~ {CIPHER}", name="reflection_encrypted"),
         CheckConstraint("m29_ids_valid(outcome_ids, 10)", name="outcome_ids_valid"),
         CheckConstraint("added_by_role IN ('learner', 'guardian', 'staff')", name="added_by_role_valid"),
         Index("ix_portfolio_entries_portfolio", "portfolio_id"),

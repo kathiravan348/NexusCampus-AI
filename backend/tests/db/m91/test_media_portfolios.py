@@ -4,19 +4,27 @@ guardian's opt-out hiding media from families at once, the media-consent answer'
 parental responsibility on the institution's date with a frozen clock (D103), the module switch, tenant isolation,
 database checks, grants and no caption or reflection text in logs or audit (NEX-289, D105)."""
 
+import asyncio
 import json
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from typing import Any
+from importlib import import_module
+from typing import Any, cast
 
 import pytest
+from alembic.operations import Operations
+from alembic.runtime.migration import MigrationContext
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import FakeVault, Vault, key_name
 from nexus.modules.m91 import service as m91_service
 from nexus.modules.m91.models import LearnerMediaConsent, MediaItem, Portfolio, PortfolioEntry, PortfolioExport
 from tests.db.auth_fixtures import sign_in
@@ -45,7 +53,13 @@ P1, P2, P3, P_RV = "m91-p1", "m91-p2", "m91-p3", "m91-p-rv"
 E1, E2, E3, E4, E5, E_RV = "m91-e1", "m91-e2", "m91-e3", "m91-e4", "m91-e5", "m91-e-rv"
 X1, X2 = "m91-x1", "m91-x2"
 CAPTION = "PRIVATE_CAPTION Rohan at the sand tray"
+AI_CAPTION = "Blocks on a table"
 REFLECTION = "PRIVATE_REFLECTION I built a tall tower"
+SEALED_COLS = (
+    ("media_items", "caption"),
+    ("media_items", "ai_caption_text"),
+    ("portfolio_entries", "reflection"),
+)
 SHA = "a" * 64
 MEDIA_KEYS = {
     "id", "tenantId", "institutionId", "kind", "fileName", "contentType", "sizeBytes", "sha256", "capturedAt",
@@ -184,7 +198,12 @@ def _seed_consents(conn: Any) -> None:
     )
 
 
-def _seed_records(conn: Any) -> None:
+def _seed_records(conn: Any, vault: Vault) -> None:
+    cipher = FieldCipher(vault)
+
+    def seal(field: str, plain: str, tenant: str) -> str:
+        return asyncio.run(cipher.encrypt(key_name(tenant, "tenant_data"), field, plain))
+
     run(
         conn,
         "INSERT INTO media_items (id, tenant_id, institution_id, kind, file_name, content_type, size_bytes, sha256, "
@@ -194,7 +213,8 @@ def _seed_records(conn: Any) -> None:
         "'2026-11-30T04:05:00Z')",
         [
             {"id": M1, "t": "ten-ls", "i": "ins-ls", "f": "sand.jpg", "sha": SHA, "by": "rp-ls-arjun-staff",
-             "tag": [ROHAN_L], "vis": "tagged_families", "cap": CAPTION, "ai": None, "tier": None, "st": "active"},
+             "tag": [ROHAN_L], "vis": "tagged_families", "cap": seal("media_items.caption", CAPTION, "ten-ls"),
+             "ai": None, "tier": None, "st": "active"},
             {"id": M2, "t": "ten-ls", "i": "ins-ls", "f": "pair.jpg", "sha": SHA, "by": "rp-ls-arjun-staff",
              "tag": [ROHAN_L, ISHAAN_L], "vis": "class_families", "cap": None, "ai": None, "tier": None,
              "st": "active"},  # Ishaan has no answer yet: pending
@@ -202,7 +222,8 @@ def _seed_records(conn: Any) -> None:
              "tag": [ROHAN_L, KAVYA_L], "vis": "tagged_families", "cap": None, "ai": None, "tier": None,
              "st": "archived"},  # Kavya opted out: blocked
             {"id": M4, "t": "ten-ls", "i": "ins-ls", "f": "room.jpg", "sha": SHA, "by": "rp-ls-arjun-staff",
-             "tag": [], "vis": "staff_only", "cap": "", "ai": "Blocks on a table", "tier": "fast", "st": "active"},
+             "tag": [], "vis": "staff_only", "cap": seal("media_items.caption", "", "ten-ls"),
+             "ai": seal("media_items.ai_caption_text", AI_CAPTION, "ten-ls"), "tier": "fast", "st": "active"},
             {"id": M5, "t": "ten-ls", "i": "ins-ls", "f": "old.jpg", "sha": SHA, "by": "rp-ls-arjun-staff",
              "tag": [ROHAN_L], "vis": "tagged_families", "cap": None, "ai": None, "tier": None, "st": "deleted"},
             {"id": M_RV, "t": "ten-rv", "i": "ins-rv", "f": "rv.jpg", "sha": SHA, "by": "rp-rv-helen-staff",
@@ -232,7 +253,8 @@ def _seed_records(conn: Any) -> None:
              "role": "staff"},
             {"id": E3, "t": "ten-ls", "p": P1, "k": "media", "ref": M5, "text": None, "by": "rp-ls-arjun-staff",
              "role": "staff"},
-            {"id": E4, "t": "ten-ls", "p": P1, "k": "reflection", "ref": None, "text": REFLECTION,
+            {"id": E4, "t": "ten-ls", "p": P1, "k": "reflection", "ref": None,
+             "text": seal("portfolio_entries.reflection", REFLECTION, "ten-ls"),
              "by": "rp-ls-rohan-learner", "role": "learner"},
             {"id": E5, "t": "ten-ls", "p": P1, "k": "observation", "ref": "m37-obs-x", "text": None,
              "by": "rp-ls-arjun-staff", "role": "staff"},
@@ -254,13 +276,14 @@ def _seed_records(conn: Any) -> None:
 
 
 @pytest.fixture
-def m91(test_db: DbUrls, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
+def m91(test_db: DbUrls, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     monkeypatch.setattr(m91_service, "_now", lambda: FROZEN)
+    vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     with engine.begin() as conn:
         _seed_people(conn)
         _seed_consents(conn)
-        _seed_records(conn)
+        _seed_records(conn, vault)
     try:
         yield engine
     finally:
@@ -368,7 +391,9 @@ def test_families_see_only_their_own_children_and_cleared_media(client: TestClie
     for hidden in (P2, P3, f"{P2}/entries", f"{P3}/exports"):
         assert get(client, f"portfolios/{hidden}").status_code == 404, hidden
     # Only the cleared media entry: M2 is pending (Ishaan), M5 is deleted; other kinds stay.
-    assert ids(get(client, f"portfolios/{P1}/entries")) == [E1, E4, E5]
+    guardian_entries = items(get(client, f"portfolios/{P1}/entries"))
+    assert [e["id"] for e in guardian_entries] == [E1, E4, E5]
+    assert guardian_entries[1]["reflection"] == REFLECTION
     assert ids(get(client, f"portfolios/{P1}/exports")) == [X1, X2]
 
     as_user(client, kc, DEEPAK)  # another guardian
@@ -379,7 +404,9 @@ def test_families_see_only_their_own_children_and_cleared_media(client: TestClie
 
     as_user(client, kc, ROHAN)  # the learner: own family portfolio, no media-consent rows
     assert ids(get(client, "portfolios")) == [P1]
-    assert ids(get(client, f"portfolios/{P1}/entries")) == [E1, E4, E5]
+    learner_entries = items(get(client, f"portfolios/{P1}/entries"))
+    assert [e["id"] for e in learner_entries] == [E1, E4, E5]
+    assert learner_entries[1]["reflection"] == REFLECTION
     assert items(get(client, "learner-media-consents")) == []
     assert get(client, "learner-media-consents", learnerId=ROHAN_L).status_code == 404
 
@@ -527,6 +554,8 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
         media("outcome_ids", [f"o-{n}" for n in range(11)]),
         media("caption", " padded "),
         media("ai_caption_text", "No tier"),
+        media("ai_caption_text", "v1:1:AA==:AA=="),  # sealed text without tier still violates pair check
+        "UPDATE media_items SET ai_caption_tier = 'invalid' WHERE id = 'm91-m4'",
         media("status", "gone"),
         media("institution_id", "ins-rv"),  # another tenant's institution
         "UPDATE learner_media_consents SET consent_id = NULL WHERE learner_id = 'm91-l-rohan'",
@@ -542,6 +571,8 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
         "UPDATE portfolio_entries SET ref_id = 'x' WHERE id = 'm91-e4'",
         "UPDATE portfolio_entries SET ref_id = NULL WHERE id = 'm91-e1'",
         "UPDATE portfolio_entries SET reflection = 'text' WHERE id = 'm91-e1'",
+        ("UPDATE portfolio_entries SET reflection = :v WHERE id = 'm91-e1'", {"v": "v1:1:AA==:AA=="}),
+        "UPDATE portfolio_entries SET reflection = 'plain text' WHERE id = 'm91-e4'",
         "UPDATE portfolio_entries SET reflection = NULL WHERE id = 'm91-e4'",
         "UPDATE portfolio_entries SET outcome_ids = ARRAY['o', 'o']::varchar[] WHERE id = 'm91-e1'",
         "UPDATE portfolio_exports SET ready_at = NULL WHERE id = 'm91-x1'",
@@ -614,6 +645,78 @@ def test_db_checks_grants_and_isolation(m91: Engine, test_db: DbUrls) -> None:
             )
         )
         assert set(export_updates) == {"status", "ready_at", "expires_at", "storage_key"}
+
+
+def test_reads_unseal_columns_and_hide_from_denied_roles(
+    client: TestClient, kc: FakeKeycloak, m91: Engine, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    for pair in SEALED_COLS:
+        assert ENCRYPTED_COLUMNS[pair].purpose == "tenant_data"
+        assert ENCRYPTED_COLUMNS[pair].field == ".".join(pair)
+    with m91.connect() as conn:
+        for table, column in SEALED_COLS:
+            values = conn.scalars(text(f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL")).all()  # noqa: S608
+            assert values and all(v.startswith("v1:") for v in values), (table, column)
+            for plain in (CAPTION, AI_CAPTION, REFLECTION):
+                assert all(plain not in v for v in values)
+
+    as_user(client, kc)
+    media = items(get(client, "media-items"))
+    assert media[0]["caption"] == CAPTION
+    assert media[3]["caption"] == "" and media[3]["aiCaption"] == {"text": AI_CAPTION, "tier": "fast"}
+    assert items(get(client, f"portfolios/{P1}/entries"))[3]["reflection"] == REFLECTION
+
+    for who in (SUNITA, ROHAN):
+        as_user(client, kc, who)
+        denied_media = get(client, "media-items")
+        assert denied_media.status_code == 403
+        assert CAPTION not in denied_media.text and AI_CAPTION not in denied_media.text
+        assert items(get(client, f"portfolios/{P1}/entries"))[1]["reflection"] == REFLECTION
+
+    as_user(client, kc, DEEPAK)
+    denied_entries = get(client, f"portfolios/{P1}/entries")
+    assert denied_entries.status_code == 404 and REFLECTION not in denied_entries.text
+    for plain in (CAPTION, AI_CAPTION, REFLECTION):
+        assert plain not in caplog.text
+
+
+@pytest.mark.usefixtures("m91")
+def test_destroyed_key_blocks_sealed_reads(client: TestClient, kc: FakeKeycloak) -> None:
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name("ten-ls", "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+    as_user(client, kc)
+    for path in ("media-items", f"portfolios/{P1}/entries"):
+        res = get(client, path)
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal", path
+        for plain in (CAPTION, AI_CAPTION, REFLECTION):
+            assert plain not in res.text
+    for who in (SUNITA, ROHAN):
+        as_user(client, kc, who)
+        res = get(client, f"portfolios/{P1}/entries")
+        assert res.status_code == 500 and res.json()["error"]["code"] == "internal" and REFLECTION not in res.text
+
+
+def test_seal_migration_refuses_existing_plaintext(m91: Engine) -> None:
+    migration = import_module("migrations.versions.0071_seal_early_warning_media")
+    with m91.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        migration.downgrade()
+        for table, column, row_id in (
+            ("media_items", "caption", M1),
+            ("media_items", "ai_caption_text", M4),
+            ("portfolio_entries", "reflection", E4),
+        ):
+            with conn.begin_nested() as sp:
+                conn.execute(text(f"UPDATE {table} SET {column} = 'Plain fixture' WHERE id = :id"), {"id": row_id})  # noqa: S608
+                with (
+                    pytest.raises(DBAPIError, match=rf"Plaintext in {table}\.{column}.*nexus-seed --clear"),
+                    conn.begin_nested(),
+                ):
+                    migration.upgrade()
+                sp.rollback()
+        txn.rollback()
 
 
 def test_models_match_the_migration_with_forced_rls(test_db: DbUrls) -> None:

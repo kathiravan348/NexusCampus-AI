@@ -2,16 +2,19 @@
 
 from datetime import UTC, datetime
 
+from pydantic import ValidationError
 from sqlalchemy import ColumnElement, Date, Select, and_, case, cast, func, or_, select, true
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m06.models import Consent
 from nexus.modules.m13.models import Learner
@@ -35,6 +38,9 @@ MANAGE = "m91.media.manage"
 PORTFOLIO = "m91.portfolio.read"
 INVALID = "Invalid media consent field"
 MAX_KEYS = 50
+MEDIA_CAPTION = "media_items.caption"
+MEDIA_AI_CAPTION = "media_items.ai_caption_text"
+ENTRY_REFLECTION = "portfolio_entries.reflection"
 
 
 def _forbidden() -> ApiError:
@@ -102,7 +108,40 @@ async def _page[Row, Out: Contract](
     return Page.of([out.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 
-async def media_items(auth: Authorized, page: PageQuery) -> Page[MediaItemOut]:
+async def seal_caption(auth: Authorized, cipher: FieldCipher, caption: str | None) -> str | None:
+    if caption is None:
+        return None
+    try:
+        return await cipher.encrypt(key_name(auth.ctx.tenant.tenant_id, "tenant_data"), MEDIA_CAPTION, caption)
+    except KeyDestroyed:
+        raise ApiError(500, "internal", "Unable to store the media item.") from None
+
+
+async def unseal_media(item: MediaItem, state: str, cipher: FieldCipher) -> MediaItemOut:
+    key = key_name(item.tenant_id, "tenant_data")
+    try:
+        caption = None if item.caption is None else await cipher.decrypt(key, MEDIA_CAPTION, item.caption)
+        ai_text = (
+            None if item.ai_caption_text is None else await cipher.decrypt(key, MEDIA_AI_CAPTION, item.ai_caption_text)
+        )
+        return media_out(item, state, caption=caption, ai_caption_text=ai_text)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the media item.") from None
+
+
+async def unseal_entry(entry: PortfolioEntry, cipher: FieldCipher) -> PortfolioEntryOut:
+    values = {column: getattr(entry, column) for column in PortfolioEntryOut.model_fields}
+    try:
+        if values["reflection"] is not None:
+            values["reflection"] = await cipher.decrypt(
+                key_name(entry.tenant_id, "tenant_data"), ENTRY_REFLECTION, values["reflection"]
+            )
+        return PortfolioEntryOut.model_validate(values)
+    except (FieldUnreadable, ValidationError):
+        raise ApiError(500, "internal", "Unable to read the portfolio entry.") from None
+
+
+async def media_items(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> Page[MediaItemOut]:
     statement = (
         select(MediaItem, consent_state().label("consent_state"))
         .where(MediaItem.upload_state == "stored", MediaItem.status != "deleted")
@@ -110,7 +149,7 @@ async def media_items(auth: Authorized, page: PageQuery) -> Page[MediaItemOut]:
     )
     total = await _count(auth, statement)
     rows = await auth.ctx.db.execute(statement.limit(page.page_size).offset(page.offset))
-    return Page.of([media_out(item, state) for item, state in rows], total, page)
+    return Page.of([await unseal_media(item, state, cipher) for item, state in rows], total, page)
 
 
 async def responsible_learners(auth: Authorized) -> set[str]:
@@ -199,7 +238,7 @@ async def portfolio(auth: Authorized, portfolio_id: str) -> PortfolioOut:
     return PortfolioOut.model_validate(found, from_attributes=True)
 
 
-async def entries(auth: Authorized, portfolio_id: str, page: PageQuery) -> Page[PortfolioEntryOut]:
+async def entries(auth: Authorized, portfolio_id: str, page: PageQuery, cipher: FieldCipher) -> Page[PortfolioEntryOut]:
     v = await view(auth)
     found = await _portfolio(auth, v, portfolio_id)
     statement = select(PortfolioEntry).where(PortfolioEntry.portfolio_id == found.id)
@@ -209,8 +248,10 @@ async def entries(auth: Authorized, portfolio_id: str, page: PageQuery) -> Page[
         if v.staff
         else media.where(MediaItem.status != "deleted", cleared()).exists()
     )
-    statement = statement.where(or_(PortfolioEntry.kind != "media", shown))
-    return await _page(auth, statement.order_by(PortfolioEntry.id), page, PortfolioEntryOut)
+    statement = statement.where(or_(PortfolioEntry.kind != "media", shown)).order_by(PortfolioEntry.id)
+    total = await _count(auth, statement)
+    rows = await auth.ctx.db.scalars(statement.limit(page.page_size).offset(page.offset))
+    return Page.of([await unseal_entry(row, cipher) for row in rows], total, page)
 
 
 async def exports(auth: Authorized, portfolio_id: str, page: PageQuery) -> Page[PortfolioExportOut]:

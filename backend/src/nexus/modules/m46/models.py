@@ -23,6 +23,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base, id_column
 
+CIPHER = "'^v1:[0-9]+:[A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+$'"
+
 
 def _fk(column: str, target: str) -> ForeignKeyConstraint:
     return ForeignKeyConstraint([column, "tenant_id"], [f"{target}.id", f"{target}.tenant_id"])
@@ -114,11 +116,8 @@ class RiskScore(EarlyWarningRow, Base):
             name="review_valid",
         ),
         CheckConstraint("reviewed_at IS NULL OR reviewed_at >= computed_at", name="reviewed_at_valid"),
-        CheckConstraint(
-            f"(status <> 'dismissed' OR review_note IS NOT NULL) "
-            f"AND (review_note IS NULL OR ({_text('review_note', 1, 1000)}))",
-            name="review_note_valid",
-        ),
+        CheckConstraint("status <> 'dismissed' OR review_note IS NOT NULL", name="review_note_valid"),
+        CheckConstraint(f"review_note IS NULL OR review_note ~ {CIPHER}", name="review_note_encrypted"),
         CheckConstraint("review_key IS NULL OR length(review_key) BETWEEN 1 AND 255", name="review_key_valid"),
         Index("ix_risk_scores_learner", "learner_id"),
     )
@@ -155,14 +154,12 @@ class Intervention(EarlyWarningRow, Base):
             "kind IN ('meeting', 'tutoring', 'family_contact', 'learning_plan', 'counselling_referral', 'other')",
             name="kind_valid",
         ),
-        CheckConstraint(_text("title", 1, 200), name="title_valid"),
-        CheckConstraint(_text("plan", 0, 2000), name="plan_valid"),
+        CheckConstraint(f"title ~ {CIPHER}", name="title_encrypted"),
+        CheckConstraint(f"plan ~ {CIPHER}", name="plan_encrypted"),
         CheckConstraint("status IN ('planned', 'in_progress', 'completed', 'cancelled')", name="status_valid"),
         CheckConstraint("review_on IS NULL OR review_on >= start_on", name="review_on_valid"),
-        CheckConstraint(
-            f"(status <> 'completed' OR outcome IS NOT NULL) AND (outcome IS NULL OR ({_text('outcome', 1, 2000)}))",
-            name="outcome_valid",
-        ),
+        CheckConstraint("status <> 'completed' OR outcome IS NOT NULL", name="outcome_valid"),
+        CheckConstraint(f"outcome IS NULL OR outcome ~ {CIPHER}", name="outcome_encrypted"),
         CheckConstraint("updated_at >= created_at", name="updated_at_valid"),
         CheckConstraint("m46_keys_valid(request_keys)", name="request_keys_valid"),
         Index("ix_interventions_learner", "learner_id"),
@@ -170,7 +167,7 @@ class Intervention(EarlyWarningRow, Base):
     learner_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     risk_score_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     kind: Mapped[str] = mapped_column(String(24))
-    title: Mapped[str] = mapped_column(String(200))
+    title: Mapped[str] = mapped_column(Text())
     plan: Mapped[str] = mapped_column(Text())
     owner_staff_profile_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     created_by_staff_profile_id: Mapped[str] = mapped_column(String(ID_LENGTH))
