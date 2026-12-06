@@ -9,16 +9,10 @@ const unique = (values: readonly string[]) => new Set(values).size === values.le
 const ShortTextSchema = z.string().trim().min(1).max(200);
 const CommentsSchema = z.string().trim().max(4000).nullable();
 
-const timestamps = {
-  createdAt: UtcDateTimeSchema,
-  updatedAt: UtcDateTimeSchema,
-};
+const timestamps = { createdAt: UtcDateTimeSchema, updatedAt: UtcDateTimeSchema };
 const validOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
   gte(updatedAt, createdAt);
-const orderIssue = {
-  message: "updatedAt is before createdAt",
-  path: ["updatedAt"],
-};
+const orderIssue = { message: "updatedAt is before createdAt", path: ["updatedAt"] };
 
 export const StaffGoalStatusSchema = z.enum([
   "draft",
