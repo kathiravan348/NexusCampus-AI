@@ -66,3 +66,4 @@ export * from "./inventory";
 export * from "./inventory-audits";
 export * from "./procurement";
 export * from "./procurement-orders";
+export * from "./facilities";
