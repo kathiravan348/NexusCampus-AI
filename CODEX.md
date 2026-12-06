@@ -13,7 +13,7 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 3. **Git:** branch `task/NEX-###` from `main` for a build; review on the task branch itself. Never `push` unless the
    Owner says so in this session. Never `--force`, `reset --hard`, rebase or amend a commit that is on `main` or
    pushed, delete a branch, or switch branches with uncommitted work. Commit names only: `NEX-###: …`, `review: …`,
-   `plan: …`, `Merge task/NEX-###: …`, `revert: …`.
+   `plan: …`, `Merge task/NEX-###: …`, `revert: …` (`wip: NEX-### S#` only from the Local runner, squashed in pre-review).
 4. **Rule files** (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CODEX.md`, `docs/DECISIONS.md`, `docs/PLAN.md`) change only
    when the Owner asks for that change in this session, as one `plan:` commit that also records a decision.
 5. **Shared dev stack:** leave every database, container and server as you found it: stop dev servers you started,
@@ -33,6 +33,11 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
    `uv run --project backend backend-check`) until green, and the live check the task names.
 5. **1 commit** `NEX-###: …` with code, tests, guides, handoff and `ready-for-review`. Do not merge, do not push.
    Claude reviews it; Codex never reviews a task it built.
+
+## Local tasks (D142: "Split NEX-###", "Pre-review NEX-###")
+Follow `docs/LOCAL-BUILDS.md` with owner `Codex`. Split: subtask files only, never the parent's scope. Pre-review:
+checks, fixes, squash the `wip:` commits (task branch only) into one `NEX-###:` commit, `ready-for-review`. Do not
+merge; Claude does the final review.
 
 ## Reviewer and merge (backup lead only, or when the Owner says "Review NEX-###")
 1. Never review a task you built. Set `in-review` (owner Codex) on the board in the task branch.

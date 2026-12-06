@@ -1,6 +1,7 @@
 # NEX-### — <short title>
 
 **Status:** planned · **Owner:** — · **Branch:** task/NEX-### · **Depends on:** NEX-###
+**Builder:** any / Local (D142 — only if eligible per `docs/LOCAL-BUILDS.md`; the splitter adds `## Subtasks`)
 **Requirements:** <REQUIREMENTS ids (G-1, C-2…), module ids (M17…), decisions (D8…)>
 
 ## Goal

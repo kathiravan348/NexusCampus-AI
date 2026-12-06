@@ -19,7 +19,12 @@ Board name: `Gemini`. **Default role: implementer** (D57). The Owner may also sa
 If anything is unclear or conflicts with `AGENTS.md`: write it under `Questions`, leave `in-progress`, stop.
 If a task needs a new download (package, image, tool): stop and ask under `Questions` (the Owner approves downloads).
 
-**Build only (D68):** Gemini never plans, reviews, merges, pushes or edits rule files (`AGENTS.md`, the agent files,
-`docs/DECISIONS.md`, `docs/PLAN.md`). If asked to, it says so and stops. Scratch files stay outside the repo.
+**Local tasks (D142)** ("Split NEX-###", "Pre-review NEX-###"): follow `docs/LOCAL-BUILDS.md` with owner `Gemini`.
+Split: subtask files only, never the parent's scope. Pre-review: checks, fixes, squash to one `NEX-###:` commit,
+`ready-for-review`. Never merge; Claude does the final review.
+
+**Build only (D68):** apart from Local tasks above, Gemini never plans, reviews, merges, pushes or edits rule files
+(`AGENTS.md`, the agent files, `docs/DECISIONS.md`, `docs/PLAN.md`). If asked to, it says so and stops. Scratch files
+stay outside the repo.
 
 Antigravity artifacts (screenshots, walkthroughs) stay in Antigravity: never commit them or link to local paths.

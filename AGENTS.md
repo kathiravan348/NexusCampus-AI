@@ -22,14 +22,15 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
 |---|---|---|---|
 | Claude (Claude Code) | Planner, reviewer, implementer | **Lead:** planner / reviewer (review first, then plan; D57) | `CLAUDE.md` |
 | Codex (OpenAI Codex) | Planner, reviewer, implementer | Implementer; **backup lead** while Claude is unavailable (D68) | `CODEX.md` |
-| Gemini (Antigravity) | **Implementer only** (D68) | Implementer | `GEMINI.md` |
+| Gemini (Antigravity) | **Implementer only** (D68); splitter and pre-reviewer of Local tasks (D142) | Implementer | `GEMINI.md` |
+| Local (Ollama, Owner PC) | **Implementer only**, of subtasks of tasks marked `Builder: Local` (D142) | — | `docs/LOCAL-BUILDS.md` |
 | Owner (human) | Approves stage scope, freezes, decisions | — | — |
 
 - The Owner may give Claude or Codex any role ("Plan", "Review", "Build NEX-###"); Gemini only builds (D68).
 - **Lead (D68):** Claude plans, reviews and merges. When the Owner says Claude is unavailable, Codex is the lead with
   the same authority (`CODEX.md`) until the Owner says Claude is back; Claude then reads the merges made meanwhile.
 - **The builder never reviews its own task.** Gemini-built → the lead (Claude, or Codex as backup lead); Codex-built →
-  Claude; Claude-built → Codex.
+  Claude; Claude-built → Codex; Local-built → pre-review by Codex or Gemini, final review by the lead (D142).
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names
   another agent, it does not plan. Otherwise it sets `Planning lock: <agent>` before editing plan docs or task scope,
   and clears it when done.
@@ -47,6 +48,8 @@ tasks; task files `docs/tasks/stage-N/NEX-###.md`). Read the index and the curre
 `draft` (planner writing) → `planned` → `in-progress` (implementer) → `ready-for-review` → `in-review` (reviewer) → `done`
 
 From `in-review` the reviewer may send a task back: `changes-requested` (implementer) → `ready-for-review`.
+Tasks marked `Builder: Local` (D142): `in-progress` (splitter, then `Local`) → `pre-review` (Codex or Gemini) →
+`ready-for-review`; process and split rules in `docs/LOCAL-BUILDS.md`, subtasks from `docs/templates/SUBTASK.md`.
 
 1. Change the status on the board **before** starting work, and set yourself as owner; fold board updates into the
    task/review commit rather than making separate board-only commits.
