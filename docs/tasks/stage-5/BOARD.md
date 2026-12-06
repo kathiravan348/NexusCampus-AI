@@ -23,7 +23,7 @@
 | NEX-355 | Contracts (M58): vendors, requisitions, quotes, AI quote comparison (a person decides) | B | done | Codex | 354 |
 | NEX-393 | Contracts (M58): purchase orders, goods receipts (M57 receipts), vendor invoices and 3-way match — split from NEX-355 | B | done | Codex | 355 |
 | NEX-356 | Contracts (M59): space bookings, maintenance tickets (L2), preventive maintenance plans, AI triage | B | done | Gemini | 354 |
-| NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration | B | planned | → Codex | 354, 356 |
+| NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration | B | done | Codex | 354, 356 |
 | NEX-394 | Contracts (M89): practical, clinical and flight-hour sign-off — split from NEX-357 | B | draft | — | 357 |
 | NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | done | Codex | 146 |
 | NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests | B | done | Codex | 146 |
