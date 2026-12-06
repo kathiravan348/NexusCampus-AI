@@ -69,3 +69,4 @@ export * from "./procurement";
 export * from "./procurement-orders";
 export * from "./facilities";
 export * from "./lab-safety";
+export * from "./statutory-returns";
