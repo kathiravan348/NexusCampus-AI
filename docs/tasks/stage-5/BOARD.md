@@ -7,7 +7,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
 
 **Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
-**Module list and order:** waiting for the Owner's OK (D140). NEX-349, NEX-388 and NEX-350 do not depend on it.
+**Module list and order:** approved by the Owner 2026-12-06 (D141).
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
