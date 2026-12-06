@@ -1,4 +1,4 @@
-"""Helm chart checks (NEX-120): lint, schema, pod hardening, NetworkPolicy, and Compose image parity."""
+"""Helm chart checks (NEX-120, NEX-348): lint, schema, storage, pod hardening, NetworkPolicy, and image parity."""
 
 import os
 import re
@@ -19,6 +19,8 @@ SECRET_ENV_VARS = {
     "NEXUS_OIDC_CLIENT_SECRET",
     "NEXUS_GRANT_SIGNING_KEY",
     "NEXUS_VAULT_TOKEN",
+    "NEXUS_S3_ACCESS_KEY",
+    "NEXUS_S3_SECRET_KEY",
     "NEXUS_ANTHROPIC_API_KEY",
     "NEXUS_CONTROL_AGENT_TOKEN",
     "POSTGRES_PASSWORD",
@@ -62,6 +64,20 @@ def _scalar(raw: str) -> Any:
     return int(s) if re.fullmatch(r"-?\d+", s) else s
 
 
+def _parse_yaml_val(v_s: str, lines: list[tuple[int, str]], idx: int, min_indent: int) -> tuple[Any, int]:
+    if v_s in ("|", "|-", ">", ">-"):
+        block: list[str] = []
+        while idx < len(lines) and lines[idx][0] > min_indent:
+            block.append(lines[idx][1])
+            idx += 1
+        return "\n".join(block), idx
+    if v_s:
+        return _scalar(v_s), idx
+    if idx < len(lines) and lines[idx][0] > min_indent:
+        return _parse_yaml_block(lines, idx, lines[idx][0])
+    return None, idx
+
+
 def _parse_yaml_block(lines: list[tuple[int, str]], idx: int, indent: int) -> tuple[Any, int]:
     """Minimal indent-aware YAML parser for Helm-rendered Kubernetes manifests (stdlib only)."""
     if lines[idx][1].startswith("- ") or lines[idx][1] == "-":
@@ -70,29 +86,12 @@ def _parse_yaml_block(lines: list[tuple[int, str]], idx: int, indent: int) -> tu
             rest = lines[idx][1][2:].strip() if lines[idx][1].startswith("- ") else ""
             idx += 1
             if not rest:
-                val, idx = (
-                    _parse_yaml_block(lines, idx, lines[idx][0])
-                    if idx < len(lines) and lines[idx][0] > indent
-                    else (None, idx)
-                )
+                val, idx = _parse_yaml_val("", lines, idx, indent)
                 items.append(val)
-                continue
-            if ":" in rest and not rest.startswith(("'", '"')):
+            elif ":" in rest and not rest.startswith(("'", '"')):
                 k, _, v = rest.partition(":")
-                item: dict[str, Any] = {}
-                v_s = v.strip()
-                if v_s in ("|", "|-", ">", ">-"):
-                    block: list[str] = []
-                    while idx < len(lines) and lines[idx][0] > indent + 2:
-                        block.append(lines[idx][1])
-                        idx += 1
-                    item[k.strip()] = "\n".join(block)
-                elif v_s:
-                    item[k.strip()] = _scalar(v_s)
-                elif idx < len(lines) and lines[idx][0] > indent + 2:
-                    item[k.strip()], idx = _parse_yaml_block(lines, idx, lines[idx][0])
-                else:
-                    item[k.strip()] = None
+                val, idx = _parse_yaml_val(v.strip(), lines, idx, indent + 2)
+                item: dict[str, Any] = {k.strip(): val}
                 if idx < len(lines) and lines[idx][0] == indent + 2 and not lines[idx][1].startswith("- "):
                     extra, idx = _parse_yaml_block(lines, idx, indent + 2)
                     if isinstance(extra, dict):
@@ -105,19 +104,7 @@ def _parse_yaml_block(lines: list[tuple[int, str]], idx: int, indent: int) -> tu
     mapping: dict[str, Any] = {}
     while idx < len(lines) and lines[idx][0] == indent and not lines[idx][1].startswith("- "):
         k, _, v = lines[idx][1].partition(":")
-        key, v_s, idx = str(_scalar(k.strip())), v.strip(), idx + 1
-        if v_s in ("|", "|-", ">", ">-"):
-            block = []
-            while idx < len(lines) and lines[idx][0] > indent:
-                block.append(lines[idx][1])
-                idx += 1
-            mapping[key] = "\n".join(block)
-        elif v_s:
-            mapping[key] = _scalar(v_s)
-        elif idx < len(lines) and lines[idx][0] > indent:
-            mapping[key], idx = _parse_yaml_block(lines, idx, lines[idx][0])
-        else:
-            mapping[key] = None
+        mapping[str(_scalar(k.strip()))], idx = _parse_yaml_val(v.strip(), lines, idx + 1, indent)
     return mapping, idx
 
 
@@ -159,86 +146,106 @@ def _pod_spec(doc: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _assert_storage_env(comps: dict[str, dict[str, Any]], endpoint: str, public: str, bucket: str, region: str) -> None:
+    expected = {
+        "NEXUS_S3_ENDPOINT_URL": endpoint,
+        "NEXUS_S3_PUBLIC_URL": public,
+        "NEXUS_S3_BUCKET": bucket,
+        "NEXUS_S3_REGION": region,
+    }
+    for comp in ("api", "worker", "migrate"):
+        pod = _pod_spec(comps[comp])
+        assert pod is not None
+        envs = {e["name"]: e for e in pod["containers"][0].get("env") or []}
+        for name, val in expected.items():
+            assert envs[name].get("value") == val, (comp, name)
+        for key in ("NEXUS_S3_ACCESS_KEY", "NEXUS_S3_SECRET_KEY"):
+            assert "value" not in envs[key], (comp, key)
+            assert envs[key]["valueFrom"]["secretKeyRef"] == {"name": "nexuscampus-app-secrets", "key": key}, (
+                comp,
+                key,
+            )
+
+
 def test_helm_lint_and_schema_rejects_unknown_keys_and_plaintext_secrets(tmp_path: Path) -> None:
-    lint = _run_helm("lint", str(CHART))
+    lint = _run_helm("lint", "--strict", str(CHART))
     assert lint.returncode == 0, lint.stdout + lint.stderr
 
     # No external chart dependencies.
-    chart_text = (CHART / "Chart.yaml").read_text(encoding="utf-8")
-    assert "dependencies:" not in chart_text
+    assert "dependencies:" not in (CHART / "Chart.yaml").read_text(encoding="utf-8")
 
-    # Unknown top-level key rejected by values.schema.json.
-    bad_unknown = tmp_path / "unknown.yaml"
-    bad_unknown.write_text("unexpectedOption: true\n", encoding="utf-8")
-    r_unk = _run_helm("template", "rel", str(CHART), "-f", str(bad_unknown))
-    assert r_unk.returncode != 0
-
-    # Plain-text secret keys rejected by values.schema.json.
-    for bad_yaml in ("secrets:\n  password: plain\n", "db:\n  password: plain\n", "api:\n  vaultToken: s.abc\n"):
-        f = tmp_path / "bad_secret.yaml"
+    # Unknown keys, plaintext secrets, and missing/insecure storage URLs are rejected by values.schema.json.
+    invalid_cases = (
+        "unexpectedOption: true\n",
+        "secrets:\n  password: plain\n",
+        "db:\n  password: plain\n",
+        "api:\n  vaultToken: s.abc\n",
+        "storage:\n  accessKey: plain\n",
+        "storage:\n  secretKey: plain\n",
+        "storage: null\n",
+        "storage:\n  endpointUrl: null\n",
+        'storage:\n  endpointUrl: ""\n',
+        "storage:\n  endpointUrl: http://s3.example.org\n",
+        "storage:\n  endpointUrl: http://localhost.evil.example\n",
+        "storage:\n  publicUrl: http://s3.example.org\n",
+    )
+    for bad_yaml in invalid_cases:
+        f = tmp_path / "bad.yaml"
         f.write_text(bad_yaml, encoding="utf-8")
         res = _run_helm("template", "rel", str(CHART), "-f", str(f))
         assert res.returncode != 0, bad_yaml
+        assert "schema" in (res.stdout + res.stderr).lower(), (bad_yaml, res.stderr)
 
 
 def test_default_render_pod_security_network_policies_and_compose_image_parity() -> None:
     res = _run_helm("template", "campus", str(CHART))
     assert res.returncode == 0, res.stderr
     docs = _load_k8s_docs(res.stdout)
+    assert not any(d.get("kind") == "Secret" for d in docs)
 
     workloads = [d for d in docs if _pod_spec(d) is not None]
     comps = {d["metadata"]["labels"]["app.kubernetes.io/component"]: d for d in workloads}
     assert set(comps) == {"api", "worker", "web", "migrate", "db", "valkey", "openbao", "keycloak"}
 
-    # Migrate job is a forward-only pre-install / pre-upgrade hook.
+    # Migrate job is a forward-only pre-install / pre-upgrade hook running migrations then bucket init.
     mig_ann = comps["migrate"]["metadata"]["annotations"]
     assert mig_ann["helm.sh/hook"] == "pre-install,pre-upgrade"
+    mig_pod = _pod_spec(comps["migrate"])
+    assert mig_pod is not None
+    mig_cmd = " ".join(mig_pod["containers"][0]["command"])
+    assert "alembic upgrade head" in mig_cmd and "nexus-storage-init" in mig_cmd
+    assert mig_cmd.index("alembic upgrade head") < mig_cmd.index("nexus-storage-init")
+
+    _assert_storage_env(comps, "https://s3.example.org", "", "nexus-files", "us-east-1")
 
     # Every rendered pod meets step 3 hardening rules & no plain secrets in env.
     for comp, doc in comps.items():
         pod = _pod_spec(doc)
-        assert pod is not None
-        assert pod.get("automountServiceAccountToken") is False, comp
-        assert not pod.get("hostNetwork"), comp
-        assert not pod.get("hostPID"), comp
-        assert not pod.get("hostIPC"), comp
-        for vol in pod.get("volumes") or []:
-            assert "hostPath" not in vol, comp
+        assert pod is not None and pod.get("automountServiceAccountToken") is False, comp
+        assert not any(pod.get(k) for k in ("hostNetwork", "hostPID", "hostIPC")), comp
+        assert all("hostPath" not in vol for vol in pod.get("volumes") or []), comp
         psc = pod.get("securityContext") or {}
-        assert psc.get("runAsNonRoot") is True, comp
-        assert (psc.get("seccompProfile") or {}).get("type") == "RuntimeDefault", comp
-
+        assert psc.get("runAsNonRoot") is True and (psc.get("seccompProfile") or {}).get("type") == "RuntimeDefault", (
+            comp
+        )
         for c in pod["containers"]:
             csc = c.get("securityContext") or {}
-            assert csc.get("allowPrivilegeEscalation") is False, comp
-            assert csc.get("runAsNonRoot") is True, comp
+            assert csc.get("allowPrivilegeEscalation") is False and csc.get("runAsNonRoot") is True, comp
             assert (csc.get("capabilities") or {}).get("drop") == ["ALL"], comp
-            if comp != "keycloak":
-                assert csc.get("readOnlyRootFilesystem") is True, comp
+            assert comp == "keycloak" or csc.get("readOnlyRootFilesystem") is True, comp
             resources = c.get("resources") or {}
             assert resources.get("requests") and resources.get("limits"), comp
-            if comp != "migrate":
-                assert c.get("livenessProbe") and c.get("readinessProbe"), comp
+            assert comp == "migrate" or (c.get("livenessProbe") and c.get("readinessProbe")), comp
             for env in c.get("env") or []:
-                if env["name"] in SECRET_ENV_VARS:
+                if env["name"] in SECRET_ENV_VARS or env["name"].endswith(("_KEY", "_SECRET", "_PASSWORD", "_TOKEN")):
                     assert "value" not in env and "secretKeyRef" in (env.get("valueFrom") or {}), (comp, env["name"])
 
     # Every rendered image matches deploy/compose/compose.yaml verbatim (including sha256 digests).
-    compose_imgs = _compose_images()
-    mapping = {
-        "api": compose_imgs["api"],
-        "worker": compose_imgs["worker"],
-        "migrate": compose_imgs["migrate"],
-        "web": compose_imgs["web"],
-        "db": compose_imgs["db"],
-        "valkey": compose_imgs["redis"],
-        "openbao": compose_imgs["vault"],
-        "keycloak": compose_imgs["keycloak"],
-    }
-    for comp, expected_img in mapping.items():
+    c_img = _compose_images()
+    for comp in comps:
         pod = _pod_spec(comps[comp])
-        assert pod is not None
-        assert pod["containers"][0]["image"] == expected_img, comp
+        svc = {"valkey": "redis", "openbao": "vault"}.get(comp, comp)
+        assert pod is not None and pod["containers"][0]["image"] == c_img[svc], comp
 
     # NetworkPolicies: default-deny + web -> api + backing services; no outbound 443 when control.url is empty.
     netpols = {d["metadata"]["name"]: d for d in docs if d.get("kind") == "NetworkPolicy"}
@@ -260,15 +267,21 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
         "valkey:\n  enabled: false\n  external:\n    host: valkey.internal.example\n"
         "openbao:\n  enabled: false\n  external:\n    url: https://openbao.internal.example\n"
         "keycloak:\n  enabled: false\n  external:\n    url: https://sso.internal.example\n"
+        "storage:\n  endpointUrl: http://127.0.0.1:8333\n  publicUrl: https://campus.example.org\n"
+        "  bucket: campus-media\n  region: ap-south-1\n"
         "control:\n  url: https://control.nexuscampus.example\n  airGapped: false\n"
         "ingress:\n  enabled: true\n  tlsSecretName: campus-tls\n",
         encoding="utf-8",
     )
+    for extra in ((), ("--set", "control.airGapped=true")):
+        lint = _run_helm("lint", "--strict", str(CHART), "-f", str(ext), *extra)
+        assert lint.returncode == 0, lint.stdout + lint.stderr
     res = _run_helm("template", "campus", str(CHART), "-f", str(ext))
     assert res.returncode == 0, res.stderr
     docs = _load_k8s_docs(res.stdout)
-    workloads = {d["metadata"]["labels"]["app.kubernetes.io/component"] for d in docs if _pod_spec(d) is not None}
-    assert workloads == {"api", "worker", "web", "migrate"}
+    comps = {d["metadata"]["labels"]["app.kubernetes.io/component"]: d for d in docs if _pod_spec(d) is not None}
+    assert set(comps) == {"api", "worker", "web", "migrate"}
+    _assert_storage_env(comps, "http://127.0.0.1:8333", "https://campus.example.org", "campus-media", "ap-south-1")
 
     # Ingress uses the named TLS Secret.
     ing = next(d for d in docs if d.get("kind") == "Ingress")

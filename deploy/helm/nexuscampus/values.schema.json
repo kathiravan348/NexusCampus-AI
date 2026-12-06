@@ -7,6 +7,7 @@
     "publicUrl",
     "keycloakPublicUrl",
     "region",
+    "storage",
     "secrets",
     "images",
     "api",
@@ -76,6 +77,28 @@
         "url": { "type": "string", "pattern": "^(|https://.+)$" },
         "airGapped": { "type": "boolean" },
         "telemetryEnabled": { "type": "boolean" }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["endpointUrl", "bucket", "region"],
+      "properties": {
+        "endpointUrl": {
+          "type": "string",
+          "pattern": "^(https://[^\\s/@]+(/.*)?|http://(localhost|127\\.0\\.0\\.1|\\[::1\\])(:[0-9]{1,5})?(/.*)?)$"
+        },
+        "publicUrl": {
+          "type": "string",
+          "pattern": "^(|https://[^\\s/@]+(/.*)?|http://(localhost|127\\.0\\.0\\.1|\\[::1\\])(:[0-9]{1,5})?(/.*)?)$"
+        },
+        "bucket": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$"
+        },
+        "region": { "type": "string", "minLength": 1 }
       }
     },
     "secrets": {
