@@ -27,6 +27,7 @@ export * from "./tutor";
 export * from "./analytics";
 export * from "./timetable";
 export * from "./attendance";
+export * from "./staff-attendance";
 export * from "./fees";
 export * from "./accounting";
 export * from "./assessment";
