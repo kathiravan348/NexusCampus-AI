@@ -11,7 +11,8 @@
 > more unsealed free text about learners (V-2, §1) and no object store in the self-hosted Compose bundle (§1, §5.5).
 > Planned (D136, D137): NEX-345–NEX-347 seal the text and seed the missing M41 rows; NEX-344 and NEX-348 add file storage
 > to Compose and Helm. Then item 5 runs; items 2 and 3 carry forward as at Stage 3 (D86).
-> **Updated 2026-12-06:** NEX-344, NEX-345 and NEX-346 are done; V-2 passes again (§1). Left: NEX-347, NEX-348, item 5.
+> **Updated 2026-12-06:** NEX-344, NEX-345 and NEX-346 are done; V-2 passes again (§1). NEX-347 seeds the M41 rows and
+> current M46 risk scores (D138), done. Left: NEX-348, item 5.
 
 ## 1. Result at a glance
 
@@ -69,7 +70,8 @@ app and through the real API on the seeded dev database.
    request is refused (`409`); the teacher reads audits and advice but cannot decide (`403`); the learner can read
    neither registrations nor advice (`403`). Each write left one audit row with ids only (`changes` empty). Demo data
    reset afterwards (`nexus-seed --clear`, `nexus-seed`). Found: the demo seed has no M41 level exams or practice
-   feedback (fixtures have them; NEX-325 did not list them), so those lists are empty on real data.
+   feedback (fixtures have them; NEX-325 did not list them), so those lists are empty on real data. Fixed by NEX-347
+   (2026-12-06), which also adds M46 risk scores valid into 2027 (every demo score had expired, D138).
 5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0071` and SeaweedFS — **not run**: Compose
    storage is in (NEX-344) and `0070`, `0071` are merged (NEX-345, NEX-346); run it, upgrading a Stage 3 install.
 6. Optional: a full `check-main.sh` run on `main` before tagging the release.
