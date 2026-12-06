@@ -36,9 +36,9 @@ spec:
           image: {{ include "nexuscampus.image" .Values.images.api | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           command:
-            - alembic
-            - upgrade
-            - head
+            - sh
+            - -ec
+            - "alembic upgrade head && nexus-storage-init"
           env:
             {{- include "nexuscampus.appEnv" . | nindent 12 }}
           securityContext:

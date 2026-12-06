@@ -1,14 +1,16 @@
 # NexusCampus — self-hosted Kubernetes Helm chart
 
-Installs the same NexusCampus product stack as `deploy/compose/` on Kubernetes (DM-9, D48): `api`, `worker`, `web`,
-forward-only `migrate` hook Job, and switchable `db` (PostgreSQL 16 + pgvector), `valkey`, `openbao`, and `keycloak`.
-No external chart dependencies are downloaded from the internet; every third-party image is pinned by SHA-256 digest.
+Installs the NexusCampus product stack on Kubernetes (DM-9, D48): `api`, `worker`, `web`, forward-only `migrate` hook
+Job, and switchable `db` (PostgreSQL 16 + pgvector), `valkey`, `openbao`, and `keycloak`. Object storage is always
+external (the chart ships no storage server, D137). No external chart dependencies are downloaded from the internet;
+every third-party image is pinned by SHA-256 digest.
 
 ## Prerequisites
 
 - Kubernetes 1.28+ with a CNI that enforces `NetworkPolicy` (e.g. Cilium, Calico) and a default `StorageClass` when
   using built-in StatefulSets.
 - Helm 3.14+ / 4.x.
+- An S3-compatible object store (with a private bucket, or credentials allowed to create it).
 - Pre-created Kubernetes Secrets (never put secret values in `values.yaml` — `values.schema.json` rejects them).
 
 ## 1. Create Secrets
@@ -22,6 +24,8 @@ kubectl -n nexuscampus create secret generic nexuscampus-app-secrets \
   --from-literal=NEXUS_OIDC_CLIENT_SECRET="$(openssl rand -hex 24)" \
   --from-literal=NEXUS_GRANT_SIGNING_KEY="$(openssl rand -hex 32)" \
   --from-literal=NEXUS_VAULT_TOKEN="" \
+  --from-literal=NEXUS_S3_ACCESS_KEY="<s3-access-key>" \
+  --from-literal=NEXUS_S3_SECRET_KEY="<s3-secret-key>" \
   --from-literal=NEXUS_ANTHROPIC_API_KEY="" \
   --from-literal=NEXUS_CONTROL_AGENT_TOKEN=""
 
@@ -43,11 +47,15 @@ If enabling Ingress (`ingress.enabled=true`), also create the TLS Secret named i
 helm upgrade --install nexuscampus deploy/helm/nexuscampus \
   --namespace nexuscampus \
   --set publicUrl=https://campus.example.org \
-  --set keycloakPublicUrl=https://login.example.org
+  --set keycloakPublicUrl=https://login.example.org \
+  --set storage.endpointUrl=https://s3.example.org \
+  --set storage.bucket=nexus-files \
+  --set storage.region=us-east-1
 ```
 
 For production, pin released `images.api` and `images.web` digests (`registry/nexuscampus-api@sha256:…`). Every
-install and upgrade runs the `migrate` pre-install / pre-upgrade Job (`alembic upgrade head`, forward-only).
+install and upgrade runs the `migrate` pre-install / pre-upgrade Job (`alembic upgrade head`, forward-only, followed
+by `nexus-storage-init` to ensure the private bucket exists).
 
 ## 3. Initialise & unseal OpenBao (first install)
 
@@ -69,6 +77,56 @@ auto-unseal or switch `openbao.enabled=false` and point `openbao.external.url` a
 
 Set `<service>.enabled=false` and configure `<service>.external.*` for any combination of PostgreSQL (`db`), Valkey
 (`valkey`), OpenBao (`openbao`), and Keycloak (`keycloak`).
+
+## 5. Object storage (external S3-compatible store)
+
+The chart ships no storage server (D137): bring any S3-compatible store (e.g. AWS S3, Cloudflare R2, Ceph RGW, Garage,
+or self-hosted SeaweedFS) and configure `storage.endpointUrl` (`https://`, or `http://` on loopback only),
+`storage.bucket`, and `storage.region`. Put `NEXUS_S3_ACCESS_KEY` and `NEXUS_S3_SECRET_KEY` only in
+`secrets.appExistingSecret` (`nexuscampus-app-secrets`).
+
+- **Keep the bucket private:** never allow public read or write on the bucket. The API authorizes every access and
+  issues short-lived signed `POST` upload policies and signed `GET` fetch links (D126). The `migrate` Job runs
+  `nexus-storage-init` after migrations to create the bucket if missing.
+- **Browser access — option A (CORS, different origin):** leave `storage.publicUrl` empty (uses `storage.endpointUrl`)
+  or set it to the store's browser-facing URL, and allow your campus origin (`publicUrl`) for `POST` and `GET` in the
+  bucket's CORS rules.
+- **Browser access — option B (same origin via ingress, the Compose way; stores that serve path-style requests on any
+  `Host`, such as SeaweedFS — not AWS S3):** set `storage.publicUrl` to the campus address (`publicUrl`) and route `/<bucket>/` (for example `/nexus-files/`) to the store at your ingress or reverse
+  proxy with the `Host` header kept unchanged so SigV4 signatures match, the path passed unchanged, request buffering
+  off, body size allowed up to the largest upload (`2100m`), `Cookie` stripped, and `Cache-Control: no-store`,
+  `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; sandbox` on responses.
+- **NetworkPolicy (default on):** the chart's default-deny policy blocks the store, and it opens no outbound `443` on
+  its own (only for Control). Before `helm install` or the upgrade that adds storage, apply a policy that lets `api`,
+  `worker` and `migrate` reach your store's address and port; without it the `migrate` Job fails at
+  `nexus-storage-init` and the install stops. Narrow `to` to your store:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexuscampus-object-store
+  namespace: nexuscampus
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: nexuscampus   # the Helm release name
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: In
+        values: [api, worker, migrate]
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.20.0.0/24   # your object store's address range
+      ports:
+        - protocol: TCP
+          port: 443              # your store's port (storage.endpointUrl)
+```
+
+- **Upgrading an install from before Stage 4:** add `NEXUS_S3_ACCESS_KEY` and `NEXUS_S3_SECRET_KEY` to the app Secret
+  and set `storage.*` first; the `api`, `worker` and `migrate` pods do not start without the two keys.
 
 ## Security defaults
 

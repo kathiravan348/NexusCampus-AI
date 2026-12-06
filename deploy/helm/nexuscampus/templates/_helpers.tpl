@@ -119,6 +119,24 @@ app.kubernetes.io/component: {{ .component }}
       name: {{ .Values.secrets.appExistingSecret | quote }}
       key: NEXUS_VAULT_TOKEN
       optional: true
+- name: NEXUS_S3_ENDPOINT_URL
+  value: {{ .Values.storage.endpointUrl | quote }}
+- name: NEXUS_S3_PUBLIC_URL
+  value: {{ .Values.storage.publicUrl | default "" | quote }}
+- name: NEXUS_S3_BUCKET
+  value: {{ .Values.storage.bucket | quote }}
+- name: NEXUS_S3_REGION
+  value: {{ .Values.storage.region | quote }}
+- name: NEXUS_S3_ACCESS_KEY
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.appExistingSecret | quote }}
+      key: NEXUS_S3_ACCESS_KEY
+- name: NEXUS_S3_SECRET_KEY
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.appExistingSecret | quote }}
+      key: NEXUS_S3_SECRET_KEY
 - name: NEXUS_GRANT_SIGNING_KEY
   valueFrom:
     secretKeyRef:

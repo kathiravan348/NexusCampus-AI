@@ -21,6 +21,16 @@ control:
   airGapped: false
   telemetryEnabled: false
 
+# External S3-compatible object storage (D126, D137; the chart ships no storage server).
+# Keys NEXUS_S3_ACCESS_KEY and NEXUS_S3_SECRET_KEY live only in secrets.appExistingSecret.
+storage:
+  # Required; must use https:// (or http:// on loopback only).
+  endpointUrl: "https://s3.example.org"
+  # Optional browser-facing origin for signed links; empty uses endpointUrl.
+  publicUrl: ""
+  bucket: "nexus-files"
+  region: "us-east-1"
+
 # Kubernetes Secret names only (never values). See README.md for required keys.
 secrets:
   appExistingSecret: "nexuscampus-app-secrets"
