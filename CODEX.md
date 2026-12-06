@@ -13,7 +13,7 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 3. **Git:** branch `task/NEX-###` from `main` for a build; review on the task branch itself. Never `push` unless the
    Owner says so in this session. Never `--force`, `reset --hard`, rebase or amend a commit that is on `main` or
    pushed, delete a branch, or switch branches with uncommitted work. Commit names only: `NEX-###: …`, `review: …`,
-   `plan: …`, `Merge task/NEX-###: …`, `revert: …` (`wip: NEX-### S#` only from the Local runner, squashed in pre-review).
+   `plan: …`, `Merge task/NEX-###: …`, `revert: …` (`wip: NEX-### …` only for Local tasks: split and runner commits, squashed in pre-review).
 4. **Rule files** (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CODEX.md`, `docs/DECISIONS.md`, `docs/PLAN.md`) change only
    when the Owner asks for that change in this session, as one `plan:` commit that also records a decision.
 5. **Shared dev stack:** leave every database, container and server as you found it: stop dev servers you started,

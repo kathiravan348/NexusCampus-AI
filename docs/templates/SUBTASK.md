@@ -28,8 +28,8 @@ File `path/to/Name.test.tsx`:
 1. <input> → <expected result>
 2. <input> → <expected result>
 
-## Check (must pass)
-`fnm exec --using=24 -- pnpm --dir frontend --filter <package> test`
+## Check (must pass: lint, typecheck and test of the package — tests alone let a model game them)
+`fnm exec --using=24 -- pnpm --dir frontend --filter <package> run --sequential "/^(lint|typecheck|test)$/"`
 
 ## Checker list (mimo answers pass / fail per line)
 - Only the files under Change are touched.

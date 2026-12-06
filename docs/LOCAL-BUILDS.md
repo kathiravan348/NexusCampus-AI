@@ -7,7 +7,9 @@
 - Ollama 0.40+ (`OLLAMA_CONTEXT_LENGTH=65536`, flash attention, `q8_0` KV cache, 1 model loaded, 1 request at a time;
   the Ollama app's own context slider must match, it wins over the variable).
 - Builder `qwen3-coder:30b`; challenger `flint-1.1:40b-a2b-q4_K_M` (pilot compares them); checker `mimo-v2.6:9b-q4_K_M`.
-- Runner: a coding-agent CLI driving Ollama (Aider or Codex CLI `--oss`; installing one needs the Owner's OK).
+- Runner: `tools/local-build/run.py` (standard-library Python) drives Aider 0.86.2 (`uv tool install aider-chat
+  --python 3.12`; config in the Owner's home: `.aider.conf.yml`, `.aider.model.settings.yml`,
+  `.aider.model.metadata.json`; logs in `~/.aider-logs`; `.aider*` is in `.git/info/exclude`).
 - Never shipped, never called by product code (product AI goes through the AI gateway only, D14). The runner never
   reads `backend/.env` or OpenBao, and never pushes.
 
@@ -22,9 +24,14 @@ files, or a V-1…V-7 concern.
    `docs/tasks/stage-N/NEX-###/S1.md`, `S2.md`, … from `docs/templates/SUBTASK.md`, and list them under `## Subtasks`
    in the parent. Splitting never changes the parent's `Files`, scope, acceptance checks or decisions; anything unclear
    goes under the parent's `Questions` and the split stops. Work in the worktree `../NexusCampus-AI-local` on branch
-   `task/NEX-###` (`AGENTS.md` §3.8). Then set owner `Local`.
-2. **Build** — `in-progress`, owner `Local`. The runner takes subtasks in order (respecting `Depends on`), one at a time:
-   - builder edits only the subtask's `Change` files; run the subtask's `Check`;
+   `task/NEX-###` (`AGENTS.md` §3.8). Check with `uv run --no-project --python 3.12 tools/local-build/run.py
+   NEX-### --dry-run` (exit 0 = every subtask parses), set owner `Local`, commit `wip: NEX-### split`.
+2. **Build** — `in-progress`, owner `Local`. In the worktree: `uv run --no-project --python 3.12
+   tools/local-build/run.py NEX-###` (options: `--builder flint-1.1:40b-a2b-q4_K_M`, `--only S2`, `--retry-blocked`,
+   `--no-checker`). It needs a clean tree on `task/NEX-###` and holds a lock so only one runner works per checkout.
+   It takes subtasks in order (respecting `Depends on`), one at a time:
+   - builder edits only the subtask's `Change` files (edits elsewhere are reverted and count as a failed attempt; a
+     `Test` file that already exists is read-only, one that does not is written by the builder); run the `Check`;
    - checker (mimo) answers pass / fail for each line of the subtask's checker list against the diff;
    - both pass → commit `wip: NEX-### S#`, subtask `built`; otherwise feed the errors back and retry;
    - after **3 failed attempts** → subtask `blocked` with the last error (≤ 10 lines); continue with subtasks that do
@@ -44,7 +51,10 @@ files, or a V-1…V-7 concern.
 - Name a **pattern file** to copy (an existing, merged file of the same kind).
 - Write every name: paths, exports, props and types, Zod fields, routes, message keys.
 - Write every text key with `en`, `hi`, `ta` and a description; the builder never translates.
-- Write the test (or exact test cases with expected values) and one scoped check command.
+- Write the test (or exact test cases with expected values) and one scoped check command that runs the package's
+  lint, typecheck and test. Prefer writing the test file yourself in the split commit: an existing test is
+  read-only for the builder. Local models game weak tests (seen in the runner test: a call counter made `1 == 2`
+  pass), so tests check behaviour, and the checker always asks "no gaming, no duplicate leftovers".
 - Leave no choice: never "choose", "decide", "if needed", "as appropriate", "etc.". Masking, roles and offline level
   are stated, not implied.
 
