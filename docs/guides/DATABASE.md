@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-06 (Stage 4 build through M46 early-warning notes and M91 captions and reflections sealing, NEX-346) · Migrations: product `0071_seal_early_warning_media`, Nexus Control
+> State as of: 2026-12-06 (Stage 4 build through M41 level exams, practice recordings and practice feedback and current M46 risk scores in demo data, NEX-347) · Migrations: product `0071_seal_early_warning_media`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -832,7 +832,7 @@ path and grants execute to `nexus_app`. It returns the public fields for one cod
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
 each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
-`demo_fixtures.json` version 19 (NEX-298, NEX-324, NEX-325, D122). The Stage 4 tables are written after Stage 3 and deleted
+`demo_fixtures.json` version 20 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). The Stage 4 tables are written after Stage 3 and deleted
 first on reset, in child-first order. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
 before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
 rows are removed.
@@ -851,7 +851,7 @@ rows are removed.
 | M38 | `support_plans`, `support_goals`, `support_accommodations`, `support_sessions`, `support_goal_progress` |
 | M39 | `catalogue_records`, `library_copies`, `loans`, `holds`, `library_fines`, `reading_recommendations` |
 | M40 | `test_series`, `test_series_class_groups`, `test_series_tests`, `test_ranks`, `doubts`, `doubt_answers`, `weak_topic_plans`, `weak_topic_plan_topics` |
-| M41 | `catalogue_courses`, `session_packs`, `pack_purchases`, `class_sessions`, `session_bookings` |
+| M41 | `catalogue_courses`, `session_packs`, `pack_purchases`, `class_sessions`, `session_bookings`, `level_exams`, `practice_feedback` |
 | M42 | `program_requirements`, `program_requirement_subjects`, `registration_windows`, `elective_registrations`, `elective_registration_choices`, `degree_audits`, `degree_audit_requirements`, `theses`, `thesis_supervisors`, `thesis_milestones`, `path_advice`, `path_advice_suggestions` |
 | M43 | `store_products`, `store_product_refs`, `coupons`, `coupon_products`, `affiliates`, `store_orders`, `store_order_lines`, `store_subscriptions`, `affiliate_conversions` |
 | M44 | `surveys`, `survey_questions`, `survey_class_groups`, `survey_course_spaces`, `survey_result_viewers`, `survey_responses`, `survey_answers` |
@@ -860,7 +860,9 @@ rows are removed.
 | M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
-from the answers when read. Demo credentials carry public proof references with a null stored signature.
+from the answers when read. Demo credentials carry public proof references with a null stored signature. Harmony's
+practice audio recordings are seeded into `media_items` without file bytes (as the other demo media), and each M46
+tenant includes a current risk score valid until its 2026–27 academic year ends (D138).
 The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
 The shared test database starts with empty Stage 3 and Stage 4 tables.
 

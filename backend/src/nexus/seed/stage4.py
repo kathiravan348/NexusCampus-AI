@@ -84,6 +84,8 @@ _TABLE_GROUPS = (
     ("packPurchases", "pack_purchases"),
     ("classSessions", "class_sessions"),
     ("sessionBookings", "session_bookings"),
+    ("levelExams", "level_exams"),
+    ("practiceFeedback", "practice_feedback"),
     ("programRequirements", "program_requirements", "program_requirement_subjects"),
     ("registrationWindows", "registration_windows"),
     ("electiveRegistrations", "elective_registrations", "elective_registration_choices"),

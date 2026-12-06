@@ -26,7 +26,7 @@ from nexus.seed.stage4 import STAGE4_TABLES_CHILD_FIRST, seed_stage4
 from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
-FIXTURES_VERSION = 19
+FIXTURES_VERSION = 20
 #: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
     *STAGE4_TABLES_CHILD_FIRST,

@@ -54,7 +54,7 @@ describe("M46 hooks", () => {
       } = result.current;
       expect(engagement.data?.total).toBe(2);
       expect(engagementByLearner.data?.items).toHaveLength(1);
-      expect(riskScores.data?.total).toBe(1);
+      expect(riskScores.data?.total).toBe(2);
       expect(riskScoresByFilter.data?.items).toEqual(riskScores.data?.items);
       expect(highRiskScores.data?.total).toBe(0);
       expect(riskScore.data?.aiGenerated).toBe(true);

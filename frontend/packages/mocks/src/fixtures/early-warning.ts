@@ -11,14 +11,14 @@ import type {
   RiskReviewStatus,
   RiskScore,
 } from "@nexus/contracts";
-import { PERSON, TENANT as T } from "./ids";
+import { PERSON } from "./ids";
 import { LEARNER as L } from "./ids-stage3";
 import { INTERVENTION as ITV, RISK_SCORE as RSK } from "./ids-stage4-assess";
 import { COURSE_SPACE as CS } from "./ids-stage4-learning";
 import { LEARNERS } from "./learner-records";
 import { ROLE_PROFILES } from "./role-profiles";
 
-const z = (s: string): string => `2026-${s}:00Z`;
+const z = (s: string): string => (s.includes("Z") ? s : `2026-${s}:00Z`);
 const d = (s: string): string => `2026-${s}`;
 
 function staffId(personId: string): string {
@@ -84,24 +84,19 @@ const rf = (
   sourceModule: RiskFactorSource,
 ): RiskFactor => ({ code, weightBps, detail, sourceModule });
 
+type RiskMeta = readonly [string, string, CapabilityTier, string, number, RiskLevel];
+type RiskReview = readonly [string, string, string];
+
 function rsk(
-  id: string,
-  tenantId: string,
-  learnerId: string,
-  tier: CapabilityTier,
-  modelVersion: string,
-  scoreBps: number,
-  level: RiskLevel,
+  [id, learnerId, tier, modelVersion, scoreBps, level]: RiskMeta,
   factors: RiskFactor[],
   window: readonly [string, string],
   status: RiskReviewStatus,
-  reviewedByStaffProfileId: string | null = null,
-  reviewedAt: string | null = null,
-  reviewNote: string | null = null,
+  review?: RiskReview,
 ): RiskScore {
   return {
     id,
-    tenantId,
+    tenantId: learnerTenant(learnerId),
     learnerId,
     aiGenerated: true,
     tier,
@@ -112,21 +107,15 @@ function rsk(
     computedAt: z(window[0]),
     validUntil: z(window[1]),
     status,
-    reviewedByStaffProfileId,
-    reviewedAt: reviewedAt ? z(reviewedAt) : null,
-    reviewNote,
+    reviewedByStaffProfileId: review ? review[0] : null,
+    reviewedAt: review ? z(review[1]) : null,
+    reviewNote: review ? review[2] : null,
   };
 }
 
 export const RISK_SCORES: readonly RiskScore[] = [
   rsk(
-    RSK.axDivyaHigh,
-    T.apex,
-    L.axDivya,
-    "balanced",
-    "ew-v1.2",
-    8100,
-    "high",
+    [RSK.axDivyaHigh, L.axDivya, "balanced", "ew-v1.2", 8100, "high"],
     [
       rf("low_scores", 4500, "Timed mock scored below threshold under negative marking.", "M33"),
       rf("low_engagement", 2500, "No completed items in Foundation Algebra over 17 days.", "M30"),
@@ -134,18 +123,14 @@ export const RISK_SCORES: readonly RiskScore[] = [
     ],
     ["09-18T06:00", "10-18T06:00"],
     "confirmed",
-    S.axMeena,
-    "09-18T09:00",
-    "Confirmed after mock test result; scheduling small-group catch-up.",
+    [
+      S.axMeena,
+      "09-18T09:00",
+      "Confirmed after mock test result; scheduling small-group catch-up.",
+    ],
   ),
   rsk(
-    RSK.nbAidenMed,
-    T.northbridge,
-    L.nbAiden,
-    "balanced",
-    "ew-v1.2",
-    6200,
-    "medium",
+    [RSK.nbAidenMed, L.nbAiden, "balanced", "ew-v1.2", 6200, "medium"],
     [
       rf("missing_work", 5000, "Two lab tasks missing or returned for resubmission.", "M32"),
       rf("attendance_drop", 3500, "Attendance fell below 80% during the first three weeks.", "M17"),
@@ -154,40 +139,59 @@ export const RISK_SCORES: readonly RiskScore[] = [
     "open",
   ),
   rsk(
-    RSK.rvOliverLow,
-    T.riverside,
-    L.rvOliver,
-    "fast",
-    "ew-v1.2",
-    3100,
-    "low",
+    [RSK.rvOliverLow, L.rvOliver, "fast", "ew-v1.2", 3100, "low"],
     [
       rf("late_work", 4000, "One English essay submitted one day past the due date.", "M32"),
       rf("low_engagement", 3000, "Fewer course space logins than the cohort median.", "M30"),
     ],
     ["09-19T06:00", "10-19T06:00"],
     "dismissed",
-    S.rvTom,
-    "09-19T14:00",
-    "Late essay was pre-agreed for an inter-school fixture.",
+    [S.rvTom, "09-19T14:00", "Late essay was pre-agreed for an inter-school fixture."],
   ),
   rsk(
-    RSK.rvEllaExpired,
-    T.riverside,
-    L.rvElla,
-    "balanced",
-    "ew-v1.1",
-    5400,
-    "medium",
+    [RSK.rvEllaExpired, L.rvElla, "balanced", "ew-v1.1", 5400, "medium"],
     [
       rf("score_decline", 4500, "Opening diagnostic score dropped relative to prior term.", "M20"),
       rf("low_engagement", 3500, "Only two course space visits during the opening week.", "M30"),
     ],
     ["09-03T06:00", "09-12T06:00"],
     "confirmed",
-    S.rvTom,
-    "09-04T09:00",
-    "Early-term dip addressed via essay outline support.",
+    [S.rvTom, "09-04T09:00", "Early-term dip addressed via essay outline support."],
+  ),
+  // Current scores valid until each institution's 2026-27 academic year end (D138).
+  rsk(
+    [RSK.axDivyaCurrent, L.axDivya, "balanced", "ew-v1.2", 7800, "high"],
+    [
+      rf("low_scores", 4500, "Timed mock stayed below target under negative marking.", "M33"),
+      rf("low_engagement", 2500, "Algebra practice slowed over the past two weeks.", "M30"),
+      rf("attendance_drop", 1800, "Attendance slipped to 78% in November sessions.", "M17"),
+    ],
+    ["12-01T06:00", "2027-06-30T17:00:00Z"],
+    "open",
+  ),
+  rsk(
+    [RSK.nbAidenCurrent, L.nbAiden, "balanced", "ew-v1.2", 6400, "medium"],
+    [
+      rf(
+        "missing_work",
+        4800,
+        "One CS101 lab milestone is unsubmitted past the checkpoint.",
+        "M32",
+      ),
+      rf("attendance_drop", 3200, "Seminar attendance dipped below 80% in late November.", "M17"),
+    ],
+    ["12-01T06:00", "2027-05-14T17:00:00Z"],
+    "open",
+  ),
+  rsk(
+    [RSK.rvOliverCurrent, L.rvOliver, "fast", "ew-v1.2", 3400, "low"],
+    [
+      rf("late_work", 4200, "One autumn English homework task arrived a day late.", "M32"),
+      rf("low_engagement", 2800, "Course space reading visits trailed the cohort median.", "M30"),
+    ],
+    ["12-01T06:00", "2027-07-21T17:00:00Z"],
+    "confirmed",
+    [S.rvTom, "12-02T09:00", "Reviewed with Oliver; autumn essay pacing is back on track."],
   ),
 ];
 

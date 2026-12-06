@@ -69,12 +69,21 @@ function signInAs(personId: string, role: SystemRoleKey) {
 function riverside() {
   const snapshots = mockDb.engagementSnapshots.filter((row) => row.tenantId === tenant);
   const scores = mockDb.riskScores.filter((row) => row.tenantId === tenant);
-  const activeScore = scores.find((row) => Date.parse(row.validUntil) >= demoNowMs)!;
+  const activeScores = scores.filter((row) => Date.parse(row.validUntil) >= demoNowMs);
+  const activeScore = activeScores[0]!;
   const expiredScore = scores.find((row) => Date.parse(row.validUntil) < demoNowMs)!;
   const oliverSnapshot = snapshots.find((row) => row.learnerId === activeScore.learnerId)!;
   const miaSnapshot = snapshots.find((row) => row.learnerId !== activeScore.learnerId)!;
   const intervention = mockDb.interventions.find((row) => row.tenantId === tenant)!;
-  return { snapshots, activeScore, expiredScore, oliverSnapshot, miaSnapshot, intervention };
+  return {
+    snapshots,
+    activeScores,
+    activeScore,
+    expiredScore,
+    oliverSnapshot,
+    miaSnapshot,
+    intervention,
+  };
 }
 
 async function parse<T>(response: Response, schema: Parser<T>): Promise<T> {
@@ -91,7 +100,8 @@ afterAll(() => server.close());
 
 describe("M46 read handlers", () => {
   it("serves all M46 endpoints to an admin and hides expired risk scores", async () => {
-    const { snapshots, activeScore, expiredScore, oliverSnapshot, intervention } = riverside();
+    const { snapshots, activeScores, activeScore, expiredScore, oliverSnapshot, intervention } =
+      riverside();
     const engagement = await parse(await get("/engagement"), pageSchema(EngagementSnapshotSchema));
     expect(engagement.items).toEqual(snapshots);
     const byLearner = await parse(
@@ -101,11 +111,11 @@ describe("M46 read handlers", () => {
     expect(byLearner.items).toEqual([oliverSnapshot]);
 
     const scores = await parse(await get("/risk-scores"), pageSchema(RiskScoreSchema));
-    expect(scores.items).toEqual([activeScore]);
+    expect(scores.items).toEqual(activeScores);
     expect(scores.items.some((row) => row.id === expiredScore.id)).toBe(false);
 
     const lowScores = await parse(await get("/risk-scores?level=low"), pageSchema(RiskScoreSchema));
-    expect(lowScores.items).toEqual([activeScore]);
+    expect(lowScores.items).toEqual(activeScores);
     const highScores = await parse(
       await get("/risk-scores?level=high"),
       pageSchema(RiskScoreSchema),
@@ -130,7 +140,8 @@ describe("M46 read handlers", () => {
   });
 
   it("limits a teacher to learners of their own course spaces", async () => {
-    const { activeScore, expiredScore, oliverSnapshot, miaSnapshot, intervention } = riverside();
+    const { activeScores, activeScore, expiredScore, oliverSnapshot, miaSnapshot, intervention } =
+      riverside();
     const miaScore = {
       ...activeScore,
       id: "rsk-rv-mia-high",
@@ -149,7 +160,7 @@ describe("M46 read handlers", () => {
     expect((await get(`/engagement?learnerId=${miaSnapshot.learnerId}`)).status).toBe(404);
 
     const scores = await parse(await get("/risk-scores"), pageSchema(RiskScoreSchema));
-    expect(scores.items).toEqual([activeScore]);
+    expect(scores.items).toEqual(activeScores);
     expect((await get(`/risk-scores?learnerId=${miaSnapshot.learnerId}`)).status).toBe(404);
     expect((await get(`/risk-scores/${miaScore.id}`)).status).toBe(404);
     expect((await get(`/risk-scores/${expiredScore.id}`)).status).toBe(404);
