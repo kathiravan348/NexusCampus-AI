@@ -32,6 +32,7 @@ export * from "./payroll";
 export * from "./payroll-outputs";
 export * from "./fees";
 export * from "./aid";
+export * from "./aid-awards";
 export * from "./accounting";
 export * from "./assessment";
 export * from "./exams";
