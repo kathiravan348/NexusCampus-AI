@@ -18,11 +18,12 @@
 | NEX-389 | Contracts (M48): statutory filings, bank files, AI anomaly flags (a person decides) — split from NEX-351 | B | planned | → Codex | 351 |
 | NEX-352 | Contracts (M50): goals, observations, appraisal cycles and reviews, PD courses, certifications, AI summaries | B | done | Gemini | 349 |
 | NEX-353 | Contracts (M51): cover requests from staff absence, cover proposals with reasons, cover log, fairness rules | B | planned | → Gemini | 350 |
-| NEX-354 | Contracts (M57): stores, stock items and movements, assets, tags, depreciation, audits and stock counts (L2) | B | draft | — | 146 |
+| NEX-354 | Contracts (M57): stores, stock items and movements (L2), stock levels, assets, tags, depreciation | B | planned | → Gemini | 146 |
+| NEX-390 | Contracts (M57): stock counts, asset audits, AI reorder suggestions (a person decides) — split from NEX-354 | B | draft | — | 354 |
 | NEX-355 | Contracts (M58): requisitions, vendors, quotes and comparison, purchase orders, goods receipts, vendor invoices | B | draft | — | 354 |
 | NEX-356 | Contracts (M59): space bookings, maintenance tickets (L2), preventive maintenance plans, AI triage | B | draft | — | 354 |
 | NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration, practical and clinical sign-off | B | draft | — | 354, 356 |
-| NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | draft | — | 146 |
+| NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | planned | → Codex | 146 |
 | NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests, awards, renewals, disbursements (M18 award credits) | B | draft | — | 146 |
 | NEX-360 | Contracts (M88): statutory return packs, return runs, validation, submissions; append-only archive records and versions | B | draft | — | 146 |
 | NEX-361 | Contracts (M90): boards and committees, meetings, agendas, packs, resolutions, minutes; policy library, versions, acknowledgements | B | draft | — | 349 |
