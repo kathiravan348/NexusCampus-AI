@@ -20,7 +20,7 @@ RLS, migrations, OpenBao, Keycloak, Lago, the AI gateway, the offline outbox, Do
 files, or a V-1…V-7 concern.
 
 ## Flow (board status of the parent task)
-1. **Split** — `in-progress`, owner Codex or Gemini (the splitter). Read the parent task and its files; write
+1. **Split** — `in-progress`, owner = the splitter the parent task names (Codex or Gemini, in turns, D144). Read the parent task and its files; write
    `docs/tasks/stage-N/NEX-###/S1.md`, `S2.md`, … from `docs/templates/SUBTASK.md`, and list them under `## Subtasks`
    in the parent. Splitting never changes the parent's `Files`, scope, acceptance checks or decisions; anything unclear
    goes under the parent's `Questions` and the split stops. Work in the worktree `../NexusCampus-AI-local` on branch
@@ -36,7 +36,8 @@ files, or a V-1…V-7 concern.
    - both pass → commit `wip: NEX-### S#`, subtask `built`; otherwise feed the errors back and retry;
    - after **3 failed attempts** → subtask `blocked` with the last error (≤ 10 lines); continue with subtasks that do
      not depend on it. Each attempt is logged in the subtask's `Builder log`.
-3. **Pre-review** — `pre-review`, owner Codex or Gemini (not a cloud agent that built a subtask). Re-split a blocked
+3. **Pre-review** — `pre-review`, owner = the pre-reviewer the parent names (the other one than the splitter when
+   possible; not a cloud agent that built a subtask). Re-split a blocked
    subtask once, or build it yourself; run `fnm exec --using=24 -- pnpm --dir frontend review:check` (and
    `backend-check` if touched) until green; fix small issues; check the parent's acceptance checks. Then squash all
    `wip:` commits into the **one** `NEX-###: …` commit (`git reset --soft $(git merge-base main HEAD)`, task branch

@@ -25,8 +25,10 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 
 ## Implementer ("Build", "Start the next task", "Build NEX-###")
 1. Read `AGENTS.md`, `docs/tasks/BOARD.md` and the current stage board.
-2. Take the first `changes-requested` task you own, else the first `planned` task whose dependencies are `done` and
-   whose `Files` do not overlap a task `in-progress` / `in-review` (Gemini may be building at the same time).
+2. Take the first `changes-requested` task you own, else the first `planned` task with `Builder: Codex` (D144; a
+   Gemini task only when the Owner says so) whose dependencies are `done` and whose `Files` do not overlap a task
+   `in-progress` / `in-review` (Gemini may be building at the same time). A migration task waits while another one
+   is `in-progress`.
 3. Set it `in-progress` (owner Codex) on branch `task/NEX-###`. Read only the task file and the files it lists. Build
    exactly that. Security and privacy (V-1…V-7) first: deny by default, no personal data in logs or telemetry.
 4. Run `fnm exec --using=24 -- pnpm --dir frontend review:check` (backend tasks also

@@ -5,8 +5,10 @@ Board name: `Gemini`. **Default role: implementer** (D57). The Owner may also sa
 
 **Implementer** ("Build", "Start the next task", "Build NEX-###"):
 1. Read `AGENTS.md`, `docs/tasks/BOARD.md` (index) and the current stage board it points to.
-2. Take the first `changes-requested` task you own, else the first `planned` task whose dependencies are `done` and
-   whose `Files` do not overlap any task `in-progress` or `in-review`.
+2. Take the first `changes-requested` task you own, else the first `planned` task with `Builder: Gemini` (D144; a
+   Codex task only when the Owner says so) whose dependencies are `done` and whose `Files` do not overlap any task
+   `in-progress` or `in-review`. Backend and migration tasks are yours too; a migration task waits while another
+   one is `in-progress`.
 3. Set it `in-progress` (owner Gemini). Create or switch to branch `task/NEX-###` from `main` (own worktree when
    Codex builds at the same time, `AGENTS.md` §3.8).
 4. Read only the task file and the files it lists. Build exactly what it asks. Nothing extra. Security and privacy

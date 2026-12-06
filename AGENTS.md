@@ -27,6 +27,9 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
 | Owner (human) | Approves stage scope, freezes, decisions | — | — |
 
 - The Owner may give Claude or Codex any role ("Plan", "Review", "Build NEX-###"); Gemini only builds (D68).
+- **Equal builders (D144):** Codex and Gemini get tasks in turns, any category (frontend, backend, migrations). Each
+  task names its `Builder`; take only your own unless the Owner says otherwise. One migration task `in-progress` at
+  a time, whoever builds it.
 - **Lead (D68):** Claude plans, reviews and merges. When the Owner says Claude is unavailable, Codex is the lead with
   the same authority (`CODEX.md`) until the Owner says Claude is back; Claude then reads the merges made meanwhile.
 - **The builder never reviews its own task.** Gemini-built → the lead (Claude, or Codex as backup lead); Codex-built →

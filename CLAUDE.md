@@ -23,6 +23,9 @@ Board name: `Claude`. **Default role: planner and reviewer** (D57). The Owner ma
    ≤ 60 lines per task; split bigger work. A task must be buildable by someone who reads only the rulebook, the task
    file and its files. Mark `Builder: Local` (D142) when the task is eligible per `docs/LOCAL-BUILDS.md`; prefer
    Local for eligible work to save cloud tokens. A Local task reaches you after pre-review: review it as any task.
+   Every other task gets `Builder: Codex` or `Gemini` in turns (D144): use the board index `Next builder`, write
+   `→ <builder>` in the stage board's Owner column, then flip `Next builder`. A Local task names its splitter and
+   pre-reviewer the same way (one of each).
 3. New decisions go in `docs/DECISIONS.md` (next D number) in the same commit. Commit plan changes on `main` as
    `plan: …`. Clear the planning lock. Push only when the Owner says so.
 
