@@ -73,6 +73,12 @@ Tasks marked `Builder: Local` (D142): `in-progress` (splitter, then `Local`) →
    one agent at a time; reset what you changed afterwards.
 
 ## 4. Token-saving rules (mandatory)
+- **Weekly reserve (D143):** every cloud agent (Claude, Codex, Gemini) keeps the last **20% of its weekly limit**
+  for the Owner. Check weekly usage before starting work and before each new step (build, review, plan, split);
+  Claude: `get_usage` or `/usage`; Codex: `/status`; Gemini: `agy usage`. At **80% or more**: start nothing new,
+  stop at the next safe point (commit what is done, or write the state under `Handoff` / `Questions`), and tell the
+  Owner the usage. Go on only when the Owner approves it in that session; the approval ends with the session.
+  Schedulers and runners obey it too. Local models (D142) have no limit.
 - Read only: this file, the board index, the current stage board, your task file, and the files the task lists.
   Never read boards or task files of other stages unless your task lists them.
 - Planners read `REQUIREMENTS.md` / `MODULES.md` by section, never whole when one section is enough.
