@@ -147,6 +147,6 @@
 | NEX-344 | Build: self-hosted file storage — SeaweedFS in `deploy/compose`, signed links on the install's own address (D137) | D | done | Codex | — |
 | NEX-345 | Build: seal M33 written answers, M40 doubts and report comments, M41 practice feedback; migration `0070` (D136, V-2) | D | done | Codex | — |
 | NEX-346 | Build: seal M46 early-warning notes, M91 captions and reflections; migration `0071` (D136, V-2) | D | done | Gemini | 345 |
-| NEX-347 | Demo seed: M41 level exams, practice recordings and practice feedback; current M46 risk scores (D136, D138) | D | ready-for-review | Gemini | 345, 346 |
+| NEX-347 | Demo seed: M41 level exams, practice recordings and practice feedback; current M46 risk scores (D136, D138) | D | done | Gemini | 345, 346 |
 | NEX-348 | Build: Helm chart object-storage settings for an external S3-compatible store (D137) | D | planned | — | 344 |
 | NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 340, 341, 342, 343, 344–348 |
