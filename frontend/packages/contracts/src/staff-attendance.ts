@@ -214,11 +214,12 @@ export const StaffLeaveRequestInputSchema = StaffLeaveRequestFieldsSchema.refine
 ).refine(validHalfDay, halfDayIssue);
 export type StaffLeaveRequestInput = z.infer<typeof StaffLeaveRequestInputSchema>;
 
+/** File metadata only (D126): no storage key or URL. */
 const LeaveDocumentSchema = z.strictObject({
-  fileName: z.string().trim().min(1),
+  fileName: z.string().trim().min(1).max(255),
   sizeBytes: z
     .int()
-    .min(0)
+    .min(1)
     .max(10 * 1024 * 1024),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
 });

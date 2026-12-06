@@ -280,6 +280,8 @@ describe("staff leave requests", () => {
     { status: "pending" },
     { status: "rejected", decisionNote: null },
     { document: { ...document, sizeBytes: document.sizeBytes + 1 } },
+    { document: { ...document, sizeBytes: 0 } },
+    { document: { ...document, fileName: "a".repeat(256) } },
     { document: { ...document, sha256: "invalid" } },
     { document: { ...document, storageKey: "file-key" } },
   ])("rejects invalid request fields %j", (change) => {
