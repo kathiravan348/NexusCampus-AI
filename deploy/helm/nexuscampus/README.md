@@ -91,13 +91,42 @@ or self-hosted SeaweedFS) and configure `storage.endpointUrl` (`https://`, or `h
 - **Browser access — option A (CORS, different origin):** leave `storage.publicUrl` empty (uses `storage.endpointUrl`)
   or set it to the store's browser-facing URL, and allow your campus origin (`publicUrl`) for `POST` and `GET` in the
   bucket's CORS rules.
-- **Browser access — option B (same origin via ingress, the Compose way):** set `storage.publicUrl` to the campus
-  address (`publicUrl`) and route `/<bucket>/` (for example `/nexus-files/`) to the store at your ingress or reverse
+- **Browser access — option B (same origin via ingress, the Compose way; stores that serve path-style requests on any
+  `Host`, such as SeaweedFS — not AWS S3):** set `storage.publicUrl` to the campus address (`publicUrl`) and route `/<bucket>/` (for example `/nexus-files/`) to the store at your ingress or reverse
   proxy with the `Host` header kept unchanged so SigV4 signatures match, the path passed unchanged, request buffering
   off, body size allowed up to the largest upload (`2100m`), `Cookie` stripped, and `Cache-Control: no-store`,
   `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; sandbox` on responses.
-- **NetworkPolicy:** when `networkPolicy.enabled=true`, add a `NetworkPolicy` allowing `api`, `worker`, and `migrate`
-  pods egress to your object store's host and port.
+- **NetworkPolicy (default on):** the chart's default-deny policy blocks the store, and it opens no outbound `443` on
+  its own (only for Control). Before `helm install` or the upgrade that adds storage, apply a policy that lets `api`,
+  `worker` and `migrate` reach your store's address and port; without it the `migrate` Job fails at
+  `nexus-storage-init` and the install stops. Narrow `to` to your store:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexuscampus-object-store
+  namespace: nexuscampus
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: nexuscampus   # the Helm release name
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: In
+        values: [api, worker, migrate]
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.20.0.0/24   # your object store's address range
+      ports:
+        - protocol: TCP
+          port: 443              # your store's port (storage.endpointUrl)
+```
+
+- **Upgrading an install from before Stage 4:** add `NEXUS_S3_ACCESS_KEY` and `NEXUS_S3_SECRET_KEY` to the app Secret
+  and set `storage.*` first; the `api`, `worker` and `migrate` pods do not start without the two keys.
 
 ## Security defaults
 
