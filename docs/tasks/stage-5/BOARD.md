@@ -12,7 +12,7 @@
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
 | NEX-349 | Contracts (M47): positions, staff employment records, onboarding tasks | B | done | Gemini | 146 |
-| NEX-388 | Contracts (M47): job posts, applicants, AI CV screening (a person decides), interviews, offers — split from NEX-349 | B | ready-for-review | Gemini | 349 |
+| NEX-388 | Contracts (M47): job posts, applicants, AI CV screening (a person decides), interviews, offers — split from NEX-349 | B | done | Gemini | 349 |
 | NEX-350 | Contracts (M49): shifts, staff clock events (L2), attendance days, leave types and policies, balances, staff leave requests | B | planned | → Codex | 349 |
 | NEX-351 | Contracts (M48): country rule packs, salary structures, pay runs, payslips, statutory filings, bank files, AI anomaly flags | B | draft | — | 349, 350 |
 | NEX-352 | Contracts (M50): goals, observations, appraisal cycles and reviews, PD courses, certifications, AI summaries | B | draft | — | 349 |
