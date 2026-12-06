@@ -23,12 +23,13 @@
 | NEX-355 | Contracts (M58): vendors, requisitions, quotes, AI quote comparison (a person decides) | B | done | Codex | 354 |
 | NEX-393 | Contracts (M58): purchase orders, goods receipts (M57 receipts), vendor invoices and 3-way match — split from NEX-355 | B | done | Codex | 355 |
 | NEX-356 | Contracts (M59): space bookings, maintenance tickets (L2), preventive maintenance plans, AI triage | B | done | Gemini | 354 |
-| NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration, practical and clinical sign-off | B | draft | — | 354, 356 |
+| NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration | B | planned | → Codex | 354, 356 |
+| NEX-394 | Contracts (M89): practical, clinical and flight-hour sign-off — split from NEX-357 | B | draft | — | 357 |
 | NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | done | Codex | 146 |
 | NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests | B | done | Codex | 146 |
 | NEX-391 | Contracts (M87): awards, renewals, disbursements (M18 award credits), sponsor reports, AI eligibility matching (a person decides) — split from NEX-359 | B | planned | → Gemini | 359 |
 | NEX-360 | Contracts (M88): statutory return packs, return runs, validation issues, submissions | B | planned | → Gemini | 146 |
-| NEX-392 | Contracts (M88): append-only archive records and versions (WORM; retention from M06) — split from NEX-360 | B | draft | — | 146 |
+| NEX-392 | Contracts (M88): append-only archive records and versions (WORM; retention from M06) — split from NEX-360 | B | planned | → Gemini | 146 |
 | NEX-361 | Contracts (M90): boards and committees, meetings, agendas, packs, resolutions, minutes; policy library, versions, acknowledgements | B | draft | — | 349 |
 | NEX-362 | Contracts (M71): research projects, grants and budgets, publications, ethics approvals | B | draft | — | 349 |
 | NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | draft | — | 361 |
