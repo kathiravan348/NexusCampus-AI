@@ -60,3 +60,4 @@ export * from "./hr";
 export * from "./recruitment";
 export * from "./appraisal";
 export * from "./cover";
+export * from "./service-desk";
