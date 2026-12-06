@@ -1,0 +1,52 @@
+# Stage 5 — People, finance & operations · task board
+
+> Read at the start of every session. Update status + owner BEFORE starting work.
+> Statuses: draft · planned · in-progress · ready-for-review · in-review · changes-requested · done · withdrawn
+> A task becomes `planned` only when the planner has written its file (in this folder) from `docs/templates/TASK.md`.
+> Lanes: **A** UI/theme/text · **B** contracts/mocks · **C** screens · **D** backend / deploy.
+> `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
+
+**Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
+**Module list and order:** waiting for the Owner's OK (D140). NEX-349 and NEX-350 do not depend on it.
+
+| ID | Title | Lane | Status | Owner | Depends on |
+|---|---|---|---|---|---|
+| NEX-349 | Contracts (M47): positions, staff employment records, onboarding; job posts, applicants, AI CV screening (human decides), interviews, offers | B | planned | — | 146 |
+| NEX-350 | Contracts (M49): shifts, staff clock events (L2), attendance days, leave types and policies, balances, staff leave requests | B | planned | — | 349 |
+| NEX-351 | Contracts (M48): country rule packs, salary structures, pay runs, payslips, statutory filings, bank files, AI anomaly flags | B | draft | — | 349, 350 |
+| NEX-352 | Contracts (M50): goals, observations, appraisal cycles and reviews, PD courses, certifications, AI summaries | B | draft | — | 349 |
+| NEX-353 | Contracts (M51): cover requests from staff absence, cover proposals with reasons, cover log, fairness rules | B | draft | — | 350 |
+| NEX-354 | Contracts (M57): stores, stock items and movements, assets, tags, depreciation, audits and stock counts (L2) | B | draft | — | 146 |
+| NEX-355 | Contracts (M58): requisitions, vendors, quotes and comparison, purchase orders, goods receipts, vendor invoices | B | draft | — | 354 |
+| NEX-356 | Contracts (M59): space bookings, maintenance tickets (L2), preventive maintenance plans, AI triage | B | draft | — | 354 |
+| NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration, practical and clinical sign-off | B | draft | — | 354, 356 |
+| NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | draft | — | 146 |
+| NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests, awards, renewals, disbursements (M18 award credits) | B | draft | — | 146 |
+| NEX-360 | Contracts (M88): statutory return packs, return runs, validation, submissions; append-only archive records and versions | B | draft | — | 146 |
+| NEX-361 | Contracts (M90): boards and committees, meetings, agendas, packs, resolutions, minutes; policy library, versions, acknowledgements | B | draft | — | 349 |
+| NEX-362 | Contracts (M71): research projects, grants and budgets, publications, ethics approvals | B | draft | — | 349 |
+| NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | draft | — | 361 |
+| NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | draft | — | 349–363 |
+| NEX-365 | Fixtures: M47–M51 for the 5 demo tenants and the Group | B | draft | — | 349–353, 364 |
+| NEX-366 | Fixtures: M57–M59, M89, M63 | B | draft | — | 354–358, 364 |
+| NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
+| NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365 |
+| NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 368 |
+| NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 369 |
+| NEX-371 | M47 HR & recruitment (CV screening suggestions, a person decides) | C | draft | — | 368 |
+| NEX-372 | M49 Staff attendance & leave (offline L2 clock-in) | C | draft | — | 368, 371 |
+| NEX-373 | M48 Payroll (online only; payslips to the staff member) | C | draft | — | 368, 372 |
+| NEX-374 | M50 Appraisal & development | C | draft | — | 368, 373 |
+| NEX-375 | M51 Substitute & cover (offline L2; proposals confirmed by a person) | C | draft | — | 368, 374 |
+| NEX-376 | M57 Inventory & assets (offline L2 stock counts) | C | draft | — | 369, 375 |
+| NEX-377 | M58 Procurement & vendors | C | draft | — | 369, 376 |
+| NEX-378 | M59 Facilities & bookings (offline L2 tickets) | C | draft | — | 369, 377 |
+| NEX-379 | M89 Laboratory, workshop & equipment (offline L2 sign-off) | C | draft | — | 369, 378 |
+| NEX-380 | M63 Grievances & service desk | C | draft | — | 369, 379 |
+| NEX-381 | M87 Scholarships, financial aid & sponsorships | C | draft | — | 370, 380 |
+| NEX-382 | M88 Digital archive, retention & statutory returns | C | draft | — | 370, 381 |
+| NEX-383 | M90 Governance, boards & policies | C | draft | — | 370, 382 |
+| NEX-384 | M71 Research & grants (HE) | C | draft | — | 370, 383 |
+| NEX-385 | M72 Accreditation & inspection | C | draft | — | 370, 384 |
+| NEX-386 | Stage 5 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 371–385 |
+| NEX-387 | Stage 5 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 386 |
