@@ -1,5 +1,8 @@
 # Stage 4 — release checklist
 
+> **Released 2026-12-06 — approved by the Owner (D139).** Open Owner items before the first production customer:
+> §5 items 2, 3 and 5.
+
 > For the Owner's release review (NEX-302). Filled on 2026-12-05 on the Owner PC (Windows 11, Docker Desktop, Node 24,
 > Python 3.12, PostgreSQL 16, OpenBao, Valkey, Keycloak, SeaweedFS) against `main` at `e5e609af` (after NEX-335).
 > Items marked **Owner** need a person or a decision, not a local test. The Owner chose a **mock-data screen run** for

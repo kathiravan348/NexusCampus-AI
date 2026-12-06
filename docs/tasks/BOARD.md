@@ -4,14 +4,14 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Current stage:** Stage 4 — Teaching & learning, build (frozen D96; design D87, approved D88): [`stage-4/BOARD.md`](stage-4/BOARD.md)
+**Current stage:** none — Stage 4 released (D139); Stage 5 opens next
 
 | Stage | Name | Board | Tasks | Status |
 |---|---|---|---|---|
 | 1 | Platform foundation | [`stage-1/BOARD.md`](stage-1/BOARD.md) | NEX-001–065 (025–026 withdrawn) | **done** — released 2026-11-21 (D54) |
 | 2 | Nexus Control & delivery | [`stage-2/BOARD.md`](stage-2/BOARD.md) | NEX-066–145 (138 moved out, D64) | **done** — released 2026-11-23 (D70) |
 | 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
-| 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **current** — harden & release (NEX-302) |
+| 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | — | — | later |
 | 6 | Campus life & services | — | — | later |
 | 7 | Enterprise & ecosystem | — | — | later |

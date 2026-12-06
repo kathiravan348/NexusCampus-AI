@@ -6,7 +6,7 @@
 > Lanes: **A** UI/theme/text · **B** contracts/mocks · **C** screens · **D** backend / deploy.
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
 
-**Step:** build (frozen D96; design D87; `docs/PLAN.md` → Stage 4) · **Modules:** M29–M46, M91 ·
+**Step:** released 2026-12-06 (D139; frozen D96; design D87; `docs/PLAN.md` → Stage 4) · **Modules:** M29–M46, M91 ·
 **Module list and order:** approved by the Owner 2026-11-26 (D88).
 
 | ID | Title | Lane | Status | Owner | Depends on |
@@ -149,4 +149,4 @@
 | NEX-346 | Build: seal M46 early-warning notes, M91 captions and reflections; migration `0071` (D136, V-2) | D | done | Gemini | 345 |
 | NEX-347 | Demo seed: M41 level exams, practice recordings and practice feedback; current M46 risk scores (D136, D138) | D | done | Gemini | 345, 346 |
 | NEX-348 | Build: Helm chart object-storage settings for an external S3-compatible store (D137) | D | done | Gemini | 344 |
-| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | in-progress | Claude | 301, 335, 340, 341, 342, 343, 344–348 |
+| NEX-302 | Stage 4 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | done | Claude | 301, 335, 340, 341, 342, 343, 344–348 |
