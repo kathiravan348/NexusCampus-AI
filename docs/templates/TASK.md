@@ -1,8 +1,6 @@
 # NEX-### — <short title>
 
-**Status:** planned · **Owner:** — · **Branch:** task/NEX-### · **Depends on:** NEX-###
-**Builder:** Codex / Gemini (in turns, D144) / Local (D142, if eligible per `docs/LOCAL-BUILDS.md`: split by
-Codex|Gemini, pre-review by the other; the splitter adds `## Subtasks`)
+**Status:** planned · **Owner:** — · **Builder:** Codex / Gemini (D144) / Local, split <agent>, pre-review <agent> (D142) · **Branch:** task/NEX-### · **Depends on:** NEX-###
 **Requirements:** <REQUIREMENTS ids (G-1, C-2…), module ids (M17…), decisions (D8…)>
 
 ## Goal
