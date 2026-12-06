@@ -7,11 +7,12 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
 
 **Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
-**Module list and order:** waiting for the Owner's OK (D140). NEX-349 and NEX-350 do not depend on it.
+**Module list and order:** waiting for the Owner's OK (D140). NEX-349, NEX-388 and NEX-350 do not depend on it.
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
-| NEX-349 | Contracts (M47): positions, staff employment records, onboarding; job posts, applicants, AI CV screening (human decides), interviews, offers | B | planned | — | 146 |
+| NEX-349 | Contracts (M47): positions, staff employment records, onboarding tasks | B | planned | — | 146 |
+| NEX-388 | Contracts (M47): job posts, applicants, AI CV screening (a person decides), interviews, offers — split from NEX-349 | B | planned | — | 349 |
 | NEX-350 | Contracts (M49): shifts, staff clock events (L2), attendance days, leave types and policies, balances, staff leave requests | B | planned | — | 349 |
 | NEX-351 | Contracts (M48): country rule packs, salary structures, pay runs, payslips, statutory filings, bank files, AI anomaly flags | B | draft | — | 349, 350 |
 | NEX-352 | Contracts (M50): goals, observations, appraisal cycles and reviews, PD courses, certifications, AI summaries | B | draft | — | 349 |
@@ -26,8 +27,8 @@
 | NEX-361 | Contracts (M90): boards and committees, meetings, agendas, packs, resolutions, minutes; policy library, versions, acknowledgements | B | draft | — | 349 |
 | NEX-362 | Contracts (M71): research projects, grants and budgets, publications, ethics approvals | B | draft | — | 349 |
 | NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | draft | — | 361 |
-| NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | draft | — | 349–363 |
-| NEX-365 | Fixtures: M47–M51 for the 5 demo tenants and the Group | B | draft | — | 349–353, 364 |
+| NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | draft | — | 349–363, 388 |
+| NEX-365 | Fixtures: M47–M51 for the 5 demo tenants and the Group | B | draft | — | 349–353, 388, 364 |
 | NEX-366 | Fixtures: M57–M59, M89, M63 | B | draft | — | 354–358, 364 |
 | NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
 | NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365 |
