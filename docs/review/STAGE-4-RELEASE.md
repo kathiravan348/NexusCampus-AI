@@ -11,19 +11,20 @@
 > more unsealed free text about learners (V-2, §1) and no object store in the self-hosted Compose bundle (§1, §5.5).
 > Planned (D136, D137): NEX-345–NEX-347 seal the text and seed the missing M41 rows; NEX-344 and NEX-348 add file storage
 > to Compose and Helm. Then item 5 runs; items 2 and 3 carry forward as at Stage 3 (D86).
+> **Updated 2026-12-06:** NEX-344, NEX-345 and NEX-346 are done; V-2 passes again (§1). Left: NEX-347, NEX-348, item 5.
 
 ## 1. Result at a glance
 
 | Area | Result |
 |---|---|
-| Security rules V-1…V-7 | **Gap (V-2)** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): 24 Stage 4 columns are sealed (NEX-336–NEX-342, NEX-345, D132–D136), but 7 columns of free text about learners are still plain (M46, M91; "V-2: still open", NEX-346). Other rules pass |
+| Security rules V-1…V-7 | **Pass** — see [`STAGE-4-SECURITY.md`](STAGE-4-SECURITY.md): 31 Stage 4 columns are sealed (NEX-336–NEX-342, NEX-345, NEX-346, D132–D136), including the 13 a second pass found. Other rules pass |
 | AI outputs (D87 rule 2) | **Pass** — every stored AI output is labelled with reasons or sources and needs a person's decision; Stage 4 calls no model yet. Assist eval (`nexus-ai-eval`, fake provider): **5 / 5** |
 | Screens on demo data (`pnpm --dir frontend e2e`) | **Pass** — **73 passed** (3 m 01 s; budget 180 s, 1 s over; again 73 passed at NEX-343, 3 m 23 s while the backend check ran): personas open every menu screen for each demo tenant, axe on every screen light and dark, languages en / hi / ta switching, pseudo-locale at 360 px, offline queue and sync, Control |
 | Backend and frontend checks | **Pass per task** — every Stage 4 task merged with a GREEN harness check (`backend-check` with the database, then `review:check`); the last, NEX-343: GREEN, 1,007 backend and 3,070 frontend tests. The full `check-main.sh` run of 2026-12-05 was stopped before it finished and was not repeated |
 | Contract parity and route parity | **Pass** — NEX-299 / NEX-326 (response shapes) and NEX-300 / NEX-301 (160 Stage 4 routes, `MOCK_ONLY` empty) |
 | Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx. Not repeated for this review. M41 / M42 live API proof: **Pass** (§5.4) |
-| Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0069`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
-| Packaging: install / upgrade / backup with migrations `0040`–`0069` and the SeaweedFS service | **Gap** — Compose now ships private SeaweedFS with same-origin signed links (NEX-344, done 2026-12-05: fresh install, upload / open, re-run and volume restore proved). Helm still has no `NEXUS_S3_*` settings (NEX-348). The full test (§5.5) is not run yet |
+| Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0071`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
+| Packaging: install / upgrade / backup with migrations `0040`–`0071` and the SeaweedFS service | **Gap** — Compose now ships private SeaweedFS with same-origin signed links (NEX-344, done 2026-12-05: fresh install, upload / open, re-run and volume restore proved). Helm still has no `NEXUS_S3_*` settings (NEX-348). The full test (§5.5) is not run yet |
 
 ## 2. Stage 4 build tasks
 
@@ -69,7 +70,7 @@ app and through the real API on the seeded dev database.
    neither registrations nor advice (`403`). Each write left one audit row with ids only (`changes` empty). Demo data
    reset afterwards (`nexus-seed --clear`, `nexus-seed`). Found: the demo seed has no M41 level exams or practice
    feedback (fixtures have them; NEX-325 did not list them), so those lists are empty on real data.
-5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0069` and SeaweedFS — **not run**: Compose
-   storage is in (NEX-344); run it, upgrading a Stage 3 install, once NEX-345 and NEX-346 add `0070` and `0071`.
+5. Install / upgrade / backup test of the Compose images with migrations `0040`–`0071` and SeaweedFS — **not run**: Compose
+   storage is in (NEX-344) and `0070`, `0071` are merged (NEX-345, NEX-346); run it, upgrading a Stage 3 install.
 6. Optional: a full `check-main.sh` run on `main` before tagging the release.
 7. Release approval (records the D number, as D86 did for Stage 3).
