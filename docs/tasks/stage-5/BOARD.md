@@ -24,7 +24,7 @@
 | NEX-356 | Contracts (M59): space bookings, maintenance tickets (L2), preventive maintenance plans, AI triage | B | draft | — | 354 |
 | NEX-357 | Contracts (M89): lab and workshop safety logs, risk checks, equipment calibration, practical and clinical sign-off | B | draft | — | 354, 356 |
 | NEX-358 | Contracts (M63): service catalogue, requests, complaints and grievances (anonymous option, routed around the named person), SLA | B | done | Codex | 146 |
-| NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests | B | ready-for-review | Codex | 146 |
+| NEX-359 | Contracts (M87): aid programmes, sponsors, applications, means tests | B | done | Codex | 146 |
 | NEX-391 | Contracts (M87): awards, renewals, disbursements (M18 award credits), sponsor reports, AI eligibility matching (a person decides) — split from NEX-359 | B | draft | — | 359 |
 | NEX-360 | Contracts (M88): statutory return packs, return runs, validation, submissions; append-only archive records and versions | B | draft | — | 146 |
 | NEX-361 | Contracts (M90): boards and committees, meetings, agendas, packs, resolutions, minutes; policy library, versions, acknowledgements | B | draft | — | 349 |
