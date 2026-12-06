@@ -80,7 +80,10 @@ import { ITEM_STATISTICS, TEST_ATTEMPTS, TEST_RESPONSES } from "./question-tests
 import {
   CATALOGUE_COURSES,
   CLASS_SESSIONS,
+  HARMONY_PRACTICE_MEDIA,
+  LEVEL_EXAMS,
   PACK_PURCHASES,
+  PRACTICE_FEEDBACK,
   SESSION_BOOKINGS,
   SESSION_PACKS,
 } from "./session-courses";
@@ -161,7 +164,7 @@ export function stage4Fixtures() {
     interventions: INTERVENTIONS,
     mediaSharingConsents: MEDIA_SHARING_CONSENTS,
     learnerMediaConsents: LEARNER_MEDIA_CONSENTS,
-    mediaItems: MEDIA_ITEMS,
+    mediaItems: [...MEDIA_ITEMS, ...HARMONY_PRACTICE_MEDIA],
     portfolios: PORTFOLIOS,
     portfolioEntries: PORTFOLIO_ENTRIES,
     catalogueRecords: CATALOGUE_RECORDS,
@@ -180,6 +183,8 @@ export function stage4Fixtures() {
     packPurchases: PACK_PURCHASES,
     classSessions: CLASS_SESSIONS,
     sessionBookings: SESSION_BOOKINGS,
+    levelExams: LEVEL_EXAMS,
+    practiceFeedback: PRACTICE_FEEDBACK,
     programRequirements: PROGRAM_REQUIREMENTS,
     registrationWindows: REGISTRATION_WINDOWS,
     electiveRegistrations: ELECTIVE_REGISTRATIONS,

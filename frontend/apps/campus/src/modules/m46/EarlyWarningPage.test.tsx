@@ -8,9 +8,9 @@ const route = "/teaching/early-warning";
 
 describe("EarlyWarningPage", () => {
   it("lets a Northbridge admin review a score with reasons and run an intervention to completion", async () => {
-    const score = mockDb.riskScores.find(
-      (s) => s.tenantId === TENANT.northbridge && s.status === "open",
-    )!;
+    const score = mockDb.riskScores
+      .filter((s) => s.tenantId === TENANT.northbridge && s.status === "open")
+      .sort((a, b) => b.scoreBps - a.scoreBps)[0]!;
     const note = "Matches what the tutor reported this week";
     const plan = "Weekly check-in with the programme lead";
     const outcome = "Submitted all missing work";

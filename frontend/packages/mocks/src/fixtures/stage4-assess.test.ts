@@ -265,6 +265,13 @@ describe("Stage 4 M32, M33, M35 and M46 fixtures (NEX-221)", () => {
     hasAll(F.RISK_SCORES, "status", C.RiskReviewStatusSchema);
     expect(F.RISK_SCORES.every((r) => r.factors.length >= 2)).toBe(true);
     has(F.RISK_SCORES, (r) => Date.parse(r.validUntil) < Date.parse(F.DEMO_NOW));
+    for (const tenant of [T.apex, T.northbridge, T.riverside]) {
+      has(
+        F.RISK_SCORES,
+        (r) =>
+          r.tenantId === tenant && Date.parse(r.validUntil) > Date.parse("2027-01-01T00:00:00Z"),
+      );
+    }
     hasAll(F.INTERVENTIONS, "status", C.InterventionStatusSchema);
     for (const snap of F.ENGAGEMENT_SNAPSHOTS) {
       ref(F.LEARNERS, snap.learnerId, snap.tenantId);

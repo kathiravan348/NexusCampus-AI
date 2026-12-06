@@ -154,6 +154,9 @@ export const RISK_SCORE = {
   nbAidenMed: "rsk-nb-aiden-med",
   rvOliverLow: "rsk-rv-oliver-low",
   rvEllaExpired: "rsk-rv-ella-expired",
+  axDivyaCurrent: "rsk-ax-divya-current",
+  nbAidenCurrent: "rsk-nb-aiden-current",
+  rvOliverCurrent: "rsk-rv-oliver-current",
 } as const;
 
 export const INTERVENTION = {

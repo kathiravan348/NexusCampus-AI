@@ -22,7 +22,9 @@ function renderList(level: "high" | null = null) {
 
 describe("RiskScoreList", () => {
   it("labels each score as an AI estimate with its level, top reason and status", async () => {
-    const score = mockDb.riskScores.find((s) => s.tenantId === TENANT.northbridge)!;
+    const score = mockDb.riskScores
+      .filter((s) => s.tenantId === TENANT.northbridge)
+      .sort((a, b) => b.scoreBps - a.scoreBps)[0]!;
     const onOpen = renderList();
     const list = await screen.findByRole("list", { name: "Risk scores" });
     const item = within(list).getAllByRole("listitem")[0]!;

@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "tenants": [
     {
       "id": "ten-ls",
@@ -26854,6 +26854,102 @@
         "reviewedByStaffProfileId": "rp-rv-tom-staff",
         "reviewedAt": "2026-09-04T09:00:00Z",
         "reviewNote": "Early-term dip addressed via essay outline support."
+      },
+      {
+        "id": "rsk-ax-divya-current",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-divya",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "modelVersion": "ew-v1.2",
+        "scoreBps": 7800,
+        "level": "high",
+        "factors": [
+          {
+            "code": "low_scores",
+            "weightBps": 4500,
+            "detail": "Timed mock stayed below target under negative marking.",
+            "sourceModule": "M33"
+          },
+          {
+            "code": "low_engagement",
+            "weightBps": 2500,
+            "detail": "Algebra practice slowed over the past two weeks.",
+            "sourceModule": "M30"
+          },
+          {
+            "code": "attendance_drop",
+            "weightBps": 1800,
+            "detail": "Attendance slipped to 78% in November sessions.",
+            "sourceModule": "M17"
+          }
+        ],
+        "computedAt": "2026-12-01T06:00:00Z",
+        "validUntil": "2027-06-30T17:00:00Z",
+        "status": "open",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "reviewNote": null
+      },
+      {
+        "id": "rsk-nb-aiden-current",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "aiGenerated": true,
+        "tier": "balanced",
+        "modelVersion": "ew-v1.2",
+        "scoreBps": 6400,
+        "level": "medium",
+        "factors": [
+          {
+            "code": "missing_work",
+            "weightBps": 4800,
+            "detail": "One CS101 lab milestone is unsubmitted past the checkpoint.",
+            "sourceModule": "M32"
+          },
+          {
+            "code": "attendance_drop",
+            "weightBps": 3200,
+            "detail": "Seminar attendance dipped below 80% in late November.",
+            "sourceModule": "M17"
+          }
+        ],
+        "computedAt": "2026-12-01T06:00:00Z",
+        "validUntil": "2027-05-14T17:00:00Z",
+        "status": "open",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "reviewNote": null
+      },
+      {
+        "id": "rsk-rv-oliver-current",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-oliver",
+        "aiGenerated": true,
+        "tier": "fast",
+        "modelVersion": "ew-v1.2",
+        "scoreBps": 3400,
+        "level": "low",
+        "factors": [
+          {
+            "code": "late_work",
+            "weightBps": 4200,
+            "detail": "One autumn English homework task arrived a day late.",
+            "sourceModule": "M32"
+          },
+          {
+            "code": "low_engagement",
+            "weightBps": 2800,
+            "detail": "Course space reading visits trailed the cohort median.",
+            "sourceModule": "M30"
+          }
+        ],
+        "computedAt": "2026-12-01T06:00:00Z",
+        "validUntil": "2027-07-21T17:00:00Z",
+        "status": "confirmed",
+        "reviewedByStaffProfileId": "rp-rv-tom-staff",
+        "reviewedAt": "2026-12-02T09:00:00Z",
+        "reviewNote": "Reviewed with Oliver; autumn essay pacing is back on track."
       }
     ],
     "interventions": [
@@ -27101,6 +27197,52 @@
         "aiSuggestedOutcomeIds": [],
         "status": "active",
         "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "audio",
+        "contentType": "audio/mpeg",
+        "sizeBytes": 210000,
+        "uploadedByProfileId": "rp-hm-priya-staff",
+        "visibility": "staff_only",
+        "consentState": "pending",
+        "caption": null,
+        "aiCaption": null,
+        "outcomeIds": [],
+        "aiSuggestedOutcomeIds": [],
+        "status": "active",
+        "id": "med-hm-practice-draft",
+        "fileName": "legato-practice.mp3",
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taggedLearnerIds": [
+          "lrn-hm-rachel"
+        ],
+        "capturedAt": "2026-11-12T08:00:00Z",
+        "createdAt": "2026-11-12T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "audio",
+        "contentType": "audio/mpeg",
+        "sizeBytes": 210000,
+        "uploadedByProfileId": "rp-hm-priya-staff",
+        "visibility": "staff_only",
+        "consentState": "pending",
+        "caption": null,
+        "aiCaption": null,
+        "outcomeIds": [],
+        "aiSuggestedOutcomeIds": [],
+        "status": "active",
+        "id": "med-hm-practice-shared",
+        "fileName": "steady-tempo.mp3",
+        "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "taggedLearnerIds": [
+          "lrn-hm-marcus"
+        ],
+        "capturedAt": "2026-11-22T08:50:00Z",
+        "createdAt": "2026-11-22T09:00:00Z"
       }
     ],
     "portfolios": [
@@ -28143,6 +28285,102 @@
         "clientId": "b2580000-0000-4000-8000-000000000016",
         "deviceId": null,
         "bookedAt": "2026-11-25T07:00:00Z"
+      }
+    ],
+    "levelExams": [
+      {
+        "id": "lex-hm-pending",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "learnerId": "lrn-hm-marcus",
+        "level": 2,
+        "examDate": "2026-12-12",
+        "result": "pending",
+        "externalBoard": null,
+        "examinerStaffProfileId": null,
+        "credentialId": null
+      },
+      {
+        "id": "lex-hm-pass",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "learnerId": "lrn-hm-rachel",
+        "level": 1,
+        "examDate": "2026-08-28",
+        "result": "pass",
+        "externalBoard": null,
+        "examinerStaffProfileId": "rp-hm-priya-staff",
+        "credentialId": null
+      },
+      {
+        "id": "lex-hm-merit",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "learnerId": "lrn-hm-rachel",
+        "level": 2,
+        "examDate": "2026-11-05",
+        "result": "merit",
+        "externalBoard": null,
+        "examinerStaffProfileId": "rp-hm-priya-staff",
+        "credentialId": null
+      },
+      {
+        "id": "lex-hm-distinction",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "learnerId": "lrn-hm-marcus",
+        "level": 1,
+        "examDate": "2026-10-10",
+        "result": "distinction",
+        "externalBoard": null,
+        "examinerStaffProfileId": "rp-hm-priya-staff",
+        "credentialId": null
+      },
+      {
+        "id": "lex-hm-fail",
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "learnerId": "lrn-hm-rachel",
+        "level": 2,
+        "examDate": "2026-10-10",
+        "result": "fail",
+        "externalBoard": null,
+        "examinerStaffProfileId": "rp-hm-priya-staff",
+        "credentialId": null
+      }
+    ],
+    "practiceFeedback": [
+      {
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "aiGenerated": true,
+        "tier": "multimodal",
+        "id": "pfb-hm-draft",
+        "learnerId": "lrn-hm-rachel",
+        "mediaItemId": "med-hm-practice-draft",
+        "feedback": "Connect the notes in the middle phrase and release at the phrase ending.",
+        "focusPoints": [
+          "Legato phrasing"
+        ],
+        "status": "draft",
+        "sharedByStaffProfileId": null,
+        "sharedAt": null
+      },
+      {
+        "tenantId": "ten-hm",
+        "courseId": "scc-hm-piano",
+        "aiGenerated": true,
+        "tier": "multimodal",
+        "id": "pfb-hm-shared",
+        "learnerId": "lrn-hm-marcus",
+        "mediaItemId": "med-hm-practice-shared",
+        "feedback": "Keep the pulse steady through the rests before increasing the tempo.",
+        "focusPoints": [
+          "Steady pulse through rests"
+        ],
+        "status": "shared",
+        "sharedByStaffProfileId": "rp-hm-priya-staff",
+        "sharedAt": "2026-11-24T08:00:00Z"
       }
     ],
     "programRequirements": [

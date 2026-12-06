@@ -94,6 +94,8 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       "packPurchases",
       "classSessions",
       "sessionBookings",
+      "levelExams",
+      "practiceFeedback",
       "programRequirements",
       "registrationWindows",
       "electiveRegistrations",
