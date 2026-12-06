@@ -13,6 +13,8 @@
 > to Compose and Helm. Then item 5 runs; items 2 and 3 carry forward as at Stage 3 (D86).
 > **Updated 2026-12-06:** NEX-344, NEX-345 and NEX-346 are done; V-2 passes again (§1). NEX-347 seeds the M41 rows and
 > current M46 risk scores (D138), done. Left: NEX-348, item 5.
+> **Updated 2026-12-06:** NEX-348 is done (`main` at `12ac210d`): the Helm chart takes an external S3-compatible store
+> (§1). Every Stage 4 task except NEX-302 is done. Left: Owner items 2, 3, 5, 6 (optional) and 7 (§5).
 
 ## 1. Result at a glance
 
@@ -25,7 +27,7 @@
 | Contract parity and route parity | **Pass** — NEX-299 / NEX-326 (response shapes) and NEX-300 / NEX-301 (160 Stage 4 routes, `MOCK_ONLY` empty) |
 | Screens on real data (`e2e/real/stage4.spec.ts`) | **Pass at merge** — NEX-300 / NEX-301 live runs (`ten-ax`, `ten-ls`), 0 backend 5xx. Not repeated for this review. M41 / M42 live API proof: **Pass** (§5.4) |
 | Demo seed (D122) | **Pass** — dev database upgraded `0060` → `0063` and seeded through OpenBao; a second run gives the same counts. Re-seeded with `nexus-seed --clear` at each sealing migration up to `0071`; sealed columns hold only `^v1:` values. At NEX-343, `nexus-seed` twice (no `--clear`): surveys 5 → 8, class sessions 6 → 7, then the same counts |
-| Packaging: install / upgrade / backup with migrations `0040`–`0071` and the SeaweedFS service | **Gap** — Compose now ships private SeaweedFS with same-origin signed links (NEX-344, done 2026-12-05: fresh install, upload / open, re-run and volume restore proved). Helm still has no `NEXUS_S3_*` settings (NEX-348). The full test (§5.5) is not run yet |
+| Packaging: install / upgrade / backup with migrations `0040`–`0071` and the SeaweedFS service | **Gap** — Compose now ships private SeaweedFS with same-origin signed links (NEX-344, done 2026-12-05: fresh install, upload / open, re-run and volume restore proved). Helm takes an external S3-compatible store by values and secret, creates the bucket in `migrate` and ships no storage server (NEX-348, done 2026-12-06: `helm lint --strict` and `helm template` checks; no cluster here, so no live install). The full Compose test (§5.5) is not run yet |
 
 ## 2. Stage 4 build tasks
 
@@ -37,9 +39,9 @@
 | M37 early years, M38 inclusion, M91 media and portfolios | NEX-288, NEX-305, NEX-289 |
 | M39–M45 DB + API (library, test prep, session courses, store, higher-ed, surveys, credentials) | NEX-295, NEX-319, NEX-296, NEX-320, NEX-297, NEX-321–NEX-323 |
 | M39–M45 write screens, i18n bundle | NEX-293, NEX-294, NEX-313–NEX-318 |
-| Object storage and files (D126–D131) | NEX-307, NEX-327–NEX-335 |
-| Demo seed, parity, real data | NEX-298, NEX-324, NEX-325, NEX-299, NEX-326, NEX-300, NEX-301, NEX-343 |
-| Free-text sealing (V-2), replay cache, `field_health` keys | NEX-336–NEX-342 |
+| Object storage and files (D126–D131, D137) | NEX-307, NEX-327–NEX-335, NEX-344, NEX-348 |
+| Demo seed, parity, real data | NEX-298, NEX-324, NEX-325, NEX-299, NEX-326, NEX-300, NEX-301, NEX-343, NEX-347 |
+| Free-text sealing (V-2), replay cache, `field_health` keys | NEX-336–NEX-342, NEX-345, NEX-346 |
 
 ## 3. How the runs were done
 
