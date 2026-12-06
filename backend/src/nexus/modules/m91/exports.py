@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import HEADER, check_key, claim
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
@@ -26,7 +27,7 @@ from nexus.modules.m30.service import not_found
 from nexus.modules.m34.service import require_key
 from nexus.modules.m91 import files, service
 from nexus.modules.m91.models import MediaItem, Portfolio, PortfolioEntry, PortfolioExport
-from nexus.modules.m91.schemas import MediaFileOut, PortfolioEntryOut, PortfolioExportIn, PortfolioExportOut, parse_body
+from nexus.modules.m91.schemas import MediaFileOut, PortfolioExportIn, PortfolioExportOut, parse_body
 from nexus.settings import Settings
 
 _MAX_FILES = 200
@@ -82,7 +83,7 @@ async def _input(auth: Authorized, request: Request, key: str | None) -> Portfol
 
 
 async def _archive_entries(
-    auth: Authorized, portfolio: Portfolio
+    auth: Authorized, portfolio: Portfolio, cipher: FieldCipher
 ) -> tuple[list[dict[str, object]], list[_ArchiveFile]]:
     # The entries endpoint exposes more media to staff. ZIPs always require cleared, stored bytes and the
     # portfolio learner as the only tag, so every included media entry is visible through the entries endpoint.
@@ -107,7 +108,7 @@ async def _archive_entries(
     media: list[_ArchiveFile] = []
     total_bytes = 0
     for entry, key, content_type, size in rows:
-        data = PortfolioEntryOut.model_validate(entry, from_attributes=True).model_dump(mode="json", by_alias=True)
+        data = (await service.unseal_entry(entry, cipher)).model_dump(mode="json", by_alias=True)
         if key is not None:
             total_bytes += size
             if len(media) == _MAX_FILES or total_bytes > _MAX_MEDIA_BYTES:
@@ -168,7 +169,9 @@ def _produce(
         return None
 
 
-async def create(auth: Authorized, portfolio_id: str, request: Request, key: str | None) -> PortfolioExportOut:
+async def create(
+    auth: Authorized, portfolio_id: str, request: Request, key: str | None, cipher: FieldCipher
+) -> PortfolioExportOut:
     view = await service.view(auth)
     portfolio = await service._portfolio(auth, view, portfolio_id)
     profile_id = await _profile(auth, view, portfolio.learner_id)
@@ -186,7 +189,7 @@ async def create(auth: Authorized, portfolio_id: str, request: Request, key: str
     uploaded = None
     entry_count = size = 0
     if data.format == "zip":
-        manifest, media = await _archive_entries(auth, portfolio)
+        manifest, media = await _archive_entries(auth, portfolio, cipher)
         entry_count = len(manifest)
         uploaded = await run_in_threadpool(_produce, request.app.state.settings, row.tenant_id, manifest, media)
         if uploaded is None:

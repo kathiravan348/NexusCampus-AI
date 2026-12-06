@@ -1,8 +1,22 @@
 """M45 database checks."""
 
+import asyncio
 from datetime import datetime
 
 from sqlalchemy import Connection, text
+
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import FakeVault, key_name
+
+
+def _seal_reflection(tenant_id: str, plain: str) -> str:
+    async def seal() -> str:
+        vault = FakeVault()
+        name = key_name(tenant_id, "tenant_data")
+        await vault.create_key(name)
+        return await FieldCipher(vault).encrypt(name, "portfolio_entries.reflection", plain)
+
+    return asyncio.run(seal())
 
 
 def seed_evidence(db: Connection, refs: dict[str, str], at: datetime) -> None:
@@ -13,12 +27,16 @@ def seed_evidence(db: Connection, refs: dict[str, str], at: datetime) -> None:
         ),
         {**refs, "at": at},
     )
-    entries = [{**refs, "position": position, "entry": f"m45-test-entry-{position}", "at": at} for position in (2, 1)]
+    reflection = _seal_reflection(refs["tenant"], "Evidence")
+    entries = [
+        {**refs, "position": position, "entry": f"m45-test-entry-{position}", "reflection": reflection, "at": at}
+        for position in (2, 1)
+    ]
     db.execute(
         text(
             "INSERT INTO portfolio_entries (id, tenant_id, portfolio_id, kind, reflection, outcome_ids, "
             "added_by_profile_id, added_by_role, added_at) "
-            "VALUES (:entry, :tenant, 'm45-test-portfolio', 'reflection', 'Evidence', '{}', "
+            "VALUES (:entry, :tenant, 'm45-test-portfolio', 'reflection', :reflection, '{}', "
             ":learner_profile, 'learner', :at)"
         ),
         entries,

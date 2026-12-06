@@ -101,8 +101,8 @@ class MediaItemOut(Contract):
         return self
 
 
-def media_out(item: MediaItem, state: str) -> MediaItemOut:
-    ai = None if item.ai_caption_text is None else {"text": item.ai_caption_text, "tier": item.ai_caption_tier}
+def media_out(item: MediaItem, state: str, *, caption: str | None, ai_caption_text: str | None) -> MediaItemOut:
+    ai = None if ai_caption_text is None else {"text": ai_caption_text, "tier": item.ai_caption_tier}
     return MediaItemOut.model_validate(
         {
             "id": item.id,
@@ -118,7 +118,7 @@ def media_out(item: MediaItem, state: str) -> MediaItemOut:
             "taggedLearnerIds": item.tagged_learner_ids,
             "visibility": item.visibility if state == "cleared" else "staff_only",
             "consentState": state,
-            "caption": item.caption,
+            "caption": caption,
             "aiCaption": ai,
             "outcomeIds": item.outcome_ids,
             "aiSuggestedOutcomeIds": item.ai_suggested_outcome_ids,

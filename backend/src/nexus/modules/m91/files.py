@@ -8,6 +8,7 @@ from starlette.concurrency import run_in_threadpool
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import HEADER, check_key, claim
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
@@ -17,7 +18,7 @@ from nexus.modules.m30.service import not_found
 from nexus.modules.m34.service import require_key
 from nexus.modules.m91 import service
 from nexus.modules.m91.models import MediaItem, Portfolio, PortfolioEntry
-from nexus.modules.m91.schemas import MediaFileOut, MediaItemOut, MediaUploadIn, MediaUploadOut, media_out, parse_body
+from nexus.modules.m91.schemas import MediaFileOut, MediaItemOut, MediaUploadIn, MediaUploadOut, parse_body
 from nexus.settings import Settings
 
 
@@ -50,7 +51,7 @@ async def _claim_upload(auth: Authorized, request: Request, key: str | None) -> 
     return await claim_request.body()
 
 
-async def upload(auth: Authorized, request: Request, key: str | None) -> MediaUploadOut:
+async def upload(auth: Authorized, request: Request, key: str | None, cipher: FieldCipher) -> MediaUploadOut:
     profiles = await _staff(auth)
     institution_id, profile_id = next(iter(profiles.items()))
     body = await _claim_upload(auth, request, key)
@@ -63,18 +64,21 @@ async def upload(auth: Authorized, request: Request, key: str | None) -> MediaUp
         if set(known) != set(data.tagged_learner_ids):
             raise _invalid("taggedLearnerIds")
 
+    caption = await service.seal_caption(auth, cipher, data.caption)
     tenant_id = auth.ctx.tenant.tenant_id
     store = await run_in_threadpool(object_store, request.app.state.settings)
     storage_key = store.new_key(tenant_id, "m91")
     link = await run_in_threadpool(store.presign_upload, tenant_id, storage_key, data.content_type, data.size_bytes)
     item_id = new_id("med")
+    values = data.model_dump()
+    values["caption"] = caption
     db.add(
         MediaItem(
             id=item_id,
             tenant_id=tenant_id,
             institution_id=institution_id,
             uploaded_by_profile_id=profile_id,
-            **data.model_dump(),
+            **values,
             ai_suggested_outcome_ids=[],
             status="active",
             created_at=service._now(),
@@ -117,7 +121,7 @@ def _verified_copy(store: ObjectStore, item: MediaItem, source: str) -> str:
     return final
 
 
-async def complete(auth: Authorized, item_id: str, settings: Settings) -> MediaItemOut:
+async def complete(auth: Authorized, item_id: str, settings: Settings, cipher: FieldCipher) -> MediaItemOut:
     profiles = await _staff(auth)
     db = auth.ctx.db
     result = (
@@ -134,7 +138,8 @@ async def complete(auth: Authorized, item_id: str, settings: Settings) -> MediaI
     if source is None:
         raise not_found()
     if item.upload_state == "stored":
-        return media_out(item, state)
+        return await service.unseal_media(item, state, cipher)
+    await service.unseal_media(item, state, cipher)
 
     store = await run_in_threadpool(object_store, settings)
     final = await run_in_threadpool(_verified_copy, store, item, source)
@@ -143,7 +148,7 @@ async def complete(auth: Authorized, item_id: str, settings: Settings) -> MediaI
         await db.flush()
         consent = await db.scalar(select(service.consent_state()).select_from(MediaItem).where(MediaItem.id == item.id))
         await _audit(auth, item, "uploaded", f"kind.{item.kind}", f"size.bytes{item.size_bytes}")
-        return media_out(item, consent or "pending")
+        return await service.unseal_media(item, consent or "pending", cipher)
     except Exception:
         await run_in_threadpool(store.delete, item.tenant_id, final)
         raise

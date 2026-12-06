@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-06 (Stage 4 build through M33/M40/M41 written answers, doubts, report comments and practice feedback sealing, NEX-345) · Migrations: product `0070_seal_tests_prep_practice`, Nexus Control
+> State as of: 2026-12-06 (Stage 4 build through M46 early-warning notes and M91 captions and reflections sealing, NEX-346) · Migrations: product `0071_seal_early_warning_media`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -611,24 +611,28 @@ If `0064` finds plaintext in these columns or their offline replay responses, it
 run `nexus-seed --clear`, `alembic upgrade head`, then `nexus-seed`. `--clear` deletes the demo tenants and their rows
 and exits. It requires `NEXUS_ENVIRONMENT=dev`.
 
-## Early warning (M46 — `0052_early_warning`)
+## Early warning (M46 — `0052_early_warning`, `0071_seal_early_warning_media`)
 
 Every M46 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`learners`, `course_spaces`, `role_profiles`, `risk_scores`). Risk data is never shown to learners or families (A-3);
-review notes, plans, titles and outcomes are personal data (V-7) and are never logged or audited. Texts are trimmed.
+review notes, plans, titles and outcomes are personal data (V-7) and are never logged or audited.
 
 | Table | Columns and constraints |
 |---|---|
 | `engagement_snapshots` | Server-only `id`, learner, `course_space_id` (empty = all courses), `period_start`, `period_end >= period_start`, `logins`, `active_minutes`, `items_completed`, `submissions_on_time`, `submissions_late`, `submissions_missing` (all ≥ 0), `attendance_bps` and `average_score_bps` (0–10,000 or empty), `computed_at`. Unique per learner, course space and period (`NULLS NOT DISTINCT`). |
-| `risk_scores` | `id`, learner, `ai_generated` (always true), `tier`, `model_version` (1–64), `score_bps` (0–10,000), `level` (`low`, `medium`, `high`), `factors` JSONB (`m46_factors_valid`: 1–8 objects of `code`, `weightBps`, `detail`, `sourceModule` only; codes distinct, weights whole 1–10,000, highest first and at most 10,000 together, details 1–300, sources `M17`, `M20`, `M30`, `M32`, `M33`, `M35` — never health or safeguarding), `computed_at`, `valid_until > computed_at`, `status` (`open`, `confirmed`, `dismissed`), `reviewed_by_staff_profile_id` and `reviewed_at` (set exactly when reviewed; not before `computed_at`), `review_note` (1–1,000; required when dismissed); server-only `review_key` (1–255). Unique `(id, learner_id, tenant_id)` for intervention references. Indexed by learner. |
-| `interventions` | `id`, learner, `risk_score_id` (empty or a score of the same learner), `kind` (`meeting`, `tutoring`, `family_contact`, `learning_plan`, `counselling_referral`, `other`), `title` (1–200), `plan` (≤ 2,000), `owner_staff_profile_id`, `created_by_staff_profile_id`, `status` (`planned`, `in_progress`, `completed`, `cancelled`), `start_on`, `review_on` (≥ `start_on` or empty), `outcome` (1–2,000; required when completed), `created_at`, `updated_at >= created_at`; server-only `request_keys` (`m46_keys_valid`: at most 50 replay keys of 1–260 characters). Indexed by learner. |
+| `risk_scores` | `id`, learner, `ai_generated` (always true), `tier`, `model_version` (1–64), `score_bps` (0–10,000), `level` (`low`, `medium`, `high`), `factors` JSONB (`m46_factors_valid`: 1–8 objects of `code`, `weightBps`, `detail`, `sourceModule` only; codes distinct, weights whole 1–10,000, highest first and at most 10,000 together, details 1–300, sources `M17`, `M20`, `M30`, `M32`, `M33`, `M35` — never health or safeguarding), `computed_at`, `valid_until > computed_at`, `status` (`open`, `confirmed`, `dismissed`), `reviewed_by_staff_profile_id` and `reviewed_at` (set exactly when reviewed; not before `computed_at`), `review_note` (nullable `text`; required when dismissed; sealed under `tenant_data` with a `^v1:` CHECK; trimmed 1–1,000 enforced by input/output models); server-only `review_key` (1–255). Unique `(id, learner_id, tenant_id)` for intervention references. Indexed by learner. |
+| `interventions` | `id`, learner, `risk_score_id` (empty or a score of the same learner), `kind` (`meeting`, `tutoring`, `family_contact`, `learning_plan`, `counselling_referral`, `other`), `title` (`text`, widened from `varchar(200)` in `0071`; sealed under `tenant_data` with a `^v1:` CHECK; trimmed 1–200 in models), `plan` (`text`, `NOT NULL`; empty plan is sealed like any other text under `tenant_data` with a `^v1:` CHECK; trimmed ≤ 2,000 in models), `owner_staff_profile_id`, `created_by_staff_profile_id`, `status` (`planned`, `in_progress`, `completed`, `cancelled`), `start_on`, `review_on` (≥ `start_on` or empty), `outcome` (nullable `text`; required when completed; sealed under `tenant_data` with a `^v1:` CHECK; trimmed 1–2,000 in models), `created_at`, `updated_at >= created_at`; server-only `request_keys` (`m46_keys_valid`: at most 50 replay keys of 1–260 characters). Indexed by learner. |
+
+Migration `0071_seal_early_warning_media` guards against existing plaintext in all seven M46 / M91 columns under
+`SET LOCAL row_security = off` before swapping the plaintext CHECKs for `^v1:` CHECKs (dev fix: `nexus-seed --clear`,
+`alembic upgrade head`, `nexus-seed`).
 
 The application role has `SELECT` on all three tables, `UPDATE` on the review columns of `risk_scores` only (`status`,
 reviewer, review time, note, `review_key`) and `INSERT` and `UPDATE` on `interventions`; nothing is deleted by the API.
 Snapshots and scores are written by the scoring job through the M11 gateway in a later task; expired scores are deleted
 by M06 retention later.
 
-## Media and portfolios (M91 — `0053_media_portfolios`, `0061_media_files`, `0063_portfolio_export_files`)
+## Media and portfolios (M91 — `0053_media_portfolios`, `0061_media_files`, `0063_portfolio_export_files`, `0071_seal_early_warning_media`)
 
 Every M91 table has a `tenant_id`, forced RLS with the `tenant_isolation` policy and composite tenant references
 (`institutions`, `learners`, `role_profiles`, `consents`, `portfolios`). Media file bytes stay in private object
@@ -637,10 +641,10 @@ reflections are personal data (V-7) and are never logged or audited.
 
 | Table | Columns and constraints |
 |---|---|
-| `media_items` | `id`, `institution_id`, `kind` (`photo`, `video`, `audio`, `document`), `file_name` (plain name ≤ 200: no `/`, `:`, `\` or control character, not blank, `.` or `..`), `content_type` (1–100), `size_bytes` (1–2,000,000,000), `sha256` (64 lower-case hex), `captured_at`, `uploaded_by_profile_id`, `tagged_learner_ids` (≤ 30 distinct), `visibility` (`staff_only`, `tagged_families`, `class_families`; anything beyond `staff_only` needs a tagged learner), `caption` (≤ 500 or empty), `ai_caption_text` (1–500) and `ai_caption_tier` (both or neither), `outcome_ids` and `ai_suggested_outcome_ids` (≤ 10 distinct each), `status` (`active`, `archived`, `deleted`), `created_at`. |
+| `media_items` | `id`, `institution_id`, `kind` (`photo`, `video`, `audio`, `document`), `file_name` (plain name ≤ 200: no `/`, `:`, `\` or control character, not blank, `.` or `..`), `content_type` (1–100), `size_bytes` (1–2,000,000,000), `sha256` (64 lower-case hex), `captured_at`, `uploaded_by_profile_id`, `tagged_learner_ids` (≤ 30 distinct), `visibility` (`staff_only`, `tagged_families`, `class_families`; anything beyond `staff_only` needs a tagged learner), `caption` (nullable `text`; sealed under `tenant_data` with a `^v1:` CHECK; trimmed ≤ 500 in models), `ai_caption_text` (nullable `text`; sealed under `tenant_data` with a `^v1:` CHECK; trimmed 1–500 in models) and `ai_caption_tier` (both or neither, valid tier), `outcome_ids` and `ai_suggested_outcome_ids` (≤ 10 distinct each), `status` (`active`, `archived`, `deleted`), `created_at`. |
 | `learner_media_consents` | Key `(tenant_id, learner_id)` (no `id`): `status` (`allowed`, `opted_out`, `pending`), `consent_id` (a `consents` row; set exactly when answered), `updated_at`; server-only `answer_keys` (`m46_keys_valid`: at most 50 replay keys `<user id>:<key>`, newest last). |
 | `portfolios` | `id`, learner, `title` (1–200), `visibility` (`learner_and_family`, `staff_only`), `status` (`open`, `archived`), `created_at`, `updated_at >= created_at`. Indexed by learner. |
-| `portfolio_entries` | `id`, portfolio, `kind` (`media`, `observation`, `assignment_submission`, `credential`, `reflection`), `ref_id` (empty exactly for a reflection), `reflection` (1–4,000; set exactly for a reflection), `outcome_ids` (≤ 10 distinct), `added_by_profile_id`, `added_by_role` (`learner`, `guardian`, `staff`), `added_at`. Indexed by portfolio. |
+| `portfolio_entries` | `id`, portfolio, `kind` (`media`, `observation`, `assignment_submission`, `credential`, `reflection`), `ref_id` (empty exactly for a reflection), `reflection` (nullable `text`; set exactly for a reflection; sealed under `tenant_data` with a `^v1:` CHECK; trimmed 1–4,000 in models), `outcome_ids` (≤ 10 distinct), `added_by_profile_id`, `added_by_role` (`learner`, `guardian`, `staff`), `added_at`. Indexed by portfolio. |
 | `portfolio_exports` | `id`, portfolio, `format` (`pdf`, `zip`), `status` (`queued`, `ready`, `failed`, `expired`), `requested_by_profile_id`, `requested_at`, `ready_at` and `expires_at` (set exactly when `ready` or `expired`; ready not before requested; expiry after ready and within 7 days), `other_learners_excluded` (always true), server-only `storage_key` (nullable text, up to 512 characters, points to a ZIP in private object storage). Indexed by portfolio. |
 
 `media_items` also has a server-only `storage_key` (nullable text, up to 512 characters) and `upload_state`

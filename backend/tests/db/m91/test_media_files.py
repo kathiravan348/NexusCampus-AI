@@ -1,5 +1,6 @@
 """M91 upload verification, role and consent checks, and signed artifacts on the real backend."""
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -14,6 +15,7 @@ from sqlalchemy import Engine, text
 from urllib3 import PoolManager
 
 from nexus.core.storage import FakeStore, S3Store
+from nexus.core.vault import FakeVault, key_name
 from nexus.modules.m91 import files
 from nexus.settings import Settings
 from tests.db.m91.test_media_portfolios import (
@@ -114,6 +116,9 @@ def test_live_round_trip_and_signed_artifacts(
     assert begin(client, "m91-live").json() == response
     assert begin(client, "m91-live", caption=None).status_code == 409
     assert source.startswith(f"t/{TENANT}/m91/obj_")
+    with m91.connect() as conn:
+        raw_caption = conn.scalar(text("SELECT caption FROM media_items WHERE id = :id"), {"id": item})
+    assert isinstance(raw_caption, str) and raw_caption.startswith("v1:") and CAPTION not in raw_caption
     link_entry(m91, item)
     assert item not in ids(get(client, "media-items"))
     assert f"entry-{item}" not in ids(get(client, f"portfolios/{P1}/entries"))
@@ -137,6 +142,7 @@ def test_live_round_trip_and_signed_artifacts(
             assert completed.status_code == 200, completed.text
             assert set(completed.json()) == MEDIA_KEYS
             assert completed.json()["consentState"] == "cleared"
+            assert completed.json()["caption"] == CAPTION
             assert source not in completed.text
             with m91.connect() as conn:
                 final = conn.scalar(text("SELECT storage_key FROM media_items WHERE id = :id"), {"id": item})
@@ -255,6 +261,7 @@ def test_upload_check_order_and_payload(client: TestClient, kc: FakeKeycloak, m9
         {"taggedLearnerIds": ["m91-l-oliver"]},
         {"outcomeIds": ["\u0000"]},
         {"caption": "\u0000"},
+        {"caption": "x" * 501},
         {"extra": NAME},
     ]
     for bad in invalid:
@@ -271,3 +278,29 @@ def test_upload_check_order_and_payload(client: TestClient, kc: FakeKeycloak, m9
     finally:
         with m91.begin() as conn:
             conn.execute(switch, {"on": True})
+
+
+@pytest.mark.usefixtures("fake")
+def test_destroyed_key_blocks_caption_upload_and_complete(
+    client: TestClient, kc: FakeKeycloak, fake: FakeStore, m91: Engine
+) -> None:
+    as_user(client, kc)
+    started = begin(client, "m91-before-destroy")
+    assert started.status_code == 201
+    item = started.json()["mediaItemId"]
+    source = started.json()["upload"]["fields"]["key"]
+    fake.put(TENANT, source, CONTENT_TYPE, DATA)
+
+    vault: FakeVault = cast(FastAPI, client.app).state.vault
+    data_key = key_name(TENANT, "tenant_data")
+    asyncio.run(vault.destroy(data_key))
+    cast(FastAPI, client.app).state.field_cipher.forget(data_key)
+
+    blocked_upload = begin(client, "m91-after-destroy")
+    assert blocked_upload.status_code == 500 and blocked_upload.json()["error"]["code"] == "internal"
+    assert CAPTION not in blocked_upload.text
+    blocked_complete = complete(client, item)
+    assert blocked_complete.status_code == 500 and blocked_complete.json()["error"]["code"] == "internal"
+    assert CAPTION not in blocked_complete.text
+    with m91.connect() as conn:
+        assert conn.scalar(text("SELECT upload_state FROM media_items WHERE id = :id"), {"id": item}) == "pending"
