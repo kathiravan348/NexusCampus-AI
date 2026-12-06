@@ -17,7 +17,7 @@
 | NEX-351 | Contracts (M48): country rule packs, salary structures, pay runs, payslips | B | done | Codex | 349, 350 |
 | NEX-389 | Contracts (M48): statutory filings, bank files, AI anomaly flags (a person decides) — split from NEX-351 | B | planned | → Codex | 351 |
 | NEX-352 | Contracts (M50): goals, observations, appraisal cycles and reviews, PD courses, certifications, AI summaries | B | done | Gemini | 349 |
-| NEX-353 | Contracts (M51): cover requests from staff absence, cover proposals with reasons, cover log, fairness rules | B | planned | → Gemini | 350 |
+| NEX-353 | Contracts (M51): cover requests from staff absence, cover proposals with reasons, cover log, fairness rules | B | ready-for-review | Gemini | 350 |
 | NEX-354 | Contracts (M57): stores, stock items and movements (L2), stock levels, assets, tags, depreciation | B | planned | → Gemini | 146 |
 | NEX-390 | Contracts (M57): stock counts, asset audits, AI reorder suggestions (a person decides) — split from NEX-354 | B | draft | — | 354 |
 | NEX-355 | Contracts (M58): requisitions, vendors, quotes and comparison, purchase orders, goods receipts, vendor invoices | B | draft | — | 354 |
