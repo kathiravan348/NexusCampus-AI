@@ -64,3 +64,4 @@ export * from "./cover";
 export * from "./service-desk";
 export * from "./inventory";
 export * from "./inventory-audits";
+export * from "./procurement";
