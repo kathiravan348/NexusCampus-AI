@@ -24,7 +24,10 @@ export function StaffTimePage() {
   const canRequestLeave = permissions.includes("m49.leave.request");
   const canManagePolicy = permissions.includes("m49.policy.manage");
   const canApproveLeave = permissions.includes("m49.leave.approve");
-  const canPickStaff = canManagePolicy || canApproveLeave;
+  // Approvers without m49.policy.manage may read others' leave only (D164); the picker then
+  // switches to the Leave tab and hides Attendance so it never shows the viewer's own rows
+  // under another staff member's name.
+  const canPickStaff = canManagePolicy || (canApproveLeave && canRequestLeave);
   const attendanceStaffId = canManagePolicy ? selectedStaffId : null;
   const leaveStaffId = canPickStaff ? selectedStaffId : null;
   const attendanceDays = useStaffAttendanceDays(attendanceStaffId);
@@ -35,7 +38,12 @@ export function StaffTimePage() {
     me.data.roleProfiles.find(
       (profile) => profile.kind === "staff" && profile.personId === me.data.person.id,
     )?.id ?? null;
-  const activeTab = tab === "leave" && !canRequestLeave ? "attendance" : tab;
+  const attendanceHidden = !canManagePolicy && selectedStaffId !== null;
+  const activeTab = attendanceHidden
+    ? "leave"
+    : tab === "leave" && !canRequestLeave
+      ? "attendance"
+      : tab;
 
   return (
     <div className="min-w-0 space-y-4">
@@ -58,16 +66,20 @@ export function StaffTimePage() {
         value={activeTab}
         onValueChange={setTab}
         items={[
-          {
-            value: "attendance",
-            label: t("m49.tab.attendance"),
-            content: (
-              <AttendanceTab
-                staffProfileId={attendanceStaffId}
-                ownStaffProfileId={ownStaffProfileId}
-              />
-            ),
-          },
+          ...(attendanceHidden
+            ? []
+            : [
+                {
+                  value: "attendance",
+                  label: t("m49.tab.attendance"),
+                  content: (
+                    <AttendanceTab
+                      staffProfileId={attendanceStaffId}
+                      ownStaffProfileId={ownStaffProfileId}
+                    />
+                  ),
+                },
+              ]),
           ...(canRequestLeave
             ? [
                 {

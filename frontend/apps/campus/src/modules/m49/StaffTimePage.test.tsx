@@ -103,6 +103,37 @@ describe("StaffTimePage (M49)", () => {
     expect(router.state.location.search).toBe("");
   });
 
+  it("shows an approver without m49.policy.manage only the picked staff member's leave, never their own attendance", async () => {
+    for (let i = 0; i < mockDb.roles.length; i += 1) {
+      const role = mockDb.roles[i]!;
+      if (role.tenantId === TENANT.riverside) {
+        mockDb.roles[i] = {
+          ...role,
+          permissions: role.permissions.filter((p) => p !== "m49.policy.manage"),
+        };
+      }
+    }
+
+    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    const picker = await screen.findByLabelText<HTMLSelectElement>("Staff member");
+    expect(await screen.findByRole("tab", { name: "Attendance" })).toBeInTheDocument();
+    await waitFor(
+      () => {
+        expect(picker.options.length).toBeGreaterThan(1);
+      },
+      { timeout: 5000 },
+    );
+    fireEvent.change(picker, { target: { value: picker.options[1]!.value } });
+
+    const requests = await screen.findByRole("list", { name: "Leave requests" });
+    expect(within(requests).getByText("Annual leave")).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Attendance" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Daily attendance" })).not.toBeInTheDocument();
+
+    fireEvent.change(picker, { target: { value: "" } });
+    expect(await screen.findByRole("tab", { name: "Attendance" })).toBeInTheDocument();
+  });
+
   it("hides M49 from Riverside guardian and learner in the menu and blocks the route", async () => {
     for (const role of ["guardian", "learner"] as const) {
       const user = persona(TENANT.riverside, role);
