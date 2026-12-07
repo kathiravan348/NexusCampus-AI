@@ -73,5 +73,6 @@ export * from "./practical-signoff";
 export * from "./statutory-returns";
 export * from "./archive";
 export * from "./governance";
+export * from "./policies";
 export * from "./research";
 export * from "./research-outputs";

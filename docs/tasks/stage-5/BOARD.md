@@ -31,7 +31,7 @@
 | NEX-360 | Contracts (M88): statutory return packs, return runs, validation issues, submissions | B | done | Gemini | 146 |
 | NEX-392 | Contracts (M88): append-only archive records and versions (WORM; retention from M06) — split from NEX-360 | B | done | Gemini | 146 |
 | NEX-361 | Contracts (M90): boards and committees, meetings, agendas, resolutions, minutes, AI minutes summaries (a person decides) | B | done | Gemini | 349 |
-| NEX-395 | Contracts (M90): policy library, policy versions, mandatory acknowledgements — split from NEX-361 | B | planned | → Gemini | 361 |
+| NEX-395 | Contracts (M90): policy library, policy versions, mandatory acknowledgements — split from NEX-361 | B | ready-for-review | Gemini | 361 |
 | NEX-362 | Contracts (M71): research projects, grants and budget lines | B | done | Codex | 349 |
 | NEX-396 | Contracts (M71): publications, ethics approvals — split from NEX-362 | B | done | Codex | 362 |
 | NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | planned | → Gemini | 361 |
