@@ -1,0 +1,81 @@
+import { TENANT } from "./ids";
+
+/** Named ids for the M50 (appraisal & PD) and M51 (substitute cover) demo records (D16). */
+export const APPRAISAL_IDS = {
+  [TENANT.littleSteps]: {
+    cycle: "appr-cycle-ls",
+    goal: "staff-goal-ls",
+    observation: "staff-obs-ls",
+    review: "appr-review-ls",
+    pdCourse: "pd-course-ls",
+    certification: "staff-cert-ls",
+    certFile: "file-cert-ls-priya",
+    aiSuggestion: "appr-ai-ls",
+  },
+  [TENANT.riverside]: {
+    cycle: "appr-cycle-rv",
+    goalTom: "staff-goal-rv-tom",
+    goalAmira: "staff-goal-rv-amira",
+    observation: "staff-obs-rv",
+    review: "appr-review-rv",
+    pdCourse: "pd-course-rv",
+    certification: "staff-cert-rv",
+    certFile: "file-cert-rv-tom",
+    aiSuggestion: "appr-ai-rv",
+  },
+  [TENANT.northbridge]: {
+    cycle: "appr-cycle-nb",
+    goalElena: "staff-goal-nb-elena",
+    goalMarcus: "staff-goal-nb-marcus",
+    observation: "staff-obs-nb",
+    review: "appr-review-nb",
+    pdCourse: "pd-course-nb",
+    certification: "staff-cert-nb",
+    certFile: "file-cert-nb-elena",
+    aiSuggestion: "appr-ai-nb",
+  },
+  [TENANT.apex]: {
+    cycle: "appr-cycle-ax",
+    goal: "staff-goal-ax",
+    observation: "staff-obs-ax",
+    review: "appr-review-ax",
+    pdCourse: "pd-course-ax",
+    certification: "staff-cert-ax",
+    certFile: "file-cert-ax-meena",
+    aiSuggestion: "appr-ai-ax",
+  },
+  [TENANT.harmony]: {
+    cycle: "appr-cycle-hm",
+    goal: "staff-goal-hm",
+    observation: "staff-obs-hm",
+    review: "appr-review-hm",
+    pdCourse: "pd-course-hm",
+    certification: "staff-cert-hm",
+    certFile: "file-cert-hm-daniel",
+    aiSuggestion: "appr-ai-hm",
+  },
+} as const;
+
+export const COVER_IDS = {
+  [TENANT.riverside]: {
+    reqCovered: "cover-req-rv-covered",
+    reqPartlyCovered: "cover-req-rv-partly",
+    propAccepted: "cover-prop-rv-accepted",
+    propPending: "cover-prop-rv-pending",
+    assignDoneProposal: "cover-asg-rv-done-prop",
+    assignDoneManual: "cover-asg-rv-done-man",
+    assignAssigned: "cover-asg-rv-assigned",
+    assignMissed: "cover-asg-rv-missed",
+    fairnessRule: "cover-rule-rv",
+  },
+  [TENANT.northbridge]: {
+    reqCovered: "cover-req-nb-covered",
+    reqOpen: "cover-req-nb-open",
+    reqCancelled: "cover-req-nb-cancelled",
+    propOverridden: "cover-prop-nb-overridden",
+    propPending: "cover-prop-nb-pending",
+    assignDoneProposal: "cover-asg-nb-done-prop",
+    assignCancelled: "cover-asg-nb-cancelled",
+    fairnessRule: "cover-rule-nb",
+  },
+} as const;

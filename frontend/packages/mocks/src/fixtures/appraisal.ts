@@ -1,0 +1,258 @@
+import type { AppraisalCycle, StaffGoal, StaffObservation } from "@nexus/contracts";
+import { STAFF_EMPLOYMENTS } from "./hr";
+import { INSTITUTION as I, TENANT } from "./ids";
+import { CLASS_GROUP as CG } from "./ids-stage3";
+import { APPRAISAL_IDS as A } from "./ids-stage5-growth";
+import { STAFF_EMPLOYMENT as E } from "./ids-stage5-people";
+import { CREATED_AT, UPDATED_AT } from "./tenants";
+
+const stamps = { createdAt: CREATED_AT, updatedAt: UPDATED_AT } as const;
+const { littleSteps: LS, riverside: RV, northbridge: NB, apex: AX, harmony: HM } = TENANT;
+
+function profileOf(employmentId: string): string {
+  const row = STAFF_EMPLOYMENTS.find((emp) => emp.id === employmentId);
+  if (!row) throw new Error(`Missing staff employment ${employmentId}`);
+  return row.staffProfileId;
+}
+
+const P = {
+  lsPriya: profileOf(E.lsPriya),
+  lsArjun: profileOf(E.lsArjun),
+  rvHelen: profileOf(E.rvHelen),
+  rvTom: profileOf(E.rvTom),
+  nbRobert: profileOf(E.nbRobert),
+  nbElena: profileOf(E.nbElena),
+  axKarthik: profileOf(E.axKarthik),
+  axMeena: profileOf(E.axMeena),
+  hmWeiLing: profileOf(E.hmWeiLing),
+  hmDaniel: profileOf(E.hmDaniel),
+};
+
+export const APPRAISAL_CYCLES: readonly AppraisalCycle[] = [
+  {
+    id: A[LS].cycle,
+    tenantId: LS,
+    institutionId: I.littleSteps,
+    name: "2026-27 Early Years Review",
+    startsOn: "2026-06-15",
+    endsOn: "2026-12-20",
+    selfReviewDueOn: "2026-11-15",
+    managerReviewDueOn: "2026-12-10",
+    status: "open",
+    ...stamps,
+  },
+  {
+    id: A[RV].cycle,
+    tenantId: RV,
+    institutionId: I.riversideSchool,
+    name: "2026-27 Staff Appraisal",
+    startsOn: "2026-09-07",
+    endsOn: "2027-07-16",
+    selfReviewDueOn: "2027-05-14",
+    managerReviewDueOn: "2027-06-18",
+    status: "open",
+    ...stamps,
+  },
+  {
+    id: A[NB].cycle,
+    tenantId: NB,
+    institutionId: I.northbridge,
+    name: "2026-27 Faculty Review",
+    startsOn: "2026-09-01",
+    endsOn: "2027-05-07",
+    selfReviewDueOn: "2027-03-19",
+    managerReviewDueOn: "2027-04-23",
+    status: "open",
+    ...stamps,
+  },
+  {
+    id: A[AX].cycle,
+    tenantId: AX,
+    institutionId: I.apex,
+    name: "2027 Second-Batch Review",
+    startsOn: "2027-01-11",
+    endsOn: "2027-06-25",
+    selfReviewDueOn: "2027-05-15",
+    managerReviewDueOn: "2027-06-10",
+    status: "planned",
+    ...stamps,
+  },
+  {
+    id: A[HM].cycle,
+    tenantId: HM,
+    institutionId: I.harmony,
+    name: "2026 Instructor Appraisal",
+    startsOn: "2026-01-15",
+    endsOn: "2026-11-30",
+    selfReviewDueOn: "2026-10-15",
+    managerReviewDueOn: "2026-11-10",
+    status: "closed",
+    ...stamps,
+  },
+];
+
+export const STAFF_GOALS: readonly StaffGoal[] = [
+  {
+    id: A[LS].goal,
+    tenantId: LS,
+    staffEmploymentId: E.lsArjun,
+    appraisalCycleId: A[LS].cycle,
+    title: "Complete classroom sensory corners plan",
+    dueOn: "2026-11-30",
+    status: "draft",
+    ...stamps,
+  },
+  {
+    id: A[RV].goalTom,
+    tenantId: RV,
+    staffEmploymentId: E.rvTom,
+    appraisalCycleId: A[RV].cycle,
+    title: "Introduce weekly formative quizzes in Year 10",
+    dueOn: "2027-03-19",
+    status: "agreed",
+    ...stamps,
+  },
+  {
+    id: A[RV].goalAmira,
+    tenantId: RV,
+    staffEmploymentId: E.rvAmira,
+    appraisalCycleId: A[RV].cycle,
+    title: "Co-lead Year 5 reading comprehension workshops",
+    dueOn: "2027-06-11",
+    status: "partly_achieved",
+    ...stamps,
+  },
+  {
+    id: A[NB].goalElena,
+    tenantId: NB,
+    staffEmploymentId: E.nbElena,
+    appraisalCycleId: A[NB].cycle,
+    title: "Publish updated lab guide for Programming Fundamentals",
+    dueOn: "2027-02-26",
+    status: "achieved",
+    ...stamps,
+  },
+  {
+    id: A[NB].goalMarcus,
+    tenantId: NB,
+    staffEmploymentId: E.nbMarcus,
+    appraisalCycleId: null,
+    title: "Pilot optional weekend database study clinic",
+    dueOn: null,
+    status: "dropped",
+    ...stamps,
+  },
+  {
+    id: A[AX].goal,
+    tenantId: AX,
+    staffEmploymentId: E.axMeena,
+    appraisalCycleId: A[AX].cycle,
+    title: "Expand worked-example sheets for Foundation Algebra",
+    dueOn: "2027-04-30",
+    status: "not_achieved",
+    ...stamps,
+  },
+  {
+    id: A[HM].goal,
+    tenantId: HM,
+    staffEmploymentId: E.hmDaniel,
+    appraisalCycleId: A[HM].cycle,
+    title: "Prepare beginner sight-reading warm-up booklet",
+    dueOn: "2026-10-20",
+    status: "achieved",
+    ...stamps,
+  },
+];
+
+export const STAFF_OBSERVATIONS: readonly StaffObservation[] = [
+  {
+    id: A[LS].observation,
+    tenantId: LS,
+    observedStaffProfileId: P.lsArjun,
+    observerStaffProfileId: P.lsPriya,
+    classGroupId: CG.lsSeedlings,
+    observedAt: "2026-10-06T04:30:00Z",
+    focus: "Guided story circle transitions",
+    ratings: [
+      { criterion: "Pacing and transitions", score: 3 },
+      { criterion: "Instruction clarity", score: 4 },
+    ],
+    comments: "Smooth transitions between story circle and table play.",
+    status: "draft",
+    sharedAt: null,
+    acknowledgedAt: null,
+    ...stamps,
+  },
+  {
+    id: A[RV].observation,
+    tenantId: RV,
+    observedStaffProfileId: P.rvTom,
+    observerStaffProfileId: P.rvHelen,
+    classGroupId: CG.rvNorthYearTen,
+    observedAt: "2026-10-07T09:10:00Z",
+    focus: "Checking understanding during lab work",
+    ratings: [
+      { criterion: "Questioning", score: 4 },
+      { criterion: "Lab safety routine", score: 4 },
+    ],
+    comments: "Clear safety briefing and structured check-ins across lab benches.",
+    status: "acknowledged",
+    sharedAt: "2026-10-07T14:00:00Z",
+    acknowledgedAt: "2026-10-08T08:30:00Z",
+    ...stamps,
+  },
+  {
+    id: A[NB].observation,
+    tenantId: NB,
+    observedStaffProfileId: P.nbElena,
+    observerStaffProfileId: P.nbRobert,
+    classGroupId: CG.nbFirstYear,
+    observedAt: "2026-10-08T14:00:00Z",
+    focus: "Live coding walkthrough structure",
+    ratings: [
+      { criterion: "Concept clarity", score: 4 },
+      { criterion: "Cohort pacing", score: 3 },
+    ],
+    comments: "Worked examples built steadily from syntax to debugging exercises.",
+    status: "shared",
+    sharedAt: "2026-10-09T11:00:00Z",
+    acknowledgedAt: null,
+    ...stamps,
+  },
+  {
+    id: A[AX].observation,
+    tenantId: AX,
+    observedStaffProfileId: P.axMeena,
+    observerStaffProfileId: P.axKarthik,
+    classGroupId: CG.axFoundation,
+    observedAt: "2026-10-09T05:00:00Z",
+    focus: "Timed problem-solving review",
+    ratings: [
+      { criterion: "Step-by-step explanation", score: 4 },
+      { criterion: "Time management", score: 3 },
+    ],
+    comments: "Structured review of algebraic steps kept the batch on schedule.",
+    status: "acknowledged",
+    sharedAt: "2026-10-09T11:30:00Z",
+    acknowledgedAt: "2026-10-10T06:00:00Z",
+    ...stamps,
+  },
+  {
+    id: A[HM].observation,
+    tenantId: HM,
+    observedStaffProfileId: P.hmDaniel,
+    observerStaffProfileId: P.hmWeiLing,
+    classGroupId: CG.hmBeginner,
+    observedAt: "2026-10-05T08:00:00Z",
+    focus: "Ear training warm-up routine",
+    ratings: [
+      { criterion: "Demonstration clarity", score: 4 },
+      { criterion: "Practice feedback", score: 3 },
+    ],
+    comments: "Clear rhythmic phrasing cues and calm group pacing.",
+    status: "shared",
+    sharedAt: "2026-10-06T03:00:00Z",
+    acknowledgedAt: null,
+    ...stamps,
+  },
+];
