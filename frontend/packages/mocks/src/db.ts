@@ -272,6 +272,10 @@ function createDb() {
     practicalCompetencies: clone(F.PRACTICAL_COMPETENCIES),
     practicalLogEntries: clone(F.PRACTICAL_LOG_ENTRIES),
     practicalProgress: clone(F.PRACTICAL_PROGRESS),
+    serviceCatalogueItems: clone(F.SERVICE_CATALOGUE_ITEMS),
+    serviceRequests: clone(F.SERVICE_REQUESTS),
+    serviceRequestEvents: clone(F.SERVICE_REQUEST_EVENTS),
+    serviceDeskAiSuggestions: clone(F.SERVICE_DESK_AI_SUGGESTIONS),
   };
 }
 

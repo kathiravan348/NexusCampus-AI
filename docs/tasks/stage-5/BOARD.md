@@ -55,7 +55,7 @@
 | NEX-369 | MSW read handlers + services (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D154 | B | done | Gemini | 408, 366 |
 | NEX-409 | MSW read handlers + services (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-369 | B | done | Gemini | 369, 400 |
 | NEX-410 | MSW read handlers + services (M59, M89): bookings, maintenance, AI triage; lab safety, risk checks, calibration, sign-off — split from NEX-369 | B | done | Gemini | 409, 401 |
-| NEX-411 | MSW read handlers + services (M63): service catalogue, requests, complaints and grievances (own / anonymous scope), AI triage — split from NEX-369 | B | planned | → Gemini | 410, 399 |
+| NEX-411 | MSW read handlers + services (M63): service catalogue, requests, complaints and grievances (own / anonymous scope), AI triage — split from NEX-369 | B | ready-for-review | Gemini | 410, 399 |
 | NEX-370 | MSW read handlers + services (M87): sponsors, programmes, applications (own scope), means tests, awards, renewals, disbursements, sponsor reports, AI eligibility matches — split D158 | B | planned | → Gemini | 411, 367 |
 | NEX-412 | MSW read handlers + services (M88): return packs, runs, validation issues, submissions; archive records and versions — split from NEX-370 | B | draft | — | 370, 402 |
 | NEX-413 | MSW read handlers + services (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-370 | B | draft | — | 412, 403 |
