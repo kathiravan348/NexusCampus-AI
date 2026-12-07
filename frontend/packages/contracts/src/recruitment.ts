@@ -17,12 +17,10 @@ import {
 
 const notBefore = (from: string, to: string) => Date.parse(to) >= Date.parse(from);
 const isUnique = (values: readonly unknown[]) => new Set(values).size === values.length;
-
 const timestamps = { createdAt: UtcDateTimeSchema, updatedAt: UtcDateTimeSchema };
 const validTimestampOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
   notBefore(createdAt, updatedAt);
 const timestampOrderIssue = { message: "updatedAt is before createdAt", path: ["updatedAt"] };
-
 const MAX_CV_BYTES = 10 * 1024 * 1024;
 const ProviderKeySchema = z.string().regex(/^[a-z][a-z0-9_]{1,31}$/, {
   message: "Must be 2–32 lowercase letters, digits or underscores starting with a letter",
@@ -30,27 +28,17 @@ const ProviderKeySchema = z.string().regex(/^[a-z][a-z0-9_]{1,31}$/, {
 const Sha256HexSchema = z.string().regex(/^[0-9a-f]{64}$/, {
   message: "Must be a 64-character lowercase SHA-256 hex digest",
 });
-const PlainCvFileNameSchema = z
-  .string()
-  .min(1)
-  .max(255)
-  .refine(
-    (name) => {
-      const trimmed = name.trim();
-      return (
-        trimmed.length > 0 &&
-        trimmed !== "." &&
-        trimmed !== ".." &&
-        !/[/:\\]/.test(name) &&
-        [...name].every((ch) => ch.charCodeAt(0) >= 32)
-      );
-    },
-    { message: "fileName must be a plain file name" },
-  );
+const isPlainFileName = (s: string) => {
+  const t = s.trim();
+  const printable = [...s].every((c) => c.charCodeAt(0) >= 32);
+  return t.length > 0 && t !== "." && t !== ".." && !/[/:\\]/.test(s) && printable;
+};
+const PlainCvFileNameSchema = z.string().min(1).max(255).refine(isPlainFileName, {
+  message: "fileName must be a plain file name",
+});
 
 export const JobPostStatusSchema = z.enum(["draft", "published", "closed"]);
 export type JobPostStatus = z.infer<typeof JobPostStatusSchema>;
-
 /** External job-board reference: provider key and external id only, never secrets (D140). */
 export const JobPostChannelSchema = z.strictObject({
   providerKey: ProviderKeySchema,
@@ -87,7 +75,6 @@ export type JobPost = z.infer<typeof JobPostSchema>;
 
 export const ApplicantSourceSchema = z.enum(["direct", "channel", "referral", "import"]);
 export type ApplicantSource = z.infer<typeof ApplicantSourceSchema>;
-
 export const ApplicantStageSchema = z.enum([
   "applied",
   "screening",
@@ -98,7 +85,6 @@ export const ApplicantStageSchema = z.enum([
   "withdrawn",
 ]);
 export type ApplicantStage = z.infer<typeof ApplicantStageSchema>;
-
 export const ApplicantRejectionReasonSchema = z.enum([
   "not_qualified",
   "position_filled",
@@ -115,43 +101,59 @@ export const ApplicantCvSchema = z.strictObject({
 });
 export type ApplicantCv = z.infer<typeof ApplicantCvSchema>;
 
+const validRejection = (a: { stage: string; rejectionReason: unknown }) =>
+  (a.stage === "rejected") === (a.rejectionReason !== null);
+const rejectionIssue = {
+  message: "rejectionReason is required iff stage is rejected",
+  path: ["rejectionReason"],
+};
+const ApplicantFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  jobPostId: IdSchema,
+  fullName: NameSchema,
+  email: EmailSchema,
+  phone: PhoneE164Schema.nullable(),
+  source: ApplicantSourceSchema,
+  stage: ApplicantStageSchema,
+  rejectionReason: ApplicantRejectionReasonSchema.nullable(),
+  cv: ApplicantCvSchema.nullable(),
+  retainUntil: IsoDateSchema,
+  ...timestamps,
+});
 /**
  * Job applicant record. No date of birth, gender, photo, religion, caste, disability or marital
  * field exists, so none can reach the model (D140 rule 2). `retainUntil` sets retention (D140).
  */
-export const ApplicantSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    jobPostId: IdSchema,
-    fullName: NameSchema,
-    email: EmailSchema,
-    phone: PhoneE164Schema.nullable(),
-    source: ApplicantSourceSchema,
-    stage: ApplicantStageSchema,
-    rejectionReason: ApplicantRejectionReasonSchema.nullable(),
-    cv: ApplicantCvSchema.nullable(),
-    retainUntil: IsoDateSchema,
-    ...timestamps,
-  })
-  .refine((a) => (a.stage === "rejected") === (a.rejectionReason !== null), {
-    message: "rejectionReason is required iff stage is rejected",
-    path: ["rejectionReason"],
-  })
-  .refine(validTimestampOrder, timestampOrderIssue);
+export const ApplicantSchema = ApplicantFields.refine(validRejection, rejectionIssue).refine(
+  validTimestampOrder,
+  timestampOrderIssue,
+);
 export type Applicant = z.infer<typeof ApplicantSchema>;
+
+type MoveStage = Exclude<ApplicantStage, "applied">;
+/** Move an applicant to a new stage (NEX-415): never `applied`; reason required iff `rejected`. */
+export const ApplicantStageMoveInputSchema = ApplicantFields.pick({
+  stage: true,
+  rejectionReason: true,
+})
+  .refine(
+    (a): a is { stage: MoveStage; rejectionReason: ApplicantRejectionReason | null } =>
+      a.stage !== "applied",
+    { message: "stage cannot be applied", path: ["stage"] },
+  )
+  .refine(validRejection, rejectionIssue);
+export type ApplicantStageMoveInput = z.infer<typeof ApplicantStageMoveInputSchema>;
 
 export const CvMatchBandSchema = z.enum(["strong", "partial", "weak"]);
 export type CvMatchBand = z.infer<typeof CvMatchBandSchema>;
-
+export const CvScreeningDecisionSchema = z.enum(["pending", "accepted", "overridden"]);
+export type CvScreeningDecision = z.infer<typeof CvScreeningDecisionSchema>;
 export const CvScreeningReasonSchema = z.strictObject({
   criterion: z.string().trim().min(1).max(200),
   evidence: z.string().trim().min(1).max(500),
 });
 export type CvScreeningReason = z.infer<typeof CvScreeningReasonSchema>;
-
-export const CvScreeningDecisionSchema = z.enum(["pending", "accepted", "overridden"]);
-export type CvScreeningDecision = z.infer<typeof CvScreeningDecisionSchema>;
 
 /**
  * AI CV screening suggestion with criteria evidence and the reviewer's decision (A-4, A-5).
@@ -187,15 +189,18 @@ export const CvScreeningSuggestionSchema = z
   });
 export type CvScreeningSuggestion = z.infer<typeof CvScreeningSuggestionSchema>;
 
+/** Reviewer decision on an AI CV screening suggestion (NEX-415, A-4). */
+export const CvScreeningDecisionInputSchema = z.strictObject({
+  decision: CvScreeningDecisionSchema.exclude(["pending"]),
+});
+export type CvScreeningDecisionInput = z.infer<typeof CvScreeningDecisionInputSchema>;
+
 export const InterviewModeSchema = z.enum(["in_person", "video", "phone"]);
 export type InterviewMode = z.infer<typeof InterviewModeSchema>;
-
 export const InterviewStatusSchema = z.enum(["scheduled", "done", "cancelled", "no_show"]);
 export type InterviewStatus = z.infer<typeof InterviewStatusSchema>;
-
 export const InterviewRecommendationSchema = z.enum(["hire", "hold", "reject"]);
 export type InterviewRecommendation = z.infer<typeof InterviewRecommendationSchema>;
-
 export const InterviewScoreSchema = z.strictObject({
   criterion: z.string().trim().min(1).max(200),
   staffProfileId: IdSchema,
@@ -235,13 +240,10 @@ export const InterviewSchema = z
     message: "scores must have unique criterion and staffProfileId pairs",
     path: ["scores"],
   })
-  .refine(
-    (i) => {
-      const panel = new Set(i.panelStaffProfileIds);
-      return i.scores.every((s) => panel.has(s.staffProfileId));
-    },
-    { message: "every scorer must be in panelStaffProfileIds", path: ["scores"] },
-  )
+  .refine((i) => i.scores.every((s) => i.panelStaffProfileIds.includes(s.staffProfileId)), {
+    message: "every scorer must be in panelStaffProfileIds",
+    path: ["scores"],
+  })
   .refine((i) => (i.status === "done") === (i.recommendation !== null), {
     message: "recommendation is required iff status is done",
     path: ["recommendation"],
@@ -251,26 +253,24 @@ export type Interview = z.infer<typeof InterviewSchema>;
 
 export const OfferStatusSchema = z.enum(["draft", "sent", "accepted", "declined", "withdrawn"]);
 export type OfferStatus = z.infer<typeof OfferStatusSchema>;
-
+const OfferFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  applicantId: IdSchema,
+  positionId: IdSchema,
+  startDate: IsoDateSchema,
+  annualSalary: MinorUnitsSchema.min(1),
+  currency: CurrencyCodeSchema,
+  status: OfferStatusSchema,
+  sentAt: UtcDateTimeSchema.nullable(),
+  respondedAt: UtcDateTimeSchema.nullable(),
+  ...timestamps,
+});
 /** Employment offer; `annualSalary` is integer minor units with currency (D9). */
-export const OfferSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    applicantId: IdSchema,
-    positionId: IdSchema,
-    startDate: IsoDateSchema,
-    annualSalary: MinorUnitsSchema.min(1),
-    currency: CurrencyCodeSchema,
-    status: OfferStatusSchema,
-    sentAt: UtcDateTimeSchema.nullable(),
-    respondedAt: UtcDateTimeSchema.nullable(),
-    ...timestamps,
-  })
-  .refine((o) => (o.status !== "draft") === (o.sentAt !== null), {
-    message: "sentAt is required iff status is not draft",
-    path: ["sentAt"],
-  })
+export const OfferSchema = OfferFields.refine(
+  (o) => (o.status !== "draft") === (o.sentAt !== null),
+  { message: "sentAt is required iff status is not draft", path: ["sentAt"] },
+)
   .refine(
     (o) => (o.status === "accepted" || o.status === "declined") === (o.respondedAt !== null),
     {
@@ -280,10 +280,15 @@ export const OfferSchema = z
   )
   .refine(
     (o) => o.respondedAt === null || o.sentAt === null || notBefore(o.sentAt, o.respondedAt),
-    {
-      message: "respondedAt is before sentAt",
-      path: ["respondedAt"],
-    },
+    { message: "respondedAt is before sentAt", path: ["respondedAt"] },
   )
   .refine(validTimestampOrder, timestampOrderIssue);
 export type Offer = z.infer<typeof OfferSchema>;
+
+/** Candidate response to a sent employment offer (NEX-415). */
+export const OfferResponseInputSchema = OfferFields.pick({ status: true }).refine(
+  (o): o is { status: "accepted" | "declined" } =>
+    o.status === "accepted" || o.status === "declined",
+  { message: "status must be accepted or declined", path: ["status"] },
+);
+export type OfferResponseInput = z.infer<typeof OfferResponseInputSchema>;

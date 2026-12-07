@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   ApplicantSchema,
+  ApplicantStageMoveInputSchema,
+  CvScreeningDecisionInputSchema,
   CvScreeningSuggestionSchema,
   InterviewSchema,
   JobPostSchema,
+  OfferResponseInputSchema,
   OfferSchema,
 } from "./recruitment";
 
@@ -286,5 +289,51 @@ describe("OfferSchema", () => {
       { ...offerBase, createdAt: T2, updatedAt: T1 },
     ];
     for (const row of bad) expect(() => OfferSchema.parse(row)).toThrow();
+  });
+});
+
+describe("recruitment write input schemas", () => {
+  it("validates ApplicantStageMoveInputSchema", () => {
+    for (const stage of ["screening", "interview", "offer", "hired", "withdrawn"] as const) {
+      expect(ApplicantStageMoveInputSchema.parse({ stage, rejectionReason: null }).stage).toBe(
+        stage,
+      );
+    }
+    expect(
+      ApplicantStageMoveInputSchema.parse({ stage: "rejected", rejectionReason: "not_qualified" }),
+    ).toEqual({ stage: "rejected", rejectionReason: "not_qualified" });
+
+    const bad = [
+      { stage: "applied", rejectionReason: null },
+      { stage: "rejected", rejectionReason: null },
+      { stage: "rejected" },
+      { stage: "screening", rejectionReason: "other" },
+      { stage: "screening", rejectionReason: null, extra: true },
+    ];
+    for (const row of bad) expect(() => ApplicantStageMoveInputSchema.parse(row)).toThrow();
+  });
+
+  it("validates CvScreeningDecisionInputSchema and OfferResponseInputSchema", () => {
+    expect(CvScreeningDecisionInputSchema.parse({ decision: "accepted" }).decision).toBe(
+      "accepted",
+    );
+    expect(CvScreeningDecisionInputSchema.parse({ decision: "overridden" }).decision).toBe(
+      "overridden",
+    );
+    for (const row of [{ decision: "pending" }, { decision: "accepted", extra: 1 }, {}]) {
+      expect(() => CvScreeningDecisionInputSchema.parse(row)).toThrow();
+    }
+
+    expect(OfferResponseInputSchema.parse({ status: "accepted" }).status).toBe("accepted");
+    expect(OfferResponseInputSchema.parse({ status: "declined" }).status).toBe("declined");
+    for (const row of [
+      { status: "draft" },
+      { status: "sent" },
+      { status: "withdrawn" },
+      { status: "accepted", extra: 1 },
+      {},
+    ]) {
+      expect(() => OfferResponseInputSchema.parse(row)).toThrow();
+    }
   });
 });
