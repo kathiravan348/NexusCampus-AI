@@ -68,8 +68,10 @@
 | NEX-372 | M49 staff attendance & leave screens (read): shifts, attendance days, clock events, leave balances and requests — split D164 | C | done | Gemini | 405, 418 |
 | NEX-419 | M49 writes (mocks + services): clock in / out with the L2 offline queue (`clientId` dedupe), leave apply / cancel / approve / reject — split D164 | B | planned | → Gemini | 405, 372 |
 | NEX-420 | M49 write controls: clock in / out (offline L2 queue), leave apply / cancel / decide, i18n, guides — split D164 | C | planned | → Gemini | 419 |
-| NEX-373 | M48 Payroll (online only; payslips to the staff member) | C | draft | — | 406, 420 |
-| NEX-374 | M50 Appraisal & development | C | draft | — | 407, 373 |
+| NEX-373 | M48 payroll screens (read, online only): pay runs, payslips (own for staff), filings, bank files, AI flags — split D165 | C | planned | → Gemini | 406, 420 |
+| NEX-421 | M48 writes (mocks + services): pay run calculate / approve / pay / cancel, payslip publish, AI flag decide, payslip file link — split D165 | B | draft | — | 406, 373 |
+| NEX-422 | M48 write controls in the Payroll screens, i18n, guides — split D165 | C | draft | — | 421 |
+| NEX-374 | M50 Appraisal & development | C | draft | — | 407, 422 |
 | NEX-375 | M51 Substitute & cover (offline L2; proposals confirmed by a person) | C | draft | — | 408, 374 |
 | NEX-376 | M57 Inventory & assets (offline L2 stock counts) | C | draft | — | 369, 375 |
 | NEX-377 | M58 Procurement & vendors | C | draft | — | 409, 376 |
