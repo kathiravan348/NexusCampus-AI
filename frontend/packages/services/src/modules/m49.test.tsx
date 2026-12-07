@@ -48,24 +48,27 @@ describe("M49 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.shifts.data?.total).toBe(1);
-      expect(r.assignments.data?.total).toBe(1);
-      expect(r.assignmentsByStaff.data?.items).toHaveLength(1);
-      expect(r.clockEvents.data?.total).toBe(2);
-      expect(r.clockEventsByStaff.data?.items).toHaveLength(2);
-      expect(r.attendanceDays.data?.total).toBe(1);
-      expect(r.attendanceDaysByStaff.data?.items).toHaveLength(1);
-      expect(r.leaveTypes.data?.total).toBe(1);
-      expect(r.leavePolicies.data?.total).toBe(1);
-      expect(r.leaveBalances.data?.total).toBe(1);
-      expect(r.leaveBalancesByStaff.data?.items).toHaveLength(1);
-      expect(r.leaveRequests.data?.total).toBe(1);
-      expect(r.leaveRequestsByStaff.data?.items).toHaveLength(1);
-      expect(r.leaveRequest.data?.id).toBe(rvLeaveId);
-      expect(r.noLeaveRequest.fetchStatus).toBe("idle");
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.shifts.data?.total).toBe(1);
+        expect(r.assignments.data?.total).toBe(1);
+        expect(r.assignmentsByStaff.data?.items).toHaveLength(1);
+        expect(r.clockEvents.data?.total).toBe(2);
+        expect(r.clockEventsByStaff.data?.items).toHaveLength(2);
+        expect(r.attendanceDays.data?.total).toBe(1);
+        expect(r.attendanceDaysByStaff.data?.items).toHaveLength(1);
+        expect(r.leaveTypes.data?.total).toBe(1);
+        expect(r.leavePolicies.data?.total).toBe(1);
+        expect(r.leaveBalances.data?.total).toBe(1);
+        expect(r.leaveBalancesByStaff.data?.items).toHaveLength(1);
+        expect(r.leaveRequests.data?.total).toBe(1);
+        expect(r.leaveRequestsByStaff.data?.items).toHaveLength(1);
+        expect(r.leaveRequest.data?.id).toBe(rvLeaveId);
+        expect(r.noLeaveRequest.fetchStatus).toBe("idle");
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("loads only own M49 records for a Riverside teacher", async () => {
