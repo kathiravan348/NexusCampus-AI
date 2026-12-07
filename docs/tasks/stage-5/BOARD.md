@@ -42,7 +42,7 @@
 | NEX-366 | Fixtures (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D149 | B | done | Codex | 354, 390, 364, 365 |
 | NEX-399 | Fixtures (M63): service catalogue, requests, complaints, grievances, events, AI triage — split from NEX-366 | B | done | Gemini | 358, 364, 365 |
 | NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | planned | → Codex | 355, 393, 366 |
-| NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | planned | → Gemini | 356, 357, 394, 366 |
+| NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | done | Gemini | 356, 357, 394, 366 |
 | NEX-367 | Fixtures (M87): sponsors, programmes, applications, means tests, awards, renewals, disbursements, sponsor reports, AI matching — split D150 | B | planned | → Codex | 359, 391, 364, 365 |
 | NEX-402 | Fixtures (M88): statutory return packs, runs, issues; archive records and versions — split from NEX-367 | B | planned | → Gemini | 360, 392, 364, 365 |
 | NEX-403 | Fixtures (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-367 | B | draft | — | 361, 395, 364, 365 |
