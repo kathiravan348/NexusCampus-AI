@@ -67,7 +67,7 @@
 | NEX-418 | M47 staff write controls (onboarding done, position status, employment status), i18n, guides — split D163 | C | done | Gemini | 417 |
 | NEX-372 | M49 staff attendance & leave screens (read): shifts, attendance days, clock events, leave balances and requests — split D164 | C | done | Gemini | 405, 418 |
 | NEX-419 | M49 writes (mocks + services): clock in / out with the L2 offline queue (`clientId` dedupe), leave apply / cancel / approve / reject — split D164 | B | done | Gemini | 405, 372 |
-| NEX-420 | M49 write controls: clock in / out (offline L2 queue), leave apply / cancel / decide, i18n, guides — split D164 | C | ready-for-review | Gemini | 419 |
+| NEX-420 | M49 write controls: clock in / out (offline L2 queue), leave apply / cancel / decide, i18n, guides — split D164 | C | done | Gemini | 419 |
 | NEX-373 | M48 payroll screens (read, online only): pay runs, payslips (own for staff), filings, bank files, AI flags — split D165 | C | planned | → Gemini | 406, 420 |
 | NEX-421 | M48 writes (mocks + services): pay run calculate / approve / pay / cancel, payslip publish, AI flag decide, payslip file link — split D165 | B | draft | — | 406, 373 |
 | NEX-422 | M48 write controls in the Payroll screens, i18n, guides — split D165 | C | draft | — | 421 |
