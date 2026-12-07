@@ -120,3 +120,6 @@ export * from "./ids-stage5-pay";
 export * from "./staff-attendance";
 export * from "./payroll";
 export * from "./payroll-outputs";
+export * from "./ids-stage5-service";
+export * from "./service-desk";
+export * from "./service-desk-2";
