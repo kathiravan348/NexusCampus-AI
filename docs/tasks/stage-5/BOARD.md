@@ -38,7 +38,7 @@
 | NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | done | Codex | 349–363, 388 |
 | NEX-365 | Fixtures (M47): positions, staff employment, onboarding, recruitment for the 5 demo tenants — split D148 | B | done | Gemini | 349, 388, 364 |
 | NEX-397 | Fixtures (M49, M48): shifts, clock events, attendance, leave; rule packs, salary structures, pay runs, payslips, filings — split from NEX-365 | B | done | Codex | 350, 351, 365 |
-| NEX-398 | Fixtures (M50, M51): goals, observations, appraisals, PD, certifications, AI summaries; cover requests, proposals, log, fairness — split from NEX-365 | B | ready-for-review | Gemini | 352, 353, 397 |
+| NEX-398 | Fixtures (M50, M51): goals, observations, appraisals, PD, certifications, AI summaries; cover requests, proposals, log, fairness — split from NEX-365 | B | done | Gemini | 352, 353, 397 |
 | NEX-366 | Fixtures (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D149 | B | planned | → Codex | 354, 390, 364, 365 |
 | NEX-399 | Fixtures (M63): service catalogue, requests, complaints, grievances, events, AI triage — split from NEX-366 | B | done | Gemini | 358, 364, 365 |
 | NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | draft | — | 355, 393, 366 |
