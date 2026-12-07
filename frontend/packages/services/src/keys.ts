@@ -422,6 +422,23 @@ export const queryKeys = {
     cvScreeningSuggestions: (s: KeyScope, applicantId: string | null) =>
       scoped(s, "m47", "cv-screening-suggestions", applicantId),
   },
+  m49: {
+    shifts: (s: KeyScope) => scoped(s, "m49", "shifts"),
+    shiftAssignments: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m49", "shift-assignments", staffProfileId),
+    staffClockEvents: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m49", "staff-clock-events", staffProfileId),
+    staffAttendanceDays: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m49", "staff-attendance-days", staffProfileId),
+    leaveTypes: (s: KeyScope) => scoped(s, "m49", "leave-types"),
+    leavePolicies: (s: KeyScope) => scoped(s, "m49", "leave-policies"),
+    leaveBalances: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m49", "leave-balances", staffProfileId),
+    staffLeaveRequests: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m49", "staff-leave-requests", "list", staffProfileId),
+    staffLeaveRequest: (s: KeyScope, leaveRequestId: string | null) =>
+      scoped(s, "m49", "staff-leave-requests", "detail", leaveRequestId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
