@@ -130,3 +130,8 @@ export * from "./cover";
 export * from "./ids-stage5-stock";
 export * from "./inventory";
 export * from "./inventory-audits";
+export * from "./ids-stage5-facilities";
+export * from "./facilities";
+export * from "./facilities-2";
+export * from "./lab-safety";
+export * from "./lab-safety-2";
