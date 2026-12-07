@@ -422,6 +422,23 @@ export const queryKeys = {
     cvScreeningSuggestions: (s: KeyScope, applicantId: string | null) =>
       scoped(s, "m47", "cv-screening-suggestions", applicantId),
   },
+  m48: {
+    payrollRulePacks: (s: KeyScope) => scoped(s, "m48", "payroll-rule-packs"),
+    salaryStructures: (s: KeyScope, staffEmploymentId: string | null) =>
+      scoped(s, "m48", "salary-structures", staffEmploymentId),
+    payRuns: (s: KeyScope) => scoped(s, "m48", "pay-runs", "list"),
+    payRun: (s: KeyScope, payRunId: string | null) =>
+      scoped(s, "m48", "pay-runs", "detail", payRunId),
+    payslips: (s: KeyScope, payRunId: string | null, staffProfileId: string | null) =>
+      scoped(s, "m48", "payslips", "list", payRunId, staffProfileId),
+    payslip: (s: KeyScope, payslipId: string | null) =>
+      scoped(s, "m48", "payslips", "detail", payslipId),
+    statutoryFilings: (s: KeyScope) => scoped(s, "m48", "statutory-filings"),
+    bankPaymentFiles: (s: KeyScope, payRunId: string | null) =>
+      scoped(s, "m48", "bank-payment-files", payRunId),
+    payrollAnomalyFlags: (s: KeyScope, payRunId: string | null) =>
+      scoped(s, "m48", "payroll-anomaly-flags", payRunId),
+  },
   m49: {
     shifts: (s: KeyScope) => scoped(s, "m49", "shifts"),
     shiftAssignments: (s: KeyScope, staffProfileId: string | null) =>
