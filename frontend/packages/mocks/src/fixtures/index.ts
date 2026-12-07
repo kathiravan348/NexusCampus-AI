@@ -123,3 +123,6 @@ export * from "./payroll-outputs";
 export * from "./ids-stage5-service";
 export * from "./service-desk";
 export * from "./service-desk-2";
+export * from "./ids-stage5-stock";
+export * from "./inventory";
+export * from "./inventory-audits";
