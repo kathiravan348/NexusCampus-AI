@@ -53,7 +53,7 @@
 | NEX-407 | MSW read handlers + services (M50): cycles, goals, observations, appraisals, PD, certifications, AI suggestions (own scope for teachers) — split from NEX-368, D153 | B | done | Gemini | 406, 398 |
 | NEX-408 | MSW read handlers + services (M51): cover requests, assignments; proposals, fairness rules, loads for cover managers — split from NEX-407, D153 | B | planned | → Gemini | 407, 398 |
 | NEX-369 | MSW read handlers + services (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D154 | B | planned | → Gemini | 408, 366 |
-| NEX-409 | MSW read handlers + services (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-369 | B | draft | — | 369, 400 |
+| NEX-409 | MSW read handlers + services (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-369 | B | planned | → Gemini | 369, 400 |
 | NEX-410 | MSW read handlers + services (M59, M89): bookings, maintenance, AI triage; lab safety, risk checks, calibration, sign-off — split from NEX-369 | B | draft | — | 409, 401 |
 | NEX-411 | MSW read handlers + services (M63): service catalogue, requests, complaints and grievances (own / anonymous scope), AI triage — split from NEX-369 | B | draft | — | 410, 399 |
 | NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 402, 403, 404, 411 |
