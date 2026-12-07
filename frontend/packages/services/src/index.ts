@@ -129,5 +129,6 @@ export * from "./modules/m63";
 export * from "./modules/m83";
 export * from "./modules/m84";
 export * from "./modules/m87";
+export * from "./modules/m88";
 export * from "./modules/m89";
 export * from "./modules/m91";
