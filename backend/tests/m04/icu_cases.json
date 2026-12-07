@@ -1376,6 +1376,10 @@
     "valid": true
   },
   {
+    "text": "App",
+    "valid": true
+  },
+  {
     "text": "Applicant marked as rejected.",
     "valid": true
   },
@@ -1637,6 +1641,10 @@
   },
   {
     "text": "Attendance",
+    "valid": true
+  },
+  {
+    "text": "Attendance days",
     "valid": true
   },
   {
@@ -1936,6 +1944,10 @@
     "valid": true
   },
   {
+    "text": "Break: {minutes} min",
+    "valid": true
+  },
+  {
     "text": "Broadcast",
     "valid": true
   },
@@ -2125,6 +2137,10 @@
   },
   {
     "text": "Card",
+    "valid": true
+  },
+  {
+    "text": "Carried",
     "valid": true
   },
   {
@@ -2612,7 +2628,19 @@
     "valid": true
   },
   {
+    "text": "Clock events",
+    "valid": true
+  },
+  {
+    "text": "Clock in",
+    "valid": true
+  },
+  {
     "text": "Clock in and out",
+    "valid": true
+  },
+  {
+    "text": "Clock out",
     "valid": true
   },
   {
@@ -3104,6 +3132,10 @@
     "valid": true
   },
   {
+    "text": "Cover needed",
+    "valid": true
+  },
+  {
     "text": "Covered",
     "valid": true
   },
@@ -3204,6 +3236,10 @@
     "valid": true
   },
   {
+    "text": "Current shift",
+    "valid": true
+  },
+  {
     "text": "Current text",
     "valid": true
   },
@@ -3241,6 +3277,10 @@
   },
   {
     "text": "Daily",
+    "valid": true
+  },
+  {
+    "text": "Daily attendance",
     "valid": true
   },
   {
@@ -3316,6 +3356,14 @@
     "valid": true
   },
   {
+    "text": "Day span: {span}",
+    "valid": true
+  },
+  {
+    "text": "Days: {days}",
+    "valid": true
+  },
+  {
     "text": "Deadline for data requests",
     "valid": true
   },
@@ -3349,6 +3397,10 @@
   },
   {
     "text": "Decision",
+    "valid": true
+  },
+  {
+    "text": "Decision note: {note}",
     "valid": true
   },
   {
@@ -4512,6 +4564,14 @@
     "valid": true
   },
   {
+    "text": "First half",
+    "valid": true
+  },
+  {
+    "text": "First in: {time}",
+    "valid": true
+  },
+  {
     "text": "First page",
     "valid": true
   },
@@ -4672,6 +4732,10 @@
     "valid": true
   },
   {
+    "text": "Full day",
+    "valid": true
+  },
+  {
     "text": "Full name",
     "valid": true
   },
@@ -4808,6 +4872,10 @@
     "valid": true
   },
   {
+    "text": "Half day",
+    "valid": true
+  },
+  {
     "text": "Hall",
     "valid": true
   },
@@ -4933,6 +5001,10 @@
   },
   {
     "text": "Holds",
+    "valid": true
+  },
+  {
+    "text": "Holiday",
     "valid": true
   },
   {
@@ -5145,6 +5217,10 @@
   },
   {
     "text": "Inherit from institution",
+    "valid": true
+  },
+  {
+    "text": "Inside geofence",
     "valid": true
   },
   {
@@ -5472,6 +5548,10 @@
     "valid": true
   },
   {
+    "text": "Kiosk QR",
+    "valid": true
+  },
+  {
     "text": "K–12 school",
     "valid": true
   },
@@ -5509,6 +5589,10 @@
   },
   {
     "text": "Last checked {date}",
+    "valid": true
+  },
+  {
+    "text": "Last out: {time}",
     "valid": true
   },
   {
@@ -5624,7 +5708,19 @@
     "valid": true
   },
   {
+    "text": "Leave",
+    "valid": true
+  },
+  {
+    "text": "Leave balances",
+    "valid": true
+  },
+  {
     "text": "Leave request",
+    "valid": true
+  },
+  {
+    "text": "Leave requests",
     "valid": true
   },
   {
@@ -6444,6 +6540,14 @@
     "valid": true
   },
   {
+    "text": "My records",
+    "valid": true
+  },
+  {
+    "text": "NFC",
+    "valid": true
+  },
+  {
     "text": "Name",
     "valid": true
   },
@@ -6752,6 +6856,10 @@
     "valid": true
   },
   {
+    "text": "No attendance yet",
+    "valid": true
+  },
+  {
     "text": "No audit events match.",
     "valid": true
   },
@@ -6809,6 +6917,10 @@
   },
   {
     "text": "No class groups in this year level yet.",
+    "valid": true
+  },
+  {
+    "text": "No clock events yet",
     "valid": true
   },
   {
@@ -7073,6 +7185,14 @@
   },
   {
     "text": "No learning paths yet",
+    "valid": true
+  },
+  {
+    "text": "No leave balances yet",
+    "valid": true
+  },
+  {
+    "text": "No leave requests yet",
     "valid": true
   },
   {
@@ -7365,6 +7485,10 @@
   },
   {
     "text": "No sessions recorded yet.",
+    "valid": true
+  },
+  {
+    "text": "No shift assigned",
     "valid": true
   },
   {
@@ -8041,6 +8165,10 @@
   },
   {
     "text": "Outline",
+    "valid": true
+  },
+  {
+    "text": "Outside geofence",
     "valid": true
   },
   {
@@ -9064,6 +9192,10 @@
     "valid": true
   },
   {
+    "text": "Recorded by {name}",
+    "valid": true
+  },
+  {
     "text": "Recorded on",
     "valid": true
   },
@@ -9304,6 +9436,10 @@
     "valid": true
   },
   {
+    "text": "Request details",
+    "valid": true
+  },
+  {
     "text": "Request export",
     "valid": true
   },
@@ -9497,6 +9633,10 @@
   },
   {
     "text": "Review the tamper-evident audit log, consent records, data requests and the privacy rules that apply.",
+    "valid": true
+  },
+  {
+    "text": "Review your assigned shift, daily attendance, clock events, leave balances and leave requests.",
     "valid": true
   },
   {
@@ -9948,6 +10088,10 @@
     "valid": true
   },
   {
+    "text": "Second half",
+    "valid": true
+  },
+  {
     "text": "Secondary",
     "valid": true
   },
@@ -10240,6 +10384,10 @@
     "valid": true
   },
   {
+    "text": "Shifts, daily attendance, clock events, leave balances and requests.",
+    "valid": true
+  },
+  {
     "text": "Short text",
     "valid": true
   },
@@ -10429,6 +10577,14 @@
   },
   {
     "text": "Staff",
+    "valid": true
+  },
+  {
+    "text": "Staff attendance & leave",
+    "valid": true
+  },
+  {
+    "text": "Staff attendance and leave sections",
     "valid": true
   },
   {
@@ -10720,6 +10876,10 @@
     "valid": true
   },
   {
+    "text": "Supporting document: {fileName}",
+    "valid": true
+  },
+  {
     "text": "Supports ICU message syntax such as placeholders and plurals.",
     "valid": true
   },
@@ -10853,6 +11013,10 @@
   },
   {
     "text": "Take this product off sale? Existing buyers keep their access.",
+    "valid": true
+  },
+  {
+    "text": "Taken",
     "valid": true
   },
   {
@@ -12524,6 +12688,10 @@
     "valid": true
   },
   {
+    "text": "Weekly off",
+    "valid": true
+  },
+  {
     "text": "Weekly timetable",
     "valid": true
   },
@@ -12644,6 +12812,10 @@
     "valid": true
   },
   {
+    "text": "Worked: {duration}",
+    "valid": true
+  },
+  {
     "text": "Workflows & numbering",
     "valid": true
   },
@@ -12685,6 +12857,10 @@
   },
   {
     "text": "Year starts on",
+    "valid": true
+  },
+  {
+    "text": "Year {year}",
     "valid": true
   },
   {
@@ -13624,6 +13800,18 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {{formatted} day} other {{formatted} days}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} दिन} other {{formatted} दिन}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} நாள்} other {{formatted} நாட்கள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {ऑफ़लाइन · # लंबित} other {ऑफ़लाइन · # लंबित}}",
     "valid": true
   },
@@ -14044,6 +14232,10 @@
     "valid": true
   },
   {
+    "text": "{from}–{to}",
+    "valid": true
+  },
+  {
     "text": "{granted} में से {used}",
     "valid": true
   },
@@ -14060,6 +14252,14 @@
     "valid": true
   },
   {
+    "text": "{hours} h",
+    "valid": true
+  },
+  {
+    "text": "{hours} h {minutes} min",
+    "valid": true
+  },
+  {
     "text": "{hours} hrs",
     "valid": true
   },
@@ -14072,11 +14272,19 @@
     "valid": true
   },
   {
+    "text": "{hours} घंटे {minutes} मिनट",
+    "valid": true
+  },
+  {
     "text": "{hours} மணி",
     "valid": true
   },
   {
     "text": "{hours} மணி {minutes} நிமிடத்தில் முடியும்",
+    "valid": true
+  },
+  {
+    "text": "{hours} மணி {minutes} நிமிடம்",
     "valid": true
   },
   {
@@ -14232,6 +14440,10 @@
     "valid": true
   },
   {
+    "text": "{minutes, plural, one {# min late} other {# min late}}",
+    "valid": true
+  },
+  {
     "text": "{minutes, plural, one {# minute late} other {# minutes late}}",
     "valid": true
   },
@@ -14241,6 +14453,10 @@
   },
   {
     "text": "{minutes, plural, one {# मिनट की देरी} other {# मिनट की देरी}}",
+    "valid": true
+  },
+  {
+    "text": "{minutes, plural, one {# मिनट देरी} other {# मिनट देरी}}",
     "valid": true
   },
   {
@@ -14356,6 +14572,10 @@
     "valid": true
   },
   {
+    "text": "{name} {date} அன்று முடிவெடுத்தார்",
+    "valid": true
+  },
+  {
     "text": "{name} · {date} · {time}",
     "valid": true
   },
@@ -14365,6 +14585,10 @@
   },
   {
     "text": "{name} द्वारा {date} को पूर्ण",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा दर्ज",
     "valid": true
   },
   {
@@ -14385,6 +14609,10 @@
   },
   {
     "text": "{name} பங்கைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "{name} பதிவு செய்தது",
     "valid": true
   },
   {
@@ -15032,6 +15260,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम प्रस्थान: {time}",
+    "valid": true
+  },
+  {
     "text": "अंतिम बार देखा गया",
     "valid": true
   },
@@ -15093,6 +15325,10 @@
   },
   {
     "text": "अगले स्तर के लिए अभी कोई कक्षा नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अग्रनीत",
     "valid": true
   },
   {
@@ -15332,6 +15568,10 @@
     "valid": true
   },
   {
+    "text": "अनुरोध विवरण",
+    "valid": true
+  },
+  {
     "text": "अनुरोधित",
     "valid": true
   },
@@ -15381,6 +15621,10 @@
   },
   {
     "text": "अपना सारांश देखें और अपने पृष्ठ खोलें।",
+    "valid": true
+  },
+  {
+    "text": "अपनी निर्धारित शिफ्ट, दैनिक उपस्थिति, क्लॉक प्रविष्टियाँ, छुट्टी शेष और छुट्टी अनुरोध देखें।",
     "valid": true
   },
   {
@@ -15552,6 +15796,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई उपस्थिति नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई ऑनबोर्डिंग कार्य नहीं",
     "valid": true
   },
@@ -15596,6 +15844,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई क्लॉक प्रविष्टि नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई गतिविधि नहीं जोड़ी गई है।",
     "valid": true
   },
@@ -15605,6 +15857,14 @@
   },
   {
     "text": "अभी कोई चर्चा नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई छुट्टी अनुरोध नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई छुट्टी शेष नहीं",
     "valid": true
   },
   {
@@ -15916,6 +16176,10 @@
     "valid": true
   },
   {
+    "text": "अवकाश: {minutes} मिनट",
+    "valid": true
+  },
+  {
     "text": "अवधि",
     "valid": true
   },
@@ -15937,6 +16201,10 @@
   },
   {
     "text": "अवधि समाप्त",
+    "valid": true
+  },
+  {
+    "text": "अवधि: {span}",
     "valid": true
   },
   {
@@ -16016,6 +16284,10 @@
     "valid": true
   },
   {
+    "text": "आगमन दर्ज",
+    "valid": true
+  },
+  {
     "text": "आगे",
     "valid": true
   },
@@ -16037,6 +16309,10 @@
   },
   {
     "text": "आज से 120 दिनों तक की वापसी तिथि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "आधा दिन",
     "valid": true
   },
   {
@@ -17260,6 +17536,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति के दिन",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति घटी है",
     "valid": true
   },
@@ -17445,6 +17725,10 @@
   },
   {
     "text": "ऐड-ऑन",
+    "valid": true
+  },
+  {
+    "text": "ऐप",
     "valid": true
   },
   {
@@ -17816,6 +18100,14 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी उपस्थिति और छुट्टी",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी उपस्थिति और छुट्टी के अनुभाग",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी द्वारा खारिज",
     "valid": true
   },
@@ -17928,6 +18220,10 @@
     "valid": true
   },
   {
+    "text": "कार्य अवधि: {duration}",
+    "valid": true
+  },
+  {
     "text": "कार्य जमा नहीं हुआ",
     "valid": true
   },
@@ -17993,6 +18289,10 @@
   },
   {
     "text": "कालांश",
+    "valid": true
+  },
+  {
+    "text": "कियोस्क QR",
     "valid": true
   },
   {
@@ -18468,6 +18768,10 @@
     "valid": true
   },
   {
+    "text": "कोई शिफ्ट निर्धारित नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई शीर्षक खोजें, देखें कि कौन-सी प्रतियाँ उपलब्ध हैं और अपने उधार पर नज़र रखें।",
     "valid": true
   },
@@ -18669,6 +18973,10 @@
   },
   {
     "text": "क्लाउड सेवा",
+    "valid": true
+  },
+  {
+    "text": "क्लॉक प्रविष्टियाँ",
     "valid": true
   },
   {
@@ -19132,7 +19440,15 @@
     "valid": true
   },
   {
+    "text": "छुट्टी",
+    "valid": true
+  },
+  {
     "text": "छुट्टी {name} हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी अनुरोध",
     "valid": true
   },
   {
@@ -19157,6 +19473,14 @@
   },
   {
     "text": "छुट्टी जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी पर",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी शेष",
     "valid": true
   },
   {
@@ -19321,6 +19645,14 @@
   },
   {
     "text": "जारीकर्ता URL https:// से शुरू होना चाहिए",
+    "valid": true
+  },
+  {
+    "text": "जियोफ़ेंस के बाहर",
+    "valid": true
+  },
+  {
+    "text": "जियोफ़ेंस के भीतर",
     "valid": true
   },
   {
@@ -19980,6 +20312,10 @@
     "valid": true
   },
   {
+    "text": "दिन: {days}",
+    "valid": true
+  },
+  {
     "text": "दी गई",
     "valid": true
   },
@@ -19989,6 +20325,10 @@
   },
   {
     "text": "दूरस्थ रूप से उपस्थित",
+    "valid": true
+  },
+  {
+    "text": "दूसरा भाग",
     "valid": true
   },
   {
@@ -20040,11 +20380,19 @@
     "valid": true
   },
   {
+    "text": "देरी से",
+    "valid": true
+  },
+  {
     "text": "देश",
     "valid": true
   },
   {
     "text": "दैनिक",
+    "valid": true
+  },
+  {
+    "text": "दैनिक उपस्थिति",
     "valid": true
   },
   {
@@ -20297,6 +20645,10 @@
   },
   {
     "text": "निर्णय चाहिए",
+    "valid": true
+  },
+  {
+    "text": "निर्णय टिप्पणी: {note}",
     "valid": true
   },
   {
@@ -20784,6 +21136,10 @@
     "valid": true
   },
   {
+    "text": "पहला भाग",
+    "valid": true
+  },
+  {
     "text": "पहले {price}",
     "valid": true
   },
@@ -21196,6 +21552,10 @@
     "valid": true
   },
   {
+    "text": "पूरा दिन",
+    "valid": true
+  },
+  {
     "text": "पूरा नाम",
     "valid": true
   },
@@ -21512,6 +21872,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिस्थापन आवश्यक",
+    "valid": true
+  },
+  {
     "text": "प्रतीक्षा में",
     "valid": true
   },
@@ -21561,6 +21925,10 @@
   },
   {
     "text": "प्रत्येक रुब्रिक मानदंड के लिए एक स्कोर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "प्रथम आगमन: {time}",
     "valid": true
   },
   {
@@ -21829,6 +22197,10 @@
   },
   {
     "text": "प्रस्ताव वापस लें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान दर्ज",
     "valid": true
   },
   {
@@ -22964,6 +23336,10 @@
     "valid": true
   },
   {
+    "text": "मेरे अभिलेख",
+    "valid": true
+  },
+  {
     "text": "मैं इस प्रवेश पूछताछ के बारे में {institution} द्वारा मुझसे संपर्क किए जाने की सहमति देता/देती हूँ।",
     "valid": true
   },
@@ -22973,6 +23349,10 @@
   },
   {
     "text": "मैनिफ़ेस्ट आईडी: {id}",
+    "valid": true
+  },
+  {
+    "text": "मैनुअल",
     "valid": true
   },
   {
@@ -23636,6 +24016,10 @@
     "valid": true
   },
   {
+    "text": "ली गई",
+    "valid": true
+  },
+  {
     "text": "ले जाने की अनुमति",
     "valid": true
   },
@@ -23776,11 +24160,19 @@
     "valid": true
   },
   {
+    "text": "वर्तमान शिफ्ट",
+    "valid": true
+  },
+  {
     "text": "वर्तमान स्तर पर रखें",
     "valid": true
   },
   {
     "text": "वर्ष",
+    "valid": true
+  },
+  {
+    "text": "वर्ष {year}",
     "valid": true
   },
   {
@@ -24345,6 +24737,10 @@
   },
   {
     "text": "शिक्षार्थी, पैक और सशुल्क पैक के लिए उसका चालान चुनें।",
+    "valid": true
+  },
+  {
+    "text": "शिफ्ट, दैनिक उपस्थिति, क्लॉक प्रविष्टियाँ, छुट्टी शेष और अनुरोध।",
     "valid": true
   },
   {
@@ -25392,6 +25788,10 @@
     "valid": true
   },
   {
+    "text": "सहायक दस्तावेज़: {fileName}",
+    "valid": true
+  },
+  {
     "text": "सहायता अनुबंध आवश्यक",
     "valid": true
   },
@@ -25533,6 +25933,10 @@
   },
   {
     "text": "साझा नहीं किया जाता",
+    "valid": true
+  },
+  {
+    "text": "साप्ताहिक अवकाश",
     "valid": true
   },
   {
@@ -26740,6 +27144,10 @@
     "valid": true
   },
   {
+    "text": "அரை நாள்",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை தயாரிக்கப்படுகிறது.",
     "valid": true
   },
@@ -27036,6 +27444,10 @@
     "valid": true
   },
   {
+    "text": "ஆண்டு {year}",
+    "valid": true
+  },
+  {
     "text": "ஆண்டு இறுதி வகுப்பு மாற்றங்களை நிர்வகி",
     "valid": true
   },
@@ -27129,6 +27541,10 @@
   },
   {
     "text": "ஆதரிக்கப்படும் மொழிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆதார ஆவணம்: {fileName}",
     "valid": true
   },
   {
@@ -27353,6 +27769,10 @@
   },
   {
     "text": "இடைவேளை",
+    "valid": true
+  },
+  {
+    "text": "இடைவேளை: {minutes} நிமிடம்",
     "valid": true
   },
   {
@@ -28392,6 +28812,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் நேரப் பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் நேர்காணல்கள் இல்லை",
     "valid": true
   },
@@ -28500,11 +28924,23 @@
     "valid": true
   },
   {
+    "text": "இன்னும் வருகைப் பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வளாகங்கள் சேர்க்கப்படவில்லை.",
     "valid": true
   },
   {
     "text": "இன்னும் வார்ப்புருக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் விடுப்பு இருப்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் விடுப்புக் கோரிக்கைகள் இல்லை",
     "valid": true
   },
   {
@@ -28593,6 +29029,10 @@
   },
   {
     "text": "இரண்டாம் நிலை",
+    "valid": true
+  },
+  {
+    "text": "இரண்டாம் பாதி",
     "valid": true
   },
   {
@@ -28797,6 +29237,10 @@
   },
   {
     "text": "உங்கள் உரையாடல்களைப் படிக்கவும், செய்திகளுக்குப் பதிலளிக்கவும், அறிவிப்புகளைச் சரிபார்க்கவும், சந்திப்பு முன்பதிவுகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் ஒதுக்கப்பட்ட பணி நேரம், தினசரி வருகை, நேரப் பதிவுகள், விடுப்பு இருப்பு மற்றும் விடுப்புக் கோரிக்கைகளைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -29380,6 +29824,10 @@
     "valid": true
   },
   {
+    "text": "எடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "எடை {weight}%",
     "valid": true
   },
@@ -29444,6 +29892,10 @@
     "valid": true
   },
   {
+    "text": "எனது பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "எனது விருப்பங்கள்",
     "valid": true
   },
@@ -29481,6 +29933,14 @@
   },
   {
     "text": "எல்லாப் பொருட்களும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லைக்கு வெளியே",
+    "valid": true
+  },
+  {
+    "text": "எல்லைக்குள்",
     "valid": true
   },
   {
@@ -29909,6 +30369,10 @@
   },
   {
     "text": "கடைசி நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசி வெளியேற்றம்: {time}",
     "valid": true
   },
   {
@@ -30740,6 +31204,10 @@
     "valid": true
   },
   {
+    "text": "கியோஸ்க் QR",
+    "valid": true
+  },
+  {
     "text": "கிரெகோரியன்",
     "valid": true
   },
@@ -31220,6 +31688,10 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கை விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கைகளைப் பார்",
     "valid": true
   },
@@ -31645,6 +32117,10 @@
   },
   {
     "text": "செயலாக்கத்தில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "செயலி",
     "valid": true
   },
   {
@@ -32324,6 +32800,10 @@
     "valid": true
   },
   {
+    "text": "தற்போதைய பணி நேரம்",
+    "valid": true
+  },
+  {
     "text": "தற்போதைய பதில்: {answer}",
     "valid": true
   },
@@ -32541,6 +33021,10 @@
   },
   {
     "text": "தினசரி செய்தி வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "தினசரி வருகை",
     "valid": true
   },
   {
@@ -33296,6 +33780,10 @@
     "valid": true
   },
   {
+    "text": "நாட்கள்: {days}",
+    "valid": true
+  },
+  {
     "text": "நாட்காட்டி",
     "valid": true
   },
@@ -33317,6 +33805,10 @@
   },
   {
     "text": "நாள்",
+    "valid": true
+  },
+  {
+    "text": "நாள் பிரிவு: {span}",
     "valid": true
   },
   {
@@ -33852,6 +34344,10 @@
     "valid": true
   },
   {
+    "text": "நேரப் பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "நேரம்",
     "valid": true
   },
@@ -34196,6 +34692,18 @@
     "valid": true
   },
   {
+    "text": "பணி நேரங்கள், தினசரி வருகை, நேரப் பதிவுகள், விடுப்பு இருப்பு மற்றும் கோரிக்கைகள்.",
+    "valid": true
+  },
+  {
+    "text": "பணி நேரம் ஒதுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பணி நேரம்: {duration}",
+    "valid": true
+  },
+  {
     "text": "பணி வாய்ப்பு",
     "valid": true
   },
@@ -34357,6 +34865,14 @@
   },
   {
     "text": "பணியாளர் முகப்பை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் வருகை மற்றும் விடுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் வருகை மற்றும் விடுப்புப் பிரிவுகள்",
     "valid": true
   },
   {
@@ -36032,6 +36548,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றுப் பணியாளர் தேவை",
+    "valid": true
+  },
+  {
     "text": "மிக முக்கியம்",
     "valid": true
   },
@@ -36109,6 +36629,10 @@
   },
   {
     "text": "மீதமுள்ள நேரம்: {minutes} நிமி {seconds} வி",
+    "valid": true
+  },
+  {
+    "text": "மீதம்",
     "valid": true
   },
   {
@@ -36224,6 +36748,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுக் குறிப்பு: {note}",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி",
     "valid": true
   },
@@ -36288,6 +36816,14 @@
     "valid": true
   },
   {
+    "text": "முதல் பாதி",
+    "valid": true
+  },
+  {
+    "text": "முதல் வருகை: {time}",
+    "valid": true
+  },
+  {
     "text": "முந்தைய அமர்வுகள் இல்லை.",
     "valid": true
   },
@@ -36333,6 +36869,10 @@
   },
   {
     "text": "முன்னெச்சரிக்கை",
+    "valid": true
+  },
+  {
+    "text": "முன்னெடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -36444,6 +36984,10 @@
     "valid": true
   },
   {
+    "text": "முழு நாள்",
+    "valid": true
+  },
+  {
     "text": "முழு வரிசை",
     "valid": true
   },
@@ -36521,6 +37065,10 @@
   },
   {
     "text": "மேலும் ஏற்ற இணைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "மேலும் ஏற்ற இணையத்துடன் இணைக்கவும்",
     "valid": true
   },
   {
@@ -36916,6 +37464,10 @@
     "valid": true
   },
   {
+    "text": "வருகை நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "வருகை நிலை",
     "valid": true
   },
@@ -37208,6 +37760,10 @@
     "valid": true
   },
   {
+    "text": "வாராந்திர விடுமுறை",
+    "valid": true
+  },
+  {
     "text": "வார்ப்புரு",
     "valid": true
   },
@@ -37292,6 +37848,14 @@
     "valid": true
   },
   {
+    "text": "விடுப்பு",
+    "valid": true
+  },
+  {
+    "text": "விடுப்பு இருப்பு",
+    "valid": true
+  },
+  {
     "text": "விடுப்பு கோரு",
     "valid": true
   },
@@ -37308,7 +37872,15 @@
     "valid": true
   },
   {
+    "text": "விடுப்புக் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "விடுப்புக் கோரிக்கைகள் மீது முடிவெடு",
+    "valid": true
+  },
+  {
+    "text": "விடுமுறை",
     "valid": true
   },
   {
@@ -37625,6 +38197,10 @@
   },
   {
     "text": "வெளியேறு",
+    "valid": true
+  },
+  {
+    "text": "வெளியேற்றப் பதிவு",
     "valid": true
   },
   {
