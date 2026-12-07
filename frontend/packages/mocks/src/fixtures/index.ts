@@ -139,3 +139,8 @@ export * from "./ids-stage5-returns";
 export * from "./statutory-returns";
 export * from "./statutory-returns-2";
 export * from "./archive";
+export * from "./ids-stage5-research";
+export * from "./research";
+export * from "./research-2";
+export * from "./accreditation";
+export * from "./accreditation-2";
