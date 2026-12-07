@@ -1,11 +1,20 @@
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useMe, useOnboardingTasks, usePositions, useStaffEmployments } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
+import { EmploymentStatusDialog } from "./EmploymentStatusDialog";
+import { OnboardingTaskDone } from "./OnboardingTaskDone";
 
 const STATUS_TONE = {
   onboarding: "info",
@@ -54,7 +63,13 @@ export function useHrStaffName() {
   };
 }
 
-function StaffOnboardingTasks({ staffEmploymentId }: { readonly staffEmploymentId: string }) {
+function StaffOnboardingTasks({
+  staffEmploymentId,
+  onNotice,
+}: {
+  readonly staffEmploymentId: string;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -72,34 +87,49 @@ function StaffOnboardingTasks({ staffEmploymentId }: { readonly staffEmploymentI
         <EmptyState title={t("m47.onboarding.empty")} />
       ) : (
         <ul aria-label={t("m47.onboarding.label")} className="space-y-2">
-          {tasks.data.items.map((task) => (
-            <li
-              key={task.id}
-              className="min-w-0 space-y-1 rounded-md border border-border-default bg-bg-ground p-3"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="break-words font-medium text-text-primary">{task.title}</span>
-                <Badge tone="neutral">{t(`m47.taskKind.${camel(task.kind)}`)}</Badge>
-                <Badge tone={task.doneAt ? "success" : "warning"}>
-                  {t(task.doneAt ? "m47.onboarding.done" : "m47.onboarding.pending")}
-                </Badge>
-              </div>
-              <p className="text-body-sm text-text-secondary">
-                {task.dueOn && t("m47.onboarding.due", { date: calendarDate(task.dueOn) })}
-                {task.dueOn && task.ownerStaffProfileId && " · "}
-                {task.ownerStaffProfileId &&
-                  t("m47.onboarding.owner", { name: staffName(task.ownerStaffProfileId) })}
-              </p>
-              {task.doneAt && task.doneByStaffProfileId && (
-                <p className="text-body-sm text-text-secondary">
-                  {t("m47.onboarding.doneBy", {
-                    name: staffName(task.doneByStaffProfileId),
-                    date: dateTime(task.doneAt),
-                  })}
-                </p>
-              )}
-            </li>
-          ))}
+          {tasks.data.items.map((task) => {
+            const titleId = `m47-task-${task.id}`;
+            return (
+              <li
+                key={task.id}
+                className="flex flex-col gap-3 rounded-md border border-border-default bg-bg-ground p-3 sm:flex-row sm:items-start sm:justify-between"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span id={titleId} className="break-words font-medium text-text-primary">
+                      {task.title}
+                    </span>
+                    <Badge tone="neutral">{t(`m47.taskKind.${camel(task.kind)}`)}</Badge>
+                    <Badge tone={task.doneAt ? "success" : "warning"}>
+                      {t(task.doneAt ? "m47.onboarding.done" : "m47.onboarding.pending")}
+                    </Badge>
+                  </div>
+                  {(task.dueOn || task.ownerStaffProfileId) && (
+                    <p className="text-body-sm text-text-secondary">
+                      {task.dueOn && t("m47.onboarding.due", { date: calendarDate(task.dueOn) })}
+                      {task.dueOn && task.ownerStaffProfileId && " · "}
+                      {task.ownerStaffProfileId &&
+                        t("m47.onboarding.owner", { name: staffName(task.ownerStaffProfileId) })}
+                    </p>
+                  )}
+                  {task.doneAt && task.doneByStaffProfileId && (
+                    <p className="text-body-sm text-text-secondary">
+                      {t("m47.onboarding.doneBy", {
+                        name: staffName(task.doneByStaffProfileId),
+                        date: dateTime(task.doneAt),
+                      })}
+                    </p>
+                  )}
+                </div>
+                <OnboardingTaskDone
+                  taskId={task.id}
+                  doneAt={task.doneAt}
+                  describedBy={titleId}
+                  onNotice={onNotice}
+                />
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -111,13 +141,14 @@ export interface StaffListProps {
   readonly onSelect: (staffEmploymentId: string | null) => void;
 }
 
-/** Staff employment records (read-only); selecting a row expands its onboarding checklist. */
+/** Staff employment records and onboarding checklist, with online-only management controls. */
 export function StaffList({ selectedId, onSelect }: StaffListProps) {
   const t = useText();
   const calendarDate = useCalendarDate();
   const staff = useStaffEmployments();
   const positions = usePositions();
   const staffName = useHrStaffName();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   if (!staff.data || readFailed(staff)) return <HrQueryState query={staff} />;
 
@@ -132,6 +163,16 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
 
   return (
     <section className="space-y-3" aria-labelledby="m47-staff-title">
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p
+            role="status"
+            className="rounded-md border border-border-default bg-bg-surface px-4 py-3 text-body-sm text-text-primary"
+          >
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <h2 id="m47-staff-title" className="text-section-title font-semibold text-text-primary">
         {t("m47.staff.title")}
       </h2>
@@ -190,17 +231,28 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
                       </p>
                     )}
                   </div>
-                  <Button
-                    variant={selected ? "primary" : "secondary"}
-                    className="min-h-11 shrink-0"
-                    aria-expanded={selected}
-                    aria-describedby={headingId}
-                    onClick={() => onSelect(selected ? null : row.id)}
-                  >
-                    {t(selected ? "m47.staff.hideOnboarding" : "m47.staff.showOnboarding")}
-                  </Button>
+                  <div className="flex flex-wrap items-start gap-2 shrink-0">
+                    <EmploymentStatusDialog
+                      staffEmploymentId={row.id}
+                      status={row.status}
+                      startDate={row.startDate}
+                      describedBy={headingId}
+                      onNotice={setNotice}
+                    />
+                    <Button
+                      variant={selected ? "primary" : "secondary"}
+                      className="min-h-11 shrink-0"
+                      aria-expanded={selected}
+                      aria-describedby={headingId}
+                      onClick={() => onSelect(selected ? null : row.id)}
+                    >
+                      {t(selected ? "m47.staff.hideOnboarding" : "m47.staff.showOnboarding")}
+                    </Button>
+                  </div>
                 </div>
-                {selected && <StaffOnboardingTasks staffEmploymentId={row.id} />}
+                {selected && (
+                  <StaffOnboardingTasks staffEmploymentId={row.id} onNotice={setNotice} />
+                )}
               </li>
             );
           })}

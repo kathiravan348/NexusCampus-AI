@@ -14979,6 +14979,110 @@
     "message": "This interview's outcome has already been recorded. Refresh to see it.",
     "description": "Error shown when recording an interview outcome returns 409 conflict."
   },
+  "m47.onboarding.markDone": {
+    "message": "Mark done",
+    "description": "Button to mark an open onboarding task as completed."
+  },
+  "m47.onboarding.markedDone": {
+    "message": "Onboarding task marked done.",
+    "description": "Polite status announcement after marking an onboarding task as done."
+  },
+  "m47.onboarding.conflict": {
+    "message": "This onboarding task is already marked done. Refresh to see its status.",
+    "description": "Error shown when completing an onboarding task returns 409 conflict."
+  },
+  "m47.position.freeze": {
+    "message": "Freeze",
+    "description": "Button to freeze an open approved position."
+  },
+  "m47.position.reopen": {
+    "message": "Reopen",
+    "description": "Button to reopen a frozen approved position."
+  },
+  "m47.position.close": {
+    "message": "Close",
+    "description": "Button to open the confirmation dialog to close an approved position."
+  },
+  "m47.position.closeTitle": {
+    "message": "Close position",
+    "description": "Dialog title for closing an approved position."
+  },
+  "m47.position.closeConfirm": {
+    "message": "Close this position? Closing is final and it cannot be reopened.",
+    "description": "Confirmation text warning that closing an approved position is permanent."
+  },
+  "m47.position.closeSubmit": {
+    "message": "Close position",
+    "description": "Confirm button inside the close position dialog."
+  },
+  "m47.position.frozen": {
+    "message": "Position frozen.",
+    "description": "Polite status announcement after freezing a position."
+  },
+  "m47.position.reopened": {
+    "message": "Position reopened.",
+    "description": "Polite status announcement after reopening a position."
+  },
+  "m47.position.closed": {
+    "message": "Position closed.",
+    "description": "Polite status announcement after closing a position."
+  },
+  "m47.position.conflict": {
+    "message": "This position's status cannot be changed that way. Refresh and check its status.",
+    "description": "Error shown when changing a position status returns 409 conflict."
+  },
+  "m47.employment.changeStatus": {
+    "message": "Change status",
+    "description": "Button to open the dialog to change a staff record's employment status."
+  },
+  "m47.employment.title": {
+    "message": "Change employment status",
+    "description": "Dialog title for updating a staff record's employment status."
+  },
+  "m47.employment.description": {
+    "message": "Choose the next employment status for this staff record.",
+    "description": "Dialog description for updating a staff record's employment status."
+  },
+  "m47.employment.statusField": {
+    "message": "New status",
+    "description": "Label of the next employment status select field."
+  },
+  "m47.employment.reasonField": {
+    "message": "Reason for leaving",
+    "description": "Label of the leaving reason select field when moving an employment to left."
+  },
+  "m47.employment.reasonPlaceholder": {
+    "message": "Choose a reason",
+    "description": "Placeholder option of the leaving reason select field."
+  },
+  "m47.employment.endDateField": {
+    "message": "End date",
+    "description": "Label of the employment end date input when moving an employment to left."
+  },
+  "m47.employment.reasonRequired": {
+    "message": "Choose a reason for leaving.",
+    "description": "Validation error when moving an employment to left without choosing a reason."
+  },
+  "m47.employment.endDateRequired": {
+    "message": "Enter an end date.",
+    "description": "Validation error when moving an employment to left without entering an end date."
+  },
+  "m47.employment.endDateBeforeStart": {
+    "message": "End date cannot be before the start date.",
+    "description": "Validation error when the employment end date is earlier than the start date."
+  },
+  "m47.employment.submit": {
+    "message": "Update status",
+    "description": "Submit button inside the change employment status dialog."
+  },
+  "m47.employment.updated": {
+    "message": "Employment status updated.",
+    "description": "Polite status announcement after updating a staff record's employment status."
+  },
+  "m47.employment.conflict": {
+    "message": "This employment status cannot be changed that way. Refresh and check the current status.",
+    "description": "Error shown when changing an employment status returns 409 conflict."
+  },
   "m48.permission.payrollRead": {
     "message": "View payroll",
     "description": "Permission description: View payroll runs and salary details."

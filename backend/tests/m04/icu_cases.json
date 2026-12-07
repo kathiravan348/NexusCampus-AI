@@ -2180,7 +2180,15 @@
     "valid": true
   },
   {
+    "text": "Change employment status",
+    "valid": true
+  },
+  {
     "text": "Change history",
+    "valid": true
+  },
+  {
+    "text": "Change status",
     "valid": true
   },
   {
@@ -2432,6 +2440,10 @@
     "valid": true
   },
   {
+    "text": "Choose a reason for leaving.",
+    "valid": true
+  },
+  {
     "text": "Choose a reason to mark this applicant as rejected.",
     "valid": true
   },
@@ -2517,6 +2529,10 @@
   },
   {
     "text": "Choose the nappy state.",
+    "valid": true
+  },
+  {
+    "text": "Choose the next employment status for this staff record.",
     "valid": true
   },
   {
@@ -2620,11 +2636,19 @@
     "valid": true
   },
   {
+    "text": "Close position",
+    "valid": true
+  },
+  {
     "text": "Close this doubt? No more answers can be added.",
     "valid": true
   },
   {
     "text": "Close this job post to stop accepting new applications?",
+    "valid": true
+  },
+  {
+    "text": "Close this position? Closing is final and it cannot be reopened.",
     "valid": true
   },
   {
@@ -3880,6 +3904,10 @@
     "valid": true
   },
   {
+    "text": "Employment status updated.",
+    "valid": true
+  },
+  {
     "text": "Enable the AI tutor",
     "valid": true
   },
@@ -3897,6 +3925,14 @@
   },
   {
     "text": "Encryption keys",
+    "valid": true
+  },
+  {
+    "text": "End date",
+    "valid": true
+  },
+  {
+    "text": "End date cannot be before the start date.",
     "valid": true
   },
   {
@@ -4089,6 +4125,10 @@
   },
   {
     "text": "Enter a whole number between 1 and 2,000.",
+    "valid": true
+  },
+  {
+    "text": "Enter an end date.",
     "valid": true
   },
   {
@@ -4593,6 +4633,10 @@
   },
   {
     "text": "Free-text answers are summarised below; they are never listed.",
+    "valid": true
+  },
+  {
+    "text": "Freeze",
     "valid": true
   },
   {
@@ -6028,6 +6072,10 @@
     "valid": true
   },
   {
+    "text": "Mark done",
+    "valid": true
+  },
+  {
     "text": "Mark sheet",
     "valid": true
   },
@@ -6501,6 +6549,10 @@
   },
   {
     "text": "New role",
+    "valid": true
+  },
+  {
+    "text": "New status",
     "valid": true
   },
   {
@@ -7724,6 +7776,10 @@
     "valid": true
   },
   {
+    "text": "Onboarding task marked done.",
+    "valid": true
+  },
+  {
     "text": "Onboarding tasks",
     "valid": true
   },
@@ -8444,7 +8500,19 @@
     "valid": true
   },
   {
+    "text": "Position closed.",
+    "valid": true
+  },
+  {
     "text": "Position filled",
+    "valid": true
+  },
+  {
+    "text": "Position frozen.",
+    "valid": true
+  },
+  {
+    "text": "Position reopened.",
     "valid": true
   },
   {
@@ -8844,6 +8912,10 @@
     "valid": true
   },
   {
+    "text": "Reason for leaving",
+    "valid": true
+  },
+  {
     "text": "Reason for rejection",
     "valid": true
   },
@@ -9169,6 +9241,10 @@
   },
   {
     "text": "Renew",
+    "valid": true
+  },
+  {
+    "text": "Reopen",
     "valid": true
   },
   {
@@ -11288,6 +11364,10 @@
     "valid": true
   },
   {
+    "text": "This employment status cannot be changed that way. Refresh and check the current status.",
+    "valid": true
+  },
+  {
     "text": "This enquiry link does not match an active admissions form. Check the link and try again.",
     "valid": true
   },
@@ -11368,6 +11448,10 @@
     "valid": true
   },
   {
+    "text": "This onboarding task is already marked done. Refresh to see its status.",
+    "valid": true
+  },
+  {
     "text": "This online test is not available in your institution or you do not have access to it.",
     "valid": true
   },
@@ -11405,6 +11489,10 @@
   },
   {
     "text": "This portfolio has too many files for one ZIP.",
+    "valid": true
+  },
+  {
+    "text": "This position's status cannot be changed that way. Refresh and check its status.",
     "valid": true
   },
   {
@@ -11877,6 +11965,10 @@
   },
   {
     "text": "Update on-brand ({onBrand}) and brand-primary-text ({brandText}) so buttons and links pass contrast checks.",
+    "valid": true
+  },
+  {
+    "text": "Update status",
     "valid": true
   },
   {
@@ -16568,6 +16660,10 @@
     "valid": true
   },
   {
+    "text": "इस कर्मचारी अभिलेख के लिए अगली रोजगार स्थिति चुनें।",
+    "valid": true
+  },
+  {
     "text": "इस कार्य के लिए अभी कोई स्तंभ मानचित्रण सहेजा नहीं गया है।",
     "valid": true
   },
@@ -16645,6 +16741,10 @@
   },
   {
     "text": "इस पंक्ति में सत्यापन समस्या है।",
+    "valid": true
+  },
+  {
+    "text": "इस पद की स्थिति इस तरह नहीं बदली जा सकती। पृष्ठ ताज़ा कर स्थिति जाँचें।",
     "valid": true
   },
   {
@@ -16729,6 +16829,10 @@
   },
   {
     "text": "इस रिपोर्ट कार्ड को प्रकाशित करें ताकि शिक्षार्थी और उनके अभिभावक इसे देख सकें?",
+    "valid": true
+  },
+  {
+    "text": "इस रोजगार की स्थिति इस तरह नहीं बदली जा सकती। पृष्ठ ताज़ा कर वर्तमान स्थिति जाँचें।",
     "valid": true
   },
   {
@@ -17404,6 +17508,10 @@
     "valid": true
   },
   {
+    "text": "ऑनबोर्डिंग कार्य पूर्ण चिह्नित किया गया।",
+    "valid": true
+  },
+  {
     "text": "ऑनबोर्डिंग छिपाएँ",
     "valid": true
   },
@@ -17861,6 +17969,14 @@
   },
   {
     "text": "कार्यमुक्त",
+    "valid": true
+  },
+  {
+    "text": "कार्यमुक्त होने का कारण",
+    "valid": true
+  },
+  {
+    "text": "कार्यमुक्त होने का कारण चुनें।",
     "valid": true
   },
   {
@@ -18485,6 +18601,10 @@
   },
   {
     "text": "क्या यह उत्पाद अभी स्टोर पर प्रकाशित करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या यह पद बंद करें? बंद करना अंतिम है और इसे फिर से नहीं खोला जा सकता।",
     "valid": true
   },
   {
@@ -19996,6 +20116,10 @@
     "valid": true
   },
   {
+    "text": "नई स्थिति",
+    "valid": true
+  },
+  {
     "text": "नए आवेदन रोककर इस नौकरी के विज्ञापन को बंद करें?",
     "valid": true
   },
@@ -20372,7 +20496,23 @@
     "valid": true
   },
   {
+    "text": "पद फिर से खोला गया।",
+    "valid": true
+  },
+  {
+    "text": "पद बंद करें",
+    "valid": true
+  },
+  {
+    "text": "पद बंद किया गया।",
+    "valid": true
+  },
+  {
     "text": "पद भर गया",
+    "valid": true
+  },
+  {
+    "text": "पद स्थगित किया गया।",
     "valid": true
   },
   {
@@ -21089,6 +21229,10 @@
   },
   {
     "text": "पूर्ण",
+    "valid": true
+  },
+  {
+    "text": "पूर्ण चिह्नित करें",
     "valid": true
   },
   {
@@ -21909,6 +22053,10 @@
   },
   {
     "text": "फिर से कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "फिर से खोलें",
     "valid": true
   },
   {
@@ -22916,6 +23064,10 @@
     "valid": true
   },
   {
+    "text": "यह ऑनबोर्डिंग कार्य पहले ही पूर्ण चिह्नित किया जा चुका है। स्थिति देखने के लिए पृष्ठ ताज़ा करें।",
+    "valid": true
+  },
+  {
     "text": "यह ऑनलाइन परीक्षा आपके संस्थान में उपलब्ध नहीं है या आपको इसे देखने की अनुमति नहीं है।",
     "valid": true
   },
@@ -23353,6 +23505,14 @@
   },
   {
     "text": "रैंक",
+    "valid": true
+  },
+  {
+    "text": "रोजगार स्थिति अद्यतन हो गई।",
+    "valid": true
+  },
+  {
+    "text": "रोजगार स्थिति बदलें",
     "valid": true
   },
   {
@@ -25052,6 +25212,18 @@
     "valid": true
   },
   {
+    "text": "समाप्ति तिथि",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती।",
+    "valid": true
+  },
+  {
     "text": "समाप्ति समय",
     "valid": true
   },
@@ -25768,6 +25940,10 @@
     "valid": true
   },
   {
+    "text": "स्थगित करें",
+    "valid": true
+  },
+  {
     "text": "स्थानांतरण",
     "valid": true
   },
@@ -25796,6 +25972,10 @@
     "valid": true
   },
   {
+    "text": "स्थिति अद्यतन करें",
+    "valid": true
+  },
+  {
     "text": "स्थिति के अनुसार छाँटें",
     "valid": true
   },
@@ -25805,6 +25985,10 @@
   },
   {
     "text": "स्थिति बदल गई है। नई स्थिति देखने के लिए यह संवाद बंद करें।",
+    "valid": true
+  },
+  {
+    "text": "स्थिति बदलें",
     "valid": true
   },
   {
@@ -27904,6 +28088,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பணி நிலையை இவ்வாறு மாற்ற முடியாது. புதுப்பித்து தற்போதைய நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பணி வாய்ப்பின் நிலை ஏற்கனவே மாறிவிட்டது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
@@ -27916,7 +28104,23 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பணியாளர் பதிவிற்கான அடுத்த பணி நிலையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பணியேற்புப் பணி ஏற்கனவே முடிந்ததாகக் குறிக்கப்பட்டுவிட்டது. நிலையைப் பார்க்க புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதவியின் நிலையை இவ்வாறு மாற்ற முடியாது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதவியிலிருந்து விண்ணப்பதாரர் திரும்பப் பெற்றதாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதவியை மூடவா? மூடுவது இறுதியானது, இதை மீண்டும் திறக்க முடியாது.",
     "valid": true
   },
   {
@@ -33440,6 +33644,14 @@
     "valid": true
   },
   {
+    "text": "நிலையை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நிலையைப் புதுப்பி",
+    "valid": true
+  },
+  {
     "text": "நீக்கப்படும் தேதி: {date, date, long}",
     "valid": true
   },
@@ -33976,6 +34188,14 @@
     "valid": true
   },
   {
+    "text": "பணி நிலை புதுப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பணி நிலையை மாற்று",
+    "valid": true
+  },
+  {
     "text": "பணி வாய்ப்பு",
     "valid": true
   },
@@ -34164,6 +34384,10 @@
     "valid": true
   },
   {
+    "text": "பணியேற்புப் பணி முடிந்ததாகக் குறிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பணியேற்புப் பணிகள்",
     "valid": true
   },
@@ -34188,11 +34412,27 @@
     "valid": true
   },
   {
+    "text": "பதவி நிறுத்தி வைக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதவி மீண்டும் திறக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதவி மூடப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பதவி விலகல்",
     "valid": true
   },
   {
     "text": "பதவிகள்",
+    "valid": true
+  },
+  {
+    "text": "பதவியை மூடு",
     "valid": true
   },
   {
@@ -35064,6 +35304,10 @@
     "valid": true
   },
   {
+    "text": "புதிய நிலை",
+    "valid": true
+  },
+  {
     "text": "புதிய பங்கு",
     "valid": true
   },
@@ -35840,6 +36084,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் திற",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் தொடர்புகொள்ள வேண்டிய நாள்",
     "valid": true
   },
@@ -35976,11 +36224,23 @@
     "valid": true
   },
   {
+    "text": "முடிவுத் தேதி",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி {date}",
     "valid": true
   },
   {
     "text": "முடிவுத் தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதி தொடக்கத் தேதிக்கு முன்பு இருக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதியை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -37229,6 +37489,14 @@
   },
   {
     "text": "விலகிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "விலகியதற்கான காரணத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "விலகியதற்கான காரணம்",
     "valid": true
   },
   {
