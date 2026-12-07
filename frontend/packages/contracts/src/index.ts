@@ -73,3 +73,4 @@ export * from "./practical-signoff";
 export * from "./statutory-returns";
 export * from "./archive";
 export * from "./research";
+export * from "./research-outputs";
