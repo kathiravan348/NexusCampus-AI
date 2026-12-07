@@ -224,6 +224,13 @@ function createDb() {
     leavePolicies: clone(F.LEAVE_POLICIES),
     leaveBalances: clone(F.LEAVE_BALANCES),
     staffLeaveRequests: clone(F.STAFF_LEAVE_REQUESTS),
+    payrollRulePacks: clone(F.PAYROLL_RULE_PACKS),
+    salaryStructures: clone(F.SALARY_STRUCTURES),
+    payRuns: clone(F.PAY_RUNS),
+    payslips: clone(F.PAYSLIPS),
+    statutoryFilings: clone(F.STATUTORY_FILINGS),
+    bankPaymentFiles: clone(F.BANK_PAYMENT_FILES),
+    payrollAnomalyFlags: clone(F.PAYROLL_ANOMALY_FLAGS),
   };
 }
 
