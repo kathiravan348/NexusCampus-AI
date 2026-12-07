@@ -41,12 +41,21 @@
 | NEX-398 | Fixtures (M50, M51): goals, observations, appraisals, PD, certifications, AI summaries; cover requests, proposals, log, fairness — split from NEX-365 | B | done | Gemini | 352, 353, 397 |
 | NEX-366 | Fixtures (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D149 | B | done | Codex | 354, 390, 364, 365 |
 | NEX-399 | Fixtures (M63): service catalogue, requests, complaints, grievances, events, AI triage — split from NEX-366 | B | done | Gemini | 358, 364, 365 |
-| NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | changes-requested | Codex | 355, 393, 366 |
+<<<<<<< HEAD
+| NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | ready-for-review | Gemini | 355, 393, 366 |
 | NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | planned | → Gemini | 356, 357, 394, 366 |
 | NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
+=======
+| NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | ready-for-review | Gemini | 355, 393, 366 |
+| NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | done | Gemini | 356, 357, 394, 366 |
+| NEX-367 | Fixtures (M87): sponsors, programmes, applications, means tests, awards, renewals, disbursements, sponsor reports, AI matching — split D150 | B | planned | → Gemini | 359, 391, 364, 365 |
+| NEX-402 | Fixtures (M88): statutory return packs, runs, issues; archive records and versions — split from NEX-367 | B | done | Gemini | 360, 392, 364, 365 |
+| NEX-403 | Fixtures (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-367 | B | planned | → Gemini | 361, 395, 364, 365 |
+| NEX-404 | Fixtures (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-367 | B | done | Gemini | 362, 396, 363, 364, 365 |
+>>>>>>> main
 | NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365, 397, 398 |
 | NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 368 |
-| NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 369 |
+| NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 402, 403, 404, 369 |
 | NEX-371 | M47 HR & recruitment (CV screening suggestions, a person decides) | C | draft | — | 368 |
 | NEX-372 | M49 Staff attendance & leave (offline L2 clock-in) | C | draft | — | 368, 371 |
 | NEX-373 | M48 Payroll (online only; payslips to the staff member) | C | draft | — | 368, 372 |
