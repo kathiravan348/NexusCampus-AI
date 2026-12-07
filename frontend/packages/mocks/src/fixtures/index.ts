@@ -116,3 +116,7 @@ export * from "./ids-stage5-people";
 export * from "./hr";
 export * from "./recruitment";
 export * from "./recruitment-2";
+export * from "./ids-stage5-pay";
+export * from "./staff-attendance";
+export * from "./payroll";
+export * from "./payroll-outputs";
