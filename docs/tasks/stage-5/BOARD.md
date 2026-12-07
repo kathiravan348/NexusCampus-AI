@@ -59,7 +59,7 @@
 | NEX-370 | MSW read handlers + services (M87): sponsors, programmes, applications (own scope), means tests, awards, renewals, disbursements, sponsor reports, AI eligibility matches — split D158 | B | done | Gemini | 411, 367 |
 | NEX-412 | MSW read handlers + services (M88): return packs, runs, validation issues, submissions; archive records and versions — split from NEX-370 | B | done | Gemini | 370, 402 |
 | NEX-413 | MSW read handlers + services (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-370 | B | done | Gemini | 412, 403 |
-| NEX-414 | MSW read handlers + services (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-370 | B | planned | → Gemini | 413, 404 |
+| NEX-414 | MSW read handlers + services (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-370 | B | done | Gemini | 413, 404 |
 | NEX-371 | M47 HR & recruitment screens (read): staff, positions, onboarding, recruitment, CV screening suggestions (a person decides) — split D161 | C | planned | → Gemini | 368 |
 | NEX-415 | M47 recruitment writes (mocks + services): applicant stage, CV screening decision (a person decides), offer send / response / withdraw — split D162 | B | planned | → Gemini | 368, 414 |
 | NEX-416 | M47 staff and hiring writes (mocks + services): onboarding done, position and employment status, job post publish / close, interview outcome — split D162 | B | planned | → Gemini | 415 |

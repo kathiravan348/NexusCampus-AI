@@ -549,6 +549,28 @@ export const queryKeys = {
     serviceDeskAiSuggestions: (s: KeyScope, serviceRequestId: string | null) =>
       scoped(s, "m63", "service-desk-ai-suggestions", serviceRequestId),
   },
+  m71: {
+    researchProjects: (s: KeyScope) => scoped(s, "m71", "research-projects", "list"),
+    researchProject: (s: KeyScope, projectId: string | null) =>
+      scoped(s, "m71", "research-projects", "detail", projectId),
+    researchGrants: (s: KeyScope, projectId: string | null) =>
+      scoped(s, "m71", "research-grants", projectId),
+    researchBudgetLines: (s: KeyScope, grantId: string | null) =>
+      scoped(s, "m71", "research-budget-lines", grantId),
+    researchPublications: (s: KeyScope, projectId: string | null) =>
+      scoped(s, "m71", "research-publications", projectId),
+    researchEthicsApprovals: (s: KeyScope, projectId: string | null) =>
+      scoped(s, "m71", "research-ethics-approvals", projectId),
+  },
+  m72: {
+    accreditationFrameworks: (s: KeyScope) => scoped(s, "m72", "accreditation-frameworks"),
+    accreditationCriteria: (s: KeyScope, frameworkId: string | null) =>
+      scoped(s, "m72", "accreditation-criteria", frameworkId),
+    accreditationEvidenceLinks: (s: KeyScope, criterionId: string | null) =>
+      scoped(s, "m72", "accreditation-evidence-links", criterionId),
+    accreditationSelfStudyReports: (s: KeyScope, frameworkId: string | null) =>
+      scoped(s, "m72", "accreditation-self-study-reports", frameworkId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
