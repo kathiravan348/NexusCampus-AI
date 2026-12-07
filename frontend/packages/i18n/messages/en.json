@@ -14135,6 +14135,222 @@
     "message": "This could not be saved. Try again.",
     "description": "Error when saving failed."
   },
+  "m47.permission.staffRead": {
+    "message": "View staff records",
+    "description": "Permission description: View employee profiles and employment records."
+  },
+  "m47.permission.staffManage": {
+    "message": "Manage staff records",
+    "description": "Permission description: Maintain employee profiles and employment records."
+  },
+  "m47.permission.recruitmentRead": {
+    "message": "View recruitment records",
+    "description": "Permission description: View job postings, applicants and interviews."
+  },
+  "m47.permission.recruitmentManage": {
+    "message": "Manage recruitment",
+    "description": "Permission description: Maintain job postings, applications and interviews."
+  },
+  "m47.permission.screeningDecide": {
+    "message": "Decide applicant screening outcomes",
+    "description": "Permission description: Record a human decision on an applicant's screening outcome."
+  },
+  "m48.permission.payrollRead": {
+    "message": "View payroll",
+    "description": "Permission description: View payroll runs and salary details."
+  },
+  "m48.permission.payrollRun": {
+    "message": "Run payroll",
+    "description": "Permission description: Process a payroll run for a pay period."
+  },
+  "m48.permission.payslipRead": {
+    "message": "View payslips",
+    "description": "Permission description: View payslips. For staff without administrative access, this covers their own payslips."
+  },
+  "m48.permission.filingManage": {
+    "message": "Manage statutory payroll filings",
+    "description": "Permission description: Prepare and manage statutory filings related to payroll."
+  },
+  "m49.permission.attendanceRead": {
+    "message": "View staff attendance",
+    "description": "Permission description: View staff attendance and shift records."
+  },
+  "m49.permission.attendanceClock": {
+    "message": "Clock in and out",
+    "description": "Permission description: Record the start and end of a work shift."
+  },
+  "m49.permission.leaveRequest": {
+    "message": "Request leave",
+    "description": "Permission description: Submit a leave request. For staff without administrative access, this covers their own requests."
+  },
+  "m49.permission.leaveApprove": {
+    "message": "Approve leave requests",
+    "description": "Permission description: Review and decide staff leave requests."
+  },
+  "m49.permission.policyManage": {
+    "message": "Manage leave policies",
+    "description": "Permission description: Configure leave rules and entitlements for staff."
+  },
+  "m50.permission.appraisalRead": {
+    "message": "View staff appraisals",
+    "description": "Permission description: View staff appraisals. For staff without administrative access, this covers their own appraisals."
+  },
+  "m50.permission.appraisalManage": {
+    "message": "Manage staff appraisals",
+    "description": "Permission description: Maintain staff appraisal records and goals."
+  },
+  "m50.permission.observationRecord": {
+    "message": "Record staff observations",
+    "description": "Permission description: Record observations for staff performance and development."
+  },
+  "m50.permission.pdRead": {
+    "message": "View professional development",
+    "description": "Permission description: View professional development courses and certifications."
+  },
+  "m51.permission.coverRead": {
+    "message": "View substitute assignments",
+    "description": "Permission description: View substitute assignments and the cover log."
+  },
+  "m51.permission.coverManage": {
+    "message": "Manage substitute assignments",
+    "description": "Permission description: Assign staff to cover classes and maintain cover records."
+  },
+  "m57.permission.inventoryRead": {
+    "message": "View inventory and assets",
+    "description": "Permission description: View stock levels and asset records."
+  },
+  "m57.permission.inventoryManage": {
+    "message": "Manage inventory and assets",
+    "description": "Permission description: Maintain stock and asset records."
+  },
+  "m57.permission.stockcountRecord": {
+    "message": "Record stock counts",
+    "description": "Permission description: Record counted quantities during a stocktake."
+  },
+  "m58.permission.procurementRead": {
+    "message": "View procurement records",
+    "description": "Permission description: View purchase requisitions, quotes and purchase orders."
+  },
+  "m58.permission.requisitionCreate": {
+    "message": "Create purchase requisitions",
+    "description": "Permission description: Submit a request to purchase goods or services."
+  },
+  "m58.permission.procurementManage": {
+    "message": "Manage procurement",
+    "description": "Permission description: Manage vendors, quotes and purchase orders."
+  },
+  "m58.permission.invoiceMatch": {
+    "message": "Match supplier invoices",
+    "description": "Permission description: Match supplier invoices to purchase orders and receipts."
+  },
+  "m59.permission.bookingRead": {
+    "message": "View facility bookings",
+    "description": "Permission description: View bookings for rooms and other institutional spaces."
+  },
+  "m59.permission.bookingCreate": {
+    "message": "Book facilities",
+    "description": "Permission description: Request or create a booking for a room or other institutional space."
+  },
+  "m59.permission.ticketCreate": {
+    "message": "Report facility issues",
+    "description": "Permission description: Submit a ticket requesting facility maintenance."
+  },
+  "m59.permission.facilityManage": {
+    "message": "Manage facilities",
+    "description": "Permission description: Manage institutional spaces, bookings and maintenance records."
+  },
+  "m63.permission.ticketRead": {
+    "message": "View service desk tickets",
+    "description": "Permission description: View requests and grievances. For users without administrative access, this covers their own tickets."
+  },
+  "m63.permission.ticketCreate": {
+    "message": "Open service desk tickets",
+    "description": "Permission description: Submit a request or grievance to the service desk. Users without administrative access submit on their own behalf."
+  },
+  "m63.permission.ticketManage": {
+    "message": "Manage service desk tickets",
+    "description": "Permission description: Assign, respond to and resolve service desk requests and grievances."
+  },
+  "m71.permission.researchRead": {
+    "message": "View research and grants",
+    "description": "Permission description: View research projects, grants and publications."
+  },
+  "m71.permission.researchManage": {
+    "message": "Manage research and grants",
+    "description": "Permission description: Maintain research projects, grant records and publications."
+  },
+  "m71.permission.ethicsDecide": {
+    "message": "Decide research ethics reviews",
+    "description": "Permission description: Record a decision on a research ethics submission."
+  },
+  "m72.permission.accreditationRead": {
+    "message": "View accreditation records",
+    "description": "Permission description: View accreditation frameworks, evidence and reports."
+  },
+  "m72.permission.accreditationManage": {
+    "message": "Manage accreditation",
+    "description": "Permission description: Maintain accreditation evidence and prepare institutional self-study reports."
+  },
+  "m87.permission.aidRead": {
+    "message": "View financial aid records",
+    "description": "Permission description: View aid programme, application and award records."
+  },
+  "m87.permission.applicationSubmit": {
+    "message": "Submit financial aid applications",
+    "description": "Permission description: Submit an application for a scholarship or other financial aid."
+  },
+  "m87.permission.aidManage": {
+    "message": "Manage financial aid",
+    "description": "Permission description: Manage aid programmes, applications and awards."
+  },
+  "m88.permission.archiveRead": {
+    "message": "View archived records",
+    "description": "Permission description: View records stored in the institutional archive."
+  },
+  "m88.permission.archiveManage": {
+    "message": "Manage archived records",
+    "description": "Permission description: Maintain records in the institutional digital archive."
+  },
+  "m88.permission.returnManage": {
+    "message": "Manage statutory returns",
+    "description": "Permission description: Prepare and manage statutory reports for regulators."
+  },
+  "m89.permission.labRead": {
+    "message": "View lab and workshop records",
+    "description": "Permission description: View laboratory, workshop and equipment records."
+  },
+  "m89.permission.labRecord": {
+    "message": "Record lab and workshop activity",
+    "description": "Permission description: Record laboratory or workshop use and safety checks."
+  },
+  "m89.permission.signoffRecord": {
+    "message": "Record practical training sign-offs",
+    "description": "Permission description: Confirm completion of practical work or training hours."
+  },
+  "m89.permission.labManage": {
+    "message": "Manage labs and workshops",
+    "description": "Permission description: Manage laboratories, workshops and equipment records."
+  },
+  "m90.permission.governanceRead": {
+    "message": "View governance records",
+    "description": "Permission description: View board and committee agendas, minutes and resolutions."
+  },
+  "m90.permission.governanceManage": {
+    "message": "Manage governance records",
+    "description": "Permission description: Maintain board and committee meetings, minutes and resolutions."
+  },
+  "m90.permission.policyRead": {
+    "message": "View institutional policies",
+    "description": "Permission description: View published policies in the institutional policy library."
+  },
+  "m90.permission.policyAcknowledge": {
+    "message": "Acknowledge institutional policies",
+    "description": "Permission description: Record that the user has read an institutional policy."
+  },
+  "m90.permission.policyManage": {
+    "message": "Manage institutional policies",
+    "description": "Permission description: Maintain and publish institutional policy versions."
+  },
   "m91.permission.mediaRead": {
     "message": "View learning media",
     "description": "Permission description: View learning photos and videos under the media consent rules."
