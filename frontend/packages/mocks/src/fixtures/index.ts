@@ -112,3 +112,7 @@ export * from "./store";
 export * from "./ids-stage4-engage";
 export * from "./surveys";
 export * from "./credentials";
+export * from "./ids-stage5-people";
+export * from "./hr";
+export * from "./recruitment";
+export * from "./recruitment-2";
