@@ -231,6 +231,13 @@ function createDb() {
     statutoryFilings: clone(F.STATUTORY_FILINGS),
     bankPaymentFiles: clone(F.BANK_PAYMENT_FILES),
     payrollAnomalyFlags: clone(F.PAYROLL_ANOMALY_FLAGS),
+    appraisalCycles: clone(F.APPRAISAL_CYCLES),
+    staffGoals: clone(F.STAFF_GOALS),
+    staffObservations: clone(F.STAFF_OBSERVATIONS),
+    appraisalReviews: clone(F.APPRAISAL_REVIEWS),
+    pdCourses: clone(F.PD_COURSES),
+    staffCertifications: clone(F.STAFF_CERTIFICATIONS),
+    appraisalAiSuggestions: clone(F.APPRAISAL_AI_SUGGESTIONS),
   };
 }
 

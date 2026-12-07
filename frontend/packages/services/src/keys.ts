@@ -456,6 +456,29 @@ export const queryKeys = {
     staffLeaveRequest: (s: KeyScope, leaveRequestId: string | null) =>
       scoped(s, "m49", "staff-leave-requests", "detail", leaveRequestId),
   },
+  m50: {
+    appraisalCycles: (s: KeyScope) => scoped(s, "m50", "appraisal-cycles"),
+    staffGoals: (s: KeyScope, staffEmploymentId: string | null) =>
+      scoped(s, "m50", "staff-goals", staffEmploymentId),
+    staffObservations: (s: KeyScope) => scoped(s, "m50", "staff-observations", "list"),
+    staffObservation: (s: KeyScope, observationId: string | null) =>
+      scoped(s, "m50", "staff-observations", "detail", observationId),
+    appraisalReviews: (
+      s: KeyScope,
+      appraisalCycleId: string | null,
+      staffEmploymentId: string | null,
+    ) => scoped(s, "m50", "appraisal-reviews", "list", appraisalCycleId, staffEmploymentId),
+    appraisalReview: (s: KeyScope, appraisalReviewId: string | null) =>
+      scoped(s, "m50", "appraisal-reviews", "detail", appraisalReviewId),
+    pdCourses: (s: KeyScope) => scoped(s, "m50", "pd-courses"),
+    staffCertifications: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m50", "staff-certifications", staffProfileId),
+    appraisalAiSuggestions: (
+      s: KeyScope,
+      observationId: string | null,
+      appraisalReviewId: string | null,
+    ) => scoped(s, "m50", "appraisal-ai-suggestions", observationId, appraisalReviewId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
