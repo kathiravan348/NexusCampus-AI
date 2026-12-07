@@ -59,7 +59,7 @@
 | NEX-370 | MSW read handlers + services (M87): sponsors, programmes, applications (own scope), means tests, awards, renewals, disbursements, sponsor reports, AI eligibility matches — split D158 | B | done | Gemini | 411, 367 |
 | NEX-412 | MSW read handlers + services (M88): return packs, runs, validation issues, submissions; archive records and versions — split from NEX-370 | B | done | Gemini | 370, 402 |
 | NEX-413 | MSW read handlers + services (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-370 | B | done | Gemini | 412, 403 |
-| NEX-414 | MSW read handlers + services (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-370 | B | ready-for-review | Gemini | 413, 404 |
+| NEX-414 | MSW read handlers + services (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-370 | B | done | Gemini | 413, 404 |
 | NEX-371 | M47 HR & recruitment screens (read): staff, positions, onboarding, recruitment, CV screening suggestions (a person decides) — split D161 | C | planned | → Gemini | 368 |
 | NEX-415 | M47 writes: MSW write handlers, services and screens for positions, staff records, onboarding, job posts, applicant stages, interviews, offers, CV screening decisions (a person decides) — split from NEX-371 | C | draft | — | 371 |
 | NEX-372 | M49 Staff attendance & leave (offline L2 clock-in) | C | draft | — | 405, 415 |
