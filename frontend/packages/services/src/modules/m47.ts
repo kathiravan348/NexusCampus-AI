@@ -9,9 +9,14 @@ import {
   PositionSchema,
   StaffEmploymentSchema,
   pageSchema,
+  type ApplicantStageMoveInput,
+  type CvScreeningDecisionInput,
+  type OfferResponseInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const PositionPage = pageSchema(PositionSchema);
@@ -108,5 +113,119 @@ export function useCvScreeningSuggestions(applicantId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m47.cvScreeningSuggestions(s, applicantId),
     (c, signal) => c.get("/cv-screening-suggestions", CvScreeningSuggestionPage, query, { signal }),
+  );
+}
+
+/** M47 recruitment writes (NEX-415, D162): online only (L1), a new `Idempotency-Key` per call. */
+function useM47Write<Input, Result>(
+  send: (
+    client: ReturnType<typeof useServices>["client"],
+    input: Input,
+    options: { headers: ReturnType<typeof idempotencyHeaders> },
+  ) => Promise<Result>,
+  invalidateKeys: (scope: KeyScope) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await send(client, input, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all(
+        invalidateKeys(scope).map((queryKey) => qc.invalidateQueries({ queryKey })),
+      );
+      return result;
+    },
+  });
+}
+
+const applicantPrefix = (s: KeyScope) => [queryKeys.m47.applicants(s, null).slice(0, -2)];
+const screeningPrefix = (s: KeyScope) => [
+  queryKeys.m47.cvScreeningSuggestions(s, null).slice(0, -1),
+];
+const offerPrefix = (s: KeyScope) => [queryKeys.m47.offers(s, null).slice(0, -1)];
+
+export function useMoveApplicantStage() {
+  return useM47Write(
+    (
+      client,
+      { applicantId, input }: { applicantId: string; input: ApplicantStageMoveInput },
+      options,
+    ) =>
+      client.send(
+        "POST",
+        `/applicants/${encodeURIComponent(applicantId)}/stage`,
+        input,
+        ApplicantSchema,
+        options,
+      ),
+    applicantPrefix,
+  );
+}
+
+export function useDecideCvScreening() {
+  return useM47Write(
+    (
+      client,
+      { suggestionId, input }: { suggestionId: string; input: CvScreeningDecisionInput },
+      options,
+    ) =>
+      client.send(
+        "POST",
+        `/cv-screening-suggestions/${encodeURIComponent(suggestionId)}/decision`,
+        input,
+        CvScreeningSuggestionSchema,
+        options,
+      ),
+    screeningPrefix,
+  );
+}
+
+export function useSendOffer() {
+  return useM47Write(
+    (client, { offerId }: { offerId: string }, options) =>
+      client.send(
+        "POST",
+        `/offers/${encodeURIComponent(offerId)}/send`,
+        undefined,
+        OfferSchema,
+        options,
+      ),
+    offerPrefix,
+  );
+}
+
+export function useRecordOfferResponse() {
+  return useM47Write(
+    (client, { offerId, input }: { offerId: string; input: OfferResponseInput }, options) =>
+      client.send(
+        "POST",
+        `/offers/${encodeURIComponent(offerId)}/response`,
+        input,
+        OfferSchema,
+        options,
+      ),
+    offerPrefix,
+  );
+}
+
+export function useWithdrawOffer() {
+  return useM47Write(
+    (client, { offerId }: { offerId: string }, options) =>
+      client.send(
+        "POST",
+        `/offers/${encodeURIComponent(offerId)}/withdraw`,
+        undefined,
+        OfferSchema,
+        options,
+      ),
+    offerPrefix,
   );
 }
