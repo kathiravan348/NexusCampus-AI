@@ -55,7 +55,7 @@
 | NEX-369 | MSW read handlers + services (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D154 | B | done | Gemini | 408, 366 |
 | NEX-409 | MSW read handlers + services (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-369 | B | planned | → Gemini | 369, 400 |
 | NEX-410 | MSW read handlers + services (M59, M89): bookings, maintenance, AI triage; lab safety, risk checks, calibration, sign-off — split from NEX-369 | B | planned | → Gemini | 409, 401 |
-| NEX-411 | MSW read handlers + services (M63): service catalogue, requests, complaints and grievances (own / anonymous scope), AI triage — split from NEX-369 | B | draft | — | 410, 399 |
+| NEX-411 | MSW read handlers + services (M63): service catalogue, requests, complaints and grievances (own / anonymous scope), AI triage — split from NEX-369 | B | planned | → Gemini | 410, 399 |
 | NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 402, 403, 404, 411 |
 | NEX-371 | M47 HR & recruitment (CV screening suggestions, a person decides) | C | draft | — | 368 |
 | NEX-372 | M49 Staff attendance & leave (offline L2 clock-in) | C | draft | — | 405, 371 |
