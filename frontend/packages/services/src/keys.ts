@@ -539,6 +539,16 @@ export const queryKeys = {
     maintenanceAiTriages: (s: KeyScope, ticketId: string | null) =>
       scoped(s, "m59", "maintenance-ai-triages", ticketId),
   },
+  m63: {
+    serviceCatalogueItems: (s: KeyScope) => scoped(s, "m63", "service-catalogue-items"),
+    serviceRequests: (s: KeyScope) => scoped(s, "m63", "service-requests", "list"),
+    serviceRequest: (s: KeyScope, serviceRequestId: string | null) =>
+      scoped(s, "m63", "service-requests", "detail", serviceRequestId),
+    serviceRequestEvents: (s: KeyScope, serviceRequestId: string | null) =>
+      scoped(s, "m63", "service-request-events", serviceRequestId),
+    serviceDeskAiSuggestions: (s: KeyScope, serviceRequestId: string | null) =>
+      scoped(s, "m63", "service-desk-ai-suggestions", serviceRequestId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
