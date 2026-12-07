@@ -6,6 +6,7 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import {
   useApplicant,
@@ -15,35 +16,16 @@ import {
   usePositions,
 } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
+import { cvSizeMessage } from "./actionError";
+import { ApplicantActions, STAGE_TONE } from "./ApplicantActions";
+import { INTERVIEW_TONE, InterviewOutcomeDialog } from "./InterviewOutcomeDialog";
+import { OFFER_TONE, OfferActions } from "./OfferActions";
+import { DECISION_TONE, ScreeningDecision } from "./ScreeningDecision";
 import { HrQueryState, useHrStaffName } from "./StaffList";
-
-const STAGE_TONE = {
-  applied: "neutral",
-  screening: "info",
-  interview: "info",
-  offer: "warning",
-  hired: "success",
-  rejected: "danger",
-  withdrawn: "neutral",
-} as const;
-
-const DECISION_TONE = { pending: "warning", accepted: "success", overridden: "info" } as const;
-const INTERVIEW_TONE = {
-  scheduled: "info",
-  done: "success",
-  cancelled: "neutral",
-  no_show: "warning",
-} as const;
-const OFFER_TONE = {
-  draft: "neutral",
-  sent: "info",
-  accepted: "success",
-  declined: "danger",
-  withdrawn: "warning",
-} as const;
 
 export interface ApplicantDetailProps {
   readonly applicantId: string;
@@ -51,8 +33,8 @@ export interface ApplicantDetailProps {
 }
 
 /**
- * Applicant detail (read-only): contact details (never shown in lists), CV metadata without
- * sha256 (V-7), AI CV screening suggestions labelled for human decision, interviews and offers.
+ * Applicant detail: contact details (never shown in lists), CV metadata without sha256 (V-7),
+ * stage actions, AI CV screening suggestions labelled for human decision, interviews and offers.
  */
 export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
   const t = useText();
@@ -61,6 +43,7 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
   const calendarDate = useCalendarDate();
   const dateTime = (instant: string) => formatDateTime(instant, { locale: safe, timeZone });
   const staffName = useHrStaffName();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const applicant = useApplicant(applicantId);
   const suggestions = useCvScreeningSuggestions(applicantId);
@@ -68,14 +51,11 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
   const offers = useOffers(applicantId);
   const positions = usePositions();
 
+  const hasAcceptedOffer = offers.data?.items.some((offer) => offer.status === "accepted") ?? false;
+
   const formatSize = (bytes: number) => {
-    if (bytes < 1024) return t("m47.cv.bytes", { value: formatNumber(bytes, safe) });
-    if (bytes < 1024 * 1024) {
-      return t("m47.cv.kilobytes", { value: formatNumber(Math.round(bytes / 1024), safe) });
-    }
-    return t("m47.cv.megabytes", {
-      value: formatNumber(bytes / (1024 * 1024), safe, { maximumFractionDigits: 1 }),
-    });
+    const { key, value } = cvSizeMessage(bytes, safe);
+    return t(key, { value });
   };
 
   const positionTitle = (positionId: string) =>
@@ -86,6 +66,16 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
       <Button variant="secondary" className="min-h-11" onClick={onBack}>
         {t("m47.applicant.back")}
       </Button>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p
+            role="status"
+            className="rounded-md border border-border-default bg-bg-surface px-4 py-3 text-body-sm text-text-primary"
+          >
+            {t(notice)}
+          </p>
+        )}
+      </div>
 
       {!applicant.data || readFailed(applicant) ? (
         <HrQueryState query={applicant} />
@@ -131,6 +121,12 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
           <p className="text-body-sm text-text-secondary">
             {t("m47.applicant.retainUntil", { date: calendarDate(applicant.data.retainUntil) })}
           </p>
+          <ApplicantActions
+            applicantId={applicant.data.id}
+            stage={applicant.data.stage}
+            hasAcceptedOffer={hasAcceptedOffer}
+            onNotice={setNotice}
+          />
         </section>
       )}
 
@@ -194,6 +190,11 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
                     })}
                   </p>
                 )}
+                <ScreeningDecision
+                  suggestionId={suggestion.id}
+                  decision={suggestion.decision}
+                  onNotice={setNotice}
+                />
               </li>
             ))}
           </ul>
@@ -239,6 +240,11 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
                     })}
                   </p>
                 )}
+                <InterviewOutcomeDialog
+                  interviewId={row.id}
+                  status={row.status}
+                  onNotice={setNotice}
+                />
               </li>
             ))}
           </ul>
@@ -277,6 +283,7 @@ export function ApplicantDetail({ applicantId, onBack }: ApplicantDetailProps) {
                     {row.respondedAt &&
                       ` · ${t("m47.offers.respondedAt", { date: dateTime(row.respondedAt) })}`}
                   </p>
+                  <OfferActions offerId={row.id} status={row.status} onNotice={setNotice} />
                 </li>
               );
             })}

@@ -14715,6 +14715,270 @@
     "message": "Withdrawn",
     "description": "Offer status: withdrawn."
   },
+  "m47.action.offline": {
+    "message": "Connect to make changes",
+    "description": "Shown when M47 recruitment write controls are disabled offline."
+  },
+  "m47.action.saving": {
+    "message": "Saving…",
+    "description": "Button label while an M47 recruitment write is in flight."
+  },
+  "m47.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "Error shown when an M47 write returns 403 forbidden."
+  },
+  "m47.action.notFound": {
+    "message": "This record could not be found. Refresh and try again.",
+    "description": "Error shown when an M47 write returns 404 not found."
+  },
+  "m47.action.invalid": {
+    "message": "Check your selection and try again.",
+    "description": "Error shown when an M47 write returns 400 or 422 validation error."
+  },
+  "m47.action.failed": {
+    "message": "This change could not be saved. Try again.",
+    "description": "Generic error shown when an M47 write fails unexpectedly."
+  },
+  "m47.job.publish": {
+    "message": "Publish",
+    "description": "Button to open the confirmation dialog to publish a draft job post."
+  },
+  "m47.job.publishTitle": {
+    "message": "Publish job post",
+    "description": "Dialog title for publishing a draft job post."
+  },
+  "m47.job.publishConfirm": {
+    "message": "Publish this job post so applicants can apply?",
+    "description": "Confirmation text for publishing a manually written draft job post."
+  },
+  "m47.job.publishConfirmAi": {
+    "message": "This job post was drafted by AI. Publish it as written?",
+    "description": "Confirmation text for publishing an AI-drafted job post."
+  },
+  "m47.job.publishSubmit": {
+    "message": "Publish job post",
+    "description": "Confirm button inside the publish job post dialog."
+  },
+  "m47.job.published": {
+    "message": "Job post published.",
+    "description": "Polite status announcement after publishing a job post."
+  },
+  "m47.job.close": {
+    "message": "Close job post",
+    "description": "Button to open the confirmation dialog to close a published job post."
+  },
+  "m47.job.closeTitle": {
+    "message": "Close job post",
+    "description": "Dialog title for closing a published job post."
+  },
+  "m47.job.closeConfirm": {
+    "message": "Close this job post to stop accepting new applications?",
+    "description": "Confirmation text for closing a published job post."
+  },
+  "m47.job.closeSubmit": {
+    "message": "Close job post",
+    "description": "Confirm button inside the close job post dialog."
+  },
+  "m47.job.closed": {
+    "message": "Job post closed.",
+    "description": "Polite status announcement after closing a job post."
+  },
+  "m47.job.conflict": {
+    "message": "This job post has already changed. Refresh and check its status.",
+    "description": "Error shown when publishing or closing a job post returns 409 conflict."
+  },
+  "m47.applicant.moveTo": {
+    "message": "Move to {stage}",
+    "description": "Button moving an applicant one stage forward. {stage} is the next stage label."
+  },
+  "m47.applicant.hire": {
+    "message": "Hire",
+    "description": "Button moving an applicant with an accepted offer to the hired stage."
+  },
+  "m47.applicant.stageMoved": {
+    "message": "Applicant stage updated.",
+    "description": "Polite status announcement after advancing an applicant stage."
+  },
+  "m47.applicant.rejected": {
+    "message": "Applicant marked as rejected.",
+    "description": "Polite status announcement after rejecting an applicant."
+  },
+  "m47.applicant.withdrawn": {
+    "message": "Applicant marked as withdrawn.",
+    "description": "Polite status announcement after marking an applicant as withdrawn."
+  },
+  "m47.applicant.conflict": {
+    "message": "This applicant's stage cannot be changed that way. Refresh and check the current stage.",
+    "description": "Error shown when changing an applicant stage returns 409 conflict."
+  },
+  "m47.reject.open": {
+    "message": "Reject",
+    "description": "Button to open the reject applicant dialog."
+  },
+  "m47.reject.title": {
+    "message": "Reject applicant",
+    "description": "Dialog title for rejecting an applicant."
+  },
+  "m47.reject.description": {
+    "message": "Choose a reason to mark this applicant as rejected.",
+    "description": "Dialog description for rejecting an applicant."
+  },
+  "m47.reject.reason": {
+    "message": "Rejection reason",
+    "description": "Label of the rejection reason select field."
+  },
+  "m47.reject.placeholder": {
+    "message": "Choose a reason",
+    "description": "Placeholder option of the rejection reason select field."
+  },
+  "m47.reject.reasonRequired": {
+    "message": "Choose a rejection reason.",
+    "description": "Validation error when submitting the reject dialog without choosing a reason."
+  },
+  "m47.reject.submit": {
+    "message": "Reject applicant",
+    "description": "Submit button inside the reject applicant dialog."
+  },
+  "m47.withdraw.open": {
+    "message": "Withdraw applicant",
+    "description": "Button to open the confirm dialog to mark an applicant as withdrawn."
+  },
+  "m47.withdraw.title": {
+    "message": "Mark applicant as withdrawn",
+    "description": "Dialog title for marking an applicant as withdrawn."
+  },
+  "m47.withdraw.confirm": {
+    "message": "Mark this applicant as withdrawn from this role?",
+    "description": "Confirmation text for marking an applicant as withdrawn."
+  },
+  "m47.withdraw.submit": {
+    "message": "Mark withdrawn",
+    "description": "Confirm button inside the withdraw applicant dialog."
+  },
+  "m47.screening.accept": {
+    "message": "Accept",
+    "description": "Button to accept a pending AI CV screening suggestion."
+  },
+  "m47.screening.override": {
+    "message": "Override",
+    "description": "Button to override a pending AI CV screening suggestion."
+  },
+  "m47.screening.acceptTitle": {
+    "message": "Accept AI suggestion",
+    "description": "Dialog title for accepting an AI CV screening suggestion."
+  },
+  "m47.screening.acceptConfirm": {
+    "message": "Record that you accept this AI CV screening suggestion. The applicant's stage does not change.",
+    "description": "Confirmation text when accepting an AI CV screening suggestion."
+  },
+  "m47.screening.overrideTitle": {
+    "message": "Override AI suggestion",
+    "description": "Dialog title for overriding an AI CV screening suggestion."
+  },
+  "m47.screening.overrideConfirm": {
+    "message": "Record that you override this AI CV screening suggestion. The applicant's stage does not change.",
+    "description": "Confirmation text when overriding an AI CV screening suggestion."
+  },
+  "m47.screening.accepted": {
+    "message": "AI suggestion accepted. The applicant's stage did not change.",
+    "description": "Polite status announcement after accepting an AI CV screening suggestion."
+  },
+  "m47.screening.overridden": {
+    "message": "AI suggestion overridden. The applicant's stage did not change.",
+    "description": "Polite status announcement after overriding an AI CV screening suggestion."
+  },
+  "m47.screening.conflict": {
+    "message": "This AI suggestion has already been decided. Refresh to see the decision.",
+    "description": "Error shown when deciding an AI CV screening suggestion returns 409 conflict."
+  },
+  "m47.offer.send": {
+    "message": "Send offer",
+    "description": "Button to send a draft employment offer."
+  },
+  "m47.offer.recordAccepted": {
+    "message": "Record accepted",
+    "description": "Button to record that a sent offer was accepted."
+  },
+  "m47.offer.recordDeclined": {
+    "message": "Record declined",
+    "description": "Button to record that a sent offer was declined."
+  },
+  "m47.offer.withdraw": {
+    "message": "Withdraw offer",
+    "description": "Button to open the confirmation dialog to withdraw a sent offer."
+  },
+  "m47.offer.withdrawTitle": {
+    "message": "Withdraw offer",
+    "description": "Dialog title for withdrawing a sent employment offer."
+  },
+  "m47.offer.withdrawConfirm": {
+    "message": "Withdraw this sent offer? A withdrawn offer cannot be accepted.",
+    "description": "Confirmation text for withdrawing a sent employment offer."
+  },
+  "m47.offer.withdrawSubmit": {
+    "message": "Withdraw offer",
+    "description": "Confirm button inside the withdraw offer dialog."
+  },
+  "m47.offer.sent": {
+    "message": "Offer sent.",
+    "description": "Polite status announcement after sending an offer."
+  },
+  "m47.offer.accepted": {
+    "message": "Offer response recorded as accepted.",
+    "description": "Polite status announcement after recording an offer as accepted."
+  },
+  "m47.offer.declined": {
+    "message": "Offer response recorded as declined.",
+    "description": "Polite status announcement after recording an offer as declined."
+  },
+  "m47.offer.withdrawn": {
+    "message": "Offer withdrawn.",
+    "description": "Polite status announcement after withdrawing an offer."
+  },
+  "m47.offer.conflict": {
+    "message": "This offer's status has already changed. Refresh and check its status.",
+    "description": "Error shown when changing an offer returns 409 conflict."
+  },
+  "m47.interview.recordOutcome": {
+    "message": "Record outcome",
+    "description": "Button to open the dialog to record the outcome of a scheduled interview."
+  },
+  "m47.interview.outcomeTitle": {
+    "message": "Record interview outcome",
+    "description": "Dialog title for recording an interview outcome."
+  },
+  "m47.interview.outcomeDescription": {
+    "message": "Choose the outcome for this interview.",
+    "description": "Dialog description for recording an interview outcome."
+  },
+  "m47.interview.outcomeStatus": {
+    "message": "Outcome",
+    "description": "Label of the interview outcome status select field."
+  },
+  "m47.interview.recommendationField": {
+    "message": "Recommendation",
+    "description": "Label of the panel recommendation select field when an interview is done."
+  },
+  "m47.interview.recommendationPlaceholder": {
+    "message": "Choose a recommendation",
+    "description": "Placeholder option of the interview recommendation select field."
+  },
+  "m47.interview.recommendationRequired": {
+    "message": "Choose a recommendation for a completed interview.",
+    "description": "Validation error when submitting a done interview without a recommendation."
+  },
+  "m47.interview.outcomeSubmit": {
+    "message": "Save outcome",
+    "description": "Submit button inside the record interview outcome dialog."
+  },
+  "m47.interview.recorded": {
+    "message": "Interview outcome recorded.",
+    "description": "Polite status announcement after recording an interview outcome."
+  },
+  "m47.interview.conflict": {
+    "message": "This interview's outcome has already been recorded. Refresh to see it.",
+    "description": "Error shown when recording an interview outcome returns 409 conflict."
+  },
   "m48.permission.payrollRead": {
     "message": "View payroll",
     "description": "Permission description: View payroll runs and salary details."

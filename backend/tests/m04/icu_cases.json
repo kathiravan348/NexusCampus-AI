@@ -496,6 +496,14 @@
     "valid": true
   },
   {
+    "text": "AI suggestion accepted. The applicant's stage did not change.",
+    "valid": true
+  },
+  {
+    "text": "AI suggestion overridden. The applicant's stage did not change.",
+    "valid": true
+  },
+  {
     "text": "AI suggestion — a person decides",
     "valid": true
   },
@@ -609,6 +617,22 @@
   },
   {
     "text": "AI सुझाव",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव बदला गया। आवेदक का चरण नहीं बदला।",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव बदलें",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव स्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव स्वीकार किया गया। आवेदक का चरण नहीं बदला।",
     "valid": true
   },
   {
@@ -732,7 +756,23 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை ஏற்கப்பட்டது. விண்ணப்பதாரரின் நிலை மாறவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரை மாற்றப்பட்டது. விண்ணப்பதாரரின் நிலை மாறவில்லை.",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — ஒருவர் முடிவு செய்கிறார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரையை ஏற்றுக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரையை மாற்று",
     "valid": true
   },
   {
@@ -837,6 +877,14 @@
   },
   {
     "text": "Academics",
+    "valid": true
+  },
+  {
+    "text": "Accept",
+    "valid": true
+  },
+  {
+    "text": "Accept AI suggestion",
     "valid": true
   },
   {
@@ -1325,6 +1373,18 @@
   },
   {
     "text": "Anyone",
+    "valid": true
+  },
+  {
+    "text": "Applicant marked as rejected.",
+    "valid": true
+  },
+  {
+    "text": "Applicant marked as withdrawn.",
+    "valid": true
+  },
+  {
+    "text": "Applicant stage updated.",
     "valid": true
   },
   {
@@ -2212,6 +2272,10 @@
     "valid": true
   },
   {
+    "text": "Check your selection and try again.",
+    "valid": true
+  },
+  {
     "text": "Check your updates and open your timetable, attendance, report cards, documents and messages.",
     "valid": true
   },
@@ -2364,6 +2428,26 @@
     "valid": true
   },
   {
+    "text": "Choose a reason",
+    "valid": true
+  },
+  {
+    "text": "Choose a reason to mark this applicant as rejected.",
+    "valid": true
+  },
+  {
+    "text": "Choose a recommendation",
+    "valid": true
+  },
+  {
+    "text": "Choose a recommendation for a completed interview.",
+    "valid": true
+  },
+  {
+    "text": "Choose a rejection reason.",
+    "valid": true
+  },
+  {
     "text": "Choose a score for each rubric criterion.",
     "valid": true
   },
@@ -2433,6 +2517,10 @@
   },
   {
     "text": "Choose the nappy state.",
+    "valid": true
+  },
+  {
+    "text": "Choose the outcome for this interview.",
     "valid": true
   },
   {
@@ -2520,6 +2608,10 @@
     "valid": true
   },
   {
+    "text": "Close job post",
+    "valid": true
+  },
+  {
     "text": "Close menu",
     "valid": true
   },
@@ -2529,6 +2621,10 @@
   },
   {
     "text": "Close this doubt? No more answers can be added.",
+    "valid": true
+  },
+  {
+    "text": "Close this job post to stop accepting new applications?",
     "valid": true
   },
   {
@@ -2681,6 +2777,10 @@
   },
   {
     "text": "Connect to load more",
+    "valid": true
+  },
+  {
+    "text": "Connect to make changes",
     "valid": true
   },
   {
@@ -5092,6 +5192,10 @@
     "valid": true
   },
   {
+    "text": "Interview outcome recorded.",
+    "valid": true
+  },
+  {
     "text": "Interviews",
     "valid": true
   },
@@ -5241,6 +5345,14 @@
   },
   {
     "text": "JSON கோப்பைப் பதிவேற்றவும் அல்லது கீழே JSON ஐ ஒட்டவும், வேறுபாட்டை முன்னோட்டமிடவும், பின்னர் {locale} க்குச் சரியான மாற்றங்களைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "Job post closed.",
+    "valid": true
+  },
+  {
+    "text": "Job post published.",
     "valid": true
   },
   {
@@ -5892,6 +6004,10 @@
     "valid": true
   },
   {
+    "text": "Mark applicant as withdrawn",
+    "valid": true
+  },
+  {
     "text": "Mark as checked",
     "valid": true
   },
@@ -5916,11 +6032,19 @@
     "valid": true
   },
   {
+    "text": "Mark this applicant as withdrawn from this role?",
+    "valid": true
+  },
+  {
     "text": "Mark this learner's identity as not verified? This decision cannot be undone.",
     "valid": true
   },
   {
     "text": "Mark this learner's identity as verified? This decision cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Mark withdrawn",
     "valid": true
   },
   {
@@ -6229,6 +6353,10 @@
   },
   {
     "text": "Move down",
+    "valid": true
+  },
+  {
+    "text": "Move to {stage}",
     "valid": true
   },
   {
@@ -7532,6 +7660,22 @@
     "valid": true
   },
   {
+    "text": "Offer response recorded as accepted.",
+    "valid": true
+  },
+  {
+    "text": "Offer response recorded as declined.",
+    "valid": true
+  },
+  {
+    "text": "Offer sent.",
+    "valid": true
+  },
+  {
+    "text": "Offer withdrawn.",
+    "valid": true
+  },
+  {
     "text": "Offered",
     "valid": true
   },
@@ -7861,6 +8005,14 @@
   },
   {
     "text": "Overridden only",
+    "valid": true
+  },
+  {
+    "text": "Override",
+    "valid": true
+  },
+  {
+    "text": "Override AI suggestion",
     "valid": true
   },
   {
@@ -8512,6 +8664,10 @@
     "valid": true
   },
   {
+    "text": "Publish job post",
+    "valid": true
+  },
+  {
     "text": "Publish notices",
     "valid": true
   },
@@ -8521,6 +8677,10 @@
   },
   {
     "text": "Publish report cards",
+    "valid": true
+  },
+  {
+    "text": "Publish this job post so applicants can apply?",
     "valid": true
   },
   {
@@ -8728,6 +8888,10 @@
     "valid": true
   },
   {
+    "text": "Recommendation",
+    "valid": true
+  },
+  {
     "text": "Recommendation: {value}",
     "valid": true
   },
@@ -8744,6 +8908,10 @@
     "valid": true
   },
   {
+    "text": "Record accepted",
+    "valid": true
+  },
+  {
     "text": "Record an entry",
     "valid": true
   },
@@ -8756,11 +8924,23 @@
     "valid": true
   },
   {
+    "text": "Record declined",
+    "valid": true
+  },
+  {
     "text": "Record goal progress",
     "valid": true
   },
   {
+    "text": "Record interview outcome",
+    "valid": true
+  },
+  {
     "text": "Record lab and workshop activity",
+    "valid": true
+  },
+  {
+    "text": "Record outcome",
     "valid": true
   },
   {
@@ -8785,6 +8965,14 @@
   },
   {
     "text": "Record stock counts",
+    "valid": true
+  },
+  {
+    "text": "Record that you accept this AI CV screening suggestion. The applicant's stage does not change.",
+    "valid": true
+  },
+  {
+    "text": "Record that you override this AI CV screening suggestion. The applicant's stage does not change.",
     "valid": true
   },
   {
@@ -8892,6 +9080,10 @@
     "valid": true
   },
   {
+    "text": "Reject applicant",
+    "valid": true
+  },
+  {
     "text": "Reject request",
     "valid": true
   },
@@ -8905,6 +9097,10 @@
   },
   {
     "text": "Rejected rows",
+    "valid": true
+  },
+  {
+    "text": "Rejection reason",
     "valid": true
   },
   {
@@ -9516,6 +9712,10 @@
     "valid": true
   },
   {
+    "text": "Save outcome",
+    "valid": true
+  },
+  {
     "text": "Save progress",
     "valid": true
   },
@@ -9845,6 +10045,10 @@
   },
   {
     "text": "Send notifications",
+    "valid": true
+  },
+  {
+    "text": "Send offer",
     "valid": true
   },
   {
@@ -11008,6 +11212,10 @@
     "valid": true
   },
   {
+    "text": "This AI suggestion has already been decided. Refresh to see the decision.",
+    "valid": true
+  },
+  {
     "text": "This address does not match any page. Check the link or go back to home.",
     "valid": true
   },
@@ -11021,6 +11229,10 @@
   },
   {
     "text": "This answer is already checked.",
+    "valid": true
+  },
+  {
+    "text": "This applicant's stage cannot be changed that way. Refresh and check the current stage.",
     "valid": true
   },
   {
@@ -11112,6 +11324,10 @@
     "valid": true
   },
   {
+    "text": "This interview's outcome has already been recorded. Refresh to see it.",
+    "valid": true
+  },
+  {
     "text": "This is exactly what Nexus support receives if you approve it. Personal data has been removed. Nothing leaves your install until you approve, and neither choice can be undone.",
     "valid": true
   },
@@ -11132,11 +11348,23 @@
     "valid": true
   },
   {
+    "text": "This job post has already changed. Refresh and check its status.",
+    "valid": true
+  },
+  {
+    "text": "This job post was drafted by AI. Publish it as written?",
+    "valid": true
+  },
+  {
     "text": "This learner record does not exist or is outside your access.",
     "valid": true
   },
   {
     "text": "This loan changed. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This offer's status has already changed. Refresh and check its status.",
     "valid": true
   },
   {
@@ -12296,7 +12524,19 @@
     "valid": true
   },
   {
+    "text": "Withdraw applicant",
+    "valid": true
+  },
+  {
+    "text": "Withdraw offer",
+    "valid": true
+  },
+  {
     "text": "Withdraw this report card from family view? This is the final status.",
+    "valid": true
+  },
+  {
+    "text": "Withdraw this sent offer? A withdrawn offer cannot be accepted.",
     "valid": true
   },
   {
@@ -12469,6 +12709,10 @@
   },
   {
     "text": "You do not have permission for this action.",
+    "valid": true
+  },
+  {
+    "text": "You do not have permission to make this change.",
     "valid": true
   },
   {
@@ -14348,6 +14592,14 @@
     "valid": true
   },
   {
+    "text": "{stage} चरण में ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "{stage} நிலைக்கு நகர்த்து",
+    "valid": true
+  },
+  {
     "text": "{startHour, number, ::integer-width/*00}:{startMinute, number, ::integer-width/*00}–{endHour, number, ::integer-width/*00}:{endMinute, number, ::integer-width/*00}",
     "valid": true
   },
@@ -14992,6 +15244,10 @@
     "valid": true
   },
   {
+    "text": "अनुशंसा",
+    "valid": true
+  },
+  {
     "text": "अनुशंसा: {value}",
     "valid": true
   },
@@ -15025,6 +15281,10 @@
   },
   {
     "text": "अपना उत्तर लिखें…",
+    "valid": true
+  },
+  {
+    "text": "अपना चयन जाँचें और फिर से प्रयास करें।",
     "valid": true
   },
   {
@@ -15628,7 +15888,19 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृत दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति का कारण",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति का कारण चुनें।",
     "valid": true
   },
   {
@@ -16160,7 +16432,27 @@
     "valid": true
   },
   {
+    "text": "आवेदक का चरण अद्यतन हो गया।",
+    "valid": true
+  },
+  {
     "text": "आवेदक की छँटनी का निर्णय लें",
+    "valid": true
+  },
+  {
+    "text": "आवेदक को अस्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "आवेदक को अस्वीकृत चिह्नित किया गया।",
+    "valid": true
+  },
+  {
+    "text": "आवेदक को वापस लिया गया चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "आवेदक को वापस लिया गया चिह्नित किया गया।",
     "valid": true
   },
   {
@@ -16192,6 +16484,10 @@
     "valid": true
   },
   {
+    "text": "आवेदन वापस लें",
+    "valid": true
+  },
+  {
     "text": "आहार संबंधी",
     "valid": true
   },
@@ -16212,6 +16508,10 @@
     "valid": true
   },
   {
+    "text": "इस AI सुझाव पर पहले ही निर्णय लिया जा चुका है। निर्णय देखने के लिए पृष्ठ ताज़ा करें।",
+    "valid": true
+  },
+  {
     "text": "इस अंक की समीक्षा पहले ही हो चुकी है।",
     "valid": true
   },
@@ -16229,6 +16529,14 @@
   },
   {
     "text": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
+    "valid": true
+  },
+  {
+    "text": "इस आवेदक का चरण इस तरह नहीं बदला जा सकता। पृष्ठ ताज़ा कर वर्तमान चरण जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "इस आवेदक को अस्वीकृत चिह्नित करने के लिए एक कारण चुनें।",
     "valid": true
   },
   {
@@ -16332,6 +16640,10 @@
     "valid": true
   },
   {
+    "text": "इस नौकरी के विज्ञापन की स्थिति पहले ही बदल चुकी है। पृष्ठ ताज़ा कर स्थिति जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस पंक्ति में सत्यापन समस्या है।",
     "valid": true
   },
@@ -16357,6 +16669,10 @@
   },
   {
     "text": "इस प्रश्नपत्र के लिए पहले से आवंटित सीटों की जगह नई सीटें आवंटित होंगी।",
+    "valid": true
+  },
+  {
+    "text": "इस प्रस्ताव की स्थिति पहले ही बदल चुकी है। पृष्ठ ताज़ा कर स्थिति जाँचें।",
     "valid": true
   },
   {
@@ -16533,6 +16849,14 @@
   },
   {
     "text": "इस सहयोगी से बिक्री",
+    "valid": true
+  },
+  {
+    "text": "इस साक्षात्कार का परिणाम चुनें।",
+    "valid": true
+  },
+  {
+    "text": "इस साक्षात्कार का परिणाम पहले ही दर्ज किया जा चुका है। इसे देखने के लिए पृष्ठ ताज़ा करें।",
     "valid": true
   },
   {
@@ -16900,7 +17224,15 @@
     "valid": true
   },
   {
+    "text": "एक अनुशंसा चुनें",
+    "valid": true
+  },
+  {
     "text": "एक और जारी करें",
+    "valid": true
+  },
+  {
+    "text": "एक कारण चुनें",
     "valid": true
   },
   {
@@ -18124,7 +18456,15 @@
     "valid": true
   },
   {
+    "text": "क्या इस आवेदक को इस पद से वापस लिया गया चिह्नित करें?",
+    "valid": true
+  },
+  {
     "text": "क्या इस उत्पाद को बिक्री से हटाएँ? मौजूदा खरीदारों की पहुँच बनी रहेगी।",
+    "valid": true
+  },
+  {
+    "text": "क्या इस नौकरी के विज्ञापन को प्रकाशित करें ताकि आवेदक आवेदन कर सकें?",
     "valid": true
   },
   {
@@ -18149,6 +18489,10 @@
   },
   {
     "text": "क्या यह प्रति अभी वापस लें?",
+    "valid": true
+  },
+  {
+    "text": "क्या यह भेजा गया प्रस्ताव वापस लें? वापस लिया गया प्रस्ताव स्वीकार नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -19392,6 +19736,14 @@
     "valid": true
   },
   {
+    "text": "दर्ज करें कि आप यह AI CV छँटनी सुझाव बदलते हैं। आवेदक का चरण नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "दर्ज करें कि आप यह AI CV छँटनी सुझाव स्वीकार करते हैं। आवेदक का चरण नहीं बदलेगा।",
+    "valid": true
+  },
+  {
     "text": "दर्ज किए गए CSV और Excel आयात कार्य यहाँ दिखाई देंगे।",
     "valid": true
   },
@@ -19641,6 +19993,10 @@
   },
   {
     "text": "नई भूमिका",
+    "valid": true
+  },
+  {
+    "text": "नए आवेदन रोककर इस नौकरी के विज्ञापन को बंद करें?",
     "valid": true
   },
   {
@@ -19904,6 +20260,22 @@
     "valid": true
   },
   {
+    "text": "नौकरी का विज्ञापन प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "नौकरी का विज्ञापन प्रकाशित हो गया।",
+    "valid": true
+  },
+  {
+    "text": "नौकरी का विज्ञापन बंद करें",
+    "valid": true
+  },
+  {
+    "text": "नौकरी का विज्ञापन बंद हो गया।",
+    "valid": true
+  },
+  {
     "text": "नौकरी के विज्ञापन",
     "valid": true
   },
@@ -20032,7 +20404,15 @@
     "valid": true
   },
   {
+    "text": "परिणाम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "परिणाम लंबित",
+    "valid": true
+  },
+  {
+    "text": "परिणाम सहेजें",
     "valid": true
   },
   {
@@ -20716,6 +21096,10 @@
     "valid": true
   },
   {
+    "text": "पूर्ण साक्षात्कार के लिए एक अनुशंसा चुनें।",
+    "valid": true
+  },
+  {
     "text": "पूर्णता आवश्यक नहीं",
     "valid": true
   },
@@ -21276,7 +21660,31 @@
     "valid": true
   },
   {
+    "text": "प्रस्ताव का उत्तर अस्वीकृत के रूप में दर्ज किया गया।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव का उत्तर स्वीकृत के रूप में दर्ज किया गया।",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव दिया गया",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव भेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव भेजें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव वापस लिया गया।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव वापस लें",
     "valid": true
   },
   {
@@ -21637,6 +22045,10 @@
   },
   {
     "text": "बदलाव",
+    "valid": true
+  },
+  {
+    "text": "बदलाव करने के लिए इंटरनेट से जुड़ें",
     "valid": true
   },
   {
@@ -22464,6 +22876,10 @@
     "valid": true
   },
   {
+    "text": "यह अभिलेख नहीं मिला। पृष्ठ ताज़ा करें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह अवधि",
     "valid": true
   },
@@ -22561,6 +22977,10 @@
   },
   {
     "text": "यह निर्यात तैयार नहीं हो सका। नया निर्यात अनुरोध करें।",
+    "valid": true
+  },
+  {
+    "text": "यह नौकरी का विज्ञापन AI द्वारा प्रारूपित है। क्या इसे इसी रूप में प्रकाशित करें?",
     "valid": true
   },
   {
@@ -23260,6 +23680,10 @@
     "valid": true
   },
   {
+    "text": "वापस लिया चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "वापस ली गई",
     "valid": true
   },
@@ -23313,6 +23737,14 @@
   },
   {
     "text": "विकासशील",
+    "valid": true
+  },
+  {
+    "text": "विज्ञापन प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "विज्ञापन बंद करें",
     "valid": true
   },
   {
@@ -24900,6 +25332,14 @@
     "valid": true
   },
   {
+    "text": "साक्षात्कार का परिणाम दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "साक्षात्कार का परिणाम दर्ज किया गया।",
+    "valid": true
+  },
+  {
     "text": "साक्ष्यों की संख्या {count}",
     "valid": true
   },
@@ -25448,6 +25888,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "स्वीकार नहीं",
     "valid": true
   },
@@ -25469,6 +25913,10 @@
   },
   {
     "text": "स्वीकृत करें…",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत दर्ज करें",
     "valid": true
   },
   {
@@ -25912,6 +26360,10 @@
     "valid": true
   },
   {
+    "text": "அனுப்பப்பட்ட இந்தப் பணி வாய்ப்பைத் திரும்பப் பெறவா? திரும்பப் பெற்ற வாய்ப்பை ஏற்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "அனுப்பப்பட்டது",
     "valid": true
   },
@@ -26197,6 +26649,10 @@
   },
   {
     "text": "அறிவிப்பை மூடு",
+    "valid": true
+  },
+  {
+    "text": "அறிவிப்பை வெளியிடு",
     "valid": true
   },
   {
@@ -26840,6 +27296,18 @@
     "valid": true
   },
   {
+    "text": "இந்த AI சுயவிவரப் பரிசீலனைப் பரிந்துரையை ஏற்பதைப் பதிவு செய்க. விண்ணப்பதாரரின் நிலை மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த AI சுயவிவரப் பரிசீலனைப் பரிந்துரையை மாற்றுவதைப் பதிவு செய்க. விண்ணப்பதாரரின் நிலை மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த AI பரிந்துரைக்கு ஏற்கனவே முடிவு எடுக்கப்பட்டுவிட்டது. முடிவைப் பார்க்க புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அனுமதியின் கீழ் எதுவும் செய்யப்படவில்லை.",
     "valid": true
   },
@@ -27040,6 +27508,14 @@
     "valid": true
   },
   {
+    "text": "இந்த நேர்காணலின் முடிவு ஏற்கனவே பதிவு செய்யப்பட்டுவிட்டது. அதைப் பார்க்க புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நேர்காணலுக்கான முடிவைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மதிப்பீடு ஏன்",
     "valid": true
   },
@@ -27145,6 +27621,22 @@
   },
   {
     "text": "இந்த விசாரணை இணைப்பு செயலில் உள்ள சேர்க்கைப் படிவத்துடன் பொருந்தவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த விண்ணப்பதாரரின் நிலையை இவ்வாறு மாற்ற முடியாது. புதுப்பித்து தற்போதைய நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த விண்ணப்பதாரரை நிராகரிக்க ஒரு காரணத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு AI ஆல் வரையப்பட்டது. எழுதப்பட்டவாறு வெளியிடவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு ஏற்கனவே மாறிவிட்டது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -27412,11 +27904,19 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பணி வாய்ப்பின் நிலை ஏற்கனவே மாறிவிட்டது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பணிக்கு இன்னும் நெடுவரிசை இணைப்புகள் சேமிக்கப்படவில்லை.",
     "valid": true
   },
   {
     "text": "இந்தப் பணிக்குச் சரிபார்ப்புச் சிக்கல்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதவியிலிருந்து விண்ணப்பதாரர் திரும்பப் பெற்றதாகக் குறிக்கவா?",
     "valid": true
   },
   {
@@ -28176,6 +28676,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் தேர்வைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் தொகுதிகள்",
     "valid": true
   },
@@ -28836,6 +29340,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கப்பட்டதாகப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "ஏற்கப்பட்டது",
     "valid": true
   },
@@ -28849,6 +29357,10 @@
   },
   {
     "text": "ஏற்றுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுக்கொள்",
     "valid": true
   },
   {
@@ -29016,6 +29528,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு காரணத்தைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "ஒரு தலைப்பைக் கண்டறிந்து, எந்தப் படிகள் அலமாரியில் உள்ளன என்று பார்த்து, உங்கள் இரவல்களைப் பின்தொடருங்கள்.",
     "valid": true
   },
@@ -29025,6 +29541,10 @@
   },
   {
     "text": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பரிந்துரையைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -31888,6 +32408,10 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெற்றதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெற்றார்",
     "valid": true
   },
@@ -32632,11 +33156,23 @@
     "valid": true
   },
   {
+    "text": "நிராகரிக்கப்பட்டதாகப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "நிராகரிக்கப்பட்டது",
     "valid": true
   },
   {
     "text": "நிராகரிக்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்புக் காரணத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்புக் காரணம்",
     "valid": true
   },
   {
@@ -33136,6 +33672,14 @@
     "valid": true
   },
   {
+    "text": "நேர்காணல் முடிவு பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "நேர்காணல் முடிவைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "நேர்காணல்கள்",
     "valid": true
   },
@@ -33436,7 +33980,31 @@
     "valid": true
   },
   {
+    "text": "பணி வாய்ப்பு அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்பு திரும்பப் பெறப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்பு பதில் ஏற்கப்பட்டதாகப் பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்பு பதில் நிராகரிக்கப்பட்டதாகப் பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பணி வாய்ப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்பை அனுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்பைத் திரும்பப் பெறு",
     "valid": true
   },
   {
@@ -34512,6 +35080,10 @@
     "valid": true
   },
   {
+    "text": "புதிய விண்ணப்பங்களை நிறுத்த இந்த வேலை வாய்ப்பு அறிவிப்பை மூடவா?",
+    "valid": true
+  },
+  {
     "text": "புதியது",
     "valid": true
   },
@@ -35120,6 +35692,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றங்களைச் செய்ய இணையத்துடன் இணைக்கவும்",
+    "valid": true
+  },
+  {
     "text": "மாற்றங்களைச் சேமி",
     "valid": true
   },
@@ -35324,6 +35900,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த நேர்காணலுக்கு ஒரு பரிந்துரையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முடிந்த பிறகு",
     "valid": true
   },
@@ -35413,6 +35993,10 @@
   },
   {
     "text": "முடிவைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "முடிவைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -36484,11 +37068,31 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பதாரரின் நிலை புதுப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பதாரரின் முதற்கட்டத் தேர்வு முடிவை எடு",
     "valid": true
   },
   {
+    "text": "விண்ணப்பதாரரை நிராகரி",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரரைத் திரும்பப் பெற்றதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பதாரரைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர் திரும்பப் பெற்றதாகக் குறிக்கப்பட்டார்.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர் நிராகரிக்கப்பட்டதாகக் குறிக்கப்பட்டார்.",
     "valid": true
   },
   {
@@ -36505,6 +37109,14 @@
   },
   {
     "text": "விண்ணப்பதாரர்கள் காட்டப்படுகிறார்கள்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர்கள் விண்ணப்பிக்க இந்த வேலை வாய்ப்பு அறிவிப்பை வெளியிடவா?",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பத்தைத் திரும்பப் பெறு",
     "valid": true
   },
   {
@@ -36784,7 +37396,23 @@
     "valid": true
   },
   {
+    "text": "வேலை வாய்ப்பு அறிவிப்பு மூடப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "வேலை வாய்ப்பு அறிவிப்பு வெளியிடப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "வேலை வாய்ப்பு அறிவிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "வேலை வாய்ப்பு அறிவிப்பை மூடு",
+    "valid": true
+  },
+  {
+    "text": "வேலை வாய்ப்பு அறிவிப்பை வெளியிடு",
     "valid": true
   },
   {
