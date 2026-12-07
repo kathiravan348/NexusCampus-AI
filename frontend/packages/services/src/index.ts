@@ -117,6 +117,7 @@ export * from "./modules/m43";
 export * from "./modules/m44";
 export * from "./modules/m45";
 export * from "./modules/m46";
+export * from "./modules/m47";
 export * from "./modules/m83";
 export * from "./modules/m84";
 export * from "./modules/m91";
