@@ -76,3 +76,4 @@ export * from "./governance";
 export * from "./policies";
 export * from "./research";
 export * from "./research-outputs";
+export * from "./accreditation";
