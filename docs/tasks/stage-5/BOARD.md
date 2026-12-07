@@ -34,7 +34,7 @@
 | NEX-395 | Contracts (M90): policy library, policy versions, mandatory acknowledgements — split from NEX-361 | B | done | Gemini | 361 |
 | NEX-362 | Contracts (M71): research projects, grants and budget lines | B | done | Codex | 349 |
 | NEX-396 | Contracts (M71): publications, ethics approvals — split from NEX-362 | B | done | Codex | 362 |
-| NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | ready-for-review | Gemini | 361 |
+| NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | done | Gemini | 361 |
 | NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | planned | → Codex | 349–363, 388 |
 | NEX-365 | Fixtures (M47): positions, staff employment, onboarding, recruitment for the 5 demo tenants — split D148 | B | planned | → Gemini | 349, 388, 364 |
 | NEX-397 | Fixtures (M49, M48): shifts, clock events, attendance, leave; rule packs, salary structures, pay runs, payslips, filings — split from NEX-365 | B | draft | — | 350, 351, 365 |
