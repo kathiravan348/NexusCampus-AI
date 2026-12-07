@@ -298,6 +298,15 @@ function createDb() {
     policies: clone(F.POLICIES),
     policyVersions: clone(F.POLICY_VERSIONS),
     policyAcknowledgements: clone(F.POLICY_ACKNOWLEDGEMENTS),
+    researchProjects: clone(F.RESEARCH_PROJECTS),
+    researchGrants: clone(F.RESEARCH_GRANTS),
+    researchBudgetLines: clone(F.RESEARCH_BUDGET_LINES),
+    researchPublications: clone(F.RESEARCH_PUBLICATIONS),
+    researchEthicsApprovals: clone(F.RESEARCH_ETHICS_APPROVALS),
+    accreditationFrameworks: clone(F.ACCREDITATION_FRAMEWORKS),
+    accreditationCriteria: clone(F.ACCREDITATION_CRITERIA),
+    accreditationEvidenceLinks: clone(F.ACCREDITATION_EVIDENCE_LINKS),
+    accreditationSelfStudyReports: clone(F.ACCREDITATION_SELF_STUDY_REPORTS),
   };
 }
 
