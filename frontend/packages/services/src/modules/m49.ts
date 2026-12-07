@@ -9,9 +9,17 @@ import {
   StaffClockEventSchema,
   StaffLeaveRequestSchema,
   pageSchema,
+  type LeaveDecisionInput,
+  type StaffClockEvent,
+  type StaffClockEventInput,
+  type StaffLeaveRequest,
+  type StaffLeaveRequestInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { Parser } from "../client";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const ShiftPage = pageSchema(ShiftSchema);
@@ -90,5 +98,101 @@ export function useStaffLeaveRequest(leaveRequestId: string | null) {
     (s) => queryKeys.m49.staffLeaveRequest(s, leaveRequestId),
     (c, signal) => c.get(path, StaffLeaveRequestSchema, undefined, { signal }),
     leaveRequestId !== null,
+  );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+
+const clockPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m49.staffClockEvents(s, null).slice(0, -1),
+  queryKeys.m49.staffAttendanceDays(s, null).slice(0, -1),
+];
+
+const leavePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m49.staffLeaveRequests(s, null).slice(0, -2),
+  queryKeys.m49.leaveBalances(s, null).slice(0, -1),
+];
+
+const decisionPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  ...leavePrefixes(s),
+  queryKeys.m49.staffAttendanceDays(s, null).slice(0, -1),
+];
+
+/** Records a staff clock-in or clock-out event via the L2 outbox (M49, NEX-419). */
+export function useRecordClockEvent() {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+
+  return useOutboxMutation<StaffClockEventInput, StaffClockEvent>({
+    moduleId: "M49",
+    operation: "clock.record",
+    mergeRule: "append-only",
+    send: async (client, body, idempotencyKey) => {
+      const event = await client.send("POST", "/staff-clock-events", body, StaffClockEventSchema, {
+        headers: idempotencyHeaders(idempotencyKey),
+      });
+      if (scope) {
+        await Promise.all(
+          clockPrefixes(scope).map((queryKey) => qc.invalidateQueries({ queryKey })),
+        );
+      }
+      return event;
+    },
+  });
+}
+
+/** M49 leave writes (NEX-419, D164): online only (L1), a new `Idempotency-Key` per call. */
+function useM49LeaveWrite<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+  invalidateKeys: (scope: KeyScope) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await client.send("POST", path(input), body(input), schema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all(
+        invalidateKeys(scope).map((queryKey) => qc.invalidateQueries({ queryKey })),
+      );
+      return result;
+    },
+  });
+}
+
+export function useApplyLeave() {
+  return useM49LeaveWrite<StaffLeaveRequestInput, StaffLeaveRequest>(
+    () => "/staff-leave-requests",
+    (input) => input,
+    StaffLeaveRequestSchema,
+    leavePrefixes,
+  );
+}
+
+export function useCancelLeave() {
+  return useM49LeaveWrite<{ leaveRequestId: string }, StaffLeaveRequest>(
+    ({ leaveRequestId }) => `/staff-leave-requests/${enc(leaveRequestId)}/cancel`,
+    noBody,
+    StaffLeaveRequestSchema,
+    leavePrefixes,
+  );
+}
+
+export function useDecideLeave() {
+  return useM49LeaveWrite<{ leaveRequestId: string; input: LeaveDecisionInput }, StaffLeaveRequest>(
+    ({ leaveRequestId }) => `/staff-leave-requests/${enc(leaveRequestId)}/decision`,
+    ({ input }) => input,
+    StaffLeaveRequestSchema,
+    decisionPrefixes,
   );
 }

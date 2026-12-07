@@ -260,3 +260,15 @@ export const StaffLeaveRequestSchema = StaffLeaveRequestFieldsSchema.extend({
   })
   .refine(timestampsInOrder, timestampIssue);
 export type StaffLeaveRequest = z.infer<typeof StaffLeaveRequestSchema>;
+
+export const LeaveDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["approved", "rejected"]),
+    /** Personal data. Never log it. Seal it at build (V-2, V-7). */
+    note: z.string().trim().min(1).max(500).nullable(),
+  })
+  .refine((input) => input.decision !== "rejected" || input.note !== null, {
+    message: "note is required when decision is rejected",
+    path: ["note"],
+  });
+export type LeaveDecisionInput = z.infer<typeof LeaveDecisionInputSchema>;
