@@ -496,6 +496,10 @@
     "valid": true
   },
   {
+    "text": "AI suggestion — a person decides",
+    "valid": true
+  },
+  {
     "text": "AI summaries are switched off for your institution",
     "valid": true
   },
@@ -556,6 +560,10 @@
     "valid": true
   },
   {
+    "text": "AI द्वारा प्रारूपित",
+    "valid": true
+  },
+  {
     "text": "AI द्वारा बनाया गया",
     "valid": true
   },
@@ -601,6 +609,10 @@
   },
   {
     "text": "AI सुझाव",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव — निर्णय एक व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -720,6 +732,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — ஒருவர் முடிவு செய்கிறார்",
+    "valid": true
+  },
+  {
     "text": "AI பார்ப்பதற்கு முன் தனிப்பட்ட தரவு எப்போதும் மறைக்கப்படும்; குழந்தைகளின் AI பயன்பாட்டுக்கு எப்போதும் பாதுகாவலரின் ஒப்புதல் தேவை.",
     "valid": true
   },
@@ -744,6 +760,10 @@
     "valid": true
   },
   {
+    "text": "AI வரைந்தது",
+    "valid": true
+  },
+  {
     "text": "AI வரைவு",
     "valid": true
   },
@@ -753,6 +773,10 @@
   },
   {
     "text": "AI-assisted",
+    "valid": true
+  },
+  {
+    "text": "AI-drafted",
     "valid": true
   },
   {
@@ -1304,6 +1328,14 @@
     "valid": true
   },
   {
+    "text": "Applicants",
+    "valid": true
+  },
+  {
+    "text": "Applicants for {job}",
+    "valid": true
+  },
+  {
     "text": "Application",
     "valid": true
   },
@@ -1313,6 +1345,10 @@
   },
   {
     "text": "Applied",
+    "valid": true
+  },
+  {
+    "text": "Applied {date}",
     "valid": true
   },
   {
@@ -1377,6 +1413,10 @@
   },
   {
     "text": "Approved by",
+    "valid": true
+  },
+  {
+    "text": "Approved positions",
     "valid": true
   },
   {
@@ -1636,6 +1676,10 @@
     "valid": true
   },
   {
+    "text": "Back to applicants",
+    "valid": true
+  },
+  {
     "text": "Back to assignments",
     "valid": true
   },
@@ -1741,6 +1785,14 @@
   },
   {
     "text": "Bell schedules",
+    "valid": true
+  },
+  {
+    "text": "Bias check not passed",
+    "valid": true
+  },
+  {
+    "text": "Bias check passed",
     "valid": true
   },
   {
@@ -1920,6 +1972,18 @@
     "valid": true
   },
   {
+    "text": "CV screening suggestions",
+    "valid": true
+  },
+  {
+    "text": "CV छँटनी सुझाव",
+    "valid": true
+  },
+  {
+    "text": "CV: {fileName} ({size})",
+    "valid": true
+  },
+  {
     "text": "Calculated on {date}",
     "valid": true
   },
@@ -2081,6 +2145,10 @@
   },
   {
     "text": "Channel",
+    "valid": true
+  },
+  {
+    "text": "Channels: {channels}",
     "valid": true
   },
   {
@@ -2476,6 +2544,10 @@
     "valid": true
   },
   {
+    "text": "Closes {date}",
+    "valid": true
+  },
+  {
     "text": "Closes {time}",
     "valid": true
   },
@@ -2544,6 +2616,10 @@
     "valid": true
   },
   {
+    "text": "Completed by {name} on {date}",
+    "valid": true
+  },
+  {
     "text": "Completion certificate",
     "valid": true
   },
@@ -2601,6 +2677,10 @@
   },
   {
     "text": "Conflicts",
+    "valid": true
+  },
+  {
+    "text": "Connect to load more",
     "valid": true
   },
   {
@@ -2669,6 +2749,14 @@
   },
   {
     "text": "Content library could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Contract",
+    "valid": true
+  },
+  {
+    "text": "Contract ended",
     "valid": true
   },
   {
@@ -3124,6 +3212,10 @@
     "valid": true
   },
   {
+    "text": "Decided by {name} on {date}",
+    "valid": true
+  },
+  {
     "text": "Decided by {person} · {time}",
     "valid": true
   },
@@ -3264,6 +3356,10 @@
     "valid": true
   },
   {
+    "text": "Did not pass interview",
+    "valid": true
+  },
+  {
     "text": "Dietary",
     "valid": true
   },
@@ -3285,6 +3381,10 @@
   },
   {
     "text": "Diploma",
+    "valid": true
+  },
+  {
+    "text": "Direct",
     "valid": true
   },
   {
@@ -3648,6 +3748,10 @@
     "valid": true
   },
   {
+    "text": "Email: {email}",
+    "valid": true
+  },
+  {
     "text": "Emails",
     "valid": true
   },
@@ -3669,6 +3773,10 @@
   },
   {
     "text": "Emerging",
+    "valid": true
+  },
+  {
+    "text": "Employee {number}",
     "valid": true
   },
   {
@@ -3953,6 +4061,10 @@
   },
   {
     "text": "Entry type",
+    "valid": true
+  },
+  {
+    "text": "Equipment",
     "valid": true
   },
   {
@@ -4288,6 +4400,10 @@
     "valid": true
   },
   {
+    "text": "Fixed-term",
+    "valid": true
+  },
+  {
     "text": "Flag for review",
     "valid": true
   },
@@ -4401,6 +4517,10 @@
   },
   {
     "text": "From {module}",
+    "valid": true
+  },
+  {
+    "text": "Frozen",
     "valid": true
   },
   {
@@ -4536,6 +4656,14 @@
     "valid": true
   },
   {
+    "text": "HR & recruitment",
+    "valid": true
+  },
+  {
+    "text": "HR and recruitment sections",
+    "valid": true
+  },
+  {
     "text": "Hall",
     "valid": true
   },
@@ -4620,6 +4748,10 @@
     "valid": true
   },
   {
+    "text": "Hide onboarding",
+    "valid": true
+  },
+  {
     "text": "High",
     "valid": true
   },
@@ -4637,6 +4769,18 @@
   },
   {
     "text": "Hints only",
+    "valid": true
+  },
+  {
+    "text": "Hire",
+    "valid": true
+  },
+  {
+    "text": "Hired",
+    "valid": true
+  },
+  {
+    "text": "Hold",
     "valid": true
   },
   {
@@ -4848,6 +4992,10 @@
     "valid": true
   },
   {
+    "text": "Induction",
+    "valid": true
+  },
+  {
     "text": "Info",
     "valid": true
   },
@@ -4937,6 +5085,14 @@
   },
   {
     "text": "Interventions could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Interview",
+    "valid": true
+  },
+  {
+    "text": "Interviews",
     "valid": true
   },
   {
@@ -5088,6 +5244,10 @@
     "valid": true
   },
   {
+    "text": "Job posts",
+    "valid": true
+  },
+  {
     "text": "Job summary",
     "valid": true
   },
@@ -5137,6 +5297,10 @@
   },
   {
     "text": "Keep the server's",
+    "valid": true
+  },
+  {
+    "text": "Keep until {date}",
     "valid": true
   },
   {
@@ -5316,6 +5480,10 @@
     "valid": true
   },
   {
+    "text": "Left",
+    "valid": true
+  },
+  {
     "text": "Left on",
     "valid": true
   },
@@ -5413,6 +5581,10 @@
   },
   {
     "text": "Light",
+    "valid": true
+  },
+  {
+    "text": "Line manager: {name}",
     "valid": true
   },
   {
@@ -5789,6 +5961,10 @@
   },
   {
     "text": "Mastery",
+    "valid": true
+  },
+  {
+    "text": "Match band: {band}",
     "valid": true
   },
   {
@@ -6316,6 +6492,14 @@
     "valid": true
   },
   {
+    "text": "No CV screening suggestions yet",
+    "valid": true
+  },
+  {
+    "text": "No CV uploaded",
+    "valid": true
+  },
+  {
     "text": "No academic calendar found for this institution.",
     "valid": true
   },
@@ -6353,6 +6537,10 @@
   },
   {
     "text": "No answers yet.",
+    "valid": true
+  },
+  {
+    "text": "No applicants yet",
     "valid": true
   },
   {
@@ -6576,6 +6764,10 @@
     "valid": true
   },
   {
+    "text": "No external channels",
+    "valid": true
+  },
+  {
     "text": "No fee heads configured yet.",
     "valid": true
   },
@@ -6644,6 +6836,10 @@
     "valid": true
   },
   {
+    "text": "No interviews yet",
+    "valid": true
+  },
+  {
     "text": "No invoices match",
     "valid": true
   },
@@ -6657,6 +6853,10 @@
   },
   {
     "text": "No items in this module yet.",
+    "valid": true
+  },
+  {
+    "text": "No job posts yet",
     "valid": true
   },
   {
@@ -6784,6 +6984,10 @@
     "valid": true
   },
   {
+    "text": "No onboarding tasks yet",
+    "valid": true
+  },
+  {
     "text": "No online tests match this status",
     "valid": true
   },
@@ -6861,6 +7065,14 @@
   },
   {
     "text": "No portfolios to show.",
+    "valid": true
+  },
+  {
+    "text": "No position assigned",
+    "valid": true
+  },
+  {
+    "text": "No positions yet",
     "valid": true
   },
   {
@@ -6993,6 +7205,10 @@
   },
   {
     "text": "No staff profiles available.",
+    "valid": true
+  },
+  {
+    "text": "No staff records yet",
     "valid": true
   },
   {
@@ -7180,6 +7396,10 @@
     "valid": true
   },
   {
+    "text": "Not qualified",
+    "valid": true
+  },
+  {
     "text": "Not released",
     "valid": true
   },
@@ -7308,6 +7528,10 @@
     "valid": true
   },
   {
+    "text": "Offer",
+    "valid": true
+  },
+  {
     "text": "Offered",
     "valid": true
   },
@@ -7345,6 +7569,18 @@
   },
   {
     "text": "On loan",
+    "valid": true
+  },
+  {
+    "text": "On notice",
+    "valid": true
+  },
+  {
+    "text": "Onboarding",
+    "valid": true
+  },
+  {
+    "text": "Onboarding tasks",
     "valid": true
   },
   {
@@ -7644,6 +7880,10 @@
     "valid": true
   },
   {
+    "text": "Owner: {name}",
+    "valid": true
+  },
+  {
     "text": "PDF exports are not available yet.",
     "valid": true
   },
@@ -7776,6 +8016,14 @@
     "valid": true
   },
   {
+    "text": "Part-time",
+    "valid": true
+  },
+  {
+    "text": "Partial",
+    "valid": true
+  },
+  {
     "text": "Participant",
     "valid": true
   },
@@ -7892,6 +8140,10 @@
     "valid": true
   },
   {
+    "text": "Permanent",
+    "valid": true
+  },
+  {
     "text": "Permissions",
     "valid": true
   },
@@ -7925,6 +8177,10 @@
   },
   {
     "text": "Phone number is not in a valid format.",
+    "valid": true
+  },
+  {
+    "text": "Phone: {phone}",
     "valid": true
   },
   {
@@ -8036,7 +8292,15 @@
     "valid": true
   },
   {
+    "text": "Position filled",
+    "valid": true
+  },
+  {
     "text": "Position {position}",
+    "valid": true
+  },
+  {
+    "text": "Positions",
     "valid": true
   },
   {
@@ -8121,6 +8385,10 @@
   },
   {
     "text": "Priority",
+    "valid": true
+  },
+  {
+    "text": "Probation ends {date}",
     "valid": true
   },
   {
@@ -8424,6 +8692,14 @@
     "valid": true
   },
   {
+    "text": "Reason: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Reasons",
+    "valid": true
+  },
+  {
     "text": "Reasons, strongest first",
     "valid": true
   },
@@ -8449,6 +8725,10 @@
   },
   {
     "text": "Recipient",
+    "valid": true
+  },
+  {
+    "text": "Recommendation: {value}",
     "valid": true
   },
   {
@@ -8544,6 +8824,10 @@
     "valid": true
   },
   {
+    "text": "Recruitment",
+    "valid": true
+  },
+  {
     "text": "Reference",
     "valid": true
   },
@@ -8621,6 +8905,10 @@
   },
   {
     "text": "Rejected rows",
+    "valid": true
+  },
+  {
+    "text": "Rejection reason: {reason}",
     "valid": true
   },
   {
@@ -8780,6 +9068,10 @@
     "valid": true
   },
   {
+    "text": "Resigned",
+    "valid": true
+  },
+  {
     "text": "Resolution",
     "valid": true
   },
@@ -8793,6 +9085,10 @@
   },
   {
     "text": "Resources",
+    "valid": true
+  },
+  {
+    "text": "Responded {date}",
     "valid": true
   },
   {
@@ -8913,6 +9209,10 @@
   },
   {
     "text": "Review rollover runs and learner promotion decisions.",
+    "valid": true
+  },
+  {
+    "text": "Review staff employment records, onboarding checklists, approved positions and recruitment.",
     "valid": true
   },
   {
@@ -9316,6 +9616,10 @@
     "valid": true
   },
   {
+    "text": "Screening",
+    "valid": true
+  },
+  {
     "text": "Scribe",
     "valid": true
   },
@@ -9572,6 +9876,10 @@
     "valid": true
   },
   {
+    "text": "Sent {date}",
+    "valid": true
+  },
+  {
     "text": "Separate domains with commas, for example riverside.example.edu",
     "valid": true
   },
@@ -9677,6 +9985,10 @@
   },
   {
     "text": "Show to family",
+    "valid": true
+  },
+  {
+    "text": "Showing applicants",
     "valid": true
   },
   {
@@ -9844,6 +10156,10 @@
     "valid": true
   },
   {
+    "text": "Staff employment records",
+    "valid": true
+  },
+  {
     "text": "Staff group",
     "valid": true
   },
@@ -9869,6 +10185,14 @@
   },
   {
     "text": "Staff portal could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Staff records",
+    "valid": true
+  },
+  {
+    "text": "Staff records, onboarding, positions and hiring.",
     "valid": true
   },
   {
@@ -9916,6 +10240,10 @@
     "valid": true
   },
   {
+    "text": "Started {date}",
+    "valid": true
+  },
+  {
     "text": "Started {start} · Review {review}",
     "valid": true
   },
@@ -9933,6 +10261,10 @@
   },
   {
     "text": "Starts on",
+    "valid": true
+  },
+  {
+    "text": "Starts {date}",
     "valid": true
   },
   {
@@ -9961,6 +10293,10 @@
   },
   {
     "text": "Strengths",
+    "valid": true
+  },
+  {
+    "text": "Strong",
     "valid": true
   },
   {
@@ -11084,6 +11420,10 @@
     "valid": true
   },
   {
+    "text": "Training",
+    "valid": true
+  },
+  {
     "text": "Transcript",
     "valid": true
   },
@@ -11540,6 +11880,14 @@
     "valid": true
   },
   {
+    "text": "View applicant",
+    "valid": true
+  },
+  {
+    "text": "View applicants",
+    "valid": true
+  },
+  {
     "text": "View archived records",
     "valid": true
   },
@@ -11736,6 +12084,10 @@
     "valid": true
   },
   {
+    "text": "Visiting",
+    "valid": true
+  },
+  {
     "text": "Vocational & technical",
     "valid": true
   },
@@ -11817,6 +12169,10 @@
   },
   {
     "text": "Warnings",
+    "valid": true
+  },
+  {
+    "text": "Weak",
     "valid": true
   },
   {
@@ -13032,6 +13388,10 @@
     "valid": true
   },
   {
+    "text": "{date} को उत्तर मिला",
+    "valid": true
+  },
+  {
     "text": "{date} को खुलेगा",
     "valid": true
   },
@@ -13120,6 +13480,10 @@
     "valid": true
   },
   {
+    "text": "{date} तक सुरक्षित रखें",
+    "valid": true
+  },
+  {
     "text": "{date} से",
     "valid": true
   },
@@ -13176,6 +13540,10 @@
     "valid": true
   },
   {
+    "text": "{date} அன்று பதிலளித்தார்",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று பதிவேற்றப்பட்டது",
     "valid": true
   },
@@ -13225,6 +13593,10 @@
   },
   {
     "text": "{date} வரை மாற்றங்களைத் திரும்பப் பெறலாம்",
+    "valid": true
+  },
+  {
+    "text": "{date} வரை வைத்திருக்கவும்",
     "valid": true
   },
   {
@@ -13300,6 +13672,10 @@
     "valid": true
   },
   {
+    "text": "{filled} of {headcount} filled",
+    "valid": true
+  },
+  {
     "text": "{from} से {until} तक मान्य",
     "valid": true
   },
@@ -13340,6 +13716,14 @@
     "valid": true
   },
   {
+    "text": "{headcount} में से {filled} भरे हुए",
+    "valid": true
+  },
+  {
+    "text": "{headcount} இல் {filled} நிரப்பப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "{hours} hrs",
     "valid": true
   },
@@ -13373,6 +13757,14 @@
   },
   {
     "text": "{institution} இல் நீங்கள் செய்யக்கூடிய அனைத்தும் ஒரே இடத்தில். தொடங்க ஒரு தொகுதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "{job} के आवेदक",
+    "valid": true
+  },
+  {
+    "text": "{job} விண்ணப்பதாரர்கள்",
     "valid": true
   },
   {
@@ -13552,6 +13944,10 @@
     "valid": true
   },
   {
+    "text": "{minutes} நிமிடம்",
+    "valid": true
+  },
+  {
     "text": "{min}–{max} credits per learner",
     "valid": true
   },
@@ -13625,6 +14021,22 @@
   },
   {
     "text": "{name} · {date} · {time}",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा {date} को निर्णय लिया गया",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा {date} को पूर्ण",
+    "valid": true
+  },
+  {
+    "text": "{name} என்பவரால் {date} அன்று முடிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} என்பவரால் {date} அன்று முடிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -14296,6 +14708,10 @@
     "valid": true
   },
   {
+    "text": "अंशकालिक",
+    "valid": true
+  },
+  {
     "text": "अक्षर या अंक से शुरू होने वाला मान्य कोड दर्ज करें।",
     "valid": true
   },
@@ -14372,6 +14788,10 @@
     "valid": true
   },
   {
+    "text": "अतिथि",
+    "valid": true
+  },
+  {
     "text": "अतिभारित",
     "valid": true
   },
@@ -14385,6 +14805,10 @@
   },
   {
     "text": "अतिरिक्त समय: {percent, number, percent}",
+    "valid": true
+  },
+  {
+    "text": "अधिक लोड करने के लिए कनेक्ट करें",
     "valid": true
   },
   {
@@ -14568,6 +14992,10 @@
     "valid": true
   },
   {
+    "text": "अनुशंसा: {value}",
+    "valid": true
+  },
+  {
     "text": "अन्य",
     "valid": true
   },
@@ -14732,6 +15160,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई CV छँटनी सुझाव नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई अधिगम परिणाम उपलब्ध नहीं है।",
     "valid": true
   },
@@ -14752,6 +15184,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई आवेदक नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई आवेदन नहीं है",
     "valid": true
   },
@@ -14764,6 +15200,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई ऑनबोर्डिंग कार्य नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई ऑनलाइन परीक्षा नहीं है",
     "valid": true
   },
@@ -14773,6 +15213,10 @@
   },
   {
     "text": "अभी कोई कक्ष नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई कर्मचारी अभिलेख नहीं",
     "valid": true
   },
   {
@@ -14840,7 +15284,15 @@
     "valid": true
   },
   {
+    "text": "अभी कोई नौकरी का विज्ञापन नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई पंजीकरण विंडो नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई पद नहीं",
     "valid": true
   },
   {
@@ -14885,6 +15337,10 @@
   },
   {
     "text": "अभी कोई प्रश्न सांख्यिकी नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रस्ताव नहीं",
     "valid": true
   },
   {
@@ -14985,6 +15441,10 @@
   },
   {
     "text": "अभी कोई सहयोगी नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई साक्षात्कार नहीं",
     "valid": true
   },
   {
@@ -15169,6 +15629,14 @@
   },
   {
     "text": "अस्वीकृत पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति का कारण: {reason}",
+    "valid": true
+  },
+  {
+    "text": "आंशिक",
     "valid": true
   },
   {
@@ -15596,6 +16064,10 @@
     "valid": true
   },
   {
+    "text": "आयातित",
+    "valid": true
+  },
+  {
     "text": "आयु {min, number}–{max, number}",
     "valid": true
   },
@@ -15684,7 +16156,23 @@
     "valid": true
   },
   {
+    "text": "आवेदक",
+    "valid": true
+  },
+  {
     "text": "आवेदक की छँटनी का निर्णय लें",
+    "valid": true
+  },
+  {
+    "text": "आवेदक दिखाए जा रहे हैं",
+    "valid": true
+  },
+  {
+    "text": "आवेदक देखें",
+    "valid": true
+  },
+  {
+    "text": "आवेदकों पर वापस जाएँ",
     "valid": true
   },
   {
@@ -15692,7 +16180,15 @@
     "valid": true
   },
   {
+    "text": "आवेदन किया",
+    "valid": true
+  },
+  {
     "text": "आवेदन किया गया",
+    "valid": true
+  },
+  {
+    "text": "आवेदन तिथि {date}",
     "valid": true
   },
   {
@@ -16108,6 +16604,10 @@
     "valid": true
   },
   {
+    "text": "ईमेल: {email}",
+    "valid": true
+  },
+  {
     "text": "उच्च",
     "valid": true
   },
@@ -16241,6 +16741,10 @@
   },
   {
     "text": "उप-योग",
+    "valid": true
+  },
+  {
+    "text": "उपकरण",
     "valid": true
   },
   {
@@ -16560,6 +17064,18 @@
     "valid": true
   },
   {
+    "text": "ऑनबोर्डिंग",
+    "valid": true
+  },
+  {
+    "text": "ऑनबोर्डिंग कार्य",
+    "valid": true
+  },
+  {
+    "text": "ऑनबोर्डिंग छिपाएँ",
+    "valid": true
+  },
+  {
     "text": "ऑनलाइन",
     "valid": true
   },
@@ -16788,6 +17304,10 @@
     "valid": true
   },
   {
+    "text": "कमज़ोर",
+    "valid": true
+  },
+  {
     "text": "कमज़ोर विषय योजनाएँ",
     "valid": true
   },
@@ -16840,11 +17360,19 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी अभिलेख",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी अभिलेख देखें",
     "valid": true
   },
   {
     "text": "कर्मचारी अभिलेख प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी अभिलेख, ऑनबोर्डिंग, पद और भर्ती।",
     "valid": true
   },
   {
@@ -16861,6 +17389,18 @@
   },
   {
     "text": "कर्मचारी पत्र",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी रोजगार अभिलेख",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी रोजगार अभिलेख, ऑनबोर्डिंग कार्य-सूची, स्वीकृत पद और भर्ती देखें।",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी संख्या {number}",
     "valid": true
   },
   {
@@ -16932,6 +17472,10 @@
     "valid": true
   },
   {
+    "text": "कारण: {reason}",
+    "valid": true
+  },
+  {
     "text": "कारणों सहित उन विद्यार्थियों को पहचानें जिन्हें सहायता चाहिए।",
     "valid": true
   },
@@ -16981,6 +17525,10 @@
   },
   {
     "text": "कार्यप्रवाह और क्रमांकन",
+    "valid": true
+  },
+  {
+    "text": "कार्यमुक्त",
     "valid": true
   },
   {
@@ -17216,6 +17764,10 @@
     "valid": true
   },
   {
+    "text": "कोई CV अपलोड नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई अंतिम तिथि नहीं",
     "valid": true
   },
@@ -17340,6 +17892,10 @@
     "valid": true
   },
   {
+    "text": "कोई पद निर्धारित नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई परीक्षा निर्धारित नहीं है।",
     "valid": true
   },
@@ -17393,6 +17949,10 @@
   },
   {
     "text": "कोई बदलाव नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई बाहरी चैनल नहीं",
     "valid": true
   },
   {
@@ -17876,6 +18436,14 @@
     "valid": true
   },
   {
+    "text": "चयन करें",
+    "valid": true
+  },
+  {
+    "text": "चयनित",
+    "valid": true
+  },
+  {
     "text": "चयनित शेष: {amount}",
     "valid": true
   },
@@ -18065,6 +18633,14 @@
   },
   {
     "text": "चैनल",
+    "valid": true
+  },
+  {
+    "text": "चैनल: {channels}",
+    "valid": true
+  },
+  {
+    "text": "छँटनी",
     "valid": true
   },
   {
@@ -18752,6 +19328,10 @@
     "valid": true
   },
   {
+    "text": "त्यागपत्र",
+    "valid": true
+  },
+  {
     "text": "त्रुटि",
     "valid": true
   },
@@ -19196,6 +19776,10 @@
     "valid": true
   },
   {
+    "text": "नियत तिथि {date}",
+    "valid": true
+  },
+  {
     "text": "नियमित",
     "valid": true
   },
@@ -19280,6 +19864,10 @@
     "valid": true
   },
   {
+    "text": "निश्चित अवधि",
+    "valid": true
+  },
+  {
     "text": "निश्चित राशि",
     "valid": true
   },
@@ -19309,6 +19897,14 @@
   },
   {
     "text": "नैपी: {state}",
+    "valid": true
+  },
+  {
+    "text": "नोटिस अवधि में",
+    "valid": true
+  },
+  {
+    "text": "नौकरी के विज्ञापन",
     "valid": true
   },
   {
@@ -19345,6 +19941,14 @@
   },
   {
     "text": "पंजीकरण विंडो",
+    "valid": true
+  },
+  {
+    "text": "पक्षपात जाँच अनुत्तीर्ण",
+    "valid": true
+  },
+  {
+    "text": "पक्षपात जाँच उत्तीर्ण",
     "valid": true
   },
   {
@@ -19392,11 +19996,23 @@
     "valid": true
   },
   {
+    "text": "पद",
+    "valid": true
+  },
+  {
+    "text": "पद भर गया",
+    "valid": true
+  },
+  {
     "text": "परामर्श हेतु रेफ़रल",
     "valid": true
   },
   {
     "text": "परिचय",
+    "valid": true
+  },
+  {
+    "text": "परिचय सत्र",
     "valid": true
   },
   {
@@ -19509,6 +20125,10 @@
   },
   {
     "text": "परिवारों के साथ साझा करने के लिए कम से कम एक विद्यार्थी को टैग करें।",
+    "valid": true
+  },
+  {
+    "text": "परिवीक्षा समाप्ति {date}",
     "valid": true
   },
   {
@@ -20368,6 +20988,10 @@
     "valid": true
   },
   {
+    "text": "प्रतीक्षा में रखें",
+    "valid": true
+  },
+  {
     "text": "प्रतीक्षा सूची",
     "valid": true
   },
@@ -20437,6 +21061,14 @@
   },
   {
     "text": "प्रदाता पहुँच स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक: {name}",
+    "valid": true
+  },
+  {
+    "text": "प्रभारी: {name}",
     "valid": true
   },
   {
@@ -20592,6 +21224,10 @@
     "valid": true
   },
   {
+    "text": "प्रशिक्षण",
+    "valid": true
+  },
+  {
     "text": "प्रशिक्षु",
     "valid": true
   },
@@ -20677,6 +21313,10 @@
   },
   {
     "text": "प्रायोगिक",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ {date}",
     "valid": true
   },
   {
@@ -20856,6 +21496,10 @@
     "valid": true
   },
   {
+    "text": "फ़ोन: {phone}",
+    "valid": true
+  },
+  {
     "text": "फिर से कोशिश करें",
     "valid": true
   },
@@ -20988,6 +21632,10 @@
     "valid": true
   },
   {
+    "text": "बदला गया",
+    "valid": true
+  },
+  {
     "text": "बदलाव",
     "valid": true
   },
@@ -21053,6 +21701,10 @@
   },
   {
     "text": "बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "बर्खास्त",
     "valid": true
   },
   {
@@ -21237,6 +21889,10 @@
   },
   {
     "text": "भरपाई नहीं",
+    "valid": true
+  },
+  {
+    "text": "भर्ती",
     "valid": true
   },
   {
@@ -21452,6 +22108,10 @@
     "valid": true
   },
   {
+    "text": "मजबूत",
+    "valid": true
+  },
+  {
     "text": "मदें छिपाएँ",
     "valid": true
   },
@@ -21525,6 +22185,14 @@
   },
   {
     "text": "मानदंड: {criteria}",
+    "valid": true
+  },
+  {
+    "text": "मानव संसाधन और भर्ती",
+    "valid": true
+  },
+  {
+    "text": "मानव संसाधन और भर्ती के भाग",
     "valid": true
   },
   {
@@ -21613,6 +22281,10 @@
   },
   {
     "text": "मिनट",
+    "valid": true
+  },
+  {
+    "text": "मिलान स्तर: {band}",
     "valid": true
   },
   {
@@ -22069,6 +22741,10 @@
   },
   {
     "text": "योग्यता",
+    "valid": true
+  },
+  {
+    "text": "योग्यता पूर्ण नहीं",
     "valid": true
   },
   {
@@ -22844,6 +23520,10 @@
     "valid": true
   },
   {
+    "text": "व्यक्तिगत",
+    "valid": true
+  },
+  {
     "text": "व्यक्तिगत अधिगम योजना",
     "valid": true
   },
@@ -23456,6 +24136,14 @@
     "valid": true
   },
   {
+    "text": "संविदा",
+    "valid": true
+  },
+  {
+    "text": "संविदा समाप्त",
+    "valid": true
+  },
+  {
     "text": "संवेदनशील",
     "valid": true
   },
@@ -23916,6 +24604,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति {date}",
+    "valid": true
+  },
+  {
     "text": "समाप्ति {time}",
     "valid": true
   },
@@ -24200,6 +24892,14 @@
     "valid": true
   },
   {
+    "text": "साक्षात्कार",
+    "valid": true
+  },
+  {
+    "text": "साक्षात्कार उत्तीर्ण नहीं",
+    "valid": true
+  },
+  {
     "text": "साक्ष्यों की संख्या {count}",
     "valid": true
   },
@@ -24372,6 +25072,10 @@
     "valid": true
   },
   {
+    "text": "सीधा आवेदन",
+    "valid": true
+  },
+  {
     "text": "सीधा संदेश",
     "valid": true
   },
@@ -24540,6 +25244,10 @@
     "valid": true
   },
   {
+    "text": "सेवानिवृत्त",
+    "valid": true
+  },
+  {
     "text": "सोमवार",
     "valid": true
   },
@@ -24616,6 +25324,10 @@
     "valid": true
   },
   {
+    "text": "स्थगित",
+    "valid": true
+  },
+  {
     "text": "स्थानांतरण",
     "valid": true
   },
@@ -24633,6 +25345,10 @@
   },
   {
     "text": "स्थानापन्न शिक्षण की ज़िम्मेदारियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थायी",
     "valid": true
   },
   {
@@ -24753,6 +25469,10 @@
   },
   {
     "text": "स्वीकृत करें…",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत पद",
     "valid": true
   },
   {
@@ -24929,6 +25649,10 @@
   },
   {
     "text": "அங்காடி விற்பவை, அதன் கூப்பன்கள், ஆர்டர்கள் மற்றும் சந்தாக்களைப் பாருங்கள். பணம் செலுத்துதல் வழங்குநரின் பக்கத்தில் நடக்கும்; அட்டை விவரங்கள் NexusCampus-ஐ ஒருபோதும் அடையாது.",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரிக்கப்பட்ட பதவிகள்",
     "valid": true
   },
   {
@@ -25396,6 +26120,10 @@
     "valid": true
   },
   {
+    "text": "அறிமுகப் பயிற்சி",
+    "valid": true
+  },
+  {
     "text": "அறிமுகம்",
     "valid": true
   },
@@ -25457,6 +26185,10 @@
   },
   {
     "text": "அறிவிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "அறிவிப்புக் காலத்தில்",
     "valid": true
   },
   {
@@ -25645,6 +26377,10 @@
   },
   {
     "text": "ஆசிரியர்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆட்சேர்ப்பு",
     "valid": true
   },
   {
@@ -26908,6 +27644,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் சுயவிவரப் பரிசீலனைப் பரிந்துரைகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் சுருக்கம் இல்லை",
     "valid": true
   },
@@ -26948,6 +27688,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் நேர்காணல்கள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பங்குகள் இல்லை.",
     "valid": true
   },
@@ -26957,6 +27701,22 @@
   },
   {
     "text": "இன்னும் பட்டம் பெறத் தகுதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பணி வாய்ப்புகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பணியாளர் பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பணியேற்புப் பணிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பதவிகள் இல்லை",
     "valid": true
   },
   {
@@ -27044,7 +27804,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் விண்ணப்பதாரர்கள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வினாப் புள்ளிவிவரங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் வேலை வாய்ப்பு அறிவிப்புகள் இல்லை",
     "valid": true
   },
   {
@@ -27632,6 +28400,10 @@
     "valid": true
   },
   {
+    "text": "உபகரணம்",
+    "valid": true
+  },
+  {
     "text": "உயர்",
     "valid": true
   },
@@ -28180,6 +28952,14 @@
     "valid": true
   },
   {
+    "text": "ஒப்பந்தப் பணி",
+    "valid": true
+  },
+  {
+    "text": "ஒப்பந்தம் முடிந்தது",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் அளி",
     "valid": true
   },
@@ -28364,6 +29144,10 @@
     "valid": true
   },
   {
+    "text": "ஓய்வு",
+    "valid": true
+  },
+  {
     "text": "ஓய்வு இடைவேளைகள்",
     "valid": true
   },
@@ -28401,6 +29185,10 @@
   },
   {
     "text": "கடைசி நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசித் தேதி {date}",
     "valid": true
   },
   {
@@ -29104,6 +29892,10 @@
     "valid": true
   },
   {
+    "text": "காரணங்கள்",
+    "valid": true
+  },
+  {
     "text": "காரணங்கள், வலுவானது முதலில்",
     "valid": true
   },
@@ -29117,6 +29909,10 @@
   },
   {
     "text": "காரணம் {max} எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "காரணம்: {reason}",
     "valid": true
   },
   {
@@ -29369,6 +30165,10 @@
   },
   {
     "text": "குறிப்பிட்ட இலக்கு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பிட்ட காலம்",
     "valid": true
   },
   {
@@ -30068,11 +30868,23 @@
     "valid": true
   },
   {
+    "text": "சுயவிவரப் பரிசீலனைப் பரிந்துரைகள்",
+    "valid": true
+  },
+  {
     "text": "சுயவிவரம்",
     "valid": true
   },
   {
+    "text": "சுயவிவரம் பதிவேற்றப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "சுயவிவரம், வளாகங்கள், மொழி மற்றும் வடிவங்கள், பள்ளி நாட்காட்டி.",
+    "valid": true
+  },
+  {
+    "text": "சுயவிவரம்: {fileName} ({size})",
     "valid": true
   },
   {
@@ -30604,6 +31416,14 @@
     "valid": true
   },
   {
+    "text": "தகுதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
     "text": "தணிக்கை நிகழ்வுகள்",
     "valid": true
   },
@@ -31068,6 +31888,10 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெற்றார்",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெற்று அழி",
     "valid": true
   },
@@ -31492,6 +32316,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கம் {date}",
+    "valid": true
+  },
+  {
     "text": "தொடக்கம் {start} · மறுஆய்வு {review}",
     "valid": true
   },
@@ -31617,6 +32445,10 @@
   },
   {
     "text": "தொலைபேசி எண்ணையோ மின்னஞ்சல் முகவரியையோ உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "தொலைபேசி: {phone}",
     "valid": true
   },
   {
@@ -31788,6 +32620,10 @@
     "valid": true
   },
   {
+    "text": "நிரந்தரப் பணி",
+    "valid": true
+  },
+  {
     "text": "நிராகரி",
     "valid": true
   },
@@ -31797,6 +32633,14 @@
   },
   {
     "text": "நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிக்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்புக் காரணம்: {reason}",
     "valid": true
   },
   {
@@ -31829,6 +32673,14 @@
   },
   {
     "text": "நிறுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தி வை",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தி வைக்கப்பட்டது",
     "valid": true
   },
   {
@@ -32232,6 +33084,10 @@
     "valid": true
   },
   {
+    "text": "நேரடி",
+    "valid": true
+  },
+  {
     "text": "நேரடி மாறுபாட்டுச் சரிபார்ப்புடன் உங்கள் நிறுவனத்தின் வெளிர் மற்றும் இருண்ட நிறங்கள், எழுத்துருக்கள், இடைவெளி மற்றும் பிராண்ட் சொத்துகளைத் தனிப்பயனாக்கவும்.",
     "valid": true
   },
@@ -32269,6 +33125,18 @@
   },
   {
     "text": "நேரில்",
+    "valid": true
+  },
+  {
+    "text": "நேர்காணலில் தேர்ச்சி பெறவில்லை",
+    "valid": true
+  },
+  {
+    "text": "நேர்காணல்",
+    "valid": true
+  },
+  {
+    "text": "நேர்காணல்கள்",
     "valid": true
   },
   {
@@ -32312,11 +33180,19 @@
     "valid": true
   },
   {
+    "text": "பகுதி நேரம்",
+    "valid": true
+  },
+  {
     "text": "பகுதி வகை",
     "valid": true
   },
   {
     "text": "பகுதிகள்",
+    "valid": true
+  },
+  {
+    "text": "பகுதியளவு",
     "valid": true
   },
   {
@@ -32556,6 +33432,14 @@
     "valid": true
   },
   {
+    "text": "பணி வாய்ப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணி வாய்ப்புகள்",
+    "valid": true
+  },
+  {
     "text": "பணிகள் அடிக்கடி தாமதம்",
     "valid": true
   },
@@ -32596,11 +33480,27 @@
     "valid": true
   },
   {
+    "text": "பணிநீக்கம்",
+    "valid": true
+  },
+  {
+    "text": "பணியமர்த்தப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "பணியமர்த்து",
+    "valid": true
+  },
+  {
     "text": "பணியாளர்",
     "valid": true
   },
   {
     "text": "பணியாளர் {number}",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் எண் {number}",
     "valid": true
   },
   {
@@ -32636,11 +33536,27 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் பணிப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பணிப் பதிவுகள், பணியேற்புச் சரிபார்ப்புப் பட்டியல்கள், அங்கீகரிக்கப்பட்ட பதவிகள் மற்றும் ஆட்சேர்ப்பைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் பதிவுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "பணியாளர் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவுகள், பணியேற்பு, பதவிகள் மற்றும் ஆட்சேர்ப்பு.",
     "valid": true
   },
   {
@@ -32676,11 +33592,39 @@
     "valid": true
   },
   {
+    "text": "பணியேற்பு",
+    "valid": true
+  },
+  {
+    "text": "பணியேற்புப் பணிகள்",
+    "valid": true
+  },
+  {
+    "text": "பணியேற்பை மறை",
+    "valid": true
+  },
+  {
     "text": "பணியைத் தொடங்கு",
     "valid": true
   },
   {
     "text": "பதக்கம்",
+    "valid": true
+  },
+  {
+    "text": "பதவி ஒதுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பதவி நிரப்பப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதவி விலகல்",
+    "valid": true
+  },
+  {
+    "text": "பதவிகள்",
     "valid": true
   },
   {
@@ -33056,6 +34000,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரை: {value}",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைகளைப் பயன்படுத்து",
     "valid": true
   },
@@ -33109,6 +34057,10 @@
   },
   {
     "text": "பலவீனமான தலைப்புத் திட்டங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பலவீனமானது",
     "valid": true
   },
   {
@@ -33397,6 +34349,14 @@
   },
   {
     "text": "பானம்",
+    "valid": true
+  },
+  {
+    "text": "பாரபட்சச் சோதனை தேர்ச்சி",
+    "valid": true
+  },
+  {
+    "text": "பாரபட்சச் சோதனை தோல்வி",
     "valid": true
   },
   {
@@ -33740,6 +34700,10 @@
     "valid": true
   },
   {
+    "text": "பொருத்த நிலை: {band}",
+    "valid": true
+  },
+  {
     "text": "பொருத்தப்பட்டது",
     "valid": true
   },
@@ -33785,6 +34749,10 @@
   },
   {
     "text": "பொருள்",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பாளர்: {name}",
     "valid": true
   },
   {
@@ -33961,6 +34929,14 @@
   },
   {
     "text": "மத்திய கிழக்கு (ME)",
+    "valid": true
+  },
+  {
+    "text": "மனித வளம் மற்றும் ஆட்சேர்ப்பு",
+    "valid": true
+  },
+  {
+    "text": "மனித வளம் மற்றும் ஆட்சேர்ப்புப் பிரிவுகள்",
     "valid": true
   },
   {
@@ -34188,6 +35164,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மாற்றமில்லை",
     "valid": true
   },
@@ -34249,6 +35229,10 @@
   },
   {
     "text": "மின்னஞ்சல் டொமைன்கள்",
+    "valid": true
+  },
+  {
+    "text": "மின்னஞ்சல்: {email}",
     "valid": true
   },
   {
@@ -34372,6 +35356,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு {date}",
+    "valid": true
+  },
+  {
     "text": "முடிவு {time}",
     "valid": true
   },
@@ -34408,6 +35396,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுத் தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி இல்லை",
     "valid": true
   },
@@ -34433,6 +35425,10 @@
   },
   {
     "text": "முதன்மைச் செயல்",
+    "valid": true
+  },
+  {
+    "text": "முதற்கட்டத் தேர்வு",
     "valid": true
   },
   {
@@ -34673,6 +35669,14 @@
   },
   {
     "text": "மேற்பார்வையாளர்கள்: {names}",
+    "valid": true
+  },
+  {
+    "text": "மேலாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "மேலும் ஏற்ற இணைக்கவும்",
     "valid": true
   },
   {
@@ -35084,6 +36088,10 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பணியாளர்",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவு",
     "valid": true
   },
@@ -35153,6 +36161,10 @@
   },
   {
     "text": "வரைவைச் சேமிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வலுவானது",
     "valid": true
   },
   {
@@ -35297,6 +36309,10 @@
   },
   {
     "text": "வழி",
+    "valid": true
+  },
+  {
+    "text": "வழிகள்: {channels}",
     "valid": true
   },
   {
@@ -35472,11 +36488,39 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பதாரரைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர்களுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர்கள்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரர்கள் காட்டப்படுகிறார்கள்",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பம்",
     "valid": true
   },
   {
     "text": "விண்ணப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பித்த தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பித்தார்",
     "valid": true
   },
   {
@@ -35580,6 +36624,10 @@
     "valid": true
   },
   {
+    "text": "விலகியவர்",
+    "valid": true
+  },
+  {
     "text": "விளக்கப்படங்கள்",
     "valid": true
   },
@@ -35645,6 +36693,10 @@
   },
   {
     "text": "வெளித் தேர்வாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "வெளிப்புற வழிகள் இல்லை",
     "valid": true
   },
   {
@@ -35729,6 +36781,10 @@
   },
   {
     "text": "வேறுபடுத்தும் திறன்",
+    "valid": true
+  },
+  {
+    "text": "வேலை வாய்ப்பு அறிவிப்புகள்",
     "valid": true
   },
   {
