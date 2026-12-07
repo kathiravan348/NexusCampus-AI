@@ -9,12 +9,10 @@ import {
   PhoneE164Schema,
   UtcDateTimeSchema,
 } from "./common";
-
 /**
  * M47 recruitment contracts (NEX-388, D140): job posts, applicants, AI CV screening, interviews
  * and offers. AI in employment is high-risk (A-4, A-5): suggestions never act by themselves.
  */
-
 const notBefore = (from: string, to: string) => Date.parse(to) >= Date.parse(from);
 const isUnique = (values: readonly unknown[]) => new Set(values).size === values.length;
 const timestamps = { createdAt: UtcDateTimeSchema, updatedAt: UtcDateTimeSchema };
@@ -45,7 +43,6 @@ export const JobPostChannelSchema = z.strictObject({
   externalId: z.string().trim().min(1).max(200).nullable(),
 });
 export type JobPostChannel = z.infer<typeof JobPostChannelSchema>;
-
 /** Hiring post linked to an M47 position; AI-drafted posts are still published by a person. */
 export const JobPostSchema = z
   .strictObject({
@@ -92,7 +89,6 @@ export const ApplicantRejectionReasonSchema = z.enum([
   "other",
 ]);
 export type ApplicantRejectionReason = z.infer<typeof ApplicantRejectionReasonSchema>;
-
 /** Uploaded CV metadata only — no storage key or URL (D126); max 10 MiB. */
 export const ApplicantCvSchema = z.strictObject({
   fileName: PlainCvFileNameSchema,
@@ -100,7 +96,6 @@ export const ApplicantCvSchema = z.strictObject({
   sha256: Sha256HexSchema,
 });
 export type ApplicantCv = z.infer<typeof ApplicantCvSchema>;
-
 const validRejection = (a: { stage: string; rejectionReason: unknown }) =>
   (a.stage === "rejected") === (a.rejectionReason !== null);
 const rejectionIssue = {
@@ -130,7 +125,6 @@ export const ApplicantSchema = ApplicantFields.refine(validRejection, rejectionI
   timestampOrderIssue,
 );
 export type Applicant = z.infer<typeof ApplicantSchema>;
-
 type MoveStage = Exclude<ApplicantStage, "applied">;
 /** Move an applicant to a new stage (NEX-415): never `applied`; reason required iff `rejected`. */
 export const ApplicantStageMoveInputSchema = ApplicantFields.pick({
@@ -154,7 +148,6 @@ export const CvScreeningReasonSchema = z.strictObject({
   evidence: z.string().trim().min(1).max(500),
 });
 export type CvScreeningReason = z.infer<typeof CvScreeningReasonSchema>;
-
 /**
  * AI CV screening suggestion with criteria evidence and the reviewer's decision (A-4, A-5).
  * A suggestion never moves a stage or rejects anyone by itself.
@@ -188,7 +181,6 @@ export const CvScreeningSuggestionSchema = z
     path: ["decidedAt"],
   });
 export type CvScreeningSuggestion = z.infer<typeof CvScreeningSuggestionSchema>;
-
 /** Reviewer decision on an AI CV screening suggestion (NEX-415, A-4). */
 export const CvScreeningDecisionInputSchema = z.strictObject({
   decision: CvScreeningDecisionSchema.exclude(["pending"]),
@@ -207,49 +199,63 @@ export const InterviewScoreSchema = z.strictObject({
   score: z.int().min(1).max(5),
 });
 export type InterviewScore = z.infer<typeof InterviewScoreSchema>;
-
+const issue = (path: string[], message: string) => ({ code: "custom" as const, path, message });
+function checkOutcome(
+  i: { status: string; scores: readonly InterviewScore[]; recommendation: unknown },
+  ctx: z.RefinementCtx,
+) {
+  if (i.status !== "done" && i.scores.length > 0) {
+    ctx.addIssue(issue(["scores"], "scores must be empty unless status is done"));
+  }
+  if (!isUnique(i.scores.map((s) => JSON.stringify([s.criterion, s.staffProfileId])))) {
+    ctx.addIssue(issue(["scores"], "scores must have unique criterion and staffProfileId pairs"));
+  }
+  if ((i.status === "done") !== (i.recommendation !== null)) {
+    ctx.addIssue(issue(["recommendation"], "recommendation is required iff status is done"));
+  }
+}
+const InterviewFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  applicantId: IdSchema,
+  scheduledAt: UtcDateTimeSchema,
+  durationMinutes: z.int().min(15).max(480),
+  mode: InterviewModeSchema,
+  panelStaffProfileIds: z
+    .array(IdSchema)
+    .min(1)
+    .max(10)
+    .refine(isUnique, { message: "panelStaffProfileIds must be unique" }),
+  status: InterviewStatusSchema,
+  scores: z.array(InterviewScoreSchema).max(20),
+  recommendation: InterviewRecommendationSchema.nullable(),
+  /** Personal data (V-2, V-7): never logged, sealed at build. */
+  notes: z.string().trim().max(2000).nullable(),
+  ...timestamps,
+});
 /**
  * Panel interview for an applicant. `notes` is personal data — never logged, sealed at build
  * (V-2, D140 rule 3). No recording or emotion field exists (V-7, D140 rule 2).
  */
-export const InterviewSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    applicantId: IdSchema,
-    scheduledAt: UtcDateTimeSchema,
-    durationMinutes: z.int().min(15).max(480),
-    mode: InterviewModeSchema,
-    panelStaffProfileIds: z
-      .array(IdSchema)
-      .min(1)
-      .max(10)
-      .refine(isUnique, { message: "panelStaffProfileIds must be unique" }),
-    status: InterviewStatusSchema,
-    scores: z.array(InterviewScoreSchema).max(20),
-    recommendation: InterviewRecommendationSchema.nullable(),
-    /** Personal data (V-2, V-7): never logged, sealed at build. */
-    notes: z.string().trim().max(2000).nullable(),
-    ...timestamps,
-  })
-  .refine((i) => i.status === "done" || i.scores.length === 0, {
-    message: "scores must be empty unless status is done",
-    path: ["scores"],
-  })
-  .refine((i) => isUnique(i.scores.map((s) => JSON.stringify([s.criterion, s.staffProfileId]))), {
-    message: "scores must have unique criterion and staffProfileId pairs",
-    path: ["scores"],
-  })
+export const InterviewSchema = InterviewFields.superRefine(checkOutcome)
   .refine((i) => i.scores.every((s) => i.panelStaffProfileIds.includes(s.staffProfileId)), {
     message: "every scorer must be in panelStaffProfileIds",
     path: ["scores"],
   })
-  .refine((i) => (i.status === "done") === (i.recommendation !== null), {
-    message: "recommendation is required iff status is done",
-    path: ["recommendation"],
-  })
   .refine(validTimestampOrder, timestampOrderIssue);
 export type Interview = z.infer<typeof InterviewSchema>;
+type OutcomeBody = {
+  status: Exclude<InterviewStatus, "scheduled">;
+  scores: InterviewScore[];
+  recommendation: InterviewRecommendation | null;
+};
+const OutcomeFields = InterviewFields.pick({ status: true, scores: true, recommendation: true });
+/** Record an interview outcome (NEX-416): done, cancelled or no_show; recommendation iff done. */
+export const InterviewOutcomeInputSchema = OutcomeFields.refine(
+  (i): i is OutcomeBody => i.status !== "scheduled",
+  { message: "status cannot be scheduled", path: ["status"] },
+).superRefine(checkOutcome);
+export type InterviewOutcomeInput = z.infer<typeof InterviewOutcomeInputSchema>;
 
 export const OfferStatusSchema = z.enum(["draft", "sent", "accepted", "declined", "withdrawn"]);
 export type OfferStatus = z.infer<typeof OfferStatusSchema>;
@@ -284,7 +290,6 @@ export const OfferSchema = OfferFields.refine(
   )
   .refine(validTimestampOrder, timestampOrderIssue);
 export type Offer = z.infer<typeof OfferSchema>;
-
 /** Candidate response to a sent employment offer (NEX-415). */
 export const OfferResponseInputSchema = OfferFields.pick({ status: true }).refine(
   (o): o is { status: "accepted" | "declined" } =>

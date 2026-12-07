@@ -11,9 +11,13 @@ import {
   pageSchema,
   type ApplicantStageMoveInput,
   type CvScreeningDecisionInput,
+  type EmploymentStatusInput,
+  type InterviewOutcomeInput,
   type OfferResponseInput,
+  type PositionStatusInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders } from "../mutation";
 import { useScopedQuery, useServices } from "../query";
@@ -116,13 +120,13 @@ export function useCvScreeningSuggestions(applicantId: string | null = null) {
   );
 }
 
-/** M47 recruitment writes (NEX-415, D162): online only (L1), a new `Idempotency-Key` per call. */
+const enc = encodeURIComponent;
+
+/** M47 writes (NEX-415, NEX-416, D162): online only (L1), a new `Idempotency-Key` per call. */
 function useM47Write<Input, Result>(
-  send: (
-    client: ReturnType<typeof useServices>["client"],
-    input: Input,
-    options: { headers: ReturnType<typeof idempotencyHeaders> },
-  ) => Promise<Result>,
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
   invalidateKeys: (scope: KeyScope) => readonly QueryKey[],
 ) {
   const { client, scope } = useServices();
@@ -135,7 +139,7 @@ function useM47Write<Input, Result>(
       if (typeof navigator !== "undefined" && navigator.onLine === false) {
         throw new Error("Connect to save");
       }
-      const result = await send(client, input, {
+      const result = await client.send("POST", path(input), body(input), schema, {
         headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
       });
       await Promise.all(
@@ -146,86 +150,119 @@ function useM47Write<Input, Result>(
   });
 }
 
+const noBody = () => undefined;
 const applicantPrefix = (s: KeyScope) => [queryKeys.m47.applicants(s, null).slice(0, -2)];
 const screeningPrefix = (s: KeyScope) => [
   queryKeys.m47.cvScreeningSuggestions(s, null).slice(0, -1),
 ];
 const offerPrefix = (s: KeyScope) => [queryKeys.m47.offers(s, null).slice(0, -1)];
+const positionPrefix = (s: KeyScope) => [queryKeys.m47.positions(s)];
+const employmentPrefix = (s: KeyScope) => [queryKeys.m47.staffEmployments(s).slice(0, -1)];
+const onboardingPrefix = (s: KeyScope) => [queryKeys.m47.onboardingTasks(s, null).slice(0, -1)];
+const jobPostPrefix = (s: KeyScope) => [queryKeys.m47.jobPosts(s).slice(0, -1)];
+const interviewPrefix = (s: KeyScope) => [queryKeys.m47.interviews(s, null).slice(0, -1)];
 
 export function useMoveApplicantStage() {
   return useM47Write(
-    (
-      client,
-      { applicantId, input }: { applicantId: string; input: ApplicantStageMoveInput },
-      options,
-    ) =>
-      client.send(
-        "POST",
-        `/applicants/${encodeURIComponent(applicantId)}/stage`,
-        input,
-        ApplicantSchema,
-        options,
-      ),
+    ({ applicantId }: { applicantId: string; input: ApplicantStageMoveInput }) =>
+      `/applicants/${enc(applicantId)}/stage`,
+    ({ input }) => input,
+    ApplicantSchema,
     applicantPrefix,
   );
 }
 
 export function useDecideCvScreening() {
   return useM47Write(
-    (
-      client,
-      { suggestionId, input }: { suggestionId: string; input: CvScreeningDecisionInput },
-      options,
-    ) =>
-      client.send(
-        "POST",
-        `/cv-screening-suggestions/${encodeURIComponent(suggestionId)}/decision`,
-        input,
-        CvScreeningSuggestionSchema,
-        options,
-      ),
+    ({ suggestionId }: { suggestionId: string; input: CvScreeningDecisionInput }) =>
+      `/cv-screening-suggestions/${enc(suggestionId)}/decision`,
+    ({ input }) => input,
+    CvScreeningSuggestionSchema,
     screeningPrefix,
   );
 }
 
 export function useSendOffer() {
   return useM47Write(
-    (client, { offerId }: { offerId: string }, options) =>
-      client.send(
-        "POST",
-        `/offers/${encodeURIComponent(offerId)}/send`,
-        undefined,
-        OfferSchema,
-        options,
-      ),
+    ({ offerId }: { offerId: string }) => `/offers/${enc(offerId)}/send`,
+    noBody,
+    OfferSchema,
     offerPrefix,
   );
 }
 
 export function useRecordOfferResponse() {
   return useM47Write(
-    (client, { offerId, input }: { offerId: string; input: OfferResponseInput }, options) =>
-      client.send(
-        "POST",
-        `/offers/${encodeURIComponent(offerId)}/response`,
-        input,
-        OfferSchema,
-        options,
-      ),
+    ({ offerId }: { offerId: string; input: OfferResponseInput }) =>
+      `/offers/${enc(offerId)}/response`,
+    ({ input }) => input,
+    OfferSchema,
     offerPrefix,
   );
 }
 
 export function useWithdrawOffer() {
   return useM47Write(
-    (client, { offerId }: { offerId: string }, options) =>
-      client.send(
-        "POST",
-        `/offers/${encodeURIComponent(offerId)}/withdraw`,
-        undefined,
-        OfferSchema,
-        options,
-      ),
+    ({ offerId }: { offerId: string }) => `/offers/${enc(offerId)}/withdraw`,
+    noBody,
+    OfferSchema,
     offerPrefix,
+  );
+}
+
+export function useCompleteOnboardingTask() {
+  return useM47Write(
+    ({ taskId }: { taskId: string }) => `/onboarding-tasks/${enc(taskId)}/done`,
+    noBody,
+    OnboardingTaskSchema,
+    onboardingPrefix,
+  );
+}
+
+export function useSetPositionStatus() {
+  return useM47Write(
+    ({ positionId }: { positionId: string; input: PositionStatusInput }) =>
+      `/positions/${enc(positionId)}/status`,
+    ({ input }) => input,
+    PositionSchema,
+    positionPrefix,
+  );
+}
+
+export function useSetEmploymentStatus() {
+  return useM47Write(
+    ({ staffEmploymentId }: { staffEmploymentId: string; input: EmploymentStatusInput }) =>
+      `/staff-employments/${enc(staffEmploymentId)}/status`,
+    ({ input }) => input,
+    StaffEmploymentSchema,
+    employmentPrefix,
+  );
+}
+
+export function usePublishJobPost() {
+  return useM47Write(
+    ({ jobPostId }: { jobPostId: string }) => `/job-posts/${enc(jobPostId)}/publish`,
+    noBody,
+    JobPostSchema,
+    jobPostPrefix,
+  );
+}
+
+export function useCloseJobPost() {
+  return useM47Write(
+    ({ jobPostId }: { jobPostId: string }) => `/job-posts/${enc(jobPostId)}/close`,
+    noBody,
+    JobPostSchema,
+    jobPostPrefix,
+  );
+}
+
+export function useRecordInterviewOutcome() {
+  return useM47Write(
+    ({ interviewId }: { interviewId: string; input: InterviewOutcomeInput }) =>
+      `/interviews/${enc(interviewId)}/outcome`,
+    ({ input }) => input,
+    InterviewSchema,
+    interviewPrefix,
   );
 }

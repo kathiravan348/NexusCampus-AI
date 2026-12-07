@@ -4,6 +4,7 @@ import {
   ApplicantStageMoveInputSchema,
   CvScreeningDecisionInputSchema,
   CvScreeningSuggestionSchema,
+  InterviewOutcomeInputSchema,
   InterviewSchema,
   JobPostSchema,
   OfferResponseInputSchema,
@@ -335,5 +336,37 @@ describe("recruitment write input schemas", () => {
     ]) {
       expect(() => OfferResponseInputSchema.parse(row)).toThrow();
     }
+  });
+
+  it("validates InterviewOutcomeInputSchema", () => {
+    const score = { criterion: "Subject depth", staffProfileId: "sp_1", score: 5 };
+    expect(
+      InterviewOutcomeInputSchema.parse({ status: "done", scores: [], recommendation: "hold" }),
+    ).toEqual({ status: "done", scores: [], recommendation: "hold" });
+    expect(
+      InterviewOutcomeInputSchema.parse({
+        status: "done",
+        scores: [score],
+        recommendation: "hire",
+      }),
+    ).toEqual({ status: "done", scores: [score], recommendation: "hire" });
+    for (const status of ["cancelled", "no_show"] as const) {
+      expect(
+        InterviewOutcomeInputSchema.parse({ status, scores: [], recommendation: null }),
+      ).toEqual({ status, scores: [], recommendation: null });
+    }
+
+    const bad = [
+      { status: "scheduled", scores: [], recommendation: null },
+      { status: "done", scores: [], recommendation: null },
+      { status: "done", scores: [score] },
+      { status: "cancelled", scores: [score], recommendation: null },
+      { status: "no_show", scores: [], recommendation: "reject" },
+      { status: "done", scores: [score, score], recommendation: "hire" },
+      { status: "done", scores: [{ ...score, score: 6 }], recommendation: "hire" },
+      { status: "done", scores: [], recommendation: "hire", notes: "private" },
+      { status: "done", scores: [], recommendation: "hire", extra: true },
+    ];
+    for (const row of bad) expect(() => InterviewOutcomeInputSchema.parse(row)).toThrow();
   });
 });
