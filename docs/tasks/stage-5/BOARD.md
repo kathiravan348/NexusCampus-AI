@@ -35,7 +35,7 @@
 | NEX-362 | Contracts (M71): research projects, grants and budget lines | B | done | Codex | 349 |
 | NEX-396 | Contracts (M71): publications, ethics approvals — split from NEX-362 | B | done | Codex | 362 |
 | NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | planned | → Gemini | 361 |
-| NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | draft | — | 349–363, 388 |
+| NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | planned | → Codex | 349–363, 388 |
 | NEX-365 | Fixtures: M47–M51 for the 5 demo tenants and the Group | B | draft | — | 349–353, 388, 364 |
 | NEX-366 | Fixtures: M57–M59, M89, M63 | B | draft | — | 354–358, 364 |
 | NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
