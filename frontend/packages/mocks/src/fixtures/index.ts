@@ -151,3 +151,7 @@ export * from "./procurement-orders";
 export * from "./ids-stage5-aid";
 export * from "./aid";
 export * from "./aid-awards";
+export * from "./ids-stage5-governance";
+export * from "./governance";
+export * from "./governance-2";
+export * from "./policies";
