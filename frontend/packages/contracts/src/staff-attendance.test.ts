@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   LeaveBalanceSchema,
+  LeaveDecisionInputSchema,
   LeavePolicySchema,
   LeaveTypeSchema,
   ShiftAssignmentSchema,
@@ -295,5 +296,25 @@ describe("staff leave requests", () => {
     const twoDays = { ...halfDay, to: nextDate };
     expect(StaffLeaveRequestInputSchema.safeParse(twoDays).success).toBe(false);
     expect(StaffLeaveRequestInputSchema.safeParse(approved).success).toBe(false);
+  });
+
+  it("validates leave decision inputs strictly", () => {
+    const ok = { decision: "approved", note: null };
+    expect(LeaveDecisionInputSchema.parse(ok)).toEqual(ok);
+    const rej = { decision: "rejected", note: "  Need cover  " };
+    expect(LeaveDecisionInputSchema.parse(rej)).toEqual({
+      decision: "rejected",
+      note: "Need cover",
+    });
+    for (const bad of [
+      { decision: "rejected", note: null },
+      { decision: "rejected", note: "   " },
+      { decision: "approved", note: "" },
+      { decision: "approved", note: "a".repeat(501) },
+      { decision: "pending", note: "ok" },
+      { decision: "approved", note: null, extra: true },
+    ]) {
+      expect(LeaveDecisionInputSchema.safeParse(bad).success).toBe(false);
+    }
   });
 });
