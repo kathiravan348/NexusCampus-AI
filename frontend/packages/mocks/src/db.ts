@@ -243,6 +243,17 @@ function createDb() {
     coverAssignments: clone(F.COVER_ASSIGNMENTS),
     coverFairnessRules: clone(F.COVER_FAIRNESS_RULES),
     coverLoads: clone(F.COVER_LOADS),
+    inventoryStores: clone(F.INVENTORY_STORES),
+    stockItems: clone(F.STOCK_ITEMS),
+    stockMovements: clone(F.STOCK_MOVEMENTS),
+    stockLevels: clone(F.STOCK_LEVELS),
+    assets: clone(F.ASSETS),
+    assetDepreciations: clone(F.ASSET_DEPRECIATIONS),
+    stockCounts: clone(F.STOCK_COUNTS),
+    stockCountLines: clone(F.STOCK_COUNT_LINES),
+    assetAudits: clone(F.ASSET_AUDITS),
+    assetAuditLines: clone(F.ASSET_AUDIT_LINES),
+    stockReorderSuggestions: clone(F.STOCK_REORDER_SUGGESTIONS),
   };
 }
 
