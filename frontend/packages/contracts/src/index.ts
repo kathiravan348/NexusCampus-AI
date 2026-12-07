@@ -72,3 +72,4 @@ export * from "./lab-safety";
 export * from "./practical-signoff";
 export * from "./statutory-returns";
 export * from "./archive";
+export * from "./research";
