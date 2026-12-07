@@ -15431,6 +15431,206 @@
     "message": "Supporting document: {fileName}",
     "description": "Uploaded supporting document file name, shown only in the detail panel when returned."
   },
+  "m49.action.offline": {
+    "message": "Connect to make changes",
+    "description": "Helper text and error shown when an online-only leave action is attempted offline."
+  },
+  "m49.action.saving": {
+    "message": "Saving…",
+    "description": "Button label shown while saving an M49 leave write."
+  },
+  "m49.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "Error shown when an M49 write returns 403 forbidden."
+  },
+  "m49.action.notFound": {
+    "message": "This record could not be found. Refresh and try again.",
+    "description": "Error shown when an M49 write returns 404 not found."
+  },
+  "m49.action.invalid": {
+    "message": "Check your entries and try again.",
+    "description": "Error shown when an M49 write returns 400 or 422 invalid request."
+  },
+  "m49.action.failed": {
+    "message": "Could not save this change. Try again.",
+    "description": "Generic fallback error when an M49 write fails unexpectedly."
+  },
+  "m49.clock.clockIn": {
+    "message": "Clock in",
+    "description": "Button label to record a staff clock-in event."
+  },
+  "m49.clock.clockOut": {
+    "message": "Clock out",
+    "description": "Button label to record a staff clock-out event."
+  },
+  "m49.clock.recording": {
+    "message": "Recording…",
+    "description": "Button label shown while recording a clock event."
+  },
+  "m49.clock.queued": {
+    "message": "Saved on this device — sends when online",
+    "description": "Polite status shown after recording a clock event while offline."
+  },
+  "m49.clock.clockedInAt": {
+    "message": "Clocked in at {time}",
+    "description": "Polite status shown after clocking in online. {time} is a localized time only, without a date or staff name."
+  },
+  "m49.clock.clockedOutAt": {
+    "message": "Clocked out at {time}",
+    "description": "Polite status shown after clocking out online. {time} is a localized time only, without a date or staff name."
+  },
+  "m49.clock.conflict": {
+    "message": "This clock event could not be recorded. Refresh and check your events.",
+    "description": "Error shown when recording a clock event returns 409 conflict."
+  },
+  "m49.apply.open": {
+    "message": "Apply for leave",
+    "description": "Button that opens the apply for leave dialog."
+  },
+  "m49.apply.title": {
+    "message": "Apply for leave",
+    "description": "Dialog title for submitting a new leave request."
+  },
+  "m49.apply.description": {
+    "message": "Request time off from your available leave balance.",
+    "description": "Dialog description for submitting a new leave request."
+  },
+  "m49.apply.leaveType": {
+    "message": "Leave type",
+    "description": "Select label for choosing a leave type."
+  },
+  "m49.apply.leaveTypePlaceholder": {
+    "message": "Choose a leave type",
+    "description": "Placeholder option for the leave type select."
+  },
+  "m49.apply.from": {
+    "message": "From date",
+    "description": "Date input label for the first day of leave."
+  },
+  "m49.apply.to": {
+    "message": "To date",
+    "description": "Date input label for the last day of leave."
+  },
+  "m49.apply.halfDay": {
+    "message": "Day span",
+    "description": "Select label for choosing full day, first half or second half on a single-day leave request."
+  },
+  "m49.apply.reason": {
+    "message": "Reason (optional)",
+    "description": "Textarea label for an optional leave reason."
+  },
+  "m49.apply.reasonHint": {
+    "message": "Up to 500 characters.",
+    "description": "Helper hint under the optional leave reason textarea."
+  },
+  "m49.apply.coverNeeded": {
+    "message": "Cover needed",
+    "description": "Checkbox label indicating substitute cover is needed during the leave."
+  },
+  "m49.apply.leaveTypeRequired": {
+    "message": "Choose a leave type.",
+    "description": "Field error shown when submitting a leave request without choosing a leave type."
+  },
+  "m49.apply.fromRequired": {
+    "message": "Enter a start date.",
+    "description": "Field error shown when submitting a leave request without a start date."
+  },
+  "m49.apply.toRequired": {
+    "message": "Enter an end date.",
+    "description": "Field error shown when submitting a leave request without an end date."
+  },
+  "m49.apply.toBeforeFrom": {
+    "message": "End date cannot be before the start date.",
+    "description": "Field error shown when the leave end date is earlier than the start date."
+  },
+  "m49.apply.reasonTooLong": {
+    "message": "Reason must be 500 characters or fewer.",
+    "description": "Field error shown when a leave reason exceeds 500 characters."
+  },
+  "m49.apply.submit": {
+    "message": "Submit request",
+    "description": "Submit button inside the apply for leave dialog."
+  },
+  "m49.apply.submitted": {
+    "message": "Leave request submitted.",
+    "description": "Polite status announcement after submitting a leave request."
+  },
+  "m49.apply.conflict": {
+    "message": "Overlaps another request or exceeds your balance",
+    "description": "Error shown when applying for leave returns 409 conflict."
+  },
+  "m49.cancel.open": {
+    "message": "Cancel request",
+    "description": "Button to open the confirmation dialog to cancel a pending leave request."
+  },
+  "m49.cancel.title": {
+    "message": "Cancel leave request",
+    "description": "Dialog title for confirming cancellation of a pending leave request."
+  },
+  "m49.cancel.confirm": {
+    "message": "Cancel this pending leave request? The pending days will return to your balance.",
+    "description": "Confirmation text inside the cancel leave request dialog."
+  },
+  "m49.cancel.keep": {
+    "message": "Keep request",
+    "description": "Secondary button inside the cancel leave request dialog to dismiss without cancelling."
+  },
+  "m49.cancel.submit": {
+    "message": "Cancel request",
+    "description": "Confirm button inside the cancel leave request dialog."
+  },
+  "m49.cancel.done": {
+    "message": "Leave request cancelled.",
+    "description": "Polite status announcement after cancelling a leave request."
+  },
+  "m49.decide.approve": {
+    "message": "Approve",
+    "description": "Button for a leave approver to approve another staff member's pending leave request."
+  },
+  "m49.decide.reject": {
+    "message": "Reject",
+    "description": "Button for a leave approver to open the reject leave request dialog."
+  },
+  "m49.decide.approved": {
+    "message": "Leave request approved.",
+    "description": "Polite status announcement after approving a leave request."
+  },
+  "m49.decide.rejected": {
+    "message": "Leave request rejected.",
+    "description": "Polite status announcement after rejecting a leave request."
+  },
+  "m49.reject.title": {
+    "message": "Reject leave request",
+    "description": "Dialog title for rejecting a staff member's pending leave request."
+  },
+  "m49.reject.description": {
+    "message": "Add a note explaining why this leave request is rejected.",
+    "description": "Dialog description for rejecting a leave request."
+  },
+  "m49.reject.note": {
+    "message": "Decision note",
+    "description": "Textarea label for the required rejection note."
+  },
+  "m49.reject.noteHint": {
+    "message": "Required. Up to 500 characters.",
+    "description": "Helper hint under the rejection note textarea."
+  },
+  "m49.reject.noteRequired": {
+    "message": "Enter a note before rejecting.",
+    "description": "Field error shown when submitting a leave rejection without a note."
+  },
+  "m49.reject.noteTooLong": {
+    "message": "Note must be 500 characters or fewer.",
+    "description": "Field error shown when a rejection note exceeds 500 characters."
+  },
+  "m49.reject.submit": {
+    "message": "Reject request",
+    "description": "Submit button inside the reject leave request dialog."
+  },
+  "m49.leave.conflict": {
+    "message": "This leave request can no longer be changed. Refresh and check its status.",
+    "description": "Error shown when cancelling or deciding a leave request returns 409 conflict."
+  },
   "m50.permission.appraisalRead": {
     "message": "View staff appraisals",
     "description": "Permission description: View staff appraisals. For staff without administrative access, this covers their own appraisals."

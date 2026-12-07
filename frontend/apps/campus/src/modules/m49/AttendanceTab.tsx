@@ -9,6 +9,7 @@ import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
+import { ClockControl } from "./ClockControl";
 import { scopeToStaff, TimeQueryState, useM49StaffName } from "./StaffPicker";
 
 const WEEKDAY_KEY = {
@@ -57,7 +58,7 @@ export interface AttendanceTabProps {
   readonly ownStaffProfileId: string | null;
 }
 
-/** Assigned shift, daily attendance (newest first) and clock events (read-only, L1 cached). */
+/** Assigned shift, daily attendance (newest first), clock events and L2 own clock control. */
 export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -97,9 +98,16 @@ export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceT
         b.at.localeCompare(a.at),
       )
     : [];
+  const isOwn = staffProfileId === null || staffProfileId === ownStaffProfileId;
 
   return (
     <div className="min-w-0 space-y-6">
+      <ClockControl
+        events={sortedEvents}
+        isOwn={isOwn}
+        ownStaffProfileId={ownStaffProfileId}
+        loading={!events.data && !readFailed(events)}
+      />
       <section className="space-y-3" aria-labelledby="m49-shift-title">
         <h2 id="m49-shift-title" className="text-section-title font-semibold text-text-primary">
           {t("m49.shift.title")}

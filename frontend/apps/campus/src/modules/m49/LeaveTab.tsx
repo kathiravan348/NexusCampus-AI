@@ -1,5 +1,12 @@
 import type { LeaveBalance } from "@nexus/contracts";
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import {
   useLeaveBalances,
   useLeaveTypes,
@@ -12,6 +19,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { dayIn } from "../m41/SessionSchedule";
+import { LeaveApplyDialog } from "./LeaveApplyDialog";
+import { LeaveRequestActions } from "./LeaveRequestActions";
 import { scopeToStaff, TimeQueryState, useM49StaffName } from "./StaffPicker";
 
 const LEAVE_STATUS_TONE = {
@@ -28,7 +37,15 @@ export function leaveDaysLeft(
   return balance.granted + balance.carriedForward - balance.taken - balance.pending;
 }
 
-function LeaveRequestDetail({ requestId }: { readonly requestId: string }) {
+function LeaveRequestDetail({
+  requestId,
+  ownStaffProfileId,
+  onNotice,
+}: {
+  readonly requestId: string;
+  readonly ownStaffProfileId: string | null;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const detail = useStaffLeaveRequest(requestId);
 
@@ -59,6 +76,13 @@ function LeaveRequestDetail({ requestId }: { readonly requestId: string }) {
           {t("m49.detail.document", { fileName: row.document.fileName })}
         </p>
       )}
+      <LeaveRequestActions
+        requestId={row.id}
+        requestStaffProfileId={row.staffProfileId}
+        status={row.status}
+        ownStaffProfileId={ownStaffProfileId}
+        onNotice={onNotice}
+      />
     </div>
   );
 }
@@ -68,7 +92,7 @@ export interface LeaveTabProps {
   readonly ownStaffProfileId: string | null;
 }
 
-/** Leave balances for the current year and leave requests with on-demand detail panel (read-only). */
+/** Leave balances for the current year, leave requests, apply modal and detail actions (L1). */
 export function LeaveTab({ staffProfileId, ownStaffProfileId }: LeaveTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -81,6 +105,7 @@ export function LeaveTab({ staffProfileId, ownStaffProfileId }: LeaveTabProps) {
   const balances = useLeaveBalances(staffProfileId);
   const requests = useStaffLeaveRequests(staffProfileId);
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const leaveTypeName = (leaveTypeId: string) =>
     leaveTypes.data?.items.find((row) => row.id === leaveTypeId)?.name ??
@@ -104,8 +129,20 @@ export function LeaveTab({ staffProfileId, ownStaffProfileId }: LeaveTabProps) {
     ? selectedRequestId
     : null;
 
+  const isOwn = staffProfileId === null || staffProfileId === ownStaffProfileId;
+
   return (
     <div className="min-w-0 space-y-6">
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p
+            role="status"
+            className="rounded-md border border-border-default bg-bg-surface px-4 py-3 text-body-sm text-text-primary"
+          >
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <section className="space-y-3" aria-labelledby="m49-balances-title">
         <h2 id="m49-balances-title" className="text-section-title font-semibold text-text-primary">
           {t("m49.balances.title")}
@@ -171,9 +208,20 @@ export function LeaveTab({ staffProfileId, ownStaffProfileId }: LeaveTabProps) {
       </section>
 
       <section className="space-y-3" aria-labelledby="m49-requests-title">
-        <h2 id="m49-requests-title" className="text-section-title font-semibold text-text-primary">
-          {t("m49.requests.title")}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2
+            id="m49-requests-title"
+            className="text-section-title font-semibold text-text-primary"
+          >
+            {t("m49.requests.title")}
+          </h2>
+          <LeaveApplyDialog
+            leaveTypes={leaveTypes.data?.items ?? []}
+            isOwn={isOwn}
+            ownStaffProfileId={ownStaffProfileId}
+            onNotice={setNotice}
+          />
+        </div>
         {!requests.data || readFailed(requests) ? (
           <TimeQueryState query={requests} />
         ) : sortedRequests.length === 0 ? (
@@ -231,7 +279,13 @@ export function LeaveTab({ staffProfileId, ownStaffProfileId }: LeaveTabProps) {
                       {t(isOpen ? "m49.requests.hideDetails" : "m49.requests.viewDetails")}
                     </Button>
                   </div>
-                  {isOpen && <LeaveRequestDetail requestId={request.id} />}
+                  {isOpen && (
+                    <LeaveRequestDetail
+                      requestId={request.id}
+                      ownStaffProfileId={ownStaffProfileId}
+                      onNotice={setNotice}
+                    />
+                  )}
                 </li>
               );
             })}
