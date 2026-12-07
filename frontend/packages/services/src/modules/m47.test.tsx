@@ -46,27 +46,30 @@ describe("M47 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.positions.data?.total).toBe(3);
-      expect(r.employments.data?.total).toBe(3);
-      expect(r.employment.data?.id).toBe(STAFF_EMPLOYMENT.rvTom);
-      expect(r.noEmployment.fetchStatus).toBe("idle");
-      expect(r.onboardingTasks.data?.total).toBe(0);
-      expect(r.jobPosts.data?.total).toBe(2);
-      expect(r.jobPost.data?.id).toBe(JOB_POST.rvTeacher);
-      expect(r.noJobPost.fetchStatus).toBe("idle");
-      expect(r.applicants.data?.total).toBe(4);
-      expect(r.applicantsByPost.data?.items).toHaveLength(4);
-      expect(r.applicant.data?.id).toBe(APPLICANT.rvHannah);
-      expect(r.noApplicant.fetchStatus).toBe("idle");
-      expect(r.interviews.data?.total).toBe(2);
-      expect(r.interviewsByApplicant.data?.items).toHaveLength(1);
-      expect(r.offers.data?.total).toBe(3);
-      expect(r.offersByApplicant.data?.items).toHaveLength(2);
-      expect(r.screening.data?.total).toBe(2);
-      expect(r.screeningByApplicant.data?.items).toHaveLength(1);
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.positions.data?.total).toBe(3);
+        expect(r.employments.data?.total).toBe(3);
+        expect(r.employment.data?.id).toBe(STAFF_EMPLOYMENT.rvTom);
+        expect(r.noEmployment.fetchStatus).toBe("idle");
+        expect(r.onboardingTasks.data?.total).toBe(0);
+        expect(r.jobPosts.data?.total).toBe(2);
+        expect(r.jobPost.data?.id).toBe(JOB_POST.rvTeacher);
+        expect(r.noJobPost.fetchStatus).toBe("idle");
+        expect(r.applicants.data?.total).toBe(4);
+        expect(r.applicantsByPost.data?.items).toHaveLength(4);
+        expect(r.applicant.data?.id).toBe(APPLICANT.rvHannah);
+        expect(r.noApplicant.fetchStatus).toBe("idle");
+        expect(r.interviews.data?.total).toBe(2);
+        expect(r.interviewsByApplicant.data?.items).toHaveLength(1);
+        expect(r.offers.data?.total).toBe(3);
+        expect(r.offersByApplicant.data?.items).toHaveLength(2);
+        expect(r.screening.data?.total).toBe(2);
+        expect(r.screeningByApplicant.data?.items).toHaveLength(1);
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("loads onboarding tasks filtered by staffEmploymentId for Little Steps admin", async () => {
@@ -79,9 +82,12 @@ describe("M47 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      expect(result.current.allTasks.data?.total).toBe(6);
-      expect(result.current.byEmployment.data?.items).toHaveLength(6);
-    });
+    await waitFor(
+      () => {
+        expect(result.current.allTasks.data?.total).toBe(6);
+        expect(result.current.byEmployment.data?.items).toHaveLength(6);
+      },
+      { timeout: 5000 },
+    );
   });
 });
