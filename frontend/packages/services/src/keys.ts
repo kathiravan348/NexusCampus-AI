@@ -569,6 +569,25 @@ export const queryKeys = {
     rolloverDecisions: (s: KeyScope, runId: string | null) =>
       scoped(s, "m86", "rollover-runs", runId, "decisions"),
   },
+  m87: {
+    aidSponsors: (s: KeyScope) => scoped(s, "m87", "aid-sponsors"),
+    aidProgrammes: (s: KeyScope) => scoped(s, "m87", "aid-programmes"),
+    aidApplications: (s: KeyScope) => scoped(s, "m87", "aid-applications", "list"),
+    aidApplication: (s: KeyScope, applicationId: string | null) =>
+      scoped(s, "m87", "aid-applications", "detail", applicationId),
+    aidMeansTests: (s: KeyScope, applicationId: string | null) =>
+      scoped(s, "m87", "aid-means-tests", applicationId),
+    aidAwards: (s: KeyScope, programmeId: string | null) =>
+      scoped(s, "m87", "aid-awards", programmeId),
+    aidRenewalChecks: (s: KeyScope, awardId: string | null) =>
+      scoped(s, "m87", "aid-renewal-checks", awardId),
+    aidDisbursements: (s: KeyScope, awardId: string | null) =>
+      scoped(s, "m87", "aid-disbursements", awardId),
+    aidSponsorReports: (s: KeyScope, sponsorId: string | null) =>
+      scoped(s, "m87", "aid-sponsor-reports", sponsorId),
+    aidEligibilityMatches: (s: KeyScope, applicationId: string | null) =>
+      scoped(s, "m87", "aid-eligibility-matches", applicationId),
+  },
   m89: {
     labSafetyLogEntries: (s: KeyScope) => scoped(s, "m89", "lab-safety-log-entries"),
     labRiskChecks: (s: KeyScope, roomId: string | null) =>
