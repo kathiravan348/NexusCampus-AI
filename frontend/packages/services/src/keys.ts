@@ -511,6 +511,25 @@ export const queryKeys = {
     stockReorderSuggestions: (s: KeyScope, storeId: string | null) =>
       scoped(s, "m57", "stock-reorder-suggestions", storeId),
   },
+  m58: {
+    vendors: (s: KeyScope) => scoped(s, "m58", "vendors"),
+    purchaseRequisitions: (s: KeyScope) => scoped(s, "m58", "purchase-requisitions", "list"),
+    purchaseRequisition: (s: KeyScope, requisitionId: string | null) =>
+      scoped(s, "m58", "purchase-requisitions", "detail", requisitionId),
+    vendorQuotes: (s: KeyScope, requisitionId: string | null) =>
+      scoped(s, "m58", "vendor-quotes", requisitionId),
+    procurementQuoteComparisons: (s: KeyScope, requisitionId: string | null) =>
+      scoped(s, "m58", "procurement-quote-comparisons", requisitionId),
+    purchaseOrders: (s: KeyScope) => scoped(s, "m58", "purchase-orders", "list"),
+    purchaseOrder: (s: KeyScope, purchaseOrderId: string | null) =>
+      scoped(s, "m58", "purchase-orders", "detail", purchaseOrderId),
+    goodsReceipts: (s: KeyScope, purchaseOrderId: string | null) =>
+      scoped(s, "m58", "goods-receipts", purchaseOrderId),
+    vendorInvoices: (s: KeyScope, purchaseOrderId: string | null) =>
+      scoped(s, "m58", "vendor-invoices", purchaseOrderId),
+    purchaseThreeWayMatches: (s: KeyScope, purchaseOrderId: string | null) =>
+      scoped(s, "m58", "purchase-three-way-matches", purchaseOrderId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
