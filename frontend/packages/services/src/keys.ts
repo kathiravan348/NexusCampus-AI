@@ -479,6 +479,19 @@ export const queryKeys = {
       appraisalReviewId: string | null,
     ) => scoped(s, "m50", "appraisal-ai-suggestions", observationId, appraisalReviewId),
   },
+  m51: {
+    coverRequests: (s: KeyScope, date: string | null) =>
+      scoped(s, "m51", "cover-requests", "list", date),
+    coverRequest: (s: KeyScope, coverRequestId: string | null) =>
+      scoped(s, "m51", "cover-requests", "detail", coverRequestId),
+    coverAssignments: (s: KeyScope, coverRequestId: string | null) =>
+      scoped(s, "m51", "cover-assignments", coverRequestId),
+    coverProposals: (s: KeyScope, coverRequestId: string | null) =>
+      scoped(s, "m51", "cover-proposals", coverRequestId),
+    coverFairnessRules: (s: KeyScope) => scoped(s, "m51", "cover-fairness-rules"),
+    coverLoads: (s: KeyScope, weekStart: string | null) =>
+      scoped(s, "m51", "cover-loads", weekStart),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
