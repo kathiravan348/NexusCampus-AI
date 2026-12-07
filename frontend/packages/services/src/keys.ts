@@ -530,6 +530,15 @@ export const queryKeys = {
     purchaseThreeWayMatches: (s: KeyScope, purchaseOrderId: string | null) =>
       scoped(s, "m58", "purchase-three-way-matches", purchaseOrderId),
   },
+  m59: {
+    facilityBookings: (s: KeyScope) => scoped(s, "m59", "facility-bookings"),
+    maintenanceTickets: (s: KeyScope) => scoped(s, "m59", "maintenance-tickets", "list"),
+    maintenanceTicket: (s: KeyScope, ticketId: string | null) =>
+      scoped(s, "m59", "maintenance-tickets", "detail", ticketId),
+    maintenancePlans: (s: KeyScope) => scoped(s, "m59", "maintenance-plans"),
+    maintenanceAiTriages: (s: KeyScope, ticketId: string | null) =>
+      scoped(s, "m59", "maintenance-ai-triages", ticketId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
@@ -549,6 +558,18 @@ export const queryKeys = {
     rolloverRuns: (s: KeyScope) => scoped(s, "m86", "rollover-runs"),
     rolloverDecisions: (s: KeyScope, runId: string | null) =>
       scoped(s, "m86", "rollover-runs", runId, "decisions"),
+  },
+  m89: {
+    labSafetyLogEntries: (s: KeyScope) => scoped(s, "m89", "lab-safety-log-entries"),
+    labRiskChecks: (s: KeyScope, roomId: string | null) =>
+      scoped(s, "m89", "lab-risk-checks", roomId),
+    equipmentCalibrations: (s: KeyScope, assetId: string | null) =>
+      scoped(s, "m89", "equipment-calibrations", assetId),
+    practicalCompetencies: (s: KeyScope) => scoped(s, "m89", "practical-competencies"),
+    practicalLogEntries: (s: KeyScope, learnerId: string | null) =>
+      scoped(s, "m89", "practical-log-entries", learnerId),
+    practicalProgress: (s: KeyScope, learnerId: string | null) =>
+      scoped(s, "m89", "practical-progress", learnerId),
   },
   m91: {
     mediaItems: (s: KeyScope) => scoped(s, "m91", "media-items"),

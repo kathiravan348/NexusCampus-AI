@@ -262,6 +262,16 @@ function createDb() {
     goodsReceipts: clone(F.GOODS_RECEIPTS),
     vendorInvoices: clone(F.VENDOR_INVOICES),
     purchaseThreeWayMatches: clone(F.PURCHASE_THREE_WAY_MATCHES),
+    facilityBookings: clone(F.FACILITY_BOOKINGS),
+    maintenanceTickets: clone(F.MAINTENANCE_TICKETS),
+    maintenancePlans: clone(F.MAINTENANCE_PLANS),
+    maintenanceAiTriages: clone(F.MAINTENANCE_AI_TRIAGES),
+    labSafetyLogEntries: clone(F.LAB_SAFETY_LOG_ENTRIES),
+    labRiskChecks: clone(F.LAB_RISK_CHECKS),
+    equipmentCalibrations: clone(F.EQUIPMENT_CALIBRATIONS),
+    practicalCompetencies: clone(F.PRACTICAL_COMPETENCIES),
+    practicalLogEntries: clone(F.PRACTICAL_LOG_ENTRIES),
+    practicalProgress: clone(F.PRACTICAL_PROGRESS),
   };
 }
 

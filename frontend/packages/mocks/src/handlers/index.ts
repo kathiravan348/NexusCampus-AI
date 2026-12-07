@@ -58,8 +58,10 @@ import { m50Handlers } from "./m50";
 import { m51Handlers } from "./m51";
 import { m57Handlers } from "./m57";
 import { m58Handlers } from "./m58";
+import { m59Handlers } from "./m59";
 import { m83Handlers, m83WriteHandlers } from "./m83";
 import { m84Handlers } from "./m84";
+import { m89Handlers } from "./m89";
 import { m91Handlers, m91StorageHandlers } from "./m91";
 
 export { API_BASE } from "./route";
@@ -131,8 +133,10 @@ export const handlers: HttpHandler[] = [
   ...m51Handlers,
   ...m57Handlers,
   ...m58Handlers,
+  ...m59Handlers,
   ...m83Handlers,
   ...m84Handlers,
+  ...m89Handlers,
   ...m91Handlers,
   ...m91StorageHandlers,
   ...m31StorageHandlers,
