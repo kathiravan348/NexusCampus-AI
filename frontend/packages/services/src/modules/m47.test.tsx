@@ -1,8 +1,11 @@
 import {
   APPLICANT,
   CV_SCREENING_SUGGESTION,
+  INTERVIEW,
   JOB_POST,
   OFFER,
+  ONBOARDING_TASK,
+  POSITION,
   STAFF_EMPLOYMENT,
   TENANT,
   USER,
@@ -13,6 +16,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   useApplicant,
   useApplicants,
+  useCloseJobPost,
+  useCompleteOnboardingTask,
   useCvScreeningSuggestions,
   useDecideCvScreening,
   useInterviews,
@@ -22,8 +27,12 @@ import {
   useOffers,
   useOnboardingTasks,
   usePositions,
+  usePublishJobPost,
+  useRecordInterviewOutcome,
   useRecordOfferResponse,
   useSendOffer,
+  useSetEmploymentStatus,
+  useSetPositionStatus,
   useStaffEmployment,
   useStaffEmployments,
   useWithdrawOffer,
@@ -187,6 +196,117 @@ describe("M47 hooks", () => {
         expect(
           result.current.offers.data?.items.find((o) => o.id === OFFER.rvDavidSent)?.status,
         ).toBe("accepted");
+      },
+      { timeout: 5000 },
+    );
+  });
+
+  it("completes onboarding and updates positions, employments, posts and interviews", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.littleSteps, userId: USER.lsPriya });
+    const lsHook = renderHook(
+      () => ({
+        tasks: useOnboardingTasks(STAFF_EMPLOYMENT.lsArjun),
+        completeTask: useCompleteOnboardingTask(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(
+      () => {
+        expect(
+          lsHook.result.current.tasks.data?.items.find((t) => t.id === ONBOARDING_TASK.lsTraining)
+            ?.doneAt,
+        ).toBeNull();
+      },
+      { timeout: 5000 },
+    );
+    await act(async () => {
+      await lsHook.result.current.completeTask.mutateAsync({ taskId: ONBOARDING_TASK.lsTraining });
+    });
+    await waitFor(
+      () => {
+        expect(
+          lsHook.result.current.tasks.data?.items.find((t) => t.id === ONBOARDING_TASK.lsTraining)
+            ?.doneAt,
+        ).not.toBeNull();
+      },
+      { timeout: 5000 },
+    );
+
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const rvHook = renderHook(
+      () => ({
+        positions: usePositions(),
+        employments: useStaffEmployments(),
+        tom: useStaffEmployment(STAFF_EMPLOYMENT.rvTom),
+        jobPosts: useJobPosts(),
+        labPost: useJobPost(JOB_POST.rvLabTech),
+        interviews: useInterviews(),
+        hannahInterviews: useInterviews(APPLICANT.rvHannah),
+        setPosition: useSetPositionStatus(),
+        setEmployment: useSetEmploymentStatus(),
+        publishPost: usePublishJobPost(),
+        closePost: useCloseJobPost(),
+        recordOutcome: useRecordInterviewOutcome(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(
+      () => {
+        expect(rvHook.result.current.tom.data?.status).toBe("active");
+        expect(rvHook.result.current.labPost.data?.status).toBe("draft");
+        expect(rvHook.result.current.hannahInterviews.data?.items[0]?.status).toBe("scheduled");
+      },
+      { timeout: 5000 },
+    );
+
+    await act(async () => {
+      await rvHook.result.current.setPosition.mutateAsync({
+        positionId: POSITION.rvTeacher,
+        input: { status: "frozen" },
+      });
+      await rvHook.result.current.setEmployment.mutateAsync({
+        staffEmploymentId: STAFF_EMPLOYMENT.rvTom,
+        input: { status: "left", leftReason: "resigned", endDate: "2026-12-08" },
+      });
+      await rvHook.result.current.publishPost.mutateAsync({ jobPostId: JOB_POST.rvLabTech });
+      await rvHook.result.current.recordOutcome.mutateAsync({
+        interviewId: INTERVIEW.rvHannahScheduled,
+        input: { status: "done", scores: [], recommendation: "hire" },
+      });
+    });
+    await waitFor(
+      () => {
+        const r = rvHook.result.current;
+        expect(r.positions.data?.items.find((p) => p.id === POSITION.rvTeacher)?.status).toBe(
+          "frozen",
+        );
+        expect(r.tom.data?.status).toBe("left");
+        expect(r.employments.data?.items.find((e) => e.id === STAFF_EMPLOYMENT.rvTom)?.status).toBe(
+          "left",
+        );
+        expect(r.labPost.data?.status).toBe("published");
+        expect(r.jobPosts.data?.items.find((p) => p.id === JOB_POST.rvLabTech)?.status).toBe(
+          "published",
+        );
+        expect(r.hannahInterviews.data?.items[0]?.status).toBe("done");
+        expect(
+          r.interviews.data?.items.find((i) => i.id === INTERVIEW.rvHannahScheduled)
+            ?.recommendation,
+        ).toBe("hire");
+      },
+      { timeout: 5000 },
+    );
+
+    await act(async () => {
+      await rvHook.result.current.closePost.mutateAsync({ jobPostId: JOB_POST.rvLabTech });
+    });
+    await waitFor(
+      () => {
+        expect(rvHook.result.current.labPost.data?.status).toBe("closed");
+        expect(
+          rvHook.result.current.jobPosts.data?.items.find((p) => p.id === JOB_POST.rvLabTech)
+            ?.status,
+        ).toBe("closed");
       },
       { timeout: 5000 },
     );

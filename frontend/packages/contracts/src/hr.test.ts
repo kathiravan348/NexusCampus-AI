@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  EmploymentStatusInputSchema,
   OnboardingTaskSchema,
   PositionSchema,
+  PositionStatusInputSchema,
   StaffEmploymentSchema,
   type OnboardingTask,
   type Position,
@@ -290,5 +292,43 @@ describe("OnboardingTaskSchema", () => {
         doneAt: "2026-12-01T09:04:59Z",
       }),
     ).toThrow();
+  });
+});
+
+describe("HR write input schemas", () => {
+  it("validates PositionStatusInputSchema", () => {
+    for (const status of ["open", "frozen", "closed"] as const) {
+      expect(PositionStatusInputSchema.parse({ status })).toEqual({ status });
+    }
+    for (const row of [{}, { status: "draft" }, { status: "open", extra: 1 }]) {
+      expect(() => PositionStatusInputSchema.parse(row)).toThrow();
+    }
+  });
+
+  it("validates EmploymentStatusInputSchema", () => {
+    for (const status of ["onboarding", "active", "on_notice"] as const) {
+      expect(
+        EmploymentStatusInputSchema.parse({ status, leftReason: null, endDate: null }),
+      ).toEqual({ status, leftReason: null, endDate: null });
+    }
+    expect(
+      EmploymentStatusInputSchema.parse({
+        status: "left",
+        leftReason: "resigned",
+        endDate: "2026-12-08",
+      }),
+    ).toEqual({ status: "left", leftReason: "resigned", endDate: "2026-12-08" });
+
+    const bad = [
+      { status: "left", leftReason: null, endDate: "2026-12-08" },
+      { status: "left", leftReason: "resigned", endDate: null },
+      { status: "left", leftReason: "resigned" },
+      { status: "active", leftReason: "resigned", endDate: null },
+      { status: "active", leftReason: null, endDate: "2026-12-08" },
+      { status: "on_notice", leftReason: null, endDate: "2026-12-31" },
+      { status: "left", leftReason: "resigned", endDate: "not-a-date" },
+      { status: "active", leftReason: null, endDate: null, extra: true },
+    ];
+    for (const row of bad) expect(() => EmploymentStatusInputSchema.parse(row)).toThrow();
   });
 });
