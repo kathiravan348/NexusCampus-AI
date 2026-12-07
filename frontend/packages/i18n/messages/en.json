@@ -14155,6 +14155,566 @@
     "message": "Decide applicant screening outcomes",
     "description": "Permission description: Record a human decision on an applicant's screening outcome."
   },
+  "m47.nav.title": {
+    "message": "HR & recruitment",
+    "description": "Menu item and page title for HR & recruitment (M47)."
+  },
+  "m47.nav.summary": {
+    "message": "Staff records, onboarding, positions and hiring.",
+    "description": "Short description of the HR & recruitment module tile."
+  },
+  "m47.page.intro": {
+    "message": "Review staff employment records, onboarding checklists, approved positions and recruitment.",
+    "description": "Intro text under the HR & recruitment page heading."
+  },
+  "m47.page.tabs": {
+    "message": "HR and recruitment sections",
+    "description": "Accessible label for the tabs on the HR & recruitment page."
+  },
+  "m47.tab.staff": {
+    "message": "Staff",
+    "description": "Tab label for staff employment records."
+  },
+  "m47.tab.positions": {
+    "message": "Positions",
+    "description": "Tab label for approved positions."
+  },
+  "m47.tab.recruitment": {
+    "message": "Recruitment",
+    "description": "Tab label for job posts and applicants."
+  },
+  "m47.offline.loadMore": {
+    "message": "Connect to load more",
+    "description": "Shown when a section was not loaded before going offline."
+  },
+  "m47.staff.title": {
+    "message": "Staff records",
+    "description": "Heading of the staff employment records list."
+  },
+  "m47.staff.label": {
+    "message": "Staff employment records",
+    "description": "Accessible label of the staff records list."
+  },
+  "m47.staff.empty": {
+    "message": "No staff records yet",
+    "description": "Empty state when there are no staff employment records."
+  },
+  "m47.staff.unknown": {
+    "message": "Staff member",
+    "description": "Fallback label when a staff member's name is not available."
+  },
+  "m47.staff.numbered": {
+    "message": "Staff member {number}",
+    "description": "Numbered fallback label for a staff row when the person's name is not available."
+  },
+  "m47.staff.employeeNumber": {
+    "message": "Employee {number}",
+    "description": "Employee number shown on a staff employment record."
+  },
+  "m47.staff.positionUnassigned": {
+    "message": "No position assigned",
+    "description": "Shown when a staff record has no linked position."
+  },
+  "m47.staff.started": {
+    "message": "Started {date}",
+    "description": "Employment start date on a staff record."
+  },
+  "m47.staff.ended": {
+    "message": "Ends {date}",
+    "description": "Employment end date on a staff record."
+  },
+  "m47.staff.probation": {
+    "message": "Probation ends {date}",
+    "description": "Probation end date on a staff record."
+  },
+  "m47.staff.lineManager": {
+    "message": "Line manager: {name}",
+    "description": "Line manager name on a staff record."
+  },
+  "m47.staff.leftReason": {
+    "message": "Reason: {reason}",
+    "description": "Reason why a former staff member left."
+  },
+  "m47.staff.showOnboarding": {
+    "message": "Onboarding tasks",
+    "description": "Button to show onboarding tasks for a staff record."
+  },
+  "m47.staff.hideOnboarding": {
+    "message": "Hide onboarding",
+    "description": "Button to hide onboarding tasks for a selected staff record."
+  },
+  "m47.onboarding.title": {
+    "message": "Onboarding tasks",
+    "description": "Heading for a staff member's onboarding checklist."
+  },
+  "m47.onboarding.label": {
+    "message": "Onboarding tasks",
+    "description": "Accessible label for the onboarding tasks list."
+  },
+  "m47.onboarding.empty": {
+    "message": "No onboarding tasks yet",
+    "description": "Empty state when a staff record has no onboarding tasks."
+  },
+  "m47.onboarding.due": {
+    "message": "Due {date}",
+    "description": "Due date of an onboarding task."
+  },
+  "m47.onboarding.owner": {
+    "message": "Owner: {name}",
+    "description": "Staff member responsible for an onboarding task."
+  },
+  "m47.onboarding.done": {
+    "message": "Done",
+    "description": "Badge for a completed onboarding task."
+  },
+  "m47.onboarding.pending": {
+    "message": "Pending",
+    "description": "Badge for an incomplete onboarding task."
+  },
+  "m47.onboarding.doneBy": {
+    "message": "Completed by {name} on {date}",
+    "description": "Who completed an onboarding task and when."
+  },
+  "m47.employmentType.permanent": {
+    "message": "Permanent",
+    "description": "Employment type: permanent."
+  },
+  "m47.employmentType.fixedTerm": {
+    "message": "Fixed-term",
+    "description": "Employment type: fixed-term."
+  },
+  "m47.employmentType.partTime": {
+    "message": "Part-time",
+    "description": "Employment type: part-time."
+  },
+  "m47.employmentType.visiting": {
+    "message": "Visiting",
+    "description": "Employment type: visiting."
+  },
+  "m47.employmentType.contract": {
+    "message": "Contract",
+    "description": "Employment type: contract."
+  },
+  "m47.employmentStatus.onboarding": {
+    "message": "Onboarding",
+    "description": "Employment status: onboarding."
+  },
+  "m47.employmentStatus.active": {
+    "message": "Active",
+    "description": "Employment status: active."
+  },
+  "m47.employmentStatus.onNotice": {
+    "message": "On notice",
+    "description": "Employment status: on notice."
+  },
+  "m47.employmentStatus.left": {
+    "message": "Left",
+    "description": "Employment status: left."
+  },
+  "m47.leftReason.resigned": {
+    "message": "Resigned",
+    "description": "Reason a staff member left: resigned."
+  },
+  "m47.leftReason.retired": {
+    "message": "Retired",
+    "description": "Reason a staff member left: retired."
+  },
+  "m47.leftReason.contractEnd": {
+    "message": "Contract ended",
+    "description": "Reason a staff member left: contract ended."
+  },
+  "m47.leftReason.dismissed": {
+    "message": "Dismissed",
+    "description": "Reason a staff member left: dismissed."
+  },
+  "m47.leftReason.other": {
+    "message": "Other",
+    "description": "Reason a staff member left: other."
+  },
+  "m47.taskKind.document": {
+    "message": "Document",
+    "description": "Onboarding task kind: document."
+  },
+  "m47.taskKind.account": {
+    "message": "Account",
+    "description": "Onboarding task kind: account."
+  },
+  "m47.taskKind.training": {
+    "message": "Training",
+    "description": "Onboarding task kind: training."
+  },
+  "m47.taskKind.equipment": {
+    "message": "Equipment",
+    "description": "Onboarding task kind: equipment."
+  },
+  "m47.taskKind.induction": {
+    "message": "Induction",
+    "description": "Onboarding task kind: induction."
+  },
+  "m47.taskKind.other": {
+    "message": "Other",
+    "description": "Onboarding task kind: other."
+  },
+  "m47.positions.title": {
+    "message": "Positions",
+    "description": "Heading of the approved positions list."
+  },
+  "m47.positions.label": {
+    "message": "Approved positions",
+    "description": "Accessible label of the positions list."
+  },
+  "m47.positions.empty": {
+    "message": "No positions yet",
+    "description": "Empty state when there are no approved positions."
+  },
+  "m47.positions.filled": {
+    "message": "{filled} of {headcount} filled",
+    "description": "How many slots of a position's headcount are filled, e.g. 3 of 4 filled."
+  },
+  "m47.positionStatus.open": {
+    "message": "Open",
+    "description": "Position status: open."
+  },
+  "m47.positionStatus.frozen": {
+    "message": "Frozen",
+    "description": "Position status: frozen."
+  },
+  "m47.positionStatus.closed": {
+    "message": "Closed",
+    "description": "Position status: closed."
+  },
+  "m47.jobs.title": {
+    "message": "Job posts",
+    "description": "Heading of the job posts list."
+  },
+  "m47.jobs.label": {
+    "message": "Job posts",
+    "description": "Accessible label of the job posts list."
+  },
+  "m47.jobs.empty": {
+    "message": "No job posts yet",
+    "description": "Empty state when there are no job posts."
+  },
+  "m47.jobs.closesOn": {
+    "message": "Closes {date}",
+    "description": "Closing date of a job post."
+  },
+  "m47.jobs.channels": {
+    "message": "Channels: {channels}",
+    "description": "External job board channels where a job post is listed."
+  },
+  "m47.jobs.noChannels": {
+    "message": "No external channels",
+    "description": "Shown when a job post has no external channels."
+  },
+  "m47.jobs.aiDrafted": {
+    "message": "AI-drafted",
+    "description": "Badge marking a job post whose text was drafted by AI."
+  },
+  "m47.jobs.viewApplicants": {
+    "message": "View applicants",
+    "description": "Button to list applicants for a job post."
+  },
+  "m47.jobs.selected": {
+    "message": "Showing applicants",
+    "description": "Button label on the currently selected job post."
+  },
+  "m47.jobStatus.draft": {
+    "message": "Draft",
+    "description": "Job post status: draft."
+  },
+  "m47.jobStatus.published": {
+    "message": "Published",
+    "description": "Job post status: published."
+  },
+  "m47.jobStatus.closed": {
+    "message": "Closed",
+    "description": "Job post status: closed."
+  },
+  "m47.applicants.title": {
+    "message": "Applicants for {job}",
+    "description": "Heading of the applicant list for a selected job post."
+  },
+  "m47.applicants.label": {
+    "message": "Applicants",
+    "description": "Accessible label of the applicants list."
+  },
+  "m47.applicants.empty": {
+    "message": "No applicants yet",
+    "description": "Empty state when a job post has no applicants."
+  },
+  "m47.applicants.appliedOn": {
+    "message": "Applied {date}",
+    "description": "Date when an applicant applied."
+  },
+  "m47.applicants.open": {
+    "message": "View applicant",
+    "description": "Button to open an applicant's details."
+  },
+  "m47.stage.applied": {
+    "message": "Applied",
+    "description": "Applicant stage: applied."
+  },
+  "m47.stage.screening": {
+    "message": "Screening",
+    "description": "Applicant stage: screening."
+  },
+  "m47.stage.interview": {
+    "message": "Interview",
+    "description": "Applicant stage: interview."
+  },
+  "m47.stage.offer": {
+    "message": "Offer",
+    "description": "Applicant stage: offer."
+  },
+  "m47.stage.hired": {
+    "message": "Hired",
+    "description": "Applicant stage: hired."
+  },
+  "m47.stage.rejected": {
+    "message": "Rejected",
+    "description": "Applicant stage: rejected."
+  },
+  "m47.stage.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Applicant stage: withdrawn."
+  },
+  "m47.source.direct": {
+    "message": "Direct",
+    "description": "Applicant source: direct."
+  },
+  "m47.source.channel": {
+    "message": "Channel",
+    "description": "Applicant source: external channel."
+  },
+  "m47.source.referral": {
+    "message": "Referral",
+    "description": "Applicant source: referral."
+  },
+  "m47.source.import": {
+    "message": "Import",
+    "description": "Applicant source: imported."
+  },
+  "m47.rejectionReason.notQualified": {
+    "message": "Not qualified",
+    "description": "Rejection reason: not qualified."
+  },
+  "m47.rejectionReason.positionFilled": {
+    "message": "Position filled",
+    "description": "Rejection reason: position filled."
+  },
+  "m47.rejectionReason.failedInterview": {
+    "message": "Did not pass interview",
+    "description": "Rejection reason: failed interview."
+  },
+  "m47.rejectionReason.other": {
+    "message": "Other",
+    "description": "Rejection reason: other."
+  },
+  "m47.applicant.back": {
+    "message": "Back to applicants",
+    "description": "Button to return from applicant details to the recruitment view."
+  },
+  "m47.applicant.email": {
+    "message": "Email: {email}",
+    "description": "Applicant email shown only inside the applicant detail view."
+  },
+  "m47.applicant.phone": {
+    "message": "Phone: {phone}",
+    "description": "Applicant phone number shown only inside the applicant detail view."
+  },
+  "m47.applicant.rejection": {
+    "message": "Rejection reason: {reason}",
+    "description": "Reason why a rejected applicant was not selected."
+  },
+  "m47.applicant.cv": {
+    "message": "CV: {fileName} ({size})",
+    "description": "Uploaded CV file name and size on the applicant detail."
+  },
+  "m47.applicant.noCv": {
+    "message": "No CV uploaded",
+    "description": "Shown when an applicant has no uploaded CV."
+  },
+  "m47.applicant.retainUntil": {
+    "message": "Keep until {date}",
+    "description": "Retention date for an applicant's data."
+  },
+  "m47.cv.bytes": {
+    "message": "{value} B",
+    "description": "File size in bytes."
+  },
+  "m47.cv.kilobytes": {
+    "message": "{value} KB",
+    "description": "File size in kilobytes."
+  },
+  "m47.cv.megabytes": {
+    "message": "{value} MB",
+    "description": "File size in megabytes."
+  },
+  "m47.screening.title": {
+    "message": "CV screening suggestions",
+    "description": "Heading of the AI CV screening suggestions section."
+  },
+  "m47.screening.label": {
+    "message": "CV screening suggestions",
+    "description": "Accessible label of the CV screening suggestions list."
+  },
+  "m47.screening.empty": {
+    "message": "No CV screening suggestions yet",
+    "description": "Empty state when an applicant has no CV screening suggestions."
+  },
+  "m47.screening.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Required label on every AI CV screening suggestion panel."
+  },
+  "m47.screening.matchBand": {
+    "message": "Match band: {band}",
+    "description": "Suggested match band on a CV screening panel."
+  },
+  "m47.screening.reasonsTitle": {
+    "message": "Reasons",
+    "description": "Heading for the criteria and evidence list in a CV screening suggestion."
+  },
+  "m47.screening.biasPassed": {
+    "message": "Bias check passed",
+    "description": "Badge when the AI screening bias check passed."
+  },
+  "m47.screening.biasFailed": {
+    "message": "Bias check not passed",
+    "description": "Badge when the AI screening bias check did not pass."
+  },
+  "m47.screening.decidedBy": {
+    "message": "Decided by {name} on {date}",
+    "description": "Staff member who recorded the decision on a CV screening suggestion and when."
+  },
+  "m47.matchBand.strong": {
+    "message": "Strong",
+    "description": "CV match band: strong."
+  },
+  "m47.matchBand.partial": {
+    "message": "Partial",
+    "description": "CV match band: partial."
+  },
+  "m47.matchBand.weak": {
+    "message": "Weak",
+    "description": "CV match band: weak."
+  },
+  "m47.decision.pending": {
+    "message": "Pending",
+    "description": "CV screening decision: pending human review."
+  },
+  "m47.decision.accepted": {
+    "message": "Accepted",
+    "description": "CV screening decision: accepted by a person."
+  },
+  "m47.decision.overridden": {
+    "message": "Overridden",
+    "description": "CV screening decision: overridden by a person."
+  },
+  "m47.interviews.title": {
+    "message": "Interviews",
+    "description": "Heading of the applicant's interviews section."
+  },
+  "m47.interviews.label": {
+    "message": "Interviews",
+    "description": "Accessible label of the interviews list."
+  },
+  "m47.interviews.empty": {
+    "message": "No interviews yet",
+    "description": "Empty state when an applicant has no interviews."
+  },
+  "m47.interviews.duration": {
+    "message": "{minutes} min",
+    "description": "Interview duration in minutes."
+  },
+  "m47.interviews.recommendation": {
+    "message": "Recommendation: {value}",
+    "description": "Panel recommendation from a completed interview."
+  },
+  "m47.interviewMode.inPerson": {
+    "message": "In person",
+    "description": "Interview mode: in person."
+  },
+  "m47.interviewMode.video": {
+    "message": "Video",
+    "description": "Interview mode: video call."
+  },
+  "m47.interviewMode.phone": {
+    "message": "Phone",
+    "description": "Interview mode: phone call."
+  },
+  "m47.interviewStatus.scheduled": {
+    "message": "Scheduled",
+    "description": "Interview status: scheduled."
+  },
+  "m47.interviewStatus.done": {
+    "message": "Done",
+    "description": "Interview status: done."
+  },
+  "m47.interviewStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Interview status: cancelled."
+  },
+  "m47.interviewStatus.noShow": {
+    "message": "No-show",
+    "description": "Interview status: applicant did not attend."
+  },
+  "m47.recommendation.hire": {
+    "message": "Hire",
+    "description": "Interview recommendation: hire."
+  },
+  "m47.recommendation.hold": {
+    "message": "Hold",
+    "description": "Interview recommendation: hold."
+  },
+  "m47.recommendation.reject": {
+    "message": "Reject",
+    "description": "Interview recommendation: reject."
+  },
+  "m47.offers.title": {
+    "message": "Offers",
+    "description": "Heading of the applicant's offers section."
+  },
+  "m47.offers.label": {
+    "message": "Offers",
+    "description": "Accessible label of the offers list."
+  },
+  "m47.offers.empty": {
+    "message": "No offers yet",
+    "description": "Empty state when an applicant has no offers."
+  },
+  "m47.offers.startDate": {
+    "message": "Starts {date}",
+    "description": "Proposed start date on an employment offer."
+  },
+  "m47.offers.sentAt": {
+    "message": "Sent {date}",
+    "description": "When an employment offer was sent."
+  },
+  "m47.offers.respondedAt": {
+    "message": "Responded {date}",
+    "description": "When an applicant responded to an employment offer."
+  },
+  "m47.offerStatus.draft": {
+    "message": "Draft",
+    "description": "Offer status: draft."
+  },
+  "m47.offerStatus.sent": {
+    "message": "Sent",
+    "description": "Offer status: sent."
+  },
+  "m47.offerStatus.accepted": {
+    "message": "Accepted",
+    "description": "Offer status: accepted."
+  },
+  "m47.offerStatus.declined": {
+    "message": "Declined",
+    "description": "Offer status: declined."
+  },
+  "m47.offerStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Offer status: withdrawn."
+  },
   "m48.permission.payrollRead": {
     "message": "View payroll",
     "description": "Permission description: View payroll runs and salary details."
