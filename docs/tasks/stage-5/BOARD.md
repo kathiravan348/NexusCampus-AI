@@ -46,7 +46,7 @@
 | NEX-367 | Fixtures (M87): sponsors, programmes, applications, means tests, awards, renewals, disbursements, sponsor reports, AI matching — split D150 | B | planned | → Codex | 359, 391, 364, 365 |
 | NEX-402 | Fixtures (M88): statutory return packs, runs, issues; archive records and versions — split from NEX-367 | B | done | Gemini | 360, 392, 364, 365 |
 | NEX-403 | Fixtures (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-367 | B | planned | → Codex | 361, 395, 364, 365 |
-| NEX-404 | Fixtures (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-367 | B | planned | → Gemini | 362, 396, 363, 364, 365 |
+| NEX-404 | Fixtures (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-367 | B | ready-for-review | Gemini | 362, 396, 363, 364, 365 |
 | NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365, 397, 398 |
 | NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 368 |
 | NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 402, 403, 404, 369 |
