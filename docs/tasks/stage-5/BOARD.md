@@ -66,7 +66,7 @@
 | NEX-417 | M47 recruitment write controls in the HR & recruitment screens (job posts, stage moves, CV decisions, offers, interview outcome), i18n, guides — split D162, D163 | C | done | Gemini | 371, 416 |
 | NEX-418 | M47 staff write controls (onboarding done, position status, employment status), i18n, guides — split D163 | C | done | Gemini | 417 |
 | NEX-372 | M49 staff attendance & leave screens (read): shifts, attendance days, clock events, leave balances and requests — split D164 | C | done | Gemini | 405, 418 |
-| NEX-419 | M49 writes (mocks + services): clock in / out with the L2 offline queue (`clientId` dedupe), leave apply / cancel / approve / reject — split D164 | B | ready-for-review | Gemini | 405, 372 |
+| NEX-419 | M49 writes (mocks + services): clock in / out with the L2 offline queue (`clientId` dedupe), leave apply / cancel / approve / reject — split D164 | B | done | Gemini | 405, 372 |
 | NEX-420 | M49 write controls: clock in / out (offline L2 queue), leave apply / cancel / decide, i18n, guides — split D164 | C | planned | → Gemini | 419 |
 | NEX-373 | M48 Payroll (online only; payslips to the staff member) | C | draft | — | 406, 420 |
 | NEX-374 | M50 Appraisal & development | C | draft | — | 407, 373 |
