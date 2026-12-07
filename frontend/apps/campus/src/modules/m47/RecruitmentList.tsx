@@ -1,22 +1,16 @@
-import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useApplicants, useJobPosts } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { useCalendarDate } from "../m38/SupportPlanList";
+import { STAGE_TONE } from "./ApplicantActions";
 import { ApplicantDetail } from "./ApplicantDetail";
+import { JobPostActions } from "./JobPostActions";
 import { HrQueryState } from "./StaffList";
 
 const JOB_TONE = { draft: "neutral", published: "success", closed: "warning" } as const;
-const STAGE_TONE = {
-  applied: "neutral",
-  screening: "info",
-  interview: "info",
-  offer: "warning",
-  hired: "success",
-  rejected: "danger",
-  withdrawn: "neutral",
-} as const;
 
 function JobApplicants({
   jobPostId,
@@ -89,7 +83,7 @@ export interface RecruitmentListProps {
   readonly onSelectApplicant: (applicantId: string | null) => void;
 }
 
-/** Job posts and their applicants (read-only); opening an applicant shows `ApplicantDetail`. */
+/** Job posts and their applicants; opening an applicant shows `ApplicantDetail`. */
 export function RecruitmentList({
   selectedJobPostId,
   onSelectJobPost,
@@ -99,6 +93,7 @@ export function RecruitmentList({
   const t = useText();
   const calendarDate = useCalendarDate();
   const jobs = useJobPosts();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   if (selectedApplicantId !== null) {
     return (
@@ -112,6 +107,16 @@ export function RecruitmentList({
 
   return (
     <div className="space-y-6">
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p
+            role="status"
+            className="rounded-md border border-border-default bg-bg-surface px-4 py-3 text-body-sm text-text-primary"
+          >
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <section className="space-y-3" aria-labelledby="m47-jobs-title">
         <h2 id="m47-jobs-title" className="text-section-title font-semibold text-text-primary">
           {t("m47.jobs.title")}
@@ -126,7 +131,7 @@ export function RecruitmentList({
               return (
                 <li
                   key={job.id}
-                  className="flex flex-col gap-3 rounded-lg border border-border-default bg-bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-lg border border-border-default bg-bg-surface p-4 sm:flex-row sm:items-start sm:justify-between"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -145,18 +150,27 @@ export function RecruitmentList({
                       · {t("m47.jobs.closesOn", { date: calendarDate(job.closesOn) })}
                     </p>
                   </div>
-                  <Button
-                    variant={selected ? "primary" : "secondary"}
-                    className="min-h-11 shrink-0"
-                    aria-pressed={selected}
-                    aria-describedby={headingId}
-                    onClick={() => {
-                      onSelectApplicant(null);
-                      onSelectJobPost(selected ? null : job.id);
-                    }}
-                  >
-                    {t(selected ? "m47.jobs.selected" : "m47.jobs.viewApplicants")}
-                  </Button>
+                  <div className="flex flex-wrap items-start gap-2 shrink-0">
+                    <JobPostActions
+                      jobPostId={job.id}
+                      status={job.status}
+                      aiDrafted={job.aiDrafted}
+                      describedBy={headingId}
+                      onNotice={setNotice}
+                    />
+                    <Button
+                      variant={selected ? "primary" : "secondary"}
+                      className="min-h-11 shrink-0"
+                      aria-pressed={selected}
+                      aria-describedby={headingId}
+                      onClick={() => {
+                        onSelectApplicant(null);
+                        onSelectJobPost(selected ? null : job.id);
+                      }}
+                    >
+                      {t(selected ? "m47.jobs.selected" : "m47.jobs.viewApplicants")}
+                    </Button>
+                  </div>
                 </li>
               );
             })}
