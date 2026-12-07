@@ -588,6 +588,20 @@ export const queryKeys = {
     aidEligibilityMatches: (s: KeyScope, applicationId: string | null) =>
       scoped(s, "m87", "aid-eligibility-matches", applicationId),
   },
+  m88: {
+    statutoryReturnPacks: (s: KeyScope) => scoped(s, "m88", "statutory-return-packs"),
+    statutoryReturnRuns: (s: KeyScope, packId: string | null) =>
+      scoped(s, "m88", "statutory-return-runs", "list", packId),
+    statutoryReturnRun: (s: KeyScope, runId: string | null) =>
+      scoped(s, "m88", "statutory-return-runs", "detail", runId),
+    statutoryReturnIssues: (s: KeyScope, runId: string | null) =>
+      scoped(s, "m88", "statutory-return-issues", runId),
+    archiveRecords: (s: KeyScope) => scoped(s, "m88", "archive-records", "list"),
+    archiveRecord: (s: KeyScope, recordId: string | null) =>
+      scoped(s, "m88", "archive-records", "detail", recordId),
+    archiveRecordVersions: (s: KeyScope, recordId: string | null) =>
+      scoped(s, "m88", "archive-record-versions", recordId),
+  },
   m89: {
     labSafetyLogEntries: (s: KeyScope) => scoped(s, "m89", "lab-safety-log-entries"),
     labRiskChecks: (s: KeyScope, roomId: string | null) =>

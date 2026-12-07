@@ -285,6 +285,11 @@ function createDb() {
     aidDisbursements: clone(F.AID_DISBURSEMENTS),
     aidSponsorReports: clone(F.AID_SPONSOR_REPORTS),
     aidEligibilityMatches: clone(F.AID_ELIGIBILITY_MATCHES),
+    statutoryReturnPacks: clone(F.STATUTORY_RETURN_PACKS),
+    statutoryReturnRuns: clone(F.STATUTORY_RETURN_RUNS),
+    statutoryReturnIssues: clone(F.STATUTORY_RETURN_ISSUES),
+    archiveRecords: clone(F.ARCHIVE_RECORDS),
+    archiveRecordVersions: clone(F.ARCHIVE_RECORD_VERSIONS),
   };
 }
 
