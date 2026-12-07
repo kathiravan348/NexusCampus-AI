@@ -36,10 +36,12 @@
 | NEX-396 | Contracts (M71): publications, ethics approvals — split from NEX-362 | B | done | Codex | 362 |
 | NEX-363 | Contracts (M72): accreditation frameworks, criteria, evidence links, self-study reports (AI drafts reviewed) | B | planned | → Gemini | 361 |
 | NEX-364 | Stage 5 access (mock only, D75): permission codes, roles, menu, module entitlements in `fixtures/stage5-access.ts` | B | planned | → Codex | 349–363, 388 |
-| NEX-365 | Fixtures: M47–M51 for the 5 demo tenants and the Group | B | draft | — | 349–353, 388, 364 |
+| NEX-365 | Fixtures (M47): positions, staff employment, onboarding, recruitment for the 5 demo tenants — split D148 | B | planned | → Gemini | 349, 388, 364 |
+| NEX-397 | Fixtures (M49, M48): shifts, clock events, attendance, leave; rule packs, salary structures, pay runs, payslips, filings — split from NEX-365 | B | draft | — | 350, 351, 365 |
+| NEX-398 | Fixtures (M50, M51): goals, observations, appraisals, PD, certifications, AI summaries; cover requests, proposals, log, fairness — split from NEX-365 | B | draft | — | 352, 353, 397 |
 | NEX-366 | Fixtures: M57–M59, M89, M63 | B | draft | — | 354–358, 364 |
 | NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
-| NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365 |
+| NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365, 397, 398 |
 | NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 368 |
 | NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 369 |
 | NEX-371 | M47 HR & recruitment (CV screening suggestions, a person decides) | C | draft | — | 368 |
