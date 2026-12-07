@@ -892,6 +892,10 @@
     "valid": true
   },
   {
+    "text": "Acknowledge institutional policies",
+    "valid": true
+  },
+  {
     "text": "Action",
     "valid": true
   },
@@ -1348,6 +1352,10 @@
     "valid": true
   },
   {
+    "text": "Approve leave requests",
+    "valid": true
+  },
+  {
     "text": "Approve or deny access requests, grants and keys.",
     "valid": true
   },
@@ -1777,6 +1785,10 @@
   },
   {
     "text": "Book a learner",
+    "valid": true
+  },
+  {
+    "text": "Book facilities",
     "valid": true
   },
   {
@@ -2428,6 +2440,10 @@
     "valid": true
   },
   {
+    "text": "Clock in and out",
+    "valid": true
+  },
+  {
     "text": "Close",
     "valid": true
   },
@@ -2892,6 +2908,10 @@
     "valid": true
   },
   {
+    "text": "Create purchase requisitions",
+    "valid": true
+  },
+  {
     "text": "Created",
     "valid": true
   },
@@ -3092,7 +3112,15 @@
     "valid": true
   },
   {
+    "text": "Decide applicant screening outcomes",
+    "valid": true
+  },
+  {
     "text": "Decide leave requests",
+    "valid": true
+  },
+  {
+    "text": "Decide research ethics reviews",
     "valid": true
   },
   {
@@ -5540,7 +5568,15 @@
     "valid": true
   },
   {
+    "text": "Manage accreditation",
+    "valid": true
+  },
+  {
     "text": "Manage admissions",
+    "valid": true
+  },
+  {
+    "text": "Manage archived records",
     "valid": true
   },
   {
@@ -5552,6 +5588,10 @@
     "valid": true
   },
   {
+    "text": "Manage facilities",
+    "valid": true
+  },
+  {
     "text": "Manage family records",
     "valid": true
   },
@@ -5560,7 +5600,15 @@
     "valid": true
   },
   {
+    "text": "Manage financial aid",
+    "valid": true
+  },
+  {
     "text": "Manage forms, fields and workflows",
+    "valid": true
+  },
+  {
+    "text": "Manage governance records",
     "valid": true
   },
   {
@@ -5568,7 +5616,23 @@
     "valid": true
   },
   {
+    "text": "Manage institutional policies",
+    "valid": true
+  },
+  {
+    "text": "Manage inventory and assets",
+    "valid": true
+  },
+  {
+    "text": "Manage labs and workshops",
+    "valid": true
+  },
+  {
     "text": "Manage learner records",
+    "valid": true
+  },
+  {
+    "text": "Manage leave policies",
     "valid": true
   },
   {
@@ -5580,11 +5644,47 @@
     "valid": true
   },
   {
+    "text": "Manage procurement",
+    "valid": true
+  },
+  {
+    "text": "Manage recruitment",
+    "valid": true
+  },
+  {
+    "text": "Manage research and grants",
+    "valid": true
+  },
+  {
     "text": "Manage roles and assignments",
     "valid": true
   },
   {
+    "text": "Manage service desk tickets",
+    "valid": true
+  },
+  {
     "text": "Manage single sign-on",
+    "valid": true
+  },
+  {
+    "text": "Manage staff appraisals",
+    "valid": true
+  },
+  {
+    "text": "Manage staff records",
+    "valid": true
+  },
+  {
+    "text": "Manage statutory payroll filings",
+    "valid": true
+  },
+  {
+    "text": "Manage statutory returns",
+    "valid": true
+  },
+  {
+    "text": "Manage substitute assignments",
     "valid": true
   },
   {
@@ -5689,6 +5789,10 @@
   },
   {
     "text": "Mastery",
+    "valid": true
+  },
+  {
+    "text": "Match supplier invoices",
     "valid": true
   },
   {
@@ -7380,6 +7484,10 @@
     "valid": true
   },
   {
+    "text": "Open service desk tickets",
+    "valid": true
+  },
+  {
     "text": "Open transcript",
     "valid": true
   },
@@ -8372,6 +8480,10 @@
     "valid": true
   },
   {
+    "text": "Record lab and workshop activity",
+    "valid": true
+  },
+  {
     "text": "Record pack",
     "valid": true
   },
@@ -8380,7 +8492,19 @@
     "valid": true
   },
   {
+    "text": "Record practical training sign-offs",
+    "valid": true
+  },
+  {
     "text": "Record receipt",
+    "valid": true
+  },
+  {
+    "text": "Record staff observations",
+    "valid": true
+  },
+  {
+    "text": "Record stock counts",
     "valid": true
   },
   {
@@ -8608,6 +8732,10 @@
     "valid": true
   },
   {
+    "text": "Report facility issues",
+    "valid": true
+  },
+  {
     "text": "Request",
     "valid": true
   },
@@ -8617,6 +8745,10 @@
   },
   {
     "text": "Request export",
+    "valid": true
+  },
+  {
+    "text": "Request leave",
     "valid": true
   },
   {
@@ -8997,6 +9129,10 @@
   },
   {
     "text": "Run an accessibility check before publishing.",
+    "valid": true
+  },
+  {
+    "text": "Run payroll",
     "valid": true
   },
   {
@@ -9877,6 +10013,10 @@
   },
   {
     "text": "Submit",
+    "valid": true
+  },
+  {
+    "text": "Submit financial aid applications",
     "valid": true
   },
   {
@@ -11388,11 +11528,19 @@
     "valid": true
   },
   {
+    "text": "View accreditation records",
+    "valid": true
+  },
+  {
     "text": "View admissions",
     "valid": true
   },
   {
     "text": "View and verify issued certificates and letters.",
+    "valid": true
+  },
+  {
+    "text": "View archived records",
     "valid": true
   },
   {
@@ -11416,6 +11564,10 @@
     "valid": true
   },
   {
+    "text": "View facility bookings",
+    "valid": true
+  },
+  {
     "text": "View family records",
     "valid": true
   },
@@ -11424,7 +11576,15 @@
     "valid": true
   },
   {
+    "text": "View financial aid records",
+    "valid": true
+  },
+  {
     "text": "View forms, fields and workflows",
+    "valid": true
+  },
+  {
+    "text": "View governance records",
     "valid": true
   },
   {
@@ -11436,11 +11596,23 @@
     "valid": true
   },
   {
+    "text": "View institutional policies",
+    "valid": true
+  },
+  {
+    "text": "View inventory and assets",
+    "valid": true
+  },
+  {
     "text": "View issued documents",
     "valid": true
   },
   {
     "text": "View key metrics for your institution.",
+    "valid": true
+  },
+  {
+    "text": "View lab and workshop records",
     "valid": true
   },
   {
@@ -11464,11 +11636,35 @@
     "valid": true
   },
   {
+    "text": "View payroll",
+    "valid": true
+  },
+  {
+    "text": "View payslips",
+    "valid": true
+  },
+  {
+    "text": "View procurement records",
+    "valid": true
+  },
+  {
+    "text": "View professional development",
+    "valid": true
+  },
+  {
+    "text": "View recruitment records",
+    "valid": true
+  },
+  {
     "text": "View report cards",
     "valid": true
   },
   {
     "text": "View requests",
+    "valid": true
+  },
+  {
+    "text": "View research and grants",
     "valid": true
   },
   {
@@ -11484,7 +11680,27 @@
     "valid": true
   },
   {
+    "text": "View service desk tickets",
+    "valid": true
+  },
+  {
     "text": "View sessions, recordings and class summaries.",
+    "valid": true
+  },
+  {
+    "text": "View staff appraisals",
+    "valid": true
+  },
+  {
+    "text": "View staff attendance",
+    "valid": true
+  },
+  {
+    "text": "View staff records",
+    "valid": true
+  },
+  {
+    "text": "View substitute assignments",
     "valid": true
   },
   {
@@ -15292,6 +15508,10 @@
     "valid": true
   },
   {
+    "text": "आपूर्तिकर्ता के बिलों का मिलान करें",
+    "valid": true
+  },
+  {
     "text": "आमंत्रण भेजा गया।",
     "valid": true
   },
@@ -15428,6 +15648,18 @@
     "valid": true
   },
   {
+    "text": "आर्थिक सहायता के अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "आर्थिक सहायता के आवेदन जमा करें",
+    "valid": true
+  },
+  {
+    "text": "आर्थिक सहायता प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "आवंटित कक्षों में पर्याप्त सीटें नहीं हैं।",
     "valid": true
   },
@@ -15449,6 +15681,10 @@
   },
   {
     "text": "आवश्यकताएँ",
+    "valid": true
+  },
+  {
+    "text": "आवेदक की छँटनी का निर्णय लें",
     "valid": true
   },
   {
@@ -16576,6 +16812,22 @@
     "valid": true
   },
   {
+    "text": "कर्मचारियों की उपस्थिति देखें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों के कार्य का अवलोकन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों के कार्य-मूल्यांकन देखें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों के कार्य-मूल्यांकन प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "कर्मचारियों द्वारा जारी करने पर",
     "valid": true
   },
@@ -16585,6 +16837,14 @@
   },
   {
     "text": "कर्मचारी {number}",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी अभिलेख प्रबंधित करें",
     "valid": true
   },
   {
@@ -16645,6 +16905,10 @@
   },
   {
     "text": "काम जमा करने का समय समाप्त हो गया है।",
+    "valid": true
+  },
+  {
+    "text": "काम शुरू और समाप्त होने का समय दर्ज करें",
     "valid": true
   },
   {
@@ -17416,6 +17680,18 @@
     "valid": true
   },
   {
+    "text": "खरीद अनुरोध बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "खरीद अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "खरीद प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "खरीदार: {email}",
     "valid": true
   },
@@ -17820,7 +18096,19 @@
     "valid": true
   },
   {
+    "text": "छुट्टी का अनुरोध करें",
+    "valid": true
+  },
+  {
     "text": "छुट्टी का नाम",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी की नीतियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी के अनुरोध मंज़ूर करें",
     "valid": true
   },
   {
@@ -19228,6 +19516,22 @@
     "valid": true
   },
   {
+    "text": "परिसर की सुविधा बुक करें",
+    "valid": true
+  },
+  {
+    "text": "परिसर की सुविधा में समस्या की सूचना दें",
+    "valid": true
+  },
+  {
+    "text": "परिसर की सुविधाएँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "परिसर की सुविधाओं की बुकिंग देखें",
+    "valid": true
+  },
+  {
     "text": "परीक्षण",
     "valid": true
   },
@@ -20088,6 +20392,14 @@
     "valid": true
   },
   {
+    "text": "प्रत्यायन अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "प्रत्यायन प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "प्रत्येक पंक्ति में एक राशि भरें। कुल डेबिट और कुल क्रेडिट बराबर होने चाहिए।",
     "valid": true
   },
@@ -20185,6 +20497,18 @@
   },
   {
     "text": "प्रयोगशाला",
+    "valid": true
+  },
+  {
+    "text": "प्रयोगशाला और कार्यशाला की गतिविधियाँ दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रयोगशाला और कार्यशाला के अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "प्रयोगशालाएँ और कार्यशालाएँ प्रबंधित करें",
     "valid": true
   },
   {
@@ -20900,7 +21224,27 @@
     "valid": true
   },
   {
+    "text": "भंडार और परिसंपत्तियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "भंडार और परिसंपत्तियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "भंडार की गिनती दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "भरपाई नहीं",
+    "valid": true
+  },
+  {
+    "text": "भर्ती अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "भर्ती प्रबंधित करें",
     "valid": true
   },
   {
@@ -22448,6 +22792,22 @@
     "valid": true
   },
   {
+    "text": "वेतन की गणना करें",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्चियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन से जुड़ी वैधानिक फ़ाइलिंग प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-प्रक्रिया का विवरण देखें",
+    "valid": true
+  },
+  {
     "text": "वेबसाइट",
     "valid": true
   },
@@ -22469,6 +22829,10 @@
   },
   {
     "text": "वैकल्पिक। 1 से 2,000 के बीच पूर्ण संख्या।",
+    "valid": true
+  },
+  {
+    "text": "वैधानिक विवरणियाँ प्रबंधित करें",
     "valid": true
   },
   {
@@ -22508,6 +22872,14 @@
     "valid": true
   },
   {
+    "text": "व्यावसायिक विकास का विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "व्यावहारिक प्रशिक्षण पूरा होने की पुष्टि दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "शंकाएँ",
     "valid": true
   },
@@ -22533,6 +22905,14 @@
   },
   {
     "text": "शांत समय में संदेश रोकें",
+    "valid": true
+  },
+  {
+    "text": "शासन संबंधी अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "शासन संबंधी अभिलेख प्रबंधित करें",
     "valid": true
   },
   {
@@ -22860,6 +23240,18 @@
     "valid": true
   },
   {
+    "text": "शोध और अनुदान देखें",
+    "valid": true
+  },
+  {
+    "text": "शोध और अनुदान प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "शोध नैतिकता समीक्षा का निर्णय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "शोध-प्रबंध",
     "valid": true
   },
@@ -22889,6 +23281,14 @@
   },
   {
     "text": "संगठन पदानुक्रम",
+    "valid": true
+  },
+  {
+    "text": "संग्रहित अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "संग्रहित अभिलेख प्रबंधित करें",
     "valid": true
   },
   {
@@ -23097,6 +23497,18 @@
   },
   {
     "text": "संस्था का सारा डेटा",
+    "valid": true
+  },
+  {
+    "text": "संस्था की नीतियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "संस्था की नीतियाँ पढ़ने की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "संस्था की नीतियाँ प्रबंधित करें",
     "valid": true
   },
   {
@@ -23688,6 +24100,18 @@
     "valid": true
   },
   {
+    "text": "सहायता केंद्र के टिकट देखें",
+    "valid": true
+  },
+  {
+    "text": "सहायता केंद्र के टिकट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "सहायता केंद्र में टिकट बनाएँ",
+    "valid": true
+  },
+  {
     "text": "सहायता डायग्नोस्टिक्स की समीक्षा",
     "valid": true
   },
@@ -24204,6 +24628,14 @@
     "valid": true
   },
   {
+    "text": "स्थानापन्न शिक्षण की ज़िम्मेदारियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षण की ज़िम्मेदारियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "स्थिति",
     "valid": true
   },
@@ -24513,6 +24945,14 @@
   },
   {
     "text": "அங்கீகரிக்கப்பட்டவர்கள் எவரும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகாரப் பணிகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகாரப் பதிவுகளைப் பார்",
     "valid": true
   },
   {
@@ -25208,6 +25648,14 @@
     "valid": true
   },
   {
+    "text": "ஆட்சேர்ப்புப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஆட்சேர்ப்பை நிர்வகி",
+    "valid": true
+  },
+  {
     "text": "ஆண்டு",
     "valid": true
   },
@@ -25364,7 +25812,31 @@
     "valid": true
   },
   {
+    "text": "ஆய்வக மற்றும் பணிமனைச் செயல்பாடுகளைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வக மற்றும் பணிமனைப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வகங்களையும் பணிமனைகளையும் நிர்வகி",
+    "valid": true
+  },
+  {
     "text": "ஆய்வகம்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வு நெறிமுறை மதிப்பாய்வு முடிவைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வுகளையும் மானியங்களையும் நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "ஆய்வுகளையும் மானியங்களையும் பார்",
     "valid": true
   },
   {
@@ -27360,7 +27832,23 @@
     "valid": true
   },
   {
+    "text": "ஊதியக் கணக்கீட்டு விவரங்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியச் சீட்டுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியத்தைக் கணக்கிடு",
+    "valid": true
+  },
+  {
     "text": "ஊதியப் பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியம் தொடர்பான சட்டப்பூர்வத் தாக்கல்களை நிர்வகி",
     "valid": true
   },
   {
@@ -28592,6 +29080,14 @@
     "valid": true
   },
   {
+    "text": "காப்பகப் பதிவுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "காப்பகப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "காப்பகப்படுத்தப்பட்ட உருப்படிகளை வெளியிட முடியாது.",
     "valid": true
   },
@@ -29120,6 +29616,18 @@
     "valid": true
   },
   {
+    "text": "கொள்முதலை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் கோரிக்கைகளை உருவாக்கு",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "கொள்ளளவு",
     "valid": true
   },
@@ -29217,6 +29725,10 @@
   },
   {
     "text": "சட்ட உத்தரவு",
+    "valid": true
+  },
+  {
+    "text": "சட்டப்பூர்வ அறிக்கைகளை நிர்வகி",
     "valid": true
   },
   {
@@ -29321,6 +29833,18 @@
   },
   {
     "text": "சமூகம்",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு எண்ணிக்கையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "சரக்குகளையும் சொத்துகளையும் நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "சரக்குகளையும் சொத்துகளையும் பார்",
     "valid": true
   },
   {
@@ -29748,6 +30272,10 @@
     "valid": true
   },
   {
+    "text": "செய்முறைப் பயிற்சி நிறைவுக்கான ஒப்புதலைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "செலவு",
     "valid": true
   },
@@ -29941,6 +30469,18 @@
   },
   {
     "text": "சேர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "சேவை மையக் கோரிக்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "சேவை மையக் கோரிக்கைகளைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "சேவை மையக் கோரிக்கைகளைப் பார்",
     "valid": true
   },
   {
@@ -31088,6 +31628,10 @@
     "valid": true
   },
   {
+    "text": "தொழில்முறை மேம்பாட்டு விவரங்களைப் பார்",
+    "valid": true
+  },
+  {
     "text": "தோல்வி",
     "valid": true
   },
@@ -31228,6 +31772,18 @@
     "valid": true
   },
   {
+    "text": "நிதியுதவி விண்ணப்பங்களைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "நிதியுதவிப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நிதியுதவியை நிர்வகி",
+    "valid": true
+  },
+  {
     "text": "நிமிடங்கள்",
     "valid": true
   },
@@ -31245,6 +31801,14 @@
   },
   {
     "text": "நிராகரிப்புக்கான காரணம்",
+    "valid": true
+  },
+  {
+    "text": "நிர்வாகக் குழுக்களின் பதிவுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "நிர்வாகக் குழுக்களின் பதிவுகளைப் பார்",
     "valid": true
   },
   {
@@ -31313,6 +31877,18 @@
   },
   {
     "text": "நிறுவன வகை சுயவிவரத்தை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனக் கொள்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனக் கொள்கைகளைப் படித்ததை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனக் கொள்கைகளைப் பார்",
     "valid": true
   },
   {
@@ -31976,6 +32552,10 @@
     "valid": true
   },
   {
+    "text": "பணி தொடங்கும் மற்றும் முடியும் நேரத்தைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "பணிகள் அடிக்கடி தாமதம்",
     "valid": true
   },
@@ -32044,6 +32624,26 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் செயல்திறன் மதிப்பீடுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் செயல்திறன் மதிப்பீடுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பணிசார் கவனிப்புகளைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் மாற்றியுள்ளார்",
     "valid": true
   },
@@ -32053,6 +32653,10 @@
   },
   {
     "text": "பணியாளர் முகப்பை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் வருகைப் பதிவுகளைப் பார்",
     "valid": true
   },
   {
@@ -33604,6 +34208,14 @@
     "valid": true
   },
   {
+    "text": "மாற்று ஆசிரியர் பணி ஒதுக்கீடுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் பணி ஒதுக்கீடுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "மாற்று உரை",
     "valid": true
   },
@@ -34556,6 +35168,22 @@
     "valid": true
   },
   {
+    "text": "வளாக வசதிகளின் முன்பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "வளாக வசதிகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "வளாக வசதிச் சிக்கலைத் தெரிவி",
+    "valid": true
+  },
+  {
+    "text": "வளாக வசதியை முன்பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "வளாகக் குறியீடு",
     "valid": true
   },
@@ -34633,6 +35261,10 @@
   },
   {
     "text": "வழங்கியவர்",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநரின் விலைப்பட்டியல்களைப் பொருத்திப் பார்",
     "valid": true
   },
   {
@@ -34800,7 +35432,19 @@
     "valid": true
   },
   {
+    "text": "விடுப்பு கோரு",
+    "valid": true
+  },
+  {
     "text": "விடுப்பு விண்ணப்பம்",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கொள்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கைகளை அங்கீகரி",
     "valid": true
   },
   {
@@ -34821,6 +35465,10 @@
   },
   {
     "text": "விண்ணப்பங்கள்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பதாரரின் முதற்கட்டத் தேர்வு முடிவை எடு",
     "valid": true
   },
   {
