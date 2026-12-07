@@ -290,6 +290,14 @@ function createDb() {
     statutoryReturnIssues: clone(F.STATUTORY_RETURN_ISSUES),
     archiveRecords: clone(F.ARCHIVE_RECORDS),
     archiveRecordVersions: clone(F.ARCHIVE_RECORD_VERSIONS),
+    governanceBodies: clone(F.GOVERNANCE_BODIES),
+    governanceMeetings: clone(F.GOVERNANCE_MEETINGS),
+    governanceResolutions: clone(F.GOVERNANCE_RESOLUTIONS),
+    governanceMinutes: clone(F.GOVERNANCE_MINUTES),
+    governanceMinutesAiSummaries: clone(F.GOVERNANCE_MINUTES_AI_SUMMARIES),
+    policies: clone(F.POLICIES),
+    policyVersions: clone(F.POLICY_VERSIONS),
+    policyAcknowledgements: clone(F.POLICY_ACKNOWLEDGEMENTS),
   };
 }
 

@@ -614,6 +614,28 @@ export const queryKeys = {
     practicalProgress: (s: KeyScope, learnerId: string | null) =>
       scoped(s, "m89", "practical-progress", learnerId),
   },
+  m90: {
+    governanceBodies: (s: KeyScope) => scoped(s, "m90", "governance-bodies"),
+    governanceMeetings: (s: KeyScope, bodyId: string | null) =>
+      scoped(s, "m90", "governance-meetings", "list", bodyId),
+    governanceMeeting: (s: KeyScope, meetingId: string | null) =>
+      scoped(s, "m90", "governance-meetings", "detail", meetingId),
+    governanceResolutions: (s: KeyScope, meetingId: string | null) =>
+      scoped(s, "m90", "governance-resolutions", meetingId),
+    governanceMinutes: (s: KeyScope, meetingId: string | null) =>
+      scoped(s, "m90", "governance-minutes", "list", meetingId),
+    governanceMinutesRecord: (s: KeyScope, minutesId: string | null) =>
+      scoped(s, "m90", "governance-minutes", "detail", minutesId),
+    governanceMinutesAiSummaries: (s: KeyScope, minutesId: string | null) =>
+      scoped(s, "m90", "governance-minutes-ai-summaries", minutesId),
+    policies: (s: KeyScope) => scoped(s, "m90", "policies", "list"),
+    policy: (s: KeyScope, policyId: string | null) =>
+      scoped(s, "m90", "policies", "detail", policyId),
+    policyVersions: (s: KeyScope, policyId: string | null) =>
+      scoped(s, "m90", "policy-versions", policyId),
+    policyAcknowledgements: (s: KeyScope, policyVersionId: string | null) =>
+      scoped(s, "m90", "policy-acknowledgements", policyVersionId),
+  },
   m91: {
     mediaItems: (s: KeyScope) => scoped(s, "m91", "media-items"),
     learnerMediaConsents: (s: KeyScope, learnerId: string | null) =>

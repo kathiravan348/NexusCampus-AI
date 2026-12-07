@@ -65,6 +65,7 @@ import { m84Handlers } from "./m84";
 import { m87Handlers } from "./m87";
 import { m88Handlers } from "./m88";
 import { m89Handlers } from "./m89";
+import { m90Handlers } from "./m90";
 import { m91Handlers, m91StorageHandlers } from "./m91";
 
 export { API_BASE } from "./route";
@@ -143,6 +144,7 @@ export const handlers: HttpHandler[] = [
   ...m87Handlers,
   ...m88Handlers,
   ...m89Handlers,
+  ...m90Handlers,
   ...m91Handlers,
   ...m91StorageHandlers,
   ...m31StorageHandlers,
