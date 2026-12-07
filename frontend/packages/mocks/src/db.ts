@@ -276,6 +276,15 @@ function createDb() {
     serviceRequests: clone(F.SERVICE_REQUESTS),
     serviceRequestEvents: clone(F.SERVICE_REQUEST_EVENTS),
     serviceDeskAiSuggestions: clone(F.SERVICE_DESK_AI_SUGGESTIONS),
+    aidSponsors: clone(F.AID_SPONSORS),
+    aidProgrammes: clone(F.AID_PROGRAMMES),
+    aidApplications: clone(F.AID_APPLICATIONS),
+    aidMeansTests: clone(F.AID_MEANS_TESTS),
+    aidAwards: clone(F.AID_AWARDS),
+    aidRenewalChecks: clone(F.AID_RENEWAL_CHECKS),
+    aidDisbursements: clone(F.AID_DISBURSEMENTS),
+    aidSponsorReports: clone(F.AID_SPONSOR_REPORTS),
+    aidEligibilityMatches: clone(F.AID_ELIGIBILITY_MATCHES),
   };
 }
 
