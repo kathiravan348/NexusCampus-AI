@@ -1020,6 +1020,10 @@
     "valid": true
   },
   {
+    "text": "Add a note explaining why this leave request is rejected.",
+    "valid": true
+  },
+  {
     "text": "Add a note to dismiss a score.",
     "valid": true
   },
@@ -1425,6 +1429,10 @@
   },
   {
     "text": "Applies to: {scope}",
+    "valid": true
+  },
+  {
+    "text": "Apply for leave",
     "valid": true
   },
   {
@@ -2104,6 +2112,18 @@
     "valid": true
   },
   {
+    "text": "Cancel leave request",
+    "valid": true
+  },
+  {
+    "text": "Cancel request",
+    "valid": true
+  },
+  {
+    "text": "Cancel this pending leave request? The pending days will return to your balance.",
+    "valid": true
+  },
+  {
     "text": "Cancelled",
     "valid": true
   },
@@ -2296,6 +2316,10 @@
     "valid": true
   },
   {
+    "text": "Check your entries and try again.",
+    "valid": true
+  },
+  {
     "text": "Check your selection and try again.",
     "valid": true
   },
@@ -2437,6 +2461,14 @@
   },
   {
     "text": "Choose a learner.",
+    "valid": true
+  },
+  {
+    "text": "Choose a leave type",
+    "valid": true
+  },
+  {
+    "text": "Choose a leave type.",
     "valid": true
   },
   {
@@ -2641,6 +2673,14 @@
   },
   {
     "text": "Clock out",
+    "valid": true
+  },
+  {
+    "text": "Clocked in at {time}",
+    "valid": true
+  },
+  {
+    "text": "Clocked out at {time}",
     "valid": true
   },
   {
@@ -3036,6 +3076,10 @@
     "valid": true
   },
   {
+    "text": "Could not save this change. Try again.",
+    "valid": true
+  },
+  {
     "text": "Could not save this lesson. Check your access and try again.",
     "valid": true
   },
@@ -3356,6 +3400,10 @@
     "valid": true
   },
   {
+    "text": "Day span",
+    "valid": true
+  },
+  {
     "text": "Day span: {span}",
     "valid": true
   },
@@ -3397,6 +3445,10 @@
   },
   {
     "text": "Decision",
+    "valid": true
+  },
+  {
+    "text": "Decision note",
     "valid": true
   },
   {
@@ -4068,6 +4120,10 @@
     "valid": true
   },
   {
+    "text": "Enter a note before rejecting.",
+    "valid": true
+  },
+  {
     "text": "Enter a note to uphold this flag.",
     "valid": true
   },
@@ -4097,6 +4153,10 @@
   },
   {
     "text": "Enter a revocation reason.",
+    "valid": true
+  },
+  {
+    "text": "Enter a start date.",
     "valid": true
   },
   {
@@ -4713,6 +4773,10 @@
   },
   {
     "text": "From an offline bundle",
+    "valid": true
+  },
+  {
+    "text": "From date",
     "valid": true
   },
   {
@@ -5500,6 +5564,10 @@
     "valid": true
   },
   {
+    "text": "Keep request",
+    "valid": true
+  },
+  {
     "text": "Keep server",
     "valid": true
   },
@@ -5720,11 +5788,31 @@
     "valid": true
   },
   {
+    "text": "Leave request approved.",
+    "valid": true
+  },
+  {
+    "text": "Leave request cancelled.",
+    "valid": true
+  },
+  {
+    "text": "Leave request rejected.",
+    "valid": true
+  },
+  {
+    "text": "Leave request submitted.",
+    "valid": true
+  },
+  {
     "text": "Leave requests",
     "valid": true
   },
   {
     "text": "Leave the queue for this book?",
+    "valid": true
+  },
+  {
+    "text": "Leave type",
     "valid": true
   },
   {
@@ -7760,6 +7848,10 @@
     "valid": true
   },
   {
+    "text": "Note must be 500 characters or fewer.",
+    "valid": true
+  },
+  {
     "text": "Notes",
     "valid": true
   },
@@ -8177,6 +8269,10 @@
   },
   {
     "text": "Overdue",
+    "valid": true
+  },
+  {
+    "text": "Overlaps another request or exceeds your balance",
     "valid": true
   },
   {
@@ -9036,6 +9132,10 @@
     "valid": true
   },
   {
+    "text": "Reason (optional)",
+    "valid": true
+  },
+  {
     "text": "Reason for denying",
     "valid": true
   },
@@ -9045,6 +9145,10 @@
   },
   {
     "text": "Reason for rejection",
+    "valid": true
+  },
+  {
+    "text": "Reason must be 500 characters or fewer.",
     "valid": true
   },
   {
@@ -9216,6 +9320,10 @@
     "valid": true
   },
   {
+    "text": "Recording…",
+    "valid": true
+  },
+  {
     "text": "Recruitment",
     "valid": true
   },
@@ -9285,6 +9393,10 @@
   },
   {
     "text": "Reject applicant",
+    "valid": true
+  },
+  {
+    "text": "Reject leave request",
     "valid": true
   },
   {
@@ -9448,6 +9560,10 @@
     "valid": true
   },
   {
+    "text": "Request time off from your available leave balance.",
+    "valid": true
+  },
+  {
     "text": "Request updated.",
     "valid": true
   },
@@ -9465,6 +9581,10 @@
   },
   {
     "text": "Required",
+    "valid": true
+  },
+  {
+    "text": "Required. Up to 500 characters.",
     "valid": true
   },
   {
@@ -9945,6 +10065,10 @@
   },
   {
     "text": "Saved",
+    "valid": true
+  },
+  {
+    "text": "Saved on this device — sends when online",
     "valid": true
   },
   {
@@ -10792,6 +10916,10 @@
     "valid": true
   },
   {
+    "text": "Submit request",
+    "valid": true
+  },
+  {
     "text": "Submit test",
     "valid": true
   },
@@ -11496,6 +11624,10 @@
     "valid": true
   },
   {
+    "text": "This clock event could not be recorded. Refresh and check your events.",
+    "valid": true
+  },
+  {
     "text": "This copy is no longer on the shelf. Refresh and try again.",
     "valid": true
   },
@@ -11601,6 +11733,10 @@
   },
   {
     "text": "This learner record does not exist or is outside your access.",
+    "valid": true
+  },
+  {
+    "text": "This leave request can no longer be changed. Refresh and check its status.",
     "valid": true
   },
   {
@@ -11849,6 +11985,10 @@
   },
   {
     "text": "To be changed",
+    "valid": true
+  },
+  {
+    "text": "To date",
     "valid": true
   },
   {
@@ -12117,6 +12257,10 @@
   },
   {
     "text": "Unverified",
+    "valid": true
+  },
+  {
+    "text": "Up to 500 characters.",
     "valid": true
   },
   {
@@ -15012,6 +15156,14 @@
     "valid": true
   },
   {
+    "text": "{time} पर आगमन दर्ज हुआ",
+    "valid": true
+  },
+  {
+    "text": "{time} पर प्रस्थान दर्ज हुआ",
+    "valid": true
+  },
+  {
     "text": "{time} அன்று சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -15033,6 +15185,14 @@
   },
   {
     "text": "{time} நிலவரப்படி",
+    "valid": true
+  },
+  {
+    "text": "{time} மணிக்கு வருகை பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} மணிக்கு வெளியேற்றம் பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -15424,6 +15584,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 500 अक्षर।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम {max}",
     "valid": true
   },
@@ -15564,7 +15728,19 @@
     "valid": true
   },
   {
+    "text": "अनुरोध जमा करें",
+    "valid": true
+  },
+  {
     "text": "अनुरोध देखें",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध बनाए रखें",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध रद्द करें",
     "valid": true
   },
   {
@@ -15628,6 +15804,10 @@
     "valid": true
   },
   {
+    "text": "अपनी प्रविष्टियाँ जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "अपनी योजना देखें, वैकल्पिक मॉड्यूल चालू या बंद करें और इस अवधि का उपयोग देखें।",
     "valid": true
   },
@@ -15649,6 +15829,10 @@
   },
   {
     "text": "अपने उत्तर जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "अपने उपलब्ध छुट्टी शेष से अवकाश का अनुरोध करें।",
     "valid": true
   },
   {
@@ -16240,6 +16424,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकार करने से पहले एक टिप्पणी दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अस्वीकार करें",
     "valid": true
   },
@@ -16285,6 +16473,10 @@
   },
   {
     "text": "आगमन दर्ज",
+    "valid": true
+  },
+  {
+    "text": "आगमन दर्ज करें",
     "valid": true
   },
   {
@@ -16796,6 +16988,10 @@
     "valid": true
   },
   {
+    "text": "आवश्यक। अधिकतम 500 अक्षर।",
+    "valid": true
+  },
+  {
     "text": "आवेदक",
     "valid": true
   },
@@ -16972,6 +17168,10 @@
     "valid": true
   },
   {
+    "text": "इस छुट्टी अनुरोध को अब बदला नहीं जा सकता। पृष्ठ ताज़ा कर इसकी स्थिति जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस जोखिम अंक से जोड़ें",
     "valid": true
   },
@@ -16981,6 +17181,10 @@
   },
   {
     "text": "इस ट्यूटर को सेट अप करने के लिए सेटिंग्स चुनें।",
+    "valid": true
+  },
+  {
+    "text": "इस डिवाइस पर सहेजा गया — ऑनलाइन होने पर भेजा जाएगा",
     "valid": true
   },
   {
@@ -18192,7 +18396,15 @@
     "valid": true
   },
   {
+    "text": "कारण (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "कारण 300 अक्षरों तक रखें।",
+    "valid": true
+  },
+  {
+    "text": "कारण 500 अक्षरों या उससे कम का होना चाहिए।",
     "valid": true
   },
   {
@@ -18920,6 +19132,10 @@
     "valid": true
   },
   {
+    "text": "क्या यह लंबित छुट्टी अनुरोध रद्द करें? लंबित दिन आपके शेष में वापस जुड़ जाएँगे।",
+    "valid": true
+  },
+  {
     "text": "क्या यह संदेह बंद करें? इसके बाद कोई उत्तर नहीं जोड़ा जा सकेगा।",
     "valid": true
   },
@@ -19452,11 +19668,47 @@
     "valid": true
   },
   {
+    "text": "छुट्टी का अनुरोध अस्वीकार कर दिया गया।",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का अनुरोध अस्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "छुट्टी का अनुरोध करें",
     "valid": true
   },
   {
+    "text": "छुट्टी का अनुरोध जमा हो गया।",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का अनुरोध मंज़ूर हो गया।",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का अनुरोध रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का अनुरोध रद्द हो गया।",
+    "valid": true
+  },
+  {
     "text": "छुट्टी का नाम",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का प्रकार चुनें",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी का प्रकार चुनें।",
     "valid": true
   },
   {
@@ -19469,6 +19721,10 @@
   },
   {
     "text": "छुट्टी के अनुरोधों पर निर्णय लें",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी के लिए आवेदन करें",
     "valid": true
   },
   {
@@ -20200,6 +20456,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज किया जा रहा है…",
+    "valid": true
+  },
+  {
     "text": "दर्ज की गई रसीदें यहाँ दिखाई देंगी।",
     "valid": true
   },
@@ -20645,6 +20905,10 @@
   },
   {
     "text": "निर्णय चाहिए",
+    "valid": true
+  },
+  {
+    "text": "निर्णय टिप्पणी",
     "valid": true
   },
   {
@@ -22204,6 +22468,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्थान दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "प्राथमिकता",
     "valid": true
   },
@@ -22241,6 +22509,14 @@
   },
   {
     "text": "प्रारंभ {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ तिथि",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ तिथि दर्ज करें।",
     "valid": true
   },
   {
@@ -23040,6 +23316,10 @@
     "valid": true
   },
   {
+    "text": "मंज़ूर करें",
+    "valid": true
+  },
+  {
     "text": "मजबूत",
     "valid": true
   },
@@ -23468,7 +23748,15 @@
     "valid": true
   },
   {
+    "text": "यह किसी अन्य अनुरोध से टकराता है या आपके शेष से अधिक है",
+    "valid": true
+  },
+  {
     "text": "यह कूपन चालू नहीं हो सकता: इसकी अवधि समाप्त हो गई है या कोई उपयोग शेष नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह क्लॉक प्रविष्टि दर्ज नहीं हो सकी। पृष्ठ ताज़ा कर अपनी प्रविष्टियाँ जाँचें।",
     "valid": true
   },
   {
@@ -23485,6 +23773,10 @@
   },
   {
     "text": "यह चित्र तैयार नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "यह छुट्टी अनुरोध अस्वीकार किए जाने का कारण टिप्पणी में लिखें।",
     "valid": true
   },
   {
@@ -26688,6 +26980,10 @@
     "valid": true
   },
   {
+    "text": "அங்கீகரி",
+    "valid": true
+  },
+  {
     "text": "அங்கீகரிக்கப்பட்ட பதவிகள்",
     "valid": true
   },
@@ -26885,6 +27181,10 @@
   },
   {
     "text": "அதிகபட்சம் 30 கற்பவர்களைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் 500 எழுத்துகள்.",
     "valid": true
   },
   {
@@ -28108,6 +28408,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நேரப் பதிவைச் சேமிக்க முடியவில்லை. புதுப்பித்து உங்கள் பதிவுகளைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த நேரம் ஏற்கனவே உள்ள கால அட்டவணை நேரத்துடன் மோதுகிறது.",
     "valid": true
   },
@@ -28225,6 +28529,14 @@
   },
   {
     "text": "இந்த விசாரணை இணைப்பு செயலில் உள்ள சேர்க்கைப் படிவத்துடன் பொருந்தவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த விடுப்புக் கோரிக்கை ஏன் நிராகரிக்கப்படுகிறது என்பதை விளக்கும் குறிப்பைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த விடுப்புக் கோரிக்கையை இனி மாற்ற முடியாது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -28381,6 +28693,10 @@
   },
   {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையத்தில் இணைந்ததும் அனுப்பப்படும்",
     "valid": true
   },
   {
@@ -29240,6 +29556,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் உள்ளீடுகளைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் ஒதுக்கப்பட்ட பணி நேரம், தினசரி வருகை, நேரப் பதிவுகள், விடுப்பு இருப்பு மற்றும் விடுப்புக் கோரிக்கைகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -29477,6 +29797,10 @@
   },
   {
     "text": "உங்கள் மதிப்பாய்வுக்குக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் மீதமுள்ள விடுப்பு இருப்பிலிருந்து விடுப்பு கோருங்கள்.",
     "valid": true
   },
   {
@@ -30532,6 +30856,10 @@
     "valid": true
   },
   {
+    "text": "கட்டாயம். அதிகபட்சம் 500 எழுத்துகள்.",
+    "valid": true
+  },
+  {
     "text": "கட்டுப்படுத்தப்பட்ட தனிப்பட்ட தரவைப் பார்",
     "valid": true
   },
@@ -31096,6 +31424,14 @@
     "valid": true
   },
   {
+    "text": "காரணம் (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "காரணம் 500 எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "காரணம் {max} எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
     "valid": true
   },
@@ -31385,6 +31721,10 @@
   },
   {
     "text": "குறிப்பு 500 எழுத்துகளுக்குள் இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பு 500 எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -31701,6 +32041,18 @@
   },
   {
     "text": "கோரிக்கையை மறு",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையை வைத்திரு",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையைச் சமர்ப்பி",
     "valid": true
   },
   {
@@ -33512,6 +33864,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கத் தேதியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -33808,6 +34164,10 @@
     "valid": true
   },
   {
+    "text": "நாள் பிரிவு",
+    "valid": true
+  },
+  {
     "text": "நாள் பிரிவு: {span}",
     "valid": true
   },
@@ -33861,6 +34221,10 @@
   },
   {
     "text": "நிராகரிக்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்பதற்கு முன்பு ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -34077,6 +34441,10 @@
   },
   {
     "text": "நிலுவையிலுள்ள ஆஃப்லைன் ரசீது",
+    "valid": true
+  },
+  {
+    "text": "நிலுவையிலுள்ள இந்த விடுப்புக் கோரிக்கையை ரத்து செய்யவா? நிலுவை நாட்கள் உங்கள் இருப்பிற்குத் திரும்பும்.",
     "valid": true
   },
   {
@@ -35085,6 +35453,10 @@
   },
   {
     "text": "பதிவு",
+    "valid": true
+  },
+  {
+    "text": "பதிவு செய்கிறது…",
     "valid": true
   },
   {
@@ -36352,6 +36724,10 @@
     "valid": true
   },
   {
+    "text": "மற்றொரு கோரிக்கையுடன் மோதுகிறது அல்லது உங்கள் இருப்பை மீறுகிறது",
+    "valid": true
+  },
+  {
     "text": "மற்றொரு நபர் தெரிந்தார்",
     "valid": true
   },
@@ -36745,6 +37121,10 @@
   },
   {
     "text": "முடிவுகள் நிலுவையில் உள்ளன",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக் குறிப்பு",
     "valid": true
   },
   {
@@ -37496,6 +37876,10 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவுகளைப் பார்",
     "valid": true
   },
@@ -37860,11 +38244,39 @@
     "valid": true
   },
   {
+    "text": "விடுப்பு வகை",
+    "valid": true
+  },
+  {
+    "text": "விடுப்பு வகையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "விடுப்பு வகையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "விடுப்பு விண்ணப்பம்",
     "valid": true
   },
   {
     "text": "விடுப்புக் கொள்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கை அங்கீகரிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கை சமர்ப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கை நிராகரிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கை ரத்து செய்யப்பட்டது.",
     "valid": true
   },
   {
@@ -37877,6 +38289,18 @@
   },
   {
     "text": "விடுப்புக் கோரிக்கைகள் மீது முடிவெடு",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கையை நிராகரி",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கையை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக்கு விண்ணப்பி",
     "valid": true
   },
   {
@@ -38201,6 +38625,10 @@
   },
   {
     "text": "வெளியேற்றப் பதிவு",
+    "valid": true
+  },
+  {
+    "text": "வெளியேற்றப் பதிவு செய்",
     "valid": true
   },
   {
