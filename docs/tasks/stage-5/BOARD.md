@@ -42,7 +42,7 @@
 | NEX-366 | Fixtures (M57): stores, stock, movements, levels, assets, depreciation, counts, audits, reorder — split D149 | B | done | Codex | 354, 390, 364, 365 |
 | NEX-399 | Fixtures (M63): service catalogue, requests, complaints, grievances, events, AI triage — split from NEX-366 | B | done | Gemini | 358, 364, 365 |
 | NEX-400 | Fixtures (M58): vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match — split from NEX-366 | B | planned | → Codex | 355, 393, 366 |
-| NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | planned | → Gemini | 356, 357, 394, 366 |
+| NEX-401 | Fixtures (M59, M89): bookings, maintenance tickets and plans, AI triage; lab safety, risk checks, calibration, practical sign-off — split from NEX-366 | B | ready-for-review | Gemini | 356, 357, 394, 366 |
 | NEX-367 | Fixtures: M87, M88, M90, M71, M72 | B | draft | — | 359–363, 364 |
 | NEX-368 | MSW handlers + services: M47–M51 | B | draft | — | 365, 397, 398 |
 | NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 368 |
