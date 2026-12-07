@@ -238,6 +238,11 @@ function createDb() {
     pdCourses: clone(F.PD_COURSES),
     staffCertifications: clone(F.STAFF_CERTIFICATIONS),
     appraisalAiSuggestions: clone(F.APPRAISAL_AI_SUGGESTIONS),
+    coverRequests: clone(F.COVER_REQUESTS),
+    coverProposals: clone(F.COVER_PROPOSALS),
+    coverAssignments: clone(F.COVER_ASSIGNMENTS),
+    coverFairnessRules: clone(F.COVER_FAIRNESS_RULES),
+    coverLoads: clone(F.COVER_LOADS),
   };
 }
 
