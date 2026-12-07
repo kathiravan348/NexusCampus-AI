@@ -127,3 +127,6 @@ export * from "./ids-stage5-growth";
 export * from "./appraisal";
 export * from "./appraisal-2";
 export * from "./cover";
+export * from "./ids-stage5-stock";
+export * from "./inventory";
+export * from "./inventory-audits";
