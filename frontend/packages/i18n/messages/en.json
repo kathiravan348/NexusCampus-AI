@@ -15119,6 +15119,318 @@
     "message": "Manage leave policies",
     "description": "Permission description: Configure leave rules and entitlements for staff."
   },
+  "m49.nav.title": {
+    "message": "Staff attendance & leave",
+    "description": "Navigation item and page heading for the Staff attendance & leave module (M49)."
+  },
+  "m49.nav.summary": {
+    "message": "Shifts, daily attendance, clock events, leave balances and requests.",
+    "description": "Home tile summary for the Staff attendance & leave module."
+  },
+  "m49.page.intro": {
+    "message": "Review your assigned shift, daily attendance, clock events, leave balances and leave requests.",
+    "description": "Introductory paragraph under the Staff attendance & leave page heading."
+  },
+  "m49.page.tabs": {
+    "message": "Staff attendance and leave sections",
+    "description": "Accessible label for the tabs on the Staff attendance & leave page."
+  },
+  "m49.tab.attendance": {
+    "message": "Attendance",
+    "description": "Tab label showing shift, attendance days and clock events."
+  },
+  "m49.tab.leave": {
+    "message": "Leave",
+    "description": "Tab label showing leave balances and leave requests."
+  },
+  "m49.offline.loadMore": {
+    "message": "Connect to load more",
+    "description": "Empty state shown while offline when a section or detail was not cached yet."
+  },
+  "m49.picker.label": {
+    "message": "Staff member",
+    "description": "Select label for admins and approvers choosing whose attendance or leave records to view."
+  },
+  "m49.picker.mine": {
+    "message": "My records",
+    "description": "Default staff picker option showing the signed-in user's own attendance and leave records."
+  },
+  "m49.staff.numbered": {
+    "message": "Staff member {number}",
+    "description": "Fallback label for another staff member when their name is unavailable. {number} is a 1-based number."
+  },
+  "m49.staff.unknown": {
+    "message": "Staff member",
+    "description": "Fallback label for a staff member when their name is unavailable."
+  },
+  "m49.common.none": {
+    "message": "—",
+    "description": "Em dash shown when an optional timestamp or value is absent."
+  },
+  "m49.shift.title": {
+    "message": "Current shift",
+    "description": "Section heading for the staff member's assigned shift."
+  },
+  "m49.shift.empty": {
+    "message": "No shift assigned",
+    "description": "Shown when the selected staff member has no current shift assignment."
+  },
+  "m49.shift.hours": {
+    "message": "{start}–{end}",
+    "description": "Shift start and end clock times in HH:MM format."
+  },
+  "m49.shift.break": {
+    "message": "Break: {minutes} min",
+    "description": "Scheduled break length for a shift. {minutes} is a formatted number."
+  },
+  "m49.shift.weekdays": {
+    "message": "Days: {days}",
+    "description": "Comma-separated list of working days for a shift. {days} is localized weekday names."
+  },
+  "m49.attendance.title": {
+    "message": "Attendance days",
+    "description": "Section heading for daily staff attendance records."
+  },
+  "m49.attendance.label": {
+    "message": "Daily attendance",
+    "description": "Accessible label for the list of daily attendance records."
+  },
+  "m49.attendance.empty": {
+    "message": "No attendance yet",
+    "description": "Empty state heading when no attendance days exist for the selected staff member."
+  },
+  "m49.attendance.firstIn": {
+    "message": "First in: {time}",
+    "description": "First clock-in time of an attendance day. {time} is a formatted date-time or em dash."
+  },
+  "m49.attendance.lastOut": {
+    "message": "Last out: {time}",
+    "description": "Last clock-out time of an attendance day. {time} is a formatted date-time or em dash."
+  },
+  "m49.attendance.worked": {
+    "message": "Worked: {duration}",
+    "description": "Total time worked on an attendance day. {duration} is a formatted hours and minutes string."
+  },
+  "m49.attendance.workedHoursMinutes": {
+    "message": "{hours} h {minutes} min",
+    "description": "Duration with both hours and minutes, e.g. 7 h 30 min."
+  },
+  "m49.attendance.workedHours": {
+    "message": "{hours} h",
+    "description": "Duration in whole hours when remaining minutes are zero."
+  },
+  "m49.attendance.workedMinutes": {
+    "message": "{minutes} min",
+    "description": "Duration in minutes when less than one hour."
+  },
+  "m49.attendance.lateBy": {
+    "message": "{minutes, plural, one {# min late} other {# min late}}",
+    "description": "Minutes late recorded on a late attendance day."
+  },
+  "m49.attendanceStatus.present": {
+    "message": "Present",
+    "description": "Staff attendance day status: present."
+  },
+  "m49.attendanceStatus.late": {
+    "message": "Late",
+    "description": "Staff attendance day status: arrived late."
+  },
+  "m49.attendanceStatus.halfDay": {
+    "message": "Half day",
+    "description": "Staff attendance day status: half day worked."
+  },
+  "m49.attendanceStatus.absent": {
+    "message": "Absent",
+    "description": "Staff attendance day status: absent."
+  },
+  "m49.attendanceStatus.onLeave": {
+    "message": "On leave",
+    "description": "Staff attendance day status: on approved leave."
+  },
+  "m49.attendanceStatus.holiday": {
+    "message": "Holiday",
+    "description": "Staff attendance day status: institution holiday."
+  },
+  "m49.attendanceStatus.weeklyOff": {
+    "message": "Weekly off",
+    "description": "Staff attendance day status: scheduled weekly off day."
+  },
+  "m49.clock.title": {
+    "message": "Clock events",
+    "description": "Section heading for individual clock-in and clock-out events."
+  },
+  "m49.clock.label": {
+    "message": "Clock events",
+    "description": "Accessible label for the list of clock events."
+  },
+  "m49.clock.empty": {
+    "message": "No clock events yet",
+    "description": "Empty state heading when no clock events exist for the selected staff member."
+  },
+  "m49.clock.recordedBy": {
+    "message": "Recorded by {name}",
+    "description": "Shows who recorded a manual clock event. {name} is a staff display name."
+  },
+  "m49.clockKind.in": {
+    "message": "Clock in",
+    "description": "Clock event kind: clocking in."
+  },
+  "m49.clockKind.out": {
+    "message": "Clock out",
+    "description": "Clock event kind: clocking out."
+  },
+  "m49.clockMethod.app": {
+    "message": "App",
+    "description": "Clock event capture method: mobile or web app."
+  },
+  "m49.clockMethod.kioskQr": {
+    "message": "Kiosk QR",
+    "description": "Clock event capture method: campus kiosk QR code."
+  },
+  "m49.clockMethod.nfc": {
+    "message": "NFC",
+    "description": "Clock event capture method: NFC card or tag."
+  },
+  "m49.clockMethod.manual": {
+    "message": "Manual",
+    "description": "Clock event capture method: manual entry by staff."
+  },
+  "m49.geofence.inside": {
+    "message": "Inside geofence",
+    "description": "Geofence check result: within the allowed campus boundary."
+  },
+  "m49.geofence.outside": {
+    "message": "Outside geofence",
+    "description": "Geofence check result: outside the allowed campus boundary."
+  },
+  "m49.geofence.notChecked": {
+    "message": "Not checked",
+    "description": "Geofence check result: location check was not run."
+  },
+  "m49.balances.title": {
+    "message": "Leave balances",
+    "description": "Section heading for leave balances in the current year."
+  },
+  "m49.balances.label": {
+    "message": "Leave balances",
+    "description": "Accessible label for the list of leave balances."
+  },
+  "m49.balances.year": {
+    "message": "Year {year}",
+    "description": "Calendar year of a leave balance row. {year} is a 4-digit year."
+  },
+  "m49.balances.empty": {
+    "message": "No leave balances yet",
+    "description": "Empty state heading when no leave balances exist for the selected staff member."
+  },
+  "m49.balances.granted": {
+    "message": "Granted",
+    "description": "Label for leave days granted in the year."
+  },
+  "m49.balances.carried": {
+    "message": "Carried",
+    "description": "Label for leave days carried forward from the previous year."
+  },
+  "m49.balances.taken": {
+    "message": "Taken",
+    "description": "Label for leave days already taken."
+  },
+  "m49.balances.pending": {
+    "message": "Pending",
+    "description": "Label for leave days awaiting approval."
+  },
+  "m49.balances.left": {
+    "message": "Left",
+    "description": "Label for remaining available leave days."
+  },
+  "m49.leave.unknownType": {
+    "message": "Leave",
+    "description": "Fallback leave type name when the leave type record cannot be found."
+  },
+  "m49.requests.title": {
+    "message": "Leave requests",
+    "description": "Section heading for staff leave requests."
+  },
+  "m49.requests.label": {
+    "message": "Leave requests",
+    "description": "Accessible label for the list of staff leave requests."
+  },
+  "m49.requests.empty": {
+    "message": "No leave requests yet",
+    "description": "Empty state heading when no leave requests exist for the selected staff member."
+  },
+  "m49.requests.dateRange": {
+    "message": "{from}–{to}",
+    "description": "Date range of a multi-day leave request."
+  },
+  "m49.requests.days": {
+    "message": "{count, plural, one {{formatted} day} other {{formatted} days}}",
+    "description": "Number of leave days requested, supporting half days (e.g. 0.5 days, 1 day)."
+  },
+  "m49.requests.decidedBy": {
+    "message": "Decided by {name} on {date}",
+    "description": "Who approved or rejected a leave request and when."
+  },
+  "m49.requests.viewDetails": {
+    "message": "View details",
+    "description": "Button to expand a leave request detail panel."
+  },
+  "m49.requests.hideDetails": {
+    "message": "Hide details",
+    "description": "Button to collapse an open leave request detail panel."
+  },
+  "m49.leaveStatus.pending": {
+    "message": "Pending",
+    "description": "Leave request status: awaiting decision."
+  },
+  "m49.leaveStatus.approved": {
+    "message": "Approved",
+    "description": "Leave request status: approved."
+  },
+  "m49.leaveStatus.rejected": {
+    "message": "Rejected",
+    "description": "Leave request status: rejected."
+  },
+  "m49.leaveStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Leave request status: cancelled."
+  },
+  "m49.halfDay.none": {
+    "message": "Full day",
+    "description": "Half-day setting: full day leave."
+  },
+  "m49.halfDay.firstHalf": {
+    "message": "First half",
+    "description": "Half-day setting: first half of the day."
+  },
+  "m49.halfDay.secondHalf": {
+    "message": "Second half",
+    "description": "Half-day setting: second half of the day."
+  },
+  "m49.detail.title": {
+    "message": "Request details",
+    "description": "Heading inside an expanded leave request detail panel."
+  },
+  "m49.detail.duration": {
+    "message": "Day span: {span}",
+    "description": "Whether the leave covers a full day or a half day. {span} is localized half-day label."
+  },
+  "m49.detail.coverNeeded": {
+    "message": "Cover needed",
+    "description": "Badge or note indicating substitute cover is needed during the leave."
+  },
+  "m49.detail.reason": {
+    "message": "Reason: {reason}",
+    "description": "Staff member's leave reason shown only in the detail panel when returned."
+  },
+  "m49.detail.decisionNote": {
+    "message": "Decision note: {note}",
+    "description": "Approver's note on a leave decision, shown only in the detail panel when returned."
+  },
+  "m49.detail.document": {
+    "message": "Supporting document: {fileName}",
+    "description": "Uploaded supporting document file name, shown only in the detail panel when returned."
+  },
   "m50.permission.appraisalRead": {
     "message": "View staff appraisals",
     "description": "Permission description: View staff appraisals. For staff without administrative access, this covers their own appraisals."
