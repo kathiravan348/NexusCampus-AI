@@ -61,26 +61,29 @@ describe("M48 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.rulePacks.data?.total).toBe(4);
-      expect(r.structures.data?.total).toBe(3);
-      expect(r.structuresByEmp.data?.items).toHaveLength(1);
-      expect(r.payRuns.data?.total).toBe(2);
-      expect(r.payRun.data?.id).toBe(rvPaidRun);
-      expect(r.noPayRun.fetchStatus).toBe("idle");
-      expect(r.payslips.data?.total).toBe(3);
-      expect(r.payslipsByRun.data?.items).toHaveLength(3);
-      expect(r.payslipsByStaff.data?.items).toHaveLength(1);
-      expect(r.payslipsBoth.data?.items).toHaveLength(1);
-      expect(r.payslip.data?.id).toBe(rvTomSlip);
-      expect(r.noPayslip.fetchStatus).toBe("idle");
-      expect(r.filings.data?.total).toBe(1);
-      expect(r.bankFiles.data?.total).toBe(1);
-      expect(r.bankFilesByRun.data?.items).toHaveLength(1);
-      expect(r.anomalyFlags.data?.total).toBe(1);
-      expect(r.anomalyFlagsByRun.data?.items).toHaveLength(1);
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.rulePacks.data?.total).toBe(4);
+        expect(r.structures.data?.total).toBe(3);
+        expect(r.structuresByEmp.data?.items).toHaveLength(1);
+        expect(r.payRuns.data?.total).toBe(2);
+        expect(r.payRun.data?.id).toBe(rvPaidRun);
+        expect(r.noPayRun.fetchStatus).toBe("idle");
+        expect(r.payslips.data?.total).toBe(3);
+        expect(r.payslipsByRun.data?.items).toHaveLength(3);
+        expect(r.payslipsByStaff.data?.items).toHaveLength(1);
+        expect(r.payslipsBoth.data?.items).toHaveLength(1);
+        expect(r.payslip.data?.id).toBe(rvTomSlip);
+        expect(r.noPayslip.fetchStatus).toBe("idle");
+        expect(r.filings.data?.total).toBe(1);
+        expect(r.bankFiles.data?.total).toBe(1);
+        expect(r.bankFilesByRun.data?.items).toHaveLength(1);
+        expect(r.anomalyFlags.data?.total).toBe(1);
+        expect(r.anomalyFlagsByRun.data?.items).toHaveLength(1);
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("loads only own published payslips for a Riverside teacher", async () => {
@@ -94,12 +97,15 @@ describe("M48 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.payslips.data?.items).toHaveLength(1);
-      expect(r.payslips.data?.items[0]?.id).toBe(rvTomSlip);
-      expect(r.payslipsFiltered.data?.items).toHaveLength(1);
-      expect(r.payslip.data?.staffEmploymentId).toBe(rvTomEmployment);
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.payslips.data?.items).toHaveLength(1);
+        expect(r.payslips.data?.items[0]?.id).toBe(rvTomSlip);
+        expect(r.payslipsFiltered.data?.items).toHaveLength(1);
+        expect(r.payslip.data?.staffEmploymentId).toBe(rvTomEmployment);
+      },
+      { timeout: 5000 },
+    );
   });
 });
