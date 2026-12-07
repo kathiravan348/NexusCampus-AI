@@ -64,6 +64,7 @@ import {
 } from "./fixtures/question-tests";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
+import { withStage5Access } from "./fixtures/stage5-access";
 import {
   LEARNING_PATHS,
   MASTERY_RECORDS,
@@ -78,7 +79,7 @@ function clone<T>(items: readonly T[]): T[] {
 }
 
 function createDb() {
-  const access = withStage4Access(demoAccessFixtures());
+  const access = withStage5Access(withStage4Access(demoAccessFixtures()));
   return {
     groups: clone(F.GROUPS),
     institutions: clone(F.INSTITUTIONS),
@@ -277,6 +278,14 @@ function createDb() {
     issuedCredentials: clone(F.ISSUED_CREDENTIALS),
     hiddenCredentialIds: clone(F.HIDDEN_CREDENTIAL_IDS),
     credentialVerifications: clone(F.CREDENTIAL_VERIFICATIONS),
+    positions: clone(F.POSITIONS),
+    staffEmployments: clone(F.STAFF_EMPLOYMENTS),
+    onboardingTasks: clone(F.ONBOARDING_TASKS),
+    jobPosts: clone(F.JOB_POSTS),
+    applicants: clone(F.APPLICANTS),
+    cvScreeningSuggestions: clone(F.CV_SCREENING_SUGGESTIONS),
+    interviews: clone(F.INTERVIEWS),
+    offers: clone(F.OFFERS),
   };
 }
 

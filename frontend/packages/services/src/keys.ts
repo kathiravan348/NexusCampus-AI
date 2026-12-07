@@ -402,6 +402,26 @@ export const queryKeys = {
     interventions: (s: KeyScope, learnerId: string | null) =>
       scoped(s, "m46", "interventions", learnerId),
   },
+  m47: {
+    positions: (s: KeyScope) => scoped(s, "m47", "positions"),
+    staffEmployments: (s: KeyScope) => scoped(s, "m47", "staff-employments", "list"),
+    staffEmployment: (s: KeyScope, staffEmploymentId: string | null) =>
+      scoped(s, "m47", "staff-employments", "detail", staffEmploymentId),
+    onboardingTasks: (s: KeyScope, staffEmploymentId: string | null) =>
+      scoped(s, "m47", "onboarding-tasks", staffEmploymentId),
+    jobPosts: (s: KeyScope) => scoped(s, "m47", "job-posts", "list"),
+    jobPost: (s: KeyScope, jobPostId: string | null) =>
+      scoped(s, "m47", "job-posts", "detail", jobPostId),
+    applicants: (s: KeyScope, jobPostId: string | null) =>
+      scoped(s, "m47", "applicants", "list", jobPostId),
+    applicant: (s: KeyScope, applicantId: string | null) =>
+      scoped(s, "m47", "applicants", "detail", applicantId),
+    interviews: (s: KeyScope, applicantId: string | null) =>
+      scoped(s, "m47", "interviews", applicantId),
+    offers: (s: KeyScope, applicantId: string | null) => scoped(s, "m47", "offers", applicantId),
+    cvScreeningSuggestions: (s: KeyScope, applicantId: string | null) =>
+      scoped(s, "m47", "cv-screening-suggestions", applicantId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),

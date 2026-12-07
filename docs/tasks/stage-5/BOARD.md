@@ -47,7 +47,7 @@
 | NEX-402 | Fixtures (M88): statutory return packs, runs, issues; archive records and versions — split from NEX-367 | B | done | Gemini | 360, 392, 364, 365 |
 | NEX-403 | Fixtures (M90): boards, meetings, agendas, resolutions, minutes, AI summaries; policies, versions, acknowledgements — split from NEX-367 | B | done | Gemini | 361, 395, 364, 365 |
 | NEX-404 | Fixtures (M71, M72): research projects, grants, budget lines, publications, ethics; accreditation frameworks, criteria, evidence, self-study — split from NEX-367 | B | done | Gemini | 362, 396, 363, 364, 365 |
-| NEX-368 | MSW read handlers + services (M47): positions, staff employment, onboarding, recruitment; Stage 5 access in the mock db — split D152 | B | planned | → Gemini | 364, 365 |
+| NEX-368 | MSW read handlers + services (M47): positions, staff employment, onboarding, recruitment; Stage 5 access in the mock db — split D152 | B | ready-for-review | Gemini | 364, 365 |
 | NEX-405 | MSW read handlers + services (M49): shifts, clock events, attendance days, leave types, policies, balances, leave requests — split from NEX-368 | B | planned | → Gemini | 368, 397 |
 | NEX-406 | MSW read handlers + services (M48): rule packs, salary structures, pay runs, payslips (own only for staff), filings, bank files, anomaly flags — split from NEX-368 | B | draft | — | 405, 397 |
 | NEX-407 | MSW read handlers + services (M50, M51): goals, observations, appraisals, PD, certifications, AI suggestions; cover requests, proposals, log, fairness — split from NEX-368 | B | draft | — | 406, 398 |
