@@ -492,6 +492,25 @@ export const queryKeys = {
     coverLoads: (s: KeyScope, weekStart: string | null) =>
       scoped(s, "m51", "cover-loads", weekStart),
   },
+  m57: {
+    inventoryStores: (s: KeyScope) => scoped(s, "m57", "inventory-stores"),
+    stockItems: (s: KeyScope) => scoped(s, "m57", "stock-items"),
+    stockMovements: (s: KeyScope, storeId: string | null, stockItemId: string | null) =>
+      scoped(s, "m57", "stock-movements", storeId, stockItemId),
+    stockLevels: (s: KeyScope, storeId: string | null) => scoped(s, "m57", "stock-levels", storeId),
+    assets: (s: KeyScope) => scoped(s, "m57", "assets", "list"),
+    asset: (s: KeyScope, assetId: string | null) => scoped(s, "m57", "assets", "detail", assetId),
+    assetDepreciations: (s: KeyScope, assetId: string | null) =>
+      scoped(s, "m57", "asset-depreciations", assetId),
+    stockCounts: (s: KeyScope, storeId: string | null) => scoped(s, "m57", "stock-counts", storeId),
+    stockCountLines: (s: KeyScope, stockCountId: string | null) =>
+      scoped(s, "m57", "stock-count-lines", stockCountId),
+    assetAudits: (s: KeyScope) => scoped(s, "m57", "asset-audits"),
+    assetAuditLines: (s: KeyScope, assetAuditId: string | null) =>
+      scoped(s, "m57", "asset-audit-lines", assetAuditId),
+    stockReorderSuggestions: (s: KeyScope, storeId: string | null) =>
+      scoped(s, "m57", "stock-reorder-suggestions", storeId),
+  },
   m83: {
     all: (s: KeyScope) => scoped(s, "m83"),
     keys: (s: KeyScope) => scoped(s, "m83", "keys"),
