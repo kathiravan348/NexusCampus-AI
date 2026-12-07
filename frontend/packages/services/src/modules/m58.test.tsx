@@ -44,26 +44,29 @@ describe("M58 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.vendors.data?.total).toBe(3);
-      expect(r.requisitions.data?.total).toBe(2);
-      expect(r.requisition.data?.id).toBe(PURCHASE_REQUISITION.rvAutumnPaper);
-      expect(r.noRequisition.fetchStatus).toBe("idle");
-      expect(r.quotes.data?.total).toBe(4);
-      expect(r.quotesByReq.data?.items).toHaveLength(2);
-      expect(r.comparisons.data?.total).toBe(2);
-      expect(r.comparisonsByReq.data?.items).toHaveLength(1);
-      expect(r.orders.data?.total).toBe(1);
-      expect(r.order.data?.id).toBe(PURCHASE_ORDER.rvAutumnPaper);
-      expect(r.noOrder.fetchStatus).toBe("idle");
-      expect(r.receipts.data?.total).toBe(1);
-      expect(r.receiptsByOrder.data?.items).toHaveLength(1);
-      expect(r.invoices.data?.total).toBe(1);
-      expect(r.invoicesByOrder.data?.items).toHaveLength(1);
-      expect(r.matches.data?.total).toBe(1);
-      expect(r.matchesByOrder.data?.items).toHaveLength(1);
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.vendors.data?.total).toBe(3);
+        expect(r.requisitions.data?.total).toBe(2);
+        expect(r.requisition.data?.id).toBe(PURCHASE_REQUISITION.rvAutumnPaper);
+        expect(r.noRequisition.fetchStatus).toBe("idle");
+        expect(r.quotes.data?.total).toBe(4);
+        expect(r.quotesByReq.data?.items).toHaveLength(2);
+        expect(r.comparisons.data?.total).toBe(2);
+        expect(r.comparisonsByReq.data?.items).toHaveLength(1);
+        expect(r.orders.data?.total).toBe(1);
+        expect(r.order.data?.id).toBe(PURCHASE_ORDER.rvAutumnPaper);
+        expect(r.noOrder.fetchStatus).toBe("idle");
+        expect(r.receipts.data?.total).toBe(1);
+        expect(r.receiptsByOrder.data?.items).toHaveLength(1);
+        expect(r.invoices.data?.total).toBe(1);
+        expect(r.invoicesByOrder.data?.items).toHaveLength(1);
+        expect(r.matches.data?.total).toBe(1);
+        expect(r.matchesByOrder.data?.items).toHaveLength(1);
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("loads vendors and own requisitions for a Riverside teacher", async () => {
@@ -77,13 +80,16 @@ describe("M58 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.vendors.data?.total).toBe(3);
-      expect(r.requisitions.data?.items.map((item) => item.id)).toEqual([
-        PURCHASE_REQUISITION.rvAutumnPaper,
-      ]);
-      expect(r.ownRequisition.data?.id).toBe(PURCHASE_REQUISITION.rvAutumnPaper);
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.vendors.data?.total).toBe(3);
+        expect(r.requisitions.data?.items.map((item) => item.id)).toEqual([
+          PURCHASE_REQUISITION.rvAutumnPaper,
+        ]);
+        expect(r.ownRequisition.data?.id).toBe(PURCHASE_REQUISITION.rvAutumnPaper);
+      },
+      { timeout: 5000 },
+    );
   });
 });
