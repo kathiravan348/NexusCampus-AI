@@ -254,6 +254,14 @@ function createDb() {
     assetAudits: clone(F.ASSET_AUDITS),
     assetAuditLines: clone(F.ASSET_AUDIT_LINES),
     stockReorderSuggestions: clone(F.STOCK_REORDER_SUGGESTIONS),
+    vendors: clone(F.VENDORS),
+    purchaseRequisitions: clone(F.PURCHASE_REQUISITIONS),
+    vendorQuotes: clone(F.VENDOR_QUOTES),
+    procurementQuoteComparisons: clone(F.PROCUREMENT_QUOTE_COMPARISONS),
+    purchaseOrders: clone(F.PURCHASE_ORDERS),
+    goodsReceipts: clone(F.GOODS_RECEIPTS),
+    vendorInvoices: clone(F.VENDOR_INVOICES),
+    purchaseThreeWayMatches: clone(F.PURCHASE_THREE_WAY_MATCHES),
   };
 }
 
