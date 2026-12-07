@@ -74,3 +74,4 @@ export * from "./statutory-returns";
 export * from "./archive";
 export * from "./governance";
 export * from "./research";
+export * from "./research-outputs";
