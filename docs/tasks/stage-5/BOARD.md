@@ -50,7 +50,7 @@
 | NEX-368 | MSW read handlers + services (M47): positions, staff employment, onboarding, recruitment; Stage 5 access in the mock db — split D152 | B | done | Gemini | 364, 365 |
 | NEX-405 | MSW read handlers + services (M49): shifts, clock events, attendance days, leave types, policies, balances, leave requests — split from NEX-368 | B | done | Gemini | 368, 397 |
 | NEX-406 | MSW read handlers + services (M48): rule packs, salary structures, pay runs, payslips (own only for staff), filings, bank files, anomaly flags — split from NEX-368 | B | done | Gemini | 405, 397 |
-| NEX-407 | MSW read handlers + services (M50): cycles, goals, observations, appraisals, PD, certifications, AI suggestions (own scope for teachers) — split from NEX-368, D153 | B | ready-for-review | Gemini | 406, 398 |
+| NEX-407 | MSW read handlers + services (M50): cycles, goals, observations, appraisals, PD, certifications, AI suggestions (own scope for teachers) — split from NEX-368, D153 | B | done | Gemini | 406, 398 |
 | NEX-408 | MSW read handlers + services (M51): cover requests, assignments; proposals, fairness rules, loads for cover managers — split from NEX-407, D153 | B | planned | → Gemini | 407, 398 |
 | NEX-369 | MSW handlers + services: M57–M59, M89, M63 | B | draft | — | 366, 408 |
 | NEX-370 | MSW handlers + services: M87, M88, M90, M71, M72 | B | draft | — | 367, 402, 403, 404, 369 |
