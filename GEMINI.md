@@ -17,11 +17,17 @@ Board name: `Gemini`. **Default role: implementer** (D57). The Owner may also sa
 5. Run `fnm exec --using=24 -- pnpm --dir frontend review:check` (backend tasks: also
    `uv run --project backend backend-check`). Fix until green. Run the live check the task names, if any.
 6. Commit all work in **1 commit** (`NEX-###: …`) including handoff and `ready-for-review` status (amend/squash if
-   needed; max 3 commits per task total, D32). Do not merge, do not push. Stop. Claude reviews it.
+   needed; max 3 commits per task total, D32). Do not merge, do not push. Stop. Codex peer-reviews it (D168).
 If anything is unclear or conflicts with `AGENTS.md`: write it under `Questions`, leave `in-progress`, stop.
 If a task needs a new download (package, image, tool): stop and ask under `Questions` (the Owner approves downloads).
 
-**Build only (D68):** Gemini never plans, reviews, merges, pushes or edits rule files
+**Peer review (D168)** ("Review NEX-###", usually started by the orchestrator's review harness), only of a task Codex
+or Claude built: review `git diff main...task/NEX-###` against the task file and `AGENTS.md` (security and privacy
+first: V-1…V-7, deny-by-default permissions, no personal data in logs), then acceptance checks, text keys, tests,
+guides. Fix small/medium issues on the branch (only the task's files), write the review note
+(`docs/templates/REVIEW.md`) and set `done`, or `changes-requested` with numbered, exact requests. Never merge.
+
+**Build and peer review only (D68, D168):** Gemini never plans, merges, pushes or edits rule files
 (`AGENTS.md`, the agent files, `docs/DECISIONS.md`, `docs/PLAN.md`). If asked to, it says so and stops. Scratch files
 stay outside the repo.
 

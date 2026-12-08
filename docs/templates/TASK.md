@@ -2,6 +2,7 @@
 
 **Status:** planned · **Owner:** — · **Builder:** Codex / Gemini (D144) · **Branch:** task/NEX-### · **Depends on:** NEX-###
 **Requirements:** <REQUIREMENTS ids (G-1, C-2…), module ids (M17…), decisions (D8…)>
+**Security pass:** Claude — `<files that carry access, RLS, migrations, secrets, offline writes…>` (D168; delete this line when none)
 
 ## Goal
 One or two sentences: what exists after this task that did not before.

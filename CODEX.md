@@ -34,7 +34,10 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 4. Run `fnm exec --using=24 -- pnpm --dir frontend review:check` (backend tasks also
    `uv run --project backend backend-check`) until green, and the live check the task names.
 5. **1 commit** `NEX-###: …` with code, tests, guides, handoff and `ready-for-review`. Do not merge, do not push.
-   Claude reviews it; Codex never reviews a task it built.
+   Gemini peer-reviews it (D168); Codex never reviews a task it built.
+
+**Peer review (D168):** Codex reviews the tasks Gemini or Claude built, usually started by the orchestrator's review
+harness: steps 1–3 below and the `review:` commit of step 4, but never the merge (the lead merges).
 
 ## Reviewer and merge (backup lead only, or when the Owner says "Review NEX-###")
 1. Never review a task you built. Set `in-review` (owner Codex) on the board in the task branch.
@@ -47,7 +50,7 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 
 ## Planner (backup lead only, or when the Owner says "Plan")
 Check `Planning lock` in `docs/tasks/BOARD.md` is free, set `Planning lock: Codex`, follow the planner steps in
-`CLAUDE.md` (2 tasks ahead, ≤ 60 lines each, exact `Files`, no overlap), commit `plan: …` on `main`, clear the lock.
+`CLAUDE.md` (2 tasks ahead, sized per `AGENTS.md` §3.5, exact `Files`, no overlap), commit `plan: …` on `main`, clear the lock.
 
 ## End of every session — report and clean up
 Before you stop: `git status` is clean or only shows your intended commit; no scratch files or folders left; dev

@@ -5,6 +5,8 @@
 > A task becomes `planned` only when the planner has written its file (in this folder) from `docs/templates/TASK.md`.
 > Lanes: **A** UI/theme/text · **B** contracts/mocks · **C** screens · **D** backend / deploy.
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
+> D168: from NEX-375 on, one task per module (screens, writes, controls, text keys, guides; ≤ 120 lines); a split
+> is noted in the row. NEX-374, NEX-423 and NEX-424 stay as planned.
 
 **Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
 **Module list and order:** approved by the Owner 2026-12-06 (D141).

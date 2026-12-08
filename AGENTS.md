@@ -25,14 +25,18 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
 | Gemini (Antigravity) | **Implementer only** (D68) | Implementer | `GEMINI.md` |
 | Owner (human) | Approves stage scope, freezes, decisions | — | — |
 
-- The Owner may give Claude or Codex any role ("Plan", "Review", "Build NEX-###"); Gemini only builds (D68).
+- The Owner may give Claude or Codex any role ("Plan", "Review", "Build NEX-###"); Gemini builds and
+  peer-reviews (D68, D168).
 - **Equal builders (D144):** Codex and Gemini get tasks in turns, any category (frontend, backend, migrations). Each
   task names its `Builder`; take only your own unless the Owner says otherwise. One migration task `in-progress` at
   a time, whoever builds it.
 - **Lead (D68):** Claude plans, reviews and merges. When the Owner says Claude is unavailable, Codex is the lead with
   the same authority (`CODEX.md`) until the Owner says Claude is back; Claude then reads the merges made meanwhile.
-- **The builder never reviews its own task.** Gemini-built → the lead (Claude, or Codex as backup lead); Codex-built →
-  Claude; Claude-built → Codex.
+- **Reviews (D168).** The builder never reviews its own task. Every task gets **one full review by the other
+  builder** (peer): Gemini-built → Codex, Codex-built → Gemini, Claude-built → Codex. A task whose header says
+  `Security pass: Claude` also gets Claude's security pass before the merge (`CLAUDE.md`). Claude (or Codex as
+  backup lead) reviews in full instead only when the peer is out of quota or at its reserve, the peer's checks were
+  not green, the diff changes files outside the task's `Files`, or the Owner says so.
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names
   another agent, it does not plan. Otherwise it sets `Planning lock: <agent>` before editing plan docs or task scope,
   and clears it when done.
@@ -64,9 +68,15 @@ From `in-review` the reviewer may send a task back: `changes-requested` (impleme
    - Implementer: **1 commit** (`NEX-###: …`) with code, tests, maps/guides, handoff and `ready-for-review` (squash/amend before handoff).
    - Reviewer: **1 commit** (`review: …`) combining any fixes, the review note and `done` status in the task file + board.
    - Merge: **1 commit** on `main` (`git merge --no-ff task/NEX-###`). No separate intermediate `board:` commits.
+     A security pass (D168) adds no commit: its result goes in the merge commit message.
 5. Planner priority: review `ready-for-review` tasks first, then plan. Keep 2 tasks `planned` ahead.
+   **Task size (D168):** one module per task where it fits (its read screens, write handlers and services, write
+   controls, text keys and guides); a task file ≤ 120 lines. Split only when a task would go over, by read / write,
+   never per tab or entity; note the split in the stage board row (no decision). Name a merged task of the same
+   kind as the pattern instead of repeating rules from this file.
 6. The reviewer fixes small/medium issues directly; for larger problems writes exact change requests.
-7. Only the reviewer merges to `main`, after all checks pass. Never push to `main` otherwise.
+7. Only the lead (Claude, or Codex as backup lead) merges to `main`, after the review's checks pass and, where the
+   task needs it, the security pass. Never push to `main` otherwise.
 8. **Parallel builders (D67):** when two implementers work at the same time, each works in its own checkout folder
    (`git worktree add ../NexusCampus-AI-<agent> main`, then `pnpm install` and a local copy of `backend/.env`, never
    committed), so no agent switches branches under another. Live checks share one dev stack (same databases and ports):
