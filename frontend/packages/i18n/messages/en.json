@@ -16531,6 +16531,238 @@
     "message": "Staff {number, number}",
     "description": "Numbered option for an appraisal staff member whose name is unavailable."
   },
+  "m50.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown when an appraisal write needs an internet connection."
+  },
+  "m50.action.conflict": {
+    "message": "This record changed. Refresh and try again",
+    "description": "Shown when an appraisal write conflicts with a newer record state."
+  },
+  "m50.action.forbidden": {
+    "message": "You do not have permission for this action.",
+    "description": "An appraisal write was denied."
+  },
+  "m50.action.notFound": {
+    "message": "This record is unavailable.",
+    "description": "An appraisal record cannot be found or accessed."
+  },
+  "m50.action.invalid": {
+    "message": "Check the information and try again.",
+    "description": "An appraisal write contains invalid information."
+  },
+  "m50.action.failed": {
+    "message": "Could not save. Try again.",
+    "description": "Fallback for an unexpected appraisal write failure."
+  },
+  "m50.action.required": {
+    "message": "Enter a value.",
+    "description": "Required text field is empty."
+  },
+  "m50.action.tooLong": {
+    "message": "Use at most {max, number} characters.",
+    "description": "Text field exceeds the maximum character count."
+  },
+  "m50.action.saving": {
+    "message": "Saving…",
+    "description": "A submission is in progress."
+  },
+  "m50.goals.addAfterSetup": {
+    "message": "You can add goals once your appraisal is set up.",
+    "description": "Shown when a staff member has no goal or review to identify their employment."
+  },
+  "m50.goalAction.add": {
+    "message": "Add goal",
+    "description": "Opens the new goal form."
+  },
+  "m50.goalAction.title": {
+    "message": "Goal title",
+    "description": "Label for the title of a new appraisal goal."
+  },
+  "m50.goalAction.due": {
+    "message": "Due date (optional)",
+    "description": "Label for the optional goal due date."
+  },
+  "m50.goalAction.cycle": {
+    "message": "Appraisal cycle (optional)",
+    "description": "Label for the optional open appraisal cycle selector."
+  },
+  "m50.goalAction.noCycle": {
+    "message": "No appraisal cycle",
+    "description": "Option for an appraisal goal without a linked cycle."
+  },
+  "m50.goalAction.employment": {
+    "message": "Employment",
+    "description": "Label for the selector when staff have several employments."
+  },
+  "m50.goalAction.employmentNumber": {
+    "message": "Employment {number, number}",
+    "description": "Numbered option prefix that distinguishes employments."
+  },
+  "m50.goalAction.agreedButton": {
+    "message": "Agree",
+    "description": "Moves a draft goal to agreed."
+  },
+  "m50.goalAction.achievedButton": {
+    "message": "Achieved",
+    "description": "Marks an agreed goal achieved."
+  },
+  "m50.goalAction.partlyAchievedButton": {
+    "message": "Partly achieved",
+    "description": "Marks an agreed goal partly achieved."
+  },
+  "m50.goalAction.notAchievedButton": {
+    "message": "Not achieved",
+    "description": "Marks an agreed goal not achieved."
+  },
+  "m50.goalAction.droppedButton": {
+    "message": "Drop",
+    "description": "Opens or confirms the action to drop a goal."
+  },
+  "m50.goalAction.dropTitle": {
+    "message": "Drop goal",
+    "description": "Heading in the confirmation dialog for dropping a goal."
+  },
+  "m50.goalAction.dropConfirm": {
+    "message": "This marks the goal as dropped.",
+    "description": "Explains the goal drop action before confirmation."
+  },
+  "m50.goalAction.added": {
+    "message": "Goal added",
+    "description": "Announces successful creation of a goal."
+  },
+  "m50.goalAction.updated": {
+    "message": "Goal status updated",
+    "description": "Announces a successful goal status change."
+  },
+  "m50.goalAction.dropped": {
+    "message": "Goal dropped",
+    "description": "Announces that the goal was dropped."
+  },
+  "m50.observationAction.record": {
+    "message": "Record observation",
+    "description": "Opens a form to record an observation about another staff member."
+  },
+  "m50.observationAction.observedAt": {
+    "message": "Observed at (device time)",
+    "description": "Label for the observation date and time entered in the device's time zone."
+  },
+  "m50.observationAction.focus": {
+    "message": "Observation focus",
+    "description": "Label for the focus of a new observation."
+  },
+  "m50.observationAction.dateRequired": {
+    "message": "Enter a valid date and time.",
+    "description": "Observation date or time is absent or invalid."
+  },
+  "m50.observationAction.ratingRow": {
+    "message": "Rating {number, number}",
+    "description": "Legend of a numbered criterion and score pair."
+  },
+  "m50.observationAction.criterion": {
+    "message": "Criterion",
+    "description": "Label for one observation rating criterion."
+  },
+  "m50.observationAction.score": {
+    "message": "Score",
+    "description": "Label for the score for one observation criterion."
+  },
+  "m50.observationAction.pickScore": {
+    "message": "Select a score",
+    "description": "Placeholder for an observation score selector."
+  },
+  "m50.observationAction.removeRating": {
+    "message": "Remove rating",
+    "description": "Removes one criterion and score row from the observation form."
+  },
+  "m50.observationAction.invalidRatings": {
+    "message": "Enter a unique criterion of up to 200 characters and choose a score for each rating.",
+    "description": "Shown when any criterion or score is missing, too long, or duplicated."
+  },
+  "m50.observationAction.addRating": {
+    "message": "Add rating",
+    "description": "Adds a criterion and score row to the observation form."
+  },
+  "m50.observationAction.comments": {
+    "message": "Comments (optional)",
+    "description": "Label for optional observation comments."
+  },
+  "m50.observationAction.recorded": {
+    "message": "Observation recorded",
+    "description": "Announces a successful observation creation."
+  },
+  "m50.observationAction.share": {
+    "message": "Share",
+    "description": "Shares a draft observation with the person observed."
+  },
+  "m50.observationAction.shared": {
+    "message": "Observation shared",
+    "description": "Announces successful sharing of an observation."
+  },
+  "m50.observationAction.acknowledge": {
+    "message": "Acknowledge",
+    "description": "Acknowledges receipt of an observation."
+  },
+  "m50.observationAction.acknowledged": {
+    "message": "Observation acknowledged",
+    "description": "Announces the observation receipt was acknowledged."
+  },
+  "m50.reviewAction.writeSelf": {
+    "message": "Write self review",
+    "description": "Opens the form to submit the staff member's own comments."
+  },
+  "m50.reviewAction.writeManager": {
+    "message": "Write manager review",
+    "description": "Opens the assigned manager's review form."
+  },
+  "m50.reviewAction.overallRating": {
+    "message": "Overall rating",
+    "description": "Legend for the manager review rating radio group."
+  },
+  "m50.reviewAction.ratingRequired": {
+    "message": "Choose an overall rating.",
+    "description": "The manager review has no rating selected."
+  },
+  "m50.reviewAction.submit": {
+    "message": "Submit review",
+    "description": "Submits either the self or manager review form."
+  },
+  "m50.reviewAction.selfSaved": {
+    "message": "Self review submitted",
+    "description": "Announces successful submission of self-review comments."
+  },
+  "m50.reviewAction.managerSaved": {
+    "message": "Manager review submitted",
+    "description": "Announces successful submission of the manager review."
+  },
+  "m50.reviewAction.signOff": {
+    "message": "Sign off",
+    "description": "Opens or confirms signing off a completed appraisal review."
+  },
+  "m50.reviewAction.signOffConfirm": {
+    "message": "Confirm that you want to sign off this completed review.",
+    "description": "Explains the action in the appraisal sign-off confirmation dialog."
+  },
+  "m50.reviewAction.signedOff": {
+    "message": "Review signed off",
+    "description": "Announces successful sign-off of the review."
+  },
+  "m50.aiAction.accept": {
+    "message": "Accept",
+    "description": "Accepts a pending appraisal AI suggestion."
+  },
+  "m50.aiAction.reject": {
+    "message": "Reject",
+    "description": "Rejects a pending appraisal AI suggestion."
+  },
+  "m50.aiAction.accepted": {
+    "message": "Suggestion accepted",
+    "description": "Announces that a person accepted the appraisal AI suggestion."
+  },
+  "m50.aiAction.rejected": {
+    "message": "Suggestion rejected",
+    "description": "Announces that a person rejected the appraisal AI suggestion."
+  },
   "m51.permission.coverRead": {
     "message": "View substitute assignments",
     "description": "Permission description: View substitute assignments and the cover log."

@@ -1226,7 +1226,7 @@ Own-scope rules: holders of `m48.payroll.read` may read all tenant payslips and 
 
 Status codes: `200` on reads, file links, writes and `Idempotency-Key` replays (replaying the same `Idempotency-Key` for the same tenant, user and path returns the stored `200` response without re-applying the change); `400` (`invalid_request`) when `Idempotency-Key` is missing or paging is invalid; `401` without a session; `403` when M48 is disabled (`module_disabled`) or the caller lacks the required permission or an active staff profile for writes (`forbidden`); `404` (`not_found`) for an unknown, other-tenant or out-of-scope `:id` or filter ID (`staffEmploymentId`, `payRunId`, `staffProfileId`), or a payslip with `file: null`; `409` (`conflict`) for a disallowed pay-run state transition, calculating a pay run with no payslips, approving a run with an `open` `critical` AI anomaly flag, or deciding a flag that is not `open`; and `422` (`invalid_request`, field paths with a fixed message, never echoing input) for an invalid decision body (including a missing or over-long `note` when dismissing).
 
-## Appraisal & development (M50) — mock (NEX-407)
+## Appraisal & development (M50) — mock (NEX-407, NEX-423)
 
 Paths are relative to `/api/v1` and require an enabled M50 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope. The campus client leaves observation, review and AI suggestion responses out of the device's persisted cache.
 
@@ -1241,10 +1241,21 @@ Paths are relative to `/api/v1` and require an enabled M50 entitlement. Lists ac
 | `GET /pd-courses` | `m50.pd.read` | `200 Page<PdCourse>` with titles, providers, delivery modes, hours and dates. |
 | `GET /staff-certifications` | `m50.appraisal.read` | Optional `staffProfileId` → `200 Page<StaffCertification>` with issuers, issue dates and optional expiry dates. |
 | `GET /appraisal-ai-suggestions` | `m50.appraisal.manage` | Optional `observationId` and `appraisalReviewId` → `200 Page<AppraisalAiSuggestion>` with kind, text, reasons and human decision status. |
+| `POST /staff-goals` | `m50.appraisal.read` for own employment, or `m50.appraisal.manage` for a selected employment | `StaffGoalInput` (employment, title, optional due date and open cycle) → `200 StaffGoal` in draft. |
+| `POST /staff-goals/:id/status` | `m50.appraisal.manage` | `StaffGoalStatusInput` → `200 StaffGoal`. A draft can be agreed or dropped. An agreed goal can be achieved, partly achieved, not achieved or dropped. |
+| `POST /staff-observations` | `m50.appraisal.manage` | `StaffObservationInput` (another staff profile, observation timestamp, focus, ratings, optional class group and comments) → `200 StaffObservation` in draft. |
+| `POST /staff-observations/:id/share` | `m50.appraisal.manage` and the draft's observer | No body → `200 StaffObservation` in shared status. |
+| `POST /staff-observations/:id/acknowledge` | `m50.appraisal.read` and the observed staff member | No body → `200 StaffObservation` in acknowledged status. |
+| `POST /appraisal-reviews/:id/self-review` | `m50.appraisal.read` and the reviewed staff member | `SelfReviewInput` (comments) for a not-started or self-review record in an open cycle → `200 AppraisalReview`. |
+| `POST /appraisal-reviews/:id/manager-review` | `m50.appraisal.manage` and the assigned reviewer | `ManagerReviewInput` (comments and a rating from 1 to 5) for a record at manager review → `200 AppraisalReview`. |
+| `POST /appraisal-reviews/:id/sign-off` | `m50.appraisal.read` and the reviewed staff member | No body for a completed review → `200 AppraisalReview` in signed-off status. |
+| `POST /appraisal-ai-suggestions/:id/decision` | `m50.appraisal.manage` | `AppraisalAiDecisionInput` (accepted or rejected) for a pending suggestion → `200 AppraisalAiSuggestion`. The decision updates the suggestion record. |
 
 All records are tenant-scoped. Managers with `m50.appraisal.manage` can read all tenant goals, observations, reviews and certifications on the corresponding read routes. Other appraisal readers can see only goals and reviews for their own employment and certifications for their own staff profile. They can read observations they authored and shared or acknowledged observations about them. Cycles and the separately permissioned course catalogue are tenant-wide.
 
-Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID or detail ID, an out-of-scope employment or profile filter, or an out-of-scope observation or review detail returns `404`.
+Each POST uses `Idempotency-Key`. Replaying the same write with the same key returns the original successful response without applying the write again. Errors use `ApiError`. A malformed request returns `400`, a missing or invalid session returns `401`, and a disabled module or missing permission returns `403`. An unknown, out-of-tenant or out-of-scope record or filter returns `404`. A conflicting state or reuse of an idempotency key for a different request returns `409`. Invalid write input returns `422`.
+
+State as of 2026-12-08.
 
 ## Inventory & assets (M57) — mock (NEX-369)
 
