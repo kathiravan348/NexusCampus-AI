@@ -18319,6 +18319,338 @@
     "message": "Manage service desk tickets",
     "description": "Permission description: Assign, respond to and resolve service desk requests and grievances."
   },
+  "m63.nav.title": {
+    "message": "Service desk",
+    "description": "Module and navigation title"
+  },
+  "m63.nav.summary": {
+    "message": "Raise requests, complaints and grievances.",
+    "description": "Home tile summary"
+  },
+  "m63.page.intro": {
+    "message": "Get help from your institution and follow the progress of your requests.",
+    "description": "Introduction below the page heading"
+  },
+  "m63.page.offline": {
+    "message": "You’re offline. Previously loaded requests are available.",
+    "description": "Offline notice above the request tabs"
+  },
+  "m63.tab.mine": {
+    "message": "My requests",
+    "description": "Tab for requests raised by the viewer"
+  },
+  "m63.tab.all": {
+    "message": "All requests",
+    "description": "Manager tab for all visible requests"
+  },
+  "m63.list.empty": {
+    "message": "No requests to show",
+    "description": "Empty request list"
+  },
+  "m63.list.anonymous": {
+    "message": "Anonymous",
+    "description": "Badge for a grievance raised anonymously"
+  },
+  "m63.list.due": {
+    "message": "Due by {due, date, medium}, {due, time, short}",
+    "description": "Due date and time on a request card"
+  },
+  "m63.list.viewDetails": {
+    "message": "View details",
+    "description": "Expand a request card"
+  },
+  "m63.list.hideDetails": {
+    "message": "Hide details",
+    "description": "Collapse a request card"
+  },
+  "m63.kind.request": {
+    "message": "Request",
+    "description": "Request kind label"
+  },
+  "m63.kind.complaint": {
+    "message": "Complaint",
+    "description": "Complaint kind label"
+  },
+  "m63.kind.grievance": {
+    "message": "Grievance",
+    "description": "Grievance kind label"
+  },
+  "m63.status.open": {
+    "message": "Open",
+    "description": "Open request status"
+  },
+  "m63.status.inProgress": {
+    "message": "In progress",
+    "description": "In-progress request status"
+  },
+  "m63.status.waiting": {
+    "message": "Waiting",
+    "description": "Waiting request status"
+  },
+  "m63.status.resolved": {
+    "message": "Resolved",
+    "description": "Resolved request status"
+  },
+  "m63.status.closed": {
+    "message": "Closed",
+    "description": "Closed request status"
+  },
+  "m63.status.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Withdrawn request status"
+  },
+  "m63.priority.low": {
+    "message": "Low priority",
+    "description": "Low priority badge"
+  },
+  "m63.priority.normal": {
+    "message": "Normal priority",
+    "description": "Normal priority badge"
+  },
+  "m63.priority.high": {
+    "message": "High priority",
+    "description": "High priority badge"
+  },
+  "m63.priority.urgent": {
+    "message": "Urgent",
+    "description": "Urgent priority badge"
+  },
+  "m63.detail.catalogue": {
+    "message": "Service: {name}",
+    "description": "Name of the selected or suggested catalogue service"
+  },
+  "m63.detail.activity": {
+    "message": "Activity",
+    "description": "Heading and list label for request events"
+  },
+  "m63.detail.noActivity": {
+    "message": "No activity yet",
+    "description": "Empty activity list"
+  },
+  "m63.detail.eventTime": {
+    "message": "{time, date, medium}, {time, time, short}",
+    "description": "Date and time of an event"
+  },
+  "m63.detail.statusChange": {
+    "message": "Changed from {from} to {to}",
+    "description": "Event summary with the previous and new statuses"
+  },
+  "m63.detail.withdraw": {
+    "message": "Withdraw request",
+    "description": "Requester button and confirmation title"
+  },
+  "m63.detail.withdrawConfirm": {
+    "message": "Withdraw this request? It will no longer be handled by the service desk.",
+    "description": "Confirmation before withdrawing an open or waiting request"
+  },
+  "m63.event.comment": {
+    "message": "Comment",
+    "description": "Activity kind for a comment"
+  },
+  "m63.event.statusChange": {
+    "message": "Status changed",
+    "description": "Activity kind for a status change"
+  },
+  "m63.event.assignment": {
+    "message": "Assignment",
+    "description": "Activity kind for an assignment"
+  },
+  "m63.event.escalation": {
+    "message": "Escalation",
+    "description": "Activity kind for an escalation"
+  },
+  "m63.comment.label": {
+    "message": "Comment",
+    "description": "Comment text field label"
+  },
+  "m63.comment.visibility": {
+    "message": "Comment visibility",
+    "description": "Manager field for comment visibility"
+  },
+  "m63.comment.requester": {
+    "message": "Visible to requester",
+    "description": "Manager option for a requester-visible comment"
+  },
+  "m63.comment.internal": {
+    "message": "Internal only",
+    "description": "Internal comment option and event badge"
+  },
+  "m63.comment.submit": {
+    "message": "Add comment",
+    "description": "Button that posts a comment"
+  },
+  "m63.raise.title": {
+    "message": "Raise a request",
+    "description": "Button and modal title to create a service request"
+  },
+  "m63.raise.description": {
+    "message": "Choose the kind of help you need and describe what happened.",
+    "description": "Instructions in the raise request dialog"
+  },
+  "m63.raise.kind": {
+    "message": "Kind",
+    "description": "Label for request, complaint or grievance selection"
+  },
+  "m63.raise.catalogue": {
+    "message": "Service",
+    "description": "Label for selecting a catalogue service"
+  },
+  "m63.raise.chooseCatalogue": {
+    "message": "Choose a service",
+    "description": "Empty catalogue selection"
+  },
+  "m63.raise.noCatalogue": {
+    "message": "No services are available for you.",
+    "description": "Shown when no active catalogue items match the viewer"
+  },
+  "m63.raise.subject": {
+    "message": "Subject",
+    "description": "Subject field when raising a request"
+  },
+  "m63.raise.body": {
+    "message": "Details",
+    "description": "Details field when raising a request"
+  },
+  "m63.raise.anonymous": {
+    "message": "Raise anonymously",
+    "description": "Checkbox for raising a grievance anonymously"
+  },
+  "m63.raise.saved": {
+    "message": "Request submitted",
+    "description": "Success message after submitting online"
+  },
+  "m63.raise.queued": {
+    "message": "Queued — sends when you are back online",
+    "description": "Success message after adding an offline request or complaint to the outbox"
+  },
+  "m63.manage.title": {
+    "message": "Manage request",
+    "description": "Manager actions section heading"
+  },
+  "m63.manage.assignedTo": {
+    "message": "Assigned to {name}",
+    "description": "Current staff assignee"
+  },
+  "m63.manage.directoryRequired": {
+    "message": "Assigning requests requires staff directory access.",
+    "description": "Explanation when the staff directory is unavailable"
+  },
+  "m63.manage.noStaff": {
+    "message": "No active staff are available.",
+    "description": "Shown when there are no eligible staff to assign"
+  },
+  "m63.manage.staff": {
+    "message": "Staff member",
+    "description": "Assignment staff field label"
+  },
+  "m63.manage.chooseStaff": {
+    "message": "Choose a staff member",
+    "description": "Empty assignment selection"
+  },
+  "m63.manage.assign": {
+    "message": "Assign",
+    "description": "Submit the assignment"
+  },
+  "m63.manage.status": {
+    "message": "New status",
+    "description": "Status transition field label"
+  },
+  "m63.manage.chooseStatus": {
+    "message": "Choose a status",
+    "description": "Empty status selection"
+  },
+  "m63.manage.note": {
+    "message": "Note (optional)",
+    "description": "Optional note on a status change"
+  },
+  "m63.manage.changeStatus": {
+    "message": "Change status",
+    "description": "Submit a status transition"
+  },
+  "m63.ai.title": {
+    "message": "AI suggestions",
+    "description": "Accessible label for the suggestions list"
+  },
+  "m63.ai.empty": {
+    "message": "No AI suggestions",
+    "description": "Empty suggestions state"
+  },
+  "m63.ai.notice": {
+    "message": "AI suggestion — a person decides",
+    "description": "Badge identifying a suggestion as AI output and requiring a human decision"
+  },
+  "m63.ai.kind.triage": {
+    "message": "Triage",
+    "description": "Suggestion kind for routing or priority"
+  },
+  "m63.ai.kind.answerDraft": {
+    "message": "Answer draft",
+    "description": "Suggestion kind for a draft reply"
+  },
+  "m63.ai.decision.pending": {
+    "message": "Pending decision",
+    "description": "Status of a suggestion awaiting human decision"
+  },
+  "m63.ai.decision.accepted": {
+    "message": "Accepted",
+    "description": "Decision badge after accepting"
+  },
+  "m63.ai.decision.edited": {
+    "message": "Edited",
+    "description": "Decision badge after editing"
+  },
+  "m63.ai.decision.rejected": {
+    "message": "Rejected",
+    "description": "Decision badge after rejecting"
+  },
+  "m63.ai.action.accepted": {
+    "message": "Accept",
+    "description": "Action and confirmation title to accept an AI suggestion"
+  },
+  "m63.ai.action.edited": {
+    "message": "Edit",
+    "description": "Action and confirmation title to edit an AI suggestion"
+  },
+  "m63.ai.action.rejected": {
+    "message": "Reject",
+    "description": "Action and confirmation title to reject an AI suggestion"
+  },
+  "m63.ai.confirm": {
+    "message": "Confirm your decision on this AI suggestion.",
+    "description": "Description of the human decision confirmation"
+  },
+  "m63.ai.editedText": {
+    "message": "Edited text",
+    "description": "Text field to edit the suggestion before confirming"
+  },
+  "m63.action.confirm": {
+    "message": "Confirm",
+    "description": "Confirm button for service desk actions"
+  },
+  "m63.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown when a write requires a connection"
+  },
+  "m63.action.conflict": {
+    "message": "This service desk record has changed. Refresh and try again.",
+    "description": "Error for conflicting changes (409)"
+  },
+  "m63.action.invalid": {
+    "message": "Check what you entered and try again.",
+    "description": "Invalid fields or choices error"
+  },
+  "m63.action.forbidden": {
+    "message": "You don’t have permission for this action.",
+    "description": "Forbidden write error"
+  },
+  "m63.action.notFound": {
+    "message": "This service desk record is no longer available.",
+    "description": "Missing or inaccessible record error"
+  },
+  "m63.action.failed": {
+    "message": "Couldn’t save your change. Try again.",
+    "description": "Generic service desk write error"
+  },
   "m71.permission.researchRead": {
     "message": "View research and grants",
     "description": "Permission description: View research projects, grants and publications."

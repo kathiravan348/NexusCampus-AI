@@ -664,6 +664,17 @@ Open **Labs, workshops & equipment** from the menu if you can view laboratory re
 
 Previously loaded records are available offline. **Record entry** and **Sign off** show **Queued — sends when you are back online** after saving offline. Rejecting an entry requires a connection and shows **Connect to save** while offline.
 
+## Service desk & grievances
+
+Open **Service desk** to see the requests you raised under **My requests**. Open **View details** to read the request and its activity. Due dates use the institution’s time zone.
+
+- Choose **Raise a request**, select a **Kind**, and enter the **Subject** and **Details**. For a **Request**, also choose a **Service**. A **Grievance** can be sent with **Raise anonymously**. Only service desk managers can see anonymous grievances, and the requester’s name is not saved with them.
+- You can **Add comment** on your own active requests if you have permission to raise requests. You can **Withdraw request** while it is **Open** or **Waiting**. Confirm to withdraw it.
+- Managers can open **All requests**, **Assign** a staff member, **Change status** and set **Comment visibility** to **Internal only**. Assignment requires access to the staff directory.
+- Each **AI suggestion — a person decides** badge marks a suggestion for a manager to review. Choose **Accept** or **Reject**, or choose **Edit** to revise an **Answer draft**, then **Confirm** to record the decision. Grievances have no AI suggestions.
+
+While offline you can view previously loaded requests and activity. Requests and complaints saved offline show **Queued — sends when you are back online**. Grievances, comments, withdrawals and manager actions require a connection and show **Connect to save** while offline. Closing the form clears an unsent grievance.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

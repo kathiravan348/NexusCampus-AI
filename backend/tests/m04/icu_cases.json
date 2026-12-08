@@ -536,6 +536,10 @@
     "valid": true
   },
   {
+    "text": "AI suggestions",
+    "valid": true
+  },
+  {
     "text": "AI summaries are switched off for your institution",
     "valid": true
   },
@@ -820,6 +824,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — ஒரு நபரே முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — ஒருவர் முடிவு செய்கிறார்",
     "valid": true
   },
@@ -833,6 +841,14 @@
   },
   {
     "text": "AI பரிந்துரை — முடிவை ஒருவர் எடுப்பார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரைகள்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரைகள் இல்லை",
     "valid": true
   },
   {
@@ -1168,6 +1184,10 @@
     "valid": true
   },
   {
+    "text": "Add comment",
+    "valid": true
+  },
+  {
     "text": "Add custom field",
     "valid": true
   },
@@ -1364,6 +1384,10 @@
     "valid": true
   },
   {
+    "text": "All requests",
+    "valid": true
+  },
+  {
     "text": "All sessions used",
     "valid": true
   },
@@ -1468,6 +1492,10 @@
     "valid": true
   },
   {
+    "text": "Anonymous",
+    "valid": true
+  },
+  {
     "text": "Anonymous — no names are stored",
     "valid": true
   },
@@ -1481,6 +1509,10 @@
   },
   {
     "text": "Answer at least one question before sending.",
+    "valid": true
+  },
+  {
+    "text": "Answer draft",
     "valid": true
   },
   {
@@ -1768,6 +1800,10 @@
     "valid": true
   },
   {
+    "text": "Assign",
+    "valid": true
+  },
+  {
     "text": "Assign by hand",
     "valid": true
   },
@@ -1785,6 +1821,14 @@
   },
   {
     "text": "Assigned by hand",
+    "valid": true
+  },
+  {
+    "text": "Assigned to {name}",
+    "valid": true
+  },
+  {
+    "text": "Assigning requests requires staff directory access.",
     "valid": true
   },
   {
@@ -2556,6 +2600,10 @@
     "valid": true
   },
   {
+    "text": "Changed from {from} to {to}",
+    "valid": true
+  },
+  {
     "text": "Changes",
     "valid": true
   },
@@ -2637,6 +2685,10 @@
   },
   {
     "text": "Check updates for your children and jump to their attendance, fees, report cards and documents.",
+    "valid": true
+  },
+  {
+    "text": "Check what you entered and try again.",
     "valid": true
   },
   {
@@ -2872,11 +2924,19 @@
     "valid": true
   },
   {
+    "text": "Choose a service",
+    "valid": true
+  },
+  {
     "text": "Choose a staff member",
     "valid": true
   },
   {
     "text": "Choose a start date.",
+    "valid": true
+  },
+  {
+    "text": "Choose a status",
     "valid": true
   },
   {
@@ -2949,6 +3009,10 @@
   },
   {
     "text": "Choose the invoice that pays for it",
+    "valid": true
+  },
+  {
+    "text": "Choose the kind of help you need and describe what happened.",
     "valid": true
   },
   {
@@ -3180,6 +3244,14 @@
     "valid": true
   },
   {
+    "text": "Comment",
+    "valid": true
+  },
+  {
+    "text": "Comment visibility",
+    "valid": true
+  },
+  {
     "text": "Comments (optional)",
     "valid": true
   },
@@ -3209,6 +3281,10 @@
   },
   {
     "text": "Competency",
+    "valid": true
+  },
+  {
+    "text": "Complaint",
     "valid": true
   },
   {
@@ -3281,6 +3357,10 @@
   },
   {
     "text": "Confirm that you want to sign off this completed review.",
+    "valid": true
+  },
+  {
+    "text": "Confirm your decision on this AI suggestion.",
     "valid": true
   },
   {
@@ -3549,6 +3629,10 @@
   },
   {
     "text": "Couldn’t save the mark. Check the session and try again.",
+    "valid": true
+  },
+  {
+    "text": "Couldn’t save your change. Try again.",
     "valid": true
   },
   {
@@ -4432,6 +4516,10 @@
     "valid": true
   },
   {
+    "text": "Due by {due, date, medium}, {due, time, short}",
+    "valid": true
+  },
+  {
     "text": "Due date",
     "valid": true
   },
@@ -4557,6 +4645,10 @@
   },
   {
     "text": "Edited",
+    "valid": true
+  },
+  {
+    "text": "Edited text",
     "valid": true
   },
   {
@@ -5005,6 +5097,10 @@
   },
   {
     "text": "Error rows",
+    "valid": true
+  },
+  {
+    "text": "Escalation",
     "valid": true
   },
   {
@@ -5584,6 +5680,10 @@
     "valid": true
   },
   {
+    "text": "Get help from your institution and follow the progress of your requests.",
+    "valid": true
+  },
+  {
     "text": "Give each option a different valid key and at least one label. Add at least one option.",
     "valid": true
   },
@@ -5665,6 +5765,10 @@
   },
   {
     "text": "Gregorian",
+    "valid": true
+  },
+  {
+    "text": "Grievance",
     "valid": true
   },
   {
@@ -5821,6 +5925,10 @@
   },
   {
     "text": "High (3)",
+    "valid": true
+  },
+  {
+    "text": "High priority",
     "valid": true
   },
   {
@@ -6165,6 +6273,10 @@
   },
   {
     "text": "Interactive lessons, media, packages, accessibility checks and publishing.",
+    "valid": true
+  },
+  {
+    "text": "Internal only",
     "valid": true
   },
   {
@@ -6940,6 +7052,10 @@
     "valid": true
   },
   {
+    "text": "Low priority",
+    "valid": true
+  },
+  {
     "text": "Lowercase",
     "valid": true
   },
@@ -7073,6 +7189,10 @@
   },
   {
     "text": "Manage recruitment",
+    "valid": true
+  },
+  {
+    "text": "Manage request",
     "valid": true
   },
   {
@@ -7624,6 +7744,10 @@
     "valid": true
   },
   {
+    "text": "My requests",
+    "valid": true
+  },
+  {
     "text": "NFC",
     "valid": true
   },
@@ -7880,6 +8004,10 @@
     "valid": true
   },
   {
+    "text": "No AI suggestions",
+    "valid": true
+  },
+  {
     "text": "No AI suggestions for this ticket.",
     "valid": true
   },
@@ -7916,11 +8044,19 @@
     "valid": true
   },
   {
+    "text": "No active staff are available.",
+    "valid": true
+  },
+  {
     "text": "No active templates are available.",
     "valid": true
   },
   {
     "text": "No activities added yet.",
+    "valid": true
+  },
+  {
+    "text": "No activity yet",
     "valid": true
   },
   {
@@ -8688,6 +8824,10 @@
     "valid": true
   },
   {
+    "text": "No requests to show",
+    "valid": true
+  },
+  {
     "text": "No results yet.",
     "valid": true
   },
@@ -8733,6 +8873,10 @@
   },
   {
     "text": "No seats assigned.",
+    "valid": true
+  },
+  {
+    "text": "No services are available for you.",
     "valid": true
   },
   {
@@ -8945,6 +9089,10 @@
   },
   {
     "text": "Normal",
+    "valid": true
+  },
+  {
+    "text": "Normal priority",
     "valid": true
   },
   {
@@ -10548,6 +10696,18 @@
     "valid": true
   },
   {
+    "text": "Raise a request",
+    "valid": true
+  },
+  {
+    "text": "Raise anonymously",
+    "valid": true
+  },
+  {
+    "text": "Raise requests, complaints and grievances.",
+    "valid": true
+  },
+  {
     "text": "Raised",
     "valid": true
   },
@@ -11133,6 +11293,10 @@
   },
   {
     "text": "Request leave",
+    "valid": true
+  },
+  {
+    "text": "Request submitted",
     "valid": true
   },
   {
@@ -12128,6 +12292,18 @@
     "valid": true
   },
   {
+    "text": "Service",
+    "valid": true
+  },
+  {
+    "text": "Service desk",
+    "valid": true
+  },
+  {
+    "text": "Service: {name}",
+    "valid": true
+  },
+  {
     "text": "Session",
     "valid": true
   },
@@ -12577,6 +12753,10 @@
   },
   {
     "text": "Status",
+    "valid": true
+  },
+  {
+    "text": "Status changed",
     "valid": true
   },
   {
@@ -13704,6 +13884,14 @@
     "valid": true
   },
   {
+    "text": "This service desk record has changed. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This service desk record is no longer available.",
+    "valid": true
+  },
+  {
     "text": "This session is full, started or not open to this pack. Refresh and try again.",
     "valid": true
   },
@@ -13929,6 +14117,10 @@
   },
   {
     "text": "Transferred out",
+    "valid": true
+  },
+  {
+    "text": "Triage",
     "valid": true
   },
   {
@@ -14660,6 +14852,10 @@
     "valid": true
   },
   {
+    "text": "Visible to requester",
+    "valid": true
+  },
+  {
     "text": "Visit booked",
     "valid": true
   },
@@ -14896,7 +15092,15 @@
     "valid": true
   },
   {
+    "text": "Withdraw request",
+    "valid": true
+  },
+  {
     "text": "Withdraw this report card from family view? This is the final status.",
+    "valid": true
+  },
+  {
+    "text": "Withdraw this request? It will no longer be handled by the service desk.",
     "valid": true
   },
   {
@@ -15120,6 +15324,10 @@
     "valid": true
   },
   {
+    "text": "You don’t have permission for this action.",
+    "valid": true
+  },
+  {
     "text": "You have no cover duties on this date",
     "valid": true
   },
@@ -15237,6 +15445,10 @@
   },
   {
     "text": "You’re offline. Previously loaded cover information is available.",
+    "valid": true
+  },
+  {
+    "text": "You’re offline. Previously loaded requests are available.",
     "valid": true
   },
   {
@@ -16884,6 +17096,10 @@
     "valid": true
   },
   {
+    "text": "{name} को सौंपा गया",
+    "valid": true
+  },
+  {
     "text": "{name} द्वारा {date} को निपटाया गया",
     "valid": true
   },
@@ -16909,6 +17125,10 @@
   },
   {
     "text": "{name} என்பவரால் {date} அன்று முடிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} என்பவருக்கு ஒதுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -17321,6 +17541,10 @@
   },
   {
     "text": "{tier} · {credits, plural, =0 {வரவுகள் இல்லை} one {# வரவு} other {# வரவுகள்}} பயன்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time, date, medium}, {time, time, short}",
     "valid": true
   },
   {
@@ -18016,7 +18240,15 @@
     "valid": true
   },
   {
+    "text": "अनुरोध दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "अनुरोध देखें",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध प्रबंधित करें",
     "valid": true
   },
   {
@@ -18024,11 +18256,31 @@
     "valid": true
   },
   {
+    "text": "अनुरोध भेज दिया गया",
+    "valid": true
+  },
+  {
     "text": "अनुरोध रद्द करें",
     "valid": true
   },
   {
+    "text": "अनुरोध वापस लें",
+    "valid": true
+  },
+  {
     "text": "अनुरोध विवरण",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध सौंपने के लिए कर्मचारी निर्देशिका की पहुँच चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध, शिकायतें और औपचारिक शिकायतें दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "अनुरोधकर्ता देख सकता है",
     "valid": true
   },
   {
@@ -18089,6 +18341,10 @@
   },
   {
     "text": "अपना सारांश देखें और अपने पृष्ठ खोलें।",
+    "valid": true
+  },
+  {
+    "text": "अपनी जानकारी जाँचें और फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -18185,6 +18441,10 @@
   },
   {
     "text": "अपने संस्थान में कमरों की बुकिंग और रखरखाव की स्थिति देखें।",
+    "valid": true
+  },
+  {
+    "text": "अपने संस्थान से मदद लें और अपने अनुरोधों की प्रगति देखें।",
     "valid": true
   },
   {
@@ -18357,6 +18617,10 @@
   },
   {
     "text": "अभी कोई गतिविधि नहीं जोड़ी गई है।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई गतिविधि नहीं है",
     "valid": true
   },
   {
@@ -19064,6 +19328,10 @@
     "valid": true
   },
   {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड किए गए अनुरोध उपलब्ध हैं।",
+    "valid": true
+  },
+  {
     "text": "आप ऑफ़लाइन हैं। पहले लोड की गई कक्षा कवरेज की जानकारी उपलब्ध है।",
     "valid": true
   },
@@ -19145,6 +19413,10 @@
   },
   {
     "text": "आपका प्रश्न",
+    "valid": true
+  },
+  {
+    "text": "आपका बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -19277,6 +19549,10 @@
   },
   {
     "text": "आपके लिए उपलब्ध शिक्षार्थियों के रिकॉर्ड यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "आपके लिए कोई सेवा उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -19653,6 +19929,10 @@
   },
   {
     "text": "इस उपयोगकर्ता की अभी कोई भूमिका नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस एआई सुझाव पर अपने निर्णय की पुष्टि करें।",
     "valid": true
   },
   {
@@ -20072,6 +20352,10 @@
     "valid": true
   },
   {
+    "text": "इस सेवा केंद्र का रिकॉर्ड बदल गया है। फिर से लोड करके कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "इस स्थिति से कोई ऑनलाइन परीक्षा मेल नहीं खाती",
     "valid": true
   },
@@ -20148,7 +20432,15 @@
     "valid": true
   },
   {
+    "text": "उच्च प्राथमिकता",
+    "valid": true
+  },
+  {
     "text": "उच्च शिक्षा",
+    "valid": true
+  },
+  {
+    "text": "उच्च स्तर पर भेजा गया",
     "valid": true
   },
   {
@@ -20169,6 +20461,10 @@
   },
   {
     "text": "उत्तर का पाठ",
+    "valid": true
+  },
+  {
+    "text": "उत्तर का मसौदा",
     "valid": true
   },
   {
@@ -20496,6 +20792,14 @@
     "valid": true
   },
   {
+    "text": "एआई सुझाव",
+    "valid": true
+  },
+  {
+    "text": "एआई सुझाव — निर्णय कोई व्यक्ति लेता है",
+    "valid": true
+  },
+  {
     "text": "एक अनिवार्य मान गायब है।",
     "valid": true
   },
@@ -20784,6 +21088,10 @@
     "valid": true
   },
   {
+    "text": "औपचारिक शिकायत",
+    "valid": true
+  },
+  {
     "text": "और नवीनीकरण संभव नहीं, या कोई इस पुस्तक की प्रतीक्षा कर रहा है।",
     "valid": true
   },
@@ -20953,6 +21261,10 @@
   },
   {
     "text": "कम",
+    "valid": true
+  },
+  {
+    "text": "कम प्राथमिकता",
     "valid": true
   },
   {
@@ -21224,6 +21536,10 @@
     "valid": true
   },
   {
+    "text": "कार्य सौंपा गया",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम",
     "valid": true
   },
@@ -21444,6 +21760,10 @@
     "valid": true
   },
   {
+    "text": "केवल अंदरूनी उपयोग के लिए",
+    "valid": true
+  },
+  {
     "text": "केवल अपने रिकॉर्ड",
     "valid": true
   },
@@ -21580,6 +21900,10 @@
     "valid": true
   },
   {
+    "text": "कोई एआई सुझाव नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई ऑडिट घटना मेल नहीं खाती।",
     "valid": true
   },
@@ -21597,6 +21921,10 @@
   },
   {
     "text": "कोई कमज़ोर विषय योजना नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई कर्मचारी चुनें",
     "valid": true
   },
   {
@@ -21832,6 +22160,10 @@
     "valid": true
   },
   {
+    "text": "कोई सक्रिय कर्मचारी उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई सक्रिय टेम्पलेट उपलब्ध नहीं है।",
     "valid": true
   },
@@ -21868,11 +22200,19 @@
     "valid": true
   },
   {
+    "text": "कोई सेवा चुनें",
+    "valid": true
+  },
+  {
     "text": "कोई स्तर परीक्षा नहीं।",
     "valid": true
   },
   {
     "text": "कोई स्थान दर्ज नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई स्थिति चुनें",
     "valid": true
   },
   {
@@ -22329,6 +22669,14 @@
   },
   {
     "text": "गीली",
+    "valid": true
+  },
+  {
+    "text": "गुमनाम",
+    "valid": true
+  },
+  {
+    "text": "गुमनाम रूप से दर्ज करें",
     "valid": true
   },
   {
@@ -22920,6 +23268,10 @@
     "valid": true
   },
   {
+    "text": "जिस तरह की मदद चाहिए उसे चुनें और बताएँ कि क्या हुआ।",
+    "valid": true
+  },
+  {
     "text": "जिस पोस्ट का आपने उत्तर दिया वह अब उपलब्ध नहीं है।",
     "valid": true
   },
@@ -23013,6 +23365,14 @@
   },
   {
     "text": "टिप्पणी को 1,000 अक्षरों या उससे कम रखें।",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणी कौन देख सकता है",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणी जोड़ें",
     "valid": true
   },
   {
@@ -23592,6 +23952,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई अनुरोध नहीं है",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई असाइनमेंट नहीं है",
     "valid": true
   },
@@ -24153,6 +24517,10 @@
   },
   {
     "text": "नैपी: {state}",
+    "valid": true
+  },
+  {
+    "text": "नोट (वैकल्पिक)",
     "valid": true
   },
   {
@@ -25804,6 +26172,10 @@
     "valid": true
   },
   {
+    "text": "प्राथमिक छँटाई",
+    "valid": true
+  },
+  {
     "text": "प्राथमिकता",
     "valid": true
   },
@@ -27192,6 +27564,10 @@
     "valid": true
   },
   {
+    "text": "मेरे अनुरोध",
+    "valid": true
+  },
+  {
     "text": "मेरे अभिलेख",
     "valid": true
   },
@@ -27269,6 +27645,10 @@
   },
   {
     "text": "यह अनुरोध मान्य नहीं है। अपने विकल्प जाँचें और फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह अनुरोध वापस लें? सेवा केंद्र इस पर आगे काम नहीं करेगा।",
     "valid": true
   },
   {
@@ -28740,6 +29120,10 @@
     "valid": true
   },
   {
+    "text": "शिकायत",
+    "valid": true
+  },
+  {
     "text": "शिक्षक",
     "valid": true
   },
@@ -29312,6 +29696,10 @@
     "valid": true
   },
   {
+    "text": "संपादित पाठ",
+    "valid": true
+  },
+  {
     "text": "संपूर्ण सामग्री",
     "valid": true
   },
@@ -29660,6 +30048,10 @@
     "valid": true
   },
   {
+    "text": "सभी अनुरोध",
+    "valid": true
+  },
+  {
     "text": "सभी आयु",
     "valid": true
   },
@@ -29776,6 +30168,10 @@
     "valid": true
   },
   {
+    "text": "समय सीमा {due, date, medium}, {due, time, short}",
+    "valid": true
+  },
+  {
     "text": "समय सीमा पार",
     "valid": true
   },
@@ -29841,6 +30237,10 @@
   },
   {
     "text": "समाधान हुआ",
+    "valid": true
+  },
+  {
+    "text": "समाधान हो गया",
     "valid": true
   },
   {
@@ -30160,6 +30560,10 @@
     "valid": true
   },
   {
+    "text": "सहेजने के लिए ऑनलाइन हों",
+    "valid": true
+  },
+  {
     "text": "सहेजने के लिए कनेक्ट करें",
     "valid": true
   },
@@ -30325,6 +30729,10 @@
   },
   {
     "text": "सामान्य परीक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "सामान्य प्राथमिकता",
     "valid": true
   },
   {
@@ -30664,6 +31072,22 @@
     "valid": true
   },
   {
+    "text": "सेवा",
+    "valid": true
+  },
+  {
+    "text": "सेवा केंद्र",
+    "valid": true
+  },
+  {
+    "text": "सेवा केंद्र का यह रिकॉर्ड अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "सेवा: {name}",
+    "valid": true
+  },
+  {
     "text": "सेवानिवृत्त",
     "valid": true
   },
@@ -30681,6 +31105,10 @@
   },
   {
     "text": "सौंपी गई कक्षा कवरेज",
+    "valid": true
+  },
+  {
+    "text": "सौंपें",
     "valid": true
   },
   {
@@ -30832,6 +31260,10 @@
     "valid": true
   },
   {
+    "text": "स्थिति {from} से {to} हुई",
+    "valid": true
+  },
+  {
     "text": "स्थिति अद्यतन करें",
     "valid": true
   },
@@ -30845,6 +31277,10 @@
   },
   {
     "text": "स्थिति बदल गई है। नई स्थिति देखने के लिए यह संवाद बंद करें।",
+    "valid": true
+  },
+  {
+    "text": "स्थिति बदली",
     "valid": true
   },
   {
@@ -31633,6 +32069,10 @@
   },
   {
     "text": "அனைத்துக் கல்வியாண்டுகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துக் கோரிக்கைகள்",
     "valid": true
   },
   {
@@ -32596,6 +33036,10 @@
     "valid": true
   },
   {
+    "text": "இதுவரை செயல்பாடுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இதுவரை சேர்க்கைச் சலுகைகள் இல்லை",
     "valid": true
   },
@@ -32637,6 +33081,10 @@
   },
   {
     "text": "இந்த AI சுயவிவரப் பரிசீலனைப் பரிந்துரையை மாற்றுவதைப் பதிவு செய்க. விண்ணப்பதாரரின் நிலை மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த AI பரிந்துரைக்கான உங்கள் முடிவை உறுதிப்படுத்தவும்.",
     "valid": true
   },
   {
@@ -33216,6 +33664,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோரிக்கையைத் திரும்பப் பெறவா? சேவை மையம் இதைத் தொடர்ந்து கையாளாது.",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் உள்ள அனைத்தும் அனுப்பப்பட்டன.",
     "valid": true
   },
@@ -33277,6 +33729,14 @@
   },
   {
     "text": "இந்தச் செய்முறைப் பதிவு மாறிவிட்டது. பக்கத்தைப் புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேவை மையப் பதிவு இப்போது கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேவை மையப் பதிவு மாறியுள்ளது. புதுப்பித்துப் பிறகு மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -34204,6 +34664,10 @@
     "valid": true
   },
   {
+    "text": "உங்களுக்குக் கிடைக்கும் சேவைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "உங்களுக்குத் தெரிவித்தது",
     "valid": true
   },
@@ -34333,6 +34797,10 @@
   },
   {
     "text": "உங்கள் நிறுவனத்தின் அறை முன்பதிவுகளையும் பராமரிப்பு நிலையையும் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் நிறுவனத்தின் உதவியைப் பெற்று, கோரிக்கைகளின் முன்னேற்றத்தைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -34472,6 +34940,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் மீதமுள்ள விடுப்பு இருப்பிலிருந்து விடுப்பு கோருங்கள்.",
     "valid": true
   },
@@ -34569,6 +35041,10 @@
   },
   {
     "text": "உயர் கல்வி",
+    "valid": true
+  },
+  {
+    "text": "உயர் முன்னுரிமை",
     "valid": true
   },
   {
@@ -34716,6 +35192,10 @@
     "valid": true
   },
   {
+    "text": "உள் பயன்பாட்டுக்கு மட்டும்",
+    "valid": true
+  },
+  {
     "text": "உள் மாற்றம்",
     "valid": true
   },
@@ -34753,6 +35233,10 @@
   },
   {
     "text": "உள்ளடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "உள்ளிட்டதைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -35088,6 +35572,10 @@
     "valid": true
   },
   {
+    "text": "என் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "என் நூலகம்",
     "valid": true
   },
@@ -35304,6 +35792,10 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கு",
+    "valid": true
+  },
+  {
     "text": "ஒத்திகை தயார்",
     "valid": true
   },
@@ -35436,6 +35928,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு சேவையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "ஒரு தலைப்பைக் கண்டறிந்து, எந்தப் படிகள் அலமாரியில் உள்ளன என்று பார்த்து, உங்கள் இரவல்களைப் பின்தொடருங்கள்.",
     "valid": true
   },
@@ -35444,7 +35940,15 @@
     "valid": true
   },
   {
+    "text": "ஒரு நிலையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பணியாளரைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -35940,6 +36444,10 @@
     "valid": true
   },
   {
+    "text": "கருத்து",
+    "valid": true
+  },
+  {
     "text": "கருத்து மட்டும்",
     "valid": true
   },
@@ -35949,6 +36457,14 @@
   },
   {
     "text": "கருத்துகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "கருத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கருத்தைப் பார்க்கக்கூடியவர்கள்",
     "valid": true
   },
   {
@@ -36380,6 +36896,10 @@
     "valid": true
   },
   {
+    "text": "காட்டுவதற்குக் கோரிக்கைகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "காணவில்லை",
     "valid": true
   },
@@ -36529,6 +37049,10 @@
   },
   {
     "text": "கால அளவு (வினாடிகள்): {seconds, number}",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு {due, date, medium}, {due, time, short}",
     "valid": true
   },
   {
@@ -36804,6 +37328,10 @@
     "valid": true
   },
   {
+    "text": "குறிப்பு (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
     "text": "குறிப்பு (விருப்பம்)",
     "valid": true
   },
@@ -36889,6 +37417,10 @@
   },
   {
     "text": "குறைந்த நிற வேறுபாடு",
+    "valid": true
+  },
+  {
+    "text": "குறைந்த முன்னுரிமை",
     "valid": true
   },
   {
@@ -37180,6 +37712,10 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கை சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கை புதுப்பிக்கப்பட்டது.",
     "valid": true
   },
@@ -37196,6 +37732,10 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கைகளை ஒதுக்கப் பணியாளர் அடைவுக்கான அணுகல் தேவை.",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கைகளைப் பார்",
     "valid": true
   },
@@ -37204,7 +37744,15 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கைகள், புகார்கள் மற்றும் முறையீடுகளைச் சமர்ப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கையை நிராகரி",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையை நிர்வகி",
     "valid": true
   },
   {
@@ -37224,11 +37772,19 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கையைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
     "text": "கோரியதைக் குறைக்க மட்டுமே முடியும்.",
     "valid": true
   },
   {
     "text": "கோரியபடி அதிகபட்சம் {max} மணி நேரம்.",
+    "valid": true
+  },
+  {
+    "text": "கோரியவர் பார்க்கலாம்",
     "valid": true
   },
   {
@@ -37792,6 +38348,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள பணியாளர்கள் யாரும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள வார்ப்புரு, ஒரு கற்பவர் மற்றும் சான்றாக அதிகபட்சம் 10 பணிக்கோப்புப் பதிவுகளைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -37837,6 +38397,10 @@
   },
   {
     "text": "செயல்பாட்டின் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "செயல்பாட்டில்",
     "valid": true
   },
   {
@@ -38168,6 +38732,10 @@
     "valid": true
   },
   {
+    "text": "சேவை",
+    "valid": true
+  },
+  {
     "text": "சேவை மையக் கோரிக்கைகளை நிர்வகி",
     "valid": true
   },
@@ -38177,6 +38745,14 @@
   },
   {
     "text": "சேவை மையக் கோரிக்கைகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "சேவை மையம்",
+    "valid": true
+  },
+  {
+    "text": "சேவை: {name}",
     "valid": true
   },
   {
@@ -38832,6 +39408,10 @@
     "valid": true
   },
   {
+    "text": "திருத்திய உரை",
+    "valid": true
+  },
+  {
     "text": "திருத்திய மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -39229,6 +39809,10 @@
   },
   {
     "text": "தேவைகள்",
+    "valid": true
+  },
+  {
+    "text": "தேவையான உதவியின் வகையைத் தேர்ந்தெடுத்து, நடந்ததை விவரிக்கவும்.",
     "valid": true
   },
   {
@@ -40016,7 +40600,15 @@
     "valid": true
   },
   {
+    "text": "நிலை {from} என்பதிலிருந்து {to} என மாறியது",
+    "valid": true
+  },
+  {
     "text": "நிலை மாறியுள்ளது. தற்போதைய நிலையைக் காண இந்த உரையாடலை மூடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிலை மாற்றப்பட்டது",
     "valid": true
   },
   {
@@ -40125,6 +40717,10 @@
   },
   {
     "text": "நீங்கள் இணைந்த நேரம்: {time} · நிமிடங்கள்: {minutes, number}",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் இணைப்பின்றி உள்ளீர்கள். முன்பு ஏற்றிய கோரிக்கைகள் கிடைக்கும்.",
     "valid": true
   },
   {
@@ -40632,6 +41228,10 @@
     "valid": true
   },
   {
+    "text": "பணி ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பணி தொடங்கும் மற்றும் முடியும் நேரத்தைப் பதிவு செய்",
     "valid": true
   },
@@ -41021,6 +41621,10 @@
   },
   {
     "text": "பதில் பதிவிடப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதில் வரைவு",
     "valid": true
   },
   {
@@ -41896,6 +42500,10 @@
     "valid": true
   },
   {
+    "text": "புகார்",
+    "valid": true
+  },
+  {
     "text": "புகைப்படங்கள் மற்றும் ஊடகத்துக்குப் பாதுகாவலர் ஒப்புதல்",
     "valid": true
   },
@@ -42025,6 +42633,14 @@
   },
   {
     "text": "பெட்டி",
+    "valid": true
+  },
+  {
+    "text": "பெயரில்லா",
+    "valid": true
+  },
+  {
+    "text": "பெயரில்லாமல் சமர்ப்பி",
     "valid": true
   },
   {
@@ -43140,6 +43756,10 @@
     "valid": true
   },
   {
+    "text": "முதற்கட்ட வகைப்படுத்தல்",
+    "valid": true
+  },
+  {
     "text": "முதற்கட்டத் தேர்வு",
     "valid": true
   },
@@ -43328,6 +43948,10 @@
     "valid": true
   },
   {
+    "text": "முறையீடு",
+    "valid": true
+  },
+  {
     "text": "முழு உருப்படி",
     "valid": true
   },
@@ -43481,6 +44105,10 @@
   },
   {
     "text": "மேலே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "மேல்நிலைக்கு அனுப்பப்பட்டது",
     "valid": true
   },
   {
@@ -43884,6 +44512,10 @@
     "valid": true
   },
   {
+    "text": "வரிசையில் உள்ளது — மீண்டும் இணைப்பு கிடைத்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "வரிசையில் உள்ளது — மீண்டும் இணையத்தில் இணைந்ததும் அனுப்பப்படும்",
     "valid": true
   },
@@ -44077,6 +44709,10 @@
   },
   {
     "text": "வளாகம் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "வழக்கமான முன்னுரிமை",
     "valid": true
   },
   {

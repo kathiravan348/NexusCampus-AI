@@ -1361,3 +1361,24 @@ Paths are relative to `/api/v1` and require the M89 entitlement. List endpoints 
 READ requires `m89.lab.read`. SIGNOFF accepts `m89.signoff.record` or `m89.lab.manage`. Writes also require an active staff profile. The recorder becomes the supervisor. Only that supervisor or a holder of `m89.lab.manage` can sign off or reject the entry. All writes require an `Idempotency-Key` header. Repeating a key for the same viewer and path replays the prior successful response. Record and sign-off requests can be sent by the outbox.
 
 A missing or invalid session returns `401`. A disabled module, missing permission or missing active staff profile on a write returns `403`. Unknown or out-of-tenant filter IDs and missing or inaccessible decision entries return `404`. A conflicting decision or a client ID belonging to another supervisor returns `409`. Invalid request data, including unavailable record references, invalid times, a missing idempotency key or a missing rejection note, returns `422`.
+
+## Service desk & grievances (M63) — mock (NEX-411, NEX-427)
+
+Paths are relative to `/api/v1` and require the M63 entitlement. List endpoints accept `page` and `pageSize` and return the standard page envelope. All records are tenant-scoped.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /service-catalogue-items` | READ | `200 Page<ServiceCatalogueItem>`. The raise form offers active services for the viewer’s audience. |
+| `GET /service-requests` | READ | `200 Page<ServiceRequest>` in the viewer’s scope. |
+| `GET /service-requests/:id` | READ | `200 ServiceRequest` for a visible request. |
+| `GET /service-request-events` | READ | Optional `serviceRequestId`. Returns `200 Page<ServiceRequestEvent>`. Internal events are visible to managers only. |
+| `GET /service-desk-ai-suggestions` | MANAGE | Optional `serviceRequestId`. Returns `200 Page<ServiceDeskAiSuggestion>` for visible non-grievances. |
+| `POST /service-requests` | CREATE or MANAGE | `ServiceRequestInput` includes a client UUID, kind, subject and body. A catalogue item is required for a request. Returns `201 ServiceRequest` or `200` for an existing client UUID owned by the viewer. Requests and complaints can replay from the outbox. Grievances require a connection. |
+| `POST /service-requests/:id/comments` | CREATE or MANAGE | `ServiceCommentInput` contains text and visibility. Only managers can choose internal visibility. Returns `201 ServiceRequestEvent`. |
+| `POST /service-requests/:id/assign` | MANAGE | `ServiceAssignInput` identifies an active staff profile. Assignment to a named person is invalid. Returns `200 ServiceRequest`. |
+| `POST /service-requests/:id/status` | CREATE or MANAGE | `ServiceStatusInput` contains a target status and optional note. Requesters can only withdraw an open or waiting request. Returns `200 ServiceRequest`. |
+| `POST /service-desk-ai-suggestions/:id/decision` | MANAGE | `ServiceAiDecisionInput` records acceptance, an edit with text, or rejection of a pending suggestion after confirmation. Also requires an active staff profile. Returns `200 ServiceDeskAiSuggestion`. The mock updates stored draft text for answer drafts. |
+
+READ, CREATE and MANAGE refer to `m63.ticket.read`, `m63.ticket.create` and `m63.ticket.manage`. Without MANAGE, scope is the viewer’s own non-anonymous requests. Anonymous grievances store no requester person ID and are visible to managers only. A grievance naming the viewer is hidden regardless of permissions. All writes need an `Idempotency-Key` header. A successful response is replayed for the same tenant, viewer, path and key.
+
+A missing or invalid session returns `401`. A disabled module, missing permission, or no active staff profile when deciding a suggestion returns `403`. An unknown or inaccessible request, suggestion or filter ID returns `404`. A disallowed status transition, assignment or comment on a closed or withdrawn request, or repeat decision on a decided suggestion returns `409`. Invalid inputs, including a missing idempotency key, invalid assignment or invalid comment visibility, return `422`.
