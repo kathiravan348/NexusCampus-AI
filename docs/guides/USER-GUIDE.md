@@ -675,6 +675,18 @@ Open **Service desk** to see the requests you raised under **My requests**. Open
 
 While offline you can view previously loaded requests and activity. Requests and complaints saved offline show **Queued — sends when you are back online**. Grievances, comments, withdrawals and manager actions require a connection and show **Connect to save** while offline. Closing the form clears an unsent grievance.
 
+## Scholarships & aid
+
+Open **Scholarships & aid** and choose **Applications**. Learners and guardians who can apply see open **Aid programmes** and **My applications**.
+
+- Choose **Apply**, then select the **Programme**, **Learner** and **Academic year**. Add a **Statement (optional)** if needed, then choose **Save draft**. Choose **Submit** when the draft is ready. To take back a draft, submitted application or application under review, choose **Withdraw**, then **Confirm**.
+- Staff with read access can view **Aid programmes** and **Sponsors**. Aid managers can open **All applications** and choose **View details** to see **Means tests** and **Eligibility matches**. Documents are shown as a count.
+- Aid managers can choose **Start review**, then **Approve** or **Reject**. Rejection requires a **Rejection note**. Choose **Confirm** to record the decision.
+- **AI suggestion — a person decides** marks an eligibility match. Read the suggested programmes and reasons before choosing **Accept** or **Reject**. Accepting a suggestion records the manager’s decision. It does not award aid.
+- In **Awards & sponsors**, aid managers can view **Awards**, **Renewal checks**, **Disbursements** and summary **Sponsor reports**.
+
+Previously loaded information is available offline. Application submissions and all other changes show **Connect to save** while offline.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
