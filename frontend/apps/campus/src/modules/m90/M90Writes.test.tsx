@@ -21,7 +21,6 @@ function observePosts() {
       }),
   };
 }
-
 function setup(who: "admin" | "learner") {
   const as = persona(tenant, who);
   const viewer = mockDb.users.find((row) => row.id === as.userId)!;
@@ -32,7 +31,6 @@ function setup(who: "admin" | "learner") {
   Object.assign(profile, { effectiveFrom: "2020-01-01", effectiveTo: null, status: "active" });
   return as;
 }
-
 function policyFixture() {
   const version = mockDb.policyVersions.find(
     (row) =>
@@ -43,7 +41,6 @@ function policyFixture() {
   const policy = mockDb.policies.find((row) => row.id === version.policyId)!;
   return { policy, version };
 }
-
 function seedScheduledMeeting() {
   const template = mockDb.governanceMeetings.find((row) => row.tenantId === tenant)!;
   const meeting = {
@@ -75,19 +72,15 @@ async function dialogFor(trigger: string, title = trigger) {
   fireEvent.click(await screen.findByRole("button", { name: trigger }, T));
   return within(await screen.findByRole("dialog", { name: title }, T));
 }
-
 async function fill(scope: ReturnType<typeof within>, label: string | RegExp, value: string) {
   fireEvent.change(await scope.findByLabelText(label, {}, T), { target: { value } });
 }
-
 async function submit(scope: ReturnType<typeof within>, name = "Save") {
   fireEvent.click(await scope.findByRole("button", { name }, T));
 }
-
 async function openMeetings() {
   fireEvent.mouseDown(await screen.findByRole("tab", { name: "Meetings" }, T));
 }
-
 function statusText() {
   return screen
     .getAllByRole("status")
