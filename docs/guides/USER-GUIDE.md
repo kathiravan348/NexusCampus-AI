@@ -598,6 +598,20 @@ Appraisal managers start at **Pick a staff member**. Use **Staff member** to ope
 
 Previously loaded goals, cycles, courses and certifications can be viewed offline. The observation and review records require an internet connection and display **Connect to see this** while offline.
 
+## Inventory & assets
+
+Open **Inventory & assets** from the menu. Staff with inventory access can view stores, stock levels, recent movements, the asset register, stock counts and asset audits. Families and learners receive **No access** if they open the page address.
+
+Use **Store** to filter by a single store or keep **All stores** selected.
+
+- **Stock** shows **Stock levels** per store with the item unit, on-hand quantity and reorder level. **Below reorder level** marks items below their reorder threshold. **Recent movements** lists receipts, issues, transfers, adjustments and count corrections.
+- **Assets** lists the **Asset register** with each asset's tag, category, status, location, custodian, purchase date and purchase cost. Select **View details** to see depreciation settings, residual value and disposal date when applicable. When the viewer does not have staff directory access, custodians are shown with numbered labels such as **Staff member 1**.
+- **Counts & audits** lists **Stock counts** for the chosen store and **Asset audits** across the institution. Select **View details** on a count to inspect **Count lines** (expected, counted and variance quantities) or on an audit to inspect **Audit lines** and each asset's check result.
+
+Inventory managers also see **Reorder suggestions** in **Stock** — each marked **AI suggestion — a person decides** with the suggested quantity, reasons and decision status — and **Depreciation** snapshots inside each asset's detail panel.
+
+Previously loaded stores, stock levels, movements, assets, counts and audits can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

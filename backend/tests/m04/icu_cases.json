@@ -1012,6 +1012,10 @@
     "valid": true
   },
   {
+    "text": "Accumulated depreciation",
+    "valid": true
+  },
+  {
     "text": "Achieved",
     "valid": true
   },
@@ -1180,6 +1184,10 @@
     "valid": true
   },
   {
+    "text": "Adjustment",
+    "valid": true
+  },
+  {
     "text": "Administrator",
     "valid": true
   },
@@ -1301,6 +1309,10 @@
   },
   {
     "text": "All statuses",
+    "valid": true
+  },
+  {
+    "text": "All stores",
     "valid": true
   },
   {
@@ -1576,6 +1588,10 @@
     "valid": true
   },
   {
+    "text": "Approved: {date}",
+    "valid": true
+  },
+  {
     "text": "Approve…",
     "valid": true
   },
@@ -1597,6 +1613,10 @@
   },
   {
     "text": "Areas they may see",
+    "valid": true
+  },
+  {
+    "text": "As of {date}",
     "valid": true
   },
   {
@@ -1637,6 +1657,18 @@
   },
   {
     "text": "Asset",
+    "valid": true
+  },
+  {
+    "text": "Asset audits",
+    "valid": true
+  },
+  {
+    "text": "Asset details",
+    "valid": true
+  },
+  {
+    "text": "Asset register",
     "valid": true
   },
   {
@@ -1788,11 +1820,19 @@
     "valid": true
   },
   {
+    "text": "Audit lines",
+    "valid": true
+  },
+  {
     "text": "Audit log",
     "valid": true
   },
   {
     "text": "Audit log, consents and data requests.",
+    "valid": true
+  },
+  {
+    "text": "Audit started {date}",
     "valid": true
   },
   {
@@ -1964,6 +2004,10 @@
     "valid": true
   },
   {
+    "text": "Below reorder level",
+    "valid": true
+  },
+  {
     "text": "Bias check not passed",
     "valid": true
   },
@@ -2021,6 +2065,10 @@
   },
   {
     "text": "Book facilities",
+    "valid": true
+  },
+  {
+    "text": "Book value",
     "valid": true
   },
   {
@@ -2101,6 +2149,10 @@
   },
   {
     "text": "Budgets",
+    "valid": true
+  },
+  {
+    "text": "Building",
     "valid": true
   },
   {
@@ -2457,6 +2509,10 @@
   },
   {
     "text": "Checked {time}",
+    "valid": true
+  },
+  {
+    "text": "Checked: {date}",
     "valid": true
   },
   {
@@ -2849,6 +2905,10 @@
   },
   {
     "text": "Closed",
+    "valid": true
+  },
+  {
+    "text": "Closed on: {date}",
     "valid": true
   },
   {
@@ -3256,11 +3316,39 @@
     "valid": true
   },
   {
+    "text": "Count correction",
+    "valid": true
+  },
+  {
+    "text": "Count lines",
+    "valid": true
+  },
+  {
+    "text": "Counted at: {date}",
+    "valid": true
+  },
+  {
+    "text": "Counted: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Counterpart store: {name}",
+    "valid": true
+  },
+  {
+    "text": "Counting",
+    "valid": true
+  },
+  {
     "text": "Country",
     "valid": true
   },
   {
     "text": "Country: {country}",
+    "valid": true
+  },
+  {
+    "text": "Counts & audits",
     "valid": true
   },
   {
@@ -3460,6 +3548,10 @@
     "valid": true
   },
   {
+    "text": "Custodian: {name}",
+    "valid": true
+  },
+  {
     "text": "Custom",
     "valid": true
   },
@@ -3493,6 +3585,10 @@
   },
   {
     "text": "Daily message limit",
+    "valid": true
+  },
+  {
+    "text": "Damaged",
     "valid": true
   },
   {
@@ -3556,6 +3652,10 @@
     "valid": true
   },
   {
+    "text": "Date: {date}",
+    "valid": true
+  },
+  {
     "text": "Day",
     "valid": true
   },
@@ -3601,6 +3701,14 @@
   },
   {
     "text": "Decided by {person}, {time}",
+    "valid": true
+  },
+  {
+    "text": "Decided quantity: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Decided quantity: {quantity} {unit}",
     "valid": true
   },
   {
@@ -3709,6 +3817,14 @@
   },
   {
     "text": "Department",
+    "valid": true
+  },
+  {
+    "text": "Depreciation",
+    "valid": true
+  },
+  {
+    "text": "Depreciation method",
     "valid": true
   },
   {
@@ -3881,6 +3997,14 @@
   },
   {
     "text": "Display calendar",
+    "valid": true
+  },
+  {
+    "text": "Disposed",
+    "valid": true
+  },
+  {
+    "text": "Disposed on",
     "valid": true
   },
   {
@@ -4596,6 +4720,10 @@
     "valid": true
   },
   {
+    "text": "Expected: {quantity}",
+    "valid": true
+  },
+  {
     "text": "Expense",
     "valid": true
   },
@@ -4972,6 +5100,14 @@
     "valid": true
   },
   {
+    "text": "Found",
+    "valid": true
+  },
+  {
+    "text": "Found at: {location}",
+    "valid": true
+  },
+  {
     "text": "Free",
     "valid": true
   },
@@ -5025,6 +5161,10 @@
   },
   {
     "text": "Full name",
+    "valid": true
+  },
+  {
+    "text": "Furniture",
     "valid": true
   },
   {
@@ -5372,6 +5512,10 @@
     "valid": true
   },
   {
+    "text": "IT equipment",
+    "valid": true
+  },
+  {
     "text": "Identity check",
     "valid": true
   },
@@ -5445,6 +5589,10 @@
   },
   {
     "text": "In review",
+    "valid": true
+  },
+  {
+    "text": "In store",
     "valid": true
   },
   {
@@ -5632,6 +5780,14 @@
     "valid": true
   },
   {
+    "text": "Inventory & assets",
+    "valid": true
+  },
+  {
+    "text": "Inventory & assets sections",
+    "valid": true
+  },
+  {
     "text": "Invitation sent.",
     "valid": true
   },
@@ -5669,6 +5825,10 @@
   },
   {
     "text": "Invoices, payment receipts, fee plans and refunds.",
+    "valid": true
+  },
+  {
+    "text": "Issue",
     "valid": true
   },
   {
@@ -5893,6 +6053,10 @@
   },
   {
     "text": "Label ({locale})",
+    "valid": true
+  },
+  {
+    "text": "Laboratory",
     "valid": true
   },
   {
@@ -6233,6 +6397,10 @@
   },
   {
     "text": "Locale settings saved.",
+    "valid": true
+  },
+  {
+    "text": "Location: {location}",
     "valid": true
   },
   {
@@ -6780,6 +6948,10 @@
     "valid": true
   },
   {
+    "text": "Missing",
+    "valid": true
+  },
+  {
     "text": "Missing alt text",
     "valid": true
   },
@@ -6881,6 +7053,10 @@
   },
   {
     "text": "Move {option} up",
+    "valid": true
+  },
+  {
+    "text": "Moved",
     "valid": true
   },
   {
@@ -7232,6 +7408,18 @@
     "valid": true
   },
   {
+    "text": "No asset audits recorded yet.",
+    "valid": true
+  },
+  {
+    "text": "No assets checked in this audit yet.",
+    "valid": true
+  },
+  {
+    "text": "No assets registered yet.",
+    "valid": true
+  },
+  {
     "text": "No assignments to show",
     "valid": true
   },
@@ -7416,6 +7604,10 @@
     "valid": true
   },
   {
+    "text": "No depreciation recorded for this asset.",
+    "valid": true
+  },
+  {
     "text": "No devices registered.",
     "valid": true
   },
@@ -7556,6 +7748,10 @@
     "valid": true
   },
   {
+    "text": "No items counted in this session yet.",
+    "valid": true
+  },
+  {
     "text": "No items in this module yet.",
     "valid": true
   },
@@ -7625,6 +7821,10 @@
   },
   {
     "text": "No live sessions to show",
+    "valid": true
+  },
+  {
+    "text": "No location recorded",
     "valid": true
   },
   {
@@ -7852,6 +8052,10 @@
     "valid": true
   },
   {
+    "text": "No reorder suggestions right now.",
+    "valid": true
+  },
+  {
     "text": "No replies in this thread yet.",
     "valid": true
   },
@@ -7945,6 +8149,22 @@
   },
   {
     "text": "No statutory filings yet",
+    "valid": true
+  },
+  {
+    "text": "No stock counts found for this store.",
+    "valid": true
+  },
+  {
+    "text": "No stock levels found for this store.",
+    "valid": true
+  },
+  {
+    "text": "No stock movements recorded yet.",
+    "valid": true
+  },
+  {
+    "text": "No stores found.",
     "valid": true
   },
   {
@@ -8341,6 +8561,14 @@
   },
   {
     "text": "On",
+    "valid": true
+  },
+  {
+    "text": "On hand: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "On hand: {quantity} {unit}",
     "valid": true
   },
   {
@@ -9496,7 +9724,27 @@
     "valid": true
   },
   {
+    "text": "Purchase cost",
+    "valid": true
+  },
+  {
+    "text": "Purchase cost: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Purchased on: {date}",
+    "valid": true
+  },
+  {
     "text": "Purpose",
+    "valid": true
+  },
+  {
+    "text": "Quantity: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Quantity: {quantity} {unit}",
     "valid": true
   },
   {
@@ -9673,6 +9921,10 @@
   },
   {
     "text": "Received {date}",
+    "valid": true
+  },
+  {
+    "text": "Recent movements",
     "valid": true
   },
   {
@@ -9988,6 +10240,14 @@
     "valid": true
   },
   {
+    "text": "Reorder level: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "Reorder suggestions",
+    "valid": true
+  },
+  {
     "text": "Replies could not be loaded.",
     "valid": true
   },
@@ -10089,6 +10349,10 @@
   },
   {
     "text": "Reset {token} to platform default",
+    "valid": true
+  },
+  {
+    "text": "Residual value",
     "valid": true
   },
   {
@@ -10508,6 +10772,10 @@
     "valid": true
   },
   {
+    "text": "SKU: {sku}",
+    "valid": true
+  },
+  {
     "text": "Safeguarding",
     "valid": true
   },
@@ -10637,6 +10905,10 @@
   },
   {
     "text": "Scheduled",
+    "valid": true
+  },
+  {
+    "text": "Scheduled on: {date}",
     "valid": true
   },
   {
@@ -11368,6 +11640,10 @@
     "valid": true
   },
   {
+    "text": "Started: {date}",
+    "valid": true
+  },
+  {
     "text": "Starter",
     "valid": true
   },
@@ -11412,7 +11688,39 @@
     "valid": true
   },
   {
+    "text": "Stock",
+    "valid": true
+  },
+  {
+    "text": "Stock counts",
+    "valid": true
+  },
+  {
+    "text": "Stock item",
+    "valid": true
+  },
+  {
+    "text": "Stock levels",
+    "valid": true
+  },
+  {
     "text": "Storage",
+    "valid": true
+  },
+  {
+    "text": "Store",
+    "valid": true
+  },
+  {
+    "text": "Store: {name}",
+    "valid": true
+  },
+  {
+    "text": "Stores, stock levels, recent movements, the asset register, stock counts and asset audits.",
+    "valid": true
+  },
+  {
+    "text": "Straight line",
     "valid": true
   },
   {
@@ -11533,6 +11841,14 @@
   },
   {
     "text": "Suggested brand pair ({mode})",
+    "valid": true
+  },
+  {
+    "text": "Suggested quantity: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Suggested quantity: {quantity} {unit}",
     "valid": true
   },
   {
@@ -11693,6 +12009,10 @@
   },
   {
     "text": "Tag at least one learner to share with families.",
+    "valid": true
+  },
+  {
+    "text": "Tag: {tag}",
     "valid": true
   },
   {
@@ -12632,6 +12952,14 @@
     "valid": true
   },
   {
+    "text": "Transfer in",
+    "valid": true
+  },
+  {
+    "text": "Transfer out",
+    "valid": true
+  },
+  {
     "text": "Transferred out",
     "valid": true
   },
@@ -12753,6 +13081,10 @@
   },
   {
     "text": "Under examination",
+    "valid": true
+  },
+  {
+    "text": "Under repair",
     "valid": true
   },
   {
@@ -12956,6 +13288,10 @@
     "valid": true
   },
   {
+    "text": "Useful life",
+    "valid": true
+  },
+  {
     "text": "User",
     "valid": true
   },
@@ -13025,6 +13361,14 @@
   },
   {
     "text": "Value must be a text string",
+    "valid": true
+  },
+  {
+    "text": "Variance: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Vehicle",
     "valid": true
   },
   {
@@ -13257,6 +13601,10 @@
   },
   {
     "text": "View staff records",
+    "valid": true
+  },
+  {
+    "text": "View stores, stock levels, movements, assets, counts and audits.",
     "valid": true
   },
   {
@@ -13856,6 +14204,10 @@
     "valid": true
   },
   {
+    "text": "box",
+    "valid": true
+  },
+  {
     "text": "cloud service",
     "valid": true
   },
@@ -13869,6 +14221,10 @@
   },
   {
     "text": "e.g. m02.user.invited",
+    "valid": true
+  },
+  {
+    "text": "each",
     "valid": true
   },
   {
@@ -13904,7 +14260,19 @@
     "valid": true
   },
   {
+    "text": "kg",
+    "valid": true
+  },
+  {
+    "text": "litre",
+    "valid": true
+  },
+  {
     "text": "long-term support",
+    "valid": true
+  },
+  {
+    "text": "metre",
     "valid": true
   },
   {
@@ -13924,7 +14292,15 @@
     "valid": true
   },
   {
+    "text": "pack",
+    "valid": true
+  },
+  {
     "text": "preview",
+    "valid": true
+  },
+  {
+    "text": "ream",
     "valid": true
   },
   {
@@ -14744,6 +15120,10 @@
     "valid": true
   },
   {
+    "text": "{date} को शुरू हुआ ऑडिट",
+    "valid": true
+  },
+  {
     "text": "{date} को समाप्त",
     "valid": true
   },
@@ -14753,6 +15133,10 @@
   },
   {
     "text": "{date} को सलाहकार ने समीक्षा की",
+    "valid": true
+  },
+  {
+    "text": "{date} तक",
     "valid": true
   },
   {
@@ -14828,6 +15212,10 @@
     "valid": true
   },
   {
+    "text": "{date} அன்று தொடங்கிய தணிக்கை",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று நிறைவடைந்தது",
     "valid": true
   },
@@ -14869,6 +15257,10 @@
   },
   {
     "text": "{date} இன் மறையாக்கப்பட்ட காப்புப்பிரதி · {size}",
+    "valid": true
+  },
+  {
+    "text": "{date} நிலவரப்படி",
     "valid": true
   },
   {
@@ -15328,6 +15720,18 @@
     "valid": true
   },
   {
+    "text": "{months} months",
+    "valid": true
+  },
+  {
+    "text": "{months} महीने",
+    "valid": true
+  },
+  {
+    "text": "{months} மாதங்கள்",
+    "valid": true
+  },
+  {
     "text": "{name} (system role)",
     "valid": true
   },
@@ -15760,6 +16164,10 @@
     "valid": true
   },
   {
+    "text": "{tag} — {name}",
+    "valid": true
+  },
+  {
     "text": "{tier} · {credits, plural, =0 {no credits} one {# credit} other {# credits}} used",
     "valid": true
   },
@@ -16060,6 +16468,10 @@
     "valid": true
   },
   {
+    "text": "अंतर: {quantity}",
+    "valid": true
+  },
+  {
     "text": "अंतराल {offset}",
     "valid": true
   },
@@ -16113,6 +16525,10 @@
   },
   {
     "text": "अंतिम स्वीकृति: {date}",
+    "valid": true
+  },
+  {
+    "text": "अंदर स्थानांतरण",
     "valid": true
   },
   {
@@ -16576,6 +16992,10 @@
     "valid": true
   },
   {
+    "text": "अपेक्षित: {quantity}",
+    "valid": true
+  },
+  {
     "text": "अप्रकाशित",
     "valid": true
   },
@@ -16601,6 +17021,10 @@
   },
   {
     "text": "अभियान",
+    "valid": true
+  },
+  {
+    "text": "अभिरक्षक: {name}",
     "valid": true
   },
   {
@@ -16789,6 +17213,10 @@
   },
   {
     "text": "अभी कोई पाठ्यक्रम नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई पुनः ऑर्डर सुझाव नहीं है।",
     "valid": true
   },
   {
@@ -16992,6 +17420,18 @@
     "valid": true
   },
   {
+    "text": "अभी तक कोई परिसंपत्ति ऑडिट दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी तक कोई परिसंपत्ति पंजीकृत नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी तक कोई स्टॉक आवाजाही दर्ज नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी तक वर्षांत कक्षा परिवर्तन की कोई प्रक्रिया नहीं है।",
     "valid": true
   },
@@ -17136,6 +17576,10 @@
     "valid": true
   },
   {
+    "text": "अवशिष्ट मूल्य",
+    "valid": true
+  },
+  {
     "text": "अवैतनिक दिन",
     "valid": true
   },
@@ -17221,6 +17665,10 @@
   },
   {
     "text": "आइटम",
+    "valid": true
+  },
+  {
+    "text": "आईटी उपकरण",
     "valid": true
   },
   {
@@ -17872,6 +18320,10 @@
     "valid": true
   },
   {
+    "text": "इस ऑडिट में अभी तक किसी परिसंपत्ति की जाँच नहीं हुई है।",
+    "valid": true
+  },
+  {
     "text": "इस ऑर्डर की धनवापसी अब नहीं हो सकती। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -17988,6 +18440,10 @@
     "valid": true
   },
   {
+    "text": "इस परिसंपत्ति के लिए कोई मूल्यह्रास दर्ज नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस परीक्षा का कोई प्रश्नपत्र नहीं है।",
     "valid": true
   },
@@ -18029,6 +18485,14 @@
   },
   {
     "text": "इस ब्लॉक को पाठ से हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "इस भंडार के लिए कोई स्टॉक गिनती नहीं मिली।",
+    "valid": true
+  },
+  {
+    "text": "इस भंडार के लिए कोई स्टॉक स्तर नहीं मिला।",
     "valid": true
   },
   {
@@ -18181,6 +18645,10 @@
   },
   {
     "text": "इस सत्र को रिकॉर्ड करें",
+    "valid": true
+  },
+  {
+    "text": "इस सत्र में अभी तक किसी आइटम की गिनती नहीं हुई है।",
     "valid": true
   },
   {
@@ -18492,6 +18960,10 @@
     "valid": true
   },
   {
+    "text": "उपयोगी अवधि",
+    "valid": true
+  },
+  {
     "text": "उपयोगी नहीं",
     "valid": true
   },
@@ -18501,6 +18973,14 @@
   },
   {
     "text": "उपलब्ध अंक: {points}",
+    "valid": true
+  },
+  {
+    "text": "उपलब्ध मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "उपलब्ध मात्रा: {quantity} {unit}",
     "valid": true
   },
   {
@@ -18696,6 +19176,10 @@
     "valid": true
   },
   {
+    "text": "एसकेयू: {sku}",
+    "valid": true
+  },
+  {
     "text": "एसेट",
     "valid": true
   },
@@ -18745,6 +19229,10 @@
   },
   {
     "text": "ऑडिट घटनाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऑडिट पंक्तियाँ",
     "valid": true
   },
   {
@@ -19296,6 +19784,10 @@
     "valid": true
   },
   {
+    "text": "किग्रा",
+    "valid": true
+  },
+  {
     "text": "कियोस्क QR",
     "valid": true
   },
@@ -19716,6 +20208,10 @@
     "valid": true
   },
   {
+    "text": "कोई भंडार नहीं मिला।",
+    "valid": true
+  },
+  {
     "text": "कोई भी",
     "valid": true
   },
@@ -19833,6 +20329,10 @@
   },
   {
     "text": "कोई स्तर परीक्षा नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई स्थान दर्ज नहीं",
     "valid": true
   },
   {
@@ -20004,6 +20504,10 @@
     "valid": true
   },
   {
+    "text": "क्षतिग्रस्त",
+    "valid": true
+  },
+  {
     "text": "क्षतिग्रस्त वस्तु",
     "valid": true
   },
@@ -20044,7 +20548,19 @@
     "valid": true
   },
   {
+    "text": "खरीद तिथि: {date}",
+    "valid": true
+  },
+  {
     "text": "खरीद प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "खरीद लागत",
+    "valid": true
+  },
+  {
+    "text": "खरीद लागत: {amount}",
     "valid": true
   },
   {
@@ -20136,6 +20652,10 @@
     "valid": true
   },
   {
+    "text": "खोया हुआ",
+    "valid": true
+  },
+  {
     "text": "खोला जा रहा है…",
     "valid": true
   },
@@ -20196,7 +20716,35 @@
     "valid": true
   },
   {
+    "text": "गायब",
+    "valid": true
+  },
+  {
     "text": "गिनती",
+    "valid": true
+  },
+  {
+    "text": "गिनती और ऑडिट",
+    "valid": true
+  },
+  {
+    "text": "गिनती जारी",
+    "valid": true
+  },
+  {
+    "text": "गिनती पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "गिनती समय: {date}",
+    "valid": true
+  },
+  {
+    "text": "गिनती सुधार",
+    "valid": true
+  },
+  {
+    "text": "गिनी गई मात्रा: {quantity}",
     "valid": true
   },
   {
@@ -20664,6 +21212,10 @@
     "valid": true
   },
   {
+    "text": "जाँच समय: {date}",
+    "valid": true
+  },
+  {
     "text": "जाँचा गया चिह्नित करें",
     "valid": true
   },
@@ -20940,6 +21492,10 @@
     "valid": true
   },
   {
+    "text": "टैग: {tag}",
+    "valid": true
+  },
+  {
     "text": "टैब बदलना",
     "valid": true
   },
@@ -21061,6 +21617,10 @@
   },
   {
     "text": "डिफ़ॉल्ट संरक्षण अवधि",
+    "valid": true
+  },
+  {
+    "text": "डिब्बा",
     "valid": true
   },
   {
@@ -21204,6 +21764,14 @@
     "valid": true
   },
   {
+    "text": "तय की गई मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "तय की गई मात्रा: {quantity} {unit}",
+    "valid": true
+  },
+  {
     "text": "तरीका",
     "valid": true
   },
@@ -21217,6 +21785,10 @@
   },
   {
     "text": "तिथि (MM/DD/YYYY)",
+    "valid": true
+  },
+  {
+    "text": "तिथि: {date}",
     "valid": true
   },
   {
@@ -21612,6 +22184,10 @@
     "valid": true
   },
   {
+    "text": "नग",
+    "valid": true
+  },
+  {
     "text": "नमूना फ़ील्ड",
     "valid": true
   },
@@ -21720,6 +22296,14 @@
     "valid": true
   },
   {
+    "text": "निपटान तिथि",
+    "valid": true
+  },
+  {
+    "text": "निपटाया गया",
+    "valid": true
+  },
+  {
     "text": "निम्न",
     "valid": true
   },
@@ -21737,6 +22321,10 @@
   },
   {
     "text": "नियमित",
+    "valid": true
+  },
+  {
+    "text": "नियुक्त नहीं",
     "valid": true
   },
   {
@@ -21761,6 +22349,10 @@
   },
   {
     "text": "निरस्तीकरण का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "निर्गम",
     "valid": true
   },
   {
@@ -21801,6 +22393,10 @@
   },
   {
     "text": "निर्धारित",
+    "valid": true
+  },
+  {
+    "text": "निर्धारित तिथि: {date}",
     "valid": true
   },
   {
@@ -21877,6 +22473,10 @@
   },
   {
     "text": "नैपी: {state}",
+    "valid": true
+  },
+  {
+    "text": "नोट: {note}",
     "valid": true
   },
   {
@@ -22149,6 +22749,26 @@
   },
   {
     "text": "परिवीक्षा समाप्ति {date}",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्ति",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्ति ऑडिट",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्ति रजिस्टर",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्ति विवरण",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्तियाँ",
     "valid": true
   },
   {
@@ -22585,6 +23205,18 @@
   },
   {
     "text": "पिन कोड",
+    "valid": true
+  },
+  {
+    "text": "पुनः ऑर्डर सुझाव",
+    "valid": true
+  },
+  {
+    "text": "पुनः ऑर्डर स्तर से नीचे",
+    "valid": true
+  },
+  {
+    "text": "पुनः ऑर्डर स्तर: {quantity} {unit}",
     "valid": true
   },
   {
@@ -23396,6 +24028,14 @@
     "valid": true
   },
   {
+    "text": "प्रस्तुत",
+    "valid": true
+  },
+  {
+    "text": "प्रस्तुत: {date}",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान दर्ज",
     "valid": true
   },
@@ -23424,7 +24064,15 @@
     "valid": true
   },
   {
+    "text": "प्राप्त स्थान: {location}",
+    "valid": true
+  },
+  {
     "text": "प्राप्तकर्ता",
+    "valid": true
+  },
+  {
+    "text": "प्राप्ति",
     "valid": true
   },
   {
@@ -23457,6 +24105,10 @@
   },
   {
     "text": "प्रारंभ समय",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ: {date}",
     "valid": true
   },
   {
@@ -23513,6 +24165,10 @@
   },
   {
     "text": "प्लेसहोल्डर नमूना मानों से भरे गए हैं।",
+    "valid": true
+  },
+  {
+    "text": "फ़र्नीचर",
     "valid": true
   },
   {
@@ -23872,6 +24528,10 @@
     "valid": true
   },
   {
+    "text": "बाहर स्थानांतरण",
+    "valid": true
+  },
+  {
     "text": "बाहरी परीक्षक: {name}",
     "valid": true
   },
@@ -23905,6 +24565,10 @@
   },
   {
     "text": "बुक किया गया",
+    "valid": true
+  },
+  {
+    "text": "बुक वैल्यू",
     "valid": true
   },
   {
@@ -24032,6 +24696,18 @@
     "valid": true
   },
   {
+    "text": "भंडार",
+    "valid": true
+  },
+  {
+    "text": "भंडार और परिसंपत्ति अनुभाग",
+    "valid": true
+  },
+  {
+    "text": "भंडार और परिसंपत्तियाँ",
+    "valid": true
+  },
+  {
     "text": "भंडार और परिसंपत्तियाँ देखें",
     "valid": true
   },
@@ -24041,6 +24717,22 @@
   },
   {
     "text": "भंडार की गिनती दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "भंडार में",
+    "valid": true
+  },
+  {
+    "text": "भंडार, स्टॉक स्तर, आवाजाही, परिसंपत्तियाँ, गिनती और ऑडिट देखें।",
+    "valid": true
+  },
+  {
+    "text": "भंडार, स्टॉक स्तर, हाल की आवाजाही, परिसंपत्ति रजिस्टर, स्टॉक गिनती और परिसंपत्ति ऑडिट।",
+    "valid": true
+  },
+  {
+    "text": "भंडार: {name}",
     "valid": true
   },
   {
@@ -24057,6 +24749,10 @@
   },
   {
     "text": "भर्ती प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "भवन",
     "valid": true
   },
   {
@@ -24344,6 +25040,14 @@
     "valid": true
   },
   {
+    "text": "मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "मात्रा: {quantity} {unit}",
+    "valid": true
+  },
+  {
     "text": "मान टेक्स्ट स्ट्रिंग होना चाहिए",
     "valid": true
   },
@@ -24468,6 +25172,10 @@
     "valid": true
   },
   {
+    "text": "मिला",
+    "valid": true
+  },
+  {
     "text": "मिलान स्तर: {band}",
     "valid": true
   },
@@ -24477,6 +25185,10 @@
   },
   {
     "text": "मिश्रित",
+    "valid": true
+  },
+  {
+    "text": "मीटर",
     "valid": true
   },
   {
@@ -24541,6 +25253,14 @@
   },
   {
     "text": "मूल वेतन",
+    "valid": true
+  },
+  {
+    "text": "मूल्यह्रास",
+    "valid": true
+  },
+  {
+    "text": "मूल्यह्रास विधि",
     "valid": true
   },
   {
@@ -25040,6 +25760,10 @@
     "valid": true
   },
   {
+    "text": "योजनाबद्ध",
+    "valid": true
+  },
+  {
     "text": "रंग",
     "valid": true
   },
@@ -25165,6 +25889,10 @@
   },
   {
     "text": "रियायतें",
+    "valid": true
+  },
+  {
+    "text": "रीम",
     "valid": true
   },
   {
@@ -25317,6 +26045,10 @@
   },
   {
     "text": "ली गई",
+    "valid": true
+  },
+  {
+    "text": "लीटर",
     "valid": true
   },
   {
@@ -25557,6 +26289,10 @@
   },
   {
     "text": "वास्तविक छात्र प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "वाहन",
     "valid": true
   },
   {
@@ -26408,6 +27144,10 @@
     "valid": true
   },
   {
+    "text": "संचित मूल्यह्रास",
+    "valid": true
+  },
+  {
     "text": "संतुलित",
     "valid": true
   },
@@ -26541,6 +27281,10 @@
   },
   {
     "text": "संपूर्ण सामग्री",
+    "valid": true
+  },
+  {
+    "text": "संबंधित भंडार: {name}",
     "valid": true
   },
   {
@@ -26908,6 +27652,10 @@
     "valid": true
   },
   {
+    "text": "सभी भंडार",
+    "valid": true
+  },
+  {
     "text": "सभी विषय पेशकशें",
     "valid": true
   },
@@ -27080,11 +27828,19 @@
     "valid": true
   },
   {
+    "text": "समाप्ति तिथि: {date}",
+    "valid": true
+  },
+  {
     "text": "समाप्ति समय",
     "valid": true
   },
   {
     "text": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समायोजन",
     "valid": true
   },
   {
@@ -27580,6 +28336,10 @@
     "valid": true
   },
   {
+    "text": "सीधी रेखा",
+    "valid": true
+  },
+  {
     "text": "सीरीज़ उपलब्ध नहीं",
     "valid": true
   },
@@ -27609,6 +28369,14 @@
   },
   {
     "text": "सुझाई गई ब्रांड जोड़ी ({mode})",
+    "valid": true
+  },
+  {
+    "text": "सुझाई गई मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "सुझाई गई मात्रा: {quantity} {unit}",
     "valid": true
   },
   {
@@ -27808,6 +28576,22 @@
     "valid": true
   },
   {
+    "text": "स्टॉक",
+    "valid": true
+  },
+  {
+    "text": "स्टॉक आइटम",
+    "valid": true
+  },
+  {
+    "text": "स्टॉक गिनती",
+    "valid": true
+  },
+  {
+    "text": "स्टॉक स्तर",
+    "valid": true
+  },
+  {
     "text": "स्टोरेज",
     "valid": true
   },
@@ -27833,6 +28617,10 @@
   },
   {
     "text": "स्थगित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थान: {location}",
     "valid": true
   },
   {
@@ -28016,6 +28804,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत: {date}",
+    "valid": true
+  },
+  {
     "text": "स्वीकृति से पहले गंभीर AI संकेतों का निपटारा करें",
     "valid": true
   },
@@ -28172,6 +28964,10 @@
     "valid": true
   },
   {
+    "text": "हाल की आवाजाही",
+    "valid": true
+  },
+  {
     "text": "हिजरी (उम्म अल-क़ुरा)",
     "valid": true
   },
@@ -28193,6 +28989,14 @@
   },
   {
     "text": "ஃபேவிகான் URL",
+    "valid": true
+  },
+  {
+    "text": "அகற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அகற்றிய தேதி",
     "valid": true
   },
   {
@@ -28221,6 +29025,10 @@
   },
   {
     "text": "அங்கீகரிக்கப்பட்டவர்கள் எவரும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரித்தது: {date}",
     "valid": true
   },
   {
@@ -28540,6 +29348,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து கிடங்குகளும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து நிலைகளும்",
     "valid": true
   },
@@ -28833,6 +29645,14 @@
   },
   {
     "text": "அளவு: {amount}",
+    "valid": true
+  },
+  {
+    "text": "அளவு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "அளவு: {quantity} {unit}",
     "valid": true
   },
   {
@@ -29280,6 +30100,18 @@
     "valid": true
   },
   {
+    "text": "இடமாற்றம் செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இடம் பதிவு செய்யப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இடம்: {location}",
+    "valid": true
+  },
+  {
     "text": "இடர் நிலை",
     "valid": true
   },
@@ -29468,6 +30300,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அமர்வில் இதுவரை எந்தப் பொருளும் எண்ணப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த அமர்வில் செய்திகள் இல்லை",
     "valid": true
   },
@@ -29612,7 +30448,23 @@
     "valid": true
   },
   {
+    "text": "இந்த கிடங்கிற்கான சரக்கு அளவுகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த கிடங்கிற்கான சரக்கு எண்ணிக்கைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த சேர்க்கை விசாரணை தொடர்பாக {institution} என்னைத் தொடர்புகொள்ள சம்மதிக்கிறேன்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த சொத்திற்கு தேய்மானம் எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த தணிக்கையில் இதுவரை எந்த சொத்தும் சரிபார்க்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -31360,6 +32212,10 @@
     "valid": true
   },
   {
+    "text": "உள் மாற்றம்",
+    "valid": true
+  },
+  {
     "text": "உள்நுழைக",
     "valid": true
   },
@@ -31600,6 +32456,10 @@
     "valid": true
   },
   {
+    "text": "எஞ்சிய மதிப்பு",
+    "valid": true
+  },
+  {
     "text": "எடுக்கப்பட்டது",
     "valid": true
   },
@@ -31628,6 +32488,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணப்படுகிறது",
+    "valid": true
+  },
+  {
     "text": "எண்ணறிவு",
     "valid": true
   },
@@ -31636,7 +32500,35 @@
     "valid": true
   },
   {
+    "text": "எண்ணிக்கை & தணிக்கை",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிக்கை வரிகள்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிக்கைத் திருத்தம்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிய நேரம்: {date}",
+    "valid": true
+  },
+  {
+    "text": "எண்ணியது: {quantity}",
+    "valid": true
+  },
+  {
     "text": "எண்ணை நாட்டுக் குறியீட்டுடன் உள்ளிடவும், எ.கா. +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "எதிர்க் கிடங்கு: {name}",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்த்தது: {quantity}",
     "valid": true
   },
   {
@@ -31645,6 +32537,10 @@
   },
   {
     "text": "எதிர்மறை நிகர அபாயம்",
+    "valid": true
+  },
+  {
+    "text": "எதுவுமில்லை",
     "valid": true
   },
   {
@@ -32088,6 +32984,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொன்றும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு அடையாளச் சரிபார்ப்பையும் ஒரு மனிதரே தீர்மானிக்கிறார். தானியங்கி முகப் பொருத்தம் ஒருபோதும் பயன்படுத்தப்படுவதில்லை.",
     "valid": true
   },
@@ -32340,6 +33240,10 @@
     "valid": true
   },
   {
+    "text": "கட்டிடம்",
+    "valid": true
+  },
+  {
     "text": "கட்டுப்படுத்தப்பட்ட தனிப்பட்ட தரவைப் பார்",
     "valid": true
   },
@@ -32436,7 +33340,15 @@
     "valid": true
   },
   {
+    "text": "கண்டறியப்பட்ட இடம்: {location}",
+    "valid": true
+  },
+  {
     "text": "கண்டறியப்பட்ட வடிவம்: {format}",
+    "valid": true
+  },
+  {
+    "text": "கண்டறியப்பட்டது",
     "valid": true
   },
   {
@@ -32860,6 +33772,14 @@
     "valid": true
   },
   {
+    "text": "காணவில்லை",
+    "valid": true
+  },
+  {
+    "text": "காணாமல் போனது",
+    "valid": true
+  },
+  {
     "text": "காணொளி",
     "valid": true
   },
@@ -33052,6 +33972,30 @@
     "valid": true
   },
   {
+    "text": "கிடங்கில்",
+    "valid": true
+  },
+  {
+    "text": "கிடங்கு",
+    "valid": true
+  },
+  {
+    "text": "கிடங்கு: {name}",
+    "valid": true
+  },
+  {
+    "text": "கிடங்குகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "கிடங்குகள், சரக்கு அளவுகள், சமீபத்திய நகர்வுகள், சொத்துப் பதிவேடு, சரக்கு எண்ணிக்கைகள் மற்றும் சொத்துத் தணிக்கைகள்.",
+    "valid": true
+  },
+  {
+    "text": "கிடங்குகள், சரக்கு அளவுகள், நகர்வுகள், சொத்துகள், எண்ணிக்கைகள் மற்றும் தணிக்கைகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "கிடைக்கக்கூடிய மதிப்பெண்கள்: {points}",
     "valid": true
   },
@@ -33081,6 +34025,10 @@
   },
   {
     "text": "கிரெடிட்கள்",
+    "valid": true
+  },
+  {
+    "text": "கிலோ",
     "valid": true
   },
   {
@@ -33292,6 +34240,10 @@
     "valid": true
   },
   {
+    "text": "குறியீடு: {tag}",
+    "valid": true
+  },
+  {
     "text": "குறியீட்டைச் சரிபார்",
     "valid": true
   },
@@ -33461,6 +34413,14 @@
   },
   {
     "text": "கையால் இட்ட கையொப்பம்",
+    "valid": true
+  },
+  {
+    "text": "கையிருப்பு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "கையிருப்பு: {quantity} {unit}",
     "valid": true
   },
   {
@@ -33712,6 +34672,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பித்தது: {date}",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிப்பு இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
     "valid": true
   },
@@ -33724,6 +34688,10 @@
     "valid": true
   },
   {
+    "text": "சமீபத்திய நகர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "சமூக மற்றும் உணர்வு",
     "valid": true
   },
@@ -33732,7 +34700,31 @@
     "valid": true
   },
   {
+    "text": "சரக்கு",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு & சொத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு & சொத்துப் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு அளவுகள்",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு எண்ணிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "சரக்கு எண்ணிக்கையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "சரக்கு நகர்வுகள் எதுவும் இதுவரை பதிவு செய்யப்படவில்லை.",
     "valid": true
   },
   {
@@ -33744,7 +34736,15 @@
     "valid": true
   },
   {
+    "text": "சரக்குப் பொருள்",
+    "valid": true
+  },
+  {
     "text": "சராசரி சதமானம்: {percentile}",
+    "valid": true
+  },
+  {
+    "text": "சரிசெய்தல்",
     "valid": true
   },
   {
@@ -33761,6 +34761,10 @@
   },
   {
     "text": "சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்த்த நேரம்: {date}",
     "valid": true
   },
   {
@@ -34296,6 +35300,10 @@
     "valid": true
   },
   {
+    "text": "சேதமடைந்தது",
+    "valid": true
+  },
+  {
     "text": "சேமி",
     "valid": true
   },
@@ -34444,7 +35452,27 @@
     "valid": true
   },
   {
+    "text": "சொத்து விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "சொத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "சொத்துகள் எதுவும் இதுவரை பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சொத்துத் தணிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "சொத்துத் தணிக்கைகள் எதுவும் இதுவரை பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சொத்துப் பதிவேடு",
     "valid": true
   },
   {
@@ -34548,6 +35576,10 @@
     "valid": true
   },
   {
+    "text": "தகவல் தொழில்நுட்ப உபகரணம்",
+    "valid": true
+  },
+  {
     "text": "தகுதி",
     "valid": true
   },
@@ -34573,6 +35605,10 @@
   },
   {
     "text": "தணிக்கை மற்றும் தனியுரிமைப் பகுதிகள்",
+    "valid": true
+  },
+  {
+    "text": "தணிக்கை வரிகள்",
     "valid": true
   },
   {
@@ -34713,6 +35749,10 @@
   },
   {
     "text": "தற்போது அளவீடுகள் எதுவும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "தற்போது மறுஆர்டர் பரிந்துரைகள் எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -34948,6 +35988,10 @@
     "valid": true
   },
   {
+    "text": "திட்டமிட்ட தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "திட்டம்",
     "valid": true
   },
@@ -34973,6 +36017,10 @@
   },
   {
     "text": "தினசரி வருகை",
+    "valid": true
+  },
+  {
+    "text": "திரண்ட தேய்மானம்",
     "valid": true
   },
   {
@@ -35169,6 +36217,18 @@
   },
   {
     "text": "தேதி நிர்ணயிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "தேய்மான முறை",
+    "valid": true
+  },
+  {
+    "text": "தேய்மானம்",
     "valid": true
   },
   {
@@ -35505,6 +36565,10 @@
   },
   {
     "text": "தொடங்கியது {time}",
+    "valid": true
+  },
+  {
+    "text": "தொடங்கியது: {date}",
     "valid": true
   },
   {
@@ -36396,6 +37460,10 @@
     "valid": true
   },
   {
+    "text": "நேர்கோட்டு முறை",
+    "valid": true
+  },
+  {
     "text": "நேர்மறை",
     "valid": true
   },
@@ -37276,6 +38344,10 @@
     "valid": true
   },
   {
+    "text": "பயனுள்ள காலம்",
+    "valid": true
+  },
+  {
     "text": "பயனுள்ளது",
     "valid": true
   },
@@ -37361,6 +38433,14 @@
   },
   {
     "text": "பரிந்துரைகளைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்பட்ட அளவு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்பட்ட அளவு: {quantity} {unit}",
     "valid": true
   },
   {
@@ -37896,6 +38976,10 @@
     "valid": true
   },
   {
+    "text": "புத்தக மதிப்பு",
+    "valid": true
+  },
+  {
     "text": "புத்தகம்",
     "valid": true
   },
@@ -37933,6 +39017,10 @@
   },
   {
     "text": "பூர்த்தியாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பெட்டி",
     "valid": true
   },
   {
@@ -38033,6 +39121,10 @@
   },
   {
     "text": "பேரேட்டில் கணக்குகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பொட்டலம்",
     "valid": true
   },
   {
@@ -38336,6 +39428,10 @@
     "valid": true
   },
   {
+    "text": "மரச்சாமான்கள்",
+    "valid": true
+  },
+  {
     "text": "மருத்துவ ஆவணம்",
     "valid": true
   },
@@ -38373,6 +39469,18 @@
   },
   {
     "text": "மறுஆய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "மறுஆர்டர் நிலை: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "மறுஆர்டர் நிலைக்குக் கீழ்",
+    "valid": true
+  },
+  {
+    "text": "மறுஆர்டர் பரிந்துரைகள்",
     "valid": true
   },
   {
@@ -38668,6 +39776,10 @@
     "valid": true
   },
   {
+    "text": "மீட்டர்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் ஏற்று",
     "valid": true
   },
@@ -38752,6 +39864,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "முடிந்த நேரம் {time}",
     "valid": true
   },
@@ -38801,6 +39917,14 @@
   },
   {
     "text": "முடிவு {time}",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்யப்பட்ட அளவு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்யப்பட்ட அளவு: {quantity} {unit}",
     "valid": true
   },
   {
@@ -39328,6 +40452,14 @@
     "valid": true
   },
   {
+    "text": "ரீம்",
+    "valid": true
+  },
+  {
+    "text": "லிட்டர்",
+    "valid": true
+  },
+  {
     "text": "லோகோ URL",
     "valid": true
   },
@@ -39792,6 +40924,10 @@
     "valid": true
   },
   {
+    "text": "வழங்கல்",
+    "valid": true
+  },
+  {
     "text": "வழங்கிய தேதி {date}",
     "valid": true
   },
@@ -39857,6 +40993,22 @@
   },
   {
     "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வாகனம்",
+    "valid": true
+  },
+  {
+    "text": "வாங்கிய தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "வாங்கிய விலை",
+    "valid": true
+  },
+  {
+    "text": "வாங்கிய விலை: {amount}",
     "valid": true
   },
   {
@@ -40332,6 +41484,10 @@
     "valid": true
   },
   {
+    "text": "வெளி மாற்றம்",
+    "valid": true
+  },
+  {
     "text": "வெளித் தேர்வாளர்: {name}",
     "valid": true
   },
@@ -40433,6 +41589,10 @@
   },
   {
     "text": "வேறுபடுத்தும் திறன்",
+    "valid": true
+  },
+  {
+    "text": "வேறுபாடு: {quantity}",
     "valid": true
   },
   {
