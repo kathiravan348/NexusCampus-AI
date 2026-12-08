@@ -1,4 +1,10 @@
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useAppraisalCycles, useAppraisalReview, useAppraisalReviews } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState } from "react";
@@ -6,7 +12,9 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState, useM49StaffName } from "../m49/StaffPicker";
+import { useM50Permission, useM50ViewerProfile } from "./actionError";
 import { AppraisalSuggestions } from "./ObservationsTab";
+import { ReviewActions } from "./ReviewActions";
 
 export function ReviewsTab({
   employmentId,
@@ -22,6 +30,9 @@ export function ReviewsTab({
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const calendarDate = useCalendarDate();
   const staffName = useM49StaffName();
+  const viewerId = useM50ViewerProfile();
+  const directory = useM50Permission("m47.staff.read");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const detailId = useId();
   const cycles = useAppraisalCycles();
@@ -42,6 +53,9 @@ export function ReviewsTab({
 
   return (
     <div className="space-y-4">
+      <div role="status" aria-live="polite" className="text-body-sm text-success-text">
+        {notice && t(notice)}
+      </div>
       {manager && (!cycles.data || readFailed(cycles)) && <TimeQueryState query={cycles} />}
       {manager && cycles.data?.items.length === 0 && !readFailed(cycles) && (
         <EmptyState title={t("m50.cycles.empty")} />
@@ -81,6 +95,7 @@ export function ReviewsTab({
                   return (
                     <li
                       key={row.id}
+                      tabIndex={-1}
                       className="space-y-2 rounded-lg border border-border-default bg-bg-surface p-4"
                     >
                       <Badge>{t(`m50.reviews.status.${camel(row.status)}`)}</Badge>
@@ -114,6 +129,14 @@ export function ReviewsTab({
                       >
                         {t(expanded ? "m50.details.hide" : "m50.details.view")}
                       </Button>
+                      <ReviewActions
+                        review={row}
+                        cycleOpen={cycle?.status === "open"}
+                        manager={manager}
+                        directory={directory}
+                        viewerId={viewerId}
+                        onNotice={setNotice}
+                      />
                       {expanded && (
                         <div
                           id={detailId}

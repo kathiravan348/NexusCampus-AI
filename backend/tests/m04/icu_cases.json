@@ -1036,6 +1036,10 @@
     "valid": true
   },
   {
+    "text": "Acknowledge",
+    "valid": true
+  },
+  {
     "text": "Acknowledge institutional policies",
     "valid": true
   },
@@ -1144,6 +1148,10 @@
     "valid": true
   },
   {
+    "text": "Add goal",
+    "valid": true
+  },
+  {
     "text": "Add holiday",
     "valid": true
   },
@@ -1157,6 +1165,10 @@
   },
   {
     "text": "Add period",
+    "valid": true
+  },
+  {
+    "text": "Add rating",
     "valid": true
   },
   {
@@ -1257,6 +1269,10 @@
   },
   {
     "text": "Ages {min, number}–{max, number}",
+    "valid": true
+  },
+  {
+    "text": "Agree",
     "valid": true
   },
   {
@@ -1545,6 +1561,10 @@
   },
   {
     "text": "Appraisal and development sections",
+    "valid": true
+  },
+  {
+    "text": "Appraisal cycle (optional)",
     "valid": true
   },
   {
@@ -2488,6 +2508,10 @@
     "valid": true
   },
   {
+    "text": "Check the information and try again.",
+    "valid": true
+  },
+  {
     "text": "Check the learner and the make-up choice.",
     "valid": true
   },
@@ -2756,6 +2780,10 @@
     "valid": true
   },
   {
+    "text": "Choose an overall rating.",
+    "valid": true
+  },
+  {
     "text": "Choose cash, cheque or bank transfer.",
     "valid": true
   },
@@ -2996,6 +3024,10 @@
     "valid": true
   },
   {
+    "text": "Comments (optional)",
+    "valid": true
+  },
+  {
     "text": "Commission {amount}",
     "valid": true
   },
@@ -3073,6 +3105,10 @@
   },
   {
     "text": "Confirm that you consent to be contacted.",
+    "valid": true
+  },
+  {
+    "text": "Confirm that you want to sign off this completed review.",
     "valid": true
   },
   {
@@ -3328,6 +3364,10 @@
     "valid": true
   },
   {
+    "text": "Could not save. Try again.",
+    "valid": true
+  },
+  {
     "text": "Could not start the test. Try again.",
     "valid": true
   },
@@ -3525,6 +3565,10 @@
   },
   {
     "text": "Criteria: {criteria}",
+    "valid": true
+  },
+  {
+    "text": "Criterion",
     "valid": true
   },
   {
@@ -4156,6 +4200,14 @@
     "valid": true
   },
   {
+    "text": "Drop",
+    "valid": true
+  },
+  {
+    "text": "Drop goal",
+    "valid": true
+  },
+  {
     "text": "Dropped",
     "valid": true
   },
@@ -4189,6 +4241,10 @@
   },
   {
     "text": "Due date",
+    "valid": true
+  },
+  {
+    "text": "Due date (optional)",
     "valid": true
   },
   {
@@ -4372,7 +4428,15 @@
     "valid": true
   },
   {
+    "text": "Employment",
+    "valid": true
+  },
+  {
     "text": "Employment status updated.",
+    "valid": true
+  },
+  {
+    "text": "Employment {number, number}",
     "valid": true
   },
   {
@@ -4544,6 +4608,10 @@
     "valid": true
   },
   {
+    "text": "Enter a unique criterion of up to 200 characters and choose a score for each rating.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid HTTPS address.",
     "valid": true
   },
@@ -4601,6 +4669,10 @@
   },
   {
     "text": "Enter a valid time (HH:MM).",
+    "valid": true
+  },
+  {
+    "text": "Enter a value.",
     "valid": true
   },
   {
@@ -5261,6 +5333,22 @@
   },
   {
     "text": "Goal",
+    "valid": true
+  },
+  {
+    "text": "Goal added",
+    "valid": true
+  },
+  {
+    "text": "Goal dropped",
+    "valid": true
+  },
+  {
+    "text": "Goal status updated",
+    "valid": true
+  },
+  {
+    "text": "Goal title",
     "valid": true
   },
   {
@@ -6716,6 +6804,10 @@
     "valid": true
   },
   {
+    "text": "Manager review submitted",
+    "valid": true
+  },
+  {
     "text": "Manifest ID: {id}",
     "valid": true
   },
@@ -7489,6 +7581,10 @@
   },
   {
     "text": "No applications yet",
+    "valid": true
+  },
+  {
+    "text": "No appraisal cycle",
     "valid": true
   },
   {
@@ -8620,7 +8716,23 @@
     "valid": true
   },
   {
+    "text": "Observation acknowledged",
+    "valid": true
+  },
+  {
     "text": "Observation details",
+    "valid": true
+  },
+  {
+    "text": "Observation focus",
+    "valid": true
+  },
+  {
+    "text": "Observation recorded",
+    "valid": true
+  },
+  {
+    "text": "Observation shared",
     "valid": true
   },
   {
@@ -8629,6 +8741,10 @@
   },
   {
     "text": "Observations",
+    "valid": true
+  },
+  {
+    "text": "Observed at (device time)",
     "valid": true
   },
   {
@@ -9005,6 +9121,10 @@
   },
   {
     "text": "Outside geofence",
+    "valid": true
+  },
+  {
+    "text": "Overall rating",
     "valid": true
   },
   {
@@ -9976,6 +10096,10 @@
     "valid": true
   },
   {
+    "text": "Rating {number, number}",
+    "valid": true
+  },
+  {
     "text": "Re-evaluation requests",
     "valid": true
   },
@@ -10173,6 +10297,10 @@
   },
   {
     "text": "Record lab and workshop activity",
+    "valid": true
+  },
+  {
+    "text": "Record observation",
     "valid": true
   },
   {
@@ -10409,6 +10537,10 @@
   },
   {
     "text": "Remove period {name}",
+    "valid": true
+  },
+  {
+    "text": "Remove rating",
     "valid": true
   },
   {
@@ -10709,6 +10841,10 @@
   },
   {
     "text": "Review rollover runs and learner promotion decisions.",
+    "valid": true
+  },
+  {
+    "text": "Review signed off",
     "valid": true
   },
   {
@@ -11124,6 +11260,10 @@
     "valid": true
   },
   {
+    "text": "Score",
+    "valid": true
+  },
+  {
     "text": "Score {score}",
     "valid": true
   },
@@ -11308,6 +11448,10 @@
     "valid": true
   },
   {
+    "text": "Select a score",
+    "valid": true
+  },
+  {
     "text": "Select an enquiry source.",
     "valid": true
   },
@@ -11341,6 +11485,10 @@
   },
   {
     "text": "Selected topics must belong to this subject's syllabus.",
+    "valid": true
+  },
+  {
+    "text": "Self review submitted",
     "valid": true
   },
   {
@@ -11488,6 +11636,10 @@
     "valid": true
   },
   {
+    "text": "Share",
+    "valid": true
+  },
+  {
     "text": "Share photos and videos of this child?",
     "valid": true
   },
@@ -11573,6 +11725,10 @@
   },
   {
     "text": "Sign in with your institution account",
+    "valid": true
+  },
+  {
+    "text": "Sign off",
     "valid": true
   },
   {
@@ -11992,6 +12148,10 @@
     "valid": true
   },
   {
+    "text": "Submit review",
+    "valid": true
+  },
+  {
     "text": "Submit test",
     "valid": true
   },
@@ -12049,6 +12209,14 @@
   },
   {
     "text": "Suggested quantity: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "Suggestion accepted",
+    "valid": true
+  },
+  {
+    "text": "Suggestion rejected",
     "valid": true
   },
   {
@@ -12836,6 +13004,10 @@
     "valid": true
   },
   {
+    "text": "This marks the goal as dropped.",
+    "valid": true
+  },
+  {
     "text": "This offer's status has already changed. Refresh and check its status.",
     "valid": true
   },
@@ -12900,7 +13072,15 @@
     "valid": true
   },
   {
+    "text": "This record changed. Refresh and try again",
+    "valid": true
+  },
+  {
     "text": "This record could not be found. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This record is unavailable.",
     "valid": true
   },
   {
@@ -13473,6 +13653,10 @@
   },
   {
     "text": "Use Nexus Assist",
+    "valid": true
+  },
+  {
+    "text": "Use at most {max, number} characters.",
     "valid": true
   },
   {
@@ -14148,6 +14332,14 @@
     "valid": true
   },
   {
+    "text": "Write manager review",
+    "valid": true
+  },
+  {
+    "text": "Write self review",
+    "valid": true
+  },
+  {
     "text": "Write your reply…",
     "valid": true
   },
@@ -14273,6 +14465,10 @@
   },
   {
     "text": "You are offline. You can look at cached users, but changes need a connection.",
+    "valid": true
+  },
+  {
+    "text": "You can add goals once your appraisal is set up.",
     "valid": true
   },
   {
@@ -16688,6 +16884,10 @@
     "valid": true
   },
   {
+    "text": "अंक चुनें",
+    "valid": true
+  },
+  {
     "text": "अंक दर्ज करने या देखने के लिए कक्षा समूह और मूल्यांकन चुनें।",
     "valid": true
   },
@@ -16732,6 +16932,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम तारीख (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "अंतिम तारीख {date}",
     "valid": true
   },
@@ -16765,6 +16969,10 @@
   },
   {
     "text": "अंतिम सिंक {time}",
+    "valid": true
+  },
+  {
+    "text": "अंतिम स्वीकृति दें",
     "valid": true
   },
   {
@@ -16925,6 +17133,10 @@
   },
   {
     "text": "अधिकतम 500 अक्षर।",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम {max, number} अक्षर लिखें।",
     "valid": true
   },
   {
@@ -17856,6 +18068,10 @@
     "valid": true
   },
   {
+    "text": "अवलोकन का विषय",
+    "valid": true
+  },
+  {
     "text": "अवलोकन का सारांश",
     "valid": true
   },
@@ -17864,7 +18080,27 @@
     "valid": true
   },
   {
+    "text": "अवलोकन की तारीख और समय (डिवाइस का समय)",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन की प्राप्ति की पुष्टि हुई",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन दर्ज हुआ",
+    "valid": true
+  },
+  {
     "text": "अवलोकन देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन साझा हुआ",
     "valid": true
   },
   {
@@ -18321,6 +18557,10 @@
   },
   {
     "text": "आपको बताया गया",
+    "valid": true
+  },
+  {
+    "text": "आपको यह कार्रवाई करने की अनुमति नहीं है।",
     "valid": true
   },
   {
@@ -19049,6 +19289,10 @@
   },
   {
     "text": "इससे रोलओवर से पहले के सभी नामांकन और शिक्षार्थी की स्थिति वापस आ जाएगी।",
+    "valid": true
+  },
+  {
+    "text": "इससे लक्ष्य हटाया गया के रूप में चिह्नित होगा।",
     "valid": true
   },
   {
@@ -20568,6 +20812,10 @@
     "valid": true
   },
   {
+    "text": "कोई मूल्यांकन चक्र नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई मेल खाता चालान नहीं है",
     "valid": true
   },
@@ -21608,6 +21856,14 @@
     "valid": true
   },
   {
+    "text": "जानकारी जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "जानकारी दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "जारी",
     "valid": true
   },
@@ -21749,6 +22005,10 @@
   },
   {
     "text": "टिप्पणियाँ",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणियाँ (वैकल्पिक)",
     "valid": true
   },
   {
@@ -22716,6 +22976,14 @@
     "valid": true
   },
   {
+    "text": "नियुक्ति",
+    "valid": true
+  },
+  {
+    "text": "नियुक्ति {number, number}",
+    "valid": true
+  },
+  {
     "text": "नियोजित",
     "valid": true
   },
@@ -23644,6 +23912,10 @@
     "valid": true
   },
   {
+    "text": "पुष्टि करें कि आप इस पूरी हुई समीक्षा को अंतिम स्वीकृति देना चाहते हैं।",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें या खारिज करें चुनें।",
     "valid": true
   },
@@ -24184,6 +24456,14 @@
     "valid": true
   },
   {
+    "text": "प्रबंधक की समीक्षा जमा हुई",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक की समीक्षा लिखें",
+    "valid": true
+  },
+  {
     "text": "प्रबंधक: {name}",
     "valid": true
   },
@@ -24481,6 +24761,10 @@
   },
   {
     "text": "प्राप्ति",
+    "valid": true
+  },
+  {
+    "text": "प्राप्ति की पुष्टि करें",
     "valid": true
   },
   {
@@ -25492,6 +25776,10 @@
     "valid": true
   },
   {
+    "text": "मानदंड",
+    "valid": true
+  },
+  {
     "text": "मानदंड: {criteria}",
     "valid": true
   },
@@ -25732,7 +26020,15 @@
     "valid": true
   },
   {
+    "text": "मूल्यांकन की व्यवस्था हो जाने पर आप लक्ष्य जोड़ सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "मूल्यांकन के अंक दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "मूल्यांकन चक्र (वैकल्पिक)",
     "valid": true
   },
   {
@@ -26068,7 +26364,15 @@
     "valid": true
   },
   {
+    "text": "यह रिकॉर्ड उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह रिकॉर्ड नहीं मिला। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिकॉर्ड बदल गया है। पेज रीफ़्रेश करके फिर कोशिश करें",
     "valid": true
   },
   {
@@ -26364,6 +26668,18 @@
     "valid": true
   },
   {
+    "text": "रेटिंग {number, number}",
+    "valid": true
+  },
+  {
+    "text": "रेटिंग जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "रेटिंग हटाएँ",
+    "valid": true
+  },
+  {
     "text": "रैंक",
     "valid": true
   },
@@ -26424,11 +26740,35 @@
     "valid": true
   },
   {
+    "text": "लक्ष्य का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य की स्थिति अपडेट हुई",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य जोड़ें",
+    "valid": true
+  },
+  {
     "text": "लक्ष्य तिथि: {date}",
     "valid": true
   },
   {
     "text": "लक्ष्य प्रगति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य हटाया गया",
     "valid": true
   },
   {
@@ -28164,6 +28504,14 @@
     "valid": true
   },
   {
+    "text": "समग्र रेटिंग",
+    "valid": true
+  },
+  {
+    "text": "समग्र रेटिंग चुनें।",
+    "valid": true
+  },
+  {
     "text": "समझाएँ",
     "valid": true
   },
@@ -28360,6 +28708,14 @@
     "valid": true
   },
   {
+    "text": "समीक्षा को अंतिम स्वीकृति मिली",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा जमा करें",
+    "valid": true
+  },
+  {
     "text": "समीक्षा टिप्पणी",
     "valid": true
   },
@@ -28476,6 +28832,10 @@
     "valid": true
   },
   {
+    "text": "सहमति दें",
+    "valid": true
+  },
+  {
     "text": "सहमति रिकॉर्ड",
     "valid": true
   },
@@ -28548,6 +28908,10 @@
     "valid": true
   },
   {
+    "text": "सहेजने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
     "text": "सहेजने के लिए कनेक्ट करें",
     "valid": true
   },
@@ -28581,6 +28945,10 @@
   },
   {
     "text": "सहेजा नहीं गया, फिर कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "सहेजा नहीं जा सका। फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -28637,6 +29005,10 @@
   },
   {
     "text": "साझा करने दें",
+    "valid": true
+  },
+  {
+    "text": "साझा करें",
     "valid": true
   },
   {
@@ -28856,11 +29228,19 @@
     "valid": true
   },
   {
+    "text": "सुझाव अस्वीकार किया गया",
+    "valid": true
+  },
+  {
     "text": "सुझाव का उपयोग करें ({color})",
     "valid": true
   },
   {
     "text": "सुझाव लागू करें",
+    "valid": true
+  },
+  {
+    "text": "सुझाव स्वीकार किया गया",
     "valid": true
   },
   {
@@ -29192,6 +29572,14 @@
     "valid": true
   },
   {
+    "text": "स्व-मूल्यांकन जमा हुआ",
+    "valid": true
+  },
+  {
+    "text": "स्व-मूल्यांकन लिखें",
+    "valid": true
+  },
+  {
     "text": "स्वतंत्रता",
     "valid": true
   },
@@ -29349,6 +29737,10 @@
   },
   {
     "text": "हर महीने बिल",
+    "valid": true
+  },
+  {
+    "text": "हर रेटिंग के लिए 200 अक्षरों तक का अलग मानदंड लिखें और अंक चुनें।",
     "valid": true
   },
   {
@@ -29721,6 +30113,10 @@
   },
   {
     "text": "அதிகபட்சம் 500 எழுத்துகள்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் {max, number} எழுத்துகளைப் பயன்படுத்தவும்.",
     "valid": true
   },
   {
@@ -30760,6 +31156,10 @@
     "valid": true
   },
   {
+    "text": "இது இலக்கைக் கைவிடப்பட்டதாகக் குறிக்கும்.",
+    "valid": true
+  },
+  {
     "text": "இது உங்கள் கணக்கு. இதன் நிலையை வேறொரு நிர்வாகிதான் மாற்ற வேண்டும்.",
     "valid": true
   },
@@ -31532,7 +31932,15 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவு கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதிவு கிடைக்கவில்லை. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு மாறியுள்ளது. பக்கத்தைப் புதுப்பித்து மீண்டும் முயலவும்",
     "valid": true
   },
   {
@@ -32188,6 +32596,10 @@
     "valid": true
   },
   {
+    "text": "இறுதி ஒப்புதல் அளி",
+    "valid": true
+  },
+  {
     "text": "இறுதி ஒப்புதல் அளிக்கப்பட்டது",
     "valid": true
   },
@@ -32208,7 +32620,23 @@
     "valid": true
   },
   {
+    "text": "இலக்கின் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "இலக்கின் நிலை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "இலக்கு",
+    "valid": true
+  },
+  {
+    "text": "இலக்கு கைவிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இலக்கு சேர்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -32229,6 +32657,14 @@
   },
   {
     "text": "இலக்குத் தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "இலக்கைக் கைவிடு",
+    "valid": true
+  },
+  {
+    "text": "இலக்கைச் சேர்",
     "valid": true
   },
   {
@@ -32521,6 +32957,10 @@
   },
   {
     "text": "உங்கள் மதிப்பாய்வுக்குக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் மதிப்பீடு அமைக்கப்பட்டதும் இலக்குகளைச் சேர்க்கலாம்.",
     "valid": true
   },
   {
@@ -33292,6 +33732,14 @@
     "valid": true
   },
   {
+    "text": "ஒட்டுமொத்த மதிப்பீடு",
+    "valid": true
+  },
+  {
+    "text": "ஒட்டுமொத்த மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒட்டுமொத்த மதிப்பெண்: {total, number} இல் {rating, number}",
     "valid": true
   },
@@ -33369,6 +33817,10 @@
   },
   {
     "text": "ஒப்பந்தம் முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புக்கொள்",
     "valid": true
   },
   {
@@ -33472,6 +33924,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -33564,6 +34020,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு மதிப்பீட்டுக்கும் 200 எழுத்துகளுக்குள் தனித்த அளவுகோலை உள்ளிட்டு மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு மாதமும் கட்டணம்",
     "valid": true
   },
@@ -33625,6 +34085,10 @@
   },
   {
     "text": "கடைசி வெளியேற்றம்: {time}",
+    "valid": true
+  },
+  {
+    "text": "கடைசித் தேதி (விருப்பத்திற்குரியது)",
     "valid": true
   },
   {
@@ -33913,6 +34377,10 @@
   },
   {
     "text": "கருத்து மட்டும்",
+    "valid": true
+  },
+  {
+    "text": "கருத்துகள் (விருப்பத்திற்குரியவை)",
     "valid": true
   },
   {
@@ -34232,6 +34700,10 @@
     "valid": true
   },
   {
+    "text": "கவனித்த தேதி மற்றும் நேரம் (சாதன நேரம்)",
+    "valid": true
+  },
+  {
     "text": "கவனித்தவர்: {name}",
     "valid": true
   },
@@ -34240,7 +34712,19 @@
     "valid": true
   },
   {
+    "text": "கவனிப்பின் மையப்பொருள்",
+    "valid": true
+  },
+  {
     "text": "கவனிப்பு",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பு பகிரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பு பதிவானது",
     "valid": true
   },
   {
@@ -34253,6 +34737,14 @@
   },
   {
     "text": "கவனிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பைப் பெற்றது உறுதிசெய்யப்பட்டது",
     "valid": true
   },
   {
@@ -34992,6 +35484,10 @@
     "valid": true
   },
   {
+    "text": "கைவிடு",
+    "valid": true
+  },
+  {
     "text": "கொடியைத் தள்ளுபடி செய்",
     "valid": true
   },
@@ -35568,11 +36064,19 @@
     "valid": true
   },
   {
+    "text": "சுய மதிப்பாய்வு சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சுய மதிப்பாய்வுக் கருத்துகள்",
     "valid": true
   },
   {
     "text": "சுய மதிப்பாய்வுக்குக் கடைசித் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "சுய மதிப்பாய்வை எழுது",
     "valid": true
   },
   {
@@ -35912,6 +36416,14 @@
     "valid": true
   },
   {
+    "text": "சேமிக்க இணையத்துடன் இணைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கப்படவில்லை, மீண்டும் முயலவும்",
     "valid": true
   },
@@ -36165,6 +36677,10 @@
   },
   {
     "text": "தகவமைப்புக் கற்றல் பாதை",
+    "valid": true
+  },
+  {
+    "text": "தகவலைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -37696,6 +38212,10 @@
     "valid": true
   },
   {
+    "text": "நிறைவடைந்த இந்த மதிப்பாய்வுக்கு இறுதி ஒப்புதல் அளிக்க விரும்புவதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "நிறைவடைந்தது",
     "valid": true
   },
@@ -38104,6 +38624,10 @@
     "valid": true
   },
   {
+    "text": "பகிர்",
+    "valid": true
+  },
+  {
     "text": "பகுதி {number}",
     "valid": true
   },
@@ -38365,6 +38889,14 @@
   },
   {
     "text": "பணி தொடங்கும் மற்றும் முடியும் நேரத்தைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "பணி நியமனம்",
+    "valid": true
+  },
+  {
+    "text": "பணி நியமனம் {number, number}",
     "valid": true
   },
   {
@@ -39033,6 +39565,14 @@
   },
   {
     "text": "பரிந்துரை",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரை ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரை நிராகரிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -39708,6 +40248,10 @@
     "valid": true
   },
   {
+    "text": "பெற்றதை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "பெற்றுக்கொள்ளத் தயார்",
     "valid": true
   },
@@ -39920,7 +40464,15 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வுக்கு இறுதி ஒப்புதல் அளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வுக்குக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வைச் சமர்ப்பி",
     "valid": true
   },
   {
@@ -39948,6 +40500,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பீடு {number, number}",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீடு மற்றும் மேம்பாட்டுப் பிரிவுகள்",
     "valid": true
   },
@@ -39964,11 +40520,31 @@
     "valid": true
   },
   {
+    "text": "மதிப்பீட்டு அளவுகோல்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீட்டு மதிப்பெண்களைப் பதிவு செய்",
     "valid": true
   },
   {
+    "text": "மதிப்பீட்டுக் காலம் (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டுக் காலம் இல்லை",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீட்டுக் காலம்: {name}",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டைச் சேர்",
     "valid": true
   },
   {
@@ -40053,6 +40629,10 @@
   },
   {
     "text": "மதிப்பெண்ணை நிராகரிக்க ஒரு குறிப்பைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -40948,7 +41528,15 @@
     "valid": true
   },
   {
+    "text": "மேலாளர் மதிப்பாய்வு சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மேலாளர் மதிப்பாய்வுக்குக் கடைசித் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "மேலாளர் மதிப்பாய்வை எழுது",
     "valid": true
   },
   {
