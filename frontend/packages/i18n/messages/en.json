@@ -18379,6 +18379,326 @@
     "message": "Manage labs and workshops",
     "description": "Permission description: Manage laboratories, workshops and equipment records."
   },
+  "m89.nav.title": {
+    "message": "Labs, workshops & equipment",
+    "description": "Module name in the navigation and page heading."
+  },
+  "m89.nav.summary": {
+    "message": "Review lab safety, equipment and practical training.",
+    "description": "Module summary in the navigation."
+  },
+  "m89.page.intro": {
+    "message": "Review safety logs, room risk checks, equipment calibrations and practical competencies.",
+    "description": "Introductory sentence on the labs page."
+  },
+  "m89.page.offline": {
+    "message": "Previously loaded lab information is available offline.",
+    "description": "Status note displayed while the device is offline."
+  },
+  "m89.tab.safety": {
+    "message": "Safety & equipment",
+    "description": "Tab for lab safety, room risk checks and equipment calibrations."
+  },
+  "m89.tab.practical": {
+    "message": "Practical sign-off",
+    "description": "Tab for practical work entries and approvals."
+  },
+  "m89.safety.log": {
+    "message": "Safety log",
+    "description": "Heading for lab safety log entries."
+  },
+  "m89.safety.logEmpty": {
+    "message": "No safety log entries.",
+    "description": "Empty state for the safety log."
+  },
+  "m89.safety.risks": {
+    "message": "Room risk checks",
+    "description": "Heading for room readiness and safety checks."
+  },
+  "m89.safety.risksEmpty": {
+    "message": "No room risk checks.",
+    "description": "Empty state for room risk checks."
+  },
+  "m89.safety.calibrations": {
+    "message": "Equipment calibrations",
+    "description": "Heading for equipment calibration and maintenance records."
+  },
+  "m89.safety.calibrationsEmpty": {
+    "message": "No equipment calibrations.",
+    "description": "Empty state for equipment calibrations."
+  },
+  "m89.safety.room": {
+    "message": "Room: {room}",
+    "description": "Room label. {room} is the room name or reference."
+  },
+  "m89.safety.asset": {
+    "message": "Asset: {asset}",
+    "description": "Asset label. {asset} is the asset name or reference."
+  },
+  "m89.safety.quantity": {
+    "message": "Quantity: {quantity} {unit}",
+    "description": "Safety log amount. {quantity} is formatted and {unit} is the unit label."
+  },
+  "m89.safety.loggedAt": {
+    "message": "Logged at: {date}",
+    "description": "Time of a safety log event. {date} is a formatted date and time."
+  },
+  "m89.safety.riskItem": {
+    "message": "{item}: {result}",
+    "description": "A risk check result. {item} is the check label and {result} is its outcome."
+  },
+  "m89.safety.due": {
+    "message": "Due: {date}",
+    "description": "Next equipment calibration due date. {date} is a formatted calendar date."
+  },
+  "m89.safety.noDue": {
+    "message": "No due date",
+    "description": "Shown when a calibration has no next due date."
+  },
+  "m89.logKind.chemicalUse": {
+    "message": "Chemical use",
+    "description": "Safety log badge for chemical use."
+  },
+  "m89.logKind.chemicalDisposal": {
+    "message": "Chemical disposal",
+    "description": "Safety log badge for chemical disposal."
+  },
+  "m89.logKind.spill": {
+    "message": "Spill",
+    "description": "Safety log badge for a spill."
+  },
+  "m89.logKind.incident": {
+    "message": "Incident",
+    "description": "Safety log badge for an incident."
+  },
+  "m89.logKind.inspection": {
+    "message": "Inspection",
+    "description": "Safety log badge for an inspection."
+  },
+  "m89.unit.ml": {
+    "message": "mL",
+    "description": "Unit abbreviation for millilitres."
+  },
+  "m89.unit.l": {
+    "message": "L",
+    "description": "Unit abbreviation for litres."
+  },
+  "m89.unit.g": {
+    "message": "g",
+    "description": "Unit abbreviation for grams."
+  },
+  "m89.unit.kg": {
+    "message": "kg",
+    "description": "Unit abbreviation for kilograms."
+  },
+  "m89.unit.each": {
+    "message": "each",
+    "description": "Counting unit for individual items."
+  },
+  "m89.riskOutcome.cleared": {
+    "message": "Cleared",
+    "description": "Risk check badge when the room is cleared for use."
+  },
+  "m89.riskOutcome.blocked": {
+    "message": "Blocked",
+    "description": "Risk check badge when use of the room is blocked."
+  },
+  "m89.result.pass": {
+    "message": "Pass",
+    "description": "Risk item or equipment test passed."
+  },
+  "m89.result.fail": {
+    "message": "Fail",
+    "description": "Risk item or equipment test failed."
+  },
+  "m89.result.notApplicable": {
+    "message": "Not applicable",
+    "description": "Risk check item does not apply."
+  },
+  "m89.result.adjusted": {
+    "message": "Adjusted",
+    "description": "Equipment was adjusted during calibration."
+  },
+  "m89.calibrationKind.calibration": {
+    "message": "Calibration",
+    "description": "Equipment record for calibration."
+  },
+  "m89.calibrationKind.maintenanceCertificate": {
+    "message": "Maintenance certificate",
+    "description": "Equipment record for a maintenance certificate."
+  },
+  "m89.calibrationKind.safetyTest": {
+    "message": "Safety test",
+    "description": "Equipment record for a safety test."
+  },
+  "m89.competencyKind.practical": {
+    "message": "Practical",
+    "description": "Competency badge for practical work."
+  },
+  "m89.competencyKind.clinical": {
+    "message": "Clinical",
+    "description": "Competency badge for clinical training."
+  },
+  "m89.competencyKind.flight": {
+    "message": "Flight",
+    "description": "Competency badge for flight training."
+  },
+  "m89.practical.learner": {
+    "message": "Learner",
+    "description": "Label for the learner picker."
+  },
+  "m89.practical.chooseLearner": {
+    "message": "Choose a learner",
+    "description": "Placeholder option in the learner picker."
+  },
+  "m89.practical.competencies": {
+    "message": "Competencies",
+    "description": "Heading for practical competencies and their requirements."
+  },
+  "m89.practical.competenciesEmpty": {
+    "message": "No practical competencies.",
+    "description": "Empty state for the competency list."
+  },
+  "m89.practical.count": {
+    "message": "{current} of {required} signed off",
+    "description": "Progress count. {current} and {required} are formatted numbers."
+  },
+  "m89.practical.hours": {
+    "message": "{current} of {required} hours",
+    "description": "Progress in hours. {current} and {required} are formatted numbers."
+  },
+  "m89.practical.complete": {
+    "message": "Complete",
+    "description": "Badge when all competency requirements are met."
+  },
+  "m89.practical.entries": {
+    "message": "Practical log entries",
+    "description": "Heading for the selected learner's practical entries."
+  },
+  "m89.practical.entriesEmpty": {
+    "message": "No practical log entries for this learner.",
+    "description": "Empty state for the selected learner's practical entries."
+  },
+  "m89.practical.period": {
+    "message": "{start} – {end}",
+    "description": "Time range for a practical entry. {start} and {end} are formatted dates and times."
+  },
+  "m89.practical.rejectionNote": {
+    "message": "Rejection note: {note}",
+    "description": "Note shown next to a rejected entry. {note} is the supervisor's reason."
+  },
+  "m89.entryStatus.submitted": {
+    "message": "Submitted",
+    "description": "Badge for an entry awaiting a decision."
+  },
+  "m89.entryStatus.signedOff": {
+    "message": "Signed off",
+    "description": "Badge for a signed-off entry."
+  },
+  "m89.entryStatus.rejected": {
+    "message": "Rejected",
+    "description": "Badge for a rejected entry."
+  },
+  "m89.action.record": {
+    "message": "Record entry",
+    "description": "Button and dialog title for recording practical work."
+  },
+  "m89.action.signOff": {
+    "message": "Sign off",
+    "description": "Button to approve submitted practical work."
+  },
+  "m89.action.reject": {
+    "message": "Reject",
+    "description": "Button and dialog title for rejecting submitted practical work."
+  },
+  "m89.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown when a rejection cannot be saved offline."
+  },
+  "m89.action.queued": {
+    "message": "Queued — sends when you are back online",
+    "description": "Status for a write queued locally while offline."
+  },
+  "m89.action.recorded": {
+    "message": "Entry recorded.",
+    "description": "Status after successfully recording an entry."
+  },
+  "m89.action.signedOff": {
+    "message": "Entry signed off.",
+    "description": "Status after successfully signing off an entry."
+  },
+  "m89.action.rejected": {
+    "message": "Entry rejected.",
+    "description": "Status after successfully rejecting an entry."
+  },
+  "m89.action.conflict": {
+    "message": "This practical entry has changed. Refresh and try again.",
+    "description": "Error shown when the server reports a write conflict."
+  },
+  "m89.action.invalid": {
+    "message": "Check the details and try again.",
+    "description": "Error when practical entry details are invalid."
+  },
+  "m89.action.forbidden": {
+    "message": "You do not have permission to save this change.",
+    "description": "Error when saving a practical entry is forbidden."
+  },
+  "m89.action.notFound": {
+    "message": "This practical entry is unavailable.",
+    "description": "Error when the entry is not found or outside the viewer's scope."
+  },
+  "m89.action.noteLength": {
+    "message": "Enter a note of no more than 500 characters.",
+    "description": "Validation message when the note is too long."
+  },
+  "m89.record.competency": {
+    "message": "Competency",
+    "description": "Label for the competency picker and fallback for an unavailable competency title."
+  },
+  "m89.record.chooseCompetency": {
+    "message": "Choose a competency",
+    "description": "Placeholder option in the competency picker."
+  },
+  "m89.record.start": {
+    "message": "Start",
+    "description": "Label for the practical entry start date and time."
+  },
+  "m89.record.end": {
+    "message": "End",
+    "description": "Label for the practical entry end date and time."
+  },
+  "m89.record.asset": {
+    "message": "Asset (optional)",
+    "description": "Label for the optional asset picker."
+  },
+  "m89.record.noAsset": {
+    "message": "No asset",
+    "description": "Option leaving the asset empty."
+  },
+  "m89.record.assetId": {
+    "message": "Asset reference (optional)",
+    "description": "Label for optional asset reference when there is no asset list."
+  },
+  "m89.record.note": {
+    "message": "Note (optional)",
+    "description": "Label for the optional practical entry note."
+  },
+  "m89.record.timeZone": {
+    "message": "Enter the start and end in {timeZone}.",
+    "description": "Record dialog instruction. {timeZone} is the institution's time-zone identifier."
+  },
+  "m89.reject.confirm": {
+    "message": "Enter a reason to reject this entry.",
+    "description": "Description in the rejection confirmation dialog."
+  },
+  "m89.reject.note": {
+    "message": "Rejection note",
+    "description": "Label for the required note in the reject dialog."
+  },
+  "m89.reject.submit": {
+    "message": "Confirm rejection",
+    "description": "Button to submit the rejection with its note."
+  },
   "m90.permission.governanceRead": {
     "message": "View governance records",
     "description": "Permission description: View board and committee agendas, minutes and resolutions."
