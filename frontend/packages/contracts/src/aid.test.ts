@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   type AidApplication,
+  type AidApplicationDecisionInput,
+  AidApplicationDecisionInputSchema,
+  type AidApplicationInput,
+  AidApplicationInputSchema,
   AidApplicationSchema,
+  type AidMatchDecisionInput,
+  AidMatchDecisionInputSchema,
   type AidMeansTest,
   AidMeansTestSchema,
   type AidProgramme,
@@ -214,5 +220,75 @@ describe.each([
   it("accepts an update at the same instant as creation", () => {
     const equalInstant = { ...record, updatedAt: "2026-12-06T00:00:00.000Z" };
     expect(schema.safeParse(equalInstant).success).toBe(true);
+  });
+});
+
+describe("M87 write input schemas", () => {
+  const applicationInput: AidApplicationInput = {
+    clientId: "11111111-1111-4111-8111-111111111111",
+    programmeId: programme.id,
+    learnerId: draft.learnerId,
+    academicYearId: draft.academicYearId,
+    statement: "Requesting term support.",
+    documentFileIds: ["file-1", "file-2"],
+  };
+
+  it("validates AidApplicationInputSchema", () => {
+    const padded = { ...applicationInput, statement: " Requesting term support. " };
+    const bare = { ...applicationInput, statement: null, documentFileIds: [] };
+    expect(AidApplicationInputSchema.parse(padded)).toEqual(applicationInput);
+    expect(AidApplicationInputSchema.parse(bare)).toEqual(bare);
+
+    const invalid = [
+      { clientId: "not-a-uuid" },
+      { statement: "   " },
+      { statement: "" },
+      { statement: "a".repeat(4001) },
+      { documentFileIds: ["file-1", "file-1"] },
+      { documentFileIds: [...fileIds, "file-11"] },
+      { extra: true },
+    ];
+    for (const bad of invalid) {
+      expect(AidApplicationInputSchema.safeParse({ ...applicationInput, ...bad }).success).toBe(
+        false,
+      );
+    }
+  });
+
+  it("validates AidApplicationDecisionInputSchema and requires note when rejected", () => {
+    const valid: AidApplicationDecisionInput[] = [
+      { decision: "approved", note: null },
+      { decision: "approved", note: "Meets criteria." },
+      { decision: "rejected", note: "Criteria not met." },
+    ];
+    for (const item of valid) expect(AidApplicationDecisionInputSchema.parse(item)).toEqual(item);
+    expect(
+      AidApplicationDecisionInputSchema.parse({ decision: "approved", note: " Meets criteria. " }),
+    ).toEqual({ decision: "approved", note: "Meets criteria." });
+
+    const missingNote = AidApplicationDecisionInputSchema.safeParse({
+      decision: "rejected",
+      note: null,
+    });
+    expect(missingNote.success).toBe(false);
+    if (!missingNote.success) expect(missingNote.error.issues[0]?.path).toEqual(["note"]);
+
+    for (const bad of [
+      { decision: "rejected", note: "   " },
+      { decision: "approved", note: "   " },
+      { decision: "approved", note: "a".repeat(501) },
+      { decision: "pending", note: null },
+      { decision: "approved", note: null, extra: 1 },
+    ]) {
+      expect(AidApplicationDecisionInputSchema.safeParse(bad).success).toBe(false);
+    }
+  });
+
+  it("validates AidMatchDecisionInputSchema", () => {
+    const valid: AidMatchDecisionInput[] = [{ decision: "accepted" }, { decision: "rejected" }];
+    for (const item of valid) expect(AidMatchDecisionInputSchema.parse(item)).toEqual(item);
+    for (const bad of [{ decision: "pending" }, { decision: "accepted", extra: true }, {}]) {
+      expect(AidMatchDecisionInputSchema.safeParse(bad).success).toBe(false);
+    }
   });
 });

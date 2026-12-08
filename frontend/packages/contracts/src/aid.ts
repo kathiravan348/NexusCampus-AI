@@ -180,3 +180,33 @@ export const AidMeansTestSchema = z
   })
   .refine(validTimestampOrder, timestampOrderIssue);
 export type AidMeansTest = z.infer<typeof AidMeansTestSchema>;
+
+/** Input for starting a draft aid application (M87, NEX-428). */
+export const AidApplicationInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  programmeId: IdSchema,
+  learnerId: IdSchema,
+  academicYearId: IdSchema,
+  /** Personal data sealed by the build and never logged or queued offline (V-2, D140 rule 3). */
+  statement: z.string().trim().min(1).max(4000).nullable(),
+  documentFileIds: AidFileIdsSchema,
+});
+export type AidApplicationInput = z.infer<typeof AidApplicationInputSchema>;
+
+/** Input for approving or rejecting an under-review aid application (M87, NEX-428). */
+export const AidApplicationDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["approved", "rejected"]),
+    note: z.string().trim().min(1).max(500).nullable(),
+  })
+  .refine((input) => input.decision !== "rejected" || input.note !== null, {
+    message: "Rejected applications require a decision note",
+    path: ["note"],
+  });
+export type AidApplicationDecisionInput = z.infer<typeof AidApplicationDecisionInputSchema>;
+
+/** Input for accepting or rejecting an AI eligibility match suggestion (M87, A-4, NEX-428). */
+export const AidMatchDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "rejected"]),
+});
+export type AidMatchDecisionInput = z.infer<typeof AidMatchDecisionInputSchema>;
