@@ -276,6 +276,10 @@
     "valid": true
   },
   {
+    "text": "1 से 500 वर्णों का नोट लिखें।",
+    "valid": true
+  },
+  {
     "text": "1 से 600 के बीच पूर्ण मिनट दर्ज करें।",
     "valid": true
   },
@@ -289,6 +293,10 @@
   },
   {
     "text": "1 முதல் 2,000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 500 எழுத்துகளுக்குள் குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -1332,6 +1340,10 @@
     "valid": true
   },
   {
+    "text": "Aid programmes",
+    "valid": true
+  },
+  {
     "text": "Alerts",
     "valid": true
   },
@@ -1345,6 +1357,10 @@
   },
   {
     "text": "All ages",
+    "valid": true
+  },
+  {
+    "text": "All applications",
     "valid": true
   },
   {
@@ -1592,6 +1608,30 @@
     "valid": true
   },
   {
+    "text": "Application approved.",
+    "valid": true
+  },
+  {
+    "text": "Application draft saved.",
+    "valid": true
+  },
+  {
+    "text": "Application rejected.",
+    "valid": true
+  },
+  {
+    "text": "Application submitted.",
+    "valid": true
+  },
+  {
+    "text": "Application window: {start} – {end}",
+    "valid": true
+  },
+  {
+    "text": "Application withdrawn.",
+    "valid": true
+  },
+  {
     "text": "Applications",
     "valid": true
   },
@@ -1613,6 +1653,10 @@
   },
   {
     "text": "Applies to: {scope}",
+    "valid": true
+  },
+  {
+    "text": "Apply",
     "valid": true
   },
   {
@@ -2029,6 +2073,18 @@
   },
   {
     "text": "Award credit",
+    "valid": true
+  },
+  {
+    "text": "Awards",
+    "valid": true
+  },
+  {
+    "text": "Awards & sponsors",
+    "valid": true
+  },
+  {
+    "text": "Awards: {count}",
     "valid": true
   },
   {
@@ -2664,6 +2720,10 @@
     "valid": true
   },
   {
+    "text": "Check the information entered and try again.",
+    "valid": true
+  },
+  {
     "text": "Check the learner and the make-up choice.",
     "valid": true
   },
@@ -2892,6 +2952,10 @@
     "valid": true
   },
   {
+    "text": "Choose a programme, learner and academic year to start a draft.",
+    "valid": true
+  },
+  {
     "text": "Choose a rating.",
     "valid": true
   },
@@ -2977,6 +3041,10 @@
   },
   {
     "text": "Choose an end time after the start time.",
+    "valid": true
+  },
+  {
+    "text": "Choose an option",
     "valid": true
   },
   {
@@ -3360,6 +3428,10 @@
     "valid": true
   },
   {
+    "text": "Confirm the application decision.",
+    "valid": true
+  },
+  {
     "text": "Confirm your decision on this AI suggestion.",
     "valid": true
   },
@@ -3509,6 +3581,10 @@
   },
   {
     "text": "Corner radius",
+    "valid": true
+  },
+  {
+    "text": "Corporate social responsibility",
     "valid": true
   },
   {
@@ -3840,6 +3916,18 @@
     "valid": true
   },
   {
+    "text": "Criteria met",
+    "valid": true
+  },
+  {
+    "text": "Criteria not met",
+    "valid": true
+  },
+  {
+    "text": "Criteria waived",
+    "valid": true
+  },
+  {
     "text": "Criteria: {criteria}",
     "valid": true
   },
@@ -4072,11 +4160,23 @@
     "valid": true
   },
   {
+    "text": "Decision note (optional)",
+    "valid": true
+  },
+  {
     "text": "Decision note: {note}",
     "valid": true
   },
   {
+    "text": "Decision note: {text}",
+    "valid": true
+  },
+  {
     "text": "Decision pending",
+    "valid": true
+  },
+  {
+    "text": "Decision recorded: {date}",
     "valid": true
   },
   {
@@ -4272,6 +4372,10 @@
     "valid": true
   },
   {
+    "text": "Disbursements",
+    "valid": true
+  },
+  {
     "text": "Discard",
     "valid": true
   },
@@ -4400,6 +4504,10 @@
     "valid": true
   },
   {
+    "text": "Documents: {count}",
+    "valid": true
+  },
+  {
     "text": "Does not expire",
     "valid": true
   },
@@ -4409,6 +4517,10 @@
   },
   {
     "text": "Done by provider staff under access grant {grant}.",
+    "valid": true
+  },
+  {
+    "text": "Donor",
     "valid": true
   },
   {
@@ -4676,6 +4788,10 @@
     "valid": true
   },
   {
+    "text": "Eligibility matches",
+    "valid": true
+  },
+  {
     "text": "Eligible to graduate — a person confirms graduation",
     "valid": true
   },
@@ -4853,6 +4969,10 @@
   },
   {
     "text": "Enter a note before rejecting.",
+    "valid": true
+  },
+  {
+    "text": "Enter a note of 1 to 500 characters.",
     "valid": true
   },
   {
@@ -5208,6 +5328,10 @@
     "valid": true
   },
   {
+    "text": "Explore financial aid programmes and check the progress of applications.",
+    "valid": true
+  },
+  {
     "text": "Export",
     "valid": true
   },
@@ -5233,6 +5357,10 @@
   },
   {
     "text": "External examiner: {name}",
+    "valid": true
+  },
+  {
+    "text": "External sponsor",
     "valid": true
   },
   {
@@ -5348,6 +5476,10 @@
     "valid": true
   },
   {
+    "text": "Fee credit",
+    "valid": true
+  },
+  {
     "text": "Fee heads",
     "valid": true
   },
@@ -5437,6 +5569,10 @@
   },
   {
     "text": "Find a title, see which copies are on the shelf and follow your own borrowing.",
+    "valid": true
+  },
+  {
+    "text": "Find aid programmes and manage scholarship applications.",
     "valid": true
   },
   {
@@ -5644,6 +5780,10 @@
     "valid": true
   },
   {
+    "text": "Funded by the institution",
+    "valid": true
+  },
+  {
     "text": "Furniture",
     "valid": true
   },
@@ -5725,6 +5865,10 @@
   },
   {
     "text": "Goods receipts",
+    "valid": true
+  },
+  {
+    "text": "Government",
     "valid": true
   },
   {
@@ -5985,6 +6129,10 @@
   },
   {
     "text": "Hours",
+    "valid": true
+  },
+  {
+    "text": "Household size: {count}",
     "valid": true
   },
   {
@@ -7052,7 +7200,15 @@
     "valid": true
   },
   {
+    "text": "Low income",
+    "valid": true
+  },
+  {
     "text": "Low priority",
+    "valid": true
+  },
+  {
+    "text": "Lower-middle income",
     "valid": true
   },
   {
@@ -7432,6 +7588,10 @@
     "valid": true
   },
   {
+    "text": "Means tests",
+    "valid": true
+  },
+  {
     "text": "Measure: {measure}",
     "valid": true
   },
@@ -7561,6 +7721,10 @@
   },
   {
     "text": "Middle East (ME)",
+    "valid": true
+  },
+  {
+    "text": "Middle income",
     "valid": true
   },
   {
@@ -7717,6 +7881,10 @@
   },
   {
     "text": "Must be an https:// URL or a path starting with /.",
+    "valid": true
+  },
+  {
+    "text": "My applications",
     "valid": true
   },
   {
@@ -9080,6 +9248,10 @@
     "valid": true
   },
   {
+    "text": "Non-governmental organisation",
+    "valid": true
+  },
+  {
     "text": "Non-refundable",
     "valid": true
   },
@@ -9361,6 +9533,10 @@
   },
   {
     "text": "Offered",
+    "valid": true
+  },
+  {
+    "text": "Offered: {date}",
     "valid": true
   },
   {
@@ -10324,6 +10500,10 @@
     "valid": true
   },
   {
+    "text": "Posted",
+    "valid": true
+  },
+  {
     "text": "Posting date",
     "valid": true
   },
@@ -10385,6 +10565,10 @@
   },
   {
     "text": "Previous report",
+    "valid": true
+  },
+  {
+    "text": "Previously loaded aid information is available offline.",
     "valid": true
   },
   {
@@ -10469,6 +10653,14 @@
   },
   {
     "text": "Program outcomes",
+    "valid": true
+  },
+  {
+    "text": "Programme",
+    "valid": true
+  },
+  {
+    "text": "Programme unavailable",
     "valid": true
   },
   {
@@ -11212,6 +11404,10 @@
     "valid": true
   },
   {
+    "text": "Renewal checks",
+    "valid": true
+  },
+  {
     "text": "Reopen",
     "valid": true
   },
@@ -11273,6 +11469,10 @@
   },
   {
     "text": "Reported {date}",
+    "valid": true
+  },
+  {
+    "text": "Reporting period: {start} – {end}",
     "valid": true
   },
   {
@@ -11521,6 +11721,10 @@
   },
   {
     "text": "Review staff employment records, onboarding checklists, approved positions and recruitment.",
+    "valid": true
+  },
+  {
+    "text": "Review started.",
     "valid": true
   },
   {
@@ -11944,6 +12148,10 @@
     "valid": true
   },
   {
+    "text": "Scheduled for: {date}",
+    "valid": true
+  },
+  {
     "text": "Scheduled on: {date}",
     "valid": true
   },
@@ -11953,6 +12161,10 @@
   },
   {
     "text": "Scholarship",
+    "valid": true
+  },
+  {
+    "text": "Scholarships & aid",
     "valid": true
   },
   {
@@ -12572,6 +12784,14 @@
     "valid": true
   },
   {
+    "text": "Sponsor reports",
+    "valid": true
+  },
+  {
+    "text": "Sponsors",
+    "valid": true
+  },
+  {
     "text": "Sports",
     "valid": true
   },
@@ -12696,6 +12916,10 @@
     "valid": true
   },
   {
+    "text": "Start review",
+    "valid": true
+  },
+  {
     "text": "Start test",
     "valid": true
   },
@@ -12749,6 +12973,14 @@
   },
   {
     "text": "State, province or emirate",
+    "valid": true
+  },
+  {
+    "text": "Statement (optional)",
+    "valid": true
+  },
+  {
+    "text": "Statement: {text}",
     "valid": true
   },
   {
@@ -12944,6 +13176,10 @@
     "valid": true
   },
   {
+    "text": "Suggested programmes",
+    "valid": true
+  },
+  {
     "text": "Suggested quantity: {quantity}",
     "valid": true
   },
@@ -12956,7 +13192,15 @@
     "valid": true
   },
   {
+    "text": "Suggestion accepted.",
+    "valid": true
+  },
+  {
     "text": "Suggestion rejected",
+    "valid": true
+  },
+  {
+    "text": "Suggestion rejected.",
     "valid": true
   },
   {
@@ -13596,6 +13840,10 @@
     "valid": true
   },
   {
+    "text": "This aid record is no longer available.",
+    "valid": true
+  },
+  {
     "text": "This answer is already checked.",
     "valid": true
   },
@@ -13852,6 +14100,10 @@
     "valid": true
   },
   {
+    "text": "This request conflicts with an existing aid record. Refresh and check its status.",
+    "valid": true
+  },
+  {
     "text": "This request is closed.",
     "valid": true
   },
@@ -14057,6 +14309,10 @@
   },
   {
     "text": "Total debit",
+    "valid": true
+  },
+  {
+    "text": "Total disbursed: {amount}",
     "valid": true
   },
   {
@@ -14409,6 +14665,10 @@
   },
   {
     "text": "Uploading teaching files needs a connection.",
+    "valid": true
+  },
+  {
+    "text": "Upper income",
     "valid": true
   },
   {
@@ -15093,6 +15353,10 @@
   },
   {
     "text": "Withdraw request",
+    "valid": true
+  },
+  {
+    "text": "Withdraw this application?",
     "valid": true
   },
   {
@@ -18036,6 +18300,10 @@
     "valid": true
   },
   {
+    "text": "अधिक आय",
+    "valid": true
+  },
+  {
     "text": "अधिक लोड करने के लिए कनेक्ट करें",
     "valid": true
   },
@@ -19168,6 +19436,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत दर्ज करें",
     "valid": true
   },
@@ -19528,6 +19800,10 @@
     "valid": true
   },
   {
+    "text": "आपके पास यह बदलाव करने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आपके प्रमाण-पत्र",
     "valid": true
   },
@@ -19768,6 +20044,14 @@
     "valid": true
   },
   {
+    "text": "आर्थिक सहायता योजनाएँ देखें और आवेदनों की प्रगति जानें।",
+    "valid": true
+  },
+  {
+    "text": "आर्थिक स्थिति का आकलन",
+    "valid": true
+  },
+  {
     "text": "आवंटित कक्षों में पर्याप्त सीटें नहीं हैं।",
     "valid": true
   },
@@ -19840,6 +20124,22 @@
     "valid": true
   },
   {
+    "text": "आवेदन अवधि: {start} – {end}",
+    "valid": true
+  },
+  {
+    "text": "आवेदन अस्वीकृत किया गया।",
+    "valid": true
+  },
+  {
+    "text": "आवेदन करें",
+    "valid": true
+  },
+  {
+    "text": "आवेदन का मसौदा सहेजा गया।",
+    "valid": true
+  },
+  {
     "text": "आवेदन किया",
     "valid": true
   },
@@ -19848,11 +20148,31 @@
     "valid": true
   },
   {
+    "text": "आवेदन खुले हैं",
+    "valid": true
+  },
+  {
+    "text": "आवेदन जमा किया गया।",
+    "valid": true
+  },
+  {
     "text": "आवेदन तिथि {date}",
     "valid": true
   },
   {
+    "text": "आवेदन पर लिए गए निर्णय की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "आवेदन वापस लिया गया।",
+    "valid": true
+  },
+  {
     "text": "आवेदन वापस लें",
+    "valid": true
+  },
+  {
+    "text": "आवेदन स्वीकृत किया गया।",
     "valid": true
   },
   {
@@ -20800,6 +21120,10 @@
     "valid": true
   },
   {
+    "text": "एआई सुझाव — निर्णय व्यक्ति लेता है",
+    "valid": true
+  },
+  {
     "text": "एक अनिवार्य मान गायब है।",
     "valid": true
   },
@@ -21261,6 +21585,10 @@
   },
   {
     "text": "कम",
+    "valid": true
+  },
+  {
+    "text": "कम आय",
     "valid": true
   },
   {
@@ -21732,6 +22060,10 @@
     "valid": true
   },
   {
+    "text": "कुल भुगतान: {amount}",
+    "valid": true
+  },
+  {
     "text": "कुल संख्या और प्रत्येक विद्यार्थी का निर्णय देखने के लिए एक प्रक्रिया चुनें।",
     "valid": true
   },
@@ -21845,6 +22177,10 @@
   },
   {
     "text": "कॉपी या पेस्ट",
+    "valid": true
+  },
+  {
+    "text": "कॉर्पोरेट सामाजिक उत्तरदायित्व",
     "valid": true
   },
   {
@@ -22312,6 +22648,10 @@
     "valid": true
   },
   {
+    "text": "क्या यह आवेदन वापस लेना है?",
+    "valid": true
+  },
+  {
     "text": "क्या यह उत्पाद अभी स्टोर पर प्रकाशित करें?",
     "valid": true
   },
@@ -22688,6 +23028,10 @@
     "valid": true
   },
   {
+    "text": "गैर-सरकारी संगठन",
+    "valid": true
+  },
+  {
     "text": "गोपनीय — उत्तर केवल सर्वेक्षण स्वामी देखते हैं",
     "valid": true
   },
@@ -22964,6 +23308,10 @@
     "valid": true
   },
   {
+    "text": "छात्रवृत्ति और सहायता",
+    "valid": true
+  },
+  {
     "text": "छिपा — {min, number} से कम उत्तर",
     "valid": true
   },
@@ -23113,6 +23461,10 @@
   },
   {
     "text": "जमा करने का समय {time}",
+    "valid": true
+  },
+  {
+    "text": "जमा करने की तारीख: {date}",
     "valid": true
   },
   {
@@ -23884,7 +24236,15 @@
     "valid": true
   },
   {
+    "text": "दर्ज किया गया",
+    "valid": true
+  },
+  {
     "text": "दर्ज किया जा रहा है…",
+    "valid": true
+  },
+  {
+    "text": "दर्ज की गई जानकारी जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -23941,6 +24301,14 @@
   },
   {
     "text": "दस्तावेज़ संख्या",
+    "valid": true
+  },
+  {
+    "text": "दस्तावेज़: {count}",
+    "valid": true
+  },
+  {
+    "text": "दाता",
     "valid": true
   },
   {
@@ -24232,6 +24600,10 @@
     "valid": true
   },
   {
+    "text": "नवीनीकरण जाँच",
+    "valid": true
+  },
+  {
     "text": "नष्ट",
     "valid": true
   },
@@ -24324,6 +24696,10 @@
     "valid": true
   },
   {
+    "text": "निम्न-मध्यम आय",
+    "valid": true
+  },
+  {
     "text": "नियत तारीख: {date}",
     "valid": true
   },
@@ -24388,6 +24764,14 @@
     "valid": true
   },
   {
+    "text": "निर्णय का नोट (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "निर्णय का नोट: {text}",
+    "valid": true
+  },
+  {
     "text": "निर्णय की पुष्टि करें",
     "valid": true
   },
@@ -24401,6 +24785,10 @@
   },
   {
     "text": "निर्णय टिप्पणी: {note}",
+    "valid": true
+  },
+  {
+    "text": "निर्णय दर्ज किया गया: {date}",
     "valid": true
   },
   {
@@ -24425,6 +24813,10 @@
   },
   {
     "text": "निर्धारित",
+    "valid": true
+  },
+  {
+    "text": "निर्धारित तारीख: {date}",
     "valid": true
   },
   {
@@ -24732,6 +25124,10 @@
     "valid": true
   },
   {
+    "text": "परिवार के सदस्य: {count}",
+    "valid": true
+  },
+  {
     "text": "परिवार के साथ साझा",
     "valid": true
   },
@@ -24984,6 +25380,10 @@
     "valid": true
   },
   {
+    "text": "पहले लोड की गई सहायता की जानकारी ऑफ़लाइन उपलब्ध है।",
+    "valid": true
+  },
+  {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
     "valid": true
   },
@@ -25213,6 +25613,10 @@
   },
   {
     "text": "पाठ्यक्रमों पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "पात्रता सुझाव",
     "valid": true
   },
   {
@@ -26136,6 +26540,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्ताव की तारीख: {date}",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव दिया गया",
     "valid": true
   },
@@ -26153,6 +26561,10 @@
   },
   {
     "text": "प्रस्ताव वापस लें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्तावित",
     "valid": true
   },
   {
@@ -26237,6 +26649,14 @@
   },
   {
     "text": "प्रायोगिक",
+    "valid": true
+  },
+  {
+    "text": "प्रायोजक",
+    "valid": true
+  },
+  {
+    "text": "प्रायोजक रिपोर्ट",
     "valid": true
   },
   {
@@ -26692,6 +27112,10 @@
     "valid": true
   },
   {
+    "text": "बाहरी प्रायोजक",
+    "valid": true
+  },
+  {
     "text": "बिक्री में नहीं",
     "valid": true
   },
@@ -26773,6 +27197,10 @@
   },
   {
     "text": "बैंक भुगतान फ़ाइलें",
+    "valid": true
+  },
+  {
+    "text": "बैंक हस्तांतरण",
     "valid": true
   },
   {
@@ -27044,6 +27472,10 @@
     "valid": true
   },
   {
+    "text": "भुगतान वापस लिया गया",
+    "valid": true
+  },
+  {
     "text": "भुगतान वाला चालान चुनें",
     "valid": true
   },
@@ -27188,11 +27620,19 @@
     "valid": true
   },
   {
+    "text": "मध्यम आय",
+    "valid": true
+  },
+  {
     "text": "मरम्मत में",
     "valid": true
   },
   {
     "text": "मसौदा",
+    "valid": true
+  },
+  {
+    "text": "मसौदा शुरू करने के लिए योजना, विद्यार्थी और शैक्षणिक वर्ष चुनें।",
     "valid": true
   },
   {
@@ -27260,7 +27700,19 @@
     "valid": true
   },
   {
+    "text": "मानदंड पूरे नहीं हुए",
+    "valid": true
+  },
+  {
+    "text": "मानदंड पूरे हुए",
+    "valid": true
+  },
+  {
     "text": "मानदंड: {criteria}",
+    "valid": true
+  },
+  {
+    "text": "मानदंडों से छूट",
     "valid": true
   },
   {
@@ -27572,6 +28024,10 @@
     "valid": true
   },
   {
+    "text": "मेरे आवेदन",
+    "valid": true
+  },
+  {
     "text": "मैं इस प्रवेश पूछताछ के बारे में {institution} द्वारा मुझसे संपर्क किए जाने की सहमति देता/देती हूँ।",
     "valid": true
   },
@@ -27633,6 +28089,10 @@
   },
   {
     "text": "यह अनुमान क्यों",
+    "valid": true
+  },
+  {
+    "text": "यह अनुरोध किसी मौजूदा सहायता रिकॉर्ड से टकराता है। पृष्ठ ताज़ा करें और स्थिति देखें।",
     "valid": true
   },
   {
@@ -27940,6 +28400,10 @@
     "valid": true
   },
   {
+    "text": "यह सहायता रिकॉर्ड अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह सहेजा नहीं जा सका। फिर से प्रयास करें।",
     "valid": true
   },
@@ -27997,6 +28461,10 @@
   },
   {
     "text": "योजना 2,000 अक्षरों तक रखें।",
+    "valid": true
+  },
+  {
+    "text": "योजना उपलब्ध नहीं है",
     "valid": true
   },
   {
@@ -28181,6 +28649,10 @@
   },
   {
     "text": "रिपोर्ट कार्ड सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट की अवधि: {start} – {end}",
     "valid": true
   },
   {
@@ -28784,6 +29256,10 @@
     "valid": true
   },
   {
+    "text": "विवरण (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "विवरण छिपाएँ",
     "valid": true
   },
@@ -28801,6 +29277,10 @@
   },
   {
     "text": "विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "विवरण: {text}",
     "valid": true
   },
   {
@@ -29396,6 +29876,10 @@
     "valid": true
   },
   {
+    "text": "शुल्क में समायोजन",
+    "valid": true
+  },
+  {
     "text": "शुल्क योजनाएँ",
     "valid": true
   },
@@ -29780,6 +30264,10 @@
     "valid": true
   },
   {
+    "text": "संस्था",
+    "valid": true
+  },
+  {
     "text": "संस्था का सारा डेटा",
     "valid": true
   },
@@ -29793,6 +30281,10 @@
   },
   {
     "text": "संस्था की नीतियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "संस्था द्वारा वित्तपोषित",
     "valid": true
   },
   {
@@ -30053,6 +30545,10 @@
   },
   {
     "text": "सभी आयु",
+    "valid": true
+  },
+  {
+    "text": "सभी आवेदन",
     "valid": true
   },
   {
@@ -30364,6 +30860,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षा जारी है",
+    "valid": true
+  },
+  {
     "text": "समीक्षा टिप्पणी",
     "valid": true
   },
@@ -30381,6 +30881,14 @@
   },
   {
     "text": "समीक्षा लंबित",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा शुरू हो गई।",
     "valid": true
   },
   {
@@ -30441,6 +30949,10 @@
   },
   {
     "text": "समूह द्वारा लॉक",
+    "valid": true
+  },
+  {
+    "text": "सरकार",
     "valid": true
   },
   {
@@ -30536,11 +31048,19 @@
     "valid": true
   },
   {
+    "text": "सहायता भुगतान",
+    "valid": true
+  },
+  {
     "text": "सहायता योजना के भाग",
     "valid": true
   },
   {
     "text": "सहायता योजनाएँ",
+    "valid": true
+  },
+  {
+    "text": "सहायता योजनाएँ खोजें और छात्रवृत्ति आवेदनों का प्रबंधन करें।",
     "valid": true
   },
   {
@@ -30892,11 +31412,19 @@
     "valid": true
   },
   {
+    "text": "सुझाई गई योजनाएँ",
+    "valid": true
+  },
+  {
     "text": "सुझाई गई श्रेणी: {category}",
     "valid": true
   },
   {
     "text": "सुझाव अस्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "सुझाव अस्वीकृत किया गया।",
     "valid": true
   },
   {
@@ -30913,6 +31441,10 @@
   },
   {
     "text": "सुझाव स्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "सुझाव स्वीकार किया गया।",
     "valid": true
   },
   {
@@ -31436,6 +31968,18 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत सहायता",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत सहायता और प्रायोजक",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत सहायता की संख्या: {count}",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत: {date}",
     "valid": true
   },
@@ -31880,6 +32424,10 @@
     "valid": true
   },
   {
+    "text": "அதிக வருமானம்",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்ச மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -32064,6 +32612,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து விண்ணப்பங்களும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்துக் கற்பவர்களும்",
     "valid": true
   },
@@ -32188,11 +32740,23 @@
     "valid": true
   },
   {
+    "text": "அரசு",
+    "valid": true
+  },
+  {
+    "text": "அரசு சாரா அமைப்பு",
+    "valid": true
+  },
+  {
     "text": "அரை நாள்",
     "valid": true
   },
   {
     "text": "அறிக்கை தயாரிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைக் காலம்: {start} – {end}",
     "valid": true
   },
   {
@@ -32397,6 +32961,18 @@
   },
   {
     "text": "அளவுகோல்: {criteria}",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல்களிலிருந்து விலக்கு",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல்கள் பூர்த்தியாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல்கள் பூர்த்தியாகின",
     "valid": true
   },
   {
@@ -32821,6 +33397,10 @@
   },
   {
     "text": "ஆவணங்கள் எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஆவணங்கள்: {count}",
     "valid": true
   },
   {
@@ -33280,6 +33860,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிதியுதவிப் பதிவு இப்போது கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவனத்தின் {locale} மேலெழுதல்களை JSON கோப்பாகப் பதிவிறக்கவும்.",
     "valid": true
   },
@@ -33500,6 +34084,10 @@
     "valid": true
   },
   {
+    "text": "இந்த விண்ணப்பத்தைத் திரும்பப் பெறவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த விலைப்பட்டியலுக்கு மூன்று வழிப் பொருத்தம் இன்னும் கணக்கிடப்படவில்லை.",
     "valid": true
   },
@@ -33633,6 +34221,10 @@
   },
   {
     "text": "இந்தக் கொடிக்கு ஏற்கனவே முடிவெடுக்கப்பட்டது. புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கை ஏற்கெனவே உள்ள நிதியுதவிப் பதிவுடன் முரண்படுகிறது. பக்கத்தைப் புதுப்பித்து நிலையைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -35164,6 +35756,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிப்படுத்தவும்",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்து",
     "valid": true
   },
@@ -35233,6 +35829,10 @@
   },
   {
     "text": "உள்ளடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "உள்ளிட்ட தகவல்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -35568,6 +36168,10 @@
     "valid": true
   },
   {
+    "text": "எனது விண்ணப்பங்கள்",
+    "valid": true
+  },
+  {
     "text": "எனது விருப்பங்கள்",
     "valid": true
   },
@@ -35693,6 +36297,10 @@
   },
   {
     "text": "ஏற்கப்பட்டது: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கவும்",
     "valid": true
   },
   {
@@ -36108,6 +36716,10 @@
     "valid": true
   },
   {
+    "text": "ஓர் விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "கடந்த 7 நாட்களுக்குள் உள்ள நேரத்தை உள்ளிடவும், எதிர்காலம் வேண்டாம்.",
     "valid": true
   },
@@ -36213,6 +36825,10 @@
   },
   {
     "text": "கட்டண ரசீதைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வரவு",
     "valid": true
   },
   {
@@ -36716,6 +37332,10 @@
     "valid": true
   },
   {
+    "text": "கல்வி உதவித்தொகையும் நிதியுதவியும்",
+    "valid": true
+  },
+  {
     "text": "கல்வி நாட்காட்டி",
     "valid": true
   },
@@ -37192,7 +37812,15 @@
     "valid": true
   },
   {
+    "text": "கீழ் நடுத்தர வருமானம்",
+    "valid": true
+  },
+  {
     "text": "குடும்ப உறுப்பினர்",
+    "valid": true
+  },
+  {
+    "text": "குடும்ப உறுப்பினர்கள்: {count}",
     "valid": true
   },
   {
@@ -37421,6 +38049,10 @@
   },
   {
     "text": "குறைந்த முன்னுரிமை",
+    "valid": true
+  },
+  {
+    "text": "குறைந்த வருமானம்",
     "valid": true
   },
   {
@@ -38300,6 +38932,10 @@
     "valid": true
   },
   {
+    "text": "செயற்கை நுண்ணறிவுப் பரிந்துரை — ஒருவர் முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
     "text": "செயலற்றது",
     "valid": true
   },
@@ -38616,6 +39252,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்க இணையத்துடன் இணையவும்",
+    "valid": true
+  },
+  {
     "text": "சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -38929,6 +39569,10 @@
   },
   {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
+    "text": "தகுதிப் பொருத்தங்கள்",
     "valid": true
   },
   {
@@ -39356,7 +40000,15 @@
     "valid": true
   },
   {
+    "text": "திட்டமிட்ட நாள்: {date}",
+    "valid": true
+  },
+  {
     "text": "திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "திட்டம் கிடைக்கவில்லை",
     "valid": true
   },
   {
@@ -39449,6 +40101,10 @@
   },
   {
     "text": "திரும்பப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெறவும்",
     "valid": true
   },
   {
@@ -40144,6 +40800,10 @@
     "valid": true
   },
   {
+    "text": "நடுத்தர வருமானம்",
+    "valid": true
+  },
+  {
     "text": "நடுத்தரம்",
     "valid": true
   },
@@ -40165,6 +40825,10 @@
   },
   {
     "text": "நடைமுறைத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடையாளர்",
     "valid": true
   },
   {
@@ -40276,11 +40940,35 @@
     "valid": true
   },
   {
+    "text": "நிதி வழங்கல்கள்",
+    "valid": true
+  },
+  {
     "text": "நிதிப் புலங்கள்",
     "valid": true
   },
   {
+    "text": "நிதியளிப்போர்",
+    "valid": true
+  },
+  {
+    "text": "நிதியளிப்போர் அறிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "நிதியுதவி விண்ணப்பங்களைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "நிதியுதவித் திட்டங்களைக் கண்டறிந்து உதவித்தொகை விண்ணப்பங்களை நிர்வகிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிதியுதவித் திட்டங்களைப் பார்த்து விண்ணப்பங்களின் முன்னேற்றத்தை அறியவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிதியுதவித் திட்டங்கள்",
     "valid": true
   },
   {
@@ -40325,6 +41013,10 @@
   },
   {
     "text": "நிராகரிக்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிக்கவும்",
     "valid": true
   },
   {
@@ -40432,6 +41124,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவன சமூகப் பொறுப்பு",
+    "valid": true
+  },
+  {
     "text": "நிறுவன நேர மண்டலத்தைப் பயன்படுத்துகிறது ({timeZone})",
     "valid": true
   },
@@ -40505,6 +41201,10 @@
   },
   {
     "text": "நிறுவனம் எப்போதும் தொகுப்பு அமர்வைத் திருப்பித் தரும். தொடக்கத்துக்கு ஒரு நாளுக்குள் ரத்துசெய்யும் கற்பவருக்கு அது பயன்படுத்தியதாகவே கணக்கிடப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் நிதியளிக்கிறது",
     "valid": true
   },
   {
@@ -41656,6 +42356,10 @@
     "valid": true
   },
   {
+    "text": "பதிவிடப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பதிவிடவும்",
     "valid": true
   },
@@ -41968,7 +42672,19 @@
     "valid": true
   },
   {
+    "text": "பரிசீலனை தொடங்கியது.",
+    "valid": true
+  },
+  {
     "text": "பரிசீலனையில்",
+    "valid": true
+  },
+  {
+    "text": "பரிசீலனையில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "பரிசீலனையைத் தொடங்கவும்",
     "valid": true
   },
   {
@@ -41980,7 +42696,15 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரை ஏற்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரை நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரை நிராகரிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -41997,6 +42721,10 @@
   },
   {
     "text": "பரிந்துரைக்கப்பட்ட அளவு: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்பட்ட திட்டங்கள்",
     "valid": true
   },
   {
@@ -42584,6 +43312,10 @@
     "valid": true
   },
   {
+    "text": "புதுப்பித்தல் சரிபார்ப்புகள்",
+    "valid": true
+  },
+  {
     "text": "புதுப்பிப்புகள்",
     "valid": true
   },
@@ -42853,6 +43585,10 @@
   },
   {
     "text": "பொருந்துவது",
+    "valid": true
+  },
+  {
+    "text": "பொருளாதாரத் தகுதி மதிப்பீடுகள்",
     "valid": true
   },
   {
@@ -43684,6 +44420,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு பதிவான நாள்: {date}",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள்",
     "valid": true
   },
@@ -43704,7 +44444,15 @@
     "valid": true
   },
   {
+    "text": "முடிவுக் குறிப்பு (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "முடிவுக் குறிப்பு: {note}",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக் குறிப்பு: {text}",
     "valid": true
   },
   {
@@ -43901,6 +44649,10 @@
   },
   {
     "text": "முன்பு {price}",
+    "valid": true
+  },
+  {
+    "text": "முன்பு ஏற்றப்பட்ட நிதியுதவித் தகவல்கள் இணையமின்றியும் கிடைக்கும்.",
     "valid": true
   },
   {
@@ -44644,6 +45396,10 @@
     "valid": true
   },
   {
+    "text": "வரைவைத் தொடங்க திட்டம், கற்பவர் மற்றும் கல்வியாண்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "வலுவானது",
     "valid": true
   },
@@ -44720,6 +45476,14 @@
     "valid": true
   },
   {
+    "text": "வழங்க முன்வந்த நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "வழங்க முன்வரப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வழங்கக்கூடிய இடம்",
     "valid": true
   },
@@ -44741,6 +45505,18 @@
   },
   {
     "text": "வழங்கப்பட்ட ஆவணப் பட்டியலுக்குத் திரும்புக",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட உதவி",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட உதவிகள்: {count}",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட உதவியும் நிதியளிப்போரும்",
     "valid": true
   },
   {
@@ -44768,11 +45544,19 @@
     "valid": true
   },
   {
+    "text": "வழங்கல் திரும்பப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வழங்கிய தேதி {date}",
     "valid": true
   },
   {
     "text": "வழங்கிய நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "வழங்கிய மொத்தத் தொகை: {amount}",
     "valid": true
   },
   {
@@ -45112,6 +45896,14 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்ப வரைவு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பக் காலம்: {start} – {end}",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பங்கள்",
     "valid": true
   },
@@ -45164,6 +45956,10 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பத்திற்கு ஒப்புதல் அளிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பத்தைத் திரும்பப் பெறு",
     "valid": true
   },
@@ -45172,7 +45968,31 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பம் குறித்த முடிவை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் சமர்ப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் திரும்பப் பெறப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் நிராகரிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பிக்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பிக்கவும்",
     "valid": true
   },
   {
@@ -45328,6 +46148,14 @@
     "valid": true
   },
   {
+    "text": "விளக்கக் குறிப்பு (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "விளக்கக் குறிப்பு: {text}",
+    "valid": true
+  },
+  {
     "text": "விளக்கப்படங்கள்",
     "valid": true
   },
@@ -45376,6 +46204,10 @@
     "valid": true
   },
   {
+    "text": "விவரங்களைக் காண்க",
+    "valid": true
+  },
+  {
     "text": "விவரங்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -45409,6 +46241,10 @@
   },
   {
     "text": "வெற்றி",
+    "valid": true
+  },
+  {
+    "text": "வெளி நிதியளிப்பவர்",
     "valid": true
   },
   {

@@ -18683,6 +18683,430 @@
     "message": "Manage financial aid",
     "description": "Permission description: Manage aid programmes, applications and awards."
   },
+  "m87.nav.title": {
+    "message": "Scholarships & aid",
+    "description": "In the campus navigation or home tile: Scholarships & aid"
+  },
+  "m87.nav.summary": {
+    "message": "Find aid programmes and manage scholarship applications.",
+    "description": "In the campus navigation or home tile: Find aid programmes and manage scholarship applications."
+  },
+  "m87.page.intro": {
+    "message": "Explore financial aid programmes and check the progress of applications.",
+    "description": "In the Scholarships & aid page header: Explore financial aid programmes and check the progress of applications."
+  },
+  "m87.page.offline": {
+    "message": "Previously loaded aid information is available offline.",
+    "description": "In the Scholarships & aid page header: Previously loaded aid information is available offline."
+  },
+  "m87.tab.applications": {
+    "message": "Applications",
+    "description": "In the Scholarships & aid tab strip: Applications"
+  },
+  "m87.tab.awards": {
+    "message": "Awards & sponsors",
+    "description": "In the Scholarships & aid tab strip: Awards & sponsors"
+  },
+  "m87.programme.title": {
+    "message": "Aid programmes",
+    "description": "In the aid programme list or programme name fallback: Aid programmes"
+  },
+  "m87.programme.open": {
+    "message": "Open",
+    "description": "In the aid programme list or programme name fallback: Open"
+  },
+  "m87.programme.institutionSponsor": {
+    "message": "Funded by the institution",
+    "description": "In the aid programme list or programme name fallback: Funded by the institution"
+  },
+  "m87.programme.externalSponsor": {
+    "message": "External sponsor",
+    "description": "In the aid programme list or programme name fallback: External sponsor"
+  },
+  "m87.programme.unavailable": {
+    "message": "Programme unavailable",
+    "description": "In the aid programme list or programme name fallback: Programme unavailable"
+  },
+  "m87.programme.dates": {
+    "message": "Application window: {start} – {end}",
+    "description": "In the aid programme list or programme name fallback: Application window: {start} – {end}"
+  },
+  "m87.applications.all": {
+    "message": "All applications",
+    "description": "In the aid application list or expanded details: All applications"
+  },
+  "m87.applications.own": {
+    "message": "My applications",
+    "description": "In the aid application list or expanded details: My applications"
+  },
+  "m87.applications.status.draft": {
+    "message": "Draft",
+    "description": "In the aid application list or expanded details: Draft"
+  },
+  "m87.applications.status.submitted": {
+    "message": "Submitted",
+    "description": "In the aid application list or expanded details: Submitted"
+  },
+  "m87.applications.status.underReview": {
+    "message": "Under review",
+    "description": "In the aid application list or expanded details: Under review"
+  },
+  "m87.applications.status.approved": {
+    "message": "Approved",
+    "description": "In the aid application list or expanded details: Approved"
+  },
+  "m87.applications.status.rejected": {
+    "message": "Rejected",
+    "description": "In the aid application list or expanded details: Rejected"
+  },
+  "m87.applications.status.withdrawn": {
+    "message": "Withdrawn",
+    "description": "In the aid application list or expanded details: Withdrawn"
+  },
+  "m87.applications.submittedAt": {
+    "message": "Submitted: {date}",
+    "description": "In the aid application list or expanded details: Submitted: {date}"
+  },
+  "m87.applications.decidedAt": {
+    "message": "Decision recorded: {date}",
+    "description": "In the aid application list or expanded details: Decision recorded: {date}"
+  },
+  "m87.applications.details": {
+    "message": "View details",
+    "description": "In the aid application list or expanded details: View details"
+  },
+  "m87.applications.hide": {
+    "message": "Hide details",
+    "description": "In the aid application list or expanded details: Hide details"
+  },
+  "m87.applications.statement": {
+    "message": "Statement: {text}",
+    "description": "In the aid application list or expanded details: Statement: {text}"
+  },
+  "m87.applications.decisionNote": {
+    "message": "Decision note: {text}",
+    "description": "In the aid application list or expanded details: Decision note: {text}"
+  },
+  "m87.applications.documents": {
+    "message": "Documents: {count}",
+    "description": "In the aid application list or expanded details: Documents: {count}"
+  },
+  "m87.apply.title": {
+    "message": "Apply",
+    "description": "In the new application button or draft form: Apply"
+  },
+  "m87.apply.description": {
+    "message": "Choose a programme, learner and academic year to start a draft.",
+    "description": "In the new application button or draft form: Choose a programme, learner and academic year to start a draft."
+  },
+  "m87.apply.choose": {
+    "message": "Choose an option",
+    "description": "In the new application button or draft form: Choose an option"
+  },
+  "m87.apply.programme": {
+    "message": "Programme",
+    "description": "In the new application button or draft form: Programme"
+  },
+  "m87.apply.learner": {
+    "message": "Learner",
+    "description": "In the new application button or draft form: Learner"
+  },
+  "m87.apply.year": {
+    "message": "Academic year",
+    "description": "In the new application button or draft form: Academic year"
+  },
+  "m87.apply.statement": {
+    "message": "Statement (optional)",
+    "description": "In the new application button or draft form: Statement (optional)"
+  },
+  "m87.apply.save": {
+    "message": "Save draft",
+    "description": "In the new application button or draft form: Save draft"
+  },
+  "m87.action.submit": {
+    "message": "Submit",
+    "description": "In the aid write action, confirmation, or feedback: Submit"
+  },
+  "m87.action.withdraw": {
+    "message": "Withdraw",
+    "description": "In the aid write action, confirmation, or feedback: Withdraw"
+  },
+  "m87.action.withdrawConfirm": {
+    "message": "Withdraw this application?",
+    "description": "In the aid write action, confirmation, or feedback: Withdraw this application?"
+  },
+  "m87.action.confirm": {
+    "message": "Confirm",
+    "description": "In the aid write action, confirmation, or feedback: Confirm"
+  },
+  "m87.action.applied": {
+    "message": "Application draft saved.",
+    "description": "In the aid write action, confirmation, or feedback: Application draft saved."
+  },
+  "m87.action.submitted": {
+    "message": "Application submitted.",
+    "description": "In the aid write action, confirmation, or feedback: Application submitted."
+  },
+  "m87.action.withdrawn": {
+    "message": "Application withdrawn.",
+    "description": "In the aid write action, confirmation, or feedback: Application withdrawn."
+  },
+  "m87.action.reviewStarted": {
+    "message": "Review started.",
+    "description": "In the aid write action, confirmation, or feedback: Review started."
+  },
+  "m87.action.approved": {
+    "message": "Application approved.",
+    "description": "In the aid write action, confirmation, or feedback: Application approved."
+  },
+  "m87.action.rejected": {
+    "message": "Application rejected.",
+    "description": "In the aid write action, confirmation, or feedback: Application rejected."
+  },
+  "m87.action.offline": {
+    "message": "Connect to save",
+    "description": "In the aid write action, confirmation, or feedback: Connect to save"
+  },
+  "m87.action.conflict": {
+    "message": "This request conflicts with an existing aid record. Refresh and check its status.",
+    "description": "In the aid write action, confirmation, or feedback: This request conflicts with an existing aid record. Refresh and check its status."
+  },
+  "m87.action.invalid": {
+    "message": "Check the information entered and try again.",
+    "description": "In the aid write action, confirmation, or feedback: Check the information entered and try again."
+  },
+  "m87.action.notFound": {
+    "message": "This aid record is no longer available.",
+    "description": "In the aid write action, confirmation, or feedback: This aid record is no longer available."
+  },
+  "m87.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "In the aid write action, confirmation, or feedback: You do not have permission to make this change."
+  },
+  "m87.manage.review": {
+    "message": "Start review",
+    "description": "In the aid manager controls or application decision dialog: Start review"
+  },
+  "m87.manage.approve": {
+    "message": "Approve",
+    "description": "In the aid manager controls or application decision dialog: Approve"
+  },
+  "m87.manage.reject": {
+    "message": "Reject",
+    "description": "In the aid manager controls or application decision dialog: Reject"
+  },
+  "m87.manage.confirm": {
+    "message": "Confirm the application decision.",
+    "description": "In the aid manager controls or application decision dialog: Confirm the application decision."
+  },
+  "m87.manage.note": {
+    "message": "Decision note (optional)",
+    "description": "In the aid manager controls or application decision dialog: Decision note (optional)"
+  },
+  "m87.manage.noteRequired": {
+    "message": "Rejection note",
+    "description": "In the aid manager controls or application decision dialog: Rejection note"
+  },
+  "m87.manage.noteError": {
+    "message": "Enter a note of 1 to 500 characters.",
+    "description": "In the aid manager controls or application decision dialog: Enter a note of 1 to 500 characters."
+  },
+  "m87.means.title": {
+    "message": "Means tests",
+    "description": "In the manager's means test section: Means tests"
+  },
+  "m87.means.household": {
+    "message": "Household size: {count}",
+    "description": "In the manager's means test section: Household size: {count}"
+  },
+  "m87.means.band.low": {
+    "message": "Low income",
+    "description": "In the manager's means test section: Low income"
+  },
+  "m87.means.band.lowerMiddle": {
+    "message": "Lower-middle income",
+    "description": "In the manager's means test section: Lower-middle income"
+  },
+  "m87.means.band.middle": {
+    "message": "Middle income",
+    "description": "In the manager's means test section: Middle income"
+  },
+  "m87.means.band.upper": {
+    "message": "Upper income",
+    "description": "In the manager's means test section: Upper income"
+  },
+  "m87.match.title": {
+    "message": "Eligibility matches",
+    "description": "In the manager's AI eligibility suggestion card: Eligibility matches"
+  },
+  "m87.match.ai": {
+    "message": "AI suggestion — a person decides",
+    "description": "In the manager's AI eligibility suggestion card: AI suggestion — a person decides"
+  },
+  "m87.match.programmes": {
+    "message": "Suggested programmes",
+    "description": "In the manager's AI eligibility suggestion card: Suggested programmes"
+  },
+  "m87.match.reasons": {
+    "message": "Reasons for the suggestion",
+    "description": "In the manager's AI eligibility suggestion card: Reasons for the suggestion"
+  },
+  "m87.match.status.pending": {
+    "message": "Pending",
+    "description": "In the manager's AI eligibility suggestion card: Pending"
+  },
+  "m87.match.status.accepted": {
+    "message": "Accepted",
+    "description": "In the manager's AI eligibility suggestion card: Accepted"
+  },
+  "m87.match.status.rejected": {
+    "message": "Rejected",
+    "description": "In the manager's AI eligibility suggestion card: Rejected"
+  },
+  "m87.match.accept": {
+    "message": "Accept",
+    "description": "In the manager's AI eligibility suggestion card: Accept"
+  },
+  "m87.match.acceptedNotice": {
+    "message": "Suggestion accepted.",
+    "description": "In the manager's AI eligibility suggestion card: Suggestion accepted."
+  },
+  "m87.match.rejectedNotice": {
+    "message": "Suggestion rejected.",
+    "description": "In the manager's AI eligibility suggestion card: Suggestion rejected."
+  },
+  "m87.sponsors.title": {
+    "message": "Sponsors",
+    "description": "In the aid sponsor list: Sponsors"
+  },
+  "m87.sponsors.kind.government": {
+    "message": "Government",
+    "description": "In the aid sponsor list: Government"
+  },
+  "m87.sponsors.kind.csr": {
+    "message": "Corporate social responsibility",
+    "description": "In the aid sponsor list: Corporate social responsibility"
+  },
+  "m87.sponsors.kind.ngo": {
+    "message": "Non-governmental organisation",
+    "description": "In the aid sponsor list: Non-governmental organisation"
+  },
+  "m87.sponsors.kind.donor": {
+    "message": "Donor",
+    "description": "In the aid sponsor list: Donor"
+  },
+  "m87.sponsors.kind.institution": {
+    "message": "Institution",
+    "description": "In the aid sponsor list: Institution"
+  },
+  "m87.awards.title": {
+    "message": "Awards",
+    "description": "In the aid award list: Awards"
+  },
+  "m87.awards.status.offered": {
+    "message": "Offered",
+    "description": "In the aid award list: Offered"
+  },
+  "m87.awards.status.accepted": {
+    "message": "Accepted",
+    "description": "In the aid award list: Accepted"
+  },
+  "m87.awards.status.declined": {
+    "message": "Declined",
+    "description": "In the aid award list: Declined"
+  },
+  "m87.awards.status.active": {
+    "message": "Active",
+    "description": "In the aid award list: Active"
+  },
+  "m87.awards.status.suspended": {
+    "message": "Suspended",
+    "description": "In the aid award list: Suspended"
+  },
+  "m87.awards.status.ended": {
+    "message": "Ended",
+    "description": "In the aid award list: Ended"
+  },
+  "m87.awards.offeredAt": {
+    "message": "Offered: {date}",
+    "description": "In the aid award list: Offered: {date}"
+  },
+  "m87.renewals.title": {
+    "message": "Renewal checks",
+    "description": "In the award renewal check list: Renewal checks"
+  },
+  "m87.renewals.status.pending": {
+    "message": "Pending",
+    "description": "In the award renewal check list: Pending"
+  },
+  "m87.renewals.status.met": {
+    "message": "Criteria met",
+    "description": "In the award renewal check list: Criteria met"
+  },
+  "m87.renewals.status.notMet": {
+    "message": "Criteria not met",
+    "description": "In the award renewal check list: Criteria not met"
+  },
+  "m87.renewals.status.waived": {
+    "message": "Criteria waived",
+    "description": "In the award renewal check list: Criteria waived"
+  },
+  "m87.disbursements.title": {
+    "message": "Disbursements",
+    "description": "In the aid disbursement list: Disbursements"
+  },
+  "m87.disbursements.status.scheduled": {
+    "message": "Scheduled",
+    "description": "In the aid disbursement list: Scheduled"
+  },
+  "m87.disbursements.status.posted": {
+    "message": "Posted",
+    "description": "In the aid disbursement list: Posted"
+  },
+  "m87.disbursements.status.reversed": {
+    "message": "Reversed",
+    "description": "In the aid disbursement list: Reversed"
+  },
+  "m87.disbursements.method.feeCredit": {
+    "message": "Fee credit",
+    "description": "In the aid disbursement list: Fee credit"
+  },
+  "m87.disbursements.method.bankTransfer": {
+    "message": "Bank transfer",
+    "description": "In the aid disbursement list: Bank transfer"
+  },
+  "m87.disbursements.method.cheque": {
+    "message": "Cheque",
+    "description": "In the aid disbursement list: Cheque"
+  },
+  "m87.disbursements.scheduledOn": {
+    "message": "Scheduled for: {date}",
+    "description": "In the aid disbursement list: Scheduled for: {date}"
+  },
+  "m87.reports.title": {
+    "message": "Sponsor reports",
+    "description": "In the sponsor report summary list: Sponsor reports"
+  },
+  "m87.reports.status.draft": {
+    "message": "Draft",
+    "description": "In the sponsor report summary list: Draft"
+  },
+  "m87.reports.status.shared": {
+    "message": "Shared",
+    "description": "In the sponsor report summary list: Shared"
+  },
+  "m87.reports.period": {
+    "message": "Reporting period: {start} – {end}",
+    "description": "In the sponsor report summary list: Reporting period: {start} – {end}"
+  },
+  "m87.reports.awardCount": {
+    "message": "Awards: {count}",
+    "description": "In the sponsor report summary list: Awards: {count}"
+  },
+  "m87.reports.disbursed": {
+    "message": "Total disbursed: {amount}",
+    "description": "In the sponsor report summary list: Total disbursed: {amount}"
+  },
   "m88.permission.archiveRead": {
     "message": "View archived records",
     "description": "Permission description: View records stored in the institutional archive."
