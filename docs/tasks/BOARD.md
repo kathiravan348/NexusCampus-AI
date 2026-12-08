@@ -4,7 +4,7 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Next builder:** Codex (D144 turns; D170: Gemini builds from its weekly reserve until 2026-12-13)
+**Next builder:** Gemini (D144 turns; D170: Gemini builds from its weekly reserve until 2026-12-13)
 **Current stage:** Stage 5 — People, finance & operations, design (D140, approved D141): [`stage-5/BOARD.md`](stage-5/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
