@@ -44,13 +44,7 @@ function PdCatalogue() {
   );
 }
 
-export function DevelopmentTab({
-  profileId,
-  canReadPd,
-}: {
-  readonly profileId: string | null;
-  readonly canReadPd: boolean;
-}) {
+function Certifications({ profileId }: { readonly profileId: string | null }) {
   const t = useText();
   const date = useCalendarDate();
   const { timeZone } = useRuntime();
@@ -61,46 +55,65 @@ export function DevelopmentTab({
   const soonDate = soon.toISOString().slice(0, 10);
 
   return (
+    <section className="space-y-3">
+      <h2 className="text-section-title font-semibold text-text-primary">
+        {t("m50.certifications.title")}
+      </h2>
+      {!certifications.data || readFailed(certifications) ? (
+        <TimeQueryState query={certifications} />
+      ) : certifications.data.items.length === 0 ? (
+        <EmptyState title={t("m50.certifications.empty")} />
+      ) : (
+        <ul aria-label={t("m50.certifications.title")} className="space-y-3">
+          {certifications.data.items.map((certification) => {
+            const expiry = certification.expiresOn;
+            return (
+              <li
+                key={certification.id}
+                className="space-y-2 rounded-lg border border-border-default bg-bg-surface p-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h3 className="break-words font-semibold text-text-primary">
+                    {certification.name}
+                  </h3>
+                  {expiry && expiry >= today && expiry <= soonDate && (
+                    <Badge tone="warning">{t("m50.certifications.expiresSoon")}</Badge>
+                  )}
+                </div>
+                <div className="space-y-1 text-body-sm text-text-secondary">
+                  <p className="break-words">
+                    {t("m50.certifications.issuer", { name: certification.issuer })}
+                  </p>
+                  <p>{t("m50.certifications.issued", { date: date(certification.issuedOn) })}</p>
+                  {expiry && <p>{t("m50.certifications.expires", { date: date(expiry) })}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export function DevelopmentTab({
+  profileId,
+  canReadPd,
+  needsDirectory,
+}: {
+  readonly profileId: string | null;
+  readonly canReadPd: boolean;
+  readonly needsDirectory: boolean;
+}) {
+  const t = useText();
+  return (
     <div className="space-y-6">
       {canReadPd && <PdCatalogue />}
-      <section className="space-y-3">
-        <h2 className="text-section-title font-semibold text-text-primary">
-          {t("m50.certifications.title")}
-        </h2>
-        {!certifications.data || readFailed(certifications) ? (
-          <TimeQueryState query={certifications} />
-        ) : certifications.data.items.length === 0 ? (
-          <EmptyState title={t("m50.certifications.empty")} />
-        ) : (
-          <ul aria-label={t("m50.certifications.title")} className="space-y-3">
-            {certifications.data.items.map((certification) => {
-              const expiry = certification.expiresOn;
-              return (
-                <li
-                  key={certification.id}
-                  className="space-y-2 rounded-lg border border-border-default bg-bg-surface p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="break-words font-semibold text-text-primary">
-                      {certification.name}
-                    </h3>
-                    {expiry && expiry >= today && expiry <= soonDate && (
-                      <Badge tone="warning">{t("m50.certifications.expiresSoon")}</Badge>
-                    )}
-                  </div>
-                  <div className="space-y-1 text-body-sm text-text-secondary">
-                    <p className="break-words">
-                      {t("m50.certifications.issuer", { name: certification.issuer })}
-                    </p>
-                    <p>{t("m50.certifications.issued", { date: date(certification.issuedOn) })}</p>
-                    {expiry && <p>{t("m50.certifications.expires", { date: date(expiry) })}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+      {needsDirectory ? (
+        <p className="text-body-sm text-text-secondary">{t("m50.certifications.needsDirectory")}</p>
+      ) : (
+        <Certifications profileId={profileId} />
+      )}
     </div>
   );
 }

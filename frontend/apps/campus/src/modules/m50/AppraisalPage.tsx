@@ -1,5 +1,5 @@
 import { getDirection, useText } from "@nexus/i18n";
-import { useMe, useStaffEmployments } from "@nexus/services";
+import { useAppraisalReviews, useMe, useStaffEmployments, useStaffGoals } from "@nexus/services";
 import { EmptyState, Select, Tabs } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -13,39 +13,65 @@ import { ReviewsTab } from "./ReviewsTab";
 
 interface SelectedStaff {
   readonly id: string;
-  readonly staffProfileId: string;
+  readonly staffProfileId: string | null;
 }
 
-function AppraisalStaffPicker({
-  value,
-  onChange,
-}: {
+interface StaffPickerProps {
   readonly value: string | null;
   readonly onChange: (staff: SelectedStaff | null) => void;
-}) {
+}
+
+function StaffSelect({
+  value,
+  onChange,
+  staff,
+}: StaffPickerProps & { readonly staff: readonly SelectedStaff[] }) {
   const t = useText();
-  const employments = useStaffEmployments();
   const staffName = useM49StaffName();
+  const unknownStaff = t("m49.staff.unknown");
 
-  if (!employments.data || readFailed(employments)) return <TimeQueryState query={employments} />;
-
-  const staff = employments.data.items;
   return (
     <Select
       label={t("m50.picker.label")}
       value={value ?? ""}
       onChange={(event) => onChange(staff.find((row) => row.id === event.target.value) ?? null)}
       options={[
-        { value: "", label: t("m50.picker.all") },
-        ...staff.map((row, index) => ({
-          value: row.id,
-          label: staffName(row.staffProfileId, index),
-        })),
+        { value: "", label: t("m50.picker.prompt") },
+        ...staff.map((row, index) => {
+          const name = staffName(row.staffProfileId ?? row.id);
+          return {
+            value: row.id,
+            label: name === unknownStaff ? t("m50.picker.numbered", { number: index + 1 }) : name,
+          };
+        }),
       ]}
       className="min-h-11"
       containerClassName="max-w-sm"
     />
   );
+}
+
+function DirectoryStaffPicker(props: StaffPickerProps) {
+  const employments = useStaffEmployments();
+  if (!employments.data || readFailed(employments)) return <TimeQueryState query={employments} />;
+  return <StaffSelect {...props} staff={employments.data.items} />;
+}
+
+function AppraisalStaffPicker(props: StaffPickerProps) {
+  const online = useOnline();
+  const goals = useStaffGoals();
+  const reviews = useAppraisalReviews();
+  const goalRows = readFailed(goals) ? [] : (goals.data?.items ?? []);
+  const reviewRows = readFailed(reviews) ? [] : (reviews.data?.items ?? []);
+  const ids = new Set([...goalRows, ...reviewRows].map((row) => row.staffEmploymentId));
+
+  if (ids.size === 0) {
+    if (!goals.data || readFailed(goals)) return <TimeQueryState query={goals} />;
+    if (online && (!reviews.data || readFailed(reviews))) return <TimeQueryState query={reviews} />;
+  }
+
+  const staff = [...ids].sort().map((id) => ({ id, staffProfileId: null }));
+  return <StaffSelect {...props} staff={staff} />;
 }
 
 export function AppraisalPage() {
@@ -61,14 +87,30 @@ export function AppraisalPage() {
   const permissions = me.data.permissions;
   const manager = permissions.includes("m50.appraisal.manage");
   // The staff directory links the employment and profile IDs used by the appraisal endpoints.
-  const canPickStaff = manager && permissions.includes("m47.staff.read");
-  const staff = canPickStaff ? selectedStaff : null;
+  const canReadDirectory = manager && permissions.includes("m47.staff.read");
+  const staff =
+    manager && selectedStaff && (selectedStaff.staffProfileId !== null) === canReadDirectory
+      ? selectedStaff
+      : null;
   const ownProfileId =
     me.data.roleProfiles.find(
       (profile) => profile.kind === "staff" && profile.personId === me.data.person.id,
     )?.id ?? null;
   const employmentId = staff?.id ?? null;
   const profileId = staff?.staffProfileId ?? null;
+  const needsDirectory = manager && !canReadDirectory;
+  const pickStaff = manager && !staff ? <EmptyState title={t("m50.picker.prompt")} /> : null;
+  const observations = !online ? (
+    <EmptyState title={t("m50.offline.connect")} />
+  ) : needsDirectory ? (
+    <EmptyState title={t("m50.observations.needsDirectory")} />
+  ) : (
+    <ObservationsTab
+      key={profileId}
+      manager={manager}
+      profileId={manager ? profileId : ownProfileId}
+    />
+  );
 
   return (
     <div className="min-w-0 space-y-4">
@@ -81,7 +123,11 @@ export function AppraisalPage() {
           {t("m50.offline.note")}
         </p>
       )}
-      {canPickStaff && <AppraisalStaffPicker value={employmentId} onChange={setSelectedStaff} />}
+      {canReadDirectory ? (
+        <DirectoryStaffPicker value={employmentId} onChange={setSelectedStaff} />
+      ) : manager ? (
+        <AppraisalStaffPicker value={employmentId} onChange={setSelectedStaff} />
+      ) : null}
       <Tabs
         ariaLabel={t("m50.page.tabs")}
         className="[&_[role=tab]]:min-h-11 [&_[role=tab]]:min-w-11"
@@ -92,25 +138,17 @@ export function AppraisalPage() {
           {
             value: "goals",
             label: t("m50.tab.goals"),
-            content: <GoalsTab employmentId={employmentId} />,
+            content: pickStaff ?? <GoalsTab employmentId={employmentId} />,
           },
           {
             value: "observations",
             label: t("m50.tab.observations"),
-            content: online ? (
-              <ObservationsTab
-                key={profileId}
-                manager={manager}
-                profileId={manager ? profileId : ownProfileId}
-              />
-            ) : (
-              <EmptyState title={t("m50.offline.connect")} />
-            ),
+            content: pickStaff ?? observations,
           },
           {
             value: "reviews",
             label: t("m50.tab.reviews"),
-            content: (
+            content: pickStaff ?? (
               <ReviewsTab
                 key={`${employmentId}-${online}`}
                 employmentId={employmentId}
@@ -122,10 +160,11 @@ export function AppraisalPage() {
           {
             value: "development",
             label: t("m50.tab.development"),
-            content: (
+            content: pickStaff ?? (
               <DevelopmentTab
                 profileId={profileId}
                 canReadPd={permissions.includes("m50.pd.read")}
+                needsDirectory={needsDirectory}
               />
             ),
           },

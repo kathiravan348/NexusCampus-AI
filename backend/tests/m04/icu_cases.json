@@ -9092,6 +9092,10 @@
     "valid": true
   },
   {
+    "text": "Pick a staff member",
+    "valid": true
+  },
+  {
     "text": "Pick an institution and a role. This prototype uses fictional demo data and needs no password.",
     "valid": true
   },
@@ -11256,6 +11260,14 @@
     "valid": true
   },
   {
+    "text": "Staff directory access is required to see certifications.",
+    "valid": true
+  },
+  {
+    "text": "Staff directory access is required to see observations.",
+    "valid": true
+  },
+  {
     "text": "Staff employment records",
     "valid": true
   },
@@ -11297,6 +11309,10 @@
   },
   {
     "text": "Staff survey",
+    "valid": true
+  },
+  {
+    "text": "Staff {number, number}",
     "valid": true
   },
   {
@@ -17112,6 +17128,10 @@
     "valid": true
   },
   {
+    "text": "अवलोकन देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
+    "valid": true
+  },
+  {
     "text": "अवलोकनकर्ता: {name}",
     "valid": true
   },
@@ -19052,6 +19072,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी {number, number}",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी {number}",
     "valid": true
   },
@@ -19313,6 +19337,10 @@
   },
   {
     "text": "किसने स्वीकृत किया",
+    "valid": true
+  },
+  {
+    "text": "किसी कर्मचारी को चुनें",
     "valid": true
   },
   {
@@ -23169,6 +23197,10 @@
   },
   {
     "text": "प्रमाणपत्र जारी",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
     "valid": true
   },
   {
@@ -31972,6 +32004,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பணியாளரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஒரு பரிந்துரையைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -32749,6 +32785,10 @@
   },
   {
     "text": "கவனிப்பு விவரம்",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்புகளைப் பார்க்கப் பணியாளர் அடைவுக்கான அணுகல் தேவை.",
     "valid": true
   },
   {
@@ -33821,6 +33861,10 @@
   },
   {
     "text": "சான்றிதழ் அல்லது பதக்கத்தில் அச்சிடப்பட்ட குறியீட்டை உள்ளிடுங்கள். பதிலில் சான்று, நிறுவனம், தேதிகள் மட்டுமே தெரியும் — அதை வைத்திருப்பவர் ஒருபோதும் தெரியமாட்டார்.",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ்களைப் பார்க்கப் பணியாளர் அடைவுக்கான அணுகல் தேவை.",
     "valid": true
   },
   {
@@ -36753,6 +36797,10 @@
   },
   {
     "text": "பணியாளர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் {number, number}",
     "valid": true
   },
   {

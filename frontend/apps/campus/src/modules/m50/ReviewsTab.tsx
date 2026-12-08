@@ -115,7 +115,10 @@ export function ReviewsTab({
                         {t(expanded ? "m50.details.hide" : "m50.details.view")}
                       </Button>
                       {expanded && (
-                        <div id={detailId} className="space-y-3 border-t border-border-default pt-3">
+                        <div
+                          id={detailId}
+                          className="space-y-3 border-t border-border-default pt-3"
+                        >
                           <h3 className="text-body-sm font-semibold text-text-primary">
                             {t("m50.reviews.details")}
                           </h3>
@@ -130,7 +133,9 @@ export function ReviewsTab({
                                 </dd>
                               </div>
                               <div>
-                                <dt className="font-semibold">{t("m50.reviews.managerComments")}</dt>
+                                <dt className="font-semibold">
+                                  {t("m50.reviews.managerComments")}
+                                </dt>
                                 <dd className="whitespace-pre-wrap break-words">
                                   {detail.data.managerComments ?? t("m50.details.noComments")}
                                 </dd>

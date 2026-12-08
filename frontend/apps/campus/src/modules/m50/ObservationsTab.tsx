@@ -1,5 +1,9 @@
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useAppraisalAiSuggestions, useStaffObservation, useStaffObservations } from "@nexus/services";
+import {
+  useAppraisalAiSuggestions,
+  useStaffObservation,
+  useStaffObservations,
+} from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -63,16 +67,15 @@ export function ObservationsTab({
   const detailId = useId();
   const observations = useStaffObservations();
   const rows =
-    observations.data?.items.filter((row) =>
-      manager
-        ? profileId === null || row.observedStaffProfileId === profileId
-        : row.observedStaffProfileId === profileId && row.status !== "draft",
+    observations.data?.items.filter(
+      (row) => row.observedStaffProfileId === profileId && (manager || row.status !== "draft"),
     ) ?? [];
   const detail = useStaffObservation(
     rows.some((row) => row.id === selectedId) && !readFailed(observations) ? selectedId : null,
   );
 
-  if (!observations.data || readFailed(observations)) return <TimeQueryState query={observations} />;
+  if (!observations.data || readFailed(observations))
+    return <TimeQueryState query={observations} />;
   if (rows.length === 0) return <EmptyState title={t("m50.observations.empty")} />;
 
   return (
@@ -94,7 +97,9 @@ export function ObservationsTab({
               })}
             </p>
             <p className="break-words text-body-sm text-text-secondary">
-              {t("m50.observations.observer", { name: staffName(row.observerStaffProfileId, index) })}
+              {t("m50.observations.observer", {
+                name: staffName(row.observerStaffProfileId, index),
+              })}
             </p>
             {row.ratings.length > 0 && (
               <dl className="space-y-1 text-body-sm text-text-secondary">

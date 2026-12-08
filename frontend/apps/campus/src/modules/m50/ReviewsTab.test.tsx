@@ -16,6 +16,9 @@ describe("ReviewsTab (M50)", () => {
     const db = freshDb();
     const route = "/people/appraisal";
     const initial = renderApp(route, { as: admin, modules: MODULES, db });
+    fireEvent.change(await screen.findByRole("combobox", { name: "Staff member" }), {
+      target: { value: review.staffEmploymentId },
+    });
     fireEvent.mouseDown(await screen.findByRole("tab", { name: "Reviews" }));
     fireEvent.click(await screen.findByRole("button", { name: "View details" }));
     expect(await screen.findByText(review.managerComments!)).toBeInTheDocument();
@@ -28,7 +31,9 @@ describe("ReviewsTab (M50)", () => {
           PERSIST_CACHE_KEY,
         );
         expect(
-          cached?.data.clientState.queries.some((query) => query.queryKey.includes("appraisal-cycles")),
+          cached?.data.clientState.queries.some((query) =>
+            query.queryKey.includes("appraisal-cycles"),
+          ),
         ).toBe(true);
       },
       { timeout: 5000 },
@@ -45,12 +50,17 @@ describe("ReviewsTab (M50)", () => {
 
       initial.unmount();
       renderApp(route, { as: admin, modules: MODULES, db });
+      fireEvent.change(await screen.findByRole("combobox", { name: "Staff member" }), {
+        target: { value: review.staffEmploymentId },
+      });
       fireEvent.mouseDown(await screen.findByRole("tab", { name: "Reviews" }));
       expect(await screen.findByText("Connect to see this")).toBeInTheDocument();
       expect(await screen.findByRole("heading", { name: cycle.name })).toBeInTheDocument();
       expect(screen.queryByRole("list", { name: "Reviews" })).not.toBeInTheDocument();
       expect(
-        screen.getByText("You are offline. Previously loaded information is available where saved."),
+        screen.getByText(
+          "You are offline. Previously loaded information is available where saved.",
+        ),
       ).toBeInTheDocument();
 
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Observations" }));

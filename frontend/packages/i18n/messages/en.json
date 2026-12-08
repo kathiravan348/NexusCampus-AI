@@ -16515,6 +16515,22 @@
     "message": "Rejected",
     "description": "A person rejected the AI suggestion."
   },
+  "m50.picker.prompt": {
+    "message": "Pick a staff member",
+    "description": "Placeholder for the appraisal staff selector and empty state before a manager selects someone."
+  },
+  "m50.observations.needsDirectory": {
+    "message": "Staff directory access is required to see observations.",
+    "description": "Observations tab empty state for an appraisal manager without staff directory access."
+  },
+  "m50.certifications.needsDirectory": {
+    "message": "Staff directory access is required to see certifications.",
+    "description": "Development tab note for an appraisal manager without staff directory access."
+  },
+  "m50.picker.numbered": {
+    "message": "Staff {number, number}",
+    "description": "Numbered option for an appraisal staff member whose name is unavailable."
+  },
   "m51.permission.coverRead": {
     "message": "View substitute assignments",
     "description": "Permission description: View substitute assignments and the cover log."

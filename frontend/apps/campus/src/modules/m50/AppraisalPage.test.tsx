@@ -11,7 +11,9 @@ const aiLabel = "AI suggestion — a person decides";
 
 describe("AppraisalPage (M50)", () => {
   it("shows only a Riverside teacher's own goals, shared observations, reviews and certifications", async () => {
-    const ownGoal = mockDb.staffGoals.find((row) => row.staffEmploymentId === STAFF_EMPLOYMENT.rvTom)!;
+    const ownGoal = mockDb.staffGoals.find(
+      (row) => row.staffEmploymentId === STAFF_EMPLOYMENT.rvTom,
+    )!;
     const anotherGoal = mockDb.staffGoals.find(
       (row) => row.tenantId === tenant && row.staffEmploymentId !== ownGoal.staffEmploymentId,
     )!;
@@ -53,7 +55,9 @@ describe("AppraisalPage (M50)", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Appraisal & development" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("note")).toHaveTextContent("Demo data. Nothing on this screen is real.");
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "Demo data. Nothing on this screen is real.",
+    );
     expect(screen.queryByLabelText("Staff member")).not.toBeInTheDocument();
     expect(await screen.findByText(ownGoal.title)).toBeInTheDocument();
     expect(screen.queryByText(anotherGoal.title)).not.toBeInTheDocument();
@@ -112,7 +116,10 @@ describe("AppraisalPage (M50)", () => {
     });
     const { router } = renderApp(route, { as: persona(tenant, "admin"), modules: MODULES });
     const picker = await screen.findByRole("combobox", { name: "Staff member" });
-    expect(within(picker).getByRole("option", { selected: true })).toHaveTextContent("All staff");
+    expect(within(picker).getByRole("option", { selected: true })).toHaveTextContent(
+      "Pick a staff member",
+    );
+    expect(screen.queryByRole("list", { name: "Goals" })).not.toBeInTheDocument();
     fireEvent.change(picker, { target: { value: STAFF_EMPLOYMENT.rvTom } });
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Reviews" }));
@@ -137,6 +144,58 @@ describe("AppraisalPage (M50)", () => {
     expect(router.state.location.pathname).toBe(route);
     expect(router.state.location.search).toBe("");
     expect(document.title).not.toContain(suggestion.text);
+  });
+
+  it("lets a manager without directory access pick staff from appraisal records", async () => {
+    for (const [index, role] of mockDb.roles.entries()) {
+      if (role.tenantId === tenant) {
+        mockDb.roles[index] = {
+          ...role,
+          permissions: role.permissions.filter((permission) => permission !== "m47.staff.read"),
+        };
+      }
+    }
+    const goal = mockDb.staffGoals.find((row) => row.staffEmploymentId === STAFF_EMPLOYMENT.rvTom)!;
+    const anotherGoal = mockDb.staffGoals.find(
+      (row) => row.tenantId === tenant && row.staffEmploymentId !== goal.staffEmploymentId,
+    )!;
+
+    renderApp(route, { as: persona(tenant, "admin"), modules: MODULES });
+    const picker = await screen.findByRole("combobox", { name: "Staff member" });
+    const choices = await within(picker).findAllByRole<HTMLOptionElement>("option", {
+      name: /^Staff \d+$/,
+    });
+    expect(choices.filter((choice) => choice.value === goal.staffEmploymentId)).toHaveLength(1);
+    expect(choices.some((choice) => choice.value === anotherGoal.staffEmploymentId)).toBe(true);
+    expect(picker).toHaveValue("");
+    expect(screen.getByText("Pick a staff member", { selector: ":not(option)" })).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Goals" })).not.toBeInTheDocument();
+
+    fireEvent.change(picker, { target: { value: goal.staffEmploymentId } });
+    expect(await screen.findByText(goal.title)).toBeInTheDocument();
+    expect(screen.queryByText(anotherGoal.title)).not.toBeInTheDocument();
+
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Reviews" }));
+    expect(await screen.findByRole("list", { name: "Reviews" })).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Observations" }));
+    expect(
+      await screen.findByText("Staff directory access is required to see observations."),
+    ).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Observations" })).not.toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Development" }));
+    expect(
+      await screen.findByText("Staff directory access is required to see certifications."),
+    ).toBeVisible();
+    expect(
+      await screen.findByRole("heading", { name: "Professional development courses" }),
+    ).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Certifications" })).not.toBeInTheDocument();
+
+    fireEvent.change(picker, { target: { value: "" } });
+    expect(screen.getByText("Pick a staff member", { selector: ":not(option)" })).toBeVisible();
+    expect(
+      screen.queryByRole("heading", { name: "Professional development courses" }),
+    ).not.toBeInTheDocument();
   });
 
   it.each(["guardian", "learner"] as const)(
