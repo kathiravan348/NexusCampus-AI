@@ -272,7 +272,19 @@
     "valid": true
   },
   {
+    "text": "1 से 1000 वर्णों का अस्वीकृति कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 2,000 के बीच पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 300 वर्णों का कानूनी रोक का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 40 वर्णों की रिपोर्टिंग अवधि दर्ज करें।",
     "valid": true
   },
   {
@@ -292,7 +304,19 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 1000 எழுத்துகள் கொண்ட நிராகரிப்புக் குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 2,000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 300 எழுத்துகள் கொண்ட சட்டப் பாதுகாப்புத் தடைக் குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 40 எழுத்துகள் கொண்ட அறிக்கைக் காலத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -1752,6 +1776,14 @@
     "valid": true
   },
   {
+    "text": "Archive & statutory returns",
+    "valid": true
+  },
+  {
+    "text": "Archive records",
+    "valid": true
+  },
+  {
     "text": "Archived",
     "valid": true
   },
@@ -2045,6 +2077,22 @@
   },
   {
     "text": "Authorised pickups could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Authority outcome",
+    "valid": true
+  },
+  {
+    "text": "Authority outcome recorded.",
+    "valid": true
+  },
+  {
+    "text": "Authority reference (optional)",
+    "valid": true
+  },
+  {
+    "text": "Authority: {name}",
     "valid": true
   },
   {
@@ -2716,6 +2764,10 @@
     "valid": true
   },
   {
+    "text": "Check the entered information and try again.",
+    "valid": true
+  },
+  {
     "text": "Check the information and try again.",
     "valid": true
   },
@@ -3037,6 +3089,10 @@
   },
   {
     "text": "Choose an assignment from your course space to see its instructions and deadlines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an effective return pack for the institution and enter the reporting period.",
     "valid": true
   },
   {
@@ -3421,6 +3477,10 @@
   },
   {
     "text": "Confirm that you consent to be contacted.",
+    "valid": true
+  },
+  {
+    "text": "Confirm that you submitted the return to the authority. The app sends nothing to the authority.",
     "valid": true
   },
   {
@@ -3864,6 +3924,10 @@
     "valid": true
   },
   {
+    "text": "Create draft",
+    "valid": true
+  },
+  {
     "text": "Create purchase requisitions",
     "valid": true
   },
@@ -3937,6 +4001,10 @@
   },
   {
     "text": "Critical",
+    "valid": true
+  },
+  {
+    "text": "Crypto-shredded",
     "valid": true
   },
   {
@@ -4245,6 +4313,10 @@
   },
   {
     "text": "Demo data. Nothing on this screen is real.",
+    "valid": true
+  },
+  {
+    "text": "Demo pack",
     "valid": true
   },
   {
@@ -4776,6 +4848,10 @@
     "valid": true
   },
   {
+    "text": "Effective through {date}",
+    "valid": true
+  },
+  {
     "text": "Elective",
     "valid": true
   },
@@ -4956,6 +5032,10 @@
     "valid": true
   },
   {
+    "text": "Enter a legal hold note of 1 to 300 characters.",
+    "valid": true
+  },
+  {
     "text": "Enter a mark from 0 to {max} in 0.5 steps.",
     "valid": true
   },
@@ -5004,7 +5084,15 @@
     "valid": true
   },
   {
+    "text": "Enter a rejection note of 1 to 1000 characters.",
+    "valid": true
+  },
+  {
     "text": "Enter a reply before sending.",
+    "valid": true
+  },
+  {
+    "text": "Enter a reporting period of 1 to 40 characters.",
     "valid": true
   },
   {
@@ -5105,6 +5193,10 @@
   },
   {
     "text": "Enter a whole number between 1 and 2,000.",
+    "valid": true
+  },
+  {
+    "text": "Enter an authority reference of at most 100 characters.",
     "valid": true
   },
   {
@@ -5217,6 +5309,10 @@
   },
   {
     "text": "Error rows",
+    "valid": true
+  },
+  {
+    "text": "Errors: {errors} · Warnings: {warnings}",
     "valid": true
   },
   {
@@ -5529,6 +5625,10 @@
   },
   {
     "text": "Field type",
+    "valid": true
+  },
+  {
+    "text": "Field: {field}",
     "valid": true
   },
   {
@@ -6308,6 +6408,10 @@
     "valid": true
   },
   {
+    "text": "Inconsistent value",
+    "valid": true
+  },
+  {
     "text": "Increasing",
     "valid": true
   },
@@ -6341,6 +6445,10 @@
   },
   {
     "text": "Inherit from institution",
+    "valid": true
+  },
+  {
+    "text": "Initial version",
     "valid": true
   },
   {
@@ -6408,6 +6516,10 @@
     "valid": true
   },
   {
+    "text": "Institution types",
+    "valid": true
+  },
+  {
     "text": "Institution-wide",
     "valid": true
   },
@@ -6465,6 +6577,10 @@
   },
   {
     "text": "Invalid JSON. Provide a JSON object mapping message keys to text.",
+    "valid": true
+  },
+  {
+    "text": "Invalid value",
     "valid": true
   },
   {
@@ -6960,6 +7076,22 @@
     "valid": true
   },
   {
+    "text": "Legal hold",
+    "valid": true
+  },
+  {
+    "text": "Legal hold lifted.",
+    "valid": true
+  },
+  {
+    "text": "Legal hold note",
+    "valid": true
+  },
+  {
+    "text": "Legal hold placed.",
+    "valid": true
+  },
+  {
     "text": "Legal order",
     "valid": true
   },
@@ -7045,6 +7177,14 @@
   },
   {
     "text": "Licence, updates, encrypted backups and support diagnostics of your own install.",
+    "valid": true
+  },
+  {
+    "text": "Lift legal hold",
+    "valid": true
+  },
+  {
+    "text": "Lifting the legal hold lets the retention policy apply to this record again.",
     "valid": true
   },
   {
@@ -7608,6 +7748,10 @@
     "valid": true
   },
   {
+    "text": "Media type: {type}",
+    "valid": true
+  },
+  {
     "text": "Media uploaded.",
     "valid": true
   },
@@ -7773,6 +7917,10 @@
   },
   {
     "text": "Missing component",
+    "valid": true
+  },
+  {
+    "text": "Missing value",
     "valid": true
   },
   {
@@ -7973,6 +8121,10 @@
   },
   {
     "text": "Needs acknowledgement",
+    "valid": true
+  },
+  {
+    "text": "Needs fixes",
     "valid": true
   },
   {
@@ -9216,6 +9368,10 @@
     "valid": true
   },
   {
+    "text": "No validation issues",
+    "valid": true
+  },
+  {
     "text": "No validation issues reported for this job.",
     "valid": true
   },
@@ -10380,7 +10536,15 @@
     "valid": true
   },
   {
+    "text": "Place legal hold",
+    "valid": true
+  },
+  {
     "text": "Placeholders are filled with sample values.",
+    "valid": true
+  },
+  {
+    "text": "Placing a legal hold prevents this record from being purged while the hold is active.",
     "valid": true
   },
   {
@@ -11172,11 +11336,19 @@
     "valid": true
   },
   {
+    "text": "Record submission",
+    "valid": true
+  },
+  {
     "text": "Record that you accept this AI CV screening suggestion. The applicant's stage does not change.",
     "valid": true
   },
   {
     "text": "Record that you override this AI CV screening suggestion. The applicant's stage does not change.",
+    "valid": true
+  },
+  {
+    "text": "Record the decision received from the authority.",
     "valid": true
   },
   {
@@ -11192,6 +11364,10 @@
     "valid": true
   },
   {
+    "text": "Record type: {entity}",
+    "valid": true
+  },
+  {
     "text": "Recorded",
     "valid": true
   },
@@ -11201,6 +11377,10 @@
   },
   {
     "text": "Recorded on",
+    "valid": true
+  },
+  {
+    "text": "Recorded on {date}",
     "valid": true
   },
   {
@@ -11268,6 +11448,10 @@
     "valid": true
   },
   {
+    "text": "Register",
+    "valid": true
+  },
+  {
     "text": "Register a CSV or Excel file to start an import job. Only the record type, file name and format are sent — file contents stay on your device because parsing runs on the server.",
     "valid": true
   },
@@ -11289,6 +11473,10 @@
   },
   {
     "text": "Regular",
+    "valid": true
+  },
+  {
+    "text": "Reissue",
     "valid": true
   },
   {
@@ -11472,6 +11660,14 @@
     "valid": true
   },
   {
+    "text": "Reporting period",
+    "valid": true
+  },
+  {
+    "text": "Reporting period: {period}",
+    "valid": true
+  },
+  {
     "text": "Reporting period: {start} – {end}",
     "valid": true
   },
@@ -11620,11 +11816,35 @@
     "valid": true
   },
   {
+    "text": "Retain until {date}",
+    "valid": true
+  },
+  {
     "text": "Retired",
     "valid": true
   },
   {
     "text": "Return",
+    "valid": true
+  },
+  {
+    "text": "Return draft created.",
+    "valid": true
+  },
+  {
+    "text": "Return pack",
+    "valid": true
+  },
+  {
+    "text": "Return pack unavailable",
+    "valid": true
+  },
+  {
+    "text": "Return packs",
+    "valid": true
+  },
+  {
+    "text": "Return runs",
     "valid": true
   },
   {
@@ -11649,6 +11869,10 @@
   },
   {
     "text": "Review & publish",
+    "valid": true
+  },
+  {
+    "text": "Review archived records and manage statutory returns.",
     "valid": true
   },
   {
@@ -11705,6 +11929,10 @@
   },
   {
     "text": "Review proctoring sessions, flags and identity checks.",
+    "valid": true
+  },
+  {
+    "text": "Review retention and version history in the digital archive. Use statutory return packs to prepare and track submissions.",
     "valid": true
   },
   {
@@ -12704,6 +12932,10 @@
     "valid": true
   },
   {
+    "text": "Size: {size} bytes",
+    "valid": true
+  },
+  {
     "text": "Skill",
     "valid": true
   },
@@ -12753,6 +12985,10 @@
   },
   {
     "text": "Source",
+    "valid": true
+  },
+  {
+    "text": "Source module: {module}",
     "valid": true
   },
   {
@@ -12868,6 +13104,10 @@
     "valid": true
   },
   {
+    "text": "Staff record",
+    "valid": true
+  },
+  {
     "text": "Staff records",
     "valid": true
   },
@@ -12901,6 +13141,10 @@
   },
   {
     "text": "Start a rollover dry run",
+    "valid": true
+  },
+  {
+    "text": "Start a run",
     "valid": true
   },
   {
@@ -13000,6 +13244,14 @@
     "valid": true
   },
   {
+    "text": "Statutory return",
+    "valid": true
+  },
+  {
+    "text": "Statutory returns",
+    "valid": true
+  },
+  {
     "text": "Step-parent",
     "valid": true
   },
@@ -13080,7 +13332,15 @@
     "valid": true
   },
   {
+    "text": "Subject type: {entity}",
+    "valid": true
+  },
+  {
     "text": "Subjects",
+    "valid": true
+  },
+  {
+    "text": "Submission recorded.",
     "valid": true
   },
   {
@@ -13864,6 +14124,10 @@
     "valid": true
   },
   {
+    "text": "This change conflicts with an existing record. Check the period or current status and try again.",
+    "valid": true
+  },
+  {
     "text": "This change could not be saved. Try again.",
     "valid": true
   },
@@ -14085,6 +14349,10 @@
   },
   {
     "text": "This record could not be found. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This record is no longer available.",
     "valid": true
   },
   {
@@ -14796,6 +15064,22 @@
     "valid": true
   },
   {
+    "text": "Validate",
+    "valid": true
+  },
+  {
+    "text": "Validating",
+    "valid": true
+  },
+  {
+    "text": "Validation completed.",
+    "valid": true
+  },
+  {
+    "text": "Validation issues",
+    "valid": true
+  },
+  {
     "text": "Validation issues could not be loaded.",
     "valid": true
   },
@@ -14849,6 +15133,10 @@
   },
   {
     "text": "Version {version}",
+    "valid": true
+  },
+  {
+    "text": "Versions",
     "valid": true
   },
   {
@@ -15553,6 +15841,10 @@
   },
   {
     "text": "You can save this draft. Add captions before publishing.",
+    "valid": true
+  },
+  {
+    "text": "You can view previously loaded information while offline.",
     "valid": true
   },
   {
@@ -16716,11 +17008,19 @@
     "valid": true
   },
   {
+    "text": "{date} तक प्रभावी",
+    "valid": true
+  },
+  {
     "text": "{date} तक बदलाव वापस लिए जा सकते हैं",
     "valid": true
   },
   {
     "text": "{date} तक मान्य",
+    "valid": true
+  },
+  {
+    "text": "{date} तक रखें",
     "valid": true
   },
   {
@@ -16733,6 +17033,10 @@
   },
   {
     "text": "{date} से",
+    "valid": true
+  },
+  {
+    "text": "{date} से प्रभावी",
     "valid": true
   },
   {
@@ -16857,6 +17161,14 @@
   },
   {
     "text": "{date} வரை கிடைக்கும்",
+    "valid": true
+  },
+  {
+    "text": "{date} வரை தக்கவைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "{date} வரை நடைமுறையில்",
     "valid": true
   },
   {
@@ -18092,6 +18404,10 @@
     "valid": true
   },
   {
+    "text": "अंक विवरण",
+    "valid": true
+  },
+  {
     "text": "अंक सहेजे नहीं जा सके। मूल्यांकन जाँचें और फिर प्रयास करें।",
     "valid": true
   },
@@ -18313,6 +18629,10 @@
   },
   {
     "text": "अधिकतम 10 प्रमाण प्रविष्टियाँ चुनी जा चुकी हैं।",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम 100 वर्णों का प्राधिकरण संदर्भ दर्ज करें।",
     "valid": true
   },
   {
@@ -18761,6 +19081,22 @@
   },
   {
     "text": "अभिरक्षक: {name}",
+    "valid": true
+  },
+  {
+    "text": "अभिलेख का प्रकार: {entity}",
+    "valid": true
+  },
+  {
+    "text": "अभिलेखागार",
+    "valid": true
+  },
+  {
+    "text": "अभिलेखागार और वैधानिक विवरणियाँ",
+    "valid": true
+  },
+  {
+    "text": "अभिलेखागार के अभिलेख",
     "valid": true
   },
   {
@@ -19272,6 +19608,10 @@
     "valid": true
   },
   {
+    "text": "अमान्य मान",
+    "valid": true
+  },
+  {
     "text": "अलग कमरा",
     "valid": true
   },
@@ -19388,6 +19728,10 @@
     "valid": true
   },
   {
+    "text": "असंगत मान",
+    "valid": true
+  },
+  {
     "text": "असत्यापित",
     "valid": true
   },
@@ -19497,6 +19841,10 @@
   },
   {
     "text": "आकार (बाइट): {bytes, number}",
+    "valid": true
+  },
+  {
+    "text": "आकार: {size} बाइट",
     "valid": true
   },
   {
@@ -21216,6 +21564,10 @@
     "valid": true
   },
   {
+    "text": "एन्क्रिप्शन कुंजी नष्ट की गई",
+    "valid": true
+  },
+  {
     "text": "एम्बेड",
     "valid": true
   },
@@ -21373,6 +21725,10 @@
   },
   {
     "text": "ऑफ़लाइन बंडल से",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़लाइन होने पर आप पहले लोड की गई जानकारी देख सकते हैं।",
     "valid": true
   },
   {
@@ -21792,6 +22148,38 @@
     "valid": true
   },
   {
+    "text": "कानूनी रोक",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक का कारण",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक लगाई गई।",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक लगाएँ",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक लागू रहने तक यह अभिलेख मिटाया नहीं जा सकेगा।",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक हटा दी गई।",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "कानूनी रोक हटाने पर इस अभिलेख पर प्रतिधारण नीति फिर लागू होगी।",
+    "valid": true
+  },
+  {
     "text": "काम जमा करने का समय समाप्त हो गया है।",
     "valid": true
   },
@@ -21913,6 +22301,10 @@
   },
   {
     "text": "कार्यमुक्त होने का कारण चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कार्यवृत्त",
     "valid": true
   },
   {
@@ -23916,6 +24308,10 @@
     "valid": true
   },
   {
+    "text": "डिजिटल अभिलेखागार में प्रतिधारण और संस्करणों का इतिहास देखें। प्रस्तुतियाँ तैयार करने और उनकी स्थिति देखने के लिए वैधानिक विवरणी पैक का उपयोग करें।",
+    "valid": true
+  },
+  {
     "text": "डिजिटल प्रमाणपत्र",
     "valid": true
   },
@@ -24040,6 +24436,10 @@
     "valid": true
   },
   {
+    "text": "डेमो पैक",
+    "valid": true
+  },
+  {
     "text": "डेमो संस्थान में साइन इन करें",
     "valid": true
   },
@@ -24160,6 +24560,10 @@
     "valid": true
   },
   {
+    "text": "त्रुटियाँ: {errors} · चेतावनियाँ: {warnings}",
+    "valid": true
+  },
+  {
     "text": "त्वरित लिंक",
     "valid": true
   },
@@ -24212,6 +24616,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज करने की तारीख: {date}",
+    "valid": true
+  },
+  {
     "text": "दर्ज करने की तिथि",
     "valid": true
   },
@@ -24249,6 +24657,10 @@
   },
   {
     "text": "दर्ज की गई रसीदें यहाँ दिखाई देंगी।",
+    "valid": true
+  },
+  {
+    "text": "दर्ज जानकारी जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -24977,6 +25389,10 @@
   },
   {
     "text": "पंक्ति हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "पंजी",
     "valid": true
   },
   {
@@ -25716,6 +26132,10 @@
     "valid": true
   },
   {
+    "text": "पुनः जारी",
+    "valid": true
+  },
+  {
     "text": "पुनर्मूल्यांकन अनुरोध",
     "valid": true
   },
@@ -25737,6 +26157,10 @@
   },
   {
     "text": "पुष्टि करें कि आप इस पूरी हुई समीक्षा को अंतिम स्वीकृति देना चाहते हैं।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें कि आपने विवरणी प्राधिकरण को प्रस्तुत की है। ऐप प्राधिकरण को कुछ नहीं भेजता।",
     "valid": true
   },
   {
@@ -26093,6 +26517,10 @@
   },
   {
     "text": "प्रक्रिया में प्रवेश आवेदन",
+    "valid": true
+  },
+  {
+    "text": "प्रक्रिया शुरू करें",
     "valid": true
   },
   {
@@ -26576,6 +27004,18 @@
     "valid": true
   },
   {
+    "text": "प्रस्तुति की तारीख: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रस्तुति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्तुति दर्ज की गई।",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान दर्ज",
     "valid": true
   },
@@ -26597,6 +27037,26 @@
   },
   {
     "text": "प्राथमिकताएँ सहेजी गईं।",
+    "valid": true
+  },
+  {
+    "text": "प्राधिकरण का परिणाम",
+    "valid": true
+  },
+  {
+    "text": "प्राधिकरण का परिणाम दर्ज किया गया।",
+    "valid": true
+  },
+  {
+    "text": "प्राधिकरण संदर्भ (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "प्राधिकरण से प्राप्त निर्णय दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "प्राधिकरण: {name}",
     "valid": true
   },
   {
@@ -26696,6 +27156,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभिक संस्करण",
+    "valid": true
+  },
+  {
     "text": "प्रारूप",
     "valid": true
   },
@@ -26785,6 +27249,10 @@
   },
   {
     "text": "फ़ील्ड की कुंजी",
+    "valid": true
+  },
+  {
+    "text": "फ़ील्ड: {field}",
     "valid": true
   },
   {
@@ -27632,6 +28100,10 @@
     "valid": true
   },
   {
+    "text": "मसौदा बनाएँ",
+    "valid": true
+  },
+  {
     "text": "मसौदा शुरू करने के लिए योजना, विद्यार्थी और शैक्षणिक वर्ष चुनें।",
     "valid": true
   },
@@ -27681,6 +28153,10 @@
   },
   {
     "text": "मात्रा: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "मान अनुपलब्ध है",
     "valid": true
   },
   {
@@ -27877,6 +28353,10 @@
   },
   {
     "text": "मीडिया आइटम",
+    "valid": true
+  },
+  {
+    "text": "मीडिया प्रकार: {type}",
     "valid": true
   },
   {
@@ -28112,6 +28592,10 @@
     "valid": true
   },
   {
+    "text": "यह अभिलेख अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह अभिलेख नहीं मिला। पृष्ठ ताज़ा करें और फिर से प्रयास करें।",
     "valid": true
   },
@@ -28289,6 +28773,10 @@
   },
   {
     "text": "यह बंडल हटाएँ? यह कभी नहीं भेजा जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "यह बदलाव किसी मौजूदा अभिलेख से टकराता है। अवधि या मौजूदा स्थिति जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -28661,6 +29149,14 @@
   },
   {
     "text": "रिपोर्ट पढ़ें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्टिंग अवधि",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्टिंग अवधि: {period}",
     "valid": true
   },
   {
@@ -29284,6 +29780,22 @@
     "valid": true
   },
   {
+    "text": "विवरणी का मसौदा बनाया गया।",
+    "valid": true
+  },
+  {
+    "text": "विवरणी की प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "विवरणी पैक",
+    "valid": true
+  },
+  {
+    "text": "विवरणी पैक उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
     "text": "विशिष्टता",
     "valid": true
   },
@@ -29301,6 +29813,10 @@
   },
   {
     "text": "विषय आवंटन",
+    "valid": true
+  },
+  {
+    "text": "विषय का प्रकार: {entity}",
     "valid": true
   },
   {
@@ -29488,7 +30004,15 @@
     "valid": true
   },
   {
+    "text": "वैधानिक विवरणियाँ",
+    "valid": true
+  },
+  {
     "text": "वैधानिक विवरणियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वैधानिक विवरणी",
     "valid": true
   },
   {
@@ -30008,7 +30532,15 @@
     "valid": true
   },
   {
+    "text": "संग्रहित",
+    "valid": true
+  },
+  {
     "text": "संग्रहित अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "संग्रहित अभिलेख देखें और वैधानिक विवरणियाँ प्रबंधित करें।",
     "valid": true
   },
   {
@@ -30284,6 +30816,14 @@
     "valid": true
   },
   {
+    "text": "संस्था के प्रकार",
+    "valid": true
+  },
+  {
+    "text": "संस्था के लिए प्रभावी विवरणी पैक चुनें और रिपोर्टिंग अवधि दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "संस्था द्वारा वित्तपोषित",
     "valid": true
   },
@@ -30396,6 +30936,14 @@
     "valid": true
   },
   {
+    "text": "सत्यापन की कोई समस्या नहीं है",
+    "valid": true
+  },
+  {
+    "text": "सत्यापन की समस्याएँ",
+    "valid": true
+  },
+  {
     "text": "सत्यापन कोड",
     "valid": true
   },
@@ -30408,11 +30956,23 @@
     "valid": true
   },
   {
+    "text": "सत्यापन जारी है",
+    "valid": true
+  },
+  {
+    "text": "सत्यापन पूरा हुआ।",
+    "valid": true
+  },
+  {
     "text": "सत्यापन समस्याएँ लोड नहीं हो सकीं।",
     "valid": true
   },
   {
     "text": "सत्यापित",
+    "valid": true
+  },
+  {
+    "text": "सत्यापित करें",
     "valid": true
   },
   {
@@ -31456,6 +32016,10 @@
     "valid": true
   },
   {
+    "text": "सुधार आवश्यक हैं",
+    "valid": true
+  },
+  {
     "text": "सुधार के लिए लौटाएँ",
     "valid": true
   },
@@ -31837,6 +32401,10 @@
   },
   {
     "text": "स्रोत {number, number}",
+    "valid": true
+  },
+  {
+    "text": "स्रोत मॉड्यूल: {module}",
     "valid": true
   },
   {
@@ -32444,6 +33012,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்சம் 100 எழுத்துகள் கொண்ட அதிகார அமைப்பின் குறிப்பு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்சம் 30 கற்பவர்களைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -32477,6 +33049,26 @@
   },
   {
     "text": "அதிகரிக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "அதிகார அமைப்பிடமிருந்து கிடைத்த முடிவைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகார அமைப்பின் குறிப்பு எண் (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
+    "text": "அதிகார அமைப்பின் முடிவு",
+    "valid": true
+  },
+  {
+    "text": "அதிகார அமைப்பின் முடிவு பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அதிகார அமைப்பு: {name}",
     "valid": true
   },
   {
@@ -32756,11 +33348,47 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை வரைவு உருவாக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைக் காலம்",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைக் காலம்: {period}",
+    "valid": true
+  },
+  {
     "text": "அறிக்கைக் காலம்: {start} – {end}",
     "valid": true
   },
   {
+    "text": "அறிக்கைச் செயலாக்கங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைச் செயலாக்கத்தைத் தொடங்கவும்",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைத் தொகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைத் தொகுப்பு கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைத் தொகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "அறிக்கையின் நிலை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையை அதிகார அமைப்பிடம் சமர்ப்பித்ததை உறுதிப்படுத்தவும். செயலி அதிகார அமைப்புக்கு எதையும் அனுப்பாது.",
     "valid": true
   },
   {
@@ -32953,6 +33581,10 @@
   },
   {
     "text": "அளவு: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "அளவு: {size} பைட்டுகள்",
     "valid": true
   },
   {
@@ -33516,6 +34148,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பில்லாதபோது ஏற்கெனவே ஏற்றிய தகவல்களைப் பார்க்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "இணைப்பு",
     "valid": true
   },
@@ -33977,6 +34613,10 @@
   },
   {
     "text": "இந்த மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாற்றம் ஏற்கெனவே உள்ள பதிவுடன் முரண்படுகிறது. காலத்தையோ தற்போதைய நிலையையோ சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -34461,6 +35101,10 @@
   },
   {
     "text": "இந்தப் பதில் ஏற்கெனவே சரிபார்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு இனி கிடைக்கவில்லை.",
     "valid": true
   },
   {
@@ -35832,6 +36476,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளிட்ட தகவலைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "உள்ளிட்ட தகவல்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -35849,6 +36497,10 @@
   },
   {
     "text": "ஊடக நூலகம்",
+    "valid": true
+  },
+  {
+    "text": "ஊடக வகை: {type}",
     "valid": true
   },
   {
@@ -37576,6 +38228,14 @@
     "valid": true
   },
   {
+    "text": "காப்பகப் பதிவுகளைப் பார்வையிட்டு சட்டப்பூர்வ அறிக்கைகளை நிர்வகிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "காப்பகப் பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "காப்பகப்படுத்தப்பட்ட உருப்படிகளை வெளியிட முடியாது.",
     "valid": true
   },
@@ -37585,6 +38245,14 @@
   },
   {
     "text": "காப்பகப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "காப்பகமும் சட்டப்பூர்வ அறிக்கைகளும்",
+    "valid": true
+  },
+  {
+    "text": "காப்பகம்",
     "valid": true
   },
   {
@@ -38004,6 +38672,10 @@
     "valid": true
   },
   {
+    "text": "குறியாக்க விசை அழிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "குறியிடப்பட்ட கற்பவர்கள்",
     "valid": true
   },
@@ -38157,6 +38829,10 @@
   },
   {
     "text": "கூடுதல் விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கூட்டக் குறிப்புகள்",
     "valid": true
   },
   {
@@ -38432,7 +39108,47 @@
     "valid": true
   },
   {
+    "text": "சட்டப் பாதுகாப்புத் தடை",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடை அமலில் இருக்கும்போது இந்தப் பதிவை அழிக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடை நீக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடை விதிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடைக்கான குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடையை நீக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடையை நீக்கினால் இந்தப் பதிவுக்கு தக்கவைப்புக் கொள்கை மீண்டும் பொருந்தும்.",
+    "valid": true
+  },
+  {
+    "text": "சட்டப் பாதுகாப்புத் தடையை விதிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சட்டப்பூர்வ அறிக்கை",
+    "valid": true
+  },
+  {
     "text": "சட்டப்பூர்வ அறிக்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "சட்டப்பூர்வ அறிக்கைகள்",
     "valid": true
   },
   {
@@ -38524,6 +39240,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பித்த தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பித்த நாள்: {date}",
     "valid": true
   },
@@ -38540,11 +39260,19 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிப்பு பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிப்புகள்",
     "valid": true
   },
   {
     "text": "சமர்ப்பிப்பை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பிப்பைப் பதிவு செய்யவும்",
     "valid": true
   },
   {
@@ -38632,7 +39360,19 @@
     "valid": true
   },
   {
+    "text": "சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "சரிபார்த்த நேரம்: {date}",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பு நடைபெறுகிறது",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பு முடிந்தது.",
     "valid": true
   },
   {
@@ -38649,6 +39389,14 @@
   },
   {
     "text": "சரிபார்ப்புச் சிக்கல்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்புச் சிக்கல்கள்",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்புச் சிக்கல்கள் இல்லை",
     "valid": true
   },
   {
@@ -39508,6 +40256,10 @@
     "valid": true
   },
   {
+    "text": "டிஜிட்டல் காப்பகத்தில் தக்கவைப்பையும் பதிப்பு வரலாற்றையும் பார்வையிடவும். சமர்ப்பிப்புகளைத் தயாரிக்கவும் கண்காணிக்கவும் சட்டப்பூர்வ அறிக்கைத் தொகுப்புகளைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "டிஜிட்டல் கையொப்பம்",
     "valid": true
   },
@@ -39884,6 +40636,10 @@
     "valid": true
   },
   {
+    "text": "தவறான மதிப்பு",
+    "valid": true
+  },
+  {
     "text": "தவறியது",
     "valid": true
   },
@@ -40045,6 +40801,10 @@
   },
   {
     "text": "திருத்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "திருத்தங்கள் தேவை",
     "valid": true
   },
   {
@@ -41148,6 +41908,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவன வகைகள்",
+    "valid": true
+  },
+  {
     "text": "நிறுவனக் கொள்கைகளை நிர்வகி",
     "valid": true
   },
@@ -41177,6 +41941,10 @@
   },
   {
     "text": "நிறுவனத்தின் அனைத்துத் தரவும்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்திற்குப் பொருந்தும் நடைமுறையிலுள்ள அறிக்கைத் தொகுப்பைத் தேர்ந்தெடுத்து அறிக்கைக் காலத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -42120,6 +42888,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் பதிவு",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -42257,6 +43029,10 @@
   },
   {
     "text": "பதிப்பு {version}",
+    "valid": true
+  },
+  {
+    "text": "பதிப்புகள்",
     "valid": true
   },
   {
@@ -42440,6 +43216,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு வகை: {entity}",
+    "valid": true
+  },
+  {
     "text": "பதிவு விவரங்கள்",
     "valid": true
   },
@@ -42457,6 +43237,10 @@
   },
   {
     "text": "பதிவுசெய்த தேதி",
+    "valid": true
+  },
+  {
+    "text": "பதிவுசெய்த தேதி: {date}",
     "valid": true
   },
   {
@@ -43224,6 +44008,10 @@
     "valid": true
   },
   {
+    "text": "பிழைகள்: {errors} · எச்சரிக்கைகள்: {warnings}",
+    "valid": true
+  },
+  {
     "text": "புகாரளித்த நேரம் {date}",
     "valid": true
   },
@@ -43341,6 +44129,10 @@
   },
   {
     "text": "புலப் பெயர்கள் மட்டுமே பதிவாகும், மதிப்புகள் ஒருபோதும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "புலம்: {field}",
     "valid": true
   },
   {
@@ -43600,6 +44392,10 @@
     "valid": true
   },
   {
+    "text": "பொருள் வகை: {entity}",
+    "valid": true
+  },
+  {
     "text": "பொறுப்பாளர்: {name}",
     "valid": true
   },
@@ -43752,6 +44548,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பு இல்லை",
+    "valid": true
+  },
+  {
     "text": "மதிப்பு ஒரு உரைச் சரமாக இருக்க வேண்டும்",
     "valid": true
   },
@@ -43797,6 +44597,10 @@
   },
   {
     "text": "மதிப்பெண் மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் விவர அறிக்கை",
     "valid": true
   },
   {
@@ -43936,6 +44740,10 @@
     "valid": true
   },
   {
+    "text": "மறுவெளியீடு",
+    "valid": true
+  },
+  {
     "text": "மறைக்கப்பட்டது",
     "valid": true
   },
@@ -44029,6 +44837,10 @@
   },
   {
     "text": "மாதிரித் தேர்வுத் தொடர்கள், பதில்கள், ஒவ்வொரு மாணவரின் முன்னேற்றத்தைப் பின்தொடருங்கள். AI திட்டங்களும் பதில்களும் குறிக்கப்பட்டுள்ளன.",
+    "valid": true
+  },
+  {
+    "text": "மாதிரித் தொகுப்பு",
     "valid": true
   },
   {
@@ -44492,6 +45304,10 @@
     "valid": true
   },
   {
+    "text": "முடிவைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
     "text": "முதன்மை",
     "valid": true
   },
@@ -44521,6 +45337,10 @@
   },
   {
     "text": "முதல் பக்கம்",
+    "valid": true
+  },
+  {
+    "text": "முதல் பதிப்பு",
     "valid": true
   },
   {
@@ -44684,6 +45504,10 @@
     "valid": true
   },
   {
+    "text": "முரண்பட்ட மதிப்பு",
+    "valid": true
+  },
+  {
     "text": "முரண்பாடு",
     "valid": true
   },
@@ -44761,6 +45585,10 @@
   },
   {
     "text": "மூலதனம்",
+    "valid": true
+  },
+  {
+    "text": "மூலத் தொகுதி: {module}",
     "valid": true
   },
   {
@@ -45381,6 +46209,10 @@
   },
   {
     "text": "வரைவு — வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "வரைவை உருவாக்கவும்",
     "valid": true
   },
   {
