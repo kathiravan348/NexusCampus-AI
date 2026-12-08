@@ -83,7 +83,8 @@
 | NEX-376 | M57 Inventory & assets screens (read) — split D168 (read / write; writes with offline L2 stock counts follow), D170 dep on 375 dropped | C | done | Gemini | 369 |
 | NEX-377 | M58 Procurement & vendors screens (read) — split D168 (read / write), dep on 376 kept (same modules.ts, i18n, guides) | C | planned | → Gemini | 409, 376 |
 | NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 410, 377 |
-| NEX-379 | M89 Laboratory, workshop & equipment (offline L2 sign-off) | C | draft | — | 410, 378 |
+| NEX-426 | M89 writes (mocks + services): record practical entry, sign off (L2), reject — split from NEX-379 (D168, read / write), D170 no dep on 378 (no file overlap) | B | planned | → Gemini | 410 |
+| NEX-379 | M89 Laboratory, workshop & equipment screens (read + write controls) — writes split to NEX-426 (D168) | C | draft | — | 410, 378, 426 |
 | NEX-380 | M63 Grievances & service desk | C | draft | — | 411, 379 |
 | NEX-381 | M87 Scholarships, financial aid & sponsorships | C | draft | — | 370, 380 |
 | NEX-382 | M88 Digital archive, retention & statutory returns | C | draft | — | 412, 381 |
