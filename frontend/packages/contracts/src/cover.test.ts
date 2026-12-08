@@ -3,11 +3,15 @@ import {
   CoverAssignmentSchema,
   CoverFairnessRuleSchema,
   CoverLoadSchema,
+  CoverManualAssignInputSchema,
+  CoverOverrideInputSchema,
   CoverProposalSchema,
   CoverRequestSchema,
   type CoverAssignment,
   type CoverFairnessRule,
   type CoverLoad,
+  type CoverManualAssignInput,
+  type CoverOverrideInput,
   type CoverProposal,
   type CoverRequest,
 } from "./cover";
@@ -259,5 +263,31 @@ describe("CoverFairnessRuleSchema and CoverLoadSchema", () => {
     expect(CoverLoadSchema.safeParse({ ...coverLoad, covers: -1 }).success).toBe(false);
     expect(CoverLoadSchema.safeParse({ ...coverLoad, minutes: -5 }).success).toBe(false);
     expect(CoverLoadSchema.safeParse({ ...coverLoad, extra: true }).success).toBe(false);
+  });
+});
+
+describe("CoverOverrideInputSchema and CoverManualAssignInputSchema", () => {
+  it("accepts valid write inputs and rejects missing, empty or extra keys", () => {
+    const override: CoverOverrideInput = { chosenStaffProfileId: "rp_staff_03" };
+    const manual: CoverManualAssignInput = {
+      coverRequestId: "creq_01",
+      timetableSlotId: "slot_01",
+      coverStaffProfileId: "rp_staff_02",
+    };
+    expect(CoverOverrideInputSchema.safeParse(override).success).toBe(true);
+    expect(CoverManualAssignInputSchema.safeParse(manual).success).toBe(true);
+
+    for (const bad of [{}, { chosenStaffProfileId: "" }, { ...override, extra: true }]) {
+      expect(CoverOverrideInputSchema.safeParse(bad).success).toBe(false);
+    }
+    for (const bad of [
+      {},
+      { ...manual, coverRequestId: "" },
+      { ...manual, timetableSlotId: "" },
+      { ...manual, coverStaffProfileId: "" },
+      { ...manual, extra: 1 },
+    ]) {
+      expect(CoverManualAssignInputSchema.safeParse(bad).success).toBe(false);
+    }
   });
 });

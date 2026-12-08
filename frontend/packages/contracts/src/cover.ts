@@ -190,3 +190,17 @@ export const CoverLoadSchema = z.strictObject({
   minutes: z.int().min(0),
 });
 export type CoverLoad = z.infer<typeof CoverLoadSchema>;
+
+/** Input for overriding an AI cover proposal with a manager-chosen substitute (M51). */
+export const CoverOverrideInputSchema = z.strictObject({
+  chosenStaffProfileId: IdSchema,
+});
+export type CoverOverrideInput = z.infer<typeof CoverOverrideInputSchema>;
+
+/** Input for manually assigning a substitute to a period on a cover request (M51). */
+export const CoverManualAssignInputSchema = z.strictObject({
+  coverRequestId: IdSchema,
+  timetableSlotId: IdSchema,
+  coverStaffProfileId: IdSchema,
+});
+export type CoverManualAssignInput = z.infer<typeof CoverManualAssignInputSchema>;
