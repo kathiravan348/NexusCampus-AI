@@ -1257,6 +1257,31 @@ Each POST uses `Idempotency-Key`. Replaying the same write with the same key ret
 
 State as of 2026-12-08.
 
+## Substitute & cover (M51) — mock (NEX-408, NEX-375)
+
+Paths are relative to `/api/v1`. An enabled M51 entitlement is required and records are scoped to the viewer's tenant. Lists accept `page` and `pageSize` and use the standard page envelope. Cover requests carry the absent staff profile, date, periods and status. Absence reasons are excluded.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /cover-requests` | `m51.cover.read` | Optional `date` (YYYY-MM-DD) → `200 Page<CoverRequest>`. |
+| `GET /cover-requests/:id` | `m51.cover.read` | `200 CoverRequest`. |
+| `GET /cover-assignments` | `m51.cover.read` | Optional `coverRequestId` → `200 Page<CoverAssignment>` with substitute, source, status and notification timestamp. |
+| `GET /cover-proposals` | `m51.cover.manage` | Optional `coverRequestId` → `200 Page<CoverProposal>` with candidate, rank, reasons and human decision. |
+| `GET /cover-fairness-rules` | `m51.cover.manage` | `200 Page<CoverFairnessRule>` with limits, exclusions and effective dates. |
+| `GET /cover-loads` | `m51.cover.manage` | Optional `weekStart` (YYYY-MM-DD) → `200 Page<CoverLoad>` with cover counts and minutes by staff member. |
+| `POST /cover-proposals/:id/accept` | `m51.cover.manage` | No body → `200 CoverProposal` in accepted status. Creates a proposal-sourced assignment. |
+| `POST /cover-proposals/:id/override` | `m51.cover.manage` | `CoverOverrideInput` with `chosenStaffProfileId` → `200 CoverProposal` in overridden status. Creates a manual assignment. |
+| `POST /cover-assignments` | `m51.cover.manage` | `CoverManualAssignInput` with `coverRequestId`, `timetableSlotId` and `coverStaffProfileId` → `201 CoverAssignment`. |
+| `POST /cover-assignments/:id/notify` | `m51.cover.manage` | No body → `200 CoverAssignment` with notification timestamp. The mock records notification once per assigned duty. |
+| `POST /cover-assignments/:id/cancel` | `m51.cover.manage` | No body → `200 CoverAssignment` in cancelled status. Recalculates request coverage. |
+| `POST /cover-assignments/:id/done` | `m51.cover.read` or `m51.cover.manage`, own assignment only | No body → `200 CoverAssignment` in done status. Repeating completion of a done duty returns the done record. The client queues offline completion. |
+
+Writes require an active staff profile and an `Idempotency-Key`. Replaying a successful write with its key returns its original response. A proposal decision requires a pending proposal and an open period. Cover must be assigned to active staff who differ from the absent staff member.
+
+Errors use `ApiError`. A missing or invalid session returns `401`. Missing permission, a disabled module or no active staff profile for a write returns `403`. Unknown or out-of-tenant records and filters return `404`. For completion on another person's assignment, managers receive `403` and other readers receive `404`. A conflicting state such as an occupied period, an already decided proposal or a second notification returns `409`. Invalid body fields or a missing idempotency header return `422`.
+
+State as of 2026-12-08.
+
 ## Inventory & assets (M57) — mock (NEX-369)
 
 Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.

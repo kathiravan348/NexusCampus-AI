@@ -16771,6 +16771,318 @@
     "message": "Manage substitute assignments",
     "description": "Permission description: Assign staff to cover classes and maintain cover records."
   },
+  "m51.nav.title": {
+    "message": "Substitute & cover",
+    "description": "Page heading and menu entry."
+  },
+  "m51.nav.summary": {
+    "message": "Manage substitute teaching and see your cover duties.",
+    "description": "Module summary on the campus home."
+  },
+  "m51.page.intro": {
+    "message": "Review cover requests for the selected date and check the periods assigned to you.",
+    "description": "Introduction to the cover page."
+  },
+  "m51.page.offline": {
+    "message": "You’re offline. Previously loaded cover information is available.",
+    "description": "Status note while offline."
+  },
+  "m51.page.date": {
+    "message": "Cover date",
+    "description": "Label for the calendar date filter."
+  },
+  "m51.page.chooseDate": {
+    "message": "Choose a cover date",
+    "description": "Empty state after clearing the date filter."
+  },
+  "m51.tab.requests": {
+    "message": "Cover requests",
+    "description": "Requests tab and accessible list name."
+  },
+  "m51.tab.mine": {
+    "message": "My cover",
+    "description": "Tab for the viewer’s own assignments."
+  },
+  "m51.tab.loads": {
+    "message": "Load & rules",
+    "description": "Manager tab for workload and fairness rules."
+  },
+  "m51.mine.empty": {
+    "message": "You have no cover duties on this date",
+    "description": "Empty state in My cover."
+  },
+  "m51.requests.empty": {
+    "message": "No cover requests for this date",
+    "description": "Empty state in Cover requests."
+  },
+  "m51.requests.periods": {
+    "message": "Periods to cover",
+    "description": "Accessible name of the requested periods list."
+  },
+  "m51.requests.viewDetails": {
+    "message": "View details",
+    "description": "Button to expand a request."
+  },
+  "m51.requests.hideDetails": {
+    "message": "Hide details",
+    "description": "Button to collapse a request."
+  },
+  "m51.requests.assignments": {
+    "message": "Cover assignments",
+    "description": "Heading for assignments grouped by period."
+  },
+  "m51.requests.unassigned": {
+    "message": "No assignment for this period",
+    "description": "Message on a period with no assignment records."
+  },
+  "m51.period.hours": {
+    "message": "{start}–{end}",
+    "description": "Time range of a cover period. Start and end are institution-local clock times."
+  },
+  "m51.requestStatus.open": {
+    "message": "Open",
+    "description": "Badge for a request with no covered periods."
+  },
+  "m51.requestStatus.partlyCovered": {
+    "message": "Partly covered",
+    "description": "Badge for a request with some covered periods."
+  },
+  "m51.requestStatus.covered": {
+    "message": "Covered",
+    "description": "Badge for a request with all periods covered."
+  },
+  "m51.requestStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Badge for a cancelled cover request."
+  },
+  "m51.assignmentStatus.assigned": {
+    "message": "Assigned",
+    "description": "Badge for an assigned cover duty."
+  },
+  "m51.assignmentStatus.done": {
+    "message": "Done",
+    "description": "Badge for a completed cover duty."
+  },
+  "m51.assignmentStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Badge for a cancelled cover duty."
+  },
+  "m51.assignmentStatus.missed": {
+    "message": "Missed",
+    "description": "Badge for a missed cover duty."
+  },
+  "m51.source.proposal": {
+    "message": "From AI proposal",
+    "description": "Source badge for an assignment made by accepting an AI proposal."
+  },
+  "m51.source.manual": {
+    "message": "Assigned by hand",
+    "description": "Source badge for a manual assignment or override."
+  },
+  "m51.proposal.title": {
+    "message": "Cover proposals",
+    "description": "Heading for cover proposals within a request."
+  },
+  "m51.proposal.empty": {
+    "message": "No cover proposals",
+    "description": "Empty state when a request has no proposals."
+  },
+  "m51.proposal.ai": {
+    "message": "AI suggestion — a person decides",
+    "description": "Label marking an AI-generated cover proposal for human decision."
+  },
+  "m51.proposal.rank": {
+    "message": "Rank {rank, number}",
+    "description": "Position of the proposed staff member in the ranked candidates."
+  },
+  "m51.proposal.accept": {
+    "message": "Accept",
+    "description": "Action to accept a pending proposal."
+  },
+  "m51.proposal.acceptConfirm": {
+    "message": "Assign this period to the suggested staff member?",
+    "description": "Confirmation prompt before accepting a proposal."
+  },
+  "m51.proposal.override": {
+    "message": "Override",
+    "description": "Action to replace the suggested staff member."
+  },
+  "m51.proposal.overrideConfirm": {
+    "message": "Choose another staff member for this period and confirm the assignment.",
+    "description": "Confirmation prompt for overriding a proposal."
+  },
+  "m51.proposal.assign": {
+    "message": "Assign by hand",
+    "description": "Action to assign cover for a period without a pending proposal."
+  },
+  "m51.proposal.assignConfirm": {
+    "message": "Choose a period and a staff member, then confirm the assignment.",
+    "description": "Confirmation prompt for manual assignment."
+  },
+  "m51.proposal.period": {
+    "message": "Period",
+    "description": "Label for the period picker in manual assignment."
+  },
+  "m51.proposal.choosePeriod": {
+    "message": "Choose a period",
+    "description": "Unselected option in the period picker."
+  },
+  "m51.proposal.staff": {
+    "message": "Cover staff member",
+    "description": "Label for the substitute staff picker."
+  },
+  "m51.proposal.chooseStaff": {
+    "message": "Choose a staff member",
+    "description": "Unselected option in the substitute staff picker."
+  },
+  "m51.proposal.noStaff": {
+    "message": "No eligible staff members",
+    "description": "Empty state when there are no eligible substitutes."
+  },
+  "m51.decision.pending": {
+    "message": "Pending decision",
+    "description": "Badge for an AI proposal awaiting a human decision."
+  },
+  "m51.decision.accepted": {
+    "message": "Accepted",
+    "description": "Badge for a proposal accepted by a person."
+  },
+  "m51.decision.overridden": {
+    "message": "Overridden",
+    "description": "Badge for a proposal replaced by a person."
+  },
+  "m51.reason.freePeriod": {
+    "message": "Has a free period at this time",
+    "description": "Plain-language reason for staff availability."
+  },
+  "m51.reason.sameSubject": {
+    "message": "Teaches the same subject",
+    "description": "Plain-language reason for a subject match."
+  },
+  "m51.reason.knowsClass": {
+    "message": "Already knows this class",
+    "description": "Plain-language reason for familiarity with the class."
+  },
+  "m51.reason.lowCoverLoad": {
+    "message": "Has a low cover workload",
+    "description": "Plain-language reason for a low existing cover load."
+  },
+  "m51.reason.sameCampus": {
+    "message": "Works at the same campus",
+    "description": "Plain-language reason for a campus match."
+  },
+  "m51.assignment.notify": {
+    "message": "Notify",
+    "description": "Button to notify a person of their assigned cover duty."
+  },
+  "m51.assignment.alreadyNotified": {
+    "message": "Already notified",
+    "description": "Notified status and conflict message when notifying again."
+  },
+  "m51.assignment.cancel": {
+    "message": "Cancel assignment",
+    "description": "Manager action and confirmation title to cancel a cover duty."
+  },
+  "m51.assignment.cancelConfirm": {
+    "message": "Cancel this cover assignment? The period will need cover again.",
+    "description": "Confirmation prompt before cancelling an assignment."
+  },
+  "m51.assignment.markDone": {
+    "message": "Mark done",
+    "description": "Button for a staff member to complete their own cover duty."
+  },
+  "m51.assignment.queued": {
+    "message": "Queued — sends when you are back online",
+    "description": "Status shown while completion is waiting in the outbox."
+  },
+  "m51.action.confirm": {
+    "message": "Confirm",
+    "description": "Final confirmation button for a cover management action."
+  },
+  "m51.action.offline": {
+    "message": "Connect to save",
+    "description": "Message when a manager action requires a connection."
+  },
+  "m51.action.conflict": {
+    "message": "This cover record has changed. Refresh and try again.",
+    "description": "Error for a conflict while writing a cover record."
+  },
+  "m51.action.invalid": {
+    "message": "Check your cover choices and try again.",
+    "description": "Error when the selected cover input is invalid."
+  },
+  "m51.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "Error when a cover write is forbidden."
+  },
+  "m51.action.notFound": {
+    "message": "This cover record could not be found. Refresh and try again.",
+    "description": "Error when the cover record is unavailable to the viewer."
+  },
+  "m51.action.failed": {
+    "message": "Could not save this change. Try again.",
+    "description": "Fallback error for a failed cover write."
+  },
+  "m51.loads.title": {
+    "message": "Weekly cover load",
+    "description": "Heading for weekly workload by staff member."
+  },
+  "m51.loads.week": {
+    "message": "Week starting",
+    "description": "Label for the week filter. The selected date is adjusted to Monday."
+  },
+  "m51.loads.chooseWeek": {
+    "message": "Choose a week",
+    "description": "Empty state after clearing the week filter."
+  },
+  "m51.loads.empty": {
+    "message": "No cover load recorded for this week",
+    "description": "Empty state for weekly workload."
+  },
+  "m51.loads.total": {
+    "message": "{covers, plural, one {# cover period} other {# cover periods}} · {minutes, number} min",
+    "description": "Weekly number of cover periods and total minutes for one staff member."
+  },
+  "m51.rules.title": {
+    "message": "Fairness rules",
+    "description": "Heading for the read-only fairness rules."
+  },
+  "m51.rules.empty": {
+    "message": "No fairness rules configured",
+    "description": "Empty state for fairness rules."
+  },
+  "m51.rules.effective": {
+    "message": "Effective from {date}",
+    "description": "Effective date of a fairness rule. Date is formatted for the institution."
+  },
+  "m51.rules.active": {
+    "message": "Active",
+    "description": "Badge for an active fairness rule."
+  },
+  "m51.rules.inactive": {
+    "message": "Inactive",
+    "description": "Badge for an inactive fairness rule."
+  },
+  "m51.rules.perWeek": {
+    "message": "Maximum cover periods per week: {count, number}",
+    "description": "Weekly cap on cover periods per staff member."
+  },
+  "m51.rules.perDay": {
+    "message": "Maximum cover periods per day: {count, number}",
+    "description": "Daily cap on cover periods per staff member."
+  },
+  "m51.rules.protected": {
+    "message": "Protected free periods per day: {count, number}",
+    "description": "Number of free periods retained daily for each staff member."
+  },
+  "m51.rules.excluded": {
+    "message": "Staff excluded from cover",
+    "description": "Heading for the list of staff excluded by the rule."
+  },
+  "m51.assignment.notNotified": {
+    "message": "Not yet notified",
+    "description": "Status badge for a cover assignment without a recorded notification."
+  },
   "m57.permission.inventoryRead": {
     "message": "View inventory and assets",
     "description": "Permission description: View stock levels and asset records."
