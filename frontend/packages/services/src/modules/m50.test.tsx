@@ -10,14 +10,16 @@ import {
 import { getCached } from "@nexus/offline";
 import { useQueryClient } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   PERSIST_CACHE_KEY,
   useAppraisalAiSuggestions,
   useAppraisalCycles,
   useAppraisalReview,
   useAppraisalReviews,
+  useCreateStaffGoal,
   usePdCourses,
+  useSetStaffGoalStatus,
   useStaffCertifications,
   useStaffGoals,
   useStaffObservation,
@@ -141,5 +143,61 @@ describe("M50 hooks", () => {
       },
       { timeout: 5000 },
     );
+  });
+});
+
+describe("M50 writes", () => {
+  const input = {
+    staffEmploymentId: STAFF_EMPLOYMENT.rvTom,
+    appraisalCycleId: rvIds.cycle,
+    title: "Refine feedback prompts",
+    dueOn: null,
+  };
+
+  it("refreshes filtered and unfiltered goal lists after saving", async () => {
+    signInAs({ ...ADMIN, tenantId: rv, userId: USER.rvHelen });
+    const { result } = renderHook(
+      () => ({
+        goals: useStaffGoals(),
+        filtered: useStaffGoals(STAFF_EMPLOYMENT.rvTom),
+        create: useCreateStaffGoal(),
+        setStatus: useSetStaffGoalStatus(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(() => expect(result.current.filtered.data?.total).toBe(1), { timeout: 5000 });
+    await act(async () => {
+      const goal = await result.current.create.mutateAsync(input);
+      expect(goal.status).toBe("draft");
+      await result.current.setStatus.mutateAsync({ goalId: goal.id, input: { status: "agreed" } });
+    });
+    await waitFor(
+      () => {
+        for (const list of [result.current.goals, result.current.filtered]) {
+          expect(list.data?.items).toContainEqual(
+            expect.objectContaining({ ...input, status: "agreed" }),
+          );
+        }
+      },
+      { timeout: 5000 },
+    );
+  });
+
+  it("fails offline without sending a request", async () => {
+    signInAs({ ...ADMIN, tenantId: rv, userId: USER.rvTom });
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const fetch = vi.spyOn(globalThis, "fetch");
+    try {
+      const { result } = renderHook(() => useCreateStaffGoal(), {
+        wrapper: wrapper({ db: freshDb() }),
+      });
+      await act(async () => {
+        await expect(result.current.mutateAsync(input)).rejects.toThrow("Connect to save");
+      });
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      fetch.mockRestore();
+      online.mockRestore();
+    }
   });
 });

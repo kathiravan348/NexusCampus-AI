@@ -8,10 +8,17 @@ import {
   StaffGoalSchema,
   StaffObservationSchema,
   pageSchema,
+  type AppraisalAiDecisionInput,
+  type ManagerReviewInput,
+  type SelfReviewInput,
+  type StaffGoalInput,
+  type StaffGoalStatusInput,
+  type StaffObservationInput,
 } from "@nexus/contracts";
-import { useQuery, type QueryKey } from "@tanstack/react-query";
-import type { ApiClient } from "../client";
+import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { ApiClient, Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
 import { NO_PERSIST, useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -120,5 +127,137 @@ export function useAppraisalAiSuggestions(
   return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.appraisalAiSuggestions(s, observationId, appraisalReviewId),
     (c, signal) => c.get("/appraisal-ai-suggestions", AppraisalAiSuggestionPage, query, { signal }),
+  );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+const goalKeys = (s: KeyScope) => [queryKeys.m50.staffGoals(s, null).slice(0, -1)];
+const observationKeys = (s: KeyScope, { observationId }: { observationId: string }) => [
+  queryKeys.m50.staffObservations(s),
+  queryKeys.m50.staffObservation(s, observationId),
+];
+const reviewKeys = (s: KeyScope, { appraisalReviewId }: { appraisalReviewId: string }) => [
+  queryKeys.m50.appraisalReviews(s, null, null).slice(0, -2),
+  queryKeys.m50.appraisalReview(s, appraisalReviewId),
+];
+const suggestionKeys = (s: KeyScope) => [
+  queryKeys.m50.appraisalAiSuggestions(s, null, null).slice(0, -2),
+];
+
+/** M50 writes are online only and stay out of the persisted mutation cache (D166, V-2). */
+function useM50Write<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+  invalidateKeys: (scope: KeyScope, input: Input) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const queryClient = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    meta: NO_PERSIST,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await client.send("POST", path(input), body(input), schema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all(
+        invalidateKeys(scope, input).map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      );
+      return result;
+    },
+  });
+}
+
+export function useCreateStaffGoal() {
+  return useM50Write(
+    () => "/staff-goals",
+    (input: StaffGoalInput) => input,
+    StaffGoalSchema,
+    goalKeys,
+  );
+}
+
+export function useSetStaffGoalStatus() {
+  return useM50Write(
+    ({ goalId }: { goalId: string; input: StaffGoalStatusInput }) =>
+      `/staff-goals/${enc(goalId)}/status`,
+    ({ input }) => input,
+    StaffGoalSchema,
+    goalKeys,
+  );
+}
+
+export function useRecordObservation() {
+  return useM50Write(
+    () => "/staff-observations",
+    (input: StaffObservationInput) => input,
+    StaffObservationSchema,
+    (s) => [queryKeys.m50.staffObservations(s)],
+  );
+}
+
+export function useShareObservation() {
+  return useM50Write(
+    ({ observationId }: { observationId: string }) =>
+      `/staff-observations/${enc(observationId)}/share`,
+    noBody,
+    StaffObservationSchema,
+    observationKeys,
+  );
+}
+
+export function useAcknowledgeObservation() {
+  return useM50Write(
+    ({ observationId }: { observationId: string }) =>
+      `/staff-observations/${enc(observationId)}/acknowledge`,
+    noBody,
+    StaffObservationSchema,
+    observationKeys,
+  );
+}
+
+export function useSubmitSelfReview() {
+  return useM50Write(
+    ({ appraisalReviewId }: { appraisalReviewId: string; input: SelfReviewInput }) =>
+      `/appraisal-reviews/${enc(appraisalReviewId)}/self-review`,
+    ({ input }) => input,
+    AppraisalReviewSchema,
+    reviewKeys,
+  );
+}
+
+export function useSubmitManagerReview() {
+  return useM50Write(
+    ({ appraisalReviewId }: { appraisalReviewId: string; input: ManagerReviewInput }) =>
+      `/appraisal-reviews/${enc(appraisalReviewId)}/manager-review`,
+    ({ input }) => input,
+    AppraisalReviewSchema,
+    reviewKeys,
+  );
+}
+
+export function useSignOffReview() {
+  return useM50Write(
+    ({ appraisalReviewId }: { appraisalReviewId: string }) =>
+      `/appraisal-reviews/${enc(appraisalReviewId)}/sign-off`,
+    noBody,
+    AppraisalReviewSchema,
+    reviewKeys,
+  );
+}
+
+export function useDecideAppraisalAiSuggestion() {
+  return useM50Write(
+    ({ suggestionId }: { suggestionId: string; input: AppraisalAiDecisionInput }) =>
+      `/appraisal-ai-suggestions/${enc(suggestionId)}/decision`,
+    ({ input }) => input,
+    AppraisalAiSuggestionSchema,
+    suggestionKeys,
   );
 }
