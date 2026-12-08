@@ -1,6 +1,6 @@
 # NEX-### — <short title>
 
-**Status:** planned · **Owner:** — · **Builder:** Codex / Gemini (D144) / Local, split <agent>, pre-review <agent> (D142) · **Branch:** task/NEX-### · **Depends on:** NEX-###
+**Status:** planned · **Owner:** — · **Builder:** Codex / Gemini (D144) · **Branch:** task/NEX-### · **Depends on:** NEX-###
 **Requirements:** <REQUIREMENTS ids (G-1, C-2…), module ids (M17…), decisions (D8…)>
 
 ## Goal
