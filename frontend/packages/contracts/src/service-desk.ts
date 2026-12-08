@@ -17,6 +17,7 @@ const validUpdate = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: s
   atOrAfter(updatedAt, createdAt);
 const updateIssue = { message: "updatedAt is before createdAt", path: ["updatedAt"] };
 
+const RequestKindSchema = z.enum(["request", "complaint", "grievance"]);
 const RequestPrioritySchema = z.enum(["low", "normal", "high", "urgent"]);
 const RequestStatusSchema = z.enum([
   "open",
@@ -26,6 +27,7 @@ const RequestStatusSchema = z.enum([
   "closed",
   "withdrawn",
 ]);
+const EventVisibilitySchema = z.enum(["requester", "internal"]);
 
 /** A catalogue entry with first-response and resolution targets. */
 export const ServiceCatalogueItemSchema = z
@@ -64,7 +66,7 @@ export const ServiceRequestSchema = z
     id: IdSchema,
     tenantId: IdSchema,
     reference: z.string().regex(/^SR-\d{4,10}$/),
-    kind: z.enum(["request", "complaint", "grievance"]),
+    kind: RequestKindSchema,
     catalogueItemId: IdSchema.nullable(),
     /** An anonymous grievance stores no raisedByPersonId. */
     raisedByPersonId: IdSchema.nullable(),
@@ -133,7 +135,7 @@ export const ServiceRequestEventSchema = z
     tenantId: IdSchema,
     serviceRequestId: IdSchema,
     kind: z.enum(["comment", "status_change", "assignment", "escalation"]),
-    visibility: z.enum(["requester", "internal"]),
+    visibility: EventVisibilitySchema,
     text: z.string().max(4000).nullable(),
     fromStatus: RequestStatusSchema.nullable(),
     toStatus: RequestStatusSchema.nullable(),
@@ -197,3 +199,65 @@ export const ServiceDeskAiSuggestionSchema = z
     { message: "decidedAt is before createdAt", path: ["decidedAt"] },
   );
 export type ServiceDeskAiSuggestion = z.infer<typeof ServiceDeskAiSuggestionSchema>;
+
+/** Input for raising a request, complaint or grievance (M63, NEX-427). */
+export const ServiceRequestInputSchema = z
+  .strictObject({
+    clientId: z.uuid(),
+    kind: RequestKindSchema,
+    catalogueItemId: IdSchema.nullable(),
+    anonymous: z.boolean(),
+    subject: z.string().trim().min(1).max(200),
+    body: z.string().trim().min(1).max(8000),
+    namedPersonIds: z.array(IdSchema).max(10).refine(unique, {
+      message: "namedPersonIds must be unique",
+    }),
+    attachmentFileIds: z.array(IdSchema).max(5).refine(unique, {
+      message: "attachmentFileIds must be unique",
+    }),
+  })
+  .refine((request) => (request.kind === "request") === (request.catalogueItemId !== null), {
+    message: "catalogueItemId is required for requests and must be null for other kinds",
+    path: ["catalogueItemId"],
+  })
+  .refine((request) => !request.anonymous || request.kind === "grievance", {
+    message: "Only grievances can be anonymous",
+    path: ["anonymous"],
+  })
+  .refine((request) => request.kind === "grievance" || request.namedPersonIds.length === 0, {
+    message: "Only grievances can name people",
+    path: ["namedPersonIds"],
+  });
+export type ServiceRequestInput = z.infer<typeof ServiceRequestInputSchema>;
+
+/** Input for adding a requester or internal comment to a service request. */
+export const ServiceCommentInputSchema = z.strictObject({
+  text: z.string().trim().min(1).max(4000),
+  visibility: EventVisibilitySchema,
+});
+export type ServiceCommentInput = z.infer<typeof ServiceCommentInputSchema>;
+
+/** Input for assigning a service request to a staff profile. */
+export const ServiceAssignInputSchema = z.strictObject({
+  staffProfileId: IdSchema,
+});
+export type ServiceAssignInput = z.infer<typeof ServiceAssignInputSchema>;
+
+/** Input for transitioning a service request's status with an optional note. */
+export const ServiceStatusInputSchema = z.strictObject({
+  toStatus: RequestStatusSchema,
+  note: z.string().trim().min(1).max(500).nullable(),
+});
+export type ServiceStatusInput = z.infer<typeof ServiceStatusInputSchema>;
+
+/** Input for accepting, editing or rejecting an AI service desk suggestion (A-4). */
+export const ServiceAiDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "edited", "rejected"]),
+    editedText: z.string().trim().min(1).max(4000).nullable(),
+  })
+  .refine((input) => (input.decision === "edited") === (input.editedText !== null), {
+    message: "editedText is set iff decision is edited",
+    path: ["editedText"],
+  });
+export type ServiceAiDecisionInput = z.infer<typeof ServiceAiDecisionInputSchema>;
