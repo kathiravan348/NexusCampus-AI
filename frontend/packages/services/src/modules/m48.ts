@@ -1,5 +1,6 @@
 import {
   BankPaymentFileSchema,
+  FileLinkSchema,
   PAGE_SIZE_MAX,
   PayRunSchema,
   PayrollAnomalyFlagSchema,
@@ -8,10 +9,16 @@ import {
   SalaryStructureSchema,
   StatutoryFilingSchema,
   pageSchema,
+  type AnomalyFlagDecisionInput,
+  type Page,
+  type PayRun,
+  type PayrollAnomalyFlag,
+  type Payslip,
 } from "@nexus/contracts";
-import { useQuery, type QueryKey } from "@tanstack/react-query";
-import type { ApiClient } from "../client";
+import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { ApiClient, Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
 import { NO_PERSIST, useServices } from "../query";
 
 /* M48 payroll — L0: online only, never persisted on the device (V-2, D165). */
@@ -113,4 +120,123 @@ export function usePayrollAnomalyFlags(payRunId: string | null = null) {
     (s) => queryKeys.m48.payrollAnomalyFlags(s, payRunId),
     (c, signal) => c.get("/payroll-anomaly-flags", PayrollAnomalyFlagPage, query, { signal }),
   );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+
+const payRunPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m48.payRuns(s).slice(0, -1),
+];
+
+const payslipPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m48.payslips(s, null, null).slice(0, -3),
+];
+
+const anomalyFlagPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m48.payrollAnomalyFlags(s, null).slice(0, -1),
+];
+
+const calculatePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  ...payRunPrefixes(s),
+  ...payslipPrefixes(s),
+  ...anomalyFlagPrefixes(s),
+];
+
+/** M48 writes (NEX-421, D165): online only (L0), never persisted, a new `Idempotency-Key` per call. */
+function useM48Write<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+  invalidateKeys: (scope: KeyScope) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    meta: NO_PERSIST,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const result = await client.send("POST", path(input), body(input), schema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all(
+        invalidateKeys(scope).map((queryKey) => qc.invalidateQueries({ queryKey })),
+      );
+      return result;
+    },
+  });
+}
+
+export function useCalculatePayRun() {
+  return useM48Write<{ payRunId: string }, PayRun>(
+    ({ payRunId }) => `/pay-runs/${enc(payRunId)}/calculate`,
+    noBody,
+    PayRunSchema,
+    calculatePrefixes,
+  );
+}
+
+export function useApprovePayRun() {
+  return useM48Write<{ payRunId: string }, PayRun>(
+    ({ payRunId }) => `/pay-runs/${enc(payRunId)}/approve`,
+    noBody,
+    PayRunSchema,
+    payRunPrefixes,
+  );
+}
+
+export function usePayPayRun() {
+  return useM48Write<{ payRunId: string }, PayRun>(
+    ({ payRunId }) => `/pay-runs/${enc(payRunId)}/pay`,
+    noBody,
+    PayRunSchema,
+    payRunPrefixes,
+  );
+}
+
+export function useCancelPayRun() {
+  return useM48Write<{ payRunId: string }, PayRun>(
+    ({ payRunId }) => `/pay-runs/${enc(payRunId)}/cancel`,
+    noBody,
+    PayRunSchema,
+    payRunPrefixes,
+  );
+}
+
+export function usePublishPayslips() {
+  return useM48Write<{ payRunId: string }, Page<Payslip>>(
+    ({ payRunId }) => `/pay-runs/${enc(payRunId)}/publish-payslips`,
+    noBody,
+    PayslipPage,
+    payslipPrefixes,
+  );
+}
+
+export function useDecideAnomalyFlag() {
+  return useM48Write<{ flagId: string; input: AnomalyFlagDecisionInput }, PayrollAnomalyFlag>(
+    ({ flagId }) => `/payroll-anomaly-flags/${enc(flagId)}/decision`,
+    ({ input }) => input,
+    PayrollAnomalyFlagSchema,
+    anomalyFlagPrefixes,
+  );
+}
+
+/** Requests a short-lived signed download link for a payslip; never cached or persisted (D126, D165). */
+export function usePayslipFileLink() {
+  const { client, scope } = useServices();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    meta: NO_PERSIST,
+    mutationFn: async (payslipId: string) => {
+      if (!scope) throw new Error("Sign in before reading");
+      return client.get(`/payslips/${enc(payslipId)}/file`, FileLinkSchema);
+    },
+  });
 }

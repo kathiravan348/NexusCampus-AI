@@ -6,21 +6,29 @@ import {
   STAGE5_PAY_IDS,
   TENANT,
   USER,
+  mockDb,
   resetMockDb,
 } from "@nexus/mocks";
 import { getCached } from "@nexus/offline";
-import { renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   PERSIST_CACHE_KEY,
+  useApprovePayRun,
   useBankPaymentFiles,
+  useCalculatePayRun,
+  useCancelPayRun,
+  useDecideAnomalyFlag,
   useMe,
+  usePayPayRun,
   usePayRun,
   usePayRuns,
   usePayrollAnomalyFlags,
   usePayrollRulePacks,
   usePayslip,
+  usePayslipFileLink,
   usePayslips,
+  usePublishPayslips,
   useSalaryStructures,
   useStatutoryFilings,
 } from "../index";
@@ -35,8 +43,10 @@ const rvTomProfile = ROLE_PROFILES.find(
 if (!rvTomProfile) throw new Error("Missing Riverside Tom staff profile");
 
 const rvPaidRun = STAGE5_PAY_IDS[TENANT.riverside].paidRun;
+const rvPreviewRun = STAGE5_PAY_IDS[TENANT.riverside].otherRun;
 const rvTomEmployment = STAFF_EMPLOYMENT.rvTom;
 const rvTomSlip = STAFF_PAY_IDS[rvTomEmployment].slip;
+const T = { timeout: 5000 };
 
 describe("M48 hooks", () => {
   it("loads all M48 payroll endpoints for Riverside admin", async () => {
@@ -165,5 +175,125 @@ describe("M48 hooks", () => {
       },
       { timeout: 5000 },
     );
+  });
+});
+
+function seedDraftPayRun() {
+  const baseRun = mockDb.payRuns.find((r) => r.id === rvPreviewRun)!;
+  const baseSlip = mockDb.payslips.find((s) => s.id === rvTomSlip)!;
+  const baseFlag = mockDb.payrollAnomalyFlags.find((f) => f.tenantId === TENANT.riverside)!;
+  const runId = "pay-run-rv-svc-draft";
+  const flagId = "pay-anomaly-rv-svc-crit";
+  mockDb.payRuns.push({
+    ...baseRun,
+    id: runId,
+    status: "draft",
+    staffCount: 0,
+    grossTotal: 0,
+    deductionTotal: 0,
+    netTotal: 0,
+  });
+  mockDb.payslips.push({
+    ...baseSlip,
+    id: "payslip-rv-svc-tom",
+    payRunId: runId,
+    publishedAt: null,
+  });
+  mockDb.payrollAnomalyFlags.push({
+    ...baseFlag,
+    id: flagId,
+    payRunId: runId,
+    severity: "critical",
+    resolution: "open",
+    resolvedByStaffProfileId: null,
+    resolvedAt: null,
+    resolutionNote: null,
+  });
+  return { runId, flagId };
+}
+
+describe("M48 write and payslip file link hooks (L0 online only)", () => {
+  it("runs calculate, decide flag, approve, publish, pay and cancel and refreshes queries", async () => {
+    const { runId, flagId } = seedDraftPayRun();
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const { result } = renderHook(
+      () => ({
+        payRuns: usePayRuns(),
+        payRun: usePayRun(runId),
+        previewRun: usePayRun(rvPreviewRun),
+        payslips: usePayslips(runId),
+        flags: usePayrollAnomalyFlags(runId),
+        calculate: useCalculatePayRun(),
+        decide: useDecideAnomalyFlag(),
+        approve: useApprovePayRun(),
+        publish: usePublishPayslips(),
+        pay: usePayPayRun(),
+        cancel: useCancelPayRun(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(() => expect(result.current.payRun.data?.status).toBe("draft"), T);
+
+    await act(async () => {
+      const r = result.current;
+      expect(await r.calculate.mutateAsync({ payRunId: runId })).toMatchObject({
+        status: "calculated",
+        staffCount: 1,
+      });
+      const f = await r.decide.mutateAsync({
+        flagId,
+        input: { resolution: "dismissed", note: "Approved variance." },
+      });
+      expect(f.resolution).toBe("dismissed");
+      expect((await r.approve.mutateAsync({ payRunId: runId })).status).toBe("approved");
+      expect((await r.publish.mutateAsync({ payRunId: runId })).items[0]?.publishedAt).toBeTruthy();
+      expect((await r.pay.mutateAsync({ payRunId: runId })).status).toBe("paid");
+      expect((await r.cancel.mutateAsync({ payRunId: rvPreviewRun })).status).toBe("cancelled");
+    });
+    await waitFor(() => {
+      const r = result.current;
+      expect(r.payRun.data?.status).toBe("paid");
+      expect(r.payRuns.data?.items).toContainEqual(
+        expect.objectContaining({ id: runId, status: "paid" }),
+      );
+      expect(r.flags.data?.items[0]?.resolution).toBe("dismissed");
+      expect(r.payslips.data?.items[0]?.publishedAt).not.toBeNull();
+      expect(r.previewRun.data?.status).toBe("cancelled");
+    }, T);
+  });
+
+  it("fetches a payslip file link without persisting it and blocks writes when offline", async () => {
+    const scope = { tenantId: TENANT.riverside, userId: USER.rvTom };
+    signInAs({ ...ADMIN, ...scope });
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({ me: useMe(), fileLink: usePayslipFileLink(), calculate: useCalculatePayRun() }),
+      { wrapper: wrapper({ db, persistThrottleMs: 0 }) },
+    );
+    await waitFor(() => expect(result.current.me.isSuccess).toBe(true), T);
+
+    let url = "";
+    await act(async () => {
+      url = (await result.current.fileLink.mutateAsync(rvTomSlip)).url;
+      expect(url).toMatch(/^https:\/\/storage\.invalid\/files\/[0-9a-f-]+$/);
+    });
+    await waitFor(async () => {
+      const cached = await getCached(db, scope, PERSIST_CACHE_KEY);
+      expect(cached).not.toBeNull();
+      expect(JSON.stringify(cached)).not.toContain(url);
+      expect(JSON.stringify(cached)).not.toContain("storage.invalid");
+    }, T);
+
+    const reachable = vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(false);
+    const requests = vi.spyOn(globalThis, "fetch");
+    try {
+      await expect(
+        result.current.calculate.mutateAsync({ payRunId: rvPreviewRun }),
+      ).rejects.toThrow("Connect to save");
+      expect(requests).not.toHaveBeenCalled();
+    } finally {
+      requests.mockRestore();
+      reachable.mockRestore();
+    }
   });
 });
