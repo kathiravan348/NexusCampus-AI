@@ -644,7 +644,7 @@ Previously loaded vendors and requisitions can be viewed offline. When offline, 
 
 ## Facilities & bookings
 
-Open **Facilities & bookings** from the menu. Staff with booking access can see their own room bookings. Facilities managers can see all bookings at their institution. The page shows **No access** when booking permission is missing.
+Open **Facilities & bookings** from the menu. Staff and learners with booking access can see their own room bookings. Learners have access to the **Bookings** tab. Facilities managers can see all bookings at their institution. The page shows **No access** when booking permission is missing.
 
 - **Bookings** shows the room, purpose, start and end times in the institution’s time zone, attendee count when recorded, and booking status. Rejected bookings show the reason for rejection.
 - **Maintenance** shows the tickets you reported if you have permission to report issues. Facilities managers see all tickets at their institution. Select **View details** to read the description and see how many photos are attached.

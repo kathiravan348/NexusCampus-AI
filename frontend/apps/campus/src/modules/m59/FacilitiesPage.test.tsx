@@ -49,9 +49,7 @@ describe("FacilitiesPage (M59)", () => {
   });
 
   it("shows all Riverside bookings, rejection reasons and plans to an admin", async () => {
-    const index = mockDb.facilityBookings.findIndex(
-      (booking) => booking.tenantId === tenant,
-    );
+    const index = mockDb.facilityBookings.findIndex((booking) => booking.tenantId === tenant);
     const booking = mockDb.facilityBookings[index]!;
     const staff = mockDb.roleProfiles.find(
       (profile) => profile.tenantId === tenant && profile.kind === "staff",
@@ -111,19 +109,63 @@ describe("FacilitiesPage (M59)", () => {
     expect(screen.queryByRole("tab", { name: "Plans" })).not.toBeInTheDocument();
   });
 
-  it.each(["guardian", "learner"] as const)(
-    "hides the menu entry and blocks the route for a Riverside %s",
-    async (role) => {
-      const as = persona(tenant, role);
-      const initial = renderApp("/", { as, modules: MODULES });
-      const nav = await screen.findByRole("navigation", { name: "Main navigation" });
-      expect.soft(within(nav).queryByRole("link", { name: pageTitle })).not.toBeInTheDocument();
-      initial.unmount();
+  it("opens only their own bookings from the menu for a Riverside learner", async () => {
+    const as = persona(tenant, "learner");
+    const person = mockDb.users.find((user) => user.id === as.userId)!.personId;
+    const index = mockDb.facilityBookings.findIndex((booking) => booking.tenantId === tenant);
+    mockDb.facilityBookings[index] = {
+      ...mockDb.facilityBookings[index]!,
+      bookedByPersonId: person,
+      purpose: "Study group booking",
+    };
+    const bookings = mockDb.facilityBookings.filter((booking) => booking.tenantId === tenant);
+    const own = bookings.filter((booking) => booking.bookedByPersonId === person);
+    const others = bookings.filter((booking) => booking.bookedByPersonId !== person);
+    expect(own.length).toBeGreaterThan(0);
+    expect(others.length).toBeGreaterThan(0);
 
-      renderApp(route, { as, modules: MODULES });
-      expect(await screen.findByRole("heading", { name: "No access" })).toBeInTheDocument();
-    },
-  );
+    const requested: string[] = [];
+    const fetch = globalThis.fetch;
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" || input instanceof URL ? String(input) : input.url;
+      requested.push(url);
+      return fetch(input, init);
+    });
+
+    try {
+      const { router } = renderApp("/", { as, modules: MODULES });
+      const nav = await screen.findByRole("navigation", { name: "Main navigation" });
+      fireEvent.click(await within(nav).findByRole("link", { name: pageTitle }));
+      const list = await screen.findByRole("list", { name: "Room bookings" });
+      expect(router.state.location.pathname).toBe(route);
+      expect(screen.getByRole("tab", { name: "Bookings", selected: true })).toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: "Maintenance" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: "Plans" })).not.toBeInTheDocument();
+      expect(within(list).getAllByRole("listitem")).toHaveLength(own.length);
+      for (const booking of own) {
+        expect(within(list).getByText(booking.purpose)).toBeInTheDocument();
+      }
+      for (const booking of others) {
+        expect(within(list).queryByText(booking.purpose)).not.toBeInTheDocument();
+      }
+      expect(requested.some((url) => url.includes("/facility-bookings"))).toBe(true);
+      const maintenanceEndpoint = /\/maintenance-(tickets|plans|ai-triages)/;
+      expect(requested.filter((url) => maintenanceEndpoint.test(url))).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("hides the menu entry and blocks the route for a Riverside guardian", async () => {
+    const as = persona(tenant, "guardian");
+    const initial = renderApp("/", { as, modules: MODULES });
+    const nav = await screen.findByRole("navigation", { name: "Main navigation" });
+    expect(within(nav).queryByRole("link", { name: pageTitle })).not.toBeInTheDocument();
+    initial.unmount();
+
+    renderApp(route, { as, modules: MODULES });
+    expect(await screen.findByRole("heading", { name: "No access" })).toBeInTheDocument();
+  });
 
   it("shows cached room bookings and room names with the offline note", async () => {
     const as = persona(tenant, "teacher");
