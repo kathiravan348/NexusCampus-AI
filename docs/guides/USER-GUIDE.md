@@ -589,14 +589,21 @@ Staff members open **Payroll** from the menu to view their own published payslip
 
 Open **Appraisal & development** from the menu. Staff can see their own goals, observations shared with them, reviews and certifications. Families and learners receive **No access** if they open the page address.
 
-- **Goals** lists each goal with its status, due date and appraisal cycle when available.
-- **Observations** shows when an observation took place, who observed, its focus, ratings and sharing status. Select **View details** to read the comments.
-- **Reviews** shows each review with its reviewer, status, overall rating and any completion or sign-off dates. Select **View details** to read **Self-review comments** and **Manager comments**.
+- **Goals** lists each goal with its status, due date and appraisal cycle when available. Select **Add goal**, enter a title, and optionally choose a **Due date (optional)** and an open **Appraisal cycle (optional)**. If you have several employments, use **Employment** to choose one. When your appraisal still needs to be set up, the tab shows **You can add goals once your appraisal is set up.**
+- **Observations** shows when an observation took place, who observed, its focus, ratings and sharing status. Select **View details** to read the comments. Select **Acknowledge** on a shared observation about you to confirm receipt.
+- **Reviews** shows each review with its reviewer, status, overall rating and any completion or sign-off dates. Select **View details** to read **Self-review comments** and **Manager comments**. During an open cycle, use **Write self review** to enter your comments and **Submit review** to save them. When your review is completed, select **Sign off** and confirm.
 - **Development** shows **Certifications**, including the issuer and dates. **Expires soon** marks certifications due to expire within 60 days. Staff with access to the course catalogue also see **Professional development courses** and their providers, formats, hours and dates.
 
-Appraisal managers start at **Pick a staff member**. Use **Staff member** to open that person's appraisal records. Managers with staff directory access can select staff by name and view their goals, observations, reviews and certifications. Managers without staff directory access can select staff who have goals or reviews. The picker shows labels such as **Staff 1** when a name is unavailable. Staff directory access is required to see observations and certifications. The course catalogue is available to managers with catalogue access. Managers can see appraisal cycle dates and deadlines in **Reviews**. When available, the detail panels show managers **AI suggestion — a person decides**, along with the suggestion, its reasons and decision status.
+Appraisal managers start at **Pick a staff member**. Use **Staff member** to open that person's appraisal records. Managers with staff directory access can select staff by name and view their goals, observations, reviews and certifications. Managers without staff directory access can select staff who have goals or reviews. The picker shows labels such as **Staff 1** when a name is unavailable. Staff directory access is required to see observations and certifications. The course catalogue is available to managers with catalogue access. Managers can see appraisal cycle dates and deadlines in **Reviews**.
 
-Previously loaded goals, cycles, courses and certifications can be viewed offline. The observation and review records require an internet connection and display **Connect to see this** while offline.
+- Select **Add goal** to make a goal for the selected staff member. Choose **Agree** or **Drop** on a draft goal. On an agreed goal, choose **Achieved**, **Partly achieved**, **Not achieved**, or **Drop**. Confirm when dropping a goal.
+- Use **Record observation** for another staff member. Enter the observation time and focus, optionally use **Add rating** for each criterion and enter comments, then select **Save**. Select **Share** on an observation you recorded to share it with the person observed.
+- If you are the assigned reviewer and the review is at **Manager review**, select **Write manager review**, enter comments, select an **Overall rating**, and select **Submit review**.
+- The detail panels show **AI suggestion — a person decides** when a suggestion is available, along with its reasons and decision status. Select **Accept** or **Reject** on a pending suggestion. The decision is recorded separately from goals, ratings and review text.
+
+Previously loaded goals, cycles, courses and certifications can be viewed offline. The observation and review records require an internet connection and display **Connect to see this** while offline. Saving changes requires an internet connection. If a record changed after you opened it, the page shows **This record changed. Refresh and try again**.
+
+State as of 2026-12-08.
 
 ## Inventory & assets
 
