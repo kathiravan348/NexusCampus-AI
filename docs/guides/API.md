@@ -1432,3 +1432,33 @@ Paths are relative to `/api/v1`. All endpoints require the M88 entitlement. Retu
 ARCHIVE READ, ARCHIVE MANAGE and RETURN MANAGE refer to `m88.archive.read`, `m88.archive.manage` and `m88.return.manage`. Starting a run and recording submission also require an active staff profile. A start uses a pack effective on the tenant’s current date and a tenant institution of an eligible type.
 
 Writes are online only and require an `Idempotency-Key`. A successful response is replayed for the same tenant, viewer, path and key. A missing or invalid session returns `401`. A disabled module, missing permission or required active staff profile returns `403`. Unknown or out-of-scope records or filters return `404`. A duplicate non-rejected run for the same pack, institution and period, an invalid status transition, a repeated hold state or a hold change on a crypto-shredded record returns `409`. Invalid input, including a missing idempotency key, an ineligible institution, an ineffective pack or a missing required note, returns `422`.
+
+## Governance & policies (M90) — mock (NEX-413, NEX-430)
+
+Paths are relative to `/api/v1`. All endpoints require the M90 entitlement and are tenant-scoped. List endpoints accept `page` and `pageSize` and return the standard page envelope. File IDs are opaque.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /governance-bodies` | GOVERNANCE READ or MANAGE | `200 Page<GovernanceBody>`. |
+| `GET /governance-meetings` | GOVERNANCE READ or MANAGE | Optional `bodyId`. Returns `200 Page<GovernanceMeeting>`. |
+| `GET /governance-meetings/:id` | GOVERNANCE READ or MANAGE | `200 GovernanceMeeting` with its ordered agenda. |
+| `GET /governance-resolutions` | GOVERNANCE READ or MANAGE | Optional `meetingId`. Returns `200 Page<GovernanceResolution>`. |
+| `GET /governance-minutes` | GOVERNANCE READ or MANAGE | Optional `meetingId`. Returns `200 Page<GovernanceMinutes>`. Readers see approved minutes, and managers also see drafts. |
+| `GET /governance-minutes/:id` | GOVERNANCE READ or MANAGE | `200 GovernanceMinutes` with the same visibility rules. |
+| `GET /governance-minutes-ai-summaries` | GOVERNANCE MANAGE | Optional `minutesId`. Returns `200 Page<GovernanceMinutesAiSummary>`. |
+| `GET /policies` | POLICY READ or MANAGE | `200 Page<Policy>`. Readers see active policies. Managers can also retrieve inactive policies. |
+| `GET /policies/:id` | POLICY READ or MANAGE | `200 Policy` with the same visibility rules. |
+| `GET /policy-versions` | POLICY READ or MANAGE | Optional `policyId`. Returns `200 Page<PolicyVersion>`. Only managers see drafts. |
+| `GET /policy-acknowledgements` | POLICY READ, ACKNOWLEDGE or MANAGE | Optional `policyVersionId`. Returns `200 Page<PolicyAcknowledgement>` for visible versions. Viewers see their own rows. Managers can read all rows. |
+| `POST /governance-meetings` | GOVERNANCE MANAGE | `GovernanceMeetingInput` includes a client UUID, a tenant body, times and ordered agenda. Returns `201 GovernanceMeeting` or `200` for a previously recorded client UUID. |
+| `POST /governance-meetings/:id/hold` | GOVERNANCE MANAGE | Empty body. Marks a scheduled meeting whose start has arrived as held. Returns `200 GovernanceMeeting`. |
+| `POST /governance-meetings/:id/cancel` | GOVERNANCE MANAGE | `GovernanceMeetingCancelInput` includes a 1–300 character reason. Returns `200 GovernanceMeeting`. |
+| `POST /governance-resolutions` | GOVERNANCE MANAGE | `GovernanceResolutionInput` includes a client UUID, held meeting, agenda order, unique number, text, votes and outcome. Returns `201 GovernanceResolution` or `200` for a previously recorded client UUID. |
+| `POST /governance-minutes/:id/approve` | GOVERNANCE MANAGE | Empty body. Approves draft minutes. Returns `200 GovernanceMinutes`. |
+| `POST /governance-minutes-ai-summaries/:id/decision` | GOVERNANCE MANAGE | `GovernanceAiSummaryDecisionInput` accepts, edits or rejects a pending summary. Editing requires 1–2,000 characters. Returns `200 GovernanceMinutesAiSummary`. |
+| `POST /policy-versions/:id/approve` | POLICY MANAGE | `PolicyVersionApproveInput` requires the effective date and accepts an optional later review date and approving body. Approves the draft and supersedes the current approved version. Returns `200 PolicyVersion`. |
+| `POST /policy-acknowledgements` | POLICY ACKNOWLEDGE | `PolicyAcknowledgementInput` includes a client UUID and version ID. The service determines the viewer's subject from the policy audience and their active profile. Returns `201 PolicyAcknowledgement` or `200` if already recorded with this client UUID. |
+
+GOVERNANCE READ and MANAGE refer to `m90.governance.read` and `m90.governance.manage`. POLICY READ, ACKNOWLEDGE and MANAGE refer to `m90.policy.read`, `m90.policy.acknowledge` and `m90.policy.manage`. Recording resolutions, approving minutes or policy versions, and deciding on AI summaries require an active staff profile. Policy acknowledgements apply to active policies with an approved version that requires acknowledgement for the viewer's audience.
+
+POSTs require `Idempotency-Key`. Successful responses replay for the same tenant, viewer, path and key. Governance and policy management writes require a connection. Acknowledgements can queue offline. An invalid session returns `401`. Missing entitlement, permission or a qualifying profile returns `403`. Unknown, hidden or out-of-tenant records and filters return `404`. An invalid state transition, duplicate resolution number, duplicate acknowledgement with another client UUID, or scheduling for a body of an inactive institution returns `409`. Invalid input, including a missing idempotency key, an invalid agenda position or invalid dates or votes, returns `422`.

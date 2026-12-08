@@ -699,6 +699,19 @@ Open **Archive & statutory returns**. The menu requires archive read access and 
 
 Previously loaded information is available offline. All return and legal hold changes show **Connect to save** while offline. The archive shows version information without providing file uploads or downloads.
 
+## Governance & policies
+
+Open **Governance & policies** when your institution has enabled it and your role can read policies.
+
+- In **Policies**, find active policies by code, title and category. Check the current version, its effective date and the next review date. **Versions** shows each version's status, effective date and summary of changes.
+- If a version shows **Acknowledgement needed** and your role can acknowledge it, choose **Acknowledge**. When you are offline, **Waiting to send** appears until the app sends the acknowledgement after reconnecting. A completed acknowledgement shows **Acknowledged**.
+- Policy managers can choose **Approve version** on a **Draft**, enter **Effective from** and optionally enter a later **Next review (optional)** date. If you can see governance bodies, you can also choose an **Approving body (optional)**. Choose **Confirm** to make this version current and supersede the previous approved version.
+- If your role can read governance records, open **Meetings** to see **Governance bodies** and their meetings. Choose **View details** on a meeting to see its **Agenda**, **Resolutions** and approved **Minutes**.
+- Governance managers can choose **Schedule meeting**, select a **Governance body**, enter the details and put each agenda item on its own line. After the start has passed, choose **Mark held**. To cancel a scheduled meeting, choose **Cancel**, enter a **Cancellation reason** and choose **Confirm**.
+- On a held meeting, choose **Record resolution**, complete the agenda item, number, text, votes and outcome, then choose **Save**. Choose **Approve minutes** and **Confirm** for draft minutes. Where an **AI suggestion — a person decides** appears, choose **Accept**, **Edit** or **Reject**. If editing, enter your **Edited summary** and choose **Save**.
+
+Previously loaded records remain available offline. Meeting changes, decisions on AI summaries, and approvals display **Connect to save** until you reconnect. This screen displays version details for policies and minutes.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

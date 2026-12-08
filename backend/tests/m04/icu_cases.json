@@ -280,7 +280,15 @@
     "valid": true
   },
   {
+    "text": "1 से 2,000 वर्णों में सारांश दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 300 वर्णों का कानूनी रोक का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 300 वर्णों में कारण दर्ज करें।",
     "valid": true
   },
   {
@@ -308,7 +316,15 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 2,000 எழுத்துகளுக்குள் சுருக்கத்தை உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 2,000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 300 எழுத்துகளுக்குள் காரணத்தை உள்ளிடுங்கள்.",
     "valid": true
   },
   {
@@ -700,6 +716,10 @@
     "valid": true
   },
   {
+    "text": "AI सारांश संपादित करें",
+    "valid": true
+  },
+  {
     "text": "AI सुझाव",
     "valid": true
   },
@@ -721,6 +741,10 @@
   },
   {
     "text": "AI सुझाव — निर्णय एक व्यक्ति लेता है",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव — निर्णय कोई व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -820,6 +844,10 @@
     "valid": true
   },
   {
+    "text": "AI சுருக்கத்தைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "AI சுருக்கம்",
     "valid": true
   },
@@ -857,6 +885,10 @@
   },
   {
     "text": "AI பரிந்துரை — ஒரு நபரே முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரை — ஒரு நபர் முடிவு செய்கிறார்",
     "valid": true
   },
   {
@@ -984,6 +1016,14 @@
     "valid": true
   },
   {
+    "text": "Abstentions",
+    "valid": true
+  },
+  {
+    "text": "Academic",
+    "valid": true
+  },
+  {
     "text": "Academic calendar",
     "valid": true
   },
@@ -993,6 +1033,10 @@
   },
   {
     "text": "Academic periods",
+    "valid": true
+  },
+  {
+    "text": "Academic senate",
     "valid": true
   },
   {
@@ -1124,7 +1168,15 @@
     "valid": true
   },
   {
+    "text": "Acknowledgement needed",
+    "valid": true
+  },
+  {
     "text": "Action",
+    "valid": true
+  },
+  {
+    "text": "Action items",
     "valid": true
   },
   {
@@ -1345,6 +1397,18 @@
   },
   {
     "text": "Age eligibility",
+    "valid": true
+  },
+  {
+    "text": "Agenda",
+    "valid": true
+  },
+  {
+    "text": "Agenda item",
+    "valid": true
+  },
+  {
+    "text": "Agenda items, one per line",
     "valid": true
   },
   {
@@ -1732,6 +1796,10 @@
     "valid": true
   },
   {
+    "text": "Approve minutes",
+    "valid": true
+  },
+  {
     "text": "Approve or deny access requests, grants and keys.",
     "valid": true
   },
@@ -1748,6 +1816,10 @@
     "valid": true
   },
   {
+    "text": "Approve version",
+    "valid": true
+  },
+  {
     "text": "Approved",
     "valid": true
   },
@@ -1760,6 +1832,10 @@
     "valid": true
   },
   {
+    "text": "Approved on {date}",
+    "valid": true
+  },
+  {
     "text": "Approved positions",
     "valid": true
   },
@@ -1769,6 +1845,14 @@
   },
   {
     "text": "Approve…",
+    "valid": true
+  },
+  {
+    "text": "Approving body (optional)",
+    "valid": true
+  },
+  {
+    "text": "Approving this draft supersedes the current approved version.",
     "valid": true
   },
   {
@@ -2384,6 +2468,10 @@
     "valid": true
   },
   {
+    "text": "Browse institutional policies, governance bodies and meeting records.",
+    "valid": true
+  },
+  {
     "text": "Browse learner records and open a profile for enrolments, documents and family links.",
     "valid": true
   },
@@ -2560,6 +2648,10 @@
     "valid": true
   },
   {
+    "text": "Cancel meeting",
+    "valid": true
+  },
+  {
     "text": "Cancel pay run",
     "valid": true
   },
@@ -2581,6 +2673,10 @@
   },
   {
     "text": "Cancel this pending leave request? The pending days will return to your balance.",
+    "valid": true
+  },
+  {
+    "text": "Cancellation reason",
     "valid": true
   },
   {
@@ -2756,6 +2852,10 @@
     "valid": true
   },
   {
+    "text": "Check the agenda item, resolution number, text, and vote totals for the selected outcome.",
+    "valid": true
+  },
+  {
     "text": "Check the copy, borrower and due date.",
     "valid": true
   },
@@ -2765,6 +2865,10 @@
   },
   {
     "text": "Check the entered information and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the fields and try again.",
     "valid": true
   },
   {
@@ -3384,6 +3488,10 @@
     "valid": true
   },
   {
+    "text": "Committee",
+    "valid": true
+  },
+  {
     "text": "Communication",
     "valid": true
   },
@@ -3476,11 +3584,19 @@
     "valid": true
   },
   {
+    "text": "Confirm that these draft minutes are ready for approval.",
+    "valid": true
+  },
+  {
     "text": "Confirm that you consent to be contacted.",
     "valid": true
   },
   {
     "text": "Confirm that you submitted the return to the authority. The app sends nothing to the authority.",
+    "valid": true
+  },
+  {
+    "text": "Confirm that you want to cancel this scheduled meeting.",
     "valid": true
   },
   {
@@ -4044,6 +4160,10 @@
     "valid": true
   },
   {
+    "text": "Current version {number}",
+    "valid": true
+  },
+  {
     "text": "Curriculum",
     "valid": true
   },
@@ -4277,6 +4397,10 @@
   },
   {
     "text": "Default retention",
+    "valid": true
+  },
+  {
+    "text": "Deferred",
     "valid": true
   },
   {
@@ -4796,6 +4920,10 @@
     "valid": true
   },
   {
+    "text": "Edit AI summary",
+    "valid": true
+  },
+  {
     "text": "Edit campus",
     "valid": true
   },
@@ -4829,6 +4957,10 @@
   },
   {
     "text": "Edited",
+    "valid": true
+  },
+  {
+    "text": "Edited summary",
     "valid": true
   },
   {
@@ -4952,6 +5084,10 @@
     "valid": true
   },
   {
+    "text": "End ({timeZone})",
+    "valid": true
+  },
+  {
     "text": "End date",
     "valid": true
   },
@@ -5028,6 +5164,10 @@
     "valid": true
   },
   {
+    "text": "Enter a body, meeting title and agenda. The end must be after the start and within 12 hours.",
+    "valid": true
+  },
+  {
     "text": "Enter a label of up to 120 characters.",
     "valid": true
   },
@@ -5076,6 +5216,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason of 1 to 300 characters.",
+    "valid": true
+  },
+  {
     "text": "Enter a reason to reject this entry.",
     "valid": true
   },
@@ -5105,6 +5249,10 @@
   },
   {
     "text": "Enter a start date.",
+    "valid": true
+  },
+  {
+    "text": "Enter a summary of 1 to 2,000 characters.",
     "valid": true
   },
   {
@@ -5197,6 +5345,10 @@
   },
   {
     "text": "Enter an authority reference of at most 100 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter an effective date. If you enter a review date, it must be after the effective date.",
     "valid": true
   },
   {
@@ -5664,6 +5816,10 @@
     "valid": true
   },
   {
+    "text": "Finance",
+    "valid": true
+  },
+  {
     "text": "Finance fields",
     "valid": true
   },
@@ -5936,6 +6092,10 @@
     "valid": true
   },
   {
+    "text": "Go back",
+    "valid": true
+  },
+  {
     "text": "Go to home",
     "valid": true
   },
@@ -5965,6 +6125,22 @@
   },
   {
     "text": "Goods receipts",
+    "valid": true
+  },
+  {
+    "text": "Governance & policies",
+    "valid": true
+  },
+  {
+    "text": "Governance bodies",
+    "valid": true
+  },
+  {
+    "text": "Governance body",
+    "valid": true
+  },
+  {
+    "text": "Governing board",
     "valid": true
   },
   {
@@ -6092,6 +6268,10 @@
     "valid": true
   },
   {
+    "text": "Health & safety",
+    "valid": true
+  },
+  {
     "text": "Health fields",
     "valid": true
   },
@@ -6121,6 +6301,10 @@
   },
   {
     "text": "Hebrew",
+    "valid": true
+  },
+  {
+    "text": "Held",
     "valid": true
   },
   {
@@ -6252,6 +6436,10 @@
     "valid": true
   },
   {
+    "text": "Human resources",
+    "valid": true
+  },
+  {
     "text": "Hybrid",
     "valid": true
   },
@@ -6285,6 +6473,10 @@
   },
   {
     "text": "IT",
+    "valid": true
+  },
+  {
+    "text": "IT & data",
     "valid": true
   },
   {
@@ -7272,6 +7464,10 @@
     "valid": true
   },
   {
+    "text": "Location (optional)",
+    "valid": true
+  },
+  {
     "text": "Location unavailable",
     "valid": true
   },
@@ -7608,6 +7804,10 @@
     "valid": true
   },
   {
+    "text": "Mark held",
+    "valid": true
+  },
+  {
     "text": "Mark paid",
     "valid": true
   },
@@ -7784,6 +7984,22 @@
     "valid": true
   },
   {
+    "text": "Meeting cancelled.",
+    "valid": true
+  },
+  {
+    "text": "Meeting marked as held.",
+    "valid": true
+  },
+  {
+    "text": "Meeting scheduled.",
+    "valid": true
+  },
+  {
+    "text": "Meeting title",
+    "valid": true
+  },
+  {
     "text": "Meetings",
     "valid": true
   },
@@ -7885,6 +8101,10 @@
   },
   {
     "text": "Minutes",
+    "valid": true
+  },
+  {
+    "text": "Minutes approved.",
     "valid": true
   },
   {
@@ -8208,6 +8428,14 @@
     "valid": true
   },
   {
+    "text": "Next review (optional)",
+    "valid": true
+  },
+  {
+    "text": "Next review on {date}",
+    "valid": true
+  },
+  {
     "text": "Nexus Assist",
     "valid": true
   },
@@ -8409,6 +8637,10 @@
   },
   {
     "text": "No approval workflows",
+    "valid": true
+  },
+  {
+    "text": "No approving body",
     "valid": true
   },
   {
@@ -10280,6 +10512,10 @@
     "valid": true
   },
   {
+    "text": "Passed",
+    "valid": true
+  },
+  {
     "text": "Passkey",
     "valid": true
   },
@@ -10593,6 +10829,14 @@
   },
   {
     "text": "Plumbing",
+    "valid": true
+  },
+  {
+    "text": "Policies",
+    "valid": true
+  },
+  {
+    "text": "Policy version approved.",
     "valid": true
   },
   {
@@ -11104,6 +11348,10 @@
     "valid": true
   },
   {
+    "text": "Read institutional policies and view governance meetings.",
+    "valid": true
+  },
+  {
     "text": "Read message threads, notices and meeting bookings.",
     "valid": true
   },
@@ -11325,6 +11573,10 @@
   },
   {
     "text": "Record receipt",
+    "valid": true
+  },
+  {
+    "text": "Record resolution",
     "valid": true
   },
   {
@@ -11753,6 +12005,22 @@
   },
   {
     "text": "Resolution layers",
+    "valid": true
+  },
+  {
+    "text": "Resolution number",
+    "valid": true
+  },
+  {
+    "text": "Resolution recorded.",
+    "valid": true
+  },
+  {
+    "text": "Resolution text",
+    "valid": true
+  },
+  {
+    "text": "Resolutions",
     "valid": true
   },
   {
@@ -12365,6 +12633,10 @@
   },
   {
     "text": "Schedule a subject offering into the weekly timetable. Room, teacher and class clashes are checked automatically.",
+    "valid": true
+  },
+  {
+    "text": "Schedule meeting",
     "valid": true
   },
   {
@@ -13140,6 +13412,10 @@
     "valid": true
   },
   {
+    "text": "Start ({timeZone})",
+    "valid": true
+  },
+  {
     "text": "Start a rollover dry run",
     "valid": true
   },
@@ -13312,6 +13588,10 @@
     "valid": true
   },
   {
+    "text": "Subcommittee",
+    "valid": true
+  },
+  {
     "text": "Subject",
     "valid": true
   },
@@ -13468,7 +13748,15 @@
     "valid": true
   },
   {
+    "text": "Summary decision saved.",
+    "valid": true
+  },
+  {
     "text": "Sunday",
+    "valid": true
+  },
+  {
+    "text": "Superseded",
     "valid": true
   },
   {
@@ -14125,6 +14413,10 @@
   },
   {
     "text": "This change conflicts with an existing record. Check the period or current status and try again.",
+    "valid": true
+  },
+  {
+    "text": "This change conflicts with an existing record. Refresh and try again.",
     "valid": true
   },
   {
@@ -15128,6 +15420,10 @@
     "valid": true
   },
   {
+    "text": "Version {number}",
+    "valid": true
+  },
+  {
     "text": "Version {version, number}",
     "valid": true
   },
@@ -15417,6 +15713,14 @@
   },
   {
     "text": "Void",
+    "valid": true
+  },
+  {
+    "text": "Votes against",
+    "valid": true
+  },
+  {
+    "text": "Votes for",
     "valid": true
   },
   {
@@ -15813,6 +16117,10 @@
   },
   {
     "text": "You are offline. Previously loaded information is available where saved.",
+    "valid": true
+  },
+  {
+    "text": "You are offline. Previously loaded records are available.",
     "valid": true
   },
   {
@@ -16964,6 +17272,10 @@
     "valid": true
   },
   {
+    "text": "{date} को मंज़ूर",
+    "valid": true
+  },
+  {
     "text": "{date} को रद्द: {reason}",
     "valid": true
   },
@@ -17057,6 +17369,10 @@
   },
   {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று ஒப்புதல் பெற்றது",
     "valid": true
   },
   {
@@ -17180,6 +17496,10 @@
     "valid": true
   },
   {
+    "text": "{date}க்குள்",
+    "valid": true
+  },
+  {
     "text": "{days, plural, one {# day} other {# days}} free trial",
     "valid": true
   },
@@ -17257,6 +17577,18 @@
   },
   {
     "text": "{filled} of {headcount} filled",
+    "valid": true
+  },
+  {
+    "text": "{for} for, {against} against, {abstain} abstained",
+    "valid": true
+  },
+  {
+    "text": "{for} पक्ष में, {against} विरोध में, {abstain} ने मत नहीं दिया",
+    "valid": true
+  },
+  {
+    "text": "{for} ஆதரவு, {against} எதிர்ப்பு, {abstain} வாக்களிக்கவில்லை",
     "valid": true
   },
   {
@@ -17753,6 +18085,10 @@
   },
   {
     "text": "{number} · {total}",
+    "valid": true
+  },
+  {
+    "text": "{number}. {title}",
     "valid": true
   },
   {
@@ -18525,6 +18861,14 @@
   },
   {
     "text": "अगली बार कनेक्ट होने पर डिवाइस साइन आउट होगा और उसका ऑफ़लाइन डेटा हटा दिया जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "अगली समीक्षा (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "अगली समीक्षा {date} को",
     "valid": true
   },
   {
@@ -19840,6 +20184,10 @@
     "valid": true
   },
   {
+    "text": "आईटी और डेटा",
+    "valid": true
+  },
+  {
     "text": "आकार (बाइट): {bytes, number}",
     "valid": true
   },
@@ -19949,6 +20297,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। पहले लोड किए गए अनुरोध उपलब्ध हैं।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड किए गए अभिलेख उपलब्ध हैं।",
     "valid": true
   },
   {
@@ -20333,6 +20685,14 @@
   },
   {
     "text": "आयु पात्रता",
+    "valid": true
+  },
+  {
+    "text": "आयोजित",
+    "valid": true
+  },
+  {
+    "text": "आयोजित के रूप में चिह्नित करें",
     "valid": true
   },
   {
@@ -20821,6 +21181,10 @@
   },
   {
     "text": "इस भुगतान प्रदाता के लिए धनवापसी अभी उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस मसौदे की मंज़ूरी वर्तमान मंज़ूर संस्करण को प्रतिस्थापित कर देगी।",
     "valid": true
   },
   {
@@ -21349,6 +21713,10 @@
   },
   {
     "text": "उपलब्ध मात्रा: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "उपसमिति",
     "valid": true
   },
   {
@@ -22304,7 +22672,31 @@
     "valid": true
   },
   {
+    "text": "कार्यवाही मंज़ूर करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यवाही मंज़ूर हो गई।",
+    "valid": true
+  },
+  {
     "text": "कार्यवृत्त",
+    "valid": true
+  },
+  {
+    "text": "कार्यसूची",
+    "valid": true
+  },
+  {
+    "text": "कार्यसूची का विषय",
+    "valid": true
+  },
+  {
+    "text": "कार्यसूची का विषय, प्रस्ताव संख्या, पाठ और चुने गए परिणाम के लिए मतों की संख्या जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "कार्यसूची के विषय, हर पंक्ति में एक",
     "valid": true
   },
   {
@@ -22317,6 +22709,10 @@
   },
   {
     "text": "कार्रवाई के अनुसार छाँटें",
+    "valid": true
+  },
+  {
+    "text": "कार्रवाई के विषय",
     "valid": true
   },
   {
@@ -22585,6 +22981,10 @@
   },
   {
     "text": "कोई अधिकृत व्यक्ति दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई अनुमोदक निकाय नहीं",
     "valid": true
   },
   {
@@ -25068,6 +25468,10 @@
     "valid": true
   },
   {
+    "text": "निकाय, बैठक का शीर्षक और कार्यसूची दर्ज करें। समाप्ति का समय शुरुआत के बाद और 12 घंटे के भीतर होना चाहिए।",
+    "valid": true
+  },
+  {
     "text": "निगरानी युक्त",
     "valid": true
   },
@@ -25304,6 +25708,14 @@
     "valid": true
   },
   {
+    "text": "नीति का संस्करण मंज़ूर हो गया।",
+    "valid": true
+  },
+  {
+    "text": "नीतियाँ",
+    "valid": true
+  },
+  {
     "text": "नेविगेशन मेनू",
     "valid": true
   },
@@ -25404,6 +25816,10 @@
     "valid": true
   },
   {
+    "text": "पक्ष में मत",
+    "valid": true
+  },
+  {
     "text": "पक्षपात जाँच अनुत्तीर्ण",
     "valid": true
   },
@@ -25417,6 +25833,10 @@
   },
   {
     "text": "पढ़ना और संपादित करना",
+    "valid": true
+  },
+  {
+    "text": "पढ़ने की पुष्टि करें",
     "valid": true
   },
   {
@@ -26036,6 +26456,10 @@
     "valid": true
   },
   {
+    "text": "पारित",
+    "valid": true
+  },
+  {
     "text": "पारिवारिक रिकॉर्ड देखें",
     "valid": true
   },
@@ -26152,6 +26576,10 @@
     "valid": true
   },
   {
+    "text": "पुष्टि आवश्यक",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें",
     "valid": true
   },
@@ -26160,7 +26588,15 @@
     "valid": true
   },
   {
+    "text": "पुष्टि करें कि आप यह निर्धारित बैठक रद्द करना चाहते हैं।",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें कि आपने विवरणी प्राधिकरण को प्रस्तुत की है। ऐप प्राधिकरण को कुछ नहीं भेजता।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें कि कार्यवाही का यह मसौदा मंज़ूरी के लिए तैयार है।",
     "valid": true
   },
   {
@@ -26612,6 +27048,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिस्थापित",
+    "valid": true
+  },
+  {
     "text": "प्रतीक्षा में",
     "valid": true
   },
@@ -26732,7 +27172,15 @@
     "valid": true
   },
   {
+    "text": "प्रभावी तारीख दर्ज करें। अगर समीक्षा की तारीख देते हैं, तो वह प्रभावी तारीख के बाद होनी चाहिए।",
+    "valid": true
+  },
+  {
     "text": "प्रभावी तिथि",
+    "valid": true
+  },
+  {
+    "text": "प्रभावी होने की तारीख",
     "valid": true
   },
   {
@@ -26968,7 +27416,19 @@
     "valid": true
   },
   {
+    "text": "प्रस्ताव का पाठ",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव की तारीख: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव दर्ज हो गया।",
     "valid": true
   },
   {
@@ -26989,6 +27449,10 @@
   },
   {
     "text": "प्रस्ताव वापस लें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव संख्या",
     "valid": true
   },
   {
@@ -27249,6 +27713,10 @@
   },
   {
     "text": "फ़ील्ड की कुंजी",
+    "valid": true
+  },
+  {
+    "text": "फ़ील्ड जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -27692,11 +28160,31 @@
     "valid": true
   },
   {
+    "text": "बैठक आयोजित के रूप में चिह्नित की गई।",
+    "valid": true
+  },
+  {
+    "text": "बैठक का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "बैठक की कार्यवाही",
+    "valid": true
+  },
+  {
     "text": "बैठक की बुकिंग प्रबंधित करें",
     "valid": true
   },
   {
     "text": "बैठक के समय और बुकिंग देखें",
+    "valid": true
+  },
+  {
+    "text": "बैठक निर्धारित करें",
+    "valid": true
+  },
+  {
+    "text": "बैठक निर्धारित हो गई।",
     "valid": true
   },
   {
@@ -27717,6 +28205,14 @@
   },
   {
     "text": "बैठक योजना बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "बैठक रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "बैठक रद्द हो गई।",
     "valid": true
   },
   {
@@ -28012,6 +28508,10 @@
     "valid": true
   },
   {
+    "text": "भेजने की प्रतीक्षा",
+    "valid": true
+  },
+  {
     "text": "भेजने की प्रतीक्षा में",
     "valid": true
   },
@@ -28060,11 +28560,23 @@
     "valid": true
   },
   {
+    "text": "मंज़ूर",
+    "valid": true
+  },
+  {
     "text": "मंज़ूर करें",
     "valid": true
   },
   {
+    "text": "मंज़ूरी देने वाला निकाय (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "मजबूत",
+    "valid": true
+  },
+  {
+    "text": "मतदान से विरत",
     "valid": true
   },
   {
@@ -28189,6 +28701,10 @@
   },
   {
     "text": "मानदंडों से छूट",
+    "valid": true
+  },
+  {
+    "text": "मानव संसाधन",
     "valid": true
   },
   {
@@ -28777,6 +29293,10 @@
   },
   {
     "text": "यह बदलाव किसी मौजूदा अभिलेख से टकराता है। अवधि या मौजूदा स्थिति जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह बदलाव किसी मौजूदा अभिलेख से टकराता है। रीफ़्रेश करके फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -29516,6 +30036,10 @@
     "valid": true
   },
   {
+    "text": "वर्तमान संस्करण {number}",
+    "valid": true
+  },
+  {
     "text": "वर्तमान स्तर पर रखें",
     "valid": true
   },
@@ -29573,6 +30097,10 @@
   },
   {
     "text": "वापस किया गया",
+    "valid": true
+  },
+  {
+    "text": "वापस जाएँ",
     "valid": true
   },
   {
@@ -29684,6 +30212,10 @@
     "valid": true
   },
   {
+    "text": "वित्त",
+    "valid": true
+  },
+  {
     "text": "वित्त फ़ील्ड",
     "valid": true
   },
@@ -29741,6 +30273,10 @@
   },
   {
     "text": "विभेदन",
+    "valid": true
+  },
+  {
+    "text": "विरोध में मत",
     "valid": true
   },
   {
@@ -30116,11 +30652,23 @@
     "valid": true
   },
   {
+    "text": "शासन और नीतियाँ",
+    "valid": true
+  },
+  {
+    "text": "शासन निकाय",
+    "valid": true
+  },
+  {
     "text": "शासन संबंधी अभिलेख देखें",
     "valid": true
   },
   {
     "text": "शासन संबंधी अभिलेख प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "शासी मंडल",
     "valid": true
   },
   {
@@ -30324,6 +30872,10 @@
     "valid": true
   },
   {
+    "text": "शुरुआत ({timeZone})",
+    "valid": true
+  },
+  {
     "text": "शुरुआत और समाप्ति अलग होनी चाहिए।",
     "valid": true
   },
@@ -30457,6 +31009,10 @@
   },
   {
     "text": "शैक्षणिक कैलेंडर सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "शैक्षणिक परिषद",
     "valid": true
   },
   {
@@ -30716,6 +31272,10 @@
     "valid": true
   },
   {
+    "text": "संपादित सारांश",
+    "valid": true
+  },
+  {
     "text": "संपूर्ण सामग्री",
     "valid": true
   },
@@ -30784,6 +31344,10 @@
     "valid": true
   },
   {
+    "text": "संस्करण {number}",
+    "valid": true
+  },
+  {
     "text": "संस्करण {version, number}",
     "valid": true
   },
@@ -30793,6 +31357,10 @@
   },
   {
     "text": "संस्करण {version}",
+    "valid": true
+  },
+  {
+    "text": "संस्करण मंज़ूर करें",
     "valid": true
   },
   {
@@ -30812,7 +31380,15 @@
     "valid": true
   },
   {
+    "text": "संस्था की नीतियाँ पढ़ें और शासन संबंधी बैठकें देखें।",
+    "valid": true
+  },
+  {
     "text": "संस्था की नीतियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "संस्था की नीतियाँ, शासन निकाय और बैठक अभिलेख देखें।",
     "valid": true
   },
   {
@@ -31324,6 +31900,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति ({timeZone})",
+    "valid": true
+  },
+  {
     "text": "समाप्ति {date}",
     "valid": true
   },
@@ -31373,6 +31953,10 @@
   },
   {
     "text": "समावेशन सहायता",
+    "valid": true
+  },
+  {
+    "text": "समिति",
     "valid": true
   },
   {
@@ -31820,6 +32404,10 @@
     "valid": true
   },
   {
+    "text": "सारांश का निर्णय सहेज लिया गया।",
+    "valid": true
+  },
+  {
     "text": "सारांश कार्ड",
     "valid": true
   },
@@ -32029,6 +32617,10 @@
   },
   {
     "text": "सुरक्षा",
+    "valid": true
+  },
+  {
+    "text": "सुरक्षा एवं संरक्षण",
     "valid": true
   },
   {
@@ -32300,6 +32892,10 @@
     "valid": true
   },
   {
+    "text": "स्थान (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "स्थान उपलब्ध नहीं है",
     "valid": true
   },
@@ -32457,6 +33053,10 @@
   },
   {
     "text": "स्वागत है, {name}",
+    "valid": true
+  },
+  {
+    "text": "स्वास्थ्य और सुरक्षा",
     "valid": true
   },
   {
@@ -32857,6 +33457,14 @@
   },
   {
     "text": "அடுத்த பராமரிப்புத் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த மதிப்பாய்வு (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த மதிப்பாய்வு {date} அன்று",
     "valid": true
   },
   {
@@ -33848,6 +34456,10 @@
     "valid": true
   },
   {
+    "text": "ஆதரவு வாக்குகள்",
+    "valid": true
+  },
+  {
     "text": "ஆதரவுத் திட்டங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -34004,6 +34616,10 @@
     "valid": true
   },
   {
+    "text": "ஆளும் மன்றம்",
+    "valid": true
+  },
+  {
     "text": "ஆவண எண்",
     "valid": true
   },
@@ -34085,6 +34701,10 @@
   },
   {
     "text": "இடமாற்றம் செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இடம் (விருப்பத்தேர்வு)",
     "valid": true
   },
   {
@@ -34173,6 +34793,10 @@
   },
   {
     "text": "இணைய இணைப்பு இல்லை. முன்பு ஏற்றிச் சேமித்த தகவலைப் பார்க்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "இணைய இணைப்பு இல்லை. முன்பு ஏற்றிய பதிவுகள் கிடைக்கும்.",
     "valid": true
   },
   {
@@ -34620,6 +35244,10 @@
     "valid": true
   },
   {
+    "text": "இந்த மாற்றம் ஏற்கெனவே உள்ள பதிவுடன் முரண்படுகிறது. புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மின்னஞ்சலுக்கு ஏற்கனவே கணக்கு உள்ளது.",
     "valid": true
   },
@@ -34685,6 +35313,10 @@
   },
   {
     "text": "இந்த வரிசையைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "இந்த வரைவுக்கு ஒப்புதல் அளித்தால், தற்போதைய ஒப்புதல் பெற்ற பதிப்பு மாற்றப்படும்.",
     "valid": true
   },
   {
@@ -35105,6 +35737,10 @@
   },
   {
     "text": "இந்தப் பதிவு இனி கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு இப்போது கிடைக்கவில்லை.",
     "valid": true
   },
   {
@@ -36228,6 +36864,10 @@
     "valid": true
   },
   {
+    "text": "உடல்நலமும் பாதுகாப்பும்",
+    "valid": true
+  },
+  {
     "text": "உட்பொதிக்கப்பட்ட தளம்: {host}",
     "valid": true
   },
@@ -36389,6 +37029,10 @@
   },
   {
     "text": "உறுதிசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உறுதிப்படுத்த வேண்டும்",
     "valid": true
   },
   {
@@ -36772,6 +37416,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்ப்பு வாக்குகள்",
+    "valid": true
+  },
+  {
     "text": "எதிர்மறை",
     "valid": true
   },
@@ -37096,6 +37744,10 @@
     "valid": true
   },
   {
+    "text": "ஒத்திவைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்களை அனுப்ப முடியவில்லை.",
     "valid": true
   },
@@ -37140,6 +37792,14 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் அளிக்கும் குழு (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் அளிக்கும் குழு இல்லை",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் கோரிக்கை",
     "valid": true
   },
@@ -37157,6 +37817,10 @@
   },
   {
     "text": "ஒப்புதல் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் பெற்றது",
     "valid": true
   },
   {
@@ -38032,6 +38696,14 @@
     "valid": true
   },
   {
+    "text": "கல்விசார்",
+    "valid": true
+  },
+  {
+    "text": "கல்விசார் பேரவை",
+    "valid": true
+  },
+  {
     "text": "கல்வியாண்டு",
     "valid": true
   },
@@ -38792,6 +39464,10 @@
     "valid": true
   },
   {
+    "text": "குழு, கூட்டத் தலைப்பு, நிகழ்ச்சி நிரல் ஆகியவற்றை உள்ளிடுங்கள். கூட்டம் தொடங்கிய பிறகு 12 மணிநேரத்துக்குள் முடிய வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "குழுப்பணி",
     "valid": true
   },
@@ -38832,7 +39508,43 @@
     "valid": true
   },
   {
+    "text": "கூட்டக் குறிப்புகளை ஒப்புதல் செய்",
+    "valid": true
+  },
+  {
     "text": "கூட்டக் குறிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "கூட்டக் குறிப்புகள் ஒப்புதல் பெற்றன.",
+    "valid": true
+  },
+  {
+    "text": "கூட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கூட்டத் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "கூட்டத்தை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "கூட்டத்தைத் திட்டமிடு",
+    "valid": true
+  },
+  {
+    "text": "கூட்டம் திட்டமிடப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கூட்டம் நடைபெற்றதாகக் குறிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கூட்டம் ரத்து செய்யப்பட்டது.",
     "valid": true
   },
   {
@@ -38921,6 +39633,14 @@
   },
   {
     "text": "கொடியைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
+    "text": "கொள்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "கொள்கைப் பதிப்பு ஒப்புதல் பெற்றது.",
     "valid": true
   },
   {
@@ -39652,6 +40372,10 @@
     "valid": true
   },
   {
+    "text": "சுருக்கம் குறித்த முடிவு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "சுழற்சி",
     "valid": true
   },
@@ -39757,6 +40481,10 @@
   },
   {
     "text": "செயல்கள்",
+    "valid": true
+  },
+  {
+    "text": "செயல்படுத்த வேண்டியவை",
     "valid": true
   },
   {
@@ -40001,6 +40729,10 @@
   },
   {
     "text": "சேமிக்க இணையத்துடன் இணையவும்",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க இணையத்துடன் இணையுங்கள்",
     "valid": true
   },
   {
@@ -40308,6 +41040,10 @@
     "valid": true
   },
   {
+    "text": "தகவல் தொழில்நுட்பமும் தரவும்",
+    "valid": true
+  },
+  {
     "text": "தகவல் தொழில்நுட்பம்",
     "valid": true
   },
@@ -40532,6 +41268,10 @@
     "valid": true
   },
   {
+    "text": "தற்போதைய பதிப்பு {number}",
+    "valid": true
+  },
+  {
     "text": "தற்போதைய பதில்: {answer}",
     "valid": true
   },
@@ -40752,6 +41492,10 @@
     "valid": true
   },
   {
+    "text": "திட்டமிட்ட இந்தக் கூட்டத்தை ரத்து செய்வதை உறுதிப்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "திட்டமிட்ட தேதி: {date}",
     "valid": true
   },
@@ -40824,6 +41568,10 @@
     "valid": true
   },
   {
+    "text": "திருத்திய சுருக்கம்",
+    "valid": true
+  },
+  {
     "text": "திருத்திய மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -40889,6 +41637,10 @@
   },
   {
     "text": "திரும்பப் பெற்று அழி",
+    "valid": true
+  },
+  {
+    "text": "திரும்பிச் செல்",
     "valid": true
   },
   {
@@ -40972,7 +41724,31 @@
     "valid": true
   },
   {
+    "text": "தீர்மான உரை",
+    "valid": true
+  },
+  {
+    "text": "தீர்மான எண்",
+    "valid": true
+  },
+  {
+    "text": "தீர்மானங்கள்",
+    "valid": true
+  },
+  {
+    "text": "தீர்மானத்தைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "தீர்மானம் பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "தீர்வு",
+    "valid": true
+  },
+  {
+    "text": "துணைக்குழு",
     "valid": true
   },
   {
@@ -41360,6 +42136,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கம் ({timeZone})",
+    "valid": true
+  },
+  {
     "text": "தொடக்கம் {date}",
     "valid": true
   },
@@ -41580,7 +42360,23 @@
     "valid": true
   },
   {
+    "text": "நடைபெற்றதாகக் குறி",
+    "valid": true
+  },
+  {
+    "text": "நடைபெற்றது",
+    "valid": true
+  },
+  {
     "text": "நடைமுறைகளும் எண் வடிவங்களும்",
+    "valid": true
+  },
+  {
+    "text": "நடைமுறைக்கு வரும் நாளை உள்ளிடுங்கள். மதிப்பாய்வு நாளை உள்ளிட்டால், அது நடைமுறைக்கு வரும் நாளுக்குப் பிறகு இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "நடைமுறைக்கு வரும் நாள்",
     "valid": true
   },
   {
@@ -41696,7 +42492,15 @@
     "valid": true
   },
   {
+    "text": "நிகழ்ச்சி நிரல்",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு",
+    "valid": true
+  },
+  {
+    "text": "நிதி",
     "valid": true
   },
   {
@@ -41753,6 +42557,18 @@
   },
   {
     "text": "நிரந்தரப் பணி",
+    "valid": true
+  },
+  {
+    "text": "நிரல் உருப்படி",
+    "valid": true
+  },
+  {
+    "text": "நிரல் உருப்படி, தீர்மான எண், உரை மற்றும் தேர்ந்தெடுத்த முடிவுக்கான வாக்கு எண்ணிக்கைகளைச் சரிபாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "நிரல் உருப்படிகள், வரிக்கு ஒன்று",
     "valid": true
   },
   {
@@ -41816,11 +42632,23 @@
     "valid": true
   },
   {
+    "text": "நிர்வாகக் குழு",
+    "valid": true
+  },
+  {
     "text": "நிர்வாகக் குழுக்களின் பதிவுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "நிர்வாகக் குழுக்களின் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நிர்வாகக் குழுக்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிர்வாகமும் கொள்கைகளும்",
     "valid": true
   },
   {
@@ -41920,7 +42748,15 @@
     "valid": true
   },
   {
+    "text": "நிறுவனக் கொள்கைகளைப் படித்து நிர்வாகக் கூட்டங்களைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனக் கொள்கைகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனக் கொள்கைகள், நிர்வாகக் குழுக்கள் மற்றும் கூட்டப் பதிவுகளைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -42588,6 +43424,10 @@
     "valid": true
   },
   {
+    "text": "படித்ததை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "படித்துத் திருத்த",
     "valid": true
   },
@@ -43020,6 +43860,10 @@
     "valid": true
   },
   {
+    "text": "பதிப்பு {number}",
+    "valid": true
+  },
+  {
     "text": "பதிப்பு {version, number}",
     "valid": true
   },
@@ -43033,6 +43877,10 @@
   },
   {
     "text": "பதிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "பதிப்புக்கு ஒப்புதல் அளி",
     "valid": true
   },
   {
@@ -43876,6 +44724,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பும் நலனும்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலரின் ஒப்புதல் தேவை",
     "valid": true
   },
@@ -44113,6 +44965,10 @@
   },
   {
     "text": "புத்தகம்",
+    "valid": true
+  },
+  {
+    "text": "புலங்களைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
     "valid": true
   },
   {
@@ -44660,6 +45516,10 @@
     "valid": true
   },
   {
+    "text": "மனிதவளம்",
+    "valid": true
+  },
+  {
     "text": "மரச்சாமான்கள்",
     "valid": true
   },
@@ -45193,6 +46053,10 @@
   },
   {
     "text": "முடிவு",
+    "valid": true
+  },
+  {
+    "text": "முடிவு ({timeZone})",
     "valid": true
   },
   {
@@ -46212,6 +47076,10 @@
     "valid": true
   },
   {
+    "text": "வரைவுக் கூட்டக் குறிப்புகள் ஒப்புதலுக்குத் தயாராக இருப்பதை உறுதிப்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "வரைவை உருவாக்கவும்",
     "valid": true
   },
@@ -46481,6 +47349,10 @@
   },
   {
     "text": "வாகனம்",
+    "valid": true
+  },
+  {
+    "text": "வாக்களிக்காதோர்",
     "valid": true
   },
   {
