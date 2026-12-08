@@ -63,9 +63,7 @@ export function PracticalActions({
       const name = names.get(learner.personId);
       return name ? [{ value: learner.id, label: name }] : [];
     }) ?? [];
-  const activeLearner = learnerOptions.some((option) => option.value === learnerId)
-    ? learnerId
-    : "";
+  const activeLearner = learnerOptions.some((o) => o.value === learnerId) ? learnerId : "";
   const canDecide = (entry: PracticalLogEntry) =>
     staffProfileId !== null &&
     entry.status === "submitted" &&
@@ -74,12 +72,10 @@ export function PracticalActions({
   function close() {
     setDialog(null);
     setError(null);
-    const trigger = triggerRef.current;
-    const fallback = fallbackRef.current;
-    requestAnimationFrame(() => {
-      if (trigger?.isConnected && !trigger.disabled) trigger.focus();
-      else fallback?.focus();
-    });
+    const [trigger, fallback] = [triggerRef.current, fallbackRef.current];
+    requestAnimationFrame(() =>
+      trigger?.isConnected && !trigger.disabled ? trigger.focus() : fallback?.focus(),
+    );
   }
 
   function open(next: Dialog, trigger: HTMLButtonElement) {
@@ -217,9 +213,7 @@ export function PracticalActions({
       {renderTabs(practical)}
       <Modal
         open={dialog !== null}
-        onOpenChange={(next) => {
-          if (!next && !flight.current) close();
-        }}
+        onOpenChange={(next) => !next && !flight.current && close()}
         title={t(rejecting ? "m89.action.reject" : "m89.action.record")}
         description={t(rejecting ? "m89.reject.confirm" : "m89.record.timeZone", { timeZone })}
       >

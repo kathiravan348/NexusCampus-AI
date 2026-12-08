@@ -84,7 +84,7 @@
 | NEX-377 | M58 Procurement & vendors screens (read) — split D168 (read / write), dep on 376 kept (same modules.ts, i18n, guides) | C | done | Gemini | 409, 376 |
 | NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | done | Codex | 410, 377 |
 | NEX-426 | M89 writes (mocks + services): record practical entry, sign off (L2), reject — split from NEX-379 (D168, read / write), D170 no dep on 378 (no file overlap) | B | done | Gemini | 410 |
-| NEX-379 | M89 Laboratory, workshop & equipment screens (read + write controls) — writes split to NEX-426 (D168), dep on 378 kept (same modules.ts, i18n, guides) | C | in-progress | Codex | 378, 426 |
+| NEX-379 | M89 Laboratory, workshop & equipment screens (read + write controls) — writes split to NEX-426 (D168), dep on 378 kept (same modules.ts, i18n, guides) | C | done | Codex | 378, 426 |
 | NEX-427 | M63 writes (mocks + services): raise (L2; grievance online only), comment, assign, status, AI decision — split from NEX-380 (D168, read / write), D170 no dep on 379 (no file overlap) | B | done | Gemini | 411 |
 | NEX-380 | M63 Grievances & service desk screens (read + write controls) — writes split to NEX-427 (D168) | C | planned | → Codex | 411, 379, 427 |
 | NEX-428 | M87 writes (mocks + services): apply, submit, withdraw, review, decide, AI match decision (online only) — split from NEX-381 (D168, read / write), D170 no dep on 380 (no file overlap) | B | planned | → Gemini | 370 |
