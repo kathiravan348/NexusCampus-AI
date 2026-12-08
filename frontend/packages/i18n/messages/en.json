@@ -17303,6 +17303,410 @@
     "message": "Match supplier invoices",
     "description": "Permission description: Match supplier invoices to purchase orders and receipts."
   },
+  "m58.nav.title": {
+    "message": "Procurement & vendors",
+    "description": "Navigation label and page heading for the M58 Procurement & vendors module."
+  },
+  "m58.nav.summary": {
+    "message": "View vendors, purchase requisitions, quotes, purchase orders, receipts and invoice matching.",
+    "description": "One-line summary shown on the Home tile for Procurement & vendors."
+  },
+  "m58.page.intro": {
+    "message": "View approved vendors, purchase requisitions, quotes, purchase orders, goods receipts and invoice matching.",
+    "description": "Introductory paragraph under the Procurement & vendors page title."
+  },
+  "m58.page.tabs": {
+    "message": "Procurement sections",
+    "description": "Accessible label for the tab bar on the Procurement & vendors page."
+  },
+  "m58.offline.note": {
+    "message": "You are offline. Previously loaded information is available where saved.",
+    "description": "Status note shown above the tabs when viewing Procurement & vendors offline."
+  },
+  "m58.tab.requisitions": {
+    "message": "Requisitions",
+    "description": "Tab label for vendors and purchase requisitions."
+  },
+  "m58.tab.orders": {
+    "message": "Orders & receipts",
+    "description": "Tab label for purchase orders and goods receipts."
+  },
+  "m58.tab.invoices": {
+    "message": "Invoices & matching",
+    "description": "Tab label for vendor invoices and 3-way matching."
+  },
+  "m58.details.view": {
+    "message": "View details",
+    "description": "Button label to expand a requisition or purchase order detail panel."
+  },
+  "m58.details.hide": {
+    "message": "Hide details",
+    "description": "Button label to collapse an expanded requisition or purchase order detail panel."
+  },
+  "m58.ai.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure label on every AI quote comparison."
+  },
+  "m58.ai.reasons": {
+    "message": "Reasons",
+    "description": "Heading for plain-language reasons supporting an AI quote comparison."
+  },
+  "m58.vendors.title": {
+    "message": "Vendors",
+    "description": "Section heading for the vendors list on the Requisitions tab."
+  },
+  "m58.vendors.empty": {
+    "message": "No vendors listed yet.",
+    "description": "Empty state shown when no vendors exist for the institution."
+  },
+  "m58.vendors.code": {
+    "message": "Code: {code}",
+    "description": "Vendor code label on a vendor card."
+  },
+  "m58.vendors.unknown": {
+    "message": "Unknown vendor",
+    "description": "Fallback label when a vendor name cannot be resolved."
+  },
+  "m58.vendorStatus.active": {
+    "message": "Active",
+    "description": "Vendor status badge label for active vendors."
+  },
+  "m58.vendorStatus.blocked": {
+    "message": "Blocked",
+    "description": "Vendor status badge label for blocked vendors."
+  },
+  "m58.requisitions.title": {
+    "message": "Purchase requisitions",
+    "description": "Section heading for the purchase requisitions list."
+  },
+  "m58.requisitions.empty": {
+    "message": "No purchase requisitions yet.",
+    "description": "Empty state shown when no purchase requisitions are available."
+  },
+  "m58.requisitions.submittedAt": {
+    "message": "Submitted: {date}",
+    "description": "Timestamp label showing when a requisition was submitted."
+  },
+  "m58.requisitions.notSubmitted": {
+    "message": "Not submitted yet",
+    "description": "Label shown on a draft requisition that has not been submitted."
+  },
+  "m58.requisitions.linesTitle": {
+    "message": "Requisition lines",
+    "description": "Heading for the line items inside a requisition detail panel."
+  },
+  "m58.requisitions.quantity": {
+    "message": "Quantity: {quantity}",
+    "description": "Requested quantity on a requisition line."
+  },
+  "m58.requisitions.estimatedUnitCost": {
+    "message": "Estimated unit cost: {amount}",
+    "description": "Estimated unit cost on a requisition line."
+  },
+  "m58.requisitions.estimatedTotal": {
+    "message": "Estimated total: {amount}",
+    "description": "Estimated line total on a requisition line."
+  },
+  "m58.requisitions.decisionNote": {
+    "message": "Decision note: {note}",
+    "description": "Decision note shown in a requisition detail panel when present."
+  },
+  "m58.requisitionStatus.draft": {
+    "message": "Draft",
+    "description": "Purchase requisition status badge: draft."
+  },
+  "m58.requisitionStatus.submitted": {
+    "message": "Submitted",
+    "description": "Purchase requisition status badge: submitted."
+  },
+  "m58.requisitionStatus.approved": {
+    "message": "Approved",
+    "description": "Purchase requisition status badge: approved."
+  },
+  "m58.requisitionStatus.rejected": {
+    "message": "Rejected",
+    "description": "Purchase requisition status badge: rejected."
+  },
+  "m58.requisitionStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Purchase requisition status badge: cancelled."
+  },
+  "m58.quotes.title": {
+    "message": "Vendor quotes",
+    "description": "Heading for vendor quotes in a requisition detail panel."
+  },
+  "m58.quotes.empty": {
+    "message": "No vendor quotes recorded for this requisition.",
+    "description": "Empty state shown when a requisition has no vendor quotes."
+  },
+  "m58.quotes.vendor": {
+    "message": "Vendor: {name}",
+    "description": "Vendor name on a vendor quote card."
+  },
+  "m58.quotes.total": {
+    "message": "Total: {amount}",
+    "description": "Quoted total amount on a vendor quote card."
+  },
+  "m58.quotes.validUntil": {
+    "message": "Valid until: {date}",
+    "description": "Validity date on a vendor quote card."
+  },
+  "m58.quotes.receivedAt": {
+    "message": "Received: {date}",
+    "description": "Received timestamp on a vendor quote card."
+  },
+  "m58.quotes.unknown": {
+    "message": "Quote",
+    "description": "Fallback label when a referenced quote cannot be resolved."
+  },
+  "m58.quotes.label": {
+    "message": "{ref} — {vendor}",
+    "description": "Combined quote reference and vendor name used in AI quote comparison rankings."
+  },
+  "m58.comparison.title": {
+    "message": "AI quote comparison",
+    "description": "Heading for the AI quote comparison inside a requisition detail panel."
+  },
+  "m58.comparison.empty": {
+    "message": "No AI quote comparison for this requisition yet.",
+    "description": "Empty state shown when no AI quote comparison exists for a requisition."
+  },
+  "m58.comparison.recommended": {
+    "message": "Recommended quote: {quote}",
+    "description": "Summary line naming the top-ranked quote recommended by the AI comparison."
+  },
+  "m58.comparison.recommendedBadge": {
+    "message": "Recommended",
+    "description": "Badge marking the recommended quote in the ranked quotes list."
+  },
+  "m58.comparison.chosen": {
+    "message": "Chosen quote: {quote}",
+    "description": "Summary line naming the human-chosen quote when an AI comparison was overridden."
+  },
+  "m58.comparison.rankedTitle": {
+    "message": "Ranked quotes",
+    "description": "Subheading for the ordered list of quotes in an AI quote comparison."
+  },
+  "m58.comparisonDecision.pending": {
+    "message": "Pending decision",
+    "description": "AI quote comparison decision badge: pending."
+  },
+  "m58.comparisonDecision.accepted": {
+    "message": "Accepted",
+    "description": "AI quote comparison decision badge: accepted."
+  },
+  "m58.comparisonDecision.overridden": {
+    "message": "Overridden",
+    "description": "AI quote comparison decision badge: overridden."
+  },
+  "m58.comparisonDecision.rejected": {
+    "message": "Rejected",
+    "description": "AI quote comparison decision badge: rejected."
+  },
+  "m58.orders.title": {
+    "message": "Purchase orders",
+    "description": "Section heading for the purchase orders list."
+  },
+  "m58.orders.empty": {
+    "message": "No purchase orders yet.",
+    "description": "Empty state shown when no purchase orders exist."
+  },
+  "m58.orders.vendor": {
+    "message": "Vendor: {name}",
+    "description": "Vendor name on a purchase order card."
+  },
+  "m58.orders.total": {
+    "message": "Total: {amount}",
+    "description": "Total amount on a purchase order card."
+  },
+  "m58.orders.issuedAt": {
+    "message": "Issued: {date}",
+    "description": "Issued timestamp on a purchase order card."
+  },
+  "m58.orders.cancelReason": {
+    "message": "Cancel reason: {reason}",
+    "description": "Cancellation reason shown on a cancelled purchase order."
+  },
+  "m58.orders.linesTitle": {
+    "message": "Order lines",
+    "description": "Heading for the line items inside a purchase order detail panel."
+  },
+  "m58.orders.quantity": {
+    "message": "Quantity: {quantity}",
+    "description": "Ordered quantity on a purchase order line."
+  },
+  "m58.orders.unitPrice": {
+    "message": "Unit price: {amount}",
+    "description": "Unit price on a purchase order line."
+  },
+  "m58.orders.lineTotal": {
+    "message": "Line total: {amount}",
+    "description": "Line total on a purchase order line."
+  },
+  "m58.orderStatus.draft": {
+    "message": "Draft",
+    "description": "Purchase order status badge: draft."
+  },
+  "m58.orderStatus.issued": {
+    "message": "Issued",
+    "description": "Purchase order status badge: issued."
+  },
+  "m58.orderStatus.partiallyReceived": {
+    "message": "Partially received",
+    "description": "Purchase order status badge: partially received."
+  },
+  "m58.orderStatus.received": {
+    "message": "Received",
+    "description": "Purchase order status badge: received."
+  },
+  "m58.orderStatus.closed": {
+    "message": "Closed",
+    "description": "Purchase order status badge: closed."
+  },
+  "m58.orderStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Purchase order status badge: cancelled."
+  },
+  "m58.receipts.title": {
+    "message": "Goods receipts",
+    "description": "Heading for goods receipts inside a purchase order detail panel."
+  },
+  "m58.receipts.empty": {
+    "message": "No goods receipts recorded for this order.",
+    "description": "Empty state shown when a purchase order has no goods receipts."
+  },
+  "m58.receipts.receivedAt": {
+    "message": "Received: {date}",
+    "description": "Receipt timestamp on a goods receipt card."
+  },
+  "m58.receipts.lineLabel": {
+    "message": "Line {lineNo}",
+    "description": "Line number heading on a goods receipt line."
+  },
+  "m58.receipts.receivedQuantity": {
+    "message": "Received: {quantity}",
+    "description": "Quantity physically received on a goods receipt line."
+  },
+  "m58.receipts.acceptedQuantity": {
+    "message": "Accepted: {quantity}",
+    "description": "Quantity accepted into stock on a goods receipt line."
+  },
+  "m58.receipts.rejectionNote": {
+    "message": "Rejection note: {note}",
+    "description": "Reason shown when part of a goods receipt line was rejected."
+  },
+  "m58.invoices.title": {
+    "message": "Vendor invoices",
+    "description": "Section heading for the vendor invoices list."
+  },
+  "m58.invoices.empty": {
+    "message": "No vendor invoices yet.",
+    "description": "Empty state shown when no vendor invoices exist."
+  },
+  "m58.invoices.vendor": {
+    "message": "Vendor: {name}",
+    "description": "Vendor name on a vendor invoice card."
+  },
+  "m58.invoices.total": {
+    "message": "Total: {amount}",
+    "description": "Total amount on a vendor invoice card."
+  },
+  "m58.invoices.dueDate": {
+    "message": "Due date: {date}",
+    "description": "Payment due date on a vendor invoice card."
+  },
+  "m58.invoices.rejectionNote": {
+    "message": "Rejection note: {note}",
+    "description": "Rejection note shown on a rejected vendor invoice."
+  },
+  "m58.invoiceStatus.received": {
+    "message": "Received",
+    "description": "Vendor invoice status badge: received."
+  },
+  "m58.invoiceStatus.matched": {
+    "message": "Matched",
+    "description": "Vendor invoice status badge: matched."
+  },
+  "m58.invoiceStatus.mismatch": {
+    "message": "Mismatch",
+    "description": "Vendor invoice status badge: mismatch."
+  },
+  "m58.invoiceStatus.approved": {
+    "message": "Approved",
+    "description": "Vendor invoice status badge: approved."
+  },
+  "m58.invoiceStatus.paid": {
+    "message": "Paid",
+    "description": "Vendor invoice status badge: paid."
+  },
+  "m58.invoiceStatus.rejected": {
+    "message": "Rejected",
+    "description": "Vendor invoice status badge: rejected."
+  },
+  "m58.match.title": {
+    "message": "3-way match",
+    "description": "Subheading for the 3-way match summary inside a vendor invoice card."
+  },
+  "m58.match.empty": {
+    "message": "No 3-way match computed for this invoice yet.",
+    "description": "Empty state shown when no 3-way match exists for a vendor invoice."
+  },
+  "m58.match.orderedAmount": {
+    "message": "Ordered",
+    "description": "Label for ordered amount in a 3-way match summary."
+  },
+  "m58.match.receivedAmount": {
+    "message": "Received",
+    "description": "Label for received amount in a 3-way match summary."
+  },
+  "m58.match.invoicedAmount": {
+    "message": "Invoiced",
+    "description": "Label for invoiced amount in a 3-way match summary."
+  },
+  "m58.match.linesTitle": {
+    "message": "Match lines",
+    "description": "Accessible list label for line-level 3-way match comparisons."
+  },
+  "m58.match.lineLabel": {
+    "message": "Line {lineNo}",
+    "description": "Line number heading in a 3-way match line comparison."
+  },
+  "m58.match.ordered": {
+    "message": "Ordered: {quantity}",
+    "description": "Ordered quantity in a 3-way match line."
+  },
+  "m58.match.accepted": {
+    "message": "Accepted: {quantity}",
+    "description": "Accepted quantity in a 3-way match line."
+  },
+  "m58.match.invoiced": {
+    "message": "Invoiced: {quantity}",
+    "description": "Invoiced quantity in a 3-way match line."
+  },
+  "m58.match.quantityDiff": {
+    "message": "Invoiced vs accepted difference: {quantity}",
+    "description": "Difference between invoiced and accepted quantity on a 3-way match line."
+  },
+  "m58.match.receiptDiff": {
+    "message": "Accepted vs ordered difference: {quantity}",
+    "description": "Difference between accepted and ordered quantity on a 3-way match line."
+  },
+  "m58.match.linesMatched": {
+    "message": "No quantity differences",
+    "description": "Status line when ordered, accepted and invoiced quantities all match on a line."
+  },
+  "m58.matchResult.match": {
+    "message": "Matched",
+    "description": "3-way match result badge: full match."
+  },
+  "m58.matchResult.quantityMismatch": {
+    "message": "Quantity mismatch",
+    "description": "3-way match result badge: quantity mismatch."
+  },
+  "m58.matchResult.priceMismatch": {
+    "message": "Price mismatch",
+    "description": "3-way match result badge: price mismatch."
+  },
   "m59.permission.bookingRead": {
     "message": "View facility bookings",
     "description": "Permission description: View bookings for rooms and other institutional spaces."

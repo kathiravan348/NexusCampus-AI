@@ -348,6 +348,10 @@
     "valid": true
   },
   {
+    "text": "3-way match",
+    "valid": true
+  },
+  {
     "text": "30 से अधिक विद्यार्थी न चुनें।",
     "valid": true
   },
@@ -485,6 +489,10 @@
   },
   {
     "text": "AI provider: {provider}",
+    "valid": true
+  },
+  {
+    "text": "AI quote comparison",
     "valid": true
   },
   {
@@ -941,6 +949,14 @@
   },
   {
     "text": "Accepted",
+    "valid": true
+  },
+  {
+    "text": "Accepted vs ordered difference: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Accepted: {quantity}",
     "valid": true
   },
   {
@@ -2064,6 +2080,10 @@
     "valid": true
   },
   {
+    "text": "Blocked",
+    "valid": true
+  },
+  {
     "text": "Blocked by a family",
     "valid": true
   },
@@ -2301,6 +2321,10 @@
   },
   {
     "text": "Cancel pay run",
+    "valid": true
+  },
+  {
+    "text": "Cancel reason: {reason}",
     "valid": true
   },
   {
@@ -2816,6 +2840,10 @@
     "valid": true
   },
   {
+    "text": "Chosen quote: {quote}",
+    "valid": true
+  },
+  {
     "text": "Circulation",
     "valid": true
   },
@@ -2953,6 +2981,10 @@
   },
   {
     "text": "Code",
+    "valid": true
+  },
+  {
+    "text": "Code: {code}",
     "valid": true
   },
   {
@@ -4216,6 +4248,10 @@
     "valid": true
   },
   {
+    "text": "Due date: {date}",
+    "valid": true
+  },
+  {
     "text": "Due {date}",
     "valid": true
   },
@@ -4737,6 +4773,14 @@
   },
   {
     "text": "Estimated on {date}",
+    "valid": true
+  },
+  {
+    "text": "Estimated total: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Estimated unit cost: {amount}",
     "valid": true
   },
   {
@@ -5309,6 +5353,10 @@
   },
   {
     "text": "Goals",
+    "valid": true
+  },
+  {
+    "text": "Goods receipts",
     "valid": true
   },
   {
@@ -5908,7 +5956,23 @@
     "valid": true
   },
   {
+    "text": "Invoiced",
+    "valid": true
+  },
+  {
+    "text": "Invoiced vs accepted difference: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Invoiced: {quantity}",
+    "valid": true
+  },
+  {
     "text": "Invoices",
+    "valid": true
+  },
+  {
+    "text": "Invoices & matching",
     "valid": true
   },
   {
@@ -5965,6 +6029,10 @@
   },
   {
     "text": "Issued {date}",
+    "valid": true
+  },
+  {
+    "text": "Issued: {date}",
     "valid": true
   },
   {
@@ -6424,6 +6492,14 @@
     "valid": true
   },
   {
+    "text": "Line total: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Line {lineNo}",
+    "valid": true
+  },
+  {
     "text": "Line {ordinal}",
     "valid": true
   },
@@ -6856,7 +6932,15 @@
     "valid": true
   },
   {
+    "text": "Match lines",
+    "valid": true
+  },
+  {
     "text": "Match supplier invoices",
+    "valid": true
+  },
+  {
+    "text": "Matched",
     "valid": true
   },
   {
@@ -7033,6 +7117,10 @@
   },
   {
     "text": "Minutes late",
+    "valid": true
+  },
+  {
+    "text": "Mismatch",
     "valid": true
   },
   {
@@ -7428,6 +7516,14 @@
     "valid": true
   },
   {
+    "text": "No 3-way match computed for this invoice yet.",
+    "valid": true
+  },
+  {
+    "text": "No AI quote comparison for this requisition yet.",
+    "valid": true
+  },
+  {
     "text": "No CV screening suggestions yet",
     "valid": true
   },
@@ -7792,6 +7888,10 @@
     "valid": true
   },
   {
+    "text": "No goods receipts recorded for this order.",
+    "valid": true
+  },
+  {
     "text": "No guardians recorded.",
     "valid": true
   },
@@ -8128,6 +8228,18 @@
     "valid": true
   },
   {
+    "text": "No purchase orders yet.",
+    "valid": true
+  },
+  {
+    "text": "No purchase requisitions yet.",
+    "valid": true
+  },
+  {
+    "text": "No quantity differences",
+    "valid": true
+  },
+  {
     "text": "No ranks published for this test yet.",
     "valid": true
   },
@@ -8369,6 +8481,18 @@
   },
   {
     "text": "No validation issues reported for this job.",
+    "valid": true
+  },
+  {
+    "text": "No vendor invoices yet.",
+    "valid": true
+  },
+  {
+    "text": "No vendor quotes recorded for this requisition.",
+    "valid": true
+  },
+  {
+    "text": "No vendors listed yet.",
     "valid": true
   },
   {
@@ -8916,7 +9040,19 @@
     "valid": true
   },
   {
+    "text": "Ordered",
+    "valid": true
+  },
+  {
+    "text": "Ordered: {quantity}",
+    "valid": true
+  },
+  {
     "text": "Orders",
+    "valid": true
+  },
+  {
+    "text": "Orders & receipts",
     "valid": true
   },
   {
@@ -9192,6 +9328,10 @@
     "valid": true
   },
   {
+    "text": "Partially received",
+    "valid": true
+  },
+  {
     "text": "Participant",
     "valid": true
   },
@@ -9337,6 +9477,10 @@
   },
   {
     "text": "Pending",
+    "valid": true
+  },
+  {
+    "text": "Pending decision",
     "valid": true
   },
   {
@@ -9636,6 +9780,10 @@
     "valid": true
   },
   {
+    "text": "Price mismatch",
+    "valid": true
+  },
+  {
     "text": "Primary action",
     "valid": true
   },
@@ -9669,6 +9817,14 @@
   },
   {
     "text": "Proctoring sessions could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Procurement & vendors",
+    "valid": true
+  },
+  {
+    "text": "Procurement sections",
     "valid": true
   },
   {
@@ -9852,11 +10008,23 @@
     "valid": true
   },
   {
+    "text": "Purchase orders",
+    "valid": true
+  },
+  {
+    "text": "Purchase requisitions",
+    "valid": true
+  },
+  {
     "text": "Purchased on: {date}",
     "valid": true
   },
   {
     "text": "Purpose",
+    "valid": true
+  },
+  {
+    "text": "Quantity mismatch",
     "valid": true
   },
   {
@@ -9904,11 +10072,19 @@
     "valid": true
   },
   {
+    "text": "Quote",
+    "valid": true
+  },
+  {
     "text": "Raised",
     "valid": true
   },
   {
     "text": "Rank {rank} of {participants}",
+    "valid": true
+  },
+  {
+    "text": "Ranked quotes",
     "valid": true
   },
   {
@@ -10048,6 +10224,14 @@
     "valid": true
   },
   {
+    "text": "Received: {date}",
+    "valid": true
+  },
+  {
+    "text": "Received: {quantity}",
+    "valid": true
+  },
+  {
     "text": "Recent movements",
     "valid": true
   },
@@ -10061,6 +10245,14 @@
   },
   {
     "text": "Recommendation: {value}",
+    "valid": true
+  },
+  {
+    "text": "Recommended",
+    "valid": true
+  },
+  {
+    "text": "Recommended quote: {quote}",
     "valid": true
   },
   {
@@ -10477,6 +10669,14 @@
   },
   {
     "text": "Requirements",
+    "valid": true
+  },
+  {
+    "text": "Requisition lines",
+    "valid": true
+  },
+  {
+    "text": "Requisitions",
     "valid": true
   },
   {
@@ -13096,6 +13296,10 @@
     "valid": true
   },
   {
+    "text": "Total: {amount}",
+    "valid": true
+  },
+  {
     "text": "Totals for all your children",
     "valid": true
   },
@@ -13272,6 +13476,10 @@
     "valid": true
   },
   {
+    "text": "Unit price: {amount}",
+    "valid": true
+  },
+  {
     "text": "United States (US)",
     "valid": true
   },
@@ -13309,6 +13517,10 @@
   },
   {
     "text": "Unknown subject",
+    "valid": true
+  },
+  {
+    "text": "Unknown vendor",
     "valid": true
   },
   {
@@ -13532,6 +13744,10 @@
     "valid": true
   },
   {
+    "text": "Valid until: {date}",
+    "valid": true
+  },
+  {
     "text": "Valid {from} to {until}",
     "valid": true
   },
@@ -13553,6 +13769,22 @@
   },
   {
     "text": "Vehicle",
+    "valid": true
+  },
+  {
+    "text": "Vendor invoices",
+    "valid": true
+  },
+  {
+    "text": "Vendor quotes",
+    "valid": true
+  },
+  {
+    "text": "Vendor: {name}",
+    "valid": true
+  },
+  {
+    "text": "Vendors",
     "valid": true
   },
   {
@@ -13617,6 +13849,10 @@
   },
   {
     "text": "View applicants",
+    "valid": true
+  },
+  {
+    "text": "View approved vendors, purchase requisitions, quotes, purchase orders, goods receipts and invoice matching.",
     "valid": true
   },
   {
@@ -13809,6 +14045,10 @@
   },
   {
     "text": "View to complete",
+    "valid": true
+  },
+  {
+    "text": "View vendors, purchase requisitions, quotes, purchase orders, receipts and invoice matching.",
     "valid": true
   },
   {
@@ -16200,6 +16440,10 @@
     "valid": true
   },
   {
+    "text": "{ref} — {vendor}",
+    "valid": true
+  },
+  {
     "text": "{required} में से {earned}",
     "valid": true
   },
@@ -16668,6 +16912,10 @@
     "valid": true
   },
   {
+    "text": "अंतर",
+    "valid": true
+  },
+  {
     "text": "अंतर: {quantity}",
     "valid": true
   },
@@ -16809,6 +17057,10 @@
   },
   {
     "text": "अज्ञात प्रमाण-पत्र",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात विक्रेता",
     "valid": true
   },
   {
@@ -17000,6 +17252,14 @@
     "valid": true
   },
   {
+    "text": "अनुमानित इकाई लागत: {amount}",
+    "valid": true
+  },
+  {
+    "text": "अनुमानित कुल: {amount}",
+    "valid": true
+  },
+  {
     "text": "अनुमोदन कार्यप्रवाह",
     "valid": true
   },
@@ -17021,6 +17281,10 @@
   },
   {
     "text": "अनुरोध किया गया",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध की पंक्तियाँ",
     "valid": true
   },
   {
@@ -17057,6 +17321,14 @@
   },
   {
     "text": "अनुशंसा: {value}",
+    "valid": true
+  },
+  {
+    "text": "अनुशंसित",
+    "valid": true
+  },
+  {
+    "text": "अनुशंसित कोटेशन: {quote}",
     "valid": true
   },
   {
@@ -17348,6 +17620,14 @@
     "valid": true
   },
   {
+    "text": "अभी कोई खरीद अनुरोध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई खरीद आदेश नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई गतिविधि नहीं जोड़ी गई है।",
     "valid": true
   },
@@ -17528,6 +17808,14 @@
     "valid": true
   },
   {
+    "text": "अभी कोई विक्रेता बिल नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई विक्रेता सूचीबद्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई विषय नहीं",
     "valid": true
   },
@@ -17656,6 +17944,10 @@
     "valid": true
   },
   {
+    "text": "अभी प्रस्तुत नहीं किया गया",
+    "valid": true
+  },
+  {
     "text": "अभी यहाँ कुछ नहीं है",
     "valid": true
   },
@@ -17761,6 +18053,10 @@
   },
   {
     "text": "अवधि: {span}",
+    "valid": true
+  },
+  {
+    "text": "अवरुद्ध",
     "valid": true
   },
   {
@@ -17900,6 +18196,10 @@
     "valid": true
   },
   {
+    "text": "आंशिक रूप से प्राप्त",
+    "valid": true
+  },
+  {
     "text": "आइटम",
     "valid": true
   },
@@ -17941,6 +18241,22 @@
   },
   {
     "text": "आज से 120 दिनों तक की वापसी तिथि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "आदेश और रसीदें",
+    "valid": true
+  },
+  {
+    "text": "आदेश की पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "आदेशित",
+    "valid": true
+  },
+  {
+    "text": "आदेशित: {quantity}",
     "valid": true
   },
   {
@@ -18520,6 +18836,10 @@
     "valid": true
   },
   {
+    "text": "इकाई मूल्य: {amount}",
+    "valid": true
+  },
+  {
     "text": "इस AI सुझाव पर पहले ही निर्णय लिया जा चुका है। निर्णय देखने के लिए पृष्ठ ताज़ा करें।",
     "valid": true
   },
@@ -18532,6 +18852,14 @@
     "valid": true
   },
   {
+    "text": "इस अनुरोध के लिए अभी कोई एआई कोटेशन तुलना नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस अनुरोध के लिए कोई विक्रेता कोटेशन दर्ज नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस अनुरोध के लिए यह चरण अनुमत नहीं है।",
     "valid": true
   },
@@ -18541,6 +18869,10 @@
   },
   {
     "text": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
+    "valid": true
+  },
+  {
+    "text": "इस आदेश के लिए कोई माल रसीद दर्ज नहीं है।",
     "valid": true
   },
   {
@@ -18721,6 +19053,10 @@
   },
   {
     "text": "इस बच्चे की फ़ोटो और वीडियो साझा करें?",
+    "valid": true
+  },
+  {
+    "text": "इस बिल के लिए अभी त्रि-पक्षीय मिलान नहीं हुआ है।",
     "valid": true
   },
   {
@@ -19297,6 +19633,10 @@
   },
   {
     "text": "एआई का सुझाव — निर्णय कोई व्यक्ति लेता है",
+    "valid": true
+  },
+  {
+    "text": "एआई कोटेशन तुलना",
     "valid": true
   },
   {
@@ -20156,6 +20496,10 @@
     "valid": true
   },
   {
+    "text": "कुल: {amount}",
+    "valid": true
+  },
+  {
     "text": "कूपन",
     "valid": true
   },
@@ -20584,6 +20928,10 @@
     "valid": true
   },
   {
+    "text": "कोटेशन",
+    "valid": true
+  },
+  {
     "text": "कोड",
     "valid": true
   },
@@ -20593,6 +20941,10 @@
   },
   {
     "text": "कोड जाँचें",
+    "valid": true
+  },
+  {
+    "text": "कोड: {code}",
     "valid": true
   },
   {
@@ -20704,6 +21056,10 @@
     "valid": true
   },
   {
+    "text": "क्रमबद्ध कोटेशन",
+    "valid": true
+  },
+  {
     "text": "क्रमांक {position}",
     "valid": true
   },
@@ -20788,11 +21144,27 @@
     "valid": true
   },
   {
+    "text": "खरीद अनुभाग",
+    "valid": true
+  },
+  {
+    "text": "खरीद अनुरोध",
+    "valid": true
+  },
+  {
     "text": "खरीद अनुरोध बनाएँ",
     "valid": true
   },
   {
     "text": "खरीद अभिलेख देखें",
+    "valid": true
+  },
+  {
+    "text": "खरीद आदेश",
+    "valid": true
+  },
+  {
+    "text": "खरीद और विक्रेता",
     "valid": true
   },
   {
@@ -21057,6 +21429,10 @@
   },
   {
     "text": "चयनित",
+    "valid": true
+  },
+  {
+    "text": "चयनित कोटेशन: {quote}",
     "valid": true
   },
   {
@@ -21541,6 +21917,10 @@
   },
   {
     "text": "जारी होने की तारीख़",
+    "valid": true
+  },
+  {
+    "text": "जारी: {date}",
     "valid": true
   },
   {
@@ -22076,6 +22456,10 @@
     "valid": true
   },
   {
+    "text": "त्रि-पक्षीय मिलान",
+    "valid": true
+  },
+  {
     "text": "त्रुटि",
     "valid": true
   },
@@ -22309,6 +22693,10 @@
   },
   {
     "text": "देय तिथि बीत गई",
+    "valid": true
+  },
+  {
+    "text": "देय तिथि: {date}",
     "valid": true
   },
   {
@@ -22652,6 +23040,10 @@
     "valid": true
   },
   {
+    "text": "निर्णय लंबित",
+    "valid": true
+  },
+  {
     "text": "निर्णय सहेजें",
     "valid": true
   },
@@ -22784,11 +23176,19 @@
     "valid": true
   },
   {
+    "text": "पंक्ति {lineNo}",
+    "valid": true
+  },
+  {
     "text": "पंक्ति {ordinal}",
     "valid": true
   },
   {
     "text": "पंक्ति {row}",
+    "valid": true
+  },
+  {
+    "text": "पंक्ति कुल: {amount}",
     "valid": true
   },
   {
@@ -24348,6 +24748,14 @@
     "valid": true
   },
   {
+    "text": "प्राप्त: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्राप्त: {quantity}",
+    "valid": true
+  },
+  {
     "text": "प्राप्तकर्ता",
     "valid": true
   },
@@ -24836,6 +25244,22 @@
     "valid": true
   },
   {
+    "text": "बिल और मिलान",
+    "valid": true
+  },
+  {
+    "text": "बिल की गई राशि",
+    "valid": true
+  },
+  {
+    "text": "बिल बनाम स्वीकृत अंतर: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "बिल मात्रा: {quantity}",
+    "valid": true
+  },
+  {
     "text": "बीजक",
     "valid": true
   },
@@ -25320,6 +25744,14 @@
     "valid": true
   },
   {
+    "text": "मात्रा में अंतर",
+    "valid": true
+  },
+  {
+    "text": "मात्रा में कोई अंतर नहीं",
+    "valid": true
+  },
+  {
     "text": "मात्रा: {amount}",
     "valid": true
   },
@@ -25396,6 +25828,10 @@
     "valid": true
   },
   {
+    "text": "मान्य तिथि: {date}",
+    "valid": true
+  },
+  {
     "text": "मान्य धनात्मक राशि दर्ज करें।",
     "valid": true
   },
@@ -25448,6 +25884,10 @@
     "valid": true
   },
   {
+    "text": "माल रसीदें",
+    "valid": true
+  },
+  {
     "text": "मासिक कटौती विवरणी",
     "valid": true
   },
@@ -25461,6 +25901,14 @@
   },
   {
     "text": "मिला",
+    "valid": true
+  },
+  {
+    "text": "मिलान पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "मिलान पूर्ण",
     "valid": true
   },
   {
@@ -25541,6 +25989,10 @@
   },
   {
     "text": "मूल वेतन",
+    "valid": true
+  },
+  {
+    "text": "मूल्य में अंतर",
     "valid": true
   },
   {
@@ -26085,6 +26537,10 @@
   },
   {
     "text": "रद्द करने का कारण",
+    "valid": true
+  },
+  {
+    "text": "रद्द करने का कारण: {reason}",
     "valid": true
   },
   {
@@ -26669,6 +27125,26 @@
   },
   {
     "text": "विकासशील",
+    "valid": true
+  },
+  {
+    "text": "विक्रेता",
+    "valid": true
+  },
+  {
+    "text": "विक्रेता कोटेशन",
+    "valid": true
+  },
+  {
+    "text": "विक्रेता बिल",
+    "valid": true
+  },
+  {
+    "text": "विक्रेता, खरीद अनुरोध, कोटेशन, खरीद आदेश, रसीदें और बिल मिलान देखें।",
+    "valid": true
+  },
+  {
+    "text": "विक्रेता: {name}",
     "valid": true
   },
   {
@@ -29192,7 +29668,19 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत बनाम आदेशित अंतर: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत विक्रेता, खरीद अनुरोध, कोटेशन, खरीद आदेश, माल रसीदें और बिल मिलान देखें।",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत: {date}",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत: {quantity}",
     "valid": true
   },
   {
@@ -29401,6 +29889,10 @@
   },
   {
     "text": "அங்கீகரிக்கப்பட்ட பதவிகள்",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரிக்கப்பட்ட வழங்குநர்கள், கொள்முதல் கோரிக்கைகள், விலைப்புள்ளிகள், கொள்முதல் ஆணைகள், பொருள் ரசீதுகள் மற்றும் விலைப்பட்டியல் பொருத்தத்தைப் பார்.",
     "valid": true
   },
   {
@@ -29952,6 +30444,10 @@
     "valid": true
   },
   {
+    "text": "அறியப்படாத வழங்குநர்",
+    "valid": true
+  },
+  {
     "text": "அறிவிப்பு வார்ப்புருக்களை நிர்வகி",
     "valid": true
   },
@@ -30020,6 +30516,10 @@
     "valid": true
   },
   {
+    "text": "அலகு விலை: {amount}",
+    "valid": true
+  },
+  {
     "text": "அலமாரியில் இன்னும் படிகள் இல்லை.",
     "valid": true
   },
@@ -30037,6 +30537,14 @@
   },
   {
     "text": "அளவு (பைட்டுகள்): {bytes, number}",
+    "valid": true
+  },
+  {
+    "text": "அளவு முரண்பாடு",
+    "valid": true
+  },
+  {
+    "text": "அளவு வேறுபாடு இல்லை",
     "valid": true
   },
   {
@@ -30193,6 +30701,22 @@
   },
   {
     "text": "ஆட்சேர்ப்பை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "ஆணை வரிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆணைகள் மற்றும் ரசீதுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆணையிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஆணையிடப்பட்டது: {quantity}",
     "valid": true
   },
   {
@@ -30740,6 +31264,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆணைக்குப் பொருள் ரசீதுகள் எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆண்டு நிலையில் இன்னும் வகுப்புக் குழுக்கள் இல்லை.",
     "valid": true
   },
@@ -31064,6 +31592,10 @@
     "valid": true
   },
   {
+    "text": "இந்த விலைப்பட்டியலுக்கு மூன்று வழிப் பொருத்தம் இன்னும் கணக்கிடப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு AI ஆல் வரையப்பட்டது. எழுதப்பட்டவாறு வெளியிடவா?",
     "valid": true
   },
@@ -31205,6 +31737,14 @@
   },
   {
     "text": "இந்தக் கோரிக்கைக்கு அந்தப் படி அனுமதிக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கைக்கு செயற்கை நுண்ணறிவு விலைப்புள்ளி ஒப்பீடு இன்னும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கைக்கு வழங்குநர் விலைப்புள்ளிகள் எதுவும் பதிவு செய்யப்படவில்லை.",
     "valid": true
   },
   {
@@ -33124,11 +33664,19 @@
     "valid": true
   },
   {
+    "text": "ஏற்கப்பட்ட மற்றும் ஆணையிடப்பட்ட அளவு வேறுபாடு: {quantity}",
+    "valid": true
+  },
+  {
     "text": "ஏற்கப்பட்டதாகப் பதிவு செய்",
     "valid": true
   },
   {
     "text": "ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கப்பட்டது: {quantity}",
     "valid": true
   },
   {
@@ -34732,6 +35280,10 @@
     "valid": true
   },
   {
+    "text": "குறியீடு: {code}",
+    "valid": true
+  },
+  {
     "text": "குறியீடு: {tag}",
     "valid": true
   },
@@ -34944,11 +35496,35 @@
     "valid": true
   },
   {
+    "text": "கொள்முதல் ஆணைகள்",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் ஆணைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கொள்முதல் கோரிக்கைகளை உருவாக்கு",
     "valid": true
   },
   {
+    "text": "கொள்முதல் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் கோரிக்கைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கொள்முதல் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் மற்றும் வழங்குநர்கள்",
     "valid": true
   },
   {
@@ -35020,11 +35596,19 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கை வரிகள்",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கை விவரங்கள்",
     "valid": true
   },
   {
     "text": "கோரிக்கைகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கைகள்",
     "valid": true
   },
   {
@@ -35548,6 +36132,10 @@
     "valid": true
   },
   {
+    "text": "செயற்கை நுண்ணறிவு விலைப்புள்ளி ஒப்பீடு",
+    "valid": true
+  },
+  {
     "text": "செயலற்றது",
     "valid": true
   },
@@ -35728,6 +36316,10 @@
     "valid": true
   },
   {
+    "text": "செலுத்த வேண்டிய தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "செலுத்த வேண்டிய நாள் {date}",
     "valid": true
   },
@@ -35781,6 +36373,10 @@
   },
   {
     "text": "செல்லுபடியாகும் கேள்வி அடையாளத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "செல்லுபடியாகும் தேதி: {date}",
     "valid": true
   },
   {
@@ -36105,6 +36701,10 @@
   },
   {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
+    "text": "தடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -36773,6 +37373,10 @@
   },
   {
     "text": "தேர்ந்தெடுக்கப்பட்ட பாட வகுப்பு இந்த நிறுவனத்திற்குச் செல்லாது.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்பட்ட விலைப்புள்ளி: {quote}",
     "valid": true
   },
   {
@@ -38048,6 +38652,10 @@
     "valid": true
   },
   {
+    "text": "பகுதியாகப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பகுதியை அகற்று",
     "valid": true
   },
@@ -38988,6 +39596,14 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்ட விலைப்புள்ளி: {quote}",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரையைப் பயன்படுத்து ({color})",
     "valid": true
   },
@@ -39604,6 +40220,14 @@
     "valid": true
   },
   {
+    "text": "பெறப்பட்டது: {date}",
+    "valid": true
+  },
+  {
+    "text": "பெறப்பட்டது: {quantity}",
+    "valid": true
+  },
+  {
     "text": "பெறுநர்",
     "valid": true
   },
@@ -39712,7 +40336,15 @@
     "valid": true
   },
   {
+    "text": "பொருத்த வரிகள்",
+    "valid": true
+  },
+  {
     "text": "பொருத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பொருந்தியது",
     "valid": true
   },
   {
@@ -39757,6 +40389,10 @@
   },
   {
     "text": "பொருள்",
+    "valid": true
+  },
+  {
+    "text": "பொருள் ரசீதுகள்",
     "valid": true
   },
   {
@@ -39841,6 +40477,14 @@
   },
   {
     "text": "மதிப்பாய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பிடப்பட்ட அலகு விலை: {amount}",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பிடப்பட்ட மொத்தம்: {amount}",
     "valid": true
   },
   {
@@ -40277,6 +40921,10 @@
   },
   {
     "text": "மாற்றம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "மாற்றித் தேர்ந்தெடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -40768,6 +41416,10 @@
     "valid": true
   },
   {
+    "text": "முரண்பாடு",
+    "valid": true
+  },
+  {
     "text": "முரண்பாடு தீர்க்கப்பட்டது.",
     "valid": true
   },
@@ -40825,6 +41477,10 @@
   },
   {
     "text": "மூன்று எழுத்துகளைக் கொண்ட நாணயக் குறியீட்டை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "மூன்று வழிப் பொருத்தம்",
     "valid": true
   },
   {
@@ -40968,6 +41624,10 @@
     "valid": true
   },
   {
+    "text": "மொத்தம்: {amount}",
+    "valid": true
+  },
+  {
     "text": "மொழி",
     "valid": true
   },
@@ -41017,6 +41677,10 @@
   },
   {
     "text": "ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "ரத்து செய்ததற்கான காரணம்: {reason}",
     "valid": true
   },
   {
@@ -41232,11 +41896,19 @@
     "valid": true
   },
   {
+    "text": "வரி {lineNo}",
+    "valid": true
+  },
+  {
     "text": "வரி {ordinal}",
     "valid": true
   },
   {
     "text": "வரி {rate}",
+    "valid": true
+  },
+  {
+    "text": "வரி மொத்தம்: {amount}",
     "valid": true
   },
   {
@@ -41265,6 +41937,10 @@
   },
   {
     "text": "வரிசை எண்கள், நெடுவரிசைப் பெயர்கள் மற்றும் சிக்கல் வகைகள் மட்டுமே காட்டப்படும் — கலத்தின் மதிப்புகள் ஒருபோதும் காட்டப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "வரிசைப்படுத்தப்பட்ட விலைப்புள்ளிகள்",
     "valid": true
   },
   {
@@ -41512,6 +42188,10 @@
     "valid": true
   },
   {
+    "text": "வழங்கப்பட்டது: {date}",
+    "valid": true
+  },
+  {
     "text": "வழங்கல்",
     "valid": true
   },
@@ -41561,6 +42241,34 @@
   },
   {
     "text": "வழங்குநர் பணியாளர்",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர் விலைப்பட்டியல்கள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர் விலைப்பட்டியல்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர் விலைப்புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர்கள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர்கள் எவரும் இன்னும் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர்கள், கொள்முதல் கோரிக்கைகள், விலைப்புள்ளிகள், கொள்முதல் ஆணைகள், ரசீதுகள் மற்றும் விலைப்பட்டியல் பொருத்தத்தைப் பார்.",
     "valid": true
   },
   {
@@ -42001,6 +42709,30 @@
   },
   {
     "text": "விலகியவர்",
+    "valid": true
+  },
+  {
+    "text": "விலை முரண்பாடு",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல் அளவு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல் தொகை",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல் மற்றும் ஏற்கப்பட்ட அளவு வேறுபாடு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல்கள் மற்றும் பொருத்தம்",
+    "valid": true
+  },
+  {
+    "text": "விலைப்புள்ளி",
     "valid": true
   },
   {
