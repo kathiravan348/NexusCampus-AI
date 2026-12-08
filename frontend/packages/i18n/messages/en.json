@@ -15099,6 +15099,410 @@
     "message": "Manage statutory payroll filings",
     "description": "Permission description: Prepare and manage statutory filings related to payroll."
   },
+  "m48.nav.title": {
+    "message": "Payroll",
+    "description": "Navigation item and page heading for the Payroll module (M48)."
+  },
+  "m48.nav.summary": {
+    "message": "Payslips, pay runs, anomaly flags, statutory filings and bank files.",
+    "description": "Home tile summary for the Payroll module."
+  },
+  "m48.page.intro": {
+    "message": "View your published payslips, or review pay runs, anomaly flags, statutory filings and bank files.",
+    "description": "Introductory paragraph under the Payroll page heading."
+  },
+  "m48.page.tabs": {
+    "message": "Payroll sections",
+    "description": "Accessible label for the tabs on the Payroll page."
+  },
+  "m48.tab.myPayslips": {
+    "message": "My payslips",
+    "description": "Tab label showing the signed-in staff member's own published payslips."
+  },
+  "m48.tab.payRuns": {
+    "message": "Pay runs",
+    "description": "Tab label showing the institution's pay runs, run payslips and AI anomaly flags."
+  },
+  "m48.tab.outputs": {
+    "message": "Filings & bank files",
+    "description": "Tab label showing statutory payroll filings and bank payment file metadata."
+  },
+  "m48.offline.title": {
+    "message": "Connect to see payroll",
+    "description": "Empty state shown when the Payroll screen is opened or viewed while offline (L0 online only)."
+  },
+  "m48.common.none": {
+    "message": "—",
+    "description": "Em dash shown when an optional payroll field is absent."
+  },
+  "m48.period.range": {
+    "message": "{start} – {end}",
+    "description": "Pay period or filing date range. {start} and {end} are formatted calendar dates."
+  },
+  "m48.staff.numbered": {
+    "message": "Staff member {number}",
+    "description": "Fallback label for another staff member on a payslip list when their name is unavailable. {number} is a 1-based number."
+  },
+  "m48.staff.unknown": {
+    "message": "Staff member",
+    "description": "Fallback label for a staff member when their name is unavailable."
+  },
+  "m48.payslips.title": {
+    "message": "My payslips",
+    "description": "Section heading for the viewer's own published payslips."
+  },
+  "m48.payslips.label": {
+    "message": "My payslips",
+    "description": "Accessible label for the list of the viewer's own published payslips."
+  },
+  "m48.payslips.empty": {
+    "message": "No payslips yet",
+    "description": "Empty state heading when no payslips are available."
+  },
+  "m48.payslips.publishedHeading": {
+    "message": "Payslip · {date}",
+    "description": "Heading for a payslip row when pay run period dates are not visible to the viewer. {date} is the formatted publication date."
+  },
+  "m48.payslips.payDate": {
+    "message": "Pay date: {date}",
+    "description": "Pay date line on a payslip row. {date} is a formatted calendar date."
+  },
+  "m48.payslips.publishedDate": {
+    "message": "Published: {date}",
+    "description": "Publication date line on a payslip row when pay run dates are unavailable. {date} is a formatted date."
+  },
+  "m48.payslips.net": {
+    "message": "Net pay: {amount}",
+    "description": "Net pay line on a payslip list row. {amount} is formatted currency."
+  },
+  "m48.payslips.viewDetails": {
+    "message": "View details",
+    "description": "Button to expand a payslip's detailed earnings, deductions and bank summary."
+  },
+  "m48.payslips.hideDetails": {
+    "message": "Hide details",
+    "description": "Button to collapse an expanded payslip detail panel."
+  },
+  "m48.payslip.detailTitle": {
+    "message": "Payslip details",
+    "description": "Heading inside an expanded payslip detail panel."
+  },
+  "m48.payslip.earnings": {
+    "message": "Earnings",
+    "description": "Subheading for the earning lines on a payslip."
+  },
+  "m48.payslip.deductions": {
+    "message": "Deductions",
+    "description": "Subheading for the deduction lines on a payslip."
+  },
+  "m48.payslip.noDeductions": {
+    "message": "None",
+    "description": "Shown when a payslip has no deduction lines."
+  },
+  "m48.payslip.gross": {
+    "message": "Gross",
+    "description": "Summary label for total gross pay on a payslip."
+  },
+  "m48.payslip.deductionsTotal": {
+    "message": "Deductions",
+    "description": "Summary label for total deductions on a payslip."
+  },
+  "m48.payslip.net": {
+    "message": "Net",
+    "description": "Summary label for net pay on a payslip."
+  },
+  "m48.payslip.paidDays": {
+    "message": "Paid days",
+    "description": "Summary label for paid days counted on a payslip."
+  },
+  "m48.payslip.lossOfPayDays": {
+    "message": "Loss-of-pay days",
+    "description": "Summary label for unpaid loss-of-pay days on a payslip."
+  },
+  "m48.payslip.bankAccount": {
+    "message": "Bank account",
+    "description": "Summary label for the masked bank account suffix on a payslip."
+  },
+  "m48.payslip.bankMasked": {
+    "message": "•••• {last4}",
+    "description": "Masked bank account number showing only the last four digits. {last4} is four digits."
+  },
+  "m48.component.basic": {
+    "message": "Basic pay",
+    "description": "Pay component name for component code BASIC."
+  },
+  "m48.component.demoWithholding": {
+    "message": "Demo withholding",
+    "description": "Pay component name for component code DEMO_WITHHOLDING."
+  },
+  "m48.runs.title": {
+    "message": "Pay runs",
+    "description": "Section heading for the list of institution pay runs."
+  },
+  "m48.runs.label": {
+    "message": "Pay runs",
+    "description": "Accessible label for the list of pay runs."
+  },
+  "m48.runs.empty": {
+    "message": "No pay runs yet",
+    "description": "Empty state heading when no pay runs exist."
+  },
+  "m48.runs.payDate": {
+    "message": "Pay date: {date}",
+    "description": "Pay date line on a pay run card. {date} is a formatted calendar date."
+  },
+  "m48.runs.staffCount": {
+    "message": "{count, plural, one {{formatted} staff member} other {{formatted} staff members}}",
+    "description": "Number of staff included in a pay run. {count} is the raw count; {formatted} is localized."
+  },
+  "m48.runs.gross": {
+    "message": "Gross",
+    "description": "Summary label for total gross amount across a pay run."
+  },
+  "m48.runs.deductions": {
+    "message": "Deductions",
+    "description": "Summary label for total deductions across a pay run."
+  },
+  "m48.runs.net": {
+    "message": "Net",
+    "description": "Summary label for total net amount across a pay run."
+  },
+  "m48.runs.approvedBy": {
+    "message": "Approved by {name} on {date}",
+    "description": "Who approved a pay run and when. {name} is a staff display name; {date} is a formatted date-time."
+  },
+  "m48.runs.open": {
+    "message": "View pay run",
+    "description": "Button to open one pay run's payslips and AI anomaly flags."
+  },
+  "m48.runs.back": {
+    "message": "Back to pay runs",
+    "description": "Button returning from a pay run detail view to the list of pay runs."
+  },
+  "m48.runStatus.draft": {
+    "message": "Draft",
+    "description": "Pay run status: draft."
+  },
+  "m48.runStatus.calculated": {
+    "message": "Calculated",
+    "description": "Pay run status: calculated and awaiting approval."
+  },
+  "m48.runStatus.approved": {
+    "message": "Approved",
+    "description": "Pay run status: approved."
+  },
+  "m48.runStatus.paid": {
+    "message": "Paid",
+    "description": "Pay run status: paid."
+  },
+  "m48.runStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Pay run status: cancelled."
+  },
+  "m48.runDetail.payslipsTitle": {
+    "message": "Payslips",
+    "description": "Section heading for payslips inside a pay run detail view."
+  },
+  "m48.runDetail.payslipsLabel": {
+    "message": "Pay run payslips",
+    "description": "Accessible label for the list of payslips belonging to a pay run."
+  },
+  "m48.flags.title": {
+    "message": "AI anomaly flags",
+    "description": "Section heading for AI-generated payroll anomaly flags on a pay run."
+  },
+  "m48.flags.label": {
+    "message": "AI anomaly flags",
+    "description": "Accessible label for the list of AI payroll anomaly flags."
+  },
+  "m48.flags.empty": {
+    "message": "No anomaly flags for this pay run",
+    "description": "Empty state shown when a pay run has no AI anomaly flags."
+  },
+  "m48.flags.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Required AI disclosure label shown on every payroll anomaly flag."
+  },
+  "m48.flags.reasons": {
+    "message": "Reasons",
+    "description": "Subheading for the field-level reasons explaining an AI anomaly flag."
+  },
+  "m48.flags.reasonItem": {
+    "message": "{field}: {detail}",
+    "description": "One anomaly flag reason naming the field and explanation."
+  },
+  "m48.flags.resolvedBy": {
+    "message": "Resolved by {name} on {date}",
+    "description": "Who resolved an AI anomaly flag and when."
+  },
+  "m48.flags.resolutionNote": {
+    "message": "Note: {note}",
+    "description": "Reviewer's resolution note on an AI anomaly flag."
+  },
+  "m48.flagKind.payJump": {
+    "message": "Pay jump",
+    "description": "Payroll anomaly flag kind: unusual change in pay compared with prior period."
+  },
+  "m48.flagKind.negativeNetRisk": {
+    "message": "Negative net risk",
+    "description": "Payroll anomaly flag kind: deductions risk making net pay negative."
+  },
+  "m48.flagKind.duplicatePayee": {
+    "message": "Duplicate payee",
+    "description": "Payroll anomaly flag kind: duplicate payee detected in the run."
+  },
+  "m48.flagKind.missingComponent": {
+    "message": "Missing component",
+    "description": "Payroll anomaly flag kind: expected pay component is missing."
+  },
+  "m48.flagKind.statutoryMismatch": {
+    "message": "Statutory mismatch",
+    "description": "Payroll anomaly flag kind: statutory deduction does not match the rule pack."
+  },
+  "m48.flagKind.other": {
+    "message": "Other",
+    "description": "Payroll anomaly flag kind: other anomaly."
+  },
+  "m48.flagSeverity.info": {
+    "message": "Info",
+    "description": "Payroll anomaly flag severity: informational."
+  },
+  "m48.flagSeverity.warning": {
+    "message": "Warning",
+    "description": "Payroll anomaly flag severity: warning."
+  },
+  "m48.flagSeverity.critical": {
+    "message": "Critical",
+    "description": "Payroll anomaly flag severity: critical."
+  },
+  "m48.flagResolution.open": {
+    "message": "Open",
+    "description": "Payroll anomaly flag resolution: not yet decided by a person."
+  },
+  "m48.flagResolution.confirmedIssue": {
+    "message": "Confirmed issue",
+    "description": "Payroll anomaly flag resolution: confirmed as an issue by a person."
+  },
+  "m48.flagResolution.dismissed": {
+    "message": "Dismissed",
+    "description": "Payroll anomaly flag resolution: dismissed by a person."
+  },
+  "m48.filings.title": {
+    "message": "Statutory filings",
+    "description": "Section heading for statutory payroll filings."
+  },
+  "m48.filings.label": {
+    "message": "Statutory filings",
+    "description": "Accessible label for the list of statutory payroll filings."
+  },
+  "m48.filings.empty": {
+    "message": "No statutory filings yet",
+    "description": "Empty state heading when no statutory filings exist."
+  },
+  "m48.filings.country": {
+    "message": "Country: {country}",
+    "description": "Country code of a statutory payroll filing."
+  },
+  "m48.filings.period": {
+    "message": "Period: {period}",
+    "description": "Covered period of a statutory payroll filing."
+  },
+  "m48.filings.createdAt": {
+    "message": "Created: {date}",
+    "description": "Creation timestamp of a statutory payroll filing."
+  },
+  "m48.filings.submittedAt": {
+    "message": "Submitted: {date}",
+    "description": "Submission timestamp of a statutory payroll filing."
+  },
+  "m48.filings.reference": {
+    "message": "Reference: {reference}",
+    "description": "External statutory portal reference for a submitted filing."
+  },
+  "m48.filings.rejectionNote": {
+    "message": "Rejection note: {note}",
+    "description": "Reason recorded when a statutory filing was rejected."
+  },
+  "m48.filingKind.monthlyWithholding": {
+    "message": "Monthly withholding",
+    "description": "Statutory filing kind: monthly payroll withholding return."
+  },
+  "m48.filingStatus.draft": {
+    "message": "Draft",
+    "description": "Statutory filing status: draft."
+  },
+  "m48.filingStatus.generated": {
+    "message": "Generated",
+    "description": "Statutory filing status: file generated for portal submission."
+  },
+  "m48.filingStatus.submitted": {
+    "message": "Submitted",
+    "description": "Statutory filing status: submitted to the statutory portal."
+  },
+  "m48.filingStatus.accepted": {
+    "message": "Accepted",
+    "description": "Statutory filing status: accepted by the authority."
+  },
+  "m48.filingStatus.rejected": {
+    "message": "Rejected",
+    "description": "Statutory filing status: rejected by the authority."
+  },
+  "m48.bankFiles.title": {
+    "message": "Bank payment files",
+    "description": "Section heading for bank payment file metadata."
+  },
+  "m48.bankFiles.label": {
+    "message": "Bank payment files",
+    "description": "Accessible label for the list of bank payment files."
+  },
+  "m48.bankFiles.empty": {
+    "message": "No bank payment files yet",
+    "description": "Empty state heading when no bank payment files exist."
+  },
+  "m48.bankFiles.unknownRun": {
+    "message": "Pay run",
+    "description": "Fallback heading on a bank payment file when the linked pay run period is unavailable."
+  },
+  "m48.bankFiles.summary": {
+    "message": "{count, plural, one {{formatted} payment} other {{formatted} payments}} · {total}",
+    "description": "Metadata summary of a bank payment file: line count and total amount."
+  },
+  "m48.bankFiles.createdAt": {
+    "message": "Created: {date}",
+    "description": "Creation timestamp of a bank payment file."
+  },
+  "m48.bankFiles.downloadedAt": {
+    "message": "Downloaded: {date}",
+    "description": "Download timestamp of a bank payment file."
+  },
+  "m48.bankFormat.csv": {
+    "message": "CSV",
+    "description": "Bank payment file format: comma-separated values."
+  },
+  "m48.bankFormat.fixedWidth": {
+    "message": "Fixed width",
+    "description": "Bank payment file format: fixed-width text."
+  },
+  "m48.bankFormat.xml": {
+    "message": "XML",
+    "description": "Bank payment file format: XML."
+  },
+  "m48.bankStatus.generated": {
+    "message": "Generated",
+    "description": "Bank payment file status: generated."
+  },
+  "m48.bankStatus.downloaded": {
+    "message": "Downloaded",
+    "description": "Bank payment file status: downloaded for bank submission."
+  },
+  "m48.bankStatus.confirmedPaid": {
+    "message": "Confirmed paid",
+    "description": "Bank payment file status: payment confirmed by the bank."
+  },
+  "m48.bankStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Bank payment file status: cancelled."
+  },
   "m49.permission.attendanceRead": {
     "message": "View staff attendance",
     "description": "Permission description: View staff attendance and shift records."
