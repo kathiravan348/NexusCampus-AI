@@ -18,6 +18,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
+import { PayslipFileButton } from "./PayslipFileButton";
 
 export const PAY_RUN_STATUS_TONE = {
   draft: "neutral",
@@ -74,8 +75,41 @@ function componentLabel(code: string, t: Translate): string {
   return isKnownMessageKey(key) ? t(key) : code;
 }
 
+function PayslipLineList({
+  lines,
+  money,
+}: {
+  readonly lines: readonly Payslip["lines"][number][];
+  readonly money: (minor: number) => string;
+}) {
+  const t = useText();
+  return (
+    <ul className="space-y-1 text-body-sm">
+      {lines.map((line) => (
+        <li
+          key={`${line.kind}-${line.componentCode}`}
+          className="flex items-center justify-between gap-3"
+        >
+          <span className="break-words text-text-primary">
+            {componentLabel(line.componentCode, t)}
+          </span>
+          <span className="shrink-0 font-medium tabular-nums text-text-primary">
+            {money(line.amount)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Expandable payslip detail: earnings, deductions, totals, days and masked bank account last 4. */
-export function PayslipDetail({ payslipId }: { readonly payslipId: string }) {
+export function PayslipDetail({
+  payslipId,
+  isOwn = false,
+}: {
+  readonly payslipId: string;
+  readonly isOwn?: boolean;
+}) {
   const t = useText();
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -88,6 +122,19 @@ export function PayslipDetail({ payslipId }: { readonly payslipId: string }) {
   const earnings = slip.lines.filter((line) => line.kind === "earning");
   const deductions = slip.lines.filter((line) => line.kind === "deduction");
 
+  const bank =
+    slip.bankAccountLast4 !== null
+      ? t("m48.payslip.bankMasked", { last4: slip.bankAccountLast4 })
+      : t("m48.common.none");
+  const summary = [
+    [t("m48.payslip.gross"), money(slip.gross), false],
+    [t("m48.payslip.deductionsTotal"), money(slip.deductions), false],
+    [t("m48.payslip.net"), money(slip.net), true],
+    [t("m48.payslip.paidDays"), formatNumber(slip.paidDays, safe), false],
+    [t("m48.payslip.lossOfPayDays"), formatNumber(slip.lossOfPayDays, safe), false],
+    [t("m48.payslip.bankAccount"), bank, false],
+  ] as const;
+
   return (
     <div className="mt-3 space-y-4 border-t border-border-default pt-3">
       <h4 className="text-body-sm font-semibold text-text-primary">
@@ -98,21 +145,7 @@ export function PayslipDetail({ payslipId }: { readonly payslipId: string }) {
           <h5 className="text-body-sm font-semibold text-text-secondary">
             {t("m48.payslip.earnings")}
           </h5>
-          <ul className="space-y-1 text-body-sm">
-            {earnings.map((line) => (
-              <li
-                key={`earning-${line.componentCode}`}
-                className="flex items-center justify-between gap-3"
-              >
-                <span className="break-words text-text-primary">
-                  {componentLabel(line.componentCode, t)}
-                </span>
-                <span className="shrink-0 font-medium tabular-nums text-text-primary">
-                  {money(line.amount)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <PayslipLineList lines={earnings} money={money} />
         </div>
         <div className="space-y-1.5">
           <h5 className="text-body-sm font-semibold text-text-secondary">
@@ -121,58 +154,23 @@ export function PayslipDetail({ payslipId }: { readonly payslipId: string }) {
           {deductions.length === 0 ? (
             <p className="text-body-sm text-text-secondary">{t("m48.payslip.noDeductions")}</p>
           ) : (
-            <ul className="space-y-1 text-body-sm">
-              {deductions.map((line) => (
-                <li
-                  key={`deduction-${line.componentCode}`}
-                  className="flex items-center justify-between gap-3"
-                >
-                  <span className="break-words text-text-primary">
-                    {componentLabel(line.componentCode, t)}
-                  </span>
-                  <span className="shrink-0 font-medium tabular-nums text-text-primary">
-                    {money(line.amount)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <PayslipLineList lines={deductions} money={money} />
           )}
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-3 text-body-sm sm:grid-cols-3">
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.gross")}</dt>
-          <dd className="font-medium tabular-nums text-text-primary">{money(slip.gross)}</dd>
-        </div>
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.deductionsTotal")}</dt>
-          <dd className="font-medium tabular-nums text-text-primary">{money(slip.deductions)}</dd>
-        </div>
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.net")}</dt>
-          <dd className="font-semibold tabular-nums text-text-primary">{money(slip.net)}</dd>
-        </div>
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.paidDays")}</dt>
-          <dd className="font-medium tabular-nums text-text-primary">
-            {formatNumber(slip.paidDays, safe)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.lossOfPayDays")}</dt>
-          <dd className="font-medium tabular-nums text-text-primary">
-            {formatNumber(slip.lossOfPayDays, safe)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-text-secondary">{t("m48.payslip.bankAccount")}</dt>
-          <dd className="font-medium tabular-nums text-text-primary">
-            {slip.bankAccountLast4 !== null
-              ? t("m48.payslip.bankMasked", { last4: slip.bankAccountLast4 })
-              : t("m48.common.none")}
-          </dd>
-        </div>
+        {summary.map(([label, value, strong]) => (
+          <div key={label}>
+            <dt className="text-text-secondary">{label}</dt>
+            <dd
+              className={`${strong ? "font-semibold" : "font-medium"} tabular-nums text-text-primary`}
+            >
+              {value}
+            </dd>
+          </div>
+        ))}
       </dl>
+      <PayslipFileButton slip={slip} isOwn={isOwn} />
     </div>
   );
 }
@@ -180,11 +178,8 @@ export function PayslipDetail({ payslipId }: { readonly payslipId: string }) {
 const EMPTY_RUNS = new Map<string, PayRun>();
 
 function payDateSortKey(slip: Payslip, runsById: ReadonlyMap<string, PayRun>): string {
-  return (
-    runsById.get(slip.payRunId)?.payDate ??
-    slip.publishedAt?.slice(0, 10) ??
-    slip.createdAt.slice(0, 10)
-  );
+  const fromRun = runsById.get(slip.payRunId)?.payDate;
+  return fromRun ?? slip.publishedAt?.slice(0, 10) ?? slip.createdAt.slice(0, 10);
 }
 
 function MyPayslipsRows({
@@ -265,7 +260,7 @@ function MyPayslipsRows({
                     {t(isOpen ? "m48.payslips.hideDetails" : "m48.payslips.viewDetails")}
                   </Button>
                 </div>
-                {isOpen && <PayslipDetail payslipId={slip.id} />}
+                {isOpen && <PayslipDetail payslipId={slip.id} isOwn />}
               </li>
             );
           })}
