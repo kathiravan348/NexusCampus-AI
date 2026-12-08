@@ -91,7 +91,7 @@
 | NEX-381 | M87 Scholarships, financial aid & sponsorships (screens) — writes split to NEX-428 (D168) | C | done | Codex | 370, 428, 380 |
 | NEX-429 | M88 writes (mocks + services): statutory return runs (create, validate, submit, outcome), archive legal hold (online only) — split from NEX-382 (D168, read / write), D170 no dep on 381 (no file overlap) | B | done | Gemini | 412 |
 | NEX-382 | M88 Digital archive, retention & statutory returns (screens) — writes split to NEX-429 (D168), dep on 381 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 412, 429, 381 |
-| NEX-430 | M90 writes (mocks + services): meetings, resolutions, minutes approval, AI summary decision (online only); policy approval; acknowledgement (L2) — split from NEX-383 (D168, read / write), dep on 429 (same handlers/index.ts), D170 no dep on 382 | B | ready-for-review | Gemini | 413, 429 |
+| NEX-430 | M90 writes (mocks + services): meetings, resolutions, minutes approval, AI summary decision (online only); policy approval; acknowledgement (L2) — split from NEX-383 (D168, read / write), dep on 429 (same handlers/index.ts), D170 no dep on 382 | B | done | Gemini | 413, 429 |
 | NEX-383 | M90 Governance, boards & policies (screens) — writes split to NEX-430 (D168) | C | draft | — | 413, 430, 382 |
 | NEX-384 | M71 Research & grants (HE) | C | draft | — | 414, 383 |
 | NEX-385 | M72 Accreditation & inspection | C | draft | — | 414, 384 |
