@@ -15503,6 +15503,170 @@
     "message": "Cancelled",
     "description": "Bank payment file status: cancelled."
   },
+  "m48.action.offline": {
+    "message": "Connect to make changes",
+    "description": "Error shown when an online-only payroll write or file link fails because the connection dropped."
+  },
+  "m48.action.saving": {
+    "message": "Saving…",
+    "description": "Button label shown while saving a payroll action."
+  },
+  "m48.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "Error shown when an M48 write or file request returns 403 forbidden."
+  },
+  "m48.action.notFound": {
+    "message": "This record could not be found. Refresh and try again.",
+    "description": "Error shown when an M48 write or file request returns 404 not found."
+  },
+  "m48.action.invalid": {
+    "message": "Check your entries and try again.",
+    "description": "Error shown when an M48 write returns 400 or 422 invalid request."
+  },
+  "m48.action.failed": {
+    "message": "Could not complete this action. Try again.",
+    "description": "Generic fallback error when an M48 write or file request fails unexpectedly."
+  },
+  "m48.runAction.calculate": {
+    "message": "Calculate",
+    "description": "Button to calculate a draft pay run."
+  },
+  "m48.runAction.recalculate": {
+    "message": "Recalculate",
+    "description": "Button to recalculate a calculated pay run."
+  },
+  "m48.runAction.approve": {
+    "message": "Approve",
+    "description": "Button to approve a calculated pay run."
+  },
+  "m48.runAction.publishPayslips": {
+    "message": "Publish payslips",
+    "description": "Button to publish payslips for an approved or paid pay run."
+  },
+  "m48.runAction.markPaid": {
+    "message": "Mark paid",
+    "description": "Button to open the confirmation dialog to mark an approved pay run as paid."
+  },
+  "m48.runAction.markPaidTitle": {
+    "message": "Mark pay run paid",
+    "description": "Dialog title for confirming marking an approved pay run as paid."
+  },
+  "m48.runAction.markPaidConfirm": {
+    "message": "Mark this pay run as paid? This cannot be undone.",
+    "description": "Confirmation text inside the mark pay run paid dialog."
+  },
+  "m48.runAction.markPaidSubmit": {
+    "message": "Mark paid",
+    "description": "Confirm button inside the mark pay run paid dialog."
+  },
+  "m48.runAction.cancel": {
+    "message": "Cancel",
+    "description": "Button to open the confirmation dialog to cancel a draft or calculated pay run."
+  },
+  "m48.runAction.cancelTitle": {
+    "message": "Cancel pay run",
+    "description": "Dialog title for confirming cancellation of a draft or calculated pay run."
+  },
+  "m48.runAction.cancelConfirm": {
+    "message": "Cancel this pay run? This cannot be undone.",
+    "description": "Confirmation text inside the cancel pay run dialog."
+  },
+  "m48.runAction.cancelKeep": {
+    "message": "Keep pay run",
+    "description": "Secondary button inside the cancel pay run dialog to close without cancelling."
+  },
+  "m48.runAction.cancelSubmit": {
+    "message": "Cancel pay run",
+    "description": "Confirm button inside the cancel pay run dialog."
+  },
+  "m48.runAction.calculated": {
+    "message": "Pay run calculated",
+    "description": "Polite status announcement after calculating a draft pay run."
+  },
+  "m48.runAction.recalculated": {
+    "message": "Pay run recalculated",
+    "description": "Polite status announcement after recalculating a pay run."
+  },
+  "m48.runAction.approved": {
+    "message": "Pay run approved",
+    "description": "Polite status announcement after approving a pay run."
+  },
+  "m48.runAction.paid": {
+    "message": "Pay run marked paid",
+    "description": "Polite status announcement after marking a pay run as paid."
+  },
+  "m48.runAction.cancelled": {
+    "message": "Pay run cancelled",
+    "description": "Polite status announcement after cancelling a pay run."
+  },
+  "m48.runAction.published": {
+    "message": "Payslips published",
+    "description": "Polite status announcement after publishing a pay run's payslips."
+  },
+  "m48.runAction.approveCriticalFlags": {
+    "message": "Resolve critical AI flags before approving",
+    "description": "Error shown when approving a pay run returns 409 conflict."
+  },
+  "m48.runAction.conflict": {
+    "message": "This pay run changed. Refresh and try again",
+    "description": "Error shown when calculating, paying, cancelling or publishing payslips returns 409 conflict."
+  },
+  "m48.flagAction.confirmIssue": {
+    "message": "Confirm issue",
+    "description": "Button to confirm an open AI payroll anomaly flag as an issue."
+  },
+  "m48.flagAction.dismiss": {
+    "message": "Dismiss",
+    "description": "Button to open the dialog to dismiss an open AI payroll anomaly flag with a required note."
+  },
+  "m48.flagAction.dismissTitle": {
+    "message": "Dismiss AI anomaly flag",
+    "description": "Dialog title for dismissing an open AI payroll anomaly flag."
+  },
+  "m48.flagAction.dismissDescription": {
+    "message": "Add a note explaining why this flag is dismissed.",
+    "description": "Dialog description for dismissing an open AI payroll anomaly flag."
+  },
+  "m48.flagAction.noteLabel": {
+    "message": "Review note",
+    "description": "Textarea label for the required dismissal note on an AI anomaly flag."
+  },
+  "m48.flagAction.noteHint": {
+    "message": "Required. Up to 500 characters.",
+    "description": "Helper hint under the dismissal note textarea."
+  },
+  "m48.flagAction.noteRequired": {
+    "message": "Enter a note before dismissing.",
+    "description": "Field error shown when submitting a flag dismissal without a note."
+  },
+  "m48.flagAction.noteTooLong": {
+    "message": "Note must be 500 characters or fewer.",
+    "description": "Field error shown when a flag dismissal note exceeds 500 characters."
+  },
+  "m48.flagAction.dismissSubmit": {
+    "message": "Dismiss flag",
+    "description": "Submit button inside the dismiss AI anomaly flag dialog."
+  },
+  "m48.flagAction.confirmed": {
+    "message": "AI anomaly flag confirmed as an issue",
+    "description": "Polite status announcement after confirming an AI anomaly flag as an issue."
+  },
+  "m48.flagAction.dismissed": {
+    "message": "AI anomaly flag dismissed",
+    "description": "Polite status announcement after dismissing an AI anomaly flag."
+  },
+  "m48.flagAction.conflict": {
+    "message": "This flag was already decided. Refresh and try again",
+    "description": "Error shown when deciding an AI anomaly flag returns 409 conflict."
+  },
+  "m48.payslip.openPdf": {
+    "message": "Open payslip PDF",
+    "description": "Button to fetch a short-lived link and open the payslip PDF in a new tab."
+  },
+  "m48.payslip.openingPdf": {
+    "message": "Opening…",
+    "description": "Button label shown while fetching the short-lived payslip PDF link."
+  },
   "m49.permission.attendanceRead": {
     "message": "View staff attendance",
     "description": "Permission description: View staff attendance and shift records."

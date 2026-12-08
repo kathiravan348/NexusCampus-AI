@@ -5,6 +5,7 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import {
   usePayRun,
@@ -17,12 +18,14 @@ import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
+import { AnomalyFlagDecision } from "./AnomalyFlagDecision";
 import {
   PAY_RUN_STATUS_TONE,
   PayrollQueryState,
   PayslipDetail,
   useM48StaffName,
 } from "./MyPayslips";
+import { PayRunActions } from "./PayRunActions";
 
 const FLAG_SEVERITY_TONE = {
   info: "info",
@@ -124,6 +127,7 @@ export function PayRunDetail({ payRunId, canReadStaff }: PayRunDetailProps) {
 
   const runQuery = usePayRun(payRunId);
   const flags = usePayrollAnomalyFlags(payRunId);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   if (!runQuery.data || readFailed(runQuery)) return <PayrollQueryState query={runQuery} />;
 
@@ -132,6 +136,16 @@ export function PayRunDetail({ payRunId, canReadStaff }: PayRunDetailProps) {
 
   return (
     <div className="min-w-0 space-y-6">
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p
+            role="status"
+            className="rounded-md border border-border-default bg-bg-surface px-4 py-3 text-body-sm text-text-primary"
+          >
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <section
         aria-labelledby="m48-run-summary-title"
         className="min-w-0 space-y-3 rounded-lg border border-border-default bg-bg-surface p-4"
@@ -181,6 +195,7 @@ export function PayRunDetail({ payRunId, canReadStaff }: PayRunDetailProps) {
             })}
           </p>
         )}
+        <PayRunActions payRunId={run.id} status={run.status} onNotice={setNotice} />
       </section>
 
       <section className="space-y-3" aria-labelledby="m48-run-payslips-title">
@@ -254,6 +269,11 @@ export function PayRunDetail({ payRunId, canReadStaff }: PayRunDetailProps) {
                     {t("m48.flags.resolutionNote", { note: flag.resolutionNote })}
                   </p>
                 )}
+                <AnomalyFlagDecision
+                  flagId={flag.id}
+                  resolution={flag.resolution}
+                  onNotice={setNotice}
+                />
               </li>
             ))}
           </ul>

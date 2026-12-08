@@ -412,6 +412,14 @@
     "valid": true
   },
   {
+    "text": "AI anomaly flag confirmed as an issue",
+    "valid": true
+  },
+  {
+    "text": "AI anomaly flag dismissed",
+    "valid": true
+  },
+  {
     "text": "AI anomaly flags",
     "valid": true
   },
@@ -616,6 +624,18 @@
     "valid": true
   },
   {
+    "text": "AI विसंगति संकेत खारिज करें",
+    "valid": true
+  },
+  {
+    "text": "AI विसंगति संकेत खारिज किया गया",
+    "valid": true
+  },
+  {
+    "text": "AI विसंगति संकेत समस्या के रूप में पुष्ट हुआ",
+    "valid": true
+  },
+  {
     "text": "AI सलाह",
     "valid": true
   },
@@ -804,7 +824,19 @@
     "valid": true
   },
   {
+    "text": "AI முரண்பாட்டுக் கொடி சிக்கலாக உறுதிப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "AI முரண்பாட்டுக் கொடி தள்ளுபடி செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "AI முரண்பாட்டுக் கொடிகள்",
+    "valid": true
+  },
+  {
+    "text": "AI முரண்பாட்டுக் கொடியைத் தள்ளுபடி செய்",
     "valid": true
   },
   {
@@ -1037,6 +1069,10 @@
   },
   {
     "text": "Add a language…",
+    "valid": true
+  },
+  {
+    "text": "Add a note explaining why this flag is dismissed.",
     "valid": true
   },
   {
@@ -2104,6 +2140,10 @@
     "valid": true
   },
   {
+    "text": "Calculate",
+    "valid": true
+  },
+  {
     "text": "Calculated",
     "valid": true
   },
@@ -2160,7 +2200,15 @@
     "valid": true
   },
   {
+    "text": "Cancel pay run",
+    "valid": true
+  },
+  {
     "text": "Cancel request",
+    "valid": true
+  },
+  {
+    "text": "Cancel this pay run? This cannot be undone.",
     "valid": true
   },
   {
@@ -2884,6 +2932,10 @@
     "valid": true
   },
   {
+    "text": "Confirm issue",
+    "valid": true
+  },
+  {
     "text": "Confirm rollover",
     "valid": true
   },
@@ -3045,6 +3097,10 @@
   },
   {
     "text": "Could not apply imported overrides.",
+    "valid": true
+  },
+  {
+    "text": "Could not complete this action. Try again.",
     "valid": true
   },
   {
@@ -3760,6 +3816,14 @@
     "valid": true
   },
   {
+    "text": "Dismiss AI anomaly flag",
+    "valid": true
+  },
+  {
+    "text": "Dismiss flag",
+    "valid": true
+  },
+  {
     "text": "Dismissed",
     "valid": true
   },
@@ -4205,6 +4269,10 @@
   },
   {
     "text": "Enter a name up to 200 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a note before dismissing.",
     "valid": true
   },
   {
@@ -5668,6 +5736,10 @@
     "valid": true
   },
   {
+    "text": "Keep pay run",
+    "valid": true
+  },
+  {
     "text": "Keep request",
     "valid": true
   },
@@ -6368,6 +6440,14 @@
     "valid": true
   },
   {
+    "text": "Mark paid",
+    "valid": true
+  },
+  {
+    "text": "Mark pay run paid",
+    "valid": true
+  },
+  {
     "text": "Mark sheet",
     "valid": true
   },
@@ -6381,6 +6461,10 @@
   },
   {
     "text": "Mark this learner's identity as verified? This decision cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Mark this pay run as paid? This cannot be undone.",
     "valid": true
   },
   {
@@ -8288,6 +8372,10 @@
     "valid": true
   },
   {
+    "text": "Open payslip PDF",
+    "valid": true
+  },
+  {
     "text": "Open plan",
     "valid": true
   },
@@ -8309,6 +8397,10 @@
   },
   {
     "text": "OpenID Connect",
+    "valid": true
+  },
+  {
+    "text": "Opening…",
     "valid": true
   },
   {
@@ -8676,7 +8768,27 @@
     "valid": true
   },
   {
+    "text": "Pay run approved",
+    "valid": true
+  },
+  {
+    "text": "Pay run calculated",
+    "valid": true
+  },
+  {
+    "text": "Pay run cancelled",
+    "valid": true
+  },
+  {
+    "text": "Pay run marked paid",
+    "valid": true
+  },
+  {
     "text": "Pay run payslips",
+    "valid": true
+  },
+  {
+    "text": "Pay run recalculated",
     "valid": true
   },
   {
@@ -8721,6 +8833,10 @@
   },
   {
     "text": "Payslips",
+    "valid": true
+  },
+  {
+    "text": "Payslips published",
     "valid": true
   },
   {
@@ -9168,6 +9284,10 @@
     "valid": true
   },
   {
+    "text": "Publish payslips",
+    "valid": true
+  },
+  {
     "text": "Publish queued offline. It will sync when you reconnect.",
     "valid": true
   },
@@ -9373,6 +9493,10 @@
   },
   {
     "text": "Reasons, strongest first",
+    "valid": true
+  },
+  {
+    "text": "Recalculate",
     "valid": true
   },
   {
@@ -9821,6 +9945,10 @@
   },
   {
     "text": "Resolution layers",
+    "valid": true
+  },
+  {
+    "text": "Resolve critical AI flags before approving",
     "valid": true
   },
   {
@@ -11908,6 +12036,10 @@
     "valid": true
   },
   {
+    "text": "This flag was already decided. Refresh and try again",
+    "valid": true
+  },
+  {
     "text": "This hold cannot be changed now. Refresh and try again.",
     "valid": true
   },
@@ -11997,6 +12129,10 @@
   },
   {
     "text": "This page works only online. Connect to the internet and try again.",
+    "valid": true
+  },
+  {
+    "text": "This pay run changed. Refresh and try again",
     "valid": true
   },
   {
@@ -17688,6 +17824,10 @@
     "valid": true
   },
   {
+    "text": "इस संकेत पर निर्णय पहले ही हो चुका है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "इस संवाद में अभी कोई संदेश नहीं है",
     "valid": true
   },
@@ -19444,6 +19584,10 @@
     "valid": true
   },
   {
+    "text": "क्या इस वेतन-चक्र को भुगतान पूर्ण के रूप में चिह्नित करें? इसे वापस नहीं बदला जा सकता।",
+    "valid": true
+  },
+  {
     "text": "क्या यह अनुरोध अस्वीकार करें? शिक्षार्थी देखेगा कि इसे स्वीकार नहीं किया गया।",
     "valid": true
   },
@@ -19465,6 +19609,10 @@
   },
   {
     "text": "क्या यह लंबित छुट्टी अनुरोध रद्द करें? लंबित दिन आपके शेष में वापस जुड़ जाएँगे।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह वेतन-चक्र रद्द करें? इसे वापस नहीं बदला जा सकता।",
     "valid": true
   },
   {
@@ -19608,6 +19756,10 @@
     "valid": true
   },
   {
+    "text": "खारिज करने से पहले एक टिप्पणी दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "खारिज करें",
     "valid": true
   },
@@ -19656,6 +19808,10 @@
     "valid": true
   },
   {
+    "text": "खोला जा रहा है…",
+    "valid": true
+  },
+  {
     "text": "खोलें",
     "valid": true
   },
@@ -19665,6 +19821,10 @@
   },
   {
     "text": "गंभीर",
+    "valid": true
+  },
+  {
+    "text": "गणना करें",
     "valid": true
   },
   {
@@ -22088,6 +22248,10 @@
     "valid": true
   },
   {
+    "text": "पुनः गणना करें",
+    "valid": true
+  },
+  {
     "text": "पुनर्मूल्यांकन अनुरोध",
     "valid": true
   },
@@ -23592,6 +23756,10 @@
     "valid": true
   },
   {
+    "text": "भुगतान पूर्ण चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "भुगतान बकाया",
     "valid": true
   },
@@ -24172,6 +24340,10 @@
     "valid": true
   },
   {
+    "text": "यह कार्य पूरा नहीं हो सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "यह किसी अन्य अनुरोध से टकराता है या आपके शेष से अधिक है",
     "valid": true
   },
@@ -24332,7 +24504,15 @@
     "valid": true
   },
   {
+    "text": "यह वेतन-चक्र बदल गया है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "यह शिक्षार्थी रिकॉर्ड मौजूद नहीं है या आपकी पहुँच से बाहर है।",
+    "valid": true
+  },
+  {
+    "text": "यह संकेत खारिज करने का कारण टिप्पणी में लिखें।",
     "valid": true
   },
   {
@@ -25180,7 +25360,19 @@
     "valid": true
   },
   {
+    "text": "वेतन पर्चियाँ प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्चियाँ प्रकाशित हुईं",
+    "valid": true
+  },
+  {
     "text": "वेतन पर्चियाँ, वेतन-चक्र, विसंगति संकेत, वैधानिक फ़ाइलिंग और बैंक फ़ाइलें।",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्ची PDF खोलें",
     "valid": true
   },
   {
@@ -25204,11 +25396,43 @@
     "valid": true
   },
   {
+    "text": "वेतन-चक्र की गणना पूरी हुई",
+    "valid": true
+  },
+  {
     "text": "वेतन-चक्र की पर्चियाँ",
     "valid": true
   },
   {
+    "text": "वेतन-चक्र की पुनः गणना पूरी हुई",
+    "valid": true
+  },
+  {
     "text": "वेतन-चक्र देखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र बनाए रखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र भुगतान पूर्ण चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र भुगतान पूर्ण चिह्नित हुआ",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र रद्द किया गया",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र स्वीकृत हुआ",
     "valid": true
   },
   {
@@ -25713,6 +25937,10 @@
   },
   {
     "text": "श्रेणी",
+    "valid": true
+  },
+  {
+    "text": "संकेत खारिज करें",
     "valid": true
   },
   {
@@ -26357,6 +26585,10 @@
   },
   {
     "text": "समर्थित भाषाएँ",
+    "valid": true
+  },
+  {
+    "text": "समस्या की पुष्टि करें",
     "valid": true
   },
   {
@@ -27308,6 +27540,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृति से पहले गंभीर AI संकेतों का निपटारा करें",
+    "valid": true
+  },
+  {
     "text": "हटा दी गई",
     "valid": true
   },
@@ -27505,6 +27741,10 @@
   },
   {
     "text": "அங்கீகரிக்கப்பட்டவர்கள் எவரும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரிப்பதற்கு முன்பு முக்கியமான AI கொடிகளுக்குத் தீர்வு காணவும்",
     "valid": true
   },
   {
@@ -28840,6 +29080,18 @@
     "valid": true
   },
   {
+    "text": "இந்த ஊதிய ஓட்டத்தை ரத்து செய்யவா? இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஊதிய ஓட்டத்தைச் செலுத்தப்பட்டதாகக் குறிக்கவா? இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஊதிய ஓட்டம் மாறிவிட்டது. புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
     "text": "இந்த எச்சரிக்கையை உறுதிப்படுத்த ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -29180,6 +29432,14 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கொடி ஏன் தள்ளுபடி செய்யப்படுகிறது என்பதை விளக்கும் குறிப்பைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கொடிக்கு ஏற்கனவே முடிவெடுக்கப்பட்டது. புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை செல்லாது. உங்கள் தேர்வுகளைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -29245,6 +29505,10 @@
   },
   {
     "text": "இந்தச் சாவிக்கு இன்னும் மேலெழுதல் மாற்றங்கள் பதிவாகவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் செயலை முடிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -30648,11 +30912,43 @@
     "valid": true
   },
   {
+    "text": "ஊதிய ஓட்டத்தை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டத்தை வைத்திரு",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டத்தைச் செலுத்தப்பட்டதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "ஊதிய ஓட்டத்தைப் பார்",
     "valid": true
   },
   {
     "text": "ஊதிய ஓட்டம்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம் அங்கீகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம் கணக்கிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம் செலுத்தப்பட்டதாகக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம் மீண்டும் கணக்கிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம் ரத்து செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -30664,6 +30960,10 @@
     "valid": true
   },
   {
+    "text": "ஊதியச் சீட்டு PDF-ஐத் திற",
+    "valid": true
+  },
+  {
     "text": "ஊதியச் சீட்டு · {date}",
     "valid": true
   },
@@ -30672,11 +30972,19 @@
     "valid": true
   },
   {
+    "text": "ஊதியச் சீட்டுகளை வெளியிடு",
+    "valid": true
+  },
+  {
     "text": "ஊதியச் சீட்டுகளைப் பார்",
     "valid": true
   },
   {
     "text": "ஊதியச் சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியச் சீட்டுகள் வெளியிடப்பட்டன",
     "valid": true
   },
   {
@@ -31489,6 +31797,10 @@
   },
   {
     "text": "கணக்கிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கணக்கிடு",
     "valid": true
   },
   {
@@ -32584,6 +32896,10 @@
     "valid": true
   },
   {
+    "text": "கொடியைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
     "text": "கொள்முதலை நிர்வகி",
     "valid": true
   },
@@ -33020,6 +33336,10 @@
     "valid": true
   },
   {
+    "text": "சிக்கலை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "சிதைவைக் காட்டும் தணிக்கைப் பதிவு, ஒப்புதல் பதிவுகள், தரவுக் கோரிக்கைகள் மற்றும் பொருந்தும் தனியுரிமை விதிகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -33301,6 +33621,10 @@
   },
   {
     "text": "செலுத்தப்படாத கட்டணப் பட்டியல்கள்",
+    "valid": true
+  },
+  {
+    "text": "செலுத்தப்பட்டதாகக் குறி",
     "valid": true
   },
   {
@@ -33876,7 +34200,15 @@
     "valid": true
   },
   {
+    "text": "தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
     "text": "தள்ளுபடி செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தள்ளுபடி செய்வதற்கு முன்பு ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -34117,6 +34449,10 @@
   },
   {
     "text": "திற",
+    "valid": true
+  },
+  {
+    "text": "திறக்கிறது…",
     "valid": true
   },
   {
@@ -37665,6 +38001,10 @@
   },
   {
     "text": "மீண்டும் ஏற்று",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் கணக்கிடு",
     "valid": true
   },
   {
