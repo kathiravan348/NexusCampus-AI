@@ -612,6 +612,17 @@ Inventory managers also see **Reorder suggestions** in **Stock** — each marked
 
 Previously loaded stores, stock levels, movements, assets, counts and audits can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
 
+## Procurement & vendors
+
+Open **Procurement & vendors** from the menu. Staff with procurement access can view approved **Vendors** (name, code and status; no vendor contact details) and their own **Purchase requisitions**. Families and learners do not see a menu entry and receive **No access** if they open the page address.
+
+- **Requisitions** lists **Vendors** and **Purchase requisitions** with each requisition's number, purpose, status and submission timestamp. Select **View details** on a requisition to see its **Requisition lines** with requested quantities and estimated costs.
+- Procurement managers see all institution requisitions. Inside a requisition's detail panel they also see **Vendor quotes** and the **AI quote comparison** — marked **AI suggestion — a person decides** — with ranked quotes, the recommended quote, any chosen override, plain-language reasons and the decision status.
+- **Orders & receipts** (procurement managers only) lists **Purchase orders** with number, vendor, status and total. Select **View details** to inspect **Order lines** and **Goods receipts** with receipt dates, received and accepted quantities and any rejection notes.
+- **Invoices & matching** (procurement managers and invoice matchers) lists **Vendor invoices** with invoice number, vendor, status, total and due date, together with each invoice's **3-way match** result, ordered, received and invoiced amounts, and line quantity differences.
+
+Previously loaded vendors and requisitions can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

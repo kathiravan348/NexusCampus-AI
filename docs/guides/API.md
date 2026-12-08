@@ -1268,3 +1268,24 @@ Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists ac
 All records are tenant-scoped. Standard inventory read routes require `m57.inventory.read` (READ); depreciation snapshots (`GET /asset-depreciations`) and AI reorder suggestions (`GET /stock-reorder-suggestions`) require `m57.inventory.manage` (MANAGE).
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID (`storeId`, `stockItemId`, `assetId`, `stockCountId`, `assetAuditId`) or detail ID (`/assets/:id`) returns `404`.
+
+## Procurement & vendors (M58) — mock (NEX-409)
+
+Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /vendors` | `m58.procurement.read` | `200 Page<Vendor>` with vendor names, codes, optional contact and masked tax/bank last-4 fields, e-invoice provider keys and active/blocked status. |
+| `GET /purchase-requisitions` | `m58.procurement.read` | `200 Page<PurchaseRequisition>` with requisition numbers, purposes, lines, workflow timestamps and status. Scoped to the viewer's own staff profile unless the viewer holds `m58.procurement.manage`. |
+| `GET /purchase-requisitions/:id` | `m58.procurement.read` | `200 PurchaseRequisition` for a single tenant-scoped requisition; returns `404` for another staff member's requisition unless the viewer holds `m58.procurement.manage`. |
+| `GET /vendor-quotes` | `m58.procurement.manage` | Optional `requisitionId` → `200 Page<VendorQuote>` with quote references, vendor links, validity dates, line prices/lead times, totals and receipt timestamps. |
+| `GET /procurement-quote-comparisons` | `m58.procurement.manage` | Optional `requisitionId` → `200 Page<ProcurementQuoteComparison>` with AI-generated ranked quote IDs, recommended quote, plain-language reasons, human decision status and optional chosen quote. |
+| `GET /purchase-orders` | `m58.procurement.manage` | `200 Page<PurchaseOrder>` with order numbers, requisition and vendor links, lines, totals, issuance timestamps, cancel reasons and status. |
+| `GET /purchase-orders/:id` | `m58.procurement.manage` | `200 PurchaseOrder` for a single tenant-scoped purchase order. |
+| `GET /goods-receipts` | `m58.procurement.manage` | Optional `purchaseOrderId` → `200 Page<GoodsReceipt>` with receipt timestamps, store links, line received/accepted quantities and rejection notes. |
+| `GET /vendor-invoices` | `m58.procurement.manage` or `m58.invoice.match` | Optional `purchaseOrderId` → `200 Page<VendorInvoice>` with invoice numbers, vendor links, invoice and due dates, subtotal/tax/total amounts, status and approval or rejection details. |
+| `GET /purchase-three-way-matches` | `m58.procurement.manage` or `m58.invoice.match` | Optional `purchaseOrderId` → `200 Page<PurchaseThreeWayMatch>` with computed ordered, received and invoiced amounts, per-line ordered/accepted/invoiced quantities and match result. |
+
+All records are tenant-scoped. Vendor reads and requisition reads require `m58.procurement.read` (READ), with requisitions restricted to the caller's own staff profile unless `m58.procurement.manage` is held. Quotes, AI quote comparisons, purchase orders and goods receipts require `m58.procurement.manage` (MANAGE). Vendor invoices and 3-way matches accept either `m58.procurement.manage` or `m58.invoice.match` (INVOICE).
+
+Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown, out-of-tenant, or non-owned (without MANAGE) filter ID (`requisitionId`, `purchaseOrderId`) or detail ID (`/purchase-requisitions/:id`, `/purchase-orders/:id`) returns `404`.
