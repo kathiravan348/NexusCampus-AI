@@ -158,3 +158,34 @@ export const PracticalProgressSchema = z
     },
   );
 export type PracticalProgress = z.infer<typeof PracticalProgressSchema>;
+
+export const PracticalLogEntryInputSchema = z
+  .strictObject({
+    clientId: z.uuid(),
+    competencyId: IdSchema,
+    learnerId: IdSchema,
+    startedAt: UtcDateTimeSchema,
+    endedAt: UtcDateTimeSchema,
+    assetId: IdSchema.nullable(),
+    note: noteSchema,
+    evidenceFileIds: z
+      .array(IdSchema)
+      .max(5)
+      .refine((ids) => new Set(ids).size === ids.length, {
+        message: "evidenceFileIds must be unique",
+      }),
+  })
+  .refine((entry) => compareInstants(entry.endedAt, entry.startedAt) > 0, {
+    message: "endedAt must be after startedAt",
+    path: ["endedAt"],
+  })
+  .refine((entry) => withinEntryDuration(entry.startedAt, entry.endedAt), {
+    message: "endedAt must be no more than 24 hours after startedAt",
+    path: ["endedAt"],
+  });
+export type PracticalLogEntryInput = z.infer<typeof PracticalLogEntryInputSchema>;
+
+export const PracticalRejectInputSchema = z.strictObject({
+  note: z.string().trim().min(1).max(500),
+});
+export type PracticalRejectInput = z.infer<typeof PracticalRejectInputSchema>;
