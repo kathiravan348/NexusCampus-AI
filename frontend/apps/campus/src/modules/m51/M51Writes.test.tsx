@@ -126,6 +126,36 @@ describe("M51 cover writes", () => {
     expect(assignment?.coverStaffProfileId).toBe(chosen);
   });
 
+  it("limits overrides to proposal staff and disables manual assignment without M47 access", async () => {
+    const { request, proposal, period } = adminRequest();
+    for (const [index, role] of mockDb.roles.entries()) {
+      if (role.tenantId !== tenant) continue;
+      mockDb.roles[index] = {
+        ...role,
+        permissions: role.permissions.filter((permission) => permission !== "m47.staff.read"),
+      };
+    }
+    const excluded = [request.absentStaffProfileId, proposal.proposedStaffProfileId];
+    const otherStaff = mockDb.roleProfiles.find(
+      (row) => row.tenantId === tenant && row.kind === "staff" && !excluded.includes(row.id),
+    )!;
+    request.periods.push({ ...period, timetableSlotId: "cover-period-without-proposal" });
+    mockDb.coverProposals.push({
+      ...proposal,
+      id: "cover-proposal-alternate-staff",
+      proposedStaffProfileId: otherStaff.id,
+      decision: "accepted",
+      decidedAt: proposal.createdAt,
+      decidedByStaffProfileId: otherStaff.id,
+    });
+    await openRequest(request);
+    expect(await screen.findByText(/Assign by hand requires access/)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Assign by hand" })).toBeDisabled();
+    const dialog = await begin("Override");
+    const picker = await within(dialog).findByLabelText<HTMLSelectElement>("Cover staff member");
+    expect(Array.from(picker.options, (option) => option.value)).toEqual(["", otherStaff.id]);
+  });
+
   it("assigns a period without a proposal by hand after confirmation", async () => {
     const { request, period } = adminRequest();
     for (let index = mockDb.coverProposals.length - 1; index >= 0; index--) {
@@ -134,6 +164,8 @@ describe("M51 cover writes", () => {
       }
     }
     await openRequest(request);
+    const button = await screen.findByRole("button", { name: "Assign by hand" });
+    await waitFor(() => expect(button).toBeEnabled(), T);
     const dialog = await begin("Assign by hand");
     const periodPicker = await within(dialog).findByLabelText<HTMLSelectElement>("Period");
     expect(periodPicker.value).toBe(period.timetableSlotId);

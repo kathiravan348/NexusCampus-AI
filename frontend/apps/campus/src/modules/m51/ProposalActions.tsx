@@ -63,22 +63,23 @@ export function ProposalActions({
   );
   const proposedId =
     decision?.kind === "override" ? decision.proposal.proposedStaffProfileId : null;
-  const candidates = [
-    ...new Set(
-      staff.data?.items.flatMap((item) =>
+  const directory = online && !staff.isError ? staff.data : undefined;
+  const staffIds = directory
+    ? directory.items.flatMap((item) =>
         (item.status === "active" || item.status === "on_notice") &&
         item.startDate <= today &&
-        (item.endDate === null || item.endDate >= today) &&
-        item.staffProfileId !== request.absentStaffProfileId &&
-        item.staffProfileId !== proposedId
+        (item.endDate === null || item.endDate >= today)
           ? [item.staffProfileId]
           : [],
-      ),
-    ),
+      )
+    : items.map((item) => item.proposedStaffProfileId);
+  const candidates = [
+    ...new Set(staffIds.filter((id) => id !== request.absentStaffProfileId && id !== proposedId)),
   ];
   const needsStaff = decision?.kind === "override" || decision?.kind === "assign";
   const validStaff = candidates.includes(staffId);
-  const validPeriod = manualPeriods.some((period) => period.timetableSlotId === slotId);
+  const validPeriod =
+    !!directory && manualPeriods.some((period) => period.timetableSlotId === slotId);
   const periodLabel = (period: CoverRequest["periods"][number]) =>
     t("m51.period.hours", { start: period.startsAt, end: period.endsAt });
 
@@ -211,11 +212,16 @@ export function ProposalActions({
         <Button
           variant="secondary"
           className="min-h-11"
-          disabled={!online || busy}
+          disabled={!directory || busy}
           onClick={(event) => open({ kind: "assign" }, event.currentTarget)}
         >
           {t("m51.proposal.assign")}
         </Button>
+      )}
+      {manualPeriods.length > 0 && !directory && (!online || staff.isError) && (
+        <p className="text-body-sm text-text-secondary">
+          {t("m51.proposal.staffDirectoryRequired")}
+        </p>
       )}
       {!online && openPeriods.length > 0 && (
         <p className="text-body-sm text-text-secondary">{t("m51.action.offline")}</p>
@@ -245,7 +251,7 @@ export function ProposalActions({
             />
           )}
           {needsStaff &&
-            (!staff.data ? (
+            (staff.isPending && online ? (
               <TimeQueryState query={staff} />
             ) : candidates.length === 0 ? (
               <EmptyState title={t("m51.proposal.noStaff")} />
@@ -268,12 +274,7 @@ export function ProposalActions({
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="secondary"
-              className="min-h-11"
-              disabled={busy}
-              onClick={close}
-            >
+            <Button variant="secondary" className="min-h-11" disabled={busy} onClick={close}>
               {t("common.back")}
             </Button>
             <Button

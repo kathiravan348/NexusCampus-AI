@@ -66,7 +66,9 @@ describe("Substitute & cover (M51)", () => {
       expect(screen.queryByRole("tab", { name: "Load & rules" })).not.toBeInTheDocument();
       expect(screen.queryByRole("heading", { name: "Fairness rules" })).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: /Notify|Accept|Override|Assign by hand|Cancel assignment/ }),
+        screen.queryByRole("button", {
+          name: /Notify|Accept|Override|Assign by hand|Cancel assignment/,
+        }),
       ).not.toBeInTheDocument();
 
       fireEvent.mouseDown(await screen.findByRole("tab", { name: "My cover" }));

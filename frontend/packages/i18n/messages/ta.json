@@ -4270,6 +4270,7 @@
   "m51.rules.protected": "நாளுக்குப் பாதுகாக்கப்படும் ஓய்வுப் பாடவேளைகள்: {count, number}",
   "m51.rules.excluded": "வகுப்புப் பொறுப்பிலிருந்து விலக்கு பெற்ற பணியாளர்கள்",
   "m51.assignment.notNotified": "இன்னும் அறிவிக்கப்படவில்லை",
+  "m51.proposal.staffDirectoryRequired": "கைமுறையாக ஒதுக்கப் பணியாளர் அடைவை அணுகும் வசதி தேவை.",
   "m57.permission.inventoryRead": "சரக்குகளையும் சொத்துகளையும் பார்",
   "m57.permission.inventoryManage": "சரக்குகளையும் சொத்துகளையும் நிர்வகி",
   "m57.permission.stockcountRecord": "சரக்கு எண்ணிக்கையைப் பதிவு செய்",

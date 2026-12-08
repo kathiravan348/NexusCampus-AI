@@ -17083,6 +17083,10 @@
     "message": "Not yet notified",
     "description": "Status badge for a cover assignment without a recorded notification."
   },
+  "m51.proposal.staffDirectoryRequired": {
+    "message": "Assign by hand requires access to the staff directory.",
+    "description": "Explanation below the disabled manual cover assignment button when the staff directory is unavailable."
+  },
   "m57.permission.inventoryRead": {
     "message": "View inventory and assets",
     "description": "Permission description: View stock levels and asset records."

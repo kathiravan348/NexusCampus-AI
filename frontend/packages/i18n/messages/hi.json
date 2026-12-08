@@ -4270,6 +4270,7 @@
   "m51.rules.protected": "हर दिन सुरक्षित खाली पीरियड: {count, number}",
   "m51.rules.excluded": "कक्षा कवरेज से छूट प्राप्त कर्मचारी",
   "m51.assignment.notNotified": "अभी सूचित नहीं किया गया",
+  "m51.proposal.staffDirectoryRequired": "मैन्युअल रूप से सौंपने के लिए कर्मचारी निर्देशिका की पहुँच चाहिए।",
   "m57.permission.inventoryRead": "भंडार और परिसंपत्तियाँ देखें",
   "m57.permission.inventoryManage": "भंडार और परिसंपत्तियाँ प्रबंधित करें",
   "m57.permission.stockcountRecord": "भंडार की गिनती दर्ज करें",

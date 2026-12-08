@@ -3979,6 +3979,7 @@
   "m51.proposal.period",
   "m51.proposal.rank",
   "m51.proposal.staff",
+  "m51.proposal.staffDirectoryRequired",
   "m51.proposal.title",
   "m51.reason.freePeriod",
   "m51.reason.knowsClass",

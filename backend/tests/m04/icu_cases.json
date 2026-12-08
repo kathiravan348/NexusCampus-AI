@@ -1736,6 +1736,10 @@
     "valid": true
   },
   {
+    "text": "Assign by hand requires access to the staff directory.",
+    "valid": true
+  },
+  {
     "text": "Assign this period to the suggested staff member?",
     "valid": true
   },
@@ -26512,6 +26516,10 @@
     "valid": true
   },
   {
+    "text": "मैन्युअल रूप से सौंपने के लिए कर्मचारी निर्देशिका की पहुँच चाहिए।",
+    "valid": true
+  },
+  {
     "text": "मैन्युअल रूप से सौंपा गया",
     "valid": true
   },
@@ -36029,6 +36037,10 @@
   },
   {
     "text": "கைமுறை",
+    "valid": true
+  },
+  {
+    "text": "கைமுறையாக ஒதுக்கப் பணியாளர் அடைவை அணுகும் வசதி தேவை.",
     "valid": true
   },
   {
