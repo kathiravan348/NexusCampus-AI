@@ -18039,6 +18039,274 @@
     "message": "Manage facilities",
     "description": "Permission description: Manage institutional spaces, bookings and maintenance records."
   },
+  "m59.nav.title": {
+    "message": "Facilities & bookings",
+    "description": "Campus menu and page title for the facilities module."
+  },
+  "m59.nav.summary": {
+    "message": "View room bookings and maintenance records.",
+    "description": "Facilities module description on the home tile."
+  },
+  "m59.page.intro": {
+    "message": "Check room bookings and track maintenance across your institution.",
+    "description": "Intro below the facilities page heading."
+  },
+  "m59.page.tabs": {
+    "message": "Facilities sections",
+    "description": "Accessible label for the facilities tab list."
+  },
+  "m59.offline.note": {
+    "message": "You are offline. Previously loaded information is available where saved.",
+    "description": "Status shown when the facilities screen is offline."
+  },
+  "m59.tab.bookings": {
+    "message": "Bookings",
+    "description": "Tab for room bookings."
+  },
+  "m59.tab.maintenance": {
+    "message": "Maintenance",
+    "description": "Tab for maintenance tickets."
+  },
+  "m59.tab.plans": {
+    "message": "Plans",
+    "description": "Tab for preventive maintenance plans."
+  },
+  "m59.room.unknown": {
+    "message": "Room name unavailable",
+    "description": "Fallback when a room name cannot be resolved."
+  },
+  "m59.bookings.title": {
+    "message": "Room bookings",
+    "description": "Heading for the room bookings list."
+  },
+  "m59.bookings.empty": {
+    "message": "No room bookings yet.",
+    "description": "Empty state for the room bookings list."
+  },
+  "m59.bookings.starts": {
+    "message": "Starts {date}",
+    "description": "Start of a room booking. date is an already formatted date and time."
+  },
+  "m59.bookings.ends": {
+    "message": "Ends {date}",
+    "description": "End of a room booking. date is an already formatted date and time."
+  },
+  "m59.bookings.attendees": {
+    "message": "Attendees: {count}",
+    "description": "Room booking attendee count. count is an already formatted number."
+  },
+  "m59.bookings.noAttendeeCount": {
+    "message": "Attendee count unavailable",
+    "description": "Shown when no attendee count was recorded for a booking."
+  },
+  "m59.bookings.rejectionNote": {
+    "message": "Reason for rejection: {note}",
+    "description": "Reason displayed for a rejected room booking. note is the recorded reason."
+  },
+  "m59.bookingStatus.requested": {
+    "message": "Requested",
+    "description": "Status of a room booking awaiting a decision."
+  },
+  "m59.bookingStatus.confirmed": {
+    "message": "Confirmed",
+    "description": "Status of a confirmed room booking."
+  },
+  "m59.bookingStatus.rejected": {
+    "message": "Rejected",
+    "description": "Status of a rejected room booking."
+  },
+  "m59.bookingStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Status of a cancelled room booking."
+  },
+  "m59.tickets.title": {
+    "message": "Maintenance tickets",
+    "description": "Heading for the maintenance ticket list."
+  },
+  "m59.tickets.empty": {
+    "message": "No maintenance tickets yet.",
+    "description": "Empty state for the maintenance ticket list."
+  },
+  "m59.tickets.unknownLocation": {
+    "message": "Location unavailable",
+    "description": "Fallback when a ticket has no displayable room name or location text."
+  },
+  "m59.tickets.priority": {
+    "message": "{priority} priority",
+    "description": "Priority badge for a maintenance ticket. priority is a translated priority name."
+  },
+  "m59.tickets.reported": {
+    "message": "Reported {date}",
+    "description": "Time a maintenance ticket was reported. date is an already formatted date and time."
+  },
+  "m59.category.electrical": {
+    "message": "Electrical",
+    "description": "Maintenance category for electrical issues."
+  },
+  "m59.category.plumbing": {
+    "message": "Plumbing",
+    "description": "Maintenance category for pipes and plumbing."
+  },
+  "m59.category.carpentry": {
+    "message": "Carpentry",
+    "description": "Maintenance category for carpentry and woodwork."
+  },
+  "m59.category.it": {
+    "message": "IT",
+    "description": "Maintenance category for information technology."
+  },
+  "m59.category.cleaning": {
+    "message": "Cleaning",
+    "description": "Maintenance category for cleaning."
+  },
+  "m59.category.hvac": {
+    "message": "Heating, ventilation and air conditioning",
+    "description": "Maintenance category for HVAC systems."
+  },
+  "m59.category.civil": {
+    "message": "Building works",
+    "description": "Maintenance category for civil works."
+  },
+  "m59.category.other": {
+    "message": "Other",
+    "description": "Maintenance category for other issues."
+  },
+  "m59.priority.low": {
+    "message": "Low",
+    "description": "Low maintenance priority."
+  },
+  "m59.priority.normal": {
+    "message": "Normal",
+    "description": "Normal maintenance priority."
+  },
+  "m59.priority.high": {
+    "message": "High",
+    "description": "High maintenance priority."
+  },
+  "m59.priority.urgent": {
+    "message": "Urgent",
+    "description": "Urgent maintenance priority."
+  },
+  "m59.ticketStatus.open": {
+    "message": "Open",
+    "description": "Status of an open maintenance ticket."
+  },
+  "m59.ticketStatus.assigned": {
+    "message": "Assigned",
+    "description": "Status of a maintenance ticket assigned to staff."
+  },
+  "m59.ticketStatus.inProgress": {
+    "message": "In progress",
+    "description": "Status of a maintenance ticket being worked on."
+  },
+  "m59.ticketStatus.onHold": {
+    "message": "On hold",
+    "description": "Status of a maintenance ticket on hold."
+  },
+  "m59.ticketStatus.resolved": {
+    "message": "Resolved",
+    "description": "Status of a resolved maintenance ticket."
+  },
+  "m59.ticketStatus.closed": {
+    "message": "Closed",
+    "description": "Status of a closed maintenance ticket."
+  },
+  "m59.details.view": {
+    "message": "View details",
+    "description": "Button to expand a maintenance ticket."
+  },
+  "m59.details.hide": {
+    "message": "Hide details",
+    "description": "Button to collapse a maintenance ticket."
+  },
+  "m59.details.title": {
+    "message": "Ticket details",
+    "description": "Heading for the expanded maintenance ticket details."
+  },
+  "m59.details.photos": {
+    "message": "{count, plural, one {# photo} other {# photos}}",
+    "description": "Number of photos attached to a maintenance ticket. count is a number."
+  },
+  "m59.triage.title": {
+    "message": "AI triage",
+    "description": "Heading for AI maintenance triage suggestions on one ticket."
+  },
+  "m59.triage.empty": {
+    "message": "No AI suggestions for this ticket.",
+    "description": "Empty state for a ticket’s AI triage suggestions."
+  },
+  "m59.triage.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Required label identifying AI-generated suggestions and human decision-making."
+  },
+  "m59.triage.category": {
+    "message": "Suggested category: {category}",
+    "description": "AI-suggested category. category is a translated maintenance category."
+  },
+  "m59.triage.priority": {
+    "message": "Suggested priority: {priority}",
+    "description": "AI-suggested priority. priority is a translated maintenance priority."
+  },
+  "m59.triage.reasons": {
+    "message": "Reasons for the suggestion",
+    "description": "Heading for the reasons supplied with an AI triage suggestion."
+  },
+  "m59.triageDecision.pending": {
+    "message": "Decision pending",
+    "description": "An AI triage suggestion awaiting a human decision."
+  },
+  "m59.triageDecision.accepted": {
+    "message": "Accepted",
+    "description": "A human accepted the AI triage suggestion."
+  },
+  "m59.triageDecision.edited": {
+    "message": "Edited",
+    "description": "A human edited the AI triage suggestion."
+  },
+  "m59.triageDecision.rejected": {
+    "message": "Rejected",
+    "description": "A human rejected the AI triage suggestion."
+  },
+  "m59.plans.title": {
+    "message": "Maintenance plans",
+    "description": "Heading for preventive maintenance plans."
+  },
+  "m59.plans.empty": {
+    "message": "No maintenance plans yet.",
+    "description": "Empty state for preventive maintenance plans."
+  },
+  "m59.plans.asset": {
+    "message": "Asset",
+    "description": "Location label for a maintenance plan that is linked to an asset."
+  },
+  "m59.plans.interval": {
+    "message": "Every {days} days",
+    "description": "Frequency of a maintenance plan. days is an already formatted number greater than one."
+  },
+  "m59.plans.nextDue": {
+    "message": "Next due {date}",
+    "description": "Next due date of a maintenance plan. date is an already formatted calendar date."
+  },
+  "m59.plans.lastDone": {
+    "message": "Last done {date}",
+    "description": "Most recent completion date of a maintenance plan. date is an already formatted calendar date."
+  },
+  "m59.plans.neverDone": {
+    "message": "No completion recorded",
+    "description": "Shown when a maintenance plan has no completion date."
+  },
+  "m59.planStatus.active": {
+    "message": "Active",
+    "description": "Status of an active maintenance plan."
+  },
+  "m59.planStatus.inactive": {
+    "message": "Inactive",
+    "description": "Status of an inactive maintenance plan."
+  },
+  "m59.plans.daily": {
+    "message": "Every day",
+    "description": "Frequency of a maintenance plan scheduled once per day."
+  },
   "m63.permission.ticketRead": {
     "message": "View service desk tickets",
     "description": "Permission description: View requests and grievances. For users without administrative access, this covers their own tickets."

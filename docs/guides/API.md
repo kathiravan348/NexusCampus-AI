@@ -1325,3 +1325,19 @@ Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists ac
 All records are tenant-scoped. Vendor reads and requisition reads require `m58.procurement.read` (READ), with requisitions restricted to the caller's own staff profile unless `m58.procurement.manage` is held. Quotes, AI quote comparisons, purchase orders and goods receipts require `m58.procurement.manage` (MANAGE). Vendor invoices and 3-way matches accept either `m58.procurement.manage` or `m58.invoice.match` (INVOICE).
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown, out-of-tenant, or non-owned (without MANAGE) filter ID (`requisitionId`, `purchaseOrderId`) or detail ID (`/purchase-requisitions/:id`, `/purchase-orders/:id`) returns `404`.
+
+## Facilities & bookings (M59) — mock (NEX-410)
+
+Paths are relative to `/api/v1` and require the M59 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /facility-bookings` | BOOKING_READ | `200 Page<FacilityBooking>` with room, purpose, times, attendee count, status and rejection note. |
+| `GET /maintenance-tickets` | TICKET_READ | `200 Page<MaintenanceTicket>` with tenant-scoped maintenance tickets. |
+| `GET /maintenance-tickets/:id` | TICKET_READ | `200 MaintenanceTicket` with the selected ticket, including its description and opaque photo file IDs. |
+| `GET /maintenance-plans` | MANAGE | `200 Page<MaintenancePlan>` with room or asset, frequency, due date, last completion and active status. |
+| `GET /maintenance-ai-triages` | MANAGE | Optional `ticketId` filters the `200 Page<MaintenanceAiTriage>` to one ticket. The result includes AI-suggested category and priority, reasons and the human decision status. |
+
+BOOKING_READ requires `m59.booking.read`. TICKET_READ accepts `m59.ticket.create` or `m59.facility.manage`. MANAGE requires `m59.facility.manage`. All records are tenant-scoped. Without MANAGE, booking and ticket reads return only records belonging to the caller.
+
+Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant ticket ID in a detail path or triage filter returns `404`. Ticket details for another person also return `404` without MANAGE.
