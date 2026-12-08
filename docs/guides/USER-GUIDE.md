@@ -653,6 +653,17 @@ Open **Facilities & bookings** from the menu. Staff and learners with booking ac
 
 Previously saved information is available offline. A status note appears when the device is offline.
 
+## Labs, workshops & equipment
+
+Open **Labs, workshops & equipment** from the menu if you can view laboratory records. Families and learners do not have access.
+
+- **Safety & equipment** shows the **Safety log**, **Room risk checks** with the result of each check, and **Equipment calibrations** with their results and due dates. Staff with view-only access can also see **Competencies** here.
+- Staff who record or manage practical training can open **Practical sign-off**. Choose a **Learner** to see their entries, required sign-offs and hours where applicable. **Complete** marks a competency whose requirements the learner has met.
+- Choose **Record entry**, select a **Competency**, and enter the **Start** and **End** in the institution's time zone. You can add an **Asset (optional)** and a **Note (optional)**. Select **Save** to submit the entry.
+- The entry supervisor or a lab manager can select **Sign off** or **Reject** on a **Submitted** entry. To reject one, enter a **Rejection note** and select **Confirm rejection**. The note appears on the rejected entry.
+
+Previously loaded records are available offline. **Record entry** and **Sign off** show **Queued — sends when you are back online** after saving offline. Rejecting an entry requires a connection and shows **Connect to save** while offline.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
