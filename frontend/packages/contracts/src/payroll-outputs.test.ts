@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  AnomalyFlagDecisionInputSchema,
   BankPaymentFileSchema,
   PayrollAnomalyFlagSchema,
   StatutoryFilingSchema,
+  type AnomalyFlagDecisionInput,
   type BankPaymentFile,
   type PayrollAnomalyFlag,
   type StatutoryFiling,
@@ -185,5 +187,39 @@ describe("PayrollAnomalyFlagSchema", () => {
     ["dismissed with a blank note", { ...dismissed, resolutionNote: "   " }],
   ])("rejects %s", (_description, flag) => {
     expect(PayrollAnomalyFlagSchema.safeParse(flag).success).toBe(false);
+  });
+});
+
+describe("AnomalyFlagDecisionInputSchema", () => {
+  const confirmedInput: AnomalyFlagDecisionInput = { resolution: "confirmed_issue", note: null };
+  const confirmedWithNote: AnomalyFlagDecisionInput = {
+    resolution: "confirmed_issue",
+    note: "Verified missing allowance.",
+  };
+  const dismissedInput: AnomalyFlagDecisionInput = {
+    resolution: "dismissed",
+    note: "Expected variation for this period.",
+  };
+
+  it.each([confirmedInput, confirmedWithNote, dismissedInput])("accepts $resolution", (input) => {
+    expect(AnomalyFlagDecisionInputSchema.parse(input)).toEqual(input);
+  });
+
+  it("trims whitespace around the note", () => {
+    expect(
+      AnomalyFlagDecisionInputSchema.parse({ resolution: "dismissed", note: "  Reviewed.  " }),
+    ).toEqual({ resolution: "dismissed", note: "Reviewed." });
+  });
+
+  it.each([
+    ["unknown key", { ...confirmedInput, extra: true }],
+    ["open resolution", { resolution: "open", note: null }],
+    ["dismissed without a note", { resolution: "dismissed", note: null }],
+    ["dismissed with a blank note", { resolution: "dismissed", note: "   " }],
+    ["confirmed with an empty note", { resolution: "confirmed_issue", note: "" }],
+    ["confirmed with a blank note", { resolution: "confirmed_issue", note: "   " }],
+    ["note over 500 characters", { resolution: "dismissed", note: "x".repeat(501) }],
+  ])("rejects %s", (_description, input) => {
+    expect(AnomalyFlagDecisionInputSchema.safeParse(input).success).toBe(false);
   });
 });

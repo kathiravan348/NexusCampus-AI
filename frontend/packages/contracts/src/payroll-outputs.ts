@@ -198,3 +198,15 @@ export const PayrollAnomalyFlagSchema = z
     path: ["resolutionNote"],
   });
 export type PayrollAnomalyFlag = z.infer<typeof PayrollAnomalyFlagSchema>;
+
+export const AnomalyFlagDecisionInputSchema = z
+  .strictObject({
+    resolution: z.enum(["confirmed_issue", "dismissed"]),
+    /** Payroll review note. Never log it (V-2, V-7). */
+    note: z.string().trim().min(1).max(500).nullable(),
+  })
+  .refine((input) => input.resolution !== "dismissed" || input.note !== null, {
+    message: "note is required when resolution is dismissed",
+    path: ["note"],
+  });
+export type AnomalyFlagDecisionInput = z.infer<typeof AnomalyFlagDecisionInputSchema>;
