@@ -10,9 +10,22 @@ import {
   AidSponsorSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type AidApplication,
+  type AidApplicationDecisionInput,
+  type AidApplicationInput,
+  type AidEligibilityMatch,
+  type AidMatchDecisionInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import {
+  useMutation,
+  useQueryClient,
+  type QueryClient,
+  type QueryKey,
+} from "@tanstack/react-query";
+import { ApiRequestError, type Parser } from "../client";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const AidSponsorPage = pageSchema(AidSponsorSchema);
@@ -100,5 +113,105 @@ export function useAidEligibilityMatches(applicationId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m87.aidEligibilityMatches(s, applicationId),
     (c, signal) => c.get("/aid-eligibility-matches", AidEligibilityMatchPage, query, { signal }),
+  );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+
+const aidWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m87.aidApplications(s).slice(0, -1),
+  queryKeys.m87.aidEligibilityMatches(s, null).slice(0, -1),
+];
+
+function invalidateM87(qc: QueryClient, scope: KeyScope): Promise<void[]> {
+  return Promise.all(aidWritePrefixes(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
+}
+
+function isOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * M87 online-only writes (L1, D140 rule 3): aid statements and decisions never enter the outbox.
+ * Fails with "Connect to save" when offline and sends a fresh `Idempotency-Key` per call.
+ */
+function useM87OnlineWrite<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (isOffline()) throw new Error("Connect to save");
+      try {
+        const result = await client.send("POST", path(input), body(input), schema, {
+          headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+        });
+        await invalidateM87(qc, scope);
+        return result;
+      } catch (error) {
+        if (error instanceof ApiRequestError && error.offline) {
+          throw new Error("Connect to save");
+        }
+        throw error;
+      }
+    },
+  });
+}
+
+export function useApplyForAid() {
+  return useM87OnlineWrite<AidApplicationInput, AidApplication>(
+    () => "/aid-applications",
+    (input) => input,
+    AidApplicationSchema,
+  );
+}
+
+export function useSubmitAidApplication() {
+  return useM87OnlineWrite<{ applicationId: string }, AidApplication>(
+    ({ applicationId }) => `/aid-applications/${enc(applicationId)}/submit`,
+    noBody,
+    AidApplicationSchema,
+  );
+}
+
+export function useWithdrawAidApplication() {
+  return useM87OnlineWrite<{ applicationId: string }, AidApplication>(
+    ({ applicationId }) => `/aid-applications/${enc(applicationId)}/withdraw`,
+    noBody,
+    AidApplicationSchema,
+  );
+}
+
+export function useReviewAidApplication() {
+  return useM87OnlineWrite<{ applicationId: string }, AidApplication>(
+    ({ applicationId }) => `/aid-applications/${enc(applicationId)}/review`,
+    noBody,
+    AidApplicationSchema,
+  );
+}
+
+export function useDecideAidApplication() {
+  return useM87OnlineWrite<
+    { applicationId: string; input: AidApplicationDecisionInput },
+    AidApplication
+  >(
+    ({ applicationId }) => `/aid-applications/${enc(applicationId)}/decision`,
+    ({ input }) => input,
+    AidApplicationSchema,
+  );
+}
+
+export function useDecideAidEligibilityMatch() {
+  return useM87OnlineWrite<{ matchId: string; input: AidMatchDecisionInput }, AidEligibilityMatch>(
+    ({ matchId }) => `/aid-eligibility-matches/${enc(matchId)}/decision`,
+    ({ input }) => input,
+    AidEligibilityMatchSchema,
   );
 }
