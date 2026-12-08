@@ -642,6 +642,17 @@ Open **Procurement & vendors** from the menu. Staff with procurement access can 
 
 Previously loaded vendors and requisitions can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
 
+## Facilities & bookings
+
+Open **Facilities & bookings** from the menu. Staff and learners with booking access can see their own room bookings. Learners have access to the **Bookings** tab. Facilities managers can see all bookings at their institution. The page shows **No access** when booking permission is missing.
+
+- **Bookings** shows the room, purpose, start and end times in the institution’s time zone, attendee count when recorded, and booking status. Rejected bookings show the reason for rejection.
+- **Maintenance** shows the tickets you reported if you have permission to report issues. Facilities managers see all tickets at their institution. Select **View details** to read the description and see how many photos are attached.
+- Facilities managers can also see **AI triage** in a ticket’s details, including the suggested category and priority, reasons, and decision status. Each suggestion is marked **AI suggestion — a person decides**.
+- **Plans** is available to facilities managers. It shows the room or **Asset**, maintenance frequency, next due date, last completion date when recorded, and whether the plan is active.
+
+Previously saved information is available offline. A status note appears when the device is offline.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

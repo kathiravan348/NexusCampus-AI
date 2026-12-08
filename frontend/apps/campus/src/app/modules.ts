@@ -644,6 +644,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m58/ProcurementPage"),
   },
   {
+    moduleId: "M59",
+    path: "operations/facilities",
+    navKey: "m59.nav.title",
+    summaryKey: "m59.nav.summary",
+    icon: Building2,
+    permission: "m59.booking.read",
+    offlineLevel: "L1",
+    load: () => import("../modules/m59/FacilitiesPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",

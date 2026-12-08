@@ -540,6 +540,10 @@
     "valid": true
   },
   {
+    "text": "AI triage",
+    "valid": true
+  },
+  {
     "text": "AI tutor and learning paths",
     "valid": true
   },
@@ -792,6 +796,10 @@
     "valid": true
   },
   {
+    "text": "AI பராமரிப்பு மதிப்பீடு",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை",
     "valid": true
   },
@@ -813,6 +821,10 @@
   },
   {
     "text": "AI பரிந்துரை — மனிதரே முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரை — முடிவை ஒருவர் எடுப்பார்",
     "valid": true
   },
   {
@@ -1868,6 +1880,14 @@
     "valid": true
   },
   {
+    "text": "Attendee count unavailable",
+    "valid": true
+  },
+  {
+    "text": "Attendees: {count}",
+    "valid": true
+  },
+  {
     "text": "Audience",
     "valid": true
   },
@@ -2232,6 +2252,10 @@
     "valid": true
   },
   {
+    "text": "Building works",
+    "valid": true
+  },
+  {
     "text": "Bundle",
     "valid": true
   },
@@ -2420,6 +2444,10 @@
     "valid": true
   },
   {
+    "text": "Carpentry",
+    "valid": true
+  },
+  {
     "text": "Carried",
     "valid": true
   },
@@ -2541,6 +2569,10 @@
   },
   {
     "text": "Check exam dates, hall tickets and re-evaluation updates.",
+    "valid": true
+  },
+  {
+    "text": "Check room bookings and track maintenance across your institution.",
     "valid": true
   },
   {
@@ -2953,6 +2985,10 @@
   },
   {
     "text": "Classroom",
+    "valid": true
+  },
+  {
+    "text": "Cleaning",
     "valid": true
   },
   {
@@ -4476,6 +4512,10 @@
     "valid": true
   },
   {
+    "text": "Electrical",
+    "valid": true
+  },
+  {
     "text": "Eligible to graduate — a person confirms graduation",
     "valid": true
   },
@@ -4892,6 +4932,14 @@
     "valid": true
   },
   {
+    "text": "Every day",
+    "valid": true
+  },
+  {
+    "text": "Every {days} days",
+    "valid": true
+  },
+  {
     "text": "Everything on this device is sent.",
     "valid": true
   },
@@ -5005,6 +5053,14 @@
   },
   {
     "text": "FERPA (US)",
+    "valid": true
+  },
+  {
+    "text": "Facilities & bookings",
+    "valid": true
+  },
+  {
+    "text": "Facilities sections",
     "valid": true
   },
   {
@@ -5604,6 +5660,10 @@
     "valid": true
   },
   {
+    "text": "Heating, ventilation and air conditioning",
+    "valid": true
+  },
+  {
     "text": "Hebrew",
     "valid": true
   },
@@ -5757,6 +5817,10 @@
   },
   {
     "text": "ISBN தேடலில் இருந்து பட்டியலிடப்பட்டு நூலகப் பணியாளர்களால் சரிபார்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "IT",
     "valid": true
   },
   {
@@ -6336,6 +6400,10 @@
     "valid": true
   },
   {
+    "text": "Last done {date}",
+    "valid": true
+  },
+  {
     "text": "Last out: {time}",
     "valid": true
   },
@@ -6680,6 +6748,10 @@
     "valid": true
   },
   {
+    "text": "Location unavailable",
+    "valid": true
+  },
+  {
     "text": "Location: {location}",
     "valid": true
   },
@@ -6749,6 +6821,18 @@
   },
   {
     "text": "Main navigation",
+    "valid": true
+  },
+  {
+    "text": "Maintenance",
+    "valid": true
+  },
+  {
+    "text": "Maintenance plans",
+    "valid": true
+  },
+  {
+    "text": "Maintenance tickets",
     "valid": true
   },
   {
@@ -7540,6 +7624,10 @@
     "valid": true
   },
   {
+    "text": "Next due {date}",
+    "valid": true
+  },
+  {
     "text": "Next page",
     "valid": true
   },
@@ -7657,6 +7745,10 @@
   },
   {
     "text": "No AI quote comparison for this requisition yet.",
+    "valid": true
+  },
+  {
+    "text": "No AI suggestions for this ticket.",
     "valid": true
   },
   {
@@ -7849,6 +7941,10 @@
   },
   {
     "text": "No comments",
+    "valid": true
+  },
+  {
+    "text": "No completion recorded",
     "valid": true
   },
   {
@@ -8184,6 +8280,14 @@
     "valid": true
   },
   {
+    "text": "No maintenance plans yet.",
+    "valid": true
+  },
+  {
+    "text": "No maintenance tickets yet.",
+    "valid": true
+  },
+  {
     "text": "No mastery records yet",
     "valid": true
   },
@@ -8457,6 +8561,10 @@
   },
   {
     "text": "No room",
+    "valid": true
+  },
+  {
+    "text": "No room bookings yet.",
     "valid": true
   },
   {
@@ -9820,6 +9928,10 @@
     "valid": true
   },
   {
+    "text": "Plans",
+    "valid": true
+  },
+  {
     "text": "Plans & refunds",
     "valid": true
   },
@@ -9829,6 +9941,10 @@
   },
   {
     "text": "Platform default",
+    "valid": true
+  },
+  {
+    "text": "Plumbing",
     "valid": true
   },
   {
@@ -10368,6 +10484,10 @@
     "valid": true
   },
   {
+    "text": "Reason for rejection: {note}",
+    "valid": true
+  },
+  {
     "text": "Reason must be 500 characters or fewer.",
     "valid": true
   },
@@ -10381,6 +10501,10 @@
   },
   {
     "text": "Reasons",
+    "valid": true
+  },
+  {
+    "text": "Reasons for the suggestion",
     "valid": true
   },
   {
@@ -10808,6 +10932,10 @@
     "valid": true
   },
   {
+    "text": "Reported {date}",
+    "valid": true
+  },
+  {
     "text": "Request",
     "valid": true
   },
@@ -11229,6 +11357,14 @@
   },
   {
     "text": "Room",
+    "valid": true
+  },
+  {
+    "text": "Room bookings",
+    "valid": true
+  },
+  {
+    "text": "Room name unavailable",
     "valid": true
   },
   {
@@ -12404,6 +12540,14 @@
     "valid": true
   },
   {
+    "text": "Suggested category: {category}",
+    "valid": true
+  },
+  {
+    "text": "Suggested priority: {priority}",
+    "valid": true
+  },
+  {
     "text": "Suggested quantity: {quantity}",
     "valid": true
   },
@@ -13400,6 +13544,10 @@
     "valid": true
   },
   {
+    "text": "Ticket details",
+    "valid": true
+  },
+  {
     "text": "Ticket number: {number}",
     "valid": true
   },
@@ -13856,6 +14004,10 @@
     "valid": true
   },
   {
+    "text": "Urgent",
+    "valid": true
+  },
+  {
     "text": "Usage",
     "valid": true
   },
@@ -14213,6 +14365,10 @@
   },
   {
     "text": "View role {name}",
+    "valid": true
+  },
+  {
+    "text": "View room bookings and maintenance records.",
     "valid": true
   },
   {
@@ -15260,6 +15416,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# photo} other {# photos}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# practice item suggested} other {# practice items suggested}}",
     "valid": true
   },
@@ -15408,6 +15568,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# फ़ोटो} other {# फ़ोटो}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# बदला गया} other {# बदले गए}}",
     "valid": true
   },
@@ -15493,6 +15657,10 @@
   },
   {
     "text": "{count, plural, one {# நிறுவன மேலெழுதல் ஏற்றுமதிக்குத் தயார்} other {# நிறுவன மேலெழுதல்கள் ஏற்றுமதிக்குத் தயார்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# படம்} other {# படங்கள்}}",
     "valid": true
   },
   {
@@ -15788,6 +15956,10 @@
     "valid": true
   },
   {
+    "text": "{date} को रिपोर्ट किया गया",
+    "valid": true
+  },
+  {
     "text": "{date} को लौटाया गया",
     "valid": true
   },
@@ -15845,6 +16017,10 @@
   },
   {
     "text": "{date} से लागू",
+    "valid": true
+  },
+  {
+    "text": "{date} से शुरू",
     "valid": true
   },
   {
@@ -16656,6 +16832,10 @@
     "valid": true
   },
   {
+    "text": "{priority} priority",
+    "valid": true
+  },
+  {
     "text": "{product} × {quantity, number} at {price}",
     "valid": true
   },
@@ -17260,6 +17440,10 @@
     "valid": true
   },
   {
+    "text": "अगली नियत तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "अगली बार कनेक्ट होने पर डिवाइस साइन आउट होगा और उसका ऑफ़लाइन डेटा हटा दिया जाएगा।",
     "valid": true
   },
@@ -17345,6 +17529,10 @@
   },
   {
     "text": "अतिरिक्त समय: {percent, number, percent}",
+    "valid": true
+  },
+  {
+    "text": "अत्यावश्यक",
     "valid": true
   },
   {
@@ -17716,6 +17904,10 @@
     "valid": true
   },
   {
+    "text": "अपने संस्थान में कमरों की बुकिंग और रखरखाव की स्थिति देखें।",
+    "valid": true
+  },
+  {
     "text": "अपलोड करें",
     "valid": true
   },
@@ -17765,6 +17957,10 @@
   },
   {
     "text": "अभी उत्तर नहीं दिया गया",
+    "valid": true
+  },
+  {
+    "text": "अभी किसी कमरे की बुकिंग नहीं है।",
     "valid": true
   },
   {
@@ -18204,6 +18400,14 @@
     "valid": true
   },
   {
+    "text": "अभी रखरखाव का कोई टिकट नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी रखरखाव की कोई योजना नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी रद्द करें",
     "valid": true
   },
@@ -18436,6 +18640,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृति का कारण: {note}",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृति का कारण: {reason}",
     "valid": true
   },
@@ -18577,6 +18785,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। पहले लोड की गई जानकारी उपलब्ध है, अगर वह सहेजी गई थी।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड की गई जानकारी जहाँ सहेजी गई थी, वहाँ उपलब्ध है।",
     "valid": true
   },
   {
@@ -19225,6 +19437,10 @@
   },
   {
     "text": "इस जोखिम अंक से जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "इस टिकट के लिए एआई का कोई सुझाव नहीं है।",
     "valid": true
   },
   {
@@ -19928,6 +20144,14 @@
     "valid": true
   },
   {
+    "text": "एआई का रखरखाव आकलन",
+    "valid": true
+  },
+  {
+    "text": "एआई का सुझाव — निर्णय एक व्यक्ति लेता है",
+    "valid": true
+  },
+  {
     "text": "एआई का सुझाव — निर्णय कोई व्यक्ति लेता है",
     "valid": true
   },
@@ -20436,6 +20660,18 @@
     "valid": true
   },
   {
+    "text": "कमरे का नाम उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कमरों की बुकिंग",
+    "valid": true
+  },
+  {
+    "text": "कमरों की बुकिंग और रखरखाव के रिकॉर्ड देखें।",
+    "valid": true
+  },
+  {
     "text": "कमीशन {amount}",
     "valid": true
   },
@@ -20589,6 +20825,14 @@
   },
   {
     "text": "काम जमा करने का समय समाप्त हो गया है।",
+    "valid": true
+  },
+  {
+    "text": "काम जारी है",
+    "valid": true
+  },
+  {
+    "text": "काम पूरा होने का कोई रिकॉर्ड नहीं है",
     "valid": true
   },
   {
@@ -22384,6 +22628,10 @@
     "valid": true
   },
   {
+    "text": "टिकट का विवरण",
+    "valid": true
+  },
+  {
     "text": "टिप्पणियाँ",
     "valid": true
   },
@@ -23848,11 +24096,19 @@
     "valid": true
   },
   {
+    "text": "परिसर की सुविधाएँ और बुकिंग",
+    "valid": true
+  },
+  {
     "text": "परिसर की सुविधाएँ प्रबंधित करें",
     "valid": true
   },
   {
     "text": "परिसर की सुविधाओं की बुकिंग देखें",
+    "valid": true
+  },
+  {
+    "text": "परिसर की सुविधाओं के अनुभाग",
     "valid": true
   },
   {
@@ -24033,6 +24289,10 @@
   },
   {
     "text": "पहुँचा",
+    "valid": true
+  },
+  {
+    "text": "पाइपलाइन",
     "valid": true
   },
   {
@@ -24244,6 +24504,10 @@
     "valid": true
   },
   {
+    "text": "पिछली बार {date} को पूरा हुआ",
+    "valid": true
+  },
+  {
     "text": "पिछली बुकिंग का मेक-अप",
     "valid": true
   },
@@ -24325,6 +24589,10 @@
   },
   {
     "text": "पुष्टि करें या खारिज करें चुनें।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि हो गई",
     "valid": true
   },
   {
@@ -25136,6 +25404,10 @@
     "valid": true
   },
   {
+    "text": "प्राथमिकता: {priority}",
+    "valid": true
+  },
+  {
     "text": "प्राथमिकताएँ सहेजी गईं।",
     "valid": true
   },
@@ -25536,6 +25808,10 @@
     "valid": true
   },
   {
+    "text": "बढ़ईगीरी",
+    "valid": true
+  },
+  {
     "text": "बदला गया",
     "valid": true
   },
@@ -25641,6 +25917,10 @@
   },
   {
     "text": "बिक्री में नहीं",
+    "valid": true
+  },
+  {
+    "text": "बिजली",
     "valid": true
   },
   {
@@ -25873,6 +26153,18 @@
   },
   {
     "text": "भवन",
+    "valid": true
+  },
+  {
+    "text": "भवन निर्माण कार्य",
+    "valid": true
+  },
+  {
+    "text": "भाग लेने वालों की संख्या उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "भाग लेने वालों की संख्या: {count}",
     "valid": true
   },
   {
@@ -26940,6 +27232,10 @@
     "valid": true
   },
   {
+    "text": "योजनाएँ",
+    "valid": true
+  },
+  {
     "text": "योजनाएँ और रिफ़ंड",
     "valid": true
   },
@@ -26961,6 +27257,18 @@
   },
   {
     "text": "रंग मोड",
+    "valid": true
+  },
+  {
+    "text": "रखरखाव",
+    "valid": true
+  },
+  {
+    "text": "रखरखाव की योजनाएँ",
+    "valid": true
+  },
+  {
+    "text": "रखरखाव टिकट",
     "valid": true
   },
   {
@@ -28576,6 +28884,10 @@
     "valid": true
   },
   {
+    "text": "संशोधित",
+    "valid": true
+  },
+  {
     "text": "संशोधित अंक: {marks}",
     "valid": true
   },
@@ -28856,6 +29168,10 @@
     "valid": true
   },
   {
+    "text": "सफ़ाई",
+    "valid": true
+  },
+  {
     "text": "सब",
     "valid": true
   },
@@ -29049,6 +29365,10 @@
   },
   {
     "text": "समाधान",
+    "valid": true
+  },
+  {
+    "text": "समाधान हुआ",
     "valid": true
   },
   {
@@ -29668,6 +29988,10 @@
     "valid": true
   },
   {
+    "text": "सुझाई गई प्राथमिकता: {priority}",
+    "valid": true
+  },
+  {
     "text": "सुझाई गई ब्रांड जोड़ी ({mode})",
     "valid": true
   },
@@ -29680,11 +30004,19 @@
     "valid": true
   },
   {
+    "text": "सुझाई गई श्रेणी: {category}",
+    "valid": true
+  },
+  {
     "text": "सुझाव अस्वीकार किया गया",
     "valid": true
   },
   {
     "text": "सुझाव का उपयोग करें ({color})",
+    "valid": true
+  },
+  {
+    "text": "सुझाव के कारण",
     "valid": true
   },
   {
@@ -29753,6 +30085,10 @@
   },
   {
     "text": "सूचना टेम्पलेट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "सूचना प्रौद्योगिकी",
     "valid": true
   },
   {
@@ -29937,6 +30273,10 @@
   },
   {
     "text": "स्थगित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थान उपलब्ध नहीं है",
     "valid": true
   },
   {
@@ -30208,7 +30548,15 @@
     "valid": true
   },
   {
+    "text": "हर {days} दिन",
+    "valid": true
+  },
+  {
     "text": "हर जगह",
+    "valid": true
+  },
+  {
+    "text": "हर दिन",
     "valid": true
   },
   {
@@ -30352,6 +30700,10 @@
     "valid": true
   },
   {
+    "text": "हीटिंग, वेंटिलेशन और वातानुकूलन",
+    "valid": true
+  },
+  {
     "text": "हो गया",
     "valid": true
   },
@@ -30453,6 +30805,10 @@
   },
   {
     "text": "அடுத்த பக்கம்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த பராமரிப்புத் தேதி {date}",
     "valid": true
   },
   {
@@ -31012,6 +31368,14 @@
     "valid": true
   },
   {
+    "text": "அறை முன்பதிவுகளையும் பராமரிப்புப் பதிவுகளையும் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அறை முன்பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "அறைகள்",
     "valid": true
   },
@@ -31025,6 +31389,10 @@
   },
   {
     "text": "அறைகள்: {rooms}",
+    "valid": true
+  },
+  {
+    "text": "அறையின் பெயர் கிடைக்கவில்லை",
     "valid": true
   },
   {
@@ -31117,6 +31485,10 @@
   },
   {
     "text": "அவசர அணுகல் எதுவும் நடக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "அவசரம்",
     "valid": true
   },
   {
@@ -31612,6 +31984,10 @@
     "valid": true
   },
   {
+    "text": "இணைய இணைப்பு இல்லை. முன்பு ஏற்றப்பட்ட தகவல் சேமிக்கப்பட்டிருந்தால் கிடைக்கும்.",
+    "valid": true
+  },
+  {
     "text": "இணைய இணைப்பு இல்லை. முன்பு ஏற்றிச் சேமித்த தகவலைப் பார்க்கலாம்.",
     "valid": true
   },
@@ -31680,6 +32056,10 @@
     "valid": true
   },
   {
+    "text": "இதுவரை அறை முன்பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இதுவரை எதுவும் இரவல், முன்பதிவு அல்லது பரிந்துரை இல்லை.",
     "valid": true
   },
@@ -31689,6 +32069,14 @@
   },
   {
     "text": "இதுவரை சேர்க்கைச் சலுகைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இதுவரை பராமரிப்புத் திட்டங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இதுவரை பராமரிப்புப் பதிவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -32500,6 +32888,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவுக்கு AI பரிந்துரைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயனருக்கு இன்னும் பங்குகள் இல்லை.",
     "valid": true
   },
@@ -33080,6 +33472,10 @@
     "valid": true
   },
   {
+    "text": "இருப்பிடம் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "இருவரின் ஒப்புதலுடன் Nexus அவசர அணுகலைப் பயன்படுத்தியது, உடனே உங்களுக்குத் தெரிவித்தது.",
     "valid": true
   },
@@ -33385,6 +33781,10 @@
   },
   {
     "text": "உங்கள் நிறுவனக் கணக்கில் உள்நுழைக",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் நிறுவனத்தின் அறை முன்பதிவுகளையும் பராமரிப்பு நிலையையும் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -34576,6 +34976,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு {days} நாளுக்கும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு அடையாளச் சரிபார்ப்பையும் ஒரு மனிதரே தீர்மானிக்கிறார். தானியங்கி முகப் பொருத்தம் ஒருபோதும் பயன்படுத்தப்படுவதில்லை.",
     "valid": true
   },
@@ -34688,6 +35092,10 @@
     "valid": true
   },
   {
+    "text": "கடைசியாக முடித்த தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "கடைசியாகச் சரிபார்த்தது {date}",
     "valid": true
   },
@@ -34697,6 +35105,10 @@
   },
   {
     "text": "கடைசியாகப் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கட்டடப் பணிகள்",
     "valid": true
   },
   {
@@ -35953,6 +36365,10 @@
   },
   {
     "text": "குழந்தைப் பருவ நாட்குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "குழாய் அமைப்பு",
     "valid": true
   },
   {
@@ -37300,6 +37716,10 @@
     "valid": true
   },
   {
+    "text": "தகவல் தொழில்நுட்பம்",
+    "valid": true
+  },
+  {
     "text": "தகுதி",
     "valid": true
   },
@@ -37313,6 +37733,10 @@
   },
   {
     "text": "தகுதியுள்ள பணியாளர்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "தச்சு வேலை",
     "valid": true
   },
   {
@@ -37684,6 +38108,10 @@
     "valid": true
   },
   {
+    "text": "திட்டங்கள்",
+    "valid": true
+  },
+  {
     "text": "திட்டங்கள் & பணம் திரும்பப்பெறுதல்",
     "valid": true
   },
@@ -37753,6 +38181,10 @@
   },
   {
     "text": "தினசரி வருகை",
+    "valid": true
+  },
+  {
+    "text": "தினமும்",
     "valid": true
   },
   {
@@ -37904,6 +38336,10 @@
     "valid": true
   },
   {
+    "text": "தீர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "தீர்க்கப்பட்டவை",
     "valid": true
   },
@@ -37929,6 +38365,10 @@
   },
   {
     "text": "தூக்கம் முடிந்த நேரம்",
+    "valid": true
+  },
+  {
+    "text": "தூய்மைப் பணி",
     "valid": true
   },
   {
@@ -38696,6 +39136,10 @@
     "valid": true
   },
   {
+    "text": "நிராகரிப்புக்கான காரணம்: {note}",
+    "valid": true
+  },
+  {
     "text": "நிர்வாகக் குழுக்களின் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -38729,6 +39173,10 @@
   },
   {
     "text": "நிறுத்தி வைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்திவைக்கப்பட்டது",
     "valid": true
   },
   {
@@ -39372,6 +39820,14 @@
     "valid": true
   },
   {
+    "text": "பங்கேற்பாளர் எண்ணிக்கை கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பங்கேற்பாளர் எண்ணிக்கை: {count}",
+    "valid": true
+  },
+  {
     "text": "பங்கேற்பின் அடிப்படையில் வருகையைப் பரிந்துரைக்கவும்",
     "valid": true
   },
@@ -39536,6 +39992,10 @@
     "valid": true
   },
   {
+    "text": "பணி நடைபெறுகிறது",
+    "valid": true
+  },
+  {
     "text": "பணி நியமனம்",
     "valid": true
   },
@@ -39561,6 +40021,10 @@
   },
   {
     "text": "பணி நேரம்: {duration}",
+    "valid": true
+  },
+  {
+    "text": "பணி முடிந்ததாகப் பதிவு இல்லை",
     "valid": true
   },
   {
@@ -40012,6 +40476,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "பதிவுகள்",
     "valid": true
   },
@@ -40212,6 +40680,18 @@
     "valid": true
   },
   {
+    "text": "பராமரிப்பு",
+    "valid": true
+  },
+  {
+    "text": "பராமரிப்புத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பராமரிப்புப் பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "பரிசீலனையில்",
     "valid": true
   },
@@ -40252,11 +40732,23 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்ட முன்னுரிமை: {priority}",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்பட்ட வகை: {category}",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கப்பட்ட விலைப்புள்ளி: {quote}",
     "valid": true
   },
   {
     "text": "பரிந்துரைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கான காரணங்கள்",
     "valid": true
   },
   {
@@ -40705,6 +41197,10 @@
   },
   {
     "text": "பிழை வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "புகாரளித்த நேரம் {date}",
     "valid": true
   },
   {
@@ -41660,6 +42156,10 @@
     "valid": true
   },
   {
+    "text": "மின்சாரம்",
+    "valid": true
+  },
+  {
     "text": "மின்னஞ்சல்",
     "valid": true
   },
@@ -42001,6 +42501,10 @@
   },
   {
     "text": "முன்னுரிமை",
+    "valid": true
+  },
+  {
+    "text": "முன்னுரிமை: {priority}",
     "valid": true
   },
   {
@@ -42816,11 +43320,19 @@
     "valid": true
   },
   {
+    "text": "வளாக வசதிகளும் முன்பதிவுகளும்",
+    "valid": true
+  },
+  {
     "text": "வளாக வசதிகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "வளாக வசதிச் சிக்கலைத் தெரிவி",
+    "valid": true
+  },
+  {
+    "text": "வளாக வசதிப் பிரிவுகள்",
     "valid": true
   },
   {
@@ -43500,6 +44012,10 @@
     "valid": true
   },
   {
+    "text": "விவரங்களை மறைக்கவும்",
+    "valid": true
+  },
+  {
     "text": "விவரங்களைக் காட்டு",
     "valid": true
   },
@@ -43516,6 +44032,10 @@
     "valid": true
   },
   {
+    "text": "விவரங்களைப் பார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "விவரங்கள்",
     "valid": true
   },
@@ -43525,6 +44045,10 @@
   },
   {
     "text": "வீட்டு முகவரி",
+    "valid": true
+  },
+  {
+    "text": "வெப்பமூட்டல், காற்றோட்டம் மற்றும் குளிரூட்டல்",
     "valid": true
   },
   {
