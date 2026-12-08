@@ -7,6 +7,8 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5).
 > D168: from NEX-375 on, one task per module (screens, writes, controls, text keys, guides; ≤ 120 lines); a split
 > is noted in the row. NEX-374, NEX-423 and NEX-424 stay as planned.
+> D170: in NEX-375–385 the dependency on the row before is order only: the planner drops it when the Files do not
+> overlap any task in progress or in review, so Codex and Gemini build modules in parallel.
 
 **Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
 **Module list and order:** approved by the Owner 2026-12-06 (D141).
