@@ -9,8 +9,10 @@ import {
   StaffObservationSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useQuery, type QueryKey } from "@tanstack/react-query";
+import type { ApiClient } from "../client";
+import { queryKeys, type KeyScope } from "../keys";
+import { NO_PERSIST, useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const AppraisalCyclePage = pageSchema(AppraisalCycleSchema);
@@ -20,6 +22,21 @@ const AppraisalReviewPage = pageSchema(AppraisalReviewSchema);
 const PdCoursePage = pageSchema(PdCourseSchema);
 const StaffCertificationPage = pageSchema(StaffCertificationSchema);
 const AppraisalAiSuggestionPage = pageSchema(AppraisalAiSuggestionSchema);
+
+/** Appraisal comments and suggestions must stay out of the persisted cache (D166, V-2). */
+function usePrivateAppraisalQuery<T>(
+  key: (scope: KeyScope) => QueryKey,
+  fetch: (client: ApiClient, signal: AbortSignal) => Promise<T>,
+  enabled = true,
+) {
+  const { client, scope } = useServices();
+  return useQuery({
+    queryKey: scope ? key(scope) : ["signed-out"],
+    queryFn: ({ signal }) => fetch(client, signal),
+    enabled: scope !== null && enabled,
+    meta: NO_PERSIST,
+  });
+}
 
 export function useAppraisalCycles() {
   return useScopedQuery(
@@ -37,7 +54,7 @@ export function useStaffGoals(staffEmploymentId: string | null = null) {
 }
 
 export function useStaffObservations() {
-  return useScopedQuery(
+  return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.staffObservations(s),
     (c, signal) => c.get("/staff-observations", StaffObservationPage, all, { signal }),
   );
@@ -45,7 +62,7 @@ export function useStaffObservations() {
 
 export function useStaffObservation(observationId: string | null) {
   const path = `/staff-observations/${encodeURIComponent(observationId ?? "")}`;
-  return useScopedQuery(
+  return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.staffObservation(s, observationId),
     (c, signal) => c.get(path, StaffObservationSchema, undefined, { signal }),
     observationId !== null,
@@ -61,7 +78,7 @@ export function useAppraisalReviews(
     ...(appraisalCycleId !== null ? { appraisalCycleId } : {}),
     ...(staffEmploymentId !== null ? { staffEmploymentId } : {}),
   };
-  return useScopedQuery(
+  return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.appraisalReviews(s, appraisalCycleId, staffEmploymentId),
     (c, signal) => c.get("/appraisal-reviews", AppraisalReviewPage, query, { signal }),
   );
@@ -69,7 +86,7 @@ export function useAppraisalReviews(
 
 export function useAppraisalReview(appraisalReviewId: string | null) {
   const path = `/appraisal-reviews/${encodeURIComponent(appraisalReviewId ?? "")}`;
-  return useScopedQuery(
+  return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.appraisalReview(s, appraisalReviewId),
     (c, signal) => c.get(path, AppraisalReviewSchema, undefined, { signal }),
     appraisalReviewId !== null,
@@ -100,7 +117,7 @@ export function useAppraisalAiSuggestions(
     ...(observationId !== null ? { observationId } : {}),
     ...(appraisalReviewId !== null ? { appraisalReviewId } : {}),
   };
-  return useScopedQuery(
+  return usePrivateAppraisalQuery(
     (s) => queryKeys.m50.appraisalAiSuggestions(s, observationId, appraisalReviewId),
     (c, signal) => c.get("/appraisal-ai-suggestions", AppraisalAiSuggestionPage, query, { signal }),
   );
