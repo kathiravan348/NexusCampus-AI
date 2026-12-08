@@ -1020,6 +1020,10 @@
     "valid": true
   },
   {
+    "text": "Acknowledged",
+    "valid": true
+  },
+  {
     "text": "Action",
     "valid": true
   },
@@ -1232,6 +1236,10 @@
     "valid": true
   },
   {
+    "text": "Agreed",
+    "valid": true
+  },
+  {
     "text": "Alerts",
     "valid": true
   },
@@ -1285,6 +1293,10 @@
   },
   {
     "text": "All sessions used",
+    "valid": true
+  },
+  {
+    "text": "All staff",
     "valid": true
   },
   {
@@ -1497,6 +1509,18 @@
   },
   {
     "text": "Apply valid changes",
+    "valid": true
+  },
+  {
+    "text": "Appraisal & development",
+    "valid": true
+  },
+  {
+    "text": "Appraisal and development sections",
+    "valid": true
+  },
+  {
+    "text": "Appraisal cycle: {name}",
     "valid": true
   },
   {
@@ -1960,6 +1984,10 @@
     "valid": true
   },
   {
+    "text": "Blended",
+    "valid": true
+  },
+  {
     "text": "Block",
     "valid": true
   },
@@ -2293,6 +2321,10 @@
   },
   {
     "text": "Certificates, badges and diplomas, and checking a code.",
+    "valid": true
+  },
+  {
+    "text": "Certifications",
     "valid": true
   },
   {
@@ -2900,6 +2932,10 @@
     "valid": true
   },
   {
+    "text": "Completed {date}",
+    "valid": true
+  },
+  {
     "text": "Completion certificate",
     "valid": true
   },
@@ -2993,6 +3029,10 @@
   },
   {
     "text": "Connect to see payroll",
+    "valid": true
+  },
+  {
+    "text": "Connect to see this",
     "valid": true
   },
   {
@@ -3576,6 +3616,10 @@
     "valid": true
   },
   {
+    "text": "Decision pending",
+    "valid": true
+  },
+  {
     "text": "Declined",
     "valid": true
   },
@@ -3685,6 +3729,10 @@
   },
   {
     "text": "Developing",
+    "valid": true
+  },
+  {
+    "text": "Development",
     "valid": true
   },
   {
@@ -3949,6 +3997,10 @@
   },
   {
     "text": "Drink",
+    "valid": true
+  },
+  {
+    "text": "Dropped",
     "valid": true
   },
   {
@@ -4557,6 +4609,14 @@
   },
   {
     "text": "Expires on {date}",
+    "valid": true
+  },
+  {
+    "text": "Expires soon",
+    "valid": true
+  },
+  {
+    "text": "Expires {date}",
     "valid": true
   },
   {
@@ -5656,7 +5716,15 @@
     "valid": true
   },
   {
+    "text": "Issued {date}",
+    "valid": true
+  },
+  {
     "text": "Issuer URL",
+    "valid": true
+  },
+  {
+    "text": "Issuer: {name}",
     "valid": true
   },
   {
@@ -6389,6 +6457,18 @@
   },
   {
     "text": "Manage your institution profile, campuses, regional formats, and academic calendar.",
+    "valid": true
+  },
+  {
+    "text": "Manager comments",
+    "valid": true
+  },
+  {
+    "text": "Manager review",
+    "valid": true
+  },
+  {
+    "text": "Manager review due {date}",
     "valid": true
   },
   {
@@ -7140,6 +7220,10 @@
     "valid": true
   },
   {
+    "text": "No appraisal cycles yet",
+    "valid": true
+  },
+  {
     "text": "No approval workflows",
     "valid": true
   },
@@ -7208,6 +7292,10 @@
     "valid": true
   },
   {
+    "text": "No certifications yet",
+    "valid": true
+  },
+  {
     "text": "No change",
     "valid": true
   },
@@ -7237,6 +7325,10 @@
   },
   {
     "text": "No column mappings have been saved for this job yet.",
+    "valid": true
+  },
+  {
+    "text": "No comments",
     "valid": true
   },
   {
@@ -7281,6 +7373,10 @@
   },
   {
     "text": "No course spaces yet",
+    "valid": true
+  },
+  {
+    "text": "No courses yet",
     "valid": true
   },
   {
@@ -7397,6 +7493,10 @@
   },
   {
     "text": "No forms",
+    "valid": true
+  },
+  {
+    "text": "No goals yet",
     "valid": true
   },
   {
@@ -7592,6 +7692,10 @@
     "valid": true
   },
   {
+    "text": "No observations yet",
+    "valid": true
+  },
+  {
     "text": "No offers yet",
     "valid": true
   },
@@ -7761,6 +7865,10 @@
   },
   {
     "text": "No results yet.",
+    "valid": true
+  },
+  {
+    "text": "No reviews yet",
     "valid": true
   },
   {
@@ -7984,6 +8092,10 @@
     "valid": true
   },
   {
+    "text": "Not achieved",
+    "valid": true
+  },
+  {
     "text": "Not answered yet",
     "valid": true
   },
@@ -8161,6 +8273,26 @@
   },
   {
     "text": "Observation",
+    "valid": true
+  },
+  {
+    "text": "Observation details",
+    "valid": true
+  },
+  {
+    "text": "Observation summary",
+    "valid": true
+  },
+  {
+    "text": "Observations",
+    "valid": true
+  },
+  {
+    "text": "Observed {date}",
+    "valid": true
+  },
+  {
+    "text": "Observer: {name}",
     "valid": true
   },
   {
@@ -8512,6 +8644,10 @@
     "valid": true
   },
   {
+    "text": "Overall rating: {rating, number} out of {total, number}",
+    "valid": true
+  },
+  {
     "text": "Overall remark",
     "valid": true
   },
@@ -8717,6 +8853,10 @@
   },
   {
     "text": "Participation",
+    "valid": true
+  },
+  {
+    "text": "Partly achieved",
     "valid": true
   },
   {
@@ -8949,6 +9089,10 @@
   },
   {
     "text": "Pick a child and a day to see the diary.",
+    "valid": true
+  },
+  {
+    "text": "Pick a staff member",
     "valid": true
   },
   {
@@ -9188,6 +9332,14 @@
     "valid": true
   },
   {
+    "text": "Professional development courses",
+    "valid": true
+  },
+  {
+    "text": "Professional development suggestion",
+    "valid": true
+  },
+  {
     "text": "Profile",
     "valid": true
   },
@@ -9253,6 +9405,10 @@
   },
   {
     "text": "Provider staff",
+    "valid": true
+  },
+  {
+    "text": "Provider: {name}",
     "valid": true
   },
   {
@@ -10056,6 +10212,10 @@
     "valid": true
   },
   {
+    "text": "Review details",
+    "valid": true
+  },
+  {
     "text": "Review enquiries and follow each application through to an offer or a waitlist place.",
     "valid": true
   },
@@ -10124,7 +10284,15 @@
     "valid": true
   },
   {
+    "text": "Reviewer: {name}",
+    "valid": true
+  },
+  {
     "text": "Reviewing a bundle needs a connection to your install.",
+    "valid": true
+  },
+  {
+    "text": "Reviews",
     "valid": true
   },
   {
@@ -10612,6 +10780,10 @@
     "valid": true
   },
   {
+    "text": "See staff appraisal records, development courses and certifications.",
+    "valid": true
+  },
+  {
     "text": "See the audit log and compliance",
     "valid": true
   },
@@ -10701,6 +10873,18 @@
   },
   {
     "text": "Self-enrol",
+    "valid": true
+  },
+  {
+    "text": "Self-review",
+    "valid": true
+  },
+  {
+    "text": "Self-review comments",
+    "valid": true
+  },
+  {
+    "text": "Self-review due {date}",
     "valid": true
   },
   {
@@ -10844,6 +11028,10 @@
     "valid": true
   },
   {
+    "text": "Shared",
+    "valid": true
+  },
+  {
     "text": "Shared with family",
     "valid": true
   },
@@ -10933,6 +11121,14 @@
   },
   {
     "text": "Signatures",
+    "valid": true
+  },
+  {
+    "text": "Signed off",
+    "valid": true
+  },
+  {
+    "text": "Signed off {date}",
     "valid": true
   },
   {
@@ -11064,6 +11260,14 @@
     "valid": true
   },
   {
+    "text": "Staff directory access is required to see certifications.",
+    "valid": true
+  },
+  {
+    "text": "Staff directory access is required to see observations.",
+    "valid": true
+  },
+  {
     "text": "Staff employment records",
     "valid": true
   },
@@ -11105,6 +11309,10 @@
   },
   {
     "text": "Staff survey",
+    "valid": true
+  },
+  {
+    "text": "Staff {number, number}",
     "valid": true
   },
   {
@@ -12928,6 +13136,10 @@
     "valid": true
   },
   {
+    "text": "View goals, observations, reviews and professional development.",
+    "valid": true
+  },
+  {
     "text": "View governance records",
     "valid": true
   },
@@ -13457,6 +13669,10 @@
   },
   {
     "text": "You are offline. Posting will queue your reply to sync later.",
+    "valid": true
+  },
+  {
+    "text": "You are offline. Previously loaded information is available where saved.",
     "valid": true
   },
   {
@@ -14265,6 +14481,10 @@
   },
   {
     "text": "{count, plural, one {# மணி நேரம்} other {# மணி நேரங்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# மணி நேரம்} other {# மணி நேரம்}}",
     "valid": true
   },
   {
@@ -15376,6 +15596,10 @@
     "valid": true
   },
   {
+    "text": "{rating, number} out of {total, number}",
+    "valid": true
+  },
+  {
     "text": "{required} में से {earned}",
     "valid": true
   },
@@ -15489,6 +15713,10 @@
   },
   {
     "text": "{startHour, number, ::integer-width/*00}:{startMinute, number, ::integer-width/*00}–{endHour, number, ::integer-width/*00}:{endMinute, number, ::integer-width/*00}",
+    "valid": true
+  },
+  {
+    "text": "{start} to {end}",
     "valid": true
   },
   {
@@ -15660,11 +15888,19 @@
     "valid": true
   },
   {
+    "text": "{total, number} में से {rating, number}",
+    "valid": true
+  },
+  {
     "text": "{total, number} में से {shown, number} कुंजियाँ · {overridden, number} ओवरराइड",
     "valid": true
   },
   {
     "text": "{total, number} में से {start, number}–{end, number} दिखाए जा रहे हैं",
+    "valid": true
+  },
+  {
+    "text": "{total, number} இல் {rating, number}",
     "valid": true
   },
   {
@@ -15836,6 +16072,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "अंतिम तिथि {date}",
     "valid": true
   },
@@ -15865,6 +16105,14 @@
   },
   {
     "text": "अंतिम सिंक {time}",
+    "valid": true
+  },
+  {
+    "text": "अंतिम स्वीकृति मिली",
+    "valid": true
+  },
+  {
+    "text": "अंतिम स्वीकृति: {date}",
     "valid": true
   },
   {
@@ -16384,6 +16632,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई अवलोकन नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई आँकड़े उपलब्ध नहीं हैं।",
     "valid": true
   },
@@ -16536,6 +16788,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई पाठ्यक्रम नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई पुस्तक उधार पर नहीं है।",
     "valid": true
   },
@@ -16549,6 +16805,10 @@
   },
   {
     "text": "अभी कोई प्रमाण-पत्र नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई प्रमाणपत्र नहीं",
     "valid": true
   },
   {
@@ -16600,6 +16860,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई मूल्यांकन चक्र नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई मॉड्यूल नहीं",
     "valid": true
   },
@@ -16609,6 +16873,10 @@
   },
   {
     "text": "अभी कोई योजना या रिपोर्ट नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई लक्ष्य नहीं",
     "valid": true
   },
   {
@@ -16677,6 +16945,10 @@
   },
   {
     "text": "अभी कोई समय-सारणी स्लॉट नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई समीक्षा नहीं",
     "valid": true
   },
   {
@@ -16844,6 +17116,26 @@
     "valid": true
   },
   {
+    "text": "अवलोकन का विवरण",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन का सारांश",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन की तारीख {date}",
+    "valid": true
+  },
+  {
+    "text": "अवलोकन देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
+    "valid": true
+  },
+  {
+    "text": "अवलोकनकर्ता: {name}",
+    "valid": true
+  },
+  {
     "text": "अवैतनिक दिन",
     "valid": true
   },
@@ -16884,6 +17176,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकार किया गया",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत",
     "valid": true
   },
@@ -16917,6 +17213,10 @@
   },
   {
     "text": "आंशिक भुगतान",
+    "valid": true
+  },
+  {
+    "text": "आंशिक रूप से पूरा हुआ",
     "valid": true
   },
   {
@@ -17009,6 +17309,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। दोबारा कनेक्ट होने तक संस्थान सेटअप के बदलाव सहेजे नहीं जा सकते।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड की गई जानकारी उपलब्ध है, अगर वह सहेजी गई थी।",
     "valid": true
   },
   {
@@ -17952,6 +18256,10 @@
     "valid": true
   },
   {
+    "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
     "text": "इसे संस्था की योजना में जोड़ने के बारे में अपने व्यवस्थापक से पूछें।",
     "valid": true
   },
@@ -18261,6 +18569,10 @@
   },
   {
     "text": "एआई",
+    "valid": true
+  },
+  {
+    "text": "एआई का सुझाव — निर्णय कोई व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -18748,11 +19060,19 @@
     "valid": true
   },
   {
+    "text": "कर्मचारियों के मूल्यांकन रिकॉर्ड, विकास पाठ्यक्रम और प्रमाणपत्र देखें।",
+    "valid": true
+  },
+  {
     "text": "कर्मचारियों द्वारा जारी करने पर",
     "valid": true
   },
   {
     "text": "कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी {number, number}",
     "valid": true
   },
   {
@@ -19020,6 +19340,10 @@
     "valid": true
   },
   {
+    "text": "किसी कर्मचारी को चुनें",
+    "valid": true
+  },
+  {
     "text": "किसी कार्यक्रम और शैक्षणिक वर्ष के अंतर्गत नया कक्षा समूह बनाएँ।",
     "valid": true
   },
@@ -19281,6 +19605,10 @@
   },
   {
     "text": "कोई टिप्पणी दर्ज नहीं की गई।",
+    "valid": true
+  },
+  {
+    "text": "कोई टिप्पणी नहीं",
     "valid": true
   },
   {
@@ -20356,6 +20684,10 @@
     "valid": true
   },
   {
+    "text": "जारी करने की तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "जारी किए गए दस्तावेज़",
     "valid": true
   },
@@ -20409,6 +20741,10 @@
   },
   {
     "text": "जारीकर्ता URL https:// से शुरू होना चाहिए",
+    "valid": true
+  },
+  {
+    "text": "जारीकर्ता: {name}",
     "valid": true
   },
   {
@@ -21452,6 +21788,10 @@
     "valid": true
   },
   {
+    "text": "निर्णय बाकी है",
+    "valid": true
+  },
+  {
     "text": "निर्णय सहेजें",
     "valid": true
   },
@@ -22372,6 +22712,10 @@
     "valid": true
   },
   {
+    "text": "पूरा नहीं हुआ",
+    "valid": true
+  },
+  {
     "text": "पूरा नाम",
     "valid": true
   },
@@ -22388,6 +22732,10 @@
     "valid": true
   },
   {
+    "text": "पूरा हुआ: {date}",
+    "valid": true
+  },
+  {
     "text": "पूरी",
     "valid": true
   },
@@ -22397,6 +22745,10 @@
   },
   {
     "text": "पूरी पंक्ति",
+    "valid": true
+  },
+  {
+    "text": "पूरी हुई",
     "valid": true
   },
   {
@@ -22724,6 +23076,10 @@
     "valid": true
   },
   {
+    "text": "प्रत्यक्ष",
+    "valid": true
+  },
+  {
     "text": "प्रत्यक्ष भेंट",
     "valid": true
   },
@@ -22780,6 +23136,22 @@
     "valid": true
   },
   {
+    "text": "प्रदाता: {name}",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक की टिप्पणियाँ",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक की समीक्षा",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक की समीक्षा की अंतिम तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "प्रबंधक: {name}",
     "valid": true
   },
@@ -22825,6 +23197,10 @@
   },
   {
     "text": "प्रमाणपत्र जारी",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
     "valid": true
   },
   {
@@ -23049,6 +23425,10 @@
   },
   {
     "text": "प्राप्तकर्ता",
+    "valid": true
+  },
+  {
+    "text": "प्राप्ति की पुष्टि हुई",
     "valid": true
   },
   {
@@ -24052,6 +24432,14 @@
     "valid": true
   },
   {
+    "text": "मान्यता जल्द समाप्त होगी",
+    "valid": true
+  },
+  {
+    "text": "मान्यता समाप्त होने की तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "माप: {measure}",
     "valid": true
   },
@@ -24164,7 +24552,19 @@
     "valid": true
   },
   {
+    "text": "मूल्यांकन और विकास",
+    "valid": true
+  },
+  {
+    "text": "मूल्यांकन और विकास के अनुभाग",
+    "valid": true
+  },
+  {
     "text": "मूल्यांकन के अंक दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "मूल्यांकन चक्र: {name}",
     "valid": true
   },
   {
@@ -24848,6 +25248,10 @@
     "valid": true
   },
   {
+    "text": "लक्ष्य, अवलोकन, समीक्षाएँ और व्यावसायिक विकास देखें।",
+    "valid": true
+  },
+  {
     "text": "लक्ष्य, सुविधाएँ, सत्र और प्रगति देखने के लिए सहायता योजना खोलें।",
     "valid": true
   },
@@ -25181,6 +25585,10 @@
   },
   {
     "text": "विकल्प हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "विकास",
     "valid": true
   },
   {
@@ -25536,6 +25944,14 @@
     "valid": true
   },
   {
+    "text": "व्यावसायिक विकास का सुझाव",
+    "valid": true
+  },
+  {
+    "text": "व्यावसायिक विकास पाठ्यक्रम",
+    "valid": true
+  },
+  {
     "text": "व्यावहारिक प्रशिक्षण पूरा होने की पुष्टि दर्ज करें",
     "valid": true
   },
@@ -25788,7 +26204,15 @@
     "valid": true
   },
   {
+    "text": "शुरू नहीं हुई",
+    "valid": true
+  },
+  {
     "text": "शुरू होती है",
+    "valid": true
+  },
+  {
+    "text": "शुरू होने की तारीख {date}",
     "valid": true
   },
   {
@@ -26109,6 +26533,10 @@
   },
   {
     "text": "संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "संपादित किया गया",
     "valid": true
   },
   {
@@ -26460,6 +26888,10 @@
     "valid": true
   },
   {
+    "text": "सभी कर्मचारी",
+    "valid": true
+  },
+  {
     "text": "सभी को उपस्थित चिह्नित करें",
     "valid": true
   },
@@ -26497,6 +26929,10 @@
   },
   {
     "text": "सभी स्थितियाँ",
+    "valid": true
+  },
+  {
+    "text": "समग्र अंक: {total, number} में से {rating, number}",
     "valid": true
   },
   {
@@ -26612,6 +27048,10 @@
     "valid": true
   },
   {
+    "text": "समाप्त होने की तारीख {date}",
+    "valid": true
+  },
+  {
     "text": "समाप्ति {date}",
     "valid": true
   },
@@ -26656,6 +27096,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षक: {name}",
+    "valid": true
+  },
+  {
     "text": "समीक्षा और प्रकाशन",
     "valid": true
   },
@@ -26665,6 +27109,10 @@
   },
   {
     "text": "समीक्षा करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा का विवरण",
     "valid": true
   },
   {
@@ -26709,6 +27157,10 @@
   },
   {
     "text": "समीक्षा सहेजें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षाएँ",
     "valid": true
   },
   {
@@ -26793,6 +27245,10 @@
   },
   {
     "text": "सहमति रिकॉर्ड",
+    "valid": true
+  },
+  {
+    "text": "सहमति हुई",
     "valid": true
   },
   {
@@ -26949,6 +27405,10 @@
   },
   {
     "text": "साझा करने दें",
+    "valid": true
+  },
+  {
+    "text": "साझा किया गया",
     "valid": true
   },
   {
@@ -27456,6 +27916,18 @@
     "valid": true
   },
   {
+    "text": "स्व-मूल्यांकन",
+    "valid": true
+  },
+  {
+    "text": "स्व-मूल्यांकन की अंतिम तारीख {date}",
+    "valid": true
+  },
+  {
+    "text": "स्व-मूल्यांकन की टिप्पणियाँ",
+    "valid": true
+  },
+  {
     "text": "स्वतंत्रता",
     "valid": true
   },
@@ -27508,6 +27980,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकार किया गया",
+    "valid": true
+  },
+  {
     "text": "स्वीकार नहीं",
     "valid": true
   },
@@ -27541,6 +28017,10 @@
   },
   {
     "text": "स्वीकृति से पहले गंभीर AI संकेतों का निपटारा करें",
+    "valid": true
+  },
+  {
+    "text": "हटा दिया गया",
     "valid": true
   },
   {
@@ -27804,7 +28284,15 @@
     "valid": true
   },
   {
+    "text": "அடைந்தது",
+    "valid": true
+  },
+  {
     "text": "அடையப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அடையவில்லை",
     "valid": true
   },
   {
@@ -28085,6 +28573,10 @@
   },
   {
     "text": "அனைத்துக் கல்வியாண்டுகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துப் பணியாளர்களும்",
     "valid": true
   },
   {
@@ -28856,6 +29348,10 @@
     "valid": true
   },
   {
+    "text": "இணைய இணைப்பு இல்லை. முன்பு ஏற்றிச் சேமித்த தகவலைப் பார்க்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "இணைய இணைப்பு தேவை",
     "valid": true
   },
@@ -28945,6 +29441,10 @@
   },
   {
     "text": "இதைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இதைப் பார்க்க இணையத்துடன் இணைக்கவும்",
     "valid": true
   },
   {
@@ -29760,6 +30260,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் இலக்குகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் இலக்குகள் இல்லை.",
     "valid": true
   },
@@ -29836,6 +30340,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் கவனிப்புகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் காப்புப்பிரதி இல்லை.",
     "valid": true
   },
@@ -29865,6 +30373,10 @@
   },
   {
     "text": "இன்னும் சமர்ப்பிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் சான்றிதழ்கள் இல்லை",
     "valid": true
   },
   {
@@ -29972,6 +30484,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் பயிற்சிகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பாட வகுப்புகள் இல்லை",
     "valid": true
   },
@@ -30005,6 +30521,14 @@
   },
   {
     "text": "இன்னும் மணி அட்டவணைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் மதிப்பாய்வுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் மதிப்பீட்டுக் காலங்கள் இல்லை",
     "valid": true
   },
   {
@@ -30272,6 +30796,14 @@
     "valid": true
   },
   {
+    "text": "இறுதி ஒப்புதல் அளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இறுதி ஒப்புதல்: {date}",
+    "valid": true
+  },
+  {
     "text": "இறுதி நாள் {date}",
     "valid": true
   },
@@ -30293,6 +30825,10 @@
   },
   {
     "text": "இலக்குகள்",
+    "valid": true
+  },
+  {
+    "text": "இலக்குகள், கவனிப்புகள், மதிப்பாய்வுகள் மற்றும் தொழில்முறை மேம்பாட்டைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -31312,6 +31848,10 @@
     "valid": true
   },
   {
+    "text": "ஒட்டுமொத்த மதிப்பெண்: {total, number} இல் {rating, number}",
+    "valid": true
+  },
+  {
     "text": "ஒட்டுமொத்தக் குறிப்பு",
     "valid": true
   },
@@ -31388,6 +31928,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் அளி",
     "valid": true
   },
@@ -31457,6 +32001,10 @@
   },
   {
     "text": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பணியாளரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -31585,6 +32133,10 @@
   },
   {
     "text": "ஓய்வு இடைவேளைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஓரளவு அடைந்தது",
     "valid": true
   },
   {
@@ -31904,6 +32456,10 @@
     "valid": true
   },
   {
+    "text": "கருத்துகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "கருப்பொருள்கள்",
     "valid": true
   },
@@ -32212,7 +32768,31 @@
     "valid": true
   },
   {
+    "text": "கவனித்த தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "கவனித்தவர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பின் சுருக்கம்",
+    "valid": true
+  },
+  {
     "text": "கவனிப்பு",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்பு விவரம்",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்புகளைப் பார்க்கப் பணியாளர் அடைவுக்கான அணுகல் தேவை.",
+    "valid": true
+  },
+  {
+    "text": "கவனிப்புகள்",
     "valid": true
   },
   {
@@ -32453,6 +33033,10 @@
   },
   {
     "text": "காலாவதியாகாது",
+    "valid": true
+  },
+  {
+    "text": "காலாவதியாகும் தேதி {date}",
     "valid": true
   },
   {
@@ -33280,6 +33864,14 @@
     "valid": true
   },
   {
+    "text": "சான்றிதழ்களைப் பார்க்கப் பணியாளர் அடைவுக்கான அணுகல் தேவை.",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ்கள்",
+    "valid": true
+  },
+  {
     "text": "சான்றிதழ்கள், பதக்கங்கள், பட்டயங்கள் மற்றும் குறியீட்டைச் சரிபார்த்தல்.",
     "valid": true
   },
@@ -33384,6 +33976,18 @@
     "valid": true
   },
   {
+    "text": "சுய மதிப்பாய்வு",
+    "valid": true
+  },
+  {
+    "text": "சுய மதிப்பாய்வுக் கருத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "சுய மதிப்பாய்வுக்குக் கடைசித் தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "சுயவிவரப் பரிசீலனைப் பரிந்துரைகள்",
     "valid": true
   },
@@ -33425,6 +34029,10 @@
   },
   {
     "text": "செமஸ்டர்கள்",
+    "valid": true
+  },
+  {
+    "text": "செயற்கை நுண்ணறிவின் பரிந்துரை — மனிதரே முடிவெடுப்பார்",
     "valid": true
   },
   {
@@ -34900,6 +35508,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்கும் தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் நாள்",
     "valid": true
   },
@@ -35021,6 +35633,14 @@
   },
   {
     "text": "தொழில்முறை மேம்பாட்டு விவரங்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "தொழில்முறை மேம்பாட்டுப் பயிற்சிகள்",
+    "valid": true
+  },
+  {
+    "text": "தொழில்முறை மேம்பாட்டுப் பரிந்துரை",
     "valid": true
   },
   {
@@ -35409,6 +36029,10 @@
   },
   {
     "text": "நிறைவடைந்தது",
+    "valid": true
+  },
+  {
+    "text": "நிறைவடைந்தது: {date}",
     "valid": true
   },
   {
@@ -35804,6 +36428,10 @@
     "valid": true
   },
   {
+    "text": "பகிரப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பகுதி {number}",
     "valid": true
   },
@@ -36172,6 +36800,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் {number, number}",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் {number}",
     "valid": true
   },
@@ -36233,6 +36865,10 @@
   },
   {
     "text": "பணியாளர் பதிவுகள், பணியேற்பு, பதவிகள் மற்றும் ஆட்சேர்ப்பு.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் மதிப்பீட்டுப் பதிவுகள், மேம்பாட்டுப் பயிற்சிகள், சான்றிதழ்களைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -36677,6 +37313,10 @@
   },
   {
     "text": "பயிற்சி பெறுபவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சி வழங்குநர்: {name}",
     "valid": true
   },
   {
@@ -37352,6 +37992,10 @@
     "valid": true
   },
   {
+    "text": "பெற்றதாக உறுதிசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பெற்றுக்கொள்ளத் தயார்",
     "valid": true
   },
@@ -37504,6 +38148,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வாளர்: {name}",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வில்",
     "valid": true
   },
@@ -37532,6 +38180,14 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வு விவரம்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வுகள்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வுக் குறிப்பு",
     "valid": true
   },
@@ -37556,6 +38212,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பீடு மற்றும் மேம்பாட்டுப் பிரிவுகள்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீடுகளையும் மதிப்பெண்களையும் பார்",
     "valid": true
   },
@@ -37564,7 +38224,15 @@
     "valid": true
   },
   {
+    "text": "மதிப்பீடும் மேம்பாடும்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீட்டு மதிப்பெண்களைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டுக் காலம்: {name}",
     "valid": true
   },
   {
@@ -38108,6 +38776,10 @@
     "valid": true
   },
   {
+    "text": "முடியும் தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "முடியும் நாள்",
     "valid": true
   },
@@ -38137,6 +38809,10 @@
   },
   {
     "text": "முடிவு நிலுவையில்",
+    "valid": true
+  },
+  {
+    "text": "முடிவு நிலுவையில் உள்ளது",
     "valid": true
   },
   {
@@ -38472,11 +39148,27 @@
     "valid": true
   },
   {
+    "text": "மேம்பாடு",
+    "valid": true
+  },
+  {
     "text": "மேற்கோள் ஆதாரங்கள்",
     "valid": true
   },
   {
     "text": "மேற்பார்வையாளர்கள்: {names}",
+    "valid": true
+  },
+  {
+    "text": "மேலாளரின் கருத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "மேலாளர் மதிப்பாய்வு",
+    "valid": true
+  },
+  {
+    "text": "மேலாளர் மதிப்பாய்வுக்குக் கடைசித் தேதி {date}",
     "valid": true
   },
   {
@@ -39100,11 +39792,19 @@
     "valid": true
   },
   {
+    "text": "வழங்கிய தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "வழங்கிய நாள்: {date}",
     "valid": true
   },
   {
     "text": "வழங்கியவர்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கியவர்: {name}",
     "valid": true
   },
   {
@@ -39528,6 +40228,10 @@
     "valid": true
   },
   {
+    "text": "விரைவில் காலாவதியாகும்",
+    "valid": true
+  },
+  {
     "text": "விரைவு இணைப்புகள்",
     "valid": true
   },
@@ -39597,6 +40301,10 @@
   },
   {
     "text": "விவரங்களைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "விவரங்களைக் காண்",
     "valid": true
   },
   {

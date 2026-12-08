@@ -1225,3 +1225,23 @@ Paths are relative to `/api/v1`. Every route requires an enabled M48 entitlement
 Own-scope rules: holders of `m48.payroll.read` may read all tenant payslips and fetch their file links, and filter by `payRunId` or any tenant `staffProfileId`. Holders of `m48.payslip.read` without `m48.payroll.read` see only their own published payslips (`publishedAt` non-null) and may fetch file links only for those payslips; requesting another `staffProfileId`, another staff member's payslip `:id`, or an unpublished payslip `:id` returns `404`.
 
 Status codes: `200` on reads, file links, writes and `Idempotency-Key` replays (replaying the same `Idempotency-Key` for the same tenant, user and path returns the stored `200` response without re-applying the change); `400` (`invalid_request`) when `Idempotency-Key` is missing or paging is invalid; `401` without a session; `403` when M48 is disabled (`module_disabled`) or the caller lacks the required permission or an active staff profile for writes (`forbidden`); `404` (`not_found`) for an unknown, other-tenant or out-of-scope `:id` or filter ID (`staffEmploymentId`, `payRunId`, `staffProfileId`), or a payslip with `file: null`; `409` (`conflict`) for a disallowed pay-run state transition, calculating a pay run with no payslips, approving a run with an `open` `critical` AI anomaly flag, or deciding a flag that is not `open`; and `422` (`invalid_request`, field paths with a fixed message, never echoing input) for an invalid decision body (including a missing or over-long `note` when dismissing).
+
+## Appraisal & development (M50) — mock (NEX-407)
+
+Paths are relative to `/api/v1` and require an enabled M50 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope. The campus client leaves observation, review and AI suggestion responses out of the device's persisted cache.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /appraisal-cycles` | `m50.appraisal.read` | `200 Page<AppraisalCycle>` with names, calendar ranges, review deadlines and status. |
+| `GET /staff-goals` | `m50.appraisal.read` | Optional `staffEmploymentId` → `200 Page<StaffGoal>` with titles, cycle links, due dates and status. |
+| `GET /staff-observations` | `m50.appraisal.read` | `200 Page<StaffObservation>` with observation focus, ratings, comments and sharing status. |
+| `GET /staff-observations/:id` | `m50.appraisal.read` | `200 StaffObservation` under the same observation scope. |
+| `GET /appraisal-reviews` | `m50.appraisal.read` | Optional `appraisalCycleId` and `staffEmploymentId` → `200 Page<AppraisalReview>` with reviewer, rating, comments, status and completion dates. |
+| `GET /appraisal-reviews/:id` | `m50.appraisal.read` | `200 AppraisalReview` under the same employment scope. |
+| `GET /pd-courses` | `m50.pd.read` | `200 Page<PdCourse>` with titles, providers, delivery modes, hours and dates. |
+| `GET /staff-certifications` | `m50.appraisal.read` | Optional `staffProfileId` → `200 Page<StaffCertification>` with issuers, issue dates and optional expiry dates. |
+| `GET /appraisal-ai-suggestions` | `m50.appraisal.manage` | Optional `observationId` and `appraisalReviewId` → `200 Page<AppraisalAiSuggestion>` with kind, text, reasons and human decision status. |
+
+All records are tenant-scoped. Managers with `m50.appraisal.manage` can read all tenant goals, observations, reviews and certifications on the corresponding read routes. Other appraisal readers can see only goals and reviews for their own employment and certifications for their own staff profile. They can read observations they authored and shared or acknowledged observations about them. Cycles and the separately permissioned course catalogue are tenant-wide.
+
+Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID or detail ID, an out-of-scope employment or profile filter, or an out-of-scope observation or review detail returns `404`.

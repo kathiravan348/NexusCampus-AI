@@ -585,6 +585,19 @@ Staff members open **Payroll** from the menu to view their own published payslip
   - **Statutory filings** shows each filing's kind, status (**Draft**, **Generated**, **Submitted**, **Accepted** or **Rejected**), **Period**, **Country**, **Created** time, **Submitted** time, **Reference** and **Rejection note** when present.
   - **Bank payment files** shows metadata only — pay run period, format (**CSV**, **Fixed width** or **XML**), status (**Generated**, **Downloaded**, **Confirmed paid** or **Cancelled**), payment count, total amount, **Created** time and **Downloaded** time — never file contents or bank account numbers.
 
+## Appraisal & development
+
+Open **Appraisal & development** from the menu. Staff can see their own goals, observations shared with them, reviews and certifications. Families and learners receive **No access** if they open the page address.
+
+- **Goals** lists each goal with its status, due date and appraisal cycle when available.
+- **Observations** shows when an observation took place, who observed, its focus, ratings and sharing status. Select **View details** to read the comments.
+- **Reviews** shows each review with its reviewer, status, overall rating and any completion or sign-off dates. Select **View details** to read **Self-review comments** and **Manager comments**.
+- **Development** shows **Certifications**, including the issuer and dates. **Expires soon** marks certifications due to expire within 60 days. Staff with access to the course catalogue also see **Professional development courses** and their providers, formats, hours and dates.
+
+Appraisal managers start at **Pick a staff member**. Use **Staff member** to open that person's appraisal records. Managers with staff directory access can select staff by name and view their goals, observations, reviews and certifications. Managers without staff directory access can select staff who have goals or reviews. The picker shows labels such as **Staff 1** when a name is unavailable. Staff directory access is required to see observations and certifications. The course catalogue is available to managers with catalogue access. Managers can see appraisal cycle dates and deadlines in **Reviews**. When available, the detail panels show managers **AI suggestion — a person decides**, along with the suggestion, its reasons and decision status.
+
+Previously loaded goals, cycles, courses and certifications can be viewed offline. The observation and review records require an internet connection and display **Connect to see this** while offline.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

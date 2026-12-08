@@ -16215,6 +16215,322 @@
     "message": "View professional development",
     "description": "Permission description: View professional development courses and certifications."
   },
+  "m50.nav.title": {
+    "message": "Appraisal & development",
+    "description": "Menu item and page heading for staff appraisal and professional development."
+  },
+  "m50.nav.summary": {
+    "message": "View goals, observations, reviews and professional development.",
+    "description": "Home tile summary for the module."
+  },
+  "m50.page.intro": {
+    "message": "See staff appraisal records, development courses and certifications.",
+    "description": "Intro under the appraisal page heading."
+  },
+  "m50.page.tabs": {
+    "message": "Appraisal and development sections",
+    "description": "Accessible label for the appraisal tab list."
+  },
+  "m50.picker.label": {
+    "message": "Staff member",
+    "description": "Label of the manager's staff selector."
+  },
+  "m50.picker.all": {
+    "message": "All staff",
+    "description": "Staff selector option that shows all authorized records."
+  },
+  "m50.offline.note": {
+    "message": "You are offline. Previously loaded information is available where saved.",
+    "description": "Status note above the tabs while offline."
+  },
+  "m50.offline.connect": {
+    "message": "Connect to see this",
+    "description": "Online-only appraisal observations, reviews and suggestions are unavailable offline."
+  },
+  "m50.tab.goals": {
+    "message": "Goals",
+    "description": "Tab and list label for staff appraisal goals."
+  },
+  "m50.tab.observations": {
+    "message": "Observations",
+    "description": "Tab and list label for staff observations."
+  },
+  "m50.tab.reviews": {
+    "message": "Reviews",
+    "description": "Tab and list label for performance reviews."
+  },
+  "m50.tab.development": {
+    "message": "Development",
+    "description": "Tab label for professional development and certifications."
+  },
+  "m50.goals.empty": {
+    "message": "No goals yet",
+    "description": "Empty state when there are no goals in the current staff view."
+  },
+  "m50.goals.due": {
+    "message": "Due {date}",
+    "description": "Goal due date; {date} is formatted."
+  },
+  "m50.goals.cycle": {
+    "message": "Appraisal cycle: {name}",
+    "description": "Name of the appraisal cycle linked to a goal; {name} is institution data."
+  },
+  "m50.goals.status.draft": {
+    "message": "Draft",
+    "description": "Appraisal goal status before agreement."
+  },
+  "m50.goals.status.agreed": {
+    "message": "Agreed",
+    "description": "Appraisal goal status agreed with the staff member."
+  },
+  "m50.goals.status.achieved": {
+    "message": "Achieved",
+    "description": "Appraisal goal was fully achieved."
+  },
+  "m50.goals.status.partlyAchieved": {
+    "message": "Partly achieved",
+    "description": "Appraisal goal was partially achieved."
+  },
+  "m50.goals.status.notAchieved": {
+    "message": "Not achieved",
+    "description": "Appraisal goal was not achieved."
+  },
+  "m50.goals.status.dropped": {
+    "message": "Dropped",
+    "description": "Appraisal goal was discontinued."
+  },
+  "m50.observations.empty": {
+    "message": "No observations yet",
+    "description": "Empty state for the staff observations list."
+  },
+  "m50.observations.date": {
+    "message": "Observed {date}",
+    "description": "When the observation happened; {date} is localized."
+  },
+  "m50.observations.observer": {
+    "message": "Observer: {name}",
+    "description": "Observation author; {name} is a display name or numbered fallback."
+  },
+  "m50.observations.details": {
+    "message": "Observation details",
+    "description": "Heading over observation comments and optional suggestions."
+  },
+  "m50.observations.status.draft": {
+    "message": "Draft",
+    "description": "Staff observation is still private to its author and managers."
+  },
+  "m50.observations.status.shared": {
+    "message": "Shared",
+    "description": "Staff observation has been shared with the observed staff member."
+  },
+  "m50.observations.status.acknowledged": {
+    "message": "Acknowledged",
+    "description": "The observed staff member acknowledged the observation."
+  },
+  "m50.details.view": {
+    "message": "View details",
+    "description": "Button opens comments and any available suggestions for an observation or review."
+  },
+  "m50.details.hide": {
+    "message": "Hide details",
+    "description": "Button collapses the observation or review detail area."
+  },
+  "m50.details.noComments": {
+    "message": "No comments",
+    "description": "Empty text inside a detail panel for a record without comments."
+  },
+  "m50.details.rating": {
+    "message": "{rating, number} out of {total, number}",
+    "description": "Observation rating and maximum possible rating."
+  },
+  "m50.cycles.empty": {
+    "message": "No appraisal cycles yet",
+    "description": "Empty state when the institution has no appraisal cycles."
+  },
+  "m50.cycles.period": {
+    "message": "{start} to {end}",
+    "description": "Calendar date range for an appraisal cycle."
+  },
+  "m50.cycles.selfDue": {
+    "message": "Self-review due {date}",
+    "description": "Deadline to complete the self-review; {date} is formatted."
+  },
+  "m50.cycles.managerDue": {
+    "message": "Manager review due {date}",
+    "description": "Deadline to complete the manager review; {date} is formatted."
+  },
+  "m50.cycles.status.planned": {
+    "message": "Planned",
+    "description": "Appraisal cycle has been scheduled."
+  },
+  "m50.cycles.status.open": {
+    "message": "Open",
+    "description": "Appraisal cycle is open."
+  },
+  "m50.cycles.status.closed": {
+    "message": "Closed",
+    "description": "Appraisal cycle is closed."
+  },
+  "m50.reviews.empty": {
+    "message": "No reviews yet",
+    "description": "Empty state when there are no reviews in the current staff view."
+  },
+  "m50.reviews.reviewer": {
+    "message": "Reviewer: {name}",
+    "description": "Name or numbered fallback for the reviewer."
+  },
+  "m50.reviews.rating": {
+    "message": "Overall rating: {rating, number} out of {total, number}",
+    "description": "Overall rating for the review and the maximum possible rating."
+  },
+  "m50.reviews.completed": {
+    "message": "Completed {date}",
+    "description": "Timestamp when an appraisal review was completed."
+  },
+  "m50.reviews.signedOff": {
+    "message": "Signed off {date}",
+    "description": "Timestamp when an appraisal review was signed off."
+  },
+  "m50.reviews.details": {
+    "message": "Review details",
+    "description": "Detail panel heading over a review's comments and suggestions."
+  },
+  "m50.reviews.selfComments": {
+    "message": "Self-review comments",
+    "description": "Label for comments written by the staff member being reviewed."
+  },
+  "m50.reviews.managerComments": {
+    "message": "Manager comments",
+    "description": "Label for comments written by the manager performing the review."
+  },
+  "m50.reviews.status.notStarted": {
+    "message": "Not started",
+    "description": "Appraisal review status before anyone starts it."
+  },
+  "m50.reviews.status.selfReview": {
+    "message": "Self-review",
+    "description": "Appraisal review is with the staff member."
+  },
+  "m50.reviews.status.managerReview": {
+    "message": "Manager review",
+    "description": "Appraisal review is with the manager."
+  },
+  "m50.reviews.status.completed": {
+    "message": "Completed",
+    "description": "Appraisal review was completed."
+  },
+  "m50.reviews.status.signedOff": {
+    "message": "Signed off",
+    "description": "Appraisal review was signed off."
+  },
+  "m50.pd.title": {
+    "message": "Professional development courses",
+    "description": "Heading and list label for the professional development catalogue."
+  },
+  "m50.pd.empty": {
+    "message": "No courses yet",
+    "description": "Empty state for the professional development catalogue."
+  },
+  "m50.pd.provider": {
+    "message": "Provider: {name}",
+    "description": "Provider name for a professional development course."
+  },
+  "m50.pd.hours": {
+    "message": "{count, plural, one {# hour} other {# hours}}",
+    "description": "Duration of a professional development course in hours."
+  },
+  "m50.pd.starts": {
+    "message": "Starts {date}",
+    "description": "The scheduled start date for a course."
+  },
+  "m50.pd.ends": {
+    "message": "Ends {date}",
+    "description": "The scheduled end date for a course."
+  },
+  "m50.pd.mode.inPerson": {
+    "message": "In person",
+    "description": "Course delivery mode on site."
+  },
+  "m50.pd.mode.online": {
+    "message": "Online",
+    "description": "Course delivery mode online."
+  },
+  "m50.pd.mode.blended": {
+    "message": "Blended",
+    "description": "Course delivery mode combining online and in-person sessions."
+  },
+  "m50.certifications.title": {
+    "message": "Certifications",
+    "description": "Heading and list label for staff certifications."
+  },
+  "m50.certifications.empty": {
+    "message": "No certifications yet",
+    "description": "Empty state for staff certifications."
+  },
+  "m50.certifications.issuer": {
+    "message": "Issuer: {name}",
+    "description": "Issuer name for a staff certification."
+  },
+  "m50.certifications.issued": {
+    "message": "Issued {date}",
+    "description": "Date a certification was issued."
+  },
+  "m50.certifications.expires": {
+    "message": "Expires {date}",
+    "description": "Expiration date of a certification."
+  },
+  "m50.certifications.expiresSoon": {
+    "message": "Expires soon",
+    "description": "Badge for an active certification expiring within 60 institution calendar days."
+  },
+  "m50.ai.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory label on each AI-generated appraisal suggestion."
+  },
+  "m50.ai.kind.observationSummary": {
+    "message": "Observation summary",
+    "description": "Type of suggestion that summarizes a staff observation."
+  },
+  "m50.ai.kind.pdSuggestion": {
+    "message": "Professional development suggestion",
+    "description": "Type of suggestion about professional development, linked to a review."
+  },
+  "m50.ai.reasons": {
+    "message": "Reasons",
+    "description": "Label for reasons supplied with an AI suggestion."
+  },
+  "m50.ai.decision.pending": {
+    "message": "Decision pending",
+    "description": "A person has not decided about this AI suggestion yet."
+  },
+  "m50.ai.decision.accepted": {
+    "message": "Accepted",
+    "description": "A person accepted the AI suggestion."
+  },
+  "m50.ai.decision.edited": {
+    "message": "Edited",
+    "description": "A person edited the AI suggestion."
+  },
+  "m50.ai.decision.rejected": {
+    "message": "Rejected",
+    "description": "A person rejected the AI suggestion."
+  },
+  "m50.picker.prompt": {
+    "message": "Pick a staff member",
+    "description": "Placeholder for the appraisal staff selector and empty state before a manager selects someone."
+  },
+  "m50.observations.needsDirectory": {
+    "message": "Staff directory access is required to see observations.",
+    "description": "Observations tab empty state for an appraisal manager without staff directory access."
+  },
+  "m50.certifications.needsDirectory": {
+    "message": "Staff directory access is required to see certifications.",
+    "description": "Development tab note for an appraisal manager without staff directory access."
+  },
+  "m50.picker.numbered": {
+    "message": "Staff {number, number}",
+    "description": "Numbered option for an appraisal staff member whose name is unavailable."
+  },
   "m51.permission.coverRead": {
     "message": "View substitute assignments",
     "description": "Permission description: View substitute assignments and the cover log."
