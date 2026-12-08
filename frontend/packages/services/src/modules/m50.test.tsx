@@ -8,7 +8,7 @@ import {
   resetMockDb,
 } from "@nexus/mocks";
 import { getCached } from "@nexus/offline";
-import { useQueryClient } from "@tanstack/react-query";
+import { useIsRestoring, useQueryClient } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -188,11 +188,14 @@ describe("M50 writes", () => {
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     const fetch = vi.spyOn(globalThis, "fetch");
     try {
-      const { result } = renderHook(() => useCreateStaffGoal(), {
-        wrapper: wrapper({ db: freshDb() }),
-      });
+      const { result } = renderHook(
+        () => ({ create: useCreateStaffGoal(), restoring: useIsRestoring() }),
+        { wrapper: wrapper({ db: freshDb() }) },
+      );
+      // Let the persisted cache finish restoring so no state update lands after teardown.
+      await waitFor(() => expect(result.current.restoring).toBe(false), { timeout: 5000 });
       await act(async () => {
-        await expect(result.current.mutateAsync(input)).rejects.toThrow("Connect to save");
+        await expect(result.current.create.mutateAsync(input)).rejects.toThrow("Connect to save");
       });
       expect(fetch).not.toHaveBeenCalled();
     } finally {
