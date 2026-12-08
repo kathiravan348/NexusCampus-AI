@@ -89,6 +89,8 @@ From `in-review` the reviewer may send a task back: `changes-requested` (impleme
   stop at the next safe point (commit what is done, or write the state under `Handoff` / `Questions`), and tell the
   Owner the usage. Go on only when the Owner approves it in that session; the approval ends with the session.
   Schedulers and runners obey it too.
+  Claude only (D171): the reserve is for the last 48 hours before Claude's weekly reset; inside that window
+  (`get_usage` reset in 48 h or less) Claude goes on past 80% without a new approval. The 5-hour reserve stays.
 - Read only: this file, the board index, the current stage board, your task file, and the files the task lists.
   Never read boards or task files of other stages unless your task lists them.
 - Planners read `REQUIREMENTS.md` / `MODULES.md` by section, never whole when one section is enough.
