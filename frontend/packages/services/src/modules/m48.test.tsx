@@ -8,10 +8,13 @@ import {
   USER,
   resetMockDb,
 } from "@nexus/mocks";
+import { getCached } from "@nexus/offline";
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  PERSIST_CACHE_KEY,
   useBankPaymentFiles,
+  useMe,
   usePayRun,
   usePayRuns,
   usePayrollAnomalyFlags,
@@ -104,6 +107,61 @@ describe("M48 hooks", () => {
         expect(r.payslips.data?.items[0]?.id).toBe(rvTomSlip);
         expect(r.payslipsFiltered.data?.items).toHaveLength(1);
         expect(r.payslip.data?.staffEmploymentId).toBe(rvTomEmployment);
+      },
+      { timeout: 5000 },
+    );
+  });
+
+  it("keeps every M48 payroll query out of the persisted cache (PERSIST_CACHE_KEY)", async () => {
+    const scope = { tenantId: TENANT.riverside, userId: USER.rvHelen };
+    signInAs({ ...ADMIN, ...scope });
+    const db = freshDb();
+    const { result } = renderHook(
+      () => ({
+        me: useMe(),
+        rulePacks: usePayrollRulePacks(),
+        structures: useSalaryStructures(),
+        payRuns: usePayRuns(),
+        payRun: usePayRun(rvPaidRun),
+        payslips: usePayslips(),
+        payslip: usePayslip(rvTomSlip),
+        filings: useStatutoryFilings(),
+        bankFiles: useBankPaymentFiles(),
+        anomalyFlags: usePayrollAnomalyFlags(),
+      }),
+      { wrapper: wrapper({ db, persistThrottleMs: 0 }) },
+    );
+
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.me.isSuccess).toBe(true);
+        expect(r.rulePacks.isSuccess).toBe(true);
+        expect(r.structures.isSuccess).toBe(true);
+        expect(r.payRuns.isSuccess).toBe(true);
+        expect(r.payRun.isSuccess).toBe(true);
+        expect(r.payslips.isSuccess).toBe(true);
+        expect(r.payslip.isSuccess).toBe(true);
+        expect(r.filings.isSuccess).toBe(true);
+        expect(r.bankFiles.isSuccess).toBe(true);
+        expect(r.anomalyFlags.isSuccess).toBe(true);
+      },
+      { timeout: 5000 },
+    );
+
+    await waitFor(
+      async () => {
+        const cached = await getCached<{ clientState: { queries: { queryKey: unknown[] }[] } }>(
+          db,
+          scope,
+          PERSIST_CACHE_KEY,
+        );
+        const queries = cached?.data.clientState.queries ?? [];
+        expect(queries.some((q) => JSON.stringify(q.queryKey).includes('"me"'))).toBe(true);
+        const serialized = JSON.stringify(queries);
+        expect(serialized).not.toContain('"m48"');
+        expect(serialized).not.toContain("payslips");
+        expect(serialized).not.toContain("pay-runs");
       },
       { timeout: 5000 },
     );

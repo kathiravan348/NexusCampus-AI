@@ -412,6 +412,10 @@
     "valid": true
   },
   {
+    "text": "AI anomaly flags",
+    "valid": true
+  },
+  {
     "text": "AI answer",
     "valid": true
   },
@@ -608,6 +612,10 @@
     "valid": true
   },
   {
+    "text": "AI विसंगति संकेत",
+    "valid": true
+  },
+  {
     "text": "AI सलाह",
     "valid": true
   },
@@ -637,6 +645,10 @@
   },
   {
     "text": "AI सुझाव — निर्णय एक व्यक्ति लेता है",
+    "valid": true
+  },
+  {
+    "text": "AI सुझाव — निर्णय व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -768,6 +780,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — மனிதரே முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரையை ஏற்றுக்கொள்",
     "valid": true
   },
@@ -785,6 +801,10 @@
   },
   {
     "text": "AI மதிப்பீடுகள் பரிந்துரைகள் மட்டுமே. செயல்படும் முன் ஒருவர் ஒவ்வொன்றையும் மறுஆய்வு செய்கிறார்.",
+    "valid": true
+  },
+  {
+    "text": "AI முரண்பாட்டுக் கொடிகள்",
     "valid": true
   },
   {
@@ -1488,6 +1508,10 @@
     "valid": true
   },
   {
+    "text": "Approved by {name} on {date}",
+    "valid": true
+  },
+  {
     "text": "Approved positions",
     "valid": true
   },
@@ -1788,6 +1812,10 @@
     "valid": true
   },
   {
+    "text": "Back to pay runs",
+    "valid": true
+  },
+  {
     "text": "Back to plans",
     "valid": true
   },
@@ -1840,11 +1868,23 @@
     "valid": true
   },
   {
+    "text": "Bank account",
+    "valid": true
+  },
+  {
+    "text": "Bank payment files",
+    "valid": true
+  },
+  {
     "text": "Bank transfer",
     "valid": true
   },
   {
     "text": "Based on {count, plural, one {# response} other {# responses}}",
+    "valid": true
+  },
+  {
+    "text": "Basic pay",
     "valid": true
   },
   {
@@ -2061,6 +2101,10 @@
   },
   {
     "text": "CV: {fileName} ({size})",
+    "valid": true
+  },
+  {
+    "text": "Calculated",
     "valid": true
   },
   {
@@ -2860,6 +2904,14 @@
     "valid": true
   },
   {
+    "text": "Confirmed issue",
+    "valid": true
+  },
+  {
+    "text": "Confirmed paid",
+    "valid": true
+  },
+  {
     "text": "Conflict resolved.",
     "valid": true
   },
@@ -2885,6 +2937,10 @@
   },
   {
     "text": "Connect to save this change.",
+    "valid": true
+  },
+  {
+    "text": "Connect to see payroll",
     "valid": true
   },
   {
@@ -3108,6 +3164,10 @@
     "valid": true
   },
   {
+    "text": "Country: {country}",
+    "valid": true
+  },
+  {
     "text": "Coupon {code}",
     "valid": true
   },
@@ -3205,6 +3265,10 @@
   },
   {
     "text": "Created {date}",
+    "valid": true
+  },
+  {
+    "text": "Created: {date}",
     "valid": true
   },
   {
@@ -3464,6 +3528,10 @@
     "valid": true
   },
   {
+    "text": "Deductions",
+    "valid": true
+  },
+  {
     "text": "Default answer quality",
     "valid": true
   },
@@ -3517,6 +3585,10 @@
   },
   {
     "text": "Demo data. Nothing on this screen is real.",
+    "valid": true
+  },
+  {
+    "text": "Demo withholding",
     "valid": true
   },
   {
@@ -3764,7 +3836,15 @@
     "valid": true
   },
   {
+    "text": "Downloaded",
+    "valid": true
+  },
+  {
     "text": "Downloaded from NexusCampus",
+    "valid": true
+  },
+  {
+    "text": "Downloaded: {date}",
     "valid": true
   },
   {
@@ -3848,6 +3928,10 @@
     "valid": true
   },
   {
+    "text": "Duplicate payee",
+    "valid": true
+  },
+  {
     "text": "Duration",
     "valid": true
   },
@@ -3897,6 +3981,10 @@
   },
   {
     "text": "Early years diary",
+    "valid": true
+  },
+  {
+    "text": "Earnings",
     "valid": true
   },
   {
@@ -4604,6 +4692,10 @@
     "valid": true
   },
   {
+    "text": "Filings & bank files",
+    "valid": true
+  },
+  {
     "text": "Filter by action",
     "valid": true
   },
@@ -4657,6 +4749,10 @@
   },
   {
     "text": "Fixed amount",
+    "valid": true
+  },
+  {
+    "text": "Fixed width",
     "valid": true
   },
   {
@@ -4832,6 +4928,10 @@
     "valid": true
   },
   {
+    "text": "Generated",
+    "valid": true
+  },
+  {
     "text": "Give each option a different valid key and at least one label. Add at least one option.",
     "valid": true
   },
@@ -4893,6 +4993,10 @@
   },
   {
     "text": "Gregorian",
+    "valid": true
+  },
+  {
+    "text": "Gross",
     "valid": true
   },
   {
@@ -6020,6 +6124,10 @@
     "valid": true
   },
   {
+    "text": "Loss-of-pay days",
+    "valid": true
+  },
+  {
     "text": "Lost",
     "valid": true
   },
@@ -6516,6 +6624,10 @@
     "valid": true
   },
   {
+    "text": "Missing component",
+    "valid": true
+  },
+  {
     "text": "Missing video captions",
     "valid": true
   },
@@ -6557,6 +6669,10 @@
   },
   {
     "text": "Monday",
+    "valid": true
+  },
+  {
+    "text": "Monthly withholding",
     "valid": true
   },
   {
@@ -6617,6 +6733,10 @@
   },
   {
     "text": "My library",
+    "valid": true
+  },
+  {
+    "text": "My payslips",
     "valid": true
   },
   {
@@ -6697,6 +6817,18 @@
   },
   {
     "text": "Negative",
+    "valid": true
+  },
+  {
+    "text": "Negative net risk",
+    "valid": true
+  },
+  {
+    "text": "Net",
+    "valid": true
+  },
+  {
+    "text": "Net pay: {amount}",
     "valid": true
   },
   {
@@ -6908,6 +7040,10 @@
     "valid": true
   },
   {
+    "text": "No anomaly flags for this pay run",
+    "valid": true
+  },
+  {
     "text": "No answers yet.",
     "valid": true
   },
@@ -6957,6 +7093,10 @@
   },
   {
     "text": "No backups yet.",
+    "valid": true
+  },
+  {
+    "text": "No bank payment files yet",
     "valid": true
   },
   {
@@ -7428,7 +7568,15 @@
     "valid": true
   },
   {
+    "text": "No pay runs yet",
+    "valid": true
+  },
+  {
     "text": "No payments recorded yet",
+    "valid": true
+  },
+  {
+    "text": "No payslips yet",
     "valid": true
   },
   {
@@ -7601,6 +7749,10 @@
   },
   {
     "text": "No staff records yet",
+    "valid": true
+  },
+  {
+    "text": "No statutory filings yet",
     "valid": true
   },
   {
@@ -7849,6 +8001,10 @@
   },
   {
     "text": "Note must be 500 characters or fewer.",
+    "valid": true
+  },
+  {
+    "text": "Note: {note}",
     "valid": true
   },
   {
@@ -8408,6 +8564,10 @@
     "valid": true
   },
   {
+    "text": "Paid days",
+    "valid": true
+  },
+  {
     "text": "Paid out",
     "valid": true
   },
@@ -8504,6 +8664,26 @@
     "valid": true
   },
   {
+    "text": "Pay date: {date}",
+    "valid": true
+  },
+  {
+    "text": "Pay jump",
+    "valid": true
+  },
+  {
+    "text": "Pay run",
+    "valid": true
+  },
+  {
+    "text": "Pay run payslips",
+    "valid": true
+  },
+  {
+    "text": "Pay runs",
+    "valid": true
+  },
+  {
     "text": "Payment failed",
     "valid": true
   },
@@ -8525,6 +8705,26 @@
   },
   {
     "text": "Payroll",
+    "valid": true
+  },
+  {
+    "text": "Payroll sections",
+    "valid": true
+  },
+  {
+    "text": "Payslip details",
+    "valid": true
+  },
+  {
+    "text": "Payslip · {date}",
+    "valid": true
+  },
+  {
+    "text": "Payslips",
+    "valid": true
+  },
+  {
+    "text": "Payslips, pay runs, anomaly flags, statutory filings and bank files.",
     "valid": true
   },
   {
@@ -8569,6 +8769,10 @@
   },
   {
     "text": "Period name",
+    "valid": true
+  },
+  {
+    "text": "Period: {period}",
     "valid": true
   },
   {
@@ -9004,6 +9208,10 @@
     "valid": true
   },
   {
+    "text": "Published: {date}",
+    "valid": true
+  },
+  {
     "text": "Publisher",
     "valid": true
   },
@@ -9332,6 +9540,10 @@
     "valid": true
   },
   {
+    "text": "Reference: {reference}",
+    "valid": true
+  },
+  {
     "text": "Referral",
     "valid": true
   },
@@ -9413,6 +9625,10 @@
   },
   {
     "text": "Rejected rows",
+    "valid": true
+  },
+  {
+    "text": "Rejection note: {note}",
     "valid": true
   },
   {
@@ -9609,6 +9825,10 @@
   },
   {
     "text": "Resolved",
+    "valid": true
+  },
+  {
+    "text": "Resolved by {name} on {date}",
     "valid": true
   },
   {
@@ -10844,6 +11064,14 @@
     "valid": true
   },
   {
+    "text": "Statutory filings",
+    "valid": true
+  },
+  {
+    "text": "Statutory mismatch",
+    "valid": true
+  },
+  {
     "text": "Step-parent",
     "valid": true
   },
@@ -10941,6 +11169,10 @@
   },
   {
     "text": "Submitted {time}",
+    "valid": true
+  },
+  {
+    "text": "Submitted: {date}",
     "valid": true
   },
   {
@@ -12612,6 +12844,10 @@
     "valid": true
   },
   {
+    "text": "View pay run",
+    "valid": true
+  },
+  {
     "text": "View payroll",
     "valid": true
   },
@@ -12705,6 +12941,10 @@
   },
   {
     "text": "View your message threads",
+    "valid": true
+  },
+  {
+    "text": "View your published payslips, or review pay runs, anomaly flags, statutory filings and bank files.",
     "valid": true
   },
   {
@@ -12981,6 +13221,10 @@
   },
   {
     "text": "Wrong answer penalty: {points}",
+    "valid": true
+  },
+  {
+    "text": "XML",
     "valid": true
   },
   {
@@ -13948,11 +14192,35 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {{formatted} payment} other {{formatted} payments}} · {total}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} staff member} other {{formatted} staff members}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} कर्मचारी} other {{formatted} कर्मचारी}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {{formatted} दिन} other {{formatted} दिन}}",
     "valid": true
   },
   {
+    "text": "{count, plural, one {{formatted} भुगतान} other {{formatted} भुगतान}} · {total}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} கட்டணம்} other {{formatted} கட்டணங்கள்}} · {total}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {{formatted} நாள்} other {{formatted} நாட்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {{formatted} பணியாளர்} other {{formatted} பணியாளர்கள்}}",
     "valid": true
   },
   {
@@ -14340,6 +14608,10 @@
     "valid": true
   },
   {
+    "text": "{field}: {detail}",
+    "valid": true
+  },
+  {
     "text": "{filled} of {headcount} filled",
     "valid": true
   },
@@ -14716,6 +14988,14 @@
     "valid": true
   },
   {
+    "text": "{name} {date} அன்று அங்கீகரித்தார்",
+    "valid": true
+  },
+  {
+    "text": "{name} {date} அன்று தீர்வு கண்டார்",
+    "valid": true
+  },
+  {
     "text": "{name} {date} அன்று முடிவெடுத்தார்",
     "valid": true
   },
@@ -14724,11 +15004,19 @@
     "valid": true
   },
   {
+    "text": "{name} द्वारा {date} को निपटाया गया",
+    "valid": true
+  },
+  {
     "text": "{name} द्वारा {date} को निर्णय लिया गया",
     "valid": true
   },
   {
     "text": "{name} द्वारा {date} को पूर्ण",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा {date} को स्वीकृत",
     "valid": true
   },
   {
@@ -15804,6 +16092,10 @@
     "valid": true
   },
   {
+    "text": "अपनी प्रकाशित वेतन पर्चियाँ देखें, या वेतन-चक्र, विसंगति संकेत, वैधानिक फ़ाइलिंग और बैंक फ़ाइलें समीक्षा करें।",
+    "valid": true
+  },
+  {
     "text": "अपनी प्रविष्टियाँ जाँचें और फिर से प्रयास करें।",
     "valid": true
   },
@@ -16156,6 +16448,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई बैंक भुगतान फ़ाइल नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई बैकअप नहीं।",
     "valid": true
   },
@@ -16197,6 +16493,18 @@
   },
   {
     "text": "अभी कोई विषय सारांश नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई वेतन पर्ची नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई वेतन-चक्र नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई वैधानिक फ़ाइलिंग नहीं",
     "valid": true
   },
   {
@@ -16388,11 +16696,19 @@
     "valid": true
   },
   {
+    "text": "अवधि: {period}",
+    "valid": true
+  },
+  {
     "text": "अवधि: {span}",
     "valid": true
   },
   {
     "text": "अवलोकन",
+    "valid": true
+  },
+  {
+    "text": "अवैतनिक दिन",
     "valid": true
   },
   {
@@ -16453,6 +16769,10 @@
   },
   {
     "text": "अस्वीकृति का कारण: {reason}",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति टिप्पणी: {note}",
     "valid": true
   },
   {
@@ -17352,6 +17672,10 @@
     "valid": true
   },
   {
+    "text": "इस वेतन-चक्र के लिए कोई विसंगति संकेत नहीं",
+    "valid": true
+  },
+  {
     "text": "इस शिक्षार्थी के पारिवारिक विवरण उपलब्ध नहीं हैं।",
     "valid": true
   },
@@ -17784,6 +18108,10 @@
     "valid": true
   },
   {
+    "text": "ऋणात्मक शुद्ध वेतन जोखिम",
+    "valid": true
+  },
+  {
     "text": "एंटरप्राइज़",
     "valid": true
   },
@@ -18165,6 +18493,10 @@
   },
   {
     "text": "कक्षा समूह बनाया गया।",
+    "valid": true
+  },
+  {
+    "text": "कटौतियाँ",
     "valid": true
   },
   {
@@ -19272,6 +19604,10 @@
     "valid": true
   },
   {
+    "text": "खारिज",
+    "valid": true
+  },
+  {
     "text": "खारिज करें",
     "valid": true
   },
@@ -19329,6 +19665,10 @@
   },
   {
     "text": "गंभीर",
+    "valid": true
+  },
+  {
+    "text": "गणना पूर्ण",
     "valid": true
   },
   {
@@ -19409,6 +19749,10 @@
   },
   {
     "text": "घट रहा है",
+    "valid": true
+  },
+  {
+    "text": "घटक अनुपस्थित",
     "valid": true
   },
   {
@@ -19808,6 +20152,10 @@
     "valid": true
   },
   {
+    "text": "जमा किया गया: {date}",
+    "valid": true
+  },
+  {
     "text": "जमा की गई",
     "valid": true
   },
@@ -20000,6 +20348,10 @@
     "valid": true
   },
   {
+    "text": "टिप्पणी: {note}",
+    "valid": true
+  },
+  {
     "text": "टेक्स्ट",
     "valid": true
   },
@@ -20133,6 +20485,14 @@
   },
   {
     "text": "डाउनलोड करें",
+    "valid": true
+  },
+  {
+    "text": "डाउनलोड किया गया",
+    "valid": true
+  },
+  {
+    "text": "डाउनलोड किया गया: {date}",
     "valid": true
   },
   {
@@ -20281,6 +20641,10 @@
   },
   {
     "text": "डेबिट",
+    "valid": true
+  },
+  {
+    "text": "डेमो कटौती",
     "valid": true
   },
   {
@@ -20648,6 +21012,10 @@
     "valid": true
   },
   {
+    "text": "देश: {country}",
+    "valid": true
+  },
+  {
     "text": "दैनिक",
     "valid": true
   },
@@ -20669,6 +21037,10 @@
   },
   {
     "text": "दोपहर का सत्र",
+    "valid": true
+  },
+  {
+    "text": "दोहरा भुगतान प्राप्तकर्ता",
     "valid": true
   },
   {
@@ -20932,6 +21304,14 @@
     "valid": true
   },
   {
+    "text": "निर्मित",
+    "valid": true
+  },
+  {
+    "text": "निर्मित: {date}",
+    "valid": true
+  },
+  {
     "text": "निर्यात",
     "valid": true
   },
@@ -20961,6 +21341,10 @@
   },
   {
     "text": "निश्चित अवधि",
+    "valid": true
+  },
+  {
+    "text": "निश्चित चौड़ाई",
     "valid": true
   },
   {
@@ -21716,6 +22100,10 @@
     "valid": true
   },
   {
+    "text": "पुष्ट समस्या",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें",
     "valid": true
   },
@@ -22045,6 +22433,10 @@
   },
   {
     "text": "प्रकाशित स्रोत",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशित: {date}",
     "valid": true
   },
   {
@@ -22612,6 +23004,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइलिंग और बैंक फ़ाइलें",
+    "valid": true
+  },
+  {
     "text": "फ़ील्ड",
     "valid": true
   },
@@ -22984,7 +23380,15 @@
     "valid": true
   },
   {
+    "text": "बैंक खाता",
+    "valid": true
+  },
+  {
     "text": "बैंक ट्रांसफ़र",
+    "valid": true
+  },
+  {
+    "text": "बैंक भुगतान फ़ाइलें",
     "valid": true
   },
   {
@@ -23172,7 +23576,15 @@
     "valid": true
   },
   {
+    "text": "भुगतान तिथि: {date}",
+    "valid": true
+  },
+  {
     "text": "भुगतान दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "भुगतान पुष्ट",
     "valid": true
   },
   {
@@ -23488,6 +23900,10 @@
     "valid": true
   },
   {
+    "text": "मासिक कटौती विवरणी",
+    "valid": true
+  },
+  {
     "text": "मिटाना लंबित",
     "valid": true
   },
@@ -23568,6 +23984,10 @@
     "valid": true
   },
   {
+    "text": "मूल वेतन",
+    "valid": true
+  },
+  {
     "text": "मूल्यांकन",
     "valid": true
   },
@@ -23613,6 +24033,10 @@
   },
   {
     "text": "मेरी प्राथमिकताएँ",
+    "valid": true
+  },
+  {
+    "text": "मेरी वेतन पर्चियाँ",
     "valid": true
   },
   {
@@ -24748,7 +25172,27 @@
     "valid": true
   },
   {
+    "text": "वेतन पर्चियाँ",
+    "valid": true
+  },
+  {
     "text": "वेतन पर्चियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्चियाँ, वेतन-चक्र, विसंगति संकेत, वैधानिक फ़ाइलिंग और बैंक फ़ाइलें।",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्ची · {date}",
+    "valid": true
+  },
+  {
+    "text": "वेतन पर्ची विवरण",
+    "valid": true
+  },
+  {
+    "text": "वेतन में असामान्य बदलाव",
     "valid": true
   },
   {
@@ -24756,7 +25200,35 @@
     "valid": true
   },
   {
+    "text": "वेतन-चक्र",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र की पर्चियाँ",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्र देखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-चक्रों पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "वेतन-प्रक्रिया",
+    "valid": true
+  },
+  {
     "text": "वेतन-प्रक्रिया का विवरण देखें",
+    "valid": true
+  },
+  {
+    "text": "वेतन-प्रक्रिया के अनुभाग",
+    "valid": true
+  },
+  {
+    "text": "वेतन-प्रक्रिया देखने के लिए कनेक्ट करें",
     "valid": true
   },
   {
@@ -24784,7 +25256,15 @@
     "valid": true
   },
   {
+    "text": "वैधानिक फ़ाइलिंग",
+    "valid": true
+  },
+  {
     "text": "वैधानिक विवरणियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वैधानिक विसंगति",
     "valid": true
   },
   {
@@ -25056,6 +25536,14 @@
     "valid": true
   },
   {
+    "text": "शुद्ध",
+    "valid": true
+  },
+  {
+    "text": "शुद्ध वेतन: {amount}",
+    "valid": true
+  },
+  {
     "text": "शुरुआत और समाप्ति अलग होनी चाहिए।",
     "valid": true
   },
@@ -25277,6 +25765,10 @@
   },
   {
     "text": "संदर्भ में पूर्वावलोकन",
+    "valid": true
+  },
+  {
+    "text": "संदर्भ: {reference}",
     "valid": true
   },
   {
@@ -25557,6 +26049,10 @@
   },
   {
     "text": "संस्थान हमेशा पैक सत्र लौटाता है। शुरुआत से एक दिन से कम पहले रद्द करने वाले शिक्षार्थी का सत्र उपयोग में गिना जाता है।",
+    "valid": true
+  },
+  {
+    "text": "सकल",
     "valid": true
   },
   {
@@ -26052,6 +26548,10 @@
     "valid": true
   },
   {
+    "text": "सवेतन दिन",
+    "valid": true
+  },
+  {
     "text": "सहपाठी समीक्षा",
     "valid": true
   },
@@ -26473,6 +26973,10 @@
   },
   {
     "text": "सूखी",
+    "valid": true
+  },
+  {
+    "text": "सूचना",
     "valid": true
   },
   {
@@ -27021,6 +27525,10 @@
   },
   {
     "text": "அடர்த்தி",
+    "valid": true
+  },
+  {
+    "text": "அடிப்படை ஊதியம்",
     "valid": true
   },
   {
@@ -28328,6 +28836,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஊதிய ஓட்டத்திற்கு முரண்பாட்டுக் கொடிகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்த எச்சரிக்கையை உறுதிப்படுத்த ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -28996,6 +29508,14 @@
     "valid": true
   },
   {
+    "text": "இன்னும் ஊதிய ஓட்டங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் ஊதியச் சீட்டுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் எந்தக் கற்பவருக்கும் தணிக்கை, ஆய்வேடு அல்லது ஆலோசனை இல்லை.",
     "valid": true
   },
@@ -29069,6 +29589,10 @@
   },
   {
     "text": "இன்னும் கூப்பன்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் சட்டப்பூர்வத் தாக்கல்கள் இல்லை",
     "valid": true
   },
   {
@@ -29236,6 +29760,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் வங்கிப் பணம் செலுத்தும் கோப்புகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வசதிகள் இல்லை.",
     "valid": true
   },
@@ -29341,6 +29869,10 @@
   },
   {
     "text": "இரகசியம் — பதில்களைக் கருத்தாய்வு உரிமையாளர் மட்டுமே பார்ப்பார்",
+    "valid": true
+  },
+  {
+    "text": "இரட்டைப் பெறுநர்",
     "valid": true
   },
   {
@@ -29832,6 +30364,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் வெளியிடப்பட்ட ஊதியச் சீட்டுகளைப் பார்க்கவும், அல்லது ஊதிய ஓட்டங்கள், முரண்பாட்டுக் கொடிகள், சட்டப்பூர்வத் தாக்கல்கள் மற்றும் வங்கிக் கோப்புகளை மதிப்பாய்வு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "உடனடியாக",
     "valid": true
   },
@@ -29897,6 +30433,14 @@
   },
   {
     "text": "உருப்படி",
+    "valid": true
+  },
+  {
+    "text": "உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உருவாக்கப்பட்டது: {date}",
     "valid": true
   },
   {
@@ -29977,6 +30521,10 @@
   },
   {
     "text": "உறுதிசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உறுதிப்படுத்தப்பட்ட சிக்கல்",
     "valid": true
   },
   {
@@ -30080,7 +30628,47 @@
     "valid": true
   },
   {
+    "text": "ஊதிய இழப்பு நாட்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய உயர்வு மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்ட ஊதியச் சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டங்களுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டத்தைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய ஓட்டம்",
+    "valid": true
+  },
+  {
+    "text": "ஊதிய நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "ஊதியக் கணக்கீட்டு விவரங்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியச் சீட்டு · {date}",
+    "valid": true
+  },
+  {
+    "text": "ஊதியச் சீட்டு விவரங்கள்",
     "valid": true
   },
   {
@@ -30088,11 +30676,31 @@
     "valid": true
   },
   {
+    "text": "ஊதியச் சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியச் சீட்டுகள், ஊதிய ஓட்டங்கள், முரண்பாட்டுக் கொடிகள், சட்டப்பூர்வத் தாக்கல்கள் மற்றும் வங்கிக் கோப்புகள்.",
+    "valid": true
+  },
+  {
+    "text": "ஊதியத் தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "ஊதியத்தைக் கணக்கிடு",
     "valid": true
   },
   {
+    "text": "ஊதியத்தைப் பார்க்க இணையத்துடன் இணைக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஊதியப் பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியப் பிரிவுகள்",
     "valid": true
   },
   {
@@ -30192,6 +30800,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்மறை நிகர அபாயம்",
+    "valid": true
+  },
+  {
     "text": "எதுவும் இல்லை",
     "valid": true
   },
@@ -30213,6 +30825,10 @@
   },
   {
     "text": "எந்தப் புலமும் மாறவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "எனது ஊதியச் சீட்டுகள்",
     "valid": true
   },
   {
@@ -30349,6 +30965,10 @@
   },
   {
     "text": "ஏற்றுக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுக்கொள்ளப்பட்டது",
     "valid": true
   },
   {
@@ -30865,6 +31485,10 @@
   },
   {
     "text": "கட்டுப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கணக்கிடப்பட்டது",
     "valid": true
   },
   {
@@ -31512,6 +32136,10 @@
     "valid": true
   },
   {
+    "text": "காலம்: {period}",
+    "valid": true
+  },
+  {
     "text": "காலாவதியாகாது",
     "valid": true
   },
@@ -31728,7 +32356,15 @@
     "valid": true
   },
   {
+    "text": "குறிப்பு எண்: {reference}",
+    "valid": true
+  },
+  {
     "text": "குறிப்பு எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பு: {note}",
     "valid": true
   },
   {
@@ -32084,6 +32720,14 @@
     "valid": true
   },
   {
+    "text": "சட்டப்பூர்வ முரண்பாடு",
+    "valid": true
+  },
+  {
+    "text": "சட்டப்பூர்வத் தாக்கல்கள்",
+    "valid": true
+  },
+  {
     "text": "சதமானம் {percentile}",
     "valid": true
   },
@@ -32145,6 +32789,10 @@
   },
   {
     "text": "சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பிக்கப்பட்டது: {date}",
     "valid": true
   },
   {
@@ -32657,6 +33305,10 @@
   },
   {
     "text": "செலுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "செலுத்தப்பட்டது உறுதி",
     "valid": true
   },
   {
@@ -33257,6 +33909,10 @@
   },
   {
     "text": "தவிர்த்தல்",
+    "valid": true
+  },
+  {
+    "text": "தாக்கல்கள் & வங்கிக் கோப்புகள்",
     "valid": true
   },
   {
@@ -34136,6 +34792,10 @@
     "valid": true
   },
   {
+    "text": "நாடு: {country}",
+    "valid": true
+  },
+  {
     "text": "நாட்கள்: {days}",
     "valid": true
   },
@@ -34169,6 +34829,14 @@
   },
   {
     "text": "நாள் பிரிவு: {span}",
+    "valid": true
+  },
+  {
+    "text": "நிகர ஊதியம்: {amount}",
+    "valid": true
+  },
+  {
+    "text": "நிகரம்",
     "valid": true
   },
   {
@@ -34237,6 +34905,10 @@
   },
   {
     "text": "நிராகரிப்புக் காரணம்: {reason}",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்புக் குறிப்பு: {note}",
     "valid": true
   },
   {
@@ -34481,6 +35153,10 @@
   },
   {
     "text": "நிலையான",
+    "valid": true
+  },
+  {
+    "text": "நிலையான அகலம்",
     "valid": true
   },
   {
@@ -35448,6 +36124,14 @@
     "valid": true
   },
   {
+    "text": "பதிவிறக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதிவிறக்கப்பட்டது: {date}",
+    "valid": true
+  },
+  {
     "text": "பதிவிறக்கவும்",
     "valid": true
   },
@@ -36061,6 +36745,10 @@
   },
   {
     "text": "பிக்சல் மதிப்பை உள்ளிடவும் (எ.கா. 8px).",
+    "valid": true
+  },
+  {
+    "text": "பிடித்தங்கள்",
     "valid": true
   },
   {
@@ -36776,6 +37464,10 @@
     "valid": true
   },
   {
+    "text": "மாதாந்திர பிடித்தத் தாக்கல்",
+    "valid": true
+  },
+  {
     "text": "மாதிரி {version}",
     "valid": true
   },
@@ -36797,6 +37489,10 @@
   },
   {
     "text": "மாதிரித் தொகை",
+    "valid": true
+  },
+  {
+    "text": "மாதிரிப் பிடித்தம்",
     "valid": true
   },
   {
@@ -37033,6 +37729,10 @@
   },
   {
     "text": "முக்கியத் தொகுதிகள் எப்போதும் இயக்கத்தில் இருக்கும். உங்கள் திட்டத்தின் விருப்பத் தொகுதிகளை அணைக்கலாம்; அணைத்த தொகுதிகள் அனைவரின் பட்டியிலிருந்தும் மறையும்.",
+    "valid": true
+  },
+  {
+    "text": "முக்கியமானது",
     "valid": true
   },
   {
@@ -37492,6 +38192,10 @@
     "valid": true
   },
   {
+    "text": "மொத்த ஊதியம்",
+    "valid": true
+  },
+  {
     "text": "மொத்த எண்ணிக்கையையும் ஒவ்வொரு மாணவருக்கான முடிவையும் பார்க்க ஒரு செயலாக்கத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -37665,6 +38369,14 @@
   },
   {
     "text": "வகைப்பாடு",
+    "valid": true
+  },
+  {
+    "text": "வங்கிக் கணக்கு",
+    "valid": true
+  },
+  {
+    "text": "வங்கிப் பணம் செலுத்தும் கோப்புகள்",
     "valid": true
   },
   {
@@ -38228,6 +38940,10 @@
     "valid": true
   },
   {
+    "text": "விடுபட்ட கூறு",
+    "valid": true
+  },
+  {
     "text": "விடுப்பில்",
     "valid": true
   },
@@ -38608,6 +39324,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிடப்பட்டது: {date}",
+    "valid": true
+  },
+  {
     "text": "வெளியிடு",
     "valid": true
   },
@@ -38709,6 +39429,10 @@
   },
   {
     "text": "“வகுப்பு மாற்ற நடவடிக்கைகளின் பொருள் என்ன?” என்று கேட்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "•••• {last4}",
     "valid": true
   }
 ]
