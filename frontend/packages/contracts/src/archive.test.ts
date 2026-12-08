@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ArchiveLegalHoldInputSchema,
   ArchiveRecordKindSchema,
   ArchiveRecordSchema,
   ArchiveRecordSubjectEntitySchema,
@@ -196,5 +197,43 @@ describe("ArchiveRecordVersionSchema", () => {
     const v2Initial = { version: 2, supersedesVersion: 1, reason: "initial" };
     expect(parseVersion(version1, v2Initial)).toBe(false);
     expect(parseVersion(version1, { reason: "correction", correctionNote: "Note" })).toBe(false);
+  });
+});
+
+describe("ArchiveLegalHoldInputSchema", () => {
+  it("accepts setting a hold with a note and lifting a hold with null note", () => {
+    expect(
+      ArchiveLegalHoldInputSchema.parse({ legalHold: true, note: "Pending audit inquiry." }),
+    ).toEqual({ legalHold: true, note: "Pending audit inquiry." });
+    expect(ArchiveLegalHoldInputSchema.parse({ legalHold: false, note: null })).toEqual({
+      legalHold: false,
+      note: null,
+    });
+  });
+
+  it("requires note iff legalHold is true on path note and rejects invalid inputs", () => {
+    const missingNote = ArchiveLegalHoldInputSchema.safeParse({ legalHold: true, note: null });
+    expect(missingNote.success).toBe(false);
+    if (!missingNote.success) {
+      expect(missingNote.error.issues[0]?.path).toEqual(["note"]);
+    }
+
+    const strayNote = ArchiveLegalHoldInputSchema.safeParse({
+      legalHold: false,
+      note: "Not allowed when lifting hold",
+    });
+    expect(strayNote.success).toBe(false);
+    if (!strayNote.success) {
+      expect(strayNote.error.issues[0]?.path).toEqual(["note"]);
+    }
+
+    const invalid = [
+      { legalHold: false, note: null, extra: true },
+      { legalHold: true, note: "   " },
+      { legalHold: true, note: "x".repeat(301) },
+    ];
+    for (const input of invalid) {
+      expect(ArchiveLegalHoldInputSchema.safeParse(input).success).toBe(false);
+    }
   });
 });

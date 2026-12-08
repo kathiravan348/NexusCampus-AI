@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   StatutoryReturnIssueSchema,
+  StatutoryReturnOutcomeInputSchema,
   StatutoryReturnPackSchema,
+  StatutoryReturnRunInputSchema,
   StatutoryReturnRunSchema,
+  StatutoryReturnSubmitInputSchema,
 } from "./statutory-returns";
 
 const basePack = {
@@ -197,6 +200,88 @@ describe("StatutoryReturnIssueSchema", () => {
     ];
     for (const issue of invalidIssues) {
       expect(StatutoryReturnIssueSchema.safeParse(issue).success).toBe(false);
+    }
+  });
+});
+
+describe("M88 statutory return write input schemas", () => {
+  const validRunInput = {
+    clientId: "11111111-1111-4111-8111-111111111111",
+    packId: "srp_udise_in_v1",
+    institutionId: "inst_01",
+    periodLabel: "Spring 2027",
+  };
+
+  it("validates StatutoryReturnRunInputSchema strictly", () => {
+    expect(StatutoryReturnRunInputSchema.parse(validRunInput).periodLabel).toBe("Spring 2027");
+    const invalid = [
+      { ...validRunInput, extra: true },
+      { ...validRunInput, clientId: "not-a-uuid" },
+      { ...validRunInput, packId: "" },
+      { ...validRunInput, institutionId: "" },
+      { ...validRunInput, periodLabel: "   " },
+      { ...validRunInput, periodLabel: "x".repeat(41) },
+    ];
+    for (const input of invalid) {
+      expect(StatutoryReturnRunInputSchema.safeParse(input).success).toBe(false);
+    }
+  });
+
+  it("validates StatutoryReturnSubmitInputSchema strictly", () => {
+    expect(
+      StatutoryReturnSubmitInputSchema.parse({ authorityReference: null }).authorityReference,
+    ).toBeNull();
+    expect(
+      StatutoryReturnSubmitInputSchema.parse({ authorityReference: "REF-2026-01" })
+        .authorityReference,
+    ).toBe("REF-2026-01");
+    const invalid = [
+      { authorityReference: null, extra: 1 },
+      { authorityReference: "   " },
+      { authorityReference: "x".repeat(101) },
+    ];
+    for (const input of invalid) {
+      expect(StatutoryReturnSubmitInputSchema.safeParse(input).success).toBe(false);
+    }
+  });
+
+  it("validates StatutoryReturnOutcomeInputSchema and rejectionNote path", () => {
+    expect(
+      StatutoryReturnOutcomeInputSchema.parse({ outcome: "accepted", rejectionNote: null }).outcome,
+    ).toBe("accepted");
+    expect(
+      StatutoryReturnOutcomeInputSchema.parse({
+        outcome: "rejected",
+        rejectionNote: "Mismatch in section 2 totals.",
+      }).rejectionNote,
+    ).toBe("Mismatch in section 2 totals.");
+
+    const missingNote = StatutoryReturnOutcomeInputSchema.safeParse({
+      outcome: "rejected",
+      rejectionNote: null,
+    });
+    expect(missingNote.success).toBe(false);
+    if (!missingNote.success) {
+      expect(missingNote.error.issues[0]?.path).toEqual(["rejectionNote"]);
+    }
+
+    const extraNote = StatutoryReturnOutcomeInputSchema.safeParse({
+      outcome: "accepted",
+      rejectionNote: "Should not be set when accepted.",
+    });
+    expect(extraNote.success).toBe(false);
+    if (!extraNote.success) {
+      expect(extraNote.error.issues[0]?.path).toEqual(["rejectionNote"]);
+    }
+
+    const invalid = [
+      { outcome: "accepted", rejectionNote: null, extra: true },
+      { outcome: "submitted", rejectionNote: null },
+      { outcome: "rejected", rejectionNote: "   " },
+      { outcome: "rejected", rejectionNote: "x".repeat(1001) },
+    ];
+    for (const input of invalid) {
+      expect(StatutoryReturnOutcomeInputSchema.safeParse(input).success).toBe(false);
     }
   });
 });

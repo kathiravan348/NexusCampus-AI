@@ -142,3 +142,15 @@ export const ArchiveRecordVersionSchema = z
     },
   );
 export type ArchiveRecordVersion = z.infer<typeof ArchiveRecordVersionSchema>;
+
+/** Input for setting or lifting a legal hold on an archive record (M88, D140 rule 5, NEX-429). */
+export const ArchiveLegalHoldInputSchema = z
+  .strictObject({
+    legalHold: z.boolean(),
+    note: z.string().trim().min(1).max(300).nullable(),
+  })
+  .refine((input) => (input.note !== null) === input.legalHold, {
+    message: "note is set iff legalHold is true",
+    path: ["note"],
+  });
+export type ArchiveLegalHoldInput = z.infer<typeof ArchiveLegalHoldInputSchema>;
