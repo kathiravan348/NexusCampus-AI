@@ -6,9 +6,18 @@ import {
   StatutoryReturnPackSchema,
   StatutoryReturnRunSchema,
   pageSchema,
+  type ArchiveLegalHoldInput,
+  type ArchiveRecord,
+  type StatutoryReturnOutcomeInput,
+  type StatutoryReturnRun,
+  type StatutoryReturnRunInput,
+  type StatutoryReturnSubmitInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { ApiRequestError, type Parser } from "../client";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const StatutoryReturnPackPage = pageSchema(StatutoryReturnPackSchema);
@@ -70,5 +79,106 @@ export function useArchiveRecordVersions(recordId: string | null = null) {
   return useScopedQuery(
     (s) => queryKeys.m88.archiveRecordVersions(s, recordId),
     (c, signal) => c.get("/archive-record-versions", ArchiveRecordVersionPage, query, { signal }),
+  );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+
+const runWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m88.statutoryReturnRuns(s, null).slice(0, -2),
+  queryKeys.m88.statutoryReturnIssues(s, null).slice(0, -1),
+];
+
+const archiveWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m88.archiveRecords(s).slice(0, -1),
+];
+
+function isOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * M88 online-only writes (L1, D140): statutory return runs and archive legal holds never enter
+ * the outbox. Fails with "Connect to save" when offline and sends a fresh `Idempotency-Key`.
+ */
+function useM88OnlineWrite<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+  prefixes: (s: KeyScope) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (isOffline()) throw new Error("Connect to save");
+      try {
+        const result = await client.send("POST", path(input), body(input), schema, {
+          headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+        });
+        await Promise.all(prefixes(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
+        return result;
+      } catch (error) {
+        if (error instanceof ApiRequestError && error.offline) {
+          throw new Error("Connect to save");
+        }
+        throw error;
+      }
+    },
+  });
+}
+
+export function useStartStatutoryReturnRun() {
+  return useM88OnlineWrite<StatutoryReturnRunInput, StatutoryReturnRun>(
+    () => "/statutory-return-runs",
+    (input) => input,
+    StatutoryReturnRunSchema,
+    runWritePrefixes,
+  );
+}
+
+export function useValidateStatutoryReturnRun() {
+  return useM88OnlineWrite<{ runId: string }, StatutoryReturnRun>(
+    ({ runId }) => `/statutory-return-runs/${enc(runId)}/validate`,
+    noBody,
+    StatutoryReturnRunSchema,
+    runWritePrefixes,
+  );
+}
+
+export function useSubmitStatutoryReturnRun() {
+  return useM88OnlineWrite<
+    { runId: string; input: StatutoryReturnSubmitInput },
+    StatutoryReturnRun
+  >(
+    ({ runId }) => `/statutory-return-runs/${enc(runId)}/submit`,
+    ({ input }) => input,
+    StatutoryReturnRunSchema,
+    runWritePrefixes,
+  );
+}
+
+export function useRecordStatutoryReturnOutcome() {
+  return useM88OnlineWrite<
+    { runId: string; input: StatutoryReturnOutcomeInput },
+    StatutoryReturnRun
+  >(
+    ({ runId }) => `/statutory-return-runs/${enc(runId)}/outcome`,
+    ({ input }) => input,
+    StatutoryReturnRunSchema,
+    runWritePrefixes,
+  );
+}
+
+export function useSetArchiveLegalHold() {
+  return useM88OnlineWrite<{ recordId: string; input: ArchiveLegalHoldInput }, ArchiveRecord>(
+    ({ recordId }) => `/archive-records/${enc(recordId)}/legal-hold`,
+    ({ input }) => input,
+    ArchiveRecordSchema,
+    archiveWritePrefixes,
   );
 }

@@ -215,3 +215,34 @@ export const StatutoryReturnIssueSchema = z
     },
   );
 export type StatutoryReturnIssue = z.infer<typeof StatutoryReturnIssueSchema>;
+
+/** Input for starting a draft statutory return run (M88, NEX-429). */
+export const StatutoryReturnRunInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  packId: IdSchema,
+  institutionId: IdSchema,
+  periodLabel: z.string().trim().min(1).max(40),
+});
+export type StatutoryReturnRunInput = z.infer<typeof StatutoryReturnRunInputSchema>;
+
+/**
+ * Input for recording that a person submitted a ready statutory return to the authority (M88, A-4, NEX-429).
+ */
+export const StatutoryReturnSubmitInputSchema = z.strictObject({
+  authorityReference: z.string().trim().min(1).max(100).nullable(),
+});
+export type StatutoryReturnSubmitInput = z.infer<typeof StatutoryReturnSubmitInputSchema>;
+
+/**
+ * Input for recording the authority's outcome on a submitted statutory return (M88, D140 rule 5, NEX-429).
+ */
+export const StatutoryReturnOutcomeInputSchema = z
+  .strictObject({
+    outcome: z.enum(["accepted", "rejected"]),
+    rejectionNote: z.string().trim().min(1).max(1000).nullable(),
+  })
+  .refine((input) => (input.rejectionNote !== null) === (input.outcome === "rejected"), {
+    message: "rejectionNote is set iff outcome is rejected",
+    path: ["rejectionNote"],
+  });
+export type StatutoryReturnOutcomeInput = z.infer<typeof StatutoryReturnOutcomeInputSchema>;
