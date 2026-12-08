@@ -9,9 +9,24 @@ import {
   PolicySchema,
   PolicyVersionSchema,
   pageSchema,
+  type GovernanceAiSummaryDecisionInput,
+  type GovernanceMeeting,
+  type GovernanceMeetingCancelInput,
+  type GovernanceMeetingInput,
+  type GovernanceMinutes,
+  type GovernanceMinutesAiSummary,
+  type GovernanceResolution,
+  type GovernanceResolutionInput,
+  type PolicyAcknowledgement,
+  type PolicyAcknowledgementInput,
+  type PolicyVersion,
+  type PolicyVersionApproveInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { ApiRequestError, type Parser } from "../client";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const GovernanceBodyPage = pageSchema(GovernanceBodySchema);
@@ -111,4 +126,157 @@ export function usePolicyAcknowledgements(policyVersionId: string | null = null)
     (s) => queryKeys.m90.policyAcknowledgements(s, policyVersionId),
     (c, signal) => c.get("/policy-acknowledgements", PolicyAcknowledgementPage, query, { signal }),
   );
+}
+
+const enc = encodeURIComponent;
+const noBody = () => undefined;
+
+const meetingPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m90.governanceMeetings(s, null).slice(0, -2),
+];
+const resolutionPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m90.governanceResolutions(s, null).slice(0, -1),
+];
+const minutesPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m90.governanceMinutes(s, null).slice(0, -2),
+];
+const aiSummaryPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m90.governanceMinutesAiSummaries(s, null).slice(0, -1),
+];
+const policyVersionPrefixes = (s: KeyScope): readonly QueryKey[] => [
+  queryKeys.m90.policyVersions(s, null).slice(0, -1),
+  queryKeys.m90.policies(s).slice(0, -1),
+];
+
+function isOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * M90 online-only writes (L1, D140): governance and policy-manage writes never enter the outbox.
+ * Fails with "Connect to save" when offline and sends a fresh `Idempotency-Key` per call.
+ */
+function useM90OnlineWrite<Input, Result>(
+  path: (input: Input) => string,
+  body: (input: Input) => unknown,
+  schema: Parser<Result>,
+  prefixes: (s: KeyScope) => readonly QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (input: Input) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (isOffline()) throw new Error("Connect to save");
+      try {
+        const result = await client.send("POST", path(input), body(input), schema, {
+          headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+        });
+        await Promise.all(prefixes(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
+        return result;
+      } catch (error) {
+        if (error instanceof ApiRequestError && error.offline) {
+          throw new Error("Connect to save");
+        }
+        throw error;
+      }
+    },
+  });
+}
+
+export function useScheduleGovernanceMeeting() {
+  return useM90OnlineWrite<GovernanceMeetingInput, GovernanceMeeting>(
+    () => "/governance-meetings",
+    (input) => input,
+    GovernanceMeetingSchema,
+    meetingPrefixes,
+  );
+}
+
+export function useHoldGovernanceMeeting() {
+  return useM90OnlineWrite<{ meetingId: string }, GovernanceMeeting>(
+    ({ meetingId }) => `/governance-meetings/${enc(meetingId)}/hold`,
+    noBody,
+    GovernanceMeetingSchema,
+    meetingPrefixes,
+  );
+}
+
+export function useCancelGovernanceMeeting() {
+  return useM90OnlineWrite<
+    { meetingId: string; input: GovernanceMeetingCancelInput },
+    GovernanceMeeting
+  >(
+    ({ meetingId }) => `/governance-meetings/${enc(meetingId)}/cancel`,
+    ({ input }) => input,
+    GovernanceMeetingSchema,
+    meetingPrefixes,
+  );
+}
+
+export function useRecordGovernanceResolution() {
+  return useM90OnlineWrite<GovernanceResolutionInput, GovernanceResolution>(
+    () => "/governance-resolutions",
+    (input) => input,
+    GovernanceResolutionSchema,
+    resolutionPrefixes,
+  );
+}
+
+export function useApproveGovernanceMinutes() {
+  return useM90OnlineWrite<{ minutesId: string }, GovernanceMinutes>(
+    ({ minutesId }) => `/governance-minutes/${enc(minutesId)}/approve`,
+    noBody,
+    GovernanceMinutesSchema,
+    minutesPrefixes,
+  );
+}
+
+export function useDecideGovernanceAiSummary() {
+  return useM90OnlineWrite<
+    { summaryId: string; input: GovernanceAiSummaryDecisionInput },
+    GovernanceMinutesAiSummary
+  >(
+    ({ summaryId }) => `/governance-minutes-ai-summaries/${enc(summaryId)}/decision`,
+    ({ input }) => input,
+    GovernanceMinutesAiSummarySchema,
+    aiSummaryPrefixes,
+  );
+}
+
+export function useApprovePolicyVersion() {
+  return useM90OnlineWrite<{ versionId: string; input: PolicyVersionApproveInput }, PolicyVersion>(
+    ({ versionId }) => `/policy-versions/${enc(versionId)}/approve`,
+    ({ input }) => input,
+    PolicyVersionSchema,
+    policyVersionPrefixes,
+  );
+}
+
+/** Acknowledges an approved policy version for oneself; queued in L2 outbox when offline (V-2). */
+export function useAcknowledgePolicy() {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+  return useOutboxMutation<PolicyAcknowledgementInput, PolicyAcknowledgement>({
+    moduleId: "M90",
+    operation: "policy.acknowledge",
+    mergeRule: "append-only",
+    send: async (api, input, idempotencyKey) => {
+      const ack = await api.send(
+        "POST",
+        "/policy-acknowledgements",
+        input,
+        PolicyAcknowledgementSchema,
+        { headers: idempotencyHeaders(idempotencyKey) },
+      );
+      if (scope) {
+        await qc.invalidateQueries({
+          queryKey: queryKeys.m90.policyAcknowledgements(scope, null).slice(0, -1),
+        });
+      }
+      return ack;
+    },
+  });
 }

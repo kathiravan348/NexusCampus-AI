@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import {
+  GovernanceAiSummaryDecisionInputSchema,
   GovernanceBodySchema,
+  GovernanceMeetingCancelInputSchema,
+  GovernanceMeetingInputSchema,
   GovernanceMeetingSchema,
   GovernanceMinutesAiSummarySchema,
   GovernanceMinutesSchema,
+  GovernanceResolutionInputSchema,
   GovernanceResolutionSchema,
 } from "./governance";
 
@@ -285,5 +289,85 @@ describe("GovernanceMinutesAiSummarySchema", () => {
         decidedAt: "2026-09-15T08:59:59Z",
       },
     ]);
+  });
+});
+
+describe("M90 governance write input schemas", () => {
+  const clientId = "550e8400-e29b-41d4-a716-446655440000";
+  const meetingInput = {
+    clientId,
+    bodyId: baseMeeting.bodyId,
+    title: baseMeeting.title,
+    startsAt: baseMeeting.startsAt,
+    endsAt: baseMeeting.endsAt,
+    location: baseMeeting.location,
+    agenda: baseMeeting.agenda,
+  };
+  const resolutionInput = {
+    clientId,
+    meetingId: baseResolution.meetingId,
+    agendaOrder: baseResolution.agendaOrder,
+    number: baseResolution.number,
+    text: baseResolution.text,
+    votesFor: baseResolution.votesFor,
+    votesAgainst: baseResolution.votesAgainst,
+    abstentions: baseResolution.abstentions,
+    outcome: baseResolution.outcome,
+  };
+
+  it("validates GovernanceMeetingInputSchema and GovernanceMeetingCancelInputSchema", () => {
+    expectOk(GovernanceMeetingInputSchema, [
+      meetingInput,
+      { ...meetingInput, location: null, endsAt: "2026-09-20T21:00:00Z" },
+    ]);
+    expectFail(GovernanceMeetingInputSchema, [
+      { ...meetingInput, extra: 1 },
+      { ...meetingInput, clientId: "not-a-uuid" },
+      { ...meetingInput, endsAt: meetingInput.startsAt },
+      { ...meetingInput, endsAt: "2026-09-20T21:00:00.001Z" },
+      { ...meetingInput, agenda: [] },
+      { ...meetingInput, agenda: [{ ...baseMeeting.agenda[0], order: 2 }] },
+    ]);
+    expectOk(GovernanceMeetingCancelInputSchema, [{ cancelReason: "Quorum unavailable" }]);
+    expectFail(GovernanceMeetingCancelInputSchema, [
+      { cancelReason: "   " },
+      { cancelReason: "a".repeat(301) },
+      { cancelReason: "Moved", extra: 1 },
+    ]);
+  });
+
+  it("validates GovernanceResolutionInputSchema and GovernanceAiSummaryDecisionInputSchema", () => {
+    expectOk(GovernanceResolutionInputSchema, [
+      resolutionInput,
+      { ...resolutionInput, votesFor: 2, votesAgainst: 2, outcome: "rejected" },
+      { ...resolutionInput, votesFor: 0, votesAgainst: 0, abstentions: 0, outcome: "deferred" },
+    ]);
+    expectFail(GovernanceResolutionInputSchema, [
+      { ...resolutionInput, extra: 1 },
+      { ...resolutionInput, clientId: "bad" },
+      { ...resolutionInput, number: "bad-num" },
+      { ...resolutionInput, votesFor: 1, votesAgainst: 1, outcome: "passed" },
+      { ...resolutionInput, votesFor: 3, votesAgainst: 1, outcome: "rejected" },
+    ]);
+
+    expectOk(GovernanceAiSummaryDecisionInputSchema, [
+      { decision: "accepted", editedSummary: null },
+      { decision: "rejected", editedSummary: null },
+      { decision: "edited", editedSummary: "Revised board minutes summary." },
+    ]);
+    expectFail(GovernanceAiSummaryDecisionInputSchema, [
+      { decision: "pending", editedSummary: null },
+      { decision: "edited", editedSummary: null },
+      { decision: "edited", editedSummary: "   " },
+      { decision: "accepted", editedSummary: "Not allowed when accepted" },
+      { decision: "rejected", editedSummary: "Not allowed when rejected" },
+      { decision: "accepted", editedSummary: null, extra: 1 },
+    ]);
+    const missing = GovernanceAiSummaryDecisionInputSchema.safeParse({
+      decision: "edited",
+      editedSummary: null,
+    });
+    expect(missing.success).toBe(false);
+    if (!missing.success) expect(missing.error.issues[0]?.path).toEqual(["editedSummary"]);
   });
 });

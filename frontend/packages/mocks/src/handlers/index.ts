@@ -78,6 +78,8 @@ import { m88WriteHandlers } from "./m88-writes";
 import { m88Handlers } from "./m88";
 import { m89WriteHandlers } from "./m89-writes";
 import { m89Handlers } from "./m89";
+import { m90PolicyWriteHandlers } from "./m90-policy-writes";
+import { m90WriteHandlers } from "./m90-writes";
 import { m90Handlers } from "./m90";
 import { m91Handlers, m91StorageHandlers } from "./m91";
 
@@ -170,6 +172,8 @@ export const handlers: HttpHandler[] = [
   ...m88Handlers,
   ...m89WriteHandlers,
   ...m89Handlers,
+  ...m90WriteHandlers,
+  ...m90PolicyWriteHandlers,
   ...m90Handlers,
   ...m91Handlers,
   ...m91StorageHandlers,
