@@ -16551,6 +16551,510 @@
     "message": "Record stock counts",
     "description": "Permission description: Record counted quantities during a stocktake."
   },
+  "m57.nav.title": {
+    "message": "Inventory & assets",
+    "description": "Navigation and page title for the inventory and assets module (M57)."
+  },
+  "m57.nav.summary": {
+    "message": "View stores, stock levels, movements, assets, counts and audits.",
+    "description": "Home tile one-line summary for the inventory and assets module (M57)."
+  },
+  "m57.page.intro": {
+    "message": "Stores, stock levels, recent movements, the asset register, stock counts and asset audits.",
+    "description": "Introductory sentence under the Inventory & assets page heading."
+  },
+  "m57.page.tabs": {
+    "message": "Inventory & assets sections",
+    "description": "Accessible label for the tabs on the Inventory & assets screen."
+  },
+  "m57.tab.stock": {
+    "message": "Stock",
+    "description": "Tab label for stock levels, movements and reorder suggestions."
+  },
+  "m57.tab.assets": {
+    "message": "Assets",
+    "description": "Tab label for the asset register and depreciation."
+  },
+  "m57.tab.counts": {
+    "message": "Counts & audits",
+    "description": "Tab label for stock counts and asset audits."
+  },
+  "m57.offline.note": {
+    "message": "You are offline. Previously loaded information is available where saved.",
+    "description": "Status note shown above the tabs when viewing Inventory & assets offline."
+  },
+  "m57.details.view": {
+    "message": "View details",
+    "description": "Button label to expand a detail panel on an asset, stock count or asset audit."
+  },
+  "m57.details.hide": {
+    "message": "Hide details",
+    "description": "Button label to collapse an expanded detail panel."
+  },
+  "m57.store.label": {
+    "message": "Store",
+    "description": "Label for the store filter dropdown on Inventory & assets."
+  },
+  "m57.store.all": {
+    "message": "All stores",
+    "description": "Default first option in the store filter dropdown to show all stores."
+  },
+  "m57.store.empty": {
+    "message": "No stores found.",
+    "description": "Empty state shown when no inventory stores exist for the tenant."
+  },
+  "m57.stock.levelsTitle": {
+    "message": "Stock levels",
+    "description": "Section heading for stock item levels per store."
+  },
+  "m57.stock.levelsEmpty": {
+    "message": "No stock levels found for this store.",
+    "description": "Empty state when no stock level rows exist for the chosen store filter."
+  },
+  "m57.stock.sku": {
+    "message": "SKU: {sku}",
+    "description": "Stock item SKU code shown on a stock level card."
+  },
+  "m57.stock.store": {
+    "message": "Store: {name}",
+    "description": "Store name shown on a stock level, movement or reorder suggestion card."
+  },
+  "m57.stock.onHand": {
+    "message": "On hand: {quantity} {unit}",
+    "description": "Current on-hand stock quantity with unit."
+  },
+  "m57.stock.onHandPlain": {
+    "message": "On hand: {quantity}",
+    "description": "Current on-hand stock quantity when the item unit is unavailable."
+  },
+  "m57.stock.reorderLevel": {
+    "message": "Reorder level: {quantity} {unit}",
+    "description": "Minimum stock threshold at which reordering is recommended."
+  },
+  "m57.stock.belowReorder": {
+    "message": "Below reorder level",
+    "description": "Warning badge shown when on-hand quantity is below the reorder level."
+  },
+  "m57.stock.unknownItem": {
+    "message": "Stock item",
+    "description": "Fallback name when a referenced stock item is not in the loaded list."
+  },
+  "m57.stock.unknownStore": {
+    "message": "Store",
+    "description": "Fallback name when a referenced store is not in the loaded list."
+  },
+  "m57.unit.each": {
+    "message": "each",
+    "description": "Stock item unit: individual item."
+  },
+  "m57.unit.box": {
+    "message": "box",
+    "description": "Stock item unit: box."
+  },
+  "m57.unit.pack": {
+    "message": "pack",
+    "description": "Stock item unit: pack."
+  },
+  "m57.unit.kg": {
+    "message": "kg",
+    "description": "Stock item unit: kilogram."
+  },
+  "m57.unit.litre": {
+    "message": "litre",
+    "description": "Stock item unit: litre."
+  },
+  "m57.unit.metre": {
+    "message": "metre",
+    "description": "Stock item unit: metre."
+  },
+  "m57.unit.ream": {
+    "message": "ream",
+    "description": "Stock item unit: ream of paper."
+  },
+  "m57.stock.movementsTitle": {
+    "message": "Recent movements",
+    "description": "Section heading for recent stock movements."
+  },
+  "m57.stock.movementsEmpty": {
+    "message": "No stock movements recorded yet.",
+    "description": "Empty state when no stock movements match the chosen store."
+  },
+  "m57.stock.movementDate": {
+    "message": "Date: {date}",
+    "description": "Date and time when a stock movement occurred."
+  },
+  "m57.stock.movementQuantity": {
+    "message": "Quantity: {quantity} {unit}",
+    "description": "Quantity and unit of a stock movement."
+  },
+  "m57.stock.movementQuantityPlain": {
+    "message": "Quantity: {quantity}",
+    "description": "Quantity of a stock movement when unit is unavailable."
+  },
+  "m57.stock.counterpartStore": {
+    "message": "Counterpart store: {name}",
+    "description": "Other store involved in a stock transfer movement."
+  },
+  "m57.stock.reason": {
+    "message": "Reason: {reason}",
+    "description": "Reason recorded on a stock adjustment or count correction movement."
+  },
+  "m57.movementKind.receipt": {
+    "message": "Receipt",
+    "description": "Badge label for a stock receipt movement."
+  },
+  "m57.movementKind.issue": {
+    "message": "Issue",
+    "description": "Badge label for a stock issue movement."
+  },
+  "m57.movementKind.transferOut": {
+    "message": "Transfer out",
+    "description": "Badge label for stock transferred out to another store."
+  },
+  "m57.movementKind.transferIn": {
+    "message": "Transfer in",
+    "description": "Badge label for stock transferred in from another store."
+  },
+  "m57.movementKind.adjustment": {
+    "message": "Adjustment",
+    "description": "Badge label for a manual stock adjustment movement."
+  },
+  "m57.movementKind.countCorrection": {
+    "message": "Count correction",
+    "description": "Badge label for a stock correction created from an approved stock count."
+  },
+  "m57.reorder.title": {
+    "message": "Reorder suggestions",
+    "description": "Section heading for AI stock reorder suggestions shown to inventory managers."
+  },
+  "m57.reorder.empty": {
+    "message": "No reorder suggestions right now.",
+    "description": "Empty state when there are no reorder suggestions for the chosen store."
+  },
+  "m57.ai.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure label on every stock reorder suggestion."
+  },
+  "m57.ai.reasons": {
+    "message": "Reasons",
+    "description": "Heading for plain-language reasons supporting an AI reorder suggestion."
+  },
+  "m57.reorder.suggestedQuantity": {
+    "message": "Suggested quantity: {quantity} {unit}",
+    "description": "Suggested reorder quantity with stock item unit."
+  },
+  "m57.reorder.suggestedQuantityPlain": {
+    "message": "Suggested quantity: {quantity}",
+    "description": "Suggested reorder quantity when stock item unit is unavailable."
+  },
+  "m57.reorder.decidedQuantity": {
+    "message": "Decided quantity: {quantity} {unit}",
+    "description": "Human-edited reorder quantity with stock item unit."
+  },
+  "m57.reorder.decidedQuantityPlain": {
+    "message": "Decided quantity: {quantity}",
+    "description": "Human-edited reorder quantity when stock item unit is unavailable."
+  },
+  "m57.reorder.decision.pending": {
+    "message": "Decision pending",
+    "description": "Reorder suggestion decision status when no person has decided yet."
+  },
+  "m57.reorder.decision.accepted": {
+    "message": "Accepted",
+    "description": "Reorder suggestion decision status when accepted by a person."
+  },
+  "m57.reorder.decision.edited": {
+    "message": "Edited",
+    "description": "Reorder suggestion decision status when edited by a person."
+  },
+  "m57.reorder.decision.rejected": {
+    "message": "Rejected",
+    "description": "Reorder suggestion decision status when rejected by a person."
+  },
+  "m57.assets.title": {
+    "message": "Asset register",
+    "description": "Section heading for the institution asset register."
+  },
+  "m57.assets.empty": {
+    "message": "No assets registered yet.",
+    "description": "Empty state when the tenant has no registered assets."
+  },
+  "m57.assets.tag": {
+    "message": "Tag: {tag}",
+    "description": "Asset tag code shown on an asset card."
+  },
+  "m57.assets.location": {
+    "message": "Location: {location}",
+    "description": "Current location text of an asset."
+  },
+  "m57.assets.noLocation": {
+    "message": "No location recorded",
+    "description": "Fallback text when an asset has no recorded location."
+  },
+  "m57.assets.custodian": {
+    "message": "Custodian: {name}",
+    "description": "Staff custodian assigned to an asset."
+  },
+  "m57.assets.noCustodian": {
+    "message": "Unassigned",
+    "description": "Fallback text when an asset has no assigned custodian."
+  },
+  "m57.assets.purchasedOn": {
+    "message": "Purchased on: {date}",
+    "description": "Purchase date of an asset."
+  },
+  "m57.assets.cost": {
+    "message": "Purchase cost: {amount}",
+    "description": "Formatted purchase cost of an asset."
+  },
+  "m57.assets.detailsTitle": {
+    "message": "Asset details",
+    "description": "Subheading for an expanded asset detail panel."
+  },
+  "m57.assets.depreciationMethod": {
+    "message": "Depreciation method",
+    "description": "Label for an asset's depreciation method in the detail panel."
+  },
+  "m57.assets.usefulLife": {
+    "message": "Useful life",
+    "description": "Label for an asset's useful life in the detail panel."
+  },
+  "m57.assets.usefulLifeMonths": {
+    "message": "{months} months",
+    "description": "Useful life duration in months."
+  },
+  "m57.assets.residualValue": {
+    "message": "Residual value",
+    "description": "Label for an asset's residual value in the detail panel."
+  },
+  "m57.assets.disposedOn": {
+    "message": "Disposed on",
+    "description": "Label for the disposal date of a disposed asset."
+  },
+  "m57.assets.unknownAsset": {
+    "message": "Asset",
+    "description": "Fallback label when a referenced asset is not in the loaded list."
+  },
+  "m57.assetCategory.furniture": {
+    "message": "Furniture",
+    "description": "Asset category badge: furniture."
+  },
+  "m57.assetCategory.it": {
+    "message": "IT equipment",
+    "description": "Asset category badge: IT equipment."
+  },
+  "m57.assetCategory.lab": {
+    "message": "Laboratory",
+    "description": "Asset category badge: laboratory equipment."
+  },
+  "m57.assetCategory.vehicle": {
+    "message": "Vehicle",
+    "description": "Asset category badge: vehicle."
+  },
+  "m57.assetCategory.sports": {
+    "message": "Sports",
+    "description": "Asset category badge: sports equipment."
+  },
+  "m57.assetCategory.building": {
+    "message": "Building",
+    "description": "Asset category badge: building."
+  },
+  "m57.assetCategory.other": {
+    "message": "Other",
+    "description": "Asset category badge: other."
+  },
+  "m57.assetStatus.inUse": {
+    "message": "In use",
+    "description": "Asset status badge: currently in use."
+  },
+  "m57.assetStatus.inStore": {
+    "message": "In store",
+    "description": "Asset status badge: held in store."
+  },
+  "m57.assetStatus.underRepair": {
+    "message": "Under repair",
+    "description": "Asset status badge: currently under repair."
+  },
+  "m57.assetStatus.disposed": {
+    "message": "Disposed",
+    "description": "Asset status badge: disposed."
+  },
+  "m57.assetStatus.lost": {
+    "message": "Lost",
+    "description": "Asset status badge: lost."
+  },
+  "m57.depreciationMethod.straightLine": {
+    "message": "Straight line",
+    "description": "Asset depreciation method: straight-line depreciation."
+  },
+  "m57.depreciationMethod.none": {
+    "message": "None",
+    "description": "Asset depreciation method: no depreciation."
+  },
+  "m57.depreciation.title": {
+    "message": "Depreciation",
+    "description": "Subheading for asset depreciation rows shown to inventory managers."
+  },
+  "m57.depreciation.empty": {
+    "message": "No depreciation recorded for this asset.",
+    "description": "Empty state when an asset has no depreciation snapshots."
+  },
+  "m57.depreciation.asOf": {
+    "message": "As of {date}",
+    "description": "Effective calendar date of a depreciation snapshot."
+  },
+  "m57.depreciation.purchaseCost": {
+    "message": "Purchase cost",
+    "description": "Label for purchase cost in a depreciation row."
+  },
+  "m57.depreciation.residualValue": {
+    "message": "Residual value",
+    "description": "Label for residual value in a depreciation row."
+  },
+  "m57.depreciation.accumulated": {
+    "message": "Accumulated depreciation",
+    "description": "Label for accumulated depreciation in a depreciation row."
+  },
+  "m57.depreciation.bookValue": {
+    "message": "Book value",
+    "description": "Label for current book value in a depreciation row."
+  },
+  "m57.counts.title": {
+    "message": "Stock counts",
+    "description": "Section heading for stock count sessions."
+  },
+  "m57.counts.empty": {
+    "message": "No stock counts found for this store.",
+    "description": "Empty state when there are no stock counts for the chosen store."
+  },
+  "m57.counts.scheduledOn": {
+    "message": "Scheduled on: {date}",
+    "description": "Scheduled calendar date of a stock count."
+  },
+  "m57.counts.startedAt": {
+    "message": "Started: {date}",
+    "description": "Start date and time of a stock count."
+  },
+  "m57.counts.submittedAt": {
+    "message": "Submitted: {date}",
+    "description": "Submission date and time of a stock count."
+  },
+  "m57.counts.approvedAt": {
+    "message": "Approved: {date}",
+    "description": "Approval date and time of a stock count."
+  },
+  "m57.counts.linesTitle": {
+    "message": "Count lines",
+    "description": "Subheading for stock count line items inside a count detail panel."
+  },
+  "m57.counts.linesEmpty": {
+    "message": "No items counted in this session yet.",
+    "description": "Empty state when a stock count has no recorded lines."
+  },
+  "m57.counts.expected": {
+    "message": "Expected: {quantity}",
+    "description": "Expected quantity on a stock count line."
+  },
+  "m57.counts.counted": {
+    "message": "Counted: {quantity}",
+    "description": "Counted quantity on a stock count line."
+  },
+  "m57.counts.variance": {
+    "message": "Variance: {quantity}",
+    "description": "Difference between counted and expected quantity on a stock count line."
+  },
+  "m57.counts.note": {
+    "message": "Note: {note}",
+    "description": "Note explaining variance on a stock count line."
+  },
+  "m57.counts.countedAt": {
+    "message": "Counted at: {date}",
+    "description": "Timestamp when a stock count line was recorded."
+  },
+  "m57.countStatus.planned": {
+    "message": "Planned",
+    "description": "Stock count status badge: planned."
+  },
+  "m57.countStatus.counting": {
+    "message": "Counting",
+    "description": "Stock count status badge: counting in progress."
+  },
+  "m57.countStatus.submitted": {
+    "message": "Submitted",
+    "description": "Stock count status badge: submitted for approval."
+  },
+  "m57.countStatus.approved": {
+    "message": "Approved",
+    "description": "Stock count status badge: approved."
+  },
+  "m57.countStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "Stock count status badge: cancelled."
+  },
+  "m57.audits.title": {
+    "message": "Asset audits",
+    "description": "Section heading for asset audit sessions."
+  },
+  "m57.audits.empty": {
+    "message": "No asset audits recorded yet.",
+    "description": "Empty state when the tenant has no asset audits."
+  },
+  "m57.audits.heading": {
+    "message": "Audit started {date}",
+    "description": "Heading for an asset audit card using its start date."
+  },
+  "m57.audits.closedOn": {
+    "message": "Closed on: {date}",
+    "description": "Closing date of a closed asset audit."
+  },
+  "m57.audits.linesTitle": {
+    "message": "Audit lines",
+    "description": "Subheading for checked assets inside an asset audit detail panel."
+  },
+  "m57.audits.linesEmpty": {
+    "message": "No assets checked in this audit yet.",
+    "description": "Empty state when an asset audit has no checked asset lines."
+  },
+  "m57.audits.assetLabel": {
+    "message": "{tag} — {name}",
+    "description": "Asset tag and name shown on an asset audit line."
+  },
+  "m57.audits.foundLocation": {
+    "message": "Found at: {location}",
+    "description": "Location where a moved asset was found during an audit."
+  },
+  "m57.audits.note": {
+    "message": "Note: {note}",
+    "description": "Note recorded on an asset audit line."
+  },
+  "m57.audits.checkedAt": {
+    "message": "Checked: {date}",
+    "description": "Timestamp when an asset was checked during an audit."
+  },
+  "m57.auditStatus.open": {
+    "message": "Open",
+    "description": "Asset audit status badge: open."
+  },
+  "m57.auditStatus.closed": {
+    "message": "Closed",
+    "description": "Asset audit status badge: closed."
+  },
+  "m57.auditResult.found": {
+    "message": "Found",
+    "description": "Asset audit line result badge: found in expected location."
+  },
+  "m57.auditResult.missing": {
+    "message": "Missing",
+    "description": "Asset audit line result badge: missing."
+  },
+  "m57.auditResult.damaged": {
+    "message": "Damaged",
+    "description": "Asset audit line result badge: damaged."
+  },
+  "m57.auditResult.moved": {
+    "message": "Moved",
+    "description": "Asset audit line result badge: moved to another location."
+  },
   "m58.permission.procurementRead": {
     "message": "View procurement records",
     "description": "Permission description: View purchase requisitions, quotes and purchase orders."

@@ -1245,3 +1245,26 @@ Paths are relative to `/api/v1` and require an enabled M50 entitlement. Lists ac
 All records are tenant-scoped. Managers with `m50.appraisal.manage` can read all tenant goals, observations, reviews and certifications on the corresponding read routes. Other appraisal readers can see only goals and reviews for their own employment and certifications for their own staff profile. They can read observations they authored and shared or acknowledged observations about them. Cycles and the separately permissioned course catalogue are tenant-wide.
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID or detail ID, an out-of-scope employment or profile filter, or an out-of-scope observation or review detail returns `404`.
+
+## Inventory & assets (M57) — mock (NEX-369)
+
+Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /inventory-stores` | `m57.inventory.read` | `200 Page<InventoryStore>` with store names, codes, custodian links and active status. |
+| `GET /stock-items` | `m57.inventory.read` | `200 Page<StockItem>` with SKUs, names, units, reorder levels, reorder quantities and unit costs. |
+| `GET /stock-movements` | `m57.inventory.read` | Optional `storeId` and `stockItemId` → `200 Page<StockMovement>` with kind, quantity, counterpart store, recipient, reason and occurrence timestamp. |
+| `GET /stock-levels` | `m57.inventory.read` | Optional `storeId` → `200 Page<StockLevel>` with computed on-hand quantities and `belowReorder` flags per store and item. |
+| `GET /assets` | `m57.inventory.read` | `200 Page<Asset>` with tags, names, categories, locations, custodians, purchase dates, costs, depreciation settings and status. |
+| `GET /assets/:id` | `m57.inventory.read` | `200 Asset` for a single tenant-scoped asset. |
+| `GET /stock-counts` | `m57.inventory.read` | Optional `storeId` → `200 Page<StockCount>` with store links, scheduled dates, workflow timestamps and status. |
+| `GET /stock-count-lines` | `m57.inventory.read` | Optional `stockCountId` → `200 Page<StockCountLine>` with expected, counted and variance quantities, notes and timestamps. |
+| `GET /asset-audits` | `m57.inventory.read` | `200 Page<AssetAudit>` with start dates, close dates and status. |
+| `GET /asset-audit-lines` | `m57.inventory.read` | Optional `assetAuditId` → `200 Page<AssetAuditLine>` with asset links, audit results, moved locations, notes and check timestamps. |
+| `GET /asset-depreciations` | `m57.inventory.manage` | Optional `assetId` → `200 Page<AssetDepreciation>` with `asOf` dates, purchase cost, residual value, accumulated depreciation and book value. |
+| `GET /stock-reorder-suggestions` | `m57.inventory.manage` | Optional `storeId` → `200 Page<StockReorderSuggestion>` with AI-generated suggested quantities, plain-language reasons and human decision status. |
+
+All records are tenant-scoped. Standard inventory read routes require `m57.inventory.read` (READ); depreciation snapshots (`GET /asset-depreciations`) and AI reorder suggestions (`GET /stock-reorder-suggestions`) require `m57.inventory.manage` (MANAGE).
+
+Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID (`storeId`, `stockItemId`, `assetId`, `stockCountId`, `assetAuditId`) or detail ID (`/assets/:id`) returns `404`.
