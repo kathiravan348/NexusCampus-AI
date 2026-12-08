@@ -687,6 +687,18 @@ Open **Scholarships & aid** and choose **Applications**. Learners and guardians 
 
 Previously loaded information is available offline. Application submissions and all other changes show **Connect to save** while offline.
 
+## Archive & statutory returns
+
+Open **Archive & statutory returns**. The menu requires archive read access and the institution must have this module enabled.
+
+- In **Archive**, read each record’s kind, subject type, source module, retention state and retention date. Choose **View details** to see **Versions** with the reason, size, media type and recording date.
+- Archive managers can choose **Place legal hold**, enter a **Legal hold note** and choose **Confirm**. A hold prevents the retention process from purging the record. Choose **Lift legal hold** and **Confirm** to let the retention policy apply again. A **Crypto-shredded** record shows its state and has no hold controls.
+- Staff with permission to manage returns can open **Statutory returns**. In **Return packs**, review the authority, eligible institution types and effective dates. Choose **Start a run**, select the **Institution** and an effective **Return pack**, enter the **Reporting period** and choose **Create draft**.
+- In **Return runs**, choose **View details** and **Validate** to see **Validation issues**. A run with errors shows **Needs fixes**. A run without errors shows **Ready**.
+- After you submit a ready return to the authority yourself, choose **Record submission**, add the **Authority reference (optional)** and choose **Confirm**. The app sends nothing to the authority. When you receive a decision, choose **Record outcome**, select **Accepted** or **Rejected**, and choose **Confirm**. For a rejection, enter a **Rejection note**. Submitted returns have no edit controls.
+
+Previously loaded information is available offline. All return and legal hold changes show **Connect to save** while offline. The archive shows version information without providing file uploads or downloads.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

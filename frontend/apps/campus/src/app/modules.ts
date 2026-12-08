@@ -2,6 +2,7 @@ import type { ModuleId, RoleProfileKind } from "@nexus/contracts";
 import type { MessageKey } from "@nexus/i18n";
 import {
   Activity,
+  Archive,
   Award,
   Baby,
   BadgeCheck,
@@ -686,6 +687,16 @@ export const MODULES: readonly ModuleEntry[] = [
     audience: { kinds: ["guardian", "learner"], notStaff: true },
     offlineLevel: "L1",
     load: () => import("../modules/m87/AidPage"),
+  },
+  {
+    moduleId: "M88",
+    path: "operations/archive",
+    navKey: "m88.nav.title",
+    summaryKey: "m88.nav.summary",
+    icon: Archive,
+    permission: "m88.archive.read",
+    offlineLevel: "L1",
+    load: () => import("../modules/m88/ArchivePage"),
   },
   {
     moduleId: "M83",

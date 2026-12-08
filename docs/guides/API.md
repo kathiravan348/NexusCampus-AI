@@ -1409,3 +1409,26 @@ Paths are relative to `/api/v1`. All endpoints are tenant-scoped and require the
 READ, APPLY and MANAGE refer to `m87.aid.read`, `m87.application.submit` and `m87.aid.manage`. For application reads, MANAGE can see applications across the tenant. Other viewers can see applications for themselves as learners or for learners linked to them as guardians. Apply, submit and withdraw always use own-learner scope. Application and match decisions require an active staff profile.
 
 All writes require a connection and an `Idempotency-Key` header. A successful response is replayed for the same tenant, viewer, path and key. A missing or invalid session returns `401`. A disabled module, missing permission or missing active staff profile for a decision returns `403`. An unknown or out-of-scope record or filter returns `404`. A duplicate active application, invalid transition or repeat decision on a decided match returns `409`. Invalid inputs, including a missing idempotency key, an ineligible learner, a closed programme or an omitted rejection note, return `422`.
+
+## Archive & statutory returns (M88) — mock (NEX-412, NEX-429)
+
+Paths are relative to `/api/v1`. All endpoints require the M88 entitlement. Return packs are global and records, runs, issues and versions are tenant-scoped. List endpoints accept `page` and `pageSize` and return the standard page envelope.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `GET /statutory-return-packs` | RETURN MANAGE | `200 Page<StatutoryReturnPack>` with effective dates and eligible institution types. |
+| `GET /statutory-return-runs` | RETURN MANAGE | Optional `packId`. Returns `200 Page<StatutoryReturnRun>`. |
+| `GET /statutory-return-runs/:id` | RETURN MANAGE | `200 StatutoryReturnRun`. |
+| `GET /statutory-return-issues` | RETURN MANAGE | Optional `runId`. Returns `200 Page<StatutoryReturnIssue>`. |
+| `GET /archive-records` | ARCHIVE READ or ARCHIVE MANAGE | `200 Page<ArchiveRecord>`. |
+| `GET /archive-records/:id` | ARCHIVE READ or ARCHIVE MANAGE | `200 ArchiveRecord`. |
+| `GET /archive-record-versions` | ARCHIVE READ or ARCHIVE MANAGE | Optional `recordId`. Returns `200 Page<ArchiveRecordVersion>` with opaque file IDs. |
+| `POST /statutory-return-runs` | RETURN MANAGE | `StatutoryReturnRunInput` includes a client UUID, pack, institution and 1–40 character period. Returns `201 StatutoryReturnRun` in draft or `200` for a successful start already recorded with this viewer’s client UUID. |
+| `POST /statutory-return-runs/:id/validate` | RETURN MANAGE | Empty body. Checks unresolved issues on a draft or run that needs fixes. Returns `200 StatutoryReturnRun` with counts and status `needs_fixes` or `ready`. |
+| `POST /statutory-return-runs/:id/submit` | RETURN MANAGE | `StatutoryReturnSubmitInput` records that a person submitted a ready run, with a nullable 1–100 character authority reference. Returns `200 StatutoryReturnRun`. No outbound submission is made. |
+| `POST /statutory-return-runs/:id/outcome` | RETURN MANAGE | `StatutoryReturnOutcomeInput` records acceptance or rejection of a submitted run. Rejection requires a 1–1000 character note. Returns `200 StatutoryReturnRun`. |
+| `POST /archive-records/:id/legal-hold` | ARCHIVE MANAGE | `ArchiveLegalHoldInput` sets or lifts a hold. Setting a hold requires a 1–300 character note. Lifting a hold takes a null note. Returns `200 ArchiveRecord`. |
+
+ARCHIVE READ, ARCHIVE MANAGE and RETURN MANAGE refer to `m88.archive.read`, `m88.archive.manage` and `m88.return.manage`. Starting a run and recording submission also require an active staff profile. A start uses a pack effective on the tenant’s current date and a tenant institution of an eligible type.
+
+Writes are online only and require an `Idempotency-Key`. A successful response is replayed for the same tenant, viewer, path and key. A missing or invalid session returns `401`. A disabled module, missing permission or required active staff profile returns `403`. Unknown or out-of-scope records or filters return `404`. A duplicate non-rejected run for the same pack, institution and period, an invalid status transition, a repeated hold state or a hold change on a crypto-shredded record returns `409`. Invalid input, including a missing idempotency key, an ineligible institution, an ineffective pack or a missing required note, returns `422`.

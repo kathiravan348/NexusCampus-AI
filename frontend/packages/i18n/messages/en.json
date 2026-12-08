@@ -19119,6 +19119,398 @@
     "message": "Manage statutory returns",
     "description": "Permission description: Prepare and manage statutory reports for regulators."
   },
+  "m88.nav.title": {
+    "message": "Archive & statutory returns",
+    "description": "Module title and navigation item"
+  },
+  "m88.nav.summary": {
+    "message": "Review archived records and manage statutory returns.",
+    "description": "Navigation summary for the module"
+  },
+  "m88.page.intro": {
+    "message": "Review retention and version history in the digital archive. Use statutory return packs to prepare and track submissions.",
+    "description": "Introduction to the archive and statutory returns page"
+  },
+  "m88.page.offline": {
+    "message": "You can view previously loaded information while offline.",
+    "description": "Offline note above the tabs"
+  },
+  "m88.tab.returns": {
+    "message": "Statutory returns",
+    "description": "Tab for packs and return runs"
+  },
+  "m88.tab.archive": {
+    "message": "Archive",
+    "description": "Tab for archive records and versions"
+  },
+  "m88.detail.view": {
+    "message": "View details",
+    "description": "Expand a run or archive record"
+  },
+  "m88.detail.hide": {
+    "message": "Hide details",
+    "description": "Collapse a run or archive record"
+  },
+  "m88.pack.title": {
+    "message": "Return packs",
+    "description": "List heading for statutory return packs"
+  },
+  "m88.pack.demo": {
+    "message": "Demo pack",
+    "description": "Badge for a demonstration return pack"
+  },
+  "m88.pack.authority": {
+    "message": "Authority: {name}",
+    "description": "Name of the authority for this return pack"
+  },
+  "m88.pack.institutionTypes": {
+    "message": "Institution types",
+    "description": "Label above eligible institution types"
+  },
+  "m88.pack.effectiveFrom": {
+    "message": "Effective from {date}",
+    "description": "First effective date of the pack"
+  },
+  "m88.pack.effectiveTo": {
+    "message": "Effective through {date}",
+    "description": "Last effective date of the pack, inclusive"
+  },
+  "m88.run.title": {
+    "message": "Return runs",
+    "description": "List heading for statutory return runs"
+  },
+  "m88.run.counts": {
+    "message": "Errors: {errors} · Warnings: {warnings}",
+    "description": "Counts of validation errors and warnings on one run"
+  },
+  "m88.run.submittedAt": {
+    "message": "Submitted on {date}",
+    "description": "Recorded submission timestamp"
+  },
+  "m88.run.packUnavailable": {
+    "message": "Return pack unavailable",
+    "description": "Fallback name when a run’s pack is unavailable"
+  },
+  "m88.run.start": {
+    "message": "Start a run",
+    "description": "Trigger and dialog title to start a statutory return run"
+  },
+  "m88.run.startDescription": {
+    "message": "Choose an effective return pack for the institution and enter the reporting period.",
+    "description": "Instructions in the start-run dialog"
+  },
+  "m88.run.institution": {
+    "message": "Institution",
+    "description": "Institution field in the start-run dialog"
+  },
+  "m88.run.pack": {
+    "message": "Return pack",
+    "description": "Pack field in the start-run dialog"
+  },
+  "m88.run.period": {
+    "message": "Reporting period",
+    "description": "Period field in the start-run dialog"
+  },
+  "m88.run.periodValue": {
+    "message": "Reporting period: {period}",
+    "description": "Reporting period of a listed run"
+  },
+  "m88.run.periodError": {
+    "message": "Enter a reporting period of 1 to 40 characters.",
+    "description": "Validation error for an empty or long reporting period"
+  },
+  "m88.run.create": {
+    "message": "Create draft",
+    "description": "Submit button for starting a run"
+  },
+  "m88.run.validate": {
+    "message": "Validate",
+    "description": "Action to check a draft or a run that needs fixes"
+  },
+  "m88.run.submission": {
+    "message": "Record submission",
+    "description": "Trigger and dialog title for logging a submission by a person"
+  },
+  "m88.run.submissionDescription": {
+    "message": "Confirm that you submitted the return to the authority. The app sends nothing to the authority.",
+    "description": "Confirmation of a manual submission to an authority"
+  },
+  "m88.run.reference": {
+    "message": "Authority reference (optional)",
+    "description": "Optional authority reference field in the submission dialog"
+  },
+  "m88.run.referenceError": {
+    "message": "Enter an authority reference of at most 100 characters.",
+    "description": "Validation error for a long authority reference"
+  },
+  "m88.run.outcome": {
+    "message": "Record outcome",
+    "description": "Trigger and dialog title for recording the authority’s decision"
+  },
+  "m88.run.outcomeDescription": {
+    "message": "Record the decision received from the authority.",
+    "description": "Description of the outcome dialog"
+  },
+  "m88.run.outcomeChoice": {
+    "message": "Authority outcome",
+    "description": "Outcome field in the outcome dialog"
+  },
+  "m88.run.rejectionNote": {
+    "message": "Rejection note",
+    "description": "Required note field when a return is rejected"
+  },
+  "m88.run.rejectionError": {
+    "message": "Enter a rejection note of 1 to 1000 characters.",
+    "description": "Validation error for an empty or long rejection note"
+  },
+  "m88.run.status.draft": {
+    "message": "Draft",
+    "description": "Return run status"
+  },
+  "m88.run.status.validating": {
+    "message": "Validating",
+    "description": "Return run status while checks are in progress"
+  },
+  "m88.run.status.needsFixes": {
+    "message": "Needs fixes",
+    "description": "Return run status when validation found errors"
+  },
+  "m88.run.status.ready": {
+    "message": "Ready",
+    "description": "Return run status ready for manual submission"
+  },
+  "m88.run.status.submitted": {
+    "message": "Submitted",
+    "description": "Return run status after a person records submission"
+  },
+  "m88.run.status.accepted": {
+    "message": "Accepted",
+    "description": "Authority accepted the statutory return"
+  },
+  "m88.run.status.rejected": {
+    "message": "Rejected",
+    "description": "Authority rejected the statutory return"
+  },
+  "m88.issue.title": {
+    "message": "Validation issues",
+    "description": "Heading for return validation issues"
+  },
+  "m88.issue.empty": {
+    "message": "No validation issues",
+    "description": "Empty state for return validation issues"
+  },
+  "m88.issue.field": {
+    "message": "Field: {field}",
+    "description": "Technical field key of a return validation issue"
+  },
+  "m88.issue.record": {
+    "message": "Record type: {entity}",
+    "description": "Type of record involved in a validation issue"
+  },
+  "m88.issue.severity.error": {
+    "message": "Error",
+    "description": "Validation issue severity badge"
+  },
+  "m88.issue.severity.warning": {
+    "message": "Warning",
+    "description": "Validation issue severity badge"
+  },
+  "m88.issue.kind.missing": {
+    "message": "Missing value",
+    "description": "Validation issue for a missing value"
+  },
+  "m88.issue.kind.invalid": {
+    "message": "Invalid value",
+    "description": "Validation issue for an invalid value"
+  },
+  "m88.issue.kind.inconsistent": {
+    "message": "Inconsistent value",
+    "description": "Validation issue for an inconsistent value"
+  },
+  "m88.entity.kind.learner": {
+    "message": "Learner",
+    "description": "Learner entity in a return issue or archive record"
+  },
+  "m88.entity.kind.staff": {
+    "message": "Staff",
+    "description": "Staff entity in a return issue or archive record"
+  },
+  "m88.entity.kind.institution": {
+    "message": "Institution",
+    "description": "Institution entity in a return issue or archive record"
+  },
+  "m88.entity.kind.course": {
+    "message": "Course",
+    "description": "Course entity in a return issue or archive record"
+  },
+  "m88.entity.kind.other": {
+    "message": "Other",
+    "description": "Other entity in a return issue or archive record"
+  },
+  "m88.archive.title": {
+    "message": "Archive records",
+    "description": "Heading for the list of archived records"
+  },
+  "m88.archive.subject": {
+    "message": "Subject type: {entity}",
+    "description": "Type of entity the archive record concerns"
+  },
+  "m88.archive.source": {
+    "message": "Source module: {module}",
+    "description": "Originating module code of an archive record"
+  },
+  "m88.archive.retainUntil": {
+    "message": "Retain until {date}",
+    "description": "Date until which the record is retained"
+  },
+  "m88.archive.legalHold": {
+    "message": "Legal hold",
+    "description": "Badge for a record under legal hold"
+  },
+  "m88.archiveKind.label.transcript": {
+    "message": "Transcript",
+    "description": "Archived document kind"
+  },
+  "m88.archiveKind.label.certificate": {
+    "message": "Certificate",
+    "description": "Archived document kind"
+  },
+  "m88.archiveKind.label.register": {
+    "message": "Register",
+    "description": "Archived document kind"
+  },
+  "m88.archiveKind.label.statutoryReturn": {
+    "message": "Statutory return",
+    "description": "Archived document kind"
+  },
+  "m88.archiveKind.label.staffRecord": {
+    "message": "Staff record",
+    "description": "Archived document kind"
+  },
+  "m88.archiveKind.label.minutes": {
+    "message": "Minutes",
+    "description": "Archived meeting minutes document kind"
+  },
+  "m88.archiveKind.label.other": {
+    "message": "Other",
+    "description": "Other archived document kind"
+  },
+  "m88.retention.state.active": {
+    "message": "Active",
+    "description": "Active archive retention state badge"
+  },
+  "m88.retention.state.archived": {
+    "message": "Archived",
+    "description": "Archived retention state badge"
+  },
+  "m88.retention.state.cryptoShredded": {
+    "message": "Crypto-shredded",
+    "description": "Retention state for records whose encryption key has been destroyed"
+  },
+  "m88.version.title": {
+    "message": "Versions",
+    "description": "Heading for an archive record’s version history"
+  },
+  "m88.version.number": {
+    "message": "Version {version}",
+    "description": "Heading for one version of an archive record"
+  },
+  "m88.version.size": {
+    "message": "Size: {size} bytes",
+    "description": "File size for a version, in bytes"
+  },
+  "m88.version.mediaType": {
+    "message": "Media type: {type}",
+    "description": "Media type of an archive version"
+  },
+  "m88.version.recordedAt": {
+    "message": "Recorded on {date}",
+    "description": "Date a version was recorded"
+  },
+  "m88.version.reason.initial": {
+    "message": "Initial version",
+    "description": "Reason for the first archived version"
+  },
+  "m88.version.reason.correction": {
+    "message": "Correction",
+    "description": "Reason for a corrected archived version"
+  },
+  "m88.version.reason.reissue": {
+    "message": "Reissue",
+    "description": "Reason for a reissued archived version"
+  },
+  "m88.hold.place": {
+    "message": "Place legal hold",
+    "description": "Trigger and confirmation dialog title"
+  },
+  "m88.hold.lift": {
+    "message": "Lift legal hold",
+    "description": "Trigger and confirmation dialog title"
+  },
+  "m88.hold.placeDescription": {
+    "message": "Placing a legal hold prevents this record from being purged while the hold is active.",
+    "description": "Explanation in the confirmation dialog for placing a hold"
+  },
+  "m88.hold.liftDescription": {
+    "message": "Lifting the legal hold lets the retention policy apply to this record again.",
+    "description": "Explanation in the confirmation dialog for lifting a hold"
+  },
+  "m88.hold.note": {
+    "message": "Legal hold note",
+    "description": "Required reason when placing a legal hold"
+  },
+  "m88.hold.noteError": {
+    "message": "Enter a legal hold note of 1 to 300 characters.",
+    "description": "Validation error for an empty or long legal hold note"
+  },
+  "m88.hold.placed": {
+    "message": "Legal hold placed.",
+    "description": "Success announcement when a legal hold is placed"
+  },
+  "m88.hold.lifted": {
+    "message": "Legal hold lifted.",
+    "description": "Success announcement when a legal hold is lifted"
+  },
+  "m88.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown when an online-only write is unavailable offline"
+  },
+  "m88.action.conflict": {
+    "message": "This change conflicts with an existing record. Check the period or current status and try again.",
+    "description": "Localized 409 for a duplicate return or stale record state"
+  },
+  "m88.action.invalid": {
+    "message": "Check the entered information and try again.",
+    "description": "Localized 422 response for invalid write input"
+  },
+  "m88.action.notFound": {
+    "message": "This record is no longer available.",
+    "description": "Localized 404 response for a missing write target"
+  },
+  "m88.action.forbidden": {
+    "message": "You do not have permission to save this change.",
+    "description": "Localized 403 response for a forbidden write"
+  },
+  "m88.action.confirm": {
+    "message": "Confirm",
+    "description": "Button to confirm a return or archive action"
+  },
+  "m88.action.started": {
+    "message": "Return draft created.",
+    "description": "Success announcement after starting a return run"
+  },
+  "m88.action.validated": {
+    "message": "Validation completed.",
+    "description": "Success announcement after validating a return"
+  },
+  "m88.action.submitted": {
+    "message": "Submission recorded.",
+    "description": "Success announcement after recording manual submission"
+  },
+  "m88.action.outcomeRecorded": {
+    "message": "Authority outcome recorded.",
+    "description": "Success announcement after recording the authority’s decision"
+  },
   "m89.permission.labRead": {
     "message": "View lab and workshop records",
     "description": "Permission description: View laboratory, workshop and equipment records."
