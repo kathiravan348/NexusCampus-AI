@@ -5,14 +5,15 @@ const gte = (later: string, earlier: string) => Date.parse(later) >= Date.parse(
 const gt = (later: string, earlier: string) => Date.parse(later) > Date.parse(earlier);
 const between = (d: string, from: string, to: string) => gte(d, from) && gte(to, d);
 const unique = (values: readonly string[]) => new Set(values).size === values.length;
-
 const ShortTextSchema = z.string().trim().min(1).max(200);
 const CommentsSchema = z.string().trim().max(4000).nullable();
-
+const ReviewCommentsSchema = z.string().trim().min(1).max(4000);
+const OverallRatingSchema = z.int().min(1).max(5);
 const timestamps = { createdAt: UtcDateTimeSchema, updatedAt: UtcDateTimeSchema };
 const validOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
   gte(updatedAt, createdAt);
-const orderIssue = { message: "updatedAt is before createdAt", path: ["updatedAt"] };
+const issue = (field: string, message: string) => ({ message, path: [field] });
+const orderIssue = issue("updatedAt", "updatedAt is before createdAt");
 
 export const StaffGoalStatusSchema = z.enum([
   "draft",
@@ -24,15 +25,24 @@ export const StaffGoalStatusSchema = z.enum([
 ]);
 export type StaffGoalStatus = z.infer<typeof StaffGoalStatusSchema>;
 
+const goalFields = {
+  staffEmploymentId: IdSchema,
+  appraisalCycleId: IdSchema.nullable(),
+  title: ShortTextSchema,
+  dueOn: IsoDateSchema.nullable(),
+};
+export const StaffGoalInputSchema = z.strictObject(goalFields);
+export type StaffGoalInput = z.infer<typeof StaffGoalInputSchema>;
+export const StaffGoalStatusInputSchema = z.strictObject({
+  status: StaffGoalStatusSchema.exclude(["draft"]),
+});
+export type StaffGoalStatusInput = z.infer<typeof StaffGoalStatusInputSchema>;
 /** An individual staff goal, optionally linked to an appraisal cycle. */
 export const StaffGoalSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    staffEmploymentId: IdSchema,
-    appraisalCycleId: IdSchema.nullable(),
-    title: ShortTextSchema,
-    dueOn: IsoDateSchema.nullable(),
+    ...goalFields,
     status: StaffGoalStatusSchema,
     ...timestamps,
   })
@@ -48,57 +58,57 @@ export const StaffObservationRatingSchema = z.strictObject({
 });
 export type StaffObservationRating = z.infer<typeof StaffObservationRatingSchema>;
 
-/**
- * A peer or line-manager lesson/practice observation (M50).
- * Observation comments are personal data, never logged, and sealed by the build (D140 rule 3, V-2).
- * No recording, video or emotion field exists (V-7).
- */
+const observationFields = {
+  classGroupId: IdSchema.nullable(),
+  observedAt: UtcDateTimeSchema,
+  focus: ShortTextSchema,
+  ratings: z.array(StaffObservationRatingSchema).max(20),
+  /** Personal data, never logged, sealed by the build (D140 rule 3, V-2). */
+  comments: CommentsSchema,
+};
+const uniqueCriteria = ({ ratings }: { ratings: StaffObservationRating[] }) =>
+  unique(ratings.map((rating) => rating.criterion));
+const criteriaIssue = issue("ratings", "ratings must have unique criteria");
+export const StaffObservationInputSchema = z
+  .strictObject({ observedStaffProfileId: IdSchema, ...observationFields })
+  .refine(uniqueCriteria, criteriaIssue);
+export type StaffObservationInput = z.infer<typeof StaffObservationInputSchema>;
+
+/** A peer or line-manager observation with no recording, video or emotion fields (V-7). */
 export const StaffObservationSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
     observedStaffProfileId: IdSchema,
     observerStaffProfileId: IdSchema,
-    classGroupId: IdSchema.nullable(),
-    observedAt: UtcDateTimeSchema,
-    focus: ShortTextSchema,
-    ratings: z.array(StaffObservationRatingSchema).max(20),
-    /** Personal data, never logged, sealed by the build (D140 rule 3, V-2). */
-    comments: CommentsSchema,
+    ...observationFields,
     status: StaffObservationStatusSchema,
     sharedAt: UtcDateTimeSchema.nullable(),
     acknowledgedAt: UtcDateTimeSchema.nullable(),
     ...timestamps,
   })
-  .refine((o) => o.observerStaffProfileId !== o.observedStaffProfileId, {
-    message: "observerStaffProfileId cannot equal observedStaffProfileId",
-    path: ["observerStaffProfileId"],
-  })
-  .refine((o) => unique(o.ratings.map((r) => r.criterion)), {
-    message: "ratings must have unique criteria",
-    path: ["ratings"],
-  })
-  .refine((o) => (o.status !== "draft") === (o.sharedAt !== null), {
-    message: "sharedAt is set iff status is not draft",
-    path: ["sharedAt"],
-  })
-  .refine((o) => (o.status === "acknowledged") === (o.acknowledgedAt !== null), {
-    message: "acknowledgedAt is set iff status is acknowledged",
-    path: ["acknowledgedAt"],
-  })
+  .refine(
+    (o) => o.observerStaffProfileId !== o.observedStaffProfileId,
+    issue("observerStaffProfileId", "observerStaffProfileId cannot equal observedStaffProfileId"),
+  )
+  .refine(uniqueCriteria, criteriaIssue)
+  .refine(
+    (o) => (o.status !== "draft") === (o.sharedAt !== null),
+    issue("sharedAt", "sharedAt is set iff status is not draft"),
+  )
+  .refine(
+    (o) => (o.status === "acknowledged") === (o.acknowledgedAt !== null),
+    issue("acknowledgedAt", "acknowledgedAt is set iff status is acknowledged"),
+  )
   .refine(
     (o) => o.acknowledgedAt === null || o.sharedAt === null || gte(o.acknowledgedAt, o.sharedAt),
-    {
-      message: "acknowledgedAt is before sharedAt",
-      path: ["acknowledgedAt"],
-    },
+    issue("acknowledgedAt", "acknowledgedAt is before sharedAt"),
   )
   .refine(validOrder, orderIssue);
 export type StaffObservation = z.infer<typeof StaffObservationSchema>;
 
 export const AppraisalCycleStatusSchema = z.enum(["planned", "open", "closed"]);
 export type AppraisalCycleStatus = z.infer<typeof AppraisalCycleStatusSchema>;
-
 /** An institution-scoped appraisal period with self- and manager-review due dates. */
 export const AppraisalCycleSchema = z
   .strictObject({
@@ -113,22 +123,19 @@ export const AppraisalCycleSchema = z
     status: AppraisalCycleStatusSchema,
     ...timestamps,
   })
-  .refine((c) => gt(c.endsOn, c.startsOn), {
-    message: "endsOn must be after startsOn",
-    path: ["endsOn"],
-  })
-  .refine((c) => between(c.selfReviewDueOn, c.startsOn, c.endsOn), {
-    message: "selfReviewDueOn must be within [startsOn, endsOn]",
-    path: ["selfReviewDueOn"],
-  })
-  .refine((c) => between(c.managerReviewDueOn, c.startsOn, c.endsOn), {
-    message: "managerReviewDueOn must be within [startsOn, endsOn]",
-    path: ["managerReviewDueOn"],
-  })
-  .refine((c) => gte(c.managerReviewDueOn, c.selfReviewDueOn), {
-    message: "managerReviewDueOn is before selfReviewDueOn",
-    path: ["managerReviewDueOn"],
-  })
+  .refine((c) => gt(c.endsOn, c.startsOn), issue("endsOn", "endsOn must be after startsOn"))
+  .refine(
+    (c) => between(c.selfReviewDueOn, c.startsOn, c.endsOn),
+    issue("selfReviewDueOn", "selfReviewDueOn must be within [startsOn, endsOn]"),
+  )
+  .refine(
+    (c) => between(c.managerReviewDueOn, c.startsOn, c.endsOn),
+    issue("managerReviewDueOn", "managerReviewDueOn must be within [startsOn, endsOn]"),
+  )
+  .refine(
+    (c) => gte(c.managerReviewDueOn, c.selfReviewDueOn),
+    issue("managerReviewDueOn", "managerReviewDueOn is before selfReviewDueOn"),
+  )
   .refine(validOrder, orderIssue);
 export type AppraisalCycle = z.infer<typeof AppraisalCycleSchema>;
 
@@ -140,13 +147,15 @@ export const AppraisalReviewStatusSchema = z.enum([
   "signed_off",
 ]);
 export type AppraisalReviewStatus = z.infer<typeof AppraisalReviewStatusSchema>;
-
 const isReviewDone = (s: AppraisalReviewStatus) => s === "completed" || s === "signed_off";
+export const SelfReviewInputSchema = z.strictObject({ comments: ReviewCommentsSchema });
+export type SelfReviewInput = z.infer<typeof SelfReviewInputSchema>;
+export const ManagerReviewInputSchema = SelfReviewInputSchema.extend({
+  overallRating: OverallRatingSchema,
+});
+export type ManagerReviewInput = z.infer<typeof ManagerReviewInputSchema>;
 
-/**
- * One staff member's appraisal review in a cycle.
- * Review comments are personal data, never logged, and sealed by the build (D140 rule 3, V-2).
- */
+/** A staff appraisal review; comments are personal data, never logged (D140 rule 3, V-2). */
 export const AppraisalReviewSchema = z
   .strictObject({
     id: IdSchema,
@@ -158,37 +167,33 @@ export const AppraisalReviewSchema = z
     selfComments: CommentsSchema,
     /** Personal data, never logged, sealed by the build (D140 rule 3, V-2). */
     managerComments: CommentsSchema,
-    overallRating: z.int().min(1).max(5).nullable(),
+    overallRating: OverallRatingSchema.nullable(),
     status: AppraisalReviewStatusSchema,
     completedAt: UtcDateTimeSchema.nullable(),
     signedOffAt: UtcDateTimeSchema.nullable(),
     ...timestamps,
   })
-  .refine((r) => !isReviewDone(r.status) || r.overallRating !== null, {
-    message: "overallRating is required when status is completed or signed_off",
-    path: ["overallRating"],
-  })
-  .refine((r) => isReviewDone(r.status) === (r.completedAt !== null), {
-    message: "completedAt is set iff status is completed or signed_off",
-    path: ["completedAt"],
-  })
-  .refine((r) => (r.status === "signed_off") === (r.signedOffAt !== null), {
-    message: "signedOffAt is set iff status is signed_off",
-    path: ["signedOffAt"],
-  })
+  .refine(
+    (r) => !isReviewDone(r.status) || r.overallRating !== null,
+    issue("overallRating", "overallRating is required when status is completed or signed_off"),
+  )
+  .refine(
+    (r) => isReviewDone(r.status) === (r.completedAt !== null),
+    issue("completedAt", "completedAt is set iff status is completed or signed_off"),
+  )
+  .refine(
+    (r) => (r.status === "signed_off") === (r.signedOffAt !== null),
+    issue("signedOffAt", "signedOffAt is set iff status is signed_off"),
+  )
   .refine(
     (r) => r.signedOffAt === null || r.completedAt === null || gte(r.signedOffAt, r.completedAt),
-    {
-      message: "signedOffAt is before completedAt",
-      path: ["signedOffAt"],
-    },
+    issue("signedOffAt", "signedOffAt is before completedAt"),
   )
   .refine(validOrder, orderIssue);
 export type AppraisalReview = z.infer<typeof AppraisalReviewSchema>;
 
 export const PdCourseModeSchema = z.enum(["in_person", "online", "blended"]);
 export type PdCourseMode = z.infer<typeof PdCourseModeSchema>;
-
 /** A professional development course offered to staff. */
 export const PdCourseSchema = z
   .strictObject({
@@ -202,17 +207,14 @@ export const PdCourseSchema = z
     endsOn: IsoDateSchema.nullable(),
     ...timestamps,
   })
-  .refine((c) => c.startsOn === null || c.endsOn === null || gte(c.endsOn, c.startsOn), {
-    message: "endsOn is before startsOn",
-    path: ["endsOn"],
-  })
+  .refine(
+    (c) => c.startsOn === null || c.endsOn === null || gte(c.endsOn, c.startsOn),
+    issue("endsOn", "endsOn is before startsOn"),
+  )
   .refine(validOrder, orderIssue);
 export type PdCourse = z.infer<typeof PdCourseSchema>;
 
-/**
- * A staff member's professional certification.
- * `certificateFileId` is a D126 file id only — no storage key or URL (D140 rule 6).
- */
+/** A staff certification; `certificateFileId` is a D126 file id only (D140 rule 6). */
 export const StaffCertificationSchema = z
   .strictObject({
     id: IdSchema,
@@ -227,16 +229,15 @@ export const StaffCertificationSchema = z
     certificateFileId: IdSchema.nullable(),
     ...timestamps,
   })
-  .refine((c) => c.expiresOn === null || gt(c.expiresOn, c.issuedOn), {
-    message: "expiresOn must be after issuedOn",
-    path: ["expiresOn"],
-  })
+  .refine(
+    (c) => c.expiresOn === null || gt(c.expiresOn, c.issuedOn),
+    issue("expiresOn", "expiresOn must be after issuedOn"),
+  )
   .refine(validOrder, orderIssue);
 export type StaffCertification = z.infer<typeof StaffCertificationSchema>;
 
 export const AppraisalAiSuggestionKindSchema = z.enum(["observation_summary", "pd_suggestion"]);
 export type AppraisalAiSuggestionKind = z.infer<typeof AppraisalAiSuggestionKindSchema>;
-
 export const AppraisalAiSuggestionDecisionSchema = z.enum([
   "pending",
   "accepted",
@@ -244,11 +245,12 @@ export const AppraisalAiSuggestionDecisionSchema = z.enum([
   "rejected",
 ]);
 export type AppraisalAiSuggestionDecision = z.infer<typeof AppraisalAiSuggestionDecisionSchema>;
+export const AppraisalAiDecisionInputSchema = z.strictObject({
+  decision: AppraisalAiSuggestionDecisionSchema.extract(["accepted", "rejected"]),
+});
+export type AppraisalAiDecisionInput = z.infer<typeof AppraisalAiDecisionInputSchema>;
 
-/**
- * AI-generated observation summary or PD suggestion with plain-words reasons and a person's
- * decision. A suggestion never changes a rating, goal or review by itself (D140 rule 2, A-4, A-5).
- */
+/** AI advice; it never changes a rating, goal or review itself (D140 rule 2, A-4, A-5). */
 export const AppraisalAiSuggestionSchema = z
   .strictObject({
     id: IdSchema,
@@ -266,32 +268,35 @@ export const AppraisalAiSuggestionSchema = z
     decidedByStaffProfileId: IdSchema.nullable(),
     decidedAt: UtcDateTimeSchema.nullable(),
   })
-  .refine((s) => (s.kind === "observation_summary") === (s.observationId !== null), {
-    message: "observationId is set iff kind is observation_summary",
-    path: ["observationId"],
-  })
-  .refine((s) => (s.kind === "pd_suggestion") === (s.appraisalReviewId !== null), {
-    message: "appraisalReviewId is set iff kind is pd_suggestion",
-    path: ["appraisalReviewId"],
-  })
-  .refine((s) => unique(s.suggestedPdCourseIds), {
-    message: "suggestedPdCourseIds must be unique",
-    path: ["suggestedPdCourseIds"],
-  })
-  .refine((s) => s.kind === "pd_suggestion" || s.suggestedPdCourseIds.length === 0, {
-    message: "suggestedPdCourseIds must be empty unless kind is pd_suggestion",
-    path: ["suggestedPdCourseIds"],
-  })
-  .refine((s) => (s.decision !== "pending") === (s.decidedByStaffProfileId !== null), {
-    message: "decidedByStaffProfileId is set iff decision is not pending",
-    path: ["decidedByStaffProfileId"],
-  })
-  .refine((s) => (s.decision !== "pending") === (s.decidedAt !== null), {
-    message: "decidedAt is set iff decision is not pending",
-    path: ["decidedAt"],
-  })
-  .refine((s) => s.decidedAt === null || gte(s.decidedAt, s.createdAt), {
-    message: "decidedAt is before createdAt",
-    path: ["decidedAt"],
-  });
+  .refine(
+    (s) => (s.kind === "observation_summary") === (s.observationId !== null),
+    issue("observationId", "observationId is set iff kind is observation_summary"),
+  )
+  .refine(
+    (s) => (s.kind === "pd_suggestion") === (s.appraisalReviewId !== null),
+    issue("appraisalReviewId", "appraisalReviewId is set iff kind is pd_suggestion"),
+  )
+  .refine(
+    (s) => unique(s.suggestedPdCourseIds),
+    issue("suggestedPdCourseIds", "suggestedPdCourseIds must be unique"),
+  )
+  .refine(
+    (s) => s.kind === "pd_suggestion" || s.suggestedPdCourseIds.length === 0,
+    issue(
+      "suggestedPdCourseIds",
+      "suggestedPdCourseIds must be empty unless kind is pd_suggestion",
+    ),
+  )
+  .refine(
+    (s) => (s.decision !== "pending") === (s.decidedByStaffProfileId !== null),
+    issue("decidedByStaffProfileId", "decidedByStaffProfileId is set iff decision is not pending"),
+  )
+  .refine(
+    (s) => (s.decision !== "pending") === (s.decidedAt !== null),
+    issue("decidedAt", "decidedAt is set iff decision is not pending"),
+  )
+  .refine(
+    (s) => s.decidedAt === null || gte(s.decidedAt, s.createdAt),
+    issue("decidedAt", "decidedAt is before createdAt"),
+  );
 export type AppraisalAiSuggestion = z.infer<typeof AppraisalAiSuggestionSchema>;

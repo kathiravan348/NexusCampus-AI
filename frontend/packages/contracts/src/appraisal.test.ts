@@ -6,6 +6,7 @@ import {
   PdCourseSchema,
   StaffCertificationSchema,
   StaffGoalSchema,
+  StaffGoalStatusInputSchema,
   StaffObservationSchema,
 } from "./appraisal";
 
@@ -131,6 +132,9 @@ const pendingPdSuggestion = {
 };
 
 describe("M50 StaffGoalSchema", () => {
+  it("excludes draft from status write inputs", () => {
+    expect(StaffGoalStatusInputSchema.safeParse({ status: "draft" }).success).toBe(false);
+  });
   it("accepts an SK trainer's agreed and achieved goals", () => {
     expect(StaffGoalSchema.parse(baseGoal).status).toBe("agreed");
     const achieved = StaffGoalSchema.parse({
