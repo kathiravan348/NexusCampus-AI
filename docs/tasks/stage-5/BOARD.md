@@ -79,7 +79,7 @@
 | NEX-423 | M50 writes (mocks + services): goals, observations record / share / acknowledge, self / manager review, sign-off, AI suggestion decide — split D166 | B | done | Codex | 407, 374 |
 | NEX-424 | M50 write controls in the Appraisal screens, i18n, guides — split D166 | C | done | Codex | 374, 423 |
 | NEX-375 | M51 writes (mocks + services): accept / override proposals, assign, notify, cancel, mark done (L2) — split D168 (read / write), D170 dep on 424 dropped | B | done | Gemini | 408 |
-| NEX-425 | M51 Substitute & cover screens (read + write controls), i18n, guides — split from NEX-375 (D168) | C | planned | → Codex | 375 |
+| NEX-425 | M51 Substitute & cover screens (read + write controls), i18n, guides — split from NEX-375 (D168) | C | done | Codex | 375 |
 | NEX-376 | M57 Inventory & assets screens (read) — split D168 (read / write; writes with offline L2 stock counts follow), D170 dep on 375 dropped | C | done | Gemini | 369 |
 | NEX-377 | M58 Procurement & vendors screens (read) — split D168 (read / write), dep on 376 kept (same modules.ts, i18n, guides) | C | done | Gemini | 409, 376 |
 | NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 410, 377 |

@@ -808,7 +808,15 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — ஒருவர் முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — மனிதரே முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரையிலிருந்து",
     "valid": true
   },
   {
@@ -1376,6 +1384,14 @@
     "valid": true
   },
   {
+    "text": "Already knows this class",
+    "valid": true
+  },
+  {
+    "text": "Already notified",
+    "valid": true
+  },
+  {
     "text": "Already published",
     "valid": true
   },
@@ -1713,6 +1729,26 @@
   },
   {
     "text": "Assets could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Assign by hand",
+    "valid": true
+  },
+  {
+    "text": "Assign by hand requires access to the staff directory.",
+    "valid": true
+  },
+  {
+    "text": "Assign this period to the suggested staff member?",
+    "valid": true
+  },
+  {
+    "text": "Assigned",
+    "valid": true
+  },
+  {
+    "text": "Assigned by hand",
     "valid": true
   },
   {
@@ -2308,6 +2344,10 @@
     "valid": true
   },
   {
+    "text": "Cancel assignment",
+    "valid": true
+  },
+  {
     "text": "Cancel booking",
     "valid": true
   },
@@ -2329,6 +2369,10 @@
   },
   {
     "text": "Cancel request",
+    "valid": true
+  },
+  {
+    "text": "Cancel this cover assignment? The period will need cover again.",
     "valid": true
   },
   {
@@ -2540,6 +2584,10 @@
     "valid": true
   },
   {
+    "text": "Check your cover choices and try again.",
+    "valid": true
+  },
+  {
     "text": "Check your entries and try again.",
     "valid": true
   },
@@ -2640,6 +2688,10 @@
     "valid": true
   },
   {
+    "text": "Choose a cover date",
+    "valid": true
+  },
+  {
     "text": "Choose a date from the plan start up to today.",
     "valid": true
   },
@@ -2704,6 +2756,14 @@
     "valid": true
   },
   {
+    "text": "Choose a period",
+    "valid": true
+  },
+  {
+    "text": "Choose a period and a staff member, then confirm the assignment.",
+    "valid": true
+  },
+  {
     "text": "Choose a photo, video, audio file or PDF.",
     "valid": true
   },
@@ -2740,6 +2800,10 @@
     "valid": true
   },
   {
+    "text": "Choose a staff member",
+    "valid": true
+  },
+  {
     "text": "Choose a start date.",
     "valid": true
   },
@@ -2749,6 +2813,10 @@
   },
   {
     "text": "Choose a template",
+    "valid": true
+  },
+  {
+    "text": "Choose a week",
     "valid": true
   },
   {
@@ -2781,6 +2849,10 @@
   },
   {
     "text": "Choose an overall rating.",
+    "valid": true
+  },
+  {
+    "text": "Choose another staff member for this period and confirm the assignment.",
     "valid": true
   },
   {
@@ -3492,7 +3564,27 @@
     "valid": true
   },
   {
+    "text": "Cover assignments",
+    "valid": true
+  },
+  {
+    "text": "Cover date",
+    "valid": true
+  },
+  {
     "text": "Cover needed",
+    "valid": true
+  },
+  {
+    "text": "Cover proposals",
+    "valid": true
+  },
+  {
+    "text": "Cover requests",
+    "valid": true
+  },
+  {
+    "text": "Cover staff member",
     "valid": true
   },
   {
@@ -4372,6 +4464,10 @@
     "valid": true
   },
   {
+    "text": "Effective from {date}",
+    "valid": true
+  },
+  {
     "text": "Elective",
     "valid": true
   },
@@ -4924,6 +5020,10 @@
     "valid": true
   },
   {
+    "text": "Fairness rules",
+    "valid": true
+  },
+  {
     "text": "Families",
     "valid": true
   },
@@ -5244,6 +5344,10 @@
     "valid": true
   },
   {
+    "text": "From AI proposal",
+    "valid": true
+  },
+  {
     "text": "From academic year",
     "valid": true
   },
@@ -5465,6 +5569,14 @@
   },
   {
     "text": "Happened",
+    "valid": true
+  },
+  {
+    "text": "Has a free period at this time",
+    "valid": true
+  },
+  {
+    "text": "Has a low cover workload",
     "valid": true
   },
   {
@@ -6544,6 +6656,10 @@
     "valid": true
   },
   {
+    "text": "Load & rules",
+    "valid": true
+  },
+  {
     "text": "Loading…",
     "valid": true
   },
@@ -6780,6 +6896,10 @@
     "valid": true
   },
   {
+    "text": "Manage substitute teaching and see your cover duties.",
+    "valid": true
+  },
+  {
     "text": "Manage timetables",
     "valid": true
   },
@@ -6956,6 +7076,14 @@
     "valid": true
   },
   {
+    "text": "Maximum cover periods per day: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "Maximum cover periods per week: {count, number}",
+    "valid": true
+  },
+  {
     "text": "Maximum marks: {marks}",
     "valid": true
   },
@@ -7124,6 +7252,10 @@
     "valid": true
   },
   {
+    "text": "Missed",
+    "valid": true
+  },
+  {
     "text": "Missed session on {start}",
     "valid": true
   },
@@ -7249,6 +7381,10 @@
   },
   {
     "text": "Must be an https:// URL or a path starting with /.",
+    "valid": true
+  },
+  {
+    "text": "My cover",
     "valid": true
   },
   {
@@ -7612,6 +7748,10 @@
     "valid": true
   },
   {
+    "text": "No assignment for this period",
+    "valid": true
+  },
+  {
     "text": "No assignments to show",
     "valid": true
   },
@@ -7764,6 +7904,18 @@
     "valid": true
   },
   {
+    "text": "No cover load recorded for this week",
+    "valid": true
+  },
+  {
+    "text": "No cover proposals",
+    "valid": true
+  },
+  {
+    "text": "No cover requests for this date",
+    "valid": true
+  },
+  {
     "text": "No credential matches this code",
     "valid": true
   },
@@ -7824,6 +7976,10 @@
     "valid": true
   },
   {
+    "text": "No eligible staff members",
+    "valid": true
+  },
+  {
     "text": "No emergency access has happened.",
     "valid": true
   },
@@ -7849,6 +8005,10 @@
   },
   {
     "text": "No external channels",
+    "valid": true
+  },
+  {
+    "text": "No fairness rules configured",
     "valid": true
   },
   {
@@ -8628,6 +8788,10 @@
     "valid": true
   },
   {
+    "text": "Not yet notified",
+    "valid": true
+  },
+  {
     "text": "Note",
     "valid": true
   },
@@ -8685,6 +8849,10 @@
   },
   {
     "text": "Notifications sections",
+    "valid": true
+  },
+  {
+    "text": "Notify",
     "valid": true
   },
   {
@@ -9348,6 +9516,10 @@
     "valid": true
   },
   {
+    "text": "Partly covered",
+    "valid": true
+  },
+  {
     "text": "Pass",
     "valid": true
   },
@@ -9521,6 +9693,10 @@
   },
   {
     "text": "Period: {period}",
+    "valid": true
+  },
+  {
+    "text": "Periods to cover",
     "valid": true
   },
   {
@@ -9896,6 +10072,10 @@
     "valid": true
   },
   {
+    "text": "Protected free periods per day: {count, number}",
+    "valid": true
+  },
+  {
     "text": "Protects",
     "valid": true
   },
@@ -10060,6 +10240,10 @@
     "valid": true
   },
   {
+    "text": "Queued — sends when you are back online",
+    "valid": true
+  },
+  {
     "text": "Queued — will send when online",
     "valid": true
   },
@@ -10077,6 +10261,10 @@
   },
   {
     "text": "Raised",
+    "valid": true
+  },
+  {
+    "text": "Rank {rank, number}",
     "valid": true
   },
   {
@@ -10801,6 +10989,10 @@
   },
   {
     "text": "Review bundle {id}",
+    "valid": true
+  },
+  {
+    "text": "Review cover requests for the selected date and check the periods assigned to you.",
     "valid": true
   },
   {
@@ -11900,6 +12092,10 @@
     "valid": true
   },
   {
+    "text": "Staff excluded from cover",
+    "valid": true
+  },
+  {
     "text": "Staff group",
     "valid": true
   },
@@ -12188,6 +12384,10 @@
     "valid": true
   },
   {
+    "text": "Substitute & cover",
+    "valid": true
+  },
+  {
     "text": "Subtotal",
     "valid": true
   },
@@ -12465,6 +12665,10 @@
   },
   {
     "text": "Teachers",
+    "valid": true
+  },
+  {
+    "text": "Teaches the same subject",
     "valid": true
   },
   {
@@ -12893,6 +13097,14 @@
   },
   {
     "text": "This coupon cannot be switched on: it has expired or has no redemptions left.",
+    "valid": true
+  },
+  {
+    "text": "This cover record could not be found. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This cover record has changed. Refresh and try again.",
     "valid": true
   },
   {
@@ -14180,6 +14392,10 @@
     "valid": true
   },
   {
+    "text": "Week starting",
+    "valid": true
+  },
+  {
     "text": "Weekday",
     "valid": true
   },
@@ -14189,6 +14405,10 @@
   },
   {
     "text": "Weekly class schedules, rooms, bell schedules and teacher load.",
+    "valid": true
+  },
+  {
+    "text": "Weekly cover load",
     "valid": true
   },
   {
@@ -14321,6 +14541,10 @@
   },
   {
     "text": "Workflows & numbering",
+    "valid": true
+  },
+  {
+    "text": "Works at the same campus",
     "valid": true
   },
   {
@@ -14512,6 +14736,10 @@
     "valid": true
   },
   {
+    "text": "You have no cover duties on this date",
+    "valid": true
+  },
+  {
     "text": "You have the latest version.",
     "valid": true
   },
@@ -14621,6 +14849,10 @@
   },
   {
     "text": "Your work could not be saved. Check the deadline and try again.",
+    "valid": true
+  },
+  {
+    "text": "You’re offline. Previously loaded cover information is available.",
     "valid": true
   },
   {
@@ -15452,6 +15684,18 @@
     "valid": true
   },
   {
+    "text": "{covers, plural, one {# cover period} other {# cover periods}} · {minutes, number} min",
+    "valid": true
+  },
+  {
+    "text": "{covers, plural, one {# कक्षा कवरेज पीरियड} other {# कक्षा कवरेज पीरियड}} · {minutes, number} मि॰",
+    "valid": true
+  },
+  {
+    "text": "{covers, plural, one {# மாற்றுப் பாடவேளை} other {# மாற்றுப் பாடவேளைகள்}} · {minutes, number} நிமி.",
+    "valid": true
+  },
+  {
     "text": "{credential} என்பதைத் திரும்பப் பெறவா? பொதுச் சரிபார்ப்பில் இது திரும்பப் பெறப்பட்டதாகக் காட்டும். இதை மாற்ற முடியாது.",
     "valid": true
   },
@@ -15600,6 +15844,10 @@
     "valid": true
   },
   {
+    "text": "{date} से लागू",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று அனுப்பப்பட்டது",
     "valid": true
   },
@@ -15701,6 +15949,10 @@
   },
   {
     "text": "{date} முதல்",
+    "valid": true
+  },
+  {
+    "text": "{date} முதல் நடைமுறையில்",
     "valid": true
   },
   {
@@ -17972,6 +18224,10 @@
     "valid": true
   },
   {
+    "text": "अभी सूचित नहीं किया गया",
+    "valid": true
+  },
+  {
     "text": "अभी स्नातक के योग्य नहीं",
     "valid": true
   },
@@ -18121,6 +18377,10 @@
   },
   {
     "text": "असाइनमेंट",
+    "valid": true
+  },
+  {
+    "text": "असाइनमेंट रद्द करें",
     "valid": true
   },
   {
@@ -18309,6 +18569,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। दोबारा कनेक्ट होने तक संस्थान सेटअप के बदलाव सहेजे नहीं जा सकते।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड की गई कक्षा कवरेज की जानकारी उपलब्ध है।",
     "valid": true
   },
   {
@@ -18916,6 +19180,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा से पहले से परिचित हैं",
+    "valid": true
+  },
+  {
     "text": "इस कर्मचारी अभिलेख के लिए अगली रोजगार स्थिति चुनें।",
     "valid": true
   },
@@ -18996,6 +19264,14 @@
     "valid": true
   },
   {
+    "text": "इस तारीख के लिए स्थानापन्न शिक्षक का कोई अनुरोध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "इस तारीख को आपके पास कक्षा कवरेज की कोई ज़िम्मेदारी नहीं है",
+    "valid": true
+  },
+  {
     "text": "इस दिन की कोई प्रविष्टि नहीं है।",
     "valid": true
   },
@@ -19025,6 +19301,14 @@
   },
   {
     "text": "इस पाठ्यक्रम कक्ष के मॉड्यूल और सामग्री यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "इस पीरियड के लिए कोई दूसरा कर्मचारी चुनें और असाइनमेंट की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "इस पीरियड के लिए कोई शिक्षक तय नहीं है",
     "valid": true
   },
   {
@@ -19233,6 +19517,14 @@
   },
   {
     "text": "इस सप्ताह की अनुपस्थितियाँ",
+    "valid": true
+  },
+  {
+    "text": "इस सप्ताह के लिए कोई कक्षा कवरेज कार्यभार दर्ज नहीं है",
+    "valid": true
+  },
+  {
+    "text": "इस समय उनका पीरियड खाली है",
     "valid": true
   },
   {
@@ -19608,6 +19900,10 @@
     "valid": true
   },
   {
+    "text": "उसी परिसर में काम करते हैं",
+    "valid": true
+  },
+  {
     "text": "ऊपर करें",
     "valid": true
   },
@@ -19636,6 +19932,10 @@
     "valid": true
   },
   {
+    "text": "एआई का सुझाव — फ़ैसला कोई व्यक्ति करता है",
+    "valid": true
+  },
+  {
     "text": "एआई कोटेशन तुलना",
     "valid": true
   },
@@ -19652,6 +19952,10 @@
     "valid": true
   },
   {
+    "text": "एआई प्रस्ताव से",
+    "valid": true
+  },
+  {
     "text": "एक अनिवार्य मान गायब है।",
     "valid": true
   },
@@ -19665,6 +19969,10 @@
   },
   {
     "text": "एक कारण चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक पीरियड और एक कर्मचारी चुनें, फिर असाइनमेंट की पुष्टि करें।",
     "valid": true
   },
   {
@@ -19972,6 +20280,34 @@
     "valid": true
   },
   {
+    "text": "कक्षा कवरेज का कार्यभार कम है",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज का यह अभिलेख नहीं मिला। पृष्ठ ताज़ा करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज का यह अभिलेख बदल गया है। पृष्ठ ताज़ा करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज की तारीख",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज की तारीख चुनें",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज के लिए अपने विकल्पों की जाँच करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कवरेज से छूट प्राप्त कर्मचारी",
+    "valid": true
+  },
+  {
     "text": "कक्षा के परिवार",
     "valid": true
   },
@@ -19981,6 +20317,10 @@
   },
   {
     "text": "कक्षा परिवर्तन प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षा संभालने वाला कर्मचारी",
     "valid": true
   },
   {
@@ -20176,6 +20516,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी चुनें",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी द्वारा खारिज",
     "valid": true
   },
@@ -20340,6 +20684,10 @@
     "valid": true
   },
   {
+    "text": "कार्यभार और नियम",
+    "valid": true
+  },
+  {
     "text": "कार्यमुक्त",
     "valid": true
   },
@@ -20461,6 +20809,10 @@
   },
   {
     "text": "कुछ नहीं",
+    "valid": true
+  },
+  {
+    "text": "कुछ पीरियड के लिए शिक्षक तय",
     "valid": true
   },
   {
@@ -20832,6 +21184,10 @@
     "valid": true
   },
   {
+    "text": "कोई योग्य कर्मचारी उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई रिफ़ंड दर्ज नहीं है।",
     "valid": true
   },
@@ -21020,11 +21376,19 @@
     "valid": true
   },
   {
+    "text": "क्या यह असाइनमेंट रद्द करना है? इस पीरियड के लिए फिर से शिक्षक तय करना होगा।",
+    "valid": true
+  },
+  {
     "text": "क्या यह उत्पाद अभी स्टोर पर प्रकाशित करें?",
     "valid": true
   },
   {
     "text": "क्या यह पद बंद करें? बंद करना अंतिम है और इसे फिर से नहीं खोला जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह पीरियड सुझाए गए कर्मचारी को सौंपना है?",
     "valid": true
   },
   {
@@ -21053,6 +21417,10 @@
   },
   {
     "text": "क्यों: {reason}",
+    "valid": true
+  },
+  {
+    "text": "क्रम {rank, number}",
     "valid": true
   },
   {
@@ -21564,6 +21932,10 @@
     "valid": true
   },
   {
+    "text": "चुनी हुई तारीख के लिए स्थानापन्न शिक्षक के अनुरोध और आपको सौंपे गए पीरियड देखें।",
+    "valid": true
+  },
+  {
     "text": "चुने गए एक या अधिक अधिगम परिणाम इस संस्थान के लिए मान्य नहीं हैं।",
     "valid": true
   },
@@ -21752,6 +22124,10 @@
     "valid": true
   },
   {
+    "text": "छूट गया",
+    "valid": true
+  },
+  {
     "text": "छूट: {amount}",
     "valid": true
   },
@@ -21933,6 +22309,10 @@
   },
   {
     "text": "जारीकर्ता: {name}",
+    "valid": true
+  },
+  {
+    "text": "जिन पीरियड के लिए स्थानापन्न शिक्षक चाहिए",
     "valid": true
   },
   {
@@ -22672,6 +23052,14 @@
     "valid": true
   },
   {
+    "text": "दूसरे कर्मचारी को चुनें",
+    "valid": true
+  },
+  {
+    "text": "दूसरे कर्मचारी को सौंपा गया",
+    "valid": true
+  },
+  {
     "text": "देखें",
     "valid": true
   },
@@ -23109,6 +23497,14 @@
   },
   {
     "text": "निष्क्रिय",
+    "valid": true
+  },
+  {
+    "text": "निष्पक्षता का कोई नियम तय नहीं है",
+    "valid": true
+  },
+  {
+    "text": "निष्पक्षता के नियम",
     "valid": true
   },
   {
@@ -23600,6 +23996,10 @@
     "valid": true
   },
   {
+    "text": "पहले ही सूचित किया गया",
+    "valid": true
+  },
+  {
     "text": "पहुँच",
     "valid": true
   },
@@ -23873,6 +24273,14 @@
   },
   {
     "text": "पिन कोड",
+    "valid": true
+  },
+  {
+    "text": "पीरियड",
+    "valid": true
+  },
+  {
+    "text": "पीरियड चुनें",
     "valid": true
   },
   {
@@ -24913,6 +25321,10 @@
   },
   {
     "text": "फ़ेविकॉन URL",
+    "valid": true
+  },
+  {
+    "text": "फ़ैसला बाकी",
     "valid": true
   },
   {
@@ -26068,6 +26480,10 @@
     "valid": true
   },
   {
+    "text": "मेरी कक्षा कवरेज",
+    "valid": true
+  },
+  {
     "text": "मेरी प्राथमिकताएँ",
     "valid": true
   },
@@ -26097,6 +26513,18 @@
   },
   {
     "text": "मैन्युअल",
+    "valid": true
+  },
+  {
+    "text": "मैन्युअल रूप से सौंपने के लिए कर्मचारी निर्देशिका की पहुँच चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "मैन्युअल रूप से सौंपा गया",
+    "valid": true
+  },
+  {
+    "text": "मैन्युअल रूप से सौंपें",
     "valid": true
   },
   {
@@ -26325,6 +26753,10 @@
   },
   {
     "text": "यह बदलाव सहेजने के लिए कनेक्ट करें।",
+    "valid": true
+  },
+  {
+    "text": "यह बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -27037,6 +27469,10 @@
   },
   {
     "text": "वसूला गया शुल्क",
+    "valid": true
+  },
+  {
+    "text": "वही विषय पढ़ाते हैं",
     "valid": true
   },
   {
@@ -28404,6 +28840,14 @@
     "valid": true
   },
   {
+    "text": "सप्ताह की शुरुआत",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह चुनें",
+    "valid": true
+  },
+  {
     "text": "सप्ताहांत के दिन",
     "valid": true
   },
@@ -28461,6 +28905,10 @@
   },
   {
     "text": "सभी पंक्तियों के लिए सक्रिय खाते चुनें।",
+    "valid": true
+  },
+  {
+    "text": "सभी पीरियड के लिए शिक्षक तय",
     "valid": true
   },
   {
@@ -29028,6 +29476,10 @@
     "valid": true
   },
   {
+    "text": "साप्ताहिक कक्षा कवरेज कार्यभार",
+    "valid": true
+  },
+  {
     "text": "साप्ताहिक कक्षा समय-सारणी, कक्ष, घंटी समय-सारणी और शिक्षक कार्यभार।",
     "valid": true
   },
@@ -29332,6 +29784,10 @@
     "valid": true
   },
   {
+    "text": "सूचित करें",
+    "valid": true
+  },
+  {
     "text": "सूची",
     "valid": true
   },
@@ -29380,7 +29836,15 @@
     "valid": true
   },
   {
+    "text": "सौंपा गया",
+    "valid": true
+  },
+  {
     "text": "सौंपा गया कार्य",
+    "valid": true
+  },
+  {
+    "text": "सौंपी गई कक्षा कवरेज",
     "valid": true
   },
   {
@@ -29489,6 +29953,26 @@
   },
   {
     "text": "स्थानांतरित",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षक और कक्षा कवरेज",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षक का कोई प्रस्ताव नहीं है",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षक के अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षक के प्रस्ताव",
+    "valid": true
+  },
+  {
+    "text": "स्थानापन्न शिक्षण का प्रबंधन करें और अपनी कक्षा की ज़िम्मेदारियाँ देखें।",
     "valid": true
   },
   {
@@ -29728,6 +30212,14 @@
     "valid": true
   },
   {
+    "text": "हर दिन कक्षा कवरेज के अधिकतम पीरियड: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "हर दिन सुरक्षित खाली पीरियड: {count, number}",
+    "valid": true
+  },
+  {
     "text": "हर बच्चे का दिन दर्ज करें और साझा करें।",
     "valid": true
   },
@@ -29749,6 +30241,10 @@
   },
   {
     "text": "हर शिक्षार्थी के लिए अगले वर्ष की कक्षा तय करें। पुष्टि करने तक कुछ नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "हर सप्ताह कक्षा कवरेज के अधिकतम पीरियड: {count, number}",
     "valid": true
   },
   {
@@ -30152,6 +30648,14 @@
     "valid": true
   },
   {
+    "text": "அதே பாடத்தைக் கற்பிக்கிறார்",
+    "valid": true
+  },
+  {
+    "text": "அதே வளாகத்தில் பணிபுரிகிறார்",
+    "valid": true
+  },
+  {
     "text": "அநாமதேயம் — பெயர்கள் சேமிக்கப்படுவதில்லை",
     "valid": true
   },
@@ -30277,6 +30781,10 @@
   },
   {
     "text": "அனைத்துப் பணியாளர்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துப் பாடவேளைகளுக்கும் ஆசிரியர் ஒதுக்கப்பட்டுள்ளார்",
     "valid": true
   },
   {
@@ -30445,6 +30953,10 @@
   },
   {
     "text": "அறியப்படாத வழங்குநர்",
+    "valid": true
+  },
+  {
+    "text": "அறிவி",
     "valid": true
   },
   {
@@ -31372,6 +31884,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஒதுக்கீட்டை ரத்து செய்ய வேண்டுமா? இந்தப் பாடவேளைக்கு மீண்டும் ஆசிரியரை ஒதுக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஒப்படைப்பு இன்னும் தொடங்கவில்லை.",
     "valid": true
   },
@@ -31452,6 +31968,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நேரத்தில் அவருக்குப் பாடவேளை இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்த நேரப் பதிவைச் சேமிக்க முடியவில்லை. புதுப்பித்து உங்கள் பதிவுகளைச் சரிபார்க்கவும்.",
     "valid": true
   },
@@ -31504,6 +32024,10 @@
     "valid": true
   },
   {
+    "text": "இந்த மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மின்னஞ்சலுக்கு ஏற்கனவே கணக்கு உள்ளது.",
     "valid": true
   },
@@ -31548,6 +32072,18 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்புப் பொறுப்புப் பதிவு கிடைக்கவில்லை. புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புப் பொறுப்புப் பதிவு மாறிவிட்டது. புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்பை ஏற்கெனவே அறிந்தவர்",
+    "valid": true
+  },
+  {
     "text": "இந்த வடிகட்டிக்குப் பொருந்தும் முடிவுகள் இல்லை.",
     "valid": true
   },
@@ -31565,6 +32101,10 @@
   },
   {
     "text": "இந்த வார வருகையின்மைகள்",
+    "valid": true
+  },
+  {
+    "text": "இந்த வாரத்திற்கான மாற்று வகுப்புப் பணிச்சுமை பதிவாகவில்லை",
     "valid": true
   },
   {
@@ -31836,6 +32376,14 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தேதிக்கு மாற்று ஆசிரியர் கோரிக்கைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேதியில் உங்களுக்கு வகுப்புப் பொறுப்புகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தேர்வு இன்னும் தொடங்கவில்லை.",
     "valid": true
   },
@@ -31984,6 +32532,14 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பாடவேளைக்கு ஆசிரியர் ஒதுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பாடவேளைக்கு வேறொரு பணியாளரைத் தேர்ந்தெடுத்து ஒதுக்கீட்டை உறுதிசெய்யுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பிரதி இப்போது அலமாரியில் இல்லை. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -32017,6 +32573,10 @@
   },
   {
     "text": "இன்னும் அமர்வுகள் பதிவுசெய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் அறிவிக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -33556,6 +34116,10 @@
     "valid": true
   },
   {
+    "text": "எனது வகுப்புப் பொறுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "எனது விருப்பங்கள்",
     "valid": true
   },
@@ -33680,6 +34244,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே அறிவிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே திரும்பப் பெறப்பட்டது அல்லது காலாவதியானது.",
     "valid": true
   },
@@ -33753,6 +34321,18 @@
   },
   {
     "text": "ஒதுக்கப்பட்ட அறைகளில் போதுமான இருக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கப்பட்ட வகுப்புப் பொறுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கீட்டை ரத்துசெய்",
     "valid": true
   },
   {
@@ -33909,6 +34489,10 @@
   },
   {
     "text": "ஒரு பாடத்திட்டம் மற்றும் கல்வியாண்டின் கீழ் வகுப்புக் குழுவை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பாடவேளையையும் பணியாளரையும் தேர்ந்தெடுத்து ஒதுக்கீட்டை உறுதிசெய்யுங்கள்.",
     "valid": true
   },
   {
@@ -35456,6 +36040,18 @@
     "valid": true
   },
   {
+    "text": "கைமுறையாக ஒதுக்கப் பணியாளர் அடைவை அணுகும் வசதி தேவை.",
+    "valid": true
+  },
+  {
+    "text": "கைமுறையாக ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கைமுறையாக ஒதுக்கு",
+    "valid": true
+  },
+  {
     "text": "கையால் இட்ட கையொப்பம்",
     "valid": true
   },
@@ -36048,6 +36644,10 @@
     "valid": true
   },
   {
+    "text": "சில பாடவேளைகளுக்கு ஆசிரியர் ஒதுக்கப்பட்டுள்ளார்",
+    "valid": true
+  },
+  {
     "text": "சீராய்வு செய்யப்பட்டது",
     "valid": true
   },
@@ -36193,6 +36793,10 @@
   },
   {
     "text": "செயலில் உள்ள வார்ப்புருவைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ளது",
     "valid": true
   },
   {
@@ -36413,6 +37017,10 @@
   },
   {
     "text": "சேமிக்க இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க இணையத்தில் இணையுங்கள்",
     "valid": true
   },
   {
@@ -36704,6 +37312,10 @@
     "valid": true
   },
   {
+    "text": "தகுதியுள்ள பணியாளர்கள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "தடுக்கப்பட்டது",
     "valid": true
   },
@@ -36805,6 +37417,10 @@
   },
   {
     "text": "தரநிலைகள்",
+    "valid": true
+  },
+  {
+    "text": "தரவரிசை {rank, number}",
     "valid": true
   },
   {
@@ -36997,6 +37613,10 @@
   },
   {
     "text": "தவறான பதிலுக்குக் கழிக்கப்படும் மதிப்பெண்கள்: {points}",
+    "valid": true
+  },
+  {
+    "text": "தவறியது",
     "valid": true
   },
   {
@@ -37401,6 +38021,10 @@
   },
   {
     "text": "தேர்ந்தெடுத்த கோப்பு வகைக்கு ஏற்ற வடிவத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுத்த தேதிக்கான மாற்று ஆசிரியர் கோரிக்கைகளையும் உங்களுக்கு ஒதுக்கப்பட்ட பாடவேளைகளையும் பாருங்கள்.",
     "valid": true
   },
   {
@@ -37960,6 +38584,14 @@
     "valid": true
   },
   {
+    "text": "நாளுக்கு அதிகபட்ச மாற்றுப் பாடவேளைகள்: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "நாளுக்குப் பாதுகாக்கப்படும் ஓய்வுப் பாடவேளைகள்: {count, number}",
+    "valid": true
+  },
+  {
     "text": "நாள்",
     "valid": true
   },
@@ -38005,6 +38637,14 @@
   },
   {
     "text": "நிமிடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நியாயமான ஒதுக்கீட்டு விதிகள்",
+    "valid": true
+  },
+  {
+    "text": "நியாயமான ஒதுக்கீட்டு விதிகள் எதுவும் அமைக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -38393,6 +39033,10 @@
   },
   {
     "text": "நீங்கள் இணைந்த நேரம்: {time} · நிமிடங்கள்: {minutes, number}",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் இணையமின்றி உள்ளீர்கள். முன்பு ஏற்றிய வகுப்புப் பொறுப்புத் தகவல்களைப் பார்க்கலாம்.",
     "valid": true
   },
   {
@@ -38992,6 +39636,10 @@
     "valid": true
   },
   {
+    "text": "பணிச்சுமை மற்றும் விதிகள்",
+    "valid": true
+  },
+  {
     "text": "பணிநீக்கம்",
     "valid": true
   },
@@ -39001,6 +39649,10 @@
   },
   {
     "text": "பணியமர்த்து",
+    "valid": true
+  },
+  {
+    "text": "பணியாளரைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -39592,6 +40244,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்ட பணியாளருக்கு இந்தப் பாடவேளையை ஒதுக்க வேண்டுமா?",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கப்பட்ட பிராண்ட் இணை ({mode})",
     "valid": true
   },
@@ -39893,6 +40549,10 @@
   },
   {
     "text": "பாடவேளை",
+    "valid": true
+  },
+  {
+    "text": "பாடவேளையைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -40936,11 +41596,35 @@
     "valid": true
   },
   {
+    "text": "மாற்று ஆசிரியர் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் தேவைப்படும் பாடவேளைகள்",
+    "valid": true
+  },
+  {
     "text": "மாற்று ஆசிரியர் பணி ஒதுக்கீடுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "மாற்று ஆசிரியர் பணி ஒதுக்கீடுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் பணியை நிர்வகித்து உங்கள் வகுப்புப் பொறுப்புகளைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் பரிந்துரைகள்",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் பரிந்துரைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "மாற்று ஆசிரியர் மற்றும் வகுப்புப் பொறுப்பு",
     "valid": true
   },
   {
@@ -40953,6 +41637,10 @@
   },
   {
     "text": "மாற்று உரை: {altText}",
+    "valid": true
+  },
+  {
+    "text": "மாற்று வகுப்புப் பணிச்சுமை குறைவாக உள்ளது",
     "valid": true
   },
   {
@@ -41776,6 +42464,26 @@
     "valid": true
   },
   {
+    "text": "வகுப்புப் பொறுப்பிலிருந்து விலக்கு பெற்ற பணியாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புப் பொறுப்புக்கான தேர்வுகளைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புப் பொறுப்புத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புப் பொறுப்புத் தேதியைத் தேர்ந்தெடுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பைக் கவனிக்கும் பணியாளர்",
+    "valid": true
+  },
+  {
     "text": "வகை",
     "valid": true
   },
@@ -41957,6 +42665,10 @@
   },
   {
     "text": "வரிசையில் உள்ளது — இணைய இணைப்பு கிடைத்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
+    "text": "வரிசையில் உள்ளது — மீண்டும் இணையத்தில் இணைந்ததும் அனுப்பப்படும்",
     "valid": true
   },
   {
@@ -42328,7 +43040,19 @@
     "valid": true
   },
   {
+    "text": "வாரத்திற்கு அதிகபட்ச மாற்றுப் பாடவேளைகள்: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "வாரத்தைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "வாரம்",
+    "valid": true
+  },
+  {
+    "text": "வாரம் தொடங்கும் தேதி",
     "valid": true
   },
   {
@@ -42337,6 +43061,10 @@
   },
   {
     "text": "வாராந்திர கால அட்டவணையில் ஒரு பாட நேரத்தைத் திட்டமிடுங்கள். அறை, ஆசிரியர் மற்றும் வகுப்பு மோதல்கள் தானாகச் சரிபார்க்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வாராந்திர மாற்று வகுப்புப் பணிச்சுமை",
     "valid": true
   },
   {
@@ -42913,6 +43641,14 @@
   },
   {
     "text": "வேறுபாடு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "வேறொரு பணியாளருக்கு ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வேறொரு பணியாளரைத் தேர்ந்தெடு",
     "valid": true
   },
   {

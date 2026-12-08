@@ -619,6 +619,18 @@ Inventory managers also see **Reorder suggestions** in **Stock** — each marked
 
 Previously loaded stores, stock levels, movements, assets, counts and audits can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
 
+## Substitute & cover
+
+Open **Substitute & cover** and use **Cover date** to see the day's **Cover requests** and **My cover**. Select **View details** on a request to see each period, who is covering it, the assignment status and whether the substitute was notified.
+
+Under **My cover**, select **Mark done** after you cover a period. Offline, the screen shows **Queued — sends when you are back online** and syncs the change when you reconnect. Previously loaded cover information is available offline.
+
+Staff with cover management access see suggested substitutes under **Cover proposals**. Each is labelled **AI suggestion — a person decides** and shows the candidate's rank and reasons. Select **Accept** to use the suggestion, **Override** to choose another staff member, or **Assign by hand** for an open period without a pending proposal. When the staff directory is unavailable, **Override** offers other staff named in the request's proposals and **Assign by hand** is disabled. Review your choice and select **Confirm**. For an assigned period, select **Notify** once to flag the assignment as notified in the demo, or select **Cancel assignment** and **Confirm** to reopen the period. These management actions require a connection.
+
+In **Load & rules**, choose a week using **Week starting** to see each staff member's cover periods and minutes. **Fairness rules** lists cover limits, protected free periods and any staff excluded from cover.
+
+State as of 2026-12-08.
+
 ## Procurement & vendors
 
 Open **Procurement & vendors** from the menu. Staff with procurement access can view approved **Vendors** (name, code and status; no vendor contact details) and their own **Purchase requisitions**. Families and learners do not see a menu entry and receive **No access** if they open the page address.
