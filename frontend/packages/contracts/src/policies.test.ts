@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  PolicyAcknowledgementInputSchema,
   PolicyAcknowledgementSchema,
   PolicyAudienceSchema,
   PolicySchema,
+  PolicyVersionApproveInputSchema,
   PolicyVersionSchema,
   type Policy,
   type PolicyAcknowledgement,
@@ -219,6 +221,43 @@ describe("PolicyAcknowledgementSchema", () => {
     ];
     for (const candidate of invalidAcks) {
       expect(PolicyAcknowledgementSchema.safeParse(candidate).success).toBe(false);
+    }
+  });
+});
+
+describe("M90 policy write input schemas", () => {
+  it("validates PolicyVersionApproveInputSchema", () => {
+    const valid = [
+      { effectiveFrom: "2026-11-01", nextReviewOn: "2027-11-01", approvingBodyId: "gb_board_01" },
+      { effectiveFrom: "2026-11-01", nextReviewOn: null, approvingBodyId: null },
+    ];
+    for (const item of valid) {
+      expect(PolicyVersionApproveInputSchema.safeParse(item).success).toBe(true);
+    }
+    const invalid = [
+      { effectiveFrom: "2026-11-01", nextReviewOn: "2026-11-01", approvingBodyId: null },
+      { effectiveFrom: "2026-11-01", nextReviewOn: "2026-10-31", approvingBodyId: null },
+      { effectiveFrom: "bad-date", nextReviewOn: null, approvingBodyId: null },
+      { effectiveFrom: "2026-11-01", nextReviewOn: null, approvingBodyId: null, extra: 1 },
+    ];
+    for (const item of invalid) {
+      expect(PolicyVersionApproveInputSchema.safeParse(item).success).toBe(false);
+    }
+  });
+
+  it("validates PolicyAcknowledgementInputSchema", () => {
+    const valid = {
+      clientId: "550e8400-e29b-41d4-a716-446655440000",
+      policyVersionId: "pv_02",
+    };
+    expect(PolicyAcknowledgementInputSchema.safeParse(valid).success).toBe(true);
+    for (const bad of [
+      { ...valid, clientId: "not-a-uuid" },
+      { ...valid, policyVersionId: "" },
+      { ...valid, subject: { kind: "staff", id: "rp_staff_02" } },
+      { ...valid, note: "no free text" },
+    ]) {
+      expect(PolicyAcknowledgementInputSchema.safeParse(bad).success).toBe(false);
     }
   });
 });

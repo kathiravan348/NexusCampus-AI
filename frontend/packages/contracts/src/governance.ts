@@ -16,35 +16,39 @@ function compareFractions(left: string, right: string): number {
   const precision = Math.max(left.length, right.length);
   const a = left.padEnd(precision, "0");
   const b = right.padEnd(precision, "0");
-  if (a === b) return 0;
-  return a < b ? -1 : 1;
+  return a === b ? 0 : a < b ? -1 : 1;
 }
 
 function compareInstants(left: string, right: string): number {
-  const [leftBase, leftFraction] = splitInstant(left);
-  const [rightBase, rightFraction] = splitInstant(right);
-  if (leftBase !== rightBase) return leftBase < rightBase ? -1 : 1;
-  return compareFractions(leftFraction, rightFraction);
+  const [lb, lf] = splitInstant(left);
+  const [rb, rf] = splitInstant(right);
+  return lb !== rb ? (lb < rb ? -1 : 1) : compareFractions(lf, rf);
 }
 
-function atOrAfter(later: string, earlier: string): boolean {
-  return compareInstants(later, earlier) >= 0;
-}
+const atOrAfter = (later: string, earlier: string) => compareInstants(later, earlier) >= 0;
 
 function withinMaxHours(startsAt: string, endsAt: string, hours: number): boolean {
-  const [startBase, startFraction] = splitInstant(startsAt);
-  const [endBase, endFraction] = splitInstant(endsAt);
-  const diffMs = Date.parse(`${endBase}Z`) - Date.parse(`${startBase}Z`);
+  const [sb, sf] = splitInstant(startsAt);
+  const [eb, ef] = splitInstant(endsAt);
+  const diffMs = Date.parse(`${eb}Z`) - Date.parse(`${sb}Z`);
   const maxMs = hours * MS_PER_HOUR;
-  if (diffMs < maxMs) return true;
-  if (diffMs > maxMs) return false;
-  return compareFractions(endFraction, startFraction) <= 0;
+  return diffMs !== maxMs ? diffMs < maxMs : compareFractions(ef, sf) <= 0;
 }
 
+const issue = (path: string, message: string) => ({ message, path: [path] });
 const timestamps = { createdAt: UtcDateTimeSchema, updatedAt: UtcDateTimeSchema };
 const timestampsInOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
   atOrAfter(updatedAt, createdAt);
-const timestampIssue = { message: "updatedAt is before createdAt", path: ["updatedAt"] };
+const timestampIssue = issue("updatedAt", "updatedAt is before createdAt");
+
+const endsAfterStarts = (m: { startsAt: string; endsAt: string }) =>
+  compareInstants(m.endsAt, m.startsAt) > 0;
+const withinMeetingLimit = (m: { startsAt: string; endsAt: string }) =>
+  withinMaxHours(m.startsAt, m.endsAt, MAX_MEETING_HOURS);
+const passedMatchesVotes = (r: { outcome: string; votesFor: number; votesAgainst: number }) =>
+  r.outcome !== "passed" || r.votesFor > r.votesAgainst;
+const rejectedMatchesVotes = (r: { outcome: string; votesFor: number; votesAgainst: number }) =>
+  r.outcome !== "rejected" || r.votesFor <= r.votesAgainst;
 
 export const GovernanceBodyKindSchema = z.enum([
   "governing_board",
@@ -63,6 +67,11 @@ export const GovernanceBodyMemberSchema = z.strictObject({
 });
 export type GovernanceBodyMember = z.infer<typeof GovernanceBodyMemberSchema>;
 
+const uniqueMembers = (m: readonly GovernanceBodyMember[]) =>
+  unique(m.map((x) => x.staffProfileId));
+const oneChair = (m: readonly GovernanceBodyMember[]) =>
+  m.filter((x) => x.role === "chair").length === 1;
+
 /** Board, senate, committee or sub-committee (M90). `institutionId: null` covers the whole tenant. */
 export const GovernanceBodySchema = z
   .strictObject({
@@ -76,25 +85,18 @@ export const GovernanceBodySchema = z
       .array(GovernanceBodyMemberSchema)
       .min(1)
       .max(60)
-      .refine((members) => unique(members.map((member) => member.staffProfileId)), {
-        message: "members must have unique staffProfileId",
-      })
-      .refine((members) => members.filter((member) => member.role === "chair").length === 1, {
-        message: "members must include exactly one chair",
-      }),
+      .refine(uniqueMembers, { message: "members must have unique staffProfileId" })
+      .refine(oneChair, { message: "members must include exactly one chair" }),
     quorum: z.int().min(1),
     ...timestamps,
   })
-  .refine((body) => (body.parentBodyId !== null) === (body.kind === "sub_committee"), {
-    message: "parentBodyId is set iff kind is sub_committee",
-    path: ["parentBodyId"],
-  })
   .refine(
-    (body) => body.quorum <= body.members.filter((member) => member.role !== "observer").length,
-    {
-      message: "quorum cannot exceed non-observer members",
-      path: ["quorum"],
-    },
+    (b) => (b.parentBodyId !== null) === (b.kind === "sub_committee"),
+    issue("parentBodyId", "parentBodyId is set iff kind is sub_committee"),
+  )
+  .refine(
+    (b) => b.quorum <= b.members.filter((m) => m.role !== "observer").length,
+    issue("quorum", "quorum cannot exceed non-observer members"),
   )
   .refine(timestampsInOrder, timestampIssue);
 export type GovernanceBody = z.infer<typeof GovernanceBodySchema>;
@@ -113,81 +115,76 @@ export const GovernanceAgendaItemSchema = z.strictObject({
 });
 export type GovernanceAgendaItem = z.infer<typeof GovernanceAgendaItemSchema>;
 
+const GovernanceAgendaSchema = z
+  .array(GovernanceAgendaItemSchema)
+  .min(1)
+  .max(40)
+  .refine((items) => items.every((item, index) => item.order === index + 1), {
+    message: "agenda orders must be 1..n in array order",
+  });
+const ResolutionNumberSchema = z.string().regex(RESOLUTION_NUMBER, {
+  message: "Must be an uppercase resolution number (A-Z, 0-9, /, -)",
+});
+const endsAfterIssue = issue("endsAt", "endsAt must be after startsAt");
+const maxHoursIssue = issue("endsAt", "endsAt cannot be more than 12 hours after startsAt");
+const passedIssue = issue("outcome", "passed requires votesFor > votesAgainst");
+const rejectedIssue = issue("outcome", "rejected requires votesFor <= votesAgainst");
+
+const meetingCore = {
+  bodyId: IdSchema,
+  title: NameSchema,
+  startsAt: UtcDateTimeSchema,
+  endsAt: UtcDateTimeSchema,
+  location: z.string().trim().min(1).max(200).nullable(),
+  agenda: GovernanceAgendaSchema,
+};
+
 /** Governance meeting and ordered agenda for a body (M90). */
 export const GovernanceMeetingSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    bodyId: IdSchema,
-    title: NameSchema,
-    startsAt: UtcDateTimeSchema,
-    endsAt: UtcDateTimeSchema,
-    location: z.string().trim().min(1).max(200).nullable(),
+    ...meetingCore,
     status: GovernanceMeetingStatusSchema,
-    agenda: z
-      .array(GovernanceAgendaItemSchema)
-      .min(1)
-      .max(40)
-      .refine((items) => items.every((item, index) => item.order === index + 1), {
-        message: "agenda orders must be 1..n in array order",
-      }),
     /** Opaque D126 file id only — no storage keys or URLs. */
     packFileId: IdSchema.nullable(),
     cancelReason: z.string().trim().min(1).max(300).nullable(),
     ...timestamps,
   })
-  .refine((meeting) => compareInstants(meeting.endsAt, meeting.startsAt) > 0, {
-    message: "endsAt must be after startsAt",
-    path: ["endsAt"],
-  })
-  .refine((meeting) => withinMaxHours(meeting.startsAt, meeting.endsAt, MAX_MEETING_HOURS), {
-    message: "endsAt cannot be more than 12 hours after startsAt",
-    path: ["endsAt"],
-  })
-  .refine((meeting) => (meeting.cancelReason !== null) === (meeting.status === "cancelled"), {
-    message: "cancelReason is set iff status is cancelled",
-    path: ["cancelReason"],
-  })
+  .refine(endsAfterStarts, endsAfterIssue)
+  .refine(withinMeetingLimit, maxHoursIssue)
+  .refine(
+    (m) => (m.cancelReason !== null) === (m.status === "cancelled"),
+    issue("cancelReason", "cancelReason is set iff status is cancelled"),
+  )
   .refine(timestampsInOrder, timestampIssue);
 export type GovernanceMeeting = z.infer<typeof GovernanceMeetingSchema>;
 
 export const GovernanceResolutionOutcomeSchema = z.enum(["passed", "rejected", "deferred"]);
 export type GovernanceResolutionOutcome = z.infer<typeof GovernanceResolutionOutcomeSchema>;
 
+const resolutionCore = {
+  meetingId: IdSchema,
+  agendaOrder: z.int().min(1),
+  number: ResolutionNumberSchema,
+  text: z.string().trim().min(1).max(2000),
+  votesFor: z.int().min(0),
+  votesAgainst: z.int().min(0),
+  abstentions: z.int().min(0),
+  outcome: GovernanceResolutionOutcomeSchema,
+};
+
 /** Recorded resolution and aggregate vote tally from a governance meeting (M90). */
 export const GovernanceResolutionSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    meetingId: IdSchema,
-    agendaOrder: z.int().min(1),
-    number: z.string().regex(RESOLUTION_NUMBER, {
-      message: "Must be an uppercase resolution number (A-Z, 0-9, /, -)",
-    }),
-    text: z.string().trim().min(1).max(2000),
-    votesFor: z.int().min(0),
-    votesAgainst: z.int().min(0),
-    abstentions: z.int().min(0),
-    outcome: GovernanceResolutionOutcomeSchema,
+    ...resolutionCore,
     recordedByStaffProfileId: IdSchema,
     ...timestamps,
   })
-  .refine(
-    (resolution) =>
-      resolution.outcome !== "passed" || resolution.votesFor > resolution.votesAgainst,
-    {
-      message: "passed requires votesFor > votesAgainst",
-      path: ["outcome"],
-    },
-  )
-  .refine(
-    (resolution) =>
-      resolution.outcome !== "rejected" || resolution.votesFor <= resolution.votesAgainst,
-    {
-      message: "rejected requires votesFor <= votesAgainst",
-      path: ["outcome"],
-    },
-  )
+  .refine(passedMatchesVotes, passedIssue)
+  .refine(rejectedMatchesVotes, rejectedIssue)
   .refine(timestampsInOrder, timestampIssue);
 export type GovernanceResolution = z.infer<typeof GovernanceResolutionSchema>;
 
@@ -212,22 +209,16 @@ export const GovernanceMinutesSchema = z
     ...timestamps,
   })
   .refine(
-    (minutes) => (minutes.approvedByStaffProfileId !== null) === (minutes.status === "approved"),
-    {
-      message: "approvedByStaffProfileId is set iff status is approved",
-      path: ["approvedByStaffProfileId"],
-    },
+    (m) => (m.approvedByStaffProfileId !== null) === (m.status === "approved"),
+    issue("approvedByStaffProfileId", "approvedByStaffProfileId is set iff status is approved"),
   )
-  .refine((minutes) => (minutes.approvedAt !== null) === (minutes.status === "approved"), {
-    message: "approvedAt is set iff status is approved",
-    path: ["approvedAt"],
-  })
   .refine(
-    (minutes) => minutes.approvedAt === null || atOrAfter(minutes.approvedAt, minutes.createdAt),
-    {
-      message: "approvedAt is before createdAt",
-      path: ["approvedAt"],
-    },
+    (m) => (m.approvedAt !== null) === (m.status === "approved"),
+    issue("approvedAt", "approvedAt is set iff status is approved"),
+  )
+  .refine(
+    (m) => m.approvedAt === null || atOrAfter(m.approvedAt, m.createdAt),
+    issue("approvedAt", "approvedAt is before createdAt"),
   )
   .refine(timestampsInOrder, timestampIssue);
 export type GovernanceMinutes = z.infer<typeof GovernanceMinutesSchema>;
@@ -249,10 +240,7 @@ export const GovernanceMinutesActionItemSchema = z.strictObject({
 });
 export type GovernanceMinutesActionItem = z.infer<typeof GovernanceMinutesActionItemSchema>;
 
-/**
- * AI-generated summary of meeting minutes (M90, A-4, A-5).
- * A person decides; a summary never approves minutes or assigns an action by itself.
- */
+/** AI-generated summary of meeting minutes (M90, A-4, A-5); a person decides. */
 export const GovernanceMinutesAiSummarySchema = z
   .strictObject({
     id: IdSchema,
@@ -267,21 +255,45 @@ export const GovernanceMinutesAiSummarySchema = z
     decidedAt: UtcDateTimeSchema.nullable(),
   })
   .refine(
-    (summary) => (summary.decidedByStaffProfileId !== null) === (summary.decision !== "pending"),
-    {
-      message: "decidedByStaffProfileId is set iff decision is not pending",
-      path: ["decidedByStaffProfileId"],
-    },
+    (s) => (s.decidedByStaffProfileId !== null) === (s.decision !== "pending"),
+    issue("decidedByStaffProfileId", "decidedByStaffProfileId is set iff decision is not pending"),
   )
-  .refine((summary) => (summary.decidedAt !== null) === (summary.decision !== "pending"), {
-    message: "decidedAt is set iff decision is not pending",
-    path: ["decidedAt"],
-  })
   .refine(
-    (summary) => summary.decidedAt === null || atOrAfter(summary.decidedAt, summary.createdAt),
-    {
-      message: "decidedAt is before createdAt",
-      path: ["decidedAt"],
-    },
+    (s) => (s.decidedAt !== null) === (s.decision !== "pending"),
+    issue("decidedAt", "decidedAt is set iff decision is not pending"),
+  )
+  .refine(
+    (s) => s.decidedAt === null || atOrAfter(s.decidedAt, s.createdAt),
+    issue("decidedAt", "decidedAt is before createdAt"),
   );
 export type GovernanceMinutesAiSummary = z.infer<typeof GovernanceMinutesAiSummarySchema>;
+
+export const GovernanceMeetingInputSchema = z
+  .strictObject({ clientId: z.uuid(), ...meetingCore })
+  .refine(endsAfterStarts, endsAfterIssue)
+  .refine(withinMeetingLimit, maxHoursIssue);
+export type GovernanceMeetingInput = z.infer<typeof GovernanceMeetingInputSchema>;
+
+export const GovernanceMeetingCancelInputSchema = z.strictObject({
+  cancelReason: z.string().trim().min(1).max(300),
+});
+export type GovernanceMeetingCancelInput = z.infer<typeof GovernanceMeetingCancelInputSchema>;
+
+export const GovernanceResolutionInputSchema = z
+  .strictObject({ clientId: z.uuid(), ...resolutionCore })
+  .refine(passedMatchesVotes, passedIssue)
+  .refine(rejectedMatchesVotes, rejectedIssue);
+export type GovernanceResolutionInput = z.infer<typeof GovernanceResolutionInputSchema>;
+
+export const GovernanceAiSummaryDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "edited", "rejected"]),
+    editedSummary: z.string().trim().min(1).max(2000).nullable(),
+  })
+  .refine(
+    (d) => (d.editedSummary !== null) === (d.decision === "edited"),
+    issue("editedSummary", "editedSummary is set iff decision is edited"),
+  );
+export type GovernanceAiSummaryDecisionInput = z.infer<
+  typeof GovernanceAiSummaryDecisionInputSchema
+>;

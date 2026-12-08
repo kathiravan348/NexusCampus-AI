@@ -170,3 +170,23 @@ export const PolicyAcknowledgementSchema = z
     path: ["createdAt"],
   });
 export type PolicyAcknowledgement = z.infer<typeof PolicyAcknowledgementSchema>;
+
+/** Input for approving a draft policy version (M90, D140 rule 5, NEX-430). */
+export const PolicyVersionApproveInputSchema = z
+  .strictObject({
+    effectiveFrom: IsoDateSchema,
+    nextReviewOn: IsoDateSchema.nullable(),
+    approvingBodyId: IdSchema.nullable(),
+  })
+  .refine((v) => v.nextReviewOn === null || v.nextReviewOn > v.effectiveFrom, {
+    message: "nextReviewOn must be after effectiveFrom",
+    path: ["nextReviewOn"],
+  });
+export type PolicyVersionApproveInput = z.infer<typeof PolicyVersionApproveInputSchema>;
+
+/** Input for acknowledging an approved policy version for oneself (M90, V-2, NEX-430). */
+export const PolicyAcknowledgementInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  policyVersionId: IdSchema,
+});
+export type PolicyAcknowledgementInput = z.infer<typeof PolicyAcknowledgementInputSchema>;
