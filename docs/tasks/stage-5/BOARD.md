@@ -82,7 +82,7 @@
 | NEX-425 | M51 Substitute & cover screens (read + write controls), i18n, guides — split from NEX-375 (D168) | C | planned | → Codex | 375 |
 | NEX-376 | M57 Inventory & assets screens (read) — split D168 (read / write; writes with offline L2 stock counts follow), D170 dep on 375 dropped | C | done | Gemini | 369 |
 | NEX-377 | M58 Procurement & vendors screens (read) — split D168 (read / write), dep on 376 kept (same modules.ts, i18n, guides) | C | planned | → Gemini | 409, 376 |
-| NEX-378 | M59 Facilities & bookings (offline L2 tickets) | C | draft | — | 410, 377 |
+| NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 410, 377 |
 | NEX-379 | M89 Laboratory, workshop & equipment (offline L2 sign-off) | C | draft | — | 410, 378 |
 | NEX-380 | M63 Grievances & service desk | C | draft | — | 411, 379 |
 | NEX-381 | M87 Scholarships, financial aid & sponsorships | C | draft | — | 370, 380 |
