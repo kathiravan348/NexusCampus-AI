@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   PracticalCompetencySchema,
+  PracticalLogEntryInputSchema,
   PracticalLogEntrySchema,
   PracticalProgressSchema,
+  PracticalRejectInputSchema,
   type PracticalCompetency,
   type PracticalLogEntry,
+  type PracticalLogEntryInput,
   type PracticalProgress,
+  type PracticalRejectInput,
 } from "./practical-signoff";
 
 const competency: PracticalCompetency = {
@@ -179,5 +183,75 @@ describe("PracticalProgressSchema", () => {
     ["incomplete when the count alone is required and met", { complete: false }],
   ])("rejects %s", (_label, fields) => {
     expect(PracticalProgressSchema.safeParse({ ...progress, ...fields }).success).toBe(false);
+  });
+});
+
+const logEntryInput: PracticalLogEntryInput = {
+  clientId: "cc2a907f-3ab8-4978-92db-7558cd4c7ee8",
+  competencyId: competency.id,
+  learnerId: "learner-1",
+  startedAt: "2026-12-07T10:00:00Z",
+  endedAt: "2026-12-07T11:30:00Z",
+  assetId: null,
+  note: "Completed skills-lab observation.",
+  evidenceFileIds: ["file-1"],
+};
+
+describe("PracticalLogEntryInputSchema", () => {
+  it("accepts valid input with nullable assetId/note, trims note, and accepts exactly 24h", () => {
+    const parsed = PracticalLogEntryInputSchema.parse({
+      ...logEntryInput,
+      assetId: "asset-1",
+      note: "  Trimmed note  ",
+      startedAt: "2026-12-06T11:00:00.0001Z",
+      endedAt: "2026-12-07T11:00:00.00010Z",
+      evidenceFileIds: ["f1", "f2", "f3", "f4", "f5"],
+    });
+    expect(parsed.note).toBe("Trimmed note");
+    expect(
+      PracticalLogEntryInputSchema.parse({ ...logEntryInput, note: null, evidenceFileIds: [] })
+        .note,
+    ).toBeNull();
+  });
+
+  it.each([
+    ["an extra key", { extra: true }],
+    ["a supervisor field", { supervisorStaffProfileId: "staff-1" }],
+    ["a patient name", { patientName: "Example Patient" }],
+    ["a non-UUID clientId", { clientId: "entry-1" }],
+    ["endedAt equal to startedAt", { endedAt: "2026-12-07T10:00:00.000Z" }],
+    ["endedAt before startedAt", { endedAt: "2026-12-07T09:59:59Z" }],
+    [
+      "endedAt over 24 hours after startedAt",
+      { startedAt: "2026-12-06T11:00:00Z", endedAt: "2026-12-07T11:00:00.0001Z" },
+    ],
+    ["blank note", { note: "   " }],
+    ["overlong note", { note: "a".repeat(501) }],
+    ["six evidence file ids", { evidenceFileIds: ["f1", "f2", "f3", "f4", "f5", "f6"] }],
+    ["duplicate evidence file ids", { evidenceFileIds: ["file-1", "file-1"] }],
+  ])("rejects %s", (_label, fields) => {
+    expect(PracticalLogEntryInputSchema.safeParse({ ...logEntryInput, ...fields }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe("PracticalRejectInputSchema", () => {
+  it("accepts and trims a non-empty note up to 500 characters", () => {
+    const valid: PracticalRejectInput = PracticalRejectInputSchema.parse({
+      note: "  Missing pre-check step  ",
+    });
+    expect(valid.note).toBe("Missing pre-check step");
+    expect(PracticalRejectInputSchema.safeParse({ note: "a".repeat(500) }).success).toBe(true);
+  });
+
+  it.each([
+    ["an extra key", { note: "Repeat drill", extra: true }],
+    ["missing note", {}],
+    ["null note", { note: null }],
+    ["blank note", { note: "   " }],
+    ["overlong note", { note: "a".repeat(501) }],
+  ])("rejects %s", (_label, body) => {
+    expect(PracticalRejectInputSchema.safeParse(body).success).toBe(false);
   });
 });
