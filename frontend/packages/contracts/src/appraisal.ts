@@ -155,7 +155,7 @@ export const ManagerReviewInputSchema = SelfReviewInputSchema.extend({
 });
 export type ManagerReviewInput = z.infer<typeof ManagerReviewInputSchema>;
 
-/** One staff member's appraisal review in a cycle. */
+/** A staff appraisal review; comments are personal data, never logged (D140 rule 3, V-2). */
 export const AppraisalReviewSchema = z
   .strictObject({
     id: IdSchema,
@@ -214,7 +214,7 @@ export const PdCourseSchema = z
   .refine(validOrder, orderIssue);
 export type PdCourse = z.infer<typeof PdCourseSchema>;
 
-/** A staff member's professional certification. */
+/** A staff certification; `certificateFileId` is a D126 file id only (D140 rule 6). */
 export const StaffCertificationSchema = z
   .strictObject({
     id: IdSchema,
@@ -250,7 +250,7 @@ export const AppraisalAiDecisionInputSchema = z.strictObject({
 });
 export type AppraisalAiDecisionInput = z.infer<typeof AppraisalAiDecisionInputSchema>;
 
-/** AI advice with plain-words reasons and a person's decision (D140 rule 2, A-4, A-5). */
+/** AI advice; it never changes a rating, goal or review itself (D140 rule 2, A-4, A-5). */
 export const AppraisalAiSuggestionSchema = z
   .strictObject({
     id: IdSchema,
