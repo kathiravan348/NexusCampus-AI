@@ -19867,6 +19867,414 @@
     "message": "Manage institutional policies",
     "description": "Permission description: Maintain and publish institutional policy versions."
   },
+  "m90.nav.title": {
+    "message": "Governance & policies",
+    "description": "Module navigation and page title"
+  },
+  "m90.nav.summary": {
+    "message": "Read institutional policies and view governance meetings.",
+    "description": "Module menu description"
+  },
+  "m90.page.intro": {
+    "message": "Browse institutional policies, governance bodies and meeting records.",
+    "description": "Page introduction"
+  },
+  "m90.page.offline": {
+    "message": "You are offline. Previously loaded records are available.",
+    "description": "Notice when disconnected"
+  },
+  "m90.tab.policies": {
+    "message": "Policies",
+    "description": "Policy tab and section heading"
+  },
+  "m90.tab.meetings": {
+    "message": "Meetings",
+    "description": "Meetings tab and section heading"
+  },
+  "m90.action.offline": {
+    "message": "Connect to save",
+    "description": "Shown next to disabled online-only actions"
+  },
+  "m90.action.conflict": {
+    "message": "This change conflicts with an existing record. Refresh and try again.",
+    "description": "Safe error for HTTP 409"
+  },
+  "m90.action.invalid": {
+    "message": "Check the fields and try again.",
+    "description": "Safe error for HTTP 422"
+  },
+  "m90.action.notFound": {
+    "message": "This record is no longer available.",
+    "description": "Safe error for HTTP 404"
+  },
+  "m90.action.forbidden": {
+    "message": "You do not have permission to make this change.",
+    "description": "Safe error for HTTP 403"
+  },
+  "m90.action.back": {
+    "message": "Go back",
+    "description": "Dismisses a meeting cancellation confirmation"
+  },
+  "m90.action.viewDetails": {
+    "message": "View details",
+    "description": "Expands meeting details"
+  },
+  "m90.action.hideDetails": {
+    "message": "Hide details",
+    "description": "Collapses meeting details"
+  },
+  "m90.meeting.bodies": {
+    "message": "Governance bodies",
+    "description": "List heading for governance bodies"
+  },
+  "m90.meeting.kind.governingBoard": {
+    "message": "Governing board",
+    "description": "Governance body kind"
+  },
+  "m90.meeting.kind.academicSenate": {
+    "message": "Academic senate",
+    "description": "Governance body kind"
+  },
+  "m90.meeting.kind.committee": {
+    "message": "Committee",
+    "description": "Governance body kind"
+  },
+  "m90.meeting.kind.subCommittee": {
+    "message": "Subcommittee",
+    "description": "Governance body kind"
+  },
+  "m90.meeting.status.scheduled": {
+    "message": "Scheduled",
+    "description": "Meeting status badge"
+  },
+  "m90.meeting.status.held": {
+    "message": "Held",
+    "description": "Meeting status badge"
+  },
+  "m90.meeting.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Meeting status badge"
+  },
+  "m90.meeting.schedule": {
+    "message": "Schedule meeting",
+    "description": "Opens the meeting scheduling form"
+  },
+  "m90.meeting.cancel": {
+    "message": "Cancel meeting",
+    "description": "Opens the meeting cancellation confirmation"
+  },
+  "m90.meeting.hold": {
+    "message": "Mark held",
+    "description": "Marks a past meeting as held"
+  },
+  "m90.meeting.recordResolution": {
+    "message": "Record resolution",
+    "description": "Opens the form to record a resolution"
+  },
+  "m90.meeting.scheduleInvalid": {
+    "message": "Enter a body, meeting title and agenda. The end must be after the start and within 12 hours.",
+    "description": "Scheduling form validation"
+  },
+  "m90.meeting.scheduled": {
+    "message": "Meeting scheduled.",
+    "description": "Live confirmation after scheduling"
+  },
+  "m90.meeting.markedHeld": {
+    "message": "Meeting marked as held.",
+    "description": "Live confirmation after marking a meeting held"
+  },
+  "m90.meeting.cancelled": {
+    "message": "Meeting cancelled.",
+    "description": "Live confirmation after cancellation"
+  },
+  "m90.meeting.reasonInvalid": {
+    "message": "Enter a reason of 1 to 300 characters.",
+    "description": "Cancellation form validation"
+  },
+  "m90.meeting.resolutionInvalid": {
+    "message": "Check the agenda item, resolution number, text, and vote totals for the selected outcome.",
+    "description": "Resolution form validation"
+  },
+  "m90.meeting.resolutionRecorded": {
+    "message": "Resolution recorded.",
+    "description": "Live confirmation after recording a resolution"
+  },
+  "m90.meeting.cancelDescription": {
+    "message": "Confirm that you want to cancel this scheduled meeting.",
+    "description": "Cancellation confirmation dialog description"
+  },
+  "m90.meeting.body": {
+    "message": "Governance body",
+    "description": "Meeting body field"
+  },
+  "m90.meeting.titleField": {
+    "message": "Meeting title",
+    "description": "Meeting title field"
+  },
+  "m90.meeting.start": {
+    "message": "Start ({timeZone})",
+    "description": "Start field using the tenant time zone"
+  },
+  "m90.meeting.end": {
+    "message": "End ({timeZone})",
+    "description": "End field using the tenant time zone"
+  },
+  "m90.meeting.location": {
+    "message": "Location (optional)",
+    "description": "Optional meeting location field"
+  },
+  "m90.meeting.agenda": {
+    "message": "Agenda",
+    "description": "Ordered agenda heading"
+  },
+  "m90.meeting.agendaLines": {
+    "message": "Agenda items, one per line",
+    "description": "Scheduling field with one title per line"
+  },
+  "m90.meeting.agendaItem": {
+    "message": "Agenda item",
+    "description": "Choose the agenda item for a resolution"
+  },
+  "m90.meeting.agendaOption": {
+    "message": "{number}. {title}",
+    "description": "Agenda option with position and title"
+  },
+  "m90.meeting.reason": {
+    "message": "Cancellation reason",
+    "description": "Cancellation reason field"
+  },
+  "m90.meeting.resolutionNumber": {
+    "message": "Resolution number",
+    "description": "Resolution identifier field"
+  },
+  "m90.meeting.resolutionText": {
+    "message": "Resolution text",
+    "description": "Resolution text field"
+  },
+  "m90.meeting.resolutions": {
+    "message": "Resolutions",
+    "description": "Resolutions list heading"
+  },
+  "m90.meeting.votesFor": {
+    "message": "Votes for",
+    "description": "Count field for votes in favour"
+  },
+  "m90.meeting.votesAgainst": {
+    "message": "Votes against",
+    "description": "Count field for votes against"
+  },
+  "m90.meeting.abstentions": {
+    "message": "Abstentions",
+    "description": "Count field for abstentions"
+  },
+  "m90.meeting.outcome": {
+    "message": "Outcome",
+    "description": "Resolution outcome field"
+  },
+  "m90.meeting.outcome.passed": {
+    "message": "Passed",
+    "description": "Resolution outcome badge or option"
+  },
+  "m90.meeting.outcome.rejected": {
+    "message": "Rejected",
+    "description": "Resolution outcome badge or option"
+  },
+  "m90.meeting.outcome.deferred": {
+    "message": "Deferred",
+    "description": "Resolution outcome badge or option"
+  },
+  "m90.meeting.votes": {
+    "message": "{for} for, {against} against, {abstain} abstained",
+    "description": "Aggregate votes on a resolution"
+  },
+  "m90.minutes.title": {
+    "message": "Minutes",
+    "description": "Heading for meeting minutes"
+  },
+  "m90.minutes.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Label on every AI minutes summary"
+  },
+  "m90.minutes.actionItems": {
+    "message": "Action items",
+    "description": "List of actions suggested by AI"
+  },
+  "m90.minutes.actionDue": {
+    "message": "Due {date}",
+    "description": "Due date of a suggested action item"
+  },
+  "m90.minutes.approve": {
+    "message": "Approve minutes",
+    "description": "Opens the minutes approval confirmation"
+  },
+  "m90.minutes.approveDescription": {
+    "message": "Confirm that these draft minutes are ready for approval.",
+    "description": "Minutes approval dialog description"
+  },
+  "m90.minutes.approved": {
+    "message": "Minutes approved.",
+    "description": "Live confirmation after approving minutes"
+  },
+  "m90.minutes.approvedAt": {
+    "message": "Approved on {date}",
+    "description": "Approval date shown on approved minutes"
+  },
+  "m90.minutes.editTitle": {
+    "message": "Edit AI summary",
+    "description": "Dialog title for editing an AI summary"
+  },
+  "m90.minutes.summary": {
+    "message": "Edited summary",
+    "description": "Edited summary text field"
+  },
+  "m90.minutes.summaryInvalid": {
+    "message": "Enter a summary of 1 to 2,000 characters.",
+    "description": "Validation error for missing or long summary"
+  },
+  "m90.minutes.decisionSaved": {
+    "message": "Summary decision saved.",
+    "description": "Live confirmation of human decision"
+  },
+  "m90.minutes.choose.accepted": {
+    "message": "Accept",
+    "description": "Accept pending AI summary"
+  },
+  "m90.minutes.choose.edited": {
+    "message": "Edit",
+    "description": "Open form to edit pending AI summary"
+  },
+  "m90.minutes.choose.rejected": {
+    "message": "Reject",
+    "description": "Reject pending AI summary"
+  },
+  "m90.minutes.decision.pending": {
+    "message": "Pending",
+    "description": "AI summary decision badge"
+  },
+  "m90.minutes.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI summary decision badge"
+  },
+  "m90.minutes.decision.edited": {
+    "message": "Edited",
+    "description": "AI summary decision badge"
+  },
+  "m90.minutes.decision.rejected": {
+    "message": "Rejected",
+    "description": "AI summary decision badge"
+  },
+  "m90.policy.category.safeguarding": {
+    "message": "Safeguarding",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.academic": {
+    "message": "Academic",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.hr": {
+    "message": "Human resources",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.finance": {
+    "message": "Finance",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.itData": {
+    "message": "IT & data",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.healthSafety": {
+    "message": "Health & safety",
+    "description": "Policy category badge"
+  },
+  "m90.policy.category.other": {
+    "message": "Other",
+    "description": "Policy category badge"
+  },
+  "m90.policy.currentVersion": {
+    "message": "Current version {number}",
+    "description": "Currently approved version number"
+  },
+  "m90.policy.versions": {
+    "message": "Versions",
+    "description": "Policy version list heading"
+  },
+  "m90.policy.version": {
+    "message": "Version {number}",
+    "description": "Version number for a policy or the minutes"
+  },
+  "m90.policy.status.draft": {
+    "message": "Draft",
+    "description": "Draft policy version or minutes badge"
+  },
+  "m90.policy.status.approved": {
+    "message": "Approved",
+    "description": "Approved policy version or minutes badge"
+  },
+  "m90.policy.status.superseded": {
+    "message": "Superseded",
+    "description": "Badge for a policy version replaced by a newer version"
+  },
+  "m90.policy.effectiveFrom": {
+    "message": "Effective from {date}",
+    "description": "Date a policy version takes effect"
+  },
+  "m90.policy.nextReview": {
+    "message": "Next review on {date}",
+    "description": "Next policy version review date"
+  },
+  "m90.policy.effectiveField": {
+    "message": "Effective from",
+    "description": "Required effective date for policy approval"
+  },
+  "m90.policy.reviewField": {
+    "message": "Next review (optional)",
+    "description": "Optional review date for policy approval"
+  },
+  "m90.policy.approvingBody": {
+    "message": "Approving body (optional)",
+    "description": "Optional approving body for policy approval"
+  },
+  "m90.policy.noApprovingBody": {
+    "message": "No approving body",
+    "description": "Empty choice in approving body selector"
+  },
+  "m90.policy.approve": {
+    "message": "Approve version",
+    "description": "Opens the policy version approval confirmation"
+  },
+  "m90.policy.approveDescription": {
+    "message": "Approving this draft supersedes the current approved version.",
+    "description": "Policy approval confirmation warning"
+  },
+  "m90.policy.approvalInvalid": {
+    "message": "Enter an effective date. If you enter a review date, it must be after the effective date.",
+    "description": "Policy approval dates validation error"
+  },
+  "m90.policy.versionApproved": {
+    "message": "Policy version approved.",
+    "description": "Live confirmation after approving a policy version"
+  },
+  "m90.policy.acknowledge": {
+    "message": "Acknowledge",
+    "description": "Confirm having read a policy version"
+  },
+  "m90.policy.acknowledged": {
+    "message": "Acknowledged",
+    "description": "State when the viewer has acknowledged this version"
+  },
+  "m90.policy.needed": {
+    "message": "Acknowledgement needed",
+    "description": "State when a policy version requires the viewer to acknowledge it"
+  },
+  "m90.policy.queued": {
+    "message": "Waiting to send",
+    "description": "State while acknowledgement waits in offline outbox"
+  },
+  "m90.action.confirm": {
+    "message": "Confirm",
+    "description": "Submits the confirmation for a governance or policy change"
+  },
   "m91.permission.mediaRead": {
     "message": "View learning media",
     "description": "Permission description: View learning photos and videos under the media consent rules."
