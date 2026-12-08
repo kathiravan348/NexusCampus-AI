@@ -70,7 +70,7 @@
 | NEX-420 | M49 write controls: clock in / out (offline L2 queue), leave apply / cancel / decide, i18n, guides — split D164 | C | done | Gemini | 419 |
 | NEX-373 | M48 payroll screens (read, online only): pay runs, payslips (own for staff), filings, bank files, AI flags — split D165 | C | planned | → Gemini | 406, 420 |
 | NEX-421 | M48 writes (mocks + services): pay run calculate / approve / pay / cancel, payslip publish, AI flag decide, payslip file link — split D165 | B | planned | → Gemini | 406, 373 |
-| NEX-422 | M48 write controls in the Payroll screens, i18n, guides — split D165 | C | draft | — | 421 |
+| NEX-422 | M48 write controls in the Payroll screens, i18n, guides — split D165 | C | planned | → Gemini | 373, 421 |
 | NEX-374 | M50 Appraisal & development | C | draft | — | 407, 422 |
 | NEX-375 | M51 Substitute & cover (offline L2; proposals confirmed by a person) | C | draft | — | 408, 374 |
 | NEX-376 | M57 Inventory & assets (offline L2 stock counts) | C | draft | — | 369, 375 |
