@@ -1,13 +1,19 @@
 import { describe, expect, it } from "vitest";
 import {
+  ServiceAiDecisionInputSchema,
+  ServiceAssignInputSchema,
   ServiceCatalogueItemSchema,
+  ServiceCommentInputSchema,
   ServiceDeskAiSuggestionSchema,
   ServiceRequestEventSchema,
+  ServiceRequestInputSchema,
   ServiceRequestSchema,
+  ServiceStatusInputSchema,
   type ServiceCatalogueItem,
   type ServiceDeskAiSuggestion,
   type ServiceRequest,
   type ServiceRequestEvent,
+  type ServiceRequestInput,
 } from "./index";
 
 const createdAt = "2026-12-07T09:00:00Z";
@@ -228,5 +234,72 @@ describe("ServiceDeskAiSuggestionSchema", () => {
     ["a decision timestamp on pending triage", triage, { decidedAt: updatedAt }],
   ])("rejects %s", (_label, value, change) => {
     expect(ServiceDeskAiSuggestionSchema.safeParse({ ...value, ...change }).success).toBe(false);
+  });
+});
+
+const reqIn: ServiceRequestInput = {
+  clientId: "11111111-1111-4111-8111-111111111111",
+  kind: "request",
+  catalogueItemId: catalogueItem.id,
+  anonymous: false,
+  subject: "Classroom display",
+  body: "The classroom display needs a new cable.",
+  namedPersonIds: [],
+  attachmentFileIds: ["file-1"],
+};
+
+describe("M63 write input schemas", () => {
+  it("parses valid write inputs and rejects invalid ones", () => {
+    const grv: ServiceRequestInput = {
+      ...reqIn,
+      kind: "grievance",
+      catalogueItemId: null,
+      anonymous: true,
+      namedPersonIds: ["person-2"],
+    };
+    const cmp = { ...reqIn, kind: "complaint", catalogueItemId: null };
+    expect(ServiceRequestInputSchema.parse(reqIn)).toEqual(reqIn);
+    expect(ServiceRequestInputSchema.parse(cmp).kind).toBe("complaint");
+    expect(ServiceRequestInputSchema.parse(grv)).toEqual(grv);
+    expect(ServiceCommentInputSchema.parse({ text: "Ok", visibility: "requester" }).text).toBe(
+      "Ok",
+    );
+    expect(ServiceAssignInputSchema.parse({ staffProfileId: "sp-1" }).staffProfileId).toBe("sp-1");
+    expect(ServiceStatusInputSchema.parse({ toStatus: "closed", note: null }).note).toBeNull();
+    expect(ServiceStatusInputSchema.parse({ toStatus: "waiting", note: "Wait" }).note).toBe("Wait");
+    expect(
+      ServiceAiDecisionInputSchema.parse({ decision: "edited", editedText: "Edit" }).editedText,
+    ).toBe("Edit");
+    expect(
+      ServiceAiDecisionInputSchema.parse({ decision: "accepted", editedText: null }).decision,
+    ).toBe("accepted");
+    const badReqs = [
+      { ...reqIn, extra: true },
+      { ...reqIn, clientId: "bad" },
+      { ...reqIn, catalogueItemId: null },
+      { ...reqIn, kind: "complaint" },
+      { ...reqIn, anonymous: true },
+      { ...cmp, anonymous: true },
+      { ...reqIn, namedPersonIds: ["person-2"] },
+      { ...grv, namedPersonIds: ["p1", "p1"] },
+      { ...grv, namedPersonIds: Array.from({ length: 11 }, (_, i) => `p-${i}`) },
+      { ...reqIn, attachmentFileIds: ["f1", "f1"] },
+      { ...reqIn, attachmentFileIds: Array.from({ length: 6 }, (_, i) => `f-${i}`) },
+    ];
+    for (const v of badReqs) expect(ServiceRequestInputSchema.safeParse(v).success).toBe(false);
+    for (const r of [
+      ServiceCommentInputSchema.safeParse({ text: "   ", visibility: "requester" }),
+      ServiceCommentInputSchema.safeParse({ text: "ok", visibility: "requester", extra: 1 }),
+      ServiceAssignInputSchema.safeParse({ staffProfileId: "" }),
+      ServiceAssignInputSchema.safeParse({ staffProfileId: "sp-1", extra: 1 }),
+      ServiceStatusInputSchema.safeParse({ toStatus: "closed", note: "   " }),
+      ServiceStatusInputSchema.safeParse({ toStatus: "closed", note: "x".repeat(501) }),
+      ServiceAiDecisionInputSchema.safeParse({ decision: "edited", editedText: null }),
+      ServiceAiDecisionInputSchema.safeParse({ decision: "accepted", editedText: "no" }),
+      ServiceAiDecisionInputSchema.safeParse({ decision: "rejected", editedText: "no" }),
+      ServiceAiDecisionInputSchema.safeParse({ decision: "pending", editedText: null }),
+    ]) {
+      expect(r.success).toBe(false);
+    }
   });
 });
