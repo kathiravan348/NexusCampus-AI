@@ -82,7 +82,7 @@
 | NEX-425 | M51 Substitute & cover screens (read + write controls), i18n, guides — split from NEX-375 (D168) | C | done | Codex | 375 |
 | NEX-376 | M57 Inventory & assets screens (read) — split D168 (read / write; writes with offline L2 stock counts follow), D170 dep on 375 dropped | C | done | Gemini | 369 |
 | NEX-377 | M58 Procurement & vendors screens (read) — split D168 (read / write), dep on 376 kept (same modules.ts, i18n, guides) | C | done | Gemini | 409, 376 |
-| NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | ready-for-review | Codex | 410, 377 |
+| NEX-378 | M59 Facilities & bookings screens (read) — split D168 (read / write), dep on 377 kept (same modules.ts, i18n, guides) | C | done | Codex | 410, 377 |
 | NEX-426 | M89 writes (mocks + services): record practical entry, sign off (L2), reject — split from NEX-379 (D168, read / write), D170 no dep on 378 (no file overlap) | B | done | Gemini | 410 |
 | NEX-379 | M89 Laboratory, workshop & equipment screens (read + write controls) — writes split to NEX-426 (D168), dep on 378 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 378, 426 |
 | NEX-427 | M63 writes (mocks + services): raise (L2; grievance online only), comment, assign, status, AI decision — split from NEX-380 (D168, read / write), D170 no dep on 379 (no file overlap) | B | done | Gemini | 411 |
