@@ -9,10 +9,15 @@ import {
   VendorQuoteSchema,
   VendorSchema,
   pageSchema,
+  type GoodsReceiptInput,
   type ProcurementQuoteComparisonDecisionInput,
+  type PurchaseOrderInput,
+  type PurchaseOrderStatusInput,
   type PurchaseRequisitionDecisionInput,
   type PurchaseRequisitionInput,
   type PurchaseRequisitionStatusInput,
+  type VendorInvoiceDecisionInput,
+  type VendorInvoiceInput,
   type VendorQuoteInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
@@ -216,5 +221,70 @@ export function useDecideQuoteComparison() {
       queryKeys.m58.procurementQuoteComparisons(s, null),
       queryKeys.m58.procurementQuoteComparisons(s, comparison.requisitionId),
     ],
+  );
+}
+
+function orderKeys(scope: KeyScope, id: string) {
+  return [queryKeys.m58.purchaseOrders(scope), queryKeys.m58.purchaseOrder(scope, id)];
+}
+
+export function useRaisePurchaseOrder() {
+  return useOnlineProcurementWrite(
+    (input: PurchaseOrderInput) => ({ path: "/purchase-orders", input }),
+    PurchaseOrderSchema,
+    (s, order) => orderKeys(s, order.id),
+  );
+}
+
+export function useSetPurchaseOrderStatus() {
+  return useOnlineProcurementWrite(
+    ({ purchaseOrderId, input }: { purchaseOrderId: string; input: PurchaseOrderStatusInput }) => ({
+      path: `/purchase-orders/${encodeURIComponent(purchaseOrderId)}/status`,
+      input,
+    }),
+    PurchaseOrderSchema,
+    (s, order) => orderKeys(s, order.id),
+  );
+}
+
+export function useRecordGoodsReceipt() {
+  return useOnlineProcurementWrite(
+    (input: GoodsReceiptInput) => ({ path: "/goods-receipts", input }),
+    GoodsReceiptSchema,
+    (s, receipt) => [
+      ...orderKeys(s, receipt.purchaseOrderId),
+      queryKeys.m58.goodsReceipts(s, null),
+      queryKeys.m58.goodsReceipts(s, receipt.purchaseOrderId),
+      queryKeys.m57.stockLevels(s, null).slice(0, -1),
+      queryKeys.m57.stockMovements(s, null, null).slice(0, -2),
+    ],
+  );
+}
+
+function invoiceKeys(s: KeyScope, orderId: string) {
+  return [
+    queryKeys.m58.vendorInvoices(s, null),
+    queryKeys.m58.vendorInvoices(s, orderId),
+    queryKeys.m58.purchaseThreeWayMatches(s, null),
+    queryKeys.m58.purchaseThreeWayMatches(s, orderId),
+  ];
+}
+
+export function useRecordVendorInvoice() {
+  return useOnlineProcurementWrite(
+    (input: VendorInvoiceInput) => ({ path: "/vendor-invoices", input }),
+    VendorInvoiceSchema,
+    (s, invoice) => invoiceKeys(s, invoice.purchaseOrderId),
+  );
+}
+
+export function useDecideVendorInvoice() {
+  return useOnlineProcurementWrite(
+    ({ invoiceId, input }: { invoiceId: string; input: VendorInvoiceDecisionInput }) => ({
+      path: `/vendor-invoices/${encodeURIComponent(invoiceId)}/decision`,
+      input,
+    }),
+    VendorInvoiceSchema,
+    (s, invoice) => invoiceKeys(s, invoice.purchaseOrderId),
   );
 }

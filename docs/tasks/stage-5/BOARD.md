@@ -102,7 +102,7 @@
 | NEX-433 | M57 writes (mocks + services): stock movements (L2), stock counts and count lines (L2), reorder decisions, asset status — D173 rule 1 | B | done | Codex | 387 |
 | NEX-434 | M57 write controls in the Inventory & assets screens, i18n, guides — split from NEX-433 (D168) | C | done | Codex | 433 |
 | NEX-435 | M58 requisition writes (mocks + services): requisitions (raise, submit, cancel, approve, reject), vendor quotes, AI comparison decision — D173 rule 1; orders split to NEX-462 (D168) | B | done | Codex | 433 |
-| NEX-462 | M58 order writes (mocks + services): purchase orders (raise, issue, cancel), goods receipts (M57 receipt movements), vendor invoices and 3-way match, invoice decision — split from NEX-435 (D168) | B | planned | → Codex | 435 |
+| NEX-462 | M58 order writes (mocks + services): purchase orders (raise, issue, cancel), goods receipts (M57 receipt movements), vendor invoices and 3-way match, invoice decision — split from NEX-435 (D168) | B | ready-for-review | Codex | 435 |
 | NEX-436 | M58 write controls in the Procurement & vendors screens, i18n, guides — split from NEX-435 / NEX-462 (D168) | C | draft | — | 462, 434 |
 | NEX-437 | M59 writes (mocks + services): bookings (clash check, approve, cancel), maintenance tickets (raise L2, assign, status), AI triage decision — D173 rule 1 | B | draft | — | 462 |
 | NEX-438 | M59 write controls in the Facilities & bookings screens, i18n, guides — split from NEX-437 (D168) | C | draft | — | 437, 436 |

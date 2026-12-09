@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  GoodsReceiptInputSchema,
   GoodsReceiptSchema,
+  PurchaseOrderInputSchema,
   PurchaseOrderSchema,
+  PurchaseOrderStatusInputSchema,
   PurchaseThreeWayMatchSchema,
+  VendorInvoiceDecisionInputSchema,
+  VendorInvoiceInputSchema,
   VendorInvoiceSchema,
 } from "./index";
 
@@ -86,6 +91,52 @@ const match = {
   result: "match",
   computedAt: time,
 };
+
+describe("M58 order write inputs", () => {
+  it("accepts order references and requires a reason only on cancellation", () => {
+    const input = { requisitionId: order.requisitionId, vendorQuoteId: "quote-1" };
+    const status = PurchaseOrderStatusInputSchema.safeParse;
+    expect(PurchaseOrderInputSchema.safeParse(input).success).toBe(true);
+    expect(PurchaseOrderInputSchema.safeParse({ ...input, currency: "INR" }).success).toBe(false);
+    expect(status(cancellation).success).toBe(true);
+    expect(status({ status: "cancelled" }).success).toBe(false);
+    expect(status({ ...cancellation, status: "issued" }).success).toBe(false);
+  });
+
+  it("validates receipt lines and rejects duplicate line numbers and caller-supplied files", () => {
+    const { purchaseOrderId, storeId, receivedAt, lines } = receipt;
+    const input = { purchaseOrderId, storeId, receivedAt, lines };
+    const parse = GoodsReceiptInputSchema.safeParse;
+    expect(parse(input).success).toBe(true);
+    expect(parse({ ...input, lines: [receiptLine, receiptLine] }).success).toBe(false);
+    expect(parse({ ...input, deliveryNoteFileId: "file-1" }).success).toBe(false);
+    expect(parse({ ...input, lines: [{ ...receiptLine, acceptedQuantity: 5 }] }).success).toBe(
+      false,
+    );
+  });
+
+  it("accepts server-priced invoice inputs and rejects bank fields and invalid decisions", () => {
+    const { purchaseOrderId, invoiceNumber, invoiceDate, dueDate, taxAmount } = invoice;
+    const input = {
+      purchaseOrderId,
+      invoiceNumber,
+      invoiceDate,
+      dueDate,
+      taxAmount,
+      lines: [{ lineNo: 1, quantity: 4, unitPrice: 200 }],
+    };
+    const parse = VendorInvoiceInputSchema.safeParse;
+    const decision = VendorInvoiceDecisionInputSchema.safeParse;
+    expect(parse(input).success).toBe(true);
+    expect(parse({ ...input, dueDate: "2000-01-01" }).success).toBe(false);
+    expect(parse({ ...input, bankAccount: "example", totalAmount: 850 }).success).toBe(false);
+    expect(decision({ decision: "rejected", rejectionNote: "Quantity changed" }).success).toBe(
+      true,
+    );
+    expect(decision({ decision: "rejected" }).success).toBe(false);
+    expect(decision({ decision: "paid" }).success).toBe(false);
+  });
+});
 
 describe("PurchaseOrderSchema", () => {
   it("accepts a draft order and trims descriptions", () => {

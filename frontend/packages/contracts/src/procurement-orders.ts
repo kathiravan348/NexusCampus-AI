@@ -220,3 +220,64 @@ export const PurchaseThreeWayMatchSchema = z
     },
   );
 export type PurchaseThreeWayMatch = z.infer<typeof PurchaseThreeWayMatchSchema>;
+
+export const PurchaseOrderInputSchema = z.strictObject({
+  requisitionId: IdSchema,
+  vendorQuoteId: IdSchema,
+});
+export type PurchaseOrderInput = z.infer<typeof PurchaseOrderInputSchema>;
+
+export const PurchaseOrderStatusInputSchema = z
+  .strictObject({
+    status: z.enum(["issued", "cancelled"]),
+    cancelReason: NoteSchema.nullish(),
+  })
+  .refine((input) => (input.cancelReason != null) === (input.status === "cancelled"), {
+    path: ["cancelReason"],
+    message: "cancelReason is required only for cancellation",
+  });
+export type PurchaseOrderStatusInput = z.infer<typeof PurchaseOrderStatusInputSchema>;
+
+export const GoodsReceiptInputSchema = z.strictObject({
+  purchaseOrderId: IdSchema,
+  storeId: IdSchema,
+  receivedAt: UtcDateTimeSchema,
+  lines: z.array(GoodsReceiptLineSchema).min(1).max(50).refine(uniqueLineNumbers, lineIssue),
+});
+export type GoodsReceiptInput = z.infer<typeof GoodsReceiptInputSchema>;
+
+const VendorInvoiceLineInputSchema = z.strictObject({
+  lineNo: LineNumberSchema,
+  quantity: z.int().min(0).max(100000),
+  unitPrice: NonnegativeMinorUnitsSchema,
+});
+
+export const VendorInvoiceInputSchema = z
+  .strictObject({
+    purchaseOrderId: IdSchema,
+    invoiceNumber: z.string().trim().min(1).max(60),
+    invoiceDate: IsoDateSchema,
+    dueDate: IsoDateSchema,
+    taxAmount: NonnegativeMinorUnitsSchema,
+    lines: z
+      .array(VendorInvoiceLineInputSchema)
+      .min(1)
+      .max(50)
+      .refine(uniqueLineNumbers, lineIssue),
+  })
+  .refine((input) => input.dueDate >= input.invoiceDate, {
+    path: ["dueDate"],
+    message: "dueDate is before invoiceDate",
+  });
+export type VendorInvoiceInput = z.infer<typeof VendorInvoiceInputSchema>;
+
+export const VendorInvoiceDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["approved", "rejected"]),
+    rejectionNote: NoteSchema.nullish(),
+  })
+  .refine((input) => (input.rejectionNote != null) === (input.decision === "rejected"), {
+    path: ["rejectionNote"],
+    message: "rejectionNote is required only for rejection",
+  });
+export type VendorInvoiceDecisionInput = z.infer<typeof VendorInvoiceDecisionInputSchema>;
