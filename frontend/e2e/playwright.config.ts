@@ -17,7 +17,13 @@ export default defineConfig({
   fullyParallel: true,
   retries: 0,
   reporter: [["list"], ["html", { outputFolder: "../playwright-report", open: "never" }]],
-  use: { baseURL: PREVIEW, trace: "retain-on-failure", screenshot: "only-on-failure" },
+  use: {
+    baseURL: PREVIEW,
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+    // Review machines can use their installed Chrome when the bundled browser is unavailable.
+    ...(process.env["NEXUS_E2E_CHROME"] === "1" ? { channel: "chrome" } : {}),
+  },
   webServer: [
     {
       command:
