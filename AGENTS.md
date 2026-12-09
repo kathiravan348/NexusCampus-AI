@@ -37,6 +37,9 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
   `Security pass: Claude` also gets Claude's security pass before the merge (`CLAUDE.md`). Claude (or Codex as
   backup lead) reviews in full instead only when the peer is out of quota or at its reserve, the peer's checks were
   not green, the diff changes files outside the task's `Files`, or the Owner says so.
+- **D172 (until the Owner says otherwise):** Codex builds every task and reviews its own tasks in a fresh harness
+  review run, including the security checks on the `Security pass` files; Claude only plans (no reviews, no
+  security passes); the tick merges `reviewed-done` branches whose diff stays inside `Files`. Gemini waits.
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names
   another agent, it does not plan. Otherwise it sets `Planning lock: <agent>` before editing plan docs or task scope,
   and clears it when done.

@@ -1,7 +1,8 @@
 # Claude (Claude Code) — NexusCampus
 
 Read `AGENTS.md` first. It is the rulebook for every agent. This file only adds Claude's role.
-Board name: `Claude`. **Default role: planner and reviewer** (D57). The Owner may also say "Build NEX-###".
+Board name: `Claude`. **Default role: planner and reviewer** (D57). **D172: planner only** — Codex builds and
+self-reviews every task (security checks included); Claude does no reviews or security passes until the Owner says otherwise. The Owner may also say "Build NEX-###".
 
 **Reviewer** — first, each session:
 1. Read `AGENTS.md`, `docs/tasks/BOARD.md` (index) and the current stage board it points to.

@@ -34,7 +34,8 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 4. Run `fnm exec --using=24 -- pnpm --dir frontend review:check` (backend tasks also
    `uv run --project backend backend-check`) until green, and the live check the task names.
 5. **1 commit** `NEX-###: …` with code, tests, guides, handoff and `ready-for-review`. Do not merge, do not push.
-   Gemini peer-reviews it (D168); Codex never reviews a task it built.
+   Gemini peer-reviews it (D168); Codex never reviews a task it built — except under D172, where Codex reviews its
+   own tasks in a fresh harness review run, security checks on the `Security pass` files included.
 
 **Peer review (D168):** Codex reviews the tasks Gemini or Claude built, usually started by the orchestrator's review
 harness: steps 1–3 below and the `review:` commit of step 4, but never the merge (the lead merges).
