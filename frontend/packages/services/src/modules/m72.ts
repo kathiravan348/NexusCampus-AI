@@ -17,7 +17,7 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import { ApiRequestError, type Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders } from "../mutation";
-import { useScopedQuery, useServices } from "../query";
+import { NO_PERSIST, useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const AccreditationFrameworkPage = pageSchema(AccreditationFrameworkSchema);
@@ -46,6 +46,8 @@ export function useAccreditationEvidenceLinks(criterionId: string | null = null)
     (s) => queryKeys.m72.accreditationEvidenceLinks(s, criterionId),
     (c, signal) =>
       c.get("/accreditation-evidence-links", AccreditationEvidenceLinkPage, query, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -57,6 +59,8 @@ export function useAccreditationSelfStudyReports(frameworkId: string | null = nu
       c.get("/accreditation-self-study-reports", AccreditationSelfStudyReportPage, query, {
         signal,
       }),
+    true,
+    NO_PERSIST,
   );
 }
 

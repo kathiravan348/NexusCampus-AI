@@ -13,6 +13,7 @@ import {
   useQueryClient,
   type QueryClientConfig,
   type QueryKey,
+  type QueryMeta,
   type UseQueryResult,
 } from "@tanstack/react-query";
 import {
@@ -243,12 +244,14 @@ export function useScopedQuery<T>(
   key: (scope: KeyScope) => QueryKey,
   fetch: (client: ApiClient, signal: AbortSignal) => Promise<T>,
   enabled = true,
+  meta?: QueryMeta,
 ): UseQueryResult<T, Error> {
   const { client, scope } = useServices();
   return useQuery({
     queryKey: scope ? key(scope) : ["signed-out"],
     queryFn: ({ signal }) => fetch(client, signal),
     enabled: scope !== null && enabled,
+    ...(meta ? { meta } : {}),
   });
 }
 
