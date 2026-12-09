@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ResearchEthicsApprovalSchema,
+  ResearchEthicsDecisionInputSchema,
   ResearchPublicationAuthorSchema,
   ResearchPublicationSchema,
   type ResearchEthicsApproval,
@@ -186,5 +187,79 @@ describe("ResearchEthicsApprovalSchema", () => {
     for (const extra of [{ participantName: "Asha Rao" }, { consent: true }]) {
       expect(ResearchEthicsApprovalSchema.safeParse({ ...draft, ...extra }).success).toBe(false);
     }
+  });
+});
+
+describe("ResearchEthicsDecisionInputSchema", () => {
+  const validDecisions = [
+    { decision: "approved", conditions: null, validFrom: "2026-12-01", validUntil: "2027-12-01" },
+    {
+      decision: "approved_with_conditions",
+      conditions: "Submit quarterly protocol reports.",
+      validFrom: "2026-12-01",
+      validUntil: "2027-12-01",
+    },
+    { decision: "rejected", conditions: null, validFrom: null, validUntil: null },
+  ] as const;
+
+  it.each(validDecisions)("accepts $decision", (value) => {
+    expect(ResearchEthicsDecisionInputSchema.parse(value)).toEqual(value);
+  });
+
+  it.each([
+    [
+      "approved_with_conditions without conditions",
+      {
+        decision: "approved_with_conditions",
+        conditions: null,
+        validFrom: "2026-12-01",
+        validUntil: "2027-12-01",
+      },
+      "conditions",
+    ],
+    [
+      "approved with conditions",
+      {
+        decision: "approved",
+        conditions: "Extra",
+        validFrom: "2026-12-01",
+        validUntil: "2027-12-01",
+      },
+      "conditions",
+    ],
+    [
+      "approved without validity",
+      { decision: "approved", conditions: null, validFrom: null, validUntil: null },
+      "validFrom",
+    ],
+    [
+      "rejected with validity",
+      {
+        decision: "rejected",
+        conditions: null,
+        validFrom: "2026-12-01",
+        validUntil: "2027-12-01",
+      },
+      "validFrom",
+    ],
+    [
+      "validUntil equal to validFrom",
+      {
+        decision: "approved",
+        conditions: null,
+        validFrom: "2026-12-01",
+        validUntil: "2026-12-01",
+      },
+      "validUntil",
+    ],
+    [
+      "extra fields",
+      { decision: "rejected", conditions: null, validFrom: null, validUntil: null, extra: true },
+      undefined,
+    ],
+  ])("rejects %s", (_label, value, path) => {
+    const res = ResearchEthicsDecisionInputSchema.safeParse(value);
+    expect(res.success).toBe(false);
+    if (!res.success && path) expect(res.error.issues[0]?.path[0]).toBe(path);
   });
 });

@@ -134,3 +134,88 @@ export const ResearchBudgetLineSchema = z
   })
   .refine(validTimestampOrder, timestampOrderIssue);
 export type ResearchBudgetLine = z.infer<typeof ResearchBudgetLineSchema>;
+
+/** Input for proposing a new research project (M71, NEX-431). */
+export const ResearchProjectInputSchema = z
+  .strictObject({
+    clientId: z.uuid(),
+    code: z.string().regex(/^[A-Z0-9][A-Z0-9/-]{1,31}$/),
+    title: z.string().trim().min(1).max(300),
+    summary: z.string().trim().min(1).max(2000).nullable(),
+    startOn: IsoDateSchema,
+    endOn: IsoDateSchema.nullable(),
+    team: z
+      .array(ResearchTeamMemberSchema)
+      .min(1)
+      .max(30)
+      .refine((team) => new Set(team.map((member) => member.staffProfileId)).size === team.length, {
+        message: "Team staff profile ids must be unique",
+      })
+      .refine((team) => team.filter(({ role }) => role === "principal_investigator").length === 1, {
+        message: "The team must have exactly one principal investigator",
+      }),
+    learnerIds: z
+      .array(IdSchema)
+      .max(30)
+      .refine((ids) => new Set(ids).size === ids.length, { message: "Learner ids must be unique" }),
+  })
+  .refine((row) => row.endOn === null || row.endOn >= row.startOn, {
+    message: "endOn is before startOn",
+    path: ["endOn"],
+  });
+export type ResearchProjectInput = z.infer<typeof ResearchProjectInputSchema>;
+
+/** Input for moving a research project's lifecycle status (M71, NEX-431). */
+export const ResearchProjectStatusInputSchema = z
+  .strictObject({
+    status: z.enum(["active", "completed", "withdrawn"]),
+    endOn: IsoDateSchema.nullable(),
+  })
+  .refine((input) => (input.endOn !== null) === (input.status === "completed"), {
+    message: "endOn is required iff status is completed",
+    path: ["endOn"],
+  });
+export type ResearchProjectStatusInput = z.infer<typeof ResearchProjectStatusInputSchema>;
+
+/** Input for drafting a research grant application (M71, NEX-431). */
+export const ResearchGrantInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  projectId: IdSchema,
+  sponsorName: NameSchema,
+  currency: CurrencyCodeSchema,
+  requestedAmount: MinorUnitsSchema.min(1),
+});
+export type ResearchGrantInput = z.infer<typeof ResearchGrantInputSchema>;
+
+/** Input for recording sponsor submission of a grant application (M71, A-4, NEX-431). */
+export const ResearchGrantSubmitInputSchema = z.strictObject({
+  sponsorReference: z.string().trim().min(1).max(100).nullable(),
+});
+export type ResearchGrantSubmitInput = z.infer<typeof ResearchGrantSubmitInputSchema>;
+
+/** Input for recording the sponsor's final decision on a submitted grant (M71, NEX-431). */
+export const ResearchGrantOutcomeInputSchema = z
+  .strictObject({
+    outcome: z.enum(["awarded", "declined"]),
+    awardedAmount: MinorUnitsSchema.min(1).nullable(),
+    awardedOn: IsoDateSchema.nullable(),
+    startsOn: IsoDateSchema.nullable(),
+    endsOn: IsoDateSchema.nullable(),
+  })
+  .superRefine((input, ctx) => {
+    const awarded = input.outcome === "awarded";
+    for (const field of ["awardedAmount", "awardedOn", "startsOn", "endsOn"] as const) {
+      if (awarded !== (input[field] !== null)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `${field} must be set iff outcome is awarded`,
+          path: [field],
+        });
+      }
+    }
+  })
+  .refine(
+    (input) => input.startsOn === null || input.endsOn === null || input.endsOn > input.startsOn,
+    { message: "endsOn must be after startsOn", path: ["endsOn"] },
+  );
+export type ResearchGrantOutcomeInput = z.infer<typeof ResearchGrantOutcomeInputSchema>;

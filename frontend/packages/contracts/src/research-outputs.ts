@@ -159,3 +159,36 @@ export const ResearchEthicsApprovalSchema = z
   )
   .refine(validTimestampOrder, timestampOrderIssue);
 export type ResearchEthicsApproval = z.infer<typeof ResearchEthicsApprovalSchema>;
+
+/** Input for recording a committee member's decision on a submitted ethics application (M71, A-4, NEX-431). */
+export const ResearchEthicsDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["approved", "approved_with_conditions", "rejected"]),
+    conditions: z.string().trim().min(1).max(1000).nullable(),
+    validFrom: IsoDateSchema.nullable(),
+    validUntil: IsoDateSchema.nullable(),
+  })
+  .superRefine((input, ctx) => {
+    const hasValidity =
+      input.decision === "approved" || input.decision === "approved_with_conditions";
+    const requiredFields = [
+      ["conditions", input.decision === "approved_with_conditions"],
+      ["validFrom", hasValidity],
+      ["validUntil", hasValidity],
+    ] as const;
+    for (const [field, required] of requiredFields) {
+      if (required !== (input[field] !== null)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `${field} must be ${required ? "set" : "null"} for ${input.decision} decisions`,
+          path: [field],
+        });
+      }
+    }
+  })
+  .refine(
+    (input) =>
+      input.validFrom === null || input.validUntil === null || input.validUntil > input.validFrom,
+    { message: "validUntil must be after validFrom", path: ["validUntil"] },
+  );
+export type ResearchEthicsDecisionInput = z.infer<typeof ResearchEthicsDecisionInputSchema>;
