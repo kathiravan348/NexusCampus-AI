@@ -96,6 +96,6 @@
 | NEX-431 | M71 writes (mocks + services): projects, grant applications and outcomes, ethics submission and decision (online only) — split from NEX-384 (D168, read / write), dep on 430 (same handlers/index.ts), D170 no dep on 383; D172 to Codex (Gemini's work in progress on its branch) | B | done | Codex | 414, 430 |
 | NEX-384 | M71 Research & grants (HE) (screens) — writes split to NEX-431 (D168), dep on 383 kept (same modules.ts, i18n, guides) | C | done | Codex | 414, 431, 383 |
 | NEX-432 | M72 writes (mocks + services): evidence links and review, self-study sections and approval (online only) — split from NEX-385 (D168, read / write), dep on 431 (same handlers/index.ts), D170 no dep on 384; D172 to Codex | B | done | Codex | 414, 431 |
-| NEX-385 | M72 Accreditation & inspection (screens + write controls, i18n, guides) — writes split to NEX-432 (D168) | C | ready-for-review | Codex | 414, 432, 384 |
+| NEX-385 | M72 Accreditation & inspection (screens + write controls, i18n, guides) — writes split to NEX-432 (D168) | C | done | Codex | 414, 432, 384 |
 | NEX-386 | Stage 5 review build: walkthrough per persona × institution type, Playwright smoke | C | planned | → Codex | 371–385 |
 | NEX-387 | Stage 5 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 386 |
