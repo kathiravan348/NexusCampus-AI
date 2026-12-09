@@ -204,3 +204,54 @@ export const ProcurementQuoteComparisonSchema = z
     path: ["decidedAt"],
   });
 export type ProcurementQuoteComparison = z.infer<typeof ProcurementQuoteComparisonSchema>;
+
+export const PurchaseRequisitionInputSchema = z.strictObject({
+  purpose: z.string().trim().min(1).max(500),
+  currency: CurrencyCodeSchema,
+  lines: z.array(PurchaseRequisitionLineSchema).min(1).max(50).refine(uniqueLineNumbers, {
+    message: "line numbers must be unique",
+  }),
+});
+export type PurchaseRequisitionInput = z.infer<typeof PurchaseRequisitionInputSchema>;
+
+export const PurchaseRequisitionStatusInputSchema = z.strictObject({
+  status: z.enum(["submitted", "cancelled"]),
+});
+export type PurchaseRequisitionStatusInput = z.infer<typeof PurchaseRequisitionStatusInputSchema>;
+
+export const PurchaseRequisitionDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["approved", "rejected"]),
+    note: z.string().trim().min(1).max(500).nullish(),
+  })
+  .refine((input) => input.decision !== "rejected" || input.note != null, {
+    path: ["note"],
+    message: "note is required for rejection",
+  });
+export type PurchaseRequisitionDecisionInput = z.infer<
+  typeof PurchaseRequisitionDecisionInputSchema
+>;
+
+export const VendorQuoteInputSchema = z.strictObject({
+  requisitionId: IdSchema,
+  vendorId: IdSchema,
+  quoteRef: z.string().trim().min(1).max(60),
+  validUntil: IsoDateSchema,
+  lines: z.array(VendorQuoteLineSchema).min(1).max(50).refine(uniqueLineNumbers, {
+    message: "line numbers must be unique",
+  }),
+});
+export type VendorQuoteInput = z.infer<typeof VendorQuoteInputSchema>;
+
+export const ProcurementQuoteComparisonDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "overridden", "rejected"]),
+    chosenQuoteId: IdSchema.nullish(),
+  })
+  .refine((input) => (input.chosenQuoteId != null) === (input.decision === "overridden"), {
+    path: ["chosenQuoteId"],
+    message: "chosenQuoteId is required only for an override",
+  });
+export type ProcurementQuoteComparisonDecisionInput = z.infer<
+  typeof ProcurementQuoteComparisonDecisionInputSchema
+>;
