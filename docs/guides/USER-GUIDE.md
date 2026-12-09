@@ -613,11 +613,18 @@ Use **Store** to filter by a single store or keep **All stores** selected.
 
 - **Stock** shows **Stock levels** per store with the item unit, on-hand quantity and reorder level. **Below reorder level** marks items below their reorder threshold. **Recent movements** lists receipts, issues, transfers, adjustments and count corrections.
 - **Assets** lists the **Asset register** with each asset's tag, category, status, location, custodian, purchase date and purchase cost. Select **View details** to see depreciation settings, residual value and disposal date when applicable. When the viewer does not have staff directory access, custodians are shown with numbered labels such as **Staff member 1**.
-- **Counts & audits** lists **Stock counts** for the chosen store and **Asset audits** across the institution. Select **View details** on a count to inspect **Count lines** (expected, counted and variance quantities) or on an audit to inspect **Audit lines** and each asset's check result.
+- **Counts & audits** lists **Stock counts** for the chosen store and **Asset audits** across the institution. Select **View details** on a count to inspect **Count lines** or on an audit to inspect **Audit lines** and each asset's check result.
 
-Inventory managers also see **Reorder suggestions** in **Stock** — each marked **AI suggestion — a person decides** with the suggested quantity, reasons and decision status — and **Depreciation** snapshots inside each asset's detail panel.
+Inventory managers can make these changes.
 
-Previously loaded stores, stock levels, movements, assets, counts and audits can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
+- In **Stock**, select **Record movement**, choose a store, item and movement type, and enter the quantity and date and time. Choose the destination for a transfer or the receiving staff member for an issue. Give a **Reason** for an adjustment.
+- Under **Reorder suggestions**, each suggestion shows **AI suggestion — a person decides**, the suggested quantity and the reasons. Select **Accept**, **Edit quantity** or **Reject**, then **Confirm**. The decision does not raise a requisition.
+- In **Counts & audits**, select **Plan count** and choose the store and date. Managers can **Cancel count** before submission. A manager other than the person who submitted the count can **Approve** it to apply corrections to stock levels.
+- In an asset's **View details** panel, select **Change status**. To dispose of an asset, enter the disposal date and confirm. A disposed asset's status is final. Managers also see **Depreciation** snapshots here.
+
+Staff with permission to record stock counts, including inventory managers, can **Start** a planned count. Open **View details**, select **Record count** and choose an item. Enter the **Counted quantity** and add a **Count note** if the counted and expected quantities differ. Once all entries have synced, select **Submit** and **Confirm**.
+
+Previously loaded information is available offline. **Record movement** and **Record count** can queue entries while offline. **Queued — sends when you are back online** confirms that an entry is waiting to sync. You can switch tabs while entries are queued. Wait for a count's entries to sync before you submit that count. Planning, starting, submitting, approving and cancelling counts, deciding on reorders and changing asset status require a connection. Those actions display **Connect to save** while offline.
 
 ## Substitute & cover
 

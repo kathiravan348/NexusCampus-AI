@@ -1840,6 +1840,10 @@
     "valid": true
   },
   {
+    "text": "Approve this count and apply its stock corrections?",
+    "valid": true
+  },
+  {
     "text": "Approve this draft for publication?",
     "valid": true
   },
@@ -1981,6 +1985,10 @@
   },
   {
     "text": "Asset register",
+    "valid": true
+  },
+  {
+    "text": "Asset status",
     "valid": true
   },
   {
@@ -2708,6 +2716,10 @@
     "valid": true
   },
   {
+    "text": "Cancel count",
+    "valid": true
+  },
+  {
     "text": "Cancel hold",
     "valid": true
   },
@@ -2741,6 +2753,10 @@
   },
   {
     "text": "Cancel this pending leave request? The pending days will return to your balance.",
+    "valid": true
+  },
+  {
+    "text": "Cancel this stock count?",
     "valid": true
   },
   {
@@ -3672,6 +3688,10 @@
     "valid": true
   },
   {
+    "text": "Confirm disposal",
+    "valid": true
+  },
+  {
     "text": "Confirm issue",
     "valid": true
   },
@@ -4020,11 +4040,23 @@
     "valid": true
   },
   {
+    "text": "Count date",
+    "valid": true
+  },
+  {
     "text": "Count lines",
     "valid": true
   },
   {
+    "text": "Count note",
+    "valid": true
+  },
+  {
     "text": "Counted at: {date}",
+    "valid": true
+  },
+  {
+    "text": "Counted quantity",
     "valid": true
   },
   {
@@ -4628,6 +4660,10 @@
     "valid": true
   },
   {
+    "text": "Destination store",
+    "valid": true
+  },
+  {
     "text": "Destroyed",
     "valid": true
   },
@@ -5096,6 +5132,10 @@
     "valid": true
   },
   {
+    "text": "Edit quantity",
+    "valid": true
+  },
+  {
     "text": "Edit role {name}",
     "valid": true
   },
@@ -5332,6 +5372,10 @@
     "valid": true
   },
   {
+    "text": "Enter a disposal date on or after the purchase date.",
+    "valid": true
+  },
+  {
     "text": "Enter a label of up to 120 characters.",
     "valid": true
   },
@@ -5368,6 +5412,10 @@
     "valid": true
   },
   {
+    "text": "Enter a note when the counted quantity differs from the expected quantity.",
+    "valid": true
+  },
+  {
     "text": "Enter a phone number or an email address.",
     "valid": true
   },
@@ -5377,6 +5425,10 @@
   },
   {
     "text": "Enter a pixel value (for example, 8px).",
+    "valid": true
+  },
+  {
+    "text": "Enter a reason for the adjustment.",
     "valid": true
   },
   {
@@ -5577,6 +5629,10 @@
   },
   {
     "text": "Enter the code printed on a certificate or badge. The answer shows only the credential, the institution and its dates — never who holds it.",
+    "valid": true
+  },
+  {
+    "text": "Enter the movement time in {timeZone}.",
     "valid": true
   },
   {
@@ -8528,6 +8584,14 @@
     "valid": true
   },
   {
+    "text": "Movement date and time",
+    "valid": true
+  },
+  {
+    "text": "Movement type",
+    "valid": true
+  },
+  {
     "text": "Multi-campus group",
     "valid": true
   },
@@ -11108,6 +11172,10 @@
     "valid": true
   },
   {
+    "text": "Plan count",
+    "valid": true
+  },
+  {
     "text": "Plan next year's class for every learner. Nothing moves until you confirm.",
     "valid": true
   },
@@ -11592,6 +11660,10 @@
     "valid": true
   },
   {
+    "text": "Quantity",
+    "valid": true
+  },
+  {
     "text": "Quantity mismatch",
     "valid": true
   },
@@ -11884,6 +11956,10 @@
     "valid": true
   },
   {
+    "text": "Record count",
+    "valid": true
+  },
+  {
     "text": "Record declined",
     "valid": true
   },
@@ -11901,6 +11977,10 @@
   },
   {
     "text": "Record lab and workshop activity",
+    "valid": true
+  },
+  {
+    "text": "Record movement",
     "valid": true
   },
   {
@@ -13004,6 +13084,10 @@
     "valid": true
   },
   {
+    "text": "Save this asset as disposed? Its status is final.",
+    "valid": true
+  },
+  {
     "text": "Saved",
     "valid": true
   },
@@ -13820,6 +13904,10 @@
     "valid": true
   },
   {
+    "text": "Staff member receiving stock",
+    "valid": true
+  },
+  {
     "text": "Staff member {number}",
     "valid": true
   },
@@ -14121,6 +14209,10 @@
   },
   {
     "text": "Submit test",
+    "valid": true
+  },
+  {
+    "text": "Submit this count for approval?",
     "valid": true
   },
   {
@@ -14860,6 +14952,10 @@
     "valid": true
   },
   {
+    "text": "There is not enough stock for this movement.",
+    "valid": true
+  },
+  {
     "text": "Theses",
     "valid": true
   },
@@ -14948,6 +15044,10 @@
     "valid": true
   },
   {
+    "text": "This decision does not raise a requisition.",
+    "valid": true
+  },
+  {
     "text": "This device",
     "valid": true
   },
@@ -15016,6 +15116,10 @@
     "valid": true
   },
   {
+    "text": "This inventory record is no longer available.",
+    "valid": true
+  },
+  {
     "text": "This is exactly what Nexus support receives if you approve it. Personal data has been removed. Nothing leaves your install until you approve, and neither choice can be undone.",
     "valid": true
   },
@@ -15029,6 +15133,10 @@
   },
   {
     "text": "This item cannot be published in its current status.",
+    "valid": true
+  },
+  {
+    "text": "This item has already been counted or the count has moved to another status.",
     "valid": true
   },
   {
@@ -15133,6 +15241,10 @@
   },
   {
     "text": "This record changed. Refresh and try again",
+    "valid": true
+  },
+  {
+    "text": "This record changed. Refresh and try again.",
     "valid": true
   },
   {
@@ -21488,6 +21600,18 @@
     "valid": true
   },
   {
+    "text": "आवाजाही का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "आवाजाही का समय {timeZone} में दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "आवाजाही की तारीख और समय",
+    "valid": true
+  },
+  {
     "text": "आवेदक",
     "valid": true
   },
@@ -21640,7 +21764,15 @@
     "valid": true
   },
   {
+    "text": "इस आइटम की गिनती पहले ही हो चुकी है या गिनती की स्थिति बदल गई है।",
+    "valid": true
+  },
+  {
     "text": "इस आदेश के लिए कोई माल रसीद दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस आवाजाही के लिए पर्याप्त स्टॉक नहीं है।",
     "valid": true
   },
   {
@@ -21797,6 +21929,10 @@
   },
   {
     "text": "इस दिन की कोई प्रविष्टि नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस निर्णय से खरीद अनुरोध नहीं बनता।",
     "valid": true
   },
   {
@@ -24160,7 +24296,19 @@
     "valid": true
   },
   {
+    "text": "क्या इस गिनती को स्वीकृत करके स्टॉक में सुधार लागू करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस गिनती को स्वीकृति के लिए प्रस्तुत करें?",
+    "valid": true
+  },
+  {
     "text": "क्या इस नौकरी के विज्ञापन को प्रकाशित करें ताकि आवेदक आवेदन कर सकें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस परिसंपत्ति को निपटाया गया के रूप में सहेजें? इसकी स्थिति अंतिम होगी।",
     "valid": true
   },
   {
@@ -24221,6 +24369,10 @@
   },
   {
     "text": "क्या यह संदेह बंद करें? इसके बाद कोई उत्तर नहीं जोड़ा जा सकेगा।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह स्टॉक गिनती रद्द करें?",
     "valid": true
   },
   {
@@ -24348,6 +24500,10 @@
     "valid": true
   },
   {
+    "text": "खरीद की तारीख या उसके बाद की निपटान तारीख दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "खरीद तिथि: {date}",
     "valid": true
   },
@@ -24464,6 +24620,10 @@
     "valid": true
   },
   {
+    "text": "गंतव्य भंडार",
+    "valid": true
+  },
+  {
     "text": "गंदी",
     "valid": true
   },
@@ -24528,11 +24688,31 @@
     "valid": true
   },
   {
+    "text": "गिनती का नोट",
+    "valid": true
+  },
+  {
+    "text": "गिनती की तारीख",
+    "valid": true
+  },
+  {
     "text": "गिनती जारी",
     "valid": true
   },
   {
+    "text": "गिनती तय करें",
+    "valid": true
+  },
+  {
+    "text": "गिनती दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "गिनती पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "गिनती रद्द करें",
     "valid": true
   },
   {
@@ -24541,6 +24721,14 @@
   },
   {
     "text": "गिनती सुधार",
+    "valid": true
+  },
+  {
+    "text": "गिनी गई मात्रा",
+    "valid": true
+  },
+  {
+    "text": "गिनी गई मात्रा अपेक्षित मात्रा से अलग हो तो नोट दर्ज करें।",
     "valid": true
   },
   {
@@ -26284,6 +26472,10 @@
     "valid": true
   },
   {
+    "text": "निपटान की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "निपटान तिथि",
     "valid": true
   },
@@ -26905,6 +27097,10 @@
   },
   {
     "text": "परिसंपत्ति ऑडिट",
+    "valid": true
+  },
+  {
+    "text": "परिसंपत्ति की स्थिति",
     "valid": true
   },
   {
@@ -28360,6 +28556,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्तुत करें",
+    "valid": true
+  },
+  {
     "text": "प्रस्तुत: {date}",
     "valid": true
   },
@@ -29596,6 +29796,10 @@
     "valid": true
   },
   {
+    "text": "मात्रा बदलें",
+    "valid": true
+  },
+  {
     "text": "मात्रा में अंतर",
     "valid": true
   },
@@ -30112,6 +30316,10 @@
     "valid": true
   },
   {
+    "text": "यह इन्वेंट्री रिकॉर्ड अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह उत्तर पहले ही जाँचा जा चुका है।",
     "valid": true
   },
@@ -30337,6 +30545,10 @@
   },
   {
     "text": "यह रिकॉर्ड बदल गया है। पेज रीफ़्रेश करके फिर कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "यह रिकॉर्ड बदल गया है। रीफ़्रेश करके फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -31908,6 +32120,10 @@
     "valid": true
   },
   {
+    "text": "शुरू करें",
+    "valid": true
+  },
+  {
     "text": "शुरू नहीं",
     "valid": true
   },
@@ -33004,6 +33220,10 @@
     "valid": true
   },
   {
+    "text": "समायोजन का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "समायोजित",
     "valid": true
   },
@@ -33956,7 +34176,15 @@
     "valid": true
   },
   {
+    "text": "स्टॉक की आवाजाही दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "स्टॉक गिनती",
+    "valid": true
+  },
+  {
+    "text": "स्टॉक पाने वाला कर्मचारी",
     "valid": true
   },
   {
@@ -34508,6 +34736,10 @@
     "valid": true
   },
   {
+    "text": "அகற்றலை உறுதிப்படுத்துங்கள்",
+    "valid": true
+  },
+  {
     "text": "அகற்றிய தேதி",
     "valid": true
   },
@@ -34549,6 +34781,10 @@
   },
   {
     "text": "அங்கீகரிப்பதற்கு முன்பு முக்கியமான AI கொடிகளுக்குத் தீர்வு காணவும்",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரியுங்கள்",
     "valid": true
   },
   {
@@ -35393,6 +35629,10 @@
   },
   {
     "text": "அளவுத்திருத்தம்",
+    "valid": true
+  },
+  {
+    "text": "அளவைத் திருத்துங்கள்",
     "valid": true
   },
   {
@@ -36336,6 +36576,14 @@
     "valid": true
   },
   {
+    "text": "இந்த எண்ணிக்கையை அங்கீகரித்து அதன் சரக்குத் திருத்தங்களைப் பயன்படுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த எண்ணிக்கையை அங்கீகாரத்திற்காகச் சமர்ப்பிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த ஏற்றுமதியைத் தயாரிக்க முடியவில்லை. புதிய ஏற்றுமதியைக் கோரவும்.",
     "valid": true
   },
@@ -36373,6 +36621,10 @@
   },
   {
     "text": "இந்த தணிக்கையில் இதுவரை எந்த சொத்தும் சரிபார்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நகர்வுக்குப் போதுமான சரக்கு இல்லை.",
     "valid": true
   },
   {
@@ -36517,6 +36769,10 @@
   },
   {
     "text": "இந்த முகவரி எந்தப் பக்கத்துடனும் பொருந்தவில்லை. இணைப்பைச் சரிபார்க்கவும் அல்லது முகப்புக்குத் திரும்பவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த முடிவு கொள்முதல் கோரிக்கையை உருவாக்காது.",
     "valid": true
   },
   {
@@ -36800,6 +37056,14 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சரக்கு எண்ணிக்கையை ரத்துசெய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சரக்குப் பதிவு இனி கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் உள்ள அனைத்தும் அனுப்பப்பட்டன.",
     "valid": true
   },
@@ -36873,6 +37137,10 @@
   },
   {
     "text": "இந்தச் சேவை மையப் பதிவு மாறியுள்ளது. புதுப்பித்துப் பிறகு மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சொத்தை அகற்றப்பட்டதாகச் சேமிக்கவா? அதன் நிலை இறுதியானது.",
     "valid": true
   },
   {
@@ -37028,6 +37296,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவு மாறிவிட்டது. புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதிவு வகைக்குப் புலங்கள் இல்லை",
     "valid": true
   },
@@ -37109,6 +37381,10 @@
   },
   {
     "text": "இந்தப் புலம் தேவை",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பொருள் ஏற்கெனவே எண்ணப்பட்டது அல்லது எண்ணிக்கையின் நிலை மாறிவிட்டது.",
     "valid": true
   },
   {
@@ -38336,6 +38612,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிப்படுத்துங்கள்",
+    "valid": true
+  },
+  {
     "text": "உறுதியான தேர்ச்சி",
     "valid": true
   },
@@ -38672,11 +38952,39 @@
     "valid": true
   },
   {
+    "text": "எண்ணிக்கை தேதி",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கை வரிகள்",
     "valid": true
   },
   {
+    "text": "எண்ணிக்கைக் குறிப்பு",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கைத் திருத்தம்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிக்கையை ரத்துசெய்யுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிக்கையைத் திட்டமிடுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிக்கையைப் பதிவு செய்யுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிய அளவு",
+    "valid": true
+  },
+  {
+    "text": "எண்ணிய அளவு எதிர்பார்த்த அளவிலிருந்து மாறினால் குறிப்பை உள்ளிடுங்கள்.",
     "valid": true
   },
   {
@@ -38913,6 +39221,10 @@
   },
   {
     "text": "ஏற்றுக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுக்கொள்ளுங்கள்",
     "valid": true
   },
   {
@@ -41340,6 +41652,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பியுங்கள்",
+    "valid": true
+  },
+  {
     "text": "சமீபத்திய நகர்வுகள்",
     "valid": true
   },
@@ -41384,6 +41700,10 @@
     "valid": true
   },
   {
+    "text": "சரக்கு நகர்வைப் பதிவு செய்யுங்கள்",
+    "valid": true
+  },
+  {
     "text": "சரக்குகளையும் சொத்துகளையும் நிர்வகி",
     "valid": true
   },
@@ -41396,7 +41716,15 @@
     "valid": true
   },
   {
+    "text": "சரக்கைப் பெறும் பணியாளர்",
+    "valid": true
+  },
+  {
     "text": "சராசரி சதமானம்: {percentile}",
+    "valid": true
+  },
+  {
+    "text": "சரிசெய்தலுக்கான காரணத்தை உள்ளிடுங்கள்.",
     "valid": true
   },
   {
@@ -42144,6 +42472,10 @@
     "valid": true
   },
   {
+    "text": "சேரும் கிடங்கு",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கப்படுபவை",
     "valid": true
   },
@@ -42245,6 +42577,10 @@
   },
   {
     "text": "சேவையகத்தை வை",
+    "valid": true
+  },
+  {
+    "text": "சொத்தின் நிலை",
     "valid": true
   },
   {
@@ -43584,6 +43920,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்குங்கள்",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் தேதி {date}",
     "valid": true
   },
@@ -43729,6 +44069,18 @@
   },
   {
     "text": "நகரம்",
+    "valid": true
+  },
+  {
+    "text": "நகர்வு தேதி மற்றும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "நகர்வு நேரத்தை {timeZone} நேர மண்டலத்தில் உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "நகர்வு வகை",
     "valid": true
   },
   {
@@ -44088,6 +44440,10 @@
     "valid": true
   },
   {
+    "text": "நிராகரியுங்கள்",
+    "valid": true
+  },
+  {
     "text": "நிர்வாகக் குழு",
     "valid": true
   },
@@ -44413,6 +44769,10 @@
   },
   {
     "text": "நிலையை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நிலையை மாற்றுங்கள்",
     "valid": true
   },
   {
@@ -48588,6 +48948,10 @@
     "valid": true
   },
   {
+    "text": "வரிசையில் உள்ளது — மீண்டும் இணையத்தில் இணையும்போது அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "வரிசையில் நீங்கள் {position}-ஆவது இடத்தில் உள்ளீர்கள்.",
     "valid": true
   },
@@ -49001,6 +49365,10 @@
   },
   {
     "text": "வாங்கிய தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "வாங்கிய தேதியிலோ அதற்குப் பின்னரோ உள்ள அகற்றல் தேதியை உள்ளிடுங்கள்.",
     "valid": true
   },
   {

@@ -100,7 +100,7 @@
 | NEX-386 | Stage 5 review build: walkthrough per persona × institution type, Playwright smoke | C | done | Codex | 371–385 |
 | NEX-387 | Stage 5 freeze (planner + Owner); build tasks planned at the freeze (D173) | — | done | Claude | 386 |
 | NEX-433 | M57 writes (mocks + services): stock movements (L2), stock counts and count lines (L2), reorder decisions, asset status — D173 rule 1 | B | done | Codex | 387 |
-| NEX-434 | M57 write controls in the Inventory & assets screens, i18n, guides — split from NEX-433 (D168) | C | planned | → Codex | 433 |
+| NEX-434 | M57 write controls in the Inventory & assets screens, i18n, guides — split from NEX-433 (D168) | C | done | Codex | 433 |
 | NEX-435 | M58 writes (mocks + services): requisitions (raise, submit, approve, reject), quotes, AI comparison decision, purchase orders, goods receipts (M57 receipt movements), invoice 3-way match — D173 rule 1 | B | draft | — | 433 |
 | NEX-436 | M58 write controls in the Procurement & vendors screens, i18n, guides — split from NEX-435 (D168) | C | draft | — | 435, 434 |
 | NEX-437 | M59 writes (mocks + services): bookings (clash check, approve, cancel), maintenance tickets (raise L2, assign, status), AI triage decision — D173 rule 1 | B | draft | — | 435 |

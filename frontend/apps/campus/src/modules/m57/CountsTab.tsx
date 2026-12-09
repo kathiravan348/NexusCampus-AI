@@ -1,10 +1,9 @@
-import type { Asset, InventoryStore, StockItem } from "@nexus/contracts";
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import type { Asset, InventoryStore } from "@nexus/contracts";
+import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   useAssetAuditLines,
   useAssetAudits,
   useAssets,
-  useStockCountLines,
   useStockCounts,
   useStockItems,
 } from "@nexus/services";
@@ -14,6 +13,9 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { CountActions, PlanCount } from "./CountActions";
+import { CountLineForm } from "./CountLineForm";
+import type { usePendingCountLines } from "./actionError";
 
 const COUNT_STATUS_TONE = {
   planned: "neutral",
@@ -34,75 +36,6 @@ const AUDIT_RESULT_TONE = {
   damaged: "warning",
   moved: "info",
 } as const;
-
-function StockCountLinesPanel({
-  detailId,
-  stockCountId,
-  itemsById,
-}: {
-  readonly detailId: string;
-  readonly stockCountId: string;
-  readonly itemsById: ReadonlyMap<string, StockItem>;
-}) {
-  const t = useText();
-  const { locale, timeZone } = useRuntime();
-  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const lines = useStockCountLines(stockCountId);
-
-  return (
-    <div id={detailId} className="space-y-2 border-t border-border-default pt-3">
-      <h4 className="text-body-sm font-semibold text-text-primary">{t("m57.counts.linesTitle")}</h4>
-      {!lines.data || readFailed(lines) ? (
-        <TimeQueryState query={lines} />
-      ) : lines.data.items.length === 0 ? (
-        <EmptyState title={t("m57.counts.linesEmpty")} />
-      ) : (
-        <ul aria-label={t("m57.counts.linesTitle")} className="space-y-2">
-          {lines.data.items.map((line) => {
-            const item = itemsById.get(line.stockItemId);
-            return (
-              <li
-                key={line.id}
-                className="space-y-1 rounded-md border border-border-default p-3 text-body-sm"
-              >
-                <p className="break-words font-semibold text-text-primary">
-                  {item?.name ?? t("m57.stock.unknownItem")}
-                </p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums text-text-secondary">
-                  <span>
-                    {t("m57.counts.expected", {
-                      quantity: formatNumber(line.expectedQuantity, safeLocale),
-                    })}
-                  </span>
-                  <span>
-                    {t("m57.counts.counted", {
-                      quantity: formatNumber(line.countedQuantity, safeLocale),
-                    })}
-                  </span>
-                  <span>
-                    {t("m57.counts.variance", {
-                      quantity: formatNumber(line.variance, safeLocale),
-                    })}
-                  </span>
-                </div>
-                {line.note && (
-                  <p className="break-words text-text-secondary">
-                    {t("m57.counts.note", { note: line.note })}
-                  </p>
-                )}
-                <p className="text-text-secondary">
-                  {t("m57.counts.countedAt", {
-                    date: formatDateTime(line.countedAt, { locale: safeLocale, timeZone }),
-                  })}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 function AssetAuditLinesPanel({
   detailId,
@@ -171,9 +104,20 @@ function AssetAuditLinesPanel({
 export interface CountsTabProps {
   readonly storeId: string | null;
   readonly storesById: ReadonlyMap<string, InventoryStore>;
+  readonly canManage: boolean;
+  readonly canCount: boolean;
+  readonly viewerStaffIds: ReadonlySet<string>;
+  readonly pending: ReturnType<typeof usePendingCountLines>;
 }
 
-export function CountsTab({ storeId, storesById }: CountsTabProps) {
+export function CountsTab({
+  storeId,
+  storesById,
+  canManage,
+  canCount,
+  viewerStaffIds,
+  pending,
+}: CountsTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -210,6 +154,7 @@ export function CountsTab({ storeId, storesById }: CountsTabProps) {
         <h2 id={countsHeadingId} className="text-section-title font-semibold text-text-primary">
           {t("m57.counts.title")}
         </h2>
+        {canManage && <PlanCount storeId={storeId} stores={storesById} />}
         {!counts.data || readFailed(counts) ? (
           <TimeQueryState query={counts} />
         ) : sortedCounts.length === 0 ? (
@@ -219,13 +164,14 @@ export function CountsTab({ storeId, storesById }: CountsTabProps) {
             {sortedCounts.map((count) => {
               const expanded = selectedCountId === count.id;
               const store = storesById.get(count.storeId);
+              const queuedItems = pending.lines?.get(count.id);
               return (
                 <li
                   key={count.id}
                   className="min-w-0 space-y-2 rounded-lg border border-border-default bg-bg-surface p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="break-words font-semibold text-text-primary">
+                    <h3 tabIndex={-1} className="break-words font-semibold text-text-primary">
                       {store?.name ?? t("m57.stock.unknownStore")}
                     </h3>
                     <Badge tone={COUNT_STATUS_TONE[count.status]}>
@@ -253,11 +199,32 @@ export function CountsTab({ storeId, storesById }: CountsTabProps) {
                   >
                     {t(expanded ? "m57.details.hide" : "m57.details.view")}
                   </Button>
+                  {canCount && (
+                    <CountActions
+                      count={count}
+                      canCount={canCount}
+                      canManage={canManage}
+                      viewerStaffIds={viewerStaffIds}
+                      unsentLines={
+                        count.status === "counting" &&
+                        (pending.lines === null || !!queuedItems?.size)
+                      }
+                    />
+                  )}
+                  {canCount && count.status === "counting" && !!queuedItems?.size && (
+                    <p role="status" className="text-body-sm text-text-secondary">
+                      {t("m57.action.queued")}
+                    </p>
+                  )}
                   {expanded && (
-                    <StockCountLinesPanel
+                    <CountLineForm
+                      key={count.id}
                       detailId={countDetailId}
-                      stockCountId={count.id}
+                      count={count}
                       itemsById={itemsById}
+                      canRecord={canCount && count.status === "counting" && pending.lines !== null}
+                      queuedItems={queuedItems ?? new Set()}
+                      onQueued={(itemId) => pending.markQueued(count.id, itemId)}
                     />
                   )}
                 </li>
