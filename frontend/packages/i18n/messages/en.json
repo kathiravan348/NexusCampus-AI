@@ -18663,6 +18663,466 @@
     "message": "Decide research ethics reviews",
     "description": "Permission description: Record a decision on a research ethics submission."
   },
+  "m71.nav.title": {
+    "message": "Research & grants",
+    "description": "Research and grants nav text: Research & grants"
+  },
+  "m71.nav.summary": {
+    "message": "Projects, funding, publications and ethics review",
+    "description": "Research and grants nav text: Projects, funding, publications and ethics review"
+  },
+  "m71.page.intro": {
+    "message": "View research activity and record grant and ethics decisions.",
+    "description": "Research and grants page text: View research activity and record grant and ethics decisions."
+  },
+  "m71.page.offline": {
+    "message": "You’re offline. Previously loaded records are available.",
+    "description": "Research and grants page text: You’re offline. Previously loaded records are available."
+  },
+  "m71.tab.projects": {
+    "message": "Projects",
+    "description": "Research and grants tab text: Projects"
+  },
+  "m71.tab.ethics": {
+    "message": "Ethics",
+    "description": "Research and grants tab text: Ethics"
+  },
+  "m71.action.confirm": {
+    "message": "Confirm",
+    "description": "Research and grants action text: Confirm"
+  },
+  "m71.action.offline": {
+    "message": "Connect to save",
+    "description": "Research and grants action text: Connect to save"
+  },
+  "m71.action.conflict": {
+    "message": "The change conflicts with an existing record or its current status.",
+    "description": "Research and grants action text: The change conflicts with an existing record or its current status."
+  },
+  "m71.action.forbidden": {
+    "message": "You aren’t allowed to make this change.",
+    "description": "Research and grants action text: You aren’t allowed to make this change."
+  },
+  "m71.action.notFound": {
+    "message": "This record is no longer available.",
+    "description": "Research and grants action text: This record is no longer available."
+  },
+  "m71.action.invalid": {
+    "message": "Check the fields and try again.",
+    "description": "Research and grants action text: Check the fields and try again."
+  },
+  "m71.common.submittedAt": {
+    "message": "Submitted {date}",
+    "description": "Date and time when a grant or ethics record was submitted"
+  },
+  "m71.project.startDate": {
+    "message": "Starts {date}",
+    "description": "Research and grants project text: Starts {date}"
+  },
+  "m71.project.endDate": {
+    "message": "Ends {date}",
+    "description": "Research and grants project text: Ends {date}"
+  },
+  "m71.project.team": {
+    "message": "Research team",
+    "description": "Research and grants project text: Research team"
+  },
+  "m71.project.learnerCount": {
+    "message": "{count, plural, one {# student researcher} other {# student researchers}}",
+    "description": "Number of student researchers without names or identifiers"
+  },
+  "m71.project.details": {
+    "message": "View project details",
+    "description": "Research and grants project text: View project details"
+  },
+  "m71.project.close": {
+    "message": "Hide project details",
+    "description": "Research and grants project text: Hide project details"
+  },
+  "m71.project.propose": {
+    "message": "Propose project",
+    "description": "Research and grants project text: Propose project"
+  },
+  "m71.project.changeStatus": {
+    "message": "Change status",
+    "description": "Research and grants project text: Change status"
+  },
+  "m71.project.statusConfirm": {
+    "message": "Confirm the project’s new status.",
+    "description": "Research and grants project text: Confirm the project’s new status."
+  },
+  "m71.project.code": {
+    "message": "Project code",
+    "description": "Research and grants project text: Project code"
+  },
+  "m71.project.titleField": {
+    "message": "Project title",
+    "description": "Research and grants project text: Project title"
+  },
+  "m71.project.summary": {
+    "message": "Summary",
+    "description": "Research and grants project text: Summary"
+  },
+  "m71.project.start": {
+    "message": "Start date",
+    "description": "Research and grants project text: Start date"
+  },
+  "m71.project.end": {
+    "message": "End date",
+    "description": "Research and grants project text: End date"
+  },
+  "m71.project.teamMember": {
+    "message": "Team member {number}",
+    "description": "Label for an additional staff picker with its row number"
+  },
+  "m71.project.role": {
+    "message": "Team role",
+    "description": "Research and grants project text: Team role"
+  },
+  "m71.project.addMember": {
+    "message": "Add team member",
+    "description": "Research and grants project text: Add team member"
+  },
+  "m71.project.nextStatus": {
+    "message": "New status",
+    "description": "Research and grants project text: New status"
+  },
+  "m71.project.proposed": {
+    "message": "Project proposed.",
+    "description": "Research and grants project text: Project proposed."
+  },
+  "m71.project.statusSaved": {
+    "message": "Project status updated.",
+    "description": "Research and grants project text: Project status updated."
+  },
+  "m71.project.invalid": {
+    "message": "Check the project fields and select a unique, active research team.",
+    "description": "Research and grants project text: Check the project fields and select a unique, active research team."
+  },
+  "m71.project.statusInvalid": {
+    "message": "Enter an end date on or after the start date.",
+    "description": "Research and grants project text: Enter an end date on or after the start date."
+  },
+  "m71.projectStatus.proposed": {
+    "message": "Proposed",
+    "description": "Research and grants projectStatus text: Proposed"
+  },
+  "m71.projectStatus.active": {
+    "message": "Active",
+    "description": "Research and grants projectStatus text: Active"
+  },
+  "m71.projectStatus.completed": {
+    "message": "Completed",
+    "description": "Research and grants projectStatus text: Completed"
+  },
+  "m71.projectStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Research and grants projectStatus text: Withdrawn"
+  },
+  "m71.teamRole.principalInvestigator": {
+    "message": "Principal investigator",
+    "description": "Research and grants teamRole text: Principal investigator"
+  },
+  "m71.teamRole.coInvestigator": {
+    "message": "Co-investigator",
+    "description": "Research and grants teamRole text: Co-investigator"
+  },
+  "m71.teamRole.researcher": {
+    "message": "Researcher",
+    "description": "Research and grants teamRole text: Researcher"
+  },
+  "m71.teamRole.assistant": {
+    "message": "Research assistant",
+    "description": "Research and grants teamRole text: Research assistant"
+  },
+  "m71.grant.title": {
+    "message": "Grants",
+    "description": "Research and grants grant text: Grants"
+  },
+  "m71.grant.draft": {
+    "message": "Draft grant",
+    "description": "Research and grants grant text: Draft grant"
+  },
+  "m71.grant.submission": {
+    "message": "Record submission",
+    "description": "Research and grants grant text: Record submission"
+  },
+  "m71.grant.outcome": {
+    "message": "Record outcome",
+    "description": "Research and grants grant text: Record outcome"
+  },
+  "m71.grant.sponsor": {
+    "message": "Sponsor",
+    "description": "Research and grants grant text: Sponsor"
+  },
+  "m71.grant.currency": {
+    "message": "Currency code",
+    "description": "Research and grants grant text: Currency code"
+  },
+  "m71.grant.requested": {
+    "message": "Requested amount",
+    "description": "Research and grants grant text: Requested amount"
+  },
+  "m71.grant.requestedDisplay": {
+    "message": "Requested {amount}",
+    "description": "Research and grants grant text: Requested {amount}"
+  },
+  "m71.grant.awardedDisplay": {
+    "message": "Awarded {amount}",
+    "description": "Research and grants grant text: Awarded {amount}"
+  },
+  "m71.grant.reference": {
+    "message": "Sponsor reference",
+    "description": "Research and grants grant text: Sponsor reference"
+  },
+  "m71.grant.outcomeField": {
+    "message": "Sponsor outcome",
+    "description": "Research and grants grant text: Sponsor outcome"
+  },
+  "m71.grant.awardedAmount": {
+    "message": "Awarded amount",
+    "description": "Research and grants grant text: Awarded amount"
+  },
+  "m71.grant.awardedOn": {
+    "message": "Award date",
+    "description": "Research and grants grant text: Award date"
+  },
+  "m71.grant.startsOn": {
+    "message": "Funding start date",
+    "description": "Research and grants grant text: Funding start date"
+  },
+  "m71.grant.endsOn": {
+    "message": "Funding end date",
+    "description": "Research and grants grant text: Funding end date"
+  },
+  "m71.grant.submissionConfirm": {
+    "message": "Confirm that you submitted the application to the sponsor. This app sends nothing.",
+    "description": "Research and grants grant text: Confirm that you submitted the application to the sponsor. This app sends nothing."
+  },
+  "m71.grant.drafted": {
+    "message": "Grant draft saved.",
+    "description": "Research and grants grant text: Grant draft saved."
+  },
+  "m71.grant.submissionRecorded": {
+    "message": "Grant submission recorded.",
+    "description": "Research and grants grant text: Grant submission recorded."
+  },
+  "m71.grant.outcomeRecorded": {
+    "message": "Grant outcome recorded.",
+    "description": "Research and grants grant text: Grant outcome recorded."
+  },
+  "m71.grant.draftInvalid": {
+    "message": "Enter a sponsor, currency code and positive requested amount.",
+    "description": "Research and grants grant text: Enter a sponsor, currency code and positive requested amount."
+  },
+  "m71.grant.referenceInvalid": {
+    "message": "Use at most 100 characters for the sponsor reference.",
+    "description": "Research and grants grant text: Use at most 100 characters for the sponsor reference."
+  },
+  "m71.grant.amountInvalid": {
+    "message": "Enter an award greater than zero and no higher than the requested amount.",
+    "description": "Research and grants grant text: Enter an award greater than zero and no higher than the requested amount."
+  },
+  "m71.grant.outcomeInvalid": {
+    "message": "Enter the award and funding dates. Funding must end after it starts.",
+    "description": "Research and grants grant text: Enter the award and funding dates. Funding must end after it starts."
+  },
+  "m71.grantStatus.drafting": {
+    "message": "Drafting",
+    "description": "Research and grants grantStatus text: Drafting"
+  },
+  "m71.grantStatus.submitted": {
+    "message": "Submitted",
+    "description": "Research and grants grantStatus text: Submitted"
+  },
+  "m71.grantStatus.awarded": {
+    "message": "Awarded",
+    "description": "Research and grants grantStatus text: Awarded"
+  },
+  "m71.grantStatus.declined": {
+    "message": "Declined",
+    "description": "Research and grants grantStatus text: Declined"
+  },
+  "m71.grantStatus.closed": {
+    "message": "Closed",
+    "description": "Research and grants grantStatus text: Closed"
+  },
+  "m71.budget.title": {
+    "message": "Budget lines",
+    "description": "Research and grants budget text: Budget lines"
+  },
+  "m71.budget.amounts": {
+    "message": "Budget {budget} · Spent {spent}",
+    "description": "Budgeted and spent money formatted before interpolation"
+  },
+  "m71.budgetCategory.staff": {
+    "message": "Staff",
+    "description": "Research and grants budgetCategory text: Staff"
+  },
+  "m71.budgetCategory.equipment": {
+    "message": "Equipment",
+    "description": "Research and grants budgetCategory text: Equipment"
+  },
+  "m71.budgetCategory.consumables": {
+    "message": "Consumables",
+    "description": "Research and grants budgetCategory text: Consumables"
+  },
+  "m71.budgetCategory.travel": {
+    "message": "Travel",
+    "description": "Research and grants budgetCategory text: Travel"
+  },
+  "m71.budgetCategory.overhead": {
+    "message": "Overhead",
+    "description": "Research and grants budgetCategory text: Overhead"
+  },
+  "m71.budgetCategory.other": {
+    "message": "Other",
+    "description": "Research and grants budgetCategory text: Other"
+  },
+  "m71.publication.title": {
+    "message": "Publications",
+    "description": "Research and grants publication text: Publications"
+  },
+  "m71.publication.doi": {
+    "message": "DOI {doi}",
+    "description": "Digital object identifier displayed as plain text"
+  },
+  "m71.publicationKind.journalArticle": {
+    "message": "Journal article",
+    "description": "Research and grants publicationKind text: Journal article"
+  },
+  "m71.publicationKind.conferencePaper": {
+    "message": "Conference paper",
+    "description": "Research and grants publicationKind text: Conference paper"
+  },
+  "m71.publicationKind.book": {
+    "message": "Book",
+    "description": "Research and grants publicationKind text: Book"
+  },
+  "m71.publicationKind.bookChapter": {
+    "message": "Book chapter",
+    "description": "Research and grants publicationKind text: Book chapter"
+  },
+  "m71.publicationKind.thesis": {
+    "message": "Thesis",
+    "description": "Research and grants publicationKind text: Thesis"
+  },
+  "m71.publicationKind.report": {
+    "message": "Report",
+    "description": "Research and grants publicationKind text: Report"
+  },
+  "m71.publicationKind.dataset": {
+    "message": "Dataset",
+    "description": "Research and grants publicationKind text: Dataset"
+  },
+  "m71.publicationKind.other": {
+    "message": "Other",
+    "description": "Research and grants publicationKind text: Other"
+  },
+  "m71.publicationStatus.draft": {
+    "message": "Draft",
+    "description": "Research and grants publicationStatus text: Draft"
+  },
+  "m71.publicationStatus.submitted": {
+    "message": "Submitted",
+    "description": "Research and grants publicationStatus text: Submitted"
+  },
+  "m71.publicationStatus.accepted": {
+    "message": "Accepted",
+    "description": "Research and grants publicationStatus text: Accepted"
+  },
+  "m71.publicationStatus.published": {
+    "message": "Published",
+    "description": "Research and grants publicationStatus text: Published"
+  },
+  "m71.publicationStatus.rejected": {
+    "message": "Rejected",
+    "description": "Research and grants publicationStatus text: Rejected"
+  },
+  "m71.ethics.projectUnavailable": {
+    "message": "Project details unavailable",
+    "description": "Research and grants ethics text: Project details unavailable"
+  },
+  "m71.ethics.decidedAt": {
+    "message": "Decided {date}",
+    "description": "Research and grants ethics text: Decided {date}"
+  },
+  "m71.ethics.validity": {
+    "message": "Valid from {from} to {until}",
+    "description": "Research and grants ethics text: Valid from {from} to {until}"
+  },
+  "m71.ethics.submit": {
+    "message": "Submit for ethics review",
+    "description": "Research and grants ethics text: Submit for ethics review"
+  },
+  "m71.ethics.decide": {
+    "message": "Decide",
+    "description": "Research and grants ethics text: Decide"
+  },
+  "m71.ethics.submitConfirm": {
+    "message": "Record that the ethics application was submitted. This app sends nothing.",
+    "description": "Research and grants ethics text: Record that the ethics application was submitted. This app sends nothing."
+  },
+  "m71.ethics.decision": {
+    "message": "Ethics decision",
+    "description": "Research and grants ethics text: Ethics decision"
+  },
+  "m71.ethics.conditions": {
+    "message": "Conditions",
+    "description": "Research and grants ethics text: Conditions"
+  },
+  "m71.ethics.validFrom": {
+    "message": "Valid from",
+    "description": "Research and grants ethics text: Valid from"
+  },
+  "m71.ethics.validUntil": {
+    "message": "Valid until",
+    "description": "Research and grants ethics text: Valid until"
+  },
+  "m71.ethics.conditionsInvalid": {
+    "message": "Enter conditions of 1 to 1,000 characters.",
+    "description": "Research and grants ethics text: Enter conditions of 1 to 1,000 characters."
+  },
+  "m71.ethics.validityInvalid": {
+    "message": "Enter validity dates with the end after the start.",
+    "description": "Research and grants ethics text: Enter validity dates with the end after the start."
+  },
+  "m71.ethics.submitted": {
+    "message": "Ethics submission recorded.",
+    "description": "Research and grants ethics text: Ethics submission recorded."
+  },
+  "m71.ethics.decisionRecorded": {
+    "message": "Ethics decision recorded.",
+    "description": "Research and grants ethics text: Ethics decision recorded."
+  },
+  "m71.ethicsStatus.draft": {
+    "message": "Draft",
+    "description": "Research and grants ethicsStatus text: Draft"
+  },
+  "m71.ethicsStatus.submitted": {
+    "message": "Submitted",
+    "description": "Research and grants ethicsStatus text: Submitted"
+  },
+  "m71.ethicsStatus.approved": {
+    "message": "Approved",
+    "description": "Research and grants ethicsStatus text: Approved"
+  },
+  "m71.ethicsStatus.approvedWithConditions": {
+    "message": "Approved with conditions",
+    "description": "Research and grants ethicsStatus text: Approved with conditions"
+  },
+  "m71.ethicsStatus.rejected": {
+    "message": "Rejected",
+    "description": "Research and grants ethicsStatus text: Rejected"
+  },
+  "m71.ethicsStatus.expired": {
+    "message": "Expired",
+    "description": "Research and grants ethicsStatus text: Expired"
+  },
+  "m71.ethicsStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Research and grants ethicsStatus text: Withdrawn"
+  },
   "m72.permission.accreditationRead": {
     "message": "View accreditation records",
     "description": "Permission description: View accreditation frameworks, evidence and reports."

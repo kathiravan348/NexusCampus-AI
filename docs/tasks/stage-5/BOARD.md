@@ -94,7 +94,7 @@
 | NEX-430 | M90 writes (mocks + services): meetings, resolutions, minutes approval, AI summary decision (online only); policy approval; acknowledgement (L2) — split from NEX-383 (D168, read / write), dep on 429 (same handlers/index.ts), D170 no dep on 382 | B | done | Gemini | 413, 429 |
 | NEX-383 | M90 Governance, boards & policies (screens) — writes split to NEX-430 (D168), dep on 382 kept (same modules.ts, i18n, guides) | C | done | Codex | 413, 430, 382 |
 | NEX-431 | M71 writes (mocks + services): projects, grant applications and outcomes, ethics submission and decision (online only) — split from NEX-384 (D168, read / write), dep on 430 (same handlers/index.ts), D170 no dep on 383; D172 to Codex (Gemini's work in progress on its branch) | B | done | Codex | 414, 430 |
-| NEX-384 | M71 Research & grants (HE) (screens) — writes split to NEX-431 (D168), dep on 383 kept (same modules.ts, i18n, guides) | C | planned | → Codex | 414, 431, 383 |
+| NEX-384 | M71 Research & grants (HE) (screens) — writes split to NEX-431 (D168), dep on 383 kept (same modules.ts, i18n, guides) | C | ready-for-review | Codex | 414, 431, 383 |
 | NEX-432 | M72 writes (mocks + services): evidence links and review, self-study sections and approval (online only) — split from NEX-385 (D168, read / write), dep on 431 (same handlers/index.ts), D170 no dep on 384; D172 to Codex | B | planned | → Codex | 414, 431 |
 | NEX-385 | M72 Accreditation & inspection (screens) — writes split to NEX-432 (D168) | C | draft | — | 414, 432, 384 |
 | NEX-386 | Stage 5 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 371–385 |
