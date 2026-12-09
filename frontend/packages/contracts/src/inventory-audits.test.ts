@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   AssetAuditLineSchema,
   AssetAuditSchema,
+  StockCountInputSchema,
+  StockCountLineInputSchema,
   StockCountLineSchema,
   StockCountSchema,
+  StockCountStatusInputSchema,
+  StockReorderDecisionInputSchema,
   StockReorderSuggestionSchema,
   type AssetAudit,
   type AssetAuditLine,
@@ -11,6 +15,49 @@ import {
   type StockCountLine,
   type StockReorderSuggestion,
 } from "./inventory-audits";
+
+describe("inventory audit write contracts", () => {
+  it("accepts count input and restricts count status changes to the write shape", () => {
+    expect(
+      StockCountInputSchema.safeParse({ storeId: "str_1", scheduledOn: "2026-09-20" }).success,
+    ).toBe(true);
+    expect(StockCountStatusInputSchema.safeParse({ status: "counting" }).success).toBe(true);
+    expect(StockCountStatusInputSchema.safeParse({ status: "planned" }).success).toBe(false);
+  });
+
+  it("accepts an empty count and derives expected quantities on the server", () => {
+    const input = {
+      clientId: "550e8400-e29b-41d4-a716-446655440000",
+      stockCountId: "sc_1",
+      stockItemId: "itm_1",
+      countedQuantity: 0,
+      note: null,
+      countedAt: "2026-09-20T09:15:00Z",
+    };
+    expect(StockCountLineInputSchema.parse(input)).toEqual(input);
+    expect(StockCountLineInputSchema.safeParse({ ...input, countedQuantity: -1 }).success).toBe(
+      false,
+    );
+    expect(StockCountLineInputSchema.safeParse({ ...input, expectedQuantity: 0 }).success).toBe(
+      false,
+    );
+  });
+
+  it("requires a bounded quantity for edits and rejects it for other decisions", () => {
+    expect(
+      StockReorderDecisionInputSchema.safeParse({ decision: "edited", decidedQuantity: 100_000 })
+        .success,
+    ).toBe(true);
+    expect(
+      StockReorderDecisionInputSchema.safeParse({ decision: "edited", decidedQuantity: 100_001 })
+        .success,
+    ).toBe(false);
+    expect(
+      StockReorderDecisionInputSchema.safeParse({ decision: "accepted", decidedQuantity: 1 })
+        .success,
+    ).toBe(false);
+  });
+});
 
 const baseCount: StockCount = {
   id: "sc_1",

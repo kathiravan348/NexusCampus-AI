@@ -63,6 +63,7 @@ import { m50WriteHandlers } from "./m50-writes";
 import { m50Handlers } from "./m50";
 import { m51WriteHandlers } from "./m51-writes";
 import { m51Handlers } from "./m51";
+import { m57WriteHandlers } from "./m57-writes";
 import { m57Handlers } from "./m57";
 import { m58Handlers } from "./m58";
 import { m59Handlers } from "./m59";
@@ -159,6 +160,7 @@ export const handlers: HttpHandler[] = [
   ...m50Handlers,
   ...m51WriteHandlers,
   ...m51Handlers,
+  ...m57WriteHandlers,
   ...m57Handlers,
   ...m58Handlers,
   ...m59Handlers,

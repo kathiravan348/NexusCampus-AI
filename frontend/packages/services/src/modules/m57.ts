@@ -12,9 +12,20 @@ import {
   StockMovementSchema,
   StockReorderSuggestionSchema,
   pageSchema,
+  type AssetStatusInput,
+  type StockCountInput,
+  type StockCountLine,
+  type StockCountLineInput,
+  type StockCountStatusInput,
+  type StockMovement,
+  type StockMovementInput,
+  type StockReorderDecisionInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { z } from "zod";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const InventoryStorePage = pageSchema(InventoryStoreSchema);
@@ -127,5 +138,123 @@ export function useStockReorderSuggestions(storeId: string | null = null) {
     (s) => queryKeys.m57.stockReorderSuggestions(s, storeId),
     (c, signal) =>
       c.get("/stock-reorder-suggestions", StockReorderSuggestionPage, query, { signal }),
+  );
+}
+
+const movementKeys = (s: KeyScope): QueryKey[] => [
+  queryKeys.m57.stockMovements(s, null, null).slice(0, -2),
+  queryKeys.m57.stockLevels(s, null).slice(0, -1),
+];
+const countKeys = (s: KeyScope): QueryKey[] => [queryKeys.m57.stockCounts(s, null).slice(0, -1)];
+const lineKeys = (s: KeyScope): QueryKey[] => [queryKeys.m57.stockCountLines(s, null).slice(0, -1)];
+
+function useStockInvalidation(keys: (s: KeyScope) => QueryKey[]) {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+  return async () => {
+    if (scope) {
+      await Promise.all(keys(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
+    }
+  };
+}
+
+export function useRecordStockMovement() {
+  const invalidate = useStockInvalidation(movementKeys);
+  return useOutboxMutation<StockMovementInput, StockMovement>({
+    moduleId: "M57",
+    operation: "stock.movement",
+    mergeRule: "lww-audited",
+    send: async (client, input, key) => {
+      const movement = await client.send("POST", "/stock-movements", input, StockMovementSchema, {
+        headers: idempotencyHeaders(key),
+      });
+      await invalidate();
+      return movement;
+    },
+  });
+}
+
+export function useRecordStockCountLine() {
+  const invalidate = useStockInvalidation(lineKeys);
+  return useOutboxMutation<StockCountLineInput, StockCountLine>({
+    moduleId: "M57",
+    operation: "stock.countLine",
+    mergeRule: "lww-audited",
+    send: async (client, input, key) => {
+      const line = await client.send("POST", "/stock-count-lines", input, StockCountLineSchema, {
+        headers: idempotencyHeaders(key),
+      });
+      await invalidate();
+      return line;
+    },
+  });
+}
+
+function useOnlineStockWrite<Vars, Input, Output>(
+  target: (vars: Vars) => { path: string; input: Input },
+  schema: z.ZodType<Output>,
+  keys: (s: KeyScope) => QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const invalidate = useStockInvalidation(keys);
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (vars: Vars) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const { path, input } = target(vars);
+      const data = await client.send("POST", path, input, schema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await invalidate();
+      return data;
+    },
+  });
+}
+
+export function useCreateStockCount() {
+  return useOnlineStockWrite(
+    (input: StockCountInput) => ({ path: "/stock-counts", input }),
+    StockCountSchema,
+    countKeys,
+  );
+}
+
+export function useSetStockCountStatus() {
+  return useOnlineStockWrite(
+    ({ stockCountId, input }: { stockCountId: string; input: StockCountStatusInput }) => ({
+      path: `/stock-counts/${encodeURIComponent(stockCountId)}/status`,
+      input,
+    }),
+    StockCountSchema,
+    (s) => [...countKeys(s), ...movementKeys(s)],
+  );
+}
+
+export function useDecideReorderSuggestion() {
+  return useOnlineStockWrite(
+    ({ suggestionId, input }: { suggestionId: string; input: StockReorderDecisionInput }) => ({
+      path: `/stock-reorder-suggestions/${encodeURIComponent(suggestionId)}/decision`,
+      input,
+    }),
+    StockReorderSuggestionSchema,
+    (s) => [queryKeys.m57.stockReorderSuggestions(s, null).slice(0, -1)],
+  );
+}
+
+export function useSetAssetStatus() {
+  return useOnlineStockWrite(
+    ({ assetId, input }: { assetId: string; input: AssetStatusInput }) => ({
+      path: `/assets/${encodeURIComponent(assetId)}/status`,
+      input,
+    }),
+    AssetSchema,
+    (s) => [
+      queryKeys.m57.assets(s).slice(0, -1),
+      queryKeys.m57.assetDepreciations(s, null).slice(0, -1),
+    ],
   );
 }
