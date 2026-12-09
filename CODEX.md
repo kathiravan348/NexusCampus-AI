@@ -41,7 +41,8 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
 harness: steps 1–3 below and the `review:` commit of step 4, but never the merge (the lead merges).
 
 ## Reviewer and merge (backup lead only, or when the Owner says "Review NEX-###")
-1. Never review a task you built. Set `in-review` (owner Codex) on the board in the task branch.
+1. Never review a task you built (D172: you may, while the Owner keeps D172; review it as strictly as someone else's,
+   security checks on the `Security pass` files included). Set `in-review` (owner Codex) on the board in the task branch.
 2. Read `git diff main...task/NEX-###` against the task file and `AGENTS.md`; run both checks yourself; prove it live
    where the task touches OpenBao, Keycloak, Lago or a database, then reset what the proof changed.
 3. Fix small/medium issues on the task branch; for bigger problems set `changes-requested` with numbered requests.
