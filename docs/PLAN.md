@@ -14,7 +14,7 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: Stage 5 — design (plan D140, approved D141), `docs/tasks/stage-5/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139). Do not build modules of a later stage.
+**Current: Stage 5 — build (frozen D173; plan D140, approved D141), `docs/tasks/stage-5/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139). Do not build modules of a later stage.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
 updates and support before any school module ships to them.
 
@@ -71,7 +71,7 @@ in Tamil (D42); the Group exercises inherited/locked themes and text overrides.
 | 2. Data layer | 364 Stage 5 access (mock only) · 365–367 fixtures for the 5 demo tenants and the Group · 368–370 MSW handlers + services | Demo staff, pay, leave, stock, tickets, aid, returns and boards served through MSW |
 | 3. Screens | 371–385: one task per module (M47, M49, M48, M50, M51, M57, M58, M59, M89, M63, M87, M88, M90, M71, M72) with its offline level and its AI helper mocked behind M11 | Every Stage 5 screen clickable in demo mode, per persona and institution type |
 | 4. Review | 386 review build + walkthrough · 387 freeze | Frozen Stage 5 scope; build tasks planned at the freeze |
-| 5. Build, harden & release | planned at the freeze (DB + API per module group, sealed free text from the start, provider adapters when the Owner supplies accounts, seed, parity, real data, release) | Stage 5 released |
+| 5. Build, harden & release | 433–461 (D173): M57–M59 writes and controls, DB + API per module (Stage 5 access real in 439), sealed free text from the start, seed, parity, real data, harden & release; provider adapters when the Owner supplies accounts | Stage 5 released |
 
 ## Stage 2 — Nexus Control & delivery (outline; detail at Stage 1 freeze)
 Prototype `apps/control`: accounts → plans and quotes → SaaS provisioning → billing and metering → licence files →

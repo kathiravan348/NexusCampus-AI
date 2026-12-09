@@ -10,7 +10,7 @@
 > D170: in NEX-375–385 the dependency on the row before is order only: the planner drops it when the Files do not
 > overlap any task in progress or in review, so Codex and Gemini build modules in parallel.
 
-**Step:** design (D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
+**Step:** build (frozen D173, 2026-12-09; design D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
 **Module list and order:** approved by the Owner 2026-12-06 (D141).
 
 | ID | Title | Lane | Status | Owner | Depends on |
@@ -98,4 +98,33 @@
 | NEX-432 | M72 writes (mocks + services): evidence links and review, self-study sections and approval (online only) — split from NEX-385 (D168, read / write), dep on 431 (same handlers/index.ts), D170 no dep on 384; D172 to Codex | B | done | Codex | 414, 431 |
 | NEX-385 | M72 Accreditation & inspection (screens + write controls, i18n, guides) — writes split to NEX-432 (D168) | C | done | Codex | 414, 432, 384 |
 | NEX-386 | Stage 5 review build: walkthrough per persona × institution type, Playwright smoke | C | done | Codex | 371–385 |
-| NEX-387 | Stage 5 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 386 |
+| NEX-387 | Stage 5 freeze (planner + Owner); build tasks planned at the freeze (D173) | — | done | Claude | 386 |
+| NEX-433 | M57 writes (mocks + services): stock movements (L2), stock counts and count lines (L2), reorder decisions, asset status — D173 rule 1 | B | planned | → Codex | 387 |
+| NEX-434 | M57 write controls in the Inventory & assets screens, i18n, guides — split from NEX-433 (D168) | C | planned | → Codex | 433 |
+| NEX-435 | M58 writes (mocks + services): requisitions (raise, submit, approve, reject), quotes, AI comparison decision, purchase orders, goods receipts (M57 receipt movements), invoice 3-way match — D173 rule 1 | B | draft | — | 433 |
+| NEX-436 | M58 write controls in the Procurement & vendors screens, i18n, guides — split from NEX-435 (D168) | C | draft | — | 435, 434 |
+| NEX-437 | M59 writes (mocks + services): bookings (clash check, approve, cancel), maintenance tickets (raise L2, assign, status), AI triage decision — D173 rule 1 | B | draft | — | 435 |
+| NEX-438 | M59 write controls in the Facilities & bookings screens, i18n, guides — split from NEX-437 (D168) | C | draft | — | 437, 436 |
+| NEX-439 | Build: Stage 5 access goes real + DB + API for M47 staff records (positions, employment, onboarding) — migrations from `0072` | D | draft | — | 387 |
+| NEX-440 | Build: DB + API for M47 recruitment: job posts, applicants (retain-until), CV screening decisions (a person decides), interviews (sealed notes), offers | D | draft | — | 439 |
+| NEX-441 | Build: DB + API for M49 shifts, clock events (L2), attendance days, leave types, policies, balances, requests (sensitive reasons sealed, `field_health`) | D | draft | — | 440 |
+| NEX-442 | Build: DB + API for M48 rule packs, salary structures, pay runs, payslips (own only for staff) | D | draft | — | 441 |
+| NEX-443 | Build: DB + API for M48 statutory filings, bank files (download for a person), AI anomaly flags (a person decides) | D | draft | — | 442 |
+| NEX-444 | Build: DB + API for M50 cycles, goals, observations, reviews, PD, certifications, AI suggestions (comments sealed) | D | draft | — | 443 |
+| NEX-445 | Build: DB + API for M51 cover requests, proposals, assignments (mark done L2), fairness rules, loads | D | draft | — | 444 |
+| NEX-446 | Build: DB + API for M57 stores, stock, movements (L2), levels, assets, depreciation, counts (L2), audits, reorder decisions | D | draft | — | 445, 434 |
+| NEX-447 | Build: DB + API for M58 vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match | D | draft | — | 446, 436 |
+| NEX-448 | Build: DB + API for M59 bookings, maintenance tickets (L2), plans, AI triage | D | draft | — | 447, 438 |
+| NEX-449 | Build: DB + API for M89 safety logs, risk checks, calibration, practical sign-off (L2) | D | draft | — | 448 |
+| NEX-450 | Build: DB + API for M63 catalogue, requests (L2), complaints, grievances (anonymous, routed around the named person; text sealed), SLA | D | draft | — | 449 |
+| NEX-451 | Build: DB + API for M87 sponsors, programmes, applications, means tests (notes sealed), awards, renewals, disbursements (M18 credits), sponsor reports | D | draft | — | 450 |
+| NEX-452 | Build: DB + API for M88 statutory return packs, runs, issues, submissions; append-only archive records and versions, legal holds | D | draft | — | 451 |
+| NEX-453 | Build: DB + API for M90 boards, meetings, resolutions, minutes, AI summaries; policies, versions, acknowledgements (L2) | D | draft | — | 452 |
+| NEX-454 | Build: DB + API for M71 research projects, grants, budget lines, publications, ethics | D | draft | — | 453 |
+| NEX-455 | Build: DB + API for M72 frameworks, criteria, evidence links, self-study reports and sections | D | draft | — | 454 |
+| NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures | D | draft | — | 439–445 |
+| NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | draft | — | 456, 446–450 |
+| NEX-458 | Stage 5 demo seed (part 3): M87, M88, M90, M71, M72 rows | D | draft | — | 457, 451–455 |
+| NEX-459 | Stage 5 contract parity: every Stage 5 route, mock vs real | D | draft | — | 458 |
+| NEX-460 | Stage 5 screens on real data: route parity and real-mode spec | C | draft | — | 459 |
+| NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 460 |
