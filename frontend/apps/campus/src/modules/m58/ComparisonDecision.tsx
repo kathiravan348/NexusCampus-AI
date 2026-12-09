@@ -25,8 +25,10 @@ export function ComparisonDecision({
   const decide = useDecideQuoteComparison();
   const { online, busy, error, setError, save } = useProcurementWrite();
   const [decision, setDecision] = useState<Decision | null>(null);
+  const [invalidChoice, setInvalidChoice] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const aiLabel = useRef<HTMLParagraphElement | null>(null);
+  const picker = useRef<HTMLSelectElement>(null);
 
   function close() {
     setDecision(null);
@@ -50,9 +52,12 @@ export function ComparisonDecision({
       !parsed.success ||
       (chosenQuoteId !== null && !alternatives.some(({ value }) => value === chosenQuoteId))
     ) {
-      setError("m58.action.invalid");
+      setInvalidChoice(true);
+      setError(null);
+      requestAnimationFrame(() => picker.current?.focus());
       return;
     }
+    setInvalidChoice(false);
     void save(async () => {
       await decide.mutateAsync({ comparisonId: comparison.id, input: parsed.data });
       close();
@@ -81,6 +86,7 @@ export function ComparisonDecision({
                   aiLabel.current =
                     event.currentTarget.closest("li")?.querySelector("p[tabindex]") ?? null;
                   setError(null);
+                  setInvalidChoice(false);
                   setDecision(value);
                 }}
               >
@@ -100,9 +106,12 @@ export function ComparisonDecision({
         <form noValidate onSubmit={submit} className="space-y-3">
           {decision === "overridden" && (
             <Select
+              ref={picker}
               name="quote"
               className="min-h-14"
               label={t("m58.comparisonAction.quote")}
+              error={invalidChoice ? t("m58.action.invalidField") : undefined}
+              onChange={() => setInvalidChoice(false)}
               options={[{ value: "", label: t("common.selectOption") }, ...alternatives]}
               disabled={busy || !online}
               required

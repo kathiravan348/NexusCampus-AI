@@ -96,6 +96,7 @@ function RequisitionDetailPanel(props: {
       {canManage && !accessDenied(detail.error) && (
         <RequisitionManagerPanels
           requisitionId={props.requisitionId}
+          canDecideComparison={staffProfileId !== null}
           writableRequisition={staffProfileId !== null ? readable : undefined}
           vendorsById={vendorsById}
         />

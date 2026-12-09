@@ -250,6 +250,9 @@ describe("Procurement requisition writes", () => {
       });
       const comparisonDialog = await dialog(choose, "Choose another quote");
       const picker = comparisonDialog.getByRole("combobox", { name: "Alternative quote" });
+      fireEvent.click(comparisonDialog.getByRole("button", { name: "Confirm" }));
+      expect(picker).toHaveAccessibleDescription("Enter a valid value for this field.");
+      await waitFor(() => expect(picker).toHaveFocus(), { timeout: 5000 });
       expect(
         within(picker)
           .getAllByRole("option")

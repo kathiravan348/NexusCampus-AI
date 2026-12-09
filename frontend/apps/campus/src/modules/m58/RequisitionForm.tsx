@@ -182,7 +182,15 @@ export function RequisitionForm({
             variant="secondary"
             className="min-h-14"
             disabled={lines.length >= 50}
-            onClick={() => setLines((current) => [...current, crypto.randomUUID()])}
+            onClick={(event) => {
+              const form = event.currentTarget.form;
+              const line = crypto.randomUUID();
+              setLines((current) => [...current, line]);
+              requestAnimationFrame(() => {
+                const description = form?.elements.namedItem(`${line}-description`);
+                if (description instanceof HTMLElement) description.focus();
+              });
+            }}
           >
             {t("m58.requisitionForm.addLine")}
           </Button>

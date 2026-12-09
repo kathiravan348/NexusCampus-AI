@@ -20,6 +20,7 @@ type VendorMap = ReadonlyMap<string, Vendor>;
 
 export function RequisitionManagerPanels(props: {
   readonly requisitionId: string;
+  readonly canDecideComparison: boolean;
   readonly writableRequisition: PurchaseRequisition | undefined;
   readonly vendorsById: VendorMap;
 }) {
@@ -130,7 +131,7 @@ export function RequisitionManagerPanels(props: {
                     </li>
                   ))}
                 </ul>
-                {props.writableRequisition && (
+                {props.canDecideComparison && (
                   <ComparisonDecision
                     comparison={c}
                     canAccept={quotesById.has(c.recommendedQuoteId)}
