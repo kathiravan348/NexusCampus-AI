@@ -1282,7 +1282,7 @@ Errors use `ApiError`. A missing or invalid session returns `401`. Missing permi
 
 State as of 2026-12-08.
 
-## Inventory & assets (M57) — mock (NEX-369)
+## Inventory & assets (M57) — mock (NEX-369, NEX-433)
 
 Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
 
@@ -1304,6 +1304,21 @@ Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists ac
 All records are tenant-scoped. Standard inventory read routes require `m57.inventory.read` (READ); depreciation snapshots (`GET /asset-depreciations`) and AI reorder suggestions (`GET /stock-reorder-suggestions`) require `m57.inventory.manage` (MANAGE).
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID (`storeId`, `stockItemId`, `assetId`, `stockCountId`, `assetAuditId`) or detail ID (`/assets/:id`) returns `404`.
+
+Writes require an active staff profile and an `Idempotency-Key` header. MANAGE means `m57.inventory.manage` and COUNT means `m57.stockcount.record`.
+
+| Method and path | Permission | Request and response |
+|---|---|---|
+| `POST /stock-movements` | MANAGE | `StockMovementInput` → `201 StockMovement`. Transfers record both sides. Returns `409` for insufficient stock. |
+| `POST /stock-counts` | MANAGE | `StockCountInput` (store and scheduled date) → `201 StockCount` with planned status. |
+| `POST /stock-counts/:id/status` | MANAGE or COUNT to start or submit, MANAGE to approve or cancel | `StockCountStatusInput` → `200 StockCount`. Returns `409` for an invalid transition or self-approval. Approval applies stock corrections. |
+| `POST /stock-count-lines` | MANAGE or COUNT | `StockCountLineInput` → `201 StockCountLine`. Returns `409` if the count is no longer counting or the item already has a line. A variance requires a note. |
+| `POST /stock-reorder-suggestions/:id/decision` | MANAGE | `StockReorderDecisionInput` → `200 StockReorderSuggestion`. Returns `409` for an already decided suggestion. Records the human decision without raising a requisition. |
+| `POST /assets/:id/status` | MANAGE | `AssetStatusInput` → `200 Asset`. Disposal requires a date on or after purchase. Returns `409` if already disposed. |
+
+Writes return `403` for a missing grant, active staff profile or entitlement, `404` for an unknown or out-of-tenant path ID, and `422` for invalid input or body references. A missing `Idempotency-Key` returns `400`. A replay with the same key returns the original success for that tenant, viewer and path.
+
+Stock movements and count lines support L2 offline writes through the outbox. The outbox reuses the idempotency key on reconnect, and the body `clientId` also deduplicates the record. An existing record returned by client ID has status `200`. All other writes require a connection.
 
 ## Procurement & vendors (M58) — mock (NEX-409)
 

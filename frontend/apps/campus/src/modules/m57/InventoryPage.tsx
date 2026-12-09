@@ -9,6 +9,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { AssetsTab } from "./AssetsTab";
 import { CountsTab } from "./CountsTab";
 import { StockTab } from "./StockTab";
+import { usePendingCountLines } from "./actionError";
 
 /**
  * Inventory & assets (M57, L1 cached reads): stores, stock levels, recent movements,
@@ -24,11 +25,20 @@ export function InventoryPage() {
   const [tab, setTab] = useState("stock");
   const [storeId, setStoreId] = useState<string | null>(null);
 
-  if (!me.data || readFailed(me)) return <TimeQueryState query={me} />;
-
-  const permissions = me.data.permissions;
+  const viewer = readFailed(me) ? undefined : me.data;
+  const permissions = viewer?.permissions ?? [];
   const canManage = permissions.includes("m57.inventory.manage");
+  const canCount = canManage || permissions.includes("m57.stockcount.record");
   const canReadStaff = permissions.includes("m47.staff.read");
+  const pendingCountLines = usePendingCountLines(canCount);
+
+  if (!viewer) return <TimeQueryState query={me} />;
+
+  const viewerStaffIds = new Set(
+    viewer.roleProfiles
+      .filter((profile) => profile.kind === "staff" && profile.personId === viewer.person.id)
+      .map((profile) => profile.id),
+  );
   const storeItems = readFailed(stores) ? [] : (stores.data?.items ?? []);
   const storesById = new Map(storeItems.map((store) => [store.id, store]));
   const activeStoreId = storeId !== null && storesById.has(storeId) ? storeId : null;
@@ -72,7 +82,12 @@ export function InventoryPage() {
             value: "stock",
             label: t("m57.tab.stock"),
             content: (
-              <StockTab storeId={activeStoreId} canManage={canManage} storesById={storesById} />
+              <StockTab
+                storeId={activeStoreId}
+                canManage={canManage}
+                canReadStaff={canReadStaff}
+                storesById={storesById}
+              />
             ),
           },
           {
@@ -83,7 +98,16 @@ export function InventoryPage() {
           {
             value: "counts",
             label: t("m57.tab.counts"),
-            content: <CountsTab storeId={activeStoreId} storesById={storesById} />,
+            content: (
+              <CountsTab
+                storeId={activeStoreId}
+                storesById={storesById}
+                canManage={canManage}
+                canCount={canCount}
+                viewerStaffIds={viewerStaffIds}
+                pending={pendingCountLines}
+              />
+            ),
           },
         ]}
       />

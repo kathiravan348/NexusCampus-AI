@@ -12,6 +12,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { MovementForm } from "./MovementForm";
+import { ReorderDecision } from "./ReorderDecision";
 
 const MOVEMENT_KIND_TONE = {
   receipt: "success",
@@ -60,6 +62,9 @@ function ReorderSuggestionsSection({
             const store = storesById.get(suggestion.storeId);
             const unitLabel = item ? t(`m57.unit.${camel(item.unit)}`) : null;
             const suggestedQty = formatNumber(suggestion.suggestedQuantity, safeLocale);
+            const decidedQuantity =
+              suggestion.decidedQuantity ??
+              (suggestion.decision === "accepted" ? suggestion.suggestedQuantity : null);
             return (
               <li
                 key={suggestion.id}
@@ -67,7 +72,7 @@ function ReorderSuggestionsSection({
               >
                 <p className="text-body-sm font-semibold text-text-primary">{t("m57.ai.label")}</p>
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="break-words font-semibold text-text-primary">
+                  <h3 tabIndex={-1} className="break-words font-semibold text-text-primary">
                     {item?.name ?? t("m57.stock.unknownItem")}
                   </h3>
                   <Badge tone={DECISION_TONE[suggestion.decision]}>
@@ -88,15 +93,15 @@ function ReorderSuggestionsSection({
                         })
                       : t("m57.reorder.suggestedQuantityPlain", { quantity: suggestedQty })}
                   </p>
-                  {suggestion.decidedQuantity !== null && (
+                  {decidedQuantity !== null && (
                     <p className="tabular-nums">
                       {unitLabel
                         ? t("m57.reorder.decidedQuantity", {
-                            quantity: formatNumber(suggestion.decidedQuantity, safeLocale),
+                            quantity: formatNumber(decidedQuantity, safeLocale),
                             unit: unitLabel,
                           })
                         : t("m57.reorder.decidedQuantityPlain", {
-                            quantity: formatNumber(suggestion.decidedQuantity, safeLocale),
+                            quantity: formatNumber(decidedQuantity, safeLocale),
                           })}
                     </p>
                   )}
@@ -111,6 +116,7 @@ function ReorderSuggestionsSection({
                     </li>
                   ))}
                 </ul>
+                {suggestion.decision === "pending" && <ReorderDecision suggestion={suggestion} />}
               </li>
             );
           })}
@@ -123,10 +129,11 @@ function ReorderSuggestionsSection({
 export interface StockTabProps {
   readonly storeId: string | null;
   readonly canManage: boolean;
+  readonly canReadStaff: boolean;
   readonly storesById: ReadonlyMap<string, InventoryStore>;
 }
 
-export function StockTab({ storeId, canManage, storesById }: StockTabProps) {
+export function StockTab({ storeId, canManage, canReadStaff, storesById }: StockTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -206,6 +213,14 @@ export function StockTab({ storeId, canManage, storesById }: StockTabProps) {
         <h2 id={movementsHeadingId} className="text-section-title font-semibold text-text-primary">
           {t("m57.stock.movementsTitle")}
         </h2>
+        {canManage && (
+          <MovementForm
+            storeId={storeId}
+            stores={[...storesById.values()]}
+            items={itemRows}
+            canReadStaff={canReadStaff}
+          />
+        )}
         {!movements.data || readFailed(movements) ? (
           <TimeQueryState query={movements} />
         ) : sortedMovements.length === 0 ? (

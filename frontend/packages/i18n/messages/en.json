@@ -17603,6 +17603,182 @@
     "message": "Moved",
     "description": "Asset audit line result badge: moved to another location."
   },
+  "m57.action.conflict": {
+    "message": "This record changed. Refresh and try again.",
+    "description": "Conflict after an inventory status or decision write."
+  },
+  "m57.action.invalid": {
+    "message": "Check the details and try again.",
+    "description": "Invalid input in an inventory form."
+  },
+  "m57.action.notFound": {
+    "message": "This inventory record is no longer available.",
+    "description": "Inventory write error when the record could not be found."
+  },
+  "m57.action.forbidden": {
+    "message": "You don’t have permission to make this change.",
+    "description": "Inventory write error when permission is denied."
+  },
+  "m57.action.choose": {
+    "message": "Choose an option",
+    "description": "Placeholder in inventory form selectors."
+  },
+  "m57.action.quantity": {
+    "message": "Quantity",
+    "description": "Label for a stock movement or reorder quantity field."
+  },
+  "m57.action.offline": {
+    "message": "Connect to save",
+    "description": "Hint on inventory actions that require a connection."
+  },
+  "m57.action.queued": {
+    "message": "Queued — sends when you are back online",
+    "description": "Status after an inventory movement or count line is queued offline."
+  },
+  "m57.action.saved": {
+    "message": "Saved",
+    "description": "Status after a stock movement is saved online."
+  },
+  "m57.action.confirm": {
+    "message": "Confirm",
+    "description": "Button that explicitly confirms an inventory write."
+  },
+  "m57.movement.record": {
+    "message": "Record movement",
+    "description": "Stock tab button and form title for recording a movement."
+  },
+  "m57.movement.conflict": {
+    "message": "There is not enough stock for this movement.",
+    "description": "Conflict shown when a stock movement would leave insufficient on-hand stock."
+  },
+  "m57.movement.item": {
+    "message": "Stock item",
+    "description": "Stock item selector in movement and count forms."
+  },
+  "m57.movement.kind": {
+    "message": "Movement type",
+    "description": "Receipt, issue, transfer or adjustment selector label."
+  },
+  "m57.movement.transfer": {
+    "message": "Transfer",
+    "description": "Option for moving stock from one store to another."
+  },
+  "m57.movement.destination": {
+    "message": "Destination store",
+    "description": "Counterpart store field on a stock transfer."
+  },
+  "m57.movement.staff": {
+    "message": "Staff member receiving stock",
+    "description": "Active staff picker label when issuing stock."
+  },
+  "m57.movement.reason": {
+    "message": "Reason",
+    "description": "Reason field on a stock movement form."
+  },
+  "m57.movement.reasonRequired": {
+    "message": "Enter a reason for the adjustment.",
+    "description": "Validation when a stock adjustment has no reason."
+  },
+  "m57.movement.occurredAt": {
+    "message": "Movement date and time",
+    "description": "Local date and time field on a stock movement."
+  },
+  "m57.movement.timeZone": {
+    "message": "Enter the movement time in {timeZone}.",
+    "description": "Movement dialog guidance using the institution's time zone."
+  },
+  "m57.reorderAction.accepted": {
+    "message": "Accept",
+    "description": "Button to review accepting an AI reorder suggestion."
+  },
+  "m57.reorderAction.edited": {
+    "message": "Edit quantity",
+    "description": "Button to edit and confirm an AI reorder quantity."
+  },
+  "m57.reorderAction.rejected": {
+    "message": "Reject",
+    "description": "Button to review rejecting an AI reorder suggestion."
+  },
+  "m57.reorderAction.noRequisition": {
+    "message": "This decision does not raise a requisition.",
+    "description": "Explains that a reorder decision only records the person's review."
+  },
+  "m57.countAction.plan": {
+    "message": "Plan count",
+    "description": "Stock count planning button and dialog title."
+  },
+  "m57.countAction.date": {
+    "message": "Count date",
+    "description": "Scheduled date field in the count planning form."
+  },
+  "m57.countAction.counting": {
+    "message": "Start",
+    "description": "Button to start a planned stock count."
+  },
+  "m57.countAction.submitted": {
+    "message": "Submit",
+    "description": "Button to submit a stock count for manager review."
+  },
+  "m57.countAction.approved": {
+    "message": "Approve",
+    "description": "Button for a manager to approve a submitted count."
+  },
+  "m57.countAction.cancelled": {
+    "message": "Cancel count",
+    "description": "Manager action to cancel a planned or active stock count."
+  },
+  "m57.countConfirm.submitted": {
+    "message": "Submit this count for approval?",
+    "description": "Confirmation before submitting a count."
+  },
+  "m57.countConfirm.approved": {
+    "message": "Approve this count and apply its stock corrections?",
+    "description": "Confirmation that approval updates stock levels."
+  },
+  "m57.countConfirm.cancelled": {
+    "message": "Cancel this stock count?",
+    "description": "Confirmation before cancelling a count."
+  },
+  "m57.countAction.record": {
+    "message": "Record count",
+    "description": "Button and form title to record a count line."
+  },
+  "m57.countAction.quantity": {
+    "message": "Counted quantity",
+    "description": "Quantity field for a count line."
+  },
+  "m57.countAction.note": {
+    "message": "Count note",
+    "description": "Note explaining a difference between counted and expected quantities."
+  },
+  "m57.countAction.noteRequired": {
+    "message": "Enter a note when the counted quantity differs from the expected quantity.",
+    "description": "Validation on a stock count line with a variance and no note."
+  },
+  "m57.countAction.conflict": {
+    "message": "This item has already been counted or the count has moved to another status.",
+    "description": "Conflict while recording a count line."
+  },
+  "m57.assetAction.change": {
+    "message": "Change status",
+    "description": "Manager action and dialog title for changing an asset's status."
+  },
+  "m57.assetAction.status": {
+    "message": "Asset status",
+    "description": "Status selector label in the asset change form."
+  },
+  "m57.assetAction.dateInvalid": {
+    "message": "Enter a disposal date on or after the purchase date.",
+    "description": "Validation when disposing of an asset without a valid date."
+  },
+  "m57.assetAction.confirm": {
+    "message": "Confirm disposal",
+    "description": "Title of the final asset disposal confirmation."
+  },
+  "m57.assetAction.confirmBody": {
+    "message": "Save this asset as disposed? Its status is final.",
+    "description": "Confirmation before setting the final disposed status."
+  },
   "m58.permission.procurementRead": {
     "message": "View procurement records",
     "description": "Permission description: View purchase requisitions, quotes and purchase orders."

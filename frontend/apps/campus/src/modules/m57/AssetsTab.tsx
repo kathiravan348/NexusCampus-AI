@@ -6,6 +6,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState, useM49StaffName } from "../m49/StaffPicker";
+import { AssetStatusAction } from "./AssetStatusAction";
 
 const ASSET_STATUS_TONE = {
   in_use: "success",
@@ -136,6 +137,7 @@ function AssetDetailPanel({
           )}
         </dl>
       )}
+      {canManage && detail.data && !readFailed(detail) && <AssetStatusAction asset={detail.data} />}
       {canManage && <AssetDepreciationPanel assetId={assetId} />}
     </div>
   );
