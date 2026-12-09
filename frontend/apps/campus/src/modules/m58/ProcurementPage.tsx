@@ -1,5 +1,5 @@
 import { getDirection, useText } from "@nexus/i18n";
-import { useMe, useVendors } from "@nexus/services";
+import { useEntitlements, useMe, useVendors } from "@nexus/services";
 import { Badge, EmptyState, Tabs } from "@nexus/ui-core";
 import { useId, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -58,9 +58,10 @@ function VendorsSection({ vendors }: { readonly vendors: ReturnType<typeof useVe
  */
 export function ProcurementPage() {
   const t = useText();
-  const { locale } = useRuntime();
+  const { locale, timeZone } = useRuntime();
   const online = useOnline();
   const me = useMe();
+  const entitlements = useEntitlements();
   const vendors = useVendors();
   const [tab, setTab] = useState("requisitions");
 
@@ -68,6 +69,31 @@ export function ProcurementPage() {
 
   const permissions = me.data.permissions;
   const canManage = permissions.includes("m58.procurement.manage");
+  const staffProfiles = me.data.roleProfiles.filter(
+    (profile) => profile.kind === "staff" && profile.personId === me.data.person.id,
+  );
+  const dateParts = new Intl.DateTimeFormat("en", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts();
+  const datePart = (type: Intl.DateTimeFormatPartTypes) =>
+    dateParts.find((part) => part.type === type)?.value;
+  const today = `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
+  const staffProfileId =
+    staffProfiles.find(
+      (profile) =>
+        profile.status === "active" &&
+        profile.effectiveFrom <= today &&
+        (profile.effectiveTo === null || profile.effectiveTo >= today),
+    )?.id ?? null;
+  const canRequest =
+    staffProfileId !== null && (canManage || permissions.includes("m58.requisition.create"));
+  const canReadStock =
+    permissions.includes("m57.inventory.read") &&
+    entitlements.data?.items.some(({ moduleId, enabled }) => moduleId === "M57" && enabled) ===
+      true;
   const canMatchInvoices = canManage || permissions.includes("m58.invoice.match");
   const vendorItems = readFailed(vendors) ? [] : (vendors.data?.items ?? []);
   const vendorsById = new Map(vendorItems.map((vendor) => [vendor.id, vendor]));
@@ -103,7 +129,15 @@ export function ProcurementPage() {
             content: (
               <div className="min-w-0 space-y-6">
                 <VendorsSection vendors={vendors} />
-                <RequisitionsTab canManage={canManage} vendorsById={vendorsById} />
+                <RequisitionsTab
+                  key={`${me.data.person.tenantId}:${me.data.user.id}`}
+                  canManage={canManage}
+                  canRequest={canRequest}
+                  canReadStock={canReadStock}
+                  staffProfileId={staffProfileId}
+                  ownProfileIds={new Set(staffProfiles.map(({ id }) => id))}
+                  vendorsById={vendorsById}
+                />
               </div>
             ),
           },

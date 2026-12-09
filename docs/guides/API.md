@@ -1320,7 +1320,7 @@ Writes return `403` for a missing grant, active staff profile or entitlement, `4
 
 Stock movements and count lines support L2 offline writes through the outbox. The outbox reuses the idempotency key on reconnect, and the body `clientId` also deduplicates the record. An existing record returned by client ID has status `200`. All other writes require a connection.
 
-## Procurement & vendors (M58) — mock (NEX-409)
+## Procurement & vendors (M58) — mock (NEX-409, NEX-435)
 
 Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
 
@@ -1336,10 +1336,19 @@ Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists ac
 | `GET /goods-receipts` | `m58.procurement.manage` | Optional `purchaseOrderId` → `200 Page<GoodsReceipt>` with receipt timestamps, store links, line received/accepted quantities and rejection notes. |
 | `GET /vendor-invoices` | `m58.procurement.manage` or `m58.invoice.match` | Optional `purchaseOrderId` → `200 Page<VendorInvoice>` with invoice numbers, vendor links, invoice and due dates, subtotal/tax/total amounts, status and approval or rejection details. |
 | `GET /purchase-three-way-matches` | `m58.procurement.manage` or `m58.invoice.match` | Optional `purchaseOrderId` → `200 Page<PurchaseThreeWayMatch>` with computed ordered, received and invoiced amounts, per-line ordered/accepted/invoiced quantities and match result. |
+| `POST /purchase-requisitions` | `m58.requisition.create` or `m58.procurement.manage` | Purpose, currency and 1–50 lines → `201 PurchaseRequisition` in draft. |
+| `POST /purchase-requisitions/:id/status` | `m58.requisition.create` or `m58.procurement.manage` | `submitted` by the requester on a draft, or `cancelled` by the requester or a manager on a draft or submitted row → `200 PurchaseRequisition`. |
+| `POST /purchase-requisitions/:id/decision` | `m58.procurement.manage` | `approved` or `rejected` on another person's submitted request. Rejection requires a note → `200 PurchaseRequisition`. |
+| `POST /vendor-quotes` | `m58.procurement.manage` | Approved requisition, active vendor, reference, validity date, and prices and optional lead times for each line → `201 VendorQuote` with the computed total. |
+| `POST /procurement-quote-comparisons/:id/decision` | `m58.procurement.manage` | Accept, reject or override a pending comparison. An override requires a ranked alternative quote → `200 ProcurementQuoteComparison`. |
 
 All records are tenant-scoped. Vendor reads and requisition reads require `m58.procurement.read` (READ), with requisitions restricted to the caller's own staff profile unless `m58.procurement.manage` is held. Quotes, AI quote comparisons, purchase orders and goods receipts require `m58.procurement.manage` (MANAGE). Vendor invoices and 3-way matches accept either `m58.procurement.manage` or `m58.invoice.match` (INVOICE).
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown, out-of-tenant, or non-owned (without MANAGE) filter ID (`requisitionId`, `purchaseOrderId`) or detail ID (`/purchase-requisitions/:id`, `/purchase-orders/:id`) returns `404`.
+
+Writes require an active staff profile. Each POST requires an `Idempotency-Key` (missing key → `400`). For the same tenant, viewer, path and key, an authorized retry replays the stored result without applying the change twice. Writes return `403` for a disabled module, missing grant or forbidden actor, `404` for unavailable path records, `409` for workflow conflicts and `422` for invalid fields or body references.
+
+State as of 2026-12-10.
 
 ## Facilities & bookings (M59) — mock (NEX-410)
 

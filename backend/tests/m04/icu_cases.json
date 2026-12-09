@@ -1080,6 +1080,10 @@
     "valid": true
   },
   {
+    "text": "Accept recommendation",
+    "valid": true
+  },
+  {
     "text": "Accept this evidence link for the criterion?",
     "valid": true
   },
@@ -1596,6 +1600,10 @@
     "valid": true
   },
   {
+    "text": "Alternative quote",
+    "valid": true
+  },
+  {
     "text": "Alumni",
     "valid": true
   },
@@ -1849,6 +1857,10 @@
   },
   {
     "text": "Approve this report for your institution?",
+    "valid": true
+  },
+  {
+    "text": "Approve this requisition?",
     "valid": true
   },
   {
@@ -2744,6 +2756,10 @@
     "valid": true
   },
   {
+    "text": "Cancel requisition",
+    "valid": true
+  },
+  {
     "text": "Cancel this cover assignment? The period will need cover again.",
     "valid": true
   },
@@ -2753,6 +2769,10 @@
   },
   {
     "text": "Cancel this pending leave request? The pending days will return to your balance.",
+    "valid": true
+  },
+  {
+    "text": "Cancel this requisition?",
     "valid": true
   },
   {
@@ -2953,6 +2973,10 @@
   },
   {
     "text": "Check the fields and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the form and try again.",
     "valid": true
   },
   {
@@ -3317,6 +3341,10 @@
   },
   {
     "text": "Choose an overall rating.",
+    "valid": true
+  },
+  {
+    "text": "Choose another quote",
     "valid": true
   },
   {
@@ -4660,6 +4688,10 @@
     "valid": true
   },
   {
+    "text": "Description",
+    "valid": true
+  },
+  {
     "text": "Destination store",
     "valid": true
   },
@@ -5428,6 +5460,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason for rejecting this requisition.",
+    "valid": true
+  },
+  {
     "text": "Enter a reason for the adjustment.",
     "valid": true
   },
@@ -5445,6 +5481,10 @@
   },
   {
     "text": "Enter a rejection note of 1 to 1000 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a rejection reason.",
     "valid": true
   },
   {
@@ -5553,6 +5593,10 @@
   },
   {
     "text": "Enter a valid time (HH:MM).",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid value for this field.",
     "valid": true
   },
   {
@@ -5725,6 +5769,10 @@
   },
   {
     "text": "Estimated total: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Estimated unit cost",
     "valid": true
   },
   {
@@ -7472,6 +7520,10 @@
     "valid": true
   },
   {
+    "text": "Lead time (days, optional)",
+    "valid": true
+  },
+  {
     "text": "Learner",
     "valid": true
   },
@@ -7725,6 +7777,10 @@
   },
   {
     "text": "Line {lineNo}",
+    "valid": true
+  },
+  {
+    "text": "Line {number, number}",
     "valid": true
   },
   {
@@ -8757,6 +8813,10 @@
   },
   {
     "text": "New lesson plan",
+    "valid": true
+  },
+  {
+    "text": "New requisition",
     "valid": true
   },
   {
@@ -11720,6 +11780,10 @@
     "valid": true
   },
   {
+    "text": "Quote reference",
+    "valid": true
+  },
+  {
     "text": "Raise a request",
     "valid": true
   },
@@ -12004,6 +12068,10 @@
     "valid": true
   },
   {
+    "text": "Record quote",
+    "valid": true
+  },
+  {
     "text": "Record receipt",
     "valid": true
   },
@@ -12177,6 +12245,10 @@
   },
   {
     "text": "Reject leave request",
+    "valid": true
+  },
+  {
+    "text": "Reject recommendation",
     "valid": true
   },
   {
@@ -14216,6 +14288,10 @@
     "valid": true
   },
   {
+    "text": "Submit this requisition for review?",
+    "valid": true
+  },
+  {
     "text": "Submit this test?",
     "valid": true
   },
@@ -15044,6 +15120,10 @@
     "valid": true
   },
   {
+    "text": "This decision does not raise a purchase order.",
+    "valid": true
+  },
+  {
     "text": "This decision does not raise a requisition.",
     "valid": true
   },
@@ -15249,6 +15329,10 @@
   },
   {
     "text": "This record could not be found. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This record has changed or the action is no longer available. Refresh and try again.",
     "valid": true
   },
   {
@@ -15680,6 +15764,10 @@
     "valid": true
   },
   {
+    "text": "Unit price ({currency})",
+    "valid": true
+  },
+  {
     "text": "Unit price: {amount}",
     "valid": true
   },
@@ -16017,6 +16105,10 @@
   },
   {
     "text": "Vehicle",
+    "valid": true
+  },
+  {
+    "text": "Vendor",
     "valid": true
   },
   {
@@ -19924,6 +20016,10 @@
     "valid": true
   },
   {
+    "text": "अनुमानित प्रति इकाई लागत",
+    "valid": true
+  },
+  {
     "text": "अनुमोदन कार्यप्रवाह",
     "valid": true
   },
@@ -20912,6 +21008,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकार करने का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अस्वीकार करने से पहले एक टिप्पणी दर्ज करें।",
     "valid": true
   },
@@ -21304,6 +21404,10 @@
     "valid": true
   },
   {
+    "text": "आपके पास इस कार्रवाई की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आपके पास नवीनतम संस्करण है।",
     "valid": true
   },
@@ -21393,6 +21497,10 @@
   },
   {
     "text": "आपातकालीन पहुँच",
+    "valid": true
+  },
+  {
+    "text": "आपूर्ति का समय (दिन, वैकल्पिक)",
     "valid": true
   },
   {
@@ -21997,6 +22105,14 @@
   },
   {
     "text": "इस फ़ील्ड को जाँचकर फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ील्ड में सही मान दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ैसले से खरीद आदेश नहीं बनता।",
     "valid": true
   },
   {
@@ -24232,6 +24348,14 @@
     "valid": true
   },
   {
+    "text": "कोटेशन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कोटेशन संदर्भ",
+    "valid": true
+  },
+  {
     "text": "कोड",
     "valid": true
   },
@@ -24509,6 +24633,10 @@
   },
   {
     "text": "खरीद प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "खरीद माँग रद्द करें",
     "valid": true
   },
   {
@@ -26176,6 +26304,10 @@
     "valid": true
   },
   {
+    "text": "दूसरा कोटेशन चुनें",
+    "valid": true
+  },
+  {
     "text": "दूसरा भाग",
     "valid": true
   },
@@ -26309,6 +26441,10 @@
   },
   {
     "text": "नई कस्टम भूमिका",
+    "valid": true
+  },
+  {
+    "text": "नई खरीद माँग",
     "valid": true
   },
   {
@@ -26785,6 +26921,10 @@
   },
   {
     "text": "पंक्ति {lineNo}",
+    "valid": true
+  },
+  {
+    "text": "पंक्ति {number, number}",
     "valid": true
   },
   {
@@ -28072,6 +28212,10 @@
     "valid": true
   },
   {
+    "text": "प्रति इकाई मूल्य ({currency})",
+    "valid": true
+  },
+  {
     "text": "प्रति जारी कर दी गई।",
     "valid": true
   },
@@ -28861,6 +29005,10 @@
   },
   {
     "text": "फ़ॉर्म और फ़ील्ड",
+    "valid": true
+  },
+  {
+    "text": "फ़ॉर्म जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -30372,6 +30520,22 @@
     "valid": true
   },
   {
+    "text": "यह खरीद माँग अस्वीकार करने का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "यह खरीद माँग मंज़ूर करें?",
+    "valid": true
+  },
+  {
+    "text": "यह खरीद माँग रद्द करें?",
+    "valid": true
+  },
+  {
+    "text": "यह खरीद माँग समीक्षा के लिए जमा करें?",
+    "valid": true
+  },
+  {
     "text": "यह चर्चा लॉक है और इसमें नए उत्तर स्वीकार नहीं किए जा सकते।",
     "valid": true
   },
@@ -30541,6 +30705,10 @@
   },
   {
     "text": "यह रिकॉर्ड नहीं मिला। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिकॉर्ड बदल गया है या कार्रवाई अब उपलब्ध नहीं है। रीफ़्रेश करके फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -31737,6 +31905,10 @@
   },
   {
     "text": "वैकल्पिक",
+    "valid": true
+  },
+  {
+    "text": "वैकल्पिक कोटेशन",
     "valid": true
   },
   {
@@ -33888,6 +34060,10 @@
     "valid": true
   },
   {
+    "text": "सुझाव अस्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "सुझाव अस्वीकार किया गया",
     "valid": true
   },
@@ -33905,6 +34081,10 @@
   },
   {
     "text": "सुझाव लागू करें",
+    "valid": true
+  },
+  {
+    "text": "सुझाव स्वीकार करें",
     "valid": true
   },
   {
@@ -34185,6 +34365,10 @@
   },
   {
     "text": "स्टॉक पाने वाला कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "स्टॉक वस्तु",
     "valid": true
   },
   {
@@ -35540,6 +35724,10 @@
     "valid": true
   },
   {
+    "text": "அலகு விலை ({currency})",
+    "valid": true
+  },
+  {
     "text": "அலகு விலை: {amount}",
     "valid": true
   },
@@ -36772,6 +36960,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முடிவு கொள்முதல் ஆணையை உருவாக்காது.",
+    "valid": true
+  },
+  {
     "text": "இந்த முடிவு கொள்முதல் கோரிக்கையை உருவாக்காது.",
     "valid": true
   },
@@ -37020,6 +37212,14 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கொள்முதல் கோரிக்கையை மதிப்பாய்வுக்குச் சமர்ப்பிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கொள்முதல் கோரிக்கையை ரத்துசெய்யவா?",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை ஏற்கெனவே உள்ள நிதியுதவிப் பதிவுடன் முரண்படுகிறது. பக்கத்தைப் புதுப்பித்து நிலையைப் பார்க்கவும்.",
     "valid": true
   },
@@ -37040,6 +37240,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோரிக்கைக்கு ஒப்புதல் அளிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கைக்கு செயற்கை நுண்ணறிவு விலைப்புள்ளி ஒப்பீடு இன்னும் இல்லை.",
     "valid": true
   },
@@ -37049,6 +37253,10 @@
   },
   {
     "text": "இந்தக் கோரிக்கையை நிராகரிக்கவா? அது ஏற்கப்படவில்லை என்பதைக் கற்பவர் பார்ப்பார்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கையை நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -37280,6 +37488,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவு இனி கிடைக்காது.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதிவு இப்போது கிடைக்கவில்லை.",
     "valid": true
   },
@@ -37293,6 +37505,10 @@
   },
   {
     "text": "இந்தப் பதிவு மாறியுள்ளது. பக்கத்தைப் புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு மாறிவிட்டது அல்லது செயல் இனி கிடைக்காது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -37373,6 +37589,10 @@
   },
   {
     "text": "இந்தப் புகைப்படத்தைத் தயாரிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் புலத்தில் சரியான மதிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -41436,6 +41656,10 @@
     "valid": true
   },
   {
+    "text": "கோரிக்கையை ரத்துசெய்யவும்",
+    "valid": true
+  },
+  {
     "text": "கோரிக்கையை வைத்திரு",
     "valid": true
   },
@@ -44428,6 +44652,10 @@
     "valid": true
   },
   {
+    "text": "நிராகரிப்புக்கான காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "நிராகரிப்புக்கான காரணம்",
     "valid": true
   },
@@ -45301,6 +45529,10 @@
   },
   {
     "text": "படிவங்கள், புலங்கள் மற்றும் பணிப்பாய்வுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "படிவத்தைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -46248,6 +46480,14 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரையை ஏற்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரையை நிராகரிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரையைப் பயன்படுத்து ({color})",
     "valid": true
   },
@@ -46808,6 +47048,10 @@
     "valid": true
   },
   {
+    "text": "புதிய கொள்முதல் கோரிக்கை",
+    "valid": true
+  },
+  {
     "text": "புதிய தனிப்பயன் பங்கு",
     "valid": true
   },
@@ -47249,6 +47493,10 @@
   },
   {
     "text": "மதிப்பிடப்பட்ட அலகு விலை: {amount}",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பிடப்பட்ட அலகுச் செலவு",
     "valid": true
   },
   {
@@ -47813,6 +48061,10 @@
   },
   {
     "text": "மாற்று வகுப்புப் பணிச்சுமை குறைவாக உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "மாற்று விலைப்புள்ளி",
     "valid": true
   },
   {
@@ -48876,6 +49128,10 @@
     "valid": true
   },
   {
+    "text": "வரி {number, number}",
+    "valid": true
+  },
+  {
     "text": "வரி {ordinal}",
     "valid": true
   },
@@ -48957,6 +49213,10 @@
   },
   {
     "text": "வரியை அகற்றவும்",
+    "valid": true
+  },
+  {
+    "text": "வரியை நீக்கவும்",
     "valid": true
   },
   {
@@ -49333,6 +49593,10 @@
   },
   {
     "text": "வழங்குநர்கள், கொள்முதல் கோரிக்கைகள், விலைப்புள்ளிகள், கொள்முதல் ஆணைகள், ரசீதுகள் மற்றும் விலைப்பட்டியல் பொருத்தத்தைப் பார்.",
+    "valid": true
+  },
+  {
+    "text": "வழங்கும் காலம் (நாட்கள், விருப்பத்தேர்வு)",
     "valid": true
   },
   {
@@ -49816,6 +50080,10 @@
     "valid": true
   },
   {
+    "text": "விற்பனையாளர்",
+    "valid": true
+  },
+  {
     "text": "விற்பனையில் இல்லை",
     "valid": true
   },
@@ -49868,6 +50136,14 @@
     "valid": true
   },
   {
+    "text": "விலைப்புள்ளி குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "விலைப்புள்ளியைப் பதிவுசெய்யவும்",
+    "valid": true
+  },
+  {
     "text": "விளக்கக் குறிப்பு (விருப்பம்)",
     "valid": true
   },
@@ -49881,6 +50157,10 @@
   },
   {
     "text": "விளக்கமளித்தல்",
+    "valid": true
+  },
+  {
+    "text": "விளக்கம்",
     "valid": true
   },
   {
@@ -50097,6 +50377,10 @@
   },
   {
     "text": "வேறொரு பணியாளரைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "வேறொரு விலைப்புள்ளியைத் தேர்வுசெய்யவும்",
     "valid": true
   },
   {
