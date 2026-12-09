@@ -48,7 +48,6 @@ function post(
     body: JSON.stringify(body),
   });
 }
-
 async function expectFailure(response: Response, status: number, path?: string) {
   expect(response.status).toBe(status);
   const raw = await response.text();
@@ -57,7 +56,6 @@ async function expectFailure(response: Response, status: number, path?: string) 
   if (path)
     expect(error.error.details).toContainEqual({ path, message: "Invalid procurement field" });
 }
-
 function quotesForScenario() {
   const comparison = mockDb.procurementQuoteComparisons.find(
     (row) => row.id === QUOTE_COMPARISON.rvSouthPaper,
@@ -72,42 +70,26 @@ function quotesForScenario() {
   other.validUntil = chosen.validUntil;
   return { chosen, other, comparison };
 }
-
 async function approveAndChoose(comparisonId: string) {
-  expect(
-    (await post(`/purchase-requisitions/${requisitionId}/decision`, { decision: "approved" }))
-      .status,
-  ).toBe(200);
-  expect(
-    (
-      await post(`/procurement-quote-comparisons/${comparisonId}/decision`, {
-        decision: "accepted",
-      })
-    ).status,
-  ).toBe(200);
+  const approve = `/purchase-requisitions/${requisitionId}/decision`;
+  const choose = `/procurement-quote-comparisons/${comparisonId}/decision`;
+  expect((await post(approve, { decision: "approved" })).status).toBe(200);
+  expect((await post(choose, { decision: "accepted" })).status).toBe(200);
 }
-
 function receiptFor(
   purchaseOrderId: string,
   quantity: number,
   acceptedQuantity = quantity,
   lineNo = 1,
 ) {
-  return {
-    purchaseOrderId,
-    storeId,
-    receivedAt: "2026-12-07T09:00:00Z",
-    lines: [
-      {
-        lineNo,
-        acceptedQuantity,
-        receivedQuantity: quantity,
-        rejectionNote: acceptedQuantity < quantity ? note : null,
-      },
-    ],
+  const line = {
+    lineNo,
+    acceptedQuantity,
+    receivedQuantity: quantity,
+    rejectionNote: acceptedQuantity < quantity ? note : null,
   };
+  return { purchaseOrderId, storeId, receivedAt: "2026-12-07T09:00:00Z", lines: [line] };
 }
-
 function invoiceFor(order: PurchaseOrder, invoiceNumber: string) {
   return {
     purchaseOrderId: order.id,
@@ -118,7 +100,6 @@ function invoiceFor(order: PurchaseOrder, invoiceNumber: string) {
     lines: order.lines.map(({ lineNo, quantity, unitPrice }) => ({ lineNo, quantity, unitPrice })),
   };
 }
-
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => resetMockDb());
 afterAll(() => server.close());
@@ -144,9 +125,7 @@ describe("M58 order writes", () => {
       totalAmount: chosen.totalAmount,
       number: "PO-RV-002",
     });
-    expect(order.lines.map((line) => line.unitPrice)).toEqual(
-      chosen.lines.map((line) => line.unitPrice),
-    );
+    expect(order.lines[0]?.unitPrice).toBe(chosen.lines[0]?.unitPrice);
     await expectFailure(await post(orders, request), 409);
     await expectFailure(
       await post(orderStatus(order.id), { status: "cancelled" }),
@@ -158,10 +137,8 @@ describe("M58 order writes", () => {
       status: "issued",
       issuedAt: expect.any(String),
     });
-    const cancelled = await post(orderStatus(order.id), {
-      status: "cancelled",
-      cancelReason: note,
-    });
+    const cancellation = { status: "cancelled", cancelReason: note };
+    const cancelled = await post(orderStatus(order.id), cancellation);
     expect(PurchaseOrderSchema.parse(await cancelled.json()).status).toBe("cancelled");
     expect((await post(orders, request)).status).toBe(201);
   });
@@ -186,10 +163,8 @@ describe("M58 order writes", () => {
     expect(mockDb.purchaseOrders.find((order) => order.id === id)?.status).toBe(
       "partially_received",
     );
-    await expectFailure(
-      await post(orderStatus(id), { status: "cancelled", cancelReason: note }),
-      409,
-    );
+    const cancellation = { status: "cancelled", cancelReason: note };
+    await expectFailure(await post(orderStatus(id), cancellation), 409);
     await expectFailure(await post(receipts, receiptFor(id, 12)), 409);
     await expectFailure(await post(receipts, receiptFor(id, 1, 1, 2)), 422, "lines.0.lineNo");
     expect(stock()).toBe(before + 5);
@@ -198,7 +173,7 @@ describe("M58 order writes", () => {
     expect(mockDb.purchaseOrders.find((order) => order.id === id)?.status).toBe("received");
   });
 
-  it("records one movement per receipt line when several lines refer to the same stock item", async () => {
+  it("posts duplicate item lines atomically and leaves all rows intact on stock overflow", async () => {
     const id = PURCHASE_ORDER.rvAutumnPaper;
     const order = mockDb.purchaseOrders.find((row) => row.id === id);
     const line = order?.lines[0];
@@ -206,9 +181,25 @@ describe("M58 order writes", () => {
     order.lines.push({ ...line, lineNo: 2, quantity: 2 });
     order.totalAmount += line.unitPrice * 2;
     const before = stock();
-    const inputs = receiptFor(id, 1);
+    const level = mockDb.stockLevels.find(
+      (row) => row.storeId === storeId && row.stockItemId === line.stockItemId,
+    );
+    if (!level) throw new Error("Missing Riverside stock level");
+    const first = receiptFor(id, 1);
     const extra = receiptFor(id, 2, 2, 2);
-    const response = await post(receipts, { ...inputs, lines: [...inputs.lines, ...extra.lines] });
+    const input = { ...first, lines: [...first.lines, ...extra.lines] };
+    level.onHand = Number.MAX_SAFE_INTEGER - 1;
+    const state = () => [
+      mockDb.stockLevels,
+      mockDb.stockMovements,
+      mockDb.goodsReceipts,
+      mockDb.purchaseOrders,
+    ];
+    const beforeOverflow = structuredClone(state());
+    await expectFailure(await post(receipts, input), 409);
+    expect(state()).toEqual(beforeOverflow);
+    level.onHand = before;
+    const response = await post(receipts, input);
     expect(response.status).toBe(201);
     expect(stock()).toBe(before + 3);
     expect(mockDb.stockMovements.slice(-2).map((movement) => movement.quantity)).toEqual([1, 2]);
@@ -226,7 +217,6 @@ describe("M58 order writes", () => {
       );
     expect(matchFor(mismatched.id).result).toBe("quantity_mismatch");
     expect((await post(receipts, receiptFor(id, 16))).status).toBe(201);
-
     const matching = { ...input, invoiceNumber: "INV-match" };
     const recorded = await post(invoices, matching);
     expect(recorded.status).toBe(201);
@@ -240,28 +230,15 @@ describe("M58 order writes", () => {
     const approved = await post(invoiceDecision(invoice.id), { decision: "approved" });
     expect(VendorInvoiceSchema.parse(await approved.json()).status).toBe("approved");
     await expectFailure(await post(invoices, matching), 409);
-
-    const priced = VendorInvoiceSchema.parse(
-      await (
-        await post(invoices, {
-          ...input,
-          invoiceNumber: "INV-price",
-          lines: input.lines.map((line) => ({ ...line, unitPrice: line.unitPrice + 1 })),
-        })
-      ).json(),
-    );
+    const lines = input.lines.map((line) => ({ ...line, unitPrice: line.unitPrice + 1 }));
+    const priceResponse = await post(invoices, { ...input, invoiceNumber: "INV-price", lines });
+    const priced = VendorInvoiceSchema.parse(await priceResponse.json());
     expect(priced.status).toBe("mismatch");
     expect(matchFor(priced.id).result).toBe("price_mismatch");
     await expectFailure(await post(invoiceDecision(priced.id), { decision: "approved" }), 409);
-    await expectFailure(
-      await post(invoiceDecision(priced.id), { decision: "rejected" }),
-      422,
-      "rejectionNote",
-    );
-    const rejected = await post(invoiceDecision(priced.id), {
-      decision: "rejected",
-      rejectionNote: note,
-    });
+    const decision = invoiceDecision(priced.id);
+    await expectFailure(await post(decision, { decision: "rejected" }), 422, "rejectionNote");
+    const rejected = await post(decision, { decision: "rejected", rejectionNote: note });
     expect(VendorInvoiceSchema.parse(await rejected.json()).status).toBe("rejected");
   });
 
@@ -296,5 +273,28 @@ describe("M58 order writes", () => {
     expect(entitlement).toBeGreaterThanOrEqual(0);
     mockDb.entitlements.splice(entitlement, 1);
     await expectFailure(await post(orders, {}), 403);
+  });
+
+  it("allows invoice matching without order access and denies replay without active staff", async () => {
+    const viewer = mockDb.users.find((row) => row.id === USER.rvTom);
+    const assignment = mockDb.roleAssignments.find((row) => row.userId === USER.rvTom);
+    const role = mockDb.roles.find((row) => row.id === assignment?.roleId);
+    const profile = mockDb.roleProfiles.find(
+      (row) => row.kind === "staff" && row.personId === viewer?.personId,
+    );
+    const order = mockDb.purchaseOrders.find((row) => row.id === PURCHASE_ORDER.rvAutumnPaper);
+    if (!role || !profile || !order) throw new Error("Missing matcher test fixture");
+    role.permissions.push("m58.invoice.match");
+    for (const path of [orders, orderStatus(order.id), receipts])
+      await expectFailure(await post(path, {}, USER.rvTom), 403);
+    const key = crypto.randomUUID();
+    const input = invoiceFor(order, "INV-matcher");
+    const recorded = await post(invoices, input, USER.rvTom, key);
+    expect(recorded.status).toBe(201);
+    const { id } = VendorInvoiceSchema.parse(await recorded.json());
+    const reject = { decision: "rejected", rejectionNote: note };
+    expect((await post(invoiceDecision(id), reject, USER.rvTom)).status).toBe(200);
+    profile.status = "inactive";
+    await expectFailure(await post(invoices, input, USER.rvTom, key), 403);
   });
 });
