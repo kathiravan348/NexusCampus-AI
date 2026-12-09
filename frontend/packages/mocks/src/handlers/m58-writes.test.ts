@@ -17,7 +17,6 @@ import {
   VENDOR,
 } from "../fixtures";
 import { server } from "../node";
-
 const requisitions = "/purchase-requisitions";
 const requisitionStatus = (id: string) => `${requisitions}/${id}/status`;
 const requisitionDecision = (id: string) => `${requisitions}/${id}/decision`;
@@ -43,7 +42,6 @@ const draft: PurchaseRequisitionInput = {
   ],
 };
 const note = "Private decision note";
-
 function post(
   path: string,
   body: unknown,
@@ -65,13 +63,13 @@ function post(
 
 async function expectFailure(response: Response, status: number, path?: string) {
   expect(response.status).toBe(status);
-  const failure = ApiErrorSchema.parse(await response.json());
+  const raw = await response.text();
+  const failure = ApiErrorSchema.parse(JSON.parse(raw));
   if (path)
     expect(failure.error.details).toContainEqual({ path, message: "Invalid procurement field" });
   for (const text of [draft.purpose, ...draft.lines.map((line) => line.description), note])
-    expect(JSON.stringify(failure)).not.toContain(text);
+    expect(raw).not.toContain(text);
 }
-
 async function createDraft(userId: string = USER.rvTom) {
   const response = await post(requisitions, draft, userId);
   expect(response.status).toBe(201);
@@ -84,7 +82,6 @@ afterEach(() => {
   resetMockDb();
 });
 afterAll(() => server.close());
-
 describe("M58 requisition writes", () => {
   it("lets a teacher submit their own two-line draft and a manager decide once", async () => {
     const row = await createDraft();
@@ -110,7 +107,6 @@ describe("M58 requisition writes", () => {
     });
     await expectFailure(await post(requisitionDecision(row.id), { decision: "approved" }), 409);
   });
-
   it("hides another teacher's record and denies self-approval", async () => {
     const other = await fetch(`http://localhost/api/v1${requisitions}/${PR.rvSouthPaper}`, {
       headers: { [MOCK_HEADER.tenant]: TENANT.riverside, [MOCK_HEADER.user]: USER.rvTom },
@@ -121,15 +117,35 @@ describe("M58 requisition writes", () => {
       404,
     );
     const own = await createDraft(USER.rvHelen);
-    expect((await post(requisitionStatus(own.id), { status: "submitted" })).status).toBe(200);
+    const submissionKey = crypto.randomUUID();
+    const submitOwn = () =>
+      post(requisitionStatus(own.id), { status: "submitted" }, USER.rvHelen, submissionKey);
+    expect((await submitOwn()).status).toBe(200);
+    await expectFailure(await post(requisitionDecision(own.id), { decision: "approved" }), 409);
+    const profile = mockDb.roleProfiles.find((row) => row.id === own.requestedByStaffProfileId);
+    if (!profile) throw new Error("Missing staff profile");
+    mockDb.roleProfiles.unshift({ ...profile, id: "replacement-staff-profile" });
+    await expectFailure(await submitOwn(), 403);
     await expectFailure(await post(requisitionDecision(own.id), { decision: "approved" }), 409);
     const otherDraft = await createDraft();
     await expectFailure(await post(requisitionStatus(otherDraft.id), { status: "submitted" }), 403);
-    const cancelled = await post(requisitionStatus(otherDraft.id), { status: "cancelled" });
+    const key = crypto.randomUUID();
+    const cancelPath = requisitionStatus(otherDraft.id);
+    const cancellation = { status: "cancelled" };
+    const cancelled = await post(cancelPath, cancellation, USER.rvHelen, key);
     expect(cancelled.status).toBe(200);
-    expect(PurchaseRequisitionSchema.parse(await cancelled.json()).status).toBe("cancelled");
+    const cancelledDraft = PurchaseRequisitionSchema.parse(await cancelled.json());
+    expect(cancelledDraft).toMatchObject({
+      status: "cancelled",
+      submittedAt: cancelledDraft.updatedAt,
+    });
+    const roleIds = mockDb.roleAssignments
+      .filter((row) => row.userId === USER.rvHelen)
+      .map((row) => row.roleId);
+    for (const role of mockDb.roles.filter((row) => roleIds.includes(row.id)))
+      role.permissions = role.permissions.filter((code) => code !== "m58.procurement.manage");
+    await expectFailure(await post(cancelPath, cancellation, USER.rvHelen, key), 404);
   });
-
   it("validates quote scope, approval, vendor, expiry, and complete lines before pricing", async () => {
     const row = await createDraft();
     const quote = {
@@ -142,11 +158,13 @@ describe("M58 requisition writes", () => {
         { lineNo: 2, unitPrice: 17, leadTimeDays: null },
       ],
     };
-    await expectFailure(await post("/vendor-quotes", quote), 409);
+    const failedQuoteKey = crypto.randomUUID();
+    await expectFailure(await post("/vendor-quotes", quote, USER.rvHelen, failedQuoteKey), 409);
     expect(
       (await post(requisitionStatus(row.id), { status: "submitted" }, USER.rvTom)).status,
     ).toBe(200);
     expect((await post(requisitionDecision(row.id), { decision: "approved" })).status).toBe(200);
+    await expectFailure(await post("/vendor-quotes", quote, USER.rvHelen, failedQuoteKey), 409);
     await expectFailure(
       await post("/vendor-quotes", { ...quote, lines: quote.lines.slice(0, 1) }),
       422,
@@ -180,7 +198,6 @@ describe("M58 requisition writes", () => {
       lines: quote.lines,
     });
   });
-
   it("records one human comparison decision without creating an order", async () => {
     const comparison = mockDb.procurementQuoteComparisons.find(
       (row) => row.id === QUOTE_COMPARISON.rvSouthPaper,
@@ -219,14 +236,12 @@ describe("M58 requisition writes", () => {
       ])
         await expectFailure(await post(path, {}, user), 403);
     }
-    await expectFailure(
-      await post(requisitionStatus(PR.lsExtraBrush), { status: "cancelled" }),
-      404,
-    );
-    await expectFailure(
-      await post(comparisonDecision(QUOTE_COMPARISON.lsArtSupplies), { decision: "accepted" }),
-      404,
-    );
+    for (const path of [
+      requisitionStatus(PR.lsExtraBrush),
+      requisitionDecision(PR.lsExtraBrush),
+      comparisonDecision(QUOTE_COMPARISON.lsArtSupplies),
+    ])
+      await expectFailure(await post(path, {}), 404);
     await expectFailure(
       await post(requisitions, {
         ...draft,
@@ -257,9 +272,17 @@ describe("M58 requisition writes", () => {
     const second = await post(requisitions, draft, USER.rvAmira, key);
     expect(second.status).toBe(201);
     expect((await second.json()).id).not.toBe(row.id);
-    expect(
-      (await post(requisitionStatus(row.id), { status: "submitted" }, USER.rvTom, key)).status,
-    ).toBe(200);
+    const path = requisitionStatus(row.id);
+    const submitted = await post(path, { status: "submitted" }, USER.rvTom, key);
+    const cancelled = await post(path, { status: "cancelled" }, USER.rvTom);
+    const submittedAt = PurchaseRequisitionSchema.parse(await submitted.json()).submittedAt;
+    expect(PurchaseRequisitionSchema.parse(await cancelled.json())).toMatchObject({
+      status: "cancelled",
+      submittedAt,
+    });
+    const otherUser = mockDb.users.find((user) => user.id === USER.lsArjun);
+    if (!otherUser) throw new Error("Missing Little Steps teacher");
+    otherUser.id = USER.rvTom;
     const other = await post(
       requisitions,
       {
@@ -267,11 +290,10 @@ describe("M58 requisition writes", () => {
         currency: "INR",
         lines: [{ ...draft.lines[0], stockItemId: STOCK_ITEM.lsPaint }],
       },
-      USER.lsArjun,
+      USER.rvTom,
       key,
       TENANT.littleSteps,
     );
-    expect(other.status).toBe(201);
     expect(PurchaseRequisitionSchema.parse(await other.json()).number).toBe("PR-LS-003");
     await expectFailure(await post(requisitions, draft, USER.rvTom, ""), 400);
   });
