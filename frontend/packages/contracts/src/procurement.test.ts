@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  ProcurementQuoteComparisonDecisionInputSchema,
   ProcurementQuoteComparisonSchema,
+  PurchaseRequisitionDecisionInputSchema,
+  PurchaseRequisitionInputSchema,
   PurchaseRequisitionSchema,
+  PurchaseRequisitionStatusInputSchema,
+  VendorQuoteInputSchema,
   VendorQuoteSchema,
   VendorSchema,
 } from "./procurement";
@@ -103,6 +108,53 @@ const comparison = {
 };
 const accepted = { ...comparison, ...staffDecision, decision: "accepted" };
 const overridden = { ...accepted, decision: "overridden", chosenQuoteId: "quote-2" };
+
+describe("M58 requisition write inputs", () => {
+  const draft = { purpose: requisition.purpose, currency: "INR", lines: requisition.lines };
+  const quoteInput = {
+    requisitionId: quote.requisitionId,
+    vendorId: quote.vendorId,
+    quoteRef: quote.quoteRef,
+    validUntil: quote.validUntil,
+    lines: quote.lines,
+  };
+
+  it("requires strict draft fields and unique lines", () => {
+    expect(PurchaseRequisitionInputSchema.parse(draft).purpose).toBe("Restock supplies");
+    expect(PurchaseRequisitionInputSchema.safeParse({ ...draft, status: "draft" }).success).toBe(
+      false,
+    );
+    expect(
+      PurchaseRequisitionInputSchema.safeParse({ ...draft, lines: [stockLine, stockLine] }).success,
+    ).toBe(false);
+    const status = PurchaseRequisitionStatusInputSchema.safeParse;
+    expect(status({ status: "submitted" }).success).toBe(true);
+    expect(status({ status: "approved" }).success).toBe(false);
+  });
+
+  it("requires a rejection note and preserves an optional approval note", () => {
+    const decision = PurchaseRequisitionDecisionInputSchema;
+    expect(decision.safeParse({ decision: "rejected" }).success).toBe(false);
+    expect(decision.parse({ decision: "approved", note: " Approved " }).note).toBe("Approved");
+    expect(decision.safeParse({ decision: "rejected", note: "Budget" }).success).toBe(true);
+  });
+
+  it("accepts quote lines and rejects caller-supplied totals and duplicate lines", () => {
+    expect(VendorQuoteInputSchema.parse(quoteInput).quoteRef).toBe("Q-001");
+    expect(VendorQuoteInputSchema.safeParse({ ...quoteInput, totalAmount: 1 }).success).toBe(false);
+    expect(
+      VendorQuoteInputSchema.safeParse({ ...quoteInput, lines: [quoteLine, quoteLine] }).success,
+    ).toBe(false);
+  });
+
+  it("requires a choice only for an override", () => {
+    const parse = ProcurementQuoteComparisonDecisionInputSchema.safeParse;
+    expect(parse({ decision: "accepted" }).success).toBe(true);
+    expect(parse({ decision: "accepted", chosenQuoteId: quote.id }).success).toBe(false);
+    expect(parse({ decision: "overridden" }).success).toBe(false);
+    expect(parse({ decision: "overridden", chosenQuoteId: quote.id }).success).toBe(true);
+  });
+});
 
 describe("VendorSchema", () => {
   it("accepts active and blocked vendors and trims contact and reference text", () => {

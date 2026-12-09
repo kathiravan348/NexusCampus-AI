@@ -9,9 +9,17 @@ import {
   VendorQuoteSchema,
   VendorSchema,
   pageSchema,
+  type ProcurementQuoteComparisonDecisionInput,
+  type PurchaseRequisitionDecisionInput,
+  type PurchaseRequisitionInput,
+  type PurchaseRequisitionStatusInput,
+  type VendorQuoteInput,
 } from "@nexus/contracts";
-import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import type { z } from "zod";
+import { queryKeys, type KeyScope } from "../keys";
+import { idempotencyHeaders } from "../mutation";
+import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const VendorPage = pageSchema(VendorSchema);
@@ -101,5 +109,112 @@ export function usePurchaseThreeWayMatches(purchaseOrderId: string | null = null
     (s) => queryKeys.m58.purchaseThreeWayMatches(s, purchaseOrderId),
     (c, signal) =>
       c.get("/purchase-three-way-matches", PurchaseThreeWayMatchPage, query, { signal }),
+  );
+}
+
+function useOnlineProcurementWrite<Variables, Input, Output>(
+  target: (variables: Variables) => { path: string; input: Input },
+  schema: z.ZodType<Output>,
+  keys: (scope: KeyScope, data: Output) => QueryKey[],
+) {
+  const { client, scope } = useServices();
+  const queryClient = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    mutationFn: async (variables: Variables) => {
+      if (!scope) throw new Error("Sign in before writing");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        throw new Error("Connect to save");
+      }
+      const { path, input } = target(variables);
+      const data = await client.send("POST", path, input, schema, {
+        headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
+      });
+      await Promise.all(
+        keys(scope, data).map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      );
+      return data;
+    },
+  });
+}
+
+function requisitionKeys(scope: KeyScope, requisition: { id: string }) {
+  return [
+    queryKeys.m58.purchaseRequisitions(scope),
+    queryKeys.m58.purchaseRequisition(scope, requisition.id),
+  ];
+}
+
+export function useCreateRequisition() {
+  return useOnlineProcurementWrite(
+    (input: PurchaseRequisitionInput) => ({ path: "/purchase-requisitions", input }),
+    PurchaseRequisitionSchema,
+    requisitionKeys,
+  );
+}
+
+export function useSetRequisitionStatus() {
+  return useOnlineProcurementWrite(
+    ({
+      requisitionId,
+      input,
+    }: {
+      requisitionId: string;
+      input: PurchaseRequisitionStatusInput;
+    }) => ({
+      path: `/purchase-requisitions/${encodeURIComponent(requisitionId)}/status`,
+      input,
+    }),
+    PurchaseRequisitionSchema,
+    requisitionKeys,
+  );
+}
+
+export function useDecideRequisition() {
+  return useOnlineProcurementWrite(
+    ({
+      requisitionId,
+      input,
+    }: {
+      requisitionId: string;
+      input: PurchaseRequisitionDecisionInput;
+    }) => ({
+      path: `/purchase-requisitions/${encodeURIComponent(requisitionId)}/decision`,
+      input,
+    }),
+    PurchaseRequisitionSchema,
+    requisitionKeys,
+  );
+}
+
+export function useRecordVendorQuote() {
+  return useOnlineProcurementWrite(
+    (input: VendorQuoteInput) => ({ path: "/vendor-quotes", input }),
+    VendorQuoteSchema,
+    (s, quote) => [
+      queryKeys.m58.vendorQuotes(s, null),
+      queryKeys.m58.vendorQuotes(s, quote.requisitionId),
+    ],
+  );
+}
+
+export function useDecideQuoteComparison() {
+  return useOnlineProcurementWrite(
+    ({
+      comparisonId,
+      input,
+    }: {
+      comparisonId: string;
+      input: ProcurementQuoteComparisonDecisionInput;
+    }) => ({
+      path: `/procurement-quote-comparisons/${encodeURIComponent(comparisonId)}/decision`,
+      input,
+    }),
+    ProcurementQuoteComparisonSchema,
+    (s, comparison) => [
+      queryKeys.m58.procurementQuoteComparisons(s, null),
+      queryKeys.m58.procurementQuoteComparisons(s, comparison.requisitionId),
+    ],
   );
 }
