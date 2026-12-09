@@ -27,7 +27,6 @@ import { API_BASE, found } from "./route";
 const MANAGE = "m71.research.manage";
 const ETHICS_DECIDE = "m71.ethics.decide";
 const INVALID = "Invalid research field";
-
 const PROJECT_NEXT: Readonly<Record<string, readonly string[]>> = {
   proposed: ["active", "withdrawn"],
   active: ["completed", "withdrawn"],
@@ -51,15 +50,13 @@ type WriteStore = {
   readonly clientIds: Map<string, string>;
 };
 
-/** Idempotency & clientId maps keyed on `mockDb.researchProjects` so `resetMockDb()` clears them. */
 const writeStore = new WeakMap<object, WriteStore>();
-
+/** The mock DB replaces the key array on reset, discarding its replay and deduplication state. */
 function store(): WriteStore {
-  let entry = writeStore.get(mockDb.researchProjects);
-  if (!entry) {
-    entry = { replays: new Map(), clientIds: new Map() };
-    writeStore.set(mockDb.researchProjects, entry);
-  }
+  const existing = writeStore.get(mockDb.researchProjects);
+  if (existing) return existing;
+  const entry: WriteStore = { replays: new Map(), clientIds: new Map() };
+  writeStore.set(mockDb.researchProjects, entry);
   return entry;
 }
 
@@ -168,12 +165,16 @@ function post(
 
 function proposeResearchProject(ctx: WriteContext): Response {
   const { tenantId } = ctx.viewer;
-  return withInput(ctx, ResearchProjectInputSchema, ({ clientId, ...fields }, key) =>
-    createOnce(mockDb.researchProjects, ctx.viewer, "project", clientId, key, () => {
-      const staffIds = new Set(activeStaff(tenantId, ctx.now).map((p) => p.id));
-      if (fields.team.some((m) => !staffIds.has(m.staffProfileId))) return fieldError("team");
-      const learnerIds = new Set(ofTenant(mockDb.learners, tenantId).map((l) => l.id));
-      if (fields.learnerIds.some((id) => !learnerIds.has(id))) return fieldError("learnerIds");
+  const staff = ofTenant(mockDb.roleProfiles, tenantId).filter((p) => p.kind === "staff");
+  return withInput(ctx, ResearchProjectInputSchema, ({ clientId, ...fields }, key) => {
+    if (fields.team.some((m) => !staff.some((p) => p.id === m.staffProfileId))) {
+      return fieldError("team");
+    }
+    const learnerIds = new Set(ofTenant(mockDb.learners, tenantId).map((l) => l.id));
+    if (fields.learnerIds.some((id) => !learnerIds.has(id))) return fieldError("learnerIds");
+    return createOnce(mockDb.researchProjects, ctx.viewer, "project", clientId, key, () => {
+      const activeIds = new Set(activeStaff(tenantId, ctx.now).map((p) => p.id));
+      if (fields.team.some((m) => !activeIds.has(m.staffProfileId))) return fieldError("team");
       if (ofTenant(mockDb.researchProjects, tenantId).some((p) => p.code === fields.code)) {
         throw new ApiFailure("conflict");
       }
@@ -187,8 +188,8 @@ function proposeResearchProject(ctx: WriteContext): Response {
         createdAt: ctx.at,
         updatedAt: ctx.at,
       });
-    }),
-  );
+    });
+  });
 }
 
 function setResearchProjectStatus(ctx: WriteContext, id: unknown): Response {
@@ -206,9 +207,9 @@ function setResearchProjectStatus(ctx: WriteContext, id: unknown): Response {
 
 function draftResearchGrant(ctx: WriteContext): Response {
   const { tenantId } = ctx.viewer;
-  return withInput(ctx, ResearchGrantInputSchema, ({ clientId, ...fields }, key) =>
-    createOnce(mockDb.researchGrants, ctx.viewer, "grant", clientId, key, () => {
-      const project = tenantRow(mockDb.researchProjects, tenantId, fields.projectId);
+  return withInput(ctx, ResearchGrantInputSchema, ({ clientId, ...fields }, key) => {
+    const project = tenantRow(mockDb.researchProjects, tenantId, fields.projectId);
+    return createOnce(mockDb.researchGrants, ctx.viewer, "grant", clientId, key, () => {
       if (project.status !== "proposed" && project.status !== "active") {
         throw new ApiFailure("conflict");
       }
@@ -228,8 +229,8 @@ function draftResearchGrant(ctx: WriteContext): Response {
         createdAt: ctx.at,
         updatedAt: ctx.at,
       });
-    }),
-  );
+    });
+  });
 }
 
 function submitResearchGrant(ctx: WriteContext, id: unknown): Response {

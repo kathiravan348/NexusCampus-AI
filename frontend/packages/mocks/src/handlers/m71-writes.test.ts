@@ -129,15 +129,14 @@ it("proposes projects, dedupes clientId, validates team/learners/code and moves 
   const replay = await post(projects, body, options);
   expect(replay.status).toBe(201);
   expect(await replay.json()).toEqual(created);
+  const staff = mockDb.roleProfiles.find((profile) => profile.id === NB_ELENA)!;
+  staff.status = "inactive";
   const duplicate = await post(projects, body);
   expect(duplicate.status).toBe(200);
   expect(await duplicate.json()).toEqual(created);
-  expect(mockDb.researchProjects).toHaveLength(before + 1);
-
-  const freshProject = {
-    ...body,
-    clientId: "33333333-3333-4333-8333-333333333333",
-  };
+  const freshProject = { ...body, clientId: "33333333-3333-4333-8333-333333333333" };
+  await expectField(await post(projects, freshProject), "team");
+  staff.status = "active";
   expect((await post(projects, freshProject)).status).toBe(409);
   await expectField(
     await post(projects, {
@@ -149,15 +148,13 @@ it("proposes projects, dedupes clientId, validates team/learners/code and moves 
   );
   await expectField(
     await post(projects, {
-      ...freshProject,
+      ...body,
       team: [{ staffProfileId: AX_KARTHIK, role: "principal_investigator" }],
     }),
     "team",
   );
-  await expectField(
-    await post(projects, { ...freshProject, learnerIds: [LEARNER.axVijay] }),
-    "learnerIds",
-  );
+  await expectField(await post(projects, { ...body, learnerIds: [LEARNER.axVijay] }), "learnerIds");
+  expect(mockDb.researchProjects).toHaveLength(before + 1);
 
   const statusPath = `${projects}/${created.id}/status`;
   expect((await post(statusPath, completed)).status).toBe(409);
@@ -185,12 +182,15 @@ it("drafts, submits and records grant outcomes with guards and no echo", async (
   const duplicate = await post(grants, body);
   expect(duplicate.status).toBe(200);
   expect(await duplicate.json()).toEqual(draft);
-
-  const onCompleted = grantPayload({
-    clientId: "77777777-7777-4777-8777-777777777777",
-    projectId: PROJECT.nbCompleted,
-  });
-  expect((await post(grants, onCompleted)).status).toBe(409);
+  const count = mockDb.researchGrants.length;
+  for (const projectId of [PROJECT.axActive, "unknown-project"]) {
+    expect((await post(grants, { ...body, projectId })).status).toBe(404);
+  }
+  expect(mockDb.researchGrants).toHaveLength(count);
+  const clientId = "77777777-7777-4777-8777-777777777777";
+  expect((await post(grants, { ...body, clientId, projectId: PROJECT.nbCompleted })).status).toBe(
+    409,
+  );
 
   const submitPath = `${grants}/${draft.id}/submit`;
   const outcomePath = `${grants}/${draft.id}/outcome`;

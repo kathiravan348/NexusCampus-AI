@@ -89,6 +89,12 @@ const grantWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
   queryKeys.m71.researchGrants(s, null).slice(0, -1),
 ];
 
+const projectStatusWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
+  ...projectWritePrefixes(s),
+  ...grantWritePrefixes(s),
+  queryKeys.m71.researchPublications(s, null).slice(0, -1),
+];
+
 const ethicsWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
   queryKeys.m71.researchEthicsApprovals(s, null).slice(0, -1),
 ];
@@ -148,7 +154,7 @@ export function useSetResearchProjectStatus() {
     ({ projectId }) => `/research-projects/${enc(projectId)}/status`,
     ({ input }) => input,
     ResearchProjectSchema,
-    projectWritePrefixes,
+    projectStatusWritePrefixes,
   );
 }
 

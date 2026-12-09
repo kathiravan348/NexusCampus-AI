@@ -163,9 +163,8 @@ describe("M71 write hooks", () => {
   it("fails every write hook offline and leaves the outbox empty", async () => {
     signInAs({ ...ADMIN, tenantId: TENANT.northbridge, userId: USER.nbRobert });
     const db = freshDb();
-    const { result, unmount } = renderHook(
+    const { result } = renderHook(
       () => ({
-        projects: useResearchProjects(),
         propose: useProposeResearchProject(),
         status: useSetResearchProjectStatus(),
         draftGrant: useDraftResearchGrant(),
@@ -176,8 +175,6 @@ describe("M71 write hooks", () => {
       }),
       { wrapper: wrapper({ db }) },
     );
-    await waitFor(() => expect(result.current.projects.data?.total).toBe(3), T);
-
     const reachable = vi.spyOn(window.navigator, "onLine", "get");
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     try {
@@ -200,10 +197,8 @@ describe("M71 write hooks", () => {
           writes.map((pending) => expect(pending).rejects.toThrow("Connect to save")),
         );
       });
-      await waitFor(() => expect(result.current.decideEthics.isError).toBe(true), T);
       expect(fetchSpy).not.toHaveBeenCalled();
       expect(await db.outbox.count()).toBe(0);
-      unmount();
     } finally {
       fetchSpy.mockRestore();
       reachable.mockRestore();
@@ -219,6 +214,7 @@ describe("M71 write hooks", () => {
         projects: useResearchProjects(),
         detail: useResearchProject(id),
         grants: useResearchGrants(id),
+        publications: useResearchPublications(id),
         ethics: useResearchEthicsApprovals(RESEARCH_PROJECT.nbProposed),
         propose: useProposeResearchProject(),
         setStatus: useSetResearchProjectStatus(),
@@ -230,7 +226,6 @@ describe("M71 write hooks", () => {
       { initialProps: { id: projectId }, wrapper: wrapper({ db }) },
     );
     await waitFor(() => expect(result.current.projects.data?.total).toBe(3), T);
-
     await act(async () => {
       const created = await result.current.propose.mutateAsync(projectInput());
       projectId = created.id;
@@ -239,11 +234,17 @@ describe("M71 write hooks", () => {
     await waitFor(() => {
       expect(result.current.projects.data?.total).toBe(4);
       expect(result.current.detail.data?.status).toBe("proposed");
+      expect(result.current.grants.isSuccess && result.current.publications.isSuccess).toBe(true);
     }, T);
 
+    const { grants, publications } = result.current;
     const input = { status: "active" as const, endOn: null };
     await act(() => result.current.setStatus.mutateAsync({ projectId: projectId!, input }));
-    await waitFor(() => expect(result.current.detail.data?.status).toBe("active"), T);
+    await waitFor(() => {
+      expect(result.current.detail.data?.status).toBe("active");
+      expect(result.current.grants.dataUpdatedAt).toBeGreaterThan(grants.dataUpdatedAt);
+      expect(result.current.publications.dataUpdatedAt).toBeGreaterThan(publications.dataUpdatedAt);
+    }, T);
 
     let grantId = "";
     await act(async () => {
