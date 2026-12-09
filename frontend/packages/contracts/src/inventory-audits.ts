@@ -110,6 +110,17 @@ export const StockCountSchema = z
   .refine(timestampsInOrder, timestampIssue);
 export type StockCount = z.infer<typeof StockCountSchema>;
 
+export const StockCountInputSchema = z.strictObject({
+  storeId: IdSchema,
+  scheduledOn: IsoDateSchema,
+});
+export type StockCountInput = z.infer<typeof StockCountInputSchema>;
+
+export const StockCountStatusInputSchema = z.strictObject({
+  status: StockCountStatusSchema.exclude(["planned"]),
+});
+export type StockCountStatusInput = z.infer<typeof StockCountStatusInputSchema>;
+
 /** L2 outbox record keyed by `clientId` for offline stock count line replay. */
 export const StockCountLineSchema = z
   .strictObject({
@@ -139,6 +150,16 @@ export const StockCountLineSchema = z
     path: ["createdAt"],
   });
 export type StockCountLine = z.infer<typeof StockCountLineSchema>;
+
+export const StockCountLineInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  stockCountId: IdSchema,
+  stockItemId: IdSchema,
+  countedQuantity: z.int().min(0),
+  note: NoteSchema,
+  countedAt: UtcDateTimeSchema,
+});
+export type StockCountLineInput = z.infer<typeof StockCountLineInputSchema>;
 
 export const AssetAuditStatusSchema = z.enum(["open", "closed"]);
 export type AssetAuditStatus = z.infer<typeof AssetAuditStatusSchema>;
@@ -235,3 +256,14 @@ export const StockReorderSuggestionSchema = z
     path: ["decidedAt"],
   });
 export type StockReorderSuggestion = z.infer<typeof StockReorderSuggestionSchema>;
+
+export const StockReorderDecisionInputSchema = z
+  .strictObject({
+    decision: StockReorderDecisionSchema.exclude(["pending"]),
+    decidedQuantity: z.int().min(1).max(100_000).nullable(),
+  })
+  .refine((s) => (s.decidedQuantity !== null) === (s.decision === "edited"), {
+    message: "An edited decision requires a quantity",
+    path: ["decidedQuantity"],
+  });
+export type StockReorderDecisionInput = z.infer<typeof StockReorderDecisionInputSchema>;

@@ -2,11 +2,50 @@ import { describe, expect, it } from "vitest";
 import {
   AssetDepreciationSchema,
   AssetSchema,
+  AssetStatusInputSchema,
   InventoryStoreSchema,
   StockItemSchema,
   StockLevelSchema,
+  StockMovementInputSchema,
   StockMovementSchema,
 } from "./inventory";
+
+describe("inventory write contracts", () => {
+  const input = {
+    clientId: "550e8400-e29b-41d4-a716-446655440001",
+    storeId: "ist_main",
+    stockItemId: "sti_a4",
+    kind: "receipt",
+    quantity: 1_000_000,
+    counterpartStoreId: null,
+    issuedToStaffProfileId: null,
+    reason: null,
+    occurredAt: "2026-09-03T10:00:00Z",
+  };
+
+  it("accepts a bounded movement and rejects invalid quantities and server fields", () => {
+    expect(StockMovementInputSchema.parse(input)).toEqual(input);
+    expect(StockMovementInputSchema.safeParse({ ...input, quantity: 1_000_001 }).success).toBe(
+      false,
+    );
+    expect(StockMovementInputSchema.safeParse({ ...input, quantity: 0 }).success).toBe(false);
+    expect(StockMovementInputSchema.safeParse({ ...input, tenantId: "ten_other" }).success).toBe(
+      false,
+    );
+  });
+
+  it("requires a disposal date exactly when the asset is disposed", () => {
+    expect(
+      AssetStatusInputSchema.safeParse({ status: "disposed", disposedOn: "2026-09-03" }).success,
+    ).toBe(true);
+    expect(AssetStatusInputSchema.safeParse({ status: "disposed", disposedOn: null }).success).toBe(
+      false,
+    );
+    expect(
+      AssetStatusInputSchema.safeParse({ status: "lost", disposedOn: "2026-09-03" }).success,
+    ).toBe(false);
+  });
+});
 
 const CREATED = "2026-09-01T08:00:00Z";
 const UPDATED = "2026-09-02T09:30:00Z";

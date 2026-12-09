@@ -11,6 +11,8 @@ import {
   StockMovementSchema,
   StockReorderSuggestionSchema,
   pageSchema,
+  type StockCount,
+  type StockMovement,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
@@ -26,10 +28,76 @@ function tenantFilter(
   key: string,
 ): string | null {
   const id = param(url, key);
-  if (id !== null && !ofTenant(rows, tenantId).some((row) => row.id === id)) {
+  if (id !== null && !inventoryRow(rows, tenantId, id)) {
     throw new ApiFailure("not_found");
   }
   return id;
+}
+
+export function inventoryRow<T extends { id: string; tenantId: string }>(
+  rows: readonly T[],
+  tenantId: string,
+  id: unknown,
+) {
+  return rows.find((row) => row.tenantId === tenantId && row.id === id);
+}
+
+function levelIndex(tenantId: string, storeId: string, stockItemId: string) {
+  return mockDb.stockLevels.findIndex(
+    (row) =>
+      row.tenantId === tenantId && row.storeId === storeId && row.stockItemId === stockItemId,
+  );
+}
+
+export function onHandAt(tenantId: string, storeId: string, stockItemId: string) {
+  return mockDb.stockLevels[levelIndex(tenantId, storeId, stockItemId)]?.onHand ?? 0;
+}
+
+/** Commits an inventory batch with one movement per store/item pair. */
+export function applyStockMovements(movements: readonly StockMovement[]) {
+  const updates = movements.map(({ tenantId, storeId, stockItemId, kind, quantity }) => {
+    const item = found(inventoryRow(mockDb.stockItems, tenantId, stockItemId));
+    const index = levelIndex(tenantId, storeId, stockItemId);
+    const delta = kind === "issue" || kind === "transfer_out" ? -quantity : quantity;
+    const onHand = (mockDb.stockLevels[index]?.onHand ?? 0) + delta;
+    if (onHand < 0 || !Number.isSafeInteger(onHand)) throw new ApiFailure("conflict");
+    const row = StockLevelSchema.parse({
+      tenantId,
+      storeId,
+      stockItemId,
+      onHand,
+      belowReorder: onHand < item.reorderLevel,
+    });
+    return { index, row };
+  });
+  for (const { index, row } of updates) {
+    if (index < 0) mockDb.stockLevels.push(row);
+    else mockDb.stockLevels[index] = row;
+  }
+  for (const movement of movements) mockDb.stockMovements.push(movement);
+}
+
+export function applyStockCountCorrections(count: StockCount, staffId: string, at: string) {
+  const movements = ofTenant(mockDb.stockCountLines, count.tenantId)
+    .filter((line) => line.stockCountId === count.id && line.variance !== 0)
+    .map(({ stockItemId, variance }) =>
+      StockMovementSchema.parse({
+        id: globalThis.crypto.randomUUID(),
+        clientId: globalThis.crypto.randomUUID(),
+        tenantId: count.tenantId,
+        storeId: count.storeId,
+        stockItemId,
+        kind: "count_correction",
+        quantity: variance,
+        reason: "count",
+        counterpartStoreId: null,
+        issuedToStaffProfileId: null,
+        recordedByStaffProfileId: staffId,
+        occurredAt: at,
+        createdAt: at,
+      }),
+    );
+  applyStockMovements(movements);
 }
 
 export const m57Handlers = [

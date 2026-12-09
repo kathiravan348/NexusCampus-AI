@@ -134,6 +134,38 @@ export const StockMovementSchema = z
   );
 export type StockMovement = z.infer<typeof StockMovementSchema>;
 
+export const StockMovementInputSchema = z
+  .strictObject({
+    clientId: z.uuid(),
+    storeId: IdSchema,
+    stockItemId: IdSchema,
+    kind: StockMovementKindSchema.extract(["receipt", "issue", "transfer_out", "adjustment"]),
+    quantity: z.int().min(-1_000_000).max(1_000_000),
+    counterpartStoreId: IdSchema.nullable(),
+    issuedToStaffProfileId: IdSchema.nullable(),
+    reason: z.string().trim().min(1).max(300).nullable(),
+    occurredAt: UtcDateTimeSchema,
+  })
+  .refine((m) => (m.kind === "adjustment" ? m.quantity !== 0 : m.quantity > 0), {
+    message: "Invalid quantity for movement kind",
+    path: ["quantity"],
+  })
+  .refine(
+    (m) =>
+      (m.counterpartStoreId !== null) === (m.kind === "transfer_out") &&
+      m.counterpartStoreId !== m.storeId,
+    { message: "Invalid counterpart store for movement kind", path: ["counterpartStoreId"] },
+  )
+  .refine((m) => m.issuedToStaffProfileId === null || m.kind === "issue", {
+    message: "A staff recipient is allowed only for an issue",
+    path: ["issuedToStaffProfileId"],
+  })
+  .refine((m) => m.kind !== "adjustment" || m.reason !== null, {
+    message: "An adjustment requires a reason",
+    path: ["reason"],
+  });
+export type StockMovementInput = z.infer<typeof StockMovementInputSchema>;
+
 /** Computed stock balance per store and item, read only. */
 export const StockLevelSchema = z.strictObject({
   tenantId: IdSchema,
@@ -160,6 +192,14 @@ export type AssetDepreciationMethod = z.infer<typeof AssetDepreciationMethodSche
 
 export const AssetStatusSchema = z.enum(["in_use", "in_store", "under_repair", "disposed", "lost"]);
 export type AssetStatus = z.infer<typeof AssetStatusSchema>;
+
+export const AssetStatusInputSchema = z
+  .strictObject({ status: AssetStatusSchema, disposedOn: IsoDateSchema.nullable() })
+  .refine((a) => (a.disposedOn !== null) === (a.status === "disposed"), {
+    message: "A disposal date is required only for a disposed asset",
+    path: ["disposedOn"],
+  });
+export type AssetStatusInput = z.infer<typeof AssetStatusInputSchema>;
 
 export const AssetSchema = z
   .strictObject({
