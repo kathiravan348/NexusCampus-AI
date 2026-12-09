@@ -13,7 +13,7 @@
 | 2 | Nexus Control & delivery | [`stage-2/BOARD.md`](stage-2/BOARD.md) | NEX-066–145 (138 moved out, D64) | **done** — released 2026-11-23 (D70) |
 | 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
-| 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–462 | **current** — build (frozen D173, 2026-12-09) |
+| 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–463 | **current** — build (frozen D173, 2026-12-09) |
 | 6 | Campus life & services | — | — | later |
 | 7 | Enterprise & ecosystem | — | — | later |
 
