@@ -2,11 +2,20 @@ import { StockCountLineInputSchema, type StockCount, type StockItem } from "@nex
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useRecordStockCountLine, useStockCountLines, useStockLevels } from "@nexus/services";
 import { Button, EmptyState, Input, Modal, Select, Textarea } from "@nexus/ui-core";
-import { useState, type FormEvent } from "react";
+import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { formField, formQuantity, useInventoryWrite } from "./actionError";
+
+const CountLineWriter = createContext<
+  ReturnType<typeof useRecordStockCountLine>["mutateAsync"] | null
+>(null);
+
+export function CountLineWrites({ children }: { readonly children: ReactNode }) {
+  const { mutateAsync } = useRecordStockCountLine();
+  return <CountLineWriter.Provider value={mutateAsync}>{children}</CountLineWriter.Provider>;
+}
 
 export function CountLineForm({
   detailId,
@@ -107,7 +116,7 @@ function RecordCountLine({
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const levels = useStockLevels(count.storeId);
-  const record = useRecordStockCountLine();
+  const record = useContext(CountLineWriter);
   const { busy, error, setError, save } = useInventoryWrite("m57.countAction.conflict");
   const [clientId, setClientId] = useState<string | null>(null);
   const [itemId, setItemId] = useState("");
@@ -122,6 +131,7 @@ function RecordCountLine({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!record) return;
     if (expected === null || !items.some((item) => item.id === itemId)) return;
     const note = formField(new FormData(event.currentTarget), "note");
     if (noteRequired && !note) {
@@ -141,7 +151,7 @@ function RecordCountLine({
       return;
     }
     void save(async () => {
-      const result = await record.mutateAsync(parsed.data);
+      const result = await record(parsed.data);
       if (result.queued) onQueued(itemId);
       setClientId(null);
     });

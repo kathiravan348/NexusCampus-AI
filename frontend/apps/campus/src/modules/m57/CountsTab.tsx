@@ -147,7 +147,6 @@ export function CountsTab({
     b.startedOn.localeCompare(a.startedOn),
   );
   const dateTime = (instant: string) => formatDateTime(instant, { locale: safeLocale, timeZone });
-  const unidentifiedQueuedLines = pending.hasQueued === true && pending.knownLines.size === 0;
 
   return (
     <div className="min-w-0 space-y-6">
@@ -165,7 +164,7 @@ export function CountsTab({
             {sortedCounts.map((count) => {
               const expanded = selectedCountId === count.id;
               const store = storesById.get(count.storeId);
-              const queuedItems = pending.knownLines.get(count.id);
+              const queuedItems = pending.lines?.get(count.id);
               return (
                 <li
                   key={count.id}
@@ -206,28 +205,24 @@ export function CountsTab({
                       canCount={canCount}
                       canManage={canManage}
                       viewerStaffIds={viewerStaffIds}
-                      unsentLines={count.status === "counting" && pending.hasQueued !== false}
+                      unsentLines={
+                        count.status === "counting" &&
+                        (pending.lines === null || !!queuedItems?.size)
+                      }
                     />
                   )}
-                  {canCount &&
-                    count.status === "counting" &&
-                    (queuedItems || unidentifiedQueuedLines) && (
-                      <p role="status" className="text-body-sm text-text-secondary">
-                        {t("m57.action.queued")}
-                      </p>
-                    )}
+                  {canCount && count.status === "counting" && !!queuedItems?.size && (
+                    <p role="status" className="text-body-sm text-text-secondary">
+                      {t("m57.action.queued")}
+                    </p>
+                  )}
                   {expanded && (
                     <CountLineForm
                       key={count.id}
                       detailId={countDetailId}
                       count={count}
                       itemsById={itemsById}
-                      canRecord={
-                        canCount &&
-                        count.status === "counting" &&
-                        pending.hasQueued !== null &&
-                        !unidentifiedQueuedLines
-                      }
+                      canRecord={canCount && count.status === "counting" && pending.lines !== null}
                       queuedItems={queuedItems ?? new Set()}
                       onQueued={(itemId) => pending.markQueued(count.id, itemId)}
                     />

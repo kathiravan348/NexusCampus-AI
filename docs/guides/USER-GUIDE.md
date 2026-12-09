@@ -624,7 +624,7 @@ Inventory managers can make these changes.
 
 Staff with permission to record stock counts, including inventory managers, can **Start** a planned count. Open **View details**, select **Record count** and choose an item. Enter the **Counted quantity** and add a **Count note** if the counted and expected quantities differ. Once all entries have synced, select **Submit** and **Confirm**.
 
-Previously loaded information is available offline. **Record movement** and **Record count** can queue entries while offline. **Queued — sends when you are back online** confirms that an entry is waiting to sync. If you reopen the page with count lines still queued, let them sync before recording more counts. Planning, starting, submitting, approving and cancelling counts, deciding on reorders and changing asset status require a connection. Those actions display **Connect to save** while offline.
+Previously loaded information is available offline. **Record movement** and **Record count** can queue entries while offline. **Queued — sends when you are back online** confirms that an entry is waiting to sync. You can switch tabs while entries are queued. Wait for a count's entries to sync before you submit that count. Planning, starting, submitting, approving and cancelling counts, deciding on reorders and changing asset status require a connection. Those actions display **Connect to save** while offline.
 
 ## Substitute & cover
 

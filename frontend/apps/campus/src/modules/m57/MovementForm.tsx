@@ -2,7 +2,8 @@ import { StockMovementInputSchema, type InventoryStore, type StockItem } from "@
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useMe, useRecordStockMovement, useStaffEmployments } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
-import { useState, type FormEvent } from "react";
+import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -11,6 +12,15 @@ import { practicalTimeAsUtc } from "../m89/PracticalTab";
 import { formField, formQuantity, useInventoryWrite } from "./actionError";
 
 const KINDS = ["receipt", "issue", "transfer_out", "adjustment"] as const;
+
+const MovementWriter = createContext<
+  ReturnType<typeof useRecordStockMovement>["mutateAsync"] | null
+>(null);
+
+export function MovementWrites({ children }: { readonly children: ReactNode }) {
+  const { mutateAsync } = useRecordStockMovement();
+  return <MovementWriter.Provider value={mutateAsync}>{children}</MovementWriter.Provider>;
+}
 
 function movementLocalTime(instant: Date, timeZone: string) {
   const parts = new Intl.DateTimeFormat("en", {
@@ -57,10 +67,13 @@ function OwnRecipientPicker() {
 function RecipientPicker() {
   const t = useText();
   const { timeZone } = useRuntime();
+  const online = useOnline();
   const staff = useStaffEmployments();
   const staffName = useM49StaffName();
   const today = movementLocalTime(new Date(), timeZone).slice(0, 10);
-  if (!staff.data || readFailed(staff)) return <TimeQueryState query={staff} />;
+  if (!staff.data || readFailed(staff)) {
+    return online ? <TimeQueryState query={staff} /> : <OwnRecipientPicker />;
+  }
 
   const ids = new Set(
     staff.data.items
@@ -99,7 +112,7 @@ export function MovementForm({
 }) {
   const t = useText();
   const { timeZone } = useRuntime();
-  const record = useRecordStockMovement();
+  const record = useContext(MovementWriter);
   const { busy, error, setError, save } = useInventoryWrite("m57.movement.conflict");
   const [clientId, setClientId] = useState<string | null>(null);
   const [kind, setKind] = useState<(typeof KINDS)[number]>("receipt");
@@ -123,6 +136,7 @@ export function MovementForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!record) return;
     const data = new FormData(event.currentTarget);
     const localTime = formField(data, "occurredAt");
     const reason = formField(data, "reason");
@@ -151,7 +165,7 @@ export function MovementForm({
       return;
     }
     void save(async () => {
-      const result = await record.mutateAsync(parsed.data);
+      const result = await record(parsed.data);
       setStatus(result.queued ? "m57.action.queued" : "m57.action.saved");
       setClientId(null);
     });

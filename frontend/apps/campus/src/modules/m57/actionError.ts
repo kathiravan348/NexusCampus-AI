@@ -1,7 +1,8 @@
+import { StockCountLineInputSchema } from "@nexus/contracts";
 import type { MessageKey } from "@nexus/i18n";
+import { listOutbox, subscribeOutbox } from "@nexus/offline";
 import { ApiRequestError, useServices } from "@nexus/services";
 import { useEffect, useRef, useState } from "react";
-import { useOnline } from "../../app/RouteGuard";
 
 export function m57ErrorKey(error: unknown, conflict: MessageKey): MessageKey {
   if (error instanceof ApiRequestError) {
@@ -46,53 +47,58 @@ export function formQuantity(value: string) {
 
 export function usePendingCountLines(enabled: boolean) {
   const { db, scope } = useServices();
-  const online = useOnline();
-  const [hasQueued, setHasQueued] = useState<boolean | null>(null);
-  const [knownLines, setKnownLines] = useState<ReadonlyMap<string, ReadonlySet<string>>>(new Map());
-  const [revision, setRevision] = useState(0);
+  const [pending, setPending] = useState<{
+    tenantId: string;
+    userId: string;
+    lines: ReadonlyMap<string, ReadonlySet<string>>;
+  } | null>(null);
   const tenantId = scope?.tenantId;
   const userId = scope?.userId;
 
   useEffect(() => {
-    if (!enabled || !db || !tenantId || !userId) return;
-    let active = true;
-    let retry = 0;
+    if (!enabled || !tenantId || !userId) return;
+    const activeScope = { tenantId, userId };
+    let latest = 0;
     const refresh = async () => {
+      const request = ++latest;
       try {
-        // Count and item IDs stay inside the sealed outbox payload.
-        const queued = await db.outbox
-          .filter(
-            (entry) =>
-              entry.tenantId === tenantId &&
-              entry.userId === userId &&
-              entry.moduleId === "M57" &&
-              entry.operation === "stock.countLine",
-          )
-          .count();
-        if (!active) return;
-        setHasQueued(queued > 0);
-        if (queued === 0) setKnownLines(new Map());
-        if (queued > 0 && online) retry = window.setTimeout(() => void refresh(), 250);
+        const entries = await listOutbox(db, activeScope);
+        if (request !== latest) return;
+        const lines = new Map<string, Set<string>>();
+        for (const entry of entries) {
+          if (entry.moduleId !== "M57" || entry.operation !== "stock.countLine") continue;
+          const parsed = StockCountLineInputSchema.safeParse(entry.payload);
+          if (!parsed.success) continue;
+          const { stockCountId, stockItemId } = parsed.data;
+          const items = lines.get(stockCountId) ?? new Set<string>();
+          items.add(stockItemId);
+          lines.set(stockCountId, items);
+        }
+        setPending({ ...activeScope, lines });
       } catch {
-        if (active) setHasQueued(null);
+        if (request === latest) setPending(null);
       }
     };
+    const unsubscribe = subscribeOutbox(db, activeScope, () => void refresh());
     void refresh();
     return () => {
-      active = false;
-      window.clearTimeout(retry);
+      latest += 1;
+      unsubscribe();
     };
-  }, [db, enabled, online, revision, tenantId, userId]);
+  }, [db, enabled, tenantId, userId]);
 
   function markQueued(countId: string, itemId: string) {
-    setHasQueued(true);
-    setKnownLines((current) => {
-      const next = new Map(current);
-      next.set(countId, new Set([...(current.get(countId) ?? []), itemId]));
-      return next;
+    if (!tenantId || !userId) return;
+    setPending((current) => {
+      const lines = new Map(
+        current?.tenantId === tenantId && current.userId === userId ? current.lines : [],
+      );
+      lines.set(countId, new Set([...(lines.get(countId) ?? []), itemId]));
+      return { tenantId, userId, lines };
     });
-    setRevision((value) => value + 1);
   }
 
-  return { hasQueued: db ? hasQueued : false, knownLines, markQueued };
+  const lines =
+    pending?.tenantId === tenantId && pending?.userId === userId ? (pending?.lines ?? null) : null;
+  return { lines, markQueued };
 }

@@ -108,7 +108,7 @@ describe("M57 inventory writes", () => {
     await onHand(store.name, initial + 5);
   });
 
-  it("queues an offline receipt once even after two save events and replays it on reconnect", async () => {
+  it("queues an offline receipt once and replays it after leaving the Stock tab", async () => {
     const { store, item, initial } = stockFixture();
     const posts = watchPosts();
     openInventory("admin");
@@ -128,9 +128,12 @@ describe("M57 inventory writes", () => {
       expect(await screen.findByText(queued)).toBeInTheDocument();
       expect(posts).toHaveLength(0);
       await onHand(store.name, initial);
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Assets" }));
     } finally {
       reconnect();
     }
+    await waitFor(() => expect(posts).toEqual(["/api/v1/stock-movements"]), { timeout: 5000 });
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Stock" }));
     await onHand(store.name, initial + 4);
     expect(posts).toEqual(["/api/v1/stock-movements"]);
   });
@@ -202,7 +205,7 @@ describe("M57 inventory writes", () => {
     expect(counts.queryByRole("button", { name: "Cancel count" })).not.toBeInTheDocument();
     fireEvent.click(counts.getByRole("button", { name: "Start" }));
     const counting = await counts.findByText("Counting");
-    const card = within(counting.closest("li")!);
+    let card = within(counting.closest("li")!);
     fireEvent.click(card.getByRole("button", { name: "View details" }));
     fireEvent.click(await card.findByRole("button", { name: "Record count" }));
     let form = within(await screen.findByRole("dialog", { name: "Record count" }));
@@ -233,14 +236,18 @@ describe("M57 inventory writes", () => {
       await card.findByText(queued);
       const entries = await db.outbox.toArray();
       expect(entries.map(({ operation }) => operation)).toEqual(["stock.countLine"]);
-      expect(card.getByText(queued)).toBeInTheDocument();
       expect(card.getByRole("button", { name: "Submit" })).toBeDisabled();
       expect(card.getByText("Connect to save")).toBeInTheDocument();
       expect(posts).toHaveLength(2);
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Stock" }));
     } finally {
       reconnect();
     }
 
+    await waitFor(() => expect(posts).toHaveLength(3), { timeout: 5000 });
+    const reopened = await openCounts();
+    card = within((await reopened.findByText("Counting")).closest("li")!);
+    fireEvent.click(card.getByRole("button", { name: "View details" }));
     expect(await card.findByText("Counted: 0")).toBeInTheDocument();
     await waitFor(() => expect(card.getByRole("button", { name: "Submit" })).toBeEnabled(), {
       timeout: 5000,

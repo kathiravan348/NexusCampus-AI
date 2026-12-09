@@ -7,7 +7,9 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AssetsTab } from "./AssetsTab";
+import { CountLineWrites } from "./CountLineForm";
 import { CountsTab } from "./CountsTab";
+import { MovementWrites } from "./MovementForm";
 import { StockTab } from "./StockTab";
 import { usePendingCountLines } from "./actionError";
 
@@ -43,7 +45,7 @@ export function InventoryPage() {
   const storesById = new Map(storeItems.map((store) => [store.id, store]));
   const activeStoreId = storeId !== null && storesById.has(storeId) ? storeId : null;
 
-  return (
+  const content = (
     <div className="min-w-0 space-y-4">
       <header className="min-w-0 space-y-1">
         <h1 className="text-page-title font-semibold text-text-primary">{t("m57.nav.title")}</h1>
@@ -113,6 +115,10 @@ export function InventoryPage() {
       />
     </div>
   );
+
+  // Keep authorized replay senders mounted when the user closes a form or switches tabs.
+  const counts = canCount ? <CountLineWrites>{content}</CountLineWrites> : content;
+  return canManage ? <MovementWrites>{counts}</MovementWrites> : counts;
 }
 
 export default InventoryPage;
