@@ -17867,6 +17867,158 @@
     "message": "Blocked",
     "description": "Vendor status badge label for blocked vendors."
   },
+  "m58.action.offline": {
+    "message": "Connect to save",
+    "description": "Status for procurement actions when the device is offline."
+  },
+  "m58.action.invalid": {
+    "message": "Check the form and try again.",
+    "description": "Fixed validation message for an invalid procurement write."
+  },
+  "m58.action.invalidField": {
+    "message": "Enter a valid value for this field.",
+    "description": "Shown next to the first invalid field in a procurement form."
+  },
+  "m58.action.conflict": {
+    "message": "This record has changed or the action is no longer available. Refresh and try again.",
+    "description": "Fixed conflict message for a procurement write."
+  },
+  "m58.action.forbidden": {
+    "message": "You do not have permission for this action.",
+    "description": "Fixed permission message for a procurement write."
+  },
+  "m58.action.notFound": {
+    "message": "This record is no longer available.",
+    "description": "Fixed message when a procurement write cannot find the record."
+  },
+  "m58.action.confirm": {
+    "message": "Confirm",
+    "description": "Button that confirms a procurement action."
+  },
+  "m58.requisitionForm.new": {
+    "message": "New requisition",
+    "description": "Button and dialog title for starting a purchase requisition."
+  },
+  "m58.requisitionForm.purpose": {
+    "message": "Purpose",
+    "description": "Label for the purpose of a purchase requisition."
+  },
+  "m58.requisitionForm.currency": {
+    "message": "Currency code",
+    "description": "Label for a three-letter currency code."
+  },
+  "m58.requisitionForm.line": {
+    "message": "Line {number, number}",
+    "description": "Group label for one requisition line. {number} is the displayed line number."
+  },
+  "m58.requisitionForm.description": {
+    "message": "Description",
+    "description": "Label for the description of a requisition line."
+  },
+  "m58.requisitionForm.quantity": {
+    "message": "Quantity",
+    "description": "Label for the number of units requested."
+  },
+  "m58.requisitionForm.unitCost": {
+    "message": "Estimated unit cost",
+    "description": "Label for the estimated cost per unit in major currency units."
+  },
+  "m58.requisitionForm.stockItem": {
+    "message": "Stock item",
+    "description": "Label for the optional inventory item on a requisition line."
+  },
+  "m58.requisitionForm.addLine": {
+    "message": "Add line",
+    "description": "Button to add a line to a draft requisition form."
+  },
+  "m58.requisitionForm.removeLine": {
+    "message": "Remove line",
+    "description": "Button to remove one line from a draft requisition form."
+  },
+  "m58.requisitionAction.submit": {
+    "message": "Submit",
+    "description": "Button to submit an owned requisition for review."
+  },
+  "m58.requisitionAction.submitConfirm": {
+    "message": "Submit this requisition for review?",
+    "description": "Confirmation before submitting a requisition."
+  },
+  "m58.requisitionAction.cancel": {
+    "message": "Cancel requisition",
+    "description": "Button to cancel a purchase requisition."
+  },
+  "m58.requisitionAction.cancelConfirm": {
+    "message": "Cancel this requisition?",
+    "description": "Confirmation before cancelling a requisition."
+  },
+  "m58.requisitionAction.approve": {
+    "message": "Approve",
+    "description": "Button for a manager to approve a submitted requisition."
+  },
+  "m58.requisitionAction.approveConfirm": {
+    "message": "Approve this requisition?",
+    "description": "Confirmation before approving a requisition."
+  },
+  "m58.requisitionAction.reject": {
+    "message": "Reject",
+    "description": "Button for a manager to reject a submitted requisition."
+  },
+  "m58.requisitionAction.rejectConfirm": {
+    "message": "Enter a reason for rejecting this requisition.",
+    "description": "Instructions in the rejection confirmation dialog."
+  },
+  "m58.requisitionAction.note": {
+    "message": "Rejection reason",
+    "description": "Label for a required requisition rejection note."
+  },
+  "m58.requisitionAction.noteRequired": {
+    "message": "Enter a rejection reason.",
+    "description": "Validation error when the requisition rejection reason is missing."
+  },
+  "m58.quoteForm.record": {
+    "message": "Record quote",
+    "description": "Button and dialog title for recording a vendor quote."
+  },
+  "m58.quoteForm.vendor": {
+    "message": "Vendor",
+    "description": "Label for the active vendor providing a quote."
+  },
+  "m58.quoteForm.reference": {
+    "message": "Quote reference",
+    "description": "Label for the vendor's quote reference."
+  },
+  "m58.quoteForm.validUntil": {
+    "message": "Valid until",
+    "description": "Label for the last calendar date on which a quote is valid."
+  },
+  "m58.quoteForm.unitPrice": {
+    "message": "Unit price ({currency})",
+    "description": "Label for the quoted price per unit. {currency} is the currency code."
+  },
+  "m58.quoteForm.leadTime": {
+    "message": "Lead time (days, optional)",
+    "description": "Label for optional whole days until delivery of this line."
+  },
+  "m58.comparisonAction.accepted": {
+    "message": "Accept recommendation",
+    "description": "Button to accept the AI-recommended vendor quote."
+  },
+  "m58.comparisonAction.overridden": {
+    "message": "Choose another quote",
+    "description": "Button to choose another ranked quote in a comparison."
+  },
+  "m58.comparisonAction.rejected": {
+    "message": "Reject recommendation",
+    "description": "Button to reject an AI quote recommendation."
+  },
+  "m58.comparisonAction.quote": {
+    "message": "Alternative quote",
+    "description": "Label for the ranked quote chosen instead of the recommended one."
+  },
+  "m58.comparisonAction.noOrder": {
+    "message": "This decision does not raise a purchase order.",
+    "description": "Reminder beside the human AI decision controls and in their confirmation dialog."
+  },
   "m58.requisitions.title": {
     "message": "Purchase requisitions",
     "description": "Section heading for the purchase requisitions list."

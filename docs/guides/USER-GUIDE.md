@@ -643,11 +643,15 @@ State as of 2026-12-08.
 Open **Procurement & vendors** from the menu. Staff with procurement access can view approved **Vendors** (name, code and status; no vendor contact details) and their own **Purchase requisitions**. Families and learners do not see a menu entry and receive **No access** if they open the page address.
 
 - **Requisitions** lists **Vendors** and **Purchase requisitions** with each requisition's number, purpose, status and submission timestamp. Select **View details** on a requisition to see its **Requisition lines** with requested quantities and estimated costs.
+- If you have permission to request purchases, select **New requisition**. Enter the purpose, currency and at least one line with its description, quantity and estimated unit cost. You can link a stock item if you have inventory access. **Save** creates a draft and opens its details. Select **Submit** and confirm to send it for review. You can also select **Cancel requisition** on your own draft or submitted request.
 - Procurement managers see all institution requisitions. Inside a requisition's detail panel they also see **Vendor quotes** and the **AI quote comparison** — marked **AI suggestion — a person decides** — with ranked quotes, the recommended quote, any chosen override, plain-language reasons and the decision status.
+- A procurement manager can **Approve** or **Reject** a submitted request from another staff member. Rejection requires a reason. For an approved request, choose **Record quote**, pick an active vendor and enter the quote details and a price for each line. The saved quote shows the calculated total. For a pending AI comparison, the manager confirms **Accept recommendation**, **Choose another quote** or **Reject recommendation**. The choice is saved on the comparison without creating a purchase order.
 - **Orders & receipts** (procurement managers only) lists **Purchase orders** with number, vendor, status and total. Select **View details** to inspect **Order lines** and **Goods receipts** with receipt dates, received and accepted quantities and any rejection notes.
 - **Invoices & matching** (procurement managers and invoice matchers) lists **Vendor invoices** with invoice number, vendor, status, total and due date, together with each invoice's **3-way match** result, ordered, received and invoiced amounts, and line quantity differences.
 
-Previously loaded vendors and requisitions can be viewed offline. When offline, the screen shows a status note indicating that previously saved information is available.
+Previously loaded vendors and requisitions can be viewed offline. Procurement actions require a connection and show **Connect to save** when offline.
+
+State as of 2026-12-10.
 
 ## Facilities & bookings
 
