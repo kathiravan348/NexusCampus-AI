@@ -257,3 +257,36 @@ export const AccreditationSelfStudyReportSchema = z
   )
   .refine(timestampsInOrder, timestampIssue);
 export type AccreditationSelfStudyReport = z.infer<typeof AccreditationSelfStudyReportSchema>;
+
+export const AccreditationEvidenceLinkInputSchema = z.strictObject({
+  clientId: z.uuid(),
+  institutionId: IdSchema,
+  criterionId: IdSchema,
+  sourceModule: ModuleIdSchema,
+  sourceRef: AccreditationEvidenceSourceRefSchema,
+  summary: AccreditationEvidenceLinkSchema.shape.summary,
+});
+export type AccreditationEvidenceLinkInput = z.infer<typeof AccreditationEvidenceLinkInputSchema>;
+
+export const AccreditationEvidenceReviewInputSchema = z.strictObject({
+  decision: AccreditationEvidenceStatusSchema.exclude(["proposed"]),
+});
+export type AccreditationEvidenceReviewInput = z.infer<
+  typeof AccreditationEvidenceReviewInputSchema
+>;
+
+export const AccreditationSectionInputSchema = z.strictObject({
+  criterionId: IdSchema,
+  body: AccreditationSelfStudySectionSchema.shape.body,
+});
+export type AccreditationSectionInput = z.infer<typeof AccreditationSectionInputSchema>;
+
+export const AccreditationSectionReviewInputSchema = z.strictObject({ criterionId: IdSchema });
+export type AccreditationSectionReviewInput = z.infer<typeof AccreditationSectionReviewInputSchema>;
+
+export const AccreditationSelfStudyStatusInputSchema = z.strictObject({
+  status: AccreditationSelfStudyStatusSchema.exclude(["submitted"]),
+});
+export type AccreditationSelfStudyStatusInput = z.infer<
+  typeof AccreditationSelfStudyStatusInputSchema
+>;

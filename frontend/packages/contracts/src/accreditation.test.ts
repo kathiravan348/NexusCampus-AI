@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   AccreditationCriterionSchema,
+  AccreditationEvidenceLinkInputSchema,
+  AccreditationEvidenceReviewInputSchema,
+  AccreditationSectionInputSchema,
+  AccreditationSectionReviewInputSchema,
+  AccreditationSelfStudyStatusInputSchema,
   AccreditationEvidenceLinkSchema,
   AccreditationFrameworkSchema,
   AccreditationSelfStudyReportSchema,
@@ -267,5 +272,28 @@ describe("AccreditationSelfStudyReportSchema", () => {
     for (const item of invalid) {
       expect(AccreditationSelfStudyReportSchema.safeParse(item).success).toBe(false);
     }
+  });
+});
+
+describe("M72 write inputs", () => {
+  const { institutionId, criterionId, sourceModule, sourceRef, summary } = baseEvidence;
+  const evidence = {
+    clientId: "7283cb5f-629e-4ef2-b56d-4811dc862a9a",
+    institutionId,
+    criterionId,
+    sourceModule,
+    sourceRef,
+    summary,
+  };
+
+  it.each([
+    [AccreditationEvidenceLinkInputSchema, evidence],
+    [AccreditationEvidenceReviewInputSchema, { decision: "accepted" }],
+    [AccreditationSectionInputSchema, { criterionId, body: manualSection.body }],
+    [AccreditationSectionReviewInputSchema, { criterionId }],
+    [AccreditationSelfStudyStatusInputSchema, { status: "in_review" }],
+  ])("parses its write payload and rejects extra fields", (schema, input) => {
+    expect(schema.safeParse(input).success).toBe(true);
+    expect(schema.safeParse({ ...input, tenantId: "unexpected" }).success).toBe(false);
   });
 });

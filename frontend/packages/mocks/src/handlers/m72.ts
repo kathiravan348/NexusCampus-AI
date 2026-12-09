@@ -20,7 +20,7 @@ function canManage(viewer: Viewer): boolean {
   return viewer.permissions.has("m72.accreditation.manage");
 }
 
-function visibleFrameworks(viewer: Viewer): AccreditationFramework[] {
+export function visibleFrameworks(viewer: Viewer): AccreditationFramework[] {
   const manage = canManage(viewer);
   return mockDb.accreditationFrameworks.filter(
     (row) =>
