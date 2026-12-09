@@ -37,14 +37,14 @@ type Context = {
 type Result = { body: JsonBodyType; status?: number };
 type Replay = { result: Result | ApiFailure; staffId: string };
 const replays = new WeakMap<object, Map<string, Replay>>();
-function invalid(...paths: string[]): never {
+export function invalid(...paths: string[]): never {
   throw new ApiFailure(
     "invalid_request",
     paths.map((path) => ({ path, message: "Invalid procurement field" })),
   );
 }
 
-function post<Input>(
+export function post<Input>(
   path: string,
   schema: z.ZodType<Input>,
   allowed: readonly string[],
@@ -117,7 +117,7 @@ function post<Input>(
     }
   });
 }
-function nextNumber(rows: readonly { number: string }[], base: string) {
+export function nextNumber(rows: readonly { number: string }[], base: string) {
   const numbers = new Set(rows.map((row) => row.number));
   const existing = rows.find(({ number }) => number.startsWith(base) && /-\d+$/.test(number));
   const prefix = existing?.number.replace(/\d+$/, "") ?? base;

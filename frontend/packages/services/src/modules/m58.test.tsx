@@ -1,8 +1,10 @@
 import type { PurchaseRequisitionInput } from "@nexus/contracts";
 import {
+  INVENTORY_STORE,
   PURCHASE_ORDER,
   PURCHASE_REQUISITION,
   QUOTE_COMPARISON,
+  STOCK_ITEM,
   TENANT,
   USER,
   VENDOR,
@@ -15,6 +17,7 @@ import {
   useCreateRequisition,
   useDecideQuoteComparison,
   useDecideRequisition,
+  useDecideVendorInvoice,
   useGoodsReceipts,
   useProcurementQuoteComparisons,
   usePurchaseOrder,
@@ -22,20 +25,24 @@ import {
   usePurchaseRequisition,
   usePurchaseRequisitions,
   usePurchaseThreeWayMatches,
+  useRaisePurchaseOrder,
+  useRecordGoodsReceipt,
+  useRecordVendorInvoice,
   useRecordVendorQuote,
+  useSetPurchaseOrderStatus,
   useSetRequisitionStatus,
+  useStockLevels,
+  useStockMovements,
   useVendorInvoices,
   useVendorQuotes,
   useVendors,
 } from "../index";
 import { ADMIN, freshDb, server, signInAs, startMockServer, wrapper } from "../test-utils";
-
 startMockServer();
 afterEach(() => {
   vi.restoreAllMocks();
   resetMockDb();
 });
-
 const requisitionInput: PurchaseRequisitionInput = {
   purpose: "New paper supplies",
   currency: "GBP",
@@ -43,7 +50,22 @@ const requisitionInput: PurchaseRequisitionInput = {
     { lineNo: 1, stockItemId: null, description: "Paper", quantity: 2, estimatedUnitCost: 20 },
   ],
 };
-
+const purchaseOrderId = PURCHASE_ORDER.rvAutumnPaper;
+const storeId = INVENTORY_STORE.rvNorth;
+const receiptInput = {
+  purchaseOrderId,
+  storeId,
+  receivedAt: "2026-12-07T09:00:00Z",
+  lines: [{ lineNo: 1, receivedQuantity: 16, acceptedQuantity: 16, rejectionNote: null }],
+};
+const invoiceInput = {
+  purchaseOrderId,
+  invoiceNumber: "INV-M58-SERVICE",
+  invoiceDate: "2026-12-07",
+  dueDate: "2027-01-07",
+  taxAmount: 200,
+  lines: [{ lineNo: 1, quantity: 40, unitPrice: 450 }],
+};
 it("refreshes scoped requisition lists and details with a fresh replay key per write", async () => {
   signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvTom });
   const initialProps: { id: string | null } = { id: null };
@@ -96,8 +118,7 @@ it("refreshes scoped requisition lists and details with a fresh replay key per w
     server.events.removeListener("request:start", track);
   }
 });
-
-it("fails each requisition mutation offline without posting or queuing", async () => {
+it("fails each procurement mutation offline without posting or queuing", async () => {
   signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
   const db = freshDb();
@@ -108,6 +129,11 @@ it("fails each requisition mutation offline without posting or queuing", async (
       decide: useDecideRequisition(),
       quote: useRecordVendorQuote(),
       comparison: useDecideQuoteComparison(),
+      order: useRaisePurchaseOrder(),
+      orderStatus: useSetPurchaseOrderStatus(),
+      receipt: useRecordGoodsReceipt(),
+      invoice: useRecordVendorInvoice(),
+      invoiceDecision: useDecideVendorInvoice(),
       restoring: useIsRestoring(),
     }),
     { wrapper: wrapper({ db }) },
@@ -119,28 +145,34 @@ it("fails each requisition mutation offline without posting or queuing", async (
     await act(async () => {
       const hooks = result.current;
       const requisitionId = PURCHASE_REQUISITION.rvSouthPaper;
-      await expect(hooks.create.mutateAsync(requisitionInput)).rejects.toThrow("Connect to save");
-      await expect(
-        hooks.status.mutateAsync({ requisitionId, input: { status: "submitted" } }),
-      ).rejects.toThrow("Connect to save");
-      await expect(
-        hooks.decide.mutateAsync({ requisitionId, input: { decision: "approved" } }),
-      ).rejects.toThrow("Connect to save");
-      await expect(
-        hooks.quote.mutateAsync({
-          requisitionId,
-          vendorId: VENDOR.rvOffice,
-          quoteRef: "Q-1",
-          validUntil: "2099-12-31",
-          lines: [{ lineNo: 1, unitPrice: 15, leadTimeDays: 2 }],
-        }),
-      ).rejects.toThrow("Connect to save");
-      await expect(
-        hooks.comparison.mutateAsync({
-          comparisonId: QUOTE_COMPARISON.rvSouthPaper,
-          input: { decision: "accepted" },
-        }),
-      ).rejects.toThrow("Connect to save");
+      const attempts = [
+        () => hooks.create.mutateAsync(requisitionInput),
+        () => hooks.status.mutateAsync({ requisitionId, input: { status: "submitted" } }),
+        () => hooks.decide.mutateAsync({ requisitionId, input: { decision: "approved" } }),
+        () =>
+          hooks.quote.mutateAsync({
+            requisitionId,
+            vendorId: VENDOR.rvOffice,
+            quoteRef: "Q-1",
+            validUntil: "2099-12-31",
+            lines: [{ lineNo: 1, unitPrice: 15, leadTimeDays: 2 }],
+          }),
+        () =>
+          hooks.comparison.mutateAsync({
+            comparisonId: QUOTE_COMPARISON.rvSouthPaper,
+            input: { decision: "accepted" },
+          }),
+        () => hooks.order.mutateAsync({ requisitionId, vendorQuoteId: "quote-demo" }),
+        () => hooks.orderStatus.mutateAsync({ purchaseOrderId, input: { status: "issued" } }),
+        () => hooks.receipt.mutateAsync(receiptInput),
+        () => hooks.invoice.mutateAsync(invoiceInput),
+        () =>
+          hooks.invoiceDecision.mutateAsync({
+            invoiceId: "invoice-demo",
+            input: { decision: "approved" },
+          }),
+      ];
+      for (const attempt of attempts) await expect(attempt()).rejects.toThrow("Connect to save");
     });
     expect(requests).not.toHaveBeenCalled();
     expect(await db.outbox.toArray()).toHaveLength(0);
@@ -148,7 +180,47 @@ it("fails each requisition mutation offline without posting or queuing", async (
     server.events.removeListener("request:start", requests);
   }
 });
-
+it("refreshes filtered stock and order queries after a receipt and publishes the invoice match", async () => {
+  signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+  const { result } = renderHook(
+    () => ({
+      receive: useRecordGoodsReceipt(),
+      invoice: useRecordVendorInvoice(),
+      order: usePurchaseOrder(purchaseOrderId),
+      matches: usePurchaseThreeWayMatches(purchaseOrderId),
+      stock: useStockLevels(storeId),
+      movements: useStockMovements(storeId, STOCK_ITEM.rvPaper),
+    }),
+    { wrapper: wrapper({ db: freshDb() }) },
+  );
+  await waitFor(
+    () => {
+      expect(result.current.order.data?.status).toBe("partially_received");
+      expect(result.current.matches.data?.total).toBe(1);
+      expect(result.current.stock.data?.items[0]).toBeDefined();
+      expect(result.current.movements.data?.total).toBeDefined();
+    },
+    { timeout: 5000 },
+  );
+  const before = result.current.stock.data?.items[0]?.onHand ?? 0;
+  const movementCount = result.current.movements.data?.total ?? 0;
+  let invoiceId = "";
+  await act(async () => {
+    await result.current.receive.mutateAsync(receiptInput);
+    invoiceId = (await result.current.invoice.mutateAsync(invoiceInput)).id;
+  });
+  await waitFor(
+    () => {
+      expect(result.current.order.data?.status).toBe("received");
+      expect(result.current.stock.data?.items[0]?.onHand).toBe(before + 16);
+      expect(result.current.movements.data?.total).toBe(movementCount + 1);
+      expect(result.current.matches.data?.items).toContainEqual(
+        expect.objectContaining({ vendorInvoiceId: invoiceId, result: "match" }),
+      );
+    },
+    { timeout: 5000 },
+  );
+});
 describe("M58 hooks", () => {
   it("loads all M58 procurement hooks and filters for Riverside admin", async () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
