@@ -1,2 +1,3 @@
 @import "../../ui-core/src/theme/styles.css";
 @source "../src";
+@source "../../../apps/campus/src/modules/m72";

@@ -21142,5 +21142,353 @@
   "m91.sharing.save": {
     "message": "Save answer",
     "description": "Submit button of the sharing form."
+  },
+  "m72.nav.title": {
+    "message": "Accreditation & inspection",
+    "description": "Accreditation module navigation and page title"
+  },
+  "m72.nav.summary": {
+    "message": "Review frameworks, link evidence and prepare self-study reports.",
+    "description": "Accreditation home tile summary"
+  },
+  "m72.page.intro": {
+    "message": "Browse accreditation criteria and prepare evidence and self-study reports for your institution.",
+    "description": "Accreditation page introduction"
+  },
+  "m72.page.offline": {
+    "message": "You can view accreditation records already loaded on this device.",
+    "description": "Offline availability of cached accreditation reads"
+  },
+  "m72.tab.frameworks": {
+    "message": "Frameworks",
+    "description": "Accreditation frameworks tab"
+  },
+  "m72.tab.reports": {
+    "message": "Self-study reports",
+    "description": "Accreditation self-study reports tab"
+  },
+  "m72.framework.authority": {
+    "message": "Authority: {name}",
+    "description": "Accreditation framework authority name"
+  },
+  "m72.framework.version": {
+    "message": "Version: {version}",
+    "description": "Accreditation framework version label"
+  },
+  "m72.framework.demo": {
+    "message": "Demo",
+    "description": "Badge for a demonstration accreditation framework"
+  },
+  "m72.framework.criteria": {
+    "message": "Criteria",
+    "description": "Accessible name of the criteria tree"
+  },
+  "m72.framework.viewCriteria": {
+    "message": "View criteria",
+    "description": "Expand a framework's criteria tree"
+  },
+  "m72.framework.hideCriteria": {
+    "message": "Hide criteria",
+    "description": "Collapse a framework's criteria tree"
+  },
+  "m72.framework.criterionLabel": {
+    "message": "{code} · {title}",
+    "description": "Criterion code and title displayed together"
+  },
+  "m72.frameworkStatus.draft": {
+    "message": "Draft",
+    "description": "Status of a draft accreditation framework"
+  },
+  "m72.frameworkStatus.active": {
+    "message": "Active",
+    "description": "Status of an active accreditation framework"
+  },
+  "m72.frameworkStatus.retired": {
+    "message": "Retired",
+    "description": "Status of a retired accreditation framework"
+  },
+  "m72.evidence.title": {
+    "message": "Evidence",
+    "description": "Accessible label of a criterion's evidence list"
+  },
+  "m72.evidence.empty": {
+    "message": "No evidence yet",
+    "description": "Empty state for a criterion with no visible evidence"
+  },
+  "m72.evidence.file": {
+    "message": "File evidence",
+    "description": "Label for evidence recorded as an opaque file"
+  },
+  "m72.evidence.record": {
+    "message": "Source record",
+    "description": "Fallback label for an evidence source record"
+  },
+  "m72.evidence.ai": {
+    "message": "AI suggestion",
+    "description": "Badge for evidence suggested by AI"
+  },
+  "m72.evidence.link": {
+    "message": "Link evidence",
+    "description": "Open form to link an evidence record"
+  },
+  "m72.evidence.linkDescription": {
+    "message": "Choose a record and describe how it supports this criterion.",
+    "description": "Instructions for linking an evidence record"
+  },
+  "m72.evidence.summary": {
+    "message": "Evidence summary",
+    "description": "Label for the evidence summary field"
+  },
+  "m72.evidence.summaryError": {
+    "message": "Enter an evidence summary of 1 to 500 characters.",
+    "description": "Validation message for the evidence summary field"
+  },
+  "m72.evidence.sourceKind": {
+    "message": "Source type",
+    "description": "Label for evidence source type select"
+  },
+  "m72.evidence.chooseKind": {
+    "message": "Choose a source type",
+    "description": "Placeholder option for the evidence source type"
+  },
+  "m72.evidence.sourceRecord": {
+    "message": "Source record",
+    "description": "Label for evidence source record select"
+  },
+  "m72.evidence.chooseRecord": {
+    "message": "Choose a source record",
+    "description": "Placeholder option for the evidence source record"
+  },
+  "m72.evidence.noSources": {
+    "message": "No evidence sources available",
+    "description": "No supported source type is available to the viewer"
+  },
+  "m72.evidence.noRecords": {
+    "message": "No records for this source type",
+    "description": "No records available for the chosen evidence source type"
+  },
+  "m72.evidence.accepted": {
+    "message": "Accept",
+    "description": "Action to accept a proposed evidence link"
+  },
+  "m72.evidence.acceptedDescription": {
+    "message": "Accept this evidence link for the criterion?",
+    "description": "Confirmation for accepting an evidence link"
+  },
+  "m72.evidence.rejected": {
+    "message": "Reject",
+    "description": "Action to reject a proposed evidence link"
+  },
+  "m72.evidence.rejectedDescription": {
+    "message": "Reject this evidence link for the criterion?",
+    "description": "Confirmation for rejecting an evidence link"
+  },
+  "m72.evidenceStatus.proposed": {
+    "message": "Proposed",
+    "description": "Status of a proposed evidence link"
+  },
+  "m72.evidenceStatus.accepted": {
+    "message": "Accepted",
+    "description": "Status of an accepted evidence link"
+  },
+  "m72.evidenceStatus.rejected": {
+    "message": "Rejected",
+    "description": "Status of a rejected evidence link"
+  },
+  "m72.source.program": {
+    "message": "Programme",
+    "description": "Evidence source type for an academic programme"
+  },
+  "m72.source.lessonPlan": {
+    "message": "Lesson plan",
+    "description": "Evidence source type for a lesson plan"
+  },
+  "m72.source.outcomeFramework": {
+    "message": "Outcome framework",
+    "description": "Evidence source type for an outcome framework"
+  },
+  "m72.source.position": {
+    "message": "Staff position",
+    "description": "Evidence source type for an approved staff position"
+  },
+  "m72.source.asset": {
+    "message": "Asset",
+    "description": "Evidence source type for an asset"
+  },
+  "m72.source.researchProject": {
+    "message": "Research project",
+    "description": "Evidence source type for a research project"
+  },
+  "m72.source.researchPublication": {
+    "message": "Research publication",
+    "description": "Evidence source type for a research publication"
+  },
+  "m72.review.by": {
+    "message": "Reviewed by {name} on {date}",
+    "description": "Attributed and dated human review of evidence or a report section"
+  },
+  "m72.review.none": {
+    "message": "Not reviewed",
+    "description": "An unreviewed self-study section"
+  },
+  "m72.report.framework": {
+    "message": "Framework: {name}",
+    "description": "Framework name on a self-study report"
+  },
+  "m72.report.approved": {
+    "message": "Approved by {name} on {date}",
+    "description": "Approver and approval date for a self-study report"
+  },
+  "m72.report.submitted": {
+    "message": "Submitted on {date}",
+    "description": "Date of an external self-study report submission"
+  },
+  "m72.report.viewSections": {
+    "message": "View sections",
+    "description": "Expand the sections of a report"
+  },
+  "m72.report.hideSections": {
+    "message": "Hide sections",
+    "description": "Collapse the sections of a report"
+  },
+  "m72.report.sections": {
+    "message": "Sections",
+    "description": "Heading and list label for report sections"
+  },
+  "m72.report.section": {
+    "message": "Section",
+    "description": "Fallback section heading when criterion information is unavailable"
+  },
+  "m72.report.aiDraft": {
+    "message": "AI draft",
+    "description": "Badge for a section drafted by AI"
+  },
+  "m72.report.criterion": {
+    "message": "Criterion",
+    "description": "Label for the criterion selector when adding a section"
+  },
+  "m72.report.chooseCriterion": {
+    "message": "Choose a criterion",
+    "description": "Placeholder option for the criterion selector"
+  },
+  "m72.report.body": {
+    "message": "Section text",
+    "description": "Label for the plain text of a report section"
+  },
+  "m72.report.bodyError": {
+    "message": "Enter 1 to 20,000 characters for the section.",
+    "description": "Validation for the length of the section body"
+  },
+  "m72.report.add": {
+    "message": "Add section",
+    "description": "Action to add a missing self-study section"
+  },
+  "m72.report.addDescription": {
+    "message": "Choose a criterion and write its section.",
+    "description": "Instructions for adding a self-study section"
+  },
+  "m72.report.edit": {
+    "message": "Edit section",
+    "description": "Action to edit a self-study section"
+  },
+  "m72.report.editDescription": {
+    "message": "Update the text for this criterion.",
+    "description": "Instructions for editing a self-study section"
+  },
+  "m72.report.review": {
+    "message": "Mark reviewed",
+    "description": "Action for a person to mark a self-study section reviewed"
+  },
+  "m72.report.reviewDescription": {
+    "message": "Confirm that you have reviewed this section.",
+    "description": "Human confirmation for recording a section review"
+  },
+  "m72.report.send": {
+    "message": "Send for review",
+    "description": "Move the self-study report into internal review"
+  },
+  "m72.report.sendDescription": {
+    "message": "Move the report to internal review?",
+    "description": "Confirmation for moving the report to internal review"
+  },
+  "m72.report.return": {
+    "message": "Return to drafting",
+    "description": "Return a report to drafting"
+  },
+  "m72.report.returnDescription": {
+    "message": "Return the report to drafting so its sections can be edited?",
+    "description": "Confirmation for returning a report to drafting"
+  },
+  "m72.report.approve": {
+    "message": "Approve",
+    "description": "Human action to approve the self-study report"
+  },
+  "m72.report.approveDescription": {
+    "message": "Approve this report for your institution?",
+    "description": "Confirmation for approving the report internally"
+  },
+  "m72.report.reviewFirst": {
+    "message": "Review every AI draft first",
+    "description": "Explains why report approval is disabled"
+  },
+  "m72.reportStatus.drafting": {
+    "message": "Drafting",
+    "description": "Status of a report being drafted"
+  },
+  "m72.reportStatus.inReview": {
+    "message": "In review",
+    "description": "Status of a report in internal review"
+  },
+  "m72.reportStatus.approved": {
+    "message": "Approved",
+    "description": "Status of an approved report"
+  },
+  "m72.reportStatus.submitted": {
+    "message": "Submitted",
+    "description": "Status of a report submitted externally"
+  },
+  "m72.action.confirm": {
+    "message": "Confirm",
+    "description": "Confirm an accreditation change"
+  },
+  "m72.action.offline": {
+    "message": "Connect to save",
+    "description": "Online connection required for accreditation changes"
+  },
+  "m72.action.forbidden": {
+    "message": "You don’t have permission to make this change.",
+    "description": "Friendly error for HTTP 403 from an accreditation write"
+  },
+  "m72.action.notFound": {
+    "message": "The record is no longer available.",
+    "description": "Friendly error for HTTP 404 from an accreditation write"
+  },
+  "m72.action.conflict": {
+    "message": "The change conflicts with an existing record or its current status.",
+    "description": "Friendly error for HTTP 409 from an accreditation write"
+  },
+  "m72.action.invalid": {
+    "message": "Check the information and try again.",
+    "description": "Friendly error for HTTP 422 from an accreditation write"
+  },
+  "m72.action.linked": {
+    "message": "Evidence linked.",
+    "description": "Live confirmation of an evidence link creation"
+  },
+  "m72.action.evidenceReviewed": {
+    "message": "Evidence review recorded.",
+    "description": "Live confirmation of an evidence decision"
+  },
+  "m72.action.sectionSaved": {
+    "message": "Section saved.",
+    "description": "Live confirmation of a self-study section save"
+  },
+  "m72.action.sectionReviewed": {
+    "message": "Section review recorded.",
+    "description": "Live confirmation of a self-study section review"
+  },
+  "m72.action.reportUpdated": {
+    "message": "Report status updated.",
+    "description": "Live confirmation of a self-study status change"
   }
 }

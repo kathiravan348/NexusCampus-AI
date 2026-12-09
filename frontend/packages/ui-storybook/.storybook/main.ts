@@ -11,6 +11,7 @@ const config: StorybookConfig = {
     "../../ui-edu/src/**/*.stories.tsx",
     "../../ui-control/src/**/*.stories.tsx",
   ],
+  staticDirs: ["../../../apps/campus/public"],
   addons: ["@storybook/addon-a11y"],
   async viteFinal(config) {
     return mergeConfig(config, {
