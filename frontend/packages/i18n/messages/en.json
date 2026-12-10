@@ -17895,6 +17895,126 @@
     "message": "Confirm",
     "description": "Button that confirms a procurement action."
   },
+  "m58.orderAction.raise": {
+    "message": "Raise order",
+    "description": "Button and confirmation title for creating a draft purchase order."
+  },
+  "m58.orderAction.quote": {
+    "message": "Vendor quote",
+    "description": "Label for the quote a new order will use."
+  },
+  "m58.orderAction.pendingComparison": {
+    "message": "Decide the AI comparison first",
+    "description": "Shown when a pending comparison blocks order creation."
+  },
+  "m58.orderAction.issue": {
+    "message": "Issue order",
+    "description": "Button and confirmation title for issuing a draft purchase order."
+  },
+  "m58.orderAction.cancel": {
+    "message": "Cancel order",
+    "description": "Button and confirmation title for cancelling a purchase order."
+  },
+  "m58.orderAction.cancelReason": {
+    "message": "Cancellation reason",
+    "description": "Required reason for cancelling a purchase order."
+  },
+  "m58.receiptAction.record": {
+    "message": "Record receipt",
+    "description": "Button and title for recording goods against an order."
+  },
+  "m58.receiptAction.stockNote": {
+    "message": "Accepted stock items are added to the chosen store’s stock.",
+    "description": "Explains the inventory effect of recording a goods receipt."
+  },
+  "m58.receiptAction.store": {
+    "message": "Store",
+    "description": "Label for the inventory store receiving accepted stock."
+  },
+  "m58.receiptAction.noStores": {
+    "message": "No active stores are available.",
+    "description": "Shown when there are no active stores to receive goods."
+  },
+  "m58.receiptAction.receivedAt": {
+    "message": "Received date and time ({timeZone})",
+    "description": "Label for local receipt date and time. {timeZone} is the institution time zone."
+  },
+  "m58.receiptAction.outstanding": {
+    "message": "Outstanding: {quantity}",
+    "description": "Per-line outstanding quantity after past accepted receipts. {quantity} is formatted."
+  },
+  "m58.receiptAction.receivedQuantity": {
+    "message": "Received quantity",
+    "description": "Label for the quantity delivered for a purchase order line."
+  },
+  "m58.receiptAction.acceptedQuantity": {
+    "message": "Accepted quantity",
+    "description": "Label for the quantity accepted for a purchase order line."
+  },
+  "m58.receiptAction.rejectionNote": {
+    "message": "Rejection note (required if any units were rejected)",
+    "description": "Label for the required reason when some delivered units are rejected."
+  },
+  "m58.receiptAction.inventoryAccess": {
+    "message": "Inventory access is required to select a store and record a receipt.",
+    "description": "Explains why a procurement manager without inventory access cannot record a receipt."
+  },
+  "m58.receiptAction.incomplete": {
+    "message": "The full receipt history is needed to record another receipt.",
+    "description": "Shown when the current receipts page cannot establish outstanding quantities."
+  },
+  "m58.invoiceAction.record": {
+    "message": "Record invoice",
+    "description": "Button and title for recording a vendor invoice."
+  },
+  "m58.invoiceAction.order": {
+    "message": "Purchase order",
+    "description": "Label for choosing the purchase order for a vendor invoice."
+  },
+  "m58.invoiceAction.noOrders": {
+    "message": "No issued or received orders are available.",
+    "description": "Shown when no purchase order can be invoiced."
+  },
+  "m58.invoiceAction.number": {
+    "message": "Invoice number",
+    "description": "Label for the vendor’s invoice number."
+  },
+  "m58.invoiceAction.date": {
+    "message": "Invoice date",
+    "description": "Label for the date on the vendor invoice."
+  },
+  "m58.invoiceAction.dueDate": {
+    "message": "Due date",
+    "description": "Label for the invoice payment due date."
+  },
+  "m58.invoiceAction.tax": {
+    "message": "Tax ({currency})",
+    "description": "Label for entering tax in major units. {currency} is a currency code."
+  },
+  "m58.invoiceAction.quantity": {
+    "message": "Invoiced quantity",
+    "description": "Label for the quantity invoiced for a purchase order line."
+  },
+  "m58.invoiceAction.price": {
+    "message": "Unit price ({currency})",
+    "description": "Label for entering the price per unit in major units. {currency} is a currency code."
+  },
+  "m58.invoiceAction.subtotal": {
+    "message": "Subtotal: {amount}",
+    "description": "Server-computed invoice amount before tax. {amount} is formatted money."
+  },
+  "m58.invoiceAction.approve": {
+    "message": "Approve invoice",
+    "description": "Button and confirmation title for approving a matched invoice."
+  },
+  "m58.invoiceAction.reject": {
+    "message": "Reject invoice",
+    "description": "Button and confirmation title for rejecting an invoice."
+  },
+  "m58.invoiceAction.rejectionNote": {
+    "message": "Rejection note",
+    "description": "Required reason for rejecting a vendor invoice."
+  },
   "m58.requisitionForm.new": {
     "message": "New requisition",
     "description": "Button and dialog title for starting a purchase requisition."

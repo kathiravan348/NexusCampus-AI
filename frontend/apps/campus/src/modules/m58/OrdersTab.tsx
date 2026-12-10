@@ -9,11 +9,13 @@ import {
 } from "@nexus/i18n";
 import { useGoodsReceipts, usePurchaseOrder, usePurchaseOrders } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { OrderActions } from "./OrderActions";
+import { ReceiptForm } from "./ReceiptForm";
 
 const ORDER_STATUS_TONE = {
   draft: "neutral",
@@ -27,15 +29,22 @@ const ORDER_STATUS_TONE = {
 function OrderDetailPanel({
   detailId,
   purchaseOrderId,
+  canManage,
+  canReadStock,
 }: {
   readonly detailId: string;
   readonly purchaseOrderId: string;
+  readonly canManage: boolean;
+  readonly canReadStock: boolean;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const detail = usePurchaseOrder(purchaseOrderId);
   const receipts = useGoodsReceipts(purchaseOrderId);
+  const order = readFailed(detail) ? undefined : detail.data;
+  const receiptPage = readFailed(receipts) ? undefined : receipts.data;
+  const canReceive = order?.status === "issued" || order?.status === "partially_received";
 
   const lineDescriptions = new Map(
     (readFailed(detail) ? [] : (detail.data?.lines ?? [])).map((line) => [
@@ -46,6 +55,14 @@ function OrderDetailPanel({
 
   return (
     <div id={detailId} className="space-y-4 border-t border-border-default pt-3">
+      {canManage && order && (
+        <OrderActions
+          order={order}
+          canCancel={
+            (order.status === "draft" || order.status === "issued") && receiptPage?.total === 0
+          }
+        />
+      )}
       <div className="space-y-2">
         <h4 className="text-body-sm font-semibold text-text-primary">
           {t("m58.orders.linesTitle")}
@@ -89,6 +106,17 @@ function OrderDetailPanel({
 
       <div className="space-y-2 border-t border-border-default pt-3">
         <h4 className="text-body-sm font-semibold text-text-primary">{t("m58.receipts.title")}</h4>
+        {canManage &&
+          canReceive &&
+          (canReadStock && receiptPage && receiptPage.total === receiptPage.items.length ? (
+            <ReceiptForm order={order} receipts={receiptPage.items} />
+          ) : !canReadStock || (receiptPage && receiptPage.total > receiptPage.items.length) ? (
+            <p className="text-body-sm text-text-secondary">
+              {t(
+                canReadStock ? "m58.receiptAction.incomplete" : "m58.receiptAction.inventoryAccess",
+              )}
+            </p>
+          ) : null)}
         {!receipts.data || readFailed(receipts) ? (
           <TimeQueryState query={receipts} />
         ) : receipts.data.items.length === 0 ? (
@@ -148,29 +176,43 @@ function OrderDetailPanel({
 
 export interface OrdersTabProps {
   readonly vendorsById: ReadonlyMap<string, Vendor>;
+  readonly canManage: boolean;
+  readonly canReadStock: boolean;
+  readonly openedOrderId: string | null;
 }
 
-export function OrdersTab({ vendorsById }: OrdersTabProps) {
+export function OrdersTab({ vendorsById, canManage, canReadStock, openedOrderId }: OrdersTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const headingId = useId();
   const detailId = useId();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState(openedOrderId);
   const orders = usePurchaseOrders();
+  const listed = readFailed(orders) ? [] : (orders.data?.items ?? []);
+  const needsDetail = openedOrderId !== null && !listed.some(({ id }) => id === openedOrderId);
+  const opened = usePurchaseOrder(needsDetail ? openedOrderId : null);
+  const items =
+    needsDetail && opened.data && !readFailed(opened) ? [opened.data, ...listed] : listed;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const showOpened = openedOrderId !== null && items.some(({ id }) => id === openedOrderId);
+
+  useEffect(() => {
+    if (showOpened) heading.current?.focus();
+  }, [showOpened]);
 
   return (
     <section aria-labelledby={headingId} className="min-w-0 space-y-3">
       <h2 id={headingId} className="text-section-title font-semibold text-text-primary">
         {t("m58.orders.title")}
       </h2>
-      {!orders.data || readFailed(orders) ? (
+      {items.length === 0 && (!orders.data || readFailed(orders)) ? (
         <TimeQueryState query={orders} />
-      ) : orders.data.items.length === 0 ? (
+      ) : items.length === 0 ? (
         <EmptyState title={t("m58.orders.empty")} />
       ) : (
         <ul aria-label={t("m58.orders.title")} className="space-y-3">
-          {orders.data.items.map((order) => {
+          {items.map((order) => {
             const expanded = selectedId === order.id;
             return (
               <li
@@ -178,7 +220,13 @@ export function OrdersTab({ vendorsById }: OrdersTabProps) {
                 className="min-w-0 space-y-2 rounded-lg border border-border-default bg-bg-surface p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="break-words font-semibold text-text-primary">{order.number}</h3>
+                  <h3
+                    ref={order.id === openedOrderId ? heading : undefined}
+                    tabIndex={order.id === openedOrderId ? -1 : undefined}
+                    className="break-words font-semibold text-text-primary"
+                  >
+                    {order.number}
+                  </h3>
                   <Badge tone={ORDER_STATUS_TONE[order.status]}>
                     {t(`m58.orderStatus.${camel(order.status)}`)}
                   </Badge>
@@ -209,14 +257,21 @@ export function OrdersTab({ vendorsById }: OrdersTabProps) {
                 </div>
                 <Button
                   variant="secondary"
-                  className="min-h-11"
+                  className="min-h-14"
                   aria-expanded={expanded}
                   aria-controls={expanded ? detailId : undefined}
                   onClick={() => setSelectedId(expanded ? null : order.id)}
                 >
                   {t(expanded ? "m58.details.hide" : "m58.details.view")}
                 </Button>
-                {expanded && <OrderDetailPanel detailId={detailId} purchaseOrderId={order.id} />}
+                {expanded && (
+                  <OrderDetailPanel
+                    detailId={detailId}
+                    purchaseOrderId={order.id}
+                    canManage={canManage}
+                    canReadStock={canReadStock}
+                  />
+                )}
               </li>
             );
           })}

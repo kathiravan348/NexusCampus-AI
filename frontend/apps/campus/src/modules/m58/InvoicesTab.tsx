@@ -7,6 +7,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { InvoiceDecision } from "./InvoiceDecision";
+import { InvoiceForm } from "./InvoiceForm";
 
 const INVOICE_STATUS_TONE = {
   received: "neutral",
@@ -117,9 +119,11 @@ function InvoiceMatchBlock({ match }: { readonly match: PurchaseThreeWayMatch })
 
 export interface InvoicesTabProps {
   readonly vendorsById: ReadonlyMap<string, Vendor>;
+  readonly canManage: boolean;
+  readonly canDecide: boolean;
 }
 
-export function InvoicesTab({ vendorsById }: InvoicesTabProps) {
+export function InvoicesTab({ vendorsById, canManage, canDecide }: InvoicesTabProps) {
   const t = useText();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -140,6 +144,7 @@ export function InvoicesTab({ vendorsById }: InvoicesTabProps) {
       <h2 id={headingId} className="text-section-title font-semibold text-text-primary">
         {t("m58.invoices.title")}
       </h2>
+      {canManage && <InvoiceForm />}
       {!invoices.data || readFailed(invoices) ? (
         <TimeQueryState query={invoices} />
       ) : invoices.data.items.length === 0 ? (
@@ -167,6 +172,11 @@ export function InvoicesTab({ vendorsById }: InvoicesTabProps) {
                       name: vendorsById.get(invoice.vendorId)?.name ?? t("m58.vendors.unknown"),
                     })}
                   </p>
+                  <p className="tabular-nums">
+                    {t("m58.invoiceAction.subtotal", {
+                      amount: formatMoney(invoice.subtotalAmount, invoice.currency, safeLocale),
+                    })}
+                  </p>
                   <p className="font-medium tabular-nums text-text-primary">
                     {t("m58.invoices.total", {
                       amount: formatMoney(invoice.totalAmount, invoice.currency, safeLocale),
@@ -188,6 +198,14 @@ export function InvoicesTab({ vendorsById }: InvoicesTabProps) {
                     <h4 className="font-semibold text-text-primary">{t("m58.match.title")}</h4>
                     <p className="text-text-secondary">{t("m58.match.empty")}</p>
                   </div>
+                )}
+                {canDecide && (
+                  <InvoiceDecision
+                    invoice={invoice}
+                    matched={
+                      match?.result === "match" && match.purchaseOrderId === invoice.purchaseOrderId
+                    }
+                  />
                 )}
               </li>
             );

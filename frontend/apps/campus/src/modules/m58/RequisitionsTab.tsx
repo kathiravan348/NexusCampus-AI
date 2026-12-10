@@ -99,6 +99,8 @@ function RequisitionDetailPanel(props: {
           canDecideComparison={staffProfileId !== null}
           writableRequisition={staffProfileId !== null ? readable : undefined}
           vendorsById={vendorsById}
+          today={props.access.today}
+          onOrderRaised={props.access.onOrderRaised}
         />
       )}
     </div>
@@ -112,6 +114,8 @@ export interface RequisitionsTabProps {
   readonly staffProfileId: string | null;
   readonly ownProfileIds: ReadonlySet<string>;
   readonly vendorsById: VendorMap;
+  readonly today: string;
+  readonly onOrderRaised: (id: string) => void;
 }
 
 export function RequisitionsTab(props: RequisitionsTabProps) {

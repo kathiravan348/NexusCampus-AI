@@ -1320,7 +1320,7 @@ Writes return `403` for a missing grant, active staff profile or entitlement, `4
 
 Stock movements and count lines support L2 offline writes through the outbox. The outbox reuses the idempotency key on reconnect, and the body `clientId` also deduplicates the record. An existing record returned by client ID has status `200`. All other writes require a connection.
 
-## Procurement & vendors (M58) — mock (NEX-409, NEX-435)
+## Procurement & vendors (M58) — mock (NEX-409, NEX-435, NEX-462)
 
 Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
 
@@ -1341,6 +1341,11 @@ Paths are relative to `/api/v1` and require an enabled M58 entitlement. Lists ac
 | `POST /purchase-requisitions/:id/decision` | `m58.procurement.manage` | `approved` or `rejected` on another person's submitted request. Rejection requires a note → `200 PurchaseRequisition`. |
 | `POST /vendor-quotes` | `m58.procurement.manage` | Approved requisition, active vendor, reference, validity date, and prices and optional lead times for each line → `201 VendorQuote` with the computed total. |
 | `POST /procurement-quote-comparisons/:id/decision` | `m58.procurement.manage` | Accept, reject or override a pending comparison. An override requires a ranked alternative quote → `200 ProcurementQuoteComparison`. |
+| `POST /purchase-orders` | `m58.procurement.manage` | Approved requisition and an unexpired quote from an active vendor. Requires the quote chosen in any accepted or overridden comparison. Pending comparisons and existing non-cancelled orders block creation → `201 PurchaseOrder` in draft. |
+| `POST /purchase-orders/:id/status` | `m58.procurement.manage` | Issue a draft or cancel a draft or issued order with no receipts. Cancellation requires a reason → `200 PurchaseOrder`. |
+| `POST /goods-receipts` | `m58.procurement.manage` | Issued or partially received order, active store, UTC receipt time and line quantities. Rejected quantities require a note. Accepted stock quantities create inventory receipt movements, and the order becomes partially or fully received → `201 GoodsReceipt`. |
+| `POST /vendor-invoices` | `m58.procurement.manage` or `m58.invoice.match` | Issued, partially received or received order, vendor invoice number, dates, tax and quantity and price for every line. Computes the totals and three-way match → `201 VendorInvoice`. The Campus recording form is available to managers. |
+| `POST /vendor-invoices/:id/decision` | `m58.procurement.manage` or `m58.invoice.match` | Approve a matched invoice whose three-way result is `match`, or reject a received, matched or mismatched invoice with a note → `200 VendorInvoice`. |
 
 All records are tenant-scoped. Vendor reads and requisition reads require `m58.procurement.read` (READ), with requisitions restricted to the caller's own staff profile unless `m58.procurement.manage` is held. Quotes, AI quote comparisons, purchase orders and goods receipts require `m58.procurement.manage` (MANAGE). Vendor invoices and 3-way matches accept either `m58.procurement.manage` or `m58.invoice.match` (INVOICE).
 
