@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-06 (Stage 4 build through M41 level exams, practice recordings and practice feedback and current M46 risk scores in demo data, NEX-347) · Migrations: product `0071_seal_early_warning_media`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access and M47 staff records, NEX-439) · Migrations: product `0073_staff_records`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -827,6 +827,21 @@ All five tables force the `tenant_isolation` RLS policy. Foreign keys to institu
 delete hidden entries. Updates are limited to credential status, revocation details and replay digests, and the
 verification result. The owner-owned `nexus_public_credential_verification` definer function has a pinned search
 path and grants execute to `nexus_app`. It returns the public fields for one code, with no tenant or learner fields.
+
+## HR staff records (M47 — `0072_stage5_access`, `0073_staff_records`)
+
+Migration `0072_stage5_access` adds the 54 Stage 5 permissions (M47–M51, M57–M59, M63, M71, M72, M87–M90); demo
+seeding applies the exported Stage 5 system-role grants and module entitlements per institution type, as Stage 4's.
+All three tables force the `tenant_isolation` RLS policy; every reference includes the tenant ID.
+
+| Table | Columns and rules |
+|---|---|
+| `positions` | Institution, optional campus, academic code (unique per institution), title, department, employment type, headcount 1–500, filled count 0–headcount, status (`open`, `frozen`, `closed`), creation and update times. |
+| `staff_employments` | Staff profile (one record per profile), optional position, employee number (unique per tenant), employment type, start, optional end (not before start) and probation end (within the dates), status (`onboarding`, `active`, `on_notice`, `left`), left reason iff `left` (which also needs an end date), optional line manager (not the same profile), and only the last 4 digits of the bank account and tax ID. Full bank, tax or identity numbers are never stored here (D140 rule 3). |
+| `onboarding_tasks` | Employment, title, kind, optional owner staff profile and due date, completion time and completing staff profile (both or neither, not before creation), creation time. |
+
+`nexus_app` can read all three tables and update them (status changes and task completion); rows are not created
+through the API yet (the demo seed is NEX-456).
 
 ## Demo data
 
