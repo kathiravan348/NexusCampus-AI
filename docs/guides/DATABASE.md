@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0077_payroll_outputs`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0078_appraisal`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -904,6 +904,25 @@ produced for a person to download and submit (D140 rules 1 and 5); no storage ke
 
 `nexus_app` can read and update the three tables; a person decides a flag (NEX-443), filings and bank files are
 not generated yet.
+
+## Appraisal and professional development (M50 — `0078_appraisal`)
+
+All seven tables have forced `tenant_isolation` RLS, tenant-bound foreign keys and ordered creation and update
+timestamps. The API reads them under the caller's tenant context. `nexus_app` has SELECT and UPDATE grants on
+all seven and INSERT grants on `staff_goals` and `staff_observations` for the later write routes.
+
+| Table | Columns and rules |
+|---|---|
+| `appraisal_cycles` | Institution, name, start and end dates, self and manager review deadlines inside the cycle and in order, and planned, open or closed status. |
+| `staff_goals` | Staff employment, optional cycle, title, optional due date and goal status. |
+| `staff_observations` | Distinct observed and observer staff profiles, optional class group, time, focus, up to 20 criteria scored 1–4, sealed comments and sharing status. Share and acknowledgement times follow the status and occur in order. The service checks criteria for uniqueness. |
+| `appraisal_reviews` | One per cycle and staff employment, reviewer staff profile, sealed self and manager comments, optional rating 1–5 required at completion, status and ordered completion and sign-off times. |
+| `pd_courses` | Title, provider, delivery mode, 1–1,000 hours and optional start and end dates in order. |
+| `staff_certifications` | Staff profile, name, issuer, issue date, optional later expiry, optional PD course and opaque certificate file ID. |
+| `appraisal_ai_suggestions` | Always marked AI-generated, with an observation link for summaries or a review link for PD suggestions, sealed text, up to five distinct PD course IDs for PD suggestions, 1–10 reasons and human decision status. A decided suggestion records who decided and when. |
+
+Observation comments, both review comment columns and AI suggestion text store `v1:` ciphertext under
+`tenant_data` and are registered for re-keying during tenant export and import (D177).
 
 ## Demo data
 
