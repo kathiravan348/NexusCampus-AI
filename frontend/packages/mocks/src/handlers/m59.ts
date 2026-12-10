@@ -6,6 +6,8 @@ import {
   compareFacilityInstants,
   pageSchema,
   type FacilityBookingInput,
+  type MaintenanceTicket,
+  type MaintenanceTicketInput,
   type MaintenanceTicketStatus,
   type MaintenanceTicketStatusInput,
 } from "@nexus/contracts";
@@ -53,6 +55,44 @@ export function locate<T extends { tenantId: string; id: string }>(
 ) {
   const index = rows.findIndex((row) => row.tenantId === tenantId && row.id === id);
   return { index, row: found(rows[index]) };
+}
+
+export function requireFacilityRow<T extends { tenantId: string; id: string }>(
+  rows: () => readonly T[],
+) {
+  return (ctx: { tenantId: string; id: unknown }) => {
+    locate(rows(), ctx);
+  };
+}
+
+export function invalidFacilityFields(...paths: string[]): never {
+  throw new ApiFailure(
+    "invalid_request",
+    paths.map((path) => ({ path, message: "Invalid facilities field" })),
+  );
+}
+
+export function maintenanceTicketWriteResult(ticket: MaintenanceTicket, status: number) {
+  const { id, tenantId, reportedByPersonId } = ticket;
+  return {
+    body: ticket,
+    status,
+    replay: () => {
+      const { row } = locate(mockDb.maintenanceTickets, { tenantId, id });
+      if (row.reportedByPersonId !== reportedByPersonId) throw new ApiFailure("not_found");
+      return { body: MaintenanceTicketSchema.parse(row), status: 200 };
+    },
+  };
+}
+
+export function requireMaintenanceLocation(
+  tenantId: string,
+  { roomId, assetId }: Pick<MaintenanceTicketInput, "roomId" | "assetId">,
+) {
+  if (roomId !== null && !ofTenant(mockDb.rooms, tenantId).some(({ id }) => id === roomId))
+    invalidFacilityFields("roomId");
+  if (assetId !== null && !ofTenant(mockDb.assets, tenantId).some(({ id }) => id === assetId))
+    invalidFacilityFields("assetId");
 }
 
 const statusSources: Record<

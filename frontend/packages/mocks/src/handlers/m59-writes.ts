@@ -22,7 +22,16 @@ import {
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
-import { activeStaff, locate, requireFreeFacilityRoom, validMaintenanceTransition } from "./m59";
+import {
+  activeStaff,
+  invalidFacilityFields as invalid,
+  locate,
+  maintenanceTicketWriteResult,
+  requireFacilityRow,
+  requireFreeFacilityRoom,
+  requireMaintenanceLocation,
+  validMaintenanceTransition,
+} from "./m59";
 import { API_BASE, found } from "./route";
 
 const MANAGE = "m59.facility.manage";
@@ -39,14 +48,11 @@ type Context = {
   id: unknown;
 };
 
-type Result = { body: JsonBodyType; status?: number; replayStatus?: number };
+type Result = { body: JsonBodyType; status?: number; replay?: () => Result };
 const replays = new WeakMap<object, Map<string, Result>>();
 
-function invalid(...paths: string[]): never {
-  throw new ApiFailure(
-    "invalid_request",
-    paths.map((path) => ({ path, message: "Invalid facilities field" })),
-  );
+function respond({ body, status = 200 }: Result) {
+  return HttpResponse.json(body, { status });
 }
 
 function post<Input>(
@@ -65,16 +71,17 @@ function post<Input>(
       const manager = permissions.has(MANAGE);
       if (!manager && !(staffPermission && permissions.has(staffPermission)))
         throw new ApiFailure("forbidden");
+      const key = request.headers.get("Idempotency-Key")?.trim();
+      const raw: unknown =
+        key && request.body !== null ? await request.json().catch(() => undefined) : {};
       const now = new Date();
       const today = tenantDate(tenantId, now);
       const staff = activeStaff(tenantId, today).find((row) => row.personId === personId);
       if (!staff) throw new ApiFailure("forbidden");
-      const key = request.headers.get("Idempotency-Key")?.trim();
       if (!key)
         return apiError(400, "invalid_request", [
           { path: "Idempotency-Key", message: "Idempotency-Key is required" },
         ]);
-      const raw: unknown = request.body === null ? {} : await request.json().catch(() => undefined);
       const ctx = {
         tenantId,
         personId,
@@ -90,16 +97,13 @@ function post<Input>(
       if (!cache) replays.set(table, (cache = new Map()));
       const replayKey = JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]);
       const replay = cache.get(replayKey);
-      if (replay)
-        return HttpResponse.json(replay.body, {
-          status: replay.replayStatus ?? replay.status ?? 200,
-        });
+      if (replay) return respond(replay.replay?.() ?? replay);
       const parsed = schema.safeParse(raw);
       if (!parsed.success)
         invalid(...parsed.error.issues.map((issue) => issue.path.join(".") || "body"));
       const result = action(ctx, parsed.data);
       cache.set(replayKey, result);
-      return HttpResponse.json(result.body, { status: result.status ?? 200 });
+      return respond(result);
     } catch (error) {
       if (!(error instanceof ApiFailure)) throw error;
       return error.code === "invalid_request"
@@ -158,6 +162,7 @@ const decideBooking = post(
     rows[index] = updated;
     return { body: updated };
   },
+  requireFacilityRow(() => mockDb.facilityBookings),
 );
 
 const cancelBooking = post(
@@ -196,18 +201,14 @@ const raiseTicket = post(
   (ctx, input) => {
     const { tenantId, personId, at } = ctx;
     const existing = ofTenant(mockDb.maintenanceTickets, tenantId).find(
-      (row) => row.clientId === input.clientId,
+      (row) => row.clientId.toLowerCase() === input.clientId,
     );
     if (existing) {
       if (existing.reportedByPersonId !== personId) throw new ApiFailure("not_found");
-      return { body: existing };
+      return maintenanceTicketWriteResult(MaintenanceTicketSchema.parse(existing), 200);
     }
-    const { roomId, assetId, reportedAt } = input;
-    if (roomId !== null && !ofTenant(mockDb.rooms, tenantId).some(({ id }) => id === roomId))
-      invalid("roomId");
-    if (assetId !== null && !ofTenant(mockDb.assets, tenantId).some(({ id }) => id === assetId))
-      invalid("assetId");
-    if (compareFacilityInstants(reportedAt, at) > 0) invalid("reportedAt");
+    requireMaintenanceLocation(tenantId, input);
+    if (compareFacilityInstants(input.reportedAt, at) > 0) invalid("reportedAt");
     const institution = found(ofTenant(mockDb.institutions, tenantId)[0]);
     const row = MaintenanceTicketSchema.parse({
       ...input,
@@ -224,7 +225,7 @@ const raiseTicket = post(
       updatedAt: at,
     });
     mockDb.maintenanceTickets.push(row);
-    return { body: row, status: 201, replayStatus: 200 };
+    return maintenanceTicketWriteResult(row, 201);
   },
 );
 
@@ -253,6 +254,7 @@ const setTicketStatus = post(
     rows[index] = updated;
     return { body: updated };
   },
+  requireFacilityRow(() => mockDb.maintenanceTickets),
 );
 
 const decideTriage = post(
@@ -285,6 +287,7 @@ const decideTriage = post(
     triages[index] = updated;
     return { body: updated };
   },
+  requireFacilityRow(() => mockDb.maintenanceAiTriages),
 );
 
 export const m59WriteHandlers = [

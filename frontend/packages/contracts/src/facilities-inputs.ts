@@ -40,7 +40,7 @@ export type FacilityBookingDecisionInput = z.infer<typeof FacilityBookingDecisio
 
 export const MaintenanceTicketInputSchema = z
   .strictObject({
-    clientId: z.uuid(),
+    clientId: z.uuid().transform((value) => value.toLowerCase()),
     roomId: IdSchema.nullable(),
     assetId: IdSchema.nullable(),
     locationText: z.string().trim().min(1).max(200).nullable(),

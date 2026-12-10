@@ -5,7 +5,6 @@ import {
   MaintenanceTicketSchema,
   type FacilityBookingInput,
   type MaintenanceTicketInput,
-  type TimetableSlot,
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { MOCK_HEADER } from "../context";
@@ -88,17 +87,11 @@ async function request(input = booking) {
   return FacilityBookingSchema.parse(await response.json());
 }
 
-async function raise(input = ticket()) {
-  const response = await post(tickets, input, teacher);
-  expect(response.status).toBe(201);
-  return MaintenanceTicketSchema.parse(await response.json());
-}
-
 function addSlot(timeZone: string, date: string, start: string, end: string) {
   const index = mockDb.institutions.findIndex((row) => row.tenantId === tenantId);
   const institution = mockDb.institutions[index]!;
   mockDb.institutions[index] = { ...institution, locale: { ...institution.locale, timeZone } };
-  const slot: TimetableSlot = mockDb.timetableSlots.find((row) => row.tenantId === tenantId)!;
+  const slot = mockDb.timetableSlots.find((row) => row.tenantId === tenantId)!;
   mockDb.timetableSlots.push({
     ...slot,
     id: crypto.randomUUID(),
@@ -190,18 +183,23 @@ it("blocks both copies of a local timetable slot in a repeated hour", async () =
 
 it("deduplicates ticket replays and protects the reporter's ticket", async () => {
   const input = ticket();
-  const original = await post(tickets, input, teacher, "original");
+  const uppercase = { ...input, clientId: input.clientId.toUpperCase() };
+  const original = await post(tickets, uppercase, teacher, "original");
   expect(original.status).toBe(201);
   const row = MaintenanceTicketSchema.parse(await original.json());
   expect(row).toMatchObject({
     status: "open",
     assignedToStaffProfileId: null,
     reportedByPersonId: PERSON.rvTom,
+    clientId: input.clientId,
   });
+  const index = mockDb.maintenanceTickets.findIndex(({ id }) => id === row.id);
+  const current = { ...row, priority: "high" as const };
+  mockDb.maintenanceTickets[index] = current;
   for (const key of ["original", "new-key"]) {
     const replay = await post(tickets, input, teacher, key);
     expect(replay.status).toBe(200);
-    expect(await replay.json()).toEqual(row);
+    expect(await replay.json()).toEqual(current);
   }
   expect(
     mockDb.maintenanceTickets.filter(({ clientId }) => clientId === input.clientId),
@@ -216,7 +214,8 @@ it("deduplicates ticket replays and protects the reporter's ticket", async () =>
 });
 
 it("assigns active staff, enforces workflow, and preserves the resolution when closing", async () => {
-  const { id } = await raise();
+  const opened = await post(tickets, ticket(), teacher);
+  const { id } = MaintenanceTicketSchema.parse(await opened.json());
   const profile = mockDb.roleProfiles.find(
     (row) => row.tenantId === tenantId && row.personId === PERSON.rvTom && row.kind === "staff",
   )!;
@@ -282,6 +281,8 @@ it("denies learners and guardians on all writes and checks entitlements and repl
   ];
   for (const user of [USER.rvGrace, USER.rvOliver])
     for (const path of paths) await failure(post(path, {}, user), 403);
+  for (const path of [bookingDecision, status, triageDecision])
+    await failure(post(path("missing"), {}), 404);
   const before = mockDb.facilityBookings.length;
   const responses = await Promise.all([
     post(bookings, booking, teacher, "same"),
