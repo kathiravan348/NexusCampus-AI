@@ -1330,7 +1330,7 @@ Writes require the caller's own active staff profile on the tenant's date (`403`
 
 Writes return `404` for missing or out-of-tenant records, `422` for invalid body fields, and `409` for state or slot conflicts. For completion of someone else's assignment, managers receive `403` and readers receive `404`. The real API records one field-name-only audit event per change under `m51.coverProposal` or `m51.coverAssignment`. Repeating a completed duty does not add an event.
 
-Errors use `ApiError`. A missing or invalid session returns `401`. Missing permission, a disabled module or no active staff profile for a write returns `403`. Unknown or out-of-tenant records and filters return `404`. For completion on another person's assignment, managers receive `403` and other readers receive `404`. A conflicting state such as an occupied period, an already decided proposal or a second notification returns `409`. Invalid body fields or a missing idempotency header return `422`.
+Errors use `ApiError`. A missing or invalid session returns `401`. Missing permission, a disabled module or no active staff profile for a write returns `403`. Unknown or out-of-tenant records and filters return `404`. For completion on another person's assignment, managers receive `403` and other readers receive `404`. A conflicting state such as an occupied period, an already decided proposal or a second notification returns `409`. Invalid body fields return `422`; a missing `Idempotency-Key` returns `400`.
 
 State as of 2026-12-10.
 
