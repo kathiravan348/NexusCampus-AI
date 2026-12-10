@@ -74,7 +74,7 @@ async def screening_page(auth: Authorized, page: PageQuery, applicant_id: str | 
     return await read_page(auth, statement, CvScreeningSuggestionOut, page)
 
 
-async def _unseal(row: Interview, cipher: FieldCipher) -> InterviewOut:
+async def unseal_interview(row: Interview, cipher: FieldCipher) -> InterviewOut:
     values = {column: getattr(row, column) for column in InterviewOut.model_fields}
     if row.notes is not None:
         try:
@@ -93,4 +93,4 @@ async def interview_page(
     db = auth.ctx.db
     total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
     rows = await db.scalars(statement.limit(page.page_size).offset(page.offset))
-    return Page.of([await _unseal(row, cipher) for row in rows], total, page)
+    return Page.of([await unseal_interview(row, cipher) for row in rows], total, page)

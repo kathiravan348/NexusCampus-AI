@@ -1144,7 +1144,7 @@ An invalid body returns `422` with field paths and fixed messages. An unknown te
 
 Each successful write records `m45.credential.issued`, `m45.credential.revoked` or `m45.credential.shared` with IDs only. The private key stays in OpenBao and the signature stays in the credential database. The authorized `IssuedCredential` response includes the verification code.
 
-## HR & recruitment (M47) — mock (NEX-368, NEX-415, NEX-416, NEX-417, NEX-418); staff records and recruitment reads real backend (NEX-439, NEX-440)
+## HR & recruitment (M47) — mock (NEX-368, NEX-415, NEX-416, NEX-417, NEX-418); staff records and recruitment real backend (NEX-439, NEX-440, NEX-464)
 
 Paths are relative to `/api/v1`. Every route requires an enabled M47 entitlement and is limited to institution owners and administrators in the prototype (`m47.staff.read` for staff, onboarding and positions; `m47.staff.manage` for onboarding task completion, position status and employment status writes; `m47.recruitment.read` for recruitment reads; `m47.recruitment.manage` for job post, applicant, offer and interview writes; `m47.screening.decide` for human CV screening decisions). Lists accept `page` and `pageSize`. Writes are online only (L1) and require an `Idempotency-Key` header.
 
@@ -1182,7 +1182,12 @@ switched off (`module_disabled`). The same key and body replays the first result
 only. The recruitment reads (`GET /job-posts`, `/job-posts/:id`, `/applicants`, `/applicants/:id`, `/interviews`,
 `/offers`, `/cv-screening-suggestions`) are also real (NEX-440): `m47.recruitment.read`, `jobPostId` / `applicantId`
 filters answer `404` for an unknown or other-tenant ID, and interview notes are decrypted for the response (an
-unreadable value is returned as `null`). Recruitment writes stay mock until NEX-464.
+unreadable value is returned as `null`). The eight recruitment writes are real too (NEX-464): job post publish / close, applicant stage, offer send /
+response / withdraw and interview outcome need `m47.recruitment.manage`; the CV screening decision needs
+`m47.screening.decide` and the caller's own active staff profile, and never moves the applicant's stage. Order: `404`
+→ `Idempotency-Key` (`400`) → body (`422`, field paths only; unknown fields answer `body`) → state (`409`; `hired`
+needs an accepted offer). Interview scores only from panel members (`422` `scores`); the response carries the
+decrypted notes, and notes never appear in audit rows.
 | `POST /offers/:id/withdraw` | `m47.recruitment.manage` | `Idempotency-Key`, no body → `200 Offer` (`sent` only → `withdrawn`). |
 | `POST /interviews/:id/outcome` | `m47.recruitment.manage` | `Idempotency-Key`, body `InterviewOutcomeInput` (`{ status, scores, recommendation }`; `done`, `cancelled` or `no_show`; `recommendation` required iff `done`; `scores` empty unless `done` and every scorer on the panel) → `200 Interview` (`scheduled` only). |
 
