@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0079_cover`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), M57 inventory (NEX-446), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0080_inventory`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -939,6 +939,23 @@ The optional M49 leave link uses a unique index on `staff_leave_requests (id, te
 
 The API computes weekly cover loads from assigned and completed duties by staff profile and the Monday of the
 request date. It sums the durations of the matching request periods (D179).
+
+## Inventory and assets (M57 — `0080_inventory`)
+
+All five tables use forced `tenant_isolation` row-level security and tenant-bound foreign keys. The `nexus_app`
+role has SELECT on all five tables. It also has INSERT on movements, INSERT and UPDATE on levels, and UPDATE on
+assets for the future write routes. Codes, SKUs, tags and movement client IDs are unique within each tenant.
+
+| Table | Columns and rules |
+|---|---|
+| `inventory_stores` | Institution, name, store code, optional custodian profile, active flag and timestamps. |
+| `stock_items` | SKU, name, unit, nonnegative reorder level and quantity, nonnegative minor-unit cost, currency, active flag and timestamps. |
+| `stock_movements` | Append-only store and item ledger with replay UUID, kind, signed quantity, optional counterpart store and staff recipient, reason, recorder and timestamps. Transfers require a distinct counterpart store. Only adjustments and count corrections allow negative quantities and require a reason. |
+| `stock_levels` | Tenant, store and item composite key with nonnegative on-hand balance. The API compares the balance with the current item reorder level on read. |
+| `assets` | Institution, asset tag, name, category, optional location and custodian, purchase date and cost, currency, depreciation method, useful life, residual value, status, optional disposal date, opaque photo file ID and timestamps. |
+
+The API computes straight-line depreciation using whole months as of the institution date or earlier disposal date.
+It caps the month count at the useful life and rounds half up in minor units (D180).
 
 ## Demo data
 
