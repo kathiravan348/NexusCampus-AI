@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access and M47 staff records, NEX-439) · Migrations: product `0073_staff_records`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, NEX-439, NEX-440) · Migrations: product `0074_recruitment`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -842,6 +842,21 @@ All three tables force the `tenant_isolation` RLS policy; every reference includ
 
 `nexus_app` can read all three tables and update them (status changes and task completion); rows are not created
 through the API yet (the demo seed is NEX-456).
+
+## HR recruitment (M47 — `0074_recruitment`)
+
+All five tables force the `tenant_isolation` RLS policy; every reference includes the tenant ID. No date of birth,
+gender, photo, religion, caste, disability or marital column exists (D140 rule 2).
+
+| Table | Columns and rules |
+|---|---|
+| `job_posts` | Position, title, description (up to 5,000 characters), closing date, status (`draft`, `published`, `closed`), publish time iff not draft, up to 10 job-board channels (provider key and external ID only), AI-drafted flag. |
+| `applicants` | Job post, full name, email, optional E.164 phone, source, stage, rejection reason iff `rejected`, optional CV metadata (file name, size, SHA-256; no storage key), retention date (`retain_until`). |
+| `cv_screening_suggestions` | Applicant, always-AI flag, match band, 1–10 criterion and evidence reasons, bias-check result, decision (`pending`, `accepted`, `overridden`) with deciding staff profile and time together. A suggestion never changes a stage. |
+| `interviews` | Applicant, time, 15–480 minutes, mode, 1–10 distinct panel staff profiles, status, up to 20 scores (only when `done`), recommendation iff `done`, and `notes` as sealed `v1:` ciphertext only (`tenant_data` key; re-keyed on tenant export and import). |
+| `offers` | Applicant, position, start date, annual salary in minor units (at least 1) with currency, status, sent time iff not draft, response time iff accepted or declined and not before sending. |
+
+`nexus_app` can read and update all five tables; rows are not created through the API yet (demo seed NEX-456).
 
 ## Demo data
 
