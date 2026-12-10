@@ -1,4 +1,4 @@
-"""M48 payroll endpoints (shapes, scoping and errors as `m48.ts` / `m48-writes.ts`, NEX-442, NEX-443)."""
+"""M48 payroll endpoints (shapes, scoping and errors as `m48.ts` / `m48-writes.ts`, NEX-442, NEX-443, NEX-466)."""
 
 from typing import Annotated
 
@@ -11,7 +11,7 @@ from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.models import StaffEmployment
 from nexus.modules.m47.router import KEY, _body
 from nexus.modules.m47.service import not_found, read_page
-from nexus.modules.m48 import outputs, service
+from nexus.modules.m48 import outputs, service, writes
 from nexus.modules.m48.models import PayrollRulePack, PayRun, SalaryStructure
 from nexus.modules.m48.output_schemas import (
     AnomalyFlagDecisionIn,
@@ -104,3 +104,28 @@ async def anomaly_flags(
 async def decide_anomaly_flag(auth: Run, flag_id: str, request: Request, cipher: Cipher) -> PayrollAnomalyFlagOut:
     key = request.headers.get(KEY)
     return await outputs.decide_flag(auth, flag_id, key, await request.body(), cipher)
+
+
+@router.post("/pay-runs/{run_id}/calculate")
+async def calculate_pay_run(auth: Run, run_id: str, request: Request) -> PayRunOut:
+    return await writes.calculate(auth, run_id, request.headers.get(KEY))
+
+
+@router.post("/pay-runs/{run_id}/approve")
+async def approve_pay_run(auth: Run, run_id: str, request: Request) -> PayRunOut:
+    return await writes.approve(auth, run_id, request.headers.get(KEY))
+
+
+@router.post("/pay-runs/{run_id}/pay")
+async def pay_pay_run(auth: Run, run_id: str, request: Request) -> PayRunOut:
+    return await writes.transition(auth, run_id, request.headers.get(KEY), ("approved",), "paid")
+
+
+@router.post("/pay-runs/{run_id}/cancel")
+async def cancel_pay_run(auth: Run, run_id: str, request: Request) -> PayRunOut:
+    return await writes.transition(auth, run_id, request.headers.get(KEY), writes.CALCULABLE, "cancelled")
+
+
+@router.post("/pay-runs/{run_id}/publish-payslips")
+async def publish_payslips(auth: Run, run_id: str, request: Request, page: Paging) -> Page[PayslipOut]:
+    return await writes.publish_payslips(auth, run_id, request.headers.get(KEY), page)
