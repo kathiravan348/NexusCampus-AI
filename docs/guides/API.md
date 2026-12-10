@@ -1193,9 +1193,16 @@ decrypted notes, and notes never appear in audit rows.
 
 Status codes: `200` on success (including idempotent replay of the same `Idempotency-Key` for the same tenant, user and path), `400` (`invalid_request`) when `Idempotency-Key` is missing or paging is invalid, `401` without a session, `403` when M47 is disabled (`module_disabled`) or the caller lacks the required permission or an active staff profile for onboarding completion or CV screening decisions (`forbidden`), `404` (`not_found`) for an unknown or other tenant's `:id` or filter ID (`staffEmploymentId`, `jobPostId`, `applicantId`), `409` (`conflict`) for a disallowed transition (such as skipping a stage, hiring without an accepted offer, acting on a completed onboarding task, closed position or `left` employment, or acting on an already decided or closed record), and `422` (`invalid_request`, field paths with a fixed message, never echoing input) for an invalid write body (including missing `leftReason` / `endDate` for `left`, or `endDate` before `startDate`).
 
-## Staff attendance & leave (M49) — mock (NEX-405, NEX-372, NEX-419, NEX-420)
+## Staff attendance & leave (M49) — reads real, writes mock (NEX-405, NEX-372, NEX-419, NEX-420, NEX-441)
 
 Paths are relative to `/api/v1`. Every route requires an enabled M49 entitlement. Attendance and shift reads require `m49.attendance.read`; leave reads require `m49.leave.request`. Writes require an `Idempotency-Key` header and an active staff profile on the institution's date: clock in/out is L2 offline-queued (`m49.attendance.clock`, deduplicated by `clientId`), and leave apply/cancel (`m49.leave.request`) and decision (`m49.leave.approve`) are L1 online-only. Lists accept `page` and `pageSize`.
+
+The nine reads run on the real backend (NEX-441) with the mock's rules: attendance rows (`/shift-assignments`,
+`/staff-clock-events`, `/staff-attendance-days`) are everyone's with `m49.policy.manage`, else the caller's own staff
+profile only; leave balances and requests are everyone's with `m49.policy.manage` or `m49.leave.approve`. A
+`staffProfileId` filter the caller may not use, or an unknown one, answers `404`; a caller without a staff profile gets
+an empty list. A leave request's `reason` (sealed, `field_health` key, D175) and `document` are `null` unless the
+caller owns the request or holds `m49.leave.approve`. Writes stay mock until NEX-465.
 
 | Method and path | Permission | Request and response |
 |---|---|---|

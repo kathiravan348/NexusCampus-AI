@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, NEX-439, NEX-440) · Migrations: product `0074_recruitment`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, NEX-439, NEX-440, NEX-441) · Migrations: product `0075_staff_attendance`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -857,6 +857,24 @@ gender, photo, religion, caste, disability or marital column exists (D140 rule 2
 | `offers` | Applicant, position, start date, annual salary in minor units (at least 1) with currency, status, sent time iff not draft, response time iff accepted or declined and not before sending. |
 
 `nexus_app` can read and update all five tables; rows are not created through the API yet (demo seed NEX-456).
+
+## Staff attendance & leave (M49 — `0075_staff_attendance`)
+
+All eight tables force the `tenant_isolation` RLS policy; every reference includes the tenant ID. Day counts are
+`numeric` in half days (CHECK `x * 2 = trunc(x * 2)`).
+
+| Table | Columns and rules |
+|---|---|
+| `shifts` | Institution, optional campus, name, `HH:MM` start and end (different), break 0–240 and grace 0–60 minutes, 1–7 distinct weekdays 1–7 (`m49_weekdays_valid`). |
+| `shift_assignments` | Staff profile, shift, effective dates in order. |
+| `staff_clock_events` | `client_id` (UUID, unique per tenant: offline replay), staff profile, `in` / `out`, time, method, device, recorder and manual reason only for `manual`, geofence result. |
+| `staff_attendance_days` | Key tenant + staff profile + date; shift, status, first in / last out in order, worked 0–1,440 minutes, late minutes only when `late`. |
+| `leave_types` | Code (unique per tenant), name, paid / document / sensitive / half-day / active flags. |
+| `leave_policies` | Leave type, 1–5 distinct employment types, accrual, days per year and carry-forward 0–365. |
+| `leave_balances` | Key tenant + staff profile + leave type + year; granted, carried forward, taken, pending and `available` = granted + carried forward − taken − pending (CHECK). |
+| `staff_leave_requests` | Staff profile, leave type, `from` / `to` in order, half day only on one date, 0.5–365 days, `reason` as sealed `v1:` ciphertext only (`field_health` key, D175; re-keyed on tenant export and import), document metadata (file name, size, SHA-256), status, decider and time iff approved / rejected, note required when rejected. |
+
+`nexus_app` can read and update all eight tables and insert clock events and leave requests (writes: NEX-465).
 
 ## Demo data
 
