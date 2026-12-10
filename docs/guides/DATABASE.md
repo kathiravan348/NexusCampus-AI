@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll, NEX-439, NEX-440, NEX-441, NEX-442) · Migrations: product `0076_payroll`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0077_payroll_outputs`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -888,7 +888,22 @@ three tables force the `tenant_isolation` RLS policy and reference tenant rows b
 | `pay_runs` | Institution, period start and end in one month, pay date not before the period end, currency, status, staff count, totals in minor units with net = gross − deductions (CHECK), approver and time iff approved or paid. |
 | `payslips` | Pay run and staff employment (one slip each), 1–60 lines, gross / deductions / net with net = gross − deductions, paid and loss-of-pay days 0–31 in halves, bank account last 4 digits only (D140 rule 3), contract `file` id, server-only `storage_key` (`t/<tenant>/m48/obj_…`, never returned; signed links only), publish time. |
 
-`nexus_app` can read and update the three tenant tables (writes: NEX-466, NEX-443).
+`nexus_app` can read and update the three tenant tables (pay run writes: NEX-466). `0077` adds `uq_payslips_ref_tenant`
+(`id`, `tenant_id`) so an anomaly flag's payslip stays in its tenant.
+
+## Payroll outputs (M48 — `0077_payroll_outputs`)
+
+Forced `tenant_isolation` RLS; tenant rows referenced by tenant-bound keys (the rule pack is global, D176). Files are
+produced for a person to download and submit (D140 rules 1 and 5); no storage key yet.
+
+| Table | Columns and rules |
+|---|---|
+| `statutory_filings` | Institution, country, kind key, rule pack, period in order, 1–12 distinct pay run ids, status, contract `file` id iff past draft, submitter and time iff submitted / accepted / rejected, external reference only once submitted, rejection note iff rejected. |
+| `bank_payment_files` | Pay run, provider key, format (`csv`, `fixed_width`, `xml`), currency, 1–100,000 lines, total ≥ 1 (minor units), SHA-256, `file` id, status, downloader and time iff downloaded or confirmed paid. |
+| `payroll_anomaly_flags` | Pay run, optional payslip, `ai_generated` always true, kind, severity, 1–6 field reasons, resolution, resolver and time iff resolved (not before creation), `resolution_note` `v1:` ciphertext only (`tenant_data`; V-2, V-7), required when dismissed. |
+
+`nexus_app` can read and update the three tables; a person decides a flag (NEX-443), filings and bank files are
+not generated yet.
 
 ## Demo data
 
