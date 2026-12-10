@@ -2,14 +2,15 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import select
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.router import KEY, _body
 from nexus.modules.m47.service import read_page
-from nexus.modules.m49 import service
+from nexus.modules.m49 import service, writes
 from nexus.modules.m49.models import (
     LeaveBalance,
     LeavePolicy,
@@ -36,6 +37,8 @@ Attendance = Annotated[Authorized, Depends(require(service.ATTENDANCE, "M49"), s
 Leave = Annotated[Authorized, Depends(require(service.LEAVE, "M49"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
+Clock = Annotated[Authorized, Depends(require(writes.CLOCK, "M49"), scope="function")]
+Approve = Annotated[Authorized, Depends(require(service.APPROVE, "M49"), scope="function")]
 StaffFilter = Annotated[str | None, Query(alias="staffProfileId")]
 
 
@@ -94,3 +97,26 @@ async def leave_requests(
 @router.get("/staff-leave-requests/{request_id}")
 async def leave_request(auth: Leave, request_id: str, cipher: Cipher) -> StaffLeaveRequestOut:
     return await service.leave_request(auth, request_id, cipher)
+
+
+@router.post("/staff-clock-events", status_code=201, openapi_extra=_body(writes.ClockEventIn))
+async def record_clock(auth: Clock, request: Request, response: Response) -> StaffClockEventOut:
+    event, created = await writes.record_clock(auth, request.headers.get(KEY), await request.body())
+    response.status_code = 201 if created else 200
+    return event
+
+
+@router.post("/staff-leave-requests", status_code=201, openapi_extra=_body(writes.LeaveRequestIn))
+async def apply_leave(auth: Leave, request: Request, cipher: Cipher) -> StaffLeaveRequestOut:
+    return await writes.apply_leave(auth, request.headers.get(KEY), await request.body(), cipher)
+
+
+@router.post("/staff-leave-requests/{request_id}/cancel")
+async def cancel_leave(auth: Leave, request_id: str, request: Request, cipher: Cipher) -> StaffLeaveRequestOut:
+    return await writes.cancel_leave(auth, request_id, request.headers.get(KEY), cipher)
+
+
+@router.post("/staff-leave-requests/{request_id}/decision", openapi_extra=_body(writes.LeaveDecisionIn))
+async def decide_leave(auth: Approve, request_id: str, request: Request, cipher: Cipher) -> StaffLeaveRequestOut:
+    key = request.headers.get(KEY)
+    return await writes.decide_leave(auth, request_id, key, await request.body(), cipher)

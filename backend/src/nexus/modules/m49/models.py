@@ -233,7 +233,7 @@ class StaffLeaveRequest(StaffRow, Base):
     days: Mapped[Decimal] = mapped_column(Numeric(6, 1))
     reason: Mapped[str | None] = mapped_column(String())
     cover_needed: Mapped[bool] = mapped_column(Boolean())
-    document: Mapped[dict[str, Any] | None] = mapped_column(JSONB())
+    document: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     status: Mapped[str] = mapped_column(String(16))
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
