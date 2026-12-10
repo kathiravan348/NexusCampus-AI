@@ -69,7 +69,7 @@ async def scoped_page(
     return await read_page(auth, limited, schema, page)
 
 
-async def _reveal(
+async def reveal(
     auth: Authorized, row: StaffLeaveRequest, own: str | None, cipher: FieldCipher
 ) -> StaffLeaveRequestOut:
     values = {name: getattr(row, name) for name in StaffLeaveRequestOut.model_fields}
@@ -94,7 +94,7 @@ async def leave_page(
     total = (await db.execute(select(func.count()).select_from(statement.order_by(None).subquery()))).scalar_one()
     rows = await db.scalars(statement.limit(page.page_size).offset(page.offset))
     own = await own_staff(auth)
-    return Page.of([await _reveal(auth, row, own, cipher) for row in rows], total, page)
+    return Page.of([await reveal(auth, row, own, cipher) for row in rows], total, page)
 
 
 async def leave_request(auth: Authorized, request_id: str, cipher: FieldCipher) -> StaffLeaveRequestOut:
@@ -102,4 +102,4 @@ async def leave_request(auth: Authorized, request_id: str, cipher: FieldCipher) 
     own = await own_staff(auth)
     if row is None or (not sees_all_leave(auth) and row.staff_profile_id != own):
         raise not_found()
-    return await _reveal(auth, row, own, cipher)
+    return await reveal(auth, row, own, cipher)
