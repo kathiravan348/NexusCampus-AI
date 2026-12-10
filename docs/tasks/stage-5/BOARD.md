@@ -108,7 +108,8 @@
 | NEX-437 | M59 writes (mocks + services): bookings (clash check, approve, cancel), maintenance tickets (raise L2, assign, status), AI triage decision — D173 rule 1 | B | done | Codex | 462 |
 | NEX-438 | M59 write controls in the Facilities & bookings screens, i18n, guides — split from NEX-437 (D168), dep on 463 (same i18n, guides) | C | done | Claude (D174) | 437, 463 |
 | NEX-439 | Build: Stage 5 access goes real + DB + API for M47 staff records (positions, employment, onboarding) — migrations `0072`, `0073`; no file overlap with NEX-463 | D | done | Claude (D174) | 387 |
-| NEX-440 | Build: DB + API for M47 recruitment: job posts, applicants (retain-until), CV screening decisions (a person decides), interviews (sealed notes), offers | D | draft | — | 439 |
+| NEX-440 | Build: DB + read API for M47 recruitment: job posts, applicants (retain-until), CV screening suggestions, interviews (sealed notes), offers — migration `0074`; writes split to NEX-464 (D168) | D | in-progress | Claude (D174) | 439 |
+| NEX-464 | Build: M47 recruitment writes on the real backend (publish / close, stage moves, screening decision, offers, interview outcome) — split from NEX-440 (D168) | D | planned | → Claude (D174) | 440 |
 | NEX-441 | Build: DB + API for M49 shifts, clock events (L2), attendance days, leave types, policies, balances, requests (sensitive reasons sealed, `field_health`) | D | draft | — | 440 |
 | NEX-442 | Build: DB + API for M48 rule packs, salary structures, pay runs, payslips (own only for staff) | D | draft | — | 441 |
 | NEX-443 | Build: DB + API for M48 statutory filings, bank files (download for a person), AI anomaly flags (a person decides) | D | draft | — | 442 |
