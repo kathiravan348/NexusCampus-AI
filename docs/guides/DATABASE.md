@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, NEX-439, NEX-440, NEX-441) · Migrations: product `0075_staff_attendance`, Nexus Control
+> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll, NEX-439, NEX-440, NEX-441, NEX-442) · Migrations: product `0076_payroll`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -875,6 +875,20 @@ All eight tables force the `tenant_isolation` RLS policy; every reference includ
 | `staff_leave_requests` | Staff profile, leave type, `from` / `to` in order, half day only on one date, 0.5–365 days, `reason` as sealed `v1:` ciphertext only (`field_health` key, D175; re-keyed on tenant export and import), document metadata (file name, size, SHA-256), status, decider and time iff approved / rejected, note required when rejected. |
 
 `nexus_app` can read and update all eight tables and insert clock events and leave requests (writes: NEX-465).
+
+## Payroll (M48 — `0076_payroll`)
+
+`payroll_rule_packs` is global (statutory rules per country, no tenant, D176): `nexus_app` can only read it. The other
+three tables force the `tenant_isolation` RLS policy and reference tenant rows by tenant-bound keys.
+
+| Table | Columns and rules |
+|---|---|
+| `payroll_rule_packs` | Country, version (unique per country), effective dates in order, source, demo flag, 1–50 pay components. |
+| `salary_structures` | Staff employment, rule pack, currency, effective date, 1–50 lines (component with an amount or a percent). |
+| `pay_runs` | Institution, period start and end in one month, pay date not before the period end, currency, status, staff count, totals in minor units with net = gross − deductions (CHECK), approver and time iff approved or paid. |
+| `payslips` | Pay run and staff employment (one slip each), 1–60 lines, gross / deductions / net with net = gross − deductions, paid and loss-of-pay days 0–31 in halves, bank account last 4 digits only (D140 rule 3), contract `file` id, server-only `storage_key` (`t/<tenant>/m48/obj_…`, never returned; signed links only), publish time. |
+
+`nexus_app` can read and update the three tenant tables (writes: NEX-466, NEX-443).
 
 ## Demo data
 
