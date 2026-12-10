@@ -1,3 +1,4 @@
+import type { MaintenanceTicketStatus, Room } from "@nexus/contracts";
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   useMaintenanceAiTriages,
@@ -10,6 +11,9 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { TicketActions } from "./TicketActions";
+import { TicketForm } from "./TicketForm";
+import { TriageDecision } from "./TriageDecision";
 
 const PRIORITY_TONE = {
   low: "neutral",
@@ -34,7 +38,13 @@ const DECISION_TONE = {
   rejected: "danger",
 } as const;
 
-function TicketAiTriages({ ticketId }: { readonly ticketId: string }) {
+function TicketAiTriages({
+  ticketId,
+  ticketStatus,
+}: {
+  readonly ticketId: string;
+  readonly ticketStatus: MaintenanceTicketStatus;
+}) {
   const t = useText();
   const headingId = useId();
   const triages = useMaintenanceAiTriages(ticketId);
@@ -82,6 +92,9 @@ function TicketAiTriages({ ticketId }: { readonly ticketId: string }) {
                   </li>
                 ))}
               </ul>
+              {triage.decision === "pending" &&
+                ticketStatus !== "resolved" &&
+                ticketStatus !== "closed" && <TriageDecision triage={triage} />}
             </li>
           ))}
         </ul>
@@ -92,9 +105,11 @@ function TicketAiTriages({ ticketId }: { readonly ticketId: string }) {
 
 export function TicketsTab({
   canManage,
+  rooms,
   roomNames,
 }: {
   readonly canManage: boolean;
+  readonly rooms: readonly Room[];
   readonly roomNames: ReadonlyMap<string, string>;
 }) {
   const t = useText();
@@ -113,6 +128,7 @@ export function TicketsTab({
       <h2 id={headingId} className="text-section-title font-semibold text-text-primary">
         {t("m59.tickets.title")}
       </h2>
+      <TicketForm rooms={rooms} />
       {!tickets.data || readFailed(tickets) ? (
         <TimeQueryState query={tickets} />
       ) : rows.length === 0 ? (
@@ -174,7 +190,10 @@ export function TicketsTab({
                         <p className="text-body-sm text-text-secondary">
                           {t("m59.details.photos", { count: detail.data.photoFileIds.length })}
                         </p>
-                        {canManage && <TicketAiTriages ticketId={ticket.id} />}
+                        {canManage && <TicketActions ticket={detail.data} />}
+                        {canManage && (
+                          <TicketAiTriages ticketId={ticket.id} ticketStatus={detail.data.status} />
+                        )}
                       </>
                     )}
                   </div>

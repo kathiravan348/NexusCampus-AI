@@ -21,6 +21,7 @@ export function FacilitiesPage() {
   if (!me.data || readFailed(me)) return <TimeQueryState query={me} />;
 
   const canManage = me.data.permissions.includes("m59.facility.manage");
+  const canBook = canManage || me.data.permissions.includes("m59.booking.create");
   const canReadTickets = canManage || me.data.permissions.includes("m59.ticket.create");
   const roomItems = readFailed(rooms) ? [] : (rooms.data?.items ?? []);
   const roomNames = new Map(roomItems.map((room) => [room.id, room.name]));
@@ -28,14 +29,22 @@ export function FacilitiesPage() {
     {
       value: "bookings",
       label: t("m59.tab.bookings"),
-      content: <BookingsTab roomNames={roomNames} />,
+      content: (
+        <BookingsTab
+          rooms={roomItems}
+          roomNames={roomNames}
+          canBook={canBook}
+          canManage={canManage}
+          viewerPersonId={me.data.person.id}
+        />
+      ),
     },
     ...(canReadTickets
       ? [
           {
             value: "maintenance",
             label: t("m59.tab.maintenance"),
-            content: <TicketsTab canManage={canManage} roomNames={roomNames} />,
+            content: <TicketsTab canManage={canManage} rooms={roomItems} roomNames={roomNames} />,
           },
         ]
       : []),
