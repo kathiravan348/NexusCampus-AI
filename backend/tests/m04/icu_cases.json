@@ -1092,6 +1092,14 @@
     "valid": true
   },
   {
+    "text": "Accepted quantity",
+    "valid": true
+  },
+  {
+    "text": "Accepted stock items are added to the chosen store’s stock.",
+    "valid": true
+  },
+  {
     "text": "Accepted vs ordered difference: {quantity}",
     "valid": true
   },
@@ -1825,6 +1833,10 @@
   },
   {
     "text": "Approve access for {staff}",
+    "valid": true
+  },
+  {
+    "text": "Approve invoice",
     "valid": true
   },
   {
@@ -2741,6 +2753,10 @@
   },
   {
     "text": "Cancel meeting",
+    "valid": true
+  },
+  {
+    "text": "Cancel order",
     "valid": true
   },
   {
@@ -4517,6 +4533,10 @@
   },
   {
     "text": "Decide research ethics reviews",
+    "valid": true
+  },
+  {
+    "text": "Decide the AI comparison first",
     "valid": true
   },
   {
@@ -7156,6 +7176,10 @@
     "valid": true
   },
   {
+    "text": "Inventory access is required to select a store and record a receipt.",
+    "valid": true
+  },
+  {
     "text": "Invitation sent.",
     "valid": true
   },
@@ -7184,11 +7208,23 @@
     "valid": true
   },
   {
+    "text": "Invoice date",
+    "valid": true
+  },
+  {
     "text": "Invoice lines",
     "valid": true
   },
   {
+    "text": "Invoice number",
+    "valid": true
+  },
+  {
     "text": "Invoiced",
+    "valid": true
+  },
+  {
+    "text": "Invoiced quantity",
     "valid": true
   },
   {
@@ -7233,6 +7269,10 @@
   },
   {
     "text": "Issue documents",
+    "valid": true
+  },
+  {
+    "text": "Issue order",
     "valid": true
   },
   {
@@ -9008,6 +9048,10 @@
     "valid": true
   },
   {
+    "text": "No active stores are available.",
+    "valid": true
+  },
+  {
     "text": "No active templates are available.",
     "valid": true
   },
@@ -9441,6 +9485,10 @@
   },
   {
     "text": "No issued documents to show",
+    "valid": true
+  },
+  {
+    "text": "No issued or received orders are available.",
     "valid": true
   },
   {
@@ -10700,6 +10748,10 @@
     "valid": true
   },
   {
+    "text": "Outstanding: {quantity}",
+    "valid": true
+  },
+  {
     "text": "Overall rating",
     "valid": true
   },
@@ -11704,6 +11756,10 @@
     "valid": true
   },
   {
+    "text": "Purchase order",
+    "valid": true
+  },
+  {
     "text": "Purchase orders",
     "valid": true
   },
@@ -11789,6 +11845,10 @@
   },
   {
     "text": "Raise anonymously",
+    "valid": true
+  },
+  {
+    "text": "Raise order",
     "valid": true
   },
   {
@@ -11956,6 +12016,14 @@
     "valid": true
   },
   {
+    "text": "Received date and time ({timeZone})",
+    "valid": true
+  },
+  {
+    "text": "Received quantity",
+    "valid": true
+  },
+  {
     "text": "Received {date}",
     "valid": true
   },
@@ -12037,6 +12105,10 @@
   },
   {
     "text": "Record interview outcome",
+    "valid": true
+  },
+  {
+    "text": "Record invoice",
     "valid": true
   },
   {
@@ -12244,6 +12316,10 @@
     "valid": true
   },
   {
+    "text": "Reject invoice",
+    "valid": true
+  },
+  {
     "text": "Reject leave request",
     "valid": true
   },
@@ -12273,6 +12349,10 @@
   },
   {
     "text": "Rejection note",
+    "valid": true
+  },
+  {
+    "text": "Rejection note (required if any units were rejected)",
     "valid": true
   },
   {
@@ -14336,6 +14416,10 @@
     "valid": true
   },
   {
+    "text": "Subtotal: {amount}",
+    "valid": true
+  },
+  {
     "text": "Succeeded",
     "valid": true
   },
@@ -14604,6 +14688,10 @@
     "valid": true
   },
   {
+    "text": "Tax ({currency})",
+    "valid": true
+  },
+  {
     "text": "Tax {rate}",
     "valid": true
   },
@@ -14861,6 +14949,10 @@
   },
   {
     "text": "The file changed or did not arrive. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The full receipt history is needed to record another receipt.",
     "valid": true
   },
   {
@@ -16113,6 +16205,10 @@
   },
   {
     "text": "Vendor invoices",
+    "valid": true
+  },
+  {
+    "text": "Vendor quote",
     "valid": true
   },
   {
@@ -21056,6 +21152,14 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृति का विवरण",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति का विवरण (कुछ इकाइयाँ अस्वीकार होने पर आवश्यक)",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृति की पुष्टि करें",
     "valid": true
   },
@@ -21137,6 +21241,14 @@
   },
   {
     "text": "आदेश की पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "आदेश जारी करें",
+    "valid": true
+  },
+  {
+    "text": "आदेश रद्द करें",
     "valid": true
   },
   {
@@ -21504,6 +21616,10 @@
     "valid": true
   },
   {
+    "text": "आपूर्तिकर्ता का मूल्य प्रस्ताव",
+    "valid": true
+  },
+  {
     "text": "आपूर्तिकर्ता के बिलों का मिलान करें",
     "valid": true
   },
@@ -21833,6 +21949,10 @@
   },
   {
     "text": "इंस्टॉल और अपडेट",
+    "valid": true
+  },
+  {
+    "text": "इकाई मूल्य ({currency})",
     "valid": true
   },
   {
@@ -22585,6 +22705,10 @@
   },
   {
     "text": "उप-योग",
+    "valid": true
+  },
+  {
+    "text": "उप-योग: {amount}",
     "valid": true
   },
   {
@@ -23360,6 +23484,10 @@
     "valid": true
   },
   {
+    "text": "कर ({currency})",
+    "valid": true
+  },
+  {
     "text": "कर {rate}",
     "valid": true
   },
@@ -24064,6 +24192,10 @@
     "valid": true
   },
   {
+    "text": "कोई जारी या प्राप्त आदेश उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई टिप्पणी दर्ज नहीं की गई।",
     "valid": true
   },
@@ -24289,6 +24421,10 @@
   },
   {
     "text": "कोई सक्रिय टेम्पलेट उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई सक्रिय भंडार उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -24617,6 +24753,10 @@
   },
   {
     "text": "खरीद आदेश",
+    "valid": true
+  },
+  {
+    "text": "खरीद आदेश बनाएँ",
     "valid": true
   },
   {
@@ -24996,11 +25136,35 @@
     "valid": true
   },
   {
+    "text": "चालान अस्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "चालान की तारीख",
+    "valid": true
+  },
+  {
+    "text": "चालान दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "चालान मदें",
     "valid": true
   },
   {
+    "text": "चालान में दी गई मात्रा",
+    "valid": true
+  },
+  {
     "text": "चालान लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "चालान संख्या",
+    "valid": true
+  },
+  {
+    "text": "चालान स्वीकृत करें",
     "valid": true
   },
   {
@@ -26340,6 +26504,10 @@
     "valid": true
   },
   {
+    "text": "देय तारीख",
+    "valid": true
+  },
+  {
     "text": "देय तिथि {date}",
     "valid": true
   },
@@ -26457,6 +26625,10 @@
   },
   {
     "text": "नई पाठ योजना",
+    "valid": true
+  },
+  {
+    "text": "नई प्राप्ति दर्ज करने के लिए प्राप्तियों का पूरा विवरण चाहिए।",
     "valid": true
   },
   {
@@ -27397,6 +27569,10 @@
   },
   {
     "text": "पहला भाग",
+    "valid": true
+  },
+  {
+    "text": "पहले AI तुलना पर निर्णय लें",
     "valid": true
   },
   {
@@ -28776,6 +28952,10 @@
     "valid": true
   },
   {
+    "text": "प्राप्त मात्रा",
+    "valid": true
+  },
+  {
     "text": "प्राप्त स्थान: {location}",
     "valid": true
   },
@@ -28793,6 +28973,10 @@
   },
   {
     "text": "प्राप्ति",
+    "valid": true
+  },
+  {
+    "text": "प्राप्ति की तारीख और समय ({timeZone})",
     "valid": true
   },
   {
@@ -29304,6 +29488,10 @@
     "valid": true
   },
   {
+    "text": "बाकी मात्रा: {quantity}",
+    "valid": true
+  },
+  {
     "text": "बातचीत खोलें",
     "valid": true
   },
@@ -29561,6 +29749,10 @@
   },
   {
     "text": "भंडार की गिनती दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "भंडार चुनने और प्राप्ति दर्ज करने के लिए इन्वेंट्री की अनुमति चाहिए।",
     "valid": true
   },
   {
@@ -30125,6 +30317,10 @@
   },
   {
     "text": "मार्गदर्शक प्रश्न",
+    "valid": true
+  },
+  {
+    "text": "माल की प्राप्ति दर्ज करें",
     "valid": true
   },
   {
@@ -34628,6 +34824,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकार की गई वस्तुएँ चुने गए भंडार के स्टॉक में जोड़ी जाती हैं।",
+    "valid": true
+  },
+  {
     "text": "स्वीकार नहीं",
     "valid": true
   },
@@ -34661,6 +34861,10 @@
   },
   {
     "text": "स्वीकृत बनाम आदेशित अंतर: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत मात्रा",
     "valid": true
   },
   {
@@ -35977,6 +36181,14 @@
   },
   {
     "text": "ஆணையிடப்பட்டது: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "ஆணையை ரத்து செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "ஆணையை வெளியிடவும்",
     "valid": true
   },
   {
@@ -39436,7 +39648,15 @@
     "valid": true
   },
   {
+    "text": "ஏற்றுக்கொண்ட அளவு",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "ஏற்றுக்கொள்ளப்பட்ட இருப்புப் பொருட்கள் தேர்ந்தெடுத்த கிடங்கின் இருப்பில் சேர்க்கப்படும்.",
     "valid": true
   },
   {
@@ -40944,6 +41164,10 @@
     "valid": true
   },
   {
+    "text": "கிடங்கைத் தேர்ந்தெடுத்துப் பெறுதலைப் பதிவு செய்ய சரக்கு இருப்புக்கான அணுகல் தேவை.",
+    "valid": true
+  },
+  {
     "text": "கிடைக்கக்கூடிய மதிப்பெண்கள்: {points}",
     "valid": true
   },
@@ -41412,6 +41636,10 @@
     "valid": true
   },
   {
+    "text": "கூட்டுத்தொகை: {amount}",
+    "valid": true
+  },
+  {
     "text": "கூப்பன் {code}",
     "valid": true
   },
@@ -41508,11 +41736,19 @@
     "valid": true
   },
   {
+    "text": "கொள்முதல் ஆணை",
+    "valid": true
+  },
+  {
     "text": "கொள்முதல் ஆணைகள்",
     "valid": true
   },
   {
     "text": "கொள்முதல் ஆணைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல் ஆணையை உருவாக்கவும்",
     "valid": true
   },
   {
@@ -41933,6 +42169,10 @@
   },
   {
     "text": "சரக்குகளையும் சொத்துகளையும் பார்",
+    "valid": true
+  },
+  {
+    "text": "சரக்குப் பெறுதலைப் பதிவு செய்யவும்",
     "valid": true
   },
   {
@@ -42360,6 +42600,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள கிடங்குகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள பணியாளர்கள் யாரும் கிடைக்கவில்லை.",
     "valid": true
   },
@@ -42517,6 +42761,10 @@
   },
   {
     "text": "செலவு",
+    "valid": true
+  },
+  {
+    "text": "செலுத்த வேண்டிய தேதி",
     "valid": true
   },
   {
@@ -44645,6 +44893,10 @@
   },
   {
     "text": "நிராகரிப்புக் குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிப்புக் குறிப்பு (ஏதேனும் அலகுகள் நிராகரிக்கப்பட்டால் அவசியம்)",
     "valid": true
   },
   {
@@ -47220,7 +47472,15 @@
     "valid": true
   },
   {
+    "text": "பெற்ற அளவு",
+    "valid": true
+  },
+  {
     "text": "பெற்ற சரியான நாளையும் நேரத்தையும் உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பெற்ற தேதியும் நேரமும் ({timeZone})",
     "valid": true
   },
   {
@@ -47796,6 +48056,10 @@
     "valid": true
   },
   {
+    "text": "மற்றொரு பெறுதலைப் பதிவு செய்ய முழுப் பெறுதல் வரலாறு தேவை.",
+    "valid": true
+  },
+  {
     "text": "மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -48168,6 +48432,10 @@
     "valid": true
   },
   {
+    "text": "மீதமுள்ள அளவு: {quantity}",
+    "valid": true
+  },
+  {
     "text": "மீதமுள்ள நேரம்: {minutes} நிமி {seconds} வி",
     "valid": true
   },
@@ -48397,6 +48665,10 @@
   },
   {
     "text": "முதற்கட்டத் தேர்வு",
+    "valid": true
+  },
+  {
+    "text": "முதலில் AI ஒப்பீட்டில் முடிவெடுக்கவும்",
     "valid": true
   },
   {
@@ -49121,6 +49393,10 @@
   },
   {
     "text": "வரி",
+    "valid": true
+  },
+  {
+    "text": "வரி ({currency})",
     "valid": true
   },
   {
@@ -50080,6 +50356,10 @@
     "valid": true
   },
   {
+    "text": "விற்பனையாளரின் விலைப்புள்ளி",
+    "valid": true
+  },
+  {
     "text": "விற்பனையாளர்",
     "valid": true
   },
@@ -50116,7 +50396,31 @@
     "valid": true
   },
   {
+    "text": "விலைப்பட்டியலில் உள்ள அளவு",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியலை ஒப்புதல் அளிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியலை நிராகரிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியலைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
     "text": "விலைப்பட்டியல் அளவு: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல் எண்",
+    "valid": true
+  },
+  {
+    "text": "விலைப்பட்டியல் தேதி",
     "valid": true
   },
   {
@@ -50273,6 +50577,10 @@
   },
   {
     "text": "வெளியிடப்படாதது",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட அல்லது பெறப்பட்ட ஆணைகள் எதுவும் இல்லை.",
     "valid": true
   },
   {

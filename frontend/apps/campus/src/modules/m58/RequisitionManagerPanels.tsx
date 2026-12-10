@@ -7,6 +7,7 @@ import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { ComparisonDecision } from "./ComparisonDecision";
 import { QuoteForm } from "./QuoteForm";
+import { RaiseOrderAction } from "./RaiseOrderAction";
 import { useDateTime } from "./actionError";
 
 const DECISION_TONE = {
@@ -23,6 +24,8 @@ export function RequisitionManagerPanels(props: {
   readonly canDecideComparison: boolean;
   readonly writableRequisition: PurchaseRequisition | undefined;
   readonly vendorsById: VendorMap;
+  readonly today: string;
+  readonly onOrderRaised: (id: string) => void;
 }) {
   const t = useText();
   const { safeLocale, dt } = useDateTime();
@@ -145,6 +148,22 @@ export function RequisitionManagerPanels(props: {
           </ul>
         )}
       </div>
+      {props.writableRequisition?.status === "approved" &&
+        quotes.data &&
+        !readFailed(quotes) &&
+        comparisons.data &&
+        !readFailed(comparisons) &&
+        comparisons.data.total === comparisons.data.items.length && (
+          <RaiseOrderAction
+            requisitionId={props.requisitionId}
+            quotes={quoteRows}
+            vendorsById={props.vendorsById}
+            today={props.today}
+            comparisons={comparisons.data.items}
+            quoteLabel={quoteLabel}
+            onRaised={({ id }) => props.onOrderRaised(id)}
+          />
+        )}
     </div>
   );
 }

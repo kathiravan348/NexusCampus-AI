@@ -64,6 +64,7 @@ export function ProcurementPage() {
   const entitlements = useEntitlements();
   const vendors = useVendors();
   const [tab, setTab] = useState("requisitions");
+  const [raisedOrder, setRaisedOrder] = useState<{ id: string; viewer: string } | null>(null);
 
   if (!me.data || readFailed(me)) return <TimeQueryState query={me} />;
 
@@ -95,6 +96,7 @@ export function ProcurementPage() {
     entitlements.data?.items.some(({ moduleId, enabled }) => moduleId === "M57" && enabled) ===
       true;
   const canMatchInvoices = canManage || permissions.includes("m58.invoice.match");
+  const viewer = `${me.data.person.tenantId}:${me.data.user.id}`;
   const vendorItems = readFailed(vendors) ? [] : (vendors.data?.items ?? []);
   const vendorsById = new Map(vendorItems.map((vendor) => [vendor.id, vendor]));
 
@@ -121,7 +123,10 @@ export function ProcurementPage() {
         className="[&_[role=tab]]:min-h-11 [&_[role=tab]]:min-w-11"
         dir={getDirection(locale)}
         value={activeTab}
-        onValueChange={setTab}
+        onValueChange={(value) => {
+          setRaisedOrder(null);
+          setTab(value);
+        }}
         items={[
           {
             value: "requisitions",
@@ -130,13 +135,18 @@ export function ProcurementPage() {
               <div className="min-w-0 space-y-6">
                 <VendorsSection vendors={vendors} />
                 <RequisitionsTab
-                  key={`${me.data.person.tenantId}:${me.data.user.id}`}
+                  key={viewer}
                   canManage={canManage}
                   canRequest={canRequest}
                   canReadStock={canReadStock}
                   staffProfileId={staffProfileId}
                   ownProfileIds={new Set(staffProfiles.map(({ id }) => id))}
                   vendorsById={vendorsById}
+                  today={today}
+                  onOrderRaised={(id) => {
+                    setRaisedOrder({ id, viewer });
+                    setTab("orders");
+                  }}
                 />
               </div>
             ),
@@ -146,7 +156,15 @@ export function ProcurementPage() {
                 {
                   value: "orders",
                   label: t("m58.tab.orders"),
-                  content: <OrdersTab vendorsById={vendorsById} />,
+                  content: (
+                    <OrdersTab
+                      key={viewer}
+                      vendorsById={vendorsById}
+                      canManage={staffProfileId !== null}
+                      canReadStock={canReadStock}
+                      openedOrderId={raisedOrder?.viewer === viewer ? raisedOrder.id : null}
+                    />
+                  ),
                 },
               ]
             : []),
@@ -155,7 +173,14 @@ export function ProcurementPage() {
                 {
                   value: "invoices",
                   label: t("m58.tab.invoices"),
-                  content: <InvoicesTab vendorsById={vendorsById} />,
+                  content: (
+                    <InvoicesTab
+                      key={viewer}
+                      vendorsById={vendorsById}
+                      canManage={canManage && staffProfileId !== null}
+                      canDecide={staffProfileId !== null}
+                    />
+                  ),
                 },
               ]
             : []),
