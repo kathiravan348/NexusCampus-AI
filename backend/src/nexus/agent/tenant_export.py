@@ -48,6 +48,9 @@ class EncryptedField:
 #: Columns encrypted with `FieldCipher`: `(table, column) -> EncryptedField(purpose, field_path)`.
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
+    ("appraisal_ai_suggestions", "text"): EncryptedField("tenant_data", "appraisal_ai_suggestions.text"),
+    ("appraisal_reviews", "manager_comments"): EncryptedField("tenant_data", "appraisal_reviews.manager_comments"),
+    ("appraisal_reviews", "self_comments"): EncryptedField("tenant_data", "appraisal_reviews.self_comments"),
     ("applications", "sensitive_answers"): EncryptedField("tenant_data", "applications.sensitive_answers"),
     ("attendance_marks", "note"): EncryptedField("tenant_data", "attendance_marks.note"),
     ("interviews", "notes"): EncryptedField("tenant_data", "interviews.notes"),
@@ -55,6 +58,7 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
         "tenant_data", "payroll_anomaly_flags.resolution_note"
     ),
     ("staff_leave_requests", "reason"): EncryptedField("field_health", "staff_leave_requests.reason"),
+    ("staff_observations", "comments"): EncryptedField("tenant_data", "staff_observations.comments"),
     ("leave_requests", "reason"): EncryptedField("tenant_data", "leave_requests.reason"),
     ("concessions", "reason"): EncryptedField("tenant_data", "concessions.reason"),
     ("fee_refunds", "reason"): EncryptedField("tenant_data", "fee_refunds.reason"),
