@@ -114,7 +114,7 @@
 | NEX-465 | Build: M49 writes on the real backend (clock in / out L2, leave apply, cancel, decision with balances) — split from NEX-441 (D168) | D | done | Claude (D174) | 441 |
 | NEX-442 | Build: DB + read API for M48 rule packs, salary structures, pay runs, payslips (own published only for staff; signed file link) — migration `0076`; pay run writes split to NEX-466 (D176) | D | done | Claude (D174) | 465 |
 | NEX-443 | Build: DB + API for M48 statutory filings, bank payment files, AI anomaly flags (reads; a person decides a flag, note sealed) — migration `0077`; no download route in the mock (D176) | D | done | Claude (D174) | 442 |
-| NEX-466 | Build: M48 pay run writes on the real backend (calculate, approve with the critical-flag block, pay, cancel, publish payslips) — split from NEX-442 (D176) | D | ready-for-review | Gemini (Owner's request) | 443 |
+| NEX-466 | Build: M48 pay run writes on the real backend (calculate, approve with the critical-flag block, pay, cancel, publish payslips) — split from NEX-442 (D176) | D | done | Gemini (Owner's request) | 443 |
 | NEX-444 | Build: DB + read API for M50 cycles, goals, observations, reviews, PD, certifications, AI suggestions (comments and AI text sealed, D177) — migration `0078`; writes split to NEX-467 (D168) | D | planned | → Claude (D174) | 443 |
 | NEX-467 | Build: M50 writes on the real backend (goal create / status, observation record / share / acknowledge, self review, manager review, sign-off, AI suggestion decision) — split from NEX-444 (D168) | D | draft | — | 444 |
 | NEX-445 | Build: DB + API for M51 cover requests, proposals, assignments (mark done L2), fairness rules, loads | D | draft | — | 467 |
