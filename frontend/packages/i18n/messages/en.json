@@ -18755,6 +18755,190 @@
     "message": "Every day",
     "description": "Frequency of a maintenance plan scheduled once per day."
   },
+  "m59.action.offline": {
+    "message": "Connect to save",
+    "description": "Status for facilities actions when the device is offline."
+  },
+  "m59.action.invalid": {
+    "message": "Check the form and try again.",
+    "description": "Error when the server refuses a facilities form."
+  },
+  "m59.action.invalidField": {
+    "message": "Enter a valid value in this field.",
+    "description": "Field error in a facilities form."
+  },
+  "m59.action.forbidden": {
+    "message": "You cannot do this.",
+    "description": "Error when the viewer may not perform a facilities action."
+  },
+  "m59.action.notFound": {
+    "message": "This record is no longer available.",
+    "description": "Error when a booking, ticket or triage no longer exists."
+  },
+  "m59.action.conflict": {
+    "message": "This record changed. Refresh and try again.",
+    "description": "Error when a facilities record changed before saving."
+  },
+  "m59.action.choose": {
+    "message": "Choose…",
+    "description": "Empty first option of a facilities select."
+  },
+  "m59.action.save": {
+    "message": "Save",
+    "description": "Submit button of a facilities form."
+  },
+  "m59.action.confirm": {
+    "message": "Confirm",
+    "description": "Confirm button in a facilities action dialog."
+  },
+  "m59.booking.clash": {
+    "message": "This room is already booked or timetabled at that time.",
+    "description": "Error when a booking clashes with a confirmed booking or the timetable."
+  },
+  "m59.booking.request": {
+    "message": "Request a booking",
+    "description": "Button and dialog title for requesting a room booking."
+  },
+  "m59.booking.requested": {
+    "message": "Booking requested. A facilities manager will confirm it.",
+    "description": "Status after a booking request is saved."
+  },
+  "m59.booking.room": {
+    "message": "Room",
+    "description": "Room field of the booking form."
+  },
+  "m59.booking.purpose": {
+    "message": "Purpose",
+    "description": "Purpose field of the booking form."
+  },
+  "m59.booking.startsAt": {
+    "message": "Starts",
+    "description": "Start date and time field of the booking form."
+  },
+  "m59.booking.endsAt": {
+    "message": "Ends",
+    "description": "End date and time field of the booking form."
+  },
+  "m59.booking.attendees": {
+    "message": "Number of people (optional)",
+    "description": "Optional attendee count field of the booking form."
+  },
+  "m59.bookingAction.confirm": {
+    "message": "Confirm booking",
+    "description": "Manager button and dialog title for confirming a booking request."
+  },
+  "m59.bookingAction.reject": {
+    "message": "Reject booking",
+    "description": "Manager button and dialog title for rejecting a booking request."
+  },
+  "m59.bookingAction.cancel": {
+    "message": "Cancel booking",
+    "description": "Button and dialog title for cancelling a booking."
+  },
+  "m59.bookingAction.rejectionNote": {
+    "message": "Reason for rejecting",
+    "description": "Required note when rejecting a booking."
+  },
+  "m59.bookingAction.cancelHint": {
+    "message": "The room becomes free for others. This cannot be undone.",
+    "description": "Explanation in the cancel booking dialog."
+  },
+  "m59.bookingAction.confirmHint": {
+    "message": "The room is checked again for clashes before it is confirmed.",
+    "description": "Explanation in the confirm booking dialog."
+  },
+  "m59.ticket.report": {
+    "message": "Report a problem",
+    "description": "Button and dialog title for reporting a maintenance problem."
+  },
+  "m59.ticket.queued": {
+    "message": "Saved on this device — sends when you are back online",
+    "description": "Status after a maintenance report is queued offline."
+  },
+  "m59.ticket.saved": {
+    "message": "Problem reported.",
+    "description": "Status after a maintenance report is saved online."
+  },
+  "m59.ticket.room": {
+    "message": "Room",
+    "description": "Room field of the maintenance report form."
+  },
+  "m59.ticket.noRoom": {
+    "message": "No room — describe the place",
+    "description": "Option for a maintenance report not tied to a room."
+  },
+  "m59.ticket.location": {
+    "message": "Place",
+    "description": "Free-text place field of the maintenance report form."
+  },
+  "m59.ticket.locationHint": {
+    "message": "Use this when the problem is not in a listed room.",
+    "description": "Hint for the place field of the maintenance report form."
+  },
+  "m59.ticket.category": {
+    "message": "Category",
+    "description": "Category field of a maintenance ticket."
+  },
+  "m59.ticket.priority": {
+    "message": "Priority",
+    "description": "Priority field of a maintenance ticket."
+  },
+  "m59.ticket.description": {
+    "message": "What is wrong?",
+    "description": "Description field of the maintenance report form."
+  },
+  "m59.ticketAction.assign": {
+    "message": "Assign",
+    "description": "Manager button and dialog title for assigning a ticket."
+  },
+  "m59.ticketAction.reassign": {
+    "message": "Reassign",
+    "description": "Manager button for assigning a ticket to someone else."
+  },
+  "m59.ticketAction.start": {
+    "message": "Start work",
+    "description": "Manager button for moving a ticket to in progress."
+  },
+  "m59.ticketAction.hold": {
+    "message": "Put on hold",
+    "description": "Manager button for putting a ticket on hold."
+  },
+  "m59.ticketAction.resolve": {
+    "message": "Resolve",
+    "description": "Manager button for resolving a ticket."
+  },
+  "m59.ticketAction.close": {
+    "message": "Close ticket",
+    "description": "Manager button for closing a resolved ticket."
+  },
+  "m59.ticketAction.assignee": {
+    "message": "Assign to",
+    "description": "Staff field when assigning a ticket."
+  },
+  "m59.ticketAction.resolutionNote": {
+    "message": "What was done",
+    "description": "Required note when resolving a ticket."
+  },
+  "m59.ticketAction.confirmHint": {
+    "message": "The ticket moves to its new status.",
+    "description": "Explanation in a ticket status dialog."
+  },
+  "m59.triageAction.accept": {
+    "message": "Accept suggestion",
+    "description": "Manager button for accepting an AI triage suggestion."
+  },
+  "m59.triageAction.edit": {
+    "message": "Edit and accept",
+    "description": "Manager button for accepting an AI triage with changes."
+  },
+  "m59.triageAction.reject": {
+    "message": "Reject suggestion",
+    "description": "Manager button for rejecting an AI triage suggestion."
+  },
+  "m59.triageAction.hint": {
+    "message": "A person decides. Only the category and priority of the ticket change; nobody is assigned and nothing is closed.",
+    "description": "Explanation of what deciding an AI triage changes."
+  },
   "m63.permission.ticketRead": {
     "message": "View service desk tickets",
     "description": "Permission description: View requests and grievances. For users without administrative access, this covers their own tickets."

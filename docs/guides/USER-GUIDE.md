@@ -663,8 +663,13 @@ Open **Facilities & bookings** from the menu. Staff and learners with booking ac
 - **Maintenance** shows the tickets you reported if you have permission to report issues. Facilities managers see all tickets at their institution. Select **View details** to read the description and see how many photos are attached.
 - Facilities managers can also see **AI triage** in a ticket’s details, including the suggested category and priority, reasons, and decision status. Each suggestion is marked **AI suggestion — a person decides**.
 - **Plans** is available to facilities managers. It shows the room or **Asset**, maintenance frequency, next due date, last completion date when recorded, and whether the plan is active.
+- Staff who may book rooms select **Request a booking**, choose a **Room**, enter the **Purpose**, **Starts** and **Ends** in the institution's time zone and, if known, the **Number of people (optional)**, then select **Save**. The booking is **Requested** until a facilities manager confirms it. A room that is already booked or timetabled at that time shows **This room is already booked or timetabled at that time.**
+- You can **Cancel booking** on your own requested or confirmed booking before it ends. Facilities managers can **Confirm booking**, **Reject booking** with a **Reason for rejecting**, and cancel any booking. The room is checked again for clashes before it is confirmed.
+- Staff who may report problems select **Report a problem** on the **Maintenance** tab, choose a **Room** or describe the **Place**, pick a **Category** and **Priority**, describe **What is wrong?** and select **Save**. This works offline: the report shows **Saved on this device — sends when you are back online** and is sent once when you reconnect.
+- Facilities managers open a ticket's details to **Assign** (or **Reassign**) it to a staff member, **Start work**, **Put on hold**, **Resolve** it with a note on **What was done**, and **Close ticket** once resolved.
+- On a pending **AI triage**, a facilities manager chooses **Accept suggestion**, **Edit and accept** (choose the category and priority) or **Reject suggestion**. Only the ticket's category and priority change; nobody is assigned and nothing is closed.
 
-Previously saved information is available offline. A status note appears when the device is offline.
+Previously saved information is available offline. A status note appears when the device is offline. Every action except **Report a problem** needs a connection and shows **Connect to save** offline.
 
 ## Labs, workshops & equipment
 

@@ -460,6 +460,10 @@
     "valid": true
   },
   {
+    "text": "A person decides. Only the category and priority of the ticket change; nobody is assigned and nothing is closed.",
+    "valid": true
+  },
+  {
     "text": "A queued payment could not sync. Check the open invoices and try again.",
     "valid": true
   },
@@ -1081,6 +1085,10 @@
   },
   {
     "text": "Accept recommendation",
+    "valid": true
+  },
+  {
+    "text": "Accept suggestion",
     "valid": true
   },
   {
@@ -2044,6 +2052,10 @@
     "valid": true
   },
   {
+    "text": "Assign to",
+    "valid": true
+  },
+  {
     "text": "Assigned",
     "valid": true
   },
@@ -2513,6 +2525,10 @@
   },
   {
     "text": "Booked",
+    "valid": true
+  },
+  {
+    "text": "Booking requested. A facilities manager will confirm it.",
     "valid": true
   },
   {
@@ -3556,6 +3572,10 @@
     "valid": true
   },
   {
+    "text": "Close ticket",
+    "valid": true
+  },
+  {
     "text": "Close transcript",
     "valid": true
   },
@@ -3725,6 +3745,10 @@
   },
   {
     "text": "Confirm",
+    "valid": true
+  },
+  {
+    "text": "Confirm booking",
     "valid": true
   },
   {
@@ -5168,6 +5192,10 @@
     "valid": true
   },
   {
+    "text": "Edit and accept",
+    "valid": true
+  },
+  {
     "text": "Edit campus",
     "valid": true
   },
@@ -5365,6 +5393,10 @@
   },
   {
     "text": "Ended {time}",
+    "valid": true
+  },
+  {
+    "text": "Ends",
     "valid": true
   },
   {
@@ -5617,6 +5649,10 @@
   },
   {
     "text": "Enter a valid value for this field.",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid value in this field.",
     "valid": true
   },
   {
@@ -9884,6 +9920,10 @@
     "valid": true
   },
   {
+    "text": "No room — describe the place",
+    "valid": true
+  },
+  {
     "text": "No rooms yet",
     "valid": true
   },
@@ -10309,6 +10349,10 @@
   },
   {
     "text": "Number",
+    "valid": true
+  },
+  {
+    "text": "Number of people (optional)",
     "valid": true
   },
   {
@@ -11252,6 +11296,10 @@
     "valid": true
   },
   {
+    "text": "Place",
+    "valid": true
+  },
+  {
     "text": "Place hold",
     "valid": true
   },
@@ -11489,6 +11537,10 @@
   },
   {
     "text": "Probation ends {date}",
+    "valid": true
+  },
+  {
+    "text": "Problem reported.",
     "valid": true
   },
   {
@@ -11776,6 +11828,10 @@
     "valid": true
   },
   {
+    "text": "Put on hold",
+    "valid": true
+  },
+  {
     "text": "Quantity",
     "valid": true
   },
@@ -11964,6 +12020,10 @@
     "valid": true
   },
   {
+    "text": "Reason for rejecting",
+    "valid": true
+  },
+  {
     "text": "Reason for rejection",
     "valid": true
   },
@@ -11993,6 +12053,10 @@
   },
   {
     "text": "Reasons, strongest first",
+    "valid": true
+  },
+  {
+    "text": "Reassign",
     "valid": true
   },
   {
@@ -12316,6 +12380,10 @@
     "valid": true
   },
   {
+    "text": "Reject booking",
+    "valid": true
+  },
+  {
     "text": "Reject invoice",
     "valid": true
   },
@@ -12329,6 +12397,10 @@
   },
   {
     "text": "Reject request",
+    "valid": true
+  },
+  {
+    "text": "Reject suggestion",
     "valid": true
   },
   {
@@ -12484,6 +12556,10 @@
     "valid": true
   },
   {
+    "text": "Report a problem",
+    "valid": true
+  },
+  {
     "text": "Report card status updated",
     "valid": true
   },
@@ -12525,6 +12601,10 @@
   },
   {
     "text": "Request",
+    "valid": true
+  },
+  {
+    "text": "Request a booking",
     "valid": true
   },
   {
@@ -12653,6 +12733,10 @@
   },
   {
     "text": "Resolutions",
+    "valid": true
+  },
+  {
+    "text": "Resolve",
     "valid": true
   },
   {
@@ -13245,6 +13329,10 @@
   },
   {
     "text": "Saved on this device — sends when online",
+    "valid": true
+  },
+  {
+    "text": "Saved on this device — sends when you are back online",
     "valid": true
   },
   {
@@ -14180,6 +14268,10 @@
     "valid": true
   },
   {
+    "text": "Starts",
+    "valid": true
+  },
+  {
     "text": "Starts on",
     "valid": true
   },
@@ -15056,6 +15148,14 @@
     "valid": true
   },
   {
+    "text": "The room becomes free for others. This cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "The room is checked again for clashes before it is confirmed.",
+    "valid": true
+  },
+  {
     "text": "The selected academic year is not valid for this institution.",
     "valid": true
   },
@@ -15081,6 +15181,10 @@
   },
   {
     "text": "The status has changed. Close this dialog to see the latest status.",
+    "valid": true
+  },
+  {
+    "text": "The ticket moves to its new status.",
     "valid": true
   },
   {
@@ -15461,6 +15565,10 @@
   },
   {
     "text": "This room is already booked at this day and time.",
+    "valid": true
+  },
+  {
+    "text": "This room is already booked or timetabled at that time.",
     "valid": true
   },
   {
@@ -16069,6 +16177,10 @@
   },
   {
     "text": "Use this order",
+    "valid": true
+  },
+  {
+    "text": "Use this when the problem is not in a listed room.",
     "valid": true
   },
   {
@@ -16700,7 +16812,15 @@
     "valid": true
   },
   {
+    "text": "What is wrong?",
+    "valid": true
+  },
+  {
     "text": "What they did",
+    "valid": true
+  },
+  {
+    "text": "What was done",
     "valid": true
   },
   {
@@ -17009,6 +17129,10 @@
   },
   {
     "text": "You cannot answer this survey.",
+    "valid": true
+  },
+  {
+    "text": "You cannot do this.",
     "valid": true
   },
   {
@@ -21364,6 +21488,10 @@
     "valid": true
   },
   {
+    "text": "आप यह नहीं कर सकते।",
+    "valid": true
+  },
+  {
     "text": "आपका उत्तर",
     "valid": true
   },
@@ -23464,6 +23592,14 @@
     "valid": true
   },
   {
+    "text": "कमरा",
+    "valid": true
+  },
+  {
+    "text": "कमरा दूसरों के लिए खाली हो जाएगा। इसे वापस नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "कमरे का नाम उपलब्ध नहीं है",
     "valid": true
   },
@@ -23920,6 +24056,10 @@
     "valid": true
   },
   {
+    "text": "किसे सौंपें",
+    "valid": true
+  },
+  {
     "text": "कुंजियाँ",
     "valid": true
   },
@@ -24169,6 +24309,10 @@
   },
   {
     "text": "कोई कमज़ोर विषय योजना नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई कमरा नहीं — जगह बताएँ",
     "valid": true
   },
   {
@@ -24585,6 +24729,14 @@
   },
   {
     "text": "क्या इस वेतन-चक्र को भुगतान पूर्ण के रूप में चिह्नित करें? इसे वापस नहीं बदला जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "क्या किया गया",
+    "valid": true
+  },
+  {
+    "text": "क्या खराब है?",
     "valid": true
   },
   {
@@ -25468,11 +25620,19 @@
     "valid": true
   },
   {
+    "text": "जगह",
+    "valid": true
+  },
+  {
     "text": "जन्म तिथि",
     "valid": true
   },
   {
     "text": "जन्म प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "जब समस्या सूची के किसी कमरे में न हो, तब इसका उपयोग करें।",
     "valid": true
   },
   {
@@ -25709,6 +25869,14 @@
   },
   {
     "text": "टिकट का विवरण",
+    "valid": true
+  },
+  {
+    "text": "टिकट नई स्थिति में चला जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "टिकट बंद करें",
     "valid": true
   },
   {
@@ -26868,6 +27036,10 @@
     "valid": true
   },
   {
+    "text": "निर्णय एक व्यक्ति लेता है। केवल टिकट की श्रेणी और प्राथमिकता बदलती है; किसी को सौंपा नहीं जाता और कुछ बंद नहीं होता।",
+    "valid": true
+  },
+  {
     "text": "निर्णय का नोट (वैकल्पिक)",
     "valid": true
   },
@@ -27989,6 +28161,10 @@
   },
   {
     "text": "पुष्टि करें या खारिज करें चुनें।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि से पहले कमरे में टकराव की फिर से जाँच होती है।",
     "valid": true
   },
   {
@@ -29276,6 +29452,10 @@
     "valid": true
   },
   {
+    "text": "फिर से सौंपें",
+    "valid": true
+  },
+  {
     "text": "बंडल",
     "valid": true
   },
@@ -29401,6 +29581,10 @@
   },
   {
     "text": "बढ़ईगीरी",
+    "valid": true
+  },
+  {
+    "text": "बदलकर स्वीकार करें",
     "valid": true
   },
   {
@@ -29573,6 +29757,22 @@
   },
   {
     "text": "बुकिंग",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग अस्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग का अनुरोध करें",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग का अनुरोध हो गया। सुविधा प्रबंधक इसकी पुष्टि करेंगे।",
+    "valid": true
+  },
+  {
+    "text": "बुकिंग की पुष्टि करें",
     "valid": true
   },
   {
@@ -30692,6 +30892,10 @@
     "valid": true
   },
   {
+    "text": "यह कमरा उस समय पहले से बुक है या समय-सारिणी में है।",
+    "valid": true
+  },
+  {
     "text": "यह काम नहीं हुआ। फिर से कोशिश करें।",
     "valid": true
   },
@@ -31300,6 +31504,10 @@
     "valid": true
   },
   {
+    "text": "रोक दें",
+    "valid": true
+  },
+  {
     "text": "रोजगार स्थिति अद्यतन हो गई।",
     "valid": true
   },
@@ -31541,6 +31749,10 @@
   },
   {
     "text": "लोगो URL",
+    "valid": true
+  },
+  {
+    "text": "लोगों की संख्या (वैकल्पिक)",
     "valid": true
   },
   {
@@ -32477,6 +32689,10 @@
   },
   {
     "text": "शुरुआत और समाप्ति का समय {timeZone} में दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "शुरू",
     "valid": true
   },
   {
@@ -33501,6 +33717,14 @@
   },
   {
     "text": "समस्या की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "समस्या की सूचना दे दी गई।",
+    "valid": true
+  },
+  {
+    "text": "समस्या की सूचना दें",
     "valid": true
   },
   {
@@ -35000,6 +35224,10 @@
     "valid": true
   },
   {
+    "text": "हल करें",
+    "valid": true
+  },
+  {
     "text": "हस्तक्षेप",
     "valid": true
   },
@@ -35896,6 +36124,14 @@
     "valid": true
   },
   {
+    "text": "அறை இல்லை — இடத்தை விவரிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "அறை மற்றவர்களுக்குக் கிடைக்கும். இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "அறை முன்பதிவுகளையும் பராமரிப்புப் பதிவுகளையும் பார்க்கவும்.",
     "valid": true
   },
@@ -36584,6 +36820,10 @@
     "valid": true
   },
   {
+    "text": "இடம்",
+    "valid": true
+  },
+  {
     "text": "இடம் (விருப்பத்தேர்வு)",
     "valid": true
   },
@@ -36792,6 +37032,10 @@
     "valid": true
   },
   {
+    "text": "இதை உங்களால் செய்ய முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இதை யார் பார்க்கலாம்",
     "valid": true
   },
@@ -36853,6 +37097,10 @@
   },
   {
     "text": "இந்த அமர்வைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறை அந்த நேரத்தில் ஏற்கனவே முன்பதிவு அல்லது கால அட்டவணையில் உள்ளது.",
     "valid": true
   },
   {
@@ -37496,6 +37744,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு வந்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையத்தில் இணைந்ததும் அனுப்பப்படும்",
     "valid": true
   },
@@ -37717,6 +37969,10 @@
   },
   {
     "text": "இந்தப் பதிவு மாறியுள்ளது. பக்கத்தைப் புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவு மாறியுள்ளது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
   {
@@ -39024,6 +39280,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிசெய்யும் முன் அறையின் மோதல்கள் மீண்டும் சரிபார்க்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்த வேண்டும்",
     "valid": true
   },
@@ -39512,6 +39772,14 @@
     "valid": true
   },
   {
+    "text": "என்ன செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "என்ன பிரச்சனை?",
+    "valid": true
+  },
+  {
     "text": "என்னுடையதை வை",
     "valid": true
   },
@@ -39973,6 +40241,10 @@
   },
   {
     "text": "ஒருவரின் மறுஆய்வுக்குக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "ஒருவர் முடிவு செய்கிறார். டிக்கெட்டின் வகையும் முன்னுரிமையும் மட்டும் மாறும்; யாருக்கும் ஒதுக்கப்படாது, எதுவும் மூடப்படாது.",
     "valid": true
   },
   {
@@ -42408,6 +42680,18 @@
     "valid": true
   },
   {
+    "text": "சிக்கலைத் தெரிவிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சிக்கல் தெரிவிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "சிக்கல் பட்டியலிலுள்ள அறையில் இல்லையெனில் இதைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "சிதைவைக் காட்டும் தணிக்கைப் பதிவு, ஒப்புதல் பதிவுகள், தரவுக் கோரிக்கைகள் மற்றும் பொருந்தும் தனியுரிமை விதிகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -43156,6 +43440,14 @@
     "valid": true
   },
   {
+    "text": "டிக்கெட் புதிய நிலைக்கு மாறும்.",
+    "valid": true
+  },
+  {
+    "text": "டிக்கெட்டை மூடு",
+    "valid": true
+  },
+  {
     "text": "டிஜிட்டல்",
     "valid": true
   },
@@ -43784,6 +44076,10 @@
     "valid": true
   },
   {
+    "text": "திருத்தி ஏற்கவும்",
+    "valid": true
+  },
+  {
     "text": "திருத்திய உரை",
     "valid": true
   },
@@ -43929,6 +44225,10 @@
   },
   {
     "text": "தீம் ஸ்டுடியோ",
+    "valid": true
+  },
+  {
+    "text": "தீர்",
     "valid": true
   },
   {
@@ -44141,6 +44441,10 @@
   },
   {
     "text": "தேர்வு கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு செய்யவும்…",
     "valid": true
   },
   {
@@ -44640,6 +44944,10 @@
     "valid": true
   },
   {
+    "text": "நபர்களின் எண்ணிக்கை (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "நபர்களை அழைக்கவும், ஒரு வரம்பில் அவர்களுக்குப் பங்குகளை வழங்கவும், உள்நுழைவு அமர்வுகளையும் ஒற்றை உள்நுழைவையும் பார்க்கவும்.",
     "valid": true
   },
@@ -44876,6 +45184,10 @@
     "valid": true
   },
   {
+    "text": "நிராகரிப்பதற்கான காரணம்",
+    "valid": true
+  },
+  {
     "text": "நிராகரிப்பதற்கு முன்பு ஒரு குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -44969,6 +45281,10 @@
   },
   {
     "text": "நிறுத்தி வைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்திவை",
     "valid": true
   },
   {
@@ -46736,6 +47052,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரையை நிராகரி",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரையை நிராகரிக்கவும்",
     "valid": true
   },
@@ -48396,6 +48716,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் ஒதுக்கு",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் கணக்கிடு",
     "valid": true
   },
@@ -48796,6 +49120,14 @@
     "valid": true
   },
   {
+    "text": "முன்பதிவு கோரப்பட்டது. வசதி மேலாளர் உறுதிசெய்வார்.",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவு கோரவும்",
+    "valid": true
+  },
+  {
     "text": "முன்பதிவு செய்",
     "valid": true
   },
@@ -48805,6 +49137,14 @@
   },
   {
     "text": "முன்பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவை உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவை நிராகரி",
     "valid": true
   },
   {
@@ -49121,6 +49461,10 @@
   },
   {
     "text": "மொழியைச் சேர்…",
+    "valid": true
+  },
+  {
+    "text": "யாருக்கு ஒதுக்க",
     "valid": true
   },
   {

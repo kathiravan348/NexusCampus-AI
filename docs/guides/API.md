@@ -1355,7 +1355,7 @@ Writes require an active staff profile. Each POST requires an `Idempotency-Key` 
 
 State as of 2026-12-10.
 
-## Facilities & bookings (M59) — mock (NEX-410)
+## Facilities & bookings (M59) — mock (NEX-410, NEX-437)
 
 Paths are relative to `/api/v1` and require the M59 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
 
@@ -1366,10 +1366,16 @@ Paths are relative to `/api/v1` and require the M59 entitlement. Lists accept `p
 | `GET /maintenance-tickets/:id` | TICKET_READ | `200 MaintenanceTicket` with the selected ticket, including its description and opaque photo file IDs. |
 | `GET /maintenance-plans` | MANAGE | `200 Page<MaintenancePlan>` with room or asset, frequency, due date, last completion and active status. |
 | `GET /maintenance-ai-triages` | MANAGE | Optional `ticketId` filters the `200 Page<MaintenanceAiTriage>` to one ticket. The result includes AI-suggested category and priority, reasons and the human decision status. |
+| `POST /facility-bookings` | BOOK | `FacilityBookingInput` (room, purpose, start, end, optional attendees). `201 FacilityBooking` with status `requested`, booked by the caller. `409` on a clash with a confirmed booking or the room's timetable; `422` for a past start or attendees over capacity. |
+| `POST /facility-bookings/:id/decision` | MANAGE | `FacilityBookingDecisionInput` (`confirmed` or `rejected` with a rejection note). `200 FacilityBooking`. Only `requested` bookings; confirming re-checks clashes (`409`). |
+| `POST /facility-bookings/:id/cancel` | Booker or MANAGE | Empty body. `200 FacilityBooking` with status `cancelled` for a requested or confirmed booking that has not ended; else `409`. Another person's booking returns `404` without MANAGE. |
+| `POST /maintenance-tickets` | REPORT | `MaintenanceTicketInput` with `clientId`, a room, asset or place, category, priority, description and report time. `201 MaintenanceTicket` with status `open`; the same `clientId` again returns `200` with the stored ticket (offline replay). |
+| `POST /maintenance-tickets/:id/status` | MANAGE | `MaintenanceTicketStatusInput`: `assigned` (active staff assignee), `in_progress`, `on_hold`, `resolved` (resolution note) or `closed`, only along the allowed moves; else `409`. `200 MaintenanceTicket`. |
+| `POST /maintenance-ai-triages/:id/decision` | MANAGE | `MaintenanceTriageDecisionInput`: `accepted`, `edited` (final category and priority) or `rejected`. `200 MaintenanceAiTriage`. Only `pending` triages of open tickets; it changes only the ticket's category and priority and never assigns or closes it. |
 
-BOOKING_READ requires `m59.booking.read`. TICKET_READ accepts `m59.ticket.create` or `m59.facility.manage`. MANAGE requires `m59.facility.manage`. All records are tenant-scoped. Without MANAGE, booking and ticket reads return only records belonging to the caller.
+BOOK accepts `m59.booking.create` or `m59.facility.manage`. REPORT accepts `m59.ticket.create` or `m59.facility.manage`. BOOKING_READ requires `m59.booking.read`. TICKET_READ accepts `m59.ticket.create` or `m59.facility.manage`. MANAGE requires `m59.facility.manage`. All records are tenant-scoped. Without MANAGE, booking and ticket reads return only records belonging to the caller.
 
-Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant ticket ID in a detail path or triage filter returns `404`. Ticket details for another person also return `404` without MANAGE.
+Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant ticket ID in a detail path or triage filter returns `404`. Ticket details for another person also return `404` without MANAGE. Every POST takes an `Idempotency-Key`; the same key again replays the first result. Write errors carry fixed messages and never echo a purpose, description or note. Manager actions need the caller's own active staff profile (`403` otherwise).
 
 ## Labs, workshops & equipment (M89) — mock (NEX-410, NEX-426)
 

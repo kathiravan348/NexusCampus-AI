@@ -1,4 +1,5 @@
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import type { Room } from "@nexus/contracts";
 import { useFacilityBookings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useId } from "react";
@@ -6,6 +7,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { BookingActions } from "./BookingActions";
+import { BookingForm } from "./BookingForm";
 
 const BOOKING_TONE = {
   requested: "info",
@@ -14,7 +17,21 @@ const BOOKING_TONE = {
   cancelled: "neutral",
 } as const;
 
-export function BookingsTab({ roomNames }: { readonly roomNames: ReadonlyMap<string, string> }) {
+export interface BookingsTabProps {
+  readonly rooms: readonly Room[];
+  readonly roomNames: ReadonlyMap<string, string>;
+  readonly canBook: boolean;
+  readonly canManage: boolean;
+  readonly viewerPersonId: string | null;
+}
+
+export function BookingsTab({
+  rooms,
+  roomNames,
+  canBook,
+  canManage,
+  viewerPersonId,
+}: BookingsTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -26,6 +43,7 @@ export function BookingsTab({ roomNames }: { readonly roomNames: ReadonlyMap<str
       <h2 id={headingId} className="text-section-title font-semibold text-text-primary">
         {t("m59.bookings.title")}
       </h2>
+      {canBook && <BookingForm rooms={rooms} />}
       {!bookings.data || readFailed(bookings) ? (
         <TimeQueryState query={bookings} />
       ) : bookings.data.items.length === 0 ? (
@@ -68,6 +86,11 @@ export function BookingsTab({ roomNames }: { readonly roomNames: ReadonlyMap<str
                   <p>{t("m59.bookings.rejectionNote", { note: booking.rejectionNote })}</p>
                 )}
               </div>
+              <BookingActions
+                booking={booking}
+                canManage={canManage}
+                viewerPersonId={viewerPersonId}
+              />
             </li>
           ))}
         </ul>
