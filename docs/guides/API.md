@@ -1226,7 +1226,7 @@ Own-scope rules: for shift assignments, clock events and attendance days, holder
 
 Status codes: `200` on reads, `clientId` replay of an existing clock event, leave cancel/decision and their `Idempotency-Key` replays; `201` on new clock events and new leave requests (and `Idempotency-Key` replay of leave apply); `400` (`invalid_request`) when `Idempotency-Key` is missing or paging is invalid; `401` without a session; `403` when M49 is disabled (`module_disabled`), the caller lacks the required permission or an active staff profile, or an approver attempts to decide their own leave request (`forbidden`); `404` (`not_found`) for an unknown, out-of-tenant or out-of-scope `staffProfileId` or `:id`; `409` (`conflict`) for a `clientId` belonging to another staff member, an overlapping pending/approved leave request, insufficient available balance, or cancelling/deciding a request that is not `pending`; and `422` (`invalid_request`, field paths with a fixed message, never echoing input) for an invalid body (including `at` more than 5 minutes ahead, an inactive or unknown `leaveTypeId`, disallowed `halfDay`, `to` before `from`, > 365 days, or a missing rejection `note`).
 
-## Payroll (M48) — rule packs, salary structures, pay runs and payslips real; writes, filings, bank files and flags mock (NEX-406, NEX-421, NEX-422, NEX-442)
+## Payroll (M48) — reads, filings, bank files, flags and flag decisions real; pay run writes mock (NEX-406, NEX-421, NEX-422, NEX-442, NEX-443)
 
 Paths are relative to `/api/v1`. Every route requires an enabled M48 entitlement. Payroll is online only (L0): client queries and mutations opt out of the persisted cache (`NO_PERSIST`) so salary data and signed file links never stay on the device. Writes require an `Idempotency-Key` header and an active staff profile on the institution's date. Lists accept `page` and `pageSize`.
 
@@ -1234,7 +1234,12 @@ Seven reads run on the real backend (NEX-442): `/payroll-rule-packs` (global per
 `/pay-runs`, `/pay-runs/:id` (`m48.payroll.read`), and `/payslips`, `/payslips/:id`, `/payslips/:id/file`
 (`m48.payroll.read` or `m48.payslip.read`; without `m48.payroll.read` only the caller's own published payslips, anything
 else `404`). The file route answers a short-lived signed link only when a PDF is stored (the payslip's server-side
-storage key); without one it answers `404`. Pay run writes are NEX-466; filings, bank files and anomaly flags NEX-443.
+storage key); without one it answers `404`. Pay run writes are NEX-466.
+
+Filings, bank payment files, anomaly flags and the flag decision run on the real backend too (NEX-443):
+`/statutory-filings` needs `m48.payroll.read` or `m48.filing.manage` (`403` otherwise); flag notes are sealed under
+the tenant's `tenant_data` key, returned decrypted (`null` when unreadable) and never logged or audited (field names
+only). A decision never moves the pay run. There is no bank file download route (D176).
 
 | Method and path | Permission | Request and response |
 |---|---|---|

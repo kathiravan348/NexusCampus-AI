@@ -134,6 +134,7 @@ class Payslip(StaffRow, Base):
         _ref("pay_runs", "pay_run_id"),
         _ref("staff_employments", "staff_employment_id"),
         UniqueConstraint("pay_run_id", "staff_employment_id", name="uq_payslips_run_employment"),
+        UniqueConstraint("id", "tenant_id", name="uq_payslips_ref_tenant"),  # anomaly flag reference (NEX-443)
         CheckConstraint(_CURRENCY, name="currency_valid"),
         _array("lines", 1, 60),
         CheckConstraint(
