@@ -119,8 +119,10 @@
 | NEX-467 | Build: M50 writes on the real backend (goal create / status, observation record / share / acknowledge, self review, manager review, sign-off, AI suggestion decision) — split from NEX-444 (D168); replay bound to the person (D178) | D | done | Codex | 444 |
 | NEX-445 | Build: DB + read API for M51 cover requests, proposals, assignments, fairness rules, loads computed on read (D179) — migration `0079`; writes split to NEX-468 (D168) | D | done | Codex | 467 |
 | NEX-468 | Build: M51 writes on the real backend (accept / override proposals, manual assign, notify, cancel, mark done L2) — split from NEX-445 (D168) | D | done | Codex | 445 |
-| NEX-446 | Build: DB + API for M57 stores, stock, movements (L2), levels, assets, depreciation, counts (L2), audits, reorder decisions | D | draft | — | 468, 434 |
-| NEX-447 | Build: DB + API for M58 vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match | D | draft | — | 446, 436 |
+| NEX-446 | Build: DB + read API for M57 stores, stock items, movements, levels, assets; depreciation computed on read (D180) — migration `0080`; counts, audits and reorder split to NEX-469, writes to NEX-470 (D168) | D | planned | → Claude (D174) | 468, 434 |
+| NEX-469 | Build: DB + read API for M57 stock counts, count lines, asset audits, audit lines, reorder suggestions — migration `0081`; split from NEX-446 (D180) | D | draft | — | 446 |
+| NEX-470 | Build: M57 writes on the real backend (stock movements L2, counts and count lines L2, count status with corrections, reorder decisions, asset status) — split from NEX-446 (D180) | D | draft | — | 469 |
+| NEX-447 | Build: DB + API for M58 vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match | D | draft | — | 470, 436 |
 | NEX-448 | Build: DB + API for M59 bookings, maintenance tickets (L2), plans, AI triage | D | draft | — | 447, 438 |
 | NEX-449 | Build: DB + API for M89 safety logs, risk checks, calibration, practical sign-off (L2) | D | draft | — | 448 |
 | NEX-450 | Build: DB + API for M63 catalogue, requests (L2), complaints, grievances (anonymous, routed around the named person; text sealed), SLA | D | draft | — | 449 |
