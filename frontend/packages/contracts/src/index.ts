@@ -68,6 +68,7 @@ export * from "./inventory-audits";
 export * from "./procurement";
 export * from "./procurement-orders";
 export * from "./facilities";
+export * from "./facilities-inputs";
 export * from "./lab-safety";
 export * from "./practical-signoff";
 export * from "./statutory-returns";

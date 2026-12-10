@@ -125,6 +125,8 @@ export * from "./modules/m51";
 export * from "./modules/m57";
 export * from "./modules/m58";
 export * from "./modules/m59";
+export { useCancelBooking } from "./modules/m41";
+export { useCancelBooking as useCancelFacilityBooking } from "./modules/m59";
 export * from "./modules/m63";
 export * from "./modules/m71";
 export * from "./modules/m72";

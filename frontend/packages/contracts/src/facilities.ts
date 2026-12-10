@@ -283,3 +283,9 @@ export const MaintenanceAiTriageSchema = z
     path: ["decidedAt"],
   });
 export type MaintenanceAiTriage = z.infer<typeof MaintenanceAiTriageSchema>;
+
+export { compareInstants as compareFacilityInstants };
+
+export function withinFacilityBookingLimit(startsAt: string, endsAt: string): boolean {
+  return withinMaxDays(startsAt, endsAt, MAX_BOOKING_DAYS);
+}

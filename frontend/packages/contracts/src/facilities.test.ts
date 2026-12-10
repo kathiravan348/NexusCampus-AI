@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  FacilityBookingDecisionInputSchema,
+  FacilityBookingInputSchema,
+  MaintenanceTicketInputSchema,
+  MaintenanceTicketStatusInputSchema,
+  MaintenanceTriageDecisionInputSchema,
+} from "./facilities-inputs";
+import {
   FacilityBookingSchema,
   MaintenanceAiTriageSchema,
   MaintenancePlanSchema,
@@ -23,20 +30,24 @@ const bookingBase = {
   updatedAt: "2026-09-01T08:00:00Z",
 };
 
-const ticketBase = {
-  id: "mt-1",
+const ticketInput = {
   clientId: "550e8400-e29b-41d4-a716-446655440000",
-  tenantId: "t-1",
-  institutionId: "inst-1",
   roomId: "room-101" as string | null,
   assetId: null as string | null,
   locationText: null as string | null,
   category: "electrical" as const,
   priority: "high" as const,
   description: "Projector power socket sparks when switched on.",
+  reportedAt: "2026-09-10T07:30:00Z",
+};
+
+const ticketBase = {
+  ...ticketInput,
+  id: "mt-1",
+  tenantId: "t-1",
+  institutionId: "inst-1",
   photoFileIds: ["file-1", "file-2"],
   reportedByPersonId: "per-1",
-  reportedAt: "2026-09-10T07:30:00Z",
   status: "open" as const,
   assignedToStaffProfileId: null as string | null,
   resolvedAt: null as string | null,
@@ -75,6 +86,22 @@ const triageBase = {
   decidedByStaffProfileId: null,
   decidedAt: null,
 };
+
+it("validates strict write inputs using the same values as stored facilities records", () => {
+  const { roomId, purpose, startsAt, endsAt, attendees } = bookingBase;
+  const booking = { roomId, purpose, startsAt, endsAt, attendees };
+  for (const [schema, valid, invalid] of [
+    [FacilityBookingInputSchema, booking, { ...booking, endsAt: startsAt }],
+    [FacilityBookingDecisionInputSchema, { decision: "confirmed" }, { decision: "rejected" }],
+    [MaintenanceTicketInputSchema, ticketInput, { ...ticketInput, roomId: null }],
+    [MaintenanceTicketStatusInputSchema, { status: "closed" }, { status: "assigned" }],
+    [MaintenanceTriageDecisionInputSchema, { decision: "accepted" }, { decision: "edited" }],
+  ] as const) {
+    expect(schema.safeParse(valid).success).toBe(true);
+    expect(schema.safeParse(invalid).success).toBe(false);
+    expect(schema.safeParse({ ...valid, tenantId: "server-owned" }).success).toBe(false);
+  }
+});
 
 describe("FacilityBookingSchema", () => {
   it("accepts every status and the 14-day maximum window", () => {

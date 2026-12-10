@@ -3,7 +3,11 @@ import {
   MaintenanceAiTriageSchema,
   MaintenancePlanSchema,
   MaintenanceTicketSchema,
+  compareFacilityInstants,
   pageSchema,
+  type FacilityBookingInput,
+  type MaintenanceTicketStatus,
+  type MaintenanceTicketStatusInput,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
@@ -31,6 +35,102 @@ function tenantFilter(
     throw new ApiFailure("not_found");
   }
   return id;
+}
+
+export function activeStaff(tenantId: string, today: string) {
+  return ofTenant(mockDb.roleProfiles, tenantId).filter(
+    (row) =>
+      row.kind === "staff" &&
+      row.status === "active" &&
+      row.effectiveFrom <= today &&
+      (row.effectiveTo === null || today <= row.effectiveTo),
+  );
+}
+
+export function locate<T extends { tenantId: string; id: string }>(
+  rows: readonly T[],
+  { tenantId, id }: { tenantId: string; id: unknown },
+) {
+  const index = rows.findIndex((row) => row.tenantId === tenantId && row.id === id);
+  return { index, row: found(rows[index]) };
+}
+
+const statusSources: Record<
+  MaintenanceTicketStatusInput["status"],
+  readonly MaintenanceTicketStatus[]
+> = {
+  assigned: ["open", "assigned", "in_progress", "on_hold"],
+  in_progress: ["assigned", "on_hold"],
+  on_hold: ["in_progress"],
+  resolved: ["in_progress", "on_hold"],
+  closed: ["resolved"],
+};
+
+export function validMaintenanceTransition(
+  current: MaintenanceTicketStatus,
+  next: MaintenanceTicketStatusInput["status"],
+) {
+  return statusSources[next].includes(current);
+}
+
+/** Checks half-open intervals in UTC and the room institution's timetable. */
+export function requireFreeFacilityRoom(
+  tenantId: string,
+  { roomId, startsAt, endsAt }: Pick<FacilityBookingInput, "roomId" | "startsAt" | "endsAt">,
+) {
+  const booked = ofTenant(mockDb.facilityBookings, tenantId).some(
+    (booking) =>
+      booking.roomId === roomId &&
+      booking.status === "confirmed" &&
+      compareFacilityInstants(startsAt, booking.endsAt) < 0 &&
+      compareFacilityInstants(booking.startsAt, endsAt) < 0,
+  );
+  if (booked) throw new ApiFailure("conflict");
+
+  const slots = ofTenant(mockDb.timetableSlots, tenantId).filter((slot) => slot.roomId === roomId);
+  if (!slots.length) return;
+  const room = found(ofTenant(mockDb.rooms, tenantId).find(({ id }) => id === roomId));
+  const institution = found(
+    ofTenant(mockDb.institutions, tenantId).find(({ id }) => id === room.institutionId),
+  );
+  const local = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: institution.locale.timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const minuteMs = 60_000;
+  const floorMinute = (time: string) => Math.floor(Date.parse(time) / minuteMs) * minuteMs;
+  const lastMinute = floorMinute(endsAt);
+  const stop =
+    compareFacilityInstants(new Date(lastMinute).toISOString(), endsAt) < 0
+      ? lastMinute + minuteMs
+      : lastMinute;
+  let day = "";
+  let daySlots: typeof slots = [];
+  // Timetable boundaries have minute precision. Walking the covered UTC minutes also includes both
+  // copies of a repeated local hour and skips nonexistent local time at spring-forward.
+  for (let minute = floorMinute(startsAt); minute < stop; minute += minuteMs) {
+    const stamp = local.format(minute);
+    const localDay = stamp.slice(0, 10);
+    if (localDay !== day) {
+      day = localDay;
+      const weekday = new Date(`${day}T00:00:00Z`).getUTCDay() || 7;
+      daySlots = slots.filter(
+        (slot) =>
+          slot.weekday === weekday &&
+          slot.effectiveFrom <= day &&
+          (slot.effectiveTo === null || day <= slot.effectiveTo),
+      );
+    }
+    const time = stamp.slice(-5);
+    if (daySlots.some(({ start, end }) => start <= time && time < end)) {
+      throw new ApiFailure("conflict");
+    }
+  }
 }
 
 export const m59Handlers = [
