@@ -257,7 +257,7 @@ def upgrade() -> None:
         sa.CheckConstraint(
             "CASE WHEN jsonb_typeof(reasons) = 'array' THEN jsonb_array_length(reasons) BETWEEN 1 AND 10 AND NOT "
             'jsonb_path_exists(reasons, \'$[*] ? (@.type() != "string" || !(@ like_regex "^.{0,249}.{1,251}$" flag '
-            '"s"))\') ELSE false END',
+            '"s") || !(@ like_regex "[^[:space:]]"))\') ELSE false END',
             name=op.f("ck_appraisal_ai_suggestions_reasons_valid"),
         ),
         sa.CheckConstraint("ai_generated", name=op.f("ck_appraisal_ai_suggestions_ai_generated_valid")),

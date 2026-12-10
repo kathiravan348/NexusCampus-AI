@@ -27,7 +27,8 @@ async def _owned_id(auth: Authorized, employment: bool) -> str | None:
     staff = await own_staff(auth)
     if not employment or staff is None:
         return staff
-    return await auth.ctx.db.scalar(select(StaffEmployment.id).where(StaffEmployment.staff_profile_id == staff))
+    owned = select(StaffEmployment.id).where(StaffEmployment.staff_profile_id == staff)
+    return await auth.ctx.db.scalar(owned.order_by(StaffEmployment.id).limit(1))
 
 
 async def staff_scope(

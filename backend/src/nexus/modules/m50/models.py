@@ -223,7 +223,7 @@ class AppraisalAiSuggestion(AppraisalRow, Base):
         CheckConstraint(
             "CASE WHEN jsonb_typeof(reasons) = 'array' THEN jsonb_array_length(reasons) BETWEEN 1 AND 10 "
             'AND NOT jsonb_path_exists(reasons, \'$[*] ? (@.type() != "string" || '
-            '!(@ like_regex "^.{0,249}.{1,251}$" flag "s"))\') ELSE false END',
+            '!(@ like_regex "^.{0,249}.{1,251}$" flag "s") || !(@ like_regex "[^[:space:]]"))\') ELSE false END',
             name="reasons_valid",
         ),
         CheckConstraint("decision IN ('pending', 'accepted', 'edited', 'rejected')", name="decision_valid"),

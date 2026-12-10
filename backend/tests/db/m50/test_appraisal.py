@@ -263,6 +263,7 @@ def test_forced_rls_and_constraints(test_db: DbUrls, appraisal: Engine) -> None:
                 "appraisal_review_id = 'm50-review-arjun'",
                 "ai_generated = false",
                 "reasons = '[]'",
+                "reasons = '[\"   \"]'",
                 "reasons = (SELECT jsonb_agg('Reason'::text) FROM generate_series(1, 11))",
                 "text = 'plaintext'",
                 "decision = 'accepted', decided_at = now()",
