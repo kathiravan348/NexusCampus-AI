@@ -1144,7 +1144,7 @@ An invalid body returns `422` with field paths and fixed messages. An unknown te
 
 Each successful write records `m45.credential.issued`, `m45.credential.revoked` or `m45.credential.shared` with IDs only. The private key stays in OpenBao and the signature stays in the credential database. The authorized `IssuedCredential` response includes the verification code.
 
-## HR & recruitment (M47) — mock (NEX-368, NEX-415, NEX-416, NEX-417, NEX-418)
+## HR & recruitment (M47) — mock (NEX-368, NEX-415, NEX-416, NEX-417, NEX-418); staff records real backend (NEX-439)
 
 Paths are relative to `/api/v1`. Every route requires an enabled M47 entitlement and is limited to institution owners and administrators in the prototype (`m47.staff.read` for staff, onboarding and positions; `m47.staff.manage` for onboarding task completion, position status and employment status writes; `m47.recruitment.read` for recruitment reads; `m47.recruitment.manage` for job post, applicant, offer and interview writes; `m47.screening.decide` for human CV screening decisions). Lists accept `page` and `pageSize`. Writes are online only (L1) and require an `Idempotency-Key` header.
 
@@ -1170,6 +1170,16 @@ Paths are relative to `/api/v1`. Every route requires an enabled M47 entitlement
 | `POST /cv-screening-suggestions/:id/decision` | `m47.screening.decide` + active staff profile | `Idempotency-Key`, body `CvScreeningDecisionInput` (`{ decision }`: `accepted` or `overridden`) → `200 CvScreeningSuggestion` (`pending` only; records the caller's staff profile and time, never changes the applicant's stage, A-4). |
 | `POST /offers/:id/send` | `m47.recruitment.manage` | `Idempotency-Key`, no body → `200 Offer` (`draft` → `sent`, sets `sentAt`). |
 | `POST /offers/:id/response` | `m47.recruitment.manage` | `Idempotency-Key`, body `OfferResponseInput` (`{ status }`: `accepted` or `declined`) → `200 Offer` (`sent` only, sets `respondedAt`). |
+
+**Real backend (NEX-439) and mock:** `GET /positions`, `GET /staff-employments`, `GET /staff-employments/:id`,
+`GET /onboarding-tasks` and the three staff writes (`onboarding-tasks/:id/done`, `positions/:id/status`,
+`staff-employments/:id/status`) are served by the real backend with the same shapes, order of checks and errors:
+`400` without `Idempotency-Key` (path `Idempotency-Key`), `422` with field paths only (`body` for a non-object body or an
+unknown key), `404` for another tenant's ID (also as the `staffEmploymentId` filter), `409` for a move the status does
+not allow, `403` without the permission, without the caller's own active staff profile (task completion), or with M47
+switched off (`module_disabled`). The same key and body replays the first result once. Each write is audited
+(`m47.onboardingTask.completed`, `m47.position.statusChanged`, `m47.staffEmployment.statusChanged`) with field names
+only. Recruitment routes stay mock until NEX-440.
 | `POST /offers/:id/withdraw` | `m47.recruitment.manage` | `Idempotency-Key`, no body → `200 Offer` (`sent` only → `withdrawn`). |
 | `POST /interviews/:id/outcome` | `m47.recruitment.manage` | `Idempotency-Key`, body `InterviewOutcomeInput` (`{ status, scores, recommendation }`; `done`, `cancelled` or `no_show`; `recommendation` required iff `done`; `scores` empty unless `done` and every scorer on the panel) → `200 Interview` (`scheduled` only). |
 

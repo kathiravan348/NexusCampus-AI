@@ -4732,6 +4732,330 @@
       "moduleId": "M91",
       "sensitive": false,
       "descriptionKey": "m91.permission.portfolioRead"
+    },
+    {
+      "code": "m47.staff.read",
+      "moduleId": "M47",
+      "sensitive": true,
+      "descriptionKey": "m47.permission.staffRead"
+    },
+    {
+      "code": "m47.staff.manage",
+      "moduleId": "M47",
+      "sensitive": true,
+      "descriptionKey": "m47.permission.staffManage"
+    },
+    {
+      "code": "m47.recruitment.read",
+      "moduleId": "M47",
+      "sensitive": true,
+      "descriptionKey": "m47.permission.recruitmentRead"
+    },
+    {
+      "code": "m47.recruitment.manage",
+      "moduleId": "M47",
+      "sensitive": true,
+      "descriptionKey": "m47.permission.recruitmentManage"
+    },
+    {
+      "code": "m47.screening.decide",
+      "moduleId": "M47",
+      "sensitive": true,
+      "descriptionKey": "m47.permission.screeningDecide"
+    },
+    {
+      "code": "m48.payroll.read",
+      "moduleId": "M48",
+      "sensitive": true,
+      "descriptionKey": "m48.permission.payrollRead"
+    },
+    {
+      "code": "m48.payroll.run",
+      "moduleId": "M48",
+      "sensitive": true,
+      "descriptionKey": "m48.permission.payrollRun"
+    },
+    {
+      "code": "m48.payslip.read",
+      "moduleId": "M48",
+      "sensitive": true,
+      "descriptionKey": "m48.permission.payslipRead"
+    },
+    {
+      "code": "m48.filing.manage",
+      "moduleId": "M48",
+      "sensitive": true,
+      "descriptionKey": "m48.permission.filingManage"
+    },
+    {
+      "code": "m49.attendance.read",
+      "moduleId": "M49",
+      "sensitive": false,
+      "descriptionKey": "m49.permission.attendanceRead"
+    },
+    {
+      "code": "m49.attendance.clock",
+      "moduleId": "M49",
+      "sensitive": false,
+      "descriptionKey": "m49.permission.attendanceClock"
+    },
+    {
+      "code": "m49.leave.request",
+      "moduleId": "M49",
+      "sensitive": true,
+      "descriptionKey": "m49.permission.leaveRequest"
+    },
+    {
+      "code": "m49.leave.approve",
+      "moduleId": "M49",
+      "sensitive": true,
+      "descriptionKey": "m49.permission.leaveApprove"
+    },
+    {
+      "code": "m49.policy.manage",
+      "moduleId": "M49",
+      "sensitive": false,
+      "descriptionKey": "m49.permission.policyManage"
+    },
+    {
+      "code": "m50.appraisal.read",
+      "moduleId": "M50",
+      "sensitive": true,
+      "descriptionKey": "m50.permission.appraisalRead"
+    },
+    {
+      "code": "m50.appraisal.manage",
+      "moduleId": "M50",
+      "sensitive": true,
+      "descriptionKey": "m50.permission.appraisalManage"
+    },
+    {
+      "code": "m50.observation.record",
+      "moduleId": "M50",
+      "sensitive": true,
+      "descriptionKey": "m50.permission.observationRecord"
+    },
+    {
+      "code": "m50.pd.read",
+      "moduleId": "M50",
+      "sensitive": false,
+      "descriptionKey": "m50.permission.pdRead"
+    },
+    {
+      "code": "m51.cover.read",
+      "moduleId": "M51",
+      "sensitive": false,
+      "descriptionKey": "m51.permission.coverRead"
+    },
+    {
+      "code": "m51.cover.manage",
+      "moduleId": "M51",
+      "sensitive": false,
+      "descriptionKey": "m51.permission.coverManage"
+    },
+    {
+      "code": "m57.inventory.read",
+      "moduleId": "M57",
+      "sensitive": false,
+      "descriptionKey": "m57.permission.inventoryRead"
+    },
+    {
+      "code": "m57.inventory.manage",
+      "moduleId": "M57",
+      "sensitive": false,
+      "descriptionKey": "m57.permission.inventoryManage"
+    },
+    {
+      "code": "m57.stockcount.record",
+      "moduleId": "M57",
+      "sensitive": false,
+      "descriptionKey": "m57.permission.stockcountRecord"
+    },
+    {
+      "code": "m58.procurement.read",
+      "moduleId": "M58",
+      "sensitive": false,
+      "descriptionKey": "m58.permission.procurementRead"
+    },
+    {
+      "code": "m58.requisition.create",
+      "moduleId": "M58",
+      "sensitive": false,
+      "descriptionKey": "m58.permission.requisitionCreate"
+    },
+    {
+      "code": "m58.procurement.manage",
+      "moduleId": "M58",
+      "sensitive": false,
+      "descriptionKey": "m58.permission.procurementManage"
+    },
+    {
+      "code": "m58.invoice.match",
+      "moduleId": "M58",
+      "sensitive": false,
+      "descriptionKey": "m58.permission.invoiceMatch"
+    },
+    {
+      "code": "m59.booking.read",
+      "moduleId": "M59",
+      "sensitive": false,
+      "descriptionKey": "m59.permission.bookingRead"
+    },
+    {
+      "code": "m59.booking.create",
+      "moduleId": "M59",
+      "sensitive": false,
+      "descriptionKey": "m59.permission.bookingCreate"
+    },
+    {
+      "code": "m59.ticket.create",
+      "moduleId": "M59",
+      "sensitive": false,
+      "descriptionKey": "m59.permission.ticketCreate"
+    },
+    {
+      "code": "m59.facility.manage",
+      "moduleId": "M59",
+      "sensitive": false,
+      "descriptionKey": "m59.permission.facilityManage"
+    },
+    {
+      "code": "m63.ticket.read",
+      "moduleId": "M63",
+      "sensitive": true,
+      "descriptionKey": "m63.permission.ticketRead"
+    },
+    {
+      "code": "m63.ticket.create",
+      "moduleId": "M63",
+      "sensitive": true,
+      "descriptionKey": "m63.permission.ticketCreate"
+    },
+    {
+      "code": "m63.ticket.manage",
+      "moduleId": "M63",
+      "sensitive": true,
+      "descriptionKey": "m63.permission.ticketManage"
+    },
+    {
+      "code": "m71.research.read",
+      "moduleId": "M71",
+      "sensitive": false,
+      "descriptionKey": "m71.permission.researchRead"
+    },
+    {
+      "code": "m71.research.manage",
+      "moduleId": "M71",
+      "sensitive": false,
+      "descriptionKey": "m71.permission.researchManage"
+    },
+    {
+      "code": "m71.ethics.decide",
+      "moduleId": "M71",
+      "sensitive": false,
+      "descriptionKey": "m71.permission.ethicsDecide"
+    },
+    {
+      "code": "m72.accreditation.read",
+      "moduleId": "M72",
+      "sensitive": false,
+      "descriptionKey": "m72.permission.accreditationRead"
+    },
+    {
+      "code": "m72.accreditation.manage",
+      "moduleId": "M72",
+      "sensitive": false,
+      "descriptionKey": "m72.permission.accreditationManage"
+    },
+    {
+      "code": "m87.aid.read",
+      "moduleId": "M87",
+      "sensitive": true,
+      "descriptionKey": "m87.permission.aidRead"
+    },
+    {
+      "code": "m87.application.submit",
+      "moduleId": "M87",
+      "sensitive": true,
+      "descriptionKey": "m87.permission.applicationSubmit"
+    },
+    {
+      "code": "m87.aid.manage",
+      "moduleId": "M87",
+      "sensitive": true,
+      "descriptionKey": "m87.permission.aidManage"
+    },
+    {
+      "code": "m88.archive.read",
+      "moduleId": "M88",
+      "sensitive": true,
+      "descriptionKey": "m88.permission.archiveRead"
+    },
+    {
+      "code": "m88.archive.manage",
+      "moduleId": "M88",
+      "sensitive": true,
+      "descriptionKey": "m88.permission.archiveManage"
+    },
+    {
+      "code": "m88.return.manage",
+      "moduleId": "M88",
+      "sensitive": false,
+      "descriptionKey": "m88.permission.returnManage"
+    },
+    {
+      "code": "m89.lab.read",
+      "moduleId": "M89",
+      "sensitive": false,
+      "descriptionKey": "m89.permission.labRead"
+    },
+    {
+      "code": "m89.lab.record",
+      "moduleId": "M89",
+      "sensitive": false,
+      "descriptionKey": "m89.permission.labRecord"
+    },
+    {
+      "code": "m89.signoff.record",
+      "moduleId": "M89",
+      "sensitive": false,
+      "descriptionKey": "m89.permission.signoffRecord"
+    },
+    {
+      "code": "m89.lab.manage",
+      "moduleId": "M89",
+      "sensitive": false,
+      "descriptionKey": "m89.permission.labManage"
+    },
+    {
+      "code": "m90.governance.read",
+      "moduleId": "M90",
+      "sensitive": false,
+      "descriptionKey": "m90.permission.governanceRead"
+    },
+    {
+      "code": "m90.governance.manage",
+      "moduleId": "M90",
+      "sensitive": false,
+      "descriptionKey": "m90.permission.governanceManage"
+    },
+    {
+      "code": "m90.policy.read",
+      "moduleId": "M90",
+      "sensitive": false,
+      "descriptionKey": "m90.permission.policyRead"
+    },
+    {
+      "code": "m90.policy.acknowledge",
+      "moduleId": "M90",
+      "sensitive": false,
+      "descriptionKey": "m90.permission.policyAcknowledge"
+    },
+    {
+      "code": "m90.policy.manage",
+      "moduleId": "M90",
+      "sensitive": false,
+      "descriptionKey": "m90.permission.policyManage"
     }
   ],
   "roles": [
@@ -4858,7 +5182,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -4989,7 +5367,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5060,7 +5492,32 @@
         "m46.risk.read",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m48.payslip.read",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m50.appraisal.read",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m57.inventory.read",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m71.research.read",
+        "m72.accreditation.read",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m90.governance.read",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -5090,7 +5547,11 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -5119,7 +5580,13 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m59.booking.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "own"
@@ -5250,7 +5717,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5381,7 +5902,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5452,7 +6027,32 @@
         "m46.risk.read",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m48.payslip.read",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m50.appraisal.read",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m57.inventory.read",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m71.research.read",
+        "m72.accreditation.read",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m90.governance.read",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -5482,7 +6082,11 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -5511,7 +6115,13 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m59.booking.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "own"
@@ -5642,7 +6252,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5773,7 +6437,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5844,7 +6562,32 @@
         "m46.risk.read",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m48.payslip.read",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m50.appraisal.read",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m57.inventory.read",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m71.research.read",
+        "m72.accreditation.read",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m90.governance.read",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -5874,7 +6617,11 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -5903,7 +6650,13 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m59.booking.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6034,7 +6787,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6165,7 +6972,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6236,7 +7097,32 @@
         "m46.risk.read",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m48.payslip.read",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m50.appraisal.read",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m57.inventory.read",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m71.research.read",
+        "m72.accreditation.read",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m90.governance.read",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -6266,7 +7152,11 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6295,7 +7185,13 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m59.booking.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6426,7 +7322,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6557,7 +7507,61 @@
         "m46.intervention.manage",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m47.staff.read",
+        "m47.staff.manage",
+        "m47.recruitment.read",
+        "m47.recruitment.manage",
+        "m47.screening.decide",
+        "m48.payroll.read",
+        "m48.payroll.run",
+        "m48.payslip.read",
+        "m48.filing.manage",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m49.leave.approve",
+        "m49.policy.manage",
+        "m50.appraisal.read",
+        "m50.appraisal.manage",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m51.cover.manage",
+        "m57.inventory.read",
+        "m57.inventory.manage",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m58.procurement.manage",
+        "m58.invoice.match",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m59.facility.manage",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m63.ticket.manage",
+        "m71.research.read",
+        "m71.research.manage",
+        "m71.ethics.decide",
+        "m72.accreditation.read",
+        "m72.accreditation.manage",
+        "m87.aid.read",
+        "m87.application.submit",
+        "m87.aid.manage",
+        "m88.archive.read",
+        "m88.archive.manage",
+        "m88.return.manage",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m89.lab.manage",
+        "m90.governance.read",
+        "m90.governance.manage",
+        "m90.policy.read",
+        "m90.policy.acknowledge",
+        "m90.policy.manage"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6628,7 +7632,32 @@
         "m46.risk.read",
         "m91.media.read",
         "m91.media.manage",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m48.payslip.read",
+        "m49.attendance.read",
+        "m49.attendance.clock",
+        "m49.leave.request",
+        "m50.appraisal.read",
+        "m50.observation.record",
+        "m50.pd.read",
+        "m51.cover.read",
+        "m57.inventory.read",
+        "m57.stockcount.record",
+        "m58.procurement.read",
+        "m58.requisition.create",
+        "m59.booking.read",
+        "m59.booking.create",
+        "m59.ticket.create",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m71.research.read",
+        "m72.accreditation.read",
+        "m89.lab.read",
+        "m89.lab.record",
+        "m89.signoff.record",
+        "m90.governance.read",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -6658,7 +7687,11 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6687,7 +7720,13 @@
         "m39.library.read",
         "m44.survey.read",
         "m45.credential.read",
-        "m91.portfolio.read"
+        "m91.portfolio.read",
+        "m59.booking.read",
+        "m63.ticket.read",
+        "m63.ticket.create",
+        "m87.application.submit",
+        "m90.policy.read",
+        "m90.policy.acknowledge"
       ],
       "allowedScopeKinds": [
         "own"
@@ -8761,6 +9800,384 @@
     {
       "tenantId": "ten-hm",
       "moduleId": "M91",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M47",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M48",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M49",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M50",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M57",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M58",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M59",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M63",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M88",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M47",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M48",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M49",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M50",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M57",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M58",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M59",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M63",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M88",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M87",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M90",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M47",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M48",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M49",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M50",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M57",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M58",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M59",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M63",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M88",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M51",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M71",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M72",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M87",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M89",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M90",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M47",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M48",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M49",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M50",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M57",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M58",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M59",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M63",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M88",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M87",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M47",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M48",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M49",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M50",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M57",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M58",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M59",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M63",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M88",
       "enabled": true,
       "source": "plan",
       "expiresAt": null
