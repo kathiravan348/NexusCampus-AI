@@ -23,7 +23,7 @@ export function ReceiptForm({
   const stores = useInventoryStores();
   const record = useRecordGoodsReceipt();
   const { online, busy, error, setError, save } = useProcurementWrite();
-  const [open, setOpen] = useState(false);
+  const [editableLines, setEditableLines] = useState<ReadonlySet<number> | null>(null);
   const [invalid, setInvalid] = useState<string | null>(null);
   const activeStores = readFailed(stores)
     ? []
@@ -44,13 +44,13 @@ export function ReceiptForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!open || !canRecord) return;
+    if (!editableLines || !canRecord) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const storeId = formField(data, "storeId");
     const receivedAt = practicalTimeAsUtc(formField(data, "receivedAt"), timeZone);
     const entries = lines
-      .filter(({ outstanding }) => outstanding > 0)
+      .filter(({ lineNo }) => editableLines.has(lineNo))
       .map(({ lineNo, outstanding }) => ({
         lineNo,
         outstanding,
@@ -97,7 +97,7 @@ export function ReceiptForm({
     setInvalid(null);
     void save(async () => {
       await record.mutateAsync(parsed.data);
-      setOpen(false);
+      setEditableLines(null);
     });
   }
 
@@ -110,12 +110,18 @@ export function ReceiptForm({
         className="[&>div:first-child>button]:min-h-14 [&>div:first-child>button]:min-w-14"
         title={t("m58.receiptAction.record")}
         description={t("m58.receiptAction.stockNote")}
-        open={open}
+        open={editableLines !== null}
         onOpenChange={(next) => {
           if (busy) return;
           setInvalid(null);
           setError(null);
-          setOpen(next);
+          setEditableLines(
+            next
+              ? new Set(
+                  lines.filter(({ outstanding }) => outstanding > 0).map(({ lineNo }) => lineNo),
+                )
+              : null,
+          );
         }}
         trigger={
           canRecord && (
@@ -156,7 +162,7 @@ export function ReceiptForm({
           {lines.map(({ lineNo, description, outstanding }) => (
             <fieldset
               key={lineNo}
-              disabled={disabled || outstanding === 0}
+              disabled={disabled || !editableLines?.has(lineNo)}
               className="min-w-0 space-y-2 rounded-md border border-border-default p-3"
             >
               <legend className="max-w-full break-words text-body-sm font-semibold">
@@ -167,7 +173,7 @@ export function ReceiptForm({
                   quantity: formatNumber(outstanding, safeLocale),
                 })}
               </p>
-              {outstanding > 0 && (
+              {editableLines?.has(lineNo) && (
                 <>
                   <Input
                     name={`${lineNo}-receivedQuantity`}

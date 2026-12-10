@@ -62,14 +62,13 @@ export function RaiseOrderAction({
       }),
   );
   if (eligible.length === 0) return null;
-  const quoteId = eligible.length === 1 ? eligible[0]?.id : selectedId;
-  const canConfirm = eligible.some(({ id }) => id === quoteId);
+  const confirmedQuote = eligible.find(({ id }) => id === selectedId);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canConfirm || !quoteId || !open) return;
+    if (!confirmedQuote || !open) return;
     void save(async () => {
-      const order = await raise.mutateAsync({ requisitionId, vendorQuoteId: quoteId });
+      const order = await raise.mutateAsync({ requisitionId, vendorQuoteId: confirmedQuote.id });
       setOpen(false);
       onRaised(order);
     });
@@ -83,7 +82,7 @@ export function RaiseOrderAction({
         open={open}
         onOpenChange={(next) => {
           if (busy) return;
-          setSelectedId("");
+          setSelectedId(next && eligible.length === 1 ? (eligible[0]?.id ?? "") : "");
           setError(null);
           setOpen(next);
         }}
@@ -94,15 +93,15 @@ export function RaiseOrderAction({
         }
       >
         <form onSubmit={submit} className="space-y-3">
-          {eligible.length === 1 && quoteId ? (
+          {eligible.length === 1 && confirmedQuote ? (
             <p className="break-words text-body-sm">
-              {t("m58.orderAction.quote")} {quoteLabel(quoteId)}
+              {t("m58.orderAction.quote")} {quoteLabel(confirmedQuote.id)}
             </p>
           ) : (
             <Select
               className="min-h-14"
               label={t("m58.orderAction.quote")}
-              value={selectedId}
+              value={confirmedQuote?.id ?? ""}
               onChange={(event) => setSelectedId(event.target.value)}
               options={[
                 { value: "", label: t("common.selectOption") },
@@ -118,7 +117,7 @@ export function RaiseOrderAction({
               {t(error)}
             </p>
           )}
-          <Button type="submit" className="min-h-14" disabled={!online || busy || !canConfirm}>
+          <Button type="submit" className="min-h-14" disabled={!online || busy || !confirmedQuote}>
             {t("m58.action.confirm")}
           </Button>
         </form>

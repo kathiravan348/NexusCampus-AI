@@ -120,7 +120,7 @@ export function ProcurementPage() {
       )}
       <Tabs
         ariaLabel={t("m58.page.tabs")}
-        className="[&_[role=tab]]:min-h-11 [&_[role=tab]]:min-w-11"
+        className="[&_[role=tab]]:min-h-14 [&_[role=tab]]:min-w-14"
         dir={getDirection(locale)}
         value={activeTab}
         onValueChange={(value) => {
