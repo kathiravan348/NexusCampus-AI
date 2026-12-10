@@ -104,10 +104,10 @@
 | NEX-435 | M58 requisition writes (mocks + services): requisitions (raise, submit, cancel, approve, reject), vendor quotes, AI comparison decision — D173 rule 1; orders split to NEX-462 (D168) | B | done | Codex | 433 |
 | NEX-462 | M58 order writes (mocks + services): purchase orders (raise, issue, cancel), goods receipts (M57 receipt movements), vendor invoices and 3-way match, invoice decision — split from NEX-435 (D168) | B | done | Codex | 435 |
 | NEX-436 | M58 requisition write controls (raise, submit, cancel, decide, quotes, AI comparison decision) in the Procurement & vendors screens, i18n, guides — split from NEX-435 (D168); orders and invoices split to NEX-463 | C | done | Codex | 462, 434 |
-| NEX-463 | M58 order and invoice write controls (raise order from a chosen quote, issue, cancel, goods receipt, invoice record and decision), i18n, guides — split from NEX-436 (D168), dep on 436 (same files, i18n, guides) | C | draft | — | 436 |
+| NEX-463 | M58 order and invoice write controls (raise order from a chosen quote, issue, cancel, goods receipt, invoice record and decision), i18n, guides — split from NEX-436 (D168), dep on 436 (same files, i18n, guides) | C | planned | → Codex | 436 |
 | NEX-437 | M59 writes (mocks + services): bookings (clash check, approve, cancel), maintenance tickets (raise L2, assign, status), AI triage decision — D173 rule 1 | B | done | Codex | 462 |
 | NEX-438 | M59 write controls in the Facilities & bookings screens, i18n, guides — split from NEX-437 (D168), dep on 463 (same i18n, guides) | C | draft | — | 437, 463 |
-| NEX-439 | Build: Stage 5 access goes real + DB + API for M47 staff records (positions, employment, onboarding) — migrations from `0072` | D | draft | — | 387 |
+| NEX-439 | Build: Stage 5 access goes real + DB + API for M47 staff records (positions, employment, onboarding) — migrations `0072`, `0073`; no file overlap with NEX-463 | D | planned | → Codex | 387 |
 | NEX-440 | Build: DB + API for M47 recruitment: job posts, applicants (retain-until), CV screening decisions (a person decides), interviews (sealed notes), offers | D | draft | — | 439 |
 | NEX-441 | Build: DB + API for M49 shifts, clock events (L2), attendance days, leave types, policies, balances, requests (sensitive reasons sealed, `field_health`) | D | draft | — | 440 |
 | NEX-442 | Build: DB + API for M48 rule packs, salary structures, pay runs, payslips (own only for staff) | D | draft | — | 441 |
