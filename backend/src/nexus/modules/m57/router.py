@@ -8,7 +8,14 @@ from sqlalchemy import select
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import forbidden, read_page
-from nexus.modules.m57 import service
+from nexus.modules.m57 import audit_service, service
+from nexus.modules.m57.audit_schemas import (
+    AssetAuditLineOut,
+    AssetAuditOut,
+    StockCountLineOut,
+    StockCountOut,
+    StockReorderSuggestionOut,
+)
 from nexus.modules.m57.models import Asset, InventoryStore, StockItem, StockMovement
 from nexus.modules.m57.schemas import (
     AssetDepreciationOut,
@@ -35,6 +42,8 @@ Paging = Annotated[PageQuery, Depends(page_query)]
 StoreFilter = Annotated[str | None, Query(alias="storeId")]
 ItemFilter = Annotated[str | None, Query(alias="stockItemId")]
 AssetFilter = Annotated[str | None, Query(alias="assetId")]
+CountFilter = Annotated[str | None, Query(alias="stockCountId")]
+AuditFilter = Annotated[str | None, Query(alias="assetAuditId")]
 
 
 @router.get("/inventory-stores")
@@ -77,3 +86,30 @@ async def asset(auth: Read, asset_id: str) -> AssetOut:
 @router.get("/asset-depreciations")
 async def depreciations(auth: Manage, page: Paging, asset_id: AssetFilter = None) -> Page[AssetDepreciationOut]:
     return await service.depreciations(auth, page, await service.require_filter(auth, Asset, asset_id))
+
+
+@router.get("/stock-counts")
+async def stock_counts(auth: Read, page: Paging, store_id: StoreFilter = None) -> Page[StockCountOut]:
+    return await audit_service.counts(auth, page, store_id)
+
+
+@router.get("/stock-count-lines")
+async def stock_count_lines(auth: Read, page: Paging, stock_count_id: CountFilter = None) -> Page[StockCountLineOut]:
+    return await audit_service.count_lines(auth, page, stock_count_id)
+
+
+@router.get("/asset-audits")
+async def asset_audits(auth: Read, page: Paging) -> Page[AssetAuditOut]:
+    return await audit_service.audits(auth, page)
+
+
+@router.get("/asset-audit-lines")
+async def asset_audit_lines(auth: Read, page: Paging, asset_audit_id: AuditFilter = None) -> Page[AssetAuditLineOut]:
+    return await audit_service.audit_lines(auth, page, asset_audit_id)
+
+
+@router.get("/stock-reorder-suggestions")
+async def stock_reorder_suggestions(
+    auth: Manage, page: Paging, store_id: StoreFilter = None
+) -> Page[StockReorderSuggestionOut]:
+    return await audit_service.reorder_suggestions(auth, page, store_id)

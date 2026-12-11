@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-10 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), M57 inventory (NEX-446), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0080_inventory`, Nexus Control
+> State as of: 2026-12-11 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), M57 inventory (NEX-446, NEX-469), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0081_inventory_audits`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -956,6 +956,20 @@ assets for the future write routes. Codes, SKUs, tags and movement client IDs ar
 
 The API computes straight-line depreciation using whole months as of the institution date or earlier disposal date.
 It caps the month count at the useful life and rounds half up in minor units (D180).
+
+### Stock counts, asset audits and reorder suggestions (M57 — `0081_inventory_audits`)
+
+All five tables use forced `tenant_isolation` row-level security and tenant-bound references. The `nexus_app`
+role has SELECT on all five. It has INSERT and UPDATE on counts, INSERT on count lines and UPDATE on reorder
+suggestions for the future write routes.
+
+| Table | Columns and rules |
+|---|---|
+| `stock_counts` | Store, scheduled date, status, workflow timestamps and staff profile references. Submission and approval fields are required at the corresponding stages, the approver must differ from the submitter, and workflow timestamps are chronological. |
+| `stock_count_lines` | Append-only count and item pair, tenant-unique replay UUID, expected and counted quantities, variance, note, recorder and timestamps. Each item has one line per count. Variance is counted minus expected and requires a note when nonzero. |
+| `asset_audits` | Institution, status, start and close dates, and timestamps. A closed audit has a close date on or after its start date. |
+| `asset_audit_lines` | One line per audit and asset, with result, moved location, note, opaque photo file ID, checker and check time. A moved asset requires a location. A missing or damaged asset requires a note. |
+| `stock_reorder_suggestions` | Store, item, suggested quantity, creation time and one to five trimmed reasons checked by `m57_reasons_ok(text[])`. A human decision records a decider and timestamp, and an edited decision also records a quantity. |
 
 ## Demo data
 
