@@ -127,8 +127,10 @@
 | NEX-474 | Docs: split `API.md` and `DATABASE.md` into one file per module in group folders; the two become indexes (D183) | D | done | Codex | 471 |
 | NEX-472 | Build: M58 requisition writes on the real backend (raise, submit, cancel, decide, vendor quotes, AI comparison decision) — split from NEX-447 (D181) | D | done | Codex | 471, 474 |
 | NEX-473 | Build: M58 order writes on the real backend (raise from a quote, issue, cancel, goods receipts as M57 receipt movements, invoices, 3-way match, invoice decision) — split from NEX-447 (D181) | D | done | Codex | 472 |
-| NEX-448 | Build: DB + API for M59 bookings, maintenance tickets (L2), plans, AI triage | D | draft | — | 473, 438 |
-| NEX-449 | Build: DB + API for M89 safety logs, risk checks, calibration, practical sign-off (L2) | D | draft | — | 448 |
+| NEX-448 | Build: DB + read API for M59 bookings, maintenance tickets, plans, AI triages — migration `0084`; writes split to NEX-475 / NEX-476 (D184) | D | planned | → Codex | 473, 438 |
+| NEX-475 | Build: M59 booking writes on the real backend (request with clash and timetable check, decision, cancel) — split from NEX-448 (D184) | D | draft | — | 448 |
+| NEX-476 | Build: M59 maintenance writes on the real backend (ticket raise L2, status moves, AI triage decision) — split from NEX-448 (D184) | D | draft | — | 475 |
+| NEX-449 | Build: DB + API for M89 safety logs, risk checks, calibration, practical sign-off (L2) | D | draft | — | 476 |
 | NEX-450 | Build: DB + API for M63 catalogue, requests (L2), complaints, grievances (anonymous, routed around the named person; text sealed), SLA | D | draft | — | 449 |
 | NEX-451 | Build: DB + API for M87 sponsors, programmes, applications, means tests (notes sealed), awards, renewals, disbursements (M18 credits), sponsor reports | D | draft | — | 450 |
 | NEX-452 | Build: DB + API for M88 statutory return packs, runs, issues, submissions; append-only archive records and versions, legal holds | D | draft | — | 451 |
