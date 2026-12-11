@@ -1,4 +1,4 @@
-"""`GET /api/v1/me`: the signed-in user, their person and role profiles (`docs/guides/API.md`, M02)."""
+"""`GET /api/v1/me`: the signed-in user, their person and role profiles (`docs/guides/api/platform/m02.md`)."""
 
 from typing import Annotated
 

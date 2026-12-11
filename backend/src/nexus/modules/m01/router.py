@@ -1,5 +1,5 @@
 """M01 Institution setup API (NEX-047): same paths, bodies, errors and audit actions as the mock
-(`docs/guides/API.md`).
+(`docs/guides/api/platform/m01.md`).
 
 Reads need the module switched on; writes need `m01.institution.manage`. Every write audits in the same
 transaction. Other tenants' ids answer 404 (RLS makes them invisible).

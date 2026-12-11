@@ -124,7 +124,7 @@
 | NEX-470 | Build: M57 writes on the real backend (stock movements L2, counts and count lines L2, count status with corrections, reorder decisions, asset status) — split from NEX-446 (D180) | D | done | Codex | 469 |
 | NEX-447 | Build: DB + read API for M58 vendors, requisitions, vendor quotes, AI quote comparisons — migration `0082`; orders split to NEX-471, writes to NEX-472 / NEX-473 (D181) | D | done | Codex | 470, 436 |
 | NEX-471 | Build: DB + read API for M58 purchase orders, goods receipts, vendor invoices, three-way matches — migration `0083`; split from NEX-447 (D181); match rows stored at invoice time (D182) | D | done | Codex | 447 |
-| NEX-474 | Docs: split `API.md` and `DATABASE.md` into one file per module in group folders; the two become indexes (D183) | D | planned | → Codex | 471 |
+| NEX-474 | Docs: split `API.md` and `DATABASE.md` into one file per module in group folders; the two become indexes (D183) | D | done | Codex | 471 |
 | NEX-472 | Build: M58 requisition writes on the real backend (raise, submit, cancel, decide, vendor quotes, AI comparison decision) — split from NEX-447 (D181) | D | draft | — | 471, 474 |
 | NEX-473 | Build: M58 order writes on the real backend (raise from a quote, issue, cancel, goods receipts as M57 receipt movements, invoices, 3-way match, invoice decision) — split from NEX-447 (D181) | D | draft | — | 472 |
 | NEX-448 | Build: DB + API for M59 bookings, maintenance tickets (L2), plans, AI triage | D | draft | — | 473, 438 |
