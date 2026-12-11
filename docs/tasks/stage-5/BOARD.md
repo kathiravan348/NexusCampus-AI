@@ -128,18 +128,32 @@
 | NEX-472 | Build: M58 requisition writes on the real backend (raise, submit, cancel, decide, vendor quotes, AI comparison decision) — split from NEX-447 (D181) | D | done | Codex | 471, 474 |
 | NEX-473 | Build: M58 order writes on the real backend (raise from a quote, issue, cancel, goods receipts as M57 receipt movements, invoices, 3-way match, invoice decision) — split from NEX-447 (D181) | D | done | Codex | 472 |
 | NEX-448 | Build: DB + read API for M59 bookings, maintenance tickets, plans, AI triages — migration `0084`; writes split to NEX-475 / NEX-476 (D184) | D | planned | → Codex | 473, 438 |
-| NEX-475 | Build: M59 booking writes on the real backend (request with clash and timetable check, decision, cancel) — split from NEX-448 (D184) | D | draft | — | 448 |
-| NEX-476 | Build: M59 maintenance writes on the real backend (ticket raise L2, status moves, AI triage decision) — split from NEX-448 (D184) | D | draft | — | 475 |
-| NEX-449 | Build: DB + API for M89 safety logs, risk checks, calibration, practical sign-off (L2) | D | draft | — | 476 |
-| NEX-450 | Build: DB + API for M63 catalogue, requests (L2), complaints, grievances (anonymous, routed around the named person; text sealed), SLA | D | draft | — | 449 |
-| NEX-451 | Build: DB + API for M87 sponsors, programmes, applications, means tests (notes sealed), awards, renewals, disbursements (M18 credits), sponsor reports | D | draft | — | 450 |
-| NEX-452 | Build: DB + API for M88 statutory return packs, runs, issues, submissions; append-only archive records and versions, legal holds | D | draft | — | 451 |
-| NEX-453 | Build: DB + API for M90 boards, meetings, resolutions, minutes, AI summaries; policies, versions, acknowledgements (L2) | D | draft | — | 452 |
-| NEX-454 | Build: DB + API for M71 research projects, grants, budget lines, publications, ethics | D | draft | — | 453 |
-| NEX-455 | Build: DB + API for M72 frameworks, criteria, evidence links, self-study reports and sections | D | draft | — | 454 |
-| NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures | D | draft | — | 439–445 |
-| NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | draft | — | 456, 446–450 |
-| NEX-458 | Stage 5 demo seed (part 3): M87, M88, M90, M71, M72 rows | D | draft | — | 457, 451–455 |
-| NEX-459 | Stage 5 contract parity: every Stage 5 route, mock vs real | D | draft | — | 458 |
+| NEX-475 | Build: M59 booking writes on the real backend (request with clash and timetable check, decision, cancel) — split from NEX-448 (D184) | D | planned | → Codex | 448 |
+| NEX-476 | Build: M59 maintenance writes on the real backend (ticket raise L2, status moves, AI triage decision) — split from NEX-448 (D184) | D | planned | → Codex | 475 |
+| NEX-449 | Build: DB + read API for M89 lab safety log entries, risk checks, equipment calibrations — migration `0085`; practical sign-off split to NEX-477 / NEX-478 (D185) | D | planned | → Codex | 476 |
+| NEX-477 | Build: DB + read API for M89 practical competencies and log entries; progress computed on read — migration `0086`; split from NEX-449 (D185) | D | planned | → Codex | 449 |
+| NEX-478 | Build: M89 practical writes on the real backend (record L2, sign off L2, reject) — split from NEX-449 (D185) | D | planned | → Codex | 477 |
+| NEX-450 | Build: DB + read API for M63 catalogue, requests, events, AI suggestions (subject, body, event and draft text sealed; named-person hiding) — migration `0087`; writes split to NEX-479 / NEX-480 (D185) | D | planned | → Codex | 478 |
+| NEX-479 | Build: M63 raise and comment writes on the real backend (L2 requests, online grievances, anonymous without trace) — split from NEX-450 (D185) | D | planned | → Codex | 450 |
+| NEX-480 | Build: M63 assign, status and AI suggestion decision writes on the real backend — split from NEX-450 (D185) | D | planned | → Codex | 479 |
+| NEX-451 | Build: DB + read API for M87 sponsors, programmes, applications, means tests (statement and income sealed) — migration `0088`; awards split to NEX-481, writes to NEX-482 (D185) | D | planned | → Codex | 480 |
+| NEX-481 | Build: DB + read API for M87 awards, renewal checks, disbursements, sponsor reports, AI eligibility matches (reasons sealed) — migration `0089`; split from NEX-451 (D185) | D | planned | → Codex | 451 |
+| NEX-482 | Build: M87 writes on the real backend (apply, submit, withdraw, review, decide, AI match decision) — split from NEX-451 (D185) | D | planned | → Codex | 481 |
+| NEX-452 | Build: DB + read API for M88 statutory return packs (global), runs, issues — migration `0090`; archive split to NEX-483, writes to NEX-484 (D185) | D | planned | → Codex | 482 |
+| NEX-483 | Build: DB + read API for M88 archive records and WORM versions (database-enforced) — migration `0091`; split from NEX-452 (D185) | D | planned | → Codex | 452 |
+| NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | planned | → Codex | 483 |
+| NEX-453 | Build: DB + read API for M90 bodies, meetings, resolutions, minutes, AI summaries — migration `0092`; policies split to NEX-485, writes to NEX-486 / NEX-487 (D185) | D | planned | → Codex | 484 |
+| NEX-485 | Build: DB + read API for M90 policies, versions, acknowledgements — migration `0093`; split from NEX-453 (D185) | D | planned | → Codex | 453 |
+| NEX-486 | Build: M90 governance writes on the real backend (meetings, resolutions, minutes approval, AI summary decision) — split from NEX-453 (D185) | D | planned | → Codex | 485 |
+| NEX-487 | Build: M90 policy writes on the real backend (version approval with supersede, acknowledgement L2) — split from NEX-453 (D185) | D | planned | → Codex | 486 |
+| NEX-454 | Build: DB + read API for M71 research projects, grants, budget lines — migration `0094`; outputs split to NEX-488, writes to NEX-489 (D185) | D | planned | → Codex | 487 |
+| NEX-488 | Build: DB + read API for M71 publications and ethics approvals — migration `0095`; split from NEX-454 (D185) | D | planned | → Codex | 454 |
+| NEX-489 | Build: M71 writes on the real backend (projects, grants, ethics submission and decision) — split from NEX-454 (D185) | D | planned | → Codex | 488 |
+| NEX-455 | Build: DB + read API for M72 frameworks (global or tenant), criteria, evidence links, self-study reports — migration `0096`; writes split to NEX-490 (D185) | D | planned | → Codex | 489 |
+| NEX-490 | Build: M72 writes on the real backend (evidence link and review, sections, section review, report status) — split from NEX-455 (D185) | D | planned | → Codex | 455 |
+| NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures — no file overlap with NEX-475–490 (D185) | D | planned | → Codex | 439–445, 464–468 |
+| NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | draft | — | 456, 446–450, 469–471, 477 |
+| NEX-458 | Stage 5 demo seed (part 3): M87, M88, M90, M71, M72 rows | D | draft | — | 457, 451–455, 481, 483, 485, 488 |
+| NEX-459 | Stage 5 contract parity: every Stage 5 route, mock vs real (incl. the D178 / D185 replay differences) | D | draft | — | 458, 475–490 |
 | NEX-460 | Stage 5 screens on real data: route parity and real-mode spec | C | draft | — | 459 |
 | NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 460 |
