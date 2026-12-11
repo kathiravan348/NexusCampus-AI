@@ -87,6 +87,7 @@ from nexus.modules.m83 import keys as m83_keys
 from nexus.modules.m83.grant_auth import GrantSigner
 from nexus.modules.m84 import router as m84
 from nexus.modules.m86 import router as m86
+from nexus.modules.m89 import router as m89
 from nexus.modules.m91 import router as m91
 from nexus.settings import Settings, get_settings
 
@@ -212,6 +213,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m58_order_writes.router)
     app.include_router(m59.router)
     app.include_router(m59_writes.router)
+    app.include_router(m89.router)
     app.include_router(m91.router)
     app.include_router(m86.router)
     app.include_router(m12_public.router)
