@@ -88,3 +88,4 @@ Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_link
 | M57 | Inventory and assets | [m57.md](database/people-ops/m57.md) |
 | M58 | Vendors, requisitions, quotes and quote comparisons / Purchase orders, receipts, invoices and three-way matches | [m58.md](database/people-ops/m58.md) |
 | M59 | Facilities and bookings | [m59.md](database/people-ops/m59.md) |
+| M89 | Labs, workshops and equipment | [m89.md](database/people-ops/m89.md) |
