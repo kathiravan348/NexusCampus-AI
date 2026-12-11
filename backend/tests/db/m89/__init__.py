@@ -1,18 +1,90 @@
 """Laboratory safety test records for two tenants."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from typing import cast
 from uuid import UUID
 
 from sqlalchemy import Connection, Table, text
 
-from nexus.modules.m89.models import EquipmentCalibration, LabRiskCheck, LabSafetyLogEntry
+from nexus.modules.m89.models import (
+    EquipmentCalibration,
+    LabRiskCheck,
+    LabSafetyLogEntry,
+    PracticalCompetency,
+    PracticalLogEntry,
+)
 
 LOGS, RISKS, CALIBRATIONS = TABLES = tuple(
     cast(Table, model.__table__) for model in (LabSafetyLogEntry, LabRiskCheck, EquipmentCalibration)
 )
 NOW = datetime(2026, 12, 11, 9, 0, 0, 1, tzinfo=UTC)
 ITEM = {"key": "ppe_ready", "label": "Protective equipment", "result": "pass"}
+COMPETENCIES = cast(Table, PracticalCompetency.__table__)
+PRACTICAL_ENTRIES = cast(Table, PracticalLogEntry.__table__)
+
+
+def practical_learners(conn: Connection, tenant: str, count: int) -> list[str]:
+    return list(
+        conn.scalars(
+            text("""
+            WITH profiles AS (
+                SELECT *, 'practical-' || tenant_id || '-' || row_number() OVER (ORDER BY id) AS learner_id
+                FROM role_profiles WHERE tenant_id = :tenant AND kind = 'learner' ORDER BY id LIMIT :count
+            )
+            INSERT INTO learners (id, tenant_id, institution_id, campus_id, person_id, role_profile_id,
+                learner_number, status, admission_date, retention_state, custom_fields)
+            SELECT learner_id, tenant_id, institution_id, campus_id, person_id, id,
+                learner_id, 'enrolled', '2026-01-01', 'active', '{}'::jsonb FROM profiles
+            RETURNING id
+            """),
+            {"tenant": f"ten-{tenant}", "count": count},
+        )
+    )
+
+
+def practical_competency(tenant: str, kind: str) -> dict[str, object]:
+    return {
+        "id": f"practical-{tenant}-{kind}",
+        "tenant_id": f"ten-{tenant}",
+        "institution_id": f"ins-{tenant}",
+        "code": f"COMP-{kind.upper()}",
+        "title": "Simulator competency",
+        "kind": kind,
+        "required_signoffs": 2,
+        "required_hours": Decimal("1.1") if kind == "flight" else None,
+        "active": True,
+        "created_at": NOW,
+        "updated_at": NOW,
+    }
+
+
+def practical_entry(
+    tenant: str,
+    learner: str,
+    staff: str,
+    number: int,
+    *,
+    competency: str = "flight",
+    status: str = "submitted",
+    seconds: int = 1890,
+) -> dict[str, object]:
+    return {
+        "id": f"practical-{tenant}-entry-{number}",
+        "tenant_id": f"ten-{tenant}",
+        "client_id": UUID(int=number, version=4),
+        "competency_id": f"practical-{tenant}-{competency}",
+        "learner_id": learner,
+        "started_at": NOW - timedelta(seconds=seconds),
+        "ended_at": NOW,
+        "supervisor_staff_profile_id": staff,
+        "evidence_file_ids": ["file-practical"],
+        "status": status,
+        "decided_at": None if status == "submitted" else NOW,
+        "rejection_note": "Repeat the session" if status == "rejected" else None,
+        "created_at": NOW,
+        "updated_at": NOW,
+    }
 
 
 def seed(conn: Connection, tenant: str, staff_id: str) -> None:
