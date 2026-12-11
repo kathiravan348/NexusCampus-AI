@@ -120,7 +120,7 @@
 | NEX-445 | Build: DB + read API for M51 cover requests, proposals, assignments, fairness rules, loads computed on read (D179) — migration `0079`; writes split to NEX-468 (D168) | D | done | Codex | 467 |
 | NEX-468 | Build: M51 writes on the real backend (accept / override proposals, manual assign, notify, cancel, mark done L2) — split from NEX-445 (D168) | D | done | Codex | 445 |
 | NEX-446 | Build: DB + read API for M57 stores, stock items, movements, levels, assets; depreciation computed on read (D180) — migration `0080`; counts, audits and reorder split to NEX-469, writes to NEX-470 (D168) | D | done | Codex | 468, 434 |
-| NEX-469 | Build: DB + read API for M57 stock counts, count lines, asset audits, audit lines, reorder suggestions — migration `0081`; split from NEX-446 (D180) | D | planned | → Codex | 446 |
+| NEX-469 | Build: DB + read API for M57 stock counts, count lines, asset audits, audit lines, reorder suggestions — migration `0081`; split from NEX-446 (D180) | D | done | Codex | 446 |
 | NEX-470 | Build: M57 writes on the real backend (stock movements L2, counts and count lines L2, count status with corrections, reorder decisions, asset status) — split from NEX-446 (D180) | D | draft | — | 469 |
 | NEX-447 | Build: DB + API for M58 vendors, requisitions, quotes, comparison, purchase orders, receipts, invoices, 3-way match | D | draft | — | 470, 436 |
 | NEX-448 | Build: DB + API for M59 bookings, maintenance tickets (L2), plans, AI triage | D | draft | — | 447, 438 |
