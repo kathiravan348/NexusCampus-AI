@@ -1,10 +1,11 @@
-"""Tenant-owned laboratory safety records from migration 0085."""
+"""Tenant-owned laboratory safety and practical sign-off records."""
 
 from datetime import date, datetime
+from decimal import Decimal
 from uuid import UUID
 
 import sqlalchemy as sa
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base
@@ -121,4 +122,65 @@ class EquipmentCalibration(StaffRow, Base):
     certificate_file_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
     note: Mapped[str | None] = mapped_column(sa.String(500))
     recorded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
+
+
+class PracticalCompetency(StaffRow, Base):
+    __tablename__ = "practical_competencies"
+    __table_args__ = (
+        _ref("institutions", "institution_id"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_practical_competencies_ref_tenant"),
+        sa.CheckConstraint("code ~ '^[A-Z0-9][A-Z0-9_-]{1,31}$'", name="code_valid"),
+        _trimmed("title"),
+        sa.CheckConstraint("kind IN ('practical', 'clinical', 'flight')", name="kind_valid"),
+        sa.CheckConstraint("required_signoffs BETWEEN 1 AND 50", name="signoffs_valid"),
+        sa.CheckConstraint("required_hours > 0 AND required_hours <= 5000", name="hours_valid"),
+        sa.CheckConstraint("kind <> 'flight' OR required_hours IS NOT NULL", name="flight_hours_required"),
+        sa.CheckConstraint("updated_at >= created_at", name="updated_at_valid"),
+    )
+
+    institution_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    code: Mapped[str] = mapped_column(sa.String(32))
+    title: Mapped[str] = mapped_column(sa.String(200))
+    kind: Mapped[str] = mapped_column(sa.String(9))
+    required_signoffs: Mapped[int] = mapped_column(sa.Integer)
+    required_hours: Mapped[Decimal | None] = mapped_column(sa.Numeric(6, 1))
+    active: Mapped[bool] = mapped_column(sa.Boolean)
+    updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
+
+
+class PracticalLogEntry(StaffRow, Base):
+    __tablename__ = "practical_log_entries"
+    __table_args__ = (
+        _ref("practical_competencies", "competency_id"),
+        _ref("learners", "learner_id"),
+        _ref("assets", "asset_id"),
+        _ref("role_profiles", "supervisor_staff_profile_id"),
+        sa.UniqueConstraint("tenant_id", "client_id", name="uq_practical_log_entries_tenant_client"),
+        sa.CheckConstraint("status IN ('submitted', 'signed_off', 'rejected')", name="status_valid"),
+        sa.CheckConstraint("ended_at > started_at", name="end_after_start"),
+        sa.CheckConstraint("ended_at - started_at <= interval '24 hours'", name="duration_valid"),
+        sa.CheckConstraint("(decided_at IS NOT NULL) = (status <> 'submitted')", name="decision_time_present"),
+        sa.CheckConstraint("decided_at >= ended_at", name="decision_time_valid"),
+        sa.CheckConstraint("(rejection_note IS NOT NULL) = (status = 'rejected')", name="rejection_note_present"),
+        sa.CheckConstraint("created_at >= ended_at", name="created_at_valid"),
+        sa.CheckConstraint("updated_at >= created_at", name="updated_at_valid"),
+        _trimmed("note"),
+        _trimmed("rejection_note"),
+        sa.CheckConstraint("public.m89_evidence_ids_valid(evidence_file_ids)", name="evidence_ids_valid"),
+        sa.Index("ix_practical_log_entries_learner", "tenant_id", "learner_id", "id"),
+    )
+
+    client_id: Mapped[UUID] = mapped_column(sa.Uuid)
+    competency_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    learner_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    started_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    ended_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    asset_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    supervisor_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    note: Mapped[str | None] = mapped_column(sa.String(500))
+    evidence_file_ids: Mapped[list[str]] = mapped_column(ARRAY(sa.Text))
+    status: Mapped[str] = mapped_column(sa.String(10))
+    decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    rejection_note: Mapped[str | None] = mapped_column(sa.String(500))
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
