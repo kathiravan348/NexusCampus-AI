@@ -1,6 +1,6 @@
 # Database
 
-> State as of: 2026-12-11 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), M57 inventory (NEX-446, NEX-469), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0081_inventory_audits`, Nexus Control
+> State as of: 2026-12-11 (Stage 5 access, M47 staff records and recruitment, M49 attendance and leave, M48 payroll and outputs, M50 appraisal (NEX-444), M51 cover (NEX-445), M57 inventory (NEX-446, NEX-469), M58 procurement reads (NEX-447), NEX-439, NEX-440, NEX-441, NEX-442, NEX-443) · Migrations: product `0082_procurement`, Nexus Control
 > `c0021_payment_links`
 
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
@@ -970,6 +970,19 @@ suggestions for the future write routes.
 | `asset_audits` | Institution, status, start and close dates, and timestamps. A closed audit has a close date on or after its start date. |
 | `asset_audit_lines` | One line per audit and asset, with result, moved location, note, opaque photo file ID, checker and check time. A moved asset requires a location. A missing or damaged asset requires a note. |
 | `stock_reorder_suggestions` | Store, item, suggested quantity, creation time and one to five trimmed reasons checked by `m57_reasons_ok(text[])`. A human decision records a decider and timestamp, and an edited decision also records a quantity. |
+
+### Vendors, requisitions, quotes and quote comparisons (M58 — `0082_procurement`)
+
+The four procurement tables use forced `tenant_isolation` row-level security. Foreign keys for related records
+include the tenant. The `nexus_app` role has SELECT on all four, INSERT and UPDATE on requisitions, INSERT on
+quotes and UPDATE on comparisons. The write grants support NEX-472.
+
+| Table | Columns and rules |
+|---|---|
+| `vendors` | Tenant-unique code, name, optional business contact details, masked tax and bank last-four values, optional e-invoice provider key and external reference, and active or blocked status. |
+| `purchase_requisitions` | Institution, tenant-unique number, requester, purpose, currency, status, submission and decision fields, and 1–50 JSONB lines. Approval and rejection require a different staff member to decide. Rejection requires a note. |
+| `vendor_quotes` | Requisition, vendor, reference, validity date, receipt timestamp, nonnegative total in minor units, and 1–50 JSONB lines. The currency matches the requisition. An optional file ID is opaque. |
+| `procurement_quote_comparisons` | Requisition, AI-generated flag, 2–10 distinct ranked quote IDs, recommended quote first, 1–5 reasons, creation timestamp and human decision fields. An override selects a ranked alternative from the same requisition. |
 
 ## Demo data
 
