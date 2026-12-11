@@ -161,17 +161,20 @@ Pin exact versions (`package.json` no `^`/`~`; `pyproject.toml` `==`, `uv.lock`)
   and high-stakes suggestions need a human action to apply.
 
 ## 7a. Living guides (keep them true)
-`docs/guides/`: `USER-GUIDE.md` (plain language for institution staff, families, learners), `API.md` (every
-endpoint), `DATABASE.md` (every table). Update in the **same task** as the change:
+`docs/guides/`: `USER-GUIDE.md` (plain language for institution staff, families, learners), `api/` (every
+endpoint), `database/` (every table). Update in the **same task** as the change:
 
 | The task changes… | Update |
 |---|---|
 | A screen, route, menu item, user flow, role access, offline behaviour, AI feature, or known limit | `USER-GUIDE.md` |
-| An endpoint (new, removed, path, input, output, errors, paging, audit action) | `API.md` |
-| A table, column, constraint, RLS policy, enum value or seed row | `DATABASE.md` |
+| An endpoint (new, removed, path, input, output, errors, paging, audit action) | `docs/guides/api/<group>/<module>.md` |
+| A table, column, constraint, RLS policy, enum value or seed row | `docs/guides/database/<group>/<module>.md` |
 
-Describe only what is merged and works. Update the "State as of" line. `USER-GUIDE.md` uses the default `en` texts in
-**bold** and no code names. Nothing changed → write `Guides: none` in the handoff.
+Describe only what is merged and works. For API and database changes, open only the affected module files.
+Use `API.md` and `DATABASE.md` as indexes. Add a new module's guide file and index row in the same task.
+When a change spans modules, edit each affected module's file.
+Update the "State as of" line in `USER-GUIDE.md`. It uses the default `en` texts in **bold** and no code names.
+Nothing changed → write `Guides: none` in the handoff.
 
 ## 8. Code rules
 - TypeScript strict, no `any`. Named exports. One component per file. Files ≤ 300 lines.

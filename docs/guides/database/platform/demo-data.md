@@ -1,0 +1,42 @@
+## Demo data
+
+The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
+each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
+`demo_fixtures.json` version 20 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). The Stage 4 tables are written after Stage 3 and deleted
+first on reset, in child-first order. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
+rows are removed.
+
+| Module | Seeded tables |
+|---|---|
+| M29 | `outcome_frameworks`, `outcomes`, `outcome_mappings`, `syllabus_units`, `lesson_plans`, `coverage_entries` |
+| M30 | `course_spaces`, `course_modules`, `course_items`, `course_progress`, `discussion_threads`, `discussion_posts` |
+| M31 | `content_assets`, `content_items`, `content_attempts` |
+| M32 | `assignments`, `assignment_submissions`, `submission_feedback`, `ai_marking_suggestions`, `peer_reviews`, `originality_signals` |
+| M33 | `question_banks`, `question_items`, `online_tests`, `test_attempts`, `test_responses`, `item_statistics` |
+| M34 | `proctoring_settings`, `proctoring_sessions`, `recording_segments`, `proctoring_flags` |
+| M35 | `mastery_records`, `learning_paths`, `tutor_settings`, `tutor_sessions`, `tutor_messages` |
+| M36 | `live_sessions`, `live_joins`, `live_recordings`, `live_summaries` |
+| M37 | `diary_entries`, `observations`, `milestone_progress`, `pickup_checks`, `ratio_snapshots`, `day_summaries` |
+| M38 | `support_plans`, `support_goals`, `support_accommodations`, `support_sessions`, `support_goal_progress` |
+| M39 | `catalogue_records`, `library_copies`, `loans`, `holds`, `library_fines`, `reading_recommendations` |
+| M40 | `test_series`, `test_series_class_groups`, `test_series_tests`, `test_ranks`, `doubts`, `doubt_answers`, `weak_topic_plans`, `weak_topic_plan_topics` |
+| M41 | `catalogue_courses`, `session_packs`, `pack_purchases`, `class_sessions`, `session_bookings`, `level_exams`, `practice_feedback` |
+| M42 | `program_requirements`, `program_requirement_subjects`, `registration_windows`, `elective_registrations`, `elective_registration_choices`, `degree_audits`, `degree_audit_requirements`, `theses`, `thesis_supervisors`, `thesis_milestones`, `path_advice`, `path_advice_suggestions` |
+| M43 | `store_products`, `store_product_refs`, `coupons`, `coupon_products`, `affiliates`, `store_orders`, `store_order_lines`, `store_subscriptions`, `affiliate_conversions` |
+| M44 | `surveys`, `survey_questions`, `survey_class_groups`, `survey_course_spaces`, `survey_result_viewers`, `survey_responses`, `survey_answers` |
+| M45 | `credential_templates`, `issued_credentials`, `issued_credential_evidence`, `credential_hidden`, `credential_verifications` |
+| M46 | `engagement_snapshots`, `risk_scores`, `interventions` |
+| M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
+
+Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
+from the answers when read. Demo credentials carry public proof references with a null stored signature. Harmony's
+practice audio recordings are seeded into `media_items` without file bytes (as the other demo media), and each M46
+tenant includes a current risk score valid until its 2026–27 academic year ends (D138).
+The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
+The shared test database starts with empty Stage 3 and Stage 4 tables.
+
+`uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
+`backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with
+`pnpm --dir frontend --filter @nexus/mocks export:fixtures` (a mocks test fails when the file is stale). Upsert by
+id; each tenant is written inside its own tenant context. `--reset` only with `NEXUS_ENVIRONMENT=dev`.

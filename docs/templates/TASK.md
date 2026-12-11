@@ -16,7 +16,7 @@ Create:
 - `path/to/new/file`
 Modify:
 - `path/to/existing/file`
-- `docs/guides/<USER-GUIDE|API|DATABASE>.md` when the task changes screens, endpoints or tables (`AGENTS.md` §7a)
+- `docs/guides/USER-GUIDE.md` for screen changes, `docs/guides/api/<group>/<module>.md` for endpoints, or `docs/guides/database/<group>/<module>.md` for tables (`AGENTS.md` §7a)
 
 ## Build
 1. Concrete step.
