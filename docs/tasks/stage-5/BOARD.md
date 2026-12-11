@@ -128,7 +128,7 @@
 | NEX-472 | Build: M58 requisition writes on the real backend (raise, submit, cancel, decide, vendor quotes, AI comparison decision) — split from NEX-447 (D181) | D | done | Codex | 471, 474 |
 | NEX-473 | Build: M58 order writes on the real backend (raise from a quote, issue, cancel, goods receipts as M57 receipt movements, invoices, 3-way match, invoice decision) — split from NEX-447 (D181) | D | done | Codex | 472 |
 | NEX-448 | Build: DB + read API for M59 bookings, maintenance tickets, plans, AI triages — migration `0084`; writes split to NEX-475 / NEX-476 (D184) | D | done | Codex | 473, 438 |
-| NEX-475 | Build: M59 booking writes on the real backend (request with clash and timetable check, decision, cancel) — split from NEX-448 (D184) | D | planned | → Codex | 448 |
+| NEX-475 | Build: M59 booking writes on the real backend (request with clash and timetable check, decision, cancel) — split from NEX-448 (D184) | D | ready-for-review | Codex | 448 |
 | NEX-476 | Build: M59 maintenance writes on the real backend (ticket raise L2, status moves, AI triage decision) — split from NEX-448 (D184) | D | planned | → Codex | 475 |
 | NEX-449 | Build: DB + read API for M89 lab safety log entries, risk checks, equipment calibrations — migration `0085`; practical sign-off split to NEX-477 / NEX-478 (D185) | D | planned | → Codex | 476 |
 | NEX-477 | Build: DB + read API for M89 practical competencies and log entries; progress computed on read — migration `0086`; split from NEX-449 (D185) | D | planned | → Codex | 449 |
