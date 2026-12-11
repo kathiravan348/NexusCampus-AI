@@ -87,3 +87,4 @@ Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_link
 | M51 | Substitute and cover | [m51.md](database/people-ops/m51.md) |
 | M57 | Inventory and assets | [m57.md](database/people-ops/m57.md) |
 | M58 | Vendors, requisitions, quotes and quote comparisons / Purchase orders, receipts, invoices and three-way matches | [m58.md](database/people-ops/m58.md) |
+| M59 | Facilities and bookings | [m59.md](database/people-ops/m59.md) |
