@@ -1334,10 +1334,10 @@ Errors use `ApiError`. A missing or invalid session returns `401`. Missing permi
 
 State as of 2026-12-10.
 
-## Inventory & assets (M57) — real reads (NEX-446, NEX-469) and mock writes (NEX-369, NEX-433)
+## Inventory & assets (M57) — real reads (NEX-446, NEX-469) and writes (NEX-470)
 
 Paths are relative to `/api/v1` and require an enabled M57 entitlement. Lists accept `page` and `pageSize` and use the standard page envelope.
-All inventory and asset reads below are available on the real API. Lists for counts, count lines, audits, audit lines and reorder suggestions are ordered by ID. The write routes below use the mock API.
+Lists for counts, count lines, audits, audit lines and reorder suggestions are ordered by ID.
 
 | Method and path | Permission | Request and response |
 |---|---|---|
@@ -1358,7 +1358,7 @@ All records are tenant-scoped. On the real API, `m57.inventory.read` or `m57.inv
 
 Successful reads return `200`. A missing or invalid session returns `401`. A disabled module or missing permission returns `403`. An unknown or out-of-tenant filter ID (`storeId`, `stockItemId`, `assetId`, `stockCountId`, `assetAuditId`) or detail ID (`/assets/:id`) returns `404`.
 
-Writes require an active staff profile and an `Idempotency-Key` header. MANAGE means `m57.inventory.manage` and COUNT means `m57.stockcount.record`.
+Writes require the caller's own active staff profile on the tenant's date and an `Idempotency-Key` header. MANAGE means `m57.inventory.manage` and COUNT means `m57.stockcount.record`.
 
 | Method and path | Permission | Request and response |
 |---|---|---|
@@ -1369,9 +1369,13 @@ Writes require an active staff profile and an `Idempotency-Key` header. MANAGE m
 | `POST /stock-reorder-suggestions/:id/decision` | MANAGE | `StockReorderDecisionInput` → `200 StockReorderSuggestion`. Returns `409` for an already decided suggestion. Records the human decision without raising a requisition. |
 | `POST /assets/:id/status` | MANAGE | `AssetStatusInput` → `200 Asset`. Disposal requires a date on or after purchase. Returns `409` if already disposed. |
 
-Writes return `403` for a missing grant, active staff profile or entitlement, `404` for an unknown or out-of-tenant path ID, and `422` for invalid input or body references. A missing `Idempotency-Key` returns `400`. A replay with the same key returns the original success for that tenant, viewer and path.
+Writes return `403` for a missing grant, active staff profile or entitlement, `404` for an unknown or out-of-tenant path ID, and `422` for invalid input or body references. A missing `Idempotency-Key` returns `400`. Within 24 hours, an authorized retry with the same key and request returns the original response for that tenant, viewer and path. Reusing a key for a different request on the same path returns `409`. Approving or cancelling a count requires MANAGE on every retry.
 
 Stock movements and count lines support L2 offline writes through the outbox. The outbox reuses the idempotency key on reconnect, and the body `clientId` also deduplicates the record. An existing record returned by client ID has status `200`. All other writes require a connection.
+
+Stock movements and count approvals update stock levels atomically. Insufficient stock returns `409` and rolls back the transaction. Each applied write records one audit event with field names only.
+
+State as of 2026-12-11.
 
 ## Procurement & vendors (M58) — mock (NEX-409, NEX-435, NEX-462)
 
