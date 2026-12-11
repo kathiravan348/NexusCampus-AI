@@ -97,7 +97,7 @@ async def _require_store(writer: Writer, store_id: str, field: str) -> None:
         raise invalid(field)
 
 
-async def _apply_movements(writer: Writer, movements: list[StockMovement]) -> None:
+async def apply_movements(writer: Writer, movements: list[StockMovement]) -> None:
     db = writer.auth.ctx.db
     deltas: Counter[tuple[str, str]] = Counter()
     for move in movements:
@@ -150,7 +150,7 @@ async def record_movement(writer: Writer, data: MovementIn) -> tuple[StockMoveme
             values.update(kind="transfer_in", store_id=data.counterpart_store_id, counterpart_store_id=data.store_id)
             moves.append(StockMovement(id=str(uuid4()), tenant_id=writer.tenant_id, client_id=uuid4(), **values))
             db.add(moves[-1])
-        await _apply_movements(writer, moves)
+        await apply_movements(writer, moves)
         await writer.audit(
             "stockMovement", "recorded", row.id, *data.model_dump(by_alias=True, exclude={"client_id"}), "stockLevels"
         )
@@ -216,7 +216,7 @@ async def set_count_status(writer: Writer, row: StockCount, data: CountStatusIn)
             for line in lines
         ]
         db.add_all(moves)
-        await _apply_movements(writer, moves)
+        await apply_movements(writer, moves)
         row.approved_at, row.approved_by_staff_profile_id = at, writer.staff_id
         fields.extend(("approvedAt", "approvedByStaffProfileId", "stockMovements", "stockLevels"))
     row.status, row.updated_at = status, at
