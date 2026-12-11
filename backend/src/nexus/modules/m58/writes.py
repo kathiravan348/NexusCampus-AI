@@ -20,7 +20,14 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m50.writes import timestamp
 from nexus.modules.m57.models import StockItem
-from nexus.modules.m58.models import SAFE_INT, ProcurementQuoteComparison, PurchaseRequisition, Vendor, VendorQuote
+from nexus.modules.m58.models import (
+    SAFE_INT,
+    ProcurementQuoteComparison,
+    PurchaseOrder,
+    PurchaseRequisition,
+    Vendor,
+    VendorQuote,
+)
 from nexus.modules.m58.schemas import ProcurementQuoteComparisonOut, PurchaseRequisitionOut, VendorQuoteOut
 from nexus.modules.m58.service import MANAGE
 
@@ -85,24 +92,22 @@ class Writer:
         )
 
 
-async def _next_number(writer: Writer) -> str:
+async def next_number(
+    writer: Writer, model: type[PurchaseRequisition] | type[PurchaseOrder], default_prefix: str, lock_prefix: str
+) -> str:
     ctx = writer.auth.ctx
     await ctx.db.execute(
-        text("SELECT pg_advisory_xact_lock(hashtext('m58.requisition:' || :tenant))"),
-        {"tenant": ctx.tenant.tenant_id},
+        text("SELECT pg_advisory_xact_lock(hashtext(:key))"),
+        {"key": f"{lock_prefix}{ctx.tenant.tenant_id}"},
     )
-    numbers = list(
-        await ctx.db.scalars(
-            select(PurchaseRequisition.number).order_by(PurchaseRequisition.created_at, PurchaseRequisition.id)
-        )
-    )
+    numbers = list(await ctx.db.scalars(select(model.number).order_by(model.created_at, model.id)))
     prefix = next(
         (
             re.sub(r"[0-9]+$", "", number)
             for number in numbers
-            if number.startswith("PR-") and re.search(r"-[0-9]+$", number)
+            if number.startswith(default_prefix) and re.search(r"-[0-9]+$", number)
         ),
-        "PR-",
+        default_prefix,
     )
     used = set(numbers)
     for sequence in range(1, 1000):
@@ -122,7 +127,7 @@ async def create_requisition(writer: Writer, data: RequisitionIn) -> PurchaseReq
     for index, line in enumerate(data.lines):
         if line.stock_item_id is not None and line.stock_item_id not in found:
             raise invalid(f"lines.{index}.stockItemId")
-    number = await _next_number(writer)
+    number = await next_number(writer, PurchaseRequisition, "PR-", "m58.requisition:")
     at = datetime.now(UTC)
     statement = insert(PurchaseRequisition).values(
         id=str(uuid4()),

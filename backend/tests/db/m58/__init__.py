@@ -4,7 +4,7 @@ import secrets
 from datetime import UTC, date, datetime
 from typing import cast
 
-from sqlalchemy import Connection, Table, create_engine, inspect
+from sqlalchemy import Connection, Table, create_engine, inspect, text
 
 from nexus.modules.m57.models import InventoryStore
 from nexus.modules.m58.models import (
@@ -31,6 +31,42 @@ PRIYA = "rp-ls-priya-staff"
 ARJUN = "rp-ls-arjun-staff"
 HELEN = "rp-rv-helen-staff"
 INSTANT = datetime(2026, 12, 10, 9, tzinfo=UTC)
+
+
+def seed_order_write_rows(
+    conn: Connection, stock_id: str, requisition_id: str, quotes: tuple[str, str], prices: list[dict[str, int | None]]
+) -> None:
+    conn.execute(
+        text("""
+            INSERT INTO stock_items
+            (id, tenant_id, sku, name, unit, reorder_level, reorder_quantity, unit_cost, currency, active)
+            VALUES (:id, 'ten-ls', 'NEX-473', 'Paper', 'each', 0, 0, 0, 'INR', true)
+        """),
+        {"id": stock_id},
+    )
+    conn.execute(
+        REQUISITIONS.update()
+        .where(REQUISITIONS.c.id == requisition_id)
+        .values(status="approved", submitted_at=INSTANT, decided_at=INSTANT, decided_by_staff_profile_id=ARJUN)
+    )
+    conn.execute(
+        QUOTES.insert(),
+        [
+            dict(
+                id=quote_id,
+                tenant_id="ten-ls",
+                requisition_id=requisition_id,
+                vendor_id="m58-ls-vendor-a",
+                quote_ref=quote_id,
+                currency="INR",
+                valid_until=date(2099, 1, 1),
+                received_at=INSTANT,
+                total_amount=1530,
+                lines=prices,
+            )
+            for quote_id in quotes
+        ],
+    )
 
 
 def seed_procurement(conn: Connection, tenant: str, requester: str, other_staff: str) -> None:
