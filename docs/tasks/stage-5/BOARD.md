@@ -122,7 +122,7 @@
 | NEX-446 | Build: DB + read API for M57 stores, stock items, movements, levels, assets; depreciation computed on read (D180) — migration `0080`; counts, audits and reorder split to NEX-469, writes to NEX-470 (D168) | D | done | Codex | 468, 434 |
 | NEX-469 | Build: DB + read API for M57 stock counts, count lines, asset audits, audit lines, reorder suggestions — migration `0081`; split from NEX-446 (D180) | D | done | Codex | 446 |
 | NEX-470 | Build: M57 writes on the real backend (stock movements L2, counts and count lines L2, count status with corrections, reorder decisions, asset status) — split from NEX-446 (D180) | D | done | Codex | 469 |
-| NEX-447 | Build: DB + read API for M58 vendors, requisitions, vendor quotes, AI quote comparisons — migration `0082`; orders split to NEX-471, writes to NEX-472 / NEX-473 (D181) | D | ready-for-review | Codex | 470, 436 |
+| NEX-447 | Build: DB + read API for M58 vendors, requisitions, vendor quotes, AI quote comparisons — migration `0082`; orders split to NEX-471, writes to NEX-472 / NEX-473 (D181) | D | done | Codex | 470, 436 |
 | NEX-471 | Build: DB + read API for M58 purchase orders, goods receipts, vendor invoices, three-way matches — migration `0083`; split from NEX-447 (D181) | D | draft | — | 447 |
 | NEX-472 | Build: M58 requisition writes on the real backend (raise, submit, cancel, decide, vendor quotes, AI comparison decision) — split from NEX-447 (D181) | D | draft | — | 471 |
 | NEX-473 | Build: M58 order writes on the real backend (raise from a quote, issue, cancel, goods receipts as M57 receipt movements, invoices, 3-way match, invoice decision) — split from NEX-447 (D181) | D | draft | — | 472 |
