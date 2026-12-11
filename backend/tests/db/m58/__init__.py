@@ -6,13 +6,27 @@ from typing import cast
 
 from sqlalchemy import Connection, Table, create_engine, inspect
 
-from nexus.modules.m58.models import ProcurementQuoteComparison, PurchaseRequisition, Vendor, VendorQuote
+from nexus.modules.m57.models import InventoryStore
+from nexus.modules.m58.models import (
+    GoodsReceipt,
+    ProcurementQuoteComparison,
+    PurchaseOrder,
+    PurchaseRequisition,
+    PurchaseThreeWayMatch,
+    Vendor,
+    VendorInvoice,
+    VendorQuote,
+)
 from tests.db.conftest import create_test_database, downgrade, drop_test_database, migrate
 
 TABLES = tuple(
     cast(Table, model.__table__) for model in (Vendor, PurchaseRequisition, VendorQuote, ProcurementQuoteComparison)
 )
 VENDORS, REQUISITIONS, QUOTES, COMPARISONS = TABLES
+ORDERS, RECEIPTS, INVOICES, MATCHES = ORDER_TABLES = tuple(
+    cast(Table, model.__table__) for model in (PurchaseOrder, GoodsReceipt, VendorInvoice, PurchaseThreeWayMatch)
+)
+STORES = cast(Table, InventoryStore.__table__)
 PRIYA = "rp-ls-priya-staff"
 ARJUN = "rp-ls-arjun-staff"
 HELEN = "rp-rv-helen-staff"
@@ -141,3 +155,109 @@ def verify_migration_round_trip() -> None:
     finally:
         engine.dispose()
         drop_test_database(name)
+
+
+def seed_orders(conn: Connection, tenant: str, staff: str) -> None:
+    prefix = f"m58-{tenant}"
+    scope = {"tenant_id": f"ten-{tenant}"}
+    order = dict(
+        scope,
+        institution_id=f"ins-{tenant}",
+        requisition_id=f"{prefix}-req-a",
+        vendor_id=f"{prefix}-vendor-a",
+        currency="INR",
+        total_amount=1300,
+        lines=[
+            {"lineNo": 2, "description": "Pens", "stockItemId": None, "quantity": 3, "unitPrice": 100},
+            {"lineNo": 1, "description": "Paper", "stockItemId": None, "quantity": 2, "unitPrice": 500},
+        ],
+    )
+    conn.execute(
+        ORDERS.insert(),
+        [
+            dict(
+                order,
+                id=f"{prefix}-order-b",
+                number="PO-002",
+                status="draft",
+                issued_by_staff_profile_id=None,
+                issued_at=None,
+                vendor_quote_id=None,
+            ),
+            dict(
+                order,
+                id=f"{prefix}-order-a",
+                number="PO-001",
+                status="received",
+                issued_by_staff_profile_id=staff,
+                issued_at=INSTANT,
+                vendor_quote_id=f"{prefix}-quote-a",
+            ),
+        ],
+    )
+    conn.execute(
+        STORES.insert().values(
+            **scope,
+            id=f"{prefix}-store",
+            institution_id=f"ins-{tenant}",
+            code="M58-STORE",
+            name="Main store",
+            active=True,
+        )
+    )
+    child = dict(scope, purchase_order_id=f"{prefix}-order-a")
+    conn.execute(
+        RECEIPTS.insert().values(
+            **child,
+            id=f"{prefix}-receipt",
+            store_id=f"{prefix}-store",
+            received_by_staff_profile_id=staff,
+            received_at=INSTANT,
+            created_at=INSTANT,
+            delivery_note_file_id="opaque-delivery-note",
+            lines=[
+                {"lineNo": 2, "receivedQuantity": 4, "acceptedQuantity": 3, "rejectionNote": "One damaged pen"},
+                {"lineNo": 1, "receivedQuantity": 2, "acceptedQuantity": 2, "rejectionNote": None},
+            ],
+        )
+    )
+    conn.execute(
+        INVOICES.insert(),
+        [
+            dict(
+                child,
+                id=f"{prefix}-invoice-{suffix}",
+                invoice_number=f"INV-{suffix.upper()}",
+                vendor_id=f"{prefix}-vendor-a",
+                currency="INR",
+                invoice_date=INSTANT.date(),
+                due_date=INSTANT.date(),
+                subtotal_amount=1300,
+                tax_amount=50,
+                total_amount=1350,
+                file_id="opaque-invoice-file",
+                status="matched",
+            )
+            for suffix in ("b", "a")
+        ],
+    )
+    conn.execute(
+        MATCHES.insert(),
+        [
+            dict(
+                child,
+                vendor_invoice_id=f"{prefix}-invoice-{suffix}",
+                currency="INR",
+                ordered_amount=1300,
+                received_amount=1300,
+                invoiced_amount=1300,
+                result="match",
+                computed_at=INSTANT,
+                lines=[
+                    {"lineNo": 2, "orderedQuantity": 3, "acceptedQuantity": 3, "invoicedQuantity": 3},
+                    {"lineNo": 1, "orderedQuantity": 2, "acceptedQuantity": 2, "invoicedQuantity": 2},
+                ],
+            )
+            for suffix in ("b", "a")
+        ],
+    )

@@ -1,14 +1,15 @@
-"""Tenant-scoped M58 requisition access and filter validation."""
+"""Tenant-scoped M58 requisition and order access."""
 
 from sqlalchemy import Select, select
 
 from nexus.core.permissions import Authorized
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import not_found
-from nexus.modules.m58.models import PurchaseRequisition
+from nexus.modules.m58.models import PurchaseOrder, PurchaseRequisition
 
 READ = "m58.procurement.read"
 MANAGE = "m58.procurement.manage"
+INVOICE_MATCH = "m58.invoice.match"
 
 
 def requisitions(auth: Authorized) -> Select[PurchaseRequisition]:
@@ -38,3 +39,19 @@ async def requisition_filter(auth: Authorized, value: str | None) -> str | None:
         if await auth.ctx.db.scalar(statement) is None:
             raise not_found()
     return requisition_id or None
+
+
+async def purchase_order(auth: Authorized, order_id: str) -> PurchaseOrder:
+    row = await auth.ctx.db.get(PurchaseOrder, order_id)
+    if row is None:
+        raise not_found()
+    return row
+
+
+async def order_filter(auth: Authorized, value: str | None) -> str | None:
+    order_id = (value or "").strip()
+    if order_id:
+        statement = select(PurchaseOrder.id).where(PurchaseOrder.id == order_id)
+        if await auth.ctx.db.scalar(statement) is None:
+            raise not_found()
+    return order_id or None
