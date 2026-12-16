@@ -161,8 +161,8 @@ export const AidMeansTestSchema = z
     applicationId: IdSchema,
     currency: CurrencyCodeSchema,
     householdSize: z.int().min(1).max(30),
-    /** Sealed personal data, visible only to aid officers and never logged (V-2). */
-    annualHouseholdIncome: MinorUnitsSchema.min(0),
+    /** Sealed personal data, visible only to aid officers. Null when the sealed value is unreadable. */
+    annualHouseholdIncome: MinorUnitsSchema.min(0).nullable(),
     dependants: z.int().min(0).max(29),
     incomeBand: z.enum(["low", "lower_middle", "middle", "upper"]),
     evidenceFileIds: AidFileIdsSchema,

@@ -179,6 +179,8 @@ describe("AidApplicationSchema", () => {
 describe("AidMeansTestSchema", () => {
   it("accepts a means test with ten evidence files and permits zero income", () => {
     expect(AidMeansTestSchema.parse(meansTest)).toEqual(meansTest);
+    const unavailableIncome = { ...meansTest, annualHouseholdIncome: null };
+    expect(AidMeansTestSchema.parse(unavailableIncome)).toEqual(unavailableIncome);
     const zeroIncome = { ...meansTest, annualHouseholdIncome: 0 };
     expect(AidMeansTestSchema.parse(zeroIncome)).toEqual(zeroIncome);
   });

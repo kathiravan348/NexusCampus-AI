@@ -89,4 +89,5 @@ Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_link
 | M58 | Vendors, requisitions, quotes and quote comparisons / Purchase orders, receipts, invoices and three-way matches | [m58.md](database/people-ops/m58.md) |
 | M59 | Facilities and bookings | [m59.md](database/people-ops/m59.md) |
 | M63 | Service desk and grievances | [m63.md](database/people-ops/m63.md) |
+| M87 | Scholarships and aid | [m87.md](database/people-ops/m87.md) |
 | M89 | Labs, workshops and equipment | [m89.md](database/people-ops/m89.md) |
