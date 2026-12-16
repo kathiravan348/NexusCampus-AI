@@ -25,10 +25,44 @@ import { m44AnswerHandlers } from "../handlers/m44-answers";
 import { m45Handlers } from "../handlers/m45";
 import { m45WriteHandlers } from "../handlers/m45-writes";
 import { m46Handlers } from "../handlers/m46";
+import { m47Handlers } from "../handlers/m47";
+import { m47WriteHandlers } from "../handlers/m47-writes";
+import { m47StaffWriteHandlers } from "../handlers/m47-staff-writes";
+import { m48Handlers } from "../handlers/m48";
+import { m48WriteHandlers } from "../handlers/m48-writes";
+import { m49Handlers } from "../handlers/m49";
+import { m49WriteHandlers } from "../handlers/m49-writes";
+import { m50Handlers } from "../handlers/m50";
+import { m50WriteHandlers } from "../handlers/m50-writes";
+import { m50ReviewWriteHandlers } from "../handlers/m50-review-writes";
+import { m51Handlers } from "../handlers/m51";
+import { m51WriteHandlers } from "../handlers/m51-writes";
+import { m57Handlers } from "../handlers/m57";
+import { m57WriteHandlers } from "../handlers/m57-writes";
+import { m58Handlers } from "../handlers/m58";
+import { m58WriteHandlers } from "../handlers/m58-writes";
+import { m58OrderWriteHandlers } from "../handlers/m58-order-writes";
+import { m59Handlers } from "../handlers/m59";
+import { m59WriteHandlers } from "../handlers/m59-writes";
+import { m63Handlers } from "../handlers/m63";
+import { m63WriteHandlers } from "../handlers/m63-writes";
+import { m71Handlers } from "../handlers/m71";
+import { m71WriteHandlers } from "../handlers/m71-writes";
+import { m72Handlers } from "../handlers/m72";
+import { m72WriteHandlers } from "../handlers/m72-writes";
+import { m87Handlers } from "../handlers/m87";
+import { m87WriteHandlers } from "../handlers/m87-writes";
+import { m88Handlers } from "../handlers/m88";
+import { m88WriteHandlers } from "../handlers/m88-writes";
+import { m89Handlers } from "../handlers/m89";
+import { m89WriteHandlers } from "../handlers/m89-writes";
+import { m90Handlers } from "../handlers/m90";
+import { m90WriteHandlers } from "../handlers/m90-writes";
+import { m90PolicyWriteHandlers } from "../handlers/m90-policy-writes";
 import { m91Handlers } from "../handlers/m91";
 import { API_BASE } from "../handlers/route";
 
-// m33-attempts.ts and m39-write.ts supply helpers without registering their own routes.
+// m33-attempts.ts, m39-write.ts and m58-match.ts supply helpers without registering their own routes.
 const MODULE_HANDLERS = {
   M29: m29Handlers,
   M30: m30Handlers,
@@ -49,6 +83,21 @@ const MODULE_HANDLERS = {
   M45: [...m45WriteHandlers, ...m45Handlers],
   M46: m46Handlers,
   M91: m91Handlers,
+  M47: [...m47Handlers, ...m47WriteHandlers, ...m47StaffWriteHandlers],
+  M48: [...m48Handlers, ...m48WriteHandlers],
+  M49: [...m49Handlers, ...m49WriteHandlers],
+  M50: [...m50Handlers, ...m50WriteHandlers, ...m50ReviewWriteHandlers],
+  M51: [...m51Handlers, ...m51WriteHandlers],
+  M57: [...m57Handlers, ...m57WriteHandlers],
+  M58: [...m58Handlers, ...m58WriteHandlers, ...m58OrderWriteHandlers],
+  M59: [...m59Handlers, ...m59WriteHandlers],
+  M63: [...m63Handlers, ...m63WriteHandlers],
+  M71: [...m71Handlers, ...m71WriteHandlers],
+  M72: [...m72Handlers, ...m72WriteHandlers],
+  M87: [...m87Handlers, ...m87WriteHandlers],
+  M88: [...m88Handlers, ...m88WriteHandlers],
+  M89: [...m89Handlers, ...m89WriteHandlers],
+  M90: [...m90Handlers, ...m90WriteHandlers, ...m90PolicyWriteHandlers],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;

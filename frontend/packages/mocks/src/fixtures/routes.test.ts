@@ -5,7 +5,7 @@ import { mockRoutes, mockRoutesJson } from "./routes";
 
 const EXPORTED = path.resolve(__dirname, "../../../../../backend/tests/parity/mock_routes.json");
 
-describe("Stage 4 mock route export", () => {
+describe("Stage 4 and 5 mock route export", () => {
   it("matches the committed backend export (run `bt.cmd keys` to regenerate)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(mockRoutesJson());
   });
@@ -41,6 +41,29 @@ describe("Stage 4 mock route export", () => {
     ["m91", "M91", "GET", "/portfolios"],
   ] as const)("includes a route from %s.ts", (_file, module, method, path) => {
     expect(mockRoutes()).toContainEqual({ module, method, path });
+  });
+
+  // Stage 5 (NEX-459): every module's read file and write file(s) register routes.
+  it.each([
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M57",
+    "M58",
+    "M59",
+    "M63",
+    "M71",
+    "M72",
+    "M87",
+    "M88",
+    "M89",
+    "M90",
+  ] as const)("includes Stage 5 reads and writes from %s", (module) => {
+    const methods = new Set(mockRoutes([module]).map(({ method }) => method));
+    expect(methods).toContain("GET");
+    expect(methods).toContain("POST");
   });
 
   it("normalizes paths and includes the M33 learner-attempt routes", () => {
