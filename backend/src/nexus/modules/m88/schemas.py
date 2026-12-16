@@ -1,4 +1,4 @@
-"""M88 contract models (shapes and names as the frozen `statutory-returns.ts`, NEX-452)."""
+"""M88 contract models (shapes and names as the frozen `statutory-returns.ts` and `archive.ts`, NEX-452, NEX-483)."""
 
 from datetime import date, datetime
 from typing import Literal
@@ -70,4 +70,50 @@ class StatutoryReturnIssueOut(Contract):
     message: str
     resolved_by_staff_profile_id: str | None
     resolved_at: datetime | None
+    created_at: datetime
+
+
+ArchiveRecordKind = Literal[
+    "transcript", "certificate", "register", "statutory_return", "staff_record", "minutes", "other"
+]
+ArchiveRecordSubjectEntity = Literal["learner", "staff", "institution", "course", "other"]
+RetentionState = Literal["active", "archived", "crypto_shredded"]
+ArchiveRecordVersionReason = Literal["initial", "correction", "reissue"]
+
+
+class ArchiveRecordSubjectOut(Contract):
+    entity: ArchiveRecordSubjectEntity
+    id: str
+
+
+class ArchiveRecordOut(Contract):
+    id: str
+    tenant_id: str
+    institution_id: str
+    kind: ArchiveRecordKind
+    title: str
+    subject: ArchiveRecordSubjectOut | None
+    source_module: str
+    current_version: int
+    retention_state: RetentionState
+    retain_until: date | None
+    legal_hold: bool
+    legal_hold_note: str | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class ArchiveRecordVersionOut(Contract):
+    id: str
+    tenant_id: str
+    record_id: str
+    version: int
+    file_id: str
+    sha256: str
+    size_bytes: int
+    media_type: str
+    reason: ArchiveRecordVersionReason
+    correction_note: str | None
+    supersedes_version: int | None
+    recorded_by_staff_profile_id: str
     created_at: datetime
