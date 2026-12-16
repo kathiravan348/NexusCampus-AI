@@ -1,14 +1,14 @@
-"""SQLAlchemy mappings for migration 0092_governance (M90; NEX-453).
+"""SQLAlchemy mappings for migrations 0092_governance and 0093_policies (M90; NEX-453, NEX-485).
 
-Governance bodies, meetings, resolutions, minutes and AI minutes summaries are tenant-owned with forced RLS.
+Governance and policy tables are tenant-owned with forced RLS.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 from uuid import UUID
 
 import sqlalchemy as sa
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import ID_LENGTH, Base
@@ -166,3 +166,115 @@ class GovernanceMinutesAiSummary(StaffRow, Base):
     decision: Mapped[str] = mapped_column(sa.String(8))
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+
+
+class Policy(StaffRow, Base):
+    __tablename__ = "policies"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        _ref("owner_staff_profile_id", "role_profiles"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_policies_ref_tenant"),
+        _CK("code ~ '^[A-Z0-9][A-Z0-9-]{1,31}$'", name="code_valid"),
+        _CK(_label("title", 200), name="title_valid"),
+        _CK(
+            "category IN ('safeguarding', 'academic', 'hr', 'finance', 'it_data', 'health_safety', 'other')",
+            name="category_valid",
+        ),
+        _CK("review_every_months BETWEEN 1 AND 60", name="review_every_months_valid"),
+        _CK("updated_at >= created_at", name="updated_at_valid"),
+    )
+    institution_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    code: Mapped[str] = mapped_column(sa.String(32))
+    title: Mapped[str] = mapped_column(sa.String(200))
+    category: Mapped[str] = mapped_column(sa.String(13))
+    owner_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    review_every_months: Mapped[int] = mapped_column(sa.Integer())
+    active: Mapped[bool] = mapped_column(sa.Boolean())
+    updated_at: Mapped[datetime] = _updated()
+
+
+class PolicyVersion(StaffRow, Base):
+    __tablename__ = "policy_versions"
+    __table_args__ = (
+        _ref("policy_id", "policies"),
+        _ref("approved_by_staff_profile_id", "role_profiles"),
+        _ref("approving_body_id", "governance_bodies"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_policy_versions_ref_tenant"),
+        sa.UniqueConstraint("tenant_id", "policy_id", "version", name="uq_policy_versions_policy_version"),
+        _CK("version >= 1", name="version_valid"),
+        _CK(f"file_id {_FILE_ID}", name="file_id_valid"),
+        _CK(_label("change_summary", 1000), name="change_summary_valid"),
+        _CK("status IN ('draft', 'approved', 'superseded')", name="status_valid"),
+        _CK("(approved_by_staff_profile_id IS NOT NULL) = (status <> 'draft')", name="approver_iff_decided"),
+        _CK("(approved_at IS NOT NULL) = (status <> 'draft')", name="approved_at_iff_decided"),
+        _CK("approved_at IS NULL OR approved_at >= created_at", name="approved_at_valid"),
+        _CK("(effective_from IS NOT NULL) = (status <> 'draft')", name="effective_from_iff_decided"),
+        _CK("(next_review_on IS NOT NULL) = (effective_from IS NOT NULL)", name="next_review_iff_effective"),
+        _CK("next_review_on IS NULL OR next_review_on > effective_from", name="next_review_after_effective"),
+        _CK("m90_valid_audiences(audiences)", name="audiences_valid"),
+        _CK("(cardinality(audiences) > 0) = acknowledgement_required", name="audiences_iff_required"),
+        _CK(
+            "(acknowledge_within_days IS NOT NULL) = acknowledgement_required "
+            "AND (acknowledge_within_days IS NULL OR acknowledge_within_days BETWEEN 1 AND 90)",
+            name="acknowledge_within_days_valid",
+        ),
+        _CK("updated_at >= created_at", name="updated_at_valid"),
+        sa.Index("ix_policy_versions_policy", "tenant_id", "policy_id", "id"),
+        sa.Index(
+            "uq_policy_versions_one_approved",
+            "tenant_id",
+            "policy_id",
+            unique=True,
+            postgresql_where=sa.text("status = 'approved'"),
+        ),
+    )
+    policy_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    version: Mapped[int] = mapped_column(sa.Integer())
+    file_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    change_summary: Mapped[str] = mapped_column(sa.String(1000))
+    status: Mapped[str] = mapped_column(sa.String(10))
+    approved_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    approved_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    approving_body_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    effective_from: Mapped[date | None] = mapped_column(sa.Date())
+    next_review_on: Mapped[date | None] = mapped_column(sa.Date())
+    acknowledgement_required: Mapped[bool] = mapped_column(sa.Boolean())
+    audiences: Mapped[list[str]] = mapped_column(ARRAY(sa.Text()))
+    acknowledge_within_days: Mapped[int | None] = mapped_column(sa.Integer())
+    updated_at: Mapped[datetime] = _updated()
+
+
+class PolicyAcknowledgement(StaffRow, Base):
+    __tablename__ = "policy_acknowledgements"
+    __table_args__ = (
+        _ref("policy_version_id", "policy_versions"),
+        _ref("role_profile_id", "role_profiles"),
+        _ref("learner_id", "learners"),
+        _CK("subject_kind IN ('staff', 'learner', 'guardian')", name="subject_kind_valid"),
+        _CK(
+            "(role_profile_id IS NOT NULL) = (subject_kind IN ('staff', 'guardian'))",
+            name="role_profile_iff_staff_or_guardian",
+        ),
+        _CK("(learner_id IS NOT NULL) = (subject_kind = 'learner')", name="learner_iff_learner"),
+        _CK("created_at >= acknowledged_at", name="created_after_acknowledged"),
+        sa.Index("ix_policy_acknowledgements_version", "tenant_id", "policy_version_id", "id"),
+        sa.Index(
+            "uq_policy_acknowledgements_subject",
+            "tenant_id",
+            "policy_version_id",
+            "subject_kind",
+            sa.func.coalesce(sa.column("role_profile_id"), sa.column("learner_id")),
+            unique=True,
+        ),
+    )
+    policy_version_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    subject_kind: Mapped[str] = mapped_column(sa.String(8))
+    role_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    learner_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    client_id: Mapped[UUID] = mapped_column(sa.Uuid())
+    acknowledged_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+    @property
+    def subject(self) -> dict[str, str]:
+        subject_id = self.role_profile_id if self.subject_kind != "learner" else self.learner_id
+        return {"kind": self.subject_kind, "id": subject_id or ""}
