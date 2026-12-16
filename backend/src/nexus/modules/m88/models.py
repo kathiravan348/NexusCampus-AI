@@ -1,7 +1,7 @@
-"""SQLAlchemy mappings for migration 0090_statutory_returns (M88 packs, runs, issues; NEX-452).
+"""SQLAlchemy mappings for migrations 0090_statutory_returns and 0091_archive (M88; NEX-452, NEX-483).
 
-`statutory_return_packs` is global without `tenant_id` (D176 rule 2, D185); `statutory_return_runs` and
-`statutory_return_issues` are tenant-owned with forced RLS.
+`statutory_return_packs` is global without `tenant_id` (D176 rule 2, D185); `statutory_return_runs`,
+`statutory_return_issues`, `archive_records` and `archive_record_versions` are tenant-owned with forced RLS.
 """
 
 from datetime import date, datetime
@@ -150,3 +150,81 @@ class StatutoryReturnIssue(StaffRow, Base):
         if self.record_entity is None or self.record_id is None:
             return None
         return {"entity": self.record_entity, "id": self.record_id}
+
+
+class ArchiveRecord(StaffRow, Base):
+    __tablename__ = "archive_records"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_archive_records_ref_tenant"),
+        _CK(
+            "kind IN ('transcript', 'certificate', 'register', 'statutory_return', 'staff_record', 'minutes', 'other')",
+            name="kind_valid",
+        ),
+        _CK(_label("title", 200), name="title_valid"),
+        _CK("(subject_entity IS NOT NULL) = (subject_id IS NOT NULL)", name="subject_pair"),
+        _CK(
+            "subject_entity IS NULL OR subject_entity IN ('learner', 'staff', 'institution', 'course', 'other')",
+            name="subject_entity_valid",
+        ),
+        _CK("subject_id IS NULL OR length(subject_id) BETWEEN 1 AND 128", name="subject_id_valid"),
+        _CK("source_module ~ '^[MP](0[1-9]|[1-9][0-9])$'", name="source_module_valid"),
+        _CK("current_version >= 1", name="current_version_valid"),
+        _CK("retention_state IN ('active', 'archived', 'crypto_shredded')", name="retention_state_valid"),
+        _CK("(legal_hold_note IS NOT NULL) = legal_hold", name="legal_hold_note_present"),
+        _CK(f"legal_hold_note IS NULL OR {_label('legal_hold_note', 300)}", name="legal_hold_note_valid"),
+        _CK("retention_state <> 'crypto_shredded' OR NOT legal_hold", name="crypto_shredded_no_hold"),
+        _CK("updated_at >= created_at", name="updated_at_valid"),
+    )
+    institution_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    kind: Mapped[str] = mapped_column(sa.String(16))
+    title: Mapped[str] = mapped_column(sa.String(200))
+    subject_entity: Mapped[str | None] = mapped_column(sa.String(11))
+    subject_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    source_module: Mapped[str] = mapped_column(sa.String(3))
+    current_version: Mapped[int] = mapped_column(sa.Integer())
+    retention_state: Mapped[str] = mapped_column(sa.String(15))
+    retain_until: Mapped[date | None] = mapped_column(sa.Date())
+    legal_hold: Mapped[bool] = mapped_column(sa.Boolean())
+    legal_hold_note: Mapped[str | None] = mapped_column(sa.String(300))
+    updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
+
+    @property
+    def subject(self) -> dict[str, str] | None:
+        if self.subject_entity is None or self.subject_id is None:
+            return None
+        return {"entity": self.subject_entity, "id": self.subject_id}
+
+
+class ArchiveRecordVersion(StaffRow, Base):
+    __tablename__ = "archive_record_versions"
+    __table_args__ = (
+        _ref("record_id", "archive_records"),
+        _ref("recorded_by_staff_profile_id", "role_profiles"),
+        sa.UniqueConstraint("tenant_id", "record_id", "version", name="uq_archive_record_versions_record_version"),
+        _CK("version >= 1", name="version_valid"),
+        _CK("file_id ~ '^[^:/\\\\[:space:]]+$'", name="file_id_valid"),
+        _CK("sha256 ~ '^[a-f0-9]{64}$'", name="sha256_valid"),
+        _CK("size_bytes BETWEEN 1 AND 1073741824", name="size_bytes_valid"),
+        _CK(_label("media_type", 100), name="media_type_valid"),
+        _CK("reason IN ('initial', 'correction', 'reissue')", name="reason_valid"),
+        _CK(f"correction_note IS NULL OR {_label('correction_note', 500)}", name="correction_note_valid"),
+        _CK("(reason = 'initial') = (version = 1)", name="initial_version_one"),
+        _CK("reason = 'initial' OR correction_note IS NOT NULL", name="correction_note_required"),
+        _CK(
+            "(version = 1 AND supersedes_version IS NULL) "
+            "OR (version > 1 AND supersedes_version IS NOT NULL AND supersedes_version = version - 1)",
+            name="supersedes_version_valid",
+        ),
+        sa.Index("ix_archive_record_versions_record", "tenant_id", "record_id", "id"),
+    )
+    record_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    version: Mapped[int] = mapped_column(sa.Integer())
+    file_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    sha256: Mapped[str] = mapped_column(sa.String(64))
+    size_bytes: Mapped[int] = mapped_column(sa.Integer())
+    media_type: Mapped[str] = mapped_column(sa.String(100))
+    reason: Mapped[str] = mapped_column(sa.String(10))
+    correction_note: Mapped[str | None] = mapped_column(sa.String(500))
+    supersedes_version: Mapped[int | None] = mapped_column(sa.Integer())
+    recorded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
