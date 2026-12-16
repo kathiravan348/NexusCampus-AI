@@ -189,7 +189,8 @@ export const AidEligibilityMatchSchema = z
       .refine((ids) => new Set(ids).size === ids.length, {
         message: "suggestedProgrammeIds must be unique",
       }),
-    reasons: z.array(z.string().trim().min(1).max(300)).min(1).max(5),
+    /** Sealed by the build (D185); null when the sealed value is unreadable. */
+    reasons: z.array(z.string().trim().min(1).max(300)).min(1).max(5).nullable(),
     createdAt: UtcDateTimeSchema,
     decision: z.enum(["pending", "accepted", "rejected"]),
     decidedByStaffProfileId: IdSchema.nullable(),

@@ -201,11 +201,13 @@ export function MatchActions({
           <li key={id}>{programmeNames.get(id) ?? t("m87.programme.unavailable")}</li>
         ))}
       </ul>
-      <ul aria-label={t("m87.match.reasons")} className="list-disc ps-5">
-        {match.reasons.map((reason, index) => (
-          <li key={index}>{reason}</li>
-        ))}
-      </ul>
+      {match.reasons && (
+        <ul aria-label={t("m87.match.reasons")} className="list-disc ps-5">
+          {match.reasons.map((reason, index) => (
+            <li key={index}>{reason}</li>
+          ))}
+        </ul>
+      )}
       {pending && (
         <div className="flex flex-wrap gap-2">
           {(["accepted", "rejected"] as const).map((decision) => (

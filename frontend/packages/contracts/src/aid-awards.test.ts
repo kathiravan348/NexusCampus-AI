@@ -230,6 +230,7 @@ describe("AidEligibilityMatchSchema", () => {
   it("accepts pending and decided eligibility matches", () => {
     const cases = [
       baseMatch,
+      { ...baseMatch, reasons: null },
       { ...baseMatch, decision: "accepted", decidedByStaffProfileId: "stf-1", decidedAt: T1 },
       { ...baseMatch, decision: "rejected", decidedByStaffProfileId: "stf-1", decidedAt: T2 },
     ];
