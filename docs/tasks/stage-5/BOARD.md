@@ -153,7 +153,7 @@
 | NEX-490 | M72 writes — merged into NEX-455 (D186) | D | withdrawn | — | — |
 | NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures — no file overlap with NEX-475–489 (D185) | D | done | Codex | 439–445, 464–468 |
 | NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | planned | → Claude | 456, 446–450, 469–471, 477 |
-| NEX-458 | Stage 5 demo seed (part 3): M87, M88, M90, M71, M72 rows | D | draft | — | 457, 451–455, 481, 483, 485, 488 |
+| NEX-458 | Stage 5 demo seed (part 3): M87, M88, M90, M71, M72 rows | D | planned | → Claude | 457, 451–455, 481, 483, 485, 488 |
 | NEX-459 | Stage 5 contract parity: every Stage 5 route, mock vs real (incl. the D178 / D185 replay differences) | D | draft | — | 458, 475–486, 488, 489 |
 | NEX-460 | Stage 5 screens on real data: route parity and real-mode spec | C | draft | — | 459 |
 | NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 460 |
