@@ -82,6 +82,7 @@ from nexus.modules.m58 import write_router as m58_writes
 from nexus.modules.m59 import router as m59
 from nexus.modules.m59 import write_router as m59_writes
 from nexus.modules.m63 import router as m63
+from nexus.modules.m63 import write_router as m63_writes
 from nexus.modules.m83 import access as m83_access
 from nexus.modules.m83 import broker_stub
 from nexus.modules.m83 import keys as m83_keys
@@ -216,6 +217,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m59.router)
     app.include_router(m59_writes.router)
     app.include_router(m63.router)
+    app.include_router(m63_writes.router)
     app.include_router(m89.router)
     app.include_router(m89_writes.router)
     app.include_router(m91.router)
