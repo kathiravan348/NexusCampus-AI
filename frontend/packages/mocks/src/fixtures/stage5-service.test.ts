@@ -184,9 +184,10 @@ it("links catalogue items, requests, events and suggestions within each tenant",
 });
 
 it("keeps grievance bodies, named people, protected traits, URLs and emails out of texts", () => {
-  const grievanceBodies = S.SERVICE_REQUESTS.filter((r) => r.kind === "grievance").map((r) =>
-    r.body.toLowerCase(),
-  );
+  const grievanceBodies = S.SERVICE_REQUESTS.filter((r) => r.kind === "grievance").map((r) => {
+    if (r.body === null) throw new Error("Expected a readable demo grievance body");
+    return r.body.toLowerCase();
+  });
   const namedTokens = S.SERVICE_REQUESTS.flatMap((r) => r.namedPersonIds).flatMap((personId) => {
     const person = PEOPLE.find((p) => p.id === personId);
     if (!person) return [];

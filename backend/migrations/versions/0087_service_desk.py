@@ -9,6 +9,7 @@ branch_labels = None
 depends_on = None
 
 TABLES = ("service_catalogue_items", "service_requests", "service_request_events", "service_desk_ai_suggestions")
+_UTF16_LENGTH = r"(length({column}) + regexp_count({column}, U&'[\+010000-\+10FFFF]'))"
 _WHITESPACE = (
     r"U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005"
     r"\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF'"
@@ -20,11 +21,8 @@ def _check(table: str, name: str, condition: str) -> sa.CheckConstraint:
 
 
 def _ref(table: str, column: str, target: str) -> sa.ForeignKeyConstraint:
-    return sa.ForeignKeyConstraint(
-        [column, "tenant_id"],
-        [f"{target}.id", f"{target}.tenant_id"],
-        name=op.f(f"fk_{table}_{column}_tenant_id_{target}"),
-    )
+    name = op.f(f"fk_{table}_{column}_tenant_id_{target}")
+    return sa.ForeignKeyConstraint([column, "tenant_id"], [f"{target}.id", f"{target}.tenant_id"], name=name)
 
 
 def _tenant_ref(table: str) -> sa.ForeignKeyConstraint:
@@ -51,13 +49,14 @@ def upgrade() -> None:
                 AND cardinality(reasons) BETWEEN 1 AND 5
                 AND NOT EXISTS (
                     SELECT 1 FROM unnest(reasons) AS reason
-                    WHERE reason IS NULL OR length(reason) NOT BETWEEN 1 AND 300
+                    WHERE reason IS NULL OR {_UTF16_LENGTH.format(column="reason")} NOT BETWEEN 1 AND 300
                         OR reason <> btrim(reason, {_WHITESPACE})
                 )
         $$
         """)
     op.execute("""
-        CREATE FUNCTION m63_assignee_allowed(tenant text, profile text, named varchar[]) RETURNS boolean
+        CREATE FUNCTION m63_staff_profile_allowed(tenant text, profile text, named varchar[] DEFAULT '{}')
+        RETURNS boolean
         LANGUAGE sql STABLE SECURITY INVOKER SET search_path TO pg_catalog
         AS $$
             SELECT NOT (profile = ANY(named)) AND EXISTS (
@@ -68,6 +67,7 @@ def upgrade() -> None:
         $$
         """)
     table = "service_catalogue_items"
+    name_length = _UTF16_LENGTH.format(column="name")
     op.create_table(
         table,
         sa.Column("institution_id", sa.String(length=128), nullable=True),
@@ -93,11 +93,12 @@ def upgrade() -> None:
             table, "category_valid", "category IN ('academic', 'finance', 'it', 'facilities', 'hr', 'welfare', 'other')"
         ),
         _check(table, "code_valid", "code ~ '^[A-Z0-9-]{2,30}$'"),
-        _check(table, "name_valid", f"name <> '' AND name = btrim(name, {_WHITESPACE})"),
+        _check(table, "name_valid", f"{name_length} BETWEEN 1 AND 200 AND name = btrim(name, {_WHITESPACE})"),
         _check(
             table,
             "owner_role_code_valid",
-            f"owner_role_code <> '' AND owner_role_code = btrim(owner_role_code, {_WHITESPACE})",
+            f"{_UTF16_LENGTH.format(column='owner_role_code')} BETWEEN 1 AND 100 "
+            f"AND owner_role_code = btrim(owner_role_code, {_WHITESPACE})",
         ),
         _check(table, "first_response_valid", "sla_first_response_hours BETWEEN 1 AND 720"),
         _check(table, "resolve_valid", "sla_resolve_hours BETWEEN sla_first_response_hours AND 2160"),
@@ -147,8 +148,8 @@ def upgrade() -> None:
         _check(
             table,
             "assignee_not_named",
-            "cardinality(named_person_ids) = 0 OR assigned_to_staff_profile_id IS NULL OR "
-            "m63_assignee_allowed(tenant_id, assigned_to_staff_profile_id, named_person_ids)",
+            "assigned_to_staff_profile_id IS NULL OR "
+            "m63_staff_profile_allowed(tenant_id, assigned_to_staff_profile_id, named_person_ids)",
         ),
         _check(table, "first_responded_at_valid", "first_responded_at >= created_at"),
         _check(table, "attachment_files_valid", "m63_distinct_ids(attachment_file_ids, 5)"),
@@ -257,6 +258,11 @@ def upgrade() -> None:
         _check(table, "suggested_priority_valid", "suggested_priority IN ('low', 'normal', 'high', 'urgent')"),
         _check(table, "ai_generated_true", "ai_generated"),
         _check(table, "decided_at_valid", "decided_at >= created_at"),
+        _check(
+            table,
+            "decider_staff_profile_valid",
+            "decided_by_staff_profile_id IS NULL OR m63_staff_profile_allowed(tenant_id, decided_by_staff_profile_id)",
+        ),
         _check(table, "reasons_valid", "m63_reasons_valid(reasons)"),
         _check(table, "request_kind_valid", "m63_suggestion_allowed(tenant_id, service_request_id)"),
         _ref(table, "decided_by_staff_profile_id", "role_profiles"),
@@ -287,6 +293,6 @@ def downgrade() -> None:
     for table in reversed(TABLES[:-1]):
         op.drop_table(table)
     op.execute("DROP FUNCTION m63_request_kind_fixed()")
-    op.execute("DROP FUNCTION m63_assignee_allowed(text, text, varchar[])")
+    op.execute("DROP FUNCTION m63_staff_profile_allowed(text, text, varchar[])")
     op.execute("DROP FUNCTION m63_reasons_valid(text[])")
     op.execute("DROP FUNCTION m63_distinct_ids(text[], integer)")

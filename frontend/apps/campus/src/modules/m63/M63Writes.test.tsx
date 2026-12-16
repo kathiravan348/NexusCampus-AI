@@ -155,7 +155,7 @@ describe("M63 service desk writes", () => {
     const sample = mockDb.serviceRequests.find(
       (row) => row.tenantId === tenant && row.kind !== "grievance",
     )!;
-    const request: ServiceRequest = {
+    const request = {
       ...sample,
       id: "service-test-manager-actions",
       reference: "SR-9999",
@@ -163,7 +163,7 @@ describe("M63 service desk writes", () => {
       assignedToStaffProfileId: null,
       status: "open",
       resolvedAt: null,
-    };
+    } satisfies ServiceRequest;
     const index = mockDb.serviceRequests.length;
     mockDb.serviceRequests.push(request);
     renderApp(route, { as: persona(tenant, "admin"), modules: MODULES });
@@ -217,6 +217,7 @@ describe("M63 service desk writes", () => {
     const request = mockDb.serviceRequests.find(
       (row) => row.tenantId === tenant && row.kind !== "grievance",
     )!;
+    if (request.subject === null) throw new Error("Expected a readable request subject");
     const addDraft = (id: string, draftText: string) => {
       mockDb.serviceDeskAiSuggestions.push({
         id,

@@ -16,6 +16,8 @@ describe("Service desk (M63)", () => {
       const otherRequest = mockDb.serviceRequests.find(
         (row) => row.tenantId === tenant && row.raisedByPersonId !== requester.personId,
       )!;
+      const otherSubject = otherRequest.subject;
+      if (otherSubject === null) throw new Error("Expected a readable demo request subject");
       const ownRequest = {
         ...otherRequest,
         id: "service-desk-test-own-request",
@@ -49,7 +51,7 @@ describe("Service desk (M63)", () => {
         );
         const list = await screen.findByRole("list", { name: "My requests" });
         const item = (await within(list).findByText(ownRequest.subject)).closest("li")!;
-        expect(within(list).queryByText(otherRequest.subject)).not.toBeInTheDocument();
+        expect(within(list).queryByText(otherSubject)).not.toBeInTheDocument();
         fireEvent.click(await within(item).findByRole("button", { name: "View details" }));
         expect(await within(item).findByRole("heading", { name: "Activity" })).toBeInTheDocument();
         expect(await within(item).findByText("No activity yet")).toBeInTheDocument();

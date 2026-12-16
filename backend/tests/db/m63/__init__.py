@@ -60,7 +60,7 @@ def seed(conn: Connection, suffix: str, encrypted: dict[str, str]) -> None:
         cases += [
             ("another", "complaint", "per-ls-priya", []),
             ("anonymous", "grievance", None, []),
-            ("named", "grievance", primary, ["per-ls-priya"]),
+            ("named", "grievance", primary, ["per-ls-priya", "per-ls-sunita"]),
         ]
     for index, (name, kind, raiser, named) in enumerate(cases, 1):
         conn.execute(

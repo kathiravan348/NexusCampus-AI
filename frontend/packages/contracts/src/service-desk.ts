@@ -71,9 +71,10 @@ export const ServiceRequestSchema = z
     /** An anonymous grievance stores no raisedByPersonId. */
     raisedByPersonId: IdSchema.nullable(),
     anonymous: z.boolean(),
-    subject: z.string().trim().min(1).max(200),
-    /** A grievance body is sealed by the build and never logged (V-2, D140 rule 3). */
-    body: z.string().trim().min(1).max(8000),
+    /** Null when the sealed subject cannot be read. */
+    subject: z.string().trim().min(1).max(200).nullable(),
+    /** A grievance body is sealed and never logged. Null when it cannot be read. */
+    body: z.string().trim().min(1).max(8000).nullable(),
     namedPersonIds: z.array(IdSchema).max(10).refine(unique, {
       message: "namedPersonIds must be unique",
     }),
@@ -180,8 +181,8 @@ export const ServiceDeskAiSuggestionSchema = z
     message: "Only triage can suggest a priority",
     path: ["suggestedPriority"],
   })
-  .refine(({ kind, draftText }) => (kind === "answer_draft") === (draftText !== null), {
-    message: "draftText is set iff kind is answer_draft",
+  .refine(({ kind, draftText }) => kind === "answer_draft" || draftText === null, {
+    message: "Only answer drafts can carry draftText",
     path: ["draftText"],
   })
   .refine(

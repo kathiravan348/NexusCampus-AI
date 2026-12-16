@@ -17,6 +17,7 @@ from nexus.modules.m63.schemas import (
     ServiceDeskAiSuggestionOut,
     ServiceRequestEventOut,
     ServiceRequestOut,
+    trim_service_text,
 )
 from nexus.modules.m83.keys import cipher_of
 
@@ -49,7 +50,7 @@ async def request(auth: Read, request_id: str, cipher: Cipher) -> ServiceRequest
 async def events(
     auth: Read, page: Paging, cipher: Cipher, request_id: RequestFilter = None
 ) -> Page[ServiceRequestEventOut]:
-    statement = await service.visible_events(auth, (request_id or "").strip() or None)
+    statement = await service.visible_events(auth, trim_service_text(request_id or "") or None)
     return await sealed_page(auth, statement.order_by(ServiceRequestEvent.id), page, cipher, service.event_out)
 
 
@@ -57,5 +58,5 @@ async def events(
 async def suggestions(
     auth: Manage, page: Paging, cipher: Cipher, request_id: RequestFilter = None
 ) -> Page[ServiceDeskAiSuggestionOut]:
-    statement = await service.visible_suggestions(auth, (request_id or "").strip() or None)
+    statement = await service.visible_suggestions(auth, trim_service_text(request_id or "") or None)
     return await sealed_page(auth, statement.order_by(ServiceDeskAiSuggestion.id), page, cipher, service.suggestion_out)

@@ -18,6 +18,7 @@ EVENT_KINDS = ("comment", "status_change", "assignment", "escalation")
 VISIBILITIES = ("requester", "internal")
 SUGGESTION_KINDS = ("triage", "answer_draft")
 DECISIONS = ("pending", "accepted", "edited", "rejected")
+_UTF16_LENGTH = r"(length({column}) + regexp_count({column}, U&'[\+010000-\+10FFFF]'))"
 _WHITESPACE = (
     r"U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005"
     r"\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF'"
@@ -50,14 +51,18 @@ class ServiceCatalogueItem(ServiceRow, Base):
         sa.UniqueConstraint("id", "tenant_id", name="uq_service_catalogue_items_ref_tenant"),
         _ref("institution_id", "institutions"),
         sa.CheckConstraint("code ~ '^[A-Z0-9-]{2,30}$'", name="code_valid"),
-        sa.CheckConstraint(f"name <> '' AND name = btrim(name, {_WHITESPACE})", name="name_valid"),
+        sa.CheckConstraint(
+            f"{_UTF16_LENGTH.format(column='name')} BETWEEN 1 AND 200 AND name = btrim(name, {_WHITESPACE})",
+            name="name_valid",
+        ),
         _enum("category", CATALOGUE_CATEGORIES),
         sa.CheckConstraint(
             f"cardinality(audience) >= 1 AND m63_distinct_ids(audience, 4) AND audience <@ ARRAY{list(AUDIENCES)}",
             name="audience_valid",
         ),
         sa.CheckConstraint(
-            f"owner_role_code <> '' AND owner_role_code = btrim(owner_role_code, {_WHITESPACE})",
+            f"{_UTF16_LENGTH.format(column='owner_role_code')} BETWEEN 1 AND 100 "
+            f"AND owner_role_code = btrim(owner_role_code, {_WHITESPACE})",
             name="owner_role_code_valid",
         ),
         sa.CheckConstraint("sla_first_response_hours BETWEEN 1 AND 720", name="first_response_valid"),
@@ -95,8 +100,8 @@ class ServiceRequest(ServiceRow, Base):
         sa.CheckConstraint("m63_distinct_ids(named_person_ids, 10)", name="named_people_valid"),
         sa.CheckConstraint("kind = 'grievance' OR cardinality(named_person_ids) = 0", name="named_kind_valid"),
         sa.CheckConstraint(
-            "cardinality(named_person_ids) = 0 OR assigned_to_staff_profile_id IS NULL OR "
-            "m63_assignee_allowed(tenant_id, assigned_to_staff_profile_id, named_person_ids)",
+            "assigned_to_staff_profile_id IS NULL OR "
+            "m63_staff_profile_allowed(tenant_id, assigned_to_staff_profile_id, named_person_ids)",
             name="assignee_not_named",
         ),
         _enum("priority", PRIORITIES),
@@ -171,6 +176,10 @@ class ServiceDeskAiSuggestion(StaffRow, Base):
         sa.CheckConstraint("m63_reasons_valid(reasons)", name="reasons_valid"),
         _enum("decision", DECISIONS),
         _present("decided_by_staff_profile_id", "decision <> 'pending'"),
+        sa.CheckConstraint(
+            "decided_by_staff_profile_id IS NULL OR m63_staff_profile_allowed(tenant_id, decided_by_staff_profile_id)",
+            name="decider_staff_profile_valid",
+        ),
         _present("decided_at", "decision <> 'pending'"),
         sa.CheckConstraint("decided_at >= created_at", name="decided_at_valid"),
         sa.Index("ix_service_desk_ai_suggestions_request", "tenant_id", "service_request_id", "id"),

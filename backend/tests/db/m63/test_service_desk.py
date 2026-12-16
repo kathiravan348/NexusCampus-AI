@@ -15,11 +15,11 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.models import Base
-from nexus.core.vault import Vault
+from nexus.core.vault import Vault, key_name
 from nexus.modules.m63.schemas import ServiceDeskAiSuggestionOut, ServiceRequestEventOut, ServiceRequestOut
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls, create_test_database, downgrade, drop_test_database, migrate
-from tests.db.m63 import BODY, COMMENT, DRAFT, EVENTS, REQUESTS, SUBJECT, SUGGESTIONS, TABLES, seal, seed
+from tests.db.m63 import BODY, CATALOGUE, COMMENT, DRAFT, EVENTS, REQUESTS, SUBJECT, SUGGESTIONS, TABLES, seal, seed
 from tests.fake_keycloak import FakeKeycloak
 
 CATALOGUE_ROUTE = "/api/v1/service-catalogue-items"
@@ -79,13 +79,13 @@ def test_manager_reads(client: TestClient, kc: FakeKeycloak) -> None:
     scopes = ("m63-ls-anonymous", "m63-ls-another", OWN)
     all_events = [f"{prefix}-{visibility}" for prefix in scopes for visibility in ("internal", "requester")]
     assert _ids(client, EVENT_ROUTE) == all_events
-    events = client.get(EVENT_ROUTE, params={"serviceRequestId": f" {OWN} "}).json()["items"]
+    events = client.get(EVENT_ROUTE, params={"serviceRequestId": f"\ufeff{OWN}\ufeff"}).json()["items"]
     assert [ServiceRequestEventOut.model_validate(item).text for item in events] == [COMMENT, COMMENT]
     suggestions = client.get(SUGGESTION_ROUTE, params={"serviceRequestId": OWN}).json()["items"]
     [suggestion] = [ServiceDeskAiSuggestionOut.model_validate(item) for item in suggestions]
     assert suggestion.ai_generated and suggestion.draft_text == DRAFT
     assert _ids(client, SUGGESTION_ROUTE, serviceRequestId="m63-ls-anonymous") == []
-    for request_id in ("m63-ls-named", "m63-rv-own", "missing"):
+    for request_id in ("m63-ls-named", "m63-rv-own", "missing", "\u0085"):
         _hidden(client, request_id, manager=True)
 
 
@@ -94,7 +94,7 @@ def test_requester_scope(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc, email="arjun.mehta@littlesteps.example.edu", sub="kc-arjun")
     assert _ids(client, CATALOGUE_ROUTE) == ["m63-ls-catalogue"]
     assert _ids(client, REQUEST_ROUTE) == ["m63-ls-named", OWN]
-    assert client.get(f"{REQUEST_ROUTE}/m63-ls-named").json()["namedPersonIds"] == ["per-ls-priya"]
+    assert client.get(f"{REQUEST_ROUTE}/m63-ls-named").json()["namedPersonIds"] == ["per-ls-priya", "per-ls-sunita"]
     assert _ids(client, EVENT_ROUTE, serviceRequestId=OWN) == [f"{OWN}-requester"]
     assert _ids(client, EVENT_ROUTE) == ["m63-ls-named-requester", f"{OWN}-requester"]
     for request_id in ("m63-ls-another", "m63-ls-anonymous", "m63-rv-own"):
@@ -119,20 +119,27 @@ def test_deny_by_default(client: TestClient, kc: FakeKeycloak, desk: Engine) -> 
             conn.execute(switch, {"enabled": True})
 
 
-def test_sealed_columns(client: TestClient, kc: FakeKeycloak, desk: Engine) -> None:
+@pytest.mark.parametrize("invalid", ["unreadable", "oversized-in-utf16", "blank-with-bom"])
+def test_sealed_columns(client: TestClient, kc: FakeKeycloak, desk: Engine, invalid: str) -> None:
+    cipher = FieldCipher(cast(Vault, cast(FastAPI, client.app).state.vault))
     with desk.begin() as conn:
-        for table, column, plain in (
-            (REQUESTS, "subject", SUBJECT),
-            (REQUESTS, "body", BODY),
-            (EVENTS, "text", COMMENT),
-            (SUGGESTIONS, "draft_text", DRAFT),
+        for table, column, plain, limit in (
+            (REQUESTS, "subject", SUBJECT, 200),
+            (REQUESTS, "body", BODY, 8000),
+            (EVENTS, "text", COMMENT, 4000),
+            (SUGGESTIONS, "draft_text", DRAFT, 4000),
         ):
             values = conn.scalars(select(table.c[column]).where(table.c.tenant_id == "ten-ls")).all()
             assert values and all(value.startswith("v1:") and plain not in value for value in values)
-            conn.execute(table.update().where(table.c.id.like("m63-ls-%")).values({column: "v1:unreadable"}))
+            stored = "v1:unreadable"
+            if invalid == "oversized-in-utf16" or (invalid == "blank-with-bom" and column != "text"):
+                plain = "\ufeff" if invalid == "blank-with-bom" else "\U0001f642" * (limit // 2 + 1)
+                stored = asyncio.run(cipher.encrypt(key_name("ten-ls", "tenant_data"), f"{table.name}.{column}", plain))
+            conn.execute(table.update().where(table.c.id.like("m63-ls-%")).values({column: stored}))
     sign_in(client, kc)
     request = client.get(f"{REQUEST_ROUTE}/{OWN}").json()
     assert request["subject"] is request["body"] is None
+    assert client.get(REQUEST_ROUTE, params={"page": 3, "pageSize": 1}).json()["items"] == [request]
     events = client.get(EVENT_ROUTE, params={"serviceRequestId": OWN}).json()["items"]
     assert len(events) == 2 and all(event["text"] is None for event in events)
     assert client.get(SUGGESTION_ROUTE).json()["items"][0]["draftText"] is None
@@ -170,6 +177,9 @@ def test_rls_and_grants(test_db: DbUrls) -> None:
 
 def test_constraints(desk: Engine) -> None:
     for table, row_id, changes in (
+        (CATALOGUE, "m63-ls-catalogue", {"name": "\U0001f642" * 101}),
+        (CATALOGUE, "m63-ls-catalogue", {"owner_role_code": "\U0001f642" * 51}),
+        (SUGGESTIONS, "m63-ls-suggestion", {"reasons": ["\U0001f642" * 151]}),
         (REQUESTS, OWN, {"catalogue_item_id": None}),
         (REQUESTS, OWN, {"anonymous": True, "raised_by_person_id": None}),
         (REQUESTS, OWN, {"raised_by_person_id": None}),
@@ -182,6 +192,7 @@ def test_constraints(desk: Engine) -> None:
         (REQUESTS, OWN, {"body": "unsealed"}),
         (REQUESTS, OWN, {"reference": "SR-0002"}),
         (REQUESTS, OWN, {"kind": "grievance", "catalogue_item_id": None}),
+        (REQUESTS, OWN, {"assigned_to_staff_profile_id": "rp-ls-arjun-guardian"}),
         (REQUESTS, "m63-ls-named", {"assigned_to_staff_profile_id": "rp-ls-priya-staff"}),
         (REQUESTS, "m63-ls-named", {"named_person_ids": ["per-ls-priya"] * 2}),
         (REQUESTS, "m63-ls-named", {"named_person_ids": [f"per_{idx}" for idx in range(11)]}),
@@ -193,9 +204,57 @@ def test_constraints(desk: Engine) -> None:
         (SUGGESTIONS, "m63-ls-suggestion", {"draft_text": "unsealed"}),
         (SUGGESTIONS, "m63-ls-suggestion", {"draft_text": None}),
         (SUGGESTIONS, "m63-ls-suggestion", {"decision": "accepted"}),
+        (
+            SUGGESTIONS,
+            "m63-ls-suggestion",
+            {
+                "decision": "accepted",
+                "decided_by_staff_profile_id": "rp-ls-arjun-guardian",
+                "decided_at": "2026-12-12 07:00:00+00",
+            },
+        ),
     ):
         with pytest.raises(IntegrityError), desk.begin() as conn:
             conn.execute(table.update().where(table.c.id == row_id).values(changes))
+
+
+@pytest.mark.usefixtures("desk")
+def test_read_wire_fields(client: TestClient, kc: FakeKeycloak) -> None:
+    sign_in(client, kc)
+    request_keys = (
+        "id tenantId reference kind catalogueItemId raisedByPersonId anonymous subject body namedPersonIds "
+        "assignedToStaffProfileId priority status firstRespondedAt resolvedAt dueBy slaBreached attachmentFileIds "
+        "createdAt updatedAt"
+    )
+    for route, fields, is_list in (
+        (
+            CATALOGUE_ROUTE,
+            "id tenantId institutionId code name category audience ownerRoleCode slaFirstResponseHours "
+            "slaResolveHours active createdAt updatedAt",
+            True,
+        ),
+        (REQUEST_ROUTE, request_keys, True),
+        (f"{REQUEST_ROUTE}/{OWN}", request_keys, False),
+        (
+            EVENT_ROUTE,
+            "id tenantId serviceRequestId kind visibility text fromStatus toStatus actorPersonId createdAt",
+            True,
+        ),
+        (
+            SUGGESTION_ROUTE,
+            "id tenantId serviceRequestId kind aiGenerated suggestedCatalogueItemId suggestedPriority draftText "
+            "reasons createdAt decision decidedByStaffProfileId decidedAt",
+            True,
+        ),
+    ):
+        reply = client.get(route)
+        assert reply.status_code == 200, route
+        payload = reply.json()
+        if is_list:
+            assert set(payload) == {"items", "page", "pageSize", "total"}, route
+        rows = payload["items"] if is_list else [payload]
+        assert rows
+        assert all(set(row) == set(fields.split()) for row in rows), route
 
 
 def test_migration_round_trip(postgres: None) -> None:
