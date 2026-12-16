@@ -166,6 +166,56 @@ from nexus.modules.m45.schemas import (
     IssuedCredentialOut,
 )
 from nexus.modules.m46.schemas import EngagementSnapshotOut, InterventionOut, RiskScoreOut
+from nexus.modules.m47.recruitment_schemas import (
+    ApplicantOut,
+    CvScreeningSuggestionOut,
+    InterviewOut,
+    JobPostOut,
+    OfferOut,
+)
+from nexus.modules.m47.schemas import (
+    OnboardingTaskOut,
+    PositionOut,
+    StaffEmploymentOut,
+)
+from nexus.modules.m48.output_schemas import (
+    BankPaymentFileOut,
+    PayrollAnomalyFlagOut,
+    StatutoryFilingOut,
+)
+from nexus.modules.m48.schemas import (
+    FileLinkOut,
+    PayrollRulePackOut,
+    PayRunOut,
+    PayslipOut,
+    SalaryStructureOut,
+)
+from nexus.modules.m49.schemas import (
+    LeaveBalanceOut,
+    LeavePolicyOut,
+    LeaveTypeOut,
+    ShiftAssignmentOut,
+    ShiftOut,
+    StaffAttendanceDayOut,
+    StaffClockEventOut,
+    StaffLeaveRequestOut,
+)
+from nexus.modules.m50.schemas import (
+    AppraisalAiSuggestionOut,
+    AppraisalCycleOut,
+    AppraisalReviewOut,
+    PdCourseOut,
+    StaffCertificationOut,
+    StaffGoalOut,
+    StaffObservationOut,
+)
+from nexus.modules.m51.schemas import (
+    CoverAssignmentOut,
+    CoverFairnessRuleOut,
+    CoverLoadOut,
+    CoverProposalOut,
+    CoverRequestOut,
+)
 from nexus.modules.m83.access import AccessGrantOut, AccessRequestOut, BreakGlassNoticeOut
 from nexus.modules.m83.keys import KeyStatusOut
 from nexus.modules.m84.router import DiagnosticBundle, DiagnosticContent
@@ -392,4 +442,44 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "IssuedCredential": IssuedCredentialOut,
     "HiddenCredentials": HiddenCredentialsOut,
     "CredentialVerification": CredentialVerificationOut,
+    # Stage 5 (NEX-491): M47-M51.
+    "Position": PositionOut,
+    "StaffEmployment": StaffEmploymentOut,
+    "OnboardingTask": OnboardingTaskOut,
+    "JobPost": JobPostOut,
+    "Applicant": ApplicantOut,
+    "CvScreeningSuggestion": CvScreeningSuggestionOut,
+    "Interview": InterviewOut,
+    "Offer": OfferOut,
+    "PayrollRulePack": PayrollRulePackOut,
+    "SalaryStructure": SalaryStructureOut,
+    "PayRun": PayRunOut,
+    "Payslip": PayslipOut,
+    "StatutoryFiling": StatutoryFilingOut,
+    "BankPaymentFile": BankPaymentFileOut,
+    "PayrollAnomalyFlag": PayrollAnomalyFlagOut,
+    "FileLink": FileLinkOut,
+    "Shift": ShiftOut,
+    "ShiftAssignment": ShiftAssignmentOut,
+    "StaffClockEvent": StaffClockEventOut,
+    "StaffAttendanceDay": StaffAttendanceDayOut,
+    "LeaveType": LeaveTypeOut,
+    "LeavePolicy": LeavePolicyOut,
+    "LeaveBalance": LeaveBalanceOut,
+    "StaffLeaveRequest": StaffLeaveRequestOut,
+    "AppraisalCycle": AppraisalCycleOut,
+    "StaffGoal": StaffGoalOut,
+    "StaffObservation": StaffObservationOut,
+    "AppraisalReview": AppraisalReviewOut,
+    "PdCourse": PdCourseOut,
+    "StaffCertification": StaffCertificationOut,
+    "AppraisalAiSuggestion": AppraisalAiSuggestionOut,
+    "CoverRequest": CoverRequestOut,
+    "CoverProposal": CoverProposalOut,
+    "CoverAssignment": CoverAssignmentOut,
+    "CoverFairnessRule": CoverFairnessRuleOut,
+    "CoverLoad": CoverLoadOut,
 }
+
+# Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.
+NULL_WHEN_UNREADABLE: dict[str, frozenset[str]] = {"AppraisalAiSuggestion": frozenset({"text"})}
