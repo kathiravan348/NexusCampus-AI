@@ -1,4 +1,4 @@
-"""M71 research contract models (shapes and names as the frozen `research.ts`, NEX-454)."""
+"""M71 research contract models (shapes and names as the frozen `research.ts` and `research-outputs.ts`)."""
 
 from datetime import date, datetime
 from typing import Literal
@@ -9,6 +9,14 @@ ResearchTeamRole = Literal["principal_investigator", "co_investigator", "researc
 ResearchProjectStatus = Literal["proposed", "active", "completed", "withdrawn"]
 ResearchGrantStatus = Literal["drafting", "submitted", "awarded", "declined", "closed"]
 ResearchBudgetCategory = Literal["staff", "equipment", "consumables", "travel", "overhead", "other"]
+ResearchPublicationKind = Literal[
+    "journal_article", "conference_paper", "book", "book_chapter", "thesis", "report", "dataset", "other"
+]
+ResearchPublicationStatus = Literal["draft", "submitted", "accepted", "published", "rejected"]
+ResearchRiskLevel = Literal["minimal", "low", "moderate", "high"]
+ResearchEthicsStatus = Literal[
+    "draft", "submitted", "approved", "approved_with_conditions", "rejected", "expired", "withdrawn"
+]
 
 
 class ResearchTeamMemberOut(Contract):
@@ -61,5 +69,51 @@ class ResearchBudgetLineOut(Contract):
     currency: str
     budget_amount: int
     spent_amount: int
+    created_at: datetime
+    updated_at: datetime
+
+
+class ResearchPublicationAuthorOut(Contract):
+    order: int
+    staff_profile_id: str | None
+    learner_id: str | None
+    external_name: str | None
+
+
+class ResearchPublicationOut(Contract):
+    id: str
+    tenant_id: str
+    institution_id: str
+    project_id: str | None
+    kind: ResearchPublicationKind
+    title: str
+    venue: str | None
+    status: ResearchPublicationStatus
+    doi: str | None
+    published_on: date | None
+    authors: list[ResearchPublicationAuthorOut]
+    file_id: str | None
+    open_access: bool
+    created_at: datetime
+    updated_at: datetime
+
+
+class ResearchEthicsApprovalOut(Contract):
+    id: str
+    tenant_id: str
+    project_id: str
+    committee_name: str
+    reference: str | None
+    risk_level: ResearchRiskLevel
+    involves_human_participants: bool
+    involves_minors: bool
+    status: ResearchEthicsStatus
+    submitted_at: datetime | None
+    decided_by_staff_profile_id: str | None
+    decided_at: datetime | None
+    conditions: str | None
+    valid_from: date | None
+    valid_until: date | None
+    decision_file_id: str | None
     created_at: datetime
     updated_at: datetime
