@@ -141,7 +141,7 @@
 | NEX-482 | Build: M87 writes on the real backend (apply, submit, withdraw, review, decide, AI match decision) — split from NEX-451 (D185) | D | done | Gemini → Claude | 481 |
 | NEX-452 | Build: DB + read API for M88 statutory return packs (global), runs, issues — migration `0090`; archive split to NEX-483, writes to NEX-484 (D185) | D | done | Gemini → Claude | 482 |
 | NEX-483 | Build: DB + read API for M88 archive records and WORM versions (database-enforced) — migration `0091`; split from NEX-452 (D185) | D | done | Gemini | 452 |
-| NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | planned | → Claude | 483 |
+| NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | done | Claude | 483 |
 | NEX-453 | Build: DB + read API for M90 bodies, meetings, resolutions, minutes, AI summaries — migration `0092`; policies split to NEX-485, writes to NEX-486 (D185, D186) | D | planned | → Claude | 484 |
 | NEX-486 | Build: M90 governance writes on the real backend (meetings, resolutions, minutes approval, AI summary decision) — split from NEX-453 (D185); before NEX-485 (D186) | D | planned | → Claude | 453 |
 | NEX-485 | Build: DB + API for M90 policies, versions, acknowledgements: reads, version approval with supersede, acknowledgement L2 — migration `0093`; split from NEX-453 (D185); NEX-487 merged in (D186) | D | planned | → Claude | 486 |

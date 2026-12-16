@@ -1,4 +1,4 @@
-"""Shared DB row helpers for M88 tests (NEX-483)."""
+"""Shared DB row helpers for M88 tests (NEX-483, NEX-484)."""
 
 from typing import Any
 
@@ -142,3 +142,30 @@ def cleanup_archive(conn: Any) -> None:
         conn.execute(text("DELETE FROM archive_records WHERE id LIKE 'm88-arc-%'"))
     finally:
         conn.execute(text("ALTER TABLE archive_record_versions ENABLE TRIGGER archive_record_versions_append_only"))
+
+
+def teacher_role(conn: Any) -> str:
+    """The role of the ten-ls teacher used for permission edges."""
+    role_id = conn.scalar(
+        text(
+            "SELECT ra.role_id FROM role_assignments ra JOIN users u ON u.id = ra.user_id "
+            "WHERE u.email = 'arjun.mehta@littlesteps.example.edu' AND ra.tenant_id = 'ten-ls' LIMIT 1"
+        )
+    )
+    assert role_id is not None
+    return str(role_id)
+
+
+def set_permission(conn: Any, role_id: str, code: str, present: bool) -> bool:
+    """Add or remove one ten-ls role permission; returns whether it was there before."""
+    params = {"r": role_id, "c": code}
+    where = "WHERE tenant_id = 'ten-ls' AND role_id = :r AND permission_code = :c"
+    had = bool(conn.scalar(text(f"SELECT 1 FROM role_permissions {where}"), params))  # noqa: S608
+    if present and not had:
+        conn.execute(
+            text("INSERT INTO role_permissions (tenant_id, role_id, permission_code) VALUES ('ten-ls', :r, :c)"),
+            params,
+        )
+    elif not present and had:
+        conn.execute(text(f"DELETE FROM role_permissions {where}"), params)  # noqa: S608
+    return had
