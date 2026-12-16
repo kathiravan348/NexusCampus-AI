@@ -19,7 +19,7 @@ from nexus.seed import demo
 from nexus.seed.demo import load_fixtures, seed
 from nexus.seed.stage3 import STAGE3_TABLES, Row, Sealer
 from nexus.seed.stage4 import STAGE4_TABLES
-from nexus.seed.stage5 import STAGE5_TABLES, seed_stage5
+from nexus.seed.stage5 import STAGE5_TABLES, row_tenant, seed_stage5
 from nexus.settings import get_settings
 from tests.db.conftest import DbUrls
 
@@ -350,6 +350,11 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
         "shifts": ("ten-rv", "shifts", "shift-rv"),
         "appraisal-cycles": ("ten-rv", "appraisalCycles", "appr-cycle-rv"),
         "cover-requests": ("ten-nb", "coverRequests", "cover-req-nb-covered"),
+        "stock-items": ("ten-rv", "stockItems", "item-rv-paper"),
+        "vendors": ("ten-rv", "vendors", "vnd-rv-paper"),
+        "facility-bookings": ("ten-nb", "facilityBookings", "fkb-nb-requested"),
+        "service-catalogue-items": ("ten-nb", "serviceCatalogueItems", "sci-nb-academic"),
+        "lab-risk-checks": ("ten-nb", "labRiskChecks", "lrk-nb-blocked"),
     }
     try:
         seed(test_db.owner_url, reset=True, data={**fixtures, "stage5": {}}, vault=vault)
@@ -361,7 +366,7 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
             assert {table: before[table] for table in earlier_rows} == earlier_rows
             for key, table in STAGE5_TABLES:
                 assert Counter(row["tenant_id"] for row in before[table]) == Counter(
-                    row["tenantId"] for row in stage5[key]
+                    row_tenant(stage5, key, row) for row in stage5[key]
                 ), table
             assert {row["id"] for row in before["payroll_rule_packs"]} == set(pack_ids)
             assert ENCRYPTED_COLUMNS["staff_leave_requests", "reason"].purpose == "field_health"

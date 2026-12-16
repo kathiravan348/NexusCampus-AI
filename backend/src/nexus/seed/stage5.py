@@ -1,5 +1,8 @@
 """Stage 5 demo fixtures, written under the caller's tenant scope."""
 
+from typing import cast
+from uuid import NAMESPACE_URL, uuid5
+
 from sqlalchemy import Connection, column, table
 from sqlalchemy.dialects.postgresql import JSONB, insert
 
@@ -40,13 +43,57 @@ STAGE5_TABLES = (
     ("coverProposals", "cover_proposals"),
     ("coverAssignments", "cover_assignments"),
     ("coverFairnessRules", "cover_fairness_rules"),
+    # Part 2 (NEX-457): M57 inventory and audits, M58 procurement, M59 facilities, M63 service desk, M89 labs.
+    ("inventoryStores", "inventory_stores"),
+    ("stockItems", "stock_items"),
+    ("stockLevels", "stock_levels"),
+    ("stockMovements", "stock_movements"),
+    ("assets", "assets"),
+    ("stockCounts", "stock_counts"),
+    ("stockCountLines", "stock_count_lines"),
+    ("assetAudits", "asset_audits"),
+    ("assetAuditLines", "asset_audit_lines"),
+    ("stockReorderSuggestions", "stock_reorder_suggestions"),
+    ("vendors", "vendors"),
+    ("purchaseRequisitions", "purchase_requisitions"),
+    ("vendorQuotes", "vendor_quotes"),
+    ("procurementQuoteComparisons", "procurement_quote_comparisons"),
+    ("purchaseOrders", "purchase_orders"),
+    ("goodsReceipts", "goods_receipts"),
+    ("vendorInvoices", "vendor_invoices"),
+    ("purchaseThreeWayMatches", "purchase_three_way_matches"),
+    ("facilityBookings", "facility_bookings"),
+    ("maintenanceTickets", "maintenance_tickets"),
+    ("maintenancePlans", "maintenance_plans"),
+    ("maintenanceAiTriages", "maintenance_ai_triages"),
+    ("serviceCatalogueItems", "service_catalogue_items"),
+    ("serviceRequests", "service_requests"),
+    ("serviceRequestEvents", "service_request_events"),
+    ("serviceDeskAiSuggestions", "service_desk_ai_suggestions"),
+    ("labSafetyLogEntries", "lab_safety_log_entries"),
+    ("labRiskChecks", "lab_risk_checks"),
+    ("equipmentCalibrations", "equipment_calibrations"),
+    ("practicalCompetencies", "practical_competencies"),
+    ("practicalLogEntries", "practical_log_entries"),
 )
 STAGE5_TABLES_CHILD_FIRST = tuple(table for _, table in reversed(STAGE5_TABLES))
 
 _COMPOSITE_KEYS = {
     "staff_attendance_days": ("tenant_id", "staff_profile_id", "date"),
     "leave_balances": ("tenant_id", "staff_profile_id", "leave_type_id", "year"),
+    "stock_levels": ("tenant_id", "store_id", "stock_item_id"),
+    "purchase_three_way_matches": ("tenant_id", "vendor_invoice_id"),
 }
+# Contract shapes without `tenantId` take their parent's tenant: (parent collection, parent id field).
+_PARENT_TENANT = {"purchaseThreeWayMatches": ("vendorInvoices", "vendorInvoiceId")}
+
+
+def row_tenant(data: Row, key: str, row: Row) -> str | None:
+    """The tenant a fixture row belongs to (its own `tenantId`, else its parent's)."""
+    if "tenantId" in row:
+        return cast(str, row["tenantId"])
+    parent_key, field = _PARENT_TENANT[key]
+    return next((parent["tenantId"] for parent in data.get(parent_key, []) if parent["id"] == row[field]), None)
 
 
 def seed_stage5_globals(conn: Connection, data: Row) -> dict[str, int]:
@@ -64,7 +111,7 @@ def seed_stage5(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> 
     """Upsert one tenant's demo rows and return the number written per table."""
     counts: dict[str, int] = {}
     for key, table_name in STAGE5_TABLES:
-        rows = [row for row in data.get(key, []) if row["tenantId"] == tenant_id]
+        rows = [{**row, "tenantId": tenant_id} for row in data.get(key, []) if row_tenant(data, key, row) == tenant_id]
         if not rows:
             continue
         columns = _columns(conn, table_name)
@@ -79,6 +126,9 @@ def seed_stage5(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> 
                 for name, value in ((_snake(field), value) for field, value in row.items())
                 if name in columns
             }
+            if "client_id" in columns and "client_id" not in record:
+                # Contract shapes hide the offline dedupe id; a stable one keeps re-runs idempotent.
+                record["client_id"] = str(uuid5(NAMESPACE_URL, f"nexus-demo:{table_name}:{row['id']}"))
             insertion = insert(destination).values(record)
             # The migration role can bypass RLS, so a conflicting row also has to match the tenant.
             statement = insertion.on_conflict_do_update(

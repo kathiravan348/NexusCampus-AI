@@ -35457,6 +35457,4290 @@
         "createdAt": "2026-01-15T09:00:00Z",
         "updatedAt": "2026-08-20T10:30:00Z"
       }
+    ],
+    "inventoryStores": [
+      {
+        "id": "store-ls-main",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "custodianStaffProfileId": "rp-ls-arjun-staff",
+        "code": "MAIN",
+        "name": "Classroom Supplies",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "store-rv-north",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "custodianStaffProfileId": "rp-rv-tom-staff",
+        "code": "NORTH",
+        "name": "North Supply Store",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "store-rv-south",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "custodianStaffProfileId": "rp-rv-amira-staff",
+        "code": "SOUTH",
+        "name": "South Supply Store",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "store-nb-main",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "custodianStaffProfileId": "rp-nb-elena-staff",
+        "code": "MAIN",
+        "name": "Science and Arts Supplies",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "store-ax-main",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "custodianStaffProfileId": "rp-ax-meena-staff",
+        "code": "MAIN",
+        "name": "Teaching Materials",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "store-hm-main",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "custodianStaffProfileId": "rp-hm-daniel-staff",
+        "code": "MAIN",
+        "name": "Music Equipment Store",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "stockItems": [
+      {
+        "id": "item-ls-paint",
+        "tenantId": "ten-ls",
+        "sku": "PAINT",
+        "name": "Washable Paint Set",
+        "unit": "pack",
+        "unitCost": 18000,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "INR",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-ls-brush",
+        "tenantId": "ten-ls",
+        "sku": "BRUSH",
+        "name": "Wide Paint Brush",
+        "unit": "each",
+        "unitCost": 6500,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "INR",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-rv-paper",
+        "tenantId": "ten-rv",
+        "sku": "PAPER-A4",
+        "name": "A4 Copy Paper",
+        "unit": "ream",
+        "unitCost": 450,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "GBP",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-nb-cleaner",
+        "tenantId": "ten-nb",
+        "sku": "CLEANER",
+        "name": "Glassware Detergent",
+        "unit": "litre",
+        "unitCost": 1950,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "USD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-nb-clay",
+        "tenantId": "ten-nb",
+        "sku": "CLAY",
+        "name": "Pottery Clay",
+        "unit": "kg",
+        "unitCost": 290,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "USD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-ax-pencil",
+        "tenantId": "ten-ax",
+        "sku": "PENCIL",
+        "name": "Exam Pencils",
+        "unit": "box",
+        "unitCost": 12500,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "INR",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "item-hm-cable",
+        "tenantId": "ten-hm",
+        "sku": "CABLE",
+        "name": "Speaker Cable",
+        "unit": "metre",
+        "unitCost": 270,
+        "reorderLevel": 10,
+        "reorderQuantity": 20,
+        "currency": "SGD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "stockLevels": [
+      {
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-paint",
+        "onHand": 7,
+        "belowReorder": true
+      },
+      {
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-brush",
+        "onHand": 16,
+        "belowReorder": false
+      },
+      {
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "stockItemId": "item-rv-paper",
+        "onHand": 8,
+        "belowReorder": true
+      },
+      {
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-south",
+        "stockItemId": "item-rv-paper",
+        "onHand": 6,
+        "belowReorder": true
+      },
+      {
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-cleaner",
+        "onHand": 9,
+        "belowReorder": true
+      },
+      {
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-clay",
+        "onHand": 25,
+        "belowReorder": false
+      },
+      {
+        "tenantId": "ten-ax",
+        "storeId": "store-ax-main",
+        "stockItemId": "item-ax-pencil",
+        "onHand": 5,
+        "belowReorder": true
+      },
+      {
+        "tenantId": "ten-hm",
+        "storeId": "store-hm-main",
+        "stockItemId": "item-hm-cable",
+        "onHand": 4,
+        "belowReorder": true
+      }
+    ],
+    "stockMovements": [
+      {
+        "id": "move-ls-paint-receipt",
+        "clientId": "10000000-0000-4000-8000-000000000001",
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-paint",
+        "kind": "receipt",
+        "quantity": 8,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-ls-brush-receipt",
+        "clientId": "10000000-0000-4000-8000-000000000002",
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-brush",
+        "kind": "receipt",
+        "quantity": 16,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-ls-count-correction",
+        "clientId": "10000000-0000-4000-8000-000000000003",
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-paint",
+        "kind": "count_correction",
+        "quantity": -1,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": "Approved stock count found one fewer paint pack.",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "occurredAt": "2026-11-06T11:00:00Z",
+        "createdAt": "2026-11-06T11:00:00Z"
+      },
+      {
+        "id": "move-rv-receipt",
+        "clientId": "10000000-0000-4000-8000-000000000004",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "stockItemId": "item-rv-paper",
+        "kind": "receipt",
+        "quantity": 18,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-rv-issue",
+        "clientId": "10000000-0000-4000-8000-000000000005",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "stockItemId": "item-rv-paper",
+        "kind": "issue",
+        "quantity": 4,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": "rp-rv-tom-staff",
+        "reason": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "occurredAt": "2026-11-03T09:00:00Z",
+        "createdAt": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": "move-rv-transfer-out",
+        "clientId": "10000000-0000-4000-8000-000000000006",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "stockItemId": "item-rv-paper",
+        "kind": "transfer_out",
+        "quantity": 6,
+        "counterpartStoreId": "store-rv-south",
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "occurredAt": "2026-11-04T09:00:00Z",
+        "createdAt": "2026-11-04T09:00:00Z"
+      },
+      {
+        "id": "move-rv-transfer-in",
+        "clientId": "10000000-0000-4000-8000-000000000007",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-south",
+        "stockItemId": "item-rv-paper",
+        "kind": "transfer_in",
+        "quantity": 6,
+        "counterpartStoreId": "store-rv-north",
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-rv-amira-staff",
+        "occurredAt": "2026-11-04T09:00:00Z",
+        "createdAt": "2026-11-04T09:00:00Z"
+      },
+      {
+        "id": "move-nb-cleaner-receipt",
+        "clientId": "10000000-0000-4000-8000-000000000008",
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-cleaner",
+        "kind": "receipt",
+        "quantity": 11,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-nb-clay-receipt",
+        "clientId": "10000000-0000-4000-8000-000000000009",
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-clay",
+        "kind": "receipt",
+        "quantity": 25,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-nb-adjustment",
+        "clientId": "10000000-0000-4000-8000-00000000000a",
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-cleaner",
+        "kind": "adjustment",
+        "quantity": -2,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": "Two litres discarded after a container leaked.",
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-03T09:00:00Z",
+        "createdAt": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": "move-ax-receipt",
+        "clientId": "10000000-0000-4000-8000-00000000000b",
+        "tenantId": "ten-ax",
+        "storeId": "store-ax-main",
+        "stockItemId": "item-ax-pencil",
+        "kind": "receipt",
+        "quantity": 5,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-ax-meena-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": "move-hm-receipt",
+        "clientId": "10000000-0000-4000-8000-00000000000c",
+        "tenantId": "ten-hm",
+        "storeId": "store-hm-main",
+        "stockItemId": "item-hm-cable",
+        "kind": "receipt",
+        "quantity": 4,
+        "counterpartStoreId": null,
+        "issuedToStaffProfileId": null,
+        "reason": null,
+        "recordedByStaffProfileId": "rp-hm-daniel-staff",
+        "occurredAt": "2026-11-02T09:00:00Z",
+        "createdAt": "2026-11-02T09:00:00Z"
+      }
+    ],
+    "assets": [
+      {
+        "id": "asset-ls-shelf",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "custodianStaffProfileId": "rp-ls-arjun-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "INR",
+        "depreciationMethod": "straight_line",
+        "usefulLifeMonths": 60,
+        "residualValue": 0,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "LS-SHELF",
+        "name": "Low Storage Shelf",
+        "category": "furniture",
+        "locationText": "Learning Room",
+        "purchaseCost": 300000,
+        "status": "in_use",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-rv-projector",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "custodianStaffProfileId": "rp-rv-tom-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "GBP",
+        "depreciationMethod": "straight_line",
+        "usefulLifeMonths": 36,
+        "residualValue": 0,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "RV-PROJECTOR",
+        "name": "Classroom Projector",
+        "category": "it",
+        "locationText": "North AV Cabinet",
+        "purchaseCost": 72000,
+        "status": "in_store",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-rv-goal",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "custodianStaffProfileId": "rp-rv-amira-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "GBP",
+        "depreciationMethod": "none",
+        "usefulLifeMonths": null,
+        "residualValue": 0,
+        "disposedOn": "2026-11-03",
+        "photoFileId": null,
+        "tag": "RV-GOAL",
+        "name": "Portable Training Goal",
+        "category": "sports",
+        "locationText": null,
+        "purchaseCost": 8000,
+        "status": "disposed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-nb-centrifuge",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "custodianStaffProfileId": "rp-nb-elena-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "USD",
+        "depreciationMethod": "straight_line",
+        "usefulLifeMonths": 60,
+        "residualValue": 0,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "NB-CENTRIFUGE",
+        "name": "Bench Centrifuge",
+        "category": "lab",
+        "locationText": "Teaching Laboratory",
+        "purchaseCost": 120000,
+        "status": "in_use",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-nb-van",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "custodianStaffProfileId": "rp-nb-elena-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "USD",
+        "depreciationMethod": "none",
+        "usefulLifeMonths": null,
+        "residualValue": 0,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "NB-VAN",
+        "name": "Equipment Van",
+        "category": "vehicle",
+        "locationText": "Service Bay",
+        "purchaseCost": 3600000,
+        "status": "under_repair",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-ax-classroom",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "custodianStaffProfileId": "rp-ax-meena-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "INR",
+        "depreciationMethod": "straight_line",
+        "usefulLifeMonths": 120,
+        "residualValue": 0,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "AX-PREFAB",
+        "name": "Modular Classroom",
+        "category": "building",
+        "locationText": "Teaching Annex",
+        "purchaseCost": 60000000,
+        "status": "in_use",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "asset-hm-keyboard",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "custodianStaffProfileId": "rp-hm-daniel-staff",
+        "purchasedOn": "2026-09-05",
+        "currency": "SGD",
+        "depreciationMethod": "straight_line",
+        "usefulLifeMonths": 36,
+        "residualValue": 3000,
+        "disposedOn": null,
+        "photoFileId": null,
+        "tag": "HM-KEYBOARD",
+        "name": "Portable Keyboard",
+        "category": "other",
+        "locationText": "Practice Room",
+        "purchaseCost": 39000,
+        "status": "lost",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "stockCounts": [
+      {
+        "id": "count-ls-approved",
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "status": "approved",
+        "scheduledOn": "2026-11-06",
+        "startedAt": "2026-11-06T09:00:00Z",
+        "submittedByStaffProfileId": "rp-ls-arjun-staff",
+        "submittedAt": "2026-11-06T10:00:00Z",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-11-06T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "count-rv-submitted",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "status": "submitted",
+        "scheduledOn": "2026-11-06",
+        "startedAt": "2026-11-06T09:00:00Z",
+        "submittedByStaffProfileId": "rp-rv-tom-staff",
+        "submittedAt": "2026-11-06T10:00:00Z",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "count-nb-counting",
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "status": "counting",
+        "scheduledOn": "2026-11-06",
+        "startedAt": "2026-11-06T09:00:00Z",
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "count-ax-planned",
+        "tenantId": "ten-ax",
+        "storeId": "store-ax-main",
+        "status": "planned",
+        "scheduledOn": "2026-11-06",
+        "startedAt": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "count-hm-cancelled",
+        "tenantId": "ten-hm",
+        "storeId": "store-hm-main",
+        "status": "cancelled",
+        "scheduledOn": "2026-11-06",
+        "startedAt": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "stockCountLines": [
+      {
+        "id": "count-line-ls-paint",
+        "clientId": "20000000-0000-4000-8000-000000000001",
+        "tenantId": "ten-ls",
+        "stockCountId": "count-ls-approved",
+        "stockItemId": "item-ls-paint",
+        "expectedQuantity": 8,
+        "countedQuantity": 7,
+        "variance": -1,
+        "note": "One paint pack short on recount.",
+        "countedByStaffProfileId": "rp-ls-arjun-staff",
+        "countedAt": "2026-11-06T09:30:00Z",
+        "createdAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "count-line-ls-brush",
+        "clientId": "20000000-0000-4000-8000-000000000002",
+        "tenantId": "ten-ls",
+        "stockCountId": "count-ls-approved",
+        "stockItemId": "item-ls-brush",
+        "expectedQuantity": 16,
+        "countedQuantity": 16,
+        "variance": 0,
+        "note": null,
+        "countedByStaffProfileId": "rp-ls-arjun-staff",
+        "countedAt": "2026-11-06T09:30:00Z",
+        "createdAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "count-line-rv-paper",
+        "clientId": "20000000-0000-4000-8000-000000000003",
+        "tenantId": "ten-rv",
+        "stockCountId": "count-rv-submitted",
+        "stockItemId": "item-rv-paper",
+        "expectedQuantity": 8,
+        "countedQuantity": 8,
+        "variance": 0,
+        "note": null,
+        "countedByStaffProfileId": "rp-rv-tom-staff",
+        "countedAt": "2026-11-06T09:30:00Z",
+        "createdAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "count-line-nb-cleaner",
+        "clientId": "20000000-0000-4000-8000-000000000004",
+        "tenantId": "ten-nb",
+        "stockCountId": "count-nb-counting",
+        "stockItemId": "item-nb-cleaner",
+        "expectedQuantity": 9,
+        "countedQuantity": 9,
+        "variance": 0,
+        "note": null,
+        "countedByStaffProfileId": "rp-nb-elena-staff",
+        "countedAt": "2026-11-06T09:30:00Z",
+        "createdAt": "2026-11-06T09:30:00Z"
+      }
+    ],
+    "assetAudits": [
+      {
+        "id": "audit-ls-main",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "status": "closed",
+        "startedOn": "2026-11-05",
+        "closedOn": "2026-11-07",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "audit-rv-main",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "status": "open",
+        "startedOn": "2026-11-05",
+        "closedOn": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "audit-nb-main",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "status": "open",
+        "startedOn": "2026-11-05",
+        "closedOn": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "audit-ax-main",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "status": "closed",
+        "startedOn": "2026-11-05",
+        "closedOn": "2026-11-07",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "audit-hm-main",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "status": "open",
+        "startedOn": "2026-11-05",
+        "closedOn": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "assetAuditLines": [
+      {
+        "id": "audit-line-ls-shelf",
+        "tenantId": "ten-ls",
+        "assetAuditId": "audit-ls-main",
+        "assetId": "asset-ls-shelf",
+        "result": "found",
+        "foundLocationText": null,
+        "note": null,
+        "photoFileId": null,
+        "checkedByStaffProfileId": "rp-ls-arjun-staff",
+        "checkedAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "audit-line-rv-projector",
+        "tenantId": "ten-rv",
+        "assetAuditId": "audit-rv-main",
+        "assetId": "asset-rv-projector",
+        "result": "moved",
+        "foundLocationText": "South AV Cabinet",
+        "note": null,
+        "photoFileId": null,
+        "checkedByStaffProfileId": "rp-rv-tom-staff",
+        "checkedAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "audit-line-nb-van",
+        "tenantId": "ten-nb",
+        "assetAuditId": "audit-nb-main",
+        "assetId": "asset-nb-van",
+        "result": "damaged",
+        "foundLocationText": null,
+        "note": "Rear door latch needs repair.",
+        "photoFileId": null,
+        "checkedByStaffProfileId": "rp-nb-elena-staff",
+        "checkedAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "audit-line-ax-classroom",
+        "tenantId": "ten-ax",
+        "assetAuditId": "audit-ax-main",
+        "assetId": "asset-ax-classroom",
+        "result": "found",
+        "foundLocationText": null,
+        "note": null,
+        "photoFileId": null,
+        "checkedByStaffProfileId": "rp-ax-meena-staff",
+        "checkedAt": "2026-11-06T09:30:00Z"
+      },
+      {
+        "id": "audit-line-hm-keyboard",
+        "tenantId": "ten-hm",
+        "assetAuditId": "audit-hm-main",
+        "assetId": "asset-hm-keyboard",
+        "result": "missing",
+        "foundLocationText": null,
+        "note": "Keyboard was absent from the assigned practice room.",
+        "photoFileId": null,
+        "checkedByStaffProfileId": "rp-hm-daniel-staff",
+        "checkedAt": "2026-11-06T09:30:00Z"
+      }
+    ],
+    "stockReorderSuggestions": [
+      {
+        "id": "reorder-ls-paint",
+        "tenantId": "ten-ls",
+        "storeId": "store-ls-main",
+        "stockItemId": "item-ls-paint",
+        "aiGenerated": true,
+        "suggestedQuantity": 20,
+        "reasons": [
+          "On-hand quantity 7 is below the reorder level of 10."
+        ],
+        "createdAt": "2026-11-07T09:00:00Z",
+        "decision": "pending",
+        "decidedQuantity": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "reorder-rv-paper",
+        "tenantId": "ten-rv",
+        "storeId": "store-rv-north",
+        "stockItemId": "item-rv-paper",
+        "aiGenerated": true,
+        "suggestedQuantity": 20,
+        "reasons": [
+          "On-hand quantity 8 is below the reorder level of 10."
+        ],
+        "createdAt": "2026-11-07T09:00:00Z",
+        "decision": "accepted",
+        "decidedQuantity": null,
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "decidedAt": "2026-11-07T11:00:00Z"
+      },
+      {
+        "id": "reorder-nb-cleaner",
+        "tenantId": "ten-nb",
+        "storeId": "store-nb-main",
+        "stockItemId": "item-nb-cleaner",
+        "aiGenerated": true,
+        "suggestedQuantity": 20,
+        "reasons": [
+          "On-hand quantity 9 is below the reorder level of 10."
+        ],
+        "createdAt": "2026-11-07T09:00:00Z",
+        "decision": "edited",
+        "decidedQuantity": 15,
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-11-07T11:00:00Z"
+      },
+      {
+        "id": "reorder-ax-pencil",
+        "tenantId": "ten-ax",
+        "storeId": "store-ax-main",
+        "stockItemId": "item-ax-pencil",
+        "aiGenerated": true,
+        "suggestedQuantity": 20,
+        "reasons": [
+          "On-hand quantity 5 is below the reorder level of 10."
+        ],
+        "createdAt": "2026-11-07T09:00:00Z",
+        "decision": "rejected",
+        "decidedQuantity": null,
+        "decidedByStaffProfileId": "rp-ax-meena-staff",
+        "decidedAt": "2026-11-07T11:00:00Z"
+      },
+      {
+        "id": "reorder-hm-cable",
+        "tenantId": "ten-hm",
+        "storeId": "store-hm-main",
+        "stockItemId": "item-hm-cable",
+        "aiGenerated": true,
+        "suggestedQuantity": 20,
+        "reasons": [
+          "On-hand quantity 4 is below the reorder level of 10."
+        ],
+        "createdAt": "2026-11-07T09:00:00Z",
+        "decision": "pending",
+        "decidedQuantity": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      }
+    ],
+    "vendors": [
+      {
+        "id": "vnd-ls-craft",
+        "tenantId": "ten-ls",
+        "name": "Kaveri Craft Supplies",
+        "code": "KCS-01",
+        "contactName": "Nandini Rao",
+        "contactEmail": "orders-kaveri@example.com",
+        "phone": "+919000000101",
+        "taxIdLast4": "4K92",
+        "bankAccountLast4": "3104",
+        "einvoiceProviderKey": "in_gst_irp",
+        "externalRef": "EXT-LS-01",
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-ls-art",
+        "tenantId": "ten-ls",
+        "name": "Deccan Art House",
+        "code": "DAH-02",
+        "contactName": "Prakash Menon",
+        "contactEmail": "sales-deccan@example.com",
+        "phone": "+919000000102",
+        "taxIdLast4": "7M18",
+        "bankAccountLast4": "5219",
+        "einvoiceProviderKey": "in_gst_irp",
+        "externalRef": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-rv-paper",
+        "tenantId": "ten-rv",
+        "name": "Aire Valley Stationers",
+        "code": "AVS-01",
+        "contactName": "Gareth Shaw",
+        "contactEmail": "desk-aire@example.com",
+        "phone": "+441130000101",
+        "taxIdLast4": "9P44",
+        "bankAccountLast4": "6012",
+        "einvoiceProviderKey": "uk_peppol",
+        "externalRef": "EXT-RV-01",
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-rv-office",
+        "tenantId": "ten-rv",
+        "name": "Yorkshire School Supply",
+        "code": "YSS-02",
+        "contactName": "Fiona Briggs",
+        "contactEmail": null,
+        "phone": "+441130000102",
+        "taxIdLast4": "3B71",
+        "bankAccountLast4": "7845",
+        "einvoiceProviderKey": "uk_peppol",
+        "externalRef": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-rv-blocked",
+        "tenantId": "ten-rv",
+        "name": "Pennine Bulk Goods",
+        "code": "PBG-99",
+        "contactName": null,
+        "contactEmail": null,
+        "phone": null,
+        "taxIdLast4": null,
+        "bankAccountLast4": null,
+        "einvoiceProviderKey": null,
+        "externalRef": null,
+        "status": "blocked",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-nb-lab",
+        "tenantId": "ten-nb",
+        "name": "Hudson Lab Supply",
+        "code": "HLS-01",
+        "contactName": "Diane Morales",
+        "contactEmail": "billing-hudson@example.com",
+        "phone": "+15185550101",
+        "taxIdLast4": "6N23",
+        "bankAccountLast4": "8811",
+        "einvoiceProviderKey": "us_edi",
+        "externalRef": "EXT-NB-01",
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-nb-chem",
+        "tenantId": "ten-nb",
+        "name": "Mohawk Science Distributors",
+        "code": "MSD-02",
+        "contactName": "Alan Cho",
+        "contactEmail": "quotes-mohawk@example.com",
+        "phone": "+15185550102",
+        "taxIdLast4": "2C89",
+        "bankAccountLast4": "1490",
+        "einvoiceProviderKey": null,
+        "externalRef": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-ax-stationery",
+        "tenantId": "ten-ax",
+        "name": "Coromandel Exam Supplies",
+        "code": "CES-01",
+        "contactName": "Vignesh Subramanian",
+        "contactEmail": "orders-coromandel@example.com",
+        "phone": "+919000000401",
+        "taxIdLast4": "8T55",
+        "bankAccountLast4": "2409",
+        "einvoiceProviderKey": "in_gst_irp",
+        "externalRef": "EXT-AX-01",
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-ax-print",
+        "tenantId": "ten-ax",
+        "name": "Marina Stationery Mart",
+        "code": "MSM-02",
+        "contactName": "Kavitha Sundaram",
+        "contactEmail": "sales-marina@example.com",
+        "phone": "+919000000402",
+        "taxIdLast4": "5R31",
+        "bankAccountLast4": "9132",
+        "einvoiceProviderKey": "in_gst_irp",
+        "externalRef": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-hm-audio",
+        "tenantId": "ten-hm",
+        "name": "Straits Audio Gear",
+        "code": "SAG-01",
+        "contactName": "Kenneth Tan",
+        "contactEmail": "orders-straits@example.com",
+        "phone": "+6560000101",
+        "taxIdLast4": "4S12",
+        "bankAccountLast4": "3308",
+        "einvoiceProviderKey": "sg_invoicenow",
+        "externalRef": "EXT-HM-01",
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vnd-hm-sound",
+        "tenantId": "ten-hm",
+        "name": "Merlion Sound Works",
+        "code": "MSW-02",
+        "contactName": "Farah Lim",
+        "contactEmail": "quotes-merlion@example.com",
+        "phone": "+6560000102",
+        "taxIdLast4": "9W67",
+        "bankAccountLast4": "5520",
+        "einvoiceProviderKey": "sg_invoicenow",
+        "externalRef": null,
+        "status": "active",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "purchaseRequisitions": [
+      {
+        "id": "pr-ls-art",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "number": "PR-LS-001",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "purpose": "Term 2 painting and craft stock",
+        "currency": "INR",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ls-paint",
+            "description": "Washable Paint Set",
+            "quantity": 10,
+            "estimatedUnitCost": 18000
+          },
+          {
+            "lineNo": 2,
+            "stockItemId": "item-ls-brush",
+            "description": "Wide Paint Brush",
+            "quantity": 20,
+            "estimatedUnitCost": 6500
+          }
+        ],
+        "submittedAt": "2026-10-05T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-10-06T10:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-ls-brush",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "number": "PR-LS-002",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "purpose": "Term 3 reserve brushes",
+        "currency": "INR",
+        "status": "draft",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ls-brush",
+            "description": "Wide Paint Brush",
+            "quantity": 15,
+            "estimatedUnitCost": 6500
+          }
+        ],
+        "submittedAt": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-rv-autumn",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "number": "PR-RV-001",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "purpose": "Autumn exam paper stock",
+        "currency": "GBP",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-rv-paper",
+            "description": "A4 Copy Paper",
+            "quantity": 40,
+            "estimatedUnitCost": 450
+          }
+        ],
+        "submittedAt": "2026-10-02T09:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-03T11:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-rv-south",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "number": "PR-RV-002",
+        "requestedByStaffProfileId": "rp-rv-amira-staff",
+        "purpose": "South campus paper",
+        "currency": "GBP",
+        "status": "submitted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-rv-paper",
+            "description": "A4 Copy Paper",
+            "quantity": 25,
+            "estimatedUnitCost": 450
+          }
+        ],
+        "submittedAt": "2026-11-04T09:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-nb-lab",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "number": "PR-NB-001",
+        "requestedByStaffProfileId": "rp-nb-elena-staff",
+        "purpose": "Fall lab detergent and clay",
+        "currency": "USD",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-nb-cleaner",
+            "description": "Glassware Detergent",
+            "quantity": 10,
+            "estimatedUnitCost": 1950
+          },
+          {
+            "lineNo": 2,
+            "stockItemId": "item-nb-clay",
+            "description": "Pottery Clay",
+            "quantity": 30,
+            "estimatedUnitCost": 290
+          }
+        ],
+        "submittedAt": "2026-10-01T14:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-02T16:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-nb-cleaner",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "number": "PR-NB-002",
+        "requestedByStaffProfileId": "rp-nb-marcus-staff",
+        "purpose": "Detergent reserve",
+        "currency": "USD",
+        "status": "rejected",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-nb-cleaner",
+            "description": "Glassware Detergent",
+            "quantity": 20,
+            "estimatedUnitCost": 1950
+          }
+        ],
+        "submittedAt": "2026-10-18T14:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-19T15:00:00Z",
+        "decisionNote": "Current laboratory stock covers Fall 2026; defer until Spring 2027.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-nb-clay",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "number": "PR-NB-003",
+        "requestedByStaffProfileId": "rp-nb-elena-staff",
+        "purpose": "Workshop clay batch",
+        "currency": "USD",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-nb-clay",
+            "description": "Pottery Clay",
+            "quantity": 50,
+            "estimatedUnitCost": 290
+          }
+        ],
+        "submittedAt": "2026-10-20T14:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-21T15:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-ax-exam",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "number": "PR-AX-001",
+        "requestedByStaffProfileId": "rp-ax-meena-staff",
+        "purpose": "Batch 1 exam pencils",
+        "currency": "INR",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ax-pencil",
+            "description": "Exam Pencils",
+            "quantity": 12,
+            "estimatedUnitCost": 12500
+          }
+        ],
+        "submittedAt": "2026-10-04T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-10-05T10:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-ax-mock",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "number": "PR-AX-002",
+        "requestedByStaffProfileId": "rp-ax-suresh-staff",
+        "purpose": "Weekend mock pencils",
+        "currency": "INR",
+        "status": "cancelled",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ax-pencil",
+            "description": "Exam Pencils",
+            "quantity": 8,
+            "estimatedUnitCost": 12500
+          }
+        ],
+        "submittedAt": "2026-10-12T09:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-ax-winter",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "number": "PR-AX-003",
+        "requestedByStaffProfileId": "rp-ax-meena-staff",
+        "purpose": "Dec exam pencils",
+        "currency": "INR",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ax-pencil",
+            "description": "Exam Pencils",
+            "quantity": 10,
+            "estimatedUnitCost": 12500
+          }
+        ],
+        "submittedAt": "2026-11-02T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-11-03T10:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-hm-stage",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PR-HM-001",
+        "requestedByStaffProfileId": "rp-hm-daniel-staff",
+        "purpose": "Recital hall cables",
+        "currency": "SGD",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 50,
+            "estimatedUnitCost": 270
+          }
+        ],
+        "submittedAt": "2026-10-03T08:00:00Z",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-04T09:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-hm-studio",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PR-HM-002",
+        "requestedByStaffProfileId": "rp-hm-daniel-staff",
+        "purpose": "Practice room cables",
+        "currency": "SGD",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 20,
+            "estimatedUnitCost": 270
+          }
+        ],
+        "submittedAt": "2026-10-14T08:00:00Z",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-15T09:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pr-hm-recital",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PR-HM-003",
+        "requestedByStaffProfileId": "rp-hm-daniel-staff",
+        "purpose": "Showcase cables",
+        "currency": "SGD",
+        "status": "approved",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 30,
+            "estimatedUnitCost": 270
+          }
+        ],
+        "submittedAt": "2026-11-01T08:00:00Z",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-11-02T09:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "vendorQuotes": [
+      {
+        "id": "vqt-ls-craft",
+        "tenantId": "ten-ls",
+        "requisitionId": "pr-ls-art",
+        "vendorId": "vnd-ls-craft",
+        "quoteRef": "Q-LS-001",
+        "currency": "INR",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 17500,
+            "leadTimeDays": 4
+          },
+          {
+            "lineNo": 2,
+            "unitPrice": 6200,
+            "leadTimeDays": 4
+          }
+        ],
+        "totalAmount": 299000,
+        "fileId": "file-proc-q-ls-craft",
+        "receivedAt": "2026-10-07T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-ls-art",
+        "tenantId": "ten-ls",
+        "requisitionId": "pr-ls-art",
+        "vendorId": "vnd-ls-art",
+        "quoteRef": "Q-LS-002",
+        "currency": "INR",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 18200,
+            "leadTimeDays": 2
+          },
+          {
+            "lineNo": 2,
+            "unitPrice": 6500,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 312000,
+        "fileId": null,
+        "receivedAt": "2026-10-07T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-rv-paper",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-autumn",
+        "vendorId": "vnd-rv-paper",
+        "quoteRef": "Q-RV-001",
+        "currency": "GBP",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 430,
+            "leadTimeDays": 7
+          }
+        ],
+        "totalAmount": 17200,
+        "fileId": null,
+        "receivedAt": "2026-10-04T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-rv-office",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-autumn",
+        "vendorId": "vnd-rv-office",
+        "quoteRef": "Q-RV-002",
+        "currency": "GBP",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 450,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 18000,
+        "fileId": "file-proc-q-rv-office",
+        "receivedAt": "2026-10-04T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-rv-paper-south",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-south",
+        "vendorId": "vnd-rv-paper",
+        "quoteRef": "Q-RV-003",
+        "currency": "GBP",
+        "validUntil": "2026-12-15",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 440,
+            "leadTimeDays": 5
+          }
+        ],
+        "totalAmount": 11000,
+        "fileId": null,
+        "receivedAt": "2026-11-05T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-rv-office-south",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-south",
+        "vendorId": "vnd-rv-office",
+        "quoteRef": "Q-RV-004",
+        "currency": "GBP",
+        "validUntil": "2026-12-15",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 455,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 11375,
+        "fileId": null,
+        "receivedAt": "2026-11-05T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-nb-lab",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-lab",
+        "vendorId": "vnd-nb-lab",
+        "quoteRef": "Q-NB-001",
+        "currency": "USD",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 1900,
+            "leadTimeDays": 3
+          },
+          {
+            "lineNo": 2,
+            "unitPrice": 280,
+            "leadTimeDays": 3
+          }
+        ],
+        "totalAmount": 27400,
+        "fileId": "file-proc-q-nb-lab",
+        "receivedAt": "2026-10-03T14:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-nb-chem",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-lab",
+        "vendorId": "vnd-nb-chem",
+        "quoteRef": "Q-NB-002",
+        "currency": "USD",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 2050,
+            "leadTimeDays": 5
+          },
+          {
+            "lineNo": 2,
+            "unitPrice": 300,
+            "leadTimeDays": 5
+          }
+        ],
+        "totalAmount": 29500,
+        "fileId": null,
+        "receivedAt": "2026-10-03T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-nb-lab-clay",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-clay",
+        "vendorId": "vnd-nb-lab",
+        "quoteRef": "Q-NB-003",
+        "currency": "USD",
+        "validUntil": "2026-12-01",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 340,
+            "leadTimeDays": 14
+          }
+        ],
+        "totalAmount": 17000,
+        "fileId": null,
+        "receivedAt": "2026-10-22T14:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-nb-chem-clay",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-clay",
+        "vendorId": "vnd-nb-chem",
+        "quoteRef": "Q-NB-004",
+        "currency": "USD",
+        "validUntil": "2026-12-01",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 360,
+            "leadTimeDays": 10
+          }
+        ],
+        "totalAmount": 18000,
+        "fileId": null,
+        "receivedAt": "2026-10-22T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-ax-stationery",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-exam",
+        "vendorId": "vnd-ax-stationery",
+        "quoteRef": "Q-AX-001",
+        "currency": "INR",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 12000,
+            "leadTimeDays": 3
+          }
+        ],
+        "totalAmount": 144000,
+        "fileId": "file-proc-q-ax-stationery",
+        "receivedAt": "2026-10-06T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-ax-print",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-exam",
+        "vendorId": "vnd-ax-print",
+        "quoteRef": "Q-AX-002",
+        "currency": "INR",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 12600,
+            "leadTimeDays": 5
+          }
+        ],
+        "totalAmount": 151200,
+        "fileId": null,
+        "receivedAt": "2026-10-06T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-ax-stationery-winter",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-winter",
+        "vendorId": "vnd-ax-stationery",
+        "quoteRef": "Q-AX-003",
+        "currency": "INR",
+        "validUntil": "2026-12-20",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 12200,
+            "leadTimeDays": 3
+          }
+        ],
+        "totalAmount": 122000,
+        "fileId": null,
+        "receivedAt": "2026-11-04T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-ax-print-winter",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-winter",
+        "vendorId": "vnd-ax-print",
+        "quoteRef": "Q-AX-004",
+        "currency": "INR",
+        "validUntil": "2026-12-20",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 12500,
+            "leadTimeDays": 4
+          }
+        ],
+        "totalAmount": 125000,
+        "fileId": null,
+        "receivedAt": "2026-11-04T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-audio",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-stage",
+        "vendorId": "vnd-hm-audio",
+        "quoteRef": "Q-HM-001",
+        "currency": "SGD",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 260,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 13000,
+        "fileId": "file-proc-q-hm-audio",
+        "receivedAt": "2026-10-05T08:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-sound",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-stage",
+        "vendorId": "vnd-hm-sound",
+        "quoteRef": "Q-HM-002",
+        "currency": "SGD",
+        "validUntil": "2026-11-30",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 275,
+            "leadTimeDays": 4
+          }
+        ],
+        "totalAmount": 13750,
+        "fileId": null,
+        "receivedAt": "2026-10-05T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-audio-studio",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-studio",
+        "vendorId": "vnd-hm-audio",
+        "quoteRef": "Q-HM-003",
+        "currency": "SGD",
+        "validUntil": "2026-12-15",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 265,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 5300,
+        "fileId": null,
+        "receivedAt": "2026-10-16T08:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-sound-studio",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-studio",
+        "vendorId": "vnd-hm-sound",
+        "quoteRef": "Q-HM-004",
+        "currency": "SGD",
+        "validUntil": "2026-12-15",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 280,
+            "leadTimeDays": 3
+          }
+        ],
+        "totalAmount": 5600,
+        "fileId": null,
+        "receivedAt": "2026-10-16T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-audio-recital",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-recital",
+        "vendorId": "vnd-hm-audio",
+        "quoteRef": "Q-HM-005",
+        "currency": "SGD",
+        "validUntil": "2026-12-20",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 260,
+            "leadTimeDays": 2
+          }
+        ],
+        "totalAmount": 7800,
+        "fileId": null,
+        "receivedAt": "2026-11-03T08:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vqt-hm-sound-recital",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-recital",
+        "vendorId": "vnd-hm-sound",
+        "quoteRef": "Q-HM-006",
+        "currency": "SGD",
+        "validUntil": "2026-12-20",
+        "lines": [
+          {
+            "lineNo": 1,
+            "unitPrice": 270,
+            "leadTimeDays": 5
+          }
+        ],
+        "totalAmount": 8100,
+        "fileId": null,
+        "receivedAt": "2026-11-03T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "procurementQuoteComparisons": [
+      {
+        "id": "pqc-ls-art",
+        "tenantId": "ten-ls",
+        "requisitionId": "pr-ls-art",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-ls-craft",
+          "vqt-ls-art"
+        ],
+        "recommendedQuoteId": "vqt-ls-craft",
+        "reasons": [
+          "Lowest combined price by 130 INR with 30-day credit terms.",
+          "Standard 4-day lead time fits the Term 2 supply schedule."
+        ],
+        "createdAt": "2026-10-07T14:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-10-08T08:00:00Z"
+      },
+      {
+        "id": "pqc-rv-autumn",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-autumn",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-rv-paper",
+          "vqt-rv-office"
+        ],
+        "recommendedQuoteId": "vqt-rv-paper",
+        "reasons": [
+          "Top-ranked quote has a 4.4% lower unit price with a 7-day lead time.",
+          "Override selected the second quote for its 2-day delivery lead time and net-30 terms."
+        ],
+        "createdAt": "2026-10-05T09:00:00Z",
+        "decision": "overridden",
+        "chosenQuoteId": "vqt-rv-office",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-05T15:00:00Z"
+      },
+      {
+        "id": "pqc-rv-south",
+        "tenantId": "ten-rv",
+        "requisitionId": "pr-rv-south",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-rv-paper-south",
+          "vqt-rv-office-south"
+        ],
+        "recommendedQuoteId": "vqt-rv-paper-south",
+        "reasons": [
+          "Lowest unit price at 4.40 GBP per ream on net-30 terms.",
+          "Alternative quote shortens lead time from 5 days to 2 days for a 3.4% price premium."
+        ],
+        "createdAt": "2026-11-06T09:00:00Z",
+        "decision": "pending",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "pqc-nb-lab",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-lab",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-nb-lab",
+          "vqt-nb-chem"
+        ],
+        "recommendedQuoteId": "vqt-nb-lab",
+        "reasons": [
+          "Lower combined total by 21.00 USD and shorter 3-day lead time.",
+          "Includes net-30 terms with no freight surcharge."
+        ],
+        "createdAt": "2026-10-04T14:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-05T13:00:00Z"
+      },
+      {
+        "id": "pqc-nb-clay",
+        "tenantId": "ten-nb",
+        "requisitionId": "pr-nb-clay",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-nb-lab-clay",
+          "vqt-nb-chem-clay"
+        ],
+        "recommendedQuoteId": "vqt-nb-lab-clay",
+        "reasons": [
+          "Both quoted unit prices exceed the budget estimate by more than 17%.",
+          "Lead times of 10 to 14 days exceed the required delivery window."
+        ],
+        "createdAt": "2026-10-23T14:00:00Z",
+        "decision": "rejected",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-24T15:00:00Z"
+      },
+      {
+        "id": "pqc-ax-exam",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-exam",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-ax-stationery",
+          "vqt-ax-print"
+        ],
+        "recommendedQuoteId": "vqt-ax-stationery",
+        "reasons": [
+          "Lowest unit price at 120 INR per box with a 3-day lead time."
+        ],
+        "createdAt": "2026-10-06T14:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-10-07T08:00:00Z"
+      },
+      {
+        "id": "pqc-ax-winter",
+        "tenantId": "ten-ax",
+        "requisitionId": "pr-ax-winter",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-ax-stationery-winter",
+          "vqt-ax-print-winter"
+        ],
+        "recommendedQuoteId": "vqt-ax-stationery-winter",
+        "reasons": [
+          "Lowest total price by 30 INR with a 3-day delivery lead time."
+        ],
+        "createdAt": "2026-11-04T14:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-11-05T08:00:00Z"
+      },
+      {
+        "id": "pqc-hm-stage",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-stage",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-hm-audio",
+          "vqt-hm-sound"
+        ],
+        "recommendedQuoteId": "vqt-hm-audio",
+        "reasons": [
+          "Lowest unit price at 2.60 SGD per metre with 2-day delivery and net-30 terms."
+        ],
+        "createdAt": "2026-10-05T12:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-06T08:00:00Z"
+      },
+      {
+        "id": "pqc-hm-studio",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-studio",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-hm-audio-studio",
+          "vqt-hm-sound-studio"
+        ],
+        "recommendedQuoteId": "vqt-hm-audio-studio",
+        "reasons": [
+          "Lowest total price by 3.00 SGD with a 2-day delivery lead time."
+        ],
+        "createdAt": "2026-10-16T12:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-17T08:00:00Z"
+      },
+      {
+        "id": "pqc-hm-recital",
+        "tenantId": "ten-hm",
+        "requisitionId": "pr-hm-recital",
+        "aiGenerated": true,
+        "rankedQuoteIds": [
+          "vqt-hm-audio-recital",
+          "vqt-hm-sound-recital"
+        ],
+        "recommendedQuoteId": "vqt-hm-audio-recital",
+        "reasons": [
+          "Lowest unit price and shortest 2-day lead time with standard net-30 terms."
+        ],
+        "createdAt": "2026-11-03T12:00:00Z",
+        "decision": "accepted",
+        "chosenQuoteId": null,
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-11-04T08:00:00Z"
+      }
+    ],
+    "purchaseOrders": [
+      {
+        "id": "po-ls-art",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "number": "PO-LS-001",
+        "requisitionId": "pr-ls-art",
+        "vendorId": "vnd-ls-craft",
+        "vendorQuoteId": "vqt-ls-craft",
+        "currency": "INR",
+        "status": "closed",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ls-paint",
+            "description": "Washable Paint Set",
+            "quantity": 10,
+            "unitPrice": 17500
+          },
+          {
+            "lineNo": 2,
+            "stockItemId": "item-ls-brush",
+            "description": "Wide Paint Brush",
+            "quantity": 20,
+            "unitPrice": 6200
+          }
+        ],
+        "totalAmount": 299000,
+        "issuedByStaffProfileId": "rp-ls-priya-staff",
+        "issuedAt": "2026-10-08T09:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-rv-autumn",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "number": "PO-RV-001",
+        "requisitionId": "pr-rv-autumn",
+        "vendorId": "vnd-rv-office",
+        "vendorQuoteId": "vqt-rv-office",
+        "currency": "GBP",
+        "status": "partially_received",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-rv-paper",
+            "description": "A4 Copy Paper",
+            "quantity": 40,
+            "unitPrice": 450
+          }
+        ],
+        "totalAmount": 18000,
+        "issuedByStaffProfileId": "rp-rv-helen-staff",
+        "issuedAt": "2026-10-06T09:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-nb-lab",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "number": "PO-NB-001",
+        "requisitionId": "pr-nb-lab",
+        "vendorId": "vnd-nb-lab",
+        "vendorQuoteId": "vqt-nb-lab",
+        "currency": "USD",
+        "status": "received",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-nb-cleaner",
+            "description": "Glassware Detergent",
+            "quantity": 10,
+            "unitPrice": 1900
+          },
+          {
+            "lineNo": 2,
+            "stockItemId": "item-nb-clay",
+            "description": "Pottery Clay",
+            "quantity": 30,
+            "unitPrice": 280
+          }
+        ],
+        "totalAmount": 27400,
+        "issuedByStaffProfileId": "rp-nb-robert-staff",
+        "issuedAt": "2026-10-05T15:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-ax-exam",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "number": "PO-AX-001",
+        "requisitionId": "pr-ax-exam",
+        "vendorId": "vnd-ax-stationery",
+        "vendorQuoteId": "vqt-ax-stationery",
+        "currency": "INR",
+        "status": "received",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ax-pencil",
+            "description": "Exam Pencils",
+            "quantity": 12,
+            "unitPrice": 12000
+          }
+        ],
+        "totalAmount": 144000,
+        "issuedByStaffProfileId": "rp-ax-karthik-staff",
+        "issuedAt": "2026-10-07T09:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-ax-winter",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "number": "PO-AX-002",
+        "requisitionId": "pr-ax-winter",
+        "vendorId": "vnd-ax-stationery",
+        "vendorQuoteId": "vqt-ax-stationery-winter",
+        "currency": "INR",
+        "status": "issued",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-ax-pencil",
+            "description": "Exam Pencils",
+            "quantity": 10,
+            "unitPrice": 12200
+          }
+        ],
+        "totalAmount": 122000,
+        "issuedByStaffProfileId": "rp-ax-karthik-staff",
+        "issuedAt": "2026-11-05T09:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-hm-stage",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PO-HM-001",
+        "requisitionId": "pr-hm-stage",
+        "vendorId": "vnd-hm-audio",
+        "vendorQuoteId": "vqt-hm-audio",
+        "currency": "SGD",
+        "status": "received",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 50,
+            "unitPrice": 260
+          }
+        ],
+        "totalAmount": 13000,
+        "issuedByStaffProfileId": "rp-hm-weiling-staff",
+        "issuedAt": "2026-10-06T09:00:00Z",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-hm-studio",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PO-HM-002",
+        "requisitionId": "pr-hm-studio",
+        "vendorId": "vnd-hm-audio",
+        "vendorQuoteId": "vqt-hm-audio-studio",
+        "currency": "SGD",
+        "status": "draft",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 20,
+            "unitPrice": 265
+          }
+        ],
+        "totalAmount": 5300,
+        "issuedByStaffProfileId": null,
+        "issuedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "po-hm-recital",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "number": "PO-HM-003",
+        "requisitionId": "pr-hm-recital",
+        "vendorId": "vnd-hm-audio",
+        "vendorQuoteId": "vqt-hm-audio-recital",
+        "currency": "SGD",
+        "status": "cancelled",
+        "lines": [
+          {
+            "lineNo": 1,
+            "stockItemId": "item-hm-cable",
+            "description": "Speaker Cable",
+            "quantity": 30,
+            "unitPrice": 260
+          }
+        ],
+        "totalAmount": 7800,
+        "issuedByStaffProfileId": "rp-hm-weiling-staff",
+        "issuedAt": "2026-11-04T09:00:00Z",
+        "cancelReason": "Winter showcase cabling deferred to the next calendar year.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "goodsReceipts": [
+      {
+        "id": "grn-ls-art",
+        "tenantId": "ten-ls",
+        "purchaseOrderId": "po-ls-art",
+        "storeId": "store-ls-main",
+        "receivedByStaffProfileId": "rp-ls-arjun-staff",
+        "receivedAt": "2026-10-12T10:00:00Z",
+        "lines": [
+          {
+            "lineNo": 1,
+            "receivedQuantity": 10,
+            "acceptedQuantity": 10,
+            "rejectionNote": null
+          },
+          {
+            "lineNo": 2,
+            "receivedQuantity": 20,
+            "acceptedQuantity": 20,
+            "rejectionNote": null
+          }
+        ],
+        "deliveryNoteFileId": "file-proc-dn-ls-art",
+        "createdAt": "2026-10-12T10:00:00Z"
+      },
+      {
+        "id": "grn-rv-autumn",
+        "tenantId": "ten-rv",
+        "purchaseOrderId": "po-rv-autumn",
+        "storeId": "store-rv-north",
+        "receivedByStaffProfileId": "rp-rv-tom-staff",
+        "receivedAt": "2026-10-08T10:30:00Z",
+        "lines": [
+          {
+            "lineNo": 1,
+            "receivedQuantity": 26,
+            "acceptedQuantity": 24,
+            "rejectionNote": "Two reams arrived with water-damaged packaging."
+          }
+        ],
+        "deliveryNoteFileId": "file-proc-dn-rv-autumn",
+        "createdAt": "2026-10-08T10:30:00Z"
+      },
+      {
+        "id": "grn-nb-lab",
+        "tenantId": "ten-nb",
+        "purchaseOrderId": "po-nb-lab",
+        "storeId": "store-nb-main",
+        "receivedByStaffProfileId": "rp-nb-elena-staff",
+        "receivedAt": "2026-10-08T16:00:00Z",
+        "lines": [
+          {
+            "lineNo": 1,
+            "receivedQuantity": 10,
+            "acceptedQuantity": 10,
+            "rejectionNote": null
+          },
+          {
+            "lineNo": 2,
+            "receivedQuantity": 30,
+            "acceptedQuantity": 30,
+            "rejectionNote": null
+          }
+        ],
+        "deliveryNoteFileId": "file-proc-dn-nb-lab",
+        "createdAt": "2026-10-08T16:00:00Z"
+      },
+      {
+        "id": "grn-ax-exam",
+        "tenantId": "ten-ax",
+        "purchaseOrderId": "po-ax-exam",
+        "storeId": "store-ax-main",
+        "receivedByStaffProfileId": "rp-ax-meena-staff",
+        "receivedAt": "2026-10-10T10:00:00Z",
+        "lines": [
+          {
+            "lineNo": 1,
+            "receivedQuantity": 12,
+            "acceptedQuantity": 12,
+            "rejectionNote": null
+          }
+        ],
+        "deliveryNoteFileId": "file-proc-dn-ax-exam",
+        "createdAt": "2026-10-10T10:00:00Z"
+      },
+      {
+        "id": "grn-hm-stage",
+        "tenantId": "ten-hm",
+        "purchaseOrderId": "po-hm-stage",
+        "storeId": "store-hm-main",
+        "receivedByStaffProfileId": "rp-hm-daniel-staff",
+        "receivedAt": "2026-10-09T09:00:00Z",
+        "lines": [
+          {
+            "lineNo": 1,
+            "receivedQuantity": 50,
+            "acceptedQuantity": 50,
+            "rejectionNote": null
+          }
+        ],
+        "deliveryNoteFileId": "file-proc-dn-hm-stage",
+        "createdAt": "2026-10-09T09:00:00Z"
+      }
+    ],
+    "vendorInvoices": [
+      {
+        "id": "vin-ls-art-paid",
+        "tenantId": "ten-ls",
+        "vendorId": "vnd-ls-craft",
+        "purchaseOrderId": "po-ls-art",
+        "invoiceNumber": "INV-KCS-1001",
+        "invoiceDate": "2026-10-13",
+        "dueDate": "2026-11-12",
+        "currency": "INR",
+        "subtotalAmount": 299000,
+        "taxAmount": 35880,
+        "totalAmount": 334880,
+        "fileId": "file-proc-inv-ls-art-paid",
+        "status": "paid",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-10-15T11:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-rv-paper-mismatch",
+        "tenantId": "ten-rv",
+        "vendorId": "vnd-rv-office",
+        "purchaseOrderId": "po-rv-autumn",
+        "invoiceNumber": "INV-YSS-204",
+        "invoiceDate": "2026-10-09",
+        "dueDate": "2026-11-08",
+        "currency": "GBP",
+        "subtotalAmount": 18000,
+        "taxAmount": 3600,
+        "totalAmount": 21600,
+        "fileId": "file-proc-inv-rv-paper-mismatch",
+        "status": "mismatch",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-nb-lab-mismatch",
+        "tenantId": "ten-nb",
+        "vendorId": "vnd-nb-lab",
+        "purchaseOrderId": "po-nb-lab",
+        "invoiceNumber": "INV-HLS-401",
+        "invoiceDate": "2026-10-09",
+        "dueDate": "2026-11-08",
+        "currency": "USD",
+        "subtotalAmount": 29400,
+        "taxAmount": 2352,
+        "totalAmount": 31752,
+        "fileId": "file-proc-inv-nb-lab-mismatch",
+        "status": "mismatch",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-nb-lab-rejected",
+        "tenantId": "ten-nb",
+        "vendorId": "vnd-nb-lab",
+        "purchaseOrderId": "po-nb-lab",
+        "invoiceNumber": "INV-HLS-401R",
+        "invoiceDate": "2026-10-10",
+        "dueDate": "2026-11-09",
+        "currency": "USD",
+        "subtotalAmount": 29400,
+        "taxAmount": 2352,
+        "totalAmount": 31752,
+        "fileId": "file-proc-inv-nb-lab-rejected",
+        "status": "rejected",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "rejectionNote": "Detergent unit price exceeds the purchase order rate.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-ax-exam-approved",
+        "tenantId": "ten-ax",
+        "vendorId": "vnd-ax-stationery",
+        "purchaseOrderId": "po-ax-exam",
+        "invoiceNumber": "INV-CES-301",
+        "invoiceDate": "2026-10-11",
+        "dueDate": "2026-11-10",
+        "currency": "INR",
+        "subtotalAmount": 144000,
+        "taxAmount": 17280,
+        "totalAmount": 161280,
+        "fileId": "file-proc-inv-ax-exam-approved",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-ax-karthik-staff",
+        "approvedAt": "2026-10-13T10:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-ax-winter-received",
+        "tenantId": "ten-ax",
+        "vendorId": "vnd-ax-stationery",
+        "purchaseOrderId": "po-ax-winter",
+        "invoiceNumber": "INV-CES-302",
+        "invoiceDate": "2026-11-06",
+        "dueDate": "2026-12-06",
+        "currency": "INR",
+        "subtotalAmount": 122000,
+        "taxAmount": 14640,
+        "totalAmount": 136640,
+        "fileId": "file-proc-inv-ax-winter-received",
+        "status": "received",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "vin-hm-cable-matched",
+        "tenantId": "ten-hm",
+        "vendorId": "vnd-hm-audio",
+        "purchaseOrderId": "po-hm-stage",
+        "invoiceNumber": "INV-SAG-501",
+        "invoiceDate": "2026-10-10",
+        "dueDate": "2026-11-09",
+        "currency": "SGD",
+        "subtotalAmount": 13000,
+        "taxAmount": 1170,
+        "totalAmount": 14170,
+        "fileId": "file-proc-inv-hm-cable-matched",
+        "status": "matched",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "purchaseThreeWayMatches": [
+      {
+        "purchaseOrderId": "po-ls-art",
+        "vendorInvoiceId": "vin-ls-art-paid",
+        "currency": "INR",
+        "orderedAmount": 299000,
+        "receivedAmount": 299000,
+        "invoicedAmount": 299000,
+        "lines": [
+          {
+            "lineNo": 1,
+            "orderedQuantity": 10,
+            "acceptedQuantity": 10,
+            "invoicedQuantity": 10
+          },
+          {
+            "lineNo": 2,
+            "orderedQuantity": 20,
+            "acceptedQuantity": 20,
+            "invoicedQuantity": 20
+          }
+        ],
+        "result": "match",
+        "computedAt": "2026-10-14T09:00:00Z"
+      },
+      {
+        "purchaseOrderId": "po-rv-autumn",
+        "vendorInvoiceId": "vin-rv-paper-mismatch",
+        "currency": "GBP",
+        "orderedAmount": 18000,
+        "receivedAmount": 10800,
+        "invoicedAmount": 18000,
+        "lines": [
+          {
+            "lineNo": 1,
+            "orderedQuantity": 40,
+            "acceptedQuantity": 24,
+            "invoicedQuantity": 40
+          }
+        ],
+        "result": "quantity_mismatch",
+        "computedAt": "2026-10-09T14:00:00Z"
+      },
+      {
+        "purchaseOrderId": "po-nb-lab",
+        "vendorInvoiceId": "vin-nb-lab-mismatch",
+        "currency": "USD",
+        "orderedAmount": 27400,
+        "receivedAmount": 27400,
+        "invoicedAmount": 29400,
+        "lines": [
+          {
+            "lineNo": 1,
+            "orderedQuantity": 10,
+            "acceptedQuantity": 10,
+            "invoicedQuantity": 10
+          },
+          {
+            "lineNo": 2,
+            "orderedQuantity": 30,
+            "acceptedQuantity": 30,
+            "invoicedQuantity": 30
+          }
+        ],
+        "result": "price_mismatch",
+        "computedAt": "2026-10-09T18:00:00Z"
+      },
+      {
+        "purchaseOrderId": "po-ax-exam",
+        "vendorInvoiceId": "vin-ax-exam-approved",
+        "currency": "INR",
+        "orderedAmount": 144000,
+        "receivedAmount": 144000,
+        "invoicedAmount": 144000,
+        "lines": [
+          {
+            "lineNo": 1,
+            "orderedQuantity": 12,
+            "acceptedQuantity": 12,
+            "invoicedQuantity": 12
+          }
+        ],
+        "result": "match",
+        "computedAt": "2026-10-12T09:00:00Z"
+      },
+      {
+        "purchaseOrderId": "po-hm-stage",
+        "vendorInvoiceId": "vin-hm-cable-matched",
+        "currency": "SGD",
+        "orderedAmount": 13000,
+        "receivedAmount": 13000,
+        "invoicedAmount": 13000,
+        "lines": [
+          {
+            "lineNo": 1,
+            "orderedQuantity": 50,
+            "acceptedQuantity": 50,
+            "invoicedQuantity": 50
+          }
+        ],
+        "result": "match",
+        "computedAt": "2026-10-11T08:00:00Z"
+      }
+    ],
+    "facilityBookings": [
+      {
+        "id": "fkb-ls-confirmed",
+        "tenantId": "ten-ls",
+        "roomId": "rom-ls-2",
+        "bookedByPersonId": "per-ls-arjun",
+        "purpose": "Parent orientation circle",
+        "startsAt": "2026-11-12T04:30:00Z",
+        "endsAt": "2026-11-12T06:00:00Z",
+        "attendees": 16,
+        "status": "confirmed",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-11-10T05:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-rv-confirmed-am",
+        "tenantId": "ten-rv",
+        "roomId": "rom-rv-s2",
+        "bookedByPersonId": "per-rv-tom",
+        "purpose": "Year 10 science fair setup",
+        "startsAt": "2026-11-13T09:00:00Z",
+        "endsAt": "2026-11-13T11:00:00Z",
+        "attendees": 35,
+        "status": "confirmed",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-11-10T10:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-rv-confirmed-pm",
+        "tenantId": "ten-rv",
+        "roomId": "rom-rv-s2",
+        "bookedByPersonId": "per-rv-amira",
+        "purpose": "Parent choir rehearsal",
+        "startsAt": "2026-11-13T13:00:00Z",
+        "endsAt": "2026-11-13T15:00:00Z",
+        "attendees": 24,
+        "status": "confirmed",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-11-10T11:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-nb-requested",
+        "tenantId": "ten-nb",
+        "roomId": "rom-nb-1",
+        "bookedByPersonId": "per-nb-jordan",
+        "purpose": "Robotics club demonstration",
+        "startsAt": "2026-11-16T18:00:00Z",
+        "endsAt": "2026-11-16T20:00:00Z",
+        "attendees": 45,
+        "status": "requested",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-nb-rejected",
+        "tenantId": "ten-nb",
+        "roomId": "rom-nb-2",
+        "bookedByPersonId": "per-nb-marcus",
+        "purpose": "Weekend hardware build session",
+        "startsAt": "2026-11-14T14:00:00Z",
+        "endsAt": "2026-11-14T17:00:00Z",
+        "attendees": 28,
+        "status": "rejected",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-11-11T15:00:00Z",
+        "rejectionNote": "Lab is scheduled for network switch maintenance during that window.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-ax-cancelled",
+        "tenantId": "ten-ax",
+        "roomId": "rom-ax-1",
+        "bookedByPersonId": "per-ax-meena",
+        "purpose": "Mock test review clinic",
+        "startsAt": "2026-11-15T06:00:00Z",
+        "endsAt": "2026-11-15T08:00:00Z",
+        "attendees": null,
+        "status": "cancelled",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "fkb-hm-confirmed",
+        "tenantId": "ten-hm",
+        "roomId": "rom-hm-2",
+        "bookedByPersonId": "per-hm-daniel",
+        "purpose": "Autumn piano showcase rehearsal",
+        "startsAt": "2026-11-19T08:00:00Z",
+        "endsAt": "2026-11-19T10:30:00Z",
+        "attendees": 18,
+        "status": "confirmed",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-11-12T06:00:00Z",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "maintenanceTickets": [
+      {
+        "id": "mtk-ls-carpentry",
+        "clientId": "30000000-0000-4000-8000-000000000001",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "roomId": "rom-ls-1",
+        "assetId": "asset-ls-shelf",
+        "locationText": null,
+        "photoFileIds": [
+          "fil-mtk-ls-shelf"
+        ],
+        "assignedToStaffProfileId": "rp-ls-priya-staff",
+        "resolvedAt": "2026-11-08T09:30:00Z",
+        "resolutionNote": "Tightened bracket fasteners and checked shelf stability.",
+        "category": "carpentry",
+        "priority": "normal",
+        "status": "resolved",
+        "description": "Lower shelf bracket loosened on the classroom storage unit.",
+        "reportedByPersonId": "per-ls-arjun",
+        "reportedAt": "2026-11-08T05:00:00Z",
+        "createdAt": "2026-11-08T05:00:00Z",
+        "updatedAt": "2026-11-08T09:30:00Z"
+      },
+      {
+        "id": "mtk-ls-cleaning",
+        "clientId": "30000000-0000-4000-8000-000000000002",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "roomId": "rom-ls-2",
+        "assetId": null,
+        "locationText": null,
+        "photoFileIds": [],
+        "assignedToStaffProfileId": "rp-ls-priya-staff",
+        "resolvedAt": "2026-11-06T11:00:00Z",
+        "resolutionNote": "Mats washed, disinfected and dried before next session.",
+        "category": "cleaning",
+        "priority": "low",
+        "status": "closed",
+        "description": "Floor mats near the garden door need deep sanitising after rain.",
+        "reportedByPersonId": "per-ls-arjun",
+        "reportedAt": "2026-11-06T06:00:00Z",
+        "createdAt": "2026-11-06T06:00:00Z",
+        "updatedAt": "2026-11-06T11:00:00Z"
+      },
+      {
+        "id": "mtk-rv-it",
+        "clientId": "30000000-0000-4000-8000-000000000003",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "roomId": "rom-rv-n1",
+        "assetId": "asset-rv-projector",
+        "locationText": null,
+        "photoFileIds": [
+          "fil-mtk-rv-projector"
+        ],
+        "assignedToStaffProfileId": "rp-rv-amira-staff",
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "it",
+        "priority": "normal",
+        "status": "assigned",
+        "description": "Ceiling projector intermittently drops HDMI signal after ten minutes.",
+        "reportedByPersonId": "per-rv-tom",
+        "reportedAt": "2026-11-10T08:30:00Z",
+        "createdAt": "2026-11-10T08:30:00Z",
+        "updatedAt": "2026-11-10T08:30:00Z"
+      },
+      {
+        "id": "mtk-rv-plumbing",
+        "clientId": "30000000-0000-4000-8000-000000000004",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "roomId": "rom-rv-n2",
+        "assetId": null,
+        "locationText": "Lab sink bay 2",
+        "photoFileIds": [
+          "fil-mtk-rv-sink-1",
+          "fil-mtk-rv-sink-2"
+        ],
+        "assignedToStaffProfileId": "rp-rv-helen-staff",
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "plumbing",
+        "priority": "urgent",
+        "status": "in_progress",
+        "description": "Shutoff valve under science lab sink bay 2 is leaking steadily.",
+        "reportedByPersonId": "per-rv-amira",
+        "reportedAt": "2026-11-11T09:15:00Z",
+        "createdAt": "2026-11-11T09:15:00Z",
+        "updatedAt": "2026-11-11T09:15:00Z"
+      },
+      {
+        "id": "mtk-nb-electrical",
+        "clientId": "30000000-0000-4000-8000-000000000005",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "assetId": null,
+        "locationText": null,
+        "photoFileIds": [],
+        "assignedToStaffProfileId": null,
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "electrical",
+        "priority": "high",
+        "status": "open",
+        "description": "Bench row C power strip tripped twice during morning lab startup.",
+        "reportedByPersonId": "per-nb-elena",
+        "reportedAt": "2026-11-12T13:00:00Z",
+        "createdAt": "2026-11-12T13:00:00Z",
+        "updatedAt": "2026-11-12T13:00:00Z"
+      },
+      {
+        "id": "mtk-nb-hvac",
+        "clientId": "30000000-0000-4000-8000-000000000006",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-1",
+        "assetId": null,
+        "locationText": null,
+        "photoFileIds": [
+          "fil-mtk-nb-hvac"
+        ],
+        "assignedToStaffProfileId": "rp-nb-robert-staff",
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "hvac",
+        "priority": "normal",
+        "status": "on_hold",
+        "description": "Air handler vent rattles at high fan speed; waiting for damper part.",
+        "reportedByPersonId": "per-nb-marcus",
+        "reportedAt": "2026-11-09T14:00:00Z",
+        "createdAt": "2026-11-09T14:00:00Z",
+        "updatedAt": "2026-11-09T14:00:00Z"
+      },
+      {
+        "id": "mtk-ax-civil",
+        "clientId": "30000000-0000-4000-8000-000000000007",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "roomId": null,
+        "assetId": "asset-ax-classroom",
+        "locationText": "Teaching Annex walkway",
+        "photoFileIds": [
+          "fil-mtk-ax-roof"
+        ],
+        "assignedToStaffProfileId": "rp-ax-karthik-staff",
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "civil",
+        "priority": "high",
+        "status": "assigned",
+        "description": "Waterproofing strip along the modular classroom roof joint is lifting.",
+        "reportedByPersonId": "per-ax-meena",
+        "reportedAt": "2026-11-10T04:30:00Z",
+        "createdAt": "2026-11-10T04:30:00Z",
+        "updatedAt": "2026-11-10T04:30:00Z"
+      },
+      {
+        "id": "mtk-hm-other",
+        "clientId": "30000000-0000-4000-8000-000000000008",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "roomId": null,
+        "assetId": null,
+        "locationText": "Main lobby noticeboard",
+        "photoFileIds": [],
+        "assignedToStaffProfileId": null,
+        "resolvedAt": null,
+        "resolutionNote": null,
+        "category": "other",
+        "priority": "low",
+        "status": "open",
+        "description": "Acoustic panel latch beside the main lobby noticeboard does not close flush.",
+        "reportedByPersonId": "per-hm-daniel",
+        "reportedAt": "2026-11-12T03:00:00Z",
+        "createdAt": "2026-11-12T03:00:00Z",
+        "updatedAt": "2026-11-12T03:00:00Z"
+      }
+    ],
+    "maintenancePlans": [
+      {
+        "id": "mpl-ls-playroom",
+        "tenantId": "ten-ls",
+        "assetId": null,
+        "roomId": "rom-ls-2",
+        "title": "Playroom surface and mat safety check",
+        "everyDays": 30,
+        "lastDoneOn": "2026-10-15",
+        "nextDueOn": "2026-11-14",
+        "assignedToStaffProfileId": "rp-ls-arjun-staff",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "mpl-rv-projector",
+        "tenantId": "ten-rv",
+        "assetId": "asset-rv-projector",
+        "roomId": null,
+        "title": "Classroom projector filter and lamp check",
+        "everyDays": 90,
+        "lastDoneOn": "2026-09-10",
+        "nextDueOn": "2026-12-09",
+        "assignedToStaffProfileId": "rp-rv-tom-staff",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "mpl-rv-science-lab",
+        "tenantId": "ten-rv",
+        "assetId": null,
+        "roomId": "rom-rv-n2",
+        "title": "Science lab fume hood and eyewash flush",
+        "everyDays": 14,
+        "lastDoneOn": "2026-11-02",
+        "nextDueOn": "2026-11-16",
+        "assignedToStaffProfileId": "rp-rv-amira-staff",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "mpl-nb-centrifuge",
+        "tenantId": "ten-nb",
+        "assetId": "asset-nb-centrifuge",
+        "roomId": null,
+        "title": "Bench centrifuge rotor balance and seal service",
+        "everyDays": 180,
+        "lastDoneOn": "2026-09-01",
+        "nextDueOn": "2027-02-28",
+        "assignedToStaffProfileId": "rp-nb-elena-staff",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "mpl-ax-annex",
+        "tenantId": "ten-ax",
+        "assetId": "asset-ax-classroom",
+        "roomId": null,
+        "title": "Modular classroom roof seal and earthing inspection",
+        "everyDays": 90,
+        "lastDoneOn": null,
+        "nextDueOn": "2026-12-01",
+        "assignedToStaffProfileId": "rp-ax-karthik-staff",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "mpl-hm-recital",
+        "tenantId": "ten-hm",
+        "assetId": null,
+        "roomId": "rom-hm-2",
+        "title": "Recital room climate and acoustic check",
+        "everyDays": 60,
+        "lastDoneOn": "2026-09-15",
+        "nextDueOn": "2026-11-14",
+        "assignedToStaffProfileId": null,
+        "active": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "maintenanceAiTriages": [
+      {
+        "id": "mtr-ls-carpentry",
+        "tenantId": "ten-ls",
+        "ticketId": "mtk-ls-carpentry",
+        "aiGenerated": true,
+        "suggestedCategory": "carpentry",
+        "suggestedPriority": "normal",
+        "reasons": [
+          "Ticket references storage shelf asset LS-SHELF and loose bracket.",
+          "Standard carpentry priority applied for classroom furniture."
+        ],
+        "createdAt": "2026-11-08T05:05:00Z",
+        "decision": "accepted",
+        "finalCategory": null,
+        "finalPriority": null,
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-11-08T05:30:00Z"
+      },
+      {
+        "id": "mtr-rv-plumbing",
+        "tenantId": "ten-rv",
+        "ticketId": "mtk-rv-plumbing",
+        "aiGenerated": true,
+        "suggestedCategory": "plumbing",
+        "suggestedPriority": "high",
+        "reasons": [
+          "Active water leak reported at North Science Lab sink bay 2.",
+          "Plumbing leak in a laboratory room matched high priority."
+        ],
+        "createdAt": "2026-11-11T09:20:00Z",
+        "decision": "edited",
+        "finalCategory": "plumbing",
+        "finalPriority": "urgent",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-11-11T09:30:00Z"
+      },
+      {
+        "id": "mtr-nb-electrical",
+        "tenantId": "ten-nb",
+        "ticketId": "mtk-nb-electrical",
+        "aiGenerated": true,
+        "suggestedCategory": "electrical",
+        "suggestedPriority": "high",
+        "reasons": [
+          "Repeated circuit trip reported in Computing Lab 1.",
+          "Electrical fault in an active lab room suggests high priority."
+        ],
+        "createdAt": "2026-11-12T13:05:00Z",
+        "decision": "pending",
+        "finalCategory": null,
+        "finalPriority": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "mtr-ax-civil",
+        "tenantId": "ten-ax",
+        "ticketId": "mtk-ax-civil",
+        "aiGenerated": true,
+        "suggestedCategory": "other",
+        "suggestedPriority": "normal",
+        "reasons": [
+          "Roof joint strip issue logged for asset AX-PREFAB at Teaching Annex walkway.",
+          "Exterior wear without interior leak matched normal priority."
+        ],
+        "createdAt": "2026-11-10T04:35:00Z",
+        "decision": "rejected",
+        "finalCategory": null,
+        "finalPriority": null,
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-11-10T05:00:00Z"
+      },
+      {
+        "id": "mtr-hm-other",
+        "tenantId": "ten-hm",
+        "ticketId": "mtk-hm-other",
+        "aiGenerated": true,
+        "suggestedCategory": "carpentry",
+        "suggestedPriority": "low",
+        "reasons": [
+          "Panel latch alignment issue at Main lobby noticeboard.",
+          "Non-blocking fixture adjustment matched low priority."
+        ],
+        "createdAt": "2026-11-12T03:05:00Z",
+        "decision": "pending",
+        "finalCategory": null,
+        "finalPriority": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      }
+    ],
+    "serviceCatalogueItems": [
+      {
+        "id": "sci-ls-welfare",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "code": "LS-WEL-01",
+        "name": "Child Welfare & Dietary Care",
+        "category": "welfare",
+        "audience": [
+          "guardian",
+          "staff"
+        ],
+        "ownerRoleCode": "owner",
+        "slaFirstResponseHours": 4,
+        "slaResolveHours": 24,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-ls-fees",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "code": "LS-FIN-01",
+        "name": "Fee Receipt & Billing Query",
+        "category": "finance",
+        "audience": [
+          "guardian"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 12,
+        "slaResolveHours": 48,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-rv-it",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "code": "RV-IT-01",
+        "name": "Campus Device & Sign-In Support",
+        "category": "it",
+        "audience": [
+          "learner",
+          "staff"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 4,
+        "slaResolveHours": 24,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-rv-facilities",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "code": "RV-FAC-01",
+        "name": "Classroom & Site Maintenance",
+        "category": "facilities",
+        "audience": [
+          "staff",
+          "guardian"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 8,
+        "slaResolveHours": 48,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-nb-academic",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-ACD-01",
+        "name": "Academic Advising & Transcript Request",
+        "category": "academic",
+        "audience": [
+          "learner"
+        ],
+        "ownerRoleCode": "teacher",
+        "slaFirstResponseHours": 12,
+        "slaResolveHours": 72,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-nb-hr",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-HR-01",
+        "name": "Faculty HR & Payroll Documentation",
+        "category": "hr",
+        "audience": [
+          "staff"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 8,
+        "slaResolveHours": 48,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-ax-public",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-OTH-01",
+        "name": "Admissions & Public Information Desk",
+        "category": "other",
+        "audience": [
+          "public",
+          "guardian"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 8,
+        "slaResolveHours": 48,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-ax-academic",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-ACD-01",
+        "name": "Batch Transfer & Study Material",
+        "category": "academic",
+        "audience": [
+          "learner",
+          "guardian"
+        ],
+        "ownerRoleCode": "teacher",
+        "slaFirstResponseHours": 12,
+        "slaResolveHours": 48,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-hm-facilities",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-FAC-01",
+        "name": "Practice Room & Instrument Support",
+        "category": "facilities",
+        "audience": [
+          "learner",
+          "staff"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 4,
+        "slaResolveHours": 24,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "sci-hm-finance",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-FIN-01",
+        "name": "Lesson Billing & Refund Desk",
+        "category": "finance",
+        "audience": [
+          "learner",
+          "guardian"
+        ],
+        "ownerRoleCode": "admin",
+        "slaFirstResponseHours": 12,
+        "slaResolveHours": 72,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "serviceRequests": [
+      {
+        "id": "srq-ls-dietary",
+        "tenantId": "ten-ls",
+        "reference": "SR-0001",
+        "kind": "request",
+        "catalogueItemId": "sci-ls-welfare",
+        "raisedByPersonId": "per-ls-sunita",
+        "anonymous": false,
+        "subject": "Afternoon snack menu confirmation",
+        "body": "Please confirm the weekly vegetarian snack rotation for the nursery room.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-ls-priya-staff",
+        "priority": "normal",
+        "status": "resolved",
+        "firstRespondedAt": "2026-09-07T06:00:00Z",
+        "resolvedAt": "2026-09-07T10:30:00Z",
+        "dueBy": "2026-09-08T04:30:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-07T04:30:00Z",
+        "updatedAt": "2026-09-07T10:30:00Z"
+      },
+      {
+        "id": "srq-ls-receipt",
+        "tenantId": "ten-ls",
+        "reference": "SR-0002",
+        "kind": "request",
+        "catalogueItemId": "sci-ls-fees",
+        "raisedByPersonId": "per-ls-deepak",
+        "anonymous": false,
+        "subject": "Duplicate term fee receipt",
+        "body": "Requesting a duplicate receipt copy for Term 2 tuition payment records.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-ls-priya-staff",
+        "priority": "low",
+        "status": "closed",
+        "firstRespondedAt": "2026-09-02T08:00:00Z",
+        "resolvedAt": "2026-09-03T06:00:00Z",
+        "dueBy": "2026-09-04T05:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-02T05:00:00Z",
+        "updatedAt": "2026-09-03T11:00:00Z"
+      },
+      {
+        "id": "srq-rv-tablet",
+        "tenantId": "ten-rv",
+        "reference": "SR-0001",
+        "kind": "request",
+        "catalogueItemId": "sci-rv-it",
+        "raisedByPersonId": "per-rv-oliver",
+        "anonymous": false,
+        "subject": "Library tablet sign-in reset",
+        "body": "The shared library tablet prompts for re-enrolment when opening the reading portal.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-rv-amira-staff",
+        "priority": "high",
+        "status": "in_progress",
+        "firstRespondedAt": "2026-09-10T10:30:00Z",
+        "resolvedAt": null,
+        "dueBy": "2026-09-11T09:00:00Z",
+        "slaBreached": true,
+        "attachmentFileIds": [
+          "fil-m63-rv-01"
+        ],
+        "createdAt": "2026-09-10T09:00:00Z",
+        "updatedAt": "2026-09-11T11:00:00Z"
+      },
+      {
+        "id": "srq-rv-grievance",
+        "tenantId": "ten-rv",
+        "reference": "SR-0002",
+        "kind": "grievance",
+        "catalogueItemId": null,
+        "raisedByPersonId": null,
+        "anonymous": true,
+        "subject": "Anonymous conduct concern in science block",
+        "body": "Formal anonymous concern regarding abrupt classroom conduct and inconsistent marking expectations during practical lessons.",
+        "namedPersonIds": [
+          "per-rv-tom"
+        ],
+        "assignedToStaffProfileId": "rp-rv-helen-staff",
+        "priority": "urgent",
+        "status": "in_progress",
+        "firstRespondedAt": "2026-09-12T11:30:00Z",
+        "resolvedAt": null,
+        "dueBy": "2026-09-19T10:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-12T10:00:00Z",
+        "updatedAt": "2026-09-12T11:30:00Z"
+      },
+      {
+        "id": "srq-nb-transcript",
+        "tenantId": "ten-nb",
+        "reference": "SR-0001",
+        "kind": "request",
+        "catalogueItemId": "sci-nb-academic",
+        "raisedByPersonId": "per-nb-sofia",
+        "anonymous": false,
+        "subject": "Unofficial semester transcript copy",
+        "body": "Requesting an unofficial credit summary for an internship application packet.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-nb-elena-staff",
+        "priority": "normal",
+        "status": "waiting",
+        "firstRespondedAt": "2026-09-09T16:30:00Z",
+        "resolvedAt": null,
+        "dueBy": "2026-09-12T14:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [
+          "fil-m63-nb-01"
+        ],
+        "createdAt": "2026-09-09T14:00:00Z",
+        "updatedAt": "2026-09-10T15:00:00Z"
+      },
+      {
+        "id": "srq-nb-lab-noise",
+        "tenantId": "ten-nb",
+        "reference": "SR-0002",
+        "kind": "complaint",
+        "catalogueItemId": null,
+        "raisedByPersonId": "per-nb-aiden",
+        "anonymous": false,
+        "subject": "Evening study hall noise complaint",
+        "body": "Equipment maintenance near the quiet reading room disrupted scheduled evening study hours.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-nb-robert-staff",
+        "priority": "high",
+        "status": "open",
+        "firstRespondedAt": null,
+        "resolvedAt": null,
+        "dueBy": "2026-09-17T18:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-14T18:00:00Z",
+        "updatedAt": "2026-09-14T18:00:00Z"
+      },
+      {
+        "id": "srq-ax-batch",
+        "tenantId": "ten-ax",
+        "reference": "SR-0001",
+        "kind": "request",
+        "catalogueItemId": "sci-ax-academic",
+        "raisedByPersonId": "per-ax-arun",
+        "anonymous": false,
+        "subject": "Weekend mock test workbook pack",
+        "body": "Requesting a printed copy of the physics practice workbook for the morning batch.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-ax-meena-staff",
+        "priority": "normal",
+        "status": "open",
+        "firstRespondedAt": null,
+        "resolvedAt": null,
+        "dueBy": "2026-09-13T05:30:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-11T05:30:00Z",
+        "updatedAt": "2026-09-11T05:30:00Z"
+      },
+      {
+        "id": "srq-ax-brochure",
+        "tenantId": "ten-ax",
+        "reference": "SR-0002",
+        "kind": "request",
+        "catalogueItemId": "sci-ax-public",
+        "raisedByPersonId": "per-ax-lakshmi",
+        "anonymous": false,
+        "subject": "Schedule enquiry for term two batch",
+        "body": "Withdrawn after receiving the updated timetable handout at the front desk.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": null,
+        "priority": "low",
+        "status": "withdrawn",
+        "firstRespondedAt": null,
+        "resolvedAt": null,
+        "dueBy": "2026-09-10T06:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-08T06:00:00Z",
+        "updatedAt": "2026-09-08T07:30:00Z"
+      },
+      {
+        "id": "srq-hm-piano",
+        "tenantId": "ten-hm",
+        "reference": "SR-0001",
+        "kind": "request",
+        "catalogueItemId": "sci-hm-facilities",
+        "raisedByPersonId": "per-hm-rachel",
+        "anonymous": false,
+        "subject": "Studio B upright piano tuning",
+        "body": "Upper register keys in Studio B drift out of tune during evening rehearsal slots.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-hm-daniel-staff",
+        "priority": "normal",
+        "status": "resolved",
+        "firstRespondedAt": "2026-09-04T03:30:00Z",
+        "resolvedAt": "2026-09-04T09:00:00Z",
+        "dueBy": "2026-09-05T02:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [
+          "fil-m63-hm-01"
+        ],
+        "createdAt": "2026-09-04T02:00:00Z",
+        "updatedAt": "2026-09-04T09:00:00Z"
+      },
+      {
+        "id": "srq-hm-schedule",
+        "tenantId": "ten-hm",
+        "reference": "SR-0002",
+        "kind": "complaint",
+        "catalogueItemId": null,
+        "raisedByPersonId": "per-hm-mei",
+        "anonymous": false,
+        "subject": "Late notice for studio schedule change",
+        "body": "Lesson room relocation notice arrived too close to the afternoon session start time.",
+        "namedPersonIds": [],
+        "assignedToStaffProfileId": "rp-hm-weiling-staff",
+        "priority": "high",
+        "status": "resolved",
+        "firstRespondedAt": "2026-09-06T04:30:00Z",
+        "resolvedAt": "2026-09-06T10:00:00Z",
+        "dueBy": "2026-09-08T03:00:00Z",
+        "slaBreached": false,
+        "attachmentFileIds": [],
+        "createdAt": "2026-09-06T03:00:00Z",
+        "updatedAt": "2026-09-06T10:00:00Z"
+      }
+    ],
+    "serviceRequestEvents": [
+      {
+        "id": "sre-ls-dietary-comment",
+        "tenantId": "ten-ls",
+        "serviceRequestId": "srq-ls-dietary",
+        "kind": "comment",
+        "visibility": "requester",
+        "text": "Shared the weekly vegetarian menu schedule with the nursery desk.",
+        "fromStatus": null,
+        "toStatus": null,
+        "actorPersonId": "per-ls-priya",
+        "createdAt": "2026-09-07T06:00:00Z"
+      },
+      {
+        "id": "sre-ls-dietary-resolved",
+        "tenantId": "ten-ls",
+        "serviceRequestId": "srq-ls-dietary",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Menu schedule confirmed.",
+        "fromStatus": "open",
+        "toStatus": "resolved",
+        "actorPersonId": "per-ls-priya",
+        "createdAt": "2026-09-07T10:30:00Z"
+      },
+      {
+        "id": "sre-ls-receipt-resolved",
+        "tenantId": "ten-ls",
+        "serviceRequestId": "srq-ls-receipt",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Duplicate receipt prepared for collection.",
+        "fromStatus": "open",
+        "toStatus": "resolved",
+        "actorPersonId": "per-ls-priya",
+        "createdAt": "2026-09-03T06:00:00Z"
+      },
+      {
+        "id": "sre-ls-receipt-closed",
+        "tenantId": "ten-ls",
+        "serviceRequestId": "srq-ls-receipt",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Receipt collected, closing request.",
+        "fromStatus": "resolved",
+        "toStatus": "closed",
+        "actorPersonId": "per-ls-deepak",
+        "createdAt": "2026-09-03T11:00:00Z"
+      },
+      {
+        "id": "sre-rv-tablet-assign",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-tablet",
+        "kind": "assignment",
+        "visibility": "internal",
+        "text": "Assigned to South campus IT coordinator.",
+        "fromStatus": null,
+        "toStatus": null,
+        "actorPersonId": "per-rv-helen",
+        "createdAt": "2026-09-10T09:30:00Z"
+      },
+      {
+        "id": "sre-rv-tablet-start",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-tablet",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Investigating device enrolment token.",
+        "fromStatus": "open",
+        "toStatus": "in_progress",
+        "actorPersonId": "per-rv-amira",
+        "createdAt": "2026-09-10T10:30:00Z"
+      },
+      {
+        "id": "sre-rv-tablet-escalate",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-tablet",
+        "kind": "escalation",
+        "visibility": "internal",
+        "text": "SLA resolution window exceeded; escalated to school admin queue.",
+        "fromStatus": null,
+        "toStatus": null,
+        "actorPersonId": null,
+        "createdAt": "2026-09-11T11:00:00Z"
+      },
+      {
+        "id": "sre-rv-grievance-route",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-grievance",
+        "kind": "assignment",
+        "visibility": "internal",
+        "text": "Routed automatically to an independent leadership handler.",
+        "fromStatus": null,
+        "toStatus": null,
+        "actorPersonId": null,
+        "createdAt": "2026-09-12T10:05:00Z"
+      },
+      {
+        "id": "sre-rv-grievance-start",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-grievance",
+        "kind": "status_change",
+        "visibility": "internal",
+        "text": "Confidential review started.",
+        "fromStatus": "open",
+        "toStatus": "in_progress",
+        "actorPersonId": "per-rv-helen",
+        "createdAt": "2026-09-12T11:30:00Z"
+      },
+      {
+        "id": "sre-nb-transcript-start",
+        "tenantId": "ten-nb",
+        "serviceRequestId": "srq-nb-transcript",
+        "kind": "status_change",
+        "visibility": "internal",
+        "text": "Checking current semester credit ledger.",
+        "fromStatus": "open",
+        "toStatus": "in_progress",
+        "actorPersonId": "per-nb-elena",
+        "createdAt": "2026-09-09T16:30:00Z"
+      },
+      {
+        "id": "sre-nb-transcript-wait",
+        "tenantId": "ten-nb",
+        "serviceRequestId": "srq-nb-transcript",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Waiting for confirmation of which semesters to include.",
+        "fromStatus": "in_progress",
+        "toStatus": "waiting",
+        "actorPersonId": "per-nb-elena",
+        "createdAt": "2026-09-10T15:00:00Z"
+      },
+      {
+        "id": "sre-ax-brochure-withdrawn",
+        "tenantId": "ten-ax",
+        "serviceRequestId": "srq-ax-brochure",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Request withdrawn by requester.",
+        "fromStatus": "open",
+        "toStatus": "withdrawn",
+        "actorPersonId": "per-ax-lakshmi",
+        "createdAt": "2026-09-08T07:30:00Z"
+      },
+      {
+        "id": "sre-hm-piano-resolved",
+        "tenantId": "ten-hm",
+        "serviceRequestId": "srq-hm-piano",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Studio B upright piano tuned and checked.",
+        "fromStatus": "open",
+        "toStatus": "resolved",
+        "actorPersonId": "per-hm-daniel",
+        "createdAt": "2026-09-04T09:00:00Z"
+      },
+      {
+        "id": "sre-hm-schedule-comment",
+        "tenantId": "ten-hm",
+        "serviceRequestId": "srq-hm-schedule",
+        "kind": "comment",
+        "visibility": "requester",
+        "text": "Updated room change reminder lead time to 24 hours.",
+        "fromStatus": null,
+        "toStatus": null,
+        "actorPersonId": "per-hm-weiling",
+        "createdAt": "2026-09-06T04:30:00Z"
+      },
+      {
+        "id": "sre-hm-schedule-resolved",
+        "tenantId": "ten-hm",
+        "serviceRequestId": "srq-hm-schedule",
+        "kind": "status_change",
+        "visibility": "requester",
+        "text": "Schedule notification procedure updated.",
+        "fromStatus": "open",
+        "toStatus": "resolved",
+        "actorPersonId": "per-hm-weiling",
+        "createdAt": "2026-09-06T10:00:00Z"
+      }
+    ],
+    "serviceDeskAiSuggestions": [
+      {
+        "id": "sai-ls-dietary-draft",
+        "tenantId": "ten-ls",
+        "serviceRequestId": "srq-ls-dietary",
+        "kind": "answer_draft",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": null,
+        "suggestedPriority": null,
+        "draftText": "The weekly vegetarian snack rotation is posted on the nursery notice board and follows the standard term nutrition menu.",
+        "reasons": [
+          "Matched nursery snack menu guidance in the published parent handbook.",
+          "Draft uses neutral operational wording without personal records."
+        ],
+        "createdAt": "2026-09-07T04:45:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-09-07T05:50:00Z"
+      },
+      {
+        "id": "sai-rv-tablet-triage",
+        "tenantId": "ten-rv",
+        "serviceRequestId": "srq-rv-tablet",
+        "kind": "triage",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": "sci-rv-it",
+        "suggestedPriority": "high",
+        "draftText": null,
+        "reasons": [
+          "Subject references shared device enrolment and sign-in access.",
+          "Multi-user library tablet issue matches high-priority IT triage criteria."
+        ],
+        "createdAt": "2026-09-10T09:05:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-09-10T09:25:00Z"
+      },
+      {
+        "id": "sai-nb-transcript-draft",
+        "tenantId": "ten-nb",
+        "serviceRequestId": "srq-nb-transcript",
+        "kind": "answer_draft",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": null,
+        "suggestedPriority": null,
+        "draftText": "Unofficial credit summaries are issued within three working days once the requested term range is confirmed.",
+        "reasons": [
+          "Matched registrar turnaround guidance for unofficial transcript requests.",
+          "Prompt asks the requester to confirm the term range before issue."
+        ],
+        "createdAt": "2026-09-09T14:15:00Z",
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-09-10T14:50:00Z"
+      },
+      {
+        "id": "sai-nb-lab-noise-triage",
+        "tenantId": "ten-nb",
+        "serviceRequestId": "srq-nb-lab-noise",
+        "kind": "triage",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": null,
+        "suggestedPriority": "high",
+        "draftText": null,
+        "reasons": [
+          "Complaint reports recurring evening study-hall disruption.",
+          "Suggested high priority for same-week facilities scheduling review."
+        ],
+        "createdAt": "2026-09-14T18:10:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "sai-ax-batch-triage",
+        "tenantId": "ten-ax",
+        "serviceRequestId": "srq-ax-batch",
+        "kind": "triage",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": "sci-ax-academic",
+        "suggestedPriority": "normal",
+        "draftText": null,
+        "reasons": [
+          "Workbook request matches the batch study material catalogue item.",
+          "Standard fulfilment priority applies when no test deadline is flagged."
+        ],
+        "createdAt": "2026-09-11T05:35:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "sai-hm-piano-draft",
+        "tenantId": "ten-hm",
+        "serviceRequestId": "srq-hm-piano",
+        "kind": "answer_draft",
+        "aiGenerated": true,
+        "suggestedCatalogueItemId": null,
+        "suggestedPriority": null,
+        "draftText": "Practice room instruments are tuned at the end of each quarter unless an urgent booking clash is logged.",
+        "reasons": [
+          "Matched general quarterly instrument maintenance note.",
+          "Suggested routine tuning schedule rather than an immediate studio check."
+        ],
+        "createdAt": "2026-09-04T02:15:00Z",
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-hm-daniel-staff",
+        "decidedAt": "2026-09-04T03:20:00Z"
+      }
+    ],
+    "labSafetyLogEntries": [
+      {
+        "id": "lsl-rv-spill",
+        "clientId": "40000000-0000-4000-8000-000000000001",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "roomId": "rom-rv-n2",
+        "kind": "spill",
+        "stockItemId": null,
+        "quantity": null,
+        "unit": null,
+        "note": "Minor saline solution spill near bench 3 cleared with absorbent pads.",
+        "loggedByStaffProfileId": "rp-rv-amira-staff",
+        "occurredAt": "2026-11-04T10:15:00Z",
+        "createdAt": "2026-11-04T10:15:00Z"
+      },
+      {
+        "id": "lsl-rv-inspection",
+        "clientId": "40000000-0000-4000-8000-000000000002",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "roomId": "rom-rv-n2",
+        "kind": "inspection",
+        "stockItemId": null,
+        "quantity": null,
+        "unit": null,
+        "note": "Weekly fume hood airflow, eyewash and fire blanket inspection passed.",
+        "loggedByStaffProfileId": "rp-rv-tom-staff",
+        "occurredAt": "2026-11-06T08:30:00Z",
+        "createdAt": "2026-11-06T08:30:00Z"
+      },
+      {
+        "id": "lsl-nb-cleaner-ml",
+        "clientId": "40000000-0000-4000-8000-000000000003",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "kind": "chemical_use",
+        "stockItemId": "item-nb-cleaner",
+        "quantity": 250,
+        "unit": "ml",
+        "note": "Prepared diluted glassware detergent bath for lab cleanup.",
+        "loggedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-03T14:00:00Z",
+        "createdAt": "2026-11-03T14:00:00Z"
+      },
+      {
+        "id": "lsl-nb-cleaner-l",
+        "clientId": "40000000-0000-4000-8000-000000000004",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "kind": "chemical_disposal",
+        "stockItemId": "item-nb-cleaner",
+        "quantity": 1.5,
+        "unit": "l",
+        "note": "Neutralised and logged spent detergent rinse into waste carboy.",
+        "loggedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-05T16:30:00Z",
+        "createdAt": "2026-11-05T16:30:00Z"
+      },
+      {
+        "id": "lsl-nb-clay-g",
+        "clientId": "40000000-0000-4000-8000-000000000005",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "kind": "chemical_use",
+        "stockItemId": "item-nb-clay",
+        "quantity": 500,
+        "unit": "g",
+        "note": "Portioned sample material for materials density practical.",
+        "loggedByStaffProfileId": "rp-nb-marcus-staff",
+        "occurredAt": "2026-11-06T15:00:00Z",
+        "createdAt": "2026-11-06T15:00:00Z"
+      },
+      {
+        "id": "lsl-nb-clay-kg",
+        "clientId": "40000000-0000-4000-8000-000000000006",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "kind": "chemical_disposal",
+        "stockItemId": "item-nb-clay",
+        "quantity": 2,
+        "unit": "kg",
+        "note": "Disposed of hardened test blocks in solid lab waste bin.",
+        "loggedByStaffProfileId": "rp-nb-marcus-staff",
+        "occurredAt": "2026-11-09T17:00:00Z",
+        "createdAt": "2026-11-09T17:00:00Z"
+      },
+      {
+        "id": "lsl-nb-cleaner-each",
+        "clientId": "40000000-0000-4000-8000-000000000007",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "roomId": "rom-nb-2",
+        "kind": "chemical_use",
+        "stockItemId": "item-nb-cleaner",
+        "quantity": 1,
+        "unit": "each",
+        "note": "Opened one sealed detergent bottle for bench prep station.",
+        "loggedByStaffProfileId": "rp-nb-elena-staff",
+        "occurredAt": "2026-11-10T13:15:00Z",
+        "createdAt": "2026-11-10T13:15:00Z"
+      },
+      {
+        "id": "lsl-ax-incident",
+        "clientId": "40000000-0000-4000-8000-000000000008",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "roomId": "rom-ax-2",
+        "kind": "incident",
+        "stockItemId": null,
+        "quantity": null,
+        "unit": null,
+        "note": "Bench power supply tripped breaker during optics setup; unit tagged out.",
+        "loggedByStaffProfileId": "rp-ax-meena-staff",
+        "occurredAt": "2026-11-07T06:45:00Z",
+        "createdAt": "2026-11-07T06:45:00Z"
+      },
+      {
+        "id": "lsl-ax-inspection",
+        "clientId": "40000000-0000-4000-8000-000000000009",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "roomId": "rom-ax-2",
+        "kind": "inspection",
+        "stockItemId": null,
+        "quantity": null,
+        "unit": null,
+        "note": "Pre-session bench earthing and extinguisher tag inspection complete.",
+        "loggedByStaffProfileId": "rp-ax-karthik-staff",
+        "occurredAt": "2026-11-09T04:15:00Z",
+        "createdAt": "2026-11-09T04:15:00Z"
+      }
+    ],
+    "labRiskChecks": [
+      {
+        "id": "lrk-rv-cleared",
+        "tenantId": "ten-rv",
+        "roomId": "rom-rv-n2",
+        "sessionLabel": "Year 10 Acid-Base Titration",
+        "items": [
+          {
+            "key": "eyewash_clear",
+            "label": "Eyewash station unobstructed and flushed",
+            "result": "pass"
+          },
+          {
+            "key": "fume_hood_airflow",
+            "label": "Fume hood airflow within range",
+            "result": "pass"
+          },
+          {
+            "key": "radiation_shield",
+            "label": "Radiation shielding in place",
+            "result": "not_applicable"
+          }
+        ],
+        "outcome": "cleared",
+        "checkedByStaffProfileId": "rp-rv-amira-staff",
+        "checkedAt": "2026-11-10T08:45:00Z",
+        "blockNote": null,
+        "createdAt": "2026-11-10T08:45:00Z"
+      },
+      {
+        "id": "lrk-nb-blocked",
+        "tenantId": "ten-nb",
+        "roomId": "rom-nb-2",
+        "sessionLabel": "Hardware Interfacing Lab",
+        "items": [
+          {
+            "key": "bench_power_isolation",
+            "label": "Bench emergency power cutoff tested",
+            "result": "fail"
+          },
+          {
+            "key": "esd_mats",
+            "label": "Antistatic mats grounded",
+            "result": "pass"
+          },
+          {
+            "key": "chemical_hood",
+            "label": "Chemical fume extraction running",
+            "result": "not_applicable"
+          }
+        ],
+        "outcome": "blocked",
+        "checkedByStaffProfileId": "rp-nb-elena-staff",
+        "checkedAt": "2026-11-12T12:45:00Z",
+        "blockNote": "Bench row C cutoff switch did not latch; lab blocked until electrical ticket is resolved.",
+        "createdAt": "2026-11-12T12:45:00Z"
+      },
+      {
+        "id": "lrk-ax-cleared",
+        "tenantId": "ten-ax",
+        "roomId": "rom-ax-2",
+        "sessionLabel": "Optics and Laser Bench Practical",
+        "items": [
+          {
+            "key": "beam_stops",
+            "label": "Optical beam stops positioned on every bench",
+            "result": "pass"
+          },
+          {
+            "key": "breaker_check",
+            "label": "Bench circuit breakers verified",
+            "result": "pass"
+          },
+          {
+            "key": "chemical_spill_kit",
+            "label": "Chemical spill kit stocked",
+            "result": "not_applicable"
+          }
+        ],
+        "outcome": "cleared",
+        "checkedByStaffProfileId": "rp-ax-meena-staff",
+        "checkedAt": "2026-11-11T04:30:00Z",
+        "blockNote": null,
+        "createdAt": "2026-11-11T04:30:00Z"
+      }
+    ],
+    "equipmentCalibrations": [
+      {
+        "id": "eqc-rv-projector",
+        "tenantId": "ten-rv",
+        "assetId": "asset-rv-projector",
+        "certificateFileId": "fil-cal-rv-projector",
+        "note": "Optical focus and lamp power adjusted within specification.",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "kind": "calibration",
+        "performedOn": "2026-10-12",
+        "validUntil": "2027-04-12",
+        "result": "adjusted",
+        "performedBy": "Northern AV Technical",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "eqc-nb-centrifuge",
+        "tenantId": "ten-nb",
+        "assetId": "asset-nb-centrifuge",
+        "certificateFileId": "fil-cal-nb-centrifuge",
+        "note": null,
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "kind": "calibration",
+        "performedOn": "2026-10-15",
+        "validUntil": "2027-04-15",
+        "result": "pass",
+        "performedBy": "MetroLab Calibration Services",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "eqc-nb-van",
+        "tenantId": "ten-nb",
+        "assetId": "asset-nb-van",
+        "certificateFileId": null,
+        "note": "Brake sensor fault logged; vehicle remains under repair until retest.",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "kind": "maintenance_certificate",
+        "performedOn": "2026-11-01",
+        "validUntil": null,
+        "result": "fail",
+        "performedBy": "Albany Fleet Inspection",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "eqc-ax-classroom",
+        "tenantId": "ten-ax",
+        "assetId": "asset-ax-classroom",
+        "certificateFileId": "fil-cal-ax-safety",
+        "note": "Earthing resistance and residual-current breakers passed inspection.",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "kind": "safety_test",
+        "performedOn": "2026-10-20",
+        "validUntil": "2027-04-20",
+        "result": "pass",
+        "performedBy": "Chennai Electrical Safety Lab",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "practicalCompetencies": [
+      {
+        "id": "pcm-rv-titration",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "code": "SCI-TITR-01",
+        "title": "Volumetric Titration Technique",
+        "kind": "practical",
+        "requiredSignoffs": 2,
+        "requiredHours": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pcm-nb-clinical",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "HLT-VITAL-01",
+        "title": "Skills-Lab Vital Signs Assessment",
+        "kind": "clinical",
+        "requiredSignoffs": 2,
+        "requiredHours": 3,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pcm-nb-flight",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "AVN-SIM-01",
+        "title": "Instrument Flight Simulator Navigation",
+        "kind": "flight",
+        "requiredSignoffs": 2,
+        "requiredHours": 3.5,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pcm-ax-optics",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "PHY-OPT-01",
+        "title": "Optical Bench Alignment Practical",
+        "kind": "practical",
+        "requiredSignoffs": 1,
+        "requiredHours": 1.5,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "practicalLogEntries": [
+      {
+        "id": "plg-rv-oliver-1",
+        "clientId": "50000000-0000-4000-8000-000000000001",
+        "tenantId": "ten-rv",
+        "competencyId": "pcm-rv-titration",
+        "learnerId": "lrn-rv-oliver",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-rv-amira-staff",
+        "evidenceFileIds": [
+          "fil-prc-rv-titration-1"
+        ],
+        "decidedAt": "2026-11-03T11:00:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-03T09:00:00Z",
+        "endedAt": "2026-11-03T10:30:00Z",
+        "note": "Standardised solution and recorded concordant burette readings.",
+        "status": "signed_off",
+        "createdAt": "2026-11-03T10:30:00Z",
+        "updatedAt": "2026-11-03T11:00:00Z"
+      },
+      {
+        "id": "plg-rv-oliver-2",
+        "clientId": "50000000-0000-4000-8000-000000000002",
+        "tenantId": "ten-rv",
+        "competencyId": "pcm-rv-titration",
+        "learnerId": "lrn-rv-oliver",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-rv-amira-staff",
+        "evidenceFileIds": [],
+        "decidedAt": "2026-11-10T11:15:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-10T09:00:00Z",
+        "endedAt": "2026-11-10T10:30:00Z",
+        "note": "Repeated titration independently with indicator endpoint verification.",
+        "status": "signed_off",
+        "createdAt": "2026-11-10T10:30:00Z",
+        "updatedAt": "2026-11-10T11:15:00Z"
+      },
+      {
+        "id": "plg-nb-jordan-1",
+        "clientId": "50000000-0000-4000-8000-000000000003",
+        "tenantId": "ten-nb",
+        "competencyId": "pcm-nb-clinical",
+        "learnerId": "lrn-nb-jordan",
+        "assetId": "asset-nb-centrifuge",
+        "supervisorStaffProfileId": "rp-nb-elena-staff",
+        "evidenceFileIds": [
+          "fil-prc-nb-clinical-1"
+        ],
+        "decidedAt": "2026-11-04T16:30:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-04T14:00:00Z",
+        "endedAt": "2026-11-04T16:00:00Z",
+        "note": "Completed structured skills-lab checklist on training manikin.",
+        "status": "signed_off",
+        "createdAt": "2026-11-04T16:00:00Z",
+        "updatedAt": "2026-11-04T16:30:00Z"
+      },
+      {
+        "id": "plg-nb-jordan-2",
+        "clientId": "50000000-0000-4000-8000-000000000004",
+        "tenantId": "ten-nb",
+        "competencyId": "pcm-nb-clinical",
+        "learnerId": "lrn-nb-jordan",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-nb-elena-staff",
+        "evidenceFileIds": [],
+        "decidedAt": null,
+        "rejectionNote": null,
+        "startedAt": "2026-11-11T14:00:00Z",
+        "endedAt": "2026-11-11T15:30:00Z",
+        "note": "Practised timed observation sequence on skills-lab simulator.",
+        "status": "submitted",
+        "createdAt": "2026-11-11T15:30:00Z",
+        "updatedAt": "2026-11-11T15:30:00Z"
+      },
+      {
+        "id": "plg-nb-sofia-1",
+        "clientId": "50000000-0000-4000-8000-000000000005",
+        "tenantId": "ten-nb",
+        "competencyId": "pcm-nb-flight",
+        "learnerId": "lrn-nb-sofia",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-nb-marcus-staff",
+        "evidenceFileIds": [
+          "fil-prc-nb-flight-1"
+        ],
+        "decidedAt": "2026-11-05T17:30:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-05T15:00:00Z",
+        "endedAt": "2026-11-05T17:00:00Z",
+        "note": "Completed holding pattern and approach sequence in simulator.",
+        "status": "signed_off",
+        "createdAt": "2026-11-05T17:00:00Z",
+        "updatedAt": "2026-11-05T17:30:00Z"
+      },
+      {
+        "id": "plg-nb-sofia-2",
+        "clientId": "50000000-0000-4000-8000-000000000006",
+        "tenantId": "ten-nb",
+        "competencyId": "pcm-nb-flight",
+        "learnerId": "lrn-nb-sofia",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-nb-marcus-staff",
+        "evidenceFileIds": [],
+        "decidedAt": "2026-11-08T17:00:00Z",
+        "rejectionNote": "Pre-flight briefing log was missing; repeat drill under observation.",
+        "startedAt": "2026-11-08T15:00:00Z",
+        "endedAt": "2026-11-08T16:30:00Z",
+        "note": "Logged instrument navigation drill without briefing checklist sign-in.",
+        "status": "rejected",
+        "createdAt": "2026-11-08T16:30:00Z",
+        "updatedAt": "2026-11-08T17:00:00Z"
+      },
+      {
+        "id": "plg-nb-sofia-3",
+        "clientId": "50000000-0000-4000-8000-000000000007",
+        "tenantId": "ten-nb",
+        "competencyId": "pcm-nb-flight",
+        "learnerId": "lrn-nb-sofia",
+        "assetId": null,
+        "supervisorStaffProfileId": "rp-nb-marcus-staff",
+        "evidenceFileIds": [
+          "fil-prc-nb-flight-2"
+        ],
+        "decidedAt": "2026-11-12T17:00:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-12T15:00:00Z",
+        "endedAt": "2026-11-12T16:30:00Z",
+        "note": "Repeated instrument approach and cross-country drill with full checklist.",
+        "status": "signed_off",
+        "createdAt": "2026-11-12T16:30:00Z",
+        "updatedAt": "2026-11-12T17:00:00Z"
+      },
+      {
+        "id": "plg-ax-arun-1",
+        "clientId": "50000000-0000-4000-8000-000000000008",
+        "tenantId": "ten-ax",
+        "competencyId": "pcm-ax-optics",
+        "learnerId": "lrn-ax-arun",
+        "assetId": "asset-ax-classroom",
+        "supervisorStaffProfileId": "rp-ax-meena-staff",
+        "evidenceFileIds": [
+          "fil-prc-ax-optics-1"
+        ],
+        "decidedAt": "2026-11-09T07:00:00Z",
+        "rejectionNote": null,
+        "startedAt": "2026-11-09T05:00:00Z",
+        "endedAt": "2026-11-09T06:30:00Z",
+        "note": "Aligned optical rail and measured focal length across three lenses.",
+        "status": "signed_off",
+        "createdAt": "2026-11-09T06:30:00Z",
+        "updatedAt": "2026-11-09T07:00:00Z"
+      }
     ]
   }
 }
