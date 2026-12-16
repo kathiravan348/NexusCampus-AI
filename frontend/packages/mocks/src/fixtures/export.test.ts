@@ -18,7 +18,14 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
 
   it("exports the stored Stage 5 collections with global payroll packs", () => {
     const { stage5, tenants } = demoFixtures();
-    const { payrollRulePacks, purchaseThreeWayMatches, ...tenantCollections } = stage5;
+    const {
+      payrollRulePacks,
+      purchaseThreeWayMatches,
+      statutoryReturnPacks,
+      accreditationFrameworks,
+      accreditationCriteria,
+      ...tenantCollections
+    } = stage5;
     expect(Object.keys(tenantCollections)).toEqual([
       "positions",
       "staffEmployments",
@@ -83,6 +90,34 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       "equipmentCalibrations",
       "practicalCompetencies",
       "practicalLogEntries",
+      "aidSponsors",
+      "aidProgrammes",
+      "aidApplications",
+      "aidMeansTests",
+      "aidEligibilityMatches",
+      "aidAwards",
+      "aidRenewalChecks",
+      "aidDisbursements",
+      "aidSponsorReports",
+      "statutoryReturnRuns",
+      "statutoryReturnIssues",
+      "archiveRecords",
+      "archiveRecordVersions",
+      "governanceBodies",
+      "governanceMeetings",
+      "governanceResolutions",
+      "governanceMinutes",
+      "governanceMinutesAiSummaries",
+      "policies",
+      "policyVersions",
+      "policyAcknowledgements",
+      "researchProjects",
+      "researchGrants",
+      "researchBudgetLines",
+      "researchPublications",
+      "researchEthicsApprovals",
+      "accreditationEvidenceLinks",
+      "accreditationSelfStudyReports",
     ]);
     const tenantIds = new Set(tenants.map(({ id }) => id));
     for (const rows of Object.values(tenantCollections)) {
@@ -94,6 +129,16 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     expect(purchaseThreeWayMatches.length).toBeGreaterThan(0);
     for (const { vendorInvoiceId } of purchaseThreeWayMatches)
       expect(invoiceIds.has(vendorInvoiceId)).toBe(true);
+    // Global rows (D185): return packs have no tenant; a framework is global (null) or a demo tenant's, and its
+    // criteria follow it.
+    for (const pack of statutoryReturnPacks) expect(pack).not.toHaveProperty("tenantId");
+    const frameworkIds = new Set(accreditationFrameworks.map(({ id }) => id));
+    expect(accreditationFrameworks.some(({ tenantId }) => tenantId === null)).toBe(true);
+    for (const { tenantId } of accreditationFrameworks) {
+      if (tenantId !== null) expect(tenantIds.has(tenantId)).toBe(true);
+    }
+    for (const { frameworkId } of accreditationCriteria)
+      expect(frameworkIds.has(frameworkId)).toBe(true);
     expect(payrollRulePacks.length).toBeGreaterThan(0);
     for (const pack of payrollRulePacks) expect(pack).not.toHaveProperty("tenantId");
   });

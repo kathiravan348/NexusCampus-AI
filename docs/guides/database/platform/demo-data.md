@@ -36,6 +36,11 @@ rows are removed.
 | M59 | `facility_bookings`, `maintenance_tickets`, `maintenance_plans`, `maintenance_ai_triages` |
 | M63 | `service_catalogue_items`, `service_requests`, `service_request_events`, `service_desk_ai_suggestions` |
 | M89 | `lab_safety_log_entries`, `lab_risk_checks`, `equipment_calibrations`, `practical_competencies`, `practical_log_entries` |
+| M71 | `research_projects`, `research_grants`, `research_budget_lines`, `research_publications`, `research_ethics_approvals` |
+| M72 | `accreditation_frameworks`, `accreditation_criteria`, `accreditation_evidence_links`, `accreditation_self_study_reports` |
+| M87 | `aid_sponsors`, `aid_programmes`, `aid_applications`, `aid_means_tests`, `aid_eligibility_matches`, `aid_awards`, `aid_renewal_checks`, `aid_disbursements`, `aid_sponsor_reports` |
+| M88 | `statutory_return_packs`, `statutory_return_runs`, `statutory_return_issues`, `archive_records`, `archive_record_versions` |
+| M90 | `governance_bodies`, `governance_meetings`, `governance_resolutions`, `governance_minutes`, `governance_minutes_ai_summaries`, `policies`, `policy_versions`, `policy_acknowledgements` |
 | M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
@@ -47,6 +52,11 @@ The M47–M51 seed loads tenant rows from `stage5` after Stage 4 (NEX-456) and c
 M57–M59, M63 and M89 rows follow (NEX-457). Three-way matches take their invoice's tenant; rows whose table keeps an
 offline `client_id` the contract does not show get a stable one derived from the table and row id. Below-reorder
 flags, AI-generated labels on reorder suggestions, depreciation and practical progress are calculated when read.
+M87, M88, M90, M71 and M72 rows complete the Stage 5 seed (NEX-458). Statutory return packs, the global
+accreditation framework and its criteria are shared rows, upserted once like the payroll rule packs; a tenant's
+criteria follow its framework and a reset clears them through it. Archive versions are append-only: a re-run never
+updates them, and only a dev reset deletes them, with the WORM trigger off inside that one transaction. Nested
+references (`recordRef`, `subject`, `sourceRef`, acknowledgement subjects) are stored as their entity and id columns.
 Each tenant’s seed transaction rejects a fixture ID that already belongs to a different tenant.
 Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
 The shared test database starts with empty Stage 3 through Stage 5 module tables.

@@ -342,7 +342,12 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     earlier_tables = (*STAGE3_TABLES, *STAGE4_TABLES)
-    all_tables = (*earlier_tables, *STAGE5_TABLES, ("payrollRulePacks", "payroll_rule_packs"))
+    all_tables = (
+        *earlier_tables,
+        *STAGE5_TABLES,
+        ("payrollRulePacks", "payroll_rule_packs"),
+        ("statutoryReturnPacks", "statutory_return_packs"),
+    )
     pack_ids = [row["id"] for row in stage5["payrollRulePacks"]]
     reads = {
         "positions": ("ten-rv", "positions", "pos-rv-principal"),
@@ -355,6 +360,20 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
         "facility-bookings": ("ten-nb", "facilityBookings", "fkb-nb-requested"),
         "service-catalogue-items": ("ten-nb", "serviceCatalogueItems", "sci-nb-academic"),
         "lab-risk-checks": ("ten-nb", "labRiskChecks", "lrk-nb-blocked"),
+        "aid-sponsors": ("ten-nb", "aidSponsors", "aid-spn-nb-donor"),
+        "statutory-return-runs": ("ten-nb", "statutoryReturnRuns", "srr-nb-fall-submitted"),
+        "governance-bodies": ("ten-nb", "governanceBodies", "gov-body-nb-senate"),
+        "research-projects": ("ten-nb", "researchProjects", "rpr-nb-ml-systems"),
+        "accreditation-frameworks": ("ten-nb", "accreditationFrameworks", "afw-nb-cs-2027"),
+    }
+    framework_tenant = {row["id"]: row["tenantId"] for row in stage5["accreditationFrameworks"]}
+    global_ids = {
+        table: [row["id"] for row in stage5[key] if row_tenant(stage5, key, row) is None]
+        for key, table in (
+            ("statutoryReturnPacks", "statutory_return_packs"),
+            ("accreditationCriteria", "accreditation_criteria"),
+            ("accreditationFrameworks", "accreditation_frameworks"),
+        )
     }
     try:
         seed(test_db.owner_url, reset=True, data={**fixtures, "stage5": {}}, vault=vault)
@@ -365,10 +384,12 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
             before = _seeded_rows(conn, vault, all_tables)
             assert {table: before[table] for table in earlier_rows} == earlier_rows
             for key, table in STAGE5_TABLES:
-                assert Counter(row["tenant_id"] for row in before[table]) == Counter(
-                    row_tenant(stage5, key, row) for row in stage5[key]
-                ), table
+                assert Counter(
+                    framework_tenant[row["framework_id"]] if table == "accreditation_criteria" else row["tenant_id"]
+                    for row in before[table]
+                ) == Counter(row_tenant(stage5, key, row) for row in stage5[key]), table
             assert {row["id"] for row in before["payroll_rule_packs"]} == set(pack_ids)
+            assert set(global_ids["statutory_return_packs"]) <= {row["id"] for row in before["statutory_return_packs"]}
             assert ENCRYPTED_COLUMNS["staff_leave_requests", "reason"].purpose == "field_health"
             _assert_seeded_columns_are_sealed(conn, {table for _, table in STAGE5_TABLES}, require_all=True)
         seed(test_db.owner_url, vault=vault)
@@ -385,12 +406,18 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
             assert response.status_code == 200, (route, response.text)
             assert row_id in {row["id"] for row in stage5[key] if row["tenantId"] == tenant_id}
             assert row_id in {row["id"] for row in response.json()["items"]}, route
+        # Every tenant also reads the global framework (D185).
+        assert "afw-global-he-2026" in {
+            row["id"] for row in client.get("/api/v1/accreditation-frameworks").json()["items"]
+        }
     finally:
         client.cookies.clear()
         try:
             seed(test_db.owner_url, reset=True)
             with engine.begin() as conn:
                 conn.execute(text("DELETE FROM payroll_rule_packs WHERE id = ANY(:ids)"), {"ids": pack_ids})
+                for table, ids in global_ids.items():
+                    conn.execute(text(f"DELETE FROM {table} WHERE id = ANY(:ids)"), {"ids": ids})  # noqa: S608
         finally:
             engine.dispose()
 
