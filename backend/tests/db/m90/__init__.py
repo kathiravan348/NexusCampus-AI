@@ -1,4 +1,4 @@
-"""Shared DB row helpers for M90 tests (NEX-453, NEX-486)."""
+"""Shared DB row helpers for M90 tests (NEX-453, NEX-486, NEX-485)."""
 
 import json
 from typing import Any
@@ -168,3 +168,88 @@ def cleanup_writes(conn: Any) -> None:
     """Remove resolutions and meetings the write tests created through the API (NEX-486)."""
     conn.execute(text("DELETE FROM governance_resolutions WHERE tenant_id = 'ten-rv' AND id LIKE 'gvr-%'"))
     conn.execute(text("DELETE FROM governance_meetings WHERE tenant_id = 'ten-rv' AND id LIKE 'gvm-%'"))
+
+
+def _version(
+    row_id: str, tenant: str, policy: str, status: str, audiences: list[str], by: str | None
+) -> dict[str, Any]:
+    decided = status != "draft"
+    return {
+        "id": row_id,
+        "t": tenant,
+        "pol": policy,
+        "ver": 2 if row_id.endswith("b") else 1,
+        "fid": f"file-{row_id}",
+        "status": status,
+        "by": by if decided else None,
+        "eff": "2026-01-01" if decided else None,
+        "next": "2027-01-01" if decided else None,
+        "ack": bool(audiences),
+        "aud": audiences,
+        "days": 14 if audiences else None,
+    }
+
+
+def seed_policies(conn: Any) -> None:
+    """Policies, versions and acknowledgements for ten-rv, plus one of each for ten-ls (NEX-485)."""
+    policies = [
+        ("m90-pol-1", "ten-rv", "SAFE-01", True, HELEN),
+        ("m90-pol-2", "ten-rv", "OLD-01", False, HELEN),
+        ("m90-pol-3", "ten-rv", "LRN-01", True, HELEN),
+        ("m90-pol-4", "ten-rv", "GRD-01", True, HELEN),
+        ("m90-pol-5", "ten-rv", "INFO-01", True, HELEN),
+        ("m90-pol-ls", "ten-ls", "SAFE-01", True, PRIYA),
+    ]
+    conn.execute(
+        text(
+            "INSERT INTO policies (id, tenant_id, institution_id, code, title, category, owner_staff_profile_id, "
+            "review_every_months, active) VALUES (:id, :t, NULL, :code, :code, 'safeguarding', :owner, 12, :active)"
+        ),
+        [{"id": i, "t": t, "code": c, "active": a, "owner": o} for i, t, c, a, o in policies],
+    )
+    conn.execute(
+        text(
+            "INSERT INTO policy_versions (id, tenant_id, policy_id, version, file_id, change_summary, status, "
+            "approved_by_staff_profile_id, approved_at, effective_from, next_review_on, acknowledgement_required, "
+            "audiences, acknowledge_within_days) VALUES (:id, :t, :pol, :ver, :fid, 'Initial text', :status, :by, "
+            "CASE WHEN CAST(:by AS varchar) IS NULL THEN NULL ELSE now() END, CAST(:eff AS date), "
+            "CAST(:next AS date), :ack, CAST(:aud AS text[]), :days)"
+        ),
+        [
+            _version("m90-pv-1a", "ten-rv", "m90-pol-1", "approved", ["all_staff", "guardians"], HELEN),
+            {**_version("m90-pv-1b", "ten-rv", "m90-pol-1", "draft", ["all_staff"], None), "days": 7},
+            _version("m90-pv-2a", "ten-rv", "m90-pol-2", "approved", ["all_staff"], HELEN),
+            _version("m90-pv-3a", "ten-rv", "m90-pol-3", "approved", ["learners"], HELEN),
+            _version("m90-pv-4a", "ten-rv", "m90-pol-4", "approved", ["guardians"], HELEN),
+            _version("m90-pv-5a", "ten-rv", "m90-pol-5", "approved", [], HELEN),
+            _version("m90-pv-ls", "ten-ls", "m90-pol-ls", "approved", ["all_staff"], PRIYA),
+        ],
+    )
+    conn.execute(
+        text(
+            "INSERT INTO learners (id, tenant_id, institution_id, person_id, role_profile_id, learner_number, "
+            "admission_date, status, retention_state) SELECT 'm90-lrn-oliver', tenant_id, institution_id, person_id, "
+            "id, 'm90-lrn-oliver', '2026-01-01', 'enrolled', 'active' FROM role_profiles "
+            "WHERE tenant_id = 'ten-rv' AND id = 'rp-rv-oliver-learner'"
+        )
+    )
+    conn.execute(
+        text(
+            "INSERT INTO policy_acknowledgements (id, tenant_id, policy_version_id, subject_kind, role_profile_id, "
+            "client_id, acknowledged_at) VALUES (:id, :t, :pv, 'staff', :rp, :cid, now())"
+        ),
+        [
+            {"id": "m90-pa-1", "t": "ten-rv", "pv": "m90-pv-1a", "rp": HELEN, "cid": str(uuid4())},
+            {"id": "m90-pa-2", "t": "ten-rv", "pv": "m90-pv-1a", "rp": "rp-rv-tom-staff", "cid": str(uuid4())},
+            {"id": "m90-pa-ls", "t": "ten-ls", "pv": "m90-pv-ls", "rp": PRIYA, "cid": str(uuid4())},
+        ],
+    )
+
+
+def cleanup_policies(conn: Any) -> None:
+    conn.execute(
+        text("DELETE FROM policy_acknowledgements WHERE id LIKE 'm90-%' OR (tenant_id = 'ten-rv' AND id LIKE 'pa-%')")
+    )
+    conn.execute(text("DELETE FROM policy_versions WHERE id LIKE 'm90-%'"))
+    conn.execute(text("DELETE FROM policies WHERE id LIKE 'm90-%'"))
+    conn.execute(text("DELETE FROM learners WHERE id = 'm90-lrn-oliver'"))

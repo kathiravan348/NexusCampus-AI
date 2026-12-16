@@ -1,33 +1,46 @@
-"""M90 governance writes with metadata-only audit events (NEX-486)."""
+"""M90 governance (NEX-486) and policy (NEX-485) writes with metadata-only audit events."""
 
 from __future__ import annotations
 
+import calendar
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from sqlalchemy import select, text
+from sqlalchemy import or_, select, text
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m47.service import conflict, not_found
+from nexus.modules.m13.models import Learner
+from nexus.modules.m47.service import _today, conflict, forbidden, not_found
 from nexus.modules.m90.models import (
     GovernanceBody,
     GovernanceMeeting,
     GovernanceMinutes,
     GovernanceMinutesAiSummary,
     GovernanceResolution,
+    Policy,
+    PolicyAcknowledgement,
+    PolicyVersion,
 )
 
 if TYPE_CHECKING:
-    from nexus.modules.m90.write_router import CancelIn, MeetingIn, ResolutionIn, SummaryDecisionIn
+    from nexus.modules.m90.write_router import (
+        AcknowledgeIn,
+        ApproveVersionIn,
+        CancelIn,
+        MeetingIn,
+        ResolutionIn,
+        SummaryDecisionIn,
+    )
 
 INVALID_FIELD = "Invalid governance field"
 _MEETING_SCHEDULED = "m90.governanceMeeting.scheduled"
+_STAFF_AUDIENCES = frozenset({"all_staff", "teaching_staff", "governors"})
 
 
 def invalid_field(*paths: str) -> ApiError:
@@ -44,7 +57,7 @@ class Writer:
     auth: Authorized
     staff_id: str | None
 
-    async def lock[Row: (GovernanceMeeting, GovernanceMinutes, GovernanceMinutesAiSummary)](
+    async def lock[Row: (GovernanceMeeting, GovernanceMinutes, GovernanceMinutesAiSummary, PolicyVersion)](
         self, model: type[Row], row_id: str
     ) -> Row:
         if "\x00" in row_id:
@@ -216,3 +229,131 @@ async def decide_summary(writer: Writer, row: GovernanceMinutesAiSummary, data: 
     if data.edited_summary is not None:
         fields.insert(1, "summary")
     await writer.audit("governanceMinutesAiSummary", data.decision, row.id, *fields)
+
+
+def add_months(start: date, months: int) -> date:
+    """The mock's `addMonthsIso`: same day of month, clamped to the month's last day."""
+    total = start.year * 12 + start.month - 1 + months
+    year, month = divmod(total, 12)
+    day = min(start.day, calendar.monthrange(year, month + 1)[1])
+    return date(year, month + 1, day)
+
+
+async def approve_version(writer: Writer, row: PolicyVersion, data: ApproveVersionIn) -> None:
+    ctx = writer.auth.ctx
+    if row.status != "draft":
+        raise conflict()
+    if data.approving_body_id is not None:
+        body = await ctx.db.scalar(select(GovernanceBody.id).where(GovernanceBody.id == data.approving_body_id))
+        if body is None:
+            raise not_found()
+    policy = await ctx.db.scalar(select(Policy).where(Policy.id == row.policy_id))
+    if policy is None:  # pragma: no cover - composite FK
+        raise not_found()
+    at = _timestamp(row.updated_at, row.created_at)
+    previous = await ctx.db.scalars(
+        select(PolicyVersion)
+        .where(PolicyVersion.policy_id == row.policy_id, PolicyVersion.status == "approved", PolicyVersion.id != row.id)
+        .with_for_update()
+    )
+    for old in previous:
+        old.status, old.updated_at = "superseded", _timestamp(old.updated_at, at)
+        await writer.audit("policyVersion", "superseded", old.id, "status", "updatedAt")
+    row.status, row.approved_by_staff_profile_id, row.approved_at = "approved", writer.staff(), at
+    row.approving_body_id, row.effective_from = data.approving_body_id, data.effective_from
+    row.next_review_on = data.next_review_on or add_months(data.effective_from, policy.review_every_months)
+    row.updated_at = at
+    fields = ("status", "approvedByStaffProfileId", "approvedAt", "approvingBodyId", "effectiveFrom", "nextReviewOn")
+    await writer.audit("policyVersion", "approved", row.id, *fields, "updatedAt")
+
+
+async def _own_profile(auth: Authorized, kind: str, today: date) -> str | None:
+    profile: str | None = await auth.ctx.db.scalar(
+        select(RoleProfile.id)
+        .where(
+            RoleProfile.person_id == auth.ctx.person_id,
+            RoleProfile.kind == kind,
+            RoleProfile.status == "active",
+            RoleProfile.effective_from <= today,
+            or_(RoleProfile.effective_to.is_(None), RoleProfile.effective_to >= today),
+        )
+        .order_by(RoleProfile.id)
+        .limit(1)
+    )
+    return profile
+
+
+async def _own_learner(auth: Authorized, today: date) -> str | None:
+    profiles = select(RoleProfile.id).where(
+        RoleProfile.person_id == auth.ctx.person_id,
+        RoleProfile.kind == "learner",
+        RoleProfile.status == "active",
+        RoleProfile.effective_from <= today,
+        or_(RoleProfile.effective_to.is_(None), RoleProfile.effective_to >= today),
+    )
+    learner: str | None = await auth.ctx.db.scalar(
+        select(Learner.id)
+        .where(
+            Learner.person_id == auth.ctx.person_id,
+            Learner.status.in_(("enrolled", "on_leave")),
+            Learner.role_profile_id.in_(profiles.scalar_subquery()),
+        )
+        .order_by(Learner.id)
+        .limit(1)
+    )
+    return learner
+
+
+async def resolve_subject(auth: Authorized, audiences: list[str]) -> tuple[str, str]:
+    """The caller's own subject for the audiences (the mock's `resolveSubject`); never taken from the body."""
+    today = await _today(auth)
+    if _STAFF_AUDIENCES.intersection(audiences) and (staff := await _own_profile(auth, "staff", today)):
+        return "staff", staff
+    if "learners" in audiences and (learner := await _own_learner(auth, today)):
+        return "learner", learner
+    if "guardians" in audiences and (guardian := await _own_profile(auth, "guardian", today)):
+        return "guardian", guardian
+    raise forbidden()
+
+
+async def acknowledge(writer: Writer, data: AcknowledgeIn, *, replay: bool) -> tuple[PolicyAcknowledgement, bool]:
+    ctx = writer.auth.ctx
+    await writer.serialize("acknowledgement")
+    version = await ctx.db.scalar(select(PolicyVersion).where(PolicyVersion.id == data.policy_version_id))
+    if version is None:
+        raise not_found()
+    policy = await ctx.db.scalar(select(Policy).where(Policy.id == version.policy_id))
+    if policy is None:  # pragma: no cover - composite FK
+        raise not_found()
+    if not policy.active or version.status != "approved" or not version.acknowledgement_required:
+        raise conflict()
+    kind, subject_id = await resolve_subject(writer.auth, list(version.audiences))
+    column = PolicyAcknowledgement.learner_id if kind == "learner" else PolicyAcknowledgement.role_profile_id
+    existing = await ctx.db.scalar(
+        select(PolicyAcknowledgement).where(
+            PolicyAcknowledgement.policy_version_id == version.id,
+            PolicyAcknowledgement.subject_kind == kind,
+            column == subject_id,
+        )
+    )
+    if existing is not None:
+        if existing.client_id != data.client_id:
+            raise conflict()
+        return existing, False
+    if replay:
+        raise conflict()
+    at = datetime.now(UTC)
+    row = PolicyAcknowledgement(
+        id=f"pa-{uuid4()}",
+        tenant_id=ctx.tenant.tenant_id,
+        policy_version_id=version.id,
+        subject_kind=kind,
+        role_profile_id=None if kind == "learner" else subject_id,
+        learner_id=subject_id if kind == "learner" else None,
+        client_id=data.client_id,
+        acknowledged_at=at,
+        created_at=at,
+    )
+    ctx.db.add(row)
+    await writer.audit("policyAcknowledgement", "recorded", row.id, "policyVersionId", "subject", "acknowledgedAt")
+    return row, True
