@@ -2,8 +2,7 @@
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
 each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
-`demo_fixtures.json` version 20 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). The Stage 4 tables are written after Stage 3 and deleted
-first on reset, in child-first order. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+`demo_fixtures.json` version 21 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
 before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
 rows are removed.
 
@@ -27,6 +26,11 @@ rows are removed.
 | M44 | `surveys`, `survey_questions`, `survey_class_groups`, `survey_course_spaces`, `survey_result_viewers`, `survey_responses`, `survey_answers` |
 | M45 | `credential_templates`, `issued_credentials`, `issued_credential_evidence`, `credential_hidden`, `credential_verifications` |
 | M46 | `engagement_snapshots`, `risk_scores`, `interventions` |
+| M47 | `positions`, `staff_employments`, `onboarding_tasks`, `job_posts`, `applicants`, `cv_screening_suggestions`, `interviews`, `offers` |
+| M48 | `payroll_rule_packs`, `salary_structures`, `pay_runs`, `payslips`, `statutory_filings`, `bank_payment_files`, `payroll_anomaly_flags` |
+| M49 | `shifts`, `shift_assignments`, `staff_clock_events`, `staff_attendance_days`, `leave_types`, `leave_policies`, `leave_balances`, `staff_leave_requests` |
+| M50 | `appraisal_cycles`, `staff_goals`, `staff_observations`, `appraisal_reviews`, `pd_courses`, `staff_certifications`, `appraisal_ai_suggestions` |
+| M51 | `cover_requests`, `cover_proposals`, `cover_assignments`, `cover_fairness_rules` |
 | M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
@@ -34,7 +38,10 @@ from the answers when read. Demo credentials carry public proof references with 
 practice audio recordings are seeded into `media_items` without file bytes (as the other demo media), and each M46
 tenant includes a current risk score valid until its 2026–27 academic year ends (D138).
 The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
-The shared test database starts with empty Stage 3 and Stage 4 tables.
+The M47–M51 seed loads tenant rows from `stage5` after Stage 4 (NEX-456) and clears them first on reset, in child-first order.
+Each tenant’s seed transaction rejects a fixture ID that already belongs to a different tenant.
+Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
+The shared test database starts with empty Stage 3 through Stage 5 module tables.
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
 `backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with

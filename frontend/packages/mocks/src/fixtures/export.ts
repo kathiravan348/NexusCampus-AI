@@ -17,13 +17,14 @@ import { demoAccessFixtures } from "./stage3-access";
 import { withStage4Access } from "./stage4-access";
 import { withStage5Access } from "./stage5-access";
 import { stage4Fixtures } from "./stage4-data";
+import { stage5Fixtures } from "./stage5-data";
 import { FONTS, TEXT_OVERRIDE_REVISIONS, TEXT_OVERRIDES, THEMES } from "./studio";
 import { DEVICE_SYNCS, SYNC_CONFLICTS } from "./sync";
 import { CAMPUSES, DEMO_TENANTS, GROUPS, INSTITUTIONS } from "./tenants";
 import * as S3 from "./stage3-data";
 
 /** Format version of `demo_fixtures.json`; bump when the shape changes so the backend seed can refuse old files. */
-export const DEMO_FIXTURES_VERSION = 20;
+export const DEMO_FIXTURES_VERSION = 21;
 
 /**
  * The demo data the backend seed reads, in contract shapes (camelCase): tenancy (NEX-043) plus each tenant's
@@ -81,6 +82,7 @@ export function demoFixtures() {
     // Stage 3 demo data (NEX-195, D85): the backend seed writes these rows and seals personal columns.
     ...S3.stage3Fixtures(),
     stage4: { ...stage4Fixtures() },
+    stage5: stage5Fixtures(),
   };
 }
 

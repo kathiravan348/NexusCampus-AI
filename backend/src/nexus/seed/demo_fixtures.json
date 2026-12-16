@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "tenants": [
     {
       "id": "ten-ls",
@@ -31716,6 +31716,3746 @@
         "issuedOn": "2026-09-02",
         "expiresOn": "2026-09-10",
         "tenantId": "ten-rv"
+      }
+    ]
+  },
+  "stage5": {
+    "positions": [
+      {
+        "id": "pos-ls-director",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "campusId": null,
+        "code": "EY-DIR",
+        "title": "Centre Director",
+        "department": "Leadership",
+        "employmentType": "permanent",
+        "headcount": 1,
+        "filledCount": 1,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-ls-educator",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "campusId": "cmp-ls-main",
+        "code": "EY-EDU",
+        "title": "Early Years Educator",
+        "department": "Early Years",
+        "employmentType": "permanent",
+        "headcount": 2,
+        "filledCount": 0,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-rv-principal",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "code": "RV-HEAD",
+        "title": "Head of School",
+        "department": "Leadership",
+        "employmentType": "permanent",
+        "headcount": 1,
+        "filledCount": 1,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-rv-teacher",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "code": "RV-TCH",
+        "title": "Subject Teacher",
+        "department": "Academics",
+        "employmentType": "permanent",
+        "headcount": 3,
+        "filledCount": 2,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-rv-lab-tech",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "code": "RV-LAB",
+        "title": "Science Lab Technician",
+        "department": "Sciences",
+        "employmentType": "fixed_term",
+        "headcount": 1,
+        "filledCount": 0,
+        "status": "frozen",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-nb-dean",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "campusId": null,
+        "code": "NB-DEAN",
+        "title": "Dean of Studies",
+        "department": "Academic Affairs",
+        "employmentType": "permanent",
+        "headcount": 1,
+        "filledCount": 1,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-nb-lecturer",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "campusId": "cmp-nb-main",
+        "code": "NB-LEC",
+        "title": "Lecturer in Computer Science",
+        "department": "Computer Science",
+        "employmentType": "permanent",
+        "headcount": 3,
+        "filledCount": 2,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-nb-visiting",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "campusId": "cmp-nb-main",
+        "code": "NB-VIS",
+        "title": "Visiting Research Fellow",
+        "department": "Computer Science",
+        "employmentType": "visiting",
+        "headcount": 1,
+        "filledCount": 0,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-ax-director",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "campusId": null,
+        "code": "AX-DIR",
+        "title": "Academic Director",
+        "department": "Leadership",
+        "employmentType": "permanent",
+        "headcount": 1,
+        "filledCount": 1,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-ax-faculty",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "campusId": "cmp-ax-main",
+        "code": "AX-FAC",
+        "title": "Senior Test Prep Faculty",
+        "department": "Faculty",
+        "employmentType": "contract",
+        "headcount": 2,
+        "filledCount": 1,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-hm-principal",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "campusId": null,
+        "code": "HM-DIR",
+        "title": "Academy Principal",
+        "department": "Leadership",
+        "employmentType": "permanent",
+        "headcount": 1,
+        "filledCount": 1,
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pos-hm-instructor",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "campusId": "cmp-hm-main",
+        "code": "HM-INS",
+        "title": "Music Instructor",
+        "department": "Instruction",
+        "employmentType": "part_time",
+        "headcount": 2,
+        "filledCount": 1,
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "staffEmployments": [
+      {
+        "id": "emp-ls-priya",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "positionId": "pos-ls-director",
+        "employeeNumber": "LS-001",
+        "employmentType": "permanent",
+        "startDate": "2026-06-01",
+        "endDate": null,
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": null,
+        "bankAccountLast4": "4101",
+        "taxIdLast4": "8101",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-ls-arjun",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-arjun-staff",
+        "positionId": "pos-ls-educator",
+        "employeeNumber": "LS-002",
+        "employmentType": "permanent",
+        "startDate": "2026-07-01",
+        "endDate": null,
+        "probationEndsOn": "2026-10-01",
+        "status": "onboarding",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-ls-priya-staff",
+        "bankAccountLast4": null,
+        "taxIdLast4": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-rv-helen",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-helen-staff",
+        "positionId": "pos-rv-principal",
+        "employeeNumber": "RV-001",
+        "employmentType": "permanent",
+        "startDate": "2026-09-01",
+        "endDate": null,
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": null,
+        "bankAccountLast4": "4201",
+        "taxIdLast4": "8201",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-rv-tom",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "positionId": "pos-rv-teacher",
+        "employeeNumber": "RV-002",
+        "employmentType": "permanent",
+        "startDate": "2026-09-01",
+        "endDate": null,
+        "probationEndsOn": "2026-12-01",
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-rv-helen-staff",
+        "bankAccountLast4": "4202",
+        "taxIdLast4": "8202",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-rv-amira",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-amira-staff",
+        "positionId": "pos-rv-teacher",
+        "employeeNumber": "RV-003",
+        "employmentType": "fixed_term",
+        "startDate": "2026-09-01",
+        "endDate": "2027-07-21",
+        "probationEndsOn": "2026-12-01",
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-rv-helen-staff",
+        "bankAccountLast4": "4203",
+        "taxIdLast4": "8203",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-nb-robert",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-robert-staff",
+        "positionId": "pos-nb-dean",
+        "employeeNumber": "NB-001",
+        "employmentType": "permanent",
+        "startDate": "2026-08-24",
+        "endDate": null,
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": null,
+        "bankAccountLast4": "4301",
+        "taxIdLast4": "8301",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-nb-elena",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "positionId": "pos-nb-lecturer",
+        "employeeNumber": "NB-002",
+        "employmentType": "permanent",
+        "startDate": "2026-08-24",
+        "endDate": null,
+        "probationEndsOn": "2026-11-24",
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-nb-robert-staff",
+        "bankAccountLast4": "4302",
+        "taxIdLast4": "8302",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-nb-marcus",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-marcus-staff",
+        "positionId": "pos-nb-lecturer",
+        "employeeNumber": "NB-003",
+        "employmentType": "visiting",
+        "startDate": "2026-08-24",
+        "endDate": "2027-05-14",
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-nb-robert-staff",
+        "bankAccountLast4": "4303",
+        "taxIdLast4": "8303",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-ax-karthik",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-karthik-staff",
+        "positionId": "pos-ax-director",
+        "employeeNumber": "AX-001",
+        "employmentType": "permanent",
+        "startDate": "2026-09-01",
+        "endDate": null,
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": null,
+        "bankAccountLast4": "4401",
+        "taxIdLast4": "8401",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-ax-meena",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "positionId": "pos-ax-faculty",
+        "employeeNumber": "AX-002",
+        "employmentType": "contract",
+        "startDate": "2026-09-01",
+        "endDate": null,
+        "probationEndsOn": "2026-12-01",
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-ax-karthik-staff",
+        "bankAccountLast4": "4402",
+        "taxIdLast4": "8402",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-ax-suresh",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-suresh-staff",
+        "positionId": "pos-ax-faculty",
+        "employeeNumber": "AX-003",
+        "employmentType": "contract",
+        "startDate": "2026-09-01",
+        "endDate": "2027-03-31",
+        "probationEndsOn": null,
+        "status": "on_notice",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-ax-karthik-staff",
+        "bankAccountLast4": "4403",
+        "taxIdLast4": "8403",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-hm-weiling",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-weiling-staff",
+        "positionId": "pos-hm-principal",
+        "employeeNumber": "HM-001",
+        "employmentType": "permanent",
+        "startDate": "2026-01-05",
+        "endDate": null,
+        "probationEndsOn": null,
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": null,
+        "bankAccountLast4": "4501",
+        "taxIdLast4": "8501",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-hm-daniel",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "positionId": "pos-hm-instructor",
+        "employeeNumber": "HM-002",
+        "employmentType": "part_time",
+        "startDate": "2026-01-12",
+        "endDate": null,
+        "probationEndsOn": "2026-04-12",
+        "status": "active",
+        "leftReason": null,
+        "lineManagerStaffProfileId": "rp-hm-weiling-staff",
+        "bankAccountLast4": "4502",
+        "taxIdLast4": "8502",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "emp-hm-priya",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-priya-staff",
+        "positionId": "pos-hm-instructor",
+        "employeeNumber": "HM-003",
+        "employmentType": "part_time",
+        "startDate": "2026-01-12",
+        "endDate": "2026-10-31",
+        "probationEndsOn": "2026-04-12",
+        "status": "left",
+        "leftReason": "resigned",
+        "lineManagerStaffProfileId": "rp-hm-weiling-staff",
+        "bankAccountLast4": "4503",
+        "taxIdLast4": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "onboardingTasks": [
+      {
+        "id": "obt-ls-document",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Verify identity and qualification documents",
+        "kind": "document",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "dueOn": "2026-07-05",
+        "doneAt": "2026-07-03T06:30:00Z",
+        "doneByStaffProfileId": "rp-ls-priya-staff",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "obt-ls-account",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Provision campus sign-in and email",
+        "kind": "account",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "dueOn": "2026-07-03",
+        "doneAt": "2026-07-02T05:00:00Z",
+        "doneByStaffProfileId": "rp-ls-priya-staff",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "obt-ls-training",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Complete child safeguarding orientation",
+        "kind": "training",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "dueOn": "2026-07-15",
+        "doneAt": null,
+        "doneByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "obt-ls-equipment",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Issue classroom tablet and staff badge",
+        "kind": "equipment",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "dueOn": "2026-07-10",
+        "doneAt": null,
+        "doneByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "obt-ls-induction",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Attend Little Steps parent-pickup induction",
+        "kind": "induction",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "dueOn": "2026-07-18",
+        "doneAt": null,
+        "doneByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "obt-ls-other",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "title": "Submit bank and tax confirmation for payroll",
+        "kind": "other",
+        "ownerStaffProfileId": null,
+        "dueOn": "2026-07-20",
+        "doneAt": null,
+        "doneByStaffProfileId": null,
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "jobPosts": [
+      {
+        "id": "jbp-rv-teacher",
+        "tenantId": "ten-rv",
+        "positionId": "pos-rv-teacher",
+        "title": "Subject Teacher — Secondary",
+        "description": "Teach mathematics and general science across Years 7 to 10 at Riverside North.",
+        "closesOn": "2027-06-30",
+        "status": "published",
+        "publishedAt": "2026-09-05T09:00:00Z",
+        "channels": [
+          {
+            "providerKey": "demo",
+            "externalId": "demo-rv-tch-01"
+          }
+        ],
+        "aiDrafted": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "jbp-rv-lab-tech",
+        "tenantId": "ten-rv",
+        "positionId": "pos-rv-lab-tech",
+        "title": "Science Laboratory Technician",
+        "description": "Prepare practical science equipment and maintain lab safety checklists.",
+        "closesOn": "2027-05-31",
+        "status": "draft",
+        "publishedAt": null,
+        "channels": [],
+        "aiDrafted": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "jbp-nb-lecturer",
+        "tenantId": "ten-nb",
+        "positionId": "pos-nb-lecturer",
+        "title": "Lecturer in Computer Science",
+        "description": "Deliver undergraduate algorithms and systems courses and advise lab sections.",
+        "closesOn": "2027-04-30",
+        "status": "published",
+        "publishedAt": "2026-09-02T14:00:00Z",
+        "channels": [
+          {
+            "providerKey": "demo",
+            "externalId": "demo-nb-lec-01"
+          }
+        ],
+        "aiDrafted": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "jbp-nb-visiting",
+        "tenantId": "ten-nb",
+        "positionId": "pos-nb-visiting",
+        "title": "Visiting Research Fellow",
+        "description": "Co-teach graduate distributed systems seminars and mentor capstone teams.",
+        "closesOn": "2026-10-15",
+        "status": "closed",
+        "publishedAt": "2026-08-26T13:00:00Z",
+        "channels": [
+          {
+            "providerKey": "demo",
+            "externalId": "demo-nb-vis-01"
+          }
+        ],
+        "aiDrafted": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "applicants": [
+      {
+        "id": "app-rv-claire",
+        "tenantId": "ten-rv",
+        "jobPostId": "jbp-rv-teacher",
+        "retainUntil": "2027-07-21",
+        "fullName": "Claire Foster",
+        "email": "claire.foster@applicants.example.edu",
+        "phone": "+919000000151",
+        "source": "direct",
+        "stage": "applied",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "claire-foster-cv.pdf",
+          "sizeBytes": 184320,
+          "sha256": "a010000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-rv-samir",
+        "tenantId": "ten-rv",
+        "jobPostId": "jbp-rv-teacher",
+        "retainUntil": "2027-07-21",
+        "fullName": "Samir Kapoor",
+        "email": "samir.kapoor@applicants.example.edu",
+        "phone": "+919000000152",
+        "source": "channel",
+        "stage": "screening",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "samir-kapoor-cv.pdf",
+          "sizeBytes": 212400,
+          "sha256": "a020000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-rv-hannah",
+        "tenantId": "ten-rv",
+        "jobPostId": "jbp-rv-teacher",
+        "retainUntil": "2027-07-21",
+        "fullName": "Hannah Brooks",
+        "email": "hannah.brooks@applicants.example.edu",
+        "phone": "+919000000153",
+        "source": "referral",
+        "stage": "interview",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "hannah-brooks-cv.pdf",
+          "sizeBytes": 256000,
+          "sha256": "a030000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-rv-david",
+        "tenantId": "ten-rv",
+        "jobPostId": "jbp-rv-teacher",
+        "retainUntil": "2027-07-21",
+        "fullName": "David Okafor",
+        "email": "david.okafor@applicants.example.edu",
+        "phone": null,
+        "source": "channel",
+        "stage": "offer",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "david-okafor-cv.pdf",
+          "sizeBytes": 198650,
+          "sha256": "a040000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-nb-maya",
+        "tenantId": "ten-nb",
+        "jobPostId": "jbp-nb-visiting",
+        "retainUntil": "2027-05-14",
+        "fullName": "Maya Lin",
+        "email": "maya.lin@applicants.example.edu",
+        "phone": "+919000000154",
+        "source": "direct",
+        "stage": "hired",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "maya-lin-cv.pdf",
+          "sizeBytes": 301200,
+          "sha256": "a050000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-nb-owen",
+        "tenantId": "ten-nb",
+        "jobPostId": "jbp-nb-lecturer",
+        "retainUntil": "2027-05-14",
+        "fullName": "Owen Reed",
+        "email": "owen.reed@applicants.example.edu",
+        "phone": "+919000000155",
+        "source": "import",
+        "stage": "rejected",
+        "rejectionReason": "not_qualified",
+        "cv": {
+          "fileName": "owen-reed-cv.pdf",
+          "sizeBytes": 142900,
+          "sha256": "a060000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-nb-nadia",
+        "tenantId": "ten-nb",
+        "jobPostId": "jbp-nb-lecturer",
+        "retainUntil": "2027-05-14",
+        "fullName": "Nadia Hassan",
+        "email": "nadia.hassan@applicants.example.edu",
+        "phone": null,
+        "source": "channel",
+        "stage": "withdrawn",
+        "rejectionReason": null,
+        "cv": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "app-nb-lucas",
+        "tenantId": "ten-nb",
+        "jobPostId": "jbp-nb-lecturer",
+        "retainUntil": "2027-05-14",
+        "fullName": "Lucas Meyer",
+        "email": "lucas.meyer@applicants.example.edu",
+        "phone": "+919000000156",
+        "source": "referral",
+        "stage": "interview",
+        "rejectionReason": null,
+        "cv": {
+          "fileName": "lucas-meyer-cv.pdf",
+          "sizeBytes": 274500,
+          "sha256": "a080000000000000000000000000000000000000000000000000000000000000"
+        },
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "cvScreeningSuggestions": [
+      {
+        "id": "cvs-rv-samir",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-samir",
+        "aiGenerated": true,
+        "matchBand": "partial",
+        "reasons": [
+          {
+            "criterion": "Subject qualification",
+            "evidence": "Holds a BSc in Mathematics and PGCE teaching certification."
+          },
+          {
+            "criterion": "Classroom experience",
+            "evidence": "Two years teaching secondary mathematics; limited exam-year coursework."
+          }
+        ],
+        "biasCheckPassed": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "cvs-rv-hannah",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-hannah",
+        "aiGenerated": true,
+        "matchBand": "strong",
+        "reasons": [
+          {
+            "criterion": "Subject qualification",
+            "evidence": "Qualified teacher with six years delivering secondary science and mathematics."
+          },
+          {
+            "criterion": "Assessment design",
+            "evidence": "Authored termly lab rubrics and moderated coursework across two year groups."
+          }
+        ],
+        "biasCheckPassed": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-09-12T10:15:00Z"
+      },
+      {
+        "id": "cvs-nb-lucas",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-lucas",
+        "aiGenerated": true,
+        "matchBand": "weak",
+        "reasons": [
+          {
+            "criterion": "University lecturing",
+            "evidence": "Prior work is mainly in engineering lab instruction rather than lectures."
+          },
+          {
+            "criterion": "Curriculum alignment",
+            "evidence": "Open-source algorithms teaching portfolio aligns with introductory CS modules."
+          }
+        ],
+        "biasCheckPassed": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "overridden",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-09-10T15:30:00Z"
+      },
+      {
+        "id": "cvs-nb-maya",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-maya",
+        "aiGenerated": true,
+        "matchBand": "strong",
+        "reasons": [
+          {
+            "criterion": "Research supervision",
+            "evidence": "Published peer-reviewed systems papers and mentored capstone project teams."
+          },
+          {
+            "criterion": "Teaching delivery",
+            "evidence": "Led graduate seminars and undergraduate algorithm workshops."
+          }
+        ],
+        "biasCheckPassed": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-09-04T14:00:00Z"
+      }
+    ],
+    "interviews": [
+      {
+        "id": "int-rv-hannah-scheduled",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-hannah",
+        "scheduledAt": "2026-10-08T09:30:00Z",
+        "durationMinutes": 45,
+        "mode": "in_person",
+        "panelStaffProfileIds": [
+          "rp-rv-helen-staff",
+          "rp-rv-tom-staff"
+        ],
+        "status": "scheduled",
+        "scores": [],
+        "recommendation": null,
+        "notes": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "int-rv-david-done",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-david",
+        "scheduledAt": "2026-09-18T11:00:00Z",
+        "durationMinutes": 60,
+        "mode": "video",
+        "panelStaffProfileIds": [
+          "rp-rv-helen-staff",
+          "rp-rv-amira-staff"
+        ],
+        "status": "done",
+        "scores": [
+          {
+            "criterion": "Lesson demonstration",
+            "staffProfileId": "rp-rv-helen-staff",
+            "score": 5
+          },
+          {
+            "criterion": "Curriculum knowledge",
+            "staffProfileId": "rp-rv-amira-staff",
+            "score": 4
+          }
+        ],
+        "recommendation": "hire",
+        "notes": "Clear sample lesson structure and practical lab examples.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "int-nb-maya-done",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-maya",
+        "scheduledAt": "2026-09-11T14:00:00Z",
+        "durationMinutes": 60,
+        "mode": "in_person",
+        "panelStaffProfileIds": [
+          "rp-nb-robert-staff",
+          "rp-nb-elena-staff"
+        ],
+        "status": "done",
+        "scores": [
+          {
+            "criterion": "Research presentation",
+            "staffProfileId": "rp-nb-robert-staff",
+            "score": 5
+          },
+          {
+            "criterion": "Seminar facilitation",
+            "staffProfileId": "rp-nb-elena-staff",
+            "score": 5
+          }
+        ],
+        "recommendation": "hire",
+        "notes": "Strong seminar outline and structured student feedback approach.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "int-nb-owen-no-show",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-owen",
+        "scheduledAt": "2026-09-14T15:00:00Z",
+        "durationMinutes": 30,
+        "mode": "phone",
+        "panelStaffProfileIds": [
+          "rp-nb-elena-staff"
+        ],
+        "status": "no_show",
+        "scores": [],
+        "recommendation": null,
+        "notes": "Applicant did not join the scheduled phone screen.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "int-nb-nadia-cancelled",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-nadia",
+        "scheduledAt": "2026-09-22T16:00:00Z",
+        "durationMinutes": 45,
+        "mode": "video",
+        "panelStaffProfileIds": [
+          "rp-nb-robert-staff",
+          "rp-nb-marcus-staff"
+        ],
+        "status": "cancelled",
+        "scores": [],
+        "recommendation": null,
+        "notes": "Follow-up campus meeting cancelled after offer was declined.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "offers": [
+      {
+        "id": "ofr-rv-hannah-draft",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-hannah",
+        "positionId": "pos-rv-teacher",
+        "startDate": "2027-01-05",
+        "annualSalary": 4100000,
+        "currency": "GBP",
+        "status": "draft",
+        "sentAt": null,
+        "respondedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofr-rv-david-withdrawn",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-david",
+        "positionId": "pos-rv-teacher",
+        "startDate": "2027-01-05",
+        "annualSalary": 4200000,
+        "currency": "GBP",
+        "status": "withdrawn",
+        "sentAt": "2026-09-22T10:00:00Z",
+        "respondedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofr-rv-david-sent",
+        "tenantId": "ten-rv",
+        "applicantId": "app-rv-david",
+        "positionId": "pos-rv-teacher",
+        "startDate": "2027-01-05",
+        "annualSalary": 4350000,
+        "currency": "GBP",
+        "status": "sent",
+        "sentAt": "2026-09-25T10:00:00Z",
+        "respondedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofr-nb-maya-accepted",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-maya",
+        "positionId": "pos-nb-visiting",
+        "startDate": "2027-01-19",
+        "annualSalary": 7800000,
+        "currency": "USD",
+        "status": "accepted",
+        "sentAt": "2026-09-18T14:00:00Z",
+        "respondedAt": "2026-09-21T16:30:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "ofr-nb-nadia-declined",
+        "tenantId": "ten-nb",
+        "applicantId": "app-nb-nadia",
+        "positionId": "pos-nb-lecturer",
+        "startDate": "2027-01-19",
+        "annualSalary": 8400000,
+        "currency": "USD",
+        "status": "declined",
+        "sentAt": "2026-09-16T15:00:00Z",
+        "respondedAt": "2026-09-19T18:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "shifts": [
+      {
+        "id": "shift-ls",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "campusId": "cmp-ls-main",
+        "name": "Day shift",
+        "startsAt": "09:00",
+        "endsAt": "18:00",
+        "breakMinutes": 60,
+        "graceMinutes": 10,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "shift-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "name": "Day shift",
+        "startsAt": "09:00",
+        "endsAt": "18:00",
+        "breakMinutes": 60,
+        "graceMinutes": 10,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "shift-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "campusId": "cmp-nb-main",
+        "name": "Night shift",
+        "startsAt": "22:00",
+        "endsAt": "06:00",
+        "breakMinutes": 30,
+        "graceMinutes": 10,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "shift-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "campusId": "cmp-ax-main",
+        "name": "Day shift",
+        "startsAt": "09:00",
+        "endsAt": "18:00",
+        "breakMinutes": 60,
+        "graceMinutes": 10,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "shift-hm",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "campusId": "cmp-hm-main",
+        "name": "Day shift",
+        "startsAt": "09:00",
+        "endsAt": "18:00",
+        "breakMinutes": 60,
+        "graceMinutes": 10,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "shiftAssignments": [
+      {
+        "id": "shift-assignment-ls",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "shiftId": "shift-ls",
+        "effectiveFrom": "2026-10-05",
+        "effectiveTo": null
+      },
+      {
+        "id": "shift-assignment-rv",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "shiftId": "shift-rv",
+        "effectiveFrom": "2026-10-05",
+        "effectiveTo": null
+      },
+      {
+        "id": "shift-assignment-nb",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "shiftId": "shift-nb",
+        "effectiveFrom": "2026-10-05",
+        "effectiveTo": null
+      },
+      {
+        "id": "shift-assignment-ax",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "shiftId": "shift-ax",
+        "effectiveFrom": "2026-10-05",
+        "effectiveTo": null
+      },
+      {
+        "id": "shift-assignment-hm",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "shiftId": "shift-hm",
+        "effectiveFrom": "2026-10-05",
+        "effectiveTo": null
+      }
+    ],
+    "staffClockEvents": [
+      {
+        "id": "staff-clock-ls-in",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "clientId": "c10c0001-0000-4000-8000-000000000001",
+        "kind": "in",
+        "at": "2026-10-05T03:30:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-ls-out",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "clientId": "c10c0001-0000-4000-8000-000000000002",
+        "kind": "out",
+        "at": "2026-10-05T12:30:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-rv-in",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "clientId": "c10c0002-0000-4000-8000-000000000001",
+        "kind": "in",
+        "at": "2026-10-05T08:00:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-rv-out",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "clientId": "c10c0002-0000-4000-8000-000000000002",
+        "kind": "out",
+        "at": "2026-10-05T17:00:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-nb-in",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "clientId": "c10c0003-0000-4000-8000-000000000001",
+        "kind": "in",
+        "at": "2026-10-06T02:00:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-nb-out",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "clientId": "c10c0003-0000-4000-8000-000000000002",
+        "kind": "out",
+        "at": "2026-10-06T10:00:00Z",
+        "method": "manual",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "manualReason": "Shift supervisor recorded a missed clock-out.",
+        "geofence": "not_checked",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-ax-in",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "clientId": "c10c0004-0000-4000-8000-000000000001",
+        "kind": "in",
+        "at": "2026-10-05T03:30:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-ax-out",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "clientId": "c10c0004-0000-4000-8000-000000000002",
+        "kind": "out",
+        "at": "2026-10-05T12:30:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-hm-in",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "clientId": "c10c0005-0000-4000-8000-000000000001",
+        "kind": "in",
+        "at": "2026-10-05T01:00:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "staff-clock-hm-out",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "clientId": "c10c0005-0000-4000-8000-000000000002",
+        "kind": "out",
+        "at": "2026-10-05T10:00:00Z",
+        "method": "app",
+        "deviceId": null,
+        "recordedByStaffProfileId": null,
+        "manualReason": null,
+        "geofence": "inside",
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "staffAttendanceDays": [
+      {
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "shiftId": "shift-ls",
+        "date": "2026-10-05",
+        "status": "present",
+        "firstInAt": "2026-10-05T03:30:00Z",
+        "lastOutAt": "2026-10-05T12:30:00Z",
+        "workedMinutes": 480,
+        "lateMinutes": 0
+      },
+      {
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "shiftId": "shift-rv",
+        "date": "2026-10-05",
+        "status": "present",
+        "firstInAt": "2026-10-05T08:00:00Z",
+        "lastOutAt": "2026-10-05T17:00:00Z",
+        "workedMinutes": 480,
+        "lateMinutes": 0
+      },
+      {
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "shiftId": "shift-nb",
+        "date": "2026-10-05",
+        "status": "present",
+        "firstInAt": "2026-10-06T02:00:00Z",
+        "lastOutAt": "2026-10-06T10:00:00Z",
+        "workedMinutes": 450,
+        "lateMinutes": 0
+      },
+      {
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "shiftId": "shift-ax",
+        "date": "2026-10-05",
+        "status": "present",
+        "firstInAt": "2026-10-05T03:30:00Z",
+        "lastOutAt": "2026-10-05T12:30:00Z",
+        "workedMinutes": 480,
+        "lateMinutes": 0
+      },
+      {
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "shiftId": "shift-hm",
+        "date": "2026-10-05",
+        "status": "present",
+        "firstInAt": "2026-10-05T01:00:00Z",
+        "lastOutAt": "2026-10-05T10:00:00Z",
+        "workedMinutes": 480,
+        "lateMinutes": 0
+      }
+    ],
+    "leaveTypes": [
+      {
+        "id": "leave-type-ls",
+        "tenantId": "ten-ls",
+        "code": "ANNUAL",
+        "name": "Annual leave",
+        "paid": true,
+        "requiresDocument": false,
+        "sensitive": false,
+        "halfDayAllowed": true,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "leave-type-rv",
+        "tenantId": "ten-rv",
+        "code": "ANNUAL",
+        "name": "Annual leave",
+        "paid": true,
+        "requiresDocument": false,
+        "sensitive": false,
+        "halfDayAllowed": true,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "leave-type-nb",
+        "tenantId": "ten-nb",
+        "code": "ANNUAL",
+        "name": "Annual leave",
+        "paid": true,
+        "requiresDocument": false,
+        "sensitive": false,
+        "halfDayAllowed": true,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "leave-type-ax",
+        "tenantId": "ten-ax",
+        "code": "ANNUAL",
+        "name": "Annual leave",
+        "paid": true,
+        "requiresDocument": false,
+        "sensitive": false,
+        "halfDayAllowed": true,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "leave-type-hm",
+        "tenantId": "ten-hm",
+        "code": "PERSONAL",
+        "name": "Personal leave",
+        "paid": true,
+        "requiresDocument": true,
+        "sensitive": true,
+        "halfDayAllowed": true,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "leavePolicies": [
+      {
+        "id": "leave-policy-ls",
+        "tenantId": "ten-ls",
+        "leaveTypeId": "leave-type-ls",
+        "employmentTypes": [
+          "permanent"
+        ],
+        "accrual": "annual_grant",
+        "daysPerYear": 12.5,
+        "carryForwardMax": 2,
+        "effectiveFrom": "2026-06-01"
+      },
+      {
+        "id": "leave-policy-rv",
+        "tenantId": "ten-rv",
+        "leaveTypeId": "leave-type-rv",
+        "employmentTypes": [
+          "permanent"
+        ],
+        "accrual": "annual_grant",
+        "daysPerYear": 12.5,
+        "carryForwardMax": 2,
+        "effectiveFrom": "2026-09-01"
+      },
+      {
+        "id": "leave-policy-nb",
+        "tenantId": "ten-nb",
+        "leaveTypeId": "leave-type-nb",
+        "employmentTypes": [
+          "permanent"
+        ],
+        "accrual": "annual_grant",
+        "daysPerYear": 12.5,
+        "carryForwardMax": 2,
+        "effectiveFrom": "2026-08-24"
+      },
+      {
+        "id": "leave-policy-ax",
+        "tenantId": "ten-ax",
+        "leaveTypeId": "leave-type-ax",
+        "employmentTypes": [
+          "contract"
+        ],
+        "accrual": "annual_grant",
+        "daysPerYear": 12.5,
+        "carryForwardMax": 2,
+        "effectiveFrom": "2026-09-01"
+      },
+      {
+        "id": "leave-policy-hm",
+        "tenantId": "ten-hm",
+        "leaveTypeId": "leave-type-hm",
+        "employmentTypes": [
+          "part_time"
+        ],
+        "accrual": "annual_grant",
+        "daysPerYear": 12.5,
+        "carryForwardMax": 2,
+        "effectiveFrom": "2026-01-12"
+      }
+    ],
+    "leaveBalances": [
+      {
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "leaveTypeId": "leave-type-ls",
+        "year": 2026,
+        "granted": 12.5,
+        "carriedForward": 0,
+        "taken": 0,
+        "pending": 0.5,
+        "available": 12
+      },
+      {
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "leaveTypeId": "leave-type-rv",
+        "year": 2026,
+        "granted": 12.5,
+        "carriedForward": 0,
+        "taken": 0.5,
+        "pending": 0,
+        "available": 12
+      },
+      {
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "leaveTypeId": "leave-type-nb",
+        "year": 2026,
+        "granted": 12.5,
+        "carriedForward": 0,
+        "taken": 0,
+        "pending": 0,
+        "available": 12.5
+      },
+      {
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "leaveTypeId": "leave-type-ax",
+        "year": 2026,
+        "granted": 12.5,
+        "carriedForward": 0,
+        "taken": 0,
+        "pending": 0,
+        "available": 12.5
+      },
+      {
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "leaveTypeId": "leave-type-hm",
+        "year": 2026,
+        "granted": 12.5,
+        "carriedForward": 0,
+        "taken": 0.5,
+        "pending": 0,
+        "available": 12
+      }
+    ],
+    "staffLeaveRequests": [
+      {
+        "id": "staff-leave-ls",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "leaveTypeId": "leave-type-ls",
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "halfDay": "first_half",
+        "days": 0.5,
+        "reason": "Planned time off.",
+        "coverNeeded": false,
+        "document": null,
+        "status": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-leave-rv",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "leaveTypeId": "leave-type-rv",
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "halfDay": "first_half",
+        "days": 0.5,
+        "reason": "Planned time off.",
+        "coverNeeded": false,
+        "document": null,
+        "status": "approved",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-09T10:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-leave-nb",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "leaveTypeId": "leave-type-nb",
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "halfDay": "first_half",
+        "days": 0.5,
+        "reason": "Planned time off.",
+        "coverNeeded": false,
+        "document": null,
+        "status": "rejected",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-09T10:00:00Z",
+        "decisionNote": "Please choose a date with shift cover.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-leave-ax",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "leaveTypeId": "leave-type-ax",
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "halfDay": "first_half",
+        "days": 0.5,
+        "reason": "Planned time off.",
+        "coverNeeded": false,
+        "document": null,
+        "status": "cancelled",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-leave-hm",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "leaveTypeId": "leave-type-hm",
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "halfDay": "first_half",
+        "days": 0.5,
+        "reason": "Personal appointment.",
+        "coverNeeded": false,
+        "document": {
+          "fileName": "demo-supporting-document.pdf",
+          "sizeBytes": 2048,
+          "sha256": "bf69c649d3d2e5744b9a92e49dc9135dba273da425b9d321766542ad68cc7d5a"
+        },
+        "status": "approved",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-09T10:00:00Z",
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "payrollRulePacks": [
+      {
+        "id": "payroll-rules-in",
+        "countryCode": "IN",
+        "version": 1,
+        "effectiveFrom": "2026-09-01",
+        "effectiveTo": null,
+        "source": "Fictional demo payroll rules for illustration.",
+        "demo": true,
+        "components": [
+          {
+            "code": "BASIC",
+            "name": "Basic pay",
+            "kind": "earning",
+            "basis": "fixed",
+            "taxable": true
+          },
+          {
+            "code": "DEMO_WITHHOLDING",
+            "name": "Demo withholding",
+            "kind": "deduction",
+            "basis": "percent_of_basic",
+            "taxable": false
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payroll-rules-gb",
+        "countryCode": "GB",
+        "version": 1,
+        "effectiveFrom": "2026-09-01",
+        "effectiveTo": null,
+        "source": "Fictional demo payroll rules for illustration.",
+        "demo": true,
+        "components": [
+          {
+            "code": "BASIC",
+            "name": "Basic pay",
+            "kind": "earning",
+            "basis": "fixed",
+            "taxable": true
+          },
+          {
+            "code": "DEMO_WITHHOLDING",
+            "name": "Demo withholding",
+            "kind": "deduction",
+            "basis": "percent_of_basic",
+            "taxable": false
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payroll-rules-us",
+        "countryCode": "US",
+        "version": 1,
+        "effectiveFrom": "2026-09-01",
+        "effectiveTo": null,
+        "source": "Fictional demo payroll rules for illustration.",
+        "demo": true,
+        "components": [
+          {
+            "code": "BASIC",
+            "name": "Basic pay",
+            "kind": "earning",
+            "basis": "fixed",
+            "taxable": true
+          },
+          {
+            "code": "DEMO_WITHHOLDING",
+            "name": "Demo withholding",
+            "kind": "deduction",
+            "basis": "percent_of_basic",
+            "taxable": false
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payroll-rules-sg",
+        "countryCode": "SG",
+        "version": 1,
+        "effectiveFrom": "2026-09-01",
+        "effectiveTo": null,
+        "source": "Fictional demo payroll rules for illustration.",
+        "demo": true,
+        "components": [
+          {
+            "code": "BASIC",
+            "name": "Basic pay",
+            "kind": "earning",
+            "basis": "fixed",
+            "taxable": true
+          },
+          {
+            "code": "DEMO_WITHHOLDING",
+            "name": "Demo withholding",
+            "kind": "deduction",
+            "basis": "percent_of_basic",
+            "taxable": false
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "salaryStructures": [
+      {
+        "id": "salary-structure-ls-priya",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-priya",
+        "rulePackId": "payroll-rules-in",
+        "currency": "INR",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 5760000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-rv-helen",
+        "tenantId": "ten-rv",
+        "staffEmploymentId": "emp-rv-helen",
+        "rulePackId": "payroll-rules-gb",
+        "currency": "GBP",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 336000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-rv-tom",
+        "tenantId": "ten-rv",
+        "staffEmploymentId": "emp-rv-tom",
+        "rulePackId": "payroll-rules-gb",
+        "currency": "GBP",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 280000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-rv-amira",
+        "tenantId": "ten-rv",
+        "staffEmploymentId": "emp-rv-amira",
+        "rulePackId": "payroll-rules-gb",
+        "currency": "GBP",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 280000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-nb-robert",
+        "tenantId": "ten-nb",
+        "staffEmploymentId": "emp-nb-robert",
+        "rulePackId": "payroll-rules-us",
+        "currency": "USD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 588000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-nb-elena",
+        "tenantId": "ten-nb",
+        "staffEmploymentId": "emp-nb-elena",
+        "rulePackId": "payroll-rules-us",
+        "currency": "USD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 490000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-nb-marcus",
+        "tenantId": "ten-nb",
+        "staffEmploymentId": "emp-nb-marcus",
+        "rulePackId": "payroll-rules-us",
+        "currency": "USD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 490000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-ax-karthik",
+        "tenantId": "ten-ax",
+        "staffEmploymentId": "emp-ax-karthik",
+        "rulePackId": "payroll-rules-in",
+        "currency": "INR",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 6000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-ax-meena",
+        "tenantId": "ten-ax",
+        "staffEmploymentId": "emp-ax-meena",
+        "rulePackId": "payroll-rules-in",
+        "currency": "INR",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 5000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-ax-suresh",
+        "tenantId": "ten-ax",
+        "staffEmploymentId": "emp-ax-suresh",
+        "rulePackId": "payroll-rules-in",
+        "currency": "INR",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 5000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-hm-weiling",
+        "tenantId": "ten-hm",
+        "staffEmploymentId": "emp-hm-weiling",
+        "rulePackId": "payroll-rules-sg",
+        "currency": "SGD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 420000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-hm-daniel",
+        "tenantId": "ten-hm",
+        "staffEmploymentId": "emp-hm-daniel",
+        "rulePackId": "payroll-rules-sg",
+        "currency": "SGD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 350000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "salary-structure-hm-priya",
+        "tenantId": "ten-hm",
+        "staffEmploymentId": "emp-hm-priya",
+        "rulePackId": "payroll-rules-sg",
+        "currency": "SGD",
+        "effectiveFrom": "2026-10-01",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "amount": 350000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "percent": 10
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "payRuns": [
+      {
+        "id": "pay-run-ls-paid",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payDate": "2026-10-31",
+        "currency": "INR",
+        "status": "paid",
+        "staffCount": 1,
+        "grossTotal": 5760000,
+        "deductionTotal": 576000,
+        "netTotal": 5184000,
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-10-28T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-ls-preview",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "payDate": "2026-11-30",
+        "currency": "INR",
+        "status": "draft",
+        "staffCount": 0,
+        "grossTotal": 0,
+        "deductionTotal": 0,
+        "netTotal": 0,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-rv-paid",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payDate": "2026-10-31",
+        "currency": "GBP",
+        "status": "paid",
+        "staffCount": 3,
+        "grossTotal": 896000,
+        "deductionTotal": 89600,
+        "netTotal": 806400,
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-10-28T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-rv-preview",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "payDate": "2026-11-30",
+        "currency": "GBP",
+        "status": "calculated",
+        "staffCount": 3,
+        "grossTotal": 896000,
+        "deductionTotal": 89600,
+        "netTotal": 806400,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-nb-paid",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payDate": "2026-10-31",
+        "currency": "USD",
+        "status": "paid",
+        "staffCount": 3,
+        "grossTotal": 1568000,
+        "deductionTotal": 156800,
+        "netTotal": 1411200,
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-10-28T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-nb-preview",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "payDate": "2026-11-30",
+        "currency": "USD",
+        "status": "approved",
+        "staffCount": 3,
+        "grossTotal": 1568000,
+        "deductionTotal": 156800,
+        "netTotal": 1411200,
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-11-27T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-ax-paid",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payDate": "2026-10-31",
+        "currency": "INR",
+        "status": "paid",
+        "staffCount": 3,
+        "grossTotal": 16000000,
+        "deductionTotal": 1600000,
+        "netTotal": 14400000,
+        "approvedByStaffProfileId": "rp-ax-karthik-staff",
+        "approvedAt": "2026-10-28T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-ax-preview",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "payDate": "2026-11-30",
+        "currency": "INR",
+        "status": "cancelled",
+        "staffCount": 0,
+        "grossTotal": 0,
+        "deductionTotal": 0,
+        "netTotal": 0,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pay-run-hm-paid",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payDate": "2026-10-31",
+        "currency": "SGD",
+        "status": "paid",
+        "staffCount": 3,
+        "grossTotal": 1120000,
+        "deductionTotal": 112000,
+        "netTotal": 1008000,
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-10-28T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "payslips": [
+      {
+        "id": "payslip-ls-priya",
+        "tenantId": "ten-ls",
+        "payRunId": "pay-run-ls-paid",
+        "staffEmploymentId": "emp-ls-priya",
+        "currency": "INR",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 5760000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 576000
+          }
+        ],
+        "gross": 5760000,
+        "deductions": 576000,
+        "net": 5184000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4101",
+        "file": "file-payslip-ls-priya",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-rv-helen",
+        "tenantId": "ten-rv",
+        "payRunId": "pay-run-rv-paid",
+        "staffEmploymentId": "emp-rv-helen",
+        "currency": "GBP",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 336000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 33600
+          }
+        ],
+        "gross": 336000,
+        "deductions": 33600,
+        "net": 302400,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4201",
+        "file": "file-payslip-rv-helen",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-rv-tom",
+        "tenantId": "ten-rv",
+        "payRunId": "pay-run-rv-paid",
+        "staffEmploymentId": "emp-rv-tom",
+        "currency": "GBP",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 280000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 28000
+          }
+        ],
+        "gross": 280000,
+        "deductions": 28000,
+        "net": 252000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4202",
+        "file": "file-payslip-rv-tom",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-rv-amira",
+        "tenantId": "ten-rv",
+        "payRunId": "pay-run-rv-paid",
+        "staffEmploymentId": "emp-rv-amira",
+        "currency": "GBP",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 280000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 28000
+          }
+        ],
+        "gross": 280000,
+        "deductions": 28000,
+        "net": 252000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4203",
+        "file": "file-payslip-rv-amira",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-nb-robert",
+        "tenantId": "ten-nb",
+        "payRunId": "pay-run-nb-paid",
+        "staffEmploymentId": "emp-nb-robert",
+        "currency": "USD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 588000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 58800
+          }
+        ],
+        "gross": 588000,
+        "deductions": 58800,
+        "net": 529200,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4301",
+        "file": "file-payslip-nb-robert",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-nb-elena",
+        "tenantId": "ten-nb",
+        "payRunId": "pay-run-nb-paid",
+        "staffEmploymentId": "emp-nb-elena",
+        "currency": "USD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 490000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 49000
+          }
+        ],
+        "gross": 490000,
+        "deductions": 49000,
+        "net": 441000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4302",
+        "file": "file-payslip-nb-elena",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-nb-marcus",
+        "tenantId": "ten-nb",
+        "payRunId": "pay-run-nb-paid",
+        "staffEmploymentId": "emp-nb-marcus",
+        "currency": "USD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 490000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 49000
+          }
+        ],
+        "gross": 490000,
+        "deductions": 49000,
+        "net": 441000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4303",
+        "file": "file-payslip-nb-marcus",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-ax-karthik",
+        "tenantId": "ten-ax",
+        "payRunId": "pay-run-ax-paid",
+        "staffEmploymentId": "emp-ax-karthik",
+        "currency": "INR",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 6000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 600000
+          }
+        ],
+        "gross": 6000000,
+        "deductions": 600000,
+        "net": 5400000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4401",
+        "file": "file-payslip-ax-karthik",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-ax-meena",
+        "tenantId": "ten-ax",
+        "payRunId": "pay-run-ax-paid",
+        "staffEmploymentId": "emp-ax-meena",
+        "currency": "INR",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 5000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 500000
+          }
+        ],
+        "gross": 5000000,
+        "deductions": 500000,
+        "net": 4500000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4402",
+        "file": "file-payslip-ax-meena",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-ax-suresh",
+        "tenantId": "ten-ax",
+        "payRunId": "pay-run-ax-paid",
+        "staffEmploymentId": "emp-ax-suresh",
+        "currency": "INR",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 5000000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 500000
+          }
+        ],
+        "gross": 5000000,
+        "deductions": 500000,
+        "net": 4500000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4403",
+        "file": "file-payslip-ax-suresh",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-hm-weiling",
+        "tenantId": "ten-hm",
+        "payRunId": "pay-run-hm-paid",
+        "staffEmploymentId": "emp-hm-weiling",
+        "currency": "SGD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 420000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 42000
+          }
+        ],
+        "gross": 420000,
+        "deductions": 42000,
+        "net": 378000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4501",
+        "file": "file-payslip-hm-weiling",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-hm-daniel",
+        "tenantId": "ten-hm",
+        "payRunId": "pay-run-hm-paid",
+        "staffEmploymentId": "emp-hm-daniel",
+        "currency": "SGD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 350000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 35000
+          }
+        ],
+        "gross": 350000,
+        "deductions": 35000,
+        "net": 315000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4502",
+        "file": "file-payslip-hm-daniel",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "payslip-hm-priya",
+        "tenantId": "ten-hm",
+        "payRunId": "pay-run-hm-paid",
+        "staffEmploymentId": "emp-hm-priya",
+        "currency": "SGD",
+        "lines": [
+          {
+            "componentCode": "BASIC",
+            "kind": "earning",
+            "amount": 350000
+          },
+          {
+            "componentCode": "DEMO_WITHHOLDING",
+            "kind": "deduction",
+            "amount": 35000
+          }
+        ],
+        "gross": 350000,
+        "deductions": 35000,
+        "net": 315000,
+        "paidDays": 31,
+        "lossOfPayDays": 0,
+        "bankAccountLast4": "4503",
+        "file": "file-payslip-hm-priya",
+        "publishedAt": "2026-10-31T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "statutoryFilings": [
+      {
+        "id": "statutory-filing-ls",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "countryCode": "IN",
+        "kind": "monthly_withholding",
+        "rulePackId": "payroll-rules-in",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payRunIds": [
+          "pay-run-ls-paid"
+        ],
+        "status": "draft",
+        "file": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "externalReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "statutory-filing-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "countryCode": "GB",
+        "kind": "monthly_withholding",
+        "rulePackId": "payroll-rules-gb",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payRunIds": [
+          "pay-run-rv-paid"
+        ],
+        "status": "generated",
+        "file": "file-statutory-filing-rv",
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "externalReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "statutory-filing-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "countryCode": "US",
+        "kind": "monthly_withholding",
+        "rulePackId": "payroll-rules-us",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payRunIds": [
+          "pay-run-nb-paid"
+        ],
+        "status": "submitted",
+        "file": "file-statutory-filing-nb",
+        "submittedByStaffProfileId": "rp-nb-robert-staff",
+        "submittedAt": "2026-11-06T10:00:00Z",
+        "externalReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "statutory-filing-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "countryCode": "IN",
+        "kind": "monthly_withholding",
+        "rulePackId": "payroll-rules-in",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payRunIds": [
+          "pay-run-ax-paid"
+        ],
+        "status": "accepted",
+        "file": "file-statutory-filing-ax",
+        "submittedByStaffProfileId": "rp-ax-karthik-staff",
+        "submittedAt": "2026-11-06T10:00:00Z",
+        "externalReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "statutory-filing-hm",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "countryCode": "SG",
+        "kind": "monthly_withholding",
+        "rulePackId": "payroll-rules-sg",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "payRunIds": [
+          "pay-run-hm-paid"
+        ],
+        "status": "rejected",
+        "file": "file-statutory-filing-hm",
+        "submittedByStaffProfileId": "rp-hm-weiling-staff",
+        "submittedAt": "2026-11-06T10:00:00Z",
+        "externalReference": null,
+        "rejectionNote": "The demo filing requires a revised period label.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "bankPaymentFiles": [
+      {
+        "id": "bank-payment-ls",
+        "tenantId": "ten-ls",
+        "payRunId": "pay-run-ls-paid",
+        "providerKey": "demo",
+        "format": "csv",
+        "currency": "INR",
+        "lineCount": 1,
+        "totalAmount": 5184000,
+        "file": "file-bank-payment-ls",
+        "status": "generated",
+        "sha256": "ec1488a739df1d37bc9391fc29f1831557a62a5f578f39258a7966200432dc60",
+        "downloadedByStaffProfileId": null,
+        "downloadedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "bank-payment-rv",
+        "tenantId": "ten-rv",
+        "payRunId": "pay-run-rv-paid",
+        "providerKey": "demo",
+        "format": "csv",
+        "currency": "GBP",
+        "lineCount": 3,
+        "totalAmount": 806400,
+        "file": "file-bank-payment-rv",
+        "status": "generated",
+        "sha256": "02d968555d53a2f13996077ee4bf10d680082b799540f1964ddba05a9ec8c90c",
+        "downloadedByStaffProfileId": null,
+        "downloadedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "bank-payment-nb",
+        "tenantId": "ten-nb",
+        "payRunId": "pay-run-nb-paid",
+        "providerKey": "demo",
+        "format": "csv",
+        "currency": "USD",
+        "lineCount": 3,
+        "totalAmount": 1411200,
+        "file": "file-bank-payment-nb",
+        "status": "downloaded",
+        "sha256": "c09f140859c2931319a6634a61b902789bcab77d80c122dfbdefd04b2c749283",
+        "downloadedByStaffProfileId": "rp-nb-robert-staff",
+        "downloadedAt": "2026-10-30T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "bank-payment-ax",
+        "tenantId": "ten-ax",
+        "payRunId": "pay-run-ax-paid",
+        "providerKey": "demo",
+        "format": "csv",
+        "currency": "INR",
+        "lineCount": 3,
+        "totalAmount": 14400000,
+        "file": "file-bank-payment-ax",
+        "status": "confirmed_paid",
+        "sha256": "197579b46cc893afc9042f6085304746ff5d933db549908a73a6f7d25b5c5f60",
+        "downloadedByStaffProfileId": "rp-ax-karthik-staff",
+        "downloadedAt": "2026-10-30T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "bank-payment-hm",
+        "tenantId": "ten-hm",
+        "payRunId": "pay-run-hm-paid",
+        "providerKey": "demo",
+        "format": "csv",
+        "currency": "SGD",
+        "lineCount": 3,
+        "totalAmount": 1008000,
+        "file": "file-bank-payment-hm",
+        "status": "cancelled",
+        "sha256": "ca1488a739df1d37bc9391fc29f1831557a62a5f578f39258a7966200432dc60",
+        "downloadedByStaffProfileId": null,
+        "downloadedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "payrollAnomalyFlags": [
+      {
+        "id": "pay-anomaly-ls",
+        "tenantId": "ten-ls",
+        "payRunId": "pay-run-ls-paid",
+        "payslipId": "payslip-ls-priya",
+        "aiGenerated": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "resolution": "open",
+        "kind": "pay_jump",
+        "severity": "warning",
+        "reasons": [
+          {
+            "field": "gross",
+            "detail": "Review gross against the prior period."
+          }
+        ],
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "resolutionNote": null
+      },
+      {
+        "id": "pay-anomaly-rv",
+        "tenantId": "ten-rv",
+        "payRunId": "pay-run-rv-paid",
+        "payslipId": "payslip-rv-helen",
+        "aiGenerated": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "resolution": "confirmed_issue",
+        "kind": "missing_component",
+        "severity": "warning",
+        "reasons": [
+          {
+            "field": "lines",
+            "detail": "Review the component codes in lines."
+          }
+        ],
+        "resolvedByStaffProfileId": "rp-rv-helen-staff",
+        "resolvedAt": "2026-10-29T12:00:00Z",
+        "resolutionNote": null
+      },
+      {
+        "id": "pay-anomaly-nb",
+        "tenantId": "ten-nb",
+        "payRunId": "pay-run-nb-paid",
+        "payslipId": "payslip-nb-robert",
+        "aiGenerated": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "resolution": "dismissed",
+        "kind": "statutory_mismatch",
+        "severity": "info",
+        "reasons": [
+          {
+            "field": "deductions",
+            "detail": "Review deductions against the rule pack."
+          }
+        ],
+        "resolvedByStaffProfileId": "rp-nb-robert-staff",
+        "resolvedAt": "2026-10-29T12:00:00Z",
+        "resolutionNote": "Payroll verified deductions."
+      },
+      {
+        "id": "pay-anomaly-ax",
+        "tenantId": "ten-ax",
+        "payRunId": "pay-run-ax-paid",
+        "payslipId": "payslip-ax-karthik",
+        "aiGenerated": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "resolution": "open",
+        "kind": "duplicate_payee",
+        "severity": "warning",
+        "reasons": [
+          {
+            "field": "staffEmploymentId",
+            "detail": "Check staffEmploymentId for repeats."
+          }
+        ],
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "resolutionNote": null
+      },
+      {
+        "id": "pay-anomaly-hm",
+        "tenantId": "ten-hm",
+        "payRunId": "pay-run-hm-paid",
+        "payslipId": "payslip-hm-weiling",
+        "aiGenerated": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "resolution": "open",
+        "kind": "other",
+        "severity": "info",
+        "reasons": [
+          {
+            "field": "paidDays",
+            "detail": "Review paidDays against the payroll period."
+          }
+        ],
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "resolutionNote": null
+      }
+    ],
+    "appraisalCycles": [
+      {
+        "id": "appr-cycle-ls",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "name": "2026-27 Early Years Review",
+        "startsOn": "2026-06-15",
+        "endsOn": "2026-12-20",
+        "selfReviewDueOn": "2026-11-15",
+        "managerReviewDueOn": "2026-12-10",
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-cycle-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "name": "2026-27 Staff Appraisal",
+        "startsOn": "2026-09-07",
+        "endsOn": "2027-07-16",
+        "selfReviewDueOn": "2027-05-14",
+        "managerReviewDueOn": "2027-06-18",
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-cycle-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "name": "2026-27 Faculty Review",
+        "startsOn": "2026-09-01",
+        "endsOn": "2027-05-07",
+        "selfReviewDueOn": "2027-03-19",
+        "managerReviewDueOn": "2027-04-23",
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-cycle-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "name": "2027 Second-Batch Review",
+        "startsOn": "2027-01-11",
+        "endsOn": "2027-06-25",
+        "selfReviewDueOn": "2027-05-15",
+        "managerReviewDueOn": "2027-06-10",
+        "status": "planned",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-cycle-hm",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "name": "2026 Instructor Appraisal",
+        "startsOn": "2026-01-15",
+        "endsOn": "2026-11-30",
+        "selfReviewDueOn": "2026-10-15",
+        "managerReviewDueOn": "2026-11-10",
+        "status": "closed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "staffGoals": [
+      {
+        "id": "staff-goal-ls",
+        "tenantId": "ten-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "appraisalCycleId": "appr-cycle-ls",
+        "title": "Complete classroom sensory corners plan",
+        "dueOn": "2026-11-30",
+        "status": "draft",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-rv-tom",
+        "tenantId": "ten-rv",
+        "staffEmploymentId": "emp-rv-tom",
+        "appraisalCycleId": "appr-cycle-rv",
+        "title": "Introduce weekly formative quizzes in Year 10",
+        "dueOn": "2027-03-19",
+        "status": "agreed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-rv-amira",
+        "tenantId": "ten-rv",
+        "staffEmploymentId": "emp-rv-amira",
+        "appraisalCycleId": "appr-cycle-rv",
+        "title": "Co-lead Year 5 reading comprehension workshops",
+        "dueOn": "2027-06-11",
+        "status": "partly_achieved",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-nb-elena",
+        "tenantId": "ten-nb",
+        "staffEmploymentId": "emp-nb-elena",
+        "appraisalCycleId": "appr-cycle-nb",
+        "title": "Publish updated lab guide for Programming Fundamentals",
+        "dueOn": "2027-02-26",
+        "status": "achieved",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-nb-marcus",
+        "tenantId": "ten-nb",
+        "staffEmploymentId": "emp-nb-marcus",
+        "appraisalCycleId": null,
+        "title": "Pilot optional weekend database study clinic",
+        "dueOn": null,
+        "status": "dropped",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-ax",
+        "tenantId": "ten-ax",
+        "staffEmploymentId": "emp-ax-meena",
+        "appraisalCycleId": "appr-cycle-ax",
+        "title": "Expand worked-example sheets for Foundation Algebra",
+        "dueOn": "2027-04-30",
+        "status": "not_achieved",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-goal-hm",
+        "tenantId": "ten-hm",
+        "staffEmploymentId": "emp-hm-daniel",
+        "appraisalCycleId": "appr-cycle-hm",
+        "title": "Prepare beginner sight-reading warm-up booklet",
+        "dueOn": "2026-10-20",
+        "status": "achieved",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "staffObservations": [
+      {
+        "id": "staff-obs-ls",
+        "tenantId": "ten-ls",
+        "observedStaffProfileId": "rp-ls-arjun-staff",
+        "observerStaffProfileId": "rp-ls-priya-staff",
+        "classGroupId": "clg-ls-seedlings",
+        "observedAt": "2026-10-06T04:30:00Z",
+        "focus": "Guided story circle transitions",
+        "ratings": [
+          {
+            "criterion": "Pacing and transitions",
+            "score": 3
+          },
+          {
+            "criterion": "Instruction clarity",
+            "score": 4
+          }
+        ],
+        "comments": "Smooth transitions between story circle and table play.",
+        "status": "draft",
+        "sharedAt": null,
+        "acknowledgedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-obs-rv",
+        "tenantId": "ten-rv",
+        "observedStaffProfileId": "rp-rv-tom-staff",
+        "observerStaffProfileId": "rp-rv-helen-staff",
+        "classGroupId": "clg-rv-north-year-ten",
+        "observedAt": "2026-10-07T09:10:00Z",
+        "focus": "Checking understanding during lab work",
+        "ratings": [
+          {
+            "criterion": "Questioning",
+            "score": 4
+          },
+          {
+            "criterion": "Lab safety routine",
+            "score": 4
+          }
+        ],
+        "comments": "Clear safety briefing and structured check-ins across lab benches.",
+        "status": "acknowledged",
+        "sharedAt": "2026-10-07T14:00:00Z",
+        "acknowledgedAt": "2026-10-08T08:30:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-obs-nb",
+        "tenantId": "ten-nb",
+        "observedStaffProfileId": "rp-nb-elena-staff",
+        "observerStaffProfileId": "rp-nb-robert-staff",
+        "classGroupId": "clg-nb-first-year",
+        "observedAt": "2026-10-08T14:00:00Z",
+        "focus": "Live coding walkthrough structure",
+        "ratings": [
+          {
+            "criterion": "Concept clarity",
+            "score": 4
+          },
+          {
+            "criterion": "Cohort pacing",
+            "score": 3
+          }
+        ],
+        "comments": "Worked examples built steadily from syntax to debugging exercises.",
+        "status": "shared",
+        "sharedAt": "2026-10-09T11:00:00Z",
+        "acknowledgedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-obs-ax",
+        "tenantId": "ten-ax",
+        "observedStaffProfileId": "rp-ax-meena-staff",
+        "observerStaffProfileId": "rp-ax-karthik-staff",
+        "classGroupId": "clg-ax-foundation",
+        "observedAt": "2026-10-09T05:00:00Z",
+        "focus": "Timed problem-solving review",
+        "ratings": [
+          {
+            "criterion": "Step-by-step explanation",
+            "score": 4
+          },
+          {
+            "criterion": "Time management",
+            "score": 3
+          }
+        ],
+        "comments": "Structured review of algebraic steps kept the batch on schedule.",
+        "status": "acknowledged",
+        "sharedAt": "2026-10-09T11:30:00Z",
+        "acknowledgedAt": "2026-10-10T06:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-obs-hm",
+        "tenantId": "ten-hm",
+        "observedStaffProfileId": "rp-hm-daniel-staff",
+        "observerStaffProfileId": "rp-hm-weiling-staff",
+        "classGroupId": "clg-hm-beginner",
+        "observedAt": "2026-10-05T08:00:00Z",
+        "focus": "Ear training warm-up routine",
+        "ratings": [
+          {
+            "criterion": "Demonstration clarity",
+            "score": 4
+          },
+          {
+            "criterion": "Practice feedback",
+            "score": 3
+          }
+        ],
+        "comments": "Clear rhythmic phrasing cues and calm group pacing.",
+        "status": "shared",
+        "sharedAt": "2026-10-06T03:00:00Z",
+        "acknowledgedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "appraisalReviews": [
+      {
+        "id": "appr-review-ls",
+        "tenantId": "ten-ls",
+        "appraisalCycleId": "appr-cycle-ls",
+        "staffEmploymentId": "emp-ls-arjun",
+        "reviewerStaffProfileId": "rp-ls-priya-staff",
+        "selfComments": "Focused on daily group routines and classroom transitions.",
+        "managerComments": null,
+        "overallRating": null,
+        "status": "self_review",
+        "completedAt": null,
+        "signedOffAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-review-rv",
+        "tenantId": "ten-rv",
+        "appraisalCycleId": "appr-cycle-rv",
+        "staffEmploymentId": "emp-rv-tom",
+        "reviewerStaffProfileId": "rp-rv-helen-staff",
+        "selfComments": "Introduced weekly formative checks and refreshed Year 10 lab worksheets.",
+        "managerComments": "Consistent lesson preparation and steady progress on formative checks.",
+        "overallRating": null,
+        "status": "manager_review",
+        "completedAt": null,
+        "signedOffAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-review-nb",
+        "tenantId": "ten-nb",
+        "appraisalCycleId": "appr-cycle-nb",
+        "staffEmploymentId": "emp-nb-elena",
+        "reviewerStaffProfileId": "rp-nb-robert-staff",
+        "selfComments": "Updated lab exercises and expanded weekly office-hour templates.",
+        "managerComments": "Strong course organisation and reliable lab material updates.",
+        "overallRating": 4,
+        "status": "completed",
+        "completedAt": "2026-11-12T15:00:00Z",
+        "signedOffAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-review-ax",
+        "tenantId": "ten-ax",
+        "appraisalCycleId": "appr-cycle-ax",
+        "staffEmploymentId": "emp-ax-meena",
+        "reviewerStaffProfileId": "rp-ax-karthik-staff",
+        "selfComments": null,
+        "managerComments": null,
+        "overallRating": null,
+        "status": "not_started",
+        "completedAt": null,
+        "signedOffAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "appr-review-hm",
+        "tenantId": "ten-hm",
+        "appraisalCycleId": "appr-cycle-hm",
+        "staffEmploymentId": "emp-hm-daniel",
+        "reviewerStaffProfileId": "rp-hm-weiling-staff",
+        "selfComments": "Expanded beginner sight-reading drills and group warm-up sequences.",
+        "managerComments": "Steady studio delivery and clear feedback routines throughout the year.",
+        "overallRating": 4,
+        "status": "signed_off",
+        "completedAt": "2026-11-05T09:00:00Z",
+        "signedOffAt": "2026-11-08T10:30:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "pdCourses": [
+      {
+        "id": "pd-course-ls",
+        "tenantId": "ten-ls",
+        "title": "Early Childhood Play Facilitation",
+        "provider": "demo",
+        "mode": "in_person",
+        "hours": 12,
+        "startsOn": "2026-10-15",
+        "endsOn": "2026-10-16",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pd-course-rv",
+        "tenantId": "ten-rv",
+        "title": "Formative Assessment in Secondary Classrooms",
+        "provider": "demo",
+        "mode": "blended",
+        "hours": 16,
+        "startsOn": "2026-10-20",
+        "endsOn": "2026-11-06",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pd-course-nb",
+        "tenantId": "ten-nb",
+        "title": "Inclusive Higher-Ed Lab Pedagogy",
+        "provider": "demo",
+        "mode": "online",
+        "hours": 10,
+        "startsOn": "2026-10-19",
+        "endsOn": "2026-10-30",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pd-course-ax",
+        "tenantId": "ten-ax",
+        "title": "Structured Problem-Solving Coaching",
+        "provider": "demo",
+        "mode": "online",
+        "hours": 8,
+        "startsOn": "2026-11-02",
+        "endsOn": "2026-11-09",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pd-course-hm",
+        "tenantId": "ten-hm",
+        "title": "Group Ear-Training Methods",
+        "provider": "demo",
+        "mode": "in_person",
+        "hours": 6,
+        "startsOn": "2026-09-14",
+        "endsOn": "2026-09-15",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "staffCertifications": [
+      {
+        "id": "staff-cert-ls",
+        "tenantId": "ten-ls",
+        "staffProfileId": "rp-ls-priya-staff",
+        "name": "Early Years First Aid Certificate",
+        "issuer": "Demo Safety Council",
+        "issuedOn": "2026-06-10",
+        "expiresOn": "2027-03-20",
+        "pdCourseId": null,
+        "certificateFileId": "file-cert-ls-priya",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-cert-rv",
+        "tenantId": "ten-rv",
+        "staffProfileId": "rp-rv-tom-staff",
+        "name": "Secondary Formative Assessment Certificate",
+        "issuer": "Demo Teaching Institute",
+        "issuedOn": "2026-11-10",
+        "expiresOn": null,
+        "pdCourseId": "pd-course-rv",
+        "certificateFileId": "file-cert-rv-tom",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-cert-nb",
+        "tenantId": "ten-nb",
+        "staffProfileId": "rp-nb-elena-staff",
+        "name": "Higher-Ed Lab Pedagogy Certificate",
+        "issuer": "Demo Academic Network",
+        "issuedOn": "2026-11-05",
+        "expiresOn": "2027-05-01",
+        "pdCourseId": "pd-course-nb",
+        "certificateFileId": "file-cert-nb-elena",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-cert-ax",
+        "tenantId": "ten-ax",
+        "staffProfileId": "rp-ax-meena-staff",
+        "name": "STEM Coaching Credential",
+        "issuer": "Demo Coaching Board",
+        "issuedOn": "2026-11-12",
+        "expiresOn": "2027-06-15",
+        "pdCourseId": "pd-course-ax",
+        "certificateFileId": "file-cert-ax-meena",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "staff-cert-hm",
+        "tenantId": "ten-hm",
+        "staffProfileId": "rp-hm-daniel-staff",
+        "name": "Studio Safety Renewal Certificate",
+        "issuer": "Demo Arts Council",
+        "issuedOn": "2026-01-20",
+        "expiresOn": "2026-07-31",
+        "pdCourseId": null,
+        "certificateFileId": "file-cert-hm-daniel",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "appraisalAiSuggestions": [
+      {
+        "id": "appr-ai-ls",
+        "tenantId": "ten-ls",
+        "kind": "observation_summary",
+        "observationId": "staff-obs-ls",
+        "appraisalReviewId": null,
+        "aiGenerated": true,
+        "text": "Draft summary of classroom pacing and instruction clarity based on recorded criteria.",
+        "suggestedPdCourseIds": [],
+        "reasons": [
+          "Observation recorded two classroom-practice rubric criteria for this session."
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "appr-ai-rv",
+        "tenantId": "ten-rv",
+        "kind": "observation_summary",
+        "observationId": "staff-obs-rv",
+        "appraisalReviewId": null,
+        "aiGenerated": true,
+        "text": "Draft summary noting structured questioning and lab safety check-in criteria.",
+        "suggestedPdCourseIds": [],
+        "reasons": [
+          "Summarised from the two rubric criteria recorded on the observation."
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-08T09:00:00Z"
+      },
+      {
+        "id": "appr-ai-nb",
+        "tenantId": "ten-nb",
+        "kind": "pd_suggestion",
+        "observationId": null,
+        "appraisalReviewId": "appr-review-nb",
+        "aiGenerated": true,
+        "text": "Suggested course aligned with higher-education lab material design.",
+        "suggestedPdCourseIds": [
+          "pd-course-nb"
+        ],
+        "reasons": [
+          "Course topic aligns with the lab-guide goal linked to this cycle."
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-11-13T10:00:00Z"
+      },
+      {
+        "id": "appr-ai-ax",
+        "tenantId": "ten-ax",
+        "kind": "pd_suggestion",
+        "observationId": null,
+        "appraisalReviewId": "appr-review-ax",
+        "aiGenerated": true,
+        "text": "Suggested short online module on structured problem-solving walkthroughs.",
+        "suggestedPdCourseIds": [
+          "pd-course-ax"
+        ],
+        "reasons": [
+          "Course format fits the upcoming batch schedule and subject focus."
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-10-12T08:00:00Z"
+      },
+      {
+        "id": "appr-ai-hm",
+        "tenantId": "ten-hm",
+        "kind": "observation_summary",
+        "observationId": "staff-obs-hm",
+        "appraisalReviewId": null,
+        "aiGenerated": true,
+        "text": "Draft summary highlighting demonstration clarity and group warm-up pacing.",
+        "suggestedPdCourseIds": [],
+        "reasons": [
+          "Built from the two studio-practice criteria in the observation record."
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-07T04:00:00Z"
+      }
+    ],
+    "coverRequests": [
+      {
+        "id": "cover-req-rv-covered",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "absentStaffProfileId": "rp-rv-tom-staff",
+        "staffLeaveRequestId": "staff-leave-rv",
+        "date": "2026-10-14",
+        "periods": [
+          {
+            "timetableSlotId": "tts-rv-north-year-nine-3",
+            "classGroupId": "clg-rv-north-year-nine",
+            "subjectId": "sub-rv-english",
+            "startsAt": "09:00",
+            "endsAt": "09:50"
+          },
+          {
+            "timetableSlotId": "tts-rv-north-year-ten-3",
+            "classGroupId": "clg-rv-north-year-ten",
+            "subjectId": "sub-rv-science",
+            "startsAt": "10:00",
+            "endsAt": "10:50"
+          }
+        ],
+        "status": "covered",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-req-rv-partly",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "absentStaffProfileId": "rp-rv-amira-staff",
+        "staffLeaveRequestId": null,
+        "date": "2026-10-19",
+        "periods": [
+          {
+            "timetableSlotId": "tts-rv-south-year-five-1",
+            "classGroupId": "clg-rv-south-year-five",
+            "subjectId": "sub-rv-english",
+            "startsAt": "09:00",
+            "endsAt": "09:50"
+          },
+          {
+            "timetableSlotId": "tts-rv-south-year-seven-1",
+            "classGroupId": "clg-rv-south-year-seven",
+            "subjectId": "sub-rv-science",
+            "startsAt": "10:00",
+            "endsAt": "10:50"
+          }
+        ],
+        "status": "partly_covered",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-req-nb-covered",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "absentStaffProfileId": "rp-nb-elena-staff",
+        "staffLeaveRequestId": null,
+        "date": "2026-10-13",
+        "periods": [
+          {
+            "timetableSlotId": "tts-nb-first-year-2",
+            "classGroupId": "clg-nb-first-year",
+            "subjectId": "sub-nb-computing-math",
+            "startsAt": "09:00",
+            "endsAt": "09:50"
+          }
+        ],
+        "status": "covered",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-req-nb-open",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "absentStaffProfileId": "rp-nb-elena-staff",
+        "staffLeaveRequestId": null,
+        "date": "2026-10-19",
+        "periods": [
+          {
+            "timetableSlotId": "tts-nb-first-year-1",
+            "classGroupId": "clg-nb-first-year",
+            "subjectId": "sub-nb-programming",
+            "startsAt": "09:00",
+            "endsAt": "09:50"
+          }
+        ],
+        "status": "open",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-req-nb-cancelled",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "absentStaffProfileId": "rp-nb-marcus-staff",
+        "staffLeaveRequestId": null,
+        "date": "2026-10-13",
+        "periods": [
+          {
+            "timetableSlotId": "tts-nb-second-year-2",
+            "classGroupId": "clg-nb-second-year",
+            "subjectId": "sub-nb-systems",
+            "startsAt": "10:00",
+            "endsAt": "10:50"
+          }
+        ],
+        "status": "cancelled",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "coverProposals": [
+      {
+        "id": "cover-prop-rv-accepted",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-covered",
+        "timetableSlotId": "tts-rv-north-year-nine-3",
+        "proposedStaffProfileId": "rp-rv-amira-staff",
+        "aiGenerated": true,
+        "rank": 1,
+        "reasons": [
+          {
+            "code": "same_subject",
+            "detail": "Teaches English across the school programme."
+          },
+          {
+            "code": "low_cover_load",
+            "detail": "No cover periods assigned earlier this week."
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "accepted",
+        "chosenStaffProfileId": null,
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-14T07:30:00Z"
+      },
+      {
+        "id": "cover-prop-rv-pending",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-partly",
+        "timetableSlotId": "tts-rv-south-year-seven-1",
+        "proposedStaffProfileId": "rp-rv-tom-staff",
+        "aiGenerated": true,
+        "rank": 1,
+        "reasons": [
+          {
+            "code": "same_subject",
+            "detail": "Teaches Science in the upper school timetable."
+          },
+          {
+            "code": "free_period",
+            "detail": "No conflicting slot during the scheduled period."
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "pending",
+        "chosenStaffProfileId": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "cover-prop-nb-overridden",
+        "tenantId": "ten-nb",
+        "coverRequestId": "cover-req-nb-covered",
+        "timetableSlotId": "tts-nb-first-year-2",
+        "proposedStaffProfileId": "rp-nb-robert-staff",
+        "aiGenerated": true,
+        "rank": 1,
+        "reasons": [
+          {
+            "code": "same_campus",
+            "detail": "Based on Northbridge Main Campus for this period."
+          },
+          {
+            "code": "free_period",
+            "detail": "Available during the Tuesday morning slot."
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "overridden",
+        "chosenStaffProfileId": "rp-nb-marcus-staff",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-13T12:15:00Z"
+      },
+      {
+        "id": "cover-prop-nb-pending",
+        "tenantId": "ten-nb",
+        "coverRequestId": "cover-req-nb-open",
+        "timetableSlotId": "tts-nb-first-year-1",
+        "proposedStaffProfileId": "rp-nb-marcus-staff",
+        "aiGenerated": true,
+        "rank": 1,
+        "reasons": [
+          {
+            "code": "knows_class",
+            "detail": "Teaches the same computing degree programme."
+          },
+          {
+            "code": "same_campus",
+            "detail": "Scheduled on Northbridge Main Campus on Mondays."
+          },
+          {
+            "code": "low_cover_load",
+            "detail": "No cover periods assigned yet this week."
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "decision": "pending",
+        "chosenStaffProfileId": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      }
+    ],
+    "coverAssignments": [
+      {
+        "id": "cover-asg-rv-done-prop",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-covered",
+        "timetableSlotId": "tts-rv-north-year-nine-3",
+        "coverStaffProfileId": "rp-rv-amira-staff",
+        "assignedByStaffProfileId": "rp-rv-helen-staff",
+        "source": "proposal",
+        "coverProposalId": "cover-prop-rv-accepted",
+        "status": "done",
+        "notifiedAt": "2026-10-14T07:35:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-asg-rv-done-man",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-covered",
+        "timetableSlotId": "tts-rv-north-year-ten-3",
+        "coverStaffProfileId": "rp-rv-amira-staff",
+        "assignedByStaffProfileId": "rp-rv-helen-staff",
+        "source": "manual",
+        "coverProposalId": null,
+        "status": "done",
+        "notifiedAt": "2026-10-14T07:40:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-asg-rv-assigned",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-partly",
+        "timetableSlotId": "tts-rv-south-year-five-1",
+        "coverStaffProfileId": "rp-rv-tom-staff",
+        "assignedByStaffProfileId": "rp-rv-helen-staff",
+        "source": "manual",
+        "coverProposalId": null,
+        "status": "assigned",
+        "notifiedAt": "2026-10-19T07:45:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-asg-rv-missed",
+        "tenantId": "ten-rv",
+        "coverRequestId": "cover-req-rv-partly",
+        "timetableSlotId": "tts-rv-south-year-seven-1",
+        "coverStaffProfileId": "rp-rv-tom-staff",
+        "assignedByStaffProfileId": "rp-rv-helen-staff",
+        "source": "manual",
+        "coverProposalId": null,
+        "status": "missed",
+        "notifiedAt": "2026-10-19T08:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-asg-nb-done-prop",
+        "tenantId": "ten-nb",
+        "coverRequestId": "cover-req-nb-covered",
+        "timetableSlotId": "tts-nb-first-year-2",
+        "coverStaffProfileId": "rp-nb-marcus-staff",
+        "assignedByStaffProfileId": "rp-nb-robert-staff",
+        "source": "proposal",
+        "coverProposalId": "cover-prop-nb-overridden",
+        "status": "done",
+        "notifiedAt": "2026-10-13T12:20:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-asg-nb-cancelled",
+        "tenantId": "ten-nb",
+        "coverRequestId": "cover-req-nb-cancelled",
+        "timetableSlotId": "tts-nb-second-year-2",
+        "coverStaffProfileId": "rp-nb-elena-staff",
+        "assignedByStaffProfileId": "rp-nb-robert-staff",
+        "source": "manual",
+        "coverProposalId": null,
+        "status": "cancelled",
+        "notifiedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "coverFairnessRules": [
+      {
+        "id": "cover-rule-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "maxCoversPerWeek": 4,
+        "maxCoversPerDay": 2,
+        "protectedFreePeriodsPerDay": 1,
+        "excludeStaffProfileIds": [
+          "rp-rv-helen-staff"
+        ],
+        "active": true,
+        "effectiveFrom": "2026-09-01",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "cover-rule-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "maxCoversPerWeek": 3,
+        "maxCoversPerDay": 2,
+        "protectedFreePeriodsPerDay": 1,
+        "excludeStaffProfileIds": [
+          "rp-nb-robert-staff"
+        ],
+        "active": true,
+        "effectiveFrom": "2026-08-24",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
       }
     ]
   }
