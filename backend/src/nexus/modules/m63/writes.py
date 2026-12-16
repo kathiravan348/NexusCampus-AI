@@ -6,19 +6,19 @@ from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from sqlalchemy import select, text
+from sqlalchemy import or_, select, text
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, key_name
-from nexus.modules.m02.models import Person
-from nexus.modules.m47.service import conflict, invalid, not_found
+from nexus.modules.m02.models import Person, RoleProfile
+from nexus.modules.m47.service import _today, conflict, forbidden, invalid, not_found
 from nexus.modules.m63 import service
-from nexus.modules.m63.models import ServiceCatalogueItem, ServiceRequest, ServiceRequestEvent
+from nexus.modules.m63.models import ServiceCatalogueItem, ServiceDeskAiSuggestion, ServiceRequest, ServiceRequestEvent
 
 if TYPE_CHECKING:
-    from nexus.modules.m63.write_router import CommentIn, RequestIn
+    from nexus.modules.m63.write_router import AssignIn, CommentIn, RequestIn, StatusIn, SuggestionDecisionIn
 
 CREATE = "m63.ticket.create"
 
@@ -166,3 +166,131 @@ async def add_comment(
         fields.append("firstRespondedAt")
     await _audit(auth, "comment", request.id, *fields)
     return event
+
+
+_TRANSITIONS = {
+    "open": ("in_progress", "waiting", "resolved", "withdrawn"),
+    "in_progress": ("waiting", "resolved"),
+    "waiting": ("in_progress", "resolved", "withdrawn"),
+    "resolved": ("closed", "in_progress"),
+    "closed": (),
+    "withdrawn": (),
+}
+
+
+def _append_event(
+    auth: Authorized, request: ServiceRequest, kind: str, visibility: str, now: datetime, **fields: str | None
+) -> None:
+    auth.ctx.db.add(
+        ServiceRequestEvent(
+            id=f"sre-{uuid4()}",
+            tenant_id=request.tenant_id,
+            service_request_id=request.id,
+            kind=kind,
+            visibility=visibility,
+            actor_person_id=auth.ctx.person_id,
+            created_at=now,
+            **fields,
+        )
+    )
+
+
+async def assign_request(auth: Authorized, request: ServiceRequest, data: AssignIn) -> None:
+    if request.status in ("closed", "withdrawn"):
+        raise conflict()
+    today = await _today(auth)
+    profile = await auth.ctx.db.scalar(
+        select(RoleProfile)
+        .where(
+            RoleProfile.id == data.staff_profile_id,
+            RoleProfile.kind == "staff",
+            RoleProfile.status == "active",
+            RoleProfile.effective_from <= today,
+            or_(RoleProfile.effective_to.is_(None), RoleProfile.effective_to >= today),
+        )
+        .with_for_update(read=True)
+    )
+    if profile is None or (
+        request.named_person_ids and {profile.id, profile.person_id}.intersection(request.named_person_ids)
+    ):
+        raise invalid("staffProfileId")
+    now = max(datetime.now(UTC), request.updated_at)
+    request.assigned_to_staff_profile_id = profile.id
+    request.updated_at = now
+    _append_event(auth, request, "assignment", "internal", now)
+    await _audit(auth, "assign", request.id, "assignedToStaffProfileId")
+
+
+def check_status_permission(auth: Authorized, data: StatusIn) -> None:
+    if not auth.grants.has(service.MANAGE) and data.to_status != "withdrawn":
+        raise forbidden()
+
+
+async def set_status(auth: Authorized, request: ServiceRequest, data: StatusIn, cipher: FieldCipher) -> None:
+    check_status_permission(auth, data)
+    if data.to_status not in _TRANSITIONS[request.status]:
+        raise conflict()
+    previous = request.status
+    now = max(datetime.now(UTC), request.updated_at)
+    request.status = data.to_status
+    request.resolved_at = (request.resolved_at or now) if data.to_status in ("resolved", "closed") else None
+    request.updated_at = now
+    sealed = (
+        await _seal(cipher, request.tenant_id, "service_request_events.text", data.note)
+        if data.note is not None
+        else None
+    )
+    _append_event(
+        auth, request, "status_change", "requester", now, from_status=previous, to_status=data.to_status, text=sealed
+    )
+    await _audit(auth, "status", request.id, "status", "resolvedAt", *(("text",) if sealed is not None else ()))
+
+
+async def lock_suggestion(auth: Authorized, suggestion_id: str) -> ServiceDeskAiSuggestion:
+    visible_ids = (
+        service.visible_requests(auth).where(ServiceRequest.kind != "grievance").with_only_columns(ServiceRequest.id)
+    )
+    suggestion = await auth.ctx.db.scalar(
+        select(ServiceDeskAiSuggestion)
+        .where(
+            ServiceDeskAiSuggestion.id == suggestion_id,
+            ServiceDeskAiSuggestion.service_request_id.in_(visible_ids),
+        )
+        .with_for_update()
+    )
+    if suggestion is None:
+        raise not_found()
+    return suggestion
+
+
+async def decide_suggestion(
+    auth: Authorized,
+    suggestion: ServiceDeskAiSuggestion,
+    staff_id: str,
+    data: SuggestionDecisionIn,
+    cipher: FieldCipher,
+) -> None:
+    if suggestion.decision != "pending":
+        raise conflict()
+    fields = ["decision", "decidedByStaffProfileId", "decidedAt"]
+    if suggestion.kind == "answer_draft" and data.edited_text is not None:
+        suggestion.draft_text = await _seal(
+            cipher, suggestion.tenant_id, "service_desk_ai_suggestions.draft_text", data.edited_text
+        )
+        fields.append("draftText")
+    suggestion.decision = data.decision
+    suggestion.decided_by_staff_profile_id = staff_id
+    suggestion.decided_at = max(datetime.now(UTC), suggestion.created_at)
+    await auth.ctx.db.flush()
+    await record_audit(
+        auth.ctx.db,
+        auth.ctx.tenant,
+        AuditInput(
+            action="m63.suggestion.decide",
+            actor_kind="user",
+            actor_id=auth.ctx.user_id,
+            target_type="serviceDeskAiSuggestion",
+            target_id=suggestion.id,
+            changes=changes(*fields, sensitive=("draftText",)),
+        ),
+    )
