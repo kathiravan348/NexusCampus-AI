@@ -16,6 +16,53 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     for (const t of demoFixtures().tenants) expect(t.region, t.id).toMatch(/^(in|eu|us|me|apac)$/);
   });
 
+  it("exports the stored Stage 5 collections with global payroll packs", () => {
+    const { stage5, tenants } = demoFixtures();
+    const { payrollRulePacks, ...tenantCollections } = stage5;
+    expect(Object.keys(tenantCollections)).toEqual([
+      "positions",
+      "staffEmployments",
+      "onboardingTasks",
+      "jobPosts",
+      "applicants",
+      "cvScreeningSuggestions",
+      "interviews",
+      "offers",
+      "shifts",
+      "shiftAssignments",
+      "staffClockEvents",
+      "staffAttendanceDays",
+      "leaveTypes",
+      "leavePolicies",
+      "leaveBalances",
+      "staffLeaveRequests",
+      "salaryStructures",
+      "payRuns",
+      "payslips",
+      "statutoryFilings",
+      "bankPaymentFiles",
+      "payrollAnomalyFlags",
+      "appraisalCycles",
+      "staffGoals",
+      "staffObservations",
+      "appraisalReviews",
+      "pdCourses",
+      "staffCertifications",
+      "appraisalAiSuggestions",
+      "coverRequests",
+      "coverProposals",
+      "coverAssignments",
+      "coverFairnessRules",
+    ]);
+    const tenantIds = new Set(tenants.map(({ id }) => id));
+    for (const rows of Object.values(tenantCollections)) {
+      expect(rows.length).toBeGreaterThan(0);
+      for (const { tenantId } of rows) expect(tenantIds.has(tenantId)).toBe(true);
+    }
+    expect(payrollRulePacks.length).toBeGreaterThan(0);
+    for (const pack of payrollRulePacks) expect(pack).not.toHaveProperty("tenantId");
+  });
+
   it("exports every Stage 4 seed collection with tenant-scoped rows", () => {
     const fixtures = demoFixtures();
     const keys: (keyof typeof fixtures.stage4)[] = [

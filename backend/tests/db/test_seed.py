@@ -17,8 +17,9 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import Vault, key_name
 from nexus.seed import demo
 from nexus.seed.demo import load_fixtures, seed
-from nexus.seed.stage3 import STAGE3_TABLES, Row
+from nexus.seed.stage3 import STAGE3_TABLES, Row, Sealer
 from nexus.seed.stage4 import STAGE4_TABLES
+from nexus.seed.stage5 import STAGE5_TABLES, seed_stage5
 from nexus.settings import get_settings
 from tests.db.conftest import DbUrls
 
@@ -124,10 +125,12 @@ def test_seeded_values_round_trip(test_db: DbUrls) -> None:
     assert holiday == "பொங்கல்"
 
 
-def _stage4_rows(conn: Connection, vault: Vault) -> dict[str, list[Row]]:
+def _seeded_rows(
+    conn: Connection, vault: Vault, collection_tables: tuple[tuple[str, str], ...]
+) -> dict[str, list[Row]]:
     tables = {
         table: list(conn.scalars(text(f"SELECT to_jsonb(r) FROM {table} AS r")))  # noqa: S608
-        for _, table in STAGE4_TABLES
+        for _, table in collection_tables
     }
     cipher = FieldCipher(vault)
 
@@ -145,8 +148,7 @@ def _stage4_rows(conn: Connection, vault: Vault) -> dict[str, list[Row]]:
     return tables
 
 
-def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
-    tables = {table for _, table in (*STAGE3_TABLES, *STAGE4_TABLES)}
+def _assert_seeded_columns_are_sealed(conn: Connection, tables: set[str], *, require_all: bool = False) -> None:
     sealed = 0
     for table, column in ENCRYPTED_COLUMNS:
         if table in tables:
@@ -154,28 +156,33 @@ def _assert_seeded_columns_are_sealed(conn: Connection) -> None:
                 text(f'SELECT "{column}" FROM {table} WHERE "{column}" IS NOT NULL')  # noqa: S608
             ).all()
             assert all(value.startswith("v1:") for value in values), (table, column)
-            if table.startswith("support_") or table in {
-                "diary_entries",
-                "observations",
-                "day_summaries",
-                "pickup_checks",
-                "tutor_messages",
-                "proctoring_flags",
-                "discussion_posts",
-                "assignment_submissions",
-                "submission_feedback",
-                "peer_reviews",
-                "live_summaries",
-                "survey_answers",
-                "test_responses",
-                "doubts",
-                "doubt_answers",
-                "practice_feedback",
-                "risk_scores",
-                "interventions",
-                "media_items",
-                "portfolio_entries",
-            }:
+            if (
+                require_all
+                or table.startswith("support_")
+                or table
+                in {
+                    "diary_entries",
+                    "observations",
+                    "day_summaries",
+                    "pickup_checks",
+                    "tutor_messages",
+                    "proctoring_flags",
+                    "discussion_posts",
+                    "assignment_submissions",
+                    "submission_feedback",
+                    "peer_reviews",
+                    "live_summaries",
+                    "survey_answers",
+                    "test_responses",
+                    "doubts",
+                    "doubt_answers",
+                    "practice_feedback",
+                    "risk_scores",
+                    "interventions",
+                    "media_items",
+                    "portfolio_entries",
+                }
+            ):
                 assert values, (table, column)
             sealed += len(values)
     assert sealed > 0
@@ -287,13 +294,14 @@ def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]
 
 def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     fixtures = load_fixtures()
+    fixtures.pop("stage5")
     vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     try:
-        seed(test_db.owner_url, vault=vault)
+        seed(test_db.owner_url, data=fixtures, vault=vault)
         stage4 = fixtures["stage4"]
         with engine.connect() as conn:
-            before = _stage4_rows(conn, vault)
+            before = _seeded_rows(conn, vault, STAGE4_TABLES)
             for key, table in STAGE4_TABLES:
                 fixture_rows = stage4[key]
                 if table == "consents":
@@ -303,11 +311,11 @@ def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
                 for row in fixture_rows:
                     expected_counts[row["tenantId"]] += len(row[nested]) if nested is not None else 1
                 assert Counter(row["tenant_id"] for row in before[table]) == expected_counts, table
-            _assert_seeded_columns_are_sealed(conn)
+            _assert_seeded_columns_are_sealed(conn, {table for _, table in (*STAGE3_TABLES, *STAGE4_TABLES)})
             _assert_anonymous_responses_and_credentials(before, stage4)
-        seed(test_db.owner_url, vault=vault)
+        seed(test_db.owner_url, data=fixtures, vault=vault)
         with engine.begin() as conn:
-            assert _stage4_rows(conn, vault) == before
+            assert _seeded_rows(conn, vault, STAGE4_TABLES) == before
             # The test client serves the IN cell. Reset restores the fixture regions and sessions.
             conn.execute(text("UPDATE tenants SET region = 'in' WHERE id IN ('ten-rv', 'ten-nb', 'ten-hm')"))
             conn.execute(
@@ -326,3 +334,80 @@ def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
         client.cookies.clear()
         engine.dispose()
         seed(test_db.owner_url, reset=True)
+
+
+def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
+    fixtures = load_fixtures()
+    stage5 = fixtures["stage5"]
+    vault: Vault = cast(FastAPI, client.app).state.vault
+    engine = create_engine(test_db.owner_url)
+    earlier_tables = (*STAGE3_TABLES, *STAGE4_TABLES)
+    all_tables = (*earlier_tables, *STAGE5_TABLES, ("payrollRulePacks", "payroll_rule_packs"))
+    pack_ids = [row["id"] for row in stage5["payrollRulePacks"]]
+    reads = {
+        "positions": ("ten-rv", "positions", "pos-rv-principal"),
+        "pay-runs": ("ten-rv", "payRuns", "pay-run-rv-paid"),
+        "shifts": ("ten-rv", "shifts", "shift-rv"),
+        "appraisal-cycles": ("ten-rv", "appraisalCycles", "appr-cycle-rv"),
+        "cover-requests": ("ten-nb", "coverRequests", "cover-req-nb-covered"),
+    }
+    try:
+        seed(test_db.owner_url, reset=True, data={**fixtures, "stage5": {}}, vault=vault)
+        with engine.connect() as conn:
+            earlier_rows = _seeded_rows(conn, vault, earlier_tables)
+        seed(test_db.owner_url, vault=vault)
+        with engine.connect() as conn:
+            before = _seeded_rows(conn, vault, all_tables)
+            assert {table: before[table] for table in earlier_rows} == earlier_rows
+            for key, table in STAGE5_TABLES:
+                assert Counter(row["tenant_id"] for row in before[table]) == Counter(
+                    row["tenantId"] for row in stage5[key]
+                ), table
+            assert {row["id"] for row in before["payroll_rule_packs"]} == set(pack_ids)
+            assert ENCRYPTED_COLUMNS["staff_leave_requests", "reason"].purpose == "field_health"
+            _assert_seeded_columns_are_sealed(conn, {table for _, table in STAGE5_TABLES}, require_all=True)
+        seed(test_db.owner_url, vault=vault)
+        with engine.begin() as conn:
+            assert _seeded_rows(conn, vault, all_tables) == before
+            conn.execute(text("UPDATE tenants SET region = 'in' WHERE id IN ('ten-rv', 'ten-nb')"))
+            sessions = {
+                "ten-rv": _staff_session(conn, "ten-rv", "ses-rv-helen-1"),
+                "ten-nb": _staff_session(conn, "ten-nb", "ses-nb-robert-1"),
+            }
+        for route, (tenant_id, key, row_id) in reads.items():
+            client.cookies.set("nexus_session", sessions[tenant_id])
+            response = client.get(f"/api/v1/{route}")
+            assert response.status_code == 200, (route, response.text)
+            assert row_id in {row["id"] for row in stage5[key] if row["tenantId"] == tenant_id}
+            assert row_id in {row["id"] for row in response.json()["items"]}, route
+    finally:
+        client.cookies.clear()
+        try:
+            seed(test_db.owner_url, reset=True)
+            with engine.begin() as conn:
+                conn.execute(text("DELETE FROM payroll_rule_packs WHERE id = ANY(:ids)"), {"ids": pack_ids})
+        finally:
+            engine.dispose()
+
+
+def test_stage5_seed_rejects_a_cross_tenant_fixture_id(test_db: DbUrls, client: TestClient) -> None:
+    fixtures = load_fixtures()
+    original = next(row for row in fixtures["stage5"]["positions"] if row["tenantId"] == "ten-rv")
+    institution = next(row for row in fixtures["institutions"] if row["tenantId"] == "ten-nb")
+    conflicting = {**original, "tenantId": "ten-nb", "institutionId": institution["id"], "campusId": None}
+    vault: Vault = cast(FastAPI, client.app).state.vault
+    sealer = Sealer(vault)
+    engine = create_engine(test_db.owner_url)
+    try:
+        with engine.connect() as conn:
+            demo._scope(conn, "ten-rv")
+            seed_stage5(conn, {"positions": [original]}, "ten-rv", sealer)
+            demo._scope(conn, "ten-nb")
+            with pytest.raises(ValueError, match="fixture ID belongs to a different tenant"):
+                seed_stage5(conn, {"positions": [conflicting]}, "ten-nb", sealer)
+            assert (
+                conn.scalar(text("SELECT tenant_id FROM positions WHERE id = :id"), {"id": original["id"]}) == "ten-rv"
+            )
+    finally:
+        sealer.close()
+        engine.dispose()
