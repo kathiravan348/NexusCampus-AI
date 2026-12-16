@@ -780,6 +780,1096 @@
     "path": "/risk-scores/{id}/review"
   },
   {
+    "module": "M47",
+    "method": "GET",
+    "path": "/applicants"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/applicants/{id}"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/cv-screening-suggestions"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/interviews"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/job-posts"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/job-posts/{id}"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/offers"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/onboarding-tasks"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/positions"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/staff-employments"
+  },
+  {
+    "module": "M47",
+    "method": "GET",
+    "path": "/staff-employments/{id}"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/applicants/{id}/stage"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/cv-screening-suggestions/{id}/decision"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/interviews/{id}/outcome"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/job-posts/{id}/close"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/job-posts/{id}/publish"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/offers/{id}/response"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/offers/{id}/send"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/offers/{id}/withdraw"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/onboarding-tasks/{id}/done"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/positions/{id}/status"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
+    "path": "/staff-employments/{id}/status"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/bank-payment-files"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/pay-runs"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/pay-runs/{id}"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/payroll-anomaly-flags"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/payroll-rule-packs"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/payslips"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/payslips/{id}"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/payslips/{id}/file"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/salary-structures"
+  },
+  {
+    "module": "M48",
+    "method": "GET",
+    "path": "/statutory-filings"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/pay-runs/{id}/approve"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/pay-runs/{id}/calculate"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/pay-runs/{id}/cancel"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/pay-runs/{id}/pay"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/pay-runs/{id}/publish-payslips"
+  },
+  {
+    "module": "M48",
+    "method": "POST",
+    "path": "/payroll-anomaly-flags/{id}/decision"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/leave-balances"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/leave-policies"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/leave-types"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/shift-assignments"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/shifts"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/staff-attendance-days"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/staff-clock-events"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/staff-leave-requests"
+  },
+  {
+    "module": "M49",
+    "method": "GET",
+    "path": "/staff-leave-requests/{id}"
+  },
+  {
+    "module": "M49",
+    "method": "POST",
+    "path": "/staff-clock-events"
+  },
+  {
+    "module": "M49",
+    "method": "POST",
+    "path": "/staff-leave-requests"
+  },
+  {
+    "module": "M49",
+    "method": "POST",
+    "path": "/staff-leave-requests/{id}/cancel"
+  },
+  {
+    "module": "M49",
+    "method": "POST",
+    "path": "/staff-leave-requests/{id}/decision"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/appraisal-ai-suggestions"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/appraisal-cycles"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/appraisal-reviews"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/appraisal-reviews/{id}"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/pd-courses"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/staff-certifications"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/staff-goals"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/staff-observations"
+  },
+  {
+    "module": "M50",
+    "method": "GET",
+    "path": "/staff-observations/{id}"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/appraisal-ai-suggestions/{id}/decision"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/appraisal-reviews/{id}/manager-review"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/appraisal-reviews/{id}/self-review"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/appraisal-reviews/{id}/sign-off"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/staff-goals"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/staff-goals/{id}/status"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/staff-observations"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/staff-observations/{id}/acknowledge"
+  },
+  {
+    "module": "M50",
+    "method": "POST",
+    "path": "/staff-observations/{id}/share"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-assignments"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-fairness-rules"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-loads"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-proposals"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-requests"
+  },
+  {
+    "module": "M51",
+    "method": "GET",
+    "path": "/cover-requests/{id}"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-assignments"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-assignments/{id}/cancel"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-assignments/{id}/done"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-assignments/{id}/notify"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-proposals/{id}/accept"
+  },
+  {
+    "module": "M51",
+    "method": "POST",
+    "path": "/cover-proposals/{id}/override"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/asset-audit-lines"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/asset-audits"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/asset-depreciations"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/assets"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/assets/{id}"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/inventory-stores"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-count-lines"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-counts"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-items"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-levels"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-movements"
+  },
+  {
+    "module": "M57",
+    "method": "GET",
+    "path": "/stock-reorder-suggestions"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/assets/{id}/status"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/stock-count-lines"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/stock-counts"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/stock-counts/{id}/status"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/stock-movements"
+  },
+  {
+    "module": "M57",
+    "method": "POST",
+    "path": "/stock-reorder-suggestions/{id}/decision"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/goods-receipts"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/procurement-quote-comparisons"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/purchase-orders"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/purchase-orders/{id}"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/purchase-requisitions"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/purchase-requisitions/{id}"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/purchase-three-way-matches"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/vendor-invoices"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/vendor-quotes"
+  },
+  {
+    "module": "M58",
+    "method": "GET",
+    "path": "/vendors"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/goods-receipts"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/procurement-quote-comparisons/{id}/decision"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/purchase-orders"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/purchase-orders/{id}/status"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/purchase-requisitions"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/purchase-requisitions/{id}/decision"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/purchase-requisitions/{id}/status"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/vendor-invoices"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/vendor-invoices/{id}/decision"
+  },
+  {
+    "module": "M58",
+    "method": "POST",
+    "path": "/vendor-quotes"
+  },
+  {
+    "module": "M59",
+    "method": "GET",
+    "path": "/facility-bookings"
+  },
+  {
+    "module": "M59",
+    "method": "GET",
+    "path": "/maintenance-ai-triages"
+  },
+  {
+    "module": "M59",
+    "method": "GET",
+    "path": "/maintenance-plans"
+  },
+  {
+    "module": "M59",
+    "method": "GET",
+    "path": "/maintenance-tickets"
+  },
+  {
+    "module": "M59",
+    "method": "GET",
+    "path": "/maintenance-tickets/{id}"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/facility-bookings"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/facility-bookings/{id}/cancel"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/facility-bookings/{id}/decision"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/maintenance-ai-triages/{id}/decision"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/maintenance-tickets"
+  },
+  {
+    "module": "M59",
+    "method": "POST",
+    "path": "/maintenance-tickets/{id}/status"
+  },
+  {
+    "module": "M63",
+    "method": "GET",
+    "path": "/service-catalogue-items"
+  },
+  {
+    "module": "M63",
+    "method": "GET",
+    "path": "/service-desk-ai-suggestions"
+  },
+  {
+    "module": "M63",
+    "method": "GET",
+    "path": "/service-request-events"
+  },
+  {
+    "module": "M63",
+    "method": "GET",
+    "path": "/service-requests"
+  },
+  {
+    "module": "M63",
+    "method": "GET",
+    "path": "/service-requests/{id}"
+  },
+  {
+    "module": "M63",
+    "method": "POST",
+    "path": "/service-desk-ai-suggestions/{id}/decision"
+  },
+  {
+    "module": "M63",
+    "method": "POST",
+    "path": "/service-requests"
+  },
+  {
+    "module": "M63",
+    "method": "POST",
+    "path": "/service-requests/{id}/assign"
+  },
+  {
+    "module": "M63",
+    "method": "POST",
+    "path": "/service-requests/{id}/comments"
+  },
+  {
+    "module": "M63",
+    "method": "POST",
+    "path": "/service-requests/{id}/status"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-budget-lines"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-ethics-approvals"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-grants"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-projects"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-projects/{id}"
+  },
+  {
+    "module": "M71",
+    "method": "GET",
+    "path": "/research-publications"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-ethics-approvals/{id}/decision"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-ethics-approvals/{id}/submit"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-grants"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-grants/{id}/outcome"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-grants/{id}/submit"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-projects"
+  },
+  {
+    "module": "M71",
+    "method": "POST",
+    "path": "/research-projects/{id}/status"
+  },
+  {
+    "module": "M72",
+    "method": "GET",
+    "path": "/accreditation-criteria"
+  },
+  {
+    "module": "M72",
+    "method": "GET",
+    "path": "/accreditation-evidence-links"
+  },
+  {
+    "module": "M72",
+    "method": "GET",
+    "path": "/accreditation-frameworks"
+  },
+  {
+    "module": "M72",
+    "method": "GET",
+    "path": "/accreditation-self-study-reports"
+  },
+  {
+    "module": "M72",
+    "method": "POST",
+    "path": "/accreditation-evidence-links"
+  },
+  {
+    "module": "M72",
+    "method": "POST",
+    "path": "/accreditation-evidence-links/{id}/review"
+  },
+  {
+    "module": "M72",
+    "method": "POST",
+    "path": "/accreditation-self-study-reports/{id}/sections"
+  },
+  {
+    "module": "M72",
+    "method": "POST",
+    "path": "/accreditation-self-study-reports/{id}/sections/review"
+  },
+  {
+    "module": "M72",
+    "method": "POST",
+    "path": "/accreditation-self-study-reports/{id}/status"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-applications"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-applications/{id}"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-awards"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-disbursements"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-eligibility-matches"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-means-tests"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-programmes"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-renewal-checks"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-sponsor-reports"
+  },
+  {
+    "module": "M87",
+    "method": "GET",
+    "path": "/aid-sponsors"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-applications"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-applications/{id}/decision"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-applications/{id}/review"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-applications/{id}/submit"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-applications/{id}/withdraw"
+  },
+  {
+    "module": "M87",
+    "method": "POST",
+    "path": "/aid-eligibility-matches/{id}/decision"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/archive-record-versions"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/archive-records"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/archive-records/{id}"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/statutory-return-issues"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/statutory-return-packs"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/statutory-return-runs"
+  },
+  {
+    "module": "M88",
+    "method": "GET",
+    "path": "/statutory-return-runs/{id}"
+  },
+  {
+    "module": "M88",
+    "method": "POST",
+    "path": "/archive-records/{id}/legal-hold"
+  },
+  {
+    "module": "M88",
+    "method": "POST",
+    "path": "/statutory-return-runs"
+  },
+  {
+    "module": "M88",
+    "method": "POST",
+    "path": "/statutory-return-runs/{id}/outcome"
+  },
+  {
+    "module": "M88",
+    "method": "POST",
+    "path": "/statutory-return-runs/{id}/submit"
+  },
+  {
+    "module": "M88",
+    "method": "POST",
+    "path": "/statutory-return-runs/{id}/validate"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/equipment-calibrations"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/lab-risk-checks"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/lab-safety-log-entries"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/practical-competencies"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/practical-log-entries"
+  },
+  {
+    "module": "M89",
+    "method": "GET",
+    "path": "/practical-progress"
+  },
+  {
+    "module": "M89",
+    "method": "POST",
+    "path": "/practical-log-entries"
+  },
+  {
+    "module": "M89",
+    "method": "POST",
+    "path": "/practical-log-entries/{id}/reject"
+  },
+  {
+    "module": "M89",
+    "method": "POST",
+    "path": "/practical-log-entries/{id}/sign-off"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-bodies"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-meetings"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-meetings/{id}"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-minutes"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-minutes-ai-summaries"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-minutes/{id}"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/governance-resolutions"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/policies"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/policies/{id}"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/policy-acknowledgements"
+  },
+  {
+    "module": "M90",
+    "method": "GET",
+    "path": "/policy-versions"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-meetings"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-meetings/{id}/cancel"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-meetings/{id}/hold"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-minutes-ai-summaries/{id}/decision"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-minutes/{id}/approve"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/governance-resolutions"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/policy-acknowledgements"
+  },
+  {
+    "module": "M90",
+    "method": "POST",
+    "path": "/policy-versions/{id}/approve"
+  },
+  {
     "module": "M91",
     "method": "GET",
     "path": "/learner-media-consents"
