@@ -23,7 +23,7 @@ from nexus.seed.modules import MODULE_TABLES_CHILD_FIRST, seed_modules, seed_sha
 from nexus.seed.rbac import RBAC_TABLES_CHILD_FIRST, seed_rbac
 from nexus.seed.stage3 import STAGE3_TABLES_CHILD_FIRST, Sealer, seed_stage3
 from nexus.seed.stage4 import STAGE4_TABLES_CHILD_FIRST, seed_stage4
-from nexus.seed.stage5 import STAGE5_TABLES_CHILD_FIRST, seed_stage5, seed_stage5_globals
+from nexus.seed.stage5 import RESET_SQL, STAGE5_TABLES_CHILD_FIRST, seed_stage5, seed_stage5_globals
 from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
@@ -238,7 +238,8 @@ def reset_tenant(conn: Connection, tenant_id: str) -> None:
     conn.execute(text("SELECT set_config('nexus.audit_maintenance', 'on', true)"))
     for table in TABLES_CHILD_FIRST:
         column = "id" if table == "tenants" else "tenant_id"
-        conn.execute(text(f"DELETE FROM {table} WHERE {column} = :t"), {"t": tenant_id})  # noqa: S608
+        for statement in RESET_SQL.get(table, (f"DELETE FROM {table} WHERE {column} = :t",)):  # noqa: S608
+            conn.execute(text(statement), {"t": tenant_id})
 
 
 def clear(url: str) -> int:

@@ -39741,6 +39741,4153 @@
         "createdAt": "2026-11-09T06:30:00Z",
         "updatedAt": "2026-11-09T07:00:00Z"
       }
+    ],
+    "aidSponsors": [
+      {
+        "id": "aid-spn-ls-ngo",
+        "tenantId": "ten-ls",
+        "name": "Bengaluru Early Learning Trust",
+        "kind": "ngo",
+        "externalRef": "NGO-BLR-2026",
+        "contactEmail": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-spn-rv-gov",
+        "tenantId": "ten-rv",
+        "name": "West Yorkshire Education Grant Board",
+        "kind": "government",
+        "externalRef": "GOV-WY-2026",
+        "contactEmail": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-spn-nb-donor",
+        "tenantId": "ten-nb",
+        "name": "Northbridge Alumni Scholarship Endowment",
+        "kind": "donor",
+        "externalRef": "DNR-NB-2026",
+        "contactEmail": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-spn-ax-csr",
+        "tenantId": "ten-ax",
+        "name": "Deccan Technology CSR Foundation",
+        "kind": "csr",
+        "externalRef": "CSR-DT-2026",
+        "contactEmail": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-spn-hm-inst",
+        "tenantId": "ten-hm",
+        "name": "Harmony Academy Bursary Fund",
+        "kind": "institution",
+        "externalRef": null,
+        "contactEmail": null,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidProgrammes": [
+      {
+        "id": "aid-prg-ls-need",
+        "tenantId": "ten-ls",
+        "code": "LS-NEED-26",
+        "name": "Early Years Fee Support",
+        "sponsorId": "aid-spn-ls-ngo",
+        "kind": "need_based",
+        "maxAwardAmount": 400000,
+        "budgetAmount": 4000000,
+        "opensOn": "2026-06-15",
+        "closesOn": "2026-11-30",
+        "meansTested": true,
+        "renewal": {
+          "minGpa": null,
+          "minAttendancePercent": 80
+        },
+        "institutionId": "ins-ls",
+        "currency": "INR",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-rv-sports",
+        "tenantId": "ten-rv",
+        "code": "RV-SPORT-26",
+        "name": "Riverside Sports Bursary",
+        "sponsorId": "aid-spn-rv-gov",
+        "kind": "sports",
+        "maxAwardAmount": 100000,
+        "budgetAmount": 1000000,
+        "opensOn": "2026-09-02",
+        "closesOn": "2026-12-15",
+        "meansTested": false,
+        "renewal": {
+          "minGpa": null,
+          "minAttendancePercent": 85
+        },
+        "institutionId": null,
+        "currency": "GBP",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-rv-need",
+        "tenantId": "ten-rv",
+        "code": "RV-NEED-26",
+        "name": "Riverside Family Assistance",
+        "sponsorId": null,
+        "kind": "need_based",
+        "maxAwardAmount": 120000,
+        "budgetAmount": null,
+        "opensOn": "2026-09-02",
+        "closesOn": "2026-12-15",
+        "meansTested": true,
+        "renewal": null,
+        "institutionId": "ins-rv",
+        "currency": "GBP",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-nb-merit",
+        "tenantId": "ten-nb",
+        "code": "NB-MERIT-26",
+        "name": "Dean Academic Merit Award",
+        "sponsorId": "aid-spn-nb-donor",
+        "kind": "merit",
+        "maxAwardAmount": 300000,
+        "budgetAmount": 3000000,
+        "opensOn": "2026-08-25",
+        "closesOn": "2026-12-10",
+        "meansTested": false,
+        "renewal": {
+          "minGpa": 3.5,
+          "minAttendancePercent": 85
+        },
+        "institutionId": "ins-nb",
+        "currency": "USD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-nb-need",
+        "tenantId": "ten-nb",
+        "code": "NB-NEED-26",
+        "name": "Northbridge Opportunity Grant",
+        "sponsorId": null,
+        "kind": "need_based",
+        "maxAwardAmount": 250000,
+        "budgetAmount": 2500000,
+        "opensOn": "2026-08-25",
+        "closesOn": "2026-12-10",
+        "meansTested": true,
+        "renewal": {
+          "minGpa": 3,
+          "minAttendancePercent": 80
+        },
+        "institutionId": "ins-nb",
+        "currency": "USD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-ax-category",
+        "tenantId": "ten-ax",
+        "code": "AX-CAT-26",
+        "name": "Apex Access Track Grant",
+        "sponsorId": "aid-spn-ax-csr",
+        "kind": "category",
+        "maxAwardAmount": 350000,
+        "budgetAmount": 3500000,
+        "opensOn": "2026-09-01",
+        "closesOn": "2026-12-20",
+        "meansTested": true,
+        "renewal": {
+          "minGpa": 7.5,
+          "minAttendancePercent": 85
+        },
+        "institutionId": "ins-ax",
+        "currency": "INR",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-prg-hm-other",
+        "tenantId": "ten-hm",
+        "code": "HM-ARTS-26",
+        "name": "Harmony Instrument Stipend",
+        "sponsorId": "aid-spn-hm-inst",
+        "kind": "other",
+        "maxAwardAmount": 80000,
+        "budgetAmount": 800000,
+        "opensOn": "2026-02-01",
+        "closesOn": "2026-11-30",
+        "meansTested": true,
+        "renewal": {
+          "minGpa": null,
+          "minAttendancePercent": 80
+        },
+        "institutionId": "ins-hm",
+        "currency": "SGD",
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidApplications": [
+      {
+        "id": "aid-app-ls-approved",
+        "tenantId": "ten-ls",
+        "programmeId": "aid-prg-ls-need",
+        "learnerId": "lrn-ls-kavya",
+        "academicYearId": "cal-ls-2026",
+        "status": "approved",
+        "statement": "Requesting term tuition support for early years enrolment.",
+        "documentFileIds": [
+          "fil-aid-app-ls-approved"
+        ],
+        "submittedAt": "2026-09-05T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-09-12T11:00:00Z",
+        "decisionNote": "Meets enrolment and programme criteria.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-ls-draft",
+        "tenantId": "ten-ls",
+        "programmeId": "aid-prg-ls-need",
+        "learnerId": "lrn-ls-anaya",
+        "academicYearId": "cal-ls-2026",
+        "status": "draft",
+        "statement": "Draft application for term fee support.",
+        "documentFileIds": [],
+        "submittedAt": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-rv-approved-suspended",
+        "tenantId": "ten-rv",
+        "programmeId": "aid-prg-rv-sports",
+        "learnerId": "lrn-rv-oliver",
+        "academicYearId": "cal-rv-2026",
+        "status": "approved",
+        "statement": "Applying for the school sports bursary for the autumn and spring terms.",
+        "documentFileIds": [
+          "fil-aid-app-rv-suspended"
+        ],
+        "submittedAt": "2026-09-06T09:30:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-09-14T14:00:00Z",
+        "decisionNote": "Confirmed squad participation and attendance standing.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-rv-approved-offered",
+        "tenantId": "ten-rv",
+        "programmeId": "aid-prg-rv-need",
+        "learnerId": "lrn-rv-mia",
+        "academicYearId": "cal-rv-2026",
+        "status": "approved",
+        "statement": "Requesting term family assistance toward school fees.",
+        "documentFileIds": [
+          "fil-aid-app-rv-offered"
+        ],
+        "submittedAt": "2026-09-10T10:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-09-18T15:00:00Z",
+        "decisionNote": "Approved for term family assistance.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-rv-submitted",
+        "tenantId": "ten-rv",
+        "programmeId": "aid-prg-rv-sports",
+        "learnerId": "lrn-rv-leo",
+        "academicYearId": "cal-rv-2026",
+        "status": "submitted",
+        "statement": "Applying for athletics kit and term bursary support.",
+        "documentFileIds": [
+          "fil-aid-app-rv-submitted"
+        ],
+        "submittedAt": "2026-09-20T10:30:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-nb-approved-accepted",
+        "tenantId": "ten-nb",
+        "programmeId": "aid-prg-nb-merit",
+        "learnerId": "lrn-nb-jordan",
+        "academicYearId": "cal-nb-2026",
+        "status": "approved",
+        "statement": "Applying for the annual academic merit scholarship in computer science.",
+        "documentFileIds": [
+          "fil-aid-app-nb-accepted"
+        ],
+        "submittedAt": "2026-09-02T13:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-09-10T16:00:00Z",
+        "decisionNote": "Academic standing exceeds merit threshold.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-nb-approved-declined",
+        "tenantId": "ten-nb",
+        "programmeId": "aid-prg-nb-need",
+        "learnerId": "lrn-nb-sofia",
+        "academicYearId": "cal-nb-2026",
+        "status": "approved",
+        "statement": "Applying for semester tuition support under the opportunity grant.",
+        "documentFileIds": [
+          "fil-aid-app-nb-declined"
+        ],
+        "submittedAt": "2026-09-04T14:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-09-12T15:30:00Z",
+        "decisionNote": "Eligible under opportunity grant criteria.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-nb-under-review",
+        "tenantId": "ten-nb",
+        "programmeId": "aid-prg-nb-merit",
+        "learnerId": "lrn-nb-aiden",
+        "academicYearId": "cal-nb-2026",
+        "status": "under_review",
+        "statement": "Applying for the second-year academic merit award.",
+        "documentFileIds": [
+          "fil-aid-app-nb-under-review"
+        ],
+        "submittedAt": "2026-09-15T11:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-ax-approved-ended",
+        "tenantId": "ten-ax",
+        "programmeId": "aid-prg-ax-category",
+        "learnerId": "lrn-ax-vijay",
+        "academicYearId": "cal-ax-2026",
+        "status": "approved",
+        "statement": "Requesting access track grant for the foundation coaching batch.",
+        "documentFileIds": [
+          "fil-aid-app-ax-ended"
+        ],
+        "submittedAt": "2026-09-03T08:00:00Z",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-09-11T10:00:00Z",
+        "decisionNote": "Confirmed eligibility for batch access track grant.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-ax-rejected",
+        "tenantId": "ten-ax",
+        "programmeId": "aid-prg-ax-category",
+        "learnerId": "lrn-ax-divya",
+        "academicYearId": "cal-ax-2026",
+        "status": "rejected",
+        "statement": "Applying for access track grant for the current coaching batch.",
+        "documentFileIds": [
+          "fil-aid-app-ax-rejected"
+        ],
+        "submittedAt": "2026-09-08T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-09-16T12:00:00Z",
+        "decisionNote": "Programme allocation for the current batch is complete.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-hm-approved-active",
+        "tenantId": "ten-hm",
+        "programmeId": "aid-prg-hm-other",
+        "learnerId": "lrn-hm-ethan",
+        "academicYearId": "cal-hm-2026",
+        "status": "approved",
+        "statement": "Applying for the annual instrument practice stipend.",
+        "documentFileIds": [
+          "fil-aid-app-hm-active"
+        ],
+        "submittedAt": "2026-09-04T06:00:00Z",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-09-12T08:30:00Z",
+        "decisionNote": "Approved for instrument practice stipend.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-app-hm-withdrawn",
+        "tenantId": "ten-hm",
+        "programmeId": "aid-prg-hm-other",
+        "learnerId": "lrn-hm-chloe",
+        "academicYearId": "cal-hm-2026",
+        "status": "withdrawn",
+        "statement": "Application withdrawn after schedule change.",
+        "documentFileIds": [],
+        "submittedAt": "2026-09-07T07:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "decisionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidMeansTests": [
+      {
+        "id": "aid-mt-ls-kavya",
+        "tenantId": "ten-ls",
+        "applicationId": "aid-app-ls-approved",
+        "currency": "INR",
+        "householdSize": 4,
+        "annualHouseholdIncome": 24000000,
+        "dependants": 2,
+        "incomeBand": "low",
+        "evidenceFileIds": [
+          "fil-aid-mt-ls-kavya"
+        ],
+        "assessedByStaffProfileId": "rp-ls-priya-staff",
+        "assessedAt": "2026-09-08T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-mt-rv-mia",
+        "tenantId": "ten-rv",
+        "applicationId": "aid-app-rv-approved-offered",
+        "currency": "GBP",
+        "householdSize": 4,
+        "annualHouseholdIncome": 2800000,
+        "dependants": 2,
+        "incomeBand": "lower_middle",
+        "evidenceFileIds": [
+          "fil-aid-mt-rv-mia"
+        ],
+        "assessedByStaffProfileId": "rp-rv-tom-staff",
+        "assessedAt": "2026-09-14T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-mt-nb-sofia",
+        "tenantId": "ten-nb",
+        "applicationId": "aid-app-nb-approved-declined",
+        "currency": "USD",
+        "householdSize": 3,
+        "annualHouseholdIncome": 6500000,
+        "dependants": 1,
+        "incomeBand": "middle",
+        "evidenceFileIds": [
+          "fil-aid-mt-nb-sofia"
+        ],
+        "assessedByStaffProfileId": "rp-nb-elena-staff",
+        "assessedAt": "2026-09-09T15:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-mt-ax-vijay",
+        "tenantId": "ten-ax",
+        "applicationId": "aid-app-ax-approved-ended",
+        "currency": "INR",
+        "householdSize": 5,
+        "annualHouseholdIncome": 48000000,
+        "dependants": 2,
+        "incomeBand": "lower_middle",
+        "evidenceFileIds": [
+          "fil-aid-mt-ax-vijay"
+        ],
+        "assessedByStaffProfileId": "rp-ax-meena-staff",
+        "assessedAt": "2026-09-07T09:30:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-mt-hm-ethan",
+        "tenantId": "ten-hm",
+        "applicationId": "aid-app-hm-approved-active",
+        "currency": "SGD",
+        "householdSize": 3,
+        "annualHouseholdIncome": 9600000,
+        "dependants": 1,
+        "incomeBand": "upper",
+        "evidenceFileIds": [
+          "fil-aid-mt-hm-ethan"
+        ],
+        "assessedByStaffProfileId": "rp-hm-daniel-staff",
+        "assessedAt": "2026-09-08T07:30:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidEligibilityMatches": [
+      {
+        "id": "aid-mat-ls-accepted",
+        "tenantId": "ten-ls",
+        "applicationId": "aid-app-ls-approved",
+        "aiGenerated": true,
+        "suggestedProgrammeIds": [
+          "aid-prg-ls-need"
+        ],
+        "reasons": [
+          "Enrolled for the active academic year within the programme application window.",
+          "Submitted required documentation for a means-tested fee support programme."
+        ],
+        "createdAt": "2026-09-06T09:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-09-10T10:30:00Z"
+      },
+      {
+        "id": "aid-mat-rv-pending",
+        "tenantId": "ten-rv",
+        "applicationId": "aid-app-rv-submitted",
+        "aiGenerated": true,
+        "suggestedProgrammeIds": [
+          "aid-prg-rv-sports",
+          "aid-prg-rv-need"
+        ],
+        "reasons": [
+          "Enrolment period matches the open application window for both programmes.",
+          "Attendance record meets the 85 percent renewal threshold."
+        ],
+        "createdAt": "2026-09-21T09:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "aid-mat-nb-pending",
+        "tenantId": "ten-nb",
+        "applicationId": "aid-app-nb-under-review",
+        "aiGenerated": true,
+        "suggestedProgrammeIds": [
+          "aid-prg-nb-merit",
+          "aid-prg-nb-need"
+        ],
+        "reasons": [
+          "Academic record aligns with the merit award minimum GPA criterion.",
+          "Application was submitted within the published semester dates."
+        ],
+        "createdAt": "2026-09-16T14:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "aid-mat-ax-rejected",
+        "tenantId": "ten-ax",
+        "applicationId": "aid-app-ax-rejected",
+        "aiGenerated": true,
+        "suggestedProgrammeIds": [
+          "aid-prg-ax-category"
+        ],
+        "reasons": [
+          "Enrolled in an eligible coaching batch during the open window.",
+          "Attendance record meets the programme minimum requirement."
+        ],
+        "createdAt": "2026-09-09T10:00:00Z",
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-09-15T11:00:00Z"
+      },
+      {
+        "id": "aid-mat-hm-accepted",
+        "tenantId": "ten-hm",
+        "applicationId": "aid-app-hm-approved-active",
+        "aiGenerated": true,
+        "suggestedProgrammeIds": [
+          "aid-prg-hm-other"
+        ],
+        "reasons": [
+          "Enrolled learner applying within the annual stipend window.",
+          "Application includes required supporting documents."
+        ],
+        "createdAt": "2026-09-05T08:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-09-10T09:00:00Z"
+      }
+    ],
+    "aidAwards": [
+      {
+        "id": "aid-awd-ls-active",
+        "tenantId": "ten-ls",
+        "programmeId": "aid-prg-ls-need",
+        "applicationId": "aid-app-ls-approved",
+        "learnerId": "lrn-ls-kavya",
+        "academicYearId": "cal-ls-2026",
+        "currency": "INR",
+        "amount": 300000,
+        "status": "active",
+        "offeredByStaffProfileId": "rp-ls-priya-staff",
+        "offeredAt": "2026-09-14T09:00:00Z",
+        "respondedAt": "2026-09-16T10:00:00Z",
+        "awardLetterFileId": "fil-aid-awd-ls-active",
+        "endReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-rv-suspended",
+        "tenantId": "ten-rv",
+        "programmeId": "aid-prg-rv-sports",
+        "applicationId": "aid-app-rv-approved-suspended",
+        "learnerId": "lrn-rv-oliver",
+        "academicYearId": "cal-rv-2026",
+        "currency": "GBP",
+        "amount": 80000,
+        "status": "suspended",
+        "offeredByStaffProfileId": "rp-rv-helen-staff",
+        "offeredAt": "2026-09-15T10:00:00Z",
+        "respondedAt": "2026-09-17T11:00:00Z",
+        "awardLetterFileId": "fil-aid-awd-rv-suspended",
+        "endReason": "Suspended pending attendance review by the aid committee.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-rv-offered",
+        "tenantId": "ten-rv",
+        "programmeId": "aid-prg-rv-need",
+        "applicationId": "aid-app-rv-approved-offered",
+        "learnerId": "lrn-rv-mia",
+        "academicYearId": "cal-rv-2026",
+        "currency": "GBP",
+        "amount": 90000,
+        "status": "offered",
+        "offeredByStaffProfileId": "rp-rv-helen-staff",
+        "offeredAt": "2026-09-20T09:00:00Z",
+        "respondedAt": null,
+        "awardLetterFileId": null,
+        "endReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-nb-accepted",
+        "tenantId": "ten-nb",
+        "programmeId": "aid-prg-nb-merit",
+        "applicationId": "aid-app-nb-approved-accepted",
+        "learnerId": "lrn-nb-jordan",
+        "academicYearId": "cal-nb-2026",
+        "currency": "USD",
+        "amount": 200000,
+        "status": "accepted",
+        "offeredByStaffProfileId": "rp-nb-robert-staff",
+        "offeredAt": "2026-09-12T14:00:00Z",
+        "respondedAt": "2026-09-15T16:00:00Z",
+        "awardLetterFileId": "fil-aid-awd-nb-accepted",
+        "endReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-nb-declined",
+        "tenantId": "ten-nb",
+        "programmeId": "aid-prg-nb-need",
+        "applicationId": "aid-app-nb-approved-declined",
+        "learnerId": "lrn-nb-sofia",
+        "academicYearId": "cal-nb-2026",
+        "currency": "USD",
+        "amount": 150000,
+        "status": "declined",
+        "offeredByStaffProfileId": "rp-nb-robert-staff",
+        "offeredAt": "2026-09-14T14:00:00Z",
+        "respondedAt": "2026-09-18T13:00:00Z",
+        "awardLetterFileId": null,
+        "endReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-ax-ended",
+        "tenantId": "ten-ax",
+        "programmeId": "aid-prg-ax-category",
+        "applicationId": "aid-app-ax-approved-ended",
+        "learnerId": "lrn-ax-vijay",
+        "academicYearId": "cal-ax-2026",
+        "currency": "INR",
+        "amount": 250000,
+        "status": "ended",
+        "offeredByStaffProfileId": "rp-ax-karthik-staff",
+        "offeredAt": "2026-09-13T09:00:00Z",
+        "respondedAt": "2026-09-15T11:00:00Z",
+        "awardLetterFileId": "fil-aid-awd-ax-ended",
+        "endReason": "Batch term completed and full grant disbursed.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-awd-hm-active",
+        "tenantId": "ten-hm",
+        "programmeId": "aid-prg-hm-other",
+        "applicationId": "aid-app-hm-approved-active",
+        "learnerId": "lrn-hm-ethan",
+        "academicYearId": "cal-hm-2026",
+        "currency": "SGD",
+        "amount": 60000,
+        "status": "active",
+        "offeredByStaffProfileId": "rp-hm-weiling-staff",
+        "offeredAt": "2026-09-14T07:00:00Z",
+        "respondedAt": "2026-09-16T08:30:00Z",
+        "awardLetterFileId": "fil-aid-awd-hm-active",
+        "endReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidRenewalChecks": [
+      {
+        "id": "aid-ren-ls-met",
+        "tenantId": "ten-ls",
+        "awardId": "aid-awd-ls-active",
+        "academicYearId": "cal-ls-2026",
+        "gpa": null,
+        "attendancePercent": 92,
+        "result": "met",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-11-10T10:00:00Z",
+        "note": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-ren-rv-not-met",
+        "tenantId": "ten-rv",
+        "awardId": "aid-awd-rv-suspended",
+        "academicYearId": "cal-rv-2026",
+        "gpa": null,
+        "attendancePercent": 72,
+        "result": "not_met",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-11-12T14:00:00Z",
+        "note": "Attendance fell below the programme renewal threshold; referred for committee review.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-ren-nb-pending",
+        "tenantId": "ten-nb",
+        "awardId": "aid-awd-nb-accepted",
+        "academicYearId": "cal-nb-2026",
+        "gpa": 3.8,
+        "attendancePercent": 94,
+        "result": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "note": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-ren-ax-waived",
+        "tenantId": "ten-ax",
+        "awardId": "aid-awd-ax-ended",
+        "academicYearId": "cal-ax-2026",
+        "gpa": 7.25,
+        "attendancePercent": 88,
+        "result": "waived",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-11-14T11:30:00Z",
+        "note": "One-term renewal waiver approved following documented medical absence.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-ren-hm-met",
+        "tenantId": "ten-hm",
+        "awardId": "aid-awd-hm-active",
+        "academicYearId": "cal-hm-2026",
+        "gpa": null,
+        "attendancePercent": 95,
+        "result": "met",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-11-16T08:00:00Z",
+        "note": "Attendance criteria met for the current term.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidDisbursements": [
+      {
+        "id": "aid-dsb-ls-fee-credit",
+        "tenantId": "ten-ls",
+        "awardId": "aid-awd-ls-active",
+        "currency": "INR",
+        "amount": 300000,
+        "method": "fee_credit",
+        "feeInvoiceId": "inv-ls-1",
+        "status": "posted",
+        "scheduledOn": "2026-10-01",
+        "postedAt": "2026-10-01T10:00:00Z",
+        "reversalReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-dsb-rv-fee-credit-reversed",
+        "tenantId": "ten-rv",
+        "awardId": "aid-awd-rv-suspended",
+        "currency": "GBP",
+        "amount": 80000,
+        "method": "fee_credit",
+        "feeInvoiceId": "inv-rv-1",
+        "status": "reversed",
+        "scheduledOn": "2026-10-05",
+        "postedAt": "2026-10-05T11:00:00Z",
+        "reversalReason": "Reversed while the award is suspended for attendance review.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-dsb-nb-fee-credit-scheduled",
+        "tenantId": "ten-nb",
+        "awardId": "aid-awd-nb-accepted",
+        "currency": "USD",
+        "amount": 200000,
+        "method": "fee_credit",
+        "feeInvoiceId": "inv-nb-1",
+        "status": "scheduled",
+        "scheduledOn": "2026-11-20",
+        "postedAt": null,
+        "reversalReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-dsb-ax-bank-transfer",
+        "tenantId": "ten-ax",
+        "awardId": "aid-awd-ax-ended",
+        "currency": "INR",
+        "amount": 250000,
+        "method": "bank_transfer",
+        "feeInvoiceId": null,
+        "status": "posted",
+        "scheduledOn": "2026-10-10",
+        "postedAt": "2026-10-10T09:30:00Z",
+        "reversalReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-dsb-hm-cheque",
+        "tenantId": "ten-hm",
+        "awardId": "aid-awd-hm-active",
+        "currency": "SGD",
+        "amount": 60000,
+        "method": "cheque",
+        "feeInvoiceId": null,
+        "status": "posted",
+        "scheduledOn": "2026-10-15",
+        "postedAt": "2026-10-15T08:00:00Z",
+        "reversalReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "aidSponsorReports": [
+      {
+        "id": "aid-rep-ls-shared",
+        "tenantId": "ten-ls",
+        "sponsorId": "aid-spn-ls-ngo",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-11-30",
+        "currency": "INR",
+        "awardCount": 1,
+        "disbursedAmount": 300000,
+        "status": "shared",
+        "fileId": "fil-aid-rep-ls-shared",
+        "sharedByStaffProfileId": "rp-ls-priya-staff",
+        "sharedAt": "2026-12-01T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-rep-rv-draft",
+        "tenantId": "ten-rv",
+        "sponsorId": "aid-spn-rv-gov",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-11-30",
+        "currency": "GBP",
+        "awardCount": 1,
+        "disbursedAmount": 0,
+        "status": "draft",
+        "fileId": null,
+        "sharedByStaffProfileId": null,
+        "sharedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-rep-nb-draft",
+        "tenantId": "ten-nb",
+        "sponsorId": "aid-spn-nb-donor",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-11-30",
+        "currency": "USD",
+        "awardCount": 1,
+        "disbursedAmount": 0,
+        "status": "draft",
+        "fileId": null,
+        "sharedByStaffProfileId": null,
+        "sharedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-rep-ax-shared",
+        "tenantId": "ten-ax",
+        "sponsorId": "aid-spn-ax-csr",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-11-30",
+        "currency": "INR",
+        "awardCount": 1,
+        "disbursedAmount": 250000,
+        "status": "shared",
+        "fileId": "fil-aid-rep-ax-shared",
+        "sharedByStaffProfileId": "rp-ax-karthik-staff",
+        "sharedAt": "2026-12-02T11:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "aid-rep-hm-shared",
+        "tenantId": "ten-hm",
+        "sponsorId": "aid-spn-hm-inst",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-11-30",
+        "currency": "SGD",
+        "awardCount": 1,
+        "disbursedAmount": 60000,
+        "status": "shared",
+        "fileId": "fil-aid-rep-hm-shared",
+        "sharedByStaffProfileId": "rp-hm-weiling-staff",
+        "sharedAt": "2026-12-03T09:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "statutoryReturnPacks": [
+      {
+        "id": "srp-in-ey",
+        "code": "IN-ICDS-EY-2026",
+        "countryCode": "IN",
+        "name": "Early Childhood Centre Annual Return (Demo)",
+        "authority": "Ministry of Women and Child Development (Demo)",
+        "version": 1,
+        "effectiveFrom": "2026-04-01",
+        "effectiveTo": "2027-03-31",
+        "institutionTypes": [
+          "ey"
+        ],
+        "fields": [
+          {
+            "key": "centre_registration_code",
+            "label": "Centre registration code",
+            "required": true,
+            "sourceModule": "M01"
+          },
+          {
+            "key": "enrolled_learner_count",
+            "label": "Enrolled learner count",
+            "required": true,
+            "sourceModule": "M13"
+          },
+          {
+            "key": "learner_admission_date",
+            "label": "Learner admission date",
+            "required": true,
+            "sourceModule": "M13"
+          },
+          {
+            "key": "educator_qualification_code",
+            "label": "Educator qualification code",
+            "required": true,
+            "sourceModule": "M47"
+          },
+          {
+            "key": "early_years_group_ratio",
+            "label": "Educator to learner group ratio",
+            "required": false,
+            "sourceModule": "M12"
+          }
+        ],
+        "source": "Demo pack modelled on India early childhood centre reporting fields",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "srp-gb-k12",
+        "code": "GB-DFE-CENSUS-2026",
+        "countryCode": "GB",
+        "name": "Autumn School Census Return (Demo)",
+        "authority": "Department for Education (Demo)",
+        "version": 2,
+        "effectiveFrom": "2026-09-01",
+        "effectiveTo": "2027-07-31",
+        "institutionTypes": [
+          "k12",
+          "grp"
+        ],
+        "fields": [
+          {
+            "key": "school_urn",
+            "label": "Unique reference number",
+            "required": true,
+            "sourceModule": "M01"
+          },
+          {
+            "key": "pupil_enrolment_status",
+            "label": "Pupil enrolment status",
+            "required": true,
+            "sourceModule": "M13"
+          },
+          {
+            "key": "subject_course_code",
+            "label": "Subject course code",
+            "required": true,
+            "sourceModule": "M30"
+          },
+          {
+            "key": "staff_contract_type",
+            "label": "Staff contract type",
+            "required": true,
+            "sourceModule": "M47"
+          },
+          {
+            "key": "attendance_term_sessions",
+            "label": "Term attendance sessions",
+            "required": false,
+            "sourceModule": "M17"
+          }
+        ],
+        "source": "Demo pack modelled on England school census reporting specification",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "srp-us-he",
+        "code": "US-IPEDS-FALL-2026",
+        "countryCode": "US",
+        "name": "Higher Education Fall Enrolment Return (Demo)",
+        "authority": "National Center for Education Statistics (Demo)",
+        "version": 1,
+        "effectiveFrom": "2026-08-01",
+        "effectiveTo": null,
+        "institutionTypes": [
+          "he"
+        ],
+        "fields": [
+          {
+            "key": "institution_opeid",
+            "label": "Institution reporting identifier",
+            "required": true,
+            "sourceModule": "M01"
+          },
+          {
+            "key": "student_level_code",
+            "label": "Student academic level code",
+            "required": true,
+            "sourceModule": "M13"
+          },
+          {
+            "key": "course_credit_hours",
+            "label": "Course credit hours",
+            "required": true,
+            "sourceModule": "M30"
+          },
+          {
+            "key": "faculty_appointment_status",
+            "label": "Faculty appointment status",
+            "required": true,
+            "sourceModule": "M47"
+          },
+          {
+            "key": "degree_program_cip",
+            "label": "Degree program classification code",
+            "required": false,
+            "sourceModule": "M12"
+          }
+        ],
+        "source": "Demo pack modelled on US higher education fall enrolment survey",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "srp-in-tp",
+        "code": "IN-COACHING-REG-2026",
+        "countryCode": "IN",
+        "name": "Coaching Centre Compliance Return (Demo)",
+        "authority": "State Education Directorate (Demo)",
+        "version": 1,
+        "effectiveFrom": "2026-04-01",
+        "effectiveTo": "2027-06-30",
+        "institutionTypes": [
+          "tp"
+        ],
+        "fields": [
+          {
+            "key": "registration_certificate_no",
+            "label": "Registration certificate number",
+            "required": true,
+            "sourceModule": "M01"
+          },
+          {
+            "key": "batch_capacity_limit",
+            "label": "Batch capacity limit",
+            "required": true,
+            "sourceModule": "M12"
+          },
+          {
+            "key": "faculty_employment_status",
+            "label": "Faculty employment status",
+            "required": true,
+            "sourceModule": "M47"
+          },
+          {
+            "key": "course_syllabus_code",
+            "label": "Course syllabus code",
+            "required": true,
+            "sourceModule": "M30"
+          },
+          {
+            "key": "learner_age_band",
+            "label": "Learner age band confirmation",
+            "required": true,
+            "sourceModule": "M13"
+          }
+        ],
+        "source": "Demo pack modelled on India coaching centre registration guidelines",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": "srp-sg-sk",
+        "code": "SG-CPE-SKILLS-2026",
+        "countryCode": "SG",
+        "name": "Private Academy Annual Return (Demo)",
+        "authority": "SkillsFuture Singapore (Demo)",
+        "version": 1,
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2026-12-31",
+        "institutionTypes": [
+          "sk"
+        ],
+        "fields": [
+          {
+            "key": "academy_uen_code",
+            "label": "Registered entity code",
+            "required": true,
+            "sourceModule": "M01"
+          },
+          {
+            "key": "enrolled_learner_roster",
+            "label": "Enrolled learner roster",
+            "required": true,
+            "sourceModule": "M13"
+          },
+          {
+            "key": "instructor_deployment_status",
+            "label": "Instructor deployment status",
+            "required": true,
+            "sourceModule": "M47"
+          },
+          {
+            "key": "course_module_hours",
+            "label": "Course module hours",
+            "required": true,
+            "sourceModule": "M30"
+          },
+          {
+            "key": "calendar_session_count",
+            "label": "Annual calendar session count",
+            "required": false,
+            "sourceModule": "M01"
+          }
+        ],
+        "source": "Demo pack modelled on Singapore private education annual reporting",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z"
+      }
+    ],
+    "statutoryReturnRuns": [
+      {
+        "id": "srr-ls-t1-accepted",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "packId": "srp-in-ey",
+        "periodLabel": "2026-27 Term 1",
+        "status": "accepted",
+        "preparedByStaffProfileId": "rp-ls-arjun-staff",
+        "errorCount": 0,
+        "warningCount": 0,
+        "outputFileId": "fil-srr-ls-t1",
+        "submittedByStaffProfileId": "rp-ls-priya-staff",
+        "submittedAt": "2026-10-05T09:00:00Z",
+        "authorityReference": "ICDS-KA-2026-0142",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-ls-t2-draft",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "packId": "srp-in-ey",
+        "periodLabel": "2026-27 Term 2",
+        "status": "draft",
+        "preparedByStaffProfileId": "rp-ls-priya-staff",
+        "errorCount": 0,
+        "warningCount": 0,
+        "outputFileId": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "authorityReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-rv-aut-fixes",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "packId": "srp-gb-k12",
+        "periodLabel": "Autumn 2026",
+        "status": "needs_fixes",
+        "preparedByStaffProfileId": "rp-rv-tom-staff",
+        "errorCount": 2,
+        "warningCount": 1,
+        "outputFileId": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "authorityReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-rv-aut-ready",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "packId": "srp-gb-k12",
+        "periodLabel": "Autumn 2026 (North)",
+        "status": "ready",
+        "preparedByStaffProfileId": "rp-rv-amira-staff",
+        "errorCount": 0,
+        "warningCount": 1,
+        "outputFileId": "fil-srr-rv-aut-ready",
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "authorityReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-nb-fall-submitted",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "packId": "srp-us-he",
+        "periodLabel": "Fall 2026",
+        "status": "submitted",
+        "preparedByStaffProfileId": "rp-nb-elena-staff",
+        "errorCount": 0,
+        "warningCount": 0,
+        "outputFileId": "fil-srr-nb-fall",
+        "submittedByStaffProfileId": "rp-nb-robert-staff",
+        "submittedAt": "2026-10-20T15:00:00Z",
+        "authorityReference": "IPEDS-NY-2026-8810",
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-ax-b1-validating",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "packId": "srp-in-tp",
+        "periodLabel": "2026-27 Batch 1",
+        "status": "validating",
+        "preparedByStaffProfileId": "rp-ax-meena-staff",
+        "errorCount": 0,
+        "warningCount": 1,
+        "outputFileId": null,
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "authorityReference": null,
+        "rejectionNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "srr-hm-annual-rejected",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "packId": "srp-sg-sk",
+        "periodLabel": "2026 Annual",
+        "status": "rejected",
+        "preparedByStaffProfileId": "rp-hm-daniel-staff",
+        "errorCount": 1,
+        "warningCount": 0,
+        "outputFileId": "fil-srr-hm-annual",
+        "submittedByStaffProfileId": "rp-hm-weiling-staff",
+        "submittedAt": "2026-11-04T08:30:00Z",
+        "authorityReference": "SSG-2026-0419",
+        "rejectionNote": "Instructor deployment count does not match the active roster at cutoff.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "statutoryReturnIssues": [
+      {
+        "id": "sri-ls-learner",
+        "tenantId": "ten-ls",
+        "runId": "srr-ls-t1-accepted",
+        "severity": "error",
+        "kind": "missing",
+        "fieldKey": "learner_admission_date",
+        "recordRef": {
+          "entity": "learner",
+          "id": "lrn-ls-kavya"
+        },
+        "message": "Field learner_admission_date was missing on the referenced learner record.",
+        "resolvedByStaffProfileId": "rp-ls-priya-staff",
+        "resolvedAt": "2026-10-03T10:30:00Z",
+        "createdAt": "2026-10-02T09:00:00Z"
+      },
+      {
+        "id": "sri-rv-learner",
+        "tenantId": "ten-rv",
+        "runId": "srr-rv-aut-fixes",
+        "severity": "error",
+        "kind": "missing",
+        "fieldKey": "pupil_enrolment_status",
+        "recordRef": {
+          "entity": "learner",
+          "id": "lrn-rv-oliver"
+        },
+        "message": "Field pupil_enrolment_status is required for the autumn census return.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-10-08T09:15:00Z"
+      },
+      {
+        "id": "sri-rv-staff",
+        "tenantId": "ten-rv",
+        "runId": "srr-rv-aut-fixes",
+        "severity": "error",
+        "kind": "invalid",
+        "fieldKey": "staff_contract_type",
+        "recordRef": {
+          "entity": "staff",
+          "id": "rp-rv-amira-staff"
+        },
+        "message": "Field staff_contract_type does not match an allowed authority code.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-10-08T09:20:00Z"
+      },
+      {
+        "id": "sri-rv-course",
+        "tenantId": "ten-rv",
+        "runId": "srr-rv-aut-fixes",
+        "severity": "warning",
+        "kind": "inconsistent",
+        "fieldKey": "subject_course_code",
+        "recordRef": {
+          "entity": "course",
+          "id": "csp-rv-y5-math"
+        },
+        "message": "Field subject_course_code differs from the prior term timetable code.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-10-08T09:25:00Z"
+      },
+      {
+        "id": "sri-rv-ready-warning",
+        "tenantId": "ten-rv",
+        "runId": "srr-rv-aut-ready",
+        "severity": "warning",
+        "kind": "missing",
+        "fieldKey": "attendance_term_sessions",
+        "recordRef": null,
+        "message": "Optional field attendance_term_sessions is blank for the current period.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-10-09T11:00:00Z"
+      },
+      {
+        "id": "sri-nb-institution",
+        "tenantId": "ten-nb",
+        "runId": "srr-nb-fall-submitted",
+        "severity": "warning",
+        "kind": "inconsistent",
+        "fieldKey": "institution_opeid",
+        "recordRef": {
+          "entity": "institution",
+          "id": "ins-nb"
+        },
+        "message": "Field institution_opeid required confirmation against the reporting register.",
+        "resolvedByStaffProfileId": "rp-nb-robert-staff",
+        "resolvedAt": "2026-10-18T14:00:00Z",
+        "createdAt": "2026-10-17T10:00:00Z"
+      },
+      {
+        "id": "sri-ax-other",
+        "tenantId": "ten-ax",
+        "runId": "srr-ax-b1-validating",
+        "severity": "warning",
+        "kind": "inconsistent",
+        "fieldKey": "batch_capacity_limit",
+        "recordRef": {
+          "entity": "other",
+          "id": "clg-ax-foundation"
+        },
+        "message": "Field batch_capacity_limit is near the regional guideline threshold.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-10-14T08:00:00Z"
+      },
+      {
+        "id": "sri-hm-staff",
+        "tenantId": "ten-hm",
+        "runId": "srr-hm-annual-rejected",
+        "severity": "error",
+        "kind": "inconsistent",
+        "fieldKey": "instructor_deployment_status",
+        "recordRef": {
+          "entity": "staff",
+          "id": "rp-hm-priya-staff"
+        },
+        "message": "Field instructor_deployment_status conflicts with the reporting cutoff roster.",
+        "resolvedByStaffProfileId": null,
+        "resolvedAt": null,
+        "createdAt": "2026-11-05T09:00:00Z"
+      }
+    ],
+    "archiveRecords": [
+      {
+        "id": "arc-ls-return",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "kind": "statutory_return",
+        "title": "Early Childhood Annual Return 2026-27 Term 1",
+        "subject": {
+          "entity": "institution",
+          "id": "ins-ls"
+        },
+        "sourceModule": "M88",
+        "currentVersion": 1,
+        "retentionState": "archived",
+        "retainUntil": "2027-03-31",
+        "legalHold": false,
+        "legalHoldNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-ls-register",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "kind": "register",
+        "title": "Seedlings Attendance Register 2026-27 Term 1",
+        "subject": {
+          "entity": "other",
+          "id": "clg-ls-seedlings"
+        },
+        "sourceModule": "M17",
+        "currentVersion": 2,
+        "retentionState": "active",
+        "retainUntil": null,
+        "legalHold": false,
+        "legalHoldNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-rv-transcript",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "transcript",
+        "title": "Academic Transcript 2026-27 Autumn",
+        "subject": {
+          "entity": "learner",
+          "id": "lrn-rv-oliver"
+        },
+        "sourceModule": "M21",
+        "currentVersion": 3,
+        "retentionState": "archived",
+        "retainUntil": null,
+        "legalHold": true,
+        "legalHoldNote": "Preserved pending external examination board review.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-rv-minutes",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "kind": "minutes",
+        "title": "Governing Committee Autumn Minutes 2026",
+        "subject": null,
+        "sourceModule": "M90",
+        "currentVersion": 1,
+        "retentionState": "archived",
+        "retainUntil": "2027-07-21",
+        "legalHold": false,
+        "legalHoldNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-nb-certificate",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "kind": "certificate",
+        "title": "Course Completion Certificate CS101 Fall 2026",
+        "subject": {
+          "entity": "course",
+          "id": "csp-nb-cs101"
+        },
+        "sourceModule": "M45",
+        "currentVersion": 2,
+        "retentionState": "active",
+        "retainUntil": null,
+        "legalHold": false,
+        "legalHoldNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-ax-staff",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "kind": "staff_record",
+        "title": "Faculty Employment Verification Dossier 2026-27",
+        "subject": {
+          "entity": "staff",
+          "id": "rp-ax-suresh-staff"
+        },
+        "sourceModule": "M47",
+        "currentVersion": 1,
+        "retentionState": "archived",
+        "retainUntil": "2027-06-30",
+        "legalHold": true,
+        "legalHoldNote": "Retained during contract notice settlement period.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "arc-hm-other",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "kind": "other",
+        "title": "Temporary Workshop Intake Pack 2026",
+        "subject": {
+          "entity": "learner",
+          "id": "lrn-hm-ethan"
+        },
+        "sourceModule": "M15",
+        "currentVersion": 1,
+        "retentionState": "crypto_shredded",
+        "retainUntil": "2026-10-31",
+        "legalHold": false,
+        "legalHoldNote": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "archiveRecordVersions": [
+      {
+        "id": "arv-ls-return-1",
+        "tenantId": "ten-ls",
+        "recordId": "arc-ls-return",
+        "version": 1,
+        "fileId": "fil-arc-ls-return-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "sizeBytes": 48200,
+        "mediaType": "application/zip",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-ls-priya-staff",
+        "createdAt": "2026-10-05T09:10:00Z"
+      },
+      {
+        "id": "arv-ls-register-1",
+        "tenantId": "ten-ls",
+        "recordId": "arc-ls-register",
+        "version": 1,
+        "fileId": "fil-arc-ls-register-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+        "sizeBytes": 12400,
+        "mediaType": "text/csv",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-09-30T11:00:00Z"
+      },
+      {
+        "id": "arv-ls-register-2",
+        "tenantId": "ten-ls",
+        "recordId": "arc-ls-register",
+        "version": 2,
+        "fileId": "fil-arc-ls-register-2",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+        "sizeBytes": 12480,
+        "mediaType": "text/csv",
+        "reason": "correction",
+        "correctionNote": "Corrected term total column after late mark reconciliation.",
+        "supersedesVersion": 1,
+        "recordedByStaffProfileId": "rp-ls-priya-staff",
+        "createdAt": "2026-10-02T10:15:00Z"
+      },
+      {
+        "id": "arv-rv-transcript-1",
+        "tenantId": "ten-rv",
+        "recordId": "arc-rv-transcript",
+        "version": 1,
+        "fileId": "fil-arc-rv-transcript-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+        "sizeBytes": 84500,
+        "mediaType": "application/pdf",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-10-10T09:00:00Z"
+      },
+      {
+        "id": "arv-rv-transcript-2",
+        "tenantId": "ten-rv",
+        "recordId": "arc-rv-transcript",
+        "version": 2,
+        "fileId": "fil-arc-rv-transcript-2",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+        "sizeBytes": 85120,
+        "mediaType": "application/pdf",
+        "reason": "correction",
+        "correctionNote": "Updated mathematics grade code following moderation review.",
+        "supersedesVersion": 1,
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-10-14T14:20:00Z"
+      },
+      {
+        "id": "arv-rv-transcript-3",
+        "tenantId": "ten-rv",
+        "recordId": "arc-rv-transcript",
+        "version": 3,
+        "fileId": "fil-arc-rv-transcript-3",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+        "sizeBytes": 86040,
+        "mediaType": "application/pdf",
+        "reason": "reissue",
+        "correctionNote": "Reissued sealed copy with updated institution seal.",
+        "supersedesVersion": 2,
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-10-18T16:00:00Z"
+      },
+      {
+        "id": "arv-rv-minutes-1",
+        "tenantId": "ten-rv",
+        "recordId": "arc-rv-minutes",
+        "version": 1,
+        "fileId": "fil-arc-rv-minutes-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+        "sizeBytes": 62300,
+        "mediaType": "application/pdf",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-10-22T15:30:00Z"
+      },
+      {
+        "id": "arv-nb-certificate-1",
+        "tenantId": "ten-nb",
+        "recordId": "arc-nb-certificate",
+        "version": 1,
+        "fileId": "fil-arc-nb-certificate-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000008",
+        "sizeBytes": 91200,
+        "mediaType": "application/pdf",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-10-12T13:00:00Z"
+      },
+      {
+        "id": "arv-nb-certificate-2",
+        "tenantId": "ten-nb",
+        "recordId": "arc-nb-certificate",
+        "version": 2,
+        "fileId": "fil-arc-nb-certificate-2",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000009",
+        "sizeBytes": 92450,
+        "mediaType": "application/pdf",
+        "reason": "reissue",
+        "correctionNote": "Reissued after accreditation template update.",
+        "supersedesVersion": 1,
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-10-21T16:45:00Z"
+      },
+      {
+        "id": "arv-ax-staff-1",
+        "tenantId": "ten-ax",
+        "recordId": "arc-ax-staff",
+        "version": 1,
+        "fileId": "fil-arc-ax-staff-1",
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000a",
+        "sizeBytes": 54800,
+        "mediaType": "application/pdf",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-10-15T07:30:00Z"
+      },
+      {
+        "id": "arv-hm-other-1",
+        "tenantId": "ten-hm",
+        "recordId": "arc-hm-other",
+        "version": 1,
+        "fileId": "fil-arc-hm-other-1",
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+        "sizeBytes": 31600,
+        "mediaType": "application/pdf",
+        "reason": "initial",
+        "correctionNote": null,
+        "supersedesVersion": null,
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-09-15T06:00:00Z"
+      }
+    ],
+    "governanceBodies": [
+      {
+        "id": "gov-body-ls-board",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "name": "Little Steps Governing Board",
+        "kind": "governing_board",
+        "parentBodyId": null,
+        "members": [
+          {
+            "staffProfileId": "rp-ls-priya-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-ls-arjun-staff",
+            "role": "secretary"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-body-rv-board",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "name": "Riverside Group Governing Board",
+        "kind": "governing_board",
+        "parentBodyId": null,
+        "members": [
+          {
+            "staffProfileId": "rp-rv-helen-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-rv-tom-staff",
+            "role": "secretary"
+          },
+          {
+            "staffProfileId": "rp-rv-amira-staff",
+            "role": "member"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-body-rv-safeguarding-sub",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "name": "Safeguarding and Compliance Sub-Committee",
+        "kind": "sub_committee",
+        "parentBodyId": "gov-body-rv-board",
+        "members": [
+          {
+            "staffProfileId": "rp-rv-amira-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-rv-helen-staff",
+            "role": "member"
+          },
+          {
+            "staffProfileId": "rp-rv-tom-staff",
+            "role": "observer"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-body-nb-senate",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "name": "Academic Senate",
+        "kind": "academic_senate",
+        "parentBodyId": null,
+        "members": [
+          {
+            "staffProfileId": "rp-nb-robert-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-nb-elena-staff",
+            "role": "secretary"
+          },
+          {
+            "staffProfileId": "rp-nb-marcus-staff",
+            "role": "member"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-body-ax-committee",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "name": "Academic Quality Committee",
+        "kind": "committee",
+        "parentBodyId": null,
+        "members": [
+          {
+            "staffProfileId": "rp-ax-karthik-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-ax-meena-staff",
+            "role": "secretary"
+          },
+          {
+            "staffProfileId": "rp-ax-suresh-staff",
+            "role": "observer"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-body-hm-board",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "name": "Academy Governance Committee",
+        "kind": "committee",
+        "parentBodyId": null,
+        "members": [
+          {
+            "staffProfileId": "rp-hm-weiling-staff",
+            "role": "chair"
+          },
+          {
+            "staffProfileId": "rp-hm-daniel-staff",
+            "role": "secretary"
+          },
+          {
+            "staffProfileId": "rp-hm-priya-staff",
+            "role": "member"
+          }
+        ],
+        "quorum": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "governanceMeetings": [
+      {
+        "id": "gov-mtg-ls-term2",
+        "tenantId": "ten-ls",
+        "bodyId": "gov-body-ls-board",
+        "title": "Term 2 Governing Board Meeting",
+        "startsAt": "2026-10-15T04:30:00Z",
+        "endsAt": "2026-10-15T06:00:00Z",
+        "location": "Indiranagar Centre Office",
+        "status": "held",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Safeguarding policy annual review",
+            "presenterStaffProfileId": "rp-ls-priya-staff",
+            "paperFileIds": [
+              "fil-gov-ls-paper-1"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Outdoor play equipment maintenance schedule",
+            "presenterStaffProfileId": "rp-ls-arjun-staff",
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": "fil-gov-ls-pack-1",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-rv-autumn",
+        "tenantId": "ten-rv",
+        "bodyId": "gov-body-rv-board",
+        "title": "Autumn Term Group Board Meeting",
+        "startsAt": "2026-10-08T09:00:00Z",
+        "endsAt": "2026-10-08T11:30:00Z",
+        "location": "North Campus Council Room",
+        "status": "held",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Approval of previous meeting minutes",
+            "presenterStaffProfileId": "rp-rv-helen-staff",
+            "paperFileIds": [
+              "fil-gov-rv-paper-1"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Group safeguarding policy adoption",
+            "presenterStaffProfileId": "rp-rv-amira-staff",
+            "paperFileIds": [
+              "fil-gov-rv-paper-2"
+            ]
+          },
+          {
+            "order": 3,
+            "title": "Spring term capital reserve allocation",
+            "presenterStaffProfileId": "rp-rv-tom-staff",
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": "fil-gov-rv-pack-1",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-rv-sub-spring",
+        "tenantId": "ten-rv",
+        "bodyId": "gov-body-rv-safeguarding-sub",
+        "title": "Spring Term Safeguarding Review",
+        "startsAt": "2027-01-14T10:00:00Z",
+        "endsAt": "2027-01-14T11:30:00Z",
+        "location": "South Campus Meeting Room",
+        "status": "scheduled",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Termly safeguarding policy acknowledgement audit",
+            "presenterStaffProfileId": "rp-rv-amira-staff",
+            "paperFileIds": [
+              "fil-gov-rv-paper-3"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Any other business",
+            "presenterStaffProfileId": null,
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": null,
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-nb-fall",
+        "tenantId": "ten-nb",
+        "bodyId": "gov-body-nb-senate",
+        "title": "Fall Semester Academic Senate",
+        "startsAt": "2026-10-12T14:00:00Z",
+        "endsAt": "2026-10-12T16:30:00Z",
+        "location": "Senate Chamber",
+        "status": "held",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Academic integrity policy revision",
+            "presenterStaffProfileId": "rp-nb-robert-staff",
+            "paperFileIds": [
+              "fil-gov-nb-paper-1"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Visiting transfer credit framework",
+            "presenterStaffProfileId": "rp-nb-elena-staff",
+            "paperFileIds": [
+              "fil-gov-nb-paper-2"
+            ]
+          }
+        ],
+        "packFileId": "fil-gov-nb-pack-1",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-nb-winter",
+        "tenantId": "ten-nb",
+        "bodyId": "gov-body-nb-senate",
+        "title": "Extraordinary Senate Session on Calendar Adjustment",
+        "startsAt": "2026-11-19T15:00:00Z",
+        "endsAt": "2026-11-19T16:30:00Z",
+        "location": null,
+        "status": "cancelled",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Proposed spring examination timetable revision",
+            "presenterStaffProfileId": "rp-nb-marcus-staff",
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": null,
+        "cancelReason": "Deferred to the regular spring semester senate meeting due to quorum.",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-ax-block1",
+        "tenantId": "ten-ax",
+        "bodyId": "gov-body-ax-committee",
+        "title": "Block 1 Academic Quality Review",
+        "startsAt": "2026-10-20T05:00:00Z",
+        "endsAt": "2026-10-20T06:30:00Z",
+        "location": "Chennai Academic Office",
+        "status": "held",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "IT and assessment data handling policy approval",
+            "presenterStaffProfileId": "rp-ax-karthik-staff",
+            "paperFileIds": [
+              "fil-gov-ax-paper-1"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Mock test schedule moderation",
+            "presenterStaffProfileId": "rp-ax-meena-staff",
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": "fil-gov-ax-pack-1",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-mtg-hm-midyear",
+        "tenantId": "ten-hm",
+        "bodyId": "gov-body-hm-board",
+        "title": "Mid-Year Governance Committee Meeting",
+        "startsAt": "2026-06-18T02:00:00Z",
+        "endsAt": "2026-06-18T03:30:00Z",
+        "location": "Studio Conference Room",
+        "status": "held",
+        "agenda": [
+          {
+            "order": 1,
+            "title": "Studio health and safety policy update",
+            "presenterStaffProfileId": "rp-hm-weiling-staff",
+            "paperFileIds": [
+              "fil-gov-hm-paper-1"
+            ]
+          },
+          {
+            "order": 2,
+            "title": "Instrument maintenance reserve proposal",
+            "presenterStaffProfileId": "rp-hm-daniel-staff",
+            "paperFileIds": []
+          }
+        ],
+        "packFileId": "fil-gov-hm-pack-1",
+        "cancelReason": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "governanceResolutions": [
+      {
+        "id": "gov-res-ls-safeguarding",
+        "tenantId": "ten-ls",
+        "meetingId": "gov-mtg-ls-term2",
+        "agendaOrder": 1,
+        "number": "LS-GB-2026/01",
+        "text": "Adopt version 2 of the Safeguarding and Early Years Protection Policy for 2026-27.",
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "abstentions": 0,
+        "outcome": "passed",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-rv-policy",
+        "tenantId": "ten-rv",
+        "meetingId": "gov-mtg-rv-autumn",
+        "agendaOrder": 2,
+        "number": "RV-GB-2026/01",
+        "text": "Approve version 2 of the Group Safeguarding Policy with annual acknowledgement.",
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "abstentions": 0,
+        "outcome": "passed",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-rv-reserve",
+        "tenantId": "ten-rv",
+        "meetingId": "gov-mtg-rv-autumn",
+        "agendaOrder": 3,
+        "number": "RV-GB-2026/02",
+        "text": "Defer the spring term capital reserve allocation pending updated campus estimates.",
+        "votesFor": 0,
+        "votesAgainst": 0,
+        "abstentions": 0,
+        "outcome": "deferred",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-nb-integrity",
+        "tenantId": "ten-nb",
+        "meetingId": "gov-mtg-nb-fall",
+        "agendaOrder": 1,
+        "number": "NB-SEN-2026/01",
+        "text": "Approve the Academic Integrity Policy for the 2026-27 academic year.",
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "abstentions": 0,
+        "outcome": "passed",
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-nb-transfer",
+        "tenantId": "ten-nb",
+        "meetingId": "gov-mtg-nb-fall",
+        "agendaOrder": 2,
+        "number": "NB-SEN-2026/02",
+        "text": "Reject the proposed reduction in minimum residence credits for visiting transfers.",
+        "votesFor": 1,
+        "votesAgainst": 2,
+        "abstentions": 0,
+        "outcome": "rejected",
+        "recordedByStaffProfileId": "rp-nb-elena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-ax-it-data",
+        "tenantId": "ten-ax",
+        "meetingId": "gov-mtg-ax-block1",
+        "agendaOrder": 1,
+        "number": "AX-AQC-2026/01",
+        "text": "Approve the IT and Assessment Data Handling Policy for Block 1 and Block 2 cohorts.",
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "abstentions": 0,
+        "outcome": "passed",
+        "recordedByStaffProfileId": "rp-ax-meena-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-res-hm-safety",
+        "tenantId": "ten-hm",
+        "meetingId": "gov-mtg-hm-midyear",
+        "agendaOrder": 1,
+        "number": "HM-GC-2026/01",
+        "text": "Approve version 2 of the Studio Health and Safety Policy effective June 2026.",
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "abstentions": 1,
+        "outcome": "passed",
+        "recordedByStaffProfileId": "rp-hm-daniel-staff",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "governanceMinutes": [
+      {
+        "id": "gov-min-ls-term2-v1",
+        "tenantId": "ten-ls",
+        "meetingId": "gov-mtg-ls-term2",
+        "version": 1,
+        "fileId": "fil-gov-ls-min-1",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-10-18T08:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-18T08:00:00Z"
+      },
+      {
+        "id": "gov-min-rv-autumn-v1",
+        "tenantId": "ten-rv",
+        "meetingId": "gov-mtg-rv-autumn",
+        "version": 1,
+        "fileId": "fil-gov-rv-min-1",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-10-12T10:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-12T10:00:00Z"
+      },
+      {
+        "id": "gov-min-rv-autumn-v2",
+        "tenantId": "ten-rv",
+        "meetingId": "gov-mtg-rv-autumn",
+        "version": 2,
+        "fileId": "fil-gov-rv-min-2",
+        "status": "draft",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-min-nb-fall-v1",
+        "tenantId": "ten-nb",
+        "meetingId": "gov-mtg-nb-fall",
+        "version": 1,
+        "fileId": "fil-gov-nb-min-1",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-10-15T16:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-15T16:00:00Z"
+      },
+      {
+        "id": "gov-min-ax-block1-v1",
+        "tenantId": "ten-ax",
+        "meetingId": "gov-mtg-ax-block1",
+        "version": 1,
+        "fileId": "fil-gov-ax-min-1",
+        "status": "draft",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "gov-min-hm-midyear-v1",
+        "tenantId": "ten-hm",
+        "meetingId": "gov-mtg-hm-midyear",
+        "version": 1,
+        "fileId": "fil-gov-hm-min-1",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-06-22T04:00:00Z",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "governanceMinutesAiSummaries": [
+      {
+        "id": "gov-sum-ls-term2",
+        "tenantId": "ten-ls",
+        "minutesId": "gov-min-ls-term2-v1",
+        "aiGenerated": true,
+        "summary": "Agenda item 1 passed resolution LS-GB-2026/01 adopting version 2 of the Safeguarding and Early Years Protection Policy. Agenda item 2 noted the outdoor play equipment inspection plan.",
+        "actionItems": [
+          {
+            "text": "Publish version 2 of the safeguarding policy for acknowledgement.",
+            "ownerStaffProfileId": "rp-ls-priya-staff",
+            "dueOn": "2026-10-25"
+          }
+        ],
+        "createdAt": "2026-10-16T06:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-10-17T06:30:00Z"
+      },
+      {
+        "id": "gov-sum-rv-autumn",
+        "tenantId": "ten-rv",
+        "minutesId": "gov-min-rv-autumn-v1",
+        "aiGenerated": true,
+        "summary": "Agenda item 1 confirmed prior minutes. Agenda item 2 passed resolution RV-GB-2026/01 on the Group Safeguarding Policy. Agenda item 3 recorded resolution RV-GB-2026/02 deferring the capital reserve allocation.",
+        "actionItems": [
+          {
+            "text": "Circulate updated campus estimates ahead of the next board meeting.",
+            "ownerStaffProfileId": "rp-rv-tom-staff",
+            "dueOn": "2026-11-15"
+          },
+          {
+            "text": "Track annual acknowledgement for the Group Safeguarding Policy.",
+            "ownerStaffProfileId": "rp-rv-amira-staff",
+            "dueOn": "2026-11-20"
+          }
+        ],
+        "createdAt": "2026-10-09T10:00:00Z",
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-10-11T11:00:00Z"
+      },
+      {
+        "id": "gov-sum-nb-fall",
+        "tenantId": "ten-nb",
+        "minutesId": "gov-min-nb-fall-v1",
+        "aiGenerated": true,
+        "summary": "Agenda item 1 passed resolution NB-SEN-2026/01 approving the Academic Integrity Policy. Agenda item 2 recorded resolution NB-SEN-2026/02 rejecting the visiting transfer credit reduction.",
+        "actionItems": [
+          {
+            "text": "Archive the rejected transfer credit proposal in senate records.",
+            "ownerStaffProfileId": "rp-nb-elena-staff",
+            "dueOn": "2026-11-01"
+          }
+        ],
+        "createdAt": "2026-10-13T15:00:00Z",
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-10-14T16:00:00Z"
+      },
+      {
+        "id": "gov-sum-ax-block1",
+        "tenantId": "ten-ax",
+        "minutesId": "gov-min-ax-block1-v1",
+        "aiGenerated": true,
+        "summary": "Agenda item 1 passed resolution AX-AQC-2026/01 approving the IT and Assessment Data Handling Policy. Agenda item 2 reviewed the Block 1 mock test moderation schedule.",
+        "actionItems": [
+          {
+            "text": "Circulate the approved IT and Assessment Data Handling Policy.",
+            "ownerStaffProfileId": "rp-ax-meena-staff",
+            "dueOn": "2026-11-05"
+          }
+        ],
+        "createdAt": "2026-10-21T06:00:00Z",
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "gov-sum-hm-midyear",
+        "tenantId": "ten-hm",
+        "minutesId": "gov-min-hm-midyear-v1",
+        "aiGenerated": true,
+        "summary": "Agenda item 1 passed resolution HM-GC-2026/01 approving version 2 of the Studio Health and Safety Policy. Agenda item 2 noted the instrument maintenance reserve proposal.",
+        "actionItems": [
+          {
+            "text": "Post the Studio Health and Safety Policy summary in practice rooms.",
+            "ownerStaffProfileId": "rp-hm-daniel-staff",
+            "dueOn": "2026-07-05"
+          }
+        ],
+        "createdAt": "2026-06-19T03:00:00Z",
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-06-21T03:30:00Z"
+      }
+    ],
+    "policies": [
+      {
+        "id": "pol-ls-safeguarding",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "code": "LS-SAFE-01",
+        "title": "Safeguarding and Early Years Protection Policy",
+        "category": "safeguarding",
+        "ownerStaffProfileId": "rp-ls-priya-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-rv-safeguarding",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "code": "RV-SAFE-01",
+        "title": "Group Safeguarding Policy",
+        "category": "safeguarding",
+        "ownerStaffProfileId": "rp-rv-helen-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-rv-finance",
+        "tenantId": "ten-rv",
+        "institutionId": null,
+        "code": "RV-FIN-01",
+        "title": "Financial Delegation and Reserves Policy",
+        "category": "finance",
+        "ownerStaffProfileId": "rp-rv-helen-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-nb-academic",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-ACAD-01",
+        "title": "Academic Integrity Policy",
+        "category": "academic",
+        "ownerStaffProfileId": "rp-nb-robert-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-nb-hr",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-HR-01",
+        "title": "Faculty Code of Conduct",
+        "category": "hr",
+        "ownerStaffProfileId": "rp-nb-robert-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-ax-it-data",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-IT-01",
+        "title": "IT and Assessment Data Handling Policy",
+        "category": "it_data",
+        "ownerStaffProfileId": "rp-ax-karthik-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-hm-health-safety",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-HS-01",
+        "title": "Studio Health and Safety Policy",
+        "category": "health_safety",
+        "ownerStaffProfileId": "rp-hm-weiling-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "pol-hm-other",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "code": "HM-OTH-01",
+        "title": "Instrument Loan and Practice Room Policy",
+        "category": "other",
+        "ownerStaffProfileId": "rp-hm-weiling-staff",
+        "reviewEveryMonths": 6,
+        "active": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "policyVersions": [
+      {
+        "id": "plv-ls-safe-v1",
+        "tenantId": "ten-ls",
+        "policyId": "pol-ls-safeguarding",
+        "version": 1,
+        "fileId": "fil-pol-ls-safe-v1",
+        "changeSummary": "Initial 2026-27 safeguarding baseline.",
+        "status": "superseded",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-06-05T06:00:00Z",
+        "approvingBodyId": "gov-body-ls-board",
+        "effectiveFrom": "2026-06-15",
+        "nextReviewOn": "2026-12-15",
+        "acknowledgementRequired": false,
+        "audiences": [],
+        "acknowledgeWithinDays": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "plv-ls-safe-v2",
+        "tenantId": "ten-ls",
+        "policyId": "pol-ls-safeguarding",
+        "version": 2,
+        "fileId": "fil-pol-ls-safe-v2",
+        "changeSummary": "Updated pickup verification guidance and guardian acknowledgement requirement.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "approvedAt": "2026-10-18T08:30:00Z",
+        "approvingBodyId": "gov-body-ls-board",
+        "effectiveFrom": "2026-10-20",
+        "nextReviewOn": "2027-03-20",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "guardians"
+        ],
+        "acknowledgeWithinDays": 14,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-18T08:30:00Z"
+      },
+      {
+        "id": "plv-rv-safe-v1",
+        "tenantId": "ten-rv",
+        "policyId": "pol-rv-safeguarding",
+        "version": 1,
+        "fileId": "fil-pol-rv-safe-v1",
+        "changeSummary": "Start-of-year group safeguarding baseline.",
+        "status": "superseded",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-09-02T09:00:00Z",
+        "approvingBodyId": "gov-body-rv-board",
+        "effectiveFrom": "2026-09-05",
+        "nextReviewOn": "2027-03-05",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "governors"
+        ],
+        "acknowledgeWithinDays": 14,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-09-02T09:00:00Z"
+      },
+      {
+        "id": "plv-rv-safe-v2",
+        "tenantId": "ten-rv",
+        "policyId": "pol-rv-safeguarding",
+        "version": 2,
+        "fileId": "fil-pol-rv-safe-v2",
+        "changeSummary": "Added annual governor and guardian acknowledgement schedule.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-10-12T10:30:00Z",
+        "approvingBodyId": "gov-body-rv-board",
+        "effectiveFrom": "2026-10-15",
+        "nextReviewOn": "2027-04-15",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "governors",
+          "guardians"
+        ],
+        "acknowledgeWithinDays": 14,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-12T10:30:00Z"
+      },
+      {
+        "id": "plv-rv-fin-v1",
+        "tenantId": "ten-rv",
+        "policyId": "pol-rv-finance",
+        "version": 1,
+        "fileId": "fil-pol-rv-fin-v1",
+        "changeSummary": "Draft approval thresholds for campus purchases.",
+        "status": "draft",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "approvingBodyId": null,
+        "effectiveFrom": null,
+        "nextReviewOn": null,
+        "acknowledgementRequired": false,
+        "audiences": [],
+        "acknowledgeWithinDays": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "plv-nb-acad-v1",
+        "tenantId": "ten-nb",
+        "policyId": "pol-nb-academic",
+        "version": 1,
+        "fileId": "fil-pol-nb-acad-v1",
+        "changeSummary": "Approved academic honesty guidelines for 2026-27.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-10-15T16:30:00Z",
+        "approvingBodyId": "gov-body-nb-senate",
+        "effectiveFrom": "2026-10-20",
+        "nextReviewOn": "2027-04-20",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "teaching_staff",
+          "learners"
+        ],
+        "acknowledgeWithinDays": 21,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-15T16:30:00Z"
+      },
+      {
+        "id": "plv-nb-acad-v2",
+        "tenantId": "ten-nb",
+        "policyId": "pol-nb-academic",
+        "version": 2,
+        "fileId": "fil-pol-nb-acad-v2",
+        "changeSummary": "Draft appendix on AI-assisted study disclosures for spring semester.",
+        "status": "draft",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "approvingBodyId": null,
+        "effectiveFrom": null,
+        "nextReviewOn": null,
+        "acknowledgementRequired": true,
+        "audiences": [
+          "teaching_staff",
+          "learners"
+        ],
+        "acknowledgeWithinDays": 21,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "plv-nb-hr-v1",
+        "tenantId": "ten-nb",
+        "policyId": "pol-nb-hr",
+        "version": 1,
+        "fileId": "fil-pol-nb-hr-v1",
+        "changeSummary": "Annual faculty conduct and disclosure standards.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-09-04T15:00:00Z",
+        "approvingBodyId": null,
+        "effectiveFrom": "2026-09-08",
+        "nextReviewOn": "2027-03-08",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "teaching_staff"
+        ],
+        "acknowledgeWithinDays": 30,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-09-04T15:00:00Z"
+      },
+      {
+        "id": "plv-ax-it-v1",
+        "tenantId": "ten-ax",
+        "policyId": "pol-ax-it-data",
+        "version": 1,
+        "fileId": "fil-pol-ax-it-v1",
+        "changeSummary": "Rules for mock test devices and learner records.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-ax-karthik-staff",
+        "approvedAt": "2026-10-22T06:00:00Z",
+        "approvingBodyId": "gov-body-ax-committee",
+        "effectiveFrom": "2026-10-25",
+        "nextReviewOn": "2027-04-25",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "learners"
+        ],
+        "acknowledgeWithinDays": 15,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-10-22T06:00:00Z"
+      },
+      {
+        "id": "plv-hm-hs-v1",
+        "tenantId": "ten-hm",
+        "policyId": "pol-hm-health-safety",
+        "version": 1,
+        "fileId": "fil-pol-hm-hs-v1",
+        "changeSummary": "Initial 2026 studio safety guidelines.",
+        "status": "superseded",
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-01-28T04:00:00Z",
+        "approvingBodyId": "gov-body-hm-board",
+        "effectiveFrom": "2026-02-01",
+        "nextReviewOn": "2026-08-01",
+        "acknowledgementRequired": false,
+        "audiences": [],
+        "acknowledgeWithinDays": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "plv-hm-hs-v2",
+        "tenantId": "ten-hm",
+        "policyId": "pol-hm-health-safety",
+        "version": 2,
+        "fileId": "fil-pol-hm-hs-v2",
+        "changeSummary": "Updated electrical inspection routine for practice rooms.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-06-22T04:30:00Z",
+        "approvingBodyId": "gov-body-hm-board",
+        "effectiveFrom": "2026-06-25",
+        "nextReviewOn": "2026-12-25",
+        "acknowledgementRequired": true,
+        "audiences": [
+          "all_staff",
+          "learners",
+          "guardians"
+        ],
+        "acknowledgeWithinDays": 14,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "plv-hm-other-v1",
+        "tenantId": "ten-hm",
+        "policyId": "pol-hm-other",
+        "version": 1,
+        "fileId": "fil-pol-hm-other-v1",
+        "changeSummary": "Guidelines for shared practice rooms and loans.",
+        "status": "approved",
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-03-10T04:00:00Z",
+        "approvingBodyId": null,
+        "effectiveFrom": "2026-03-15",
+        "nextReviewOn": "2026-09-15",
+        "acknowledgementRequired": false,
+        "audiences": [],
+        "acknowledgeWithinDays": null,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "policyAcknowledgements": [
+      {
+        "id": "pak-ls-staff-arjun",
+        "tenantId": "ten-ls",
+        "policyVersionId": "plv-ls-safe-v2",
+        "subject": {
+          "kind": "staff",
+          "id": "rp-ls-arjun-staff"
+        },
+        "acknowledgedAt": "2026-10-21T05:00:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000001",
+        "createdAt": "2026-10-21T05:00:00Z"
+      },
+      {
+        "id": "pak-ls-guardian-sunita",
+        "tenantId": "ten-ls",
+        "policyVersionId": "plv-ls-safe-v2",
+        "subject": {
+          "kind": "guardian",
+          "id": "rp-ls-sunita-guardian"
+        },
+        "acknowledgedAt": "2026-10-22T07:15:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000002",
+        "createdAt": "2026-10-22T07:15:00Z"
+      },
+      {
+        "id": "pak-rv-staff-tom",
+        "tenantId": "ten-rv",
+        "policyVersionId": "plv-rv-safe-v2",
+        "subject": {
+          "kind": "staff",
+          "id": "rp-rv-tom-staff"
+        },
+        "acknowledgedAt": "2026-10-16T08:30:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-10-16T08:30:00Z"
+      },
+      {
+        "id": "pak-rv-guardian-grace",
+        "tenantId": "ten-rv",
+        "policyVersionId": "plv-rv-safe-v2",
+        "subject": {
+          "kind": "guardian",
+          "id": "rp-rv-grace-guardian"
+        },
+        "acknowledgedAt": "2026-10-17T18:00:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000004",
+        "createdAt": "2026-10-17T18:00:00Z"
+      },
+      {
+        "id": "pak-nb-staff-elena",
+        "tenantId": "ten-nb",
+        "policyVersionId": "plv-nb-acad-v1",
+        "subject": {
+          "kind": "staff",
+          "id": "rp-nb-elena-staff"
+        },
+        "acknowledgedAt": "2026-10-21T14:00:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000005",
+        "createdAt": "2026-10-21T14:00:00Z"
+      },
+      {
+        "id": "pak-nb-learner-jordan",
+        "tenantId": "ten-nb",
+        "policyVersionId": "plv-nb-acad-v1",
+        "subject": {
+          "kind": "learner",
+          "id": "lrn-nb-jordan"
+        },
+        "acknowledgedAt": "2026-10-22T15:30:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000006",
+        "createdAt": "2026-10-22T15:30:00Z"
+      },
+      {
+        "id": "pak-ax-staff-meena",
+        "tenantId": "ten-ax",
+        "policyVersionId": "plv-ax-it-v1",
+        "subject": {
+          "kind": "staff",
+          "id": "rp-ax-meena-staff"
+        },
+        "acknowledgedAt": "2026-10-26T05:30:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000007",
+        "createdAt": "2026-10-26T05:30:00Z"
+      },
+      {
+        "id": "pak-ax-learner-arun",
+        "tenantId": "ten-ax",
+        "policyVersionId": "plv-ax-it-v1",
+        "subject": {
+          "kind": "learner",
+          "id": "lrn-ax-arun"
+        },
+        "acknowledgedAt": "2026-10-27T08:00:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000008",
+        "createdAt": "2026-10-27T08:00:00Z"
+      },
+      {
+        "id": "pak-hm-staff-daniel",
+        "tenantId": "ten-hm",
+        "policyVersionId": "plv-hm-hs-v2",
+        "subject": {
+          "kind": "staff",
+          "id": "rp-hm-daniel-staff"
+        },
+        "acknowledgedAt": "2026-06-26T03:00:00Z",
+        "clientId": "90000000-0000-4000-8000-000000000009",
+        "createdAt": "2026-06-26T03:00:00Z"
+      },
+      {
+        "id": "pak-hm-learner-rachel",
+        "tenantId": "ten-hm",
+        "policyVersionId": "plv-hm-hs-v2",
+        "subject": {
+          "kind": "learner",
+          "id": "lrn-hm-rachel"
+        },
+        "acknowledgedAt": "2026-06-27T04:30:00Z",
+        "clientId": "90000000-0000-4000-8000-00000000000a",
+        "createdAt": "2026-06-27T04:30:00Z"
+      },
+      {
+        "id": "pak-hm-guardian-mei",
+        "tenantId": "ten-hm",
+        "policyVersionId": "plv-hm-hs-v2",
+        "subject": {
+          "kind": "guardian",
+          "id": "rp-hm-mei-guardian"
+        },
+        "acknowledgedAt": "2026-06-28T06:00:00Z",
+        "clientId": "90000000-0000-4000-8000-00000000000b",
+        "createdAt": "2026-06-28T06:00:00Z"
+      }
+    ],
+    "researchProjects": [
+      {
+        "id": "rpr-nb-ml-systems",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-RES-2026-01",
+        "title": "Adaptive Scheduling for Low-Power Computing Labs",
+        "summary": "Evaluates workload scheduling policies across undergraduate cluster hardware.",
+        "status": "active",
+        "startOn": "2026-09-01",
+        "endOn": "2027-05-01",
+        "team": [
+          {
+            "staffProfileId": "rp-nb-elena-staff",
+            "role": "principal_investigator"
+          },
+          {
+            "staffProfileId": "rp-nb-marcus-staff",
+            "role": "co_investigator"
+          },
+          {
+            "staffProfileId": "rp-nb-robert-staff",
+            "role": "researcher"
+          }
+        ],
+        "learnerIds": [
+          "lrn-nb-jordan",
+          "lrn-nb-sofia"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpr-nb-compilers",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-RES-2026-02",
+        "title": "Static Analysis Benchmarks for Introductory Compilers",
+        "summary": "Catalogues reproducible compiler diagnostics for core computer science courses.",
+        "status": "completed",
+        "startOn": "2026-08-25",
+        "endOn": "2026-11-30",
+        "team": [
+          {
+            "staffProfileId": "rp-nb-marcus-staff",
+            "role": "principal_investigator"
+          },
+          {
+            "staffProfileId": "rp-nb-robert-staff",
+            "role": "co_investigator"
+          }
+        ],
+        "learnerIds": [
+          "lrn-nb-aiden"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpr-nb-privacy",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "code": "NB-RES-2026-03",
+        "title": "Privacy-Preserving Learning Telemetry Aggregation",
+        "summary": "Designs aggregate cohort metrics without storing individual activity records.",
+        "status": "proposed",
+        "startOn": "2027-01-20",
+        "endOn": null,
+        "team": [
+          {
+            "staffProfileId": "rp-nb-robert-staff",
+            "role": "principal_investigator"
+          },
+          {
+            "staffProfileId": "rp-nb-elena-staff",
+            "role": "researcher"
+          }
+        ],
+        "learnerIds": [],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpr-ax-pedagogy",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-RES-2026-01",
+        "title": "Worked-Example Sequencing in STEM Problem Solving",
+        "summary": "Compares structured scaffolding sequences across introductory mechanics modules.",
+        "status": "active",
+        "startOn": "2026-09-10",
+        "endOn": "2027-06-15",
+        "team": [
+          {
+            "staffProfileId": "rp-ax-meena-staff",
+            "role": "principal_investigator"
+          },
+          {
+            "staffProfileId": "rp-ax-suresh-staff",
+            "role": "assistant"
+          },
+          {
+            "staffProfileId": "rp-ax-karthik-staff",
+            "role": "co_investigator"
+          }
+        ],
+        "learnerIds": [
+          "lrn-ax-vijay"
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpr-ax-benchmarks",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "code": "AX-RES-2026-02",
+        "title": "Timed Mock-Paper Calibration Across Regional Batches",
+        "summary": null,
+        "status": "withdrawn",
+        "startOn": "2026-09-15",
+        "endOn": null,
+        "team": [
+          {
+            "staffProfileId": "rp-ax-suresh-staff",
+            "role": "principal_investigator"
+          },
+          {
+            "staffProfileId": "rp-ax-meena-staff",
+            "role": "assistant"
+          }
+        ],
+        "learnerIds": [],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "researchGrants": [
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "currency": "USD",
+        "sponsorReference": "NCRF-2026-4410",
+        "providerKey": "nsf_portal",
+        "awardedAmount": 12000000,
+        "submittedAt": "2026-09-02T14:00:00Z",
+        "awardedOn": "2026-09-20",
+        "startsOn": "2026-10-01",
+        "endsOn": "2027-05-01",
+        "agreementFileId": "fil-m71-nb-grant-ml",
+        "id": "rgr-nb-ml-awarded",
+        "sponsorName": "National Computing Research Foundation",
+        "status": "awarded",
+        "requestedAmount": 15000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-compilers",
+        "currency": "USD",
+        "sponsorReference": "OSET-2026-118",
+        "providerKey": "foundation_grant",
+        "awardedAmount": 4500000,
+        "submittedAt": "2026-08-26T10:30:00Z",
+        "awardedOn": "2026-09-01",
+        "startsOn": "2026-09-05",
+        "endsOn": "2026-11-30",
+        "agreementFileId": "fil-m71-nb-grant-compilers",
+        "id": "rgr-nb-compilers-closed",
+        "sponsorName": "Open Systems Education Trust",
+        "status": "closed",
+        "requestedAmount": 5000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-privacy",
+        "currency": "USD",
+        "sponsorReference": "NCRF-2026-5092",
+        "providerKey": "nsf_portal",
+        "awardedAmount": null,
+        "submittedAt": "2026-11-04T16:15:00Z",
+        "awardedOn": null,
+        "startsOn": null,
+        "endsOn": null,
+        "agreementFileId": null,
+        "id": "rgr-nb-privacy-submitted",
+        "sponsorName": "National Computing Research Foundation",
+        "status": "submitted",
+        "requestedAmount": 9500000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-pedagogy",
+        "currency": "INR",
+        "sponsorReference": "NERB-2026-087",
+        "providerKey": "anrf_portal",
+        "awardedAmount": 85000000,
+        "submittedAt": "2026-09-12T06:30:00Z",
+        "awardedOn": "2026-09-28",
+        "startsOn": "2026-10-01",
+        "endsOn": "2027-06-15",
+        "agreementFileId": "fil-m71-ax-grant-pedagogy",
+        "id": "rgr-ax-pedagogy-awarded",
+        "sponsorName": "National Education Research Board",
+        "status": "awarded",
+        "requestedAmount": 100000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-pedagogy",
+        "currency": "INR",
+        "sponsorReference": null,
+        "providerKey": null,
+        "awardedAmount": null,
+        "submittedAt": null,
+        "awardedOn": null,
+        "startsOn": null,
+        "endsOn": null,
+        "agreementFileId": null,
+        "id": "rgr-ax-pedagogy-drafting",
+        "sponsorName": "Regional STEM Curriculum Council",
+        "status": "drafting",
+        "requestedAmount": 30000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-benchmarks",
+        "currency": "INR",
+        "sponsorReference": "RSCC-2026-204",
+        "providerKey": "anrf_portal",
+        "awardedAmount": null,
+        "submittedAt": "2026-09-18T08:00:00Z",
+        "awardedOn": null,
+        "startsOn": null,
+        "endsOn": null,
+        "agreementFileId": null,
+        "id": "rgr-ax-benchmarks-declined",
+        "sponsorName": "Regional STEM Curriculum Council",
+        "status": "declined",
+        "requestedAmount": 40000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "researchBudgetLines": [
+      {
+        "id": "rbl-nb-staff",
+        "tenantId": "ten-nb",
+        "grantId": "rgr-nb-ml-awarded",
+        "category": "staff",
+        "label": "Research assistant stipends",
+        "currency": "USD",
+        "budgetAmount": 5500000,
+        "spentAmount": 3200000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-nb-equipment",
+        "tenantId": "ten-nb",
+        "grantId": "rgr-nb-ml-awarded",
+        "category": "equipment",
+        "label": "Low-power cluster nodes",
+        "currency": "USD",
+        "budgetAmount": 3500000,
+        "spentAmount": 2800000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-nb-overhead",
+        "tenantId": "ten-nb",
+        "grantId": "rgr-nb-ml-awarded",
+        "category": "overhead",
+        "label": "Facilities overhead",
+        "currency": "USD",
+        "budgetAmount": 1800000,
+        "spentAmount": 900000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-nb-travel",
+        "tenantId": "ten-nb",
+        "grantId": "rgr-nb-compilers-closed",
+        "category": "travel",
+        "label": "Symposium travel",
+        "currency": "USD",
+        "budgetAmount": 2000000,
+        "spentAmount": 1950000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-nb-other",
+        "tenantId": "ten-nb",
+        "grantId": "rgr-nb-compilers-closed",
+        "category": "other",
+        "label": "Open-access archiving fees",
+        "currency": "USD",
+        "budgetAmount": 2500000,
+        "spentAmount": 2400000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-ax-staff",
+        "tenantId": "ten-ax",
+        "grantId": "rgr-ax-pedagogy-awarded",
+        "category": "staff",
+        "label": "Faculty research release time",
+        "currency": "INR",
+        "budgetAmount": 50000000,
+        "spentAmount": 24000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rbl-ax-consumables",
+        "tenantId": "ten-ax",
+        "grantId": "rgr-ax-pedagogy-awarded",
+        "category": "consumables",
+        "label": "Study booklets",
+        "currency": "INR",
+        "budgetAmount": 25000000,
+        "spentAmount": 12000000,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "researchPublications": [
+      {
+        "id": "rpu-nb-journal",
+        "kind": "journal_article",
+        "title": "Energy-Aware Queue Scheduling on Campus Teaching Clusters",
+        "venue": "Journal of Computing Systems Education",
+        "status": "published",
+        "doi": "10.5555/nb.2026.0101",
+        "publishedOn": "2026-10-15",
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-nb-elena-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-nb-marcus-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": "fil-m71-nb-pub-journal",
+        "openAccess": true,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-nb-conference",
+        "kind": "conference_paper",
+        "title": "Measured Power Profiles for Undergraduate Batch Workloads",
+        "venue": "International Symposium on Green Computing Education",
+        "status": "accepted",
+        "doi": null,
+        "publishedOn": null,
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-nb-elena-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": null,
+            "learnerId": "lrn-nb-jordan",
+            "externalName": null
+          }
+        ],
+        "fileId": "fil-m71-nb-pub-conf",
+        "openAccess": true,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-nb-book",
+        "kind": "book",
+        "title": "Diagnostic Compilers in First-Year Curricula",
+        "venue": "Northbridge Academic Press",
+        "status": "published",
+        "doi": "10.5555/nb.2026.0201",
+        "publishedOn": "2026-11-12",
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-nb-marcus-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-nb-robert-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": null,
+        "openAccess": false,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-compilers",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-nb-chapter",
+        "kind": "book_chapter",
+        "title": "Readable Syntax Recovery in Teaching Parsers",
+        "venue": "Handbook of Programming Pedagogy",
+        "status": "submitted",
+        "doi": null,
+        "publishedOn": null,
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-nb-marcus-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": null,
+            "learnerId": null,
+            "externalName": "Dr. Hannah Lind"
+          }
+        ],
+        "fileId": null,
+        "openAccess": false,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-compilers",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-nb-thesis",
+        "kind": "thesis",
+        "title": "Thermal-Aware Scheduling Heuristics for Shared Lab Nodes",
+        "venue": "Northbridge University Department of Computer Science",
+        "status": "draft",
+        "doi": null,
+        "publishedOn": null,
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": null,
+            "learnerId": "lrn-nb-sofia",
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-nb-elena-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": null,
+        "openAccess": true,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-nb-dataset",
+        "kind": "dataset",
+        "title": "Synthetic Cluster Telemetry Traces (2026 Release)",
+        "venue": "Northbridge Open Research Repository",
+        "status": "published",
+        "doi": "10.5555/nb.2026.0301",
+        "publishedOn": "2026-11-05",
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-nb-elena-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-nb-robert-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": "fil-m71-nb-pub-dataset",
+        "openAccess": true,
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-ax-report",
+        "kind": "report",
+        "title": "Worked-Example Sequencing Outcomes in Mechanics Cohorts",
+        "venue": "Apex Instructional Research Series",
+        "status": "published",
+        "doi": null,
+        "publishedOn": "2026-10-28",
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-ax-meena-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-ax-suresh-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": "fil-m71-ax-pub-report",
+        "openAccess": true,
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "projectId": "rpr-ax-pedagogy",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "rpu-ax-other",
+        "kind": "other",
+        "title": "Mechanics Problem-Set Difficulty Calibration Notes",
+        "venue": null,
+        "status": "rejected",
+        "doi": null,
+        "publishedOn": null,
+        "authors": [
+          {
+            "order": 1,
+            "staffProfileId": "rp-ax-meena-staff",
+            "learnerId": null,
+            "externalName": null
+          },
+          {
+            "order": 2,
+            "staffProfileId": "rp-ax-karthik-staff",
+            "learnerId": null,
+            "externalName": null
+          }
+        ],
+        "fileId": null,
+        "openAccess": false,
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "projectId": "rpr-ax-pedagogy",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "researchEthicsApprovals": [
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-ml-systems",
+        "reference": "NB-IRB-2026-014",
+        "submittedAt": "2026-09-02T10:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-09-08T14:00:00Z",
+        "conditions": null,
+        "validFrom": "2026-09-09",
+        "validUntil": "2027-05-10",
+        "decisionFileId": "fil-m71-nb-ethics-approved",
+        "id": "ret-nb-ml-approved",
+        "committeeName": "Northbridge Institutional Review Board",
+        "riskLevel": "low",
+        "involvesHumanParticipants": true,
+        "involvesMinors": false,
+        "status": "approved",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-privacy",
+        "reference": "NB-IRB-2026-021",
+        "submittedAt": "2026-09-18T09:30:00Z",
+        "decidedByStaffProfileId": "rp-nb-marcus-staff",
+        "decidedAt": "2026-09-24T15:00:00Z",
+        "conditions": "Maintain aggregate-only telemetry logs and submit a mid-year protocol review.",
+        "validFrom": "2026-09-25",
+        "validUntil": "2027-05-10",
+        "decisionFileId": "fil-m71-nb-ethics-cond",
+        "id": "ret-nb-privacy-conditional",
+        "committeeName": "Northbridge Institutional Review Board",
+        "riskLevel": "moderate",
+        "involvesHumanParticipants": true,
+        "involvesMinors": false,
+        "status": "approved_with_conditions",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-compilers",
+        "reference": "NB-IRB-2026-005",
+        "submittedAt": "2026-08-25T11:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-elena-staff",
+        "decidedAt": "2026-08-28T16:00:00Z",
+        "conditions": null,
+        "validFrom": "2026-08-29",
+        "validUntil": "2026-10-31",
+        "decisionFileId": "fil-m71-nb-ethics-expired",
+        "id": "ret-nb-compilers-expired",
+        "committeeName": "Northbridge Institutional Review Board",
+        "riskLevel": "minimal",
+        "involvesHumanParticipants": false,
+        "involvesMinors": false,
+        "status": "expired",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "projectId": "rpr-nb-privacy",
+        "reference": null,
+        "submittedAt": null,
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "conditions": null,
+        "validFrom": null,
+        "validUntil": null,
+        "decisionFileId": null,
+        "id": "ret-nb-privacy-draft",
+        "committeeName": "Northbridge Institutional Review Board",
+        "riskLevel": "high",
+        "involvesHumanParticipants": true,
+        "involvesMinors": true,
+        "status": "draft",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-pedagogy",
+        "reference": "AX-ETH-2026-009",
+        "submittedAt": "2026-10-05T08:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "conditions": null,
+        "validFrom": null,
+        "validUntil": null,
+        "decisionFileId": null,
+        "id": "ret-ax-pedagogy-submitted",
+        "committeeName": "Apex Academic Ethics Committee",
+        "riskLevel": "low",
+        "involvesHumanParticipants": true,
+        "involvesMinors": true,
+        "status": "submitted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-benchmarks",
+        "reference": "AX-ETH-2026-004",
+        "submittedAt": "2026-09-12T09:00:00Z",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-09-19T11:00:00Z",
+        "conditions": null,
+        "validFrom": null,
+        "validUntil": null,
+        "decisionFileId": "fil-m71-ax-ethics-rejected",
+        "id": "ret-ax-benchmarks-rejected",
+        "committeeName": "Apex Academic Ethics Committee",
+        "riskLevel": "high",
+        "involvesHumanParticipants": true,
+        "involvesMinors": true,
+        "status": "rejected",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "projectId": "rpr-ax-benchmarks",
+        "reference": "AX-ETH-2026-007",
+        "submittedAt": "2026-09-25T10:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "conditions": null,
+        "validFrom": null,
+        "validUntil": null,
+        "decisionFileId": null,
+        "id": "ret-ax-benchmarks-withdrawn",
+        "committeeName": "Apex Academic Ethics Committee",
+        "riskLevel": "moderate",
+        "involvesHumanParticipants": true,
+        "involvesMinors": false,
+        "status": "withdrawn",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "accreditationFrameworks": [
+      {
+        "id": "afw-global-he-2026",
+        "tenantId": null,
+        "code": "HE-QA-2026",
+        "name": "Higher Education Quality Assurance Framework",
+        "authority": "Higher Education Quality Council",
+        "country": "US",
+        "institutionTypes": [
+          "he"
+        ],
+        "version": "2026.1",
+        "status": "active",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "afw-rv-k12-2026",
+        "tenantId": "ten-rv",
+        "code": "RV-INSP-2026",
+        "name": "School Inspection Readiness Framework",
+        "authority": "Education Standards Inspectorate",
+        "country": "GB",
+        "institutionTypes": [
+          "k12"
+        ],
+        "version": "2026.1",
+        "status": "active",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "afw-ax-tp-2026",
+        "tenantId": "ten-ax",
+        "code": "AX-QUAL-2026",
+        "name": "Coaching Quality and Outcomes Framework",
+        "authority": "Institute Quality Board",
+        "country": "IN",
+        "institutionTypes": [
+          "tp"
+        ],
+        "version": "2026.1",
+        "status": "active",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "afw-nb-cs-2027",
+        "tenantId": "ten-nb",
+        "code": "NB-CS-2027",
+        "name": "Computing Programme Accreditation Standard",
+        "authority": "Computing Accreditation Board",
+        "country": "US",
+        "institutionTypes": [
+          "he"
+        ],
+        "version": "2027.0-draft",
+        "status": "draft",
+        "demo": false,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "afw-rv-k12-2021",
+        "tenantId": "ten-rv",
+        "code": "RV-INSP-2021",
+        "name": "Prior School Inspection Framework",
+        "authority": "Education Standards Inspectorate",
+        "country": "GB",
+        "institutionTypes": [
+          "k12"
+        ],
+        "version": "2021.2",
+        "status": "retired",
+        "demo": true,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "accreditationCriteria": [
+      {
+        "id": "acr-he-1",
+        "frameworkId": "afw-global-he-2026",
+        "parentId": null,
+        "code": "1",
+        "title": "Curriculum and Programme Outcomes",
+        "description": "Documented outcome frameworks and curriculum governance.",
+        "weight": 30,
+        "sortOrder": 1,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-he-1-1",
+        "frameworkId": "afw-global-he-2026",
+        "parentId": "acr-he-1",
+        "code": "1.1",
+        "title": "Programme Outcome Alignment",
+        "description": "Course outcomes mapped to published degree outcomes.",
+        "weight": 15,
+        "sortOrder": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-he-2",
+        "frameworkId": "afw-global-he-2026",
+        "parentId": null,
+        "code": "2",
+        "title": "Research and Scholarship",
+        "description": "Active institutional research governance and outputs.",
+        "weight": 40,
+        "sortOrder": 3,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-he-2-1",
+        "frameworkId": "afw-global-he-2026",
+        "parentId": "acr-he-2",
+        "code": "2.1",
+        "title": "Peer-Reviewed Publications and Projects",
+        "description": "Funded projects and peer-reviewed scholarly outputs.",
+        "weight": 20,
+        "sortOrder": 4,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-he-3",
+        "frameworkId": "afw-global-he-2026",
+        "parentId": null,
+        "code": "3",
+        "title": "Faculty Capacity and Resources",
+        "description": "Academic infrastructure and laboratory readiness.",
+        "weight": 30,
+        "sortOrder": 5,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-rv-1",
+        "frameworkId": "afw-rv-k12-2026",
+        "parentId": null,
+        "code": "1",
+        "title": "Quality of Education",
+        "description": "Curriculum sequencing, planning and delivery standards.",
+        "weight": 50,
+        "sortOrder": 1,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-rv-1-1",
+        "frameworkId": "afw-rv-k12-2026",
+        "parentId": "acr-rv-1",
+        "code": "1.1",
+        "title": "Curriculum Standards and Lesson Planning",
+        "description": "Reviewed standards maps and approved lesson plans.",
+        "weight": 25,
+        "sortOrder": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-rv-2",
+        "frameworkId": "afw-rv-k12-2026",
+        "parentId": null,
+        "code": "2",
+        "title": "Leadership, Staffing and Facilities",
+        "description": "Established teaching positions and annual self-evaluation.",
+        "weight": 50,
+        "sortOrder": 3,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-ax-1",
+        "frameworkId": "afw-ax-tp-2026",
+        "parentId": null,
+        "code": "1",
+        "title": "Syllabus Design and Assessment Readiness",
+        "description": "Structured programmes aligned with examination standards.",
+        "weight": 60,
+        "sortOrder": 1,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-ax-2",
+        "frameworkId": "afw-ax-tp-2026",
+        "parentId": null,
+        "code": "2",
+        "title": "Applied Teaching Research and Staffing",
+        "description": "Evidence-based instructional studies and faculty reviews.",
+        "weight": 40,
+        "sortOrder": 2,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-nb-draft-1",
+        "frameworkId": "afw-nb-cs-2027",
+        "parentId": null,
+        "code": "1",
+        "title": "Computing Laboratory Readiness",
+        "description": null,
+        "weight": null,
+        "sortOrder": 1,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "id": "acr-rv-ret-1",
+        "frameworkId": "afw-rv-k12-2021",
+        "parentId": null,
+        "code": "1",
+        "title": "Legacy Curriculum Review Standard",
+        "description": "Superseded baseline review criterion.",
+        "weight": 100,
+        "sortOrder": 1,
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "accreditationEvidenceLinks": [
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-nb-robert-staff",
+        "reviewedAt": "2026-09-10T10:00:00Z",
+        "id": "ael-nb-outcome",
+        "criterionId": "acr-he-1-1",
+        "sourceModule": "M29",
+        "sourceRef": {
+          "entity": "outcome_framework",
+          "id": "ofw-nb-bscs-po"
+        },
+        "summary": "Approved computer science programme outcome framework for the 2026-27 cycle.",
+        "aiSuggested": false,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "fileId": "fil-m72-nb-research-dossier",
+        "reviewedByStaffProfileId": "rp-nb-robert-staff",
+        "reviewedAt": "2026-09-14T11:30:00Z",
+        "id": "ael-nb-project",
+        "criterionId": "acr-he-2-1",
+        "sourceModule": "M71",
+        "sourceRef": {
+          "entity": "research_project",
+          "id": "rpr-nb-ml-systems"
+        },
+        "summary": "Active funded computing systems research project and supporting summary dossier.",
+        "aiSuggested": true,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "fileId": null,
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "id": "ael-nb-publication",
+        "criterionId": "acr-he-2-1",
+        "sourceModule": "M71",
+        "sourceRef": {
+          "entity": "research_publication",
+          "id": "rpu-nb-journal"
+        },
+        "summary": "Published open-access journal article linked to the active computing project.",
+        "aiSuggested": true,
+        "status": "proposed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-nb-elena-staff",
+        "reviewedAt": "2026-09-16T15:00:00Z",
+        "id": "ael-nb-asset",
+        "criterionId": "acr-he-3",
+        "sourceModule": "M57",
+        "sourceRef": {
+          "entity": "asset",
+          "id": "asset-nb-centrifuge"
+        },
+        "summary": "Lab bench centrifuge asset register entry suggested for resource capacity review.",
+        "aiSuggested": true,
+        "status": "rejected",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-18T09:00:00Z",
+        "id": "ael-rv-outcome",
+        "criterionId": "acr-rv-1-1",
+        "sourceModule": "M29",
+        "sourceRef": {
+          "entity": "outcome_framework",
+          "id": "ofw-rv-standards"
+        },
+        "summary": "Core curriculum standards framework mapped across school year levels.",
+        "aiSuggested": false,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-20T10:15:00Z",
+        "id": "ael-rv-lesson-plan",
+        "criterionId": "acr-rv-1-1",
+        "sourceModule": "M29",
+        "sourceRef": {
+          "entity": "lesson_plan",
+          "id": "lpl-rv-math-approved"
+        },
+        "summary": "Approved autumn-term mathematics lesson plan aligned to published standards.",
+        "aiSuggested": true,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-rv-helen-staff",
+        "reviewedAt": "2026-09-21T14:00:00Z",
+        "id": "ael-rv-position",
+        "criterionId": "acr-rv-2",
+        "sourceModule": "M47",
+        "sourceRef": {
+          "entity": "position",
+          "id": "pos-rv-teacher"
+        },
+        "summary": "Approved subject teacher staffing establishment record for academic delivery.",
+        "aiSuggested": false,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "fileId": "fil-m72-rv-eval-pack",
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "id": "ael-rv-file",
+        "criterionId": "acr-rv-2",
+        "sourceModule": "M72",
+        "sourceRef": null,
+        "summary": "Uploaded school self-evaluation summary pack for leadership criterion review.",
+        "aiSuggested": false,
+        "status": "proposed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "fileId": null,
+        "reviewedByStaffProfileId": "rp-ax-karthik-staff",
+        "reviewedAt": "2026-09-22T08:30:00Z",
+        "id": "ael-ax-program",
+        "criterionId": "acr-ax-1",
+        "sourceModule": "M15",
+        "sourceRef": {
+          "entity": "program",
+          "id": "prg-apex"
+        },
+        "summary": "Active STEM coaching programme definition aligned with 2026-27 exam targets.",
+        "aiSuggested": false,
+        "status": "accepted",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "fileId": null,
+        "reviewedByStaffProfileId": null,
+        "reviewedAt": null,
+        "id": "ael-ax-project",
+        "criterionId": "acr-ax-2",
+        "sourceModule": "M71",
+        "sourceRef": {
+          "entity": "research_project",
+          "id": "rpr-ax-pedagogy"
+        },
+        "summary": "Active worked-example sequencing study proposed as instructional research evidence.",
+        "aiSuggested": true,
+        "status": "proposed",
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ],
+    "accreditationSelfStudyReports": [
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-10-10T10:00:00Z",
+        "submittedAt": "2026-10-12T16:00:00Z",
+        "outputFileId": "fil-m72-nb-ssr-2026",
+        "id": "ass-nb-2026",
+        "frameworkId": "afw-global-he-2026",
+        "cycleLabel": "Cycle 2026-27",
+        "status": "submitted",
+        "sections": [
+          {
+            "criterionId": "acr-he-1-1",
+            "body": "Criterion 1.1 cites ael-nb-outcome for mapped degree outcomes.",
+            "aiDrafted": false,
+            "reviewedByStaffProfileId": "rp-nb-robert-staff",
+            "reviewedAt": "2026-10-05T14:00:00Z"
+          },
+          {
+            "criterionId": "acr-he-2-1",
+            "body": "Criterion 2.1 cites ael-nb-project for active funded research outputs.",
+            "aiDrafted": true,
+            "reviewedByStaffProfileId": "rp-nb-elena-staff",
+            "reviewedAt": "2026-10-06T15:00:00Z"
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-10-15T09:30:00Z",
+        "submittedAt": null,
+        "outputFileId": null,
+        "id": "ass-rv-2026",
+        "frameworkId": "afw-rv-k12-2026",
+        "cycleLabel": "Inspection 2026-27",
+        "status": "approved",
+        "sections": [
+          {
+            "criterionId": "acr-rv-1-1",
+            "body": "Criterion 1.1 cites ael-rv-outcome and ael-rv-lesson-plan for planning.",
+            "aiDrafted": true,
+            "reviewedByStaffProfileId": "rp-rv-tom-staff",
+            "reviewedAt": "2026-10-08T11:00:00Z"
+          },
+          {
+            "criterionId": "acr-rv-2",
+            "body": "Criterion 2 cites ael-rv-position for approved teaching headcount.",
+            "aiDrafted": false,
+            "reviewedByStaffProfileId": null,
+            "reviewedAt": null
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "submittedAt": null,
+        "outputFileId": null,
+        "id": "ass-ax-2026",
+        "frameworkId": "afw-ax-tp-2026",
+        "cycleLabel": "Quality Review 2026-27",
+        "status": "in_review",
+        "sections": [
+          {
+            "criterionId": "acr-ax-1",
+            "body": "Criterion 1 cites ael-ax-program for the 2026-27 examination programme structure.",
+            "aiDrafted": true,
+            "reviewedByStaffProfileId": "rp-ax-meena-staff",
+            "reviewedAt": "2026-10-14T08:00:00Z"
+          },
+          {
+            "criterionId": "acr-ax-2",
+            "body": "Criterion 2 notes ael-ax-project as proposed instructional research evidence.",
+            "aiDrafted": false,
+            "reviewedByStaffProfileId": null,
+            "reviewedAt": null
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "submittedAt": null,
+        "outputFileId": null,
+        "id": "ass-nb-2027-draft",
+        "frameworkId": "afw-nb-cs-2027",
+        "cycleLabel": "Computing Pilot 2026-27",
+        "status": "drafting",
+        "sections": [
+          {
+            "criterionId": "acr-nb-draft-1",
+            "body": "Criterion 1 outline prepared for initial computing laboratory readiness review.",
+            "aiDrafted": false,
+            "reviewedByStaffProfileId": null,
+            "reviewedAt": null
+          }
+        ],
+        "createdAt": "2026-01-15T09:00:00Z",
+        "updatedAt": "2026-08-20T10:30:00Z"
+      }
     ]
   }
 }
