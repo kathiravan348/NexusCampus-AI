@@ -135,7 +135,7 @@
 | NEX-478 | Build: M89 practical writes on the real backend (record L2, sign off L2, reject) — split from NEX-449 (D185) | D | done | Codex | 477 |
 | NEX-450 | Build: DB + read API for M63 catalogue, requests, events, AI suggestions (subject, body, event and draft text sealed; named-person hiding) — migration `0087`; writes split to NEX-479 / NEX-480 (D185) | D | done | Codex | 478 |
 | NEX-479 | Build: M63 raise and comment writes on the real backend (L2 requests, online grievances, anonymous without trace) — split from NEX-450 (D185) | D | done | Codex | 450 |
-| NEX-480 | Build: M63 assign, status and AI suggestion decision writes on the real backend — split from NEX-450 (D185) | D | planned | → Codex | 479 |
+| NEX-480 | Build: M63 assign, status and AI suggestion decision writes on the real backend — split from NEX-450 (D185) | D | done | Codex | 479 |
 | NEX-451 | Build: DB + read API for M87 sponsors, programmes, applications, means tests (statement and income sealed) — migration `0088`; awards split to NEX-481, writes to NEX-482 (D185) | D | planned | → Codex | 480 |
 | NEX-481 | Build: DB + read API for M87 awards, renewal checks, disbursements, sponsor reports, AI eligibility matches (reasons sealed) — migration `0089`; split from NEX-451 (D185) | D | planned | → Codex | 451 |
 | NEX-482 | Build: M87 writes on the real backend (apply, submit, withdraw, review, decide, AI match decision) — split from NEX-451 (D185) | D | planned | → Codex | 481 |
