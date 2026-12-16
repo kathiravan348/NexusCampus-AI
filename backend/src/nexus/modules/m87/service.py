@@ -1,0 +1,77 @@
+"""Scope aid applications before opening any sealed field."""
+
+import re
+
+from sqlalchemy import Select, or_, select
+
+from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
+from nexus.core.permissions import Authorized
+from nexus.core.vault import KeyDestroyed, key_name
+from nexus.modules.m02.models import GuardianLink
+from nexus.modules.m13.models import Learner
+from nexus.modules.m47.service import not_found
+from nexus.modules.m87.models import AidApplication, AidMeansTest
+from nexus.modules.m87.schemas import AidApplicationOut, AidMeansTestOut
+
+READ = "m87.aid.read"
+APPLY = "m87.application.submit"
+MANAGE = "m87.aid.manage"
+JS_WHITESPACE = (
+    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007"
+    "\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
+_INCOME = re.compile(r"[0-9]{1,16}")
+_MAX_MINOR_UNITS = 9007199254740991
+
+
+def own_learners(auth: Authorized) -> Select[str]:
+    tenant_id = auth.ctx.tenant.tenant_id
+    person_id = auth.ctx.person_id
+    linked_people = select(GuardianLink.learner_person_id).where(
+        GuardianLink.tenant_id == tenant_id, GuardianLink.guardian_person_id == person_id
+    )
+    return select(Learner.id).where(
+        Learner.tenant_id == tenant_id,
+        or_(Learner.person_id == person_id, Learner.person_id.in_(linked_people)),
+    )
+
+
+def visible_applications(auth: Authorized) -> Select[AidApplication]:
+    statement = select(AidApplication).where(AidApplication.tenant_id == auth.ctx.tenant.tenant_id)
+    if not auth.grants.has(MANAGE):
+        statement = statement.where(AidApplication.learner_id.in_(own_learners(auth)))
+    return statement
+
+
+async def visible_application(auth: Authorized, application_id: str) -> AidApplication:
+    row = await auth.ctx.db.scalar(visible_applications(auth).where(AidApplication.id == application_id))
+    if row is None:
+        raise not_found()
+    return row
+
+
+async def _reveal(cipher: FieldCipher, tenant_id: str, field: str, value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        return await cipher.decrypt(key_name(tenant_id, "tenant_data"), field, value)
+    except (FieldUnreadable, KeyDestroyed, ValueError):
+        return None
+
+
+async def application_out(row: AidApplication, cipher: FieldCipher) -> AidApplicationOut:
+    values = {name: getattr(row, name) for name in AidApplicationOut.model_fields if name != "statement"}
+    plain = await _reveal(cipher, row.tenant_id, "aid_applications.statement", row.statement)
+    statement = plain.strip(JS_WHITESPACE) if plain is not None else None
+    if statement is not None and len(statement.encode("utf-16-le")) > 8000:
+        statement = None
+    return AidApplicationOut.model_validate({**values, "statement": statement})
+
+
+async def means_test_out(row: AidMeansTest, cipher: FieldCipher) -> AidMeansTestOut:
+    values = {name: getattr(row, name) for name in AidMeansTestOut.model_fields if name != "annual_household_income"}
+    plain = await _reveal(cipher, row.tenant_id, "aid_means_tests.annual_household_income", row.annual_household_income)
+    income = int(plain) if plain is not None and _INCOME.fullmatch(plain) else None
+    if income is not None and income > _MAX_MINOR_UNITS:
+        income = None
+    return AidMeansTestOut.model_validate({**values, "annual_household_income": income})
