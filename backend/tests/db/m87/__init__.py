@@ -239,3 +239,32 @@ def seed_awards(conn: Connection, suffix: str, sealed_reasons: str) -> None:
             created_at=NOW,
         )
     )
+
+
+def add_programme(
+    conn: Connection,
+    programme_id: str,
+    *,
+    opens_on: date,
+    closes_on: date,
+    active: bool = True,
+    code: str = "AID-WIN",
+) -> None:
+    conn.execute(
+        PROGRAMMES.insert().values(
+            id=programme_id,
+            tenant_id="ten-rv",
+            code=code,
+            name="Window programme",
+            sponsor_id="m87-rv-sponsor",
+            kind="merit",
+            currency="INR",
+            max_award_amount=500000,
+            budget_amount=1000000,
+            opens_on=opens_on,
+            closes_on=closes_on,
+            means_tested=False,
+            renewal=None,
+            active=active,
+        )
+    )
