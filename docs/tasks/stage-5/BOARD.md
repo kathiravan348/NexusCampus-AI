@@ -149,7 +149,7 @@
 | NEX-454 | Build: DB + read API for M71 research projects, grants, budget lines — migration `0094`; outputs split to NEX-488, writes to NEX-489 (D185) | D | done | Claude | 485 |
 | NEX-488 | Build: DB + read API for M71 publications and ethics approvals — migration `0095`; split from NEX-454 (D185) | D | done | Claude | 454 |
 | NEX-489 | Build: M71 writes on the real backend (projects, grants, ethics submission and decision) — split from NEX-454 (D185) | D | done | Claude | 488 |
-| NEX-455 | Build: DB + API for M72 frameworks (global or tenant), criteria, evidence links, self-study reports, and the five writes (evidence link and review, sections, section review, report status) — migration `0096`; NEX-490 merged in (D186) | D | planned | → Claude | 489 |
+| NEX-455 | Build: DB + API for M72 frameworks (global or tenant), criteria, evidence links, self-study reports, and the five writes (evidence link and review, sections, section review, report status) — migration `0096`; NEX-490 merged in (D186) | D | done | Claude | 489 |
 | NEX-490 | M72 writes — merged into NEX-455 (D186) | D | withdrawn | — | — |
 | NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures — no file overlap with NEX-475–489 (D185) | D | done | Codex | 439–445, 464–468 |
 | NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | planned | → Claude | 456, 446–450, 469–471, 477 |
