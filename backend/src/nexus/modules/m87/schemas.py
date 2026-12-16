@@ -74,3 +74,72 @@ class AidMeansTestOut(AidRecordOut):
     evidence_file_ids: Annotated[list[Id], Field(max_length=10)]
     assessed_by_staff_profile_id: Id
     assessed_at: datetime
+
+
+class AidAwardOut(AidRecordOut):
+    programme_id: Id
+    application_id: Id
+    learner_id: Id
+    academic_year_id: Id
+    currency: Currency
+    amount: Annotated[int, Field(ge=1, le=9007199254740991)]
+    status: Literal["offered", "accepted", "declined", "active", "suspended", "ended"]
+    offered_by_staff_profile_id: Id
+    offered_at: datetime
+    responded_at: datetime | None
+    award_letter_file_id: Id | None
+    end_reason: Annotated[str, StringConstraints(min_length=1, max_length=300)] | None
+
+
+class AidRenewalCheckOut(AidRecordOut):
+    award_id: Id
+    academic_year_id: Id
+    gpa: Annotated[float, Field(ge=0, le=10)] | None
+    attendance_percent: Annotated[int, Field(ge=0, le=100)] | None
+    result: Literal["pending", "met", "not_met", "waived"]
+    decided_by_staff_profile_id: Id | None
+    decided_at: datetime | None
+    note: Annotated[str, StringConstraints(min_length=1, max_length=500)] | None
+
+
+class AidDisbursementOut(AidRecordOut):
+    award_id: Id
+    currency: Currency
+    amount: Annotated[int, Field(ge=1, le=9007199254740991)]
+    method: Literal["fee_credit", "bank_transfer", "cheque"]
+    fee_invoice_id: Id | None
+    status: Literal["scheduled", "posted", "reversed"]
+    scheduled_on: date
+    posted_at: datetime | None
+    reversal_reason: Annotated[str, StringConstraints(min_length=1, max_length=300)] | None
+
+
+class AidSponsorReportOut(AidRecordOut):
+    sponsor_id: Id
+    period_start: date
+    period_end: date
+    currency: Currency
+    award_count: Annotated[int, Field(ge=0)]
+    disbursed_amount: Money
+    status: Literal["draft", "shared"]
+    file_id: Id | None
+    shared_by_staff_profile_id: Id | None
+    shared_at: datetime | None
+
+
+Reason = Annotated[str, StringConstraints(min_length=1, max_length=300)]
+
+
+class AidEligibilityMatchOut(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+    id: Id
+    tenant_id: Id
+    application_id: Id
+    ai_generated: Literal[True]
+    suggested_programme_ids: Annotated[list[Id], Field(min_length=1, max_length=5)]
+    reasons: Annotated[list[Reason], Field(min_length=1, max_length=5)] | None
+    created_at: datetime
+    decision: Literal["pending", "accepted", "rejected"]
+    decided_by_staff_profile_id: Id | None
+    decided_at: datetime | None

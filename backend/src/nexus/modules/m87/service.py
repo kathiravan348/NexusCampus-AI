@@ -1,5 +1,6 @@
 """Scope aid applications before opening any sealed field."""
 
+import json
 import re
 
 from sqlalchemy import Select, or_, select
@@ -10,8 +11,15 @@ from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import GuardianLink
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import not_found
-from nexus.modules.m87.models import AidApplication, AidMeansTest
-from nexus.modules.m87.schemas import AidApplicationOut, AidMeansTestOut
+from nexus.modules.m87.models import (
+    AidApplication,
+    AidAward,
+    AidEligibilityMatch,
+    AidMeansTest,
+    AidProgramme,
+    AidSponsor,
+)
+from nexus.modules.m87.schemas import AidApplicationOut, AidEligibilityMatchOut, AidMeansTestOut
 
 READ = "m87.aid.read"
 APPLY = "m87.application.submit"
@@ -75,3 +83,39 @@ async def means_test_out(row: AidMeansTest, cipher: FieldCipher) -> AidMeansTest
     if income is not None and income > _MAX_MINOR_UNITS:
         income = None
     return AidMeansTestOut.model_validate({**values, "annual_household_income": income})
+
+
+async def require_exists(
+    auth: Authorized, model: type[AidSponsor] | type[AidProgramme] | type[AidAward], row_id: str
+) -> None:
+    found = await auth.ctx.db.scalar(
+        select(model.id).where(model.tenant_id == auth.ctx.tenant.tenant_id, model.id == row_id)
+    )
+    if found is None:
+        raise not_found()
+
+
+def _parse_reasons(plain: str | None) -> list[str] | None:
+    if plain is None:
+        return None
+    try:
+        raw: object = json.loads(plain)
+    except ValueError:
+        return None
+    if not isinstance(raw, list) or not (1 <= len(raw) <= 5):
+        return None
+    cleaned: list[str] = []
+    for item in raw:
+        if not isinstance(item, str):
+            return None
+        trimmed = item.strip(JS_WHITESPACE)
+        if not trimmed or len(trimmed.encode("utf-16-le")) > 600:
+            return None
+        cleaned.append(trimmed)
+    return cleaned
+
+
+async def eligibility_match_out(row: AidEligibilityMatch, cipher: FieldCipher) -> AidEligibilityMatchOut:
+    values = {name: getattr(row, name) for name in AidEligibilityMatchOut.model_fields if name != "reasons"}
+    plain = await _reveal(cipher, row.tenant_id, "aid_eligibility_matches.reasons", row.reasons)
+    return AidEligibilityMatchOut.model_validate({**values, "reasons": _parse_reasons(plain)})
