@@ -185,7 +185,7 @@ it("links awards, renewals, disbursements, reports and AI matches per tenant", (
     for (const programmeId of match.suggestedProgrammeIds) {
       ref(A.AID_PROGRAMMES, programmeId, match.tenantId);
     }
-    for (const reason of match.reasons) {
+    for (const reason of match.reasons ?? []) {
       expect(reason, match.id).not.toMatch(protectedTraits);
     }
     staffRef(match.decidedByStaffProfileId, match.tenantId);
