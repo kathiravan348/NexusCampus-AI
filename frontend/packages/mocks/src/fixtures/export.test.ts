@@ -18,7 +18,7 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
 
   it("exports the stored Stage 5 collections with global payroll packs", () => {
     const { stage5, tenants } = demoFixtures();
-    const { payrollRulePacks, ...tenantCollections } = stage5;
+    const { payrollRulePacks, purchaseThreeWayMatches, ...tenantCollections } = stage5;
     expect(Object.keys(tenantCollections)).toEqual([
       "positions",
       "staffEmployments",
@@ -53,12 +53,47 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       "coverProposals",
       "coverAssignments",
       "coverFairnessRules",
+      "inventoryStores",
+      "stockItems",
+      "stockLevels",
+      "stockMovements",
+      "assets",
+      "stockCounts",
+      "stockCountLines",
+      "assetAudits",
+      "assetAuditLines",
+      "stockReorderSuggestions",
+      "vendors",
+      "purchaseRequisitions",
+      "vendorQuotes",
+      "procurementQuoteComparisons",
+      "purchaseOrders",
+      "goodsReceipts",
+      "vendorInvoices",
+      "facilityBookings",
+      "maintenanceTickets",
+      "maintenancePlans",
+      "maintenanceAiTriages",
+      "serviceCatalogueItems",
+      "serviceRequests",
+      "serviceRequestEvents",
+      "serviceDeskAiSuggestions",
+      "labSafetyLogEntries",
+      "labRiskChecks",
+      "equipmentCalibrations",
+      "practicalCompetencies",
+      "practicalLogEntries",
     ]);
     const tenantIds = new Set(tenants.map(({ id }) => id));
     for (const rows of Object.values(tenantCollections)) {
       expect(rows.length).toBeGreaterThan(0);
       for (const { tenantId } of rows) expect(tenantIds.has(tenantId)).toBe(true);
     }
+    // Three-way matches carry no tenantId in their contract; the seed takes their invoice's tenant.
+    const invoiceIds = new Set(stage5.vendorInvoices.map(({ id }) => id));
+    expect(purchaseThreeWayMatches.length).toBeGreaterThan(0);
+    for (const { vendorInvoiceId } of purchaseThreeWayMatches)
+      expect(invoiceIds.has(vendorInvoiceId)).toBe(true);
     expect(payrollRulePacks.length).toBeGreaterThan(0);
     for (const pack of payrollRulePacks) expect(pack).not.toHaveProperty("tenantId");
   });

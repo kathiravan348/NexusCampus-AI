@@ -31,6 +31,11 @@ rows are removed.
 | M49 | `shifts`, `shift_assignments`, `staff_clock_events`, `staff_attendance_days`, `leave_types`, `leave_policies`, `leave_balances`, `staff_leave_requests` |
 | M50 | `appraisal_cycles`, `staff_goals`, `staff_observations`, `appraisal_reviews`, `pd_courses`, `staff_certifications`, `appraisal_ai_suggestions` |
 | M51 | `cover_requests`, `cover_proposals`, `cover_assignments`, `cover_fairness_rules` |
+| M57 | `inventory_stores`, `stock_items`, `stock_levels`, `stock_movements`, `assets`, `stock_counts`, `stock_count_lines`, `asset_audits`, `asset_audit_lines`, `stock_reorder_suggestions` |
+| M58 | `vendors`, `purchase_requisitions`, `vendor_quotes`, `procurement_quote_comparisons`, `purchase_orders`, `goods_receipts`, `vendor_invoices`, `purchase_three_way_matches` |
+| M59 | `facility_bookings`, `maintenance_tickets`, `maintenance_plans`, `maintenance_ai_triages` |
+| M63 | `service_catalogue_items`, `service_requests`, `service_request_events`, `service_desk_ai_suggestions` |
+| M89 | `lab_safety_log_entries`, `lab_risk_checks`, `equipment_calibrations`, `practical_competencies`, `practical_log_entries` |
 | M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
@@ -39,6 +44,9 @@ practice audio recordings are seeded into `media_items` without file bytes (as t
 tenant includes a current risk score valid until its 2026–27 academic year ends (D138).
 The configured key service seals every seeded column listed in `ENCRYPTED_COLUMNS` and creates missing tenant keys.
 The M47–M51 seed loads tenant rows from `stage5` after Stage 4 (NEX-456) and clears them first on reset, in child-first order.
+M57–M59, M63 and M89 rows follow (NEX-457). Three-way matches take their invoice's tenant; rows whose table keeps an
+offline `client_id` the contract does not show get a stable one derived from the table and row id. Below-reorder
+flags, AI-generated labels on reorder suggestions, depreciation and practical progress are calculated when read.
 Each tenant’s seed transaction rejects a fixture ID that already belongs to a different tenant.
 Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
 The shared test database starts with empty Stage 3 through Stage 5 module tables.
