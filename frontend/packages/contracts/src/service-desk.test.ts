@@ -149,6 +149,7 @@ describe("ServiceRequestSchema", () => {
     ["an open request", request],
     ["a complaint", complaint],
     ["a named grievance", grievance],
+    ["a request with unreadable sealed text", { ...request, subject: null, body: null }],
     ["an anonymous grievance", { ...grievance, anonymous: true, raisedByPersonId: null }],
     ["a resolved request", { ...request, status: "resolved", resolvedAt: updatedAt }],
     ["a closed request", { ...request, status: "closed", resolvedAt: updatedAt }],
@@ -212,6 +213,7 @@ describe("ServiceDeskAiSuggestionSchema", () => {
       { ...triage, suggestedCatalogueItemId: null, suggestedPriority: null },
     ],
     ["an accepted answer draft", answerDraft],
+    ["an answer draft with unreadable text", { ...answerDraft, draftText: null }],
   ])("parses %s", (_label, value) => {
     expect(ServiceDeskAiSuggestionSchema.parse(value)).toEqual(value);
   });
@@ -220,7 +222,6 @@ describe("ServiceDeskAiSuggestionSchema", () => {
     ["extra fields", triage, { extra: true }],
     ["missing AI attribution", triage, { aiGenerated: false }],
     ["draft text on triage", triage, { draftText: "Draft answer" }],
-    ["an answer draft without text", answerDraft, { draftText: null }],
     [
       "a catalogue suggestion on an answer draft",
       answerDraft,
@@ -275,6 +276,8 @@ describe("M63 write input schemas", () => {
     ).toBe("accepted");
     const badReqs = [
       { ...reqIn, extra: true },
+      { ...reqIn, subject: null },
+      { ...reqIn, body: null },
       { ...reqIn, clientId: "bad" },
       { ...reqIn, catalogueItemId: null },
       { ...reqIn, kind: "complaint" },
