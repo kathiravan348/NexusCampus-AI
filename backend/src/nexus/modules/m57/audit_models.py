@@ -174,3 +174,8 @@ class StockReorderSuggestion(StaffRow, Base):
     decided_quantity: Mapped[int | None] = mapped_column(Integer)
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def ai_generated(self) -> bool:
+        """Every reorder suggestion is AI output (D180); the label is not stored."""
+        return True

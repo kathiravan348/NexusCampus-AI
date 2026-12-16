@@ -63,7 +63,7 @@ class AssetAuditLineOut(Contract):
 class StockReorderSuggestionOut(InventoryRecordOut):
     store_id: Id
     stock_item_id: Id
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
     suggested_quantity: ReorderQuantity
     reasons: Annotated[list[Note], Field(min_length=1, max_length=5)]
     decision: Literal["pending", "accepted", "edited", "rejected"]
