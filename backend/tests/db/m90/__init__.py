@@ -1,4 +1,4 @@
-"""Shared DB row helpers for M90 tests (NEX-453)."""
+"""Shared DB row helpers for M90 tests (NEX-453, NEX-486)."""
 
 import json
 from typing import Any
@@ -162,3 +162,9 @@ def seed(conn: Any) -> None:
 def cleanup(conn: Any) -> None:
     for table in _TABLES:
         conn.execute(text(f"DELETE FROM {table} WHERE id LIKE 'm90-%'"))  # noqa: S608
+
+
+def cleanup_writes(conn: Any) -> None:
+    """Remove resolutions and meetings the write tests created through the API (NEX-486)."""
+    conn.execute(text("DELETE FROM governance_resolutions WHERE tenant_id = 'ten-rv' AND id LIKE 'gvr-%'"))
+    conn.execute(text("DELETE FROM governance_meetings WHERE tenant_id = 'ten-rv' AND id LIKE 'gvm-%'"))
