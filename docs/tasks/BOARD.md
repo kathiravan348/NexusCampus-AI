@@ -4,7 +4,7 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Next builder:** Gemini (D187: Codex is out of quota; Gemini in Antigravity builds the planned Stage 5 tasks, Claude reviews, security-checks and merges)
+**Next builder:** Claude (D188: Claude plans, builds, self-reviews and merges the rest of Stage 5)
 **Current stage:** Stage 5 — People, finance & operations, build (frozen D173; design D140, approved D141): [`stage-5/BOARD.md`](stage-5/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |

@@ -141,15 +141,15 @@
 | NEX-482 | Build: M87 writes on the real backend (apply, submit, withdraw, review, decide, AI match decision) — split from NEX-451 (D185) | D | done | Gemini → Claude | 481 |
 | NEX-452 | Build: DB + read API for M88 statutory return packs (global), runs, issues — migration `0090`; archive split to NEX-483, writes to NEX-484 (D185) | D | done | Gemini → Claude | 482 |
 | NEX-483 | Build: DB + read API for M88 archive records and WORM versions (database-enforced) — migration `0091`; split from NEX-452 (D185) | D | done | Gemini | 452 |
-| NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | planned | → Gemini | 483 |
-| NEX-453 | Build: DB + read API for M90 bodies, meetings, resolutions, minutes, AI summaries — migration `0092`; policies split to NEX-485, writes to NEX-486 (D185, D186) | D | planned | → Gemini | 484 |
-| NEX-486 | Build: M90 governance writes on the real backend (meetings, resolutions, minutes approval, AI summary decision) — split from NEX-453 (D185); before NEX-485 (D186) | D | planned | → Gemini | 453 |
-| NEX-485 | Build: DB + API for M90 policies, versions, acknowledgements: reads, version approval with supersede, acknowledgement L2 — migration `0093`; split from NEX-453 (D185); NEX-487 merged in (D186) | D | planned | → Gemini | 486 |
+| NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | planned | → Claude | 483 |
+| NEX-453 | Build: DB + read API for M90 bodies, meetings, resolutions, minutes, AI summaries — migration `0092`; policies split to NEX-485, writes to NEX-486 (D185, D186) | D | planned | → Claude | 484 |
+| NEX-486 | Build: M90 governance writes on the real backend (meetings, resolutions, minutes approval, AI summary decision) — split from NEX-453 (D185); before NEX-485 (D186) | D | planned | → Claude | 453 |
+| NEX-485 | Build: DB + API for M90 policies, versions, acknowledgements: reads, version approval with supersede, acknowledgement L2 — migration `0093`; split from NEX-453 (D185); NEX-487 merged in (D186) | D | planned | → Claude | 486 |
 | NEX-487 | M90 policy writes — merged into NEX-485 (D186) | D | withdrawn | — | — |
-| NEX-454 | Build: DB + read API for M71 research projects, grants, budget lines — migration `0094`; outputs split to NEX-488, writes to NEX-489 (D185) | D | planned | → Gemini | 485 |
-| NEX-488 | Build: DB + read API for M71 publications and ethics approvals — migration `0095`; split from NEX-454 (D185) | D | planned | → Gemini | 454 |
-| NEX-489 | Build: M71 writes on the real backend (projects, grants, ethics submission and decision) — split from NEX-454 (D185) | D | planned | → Gemini | 488 |
-| NEX-455 | Build: DB + API for M72 frameworks (global or tenant), criteria, evidence links, self-study reports, and the five writes (evidence link and review, sections, section review, report status) — migration `0096`; NEX-490 merged in (D186) | D | planned | → Gemini | 489 |
+| NEX-454 | Build: DB + read API for M71 research projects, grants, budget lines — migration `0094`; outputs split to NEX-488, writes to NEX-489 (D185) | D | planned | → Claude | 485 |
+| NEX-488 | Build: DB + read API for M71 publications and ethics approvals — migration `0095`; split from NEX-454 (D185) | D | planned | → Claude | 454 |
+| NEX-489 | Build: M71 writes on the real backend (projects, grants, ethics submission and decision) — split from NEX-454 (D185) | D | planned | → Claude | 488 |
+| NEX-455 | Build: DB + API for M72 frameworks (global or tenant), criteria, evidence links, self-study reports, and the five writes (evidence link and review, sections, section review, report status) — migration `0096`; NEX-490 merged in (D186) | D | planned | → Claude | 489 |
 | NEX-490 | M72 writes — merged into NEX-455 (D186) | D | withdrawn | — | — |
 | NEX-456 | Stage 5 demo seed (part 1): seed plumbing + M47–M51 rows from the fixtures — no file overlap with NEX-475–489 (D185) | D | done | Codex | 439–445, 464–468 |
 | NEX-457 | Stage 5 demo seed (part 2): M57–M59, M89, M63 rows | D | draft | — | 456, 446–450, 469–471, 477 |
