@@ -139,7 +139,7 @@
 | NEX-451 | Build: DB + read API for M87 sponsors, programmes, applications, means tests (statement and income sealed) — migration `0088`; awards split to NEX-481, writes to NEX-482 (D185) | D | done | Codex → Claude | 480 |
 | NEX-481 | Build: DB + read API for M87 awards, renewal checks, disbursements, sponsor reports, AI eligibility matches (reasons sealed) — migration `0089`; split from NEX-451 (D185) | D | done | Gemini → Claude | 451 |
 | NEX-482 | Build: M87 writes on the real backend (apply, submit, withdraw, review, decide, AI match decision) — split from NEX-451 (D185) | D | done | Gemini → Claude | 481 |
-| NEX-452 | Build: DB + read API for M88 statutory return packs (global), runs, issues — migration `0090`; archive split to NEX-483, writes to NEX-484 (D185) | D | planned | → Gemini | 482 |
+| NEX-452 | Build: DB + read API for M88 statutory return packs (global), runs, issues — migration `0090`; archive split to NEX-483, writes to NEX-484 (D185) | D | ready-for-review | Gemini | 482 |
 | NEX-483 | Build: DB + read API for M88 archive records and WORM versions (database-enforced) — migration `0091`; split from NEX-452 (D185) | D | planned | → Gemini | 452 |
 | NEX-484 | Build: M88 writes on the real backend (return run start, validate, submit, outcome; archive legal hold) — split from NEX-452 (D185) | D | planned | → Gemini | 483 |
 | NEX-453 | Build: DB + read API for M90 bodies, meetings, resolutions, minutes, AI summaries — migration `0092`; policies split to NEX-485, writes to NEX-486 (D185, D186) | D | planned | → Gemini | 484 |
