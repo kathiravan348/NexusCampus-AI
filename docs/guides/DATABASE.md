@@ -90,6 +90,7 @@ Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_link
 | M59 | Facilities and bookings | [m59.md](database/people-ops/m59.md) |
 | M63 | Service desk and grievances | [m63.md](database/people-ops/m63.md) |
 | M71 | Research and grants | [m71.md](database/people-ops/m71.md) |
+| M72 | Accreditation | [m72.md](database/people-ops/m72.md) |
 | M87 | Scholarships and aid | [m87.md](database/people-ops/m87.md) |
 | M88 | Archive and statutory returns | [m88.md](database/people-ops/m88.md) |
 | M89 | Labs, workshops and equipment | [m89.md](database/people-ops/m89.md) |
