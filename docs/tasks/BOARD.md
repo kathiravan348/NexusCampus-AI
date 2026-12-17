@@ -4,7 +4,7 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Next builder:** Gemini (D198: Gemini / Antigravity builds the Stage 6 screen tasks; Claude plans, reviews and merges)
+**Next builder:** by lane (D200): lane B → Codex, lane C screens → Gemini (D198); Claude plans, reviews and merges
 **Current stage:** Stage 6 — Campus life & services, design (D192): [`stage-6/BOARD.md`](stage-6/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
