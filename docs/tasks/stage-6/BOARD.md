@@ -30,9 +30,9 @@
 | NEX-510 | Contracts (M70): alumni, alumni events, donations, campaigns, endowment funds; donor segments and appeal drafts (AI) | B | done | Claude | 146 |
 | NEX-511 | Stage 6 access (mock only, D192): permission codes, system-role grants, module entitlements, en / hi / ta texts | B | done | Claude | 495–510 |
 | NEX-512 | Fixtures (M60): visitors & gate for the 5 demo tenants (D195: one module per task) | B | done | Claude | 511 |
-| NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | draft | — | 512 |
+| NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | planned | → Claude | 512 |
 | NEX-514 | Fixtures (M61): health centre for the 5 demo tenants (D195: one module per task) | B | draft | — | 513 |
-| NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | draft | — | 512 |
+| NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | planned | → Claude | 512 |
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | draft | — | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | draft | — | 514, 516 |
 | NEX-518 | M60 Visitors & gate (offline L3 gate log) | C | draft | — | 515 |
@@ -56,7 +56,6 @@
 | NEX-536 | Control screen tests: per-test limit above the wait, as campus (timeouts under the full run) | C | done | Claude | — |
 | NEX-537 | Tiered checks (D194): `task:check` runs only affected Vitest tests and the build when needed; full `review:check` on `main` | D | done | Claude | — |
 | NEX-538 | `backend-check` on several workers (D194): pytest-xdist, one test database per worker | D | done | Claude | — |
-
 | NEX-539 | Fixtures (M62): wellbeing & safeguarding for the 5 demo tenants (D195: one module per task) | B | draft | — | 514 |
 | NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding; wires Stage 6 access on the first (D195) | B | draft | — | 539, 517 |
 | NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | draft | — | 539 |
