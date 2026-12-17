@@ -91,6 +91,8 @@ import { m91Handlers, m91StorageHandlers } from "./m91";
 import { m60Handlers } from "./m60";
 import { m60WriteHandlers } from "./m60-writes";
 import { m85Handlers } from "./m85";
+import { m85RollWriteHandlers } from "./m85-roll-writes";
+import { m85WriteHandlers } from "./m85-writes";
 import { m61Handlers } from "./m61";
 import { m62Handlers } from "./m62";
 import { m56Handlers } from "./m56";
@@ -200,6 +202,8 @@ export const handlers: HttpHandler[] = [
   ...m83WriteHandlers,
   ...m60WriteHandlers,
   ...m60Handlers,
+  ...m85WriteHandlers,
+  ...m85RollWriteHandlers,
   ...m85Handlers,
   ...m61Handlers,
   ...m62Handlers,

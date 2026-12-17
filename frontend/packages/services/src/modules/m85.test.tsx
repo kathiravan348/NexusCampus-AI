@@ -6,8 +6,8 @@ import {
   USER,
   resetMockDb,
 } from "@nexus/mocks";
-import { renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   useCrisisLog,
   useEmergencyAiDraft,
@@ -16,12 +16,19 @@ import {
   useEmergencyEvent,
   useEmergencyEvents,
   useMusterEntries,
+  useRecordMusterEntry,
+  useRecordReunification,
   useReunifications,
+  useStartEmergency,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
 startMockServer();
-afterEach(() => resetMockDb());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+  resetMockDb();
+});
 
 describe("M85 hooks", () => {
   it("loads events, broadcasts, muster, reunifications, crisis log and AI drafts", async () => {
@@ -61,5 +68,99 @@ describe("M85 hooks", () => {
       { timeout: 5000 },
     );
     expect(result.current.idle.fetchStatus).toBe("idle");
+  });
+
+  it("queues muster and reunification offline and sends each once when online", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-15T10:00:00Z"));
+    const connection = vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(true);
+    const fetchRequests = vi.spyOn(globalThis, "fetch");
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const db = freshDb();
+    const { result, rerender } = renderHook(
+      (eventId: string | undefined) => ({
+        start: useStartEmergency(),
+        mark: useRecordMusterEntry(),
+        release: useRecordReunification(),
+        originalMuster: useMusterEntries({
+          eventId: EMERGENCY_EVENT.rvStorm,
+          personKind: "learner",
+        }),
+        originalReleases: useReunifications({ learnerId: LEARNER.rvOliver }),
+        muster: useMusterEntries({ eventId }),
+        releases: useReunifications({ eventId }),
+      }),
+      { initialProps: undefined as string | undefined, wrapper: wrapper({ db }) },
+    );
+    await waitFor(
+      () => {
+        expect(result.current.originalMuster.data?.items[0]?.personRefId).toBeDefined();
+        expect(result.current.originalReleases.data?.items[0]?.collectorRefId).toBeTruthy();
+      },
+      { timeout: 5000 },
+    );
+    const personRefId = result.current.originalMuster.data!.items[0]!.personRefId;
+    const collectorRefId = result.current.originalReleases.data!.items[0]!.collectorRefId;
+    const event = await result.current.start.mutateAsync({
+      campusId: null,
+      kind: "fire",
+      mode: "drill",
+      title: "Offline test drill",
+    });
+    rerender(event.id);
+    await waitFor(
+      () => {
+        expect(result.current.muster.data?.total).toBe(0);
+        expect(result.current.releases.data?.total).toBe(0);
+      },
+      { timeout: 5000 },
+    );
+
+    function posts(path: string) {
+      return fetchRequests.mock.calls.filter(([input, init]) => {
+        const url = input instanceof Request ? input.url : String(input);
+        const method = input instanceof Request ? input.method : init?.method;
+        return method === "POST" && new URL(url, window.location.origin).pathname.endsWith(path);
+      });
+    }
+
+    connection.mockReturnValue(false);
+    const shared = { eventId: event.id, deviceId: "test-tablet" };
+    await act(async () => {
+      const marked = await result.current.mark.mutateAsync({
+        ...shared,
+        clientId: globalThis.crypto.randomUUID(),
+        personKind: "learner",
+        personRefId,
+        status: "safe",
+        assemblyPoint: null,
+        at: event.startedAt,
+      });
+      const released = await result.current.release.mutateAsync({
+        ...shared,
+        clientId: globalThis.crypto.randomUUID(),
+        learnerId: LEARNER.rvOliver,
+        collectorKind: "guardian",
+        collectorRefId,
+        verification: "photo_id",
+        releasedAt: event.startedAt,
+      });
+      expect(marked.queued).toBe(true);
+      expect(released.queued).toBe(true);
+    });
+    expect(posts("/muster-entries")).toHaveLength(0);
+    expect(posts("/reunifications")).toHaveLength(0);
+
+    connection.mockReturnValue(true);
+    window.dispatchEvent(new Event("online"));
+    await waitFor(
+      () => {
+        expect(result.current.muster.data?.total).toBe(1);
+        expect(result.current.releases.data?.total).toBe(1);
+      },
+      { timeout: 5000 },
+    );
+    expect(posts("/muster-entries")).toHaveLength(1);
+    expect(posts("/reunifications")).toHaveLength(1);
   });
 });
