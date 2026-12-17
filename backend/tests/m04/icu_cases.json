@@ -1232,6 +1232,10 @@
     "valid": true
   },
   {
+    "text": "Active only",
+    "valid": true
+  },
+  {
     "text": "Active sessions",
     "valid": true
   },
@@ -1968,6 +1972,10 @@
     "valid": true
   },
   {
+    "text": "Arrived {time}",
+    "valid": true
+  },
+  {
     "text": "As of {date}",
     "valid": true
   },
@@ -2420,6 +2428,10 @@
     "valid": true
   },
   {
+    "text": "Badge {badge}",
+    "valid": true
+  },
+  {
     "text": "Balance",
     "valid": true
   },
@@ -2737,6 +2749,10 @@
   },
   {
     "text": "Campus",
+    "valid": true
+  },
+  {
+    "text": "Campus card",
     "valid": true
   },
   {
@@ -3952,6 +3968,10 @@
     "valid": true
   },
   {
+    "text": "Contractor",
+    "valid": true
+  },
+  {
     "text": "Contrast guard",
     "valid": true
   },
@@ -3989,6 +4009,10 @@
   },
   {
     "text": "Correction",
+    "valid": true
+  },
+  {
+    "text": "Corrects an earlier entry",
     "valid": true
   },
   {
@@ -4424,6 +4448,10 @@
     "valid": true
   },
   {
+    "text": "Custody limit",
+    "valid": true
+  },
+  {
     "text": "Custom",
     "valid": true
   },
@@ -4701,6 +4729,10 @@
   },
   {
     "text": "Delivered",
+    "valid": true
+  },
+  {
+    "text": "Delivery",
     "valid": true
   },
   {
@@ -5073,6 +5105,10 @@
   },
   {
     "text": "Drink",
+    "valid": true
+  },
+  {
+    "text": "Driving licence",
     "valid": true
   },
   {
@@ -5896,6 +5932,10 @@
     "valid": true
   },
   {
+    "text": "Everyone",
+    "valid": true
+  },
+  {
     "text": "Everything on this device is sent.",
     "valid": true
   },
@@ -5949,6 +5989,14 @@
   },
   {
     "text": "Excused",
+    "valid": true
+  },
+  {
+    "text": "Expected",
+    "valid": true
+  },
+  {
+    "text": "Expected {from} – {to}",
     "valid": true
   },
   {
@@ -6436,6 +6484,10 @@
     "valid": true
   },
   {
+    "text": "From {from}",
+    "valid": true
+  },
+  {
     "text": "From {module}",
     "valid": true
   },
@@ -6485,6 +6537,10 @@
   },
   {
     "text": "GPA {scale, number} இல் {gpa}",
+    "valid": true
+  },
+  {
+    "text": "Gate log",
     "valid": true
   },
   {
@@ -6664,11 +6720,19 @@
     "valid": true
   },
   {
+    "text": "Guardian visit",
+    "valid": true
+  },
+  {
     "text": "Guardians",
     "valid": true
   },
   {
     "text": "Guardians could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Guest",
     "valid": true
   },
   {
@@ -7001,6 +7065,10 @@
   },
   {
     "text": "Importing",
+    "valid": true
+  },
+  {
+    "text": "In",
     "valid": true
   },
   {
@@ -7749,6 +7817,10 @@
   },
   {
     "text": "Left on",
+    "valid": true
+  },
+  {
+    "text": "Left {time}",
     "valid": true
   },
   {
@@ -8900,6 +8972,10 @@
     "valid": true
   },
   {
+    "text": "National ID",
+    "valid": true
+  },
+  {
     "text": "Navigation menu",
     "valid": true
   },
@@ -9505,6 +9581,10 @@
   },
   {
     "text": "No entries yet.",
+    "valid": true
+  },
+  {
+    "text": "No entry",
     "valid": true
   },
   {
@@ -10556,6 +10636,10 @@
     "valid": true
   },
   {
+    "text": "Official",
+    "valid": true
+  },
+  {
     "text": "Offline",
     "valid": true
   },
@@ -10593,6 +10677,10 @@
   },
   {
     "text": "On notice",
+    "valid": true
+  },
+  {
+    "text": "On site",
     "valid": true
   },
   {
@@ -10845,6 +10933,10 @@
   },
   {
     "text": "Other voices",
+    "valid": true
+  },
+  {
+    "text": "Out",
     "valid": true
   },
   {
@@ -11148,6 +11240,10 @@
     "valid": true
   },
   {
+    "text": "Passport",
+    "valid": true
+  },
+  {
     "text": "Password",
     "valid": true
   },
@@ -11385,6 +11481,10 @@
   },
   {
     "text": "Pickup allowed",
+    "valid": true
+  },
+  {
+    "text": "Pickup blocked",
     "valid": true
   },
   {
@@ -11940,6 +12040,18 @@
     "valid": true
   },
   {
+    "text": "QR code",
+    "valid": true
+  },
+  {
+    "text": "QR कोड",
+    "valid": true
+  },
+  {
+    "text": "QR குறியீடு",
+    "valid": true
+  },
+  {
     "text": "Quantity",
     "valid": true
   },
@@ -12117,6 +12229,10 @@
   },
   {
     "text": "Reason (optional)",
+    "valid": true
+  },
+  {
+    "text": "Reason for denial: {reason}",
     "valid": true
   },
   {
@@ -12389,6 +12505,10 @@
   },
   {
     "text": "Recorded",
+    "valid": true
+  },
+  {
+    "text": "Recorded at the desk",
     "valid": true
   },
   {
@@ -12905,6 +13025,10 @@
   },
   {
     "text": "Restricted",
+    "valid": true
+  },
+  {
+    "text": "Restrictions",
     "valid": true
   },
   {
@@ -13681,6 +13805,10 @@
   },
   {
     "text": "See devices and sync",
+    "valid": true
+  },
+  {
+    "text": "See expected visitors, the gate log and gate restrictions.",
     "valid": true
   },
   {
@@ -16896,6 +17024,22 @@
     "valid": true
   },
   {
+    "text": "Visitor",
+    "valid": true
+  },
+  {
+    "text": "Visitor passes, who came and went at the gate, and who the gate must stop.",
+    "valid": true
+  },
+  {
+    "text": "Visitors",
+    "valid": true
+  },
+  {
+    "text": "Visitors & gate",
+    "valid": true
+  },
+  {
     "text": "Vocational & technical",
     "valid": true
   },
@@ -17081,6 +17225,10 @@
   },
   {
     "text": "Where Assist may help",
+    "valid": true
+  },
+  {
+    "text": "Who",
     "valid": true
   },
   {
@@ -18860,11 +19008,19 @@
     "valid": true
   },
   {
+    "text": "{from} से",
+    "valid": true
+  },
+  {
     "text": "{from} से {until} तक मान्य",
     "valid": true
   },
   {
     "text": "{from} से मान्य",
+    "valid": true
+  },
+  {
+    "text": "{from} முதல்",
     "valid": true
   },
   {
@@ -18988,7 +19144,19 @@
     "valid": true
   },
   {
+    "text": "{kind} ending {last4}",
+    "valid": true
+  },
+  {
     "text": "{kind} · {date}",
+    "valid": true
+  },
+  {
+    "text": "{kind}, अंतिम अंक {last4}",
+    "valid": true
+  },
+  {
+    "text": "{kind}, கடைசி எழுத்துகள் {last4}",
     "valid": true
   },
   {
@@ -20316,6 +20484,10 @@
     "valid": true
   },
   {
+    "text": "अधिकारी",
+    "valid": true
+  },
+  {
     "text": "अधिकृत व्यक्ति",
     "valid": true
   },
@@ -20752,6 +20924,18 @@
     "valid": true
   },
   {
+    "text": "अपेक्षित",
+    "valid": true
+  },
+  {
+    "text": "अपेक्षित {from} – {to}",
+    "valid": true
+  },
+  {
+    "text": "अपेक्षित आगंतुक, गेट लॉग और गेट प्रतिबंध देखें।",
+    "valid": true
+  },
+  {
     "text": "अपेक्षित: {quantity}",
     "valid": true
   },
@@ -20772,6 +20956,10 @@
     "valid": true
   },
   {
+    "text": "अभिभावक भेंट",
+    "valid": true
+  },
+  {
     "text": "अभिभावक रिपोर्ट",
     "valid": true
   },
@@ -20789,6 +20977,10 @@
   },
   {
     "text": "अभिरक्षक: {name}",
+    "valid": true
+  },
+  {
+    "text": "अभिरक्षा सीमा",
     "valid": true
   },
   {
@@ -21584,11 +21776,27 @@
     "valid": true
   },
   {
+    "text": "आगंतुक",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक और गेट",
+    "valid": true
+  },
+  {
     "text": "आगंतुक देखें",
     "valid": true
   },
   {
+    "text": "आगंतुक पास, गेट पर कौन आया और गया, और गेट पर किसे रोकना है।",
+    "valid": true
+  },
+  {
     "text": "आगंतुक प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "आगमन {time}",
     "valid": true
   },
   {
@@ -24484,6 +24692,10 @@
     "valid": true
   },
   {
+    "text": "केवल सक्रिय",
+    "valid": true
+  },
+  {
     "text": "कैंटीन में बिक्री करें",
     "valid": true
   },
@@ -24493,6 +24705,10 @@
   },
   {
     "text": "कैंपस का नाम",
+    "valid": true
+  },
+  {
+    "text": "कैंपस कार्ड",
     "valid": true
   },
   {
@@ -24965,6 +25181,10 @@
   },
   {
     "text": "कोर्स प्रतिक्रिया",
+    "valid": true
+  },
+  {
+    "text": "कौन",
     "valid": true
   },
   {
@@ -25492,6 +25712,10 @@
     "valid": true
   },
   {
+    "text": "गेट लॉग",
+    "valid": true
+  },
+  {
     "text": "गैर-सरकारी संगठन",
     "valid": true
   },
@@ -25593,6 +25817,10 @@
   },
   {
     "text": "चलते कोर्स, सत्र पैक, बुकिंग और विद्यार्थी प्रगति।",
+    "valid": true
+  },
+  {
+    "text": "चले गए",
     "valid": true
   },
   {
@@ -26388,6 +26616,10 @@
     "valid": true
   },
   {
+    "text": "ठेकेदार",
+    "valid": true
+  },
+  {
     "text": "डाउनलोड करें",
     "valid": true
   },
@@ -26477,6 +26709,10 @@
   },
   {
     "text": "डिब्बा",
+    "valid": true
+  },
+  {
+    "text": "डिलीवरी",
     "valid": true
   },
   {
@@ -26584,6 +26820,10 @@
     "valid": true
   },
   {
+    "text": "डेस्क पर दर्ज",
+    "valid": true
+  },
+  {
     "text": "डैशबोर्ड",
     "valid": true
   },
@@ -26597,6 +26837,10 @@
   },
   {
     "text": "ड्राइव के लिए आवेदन करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग लाइसेंस",
     "valid": true
   },
   {
@@ -27261,6 +27505,10 @@
   },
   {
     "text": "निकाय, बैठक का शीर्षक और कार्यसूची दर्ज करें। समाप्ति का समय शुरुआत के बाद और 12 घंटे के भीतर होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "निकास",
     "valid": true
   },
   {
@@ -27984,6 +28232,10 @@
     "valid": true
   },
   {
+    "text": "परिसर में",
+    "valid": true
+  },
+  {
     "text": "परीक्षण",
     "valid": true
   },
@@ -28109,6 +28361,10 @@
   },
   {
     "text": "पहले एक उत्तर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "पहले की प्रविष्टि का सुधार",
     "valid": true
   },
   {
@@ -28385,6 +28641,10 @@
   },
   {
     "text": "पासकी",
+    "valid": true
+  },
+  {
+    "text": "पासपोर्ट",
     "valid": true
   },
   {
@@ -28960,6 +29220,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिबंध",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंधित",
     "valid": true
   },
@@ -29272,6 +29536,10 @@
     "valid": true
   },
   {
+    "text": "प्रवेश अस्वीकृत",
+    "valid": true
+  },
+  {
     "text": "प्रवेश तिथि",
     "valid": true
   },
@@ -29305,6 +29573,10 @@
   },
   {
     "text": "प्रवेश रिकॉर्ड लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश वर्जित",
     "valid": true
   },
   {
@@ -29441,6 +29713,10 @@
   },
   {
     "text": "प्रस्तुति दर्ज की गई।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान {time}",
     "valid": true
   },
   {
@@ -30201,6 +30477,10 @@
   },
   {
     "text": "बैज",
+    "valid": true
+  },
+  {
+    "text": "बैज {badge}",
     "valid": true
   },
   {
@@ -31800,6 +32080,10 @@
     "valid": true
   },
   {
+    "text": "राष्ट्रीय पहचान पत्र",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्ड का प्रकार",
     "valid": true
   },
@@ -32093,6 +32377,10 @@
   },
   {
     "text": "लीटर",
+    "valid": true
+  },
+  {
+    "text": "ले जाना वर्जित",
     "valid": true
   },
   {
@@ -35796,6 +36084,10 @@
     "valid": true
   },
   {
+    "text": "हाथ से दर्ज",
+    "valid": true
+  },
+  {
     "text": "हाल की आवाजाही",
     "valid": true
   },
@@ -35969,6 +36261,14 @@
   },
   {
     "text": "அடையவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அடையாள அட்டை",
+    "valid": true
+  },
+  {
+    "text": "அடையாள அட்டை {badge}",
     "valid": true
   },
   {
@@ -36156,6 +36456,10 @@
     "valid": true
   },
   {
+    "text": "அதிகாரி",
+    "valid": true
+  },
+  {
     "text": "அது செயல்படவில்லை. பக்கத்தை மீண்டும் ஏற்றி முயலவும்.",
     "valid": true
   },
@@ -36229,6 +36533,10 @@
   },
   {
     "text": "அனுமதி பெற்றுள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதி மறுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -36313,6 +36621,10 @@
   },
   {
     "text": "அனைத்தும்",
+    "valid": true
+  },
+  {
+    "text": "அனைவரும்",
     "valid": true
   },
   {
@@ -36765,6 +37077,10 @@
   },
   {
     "text": "அழைத்துச் செல்ல அனுமதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்லத் தடை",
     "valid": true
   },
   {
@@ -39912,6 +40228,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளே",
+    "valid": true
+  },
+  {
     "text": "ஊடக உருப்படிகள்",
     "valid": true
   },
@@ -40220,7 +40540,19 @@
     "valid": true
   },
   {
+    "text": "எதிர்பார்க்கப்படுகிறது",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கும் பார்வையாளர்கள், வாயில் பதிவு மற்றும் வாயில் கட்டுப்பாடுகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "எதிர்பார்த்தது: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்ப்பு {from} – {to}",
     "valid": true
   },
   {
@@ -40600,6 +40932,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்பந்ததாரர்",
+    "valid": true
+  },
+  {
     "text": "ஒப்பந்தப் பணி",
     "valid": true
   },
@@ -40864,6 +41200,10 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநர் உரிமம்",
+    "valid": true
+  },
+  {
     "text": "ஓய்வு",
     "valid": true
   },
@@ -40897,6 +41237,10 @@
   },
   {
     "text": "கடவுச்சாவி",
+    "valid": true
+  },
+  {
+    "text": "கடவுச்சீட்டு",
     "valid": true
   },
   {
@@ -41137,6 +41481,10 @@
   },
   {
     "text": "கட்டுப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்பாடுகள்",
     "valid": true
   },
   {
@@ -41809,6 +42157,10 @@
   },
   {
     "text": "காப்பகம்",
+    "valid": true
+  },
+  {
+    "text": "காப்பு வரம்பு",
     "valid": true
   },
   {
@@ -43376,6 +43728,10 @@
     "valid": true
   },
   {
+    "text": "சென்ற நேரம் {time}",
+    "valid": true
+  },
+  {
     "text": "செமஸ்டர்",
     "valid": true
   },
@@ -43469,6 +43825,10 @@
   },
   {
     "text": "செயலில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ளவை மட்டும்",
     "valid": true
   },
   {
@@ -44860,6 +45220,10 @@
     "valid": true
   },
   {
+    "text": "தேசிய அடையாள அட்டை",
+    "valid": true
+  },
+  {
     "text": "தேடல்",
     "valid": true
   },
@@ -46232,6 +46596,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் இணைப்பில் இல்லை. முன்பு ஏற்றிய பதிவுகள் கிடைக்கும்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் இணையமின்றி உள்ளீர்கள். முன்பு ஏற்றிய வகுப்புப் பொறுப்புத் தகவல்களைப் பார்க்கலாம்.",
     "valid": true
   },
@@ -46293,6 +46661,10 @@
   },
   {
     "text": "நுண் சான்று",
+    "valid": true
+  },
+  {
+    "text": "நுழைவு இல்லை",
     "valid": true
   },
   {
@@ -48052,6 +48424,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலர் வருகை",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -48084,11 +48460,27 @@
     "valid": true
   },
   {
+    "text": "பார்வையாளர்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் அனுமதிச்சீட்டுகள், வாயிலில் வந்தவர்கள் சென்றவர்கள், வாயிலில் யாரை நிறுத்த வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "பார்வையாளர்களை நிர்வகி",
     "valid": true
   },
   {
     "text": "பார்வையாளர்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர்கள் & வாயில்",
     "valid": true
   },
   {
@@ -48992,6 +49384,10 @@
     "valid": true
   },
   {
+    "text": "மறுப்புக்கான காரணம்: {reason}",
+    "valid": true
+  },
+  {
     "text": "மறுமணப் பெற்றோர்",
     "valid": true
   },
@@ -49704,6 +50100,10 @@
     "valid": true
   },
   {
+    "text": "முந்தைய பதிவைத் திருத்துகிறது",
+    "valid": true
+  },
+  {
     "text": "முந்தைய மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -49984,6 +50384,10 @@
     "valid": true
   },
   {
+    "text": "மேசையில் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மேனிஃபெஸ்ட் ஐடி: {id}",
     "valid": true
   },
@@ -50145,6 +50549,10 @@
   },
   {
     "text": "யாரும் தெரியவில்லை",
+    "valid": true
+  },
+  {
+    "text": "யார்",
     "valid": true
   },
   {
@@ -50333,6 +50741,10 @@
   },
   {
     "text": "வடிவத்தின் நேரடி முன்னோட்டம்",
+    "valid": true
+  },
+  {
+    "text": "வந்த நேரம் {time}",
     "valid": true
   },
   {
@@ -50664,6 +51076,10 @@
     "valid": true
   },
   {
+    "text": "வளாக அட்டை",
+    "valid": true
+  },
+  {
     "text": "வளாக வசதிகளின் முன்பதிவுகளைப் பார்",
     "valid": true
   },
@@ -50693,6 +51109,10 @@
   },
   {
     "text": "வளாகங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வளாகத்தில்",
     "valid": true
   },
   {
@@ -50949,6 +51369,10 @@
   },
   {
     "text": "வாயிலில் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "வாயில் பதிவு",
     "valid": true
   },
   {
@@ -51300,6 +51724,10 @@
     "valid": true
   },
   {
+    "text": "விநியோகம்",
+    "valid": true
+  },
+  {
     "text": "வினா",
     "valid": true
   },
@@ -51333,6 +51761,10 @@
   },
   {
     "text": "விருது வரவு",
+    "valid": true
+  },
+  {
+    "text": "விருந்தினர்",
     "valid": true
   },
   {
@@ -51665,6 +52097,14 @@
   },
   {
     "text": "வெளியீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "வெளியே",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறினார்",
     "valid": true
   },
   {

@@ -89,3 +89,9 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M88 | Archive & statutory returns | [m88.md](api/people-ops/m88.md) |
 | M89 | Labs, workshops & equipment | [m89.md](api/people-ops/m89.md) |
 | M90 | Governance & policies | [m90.md](api/people-ops/m90.md) |
+
+## Campus life
+
+| Module | Name | File |
+|---|---|---|
+| M60 | Visitors & gate | [m60.md](api/campus-life/m60.md) |
