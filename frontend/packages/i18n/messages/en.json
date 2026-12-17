@@ -22427,6 +22427,338 @@
     "message": "{from} – {to}",
     "description": "Restriction start and end dates"
   },
+  "m61.nav.title": {
+    "message": "Health centre",
+    "description": "Navigation label for the M61 Health centre module"
+  },
+  "m61.nav.summary": {
+    "message": "Clinic visits, allergies, immunisations, incidents and medication",
+    "description": "Home tile summary for the M61 Health centre module"
+  },
+  "m61.page.intro": {
+    "message": "Restricted clinic visits, allergy plans, immunisations, health incidents and medication records.",
+    "description": "Introductory text on the Health centre page"
+  },
+  "m61.page.restricted": {
+    "message": "Restricted health data — every view is recorded",
+    "description": "Notice explaining that every health centre view is audited"
+  },
+  "m61.page.offline": {
+    "message": "You are offline. Showing saved health records.",
+    "description": "Offline notice on the Health centre page"
+  },
+  "m61.tab.visits": {
+    "message": "Visits",
+    "description": "Tab label for clinic visits"
+  },
+  "m61.tab.allergies": {
+    "message": "Allergies",
+    "description": "Tab label for allergies"
+  },
+  "m61.tab.immunisations": {
+    "message": "Immunisations",
+    "description": "Tab label for immunisations"
+  },
+  "m61.tab.incidents": {
+    "message": "Incidents",
+    "description": "Tab label for health incidents"
+  },
+  "m61.tab.medication": {
+    "message": "Medication",
+    "description": "Tab label for medication orders and doses"
+  },
+  "m61.patient.learner": {
+    "message": "Learner",
+    "description": "Fallback patient label for a learner"
+  },
+  "m61.patient.staff": {
+    "message": "Staff member",
+    "description": "Patient label for a staff member"
+  },
+  "m61.guardianNotifiedAt": {
+    "message": "Guardian told: {time}",
+    "description": "Time when the guardian was notified"
+  },
+  "m61.filter.patientKind": {
+    "message": "Patient",
+    "description": "Filter label for patient kind on clinic visits"
+  },
+  "m61.filter.allPatients": {
+    "message": "All patients",
+    "description": "Filter option for all patient kinds"
+  },
+  "m61.filter.severity": {
+    "message": "Severity",
+    "description": "Filter label for allergy severity"
+  },
+  "m61.filter.allSeverities": {
+    "message": "All severities",
+    "description": "Filter option for all allergy severities"
+  },
+  "m61.filter.injury": {
+    "message": "Injury",
+    "description": "Filter label for health incident injury level"
+  },
+  "m61.filter.allInjuries": {
+    "message": "All injuries",
+    "description": "Filter option for all injury levels"
+  },
+  "m61.visit.openOnly": {
+    "message": "Open only",
+    "description": "Switch label to show only open clinic visits"
+  },
+  "m61.visit.open": {
+    "message": "Open",
+    "description": "Badge label for an open clinic visit with no outcome yet"
+  },
+  "m61.visit.arrivedAt": {
+    "message": "Arrived: {time}",
+    "description": "Arrival time of a clinic visit"
+  },
+  "m61.visit.leftAt": {
+    "message": "Left: {time}",
+    "description": "Departure time of a clinic visit"
+  },
+  "m61.visit.showAssessment": {
+    "message": "Show assessment",
+    "description": "Button label to expand a clinic visit assessment"
+  },
+  "m61.visit.hideAssessment": {
+    "message": "Hide assessment",
+    "description": "Button label to collapse a clinic visit assessment"
+  },
+  "m61.visit.outcome.returnedToClass": {
+    "message": "Returned to class",
+    "description": "Clinic visit outcome: returned to class"
+  },
+  "m61.visit.outcome.rested": {
+    "message": "Rested",
+    "description": "Clinic visit outcome: rested"
+  },
+  "m61.visit.outcome.sentHome": {
+    "message": "Sent home",
+    "description": "Clinic visit outcome: sent home"
+  },
+  "m61.visit.outcome.referred": {
+    "message": "Referred",
+    "description": "Clinic visit outcome: referred"
+  },
+  "m61.visit.outcome.hospital": {
+    "message": "Hospital",
+    "description": "Clinic visit outcome: hospital"
+  },
+  "m61.allergy.severity.mild": {
+    "message": "Mild",
+    "description": "Allergy severity: mild"
+  },
+  "m61.allergy.severity.moderate": {
+    "message": "Moderate",
+    "description": "Allergy severity: moderate"
+  },
+  "m61.allergy.severity.severe": {
+    "message": "Severe",
+    "description": "Allergy severity: severe"
+  },
+  "m61.allergy.severity.anaphylaxis": {
+    "message": "Anaphylaxis",
+    "description": "Allergy severity: anaphylaxis"
+  },
+  "m61.allergy.tag.gluten": {
+    "message": "Gluten",
+    "description": "EU food allergen tag: gluten"
+  },
+  "m61.allergy.tag.crustaceans": {
+    "message": "Crustaceans",
+    "description": "EU food allergen tag: crustaceans"
+  },
+  "m61.allergy.tag.eggs": {
+    "message": "Eggs",
+    "description": "EU food allergen tag: eggs"
+  },
+  "m61.allergy.tag.fish": {
+    "message": "Fish",
+    "description": "EU food allergen tag: fish"
+  },
+  "m61.allergy.tag.peanuts": {
+    "message": "Peanuts",
+    "description": "EU food allergen tag: peanuts"
+  },
+  "m61.allergy.tag.soy": {
+    "message": "Soy",
+    "description": "EU food allergen tag: soy"
+  },
+  "m61.allergy.tag.milk": {
+    "message": "Milk",
+    "description": "EU food allergen tag: milk"
+  },
+  "m61.allergy.tag.treeNuts": {
+    "message": "Tree nuts",
+    "description": "EU food allergen tag: tree nuts"
+  },
+  "m61.allergy.tag.celery": {
+    "message": "Celery",
+    "description": "EU food allergen tag: celery"
+  },
+  "m61.allergy.tag.mustard": {
+    "message": "Mustard",
+    "description": "EU food allergen tag: mustard"
+  },
+  "m61.allergy.tag.sesame": {
+    "message": "Sesame",
+    "description": "EU food allergen tag: sesame"
+  },
+  "m61.allergy.tag.sulphites": {
+    "message": "Sulphites",
+    "description": "EU food allergen tag: sulphites"
+  },
+  "m61.allergy.tag.lupin": {
+    "message": "Lupin",
+    "description": "EU food allergen tag: lupin"
+  },
+  "m61.allergy.tag.molluscs": {
+    "message": "Molluscs",
+    "description": "EU food allergen tag: molluscs"
+  },
+  "m61.allergy.reaction": {
+    "message": "Reaction: {reaction}",
+    "description": "Allergy reaction text"
+  },
+  "m61.allergy.planOnFile": {
+    "message": "Emergency plan on file",
+    "description": "Badge showing an allergy emergency plan file is attached"
+  },
+  "m61.allergy.verified": {
+    "message": "Verified",
+    "description": "Badge showing an allergy record has been verified by staff"
+  },
+  "m61.immunisation.dose": {
+    "message": "Dose {number}",
+    "description": "Immunisation dose number"
+  },
+  "m61.immunisation.givenOn": {
+    "message": "Given on {date}",
+    "description": "Date an immunisation dose was given"
+  },
+  "m61.immunisation.evidenceOnFile": {
+    "message": "Evidence on file",
+    "description": "Badge showing immunisation evidence file is attached"
+  },
+  "m61.immunisation.source.clinic": {
+    "message": "Clinic",
+    "description": "Immunisation source: clinic"
+  },
+  "m61.immunisation.source.guardianRecord": {
+    "message": "Guardian record",
+    "description": "Immunisation source: guardian record"
+  },
+  "m61.immunisation.source.outsideProvider": {
+    "message": "Outside provider",
+    "description": "Immunisation source: outside provider"
+  },
+  "m61.incident.occurredAt": {
+    "message": "Occurred: {time}",
+    "description": "Time a health incident occurred"
+  },
+  "m61.incident.place": {
+    "message": "Place: {place}",
+    "description": "Location where a health incident occurred"
+  },
+  "m61.incident.duringEmergency": {
+    "message": "During an emergency",
+    "description": "Badge showing a health incident is linked to an emergency event"
+  },
+  "m61.incident.injury.none": {
+    "message": "No injury",
+    "description": "Health incident injury level: none"
+  },
+  "m61.incident.injury.minor": {
+    "message": "Minor",
+    "description": "Health incident injury level: minor"
+  },
+  "m61.incident.injury.needsTreatment": {
+    "message": "Needs treatment",
+    "description": "Health incident injury level: needs treatment"
+  },
+  "m61.incident.injury.serious": {
+    "message": "Serious",
+    "description": "Health incident injury level: serious"
+  },
+  "m61.medication.activeOnly": {
+    "message": "Active only",
+    "description": "Switch label to show only active medication orders"
+  },
+  "m61.medication.consentOnFile": {
+    "message": "Consent on file",
+    "description": "Badge showing guardian consent file is attached to a medication order"
+  },
+  "m61.medication.startsOn": {
+    "message": "From {from}",
+    "description": "Medication order start date with no end date"
+  },
+  "m61.medication.period": {
+    "message": "{from} – {to}",
+    "description": "Medication order start and end dates"
+  },
+  "m61.medication.storedAt": {
+    "message": "Stored at: {place}",
+    "description": "Where a medication is stored"
+  },
+  "m61.medication.dosesHeading": {
+    "message": "Doses given",
+    "description": "Heading for the selected medication order's administration log"
+  },
+  "m61.medication.route.oral": {
+    "message": "Oral",
+    "description": "Medication route: oral"
+  },
+  "m61.medication.route.inhaled": {
+    "message": "Inhaled",
+    "description": "Medication route: inhaled"
+  },
+  "m61.medication.route.topical": {
+    "message": "Topical",
+    "description": "Medication route: topical"
+  },
+  "m61.medication.route.injection": {
+    "message": "Injection",
+    "description": "Medication route: injection"
+  },
+  "m61.medication.route.other": {
+    "message": "Other",
+    "description": "Medication route: other"
+  },
+  "m61.medication.schedule.asNeeded": {
+    "message": "As needed",
+    "description": "Medication schedule: as needed"
+  },
+  "m61.medication.schedule.daily": {
+    "message": "Daily",
+    "description": "Medication schedule: daily"
+  },
+  "m61.medication.schedule.withMeals": {
+    "message": "With meals",
+    "description": "Medication schedule: with meals"
+  },
+  "m61.medication.schedule.other": {
+    "message": "Other",
+    "description": "Medication schedule: other"
+  },
+  "m61.medication.outcome.given": {
+    "message": "Given",
+    "description": "Medication administration outcome: given"
+  },
+  "m61.medication.outcome.refused": {
+    "message": "Refused",
+    "description": "Medication administration outcome: refused"
+  },
+  "m61.medication.outcome.missed": {
+    "message": "Missed",
+    "description": "Medication administration outcome: missed"
+  },
+  "m61.medication.outcome.notAvailable": {
+    "message": "Not available",
+    "description": "Medication administration outcome: not available"
+  },
   "m61.permission.healthRead": {
     "message": "View health records",
     "description": "Permission description: View clinic visits, allergies and immunisations."

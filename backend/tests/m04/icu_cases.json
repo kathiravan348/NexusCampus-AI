@@ -1540,6 +1540,10 @@
     "valid": true
   },
   {
+    "text": "All injuries",
+    "valid": true
+  },
+  {
     "text": "All institution data",
     "valid": true
   },
@@ -1564,6 +1568,10 @@
     "valid": true
   },
   {
+    "text": "All patients",
+    "valid": true
+  },
+  {
     "text": "All products",
     "valid": true
   },
@@ -1580,6 +1588,10 @@
     "valid": true
   },
   {
+    "text": "All severities",
+    "valid": true
+  },
+  {
     "text": "All staff",
     "valid": true
   },
@@ -1593,6 +1605,10 @@
   },
   {
     "text": "All subject offerings",
+    "valid": true
+  },
+  {
+    "text": "Allergies",
     "valid": true
   },
   {
@@ -1677,6 +1693,10 @@
   },
   {
     "text": "An advisor reviews AI advice. It never registers a learner.",
+    "valid": true
+  },
+  {
+    "text": "Anaphylaxis",
     "valid": true
   },
   {
@@ -2005,6 +2025,14 @@
   },
   {
     "text": "Arrived {time}",
+    "valid": true
+  },
+  {
+    "text": "Arrived: {time}",
+    "valid": true
+  },
+  {
+    "text": "As needed",
     "valid": true
   },
   {
@@ -2972,6 +3000,10 @@
     "valid": true
   },
   {
+    "text": "Celery",
+    "valid": true
+  },
+  {
     "text": "Certificate",
     "valid": true
   },
@@ -3588,6 +3620,14 @@
     "valid": true
   },
   {
+    "text": "Clinic",
+    "valid": true
+  },
+  {
+    "text": "Clinic visits, allergies, immunisations, incidents and medication",
+    "valid": true
+  },
+  {
     "text": "Clinical",
     "valid": true
   },
@@ -3945,6 +3985,10 @@
   },
   {
     "text": "Connect to see this",
+    "valid": true
+  },
+  {
+    "text": "Consent on file",
     "valid": true
   },
   {
@@ -4433,6 +4477,10 @@
   },
   {
     "text": "Critical",
+    "valid": true
+  },
+  {
+    "text": "Crustaceans",
     "valid": true
   },
   {
@@ -5092,6 +5140,14 @@
     "valid": true
   },
   {
+    "text": "Dose {number}",
+    "valid": true
+  },
+  {
+    "text": "Doses given",
+    "valid": true
+  },
+  {
     "text": "Doubts",
     "valid": true
   },
@@ -5256,6 +5312,10 @@
     "valid": true
   },
   {
+    "text": "During an emergency",
+    "valid": true
+  },
+  {
     "text": "E-book",
     "valid": true
   },
@@ -5388,6 +5448,10 @@
     "valid": true
   },
   {
+    "text": "Eggs",
+    "valid": true
+  },
+  {
     "text": "Elective",
     "valid": true
   },
@@ -5453,6 +5517,10 @@
   },
   {
     "text": "Emergency in progress",
+    "valid": true
+  },
+  {
+    "text": "Emergency plan on file",
     "valid": true
   },
   {
@@ -6044,6 +6112,10 @@
     "valid": true
   },
   {
+    "text": "Evidence on file",
+    "valid": true
+  },
+  {
     "text": "Evidence review recorded.",
     "valid": true
   },
@@ -6396,6 +6468,10 @@
     "valid": true
   },
   {
+    "text": "Fish",
+    "valid": true
+  },
+  {
     "text": "Fix each failing colour pair below or use a suggestion before saving.",
     "valid": true
   },
@@ -6672,7 +6748,19 @@
     "valid": true
   },
   {
+    "text": "Given",
+    "valid": true
+  },
+  {
     "text": "Given by",
+    "valid": true
+  },
+  {
+    "text": "Given on {date}",
+    "valid": true
+  },
+  {
+    "text": "Gluten",
     "valid": true
   },
   {
@@ -6812,6 +6900,14 @@
     "valid": true
   },
   {
+    "text": "Guardian record",
+    "valid": true
+  },
+  {
+    "text": "Guardian told: {time}",
+    "valid": true
+  },
+  {
     "text": "Guardian visit",
     "valid": true
   },
@@ -6876,6 +6972,10 @@
     "valid": true
   },
   {
+    "text": "Health centre",
+    "valid": true
+  },
+  {
     "text": "Health fields",
     "valid": true
   },
@@ -6933,6 +7033,10 @@
   },
   {
     "text": "Hide answers",
+    "valid": true
+  },
+  {
+    "text": "Hide assessment",
     "valid": true
   },
   {
@@ -7025,6 +7129,10 @@
   },
   {
     "text": "Home address",
+    "valid": true
+  },
+  {
+    "text": "Hospital",
     "valid": true
   },
   {
@@ -7124,6 +7232,10 @@
     "valid": true
   },
   {
+    "text": "Immunisations",
+    "valid": true
+  },
+  {
     "text": "Import",
     "valid": true
   },
@@ -7204,6 +7316,10 @@
     "valid": true
   },
   {
+    "text": "Incidents",
+    "valid": true
+  },
+  {
     "text": "Include in summary",
     "valid": true
   },
@@ -7256,6 +7372,10 @@
     "valid": true
   },
   {
+    "text": "Inhaled",
+    "valid": true
+  },
+  {
     "text": "Inherit from institution",
     "valid": true
   },
@@ -7264,7 +7384,15 @@
     "valid": true
   },
   {
+    "text": "Injection",
+    "valid": true
+  },
+  {
     "text": "Injured",
+    "valid": true
+  },
+  {
+    "text": "Injury",
     "valid": true
   },
   {
@@ -7924,6 +8052,10 @@
     "valid": true
   },
   {
+    "text": "Left: {time}",
+    "valid": true
+  },
+  {
     "text": "Legal guardian",
     "valid": true
   },
@@ -8225,6 +8357,10 @@
   },
   {
     "text": "Lowercase",
+    "valid": true
+  },
+  {
+    "text": "Lupin",
     "valid": true
   },
   {
@@ -8836,11 +8972,23 @@
     "valid": true
   },
   {
+    "text": "Mild",
+    "valid": true
+  },
+  {
     "text": "Milestones",
     "valid": true
   },
   {
+    "text": "Milk",
+    "valid": true
+  },
+  {
     "text": "Minimum",
+    "valid": true
+  },
+  {
+    "text": "Minor",
     "valid": true
   },
   {
@@ -8908,6 +9056,10 @@
     "valid": true
   },
   {
+    "text": "Moderate",
+    "valid": true
+  },
+  {
     "text": "Moderated",
     "valid": true
   },
@@ -8933,6 +9085,10 @@
   },
   {
     "text": "Modules in your plan, AI credits and usage.",
+    "valid": true
+  },
+  {
+    "text": "Molluscs",
     "valid": true
   },
   {
@@ -9013,6 +9169,10 @@
   },
   {
     "text": "Must be an https:// URL or a path starting with /.",
+    "valid": true
+  },
+  {
+    "text": "Mustard",
     "valid": true
   },
   {
@@ -9121,6 +9281,10 @@
   },
   {
     "text": "Needs the safeguarding switch below.",
+    "valid": true
+  },
+  {
+    "text": "Needs treatment",
     "valid": true
   },
   {
@@ -9789,6 +9953,10 @@
   },
   {
     "text": "No import jobs yet",
+    "valid": true
+  },
+  {
+    "text": "No injury",
     "valid": true
   },
   {
@@ -10480,6 +10648,10 @@
     "valid": true
   },
   {
+    "text": "Not available",
+    "valid": true
+  },
+  {
     "text": "Not checked",
     "valid": true
   },
@@ -10709,6 +10881,10 @@
   },
   {
     "text": "Observer: {name}",
+    "valid": true
+  },
+  {
+    "text": "Occurred: {time}",
     "valid": true
   },
   {
@@ -10944,6 +11120,10 @@
     "valid": true
   },
   {
+    "text": "Open only",
+    "valid": true
+  },
+  {
     "text": "Open payslip PDF",
     "valid": true
   },
@@ -11097,6 +11277,10 @@
   },
   {
     "text": "Outside geofence",
+    "valid": true
+  },
+  {
+    "text": "Outside provider",
     "valid": true
   },
   {
@@ -11384,6 +11568,10 @@
     "valid": true
   },
   {
+    "text": "Patient",
+    "valid": true
+  },
+  {
     "text": "Paused",
     "valid": true
   },
@@ -11473,6 +11661,10 @@
   },
   {
     "text": "Payslips, pay runs, anomaly flags, statutory filings and bank files.",
+    "valid": true
+  },
+  {
+    "text": "Peanuts",
     "valid": true
   },
   {
@@ -11637,6 +11829,10 @@
   },
   {
     "text": "Place store orders",
+    "valid": true
+  },
+  {
+    "text": "Place: {place}",
     "valid": true
   },
   {
@@ -12296,6 +12492,10 @@
     "valid": true
   },
   {
+    "text": "Reaction: {reaction}",
+    "valid": true
+  },
+  {
     "text": "Reactivate",
     "valid": true
   },
@@ -12696,6 +12896,10 @@
     "valid": true
   },
   {
+    "text": "Referred",
+    "valid": true
+  },
+  {
     "text": "Reflection",
     "valid": true
   },
@@ -12721,6 +12925,10 @@
   },
   {
     "text": "Refunds for this payment provider are not available yet.",
+    "valid": true
+  },
+  {
+    "text": "Refused",
     "valid": true
   },
   {
@@ -13164,7 +13372,19 @@
     "valid": true
   },
   {
+    "text": "Rested",
+    "valid": true
+  },
+  {
     "text": "Restricted",
+    "valid": true
+  },
+  {
+    "text": "Restricted clinic visits, allergy plans, immunisations, health incidents and medication records.",
+    "valid": true
+  },
+  {
+    "text": "Restricted health data — every view is recorded",
     "valid": true
   },
   {
@@ -13245,6 +13465,10 @@
   },
   {
     "text": "Returned late",
+    "valid": true
+  },
+  {
+    "text": "Returned to class",
     "valid": true
   },
   {
@@ -14180,6 +14404,10 @@
     "valid": true
   },
   {
+    "text": "Sent home",
+    "valid": true
+  },
+  {
     "text": "Sent on {date}",
     "valid": true
   },
@@ -14204,6 +14432,10 @@
     "valid": true
   },
   {
+    "text": "Serious",
+    "valid": true
+  },
+  {
     "text": "Service",
     "valid": true
   },
@@ -14213,6 +14445,10 @@
   },
   {
     "text": "Service: {name}",
+    "valid": true
+  },
+  {
+    "text": "Sesame",
     "valid": true
   },
   {
@@ -14261,6 +14497,14 @@
   },
   {
     "text": "Set spending limits",
+    "valid": true
+  },
+  {
+    "text": "Severe",
+    "valid": true
+  },
+  {
+    "text": "Severity",
     "valid": true
   },
   {
@@ -14313,6 +14557,10 @@
   },
   {
     "text": "Show answers",
+    "valid": true
+  },
+  {
+    "text": "Show assessment",
     "valid": true
   },
   {
@@ -14493,6 +14741,10 @@
   },
   {
     "text": "Sources",
+    "valid": true
+  },
+  {
+    "text": "Soy",
     "valid": true
   },
   {
@@ -14800,6 +15052,10 @@
     "valid": true
   },
   {
+    "text": "Stored at: {place}",
+    "valid": true
+  },
+  {
     "text": "Stores, stock levels, recent movements, the asset register, stock counts and asset audits.",
     "valid": true
   },
@@ -15001,6 +15257,10 @@
   },
   {
     "text": "Suggestion rejected.",
+    "valid": true
+  },
+  {
+    "text": "Sulphites",
     "valid": true
   },
   {
@@ -16212,6 +16472,10 @@
     "valid": true
   },
   {
+    "text": "Topical",
+    "valid": true
+  },
+  {
     "text": "Total",
     "valid": true
   },
@@ -16293,6 +16557,10 @@
   },
   {
     "text": "Travel",
+    "valid": true
+  },
+  {
+    "text": "Tree nuts",
     "valid": true
   },
   {
@@ -17208,6 +17476,10 @@
     "valid": true
   },
   {
+    "text": "Visits",
+    "valid": true
+  },
+  {
     "text": "Vocational & technical",
     "valid": true
   },
@@ -17448,6 +17720,10 @@
     "valid": true
   },
   {
+    "text": "With meals",
+    "valid": true
+  },
+  {
     "text": "Withdraw",
     "valid": true
   },
@@ -17645,6 +17921,10 @@
   },
   {
     "text": "You are offline. Saving will queue this lesson plan to sync later.",
+    "valid": true
+  },
+  {
+    "text": "You are offline. Showing saved health records.",
     "valid": true
   },
   {
@@ -20392,6 +20672,10 @@
     "valid": true
   },
   {
+    "text": "अंडे",
+    "valid": true
+  },
+  {
     "text": "अंतर",
     "valid": true
   },
@@ -20537,6 +20821,10 @@
   },
   {
     "text": "अग्रनीत",
+    "valid": true
+  },
+  {
+    "text": "अजवाइन के पत्ते",
     "valid": true
   },
   {
@@ -21140,7 +21428,15 @@
     "valid": true
   },
   {
+    "text": "अभिभावक अभिलेख",
+    "valid": true
+  },
+  {
     "text": "अभिभावक की सहमति चाहिए",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक को सूचित किया: {time}",
     "valid": true
   },
   {
@@ -21856,6 +22152,10 @@
     "valid": true
   },
   {
+    "text": "अस्पताल",
+    "valid": true
+  },
+  {
     "text": "अस्वीकार करने का कारण",
     "valid": true
   },
@@ -21960,6 +22260,14 @@
     "valid": true
   },
   {
+    "text": "आकलन छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "आकलन दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "आकार (बाइट): {bytes, number}",
     "valid": true
   },
@@ -22001,6 +22309,10 @@
   },
   {
     "text": "आगमन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "आगमन: {time}",
     "valid": true
   },
   {
@@ -22137,6 +22449,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। सहेजने पर यह पाठ योजना बाद में सिंक होने के लिए कतार में जुड़ जाएगी।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। सहेजे गए स्वास्थ्य अभिलेख दिखाए जा रहे हैं।",
     "valid": true
   },
   {
@@ -22416,6 +22732,10 @@
     "valid": true
   },
   {
+    "text": "आपातकाल के दौरान",
+    "valid": true
+  },
+  {
     "text": "आपातकाल जारी है",
     "valid": true
   },
@@ -22429,6 +22749,10 @@
   },
   {
     "text": "आपातकालीन पहुँच",
+    "valid": true
+  },
+  {
+    "text": "आपातकालीन योजना फ़ाइल में है",
     "valid": true
   },
   {
@@ -22592,6 +22916,10 @@
     "valid": true
   },
   {
+    "text": "आराम किया",
+    "valid": true
+  },
+  {
     "text": "आरामदायक",
     "valid": true
   },
@@ -22637,6 +22965,10 @@
   },
   {
     "text": "आवश्यकताएँ",
+    "valid": true
+  },
+  {
+    "text": "आवश्यकतानुसार",
     "valid": true
   },
   {
@@ -22760,6 +23092,10 @@
     "valid": true
   },
   {
+    "text": "इंजेक्शन",
+    "valid": true
+  },
+  {
     "text": "इंटरनेट कनेक्शन चाहिए",
     "valid": true
   },
@@ -22789,6 +23125,10 @@
   },
   {
     "text": "इकाई मूल्य: {amount}",
+    "valid": true
+  },
+  {
+    "text": "इनकार किया",
     "valid": true
   },
   {
@@ -23556,6 +23896,10 @@
     "valid": true
   },
   {
+    "text": "उपचार आवश्यक",
+    "valid": true
+  },
+  {
     "text": "उपभोग्य सामग्री",
     "valid": true
   },
@@ -23645,6 +23989,10 @@
   },
   {
     "text": "उपलब्ध अंक: {points}",
+    "valid": true
+  },
+  {
+    "text": "उपलब्ध नहीं",
     "valid": true
   },
   {
@@ -23873,6 +24221,10 @@
   },
   {
     "text": "एज सर्वर",
+    "valid": true
+  },
+  {
+    "text": "एनाफ़िलैक्सिस",
     "valid": true
   },
   {
@@ -24169,6 +24521,10 @@
   },
   {
     "text": "कक्षा परिवर्तन प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षा में लौटे",
     "valid": true
   },
   {
@@ -24880,6 +25236,10 @@
     "valid": true
   },
   {
+    "text": "केवल खुले",
+    "valid": true
+  },
+  {
     "text": "केवल पंक्ति संख्या, स्तंभ के नाम और समस्या के प्रकार दिखाए जाते हैं — सेल के मान कभी नहीं।",
     "valid": true
   },
@@ -25061,6 +25421,10 @@
   },
   {
     "text": "कोई चेतावनी दर्ज नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई चोट नहीं",
     "valid": true
   },
   {
@@ -25548,6 +25912,10 @@
     "valid": true
   },
   {
+    "text": "क्रस्टेशियन",
+    "valid": true
+  },
+  {
     "text": "क्रेडिट",
     "valid": true
   },
@@ -25585,6 +25953,14 @@
   },
   {
     "text": "क्लाउड सेवा",
+    "valid": true
+  },
+  {
+    "text": "क्लिनिक",
+    "valid": true
+  },
+  {
+    "text": "क्लिनिक विज़िट, एलर्जी, टीकाकरण, घटनाएँ और दवाइयाँ",
     "valid": true
   },
   {
@@ -25728,6 +26104,10 @@
     "valid": true
   },
   {
+    "text": "खुराक {number}",
+    "valid": true
+  },
+  {
     "text": "खुला",
     "valid": true
   },
@@ -25801,6 +26181,10 @@
   },
   {
     "text": "गंभीर",
+    "valid": true
+  },
+  {
+    "text": "गंभीरता",
     "valid": true
   },
   {
@@ -25960,6 +26344,10 @@
     "valid": true
   },
   {
+    "text": "ग्लूटेन",
+    "valid": true
+  },
+  {
     "text": "घंटी समय-सारणी",
     "valid": true
   },
@@ -25989,6 +26377,10 @@
   },
   {
     "text": "घर का पता",
+    "valid": true
+  },
+  {
+    "text": "घर भेजा गया",
     "valid": true
   },
   {
@@ -26240,6 +26632,10 @@
     "valid": true
   },
   {
+    "text": "चोट",
+    "valid": true
+  },
+  {
     "text": "छँटनी",
     "valid": true
   },
@@ -26373,6 +26769,10 @@
   },
   {
     "text": "छूट अवधि",
+    "valid": true
+  },
+  {
+    "text": "छूट गई",
     "valid": true
   },
   {
@@ -26709,6 +27109,10 @@
   },
   {
     "text": "टिप्पणी: {note}",
+    "valid": true
+  },
+  {
+    "text": "टीकाकरण",
     "valid": true
   },
   {
@@ -27152,6 +27556,10 @@
     "valid": true
   },
   {
+    "text": "तिल",
+    "valid": true
+  },
+  {
     "text": "तीन अक्षरों वाला मुद्रा कोड दर्ज करें।",
     "valid": true
   },
@@ -27189,6 +27597,10 @@
   },
   {
     "text": "त्रुटियाँ: {errors} · चेतावनियाँ: {warnings}",
+    "valid": true
+  },
+  {
+    "text": "त्वचा पर",
     "valid": true
   },
   {
@@ -27324,6 +27736,10 @@
     "valid": true
   },
   {
+    "text": "दवाइयाँ",
+    "valid": true
+  },
+  {
     "text": "दस्तावेज़",
     "valid": true
   },
@@ -27440,11 +27856,23 @@
     "valid": true
   },
   {
+    "text": "दिया गया: {date}",
+    "valid": true
+  },
+  {
     "text": "दी गई",
     "valid": true
   },
   {
+    "text": "दी गई खुराकें",
+    "valid": true
+  },
+  {
     "text": "दीर्घकालिक सहायता",
+    "valid": true
+  },
+  {
+    "text": "दूध",
     "valid": true
   },
   {
@@ -29484,6 +29912,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिक्रिया: {reaction}",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंध",
     "valid": true
   },
@@ -29492,7 +29924,15 @@
     "valid": true
   },
   {
+    "text": "प्रतिबंधित क्लिनिक विज़िट, एलर्जी योजनाएँ, टीकाकरण, स्वास्थ्य घटनाएँ और दवा अभिलेख।",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंधित व्यक्तिगत डेटा देखें",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंधित स्वास्थ्य डेटा — हर बार देखने का रिकॉर्ड रखा जाता है",
     "valid": true
   },
   {
@@ -29665,6 +30105,10 @@
   },
   {
     "text": "प्रभावी होने की तारीख",
+    "valid": true
+  },
+  {
+    "text": "प्रमाण फ़ाइल में है",
     "valid": true
   },
   {
@@ -29993,6 +30437,10 @@
   },
   {
     "text": "प्रस्थान दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान: {time}",
     "valid": true
   },
   {
@@ -30628,6 +31076,10 @@
     "valid": true
   },
   {
+    "text": "बाहरी प्रदाता",
+    "valid": true
+  },
+  {
     "text": "बाहरी प्रायोजक",
     "valid": true
   },
@@ -31168,6 +31620,10 @@
     "valid": true
   },
   {
+    "text": "भोजन के साथ",
+    "valid": true
+  },
+  {
     "text": "भोजन पहले से ऑर्डर करें",
     "valid": true
   },
@@ -31189,6 +31645,10 @@
   },
   {
     "text": "मंज़ूरी देने वाला निकाय (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "मछली",
     "valid": true
   },
   {
@@ -31468,6 +31928,10 @@
     "valid": true
   },
   {
+    "text": "मामूली",
+    "valid": true
+  },
+  {
     "text": "मार्केटिंग",
     "valid": true
   },
@@ -31592,6 +32056,10 @@
     "valid": true
   },
   {
+    "text": "मूँगफली",
+    "valid": true
+  },
+  {
     "text": "मूल अंक: {marks}",
     "valid": true
   },
@@ -31708,6 +32176,10 @@
     "valid": true
   },
   {
+    "text": "मेवे",
+    "valid": true
+  },
+  {
     "text": "मैं इस प्रवेश पूछताछ के बारे में {institution} द्वारा मुझसे संपर्क किए जाने की सहमति देता/देती हूँ।",
     "valid": true
   },
@@ -31761,6 +32233,10 @@
   },
   {
     "text": "मोड",
+    "valid": true
+  },
+  {
+    "text": "मोलस्क",
     "valid": true
   },
   {
@@ -32492,11 +32968,19 @@
     "valid": true
   },
   {
+    "text": "रेफ़र किया गया",
+    "valid": true
+  },
+  {
     "text": "रैंक",
     "valid": true
   },
   {
     "text": "रोक दें",
+    "valid": true
+  },
+  {
+    "text": "रोगी",
     "valid": true
   },
   {
@@ -32788,6 +33272,10 @@
     "valid": true
   },
   {
+    "text": "ल्यूपिन",
+    "valid": true
+  },
+  {
     "text": "वयस्क",
     "valid": true
   },
@@ -33005,6 +33493,10 @@
   },
   {
     "text": "विक्रेता: {name}",
+    "valid": true
+  },
+  {
+    "text": "विज़िट",
     "valid": true
   },
   {
@@ -33984,6 +34476,10 @@
     "valid": true
   },
   {
+    "text": "संग्रहण स्थान: {place}",
+    "valid": true
+  },
+  {
     "text": "संग्रहित",
     "valid": true
   },
@@ -34612,6 +35108,14 @@
     "valid": true
   },
   {
+    "text": "सभी गंभीरताएँ",
+    "valid": true
+  },
+  {
+    "text": "सभी चोटें",
+    "valid": true
+  },
+  {
     "text": "सभी जारी प्रमाण-पत्र",
     "valid": true
   },
@@ -34641,6 +35145,10 @@
   },
   {
     "text": "सभी मोड",
+    "valid": true
+  },
+  {
+    "text": "सभी रोगी",
     "valid": true
   },
   {
@@ -34761,6 +35269,10 @@
   },
   {
     "text": "समय-सारणी स्लॉट सहेजा नहीं जा सका। फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "समय: {time}",
     "valid": true
   },
   {
@@ -35048,6 +35560,10 @@
     "valid": true
   },
   {
+    "text": "सरसों",
+    "valid": true
+  },
+  {
     "text": "सर्वर का रखें",
     "valid": true
   },
@@ -35061,6 +35577,10 @@
   },
   {
     "text": "सर्वेक्षणों पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "सल्फ़ाइट",
     "valid": true
   },
   {
@@ -35081,6 +35601,10 @@
   },
   {
     "text": "सहमति दें",
+    "valid": true
+  },
+  {
+    "text": "सहमति फ़ाइल में है",
     "valid": true
   },
   {
@@ -35217,6 +35741,10 @@
   },
   {
     "text": "सहोदर",
+    "valid": true
+  },
+  {
+    "text": "साँस द्वारा",
     "valid": true
   },
   {
@@ -35772,6 +36300,10 @@
     "valid": true
   },
   {
+    "text": "सोया",
+    "valid": true
+  },
+  {
     "text": "सौंपा गया",
     "valid": true
   },
@@ -35929,6 +36461,10 @@
   },
   {
     "text": "स्थान: {location}",
+    "valid": true
+  },
+  {
+    "text": "स्थान: {place}",
     "valid": true
   },
   {
@@ -36109,6 +36645,10 @@
   },
   {
     "text": "स्वास्थ्य और सुरक्षा",
+    "valid": true
+  },
+  {
+    "text": "स्वास्थ्य केंद्र",
     "valid": true
   },
   {
@@ -36329,6 +36869,10 @@
   },
   {
     "text": "हल करें",
+    "valid": true
+  },
+  {
+    "text": "हल्की",
     "valid": true
   },
   {
@@ -36836,6 +37380,10 @@
     "valid": true
   },
   {
+    "text": "அனாபிலாக்ஸிஸ்",
+    "valid": true
+  },
+  {
     "text": "அனுப்ப ஒப்புதல் அளி",
     "valid": true
   },
@@ -36912,7 +37460,15 @@
     "valid": true
   },
   {
+    "text": "அனைத்து காயங்களும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து கிடங்குகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து தீவிரங்களும்",
     "valid": true
   },
   {
@@ -36921,6 +37477,10 @@
   },
   {
     "text": "அனைத்து நோக்கங்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து நோயாளிகளும்",
     "valid": true
   },
   {
@@ -37476,6 +38036,10 @@
     "valid": true
   },
   {
+    "text": "அவசரத் திட்டம் கோப்பில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "அவசரநிலை நடைமுறையில் உள்ளது",
     "valid": true
   },
@@ -37489,6 +38053,10 @@
   },
   {
     "text": "அவசரநிலைகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "அவசரநிலையின் போது",
     "valid": true
   },
   {
@@ -38025,6 +38593,10 @@
   },
   {
     "text": "இடம்: {location}",
+    "valid": true
+  },
+  {
+    "text": "இடம்: {place}",
     "valid": true
   },
   {
@@ -40340,6 +40912,10 @@
     "valid": true
   },
   {
+    "text": "உணவுடன்",
+    "valid": true
+  },
+  {
     "text": "உணவுப் பட்டியலை நிர்வகி",
     "valid": true
   },
@@ -40609,6 +41185,10 @@
   },
   {
     "text": "உள்ளே",
+    "valid": true
+  },
+  {
+    "text": "ஊசி",
     "valid": true
   },
   {
@@ -40948,6 +41528,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்வினை: {reaction}",
+    "valid": true
+  },
+  {
     "text": "எதுவுமில்லை",
     "valid": true
   },
@@ -41057,6 +41641,10 @@
   },
   {
     "text": "எளிமை என்பது வினாவிற்குச் சரியாகப் பதிலளித்த கற்பவர்களின் சதவீதம். வேறுபடுத்தும் திறன் என்பது அதிக மற்றும் குறைந்த மதிப்பெண் முயற்சிகளை இந்த வினா எவ்வளவு நன்றாகப் பிரிக்கிறது என்பதைக் காட்டுகிறது (-1.00 முதல் 1.00 வரை, அல்லது கிடைக்காதபோது —).",
+    "valid": true
+  },
+  {
+    "text": "எள்",
     "valid": true
   },
   {
@@ -41360,6 +41948,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் கோப்பில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் கோரிக்கை",
     "valid": true
   },
@@ -41536,6 +42128,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வாமைகள்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொன்றும்",
     "valid": true
   },
@@ -41592,11 +42188,19 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுமீன்கள்",
+    "valid": true
+  },
+  {
     "text": "ஓய்வு",
     "valid": true
   },
   {
     "text": "ஓய்வு இடைவேளைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஓய்வெடுத்தார்",
     "valid": true
   },
   {
@@ -41637,6 +42241,14 @@
   },
   {
     "text": "கடிதம்",
+    "valid": true
+  },
+  {
+    "text": "கடுகு",
+    "valid": true
+  },
+  {
+    "text": "கடுமையானது",
     "valid": true
   },
   {
@@ -41864,7 +42476,15 @@
     "valid": true
   },
   {
+    "text": "கட்டுப்படுத்தப்பட்ட சுகாதாரத் தரவு — ஒவ்வொரு பார்வையும் பதிவுசெய்யப்படும்",
+    "valid": true
+  },
+  {
     "text": "கட்டுப்படுத்தப்பட்ட தனிப்பட்ட தரவைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்படுத்தப்பட்ட மருத்துவமனை வருகைகள், ஒவ்வாமைத் திட்டங்கள், தடுப்பூசிகள், சுகாதார நிகழ்வுகள் மற்றும் மருந்துப் பதிவுகள்.",
     "valid": true
   },
   {
@@ -42560,6 +43180,14 @@
     "valid": true
   },
   {
+    "text": "காயமில்லை",
+    "valid": true
+  },
+  {
+    "text": "காயம்",
+    "valid": true
+  },
+  {
     "text": "காரணங்கள்",
     "valid": true
   },
@@ -42729,6 +43357,10 @@
   },
   {
     "text": "கிடைக்கக்கூடிய மதிப்பெண்கள்: {points}",
+    "valid": true
+  },
+  {
+    "text": "கிடைக்கவில்லை",
     "valid": true
   },
   {
@@ -43060,6 +43692,10 @@
     "valid": true
   },
   {
+    "text": "குளூட்டன்",
+    "valid": true
+  },
+  {
     "text": "குழந்தை",
     "valid": true
   },
@@ -43293,6 +43929,10 @@
   },
   {
     "text": "கொடியைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
+    "text": "கொட்டைகள்",
     "valid": true
   },
   {
@@ -43880,6 +44520,10 @@
     "valid": true
   },
   {
+    "text": "சல்பைட்டுகள்",
+    "valid": true
+  },
+  {
     "text": "சாதனங்களை அழித்து முரண்பாடுகளைத் தீர்",
     "valid": true
   },
@@ -43936,6 +44580,10 @@
     "valid": true
   },
   {
+    "text": "சான்று கோப்பில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "சான்று வழங்கப்பட்டது",
     "valid": true
   },
@@ -43984,6 +44632,10 @@
     "valid": true
   },
   {
+    "text": "சிகிச்சை தேவை",
+    "valid": true
+  },
+  {
     "text": "சிக்கலை உறுதிப்படுத்து",
     "valid": true
   },
@@ -44028,6 +44680,10 @@
     "valid": true
   },
   {
+    "text": "சிறியது",
+    "valid": true
+  },
+  {
     "text": "சிறு உரை",
     "valid": true
   },
@@ -44041,6 +44697,10 @@
   },
   {
     "text": "சீராய்வு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சுகாதார மையம்",
     "valid": true
   },
   {
@@ -44124,11 +44784,19 @@
     "valid": true
   },
   {
+    "text": "சுவாச வழி",
+    "valid": true
+  },
+  {
     "text": "சூழலில் முன்னோட்டம்",
     "valid": true
   },
   {
     "text": "சென்ற நேரம் {time}",
+    "valid": true
+  },
+  {
+    "text": "சென்ற நேரம்: {time}",
     "valid": true
   },
   {
@@ -44368,6 +45036,10 @@
     "valid": true
   },
   {
+    "text": "செலரி",
+    "valid": true
+  },
+  {
     "text": "செலவு",
     "valid": true
   },
@@ -44549,6 +45221,10 @@
   },
   {
     "text": "சேமிப்பகம்",
+    "valid": true
+  },
+  {
+    "text": "சேமிப்பு இடம்: {place}",
     "valid": true
   },
   {
@@ -44748,6 +45424,10 @@
     "valid": true
   },
   {
+    "text": "சோயா",
+    "valid": true
+  },
+  {
     "text": "ஞாயிறு",
     "valid": true
   },
@@ -44869,6 +45549,10 @@
   },
   {
     "text": "தடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தடுப்பூசிகள்",
     "valid": true
   },
   {
@@ -45153,6 +45837,10 @@
   },
   {
     "text": "தள்ளுபடி: {amount}",
+    "valid": true
+  },
+  {
+    "text": "தவணை {number}",
     "valid": true
   },
   {
@@ -45516,6 +46204,10 @@
     "valid": true
   },
   {
+    "text": "திறந்தவை மட்டும்",
+    "valid": true
+  },
+  {
     "text": "திறந்துள்ளது",
     "valid": true
   },
@@ -45601,6 +46293,10 @@
   },
   {
     "text": "தீர்வு",
+    "valid": true
+  },
+  {
+    "text": "தீவிரம்",
     "valid": true
   },
   {
@@ -45865,6 +46561,10 @@
   },
   {
     "text": "தேவைகள்",
+    "valid": true
+  },
+  {
+    "text": "தேவைப்படும்போது",
     "valid": true
   },
   {
@@ -46180,6 +46880,10 @@
     "valid": true
   },
   {
+    "text": "தோல் மேல்",
+    "valid": true
+  },
+  {
     "text": "தோல்வி",
     "valid": true
   },
@@ -46217,6 +46921,10 @@
   },
   {
     "text": "நடத்தையைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நடந்த நேரம்: {time}",
     "valid": true
   },
   {
@@ -46848,6 +47556,10 @@
     "valid": true
   },
   {
+    "text": "நிலக்கடலை",
+    "valid": true
+  },
+  {
     "text": "நிலுவை",
     "valid": true
   },
@@ -46981,6 +47693,10 @@
   },
   {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமிக்கப்பட்ட உரைகளைப் பார்க்கலாம், ஆனால் மேலெழுதல்களைச் சேமிக்க, நீக்க, திரும்பப் பெற அல்லது இறக்குமதி செய்ய இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமிக்கப்பட்ட சுகாதாரப் பதிவுகள் காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -47269,6 +47985,10 @@
   },
   {
     "text": "நோக்கம்",
+    "valid": true
+  },
+  {
+    "text": "நோயாளி",
     "valid": true
   },
   {
@@ -48488,6 +49208,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கான காரணங்கள்",
     "valid": true
   },
@@ -48864,7 +49588,15 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலருக்குத் தெரிவித்தது: {time}",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர்",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலர் பதிவு",
     "valid": true
   },
   {
@@ -48925,6 +49657,10 @@
   },
   {
     "text": "பார்வையாளர்கள் & வாயில்",
+    "valid": true
+  },
+  {
+    "text": "பால்",
     "valid": true
   },
   {
@@ -49656,6 +50392,14 @@
     "valid": true
   },
   {
+    "text": "மதிப்பீட்டை மறை",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "மதிப்பீட்டைச் சேர்",
     "valid": true
   },
@@ -49796,6 +50540,14 @@
     "valid": true
   },
   {
+    "text": "மருத்துவமனை",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவமனை வருகைகள், ஒவ்வாமைகள், தடுப்பூசிகள், நிகழ்வுகள் மற்றும் மருந்துகள்",
+    "valid": true
+  },
+  {
     "text": "மருத்துவம்",
     "valid": true
   },
@@ -49805,6 +50557,10 @@
   },
   {
     "text": "மருந்து கொடு",
+    "valid": true
+  },
+  {
+    "text": "மருந்துகள்",
     "valid": true
   },
   {
@@ -50204,6 +50960,10 @@
     "valid": true
   },
   {
+    "text": "மிதமானது",
+    "valid": true
+  },
+  {
     "text": "மின்சாரம்",
     "valid": true
   },
@@ -50297,6 +51057,10 @@
   },
   {
     "text": "மீதம்",
+    "valid": true
+  },
+  {
+    "text": "மீன்",
     "valid": true
   },
   {
@@ -50505,6 +51269,10 @@
   },
   {
     "text": "முடிவைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "முட்டை",
     "valid": true
   },
   {
@@ -50860,6 +51628,10 @@
     "valid": true
   },
   {
+    "text": "மெல்லுடலிகள்",
+    "valid": true
+  },
+  {
     "text": "மேகக்கணிச் சேவை",
     "valid": true
   },
@@ -51092,6 +51864,14 @@
     "valid": true
   },
   {
+    "text": "லூபின்",
+    "valid": true
+  },
+  {
+    "text": "லேசானது",
+    "valid": true
+  },
+  {
     "text": "லோகோ URL",
     "valid": true
   },
@@ -51153,6 +51933,10 @@
   },
   {
     "text": "வகுப்புக் குழுவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புக்குத் திரும்பினார்",
     "valid": true
   },
   {
@@ -51225,6 +52009,10 @@
   },
   {
     "text": "வந்த நேரம் {time}",
+    "valid": true
+  },
+  {
+    "text": "வந்த நேரம்: {time}",
     "valid": true
   },
   {
@@ -51437,6 +52225,10 @@
   },
   {
     "text": "வருகை: {percent}",
+    "valid": true
+  },
+  {
+    "text": "வருகைகள்",
     "valid": true
   },
   {
@@ -51712,7 +52504,15 @@
     "valid": true
   },
   {
+    "text": "வழங்கிய தவணைகள்",
+    "valid": true
+  },
+  {
     "text": "வழங்கிய தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "வழங்கிய தேதி: {date}",
     "valid": true
   },
   {
@@ -51865,6 +52665,10 @@
   },
   {
     "text": "வாய்மொழி",
+    "valid": true
+  },
+  {
+    "text": "வாய்வழி",
     "valid": true
   },
   {
@@ -52500,6 +53304,10 @@
     "valid": true
   },
   {
+    "text": "வீட்டுக்கு அனுப்பப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "வெப்பமூட்டல், காற்றோட்டம் மற்றும் குளிரூட்டல்",
     "valid": true
   },
@@ -52525,6 +53333,10 @@
   },
   {
     "text": "வெளித் தேர்வாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "வெளிப்புற வழங்குநர்",
     "valid": true
   },
   {
