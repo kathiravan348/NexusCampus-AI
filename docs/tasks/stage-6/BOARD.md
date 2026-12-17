@@ -8,7 +8,7 @@
 > module per task, ≤ 120 lines; a split is noted in the row.
 
 **Step:** design (D192; `docs/PLAN.md` → Stage 6) · **Modules:** M52–M56, M60–M62, M64–M70, M85 ·
-**Module list and order:** proposed in D192, waiting for the Owner's OK. NEX-495 and NEX-496 do not depend on it.
+**Module list and order:** approved by the Owner 2026-12-17 (D193).
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
