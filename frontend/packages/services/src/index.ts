@@ -143,3 +143,4 @@ export * from "./modules/m61";
 export * from "./modules/m62";
 export * from "./modules/m56";
 export * from "./modules/m54";
+export * from "./modules/m55";

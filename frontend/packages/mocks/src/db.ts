@@ -1,4 +1,6 @@
 import * as F from "./fixtures";
+import { SHOP_PRODUCTS, SHOP_VARIANTS } from "./fixtures/shop";
+import { RESTOCK_SUGGESTIONS, SHOP_ORDERS, SHOP_SALES } from "./fixtures/shop-2";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
@@ -342,6 +344,11 @@ function createDb() {
     preOrders: clone(F.PRE_ORDERS),
     posSales: clone(F.POS_SALES),
     demandForecasts: clone(F.DEMAND_FORECASTS),
+    shopProducts: clone(SHOP_PRODUCTS),
+    shopVariants: clone(SHOP_VARIANTS),
+    shopOrders: clone(SHOP_ORDERS),
+    shopSales: clone(SHOP_SALES),
+    restockSuggestions: clone(RESTOCK_SUGGESTIONS),
   };
 }
 
