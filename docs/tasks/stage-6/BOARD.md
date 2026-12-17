@@ -57,7 +57,7 @@
 | NEX-537 | Tiered checks (D194): `task:check` runs only affected Vitest tests and the build when needed; full `review:check` on `main` | D | done | Claude | — |
 | NEX-538 | `backend-check` on several workers (D194): pytest-xdist, one test database per worker | D | done | Claude | — |
 | NEX-539 | Fixtures (M62): wellbeing & safeguarding for the 5 demo tenants (D195: one module per task; risk signals only in the opted-in tenant, D199) | B | done | Claude | 514 |
-| NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding, audited reads (D195, D199) | B | planned | → Claude | 539, 517 |
+| NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding, audited reads (D195, D199) | B | done | Claude | 539, 517 |
 | NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | draft | — | 539 |
 | NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | draft | — | 540, 552 |
 | NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | draft | — | 540 |

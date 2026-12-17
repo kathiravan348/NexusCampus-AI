@@ -711,6 +711,23 @@ export const queryKeys = {
     medicationAdministrations: (s: KeyScope, orderId: string | null) =>
       scoped(s, "m61", "medication-administrations", orderId),
   },
+  m62: {
+    behaviourPoints: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m62", "behaviour-points", filters),
+    behaviourIncidents: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m62", "behaviour-incidents", "list", filters),
+    behaviourIncident: (s: KeyScope, incidentId: string | null) =>
+      scoped(s, "m62", "behaviour-incidents", "detail", incidentId),
+    counsellingSessions: (s: KeyScope, learnerId: string | null) =>
+      scoped(s, "m62", "counselling-sessions", learnerId),
+    safeguardingCases: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m62", "safeguarding-cases", "list", filters),
+    safeguardingCase: (s: KeyScope, caseId: string | null) =>
+      scoped(s, "m62", "safeguarding-cases", "detail", caseId),
+    chronology: (s: KeyScope, caseId: string | null) =>
+      scoped(s, "m62", "safeguarding-cases", "chronology", caseId),
+    riskSignals: (s: KeyScope, filters: unknown) => scoped(s, "m62", "risk-signals", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>
