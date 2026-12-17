@@ -8,6 +8,7 @@ import asyncio
 import os
 import secrets
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -61,12 +62,35 @@ def drop_test_database(name: str) -> None:
         engine.dispose()
 
 
+# Any fixed key: migrations run `ALTER ROLE nexus_app / control_app PASSWORD …`, which is cluster-wide, so parallel
+# pytest-xdist workers (D194, NEX-538) migrate one at a time ("tuple concurrently updated" otherwise).
+_MIGRATE_LOCK = 194_538
+
+
+@contextmanager
+def migration_lock() -> Iterator[None]:
+    """Cluster-wide advisory lock held while a test database is migrated (one worker at a time)."""
+    admin = make_url(_admin_url())
+    engine = create_engine(admin.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT pg_advisory_lock(:key)"), {"key": _MIGRATE_LOCK})
+            try:
+                yield
+            finally:
+                conn.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": _MIGRATE_LOCK})
+    finally:
+        engine.dispose()
+
+
 def migrate(owner_url: str, app_password: str, target: str = "head") -> None:
-    command.upgrade(_alembic(owner_url, app_password), target)
+    with migration_lock():
+        command.upgrade(_alembic(owner_url, app_password), target)
 
 
 def downgrade(owner_url: str, app_password: str, target: str = "base") -> None:
-    command.downgrade(_alembic(owner_url, app_password), target)
+    with migration_lock():
+        command.downgrade(_alembic(owner_url, app_password), target)
 
 
 def _postgres_reachable() -> bool:

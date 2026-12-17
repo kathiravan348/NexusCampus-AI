@@ -45,7 +45,7 @@
 | `build:control` | Nexus Control production build (NEX-071) | 45s |
 | `preview:control` | Nexus Control preview server (NEX-071) | 5s |
 | `backend:start` | `nexus-dev`: FastAPI ready (NEX-042) | 15s |
-| `backend:check` | `backend-check`: ruff format + ruff lint + mypy strict + pytest (NEX-042) | 3m |
+| `backend:check` | `backend-check`: ruff format + ruff lint + mypy strict + pytest on up to 8 xdist workers (NEX-042, NEX-538) | 3m |
 | `compose:up` | `nexus-compose-up`: PostgreSQL + Redis healthy (NEX-042) | 1m 30s |
 | `api:list:p95` | p95 of every list endpoint, first page (`pageSize=50`), demo data, 20 calls each (NEX-065) | 300ms |
 | `load:4g` | cold first load of the built app to the sign-in button, 4G profile (150 ms RTT, 1.6 Mbit/s down, 750 kbit/s up) (NEX-065) | 6s |
@@ -97,6 +97,7 @@ NEX-235 (2026-11-30, 2,732 tests): `check:test` 2m 04.4s, **just over the 2m sof
 | Place | Key | Time | Budget | Status |
 |---|---|---|---|---|
 | `uv run --project backend backend-check` (format 0.10s · lint 0.09s · typecheck 0.59s · test 4.30s, 19 tests) | `backend:check` | 5.08s | 3m | OK |
+| `backend-check`, 1,341 tests with the DB (NEX-538, 2026-12-17): serial (`NEXUS_TEST_WORKERS=0`) test 8m 40s · 8 xdist workers test 3m 13s–3m 32s (4 runs) | `backend:check` | 3m 20s | 3m | WARN |
 | `uv run --project backend nexus-dev` to ready | `backend:start` | 1.60s | 15s | OK |
 | `uv run --project backend nexus-compose-up` (PostgreSQL + Redis healthy) | `compose:up` | 18.29s | 1m 30s | OK |
 | `nexus-compose-up` with Keycloak (NEX-045; PostgreSQL + Redis + Keycloak healthy) | `compose:up` | 32.64s | 1m 30s | OK |
