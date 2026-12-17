@@ -85,7 +85,7 @@
 | NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | done | Codex | 518 |
 | NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | done | Gemini | 565 |
 | NEX-567 | Services hook tests: wait limit 10 s and test limit 20 s under the full run (as campus / control, NEX-536) | C | done | Claude | — |
-| NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | ready-for-review | Codex | 519 |
+| NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | done | Codex | 519 |
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | planned | → Gemini (D201) | 568, 566 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | draft | — | 520 |
 | NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 files, i18n, guides (D197) | C | draft | — | 570 |
