@@ -1260,6 +1260,10 @@
     "valid": true
   },
   {
+    "text": "Active from",
+    "valid": true
+  },
+  {
     "text": "Active learners",
     "valid": true
   },
@@ -1273,6 +1277,10 @@
   },
   {
     "text": "Active total",
+    "valid": true
+  },
+  {
+    "text": "Active until",
     "valid": true
   },
   {
@@ -1328,6 +1336,10 @@
     "valid": true
   },
   {
+    "text": "Add an expected visit before the visitor arrives.",
+    "valid": true
+  },
+  {
     "text": "Add at least one block.",
     "valid": true
   },
@@ -1356,6 +1368,10 @@
     "valid": true
   },
   {
+    "text": "Add gate restriction",
+    "valid": true
+  },
+  {
     "text": "Add goal",
     "valid": true
   },
@@ -1377,6 +1393,10 @@
   },
   {
     "text": "Add rating",
+    "valid": true
+  },
+  {
+    "text": "Add restriction",
     "valid": true
   },
   {
@@ -1425,6 +1445,10 @@
   },
   {
     "text": "Address line 2",
+    "valid": true
+  },
+  {
+    "text": "Adds a correction entry; the earlier entry stays in the log.",
     "valid": true
   },
   {
@@ -1649,6 +1673,10 @@
   },
   {
     "text": "Allowed answer formats",
+    "valid": true
+  },
+  {
+    "text": "Already changed — refresh",
     "valid": true
   },
   {
@@ -2516,6 +2544,10 @@
     "valid": true
   },
   {
+    "text": "Badge number",
+    "valid": true
+  },
+  {
     "text": "Badge {badge}",
     "valid": true
   },
@@ -2908,6 +2940,10 @@
     "valid": true
   },
   {
+    "text": "Cancel pass",
+    "valid": true
+  },
+  {
     "text": "Cancel pay run",
     "valid": true
   },
@@ -2928,6 +2964,10 @@
     "valid": true
   },
   {
+    "text": "Cancel this expected visit? The pass cannot be checked in afterwards.",
+    "valid": true
+  },
+  {
     "text": "Cancel this pay run? This cannot be undone.",
     "valid": true
   },
@@ -2941,6 +2981,10 @@
   },
   {
     "text": "Cancel this stock count?",
+    "valid": true
+  },
+  {
+    "text": "Cancel visitor pass",
     "valid": true
   },
   {
@@ -3120,6 +3164,18 @@
     "valid": true
   },
   {
+    "text": "Check in",
+    "valid": true
+  },
+  {
+    "text": "Check in visitor",
+    "valid": true
+  },
+  {
+    "text": "Check out",
+    "valid": true
+  },
+  {
     "text": "Check room bookings and track maintenance across your institution.",
     "valid": true
   },
@@ -3145,6 +3201,10 @@
   },
   {
     "text": "Check the form and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the highlighted fields",
     "valid": true
   },
   {
@@ -3276,6 +3336,14 @@
     "valid": true
   },
   {
+    "text": "Choose a campus",
+    "valid": true
+  },
+  {
+    "text": "Choose a campus.",
+    "valid": true
+  },
+  {
     "text": "Choose a class group and a session to take roll call.",
     "valid": true
   },
@@ -3352,7 +3420,15 @@
     "valid": true
   },
   {
+    "text": "Choose a gate.",
+    "valid": true
+  },
+  {
     "text": "Choose a learner",
+    "valid": true
+  },
+  {
+    "text": "Choose a learner for this restriction.",
     "valid": true
   },
   {
@@ -3468,6 +3544,14 @@
     "valid": true
   },
   {
+    "text": "Choose a visitor",
+    "valid": true
+  },
+  {
+    "text": "Choose a visitor pass.",
+    "valid": true
+  },
+  {
     "text": "Choose a week",
     "valid": true
   },
@@ -3545,6 +3629,10 @@
   },
   {
     "text": "Choose the kind of help you need and describe what happened.",
+    "valid": true
+  },
+  {
+    "text": "Choose the last date this restriction applies.",
     "valid": true
   },
   {
@@ -4136,6 +4224,14 @@
     "valid": true
   },
   {
+    "text": "Correct",
+    "valid": true
+  },
+  {
+    "text": "Correct gate entry",
+    "valid": true
+  },
+  {
     "text": "Correction",
     "valid": true
   },
@@ -4241,6 +4337,10 @@
   },
   {
     "text": "Could not save this lesson. Check your access and try again.",
+    "valid": true
+  },
+  {
+    "text": "Could not save — try again",
     "valid": true
   },
   {
@@ -4912,6 +5012,10 @@
     "valid": true
   },
   {
+    "text": "Deny entry",
+    "valid": true
+  },
+  {
     "text": "Deny request",
     "valid": true
   },
@@ -5017,6 +5121,10 @@
   },
   {
     "text": "Direct message",
+    "valid": true
+  },
+  {
+    "text": "Direction",
     "valid": true
   },
   {
@@ -5632,11 +5740,19 @@
     "valid": true
   },
   {
+    "text": "End restriction",
+    "valid": true
+  },
+  {
     "text": "End the session on {device}",
     "valid": true
   },
   {
     "text": "End time",
+    "valid": true
+  },
+  {
+    "text": "End time must be after start time and within 7 days.",
     "valid": true
   },
   {
@@ -5740,6 +5856,10 @@
     "valid": true
   },
   {
+    "text": "Enter a note for gate staff.",
+    "valid": true
+  },
+  {
     "text": "Enter a note of 1 to 500 characters.",
     "valid": true
   },
@@ -5765,6 +5885,10 @@
   },
   {
     "text": "Enter a pixel value (for example, 8px).",
+    "valid": true
+  },
+  {
+    "text": "Enter a reason before denying entry.",
     "valid": true
   },
   {
@@ -5884,6 +6008,14 @@
     "valid": true
   },
   {
+    "text": "Enter a valid phone number with country code.",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid plate (2–15 characters).",
+    "valid": true
+  },
+  {
     "text": "Enter a valid positive amount.",
     "valid": true
   },
@@ -5964,6 +6096,10 @@
     "valid": true
   },
   {
+    "text": "Enter exactly 4 letters or digits, together with a document kind.",
+    "valid": true
+  },
+  {
     "text": "Enter lesson text.",
     "valid": true
   },
@@ -5996,7 +6132,19 @@
     "valid": true
   },
   {
+    "text": "Enter the person's name.",
+    "valid": true
+  },
+  {
+    "text": "Enter the purpose of the visit.",
+    "valid": true
+  },
+  {
     "text": "Enter the start and end in {timeZone}.",
+    "valid": true
+  },
+  {
+    "text": "Enter the visitor's name.",
     "valid": true
   },
   {
@@ -6009,6 +6157,14 @@
   },
   {
     "text": "Enter validity dates with the end after the start.",
+    "valid": true
+  },
+  {
+    "text": "Enter when the visit ends.",
+    "valid": true
+  },
+  {
+    "text": "Enter when the visit starts.",
     "valid": true
   },
   {
@@ -6025,6 +6181,14 @@
   },
   {
     "text": "Entries",
+    "valid": true
+  },
+  {
+    "text": "Entry denied",
+    "valid": true
+  },
+  {
+    "text": "Entry recorded",
     "valid": true
   },
   {
@@ -6205,6 +6369,14 @@
   },
   {
     "text": "Expected",
+    "valid": true
+  },
+  {
+    "text": "Expected from",
+    "valid": true
+  },
+  {
+    "text": "Expected until",
     "valid": true
   },
   {
@@ -6768,6 +6940,10 @@
     "valid": true
   },
   {
+    "text": "Gate",
+    "valid": true
+  },
+  {
     "text": "Gate log",
     "valid": true
   },
@@ -7245,6 +7421,10 @@
   },
   {
     "text": "ID document fields",
+    "valid": true
+  },
+  {
+    "text": "ID document kind",
     "valid": true
   },
   {
@@ -7816,11 +7996,23 @@
     "valid": true
   },
   {
+    "text": "Keep badge number under 20 characters.",
+    "valid": true
+  },
+  {
     "text": "Keep device",
     "valid": true
   },
   {
     "text": "Keep mine",
+    "valid": true
+  },
+  {
+    "text": "Keep organisation under 100 characters.",
+    "valid": true
+  },
+  {
+    "text": "Keep pass",
     "valid": true
   },
   {
@@ -7933,6 +8125,10 @@
   },
   {
     "text": "Language",
+    "valid": true
+  },
+  {
+    "text": "Last 4 characters",
     "valid": true
   },
   {
@@ -8209,6 +8405,10 @@
   },
   {
     "text": "Letter",
+    "valid": true
+  },
+  {
+    "text": "Letters and digits only — never enter a full ID number.",
     "valid": true
   },
   {
@@ -9581,6 +9781,10 @@
   },
   {
     "text": "No CV uploaded",
+    "valid": true
+  },
+  {
+    "text": "No ID document",
     "valid": true
   },
   {
@@ -11272,6 +11476,14 @@
     "valid": true
   },
   {
+    "text": "Optional — leave blank if ongoing",
+    "valid": true
+  },
+  {
+    "text": "Optional, international format (e.g. +447700900123)",
+    "valid": true
+  },
+  {
     "text": "Optional. Whole number from 1 to 2,000.",
     "valid": true
   },
@@ -11301,6 +11513,10 @@
   },
   {
     "text": "Orders & receipts",
+    "valid": true
+  },
+  {
+    "text": "Organisation",
     "valid": true
   },
   {
@@ -11632,6 +11848,10 @@
     "valid": true
   },
   {
+    "text": "Pass cancelled",
+    "valid": true
+  },
+  {
     "text": "Pass mark",
     "valid": true
   },
@@ -11832,6 +12052,10 @@
     "valid": true
   },
   {
+    "text": "Person's name",
+    "valid": true
+  },
+  {
     "text": "Personal data is always redacted before AI sees it, and children's AI use always needs a guardian's consent.",
     "valid": true
   },
@@ -11849,6 +12073,10 @@
   },
   {
     "text": "Phone notification",
+    "valid": true
+  },
+  {
+    "text": "Phone number",
     "valid": true
   },
   {
@@ -12109,6 +12337,14 @@
   },
   {
     "text": "Pre-order meals",
+    "valid": true
+  },
+  {
+    "text": "Pre-register",
+    "valid": true
+  },
+  {
+    "text": "Pre-register visitor",
     "valid": true
   },
   {
@@ -12464,6 +12700,10 @@
     "valid": true
   },
   {
+    "text": "Purpose of visit",
+    "valid": true
+  },
+  {
     "text": "Push",
     "valid": true
   },
@@ -12800,6 +13040,10 @@
     "valid": true
   },
   {
+    "text": "Record a visitor or vehicle passing the gate. Works offline.",
+    "valid": true
+  },
+  {
     "text": "Record accepted",
     "valid": true
   },
@@ -12844,6 +13088,10 @@
     "valid": true
   },
   {
+    "text": "Record gate entry",
+    "valid": true
+  },
+  {
     "text": "Record goal progress",
     "valid": true
   },
@@ -12868,7 +13116,15 @@
     "valid": true
   },
   {
+    "text": "Record not found",
+    "valid": true
+  },
+  {
     "text": "Record observation",
+    "valid": true
+  },
+  {
+    "text": "Record only the document kind and its last four characters.",
     "valid": true
   },
   {
@@ -12941,6 +13197,10 @@
   },
   {
     "text": "Record type: {entity}",
+    "valid": true
+  },
+  {
+    "text": "Record why entry was refused.",
     "valid": true
   },
   {
@@ -13493,6 +13753,18 @@
   },
   {
     "text": "Restricted wellbeing data — every view is recorded",
+    "valid": true
+  },
+  {
+    "text": "Restriction added",
+    "valid": true
+  },
+  {
+    "text": "Restriction ended",
+    "valid": true
+  },
+  {
+    "text": "Restriction kind",
     "valid": true
   },
   {
@@ -14073,6 +14345,10 @@
   },
   {
     "text": "Saved",
+    "valid": true
+  },
+  {
+    "text": "Saved on this device — sends when back online",
     "valid": true
   },
   {
@@ -15169,6 +15445,10 @@
   },
   {
     "text": "Stock levels",
+    "valid": true
+  },
+  {
+    "text": "Stop a person at the gate or limit who may collect a learner.",
     "valid": true
   },
   {
@@ -17004,6 +17284,10 @@
     "valid": true
   },
   {
+    "text": "Uppercase letters, digits, spaces or hyphens",
+    "valid": true
+  },
+  {
     "text": "Uppercase letters, numbers and hyphens (max 16 characters).",
     "valid": true
   },
@@ -17173,6 +17457,10 @@
   },
   {
     "text": "Vehicle",
+    "valid": true
+  },
+  {
+    "text": "Vehicle plate",
     "valid": true
   },
   {
@@ -17600,7 +17888,31 @@
     "valid": true
   },
   {
+    "text": "Visitor checked in",
+    "valid": true
+  },
+  {
+    "text": "Visitor checked out",
+    "valid": true
+  },
+  {
+    "text": "Visitor kind",
+    "valid": true
+  },
+  {
+    "text": "Visitor name",
+    "valid": true
+  },
+  {
+    "text": "Visitor pass",
+    "valid": true
+  },
+  {
     "text": "Visitor passes, who came and went at the gate, and who the gate must stop.",
+    "valid": true
+  },
+  {
+    "text": "Visitor pre-registered",
     "valid": true
   },
   {
@@ -20844,6 +21156,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम 4 अक्षर",
+    "valid": true
+  },
+  {
     "text": "अंतिम अपडेट",
     "valid": true
   },
@@ -21561,6 +21877,14 @@
   },
   {
     "text": "अपेक्षित आगंतुक, गेट लॉग और गेट प्रतिबंध देखें।",
+    "valid": true
+  },
+  {
+    "text": "अपेक्षित प्रारंभ",
+    "valid": true
+  },
+  {
+    "text": "अपेक्षित समाप्ति",
     "valid": true
   },
   {
@@ -22444,11 +22768,63 @@
     "valid": true
   },
   {
+    "text": "आगंतुक का नाम",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक के आने से पहले अपेक्षित मुलाकात जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक चुनें",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक चेक-आउट हो गया",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक चेक-इन",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक चेक-इन हो गया",
+    "valid": true
+  },
+  {
     "text": "आगंतुक देखें",
     "valid": true
   },
   {
+    "text": "आगंतुक पास",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक पास चुनें।",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक पास रद्द करें",
+    "valid": true
+  },
+  {
     "text": "आगंतुक पास, गेट पर कौन आया और गया, और गेट पर किसे रोकना है।",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक पूर्व-पंजीकरण",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक पूर्व-पंजीकृत",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक प्रकार",
     "valid": true
   },
   {
@@ -23444,6 +23820,10 @@
     "valid": true
   },
   {
+    "text": "इस डिवाइस पर सहेजा गया — ऑनलाइन आने पर भेजा जाएगा",
+    "valid": true
+  },
+  {
     "text": "इस डिवाइस पर सहेजा गया — ऑनलाइन होने पर भेजा जाएगा",
     "valid": true
   },
@@ -23533,6 +23913,14 @@
   },
   {
     "text": "इस पोर्टफ़ोलियो में एक ZIP के लिए बहुत अधिक फ़ाइलें हैं।",
+    "valid": true
+  },
+  {
+    "text": "इस प्रतिबंध की अंतिम तिथि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "इस प्रतिबंध के लिए शिक्षार्थी चुनें।",
     "valid": true
   },
   {
@@ -24768,6 +25156,10 @@
     "valid": true
   },
   {
+    "text": "कनेक्शन आवश्यक है",
+    "valid": true
+  },
+  {
     "text": "कनेक्शन चाहिए",
     "valid": true
   },
@@ -25312,6 +25704,10 @@
     "valid": true
   },
   {
+    "text": "किसी व्यक्ति को गेट पर रोकें या शिक्षार्थी को लेने की अनुमति सीमित करें।",
+    "valid": true
+  },
+  {
     "text": "किसी शिक्षार्थी के पास इस सत्र के लिए उपयोगी पैक नहीं है",
     "valid": true
   },
@@ -25408,6 +25804,10 @@
     "valid": true
   },
   {
+    "text": "केवल अक्षर और अंक — कभी भी पूरा पहचान नंबर न दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "केवल अपने रिकॉर्ड",
     "valid": true
   },
@@ -25429,6 +25829,10 @@
   },
   {
     "text": "केवल खुले",
+    "valid": true
+  },
+  {
+    "text": "केवल दस्तावेज़ का प्रकार और उसके अंतिम चार अक्षर दर्ज करें।",
     "valid": true
   },
   {
@@ -25696,7 +26100,15 @@
     "valid": true
   },
   {
+    "text": "कोई पहचान दस्तावेज़ नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई पहुँच अनुरोध नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई पहुँच नहीं",
     "valid": true
   },
   {
@@ -26041,6 +26453,10 @@
   },
   {
     "text": "क्या यह अनुरोध अस्वीकार करें? शिक्षार्थी देखेगा कि इसे स्वीकार नहीं किया गया।",
+    "valid": true
+  },
+  {
+    "text": "क्या यह अपेक्षित मुलाकात रद्द करें? इसके बाद पास से चेक-इन नहीं हो सकेगा।",
     "valid": true
   },
   {
@@ -26516,11 +26932,39 @@
     "valid": true
   },
   {
+    "text": "गेट",
+    "valid": true
+  },
+  {
+    "text": "गेट कर्मचारियों के लिए नोट दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "गेट चुनें।",
+    "valid": true
+  },
+  {
     "text": "गेट पर दर्ज करें",
     "valid": true
   },
   {
+    "text": "गेट प्रतिबंध जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "गेट प्रविष्टि दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "गेट प्रविष्टि संशोधित करें",
+    "valid": true
+  },
+  {
     "text": "गेट लॉग",
+    "valid": true
+  },
+  {
+    "text": "गेट से गुजरने वाले आगंतुक या वाहन को दर्ज करें। ऑफ़लाइन भी काम करता है।",
     "valid": true
   },
   {
@@ -26817,6 +27261,14 @@
   },
   {
     "text": "चेक",
+    "valid": true
+  },
+  {
+    "text": "चेक-आउट",
+    "valid": true
+  },
+  {
+    "text": "चेक-इन",
     "valid": true
   },
   {
@@ -27988,6 +28440,10 @@
     "valid": true
   },
   {
+    "text": "दस्तावेज़ प्रकार के साथ ठीक 4 अक्षर या अंक दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "दस्तावेज़ लोड नहीं हो सके।",
     "valid": true
   },
@@ -28073,6 +28529,10 @@
   },
   {
     "text": "दिया गया: {date}",
+    "valid": true
+  },
+  {
+    "text": "दिशा",
     "valid": true
   },
   {
@@ -28173,6 +28633,10 @@
   },
   {
     "text": "देश",
+    "valid": true
+  },
+  {
+    "text": "देश कोड के साथ मान्य फ़ोन नंबर दर्ज करें।",
     "valid": true
   },
   {
@@ -28704,6 +29168,10 @@
     "valid": true
   },
   {
+    "text": "नोट",
+    "valid": true
+  },
+  {
     "text": "नोट (वैकल्पिक)",
     "valid": true
   },
@@ -29144,6 +29612,14 @@
     "valid": true
   },
   {
+    "text": "परिसर चुनें",
+    "valid": true
+  },
+  {
+    "text": "परिसर चुनें।",
+    "valid": true
+  },
+  {
     "text": "परिसर में",
     "valid": true
   },
@@ -29236,6 +29712,10 @@
     "valid": true
   },
   {
+    "text": "पहचान दस्तावेज़ प्रकार",
+    "valid": true
+  },
+  {
     "text": "पहचान दस्तावेज़ फ़ील्ड",
     "valid": true
   },
@@ -29301,6 +29781,10 @@
   },
   {
     "text": "पहले ही प्रकाशित हो चुका है",
+    "valid": true
+  },
+  {
+    "text": "पहले ही बदल चुका है — रीफ़्रेश करें",
     "valid": true
   },
   {
@@ -29553,6 +30037,18 @@
   },
   {
     "text": "पावती आवश्यक है",
+    "valid": true
+  },
+  {
+    "text": "पास रखें",
+    "valid": true
+  },
+  {
+    "text": "पास रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "पास रद्द किया गया",
     "valid": true
   },
   {
@@ -29908,6 +30404,10 @@
     "valid": true
   },
   {
+    "text": "पूर्व-पंजीकरण करें",
+    "valid": true
+  },
+  {
     "text": "पूर्ववत करने की अंतिम समय-सीमा",
     "valid": true
   },
@@ -30160,6 +30660,26 @@
     "valid": true
   },
   {
+    "text": "प्रतिबंध का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंध जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंध जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंध समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंध समाप्त हो गया",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंधित",
     "valid": true
   },
@@ -30352,6 +30872,14 @@
     "valid": true
   },
   {
+    "text": "प्रभावी तिथि तक",
+    "valid": true
+  },
+  {
+    "text": "प्रभावी तिथि से",
+    "valid": true
+  },
+  {
     "text": "प्रभावी होने की तारीख",
     "valid": true
   },
@@ -30464,6 +30992,10 @@
     "valid": true
   },
   {
+    "text": "प्रविष्टि दर्ज हो गई",
+    "valid": true
+  },
+  {
     "text": "प्रविष्टि दर्ज हो गई।",
     "valid": true
   },
@@ -30489,6 +31021,22 @@
   },
   {
     "text": "प्रवेश अनुभाग",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश अस्वीकार करने का कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश अस्वीकार करने से पहले कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश अस्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश अस्वीकार किया गया",
     "valid": true
   },
   {
@@ -31048,6 +31596,10 @@
     "valid": true
   },
   {
+    "text": "फ़ोन नंबर",
+    "valid": true
+  },
+  {
     "text": "फ़ोन नंबर दोनों ओर बदला गया",
     "valid": true
   },
@@ -31213,6 +31765,10 @@
   },
   {
     "text": "बड़े अक्षर, अंक और हाइफ़न (अधिकतम 16 वर्ण)।",
+    "valid": true
+  },
+  {
+    "text": "बड़े अक्षर, अंक, स्पेस या हाइफ़न",
     "valid": true
   },
   {
@@ -31465,6 +32021,14 @@
   },
   {
     "text": "बैज {badge}",
+    "valid": true
+  },
+  {
+    "text": "बैज संख्या",
+    "valid": true
+  },
+  {
+    "text": "बैज संख्या 20 अक्षरों से कम रखें।",
     "valid": true
   },
   {
@@ -32148,6 +32712,10 @@
     "valid": true
   },
   {
+    "text": "मान्य नंबर प्लेट दर्ज करें (2–15 अक्षर)।",
+    "valid": true
+  },
+  {
     "text": "मान्य नाम दर्ज करें।",
     "valid": true
   },
@@ -32321,6 +32889,22 @@
   },
   {
     "text": "मुद्रा कोड",
+    "valid": true
+  },
+  {
+    "text": "मुलाकात का उद्देश्य",
+    "valid": true
+  },
+  {
+    "text": "मुलाकात का उद्देश्य दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मुलाकात शुरू होने का समय दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मुलाकात समाप्त होने का समय दर्ज करें।",
     "valid": true
   },
   {
@@ -33128,6 +33712,10 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्ड नहीं मिला",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्ड में बदलाव",
     "valid": true
   },
@@ -33716,6 +34304,10 @@
     "valid": true
   },
   {
+    "text": "वाहन नंबर प्लेट",
+    "valid": true
+  },
+  {
     "text": "विंडो पर वापस जाएँ",
     "valid": true
   },
@@ -34116,6 +34708,14 @@
     "valid": true
   },
   {
+    "text": "वैकल्पिक — जारी रहने पर खाली छोड़ें",
+    "valid": true
+  },
+  {
+    "text": "वैकल्पिक, अंतर्राष्ट्रीय प्रारूप (जैसे +447700900123)",
+    "valid": true
+  },
+  {
     "text": "वैकल्पिक। 1 से 2,000 के बीच पूर्ण संख्या।",
     "valid": true
   },
@@ -34161,6 +34761,14 @@
   },
   {
     "text": "व्यक्ति",
+    "valid": true
+  },
+  {
+    "text": "व्यक्ति का नाम",
+    "valid": true
+  },
+  {
+    "text": "व्यक्ति का नाम दर्ज करें।",
     "valid": true
   },
   {
@@ -34764,6 +35372,14 @@
     "valid": true
   },
   {
+    "text": "संगठन",
+    "valid": true
+  },
+  {
+    "text": "संगठन का नाम 100 अक्षरों से कम रखें।",
+    "valid": true
+  },
+  {
     "text": "संगठन पदानुक्रम",
     "valid": true
   },
@@ -35004,11 +35620,19 @@
     "valid": true
   },
   {
+    "text": "संशोधन प्रविष्टि जोड़ता है; पिछली प्रविष्टि लॉग में बनी रहती है।",
+    "valid": true
+  },
+  {
     "text": "संशोधित",
     "valid": true
   },
   {
     "text": "संशोधित अंक: {marks}",
+    "valid": true
+  },
+  {
+    "text": "संशोधित करें",
     "valid": true
   },
   {
@@ -35668,6 +36292,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति समय प्रारंभ के बाद और 7 दिनों के भीतर होना चाहिए।",
+    "valid": true
+  },
+  {
     "text": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
     "valid": true
   },
@@ -36021,6 +36649,10 @@
   },
   {
     "text": "सहेजा नहीं गया, फिर कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "सहेजा नहीं जा सका — फिर से प्रयास करें",
     "valid": true
   },
   {
@@ -37240,6 +37872,10 @@
     "valid": true
   },
   {
+    "text": "हाइलाइट किए गए फ़ील्ड जाँचें",
+    "valid": true
+  },
+  {
     "text": "हाउस पॉइंट दें",
     "valid": true
   },
@@ -37452,7 +38088,15 @@
     "valid": true
   },
   {
+    "text": "அடையாள ஆவண வகை",
+    "valid": true
+  },
+  {
     "text": "அடையாள ஆவணப் புலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அடையாள ஆவணம் இல்லை",
     "valid": true
   },
   {
@@ -37728,6 +38372,10 @@
     "valid": true
   },
   {
+    "text": "அனுமதி ரத்து செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அனுமதிகள்",
     "valid": true
   },
@@ -37745,6 +38393,14 @@
   },
   {
     "text": "அனுமதித்தவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதியை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதியை வைத்திரு",
     "valid": true
   },
   {
@@ -38808,6 +39464,14 @@
     "valid": true
   },
   {
+    "text": "ஆவண வகை மற்றும் அதன் கடைசி நான்கு எழுத்துகளை மட்டும் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஆவண வகையுடன் சரியாக 4 எழுத்துகள் அல்லது எண்களை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "ஆவணக் கோரிக்கை",
     "valid": true
   },
@@ -39305,6 +39969,10 @@
   },
   {
     "text": "இந்த எண்ணிக்கையை அங்கீகாரத்திற்காகச் சமர்ப்பிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த எதிர்பார்க்கப்படும் வருகையை ரத்து செய்யவா? பின்னர் உள்நுழைய முடியாது.",
     "valid": true
   },
   {
@@ -39828,6 +40496,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையம் வந்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. இணைப்பு வந்ததும் அனுப்பப்படும்.",
     "valid": true
   },
@@ -39889,6 +40561,14 @@
   },
   {
     "text": "இந்தச் சொத்தை அகற்றப்பட்டதாகச் சேமிக்கவா? அதன் நிலை இறுதியானது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தடை பொருந்தும் கடைசித் தேதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தடைக்கு மாணவரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -41464,6 +42144,10 @@
     "valid": true
   },
   {
+    "text": "உள்நுழைவு",
+    "valid": true
+  },
+  {
     "text": "உள்நுழைவு முறை",
     "valid": true
   },
@@ -41832,6 +42516,14 @@
     "valid": true
   },
   {
+    "text": "எதிர்பார்க்கப்படும் தொடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கப்படும் முடிவு",
+    "valid": true
+  },
+  {
     "text": "எதிர்பார்க்கும் பார்வையாளர்கள், வாயில் பதிவு மற்றும் வாயில் கட்டுப்பாடுகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -41988,6 +42680,10 @@
     "valid": true
   },
   {
+    "text": "எழுத்துகள் மற்றும் எண்கள் மட்டும் — முழு அடையாள எண்ணை உள்ளிட வேண்டாம்.",
+    "valid": true
+  },
+  {
     "text": "எழுத்துகள், எண்கள், புள்ளிகள், கோடுகள் அல்லது அடிக்கோடுகள் (அதிகபட்சம் 32 எழுத்துகள்).",
     "valid": true
   },
@@ -42021,6 +42717,10 @@
   },
   {
     "text": "ஏற்கனவே மதிப்பாய்வு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கனவே மாற்றப்பட்டது — புதுப்பிக்கவும்",
     "valid": true
   },
   {
@@ -42416,6 +43116,10 @@
     "valid": true
   },
   {
+    "text": "ஒருவரை வாயிலில் நிறுத்தவும் அல்லது மாணவரை அழைத்துச் செல்பவர்களைக் கட்டுப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒருவர் முடிவு செய்கிறார். டிக்கெட்டின் வகையும் முன்னுரிமையும் மட்டும் மாறும்; யாருக்கும் ஒதுக்கப்படாது, எதுவும் மூடப்படாது.",
     "valid": true
   },
@@ -42577,6 +43281,10 @@
   },
   {
     "text": "கடுமையானது",
+    "valid": true
+  },
+  {
+    "text": "கடைசி 4 எழுத்துகள்",
     "valid": true
   },
   {
@@ -43876,6 +44584,10 @@
     "valid": true
   },
   {
+    "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட மாணவர்களின் குடும்பங்கள்",
     "valid": true
   },
@@ -44836,6 +45548,10 @@
     "valid": true
   },
   {
+    "text": "சரியான எண் பலகையை உள்ளிடவும் (2–15 எழுத்துகள்).",
+    "valid": true
+  },
+  {
     "text": "சரியான தேதியை உள்ளிடவும் (YYYY-MM-DD).",
     "valid": true
   },
@@ -45556,6 +46272,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்க முடியவில்லை — மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -45928,6 +46648,26 @@
     "valid": true
   },
   {
+    "text": "தடை சேர்",
+    "valid": true
+  },
+  {
+    "text": "தடை சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தடை முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "தடை வகை",
+    "valid": true
+  },
+  {
+    "text": "தடையை முடி",
+    "valid": true
+  },
+  {
     "text": "தணிக்கை நிகழ்வுகள்",
     "valid": true
   },
@@ -46296,6 +47036,10 @@
     "valid": true
   },
   {
+    "text": "திசை",
+    "valid": true
+  },
+  {
     "text": "திட்ட விளைவுகள்",
     "valid": true
   },
@@ -46457,6 +47201,10 @@
   },
   {
     "text": "திருத்தத்திற்குத் திருப்பி அனுப்பவும்",
+    "valid": true
+  },
+  {
+    "text": "திருத்தப் பதிவைச் சேர்க்கும்; முந்தைய பதிவு பதிவேட்டில் இருக்கும்.",
     "valid": true
   },
   {
@@ -47224,6 +47972,10 @@
     "valid": true
   },
   {
+    "text": "தொலைபேசி எண்",
+    "valid": true
+  },
+  {
     "text": "தொலைபேசி எண் இரு பக்கமும் மாற்றப்பட்டது",
     "valid": true
   },
@@ -47404,6 +48156,14 @@
     "valid": true
   },
   {
+    "text": "நபரின் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நபரின் பெயர்",
+    "valid": true
+  },
+  {
     "text": "நபர்",
     "valid": true
   },
@@ -47469,6 +48229,10 @@
   },
   {
     "text": "நாட்குறிப்பைப் பார்க்க ஒரு குழந்தையையும் ஒரு நாளையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நாட்டுக் குறியீட்டுடன் சரியான தொலைபேசி எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -47896,6 +48660,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனப் பெயர் 100 எழுத்துகளுக்குள் இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனம்",
     "valid": true
   },
@@ -48212,6 +48980,14 @@
     "valid": true
   },
   {
+    "text": "நுழைவு மறுக்கப்பட்டதற்கான காரணத்தைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "நுழைவு மறுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நுழைவுச்சீட்டு எண்: {number}",
     "valid": true
   },
@@ -48221,6 +48997,14 @@
   },
   {
     "text": "நுழைவுச்சீட்டுகள் மற்றும் மறுமதிப்பீடு",
+    "valid": true
+  },
+  {
+    "text": "நுழைவை மறுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "நுழைவை மறுப்பதற்கு முன் காரணத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -49200,6 +49984,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு காணப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்கிறது…",
     "valid": true
   },
@@ -49221,6 +50009,10 @@
   },
   {
     "text": "பதிவு செய்யப்பட்ட ரசீதுகள் இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
+    "text": "பதிவு சேமிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -50044,11 +50836,63 @@
     "valid": true
   },
   {
+    "text": "பார்வையாளரை முன்பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பார்வையாளர்",
     "valid": true
   },
   {
+    "text": "பார்வையாளர் அனுமதி",
+    "valid": true
+  },
+  {
     "text": "பார்வையாளர் அனுமதிச்சீட்டுகள், வாயிலில் வந்தவர்கள் சென்றவர்கள், வாயிலில் யாரை நிறுத்த வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் அனுமதியை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் அனுமதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் உள்நுழைந்தார்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் உள்நுழைவு",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் முன்பதிவு செய்யப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் வகை",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் வருவதற்கு முன்பு எதிர்பார்க்கப்படும் வருகையைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் வெளியேறினார்",
     "valid": true
   },
   {
@@ -50428,6 +51272,10 @@
     "valid": true
   },
   {
+    "text": "பெரிய எழுத்துகள், எண்கள், இடைவெளி அல்லது கோடு",
+    "valid": true
+  },
+  {
     "text": "பெரியவர்கள்",
     "valid": true
   },
@@ -50513,6 +51361,14 @@
   },
   {
     "text": "பேட்ச்",
+    "valid": true
+  },
+  {
+    "text": "பேட்ஜ் எண்",
+    "valid": true
+  },
+  {
+    "text": "பேட்ஜ் எண் 20 எழுத்துகளுக்குள் இருக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -51025,6 +51881,10 @@
   },
   {
     "text": "மறுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மறுக்கவும்",
     "valid": true
   },
   {
@@ -51612,6 +52472,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு நேரம் தொடக்கத்திற்குப் பிறகும் 7 நாட்களுக்குள்ளும் இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "முடிவு நேரம்: {time}",
     "valid": true
   },
@@ -51661,6 +52525,10 @@
   },
   {
     "text": "முடிவுத் தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்க முடியாது.",
     "valid": true
   },
   {
@@ -52632,6 +53500,10 @@
     "valid": true
   },
   {
+    "text": "வருகை தொடங்கும் நேரத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "வருகை நாட்கள்",
     "valid": true
   },
@@ -52641,6 +53513,10 @@
   },
   {
     "text": "வருகை மற்றும் நடத்தையின் அடிப்படையில் மட்டுமே AI பரிந்துரைகள். பயிற்சி பெற்ற நபர் முடிவெடுக்கிறார்.",
+    "valid": true
+  },
+  {
+    "text": "வருகை முடியும் நேரத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -52677,6 +53553,14 @@
   },
   {
     "text": "வருகைப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "வருகையின் நோக்கத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "வருகையின் நோக்கம்",
     "valid": true
   },
   {
@@ -52825,6 +53709,14 @@
   },
   {
     "text": "வளாகத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "வளாகத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வளாகத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -53052,6 +53944,10 @@
     "valid": true
   },
   {
+    "text": "வாகன எண் பலகை",
+    "valid": true
+  },
+  {
     "text": "வாகனம்",
     "valid": true
   },
@@ -53096,7 +53992,35 @@
     "valid": true
   },
   {
+    "text": "வாயிலைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வாயில்",
+    "valid": true
+  },
+  {
+    "text": "வாயில் தடை சேர்",
+    "valid": true
+  },
+  {
+    "text": "வாயில் பணியாளர்களுக்கான குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "வாயில் பதிவு",
+    "valid": true
+  },
+  {
+    "text": "வாயில் பதிவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வாயில் பதிவைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "வாயில் வழியாகச் செல்லும் பார்வையாளர் அல்லது வாகனத்தைப் பதிவு செய்யவும். இணையம் இன்றியும் செயல்படும்.",
     "valid": true
   },
   {
@@ -53513,6 +54437,14 @@
   },
   {
     "text": "விருப்பத்தேர்வு",
+    "valid": true
+  },
+  {
+    "text": "விருப்பத்தேர்வு — தொடர்ந்தால் காலியாக விடவும்",
+    "valid": true
+  },
+  {
+    "text": "விருப்பத்தேர்வு, சர்வதேச வடிவம் (எ.கா. +447700900123)",
     "valid": true
   },
   {

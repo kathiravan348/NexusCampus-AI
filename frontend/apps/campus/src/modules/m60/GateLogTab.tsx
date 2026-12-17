@@ -1,11 +1,35 @@
-import { GateSubjectKindSchema, type GateLogEntry, type GateSubjectKind } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useGateLog, useVisitorPasses } from "@nexus/services";
+import {
+  GateSubjectKindSchema,
+  type GateLogEntry,
+  type GateSubjectKind,
+  type VisitorPass,
+} from "@nexus/contracts";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import { useGateLog, useRecordGateEntry, useVisitorPasses } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { GateEntryForm, type GateOption, type GateRecordMutation } from "./GateEntryForm";
 import { card } from "./PassesTab";
+
+function uniqueGates(entries: readonly GateLogEntry[]): readonly GateOption[] {
+  const seen = new Set<string>();
+  const out: GateOption[] = [];
+  for (const entry of entries) {
+    if (!seen.has(entry.gateId)) {
+      seen.add(entry.gateId);
+      out.push({ gateId: entry.gateId, campusId: entry.campusId });
+    }
+  }
+  return out;
+}
 
 /**
  * Gate log (M60, `m60.gate.record` only). Learner rows are location data of minors (D192 rule 1): the screen shows
@@ -14,9 +38,14 @@ import { card } from "./PassesTab";
 export function GateLogTab() {
   const t = useText();
   const [kind, setKind] = useState<GateSubjectKind | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
+  const allEntries = useGateLog();
   const entries = useGateLog(kind === "" ? {} : { subjectKind: kind });
   const passes = useVisitorPasses();
-  const names = new Map(passes.data?.items.map((pass) => [pass.id, pass.visitorName]));
+  const record = useRecordGateEntry();
+  const passList = passes.data?.items ?? [];
+  const names = new Map(passList.map((pass) => [pass.id, pass.visitorName]));
+  const gates = uniqueGates(allEntries.data?.items ?? entries.data?.items ?? []);
   const options = [
     { value: "", label: t("m60.filter.allSubjects") },
     ...GateSubjectKindSchema.options.map((value) => ({
@@ -27,7 +56,17 @@ export function GateLogTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m60.tab.gate")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m60.tab.gate")}</h2>
+        <GateEntryForm gates={gates} passes={passList} record={record} onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m60.filter.subject")}
@@ -47,6 +86,10 @@ export function GateLogTab() {
               key={entry.id}
               entry={entry}
               visitorName={names.get(entry.subjectRefId ?? "")}
+              gates={gates}
+              passes={passList}
+              record={record}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -58,9 +101,17 @@ export function GateLogTab() {
 function EntryRow({
   entry,
   visitorName,
+  gates,
+  passes,
+  record,
+  onNotice,
 }: {
   readonly entry: GateLogEntry;
   readonly visitorName: string | undefined;
+  readonly gates: readonly GateOption[];
+  readonly passes: readonly VisitorPass[];
+  readonly record: GateRecordMutation;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -85,6 +136,15 @@ function EntryRow({
       </div>
       {entry.correctsEntryId && <p className="text-body-sm">{t("m60.gate.correction")}</p>}
       {entry.deviceId === null && <p className="text-body-sm">{t("m60.gate.desk")}</p>}
+      <div className="pt-1">
+        <GateEntryForm
+          gates={gates}
+          passes={passes}
+          record={record}
+          correctsEntry={entry}
+          onNotice={onNotice}
+        />
+      </div>
     </li>
   );
 }

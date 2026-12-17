@@ -22427,6 +22427,418 @@
     "message": "{from} – {to}",
     "description": "Restriction start and end dates"
   },
+  "m60.action.offline": {
+    "message": "Needs a connection",
+    "description": "Message shown when an online-only Visitors & gate action is disabled offline"
+  },
+  "m60.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error when a pass, gate entry or restriction was already changed (409)"
+  },
+  "m60.action.forbidden": {
+    "message": "No access",
+    "description": "Error when the viewer lacks permission for a Visitors & gate action (403)"
+  },
+  "m60.action.notFound": {
+    "message": "Record not found",
+    "description": "Error when a pass or restriction no longer exists (404)"
+  },
+  "m60.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Generic validation error on a Visitors & gate form (422)"
+  },
+  "m60.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Unexpected error when saving a Visitors & gate change"
+  },
+  "m60.action.saving": {
+    "message": "Saving…",
+    "description": "Button label while a Visitors & gate action is saving"
+  },
+  "m60.pass.create.open": {
+    "message": "Pre-register visitor",
+    "description": "Button to open the pre-register visitor dialog"
+  },
+  "m60.pass.create.title": {
+    "message": "Pre-register visitor",
+    "description": "Dialog title for pre-registering a visitor"
+  },
+  "m60.pass.create.description": {
+    "message": "Add an expected visit before the visitor arrives.",
+    "description": "Dialog description for pre-registering a visitor"
+  },
+  "m60.pass.create.campus": {
+    "message": "Campus",
+    "description": "Field label: campus for the visit"
+  },
+  "m60.pass.create.campusPlaceholder": {
+    "message": "Choose a campus",
+    "description": "Placeholder for campus select"
+  },
+  "m60.pass.create.campusRequired": {
+    "message": "Choose a campus.",
+    "description": "Validation error: campus is required"
+  },
+  "m60.pass.create.name": {
+    "message": "Visitor name",
+    "description": "Field label: visitor's full name"
+  },
+  "m60.pass.create.nameRequired": {
+    "message": "Enter the visitor's name.",
+    "description": "Validation error: visitor name is required"
+  },
+  "m60.pass.create.phone": {
+    "message": "Phone number",
+    "description": "Field label: optional visitor phone number"
+  },
+  "m60.pass.create.phoneHint": {
+    "message": "Optional, international format (e.g. +447700900123)",
+    "description": "Hint for visitor phone input"
+  },
+  "m60.pass.create.phoneInvalid": {
+    "message": "Enter a valid phone number with country code.",
+    "description": "Validation error: invalid E.164 phone number"
+  },
+  "m60.pass.create.organisation": {
+    "message": "Organisation",
+    "description": "Field label: optional visitor organisation"
+  },
+  "m60.pass.create.organisationHint": {
+    "message": "Optional",
+    "description": "Hint for optional organisation input"
+  },
+  "m60.pass.create.organisationTooLong": {
+    "message": "Keep organisation under 100 characters.",
+    "description": "Validation error: organisation too long"
+  },
+  "m60.pass.create.kind": {
+    "message": "Visitor kind",
+    "description": "Field label: category of visitor"
+  },
+  "m60.pass.create.purpose": {
+    "message": "Purpose of visit",
+    "description": "Field label: why the visitor is coming"
+  },
+  "m60.pass.create.purposeRequired": {
+    "message": "Enter the purpose of the visit.",
+    "description": "Validation error: purpose is required"
+  },
+  "m60.pass.create.expectedFrom": {
+    "message": "Expected from",
+    "description": "Field label: expected arrival date and time in tenant time zone"
+  },
+  "m60.pass.create.expectedFromRequired": {
+    "message": "Enter when the visit starts.",
+    "description": "Validation error: expected start time is required"
+  },
+  "m60.pass.create.expectedTo": {
+    "message": "Expected until",
+    "description": "Field label: expected departure date and time in tenant time zone"
+  },
+  "m60.pass.create.expectedToRequired": {
+    "message": "Enter when the visit ends.",
+    "description": "Validation error: expected end time is required"
+  },
+  "m60.pass.create.expectedToInvalid": {
+    "message": "End time must be after start time and within 7 days.",
+    "description": "Validation error: expected end time is before start or exceeds 7 days"
+  },
+  "m60.pass.create.submit": {
+    "message": "Pre-register",
+    "description": "Submit button for pre-registering a visitor"
+  },
+  "m60.pass.created": {
+    "message": "Visitor pre-registered",
+    "description": "Status notice after a visitor pass is created (no personal data)"
+  },
+  "m60.pass.checkIn.open": {
+    "message": "Check in",
+    "description": "Button to open the visitor check-in dialog"
+  },
+  "m60.pass.checkIn.title": {
+    "message": "Check in visitor",
+    "description": "Dialog title for checking in a visitor"
+  },
+  "m60.pass.checkIn.description": {
+    "message": "Record only the document kind and its last four characters.",
+    "description": "Dialog description reminding staff not to record full ID numbers"
+  },
+  "m60.pass.checkIn.idKind": {
+    "message": "ID document kind",
+    "description": "Field label: kind of identity document shown"
+  },
+  "m60.pass.checkIn.idKindNone": {
+    "message": "No ID document",
+    "description": "Option when no ID document is recorded"
+  },
+  "m60.pass.checkIn.idLast4": {
+    "message": "Last 4 characters",
+    "description": "Field label: last 4 characters of the ID document"
+  },
+  "m60.pass.checkIn.idLast4Hint": {
+    "message": "Letters and digits only — never enter a full ID number.",
+    "description": "Hint for ID document last 4 characters"
+  },
+  "m60.pass.checkIn.idLast4Invalid": {
+    "message": "Enter exactly 4 letters or digits, together with a document kind.",
+    "description": "Validation error: ID document kind and last 4 must be valid and paired"
+  },
+  "m60.pass.checkIn.badge": {
+    "message": "Badge number",
+    "description": "Field label: optional physical visitor badge number"
+  },
+  "m60.pass.checkIn.badgeHint": {
+    "message": "Optional",
+    "description": "Hint for optional badge number"
+  },
+  "m60.pass.checkIn.badgeTooLong": {
+    "message": "Keep badge number under 20 characters.",
+    "description": "Validation error: badge number too long"
+  },
+  "m60.pass.checkIn.submit": {
+    "message": "Check in",
+    "description": "Submit button for checking in a visitor"
+  },
+  "m60.pass.checkedIn": {
+    "message": "Visitor checked in",
+    "description": "Status notice after checking in a visitor (no personal data)"
+  },
+  "m60.pass.checkOut.open": {
+    "message": "Check out",
+    "description": "Button to check out a visitor currently on site"
+  },
+  "m60.pass.checkedOut": {
+    "message": "Visitor checked out",
+    "description": "Status notice after checking out a visitor (no personal data)"
+  },
+  "m60.pass.deny.open": {
+    "message": "Deny",
+    "description": "Button to open the deny-entry dialog"
+  },
+  "m60.pass.deny.title": {
+    "message": "Deny entry",
+    "description": "Dialog title for denying a visitor pass"
+  },
+  "m60.pass.deny.description": {
+    "message": "Record why entry was refused.",
+    "description": "Dialog description for denying a visitor pass"
+  },
+  "m60.pass.deny.reason": {
+    "message": "Reason",
+    "description": "Field label: reason for denying entry"
+  },
+  "m60.pass.deny.reasonRequired": {
+    "message": "Enter a reason before denying entry.",
+    "description": "Validation error: denial reason is required"
+  },
+  "m60.pass.deny.submit": {
+    "message": "Deny entry",
+    "description": "Submit button for denying a visitor pass"
+  },
+  "m60.pass.denied": {
+    "message": "Entry denied",
+    "description": "Status notice after denying a visitor pass (no reason or personal data)"
+  },
+  "m60.pass.cancel.open": {
+    "message": "Cancel",
+    "description": "Button to open the cancel visitor pass confirmation dialog"
+  },
+  "m60.pass.cancel.title": {
+    "message": "Cancel visitor pass",
+    "description": "Dialog title for cancelling a visitor pass"
+  },
+  "m60.pass.cancel.confirm": {
+    "message": "Cancel this expected visit? The pass cannot be checked in afterwards.",
+    "description": "Confirmation text for cancelling a visitor pass"
+  },
+  "m60.pass.cancel.keep": {
+    "message": "Keep pass",
+    "description": "Button to close cancel dialog without cancelling"
+  },
+  "m60.pass.cancel.submit": {
+    "message": "Cancel pass",
+    "description": "Button to confirm cancelling a visitor pass"
+  },
+  "m60.pass.cancelled": {
+    "message": "Pass cancelled",
+    "description": "Status notice after cancelling a visitor pass"
+  },
+  "m60.gate.record.open": {
+    "message": "Record entry",
+    "description": "Button to open the record gate entry dialog"
+  },
+  "m60.gate.record.correct": {
+    "message": "Correct",
+    "description": "Button on a gate log row to record a correction entry"
+  },
+  "m60.gate.record.title": {
+    "message": "Record gate entry",
+    "description": "Dialog title for recording a gate entry"
+  },
+  "m60.gate.record.correctTitle": {
+    "message": "Correct gate entry",
+    "description": "Dialog title for recording a correction to a gate entry"
+  },
+  "m60.gate.record.description": {
+    "message": "Record a visitor or vehicle passing the gate. Works offline.",
+    "description": "Dialog description for recording a gate entry"
+  },
+  "m60.gate.record.correctDescription": {
+    "message": "Adds a correction entry; the earlier entry stays in the log.",
+    "description": "Dialog description for correcting a gate entry"
+  },
+  "m60.gate.record.gate": {
+    "message": "Gate",
+    "description": "Field label: which gate the entry happened at"
+  },
+  "m60.gate.record.gateRequired": {
+    "message": "Choose a gate.",
+    "description": "Validation error: gate is required"
+  },
+  "m60.gate.record.direction": {
+    "message": "Direction",
+    "description": "Field label: in or out"
+  },
+  "m60.gate.record.subjectKind": {
+    "message": "Subject",
+    "description": "Field label: visitor or vehicle"
+  },
+  "m60.gate.record.pass": {
+    "message": "Visitor pass",
+    "description": "Field label: select a visitor pass"
+  },
+  "m60.gate.record.passPlaceholder": {
+    "message": "Choose a visitor",
+    "description": "Placeholder for visitor pass select"
+  },
+  "m60.gate.record.passRequired": {
+    "message": "Choose a visitor pass.",
+    "description": "Validation error: visitor pass is required"
+  },
+  "m60.gate.record.plate": {
+    "message": "Vehicle plate",
+    "description": "Field label: vehicle number plate"
+  },
+  "m60.gate.record.plateHint": {
+    "message": "Uppercase letters, digits, spaces or hyphens",
+    "description": "Hint for vehicle plate format"
+  },
+  "m60.gate.record.plateInvalid": {
+    "message": "Enter a valid plate (2–15 characters).",
+    "description": "Validation error: invalid vehicle plate"
+  },
+  "m60.gate.record.method": {
+    "message": "Method",
+    "description": "Field label: how the gate entry was recorded"
+  },
+  "m60.gate.record.submit": {
+    "message": "Save entry",
+    "description": "Submit button for recording a gate entry"
+  },
+  "m60.gate.recorded": {
+    "message": "Entry recorded",
+    "description": "Status notice when a gate entry is saved online (no name, plate or subject)"
+  },
+  "m60.gate.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice when a gate entry is queued offline (no name, plate or subject)"
+  },
+  "m60.restriction.create.open": {
+    "message": "Add restriction",
+    "description": "Button to open the add gate restriction dialog"
+  },
+  "m60.restriction.create.title": {
+    "message": "Add gate restriction",
+    "description": "Dialog title for adding a gate restriction"
+  },
+  "m60.restriction.create.description": {
+    "message": "Stop a person at the gate or limit who may collect a learner.",
+    "description": "Dialog description for adding a gate restriction"
+  },
+  "m60.restriction.create.kind": {
+    "message": "Restriction kind",
+    "description": "Field label: kind of gate restriction"
+  },
+  "m60.restriction.create.subjectName": {
+    "message": "Person's name",
+    "description": "Field label: name of the restricted person"
+  },
+  "m60.restriction.create.subjectNameRequired": {
+    "message": "Enter the person's name.",
+    "description": "Validation error: restricted person's name is required"
+  },
+  "m60.restriction.create.learner": {
+    "message": "Learner",
+    "description": "Field label: learner the restriction applies to"
+  },
+  "m60.restriction.create.learnerPlaceholder": {
+    "message": "Choose a learner",
+    "description": "Placeholder for learner select"
+  },
+  "m60.restriction.create.learnerRequired": {
+    "message": "Choose a learner for this restriction.",
+    "description": "Validation error: learner is required for custody limit or pickup blocked"
+  },
+  "m60.restriction.create.note": {
+    "message": "Note",
+    "description": "Field label: gate staff instruction note"
+  },
+  "m60.restriction.create.noteRequired": {
+    "message": "Enter a note for gate staff.",
+    "description": "Validation error: note is required"
+  },
+  "m60.restriction.create.activeFrom": {
+    "message": "Active from",
+    "description": "Field label: date the restriction starts"
+  },
+  "m60.restriction.create.activeFromRequired": {
+    "message": "Enter a start date.",
+    "description": "Validation error: start date is required"
+  },
+  "m60.restriction.create.activeTo": {
+    "message": "Active until",
+    "description": "Field label: optional date the restriction ends"
+  },
+  "m60.restriction.create.activeToHint": {
+    "message": "Optional — leave blank if ongoing",
+    "description": "Hint for optional restriction end date"
+  },
+  "m60.restriction.create.activeToInvalid": {
+    "message": "End date cannot be before the start date.",
+    "description": "Validation error: end date is invalid or before start date"
+  },
+  "m60.restriction.create.submit": {
+    "message": "Add restriction",
+    "description": "Submit button for adding a gate restriction"
+  },
+  "m60.restriction.created": {
+    "message": "Restriction added",
+    "description": "Status notice after a gate restriction is added (no personal data)"
+  },
+  "m60.restriction.end.open": {
+    "message": "End restriction",
+    "description": "Button on an active restriction card to set an end date"
+  },
+  "m60.restriction.end.title": {
+    "message": "End restriction",
+    "description": "Dialog title for ending a gate restriction"
+  },
+  "m60.restriction.end.description": {
+    "message": "Choose the last date this restriction applies.",
+    "description": "Dialog description for ending a gate restriction"
+  },
+  "m60.restriction.end.date": {
+    "message": "End date",
+    "description": "Field label: date the restriction ends"
+  },
+  "m60.restriction.end.submit": {
+    "message": "End restriction",
+    "description": "Submit button for ending a gate restriction"
+  },
+  "m60.restriction.endedNotice": {
+    "message": "Restriction ended",
+    "description": "Status notice after ending a gate restriction (no personal data)"
+  },
   "m61.nav.title": {
     "message": "Health centre",
     "description": "Navigation label for the M61 Health centre module"
