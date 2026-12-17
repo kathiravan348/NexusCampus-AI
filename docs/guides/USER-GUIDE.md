@@ -828,6 +828,19 @@ Open **Campus store** where your institution has enabled it and your role can vi
 
 Previously loaded records remain available offline. Editing products and variants, placing online orders, recording offline till sales and returns, and deciding on restock suggestions are not available on this screen yet.
 
+## Transport
+
+Open **Transport** where your institution has enabled it and your role can view transport. Everyone with transport access sees active routes with their ordered stops, active vehicles and daily trips; guardians also see **My children's stops** with their own children's stop assignments, plus their children's boarding scans, vehicle positions and delay alerts on trips. Transport managers see all assignments, inactive routes and vehicles, and AI route suggestions. Each tab loads only when you open it, and trip details load only when you open a trip.
+
+- In **Routes**, filter by **Direction** (**To campus** or **From campus**). Choose **Show stops** on a route to view its ordered stops and scheduled times. Transport managers can turn on **Include inactive** to view inactive routes marked **Inactive**.
+- In **Trips**, filter by **Date** or **Status** (**Scheduled**, **Running**, **Completed**, or **Cancelled**) to see trips newest date first with the route, vehicle plate, status badge and delay badge where delayed. Choose **Show trip details** to review **Vehicle positions** (shown as the closest stop on the route), **Boarding scans** (learner, stop, event and method badges, with **Latest** and **Earlier** badges when a learner has multiple scans on a trip) and **Delay alerts**. Learner names appear when your role can view learner records; otherwise learners appear as **Learner**.
+- In **My children's stops** (guardians and non-crew roles), view stop assignments returned for your own children with route, stop and valid dates.
+- In **Vehicles**, review vehicles in plate order with type, seat count, tracker status (**No tracker** when none is fitted), fitness certificate expiry date (**Expired** when past) and **Inactive** badges for managers.
+- In **Assignments** (transport managers only), review **Driver assignments** (vehicle plate, driver and attendant, valid dates and **Ended** badges) and **Stop assignments** across the institution.
+- In **Route suggestions** (transport managers only), filter by **Type** (**Reorder stops** or **Delay prediction**) and **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review suggestions labelled **AI suggestion — a person decides**, showing the route, summary, reasons and decision status.
+
+Previously loaded records remain available offline. Editing routes, vehicles and assignments, starting or ending trips, recording offline boarding scans, sending delay alerts and deciding on route suggestions are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

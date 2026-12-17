@@ -22135,6 +22135,314 @@
     "message": "Record boarding",
     "description": "Permission description: Record learners boarding and leaving a vehicle."
   },
+  "m52.nav.title": {
+    "message": "Transport",
+    "description": "Navigation and page title for the M52 Transport module."
+  },
+  "m52.nav.summary": {
+    "message": "Routes, vehicles, trips, boarding scans and stop assignments.",
+    "description": "One-line home tile summary for the M52 Transport module."
+  },
+  "m52.page.intro": {
+    "message": "Review active transport routes, vehicles, daily trips, stop assignments and route suggestions.",
+    "description": "Introductory line below the Transport page heading."
+  },
+  "m52.page.offline": {
+    "message": "You are offline. Previously loaded transport records are shown.",
+    "description": "Status banner shown when the browser is offline on the Transport page."
+  },
+  "m52.tab.routes": {
+    "message": "Routes",
+    "description": "Tab label for transport routes and stops."
+  },
+  "m52.tab.trips": {
+    "message": "Trips",
+    "description": "Tab label for daily transport trips."
+  },
+  "m52.tab.myChildrenStops": {
+    "message": "My children's stops",
+    "description": "Tab label for guardians viewing their own children's stop assignments."
+  },
+  "m52.tab.vehicles": {
+    "message": "Vehicles",
+    "description": "Tab label for transport vehicles."
+  },
+  "m52.tab.assignments": {
+    "message": "Assignments",
+    "description": "Tab label for driver and learner stop assignments (managers only)."
+  },
+  "m52.tab.suggestions": {
+    "message": "Route suggestions",
+    "description": "Tab label for AI route and delay suggestions (managers only)."
+  },
+  "m52.filter.direction": {
+    "message": "Direction",
+    "description": "Select label to filter transport routes by direction."
+  },
+  "m52.filter.allDirections": {
+    "message": "All directions",
+    "description": "Default option in the route direction filter."
+  },
+  "m52.filter.includeInactive": {
+    "message": "Include inactive",
+    "description": "Switch label for transport managers to include inactive routes."
+  },
+  "m52.filter.date": {
+    "message": "Date",
+    "description": "Date input label to filter transport trips by date."
+  },
+  "m52.filter.status": {
+    "message": "Status",
+    "description": "Select label to filter transport trips by status."
+  },
+  "m52.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in the trip status filter."
+  },
+  "m52.filter.kind": {
+    "message": "Type",
+    "description": "Select label to filter AI route suggestions by kind."
+  },
+  "m52.filter.allKinds": {
+    "message": "All types",
+    "description": "Default option in the suggestion kind filter."
+  },
+  "m52.filter.decision": {
+    "message": "Decision",
+    "description": "Select label to filter AI route suggestions by decision."
+  },
+  "m52.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option in the suggestion decision filter."
+  },
+  "m52.badge.inactive": {
+    "message": "Inactive",
+    "description": "Badge shown on an inactive route or vehicle for managers."
+  },
+  "m52.badge.ended": {
+    "message": "Ended",
+    "description": "Badge shown on a driver or stop assignment whose validTo date has passed."
+  },
+  "m52.direction.toCampus": {
+    "message": "To campus",
+    "description": "Route direction heading towards campus."
+  },
+  "m52.direction.fromCampus": {
+    "message": "From campus",
+    "description": "Route direction leaving campus."
+  },
+  "m52.route.showStops": {
+    "message": "Show stops",
+    "description": "Button label to expand a route's ordered stop list."
+  },
+  "m52.route.hideStops": {
+    "message": "Hide stops",
+    "description": "Button label to collapse a route's ordered stop list."
+  },
+  "m52.route.stopsHeading": {
+    "message": "Stops",
+    "description": "Accessible list label for a route's ordered stops."
+  },
+  "m52.route.unknown": {
+    "message": "Route",
+    "description": "Fallback label when a route record is not loaded."
+  },
+  "m52.stop.unknown": {
+    "message": "Stop",
+    "description": "Fallback label when a stop record is not loaded."
+  },
+  "m52.vehicle.kind.bus": {
+    "message": "Bus",
+    "description": "Vehicle kind: bus."
+  },
+  "m52.vehicle.kind.minibus": {
+    "message": "Minibus",
+    "description": "Vehicle kind: minibus."
+  },
+  "m52.vehicle.kind.van": {
+    "message": "Van",
+    "description": "Vehicle kind: van."
+  },
+  "m52.vehicle.kind.car": {
+    "message": "Car",
+    "description": "Vehicle kind: car."
+  },
+  "m52.vehicle.seats": {
+    "message": "{count, plural, one {# seat} other {# seats}}",
+    "description": "Number of passenger seats in a transport vehicle."
+  },
+  "m52.vehicle.noTracker": {
+    "message": "No tracker",
+    "description": "Badge shown when a vehicle has no tracker provider configured."
+  },
+  "m52.vehicle.tracker": {
+    "message": "Tracker: {provider}",
+    "description": "Tracker provider name displayed on a vehicle card."
+  },
+  "m52.vehicle.fitnessExpires": {
+    "message": "Fitness certificate expires {date}",
+    "description": "Fitness certificate expiry date on a vehicle card."
+  },
+  "m52.vehicle.expired": {
+    "message": "Expired",
+    "description": "Badge shown when a vehicle's fitness certificate date is in the past."
+  },
+  "m52.vehicle.unknown": {
+    "message": "Vehicle",
+    "description": "Fallback label when a vehicle record is not loaded."
+  },
+  "m52.trip.status.scheduled": {
+    "message": "Scheduled",
+    "description": "Trip status: scheduled."
+  },
+  "m52.trip.status.running": {
+    "message": "Running",
+    "description": "Trip status: currently running."
+  },
+  "m52.trip.status.completed": {
+    "message": "Completed",
+    "description": "Trip status: completed."
+  },
+  "m52.trip.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Trip status: cancelled."
+  },
+  "m52.trip.delayedBy": {
+    "message": "Delayed by {minutes} min",
+    "description": "Delay badge on a trip or delay alert showing delay in minutes."
+  },
+  "m52.trip.showDetail": {
+    "message": "Show trip details",
+    "description": "Button label to open a trip's positions, boarding scans and delay alerts."
+  },
+  "m52.trip.hideDetail": {
+    "message": "Hide trip details",
+    "description": "Button label to close a trip's detail panel."
+  },
+  "m52.trip.positionsHeading": {
+    "message": "Vehicle positions",
+    "description": "Subheading for vehicle positions inside a trip detail panel."
+  },
+  "m52.trip.noPositions": {
+    "message": "No positions recorded",
+    "description": "Empty state for vehicle positions inside a trip detail panel."
+  },
+  "m52.trip.nearStop": {
+    "message": "Near {stop}",
+    "description": "Label describing a vehicle position relative to the closest route stop (no raw coordinates)."
+  },
+  "m52.trip.positionRecorded": {
+    "message": "Position recorded",
+    "description": "Fallback label for a vehicle position when no route stops are available."
+  },
+  "m52.trip.scansHeading": {
+    "message": "Boarding scans",
+    "description": "Subheading for boarding scans inside a trip detail panel."
+  },
+  "m52.trip.noScans": {
+    "message": "No boarding scans recorded",
+    "description": "Empty state for boarding scans inside a trip detail panel."
+  },
+  "m52.trip.alertsHeading": {
+    "message": "Delay alerts",
+    "description": "Subheading for delay alerts inside a trip detail panel."
+  },
+  "m52.trip.noAlerts": {
+    "message": "No delay alerts sent",
+    "description": "Empty state for delay alerts inside a trip detail panel."
+  },
+  "m52.scan.event.boarded": {
+    "message": "Boarded",
+    "description": "Boarding scan event: learner boarded the vehicle."
+  },
+  "m52.scan.event.alighted": {
+    "message": "Alighted",
+    "description": "Boarding scan event: learner alighted from the vehicle."
+  },
+  "m52.scan.event.absent": {
+    "message": "Absent",
+    "description": "Boarding scan event: learner marked absent."
+  },
+  "m52.scan.method.card": {
+    "message": "Card",
+    "description": "Boarding scan capture method: campus card."
+  },
+  "m52.scan.method.qr": {
+    "message": "QR",
+    "description": "Boarding scan capture method: QR code."
+  },
+  "m52.scan.method.manual": {
+    "message": "Manual",
+    "description": "Boarding scan capture method: manual entry."
+  },
+  "m52.scan.latest": {
+    "message": "Latest",
+    "description": "Badge marking the most recent boarding scan when a learner has multiple scans on a trip."
+  },
+  "m52.scan.earlier": {
+    "message": "Earlier",
+    "description": "Badge marking an earlier boarding scan superseded by a later scan on the same trip."
+  },
+  "m52.assignments.driversHeading": {
+    "message": "Driver assignments",
+    "description": "Section heading for driver and attendant assignments."
+  },
+  "m52.assignments.stopsHeading": {
+    "message": "Stop assignments",
+    "description": "Section heading for learner stop assignments."
+  },
+  "m52.assignments.driver": {
+    "message": "Driver: {name}",
+    "description": "Driver staff name on a driver assignment card."
+  },
+  "m52.assignments.attendant": {
+    "message": "Attendant: {name}",
+    "description": "Attendant staff name on a driver assignment card."
+  },
+  "m52.dates.from": {
+    "message": "From {from}",
+    "description": "Validity start date when an assignment has no end date."
+  },
+  "m52.dates.period": {
+    "message": "{from} – {to}",
+    "description": "Validity date range when an assignment has both start and end dates."
+  },
+  "m52.suggestion.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure label on every route suggestion."
+  },
+  "m52.suggestion.kind.reorderStops": {
+    "message": "Reorder stops",
+    "description": "Route suggestion kind: reorder stops along a route."
+  },
+  "m52.suggestion.kind.delayPrediction": {
+    "message": "Delay prediction",
+    "description": "Route suggestion kind: predicted timetable delay."
+  },
+  "m52.suggestion.decision.pending": {
+    "message": "Pending",
+    "description": "Route suggestion decision: awaiting human decision."
+  },
+  "m52.suggestion.decision.accepted": {
+    "message": "Accepted",
+    "description": "Route suggestion decision: accepted by staff."
+  },
+  "m52.suggestion.decision.edited": {
+    "message": "Edited",
+    "description": "Route suggestion decision: edited and applied by staff."
+  },
+  "m52.suggestion.decision.rejected": {
+    "message": "Rejected",
+    "description": "Route suggestion decision: rejected by staff."
+  },
+  "m52.suggestion.reasons": {
+    "message": "Reasons",
+    "description": "Subheading for the reasons supporting an AI route suggestion."
+  },
+  "m52.suggestion.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Timestamp when a staff member decided on a route suggestion."
+  },
   "m53.permission.hostelRead": {
     "message": "View hostel",
     "description": "Permission description: View hostel blocks, rooms and allocations."

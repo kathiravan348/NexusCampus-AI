@@ -1600,6 +1600,10 @@
     "valid": true
   },
   {
+    "text": "Alighted",
+    "valid": true
+  },
+  {
     "text": "All",
     "valid": true
   },
@@ -1633,6 +1637,10 @@
   },
   {
     "text": "All decisions",
+    "valid": true
+  },
+  {
+    "text": "All directions",
     "valid": true
   },
   {
@@ -2412,6 +2420,10 @@
     "valid": true
   },
   {
+    "text": "Attendant: {name}",
+    "valid": true
+  },
+  {
     "text": "Attended",
     "valid": true
   },
@@ -2764,6 +2776,14 @@
     "valid": true
   },
   {
+    "text": "Boarded",
+    "valid": true
+  },
+  {
+    "text": "Boarding scans",
+    "valid": true
+  },
+  {
     "text": "Body and UI font",
     "valid": true
   },
@@ -2937,6 +2957,10 @@
   },
   {
     "text": "Bundle discarded",
+    "valid": true
+  },
+  {
+    "text": "Bus",
     "valid": true
   },
   {
@@ -3181,6 +3205,10 @@
   },
   {
     "text": "Captions",
+    "valid": true
+  },
+  {
+    "text": "Car",
     "valid": true
   },
   {
@@ -5184,6 +5212,18 @@
     "valid": true
   },
   {
+    "text": "Delay alerts",
+    "valid": true
+  },
+  {
+    "text": "Delay prediction",
+    "valid": true
+  },
+  {
+    "text": "Delayed by {minutes} min",
+    "valid": true
+  },
+  {
     "text": "Delete",
     "valid": true
   },
@@ -5636,6 +5676,14 @@
     "valid": true
   },
   {
+    "text": "Driver assignments",
+    "valid": true
+  },
+  {
+    "text": "Driver: {name}",
+    "valid": true
+  },
+  {
     "text": "Driving licence",
     "valid": true
   },
@@ -5749,6 +5797,10 @@
   },
   {
     "text": "EU AI சட்டம்",
+    "valid": true
+  },
+  {
+    "text": "Earlier",
     "valid": true
   },
   {
@@ -7056,6 +7108,10 @@
     "valid": true
   },
   {
+    "text": "Fitness certificate expires {date}",
+    "valid": true
+  },
+  {
     "text": "Fix each failing colour pair below or use a suggestion before saving.",
     "valid": true
   },
@@ -7241,6 +7297,10 @@
   },
   {
     "text": "From an offline bundle",
+    "valid": true
+  },
+  {
+    "text": "From campus",
     "valid": true
   },
   {
@@ -7701,6 +7761,14 @@
   },
   {
     "text": "Hide sections",
+    "valid": true
+  },
+  {
+    "text": "Hide stops",
+    "valid": true
+  },
+  {
+    "text": "Hide trip details",
     "valid": true
   },
   {
@@ -8605,6 +8673,10 @@
   },
   {
     "text": "Later",
+    "valid": true
+  },
+  {
+    "text": "Latest",
     "valid": true
   },
   {
@@ -9740,6 +9812,10 @@
     "valid": true
   },
   {
+    "text": "Minibus",
+    "valid": true
+  },
+  {
     "text": "Minimum",
     "valid": true
   },
@@ -9944,6 +10020,10 @@
     "valid": true
   },
   {
+    "text": "My children's stops",
+    "valid": true
+  },
+  {
     "text": "My cover",
     "valid": true
   },
@@ -10009,6 +10089,10 @@
   },
   {
     "text": "Navigation menu",
+    "valid": true
+  },
+  {
+    "text": "Near {stop}",
     "valid": true
   },
   {
@@ -10428,6 +10512,10 @@
     "valid": true
   },
   {
+    "text": "No boarding scans recorded",
+    "valid": true
+  },
+  {
     "text": "No bookings for this session.",
     "valid": true
   },
@@ -10581,6 +10669,10 @@
   },
   {
     "text": "No degree audit yet.",
+    "valid": true
+  },
+  {
+    "text": "No delay alerts sent",
     "valid": true
   },
   {
@@ -11036,6 +11128,10 @@
     "valid": true
   },
   {
+    "text": "No positions recorded",
+    "valid": true
+  },
+  {
     "text": "No positions yet",
     "valid": true
   },
@@ -11337,6 +11433,10 @@
   },
   {
     "text": "No titles match your search.",
+    "valid": true
+  },
+  {
+    "text": "No tracker",
     "valid": true
   },
   {
@@ -12832,6 +12932,10 @@
     "valid": true
   },
   {
+    "text": "Position recorded",
+    "valid": true
+  },
+  {
     "text": "Position reopened.",
     "valid": true
   },
@@ -13281,6 +13385,10 @@
   },
   {
     "text": "Put on hold",
+    "valid": true
+  },
+  {
+    "text": "QR",
     "valid": true
   },
   {
@@ -14116,6 +14224,10 @@
     "valid": true
   },
   {
+    "text": "Reorder stops",
+    "valid": true
+  },
+  {
     "text": "Reorder suggestions",
     "valid": true
   },
@@ -14528,6 +14640,10 @@
     "valid": true
   },
   {
+    "text": "Review active transport routes, vehicles, daily trips, stop assignments and route suggestions.",
+    "valid": true
+  },
+  {
     "text": "Review archived records and manage statutory returns.",
     "valid": true
   },
@@ -14853,6 +14969,18 @@
   },
   {
     "text": "Route",
+    "valid": true
+  },
+  {
+    "text": "Route suggestions",
+    "valid": true
+  },
+  {
+    "text": "Routes",
+    "valid": true
+  },
+  {
+    "text": "Routes, vehicles, trips, boarding scans and stop assignments.",
     "valid": true
   },
   {
@@ -15692,7 +15820,15 @@
     "valid": true
   },
   {
+    "text": "Show stops",
+    "valid": true
+  },
+  {
     "text": "Show to family",
+    "valid": true
+  },
+  {
+    "text": "Show trip details",
     "valid": true
   },
   {
@@ -16196,7 +16332,19 @@
     "valid": true
   },
   {
+    "text": "Stop",
+    "valid": true
+  },
+  {
     "text": "Stop a person at the gate or limit who may collect a learner.",
+    "valid": true
+  },
+  {
+    "text": "Stop assignments",
+    "valid": true
+  },
+  {
+    "text": "Stops",
     "valid": true
   },
   {
@@ -17628,6 +17776,10 @@
     "valid": true
   },
   {
+    "text": "To campus",
+    "valid": true
+  },
+  {
     "text": "To date",
     "valid": true
   },
@@ -17689,6 +17841,10 @@
   },
   {
     "text": "Track enquiries, applications and offers.",
+    "valid": true
+  },
+  {
+    "text": "Tracker: {provider}",
     "valid": true
   },
   {
@@ -18244,6 +18400,10 @@
     "valid": true
   },
   {
+    "text": "Van",
+    "valid": true
+  },
+  {
     "text": "Variance: {quantity}",
     "valid": true
   },
@@ -18265,6 +18425,14 @@
   },
   {
     "text": "Vehicle plate",
+    "valid": true
+  },
+  {
+    "text": "Vehicle positions",
+    "valid": true
+  },
+  {
+    "text": "Vehicles",
     "valid": true
   },
   {
@@ -19220,6 +19388,10 @@
     "valid": true
   },
   {
+    "text": "You are offline. Previously loaded transport records are shown.",
+    "valid": true
+  },
+  {
     "text": "You are offline. Saving will queue this lesson plan to sync later.",
     "valid": true
   },
@@ -19940,6 +20112,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# seat} other {# seats}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# step} other {# steps}}",
     "valid": true
   },
@@ -20128,6 +20304,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# सीट} other {# सीटें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# हिस्सा} other {# हिस्से}}",
     "valid": true
   },
@@ -20137,6 +20317,10 @@
   },
   {
     "text": "{count, plural, one {# அலகு} other {# அலகுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# இருக்கை} other {# இருக்கைகள்}}",
     "valid": true
   },
   {
@@ -21216,6 +21400,10 @@
     "valid": true
   },
   {
+    "text": "{minutes} मिनट की देरी",
+    "valid": true
+  },
+  {
     "text": "{minutes} मिनट शेष",
     "valid": true
   },
@@ -21229,6 +21417,10 @@
   },
   {
     "text": "{minutes} நிமிடம்",
+    "valid": true
+  },
+  {
+    "text": "{minutes} நிமிடம் தாமதம்",
     "valid": true
   },
   {
@@ -21785,6 +21977,14 @@
   },
   {
     "text": "{status}: {count}",
+    "valid": true
+  },
+  {
+    "text": "{stop} के पास",
+    "valid": true
+  },
+  {
+    "text": "{stop} அருகில்",
     "valid": true
   },
   {
@@ -24020,6 +24220,10 @@
     "valid": true
   },
   {
+    "text": "आप ऑफ़लाइन हैं। पहले लोड किए गए परिवहन रिकॉर्ड दिखाए जा रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "आप ऑफ़लाइन हैं। पहले लोड किए गए रिकॉर्ड उपलब्ध हैं।",
     "valid": true
   },
@@ -25392,6 +25596,10 @@
     "valid": true
   },
   {
+    "text": "उतरे",
+    "valid": true
+  },
+  {
     "text": "उत्तर",
     "valid": true
   },
@@ -26636,6 +26844,10 @@
     "valid": true
   },
   {
+    "text": "कार",
+    "valid": true
+  },
+  {
     "text": "कारण",
     "valid": true
   },
@@ -27276,6 +27488,10 @@
     "valid": true
   },
   {
+    "text": "कोई ट्रैकर नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई डायग्नोस्टिक बंडल नहीं।",
     "valid": true
   },
@@ -27305,6 +27521,10 @@
   },
   {
     "text": "कोई दूसरा नाम या शिक्षार्थी संख्या आज़माएँ।",
+    "valid": true
+  },
+  {
+    "text": "कोई देरी की सूचना नहीं भेजी गई",
     "valid": true
   },
   {
@@ -27393,6 +27613,10 @@
   },
   {
     "text": "कोई बाहरी चैनल नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई बोर्डिंग स्कैन दर्ज नहीं किया गया",
     "valid": true
   },
   {
@@ -27569,6 +27793,10 @@
   },
   {
     "text": "कोई स्थिति चुनें",
+    "valid": true
+  },
+  {
+    "text": "कोई स्थिति दर्ज नहीं की गई",
     "valid": true
   },
   {
@@ -29264,6 +29492,10 @@
     "valid": true
   },
   {
+    "text": "ट्रैकर: {provider}",
+    "valid": true
+  },
+  {
     "text": "ठुकराया गया",
     "valid": true
   },
@@ -29489,6 +29721,14 @@
   },
   {
     "text": "ड्राइव के लिए आवेदन करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर असाइनमेंट",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर: {name}",
     "valid": true
   },
   {
@@ -30016,6 +30256,14 @@
     "valid": true
   },
   {
+    "text": "देरी का अनुमान",
+    "valid": true
+  },
+  {
+    "text": "देरी की सूचनाएँ",
+    "valid": true
+  },
+  {
     "text": "देरी के मिनट",
     "valid": true
   },
@@ -30185,6 +30433,10 @@
   },
   {
     "text": "नया संदेश लिखें",
+    "valid": true
+  },
+  {
+    "text": "नवीनतम",
     "valid": true
   },
   {
@@ -30784,6 +31036,10 @@
     "valid": true
   },
   {
+    "text": "परिचर: {name}",
+    "valid": true
+  },
+  {
     "text": "परिणाम",
     "valid": true
   },
@@ -31000,6 +31256,10 @@
     "valid": true
   },
   {
+    "text": "परिसर की ओर",
+    "valid": true
+  },
+  {
     "text": "परिसर की सुविधा बुक करें",
     "valid": true
   },
@@ -31037,6 +31297,10 @@
   },
   {
     "text": "परिसर में हुई चोट या बीमारी दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "परिसर से",
     "valid": true
   },
   {
@@ -32976,6 +33240,10 @@
     "valid": true
   },
   {
+    "text": "फ़िटनेस प्रमाणपत्र समाप्ति: {date}",
+    "valid": true
+  },
+  {
     "text": "फ़ील्ड",
     "valid": true
   },
@@ -33348,6 +33616,10 @@
     "valid": true
   },
   {
+    "text": "बस",
+    "valid": true
+  },
+  {
     "text": "बहु-कैंपस समूह",
     "valid": true
   },
@@ -33601,6 +33873,10 @@
   },
   {
     "text": "बोर्डिंग दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "बोर्डिंग स्कैन",
     "valid": true
   },
   {
@@ -34300,6 +34576,14 @@
     "valid": true
   },
   {
+    "text": "मार्ग सुझाव",
+    "valid": true
+  },
+  {
+    "text": "मार्ग, वाहन, यात्राएँ, बोर्डिंग स्कैन और स्टॉप असाइनमेंट।",
+    "valid": true
+  },
+  {
     "text": "मार्गदर्शक प्रश्न",
     "valid": true
   },
@@ -34325,6 +34609,10 @@
   },
   {
     "text": "मिनट",
+    "valid": true
+  },
+  {
+    "text": "मिनीबस",
     "valid": true
   },
   {
@@ -34573,6 +34861,10 @@
   },
   {
     "text": "मेरे आवेदन",
+    "valid": true
+  },
+  {
+    "text": "मेरे बच्चों के स्टॉप",
     "valid": true
   },
   {
@@ -35069,6 +35361,14 @@
   },
   {
     "text": "यात्रा",
+    "valid": true
+  },
+  {
+    "text": "यात्रा विवरण छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "यात्रा विवरण दिखाएँ",
     "valid": true
   },
   {
@@ -35916,6 +36216,10 @@
     "valid": true
   },
   {
+    "text": "वाहन की स्थिति",
+    "valid": true
+  },
+  {
     "text": "वाहन नंबर प्लेट",
     "valid": true
   },
@@ -36401,6 +36705,10 @@
   },
   {
     "text": "वैधानिक विसंगति",
+    "valid": true
+  },
+  {
+    "text": "वैन",
     "valid": true
   },
   {
@@ -37516,6 +37824,10 @@
     "valid": true
   },
   {
+    "text": "सक्रिय परिवहन मार्ग, वाहन, दैनिक यात्राएँ, स्टॉप असाइनमेंट और मार्ग सुझाव देखें।",
+    "valid": true
+  },
+  {
     "text": "सक्रिय रखें",
     "valid": true
   },
@@ -37752,6 +38064,10 @@
     "valid": true
   },
   {
+    "text": "सभी दिशाएँ",
+    "valid": true
+  },
+  {
     "text": "सभी निर्णय",
     "valid": true
   },
@@ -37977,6 +38293,10 @@
   },
   {
     "text": "समाप्त नहीं होता",
+    "valid": true
+  },
+  {
+    "text": "समाप्त हो गया",
     "valid": true
   },
   {
@@ -38245,6 +38565,10 @@
   },
   {
     "text": "सल्फ़ाइट",
+    "valid": true
+  },
+  {
+    "text": "सवार हुए",
     "valid": true
   },
   {
@@ -39104,6 +39428,26 @@
     "valid": true
   },
   {
+    "text": "स्टॉप",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप असाइनमेंट",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप का क्रम बदलें",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "स्टोर",
     "valid": true
   },
@@ -39245,6 +39589,10 @@
   },
   {
     "text": "स्थिति चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थिति दर्ज की गई",
     "valid": true
   },
   {
@@ -40245,6 +40593,10 @@
   },
   {
     "text": "அனைத்து கிடங்குகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து திசைகளும்",
     "valid": true
   },
   {
@@ -43180,6 +43532,10 @@
     "valid": true
   },
   {
+    "text": "இயங்குகிறது",
+    "valid": true
+  },
+  {
     "text": "இயல்புநிலை மதிப்பீட்டு முறை",
     "valid": true
   },
@@ -43353,6 +43709,10 @@
   },
   {
     "text": "இறக்குமதியைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "இறங்கினார்",
     "valid": true
   },
   {
@@ -43905,6 +44265,10 @@
   },
   {
     "text": "உதவித் தொழில்நுட்பம்",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர்: {name}",
     "valid": true
   },
   {
@@ -44588,6 +44952,10 @@
     "valid": true
   },
   {
+    "text": "என் குழந்தைகளின் நிறுத்தங்கள்",
+    "valid": true
+  },
+  {
     "text": "என் கோரிக்கைகள்",
     "valid": true
   },
@@ -44704,7 +45072,19 @@
     "valid": true
   },
   {
+    "text": "ஏறினார்",
+    "valid": true
+  },
+  {
     "text": "ஏறுதலைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "ஏறுதல் ஸ்கேன்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஏறுதல் ஸ்கேன்கள் எதுவும் பதிவு செய்யப்படவில்லை",
     "valid": true
   },
   {
@@ -44857,6 +45237,10 @@
   },
   {
     "text": "ஒதுக்கீடு {budget} · செலவு {spent}",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கீடுகள்",
     "valid": true
   },
   {
@@ -45261,6 +45645,14 @@
   },
   {
     "text": "ஓட்டுநர் உரிமம்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் ஒதுக்கீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர்: {name}",
     "valid": true
   },
   {
@@ -46325,6 +46717,10 @@
   },
   {
     "text": "காரணம்: {reason}",
+    "valid": true
+  },
+  {
+    "text": "கார்",
     "valid": true
   },
   {
@@ -47520,6 +47916,10 @@
     "valid": true
   },
   {
+    "text": "சமீபத்தியது",
+    "valid": true
+  },
+  {
     "text": "சமூக மற்றும் உணர்வு",
     "valid": true
   },
@@ -48072,6 +48472,10 @@
     "valid": true
   },
   {
+    "text": "செயலற்றவற்றையும் சேர்",
+    "valid": true
+  },
+  {
     "text": "செயலாக்கத்தில் உள்ளது",
     "valid": true
   },
@@ -48121,6 +48525,10 @@
   },
   {
     "text": "செயலில் உள்ள பணியாளர்கள் யாரும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள போக்குவரத்து வழித்தடங்கள், வாகனங்கள், தினசரி பயணங்கள், நிறுத்த ஒதுக்கீடுகள் மற்றும் வழித்தட பரிந்துரைகளைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -48748,6 +49156,14 @@
     "valid": true
   },
   {
+    "text": "டிராக்கர் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "டிராக்கர்: {provider}",
+    "valid": true
+  },
+  {
     "text": "டெமோ தரவு. இந்தத் திரையில் உள்ள எதுவும் உண்மையானது அல்ல.",
     "valid": true
   },
@@ -48805,6 +49221,10 @@
   },
   {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
+    "text": "தகுதிச் சான்றிதழ் காலாவதி: {date}",
     "valid": true
   },
   {
@@ -49229,6 +49649,18 @@
   },
   {
     "text": "தானாகச் சேர்க்கை",
+    "valid": true
+  },
+  {
+    "text": "தாமத அறிவிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "தாமத அறிவிப்புகள் எதுவும் அனுப்பப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தாமத கணிப்பு",
     "valid": true
   },
   {
@@ -50820,7 +51252,31 @@
     "valid": true
   },
   {
+    "text": "நிறுத்த ஒதுக்கீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்த வரிசையை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்களைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்கள்",
+    "valid": true
+  },
+  {
     "text": "நிறுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம்",
     "valid": true
   },
   {
@@ -51088,6 +51544,10 @@
     "valid": true
   },
   {
+    "text": "நிலைகள் எதுவும் பதிவு செய்யப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "நிலைத் தேர்வுகள்",
     "valid": true
   },
@@ -51205,6 +51665,10 @@
   },
   {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். மீண்டும் இணையும் வரை நிறுவன அமைப்பு மாற்றங்களைச் சேமிக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். முன்பு ஏற்றப்பட்ட போக்குவரத்து பதிவுகள் காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -52524,6 +52988,14 @@
     "valid": true
   },
   {
+    "text": "பயண விவரங்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "பயண விவரங்களைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "பயணங்களை நிர்வகி",
     "valid": true
   },
@@ -53784,6 +54256,10 @@
     "valid": true
   },
   {
+    "text": "பேருந்து",
+    "valid": true
+  },
+  {
     "text": "பேரேட்டில் கணக்குகள் எதுவும் இல்லை.",
     "valid": true
   },
@@ -54697,6 +55173,10 @@
   },
   {
     "text": "மிதமானது",
+    "valid": true
+  },
+  {
+    "text": "மினிபஸ்",
     "valid": true
   },
   {
@@ -56276,11 +56756,19 @@
     "valid": true
   },
   {
+    "text": "வளாகத்திலிருந்து",
+    "valid": true
+  },
+  {
     "text": "வளாகத்தில்",
     "valid": true
   },
   {
     "text": "வளாகத்தில் ஏற்பட்ட காயம் அல்லது உடல்நலக் குறைவைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "வளாகத்தை நோக்கி",
     "valid": true
   },
   {
@@ -56544,11 +57032,35 @@
     "valid": true
   },
   {
+    "text": "வழித்தட பரிந்துரைகள்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடங்கள், வாகனங்கள், பயணங்கள், ஏறுதல் ஸ்கேன்கள் மற்றும் நிறுத்த ஒதுக்கீடுகள்.",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடம்",
+    "valid": true
+  },
+  {
     "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
     "text": "வாகன எண் பலகை",
+    "valid": true
+  },
+  {
+    "text": "வாகன நிலைகள்",
+    "valid": true
+  },
+  {
+    "text": "வாகனங்கள்",
     "valid": true
   },
   {
@@ -57449,6 +57961,10 @@
   },
   {
     "text": "வேதிப்பொருள் பயன்பாடு",
+    "valid": true
+  },
+  {
+    "text": "வேன்",
     "valid": true
   },
   {
