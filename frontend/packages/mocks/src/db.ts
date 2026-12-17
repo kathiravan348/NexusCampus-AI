@@ -2,6 +2,7 @@ import * as F from "./fixtures";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
+import { withStage6Access } from "./fixtures/stage6-access";
 
 /** A mutable deep copy, so screen tasks' write handlers can change rows without touching the fixtures. */
 function clone<T>(items: readonly T[]): T[] {
@@ -9,7 +10,8 @@ function clone<T>(items: readonly T[]): T[] {
 }
 
 function createDb() {
-  const access = withStage5Access(withStage4Access(demoAccessFixtures()));
+  // Stage 6 access reaches the mock database only, not `export.ts` (D192, D196).
+  const access = withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures())));
   return {
     groups: clone(F.GROUPS),
     institutions: clone(F.INSTITUTIONS),
@@ -307,6 +309,9 @@ function createDb() {
     accreditationCriteria: clone(F.ACCREDITATION_CRITERIA),
     accreditationEvidenceLinks: clone(F.ACCREDITATION_EVIDENCE_LINKS),
     accreditationSelfStudyReports: clone(F.ACCREDITATION_SELF_STUDY_REPORTS),
+    visitorPasses: clone(F.VISITOR_PASSES),
+    gateLogEntries: clone(F.GATE_LOG_ENTRIES),
+    gateRestrictions: clone(F.GATE_RESTRICTIONS),
   };
 }
 
