@@ -17,8 +17,9 @@ import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { CloseVisitModal, type CloseVisitMutation } from "./CloseVisitForm";
+import { OpenVisitModal } from "./OpenVisitForm";
 import { usePatientName } from "./usePatientName";
-import { CloseVisitModal, OpenVisitModal, type CloseVisitMutation } from "./VisitForms";
 
 export const card = "min-w-0 space-y-1 break-words rounded-lg border border-border-default p-3";
 

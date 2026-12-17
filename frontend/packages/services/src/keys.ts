@@ -751,6 +751,15 @@ export const queryKeys = {
     demandForecasts: (s: KeyScope, filters: unknown) =>
       scoped(s, "m54", "demand-forecasts", filters),
   },
+  m55: {
+    products: (s: KeyScope, filters: unknown) => scoped(s, "m55", "products", filters),
+    variants: (s: KeyScope, productId: string | null) => scoped(s, "m55", "variants", productId),
+    orders: (s: KeyScope, filters: unknown) => scoped(s, "m55", "orders", "list", filters),
+    order: (s: KeyScope, id: string | null) => scoped(s, "m55", "orders", "detail", id),
+    sales: (s: KeyScope, filters: unknown) => scoped(s, "m55", "sales", filters),
+    restockSuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m55", "restock-suggestions", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>

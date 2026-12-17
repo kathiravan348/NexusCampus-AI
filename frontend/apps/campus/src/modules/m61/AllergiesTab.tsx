@@ -6,7 +6,7 @@ import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { AllergyFormModal } from "./CareForms";
+import { AllergyFormModal } from "./AllergyForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
