@@ -1,4 +1,9 @@
-"""Scope aid applications before opening any sealed field."""
+"""Scope aid applications before opening any sealed field.
+
+Sealed under `tenant_data` (D185, D190): the application statement and decision note, means-test income, AI match
+reasons, award end reasons, renewal-check notes and disbursement reversal reasons. A value that cannot be unsealed
+reads as `null` (D177).
+"""
 
 import json
 import re
@@ -14,12 +19,21 @@ from nexus.modules.m47.service import not_found
 from nexus.modules.m87.models import (
     AidApplication,
     AidAward,
+    AidDisbursement,
     AidEligibilityMatch,
     AidMeansTest,
     AidProgramme,
+    AidRenewalCheck,
     AidSponsor,
 )
-from nexus.modules.m87.schemas import AidApplicationOut, AidEligibilityMatchOut, AidMeansTestOut
+from nexus.modules.m87.schemas import (
+    AidApplicationOut,
+    AidAwardOut,
+    AidDisbursementOut,
+    AidEligibilityMatchOut,
+    AidMeansTestOut,
+    AidRenewalCheckOut,
+)
 
 READ = "m87.aid.read"
 APPLY = "m87.application.submit"
@@ -67,13 +81,40 @@ async def _reveal(cipher: FieldCipher, tenant_id: str, field: str, value: str | 
         return None
 
 
+async def _note(cipher: FieldCipher, tenant_id: str, field: str, value: str | None, limit: int) -> str | None:
+    """A sealed note as the contract allows it (1..`limit` UTF-16 units, trimmed), else `null`."""
+    plain = await _reveal(cipher, tenant_id, field, value)
+    note = plain.strip(JS_WHITESPACE) if plain is not None else None
+    return note if note and len(note.encode("utf-16-le")) <= 2 * limit else None
+
+
 async def application_out(row: AidApplication, cipher: FieldCipher) -> AidApplicationOut:
-    values = {name: getattr(row, name) for name in AidApplicationOut.model_fields if name != "statement"}
+    skip = ("statement", "decision_note")
+    values = {name: getattr(row, name) for name in AidApplicationOut.model_fields if name not in skip}
     plain = await _reveal(cipher, row.tenant_id, "aid_applications.statement", row.statement)
     statement = plain.strip(JS_WHITESPACE) if plain is not None else None
     if statement is not None and len(statement.encode("utf-16-le")) > 8000:
         statement = None
-    return AidApplicationOut.model_validate({**values, "statement": statement})
+    note = await _note(cipher, row.tenant_id, "aid_applications.decision_note", row.decision_note, 500)
+    return AidApplicationOut.model_validate({**values, "statement": statement, "decision_note": note})
+
+
+async def award_out(row: AidAward, cipher: FieldCipher) -> AidAwardOut:
+    values = {name: getattr(row, name) for name in AidAwardOut.model_fields if name != "end_reason"}
+    reason = await _note(cipher, row.tenant_id, "aid_awards.end_reason", row.end_reason, 300)
+    return AidAwardOut.model_validate({**values, "end_reason": reason})
+
+
+async def renewal_check_out(row: AidRenewalCheck, cipher: FieldCipher) -> AidRenewalCheckOut:
+    values = {name: getattr(row, name) for name in AidRenewalCheckOut.model_fields if name != "note"}
+    note = await _note(cipher, row.tenant_id, "aid_renewal_checks.note", row.note, 500)
+    return AidRenewalCheckOut.model_validate({**values, "note": note})
+
+
+async def disbursement_out(row: AidDisbursement, cipher: FieldCipher) -> AidDisbursementOut:
+    values = {name: getattr(row, name) for name in AidDisbursementOut.model_fields if name != "reversal_reason"}
+    reason = await _note(cipher, row.tenant_id, "aid_disbursements.reversal_reason", row.reversal_reason, 300)
+    return AidDisbursementOut.model_validate({**values, "reversal_reason": reason})
 
 
 async def means_test_out(row: AidMeansTest, cipher: FieldCipher) -> AidMeansTestOut:

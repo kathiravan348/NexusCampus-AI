@@ -227,7 +227,7 @@ async def review_application(auth: Authorized, row: AidApplication) -> None:
 
 
 async def decide_application(
-    auth: Authorized, row: AidApplication, staff_id: str, data: AidApplicationDecisionIn
+    auth: Authorized, row: AidApplication, staff_id: str, data: AidApplicationDecisionIn, cipher: FieldCipher
 ) -> None:
     if row.status != "under_review":
         raise conflict()
@@ -235,7 +235,9 @@ async def decide_application(
     row.status = data.decision
     row.decided_by_staff_profile_id = staff_id
     row.decided_at = now
-    row.decision_note = data.note
+    row.decision_note = (
+        None if data.note is None else await _seal(cipher, row.tenant_id, "aid_applications.decision_note", data.note)
+    )
     row.updated_at = now
     fields = ["status", "decidedByStaffProfileId", "decidedAt", "updatedAt"]
     if data.note is not None:

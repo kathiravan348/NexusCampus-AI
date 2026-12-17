@@ -231,7 +231,7 @@ async def decide_application(
         idempotency.answer_replay(response, replay)
     else:
         data = _parse(AidApplicationDecisionIn, await request.body())
-        await writes.decide_application(auth, row, staff_id, data)
+        await writes.decide_application(auth, row, staff_id, data, cipher)
     return await service.application_out(row, cipher)
 
 

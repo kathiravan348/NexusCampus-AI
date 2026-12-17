@@ -193,6 +193,9 @@ def test_withdraw_reject_reapply_and_match_decision(client: TestClient, kc: Fake
     rejected = _post(client, f"{APPS}/{second_id}/decision", {"decision": "rejected", "note": PRIVATE_NOTE})
     assert rejected.status_code == 200 and rejected.json()["status"] == "rejected"
     assert rejected.json()["decisionNote"] == PRIVATE_NOTE
+    with writes_db.begin() as conn:  # sealed under tenant_data (D190)
+        stored = conn.scalar(text("SELECT decision_note FROM aid_applications WHERE id = :id"), {"id": second_id})
+    assert stored is not None and stored.startswith("v1:") and PRIVATE_NOTE not in stored
 
     _sign_in(client, kc, GRACE)
     assert _post(client, f"{APPS}/{second_id}/withdraw").status_code == 409

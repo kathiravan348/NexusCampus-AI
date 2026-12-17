@@ -107,7 +107,7 @@ class AidApplication(AidRow, Base):
         _staff_ck("decided_by_staff_profile_id", "decider_staff"),
         _CK("(decided_at IS NOT NULL) = (status IN ('approved', 'rejected'))", name="decided_at_present"),
         _CK("status <> 'rejected' OR decision_note IS NOT NULL", name="rejection_note_present"),
-        _CK(_label("decision_note", 500), name="decision_note_valid"),
+        _CK("m87_valid_ciphertext(decision_note)", name="decision_note_sealed"),
         _CK("submitted_at >= created_at AND (decided_at IS NULL OR decided_at >= submitted_at)", name="timeline_valid"),
         _CK("m87_valid_file_ids(document_file_ids)", name="files_valid"),
         _CK("m87_valid_ciphertext(statement)", name="statement_sealed"),
@@ -124,7 +124,7 @@ class AidApplication(AidRow, Base):
     submitted_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
-    decision_note: Mapped[str | None] = mapped_column(sa.String(500))
+    decision_note: Mapped[str | None] = mapped_column(sa.Text())
 
 
 class AidMeansTest(AidRow, Base):
@@ -174,7 +174,7 @@ class AidAward(AidRow, Base):
         _CK("responded_at IS NULL OR responded_at >= offered_at", name="responded_at_valid"),
         _CK(f"award_letter_file_id ~ '{_FILE_ID}'", name="award_letter_file_valid"),
         _CK("(end_reason IS NOT NULL) = (status IN ('suspended', 'ended'))", name="end_reason_present"),
-        _CK(_label("end_reason", 300), name="end_reason_valid"),
+        _CK("m87_valid_ciphertext(end_reason)", name="end_reason_sealed"),
         sa.Index("ix_aid_awards_scope", "tenant_id", "programme_id", "id"),
     )
     programme_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
@@ -188,7 +188,7 @@ class AidAward(AidRow, Base):
     offered_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     responded_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     award_letter_file_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
-    end_reason: Mapped[str | None] = mapped_column(sa.String(300))
+    end_reason: Mapped[str | None] = mapped_column(sa.Text())
 
 
 class AidRenewalCheck(AidRow, Base):
@@ -205,7 +205,7 @@ class AidRenewalCheck(AidRow, Base):
         _staff_ck("decided_by_staff_profile_id", "decider_staff"),
         _CK("(decided_at IS NOT NULL) = (result <> 'pending')", name="decided_at_present"),
         _CK("result NOT IN ('not_met', 'waived') OR note IS NOT NULL", name="note_present"),
-        _CK(_label("note", 500), name="note_valid"),
+        _CK("m87_valid_ciphertext(note)", name="note_sealed"),
         sa.Index("ix_aid_renewal_checks_scope", "tenant_id", "award_id", "id"),
     )
     award_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
@@ -215,7 +215,7 @@ class AidRenewalCheck(AidRow, Base):
     result: Mapped[str] = mapped_column(sa.String(7))
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
-    note: Mapped[str | None] = mapped_column(sa.String(500))
+    note: Mapped[str | None] = mapped_column(sa.Text())
 
 
 class AidDisbursement(AidRow, Base):
@@ -231,7 +231,7 @@ class AidDisbursement(AidRow, Base):
         _CK("status IN ('scheduled', 'posted', 'reversed')", name="status_valid"),
         _CK("(posted_at IS NOT NULL) = (status IN ('posted', 'reversed'))", name="posted_at_present"),
         _CK("(reversal_reason IS NOT NULL) = (status = 'reversed')", name="reversal_reason_present"),
-        _CK(_label("reversal_reason", 300), name="reversal_reason_valid"),
+        _CK("m87_valid_ciphertext(reversal_reason)", name="reversal_reason_sealed"),
         sa.Index("ix_aid_disbursements_scope", "tenant_id", "award_id", "id"),
     )
     award_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
@@ -242,7 +242,7 @@ class AidDisbursement(AidRow, Base):
     status: Mapped[str] = mapped_column(sa.String(9))
     scheduled_on: Mapped[date] = mapped_column(sa.Date())
     posted_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
-    reversal_reason: Mapped[str | None] = mapped_column(sa.String(300))
+    reversal_reason: Mapped[str | None] = mapped_column(sa.Text())
 
 
 class AidSponsorReport(AidRow, Base):

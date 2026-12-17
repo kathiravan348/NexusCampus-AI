@@ -92,6 +92,7 @@ async def means_tests(
 async def awards(
     auth: Manager,
     page: Paging,
+    cipher: Cipher,
     programme_id: Annotated[str | None, Query(alias="programmeId")] = None,
 ) -> Page[AidAwardOut]:
     statement = select(AidAward).order_by(AidAward.id)
@@ -99,13 +100,14 @@ async def awards(
     if requested:
         await service.require_exists(auth, AidProgramme, requested)
         statement = statement.where(AidAward.programme_id == requested)
-    return await read_page(auth, statement, AidAwardOut, page)
+    return await sealed_page(auth, statement, page, cipher, service.award_out)
 
 
 @router.get("/aid-renewal-checks")
 async def renewal_checks(
     auth: Manager,
     page: Paging,
+    cipher: Cipher,
     award_id: Annotated[str | None, Query(alias="awardId")] = None,
 ) -> Page[AidRenewalCheckOut]:
     statement = select(AidRenewalCheck).order_by(AidRenewalCheck.id)
@@ -113,13 +115,14 @@ async def renewal_checks(
     if requested:
         await service.require_exists(auth, AidAward, requested)
         statement = statement.where(AidRenewalCheck.award_id == requested)
-    return await read_page(auth, statement, AidRenewalCheckOut, page)
+    return await sealed_page(auth, statement, page, cipher, service.renewal_check_out)
 
 
 @router.get("/aid-disbursements")
 async def disbursements(
     auth: Manager,
     page: Paging,
+    cipher: Cipher,
     award_id: Annotated[str | None, Query(alias="awardId")] = None,
 ) -> Page[AidDisbursementOut]:
     statement = select(AidDisbursement).order_by(AidDisbursement.id)
@@ -127,7 +130,7 @@ async def disbursements(
     if requested:
         await service.require_exists(auth, AidAward, requested)
         statement = statement.where(AidDisbursement.award_id == requested)
-    return await read_page(auth, statement, AidDisbursementOut, page)
+    return await sealed_page(auth, statement, page, cipher, service.disbursement_out)
 
 
 @router.get("/aid-sponsor-reports")
