@@ -38,7 +38,7 @@
 | NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | done | Claude | 515 |
 | NEX-519 | M85 Emergency & crisis screens, read only (D197: writes split to NEX-568 / 569) | C | done | Gemini | 516, 518 |
 | NEX-520 | M61 Health centre screens, read only (restricted, sealed, no AI; D197: writes split to NEX-570 / 571) | C | done | Gemini | 517, 519 |
-| NEX-521 | M62 Wellbeing, behaviour & safeguarding screens, read only (restricted, sealed; risk signals off by default, D199; D197: writes split to NEX-572 / 573) | C | planned | → Gemini | 552, 520 |
+| NEX-521 | M62 Wellbeing, behaviour & safeguarding screens, read only (restricted, sealed; risk signals off by default, D199; D197: writes split to NEX-572 / 573) | C | done | Gemini | 552, 520 |
 | NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 553, 521 |
 | NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 554, 522 |
 | NEX-524 | M55 Campus store (offline L2) | C | draft | — | 555, 523 |
