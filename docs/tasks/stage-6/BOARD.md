@@ -24,7 +24,7 @@
 | NEX-504 | Contracts (M64): events, clubs, memberships, registrations, tickets, house points; event plan drafts (AI) | B | done | Claude | 146 |
 | NEX-505 | Contracts (M65): teams, fixtures, training sessions, fitness records (restricted), results | B | done | Claude | 504 |
 | NEX-506 | Contracts (M66): trips, trip versions, risk assessments (AI drafts), guardian consent per version, payments, roll calls (L2) | B | done | Claude | 148 |
-| NEX-507 | Contracts (M67): recruiters, drives, applications, offers, guidance; résumé review and job matching (AI, a person decides) | B | planned | → Claude | 146 |
+| NEX-507 | Contracts (M67): recruiters, drives, applications, offers, guidance; résumé review and job matching (AI, a person decides) | B | done | Claude | 146 |
 | NEX-508 | Contracts (M68): placements, logbooks, hours, employer reviews; logbook summaries (AI) | B | planned | → Claude | 507 |
 | NEX-509 | Contracts (M69): international learners, visas and passports (kind + last 4 + files), exchange, credit transfer; checklist assistant (AI) | B | draft | — | 148 |
 | NEX-510 | Contracts (M70): alumni, alumni events, donations, campaigns, endowment funds; donor segments and appeal drafts (AI) | B | draft | — | 146 |
