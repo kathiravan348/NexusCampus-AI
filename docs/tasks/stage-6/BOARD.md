@@ -89,11 +89,11 @@
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | done | Gemini | 568, 566 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | done | Codex | 520 |
 <<<<<<< HEAD
-| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | ready-for-review | Gemini | 570, 569 |
+| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | done | Gemini | 570, 569 |
 | NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | draft | — | 521 |
 | NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | draft | — | 572 |
 =======
-| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | ready-for-review | Gemini | 570, 569 |
+| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | done | Gemini | 570, 569 |
 | NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | planned | → Codex | 521 |
 | NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | planned | → Gemini | 572, 571 |
 >>>>>>> main
