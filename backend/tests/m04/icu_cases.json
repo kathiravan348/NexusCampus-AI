@@ -608,6 +608,10 @@
     "valid": true
   },
   {
+    "text": "AI suggestions from attendance and behaviour only. A trained person decides.",
+    "valid": true
+  },
+  {
     "text": "AI summaries are switched off for your institution",
     "valid": true
   },
@@ -1232,11 +1236,19 @@
     "valid": true
   },
   {
+    "text": "Acted on",
+    "valid": true
+  },
+  {
     "text": "Action",
     "valid": true
   },
   {
     "text": "Action items",
+    "valid": true
+  },
+  {
+    "text": "Action taken: {action}",
     "valid": true
   },
   {
@@ -1469,6 +1481,10 @@
   },
   {
     "text": "Age eligibility",
+    "valid": true
+  },
+  {
+    "text": "Agency reference ends {last4}",
     "valid": true
   },
   {
@@ -2396,6 +2412,10 @@
     "valid": true
   },
   {
+    "text": "Awarded {time}",
+    "valid": true
+  },
+  {
     "text": "Awards",
     "valid": true
   },
@@ -2533,6 +2553,10 @@
   },
   {
     "text": "Batch program",
+    "valid": true
+  },
+  {
+    "text": "Behaviour, counselling, safeguarding cases and risk signals.",
     "valid": true
   },
   {
@@ -3560,6 +3584,10 @@
     "valid": true
   },
   {
+    "text": "Chronology",
+    "valid": true
+  },
+  {
     "text": "Circulation",
     "valid": true
   },
@@ -3708,6 +3736,10 @@
     "valid": true
   },
   {
+    "text": "Closed {time}",
+    "valid": true
+  },
+  {
     "text": "Closes",
     "valid": true
   },
@@ -3837,6 +3869,10 @@
   },
   {
     "text": "Compliance",
+    "valid": true
+  },
+  {
+    "text": "Concern",
     "valid": true
   },
   {
@@ -4225,6 +4261,10 @@
   },
   {
     "text": "Couldn’t save your change. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Counselling",
     "valid": true
   },
   {
@@ -5344,6 +5384,10 @@
     "valid": true
   },
   {
+    "text": "Early help",
+    "valid": true
+  },
+  {
     "text": "Early warning",
     "valid": true
   },
@@ -5464,6 +5508,10 @@
     "valid": true
   },
   {
+    "text": "Elevated",
+    "valid": true
+  },
+  {
     "text": "Eligibility matches",
     "valid": true
   },
@@ -5525,6 +5573,10 @@
   },
   {
     "text": "Emerging",
+    "valid": true
+  },
+  {
+    "text": "Emotional",
     "valid": true
   },
   {
@@ -6017,6 +6069,10 @@
   },
   {
     "text": "Errors: {errors} · Warnings: {warnings}",
+    "valid": true
+  },
+  {
+    "text": "Escalated to a case",
     "valid": true
   },
   {
@@ -6556,6 +6612,10 @@
     "valid": true
   },
   {
+    "text": "Follow-up on {date}",
+    "valid": true
+  },
+  {
     "text": "Fonts",
     "valid": true
   },
@@ -6904,6 +6964,10 @@
     "valid": true
   },
   {
+    "text": "Guardian told {time}",
+    "valid": true
+  },
+  {
     "text": "Guardian told: {time}",
     "valid": true
   },
@@ -7053,6 +7117,10 @@
   },
   {
     "text": "Hide lines",
+    "valid": true
+  },
+  {
+    "text": "Hide notes",
     "valid": true
   },
   {
@@ -9096,6 +9164,10 @@
     "valid": true
   },
   {
+    "text": "Monitoring",
+    "valid": true
+  },
+  {
     "text": "Monthly withholding",
     "valid": true
   },
@@ -9293,6 +9365,10 @@
   },
   {
     "text": "Negative net risk",
+    "valid": true
+  },
+  {
+    "text": "Neglect",
     "valid": true
   },
   {
@@ -10136,6 +10212,10 @@
     "valid": true
   },
   {
+    "text": "No notes",
+    "valid": true
+  },
+  {
     "text": "No notices to show",
     "valid": true
   },
@@ -10357,6 +10437,10 @@
   },
   {
     "text": "No risk scores to review.",
+    "valid": true
+  },
+  {
+    "text": "No risk signals",
     "valid": true
   },
   {
@@ -10884,6 +10968,10 @@
     "valid": true
   },
   {
+    "text": "Occurred {time}",
+    "valid": true
+  },
+  {
     "text": "Occurred: {time}",
     "valid": true
   },
@@ -10937,6 +11025,10 @@
   },
   {
     "text": "Offline — receipt will queue as Waiting to sync until you reconnect.",
+    "valid": true
+  },
+  {
+    "text": "Offline — showing cached wellbeing records.",
     "valid": true
   },
   {
@@ -11149,6 +11241,10 @@
   },
   {
     "text": "OpenID Connect",
+    "valid": true
+  },
+  {
+    "text": "Opened {time}",
     "valid": true
   },
   {
@@ -11784,6 +11880,10 @@
     "valid": true
   },
   {
+    "text": "Physical",
+    "valid": true
+  },
+  {
     "text": "Pick a child and a day to see the diary.",
     "valid": true
   },
@@ -11893,6 +11993,10 @@
   },
   {
     "text": "Plumbing",
+    "valid": true
+  },
+  {
+    "text": "Points",
     "valid": true
   },
   {
@@ -13388,6 +13492,10 @@
     "valid": true
   },
   {
+    "text": "Restricted wellbeing data — every view is recorded",
+    "valid": true
+  },
+  {
     "text": "Restrictions",
     "valid": true
   },
@@ -13693,6 +13801,10 @@
   },
   {
     "text": "Risk scores could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Risk signals",
     "valid": true
   },
   {
@@ -14308,6 +14420,10 @@
     "valid": true
   },
   {
+    "text": "Self-harm",
+    "valid": true
+  },
+  {
     "text": "Self-review",
     "valid": true
   },
@@ -14508,6 +14624,10 @@
     "valid": true
   },
   {
+    "text": "Sexual",
+    "valid": true
+  },
+  {
     "text": "Share",
     "valid": true
   },
@@ -14569,6 +14689,10 @@
   },
   {
     "text": "Show lines",
+    "valid": true
+  },
+  {
+    "text": "Show notes",
     "valid": true
   },
   {
@@ -14984,6 +15108,10 @@
     "valid": true
   },
   {
+    "text": "Starts {time}",
+    "valid": true
+  },
+  {
     "text": "State, province or emirate",
     "valid": true
   },
@@ -15001,6 +15129,10 @@
   },
   {
     "text": "Status changed",
+    "valid": true
+  },
+  {
+    "text": "Statutory",
     "valid": true
   },
   {
@@ -17172,6 +17304,10 @@
     "valid": true
   },
   {
+    "text": "View behaviour points and incidents, counselling sessions, safeguarding cases and AI risk signals.",
+    "valid": true
+  },
+  {
     "text": "View coursework, send answers and track submissions.",
     "valid": true
   },
@@ -17572,6 +17708,10 @@
     "valid": true
   },
   {
+    "text": "Watch",
+    "valid": true
+  },
+  {
     "text": "Weak",
     "valid": true
   },
@@ -17629,6 +17769,10 @@
   },
   {
     "text": "Welcome, {name}",
+    "valid": true
+  },
+  {
+    "text": "Wellbeing & safeguarding",
     "valid": true
   },
   {
@@ -20288,6 +20432,10 @@
     "valid": true
   },
   {
+    "text": "{signed} {kind}",
+    "valid": true
+  },
+  {
     "text": "{staff} के लिए पहुँच स्वीकृत करें",
     "valid": true
   },
@@ -21224,6 +21372,10 @@
     "valid": true
   },
   {
+    "text": "अनुवर्ती तिथि {date}",
+    "valid": true
+  },
+  {
     "text": "अनुशंसा",
     "valid": true
   },
@@ -21433,6 +21585,10 @@
   },
   {
     "text": "अभिभावक की सहमति चाहिए",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक को सूचित {time}",
     "valid": true
   },
   {
@@ -22337,6 +22493,10 @@
   },
   {
     "text": "आज से 120 दिनों तक की वापसी तिथि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "आत्म-हानि",
     "valid": true
   },
   {
@@ -24048,6 +24208,10 @@
     "valid": true
   },
   {
+    "text": "उपेक्षा",
+    "valid": true
+  },
+  {
     "text": "उभरता हुआ",
     "valid": true
   },
@@ -24221,6 +24385,10 @@
   },
   {
     "text": "एज सर्वर",
+    "valid": true
+  },
+  {
+    "text": "एजेंसी संदर्भ समाप्त {last4}",
     "valid": true
   },
   {
@@ -24401,6 +24569,10 @@
   },
   {
     "text": "ऑफ़लाइन — कनेक्शन लौटने तक रसीद सिंक होने की प्रतीक्षा में रहेगी।",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़लाइन — सहेजे गए कल्याण रिकॉर्ड दिखाए जा रहे हैं।",
     "valid": true
   },
   {
@@ -24804,6 +24976,10 @@
     "valid": true
   },
   {
+    "text": "कल्याण और सुरक्षा",
+    "valid": true
+  },
+  {
     "text": "कस्टम",
     "valid": true
   },
@@ -25040,11 +25216,19 @@
     "valid": true
   },
   {
+    "text": "कार्रवाई की गई",
+    "valid": true
+  },
+  {
     "text": "कार्रवाई के अनुसार छाँटें",
     "valid": true
   },
   {
     "text": "कार्रवाई के विषय",
+    "valid": true
+  },
+  {
+    "text": "कालक्रम",
     "valid": true
   },
   {
@@ -25133,6 +25317,10 @@
   },
   {
     "text": "किसे सौंपें",
+    "valid": true
+  },
+  {
+    "text": "की गई कार्रवाई: {action}",
     "valid": true
   },
   {
@@ -25225,6 +25413,10 @@
   },
   {
     "text": "केवल आप (HYOK)",
+    "valid": true
+  },
+  {
+    "text": "केवल उपस्थिति और व्यवहार पर आधारित AI सुझाव। निर्णय प्रशिक्षित व्यक्ति करता है।",
     "valid": true
   },
   {
@@ -25436,6 +25628,10 @@
     "valid": true
   },
   {
+    "text": "कोई जोखिम संकेत नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई टिप्पणी दर्ज नहीं की गई।",
     "valid": true
   },
@@ -25485,6 +25681,10 @@
   },
   {
     "text": "कोई नियत तारीख नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई नोट्स नहीं",
     "valid": true
   },
   {
@@ -26164,6 +26364,10 @@
     "valid": true
   },
   {
+    "text": "खोला गया {time}",
+    "valid": true
+  },
+  {
     "text": "खोला जा रहा है…",
     "valid": true
   },
@@ -26372,6 +26576,10 @@
     "valid": true
   },
   {
+    "text": "घटित {time}",
+    "valid": true
+  },
+  {
     "text": "घनत्व",
     "valid": true
   },
@@ -26497,6 +26705,10 @@
   },
   {
     "text": "चिंतन",
+    "valid": true
+  },
+  {
+    "text": "चिंता",
     "valid": true
   },
   {
@@ -27013,6 +27225,10 @@
   },
   {
     "text": "जोखिम अंक लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "जोखिम संकेत",
     "valid": true
   },
   {
@@ -28176,6 +28392,14 @@
     "valid": true
   },
   {
+    "text": "निगरानी",
+    "valid": true
+  },
+  {
+    "text": "निगरानी में",
+    "valid": true
+  },
+  {
     "text": "निगरानी युक्त",
     "valid": true
   },
@@ -28285,6 +28509,10 @@
   },
   {
     "text": "निर्णय",
+    "valid": true
+  },
+  {
+    "text": "निर्णय {time}",
     "valid": true
   },
   {
@@ -28488,6 +28716,14 @@
     "valid": true
   },
   {
+    "text": "नोट्स छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "नोट्स दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "नौकरी का विज्ञापन प्रकाशित करें",
     "valid": true
   },
@@ -28645,6 +28881,10 @@
   },
   {
     "text": "पद स्थगित किया गया।",
+    "valid": true
+  },
+  {
+    "text": "परामर्श",
     "valid": true
   },
   {
@@ -29924,6 +30164,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिबंधित कल्याण डेटा — प्रत्येक अवलोकन दर्ज किया जाता है",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंधित क्लिनिक विज़िट, एलर्जी योजनाएँ, टीकाकरण, स्वास्थ्य घटनाएँ और दवा अभिलेख।",
     "valid": true
   },
@@ -30061,6 +30305,10 @@
   },
   {
     "text": "प्रदाता: {name}",
+    "valid": true
+  },
+  {
+    "text": "प्रदान किया गया {time}",
     "valid": true
   },
   {
@@ -30568,6 +30816,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभ {time}",
+    "valid": true
+  },
+  {
     "text": "प्रारंभ तिथि",
     "valid": true
   },
@@ -30601,6 +30853,10 @@
   },
   {
     "text": "प्रारंभिक संस्करण",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभिक सहायता",
     "valid": true
   },
   {
@@ -30877,6 +31133,10 @@
   },
   {
     "text": "बंद किया गया",
+    "valid": true
+  },
+  {
+    "text": "बंद किया गया {time}",
     "valid": true
   },
   {
@@ -31416,6 +31676,10 @@
     "valid": true
   },
   {
+    "text": "भावनात्मक",
+    "valid": true
+  },
+  {
     "text": "भाषा",
     "valid": true
   },
@@ -31925,6 +32189,10 @@
   },
   {
     "text": "माफ़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "मामले में बढ़ाया गया",
     "valid": true
   },
   {
@@ -32752,6 +33020,10 @@
     "valid": true
   },
   {
+    "text": "यौन",
+    "valid": true
+  },
+  {
     "text": "रंग",
     "valid": true
   },
@@ -32969,6 +33241,10 @@
   },
   {
     "text": "रेफ़र किया गया",
+    "valid": true
+  },
+  {
+    "text": "रेफ़रल",
     "valid": true
   },
   {
@@ -33844,6 +34120,10 @@
     "valid": true
   },
   {
+    "text": "वैधानिक",
+    "valid": true
+  },
+  {
     "text": "वैधानिक फ़ाइलिंग",
     "valid": true
   },
@@ -33912,11 +34192,19 @@
     "valid": true
   },
   {
+    "text": "व्यवहार अंक और घटनाएँ, परामर्श सत्र, सुरक्षा मामले और AI जोखिम संकेत देखें।",
+    "valid": true
+  },
+  {
     "text": "व्यवहार दर्ज करें",
     "valid": true
   },
   {
     "text": "व्यवहार देखें",
+    "valid": true
+  },
+  {
+    "text": "व्यवहार, परामर्श, सुरक्षा मामले और जोखिम संकेत।",
     "valid": true
   },
   {
@@ -33985,6 +34273,10 @@
   },
   {
     "text": "शांत समय में संदेश रोकें",
+    "valid": true
+  },
+  {
+    "text": "शारीरिक",
     "valid": true
   },
   {
@@ -38088,6 +38380,10 @@
     "valid": true
   },
   {
+    "text": "ஆஃப்லைன் — சேமித்த நலப் பதிவுகள் காட்டப்படுகின்றன.",
+    "valid": true
+  },
+  {
     "text": "ஆசிய-பசிபிக் (APAC)",
     "valid": true
   },
@@ -38460,6 +38756,10 @@
     "valid": true
   },
   {
+    "text": "ஆரம்ப உதவி",
+    "valid": true
+  },
+  {
     "text": "ஆரம்ப நிலை",
     "valid": true
   },
@@ -38481,6 +38781,10 @@
   },
   {
     "text": "ஆர்டர்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆலோசனை",
     "valid": true
   },
   {
@@ -38597,6 +38901,14 @@
   },
   {
     "text": "இடம்: {place}",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல்கள்",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல்கள் இல்லை",
     "valid": true
   },
   {
@@ -40876,6 +41188,10 @@
     "valid": true
   },
   {
+    "text": "உடல் சார்ந்த",
+    "valid": true
+  },
+  {
     "text": "உடல்நலக் குறிப்புகள்",
     "valid": true
   },
@@ -40893,6 +41209,10 @@
   },
   {
     "text": "உட்பொதிவு முகவரி",
+    "valid": true
+  },
+  {
+    "text": "உணர்ச்சி சார்ந்த",
     "valid": true
   },
   {
@@ -40965,6 +41285,10 @@
   },
   {
     "text": "உயர் முன்னுரிமை",
+    "valid": true
+  },
+  {
+    "text": "உயர்ந்தது",
     "valid": true
   },
   {
@@ -41401,6 +41725,10 @@
   },
   {
     "text": "எஞ்சிய மதிப்பு",
+    "valid": true
+  },
+  {
+    "text": "எடுக்கப்பட்ட நடவடிக்கை: {action}",
     "valid": true
   },
   {
@@ -42484,6 +42812,10 @@
     "valid": true
   },
   {
+    "text": "கட்டுப்படுத்தப்பட்ட நலத் தரவு — ஒவ்வொரு பார்வையும் பதிவு செய்யப்படுகிறது",
+    "valid": true
+  },
+  {
     "text": "கட்டுப்படுத்தப்பட்ட மருத்துவமனை வருகைகள், ஒவ்வாமைத் திட்டங்கள், தடுப்பூசிகள், சுகாதார நிகழ்வுகள் மற்றும் மருந்துப் பதிவுகள்.",
     "valid": true
   },
@@ -42557,6 +42889,14 @@
   },
   {
     "text": "கண்காணிக்கப்படும் தேர்வு. அமர்வுகள் உங்கள் நிறுவனத்தின் கண்காணிப்பு விதிகளைப் பின்பற்றும்.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பில்",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிப்பு",
     "valid": true
   },
   {
@@ -43016,6 +43356,10 @@
     "valid": true
   },
   {
+    "text": "கவலை",
+    "valid": true
+  },
+  {
     "text": "காகிதம்",
     "valid": true
   },
@@ -43297,6 +43641,10 @@
   },
   {
     "text": "காலம்: {period}",
+    "valid": true
+  },
+  {
+    "text": "காலவரிசை",
     "valid": true
   },
   {
@@ -43588,7 +43936,19 @@
     "valid": true
   },
   {
+    "text": "குறிப்புகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "குறிப்புகளைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "குறிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "குறிப்புகள் இல்லை",
     "valid": true
   },
   {
@@ -43825,6 +44185,10 @@
   },
   {
     "text": "கூட்டத்தைத் திட்டமிடு",
+    "valid": true
+  },
+  {
+    "text": "கூட்டம்",
     "valid": true
   },
   {
@@ -44149,6 +44513,10 @@
   },
   {
     "text": "சட்ட உத்தரவு",
+    "valid": true
+  },
+  {
+    "text": "சட்டபூர்வ",
     "valid": true
   },
   {
@@ -44721,6 +45089,10 @@
   },
   {
     "text": "சுய ஆய்வு அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "சுய தீங்கு",
     "valid": true
   },
   {
@@ -46184,6 +46556,10 @@
     "valid": true
   },
   {
+    "text": "திறக்கப்பட்டது {time}",
+    "valid": true
+  },
+  {
     "text": "திறக்கிறது…",
     "valid": true
   },
@@ -46768,6 +47144,10 @@
     "valid": true
   },
   {
+    "text": "தொடர் தேதி {date}",
+    "valid": true
+  },
+  {
     "text": "தொடர் பாடநெறிகள், அமர்வுத் தொகுப்புகள், முன்பதிவுகள் மற்றும் கற்பவர் முன்னேற்றம்.",
     "valid": true
   },
@@ -46916,6 +47296,14 @@
     "valid": true
   },
   {
+    "text": "நடத்தை புள்ளிகள் மற்றும் நிகழ்வுகள், ஆலோசனை அமர்வுகள், பாதுகாப்பு வழக்குகள் மற்றும் AI இடர் சிக்னல்களைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நடத்தை, ஆலோசனை, பாதுகாப்பு வழக்குகள் மற்றும் இடர் சிக்னல்கள்.",
+    "valid": true
+  },
+  {
     "text": "நடத்தையைப் பதிவுசெய்",
     "valid": true
   },
@@ -46932,11 +47320,19 @@
     "valid": true
   },
   {
+    "text": "நடந்தது {time}",
+    "valid": true
+  },
+  {
     "text": "நடப்பு இரவல்கள்",
     "valid": true
   },
   {
     "text": "நடவடிக்கை",
+    "valid": true
+  },
+  {
+    "text": "நடவடிக்கை எடுக்கப்பட்டது",
     "valid": true
   },
   {
@@ -47037,6 +47433,10 @@
   },
   {
     "text": "நல அறிக்கைகள் இயக்கத்தில்: எண்ணிக்கைகள், பிழை விகிதங்கள், நேரங்கள் மட்டும் — பெயர்களோ பதிவுகளோ ஒருபோதும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "நலன் மற்றும் பாதுகாப்பு",
     "valid": true
   },
   {
@@ -47401,6 +47801,10 @@
   },
   {
     "text": "நிறுவன அளவீடு",
+    "valid": true
+  },
+  {
+    "text": "நிறுவன குறிப்பு முடிவு {last4}",
     "valid": true
   },
   {
@@ -49588,6 +49992,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலருக்கு தெரிவிக்கப்பட்டது {time}",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலருக்குத் தெரிவித்தது: {time}",
     "valid": true
   },
@@ -49657,6 +50065,10 @@
   },
   {
     "text": "பார்வையாளர்கள் & வாயில்",
+    "valid": true
+  },
+  {
+    "text": "பாலியல்",
     "valid": true
   },
   {
@@ -49916,6 +50328,10 @@
     "valid": true
   },
   {
+    "text": "புறக்கணிப்பு",
+    "valid": true
+  },
+  {
     "text": "புலங்களைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
     "valid": true
   },
@@ -49937,6 +50353,10 @@
   },
   {
     "text": "புலம்: {field}",
+    "valid": true
+  },
+  {
+    "text": "புள்ளிகள்",
     "valid": true
   },
   {
@@ -51580,6 +52000,10 @@
     "valid": true
   },
   {
+    "text": "மூடப்பட்டது {time}",
+    "valid": true
+  },
+  {
     "text": "மூடு",
     "valid": true
   },
@@ -52216,6 +52640,10 @@
     "valid": true
   },
   {
+    "text": "வருகை மற்றும் நடத்தையின் அடிப்படையில் மட்டுமே AI பரிந்துரைகள். பயிற்சி பெற்ற நபர் முடிவெடுக்கிறார்.",
+    "valid": true
+  },
+  {
     "text": "வருகை முன்பதிவு செய்யப்பட்டது",
     "valid": true
   },
@@ -52420,6 +52848,10 @@
     "valid": true
   },
   {
+    "text": "வழக்காக உயர்த்தப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வழங்க முன்வந்த நாள்: {date}",
     "valid": true
   },
@@ -52489,6 +52921,10 @@
   },
   {
     "text": "வழங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்டது {time}",
     "valid": true
   },
   {

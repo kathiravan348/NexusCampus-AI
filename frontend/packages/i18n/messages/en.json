@@ -22771,6 +22771,290 @@
     "message": "Give medication",
     "description": "Permission description: Record medication given to a learner."
   },
+  "m62.nav.title": {
+    "message": "Wellbeing & safeguarding",
+    "description": "M62 navigation title"
+  },
+  "m62.nav.summary": {
+    "message": "Behaviour, counselling, safeguarding cases and risk signals.",
+    "description": "M62 home tile summary"
+  },
+  "m62.page.intro": {
+    "message": "View behaviour points and incidents, counselling sessions, safeguarding cases and AI risk signals.",
+    "description": "M62 page intro text"
+  },
+  "m62.page.restricted": {
+    "message": "Restricted wellbeing data — every view is recorded",
+    "description": "Notice on the wellbeing page stating that every read is audited"
+  },
+  "m62.page.offline": {
+    "message": "Offline — showing cached wellbeing records.",
+    "description": "Status shown on the wellbeing page when offline"
+  },
+  "m62.tab.points": {
+    "message": "Points",
+    "description": "Tab label for behaviour points"
+  },
+  "m62.tab.incidents": {
+    "message": "Incidents",
+    "description": "Tab label for behaviour incidents"
+  },
+  "m62.tab.counselling": {
+    "message": "Counselling",
+    "description": "Tab label for counselling sessions"
+  },
+  "m62.tab.safeguarding": {
+    "message": "Safeguarding",
+    "description": "Tab label for safeguarding cases"
+  },
+  "m62.tab.riskSignals": {
+    "message": "Risk signals",
+    "description": "Tab label for AI risk signals"
+  },
+  "m62.filter.kind": {
+    "message": "Kind",
+    "description": "Filter label for behaviour point kind"
+  },
+  "m62.filter.allKinds": {
+    "message": "All kinds",
+    "description": "All option for behaviour point kind filter"
+  },
+  "m62.filter.severity": {
+    "message": "Severity",
+    "description": "Filter label for behaviour incident severity"
+  },
+  "m62.filter.allSeverities": {
+    "message": "All severities",
+    "description": "All option for behaviour incident severity filter"
+  },
+  "m62.filter.status": {
+    "message": "Status",
+    "description": "Filter label for safeguarding case status"
+  },
+  "m62.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "All option for safeguarding case status filter"
+  },
+  "m62.point.kind.positive": {
+    "message": "Positive",
+    "description": "Behaviour point kind: positive"
+  },
+  "m62.point.kind.negative": {
+    "message": "Negative",
+    "description": "Behaviour point kind: negative"
+  },
+  "m62.point.badge": {
+    "message": "{signed} {kind}",
+    "description": "Signed behaviour points badge combining sign, number and kind text"
+  },
+  "m62.point.awardedAt": {
+    "message": "Awarded {time}",
+    "description": "Time a behaviour point was awarded"
+  },
+  "m62.incident.severity.low": {
+    "message": "Low",
+    "description": "Behaviour incident severity: low"
+  },
+  "m62.incident.severity.medium": {
+    "message": "Medium",
+    "description": "Behaviour incident severity: medium"
+  },
+  "m62.incident.severity.high": {
+    "message": "High",
+    "description": "Behaviour incident severity: high"
+  },
+  "m62.incident.occurredAt": {
+    "message": "Occurred {time}",
+    "description": "Time a behaviour incident occurred"
+  },
+  "m62.incident.place": {
+    "message": "Place: {place}",
+    "description": "Location of a behaviour incident"
+  },
+  "m62.incident.guardianNotifiedAt": {
+    "message": "Guardian told {time}",
+    "description": "Time the guardian was informed about a behaviour incident"
+  },
+  "m62.incident.escalated": {
+    "message": "Escalated to a case",
+    "description": "Badge shown when a behaviour incident was escalated to a safeguarding case"
+  },
+  "m62.incident.showDetails": {
+    "message": "Show details",
+    "description": "Button label to expand sealed incident narrative and action taken"
+  },
+  "m62.incident.hideDetails": {
+    "message": "Hide details",
+    "description": "Button label to collapse sealed incident narrative and action taken"
+  },
+  "m62.incident.actionTaken": {
+    "message": "Action taken: {action}",
+    "description": "Action taken following a behaviour incident"
+  },
+  "m62.counselling.mode.inPerson": {
+    "message": "In person",
+    "description": "Counselling session mode: in person"
+  },
+  "m62.counselling.mode.online": {
+    "message": "Online",
+    "description": "Counselling session mode: online"
+  },
+  "m62.counselling.mode.phone": {
+    "message": "Phone",
+    "description": "Counselling session mode: phone"
+  },
+  "m62.counselling.startsAt": {
+    "message": "Starts {time}",
+    "description": "Start time of a counselling session"
+  },
+  "m62.counselling.duration": {
+    "message": "{minutes} min",
+    "description": "Duration of a counselling session in minutes"
+  },
+  "m62.counselling.followUpOn": {
+    "message": "Follow-up on {date}",
+    "description": "Follow-up date for a counselling session"
+  },
+  "m62.counselling.showNotes": {
+    "message": "Show notes",
+    "description": "Button label to expand sealed counselling session notes"
+  },
+  "m62.counselling.hideNotes": {
+    "message": "Hide notes",
+    "description": "Button label to collapse sealed counselling session notes"
+  },
+  "m62.counselling.noNotes": {
+    "message": "No notes",
+    "description": "Shown when a counselling session has no notes"
+  },
+  "m62.case.category.neglect": {
+    "message": "Neglect",
+    "description": "Safeguarding case category: neglect"
+  },
+  "m62.case.category.physical": {
+    "message": "Physical",
+    "description": "Safeguarding case category: physical"
+  },
+  "m62.case.category.emotional": {
+    "message": "Emotional",
+    "description": "Safeguarding case category: emotional"
+  },
+  "m62.case.category.sexual": {
+    "message": "Sexual",
+    "description": "Safeguarding case category: sexual"
+  },
+  "m62.case.category.online": {
+    "message": "Online",
+    "description": "Safeguarding case category: online"
+  },
+  "m62.case.category.selfHarm": {
+    "message": "Self-harm",
+    "description": "Safeguarding case category: self-harm"
+  },
+  "m62.case.category.other": {
+    "message": "Other",
+    "description": "Safeguarding case category: other"
+  },
+  "m62.case.level.concern": {
+    "message": "Concern",
+    "description": "Safeguarding case level: concern"
+  },
+  "m62.case.level.earlyHelp": {
+    "message": "Early help",
+    "description": "Safeguarding case level: early help"
+  },
+  "m62.case.level.referral": {
+    "message": "Referral",
+    "description": "Safeguarding case level: referral"
+  },
+  "m62.case.level.statutory": {
+    "message": "Statutory",
+    "description": "Safeguarding case level: statutory"
+  },
+  "m62.case.status.open": {
+    "message": "Open",
+    "description": "Safeguarding case status: open"
+  },
+  "m62.case.status.monitoring": {
+    "message": "Monitoring",
+    "description": "Safeguarding case status: monitoring"
+  },
+  "m62.case.status.closed": {
+    "message": "Closed",
+    "description": "Safeguarding case status: closed"
+  },
+  "m62.case.openedAt": {
+    "message": "Opened {time}",
+    "description": "Date and time a safeguarding case was opened"
+  },
+  "m62.case.closedAt": {
+    "message": "Closed {time}",
+    "description": "Date and time a safeguarding case was closed"
+  },
+  "m62.case.externalRef": {
+    "message": "Agency reference ends {last4}",
+    "description": "Masked outside agency reference showing only the last 4 characters"
+  },
+  "m62.case.chronologyHeading": {
+    "message": "Chronology",
+    "description": "Heading for the selected safeguarding case chronology"
+  },
+  "m62.chronology.kind.concern": {
+    "message": "Concern",
+    "description": "Safeguarding chronology entry kind: concern"
+  },
+  "m62.chronology.kind.action": {
+    "message": "Action",
+    "description": "Safeguarding chronology entry kind: action"
+  },
+  "m62.chronology.kind.meeting": {
+    "message": "Meeting",
+    "description": "Safeguarding chronology entry kind: meeting"
+  },
+  "m62.chronology.kind.referral": {
+    "message": "Referral",
+    "description": "Safeguarding chronology entry kind: referral"
+  },
+  "m62.chronology.kind.outcome": {
+    "message": "Outcome",
+    "description": "Safeguarding chronology entry kind: outcome"
+  },
+  "m62.risk.aiNote": {
+    "message": "AI suggestions from attendance and behaviour only. A trained person decides.",
+    "description": "Fixed notice above AI risk signals explaining their inputs and human review"
+  },
+  "m62.risk.aiLabel": {
+    "message": "AI suggestion",
+    "description": "Badge marking a risk signal as AI-generated"
+  },
+  "m62.risk.empty": {
+    "message": "No risk signals",
+    "description": "Empty state shown when there are no risk signals"
+  },
+  "m62.risk.level.watch": {
+    "message": "Watch",
+    "description": "Risk signal level: watch"
+  },
+  "m62.risk.level.elevated": {
+    "message": "Elevated",
+    "description": "Risk signal level: elevated"
+  },
+  "m62.risk.decision.pending": {
+    "message": "Pending",
+    "description": "Risk signal decision: pending"
+  },
+  "m62.risk.decision.actedOn": {
+    "message": "Acted on",
+    "description": "Risk signal decision: acted on"
+  },
+  "m62.risk.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "Risk signal decision: dismissed"
+  },
+  "m62.risk.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Date and time a person decided on a risk signal"
+  },
   "m62.permission.behaviourRead": {
     "message": "View behaviour",
     "description": "Permission description: View behaviour points and incidents."
