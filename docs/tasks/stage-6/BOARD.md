@@ -36,8 +36,8 @@
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | done | Claude | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | done | Claude | 514, 516 |
 | NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | done | Claude | 515 |
-| NEX-519 | M85 Emergency, safety & crisis (offline L3 muster roll) | C | draft | — | 516, 518 |
-| NEX-520 | M61 Health centre (restricted, sealed, no AI) | C | draft | — | 517, 519 |
+| NEX-519 | M85 Emergency & crisis screens, read only (D197: writes split to NEX-568 / 569) | C | planned | → Gemini | 516, 518 |
+| NEX-520 | M61 Health centre screens, read only (restricted, sealed, no AI; D197: writes split to NEX-570 / 571) | C | planned | → Gemini | 517, 519 |
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
 | NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 553, 521 |
 | NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 554, 522 |
@@ -85,3 +85,7 @@
 | NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | draft | — | 518 |
 | NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | draft | — | 565 |
 | NEX-567 | Services hook tests: wait limit 10 s and test limit 20 s under the full run (as campus / control, NEX-536) | C | done | Claude | — |
+| NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | draft | — | 519 |
+| NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | draft | — | 568 |
+| NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | draft | — | 520 |
+| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 files, i18n, guides (D197) | C | draft | — | 570 |

@@ -4,7 +4,7 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Next builder:** Claude (D188, D192 rule 9: Claude plans and builds Stage 6 until the Owner names other builders)
+**Next builder:** Gemini (D198: Gemini / Antigravity builds the Stage 6 screen tasks; Claude plans, reviews and merges)
 **Current stage:** Stage 6 — Campus life & services, design (D192): [`stage-6/BOARD.md`](stage-6/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
@@ -14,7 +14,7 @@
 | 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
-| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–567 | **current** — design (D192, order approved D193) |
+| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–571 | **current** — design (D192, order approved D193) |
 | 7 | Enterprise & ecosystem | — | — | later |
 
 ## Rules
