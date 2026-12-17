@@ -41,7 +41,7 @@
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding screens, read only (restricted, sealed; risk signals off by default, D199; D197: writes split to NEX-572 / 573) | C | done | Gemini | 552, 520 |
 | NEX-522 | M56 Campus card & wallet screens, read only (D197: writes split to NEX-574 / 575) | C | done | Gemini | 553, 521 |
 | NEX-523 | M54 Canteen & meal plans screens, read only (D197: writes split to NEX-576 / 577) | C | planned | → Gemini | 554, 522 |
-| NEX-524 | M55 Campus store (offline L2) | C | draft | — | 555, 523 |
+| NEX-524 | M55 Campus store screens, read only (D197: writes split to NEX-578 / 579) | C | planned | → Gemini | 555, 523 |
 | NEX-525 | M52 Transport (offline L3 boarding scans) | C | draft | — | 556, 524 |
 | NEX-526 | M53 Hostel & boarding (offline L2 roll calls) | C | draft | — | 557, 525 |
 | NEX-527 | M64 Events, clubs & activities | C | draft | — | 558, 526 |
@@ -95,3 +95,5 @@
 | NEX-575 | M56 write controls in the Campus card & wallet screens (offline L3 taps), i18n, guides (D197) | C | draft | — | 574 |
 | NEX-576 | M54 writes (mocks + services): menu items and daily menus, meal plans, pre-orders (allergy check against M61 tags), offline till sales (L3 outbox, wallet entry, audited allergy override), forecast decisions (D197) | B | draft | — | 523 |
 | NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | draft | — | 576 |
+| NEX-578 | M55 writes (mocks + services): products and variants, online orders (wallet / online, collection), offline till sales and returns (L2 outbox, wallet entry), restock decisions (D197) | B | draft | — | 524 |
+| NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
