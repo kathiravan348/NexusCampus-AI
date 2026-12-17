@@ -100,6 +100,7 @@ import { m62Handlers } from "./m62";
 import { m56Handlers } from "./m56";
 import { m54Handlers } from "./m54";
 import { m52Handlers } from "./m52";
+import { m53Handlers } from "./m53";
 import { m55Handlers } from "./m55";
 
 export { API_BASE } from "./route";
@@ -216,5 +217,6 @@ export const handlers: HttpHandler[] = [
   ...m56Handlers,
   ...m54Handlers,
   ...m52Handlers,
+  ...m53Handlers,
   ...m55Handlers,
 ];

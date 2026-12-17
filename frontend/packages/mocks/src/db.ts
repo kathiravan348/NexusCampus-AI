@@ -1,4 +1,12 @@
 import * as F from "./fixtures";
+import { BED_ALLOCATIONS, HOSTEL_BLOCKS, HOSTEL_ROOMS } from "./fixtures/hostel";
+import {
+  ALLOCATION_SUGGESTIONS,
+  MESS_SUBSCRIPTIONS,
+  OUT_PASSES,
+  ROLL_CALL_MARKS,
+  ROLL_CALLS,
+} from "./fixtures/hostel-2";
 import { SHOP_PRODUCTS, SHOP_VARIANTS } from "./fixtures/shop";
 import { RESTOCK_SUGGESTIONS, SHOP_ORDERS, SHOP_SALES } from "./fixtures/shop-2";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
@@ -371,6 +379,14 @@ function createDb() {
     boardingScans: clone(BOARDING_SCANS),
     delayAlerts: clone(DELAY_ALERTS),
     routeSuggestions: clone(ROUTE_SUGGESTIONS),
+    hostelBlocks: clone(HOSTEL_BLOCKS),
+    hostelRooms: clone(HOSTEL_ROOMS),
+    bedAllocations: clone(BED_ALLOCATIONS),
+    rollCalls: clone(ROLL_CALLS),
+    rollCallMarks: clone(ROLL_CALL_MARKS),
+    outPasses: clone(OUT_PASSES),
+    messSubscriptions: clone(MESS_SUBSCRIPTIONS),
+    allocationSuggestions: clone(ALLOCATION_SUGGESTIONS),
   };
 }
 

@@ -755,6 +755,19 @@ export const queryKeys = {
     routeSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m52", "route-suggestions", filters),
   },
+  m53: {
+    blocks: (s: KeyScope, filters: unknown) => scoped(s, "m53", "hostel-blocks", filters),
+    rooms: (s: KeyScope, filters: unknown) => scoped(s, "m53", "hostel-rooms", filters),
+    bedAllocations: (s: KeyScope, filters: unknown) => scoped(s, "m53", "bed-allocations", filters),
+    rollCalls: (s: KeyScope, filters: unknown) => scoped(s, "m53", "roll-calls", filters),
+    rollCallMarks: (s: KeyScope, rollCallId: string | null) =>
+      scoped(s, "m53", "roll-calls", rollCallId, "marks"),
+    outPasses: (s: KeyScope, filters: unknown) => scoped(s, "m53", "out-passes", filters),
+    messSubscriptions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m53", "mess-subscriptions", filters),
+    allocationSuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m53", "allocation-suggestions", filters),
+  },
   m54: {
     menuItems: (s: KeyScope, filters: unknown) => scoped(s, "m54", "menu-items", filters),
     dailyMenus: (s: KeyScope, filters: unknown) => scoped(s, "m54", "daily-menus", "list", filters),
