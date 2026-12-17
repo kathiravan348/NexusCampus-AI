@@ -195,7 +195,7 @@ def test_database_constraints(aid: Engine) -> None:
         (APPLICATIONS, FIRST, {"statement": "v1:1:A:100"}),
         (APPLICATIONS, FIRST, {"statement": "v1:1:=:===="}),
         (APPLICATIONS, FIRST, {"status": "invalid"}),
-        (APPLICATIONS, FIRST, {"decision_note": "  "}),
+        (APPLICATIONS, FIRST, {"decision_note": "Plain decision note"}),
         (APPLICATIONS, FIRST, {"updated_at": "2025-01-01T00:00:00Z"}),
         (APPLICATIONS, FIRST, {"document_file_ids": ["t/ten-rv/m87/private-key"]}),
         (MEANS_TESTS, "m87-rv-means", {"annual_household_income": "100"}),

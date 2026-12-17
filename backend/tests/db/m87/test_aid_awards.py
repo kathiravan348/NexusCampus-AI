@@ -45,7 +45,9 @@ def awards_db(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
             conn.execute(text("UPDATE tenants SET region = 'in' WHERE id = 'ten-rv'"))
             for suffix in ("rv", "nb"):
                 fx.seed(conn, suffix, asyncio.run(fx.seal(cipher, f"ten-{suffix}")))
-                fx.seed_awards(conn, suffix, asyncio.run(fx.seal_reasons(cipher, f"ten-{suffix}")))
+                tenant = f"ten-{suffix}"
+                note = asyncio.run(fx.seal_renewal_note(cipher, tenant))
+                fx.seed_awards(conn, suffix, asyncio.run(fx.seal_reasons(cipher, tenant)), note)
         yield engine
     finally:
         with engine.begin() as conn:
@@ -159,6 +161,19 @@ def test_reasons_sealed_and_fail_closed(
     assert client.get(MATCH_ROUTE).json()["items"][0]["reasons"] is None
 
 
+def test_renewal_note_sealed_and_fails_closed(client: TestClient, kc: FakeKeycloak, awards_db: Engine) -> None:
+    """D190: the note is stored only as ciphertext, read as plain text, and a value that cannot be unsealed is null."""
+    with awards_db.begin() as conn:
+        stored = conn.scalar(select(fx.RENEWALS.c.note).where(fx.RENEWALS.c.id == "m87-rv-renewal"))
+    assert isinstance(stored, str) and stored.startswith("v1:") and fx.RENEWAL_NOTE not in stored
+    _sign_in(client, kc, "helen.carter@riverside.example.edu", "kc-helen")
+    assert client.get(RENEWAL_ROUTE).json()["items"][0]["note"] == fx.RENEWAL_NOTE
+    with awards_db.begin() as conn:  # sealed for another field: cannot be unsealed
+        reasons = conn.scalar(select(fx.MATCHES.c.reasons).where(fx.MATCHES.c.id == "m87-rv-match"))
+        conn.execute(fx.RENEWALS.update().where(fx.RENEWALS.c.id == "m87-rv-renewal").values(note=reasons))
+    assert client.get(RENEWAL_ROUTE).json()["items"][0]["note"] is None
+
+
 def test_cross_tenant_fee_invoice_refused_by_fk(awards_db: Engine) -> None:
     with pytest.raises(IntegrityError) as failure, awards_db.begin() as conn:
         conn.execute(
@@ -217,7 +232,7 @@ def test_database_constraints(awards_db: Engine) -> None:
             "responded_at_valid": {"responded_at": "2026-12-12T05:00:00Z"},
             "award_letter_file_valid": {"award_letter_file_id": "https://bad/path"},
             "end_reason_present": {"status": "ended"},
-            "end_reason_valid": {"status": "ended", "end_reason": "  "},
+            "end_reason_sealed": {"status": "ended", "end_reason": "Plain end reason"},
         },
     )
     _assert_checks(
@@ -232,7 +247,7 @@ def test_database_constraints(awards_db: Engine) -> None:
             "decider_staff": {"decided_by_staff_profile_id": "rp-rv-oliver-learner"},
             "decided_at_present": {"decided_at": None},
             "note_present": {"result": "not_met", "note": None},
-            "note_valid": {"note": "  "},
+            "note_sealed": {"note": "Plain renewal note"},
         },
     )
     _assert_checks(
@@ -246,7 +261,7 @@ def test_database_constraints(awards_db: Engine) -> None:
             "status_valid": {"status": "unknown", "posted_at": None},
             "posted_at_present": {"posted_at": None},
             "reversal_reason_present": {"status": "reversed"},
-            "reversal_reason_valid": {"status": "reversed", "reversal_reason": "  "},
+            "reversal_reason_sealed": {"status": "reversed", "reversal_reason": "Plain reason"},
         },
     )
     _assert_checks(awards_db, fx.DISBURSEMENTS, "m87-rv-disbursement", {"fee_invoice_present": {"method": "cheque"}})

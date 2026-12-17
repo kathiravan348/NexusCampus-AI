@@ -38,6 +38,7 @@ AWARD_TABLES = (AWARDS, RENEWALS, DISBURSEMENTS, REPORTS, MATCHES)
 STATEMENT = "Confidential fictional application statement"
 INCOME = 32170425
 REASONS = ["First fictional eligibility match reason", "Second fictional eligibility match reason"]
+RENEWAL_NOTE = "Meets renewal criteria"
 NOW = datetime(2026, 12, 12, 6, tzinfo=UTC)
 
 
@@ -132,7 +133,11 @@ async def seal_reasons(cipher: FieldCipher, tenant_id: str, reasons: list[str] =
     )
 
 
-def seed_awards(conn: Connection, suffix: str, sealed_reasons: str) -> None:
+async def seal_renewal_note(cipher: FieldCipher, tenant_id: str) -> str:
+    return await cipher.encrypt(key_name(tenant_id, "tenant_data"), "aid_renewal_checks.note", RENEWAL_NOTE)
+
+
+def seed_awards(conn: Connection, suffix: str, sealed_reasons: str, sealed_note: str | None = None) -> None:
     tenant_id = f"ten-{suffix}"
     prefix = f"m87-{suffix}-"
     learner_name, staff = {"rv": ("oliver", "rp-rv-helen-staff"), "nb": ("jordan", "rp-nb-robert-staff")}[suffix]
@@ -185,7 +190,7 @@ def seed_awards(conn: Connection, suffix: str, sealed_reasons: str) -> None:
             result="met",
             decided_by_staff_profile_id=staff,
             decided_at=NOW,
-            note="Meets renewal criteria",
+            note=sealed_note,
             created_at=NOW,
             updated_at=NOW,
         )

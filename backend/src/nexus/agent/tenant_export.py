@@ -49,6 +49,10 @@ class EncryptedField:
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ("aid_applications", "statement"): EncryptedField("tenant_data", "aid_applications.statement"),
+    ("aid_applications", "decision_note"): EncryptedField("tenant_data", "aid_applications.decision_note"),
+    ("aid_awards", "end_reason"): EncryptedField("tenant_data", "aid_awards.end_reason"),
+    ("aid_disbursements", "reversal_reason"): EncryptedField("tenant_data", "aid_disbursements.reversal_reason"),
+    ("aid_renewal_checks", "note"): EncryptedField("tenant_data", "aid_renewal_checks.note"),
     ("aid_eligibility_matches", "reasons"): EncryptedField("tenant_data", "aid_eligibility_matches.reasons"),
     ("aid_means_tests", "annual_household_income"): EncryptedField(
         "tenant_data", "aid_means_tests.annual_household_income"
