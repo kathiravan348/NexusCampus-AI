@@ -22499,6 +22499,242 @@
     "message": "Sell at store",
     "description": "Permission description: Record campus store sales at the counter."
   },
+  "m55.nav.title": {
+    "message": "Campus store",
+    "description": "Navigation and page title for the M55 campus store module."
+  },
+  "m55.nav.summary": {
+    "message": "Browse uniforms, books and kits, orders, till sales and restock suggestions",
+    "description": "One-line summary on the home tile for the M55 campus store module."
+  },
+  "m55.page.intro": {
+    "message": "View campus store products, variants and prices, track orders, and review till sales and restock suggestions.",
+    "description": "Introductory paragraph below the page heading on the M55 Campus store page."
+  },
+  "m55.page.offline": {
+    "message": "You are offline. Showing cached campus store records.",
+    "description": "Status notice shown on the M55 Campus store page when the device is offline."
+  },
+  "m55.tab.products": {
+    "message": "Products",
+    "description": "Tab label and section heading for the campus store product catalogue."
+  },
+  "m55.tab.orders": {
+    "message": "Orders",
+    "description": "Tab label and section heading for campus store orders."
+  },
+  "m55.tab.sales": {
+    "message": "Till sales",
+    "description": "Tab label and section heading for campus store till sales and returns."
+  },
+  "m55.tab.restock": {
+    "message": "Restock suggestions",
+    "description": "Tab label and section heading for AI restock suggestions."
+  },
+  "m55.filter.category": {
+    "message": "Category",
+    "description": "Label for the product category filter in M55 Products."
+  },
+  "m55.filter.allCategories": {
+    "message": "All categories",
+    "description": "Default option in the product category filter showing every category."
+  },
+  "m55.filter.includeInactive": {
+    "message": "Include inactive",
+    "description": "Switch label for store managers to include inactive products and variants."
+  },
+  "m55.filter.status": {
+    "message": "Status",
+    "description": "Label for the order status filter in M55 Orders."
+  },
+  "m55.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in the order status filter showing every status."
+  },
+  "m55.filter.kind": {
+    "message": "Type",
+    "description": "Label for the sale or return type filter in M55 Till sales."
+  },
+  "m55.filter.allKinds": {
+    "message": "All types",
+    "description": "Default option in the till sales type filter showing both sales and returns."
+  },
+  "m55.filter.decision": {
+    "message": "Decision",
+    "description": "Label for the decision filter in M55 Restock suggestions."
+  },
+  "m55.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option in the restock suggestion decision filter."
+  },
+  "m55.category.uniform": {
+    "message": "Uniform",
+    "description": "Campus store product category for uniforms."
+  },
+  "m55.category.books": {
+    "message": "Books",
+    "description": "Campus store product category for books."
+  },
+  "m55.category.stationery": {
+    "message": "Stationery",
+    "description": "Campus store product category for stationery."
+  },
+  "m55.category.kit": {
+    "message": "Kit",
+    "description": "Campus store product category for kits."
+  },
+  "m55.category.sports": {
+    "message": "Sports",
+    "description": "Campus store product category for sports items."
+  },
+  "m55.category.other": {
+    "message": "Other",
+    "description": "Campus store product category for other items."
+  },
+  "m55.badge.inactive": {
+    "message": "Inactive",
+    "description": "Badge shown to store managers on an inactive product or variant."
+  },
+  "m55.product.gradeLevels": {
+    "message": "Grades: {grades}",
+    "description": "List of grade levels associated with a campus store product."
+  },
+  "m55.product.showVariants": {
+    "message": "Show variants",
+    "description": "Button label to expand and view the variants of a campus store product."
+  },
+  "m55.product.hideVariants": {
+    "message": "Hide variants",
+    "description": "Button label to collapse the variants of a campus store product."
+  },
+  "m55.product.variantsHeading": {
+    "message": "Variants",
+    "description": "Accessible label for the variants list of a chosen product."
+  },
+  "m55.product.noVariants": {
+    "message": "No variants available.",
+    "description": "Message shown when a chosen product has no visible variants."
+  },
+  "m55.variant.sku": {
+    "message": "SKU: {sku}",
+    "description": "Stock-keeping unit code displayed on a product variant."
+  },
+  "m55.variant.madeToOrder": {
+    "message": "Made to order",
+    "description": "Badge shown on a variant when it has no linked stock item."
+  },
+  "m55.variant.unknown": {
+    "message": "Store item",
+    "description": "Fallback label when a variant's label is unavailable."
+  },
+  "m55.order.forMe": {
+    "message": "For me",
+    "description": "Recipient label on a store order placed without a specific learner."
+  },
+  "m55.order.itemCount": {
+    "message": "{count, plural, one {# item} other {# items}}",
+    "description": "Total item count shown on a campus store order card."
+  },
+  "m55.order.collectedOn": {
+    "message": "Collected {date}",
+    "description": "Collection date label shown on a collected campus store order."
+  },
+  "m55.order.showItems": {
+    "message": "Show items",
+    "description": "Button label to open an order row and view its line items."
+  },
+  "m55.order.hideItems": {
+    "message": "Hide items",
+    "description": "Button label to close an opened order row."
+  },
+  "m55.order.lineQtyPrice": {
+    "message": "{quantity} × {price}",
+    "description": "Quantity and unit price shown for one line inside an opened store order."
+  },
+  "m55.order.status.placed": {
+    "message": "Placed",
+    "description": "Status badge for a newly placed campus store order."
+  },
+  "m55.order.status.paid": {
+    "message": "Paid",
+    "description": "Status badge for a paid campus store order."
+  },
+  "m55.order.status.ready": {
+    "message": "Ready",
+    "description": "Status badge for a campus store order ready for collection."
+  },
+  "m55.order.status.collected": {
+    "message": "Collected",
+    "description": "Status badge for a collected campus store order."
+  },
+  "m55.order.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Status badge for a cancelled campus store order."
+  },
+  "m55.order.payment.wallet": {
+    "message": "Wallet",
+    "description": "Payment method badge for a campus store order paid from the campus wallet."
+  },
+  "m55.order.payment.online": {
+    "message": "Online",
+    "description": "Payment method badge for a campus store order paid online."
+  },
+  "m55.order.payment.cashOnCollection": {
+    "message": "Pay on collection",
+    "description": "Payment method badge for a campus store order paid when collected."
+  },
+  "m55.sale.kind.sale": {
+    "message": "Sale",
+    "description": "Badge and filter option for a campus store till sale."
+  },
+  "m55.sale.kind.return": {
+    "message": "Return",
+    "description": "Badge and filter option for a campus store till return."
+  },
+  "m55.sale.linesCount": {
+    "message": "{count, plural, one {# line} other {# lines}}",
+    "description": "Number of lines recorded on a campus store till sale or return."
+  },
+  "m55.sale.payment.wallet": {
+    "message": "Wallet",
+    "description": "Payment method badge for a till sale or return settled via campus wallet."
+  },
+  "m55.sale.payment.cash": {
+    "message": "Cash",
+    "description": "Payment method badge for a till sale or return settled in cash."
+  },
+  "m55.restock.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI provenance label shown on every restock suggestion."
+  },
+  "m55.restock.quantity": {
+    "message": "{count, plural, one {# unit} other {# units}}",
+    "description": "Suggested restock quantity for a product variant."
+  },
+  "m55.restock.reasons": {
+    "message": "Reasons",
+    "description": "Subheading above the bulleted reasons for an AI restock suggestion."
+  },
+  "m55.restock.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Timestamp showing when a staff member decided on a restock suggestion."
+  },
+  "m55.restock.decision.pending": {
+    "message": "Pending",
+    "description": "Decision badge for a restock suggestion awaiting a human decision."
+  },
+  "m55.restock.decision.accepted": {
+    "message": "Accepted",
+    "description": "Decision badge for an accepted restock suggestion."
+  },
+  "m55.restock.decision.edited": {
+    "message": "Edited",
+    "description": "Decision badge for a restock suggestion accepted with edits."
+  },
+  "m55.restock.decision.rejected": {
+    "message": "Rejected",
+    "description": "Decision badge for a rejected restock suggestion."
+  },
   "m56.permission.walletRead": {
     "message": "View wallet",
     "description": "Permission description: View campus card wallet balance and history."

@@ -960,6 +960,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — மனிதர் முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — முடிவை ஒருவர் எடுப்பார்",
     "valid": true
   },
@@ -1616,6 +1620,10 @@
     "valid": true
   },
   {
+    "text": "All categories",
+    "valid": true
+  },
+  {
     "text": "All class groups",
     "valid": true
   },
@@ -1705,6 +1713,10 @@
   },
   {
     "text": "All subject offerings",
+    "valid": true
+  },
+  {
+    "text": "All types",
     "valid": true
   },
   {
@@ -2792,6 +2804,10 @@
     "valid": true
   },
   {
+    "text": "Books",
+    "valid": true
+  },
+  {
     "text": "Borrowed {issued} · due {due}",
     "valid": true
   },
@@ -2869,6 +2885,10 @@
   },
   {
     "text": "Browse programs, year levels, class groups, subjects and academic-year offerings.",
+    "valid": true
+  },
+  {
+    "text": "Browse uniforms, books and kits, orders, till sales and restock suggestions",
     "valid": true
   },
   {
@@ -3017,6 +3037,10 @@
   },
   {
     "text": "Campus saved.",
+    "valid": true
+  },
+  {
+    "text": "Campus store",
     "valid": true
   },
   {
@@ -4033,6 +4057,10 @@
   },
   {
     "text": "Collected",
+    "valid": true
+  },
+  {
+    "text": "Collected {date}",
     "valid": true
   },
   {
@@ -7136,6 +7164,10 @@
     "valid": true
   },
   {
+    "text": "For me",
+    "valid": true
+  },
+  {
     "text": "For staff",
     "valid": true
   },
@@ -7416,6 +7448,10 @@
     "valid": true
   },
   {
+    "text": "Grades: {grades}",
+    "valid": true
+  },
+  {
     "text": "Graduate",
     "valid": true
   },
@@ -7644,6 +7680,10 @@
     "valid": true
   },
   {
+    "text": "Hide items",
+    "valid": true
+  },
+  {
     "text": "Hide lines",
     "valid": true
   },
@@ -7661,6 +7701,10 @@
   },
   {
     "text": "Hide sections",
+    "valid": true
+  },
+  {
+    "text": "Hide variants",
     "valid": true
   },
   {
@@ -7929,6 +7973,10 @@
   },
   {
     "text": "Include in summary",
+    "valid": true
+  },
+  {
+    "text": "Include inactive",
     "valid": true
   },
   {
@@ -8445,6 +8493,10 @@
   },
   {
     "text": "Kiosk QR",
+    "valid": true
+  },
+  {
+    "text": "Kit",
     "valid": true
   },
   {
@@ -9033,6 +9085,10 @@
   },
   {
     "text": "MFA",
+    "valid": true
+  },
+  {
+    "text": "Made to order",
     "valid": true
   },
   {
@@ -11320,6 +11376,10 @@
     "valid": true
   },
   {
+    "text": "No variants available.",
+    "valid": true
+  },
+  {
     "text": "No vendor invoices yet.",
     "valid": true
   },
@@ -12385,6 +12445,10 @@
   },
   {
     "text": "Pay jump",
+    "valid": true
+  },
+  {
+    "text": "Pay on collection",
     "valid": true
   },
   {
@@ -14316,6 +14380,10 @@
     "valid": true
   },
   {
+    "text": "Restock suggestions",
+    "valid": true
+  },
+  {
     "text": "Restricted",
     "valid": true
   },
@@ -14861,6 +14929,10 @@
   },
   {
     "text": "Safety test",
+    "valid": true
+  },
+  {
+    "text": "Sale",
     "valid": true
   },
   {
@@ -15604,6 +15676,10 @@
     "valid": true
   },
   {
+    "text": "Show items",
+    "valid": true
+  },
+  {
     "text": "Show lines",
     "valid": true
   },
@@ -15617,6 +15693,10 @@
   },
   {
     "text": "Show to family",
+    "valid": true
+  },
+  {
+    "text": "Show variants",
     "valid": true
   },
   {
@@ -16064,6 +16144,10 @@
     "valid": true
   },
   {
+    "text": "Stationery",
+    "valid": true
+  },
+  {
     "text": "Status",
     "valid": true
   },
@@ -16121,6 +16205,10 @@
   },
   {
     "text": "Store",
+    "valid": true
+  },
+  {
+    "text": "Store item",
     "valid": true
   },
   {
@@ -17464,6 +17552,10 @@
     "valid": true
   },
   {
+    "text": "Till sales",
+    "valid": true
+  },
+  {
     "text": "Time",
     "valid": true
   },
@@ -17789,6 +17881,10 @@
   },
   {
     "text": "Under review",
+    "valid": true
+  },
+  {
+    "text": "Uniform",
     "valid": true
   },
   {
@@ -18152,6 +18248,10 @@
     "valid": true
   },
   {
+    "text": "Variants",
+    "valid": true
+  },
+  {
     "text": "Vegan",
     "valid": true
   },
@@ -18305,6 +18405,10 @@
   },
   {
     "text": "View campus cards, wallet balances, ledger entries, top-ups and spending limits.",
+    "valid": true
+  },
+  {
+    "text": "View campus store products, variants and prices, track orders, and review till sales and restock suggestions.",
     "valid": true
   },
   {
@@ -19120,6 +19224,10 @@
     "valid": true
   },
   {
+    "text": "You are offline. Showing cached campus store records.",
+    "valid": true
+  },
+  {
     "text": "You are offline. Showing saved health records.",
     "valid": true
   },
@@ -19860,6 +19968,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# unit} other {# units}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# waiting} other {# waiting}}",
     "valid": true
   },
@@ -19885,6 +19997,14 @@
   },
   {
     "text": "{count, plural, one {# अस्वीकृत} other {# अस्वीकृत}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# आइटम} other {# आइटम}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# इकाई} other {# इकाइयाँ}}",
     "valid": true
   },
   {
@@ -20016,6 +20136,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# அலகு} other {# அலகுகள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# இழந்தது} other {# இழந்தவை}}",
     "valid": true
   },
@@ -20105,6 +20229,10 @@
   },
   {
     "text": "{count, plural, one {# புலம்} other {# புலங்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பொருள்} other {# பொருட்கள்}}",
     "valid": true
   },
   {
@@ -20380,6 +20508,10 @@
     "valid": true
   },
   {
+    "text": "{date} को प्राप्त",
+    "valid": true
+  },
+  {
     "text": "{date} को फिर संपर्क करें",
     "valid": true
   },
@@ -20569,6 +20701,10 @@
   },
   {
     "text": "{date} அன்று பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று பெறப்பட்டது",
     "valid": true
   },
   {
@@ -21453,6 +21589,10 @@
   },
   {
     "text": "{provider} வழியாகக் கட்டணம் · குறிப்பு {reference}",
+    "valid": true
+  },
+  {
+    "text": "{quantity} × {price}",
     "valid": true
   },
   {
@@ -23612,6 +23752,14 @@
     "valid": true
   },
   {
+    "text": "आइटम छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "आइटम दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "आइटम: {items}",
     "valid": true
   },
@@ -23849,6 +23997,10 @@
   },
   {
     "text": "आप ऑफ़लाइन हैं। कार्य इस डिवाइस पर कतार में रहेंगे और पुनः जुड़ने पर सिंक हो जाएँगे।",
+    "valid": true
+  },
+  {
+    "text": "आप ऑफ़लाइन हैं। कैंपस स्टोर के सहेजे गए रिकॉर्ड दिखाए जा रहे हैं।",
     "valid": true
   },
   {
@@ -25976,6 +26128,10 @@
     "valid": true
   },
   {
+    "text": "ऑर्डर पर निर्मित",
+    "valid": true
+  },
+  {
     "text": "ओवरराइड",
     "valid": true
   },
@@ -26129,6 +26285,10 @@
   },
   {
     "text": "कक्षा समूह बनाया गया।",
+    "valid": true
+  },
+  {
+    "text": "कक्षाएँ: {grades}",
     "valid": true
   },
   {
@@ -26656,6 +26816,14 @@
     "valid": true
   },
   {
+    "text": "किट",
+    "valid": true
+  },
+  {
+    "text": "किताबें",
+    "valid": true
+  },
+  {
     "text": "कियोस्क QR",
     "valid": true
   },
@@ -26949,6 +27117,14 @@
   },
   {
     "text": "कैंपस सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "कैंपस स्टोर",
+    "valid": true
+  },
+  {
+    "text": "कैंपस स्टोर के उत्पाद, वेरिएंट और कीमतें देखें, ऑर्डर ट्रैक करें, और टिल बिक्री व पुनः स्टॉक सुझावों की समीक्षा करें।",
     "valid": true
   },
   {
@@ -27285,6 +27461,10 @@
   },
   {
     "text": "कोई विशेष लक्ष्य नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई वेरिएंट उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -28932,6 +29112,10 @@
     "valid": true
   },
   {
+    "text": "टिल बिक्री",
+    "valid": true
+  },
+  {
     "text": "टीकाकरण",
     "valid": true
   },
@@ -29720,6 +29904,10 @@
     "valid": true
   },
   {
+    "text": "दिया गया",
+    "valid": true
+  },
+  {
     "text": "दिया गया: {date}",
     "valid": true
   },
@@ -30321,6 +30509,10 @@
   },
   {
     "text": "निष्क्रिय",
+    "valid": true
+  },
+  {
+    "text": "निष्क्रिय शामिल करें",
     "valid": true
   },
   {
@@ -31377,6 +31569,10 @@
   },
   {
     "text": "पुनः जारी",
+    "valid": true
+  },
+  {
+    "text": "पुनः स्टॉक सुझाव",
     "valid": true
   },
   {
@@ -32597,6 +32793,10 @@
   },
   {
     "text": "प्राप्ति तिथि व समय",
+    "valid": true
+  },
+  {
+    "text": "प्राप्ति पर भुगतान",
     "valid": true
   },
   {
@@ -34376,6 +34576,10 @@
     "valid": true
   },
   {
+    "text": "मेरे लिए",
+    "valid": true
+  },
+  {
     "text": "मेवे",
     "valid": true
   },
@@ -34885,6 +35089,14 @@
   },
   {
     "text": "यात्राएँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "यूनिफ़ॉर्म",
+    "valid": true
+  },
+  {
+    "text": "यूनिफ़ॉर्म, किताबें और किट, ऑर्डर, टिल बिक्री और पुनः स्टॉक सुझाव देखें",
     "valid": true
   },
   {
@@ -36113,6 +36325,18 @@
   },
   {
     "text": "वेबसाइट",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट दिखाएँ",
     "valid": true
   },
   {
@@ -37580,6 +37804,10 @@
     "valid": true
   },
   {
+    "text": "सभी श्रेणियाँ",
+    "valid": true
+  },
+  {
     "text": "सभी सत्र उपयोग हुए",
     "valid": true
   },
@@ -38836,6 +39064,10 @@
     "valid": true
   },
   {
+    "text": "स्टेशनरी",
+    "valid": true
+  },
+  {
     "text": "स्टैंडर्ड",
     "valid": true
   },
@@ -38873,6 +39105,10 @@
   },
   {
     "text": "स्टोर",
+    "valid": true
+  },
+  {
+    "text": "स्टोर आइटम",
     "valid": true
   },
   {
@@ -41068,6 +41304,10 @@
     "valid": true
   },
   {
+    "text": "ஆர்டருக்கு ஏற்ப தயாரிப்பு",
+    "valid": true
+  },
+  {
     "text": "ஆர்டர் வரிகள்",
     "valid": true
   },
@@ -43032,6 +43272,10 @@
     "valid": true
   },
   {
+    "text": "இருப்பு நிரப்புதல் பரிந்துரைகள்",
+    "valid": true
+  },
+  {
     "text": "இருப்பு: {amount}",
     "valid": true
   },
@@ -44320,6 +44564,10 @@
     "valid": true
   },
   {
+    "text": "எனக்காக",
+    "valid": true
+  },
+  {
     "text": "எனது ஊதியச் சீட்டுகள்",
     "valid": true
   },
@@ -44405,6 +44653,10 @@
   },
   {
     "text": "எள்",
+    "valid": true
+  },
+  {
+    "text": "எழுதுபொருட்கள்",
     "valid": true
   },
   {
@@ -45076,6 +45328,10 @@
     "valid": true
   },
   {
+    "text": "கடை விற்பனை",
+    "valid": true
+  },
+  {
     "text": "கடைசி 4 எழுத்துகள்",
     "valid": true
   },
@@ -45125,6 +45381,10 @@
   },
   {
     "text": "கடைசியாகப் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கடைப் பொருள்",
     "valid": true
   },
   {
@@ -47656,6 +47916,14 @@
     "valid": true
   },
   {
+    "text": "சீருடை",
+    "valid": true
+  },
+  {
+    "text": "சீருடைகள், புத்தகங்கள் மற்றும் தொகுப்புகள், ஆர்டர்கள், கடை விற்பனை மற்றும் இருப்பு நிரப்புதல் பரிந்துரைகளைப் பார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "சுகாதார நிகழ்வைப் பதிவுசெய்",
     "valid": true
   },
@@ -47797,6 +48065,10 @@
   },
   {
     "text": "செயலற்றது",
+    "valid": true
+  },
+  {
+    "text": "செயலற்றவற்றைச் சேர்",
     "valid": true
   },
   {
@@ -48681,6 +48953,10 @@
   },
   {
     "text": "தன்னிறைவு",
+    "valid": true
+  },
+  {
+    "text": "தயாராக உள்ளது",
     "valid": true
   },
   {
@@ -50909,6 +51185,10 @@
   },
   {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமிக்கப்பட்ட பயனர்களைப் பார்க்கலாம், ஆனால் மாற்றங்களுக்கு இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமிக்கப்பட்ட வளாகக் கடை பதிவுகள் காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -53288,6 +53568,10 @@
     "valid": true
   },
   {
+    "text": "புத்தகங்கள்",
+    "valid": true
+  },
+  {
     "text": "புத்தகம்",
     "valid": true
   },
@@ -53424,6 +53708,10 @@
     "valid": true
   },
   {
+    "text": "பெறும்போது பணம் செலுத்துதல்",
+    "valid": true
+  },
+  {
     "text": "பெற்ற அளவு",
     "valid": true
   },
@@ -53529,6 +53817,14 @@
   },
   {
     "text": "பொத்தான்களும் இணைப்புகளும் மாறுபாட்டுச் சரிபார்ப்பில் தேற on-brand ({onBrand}) மற்றும் brand-primary-text ({brandText}) ஐப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பொருட்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "பொருட்களைக் காட்டு",
     "valid": true
   },
   {
@@ -54704,6 +55000,10 @@
     "valid": true
   },
   {
+    "text": "முடிவெடுக்கப்பட்ட நேரம்: {time}",
+    "valid": true
+  },
+  {
     "text": "முடிவை உறுதிப்படுத்து",
     "valid": true
   },
@@ -55384,6 +55684,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்புகள்: {grades}",
+    "valid": true
+  },
+  {
     "text": "வகுப்புக் குழு",
     "valid": true
   },
@@ -55449,6 +55753,22 @@
   },
   {
     "text": "வகை சுயவிவர இயல்புநிலைகள்",
+    "valid": true
+  },
+  {
+    "text": "வகைகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "வகைகளைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "வகைகள்",
+    "valid": true
+  },
+  {
+    "text": "வகைகள் எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -55936,6 +56256,14 @@
     "valid": true
   },
   {
+    "text": "வளாகக் கடை",
+    "valid": true
+  },
+  {
+    "text": "வளாகக் கடையின் பொருட்கள், வகைகள் மற்றும் விலைகளைப் பார்க்கவும், ஆர்டர்களைக் கண்காணிக்கவும், கடை விற்பனை மற்றும் இருப்பு நிரப்புதல் பரிந்துரைகளை மதிப்பாய்வு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "வளாகக் குறியீடு",
     "valid": true
   },
@@ -56377,6 +56705,10 @@
   },
   {
     "text": "வாலட்",
+    "valid": true
+  },
+  {
+    "text": "வாலெட்",
     "valid": true
   },
   {
