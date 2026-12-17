@@ -817,6 +817,17 @@ Open **Canteen & meal plans** where your institution has enabled it and your rol
 
 Previously loaded records remain available offline. Editing menus, placing pre-orders, managing meal plans, recording offline till sales and deciding on demand forecasts are not available on this screen yet.
 
+## Campus store
+
+Open **Campus store** where your institution has enabled it and your role can view the store. Everyone with store access sees the product catalogue; guardians and learners who can place store orders also see their children's or their own orders; store managers see all orders, till sales and returns, and AI restock suggestions. Each tab loads only when you open it.
+
+- In **Products**, filter by **Category** (**Uniform**, **Books**, **Stationery**, **Kit**, **Sports**, or **Other**). Choose **Show variants** on a product to view its variants, SKUs, prices and **Made to order** badges where no stock item is linked. Store managers can turn on **Include inactive** to view inactive products and variants marked **Inactive**.
+- In **Orders**, filter by **Status** (**Placed**, **Paid**, **Ready**, **Collected**, or **Cancelled**) to view the learner (or **For me** when ordered without a learner), item count, total, payment method (**Wallet**, **Online**, or **Pay on collection**), status and collection date where collected. Choose **Show items** on an order to view its ordered variants. Learner names appear when your role can view learner records; otherwise learners appear as **Learner**.
+- In **Till sales** (store managers only), filter by **Type** (**Sale** or **Return**) to review till entries with the time, line count, total (negative on a **Return**), type badge and payment badge (**Wallet** or **Cash**).
+- In **Restock suggestions** (store managers only), filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review suggestions labelled **AI suggestion — a person decides**, showing the date, suggested quantity per variant, reasons and decision status.
+
+Previously loaded records remain available offline. Editing products and variants, placing online orders, recording offline till sales and returns, and deciding on restock suggestions are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
