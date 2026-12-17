@@ -794,6 +794,17 @@ Open **Wellbeing & safeguarding** where your institution has enabled it and your
 
 Previously loaded records remain available offline. Recording behaviour points or incidents, adding counselling sessions, opening cases, adding chronology entries and deciding risk signals are not available on this screen yet.
 
+## Campus card & wallet
+
+Open **Campus card & wallet** where your institution has enabled it and your role can view wallets. Administrators see all wallets, cards and door access taps for the institution; guardians see their children's wallets and cards; learners see their own wallet and card. Each tab loads only when you open it.
+
+- In **Wallets**, filter by **Status** (**Active**, **Frozen**, or **Closed**). Each wallet shows the holder, formatted balance, status badge, and a **Low balance** badge when the balance is below the alert threshold. Learner names appear when your role can view learner records; otherwise learners appear as **Learner** and staff appear as **Staff member**.
+- Choose a wallet to view its **Spending limit** (daily and weekly limits or **No limit**, and any **Blocked categories**, or **No spending limit set** when none is on file), **Ledger** (filterable by **Entry kind**, newest first, with signed credit and debit amounts, balance after each entry, **Canteen** / **Store** / **Trip** source, and **Reverses an earlier entry** on reversals), and **Top-ups** (amount, status, payment provider and time).
+- In **Cards**, view each card's holder, masked label (**Card ending** with the last four digits only), form (**Physical** or **Virtual**), status (**Active**, **Lost**, **Blocked**, or **Expired**), and issue and expiry dates.
+- In **Access taps** (wallet managers only), filter by **Result** (**Granted** or **Denied**) to review door and turnstile taps with the card's last four digits, reader, time, result badge and denied reason when denied.
+
+Previously loaded records remain available offline. Topping up wallets, setting spending limits, blocking or reporting cards lost, posting adjustments or refunds, and recording offline taps are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

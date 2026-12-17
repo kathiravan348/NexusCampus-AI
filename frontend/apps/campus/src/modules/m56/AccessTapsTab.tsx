@@ -1,0 +1,93 @@
+import { AccessTapSchema, type AccessTap } from "@nexus/contracts";
+import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { useAccessTaps, useCampusCards } from "@nexus/services";
+import { Badge, EmptyState, Select } from "@nexus/ui-core";
+import { useMemo, useState } from "react";
+import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { card } from "./WalletsTab";
+
+type TapResult = AccessTap["result"];
+
+const RESULT_TONE: Readonly<Record<TapResult, "success" | "danger">> = {
+  granted: "success",
+  denied: "danger",
+};
+
+/** Door and turnstile access taps (M56, `m56.wallet.manage` only): card last 4 digits only. */
+export function AccessTapsTab() {
+  const t = useText();
+  const [result, setResult] = useState<TapResult | "">("");
+  const taps = useAccessTaps(result === "" ? {} : { result });
+  const cards = useCampusCards();
+
+  const last4ByCardId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const item of cards.data?.items ?? []) {
+      map.set(item.id, item.cardNumberLast4);
+    }
+    return map;
+  }, [cards.data]);
+
+  const options = [
+    { value: "", label: t("m56.filter.allResults") },
+    ...AccessTapSchema.shape.result.options.map((value) => ({
+      value,
+      label: t(`m56.tap.result.${camel(value)}`),
+    })),
+  ];
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-section-title font-semibold">{t("m56.tab.accessTaps")}</h2>
+      <div className="max-w-xs">
+        <Select
+          label={t("m56.filter.result")}
+          options={options}
+          value={result}
+          onChange={(event) => setResult(event.target.value as TapResult | "")}
+        />
+      </div>
+      {!taps.data ? (
+        <TimeQueryState query={taps} />
+      ) : taps.data.items.length === 0 ? (
+        <EmptyState title={t("common.empty")} />
+      ) : (
+        <ul aria-label={t("m56.tab.accessTaps")} className="grid gap-2 sm:grid-cols-2">
+          {taps.data.items.map((tap) => (
+            <AccessTapRow key={tap.id} tap={tap} last4={last4ByCardId.get(tap.cardId) ?? null} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function AccessTapRow({ tap, last4 }: { readonly tap: AccessTap; readonly last4: string | null }) {
+  const t = useText();
+  const { locale, timeZone } = useRuntime();
+  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+
+  return (
+    <li className={card}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-text-primary">
+          {last4 !== null ? t("m56.card.ending", { last4 }) : t("m56.tap.unknownCard")}
+        </h3>
+        <Badge tone={RESULT_TONE[tap.result]}>{t(`m56.tap.result.${camel(tap.result)}`)}</Badge>
+      </div>
+      <p className="text-body-sm text-text-secondary">
+        {t("m56.tap.reader", { reader: tap.readerId })}
+      </p>
+      <p className="text-body-sm text-text-secondary">
+        {formatDateTime(tap.at, { locale: safeLocale, timeZone })}
+      </p>
+      {tap.deniedReason !== null && (
+        <p className="text-body-sm text-text-primary">
+          {t(`m56.tap.deniedReason.${camel(tap.deniedReason)}`)}
+        </p>
+      )}
+    </li>
+  );
+}

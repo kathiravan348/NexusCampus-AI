@@ -64,6 +64,7 @@ import {
   Users,
   Video,
   Wallet,
+  WalletCards,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -733,6 +734,16 @@ export const MODULES: readonly ModuleEntry[] = [
     permission: "m72.accreditation.read",
     offlineLevel: "L1",
     load: () => import("../modules/m72/AccreditationPage"),
+  },
+  {
+    moduleId: "M56",
+    path: "campus/wallet",
+    navKey: "m56.nav.title",
+    summaryKey: "m56.nav.summary",
+    icon: WalletCards,
+    permission: "m56.wallet.read",
+    offlineLevel: "L3",
+    load: () => import("../modules/m56/WalletPage"),
   },
   {
     moduleId: "M60",

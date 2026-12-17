@@ -1,0 +1,74 @@
+import type { CampusCard } from "@nexus/contracts";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { useCampusCards } from "@nexus/services";
+import { Badge, EmptyState } from "@nexus/ui-core";
+import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { usePatientName } from "../m61/usePatientName";
+import { card } from "./WalletsTab";
+
+const FORM_TONE: Readonly<Record<CampusCard["form"], "neutral" | "info">> = {
+  physical: "neutral",
+  virtual: "info",
+};
+
+const STATUS_TONE: Readonly<
+  Record<CampusCard["status"], "success" | "warning" | "danger" | "neutral">
+> = {
+  active: "success",
+  lost: "warning",
+  blocked: "danger",
+  expired: "neutral",
+};
+
+/** Campus cards list (M56, `m56.wallet.read`): shows only the last 4 digits of each card. */
+export function CardsTab() {
+  const t = useText();
+  const cards = useCampusCards();
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-section-title font-semibold">{t("m56.tab.cards")}</h2>
+      {!cards.data ? (
+        <TimeQueryState query={cards} />
+      ) : cards.data.items.length === 0 ? (
+        <EmptyState title={t("common.empty")} />
+      ) : (
+        <ul aria-label={t("m56.tab.cards")} className="grid gap-2 sm:grid-cols-2">
+          {cards.data.items.map((item) => (
+            <CampusCardRow key={item.id} item={item} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function CampusCardRow({ item }: { readonly item: CampusCard }) {
+  const t = useText();
+  const { locale } = useRuntime();
+  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const holder = usePatientName(item.holderKind, item.holderRefId);
+
+  return (
+    <li className={card}>
+      <h3 className="font-semibold text-text-primary">{holder}</h3>
+      <p className="text-body-sm font-medium text-text-primary">
+        {t("m56.card.ending", { last4: item.cardNumberLast4 })}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Badge tone={FORM_TONE[item.form]}>{t(`m56.card.form.${camel(item.form)}`)}</Badge>
+        <Badge tone={STATUS_TONE[item.status]}>{t(`m56.card.status.${camel(item.status)}`)}</Badge>
+      </div>
+      <p className="text-body-sm text-text-secondary">
+        {t("m56.card.issuedOn", { date: formatDate(item.issuedOn, { locale: safeLocale }) })}
+      </p>
+      <p className="text-body-sm text-text-secondary">
+        {item.expiresOn !== null
+          ? t("m56.card.expiresOn", { date: formatDate(item.expiresOn, { locale: safeLocale }) })
+          : t("m56.card.noExpiry")}
+      </p>
+    </li>
+  );
+}
