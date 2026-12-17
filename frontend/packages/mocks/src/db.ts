@@ -336,6 +336,12 @@ function createDb() {
     topUps: clone(F.TOP_UPS),
     spendingLimits: clone(F.SPENDING_LIMITS),
     accessTaps: clone(F.ACCESS_TAPS),
+    menuItems: clone(F.MENU_ITEMS),
+    dailyMenus: clone(F.DAILY_MENUS),
+    mealPlans: clone(F.MEAL_PLANS),
+    preOrders: clone(F.PRE_ORDERS),
+    posSales: clone(F.POS_SALES),
+    demandForecasts: clone(F.DEMAND_FORECASTS),
   };
 }
 

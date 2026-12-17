@@ -741,6 +741,16 @@ export const queryKeys = {
       scoped(s, "m56", "wallets", walletId, "spending-limit"),
     accessTaps: (s: KeyScope, filters: unknown) => scoped(s, "m56", "access-taps", filters),
   },
+  m54: {
+    menuItems: (s: KeyScope, filters: unknown) => scoped(s, "m54", "menu-items", filters),
+    dailyMenus: (s: KeyScope, filters: unknown) => scoped(s, "m54", "daily-menus", "list", filters),
+    dailyMenu: (s: KeyScope, id: string | null) => scoped(s, "m54", "daily-menus", "detail", id),
+    mealPlans: (s: KeyScope, filters: unknown) => scoped(s, "m54", "meal-plans", filters),
+    preOrders: (s: KeyScope, filters: unknown) => scoped(s, "m54", "pre-orders", filters),
+    posSales: (s: KeyScope, filters: unknown) => scoped(s, "m54", "pos-sales", filters),
+    demandForecasts: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m54", "demand-forecasts", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>
