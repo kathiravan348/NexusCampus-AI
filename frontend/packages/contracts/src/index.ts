@@ -90,3 +90,4 @@ export * from "./hostel";
 export * from "./activities";
 export * from "./sports";
 export * from "./trips";
+export * from "./placement";
