@@ -16,7 +16,7 @@ from nexus.control.settings import CONTROL_APP_ROLE, ControlSettings
 from nexus.control.staff import DbStaffStore
 from nexus.core.vault import FakeVault
 from nexus.devtools.control_db import alembic_config
-from tests.db.conftest import create_test_database, drop_test_database
+from tests.db.conftest import create_test_database, drop_test_database, migration_lock
 
 
 @pytest.fixture(scope="module")
@@ -26,7 +26,8 @@ def control_db(postgres: None) -> Iterator[tuple[str, str]]:
     name = f"nexus_control_test_{secrets.token_hex(4)}"
     owner_url, password = create_test_database(name)
     try:
-        command.upgrade(alembic_config(owner_url, password), "head")
+        with migration_lock():
+            command.upgrade(alembic_config(owner_url, password), "head")
         engine = create_engine(owner_url)
         with engine.begin() as conn:
             seed(conn)
