@@ -1,0 +1,222 @@
+import { z } from "zod";
+import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "./common";
+
+/**
+ * M61 health centre contracts (NEX-497, D192 rule 2): clinic visits, medication orders and their append-only
+ * administration log, immunisations, structured allergies (checked by M54 meals and M66 trips) and health incidents.
+ *
+ * Every free-text field here is health data (V-2): sealed under `field_health` by the build, open only to the
+ * restricted health roles with an audited read, and never in logs, AI, exports or another learner's view. The M13
+ * `HealthFlag` stays the short summary class staff see; M61 holds the detail. No AI fields exist in this file.
+ */
+
+const at = (value: string) => Date.parse(value);
+const trimmed = (max: number) => z.string().trim().min(1).max(max);
+const issue = (ctx: z.RefinementCtx, path: string, message: string) =>
+  ctx.addIssue({ code: "custom", path: [path], message });
+const checkTimestamps = (ctx: z.RefinementCtx, v: { createdAt: string; updatedAt: string }) => {
+  if (at(v.updatedAt) < at(v.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
+};
+
+/** D126 opaque file id: no URL, no storage path. */
+const FileIdSchema = z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$/, {
+  message: "Must be an opaque file id",
+});
+
+/** Captured offline through the outbox (L2). */
+const offlineFields = { clientId: z.uuid(), deviceId: IdSchema.nullable() };
+
+export const PatientKindSchema = z.enum(["learner", "staff"]);
+export type PatientKind = z.infer<typeof PatientKindSchema>;
+
+export const ClinicOutcomeSchema = z.enum([
+  "returned_to_class",
+  "rested",
+  "sent_home",
+  "referred",
+  "hospital",
+]);
+export type ClinicOutcome = z.infer<typeof ClinicOutcomeSchema>;
+
+/** One visit to the health centre (L2). `outcome` and `leftAt` are set together when the visit closes. */
+export const ClinicVisitSchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    campusId: IdSchema,
+    patientKind: PatientKindSchema,
+    /** Role profile id of the learner or staff member. */
+    patientRefId: IdSchema,
+    arrivedAt: UtcDateTimeSchema,
+    leftAt: UtcDateTimeSchema.nullable(),
+    complaint: trimmed(300),
+    assessment: trimmed(2000).nullable(),
+    outcome: ClinicOutcomeSchema.nullable(),
+    /** Required for a learner sent home or to hospital. */
+    guardianNotifiedAt: UtcDateTimeSchema.nullable(),
+    seenByStaffProfileId: IdSchema,
+    ...offlineFields,
+    createdAt: UtcDateTimeSchema,
+    updatedAt: UtcDateTimeSchema,
+  })
+  .superRefine((visit, ctx) => {
+    if ((visit.outcome === null) !== (visit.leftAt === null)) {
+      issue(ctx, "leftAt", "outcome and leftAt are set together");
+    }
+    if (visit.leftAt !== null && at(visit.leftAt) < at(visit.arrivedAt)) {
+      issue(ctx, "leftAt", "leftAt is before arrivedAt");
+    }
+    const needsNotice =
+      visit.patientKind === "learner" &&
+      (visit.outcome === "sent_home" || visit.outcome === "hospital");
+    if (needsNotice && visit.guardianNotifiedAt === null) {
+      issue(
+        ctx,
+        "guardianNotifiedAt",
+        "A learner sent home or to hospital needs a guardian notice",
+      );
+    }
+    checkTimestamps(ctx, visit);
+  });
+export type ClinicVisit = z.infer<typeof ClinicVisitSchema>;
+
+export const MedicationRouteSchema = z.enum(["oral", "inhaled", "topical", "injection", "other"]);
+export type MedicationRoute = z.infer<typeof MedicationRouteSchema>;
+
+export const MedicationScheduleSchema = z.enum(["as_needed", "daily", "with_meals", "other"]);
+export type MedicationSchedule = z.infer<typeof MedicationScheduleSchema>;
+
+/** Medication the health centre holds and gives to a learner, with the guardian's consent file. */
+export const MedicationOrderSchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    learnerId: IdSchema,
+    name: trimmed(120),
+    dose: trimmed(60),
+    route: MedicationRouteSchema,
+    schedule: MedicationScheduleSchema,
+    instructions: trimmed(500),
+    startsOn: IsoDateSchema,
+    endsOn: IsoDateSchema.nullable(),
+    consentFileId: FileIdSchema.nullable(),
+    storedAt: trimmed(60),
+    createdByStaffProfileId: IdSchema,
+    createdAt: UtcDateTimeSchema,
+    updatedAt: UtcDateTimeSchema,
+  })
+  .superRefine((order, ctx) => {
+    if (order.endsOn !== null && order.endsOn < order.startsOn)
+      issue(ctx, "endsOn", "endsOn is before startsOn");
+    checkTimestamps(ctx, order);
+  });
+export type MedicationOrder = z.infer<typeof MedicationOrderSchema>;
+
+export const AdministrationOutcomeSchema = z.enum(["given", "refused", "missed", "not_available"]);
+export type AdministrationOutcome = z.infer<typeof AdministrationOutcomeSchema>;
+
+/** One dose given or not (L2, append-only; a correction is a new entry). */
+export const MedicationAdministrationSchema = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  orderId: IdSchema,
+  givenAt: UtcDateTimeSchema,
+  outcome: AdministrationOutcomeSchema,
+  note: trimmed(300).nullable(),
+  givenByStaffProfileId: IdSchema,
+  ...offlineFields,
+});
+export type MedicationAdministration = z.infer<typeof MedicationAdministrationSchema>;
+
+export const ImmunisationSourceSchema = z.enum(["clinic", "guardian_record", "outside_provider"]);
+export type ImmunisationSource = z.infer<typeof ImmunisationSourceSchema>;
+
+export const ImmunisationSchema = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  learnerId: IdSchema,
+  vaccine: trimmed(80),
+  doseNumber: z.int().min(1).max(10),
+  givenOn: IsoDateSchema,
+  source: ImmunisationSourceSchema,
+  evidenceFileId: FileIdSchema.nullable(),
+  recordedByStaffProfileId: IdSchema,
+  createdAt: UtcDateTimeSchema,
+});
+export type Immunisation = z.infer<typeof ImmunisationSchema>;
+
+/** The 14 EU food allergens (Regulation 1169/2011), used by M54 menus to block a meal. */
+export const AllergenTagSchema = z.enum([
+  "gluten",
+  "crustaceans",
+  "eggs",
+  "fish",
+  "peanuts",
+  "soy",
+  "milk",
+  "tree_nuts",
+  "celery",
+  "mustard",
+  "sesame",
+  "sulphites",
+  "lupin",
+  "molluscs",
+]);
+export type AllergenTag = z.infer<typeof AllergenTagSchema>;
+
+export const AllergySeveritySchema = z.enum(["mild", "moderate", "severe", "anaphylaxis"]);
+export type AllergySeverity = z.infer<typeof AllergySeveritySchema>;
+
+export const AllergySchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    learnerId: IdSchema,
+    allergen: trimmed(80),
+    allergenTags: z.array(AllergenTagSchema).max(14),
+    severity: AllergySeveritySchema,
+    reaction: trimmed(300).nullable(),
+    /** Required for anaphylaxis. */
+    emergencyPlanFileId: FileIdSchema.nullable(),
+    verifiedByStaffProfileId: IdSchema.nullable(),
+    createdAt: UtcDateTimeSchema,
+    updatedAt: UtcDateTimeSchema,
+  })
+  .superRefine((allergy, ctx) => {
+    if (new Set(allergy.allergenTags).size !== allergy.allergenTags.length) {
+      issue(ctx, "allergenTags", "Allergen tags must be unique");
+    }
+    if (allergy.severity === "anaphylaxis" && allergy.emergencyPlanFileId === null) {
+      issue(ctx, "emergencyPlanFileId", "Anaphylaxis needs an emergency plan");
+    }
+    checkTimestamps(ctx, allergy);
+  });
+export type Allergy = z.infer<typeof AllergySchema>;
+
+export const InjuryLevelSchema = z.enum(["none", "minor", "needs_treatment", "serious"]);
+export type InjuryLevel = z.infer<typeof InjuryLevelSchema>;
+
+/** A learner hurt or taken ill on campus; linked to an M85 event when it happened during one. */
+export const HealthIncidentSchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    campusId: IdSchema,
+    learnerId: IdSchema,
+    occurredAt: UtcDateTimeSchema,
+    place: trimmed(100),
+    description: trimmed(2000),
+    injury: InjuryLevelSchema,
+    emergencyEventId: IdSchema.nullable(),
+    clinicVisitId: IdSchema.nullable(),
+    /** Required unless there was no injury. */
+    guardianNotifiedAt: UtcDateTimeSchema.nullable(),
+    reportedByStaffProfileId: IdSchema,
+    createdAt: UtcDateTimeSchema,
+  })
+  .superRefine((incident, ctx) => {
+    if (incident.injury !== "none" && incident.guardianNotifiedAt === null) {
+      issue(ctx, "guardianNotifiedAt", "An injury needs a guardian notice");
+    }
+  });
+export type HealthIncident = z.infer<typeof HealthIncidentSchema>;

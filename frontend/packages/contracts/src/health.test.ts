@@ -1,0 +1,188 @@
+import { describe, expect, it } from "vitest";
+import {
+  AllergySchema,
+  ClinicVisitSchema,
+  HealthIncidentSchema,
+  ImmunisationSchema,
+  MedicationAdministrationSchema,
+  MedicationOrderSchema,
+  type Allergy,
+  type ClinicVisit,
+  type HealthIncident,
+  type Immunisation,
+  type MedicationAdministration,
+  type MedicationOrder,
+} from "./health";
+
+const openVisit: ClinicVisit = {
+  id: "cv-1",
+  tenantId: "ten-ax",
+  campusId: "cmp-1",
+  patientKind: "learner",
+  patientRefId: "rp-learner-1",
+  arrivedAt: "2026-12-18T05:00:00Z",
+  leftAt: null,
+  complaint: "Headache",
+  assessment: null,
+  outcome: null,
+  guardianNotifiedAt: null,
+  seenByStaffProfileId: "sp-nurse",
+  clientId: "3d4e5f60-7182-4c9d-8ebf-2a3b4c5d6e7f",
+  deviceId: "dev-clinic",
+  createdAt: "2026-12-18T05:00:00Z",
+  updatedAt: "2026-12-18T05:00:00Z",
+};
+
+const sentHome: ClinicVisit = {
+  ...openVisit,
+  id: "cv-2",
+  leftAt: "2026-12-18T06:10:00Z",
+  complaint: "Fever",
+  assessment: "Temperature 38.6 °C",
+  outcome: "sent_home",
+  guardianNotifiedAt: "2026-12-18T05:20:00Z",
+  updatedAt: "2026-12-18T06:10:00Z",
+};
+
+const inhaler: MedicationOrder = {
+  id: "mo-1",
+  tenantId: "ten-ax",
+  learnerId: "lrn-1",
+  name: "Salbutamol inhaler",
+  dose: "2 puffs",
+  route: "inhaled",
+  schedule: "as_needed",
+  instructions: "Before sport and when wheezing",
+  startsOn: "2026-06-01",
+  endsOn: null,
+  consentFileId: "file_consent-1.pdf",
+  storedAt: "Clinic cabinet A",
+  createdByStaffProfileId: "sp-nurse",
+  createdAt: "2026-06-01T04:00:00Z",
+  updatedAt: "2026-06-01T04:00:00Z",
+};
+
+const missedDose: MedicationAdministration = {
+  id: "ma-1",
+  tenantId: "ten-ax",
+  orderId: "mo-1",
+  givenAt: "2026-12-18T08:00:00Z",
+  outcome: "missed",
+  note: null,
+  givenByStaffProfileId: "sp-nurse",
+  clientId: "4e5f6071-8293-4dae-9fc0-3b4c5d6e7f80",
+  deviceId: null,
+};
+
+const mmr: Immunisation = {
+  id: "im-1",
+  tenantId: "ten-ax",
+  learnerId: "lrn-1",
+  vaccine: "MMR",
+  doseNumber: 2,
+  givenOn: "2021-03-10",
+  source: "guardian_record",
+  evidenceFileId: "file_card-1.jpg",
+  recordedByStaffProfileId: "sp-nurse",
+  createdAt: "2026-06-01T04:00:00Z",
+};
+
+const peanut: Allergy = {
+  id: "al-1",
+  tenantId: "ten-ax",
+  learnerId: "lrn-1",
+  allergen: "Peanut",
+  allergenTags: ["peanuts"],
+  severity: "anaphylaxis",
+  reaction: "Swelling and breathing difficulty",
+  emergencyPlanFileId: "file_plan-1.pdf",
+  verifiedByStaffProfileId: "sp-nurse",
+  createdAt: "2026-06-01T04:00:00Z",
+  updatedAt: "2026-06-01T04:00:00Z",
+};
+
+const playground: HealthIncident = {
+  id: "hi-1",
+  tenantId: "ten-ax",
+  campusId: "cmp-1",
+  learnerId: "lrn-1",
+  occurredAt: "2026-12-18T07:00:00Z",
+  place: "Playground",
+  description: "Fell from the slide, grazed knee",
+  injury: "minor",
+  emergencyEventId: null,
+  clinicVisitId: "cv-1",
+  guardianNotifiedAt: "2026-12-18T07:30:00Z",
+  reportedByStaffProfileId: "sp-3",
+  createdAt: "2026-12-18T07:10:00Z",
+};
+
+describe("health contracts accept the M61 records", () => {
+  it.each<[string, { parse: (v: unknown) => unknown }, unknown]>([
+    ["an open visit", ClinicVisitSchema, openVisit],
+    ["a sent-home visit with notice", ClinicVisitSchema, sentHome],
+    ["an inhaler order", MedicationOrderSchema, inhaler],
+    ["a missed dose", MedicationAdministrationSchema, missedDose],
+    [
+      "a given dose",
+      MedicationAdministrationSchema,
+      { ...missedDose, id: "ma-2", outcome: "given" },
+    ],
+    ["a second MMR dose", ImmunisationSchema, mmr],
+    ["a peanut anaphylaxis allergy", AllergySchema, peanut],
+    ["a minor playground incident", HealthIncidentSchema, playground],
+  ])("accepts %s", (_label, schema, value) => {
+    expect(schema.parse(value)).toEqual(value);
+  });
+});
+
+describe("health contracts reject unsafe records", () => {
+  it.each<[string, { safeParse: (v: unknown) => { success: boolean } }, Record<string, unknown>]>([
+    ["an AI summary key", ClinicVisitSchema, { ...sentHome, aiSummary: "flu" }],
+    ["outcome without leftAt", ClinicVisitSchema, { ...sentHome, leftAt: null }],
+    ["leftAt before arrival", ClinicVisitSchema, { ...sentHome, leftAt: "2026-12-18T04:00:00Z" }],
+    [
+      "a learner sent home without notice",
+      ClinicVisitSchema,
+      { ...sentHome, guardianNotifiedAt: null },
+    ],
+    ["a non-uuid clientId", ClinicVisitSchema, { ...openVisit, clientId: "local-1" }],
+    [
+      "updatedAt before createdAt",
+      ClinicVisitSchema,
+      { ...openVisit, updatedAt: "2026-12-18T04:00:00Z" },
+    ],
+    ["endsOn before startsOn", MedicationOrderSchema, { ...inhaler, endsOn: "2026-05-31" }],
+    [
+      "an unknown administration outcome",
+      MedicationAdministrationSchema,
+      { ...missedDose, outcome: "late" },
+    ],
+    ["dose 0", ImmunisationSchema, { ...mmr, doseNumber: 0 }],
+    [
+      "a duplicate allergen tag",
+      AllergySchema,
+      { ...peanut, allergenTags: ["peanuts", "peanuts"] },
+    ],
+    ["an unknown allergen tag", AllergySchema, { ...peanut, allergenTags: ["kiwi"] }],
+    ["anaphylaxis without plan", AllergySchema, { ...peanut, emergencyPlanFileId: null }],
+    [
+      "a serious incident without notice",
+      HealthIncidentSchema,
+      { ...playground, injury: "serious", guardianNotifiedAt: null },
+    ],
+  ])("rejects %s", (_label, schema, value) => {
+    expect(schema.safeParse(value).success).toBe(false);
+  });
+
+  it("accepts a staff member sent home and an uninjured incident without guardian notice", () => {
+    expect(
+      ClinicVisitSchema.safeParse({ ...sentHome, patientKind: "staff", guardianNotifiedAt: null })
+        .success,
+    ).toBe(true);
+    expect(
+      HealthIncidentSchema.safeParse({ ...playground, injury: "none", guardianNotifiedAt: null })
+        .success,
+    ).toBe(true);
+  });
+});
