@@ -324,6 +324,12 @@ function createDb() {
     medicationOrders: clone(F.MEDICATION_ORDERS),
     medicationAdministrations: clone(F.MEDICATION_ADMINISTRATIONS),
     healthIncidents: clone(F.HEALTH_INCIDENTS),
+    behaviourPoints: clone(F.BEHAVIOUR_POINTS),
+    behaviourIncidents: clone(F.BEHAVIOUR_INCIDENTS),
+    counsellingSessions: clone(F.COUNSELLING_SESSIONS),
+    safeguardingCases: clone(F.SAFEGUARDING_CASES),
+    safeguardingChronology: clone(F.SAFEGUARDING_CHRONOLOGY),
+    riskSignals: clone(F.RISK_SIGNALS),
   };
 }
 
