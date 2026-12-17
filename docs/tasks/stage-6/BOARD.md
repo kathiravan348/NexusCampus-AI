@@ -38,7 +38,7 @@
 | NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | done | Claude | 515 |
 | NEX-519 | M85 Emergency & crisis screens, read only (D197: writes split to NEX-568 / 569) | C | done | Gemini | 516, 518 |
 | NEX-520 | M61 Health centre screens, read only (restricted, sealed, no AI; D197: writes split to NEX-570 / 571) | C | done | Gemini | 517, 519 |
-| NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
+| NEX-521 | M62 Wellbeing, behaviour & safeguarding screens, read only (restricted, sealed; risk signals off by default, D199; D197: writes split to NEX-572 / 573) | C | planned | → Gemini | 552, 520 |
 | NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 553, 521 |
 | NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 554, 522 |
 | NEX-524 | M55 Campus store (offline L2) | C | draft | — | 555, 523 |
@@ -89,3 +89,5 @@
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | draft | — | 568 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | draft | — | 520 |
 | NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 files, i18n, guides (D197) | C | draft | — | 570 |
+| NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | draft | — | 521 |
+| NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | draft | — | 572 |
