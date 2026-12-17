@@ -14,7 +14,7 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: Stage 5 — build (frozen D173; plan D140, approved D141), `docs/tasks/stage-5/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139). Do not build modules of a later stage.
+**Current: Stage 6 — design (D192), `docs/tasks/stage-6/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139), Stage 5 released 2026-12-17 (D191). Do not build modules of a later stage.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
 updates and support before any school module ships to them.
 
@@ -72,6 +72,15 @@ in Tamil (D42); the Group exercises inherited/locked themes and text overrides.
 | 3. Screens | 371–385: one task per module (M47, M49, M48, M50, M51, M57, M58, M59, M89, M63, M87, M88, M90, M71, M72) with its offline level and its AI helper mocked behind M11 | Every Stage 5 screen clickable in demo mode, per persona and institution type |
 | 4. Review | 386 review build + walkthrough · 387 freeze | Frozen Stage 5 scope; build tasks planned at the freeze |
 | 5. Build, harden & release | 433–461 (D173): M57–M59 writes and controls, DB + API per module (Stage 5 access real in 439), sealed free text from the start, seed, parity, real data, harden & release; provider adapters when the Owner supplies accounts | Stage 5 released |
+
+## Stage 6 — Campus life & services (detail, D192)
+| Step | Tasks | What exists after |
+|---|---|---|
+| 1. Contracts | 495 visitors and gate (M60) · 496 emergency and crisis (M85) · 497 health centre (M61) · 498 wellbeing, behaviour and safeguarding (M62) · 499 campus card and wallet (M56) · 500 canteen and meal plans (M54) · 501 campus store (M55) · 502 transport (M52) · 503 hostel and boarding (M53) · 504 events, clubs and activities (M64) · 505 sports (M65) · 506 trips and consent (M66) · 507 placement and careers (M67) · 508 internships (M68) · 509 international and mobility (M69) · 510 alumni and fundraising (M70) | Strict shapes for every Stage 6 module, keyed to the gate and emergency records (M60, M85), restricted care records (M61, M62) and the wallet ledger (M56) |
+| 2. Data layer | 511 Stage 6 access (mock only) · 512–514 fixtures for the 5 demo tenants and the Group · 515–517 MSW handlers + services | Demo gates, drills, clinic visits, wallets, meals, routes, rooms, events, trips and placements served through MSW |
+| 3. Screens | 518–533: one task per module (M60, M85, M61, M62, M56, M54, M55, M52, M53, M64, M65, M66, M67, M68, M69, M70) with its offline level and its AI helper mocked behind M11 | Every Stage 6 screen clickable in demo mode, per persona and institution type |
+| 4. Review | 534 review build + walkthrough · 535 freeze | Frozen Stage 6 scope; build tasks planned at the freeze |
+| 5. Build, harden & release | planned at the freeze (DB + API per module, sealed health and safeguarding text from the start, L3 offline, provider adapters when the Owner supplies accounts, seed, parity, real data, release) | Stage 6 released |
 
 ## Stage 2 — Nexus Control & delivery (outline; detail at Stage 1 freeze)
 Prototype `apps/control`: accounts → plans and quotes → SaaS provisioning → billing and metering → licence files →

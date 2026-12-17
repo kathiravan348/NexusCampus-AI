@@ -9,9 +9,9 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**Stage 5 — People, finance & operations, build (frozen D173; design D140, approved D141): `docs/tasks/stage-5/BOARD.md`**
-(M47–M51, M57–M59, M63, M71, M72, M87–M90; M57–M59 writes → DB + API per module → seed → parity → real data → release,
-NEX-433 first). Stages 1 (D54), 2 (D70), 3 (D86) and 4 (D139, 2026-12-06) are released; their contracts and screens change only through a task with the Owner's OK. Full plan: `docs/PLAN.md`; modules: `docs/MODULES.md`. Never build a module from a
+**Stage 6 — Campus life & services, design (D192): `docs/tasks/stage-6/BOARD.md`**
+(M52–M56, M60–M62, M64–M70, M85; contracts → access + fixtures → MSW + services → screens → review → freeze,
+NEX-495 first). Stages 1 (D54), 2 (D70), 3 (D86), 4 (D139) and 5 (D191, 2026-12-17) are released; their contracts and screens change only through a task with the Owner's OK. Full plan: `docs/PLAN.md`; modules: `docs/MODULES.md`. Never build a module from a
 later stage.
 v1 is archived at git tag `legacy-v1`: never read or copy it.
 
