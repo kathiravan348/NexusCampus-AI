@@ -81,3 +81,4 @@ export * from "./accreditation";
 export * from "./visitors";
 export * from "./emergency";
 export * from "./health";
+export * from "./wellbeing";
