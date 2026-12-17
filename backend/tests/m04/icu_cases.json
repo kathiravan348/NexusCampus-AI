@@ -232,6 +232,18 @@
     "valid": true
   },
   {
+    "text": "+{amount} (Credit)",
+    "valid": true
+  },
+  {
+    "text": "+{amount} (क्रेडिट)",
+    "valid": true
+  },
+  {
+    "text": "+{amount} (வரவு)",
+    "valid": true
+  },
+  {
     "text": ".csv या .xlsx फ़ाइल चुनें।",
     "valid": true
   },
@@ -1160,6 +1172,10 @@
     "valid": true
   },
   {
+    "text": "Access taps",
+    "valid": true
+  },
+  {
     "text": "Access to data",
     "valid": true
   },
@@ -1621,6 +1637,10 @@
   },
   {
     "text": "All requests",
+    "valid": true
+  },
+  {
+    "text": "All results",
     "valid": true
   },
   {
@@ -2556,6 +2576,14 @@
     "valid": true
   },
   {
+    "text": "Balance after: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Balance: {amount}",
+    "valid": true
+  },
+  {
     "text": "Balanced",
     "valid": true
   },
@@ -2645,6 +2673,10 @@
   },
   {
     "text": "Blocked by a family",
+    "valid": true
+  },
+  {
+    "text": "Blocked categories",
     "valid": true
   },
   {
@@ -2888,6 +2920,14 @@
     "valid": true
   },
   {
+    "text": "Campus card & wallet",
+    "valid": true
+  },
+  {
+    "text": "Campus cards, wallet balances, ledgers and access taps.",
+    "valid": true
+  },
+  {
     "text": "Campus code",
     "valid": true
   },
@@ -3004,6 +3044,10 @@
     "valid": true
   },
   {
+    "text": "Canteen",
+    "valid": true
+  },
+  {
     "text": "Capacity",
     "valid": true
   },
@@ -3025,6 +3069,18 @@
   },
   {
     "text": "Card",
+    "valid": true
+  },
+  {
+    "text": "Card blocked",
+    "valid": true
+  },
+  {
+    "text": "Card ending {last4}",
+    "valid": true
+  },
+  {
+    "text": "Cards",
     "valid": true
   },
   {
@@ -4728,6 +4784,10 @@
     "valid": true
   },
   {
+    "text": "Daily limit: {amount}",
+    "valid": true
+  },
+  {
     "text": "Daily message limit",
     "valid": true
   },
@@ -6185,6 +6245,10 @@
   },
   {
     "text": "Entry denied",
+    "valid": true
+  },
+  {
+    "text": "Entry kind",
     "valid": true
   },
   {
@@ -8304,6 +8368,10 @@
     "valid": true
   },
   {
+    "text": "Ledger",
+    "valid": true
+  },
+  {
     "text": "Left",
     "valid": true
   },
@@ -8601,6 +8669,10 @@
   },
   {
     "text": "Low (1)",
+    "valid": true
+  },
+  {
+    "text": "Low balance",
     "valid": true
   },
   {
@@ -9932,6 +10004,10 @@
     "valid": true
   },
   {
+    "text": "No blocked categories",
+    "valid": true
+  },
+  {
     "text": "No bookings for this session.",
     "valid": true
   },
@@ -10157,6 +10233,10 @@
   },
   {
     "text": "No exams scheduled.",
+    "valid": true
+  },
+  {
+    "text": "No expiry date",
     "valid": true
   },
   {
@@ -10728,6 +10808,10 @@
     "valid": true
   },
   {
+    "text": "No spending limit set",
+    "valid": true
+  },
+  {
     "text": "No staff profiles available.",
     "valid": true
   },
@@ -10973,6 +11057,10 @@
   },
   {
     "text": "Not passed",
+    "valid": true
+  },
+  {
+    "text": "Not permitted",
     "valid": true
   },
   {
@@ -11229,6 +11317,10 @@
   },
   {
     "text": "Offline — receipt will queue as Waiting to sync until you reconnect.",
+    "valid": true
+  },
+  {
+    "text": "Offline — showing cached campus card and wallet data.",
     "valid": true
   },
   {
@@ -11545,6 +11637,10 @@
   },
   {
     "text": "Out",
+    "valid": true
+  },
+  {
+    "text": "Out of hours",
     "valid": true
   },
   {
@@ -12584,6 +12680,10 @@
     "valid": true
   },
   {
+    "text": "Provider: {provider}",
+    "valid": true
+  },
+  {
     "text": "Provision users with SCIM",
     "valid": true
   },
@@ -12669,6 +12769,10 @@
   },
   {
     "text": "Publishing needs a connection",
+    "valid": true
+  },
+  {
+    "text": "Purchase",
     "valid": true
   },
   {
@@ -12877,6 +12981,10 @@
   },
   {
     "text": "Reader",
+    "valid": true
+  },
+  {
+    "text": "Reader: {reader}",
     "valid": true
   },
   {
@@ -13776,6 +13884,10 @@
     "valid": true
   },
   {
+    "text": "Result",
+    "valid": true
+  },
+  {
     "text": "Result pending",
     "valid": true
   },
@@ -13860,7 +13972,15 @@
     "valid": true
   },
   {
+    "text": "Reversal",
+    "valid": true
+  },
+  {
     "text": "Reversed",
+    "valid": true
+  },
+  {
+    "text": "Reverses an earlier entry",
     "valid": true
   },
   {
@@ -15149,6 +15269,10 @@
   },
   {
     "text": "Spacious",
+    "valid": true
+  },
+  {
+    "text": "Spending limit",
     "valid": true
   },
   {
@@ -16884,6 +17008,14 @@
     "valid": true
   },
   {
+    "text": "Top-up",
+    "valid": true
+  },
+  {
+    "text": "Top-ups",
+    "valid": true
+  },
+  {
     "text": "Topical",
     "valid": true
   },
@@ -16993,6 +17125,14 @@
   },
   {
     "text": "Trimesters",
+    "valid": true
+  },
+  {
+    "text": "Trip",
+    "valid": true
+  },
+  {
+    "text": "Trips",
     "valid": true
   },
   {
@@ -17121,6 +17261,10 @@
   },
   {
     "text": "Units and topics linked to this subject offering will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Unknown card",
     "valid": true
   },
   {
@@ -17596,6 +17740,10 @@
     "valid": true
   },
   {
+    "text": "View campus cards, wallet balances, ledger entries, top-ups and spending limits.",
+    "valid": true
+  },
+  {
     "text": "View coursework, send answers and track submissions.",
     "valid": true
   },
@@ -17872,6 +18020,10 @@
     "valid": true
   },
   {
+    "text": "Virtual",
+    "valid": true
+  },
+  {
     "text": "Visible to requester",
     "valid": true
   },
@@ -18012,6 +18164,14 @@
     "valid": true
   },
   {
+    "text": "Wallet details",
+    "valid": true
+  },
+  {
+    "text": "Wallets",
+    "valid": true
+  },
+  {
     "text": "Warning",
     "valid": true
   },
@@ -18065,6 +18225,10 @@
   },
   {
     "text": "Weekly cover load",
+    "valid": true
+  },
+  {
+    "text": "Weekly limit: {amount}",
     "valid": true
   },
   {
@@ -20104,6 +20268,14 @@
     "valid": true
   },
   {
+    "text": "{last4} से समाप्त होने वाला कार्ड",
+    "valid": true
+  },
+  {
+    "text": "{last4} என முடியும் அட்டை",
+    "valid": true
+  },
+  {
     "text": "{learner} — {test}",
     "valid": true
   },
@@ -21144,6 +21316,14 @@
     "valid": true
   },
   {
+    "text": "अंतरण प्राप्त",
+    "valid": true
+  },
+  {
+    "text": "अंतरण प्रेषित",
+    "valid": true
+  },
+  {
     "text": "अंतरराष्ट्रीय देखें",
     "valid": true
   },
@@ -21297,6 +21477,10 @@
   },
   {
     "text": "अज्ञात उत्पाद",
+    "valid": true
+  },
+  {
+    "text": "अज्ञात कार्ड",
     "valid": true
   },
   {
@@ -21577,6 +21761,10 @@
   },
   {
     "text": "अनुमत प्रयास",
+    "valid": true
+  },
+  {
+    "text": "अनुमति नहीं है",
     "valid": true
   },
   {
@@ -22541,6 +22729,10 @@
   },
   {
     "text": "अवरुद्ध",
+    "valid": true
+  },
+  {
+    "text": "अवरुद्ध श्रेणियाँ",
     "valid": true
   },
   {
@@ -24604,6 +24796,10 @@
     "valid": true
   },
   {
+    "text": "उलटाव",
+    "valid": true
+  },
+  {
     "text": "उसी परिसर में काम करते हैं",
     "valid": true
   },
@@ -24769,6 +24965,10 @@
   },
   {
     "text": "एकत्रित होने का स्थान: {point}",
+    "valid": true
+  },
+  {
+    "text": "एक्सेस टैप",
     "valid": true
   },
   {
@@ -24957,6 +25157,10 @@
   },
   {
     "text": "ऑफ़लाइन — कनेक्शन लौटने तक रसीद सिंक होने की प्रतीक्षा में रहेगी।",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़लाइन — कैश किया गया कैंपस कार्ड और वॉलेट डेटा दिखाया जा रहा है।",
     "valid": true
   },
   {
@@ -25193,6 +25397,10 @@
   },
   {
     "text": "कम रंग कंट्रास्ट",
+    "valid": true
+  },
+  {
+    "text": "कम शेष",
     "valid": true
   },
   {
@@ -25489,6 +25697,10 @@
   },
   {
     "text": "कार्ड",
+    "valid": true
+  },
+  {
+    "text": "कार्ड अवरुद्ध",
     "valid": true
   },
   {
@@ -25872,6 +26084,10 @@
     "valid": true
   },
   {
+    "text": "कैंटीन",
+    "valid": true
+  },
+  {
     "text": "कैंटीन में बिक्री करें",
     "valid": true
   },
@@ -25885,6 +26101,18 @@
   },
   {
     "text": "कैंपस कार्ड",
+    "valid": true
+  },
+  {
+    "text": "कैंपस कार्ड और वॉलेट",
+    "valid": true
+  },
+  {
+    "text": "कैंपस कार्ड, वॉलेट शेष, खाता-बही और एक्सेस टैप।",
+    "valid": true
+  },
+  {
+    "text": "कैंपस कार्ड, वॉलेट शेष, खाता-बही प्रविष्टियाँ, टॉप-अप और खर्च सीमाएँ देखें।",
     "valid": true
   },
   {
@@ -25960,6 +26188,10 @@
     "valid": true
   },
   {
+    "text": "कोई अवरुद्ध श्रेणी नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई आने वाला सत्र नहीं।",
     "valid": true
   },
@@ -26013,6 +26245,10 @@
   },
   {
     "text": "कोई क्रमांकन प्रारूप नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई खर्च सीमा तय नहीं है",
     "valid": true
   },
   {
@@ -26293,6 +26529,10 @@
   },
   {
     "text": "कोई समय सीमा नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई समाप्ति तिथि नहीं",
     "valid": true
   },
   {
@@ -26620,6 +26860,10 @@
     "valid": true
   },
   {
+    "text": "खरीद",
+    "valid": true
+  },
+  {
     "text": "खरीद अनुभाग",
     "valid": true
   },
@@ -26676,6 +26920,10 @@
     "valid": true
   },
   {
+    "text": "खर्च सीमा",
+    "valid": true
+  },
+  {
     "text": "खर्च सीमा तय करें",
     "valid": true
   },
@@ -26697,6 +26945,10 @@
   },
   {
     "text": "खाता उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "खाता-बही",
     "valid": true
   },
   {
@@ -27600,6 +27852,10 @@
     "valid": true
   },
   {
+    "text": "जारी किया गया: {date}",
+    "valid": true
+  },
+  {
     "text": "जारी दस्तावेज़ों की सूची पर वापस जाएँ",
     "valid": true
   },
@@ -27881,6 +28137,10 @@
   },
   {
     "text": "टैब बदलना",
+    "valid": true
+  },
+  {
+    "text": "टॉप-अप",
     "valid": true
   },
   {
@@ -28657,6 +28917,10 @@
   },
   {
     "text": "दैनिक सारांश",
+    "valid": true
+  },
+  {
+    "text": "दैनिक सीमा: {amount}",
     "valid": true
   },
   {
@@ -30080,6 +30344,10 @@
     "valid": true
   },
   {
+    "text": "पिछली प्रविष्टि को उलटता है",
+    "valid": true
+  },
+  {
     "text": "पिछली बार {date} को पूरा हुआ",
     "valid": true
   },
@@ -30828,6 +31096,10 @@
     "valid": true
   },
   {
+    "text": "प्रदाता: {provider}",
+    "valid": true
+  },
+  {
     "text": "प्रदान किया गया {time}",
     "valid": true
   },
@@ -30997,6 +31269,10 @@
   },
   {
     "text": "प्रविष्टि दर्ज हो गई।",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि प्रकार",
     "valid": true
   },
   {
@@ -31644,6 +31920,10 @@
     "valid": true
   },
   {
+    "text": "फ्रीज़",
+    "valid": true
+  },
+  {
     "text": "बंडल",
     "valid": true
   },
@@ -31881,6 +32161,10 @@
   },
   {
     "text": "बाद में",
+    "valid": true
+  },
+  {
+    "text": "बाद में शेष: {amount}",
     "valid": true
   },
   {
@@ -32453,6 +32737,10 @@
   },
   {
     "text": "भोजन पहले से ऑर्डर करें",
+    "valid": true
+  },
+  {
+    "text": "भौतिक",
     "valid": true
   },
   {
@@ -33524,6 +33812,10 @@
     "valid": true
   },
   {
+    "text": "यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "यात्राएँ देखें",
     "valid": true
   },
@@ -33797,6 +34089,10 @@
   },
   {
     "text": "रिसाव",
+    "valid": true
+  },
+  {
+    "text": "रीडर: {reader}",
     "valid": true
   },
   {
@@ -34152,6 +34448,10 @@
     "valid": true
   },
   {
+    "text": "वर्चुअल",
+    "valid": true
+  },
+  {
     "text": "वर्तमान",
     "valid": true
   },
@@ -34277,6 +34577,10 @@
   },
   {
     "text": "वापस लें",
+    "valid": true
+  },
+  {
+    "text": "वापसी",
     "valid": true
   },
   {
@@ -34760,6 +35064,10 @@
     "valid": true
   },
   {
+    "text": "वॉलेट विवरण",
+    "valid": true
+  },
+  {
     "text": "व्यक्ति",
     "valid": true
   },
@@ -35237,6 +35545,10 @@
   },
   {
     "text": "शेष समय: {minutes} मिनट {seconds} सेकंड",
+    "valid": true
+  },
+  {
+    "text": "शेष: {amount}",
     "valid": true
   },
   {
@@ -36044,6 +36356,10 @@
     "valid": true
   },
   {
+    "text": "सभी परिणाम",
+    "valid": true
+  },
+  {
     "text": "सभी परिसर",
     "valid": true
   },
@@ -36120,6 +36436,10 @@
     "valid": true
   },
   {
+    "text": "समय के बाहर",
+    "valid": true
+  },
+  {
     "text": "समय क्षेत्र",
     "valid": true
   },
@@ -36141,6 +36461,10 @@
   },
   {
     "text": "समय सीमा पार",
+    "valid": true
+  },
+  {
+    "text": "समय-समाप्त",
     "valid": true
   },
   {
@@ -36780,6 +37104,10 @@
     "valid": true
   },
   {
+    "text": "साप्ताहिक सीमा: {amount}",
+    "valid": true
+  },
+  {
     "text": "सामग्री",
     "valid": true
   },
@@ -37329,6 +37657,10 @@
   },
   {
     "text": "स्टॉक स्तर",
+    "valid": true
+  },
+  {
+    "text": "स्टोर",
     "valid": true
   },
   {
@@ -37944,6 +38276,10 @@
     "valid": true
   },
   {
+    "text": "அங்காடி",
+    "valid": true
+  },
+  {
     "text": "அங்காடி விற்பவை, அதன் கூப்பன்கள், ஆர்டர்கள் மற்றும் சந்தாக்களைப் பாருங்கள். பணம் செலுத்துதல் வழங்குநரின் பக்கத்தில் நடக்கும்; அட்டை விவரங்கள் NexusCampus-ஐ ஒருபோதும் அடையாது.",
     "valid": true
   },
@@ -38129,6 +38465,14 @@
   },
   {
     "text": "அட்டை",
+    "valid": true
+  },
+  {
+    "text": "அட்டை தடுக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
+    "text": "அட்டைகள்",
     "valid": true
   },
   {
@@ -38361,6 +38705,10 @@
   },
   {
     "text": "அனுப்புவதற்கு முன் பதிலை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "அனுமதி இல்லை",
     "valid": true
   },
   {
@@ -38677,6 +39025,10 @@
   },
   {
     "text": "அறிமுகம்",
+    "valid": true
+  },
+  {
+    "text": "அறியப்படாத அட்டை",
     "valid": true
   },
   {
@@ -39033,6 +39385,10 @@
   },
   {
     "text": "ஆஃப்லைன் — இணைப்பு திரும்பும் வரை ரசீது ஒத்திசைவுக்காகக் காத்திருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "ஆஃப்லைன் — சேமிக்கப்பட்ட வளாக அட்டை மற்றும் பணப்பை தரவு காட்டப்படுகிறது.",
     "valid": true
   },
   {
@@ -41352,6 +41708,10 @@
     "valid": true
   },
   {
+    "text": "இருப்பு: {amount}",
+    "valid": true
+  },
+  {
     "text": "இருவரின் ஒப்புதலுடன் Nexus அவசர அணுகலைப் பயன்படுத்தியது, உடனே உங்களுக்குத் தெரிவித்தது.",
     "valid": true
   },
@@ -41901,6 +42261,10 @@
   },
   {
     "text": "உணவகத்தில் விற்பனை செய்",
+    "valid": true
+  },
+  {
+    "text": "உணவகம்",
     "valid": true
   },
   {
@@ -43572,6 +43936,10 @@
     "valid": true
   },
   {
+    "text": "கணக்குப் பதிவு",
+    "valid": true
+  },
+  {
     "text": "கணக்குப் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -44356,6 +44724,14 @@
     "valid": true
   },
   {
+    "text": "காலாவதி தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காலாவதி தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "காலாவதியாகாது",
     "valid": true
   },
@@ -44720,6 +45096,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்த இருப்பு",
+    "valid": true
+  },
+  {
     "text": "குறைந்த ஈடுபாடு",
     "valid": true
   },
@@ -45021,6 +45401,10 @@
   },
   {
     "text": "கொள்முதலை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "கொள்முதல்",
     "valid": true
   },
   {
@@ -46132,6 +46516,18 @@
     "valid": true
   },
   {
+    "text": "செலவு மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "செலவு வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "செலவு வரம்பு அமைக்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "செலவு வரம்பை அமை",
     "valid": true
   },
@@ -46637,6 +47033,14 @@
   },
   {
     "text": "தச்சு வேலை",
+    "valid": true
+  },
+  {
+    "text": "தடுக்கப்பட்ட பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "தடுக்கப்பட்ட பிரிவுகள் இல்லை",
     "valid": true
   },
   {
@@ -47180,6 +47584,10 @@
     "valid": true
   },
   {
+    "text": "தினசரி வரம்பு: {amount}",
+    "valid": true
+  },
+  {
     "text": "தினசரி வருகை",
     "valid": true
   },
@@ -47248,6 +47656,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பி அளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "திருப்பித் தர வேண்டிய தேதி",
     "valid": true
   },
@@ -47273,6 +47685,10 @@
   },
   {
     "text": "திரும்பப் பெறு",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெறுதல்",
     "valid": true
   },
   {
@@ -49000,6 +49416,10 @@
     "valid": true
   },
   {
+    "text": "நுழைவுத் தட்டல்கள்",
+    "valid": true
+  },
+  {
     "text": "நுழைவை மறுக்கவும்",
     "valid": true
   },
@@ -49096,6 +49516,10 @@
     "valid": true
   },
   {
+    "text": "நேரடி அட்டை",
+    "valid": true
+  },
+  {
     "text": "நேரடி மாறுபாட்டுச் சரிபார்ப்புடன் உங்கள் நிறுவனத்தின் வெளிர் மற்றும் இருண்ட நிறங்கள், எழுத்துருக்கள், இடைவெளி மற்றும் பிராண்ட் சொத்துகளைத் தனிப்பயனாக்கவும்.",
     "valid": true
   },
@@ -49105,6 +49529,10 @@
   },
   {
     "text": "நேரடிச் செய்தி",
+    "valid": true
+  },
+  {
+    "text": "நேரத்திற்கு அப்பாற்பட்டது",
     "valid": true
   },
   {
@@ -49376,6 +49804,10 @@
     "valid": true
   },
   {
+    "text": "படிப்பான்: {reader}",
+    "valid": true
+  },
+  {
     "text": "படிப்பை நிறைவு செய்தல்",
     "valid": true
   },
@@ -49464,7 +49896,15 @@
     "valid": true
   },
   {
+    "text": "பணப்பை விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "பணப்பைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பணப்பைகள்",
     "valid": true
   },
   {
@@ -49477,6 +49917,14 @@
   },
   {
     "text": "பணம்",
+    "valid": true
+  },
+  {
+    "text": "பணம் சேர்ப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணம் சேர்ப்புகள்",
     "valid": true
   },
   {
@@ -50153,6 +50601,10 @@
   },
   {
     "text": "பயணங்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "பயணங்கள்",
     "valid": true
   },
   {
@@ -50933,6 +51385,10 @@
   },
   {
     "text": "பின்செல்",
+    "valid": true
+  },
+  {
+    "text": "பின்னர் இருப்பு: {amount}",
     "valid": true
   },
   {
@@ -52636,6 +53092,10 @@
     "valid": true
   },
   {
+    "text": "முந்தைய பதிவை ரத்து செய்கிறது",
+    "valid": true
+  },
+  {
     "text": "முந்தைய பதிவைத் திருத்துகிறது",
     "valid": true
   },
@@ -52920,6 +53380,10 @@
     "valid": true
   },
   {
+    "text": "மெய்நிகர் அட்டை",
+    "valid": true
+  },
+  {
     "text": "மெல்லுடலிகள்",
     "valid": true
   },
@@ -53144,6 +53608,10 @@
     "valid": true
   },
   {
+    "text": "ரத்துப் பதிவு",
+    "valid": true
+  },
+  {
     "text": "ரீம்",
     "valid": true
   },
@@ -53349,6 +53817,10 @@
   },
   {
     "text": "வரவு",
+    "valid": true
+  },
+  {
+    "text": "வரவு மாற்றம்",
     "valid": true
   },
   {
@@ -53664,6 +54136,18 @@
     "valid": true
   },
   {
+    "text": "வளாக அட்டை மற்றும் பணப்பை",
+    "valid": true
+  },
+  {
+    "text": "வளாக அட்டைகள், பணப்பை இருப்பு, கணக்குப் பதிவுகள் மற்றும் நுழைவுத் தட்டல்கள்.",
+    "valid": true
+  },
+  {
+    "text": "வளாக அட்டைகள், பணப்பை இருப்பு, கணக்குப் பதிவுகள், பணம் சேர்ப்புகள் மற்றும் செலவு வரம்புகளைக் காண்க.",
+    "valid": true
+  },
+  {
     "text": "வளாக வசதிகளின் முன்பதிவுகளைப் பார்",
     "valid": true
   },
@@ -53908,6 +54392,10 @@
     "valid": true
   },
   {
+    "text": "வழங்குநர்: {provider}",
+    "valid": true
+  },
+  {
     "text": "வழங்குநர்கள்",
     "valid": true
   },
@@ -54065,6 +54553,10 @@
   },
   {
     "text": "வாராந்திர வகுப்பு அட்டவணைகள், அறைகள், மணி அட்டவணைகள் மற்றும் ஆசிரியர் பணிச்சுமை.",
+    "valid": true
+  },
+  {
+    "text": "வாராந்திர வரம்பு: {amount}",
     "valid": true
   },
   {
@@ -54913,6 +55405,18 @@
   },
   {
     "text": "•••• {last4}",
+    "valid": true
+  },
+  {
+    "text": "−{amount} (Debit)",
+    "valid": true
+  },
+  {
+    "text": "−{amount} (डेबिट)",
+    "valid": true
+  },
+  {
+    "text": "−{amount} (பற்று)",
     "valid": true
   }
 ]

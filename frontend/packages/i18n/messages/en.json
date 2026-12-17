@@ -22203,6 +22203,286 @@
     "message": "Set spending limits",
     "description": "Permission description: Set daily limits and blocked items for a child."
   },
+  "m56.nav.title": {
+    "message": "Campus card & wallet",
+    "description": "Navigation label and page heading for the Campus card & wallet module (M56)."
+  },
+  "m56.nav.summary": {
+    "message": "Campus cards, wallet balances, ledgers and access taps.",
+    "description": "One-line summary on the home tile for M56 Campus card & wallet."
+  },
+  "m56.page.intro": {
+    "message": "View campus cards, wallet balances, ledger entries, top-ups and spending limits.",
+    "description": "Introductory line under the M56 page heading."
+  },
+  "m56.page.offline": {
+    "message": "Offline — showing cached campus card and wallet data.",
+    "description": "Status notice shown when viewing M56 offline with cached data."
+  },
+  "m56.tab.wallets": {
+    "message": "Wallets",
+    "description": "Tab label for the wallets list in M56."
+  },
+  "m56.tab.cards": {
+    "message": "Cards",
+    "description": "Tab label for the campus cards list in M56."
+  },
+  "m56.tab.accessTaps": {
+    "message": "Access taps",
+    "description": "Tab label for the door and turnstile access taps list in M56."
+  },
+  "m56.filter.status": {
+    "message": "Status",
+    "description": "Label for the wallet status filter select in M56."
+  },
+  "m56.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Option to show wallets of any status in M56."
+  },
+  "m56.filter.kind": {
+    "message": "Entry kind",
+    "description": "Label for the wallet ledger entry kind filter in M56."
+  },
+  "m56.filter.allKinds": {
+    "message": "All kinds",
+    "description": "Option to show ledger entries of any kind in M56."
+  },
+  "m56.filter.result": {
+    "message": "Result",
+    "description": "Label for the access tap result filter in M56."
+  },
+  "m56.filter.allResults": {
+    "message": "All results",
+    "description": "Option to show access taps of any result in M56."
+  },
+  "m56.wallet.status.active": {
+    "message": "Active",
+    "description": "Wallet status badge: active."
+  },
+  "m56.wallet.status.frozen": {
+    "message": "Frozen",
+    "description": "Wallet status badge: frozen."
+  },
+  "m56.wallet.status.closed": {
+    "message": "Closed",
+    "description": "Wallet status badge: closed."
+  },
+  "m56.wallet.lowBalance": {
+    "message": "Low balance",
+    "description": "Badge shown on a wallet when its balance is below its low-balance alert threshold."
+  },
+  "m56.wallet.balance": {
+    "message": "Balance: {amount}",
+    "description": "Formatted wallet balance shown on a wallet card in M56."
+  },
+  "m56.detail.heading": {
+    "message": "Wallet details",
+    "description": "Section heading for the selected wallet detail panel in M56."
+  },
+  "m56.detail.ledger": {
+    "message": "Ledger",
+    "description": "Subsection heading for wallet ledger entries in M56."
+  },
+  "m56.detail.topUps": {
+    "message": "Top-ups",
+    "description": "Subsection heading for wallet top-ups in M56."
+  },
+  "m56.detail.spendingLimit": {
+    "message": "Spending limit",
+    "description": "Subsection heading for wallet spending limit in M56."
+  },
+  "m56.entry.kind.topUp": {
+    "message": "Top-up",
+    "description": "Wallet ledger entry kind badge: top_up."
+  },
+  "m56.entry.kind.purchase": {
+    "message": "Purchase",
+    "description": "Wallet ledger entry kind badge: purchase."
+  },
+  "m56.entry.kind.refund": {
+    "message": "Refund",
+    "description": "Wallet ledger entry kind badge: refund."
+  },
+  "m56.entry.kind.reversal": {
+    "message": "Reversal",
+    "description": "Wallet ledger entry kind badge: reversal."
+  },
+  "m56.entry.kind.adjustment": {
+    "message": "Adjustment",
+    "description": "Wallet ledger entry kind badge: adjustment."
+  },
+  "m56.entry.kind.transferIn": {
+    "message": "Transfer in",
+    "description": "Wallet ledger entry kind badge: transfer_in."
+  },
+  "m56.entry.kind.transferOut": {
+    "message": "Transfer out",
+    "description": "Wallet ledger entry kind badge: transfer_out."
+  },
+  "m56.entry.credit": {
+    "message": "+{amount} (Credit)",
+    "description": "Signed positive ledger entry amount with text label for credits."
+  },
+  "m56.entry.debit": {
+    "message": "−{amount} (Debit)",
+    "description": "Signed negative ledger entry amount with text label for debits."
+  },
+  "m56.entry.balanceAfter": {
+    "message": "Balance after: {amount}",
+    "description": "Wallet balance immediately after a ledger entry."
+  },
+  "m56.entry.source.canteen": {
+    "message": "Canteen",
+    "description": "Ledger entry source label for M54 canteen."
+  },
+  "m56.entry.source.store": {
+    "message": "Store",
+    "description": "Ledger entry source label for M55 campus store."
+  },
+  "m56.entry.source.trip": {
+    "message": "Trip",
+    "description": "Ledger entry source label for M66 trip."
+  },
+  "m56.entry.reversesEarlier": {
+    "message": "Reverses an earlier entry",
+    "description": "Note shown on a reversal ledger entry without exposing internal entry ids."
+  },
+  "m56.topUp.status.pending": {
+    "message": "Pending",
+    "description": "Top-up status badge: pending."
+  },
+  "m56.topUp.status.succeeded": {
+    "message": "Succeeded",
+    "description": "Top-up status badge: succeeded."
+  },
+  "m56.topUp.status.failed": {
+    "message": "Failed",
+    "description": "Top-up status badge: failed."
+  },
+  "m56.topUp.status.refunded": {
+    "message": "Refunded",
+    "description": "Top-up status badge: refunded."
+  },
+  "m56.topUp.provider": {
+    "message": "Provider: {provider}",
+    "description": "Payment provider name shown on a top-up row."
+  },
+  "m56.limit.daily": {
+    "message": "Daily limit: {amount}",
+    "description": "Daily spending limit line on a wallet."
+  },
+  "m56.limit.weekly": {
+    "message": "Weekly limit: {amount}",
+    "description": "Weekly spending limit line on a wallet."
+  },
+  "m56.limit.noLimit": {
+    "message": "No limit",
+    "description": "Shown when a daily or weekly spending limit is null."
+  },
+  "m56.limit.noneSet": {
+    "message": "No spending limit set",
+    "description": "Shown when the wallet has no spending limit record (404)."
+  },
+  "m56.limit.blockedCategories": {
+    "message": "Blocked categories",
+    "description": "Label above the blocked spending category badges."
+  },
+  "m56.limit.noBlocked": {
+    "message": "No blocked categories",
+    "description": "Shown when a spending limit has no blocked categories."
+  },
+  "m56.limit.category.canteen": {
+    "message": "Canteen",
+    "description": "Blocked spending category badge: canteen."
+  },
+  "m56.limit.category.store": {
+    "message": "Store",
+    "description": "Blocked spending category badge: store."
+  },
+  "m56.limit.category.trips": {
+    "message": "Trips",
+    "description": "Blocked spending category badge: trips."
+  },
+  "m56.limit.category.events": {
+    "message": "Events",
+    "description": "Blocked spending category badge: events."
+  },
+  "m56.limit.category.other": {
+    "message": "Other",
+    "description": "Blocked spending category badge: other."
+  },
+  "m56.card.ending": {
+    "message": "Card ending {last4}",
+    "description": "Masked campus card label showing only the last 4 digits."
+  },
+  "m56.card.form.physical": {
+    "message": "Physical",
+    "description": "Campus card form badge: physical."
+  },
+  "m56.card.form.virtual": {
+    "message": "Virtual",
+    "description": "Campus card form badge: virtual."
+  },
+  "m56.card.status.active": {
+    "message": "Active",
+    "description": "Campus card status badge: active."
+  },
+  "m56.card.status.lost": {
+    "message": "Lost",
+    "description": "Campus card status badge: lost."
+  },
+  "m56.card.status.blocked": {
+    "message": "Blocked",
+    "description": "Campus card status badge: blocked."
+  },
+  "m56.card.status.expired": {
+    "message": "Expired",
+    "description": "Campus card status badge: expired."
+  },
+  "m56.card.issuedOn": {
+    "message": "Issued {date}",
+    "description": "Campus card issue date line."
+  },
+  "m56.card.expiresOn": {
+    "message": "Expires {date}",
+    "description": "Campus card expiry date line."
+  },
+  "m56.card.noExpiry": {
+    "message": "No expiry date",
+    "description": "Shown when a campus card has no expiry date."
+  },
+  "m56.tap.reader": {
+    "message": "Reader: {reader}",
+    "description": "Door or turnstile reader id on an access tap row."
+  },
+  "m56.tap.unknownCard": {
+    "message": "Unknown card",
+    "description": "Fallback card label on an access tap when the card is not in the loaded list."
+  },
+  "m56.tap.result.granted": {
+    "message": "Granted",
+    "description": "Access tap result badge: granted."
+  },
+  "m56.tap.result.denied": {
+    "message": "Denied",
+    "description": "Access tap result badge: denied."
+  },
+  "m56.tap.deniedReason.cardBlocked": {
+    "message": "Card blocked",
+    "description": "Access tap denied reason: card_blocked."
+  },
+  "m56.tap.deniedReason.outOfHours": {
+    "message": "Out of hours",
+    "description": "Access tap denied reason: out_of_hours."
+  },
+  "m56.tap.deniedReason.notPermitted": {
+    "message": "Not permitted",
+    "description": "Access tap denied reason: not_permitted."
+  },
+  "m56.tap.deniedReason.unknownCard": {
+    "message": "Unknown card",
+    "description": "Access tap denied reason: unknown_card."
+  },
   "m60.permission.visitorRead": {
     "message": "View visitors",
     "description": "Permission description: View visitor passes and expected visits."
