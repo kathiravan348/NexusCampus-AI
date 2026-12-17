@@ -17,6 +17,8 @@
     "check:lint": "node scripts/time-run.ts check:lint --sequence lint lint:scripts",
     "check:typecheck": "node scripts/time-run.ts check:typecheck --sequence typecheck typecheck:scripts",
     "check:test": "node scripts/time-run.ts check:test -- vitest run",
+    "check:test:changed": "node scripts/time-run.ts check:test:changed -- vitest run",
+    "task:check": "node scripts/task-check.ts",
     "check:format": "node scripts/time-run.ts check:format -- prettier --check --cache .",
     "review:check": "node scripts/time-run.ts review:check --sequence check:format check:lint check:typecheck check:test build:all=build",
     "lint:scripts": "eslint --cache --cache-location node_modules/.cache/eslint/ scripts e2e",

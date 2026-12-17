@@ -100,7 +100,8 @@ From `in-review` the reviewer may send a task back: `changes-requested` (impleme
 - Never scan or list the whole repo. Use the maps: `docs/STRUCTURE.md`, `docs/CONTRACTS.md`, `docs/COMPONENTS.md`.
 - One task per session. Handoff and review notes ≤ 20 lines (`docs/templates/`).
 - The reviewer reads `git diff main...task/NEX-###`, not whole files. Prove work with tests and a build.
-- While working, run only the checks for the packages you touch; full `pnpm review:check` once before handing over.
+- While working, run only the checks for the packages you touch; `pnpm task:check` once before handing over (affected
+  tests only, build when needed); the full `pnpm review:check` and `backend-check` run on `main` after merge (D194).
 - Replies report only: done / changed files / open questions.
 
 ## 5. Tech stack (do not add others without a task saying so)
@@ -194,12 +195,13 @@ when over budget (`docs/TIMINGS.md` holds the budgets and measured baselines):
   per-package `test`, `pnpm review:check` (per step: format, lint, typecheck, test, build + total), `pnpm e2e`
   (NEX-021), and future `backend-check` / `pytest` print elapsed time and soft-budget warnings.
 - **New apps, packages or services** must wire into the same timing harness (no untimed start or test entrypoints).
-- **Every task handoff** records `Timings:` (from `pnpm review:check`, plus start/e2e/backend times when touched) and
+- **Every task handoff** records `Timings:` (from `pnpm task:check`, plus start/e2e/backend times when touched) and
   updates `docs/TIMINGS.md` when adding a surface, changing a budget, or exceeding a soft budget.
 
 ## 9. Definition of done (every task)
 - [ ] Acceptance checks in the task file all pass
-- [ ] `pnpm review:check` passes (format, lint, typecheck, test, build); backend: `backend-check` passes
+- [ ] `pnpm task:check` passes (format, lint, typecheck, affected tests, build when needed); backend: `backend-check`
+      passes when `backend/` changed; the full `review:check` passes on `main` after merge (D194)
 - [ ] Stories checked at 360px and desktop, light and dark, pseudo-locale and RTL
 - [ ] No hardcoded text, hex values or font names; offline level met if the task touches a module screen
 - [ ] Maps updated (`STRUCTURE`, `CONTRACTS`, `COMPONENTS`) if touched; guides per §7a or `Guides: none`
