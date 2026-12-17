@@ -87,3 +87,4 @@ export * from "./canteen";
 export * from "./shop";
 export * from "./transport";
 export * from "./hostel";
+export * from "./activities";
