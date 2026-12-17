@@ -671,6 +671,19 @@ export const queryKeys = {
     portfolioExports: (s: KeyScope, portfolioId: string | null) =>
       scoped(s, "m91", "portfolios", portfolioId, "exports"),
   },
+  m60: {
+    visitorPasses: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m60", "visitor-passes", "list", filters),
+    visitorPass: (s: KeyScope, passId: string | null) =>
+      scoped(s, "m60", "visitor-passes", "detail", passId),
+    gateLog: (s: KeyScope, filters: unknown) => scoped(s, "m60", "gate-log", "list", filters),
+    gateLogEntry: (s: KeyScope, entryId: string | null) =>
+      scoped(s, "m60", "gate-log", "detail", entryId),
+    gateRestrictions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m60", "gate-restrictions", "list", filters),
+    gateRestriction: (s: KeyScope, restrictionId: string | null) =>
+      scoped(s, "m60", "gate-restrictions", "detail", restrictionId),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>

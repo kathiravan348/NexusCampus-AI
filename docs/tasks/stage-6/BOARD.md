@@ -32,7 +32,7 @@
 | NEX-512 | Fixtures (M60): visitors & gate for the 5 demo tenants (D195: one module per task) | B | done | Claude | 511 |
 | NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | done | Claude | 512 |
 | NEX-514 | Fixtures (M61): health centre for the 5 demo tenants (D195: one module per task) | B | draft | — | 513 |
-| NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | planned | → Claude | 512 |
+| NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | done | Claude | 512 |
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | draft | — | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | draft | — | 514, 516 |
 | NEX-518 | M60 Visitors & gate (offline L3 gate log) | C | draft | — | 515 |
