@@ -40,7 +40,7 @@
 | NEX-520 | M61 Health centre screens, read only (restricted, sealed, no AI; D197: writes split to NEX-570 / 571) | C | done | Gemini | 517, 519 |
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding screens, read only (restricted, sealed; risk signals off by default, D199; D197: writes split to NEX-572 / 573) | C | done | Gemini | 552, 520 |
 | NEX-522 | M56 Campus card & wallet screens, read only (D197: writes split to NEX-574 / 575) | C | planned | → Gemini (D201) | 553, 521 |
-| NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 554, 522 |
+| NEX-523 | M54 Canteen & meal plans screens, read only (D197: writes split to NEX-576 / 577) | C | planned | → Gemini | 554, 522 |
 | NEX-524 | M55 Campus store (offline L2) | C | draft | — | 555, 523 |
 | NEX-525 | M52 Transport (offline L3 boarding scans) | C | draft | — | 556, 524 |
 | NEX-526 | M53 Hostel & boarding (offline L2 roll calls) | C | draft | — | 557, 525 |
@@ -61,7 +61,7 @@
 | NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | done | Codex | 539 |
 | NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | done | Codex | 540, 552 |
 | NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | planned | → Codex (D201) | 540 |
-| NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | draft | — | 541, 553 |
+| NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | planned | → Codex | 541, 553 |
 | NEX-542 | Fixtures (M55): campus store for the 5 demo tenants (D195: one module per task) | B | draft | — | 541 |
 | NEX-555 | MSW handlers + services (M55): campus store; wires Stage 6 access on the first (D195) | B | draft | — | 542, 554 |
 | NEX-543 | Fixtures (M52): transport for the 5 demo tenants (D195: one module per task) | B | draft | — | 542 |
@@ -93,3 +93,5 @@
 | NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | draft | — | 572 |
 | NEX-574 | M56 writes (mocks + services): top-ups (provider reference only), guardian spending limits, freeze / block / report lost, adjustments and refunds (append-only ledger), access taps (L3 outbox) (D197) | B | draft | — | 522 |
 | NEX-575 | M56 write controls in the Campus card & wallet screens (offline L3 taps), i18n, guides (D197) | C | draft | — | 574 |
+| NEX-576 | M54 writes (mocks + services): menu items and daily menus, meal plans, pre-orders (allergy check against M61 tags), offline till sales (L3 outbox, wallet entry, audited allergy override), forecast decisions (D197) | B | draft | — | 523 |
+| NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | draft | — | 576 |
