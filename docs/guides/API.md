@@ -95,4 +95,5 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | Module | Name | File |
 |---|---|---|
 | M60 | Visitors & gate | [m60.md](api/campus-life/m60.md) |
+| M61 | Health centre | [m61.md](api/campus-life/m61.md) |
 | M85 | Emergency & safety | [m85.md](api/campus-life/m85.md) |
