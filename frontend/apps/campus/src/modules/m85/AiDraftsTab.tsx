@@ -3,13 +3,20 @@ import {
   type EmergencyAiDecision,
   type EmergencyAiDraft,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useEmergencyAiDrafts } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { DraftDecision } from "./DraftDecision";
 import { card } from "./EventsTab";
 
 const DECISION_TONE: Readonly<
@@ -21,10 +28,11 @@ const DECISION_TONE: Readonly<
   rejected: "danger",
 };
 
-/** AI drill checklists and broadcast drafts (M85, read only; decision controls come with NEX-569). */
+/** AI drill checklists and broadcast drafts (M85, A-3…A-5). */
 export function AiDraftsTab() {
   const t = useText();
   const [decision, setDecision] = useState<EmergencyAiDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const drafts = useEmergencyAiDrafts(decision === "" ? {} : { decision });
 
   const options = [
@@ -38,6 +46,13 @@ export function AiDraftsTab() {
   return (
     <section className="space-y-3">
       <h2 className="text-section-title font-semibold">{t("m85.tab.drafts")}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m85.filter.decision")}
@@ -53,7 +68,7 @@ export function AiDraftsTab() {
       ) : (
         <ul aria-label={t("m85.tab.drafts")} className="space-y-2">
           {drafts.data.items.map((draft) => (
-            <AiDraftCard key={draft.id} draft={draft} />
+            <AiDraftCard key={draft.id} draft={draft} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -61,7 +76,13 @@ export function AiDraftsTab() {
   );
 }
 
-function AiDraftCard({ draft }: { readonly draft: EmergencyAiDraft }) {
+function AiDraftCard({
+  draft,
+  onNotice,
+}: {
+  readonly draft: EmergencyAiDraft;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -91,6 +112,7 @@ function AiDraftCard({ draft }: { readonly draft: EmergencyAiDraft }) {
           })}
         </p>
       )}
+      <DraftDecision draft={draft} onNotice={onNotice} />
     </li>
   );
 }

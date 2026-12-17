@@ -1,10 +1,17 @@
 import type { CrisisLogEntry } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useCrisisLog, useEmergencyEvents } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { CrisisLogForm } from "./CrisisLogForm";
 import { card, defaultEventId } from "./EventsTab";
 
 /**
@@ -14,18 +21,27 @@ import { card, defaultEventId } from "./EventsTab";
 export function CrisisLogTab() {
   const t = useText();
   const [eventId, setEventId] = useState("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const events = useEmergencyEvents();
   const eventList = events.data?.items ?? [];
   const effectiveEventId =
     eventId !== "" && eventList.some((event) => event.id === eventId)
       ? eventId
       : defaultEventId(eventList);
+  const selectedEvent = eventList.find((event) => event.id === effectiveEventId);
 
   const eventOptions = eventList.map((event) => ({ value: event.id, label: event.title }));
 
   return (
     <section className="space-y-3">
       <h2 className="text-section-title font-semibold">{t("m85.tab.crisis")}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       {!events.data ? (
         <TimeQueryState query={events} />
       ) : eventList.length === 0 ? (
@@ -40,6 +56,9 @@ export function CrisisLogTab() {
               onChange={(event) => setEventId(event.target.value)}
             />
           </div>
+          {selectedEvent && selectedEvent.status !== "cancelled" && (
+            <CrisisLogForm eventId={selectedEvent.id} onNotice={setNotice} />
+          )}
           <CrisisLogList eventId={effectiveEventId} />
         </>
       )}
