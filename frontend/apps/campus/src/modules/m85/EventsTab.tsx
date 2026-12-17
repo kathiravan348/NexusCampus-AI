@@ -6,17 +6,72 @@ import {
   type EmergencyMode,
   type EmergencyStatus,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useEmergencyBroadcasts, useEmergencyEvents } from "@nexus/services";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import {
+  ApiRequestError,
+  useEmergencyBroadcasts,
+  useEmergencyEvents,
+  useMe,
+} from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { EventActions, StartEventAction } from "./EventActions";
 
 export const card = "min-w-0 space-y-1 break-words rounded-lg border border-border-default p-3";
 
 export function defaultEventId(events: readonly EmergencyEvent[]): string {
   return events.find((event) => event.status === "active")?.id ?? events[0]?.id ?? "";
+}
+
+/** Whether the signed-in viewer holds `permission` (deny by default). */
+export function useM85Permission(permission: string): boolean {
+  const me = useMe();
+  return me.data?.permissions.includes(permission) ?? false;
+}
+
+/** Maps an M85 write error to a fixed message key; never echoes server text or user input (V-7). */
+export function m85ErrorKey(
+  error: unknown,
+  options?: { readonly allowOffline?: boolean },
+): MessageKey {
+  if (!options?.allowOffline && typeof navigator !== "undefined" && navigator.onLine === false) {
+    return "m85.action.offline";
+  }
+  if (error instanceof ApiRequestError) {
+    if (error.status === 409) return "m85.action.conflict";
+    if (error.status === 403) return "m85.action.forbidden";
+    if (error.status === 404) return "m85.action.notFound";
+    if (error.status === 422 || error.status === 400) return "m85.action.invalid";
+  }
+  return "m85.action.failed";
+}
+
+export function FormStatus({
+  online,
+  error,
+}: {
+  readonly online: boolean;
+  readonly error: MessageKey | null;
+}) {
+  const t = useText();
+  return (
+    <>
+      {!online && <p className="text-body-sm text-text-secondary">{t("m85.action.offline")}</p>}
+      {error && (
+        <p role="alert" className="text-body-sm text-danger-text">
+          {t(error)}
+        </p>
+      )}
+    </>
+  );
 }
 
 /** Emergency events and the selected event's broadcasts (M85, `m85.emergency.read`). */
@@ -25,6 +80,7 @@ export function EventsTab() {
   const [status, setStatus] = useState<EmergencyStatus | "">("");
   const [mode, setMode] = useState<EmergencyMode | "">("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const events = useEmergencyEvents({
     ...(status === "" ? {} : { status }),
     ...(mode === "" ? {} : { mode }),
@@ -53,7 +109,17 @@ export function EventsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m85.tab.events")}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m85.tab.events")}</h2>
+        <StartEventAction onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="grid max-w-xl gap-3 sm:grid-cols-2">
         <Select
           label={t("m85.filter.status")}
@@ -81,6 +147,7 @@ export function EventsTab() {
                 event={event}
                 selected={event.id === activeSelection}
                 onSelect={() => setSelectedId(event.id)}
+                onNotice={setNotice}
               />
             ))}
           </ul>
@@ -95,10 +162,12 @@ function EventCard({
   event,
   selected,
   onSelect,
+  onNotice,
 }: {
   readonly event: EmergencyEvent;
   readonly selected: boolean;
   readonly onSelect: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -137,6 +206,7 @@ function EventCard({
       {event.campusId === null && (
         <p className="text-body-sm text-text-secondary">{t("m85.event.allCampuses")}</p>
       )}
+      <EventActions event={event} onNotice={onNotice} />
     </li>
   );
 }

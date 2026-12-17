@@ -1380,11 +1380,19 @@
     "valid": true
   },
   {
+    "text": "Add crisis log entry",
+    "valid": true
+  },
+  {
     "text": "Add custom field",
     "valid": true
   },
   {
     "text": "Add enquiry",
+    "valid": true
+  },
+  {
+    "text": "Add entry",
     "valid": true
   },
   {
@@ -2148,6 +2156,10 @@
     "valid": true
   },
   {
+    "text": "Assembly point (optional)",
+    "valid": true
+  },
+  {
     "text": "Assembly point: {point}",
     "valid": true
   },
@@ -2361,6 +2373,10 @@
   },
   {
     "text": "Audience",
+    "valid": true
+  },
+  {
+    "text": "Audiences",
     "valid": true
   },
   {
@@ -2776,6 +2792,10 @@
     "valid": true
   },
   {
+    "text": "Broadcast sent",
+    "valid": true
+  },
+  {
     "text": "Broadcasts",
     "valid": true
   },
@@ -2984,6 +3004,10 @@
     "valid": true
   },
   {
+    "text": "Cancel event",
+    "valid": true
+  },
+  {
     "text": "Cancel hold",
     "valid": true
   },
@@ -3017,6 +3041,10 @@
   },
   {
     "text": "Cancel requisition",
+    "valid": true
+  },
+  {
+    "text": "Cancel this active event? Use this only if it was started by mistake.",
     "valid": true
   },
   {
@@ -3213,6 +3241,10 @@
   },
   {
     "text": "Channel",
+    "valid": true
+  },
+  {
+    "text": "Channels",
     "valid": true
   },
   {
@@ -3624,6 +3656,10 @@
     "valid": true
   },
   {
+    "text": "Choose a valid campus.",
+    "valid": true
+  },
+  {
     "text": "Choose a visitor",
     "valid": true
   },
@@ -3944,6 +3980,14 @@
     "valid": true
   },
   {
+    "text": "Collector",
+    "valid": true
+  },
+  {
+    "text": "Collector kind",
+    "valid": true
+  },
+  {
     "text": "Colour mode",
     "valid": true
   },
@@ -4085,6 +4129,10 @@
   },
   {
     "text": "Confirm issue",
+    "valid": true
+  },
+  {
+    "text": "Confirm real emergency",
     "valid": true
   },
   {
@@ -5432,11 +5480,23 @@
     "valid": true
   },
   {
+    "text": "Draft accepted",
+    "valid": true
+  },
+  {
+    "text": "Draft edited and accepted",
+    "valid": true
+  },
+  {
     "text": "Draft grant",
     "valid": true
   },
   {
     "text": "Draft lesson plans for this subject offering will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Draft rejected",
     "valid": true
   },
   {
@@ -5677,6 +5737,10 @@
   },
   {
     "text": "Edited",
+    "valid": true
+  },
+  {
+    "text": "Edited draft text",
     "valid": true
   },
   {
@@ -5932,6 +5996,10 @@
     "valid": true
   },
   {
+    "text": "Enter a broadcast message.",
+    "valid": true
+  },
+  {
     "text": "Enter a disposal date on or after the purchase date.",
     "valid": true
   },
@@ -6057,6 +6125,10 @@
   },
   {
     "text": "Enter a time from the last 7 days, not in the future.",
+    "valid": true
+  },
+  {
+    "text": "Enter a title for the event.",
     "valid": true
   },
   {
@@ -6228,6 +6300,14 @@
     "valid": true
   },
   {
+    "text": "Enter the edited draft text.",
+    "valid": true
+  },
+  {
+    "text": "Enter the log entry text.",
+    "valid": true
+  },
+  {
     "text": "Enter the movement time in {timeZone}.",
     "valid": true
   },
@@ -6316,6 +6396,10 @@
     "valid": true
   },
   {
+    "text": "Entry text",
+    "valid": true
+  },
+  {
     "text": "Entry type",
     "valid": true
   },
@@ -6393,6 +6477,18 @@
   },
   {
     "text": "Event",
+    "valid": true
+  },
+  {
+    "text": "Event cancelled",
+    "valid": true
+  },
+  {
+    "text": "Event ended",
+    "valid": true
+  },
+  {
+    "text": "Event started",
     "valid": true
   },
   {
@@ -8124,6 +8220,10 @@
     "valid": true
   },
   {
+    "text": "Keep active",
+    "valid": true
+  },
+  {
     "text": "Keep badge number under 20 characters.",
     "valid": true
   },
@@ -8708,6 +8808,10 @@
     "valid": true
   },
   {
+    "text": "Log entry added",
+    "valid": true
+  },
+  {
     "text": "Logged at: {date}",
     "valid": true
   },
@@ -9112,11 +9216,19 @@
     "valid": true
   },
   {
+    "text": "Mark recorded",
+    "valid": true
+  },
+  {
     "text": "Mark reviewed",
     "valid": true
   },
   {
     "text": "Mark sheet",
+    "valid": true
+  },
+  {
+    "text": "Mark status",
     "valid": true
   },
   {
@@ -11536,6 +11648,10 @@
     "valid": true
   },
   {
+    "text": "Only accepted or edited broadcast drafts for this event can be used.",
+    "valid": true
+  },
+  {
     "text": "Only draft or returned lesson plans can be edited.",
     "valid": true
   },
@@ -13380,6 +13496,10 @@
     "valid": true
   },
   {
+    "text": "Record release",
+    "valid": true
+  },
+  {
     "text": "Record resolution",
     "valid": true
   },
@@ -13425,6 +13545,10 @@
   },
   {
     "text": "Record type: {entity}",
+    "valid": true
+  },
+  {
+    "text": "Record who collected the learner and how staff verified them.",
     "valid": true
   },
   {
@@ -13633,6 +13757,14 @@
   },
   {
     "text": "Rejection reason: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Release a child",
+    "valid": true
+  },
+  {
+    "text": "Release recorded",
     "valid": true
   },
   {
@@ -14552,6 +14684,10 @@
     "valid": true
   },
   {
+    "text": "Save and accept",
+    "valid": true
+  },
+  {
     "text": "Save answer",
     "valid": true
   },
@@ -14892,6 +15028,18 @@
     "valid": true
   },
   {
+    "text": "Select a collector",
+    "valid": true
+  },
+  {
+    "text": "Select a learner",
+    "valid": true
+  },
+  {
+    "text": "Select a learner from the muster roll.",
+    "valid": true
+  },
+  {
     "text": "Select a program in this institution.",
     "valid": true
   },
@@ -14904,11 +15052,23 @@
     "valid": true
   },
   {
+    "text": "Select an authorised collector for this learner.",
+    "valid": true
+  },
+  {
     "text": "Select an enquiry source.",
     "valid": true
   },
   {
     "text": "Select an option",
+    "valid": true
+  },
+  {
+    "text": "Select at least one audience.",
+    "valid": true
+  },
+  {
+    "text": "Select at least one channel.",
     "valid": true
   },
   {
@@ -14988,6 +15148,10 @@
     "valid": true
   },
   {
+    "text": "Send an update to selected channels and audiences for this active event.",
+    "valid": true
+  },
+  {
     "text": "Send answer",
     "valid": true
   },
@@ -14996,7 +15160,15 @@
     "valid": true
   },
   {
+    "text": "Send broadcast",
+    "valid": true
+  },
+  {
     "text": "Send broadcasts",
+    "valid": true
+  },
+  {
+    "text": "Send emergency broadcast",
     "valid": true
   },
   {
@@ -15572,6 +15744,10 @@
     "valid": true
   },
   {
+    "text": "Start a drill or a real emergency for one campus or the whole institution.",
+    "valid": true
+  },
+  {
     "text": "Start a rollover dry run",
     "valid": true
   },
@@ -15589,6 +15765,14 @@
   },
   {
     "text": "Start dry run",
+    "valid": true
+  },
+  {
+    "text": "Start emergency event",
+    "valid": true
+  },
+  {
+    "text": "Start event",
     "valid": true
   },
   {
@@ -17000,6 +17184,10 @@
     "valid": true
   },
   {
+    "text": "This starts a real emergency. Confirm that this is not a drill.",
+    "valid": true
+  },
+  {
     "text": "This survey is closed or you have already answered it.",
     "valid": true
   },
@@ -17596,6 +17784,10 @@
     "valid": true
   },
   {
+    "text": "Use a draft",
+    "valid": true
+  },
+  {
     "text": "Use at most 100 characters for the sponsor reference.",
     "valid": true
   },
@@ -17789,6 +17981,10 @@
   },
   {
     "text": "Verification code {code}",
+    "valid": true
+  },
+  {
+    "text": "Verification method",
     "valid": true
   },
   {
@@ -18549,6 +18745,10 @@
   },
   {
     "text": "Works at the same campus",
+    "valid": true
+  },
+  {
+    "text": "Write a new message",
     "valid": true
   },
   {
@@ -23732,6 +23932,10 @@
     "valid": true
   },
   {
+    "text": "आपातकालीन घटना शुरू करें",
+    "valid": true
+  },
+  {
     "text": "आपातकालीन घटनाएँ, प्रसारण, मस्टर रोल, पुनर्मिलन और संकट अपडेट देखें।",
     "valid": true
   },
@@ -23741,6 +23945,10 @@
   },
   {
     "text": "आपातकालीन पहुँच",
+    "valid": true
+  },
+  {
+    "text": "आपातकालीन प्रसारण भेजें",
     "valid": true
   },
   {
@@ -24088,6 +24296,10 @@
     "valid": true
   },
   {
+    "text": "इंटरनेट कनेक्शन आवश्यक है",
+    "valid": true
+  },
+  {
     "text": "इंटरनेट कनेक्शन चाहिए",
     "valid": true
   },
@@ -24241,6 +24453,10 @@
   },
   {
     "text": "इस खाते के लिए कोई संस्थान कॉन्फ़िगर नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस घटना के लिए केवल स्वीकृत या संपादित प्रसारण ड्राफ़्ट ही उपयोग किए जा सकते हैं।",
     "valid": true
   },
   {
@@ -24540,6 +24756,10 @@
     "valid": true
   },
   {
+    "text": "इस शिक्षार्थी के लिए एक अधिकृत व्यक्ति चुनें।",
+    "valid": true
+  },
+  {
     "text": "इस शिक्षार्थी के लिए व्यावहारिक कार्य की कोई प्रविष्टि नहीं है।",
     "valid": true
   },
@@ -24593,6 +24813,10 @@
   },
   {
     "text": "इस संस्थान में मिलता-जुलता नाम पहले से मौजूद है।",
+    "valid": true
+  },
+  {
+    "text": "इस सक्रिय घटना के लिए चयनित चैनलों और प्राप्तकर्ताओं को अपडेट भेजें।",
     "valid": true
   },
   {
@@ -25040,6 +25264,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति दर्ज की गई",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति देखें",
     "valid": true
   },
@@ -25164,6 +25392,10 @@
     "valid": true
   },
   {
+    "text": "एक परिसर या पूरे संस्थान के लिए अभ्यास या वास्तविक आपातकाल शुरू करें।",
+    "valid": true
+  },
+  {
     "text": "एक पीरियड और एक कर्मचारी चुनें, फिर असाइनमेंट की पुष्टि करें।",
     "valid": true
   },
@@ -25177,6 +25409,10 @@
   },
   {
     "text": "एक मान्य ईमेल पता दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य परिसर चुनें।",
     "valid": true
   },
   {
@@ -25229,6 +25465,10 @@
   },
   {
     "text": "एक सलाहकार AI सलाह की समीक्षा करता है। यह कभी किसी विद्यार्थी का पंजीकरण नहीं करती।",
+    "valid": true
+  },
+  {
+    "text": "एकत्रण बिंदु (वैकल्पिक)",
     "valid": true
   },
   {
@@ -25688,7 +25928,15 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक चैनल चुनें।",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक पाठ्यक्रम विषय चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक प्राप्तकर्ता समूह चुनें।",
     "valid": true
   },
   {
@@ -26972,6 +27220,10 @@
     "valid": true
   },
   {
+    "text": "क्या इस सक्रिय घटना को रद्द करें? इसका उपयोग केवल तभी करें जब यह गलती से शुरू हुई हो।",
+    "valid": true
+  },
+  {
     "text": "क्या किया गया",
     "valid": true
   },
@@ -27556,6 +27808,30 @@
     "valid": true
   },
   {
+    "text": "घटना के लिए एक शीर्षक दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "घटना रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "घटना रद्द की गई",
+    "valid": true
+  },
+  {
+    "text": "घटना शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "घटना शुरू की गई",
+    "valid": true
+  },
+  {
+    "text": "घटना समाप्त की गई",
+    "valid": true
+  },
+  {
     "text": "घटनाएँ",
     "valid": true
   },
@@ -27713,6 +27989,10 @@
   },
   {
     "text": "चिह्नित प्रश्न: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "चिह्नित फ़ील्ड जाँचें",
     "valid": true
   },
   {
@@ -28712,6 +28992,22 @@
     "valid": true
   },
   {
+    "text": "ड्राफ़्ट अस्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट का उपयोग करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट संपादित और स्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ़्ट स्वीकार किया गया",
+    "valid": true
+  },
+  {
     "text": "ड्राफ़्ट — प्रकाशित नहीं",
     "valid": true
   },
@@ -28901,6 +29197,10 @@
   },
   {
     "text": "दर्ज करें कि नैतिकता आवेदन जमा कर दिया गया है। यह ऐप कुछ नहीं भेजता।",
+    "valid": true
+  },
+  {
+    "text": "दर्ज करें कि शिक्षार्थी को किसने लिया और स्टाफ ने उनकी पुष्टि कैसे की।",
     "valid": true
   },
   {
@@ -29341,6 +29641,10 @@
   },
   {
     "text": "नया पाठ",
+    "valid": true
+  },
+  {
+    "text": "नया संदेश लिखें",
     "valid": true
   },
   {
@@ -31560,6 +31864,10 @@
     "valid": true
   },
   {
+    "text": "प्रविष्टि जोड़ें",
+    "valid": true
+  },
+  {
     "text": "प्रविष्टि दर्ज करें",
     "valid": true
   },
@@ -31577,6 +31885,10 @@
   },
   {
     "text": "प्रविष्टि प्रकार",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि विवरण",
     "valid": true
   },
   {
@@ -31712,11 +32024,19 @@
     "valid": true
   },
   {
+    "text": "प्रसारण भेजा गया",
+    "valid": true
+  },
+  {
     "text": "प्रसारण भेजें",
     "valid": true
   },
   {
     "text": "प्रसारण संदेश",
+    "valid": true
+  },
+  {
+    "text": "प्रसारण संदेश दर्ज करें।",
     "valid": true
   },
   {
@@ -32329,6 +32649,10 @@
   },
   {
     "text": "बच्चे के पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "बच्चे को सौंपें",
     "valid": true
   },
   {
@@ -33160,6 +33484,10 @@
     "valid": true
   },
   {
+    "text": "मस्टर रोल से एक शिक्षार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "माँगी गई राशि",
     "valid": true
   },
@@ -33805,6 +34133,10 @@
   },
   {
     "text": "यह उधार बदल गया है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह एक वास्तविक आपातकाल शुरू करेगा। पुष्टि करें कि यह अभ्यास नहीं है।",
     "valid": true
   },
   {
@@ -34716,6 +35048,14 @@
     "valid": true
   },
   {
+    "text": "लेने वाला व्यक्ति",
+    "valid": true
+  },
+  {
+    "text": "लेने वाले का प्रकार",
+    "valid": true
+  },
+  {
     "text": "लेबल ({locale})",
     "valid": true
   },
@@ -34733,6 +35073,14 @@
   },
   {
     "text": "लॉकडाउन",
+    "valid": true
+  },
+  {
+    "text": "लॉग प्रविष्टि जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "लॉग प्रविष्टि विवरण दर्ज करें।",
     "valid": true
   },
   {
@@ -34945,6 +35293,10 @@
   },
   {
     "text": "वास्तविक",
+    "valid": true
+  },
+  {
+    "text": "वास्तविक आपातकाल की पुष्टि करें",
     "valid": true
   },
   {
@@ -35433,6 +35785,10 @@
   },
   {
     "text": "व्यक्ति का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "व्यक्ति चुनें",
     "valid": true
   },
   {
@@ -36032,6 +36388,10 @@
     "valid": true
   },
   {
+    "text": "संकट लॉग प्रविष्टि जोड़ें",
+    "valid": true
+  },
+  {
     "text": "संकेत खारिज करें",
     "valid": true
   },
@@ -36241,6 +36601,14 @@
   },
   {
     "text": "संपादित किया गया",
+    "valid": true
+  },
+  {
+    "text": "संपादित ड्राफ़्ट पाठ",
+    "valid": true
+  },
+  {
+    "text": "संपादित ड्राफ़्ट पाठ दर्ज करें।",
     "valid": true
   },
   {
@@ -36484,6 +36852,10 @@
     "valid": true
   },
   {
+    "text": "सक्रिय रखें",
+    "valid": true
+  },
+  {
     "text": "सक्रिय शिक्षार्थी",
     "valid": true
   },
@@ -36525,6 +36897,10 @@
   },
   {
     "text": "सत्यापन पूरा हुआ।",
+    "valid": true
+  },
+  {
+    "text": "सत्यापन विधि",
     "valid": true
   },
   {
@@ -36925,6 +37301,10 @@
   },
   {
     "text": "समाप्त {time}",
+    "valid": true
+  },
+  {
+    "text": "समाप्त करें",
     "valid": true
   },
   {
@@ -37357,6 +37737,10 @@
   },
   {
     "text": "सहेजें",
+    "valid": true
+  },
+  {
+    "text": "सहेजें और स्वीकार करें",
     "valid": true
   },
   {
@@ -37936,6 +38320,14 @@
     "valid": true
   },
   {
+    "text": "सौंपना दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "सौंपना दर्ज किया गया",
+    "valid": true
+  },
+  {
     "text": "सौंपा गया",
     "valid": true
   },
@@ -38165,6 +38557,10 @@
   },
   {
     "text": "स्थिति के अनुसार फ़िल्टर करें",
+    "valid": true
+  },
+  {
+    "text": "स्थिति चिह्नित करें",
     "valid": true
   },
   {
@@ -39468,6 +39864,10 @@
     "valid": true
   },
   {
+    "text": "அறிவிப்பு அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அறிவிப்பு வார்ப்புருக்களை நிர்வகி",
     "valid": true
   },
@@ -39504,7 +39904,15 @@
     "valid": true
   },
   {
+    "text": "அறிவிப்புச் செய்தியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "அறிவிப்புப் பகுதிகள்",
+    "valid": true
+  },
+  {
+    "text": "அறிவிப்பை அனுப்பு",
     "valid": true
   },
   {
@@ -39688,6 +40096,14 @@
     "valid": true
   },
   {
+    "text": "அழைத்துச் செல்பவர்",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்பவர் வகை",
+    "valid": true
+  },
+  {
     "text": "அழைத்துச் செல்ல அனுமதி",
     "valid": true
   },
@@ -39720,11 +40136,19 @@
     "valid": true
   },
   {
+    "text": "அவசர அறிவிப்பை அனுப்பு",
+    "valid": true
+  },
+  {
     "text": "அவசர நிகழ்வுகள், அறிவிப்புகள், கூடுமிட வருகை, ஒப்படைப்புகள் மற்றும் நெருக்கடி பதிவுகளைப் பார்க்கவும்.",
     "valid": true
   },
   {
     "text": "அவசர நிகழ்வுகள், பொது அறிவிப்புகள், கூடுமிட எண்ணிக்கை மற்றும் நெருக்கடி பதிவுகள்.",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிகழ்வைத் தொடங்கு",
     "valid": true
   },
   {
@@ -40480,6 +40904,10 @@
     "valid": true
   },
   {
+    "text": "இது உண்மையான அவசரநிலையைத் தொடங்கும். இது பயிற்சி அல்ல என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "இது நீங்கள் இப்போது பயன்படுத்தும் சாதனம். நீங்கள் வெளியேற்றப்படுவீர்கள், அதன் தரவு நீக்கப்படும்.",
     "valid": true
   },
@@ -40776,6 +41204,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிகழ்விற்கு ஏற்கப்பட்ட அல்லது திருத்தப்பட்ட அறிவிப்பு வரைவுகளை மட்டுமே பயன்படுத்த முடியும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிதியுதவிப் பதிவு இப்போது கிடைக்கவில்லை.",
     "valid": true
   },
@@ -40865,6 +41297,10 @@
   },
   {
     "text": "இந்த மதிப்பெண்ணை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாணவருக்கு அங்கீகரிக்கப்பட்ட நபரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -41236,6 +41672,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — ஆன்லைனில் வந்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
     "valid": true
   },
@@ -41285,6 +41725,14 @@
   },
   {
     "text": "இந்தச் சாவிக்கு இன்னும் மேலெழுதல் மாற்றங்கள் பதிவாகவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் செயலில் உள்ள நிகழ்விற்காகத் தேர்ந்தெடுத்த வழிகள் மற்றும் குழுக்களுக்கு அறிவிப்பை அனுப்பவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் செயலில் உள்ள நிகழ்வை ரத்து செய்யவா? தவறுதலாகத் தொடங்கியிருந்தால் மட்டுமே இதைப் பயன்படுத்தவும்.",
     "valid": true
   },
   {
@@ -42740,6 +43188,10 @@
     "valid": true
   },
   {
+    "text": "உண்மையான அவசரநிலையை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "உதவித் தொழில்நுட்பம்",
     "valid": true
   },
@@ -43532,6 +43984,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கனவே மாறிவிட்டது — புதுப்பிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஏற்கனவே மாற்றப்பட்டது — புதுப்பிக்கவும்",
     "valid": true
   },
@@ -43740,11 +44196,19 @@
     "valid": true
   },
   {
+    "text": "ஒப்படைப்பு பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஒப்படைப்புகளுக்குத் திரும்பவும்",
     "valid": true
   },
   {
     "text": "ஒப்படைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்பைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -43905,6 +44369,10 @@
   },
   {
     "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு வளாகம் அல்லது முழு நிறுவனத்திற்கும் பயிற்சி அல்லது உண்மையான அவசரநிலையைத் தொடங்கவும்.",
     "valid": true
   },
   {
@@ -45440,6 +45908,10 @@
     "valid": true
   },
   {
+    "text": "குறிப்பிட்ட புலங்களைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறிப்பிட்ட வளாகம் இல்லை",
     "valid": true
   },
@@ -45580,6 +46052,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு குழுவையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு திறந்த பட்டியலையாவது தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -45589,6 +46065,10 @@
   },
   {
     "text": "குறைந்தது ஒரு பாடத்திட்ட தலைப்பையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு வழியையாவது தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -45636,6 +46116,10 @@
     "valid": true
   },
   {
+    "text": "குழந்தையை ஒப்படை",
+    "valid": true
+  },
+  {
     "text": "குழாய் அமைப்பு",
     "valid": true
   },
@@ -45653,6 +46137,10 @@
   },
   {
     "text": "குழு, கூட்டத் தலைப்பு, நிகழ்ச்சி நிரல் ஆகியவற்றை உள்ளிடுங்கள். கூட்டம் தொடங்கிய பிறகு 12 மணிநேரத்துக்குள் முடிய வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "குழுக்கள்",
     "valid": true
   },
   {
@@ -45705,6 +46193,14 @@
   },
   {
     "text": "கூடுமிட வருகை எடு",
+    "valid": true
+  },
+  {
+    "text": "கூடுமிடப் பட்டியலில் இருந்து ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கூடுமிடம் (விருப்பத்திற்குரியது)",
     "valid": true
   },
   {
@@ -46372,6 +46868,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்ப்பு முறை",
+    "valid": true
+  },
+  {
     "text": "சரிபார்ப்புக் குறியீடு",
     "valid": true
   },
@@ -46425,6 +46925,10 @@
   },
   {
     "text": "சரியான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "சரியான வளாகத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -46840,6 +47344,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் வைத்திரு",
+    "valid": true
+  },
+  {
     "text": "செயல்",
     "valid": true
   },
@@ -47173,6 +47681,10 @@
   },
   {
     "text": "சேமிக்கும் வரை இந்த முன்னோட்டத்துக்கு மட்டுமே பொருந்தும்.",
+    "valid": true
+  },
+  {
+    "text": "சேமித்து ஏற்கவும்",
     "valid": true
   },
   {
@@ -48089,6 +48601,14 @@
   },
   {
     "text": "திருத்தப் பதிவைச் சேர்க்கும்; முந்தைய பதிவு பதிவேட்டில் இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "திருத்தப்பட்ட வரைவு உரை",
+    "valid": true
+  },
+  {
+    "text": "திருத்தப்பட்ட வரைவு உரையை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -49060,6 +49580,10 @@
     "valid": true
   },
   {
+    "text": "நபரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "நபர்",
     "valid": true
   },
@@ -49176,7 +49700,23 @@
     "valid": true
   },
   {
+    "text": "நிகழ்விற்கு ஒரு தலைப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு தொடங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு முடிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு ரத்து செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -49193,6 +49733,14 @@
   },
   {
     "text": "நிகழ்வுக்குப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைத் தொடங்கு",
     "valid": true
   },
   {
@@ -49672,6 +50220,10 @@
     "valid": true
   },
   {
+    "text": "நிலை பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நிலை மாறியுள்ளது. தற்போதைய நிலையைக் காண இந்த உரையாடலை மூடவும்.",
     "valid": true
   },
@@ -49725,6 +50277,10 @@
   },
   {
     "text": "நிலையை மாற்றுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிலையைக் குறி",
     "valid": true
   },
   {
@@ -49937,6 +50493,10 @@
   },
   {
     "text": "நெருக்கடிப் பதிவு",
+    "valid": true
+  },
+  {
+    "text": "நெருக்கடிப் பதிவு சேர்க்கவும்",
     "valid": true
   },
   {
@@ -50916,6 +51476,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்கிறது…",
     "valid": true
   },
@@ -50952,6 +51516,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பதிவு சேர்க்கப்பட்டது.",
     "valid": true
   },
@@ -50981,6 +51549,14 @@
   },
   {
     "text": "பதிவு விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பதிவு விவரத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பதிவு விவரம்",
     "valid": true
   },
   {
@@ -52048,6 +52624,10 @@
     "valid": true
   },
   {
+    "text": "புதிய செய்தியை எழுது",
+    "valid": true
+  },
+  {
     "text": "புதிய தனிப்பயன் பங்கு",
     "valid": true
   },
@@ -52900,6 +53480,10 @@
     "valid": true
   },
   {
+    "text": "மாணவரை யார் அழைத்துச் சென்றார் மற்றும் பணியாளர்கள் எவ்வாறு உறுதிப்படுத்தினர் என்பதைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -53329,6 +53913,10 @@
   },
   {
     "text": "முடக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முடி",
     "valid": true
   },
   {
@@ -54576,6 +55164,18 @@
     "valid": true
   },
   {
+    "text": "வரைவு ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வரைவு திருத்தப்பட்டு ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வரைவு நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வரைவு நிலையில்",
     "valid": true
   },
@@ -54625,6 +55225,10 @@
   },
   {
     "text": "வரைவைத் தொடங்க திட்டம், கற்பவர் மற்றும் கல்வியாண்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வரைவைப் பயன்படுத்து",
     "valid": true
   },
   {
@@ -54925,6 +55529,10 @@
   },
   {
     "text": "வழி",
+    "valid": true
+  },
+  {
+    "text": "வழிகள்",
     "valid": true
   },
   {

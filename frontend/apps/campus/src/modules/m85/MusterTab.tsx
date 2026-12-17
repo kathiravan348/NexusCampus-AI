@@ -5,14 +5,26 @@ import {
   type MusterPersonKind,
   type MusterStatus,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useEmergencyEvents, useMusterEntries, useVisitorPasses } from "@nexus/services";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import {
+  useEmergencyEvents,
+  useMusterEntries,
+  useRecordMusterEntry,
+  useVisitorPasses,
+} from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, defaultEventId } from "./EventsTab";
+import { MusterMarkForm, type MusterRecordMutation } from "./MusterMarkForm";
 
 const EMPTY_NAMES = new Map<string, string>();
 
@@ -34,12 +46,16 @@ export function MusterTab({ canReadVisitors }: { readonly canReadVisitors: boole
   const t = useText();
   const [eventId, setEventId] = useState("");
   const [personKind, setPersonKind] = useState<MusterPersonKind | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const events = useEmergencyEvents();
+  const record = useRecordMusterEntry();
   const eventList = events.data?.items ?? [];
   const effectiveEventId =
     eventId !== "" && eventList.some((event) => event.id === eventId)
       ? eventId
       : defaultEventId(eventList);
+  const selectedEvent = eventList.find((event) => event.id === effectiveEventId);
+  const canMark = selectedEvent?.status === "active";
 
   const eventOptions = eventList.map((event) => ({ value: event.id, label: event.title }));
   const kindOptions = [
@@ -53,6 +69,13 @@ export function MusterTab({ canReadVisitors }: { readonly canReadVisitors: boole
   return (
     <section className="space-y-3">
       <h2 className="text-section-title font-semibold">{t("m85.tab.muster")}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       {!events.data ? (
         <TimeQueryState query={events} />
       ) : eventList.length === 0 ? (
@@ -74,12 +97,21 @@ export function MusterTab({ canReadVisitors }: { readonly canReadVisitors: boole
             />
           </div>
           {canReadVisitors ? (
-            <MusterWithVisitors eventId={effectiveEventId} personKind={personKind} />
+            <MusterWithVisitors
+              eventId={effectiveEventId}
+              personKind={personKind}
+              canMark={canMark}
+              record={record}
+              onNotice={setNotice}
+            />
           ) : (
             <MusterRollList
               eventId={effectiveEventId}
               personKind={personKind}
               visitorNames={EMPTY_NAMES}
+              canMark={canMark}
+              record={record}
+              onNotice={setNotice}
             />
           )}
         </>
@@ -91,23 +123,44 @@ export function MusterTab({ canReadVisitors }: { readonly canReadVisitors: boole
 function MusterWithVisitors({
   eventId,
   personKind,
+  canMark,
+  record,
+  onNotice,
 }: {
   readonly eventId: string;
   readonly personKind: MusterPersonKind | "";
+  readonly canMark: boolean;
+  readonly record: MusterRecordMutation;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const passes = useVisitorPasses();
   const visitorNames = new Map(passes.data?.items.map((pass) => [pass.id, pass.visitorName]));
-  return <MusterRollList eventId={eventId} personKind={personKind} visitorNames={visitorNames} />;
+  return (
+    <MusterRollList
+      eventId={eventId}
+      personKind={personKind}
+      visitorNames={visitorNames}
+      canMark={canMark}
+      record={record}
+      onNotice={onNotice}
+    />
+  );
 }
 
 function MusterRollList({
   eventId,
   personKind,
   visitorNames,
+  canMark,
+  record,
+  onNotice,
 }: {
   readonly eventId: string;
   readonly personKind: MusterPersonKind | "";
   readonly visitorNames: ReadonlyMap<string, string>;
+  readonly canMark: boolean;
+  readonly record: MusterRecordMutation;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const entries = useMusterEntries({
@@ -144,6 +197,9 @@ function MusterRollList({
             visitorName={
               entry.personKind === "visitor" ? visitorNames.get(entry.personRefId) : undefined
             }
+            canMark={canMark}
+            record={record}
+            onNotice={onNotice}
           />
         ))}
       </ul>
@@ -154,9 +210,15 @@ function MusterRollList({
 function MusterRow({
   entry,
   visitorName,
+  canMark,
+  record,
+  onNotice,
 }: {
   readonly entry: MusterEntry;
   readonly visitorName: string | undefined;
+  readonly canMark: boolean;
+  readonly record: MusterRecordMutation;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -185,6 +247,7 @@ function MusterRow({
       {entry.deviceId === null && (
         <p className="text-body-sm text-text-secondary">{t("m85.desk")}</p>
       )}
+      {canMark && <MusterMarkForm entry={entry} record={record} onNotice={onNotice} />}
     </li>
   );
 }

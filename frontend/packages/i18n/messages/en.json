@@ -24502,5 +24502,305 @@
   "m85.draft.decidedAt": {
     "message": "Decided {time}",
     "description": "Timestamp showing when a staff member decided on an AI draft."
+  },
+  "m85.action.saving": {
+    "message": "Saving…",
+    "description": "Button label shown while an emergency write request is in progress."
+  },
+  "m85.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown when an online-only emergency action is disabled offline."
+  },
+  "m85.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error message when an emergency record has already changed on the server (409)."
+  },
+  "m85.action.forbidden": {
+    "message": "No access",
+    "description": "Error message when the viewer does not have permission for an emergency action (403)."
+  },
+  "m85.action.notFound": {
+    "message": "Record not found",
+    "description": "Error message when the target emergency record was not found (404)."
+  },
+  "m85.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Generic validation error message for an emergency form (400/422)."
+  },
+  "m85.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Fallback error message when an emergency write fails unexpectedly."
+  },
+  "m85.offline.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice when an L3 muster mark or release is queued offline."
+  },
+  "m85.event.start.open": {
+    "message": "Start event",
+    "description": "Button label that opens the dialog to start an emergency event."
+  },
+  "m85.event.start.title": {
+    "message": "Start emergency event",
+    "description": "Dialog heading for starting a new emergency drill or real event."
+  },
+  "m85.event.start.description": {
+    "message": "Start a drill or a real emergency for one campus or the whole institution.",
+    "description": "Dialog description for starting an emergency event."
+  },
+  "m85.event.start.scope": {
+    "message": "Campus",
+    "description": "Label for the campus scope select in the start emergency dialog."
+  },
+  "m85.event.start.kind": {
+    "message": "Kind",
+    "description": "Label for the emergency kind select in the start emergency dialog."
+  },
+  "m85.event.start.mode": {
+    "message": "Mode",
+    "description": "Label for the drill or real mode select in the start emergency dialog."
+  },
+  "m85.event.start.eventTitle": {
+    "message": "Title",
+    "description": "Label for the emergency event title input."
+  },
+  "m85.event.start.titleRequired": {
+    "message": "Enter a title for the event.",
+    "description": "Validation error when the emergency event title is empty."
+  },
+  "m85.event.start.campusInvalid": {
+    "message": "Choose a valid campus.",
+    "description": "Validation error when the selected campus is invalid."
+  },
+  "m85.event.start.submit": {
+    "message": "Start event",
+    "description": "Submit button label in the start emergency event dialog."
+  },
+  "m85.event.start.realConfirm": {
+    "message": "This starts a real emergency. Confirm that this is not a drill.",
+    "description": "Second confirmation warning before starting a real emergency event."
+  },
+  "m85.event.start.realConfirmSubmit": {
+    "message": "Confirm real emergency",
+    "description": "Submit button label confirming a real emergency start."
+  },
+  "m85.event.start.back": {
+    "message": "Back",
+    "description": "Button to return from real emergency confirmation to editing fields."
+  },
+  "m85.event.started": {
+    "message": "Event started",
+    "description": "Generic status notice after starting an emergency event."
+  },
+  "m85.event.end.open": {
+    "message": "End",
+    "description": "Button label on an active emergency event card to end the event."
+  },
+  "m85.event.ended": {
+    "message": "Event ended",
+    "description": "Generic status notice after ending an emergency event."
+  },
+  "m85.event.cancel.open": {
+    "message": "Cancel",
+    "description": "Button label on an active emergency event card to cancel the event."
+  },
+  "m85.event.cancel.title": {
+    "message": "Cancel event",
+    "description": "Dialog heading for confirming cancellation of an active emergency event."
+  },
+  "m85.event.cancel.confirm": {
+    "message": "Cancel this active event? Use this only if it was started by mistake.",
+    "description": "Confirmation message in the cancel emergency event dialog."
+  },
+  "m85.event.cancel.keep": {
+    "message": "Keep active",
+    "description": "Secondary button in the cancel emergency event dialog to keep the event active."
+  },
+  "m85.event.cancel.submit": {
+    "message": "Cancel event",
+    "description": "Danger confirm button in the cancel emergency event dialog."
+  },
+  "m85.event.cancelled": {
+    "message": "Event cancelled",
+    "description": "Generic status notice after cancelling an emergency event."
+  },
+  "m85.broadcast.send.open": {
+    "message": "Send broadcast",
+    "description": "Button label on an active event card to open the send broadcast dialog."
+  },
+  "m85.broadcast.send.title": {
+    "message": "Send emergency broadcast",
+    "description": "Dialog heading for sending an emergency broadcast."
+  },
+  "m85.broadcast.send.description": {
+    "message": "Send an update to selected channels and audiences for this active event.",
+    "description": "Dialog description for sending an emergency broadcast."
+  },
+  "m85.broadcast.send.useDraft": {
+    "message": "Use a draft",
+    "description": "Label for the approved AI broadcast draft selector."
+  },
+  "m85.broadcast.send.noDraft": {
+    "message": "Write a new message",
+    "description": "Option in the draft selector to write a custom broadcast message instead of using an AI draft."
+  },
+  "m85.broadcast.send.channels": {
+    "message": "Channels",
+    "description": "Legend for the broadcast delivery channel checkboxes."
+  },
+  "m85.broadcast.send.channelsRequired": {
+    "message": "Select at least one channel.",
+    "description": "Validation error when no broadcast channel is selected."
+  },
+  "m85.broadcast.send.audiences": {
+    "message": "Audiences",
+    "description": "Legend for the broadcast audience checkboxes."
+  },
+  "m85.broadcast.send.audiencesRequired": {
+    "message": "Select at least one audience.",
+    "description": "Validation error when no broadcast audience is selected."
+  },
+  "m85.broadcast.send.message": {
+    "message": "Message",
+    "description": "Label for the broadcast message textarea."
+  },
+  "m85.broadcast.send.messageRequired": {
+    "message": "Enter a broadcast message.",
+    "description": "Validation error when the broadcast message is empty."
+  },
+  "m85.broadcast.send.draftInvalid": {
+    "message": "Only accepted or edited broadcast drafts for this event can be used.",
+    "description": "Validation error when a selected AI draft cannot be used for this broadcast."
+  },
+  "m85.broadcast.send.submit": {
+    "message": "Send broadcast",
+    "description": "Submit button label in the send broadcast dialog."
+  },
+  "m85.broadcast.sent": {
+    "message": "Broadcast sent",
+    "description": "Generic status notice after sending an emergency broadcast."
+  },
+  "m85.crisis.add.heading": {
+    "message": "Add crisis log entry",
+    "description": "Heading above the append-only crisis log entry form."
+  },
+  "m85.crisis.add.kind": {
+    "message": "Entry kind",
+    "description": "Label for the crisis log entry kind select."
+  },
+  "m85.crisis.add.text": {
+    "message": "Entry text",
+    "description": "Label for the crisis log entry textarea."
+  },
+  "m85.crisis.add.textRequired": {
+    "message": "Enter the log entry text.",
+    "description": "Validation error when the crisis log entry text is empty."
+  },
+  "m85.crisis.add.submit": {
+    "message": "Add entry",
+    "description": "Submit button label for adding a crisis log entry."
+  },
+  "m85.crisis.added": {
+    "message": "Log entry added",
+    "description": "Generic status notice after adding a crisis log entry."
+  },
+  "m85.draft.accept": {
+    "message": "Accept",
+    "description": "Button label to accept a pending AI emergency draft as written."
+  },
+  "m85.draft.edit": {
+    "message": "Edit",
+    "description": "Button label to open the editor for a pending AI emergency draft."
+  },
+  "m85.draft.reject": {
+    "message": "Reject",
+    "description": "Button label to reject a pending AI emergency draft."
+  },
+  "m85.draft.editText": {
+    "message": "Edited draft text",
+    "description": "Label for the textarea when editing a pending AI emergency draft."
+  },
+  "m85.draft.editRequired": {
+    "message": "Enter the edited draft text.",
+    "description": "Validation error when the edited AI draft text is empty."
+  },
+  "m85.draft.saveEdit": {
+    "message": "Save and accept",
+    "description": "Submit button label when saving an edited AI emergency draft."
+  },
+  "m85.draft.accepted": {
+    "message": "Draft accepted",
+    "description": "Generic status notice after accepting an AI emergency draft."
+  },
+  "m85.draft.edited": {
+    "message": "Draft edited and accepted",
+    "description": "Generic status notice after editing and accepting an AI emergency draft."
+  },
+  "m85.draft.rejected": {
+    "message": "Draft rejected",
+    "description": "Generic status notice after rejecting an AI emergency draft."
+  },
+  "m85.muster.mark.assemblyPoint": {
+    "message": "Assembly point (optional)",
+    "description": "Label for the optional assembly point input on a muster roll row."
+  },
+  "m85.muster.mark.statuses": {
+    "message": "Mark status",
+    "description": "Accessible group label for the muster status buttons on a person row."
+  },
+  "m85.muster.recorded": {
+    "message": "Mark recorded",
+    "description": "Generic status notice when a muster mark is saved online."
+  },
+  "m85.reunification.release.open": {
+    "message": "Release a child",
+    "description": "Button label that opens the dialog to record a learner reunification release."
+  },
+  "m85.reunification.release.title": {
+    "message": "Release a child",
+    "description": "Dialog heading for recording a learner reunification release."
+  },
+  "m85.reunification.release.description": {
+    "message": "Record who collected the learner and how staff verified them.",
+    "description": "Dialog description for recording a learner reunification release."
+  },
+  "m85.reunification.release.learner": {
+    "message": "Learner",
+    "description": "Label for the learner select in the release child dialog."
+  },
+  "m85.reunification.release.learnerPlaceholder": {
+    "message": "Select a learner",
+    "description": "Placeholder option for the learner select in the release child dialog."
+  },
+  "m85.reunification.release.learnerRequired": {
+    "message": "Select a learner from the muster roll.",
+    "description": "Validation error when no learner is selected in the release child dialog."
+  },
+  "m85.reunification.release.collectorKind": {
+    "message": "Collector kind",
+    "description": "Label for the collector kind select in the release child dialog."
+  },
+  "m85.reunification.release.collector": {
+    "message": "Collector",
+    "description": "Label for the linked guardian or authorised pickup collector select."
+  },
+  "m85.reunification.release.collectorPlaceholder": {
+    "message": "Select a collector",
+    "description": "Placeholder option for the collector select in the release child dialog."
+  },
+  "m85.reunification.release.collectorRequired": {
+    "message": "Select an authorised collector for this learner.",
+    "description": "Validation error when no guardian or authorised pickup is selected."
+  },
+  "m85.reunification.release.verification": {
+    "message": "Verification method",
+    "description": "Label for the pickup verification method select in the release child dialog."
+  },
+  "m85.reunification.release.submit": {
+    "message": "Record release",
+    "description": "Submit button label in the release child dialog."
+  },
+  "m85.reunification.recorded": {
+    "message": "Release recorded",
+    "description": "Generic status notice when a reunification release is saved online."
   }
 }
