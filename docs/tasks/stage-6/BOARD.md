@@ -88,7 +88,7 @@
 | NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | done | Codex | 519 |
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | planned | → Gemini (D201) | 568, 566 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | planned | → Codex | 520 |
-| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 files, i18n, guides (D197) | C | draft | — | 570 |
+| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | planned | → Gemini | 570, 569 |
 | NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | draft | — | 521 |
 | NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | draft | — | 572 |
 | NEX-574 | M56 writes (mocks + services): top-ups (provider reference only), guardian spending limits, freeze / block / report lost, adjustments and refunds (append-only ledger), access taps (L3 outbox) (D197) | B | draft | — | 522 |
@@ -97,3 +97,5 @@
 | NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | draft | — | 576 |
 | NEX-578 | M55 writes (mocks + services): products and variants, online orders (wallet / online, collection), offline till sales and returns (L2 outbox, wallet entry), restock decisions (D197) | B | draft | — | 524 |
 | NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
+| NEX-580 | M61 files (mocks + services): allergy emergency-plan and immunisation evidence upload (D126 two-step) and short-lived signed fetch links, same visibility as the row; audited (D202) | B | draft | — | 570 |
+| NEX-581 | M61 file controls: attach and open plan / evidence files in the Health centre forms, anaphylaxis allergies with their plan, i18n, guides (D202) | C | draft | — | 580, 571 |
