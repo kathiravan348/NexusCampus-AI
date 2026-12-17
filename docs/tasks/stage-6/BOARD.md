@@ -53,3 +53,4 @@
 | NEX-533 | M70 Alumni & fundraising | C | draft | — | 517, 532 |
 | NEX-534 | Stage 6 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 518–533 |
 | NEX-535 | Stage 6 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 534 |
+| NEX-536 | Control screen tests: per-test limit above the wait, as campus (timeouts under the full run) | C | done | Claude | — |
