@@ -1,6 +1,6 @@
 import { mockDb, resetMockDb, roleId, TENANT } from "@nexus/mocks";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
 
@@ -38,6 +38,11 @@ afterEach(() => {
 });
 
 describe("TransportPage (M52)", () => {
+  // Load the lazy screen once up front: under the full run its cold import alone can use up the first wait.
+  beforeAll(async () => {
+    await MODULES.find((m) => m.moduleId === "M52")?.load();
+  }, 20_000);
+
   it("shows five tabs for Riverside admin, inactive route with switch on, delayed trip detail without coordinates, and AI suggestions without decide controls", async () => {
     // Mark Riverside's afternoon route inactive to verify the manager "Include inactive" switch.
     const rvPm = mockDb.transportRoutes.find(
