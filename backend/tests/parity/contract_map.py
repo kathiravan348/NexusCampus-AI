@@ -216,10 +216,96 @@ from nexus.modules.m51.schemas import (
     CoverProposalOut,
     CoverRequestOut,
 )
+from nexus.modules.m57.audit_schemas import (
+    AssetAuditLineOut,
+    AssetAuditOut,
+    StockCountLineOut,
+    StockCountOut,
+    StockReorderSuggestionOut,
+)
+from nexus.modules.m57.schemas import (
+    AssetDepreciationOut,
+    AssetOut,
+    InventoryStoreOut,
+    StockItemOut,
+    StockLevelOut,
+    StockMovementOut,
+)
+from nexus.modules.m58.schemas import (
+    GoodsReceiptOut,
+    ProcurementQuoteComparisonOut,
+    PurchaseOrderOut,
+    PurchaseRequisitionOut,
+    PurchaseThreeWayMatchOut,
+    VendorInvoiceOut,
+    VendorOut,
+    VendorQuoteOut,
+)
+from nexus.modules.m59.schemas import (
+    FacilityBookingOut,
+    MaintenanceAiTriageOut,
+    MaintenancePlanOut,
+    MaintenanceTicketOut,
+)
+from nexus.modules.m63.schemas import (
+    ServiceCatalogueItemOut,
+    ServiceDeskAiSuggestionOut,
+    ServiceRequestEventOut,
+    ServiceRequestOut,
+)
+from nexus.modules.m71.schemas import (
+    ResearchBudgetLineOut,
+    ResearchEthicsApprovalOut,
+    ResearchGrantOut,
+    ResearchProjectOut,
+    ResearchPublicationOut,
+)
+from nexus.modules.m72.schemas import (
+    AccreditationCriterionOut,
+    AccreditationEvidenceLinkOut,
+    AccreditationFrameworkOut,
+    AccreditationSelfStudyReportOut,
+)
 from nexus.modules.m83.access import AccessGrantOut, AccessRequestOut, BreakGlassNoticeOut
 from nexus.modules.m83.keys import KeyStatusOut
 from nexus.modules.m84.router import DiagnosticBundle, DiagnosticContent
 from nexus.modules.m86.schemas import PromotionDecisionOut, RolloverRunOut
+from nexus.modules.m87.schemas import (
+    AidApplicationOut,
+    AidAwardOut,
+    AidDisbursementOut,
+    AidEligibilityMatchOut,
+    AidMeansTestOut,
+    AidProgrammeOut,
+    AidRenewalCheckOut,
+    AidSponsorOut,
+    AidSponsorReportOut,
+)
+from nexus.modules.m88.schemas import (
+    ArchiveRecordOut,
+    ArchiveRecordVersionOut,
+    StatutoryReturnIssueOut,
+    StatutoryReturnPackOut,
+    StatutoryReturnRunOut,
+)
+from nexus.modules.m89.schemas import (
+    EquipmentCalibrationOut,
+    LabRiskCheckOut,
+    LabSafetyLogEntryOut,
+    PracticalCompetencyOut,
+    PracticalLogEntryOut,
+    PracticalProgressOut,
+)
+from nexus.modules.m90.schemas import (
+    GovernanceBodyOut,
+    GovernanceMeetingOut,
+    GovernanceMinutesAiSummaryOut,
+    GovernanceMinutesOut,
+    GovernanceResolutionOut,
+    PolicyAcknowledgementOut,
+    PolicyOut,
+    PolicyVersionOut,
+)
 from nexus.modules.m91.schemas import (
     LearnerMediaConsentOut,
     MediaItemOut,
@@ -479,6 +565,71 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "CoverAssignment": CoverAssignmentOut,
     "CoverFairnessRule": CoverFairnessRuleOut,
     "CoverLoad": CoverLoadOut,
+    # Stage 5 (NEX-492): M57-M59, M63, M71, M72, M87-M90.
+    "InventoryStore": InventoryStoreOut,
+    "StockItem": StockItemOut,
+    "StockMovement": StockMovementOut,
+    "StockLevel": StockLevelOut,
+    "Asset": AssetOut,
+    "AssetDepreciation": AssetDepreciationOut,
+    "StockCount": StockCountOut,
+    "StockCountLine": StockCountLineOut,
+    "AssetAudit": AssetAuditOut,
+    "AssetAuditLine": AssetAuditLineOut,
+    "StockReorderSuggestion": StockReorderSuggestionOut,
+    "Vendor": VendorOut,
+    "PurchaseRequisition": PurchaseRequisitionOut,
+    "VendorQuote": VendorQuoteOut,
+    "ProcurementQuoteComparison": ProcurementQuoteComparisonOut,
+    "PurchaseOrder": PurchaseOrderOut,
+    "GoodsReceipt": GoodsReceiptOut,
+    "VendorInvoice": VendorInvoiceOut,
+    "PurchaseThreeWayMatch": PurchaseThreeWayMatchOut,
+    "FacilityBooking": FacilityBookingOut,
+    "MaintenanceTicket": MaintenanceTicketOut,
+    "MaintenancePlan": MaintenancePlanOut,
+    "MaintenanceAiTriage": MaintenanceAiTriageOut,
+    "ServiceCatalogueItem": ServiceCatalogueItemOut,
+    "ServiceRequest": ServiceRequestOut,
+    "ServiceRequestEvent": ServiceRequestEventOut,
+    "ServiceDeskAiSuggestion": ServiceDeskAiSuggestionOut,
+    "ResearchProject": ResearchProjectOut,
+    "ResearchGrant": ResearchGrantOut,
+    "ResearchBudgetLine": ResearchBudgetLineOut,
+    "ResearchPublication": ResearchPublicationOut,
+    "ResearchEthicsApproval": ResearchEthicsApprovalOut,
+    "AccreditationFramework": AccreditationFrameworkOut,
+    "AccreditationCriterion": AccreditationCriterionOut,
+    "AccreditationEvidenceLink": AccreditationEvidenceLinkOut,
+    "AccreditationSelfStudyReport": AccreditationSelfStudyReportOut,
+    "AidSponsor": AidSponsorOut,
+    "AidProgramme": AidProgrammeOut,
+    "AidApplication": AidApplicationOut,
+    "AidMeansTest": AidMeansTestOut,
+    "AidAward": AidAwardOut,
+    "AidRenewalCheck": AidRenewalCheckOut,
+    "AidDisbursement": AidDisbursementOut,
+    "AidSponsorReport": AidSponsorReportOut,
+    "AidEligibilityMatch": AidEligibilityMatchOut,
+    "StatutoryReturnPack": StatutoryReturnPackOut,
+    "StatutoryReturnRun": StatutoryReturnRunOut,
+    "StatutoryReturnIssue": StatutoryReturnIssueOut,
+    "ArchiveRecord": ArchiveRecordOut,
+    "ArchiveRecordVersion": ArchiveRecordVersionOut,
+    "LabSafetyLogEntry": LabSafetyLogEntryOut,
+    "LabRiskCheck": LabRiskCheckOut,
+    "EquipmentCalibration": EquipmentCalibrationOut,
+    "PracticalCompetency": PracticalCompetencyOut,
+    "PracticalLogEntry": PracticalLogEntryOut,
+    "PracticalProgress": PracticalProgressOut,
+    "GovernanceBody": GovernanceBodyOut,
+    "GovernanceMeeting": GovernanceMeetingOut,
+    "GovernanceResolution": GovernanceResolutionOut,
+    "GovernanceMinutes": GovernanceMinutesOut,
+    "GovernanceMinutesAiSummary": GovernanceMinutesAiSummaryOut,
+    "Policy": PolicyOut,
+    "PolicyVersion": PolicyVersionOut,
+    "PolicyAcknowledgement": PolicyAcknowledgementOut,
 }
 
 # Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.
