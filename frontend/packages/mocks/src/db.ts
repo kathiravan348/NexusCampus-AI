@@ -318,6 +318,12 @@ function createDb() {
     reunifications: clone(F.REUNIFICATIONS),
     crisisLogEntries: clone(F.CRISIS_LOG_ENTRIES),
     emergencyAiDrafts: clone(F.EMERGENCY_AI_DRAFTS),
+    clinicVisits: clone(F.CLINIC_VISITS),
+    allergies: clone(F.ALLERGIES),
+    immunisations: clone(F.IMMUNISATIONS),
+    medicationOrders: clone(F.MEDICATION_ORDERS),
+    medicationAdministrations: clone(F.MEDICATION_ADMINISTRATIONS),
+    healthIncidents: clone(F.HEALTH_INCIDENTS),
   };
 }
 
