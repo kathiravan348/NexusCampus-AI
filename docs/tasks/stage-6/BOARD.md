@@ -30,7 +30,7 @@
 | NEX-510 | Contracts (M70): alumni, alumni events, donations, campaigns, endowment funds; donor segments and appeal drafts (AI) | B | done | Claude | 146 |
 | NEX-511 | Stage 6 access (mock only, D192): permission codes, system-role grants, module entitlements, en / hi / ta texts | B | done | Claude | 495–510 |
 | NEX-512 | Fixtures (M60): visitors & gate for the 5 demo tenants (D195: one module per task) | B | done | Claude | 511 |
-| NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | planned | → Claude | 512 |
+| NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | done | Claude | 512 |
 | NEX-514 | Fixtures (M61): health centre for the 5 demo tenants (D195: one module per task) | B | draft | — | 513 |
 | NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | planned | → Claude | 512 |
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | draft | — | 513, 515 |
