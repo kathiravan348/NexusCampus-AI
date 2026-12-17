@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  AllergyInputSchema,
   AllergySchema,
+  AllergyUpdateInputSchema,
+  ClinicVisitCloseInputSchema,
+  ClinicVisitOpenInputSchema,
   ClinicVisitSchema,
+  HealthIncidentInputSchema,
   HealthIncidentSchema,
+  ImmunisationInputSchema,
   ImmunisationSchema,
+  MedicationAdministrationInputSchema,
   MedicationAdministrationSchema,
   MedicationOrderSchema,
   type Allergy,
@@ -184,5 +191,76 @@ describe("health contracts reject unsafe records", () => {
       HealthIncidentSchema.safeParse({ ...playground, injury: "none", guardianNotifiedAt: null })
         .success,
     ).toBe(true);
+  });
+});
+
+describe("health write contracts", () => {
+  const { campusId, patientKind, patientRefId, arrivedAt, complaint, clientId, deviceId } =
+    openVisit;
+  const { leftAt, assessment, outcome, guardianNotifiedAt } = sentHome;
+  const { learnerId, allergen, allergenTags, severity, reaction, emergencyPlanFileId } = peanut;
+  const allergy = { allergen, allergenTags, severity, reaction, emergencyPlanFileId };
+
+  it.each([
+    [
+      ClinicVisitOpenInputSchema,
+      { campusId, patientKind, patientRefId, arrivedAt, complaint, clientId, deviceId },
+    ],
+    [ClinicVisitCloseInputSchema, { leftAt, assessment, outcome, guardianNotifiedAt }],
+    [
+      MedicationAdministrationInputSchema,
+      {
+        orderId: missedDose.orderId,
+        givenAt: missedDose.givenAt,
+        outcome: missedDose.outcome,
+        note: missedDose.note,
+        clientId: missedDose.clientId,
+        deviceId: missedDose.deviceId,
+      },
+    ],
+    [AllergyInputSchema, { ...allergy, learnerId }],
+    [AllergyUpdateInputSchema, allergy],
+    [
+      ImmunisationInputSchema,
+      {
+        learnerId: mmr.learnerId,
+        vaccine: mmr.vaccine,
+        doseNumber: mmr.doseNumber,
+        givenOn: mmr.givenOn,
+        source: mmr.source,
+        evidenceFileId: mmr.evidenceFileId,
+      },
+    ],
+    [
+      HealthIncidentInputSchema,
+      {
+        campusId: playground.campusId,
+        learnerId: playground.learnerId,
+        occurredAt: playground.occurredAt,
+        place: playground.place,
+        description: playground.description,
+        injury: playground.injury,
+        emergencyEventId: playground.emergencyEventId,
+        clinicVisitId: playground.clinicVisitId,
+        guardianNotifiedAt: playground.guardianNotifiedAt,
+      },
+    ],
+  ] as const)("accepts the write fields only", (schema, input) => {
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.safeParse({ ...input, id: "server-field" }).success).toBe(false);
+  });
+
+  it("checks allergy refinements on create and update", () => {
+    expect(
+      AllergyInputSchema.safeParse({ ...allergy, learnerId, emergencyPlanFileId: null }).success,
+    ).toBe(false);
+    expect(
+      AllergyUpdateInputSchema.safeParse({ ...allergy, allergenTags: ["peanuts", "peanuts"] })
+        .success,
+    ).toBe(false);
+    expect(
+      AllergyUpdateInputSchema.safeParse({ ...allergy, emergencyPlanFileId: "s3://plans/file" })
+        .success,
+    ).toBe(false);
   });
 });
