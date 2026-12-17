@@ -88,15 +88,9 @@
 | NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | done | Codex | 519 |
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | done | Gemini | 568, 566 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | done | Codex | 520 |
-<<<<<<< HEAD
-| NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | done | Gemini | 570, 569 |
-| NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | draft | — | 521 |
-| NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | draft | — | 572 |
-=======
 | NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 file indicators, i18n, guides (D197, D202) | C | done | Gemini | 570, 569 |
 | NEX-572 | M62 writes (mocks + services): behaviour points (L2 outbox) and incidents, counselling sessions, safeguarding cases and chronology entries, risk-signal decisions and the tenant risk-signal switch (D197, D199); audited | B | planned | → Codex | 521 |
 | NEX-573 | M62 write controls in the Wellbeing screens (offline L2 points), counsellor- and safeguarding-only menu access, teacher view of points they awarded, i18n, guides (D197) | C | planned | → Gemini | 572, 571 |
->>>>>>> main
 | NEX-574 | M56 writes (mocks + services): top-ups (provider reference only), guardian spending limits, freeze / block / report lost, adjustments and refunds (append-only ledger), access taps (L3 outbox) (D197) | B | draft | — | 522 |
 | NEX-575 | M56 write controls in the Campus card & wallet screens (offline L3 taps), i18n, guides (D197) | C | draft | — | 574 |
 | NEX-576 | M54 writes (mocks + services): menu items and daily menus, meal plans, pre-orders (allergy check against M61 tags), offline till sales (L3 outbox, wallet entry, audited allergy override), forecast decisions (D197) | B | draft | — | 523 |
