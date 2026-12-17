@@ -35,7 +35,7 @@
 | NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | done | Claude | 512 |
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | done | Claude | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | done | Claude | 514, 516 |
-| NEX-518 | M60 Visitors & gate (offline L3 gate log) | C | draft | — | 515 |
+| NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | planned | → Claude | 515 |
 | NEX-519 | M85 Emergency, safety & crisis (offline L3 muster roll) | C | draft | — | 516, 518 |
 | NEX-520 | M61 Health centre (restricted, sealed, no AI) | C | draft | — | 517, 519 |
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
@@ -82,3 +82,5 @@
 | NEX-563 | MSW handlers + services (M69): international; wires Stage 6 access on the first (D195) | B | draft | — | 550, 562 |
 | NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | draft | — | 550 |
 | NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
+| NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | draft | — | 518 |
+| NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | draft | — | 565 |
