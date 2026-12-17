@@ -61,7 +61,7 @@
 | NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | done | Codex | 539 |
 | NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | done | Codex | 540, 552 |
 | NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | done | Codex | 540 |
-| NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | planned | → Codex | 541, 553 |
+| NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | ready-for-review | Codex | 541, 553 |
 | NEX-542 | Fixtures (M55): campus store for the 5 demo tenants (D195: one module per task) | B | draft | — | 541 |
 | NEX-555 | MSW handlers + services (M55): campus store; wires Stage 6 access on the first (D195) | B | draft | — | 542, 554 |
 | NEX-543 | Fixtures (M52): transport for the 5 demo tenants (D195: one module per task) | B | draft | — | 542 |
