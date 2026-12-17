@@ -89,6 +89,7 @@ import { m90WriteHandlers } from "./m90-writes";
 import { m90Handlers } from "./m90";
 import { m91Handlers, m91StorageHandlers } from "./m91";
 import { m60Handlers } from "./m60";
+import { m85Handlers } from "./m85";
 
 export { API_BASE } from "./route";
 export { DemoTenantEntrySchema, TenantResponseSchema } from "./m01";
@@ -193,4 +194,5 @@ export const handlers: HttpHandler[] = [
   ...m31StorageHandlers,
   ...m83WriteHandlers,
   ...m60Handlers,
+  ...m85Handlers,
 ];

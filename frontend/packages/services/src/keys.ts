@@ -684,6 +684,17 @@ export const queryKeys = {
     gateRestriction: (s: KeyScope, restrictionId: string | null) =>
       scoped(s, "m60", "gate-restrictions", "detail", restrictionId),
   },
+  m85: {
+    events: (s: KeyScope, filters: unknown) => scoped(s, "m85", "events", "list", filters),
+    event: (s: KeyScope, eventId: string | null) => scoped(s, "m85", "events", "detail", eventId),
+    broadcasts: (s: KeyScope, eventId: string | null) => scoped(s, "m85", "broadcasts", eventId),
+    musterEntries: (s: KeyScope, filters: unknown) => scoped(s, "m85", "muster-entries", filters),
+    reunifications: (s: KeyScope, filters: unknown) => scoped(s, "m85", "reunifications", filters),
+    crisisLog: (s: KeyScope, eventId: string | null) => scoped(s, "m85", "crisis-log", eventId),
+    aiDrafts: (s: KeyScope, filters: unknown) => scoped(s, "m85", "ai-drafts", "list", filters),
+    aiDraft: (s: KeyScope, draftId: string | null) =>
+      scoped(s, "m85", "ai-drafts", "detail", draftId),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>
