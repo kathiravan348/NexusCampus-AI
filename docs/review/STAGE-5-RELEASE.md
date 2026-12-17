@@ -1,5 +1,8 @@
 # Stage 5 — release checklist
 
+> **Released 2026-12-17 — approved by the Owner (D191).** Open Owner items before the first production customer:
+> §5 items 1–5.
+
 > For the Owner's release review (NEX-461). Filled on 2026-12-17 on the Owner PC (Windows 11, Docker Desktop, Node 24,
 > Python 3.12, PostgreSQL 16, OpenBao, Valkey, Keycloak, SeaweedFS) against `main` at `3600876b` (after NEX-494).
 > Built, self-reviewed and merged by Claude under D188. Items marked **Owner** need a person or a decision, not a

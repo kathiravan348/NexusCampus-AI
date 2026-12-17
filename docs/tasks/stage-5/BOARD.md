@@ -10,7 +10,7 @@
 > D170: in NEX-375–385 the dependency on the row before is order only: the planner drops it when the Files do not
 > overlap any task in progress or in review, so Codex and Gemini build modules in parallel.
 
-**Step:** release review — every task done, waiting for the Owner (`STAGE-5-RELEASE.md`); build (frozen D173, 2026-12-09; design D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
+**Step:** released 2026-12-17 (D191; frozen D173, 2026-12-09; design D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
 **Module list and order:** approved by the Owner 2026-12-06 (D141).
 
 | ID | Title | Lane | Status | Owner | Depends on |
