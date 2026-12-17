@@ -12,7 +12,7 @@
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
-| NEX-495 | Contracts (M60): visitor passes (pre-registration, check-in / out, id kind + last 4), gate log (L3), gate restrictions; pickups reuse M37 `PickupCheck` | B | planned | → Claude | 146, 216 |
+| NEX-495 | Contracts (M60): visitor passes (pre-registration, check-in / out, id kind + last 4), gate log (L3), gate restrictions; pickups reuse M37 `PickupCheck` | B | done | Claude | 146, 216 |
 | NEX-496 | Contracts (M85): emergency events (drill / real), broadcasts, muster roll (L3), reunification (M14), crisis log, AI drafts (a person decides) | B | planned | → Claude | 495 |
 | NEX-497 | Contracts (M61): clinic visits, medication and administration log, immunisations, allergies, health incidents — sealed `field_health`, restricted, no AI | B | draft | — | 148 |
 | NEX-498 | Contracts (M62): behaviour points, incidents, counselling sessions, safeguarding cases (restricted, sealed `field_health`), risk signals (off by default, a person decides) | B | draft | — | 497 |
