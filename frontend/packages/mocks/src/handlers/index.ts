@@ -99,6 +99,7 @@ import { m61WriteHandlers } from "./m61-writes";
 import { m62Handlers } from "./m62";
 import { m56Handlers } from "./m56";
 import { m54Handlers } from "./m54";
+import { m52Handlers } from "./m52";
 import { m55Handlers } from "./m55";
 
 export { API_BASE } from "./route";
@@ -214,5 +215,6 @@ export const handlers: HttpHandler[] = [
   ...m62Handlers,
   ...m56Handlers,
   ...m54Handlers,
+  ...m52Handlers,
   ...m55Handlers,
 ];

@@ -741,6 +741,20 @@ export const queryKeys = {
       scoped(s, "m56", "wallets", walletId, "spending-limit"),
     accessTaps: (s: KeyScope, filters: unknown) => scoped(s, "m56", "access-taps", filters),
   },
+  m52: {
+    routes: (s: KeyScope, filters: unknown) => scoped(s, "m52", "routes", filters),
+    vehicles: (s: KeyScope, filters: unknown) => scoped(s, "m52", "vehicles", filters),
+    trips: (s: KeyScope, filters: unknown) => scoped(s, "m52", "trips", filters),
+    positions: (s: KeyScope, tripId: string | null) => scoped(s, "m52", "positions", tripId),
+    stopAssignments: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m52", "stop-assignments", filters),
+    boardingScans: (s: KeyScope, filters: unknown) => scoped(s, "m52", "boarding-scans", filters),
+    delayAlerts: (s: KeyScope, filters: unknown) => scoped(s, "m52", "delay-alerts", filters),
+    driverAssignments: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m52", "driver-assignments", filters),
+    routeSuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m52", "route-suggestions", filters),
+  },
   m54: {
     menuItems: (s: KeyScope, filters: unknown) => scoped(s, "m54", "menu-items", filters),
     dailyMenus: (s: KeyScope, filters: unknown) => scoped(s, "m54", "daily-menus", "list", filters),
