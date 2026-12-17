@@ -22219,6 +22219,214 @@
     "message": "Verify pickups",
     "description": "Permission description: Check that the person collecting a child is authorised."
   },
+  "m60.nav.title": {
+    "message": "Visitors & gate",
+    "description": "Module navigation and page title"
+  },
+  "m60.nav.summary": {
+    "message": "See expected visitors, the gate log and gate restrictions.",
+    "description": "Module menu description"
+  },
+  "m60.page.intro": {
+    "message": "Visitor passes, who came and went at the gate, and who the gate must stop.",
+    "description": "Page introduction"
+  },
+  "m60.page.offline": {
+    "message": "You are offline. Previously loaded records are available.",
+    "description": "Offline note on the page"
+  },
+  "m60.tab.passes": {
+    "message": "Visitors",
+    "description": "Tab title: visitor passes"
+  },
+  "m60.tab.gate": {
+    "message": "Gate log",
+    "description": "Tab title: entries and exits at the gate"
+  },
+  "m60.tab.restrictions": {
+    "message": "Restrictions",
+    "description": "Tab title: gate restrictions"
+  },
+  "m60.filter.status": {
+    "message": "Status",
+    "description": "Filter label: visitor pass status"
+  },
+  "m60.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Filter option: no status filter"
+  },
+  "m60.filter.subject": {
+    "message": "Who",
+    "description": "Filter label: kind of person or vehicle at the gate"
+  },
+  "m60.filter.allSubjects": {
+    "message": "Everyone",
+    "description": "Filter option: no subject filter"
+  },
+  "m60.pass.status.preRegistered": {
+    "message": "Expected",
+    "description": "Visitor pass status: pre-registered"
+  },
+  "m60.pass.status.checkedIn": {
+    "message": "On site",
+    "description": "Visitor pass status: checked in"
+  },
+  "m60.pass.status.checkedOut": {
+    "message": "Left",
+    "description": "Visitor pass status: checked out"
+  },
+  "m60.pass.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Visitor pass status"
+  },
+  "m60.pass.status.denied": {
+    "message": "Denied",
+    "description": "Visitor pass status: entry refused"
+  },
+  "m60.pass.kind.guest": {
+    "message": "Guest",
+    "description": "Visitor kind"
+  },
+  "m60.pass.kind.guardianVisit": {
+    "message": "Guardian visit",
+    "description": "Visitor kind"
+  },
+  "m60.pass.kind.contractor": {
+    "message": "Contractor",
+    "description": "Visitor kind"
+  },
+  "m60.pass.kind.delivery": {
+    "message": "Delivery",
+    "description": "Visitor kind"
+  },
+  "m60.pass.kind.interviewee": {
+    "message": "Interview",
+    "description": "Visitor kind: comes for an interview"
+  },
+  "m60.pass.kind.official": {
+    "message": "Official",
+    "description": "Visitor kind: inspector or official"
+  },
+  "m60.pass.kind.other": {
+    "message": "Other",
+    "description": "Visitor kind"
+  },
+  "m60.pass.expected": {
+    "message": "Expected {from} – {to}",
+    "description": "Expected visit window; from and to are formatted times"
+  },
+  "m60.pass.badge": {
+    "message": "Badge {badge}",
+    "description": "Visitor badge number"
+  },
+  "m60.pass.idDocument": {
+    "message": "{kind} ending {last4}",
+    "description": "Identity document kind and its last 4 characters only"
+  },
+  "m60.pass.idKind.nationalId": {
+    "message": "National ID",
+    "description": "Identity document kind"
+  },
+  "m60.pass.idKind.passport": {
+    "message": "Passport",
+    "description": "Identity document kind"
+  },
+  "m60.pass.idKind.drivingLicence": {
+    "message": "Driving licence",
+    "description": "Identity document kind"
+  },
+  "m60.pass.idKind.other": {
+    "message": "Other document",
+    "description": "Identity document kind"
+  },
+  "m60.pass.checkedInAt": {
+    "message": "Arrived {time}",
+    "description": "Check-in time"
+  },
+  "m60.pass.checkedOutAt": {
+    "message": "Left {time}",
+    "description": "Check-out time"
+  },
+  "m60.pass.deniedReason": {
+    "message": "Reason for denial: {reason}",
+    "description": "Why entry was refused"
+  },
+  "m60.gate.subject.visitor": {
+    "message": "Visitor",
+    "description": "Who passed the gate"
+  },
+  "m60.gate.subject.staff": {
+    "message": "Staff",
+    "description": "Who passed the gate"
+  },
+  "m60.gate.subject.learner": {
+    "message": "Learner",
+    "description": "Who passed the gate; no name is shown"
+  },
+  "m60.gate.subject.vehicle": {
+    "message": "Vehicle",
+    "description": "Who passed the gate"
+  },
+  "m60.gate.direction.in": {
+    "message": "In",
+    "description": "Gate direction: entering"
+  },
+  "m60.gate.direction.out": {
+    "message": "Out",
+    "description": "Gate direction: leaving"
+  },
+  "m60.gate.method.badge": {
+    "message": "Badge",
+    "description": "How the entry was recorded"
+  },
+  "m60.gate.method.card": {
+    "message": "Campus card",
+    "description": "How the entry was recorded"
+  },
+  "m60.gate.method.qr": {
+    "message": "QR code",
+    "description": "How the entry was recorded"
+  },
+  "m60.gate.method.manual": {
+    "message": "Manual",
+    "description": "How the entry was recorded: typed by staff"
+  },
+  "m60.gate.correction": {
+    "message": "Corrects an earlier entry",
+    "description": "This entry corrects a previous one"
+  },
+  "m60.gate.desk": {
+    "message": "Recorded at the desk",
+    "description": "Entry typed at the gate desk, not by a device"
+  },
+  "m60.restriction.activeOnly": {
+    "message": "Active only",
+    "description": "Switch: hide ended restrictions"
+  },
+  "m60.restriction.ended": {
+    "message": "Ended",
+    "description": "Restriction is no longer in force"
+  },
+  "m60.restriction.kind.denyEntry": {
+    "message": "No entry",
+    "description": "Restriction kind: person must not enter"
+  },
+  "m60.restriction.kind.custodyLimit": {
+    "message": "Custody limit",
+    "description": "Restriction kind: limit on who may collect a learner"
+  },
+  "m60.restriction.kind.pickupBlocked": {
+    "message": "Pickup blocked",
+    "description": "Restriction kind: person may not collect a learner"
+  },
+  "m60.restriction.from": {
+    "message": "From {from}",
+    "description": "Restriction start date, no end"
+  },
+  "m60.restriction.period": {
+    "message": "{from} – {to}",
+    "description": "Restriction start and end dates"
+  },
   "m61.permission.healthRead": {
     "message": "View health records",
     "description": "Permission description: View clinic visits, allergies and immunisations."

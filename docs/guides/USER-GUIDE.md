@@ -748,6 +748,16 @@ Open **Accreditation & inspection** where your institution has enabled access. I
 - In **Self-study reports**, choose **View sections**. Managers can **Add section** or **Edit section** while drafting. Use **Mark reviewed** after reading a section. Choose **Send for review**, then **Approve** when every **AI draft** has been reviewed. Choose **Return to drafting** if sections need further edits. Approved and submitted reports are read-only. Any submission to the authority happens outside the app.
 - Previously loaded frameworks and criteria remain available offline. Evidence and report text already loaded in the current session stay available until you close or reload the app. **Connect to save** appears when changes need a connection.
 
+## Visitors & gate
+
+Open **Visitors & gate** where your institution has enabled it and your role can see visitors.
+
+- In **Visitors**, see each visitor pass: the visitor's name, kind, purpose, expected time and status (**Expected**, **On site**, **Left**, **Cancelled** or **Denied**). Use **Status** to show one status. An identity document shows only its kind and last four characters. Phone numbers are not shown.
+- If your role records at the gate, open **Gate log** to see who came in and went out, oldest first, with how each entry was recorded. Use **Who** to show visitors, staff, learners or vehicles. Learners appear as **Learner** without a name. **Corrects an earlier entry** marks a correction; the earlier entry stays. **Recorded at the desk** marks entries typed by staff.
+- If your role records at the gate or verifies pickups, open **Restrictions** to see who the gate must stop and limits on who may collect a learner. **Active only** is on by default; turn it off to see restrictions that have **Ended**.
+
+Previously loaded records remain available offline. Recording visitors and gate entries is not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

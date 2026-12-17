@@ -35,7 +35,7 @@
 | NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | done | Claude | 512 |
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | done | Claude | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | done | Claude | 514, 516 |
-| NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | planned | → Claude | 515 |
+| NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | done | Claude | 515 |
 | NEX-519 | M85 Emergency, safety & crisis (offline L3 muster roll) | C | draft | — | 516, 518 |
 | NEX-520 | M61 Health centre (restricted, sealed, no AI) | C | draft | — | 517, 519 |
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
