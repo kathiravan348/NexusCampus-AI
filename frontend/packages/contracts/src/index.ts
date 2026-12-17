@@ -79,3 +79,4 @@ export * from "./research";
 export * from "./research-outputs";
 export * from "./accreditation";
 export * from "./visitors";
+export * from "./emergency";
