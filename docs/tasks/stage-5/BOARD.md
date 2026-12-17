@@ -157,5 +157,5 @@
 | NEX-459 | Stage 5 route parity: every Stage 5 mock route served by the real backend (D178 / D185 differences listed) | D | done | Claude | 458 |
 | NEX-491 | Stage 5 contract parity (part 1): M47–M51 response models (D189) | D | done | Claude | 459 |
 | NEX-492 | Stage 5 contract parity (part 2): M57–M59, M63, M71, M72, M87–M90 response models (D189) | D | done | Claude | 491 |
-| NEX-460 | Stage 5 screens on real data: real-mode spec | C | planned | → Claude | 459, 492 |
+| NEX-460 | Stage 5 screens on real data: real-mode spec | C | done | Claude | 459, 492 |
 | NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 460 |
