@@ -312,6 +312,12 @@ function createDb() {
     visitorPasses: clone(F.VISITOR_PASSES),
     gateLogEntries: clone(F.GATE_LOG_ENTRIES),
     gateRestrictions: clone(F.GATE_RESTRICTIONS),
+    emergencyEvents: clone(F.EMERGENCY_EVENTS),
+    emergencyBroadcasts: clone(F.EMERGENCY_BROADCASTS),
+    musterEntries: clone(F.MUSTER_ENTRIES),
+    reunifications: clone(F.REUNIFICATIONS),
+    crisisLogEntries: clone(F.CRISIS_LOG_ENTRIES),
+    emergencyAiDrafts: clone(F.EMERGENCY_AI_DRAFTS),
   };
 }
 

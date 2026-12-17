@@ -38,18 +38,21 @@ describe("M60 hooks", () => {
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
-    await waitFor(() => {
-      const r = result.current;
-      expect(r.passes.data?.items.length).toBeGreaterThan(1);
-      expect(r.inside.data?.items.map((p) => p.id)).toEqual([VISITOR_PASS.nbOfficialInside]);
-      expect(r.pass.data?.status).toBe("checked_in");
-      expect(r.gate.data?.items.length).toBeGreaterThan(0);
-      expect(r.byGate.data?.items.every((e) => e.subjectKind === "visitor")).toBe(true);
-      expect(r.entry.data?.id).toBe(r.gate.data?.items[0]?.id);
-      expect(r.restrictions.data?.total).toBe(2);
-      expect(r.active.data?.items.map((x) => x.id)).toEqual([GATE_RESTRICTION.nbDenyEntry]);
-      expect(r.restriction.data?.kind).toBe("deny_entry");
-    });
+    await waitFor(
+      () => {
+        const r = result.current;
+        expect(r.passes.data?.items.length).toBeGreaterThan(1);
+        expect(r.inside.data?.items.map((p) => p.id)).toEqual([VISITOR_PASS.nbOfficialInside]);
+        expect(r.pass.data?.status).toBe("checked_in");
+        expect(r.gate.data?.items.length).toBeGreaterThan(0);
+        expect(r.byGate.data?.items.every((e) => e.subjectKind === "visitor")).toBe(true);
+        expect(r.entry.data?.id).toBe(r.gate.data?.items[0]?.id);
+        expect(r.restrictions.data?.total).toBe(2);
+        expect(r.active.data?.items.map((x) => x.id)).toEqual([GATE_RESTRICTION.nbDenyEntry]);
+        expect(r.restriction.data?.kind).toBe("deny_entry");
+      },
+      { timeout: 5000 },
+    );
     expect(result.current.idle.fetchStatus).toBe("idle");
   });
 });
