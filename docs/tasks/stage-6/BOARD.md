@@ -58,7 +58,7 @@
 | NEX-538 | `backend-check` on several workers (D194): pytest-xdist, one test database per worker | D | done | Claude | — |
 | NEX-539 | Fixtures (M62): wellbeing & safeguarding for the 5 demo tenants (D195: one module per task; risk signals only in the opted-in tenant, D199) | B | done | Claude | 514 |
 | NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding, audited reads (D195, D199) | B | done | Claude | 539, 517 |
-| NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | draft | — | 539 |
+| NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | planned | → Codex (D201) | 539 |
 | NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | draft | — | 540, 552 |
 | NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | draft | — | 540 |
 | NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | draft | — | 541, 553 |
@@ -85,7 +85,7 @@
 | NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | done | Codex | 518 |
 | NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | planned | → Gemini (D198, D200) | 565 |
 | NEX-567 | Services hook tests: wait limit 10 s and test limit 20 s under the full run (as campus / control, NEX-536) | C | done | Claude | — |
-| NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | draft | — | 519 |
+| NEX-568 | M85 writes (mocks + services): start / end / cancel events, broadcasts (sent only from an accepted or edited draft), muster marks and releases (L3 outbox), crisis log entries, AI draft decisions (D197) | B | planned | → Codex (D201) | 519 |
 | NEX-569 | M85 write controls in the Emergency screens (offline L3 muster roll), i18n, guides (D197) | C | draft | — | 568 |
 | NEX-570 | M61 writes (mocks + services): visits and closing them, doses (L2 outbox), allergies, immunisations, incidents; audited (D197) | B | draft | — | 520 |
 | NEX-571 | M61 write controls in the Health centre screens (offline L2), medication-only menu access, D126 files, i18n, guides (D197) | C | draft | — | 570 |
