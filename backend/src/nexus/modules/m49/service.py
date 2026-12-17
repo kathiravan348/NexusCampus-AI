@@ -2,7 +2,8 @@
 
 Attendance rows: everyone's with `m49.policy.manage`, else the caller's own staff profile only. Leave rows: everyone's
 with manage or `m49.leave.approve`. A leave `reason` (sealed under `field_health`, D175) and `document` are returned
-only to the request's owner or an approver; an unreadable reason is `null`. Reasons are never logged.
+only to the request's owner or an approver; the approver's `decisionNote` is sealed under the same key (D190) and
+returned to everyone who sees the row. An unreadable reason or note is `null`. Neither is ever logged.
 """
 
 from typing import Any
@@ -23,10 +24,24 @@ LEAVE = "m49.leave.request"
 MANAGE = "m49.policy.manage"
 APPROVE = "m49.leave.approve"
 REASON_FIELD = "staff_leave_requests.reason"
+NOTE_FIELD = "staff_leave_requests.decision_note"
 
 
 async def seal_reason(cipher: FieldCipher, tenant_id: str, reason: str) -> str:
     return await cipher.encrypt(key_name(tenant_id, "field_health"), REASON_FIELD, reason)
+
+
+async def seal_note(cipher: FieldCipher, tenant_id: str, note: str) -> str:
+    return await cipher.encrypt(key_name(tenant_id, "field_health"), NOTE_FIELD, note)
+
+
+async def _unseal(cipher: FieldCipher, tenant_id: str, field: str, value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        return await cipher.decrypt(key_name(tenant_id, "field_health"), field, value)
+    except (FieldUnreadable, KeyDestroyed):
+        return None
 
 
 async def own_staff(auth: Authorized) -> str | None:
@@ -75,11 +90,9 @@ async def reveal(
     values = {name: getattr(row, name) for name in StaffLeaveRequestOut.model_fields}
     if row.staff_profile_id != own and not auth.grants.has(APPROVE):
         values["reason"] = values["document"] = None
-    elif row.reason is not None:
-        try:
-            values["reason"] = await cipher.decrypt(key_name(row.tenant_id, "field_health"), REASON_FIELD, row.reason)
-        except (FieldUnreadable, KeyDestroyed):
-            values["reason"] = None
+    else:
+        values["reason"] = await _unseal(cipher, row.tenant_id, REASON_FIELD, row.reason)
+    values["decision_note"] = await _unseal(cipher, row.tenant_id, NOTE_FIELD, row.decision_note)
     return StaffLeaveRequestOut.model_validate(values)
 
 

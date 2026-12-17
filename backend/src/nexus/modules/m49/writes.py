@@ -275,7 +275,8 @@ async def decide_leave(
     row.status = data.decision
     row.decided_by_staff_profile_id = staff
     row.decided_at = now
-    row.decision_note = data.note
+    tenant = auth.ctx.tenant.tenant_id
+    row.decision_note = None if data.note is None else await service.seal_note(cipher, tenant, data.note)
     row.updated_at = now
     await _move_balance(auth, row, -row.days, row.days if data.decision == "approved" else Decimal(0))
     await auth.ctx.db.flush()
