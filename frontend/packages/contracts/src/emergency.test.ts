@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  CrisisLogEntryInputSchema,
   CrisisLogEntrySchema,
+  EmergencyAiDecisionInputSchema,
   EmergencyAiDraftSchema,
+  EmergencyBroadcastInputSchema,
   EmergencyBroadcastSchema,
   EmergencyEventSchema,
+  EmergencyStartInputSchema,
+  MusterEntryInputSchema,
   MusterEntrySchema,
+  ReunificationInputSchema,
   ReunificationSchema,
   type EmergencyAiDraft,
   type EmergencyBroadcast,
@@ -198,5 +204,70 @@ describe("EmergencyAiDraftSchema", () => {
     ["aiGenerated false", { ...checklist, aiGenerated: false }],
   ])("rejects %s", (_label, draft) => {
     expect(EmergencyAiDraftSchema.safeParse(draft).success).toBe(false);
+  });
+});
+
+describe("M85 write inputs", () => {
+  it("accepts only client fields and preserves the broadcast list and text rules", () => {
+    const { campusId, kind, mode, title } = fireDrill;
+    const start = { campusId, kind, mode, title };
+    expect(EmergencyStartInputSchema.parse(start)).toEqual(start);
+    expect(EmergencyStartInputSchema.safeParse({ ...start, status: "active" }).success).toBe(false);
+
+    const { eventId, channels, audiences, message, aiDraftId } = broadcast;
+    const send = { eventId, channels, audiences, message, aiDraftId };
+    expect(EmergencyBroadcastInputSchema.parse(send)).toEqual(send);
+    for (const invalid of [{ channels: ["sms", "sms"] }, { audiences: [] }, { message: " " }]) {
+      expect(EmergencyBroadcastInputSchema.safeParse({ ...send, ...invalid }).success).toBe(false);
+    }
+    const log = { eventId, kind: "decision", text: "  Muster complete.  " };
+    expect(CrisisLogEntryInputSchema.parse(log).text).toBe("Muster complete.");
+    const spoofed = CrisisLogEntryInputSchema.safeParse({ ...log, authorStaffProfileId: "sp-1" });
+    expect(spoofed.success).toBe(false);
+  });
+
+  it("requires nonempty edited text and allows text only on edits", () => {
+    const edit = EmergencyAiDecisionInputSchema.parse({ decision: "edited", text: "  Revised.  " });
+    expect(edit).toEqual({ decision: "edited", text: "Revised." });
+    for (const invalid of [
+      { decision: "edited" },
+      { decision: "edited", text: " " },
+      { decision: "edited", text: "x".repeat(2001) },
+      { decision: "accepted", text: null },
+      { decision: "rejected", text: "Extra" },
+      { decision: "pending" },
+    ]) {
+      expect(EmergencyAiDecisionInputSchema.safeParse(invalid).success).toBe(false);
+    }
+  });
+
+  it("retains offline ids and collector validation and rejects supplied actors", () => {
+    const mark = MusterEntryInputSchema.parse({
+      clientId: missing.clientId,
+      eventId: missing.eventId,
+      personKind: missing.personKind,
+      personRefId: missing.personRefId,
+      status: missing.status,
+      assemblyPoint: missing.assemblyPoint,
+      at: missing.at,
+      deviceId: missing.deviceId,
+    });
+    const spoofed = MusterEntryInputSchema.safeParse({ ...mark, recordedByStaffProfileId: "sp-3" });
+    expect(spoofed.success).toBe(false);
+    const release = ReunificationInputSchema.parse({
+      clientId: reunion.clientId,
+      eventId: reunion.eventId,
+      learnerId: reunion.learnerId,
+      collectorKind: reunion.collectorKind,
+      collectorRefId: reunion.collectorRefId,
+      verification: reunion.verification,
+      releasedAt: reunion.releasedAt,
+      deviceId: reunion.deviceId,
+    });
+    const missingCollector = ReunificationInputSchema.safeParse({
+      ...release,
+      collectorRefId: null,
+    });
+    expect(missingCollector.success).toBe(false);
   });
 });

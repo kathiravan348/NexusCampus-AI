@@ -125,6 +125,17 @@ export const MusterEntrySchema = z.strictObject({
 });
 export type MusterEntry = z.infer<typeof MusterEntrySchema>;
 
+const hasCollectorRef = (row: {
+  collectorKind: z.infer<typeof CollectorKindSchema>;
+  collectorRefId: string | null;
+}) =>
+  (row.collectorKind === "guardian" || row.collectorKind === "authorised_person") ===
+  (row.collectorRefId !== null);
+const collectorRefIssue = {
+  message: "collectorRefId is set exactly for guardians and authorised people",
+  path: ["collectorRefId"],
+};
+
 /** A learner handed to a collector after an event (L3). A person releases the child, never a device (D192 rule 1). */
 export const ReunificationSchema = z
   .strictObject({
@@ -139,15 +150,7 @@ export const ReunificationSchema = z
     releasedAt: UtcDateTimeSchema,
     ...offlineFields,
   })
-  .refine(
-    (r) =>
-      (r.collectorKind === "guardian" || r.collectorKind === "authorised_person") ===
-      (r.collectorRefId !== null),
-    {
-      message: "collectorRefId is set exactly for guardians and authorised people",
-      path: ["collectorRefId"],
-    },
-  );
+  .refine(hasCollectorRef, collectorRefIssue);
 export type Reunification = z.infer<typeof ReunificationSchema>;
 
 export const CrisisLogKindSchema = z.enum(["decision", "update", "action"]);
@@ -210,3 +213,54 @@ export const EmergencyAiDraftSchema = z
     }
   });
 export type EmergencyAiDraft = z.infer<typeof EmergencyAiDraftSchema>;
+
+export const EmergencyStartInputSchema = z.strictObject({
+  campusId: EmergencyEventSchema.shape.campusId,
+  kind: EmergencyKindSchema,
+  mode: EmergencyModeSchema,
+  title: NameSchema,
+});
+export type EmergencyStartInput = z.infer<typeof EmergencyStartInputSchema>;
+
+export const EmergencyBroadcastInputSchema = EmergencyBroadcastSchema.pick({
+  eventId: true,
+  channels: true,
+  audiences: true,
+  message: true,
+  aiDraftId: true,
+});
+export type EmergencyBroadcastInput = z.infer<typeof EmergencyBroadcastInputSchema>;
+
+export const CrisisLogEntryInputSchema = CrisisLogEntrySchema.pick({
+  eventId: true,
+  kind: true,
+  text: true,
+});
+export type CrisisLogEntryInput = z.infer<typeof CrisisLogEntryInputSchema>;
+
+export const EmergencyAiDecisionInputSchema = z.discriminatedUnion("decision", [
+  z.strictObject({ decision: z.literal("edited"), text: trimmed(2000) }),
+  z.strictObject({ decision: z.enum(["accepted", "rejected"]) }),
+]);
+export type EmergencyAiDecisionInput = z.infer<typeof EmergencyAiDecisionInputSchema>;
+
+export const MusterEntryInputSchema = MusterEntrySchema.omit({
+  id: true,
+  tenantId: true,
+  recordedByStaffProfileId: true,
+});
+export type MusterEntryInput = z.infer<typeof MusterEntryInputSchema>;
+
+export const ReunificationInputSchema = z
+  .strictObject({
+    eventId: ReunificationSchema.shape.eventId,
+    learnerId: ReunificationSchema.shape.learnerId,
+    collectorKind: ReunificationSchema.shape.collectorKind,
+    collectorRefId: ReunificationSchema.shape.collectorRefId,
+    verification: ReunificationSchema.shape.verification,
+    releasedAt: ReunificationSchema.shape.releasedAt,
+    clientId: offlineFields.clientId,
+    deviceId: offlineFields.deviceId,
+  })
+  .refine(hasCollectorRef, collectorRefIssue);
+export type ReunificationInput = z.infer<typeof ReunificationInputSchema>;
