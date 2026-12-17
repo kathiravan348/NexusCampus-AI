@@ -84,4 +84,4 @@
 | NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
 | NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | draft | — | 518 |
 | NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | draft | — | 565 |
-| NEX-567 | Services hook tests: wait limit 10 s and test limit 20 s under the full run (as campus / control, NEX-536) | C | ready-for-review | Claude | — |
+| NEX-567 | Services hook tests: wait limit 10 s and test limit 20 s under the full run (as campus / control, NEX-536) | C | done | Claude | — |
