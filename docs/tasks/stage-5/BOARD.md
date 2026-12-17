@@ -10,7 +10,7 @@
 > D170: in NEX-375–385 the dependency on the row before is order only: the planner drops it when the Files do not
 > overlap any task in progress or in review, so Codex and Gemini build modules in parallel.
 
-**Step:** build (frozen D173, 2026-12-09; design D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
+**Step:** release review — every task done, waiting for the Owner (`STAGE-5-RELEASE.md`); build (frozen D173, 2026-12-09; design D140; `docs/PLAN.md` → Stage 5) · **Modules:** M47–M51, M57–M59, M63, M71, M72, M87–M90 ·
 **Module list and order:** approved by the Owner 2026-12-06 (D141).
 
 | ID | Title | Lane | Status | Owner | Depends on |
@@ -160,4 +160,4 @@
 | NEX-460 | Stage 5 screens on real data: real-mode spec | C | done | Claude | 459, 492 |
 | NEX-493 | Seal M49 leave decision notes under `field_health` (V-2, D190); `0097` | D | done | Claude | 460 |
 | NEX-494 | Seal M87 aid decision, end, renewal and reversal notes (V-2, D190); `0098` | D | done | Claude | 493 |
-| NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | draft | — | 460, 493, 494 |
+| NEX-461 | Stage 5 harden & release: offline, i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7, guides | D | done | Claude | 460, 493, 494 |
