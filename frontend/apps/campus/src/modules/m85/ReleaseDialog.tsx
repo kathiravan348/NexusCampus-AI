@@ -26,14 +26,6 @@ export type ReunificationRecordMutation = ReturnType<typeof useRecordReunificati
 type FieldName = "learnerId" | "collectorRefId";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
 
-function todayInZone(timeZone: string): string {
-  try {
-    return new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
-  } catch {
-    return new Date().toISOString().slice(0, 10);
-  }
-}
-
 function CollectorSelect({
   learnerPersonId,
   collectorKind,
@@ -51,7 +43,7 @@ function CollectorSelect({
 }) {
   const t = useText();
   const { timeZone } = useRuntime();
-  const today = todayInZone(timeZone);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
   const guardians = useGuardianRelationships(learnerPersonId);
   const pickups = useAuthorisedPickups(learnerPersonId);
 
