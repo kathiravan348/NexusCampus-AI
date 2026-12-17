@@ -71,6 +71,8 @@ async def _user_id(http: httpx2.AsyncClient, admin: str, user: dict[str, Any], p
     if found:
         return str(found[0]["id"])
     name = (person.get("preferredName") or person["legalName"]).split(" ", 1)
+    if len(name) == 1:  # A one-word preferred name ("Tom"): Keycloak requires a last name, so take the legal one.
+        name.append(person["legalName"].split(" ", 1)[-1])
     res = await http.post(
         f"{admin}/users",
         json={
@@ -79,7 +81,7 @@ async def _user_id(http: httpx2.AsyncClient, admin: str, user: dict[str, Any], p
             "emailVerified": True,
             "enabled": True,
             "firstName": name[0],
-            "lastName": name[1] if len(name) > 1 else "",
+            "lastName": name[1],
             "credentials": [
                 {
                     "type": "password",
