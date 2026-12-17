@@ -944,6 +944,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — மனிதரே முடிவு செய்வார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — மனிதரே முடிவெடுப்பார்",
     "valid": true
   },
@@ -1628,6 +1632,10 @@
     "valid": true
   },
   {
+    "text": "All payments",
+    "valid": true
+  },
+  {
     "text": "All products",
     "valid": true
   },
@@ -1641,6 +1649,10 @@
   },
   {
     "text": "All results",
+    "valid": true
+  },
+  {
+    "text": "All services",
     "valid": true
   },
   {
@@ -1673,6 +1685,10 @@
   },
   {
     "text": "Allergy",
+    "valid": true
+  },
+  {
+    "text": "Allergy check overridden",
     "valid": true
   },
   {
@@ -2748,6 +2764,10 @@
     "valid": true
   },
   {
+    "text": "Breakfast",
+    "valid": true
+  },
+  {
     "text": "Broadcast",
     "valid": true
   },
@@ -3045,6 +3065,10 @@
   },
   {
     "text": "Canteen",
+    "valid": true
+  },
+  {
+    "text": "Canteen & meal plans",
     "valid": true
   },
   {
@@ -4216,6 +4240,10 @@
     "valid": true
   },
   {
+    "text": "Contains: {allergens}",
+    "valid": true
+  },
+  {
     "text": "Content",
     "valid": true
   },
@@ -4788,6 +4816,14 @@
     "valid": true
   },
   {
+    "text": "Daily menus with allergen tags, meal plans, pre-orders, till sales and AI demand forecasts.",
+    "valid": true
+  },
+  {
+    "text": "Daily menus with prices and allergen tags, meal plans, pre-orders, canteen sales and demand forecasts.",
+    "valid": true
+  },
+  {
     "text": "Daily message limit",
     "valid": true
   },
@@ -5100,6 +5136,10 @@
     "valid": true
   },
   {
+    "text": "Dessert",
+    "valid": true
+  },
+  {
     "text": "Destination store",
     "valid": true
   },
@@ -5169,6 +5209,10 @@
   },
   {
     "text": "Digital signature",
+    "valid": true
+  },
+  {
+    "text": "Dinner",
     "valid": true
   },
   {
@@ -6444,6 +6488,10 @@
     "valid": true
   },
   {
+    "text": "Expected waste: {count, plural, one {# portion} other {# portions}}",
+    "valid": true
+  },
+  {
     "text": "Expected {from} – {to}",
     "valid": true
   },
@@ -6872,6 +6920,10 @@
     "valid": true
   },
   {
+    "text": "Forecasts",
+    "valid": true
+  },
+  {
     "text": "Form",
     "valid": true
   },
@@ -7237,6 +7289,10 @@
   },
   {
     "text": "HR and recruitment sections",
+    "valid": true
+  },
+  {
+    "text": "Halal",
     "valid": true
   },
   {
@@ -8004,6 +8060,10 @@
     "valid": true
   },
   {
+    "text": "Items: {items}",
+    "valid": true
+  },
+  {
     "text": "Its page copy was drafted by AI and will be published as written. Publish now?",
     "valid": true
   },
@@ -8029,6 +8089,10 @@
   },
   {
     "text": "JSON கோப்பைப் பதிவேற்றவும் அல்லது கீழே JSON ஐ ஒட்டவும், வேறுபாட்டை முன்னோட்டமிடவும், பின்னர் {locale} க்குச் சரியான மாற்றங்களைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "Jain",
     "valid": true
   },
   {
@@ -8141,6 +8205,10 @@
   },
   {
     "text": "Known to staff",
+    "valid": true
+  },
+  {
+    "text": "Kosher",
     "valid": true
   },
   {
@@ -8700,11 +8768,19 @@
     "valid": true
   },
   {
+    "text": "Lunch",
+    "valid": true
+  },
+  {
     "text": "Lupin",
     "valid": true
   },
   {
     "text": "MFA",
+    "valid": true
+  },
+  {
+    "text": "Main",
     "valid": true
   },
   {
@@ -9152,6 +9228,14 @@
     "valid": true
   },
   {
+    "text": "Meal plan",
+    "valid": true
+  },
+  {
+    "text": "Meal plans",
+    "valid": true
+  },
+  {
     "text": "Means tests",
     "valid": true
   },
@@ -9233,6 +9317,18 @@
   },
   {
     "text": "Members",
+    "valid": true
+  },
+  {
+    "text": "Menu details unavailable",
+    "valid": true
+  },
+  {
+    "text": "Menu item",
+    "valid": true
+  },
+  {
+    "text": "Menus",
     "valid": true
   },
   {
@@ -9880,6 +9976,10 @@
     "valid": true
   },
   {
+    "text": "No active items on this menu.",
+    "valid": true
+  },
+  {
     "text": "No active sessions.",
     "valid": true
   },
@@ -10520,6 +10620,10 @@
     "valid": true
   },
   {
+    "text": "No onion or garlic",
+    "valid": true
+  },
+  {
     "text": "No online tests match this status",
     "valid": true
   },
@@ -11061,6 +11165,10 @@
   },
   {
     "text": "Not permitted",
+    "valid": true
+  },
+  {
+    "text": "Not published yet",
     "valid": true
   },
   {
@@ -12028,6 +12136,10 @@
     "valid": true
   },
   {
+    "text": "Payment",
+    "valid": true
+  },
+  {
     "text": "Payment failed",
     "valid": true
   },
@@ -12260,6 +12372,10 @@
     "valid": true
   },
   {
+    "text": "Placed",
+    "valid": true
+  },
+  {
     "text": "Placeholders are filled with sample values.",
     "valid": true
   },
@@ -12433,6 +12549,10 @@
   },
   {
     "text": "Pre-order meals",
+    "valid": true
+  },
+  {
+    "text": "Pre-orders",
     "valid": true
   },
   {
@@ -13401,6 +13521,14 @@
   },
   {
     "text": "Refused",
+    "valid": true
+  },
+  {
+    "text": "Refused (allergy)",
+    "valid": true
+  },
+  {
+    "text": "Refused: contains an allergen on the learner's record",
     "valid": true
   },
   {
@@ -14392,6 +14520,10 @@
     "valid": true
   },
   {
+    "text": "Sales",
+    "valid": true
+  },
+  {
     "text": "Sales through this affiliate",
     "valid": true
   },
@@ -14960,6 +15092,10 @@
     "valid": true
   },
   {
+    "text": "Services: {services}",
+    "valid": true
+  },
+  {
     "text": "Sesame",
     "valid": true
   },
@@ -15112,6 +15248,10 @@
     "valid": true
   },
   {
+    "text": "Side",
+    "valid": true
+  },
+  {
     "text": "Sign in",
     "valid": true
   },
@@ -15209,6 +15349,10 @@
   },
   {
     "text": "Skipped heading level",
+    "valid": true
+  },
+  {
+    "text": "Snack",
     "valid": true
   },
   {
@@ -17600,6 +17744,14 @@
     "valid": true
   },
   {
+    "text": "Vegan",
+    "valid": true
+  },
+  {
+    "text": "Vegetarian",
+    "valid": true
+  },
+  {
     "text": "Vehicle",
     "valid": true
   },
@@ -18776,6 +18928,10 @@
     "valid": true
   },
   {
+    "text": "celery",
+    "valid": true
+  },
+  {
     "text": "cloud service",
     "valid": true
   },
@@ -18788,6 +18944,10 @@
     "valid": true
   },
   {
+    "text": "crustaceans",
+    "valid": true
+  },
+  {
     "text": "e.g. m02.user.invited",
     "valid": true
   },
@@ -18796,7 +18956,19 @@
     "valid": true
   },
   {
+    "text": "eggs",
+    "valid": true
+  },
+  {
+    "text": "fish",
+    "valid": true
+  },
+  {
     "text": "g",
+    "valid": true
+  },
+  {
+    "text": "gluten",
     "valid": true
   },
   {
@@ -18844,11 +19016,27 @@
     "valid": true
   },
   {
+    "text": "lupin",
+    "valid": true
+  },
+  {
     "text": "mL",
     "valid": true
   },
   {
     "text": "metre",
+    "valid": true
+  },
+  {
+    "text": "milk",
+    "valid": true
+  },
+  {
+    "text": "molluscs",
+    "valid": true
+  },
+  {
+    "text": "mustard",
     "valid": true
   },
   {
@@ -18869,6 +19057,10 @@
   },
   {
     "text": "pack",
+    "valid": true
+  },
+  {
+    "text": "peanuts",
     "valid": true
   },
   {
@@ -18900,6 +19092,14 @@
     "valid": true
   },
   {
+    "text": "sesame",
+    "valid": true
+  },
+  {
+    "text": "soy",
+    "valid": true
+  },
+  {
     "text": "stable",
     "valid": true
   },
@@ -18908,11 +19108,19 @@
     "valid": true
   },
   {
+    "text": "sulphites",
+    "valid": true
+  },
+  {
     "text": "support until {date}",
     "valid": true
   },
   {
     "text": "the learner",
+    "valid": true
+  },
+  {
+    "text": "tree nuts",
     "valid": true
   },
   {
@@ -19156,6 +19364,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# line} other {# lines}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# lost} other {# lost}}",
     "valid": true
   },
@@ -19173,6 +19385,10 @@
   },
   {
     "text": "{count, plural, one {# photo} other {# photos}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# portion} other {# portions}}",
     "valid": true
   },
   {
@@ -19312,6 +19528,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# पंक्ति} other {# पंक्तियाँ}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# परिणाम} other {# परिणाम}}",
     "valid": true
   },
@@ -19361,6 +19581,10 @@
   },
   {
     "text": "{count, plural, one {# सिंक टकराव} other {# सिंक टकराव}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# हिस्सा} other {# हिस्से}}",
     "valid": true
   },
   {
@@ -19421,6 +19645,10 @@
   },
   {
     "text": "{count, plural, one {# நிறுவன மேலெழுதல் ஏற்றுமதிக்குத் தயார்} other {# நிறுவன மேலெழுதல்கள் ஏற்றுமதிக்குத் தயார்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பங்கு} other {# பங்குகள்}}",
     "valid": true
   },
   {
@@ -19489,6 +19717,10 @@
   },
   {
     "text": "{count, plural, one {# முரண்பாடு} other {# முரண்பாடுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# வரி} other {# வரிகள்}}",
     "valid": true
   },
   {
@@ -19657,6 +19889,10 @@
   },
   {
     "text": "{date} · {board}",
+    "valid": true
+  },
+  {
+    "text": "{date} · {service}",
     "valid": true
   },
   {
@@ -21468,6 +21704,10 @@
     "valid": true
   },
   {
+    "text": "अजवाइन",
+    "valid": true
+  },
+  {
     "text": "अजवाइन के पत्ते",
     "valid": true
   },
@@ -21773,6 +22013,10 @@
   },
   {
     "text": "अनुमतियाँ",
+    "valid": true
+  },
+  {
+    "text": "अनुमानित अपव्यय: {count, plural, one {# हिस्सा} other {# हिस्से}}",
     "valid": true
   },
   {
@@ -22596,6 +22840,10 @@
     "valid": true
   },
   {
+    "text": "अभी प्रकाशित नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी प्रस्तुत नहीं किया गया",
     "valid": true
   },
@@ -22677,6 +22925,10 @@
   },
   {
     "text": "अलग समय क्षेत्र",
+    "valid": true
+  },
+  {
+    "text": "अल्पाहार",
     "valid": true
   },
   {
@@ -22852,6 +23104,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृत (एलर्जी)",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत करें",
     "valid": true
   },
@@ -22861,6 +23117,10 @@
   },
   {
     "text": "अस्वीकृत पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृत: इसमें विद्यार्थी के रिकॉर्ड में दर्ज एक एलर्जेन शामिल है",
     "valid": true
   },
   {
@@ -22913,6 +23173,10 @@
   },
   {
     "text": "आइटम",
+    "valid": true
+  },
+  {
+    "text": "आइटम: {items}",
     "valid": true
   },
   {
@@ -24204,6 +24468,10 @@
     "valid": true
   },
   {
+    "text": "इस मेनू में कोई सक्रिय आइटम नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस मॉड्यूल में अभी कोई सामग्री नहीं है।",
     "valid": true
   },
@@ -25005,6 +25273,14 @@
   },
   {
     "text": "एलर्जी",
+    "valid": true
+  },
+  {
+    "text": "एलर्जी जाँच ओवरराइड की गई",
+    "valid": true
+  },
+  {
+    "text": "एलर्जी टैग के साथ दैनिक मेनू, भोजन योजनाएँ, प्री-ऑर्डर, बिक्री और AI मांग पूर्वानुमान।",
     "valid": true
   },
   {
@@ -25932,6 +26208,10 @@
     "valid": true
   },
   {
+    "text": "कीमतों और एलर्जी टैग के साथ दैनिक मेनू, भोजन योजनाएँ, प्री-ऑर्डर, कैंटीन बिक्री और मांग पूर्वानुमान।",
+    "valid": true
+  },
+  {
     "text": "कुंजियाँ",
     "valid": true
   },
@@ -26085,6 +26365,10 @@
   },
   {
     "text": "कैंटीन",
+    "valid": true
+  },
+  {
+    "text": "कैंटीन और भोजन योजनाएँ",
     "valid": true
   },
   {
@@ -26617,6 +26901,10 @@
   },
   {
     "text": "कोर्स प्रतिक्रिया",
+    "valid": true
+  },
+  {
+    "text": "कोशर",
     "valid": true
   },
   {
@@ -27924,6 +28212,10 @@
     "valid": true
   },
   {
+    "text": "जैन",
+    "valid": true
+  },
+  {
     "text": "जैसे m02.user.invited",
     "valid": true
   },
@@ -28928,6 +29220,10 @@
     "valid": true
   },
   {
+    "text": "दोपहर का भोजन",
+    "valid": true
+  },
+  {
     "text": "दोपहर का सत्र",
     "valid": true
   },
@@ -29101,6 +29397,10 @@
   },
   {
     "text": "नामांकित",
+    "valid": true
+  },
+  {
+    "text": "नाश्ता",
     "valid": true
   },
   {
@@ -30684,6 +30984,10 @@
     "valid": true
   },
   {
+    "text": "पूर्वानुमान",
+    "valid": true
+  },
+  {
     "text": "पूर्वाभ्यास तैयार",
     "valid": true
   },
@@ -31696,6 +32000,10 @@
     "valid": true
   },
   {
+    "text": "प्री-ऑर्डर",
+    "valid": true
+  },
+  {
     "text": "प्रोटोकॉल",
     "valid": true
   },
@@ -32184,11 +32492,19 @@
     "valid": true
   },
   {
+    "text": "बिक्री",
+    "valid": true
+  },
+  {
     "text": "बिक्री में नहीं",
     "valid": true
   },
   {
     "text": "बिजली",
+    "valid": true
+  },
+  {
+    "text": "बिना प्याज़ और लहसुन",
     "valid": true
   },
   {
@@ -32740,6 +33056,14 @@
     "valid": true
   },
   {
+    "text": "भोजन योजना",
+    "valid": true
+  },
+  {
+    "text": "भोजन योजनाएँ",
+    "valid": true
+  },
+  {
     "text": "भौतिक",
     "valid": true
   },
@@ -33080,6 +33404,10 @@
     "valid": true
   },
   {
+    "text": "मिठाई",
+    "valid": true
+  },
+  {
     "text": "मिनट",
     "valid": true
   },
@@ -33172,6 +33500,10 @@
     "valid": true
   },
   {
+    "text": "मुख्य व्यंजन",
+    "valid": true
+  },
+  {
     "text": "मुद्रा",
     "valid": true
   },
@@ -33260,6 +33592,14 @@
     "valid": true
   },
   {
+    "text": "मेनू",
+    "valid": true
+  },
+  {
+    "text": "मेनू आइटम",
+    "valid": true
+  },
+  {
     "text": "मेनू खोलें",
     "valid": true
   },
@@ -33273,6 +33613,10 @@
   },
   {
     "text": "मेनू बंद करें",
+    "valid": true
+  },
+  {
+    "text": "मेनू विवरण उपलब्ध नहीं",
     "valid": true
   },
   {
@@ -33977,6 +34321,10 @@
   },
   {
     "text": "राज्य, प्रांत या अमीरात",
+    "valid": true
+  },
+  {
+    "text": "रात का भोजन",
     "valid": true
   },
   {
@@ -34752,6 +35100,10 @@
     "valid": true
   },
   {
+    "text": "विराम पर",
+    "valid": true
+  },
+  {
     "text": "विरोध में मत",
     "valid": true
   },
@@ -34849,6 +35201,10 @@
   },
   {
     "text": "विस्तृत",
+    "valid": true
+  },
+  {
+    "text": "वीगन",
     "valid": true
   },
   {
@@ -35189,6 +35545,14 @@
   },
   {
     "text": "शांत समय में संदेश रोकें",
+    "valid": true
+  },
+  {
+    "text": "शाकाहारी",
+    "valid": true
+  },
+  {
+    "text": "शामिल है: {allergens}",
     "valid": true
   },
   {
@@ -36376,6 +36740,10 @@
     "valid": true
   },
   {
+    "text": "सभी भुगतान",
+    "valid": true
+  },
+  {
     "text": "सभी मोड",
     "valid": true
   },
@@ -36397,6 +36765,10 @@
   },
   {
     "text": "सभी सत्र उपयोग हुए",
+    "valid": true
+  },
+  {
+    "text": "सभी सेवाएँ",
     "valid": true
   },
   {
@@ -36996,6 +37368,10 @@
     "valid": true
   },
   {
+    "text": "साइड डिश",
+    "valid": true
+  },
+  {
     "text": "साइन आउट",
     "valid": true
   },
@@ -37544,6 +37920,10 @@
     "valid": true
   },
   {
+    "text": "सेवाएँ: {services}",
+    "valid": true
+  },
+  {
     "text": "सेवानिवृत्त",
     "valid": true
   },
@@ -37805,6 +38185,10 @@
   },
   {
     "text": "स्नातक के योग्य — स्नातक की पुष्टि एक व्यक्ति करता है",
+    "valid": true
+  },
+  {
+    "text": "स्नैक",
     "valid": true
   },
   {
@@ -38125,6 +38509,10 @@
   },
   {
     "text": "हल करें",
+    "valid": true
+  },
+  {
+    "text": "हलाल",
     "valid": true
   },
   {
@@ -38756,6 +39144,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து கட்டண முறைகளும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து காயங்களும்",
     "valid": true
   },
@@ -38809,6 +39201,10 @@
   },
   {
     "text": "அனைத்து விண்ணப்பங்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து வேளைகளும்",
     "valid": true
   },
   {
@@ -41016,6 +41412,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பட்டியலில் செயலில் உள்ள உணவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பட்டியலில் மாணவர்கள் இல்லை",
     "valid": true
   },
@@ -41193,6 +41593,10 @@
   },
   {
     "text": "இந்தியா (IN)",
+    "valid": true
+  },
+  {
+    "text": "இனிப்பு",
     "valid": true
   },
   {
@@ -41568,6 +41972,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வேலை வாய்ப்பு அறிவிப்புகள் இல்லை",
     "valid": true
   },
@@ -41673,6 +42081,10 @@
   },
   {
     "text": "இரவல்கள்",
+    "valid": true
+  },
+  {
+    "text": "இரவு உணவு",
     "valid": true
   },
   {
@@ -42268,6 +42680,10 @@
     "valid": true
   },
   {
+    "text": "உணவகம் மற்றும் உணவுத் திட்டங்கள்",
+    "valid": true
+  },
+  {
     "text": "உணவு",
     "valid": true
   },
@@ -42276,7 +42692,23 @@
     "valid": true
   },
   {
+    "text": "உணவு வகை",
+    "valid": true
+  },
+  {
+    "text": "உணவுகள்: {items}",
+    "valid": true
+  },
+  {
     "text": "உணவுடன்",
+    "valid": true
+  },
+  {
+    "text": "உணவுத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "உணவுத் திட்டம்",
     "valid": true
   },
   {
@@ -42285,6 +42717,14 @@
   },
   {
     "text": "உணவுப் பட்டியலைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "உணவுப் பட்டியல் விவரம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "உணவுப் பட்டியல்கள்",
     "valid": true
   },
   {
@@ -42541,6 +42981,10 @@
   },
   {
     "text": "உள்ளடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "உள்ளடக்கம்: {allergens}",
     "valid": true
   },
   {
@@ -42885,6 +43329,10 @@
   },
   {
     "text": "எதிர்பார்க்கப்படும் முடிவு",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கப்படும் வீணாகும் அளவு: {count, plural, one {# பங்கு} other {# பங்குகள்}}",
     "valid": true
   },
   {
@@ -43524,7 +43972,15 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வாமை குறிப்புகளுடன் தினசரி உணவுப் பட்டியல், உணவுத் திட்டங்கள், முன்பதிவுகள், விற்பனை மற்றும் AI தேவை முன்னறிவிப்புகள்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வாமைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமைச் சரிபார்ப்பு மீறப்பட்டது",
     "valid": true
   },
   {
@@ -44752,6 +45208,10 @@
     "valid": true
   },
   {
+    "text": "காலை உணவு",
+    "valid": true
+  },
+  {
     "text": "கி.",
     "valid": true
   },
@@ -45600,6 +46060,10 @@
     "valid": true
   },
   {
+    "text": "கோஷர்",
+    "valid": true
+  },
+  {
     "text": "சக மாணவர் மதிப்பாய்வு",
     "valid": true
   },
@@ -46153,6 +46617,10 @@
   },
   {
     "text": "சிறு உரை",
+    "valid": true
+  },
+  {
+    "text": "சிற்றுண்டி",
     "valid": true
   },
   {
@@ -46828,6 +47296,10 @@
     "valid": true
   },
   {
+    "text": "சைவம்",
+    "valid": true
+  },
+  {
     "text": "சொத்தின் நிலை",
     "valid": true
   },
@@ -46913,6 +47385,10 @@
   },
   {
     "text": "சோயா",
+    "valid": true
+  },
+  {
+    "text": "ஜெயின்",
     "valid": true
   },
   {
@@ -47837,6 +48313,10 @@
   },
   {
     "text": "தீவிரம்",
+    "valid": true
+  },
+  {
+    "text": "துணை உணவு",
     "valid": true
   },
   {
@@ -50460,6 +50940,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பதிவு சேமிக்கப்பட்டது",
     "valid": true
   },
@@ -52240,6 +52724,10 @@
     "valid": true
   },
   {
+    "text": "மதிய உணவு",
+    "valid": true
+  },
+  {
     "text": "மத்திய கிழக்கு (ME)",
     "valid": true
   },
@@ -52337,6 +52825,14 @@
   },
   {
     "text": "மறுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மறுக்கப்பட்டது (ஒவ்வாமை)",
+    "valid": true
+  },
+  {
+    "text": "மறுக்கப்பட்டது: மாணவரின் பதிவில் உள்ள ஒவ்வாமைப் பொருள் இதில் உள்ளது",
     "valid": true
   },
   {
@@ -53020,11 +53516,19 @@
     "valid": true
   },
   {
+    "text": "முட்டைகள்",
+    "valid": true
+  },
+  {
     "text": "முதன்மை",
     "valid": true
   },
   {
     "text": "முதன்மை ஆய்வாளர்",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை உணவு",
     "valid": true
   },
   {
@@ -53117,6 +53621,10 @@
   },
   {
     "text": "முன் தேவைகள்: {modules}",
+    "valid": true
+  },
+  {
+    "text": "முன்னறிவிப்புகள்",
     "valid": true
   },
   {
@@ -53613,6 +54121,10 @@
   },
   {
     "text": "ரீம்",
+    "valid": true
+  },
+  {
+    "text": "ரொக்கம்",
     "valid": true
   },
   {
@@ -54588,6 +55100,10 @@
     "valid": true
   },
   {
+    "text": "வாலட்",
+    "valid": true
+  },
+  {
     "text": "விசாரணை",
     "valid": true
   },
@@ -54972,6 +55488,10 @@
     "valid": true
   },
   {
+    "text": "விற்பனை",
+    "valid": true
+  },
+  {
     "text": "விற்பனையாளரின் விலைப்புள்ளி",
     "valid": true
   },
@@ -55009,6 +55529,10 @@
   },
   {
     "text": "விலை முரண்பாடு",
+    "valid": true
+  },
+  {
+    "text": "விலைகள் மற்றும் ஒவ்வாமை குறிப்புகளுடன் தினசரி உணவுப் பட்டியல், உணவுத் திட்டங்கள், முன்பதிவுகள், உணவக விற்பனை மற்றும் தேவை முன்னறிவிப்புகள்.",
     "valid": true
   },
   {
@@ -55156,6 +55680,10 @@
     "valid": true
   },
   {
+    "text": "வீகன்",
+    "valid": true
+  },
+  {
     "text": "வீடியோ",
     "valid": true
   },
@@ -55165,6 +55693,10 @@
   },
   {
     "text": "வீட்டுக்கு அனுப்பப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "வெங்காயம், பூண்டு இல்லாதது",
     "valid": true
   },
   {
@@ -55380,7 +55912,19 @@
     "valid": true
   },
   {
+    "text": "வேளை",
+    "valid": true
+  },
+  {
+    "text": "வேளைகள்: {services}",
+    "valid": true
+  },
+  {
     "text": "வைத்திருப்பவர்",
+    "valid": true
+  },
+  {
+    "text": "ஹலால்",
     "valid": true
   },
   {

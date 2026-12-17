@@ -1,0 +1,130 @@
+import {
+  PreOrderStatusSchema,
+  type DailyMenu,
+  type PreOrder,
+  type PreOrderStatus,
+} from "@nexus/contracts";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { useDailyMenus, useMenuItems, usePreOrders } from "@nexus/services";
+import { Badge, EmptyState, Select } from "@nexus/ui-core";
+import { useMemo, useState } from "react";
+import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { usePatientName } from "../m61/usePatientName";
+import { card } from "./MenusTab";
+
+const STATUS_TONE: Readonly<Record<PreOrderStatus, "info" | "success" | "neutral" | "danger">> = {
+  placed: "info",
+  collected: "success",
+  cancelled: "neutral",
+  refused_allergy: "danger",
+};
+
+/** Meal pre-orders list (M54, `m54.preorder.create` or `m54.menu.manage`). Never names a learner's allergen. */
+export function PreOrdersTab() {
+  const t = useText();
+  const [status, setStatus] = useState<PreOrderStatus | "">("");
+  const orders = usePreOrders(status === "" ? {} : { status });
+  const menus = useDailyMenus();
+  const menuItems = useMenuItems();
+
+  const menuById = useMemo(() => {
+    const map = new Map<string, DailyMenu>();
+    for (const menu of menus.data?.items ?? []) {
+      map.set(menu.id, menu);
+    }
+    return map;
+  }, [menus.data]);
+
+  const itemNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const item of menuItems.data?.items ?? []) {
+      map.set(item.id, item.name);
+    }
+    return map;
+  }, [menuItems.data]);
+
+  const options = [
+    { value: "", label: t("m54.filter.allStatuses") },
+    ...PreOrderStatusSchema.options.map((value) => ({
+      value,
+      label: t(`m54.preorder.status.${camel(value)}`),
+    })),
+  ];
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-section-title font-semibold">{t("m54.tab.preOrders")}</h2>
+      <div className="max-w-xs">
+        <Select
+          label={t("m54.filter.status")}
+          options={options}
+          value={status}
+          onChange={(event) => setStatus(event.target.value as PreOrderStatus | "")}
+        />
+      </div>
+      {!orders.data ? (
+        <TimeQueryState query={orders} />
+      ) : orders.data.items.length === 0 ? (
+        <EmptyState title={t("common.empty")} />
+      ) : (
+        <ul aria-label={t("m54.tab.preOrders")} className="grid gap-2 sm:grid-cols-2">
+          {orders.data.items.map((order) => (
+            <PreOrderRow
+              key={order.id}
+              order={order}
+              menu={menuById.get(order.dailyMenuId) ?? null}
+              itemNameById={itemNameById}
+            />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function PreOrderRow({
+  order,
+  menu,
+  itemNameById,
+}: {
+  readonly order: PreOrder;
+  readonly menu: DailyMenu | null;
+  readonly itemNameById: ReadonlyMap<string, string>;
+}) {
+  const t = useText();
+  const { locale, timeZone } = useRuntime();
+  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const learner = usePatientName("learner", order.learnerId);
+  const itemNames = order.itemIds
+    .map((id) => itemNameById.get(id) ?? t("m54.preorder.unknownItem"))
+    .join(", ");
+
+  return (
+    <li className={card}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-text-primary">{learner}</h3>
+        <Badge tone={STATUS_TONE[order.status]}>
+          {t(`m54.preorder.status.${camel(order.status)}`)}
+        </Badge>
+      </div>
+      <p className="text-body-sm text-text-secondary">
+        {menu !== null
+          ? t("m54.preorder.menu", {
+              date: formatDate(menu.date, { locale: safeLocale, timeZone }),
+              service: t(`m54.service.${camel(menu.service)}`),
+            })
+          : t("m54.preorder.menuUnavailable")}
+      </p>
+      <p className="text-body-sm text-text-primary">
+        {t("m54.preorder.items", { items: itemNames })}
+      </p>
+      {order.status === "refused_allergy" && (
+        <p className="text-body-sm font-medium text-text-primary">
+          {t("m54.preorder.refusedAllergyNote")}
+        </p>
+      )}
+    </li>
+  );
+}

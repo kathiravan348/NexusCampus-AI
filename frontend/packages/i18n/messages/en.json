@@ -22171,6 +22171,318 @@
     "message": "Sell at canteen",
     "description": "Permission description: Record canteen sales at the counter."
   },
+  "m54.nav.title": {
+    "message": "Canteen & meal plans",
+    "description": "Navigation title and page heading for the Canteen & meal plans module."
+  },
+  "m54.nav.summary": {
+    "message": "Daily menus with allergen tags, meal plans, pre-orders, till sales and AI demand forecasts.",
+    "description": "Short summary of the Canteen & meal plans module shown in navigation or cards."
+  },
+  "m54.page.intro": {
+    "message": "Daily menus with prices and allergen tags, meal plans, pre-orders, canteen sales and demand forecasts.",
+    "description": "Introductory sentence under the Canteen & meal plans page heading."
+  },
+  "m54.page.offline": {
+    "message": "You are offline. Previously loaded records are available.",
+    "description": "Status notice shown on the Canteen & meal plans page when the device is offline."
+  },
+  "m54.tab.menus": {
+    "message": "Menus",
+    "description": "Tab label for upcoming daily canteen menus."
+  },
+  "m54.tab.mealPlans": {
+    "message": "Meal plans",
+    "description": "Tab label for learner meal plans."
+  },
+  "m54.tab.preOrders": {
+    "message": "Pre-orders",
+    "description": "Tab label for meal pre-orders."
+  },
+  "m54.tab.sales": {
+    "message": "Sales",
+    "description": "Tab label for canteen till sales."
+  },
+  "m54.tab.forecasts": {
+    "message": "Forecasts",
+    "description": "Tab label for AI demand and waste forecasts."
+  },
+  "m54.filter.service": {
+    "message": "Service",
+    "description": "Label for the meal service filter dropdown."
+  },
+  "m54.filter.allServices": {
+    "message": "All services",
+    "description": "Option in the meal service filter that shows all meal services."
+  },
+  "m54.filter.status": {
+    "message": "Status",
+    "description": "Label for the status filter dropdown in meal plans and pre-orders."
+  },
+  "m54.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Option in the status filter that shows records of every status."
+  },
+  "m54.filter.payment": {
+    "message": "Payment",
+    "description": "Label for the till sale payment method filter dropdown."
+  },
+  "m54.filter.allPayments": {
+    "message": "All payments",
+    "description": "Option in the payment filter that shows sales of every payment method."
+  },
+  "m54.filter.decision": {
+    "message": "Decision",
+    "description": "Label for the AI forecast decision filter dropdown."
+  },
+  "m54.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Option in the decision filter that shows forecasts of every decision state."
+  },
+  "m54.service.breakfast": {
+    "message": "Breakfast",
+    "description": "Meal service label for breakfast."
+  },
+  "m54.service.lunch": {
+    "message": "Lunch",
+    "description": "Meal service label for lunch."
+  },
+  "m54.service.snack": {
+    "message": "Snack",
+    "description": "Meal service label for snack service."
+  },
+  "m54.service.dinner": {
+    "message": "Dinner",
+    "description": "Meal service label for dinner."
+  },
+  "m54.category.main": {
+    "message": "Main",
+    "description": "Menu item category badge for a main dish."
+  },
+  "m54.category.side": {
+    "message": "Side",
+    "description": "Menu item category badge for a side dish."
+  },
+  "m54.category.snack": {
+    "message": "Snack",
+    "description": "Menu item category badge for a snack."
+  },
+  "m54.category.drink": {
+    "message": "Drink",
+    "description": "Menu item category badge for a beverage."
+  },
+  "m54.category.dessert": {
+    "message": "Dessert",
+    "description": "Menu item category badge for a dessert."
+  },
+  "m54.allergen.gluten": {
+    "message": "gluten",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.crustaceans": {
+    "message": "crustaceans",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.eggs": {
+    "message": "eggs",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.fish": {
+    "message": "fish",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.peanuts": {
+    "message": "peanuts",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.soy": {
+    "message": "soy",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.milk": {
+    "message": "milk",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.treeNuts": {
+    "message": "tree nuts",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.celery": {
+    "message": "celery",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.mustard": {
+    "message": "mustard",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.sesame": {
+    "message": "sesame",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.sulphites": {
+    "message": "sulphites",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.lupin": {
+    "message": "lupin",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.allergen.molluscs": {
+    "message": "molluscs",
+    "description": "Food allergen name shown inside a menu item allergen badge."
+  },
+  "m54.diet.vegetarian": {
+    "message": "Vegetarian",
+    "description": "Diet tag badge on a menu item."
+  },
+  "m54.diet.vegan": {
+    "message": "Vegan",
+    "description": "Diet tag badge on a menu item."
+  },
+  "m54.diet.halal": {
+    "message": "Halal",
+    "description": "Diet tag badge on a menu item."
+  },
+  "m54.diet.kosher": {
+    "message": "Kosher",
+    "description": "Diet tag badge on a menu item."
+  },
+  "m54.diet.jain": {
+    "message": "Jain",
+    "description": "Diet tag badge on a menu item."
+  },
+  "m54.diet.noOnionGarlic": {
+    "message": "No onion or garlic",
+    "description": "Diet tag badge on a menu item without onion or garlic."
+  },
+  "m54.menu.notPublished": {
+    "message": "Not published yet",
+    "description": "Badge shown to menu managers on a daily menu that is not yet published."
+  },
+  "m54.menu.containsAllergens": {
+    "message": "Contains: {allergens}",
+    "description": "Allergen warning badge on a menu item listing its allergens."
+  },
+  "m54.menu.noActiveItems": {
+    "message": "No active items on this menu.",
+    "description": "Fallback note when a daily menu has no active items to display."
+  },
+  "m54.mealPlan.status.active": {
+    "message": "Active",
+    "description": "Meal plan status badge for an active plan."
+  },
+  "m54.mealPlan.status.paused": {
+    "message": "Paused",
+    "description": "Meal plan status badge for a paused plan."
+  },
+  "m54.mealPlan.status.ended": {
+    "message": "Ended",
+    "description": "Meal plan status badge for an ended plan."
+  },
+  "m54.mealPlan.services": {
+    "message": "Services: {services}",
+    "description": "Line on a meal plan card listing the included meal services."
+  },
+  "m54.mealPlan.dates": {
+    "message": "{start} – {end}",
+    "description": "Date range for a meal plan."
+  },
+  "m54.preorder.status.placed": {
+    "message": "Placed",
+    "description": "Pre-order status badge for a placed order."
+  },
+  "m54.preorder.status.collected": {
+    "message": "Collected",
+    "description": "Pre-order status badge for a collected order."
+  },
+  "m54.preorder.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Pre-order status badge for a cancelled order."
+  },
+  "m54.preorder.status.refusedAllergy": {
+    "message": "Refused (allergy)",
+    "description": "Pre-order status badge when an order was refused due to an allergy match."
+  },
+  "m54.preorder.menu": {
+    "message": "{date} · {service}",
+    "description": "Menu date and meal service line on a pre-order or forecast card."
+  },
+  "m54.preorder.menuUnavailable": {
+    "message": "Menu details unavailable",
+    "description": "Fallback text when a referenced daily menu is not loaded."
+  },
+  "m54.preorder.items": {
+    "message": "Items: {items}",
+    "description": "Line on a pre-order card listing the ordered menu items."
+  },
+  "m54.preorder.unknownItem": {
+    "message": "Menu item",
+    "description": "Fallback name when a referenced menu item is not found."
+  },
+  "m54.preorder.refusedAllergyNote": {
+    "message": "Refused: contains an allergen on the learner's record",
+    "description": "Privacy-safe explanation shown on a pre-order refused for an allergy match without naming the allergen."
+  },
+  "m54.sale.buyer.guest": {
+    "message": "Guest",
+    "description": "Buyer label for a canteen till sale made to a guest."
+  },
+  "m54.sale.linesCount": {
+    "message": "{count, plural, one {# line} other {# lines}}",
+    "description": "Number of item lines in a canteen till sale."
+  },
+  "m54.sale.payment.wallet": {
+    "message": "Wallet",
+    "description": "Payment method badge for a till sale paid from the campus wallet."
+  },
+  "m54.sale.payment.cash": {
+    "message": "Cash",
+    "description": "Payment method badge for a till sale paid in cash."
+  },
+  "m54.sale.payment.mealPlan": {
+    "message": "Meal plan",
+    "description": "Payment method badge for a till sale covered by a meal plan."
+  },
+  "m54.sale.allergyOverride": {
+    "message": "Allergy check overridden",
+    "description": "Badge shown on a till sale where staff overrode an allergy check; never reveals the reason."
+  },
+  "m54.forecast.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Badge identifying an AI demand forecast that requires a human decision."
+  },
+  "m54.forecast.decision.pending": {
+    "message": "Pending",
+    "description": "Forecast decision badge when no staff member has decided yet."
+  },
+  "m54.forecast.decision.accepted": {
+    "message": "Accepted",
+    "description": "Forecast decision badge when a staff member accepted the forecast."
+  },
+  "m54.forecast.decision.edited": {
+    "message": "Edited",
+    "description": "Forecast decision badge when a staff member edited and accepted the forecast."
+  },
+  "m54.forecast.decision.rejected": {
+    "message": "Rejected",
+    "description": "Forecast decision badge when a staff member rejected the forecast."
+  },
+  "m54.forecast.portions": {
+    "message": "{count, plural, one {# portion} other {# portions}}",
+    "description": "Expected portion count for one menu item in a demand forecast."
+  },
+  "m54.forecast.expectedWaste": {
+    "message": "Expected waste: {count, plural, one {# portion} other {# portions}}",
+    "description": "Expected food waste count in portions on a demand forecast card."
+  },
+  "m54.forecast.reasons": {
+    "message": "Reasons",
+    "description": "Heading above the list of reasons explaining an AI demand forecast."
+  },
+  "m54.forecast.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Timestamp showing when a staff member decided on a demand forecast."
+  },
   "m55.permission.storeRead": {
     "message": "View store",
     "description": "Permission description: View the campus store catalogue and stock."
