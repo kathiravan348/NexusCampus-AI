@@ -841,6 +841,19 @@ Open **Transport** where your institution has enabled it and your role can view 
 
 Previously loaded records remain available offline. Editing routes, vehicles and assignments, starting or ending trips, recording offline boarding scans, sending delay alerts and deciding on route suggestions are not available on this screen yet.
 
+## Hostel & boarding
+
+Open **Hostel & boarding** where your institution has enabled it and your role can view hostel records or request out-passes. Roles that can view hostel records see active blocks with their rooms and the bed allocations returned for their scope (hostel managers across the institution, wardens for their blocks, and learners for themselves). Hostel managers and wardens also see **Roll calls** and their marks. Out-passes and mess subscriptions show for your scope, including guardians for their own children even without block access. Hostel managers also see inactive blocks and rooms and **Allocation suggestions**. Each tab loads only when you open it, and rooms or roll call marks load only when you expand a row.
+
+- In **Blocks & rooms**, filter by **Campus**. Choose **Show rooms** on a block to view its rooms with floor, bed count and **Accessible** badges. Hostel managers can turn on **Include inactive** to view inactive blocks and rooms marked **Inactive**.
+- In **Allocations**, filter by **Status** (**Active** or **Ended**) to review bed allocations newest start date first with learner, block, room, bed, dates and status badge. Choose **Show ended reason** on an ended allocation to view why it ended.
+- In **Roll calls** (hostel managers and wardens), filter by **Block**, **Kind** (**Night**, **Morning**, or **Other**) and **Date** to review roll calls newest first. Choose **Show marks** to view marks oldest first with learner, status badge (**Present**, **Absent**, **On leave**, or **Sick bay**) and time; a later mark for the same learner carries a **Correction** badge while keeping the earlier mark visible.
+- In **Out-passes**, filter by **Status** (**Requested**, **Approved**, **Rejected**, **Out**, **Returned**, or **Overdue**) to review passes newest leave time first with learner, leave and return-by times, collector badge and status badge. Choose **Show details** to view the reason, guardian approval time and decider inside the opened row.
+- In **Mess**, review mess subscriptions with learner, block, meal service badges, diet tags and dates.
+- In **Allocation suggestions** (hostel managers only), filter by **Block** and **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review suggestions labelled **AI suggestion — a person decides**, showing proposed learner-room-bed allocations, reasons and decision status.
+
+Previously loaded records remain available offline. Managing blocks, rooms and allocations, taking offline roll calls, requesting or deciding out-passes, changing mess subscriptions and deciding on allocation suggestions are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

@@ -22463,6 +22463,370 @@
     "message": "Approve out-pass",
     "description": "Permission description: Approve or refuse hostel out-pass requests."
   },
+  "m53.nav.title": {
+    "message": "Hostel & boarding",
+    "description": "Navigation title and page heading for the M53 hostel & boarding module."
+  },
+  "m53.nav.summary": {
+    "message": "Blocks, rooms, allocations, roll calls, out-passes, mess and suggestions.",
+    "description": "One-line summary on the home tile for the M53 hostel & boarding module."
+  },
+  "m53.page.intro": {
+    "message": "View hostel blocks and rooms, bed allocations, roll calls, out-passes, mess subscriptions and room allocation suggestions.",
+    "description": "Introductory paragraph at the top of the M53 hostel & boarding page."
+  },
+  "m53.page.offline": {
+    "message": "Offline — showing previously loaded hostel records.",
+    "description": "Status banner shown when viewing the M53 hostel page offline with cached data."
+  },
+  "m53.tab.blocks": {
+    "message": "Blocks & rooms",
+    "description": "Tab label for hostel blocks and rooms list in M53."
+  },
+  "m53.tab.allocations": {
+    "message": "Allocations",
+    "description": "Tab label for bed allocations in M53."
+  },
+  "m53.tab.rollCalls": {
+    "message": "Roll calls",
+    "description": "Tab label for hostel roll calls in M53."
+  },
+  "m53.tab.outPasses": {
+    "message": "Out-passes",
+    "description": "Tab label for hostel out-passes in M53."
+  },
+  "m53.tab.mess": {
+    "message": "Mess",
+    "description": "Tab label for mess subscriptions in M53."
+  },
+  "m53.tab.suggestions": {
+    "message": "Allocation suggestions",
+    "description": "Tab label for AI room allocation suggestions in M53."
+  },
+  "m53.filter.campus": {
+    "message": "Campus",
+    "description": "Filter label for selecting a campus in the M53 blocks tab."
+  },
+  "m53.filter.allCampuses": {
+    "message": "All campuses",
+    "description": "Option to show hostel blocks across all campuses."
+  },
+  "m53.filter.includeInactive": {
+    "message": "Include inactive",
+    "description": "Manager-only switch label to include inactive hostel blocks and rooms."
+  },
+  "m53.filter.status": {
+    "message": "Status",
+    "description": "Filter label for selecting a status in M53 tabs."
+  },
+  "m53.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Option to show records of any status in M53."
+  },
+  "m53.filter.block": {
+    "message": "Block",
+    "description": "Filter label for selecting a hostel block in M53."
+  },
+  "m53.filter.allBlocks": {
+    "message": "All blocks",
+    "description": "Option to show records across all hostel blocks."
+  },
+  "m53.filter.kind": {
+    "message": "Kind",
+    "description": "Filter label for selecting a roll call kind in M53."
+  },
+  "m53.filter.allKinds": {
+    "message": "All kinds",
+    "description": "Option to show roll calls of any kind in M53."
+  },
+  "m53.filter.date": {
+    "message": "Date",
+    "description": "Filter label for selecting a calendar date in the M53 roll calls tab."
+  },
+  "m53.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for selecting an AI suggestion decision in M53."
+  },
+  "m53.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Option to show AI allocation suggestions with any decision status."
+  },
+  "m53.badge.inactive": {
+    "message": "Inactive",
+    "description": "Badge shown on inactive hostel blocks or rooms for managers."
+  },
+  "m53.badge.accessible": {
+    "message": "Accessible",
+    "description": "Badge shown on accessible hostel rooms."
+  },
+  "m53.badge.correction": {
+    "message": "Correction",
+    "description": "Badge shown on a later roll call mark that corrects an earlier mark for the same learner."
+  },
+  "m53.dates.from": {
+    "message": "From {from}",
+    "description": "Date label for an ongoing hostel allocation with no end date."
+  },
+  "m53.dates.period": {
+    "message": "{from} — {to}",
+    "description": "Date range label for a hostel allocation or mess subscription."
+  },
+  "m53.block.unknown": {
+    "message": "Hostel block",
+    "description": "Fallback label when a hostel block name is unavailable."
+  },
+  "m53.block.wardens": {
+    "message": "Wardens: {names}",
+    "description": "Line listing the warden names assigned to a hostel block."
+  },
+  "m53.block.showRooms": {
+    "message": "Show rooms",
+    "description": "Toggle button label to expand and load rooms for a hostel block."
+  },
+  "m53.block.hideRooms": {
+    "message": "Hide rooms",
+    "description": "Toggle button label to collapse rooms for a hostel block."
+  },
+  "m53.block.roomsHeading": {
+    "message": "Rooms",
+    "description": "Accessible list label for rooms inside a hostel block."
+  },
+  "m53.block.gender.male": {
+    "message": "Male",
+    "description": "Badge label for a male hostel block."
+  },
+  "m53.block.gender.female": {
+    "message": "Female",
+    "description": "Badge label for a female hostel block."
+  },
+  "m53.block.gender.mixed": {
+    "message": "Mixed",
+    "description": "Badge label for a mixed-gender hostel block."
+  },
+  "m53.room.unknown": {
+    "message": "Room",
+    "description": "Fallback label when a hostel room number is unavailable."
+  },
+  "m53.room.number": {
+    "message": "Room {number}",
+    "description": "Label displaying a hostel room number."
+  },
+  "m53.room.floor": {
+    "message": "Floor {floor}",
+    "description": "Label displaying the floor number of a hostel room."
+  },
+  "m53.room.beds": {
+    "message": "{count, plural, one {# bed} other {# beds}}",
+    "description": "Label displaying the number of beds in a hostel room."
+  },
+  "m53.allocation.bed": {
+    "message": "Bed {number}",
+    "description": "Label displaying a bed number in a bed allocation."
+  },
+  "m53.allocation.status.active": {
+    "message": "Active",
+    "description": "Status badge for an active bed allocation."
+  },
+  "m53.allocation.status.ended": {
+    "message": "Ended",
+    "description": "Status badge for an ended bed allocation."
+  },
+  "m53.allocation.showReason": {
+    "message": "Show ended reason",
+    "description": "Toggle button to reveal the ended reason on an ended bed allocation."
+  },
+  "m53.allocation.hideReason": {
+    "message": "Hide ended reason",
+    "description": "Toggle button to hide the ended reason on an ended bed allocation."
+  },
+  "m53.allocation.endedReason": {
+    "message": "Ended reason: {reason}",
+    "description": "Detail line showing why a bed allocation ended, shown only when expanded."
+  },
+  "m53.rollCall.kind.night": {
+    "message": "Night",
+    "description": "Roll call kind badge for a night roll call."
+  },
+  "m53.rollCall.kind.morning": {
+    "message": "Morning",
+    "description": "Roll call kind badge for a morning roll call."
+  },
+  "m53.rollCall.kind.other": {
+    "message": "Other",
+    "description": "Roll call kind badge for another roll call."
+  },
+  "m53.rollCall.takenBy": {
+    "message": "Taken by {name}",
+    "description": "Line showing the staff member who took a roll call."
+  },
+  "m53.rollCall.showMarks": {
+    "message": "Show marks",
+    "description": "Toggle button to expand and load marks for a roll call."
+  },
+  "m53.rollCall.hideMarks": {
+    "message": "Hide marks",
+    "description": "Toggle button to collapse marks for a roll call."
+  },
+  "m53.rollCall.marksHeading": {
+    "message": "Marks",
+    "description": "Accessible list label for marks inside a roll call."
+  },
+  "m53.rollCall.status.present": {
+    "message": "Present",
+    "description": "Roll call mark status badge for present."
+  },
+  "m53.rollCall.status.absent": {
+    "message": "Absent",
+    "description": "Roll call mark status badge for absent."
+  },
+  "m53.rollCall.status.onLeave": {
+    "message": "On leave",
+    "description": "Roll call mark status badge for on leave."
+  },
+  "m53.rollCall.status.sickBay": {
+    "message": "Sick bay",
+    "description": "Roll call mark status badge for sick bay."
+  },
+  "m53.outPass.window": {
+    "message": "Leave {leave} · Return by {returnBy}",
+    "description": "Line showing the leave and return-by times for an out-pass."
+  },
+  "m53.outPass.collector.guardian": {
+    "message": "Guardian",
+    "description": "Collector kind badge for a guardian collecting a boarder."
+  },
+  "m53.outPass.collector.authorisedPerson": {
+    "message": "Authorised person",
+    "description": "Collector kind badge for an authorised person collecting a boarder."
+  },
+  "m53.outPass.collector.staff": {
+    "message": "Staff",
+    "description": "Collector kind badge for staff accompanying a boarder."
+  },
+  "m53.outPass.collector.transport": {
+    "message": "Transport",
+    "description": "Collector kind badge for institution transport."
+  },
+  "m53.outPass.status.requested": {
+    "message": "Requested",
+    "description": "Out-pass status badge for requested."
+  },
+  "m53.outPass.status.approved": {
+    "message": "Approved",
+    "description": "Out-pass status badge for approved."
+  },
+  "m53.outPass.status.rejected": {
+    "message": "Rejected",
+    "description": "Out-pass status badge for rejected."
+  },
+  "m53.outPass.status.out": {
+    "message": "Out",
+    "description": "Out-pass status badge for a boarder currently out."
+  },
+  "m53.outPass.status.returned": {
+    "message": "Returned",
+    "description": "Out-pass status badge for a returned boarder."
+  },
+  "m53.outPass.status.overdue": {
+    "message": "Overdue",
+    "description": "Out-pass status badge for an overdue boarder."
+  },
+  "m53.outPass.showDetails": {
+    "message": "Show details",
+    "description": "Toggle button to expand out-pass reason, guardian approval time and decider."
+  },
+  "m53.outPass.hideDetails": {
+    "message": "Hide details",
+    "description": "Toggle button to collapse out-pass details."
+  },
+  "m53.outPass.reason": {
+    "message": "Reason: {reason}",
+    "description": "Detail line displaying the sealed out-pass reason inside an opened row."
+  },
+  "m53.outPass.guardianApproved": {
+    "message": "Guardian approved: {time}",
+    "description": "Detail line showing when a guardian approved the out-pass."
+  },
+  "m53.outPass.decidedBy": {
+    "message": "Decided by {name} · {time}",
+    "description": "Detail line showing which staff member decided the out-pass and when."
+  },
+  "m53.mess.service.breakfast": {
+    "message": "Breakfast",
+    "description": "Mess meal service badge for breakfast."
+  },
+  "m53.mess.service.lunch": {
+    "message": "Lunch",
+    "description": "Mess meal service badge for lunch."
+  },
+  "m53.mess.service.snack": {
+    "message": "Snack",
+    "description": "Mess meal service badge for snack."
+  },
+  "m53.mess.service.dinner": {
+    "message": "Dinner",
+    "description": "Mess meal service badge for dinner."
+  },
+  "m53.mess.diet.vegetarian": {
+    "message": "Vegetarian",
+    "description": "Mess diet tag badge for vegetarian."
+  },
+  "m53.mess.diet.vegan": {
+    "message": "Vegan",
+    "description": "Mess diet tag badge for vegan."
+  },
+  "m53.mess.diet.halal": {
+    "message": "Halal",
+    "description": "Mess diet tag badge for halal."
+  },
+  "m53.mess.diet.kosher": {
+    "message": "Kosher",
+    "description": "Mess diet tag badge for kosher."
+  },
+  "m53.mess.diet.jain": {
+    "message": "Jain",
+    "description": "Mess diet tag badge for Jain."
+  },
+  "m53.mess.diet.noOnionGarlic": {
+    "message": "No onion or garlic",
+    "description": "Mess diet tag badge for no onion or garlic."
+  },
+  "m53.suggestion.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI provenance badge on hostel room allocation suggestions."
+  },
+  "m53.suggestion.decision.pending": {
+    "message": "Pending",
+    "description": "Decision badge for a pending room allocation suggestion."
+  },
+  "m53.suggestion.decision.accepted": {
+    "message": "Accepted",
+    "description": "Decision badge for an accepted room allocation suggestion."
+  },
+  "m53.suggestion.decision.edited": {
+    "message": "Edited",
+    "description": "Decision badge for an edited room allocation suggestion."
+  },
+  "m53.suggestion.decision.rejected": {
+    "message": "Rejected",
+    "description": "Decision badge for a rejected room allocation suggestion."
+  },
+  "m53.suggestion.proposals": {
+    "message": "Proposed allocations",
+    "description": "Subheading above proposed learner-to-bed assignments inside an AI suggestion."
+  },
+  "m53.suggestion.proposalRow": {
+    "message": "{learner} — {room}, {bed}",
+    "description": "One proposed learner-room-bed row inside an AI room allocation suggestion."
+  },
+  "m53.suggestion.reasons": {
+    "message": "Reasons",
+    "description": "Subheading above the reasons list inside an AI room allocation suggestion."
+  },
+  "m53.suggestion.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Line showing when a staff member decided an AI room allocation suggestion."
+  },
   "m54.permission.menuRead": {
     "message": "View menu",
     "description": "Permission description: View canteen menus, allergens and meal plans."
