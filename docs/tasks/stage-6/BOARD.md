@@ -19,7 +19,7 @@
 | NEX-499 | Contracts (M56): cards, wallets, append-only ledger, top-ups (provider reference only), guardian spending limits, access-control taps (L3) | B | done | Claude | 148 |
 | NEX-500 | Contracts (M54): menus, allergen tags, meal plans, pre-orders, POS sales (L3, wallet), demand forecast (AI, a person decides) | B | done | Claude | 497, 499 |
 | NEX-501 | Contracts (M55): campus store catalogue (uniforms, books, kits), stock, POS and online orders (L2, wallet), stock suggestions (AI) | B | done | Claude | 499 |
-| NEX-502 | Contracts (M52): routes, stops, vehicles, drivers, trips, vehicle positions (never a child's), boarding scans (L3), delay alerts | B | planned | → Claude | 148 |
+| NEX-502 | Contracts (M52): routes, stops, vehicles, drivers, trips, vehicle positions (never a child's), boarding scans (L3), delay alerts | B | done | Claude | 148 |
 | NEX-503 | Contracts (M53): hostel blocks, rooms, allocations, roll calls (L2), out-passes (M60 gate), mess; allocation suggestions (AI) | B | draft | — | 495 |
 | NEX-504 | Contracts (M64): events, clubs, memberships, registrations, tickets, house points; event plan drafts (AI) | B | draft | — | 146 |
 | NEX-505 | Contracts (M65): teams, fixtures, training sessions, fitness records (restricted), results | B | draft | — | 504 |
