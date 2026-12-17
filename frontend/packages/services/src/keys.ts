@@ -728,6 +728,19 @@ export const queryKeys = {
       scoped(s, "m62", "safeguarding-cases", "chronology", caseId),
     riskSignals: (s: KeyScope, filters: unknown) => scoped(s, "m62", "risk-signals", filters),
   },
+  m56: {
+    campusCards: (s: KeyScope, filters: unknown) => scoped(s, "m56", "campus-cards", filters),
+    wallets: (s: KeyScope, filters: unknown) => scoped(s, "m56", "wallets", "list", filters),
+    wallet: (s: KeyScope, walletId: string | null) =>
+      scoped(s, "m56", "wallets", "detail", walletId),
+    walletEntries: (s: KeyScope, walletId: string | null, filters: unknown) =>
+      scoped(s, "m56", "wallets", walletId, "entries", filters),
+    topUps: (s: KeyScope, walletId: string | null, filters: unknown) =>
+      scoped(s, "m56", "wallets", walletId, "top-ups", filters),
+    spendingLimit: (s: KeyScope, walletId: string | null) =>
+      scoped(s, "m56", "wallets", walletId, "spending-limit"),
+    accessTaps: (s: KeyScope, filters: unknown) => scoped(s, "m56", "access-taps", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>

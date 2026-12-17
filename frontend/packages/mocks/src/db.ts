@@ -330,6 +330,12 @@ function createDb() {
     safeguardingCases: clone(F.SAFEGUARDING_CASES),
     safeguardingChronology: clone(F.SAFEGUARDING_CHRONOLOGY),
     riskSignals: clone(F.RISK_SIGNALS),
+    campusCards: clone(F.CAMPUS_CARDS),
+    wallets: clone(F.WALLETS),
+    walletEntries: clone(F.WALLET_ENTRIES),
+    topUps: clone(F.TOP_UPS),
+    spendingLimits: clone(F.SPENDING_LIMITS),
+    accessTaps: clone(F.ACCESS_TAPS),
   };
 }
 
