@@ -14,7 +14,7 @@
 | 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
-| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–538 | **current** — design (D192, order approved D193) |
+| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–564 | **current** — design (D192, order approved D193) |
 | 7 | Enterprise & ecosystem | — | — | later |
 
 ## Rules

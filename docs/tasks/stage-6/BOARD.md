@@ -29,30 +29,57 @@
 | NEX-509 | Contracts (M69): international learners, visas and passports (kind + last 4 + files), exchange, credit transfer; checklist assistant (AI) | B | done | Claude | 148 |
 | NEX-510 | Contracts (M70): alumni, alumni events, donations, campaigns, endowment funds; donor segments and appeal drafts (AI) | B | done | Claude | 146 |
 | NEX-511 | Stage 6 access (mock only, D192): permission codes, system-role grants, module entitlements, en / hi / ta texts | B | done | Claude | 495–510 |
-| NEX-512 | Stage 6 fixtures (part 1): M60, M85, M61, M62 for the 5 demo tenants and the Group | B | draft | — | 511 |
-| NEX-513 | Stage 6 fixtures (part 2): M56, M54, M55, M52, M53 | B | draft | — | 512 |
-| NEX-514 | Stage 6 fixtures (part 3): M64–M70 | B | draft | — | 513 |
-| NEX-515 | MSW handlers + services: M60, M85, M61, M62 | B | draft | — | 512 |
-| NEX-516 | MSW handlers + services: M56, M54, M55, M52, M53 | B | draft | — | 513, 515 |
-| NEX-517 | MSW handlers + services: M64–M70 | B | draft | — | 514, 516 |
+| NEX-512 | Fixtures (M60): visitors & gate for the 5 demo tenants (D195: one module per task) | B | planned | → Claude | 511 |
+| NEX-513 | Fixtures (M85): emergency & crisis for the 5 demo tenants (D195: one module per task) | B | draft | — | 512 |
+| NEX-514 | Fixtures (M61): health centre for the 5 demo tenants (D195: one module per task) | B | draft | — | 513 |
+| NEX-515 | MSW handlers + services (M60): visitors & gate; wires Stage 6 access on the first (D195) | B | draft | — | 512 |
+| NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | draft | — | 513, 515 |
+| NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | draft | — | 514, 516 |
 | NEX-518 | M60 Visitors & gate (offline L3 gate log) | C | draft | — | 515 |
-| NEX-519 | M85 Emergency, safety & crisis (offline L3 muster roll) | C | draft | — | 515, 518 |
-| NEX-520 | M61 Health centre (restricted, sealed, no AI) | C | draft | — | 515, 519 |
-| NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 515, 520 |
-| NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 516, 521 |
-| NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 516, 522 |
-| NEX-524 | M55 Campus store (offline L2) | C | draft | — | 516, 523 |
-| NEX-525 | M52 Transport (offline L3 boarding scans) | C | draft | — | 516, 524 |
-| NEX-526 | M53 Hostel & boarding (offline L2 roll calls) | C | draft | — | 516, 525 |
-| NEX-527 | M64 Events, clubs & activities | C | draft | — | 517, 526 |
-| NEX-528 | M65 Sports & athletics | C | draft | — | 517, 527 |
-| NEX-529 | M66 Trips & consent (offline L2 roll calls) | C | draft | — | 517, 528 |
-| NEX-530 | M67 Placement & careers (AI suggestions, a person decides) | C | draft | — | 517, 529 |
-| NEX-531 | M68 Internships & apprenticeships | C | draft | — | 517, 530 |
-| NEX-532 | M69 International & mobility | C | draft | — | 517, 531 |
-| NEX-533 | M70 Alumni & fundraising | C | draft | — | 517, 532 |
+| NEX-519 | M85 Emergency, safety & crisis (offline L3 muster roll) | C | draft | — | 516, 518 |
+| NEX-520 | M61 Health centre (restricted, sealed, no AI) | C | draft | — | 517, 519 |
+| NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
+| NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 553, 521 |
+| NEX-523 | M54 Canteen & meal plans (offline L3 POS, allergy checks) | C | draft | — | 554, 522 |
+| NEX-524 | M55 Campus store (offline L2) | C | draft | — | 555, 523 |
+| NEX-525 | M52 Transport (offline L3 boarding scans) | C | draft | — | 556, 524 |
+| NEX-526 | M53 Hostel & boarding (offline L2 roll calls) | C | draft | — | 557, 525 |
+| NEX-527 | M64 Events, clubs & activities | C | draft | — | 558, 526 |
+| NEX-528 | M65 Sports & athletics | C | draft | — | 559, 527 |
+| NEX-529 | M66 Trips & consent (offline L2 roll calls) | C | draft | — | 560, 528 |
+| NEX-530 | M67 Placement & careers (AI suggestions, a person decides) | C | draft | — | 561, 529 |
+| NEX-531 | M68 Internships & apprenticeships | C | draft | — | 562, 530 |
+| NEX-532 | M69 International & mobility | C | draft | — | 563, 531 |
+| NEX-533 | M70 Alumni & fundraising | C | draft | — | 564, 532 |
 | NEX-534 | Stage 6 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 518–533 |
 | NEX-535 | Stage 6 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 534 |
 | NEX-536 | Control screen tests: per-test limit above the wait, as campus (timeouts under the full run) | C | done | Claude | — |
 | NEX-537 | Tiered checks (D194): `task:check` runs only affected Vitest tests and the build when needed; full `review:check` on `main` | D | done | Claude | — |
 | NEX-538 | `backend-check` on several workers (D194): pytest-xdist, one test database per worker | D | done | Claude | — |
+
+| NEX-539 | Fixtures (M62): wellbeing & safeguarding for the 5 demo tenants (D195: one module per task) | B | draft | — | 514 |
+| NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding; wires Stage 6 access on the first (D195) | B | draft | — | 539, 517 |
+| NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | draft | — | 539 |
+| NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | draft | — | 540, 552 |
+| NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | draft | — | 540 |
+| NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | draft | — | 541, 553 |
+| NEX-542 | Fixtures (M55): campus store for the 5 demo tenants (D195: one module per task) | B | draft | — | 541 |
+| NEX-555 | MSW handlers + services (M55): campus store; wires Stage 6 access on the first (D195) | B | draft | — | 542, 554 |
+| NEX-543 | Fixtures (M52): transport for the 5 demo tenants (D195: one module per task) | B | draft | — | 542 |
+| NEX-556 | MSW handlers + services (M52): transport; wires Stage 6 access on the first (D195) | B | draft | — | 543, 555 |
+| NEX-544 | Fixtures (M53): hostel for the 5 demo tenants (D195: one module per task) | B | draft | — | 543 |
+| NEX-557 | MSW handlers + services (M53): hostel; wires Stage 6 access on the first (D195) | B | draft | — | 544, 556 |
+| NEX-545 | Fixtures (M64): events & clubs for the 5 demo tenants (D195: one module per task) | B | draft | — | 544 |
+| NEX-558 | MSW handlers + services (M64): events & clubs; wires Stage 6 access on the first (D195) | B | draft | — | 545, 557 |
+| NEX-546 | Fixtures (M65): sports for the 5 demo tenants (D195: one module per task) | B | draft | — | 545 |
+| NEX-559 | MSW handlers + services (M65): sports; wires Stage 6 access on the first (D195) | B | draft | — | 546, 558 |
+| NEX-547 | Fixtures (M66): trips & consent for the 5 demo tenants (D195: one module per task) | B | draft | — | 546 |
+| NEX-560 | MSW handlers + services (M66): trips & consent; wires Stage 6 access on the first (D195) | B | draft | — | 547, 559 |
+| NEX-548 | Fixtures (M67): placement for the 5 demo tenants (D195: one module per task) | B | draft | — | 547 |
+| NEX-561 | MSW handlers + services (M67): placement; wires Stage 6 access on the first (D195) | B | draft | — | 548, 560 |
+| NEX-549 | Fixtures (M68): internships for the 5 demo tenants (D195: one module per task) | B | draft | — | 548 |
+| NEX-562 | MSW handlers + services (M68): internships; wires Stage 6 access on the first (D195) | B | draft | — | 549, 561 |
+| NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | draft | — | 549 |
+| NEX-563 | MSW handlers + services (M69): international; wires Stage 6 access on the first (D195) | B | draft | — | 550, 562 |
+| NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | draft | — | 550 |
+| NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
