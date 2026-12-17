@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  GateLogEntryInputSchema,
   GateLogEntrySchema,
+  GateRestrictionCreateInputSchema,
+  GateRestrictionEndInputSchema,
   GateRestrictionSchema,
+  VisitorCheckInInputSchema,
+  VisitorDenyInputSchema,
+  VisitorPassCreateInputSchema,
   VisitorPassSchema,
   type GateLogEntry,
   type GateRestriction,
@@ -170,5 +176,88 @@ describe("GateRestrictionSchema", () => {
     ["an empty note", { ...custodyLimit, note: "  " }],
   ])("rejects %s", (_label, restriction) => {
     expect(GateRestrictionSchema.safeParse(restriction).success).toBe(false);
+  });
+});
+
+describe("M60 write inputs", () => {
+  it("shares the pass window rules and rejects server-owned fields", () => {
+    const pass = {
+      campusId: contractor.campusId,
+      visitorName: contractor.visitorName,
+      visitorPhone: contractor.visitorPhone,
+      organisation: contractor.organisation,
+      kind: contractor.kind,
+      purpose: contractor.purpose,
+      hostStaffProfileId: contractor.hostStaffProfileId,
+      expectedFrom: contractor.expectedFrom,
+      expectedTo: "2026-12-25T04:00:00Z",
+    };
+    expect(VisitorPassCreateInputSchema.parse(pass)).toEqual(pass);
+    for (const expectedTo of [pass.expectedFrom, "2026-12-25T04:00:01Z"]) {
+      expect(VisitorPassCreateInputSchema.safeParse({ ...pass, expectedTo }).success).toBe(false);
+    }
+    expect(VisitorPassCreateInputSchema.safeParse({ ...pass, status: "checked_in" }).success).toBe(
+      false,
+    );
+  });
+
+  it("accepts a complete document pair or no document, and trims a denial reason", () => {
+    const checkIn = { idDocumentKind: "passport", idDocumentLast4: "4K2P", badgeNumber: null };
+    expect(VisitorCheckInInputSchema.parse(checkIn)).toEqual(checkIn);
+    expect(
+      VisitorCheckInInputSchema.parse({ ...checkIn, idDocumentKind: null, idDocumentLast4: null }),
+    ).toEqual({
+      idDocumentKind: null,
+      idDocumentLast4: null,
+      badgeNumber: null,
+    });
+    for (const idDocumentLast4 of [null, "4K2P9"]) {
+      expect(VisitorCheckInInputSchema.safeParse({ ...checkIn, idDocumentLast4 }).success).toBe(
+        false,
+      );
+    }
+    expect(VisitorDenyInputSchema.parse({ reason: "  No appointment " })).toEqual({
+      reason: "No appointment",
+    });
+    expect(VisitorDenyInputSchema.safeParse({ reason: " " }).success).toBe(false);
+  });
+
+  it("validates the gate subject and restriction rules on client-supplied fields", () => {
+    const {
+      campusId,
+      gateId,
+      at,
+      direction,
+      subjectKind,
+      subjectRefId,
+      vehiclePlate,
+      method,
+      correctsEntryId,
+      clientId,
+      deviceId,
+    } = vehicleOut;
+    const entry = {
+      campusId,
+      gateId,
+      at,
+      direction,
+      subjectKind,
+      subjectRefId,
+      vehiclePlate,
+      method,
+      correctsEntryId,
+      clientId,
+      deviceId,
+    };
+    expect(GateLogEntryInputSchema.parse(entry)).toEqual(entry);
+    expect(GateLogEntryInputSchema.safeParse({ ...entry, vehiclePlate: null }).success).toBe(false);
+    const { kind, subjectName, learnerId, note, activeFrom, activeTo } = custodyLimit;
+    const restriction = { kind, subjectName, learnerId, note, activeFrom, activeTo };
+    expect(GateRestrictionCreateInputSchema.parse(restriction)).toEqual(restriction);
+    expect(
+      GateRestrictionCreateInputSchema.safeParse({ ...restriction, learnerId: null }).success,
+    ).toBe(false);
+    expect(GateRestrictionEndInputSchema.parse({ activeTo })).toEqual({ activeTo });
+    expect(GateRestrictionEndInputSchema.safeParse({ activeTo: null }).success).toBe(false);
   });
 });

@@ -39,6 +39,55 @@ const FileIdSchema = z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$/, {
   message: "Must be an opaque file id",
 });
 
+const visitorFields = {
+  campusId: IdSchema,
+  visitorName: NameSchema,
+  visitorPhone: PhoneE164Schema.nullable(),
+  organisation: trimmed(100).nullable(),
+  kind: VisitorKindSchema,
+  purpose: trimmed(200),
+  hostStaffProfileId: IdSchema.nullable(),
+  expectedFrom: UtcDateTimeSchema,
+  expectedTo: UtcDateTimeSchema,
+};
+
+const checkInFields = {
+  idDocumentKind: IdDocumentKindSchema.nullable(),
+  idDocumentLast4: z
+    .string()
+    .regex(/^[A-Za-z0-9]{4}$/, { message: "Only the last four characters" })
+    .nullable(),
+  badgeNumber: trimmed(20).nullable(),
+};
+
+function passWindow(pass: { expectedFrom: string; expectedTo: string }, ctx: z.RefinementCtx) {
+  const issue = (path: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [path], message });
+  const window = at(pass.expectedTo) - at(pass.expectedFrom);
+  if (window <= 0) issue("expectedTo", "expectedTo must be after expectedFrom");
+  if (window > SEVEN_DAYS_MS) issue("expectedTo", "A pass covers at most 7 days");
+}
+
+function documentPair(
+  pass: { idDocumentKind: IdDocumentKind | null; idDocumentLast4: string | null },
+  ctx: z.RefinementCtx,
+) {
+  const issue = (path: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [path], message });
+  if ((pass.idDocumentKind === null) !== (pass.idDocumentLast4 === null)) {
+    issue("idDocumentLast4", "Document kind and last four are set together");
+  }
+}
+
+export const VisitorPassCreateInputSchema = z.strictObject(visitorFields).superRefine(passWindow);
+export type VisitorPassCreateInput = z.infer<typeof VisitorPassCreateInputSchema>;
+
+export const VisitorCheckInInputSchema = z.strictObject(checkInFields).superRefine(documentPair);
+export type VisitorCheckInInput = z.infer<typeof VisitorCheckInInputSchema>;
+
+export const VisitorDenyInputSchema = z.strictObject({ reason: trimmed(300) });
+export type VisitorDenyInput = z.infer<typeof VisitorDenyInputSchema>;
+
 /**
  * One visit. A full identity number never appears in a contract (D192 rule 5): only the document kind and its last
  * four characters. `deniedReason` is personal data.
@@ -47,23 +96,10 @@ export const VisitorPassSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    campusId: IdSchema,
-    visitorName: NameSchema,
-    visitorPhone: PhoneE164Schema.nullable(),
-    organisation: trimmed(100).nullable(),
-    kind: VisitorKindSchema,
-    purpose: trimmed(200),
-    hostStaffProfileId: IdSchema.nullable(),
-    expectedFrom: UtcDateTimeSchema,
-    expectedTo: UtcDateTimeSchema,
+    ...visitorFields,
     status: VisitorPassStatusSchema,
-    idDocumentKind: IdDocumentKindSchema.nullable(),
-    idDocumentLast4: z
-      .string()
-      .regex(/^[A-Za-z0-9]{4}$/, { message: "Only the last four characters" })
-      .nullable(),
+    ...checkInFields,
     photoFileId: FileIdSchema.nullable(),
-    badgeNumber: trimmed(20).nullable(),
     /** Set iff `checked_in` or `checked_out`. */
     checkedInAt: UtcDateTimeSchema.nullable(),
     /** Set iff `checked_out`; not before `checkedInAt`. */
@@ -77,12 +113,8 @@ export const VisitorPassSchema = z
   .superRefine((pass, ctx) => {
     const issue = (path: string, message: string) =>
       ctx.addIssue({ code: "custom", path: [path], message });
-    const window = at(pass.expectedTo) - at(pass.expectedFrom);
-    if (window <= 0) issue("expectedTo", "expectedTo must be after expectedFrom");
-    if (window > SEVEN_DAYS_MS) issue("expectedTo", "A pass covers at most 7 days");
-    if ((pass.idDocumentKind === null) !== (pass.idDocumentLast4 === null)) {
-      issue("idDocumentLast4", "Document kind and last four are set together");
-    }
+    passWindow(pass, ctx);
+    documentPair(pass, ctx);
     const inside = pass.status === "checked_in" || pass.status === "checked_out";
     if (inside !== (pass.checkedInAt !== null))
       issue("checkedInAt", "checkedInAt is set iff checked in or out");
@@ -113,6 +145,48 @@ export type GateSubjectKind = z.infer<typeof GateSubjectKindSchema>;
 export const GateMethodSchema = z.enum(["badge", "card", "qr", "manual"]);
 export type GateMethod = z.infer<typeof GateMethodSchema>;
 
+const entryFields = {
+  campusId: IdSchema,
+  gateId: IdSchema,
+  at: UtcDateTimeSchema,
+  direction: GateDirectionSchema,
+  subjectKind: GateSubjectKindSchema,
+  /** Visitor pass or role profile id; set iff the subject is not a vehicle. */
+  subjectRefId: IdSchema.nullable(),
+  /** Set iff the subject is a vehicle. */
+  vehiclePlate: z
+    .string()
+    .regex(/^[A-Z0-9][A-Z0-9 -]{1,14}$/, { message: "Uppercase plate, 2–15 characters" })
+    .nullable(),
+  method: GateMethodSchema,
+  correctsEntryId: IdSchema.nullable(),
+  clientId: z.uuid(),
+  deviceId: IdSchema.nullable(),
+};
+
+const GateLogEntryInputObject = z.strictObject(entryFields);
+
+function gateSubject(entry: z.infer<typeof GateLogEntryInputObject>, ctx: z.RefinementCtx) {
+  const vehicle = entry.subjectKind === "vehicle";
+  if (vehicle === (entry.subjectRefId !== null)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["subjectRefId"],
+      message: "subjectRefId is set iff not a vehicle",
+    });
+  }
+  if (vehicle !== (entry.vehiclePlate !== null)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["vehiclePlate"],
+      message: "vehiclePlate is set iff a vehicle",
+    });
+  }
+}
+
+export const GateLogEntryInputSchema = GateLogEntryInputObject.superRefine(gateSubject);
+export type GateLogEntryInput = z.infer<typeof GateLogEntryInputSchema>;
+
 /**
  * One pass through a gate (L3: recorded offline on the gate device and synced later). Append-only: a correction is a
  * new entry pointing at the one it corrects. Learner rows are location data of minors; retention comes from M06.
@@ -121,40 +195,11 @@ export const GateLogEntrySchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    campusId: IdSchema,
-    gateId: IdSchema,
-    at: UtcDateTimeSchema,
-    direction: GateDirectionSchema,
-    subjectKind: GateSubjectKindSchema,
-    /** Visitor pass or role profile id; set iff the subject is not a vehicle. */
-    subjectRefId: IdSchema.nullable(),
-    /** Set iff the subject is a vehicle. */
-    vehiclePlate: z
-      .string()
-      .regex(/^[A-Z0-9][A-Z0-9 -]{1,14}$/, { message: "Uppercase plate, 2–15 characters" })
-      .nullable(),
-    method: GateMethodSchema,
-    correctsEntryId: IdSchema.nullable(),
-    clientId: z.uuid(),
-    deviceId: IdSchema.nullable(),
+    ...entryFields,
     recordedByStaffProfileId: IdSchema,
   })
   .superRefine((entry, ctx) => {
-    const vehicle = entry.subjectKind === "vehicle";
-    if (vehicle === (entry.subjectRefId !== null)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["subjectRefId"],
-        message: "subjectRefId is set iff not a vehicle",
-      });
-    }
-    if (vehicle !== (entry.vehiclePlate !== null)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["vehiclePlate"],
-        message: "vehiclePlate is set iff a vehicle",
-      });
-    }
+    gateSubject(entry, ctx);
     if (entry.correctsEntryId === entry.id) {
       ctx.addIssue({
         code: "custom",
@@ -168,35 +213,53 @@ export type GateLogEntry = z.infer<typeof GateLogEntrySchema>;
 export const GateRestrictionKindSchema = z.enum(["deny_entry", "custody_limit", "pickup_blocked"]);
 export type GateRestrictionKind = z.infer<typeof GateRestrictionKindSchema>;
 
+const restrictionFields = {
+  kind: GateRestrictionKindSchema,
+  subjectName: NameSchema,
+  /** Set iff the restriction is about a learner (`custody_limit`, `pickup_blocked`). */
+  learnerId: IdSchema.nullable(),
+  note: trimmed(500),
+  activeFrom: IsoDateSchema,
+  activeTo: IsoDateSchema.nullable(),
+};
+
+const GateRestrictionCreateInputObject = z.strictObject(restrictionFields);
+
+function restrictionRules(
+  restriction: z.infer<typeof GateRestrictionCreateInputObject>,
+  ctx: z.RefinementCtx,
+) {
+  if ((restriction.kind === "deny_entry") === (restriction.learnerId !== null)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["learnerId"],
+      message: "learnerId is set iff about a learner",
+    });
+  }
+  if (restriction.activeTo !== null && restriction.activeTo < restriction.activeFrom) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["activeTo"],
+      message: "activeTo is before activeFrom",
+    });
+  }
+}
+
+export const GateRestrictionCreateInputSchema =
+  GateRestrictionCreateInputObject.superRefine(restrictionRules);
+export type GateRestrictionCreateInput = z.infer<typeof GateRestrictionCreateInputSchema>;
+
 /** A person the gate must stop, or a limit on who may collect a learner. `note` is restricted and sealed by the build. */
 export const GateRestrictionSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    kind: GateRestrictionKindSchema,
-    subjectName: NameSchema,
-    /** Set iff the restriction is about a learner (`custody_limit`, `pickup_blocked`). */
-    learnerId: IdSchema.nullable(),
-    note: trimmed(500),
-    activeFrom: IsoDateSchema,
-    activeTo: IsoDateSchema.nullable(),
+    ...restrictionFields,
     createdByStaffProfileId: IdSchema,
     createdAt: UtcDateTimeSchema,
   })
-  .superRefine((restriction, ctx) => {
-    if ((restriction.kind === "deny_entry") === (restriction.learnerId !== null)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["learnerId"],
-        message: "learnerId is set iff about a learner",
-      });
-    }
-    if (restriction.activeTo !== null && restriction.activeTo < restriction.activeFrom) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["activeTo"],
-        message: "activeTo is before activeFrom",
-      });
-    }
-  });
+  .superRefine(restrictionRules);
 export type GateRestriction = z.infer<typeof GateRestrictionSchema>;
+
+export const GateRestrictionEndInputSchema = z.strictObject({ activeTo: IsoDateSchema });
+export type GateRestrictionEndInput = z.infer<typeof GateRestrictionEndInputSchema>;
