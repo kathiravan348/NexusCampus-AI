@@ -7,6 +7,7 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import IntegrityError
 
 from tests.db.auth_fixtures import sign_in
 from tests.db.m47.test_staff_records import csrf
@@ -122,6 +123,15 @@ def test_leave_decision_rules(client: TestClient, kc: FakeKeycloak, writes: Engi
     assert approved.status_code == 200, approved.text
     assert (approved.json()["decidedByStaffProfileId"], approved.json()["decisionNote"]) == (PRIYA, "Get well")
     assert approved.json()["reason"] is not None  # an approver sees the reason
+    with writes.connect() as conn:  # the note is sealed under field_health (D190)
+        stored = conn.scalar(text("SELECT decision_note FROM staff_leave_requests WHERE id = 'm49-lr-a'"))
+    assert stored is not None and stored.startswith("v1:") and "Get well" not in stored
+    assert client.get(API + "staff-leave-requests/m49-lr-a").json()["decisionNote"] == "Get well"
+    with writes.begin() as conn:  # sealed for another field: cannot be unsealed, reads as null (D177)
+        conn.execute(text("UPDATE staff_leave_requests SET decision_note = reason WHERE id = 'm49-lr-a'"))
+    assert client.get(API + "staff-leave-requests/m49-lr-a").json()["decisionNote"] is None
+    with pytest.raises(IntegrityError), writes.begin() as conn:
+        conn.execute(text("UPDATE staff_leave_requests SET decision_note = 'plain' WHERE id = 'm49-lr-a'"))
     assert _balance(writes, ARJUN) == (Decimal("2.5"), Decimal("1.0"), Decimal("8.5"))
     again = client.post(decision, json={"decision": "rejected", "note": "No"}, headers=csrf(client, "m49w-d4"))
     assert again.status_code == 409

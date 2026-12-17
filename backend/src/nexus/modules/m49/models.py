@@ -218,7 +218,7 @@ class StaffLeaveRequest(StaffRow, Base):
             "AND (status IN ('approved', 'rejected')) = (decided_at IS NOT NULL)",
             name="decided_valid",
         ),
-        CheckConstraint("decision_note IS NULL OR length(decision_note) <= 500", name="decision_note_valid"),
+        CheckConstraint("decision_note IS NULL OR decision_note LIKE 'v1:%'", name="decision_note_sealed"),
         CheckConstraint(
             "status <> 'rejected' OR length(btrim(coalesce(decision_note, ''))) > 0", name="rejection_note"
         ),
@@ -237,5 +237,5 @@ class StaffLeaveRequest(StaffRow, Base):
     status: Mapped[str] = mapped_column(String(16))
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    decision_note: Mapped[str | None] = mapped_column(String(500))
+    decision_note: Mapped[str | None] = mapped_column(String())
     updated_at: Mapped[datetime] = _now_column()
