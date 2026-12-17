@@ -288,6 +288,10 @@
     "valid": true
   },
   {
+    "text": "1 से 10 के बीच खुराक संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 से 1000 वर्णों का अस्वीकृति कारण दर्ज करें।",
     "valid": true
   },
@@ -329,6 +333,10 @@
   },
   {
     "text": "1 முதல் 1,000 எழுத்துகளுக்குள் மதிப்பாய்வுக் குறிப்பை எழுதவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 10 வரை தவணை எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -1356,6 +1364,14 @@
     "valid": true
   },
   {
+    "text": "Add allergy",
+    "valid": true
+  },
+  {
+    "text": "Add an entry to the administration log. Corrections are recorded as a new dose.",
+    "valid": true
+  },
+  {
     "text": "Add an expected visit before the visitor arrives.",
     "valid": true
   },
@@ -1405,6 +1421,10 @@
   },
   {
     "text": "Add holiday",
+    "valid": true
+  },
+  {
+    "text": "Add immunisation",
     "valid": true
   },
   {
@@ -1688,6 +1708,10 @@
     "valid": true
   },
   {
+    "text": "Allergen",
+    "valid": true
+  },
+  {
     "text": "Allergies",
     "valid": true
   },
@@ -1696,7 +1720,15 @@
     "valid": true
   },
   {
+    "text": "Allergy added",
+    "valid": true
+  },
+  {
     "text": "Allergy check overridden",
+    "valid": true
+  },
+  {
+    "text": "Allergy updated",
     "valid": true
   },
   {
@@ -1781,6 +1813,10 @@
   },
   {
     "text": "An advisor reviews AI advice. It never registers a learner.",
+    "valid": true
+  },
+  {
+    "text": "An anaphylaxis allergy needs its plan file — add it when file upload arrives",
     "valid": true
   },
   {
@@ -2109,6 +2145,10 @@
   },
   {
     "text": "Areas they may see",
+    "valid": true
+  },
+  {
+    "text": "Arrived at",
     "valid": true
   },
   {
@@ -3308,6 +3348,10 @@
     "valid": true
   },
   {
+    "text": "Check the fields and try again",
+    "valid": true
+  },
+  {
     "text": "Check the fields and try again.",
     "valid": true
   },
@@ -3569,6 +3613,10 @@
   },
   {
     "text": "Choose a pack",
+    "valid": true
+  },
+  {
+    "text": "Choose a patient",
     "valid": true
   },
   {
@@ -3892,6 +3940,10 @@
     "valid": true
   },
   {
+    "text": "Close clinic visit",
+    "valid": true
+  },
+  {
     "text": "Close doubt",
     "valid": true
   },
@@ -3929,6 +3981,10 @@
   },
   {
     "text": "Close transcript",
+    "valid": true
+  },
+  {
+    "text": "Close visit",
     "valid": true
   },
   {
@@ -5440,6 +5496,18 @@
     "valid": true
   },
   {
+    "text": "Dose given",
+    "valid": true
+  },
+  {
+    "text": "Dose number",
+    "valid": true
+  },
+  {
+    "text": "Dose recorded",
+    "valid": true
+  },
+  {
     "text": "Dose {number}",
     "valid": true
   },
@@ -5689,6 +5757,10 @@
   },
   {
     "text": "Edit AI summary",
+    "valid": true
+  },
+  {
+    "text": "Edit allergy",
     "valid": true
   },
   {
@@ -6000,7 +6072,15 @@
     "valid": true
   },
   {
+    "text": "Enter a departure time on or after arrival",
+    "valid": true
+  },
+  {
     "text": "Enter a disposal date on or after the purchase date.",
+    "valid": true
+  },
+  {
+    "text": "Enter a dose number between 1 and 10",
     "valid": true
   },
   {
@@ -6152,7 +6232,15 @@
     "valid": true
   },
   {
+    "text": "Enter a valid arrival time",
+    "valid": true
+  },
+  {
     "text": "Enter a valid code starting with a letter or number.",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid date",
     "valid": true
   },
   {
@@ -6208,7 +6296,15 @@
     "valid": true
   },
   {
+    "text": "Enter a valid time",
+    "valid": true
+  },
+  {
     "text": "Enter a valid time (HH:MM).",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid time within the order dates",
     "valid": true
   },
   {
@@ -6292,11 +6388,19 @@
     "valid": true
   },
   {
+    "text": "Enter the allergen",
+    "valid": true
+  },
+  {
     "text": "Enter the award and funding dates. Funding must end after it starts.",
     "valid": true
   },
   {
     "text": "Enter the code printed on a certificate or badge. The answer shows only the credential, the institution and its dates — never who holds it.",
+    "valid": true
+  },
+  {
+    "text": "Enter the complaint",
     "valid": true
   },
   {
@@ -6328,6 +6432,10 @@
     "valid": true
   },
   {
+    "text": "Enter the vaccine name",
+    "valid": true
+  },
+  {
     "text": "Enter the visitor's name.",
     "valid": true
   },
@@ -6344,11 +6452,23 @@
     "valid": true
   },
   {
+    "text": "Enter what happened",
+    "valid": true
+  },
+  {
+    "text": "Enter when the guardian was notified",
+    "valid": true
+  },
+  {
     "text": "Enter when the visit ends.",
     "valid": true
   },
   {
     "text": "Enter when the visit starts.",
+    "valid": true
+  },
+  {
+    "text": "Enter where it happened",
     "valid": true
   },
   {
@@ -7000,6 +7120,10 @@
     "valid": true
   },
   {
+    "text": "Food allergen tags",
+    "valid": true
+  },
+  {
     "text": "For",
     "valid": true
   },
@@ -7200,7 +7324,15 @@
     "valid": true
   },
   {
+    "text": "Given at",
+    "valid": true
+  },
+  {
     "text": "Given by",
+    "valid": true
+  },
+  {
+    "text": "Given on",
     "valid": true
   },
   {
@@ -7345,6 +7477,10 @@
   },
   {
     "text": "Guardian consent for photos and media",
+    "valid": true
+  },
+  {
+    "text": "Guardian notified at",
     "valid": true
   },
   {
@@ -7696,6 +7832,10 @@
     "valid": true
   },
   {
+    "text": "Immunisation added",
+    "valid": true
+  },
+  {
     "text": "Immunisations",
     "valid": true
   },
@@ -7777,6 +7917,10 @@
   },
   {
     "text": "Incident",
+    "valid": true
+  },
+  {
+    "text": "Incident reported",
     "valid": true
   },
   {
@@ -8544,6 +8688,10 @@
     "valid": true
   },
   {
+    "text": "Left at",
+    "valid": true
+  },
+  {
     "text": "Left on",
     "valid": true
   },
@@ -8713,6 +8861,10 @@
   },
   {
     "text": "Link to this risk score",
+    "valid": true
+  },
+  {
+    "text": "Linked clinic visit",
     "valid": true
   },
   {
@@ -11480,6 +11632,10 @@
     "valid": true
   },
   {
+    "text": "Occurred at",
+    "valid": true
+  },
+  {
     "text": "Occurred {time}",
     "valid": true
   },
@@ -11712,6 +11868,10 @@
     "valid": true
   },
   {
+    "text": "Open clinic visit",
+    "valid": true
+  },
+  {
     "text": "Open elective",
     "valid": true
   },
@@ -11749,6 +11909,10 @@
   },
   {
     "text": "Open transcript",
+    "valid": true
+  },
+  {
+    "text": "Open visit",
     "valid": true
   },
   {
@@ -12205,6 +12369,10 @@
   },
   {
     "text": "Patient",
+    "valid": true
+  },
+  {
+    "text": "Patient kind",
     "valid": true
   },
   {
@@ -13176,6 +13344,10 @@
     "valid": true
   },
   {
+    "text": "Reaction",
+    "valid": true
+  },
+  {
     "text": "Reaction: {reaction}",
     "valid": true
   },
@@ -13376,11 +13548,23 @@
     "valid": true
   },
   {
+    "text": "Record a learner or staff arrival at the health centre.",
+    "valid": true
+  },
+  {
+    "text": "Record a learner's allergy and food allergen tags.",
+    "valid": true
+  },
+  {
     "text": "Record a pack",
     "valid": true
   },
   {
     "text": "Record a support session",
+    "valid": true
+  },
+  {
+    "text": "Record a vaccine dose given to a learner.",
     "valid": true
   },
   {
@@ -13393,6 +13577,10 @@
   },
   {
     "text": "Record an entry",
+    "valid": true
+  },
+  {
+    "text": "Record an injury or illness that happened on campus.",
     "valid": true
   },
   {
@@ -13421,6 +13609,10 @@
   },
   {
     "text": "Record declined",
+    "valid": true
+  },
+  {
+    "text": "Record dose",
     "valid": true
   },
   {
@@ -13453,6 +13645,10 @@
   },
   {
     "text": "Record lab and workshop activity",
+    "valid": true
+  },
+  {
+    "text": "Record medication dose",
     "valid": true
   },
   {
@@ -13529,6 +13725,10 @@
   },
   {
     "text": "Record the decision received from the authority.",
+    "valid": true
+  },
+  {
+    "text": "Record the outcome and departure time for this visit.",
     "valid": true
   },
   {
@@ -13909,6 +14109,14 @@
   },
   {
     "text": "Report facility issues",
+    "valid": true
+  },
+  {
+    "text": "Report health incident",
+    "valid": true
+  },
+  {
+    "text": "Report incident",
     "valid": true
   },
   {
@@ -14573,6 +14781,10 @@
   },
   {
     "text": "Rotating",
+    "valid": true
+  },
+  {
+    "text": "Route",
     "valid": true
   },
   {
@@ -17868,6 +18080,10 @@
     "valid": true
   },
   {
+    "text": "Vaccine",
+    "valid": true
+  },
+  {
     "text": "Valid",
     "valid": true
   },
@@ -18377,6 +18593,14 @@
   },
   {
     "text": "Visit booked",
+    "valid": true
+  },
+  {
+    "text": "Visit closed",
+    "valid": true
+  },
+  {
+    "text": "Visit opened",
     "valid": true
   },
   {
@@ -22548,6 +22772,14 @@
     "valid": true
   },
   {
+    "text": "अभिभावक को सूचित करने का समय",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक को सूचित करने का समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "अभिभावक को सूचित किया: {time}",
     "valid": true
   },
@@ -22581,6 +22813,10 @@
   },
   {
     "text": "अभिलेख का प्रकार: {entity}",
+    "valid": true
+  },
+  {
+    "text": "अभिलेख नहीं मिला",
     "valid": true
   },
   {
@@ -23396,6 +23632,10 @@
     "valid": true
   },
   {
+    "text": "आकलन",
+    "valid": true
+  },
+  {
     "text": "आकलन छिपाएँ",
     "valid": true
   },
@@ -23492,11 +23732,19 @@
     "valid": true
   },
   {
+    "text": "आगमन के समय या उसके बाद का प्रस्थान समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "आगमन दर्ज",
     "valid": true
   },
   {
     "text": "आगमन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "आगमन समय",
     "valid": true
   },
   {
@@ -23533,6 +23781,10 @@
   },
   {
     "text": "आदेश और रसीदें",
+    "valid": true
+  },
+  {
+    "text": "आदेश की तिथियों के भीतर मान्य समय दर्ज करें",
     "valid": true
   },
   {
@@ -24728,6 +24980,10 @@
     "valid": true
   },
   {
+    "text": "इस विज़िट का परिणाम और प्रस्थान समय दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "इस विद्यार्थी के लिए कोई पोर्टफ़ोलियो प्रविष्टि उपलब्ध नहीं है।",
     "valid": true
   },
@@ -25492,6 +25748,10 @@
     "valid": true
   },
   {
+    "text": "एनाफ़िलैक्सिस एलर्जी के लिए इसकी योजना फ़ाइल आवश्यक है — फ़ाइल अपलोड उपलब्ध होने पर इसे जोड़ें",
+    "valid": true
+  },
+  {
     "text": "एन्क्रिप्शन कुंजियाँ",
     "valid": true
   },
@@ -25516,11 +25776,35 @@
     "valid": true
   },
   {
+    "text": "एलर्जी अपडेट की गई",
+    "valid": true
+  },
+  {
     "text": "एलर्जी जाँच ओवरराइड की गई",
     "valid": true
   },
   {
+    "text": "एलर्जी जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "एलर्जी जोड़ें",
+    "valid": true
+  },
+  {
     "text": "एलर्जी टैग के साथ दैनिक मेनू, भोजन योजनाएँ, प्री-ऑर्डर, बिक्री और AI मांग पूर्वानुमान।",
+    "valid": true
+  },
+  {
+    "text": "एलर्जी संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "एलर्जेन",
+    "valid": true
+  },
+  {
+    "text": "एलर्जेन दर्ज करें",
     "valid": true
   },
   {
@@ -25877,6 +26161,10 @@
   },
   {
     "text": "कनेक्शन आवश्यक है",
+    "valid": true
+  },
+  {
+    "text": "कनेक्शन की आवश्यकता है",
     "valid": true
   },
   {
@@ -27356,6 +27644,14 @@
     "valid": true
   },
   {
+    "text": "क्लिनिक विज़िट खोलें",
+    "valid": true
+  },
+  {
+    "text": "क्लिनिक विज़िट बंद करें",
+    "valid": true
+  },
+  {
     "text": "क्लिनिक विज़िट, एलर्जी, टीकाकरण, घटनाएँ और दवाइयाँ",
     "valid": true
   },
@@ -27500,6 +27796,10 @@
     "valid": true
   },
   {
+    "text": "खाद्य एलर्जेन टैग",
+    "valid": true
+  },
+  {
     "text": "खारिज",
     "valid": true
   },
@@ -27513,6 +27813,18 @@
   },
   {
     "text": "खुराक {number}",
+    "valid": true
+  },
+  {
+    "text": "खुराक दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "खुराक दर्ज की गई",
+    "valid": true
+  },
+  {
+    "text": "खुराक संख्या",
     "valid": true
   },
   {
@@ -27808,7 +28120,19 @@
     "valid": true
   },
   {
+    "text": "घटना का समय",
+    "valid": true
+  },
+  {
     "text": "घटना के लिए एक शीर्षक दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "घटना दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "घटना दर्ज की गई",
     "valid": true
   },
   {
@@ -28612,6 +28936,14 @@
     "valid": true
   },
   {
+    "text": "टीकाकरण जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "टीकाकरण जोड़ें",
+    "valid": true
+  },
+  {
     "text": "टेक्स्ट",
     "valid": true
   },
@@ -29252,7 +29584,15 @@
     "valid": true
   },
   {
+    "text": "दवा की खुराक दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "दवा दें",
+    "valid": true
+  },
+  {
+    "text": "दवा लॉग में प्रविष्टि जोड़ें। सुधार नई खुराक के रूप में दर्ज किए जाते हैं।",
     "valid": true
   },
   {
@@ -29392,6 +29732,10 @@
     "valid": true
   },
   {
+    "text": "दी गई खुराक",
+    "valid": true
+  },
+  {
     "text": "दी गई खुराकें",
     "valid": true
   },
@@ -29437,6 +29781,14 @@
   },
   {
     "text": "देखें कि स्टोर क्या बेचता है, उसके कूपन, ऑर्डर और सदस्यताएँ। भुगतान प्रदाता के पेज पर होता है; कार्ड विवरण कभी NexusCampus तक नहीं पहुँचते।",
+    "valid": true
+  },
+  {
+    "text": "देने का समय",
+    "valid": true
+  },
+  {
+    "text": "देने की तिथि",
     "valid": true
   },
   {
@@ -30492,6 +30844,10 @@
     "valid": true
   },
   {
+    "text": "परिसर में हुई चोट या बीमारी दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "परिसर से बाहर",
     "valid": true
   },
@@ -30649,6 +31005,10 @@
   },
   {
     "text": "पहले ही प्रकाशित हो चुका है",
+    "valid": true
+  },
+  {
+    "text": "पहले ही बदल गया है — रीफ़्रेश करें",
     "valid": true
   },
   {
@@ -31528,6 +31888,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिक्रिया",
+    "valid": true
+  },
+  {
     "text": "प्रतिक्रिया: {reaction}",
     "valid": true
   },
@@ -32136,6 +32500,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्थान समय",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान: {time}",
     "valid": true
   },
@@ -32425,6 +32793,10 @@
   },
   {
     "text": "फ़ील्ड जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "फ़ील्ड जांचें और फिर से प्रयास करें",
     "valid": true
   },
   {
@@ -33620,6 +33992,10 @@
     "valid": true
   },
   {
+    "text": "मान्य आगमन समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य ईमेल पता दर्ज करें।",
     "valid": true
   },
@@ -33637,6 +34013,10 @@
   },
   {
     "text": "मान्य तिथि (YYYY-MM-DD) दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य तिथि दर्ज करें",
     "valid": true
   },
   {
@@ -33680,6 +34060,10 @@
     "valid": true
   },
   {
+    "text": "मान्य समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्यता की समाप्ति तिथि आरंभ तिथि के बाद की दर्ज करें।",
     "valid": true
   },
@@ -33709,6 +34093,10 @@
   },
   {
     "text": "मार्केटिंग",
+    "valid": true
+  },
+  {
+    "text": "मार्ग",
     "valid": true
   },
   {
@@ -34824,6 +35212,14 @@
     "valid": true
   },
   {
+    "text": "रोगी का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "रोगी चुनें",
+    "valid": true
+  },
+  {
     "text": "रोजगार स्थिति अद्यतन हो गई।",
     "valid": true
   },
@@ -35372,6 +35768,22 @@
     "valid": true
   },
   {
+    "text": "विज़िट खोली गई",
+    "valid": true
+  },
+  {
+    "text": "विज़िट खोलें",
+    "valid": true
+  },
+  {
+    "text": "विज़िट बंद करें",
+    "valid": true
+  },
+  {
+    "text": "विज़िट बंद की गई",
+    "valid": true
+  },
+  {
     "text": "विज्ञापन प्रकाशित करें",
     "valid": true
   },
@@ -35481,6 +35893,10 @@
   },
   {
     "text": "विवरण जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "विवरण दर्ज करें",
     "valid": true
   },
   {
@@ -35732,6 +36148,14 @@
     "valid": true
   },
   {
+    "text": "वैक्सीन",
+    "valid": true
+  },
+  {
+    "text": "वैक्सीन का नाम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "वैधानिक",
     "valid": true
   },
@@ -35940,6 +36364,10 @@
     "valid": true
   },
   {
+    "text": "शिकायत दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "शिक्षक",
     "valid": true
   },
@@ -36044,6 +36472,10 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी की एलर्जी और खाद्य एलर्जेन टैग दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी की बुकिंग करें",
     "valid": true
   },
@@ -36053,6 +36485,10 @@
   },
   {
     "text": "शिक्षार्थी के साथ रहते हैं",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी को दी गई वैक्सीन खुराक दर्ज करें।",
     "valid": true
   },
   {
@@ -36621,6 +37057,10 @@
   },
   {
     "text": "संपूर्ण सामग्री",
+    "valid": true
+  },
+  {
+    "text": "संबंधित क्लिनिक विज़िट",
     "valid": true
   },
   {
@@ -38480,11 +38920,19 @@
     "valid": true
   },
   {
+    "text": "स्थान",
+    "valid": true
+  },
+  {
     "text": "स्थान (वैकल्पिक)",
     "valid": true
   },
   {
     "text": "स्थान उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "स्थान दर्ज करें",
     "valid": true
   },
   {
@@ -38685,6 +39133,14 @@
   },
   {
     "text": "स्वास्थ्य केंद्र",
+    "valid": true
+  },
+  {
+    "text": "स्वास्थ्य केंद्र में शिक्षार्थी या कर्मचारी का आगमन दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "स्वास्थ्य घटना दर्ज करें",
     "valid": true
   },
   {
@@ -39441,6 +39897,10 @@
   },
   {
     "text": "அந்தச் செயலை நிறைவு செய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அனாபிலாக்சிஸ் ஒவ்வாமைக்கு அதன் திட்டக் கோப்பு தேவை — கோப்பு பதிவேற்றம் வந்ததும் அதைச் சேர்க்கவும்",
     "valid": true
   },
   {
@@ -41424,6 +41884,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வருகையின் முடிவு மற்றும் சென்ற நேரத்தைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த வரைவுக்கு ஒப்புதல் அளித்தால், தற்போதைய ஒப்புதல் பெற்ற பதிப்பு மாற்றப்படும்.",
     "valid": true
   },
@@ -43136,6 +43600,10 @@
     "valid": true
   },
   {
+    "text": "உணவு ஒவ்வாமைக் குறிச்சொற்கள்",
+    "valid": true
+  },
+  {
     "text": "உணவு முறை",
     "valid": true
   },
@@ -43193,6 +43661,10 @@
   },
   {
     "text": "உதவித் தொழில்நுட்பம்",
+    "valid": true
+  },
+  {
+    "text": "உத்தரவு தேதிகளுக்குள் சரியான நேரத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -43812,6 +44284,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்வினை",
+    "valid": true
+  },
+  {
     "text": "எதிர்வினை: {reaction}",
     "valid": true
   },
@@ -43989,6 +44465,10 @@
   },
   {
     "text": "ஏற்கனவே மாற்றப்பட்டது — புதுப்பிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கனவே மாற்றப்பட்டுவிட்டது — புதுப்பிக்கவும்",
     "valid": true
   },
   {
@@ -44444,11 +44924,35 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வாமை சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வாமைகள்",
     "valid": true
   },
   {
     "text": "ஒவ்வாமைச் சரிபார்ப்பு மீறப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமைப் பொருளை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமைப் பொருள்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமையைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமையைத் திருத்து",
     "valid": true
   },
   {
@@ -46900,7 +47404,15 @@
     "valid": true
   },
   {
+    "text": "சரியான தேதியை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான தேதியை உள்ளிடவும் (YYYY-MM-DD).",
+    "valid": true
+  },
+  {
+    "text": "சரியான நேரத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -46925,6 +47437,10 @@
   },
   {
     "text": "சரியான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "சரியான வருகை நேரத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -47140,6 +47656,14 @@
     "valid": true
   },
   {
+    "text": "சுகாதார நிகழ்வைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "சுகாதார மையத்தில் மாணவர் அல்லது பணியாளரின் வருகையைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "சுகாதார மையம்",
     "valid": true
   },
@@ -47233,6 +47757,10 @@
   },
   {
     "text": "சூழலில் முன்னோட்டம்",
+    "valid": true
+  },
+  {
+    "text": "சென்ற நேரம்",
     "valid": true
   },
   {
@@ -48036,7 +48564,23 @@
     "valid": true
   },
   {
+    "text": "தடுப்பூசி",
+    "valid": true
+  },
+  {
+    "text": "தடுப்பூசி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "தடுப்பூசிகள்",
+    "valid": true
+  },
+  {
+    "text": "தடுப்பூசிப் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "தடுப்பூசியைச் சேர்",
     "valid": true
   },
   {
@@ -48348,7 +48892,19 @@
     "valid": true
   },
   {
+    "text": "தவணை எண்",
+    "valid": true
+  },
+  {
+    "text": "தவணை பதிவுசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "தவணைகள்",
+    "valid": true
+  },
+  {
+    "text": "தவணையைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -49360,6 +49916,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்புடைய மருத்துவமனை வருகை",
+    "valid": true
+  },
+  {
     "text": "தொடர்புப் பிரிவுகள்",
     "valid": true
   },
@@ -49480,6 +50040,14 @@
     "valid": true
   },
   {
+    "text": "நடந்த இடத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நடந்த நேரம்",
+    "valid": true
+  },
+  {
     "text": "நடந்த நேரம்: {time}",
     "valid": true
   },
@@ -49489,6 +50057,10 @@
   },
   {
     "text": "நடந்தது {time}",
+    "valid": true
+  },
+  {
+    "text": "நடந்ததை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -49712,6 +50284,10 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வு பதிவுசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு முடிக்கப்பட்டது",
     "valid": true
   },
@@ -49741,6 +50317,10 @@
   },
   {
     "text": "நிகழ்வைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -50645,6 +51225,14 @@
   },
   {
     "text": "நோயாளி",
+    "valid": true
+  },
+  {
+    "text": "நோயாளி வகை",
+    "valid": true
+  },
+  {
+    "text": "நோயாளியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -52300,6 +52888,14 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலருக்குத் தெரிவித்த நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலருக்குத் தெரிவித்த நேரம்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலருக்குத் தெரிவித்தது: {time}",
     "valid": true
   },
@@ -52576,6 +53172,10 @@
     "valid": true
   },
   {
+    "text": "புகாரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "புகார்",
     "valid": true
   },
@@ -52693,6 +53293,10 @@
   },
   {
     "text": "புறக்கணிப்பு",
+    "valid": true
+  },
+  {
+    "text": "புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
   {
@@ -53348,6 +53952,14 @@
     "valid": true
   },
   {
+    "text": "மருத்துவமனை வருகையை முடி",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவமனை வருகையைத் திற",
+    "valid": true
+  },
+  {
     "text": "மருத்துவம்",
     "valid": true
   },
@@ -53361,6 +53973,10 @@
   },
   {
     "text": "மருந்துகள்",
+    "valid": true
+  },
+  {
+    "text": "மருந்துத் தவணையைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -53477,6 +54093,14 @@
   },
   {
     "text": "மற்றொரு பெறுதலைப் பதிவு செய்ய முழுப் பெறுதல் வரலாறு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "மாணவரின் ஒவ்வாமை மற்றும் உணவு ஒவ்வாமைக் குறிச்சொற்களைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "மாணவருக்கு வழங்கப்பட்ட தடுப்பூசித் தவணையைப் பதிவுசெய்யவும்.",
     "valid": true
   },
   {
@@ -54868,6 +55492,14 @@
     "valid": true
   },
   {
+    "text": "வந்த நேரத்திலோ அதன் பிறகோ சென்ற நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வந்த நேரம்",
+    "valid": true
+  },
+  {
     "text": "வந்த நேரம் {time}",
     "valid": true
   },
@@ -55072,6 +55704,10 @@
     "valid": true
   },
   {
+    "text": "வருகை திறக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வருகை தொடங்கும் நேரத்தை உள்ளிடவும்.",
     "valid": true
   },
@@ -55085,6 +55721,10 @@
   },
   {
     "text": "வருகை மற்றும் நடத்தையின் அடிப்படையில் மட்டுமே AI பரிந்துரைகள். பயிற்சி பெற்ற நபர் முடிவெடுக்கிறார்.",
+    "valid": true
+  },
+  {
+    "text": "வருகை முடிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -55133,6 +55773,14 @@
   },
   {
     "text": "வருகையின் நோக்கம்",
+    "valid": true
+  },
+  {
+    "text": "வருகையை முடி",
+    "valid": true
+  },
+  {
+    "text": "வருகையைத் திற",
     "valid": true
   },
   {
@@ -55304,6 +55952,10 @@
     "valid": true
   },
   {
+    "text": "வளாகத்தில் ஏற்பட்ட காயம் அல்லது உடல்நலக் குறைவைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "வளாகத்தைச் சேர்",
     "valid": true
   },
@@ -55432,7 +56084,19 @@
     "valid": true
   },
   {
+    "text": "வழங்கல் பதிவேட்டில் உள்ளீட்டைச் சேர்க்கவும். திருத்தங்கள் புதிய தவணையாகப் பதிவுசெய்யப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வழங்கிய அளவு",
+    "valid": true
+  },
+  {
     "text": "வழங்கிய தவணைகள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கிய தேதி",
     "valid": true
   },
   {
@@ -55445,6 +56109,10 @@
   },
   {
     "text": "வழங்கிய நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "வழங்கிய நேரம்",
     "valid": true
   },
   {

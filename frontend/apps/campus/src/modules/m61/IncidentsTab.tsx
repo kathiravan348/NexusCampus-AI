@@ -1,11 +1,18 @@
 import { InjuryLevelSchema, type HealthIncident, type InjuryLevel } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useHealthIncidents } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { IncidentFormModal } from "./CareForms";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
@@ -20,6 +27,7 @@ const INJURY_TONE: Readonly<Record<InjuryLevel, "neutral" | "info" | "warning" |
 export function IncidentsTab() {
   const t = useText();
   const [injury, setInjury] = useState<InjuryLevel | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const incidents = useHealthIncidents(injury === "" ? {} : { injury });
 
   const options = [
@@ -32,7 +40,17 @@ export function IncidentsTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m61.tab.incidents")}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m61.tab.incidents")}</h2>
+        <IncidentFormModal onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m61.filter.injury")}

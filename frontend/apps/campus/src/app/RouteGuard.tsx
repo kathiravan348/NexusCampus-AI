@@ -31,8 +31,9 @@ export function useModuleAccess(): ModuleAccess {
     const kinds = new Set(profiles.map((profile) => profile.kind));
     const activeKinds = new Set(profiles.filter((p) => p.status === "active").map((p) => p.kind));
     const isEntitled = (entry: ModuleEntry) => enabled.has(entry.moduleId);
-    const isPermitted = ({ permission, audience }: ModuleEntry) => {
+    const isPermitted = ({ permission, alsoPermission, audience }: ModuleEntry) => {
       if (permission !== null && permissions.has(permission)) return true;
+      if (alsoPermission !== undefined && permissions.has(alsoPermission)) return true;
       if (!audience) return permission === null;
       if (audience.notLeader && permissions.has("m28.dashboards.read")) return false;
       if (audience.notStaff && kinds.has("staff")) return false;
