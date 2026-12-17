@@ -26,7 +26,7 @@
 | NEX-506 | Contracts (M66): trips, trip versions, risk assessments (AI drafts), guardian consent per version, payments, roll calls (L2) | B | done | Claude | 148 |
 | NEX-507 | Contracts (M67): recruiters, drives, applications, offers, guidance; résumé review and job matching (AI, a person decides) | B | done | Claude | 146 |
 | NEX-508 | Contracts (M68): placements, logbooks, hours, employer reviews; logbook summaries (AI) | B | done | Claude | 507 |
-| NEX-509 | Contracts (M69): international learners, visas and passports (kind + last 4 + files), exchange, credit transfer; checklist assistant (AI) | B | ready-for-review | Claude | 148 |
+| NEX-509 | Contracts (M69): international learners, visas and passports (kind + last 4 + files), exchange, credit transfer; checklist assistant (AI) | B | done | Claude | 148 |
 | NEX-510 | Contracts (M70): alumni, alumni events, donations, campaigns, endowment funds; donor segments and appeal drafts (AI) | B | planned | → Claude | 146 |
 | NEX-511 | Stage 6 access (mock only, D192): permission codes, system-role grants, module entitlements, en / hi / ta texts | B | draft | — | 495–510 |
 | NEX-512 | Stage 6 fixtures (part 1): M60, M85, M61, M62 for the 5 demo tenants and the Group | B | draft | — | 511 |
