@@ -36,7 +36,7 @@
 | NEX-516 | MSW handlers + services (M85): emergency & crisis; wires Stage 6 access on the first (D195) | B | done | Claude | 513, 515 |
 | NEX-517 | MSW handlers + services (M61): health centre; wires Stage 6 access on the first (D195) | B | done | Claude | 514, 516 |
 | NEX-518 | M60 Visitors & gate screens, read only (D197: writes split to NEX-565 / 566) | C | done | Claude | 515 |
-| NEX-519 | M85 Emergency & crisis screens, read only (D197: writes split to NEX-568 / 569) | C | planned | → Gemini | 516, 518 |
+| NEX-519 | M85 Emergency & crisis screens, read only (D197: writes split to NEX-568 / 569) | C | ready-for-review | Gemini | 516, 518 |
 | NEX-520 | M61 Health centre screens, read only (restricted, sealed, no AI; D197: writes split to NEX-570 / 571) | C | planned | → Gemini | 517, 519 |
 | NEX-521 | M62 Wellbeing, behaviour & safeguarding (restricted; risk signals off by default) | C | draft | — | 552, 520 |
 | NEX-522 | M56 Campus card & wallet (offline L3 taps) | C | draft | — | 553, 521 |

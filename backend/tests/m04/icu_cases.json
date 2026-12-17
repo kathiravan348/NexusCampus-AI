@@ -528,6 +528,10 @@
     "valid": true
   },
   {
+    "text": "AI drafts",
+    "valid": true
+  },
+  {
     "text": "AI estimate",
     "valid": true
   },
@@ -657,6 +661,14 @@
   },
   {
     "text": "AI चालू या बंद करें और तय करें कि Assist क्या उपयोग कर सकता है।",
+    "valid": true
+  },
+  {
+    "text": "AI ड्राफ़्ट",
+    "valid": true
+  },
+  {
+    "text": "AI ड्राफ़्ट से",
     "valid": true
   },
   {
@@ -988,7 +1000,15 @@
     "valid": true
   },
   {
+    "text": "AI வரைவிலிருந்து",
+    "valid": true
+  },
+  {
     "text": "AI வரைவு",
+    "valid": true
+  },
+  {
+    "text": "AI வரைவுகள்",
     "valid": true
   },
   {
@@ -1504,11 +1524,19 @@
     "valid": true
   },
   {
+    "text": "All campuses",
+    "valid": true
+  },
+  {
     "text": "All class groups",
     "valid": true
   },
   {
     "text": "All contrast pairs meet WCAG 2.2 AA requirements.",
+    "valid": true
+  },
+  {
+    "text": "All decisions",
     "valid": true
   },
   {
@@ -1529,6 +1557,10 @@
   },
   {
     "text": "All levels",
+    "valid": true
+  },
+  {
+    "text": "All modes",
     "valid": true
   },
   {
@@ -2008,6 +2040,10 @@
     "valid": true
   },
   {
+    "text": "Assembly point: {point}",
+    "valid": true
+  },
+  {
     "text": "Assessment",
     "valid": true
   },
@@ -2253,6 +2289,10 @@
   },
   {
     "text": "Audit started {date}",
+    "valid": true
+  },
+  {
+    "text": "Authorised person",
     "valid": true
   },
   {
@@ -2593,6 +2633,14 @@
   },
   {
     "text": "Broadcast",
+    "valid": true
+  },
+  {
+    "text": "Broadcast message",
+    "valid": true
+  },
+  {
+    "text": "Broadcasts",
     "valid": true
   },
   {
@@ -4356,6 +4404,10 @@
     "valid": true
   },
   {
+    "text": "Crisis log",
+    "valid": true
+  },
+  {
     "text": "Criteria",
     "valid": true
   },
@@ -4637,6 +4689,10 @@
   },
   {
     "text": "Decided {date}",
+    "valid": true
+  },
+  {
+    "text": "Decided {time}",
     "valid": true
   },
   {
@@ -5104,6 +5160,14 @@
     "valid": true
   },
   {
+    "text": "Drill",
+    "valid": true
+  },
+  {
+    "text": "Drill checklist",
+    "valid": true
+  },
+  {
     "text": "Drink",
     "valid": true
   },
@@ -5376,7 +5440,19 @@
     "valid": true
   },
   {
+    "text": "Emergency & safety",
+    "valid": true
+  },
+  {
     "text": "Emergency access",
+    "valid": true
+  },
+  {
+    "text": "Emergency events, mass broadcasts, muster roll headcounts and crisis records.",
+    "valid": true
+  },
+  {
+    "text": "Emergency in progress",
     "valid": true
   },
   {
@@ -5916,7 +5992,15 @@
     "valid": true
   },
   {
+    "text": "Evacuation",
+    "valid": true
+  },
+  {
     "text": "Event",
+    "valid": true
+  },
+  {
+    "text": "Events",
     "valid": true
   },
   {
@@ -6296,6 +6380,10 @@
     "valid": true
   },
   {
+    "text": "Fire",
+    "valid": true
+  },
+  {
     "text": "First half",
     "valid": true
   },
@@ -6469,6 +6557,10 @@
   },
   {
     "text": "From academic year",
+    "valid": true
+  },
+  {
+    "text": "From an AI draft",
     "valid": true
   },
   {
@@ -7172,6 +7264,10 @@
     "valid": true
   },
   {
+    "text": "Injured",
+    "valid": true
+  },
+  {
     "text": "Inside geofence",
     "valid": true
   },
@@ -7589,6 +7685,10 @@
   },
   {
     "text": "Kiosk QR",
+    "valid": true
+  },
+  {
+    "text": "Known to staff",
     "valid": true
   },
   {
@@ -8045,6 +8145,10 @@
   },
   {
     "text": "Location: {location}",
+    "valid": true
+  },
+  {
+    "text": "Lockdown",
     "valid": true
   },
   {
@@ -8796,6 +8900,10 @@
     "valid": true
   },
   {
+    "text": "Mode",
+    "valid": true
+  },
+  {
     "text": "Model {version}",
     "valid": true
   },
@@ -8905,6 +9013,10 @@
   },
   {
     "text": "Must be an https:// URL or a path starting with /.",
+    "valid": true
+  },
+  {
+    "text": "Muster roll",
     "valid": true
   },
   {
@@ -10600,6 +10712,10 @@
     "valid": true
   },
   {
+    "text": "Off site",
+    "valid": true
+  },
+  {
     "text": "Offer",
     "valid": true
   },
@@ -11096,6 +11212,10 @@
     "valid": true
   },
   {
+    "text": "PIN",
+    "valid": true
+  },
+  {
     "text": "POPIA (South Africa)",
     "valid": true
   },
@@ -11157,6 +11277,10 @@
   },
   {
     "text": "Paid {time}",
+    "valid": true
+  },
+  {
+    "text": "Panel",
     "valid": true
   },
   {
@@ -11453,6 +11577,10 @@
   },
   {
     "text": "Photo",
+    "valid": true
+  },
+  {
+    "text": "Photo ID",
     "valid": true
   },
   {
@@ -12036,6 +12164,10 @@
     "valid": true
   },
   {
+    "text": "Push",
+    "valid": true
+  },
+  {
     "text": "Put on hold",
     "valid": true
   },
@@ -12221,6 +12353,10 @@
   },
   {
     "text": "Ready {date}",
+    "valid": true
+  },
+  {
+    "text": "Real",
     "valid": true
   },
   {
@@ -12696,6 +12832,10 @@
     "valid": true
   },
   {
+    "text": "Released {time}",
+    "valid": true
+  },
+  {
     "text": "Reload",
     "valid": true
   },
@@ -13112,6 +13252,10 @@
     "valid": true
   },
   {
+    "text": "Reunifications",
+    "valid": true
+  },
+  {
     "text": "Reversed",
     "valid": true
   },
@@ -13496,6 +13640,14 @@
     "valid": true
   },
   {
+    "text": "SMS",
+    "valid": true
+  },
+  {
+    "text": "Safe",
+    "valid": true
+  },
+  {
     "text": "Safeguarding",
     "valid": true
   },
@@ -13808,6 +13960,10 @@
     "valid": true
   },
   {
+    "text": "See emergency events, broadcasts, muster rolls, reunifications and crisis updates.",
+    "valid": true
+  },
+  {
     "text": "See expected visitors, the gate log and gate restrictions.",
     "valid": true
   },
@@ -14032,6 +14188,10 @@
     "valid": true
   },
   {
+    "text": "Sent {time}",
+    "valid": true
+  },
+  {
     "text": "Separate domains with commas, for example riverside.example.edu",
     "valid": true
   },
@@ -14133,6 +14293,10 @@
   },
   {
     "text": "Sharing allowed",
+    "valid": true
+  },
+  {
+    "text": "Shelter",
     "valid": true
   },
   {
@@ -16124,6 +16288,10 @@
     "valid": true
   },
   {
+    "text": "Transport",
+    "valid": true
+  },
+  {
     "text": "Travel",
     "valid": true
   },
@@ -17137,6 +17305,10 @@
   },
   {
     "text": "Weak-topic plans",
+    "valid": true
+  },
+  {
+    "text": "Weather",
     "valid": true
   },
   {
@@ -18928,6 +19100,18 @@
     "valid": true
   },
   {
+    "text": "{delivered} delivered · {queued} queued · {failed} failed",
+    "valid": true
+  },
+  {
+    "text": "{delivered} वितरित · {queued} कतार में · {failed} विफल",
+    "valid": true
+  },
+  {
+    "text": "{delivered} சேர்ந்தவை · {queued} வரிசையில் · {failed} தோல்வி",
+    "valid": true
+  },
+  {
     "text": "{device} को मिटाने का अनुरोध किया गया।",
     "valid": true
   },
@@ -19885,6 +20069,10 @@
   },
   {
     "text": "{start}–{end}",
+    "valid": true
+  },
+  {
+    "text": "{status}: {count}",
     "valid": true
   },
   {
@@ -21492,6 +21680,10 @@
     "valid": true
   },
   {
+    "text": "अभ्यास जाँच सूची",
+    "valid": true
+  },
+  {
     "text": "अभ्यास प्रतिक्रिया",
     "valid": true
   },
@@ -21773,6 +21965,10 @@
   },
   {
     "text": "आकार: {size} बाइट",
+    "valid": true
+  },
+  {
+    "text": "आग",
     "valid": true
   },
   {
@@ -22216,6 +22412,22 @@
     "valid": true
   },
   {
+    "text": "आपातकाल और सुरक्षा",
+    "valid": true
+  },
+  {
+    "text": "आपातकाल जारी है",
+    "valid": true
+  },
+  {
+    "text": "आपातकालीन घटनाएँ, प्रसारण, मस्टर रोल, पुनर्मिलन और संकट अपडेट देखें।",
+    "valid": true
+  },
+  {
+    "text": "आपातकालीन घटनाएँ, सामूहिक प्रसारण, मस्टर रोल गणना और संकट रिकॉर्ड।",
+    "valid": true
+  },
+  {
     "text": "आपातकालीन पहुँच",
     "valid": true
   },
@@ -22537,6 +22749,10 @@
   },
   {
     "text": "आवेदन स्वीकृत किया गया।",
+    "valid": true
+  },
+  {
+    "text": "आश्रय",
     "valid": true
   },
   {
@@ -23649,6 +23865,10 @@
   },
   {
     "text": "एक सलाहकार AI सलाह की समीक्षा करता है। यह कभी किसी विद्यार्थी का पंजीकरण नहीं करती।",
+    "valid": true
+  },
+  {
+    "text": "एकत्रित होने का स्थान: {point}",
     "valid": true
   },
   {
@@ -25760,11 +25980,19 @@
     "valid": true
   },
   {
+    "text": "घटनाएँ",
+    "valid": true
+  },
+  {
     "text": "घनत्व",
     "valid": true
   },
   {
     "text": "घर का पता",
+    "valid": true
+  },
+  {
+    "text": "घायल",
     "valid": true
   },
   {
@@ -25877,6 +26105,10 @@
   },
   {
     "text": "चिंतन",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा",
     "valid": true
   },
   {
@@ -27512,6 +27744,10 @@
     "valid": true
   },
   {
+    "text": "निकासी",
+    "valid": true
+  },
+  {
     "text": "निगरानी युक्त",
     "valid": true
   },
@@ -27669,6 +27905,10 @@
   },
   {
     "text": "निर्णय लंबित",
+    "valid": true
+  },
+  {
+    "text": "निर्णय समय: {time}",
     "valid": true
   },
   {
@@ -28080,6 +28320,10 @@
     "valid": true
   },
   {
+    "text": "परिवहन",
+    "valid": true
+  },
+  {
     "text": "परिवहन देखें",
     "valid": true
   },
@@ -28233,6 +28477,10 @@
   },
   {
     "text": "परिसर में",
+    "valid": true
+  },
+  {
+    "text": "परिसर से बाहर",
     "valid": true
   },
   {
@@ -28696,6 +28944,10 @@
     "valid": true
   },
   {
+    "text": "पिन",
+    "valid": true
+  },
+  {
     "text": "पिन किया गया",
     "valid": true
   },
@@ -28732,11 +28984,19 @@
     "valid": true
   },
   {
+    "text": "पुनर्मिलन",
+    "valid": true
+  },
+  {
     "text": "पुनर्मूल्यांकन अनुरोध",
     "valid": true
   },
   {
     "text": "पुरस्कार क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "पुश",
     "valid": true
   },
   {
@@ -29065,6 +29325,10 @@
   },
   {
     "text": "पैकेज",
+    "valid": true
+  },
+  {
+    "text": "पैनल",
     "valid": true
   },
   {
@@ -29632,6 +29896,10 @@
     "valid": true
   },
   {
+    "text": "प्रसारण संदेश",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव",
     "valid": true
   },
@@ -30049,6 +30317,10 @@
   },
   {
     "text": "फ़ोटो और मीडिया के लिए अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो पहचान पत्र",
     "valid": true
   },
   {
@@ -30872,6 +31144,10 @@
     "valid": true
   },
   {
+    "text": "भेजा गया: {time}",
+    "valid": true
+  },
+  {
     "text": "भेजा जा रहा है",
     "valid": true
   },
@@ -30973,6 +31249,10 @@
   },
   {
     "text": "मसौदे पर लौटाएँ",
+    "valid": true
+  },
+  {
+    "text": "मस्टर रोल",
     "valid": true
   },
   {
@@ -31480,7 +31760,15 @@
     "valid": true
   },
   {
+    "text": "मोड",
+    "valid": true
+  },
+  {
     "text": "मौखिक",
+    "valid": true
+  },
+  {
+    "text": "मौसम",
     "valid": true
   },
   {
@@ -32364,6 +32652,10 @@
     "valid": true
   },
   {
+    "text": "लापता",
+    "valid": true
+  },
+  {
     "text": "लिंक",
     "valid": true
   },
@@ -32445,6 +32737,10 @@
   },
   {
     "text": "लॉक है",
+    "valid": true
+  },
+  {
+    "text": "लॉकडाउन",
     "valid": true
   },
   {
@@ -32641,6 +32937,10 @@
   },
   {
     "text": "वापसी योग्य नहीं",
+    "valid": true
+  },
+  {
+    "text": "वास्तविक",
     "valid": true
   },
   {
@@ -33464,6 +33764,10 @@
     "valid": true
   },
   {
+    "text": "शुरू: {time}",
+    "valid": true
+  },
+  {
     "text": "शुल्क",
     "valid": true
   },
@@ -33653,6 +33957,10 @@
   },
   {
     "text": "श्रेणी",
+    "valid": true
+  },
+  {
+    "text": "संकट लॉग",
     "valid": true
   },
   {
@@ -34308,7 +34616,15 @@
     "valid": true
   },
   {
+    "text": "सभी निर्णय",
+    "valid": true
+  },
+  {
     "text": "सभी पंक्तियों के लिए सक्रिय खाते चुनें।",
+    "valid": true
+  },
+  {
+    "text": "सभी परिसर",
     "valid": true
   },
   {
@@ -34321,6 +34637,10 @@
   },
   {
     "text": "सभी भंडार",
+    "valid": true
+  },
+  {
+    "text": "सभी मोड",
     "valid": true
   },
   {
@@ -34493,6 +34813,10 @@
   },
   {
     "text": "समाप्त होने की तारीख {date}",
+    "valid": true
+  },
+  {
+    "text": "समाप्त: {time}",
     "valid": true
   },
   {
@@ -35316,6 +35640,10 @@
     "valid": true
   },
   {
+    "text": "सुरक्षित",
+    "valid": true
+  },
+  {
     "text": "सुलझे",
     "valid": true
   },
@@ -35452,6 +35780,10 @@
     "valid": true
   },
   {
+    "text": "सौंपा गया: {time}",
+    "valid": true
+  },
+  {
     "text": "सौंपी गई कक्षा कवरेज",
     "valid": true
   },
@@ -35465,6 +35797,14 @@
   },
   {
     "text": "स्कोर {score}",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ को परिचित",
     "valid": true
   },
   {
@@ -36140,6 +36480,10 @@
     "valid": true
   },
   {
+    "text": "அங்கீகரிக்கப்பட்ட நபர்",
+    "valid": true
+  },
+  {
     "text": "அங்கீகரிக்கப்பட்ட பதவிகள்",
     "valid": true
   },
@@ -36512,6 +36856,10 @@
     "valid": true
   },
   {
+    "text": "அனுப்பப்பட்டது: {time}",
+    "valid": true
+  },
+  {
     "text": "அனுப்புகிறது",
     "valid": true
   },
@@ -36584,6 +36932,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து முடிவுகளும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து வகுப்புக் குழுக்களும்",
     "valid": true
   },
@@ -36593,6 +36945,10 @@
   },
   {
     "text": "அனைத்து வரிகளுக்கும் செயல்பாட்டில் உள்ள கணக்குகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து வளாகங்களும்",
     "valid": true
   },
   {
@@ -36888,6 +37244,10 @@
     "valid": true
   },
   {
+    "text": "அறிவிப்புச் செய்தி",
+    "valid": true
+  },
+  {
     "text": "அறிவிப்புப் பகுதிகள்",
     "valid": true
   },
@@ -37104,7 +37464,23 @@
     "valid": true
   },
   {
+    "text": "அவசர நிகழ்வுகள், அறிவிப்புகள், கூடுமிட வருகை, ஒப்படைப்புகள் மற்றும் நெருக்கடி பதிவுகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிகழ்வுகள், பொது அறிவிப்புகள், கூடுமிட எண்ணிக்கை மற்றும் நெருக்கடி பதிவுகள்.",
+    "valid": true
+  },
+  {
     "text": "அவசரச் செய்திகளை அனுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அவசரநிலை நடைமுறையில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "அவசரநிலை மற்றும் பாதுகாப்பு",
     "valid": true
   },
   {
@@ -39976,6 +40352,10 @@
     "valid": true
   },
   {
+    "text": "உண்மை",
+    "valid": true
+  },
+  {
     "text": "உண்மைநிலைச் சான்றிதழ்",
     "valid": true
   },
@@ -40917,6 +41297,14 @@
   },
   {
     "text": "ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்களை அனுப்ப முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைக்கப்பட்டது: {time}",
     "valid": true
   },
   {
@@ -42168,6 +42556,10 @@
     "valid": true
   },
   {
+    "text": "காயமடைந்தவர்",
+    "valid": true
+  },
+  {
     "text": "காரணங்கள்",
     "valid": true
   },
@@ -42760,7 +43152,15 @@
     "valid": true
   },
   {
+    "text": "கூடுமிட வருகை",
+    "valid": true
+  },
+  {
     "text": "கூடுமிட வருகை எடு",
+    "valid": true
+  },
+  {
+    "text": "கூடுமிடம்: {point}",
     "valid": true
   },
   {
@@ -44460,6 +44860,10 @@
     "valid": true
   },
   {
+    "text": "தங்குமிடம்",
+    "valid": true
+  },
+  {
     "text": "தச்சு வேலை",
     "valid": true
   },
@@ -45136,6 +45540,10 @@
     "valid": true
   },
   {
+    "text": "தீ",
+    "valid": true
+  },
+  {
     "text": "தீமைச் சேமிக்க முடியவில்லை. மாறுபாடு அல்லது பூட்டிய டோக்கன் பிழைகளைப் பார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -45628,6 +46036,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்கியது: {time}",
+    "valid": true
+  },
+  {
     "text": "தொடங்குங்கள்",
     "valid": true
   },
@@ -45868,6 +46280,10 @@
     "valid": true
   },
   {
+    "text": "நடைமுறையில்",
+    "valid": true
+  },
+  {
     "text": "நன்கொடைகளை நிர்வகி",
     "valid": true
   },
@@ -46001,6 +46417,10 @@
   },
   {
     "text": "நிகழ்வுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுகள்",
     "valid": true
   },
   {
@@ -46588,6 +47008,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். முன்பு ஏற்றிய பதிவுகள் கிடைக்கும்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் இணைந்த நேரம்: {time} · நிமிடங்கள்: {minutes, number}",
     "valid": true
   },
@@ -46705,6 +47129,10 @@
   },
   {
     "text": "நெடுவரிசை: {column}",
+    "valid": true
+  },
+  {
+    "text": "நெருக்கடிப் பதிவு",
     "valid": true
   },
   {
@@ -47408,6 +47836,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர்களுக்குத் தெரிந்தவர்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர்கள்",
     "valid": true
   },
@@ -47908,6 +48340,10 @@
     "valid": true
   },
   {
+    "text": "பயிற்சி சரிபார்ப்புப் பட்டியல்",
+    "valid": true
+  },
+  {
     "text": "பயிற்சி பெறுபவர்",
     "valid": true
   },
@@ -48101,6 +48537,10 @@
   },
   {
     "text": "பல வளாகக் குழுமம்",
+    "valid": true
+  },
+  {
+    "text": "பலகை",
     "valid": true
   },
   {
@@ -48372,6 +48812,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பாக",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்பு",
     "valid": true
   },
@@ -48489,6 +48933,10 @@
   },
   {
     "text": "பிடித்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பின் எண்",
     "valid": true
   },
   {
@@ -48624,6 +49072,10 @@
     "valid": true
   },
   {
+    "text": "புகைப்பட அடையாள அட்டை",
+    "valid": true
+  },
+  {
     "text": "புகைப்படங்கள் மற்றும் ஊடகத்துக்குப் பாதுகாவலர் ஒப்புதல்",
     "valid": true
   },
@@ -48712,6 +49164,10 @@
     "valid": true
   },
   {
+    "text": "புதுப்பிப்பு",
+    "valid": true
+  },
+  {
     "text": "புதுப்பிப்புகள்",
     "valid": true
   },
@@ -48756,7 +49212,15 @@
     "valid": true
   },
   {
+    "text": "புஷ்",
+    "valid": true
+  },
+  {
     "text": "பூட்டப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பூட்டுதல்",
     "valid": true
   },
   {
@@ -49021,6 +49485,10 @@
   },
   {
     "text": "பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "போக்குவரத்து",
     "valid": true
   },
   {
@@ -49325,6 +49793,10 @@
   },
   {
     "text": "மருத்துவப் பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவம்",
     "valid": true
   },
   {
@@ -49892,6 +50364,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்தது: {time}",
+    "valid": true
+  },
+  {
     "text": "முடியும் தேதி {date}",
     "valid": true
   },
@@ -49949,6 +50425,10 @@
   },
   {
     "text": "முடிவு நேரம் தொடக்க நேரத்திற்குப் பிறகு இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "முடிவு நேரம்: {time}",
     "valid": true
   },
   {
@@ -51112,6 +51592,10 @@
     "valid": true
   },
   {
+    "text": "வளாகத்திற்கு வெளியே",
+    "valid": true
+  },
+  {
     "text": "வளாகத்தில்",
     "valid": true
   },
@@ -51365,6 +51849,10 @@
   },
   {
     "text": "வாசிப்புப் பரிந்துரைகள்",
+    "valid": true
+  },
+  {
+    "text": "வானிலை",
     "valid": true
   },
   {
@@ -52117,6 +52605,10 @@
   },
   {
     "text": "வெளியேற்றப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "வெளியேற்றம்",
     "valid": true
   },
   {
