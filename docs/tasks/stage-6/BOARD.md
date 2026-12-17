@@ -60,7 +60,7 @@
 | NEX-552 | MSW handlers + services (M62): wellbeing & safeguarding, audited reads (D195, D199) | B | done | Claude | 539, 517 |
 | NEX-540 | Fixtures (M56): campus card & wallet for the 5 demo tenants (D195: one module per task) | B | done | Codex | 539 |
 | NEX-553 | MSW handlers + services (M56): campus card & wallet; wires Stage 6 access on the first (D195) | B | planned | → Codex (D201) | 540, 552 |
-| NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | draft | — | 540 |
+| NEX-541 | Fixtures (M54): canteen for the 5 demo tenants (D195: one module per task) | B | planned | → Codex (D201) | 540 |
 | NEX-554 | MSW handlers + services (M54): canteen; wires Stage 6 access on the first (D195) | B | draft | — | 541, 553 |
 | NEX-542 | Fixtures (M55): campus store for the 5 demo tenants (D195: one module per task) | B | draft | — | 541 |
 | NEX-555 | MSW handlers + services (M55): campus store; wires Stage 6 access on the first (D195) | B | draft | — | 542, 554 |
