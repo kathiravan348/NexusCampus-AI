@@ -5,6 +5,19 @@ import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
 import { withStage6Access } from "./fixtures/stage6-access";
+import {
+  DRIVER_ASSIGNMENTS,
+  STOP_ASSIGNMENTS,
+  TRANSPORT_ROUTES,
+  VEHICLES,
+} from "./fixtures/transport";
+import {
+  BOARDING_SCANS,
+  DELAY_ALERTS,
+  ROUTE_SUGGESTIONS,
+  TRANSPORT_TRIPS,
+  VEHICLE_POSITIONS,
+} from "./fixtures/transport-2";
 
 /** A mutable deep copy, so screen tasks' write handlers can change rows without touching the fixtures. */
 function clone<T>(items: readonly T[]): T[] {
@@ -349,6 +362,15 @@ function createDb() {
     shopOrders: clone(SHOP_ORDERS),
     shopSales: clone(SHOP_SALES),
     restockSuggestions: clone(RESTOCK_SUGGESTIONS),
+    transportRoutes: clone(TRANSPORT_ROUTES),
+    vehicles: clone(VEHICLES),
+    driverAssignments: clone(DRIVER_ASSIGNMENTS),
+    stopAssignments: clone(STOP_ASSIGNMENTS),
+    transportTrips: clone(TRANSPORT_TRIPS),
+    vehiclePositions: clone(VEHICLE_POSITIONS),
+    boardingScans: clone(BOARDING_SCANS),
+    delayAlerts: clone(DELAY_ALERTS),
+    routeSuggestions: clone(ROUTE_SUGGESTIONS),
   };
 }
 
