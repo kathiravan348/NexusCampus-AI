@@ -1808,6 +1808,10 @@
     "valid": true
   },
   {
+    "text": "Apply to drives",
+    "valid": true
+  },
+  {
     "text": "Apply valid changes",
     "valid": true
   },
@@ -1852,11 +1856,19 @@
     "valid": true
   },
   {
+    "text": "Approve logbooks",
+    "valid": true
+  },
+  {
     "text": "Approve minutes",
     "valid": true
   },
   {
     "text": "Approve or deny access requests, grants and keys.",
+    "valid": true
+  },
+  {
+    "text": "Approve out-pass",
     "valid": true
   },
   {
@@ -2289,6 +2301,10 @@
   },
   {
     "text": "Award date",
+    "valid": true
+  },
+  {
+    "text": "Award house points",
     "valid": true
   },
   {
@@ -4552,6 +4568,14 @@
     "valid": true
   },
   {
+    "text": "Decide credit transfers",
+    "valid": true
+  },
+  {
+    "text": "Decide job matches",
+    "valid": true
+  },
+  {
     "text": "Decide leave requests",
     "valid": true
   },
@@ -6488,7 +6512,15 @@
     "valid": true
   },
   {
+    "text": "Give medication",
+    "valid": true
+  },
+  {
     "text": "Give the role a name, at least one permission and at least one scope.",
+    "valid": true
+  },
+  {
+    "text": "Give trip consent",
     "valid": true
   },
   {
@@ -8076,11 +8108,31 @@
     "valid": true
   },
   {
+    "text": "Manage alumni",
+    "valid": true
+  },
+  {
     "text": "Manage archived records",
     "valid": true
   },
   {
     "text": "Manage consents",
+    "valid": true
+  },
+  {
+    "text": "Manage counselling",
+    "valid": true
+  },
+  {
+    "text": "Manage donations",
+    "valid": true
+  },
+  {
+    "text": "Manage emergencies",
+    "valid": true
+  },
+  {
+    "text": "Manage events",
     "valid": true
   },
   {
@@ -8112,11 +8164,23 @@
     "valid": true
   },
   {
+    "text": "Manage hostel",
+    "valid": true
+  },
+  {
     "text": "Manage imports",
     "valid": true
   },
   {
     "text": "Manage institutional policies",
+    "valid": true
+  },
+  {
+    "text": "Manage international",
+    "valid": true
+  },
+  {
+    "text": "Manage internships",
     "valid": true
   },
   {
@@ -8140,7 +8204,15 @@
     "valid": true
   },
   {
+    "text": "Manage menu",
+    "valid": true
+  },
+  {
     "text": "Manage notification templates",
+    "valid": true
+  },
+  {
+    "text": "Manage placements",
     "valid": true
   },
   {
@@ -8164,11 +8236,19 @@
     "valid": true
   },
   {
+    "text": "Manage safeguarding",
+    "valid": true
+  },
+  {
     "text": "Manage service desk tickets",
     "valid": true
   },
   {
     "text": "Manage single sign-on",
+    "valid": true
+  },
+  {
+    "text": "Manage sports",
     "valid": true
   },
   {
@@ -8188,6 +8268,10 @@
     "valid": true
   },
   {
+    "text": "Manage store",
+    "valid": true
+  },
+  {
     "text": "Manage substitute assignments",
     "valid": true
   },
@@ -8197,6 +8281,22 @@
   },
   {
     "text": "Manage timetables",
+    "valid": true
+  },
+  {
+    "text": "Manage transport",
+    "valid": true
+  },
+  {
+    "text": "Manage trips",
+    "valid": true
+  },
+  {
+    "text": "Manage visitors",
+    "valid": true
+  },
+  {
+    "text": "Manage wallets",
     "valid": true
   },
   {
@@ -11308,6 +11408,10 @@
     "valid": true
   },
   {
+    "text": "Place store orders",
+    "valid": true
+  },
+  {
     "text": "Placeholders are filled with sample values.",
     "valid": true
   },
@@ -11473,6 +11577,10 @@
   },
   {
     "text": "Practice, graded and adaptive tests, attempts and item statistics.",
+    "valid": true
+  },
+  {
+    "text": "Pre-order meals",
     "valid": true
   },
   {
@@ -12148,6 +12256,18 @@
     "valid": true
   },
   {
+    "text": "Record at gate",
+    "valid": true
+  },
+  {
+    "text": "Record behaviour",
+    "valid": true
+  },
+  {
+    "text": "Record boarding",
+    "valid": true
+  },
+  {
     "text": "Record change",
     "valid": true
   },
@@ -12164,7 +12284,15 @@
     "valid": true
   },
   {
+    "text": "Record fitness",
+    "valid": true
+  },
+  {
     "text": "Record goal progress",
+    "valid": true
+  },
+  {
+    "text": "Record health care",
     "valid": true
   },
   {
@@ -12345,6 +12473,10 @@
   },
   {
     "text": "Register a CSV or Excel file to start an import job. Only the record type, file name and format are sent — file contents stay on your device because parsing runs on the server.",
+    "valid": true
+  },
+  {
+    "text": "Register for events",
     "valid": true
   },
   {
@@ -12621,6 +12753,10 @@
   },
   {
     "text": "Request leave",
+    "valid": true
+  },
+  {
+    "text": "Request out-pass",
     "valid": true
   },
   {
@@ -13680,6 +13816,14 @@
     "valid": true
   },
   {
+    "text": "Sell at canteen",
+    "valid": true
+  },
+  {
+    "text": "Sell at store",
+    "valid": true
+  },
+  {
     "text": "Semester",
     "valid": true
   },
@@ -13697,6 +13841,10 @@
   },
   {
     "text": "Send answers",
+    "valid": true
+  },
+  {
+    "text": "Send broadcasts",
     "valid": true
   },
   {
@@ -13821,6 +13969,10 @@
   },
   {
     "text": "Set own notification preferences",
+    "valid": true
+  },
+  {
+    "text": "Set spending limits",
     "valid": true
   },
   {
@@ -14740,6 +14892,14 @@
     "valid": true
   },
   {
+    "text": "Take hostel roll call",
+    "valid": true
+  },
+  {
+    "text": "Take muster roll",
+    "valid": true
+  },
+  {
     "text": "Take roll call and see attendance by class group.",
     "valid": true
   },
@@ -14749,6 +14909,10 @@
   },
   {
     "text": "Take this product off sale? Existing buyers keep their access.",
+    "valid": true
+  },
+  {
+    "text": "Take trip roll call",
     "valid": true
   },
   {
@@ -15752,6 +15916,10 @@
     "valid": true
   },
   {
+    "text": "Top up wallet",
+    "valid": true
+  },
+  {
     "text": "Total",
     "valid": true
   },
@@ -16348,6 +16516,10 @@
     "valid": true
   },
   {
+    "text": "Verify pickups",
+    "valid": true
+  },
+  {
     "text": "Version",
     "valid": true
   },
@@ -16400,6 +16572,10 @@
     "valid": true
   },
   {
+    "text": "View alumni",
+    "valid": true
+  },
+  {
     "text": "View and verify issued certificates and letters.",
     "valid": true
   },
@@ -16428,6 +16604,10 @@
     "valid": true
   },
   {
+    "text": "View behaviour",
+    "valid": true
+  },
+  {
     "text": "View coursework, send answers and track submissions.",
     "valid": true
   },
@@ -16437,6 +16617,14 @@
   },
   {
     "text": "View details",
+    "valid": true
+  },
+  {
+    "text": "View emergencies",
+    "valid": true
+  },
+  {
+    "text": "View events",
     "valid": true
   },
   {
@@ -16472,6 +16660,14 @@
     "valid": true
   },
   {
+    "text": "View health records",
+    "valid": true
+  },
+  {
+    "text": "View hostel",
+    "valid": true
+  },
+  {
     "text": "View households, family members, guardian pickup rights and authorised pickups.",
     "valid": true
   },
@@ -16481,6 +16677,14 @@
   },
   {
     "text": "View institutional policies",
+    "valid": true
+  },
+  {
+    "text": "View international",
+    "valid": true
+  },
+  {
+    "text": "View internships",
     "valid": true
   },
   {
@@ -16516,6 +16720,10 @@
     "valid": true
   },
   {
+    "text": "View menu",
+    "valid": true
+  },
+  {
     "text": "View notices",
     "valid": true
   },
@@ -16529,6 +16737,10 @@
   },
   {
     "text": "View payslips",
+    "valid": true
+  },
+  {
+    "text": "View placements",
     "valid": true
   },
   {
@@ -16592,6 +16804,10 @@
     "valid": true
   },
   {
+    "text": "View sports",
+    "valid": true
+  },
+  {
     "text": "View staff appraisals",
     "valid": true
   },
@@ -16601,6 +16817,10 @@
   },
   {
     "text": "View staff records",
+    "valid": true
+  },
+  {
+    "text": "View store",
     "valid": true
   },
   {
@@ -16628,7 +16848,23 @@
     "valid": true
   },
   {
+    "text": "View transport",
+    "valid": true
+  },
+  {
+    "text": "View trips",
+    "valid": true
+  },
+  {
     "text": "View vendors, purchase requisitions, quotes, purchase orders, receipts and invoice matching.",
+    "valid": true
+  },
+  {
+    "text": "View visitors",
+    "valid": true
+  },
+  {
+    "text": "View wallet",
     "valid": true
   },
   {
@@ -16953,6 +17189,10 @@
   },
   {
     "text": "Write an answer of up to 4000 characters.",
+    "valid": true
+  },
+  {
+    "text": "Write logbook",
     "valid": true
   },
   {
@@ -19804,6 +20044,14 @@
     "valid": true
   },
   {
+    "text": "अंतरराष्ट्रीय देखें",
+    "valid": true
+  },
+  {
+    "text": "अंतरराष्ट्रीय प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "अंतराल {offset}",
     "valid": true
   },
@@ -21320,11 +21568,27 @@
     "valid": true
   },
   {
+    "text": "आउट-पास माँगें",
+    "valid": true
+  },
+  {
+    "text": "आउट-पास स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "आकार (बाइट): {bytes, number}",
     "valid": true
   },
   {
     "text": "आकार: {size} बाइट",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक देखें",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक प्रबंधित करें",
     "valid": true
   },
   {
@@ -21736,6 +22000,14 @@
     "valid": true
   },
   {
+    "text": "आपात स्थितियाँ देखें",
+    "valid": true
+  },
+  {
+    "text": "आपात स्थितियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "आपातकालीन पहुँच",
     "valid": true
   },
@@ -22073,6 +22345,14 @@
   },
   {
     "text": "इंटरैक्टिव पाठ, मीडिया, पैकेज, सुगम्यता जाँच और प्रकाशन।",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप देखें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप प्रबंधित करें",
     "valid": true
   },
   {
@@ -23892,7 +24172,19 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम के लिए पंजीकरण करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम देखें",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम परिणाम",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम प्रबंधित करें",
     "valid": true
   },
   {
@@ -24189,6 +24481,10 @@
   },
   {
     "text": "केवल संकेत",
+    "valid": true
+  },
+  {
+    "text": "कैंटीन में बिक्री करें",
     "valid": true
   },
   {
@@ -24828,6 +25124,10 @@
     "valid": true
   },
   {
+    "text": "क्रेडिट ट्रांसफ़र तय करें",
+    "valid": true
+  },
+  {
     "text": "क्रेडिट नियम",
     "valid": true
   },
@@ -24944,6 +25244,10 @@
     "valid": true
   },
   {
+    "text": "खर्च सीमा तय करें",
+    "valid": true
+  },
+  {
     "text": "ख़ारिज",
     "valid": true
   },
@@ -25005,6 +25309,14 @@
   },
   {
     "text": "खेल",
+    "valid": true
+  },
+  {
+    "text": "खेल देखें",
+    "valid": true
+  },
+  {
+    "text": "खेल प्रबंधित करें",
     "valid": true
   },
   {
@@ -25173,6 +25485,10 @@
   },
   {
     "text": "गुरुवार",
+    "valid": true
+  },
+  {
+    "text": "गेट पर दर्ज करें",
     "valid": true
   },
   {
@@ -25481,6 +25797,18 @@
   },
   {
     "text": "छात्रवृत्ति और सहायता",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास देखें",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास हाज़िरी लें",
     "valid": true
   },
   {
@@ -26268,6 +26596,10 @@
     "valid": true
   },
   {
+    "text": "ड्राइव के लिए आवेदन करें",
+    "valid": true
+  },
+  {
     "text": "ड्राई रन तैयार है। पुष्टि से पहले निर्णय जाँच लें।",
     "valid": true
   },
@@ -26512,6 +26844,10 @@
     "valid": true
   },
   {
+    "text": "दवा दें",
+    "valid": true
+  },
+  {
     "text": "दस्तावेज़",
     "valid": true
   },
@@ -26561,6 +26897,10 @@
   },
   {
     "text": "दादा-दादी / नाना-नानी",
+    "valid": true
+  },
+  {
+    "text": "दान प्रबंधित करें",
     "valid": true
   },
   {
@@ -27252,6 +27592,10 @@
     "valid": true
   },
   {
+    "text": "नौकरी मिलान तय करें",
+    "valid": true
+  },
+  {
     "text": "न्यायालय आदेश टिप्पणी",
     "valid": true
   },
@@ -27388,6 +27732,10 @@
     "valid": true
   },
   {
+    "text": "परामर्श प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "परामर्श हेतु रेफ़रल",
     "valid": true
   },
@@ -27481,6 +27829,14 @@
   },
   {
     "text": "परियोजनाएँ, वित्तपोषण, प्रकाशन और नैतिकता समीक्षा",
+    "valid": true
+  },
+  {
+    "text": "परिवहन देखें",
+    "valid": true
+  },
+  {
+    "text": "परिवहन प्रबंधित करें",
     "valid": true
   },
   {
@@ -28036,6 +28392,10 @@
     "valid": true
   },
   {
+    "text": "पिकअप सत्यापित करें",
+    "valid": true
+  },
+  {
     "text": "पिक्सेल मान दर्ज करें (जैसे 8px)।",
     "valid": true
   },
@@ -28349,6 +28709,14 @@
   },
   {
     "text": "पूर्व छात्र",
+    "valid": true
+  },
+  {
+    "text": "पूर्व छात्र देखें",
+    "valid": true
+  },
+  {
+    "text": "पूर्व छात्र प्रबंधित करें",
     "valid": true
   },
   {
@@ -28988,6 +29356,10 @@
     "valid": true
   },
   {
+    "text": "प्रसारण भेजें",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव",
     "valid": true
   },
@@ -29272,6 +29644,14 @@
     "valid": true
   },
   {
+    "text": "प्लेसमेंट देखें",
+    "valid": true
+  },
+  {
+    "text": "प्लेसमेंट प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "प्लेसहोल्डर और बहुवचन जैसे ICU संदेश सिंटैक्स समर्थित हैं।",
     "valid": true
   },
@@ -29321,6 +29701,10 @@
   },
   {
     "text": "फ़ाइलिंग और बैंक फ़ाइलें",
+    "valid": true
+  },
+  {
+    "text": "फ़िटनेस दर्ज करें",
     "valid": true
   },
   {
@@ -29892,6 +30276,10 @@
     "valid": true
   },
   {
+    "text": "बोर्डिंग दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "ब्रांड",
     "valid": true
   },
@@ -30224,6 +30612,10 @@
     "valid": true
   },
   {
+    "text": "भोजन पहले से ऑर्डर करें",
+    "valid": true
+  },
+  {
     "text": "मंगलवार",
     "valid": true
   },
@@ -30301,6 +30693,10 @@
   },
   {
     "text": "मसौदे पर लौटाएँ",
+    "valid": true
+  },
+  {
+    "text": "मस्टर रोल लें",
     "valid": true
   },
   {
@@ -30697,6 +31093,14 @@
   },
   {
     "text": "मेनू खोलें",
+    "valid": true
+  },
+  {
+    "text": "मेनू देखें",
+    "valid": true
+  },
+  {
+    "text": "मेनू प्रबंधित करें",
     "valid": true
   },
   {
@@ -31213,6 +31617,22 @@
   },
   {
     "text": "यात्रा",
+    "valid": true
+  },
+  {
+    "text": "यात्रा सहमति दें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा हाज़िरी लें",
+    "valid": true
+  },
+  {
+    "text": "यात्राएँ देखें",
+    "valid": true
+  },
+  {
+    "text": "यात्राएँ प्रबंधित करें",
     "valid": true
   },
   {
@@ -31737,6 +32157,14 @@
   },
   {
     "text": "लॉक है",
+    "valid": true
+  },
+  {
+    "text": "लॉगबुक लिखें",
+    "valid": true
+  },
+  {
+    "text": "लॉगबुक स्वीकृत करें",
     "valid": true
   },
   {
@@ -32360,6 +32788,18 @@
     "valid": true
   },
   {
+    "text": "वॉलेट देखें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट में पैसे डालें",
+    "valid": true
+  },
+  {
     "text": "व्यक्ति",
     "valid": true
   },
@@ -32389,6 +32829,14 @@
   },
   {
     "text": "व्यवस्थापक",
+    "valid": true
+  },
+  {
+    "text": "व्यवहार दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "व्यवहार देखें",
     "valid": true
   },
   {
@@ -34560,6 +35008,10 @@
     "valid": true
   },
   {
+    "text": "सुरक्षा मामले प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "सुरक्षा लॉग",
     "valid": true
   },
@@ -34796,6 +35248,22 @@
     "valid": true
   },
   {
+    "text": "स्टोर ऑर्डर दें",
+    "valid": true
+  },
+  {
+    "text": "स्टोर देखें",
+    "valid": true
+  },
+  {
+    "text": "स्टोर प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "स्टोर में बिक्री करें",
+    "valid": true
+  },
+  {
     "text": "स्टोरेज",
     "valid": true
   },
@@ -35008,7 +35476,15 @@
     "valid": true
   },
   {
+    "text": "स्वास्थ्य अभिलेख देखें",
+    "valid": true
+  },
+  {
     "text": "स्वास्थ्य और सुरक्षा",
+    "valid": true
+  },
+  {
+    "text": "स्वास्थ्य देखभाल दर्ज करें",
     "valid": true
   },
   {
@@ -35297,6 +35773,10 @@
   },
   {
     "text": "हाइब्रिड",
+    "valid": true
+  },
+  {
+    "text": "हाउस पॉइंट दें",
     "valid": true
   },
   {
@@ -36288,6 +36768,10 @@
     "valid": true
   },
   {
+    "text": "அழைத்துச் செல்வதைச் சரிபார்",
+    "valid": true
+  },
+  {
     "text": "அழைப்பு அனுப்பப்பட்டது.",
     "valid": true
   },
@@ -36301,6 +36785,18 @@
   },
   {
     "text": "அவசர அணுகல் எதுவும் நடக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "அவசரச் செய்திகளை அனுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அவசரநிலைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "அவசரநிலைகளைப் பார்",
     "valid": true
   },
   {
@@ -36729,6 +37225,10 @@
   },
   {
     "text": "ஆலோசனைப் பரிந்துரை",
+    "valid": true
+  },
+  {
+    "text": "ஆலோசனையை நிர்வகி",
     "valid": true
   },
   {
@@ -38748,6 +39248,10 @@
     "valid": true
   },
   {
+    "text": "இல்லப் புள்ளிகள் வழங்கு",
+    "valid": true
+  },
+  {
     "text": "இல்லை",
     "valid": true
   },
@@ -39104,6 +39608,10 @@
     "valid": true
   },
   {
+    "text": "உடற்தகுதியைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "உடல்நலக் குறிப்புகள்",
     "valid": true
   },
@@ -39128,11 +39636,27 @@
     "valid": true
   },
   {
+    "text": "உணவகத்தில் விற்பனை செய்",
+    "valid": true
+  },
+  {
     "text": "உணவு",
     "valid": true
   },
   {
     "text": "உணவு முறை",
+    "valid": true
+  },
+  {
+    "text": "உணவுப் பட்டியலை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "உணவுப் பட்டியலைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "உணவை முன்பதிவு செய்",
     "valid": true
   },
   {
@@ -39864,6 +40388,10 @@
     "valid": true
   },
   {
+    "text": "ஏறுதலைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "ஏற்கனவே மதிப்பாய்வு செய்யப்பட்டது",
     "valid": true
   },
@@ -40425,6 +40953,22 @@
   },
   {
     "text": "கடைசியாகப் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கடையில் ஆர்டர் செய்",
+    "valid": true
+  },
+  {
+    "text": "கடையில் விற்பனை செய்",
+    "valid": true
+  },
+  {
+    "text": "கடையை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "கடையைப் பார்",
     "valid": true
   },
   {
@@ -41864,6 +42408,10 @@
     "valid": true
   },
   {
+    "text": "கூடுமிட வருகை எடு",
+    "valid": true
+  },
+  {
     "text": "கூட்டக் குறிப்புகளை ஒப்புதல் செய்",
     "valid": true
   },
@@ -42560,6 +43108,14 @@
     "valid": true
   },
   {
+    "text": "சர்வதேசப் பதிவுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "சர்வதேசப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "சலுகைகள்",
     "valid": true
   },
@@ -42736,7 +43292,15 @@
     "valid": true
   },
   {
+    "text": "சுகாதாரப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
     "text": "சுகாதாரப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "சுகாதாரப் பராமரிப்பைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -43045,6 +43609,10 @@
   },
   {
     "text": "செலவு",
+    "valid": true
+  },
+  {
+    "text": "செலவு வரம்பை அமை",
     "valid": true
   },
   {
@@ -44868,6 +45436,14 @@
     "valid": true
   },
   {
+    "text": "நடத்தையைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "நடத்தையைப் பார்",
+    "valid": true
+  },
+  {
     "text": "நடந்தது",
     "valid": true
   },
@@ -44925,6 +45501,10 @@
   },
   {
     "text": "நடைமுறைத் தேதி",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடைகளை நிர்வகி",
     "valid": true
   },
   {
@@ -45049,6 +45629,18 @@
   },
   {
     "text": "நிகழ்வு",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுக்குப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -46164,6 +46756,18 @@
     "valid": true
   },
   {
+    "text": "பணப்பைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பணப்பையில் பணம் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பணப்பையைப் பார்",
+    "valid": true
+  },
+  {
     "text": "பணம்",
     "valid": true
   },
@@ -46768,11 +47372,19 @@
     "valid": true
   },
   {
+    "text": "பதிவேடுகளை ஒப்புக்கொள்",
+    "valid": true
+  },
+  {
     "text": "பதிவேட்டில் பதிவு சேர்க்கப்பட்டது.",
     "valid": true
   },
   {
     "text": "பதிவேட்டில் பதிவுகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பதிவேட்டை எழுது",
     "valid": true
   },
   {
@@ -46805,6 +47417,22 @@
   },
   {
     "text": "பதிவைச் சேர்க்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பயண ஒப்புதல் கொடு",
+    "valid": true
+  },
+  {
+    "text": "பயண வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
+    "text": "பயணங்களை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பயணங்களைப் பார்",
     "valid": true
   },
   {
@@ -46929,6 +47557,14 @@
   },
   {
     "text": "பயிற்சிக் கருத்து இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகளைப் பார்",
     "valid": true
   },
   {
@@ -47372,6 +48008,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பு வழக்குகளை நிர்வகி",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்புக்கு AI ஐ அனுமதி",
     "valid": true
   },
@@ -47441,6 +48081,14 @@
   },
   {
     "text": "பார்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர்களை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர்களைப் பார்",
     "valid": true
   },
   {
@@ -47984,6 +48632,14 @@
     "valid": true
   },
   {
+    "text": "போக்குவரத்தை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "போக்குவரத்தைப் பார்",
+    "valid": true
+  },
+  {
     "text": "மணி அட்டவணைகள்",
     "valid": true
   },
@@ -48192,6 +48848,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் மாற்றத்தை முடிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் மாற்றப்பட்டது",
     "valid": true
   },
@@ -48277,6 +48937,10 @@
   },
   {
     "text": "மருந்து",
+    "valid": true
+  },
+  {
+    "text": "மருந்து கொடு",
     "valid": true
   },
   {
@@ -49061,6 +49725,14 @@
   },
   {
     "text": "முன்னாள் மாணவர்",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர்களை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர்களைப் பார்",
     "valid": true
   },
   {
@@ -50276,6 +50948,10 @@
     "valid": true
   },
   {
+    "text": "வாயிலில் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "வாய்மொழி",
     "valid": true
   },
@@ -50397,6 +51073,18 @@
   },
   {
     "text": "விசாலமானது",
+    "valid": true
+  },
+  {
+    "text": "விடுதி வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
+    "text": "விடுதியை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "விடுதியைப் பார்",
     "valid": true
   },
   {
@@ -50820,6 +51508,14 @@
     "valid": true
   },
   {
+    "text": "விளையாட்டை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "விளையாட்டைப் பார்",
+    "valid": true
+  },
+  {
     "text": "விளைவு",
     "valid": true
   },
@@ -50897,6 +51593,14 @@
   },
   {
     "text": "வெளி மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதி கோரு",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதியை ஒப்புக்கொள்",
     "valid": true
   },
   {
@@ -51053,6 +51757,22 @@
   },
   {
     "text": "வேலை வாய்ப்பு அறிவிப்பை வெளியிடு",
+    "valid": true
+  },
+  {
+    "text": "வேலைப் பொருத்தங்களை முடிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்புகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்புகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்புக்கு விண்ணப்பி",
     "valid": true
   },
   {

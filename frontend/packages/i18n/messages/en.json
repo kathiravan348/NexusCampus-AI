@@ -22122,5 +22122,245 @@
   "m72.action.reportUpdated": {
     "message": "Report status updated.",
     "description": "Live confirmation of a self-study status change"
+  },
+  "m52.permission.transportRead": {
+    "message": "View transport",
+    "description": "Permission description: View routes, stops, vehicles and trip times."
+  },
+  "m52.permission.transportManage": {
+    "message": "Manage transport",
+    "description": "Permission description: Create and change routes, stops, vehicles and drivers."
+  },
+  "m52.permission.boardingRecord": {
+    "message": "Record boarding",
+    "description": "Permission description: Record learners boarding and leaving a vehicle."
+  },
+  "m53.permission.hostelRead": {
+    "message": "View hostel",
+    "description": "Permission description: View hostel blocks, rooms and allocations."
+  },
+  "m53.permission.hostelManage": {
+    "message": "Manage hostel",
+    "description": "Permission description: Allocate rooms and manage blocks, mess and rules."
+  },
+  "m53.permission.rollcallRecord": {
+    "message": "Take hostel roll call",
+    "description": "Permission description: Mark hostel roll calls, also offline."
+  },
+  "m53.permission.outpassRequest": {
+    "message": "Request out-pass",
+    "description": "Permission description: Ask for permission to leave the hostel."
+  },
+  "m53.permission.outpassApprove": {
+    "message": "Approve out-pass",
+    "description": "Permission description: Approve or refuse hostel out-pass requests."
+  },
+  "m54.permission.menuRead": {
+    "message": "View menu",
+    "description": "Permission description: View canteen menus, allergens and meal plans."
+  },
+  "m54.permission.menuManage": {
+    "message": "Manage menu",
+    "description": "Permission description: Create menus, allergen tags and meal plans."
+  },
+  "m54.permission.preorderCreate": {
+    "message": "Pre-order meals",
+    "description": "Permission description: Pre-order meals for yourself or your child."
+  },
+  "m54.permission.posSell": {
+    "message": "Sell at canteen",
+    "description": "Permission description: Record canteen sales at the counter."
+  },
+  "m55.permission.storeRead": {
+    "message": "View store",
+    "description": "Permission description: View the campus store catalogue and stock."
+  },
+  "m55.permission.storeManage": {
+    "message": "Manage store",
+    "description": "Permission description: Manage store items, prices and stock."
+  },
+  "m55.permission.orderCreate": {
+    "message": "Place store orders",
+    "description": "Permission description: Order uniforms, books and kits."
+  },
+  "m55.permission.posSell": {
+    "message": "Sell at store",
+    "description": "Permission description: Record campus store sales at the counter."
+  },
+  "m56.permission.walletRead": {
+    "message": "View wallet",
+    "description": "Permission description: View campus card wallet balance and history."
+  },
+  "m56.permission.walletTopup": {
+    "message": "Top up wallet",
+    "description": "Permission description: Add money to a campus card wallet."
+  },
+  "m56.permission.walletManage": {
+    "message": "Manage wallets",
+    "description": "Permission description: Issue cards, block cards and post corrections."
+  },
+  "m56.permission.limitSet": {
+    "message": "Set spending limits",
+    "description": "Permission description: Set daily limits and blocked items for a child."
+  },
+  "m60.permission.visitorRead": {
+    "message": "View visitors",
+    "description": "Permission description: View visitor passes and expected visits."
+  },
+  "m60.permission.visitorManage": {
+    "message": "Manage visitors",
+    "description": "Permission description: Pre-register visitors and manage gate rules."
+  },
+  "m60.permission.gateRecord": {
+    "message": "Record at gate",
+    "description": "Permission description: Check visitors in and out and keep the gate log."
+  },
+  "m60.permission.pickupVerify": {
+    "message": "Verify pickups",
+    "description": "Permission description: Check that the person collecting a child is authorised."
+  },
+  "m61.permission.healthRead": {
+    "message": "View health records",
+    "description": "Permission description: View clinic visits, allergies and immunisations."
+  },
+  "m61.permission.healthRecord": {
+    "message": "Record health care",
+    "description": "Permission description: Record clinic visits, allergies and incidents."
+  },
+  "m61.permission.medicationAdminister": {
+    "message": "Give medication",
+    "description": "Permission description: Record medication given to a learner."
+  },
+  "m62.permission.behaviourRead": {
+    "message": "View behaviour",
+    "description": "Permission description: View behaviour points and incidents."
+  },
+  "m62.permission.behaviourRecord": {
+    "message": "Record behaviour",
+    "description": "Permission description: Record behaviour points and incidents."
+  },
+  "m62.permission.counsellingManage": {
+    "message": "Manage counselling",
+    "description": "Permission description: Record and view counselling sessions."
+  },
+  "m62.permission.safeguardingManage": {
+    "message": "Manage safeguarding",
+    "description": "Permission description: Open, view and act on safeguarding cases."
+  },
+  "m64.permission.eventsRead": {
+    "message": "View events",
+    "description": "Permission description: View events, clubs and house points."
+  },
+  "m64.permission.eventsManage": {
+    "message": "Manage events",
+    "description": "Permission description: Create events and clubs and manage tickets."
+  },
+  "m64.permission.registrationCreate": {
+    "message": "Register for events",
+    "description": "Permission description: Register for an event or join a club."
+  },
+  "m64.permission.housepointsAward": {
+    "message": "Award house points",
+    "description": "Permission description: Give house points to learners."
+  },
+  "m65.permission.sportsRead": {
+    "message": "View sports",
+    "description": "Permission description: View teams, fixtures and results."
+  },
+  "m65.permission.sportsManage": {
+    "message": "Manage sports",
+    "description": "Permission description: Manage teams, fixtures, training and results."
+  },
+  "m65.permission.fitnessRecord": {
+    "message": "Record fitness",
+    "description": "Permission description: Record and view restricted fitness records."
+  },
+  "m66.permission.tripsRead": {
+    "message": "View trips",
+    "description": "Permission description: View trips, versions and itineraries."
+  },
+  "m66.permission.tripsManage": {
+    "message": "Manage trips",
+    "description": "Permission description: Plan trips, risk assessments and payments."
+  },
+  "m66.permission.consentGive": {
+    "message": "Give trip consent",
+    "description": "Permission description: Give or withdraw consent for your child's trip."
+  },
+  "m66.permission.rollcallRecord": {
+    "message": "Take trip roll call",
+    "description": "Permission description: Take headcounts on a trip, also offline."
+  },
+  "m67.permission.placementRead": {
+    "message": "View placements",
+    "description": "Permission description: View recruiters, drives and offers."
+  },
+  "m67.permission.placementManage": {
+    "message": "Manage placements",
+    "description": "Permission description: Manage recruiters, drives, rounds and offers."
+  },
+  "m67.permission.applicationSubmit": {
+    "message": "Apply to drives",
+    "description": "Permission description: Apply to a placement drive with your résumé."
+  },
+  "m67.permission.matchDecide": {
+    "message": "Decide job matches",
+    "description": "Permission description: Review AI job matches before learners see them."
+  },
+  "m68.permission.internshipRead": {
+    "message": "View internships",
+    "description": "Permission description: View internships, logbooks and reviews."
+  },
+  "m68.permission.internshipManage": {
+    "message": "Manage internships",
+    "description": "Permission description: Set up internships, mentors and employer reviews."
+  },
+  "m68.permission.logbookWrite": {
+    "message": "Write logbook",
+    "description": "Permission description: Write your weekly internship logbook."
+  },
+  "m68.permission.logbookApprove": {
+    "message": "Approve logbooks",
+    "description": "Permission description: Approve or return logbook weeks and hours."
+  },
+  "m69.permission.internationalRead": {
+    "message": "View international",
+    "description": "Permission description: View international profiles, visas and exchanges."
+  },
+  "m69.permission.internationalManage": {
+    "message": "Manage international",
+    "description": "Permission description: Manage visas, agreements and exchange enrolments."
+  },
+  "m69.permission.transferDecide": {
+    "message": "Decide credit transfers",
+    "description": "Permission description: Approve or reject credit transfer requests."
+  },
+  "m70.permission.alumniRead": {
+    "message": "View alumni",
+    "description": "Permission description: View alumni records and events."
+  },
+  "m70.permission.alumniManage": {
+    "message": "Manage alumni",
+    "description": "Permission description: Manage alumni records, events and segments."
+  },
+  "m70.permission.donationManage": {
+    "message": "Manage donations",
+    "description": "Permission description: Record donations, campaigns and funds."
+  },
+  "m85.permission.emergencyRead": {
+    "message": "View emergencies",
+    "description": "Permission description: View drills, alerts and emergency plans."
+  },
+  "m85.permission.emergencyManage": {
+    "message": "Manage emergencies",
+    "description": "Permission description: Start drills and emergencies and manage plans."
+  },
+  "m85.permission.musterRecord": {
+    "message": "Take muster roll",
+    "description": "Permission description: Mark who is safe at an assembly point, also offline."
+  },
+  "m85.permission.broadcastSend": {
+    "message": "Send broadcasts",
+    "description": "Permission description: Send emergency messages to staff and families."
   }
 }

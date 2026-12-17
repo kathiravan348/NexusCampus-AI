@@ -29,6 +29,7 @@ export * from "./ops-communication";
 export * from "./stage3-access";
 export * from "./stage4-access";
 export * from "./stage5-access";
+export * from "./stage6-access";
 export * from "./ids-stage4-learning";
 export * from "./curriculum";
 export * from "./content";
