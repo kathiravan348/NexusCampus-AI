@@ -16,8 +16,8 @@
 | NEX-496 | Contracts (M85): emergency events (drill / real), broadcasts, muster roll (L3), reunification (M14), crisis log, AI drafts (a person decides) | B | done | Claude | 495 |
 | NEX-497 | Contracts (M61): clinic visits, medication and administration log, immunisations, allergies, health incidents — sealed `field_health`, restricted, no AI | B | done | Claude | 148 |
 | NEX-498 | Contracts (M62): behaviour points, incidents, counselling sessions, safeguarding cases (restricted, sealed `field_health`), risk signals (off by default, a person decides) | B | done | Claude | 497 |
-| NEX-499 | Contracts (M56): cards, wallets, append-only ledger, top-ups (provider reference only), guardian spending limits, access-control taps (L3) | B | draft | — | 148 |
-| NEX-500 | Contracts (M54): menus, allergen tags, meal plans, pre-orders, POS sales (L3, wallet), demand forecast (AI, a person decides) | B | draft | — | 497, 499 |
+| NEX-499 | Contracts (M56): cards, wallets, append-only ledger, top-ups (provider reference only), guardian spending limits, access-control taps (L3) | B | planned | → Claude | 148 |
+| NEX-500 | Contracts (M54): menus, allergen tags, meal plans, pre-orders, POS sales (L3, wallet), demand forecast (AI, a person decides) | B | planned | → Claude | 497, 499 |
 | NEX-501 | Contracts (M55): campus store catalogue (uniforms, books, kits), stock, POS and online orders (L2, wallet), stock suggestions (AI) | B | draft | — | 499 |
 | NEX-502 | Contracts (M52): routes, stops, vehicles, drivers, trips, vehicle positions (never a child's), boarding scans (L3), delay alerts | B | draft | — | 148 |
 | NEX-503 | Contracts (M53): hostel blocks, rooms, allocations, roll calls (L2), out-passes (M60 gate), mess; allocation suggestions (AI) | B | draft | — | 495 |
