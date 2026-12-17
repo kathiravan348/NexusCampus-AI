@@ -1,4 +1,5 @@
 import {
+  CAMPUS,
   CLINIC_VISIT,
   EMERGENCY_EVENT,
   HEALTH_INCIDENT,
@@ -8,22 +9,32 @@ import {
   USER,
   resetMockDb,
 } from "@nexus/mocks";
-import { renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  useAddAllergy,
+  useAddImmunisation,
   useAllergies,
   useClinicVisit,
   useClinicVisits,
+  useCloseClinicVisit,
   useHealthIncident,
   useHealthIncidents,
   useImmunisations,
   useMedicationAdministrations,
   useMedicationOrders,
+  useOpenClinicVisit,
+  useRecordDose,
+  useReportHealthIncident,
+  useUpdateAllergy,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
 startMockServer();
-afterEach(() => resetMockDb());
+afterEach(() => {
+  vi.restoreAllMocks();
+  resetMockDb();
+});
 
 describe("M61 hooks", () => {
   it("loads visits, allergies, immunisations, incidents, orders and doses", async () => {
@@ -60,5 +71,197 @@ describe("M61 hooks", () => {
       { timeout: 5000 },
     );
     expect(result.current.idle.fetchStatus).toBe("idle");
+  });
+
+  it("queues visit opens, closes and doses and replays each once when online", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const posts = () =>
+      fetchSpy.mock.calls.flatMap(([request, init]) => {
+        const method = init?.method ?? (request instanceof Request ? request.method : "GET");
+        if (method !== "POST") return [];
+        const url = request instanceof Request ? request.url : String(request);
+        return [new URL(url, window.location.href).pathname];
+      });
+    const { result } = renderHook(
+      () => ({
+        prior: useClinicVisit(CLINIC_VISIT.rvOliverStorm),
+        openVisits: useClinicVisits({ open: true }),
+        visits: useClinicVisits(),
+        doses: useMedicationAdministrations(MEDICATION_ORDER.rvMiaInhaler),
+        open: useOpenClinicVisit(),
+        close: useCloseClinicVisit(),
+        dose: useRecordDose(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    const wait = { timeout: 5000 };
+    await waitFor(() => {
+      expect(result.current.prior.data).toBeDefined();
+      expect(result.current.visits.data?.total).toBe(2);
+      expect(result.current.doses.data?.total).toBe(2);
+    }, wait);
+
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const reconnect = () => {
+      online.mockReturnValue(true);
+      window.dispatchEvent(new Event("online"));
+    };
+    const clientId = crypto.randomUUID();
+    const doseClientId = crypto.randomUUID();
+
+    await act(async () => {
+      expect(
+        await result.current.open.mutateAsync({
+          clientId,
+          deviceId: null,
+          campusId: CAMPUS.riversideNorth,
+          patientKind: "learner",
+          patientRefId: result.current.prior.data!.patientRefId,
+          arrivedAt: "2026-10-21T09:00:00Z",
+          complaint: "Clinic visit queued offline",
+        }),
+      ).toMatchObject({ queued: true });
+      expect(
+        await result.current.dose.mutateAsync({
+          clientId: doseClientId,
+          deviceId: null,
+          orderId: MEDICATION_ORDER.rvMiaInhaler,
+          givenAt: "2026-10-21T09:40:00Z",
+          outcome: "given",
+          note: null,
+        }),
+      ).toMatchObject({ queued: true });
+    });
+    expect(result.current.visits.data?.total).toBe(2);
+    expect(result.current.doses.data?.total).toBe(2);
+    expect(posts()).toEqual([]);
+    reconnect();
+    await waitFor(() => {
+      expect(
+        result.current.openVisits.data?.items.filter((row) => row.clientId === clientId),
+      ).toHaveLength(1);
+      expect(result.current.doses.data?.total).toBe(3);
+      expect(
+        result.current.doses.data?.items.filter((row) => row.clientId === doseClientId),
+      ).toHaveLength(1);
+    }, wait);
+
+    online.mockReturnValue(false);
+    const visitId = result.current.openVisits.data!.items.find(
+      (row) => row.clientId === clientId,
+    )!.id;
+    await act(async () => {
+      expect(
+        await result.current.close.mutateAsync({
+          visitId,
+          input: {
+            leftAt: "2026-10-21T09:30:00Z",
+            assessment: null,
+            outcome: "rested",
+            guardianNotifiedAt: null,
+          },
+        }),
+      ).toMatchObject({ queued: true });
+    });
+    expect(result.current.openVisits.data?.items.some((row) => row.id === visitId)).toBe(true);
+    reconnect();
+    await waitFor(() => {
+      expect(result.current.openVisits.data?.items.some((row) => row.id === visitId)).toBe(false);
+      expect(result.current.visits.data?.items.find((row) => row.id === visitId)?.outcome).toBe(
+        "rested",
+      );
+      expect(result.current.visits.data?.total).toBe(3);
+      expect(result.current.doses.data?.total).toBe(3);
+    }, wait);
+    expect(posts().sort()).toEqual([
+      "/api/v1/clinic-visits",
+      `/api/v1/clinic-visits/${visitId}/close`,
+      "/api/v1/medication-administrations",
+    ]);
+  });
+
+  it("refuses online-only care writes offline and refreshes the relevant lists after saving", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const { result } = renderHook(
+      () => ({
+        allergies: useAllergies({ learnerId: LEARNER.rvOliver }),
+        immunisations: useImmunisations(LEARNER.rvOliver),
+        incidents: useHealthIncidents({ learnerId: LEARNER.rvOliver }),
+        addAllergy: useAddAllergy(),
+        updateAllergy: useUpdateAllergy(),
+        addImmunisation: useAddImmunisation(),
+        reportIncident: useReportHealthIncident(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    const allergy = {
+      allergen: "Example allergen",
+      allergenTags: [],
+      severity: "mild" as const,
+      reaction: null,
+      emergencyPlanFileId: null,
+    };
+    const immunisation = {
+      learnerId: LEARNER.rvOliver,
+      vaccine: "Example vaccine",
+      doseNumber: 1,
+      givenOn: "2026-10-21",
+      source: "clinic" as const,
+      evidenceFileId: null,
+    };
+    const incident = {
+      learnerId: LEARNER.rvOliver,
+      campusId: CAMPUS.riversideNorth,
+      occurredAt: "2026-10-21T09:00:00Z",
+      place: "Clinic",
+      description: "Example incident",
+      injury: "none" as const,
+      guardianNotifiedAt: null,
+      clinicVisitId: null,
+      emergencyEventId: null,
+    };
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    await act(async () => {
+      await expect(
+        result.current.addAllergy.mutateAsync({ ...allergy, learnerId: LEARNER.rvOliver }),
+      ).rejects.toThrow("Connect to save");
+      await expect(
+        result.current.updateAllergy.mutateAsync({ allergyId: "unused", input: allergy }),
+      ).rejects.toThrow("Connect to save");
+      await expect(result.current.addImmunisation.mutateAsync(immunisation)).rejects.toThrow(
+        "Connect to save",
+      );
+      await expect(result.current.reportIncident.mutateAsync(incident)).rejects.toThrow(
+        "Connect to save",
+      );
+    });
+    online.mockReturnValue(true);
+    await act(async () => {
+      const created = await result.current.addAllergy.mutateAsync({
+        ...allergy,
+        learnerId: LEARNER.rvOliver,
+      });
+      await result.current.updateAllergy.mutateAsync({
+        allergyId: created.id,
+        input: { ...allergy, severity: "moderate" },
+      });
+      await result.current.addImmunisation.mutateAsync(immunisation);
+      await result.current.reportIncident.mutateAsync(incident);
+    });
+    await waitFor(
+      () => {
+        expect(result.current.allergies.data?.items).toContainEqual(
+          expect.objectContaining({ severity: "moderate" }),
+        );
+        expect(result.current.immunisations.data?.items).toContainEqual(
+          expect.objectContaining(immunisation),
+        );
+        expect(result.current.incidents.data?.items).toContainEqual(
+          expect.objectContaining(incident),
+        );
+      },
+      { timeout: 5000 },
+    );
   });
 });

@@ -183,12 +183,7 @@ export const AllergySchema = z
     updatedAt: UtcDateTimeSchema,
   })
   .superRefine((allergy, ctx) => {
-    if (new Set(allergy.allergenTags).size !== allergy.allergenTags.length) {
-      issue(ctx, "allergenTags", "Allergen tags must be unique");
-    }
-    if (allergy.severity === "anaphylaxis" && allergy.emergencyPlanFileId === null) {
-      issue(ctx, "emergencyPlanFileId", "Anaphylaxis needs an emergency plan");
-    }
+    checkAllergy(allergy, ctx);
     checkTimestamps(ctx, allergy);
   });
 export type Allergy = z.infer<typeof AllergySchema>;
@@ -214,9 +209,82 @@ export const HealthIncidentSchema = z
     reportedByStaffProfileId: IdSchema,
     createdAt: UtcDateTimeSchema,
   })
-  .superRefine((incident, ctx) => {
-    if (incident.injury !== "none" && incident.guardianNotifiedAt === null) {
-      issue(ctx, "guardianNotifiedAt", "An injury needs a guardian notice");
-    }
-  });
+  .superRefine(checkIncidentNotice);
 export type HealthIncident = z.infer<typeof HealthIncidentSchema>;
+
+function checkAllergy(
+  allergy: Pick<Allergy, "allergenTags" | "severity" | "emergencyPlanFileId">,
+  ctx: z.RefinementCtx,
+) {
+  if (new Set(allergy.allergenTags).size !== allergy.allergenTags.length) {
+    issue(ctx, "allergenTags", "Allergen tags must be unique");
+  }
+  if (allergy.severity === "anaphylaxis" && allergy.emergencyPlanFileId === null) {
+    issue(ctx, "emergencyPlanFileId", "Anaphylaxis needs an emergency plan");
+  }
+}
+
+function checkIncidentNotice(
+  incident: Pick<HealthIncident, "injury" | "guardianNotifiedAt">,
+  ctx: z.RefinementCtx,
+) {
+  if (incident.injury !== "none" && incident.guardianNotifiedAt === null) {
+    issue(ctx, "guardianNotifiedAt", "An injury needs a guardian notice");
+  }
+}
+
+const visitFields = ClinicVisitSchema.shape;
+export const ClinicVisitOpenInputSchema = z.strictObject({
+  ...offlineFields,
+  campusId: visitFields.campusId,
+  patientKind: visitFields.patientKind,
+  patientRefId: visitFields.patientRefId,
+  arrivedAt: visitFields.arrivedAt,
+  complaint: visitFields.complaint,
+});
+export type ClinicVisitOpenInput = z.infer<typeof ClinicVisitOpenInputSchema>;
+
+/** Validate the learner notice and departure time against the stored visit when applying this input. */
+export const ClinicVisitCloseInputSchema = z.strictObject({
+  leftAt: UtcDateTimeSchema,
+  assessment: visitFields.assessment,
+  outcome: ClinicOutcomeSchema,
+  guardianNotifiedAt: visitFields.guardianNotifiedAt,
+});
+export type ClinicVisitCloseInput = z.infer<typeof ClinicVisitCloseInputSchema>;
+
+export const MedicationAdministrationInputSchema = MedicationAdministrationSchema.omit({
+  id: true,
+  tenantId: true,
+  givenByStaffProfileId: true,
+});
+export type MedicationAdministrationInput = z.infer<typeof MedicationAdministrationInputSchema>;
+
+const allergyFields = AllergySchema.shape;
+const allergyInput = z.strictObject({
+  allergen: allergyFields.allergen,
+  allergenTags: allergyFields.allergenTags,
+  severity: allergyFields.severity,
+  reaction: allergyFields.reaction,
+  emergencyPlanFileId: allergyFields.emergencyPlanFileId,
+});
+export const AllergyInputSchema = allergyInput
+  .extend({ learnerId: allergyFields.learnerId })
+  .superRefine(checkAllergy);
+export type AllergyInput = z.infer<typeof AllergyInputSchema>;
+export const AllergyUpdateInputSchema = allergyInput.superRefine(checkAllergy);
+export type AllergyUpdateInput = z.infer<typeof AllergyUpdateInputSchema>;
+
+export const ImmunisationInputSchema = ImmunisationSchema.omit({
+  id: true,
+  tenantId: true,
+  recordedByStaffProfileId: true,
+  createdAt: true,
+});
+export type ImmunisationInput = z.infer<typeof ImmunisationInputSchema>;
+
+export const HealthIncidentInputSchema = z
+  .strictObject(HealthIncidentSchema.shape)
+  .omit({ id: true, tenantId: true, reportedByStaffProfileId: true, createdAt: true })
+  .superRefine(checkIncidentNotice);
+export type HealthIncidentInput = z.infer<typeof HealthIncidentInputSchema>;
