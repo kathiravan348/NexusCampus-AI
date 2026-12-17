@@ -93,3 +93,4 @@ export * from "./trips";
 export * from "./placement";
 export * from "./internships";
 export * from "./international";
+export * from "./alumni";
