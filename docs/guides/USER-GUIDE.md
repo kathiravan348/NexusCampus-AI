@@ -805,6 +805,18 @@ Open **Campus card & wallet** where your institution has enabled it and your rol
 
 Previously loaded records remain available offline. Topping up wallets, setting spending limits, blocking or reporting cards lost, posting adjustments or refunds, and recording offline taps are not available on this screen yet.
 
+## Canteen & meal plans
+
+Open **Canteen & meal plans** where your institution has enabled it and your role can view menus. Everyone with menu access sees daily menus; guardians and learners who can pre-order meals also see their children's or their own meal plans and pre-orders; menu managers see all meal plans, pre-orders, till sales and AI demand forecasts. Each tab loads only when you open it.
+
+- In **Menus**, filter by **Service** (**Breakfast**, **Lunch**, **Snack**, or **Dinner**). Daily menus are grouped by date and show active items with their price, category, allergen warnings (**Contains:** followed by the allergens) and diet tags. Menu managers also see unpublished menus marked **Not published yet**.
+- In **Meal plans**, filter by **Status** (**Active**, **Paused**, or **Ended**) to view the learner, plan name, included services, date range, price and status. Learner names appear when your role can view learner records; otherwise learners appear as **Learner**.
+- In **Pre-orders**, filter by **Status** (**Placed**, **Collected**, **Cancelled**, or **Refused (allergy)**) to view the learner, menu date and service, ordered items and status. A refused allergy row states **Refused: contains an allergen on the learner's record** without naming the allergen.
+- In **Sales** (menu managers only), filter by **Payment** (**Wallet**, **Cash**, or **Meal plan**) to review till sales with the time, buyer (**Learner**, **Staff member**, or **Guest**), line count, total, payment badge and an **Allergy check overridden** badge where staff overrode an allergy check.
+- In **Forecasts** (menu managers only), filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review demand forecasts labelled **AI suggestion — a person decides**, showing the menu date, expected portions per item, expected waste, reasons and decision status.
+
+Previously loaded records remain available offline. Editing menus, placing pre-orders, managing meal plans, recording offline till sales and deciding on demand forecasts are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
