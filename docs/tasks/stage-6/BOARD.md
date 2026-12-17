@@ -22,8 +22,8 @@
 | NEX-502 | Contracts (M52): routes, stops, vehicles, drivers, trips, vehicle positions (never a child's), boarding scans (L3), delay alerts | B | done | Claude | 148 |
 | NEX-503 | Contracts (M53): hostel blocks, rooms, allocations, roll calls (L2), out-passes (M60 gate), mess; allocation suggestions (AI) | B | done | Claude | 495 |
 | NEX-504 | Contracts (M64): events, clubs, memberships, registrations, tickets, house points; event plan drafts (AI) | B | done | Claude | 146 |
-| NEX-505 | Contracts (M65): teams, fixtures, training sessions, fitness records (restricted), results | B | draft | — | 504 |
-| NEX-506 | Contracts (M66): trips, trip versions, risk assessments (AI drafts), guardian consent per version, payments, roll calls (L2) | B | draft | — | 148 |
+| NEX-505 | Contracts (M65): teams, fixtures, training sessions, fitness records (restricted), results | B | planned | → Claude | 504 |
+| NEX-506 | Contracts (M66): trips, trip versions, risk assessments (AI drafts), guardian consent per version, payments, roll calls (L2) | B | planned | → Claude | 148 |
 | NEX-507 | Contracts (M67): recruiters, drives, applications, offers, guidance; résumé review and job matching (AI, a person decides) | B | draft | — | 146 |
 | NEX-508 | Contracts (M68): placements, logbooks, hours, employer reviews; logbook summaries (AI) | B | draft | — | 507 |
 | NEX-509 | Contracts (M69): international learners, visas and passports (kind + last 4 + files), exchange, credit transfer; checklist assistant (AI) | B | draft | — | 148 |
