@@ -133,6 +133,14 @@ describe("HealthCentrePage (M61)", () => {
 
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Medication" }));
       await waitFor(() => expect(requested(fetch.mock.calls, "/medication-orders")).toBe(true), T);
+      await screen.findByRole("list", { name: "Medication" }, T);
+      expect(requested(fetch.mock.calls, "/medication-administrations")).toBe(false);
+
+      fireEvent.click(screen.getAllByRole("button", { pressed: false })[0]!);
+      await waitFor(
+        () => expect(requested(fetch.mock.calls, "/medication-administrations")).toBe(true),
+        T,
+      );
     } finally {
       fetch.mockRestore();
     }

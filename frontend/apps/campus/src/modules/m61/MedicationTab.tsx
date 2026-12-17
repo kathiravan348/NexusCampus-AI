@@ -29,10 +29,9 @@ export function MedicationTab() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const orders = useMedicationOrders(activeOnly ? { active: true } : {});
   const items = orders.data?.items ?? [];
+  // No default selection: the dose log is a second audited read, so it loads only on a choice.
   const activeSelection =
-    selectedId !== null && items.some((order) => order.id === selectedId)
-      ? selectedId
-      : (items[0]?.id ?? null);
+    selectedId !== null && items.some((order) => order.id === selectedId) ? selectedId : null;
 
   return (
     <section className="space-y-4">
