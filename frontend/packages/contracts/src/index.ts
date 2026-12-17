@@ -84,3 +84,4 @@ export * from "./health";
 export * from "./wellbeing";
 export * from "./wallet";
 export * from "./canteen";
+export * from "./shop";
