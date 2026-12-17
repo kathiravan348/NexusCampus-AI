@@ -10,6 +10,12 @@
 - Servers (`dev`, `preview`, Storybook `dev`) print `[timing] <label> ready: …` when their ready line appears
   (`--ready-pattern`); the measure script also passes `--exit-after-ready` and ends the whole process tree.
 - `review:check` runs its steps with `--sequence` and prints a per-step table plus the total.
+- `task:check` (D194, NEX-537) is the per-task check: the same table, with Vitest only for the apps and packages the
+  branch changed since its merge base with `main` (`NEXUS_CHECK_BASE` overrides; every test when a root config or
+  the lockfile changed) and the build only when an app, a UI package, i18n, a Vite config or a `package.json`
+  changed. Not `vitest --changed`: nearly every test imports the contracts barrel, so it picked 530 of 650 files for a
+  one-line contracts edit. Measured: contracts-only change 2m 06s (104 files, 1,964 tests) vs ~8m 30s for
+  `review:check`. The full `review:check` runs on `main` after merge.
 - Root Vitest runs (`pnpm test`, `check:test`) add a reporter block: time per project, the 5 slowest test files and
   the `check:test` budget. Per-package `test` prints `[timing] test:<package>`.
 - The campus dev build logs `[timing] boot:campus …` in the browser console (navigation start → entry → MSW ready →
@@ -31,6 +37,8 @@
 | `check:typecheck` | `tsc` (all packages + `scripts/`) | 1m 30s |
 | `check:test` | workspace Vitest run | 2m |
 | `review:check` | format → lint → typecheck → test → build | 7m |
+| `check:test:changed` | Vitest for the changed apps and packages only (D194) | 2m |
+| `task:check` | format → lint → typecheck → affected tests → build when needed (D194) | 3m |
 | `test:pkg` | one package's `test` | 45s |
 | `e2e` | Playwright smoke / languages / offline (NEX-021, NEX-040) | 3m |
 | `dev:control` | Nexus Control dev server (NEX-071) | 8s |

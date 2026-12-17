@@ -20,6 +20,8 @@ export const TIMING_BUDGETS_MS = {
   "check:typecheck": 90_000,
   "check:test": 120_000,
   "review:check": 420_000,
+  "check:test:changed": 120_000, // affected tests only (D194, NEX-537)
+  "task:check": 180_000,
   "test:pkg": 45_000,
   e2e: 180_000,
   // Backend (NEX-042; read by backend/src/nexus/core/timing.py)
