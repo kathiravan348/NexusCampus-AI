@@ -42,7 +42,7 @@
 | NEX-522 | M56 Campus card & wallet screens, read only (D197: writes split to NEX-574 / 575) | C | done | Gemini | 553, 521 |
 | NEX-523 | M54 Canteen & meal plans screens, read only (D197: writes split to NEX-576 / 577) | C | done | Gemini | 554, 522 |
 | NEX-524 | M55 Campus store screens, read only (D197: writes split to NEX-578 / 579) | C | planned | → Gemini | 555, 523 |
-| NEX-525 | M52 Transport (offline L3 boarding scans) | C | draft | — | 556, 524 |
+| NEX-525 | M52 Transport screens, read only (D197: writes split to NEX-582 / 583) | C | planned | → Gemini | 556, 524 |
 | NEX-526 | M53 Hostel & boarding (offline L2 roll calls) | C | draft | — | 557, 525 |
 | NEX-527 | M64 Events, clubs & activities | C | draft | — | 558, 526 |
 | NEX-528 | M65 Sports & athletics | C | draft | — | 559, 527 |
@@ -66,7 +66,7 @@
 | NEX-555 | MSW handlers + services (M55): campus store; wires Stage 6 access on the first (D195) | B | done | Codex | 542, 554 |
 | NEX-543 | Fixtures (M52): transport for the 5 demo tenants (D195: one module per task) | B | done | Codex | 542 |
 | NEX-556 | MSW handlers + services (M52): transport; wires Stage 6 access on the first (D195) | B | planned | → Codex | 543, 555 |
-| NEX-544 | Fixtures (M53): hostel for the 5 demo tenants (D195: one module per task) | B | draft | — | 543 |
+| NEX-544 | Fixtures (M53): hostel for the M53 demo tenants, Riverside and Northbridge (D195: one module per task) | B | planned | → Codex | 543 |
 | NEX-557 | MSW handlers + services (M53): hostel; wires Stage 6 access on the first (D195) | B | draft | — | 544, 556 |
 | NEX-545 | Fixtures (M64): events & clubs for the 5 demo tenants (D195: one module per task) | B | draft | — | 544 |
 | NEX-558 | MSW handlers + services (M64): events & clubs; wires Stage 6 access on the first (D195) | B | draft | — | 545, 557 |
@@ -99,3 +99,5 @@
 | NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
 | NEX-580 | M61 files (mocks + services): allergy emergency-plan and immunisation evidence upload (D126 two-step) and short-lived signed fetch links, same visibility as the row; audited (D202) | B | draft | — | 570 |
 | NEX-581 | M61 file controls: attach and open plan / evidence files in the Health centre forms, anaphylaxis allergies with their plan, i18n, guides (D202) | C | draft | — | 580, 571 |
+| NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | draft | — | 556 |
+| NEX-583 | M52 write controls in the Transport screens (offline L3 boarding scans), i18n, guides (D197) | C | draft | — | 582, 525 |
