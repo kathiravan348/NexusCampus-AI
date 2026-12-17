@@ -19,7 +19,7 @@ if (typeof globalThis.ResizeObserver === "undefined") {
   };
 }
 
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 10_000 });
 
 export const server = setupServer(...controlHandlers);
 

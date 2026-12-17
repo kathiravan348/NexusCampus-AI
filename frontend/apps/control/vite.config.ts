@@ -32,6 +32,9 @@ export default defineConfig(({ mode }) => {
       globals: true,
       environment: "jsdom",
       setupFiles: "./src/test/setup.ts",
+      // Per-test limit above the 10 s wait in setup.ts, as campus (NEX-093, NEX-536): under the full parallel run
+      // a screen test can pass 5 s; soft time budgets are unchanged.
+      testTimeout: 20_000,
     },
   };
 });
