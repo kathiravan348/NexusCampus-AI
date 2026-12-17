@@ -1,20 +1,33 @@
 import type { Immunisation } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { useText, type MessageKey } from "@nexus/i18n";
 import { useImmunisations } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ImmunisationFormModal } from "./ImmunisationForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
 /** Learner immunisation records (M61, `m61.health.read`). */
 export function ImmunisationsTab() {
   const t = useText();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const immunisations = useImmunisations();
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m61.tab.immunisations")}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m61.tab.immunisations")}</h2>
+        <ImmunisationFormModal onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       {!immunisations.data ? (
         <TimeQueryState query={immunisations} />
       ) : immunisations.data.items.length === 0 ? (

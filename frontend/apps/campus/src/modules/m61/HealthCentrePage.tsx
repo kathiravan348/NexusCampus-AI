@@ -14,9 +14,9 @@ import { LearnerNamesProvider } from "./usePatientName";
 import { VisitsTab } from "./VisitsTab";
 
 /**
- * M61 Health centre (NEX-520): restricted read-only screens (D192 rule 2, no AI).
+ * M61 Health centre (NEX-520, NEX-571): restricted health screens (D192 rule 2, no AI).
  * Only the open tab is mounted so each audited sensitive read runs only when opened.
- * Writes and D126 file links come with NEX-570 / NEX-571.
+ * A role with only `m61.medication.administer` sees only the Medication tab.
  */
 export function HealthCentrePage() {
   const t = useText();

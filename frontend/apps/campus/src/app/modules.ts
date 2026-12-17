@@ -84,6 +84,8 @@ export interface ModuleEntry {
   readonly icon: LucideIcon;
   /** Permission that grants access. With no audience, `null` permits every user. */
   readonly permission: string | null;
+  /** Also grants access when the signed-in user holds this permission. */
+  readonly alsoPermission?: string;
   /**
    * Also grants access for an active profile of a listed kind in the current tenant.
    * notStaff and notGuardian exclude profiles of any status there. notLeader excludes
@@ -773,6 +775,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m61.nav.summary",
     icon: HeartPulse,
     permission: "m61.health.read",
+    alsoPermission: "m61.medication.administer",
     offlineLevel: "L2",
     aiBlocked: true,
     load: () => import("../modules/m61/HealthCentrePage"),

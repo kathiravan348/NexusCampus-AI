@@ -1,11 +1,12 @@
 import { AllergySeveritySchema, type Allergy, type AllergySeverity } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { useText, type MessageKey } from "@nexus/i18n";
 import { useAllergies } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AllergyFormModal } from "./AllergyForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
@@ -21,6 +22,7 @@ const SEVERITY_TONE: Readonly<Record<AllergySeverity, "neutral" | "info" | "warn
 export function AllergiesTab() {
   const t = useText();
   const [severity, setSeverity] = useState<AllergySeverity | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const allergies = useAllergies(severity === "" ? {} : { severity });
 
   const options = [
@@ -33,7 +35,17 @@ export function AllergiesTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m61.tab.allergies")}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m61.tab.allergies")}</h2>
+        <AllergyFormModal onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m61.filter.severity")}
@@ -49,7 +61,7 @@ export function AllergiesTab() {
       ) : (
         <ul aria-label={t("m61.tab.allergies")} className="grid gap-2 sm:grid-cols-2">
           {allergies.data.items.map((allergy) => (
-            <AllergyCard key={allergy.id} allergy={allergy} />
+            <AllergyCard key={allergy.id} allergy={allergy} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -57,7 +69,13 @@ export function AllergiesTab() {
   );
 }
 
-function AllergyCard({ allergy }: { readonly allergy: Allergy }) {
+function AllergyCard({
+  allergy,
+  onNotice,
+}: {
+  readonly allergy: Allergy;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const learner = usePatientName("learner", allergy.learnerId);
 
@@ -92,6 +110,9 @@ function AllergyCard({ allergy }: { readonly allergy: Allergy }) {
         {allergy.verifiedByStaffProfileId !== null && (
           <Badge tone="success">{t("m61.allergy.verified")}</Badge>
         )}
+      </div>
+      <div className="pt-1">
+        <AllergyFormModal allergy={allergy} onNotice={onNotice} />
       </div>
     </li>
   );

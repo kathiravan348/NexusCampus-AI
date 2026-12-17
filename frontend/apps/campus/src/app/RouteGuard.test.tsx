@@ -14,14 +14,22 @@ interface TestProfile {
 }
 
 let profiles: TestProfile[] | undefined;
+let overridePermissions: readonly string[] | undefined;
 vi.mock("@nexus/services", async (importOriginal) => {
   const services = await importOriginal<typeof import("@nexus/services")>();
   return {
     ...services,
     useMe() {
       const me = services.useMe();
-      if (!profiles || !me.data) return me;
-      return { ...me, data: { ...me.data, permissions: [], roleProfiles: profiles } };
+      if ((!profiles && !overridePermissions) || !me.data) return me;
+      return {
+        ...me,
+        data: {
+          ...me.data,
+          permissions: overridePermissions ? [...overridePermissions] : [],
+          roleProfiles: profiles ?? me.data.roleProfiles,
+        },
+      };
     },
   };
 });
@@ -154,5 +162,50 @@ describe("module audience", () => {
   it("shows Forbidden when a guardian opens the staff portal directly", async () => {
     renderApp("/staff", { as: persona(tenantId, "guardian"), modules });
     expect(await screen.findByRole("heading", { name: "No access" })).toBeInTheDocument();
+  });
+});
+
+describe("alsoPermission", () => {
+  afterEach(() => {
+    overridePermissions = undefined;
+  });
+
+  const m61Entry = MODULES.find((entry) => entry.moduleId === "M61")!;
+  const alsoModules: readonly ModuleEntry[] = [
+    ...TEST_MODULES,
+    {
+      ...m61Entry,
+      load: () => Promise.resolve({ default: () => <p>health centre screen</p> }),
+    },
+  ];
+
+  it("lets a user holding only the extra permission see and open M61", async () => {
+    overridePermissions = ["m61.medication.administer"];
+    renderApp("/", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
+    await waitFor(
+      () => {
+        const paths = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+        expect(paths).toContain("/campus/health");
+        expect(paths).not.toContain("/people");
+      },
+      { timeout: 5000 },
+    );
+
+    renderApp("/campus/health", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
+    expect(await screen.findByText("health centre screen", {}, { timeout: 5000 })).toBeVisible();
+  });
+
+  it("denies M61 when the user holds neither permission and keeps entries without alsoPermission unchanged", async () => {
+    overridePermissions = [];
+    renderApp("/campus/health", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
+    expect(
+      await screen.findByRole("heading", { name: "No access" }, { timeout: 5000 }),
+    ).toBeInTheDocument();
+
+    overridePermissions = ["m61.medication.administer"];
+    renderApp("/people", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
+    expect(
+      await screen.findByRole("heading", { name: "No access" }, { timeout: 5000 }),
+    ).toBeInTheDocument();
   });
 });

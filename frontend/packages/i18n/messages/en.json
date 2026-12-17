@@ -23775,6 +23775,334 @@
     "message": "Give medication",
     "description": "Permission description: Record medication given to a learner."
   },
+  "m61.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown when an online-only health centre action is disabled offline"
+  },
+  "m61.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when a health centre record changed before saving"
+  },
+  "m61.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when the user lacks permission for a health centre action"
+  },
+  "m61.action.notFound": {
+    "message": "Record not found",
+    "description": "Error shown when a health centre record cannot be found"
+  },
+  "m61.action.invalid": {
+    "message": "Check the fields and try again",
+    "description": "Validation error fallback for health centre forms"
+  },
+  "m61.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Generic save failure message for health centre forms"
+  },
+  "m61.action.saving": {
+    "message": "Saving…",
+    "description": "Submit button label while a health centre form is saving"
+  },
+  "m61.offline.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Notice shown after queueing an offline clinic visit or medication dose"
+  },
+  "m61.visit.openAction": {
+    "message": "Open visit",
+    "description": "Button label to open a new clinic visit"
+  },
+  "m61.visit.openTitle": {
+    "message": "Open clinic visit",
+    "description": "Dialog heading for opening a new clinic visit"
+  },
+  "m61.visit.openDescription": {
+    "message": "Record a learner or staff arrival at the health centre.",
+    "description": "Dialog description for opening a new clinic visit"
+  },
+  "m61.visit.campus": {
+    "message": "Campus",
+    "description": "Field label for campus on health centre forms"
+  },
+  "m61.visit.patientKind": {
+    "message": "Patient kind",
+    "description": "Field label for patient kind when opening a clinic visit"
+  },
+  "m61.visit.patient": {
+    "message": "Patient",
+    "description": "Field label for selecting a patient when opening a clinic visit"
+  },
+  "m61.visit.patientPlaceholder": {
+    "message": "Choose a patient",
+    "description": "Placeholder option for the patient selector"
+  },
+  "m61.visit.arrivedAtLabel": {
+    "message": "Arrived at",
+    "description": "Field label for clinic visit arrival time"
+  },
+  "m61.visit.complaint": {
+    "message": "Complaint",
+    "description": "Field label for clinic visit complaint"
+  },
+  "m61.visit.opened": {
+    "message": "Visit opened",
+    "description": "Confirmation notice after opening a clinic visit online"
+  },
+  "m61.visit.campusRequired": {
+    "message": "Choose a campus",
+    "description": "Validation error when campus is missing"
+  },
+  "m61.visit.patientRequired": {
+    "message": "Choose a patient",
+    "description": "Validation error when patient is missing"
+  },
+  "m61.visit.arrivedAtInvalid": {
+    "message": "Enter a valid arrival time",
+    "description": "Validation error when arrival time is invalid or in the future"
+  },
+  "m61.visit.complaintRequired": {
+    "message": "Enter the complaint",
+    "description": "Validation error when clinic visit complaint is blank"
+  },
+  "m61.visit.closeAction": {
+    "message": "Close visit",
+    "description": "Button label to close an open clinic visit"
+  },
+  "m61.visit.closeTitle": {
+    "message": "Close clinic visit",
+    "description": "Dialog heading for closing an open clinic visit"
+  },
+  "m61.visit.closeDescription": {
+    "message": "Record the outcome and departure time for this visit.",
+    "description": "Dialog description for closing an open clinic visit"
+  },
+  "m61.visit.leftAtLabel": {
+    "message": "Left at",
+    "description": "Field label for clinic visit departure time"
+  },
+  "m61.visit.outcomeLabel": {
+    "message": "Outcome",
+    "description": "Field label for clinic visit outcome"
+  },
+  "m61.visit.assessmentLabel": {
+    "message": "Assessment",
+    "description": "Field label for clinic visit clinical assessment"
+  },
+  "m61.visit.guardianNotifiedLabel": {
+    "message": "Guardian notified at",
+    "description": "Field label for time when guardian was notified"
+  },
+  "m61.visit.closed": {
+    "message": "Visit closed",
+    "description": "Confirmation notice after closing a clinic visit online"
+  },
+  "m61.visit.leftAtInvalid": {
+    "message": "Enter a departure time on or after arrival",
+    "description": "Validation error when departure time is invalid or before arrival"
+  },
+  "m61.visit.guardianNoticeRequired": {
+    "message": "Enter when the guardian was notified",
+    "description": "Validation error when guardian notification time is required but missing"
+  },
+  "m61.dose.recordAction": {
+    "message": "Record dose",
+    "description": "Button label to record a medication dose on an active order"
+  },
+  "m61.dose.title": {
+    "message": "Record medication dose",
+    "description": "Dialog heading for recording a medication dose"
+  },
+  "m61.dose.description": {
+    "message": "Add an entry to the administration log. Corrections are recorded as a new dose.",
+    "description": "Dialog description for recording a medication dose"
+  },
+  "m61.dose.givenAtLabel": {
+    "message": "Given at",
+    "description": "Field label for when a medication dose was given"
+  },
+  "m61.dose.doseLabel": {
+    "message": "Dose given",
+    "description": "Read-only label showing the ordered dose amount"
+  },
+  "m61.dose.routeLabel": {
+    "message": "Route",
+    "description": "Read-only label showing the ordered medication route"
+  },
+  "m61.dose.statusLabel": {
+    "message": "Status",
+    "description": "Field label for medication administration outcome status"
+  },
+  "m61.dose.noteLabel": {
+    "message": "Note",
+    "description": "Field label for optional medication administration note"
+  },
+  "m61.dose.recorded": {
+    "message": "Dose recorded",
+    "description": "Confirmation notice after recording a medication dose online"
+  },
+  "m61.dose.givenAtInvalid": {
+    "message": "Enter a valid time within the order dates",
+    "description": "Validation error when dose time is invalid or outside the order period"
+  },
+  "m61.allergy.addAction": {
+    "message": "Add allergy",
+    "description": "Button label to add a learner allergy"
+  },
+  "m61.allergy.editAction": {
+    "message": "Edit",
+    "description": "Button label to edit an existing learner allergy"
+  },
+  "m61.allergy.addTitle": {
+    "message": "Add allergy",
+    "description": "Dialog heading for adding a learner allergy"
+  },
+  "m61.allergy.editTitle": {
+    "message": "Edit allergy",
+    "description": "Dialog heading for editing an existing learner allergy"
+  },
+  "m61.allergy.description": {
+    "message": "Record a learner's allergy and food allergen tags.",
+    "description": "Dialog description for adding or editing a learner allergy"
+  },
+  "m61.allergy.learner": {
+    "message": "Learner",
+    "description": "Field label for selecting a learner on health care forms"
+  },
+  "m61.allergy.learnerPlaceholder": {
+    "message": "Choose a learner",
+    "description": "Placeholder option for the learner selector"
+  },
+  "m61.allergy.allergenLabel": {
+    "message": "Allergen",
+    "description": "Field label for allergen name"
+  },
+  "m61.allergy.severityLabel": {
+    "message": "Severity",
+    "description": "Field label for allergy severity"
+  },
+  "m61.allergy.tagsLabel": {
+    "message": "Food allergen tags",
+    "description": "Group label for EU food allergen tag checkboxes"
+  },
+  "m61.allergy.reactionLabel": {
+    "message": "Reaction",
+    "description": "Field label for optional allergy reaction details"
+  },
+  "m61.allergy.anaphylaxisPlanNote": {
+    "message": "An anaphylaxis allergy needs its plan file — add it when file upload arrives",
+    "description": "Message shown when anaphylaxis severity is selected while file upload is not yet available"
+  },
+  "m61.allergy.added": {
+    "message": "Allergy added",
+    "description": "Confirmation notice after adding an allergy"
+  },
+  "m61.allergy.updated": {
+    "message": "Allergy updated",
+    "description": "Confirmation notice after updating an allergy"
+  },
+  "m61.allergy.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when learner is not selected"
+  },
+  "m61.allergy.allergenRequired": {
+    "message": "Enter the allergen",
+    "description": "Validation error when allergen name is blank"
+  },
+  "m61.immunisation.addAction": {
+    "message": "Add immunisation",
+    "description": "Button label to add a learner immunisation"
+  },
+  "m61.immunisation.addTitle": {
+    "message": "Add immunisation",
+    "description": "Dialog heading for adding a learner immunisation"
+  },
+  "m61.immunisation.description": {
+    "message": "Record a vaccine dose given to a learner.",
+    "description": "Dialog description for adding a learner immunisation"
+  },
+  "m61.immunisation.vaccineLabel": {
+    "message": "Vaccine",
+    "description": "Field label for vaccine name"
+  },
+  "m61.immunisation.doseNumberLabel": {
+    "message": "Dose number",
+    "description": "Field label for immunisation dose number"
+  },
+  "m61.immunisation.givenOnLabel": {
+    "message": "Given on",
+    "description": "Field label for immunisation date"
+  },
+  "m61.immunisation.sourceLabel": {
+    "message": "Source",
+    "description": "Field label for immunisation source"
+  },
+  "m61.immunisation.added": {
+    "message": "Immunisation added",
+    "description": "Confirmation notice after adding an immunisation"
+  },
+  "m61.immunisation.vaccineRequired": {
+    "message": "Enter the vaccine name",
+    "description": "Validation error when vaccine name is blank"
+  },
+  "m61.immunisation.doseNumberInvalid": {
+    "message": "Enter a dose number between 1 and 10",
+    "description": "Validation error when dose number is outside 1 to 10"
+  },
+  "m61.immunisation.givenOnInvalid": {
+    "message": "Enter a valid date",
+    "description": "Validation error when immunisation date is invalid or in the future"
+  },
+  "m61.incident.reportAction": {
+    "message": "Report incident",
+    "description": "Button label to report a health incident"
+  },
+  "m61.incident.reportTitle": {
+    "message": "Report health incident",
+    "description": "Dialog heading for reporting a health incident"
+  },
+  "m61.incident.descriptionText": {
+    "message": "Record an injury or illness that happened on campus.",
+    "description": "Dialog description for reporting a health incident"
+  },
+  "m61.incident.occurredAtLabel": {
+    "message": "Occurred at",
+    "description": "Field label for when a health incident occurred"
+  },
+  "m61.incident.placeLabel": {
+    "message": "Place",
+    "description": "Field label for where a health incident occurred"
+  },
+  "m61.incident.descriptionLabel": {
+    "message": "Description",
+    "description": "Field label for health incident description"
+  },
+  "m61.incident.injuryLabel": {
+    "message": "Injury",
+    "description": "Field label for health incident injury level"
+  },
+  "m61.incident.visitLabel": {
+    "message": "Linked clinic visit",
+    "description": "Field label for optional linked clinic visit on an incident"
+  },
+  "m61.incident.noVisit": {
+    "message": "None",
+    "description": "Option label when no clinic visit is linked to a health incident"
+  },
+  "m61.incident.reported": {
+    "message": "Incident reported",
+    "description": "Confirmation notice after reporting a health incident"
+  },
+  "m61.incident.occurredAtInvalid": {
+    "message": "Enter a valid time",
+    "description": "Validation error when incident occurred time is invalid"
+  },
+  "m61.incident.placeRequired": {
+    "message": "Enter where it happened",
+    "description": "Validation error when incident place is blank"
+  },
+  "m61.incident.descriptionRequired": {
+    "message": "Enter what happened",
+    "description": "Validation error when incident description is blank"
+  },
   "m62.nav.title": {
     "message": "Wellbeing & safeguarding",
     "description": "M62 navigation title"
