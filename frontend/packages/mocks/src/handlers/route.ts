@@ -39,11 +39,15 @@ function flatParams(params: Readonly<Record<string, unknown>>): Record<string, s
   return out;
 }
 
-async function run(request: Request, answer: () => Response): Promise<Response> {
+async function run(
+  request: Request,
+  answer: () => Response | Promise<Response>,
+): Promise<Response> {
   const early = await applyScenario(readScenario(request));
   if (early) return early;
   try {
-    return answer();
+    // Awaited here so an `ApiFailure` from an async resolver still maps to its response.
+    return await answer();
   } catch (error) {
     if (error instanceof ApiFailure) return failureResponse(error);
     throw error;
@@ -54,7 +58,7 @@ async function run(request: Request, answer: () => Response): Promise<Response> 
 export function get(
   path: string,
   options: RouteOptions,
-  resolve: (ctx: RouteContext) => Response,
+  resolve: (ctx: RouteContext) => Response | Promise<Response>,
 ): HttpHandler {
   return http.get(`*${API_BASE}${path}`, ({ request, params }) =>
     run(request, () => {
