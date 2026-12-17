@@ -22570,5 +22570,317 @@
   "m85.permission.broadcastSend": {
     "message": "Send broadcasts",
     "description": "Permission description: Send emergency messages to staff and families."
+  },
+  "m85.nav.title": {
+    "message": "Emergency & safety",
+    "description": "Navigation title and page heading for the Emergency & safety module."
+  },
+  "m85.nav.summary": {
+    "message": "See emergency events, broadcasts, muster rolls, reunifications and crisis updates.",
+    "description": "Short summary of the Emergency & safety module shown in navigation or cards."
+  },
+  "m85.page.intro": {
+    "message": "Emergency events, mass broadcasts, muster roll headcounts and crisis records.",
+    "description": "Introductory sentence under the Emergency & safety page heading."
+  },
+  "m85.page.offline": {
+    "message": "You are offline. Previously loaded records are available.",
+    "description": "Status notice shown on the Emergency & safety page when the device is offline."
+  },
+  "m85.banner.active": {
+    "message": "Emergency in progress",
+    "description": "Banner title shown at the top of the Emergency & safety page when an event is active."
+  },
+  "m85.tab.events": {
+    "message": "Events",
+    "description": "Tab label for the emergency events and broadcasts list."
+  },
+  "m85.tab.muster": {
+    "message": "Muster roll",
+    "description": "Tab label for the emergency muster roll headcount."
+  },
+  "m85.tab.reunifications": {
+    "message": "Reunifications",
+    "description": "Tab label for learner reunifications after an emergency."
+  },
+  "m85.tab.crisis": {
+    "message": "Crisis log",
+    "description": "Tab label for the restricted crisis command log."
+  },
+  "m85.tab.drafts": {
+    "message": "AI drafts",
+    "description": "Tab label for AI-generated emergency checklists and broadcast drafts."
+  },
+  "m85.filter.status": {
+    "message": "Status",
+    "description": "Label for the emergency event status filter dropdown."
+  },
+  "m85.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Option in the status filter that shows events of every status."
+  },
+  "m85.filter.mode": {
+    "message": "Mode",
+    "description": "Label for the emergency mode filter dropdown (drill or real)."
+  },
+  "m85.filter.allModes": {
+    "message": "All modes",
+    "description": "Option in the mode filter that shows both drills and real emergencies."
+  },
+  "m85.filter.event": {
+    "message": "Event",
+    "description": "Label for the emergency event selector in muster, reunification and crisis log tabs."
+  },
+  "m85.filter.personKind": {
+    "message": "Who",
+    "description": "Label for the person-kind filter in the muster roll."
+  },
+  "m85.filter.allPeople": {
+    "message": "Everyone",
+    "description": "Option in the muster person-kind filter that shows learners, staff and visitors."
+  },
+  "m85.filter.decision": {
+    "message": "Decision",
+    "description": "Label for the decision filter in the AI drafts tab."
+  },
+  "m85.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Option in the decision filter that shows AI drafts of every decision status."
+  },
+  "m85.event.kind.fire": {
+    "message": "Fire",
+    "description": "Emergency event kind badge for a fire."
+  },
+  "m85.event.kind.lockdown": {
+    "message": "Lockdown",
+    "description": "Emergency event kind badge for a campus lockdown."
+  },
+  "m85.event.kind.shelter": {
+    "message": "Shelter",
+    "description": "Emergency event kind badge for shelter-in-place."
+  },
+  "m85.event.kind.weather": {
+    "message": "Weather",
+    "description": "Emergency event kind badge for severe weather."
+  },
+  "m85.event.kind.evacuation": {
+    "message": "Evacuation",
+    "description": "Emergency event kind badge for an evacuation."
+  },
+  "m85.event.kind.medical": {
+    "message": "Medical",
+    "description": "Emergency event kind badge for a medical emergency."
+  },
+  "m85.event.kind.other": {
+    "message": "Other",
+    "description": "Emergency event kind badge for another type of emergency."
+  },
+  "m85.event.mode.drill": {
+    "message": "Drill",
+    "description": "Emergency mode badge indicating a practice drill."
+  },
+  "m85.event.mode.real": {
+    "message": "Real",
+    "description": "Emergency mode badge indicating a real emergency."
+  },
+  "m85.event.status.active": {
+    "message": "Active",
+    "description": "Emergency event status badge when the event is currently active."
+  },
+  "m85.event.status.ended": {
+    "message": "Ended",
+    "description": "Emergency event status badge when the event has ended."
+  },
+  "m85.event.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Emergency event status badge when the event was cancelled."
+  },
+  "m85.event.startedAt": {
+    "message": "Started {time}",
+    "description": "Timestamp showing when an emergency event started."
+  },
+  "m85.event.endedAt": {
+    "message": "Ended {time}",
+    "description": "Timestamp showing when an emergency event ended."
+  },
+  "m85.event.allCampuses": {
+    "message": "All campuses",
+    "description": "Label shown on an emergency event that applies across every campus."
+  },
+  "m85.broadcast.heading": {
+    "message": "Broadcasts",
+    "description": "Heading for the broadcasts list of the selected emergency event."
+  },
+  "m85.broadcast.sentAt": {
+    "message": "Sent {time}",
+    "description": "Timestamp showing when an emergency broadcast was sent."
+  },
+  "m85.broadcast.channel.push": {
+    "message": "Push",
+    "description": "Broadcast delivery channel badge for push notifications."
+  },
+  "m85.broadcast.channel.sms": {
+    "message": "SMS",
+    "description": "Broadcast delivery channel badge for SMS text messages."
+  },
+  "m85.broadcast.channel.email": {
+    "message": "Email",
+    "description": "Broadcast delivery channel badge for email."
+  },
+  "m85.broadcast.channel.panel": {
+    "message": "Panel",
+    "description": "Broadcast delivery channel badge for on-campus announcement panels."
+  },
+  "m85.broadcast.audience.staff": {
+    "message": "Staff",
+    "description": "Broadcast audience badge for staff members."
+  },
+  "m85.broadcast.audience.guardians": {
+    "message": "Guardians",
+    "description": "Broadcast audience badge for parents and guardians."
+  },
+  "m85.broadcast.audience.learners": {
+    "message": "Learners",
+    "description": "Broadcast audience badge for learners."
+  },
+  "m85.broadcast.audience.visitors": {
+    "message": "Visitors",
+    "description": "Broadcast audience badge for visitors on site."
+  },
+  "m85.broadcast.counts": {
+    "message": "{delivered} delivered · {queued} queued · {failed} failed",
+    "description": "Delivery summary counts for an emergency broadcast."
+  },
+  "m85.broadcast.fromAiDraft": {
+    "message": "From an AI draft",
+    "description": "Badge showing that a broadcast was sent from a human-reviewed AI draft."
+  },
+  "m85.muster.personKind.learner": {
+    "message": "Learner",
+    "description": "Person-kind label for a learner in muster roll and reunification rows."
+  },
+  "m85.muster.personKind.staff": {
+    "message": "Staff",
+    "description": "Person-kind label for a staff member in muster roll rows."
+  },
+  "m85.muster.personKind.visitor": {
+    "message": "Visitor",
+    "description": "Person-kind label for a visitor in muster roll rows when no visitor name is shown."
+  },
+  "m85.muster.status.safe": {
+    "message": "Safe",
+    "description": "Muster roll status badge when a person is accounted for and safe."
+  },
+  "m85.muster.status.missing": {
+    "message": "Missing",
+    "description": "Muster roll status badge when a person is not yet accounted for."
+  },
+  "m85.muster.status.injured": {
+    "message": "Injured",
+    "description": "Muster roll status badge when a person is marked injured."
+  },
+  "m85.muster.status.offSite": {
+    "message": "Off site",
+    "description": "Muster roll status badge when a person was off campus."
+  },
+  "m85.muster.status.released": {
+    "message": "Released",
+    "description": "Muster roll status badge when a learner has been released to a collector."
+  },
+  "m85.muster.summaryItem": {
+    "message": "{status}: {count}",
+    "description": "Summary count badge for one muster roll status."
+  },
+  "m85.muster.assemblyPoint": {
+    "message": "Assembly point: {point}",
+    "description": "Line showing the assembly point recorded on a muster roll entry."
+  },
+  "m85.desk": {
+    "message": "Recorded at the desk",
+    "description": "Note showing that a muster or reunification entry was typed at a desk rather than on a mobile device."
+  },
+  "m85.reunification.releasedAt": {
+    "message": "Released {time}",
+    "description": "Timestamp showing when a learner was released during reunification."
+  },
+  "m85.reunification.collector.guardian": {
+    "message": "Guardian",
+    "description": "Collector kind badge when a guardian collected the learner."
+  },
+  "m85.reunification.collector.authorisedPerson": {
+    "message": "Authorised person",
+    "description": "Collector kind badge when an authorised pickup person collected the learner."
+  },
+  "m85.reunification.collector.staff": {
+    "message": "Staff",
+    "description": "Collector kind badge when a staff member took charge of the learner."
+  },
+  "m85.reunification.collector.transport": {
+    "message": "Transport",
+    "description": "Collector kind badge when school transport collected the learner."
+  },
+  "m85.reunification.verification.photoId": {
+    "message": "Photo ID",
+    "description": "Pickup verification badge for checking photo identification."
+  },
+  "m85.reunification.verification.password": {
+    "message": "Password",
+    "description": "Pickup verification badge for checking a pickup password."
+  },
+  "m85.reunification.verification.knownToStaff": {
+    "message": "Known to staff",
+    "description": "Pickup verification badge when the collector was personally known to staff."
+  },
+  "m85.reunification.verification.pin": {
+    "message": "PIN",
+    "description": "Pickup verification badge for checking a pickup PIN."
+  },
+  "m85.crisis.kind.decision": {
+    "message": "Decision",
+    "description": "Crisis log entry kind badge for a leadership decision."
+  },
+  "m85.crisis.kind.update": {
+    "message": "Update",
+    "description": "Crisis log entry kind badge for a situation update."
+  },
+  "m85.crisis.kind.action": {
+    "message": "Action",
+    "description": "Crisis log entry kind badge for an action taken."
+  },
+  "m85.draft.aiBadge": {
+    "message": "AI draft",
+    "description": "Badge identifying an AI-generated emergency checklist or broadcast draft."
+  },
+  "m85.draft.kind.drillChecklist": {
+    "message": "Drill checklist",
+    "description": "AI draft kind badge for a drill preparation checklist."
+  },
+  "m85.draft.kind.broadcastMessage": {
+    "message": "Broadcast message",
+    "description": "AI draft kind badge for a suggested emergency broadcast message."
+  },
+  "m85.draft.reasons": {
+    "message": "Reasons",
+    "description": "Heading above the list of reasons explaining an AI draft."
+  },
+  "m85.draft.decision.pending": {
+    "message": "Pending",
+    "description": "AI draft decision badge when no staff member has decided yet."
+  },
+  "m85.draft.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI draft decision badge when a staff member accepted the draft as written."
+  },
+  "m85.draft.decision.edited": {
+    "message": "Edited",
+    "description": "AI draft decision badge when a staff member edited and accepted the draft."
+  },
+  "m85.draft.decision.rejected": {
+    "message": "Rejected",
+    "description": "AI draft decision badge when a staff member rejected the draft."
+  },
+  "m85.draft.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Timestamp showing when a staff member decided on an AI draft."
   }
 }
