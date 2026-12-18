@@ -45,7 +45,7 @@
 | NEX-525 | M52 Transport screens, read only (D197: writes split to NEX-582 / 583) | C | done | Gemini | 556, 524 |
 | NEX-526 | M53 Hostel & boarding screens, read only (D197: writes split to NEX-584 / 585) | C | done | Gemini | 557, 525 |
 | NEX-527 | M64 Events, clubs & activities screens, read only (D197: writes split to NEX-586 / 587) | C | done | Gemini | 558, 526 |
-| NEX-528 | M65 Sports & athletics screens, read only (D197: writes split to NEX-588 / 589) | C | ready-for-review | Gemini | 559, 527 |
+| NEX-528 | M65 Sports & athletics screens, read only (D197: writes split to NEX-588 / 589) | C | done | Gemini | 559, 527 |
 | NEX-529 | M66 Trips & consent (offline L2 roll calls) | C | draft | — | 560, 528 |
 | NEX-530 | M67 Placement & careers (AI suggestions, a person decides) | C | draft | — | 561, 529 |
 | NEX-531 | M68 Internships & apprenticeships | C | draft | — | 562, 530 |
