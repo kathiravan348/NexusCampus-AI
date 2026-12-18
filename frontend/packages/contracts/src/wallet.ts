@@ -207,3 +207,66 @@ export const AccessTapSchema = z
     path: ["deniedReason"],
   });
 export type AccessTap = z.infer<typeof AccessTapSchema>;
+
+export const TopUpInputSchema = z.strictObject({
+  amount: TopUpSchema.shape.amount,
+  currency: TopUpSchema.shape.currency,
+  provider: TopUpSchema.shape.provider,
+  providerReference: TopUpSchema.shape.providerReference,
+});
+export type TopUpInput = z.infer<typeof TopUpInputSchema>;
+
+export const SpendingLimitInputSchema = z
+  .strictObject({
+    dailyLimit: SpendingLimitSchema.shape.dailyLimit,
+    weeklyLimit: SpendingLimitSchema.shape.weeklyLimit,
+    blockedCategories: SpendingLimitSchema.shape.blockedCategories,
+  })
+  .superRefine((limit, ctx) => {
+    if (
+      limit.dailyLimit !== null &&
+      limit.weeklyLimit !== null &&
+      limit.dailyLimit > limit.weeklyLimit
+    ) {
+      issue(ctx, "dailyLimit", "dailyLimit is above weeklyLimit");
+    }
+    if (new Set(limit.blockedCategories).size !== limit.blockedCategories.length) {
+      issue(ctx, "blockedCategories", "blockedCategories must be unique");
+    }
+  });
+export type SpendingLimitInput = z.infer<typeof SpendingLimitInputSchema>;
+
+export const WalletStatusInputSchema = z.strictObject({ status: z.enum(["active", "frozen"]) });
+export type WalletStatusInput = z.infer<typeof WalletStatusInputSchema>;
+
+export const WalletEntryInputSchema = z
+  .strictObject({
+    kind: z.enum(["adjustment", "refund", "reversal"]),
+    amount: MinorUnitsSchema,
+    reversesEntryId: IdSchema.nullable(),
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.amount === 0 || (entry.kind === "refund" && entry.amount < 0)) {
+      issue(ctx, "amount", "Invalid amount");
+    }
+    if ((entry.kind === "reversal") !== (entry.reversesEntryId !== null)) {
+      issue(ctx, "reversesEntryId", "reversesEntryId is set iff a reversal");
+    }
+  });
+export type WalletEntryInput = z.infer<typeof WalletEntryInputSchema>;
+
+export const AccessTapInputSchema = z
+  .strictObject({
+    cardId: AccessTapSchema.shape.cardId,
+    readerId: AccessTapSchema.shape.readerId,
+    at: AccessTapSchema.shape.at,
+    result: AccessTapSchema.shape.result,
+    deniedReason: AccessTapSchema.shape.deniedReason,
+    clientId: AccessTapSchema.shape.clientId,
+    deviceId: IdSchema,
+  })
+  .refine((tap) => (tap.result === "denied") === (tap.deniedReason !== null), {
+    message: "deniedReason is set iff denied",
+    path: ["deniedReason"],
+  });
+export type AccessTapInput = z.infer<typeof AccessTapInputSchema>;

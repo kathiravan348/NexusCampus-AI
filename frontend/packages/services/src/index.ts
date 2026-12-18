@@ -143,6 +143,7 @@ export * from "./modules/m61";
 export * from "./modules/m62";
 export * from "./modules/m62-writes";
 export * from "./modules/m56";
+export * from "./modules/m56-writes";
 export * from "./modules/m52";
 export * from "./modules/m53";
 export * from "./modules/m54";
