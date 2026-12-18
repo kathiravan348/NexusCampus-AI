@@ -2708,6 +2708,10 @@
     "valid": true
   },
   {
+    "text": "Application sent",
+    "valid": true
+  },
+  {
     "text": "Application shortlisted",
     "valid": true
   },
@@ -2761,6 +2765,10 @@
   },
   {
     "text": "Apply suggestions",
+    "valid": true
+  },
+  {
+    "text": "Apply to drive",
     "valid": true
   },
   {
@@ -4637,6 +4645,14 @@
   },
   {
     "text": "Choose a Monday within the internship dates",
+    "valid": true
+  },
+  {
+    "text": "Choose a PDF file",
+    "valid": true
+  },
+  {
+    "text": "Choose a PDF résumé",
     "valid": true
   },
   {
@@ -9545,6 +9561,10 @@
   },
   {
     "text": "File must be 10 MB or smaller",
+    "valid": true
+  },
+  {
+    "text": "File must be 5 MB or smaller",
     "valid": true
   },
   {
@@ -15204,6 +15224,10 @@
     "valid": true
   },
   {
+    "text": "Offer letter (PDF)",
+    "valid": true
+  },
+  {
     "text": "Offer response recorded as accepted.",
     "valid": true
   },
@@ -15500,6 +15524,10 @@
     "valid": true
   },
   {
+    "text": "Open offer letter",
+    "valid": true
+  },
+  {
     "text": "Open only",
     "valid": true
   },
@@ -15509,6 +15537,10 @@
   },
   {
     "text": "Open plan",
+    "valid": true
+  },
+  {
+    "text": "Open résumé",
     "valid": true
   },
   {
@@ -15860,6 +15892,30 @@
     "valid": true
   },
   {
+    "text": "PDF only, up to 5 MB.",
+    "valid": true
+  },
+  {
+    "text": "PDF ready to upload",
+    "valid": true
+  },
+  {
+    "text": "PDF uploaded",
+    "valid": true
+  },
+  {
+    "text": "PDF अपलोड के लिए तैयार है",
+    "valid": true
+  },
+  {
+    "text": "PDF अपलोड हो गया",
+    "valid": true
+  },
+  {
+    "text": "PDF अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
     "text": "PDF निर्यात अभी उपलब्ध नहीं हैं।",
     "valid": true
   },
@@ -15876,7 +15932,31 @@
     "valid": true
   },
   {
+    "text": "PDF கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "PDF சுயவிவரத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "PDF பதிவேற்றத்திற்குத் தயாராக உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "PDF பதிவேற்றப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "PDF பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "PDF மட்டும்",
+    "valid": true
+  },
+  {
+    "text": "PDF மட்டும், அதிகபட்சம் 5 MB.",
     "valid": true
   },
   {
@@ -19260,6 +19340,10 @@
     "valid": true
   },
   {
+    "text": "Résumé (PDF)",
+    "valid": true
+  },
+  {
     "text": "Résumé review requested",
     "valid": true
   },
@@ -22396,6 +22480,10 @@
     "valid": true
   },
   {
+    "text": "This offer letter could not be used — choose it again",
+    "valid": true
+  },
+  {
     "text": "This offer's status has already changed. Refresh and check its status.",
     "valid": true
   },
@@ -22525,6 +22613,10 @@
   },
   {
     "text": "This row has a validation issue.",
+    "valid": true
+  },
+  {
+    "text": "This résumé could not be used — choose it again",
     "valid": true
   },
   {
@@ -23288,11 +23380,19 @@
     "valid": true
   },
   {
+    "text": "Upload your résumé as a PDF (up to 5 MB) to apply to this drive.",
+    "valid": true
+  },
+  {
     "text": "Uploaded",
     "valid": true
   },
   {
     "text": "Uploaded {date}",
+    "valid": true
+  },
+  {
+    "text": "Uploading PDF…",
     "valid": true
   },
   {
@@ -30856,6 +30956,10 @@
     "valid": true
   },
   {
+    "text": "आवेदन भेजा गया",
+    "valid": true
+  },
+  {
     "text": "आवेदन वापस लिया गया",
     "valid": true
   },
@@ -31104,6 +31208,10 @@
     "valid": true
   },
   {
+    "text": "इस ऑफ़र पत्र का उपयोग नहीं किया जा सका — इसे फिर से चुनें",
+    "valid": true
+  },
+  {
     "text": "इस ऑर्डर की धनवापसी अब नहीं हो सकती। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -31241,6 +31349,10 @@
   },
   {
     "text": "इस डिवाइस से सब कुछ भेजा जा चुका है।",
+    "valid": true
+  },
+  {
+    "text": "इस ड्राइव के लिए आवेदन करने हेतु अपना रिज़्यूमे PDF (अधिकतम 5 MB) के रूप में अपलोड करें।",
     "valid": true
   },
   {
@@ -31469,6 +31581,10 @@
   },
   {
     "text": "इस रिकॉर्ड प्रकार में यह कुंजी पहले से उपयोग में है।",
+    "valid": true
+  },
+  {
+    "text": "इस रिज़्यूमे का उपयोग नहीं किया जा सका — इसे फिर से चुनें",
     "valid": true
   },
   {
@@ -32252,6 +32368,14 @@
     "valid": true
   },
   {
+    "text": "एक PDF फ़ाइल चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक PDF रिज़्यूमे चुनें",
+    "valid": true
+  },
+  {
     "text": "एक अनिवार्य मान गायब है।",
     "valid": true
   },
@@ -32741,6 +32865,14 @@
   },
   {
     "text": "ऑफ़र दें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र पत्र (PDF)",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र पत्र खोलें",
     "valid": true
   },
   {
@@ -34021,6 +34153,10 @@
   },
   {
     "text": "केवल PDF, JPEG या PNG फ़ाइलें स्वीकार की जाती हैं",
+    "valid": true
+  },
+  {
+    "text": "केवल PDF, अधिकतम 5 MB।",
     "valid": true
   },
   {
@@ -41584,6 +41720,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल 5 MB या उससे छोटी होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल अपलोड करें",
     "valid": true
   },
@@ -44881,6 +45021,14 @@
   },
   {
     "text": "रिक्त स्थान हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "रिज़्यूमे (PDF)",
+    "valid": true
+  },
+  {
+    "text": "रिज़्यूमे खोलें",
     "valid": true
   },
   {
@@ -53244,6 +53392,10 @@
     "valid": true
   },
   {
+    "text": "இந்த சுயவிவரத்தைப் பயன்படுத்த முடியவில்லை — மீண்டும் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "இந்த சேர்க்கை விசாரணை தொடர்பாக {institution} என்னைத் தொடர்புகொள்ள சம்மதிக்கிறேன்.",
     "valid": true
   },
@@ -53444,6 +53596,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முகாமிற்கு விண்ணப்பிக்க உங்கள் சுயவிவரத்தை PDF (அதிகபட்சம் 5 MB) வடிவில் பதிவேற்றவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த முகாமை மூடினால் புதிய விண்ணப்பங்கள் நிறுத்தப்படும். சுற்று முடிவுகளையும் வாய்ப்புகளையும் தொடர்ந்து பதிவு செய்யலாம்.",
     "valid": true
   },
@@ -53625,6 +53781,10 @@
   },
   {
     "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு ஏற்கனவே மாறிவிட்டது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வேலைவாய்ப்பு கடிதத்தைப் பயன்படுத்த முடியவில்லை — மீண்டும் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -59800,6 +59960,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பு 5 MB அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "கோப்பு ஆதாரம்",
     "valid": true
   },
@@ -60788,11 +60952,19 @@
     "valid": true
   },
   {
+    "text": "சுயவிவரத்தைத் திற",
+    "valid": true
+  },
+  {
     "text": "சுயவிவரப் பரிசீலனைப் பரிந்துரைகள்",
     "valid": true
   },
   {
     "text": "சுயவிவரம்",
+    "valid": true
+  },
+  {
+    "text": "சுயவிவரம் (PDF)",
     "valid": true
   },
   {
@@ -72624,6 +72796,10 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பம் அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பம் குறித்த முடிவை உறுதிப்படுத்தவும்.",
     "valid": true
   },
@@ -72653,6 +72829,10 @@
   },
   {
     "text": "விண்ணப்பம் நிராகரிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பி",
     "valid": true
   },
   {
@@ -73372,11 +73552,23 @@
     "valid": true
   },
   {
+    "text": "வேலைவாய்ப்பு கடிதத்தைத் திற",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு கடிதம் (PDF)",
+    "valid": true
+  },
+  {
     "text": "வேலைவாய்ப்பு தரவைப் பார்க்க இணைக்கவும்",
     "valid": true
   },
   {
     "text": "வேலைவாய்ப்பு மற்றும் தொழில்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு முகாமிற்கு விண்ணப்பி",
     "valid": true
   },
   {
