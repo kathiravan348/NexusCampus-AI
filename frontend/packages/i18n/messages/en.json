@@ -29263,6 +29263,498 @@
     "message": "level",
     "description": "Unit label for level in multi-stage fitness tests."
   },
+  "m65.learner.fallback": {
+    "message": "Learner",
+    "description": "Fallback label for a learner when learner directory names are not available in M65 forms."
+  },
+  "m65.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown next to online-only M65 write buttons when the device is offline."
+  },
+  "m65.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error message when an M65 write fails with HTTP 409 conflict."
+  },
+  "m65.action.forbidden": {
+    "message": "No access",
+    "description": "Error message when an M65 write fails with HTTP 403 forbidden."
+  },
+  "m65.action.notFound": {
+    "message": "Not found",
+    "description": "Error message when an M65 write fails with HTTP 404 not found."
+  },
+  "m65.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Error message when an M65 write fails validation (HTTP 400 or 422)."
+  },
+  "m65.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Generic fallback error message when an M65 write fails unexpectedly."
+  },
+  "m65.action.saving": {
+    "message": "Saving…",
+    "description": "Submit button label while an M65 write request is in progress."
+  },
+  "m65.team.add.open": {
+    "message": "Add team",
+    "description": "Button label on the Teams tab to open the add sports team dialog."
+  },
+  "m65.team.add.title": {
+    "message": "Add sports team",
+    "description": "Modal title for adding a new sports team."
+  },
+  "m65.team.add.description": {
+    "message": "Create a team and assign at least one active coach.",
+    "description": "Modal description for adding a new sports team."
+  },
+  "m65.team.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a team card to open the edit team dialog."
+  },
+  "m65.team.edit.title": {
+    "message": "Edit sports team",
+    "description": "Modal title for editing an existing sports team."
+  },
+  "m65.team.edit.description": {
+    "message": "Update team details, coaches or active status.",
+    "description": "Modal description for editing an existing sports team."
+  },
+  "m65.team.field.sport": {
+    "message": "Sport",
+    "description": "Field label for the sport name in the team form."
+  },
+  "m65.team.field.name": {
+    "message": "Team name",
+    "description": "Field label for the team name in the team form."
+  },
+  "m65.team.field.ageGroup": {
+    "message": "Age group (optional)",
+    "description": "Field label for the optional age group in the team form."
+  },
+  "m65.team.field.gender": {
+    "message": "Gender",
+    "description": "Field label for the team gender category in the team form."
+  },
+  "m65.team.field.coaches": {
+    "message": "Coaches",
+    "description": "Section label for selecting active staff coaches in the team form."
+  },
+  "m65.team.field.coachIndex": {
+    "message": "Coach {index}",
+    "description": "Select label for an individual coach slot in the team form."
+  },
+  "m65.team.field.addCoach": {
+    "message": "Add coach",
+    "description": "Button label to add another coach slot to a team (up to 4)."
+  },
+  "m65.team.field.removeCoach": {
+    "message": "Remove",
+    "description": "Button label to remove a coach slot in the team form."
+  },
+  "m65.team.field.active": {
+    "message": "Active",
+    "description": "Switch label controlling whether a sports team is active."
+  },
+  "m65.team.save": {
+    "message": "Save team",
+    "description": "Submit button label in the add or edit sports team dialog."
+  },
+  "m65.team.added": {
+    "message": "Team added",
+    "description": "Status notice shown after a new sports team is created."
+  },
+  "m65.team.updated": {
+    "message": "Team updated",
+    "description": "Status notice shown after an existing sports team is updated."
+  },
+  "m65.team.error.sport": {
+    "message": "Enter a sport (up to 40 characters)",
+    "description": "Validation error when the sport name is empty or too long."
+  },
+  "m65.team.error.name": {
+    "message": "Enter a team name",
+    "description": "Validation error when the team name is missing."
+  },
+  "m65.team.error.coaches": {
+    "message": "Choose between 1 and 4 different active coaches",
+    "description": "Validation error when coach selection is empty or has duplicates."
+  },
+  "m65.squad.open": {
+    "message": "Set squad",
+    "description": "Button label on a team card to open the set squad dialog."
+  },
+  "m65.squad.title": {
+    "message": "Set squad",
+    "description": "Modal title for setting a sports team's squad."
+  },
+  "m65.squad.description": {
+    "message": "Choose squad learners, optional positions and at most one captain.",
+    "description": "Modal description for setting a sports team's squad."
+  },
+  "m65.squad.addMember": {
+    "message": "Add learner",
+    "description": "Button label to add a learner row in the set squad dialog."
+  },
+  "m65.squad.removeMember": {
+    "message": "Remove",
+    "description": "Button label to remove a learner row in the set squad dialog."
+  },
+  "m65.squad.learnerIndex": {
+    "message": "Learner {index}",
+    "description": "Select label for a learner row in the set squad dialog."
+  },
+  "m65.squad.positionIndex": {
+    "message": "Position {index} (optional)",
+    "description": "Input label for a squad member's optional playing position."
+  },
+  "m65.squad.captainIndex": {
+    "message": "Captain {index}",
+    "description": "Switch label marking a squad member row as captain."
+  },
+  "m65.squad.save": {
+    "message": "Save squad",
+    "description": "Submit button label in the set squad dialog."
+  },
+  "m65.squad.updated": {
+    "message": "Squad updated",
+    "description": "Status notice shown after a team's squad is saved."
+  },
+  "m65.squad.error.duplicateLearner": {
+    "message": "Each learner can appear only once in a squad",
+    "description": "Validation error when the same learner is picked twice in a squad."
+  },
+  "m65.squad.error.oneCaptain": {
+    "message": "A team can have only one captain",
+    "description": "Validation error when more than one squad member is marked as captain."
+  },
+  "m65.squad.error.noLearners": {
+    "message": "No learners are available to assign",
+    "description": "Message shown in the set squad dialog when no learners are loaded."
+  },
+  "m65.fixture.add.open": {
+    "message": "Add fixture",
+    "description": "Button label on the Fixtures tab to open the add fixture dialog."
+  },
+  "m65.fixture.add.title": {
+    "message": "Add fixture",
+    "description": "Modal title for scheduling a new sports fixture."
+  },
+  "m65.fixture.add.description": {
+    "message": "Schedule a match for an active team.",
+    "description": "Modal description for scheduling a new sports fixture."
+  },
+  "m65.fixture.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a scheduled or postponed fixture card to open the edit dialog."
+  },
+  "m65.fixture.edit.title": {
+    "message": "Edit fixture",
+    "description": "Modal title for editing a scheduled or postponed fixture."
+  },
+  "m65.fixture.edit.description": {
+    "message": "Update start time, venue or status.",
+    "description": "Modal description for editing a scheduled or postponed fixture."
+  },
+  "m65.fixture.field.team": {
+    "message": "Team",
+    "description": "Select label for choosing the team in the add fixture form."
+  },
+  "m65.fixture.field.opponentKind": {
+    "message": "Opponent type",
+    "description": "Select label for choosing school, house or club opponent."
+  },
+  "m65.fixture.field.house": {
+    "message": "House",
+    "description": "Select label for choosing an opponent house when opponent type is house."
+  },
+  "m65.fixture.field.opponentName": {
+    "message": "Opponent name",
+    "description": "Input label for the opponent name in the add fixture form."
+  },
+  "m65.fixture.field.startsAt": {
+    "message": "Start date and time",
+    "description": "Date-time input label for when a fixture starts."
+  },
+  "m65.fixture.field.venue": {
+    "message": "Venue",
+    "description": "Input label for the fixture venue."
+  },
+  "m65.fixture.field.homeAway": {
+    "message": "Home or away",
+    "description": "Select label for home, away or neutral fixture location."
+  },
+  "m65.fixture.field.status": {
+    "message": "Status",
+    "description": "Select label for fixture status in the edit fixture dialog."
+  },
+  "m65.fixture.cancelConfirmPrompt": {
+    "message": "Cancel this fixture? Cancelled fixtures cannot be edited or scored.",
+    "description": "Confirmation prompt shown in the edit fixture dialog when changing status to cancelled."
+  },
+  "m65.fixture.cancelConfirmButton": {
+    "message": "Confirm cancellation",
+    "description": "Submit button label confirming cancellation of a fixture."
+  },
+  "m65.fixture.save": {
+    "message": "Save fixture",
+    "description": "Submit button label in the add or edit fixture dialog."
+  },
+  "m65.fixture.added": {
+    "message": "Fixture added",
+    "description": "Status notice shown after a new fixture is scheduled."
+  },
+  "m65.fixture.updated": {
+    "message": "Fixture updated",
+    "description": "Status notice shown after a fixture is updated."
+  },
+  "m65.fixture.error.team": {
+    "message": "Choose an active team",
+    "description": "Validation error when no active team is selected for a fixture."
+  },
+  "m65.fixture.error.house": {
+    "message": "Choose a house",
+    "description": "Validation error when opponent type is house but no house is selected."
+  },
+  "m65.fixture.error.opponentName": {
+    "message": "Enter an opponent name",
+    "description": "Validation error when the opponent name is empty."
+  },
+  "m65.fixture.error.startsAt": {
+    "message": "Enter a valid start date and time",
+    "description": "Validation error when the fixture start date and time is invalid."
+  },
+  "m65.fixture.error.venue": {
+    "message": "Enter a venue",
+    "description": "Validation error when the fixture venue is empty."
+  },
+  "m65.result.open": {
+    "message": "Record result",
+    "description": "Button label on a scheduled fixture card to open the record result dialog."
+  },
+  "m65.result.title": {
+    "message": "Record result",
+    "description": "Modal title for recording a scheduled fixture's final score."
+  },
+  "m65.result.description": {
+    "message": "Enter the final scores. The server computes the match outcome.",
+    "description": "Modal description for recording a fixture result."
+  },
+  "m65.result.ourScore": {
+    "message": "Our score",
+    "description": "Number input label for our team's final score."
+  },
+  "m65.result.theirScore": {
+    "message": "Opponent score",
+    "description": "Number input label for the opponent's final score."
+  },
+  "m65.result.save": {
+    "message": "Save result",
+    "description": "Submit button label in the record result dialog."
+  },
+  "m65.result.saved": {
+    "message": "Result recorded",
+    "description": "Status notice shown after a fixture result is recorded (contains no scores or names)."
+  },
+  "m65.result.error.score": {
+    "message": "Enter a whole number from 0 to 999",
+    "description": "Validation error when a fixture score is negative, decimal or out of range."
+  },
+  "m65.contribution.add.open": {
+    "message": "Add contribution",
+    "description": "Button label on a played fixture card to open the add match contribution dialog."
+  },
+  "m65.contribution.add.title": {
+    "message": "Add match contribution",
+    "description": "Modal title for recording a learner's contribution in a played fixture."
+  },
+  "m65.contribution.add.description": {
+    "message": "Record a contribution for a learner in the team squad. Entries cannot be edited or deleted.",
+    "description": "Modal description for adding an append-only match contribution."
+  },
+  "m65.contribution.field.learner": {
+    "message": "Learner",
+    "description": "Select label for choosing a squad learner in the contribution dialog."
+  },
+  "m65.contribution.field.kind": {
+    "message": "Contribution type",
+    "description": "Select label for the contribution kind enum."
+  },
+  "m65.contribution.field.value": {
+    "message": "Count or value",
+    "description": "Number input label for the contribution count (1 to 500)."
+  },
+  "m65.contribution.field.minute": {
+    "message": "Minute (optional)",
+    "description": "Optional number input label for the match minute (0 to 200)."
+  },
+  "m65.contribution.save": {
+    "message": "Save contribution",
+    "description": "Submit button label in the add contribution dialog."
+  },
+  "m65.contribution.added": {
+    "message": "Contribution recorded",
+    "description": "Status notice shown after a match contribution is saved (contains no learner name or value)."
+  },
+  "m65.contribution.conflict": {
+    "message": "Not possible for this fixture or learner",
+    "description": "HTTP 409 error message when a contribution cannot be recorded for the fixture or learner."
+  },
+  "m65.contribution.noSquad": {
+    "message": "Add learners to this team's squad first.",
+    "description": "Message shown in the contribution dialog when the team has no squad members."
+  },
+  "m65.contribution.error.value": {
+    "message": "Enter a whole number from 1 to 500",
+    "description": "Validation error when the contribution value is out of range."
+  },
+  "m65.contribution.error.minute": {
+    "message": "Enter a whole number from 0 to 200",
+    "description": "Validation error when the contribution minute is out of range."
+  },
+  "m65.training.session.open": {
+    "message": "Add session",
+    "description": "Button label on the Training tab to open the add training session dialog."
+  },
+  "m65.training.session.title": {
+    "message": "Add training session",
+    "description": "Modal title for scheduling a new training session."
+  },
+  "m65.training.session.description": {
+    "message": "Schedule a training session for a team.",
+    "description": "Modal description for scheduling a new training session."
+  },
+  "m65.training.session.team": {
+    "message": "Team",
+    "description": "Select label for the team in the add training session dialog."
+  },
+  "m65.training.session.startsAt": {
+    "message": "Start date and time",
+    "description": "Date-time input label for when a training session starts."
+  },
+  "m65.training.session.duration": {
+    "message": "Duration (minutes)",
+    "description": "Number input label for training session duration in minutes (15 to 300)."
+  },
+  "m65.training.session.focus": {
+    "message": "Session focus",
+    "description": "Input label for the focus of a training session."
+  },
+  "m65.training.session.save": {
+    "message": "Save session",
+    "description": "Submit button label in the add training session dialog."
+  },
+  "m65.training.session.added": {
+    "message": "Training session added",
+    "description": "Status notice shown after a new training session is created."
+  },
+  "m65.training.session.error.duration": {
+    "message": "Enter a duration from 15 to 300 minutes",
+    "description": "Validation error when training session duration is out of range."
+  },
+  "m65.training.session.error.focus": {
+    "message": "Enter the session focus",
+    "description": "Validation error when training session focus is empty."
+  },
+  "m65.attendance.open": {
+    "message": "Record attendance",
+    "description": "Button label on a training session card to open the pitch-side attendance modal."
+  },
+  "m65.attendance.title": {
+    "message": "Record training attendance",
+    "description": "Modal title for recording pitch-side training attendance."
+  },
+  "m65.attendance.description": {
+    "message": "Works offline. Marks are never edited or deleted — a newer mark wins.",
+    "description": "Modal description explaining offline append-only training attendance."
+  },
+  "m65.attendance.learner": {
+    "message": "Learner",
+    "description": "Select label for choosing a squad learner in the training attendance modal."
+  },
+  "m65.attendance.status": {
+    "message": "Status",
+    "description": "Select label for choosing attendance status in the training attendance modal."
+  },
+  "m65.attendance.submit": {
+    "message": "Save attendance",
+    "description": "Submit button label in the training attendance modal."
+  },
+  "m65.attendance.recorded": {
+    "message": "Attendance recorded",
+    "description": "Status notice shown when training attendance is saved online (no learner name)."
+  },
+  "m65.attendance.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice shown when training attendance is queued offline on this device (no learner name)."
+  },
+  "m65.attendance.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Message shown when pitch-side attendance is disabled because this device has no device id."
+  },
+  "m65.attendance.noSquad": {
+    "message": "No squad members on this team yet.",
+    "description": "Message shown in the training attendance modal when the session's team has no squad members."
+  },
+  "m65.fitness.add.open": {
+    "message": "New fitness entry",
+    "description": "Button label on the restricted Fitness tab to open the new fitness entry dialog."
+  },
+  "m65.fitness.add.title": {
+    "message": "New fitness entry",
+    "description": "Modal title for recording a restricted fitness test entry."
+  },
+  "m65.fitness.add.description": {
+    "message": "Restricted health-like record. Entries cannot be edited or deleted.",
+    "description": "Modal description for recording a restricted fitness entry."
+  },
+  "m65.fitness.field.learner": {
+    "message": "Learner",
+    "description": "Select label for choosing a learner in the fitness entry dialog."
+  },
+  "m65.fitness.field.testName": {
+    "message": "Test name",
+    "description": "Input label for the fitness test name."
+  },
+  "m65.fitness.field.value": {
+    "message": "Value",
+    "description": "Number input label for the fitness test measurement value."
+  },
+  "m65.fitness.field.unit": {
+    "message": "Unit",
+    "description": "Select label for the fitness test measurement unit."
+  },
+  "m65.fitness.field.testedOn": {
+    "message": "Tested on",
+    "description": "Date input label for when the fitness test was conducted."
+  },
+  "m65.fitness.field.notes": {
+    "message": "Note (optional)",
+    "description": "Textarea label for an optional note on a fitness entry."
+  },
+  "m65.fitness.save": {
+    "message": "Save fitness entry",
+    "description": "Submit button label in the new fitness entry dialog."
+  },
+  "m65.fitness.added": {
+    "message": "Fitness entry saved",
+    "description": "Status notice shown after a fitness entry is saved (contains no learner name, value or note)."
+  },
+  "m65.fitness.error.learner": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for a fitness entry."
+  },
+  "m65.fitness.error.testName": {
+    "message": "Enter a test name (up to 60 characters)",
+    "description": "Validation error when the fitness test name is empty or too long."
+  },
+  "m65.fitness.error.value": {
+    "message": "Enter a number of 0 or more",
+    "description": "Validation error when the fitness value is missing or negative."
+  },
+  "m65.fitness.error.testedOnFuture": {
+    "message": "Tested date cannot be in the future",
+    "description": "Validation error when the fitness tested-on date is after today."
+  },
   "m66.permission.tripsRead": {
     "message": "View trips",
     "description": "Permission description: View trips, versions and itineraries."

@@ -4,16 +4,25 @@ import {
   type FixtureOutcome,
   type FixtureStatus,
   type House,
-  type MatchContribution,
+  type SportTeam,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useHouses, useMatchContributions, useSportFixtures, useSportTeams } from "@nexus/services";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import { useHouses, useSportFixtures, useSportTeams } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { usePatientName } from "../m61/usePatientName";
+import { FixtureContributionsList } from "./ContributionDialog";
+import { FixtureActions } from "./FixtureActions";
+import { AddFixtureDialog } from "./FixtureDialogs";
 import { card } from "./TeamsTab";
 
 const HousesContext = createContext<ReadonlyMap<string, House>>(new Map());
@@ -60,11 +69,14 @@ export function FixturesTab({
 
 function FixturesContent({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
+  const houses = useContext(HousesContext);
   const [teamId, setTeamId] = useState("");
   const [status, setStatus] = useState<FixtureStatus | "">("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [openFixtureId, setOpenFixtureId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const teams = useSportTeams(canManage ? {} : { active: true });
   const fixtures = useSportFixtures({
@@ -102,7 +114,28 @@ function FixturesContent({ canManage }: { readonly canManage: boolean }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m65.tab.fixtures")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m65.tab.fixtures")}</h2>
+        {canManage && (
+          <div className="flex flex-wrap items-center gap-2">
+            <AddFixtureDialog
+              teams={teams.data?.items ?? []}
+              houses={[...houses.values()]}
+              onNotice={setNotice}
+            />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m65.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -150,8 +183,10 @@ function FixturesContent({ canManage }: { readonly canManage: boolean }) {
                 key={fixture.id}
                 fixture={fixture}
                 teamName={teamById.get(fixture.teamId) ?? t("m65.common.unknownTeam")}
+                teams={teams.data?.items ?? []}
                 open={open}
                 onToggle={() => setOpenFixtureId(open ? null : fixture.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -164,13 +199,17 @@ function FixturesContent({ canManage }: { readonly canManage: boolean }) {
 function FixtureCard({
   fixture,
   teamName,
+  teams,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly fixture: Fixture;
   readonly teamName: string;
+  readonly teams: readonly SportTeam[];
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -229,68 +268,23 @@ function FixtureCard({
             )}
           </div>
         </div>
-        {played && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            aria-expanded={open}
-            onClick={onToggle}
-          >
-            {t(open ? "m65.fixture.hideContributions" : "m65.fixture.showContributions")}
-          </Button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <FixtureActions fixture={fixture} teams={teams} onNotice={onNotice} />
+          {played && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="min-h-11"
+              aria-expanded={open}
+              onClick={onToggle}
+            >
+              {t(open ? "m65.fixture.hideContributions" : "m65.fixture.showContributions")}
+            </Button>
+          )}
+        </div>
       </div>
       {played && open && <FixtureContributionsList fixtureId={fixture.id} />}
-    </li>
-  );
-}
-
-function FixtureContributionsList({ fixtureId }: { readonly fixtureId: string }) {
-  const t = useText();
-  const contributions = useMatchContributions({ fixtureId });
-
-  return (
-    <div className="space-y-2 border-t border-border-default pt-2">
-      <h4 className="text-body-sm font-medium text-text-primary">
-        {t("m65.fixture.contributionsHeading")}
-      </h4>
-      {!contributions.data ? (
-        <TimeQueryState query={contributions} />
-      ) : contributions.data.items.length === 0 ? (
-        <EmptyState title={t("common.empty")} />
-      ) : (
-        <ul aria-label={t("m65.fixture.contributionsHeading")} className="space-y-2">
-          {contributions.data.items.map((item) => (
-            <ContributionRow key={item.id} item={item} />
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function ContributionRow({ item }: { readonly item: MatchContribution }) {
-  const t = useText();
-  const learnerName = usePatientName("learner", item.learnerId);
-
-  return (
-    <li className="min-w-0 rounded-md border border-border-default p-2.5 text-body-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-text-primary">{learnerName}</span>
-          <Badge tone="info">{t(`m65.contribution.kind.${camel(item.kind)}`)}</Badge>
-          <span className="text-text-secondary">
-            {t("m65.contribution.value", { value: item.value })}
-          </span>
-        </div>
-        <span className="text-text-secondary">
-          {item.minute === null
-            ? t("m65.common.none")
-            : t("m65.contribution.minute", { minute: item.minute })}
-        </span>
-      </div>
     </li>
   );
 }

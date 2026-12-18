@@ -284,7 +284,19 @@
     "valid": true
   },
   {
+    "text": "0 या अधिक की संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "0 से 200 के बीच पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "0 से 5000 तक एक पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "0 से 999 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
   {
@@ -296,11 +308,23 @@
     "valid": true
   },
   {
+    "text": "0 அல்லது அதற்கு மேற்பட்ட எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 200 வரை முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "0 முதல் 5000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
     "text": "0 முதல் 600 வரையிலான முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 999 வரை முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -364,6 +388,10 @@
     "valid": true
   },
   {
+    "text": "1 से 4 अलग-अलग सक्रिय कोच चुनें",
+    "valid": true
+  },
+  {
     "text": "1 से 40 वर्णों की रिपोर्टिंग अवधि दर्ज करें।",
     "valid": true
   },
@@ -373,6 +401,10 @@
   },
   {
     "text": "1 से 500 के बीच की पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "1 से 500 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
   {
@@ -432,6 +464,10 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 4 வெவ்வேறு செயலில் உள்ள பயிற்சியாளர்களைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 40 எழுத்துகள் கொண்ட அறிக்கைக் காலத்தை உள்ளிடவும்.",
     "valid": true
   },
@@ -445,6 +481,10 @@
   },
   {
     "text": "1 முதல் 500 எழுத்துகள் கொண்ட ஆதாரச் சுருக்கத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 500 வரை முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -469,6 +509,14 @@
   },
   {
     "text": "120 எழுத்துகளுக்குள் ஒரு பெயரை உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "15 से 300 मिनट के बीच अवधि दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "15 முதல் 300 நிமிடங்களுக்குள் கால அளவை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -609,6 +657,10 @@
   },
   {
     "text": "A selected teacher is already scheduled at this day and time.",
+    "valid": true
+  },
+  {
+    "text": "A team can have only one captain",
     "valid": true
   },
   {
@@ -1656,7 +1708,15 @@
     "valid": true
   },
   {
+    "text": "Add coach",
+    "valid": true
+  },
+  {
     "text": "Add comment",
+    "valid": true
+  },
+  {
+    "text": "Add contribution",
     "valid": true
   },
   {
@@ -1688,6 +1748,10 @@
     "valid": true
   },
   {
+    "text": "Add fixture",
+    "valid": true
+  },
+  {
     "text": "Add gate restriction",
     "valid": true
   },
@@ -1716,11 +1780,23 @@
     "valid": true
   },
   {
+    "text": "Add learner",
+    "valid": true
+  },
+  {
+    "text": "Add learners to this team's squad first.",
+    "valid": true
+  },
+  {
     "text": "Add ledger entry",
     "valid": true
   },
   {
     "text": "Add line",
+    "valid": true
+  },
+  {
+    "text": "Add match contribution",
     "valid": true
   },
   {
@@ -1784,6 +1860,10 @@
     "valid": true
   },
   {
+    "text": "Add sports team",
+    "valid": true
+  },
+  {
     "text": "Add stop",
     "valid": true
   },
@@ -1792,11 +1872,19 @@
     "valid": true
   },
   {
+    "text": "Add team",
+    "valid": true
+  },
+  {
     "text": "Add team member",
     "valid": true
   },
   {
     "text": "Add timetable slot",
+    "valid": true
+  },
+  {
+    "text": "Add training session",
     "valid": true
   },
   {
@@ -1905,6 +1993,10 @@
   },
   {
     "text": "Age eligibility",
+    "valid": true
+  },
+  {
+    "text": "Age group (optional)",
     "valid": true
   },
   {
@@ -2904,6 +2996,10 @@
     "valid": true
   },
   {
+    "text": "Attendance recorded",
+    "valid": true
+  },
+  {
     "text": "Attendance sessions",
     "valid": true
   },
@@ -3784,6 +3880,10 @@
     "valid": true
   },
   {
+    "text": "Cancel this fixture? Cancelled fixtures cannot be edited or scored.",
+    "valid": true
+  },
+  {
     "text": "Cancel this order?",
     "valid": true
   },
@@ -3865,6 +3965,10 @@
   },
   {
     "text": "Captain",
+    "valid": true
+  },
+  {
+    "text": "Captain {index}",
     "valid": true
   },
   {
@@ -4584,6 +4688,10 @@
     "valid": true
   },
   {
+    "text": "Choose an active team",
+    "valid": true
+  },
+  {
     "text": "Choose an active template, a learner and up to 10 portfolio entries as evidence.",
     "valid": true
   },
@@ -4664,6 +4772,10 @@
     "valid": true
   },
   {
+    "text": "Choose between 1 and 4 different active coaches",
+    "valid": true
+  },
+  {
     "text": "Choose cash, cheque or bank transfer.",
     "valid": true
   },
@@ -4685,6 +4797,10 @@
   },
   {
     "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
+    "text": "Choose squad learners, optional positions and at most one captain.",
     "valid": true
   },
   {
@@ -4956,7 +5072,15 @@
     "valid": true
   },
   {
+    "text": "Coach {index}",
+    "valid": true
+  },
+  {
     "text": "Coach: {name}",
+    "valid": true
+  },
+  {
+    "text": "Coaches",
     "valid": true
   },
   {
@@ -5149,6 +5273,10 @@
   },
   {
     "text": "Confirm booking",
+    "valid": true
+  },
+  {
+    "text": "Confirm cancellation",
     "valid": true
   },
   {
@@ -5377,6 +5505,14 @@
   },
   {
     "text": "Contrast guard",
+    "valid": true
+  },
+  {
+    "text": "Contribution recorded",
+    "valid": true
+  },
+  {
+    "text": "Contribution type",
     "valid": true
   },
   {
@@ -5616,6 +5752,10 @@
     "valid": true
   },
   {
+    "text": "Count or value",
+    "valid": true
+  },
+  {
     "text": "Counted at: {date}",
     "valid": true
   },
@@ -5757,6 +5897,10 @@
   },
   {
     "text": "Create a new club and assign active staff leaders.",
+    "valid": true
+  },
+  {
+    "text": "Create a team and assign at least one active coach.",
     "valid": true
   },
   {
@@ -6936,6 +7080,10 @@
     "valid": true
   },
   {
+    "text": "Each learner can appear only once in a squad",
+    "valid": true
+  },
+  {
     "text": "Earlier",
     "valid": true
   },
@@ -7016,6 +7164,10 @@
     "valid": true
   },
   {
+    "text": "Edit fixture",
+    "valid": true
+  },
+  {
     "text": "Edit forecast portions",
     "valid": true
   },
@@ -7065,6 +7217,10 @@
   },
   {
     "text": "Edit session",
+    "valid": true
+  },
+  {
+    "text": "Edit sports team",
     "valid": true
   },
   {
@@ -7460,6 +7616,10 @@
     "valid": true
   },
   {
+    "text": "Enter a duration from 15 to 300 minutes",
+    "valid": true
+  },
+  {
     "text": "Enter a label of up to 120 characters.",
     "valid": true
   },
@@ -7517,6 +7677,10 @@
   },
   {
     "text": "Enter a note when the counted quantity differs from the expected quantity.",
+    "valid": true
+  },
+  {
+    "text": "Enter a number of 0 or more",
     "valid": true
   },
   {
@@ -7620,6 +7784,10 @@
     "valid": true
   },
   {
+    "text": "Enter a sport (up to 40 characters)",
+    "valid": true
+  },
+  {
     "text": "Enter a staff override reason.",
     "valid": true
   },
@@ -7629,6 +7797,14 @@
   },
   {
     "text": "Enter a summary of 1 to 2,000 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a team name",
+    "valid": true
+  },
+  {
+    "text": "Enter a test name (up to 60 characters)",
     "valid": true
   },
   {
@@ -7756,6 +7932,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid start date and time",
+    "valid": true
+  },
+  {
     "text": "Enter a valid time",
     "valid": true
   },
@@ -7812,7 +7992,15 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from 0 to 200",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from 0 to 5000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 0 to 999",
     "valid": true
   },
   {
@@ -7825,6 +8013,10 @@
   },
   {
     "text": "Enter a whole number from 1 to 50",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 1 to 500",
     "valid": true
   },
   {
@@ -7865,6 +8057,10 @@
   },
   {
     "text": "Enter an item name.",
+    "valid": true
+  },
+  {
+    "text": "Enter an opponent name",
     "valid": true
   },
   {
@@ -7948,6 +8144,10 @@
     "valid": true
   },
   {
+    "text": "Enter the final scores. The server computes the match outcome.",
+    "valid": true
+  },
+  {
     "text": "Enter the guest's name",
     "valid": true
   },
@@ -7997,6 +8197,10 @@
   },
   {
     "text": "Enter the reference number from the payment provider.",
+    "valid": true
+  },
+  {
+    "text": "Enter the session focus",
     "valid": true
   },
   {
@@ -8688,6 +8892,10 @@
     "valid": true
   },
   {
+    "text": "Fitness entry saved",
+    "valid": true
+  },
+  {
     "text": "Fix each failing colour pair below or use a suggestion before saving.",
     "valid": true
   },
@@ -8717,6 +8925,14 @@
   },
   {
     "text": "Fixed-term",
+    "valid": true
+  },
+  {
+    "text": "Fixture added",
+    "valid": true
+  },
+  {
+    "text": "Fixture updated",
     "valid": true
   },
   {
@@ -9553,6 +9769,10 @@
   },
   {
     "text": "Home address",
+    "valid": true
+  },
+  {
+    "text": "Home or away",
     "valid": true
   },
   {
@@ -10569,6 +10789,10 @@
   },
   {
     "text": "Learner without a roll number",
+    "valid": true
+  },
+  {
+    "text": "Learner {index}",
     "valid": true
   },
   {
@@ -11848,6 +12072,10 @@
     "valid": true
   },
   {
+    "text": "Minute (optional)",
+    "valid": true
+  },
+  {
     "text": "Minutes",
     "valid": true
   },
@@ -12225,6 +12453,10 @@
   },
   {
     "text": "New diary entry",
+    "valid": true
+  },
+  {
+    "text": "New fitness entry",
     "valid": true
   },
   {
@@ -13036,6 +13268,10 @@
     "valid": true
   },
   {
+    "text": "No learners are available to assign",
+    "valid": true
+  },
+  {
     "text": "No learners match",
     "valid": true
   },
@@ -13492,6 +13728,10 @@
     "valid": true
   },
   {
+    "text": "No squad members on this team yet.",
+    "valid": true
+  },
+  {
     "text": "No squad members yet",
     "valid": true
   },
@@ -13789,6 +14029,10 @@
   },
   {
     "text": "Not permitted",
+    "valid": true
+  },
+  {
+    "text": "Not possible for this fixture or learner",
     "valid": true
   },
   {
@@ -14380,6 +14624,18 @@
     "valid": true
   },
   {
+    "text": "Opponent name",
+    "valid": true
+  },
+  {
+    "text": "Opponent score",
+    "valid": true
+  },
+  {
+    "text": "Opponent type",
+    "valid": true
+  },
+  {
     "text": "Option key",
     "valid": true
   },
@@ -14485,6 +14741,10 @@
   },
   {
     "text": "Other voices",
+    "valid": true
+  },
+  {
+    "text": "Our score",
     "valid": true
   },
   {
@@ -15412,6 +15672,10 @@
     "valid": true
   },
   {
+    "text": "Position {index} (optional)",
+    "valid": true
+  },
+  {
     "text": "Position {position}",
     "valid": true
   },
@@ -16300,6 +16564,10 @@
     "valid": true
   },
   {
+    "text": "Record a contribution for a learner in the team squad. Entries cannot be edited or deleted.",
+    "valid": true
+  },
+  {
     "text": "Record a counselling session. Notes stay restricted.",
     "valid": true
   },
@@ -16377,6 +16645,10 @@
   },
   {
     "text": "Record at gate",
+    "valid": true
+  },
+  {
+    "text": "Record attendance",
     "valid": true
   },
   {
@@ -16496,6 +16768,10 @@
     "valid": true
   },
   {
+    "text": "Record result",
+    "valid": true
+  },
+  {
     "text": "Record sale",
     "valid": true
   },
@@ -16549,6 +16825,10 @@
   },
   {
     "text": "Record till sale or return",
+    "valid": true
+  },
+  {
+    "text": "Record training attendance",
     "valid": true
   },
   {
@@ -17236,6 +17516,10 @@
     "valid": true
   },
   {
+    "text": "Restricted health-like record. Entries cannot be edited or deleted.",
+    "valid": true
+  },
+  {
     "text": "Restricted wellbeing data — every view is recorded",
     "valid": true
   },
@@ -17269,6 +17553,10 @@
   },
   {
     "text": "Result pending",
+    "valid": true
+  },
+  {
+    "text": "Result recorded",
     "valid": true
   },
   {
@@ -17980,6 +18268,10 @@
     "valid": true
   },
   {
+    "text": "Save attendance",
+    "valid": true
+  },
+  {
     "text": "Save block",
     "valid": true
   },
@@ -17989,6 +18281,10 @@
   },
   {
     "text": "Save club",
+    "valid": true
+  },
+  {
+    "text": "Save contribution",
     "valid": true
   },
   {
@@ -18013,6 +18309,14 @@
   },
   {
     "text": "Save event",
+    "valid": true
+  },
+  {
+    "text": "Save fitness entry",
+    "valid": true
+  },
+  {
+    "text": "Save fixture",
     "valid": true
   },
   {
@@ -18048,6 +18352,10 @@
     "valid": true
   },
   {
+    "text": "Save result",
+    "valid": true
+  },
+  {
     "text": "Save review",
     "valid": true
   },
@@ -18072,11 +18380,19 @@
     "valid": true
   },
   {
+    "text": "Save squad",
+    "valid": true
+  },
+  {
     "text": "Save subscription",
     "valid": true
   },
   {
     "text": "Save tap",
+    "valid": true
+  },
+  {
+    "text": "Save team",
     "valid": true
   },
   {
@@ -18148,11 +18464,19 @@
     "valid": true
   },
   {
+    "text": "Schedule a match for an active team.",
+    "valid": true
+  },
+  {
     "text": "Schedule a session",
     "valid": true
   },
   {
     "text": "Schedule a subject offering into the weekly timetable. Room, teacher and class clashes are checked automatically.",
+    "valid": true
+  },
+  {
+    "text": "Schedule a training session for a team.",
     "valid": true
   },
   {
@@ -18744,6 +19068,10 @@
     "valid": true
   },
   {
+    "text": "Session focus",
+    "valid": true
+  },
+  {
     "text": "Session in progress",
     "valid": true
   },
@@ -18789,6 +19117,10 @@
   },
   {
     "text": "Set spending limits",
+    "valid": true
+  },
+  {
+    "text": "Set squad",
     "valid": true
   },
   {
@@ -19180,6 +19512,10 @@
     "valid": true
   },
   {
+    "text": "Sport",
+    "valid": true
+  },
+  {
     "text": "Sports",
     "valid": true
   },
@@ -19197,6 +19533,10 @@
   },
   {
     "text": "Squad",
+    "valid": true
+  },
+  {
+    "text": "Squad updated",
     "valid": true
   },
   {
@@ -19337,6 +19677,10 @@
   },
   {
     "text": "Start date",
+    "valid": true
+  },
+  {
+    "text": "Start date and time",
     "valid": true
   },
   {
@@ -20096,11 +20440,23 @@
     "valid": true
   },
   {
+    "text": "Team added",
+    "valid": true
+  },
+  {
     "text": "Team member {number}",
     "valid": true
   },
   {
+    "text": "Team name",
+    "valid": true
+  },
+  {
     "text": "Team role",
+    "valid": true
+  },
+  {
+    "text": "Team updated",
     "valid": true
   },
   {
@@ -20160,6 +20516,10 @@
     "valid": true
   },
   {
+    "text": "Test name",
+    "valid": true
+  },
+  {
     "text": "Test not found",
     "valid": true
   },
@@ -20185,6 +20545,14 @@
   },
   {
     "text": "Test {number}",
+    "valid": true
+  },
+  {
+    "text": "Tested date cannot be in the future",
+    "valid": true
+  },
+  {
+    "text": "Tested on",
     "valid": true
   },
   {
@@ -21148,6 +21516,10 @@
     "valid": true
   },
   {
+    "text": "Training session added",
+    "valid": true
+  },
+  {
     "text": "Transcript",
     "valid": true
   },
@@ -21368,6 +21740,10 @@
     "valid": true
   },
   {
+    "text": "Unit",
+    "valid": true
+  },
+  {
     "text": "Unit price ({currency})",
     "valid": true
   },
@@ -21508,7 +21884,15 @@
     "valid": true
   },
   {
+    "text": "Update start time, venue or status.",
+    "valid": true
+  },
+  {
     "text": "Update status",
+    "valid": true
+  },
+  {
+    "text": "Update team details, coaches or active status.",
     "valid": true
   },
   {
@@ -21789,6 +22173,10 @@
   },
   {
     "text": "Validation issues could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Value",
     "valid": true
   },
   {
@@ -22769,6 +23157,10 @@
   },
   {
     "text": "Works at the same campus",
+    "valid": true
+  },
+  {
+    "text": "Works offline. Marks are never edited or deleted — a newer mark wins.",
     "valid": true
   },
   {
@@ -26232,6 +26624,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम स्कोर दर्ज करें। सर्वर मैच का परिणाम निकालता है।",
+    "valid": true
+  },
+  {
     "text": "अंतिम स्वीकृति दें",
     "valid": true
   },
@@ -28736,6 +29132,10 @@
     "valid": true
   },
   {
+    "text": "आयु वर्ग (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "आयोजित",
     "valid": true
   },
@@ -29060,6 +29460,10 @@
     "valid": true
   },
   {
+    "text": "इकाई",
+    "valid": true
+  },
+  {
     "text": "इकाई मूल्य ({currency})",
     "valid": true
   },
@@ -29241,6 +29645,10 @@
   },
   {
     "text": "इस टिकट के लिए एआई का कोई सुझाव नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस टीम में अभी कोई स्क्वाड सदस्य नहीं है।",
     "valid": true
   },
   {
@@ -29485,6 +29893,10 @@
   },
   {
     "text": "इस मेनू में कोई सक्रिय आइटम नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस मैच या शिक्षार्थी के लिए संभव नहीं है",
     "valid": true
   },
   {
@@ -30144,6 +30556,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति सहेजें",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति स्थिति",
     "valid": true
   },
@@ -30292,6 +30708,14 @@
     "valid": true
   },
   {
+    "text": "एक टीम बनाएँ और कम से कम एक सक्रिय कोच नियुक्त करें।",
+    "valid": true
+  },
+  {
+    "text": "एक टीम में केवल एक कप्तान हो सकता है",
+    "valid": true
+  },
+  {
     "text": "एक धनात्मक रिफ़ंड राशि दर्ज करें।",
     "valid": true
   },
@@ -30405,6 +30829,10 @@
   },
   {
     "text": "एक संस्थान और एक भूमिका चुनें। यह प्रोटोटाइप काल्पनिक डेमो डेटा का उपयोग करता है और इसमें पासवर्ड नहीं चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "एक सक्रिय टीम चुनें",
     "valid": true
   },
   {
@@ -30685,6 +31113,10 @@
   },
   {
     "text": "ऑफ़लाइन",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़लाइन काम करता है। प्रविष्टियाँ कभी संपादित या हटाई नहीं जातीं — नई प्रविष्टि मान्य होती है।",
     "valid": true
   },
   {
@@ -30985,6 +31417,10 @@
   },
   {
     "text": "कप्तान",
+    "valid": true
+  },
+  {
+    "text": "कप्तान {index}",
     "valid": true
   },
   {
@@ -31756,6 +32192,10 @@
     "valid": true
   },
   {
+    "text": "किसी टीम के लिए प्रशिक्षण सत्र निर्धारित करें।",
+    "valid": true
+  },
+  {
     "text": "किसी ने पहले ही इस बंडल की समीक्षा कर दी है। इसे बंद करके सूची देखें।",
     "valid": true
   },
@@ -31781,6 +32221,10 @@
   },
   {
     "text": "किसी शिक्षार्थी के पास इस सत्र के लिए उपयोगी पैक नहीं है",
+    "valid": true
+  },
+  {
+    "text": "किसी सक्रिय टीम के लिए मैच निर्धारित करें।",
     "valid": true
   },
   {
@@ -32540,6 +32984,18 @@
     "valid": true
   },
   {
+    "text": "कोच",
+    "valid": true
+  },
+  {
+    "text": "कोच {index}",
+    "valid": true
+  },
+  {
+    "text": "कोच जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कोच: {names}",
     "valid": true
   },
@@ -32685,6 +33141,10 @@
   },
   {
     "text": "क्या इस मेनू को देखने और प्री-ऑर्डर के लिए उपलब्ध कराएँ?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस मैच को रद्द करें? रद्द किए गए मैच संपादित या स्कोर नहीं किए जा सकते।",
     "valid": true
   },
   {
@@ -33144,6 +33604,18 @@
     "valid": true
   },
   {
+    "text": "खेल टीम जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "खेल टीम संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "खेल दर्ज करें (40 अक्षरों तक)",
+    "valid": true
+  },
+  {
     "text": "खेल देखें",
     "valid": true
   },
@@ -33505,6 +33977,10 @@
   },
   {
     "text": "घर भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "घरेलू या बाहरी",
     "valid": true
   },
   {
@@ -34441,6 +34917,38 @@
   },
   {
     "text": "टीम",
+    "valid": true
+  },
+  {
+    "text": "टीम अपडेट की गई",
+    "valid": true
+  },
+  {
+    "text": "टीम का नाम",
+    "valid": true
+  },
+  {
+    "text": "टीम का नाम दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "टीम का विवरण, कोच या सक्रिय स्थिति अपडेट करें।",
+    "valid": true
+  },
+  {
+    "text": "टीम जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "टीम जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "टीम सहेजें",
+    "valid": true
+  },
+  {
+    "text": "टीम स्क्वाड के किसी शिक्षार्थी का योगदान दर्ज करें। प्रविष्टियाँ संपादित या हटाई नहीं जा सकतीं।",
     "valid": true
   },
   {
@@ -35660,6 +36168,10 @@
     "valid": true
   },
   {
+    "text": "नई फ़िटनेस प्रविष्टि",
+    "valid": true
+  },
+  {
     "text": "नई भाषा",
     "valid": true
   },
@@ -35905,6 +36417,10 @@
   },
   {
     "text": "नियमित",
+    "valid": true
+  },
+  {
+    "text": "नियुक्त करने के लिए कोई शिक्षार्थी उपलब्ध नहीं है",
     "valid": true
   },
   {
@@ -36484,6 +37000,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम दर्ज किया गया",
+    "valid": true
+  },
+  {
     "text": "परिणाम लंबित",
     "valid": true
   },
@@ -36764,6 +37284,22 @@
     "valid": true
   },
   {
+    "text": "परीक्षण का नाम",
+    "valid": true
+  },
+  {
+    "text": "परीक्षण का नाम दर्ज करें (60 अक्षरों तक)",
+    "valid": true
+  },
+  {
+    "text": "परीक्षण तिथि",
+    "valid": true
+  },
+  {
+    "text": "परीक्षण तिथि भविष्य में नहीं हो सकती",
+    "valid": true
+  },
+  {
     "text": "परीक्षण तिथि: {date}",
     "valid": true
   },
@@ -36897,6 +37433,10 @@
   },
   {
     "text": "पहले अभिभावक की स्वीकृति आवश्यक है या निर्णय पहले ही हो चुका है",
+    "valid": true
+  },
+  {
+    "text": "पहले इस टीम के स्क्वाड में शिक्षार्थी जोड़ें।",
     "valid": true
   },
   {
@@ -37936,6 +38476,22 @@
     "valid": true
   },
   {
+    "text": "प्रतिद्वंद्वी का नाम",
+    "valid": true
+  },
+  {
+    "text": "प्रतिद्वंद्वी का नाम दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रतिद्वंद्वी का स्कोर",
+    "valid": true
+  },
+  {
+    "text": "प्रतिद्वंद्वी प्रकार",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंध",
     "valid": true
   },
@@ -37977,6 +38533,10 @@
   },
   {
     "text": "प्रतिबंधित स्वास्थ्य डेटा — हर बार देखने का रिकॉर्ड रखा जाता है",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंधित स्वास्थ्य-समान रिकॉर्ड। प्रविष्टियाँ संपादित या हटाई नहीं जा सकतीं।",
     "valid": true
   },
   {
@@ -38077,6 +38637,10 @@
   },
   {
     "text": "प्रत्येक रुब्रिक मानदंड के लिए एक स्कोर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "प्रत्येक शिक्षार्थी स्क्वाड में केवल एक बार हो सकता है",
     "valid": true
   },
   {
@@ -38432,6 +38996,18 @@
     "valid": true
   },
   {
+    "text": "प्रशिक्षण उपस्थिति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्रशिक्षण सत्र जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "प्रशिक्षण सत्र जोड़ें",
+    "valid": true
+  },
+  {
     "text": "प्रशिक्षु",
     "valid": true
   },
@@ -38752,6 +39328,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभ तिथि और समय",
+    "valid": true
+  },
+  {
     "text": "प्रारंभ तिथि चुनें",
     "valid": true
   },
@@ -38765,6 +39345,10 @@
   },
   {
     "text": "प्रारंभ समय",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ समय, स्थान या स्थिति अपडेट करें।",
     "valid": true
   },
   {
@@ -38985,6 +39569,14 @@
   },
   {
     "text": "फ़िटनेस प्रमाणपत्र समाप्ति: {date}",
+    "valid": true
+  },
+  {
+    "text": "फ़िटनेस प्रविष्टि सहेजी गई",
+    "valid": true
+  },
+  {
+    "text": "फ़िटनेस प्रविष्टि सहेजें",
     "valid": true
   },
   {
@@ -40352,6 +40944,10 @@
     "valid": true
   },
   {
+    "text": "मान",
+    "valid": true
+  },
+  {
     "text": "मान अनुपलब्ध है",
     "valid": true
   },
@@ -40501,6 +41097,10 @@
   },
   {
     "text": "मान्य प्रश्न आईडी दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य प्रारंभ तिथि और समय दर्ज करें",
     "valid": true
   },
   {
@@ -40669,6 +41269,10 @@
   },
   {
     "text": "मिनट",
+    "valid": true
+  },
+  {
+    "text": "मिनट (वैकल्पिक)",
     "valid": true
   },
   {
@@ -41028,7 +41632,31 @@
     "valid": true
   },
   {
+    "text": "मैच अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "मैच कार्यक्रम",
+    "valid": true
+  },
+  {
+    "text": "मैच जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "मैच जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मैच योगदान जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मैच संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "मैच सहेजें",
     "valid": true
   },
   {
@@ -41620,7 +42248,23 @@
     "valid": true
   },
   {
+    "text": "योगदान जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "योगदान दर्ज किया गया",
+    "valid": true
+  },
+  {
     "text": "योगदान दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "योगदान प्रकार",
+    "valid": true
+  },
+  {
+    "text": "योगदान सहेजें",
     "valid": true
   },
   {
@@ -41773,6 +42417,10 @@
   },
   {
     "text": "रद्द किया गया",
+    "valid": true
+  },
+  {
+    "text": "रद्दीकरण की पुष्टि करें",
     "valid": true
   },
   {
@@ -42229,6 +42877,10 @@
   },
   {
     "text": "लिंग",
+    "valid": true
+  },
+  {
+    "text": "लिंग वर्ग",
     "valid": true
   },
   {
@@ -43560,6 +44212,10 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी {index}",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी {roll}",
     "valid": true
   },
@@ -43605,6 +44261,10 @@
   },
   {
     "text": "शिक्षार्थी चुनें।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी जोड़ें",
     "valid": true
   },
   {
@@ -43953,6 +44613,10 @@
   },
   {
     "text": "संख्या और कोड फ़ॉन्ट",
+    "valid": true
+  },
+  {
+    "text": "संख्या या मान",
     "valid": true
   },
   {
@@ -44549,6 +45213,14 @@
   },
   {
     "text": "सत्र का प्रारंभ समय दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "सत्र का विषय",
+    "valid": true
+  },
+  {
+    "text": "सत्र का विषय दर्ज करें",
     "valid": true
   },
   {
@@ -46296,11 +46968,27 @@
     "valid": true
   },
   {
+    "text": "स्क्वाड अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड के शिक्षार्थी, वैकल्पिक स्थिति और अधिकतम एक कप्तान चुनें।",
+    "valid": true
+  },
+  {
     "text": "स्क्वाड छिपाएँ",
     "valid": true
   },
   {
     "text": "स्क्वाड दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड सहेजें",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड सेट करें",
     "valid": true
   },
   {
@@ -46577,6 +47265,10 @@
   },
   {
     "text": "स्थिति {from} से {to} हुई",
+    "valid": true
+  },
+  {
+    "text": "स्थिति {index} (वैकल्पिक)",
     "valid": true
   },
   {
@@ -46917,6 +47609,10 @@
   },
   {
     "text": "हम आपसे कैसे संपर्क करें",
+    "valid": true
+  },
+  {
+    "text": "हमारा स्कोर",
     "valid": true
   },
   {
@@ -47464,6 +48160,18 @@
     "valid": true
   },
   {
+    "text": "அணி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அணி புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அணி விவரங்கள், பயிற்சியாளர்கள் அல்லது செயலில் உள்ள நிலையைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "அணிகள்",
     "valid": true
   },
@@ -47473,6 +48181,26 @@
   },
   {
     "text": "அணிகள், போட்டி அட்டவணை, பயிற்சி அமர்வுகள் மற்றும் உடற்தகுதி பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "அணிக் குழுவில் உள்ள மாணவரின் பங்களிப்பைப் பதிவு செய்யவும். பதிவுகளைத் திருத்தவோ நீக்கவோ முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "அணியின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "அணியின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "அணியைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "அணியைச் சேர்",
     "valid": true
   },
   {
@@ -47948,6 +48676,14 @@
     "valid": true
   },
   {
+    "text": "அமர்வின் நோக்கத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வின் நோக்கம்",
+    "valid": true
+  },
+  {
     "text": "அமர்வு",
     "valid": true
   },
@@ -48017,6 +48753,10 @@
   },
   {
     "text": "அமர்வைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைச் சேர்",
     "valid": true
   },
   {
@@ -48352,6 +49092,10 @@
     "valid": true
   },
   {
+    "text": "அலகு",
+    "valid": true
+  },
+  {
     "text": "அலகு விலை ({currency})",
     "valid": true
   },
@@ -48569,6 +49313,10 @@
   },
   {
     "text": "அவர்கள் பார்க்கக்கூடிய பகுதிகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆஃப்லைனில் செயல்படும். பதிவுகள் ஒருபோதும் திருத்தப்படவோ நீக்கப்படவோ மாட்டாது — புதிய பதிவு செல்லுபடியாகும்.",
     "valid": true
   },
   {
@@ -49489,6 +50237,10 @@
   },
   {
     "text": "இந்த அட்டை சாதாரணமாகப் பயன்படுத்தப்படாமல் இருக்க தொலைந்ததாகக் குறிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அணியில் இன்னும் குழு உறுப்பினர்கள் இல்லை.",
     "valid": true
   },
   {
@@ -50676,6 +51428,14 @@
     "valid": true
   },
   {
+    "text": "இந்தப் போட்டி அல்லது மாணவருக்கு இது சாத்தியமில்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் போட்டியை ரத்து செய்யவா? ரத்து செய்யப்பட்ட போட்டிகளைத் திருத்தவோ மதிப்பெண் பதிவு செய்யவோ முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்திய தேசிய நாட்காட்டி",
     "valid": true
   },
@@ -51388,6 +52148,10 @@
     "valid": true
   },
   {
+    "text": "இறுதி மதிப்பெண்களை உள்ளிடவும். போட்டி முடிவை சேவையகம் கணக்கிடும்.",
+    "valid": true
+  },
+  {
     "text": "இலக்கின் தலைப்பு",
     "valid": true
   },
@@ -51857,6 +52621,14 @@
   },
   {
     "text": "உடற்தகுதி",
+    "valid": true
+  },
+  {
+    "text": "உடற்தகுதி பதிவு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உடற்தகுதி பதிவைச் சேமி",
     "valid": true
   },
   {
@@ -52404,6 +53176,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளூர் அல்லது வெளியூர்",
+    "valid": true
+  },
+  {
     "text": "உள்ளே",
     "valid": true
   },
@@ -52696,6 +53472,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணிக்கை அல்லது மதிப்பு",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கை தேதி",
     "valid": true
   },
@@ -52741,6 +53521,22 @@
   },
   {
     "text": "எண்ணை நாட்டுக் குறியீட்டுடன் உள்ளிடவும், எ.கா. +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "எதிரணி மதிப்பெண்",
+    "valid": true
+  },
+  {
+    "text": "எதிரணி வகை",
+    "valid": true
+  },
+  {
+    "text": "எதிரணியின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "எதிரணியின் பெயர்",
     "valid": true
   },
   {
@@ -53380,6 +54176,18 @@
     "valid": true
   },
   {
+    "text": "ஒரு அணிக்கு பயிற்சி அமர்வைத் திட்டமிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு அணியில் ஒரு கேப்டன் மட்டுமே இருக்க முடியும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு அணியை உருவாக்கி குறைந்தது ஒரு செயலில் உள்ள பயிற்சியாளரை நியமிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு அறையைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -53493,6 +54301,10 @@
   },
   {
     "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவர் குழுவில் ஒருமுறை மட்டுமே இருக்க முடியும்",
     "valid": true
   },
   {
@@ -54033,6 +54845,10 @@
   },
   {
     "text": "கட்டுப்படுத்தப்பட்ட சுகாதாரத் தரவு — ஒவ்வொரு பார்வையும் பதிவுசெய்யப்படும்",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்படுத்தப்பட்ட சுகாதாரம் போன்ற பதிவு. பதிவுகளைத் திருத்தவோ நீக்கவோ முடியாது.",
     "valid": true
   },
   {
@@ -55568,6 +56384,14 @@
     "valid": true
   },
   {
+    "text": "குழு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குழு மாணவர்கள், விருப்பமான நிலைகள் மற்றும் அதிகபட்சம் ஒரு கேப்டனைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குழு, கூட்டத் தலைப்பு, நிகழ்ச்சி நிரல் ஆகியவற்றை உள்ளிடுங்கள். கூட்டம் தொடங்கிய பிறகு 12 மணிநேரத்துக்குள் முடிய வேண்டும்.",
     "valid": true
   },
@@ -55608,11 +56432,19 @@
     "valid": true
   },
   {
+    "text": "குழுவை அமை",
+    "valid": true
+  },
+  {
     "text": "குழுவை மறை",
     "valid": true
   },
   {
     "text": "குழுவைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "குழுவைச் சேமி",
     "valid": true
   },
   {
@@ -55721,6 +56553,10 @@
   },
   {
     "text": "கெடு கடந்தது",
+    "valid": true
+  },
+  {
+    "text": "கேப்டன் {index}",
     "valid": true
   },
   {
@@ -56428,6 +57264,10 @@
     "valid": true
   },
   {
+    "text": "சரியான தொடக்க தேதி மற்றும் நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான நேரத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -56937,6 +57777,14 @@
   },
   {
     "text": "செயலில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள அணிக்கு போட்டியைத் திட்டமிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள அணியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -57596,6 +58444,14 @@
     "valid": true
   },
   {
+    "text": "சோதனை தேதி",
+    "valid": true
+  },
+  {
+    "text": "சோதனை தேதி எதிர்காலத்தில் இருக்க முடியாது",
+    "valid": true
+  },
+  {
     "text": "சோதனை தேதி: {date}",
     "valid": true
   },
@@ -57605,6 +58461,14 @@
   },
   {
     "text": "சோதனைகள்",
+    "valid": true
+  },
+  {
+    "text": "சோதனையின் பெயரை உள்ளிடவும் (60 எழுத்துகள் வரை)",
+    "valid": true
+  },
+  {
+    "text": "சோதனையின் பெயர்",
     "valid": true
   },
   {
@@ -59268,7 +60132,15 @@
     "valid": true
   },
   {
+    "text": "தொடக்க தேதி மற்றும் நேரம்",
+    "valid": true
+  },
+  {
     "text": "தொடக்க நேரம்",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க நேரம், இடம் அல்லது நிலையைப் புதுப்பிக்கவும்.",
     "valid": true
   },
   {
@@ -59764,6 +60636,10 @@
     "valid": true
   },
   {
+    "text": "நமது மதிப்பெண்",
+    "valid": true
+  },
+  {
     "text": "நம்பகத்தன்மை: {percent}%",
     "valid": true
   },
@@ -60097,6 +60973,14 @@
   },
   {
     "text": "நிமிடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிமிடம் (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "நியமிக்க மாணவர்கள் யாரும் இல்லை",
     "valid": true
   },
   {
@@ -60557,6 +61441,10 @@
   },
   {
     "text": "நிலை {from} என்பதிலிருந்து {to} என மாறியது",
+    "valid": true
+  },
+  {
+    "text": "நிலை {index} (விருப்பத்திற்குரியது)",
     "valid": true
   },
   {
@@ -61136,6 +62024,14 @@
     "valid": true
   },
   {
+    "text": "பங்களிப்பு பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பங்களிப்பு வகை",
+    "valid": true
+  },
+  {
     "text": "பங்களிப்புகளை மறை",
     "valid": true
   },
@@ -61145,6 +62041,14 @@
   },
   {
     "text": "பங்களிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "பங்களிப்பைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "பங்களிப்பைச் சேர்",
     "valid": true
   },
   {
@@ -62380,6 +63284,14 @@
     "valid": true
   },
   {
+    "text": "பயிற்சி அமர்வு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சி அமர்வைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "பயிற்சி சரிபார்ப்புப் பட்டியல்",
     "valid": true
   },
@@ -62389,6 +63301,10 @@
   },
   {
     "text": "பயிற்சி பெறுபவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சி வருகையைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -62436,7 +63352,19 @@
     "valid": true
   },
   {
+    "text": "பயிற்சியாளரைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சியாளர் {index}",
+    "valid": true
+  },
+  {
     "text": "பயிற்சியாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சியாளர்கள்",
     "valid": true
   },
   {
@@ -63144,6 +64072,10 @@
     "valid": true
   },
   {
+    "text": "பாலினப் பிரிவு",
+    "valid": true
+  },
+  {
     "text": "பாலினம்",
     "valid": true
   },
@@ -63349,6 +64281,10 @@
   },
   {
     "text": "புதிய இறக்குமதி",
+    "valid": true
+  },
+  {
+    "text": "புதிய உடற்தகுதி பதிவு",
     "valid": true
   },
   {
@@ -63912,7 +64848,31 @@
     "valid": true
   },
   {
+    "text": "போட்டி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "போட்டி புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "போட்டிகள்",
+    "valid": true
+  },
+  {
+    "text": "போட்டிப் பங்களிப்பைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "போட்டியைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "போட்டியைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "போட்டியைத் திருத்து",
     "valid": true
   },
   {
@@ -64085,6 +65045,10 @@
   },
   {
     "text": "மதிப்பீட்டைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பு",
     "valid": true
   },
   {
@@ -64480,6 +65444,10 @@
     "valid": true
   },
   {
+    "text": "மாணவரைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -64493,6 +65461,10 @@
   },
   {
     "text": "மாணவர் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் {index}",
     "valid": true
   },
   {
@@ -65236,6 +66208,10 @@
     "valid": true
   },
   {
+    "text": "முடிவைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "முட்டை",
     "valid": true
   },
@@ -65289,6 +66265,10 @@
   },
   {
     "text": "முதலில் AI ஒப்பீட்டில் முடிவெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் இந்த அணியின் குழுவில் மாணவர்களைச் சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -65944,6 +66924,10 @@
     "valid": true
   },
   {
+    "text": "ரத்து செய்வதை உறுதிசெய்",
+    "valid": true
+  },
+  {
     "text": "ரத்துசெய்",
     "valid": true
   },
@@ -66209,6 +67193,10 @@
   },
   {
     "text": "வயது வந்த உடன்பிறப்பு",
+    "valid": true
+  },
+  {
+    "text": "வயதுப் பிரிவு (விருப்பத்திற்குரியது)",
     "valid": true
   },
   {
@@ -66544,6 +67532,10 @@
     "valid": true
   },
   {
+    "text": "வருகையைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "வருகையைத் திற",
     "valid": true
   },
@@ -66557,6 +67549,10 @@
   },
   {
     "text": "வருகையைப் பதிவு செய்ய வகுப்புக் குழுவையும் அமர்வையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வருகையைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -68012,7 +69008,19 @@
     "valid": true
   },
   {
+    "text": "விளையாட்டு அணியைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "விளையாட்டு அணியைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "விளையாட்டு மற்றும் தடகளம்",
+    "valid": true
+  },
+  {
+    "text": "விளையாட்டை உள்ளிடவும் (40 எழுத்துகள் வரை)",
     "valid": true
   },
   {

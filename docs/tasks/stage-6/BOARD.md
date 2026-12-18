@@ -106,7 +106,7 @@
 | NEX-586 | M64 writes (mocks + services): events and clubs, memberships, registrations and tickets (free / online), offline door check-ins (L2 outbox), house point awards and corrections (append-only), plan draft decisions (D197) | B | done | Codex | 558 |
 | NEX-587 | M64 write controls in the Events & clubs screens (offline L2 door check-ins), i18n, guides (D197) | C | done | Gemini | 586, 527 |
 | NEX-588 | M65 writes (mocks + services): teams and squads, fixtures and results, match contributions (append-only), offline pitch-side attendance (L2 outbox, append-only), restricted fitness entries; audited (D197) | B | done | Codex | 559 |
-| NEX-589 | M65 write controls in the Sports & athletics screens (offline L2 attendance), i18n, guides (D197) | C | planned | → Gemini | 588, 528 |
+| NEX-589 | M65 write controls in the Sports & athletics screens (offline L2 attendance), i18n, guides (D197) | C | done | Gemini | 588, 528 |
 | NEX-590 | M66 writes (mocks + services): trips and versions, risk assessment approval, AI risk draft decisions, guardian consent and withdrawal, trip payments (wallet / online / waived), offline roll calls (L2 outbox, append-only); audited (D197) | B | done | Codex | 560 |
 | NEX-591 | M66 write controls in the Trips & consent screens (offline L2 roll calls; paper-scan consent NEX-601, D206), i18n, guides (D197) | C | planned | → Gemini | 590, 529 |
 | NEX-592 | M67 writes (mocks + services): recruiters and drives, applying and withdrawing, round results, offers and responses, guidance sessions, résumé review requests, job match decisions (a person decides, D192 rule 7); audited (D197) | B | done | Codex | 561 |
