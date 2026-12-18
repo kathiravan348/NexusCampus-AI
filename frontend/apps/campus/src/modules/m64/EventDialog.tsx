@@ -1,10 +1,8 @@
 import {
-  CampusEventInputSchema,
   CampusEventKindSchema,
   EventAudienceSchema,
   type CampusEvent,
   type CampusEventKind,
-  type CampusEventStatus,
   type EventAudience,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
@@ -17,45 +15,17 @@ import {
   isConflictError,
   m64ErrorKey,
   minorToMajorInput,
-  parseMajorUnits,
   serverFieldPaths,
   useM64Permission,
 } from "./actionError";
-
-type FieldName = "title" | "venue" | "endsAt" | "audiences" | "capacity" | "ticketPrice";
-type FieldErrors = Partial<Record<FieldName, MessageKey>>;
-
-const FIELD_KEYS: Readonly<Record<FieldName, MessageKey>> = {
-  title: "m64.event.form.titleRequired",
-  venue: "m64.event.form.venueRequired",
-  endsAt: "m64.event.form.endsAtInvalid",
-  audiences: "m64.event.form.audiencesRequired",
-  capacity: "m64.event.form.capacityInvalid",
-  ticketPrice: "m64.event.form.ticketPriceInvalid",
-};
-
-function toLocalInput(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function defaultRange(): readonly [string, string] {
-  const start = new Date(Date.now() + 86_400_000);
-  start.setMinutes(0, 0, 0);
-  return [
-    toLocalInput(start.toISOString()),
-    toLocalInput(new Date(start.getTime() + 7_200_000).toISOString()),
-  ];
-}
-
-function mapIssues(paths: Iterable<string>): FieldErrors {
-  const next: FieldErrors = {};
-  for (const path of paths)
-    if (path in FIELD_KEYS) next[path as FieldName] = FIELD_KEYS[path as FieldName];
-  return next;
-}
+import {
+  defaultEventRange,
+  mapEventIssues,
+  parseEventForm,
+  toLocalInput,
+  type EventFieldErrors,
+  type EventFieldName,
+} from "./eventForm";
 
 function EventForm({
   event,
@@ -76,7 +46,7 @@ function EventForm({
 
   const isEdit = event !== undefined;
   const currency = event?.currency ?? settings.data?.currency ?? "USD";
-  const [defStart, defEnd] = useMemo(() => defaultRange(), []);
+  const [defStart, defEnd] = useMemo(() => defaultEventRange(), []);
 
   const [title, setTitle] = useState(event?.title ?? "");
   const [kind, setKind] = useState<CampusEventKind>(event?.kind ?? "academic");
@@ -95,7 +65,7 @@ function EventForm({
       ? minorToMajorInput(event.ticketPrice, event.currency)
       : "",
   );
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [fieldErrors, setFieldErrors] = useState<EventFieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const kindOptions = CampusEventKindSchema.options.map((value) => ({
@@ -106,7 +76,7 @@ function EventForm({
     { value: "", label: t("m64.event.form.allCampuses") },
     ...(tenant.data?.campuses ?? []).map((c) => ({ value: c.id, label: c.name })),
   ];
-  const clear = (field: FieldName) => (
+  const clear = (field: EventFieldName) => (
     setFieldErrors((prev) => ({ ...prev, [field]: undefined })),
     setSubmitError(null)
   );
@@ -114,43 +84,19 @@ function EventForm({
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!online) return setSubmitError("m64.action.offline");
-    const errors: FieldErrors = {};
-    if (!title.trim()) errors.title = "m64.event.form.titleRequired";
-    if (!venue.trim()) errors.venue = "m64.event.form.venueRequired";
-    if (audiences.length === 0) errors.audiences = "m64.event.form.audiencesRequired";
-    const startMs = Date.parse(startsAt);
-    const endMs = Date.parse(endsAt);
-    if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs <= startMs)
-      errors.endsAt = "m64.event.form.endsAtInvalid";
-    const capTrim = capacityText.trim();
-    const capacity = capTrim === "" ? null : /^\d+$/.test(capTrim) ? Number(capTrim) : NaN;
-    if (capacity !== null && (!Number.isInteger(capacity) || capacity < 1 || capacity > 100_000))
-      errors.capacity = "m64.event.form.capacityInvalid";
-    const priceTrim = priceText.trim();
-    const ticketPrice = priceTrim === "" ? null : parseMajorUnits(priceTrim, currency);
-    if (priceTrim !== "" && (ticketPrice === null || ticketPrice < 0))
-      errors.ticketPrice = "m64.event.form.ticketPriceInvalid";
-    if (Object.keys(errors).length > 0) return (setFieldErrors(errors), setSubmitError(null));
-
-    const parsed = CampusEventInputSchema.safeParse({
-      campusId: campusId === "" ? null : campusId,
-      title: title.trim(),
+    const parsed = parseEventForm({
+      title,
       kind,
-      startsAt: new Date(startMs).toISOString(),
-      endsAt: new Date(endMs).toISOString(),
-      venue: venue.trim(),
-      audiences: [...audiences],
-      capacity,
-      ticketPrice,
-      currency: ticketPrice === null ? null : currency,
+      campusId,
+      startsAt,
+      endsAt,
+      venue,
+      audiences,
+      capacityText,
+      priceText,
+      currency,
     });
-    if (!parsed.success) {
-      const mapped = mapIssues(parsed.error.issues.map((i) => String(i.path[0] ?? "")));
-      return (
-        setFieldErrors(mapped),
-        setSubmitError(Object.keys(mapped).length > 0 ? null : "m64.action.invalid")
-      );
-    }
+    if (!parsed.ok) return (setFieldErrors(parsed.fieldErrors), setSubmitError(parsed.submitError));
 
     setFieldErrors({});
     setSubmitError(null);
@@ -161,7 +107,7 @@ function EventForm({
       onSuccess();
     } catch (err) {
       if (isEdit && isConflictError(err)) return setSubmitError("m64.event.conflictTickets");
-      const mapped = mapIssues(serverFieldPaths(err));
+      const mapped = mapEventIssues(serverFieldPaths(err));
       if (Object.keys(mapped).length > 0) return (setFieldErrors(mapped), setSubmitError(null));
       setSubmitError(m64ErrorKey(err));
     }
@@ -331,129 +277,5 @@ export function EventDialog({
         />
       )}
     </Modal>
-  );
-}
-
-const NEXT_STATUSES: Readonly<
-  Record<CampusEventStatus, readonly ("published" | "completed" | "cancelled")[]>
-> = {
-  draft: ["published", "cancelled"],
-  published: ["completed", "cancelled"],
-  completed: [],
-  cancelled: [],
-};
-
-const STATUS_META = {
-  published: {
-    button: "m64.event.statusAction.publish",
-    title: "m64.event.statusAction.publishTitle",
-    confirm: "m64.event.statusAction.publishConfirm",
-    done: "m64.event.published",
-    variant: "primary",
-  },
-  completed: {
-    button: "m64.event.statusAction.complete",
-    title: "m64.event.statusAction.completeTitle",
-    confirm: "m64.event.statusAction.completeConfirm",
-    done: "m64.event.completed",
-    variant: "secondary",
-  },
-  cancelled: {
-    button: "m64.event.statusAction.cancel",
-    title: "m64.event.statusAction.cancelTitle",
-    confirm: "m64.event.statusAction.cancelConfirm",
-    done: "m64.event.cancelled",
-    variant: "danger",
-  },
-} as const;
-
-/** Online-only event status transitions (`m64.events.manage`, with confirmation). */
-export function EventStatusActions({
-  event,
-  onNotice,
-}: {
-  readonly event: CampusEvent;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const online = useOnline();
-  const canManage = useM64Permission("m64.events.manage");
-  const updateEvent = useUpdateEvent();
-  const [target, setTarget] = useState<"published" | "completed" | "cancelled" | null>(null);
-  const [error, setError] = useState<MessageKey | null>(null);
-
-  const allowed = NEXT_STATUSES[event.status];
-  if (!canManage || allowed.length === 0) return null;
-
-  async function confirmTransition(next: "published" | "completed" | "cancelled") {
-    if (!online) return setError("m64.action.offline");
-    setError(null);
-    try {
-      await updateEvent.mutateAsync({ eventId: event.id, input: { status: next } });
-      setTarget(null);
-      onNotice(STATUS_META[next].done);
-    } catch (err) {
-      setError(m64ErrorKey(err));
-    }
-  }
-
-  return (
-    <>
-      {allowed.map((next) => {
-        const meta = STATUS_META[next];
-        return (
-          <Modal
-            key={next}
-            open={target === next}
-            onOpenChange={(isOpen) => (setTarget(isOpen ? next : null), !isOpen && setError(null))}
-            trigger={
-              <Button
-                type="button"
-                variant={meta.variant}
-                size="sm"
-                className="min-h-11"
-                disabled={!online || updateEvent.isPending}
-              >
-                {t(meta.button)}
-              </Button>
-            }
-            title={t(meta.title)}
-            description={t(meta.confirm)}
-          >
-            {target === next && (
-              <div className="space-y-4">
-                {!online && (
-                  <p className="text-body-sm text-text-secondary">{t("m64.action.offline")}</p>
-                )}
-                {error && (
-                  <p role="alert" className="text-body-sm text-danger-text">
-                    {t(error)}
-                  </p>
-                )}
-                <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-                  <Button
-                    variant="secondary"
-                    className="min-h-11"
-                    disabled={updateEvent.isPending}
-                    onClick={() => setTarget(null)}
-                  >
-                    {t("common.cancel")}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant={meta.variant}
-                    className="min-h-11"
-                    disabled={!online || updateEvent.isPending}
-                    onClick={() => void confirmTransition(next)}
-                  >
-                    {updateEvent.isPending ? t("m64.action.saving") : t(meta.button)}
-                  </Button>
-                </div>
-              </div>
-            )}
-          </Modal>
-        );
-      })}
-    </>
   );
 }

@@ -7,13 +7,7 @@ import {
   type TicketPayment,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useCancelRegistration,
-  useLearners,
-  useMe,
-  usePeople,
-  useRegisterForEvent,
-} from "@nexus/services";
+import { useLearners, useMe, usePeople, useRegisterForEvent } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -28,6 +22,12 @@ import {
 
 type FieldName = "eventId" | "attendeeRefId" | "guestName" | "ticketCount" | "providerReference";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
+interface AttendeeOption {
+  readonly value: string;
+  readonly kind: AttendeeKind;
+  readonly refId: string | null;
+  readonly label: string;
+}
 
 const AUDIENCE_FOR: Readonly<Record<AttendeeKind, EventAudience>> = {
   learner: "learners",
@@ -44,33 +44,57 @@ const FIELD_KEYS: Readonly<Record<FieldName, MessageKey>> = {
   providerReference: "m64.registration.form.providerReferenceRequired",
 };
 
-interface AttendeeOption {
-  readonly value: string;
-  readonly kind: AttendeeKind;
-  readonly refId: string | null;
-  readonly label: string;
+function useAttendeeOptions(canManage: boolean): readonly AttendeeOption[] {
+  const t = useText();
+  const me = useMe().data;
+  const ownStaffId = useOwnStaffProfileId();
+  const learners = useLearners().data;
+  const people = usePeople().data;
+  return useMemo<readonly AttendeeOption[]>(() => {
+    const out: AttendeeOption[] = [];
+    const seen = new Set<string>();
+    const names = new Map((people?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]));
+    const add = (value: string, kind: AttendeeKind, refId: string | null, label: string) => {
+      if (seen.has(value)) return;
+      seen.add(value);
+      out.push({ value, kind, refId, label });
+    };
+    const fallback = t("m64.registration.attendeeKind.learner");
+    for (const l of learners?.items ?? []) {
+      const id = l.roleProfileId;
+      add(`learner:${id}`, "learner", id, names.get(l.personId) ?? fallback);
+    }
+    const roles = me?.roleProfiles ?? [];
+    const selfL = roles.find((r) => r.kind === "learner" && r.status === "active");
+    if (selfL) {
+      const name = me?.person.preferredName ?? me?.person.legalName ?? t("m64.registration.you");
+      add(`learner:${selfL.id}`, "learner", selfL.id, name);
+    }
+    if (ownStaffId)
+      add(`staff:${ownStaffId}`, "staff", ownStaffId, t("m64.registration.form.selfStaff"));
+    const isGuard = roles.some((r) => r.kind === "guardian" && r.status === "active");
+    if (isGuard && me?.person.id) {
+      const label = t("m64.registration.form.selfGuardian");
+      add(`guardian:${me.person.id}`, "guardian", me.person.id, label);
+    }
+    if (canManage) add("guest", "guest", null, t("m64.registration.form.guestOption"));
+    return out;
+  }, [learners, people, me, ownStaffId, canManage, t]);
 }
 
-function RegisterForm({
-  events,
-  canManage,
-  onClose,
-  onSuccess,
-}: {
+function RegisterForm(props: {
   readonly events: readonly CampusEvent[];
   readonly canManage: boolean;
   readonly onClose: () => void;
   readonly onSuccess: (status: EventRegistration["status"]) => void;
 }) {
+  const { events, canManage, onClose, onSuccess } = props;
   const t = useText();
   const online = useOnline();
-  const me = useMe();
-  const ownStaffId = useOwnStaffProfileId();
-  const learners = useLearners();
-  const people = usePeople();
   const register = useRegisterForEvent();
-
-  const publishedEvents = useMemo(() => events.filter((e) => e.status === "published"), [events]);
+  const pending = register.isPending;
+  const allAttendees = useAttendeeOptions(canManage);
+  const publishedEvents = events.filter((e) => e.status === "published");
   const [eventId, setEventId] = useState("");
   const [attendeeKey, setAttendeeKey] = useState("");
   const [guestName, setGuestName] = useState("");
@@ -82,74 +106,10 @@ function RegisterForm({
 
   const effectiveEventId = eventId || publishedEvents[0]?.id || "";
   const selectedEvent = publishedEvents.find((e) => e.id === effectiveEventId) ?? null;
-
-  const allAttendees = useMemo<readonly AttendeeOption[]>(() => {
-    const out: AttendeeOption[] = [];
-    const seen = new Set<string>();
-    const names = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    for (const l of learners.data?.items ?? []) {
-      const value = `learner:${l.roleProfileId}`;
-      if (seen.has(value)) continue;
-      seen.add(value);
-      out.push({
-        value,
-        kind: "learner",
-        refId: l.roleProfileId,
-        label: names.get(l.personId) ?? t("m64.registration.attendeeKind.learner"),
-      });
-    }
-    const selfLearner = me.data?.roleProfiles.find(
-      (r) => r.kind === "learner" && r.status === "active",
-    );
-    if (selfLearner && !seen.has(`learner:${selfLearner.id}`)) {
-      out.push({
-        value: `learner:${selfLearner.id}`,
-        kind: "learner",
-        refId: selfLearner.id,
-        label:
-          me.data?.person.preferredName ?? me.data?.person.legalName ?? t("m64.registration.you"),
-      });
-    }
-    if (ownStaffId) {
-      out.push({
-        value: `staff:${ownStaffId}`,
-        kind: "staff",
-        refId: ownStaffId,
-        label: t("m64.registration.form.selfStaff"),
-      });
-    }
-    const isGuardian = me.data?.roleProfiles.some(
-      (r) => r.kind === "guardian" && r.status === "active",
-    );
-    if (isGuardian && me.data?.person.id) {
-      out.push({
-        value: `guardian:${me.data.person.id}`,
-        kind: "guardian",
-        refId: me.data.person.id,
-        label: t("m64.registration.form.selfGuardian"),
-      });
-    }
-    if (canManage) {
-      out.push({
-        value: "guest",
-        kind: "guest",
-        refId: null,
-        label: t("m64.registration.form.guestOption"),
-      });
-    }
-    return out;
-  }, [learners.data, people.data, me.data, ownStaffId, canManage, t]);
-
-  const attendeeOptions = useMemo(() => {
-    if (!selectedEvent) return allAttendees;
-    const filtered = allAttendees.filter((o) =>
-      selectedEvent.audiences.includes(AUDIENCE_FOR[o.kind]),
-    );
-    return filtered.length > 0 ? filtered : allAttendees;
-  }, [allAttendees, selectedEvent]);
-
+  const filtered = selectedEvent
+    ? allAttendees.filter((o) => selectedEvent.audiences.includes(AUDIENCE_FOR[o.kind]))
+    : allAttendees;
+  const attendeeOptions = filtered.length > 0 ? filtered : allAttendees;
   const effectiveAttendee =
     attendeeOptions.find((o) => o.value === attendeeKey) ?? attendeeOptions[0] ?? null;
   const isFree = selectedEvent ? selectedEvent.ticketPrice === null : true;
@@ -161,29 +121,27 @@ function RegisterForm({
   const effectivePayment: TicketPayment = paymentChoices.includes(paymentChoice)
     ? paymentChoice
     : (paymentChoices[0] ?? "free");
-
   const clear = (field: FieldName) => (
     setFieldErrors((prev) => ({ ...prev, [field]: undefined })),
     setSubmitError(null)
   );
+  const errProp = (f: FieldName) => (fieldErrors[f] ? { error: t(fieldErrors[f]) } : {});
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!online) return setSubmitError("m64.action.offline");
     const errors: FieldErrors = {};
-    if (!selectedEvent) errors.eventId = "m64.registration.form.eventRequired";
-    if (!effectiveAttendee) errors.attendeeRefId = "m64.registration.form.attendeeRequired";
-    if (effectiveAttendee?.kind === "guest" && !guestName.trim())
-      errors.guestName = "m64.registration.form.guestNameRequired";
+    const req = (bad: boolean, f: FieldName) => {
+      if (bad) errors[f] = FIELD_KEYS[f];
+    };
+    req(!selectedEvent, "eventId");
+    req(!effectiveAttendee, "attendeeRefId");
+    req(effectiveAttendee?.kind === "guest" && !guestName.trim(), "guestName");
     const tickets = /^\d+$/.test(ticketText.trim()) ? Number(ticketText.trim()) : NaN;
-    if (!Number.isInteger(tickets) || tickets < 1 || tickets > 10)
-      errors.ticketCount = "m64.registration.form.ticketCountInvalid";
-    if (effectivePayment === "online" && !providerReference.trim())
-      errors.providerReference = "m64.registration.form.providerReferenceRequired";
-    if (Object.keys(errors).length > 0 || !selectedEvent || !effectiveAttendee) {
+    req(!Number.isInteger(tickets) || tickets < 1 || tickets > 10, "ticketCount");
+    req(effectivePayment === "online" && !providerReference.trim(), "providerReference");
+    if (Object.keys(errors).length > 0 || !selectedEvent || !effectiveAttendee)
       return (setFieldErrors(errors), setSubmitError(null));
-    }
-
     const parsed = EventRegistrationInputSchema.safeParse({
       eventId: selectedEvent.id,
       attendeeKind: effectiveAttendee.kind,
@@ -194,7 +152,6 @@ function RegisterForm({
       providerReference: effectivePayment === "online" ? providerReference.trim() : null,
     });
     if (!parsed.success) return setSubmitError("m64.action.invalid");
-
     setFieldErrors({});
     setSubmitError(null);
     try {
@@ -220,7 +177,7 @@ function RegisterForm({
         required
         className="min-h-11"
         onChange={(e) => (setEventId(e.target.value), clear("eventId"))}
-        {...(fieldErrors.eventId ? { error: t(fieldErrors.eventId) } : {})}
+        {...errProp("eventId")}
       />
       <Select
         label={t("m64.registration.form.attendee")}
@@ -229,7 +186,7 @@ function RegisterForm({
         required
         className="min-h-11"
         onChange={(e) => (setAttendeeKey(e.target.value), clear("attendeeRefId"))}
-        {...(fieldErrors.attendeeRefId ? { error: t(fieldErrors.attendeeRefId) } : {})}
+        {...errProp("attendeeRefId")}
       />
       {canManage && effectiveAttendee?.kind === "guest" && (
         <Input
@@ -239,7 +196,7 @@ function RegisterForm({
           required
           className="min-h-11"
           onChange={(e) => (setGuestName(e.target.value), clear("guestName"))}
-          {...(fieldErrors.guestName ? { error: t(fieldErrors.guestName) } : {})}
+          {...errProp("guestName")}
         />
       )}
       <div className="grid gap-3 sm:grid-cols-2">
@@ -251,7 +208,7 @@ function RegisterForm({
           required
           className="min-h-11"
           onChange={(e) => (setTicketText(e.target.value), clear("ticketCount"))}
-          {...(fieldErrors.ticketCount ? { error: t(fieldErrors.ticketCount) } : {})}
+          {...errProp("ticketCount")}
         />
         <Select
           label={t("m64.registration.form.payment")}
@@ -276,7 +233,7 @@ function RegisterForm({
           maxLength={100}
           className="min-h-11"
           onChange={(e) => (setProviderReference(e.target.value), clear("providerReference"))}
-          {...(fieldErrors.providerReference ? { error: t(fieldErrors.providerReference) } : {})}
+          {...errProp("providerReference")}
         />
       )}
       {!online && <p className="text-body-sm text-text-secondary">{t("m64.action.offline")}</p>}
@@ -286,23 +243,16 @@ function RegisterForm({
         </p>
       )}
       <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-        <Button
-          variant="secondary"
-          className="min-h-11"
-          disabled={register.isPending}
-          onClick={onClose}
-        >
+        <Button variant="secondary" className="min-h-11" disabled={pending} onClick={onClose}>
           {t("common.cancel")}
         </Button>
         <Button
           type="submit"
           variant="primary"
           className="min-h-11"
-          disabled={
-            !online || register.isPending || publishedEvents.length === 0 || !effectiveAttendee
-          }
+          disabled={!online || pending || !selectedEvent || !effectiveAttendee}
         >
-          {register.isPending ? t("m64.action.saving") : t("m64.registration.form.save")}
+          {pending ? t("m64.action.saving") : t("m64.registration.form.save")}
         </Button>
       </div>
     </form>
@@ -310,10 +260,7 @@ function RegisterForm({
 }
 
 /** Online-only event registration dialog (`m64.registration.create` or `m64.events.manage`). */
-export function RegisterDialog({
-  events,
-  onNotice,
-}: {
+export function RegisterDialog(props: {
   readonly events: readonly CampusEvent[];
   readonly onNotice: (key: MessageKey) => void;
 }) {
@@ -322,9 +269,9 @@ export function RegisterDialog({
   const canManage = useM64Permission("m64.events.manage");
   const canRegister = useM64Permission("m64.registration.create");
   const [open, setOpen] = useState(false);
-
   if (!canManage && !canRegister) return null;
-
+  const doneKey = (s: EventRegistration["status"]): MessageKey =>
+    s === "waitlisted" ? "m64.registration.waitlisted" : "m64.registration.registered";
   return (
     <Modal
       open={open}
@@ -339,103 +286,11 @@ export function RegisterDialog({
     >
       {open && (
         <RegisterForm
-          events={events}
+          events={props.events}
           canManage={canManage}
           onClose={() => setOpen(false)}
-          onSuccess={(status) =>
-            onNotice(
-              status === "waitlisted"
-                ? "m64.registration.waitlisted"
-                : "m64.registration.registered",
-            )
-          }
+          onSuccess={(s) => props.onNotice(doneKey(s))}
         />
-      )}
-    </Modal>
-  );
-}
-
-/** Online-only cancel registration action with confirmation (refund note for wallet payments). */
-export function CancelRegistrationButton({
-  registration,
-  onNotice,
-}: {
-  readonly registration: EventRegistration;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const online = useOnline();
-  const canManage = useM64Permission("m64.events.manage");
-  const canRegister = useM64Permission("m64.registration.create");
-  const cancelReg = useCancelRegistration();
-  const [open, setOpen] = useState(false);
-  const [error, setError] = useState<MessageKey | null>(null);
-
-  const cancellable = registration.status === "registered" || registration.status === "waitlisted";
-  if ((!canManage && !canRegister) || !cancellable) return null;
-
-  async function confirmCancel() {
-    if (!online) return setError("m64.action.offline");
-    setError(null);
-    try {
-      await cancelReg.mutateAsync({ registrationId: registration.id });
-      setOpen(false);
-      onNotice("m64.registration.cancelled");
-    } catch (err) {
-      setError(m64ErrorKey(err));
-    }
-  }
-
-  return (
-    <Modal
-      open={open}
-      onOpenChange={(next) => (setOpen(next), !next && setError(null))}
-      trigger={
-        <Button
-          type="button"
-          variant="danger"
-          size="sm"
-          className="min-h-11"
-          disabled={!online || cancelReg.isPending}
-        >
-          {t("m64.registration.cancel.open")}
-        </Button>
-      }
-      title={t("m64.registration.cancel.title")}
-      description={t(
-        registration.payment === "wallet"
-          ? "m64.registration.cancel.walletNote"
-          : "m64.registration.cancel.confirm",
-      )}
-    >
-      {open && (
-        <div className="space-y-4">
-          {!online && <p className="text-body-sm text-text-secondary">{t("m64.action.offline")}</p>}
-          {error && (
-            <p role="alert" className="text-body-sm text-danger-text">
-              {t(error)}
-            </p>
-          )}
-          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-            <Button
-              variant="secondary"
-              className="min-h-11"
-              disabled={cancelReg.isPending}
-              onClick={() => setOpen(false)}
-            >
-              {t("common.cancel")}
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              className="min-h-11"
-              disabled={!online || cancelReg.isPending}
-              onClick={() => void confirmCancel()}
-            >
-              {cancelReg.isPending ? t("m64.action.saving") : t("m64.registration.cancel.submit")}
-            </Button>
-          </div>
-        </div>
       )}
     </Modal>
   );

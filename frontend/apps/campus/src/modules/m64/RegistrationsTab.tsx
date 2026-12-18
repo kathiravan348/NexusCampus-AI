@@ -24,7 +24,8 @@ import { useM64Permission } from "./actionError";
 import { CheckInButton } from "./CheckInButton";
 import { CLUB_ROLE_TONE } from "./ClubsTab";
 import { card, PAYMENT_TONE, REG_STATUS_TONE } from "./EventsTab";
-import { CancelRegistrationButton, RegisterDialog } from "./RegistrationDialogs";
+import { CancelRegistrationButton } from "./CancelRegistrationButton";
+import { RegisterDialog } from "./RegistrationDialogs";
 
 /**
  * Own registrations and club memberships (M64, `m64.events.read` without `m64.events.manage`).

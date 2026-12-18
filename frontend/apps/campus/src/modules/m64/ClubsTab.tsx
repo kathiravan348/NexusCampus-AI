@@ -9,7 +9,8 @@ import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
-import { AddMemberDialog, ClubDialog, LeaveClubButton } from "./ClubDialogs";
+import { ClubDialog } from "./ClubDialogs";
+import { AddMemberDialog, LeaveClubButton } from "./ClubMemberDialogs";
 import { card } from "./EventsTab";
 
 export const CLUB_ROLE_TONE: Readonly<Record<ClubRole, "neutral" | "brand" | "info">> = {
