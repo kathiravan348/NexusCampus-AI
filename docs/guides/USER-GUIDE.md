@@ -921,6 +921,18 @@ Open **International & mobility** where your institution has enabled it and your
 
 This screen requires an internet connection: when offline, **Needs a connection** appears and no cached rows are shown. Creating or editing profiles, visas, agreements, and enrolments, uploading documents, and deciding credit transfers or AI checklists are not available on this screen yet.
 
+## Alumni & fundraising
+
+Open **Alumni & fundraising** where your institution has enabled it and your role has restricted access to alumni records. Only authorised staff can open this screen; teachers, learners, and guardians do not see the menu entry and see **No access** if they visit the page directly. Each tab loads only when you open it.
+
+- In **Alumni**, filter by **Status** (**Active**, **Unsubscribed**, or **Deceased**) and **Graduation year** to view former learners with graduation year, programme, status, contact consent (**Agreed to contact** or **No contact**), location, and employer. Email addresses and phone numbers appear only when the alumnus has agreed to contact; consenting rows include direct email and phone links.
+- In **Events**, filter by **Status** (**Draft**, **Published**, **Cancelled**, or **Completed**) and **Mode** (**In person**, **Online**, or **Hybrid**) to view alumni events with dates and times in your institution's time zone, venue (or **Online**), and capacity (or **No limit**).
+- In **Fundraising**, view **Endowment funds** with purpose, a **Restricted** badge where spending is restricted to the fund's purpose, and corpus amount. Below, filter **Campaigns** by **Status** (**Draft**, **Live**, or **Closed**) to view each campaign's linked fund (or **General**), goal, and dates.
+- In **Donations** (shown only to roles authorised to manage donations, and audited on every read), filter by **Campaign** and **Method** (**Online**, **Bank transfer**, **Cheque**, or **Cash**) to view gifts with donor name (plus an **Anonymous** badge when the donor asked to stay anonymous in public recognition), campaign or fund, amount, received date, receipt number (or **Receipt pending**), and **Refunded** date where refunded.
+- In **AI outreach**, every suggested segment and draft is labelled **AI suggestion — a person decides**. Filter **Donor segments** by **Decision** (**Pending**, **Accepted**, or **Dismissed**) to see each segment's consenting alumni count, reasons, decision, and decider details (or **Not decided**). Under **Appeal drafts**, view each draft's campaign, language, subject, reasons, decision, and decider details, and choose **Show draft** to read the draft text.
+
+This screen requires an internet connection: when offline, **Needs a connection** appears and no cached rows are shown. Adding or editing alumni, changing contact consent, managing events, funds, campaigns, donations, or receipts, and deciding AI segments or appeal drafts are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
