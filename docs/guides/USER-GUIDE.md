@@ -877,6 +877,17 @@ Open **Sports & athletics** where your institution has enabled it and your role 
 
 Previously loaded records remain available offline. Creating or editing teams and squads, scheduling fixtures and recording results or contributions, taking offline pitch-side attendance and adding fitness entries are not available on this screen yet.
 
+## Trips & consent
+
+Open **Trips & consent** where your institution has enabled it and your role can view trips. Every viewer sees trips scoped to their role: trip managers see all trips across the institution (including trips in **Planning**), trip leaders and staff see the trips they staff, and learners and guardians see only trips for their own or linked learners once past **Planning**. Trip managers also see the **AI risk drafts** tab. Each tab loads only when you open it, and trip versions, risk assessments and roll calls load only when you expand a trip.
+
+- In **Trips**, filter by **Status** (**Planning**, **Open for consent**, **Confirmed**, **Running**, **Completed**, or **Cancelled**) to browse trips newest updated first with title, status badge (**Cancelled** highlighted), version number, leader and learner count for your scope. Choose **Show details** to view the **Current version** (destination, departure and return times in your institution's time zone, **Overnight** badge when applicable, cost per learner or **Free**, change summary and ordered **Itinerary** stops), **Earlier versions** with their change summaries, **Risk assessments** (visible to managers and trip staff, showing hazards with worded likelihood and severity ratings, controls and **Approved** / **Not approved** status), and **Roll calls** (point, time, who took it and each learner's mark: **Present**, **Missing**, or **With guardian**, scoped to your access).
+- In **Consents**, filter by **Trip** to view consent decisions oldest first with trip, version, learner, decision (**Given**, **Refused**, or **Withdrawn**), signature method (**Portal**, **OTP**, or **Paper scan**), time and **Medical note shared** when enabled.
+- In **Payments**, filter by **Trip** to view trip payments newest first with trip, learner, amount, method (**Wallet**, **Online**, or **Waived**) and time. Trip staff without manager access see an empty list.
+- In **AI risk drafts** (trip managers only), choose a **Trip** and optionally filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review AI-suggested risk drafts newest first, each clearly labelled **AI draft — a person decides** with hazards, controls and reasons.
+
+Previously loaded records remain available offline. Creating or editing trips and versions, approving risk assessments, deciding on AI drafts, giving or withdrawing consent, recording payments and taking offline roll calls are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

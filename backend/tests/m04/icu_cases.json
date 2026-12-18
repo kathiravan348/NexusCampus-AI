@@ -612,6 +612,10 @@
     "valid": true
   },
   {
+    "text": "AI risk drafts",
+    "valid": true
+  },
+  {
     "text": "AI risk signals setting",
     "valid": true
   },
@@ -712,6 +716,10 @@
     "valid": true
   },
   {
+    "text": "AI जोखिम मसौदे",
+    "valid": true
+  },
+  {
     "text": "AI जोखिम संकेत चालू करें",
     "valid": true
   },
@@ -769,6 +777,10 @@
   },
   {
     "text": "AI मसौदा",
+    "valid": true
+  },
+  {
+    "text": "AI मसौदा — निर्णय व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -897,6 +909,10 @@
   },
   {
     "text": "AI ஆசிரியரை இயக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "AI ஆபத்து வரைவுகள்",
     "valid": true
   },
   {
@@ -1816,6 +1832,10 @@
     "valid": true
   },
   {
+    "text": "All trips",
+    "valid": true
+  },
+  {
     "text": "All types",
     "valid": true
   },
@@ -2213,6 +2233,10 @@
   },
   {
     "text": "Approved by {name} on {date}",
+    "valid": true
+  },
+  {
+    "text": "Approved by {name} on {time}",
     "valid": true
   },
   {
@@ -3512,6 +3536,10 @@
     "valid": true
   },
   {
+    "text": "Changes: {summary}",
+    "valid": true
+  },
+  {
     "text": "Channel",
     "valid": true
   },
@@ -3941,6 +3969,10 @@
   },
   {
     "text": "Choose a template",
+    "valid": true
+  },
+  {
+    "text": "Choose a trip",
     "valid": true
   },
   {
@@ -4652,6 +4684,10 @@
     "valid": true
   },
   {
+    "text": "Controls: {text}",
+    "valid": true
+  },
+  {
     "text": "Copies",
     "valid": true
   },
@@ -4697,6 +4733,10 @@
   },
   {
     "text": "Corrects an earlier entry",
+    "valid": true
+  },
+  {
+    "text": "Cost per learner: {amount}",
     "valid": true
   },
   {
@@ -5132,6 +5172,10 @@
     "valid": true
   },
   {
+    "text": "Current version",
+    "valid": true
+  },
+  {
     "text": "Current version {number}",
     "valid": true
   },
@@ -5528,6 +5572,10 @@
     "valid": true
   },
   {
+    "text": "Departs: {time}",
+    "valid": true
+  },
+  {
     "text": "Depreciation",
     "valid": true
   },
@@ -5549,6 +5597,10 @@
   },
   {
     "text": "Destination store",
+    "valid": true
+  },
+  {
+    "text": "Destination: {place}",
     "valid": true
   },
   {
@@ -6053,6 +6105,10 @@
   },
   {
     "text": "Earlier marks",
+    "valid": true
+  },
+  {
+    "text": "Earlier versions",
     "valid": true
   },
   {
@@ -8000,6 +8056,10 @@
     "valid": true
   },
   {
+    "text": "Hazards",
+    "valid": true
+  },
+  {
     "text": "Health & safety",
     "valid": true
   },
@@ -8812,6 +8872,10 @@
     "valid": true
   },
   {
+    "text": "Itinerary",
+    "valid": true
+  },
+  {
     "text": "Its page copy was drafted by AI and will be published as written. Publish now?",
     "valid": true
   },
@@ -9089,6 +9153,10 @@
   },
   {
     "text": "Lead time (days, optional)",
+    "valid": true
+  },
+  {
+    "text": "Leader: {name}",
     "valid": true
   },
   {
@@ -9373,6 +9441,10 @@
   },
   {
     "text": "Light",
+    "valid": true
+  },
+  {
+    "text": "Likelihood: {level}",
     "valid": true
   },
   {
@@ -10089,6 +10161,10 @@
   },
   {
     "text": "Medical",
+    "valid": true
+  },
+  {
+    "text": "Medical note shared",
     "valid": true
   },
   {
@@ -12008,6 +12084,10 @@
     "valid": true
   },
   {
+    "text": "Not approved",
+    "valid": true
+  },
+  {
     "text": "Not available",
     "valid": true
   },
@@ -12212,6 +12292,10 @@
     "valid": true
   },
   {
+    "text": "OTP",
+    "valid": true
+  },
+  {
     "text": "Objectives",
     "valid": true
   },
@@ -12333,6 +12417,10 @@
   },
   {
     "text": "Offline — showing cached sports data.",
+    "valid": true
+  },
+  {
+    "text": "Offline — showing cached trip records.",
     "valid": true
   },
   {
@@ -12533,6 +12621,10 @@
   },
   {
     "text": "Open fines",
+    "valid": true
+  },
+  {
+    "text": "Open for consent",
     "valid": true
   },
   {
@@ -12772,6 +12864,10 @@
     "valid": true
   },
   {
+    "text": "Overnight",
+    "valid": true
+  },
+  {
     "text": "Overridden",
     "valid": true
   },
@@ -12949,6 +13045,10 @@
   },
   {
     "text": "Paper",
+    "valid": true
+  },
+  {
+    "text": "Paper scan",
     "valid": true
   },
   {
@@ -13392,6 +13492,10 @@
     "valid": true
   },
   {
+    "text": "Planning",
+    "valid": true
+  },
+  {
     "text": "Plans",
     "valid": true
   },
@@ -13441,6 +13545,10 @@
   },
   {
     "text": "Policy version approved.",
+    "valid": true
+  },
+  {
+    "text": "Portal",
     "valid": true
   },
   {
@@ -15208,6 +15316,10 @@
     "valid": true
   },
   {
+    "text": "Returns: {time}",
+    "valid": true
+  },
+  {
     "text": "Reunifications",
     "valid": true
   },
@@ -15297,6 +15409,10 @@
   },
   {
     "text": "Review past import jobs, inspect column mappings and validation issues, or register a new file.",
+    "valid": true
+  },
+  {
+    "text": "Review planned and active trips, itineraries, risk assessments, guardian consents, payments and roll calls.",
     "valid": true
   },
   {
@@ -15428,6 +15544,10 @@
     "valid": true
   },
   {
+    "text": "Risk assessments",
+    "valid": true
+  },
+  {
     "text": "Risk level",
     "valid": true
   },
@@ -15501,6 +15621,10 @@
   },
   {
     "text": "Roll number {roll}",
+    "valid": true
+  },
+  {
+    "text": "Roll-call marks",
     "valid": true
   },
   {
@@ -16381,6 +16505,10 @@
   },
   {
     "text": "Severity",
+    "valid": true
+  },
+  {
+    "text": "Severity: {level}",
     "valid": true
   },
   {
@@ -18652,6 +18780,14 @@
     "valid": true
   },
   {
+    "text": "Trips & consent",
+    "valid": true
+  },
+  {
+    "text": "Trips, itineraries, risk assessments, consents and roll calls.",
+    "valid": true
+  },
+  {
     "text": "Try a different search term or turn off the overridden-only filter.",
     "valid": true
   },
@@ -19241,6 +19377,14 @@
   },
   {
     "text": "Versions",
+    "valid": true
+  },
+  {
+    "text": "Very high",
+    "valid": true
+  },
+  {
+    "text": "Very low",
     "valid": true
   },
   {
@@ -19916,6 +20060,10 @@
     "valid": true
   },
   {
+    "text": "Why this draft was suggested",
+    "valid": true
+  },
+  {
     "text": "Why this estimate",
     "valid": true
   },
@@ -19945,6 +20093,10 @@
   },
   {
     "text": "Wipe requested for {device}.",
+    "valid": true
+  },
+  {
+    "text": "With guardian",
     "valid": true
   },
   {
@@ -20864,6 +21016,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# learner} other {# learners}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# line} other {# lines}}",
     "valid": true
   },
@@ -21112,6 +21268,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# शिक्षार्थी} other {# शिक्षार्थी}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# संस्थान ओवरराइड निर्यात के लिए तैयार} other {# संस्थान ओवरराइड निर्यात के लिए तैयार}}",
     "valid": true
   },
@@ -21257,6 +21417,10 @@
   },
   {
     "text": "{count, plural, one {# மாணவர் ஆய்வாளர்} other {# மாணவர் ஆய்வாளர்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# மாணவர்} other {# மாணவர்கள்}}",
     "valid": true
   },
   {
@@ -22392,6 +22556,10 @@
     "valid": true
   },
   {
+    "text": "{name} द्वारा {time} को स्वीकृत",
+    "valid": true
+  },
+  {
     "text": "{name} द्वारा दर्ज",
     "valid": true
   },
@@ -22404,11 +22572,19 @@
     "valid": true
   },
   {
+    "text": "{name} द्वारा ली गई",
+    "valid": true
+  },
+  {
     "text": "{name} ने {date} को मंज़ूरी दी",
     "valid": true
   },
   {
     "text": "{name} ने {date} को समीक्षा की",
+    "valid": true
+  },
+  {
+    "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -24017,6 +24193,10 @@
   },
   {
     "text": "अभिभावक की सहमति चाहिए",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक के साथ",
     "valid": true
   },
   {
@@ -27304,6 +27484,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन — सहेजे गए यात्रा रिकॉर्ड दिखाए जा रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "ऑर्डर",
     "valid": true
   },
@@ -27789,6 +27973,10 @@
   },
   {
     "text": "कागज़",
+    "valid": true
+  },
+  {
+    "text": "कागज़ी स्कैन",
     "valid": true
   },
   {
@@ -28688,6 +28876,10 @@
     "valid": true
   },
   {
+    "text": "कोई यात्रा चुनें",
+    "valid": true
+  },
+  {
     "text": "कोई योग्य कर्मचारी उपलब्ध नहीं है",
     "valid": true
   },
@@ -29368,6 +29560,10 @@
     "valid": true
   },
   {
+    "text": "गंतव्य: {place}",
+    "valid": true
+  },
+  {
     "text": "गंदी",
     "valid": true
   },
@@ -29377,6 +29573,10 @@
   },
   {
     "text": "गंभीरता",
+    "valid": true
+  },
+  {
+    "text": "गंभीरता: {level}",
     "valid": true
   },
   {
@@ -29789,6 +29989,10 @@
   },
   {
     "text": "चिकित्सा दस्तावेज़",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा नोट साझा किया गया",
     "valid": true
   },
   {
@@ -30340,11 +30544,19 @@
     "valid": true
   },
   {
+    "text": "जोखिम",
+    "valid": true
+  },
+  {
     "text": "जोखिम अंक",
     "valid": true
   },
   {
     "text": "जोखिम अंक लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "जोखिम मूल्यांकन",
     "valid": true
   },
   {
@@ -31744,6 +31956,10 @@
     "valid": true
   },
   {
+    "text": "नियंत्रण उपाय: {text}",
+    "valid": true
+  },
+  {
     "text": "नियत तारीख: {date}",
     "valid": true
   },
@@ -31773,6 +31989,10 @@
   },
   {
     "text": "नियोजित",
+    "valid": true
+  },
+  {
+    "text": "नियोजित और सक्रिय यात्राओं, कार्यक्रमों, जोखिम मूल्यांकनों, अभिभावक सहमति, भुगतान और हाज़िरी की समीक्षा करें।",
     "valid": true
   },
   {
@@ -31969,6 +32189,10 @@
   },
   {
     "text": "नेता: {names}",
+    "valid": true
+  },
+  {
+    "text": "नेता: {name}",
     "valid": true
   },
   {
@@ -32321,6 +32545,10 @@
   },
   {
     "text": "परियोजनाएँ, वित्तपोषण, प्रकाशन और नैतिकता समीक्षा",
+    "valid": true
+  },
+  {
+    "text": "परिवर्तन: {summary}",
     "valid": true
   },
   {
@@ -33012,6 +33240,10 @@
     "valid": true
   },
   {
+    "text": "पिछले संस्करण",
+    "valid": true
+  },
+  {
     "text": "पिता",
     "valid": true
   },
@@ -33452,6 +33684,10 @@
     "valid": true
   },
   {
+    "text": "पोर्टल",
+    "valid": true
+  },
+  {
     "text": "पोस्ट करने से पहले उत्तर लिखें।",
     "valid": true
   },
@@ -33577,6 +33813,10 @@
   },
   {
     "text": "प्रति विद्यार्थी {min}–{max} क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति शिक्षार्थी शुल्क: {amount}",
     "valid": true
   },
   {
@@ -34900,6 +35140,14 @@
     "valid": true
   },
   {
+    "text": "बहुत उच्च",
+    "valid": true
+  },
+  {
+    "text": "बहुत कम",
+    "valid": true
+  },
+  {
     "text": "बाकी मात्रा: {quantity}",
     "valid": true
   },
@@ -35868,6 +36116,10 @@
     "valid": true
   },
   {
+    "text": "माफ़",
+    "valid": true
+  },
+  {
     "text": "माफ़ किया गया",
     "valid": true
   },
@@ -36588,6 +36840,10 @@
     "valid": true
   },
   {
+    "text": "यह मसौदा क्यों सुझाया गया",
+    "valid": true
+  },
+  {
     "text": "यह मूल्यांकन बंद है और अब इसमें बदलाव नहीं किया जा सकता।",
     "valid": true
   },
@@ -36744,11 +37000,19 @@
     "valid": true
   },
   {
+    "text": "यात्राएँ और सहमति",
+    "valid": true
+  },
+  {
     "text": "यात्राएँ देखें",
     "valid": true
   },
   {
     "text": "यात्राएँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "यात्राएँ, कार्यक्रम, जोखिम मूल्यांकन, सहमति और हाज़िरी।",
     "valid": true
   },
   {
@@ -36825,6 +37089,10 @@
   },
   {
     "text": "योजना प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "योजना में",
     "valid": true
   },
   {
@@ -36945,6 +37213,10 @@
   },
   {
     "text": "रात्रि भोजन",
+    "valid": true
+  },
+  {
+    "text": "रात्रिकालीन",
     "valid": true
   },
   {
@@ -37492,6 +37764,10 @@
     "valid": true
   },
   {
+    "text": "वर्तमान संस्करण",
+    "valid": true
+  },
+  {
     "text": "वर्तमान संस्करण {number}",
     "valid": true
   },
@@ -37597,6 +37873,10 @@
   },
   {
     "text": "वापसी योग्य नहीं",
+    "valid": true
+  },
+  {
+    "text": "वापसी: {time}",
     "valid": true
   },
   {
@@ -39044,6 +39324,10 @@
     "valid": true
   },
   {
+    "text": "संभावना: {level}",
+    "valid": true
+  },
+  {
     "text": "संयुक्त राज्य (US)",
     "valid": true
   },
@@ -39596,6 +39880,10 @@
     "valid": true
   },
   {
+    "text": "सभी यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "सभी रोगी",
     "valid": true
   },
@@ -40096,7 +40384,15 @@
     "valid": true
   },
   {
+    "text": "सहमति",
+    "valid": true
+  },
+  {
     "text": "सहमति अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "सहमति के लिए खुला",
     "valid": true
   },
   {
@@ -41368,6 +41664,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत नहीं",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत पद",
     "valid": true
   },
@@ -41628,6 +41928,10 @@
     "valid": true
   },
   {
+    "text": "हाज़िरी चिह्न",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी दर्ज नहीं हुई। सत्र जाँचें और फिर कोशिश करें।",
     "valid": true
   },
@@ -41701,6 +42005,10 @@
   },
   {
     "text": "அங்கீகரி",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரிக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -42253,6 +42561,10 @@
   },
   {
     "text": "அனைத்து நோயாளிகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து பயணங்களும்",
     "valid": true
   },
   {
@@ -42932,6 +43244,10 @@
     "valid": true
   },
   {
+    "text": "ஆஃப்லைன் — சேமிக்கப்பட்ட பயணப் பதிவுகள் காட்டப்படுகின்றன.",
+    "valid": true
+  },
+  {
     "text": "ஆஃப்லைன் — சேமிக்கப்பட்ட வளாக அட்டை மற்றும் பணப்பை தரவு காட்டப்படுகிறது.",
     "valid": true
   },
@@ -43213,6 +43529,14 @@
   },
   {
     "text": "ஆன்லைன் நுழைவாயில்",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்து மதிப்பீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்துகள்",
     "valid": true
   },
   {
@@ -44209,6 +44533,10 @@
   },
   {
     "text": "இந்த வருகையின் முடிவு மற்றும் சென்ற நேரத்தைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வரைவு ஏன் பரிந்துரைக்கப்பட்டது",
     "valid": true
   },
   {
@@ -45329,6 +45657,10 @@
   },
   {
     "text": "இரவு உணவு",
+    "valid": true
+  },
+  {
+    "text": "இரவு தங்கும் பயணம்",
     "valid": true
   },
   {
@@ -47140,6 +47472,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதலுக்குத் திறந்துள்ளது",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் அளி",
     "valid": true
   },
@@ -47248,6 +47584,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பயணத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஒரு பரிந்துரையைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -47273,6 +47613,10 @@
   },
   {
     "text": "ஒரு மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவருக்குக் கட்டணம்: {amount}",
     "valid": true
   },
   {
@@ -47781,6 +48125,10 @@
   },
   {
     "text": "கட்டுப்பாடுகள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்பாட்டு நடவடிக்கைகள்: {text}",
     "valid": true
   },
   {
@@ -48321,6 +48669,10 @@
   },
   {
     "text": "கவலை",
+    "valid": true
+  },
+  {
+    "text": "காகித ஸ்கேன்",
     "valid": true
   },
   {
@@ -50804,6 +51156,10 @@
     "valid": true
   },
   {
+    "text": "சேருமிடம்: {place}",
+    "valid": true
+  },
+  {
     "text": "சேரும் கிடங்கு",
     "valid": true
   },
@@ -51404,6 +51760,10 @@
     "valid": true
   },
   {
+    "text": "தற்போதைய பதிப்பு",
+    "valid": true
+  },
+  {
     "text": "தற்போதைய பதிப்பு {number}",
     "valid": true
   },
@@ -51461,6 +51821,10 @@
   },
   {
     "text": "தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "தலைவர்: {name}",
     "valid": true
   },
   {
@@ -51708,7 +52072,15 @@
     "valid": true
   },
   {
+    "text": "திட்டமிடப்பட்ட மற்றும் செயல்பாட்டில் உள்ள பயணங்கள், பயணத் திட்டங்கள், ஆபத்து மதிப்பீடுகள், பாதுகாவலர் ஒப்புதல்கள், கட்டணங்கள் மற்றும் வருகைப் பதிவுகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "திட்டமிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திட்டமிடல்",
     "valid": true
   },
   {
@@ -51904,6 +52276,10 @@
     "valid": true
   },
   {
+    "text": "திரும்புதல்: {time}",
+    "valid": true
+  },
+  {
     "text": "திற",
     "valid": true
   },
@@ -52033,6 +52409,10 @@
   },
   {
     "text": "தீவிரம்",
+    "valid": true
+  },
+  {
+    "text": "தீவிரம்: {level}",
     "valid": true
   },
   {
@@ -52441,6 +52821,10 @@
   },
   {
     "text": "தொடக்கத்தையும் முடிவையும் {timeZone} நேரத்தில் உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "தொடக்கப் பதிப்பு",
     "valid": true
   },
   {
@@ -55060,6 +55444,18 @@
     "valid": true
   },
   {
+    "text": "பயணங்கள் & ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "பயணங்கள், பயணத் திட்டங்கள், ஆபத்து மதிப்பீடுகள், ஒப்புதல்கள் மற்றும் வருகைப் பதிவுகள்.",
+    "valid": true
+  },
+  {
+    "text": "பயணத் திட்டம்",
+    "valid": true
+  },
+  {
     "text": "பயணம்",
     "valid": true
   },
@@ -55728,6 +56124,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலருடன்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர்",
     "valid": true
   },
@@ -56141,6 +56541,10 @@
   },
   {
     "text": "புறப்பாடு {leave} · திரும்புதல் {returnBy}",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாடு: {time}",
     "valid": true
   },
   {
@@ -56856,6 +57260,10 @@
     "valid": true
   },
   {
+    "text": "மருத்துவக் குறிப்பு பகிரப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மருத்துவப் பயிற்சி",
     "valid": true
   },
@@ -57196,6 +57604,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றங்கள்: {summary}",
+    "valid": true
+  },
+  {
     "text": "மாற்றத்தின் வகை மட்டுமே இங்கே காட்டப்படும், அதன் உள்ளடக்கம் ஒருபோதும் இல்லை.",
     "valid": true
   },
@@ -57312,7 +57724,15 @@
     "valid": true
   },
   {
+    "text": "மிக அதிகம்",
+    "valid": true
+  },
+  {
     "text": "மிக முக்கியம்",
+    "valid": true
+  },
+  {
+    "text": "மிகக் குறைவு",
     "valid": true
   },
   {
@@ -57765,6 +58185,10 @@
   },
   {
     "text": "முந்தைய பக்கம்",
+    "valid": true
+  },
+  {
+    "text": "முந்தைய பதிப்புகள்",
     "valid": true
   },
   {
@@ -58744,6 +59168,10 @@
     "valid": true
   },
   {
+    "text": "வருகைக் குறிகள்",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பணியாளர்",
     "valid": true
   },
@@ -59385,6 +59813,10 @@
   },
   {
     "text": "வாயில் வழியாகச் செல்லும் பார்வையாளர் அல்லது வாகனத்தைப் பதிவு செய்யவும். இணையம் இன்றியும் செயல்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பு: {level}",
     "valid": true
   },
   {
