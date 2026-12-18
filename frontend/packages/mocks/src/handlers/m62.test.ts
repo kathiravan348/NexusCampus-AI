@@ -167,7 +167,7 @@ describe("M62 read handlers", () => {
       assertNoSealedText(JSON.stringify(added));
     }
     const before = mockDb.auditEvents.length;
-    expect((await get(NB.points, USER.rvTom, rv)).status).toBe(403);
+    expect((await get(NB.incidents, USER.rvTom, rv)).status).toBe(403);
     expect((await get(`/safeguarding-cases/${SAFEGUARDING_CASE.lsIshaanConcern}`)).status).toBe(
       404,
     );
@@ -193,12 +193,14 @@ describe("M62 read handlers", () => {
     }
   });
 
-  it("denies teachers (behaviour record only), guardians and learners on every endpoint", async () => {
+  it("allows teachers only their own points and denies guardians and learners", async () => {
     for (const userId of [USER.rvTom, USER.rvGrace, USER.rvOliver]) {
       for (const path of Object.values(NB)) {
         const response = await get(path, userId, rv);
-        expect(response.status, `${userId} ${path}`).toBe(403);
-        assertNoSealedText(await response.text());
+        expect(response.status, `${userId} ${path}`).toBe(
+          userId === USER.rvTom && path === NB.points ? 200 : 403,
+        );
+        if (response.status !== 200) assertNoSealedText(await response.text());
       }
     }
   });
