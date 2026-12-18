@@ -1,5 +1,12 @@
 import { MealPlanSchema, type MealPlan } from "@nexus/contracts";
-import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useMealPlans } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -7,6 +14,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM54Permission } from "./actionError";
+import { MealPlanDialog, MealPlanStatusSelect } from "./MealPlanDialog";
 import { card } from "./MenusTab";
 
 type MealPlanStatus = MealPlan["status"];
@@ -21,6 +30,7 @@ const STATUS_TONE: Readonly<Record<MealPlanStatus, "success" | "warning" | "neut
 export function MealPlansTab() {
   const t = useText();
   const [status, setStatus] = useState<MealPlanStatus | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const plans = useMealPlans(status === "" ? {} : { status });
 
   const options = [
@@ -33,7 +43,17 @@ export function MealPlansTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m54.tab.mealPlans")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m54.tab.mealPlans")}</h2>
+        <MealPlanDialog onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m54.filter.status")}
@@ -49,7 +69,7 @@ export function MealPlansTab() {
       ) : (
         <ul aria-label={t("m54.tab.mealPlans")} className="grid gap-2 sm:grid-cols-2">
           {plans.data.items.map((plan) => (
-            <MealPlanRow key={plan.id} plan={plan} />
+            <MealPlanRow key={plan.id} plan={plan} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -57,8 +77,15 @@ export function MealPlansTab() {
   );
 }
 
-function MealPlanRow({ plan }: { readonly plan: MealPlan }) {
+function MealPlanRow({
+  plan,
+  onNotice,
+}: {
+  readonly plan: MealPlan;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
+  const canManage = useM54Permission("m54.menu.manage");
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const learner = usePatientName("learner", plan.learnerId);
@@ -68,9 +95,11 @@ function MealPlanRow({ plan }: { readonly plan: MealPlan }) {
     <li className={card}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-semibold text-text-primary">{learner}</h3>
-        <Badge tone={STATUS_TONE[plan.status]}>
-          {t(`m54.mealPlan.status.${camel(plan.status)}`)}
-        </Badge>
+        {!canManage && (
+          <Badge tone={STATUS_TONE[plan.status]}>
+            {t(`m54.mealPlan.status.${camel(plan.status)}`)}
+          </Badge>
+        )}
       </div>
       <p className="text-body-sm font-medium text-text-primary">{plan.name}</p>
       <p className="text-body-sm text-text-secondary">{t("m54.mealPlan.services", { services })}</p>
@@ -83,6 +112,7 @@ function MealPlanRow({ plan }: { readonly plan: MealPlan }) {
       <p className="text-body-sm font-medium text-text-primary">
         {formatMoney(plan.price, plan.currency, safeLocale)}
       </p>
+      <MealPlanStatusSelect plan={plan} onNotice={onNotice} />
     </li>
   );
 }
