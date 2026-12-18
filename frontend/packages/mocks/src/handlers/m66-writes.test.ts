@@ -5,7 +5,12 @@ import { TENANT, USER } from "../fixtures";
 import { server } from "../node";
 
 const tenant = TENANT.riverside;
-function post(path: string, body?: unknown, user: string = USER.rvHelen, key = crypto.randomUUID()) {
+function post(
+  path: string,
+  body?: unknown,
+  user: string = USER.rvHelen,
+  key = crypto.randomUUID(),
+) {
   return fetch(`http://localhost/api/v1${path}`, {
     method: "POST",
     headers: {
@@ -18,7 +23,10 @@ function post(path: string, body?: unknown, user: string = USER.rvHelen, key = c
   });
 }
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
-afterEach(() => { server.resetHandlers(); resetMockDb(); });
+afterEach(() => {
+  server.resetHandlers();
+  resetMockDb();
+});
 afterAll(() => server.close());
 
 it("creates a trip and requires human risk approval before opening consent", async () => {
@@ -26,13 +34,19 @@ it("creates a trip and requires human risk approval before opening consent", asy
   const plan = mockDb.tripVersions.find((v) => v.tripId === original.id)!;
   const body = {
     trip: {
-      campusId: original.campusId, title: "New trip",
+      campusId: original.campusId,
+      title: "New trip",
       leaderStaffProfileId: original.leaderStaffProfileId,
-      staffStaffProfileIds: original.staffStaffProfileIds, learnerIds: original.learnerIds,
+      staffStaffProfileIds: original.staffStaffProfileIds,
+      learnerIds: original.learnerIds,
     },
     version: {
-      departsAt: plan.departsAt, returnsAt: plan.returnsAt, destination: plan.destination,
-      itinerary: plan.itinerary, costPerLearner: plan.costPerLearner, currency: plan.currency,
+      departsAt: plan.departsAt,
+      returnsAt: plan.returnsAt,
+      destination: plan.destination,
+      itinerary: plan.itinerary,
+      costPerLearner: plan.costPerLearner,
+      currency: plan.currency,
       changeSummary: null,
     },
   };
@@ -46,13 +60,18 @@ it("creates a trip and requires human risk approval before opening consent", asy
   expect(mockDb.trips).toHaveLength(count);
   const path = `/trips/${trip.id}/status`;
   expect((await post(path, { action: "open_consent" })).status).toBe(409);
-  const hazards = [{ hazard: "Road crossing", likelihood: 2, severity: 3, controls: "Use crossing" }];
+  const hazards = [
+    { hazard: "Road crossing", likelihood: 2, severity: 3, controls: "Use crossing" },
+  ];
   expect((await post("/risk-assessments", { tripId: trip.id, hazards })).status).toBe(201);
   const risk = mockDb.riskAssessments.at(-1)!;
   expect((await post(`/risk-assessments/${risk.id}/approve`)).status).toBe(200);
   expect((await post(path, { action: "open_consent" })).status).toBe(200);
   expect((await post(path, { action: "confirm" })).status).toBe(200);
-  expect((await post(`/trips/${trip.id}/versions`, { ...body.version, changeSummary: "Updated plan" })).status).toBe(201);
+  expect(
+    (await post(`/trips/${trip.id}/versions`, { ...body.version, changeSummary: "Updated plan" }))
+      .status,
+  ).toBe(201);
   expect(mockDb.trips.at(-1)?.status).toBe("open_for_consent");
   expect((await post("/trips", body, USER.rvGrace)).status).toBe(403);
 });

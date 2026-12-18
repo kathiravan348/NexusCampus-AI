@@ -1,9 +1,21 @@
-﻿import {
-  TripSchema, TripVersionSchema, RiskAssessmentSchema, TripAiDraftSchema,
-  TripConsentSchema, TripPaymentSchema, TripRollCallSchema,
-  type TripCreateInput, type TripInput, type TripVersionInput, type TripStatusInput,
-  type RiskAssessmentInput, type TripAiDraftDecisionInput, type TripConsentInput,
-  type TripPaymentInput, type TripRollCallInput, type TripRollCall,
+import {
+  TripSchema,
+  TripVersionSchema,
+  RiskAssessmentSchema,
+  TripAiDraftSchema,
+  TripConsentSchema,
+  TripPaymentSchema,
+  TripRollCallSchema,
+  type TripCreateInput,
+  type TripInput,
+  type TripVersionInput,
+  type TripLifecycleInput,
+  type RiskAssessmentInput,
+  type TripAiDraftDecisionInput,
+  type TripConsentInput,
+  type TripPaymentInput,
+  type TripRollCallInput,
+  type TripRollCall,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Parser } from "../client";
@@ -41,50 +53,92 @@ export function useCreateTrip() {
   return useOnlineWrite("POST", (body: TripCreateInput) => ({ path: "/trips", body }), TripSchema);
 }
 export function useUpdateTrip() {
-  return useOnlineWrite("PATCH", ({ tripId, input }: { tripId: string; input: TripInput }) => ({
-    path: `/trips/${encodeURIComponent(tripId)}`, body: input,
-  }), TripSchema);
+  return useOnlineWrite(
+    "PATCH",
+    ({ tripId, input }: { tripId: string; input: TripInput }) => ({
+      path: `/trips/${encodeURIComponent(tripId)}`,
+      body: input,
+    }),
+    TripSchema,
+  );
 }
 export function useAddTripVersion() {
-  return useOnlineWrite("POST", ({ tripId, input }: { tripId: string; input: TripVersionInput }) => ({
-    path: `/trips/${encodeURIComponent(tripId)}/versions`, body: input,
-  }), TripVersionSchema);
+  return useOnlineWrite(
+    "POST",
+    ({ tripId, input }: { tripId: string; input: TripVersionInput }) => ({
+      path: `/trips/${encodeURIComponent(tripId)}/versions`,
+      body: input,
+    }),
+    TripVersionSchema,
+  );
 }
-export function useSetTripStatus() {
-  return useOnlineWrite("POST", ({ tripId, input }: { tripId: string; input: TripStatusInput }) => ({
-    path: `/trips/${encodeURIComponent(tripId)}/status`, body: input,
-  }), TripSchema);
+export function useSetExcursionStatus() {
+  return useOnlineWrite(
+    "POST",
+    ({ tripId, input }: { tripId: string; input: TripLifecycleInput }) => ({
+      path: `/trips/${encodeURIComponent(tripId)}/status`,
+      body: input,
+    }),
+    TripSchema,
+  );
 }
 export function useAddRiskAssessment() {
-  return useOnlineWrite("POST", (body: RiskAssessmentInput) => ({ path: "/risk-assessments", body }), RiskAssessmentSchema);
+  return useOnlineWrite(
+    "POST",
+    (body: RiskAssessmentInput) => ({ path: "/risk-assessments", body }),
+    RiskAssessmentSchema,
+  );
 }
 export function useApproveRiskAssessment() {
-  return useOnlineWrite("POST", ({ assessmentId }: { assessmentId: string }) => ({
-    path: `/risk-assessments/${encodeURIComponent(assessmentId)}/approve`,
-  }), RiskAssessmentSchema);
+  return useOnlineWrite(
+    "POST",
+    ({ assessmentId }: { assessmentId: string }) => ({
+      path: `/risk-assessments/${encodeURIComponent(assessmentId)}/approve`,
+    }),
+    RiskAssessmentSchema,
+  );
 }
 export function useDecideTripAiDraft() {
-  return useOnlineWrite("POST", ({ draftId, input }: { draftId: string; input: TripAiDraftDecisionInput }) => ({
-    path: `/trip-ai-drafts/${encodeURIComponent(draftId)}/decide`, body: input,
-  }), TripAiDraftSchema);
+  return useOnlineWrite(
+    "POST",
+    ({ draftId, input }: { draftId: string; input: TripAiDraftDecisionInput }) => ({
+      path: `/trip-ai-drafts/${encodeURIComponent(draftId)}/decide`,
+      body: input,
+    }),
+    TripAiDraftSchema,
+  );
 }
 export function useRecordTripConsent() {
-  return useOnlineWrite("POST", (body: TripConsentInput) => ({ path: "/trip-consents", body }), TripConsentSchema);
+  return useOnlineWrite(
+    "POST",
+    (body: TripConsentInput) => ({ path: "/trip-consents", body }),
+    TripConsentSchema,
+  );
 }
 export function usePayTrip() {
-  return useOnlineWrite("POST", (body: TripPaymentInput) => ({ path: "/trip-payments", body }), TripPaymentSchema, true);
+  return useOnlineWrite(
+    "POST",
+    (body: TripPaymentInput) => ({ path: "/trip-payments", body }),
+    TripPaymentSchema,
+    true,
+  );
 }
 export function useRecordTripRollCall() {
   const { scope } = useServices();
   const qc = useQueryClient();
   return useOutboxMutation<TripRollCallInput, TripRollCall>({
-    moduleId: "M66", operation: "rollcall.record", mergeRule: "append-only", priority: "high",
+    moduleId: "M66",
+    operation: "rollcall.record",
+    mergeRule: "append-only",
+    priority: "high",
     send: async (client, body, key) => {
       const result = await client.send("POST", "/trip-roll-calls", body, TripRollCallSchema, {
         headers: idempotencyHeaders(key),
       });
       if (scope)
-        await qc.invalidateQueries({ queryKey: queryKeys.m66.tripRollCalls(scope, null).slice(0, -1) });
+        await qc.invalidateQueries({
+          queryKey: queryKeys.m66.tripRollCalls(scope, null).slice(0, -1),
+        });
       return result;
     },
   });

@@ -1,6 +1,10 @@
 ﻿import {
-  TripConsentInputSchema, TripConsentSchema, TripPaymentInputSchema, TripPaymentSchema,
-  TripRollCallInputSchema, TripRollCallSchema,
+  TripConsentInputSchema,
+  TripConsentSchema,
+  TripPaymentInputSchema,
+  TripPaymentSchema,
+  TripRollCallInputSchema,
+  TripRollCallSchema,
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
@@ -14,16 +18,25 @@ import { json, newId } from "./write";
 
 function linked(ctx: Context, learnerId: string, guardianId: string) {
   const learner = tenantRow(mockDb.learners, ctx.tenantId, learnerId);
-  return mockDb.guardianRelationships.some((r) =>
-    r.tenantId === ctx.tenantId && r.guardianPersonId === guardianId && r.learnerPersonId === learner.personId);
+  return mockDb.guardianRelationships.some(
+    (r) =>
+      r.tenantId === ctx.tenantId &&
+      r.guardianPersonId === guardianId &&
+      r.learnerPersonId === learner.personId,
+  );
 }
 
 function familyTrip(ctx: Context, tripId: string, learnerId: string, paper: boolean) {
   const trip = scopedTrip(ctx.viewer, tripId);
-  if (!trip.learnerIds.includes(learnerId) ||
-      (paper ? !ctx.staffId || !ctx.viewer.permissions.has(MANAGE) :
-        !ctx.guardian || !ctx.viewer.permissions.has(FAMILY) || !ownLearnerIds(ctx.viewer).has(learnerId) ||
-        !linked(ctx, learnerId, ctx.viewer.personId)))
+  if (
+    !trip.learnerIds.includes(learnerId) ||
+    (paper
+      ? !ctx.staffId || !ctx.viewer.permissions.has(MANAGE)
+      : !ctx.guardian ||
+        !ctx.viewer.permissions.has(FAMILY) ||
+        !ownLearnerIds(ctx.viewer).has(learnerId) ||
+        !linked(ctx, learnerId, ctx.viewer.personId))
+  )
     throw new ApiFailure("not_found");
   if (trip.status === "planning" && !paper) throw new ApiFailure("not_found");
   return trip;
@@ -37,13 +50,25 @@ function consent(ctx: Context) {
   if (!["open_for_consent", "confirmed"].includes(trip.status)) throw new ApiFailure("conflict");
   const guardianPersonId = body.guardianPersonId ?? ctx.viewer.personId;
   if (!linked(ctx, body.learnerId, guardianPersonId)) throw new ApiFailure("not_found");
-  const latest = mockDb.tripConsents.filter((c) =>
-    c.tenantId === ctx.tenantId && c.tripId === trip.id && c.tripVersion === trip.currentVersion &&
-    c.learnerId === body.learnerId && c.guardianPersonId === guardianPersonId).at(-1);
-  if (body.decision === "withdrawn" && latest?.decision !== "given") throw new ApiFailure("conflict");
+  const latest = mockDb.tripConsents
+    .filter(
+      (c) =>
+        c.tenantId === ctx.tenantId &&
+        c.tripId === trip.id &&
+        c.tripVersion === trip.currentVersion &&
+        c.learnerId === body.learnerId &&
+        c.guardianPersonId === guardianPersonId,
+    )
+    .at(-1);
+  if (body.decision === "withdrawn" && latest?.decision !== "given")
+    throw new ApiFailure("conflict");
   const row = input(TripConsentSchema, {
-    ...body, guardianPersonId, id: newId("trip-consent"), tenantId: ctx.tenantId,
-    tripVersion: trip.currentVersion, at: ctx.now,
+    ...body,
+    guardianPersonId,
+    id: newId("trip-consent"),
+    tenantId: ctx.tenantId,
+    tripVersion: trip.currentVersion,
+    at: ctx.now,
   });
   return create(mockDb.tripConsents, row, "tripConsent");
 }
@@ -52,25 +77,61 @@ function pay(ctx: Context) {
   const body = input(TripPaymentInputSchema, ctx.raw);
   const trip = familyTrip(ctx, body.tripId, body.learnerId, body.method === "waived");
   const version = currentVersion(trip);
-  if (version.costPerLearner === 0 || mockDb.tripPayments.some((p) =>
-    p.tenantId === ctx.tenantId && p.tripId === trip.id && p.learnerId === body.learnerId))
+  if (
+    version.costPerLearner === 0 ||
+    mockDb.tripPayments.some(
+      (p) => p.tenantId === ctx.tenantId && p.tripId === trip.id && p.learnerId === body.learnerId,
+    )
+  )
     throw new ApiFailure("conflict");
   const id = newId("trip-payment");
   const learner = tenantRow(mockDb.learners, ctx.tenantId, body.learnerId);
-  const wallet = body.method === "wallet" ? found(mockDb.wallets.find((w) =>
-    w.tenantId === ctx.tenantId && w.holderKind === "learner" && w.holderRefId === learner.roleProfileId)) : null;
-  const entry = wallet ? prepareWalletEntry(wallet, {
-    id: newId("wallet-entry"), tenantId: ctx.tenantId, walletId: wallet.id, kind: "purchase",
-    amount: -version.costPerLearner, currency: version.currency, sourceModule: "M66",
-    sourceRefId: id, reversesEntryId: null, at: ctx.now,
-    recordedByStaffProfileId: null, clientId: null, deviceId: null,
-  }) : null;
+  const wallet =
+    body.method === "wallet"
+      ? found(
+          mockDb.wallets.find(
+            (w) =>
+              w.tenantId === ctx.tenantId &&
+              w.holderKind === "learner" &&
+              w.holderRefId === learner.roleProfileId,
+          ),
+        )
+      : null;
+  const entry = wallet
+    ? prepareWalletEntry(wallet, {
+        id: newId("wallet-entry"),
+        tenantId: ctx.tenantId,
+        walletId: wallet.id,
+        kind: "purchase",
+        amount: -version.costPerLearner,
+        currency: version.currency,
+        sourceModule: "M66",
+        sourceRefId: id,
+        reversesEntryId: null,
+        at: ctx.now,
+        recordedByStaffProfileId: null,
+        clientId: null,
+        deviceId: null,
+      })
+    : null;
   const row = input(TripPaymentSchema, {
-    ...body, id, tenantId: ctx.tenantId, amount: version.costPerLearner, currency: version.currency,
-    walletEntryId: entry?.id ?? null, waivedByStaffProfileId: body.method === "waived" ? ctx.staffId : null, at: ctx.now,
+    ...body,
+    id,
+    tenantId: ctx.tenantId,
+    amount: version.costPerLearner,
+    currency: version.currency,
+    walletEntryId: entry?.id ?? null,
+    waivedByStaffProfileId: body.method === "waived" ? ctx.staffId : null,
+    at: ctx.now,
   });
   const result = create(mockDb.tripPayments, row, "tripPayment");
-  return { ...result, apply: () => { if (wallet && entry) appendWalletEntry(wallet, entry); result.apply(); } };
+  return {
+    ...result,
+    apply: () => {
+      if (wallet && entry) appendWalletEntry(wallet, entry);
+      result.apply();
+    },
+  };
 }
 
 function rollScope(ctx: Context, tripId: string) {
@@ -83,7 +144,9 @@ function rollScope(ctx: Context, tripId: string) {
 function roll(ctx: Context) {
   const body = input(TripRollCallInputSchema, ctx.raw);
   const trip = rollScope(ctx, body.tripId);
-  const existing = mockDb.tripRollCalls.find((r) => r.tenantId === ctx.tenantId && r.clientId === body.clientId);
+  const existing = mockDb.tripRollCalls.find(
+    (r) => r.tenantId === ctx.tenantId && r.clientId === body.clientId,
+  );
   if (existing) {
     rollScope(ctx, existing.tripId);
     if (existing.deviceId !== body.deviceId) throw new ApiFailure("conflict");
@@ -92,7 +155,10 @@ function roll(ctx: Context) {
   if (trip.status !== "running" || body.marks.some((m) => !trip.learnerIds.includes(m.learnerId)))
     throw new ApiFailure("conflict");
   const row = input(TripRollCallSchema, {
-    ...body, id: newId("trip-roll-call"), tenantId: ctx.tenantId, takenByStaffProfileId: ctx.staffId,
+    ...body,
+    id: newId("trip-roll-call"),
+    tenantId: ctx.tenantId,
+    takenByStaffProfileId: ctx.staffId,
   });
   return create(mockDb.tripRollCalls, row, "tripRollCall");
 }
