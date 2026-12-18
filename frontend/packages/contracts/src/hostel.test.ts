@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   AllocationSuggestionSchema,
+  BedAllocationInputSchema,
+  RollCallInputSchema,
+  OutPassRequestInputSchema,
   BedAllocationSchema,
   HostelBlockSchema,
   HostelRoomSchema,
@@ -205,5 +208,37 @@ describe("hostel contracts reject unsafe records", () => {
     ["aiGenerated false", AllocationSuggestionSchema, { ...suggestion, aiGenerated: false }],
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe("hostel write inputs", () => {
+  it("requires device identity and rejects server-owned fields", () => {
+    const { blockId, kind, takenAt, clientId, deviceId } = rollCall;
+    const body = { blockId, kind, takenAt, clientId, deviceId };
+    expect(RollCallInputSchema.safeParse(body).success).toBe(true);
+    expect(RollCallInputSchema.safeParse({ ...body, deviceId: null }).success).toBe(false);
+    expect(RollCallInputSchema.safeParse(rollCall).success).toBe(false);
+  });
+
+  it("rejects reversed allocation dates and pass windows", () => {
+    expect(
+      BedAllocationInputSchema.safeParse({
+        roomId: allocation.roomId,
+        learnerId: allocation.learnerId,
+        bedNumber: 1,
+        fromDate: "2026-12-02",
+        toDate: "2026-12-01",
+      }).success,
+    ).toBe(false);
+    expect(
+      OutPassRequestInputSchema.safeParse({
+        learnerId: approved.learnerId,
+        reason: approved.reason,
+        leaveAt: approved.returnBy,
+        returnBy: approved.leaveAt,
+        collectorKind: approved.collectorKind,
+        collectorRefId: approved.collectorRefId,
+      }).success,
+    ).toBe(false);
   });
 });
