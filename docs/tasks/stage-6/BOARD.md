@@ -99,7 +99,7 @@
 | NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
 | NEX-580 | M61 files (mocks + services): allergy emergency-plan and immunisation evidence upload (D126 two-step) and short-lived signed fetch links, same visibility as the row; audited (D202) | B | done | Codex | 570 |
 | NEX-581 | M61 file controls: attach and open plan / evidence files in the Health centre forms, anaphylaxis allergies with their plan, i18n, guides (D202) | C | planned | → Gemini | 580, 571 |
-| NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | planned | → Codex | 556 |
+| NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | ready-for-review | Codex | 556 |
 | NEX-583 | M52 write controls in the Transport screens (offline L3 boarding scans), i18n, guides (D197) | C | draft | — | 582, 525 |
 | NEX-584 | M53 writes (mocks + services): blocks and rooms, bed allocations, roll calls and marks (L2 outbox, append-only), out-pass requests / guardian approval / decisions, mess subscriptions, allocation suggestion decisions (D197) | B | planned | → Codex | 557 |
 | NEX-585 | M53 write controls in the Hostel screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 584, 526 |

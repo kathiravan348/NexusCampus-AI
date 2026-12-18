@@ -38,10 +38,8 @@ export const RouteStopSchema = z.strictObject({
 });
 export type RouteStop = z.infer<typeof RouteStopSchema>;
 
-export const TransportRouteSchema = z
+export const TransportRouteInputSchema = z
   .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
     campusId: IdSchema,
     code: z
       .string()
@@ -60,6 +58,11 @@ export const TransportRouteSchema = z
       issue(ctx, "stops", "scheduled times must not go backwards along the route");
     }
   });
+export type TransportRouteInput = z.infer<typeof TransportRouteInputSchema>;
+export const TransportRouteSchema = TransportRouteInputSchema.safeExtend({
+  id: IdSchema,
+  tenantId: IdSchema,
+});
 export type TransportRoute = z.infer<typeof TransportRouteSchema>;
 
 export const VehicleKindSchema = z.enum(["bus", "minibus", "van", "car"]);
@@ -78,10 +81,8 @@ export const VehicleSchema = z.strictObject({
 });
 export type Vehicle = z.infer<typeof VehicleSchema>;
 
-export const DriverAssignmentSchema = z
+export const DriverAssignmentInputSchema = z
   .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
     vehicleId: IdSchema,
     driverStaffProfileId: IdSchema,
     attendantStaffProfileId: IdSchema.nullable(),
@@ -95,23 +96,31 @@ export const DriverAssignmentSchema = z
     if (a.validTo !== null && a.validTo < a.validFrom)
       issue(ctx, "validTo", "validTo is before validFrom");
   });
+export type DriverAssignmentInput = z.infer<typeof DriverAssignmentInputSchema>;
+export const DriverAssignmentSchema = DriverAssignmentInputSchema.safeExtend({
+  id: IdSchema,
+  tenantId: IdSchema,
+});
 export type DriverAssignment = z.infer<typeof DriverAssignmentSchema>;
 
-export const StopAssignmentSchema = z
+export const StopAssignmentInputSchema = z
   .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
     learnerId: IdSchema,
     routeId: IdSchema,
     stopId: IdSchema,
     validFrom: IsoDateSchema,
     validTo: IsoDateSchema.nullable(),
-    createdAt: UtcDateTimeSchema,
   })
   .refine((a) => a.validTo === null || a.validTo >= a.validFrom, {
     message: "validTo is before validFrom",
     path: ["validTo"],
   });
+export type StopAssignmentInput = z.infer<typeof StopAssignmentInputSchema>;
+export const StopAssignmentSchema = StopAssignmentInputSchema.safeExtend({
+  id: IdSchema,
+  tenantId: IdSchema,
+  createdAt: UtcDateTimeSchema,
+});
 export type StopAssignment = z.infer<typeof StopAssignmentSchema>;
 
 export const TransportTripStatusSchema = z.enum(["scheduled", "running", "completed", "cancelled"]);
@@ -217,3 +226,32 @@ export const RouteSuggestionSchema = z
     }
   });
 export type RouteSuggestion = z.infer<typeof RouteSuggestionSchema>;
+
+export const VehicleInputSchema = VehicleSchema.omit({ id: true, tenantId: true });
+export type VehicleInput = z.infer<typeof VehicleInputSchema>;
+
+export const TripStatusInputSchema = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("start") }),
+  z.strictObject({ action: z.literal("end"), delayMinutes: z.int().min(0).max(600).nullable() }),
+  z.strictObject({ action: z.literal("cancel") }),
+]);
+export type TripStatusInput = z.infer<typeof TripStatusInputSchema>;
+
+export const BoardingScanInputSchema = BoardingScanSchema.omit({
+  id: true,
+  tenantId: true,
+  recordedByStaffProfileId: true,
+}).extend({ deviceId: IdSchema });
+export type BoardingScanInput = z.infer<typeof BoardingScanInputSchema>;
+
+export const DelayAlertInputSchema = DelayAlertSchema.pick({
+  tripId: true,
+  delayMinutes: true,
+  message: true,
+});
+export type DelayAlertInput = z.infer<typeof DelayAlertInputSchema>;
+
+export const RouteSuggestionDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "edited", "rejected"]),
+});
+export type RouteSuggestionDecisionInput = z.infer<typeof RouteSuggestionDecisionInputSchema>;
