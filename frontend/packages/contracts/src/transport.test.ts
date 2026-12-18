@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   BoardingScanSchema,
+  BoardingScanInputSchema,
+  TransportRouteInputSchema,
+  DriverAssignmentInputSchema,
+  StopAssignmentInputSchema,
+  TripStatusInputSchema,
+  VehicleInputSchema,
+  DelayAlertInputSchema,
+  RouteSuggestionDecisionInputSchema,
   DelayAlertSchema,
   DriverAssignmentSchema,
   RouteSuggestionSchema,
@@ -204,5 +212,84 @@ describe("transport contracts reject unsafe records", () => {
     ["aiGenerated false", RouteSuggestionSchema, { ...suggestion, aiGenerated: false }],
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe("M52 strict write inputs", () => {
+  it("keeps the route, crew and date rules", () => {
+    const { id, tenantId, ...routeInput } = route;
+    expect(TransportRouteInputSchema.parse(routeInput)).toEqual(routeInput);
+    expect(TransportRouteInputSchema.safeParse({ ...routeInput, id, tenantId }).success).toBe(
+      false,
+    );
+    expect(
+      TransportRouteInputSchema.safeParse({
+        ...routeInput,
+        stops: [route.stops[0], route.stops[0]],
+      }).success,
+    ).toBe(false);
+    const driver = {
+      vehicleId: crew.vehicleId,
+      driverStaffProfileId: crew.driverStaffProfileId,
+      attendantStaffProfileId: crew.attendantStaffProfileId,
+      validFrom: crew.validFrom,
+      validTo: null,
+    };
+    expect(DriverAssignmentInputSchema.parse(driver)).toEqual(driver);
+    expect(
+      DriverAssignmentInputSchema.safeParse({
+        ...driver,
+        attendantStaffProfileId: driver.driverStaffProfileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      StopAssignmentInputSchema.safeParse({
+        learnerId: boarded.learnerId,
+        routeId: route.id,
+        stopId: boarded.stopId,
+        validFrom: "2026-12-18",
+        validTo: "2026-12-17",
+      }).success,
+    ).toBe(false);
+    const vehicle = {
+      plate: bus.plate,
+      seats: bus.seats,
+      kind: bus.kind,
+      trackerProvider: bus.trackerProvider,
+      fitnessCertificateExpiresOn: bus.fitnessCertificateExpiresOn,
+      active: bus.active,
+    };
+    expect(VehicleInputSchema.parse(vehicle)).toEqual(vehicle);
+  });
+
+  it("requires device ids, prohibits coordinates and restricts trip actions", () => {
+    const { id, tenantId, recordedByStaffProfileId, ...scan } = boarded;
+    expect(BoardingScanInputSchema.parse(scan)).toEqual(scan);
+    expect(
+      BoardingScanInputSchema.safeParse({
+        ...scan,
+        id,
+        tenantId,
+        recordedByStaffProfileId,
+      }).success,
+    ).toBe(false);
+    expect(BoardingScanInputSchema.safeParse({ ...scan, deviceId: null }).success).toBe(false);
+    expect(BoardingScanInputSchema.safeParse({ ...scan, latitude: 13 }).success).toBe(false);
+    expect(TripStatusInputSchema.parse({ action: "end", delayMinutes: null })).toEqual({
+      action: "end",
+      delayMinutes: null,
+    });
+    expect(TripStatusInputSchema.safeParse({ action: "start", delayMinutes: 0 }).success).toBe(
+      false,
+    );
+    expect(TripStatusInputSchema.safeParse({ action: "end", delayMinutes: 601 }).success).toBe(
+      false,
+    );
+    expect(
+      DelayAlertInputSchema.parse({ tripId: running.id, delayMinutes: 1, message: "Late" }),
+    ).toBeTruthy();
+    expect(RouteSuggestionDecisionInputSchema.safeParse({ decision: "pending" }).success).toBe(
+      false,
+    );
   });
 });
