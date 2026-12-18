@@ -46,10 +46,9 @@ describe("M67 mutation hooks", () => {
     const invalidate = vi.spyOn(client, "invalidateQueries");
     act(() => result.current.mutate(data));
     await waitFor(() => expect(result.current.isSuccess).toBe(true), { timeout: 5000 });
-    expect(send).toHaveBeenCalledWith(
-      "POST", "/recruiters", data, expect.anything(),
-      { headers: expect.objectContaining({ "Idempotency-Key": expect.any(String) }) },
-    );
+    expect(send).toHaveBeenCalledWith("POST", "/recruiters", data, expect.anything(), {
+      headers: expect.objectContaining({ "Idempotency-Key": expect.any(String) }),
+    });
     expect(invalidate).toHaveBeenCalled();
   });
 });

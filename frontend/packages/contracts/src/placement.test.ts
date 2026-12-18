@@ -206,38 +206,94 @@ describe("placement contracts reject unsafe records", () => {
 describe("placement write inputs", () => {
   it("accepts strict create inputs and partial patches", () => {
     const { name, sector, website, contactName, contactEmail } = recruiter;
-    expect(RecruiterInputSchema.parse({ name, sector, website, contactName, contactEmail })).toBeTruthy();
+    expect(
+      RecruiterInputSchema.parse({ name, sector, website, contactName, contactEmail }),
+    ).toBeTruthy();
     expect(RecruiterPatchSchema.parse({ status: "blocked" })).toEqual({ status: "blocked" });
-    const { recruiterId, title, roles, mode, opensAt, closesAt, eligibility, rounds, ctcMin, ctcMax, currency } = drive;
-    const driveInput = { recruiterId, title, roles, mode, opensAt, closesAt, eligibility, rounds, ctcMin, ctcMax, currency };
+    const {
+      recruiterId,
+      title,
+      roles,
+      mode,
+      opensAt,
+      closesAt,
+      eligibility,
+      rounds,
+      ctcMin,
+      ctcMax,
+      currency,
+    } = drive;
+    const driveInput = {
+      recruiterId,
+      title,
+      roles,
+      mode,
+      opensAt,
+      closesAt,
+      eligibility,
+      rounds,
+      ctcMin,
+      ctcMax,
+      currency,
+    };
     expect(PlacementDriveInputSchema.parse(driveInput)).toEqual(driveInput);
-    expect(PlacementDriveInputSchema.safeParse({ ...driveInput, closesAt: opensAt }).success).toBe(false);
+    expect(PlacementDriveInputSchema.safeParse({ ...driveInput, closesAt: opensAt }).success).toBe(
+      false,
+    );
     expect(PlacementDrivePatchSchema.parse({ status: "open" })).toEqual({ status: "open" });
-    expect(PlacementApplicationInputSchema.parse({ driveId: applied.driveId, resumeFileId: applied.resumeFileId })).toBeTruthy();
+    expect(
+      PlacementApplicationInputSchema.parse({
+        driveId: applied.driveId,
+        resumeFileId: applied.resumeFileId,
+      }),
+    ).toBeTruthy();
     expect(RoundResultInputSchema.parse({ outcome: "not_selected" })).toBeTruthy();
-    expect(PlacementOfferInputSchema.parse({
-      applicationId: offer.applicationId, role: offer.role, ctcAnnual: offer.ctcAnnual,
-      currency: offer.currency, joiningOn: offer.joiningOn, offerLetterFileId: offer.offerLetterFileId,
-    })).toBeTruthy();
+    expect(
+      PlacementOfferInputSchema.parse({
+        applicationId: offer.applicationId,
+        role: offer.role,
+        ctcAnnual: offer.ctcAnnual,
+        currency: offer.currency,
+        joiningOn: offer.joiningOn,
+        offerLetterFileId: offer.offerLetterFileId,
+      }),
+    ).toBeTruthy();
     expect(PlacementOfferResponseInputSchema.parse({ response: "accepted" })).toBeTruthy();
-    expect(GuidanceSessionInputSchema.parse({
-      learnerId: guidance.learnerId, at: guidance.at, topic: guidance.topic,
-      notes: guidance.notes, nextStep: guidance.nextStep,
-    })).toBeTruthy();
+    expect(
+      GuidanceSessionInputSchema.parse({
+        learnerId: guidance.learnerId,
+        at: guidance.at,
+        topic: guidance.topic,
+        notes: guidance.notes,
+        nextStep: guidance.nextStep,
+      }),
+    ).toBeTruthy();
     expect(GuidanceSessionPatchSchema.parse({ notes: null })).toEqual({ notes: null });
     expect(ResumeReviewRequestInputSchema.parse({ applicationId: null })).toBeTruthy();
     expect(JobMatchDecisionInputSchema.parse({ decision: "shown" })).toBeTruthy();
   });
 
   it.each([RecruiterPatchSchema, PlacementDrivePatchSchema, GuidanceSessionPatchSchema])(
-    "rejects empty and unknown fields", (schema) => {
+    "rejects empty and unknown fields",
+    (schema) => {
       expect(schema.safeParse({}).success).toBe(false);
       expect(schema.safeParse({ tenantId: "other" }).success).toBe(false);
     },
   );
   it("rejects injected actor, learner and AI decisions", () => {
-    expect(RoundResultInputSchema.safeParse({ outcome: "not_selected", decidedByStaffProfileId: "other" }).success).toBe(false);
-    expect(PlacementApplicationInputSchema.safeParse({ driveId: "drive", resumeFileId: "file", learnerId: "other" }).success).toBe(false);
+    expect(
+      RoundResultInputSchema.safeParse({
+        outcome: "not_selected",
+        decidedByStaffProfileId: "other",
+      }).success,
+    ).toBe(false);
+    expect(
+      PlacementApplicationInputSchema.safeParse({
+        driveId: "drive",
+        resumeFileId: "file",
+        learnerId: "other",
+      }).success,
+    ).toBe(false);
     expect(JobMatchDecisionInputSchema.safeParse({ decision: "pending" }).success).toBe(false);
   });
 });

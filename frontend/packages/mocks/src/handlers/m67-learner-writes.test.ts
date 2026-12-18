@@ -1,4 +1,8 @@
-import { PlacementApplicationSchema, PlacementOfferSchema, ResumeReviewSchema } from "@nexus/contracts";
+import {
+  PlacementApplicationSchema,
+  PlacementOfferSchema,
+  ResumeReviewSchema,
+} from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -16,7 +20,12 @@ function adminUser() {
     (r) => r.tenantId === tenantId && r.roleId === roleId(tenantId, "admin"),
   )!.userId;
 }
-function post(path: string, body: unknown, user: string = learnerUser(), key: string = crypto.randomUUID()) {
+function post(
+  path: string,
+  body: unknown,
+  user: string = learnerUser(),
+  key: string = crypto.randomUUID(),
+) {
   return fetch(`http://localhost/api/v1${path}`, {
     method: "POST",
     headers: {
@@ -30,13 +39,20 @@ function post(path: string, body: unknown, user: string = learnerUser(), key: st
 }
 
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
-afterEach(() => { server.resetHandlers(); resetMockDb(); });
+afterEach(() => {
+  server.resetHandlers();
+  resetMockDb();
+});
 afterAll(() => server.close());
 
 describe("M67 learner writes", () => {
   it("applies once to an open drive, withdraws and rejects other scopes", async () => {
     const drive = mockDb.placementDrives.find((r) => r.tenantId === tenantId)!;
-    Object.assign(drive, { status: "open", opensAt: "2000-01-01T00:00:00Z", closesAt: "2099-01-01T00:00:00Z" });
+    Object.assign(drive, {
+      status: "open",
+      opensAt: "2000-01-01T00:00:00Z",
+      closesAt: "2099-01-01T00:00:00Z",
+    });
     mockDb.placementApplications = mockDb.placementApplications.filter(
       (r) => r.driveId !== drive.id || r.learnerId !== learnerId,
     );
@@ -56,7 +72,9 @@ describe("M67 learner writes", () => {
     expect((await post(`/placement-applications/${application.id}/withdraw`, {})).status).toBe(200);
     drive.status = "closed";
     expect((await post("/placement-applications", body)).status).toBe(409);
-    const other = mockDb.placementApplications.find((r) => r.tenantId === tenantId && r.learnerId !== learnerId)!;
+    const other = mockDb.placementApplications.find(
+      (r) => r.tenantId === tenantId && r.learnerId !== learnerId,
+    )!;
     const forbidden = await post(`/placement-applications/${other.id}/withdraw`, {});
     expect(forbidden.status).toBe(404);
     expect(await forbidden.text()).not.toContain(other.learnerId);
@@ -68,13 +86,23 @@ describe("M67 learner writes", () => {
   });
 
   it("accepts an owned offer and cannot revoke it afterwards", async () => {
-    const app = mockDb.placementApplications.find((r) => r.tenantId === tenantId && r.learnerId === learnerId)!;
+    const app = mockDb.placementApplications.find(
+      (r) => r.tenantId === tenantId && r.learnerId === learnerId,
+    )!;
     app.status = "selected";
     mockDb.placementOffers = mockDb.placementOffers.filter((r) => r.applicationId !== app.id);
-    const made = await post("/placement-offers", {
-      applicationId: app.id, role: "Engineer", ctcAnnual: 12345678, currency: "INR",
-      joiningOn: null, offerLetterFileId: null,
-    }, adminUser());
+    const made = await post(
+      "/placement-offers",
+      {
+        applicationId: app.id,
+        role: "Engineer",
+        ctcAnnual: 12345678,
+        currency: "INR",
+        joiningOn: null,
+        offerLetterFileId: null,
+      },
+      adminUser(),
+    );
     expect(made.status).toBe(201);
     const offer = PlacementOfferSchema.parse(await made.json());
     const accepted = await post(`/placement-offers/${offer.id}/respond`, { response: "accepted" });
@@ -91,7 +119,10 @@ describe("M67 learner writes", () => {
       expect(ResumeReviewSchema.parse(await response.json()).aiGenerated).toBe(true);
     }
     expect((await post("/resume-reviews", { applicationId: null })).status).toBe(409);
-    const invalid = await post("/resume-reviews", { applicationId: null, "private-resume.pdf": "secret" });
+    const invalid = await post("/resume-reviews", {
+      applicationId: null,
+      "private-resume.pdf": "secret",
+    });
     expect(invalid.status).toBe(422);
     expect(await invalid.text()).not.toContain("private-resume.pdf");
   });

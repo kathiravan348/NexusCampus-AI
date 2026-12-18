@@ -35,10 +35,13 @@ export interface Context {
 }
 type Row = { id: string; tenantId: string };
 type Result = ReturnType<typeof save> & { check: (ctx: Context) => void };
-const states = new WeakMap<object, {
-  replay: Map<string, Result>;
-  pending: Map<string, Promise<unknown>>;
-}>();
+const states = new WeakMap<
+  object,
+  {
+    replay: Map<string, Result>;
+    pending: Map<string, Promise<unknown>>;
+  }
+>();
 
 export function scopedSave<T extends Row>(
   rows: T[],
@@ -63,49 +66,55 @@ export function writeM67(
   permission: string,
   action: (ctx: Context) => Result,
 ) {
-  return writeRoute(method, path, { module: "M67", permission }, async ({
-    viewer, request, params, url,
-  }) => {
-    const actor = permission === SUBMIT ? [...ownLearners(viewer)][0] : staffProfileId(viewer);
-    if (!actor) throw new ApiFailure("forbidden");
-    const key = request.headers.get("Idempotency-Key")?.trim();
-    if (!key) return invalidWalletInput("Idempotency-Key");
-    const { tenantId, userId } = viewer;
-    const replayKey = JSON.stringify([tenantId, userId, method, url.pathname, key]);
-    const raw: unknown = await request.json().catch(() => undefined);
-    let state = states.get(mockDb.recruiters);
-    if (!state) {
-      state = { replay: new Map(), pending: new Map() };
-      states.set(mockDb.recruiters, state);
-    }
-    const { replay, pending } = state;
-    const write = (pending.get(tenantId) ?? Promise.resolve()).then(async () => {
-      const ctx = { viewer, actor, raw, id: params["id"] ?? "", now: new Date().toISOString() };
-      const cached = replay.get(replayKey);
-      if (cached) {
-        cached.check(ctx);
-        return json(cached.row, cached.status);
+  return writeRoute(
+    method,
+    path,
+    { module: "M67", permission },
+    async ({ viewer, request, params, url }) => {
+      const actor = permission === SUBMIT ? [...ownLearners(viewer)][0] : staffProfileId(viewer);
+      if (!actor) throw new ApiFailure("forbidden");
+      const key = request.headers.get("Idempotency-Key")?.trim();
+      if (!key) return invalidWalletInput("Idempotency-Key");
+      const { tenantId, userId } = viewer;
+      const replayKey = JSON.stringify([tenantId, userId, method, url.pathname, key]);
+      const raw: unknown = await request.json().catch(() => undefined);
+      let state = states.get(mockDb.recruiters);
+      if (!state) {
+        state = { replay: new Map(), pending: new Map() };
+        states.set(mockDb.recruiters, state);
       }
-      const result = action(ctx);
-      await appendAudit(viewer, {
-        module: "M67", action: permission, targetType: result.targetType,
-        targetId: result.row.id, fields: result.fields,
+      const { replay, pending } = state;
+      const write = (pending.get(tenantId) ?? Promise.resolve()).then(async () => {
+        const ctx = { viewer, actor, raw, id: params["id"] ?? "", now: new Date().toISOString() };
+        const cached = replay.get(replayKey);
+        if (cached) {
+          cached.check(ctx);
+          return json(cached.row, cached.status);
+        }
+        const result = action(ctx);
+        await appendAudit(viewer, {
+          module: "M67",
+          action: permission,
+          targetType: result.targetType,
+          targetId: result.row.id,
+          fields: result.fields,
+        });
+        result.apply();
+        replay.set(replayKey, result);
+        return json(result.row, result.status);
       });
-      result.apply();
-      replay.set(replayKey, result);
-      return json(result.row, result.status);
-    });
-    const tail = write.catch(() => undefined);
-    pending.set(tenantId, tail);
-    try {
-      return await write;
-    } catch (error) {
-      if (error instanceof Response) return error;
-      throw error;
-    } finally {
-      if (pending.get(tenantId) === tail) pending.delete(tenantId);
-    }
-  });
+      const tail = write.catch(() => undefined);
+      pending.set(tenantId, tail);
+      try {
+        return await write;
+      } catch (error) {
+        if (error instanceof Response) return error;
+        throw error;
+      } finally {
+        if (pending.get(tenantId) === tail) pending.delete(tenantId);
+      }
+    },
+  );
 }
 
 function recruiter(ctx: Context, patch: boolean) {
@@ -113,8 +122,12 @@ function recruiter(ctx: Context, patch: boolean) {
   const previous = patch ? tenantRow(mockDb.recruiters, tenantId, ctx.id) : undefined;
   const data = patch ? input(RecruiterPatchSchema, ctx.raw) : input(RecruiterInputSchema, ctx.raw);
   const row = input(RecruiterSchema, {
-    status: "active", ...previous, ...data, tenantId,
-    id: previous?.id ?? newId("recruiter"), createdAt: previous?.createdAt ?? ctx.now,
+    status: "active",
+    ...previous,
+    ...data,
+    tenantId,
+    id: previous?.id ?? newId("recruiter"),
+    createdAt: previous?.createdAt ?? ctx.now,
   });
   return scopedSave(mockDb.recruiters, row, "recruiter", previous, Object.keys(data));
 }
@@ -122,11 +135,17 @@ function recruiter(ctx: Context, patch: boolean) {
 function drive(ctx: Context, patch: boolean) {
   const { tenantId } = ctx.viewer;
   const previous = patch ? tenantRow(mockDb.placementDrives, tenantId, ctx.id) : undefined;
-  const data = patch ? input(PlacementDrivePatchSchema, ctx.raw) : input(PlacementDriveInputSchema, ctx.raw);
+  const data = patch
+    ? input(PlacementDrivePatchSchema, ctx.raw)
+    : input(PlacementDriveInputSchema, ctx.raw);
   const row = input(PlacementDriveSchema, {
-    status: "draft", ...previous, ...data, tenantId,
+    status: "draft",
+    ...previous,
+    ...data,
+    tenantId,
     id: previous?.id ?? newId("placement-drive"),
-    createdAt: previous?.createdAt ?? ctx.now, updatedAt: ctx.now,
+    createdAt: previous?.createdAt ?? ctx.now,
+    updatedAt: ctx.now,
   });
   if (!previous) {
     if (tenantRow(mockDb.recruiters, tenantId, row.recruiterId).status !== "active")
@@ -135,13 +154,23 @@ function drive(ctx: Context, patch: boolean) {
     const next = { draft: "open", open: "closed", closed: "completed", completed: null };
     if (row.status !== previous.status && row.status !== next[previous.status])
       throw new ApiFailure("conflict");
-    if (["closed", "completed"].includes(previous.status) && Object.keys(data).some((k) => k !== "status"))
+    if (
+      ["closed", "completed"].includes(previous.status) &&
+      Object.keys(data).some((k) => k !== "status")
+    )
       throw new ApiFailure("conflict");
-    if (mockDb.placementApplications.some((a) =>
-      a.tenantId === tenantId && a.driveId === row.id && a.currentRound > row.rounds.length))
+    if (
+      mockDb.placementApplications.some(
+        (a) =>
+          a.tenantId === tenantId && a.driveId === row.id && a.currentRound > row.rounds.length,
+      )
+    )
       throw new ApiFailure("conflict");
   }
-  return scopedSave(mockDb.placementDrives, row, "placementDrive", previous, [...Object.keys(data), "updatedAt"]);
+  return scopedSave(mockDb.placementDrives, row, "placementDrive", previous, [
+    ...Object.keys(data),
+    "updatedAt",
+  ]);
 }
 
 function result(ctx: Context) {
@@ -154,27 +183,46 @@ function result(ctx: Context) {
     if (previous.status !== "applied") throw new ApiFailure("conflict");
   } else {
     if (!["shortlisted", "in_rounds"].includes(previous.status)) throw new ApiFailure("conflict");
-    if (outcome === "advance" && ++currentRound > drive.rounds.length) throw new ApiFailure("conflict");
+    if (outcome === "advance" && ++currentRound > drive.rounds.length)
+      throw new ApiFailure("conflict");
   }
   const decided = outcome === "selected" || outcome === "not_selected";
   const row = input(PlacementApplicationSchema, {
-    ...previous, currentRound, status: outcome === "shortlist" ? "shortlisted" : outcome === "advance" ? "in_rounds" : outcome,
-    decidedByStaffProfileId: decided ? ctx.actor : null, updatedAt: ctx.now,
+    ...previous,
+    currentRound,
+    status: outcome === "shortlist" ? "shortlisted" : outcome === "advance" ? "in_rounds" : outcome,
+    decidedByStaffProfileId: decided ? ctx.actor : null,
+    updatedAt: ctx.now,
   });
-  return scopedSave(mockDb.placementApplications, row, "placementApplication", previous,
-    ["status", "currentRound", "decidedByStaffProfileId", "updatedAt"]);
+  return scopedSave(mockDb.placementApplications, row, "placementApplication", previous, [
+    "status",
+    "currentRound",
+    "decidedByStaffProfileId",
+    "updatedAt",
+  ]);
 }
 
 function offer(ctx: Context) {
   const { tenantId } = ctx.viewer;
   const data = input(PlacementOfferInputSchema, ctx.raw);
   const application = tenantRow(mockDb.placementApplications, tenantId, data.applicationId);
-  if (application.status !== "selected" || mockDb.placementOffers.some((o) =>
-    o.tenantId === tenantId && o.applicationId === application.id && ["offered", "accepted"].includes(o.status)))
+  if (
+    application.status !== "selected" ||
+    mockDb.placementOffers.some(
+      (o) =>
+        o.tenantId === tenantId &&
+        o.applicationId === application.id &&
+        ["offered", "accepted"].includes(o.status),
+    )
+  )
     throw new ApiFailure("conflict");
   const row = input(PlacementOfferSchema, {
-    ...data, tenantId, id: newId("placement-offer"), status: "offered",
-    respondedAt: null, createdAt: ctx.now,
+    ...data,
+    tenantId,
+    id: newId("placement-offer"),
+    status: "offered",
+    respondedAt: null,
+    createdAt: ctx.now,
   });
   return scopedSave(mockDb.placementOffers, row, "placementOffer");
 }
@@ -189,15 +237,27 @@ function revoke(ctx: Context) {
 function guidance(ctx: Context, patch: boolean) {
   const { tenantId } = ctx.viewer;
   const previous = patch ? tenantRow(mockDb.guidanceSessions, tenantId, ctx.id) : undefined;
-  if (previous && previous.counsellorStaffProfileId !== ctx.actor) throw new ApiFailure("not_found");
-  const data = patch ? input(GuidanceSessionPatchSchema, ctx.raw) : input(GuidanceSessionInputSchema, ctx.raw);
+  if (previous && previous.counsellorStaffProfileId !== ctx.actor)
+    throw new ApiFailure("not_found");
+  const data = patch
+    ? input(GuidanceSessionPatchSchema, ctx.raw)
+    : input(GuidanceSessionInputSchema, ctx.raw);
   const row = input(GuidanceSessionSchema, {
-    ...previous, ...data, tenantId, id: previous?.id ?? newId("guidance-session"),
+    ...previous,
+    ...data,
+    tenantId,
+    id: previous?.id ?? newId("guidance-session"),
     counsellorStaffProfileId: ctx.actor,
   });
   tenantRow(mockDb.learners, tenantId, row.learnerId);
-  return scopedSave(mockDb.guidanceSessions, row, "guidanceSession", previous, Object.keys(data),
-    (context, current) => current.counsellorStaffProfileId === context.actor);
+  return scopedSave(
+    mockDb.guidanceSessions,
+    row,
+    "guidanceSession",
+    previous,
+    Object.keys(data),
+    (context, current) => current.counsellorStaffProfileId === context.actor,
+  );
 }
 
 function decide(ctx: Context) {
@@ -205,10 +265,16 @@ function decide(ctx: Context) {
   if (previous.decision !== "pending") throw new ApiFailure("conflict");
   const data = input(JobMatchDecisionInputSchema, ctx.raw);
   const row = input(JobMatchSchema, {
-    ...previous, ...data, decidedByStaffProfileId: ctx.actor, decidedAt: ctx.now,
+    ...previous,
+    ...data,
+    decidedByStaffProfileId: ctx.actor,
+    decidedAt: ctx.now,
   });
-  return scopedSave(mockDb.jobMatches, row, "jobMatch", previous,
-    ["decision", "decidedByStaffProfileId", "decidedAt"]);
+  return scopedSave(mockDb.jobMatches, row, "jobMatch", previous, [
+    "decision",
+    "decidedByStaffProfileId",
+    "decidedAt",
+  ]);
 }
 
 export const m67WriteHandlers = [
@@ -223,4 +289,3 @@ export const m67WriteHandlers = [
   writeM67("patch", "/guidance-sessions/:id", MANAGE, (ctx) => guidance(ctx, true)),
   writeM67("post", "/job-matches/:id/decide", DECIDE, decide),
 ];
-
