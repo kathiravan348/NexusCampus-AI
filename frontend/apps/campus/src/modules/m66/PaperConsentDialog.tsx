@@ -19,11 +19,9 @@ import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { m66ErrorKey, serverFieldPaths, useM66Permission } from "./actionError";
 import { ActionModal, isFamilyTrip, LearnerSelectField } from "./ConsentPaymentDialogs";
+import { ACCEPT, checkScanFile, paperLinkErrorKey } from "./ConsentScanLink";
 import { RiskFooter as Footer } from "./RiskDialogs";
 
-const ACCEPT = "application/pdf,image/jpeg,image/png";
-const ALLOWED_TYPES: ReadonlySet<string> = new Set(["application/pdf", "image/jpeg", "image/png"]);
-const MAX_BYTES = 10 * 1024 * 1024;
 const nativeFileInput =
   "block min-h-11 w-full min-w-0 rounded-md border border-border-strong bg-bg-surface p-2 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary disabled:opacity-50";
 
@@ -33,26 +31,6 @@ type UploadedScan = {
   readonly tripId: string;
   readonly learnerId: string;
 };
-
-function checkScanFile(file: File): MessageKey | null {
-  if (!ALLOWED_TYPES.has(file.type)) return "m66.consent.paper.unsupportedType";
-  if (file.size === 0) return "m66.consent.paper.fileEmpty";
-  if (file.size > MAX_BYTES) return "m66.consent.paper.fileTooLarge";
-  return null;
-}
-
-function uploadErrorKey(error: unknown): MessageKey {
-  if (typeof navigator !== "undefined" && navigator.onLine === false) return "m66.action.offline";
-  if (error instanceof Error && error.message === "Connect to save") return "m66.action.offline";
-  if (
-    error instanceof ApiRequestError &&
-    error.status === 403 &&
-    error.error.code !== "forbidden"
-  ) {
-    return "m66.consent.paper.linkExpired";
-  }
-  return m66ErrorKey(error);
-}
 
 function PaperConsentForm({
   trip,
@@ -162,7 +140,7 @@ function PaperConsentForm({
         if (err instanceof ApiRequestError && err.status === 422) {
           setFieldErrors({ paperFileId: "m66.consent.paper.fileInvalid" });
         } else {
-          setSubmitError(uploadErrorKey(err));
+          setSubmitError(paperLinkErrorKey(err));
         }
         return;
       } finally {

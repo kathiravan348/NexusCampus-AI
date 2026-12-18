@@ -6,10 +6,21 @@ import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m66ErrorKey, useM66Permission } from "./actionError";
 
-function openScanErrorKey(error: unknown): MessageKey {
-  if (typeof navigator !== "undefined" && navigator.onLine === false) {
-    return "m66.action.offline";
-  }
+export const ACCEPT = "application/pdf,image/jpeg,image/png";
+const ALLOWED_TYPES: ReadonlySet<string> = new Set(["application/pdf", "image/jpeg", "image/png"]);
+const MAX_BYTES = 10 * 1024 * 1024;
+/** Paper-scan file check shared with `PaperConsentDialog` (PDF / JPEG / PNG, ≤ 10 MiB). */
+export function checkScanFile(file: File): MessageKey | null {
+  if (!ALLOWED_TYPES.has(file.type)) return "m66.consent.paper.unsupportedType";
+  if (file.size === 0) return "m66.consent.paper.fileEmpty";
+  if (file.size > MAX_BYTES) return "m66.consent.paper.fileTooLarge";
+  return null;
+}
+
+/** Error key for a signed upload form or scan link; 403 from storage = expired. */
+export function paperLinkErrorKey(error: unknown): MessageKey {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "m66.action.offline";
+  if (error instanceof Error && error.message === "Connect to save") return "m66.action.offline";
   if (
     error instanceof ApiRequestError &&
     error.status === 403 &&
@@ -46,7 +57,7 @@ export function ConsentScanLink({ consent }: { readonly consent: TripConsent }) 
       const { url } = await fileLink.mutateAsync(fileId);
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (err) {
-      setError(openScanErrorKey(err));
+      setError(paperLinkErrorKey(err));
     } finally {
       fileLink.reset();
     }

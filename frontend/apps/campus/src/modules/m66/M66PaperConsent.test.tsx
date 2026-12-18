@@ -7,16 +7,18 @@ import { persona, renderApp } from "../../test/renderApp";
 const route = "/campus/trips";
 const T = { timeout: 5000 } as const;
 
-function pdfFile(name: string) {
-  return new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34])], name, {
+const pdfFile = (name: string) =>
+  new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31])], name, {
     type: "application/pdf",
   });
-}
+const exeFile = (name: string) =>
+  new File([new Uint8Array([0x4d, 0x5a])], name, { type: "application/x-msdownload" });
 
-function exeFile(name: string) {
-  return new File([new Uint8Array([0x4d, 0x5a, 0x90, 0x00])], name, {
-    type: "application/x-msdownload",
-  });
+/** "METHOD url" of a fetch call. */
+function req(input: RequestInfo | URL, init?: RequestInit) {
+  const url =
+    typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
+  return `${(init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()} ${url}`;
 }
 
 function setOnline(spy: ReturnType<typeof vi.spyOn>, value: boolean) {
@@ -80,14 +82,22 @@ function assertCleanOutputs(consoleCalls: readonly unknown[][], forbidden: reado
       expect(text).not.toContain(secret.toLowerCase());
     }
   }
-  const logged = consoleCalls
-    .flat()
-    .map((v) => String(v))
-    .join(" ")
-    .toLowerCase();
+  const logged = consoleCalls.flat().map(String).join(" ").toLowerCase();
   for (const secret of forbidden) {
     expect(logged).not.toContain(secret.toLowerCase());
   }
+}
+
+async function openPaperDialog(tripId: string, guardianPersonId: string) {
+  renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+  await screen.findByRole("list", { name: "Trips" }, T);
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "Consents" }));
+  fireEvent.change(await screen.findByLabelText("Trip", {}, T), { target: { value: tripId } });
+  fireEvent.click(await screen.findByRole("button", { name: "Record paper consent" }, T));
+  const dialog = await screen.findByRole("dialog", { name: "Record paper consent" }, T);
+  const guardian = () => (within(dialog).getByLabelText(/Guardian/) as HTMLSelectElement).value;
+  await waitFor(() => expect(guardian()).toBe(guardianPersonId), T);
+  return dialog;
 }
 
 afterEach(() => {
@@ -115,30 +125,11 @@ describe("M66 paper-scan consent controls (D126 / D127)", () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
     const onlineSpy = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
 
-    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
-    await screen.findByRole("list", { name: "Trips" }, T);
-
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Consents" }));
-    const tripFilter = await screen.findByLabelText("Trip", {}, T);
-    fireEvent.change(tripFilter, { target: { value: tripId } });
-
-    fireEvent.click(await screen.findByRole("button", { name: "Record paper consent" }, T));
-    const dialog = await screen.findByRole("dialog", { name: "Record paper consent" }, T);
-    await waitFor(
-      () =>
-        expect((within(dialog).getByLabelText(/Guardian/) as HTMLSelectElement).value).toBe(
-          guardianPersonId,
-        ),
-      T,
-    );
+    const dialog = await openPaperDialog(tripId, guardianPersonId);
 
     // Reject .exe with zero upload/consent requests.
     const countWriteCalls = () =>
-      fetchSpy.mock.calls.filter(([input]) => {
-        const url =
-          typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
-        return url.includes("/trip-consent-files") || url.includes("/trip-consents");
-      }).length;
+      fetchSpy.mock.calls.filter(([i, n]) => /\/trip-consent(-file)?s/.test(req(i, n))).length;
     const beforeExe = countWriteCalls();
     const fileInput = within(dialog).getByLabelText(/Signed form scan/);
     fireEvent.change(fileInput, { target: { files: [exeFile("bad-form.exe")] } });
@@ -165,14 +156,7 @@ describe("M66 paper-scan consent controls (D126 / D127)", () => {
     expect(recorded?.medicalNoteShared).toBe(true);
 
     // Exactly one upload initiation and one consent POST.
-    const urls = fetchSpy.mock.calls.map(([input, init]) => {
-      const url =
-        typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
-      const method = (
-        init?.method ?? (input instanceof Request ? input.method : "GET")
-      ).toUpperCase();
-      return `${method} ${url}`;
-    });
+    const urls = fetchSpy.mock.calls.map(([input, init]) => req(input, init));
     expect(
       urls.filter((u) => u.startsWith("POST ") && u.includes("/trip-consent-files/uploads")),
     ).toHaveLength(1);
@@ -231,13 +215,10 @@ describe("M66 paper-scan consent controls (D126 / D127)", () => {
     let uploadInitCount = 0;
     let consentPostCount = 0;
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
-      const url =
-        typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
-      const method = (
-        init?.method ?? (input instanceof Request ? input.method : "GET")
-      ).toUpperCase();
-      if (method === "POST" && url.includes("/trip-consent-files/uploads")) uploadInitCount += 1;
-      if (method === "POST" && url.includes("/trip-consents")) {
+      const call = req(input, init);
+      if (call.startsWith("POST ") && call.includes("/trip-consent-files/uploads"))
+        uploadInitCount += 1;
+      if (call.startsWith("POST ") && call.includes("/trip-consents")) {
         consentPostCount += 1;
         if (failConsentOnce) {
           failConsentOnce = false;
@@ -250,20 +231,7 @@ describe("M66 paper-scan consent controls (D126 / D127)", () => {
       return realFetch(input, init);
     });
 
-    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
-    await screen.findByRole("list", { name: "Trips" }, T);
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Consents" }));
-    fireEvent.change(await screen.findByLabelText("Trip", {}, T), { target: { value: tripId } });
-    fireEvent.click(await screen.findByRole("button", { name: "Record paper consent" }, T));
-
-    const dialog = await screen.findByRole("dialog", { name: "Record paper consent" }, T);
-    await waitFor(
-      () =>
-        expect((within(dialog).getByLabelText(/Guardian/) as HTMLSelectElement).value).toBe(
-          guardianPersonId,
-        ),
-      T,
-    );
+    const dialog = await openPaperDialog(tripId, guardianPersonId);
     fireEvent.change(within(dialog).getByLabelText(/Signed form scan/), {
       target: { files: [pdfFile("retry-scan.pdf")] },
     });
