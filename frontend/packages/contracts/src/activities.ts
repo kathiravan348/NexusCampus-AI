@@ -222,3 +222,48 @@ export const EventPlanDraftSchema = z
       issue(ctx, "decidedAt", "decidedAt is before createdAt");
   });
 export type EventPlanDraft = z.infer<typeof EventPlanDraftSchema>;
+
+export const CampusEventInputSchema = z.strictObject(CampusEventSchema.shape).omit({
+  id: true, tenantId: true, status: true, createdByStaffProfileId: true, createdAt: true, updatedAt: true,
+}).superRefine((event, ctx) => {
+  if (at(event.endsAt) <= at(event.startsAt)) issue(ctx, "endsAt", "endsAt must be after startsAt");
+  if ((event.ticketPrice === null) !== (event.currency === null)) issue(ctx, "currency", "ticketPrice and currency are set together");
+});
+export type CampusEventInput = z.infer<typeof CampusEventInputSchema>;
+
+export const CampusEventPatchSchema = z.strictObject(CampusEventInputSchema.shape)
+  .extend({ status: CampusEventStatusSchema }).partial()
+  .refine((v) => Object.keys(v).length > 0);
+export type CampusEventPatch = z.infer<typeof CampusEventPatchSchema>;
+
+export const ClubInputSchema = ClubSchema.omit({ id: true, tenantId: true });
+export type ClubInput = z.infer<typeof ClubInputSchema>;
+export const ClubPatchSchema = ClubInputSchema.partial().refine((v) => Object.keys(v).length > 0);
+export type ClubPatch = z.infer<typeof ClubPatchSchema>;
+
+export const ClubMembershipInputSchema = z.strictObject(ClubMembershipSchema.shape).pick({ clubId: true, learnerId: true, role: true });
+export type ClubMembershipInput = z.infer<typeof ClubMembershipInputSchema>;
+
+export const EventRegistrationInputSchema = z.strictObject(EventRegistrationSchema.shape).pick({
+  eventId: true, attendeeKind: true, attendeeRefId: true, guestName: true, ticketCount: true, payment: true, providerReference: true,
+}).superRefine((r, ctx) => {
+  const guest = r.attendeeKind === "guest";
+  if (guest === (r.attendeeRefId !== null)) issue(ctx, "attendeeRefId", "attendeeRefId is set iff not a guest");
+  if (guest !== (r.guestName !== null)) issue(ctx, "guestName", "guestName is set iff a guest");
+  if ((r.payment === "online") !== (r.providerReference !== null)) issue(ctx, "providerReference", "providerReference is set iff paid online");
+});
+export type EventRegistrationInput = z.infer<typeof EventRegistrationInputSchema>;
+
+export const DoorCheckInInputSchema = z.strictObject({ at: UtcDateTimeSchema, clientId: z.uuid(), deviceId: IdSchema });
+export type DoorCheckInInput = z.infer<typeof DoorCheckInInputSchema>;
+
+export const HousePointInputSchema = z.strictObject(HousePointSchema.shape).pick({
+  houseId: true, points: true, reason: true, learnerId: true, eventId: true,
+}).refine((p) => p.points !== 0, { path: ["points"], message: "points must not be 0" });
+export type HousePointInput = z.infer<typeof HousePointInputSchema>;
+
+export const EventPlanDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "edited", "rejected"]),
+  sections: EventPlanDraftSchema.shape.sections.optional(),
+}).refine((v) => (v.decision === "edited") === (v.sections !== undefined), { path: ["sections"] });
+export type EventPlanDecisionInput = z.infer<typeof EventPlanDecisionInputSchema>;
