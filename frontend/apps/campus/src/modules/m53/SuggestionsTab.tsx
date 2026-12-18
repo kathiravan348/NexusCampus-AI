@@ -3,7 +3,13 @@ import {
   type AllocationDecision,
   type AllocationSuggestion,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useAllocationSuggestions, useHostelBlocks, useHostelRooms } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
@@ -12,6 +18,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./BlocksTab";
+import { SuggestionDecision } from "./SuggestionDecision";
 
 const DECISION_TONE: Readonly<
   Record<AllocationDecision, "neutral" | "success" | "info" | "danger">
@@ -22,11 +29,12 @@ const DECISION_TONE: Readonly<
   rejected: "danger",
 };
 
-/** AI room allocation suggestions (M53, `m53.hostel.manage` only; read only — decisions come with NEX-585). */
+/** AI room allocation suggestions (M53, `m53.hostel.manage` only; human decision controls). */
 export function SuggestionsTab() {
   const t = useText();
   const [blockId, setBlockId] = useState("");
   const [decision, setDecision] = useState<AllocationDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const suggestions = useAllocationSuggestions({
     ...(blockId === "" ? {} : { blockId }),
@@ -62,6 +70,11 @@ export function SuggestionsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m53.tab.suggestions")}</h2>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select
@@ -92,6 +105,7 @@ export function SuggestionsTab() {
               suggestion={suggestion}
               blockName={blockNames.get(suggestion.blockId) ?? t("m53.block.unknown")}
               roomNumbers={roomNumbers}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -104,10 +118,12 @@ function SuggestionCard({
   suggestion,
   blockName,
   roomNumbers,
+  onNotice,
 }: {
   readonly suggestion: AllocationSuggestion;
   readonly blockName: string;
   readonly roomNumbers: ReadonlyMap<string, string>;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -159,6 +175,7 @@ function SuggestionCard({
           })}
         </p>
       )}
+      <SuggestionDecision suggestion={suggestion} onNotice={onNotice} />
     </li>
   );
 }

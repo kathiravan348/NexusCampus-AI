@@ -1,12 +1,16 @@
 import { BedAllocationSchema, type BedAllocation } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { useText, type MessageKey } from "@nexus/i18n";
 import { useBedAllocations, useHostelBlocks, useHostelRooms } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM53Permission } from "./actionError";
+import { AllocateBedDialog } from "./AllocationDialogs";
 import { card } from "./BlocksTab";
+import { EndAllocationDialog } from "./EndAllocationDialog";
 
 const STATUS_TONE: Readonly<Record<BedAllocation["status"], "success" | "neutral">> = {
   active: "success",
@@ -16,8 +20,11 @@ const STATUS_TONE: Readonly<Record<BedAllocation["status"], "success" | "neutral
 /** Bed allocations (M53, `m53.hostel.read`). Server scopes rows; ended reason shows only when expanded. */
 export function AllocationsTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM53Permission("m53.hostel.manage");
   const [status, setStatus] = useState<BedAllocation["status"] | "">("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const allocations = useBedAllocations(status === "" ? {} : { status });
   const blocks = useHostelBlocks();
@@ -49,7 +56,24 @@ export function AllocationsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m53.tab.allocations")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m53.tab.allocations")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <AllocateBedDialog
+            blocks={blocks.data?.items ?? []}
+            rooms={rooms.data?.items ?? []}
+            onNotice={setNotice}
+          />
+          {canManage && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m53.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select
@@ -84,6 +108,7 @@ export function AllocationsTab() {
                 }
                 open={open}
                 onToggle={() => setOpenId(open ? null : row.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -99,12 +124,14 @@ function AllocationCard({
   roomLabel,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly allocation: BedAllocation;
   readonly blockName: string;
   readonly roomLabel: string;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const formatCalDate = useCalendarDate();
@@ -132,18 +159,21 @@ function AllocationCard({
                 })}
           </p>
         </div>
-        {allocation.status === "ended" && allocation.endedReason !== null && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            aria-expanded={open}
-            onClick={onToggle}
-          >
-            {t(open ? "m53.allocation.hideReason" : "m53.allocation.showReason")}
-          </Button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <EndAllocationDialog allocation={allocation} onNotice={onNotice} />
+          {allocation.status === "ended" && allocation.endedReason !== null && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="min-h-11"
+              aria-expanded={open}
+              onClick={onToggle}
+            >
+              {t(open ? "m53.allocation.hideReason" : "m53.allocation.showReason")}
+            </Button>
+          )}
+        </div>
       </div>
       {open && allocation.endedReason !== null && (
         <p className="border-t border-border-default pt-2 text-body-sm text-text-secondary">
