@@ -8,13 +8,25 @@ import {
   type WalletEntryKind,
   type WalletSourceModule,
 } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { ApiRequestError, useSpendingLimit, useTopUps, useWalletEntries } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM56Permission } from "./actionError";
+import { SpendingLimitDialog } from "./SpendingLimitDialog";
+import { TopUpDialog } from "./TopUpDialog";
+import { WalletActions } from "./WalletActions";
 import { card } from "./WalletsTab";
 
 const ENTRY_TONE: Readonly<Record<WalletEntryKind, "success" | "neutral" | "warning" | "info">> = {
@@ -43,8 +55,16 @@ const SOURCE_KEY: Readonly<Partial<Record<WalletSourceModule, "canteen" | "store
 /** Selected wallet details (M56): ledger entries, top-ups and spending limit. */
 export function WalletDetail({ wallet }: { readonly wallet: Wallet }) {
   const t = useText();
+  const online = useOnline();
   const [kind, setKind] = useState<WalletEntryKind | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
+  const canTopUp = useM56Permission("m56.wallet.topup");
+  const canSetLimit = useM56Permission("m56.limit.set") && wallet.holderKind === "learner";
+  const canManage = useM56Permission("m56.wallet.manage");
+  const hasActions = canTopUp || canSetLimit || canManage;
+
   const entries = useWalletEntries(wallet.id, kind === "" ? {} : { kind });
+  const allEntries = useWalletEntries(wallet.id, {});
   const topUps = useTopUps(wallet.id);
   const spendingLimit = useSpendingLimit(wallet.id);
 
@@ -63,6 +83,31 @@ export function WalletDetail({ wallet }: { readonly wallet: Wallet }) {
 
   return (
     <section aria-label={t("m56.detail.heading")} className="space-y-6">
+      {hasActions && (
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <TopUpDialog wallet={wallet} onNotice={setNotice} />
+            <SpendingLimitDialog
+              wallet={wallet}
+              currentLimit={spendingLimit.data ?? null}
+              onNotice={setNotice}
+            />
+            <WalletActions
+              wallet={wallet}
+              entries={allEntries.data?.items ?? []}
+              onNotice={setNotice}
+            />
+          </div>
+          {!online && <p className="text-body-sm text-text-secondary">{t("m56.action.offline")}</p>}
+        </div>
+      )}
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="space-y-2">
         <h3 className="text-body font-semibold text-text-primary">
           {t("m56.detail.spendingLimit")}

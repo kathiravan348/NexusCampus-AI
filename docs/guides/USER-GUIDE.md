@@ -800,10 +800,16 @@ Open **Campus card & wallet** where your institution has enabled it and your rol
 
 - In **Wallets**, filter by **Status** (**Active**, **Frozen**, or **Closed**). Each wallet shows the holder, formatted balance, status badge, and a **Low balance** badge when the balance is below the alert threshold. Learner names appear when your role can view learner records; otherwise learners appear as **Learner** and staff appear as **Staff member**.
 - Choose a wallet to view its **Spending limit** (daily and weekly limits or **No limit**, and any **Blocked categories**, or **No spending limit set** when none is on file), **Ledger** (filterable by **Entry kind**, newest first, with signed credit and debit amounts, balance after each entry, **Canteen** / **Store** / **Trip** source, and **Reverses an earlier entry** on reversals), and **Top-ups** (amount, status, payment provider and time).
+  - Guardians and wallet managers with top-up access can select **Top up** on an active wallet to record a payment in major units with a **Payment provider** and **Provider reference**.
+  - Guardians and wallet managers with spending-limit access can select **Set spending limits** on a learner wallet to set daily and weekly limits (leave empty for no limit) and choose **Blocked categories** (**Canteen**, **Store**, **Trips**, **Events**, **Other**). The weekly limit must be at least the daily limit.
+  - Wallet managers can select **Freeze wallet** or **Unfreeze wallet** on open wallets, and **Add ledger entry** to record an **Adjustment**, **Refund**, or **Reversal** (choosing an unreversed entry from the wallet's ledger; existing ledger rows are never edited or removed).
 - In **Cards**, view each card's holder, masked label (**Card ending** with the last four digits only), form (**Physical** or **Virtual**), status (**Active**, **Lost**, **Blocked**, or **Expired**), and issue and expiry dates.
+  - Card holders, guardians (for their children's cards), and wallet managers can select **Report lost** on an **Active** card.
+  - Wallet managers can select **Block card** on an **Active** or **Lost** card. Blocking a card is permanent and cannot be undone.
 - In **Access taps** (wallet managers only), filter by **Result** (**Granted** or **Denied**) to review door and turnstile taps with the card's last four digits, reader, time, result badge and denied reason when denied.
+  - Wallet managers can select **Record tap** on a registered device to log a card tap by its last four digits, **Reader ID**, **Result**, and **Denied reason** (when **Denied**).
 
-Previously loaded records remain available offline. Topping up wallets, setting spending limits, blocking or reporting cards lost, posting adjustments or refunds, and recording offline taps are not available on this screen yet.
+Previously loaded records remain available offline. **Record tap** also works offline: taps are queued on the device (**Saved on this device — sends when back online**) and sent once when a connection returns. All other actions (**Top up**, **Set spending limits**, **Freeze wallet**, **Unfreeze wallet**, **Add ledger entry**, **Report lost**, and **Block card**) require a connection and are disabled offline with **Needs a connection**.
 
 ## Canteen & meal plans
 

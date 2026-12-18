@@ -1560,6 +1560,10 @@
     "valid": true
   },
   {
+    "text": "Add ledger entry",
+    "valid": true
+  },
+  {
     "text": "Add line",
     "valid": true
   },
@@ -3008,6 +3012,10 @@
     "valid": true
   },
   {
+    "text": "Block card",
+    "valid": true
+  },
+  {
     "text": "Block type",
     "valid": true
   },
@@ -3025,6 +3033,10 @@
   },
   {
     "text": "Blocked categories",
+    "valid": true
+  },
+  {
+    "text": "Blocking a card is permanent and cannot be undone.",
     "valid": true
   },
   {
@@ -3520,6 +3532,14 @@
     "valid": true
   },
   {
+    "text": "Card gateway",
+    "valid": true
+  },
+  {
+    "text": "Card reported lost",
+    "valid": true
+  },
+  {
     "text": "Cards",
     "valid": true
   },
@@ -3733,6 +3753,10 @@
   },
   {
     "text": "Check the highlighted fields",
+    "valid": true
+  },
+  {
+    "text": "Check the highlighted fields and try again.",
     "valid": true
   },
   {
@@ -5388,6 +5412,10 @@
     "valid": true
   },
   {
+    "text": "Daily limit ({currency})",
+    "valid": true
+  },
+  {
     "text": "Daily limit: {amount}",
     "valid": true
   },
@@ -5696,6 +5724,10 @@
     "valid": true
   },
   {
+    "text": "Demo Pay",
+    "valid": true
+  },
+  {
     "text": "Demo data. Nothing on this screen is real.",
     "valid": true
   },
@@ -5709,6 +5741,10 @@
   },
   {
     "text": "Denied",
+    "valid": true
+  },
+  {
+    "text": "Denied reason",
     "valid": true
   },
   {
@@ -6756,6 +6792,18 @@
     "valid": true
   },
   {
+    "text": "Enter a positive amount in major units.",
+    "valid": true
+  },
+  {
+    "text": "Enter a positive or negative amount in major units.",
+    "valid": true
+  },
+  {
+    "text": "Enter a positive refund amount.",
+    "valid": true
+  },
+  {
     "text": "Enter a reason before denying entry.",
     "valid": true
   },
@@ -6889,6 +6937,14 @@
   },
   {
     "text": "Enter a valid name.",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid non-negative amount.",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid non-zero amount.",
     "valid": true
   },
   {
@@ -7032,6 +7088,10 @@
     "valid": true
   },
   {
+    "text": "Enter the amount in major units, for example 25.00.",
+    "valid": true
+  },
+  {
     "text": "Enter the award and funding dates. Funding must end after it starts.",
     "valid": true
   },
@@ -7068,7 +7128,19 @@
     "valid": true
   },
   {
+    "text": "Enter the provider reference.",
+    "valid": true
+  },
+  {
     "text": "Enter the purpose of the visit.",
+    "valid": true
+  },
+  {
+    "text": "Enter the reader ID.",
+    "valid": true
+  },
+  {
+    "text": "Enter the reference number from the payment provider.",
     "valid": true
   },
   {
@@ -7169,6 +7241,10 @@
   },
   {
     "text": "Entry text",
+    "valid": true
+  },
+  {
+    "text": "Entry to reverse",
     "valid": true
   },
   {
@@ -7889,6 +7965,14 @@
   },
   {
     "text": "Freeze",
+    "valid": true
+  },
+  {
+    "text": "Freeze wallet",
+    "valid": true
+  },
+  {
+    "text": "Freezing stops top-ups and purchases until the wallet is unfrozen.",
     "valid": true
   },
   {
@@ -9572,6 +9656,10 @@
     "valid": true
   },
   {
+    "text": "Leave empty for no limit.",
+    "valid": true
+  },
+  {
     "text": "Leave request",
     "valid": true
   },
@@ -9613,6 +9701,10 @@
   },
   {
     "text": "Ledger",
+    "valid": true
+  },
+  {
+    "text": "Ledger entry recorded",
     "valid": true
   },
   {
@@ -10353,6 +10445,10 @@
   },
   {
     "text": "Mark this applicant as withdrawn from this role?",
+    "valid": true
+  },
+  {
+    "text": "Mark this card as lost so it cannot be used normally.",
     "valid": true
   },
   {
@@ -11660,6 +11756,10 @@
     "valid": true
   },
   {
+    "text": "No entries are available to reverse.",
+    "valid": true
+  },
+  {
     "text": "No entries for this day.",
     "valid": true
   },
@@ -12565,6 +12665,10 @@
   },
   {
     "text": "Not entered",
+    "valid": true
+  },
+  {
+    "text": "Not found",
     "valid": true
   },
   {
@@ -13716,6 +13820,10 @@
     "valid": true
   },
   {
+    "text": "Payment provider",
+    "valid": true
+  },
+  {
     "text": "Payment receipt recorded.",
     "valid": true
   },
@@ -14428,6 +14536,10 @@
     "valid": true
   },
   {
+    "text": "Provider reference",
+    "valid": true
+  },
+  {
     "text": "Provider staff",
     "valid": true
   },
@@ -14756,6 +14868,10 @@
     "valid": true
   },
   {
+    "text": "Reader ID",
+    "valid": true
+  },
+  {
     "text": "Reader: {reader}",
     "valid": true
   },
@@ -14932,6 +15048,10 @@
     "valid": true
   },
   {
+    "text": "Record a door or turnstile card tap. Saved on this device when offline.",
+    "valid": true
+  },
+  {
     "text": "Record a learner or staff arrival at the health centre.",
     "valid": true
   },
@@ -14948,6 +15068,10 @@
     "valid": true
   },
   {
+    "text": "Record a top-up payment for this wallet using the provider reference.",
+    "valid": true
+  },
+  {
     "text": "Record a vaccine dose given to a learner.",
     "valid": true
   },
@@ -14957,6 +15081,14 @@
   },
   {
     "text": "Record accepted",
+    "valid": true
+  },
+  {
+    "text": "Record access tap",
+    "valid": true
+  },
+  {
+    "text": "Record an adjustment, refund or reversal as a new ledger entry.",
     "valid": true
   },
   {
@@ -15097,6 +15229,10 @@
   },
   {
     "text": "Record submission",
+    "valid": true
+  },
+  {
+    "text": "Record tap",
     "valid": true
   },
   {
@@ -15277,6 +15413,10 @@
   },
   {
     "text": "Register import",
+    "valid": true
+  },
+  {
+    "text": "Register this device first",
     "valid": true
   },
   {
@@ -15516,6 +15656,10 @@
     "valid": true
   },
   {
+    "text": "Report card lost",
+    "valid": true
+  },
+  {
     "text": "Report card status updated",
     "valid": true
   },
@@ -15541,6 +15685,10 @@
   },
   {
     "text": "Report incident",
+    "valid": true
+  },
+  {
+    "text": "Report lost",
     "valid": true
   },
   {
@@ -16448,6 +16596,10 @@
     "valid": true
   },
   {
+    "text": "Save limits",
+    "valid": true
+  },
+  {
     "text": "Save outcome",
     "valid": true
   },
@@ -16461,6 +16613,10 @@
   },
   {
     "text": "Save session",
+    "valid": true
+  },
+  {
+    "text": "Save tap",
     "valid": true
   },
   {
@@ -16780,7 +16936,19 @@
     "valid": true
   },
   {
+    "text": "Select a card",
+    "valid": true
+  },
+  {
+    "text": "Select a card.",
+    "valid": true
+  },
+  {
     "text": "Select a collector",
+    "valid": true
+  },
+  {
+    "text": "Select a denied reason.",
     "valid": true
   },
   {
@@ -16789,6 +16957,10 @@
   },
   {
     "text": "Select a learner from the muster roll.",
+    "valid": true
+  },
+  {
+    "text": "Select a payment provider.",
     "valid": true
   },
   {
@@ -16809,6 +16981,14 @@
   },
   {
     "text": "Select an enquiry source.",
+    "valid": true
+  },
+  {
+    "text": "Select an entry",
+    "valid": true
+  },
+  {
+    "text": "Select an entry to reverse.",
     "valid": true
   },
   {
@@ -17081,6 +17261,10 @@
   },
   {
     "text": "Sessions",
+    "valid": true
+  },
+  {
+    "text": "Set daily and weekly spending limits or block spending categories.",
     "valid": true
   },
   {
@@ -17445,6 +17629,10 @@
   },
   {
     "text": "Spending limit",
+    "valid": true
+  },
+  {
+    "text": "Spending limits saved",
     "valid": true
   },
   {
@@ -18269,6 +18457,10 @@
   },
   {
     "text": "Taking tests comes later",
+    "valid": true
+  },
+  {
+    "text": "Tap recorded",
     "valid": true
   },
   {
@@ -19304,6 +19496,10 @@
     "valid": true
   },
   {
+    "text": "Top up",
+    "valid": true
+  },
+  {
     "text": "Top up wallet",
     "valid": true
   },
@@ -19569,6 +19765,14 @@
   },
   {
     "text": "Under review",
+    "valid": true
+  },
+  {
+    "text": "Unfreeze wallet",
+    "valid": true
+  },
+  {
+    "text": "Unfreezing allows top-ups and purchases on this wallet again.",
     "valid": true
   },
   {
@@ -20608,6 +20812,18 @@
     "valid": true
   },
   {
+    "text": "Wallet frozen",
+    "valid": true
+  },
+  {
+    "text": "Wallet topped up",
+    "valid": true
+  },
+  {
+    "text": "Wallet unfrozen",
+    "valid": true
+  },
+  {
     "text": "Wallets",
     "valid": true
   },
@@ -20673,6 +20889,14 @@
   },
   {
     "text": "Weekly cover load",
+    "valid": true
+  },
+  {
+    "text": "Weekly limit ({currency})",
+    "valid": true
+  },
+  {
+    "text": "Weekly limit must be at least the daily limit.",
     "valid": true
   },
   {
@@ -23000,6 +23224,10 @@
     "valid": true
   },
   {
+    "text": "{kind} · {amount} · {at}",
+    "valid": true
+  },
+  {
     "text": "{kind} · {date}",
     "valid": true
   },
@@ -24593,6 +24821,10 @@
   },
   {
     "text": "अधिगम योजना",
+    "valid": true
+  },
+  {
+    "text": "अनफ़्रीज़ करने से इस वॉलेट पर फिर से टॉप-अप और खरीदारी की जा सकेगी।",
     "valid": true
   },
   {
@@ -27096,6 +27328,10 @@
     "valid": true
   },
   {
+    "text": "इस कार्ड को खोया हुआ चिह्नित करें ताकि इसका सामान्य उपयोग न हो सके।",
+    "valid": true
+  },
+  {
     "text": "इस कार्य के लिए अभी कोई स्तंभ मानचित्रण सहेजा नहीं गया है।",
     "valid": true
   },
@@ -28100,6 +28336,18 @@
     "valid": true
   },
   {
+    "text": "एक कार्ड चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक कार्ड चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक धनात्मक रिफ़ंड राशि दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "एक परिसर या पूरे संस्थान के लिए अभ्यास या वास्तविक आपातकाल शुरू करें।",
     "valid": true
   },
@@ -28112,11 +28360,31 @@
     "valid": true
   },
   {
+    "text": "एक प्रविष्टि चुनें",
+    "valid": true
+  },
+  {
     "text": "एक बार का पासकोड",
     "valid": true
   },
   {
+    "text": "एक भुगतान प्रदाता चुनें।",
+    "valid": true
+  },
+  {
     "text": "एक मान्य ईमेल पता दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य गैर-ऋणात्मक राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य गैर-शून्य राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य धनात्मक राशि दर्ज करें।",
     "valid": true
   },
   {
@@ -28197,6 +28465,10 @@
   },
   {
     "text": "एक्सेस टैप",
+    "valid": true
+  },
+  {
+    "text": "एक्सेस टैप दर्ज करें",
     "valid": true
   },
   {
@@ -29065,6 +29337,30 @@
   },
   {
     "text": "कार्ड अवरुद्ध",
+    "valid": true
+  },
+  {
+    "text": "कार्ड खोने की रिपोर्ट करें",
+    "valid": true
+  },
+  {
+    "text": "कार्ड खोया हुआ रिपोर्ट किया गया",
+    "valid": true
+  },
+  {
+    "text": "कार्ड गेटवे",
+    "valid": true
+  },
+  {
+    "text": "कार्ड ब्लॉक करना स्थायी है और इसे वापस नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "कार्ड ब्लॉक करें",
+    "valid": true
+  },
+  {
+    "text": "कार्ड ब्लॉक किया गया",
     "valid": true
   },
   {
@@ -30008,6 +30304,10 @@
     "valid": true
   },
   {
+    "text": "कोई सीमा न रखने के लिए खाली छोड़ दें।",
+    "valid": true
+  },
+  {
     "text": "कोई सीमा नहीं",
     "valid": true
   },
@@ -30444,6 +30744,10 @@
     "valid": true
   },
   {
+    "text": "खर्च सीमाएँ सहेजी गईं",
+    "valid": true
+  },
+  {
     "text": "ख़ारिज",
     "valid": true
   },
@@ -30469,6 +30773,14 @@
   },
   {
     "text": "खाता-बही",
+    "valid": true
+  },
+  {
+    "text": "खाता-बही प्रविष्टि जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "खाता-बही प्रविष्टि दर्ज की गई",
     "valid": true
   },
   {
@@ -30577,6 +30889,10 @@
   },
   {
     "text": "खोया हुआ",
+    "valid": true
+  },
+  {
+    "text": "खोया हुआ रिपोर्ट करें",
     "valid": true
   },
   {
@@ -31884,11 +32200,27 @@
     "valid": true
   },
   {
+    "text": "टैप दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "टैप दर्ज किया गया",
+    "valid": true
+  },
+  {
+    "text": "टैप सहेजें",
+    "valid": true
+  },
+  {
     "text": "टैब बदलना",
     "valid": true
   },
   {
     "text": "टॉप-अप",
+    "valid": true
+  },
+  {
+    "text": "टॉप-अप करें",
     "valid": true
   },
   {
@@ -32125,6 +32457,10 @@
   },
   {
     "text": "डेमो डेटा। इस स्क्रीन पर कुछ भी वास्तविक नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "डेमो पे",
     "valid": true
   },
   {
@@ -32373,6 +32709,10 @@
   },
   {
     "text": "दक्षताएँ",
+    "valid": true
+  },
+  {
+    "text": "दरवाज़े या टर्नस्टाइल कार्ड टैप दर्ज करें। ऑफ़लाइन होने पर इस डिवाइस पर सहेजा जाता है।",
     "valid": true
   },
   {
@@ -32808,11 +33148,19 @@
     "valid": true
   },
   {
+    "text": "दैनिक और साप्ताहिक खर्च सीमा तय करें या खर्च श्रेणियाँ अवरुद्ध करें।",
+    "valid": true
+  },
+  {
     "text": "दैनिक संदेश सीमा",
     "valid": true
   },
   {
     "text": "दैनिक सारांश",
+    "valid": true
+  },
+  {
+    "text": "दैनिक सीमा ({currency})",
     "valid": true
   },
   {
@@ -32981,6 +33329,10 @@
   },
   {
     "text": "नहीं भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "नहीं मिला",
     "valid": true
   },
   {
@@ -34065,6 +34417,10 @@
   },
   {
     "text": "पहले {price}",
+    "valid": true
+  },
+  {
+    "text": "पहले इस डिवाइस को पंजीकृत करें",
     "valid": true
   },
   {
@@ -35228,6 +35584,18 @@
     "valid": true
   },
   {
+    "text": "प्रदाता संदर्भ",
+    "valid": true
+  },
+  {
+    "text": "प्रदाता संदर्भ का उपयोग करके इस वॉलेट के लिए टॉप-अप भुगतान दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रदाता संदर्भ दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "प्रदाता: {name}",
     "valid": true
   },
@@ -36140,6 +36508,10 @@
     "valid": true
   },
   {
+    "text": "फ़्रीज़ करने से वॉलेट अनफ़्रीज़ होने तक टॉप-अप और खरीदारी रुक जाएगी।",
+    "valid": true
+  },
+  {
     "text": "फिर से कोशिश करें",
     "valid": true
   },
@@ -36904,6 +37276,14 @@
     "valid": true
   },
   {
+    "text": "भुगतान प्रदाता",
+    "valid": true
+  },
+  {
+    "text": "भुगतान प्रदाता से प्राप्त संदर्भ संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "भुगतान बकाया",
     "valid": true
   },
@@ -37593,6 +37973,18 @@
   },
   {
     "text": "मुख्य",
+    "valid": true
+  },
+  {
+    "text": "मुख्य इकाइयों में एक धनात्मक राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मुख्य इकाइयों में धनात्मक या ऋणात्मक राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मुख्य इकाइयों में राशि दर्ज करें, उदाहरण के लिए 25.00।",
     "valid": true
   },
   {
@@ -38356,6 +38748,10 @@
     "valid": true
   },
   {
+    "text": "यूपीआई",
+    "valid": true
+  },
+  {
     "text": "यूरोप (EU)",
     "valid": true
   },
@@ -38688,7 +39084,27 @@
     "valid": true
   },
   {
+    "text": "रिवर्स करने के लिए एक प्रविष्टि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "रिवर्स करने के लिए कोई प्रविष्टि उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "रिवर्स करने के लिए प्रविष्टि",
+    "valid": true
+  },
+  {
     "text": "रिसाव",
+    "valid": true
+  },
+  {
+    "text": "रीडर आईडी",
+    "valid": true
+  },
+  {
+    "text": "रीडर आईडी दर्ज करें।",
     "valid": true
   },
   {
@@ -39812,11 +40228,35 @@
     "valid": true
   },
   {
+    "text": "वॉलेट अनफ़्रीज़ करें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट अनफ़्रीज़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट टॉप-अप करें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट टॉप-अप हो गया",
+    "valid": true
+  },
+  {
     "text": "वॉलेट देखें",
     "valid": true
   },
   {
     "text": "वॉलेट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट फ़्रीज़ करें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट फ़्रीज़ किया गया",
     "valid": true
   },
   {
@@ -41656,6 +42096,10 @@
     "valid": true
   },
   {
+    "text": "समायोजन, रिफ़ंड या रिवर्सल को नई खाता-बही प्रविष्टि के रूप में दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "समायोजित",
     "valid": true
   },
@@ -42032,6 +42476,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "सहेजें",
     "valid": true
   },
@@ -42161,6 +42609,14 @@
   },
   {
     "text": "साप्ताहिक समय-सारणी में एक विषय स्लॉट निर्धारित करें। कक्ष, शिक्षक और कक्षा टकराव की जाँच स्वतः होती है।",
+    "valid": true
+  },
+  {
+    "text": "साप्ताहिक सीमा ({currency})",
+    "valid": true
+  },
+  {
+    "text": "साप्ताहिक सीमा कम से कम दैनिक सीमा के बराबर होनी चाहिए।",
     "valid": true
   },
   {
@@ -42337,6 +42793,10 @@
   },
   {
     "text": "सीधी रेखा",
+    "valid": true
+  },
+  {
+    "text": "सीमाएँ सहेजें",
     "valid": true
   },
   {
@@ -43428,6 +43888,10 @@
     "valid": true
   },
   {
+    "text": "हाइलाइट किए गए फ़ील्ड जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "हाउस",
     "valid": true
   },
@@ -43732,11 +44196,35 @@
     "valid": true
   },
   {
+    "text": "அட்டை தடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அட்டை தடுக்கப்பட்டுள்ளது",
     "valid": true
   },
   {
+    "text": "அட்டை தொலைந்ததாகப் புகாரளி",
+    "valid": true
+  },
+  {
+    "text": "அட்டை தொலைந்ததாகப் புகாரளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அட்டை நுழைவாயில்",
+    "valid": true
+  },
+  {
     "text": "அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "அட்டையைத் தடு",
+    "valid": true
+  },
+  {
+    "text": "அட்டையைத் தடுப்பது நிரந்தரமானது; இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
@@ -45693,6 +46181,10 @@
   },
   {
     "text": "இந்த AI பரிந்துரைக்கு ஏற்கனவே முடிவு எடுக்கப்பட்டுவிட்டது. முடிவைப் பார்க்க புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அட்டை சாதாரணமாகப் பயன்படுத்தப்படாமல் இருக்க தொலைந்ததாகக் குறிக்கவும்.",
     "valid": true
   },
   {
@@ -48924,6 +49416,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கனவே மாற்றப்பட்டுள்ளது — புதுப்பிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஏற்கனவே மாற்றப்பட்டுவிட்டது — புதுப்பிக்கவும்",
     "valid": true
   },
@@ -49244,6 +49740,14 @@
     "valid": true
   },
   {
+    "text": "ஒரு அட்டையைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு அட்டையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு ஆலோசகர் AI ஆலோசனையைச் சரிபார்க்கிறார். அது ஒருபோதும் கற்பவரைப் பதிவு செய்யாது.",
     "valid": true
   },
@@ -49285,6 +49789,10 @@
   },
   {
     "text": "ஒரு பணியாளரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பதிவைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -49688,6 +50196,18 @@
     "valid": true
   },
   {
+    "text": "கட்டண வழங்குநரிடமிருந்து பெற்ற குறிப்பு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வழங்குநரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வழங்குநர்",
+    "valid": true
+  },
+  {
     "text": "கட்டண விலைப்பட்டியல்",
     "valid": true
   },
@@ -49880,11 +50400,19 @@
     "valid": true
   },
   {
+    "text": "கணக்குப் பதிவு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கணக்குப் பதிவுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "கணக்குப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "கணக்குப் பதிவைச் சேர்",
     "valid": true
   },
   {
@@ -49949,6 +50477,10 @@
   },
   {
     "text": "கண்டறியப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கதவு அல்லது நுழைவாயில் அட்டைத் தட்டலைப் பதிவு செய்யவும். ஆஃப்லைனில் இருக்கும்போது இந்த சாதனத்தில் சேமிக்கப்படும்.",
     "valid": true
   },
   {
@@ -51000,6 +51532,10 @@
     "valid": true
   },
   {
+    "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட மாணவர்களின் குடும்பங்கள்",
     "valid": true
   },
@@ -52004,6 +52540,10 @@
     "valid": true
   },
   {
+    "text": "சரிசெய்தல், பணம் திரும்பப் பெறுதல் அல்லது திருப்பி அனுப்புதலை புதிய கணக்குப் பதிவாகப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "சரிசெய்யப்பட்டது",
     "valid": true
   },
@@ -52788,6 +53328,14 @@
     "valid": true
   },
   {
+    "text": "செலவு வரம்புகளை அமை",
+    "valid": true
+  },
+  {
+    "text": "செலவு வரம்புகள் சேமிக்கப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "செலவு வரம்பை அமை",
     "valid": true
   },
@@ -52860,6 +53408,10 @@
     "valid": true
   },
   {
+    "text": "செல்லுபடியாகும் எதிர்மறையற்ற தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "செல்லுபடியாகும் கேள்வி அடையாளத்தை உள்ளிடவும்.",
     "valid": true
   },
@@ -52880,7 +53432,15 @@
     "valid": true
   },
   {
+    "text": "செல்லுபடியாகும் நேர்மறைத் தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "செல்லுபடியாகும் பதிலை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "செல்லுபடியாகும் பூஜ்ஜியமற்ற தொகையை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -52929,6 +53489,10 @@
   },
   {
     "text": "சேமிக்க முடியவில்லை — மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "valid": true
   },
   {
@@ -53284,6 +53848,10 @@
     "valid": true
   },
   {
+    "text": "டெமோ பே",
+    "valid": true
+  },
+  {
     "text": "டொமைன்களைக் காற்புள்ளியால் பிரிக்கவும், எ.கா. riverside.example.edu",
     "valid": true
   },
@@ -53397,6 +53965,18 @@
   },
   {
     "text": "தடையை முடி",
+    "valid": true
+  },
+  {
+    "text": "தட்டலைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "தட்டலைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "தட்டல் பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -53972,6 +54552,14 @@
     "valid": true
   },
   {
+    "text": "தினசரி மற்றும் வாராந்திர செலவு வரம்புகளை அமைக்கவும் அல்லது செலவுப் பிரிவுகளைத் தடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தினசரி வரம்பு ({currency})",
+    "valid": true
+  },
+  {
     "text": "தினசரி வரம்பு: {amount}",
     "valid": true
   },
@@ -54045,6 +54633,18 @@
   },
   {
     "text": "திருப்ப வேண்டியது {date}",
+    "valid": true
+  },
+  {
+    "text": "திருப்பி அனுப்ப எந்தப் பதிவுகளும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "திருப்பி அனுப்ப ஒரு பதிவைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "திருப்பி அனுப்ப வேண்டிய பதிவு",
     "valid": true
   },
   {
@@ -54881,6 +55481,10 @@
   },
   {
     "text": "தொலைந்த பொருள்",
+    "valid": true
+  },
+  {
+    "text": "தொலைந்ததாகப் புகாரளி",
     "valid": true
   },
   {
@@ -56124,6 +56728,10 @@
     "valid": true
   },
   {
+    "text": "நுழைவுத் தட்டலைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "நுழைவுத் தட்டல்கள்",
     "valid": true
   },
@@ -56309,6 +56917,10 @@
   },
   {
     "text": "நேர்மறை அல்லது எதிர்மறை நடத்தை புள்ளிகளைப் பதிவுசெய். ஆஃப்லைனிலும் செயல்படும்.",
+    "valid": true
+  },
+  {
+    "text": "நேர்மறை பணம் திரும்பப் பெறும் தொகையை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -56544,6 +57156,14 @@
     "valid": true
   },
   {
+    "text": "படிப்பான் ஐடி",
+    "valid": true
+  },
+  {
+    "text": "படிப்பான் ஐடியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "படிப்பான்: {reader}",
     "valid": true
   },
@@ -56652,6 +57272,14 @@
     "valid": true
   },
   {
+    "text": "பணப்பை மீண்டும் இயக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பணப்பை முடக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பணப்பை விவரங்கள்",
     "valid": true
   },
@@ -56668,11 +57296,27 @@
     "valid": true
   },
   {
+    "text": "பணப்பையில் பணம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பணப்பையை மீண்டும் இயக்கு",
+    "valid": true
+  },
+  {
+    "text": "பணப்பையை முடக்கு",
+    "valid": true
+  },
+  {
     "text": "பணப்பையைப் பார்",
     "valid": true
   },
   {
     "text": "பணம்",
+    "valid": true
+  },
+  {
+    "text": "பணம் சேர்",
     "valid": true
   },
   {
@@ -59392,6 +60036,14 @@
     "valid": true
   },
   {
+    "text": "மறுக்கப்பட்ட காரணத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மறுக்கப்பட்ட காரணம்",
+    "valid": true
+  },
+  {
     "text": "மறுக்கப்பட்டது",
     "valid": true
   },
@@ -59852,6 +60504,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் இயக்குவது இந்த பணப்பையில் பணம் சேர்ப்புகளையும் கொள்முதல்களையும் அனுமதிக்கும்.",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் ஏற்று",
     "valid": true
   },
@@ -59953,6 +60609,10 @@
   },
   {
     "text": "முடக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முடக்குவது பணப்பை மீண்டும் திறக்கப்படும் வரை பணம் சேர்ப்புகளையும் கொள்முதல்களையும் நிறுத்தும்.",
     "valid": true
   },
   {
@@ -60188,6 +60848,18 @@
     "valid": true
   },
   {
+    "text": "முதன்மை அலகுகளில் தொகையை உள்ளிடவும், எ.கா. 25.00.",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை அலகுகளில் நேர்மறை அல்லது எதிர்மறைத் தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை அலகுகளில் நேர்மறைத் தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "முதன்மை ஆய்வாளர்",
     "valid": true
   },
@@ -60217,6 +60889,10 @@
   },
   {
     "text": "முதலில் AI ஒப்பீட்டில் முடிவெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் இந்த சாதனத்தைப் பதிவு செய்யவும்",
     "valid": true
   },
   {
@@ -60780,6 +61456,10 @@
     "valid": true
   },
   {
+    "text": "யுபிஐ",
+    "valid": true
+  },
+  {
     "text": "ரசீது",
     "valid": true
   },
@@ -61056,7 +61736,15 @@
     "valid": true
   },
   {
+    "text": "வரம்பு இல்லாமல் வைக்க காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "வரம்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வரம்புகளைச் சேமி",
     "valid": true
   },
   {
@@ -61772,6 +62460,18 @@
     "valid": true
   },
   {
+    "text": "வழங்குநர் குறிப்பு",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர் குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "வழங்குநர் குறிப்பைப் பயன்படுத்தி இந்த பணப்பைக்கான பணம் சேர்ப்புக் கட்டணத்தைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "வழங்குநர் பணியாளர்",
     "valid": true
   },
@@ -62009,6 +62709,14 @@
   },
   {
     "text": "வாராந்திர வகுப்பு அட்டவணைகள், அறைகள், மணி அட்டவணைகள் மற்றும் ஆசிரியர் பணிச்சுமை.",
+    "valid": true
+  },
+  {
+    "text": "வாராந்திர வரம்பு ({currency})",
+    "valid": true
+  },
+  {
+    "text": "வாராந்திர வரம்பு குறைந்தபட்சம் தினசரி வரம்பிற்கு சமமாக இருக்க வேண்டும்.",
     "valid": true
   },
   {

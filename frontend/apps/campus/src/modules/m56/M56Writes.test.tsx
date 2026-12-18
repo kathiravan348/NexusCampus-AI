@@ -1,0 +1,310 @@
+import { mockDb, TENANT, WALLET } from "@nexus/mocks";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { MODULES } from "../../app/modules";
+import { freshDb, persona, renderApp } from "../../test/renderApp";
+
+const route = "/campus/wallet";
+const T = { timeout: 5000 } as const;
+
+function setOnline(spy: ReturnType<typeof vi.spyOn>, value: boolean) {
+  spy.mockReturnValue(value);
+  act(() => window.dispatchEvent(new Event(value ? "online" : "offline")));
+}
+
+function learnerNameFor(walletId: string): string {
+  const wallet = mockDb.wallets.find((w) => w.id === walletId)!;
+  const learner = mockDb.learners.find((l) => l.roleProfileId === wallet.holderRefId)!;
+  const person = mockDb.people.find((p) => p.id === learner.personId)!;
+  return person.preferredName ?? person.legalName;
+}
+
+describe("M56 writes (Campus card & wallet)", () => {
+  it("lets a Northbridge guardian top up and set spending limits, and a guardian report a child's card lost", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      const nbView = renderApp(route, {
+        as: persona(TENANT.northbridge, "guardian"),
+        modules: MODULES,
+      });
+      const walletList = await screen.findByRole("list", { name: "Wallets" }, T);
+      const childBtn = within(walletList).getAllByRole("button")[0]!;
+      expect(childBtn.closest("li")).toHaveTextContent("$15.00");
+      fireEvent.click(childBtn);
+
+      // Top up child's wallet: balance rises, toast has no amount or provider reference.
+      fireEvent.click(await screen.findByRole("button", { name: "Top up" }, T));
+      const topUpDialog = await screen.findByRole("dialog", { name: "Top up wallet" }, T);
+      fireEvent.change(within(topUpDialog).getByLabelText(/Amount/), {
+        target: { value: "25.50" },
+      });
+      fireEvent.change(within(topUpDialog).getByLabelText(/Provider reference/), {
+        target: { value: "REF-SECRET-991" },
+      });
+      fireEvent.click(within(topUpDialog).getByRole("button", { name: "Top up" }));
+
+      const topUpToast = await screen.findByText("Wallet topped up", {}, T);
+      expect(topUpToast.textContent).not.toContain("25.50");
+      expect(topUpToast.textContent).not.toContain("REF-SECRET-991");
+      await waitFor(
+        () => expect(within(walletList).getAllByRole("listitem")[0]).toHaveTextContent("$40.50"),
+        T,
+      );
+
+      // Spending limits: weekly below daily shows field error and sends nothing.
+      fetchSpy.mockClear();
+      fireEvent.click(screen.getByRole("button", { name: "Set spending limits" }));
+      const limitDialog = await screen.findByRole("dialog", { name: "Set spending limits" }, T);
+      fireEvent.change(within(limitDialog).getByLabelText(/Daily limit/), {
+        target: { value: "30.00" },
+      });
+      fireEvent.change(within(limitDialog).getByLabelText(/Weekly limit/), {
+        target: { value: "20.00" },
+      });
+      fireEvent.click(within(limitDialog).getByRole("button", { name: "Save limits" }));
+
+      expect(
+        await within(limitDialog).findByText(
+          "Weekly limit must be at least the daily limit.",
+          {},
+          T,
+        ),
+      ).toBeVisible();
+      const limitPuts = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return url.includes("/spending-limit") && method === "PUT";
+      });
+      expect(limitPuts).toHaveLength(0);
+
+      // Valid limits + blocked category save cleanly.
+      fireEvent.change(within(limitDialog).getByLabelText(/Daily limit/), {
+        target: { value: "15.00" },
+      });
+      fireEvent.change(within(limitDialog).getByLabelText(/Weekly limit/), {
+        target: { value: "50.00" },
+      });
+      fireEvent.click(within(limitDialog).getByRole("checkbox", { name: "Events" }));
+      fireEvent.click(within(limitDialog).getByRole("button", { name: "Save limits" }));
+
+      const limitToast = await screen.findByText("Spending limits saved", {}, T);
+      expect(limitToast.textContent).not.toContain("15");
+      expect(await screen.findByText("Daily limit: $15.00", {}, T)).toBeVisible();
+      expect(screen.getByText("Weekly limit: $50.00")).toBeVisible();
+      nbView.unmount();
+
+      // Guardian reports child's active card lost (Riverside guardian -> Oliver's active card 1201).
+      renderApp(route, { as: persona(TENANT.riverside, "guardian"), modules: MODULES });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Cards" }, T));
+      const cardList = await screen.findByRole("list", { name: "Cards" }, T);
+      const cardItem = (await within(cardList).findByText("Card ending 1201", {}, T)).closest(
+        "li",
+      )!;
+      expect(
+        within(cardItem).queryByRole("button", { name: "Block card" }),
+      ).not.toBeInTheDocument();
+
+      fireEvent.click(within(cardItem).getByRole("button", { name: "Report lost" }));
+      const lostDialog = await screen.findByRole("dialog", { name: "Report card lost" }, T);
+      fireEvent.click(within(lostDialog).getByRole("button", { name: "Report lost" }));
+
+      const lostToast = await screen.findByText("Card reported lost", {}, T);
+      expect(lostToast.textContent).not.toContain("1201");
+      await waitFor(() => {
+        const updated = within(cardList).getByText("Card ending 1201").closest("li")!;
+        expect(updated).toHaveTextContent("Lost");
+        expect(within(updated).queryByRole("button")).not.toBeInTheDocument();
+      }, T);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("shows only Report lost to a learner and no top-up, limit or manager controls", async () => {
+    renderApp(route, { as: persona(TENANT.northbridge, "learner"), modules: MODULES });
+    const walletList = await screen.findByRole("list", { name: "Wallets" }, T);
+    fireEvent.click(within(walletList).getAllByRole("button")[0]!);
+    await screen.findByRole("list", { name: "Ledger" }, T);
+
+    expect(screen.queryByRole("button", { name: "Top up" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Set spending limits" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Freeze wallet" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Add ledger entry" })).not.toBeInTheDocument();
+
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Cards" }));
+    const cardList = await screen.findByRole("list", { name: "Cards" }, T);
+    const ownCard = (await within(cardList).findByText("Card ending 1301", {}, T)).closest("li")!;
+    expect(within(ownCard).getByRole("button", { name: "Report lost" })).toBeVisible();
+    expect(within(ownCard).queryByRole("button", { name: "Block card" })).not.toBeInTheDocument();
+  });
+
+  it("lets an admin freeze/unfreeze, refund, reverse an entry, block a lost card, queue offline taps once, and disables L1 buttons offline", async () => {
+    const admin = persona(TENANT.northbridge, "admin");
+    const db = freshDb();
+    await db.meta.put({ key: "deviceId", value: "dev-nb-test-01" });
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      renderApp(route, { as: admin, modules: MODULES, db });
+      const walletList = await screen.findByRole("list", { name: "Wallets" }, T);
+      const jordanName = learnerNameFor(WALLET.nbJordan);
+      fireEvent.click(within(walletList).getByRole("button", { name: jordanName }));
+      const ledger = await screen.findByRole("list", { name: "Ledger" }, T);
+
+      // Freeze then unfreeze wallet.
+      fireEvent.click(screen.getByRole("button", { name: "Freeze wallet" }));
+      const freezeDialog = await screen.findByRole("dialog", { name: "Freeze wallet" }, T);
+      fireEvent.click(within(freezeDialog).getByRole("button", { name: "Freeze wallet" }));
+      expect(await screen.findByText("Wallet frozen", {}, T)).toBeVisible();
+      await waitFor(
+        () => expect(screen.getByRole("button", { name: "Unfreeze wallet" })).toBeVisible(),
+        T,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Unfreeze wallet" }));
+      const unfreezeDialog = await screen.findByRole("dialog", { name: "Unfreeze wallet" }, T);
+      fireEvent.click(within(unfreezeDialog).getByRole("button", { name: "Unfreeze wallet" }));
+      expect(await screen.findByText("Wallet unfrozen", {}, T)).toBeVisible();
+
+      // Add a refund ($5.00 -> balance $57.00 -> $62.00) and reverse an entry (original stays).
+      const beforeEntries = within(ledger).getAllByRole("listitem").length;
+      fireEvent.click(screen.getByRole("button", { name: "Add ledger entry" }));
+      const refundDialog = await screen.findByRole("dialog", { name: "Add ledger entry" }, T);
+      fireEvent.change(within(refundDialog).getByLabelText(/Amount/), {
+        target: { value: "5.00" },
+      });
+      fireEvent.click(within(refundDialog).getByRole("button", { name: "Record entry" }));
+      const refundToast = await screen.findByText("Ledger entry recorded", {}, T);
+      expect(refundToast.textContent).not.toContain("5.00");
+      await waitFor(
+        () => expect(within(ledger).getAllByRole("listitem")).toHaveLength(beforeEntries + 1),
+        T,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Add ledger entry" }));
+      const revDialog = await screen.findByRole("dialog", { name: "Add ledger entry" }, T);
+      fireEvent.change(within(revDialog).getByLabelText(/Entry kind/), {
+        target: { value: "reversal" },
+      });
+      expect(within(revDialog).queryByLabelText(/Amount/)).not.toBeInTheDocument();
+      const entryPicker = within(revDialog).getByLabelText<HTMLSelectElement>(/Entry to reverse/);
+      fireEvent.change(entryPicker, { target: { value: entryPicker.options[1]!.value } });
+      fireEvent.click(within(revDialog).getByRole("button", { name: "Record entry" }));
+      expect(await screen.findByText("Ledger entry recorded", {}, T)).toBeVisible();
+      await waitFor(() => {
+        expect(within(ledger).getAllByRole("listitem")).toHaveLength(beforeEntries + 2);
+        expect(within(ledger).getByText("Reverses an earlier entry")).toBeVisible();
+      }, T);
+
+      // Offline: every L1 write button on WalletDetail is disabled with "Needs a connection".
+      setOnline(online, false);
+      expect(screen.getByRole("button", { name: "Top up" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Set spending limits" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Freeze wallet" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Add ledger entry" })).toBeDisabled();
+      expect(screen.getByText("Needs a connection")).toBeVisible();
+      setOnline(online, true);
+
+      // Cards tab: report lost then block the lost card; no unblock control.
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Cards" }));
+      const cardList = await screen.findByRole("list", { name: "Cards" }, T);
+      const card1301 = (await within(cardList).findByText("Card ending 1301", {}, T)).closest(
+        "li",
+      )!;
+      fireEvent.click(within(card1301).getByRole("button", { name: "Report lost" }));
+      const lostDialog = await screen.findByRole("dialog", { name: "Report card lost" }, T);
+      fireEvent.click(within(lostDialog).getByRole("button", { name: "Report lost" }));
+      expect(await screen.findByText("Card reported lost", {}, T)).toBeVisible();
+
+      await waitFor(
+        () =>
+          expect(within(cardList).getByText("Card ending 1301").closest("li")!).toHaveTextContent(
+            "Lost",
+          ),
+        T,
+      );
+      const lostCard = within(cardList).getByText("Card ending 1301").closest("li")!;
+      fireEvent.click(within(lostCard).getByRole("button", { name: "Block card" }));
+      const blockDialog = await screen.findByRole("dialog", { name: "Block card" }, T);
+      fireEvent.click(within(blockDialog).getByRole("button", { name: "Block card" }));
+      const blockToast = await screen.findByText("Card blocked", {}, T);
+      expect(blockToast.textContent).not.toContain("1301");
+      await waitFor(() => {
+        const blocked = within(cardList).getByText("Card ending 1301").closest("li")!;
+        expect(blocked).toHaveTextContent("Blocked");
+        expect(within(blocked).queryByRole("button")).not.toBeInTheDocument();
+      }, T);
+
+      // Access taps tab: record online, then queue offline and send exactly once on reconnect.
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Access taps" }));
+      await screen.findByRole("list", { name: "Access taps" }, T);
+
+      const recordBtn = await screen.findByRole("button", { name: "Record tap" }, T);
+      await waitFor(() => expect(recordBtn).toBeEnabled(), T);
+      fireEvent.click(recordBtn);
+      const tapDialog = await screen.findByRole("dialog", { name: "Record access tap" }, T);
+      fireEvent.change(within(tapDialog).getByLabelText(/Reader ID/), {
+        target: { value: "rdr-nb-gate1" },
+      });
+      fireEvent.click(within(tapDialog).getByRole("button", { name: "Save tap" }));
+      const tapToast = await screen.findByText("Tap recorded", {}, T);
+      expect(tapToast.textContent).not.toContain("1301");
+      expect(tapToast.textContent).not.toContain("rdr-nb-gate1");
+
+      const countNbTaps = () =>
+        mockDb.accessTaps.filter((row) => row.tenantId === TENANT.northbridge).length;
+      const beforeOffline = countNbTaps();
+      fetchSpy.mockClear();
+
+      setOnline(online, false);
+      fireEvent.click(screen.getByRole("button", { name: "Record tap" }));
+      const offDialog = await screen.findByRole("dialog", { name: "Record access tap" }, T);
+      fireEvent.change(within(offDialog).getByLabelText(/Reader ID/), {
+        target: { value: "rdr-nb-offline" },
+      });
+      fireEvent.change(within(offDialog).getByLabelText(/Result/), {
+        target: { value: "denied" },
+      });
+      fireEvent.change(within(offDialog).getByLabelText(/Denied reason/), {
+        target: { value: "out_of_hours" },
+      });
+      fireEvent.click(within(offDialog).getByRole("button", { name: "Save tap" }));
+
+      const queuedToast = await screen.findByText(
+        "Saved on this device — sends when back online",
+        {},
+        T,
+      );
+      expect(queuedToast.textContent).not.toContain("1301");
+      expect(countNbTaps()).toBe(beforeOffline);
+
+      setOnline(online, true);
+      await waitFor(() => expect(countNbTaps()).toBe(beforeOffline + 1), T);
+      const tapPosts = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return url.includes("/access-taps") && method === "POST";
+      });
+      expect(tapPosts).toHaveLength(1);
+    } finally {
+      fetchSpy.mockRestore();
+      online.mockRestore();
+      act(() => window.dispatchEvent(new Event("online")));
+    }
+  });
+
+  it("denies a teacher with No access and sends no M56 request", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      renderApp(route, { as: persona(TENANT.northbridge, "teacher"), modules: MODULES });
+      expect(await screen.findByRole("heading", { name: "No access" }, T)).toBeVisible();
+      const m56Calls = fetchSpy.mock.calls.filter(([req]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        return /\/(wallets|campus-cards|access-taps)/.test(url);
+      });
+      expect(m56Calls).toHaveLength(0);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+});
