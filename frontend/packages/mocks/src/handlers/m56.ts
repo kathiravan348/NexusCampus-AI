@@ -20,7 +20,7 @@ import { found, get, list, ok, type RouteContext } from "./route";
 const MANAGE = { module: "M56", permission: "m56.wallet.manage" } as const;
 const READ = { module: "M56", permission: "m56.wallet.read" } as const;
 
-function heldInScope<T extends Pick<Wallet, "tenantId" | "holderKind" | "holderRefId">>(
+export function heldInScope<T extends Pick<Wallet, "tenantId" | "holderKind" | "holderRefId">>(
   rows: readonly T[],
   viewer: Viewer,
 ): T[] {

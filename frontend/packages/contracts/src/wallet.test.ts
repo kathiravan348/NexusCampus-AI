@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   AccessTapSchema,
+  AccessTapInputSchema,
+  TopUpInputSchema,
+  SpendingLimitInputSchema,
+  WalletStatusInputSchema,
+  WalletEntryInputSchema,
   CampusCardSchema,
   SpendingLimitSchema,
   TopUpSchema,
@@ -170,4 +175,34 @@ describe("wallet contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("validates strict write inputs", () => {
+  const payment = { amount: 100, currency: "INR", provider: "demo", providerReference: "ref" };
+  expect(TopUpInputSchema.parse(payment)).toEqual(payment);
+  expect(TopUpInputSchema.safeParse({ ...payment, cardNumber: "1234" }).success).toBe(false);
+  expect(
+    SpendingLimitInputSchema.safeParse({ dailyLimit: 100, weeklyLimit: 10, blockedCategories: [] })
+      .success,
+  ).toBe(false);
+  expect(WalletStatusInputSchema.safeParse({ status: "closed" }).success).toBe(false);
+  expect(
+    WalletEntryInputSchema.safeParse({ kind: "refund", amount: -10, reversesEntryId: null })
+      .success,
+  ).toBe(false);
+  expect(
+    WalletEntryInputSchema.safeParse({ kind: "reversal", amount: 10, reversesEntryId: null })
+      .success,
+  ).toBe(false);
+  const tap = {
+    cardId: granted.cardId,
+    readerId: granted.readerId,
+    at: granted.at,
+    result: granted.result,
+    deniedReason: granted.deniedReason,
+    clientId: granted.clientId,
+    deviceId: granted.deviceId,
+  };
+  expect(AccessTapInputSchema.parse(tap)).toEqual(tap);
+  expect(AccessTapInputSchema.safeParse({ ...tap, deviceId: null }).success).toBe(false);
 });
