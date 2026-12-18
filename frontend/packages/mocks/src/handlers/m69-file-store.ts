@@ -48,7 +48,6 @@ export function fileState(): FileState {
   return state;
 }
 export const objectKey = (tenantId: string, id: string) => `t/${tenantId}/M69/${id}`;
-
 export function completedFile(tenantId: string, id: string) {
   const state = fileState();
   const row = state.completed.get(id);
@@ -179,7 +178,10 @@ export function checkFileIds(
   purpose: InternationalFilePurpose,
   path: string,
 ) {
-  for (const id of next ?? []) {
+  const ids = next ?? [];
+  if (new Set(ids).size !== ids.length)
+    throw apiError(422, "invalid_request", [{ path, message: "Invalid field" }]);
+  for (const id of ids) {
     if (old.includes(id)) continue;
     const row = completedFile(tenantId, id);
     if (row?.learnerId !== learnerId || row.purpose !== purpose || referencedFile(tenantId, id))

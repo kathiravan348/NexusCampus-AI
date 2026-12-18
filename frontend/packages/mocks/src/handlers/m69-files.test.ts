@@ -160,6 +160,8 @@ it("replays uploads, attaches a passport, and expires signed links", async () =>
   expect(audit()).toHaveLength(before + 2);
   await read(await patchProfile([row.id]), 200);
   await read(await patchProfile([row.id]), 200);
+  const twice = await finished();
+  await read(await patchProfile([row.id, twice.id, twice.id]), 422);
   const signed = FileLinkSchema.parse(await read(await link(row.id), 200));
   expect(new Uint8Array(await (await fetch(signed.url)).arrayBuffer())).toEqual(bytes);
   vi.setSystemTime(Date.now() + 5 * 60_000);
