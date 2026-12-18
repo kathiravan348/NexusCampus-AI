@@ -110,6 +110,9 @@ describe("M67 manager writes", () => {
       joiningOn: null,
       offerLetterFileId: null,
     };
+    expect(
+      (await write("/placement-offers", { ...data, offerLetterFileId: "unknown" })).status,
+    ).toBe(422);
     const response = await write("/placement-offers", data);
     expect(response.status).toBe(201);
     expect(PlacementOfferSchema.parse(await response.json()).status).toBe("offered");

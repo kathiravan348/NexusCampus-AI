@@ -91,6 +91,7 @@ export * from "./activities";
 export * from "./sports";
 export * from "./trips";
 export * from "./placement";
+export * from "./placement-files";
 export * from "./internships";
 export * from "./international";
 export * from "./international-inputs";

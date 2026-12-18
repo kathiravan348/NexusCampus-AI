@@ -7,6 +7,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { LEARNER, TENANT, roleId } from "../fixtures";
+import { sha256Hex } from "./m67-file-store";
 import { server } from "../node";
 
 const tenantId = TENANT.northbridge;
@@ -56,7 +57,22 @@ describe("M67 learner writes", () => {
     mockDb.placementApplications = mockDb.placementApplications.filter(
       (r) => r.driveId !== drive.id || r.learnerId !== learnerId,
     );
-    const body = { driveId: drive.id, resumeFileId: "private-resume.pdf" };
+    const bytes = new TextEncoder().encode("%PDF-demo");
+    const upload = await post("/placement-files/uploads", {
+      kind: "resume",
+      applicationId: null,
+      contentType: "application/pdf",
+      sizeBytes: bytes.length,
+      sha256: await sha256Hex(bytes),
+    });
+    expect(upload.status).toBe(201);
+    const { fileId, upload: form } = await upload.json();
+    const body = { driveId: drive.id, resumeFileId: fileId };
+    expect((await post("/placement-applications", body)).status).toBe(422);
+    const data = new FormData();
+    data.append("file", new Blob([bytes], { type: "application/pdf" }));
+    expect((await fetch(form.url, { method: "POST", body: data })).status).toBe(204);
+    expect((await post(`/placement-files/${fileId}/complete`, {})).status).toBe(200);
     const key = crypto.randomUUID();
     const before = mockDb.auditEvents.length;
     const [first, second] = await Promise.all([
@@ -111,7 +127,7 @@ describe("M67 learner writes", () => {
     expect((await post(`/placement-offers/${offer.id}/revoke`, {}, adminUser())).status).toBe(409);
   });
 
-  it("limits generic résumé reviews per tenant date and rejects private input", async () => {
+  it("limits generic rÃ©sumÃ© reviews per tenant date and rejects private input", async () => {
     mockDb.resumeReviews = [];
     for (let i = 0; i < 3; i++) {
       const response = await post("/resume-reviews", { applicationId: null });
