@@ -51,6 +51,53 @@ function assertCleanOutput(consoleSpies: readonly CallSpy[], secrets: readonly s
   }
 }
 
+const apiError = (status: number, code: string) =>
+  HttpResponse.json({ error: { code, message: code } }, { status });
+const renderAs = (tenant: string, role: Parameters<typeof persona>[1]) =>
+  renderApp(route, { as: persona(tenant, role), modules: MODULES });
+
+async function openApplicationsTab(): Promise<HTMLElement> {
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "Applications" }));
+  return screen.findByRole("list", { name: "Applications" }, T);
+}
+
+function expectPosts(spy: CallSpy, uploads: number, applies: number) {
+  expect(countRequests(spy, "POST", "/placement-files/uploads")).toBe(uploads);
+  expect(countRequests(spy, "POST", "/placement-applications")).toBe(applies);
+}
+
+const offerFor = (appId: string) => mockDb.placementOffers.find((o) => o.applicationId === appId)!;
+const FILE_CONTROLS = /apply|open résumé|open offer letter/i;
+
+function startSpies() {
+  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  const fetchSpy = vi.spyOn(globalThis, "fetch");
+  const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
+  const consoleSpies = spyConsole();
+  const restore = () => {
+    for (const s of [online, fetchSpy, openSpy, ...consoleSpies]) s.mockRestore();
+    act(() => window.dispatchEvent(new Event("online")));
+  };
+  return { online, fetchSpy, openSpy, consoleSpies, restore };
+}
+
+async function cardWith(list: HTMLElement, text: string): Promise<HTMLElement> {
+  return (await within(list).findAllByText(text, {}, T))[0]!.closest("li")!;
+}
+
+async function expectOpenedOnce(openSpy: CallSpy, calls: number) {
+  await waitFor(() => expect(openSpy.mock.calls).toHaveLength(calls), T);
+  const [openedUrl, target, features] = openSpy.mock.calls[calls - 1]!;
+  expect(target).toBe("_blank");
+  expect(features).toBe("noopener,noreferrer");
+  expect(document.body.innerHTML).not.toContain(String(openedUrl));
+}
+
+function fillOffer(dialog: HTMLElement, role: string, ctc: string) {
+  fireEvent.change(within(dialog).getByLabelText(/Role/), { target: { value: role } });
+  fireEvent.change(within(dialog).getByLabelText(/Annual CTC/), { target: { value: ctc } });
+}
+
 function seedOpenDrive(id: string, title: string) {
   const base = mockDb.placementDrives.find((d) => d.tenantId === TENANT.northbridge)!;
   mockDb.placementDrives.unshift({
@@ -89,20 +136,9 @@ describe("M67 résumé and offer letter controls", () => {
 
   it("lets a learner reject a PNG, upload a PDF résumé once across an apply retry, apply, and open own résumé", async () => {
     seedOpenDrive("drive-nb-open-apply", "Spring Cloud Drive");
-    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
-    const fetchSpy = vi.spyOn(globalThis, "fetch");
-    const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
-    const consoleSpies = spyConsole();
+    const { online, fetchSpy, openSpy, consoleSpies, restore } = startSpies();
     server.use(
-      http.post(
-        "*/placement-applications",
-        () =>
-          HttpResponse.json(
-            { error: { code: "internal", message: "Temporary failure" } },
-            { status: 500 },
-          ),
-        { once: true },
-      ),
+      http.post("*/placement-applications", () => apiError(500, "internal"), { once: true }),
     );
 
     try {
@@ -110,14 +146,9 @@ describe("M67 résumé and offer letter controls", () => {
       const nbPerson = mockDb.people.find((p) => p.id === nbLearner.personId)!;
       const learnerName = nbPerson.preferredName ?? nbPerson.legalName;
 
-      const view = renderApp(route, {
-        as: persona(TENANT.northbridge, "learner"),
-        modules: MODULES,
-      });
+      renderAs(TENANT.northbridge, "learner");
       const driveList = await screen.findByRole("list", { name: "Drives" }, T);
-      const openCard = (await within(driveList).findByText("Spring Cloud Drive", {}, T)).closest(
-        "li",
-      )!;
+      const openCard = await cardWith(driveList, "Spring Cloud Drive");
       fireEvent.click(await within(openCard).findByRole("button", { name: "Apply" }, T));
 
       const dialog = await screen.findByRole("dialog", { name: "Apply to drive" }, T);
@@ -126,43 +157,32 @@ describe("M67 résumé and offer letter controls", () => {
       // PNG rejected with field error and zero upload/apply requests.
       fireEvent.change(input, { target: { files: [pngFile("not-a-pdf.png")] } });
       expect(await within(dialog).findByText("Choose a PDF file", {}, T)).toBeVisible();
-      expect(countRequests(fetchSpy, "POST", "/placement-files/uploads")).toBe(0);
-      expect(countRequests(fetchSpy, "POST", "/placement-applications")).toBe(0);
+      expectPosts(fetchSpy, 0, 0);
 
       // Valid PDF: first apply fails after upload, retry reuses file id with no second upload.
       fireEvent.change(input, { target: { files: [pdfFile("secret-learner-resume.pdf")] } });
       fireEvent.click(within(dialog).getByRole("button", { name: "Apply" }));
       expect(await within(dialog).findByText("Could not save — try again", {}, T)).toBeVisible();
-      expect(countRequests(fetchSpy, "POST", "/placement-files/uploads")).toBe(1);
-      expect(countRequests(fetchSpy, "POST", "/placement-applications")).toBe(1);
+      expectPosts(fetchSpy, 1, 1);
 
       fireEvent.click(within(dialog).getByRole("button", { name: "Apply" }));
       expect(await screen.findByText("Application sent", {}, T)).toBeVisible();
-      expect(countRequests(fetchSpy, "POST", "/placement-files/uploads")).toBe(1);
-      expect(countRequests(fetchSpy, "POST", "/placement-applications")).toBe(2);
+      expectPosts(fetchSpy, 1, 2);
       await waitFor(
         () =>
           expect(within(openCard).queryByRole("button", { name: "Apply" })).not.toBeInTheDocument(),
         T,
       );
 
-      // Open the newly uploaded résumé on Applications tab.
-      const createdApp = mockDb.placementApplications.find(
+      const created = mockDb.placementApplications.find(
         (a) => a.driveId === "drive-nb-open-apply",
       )!;
-      fireEvent.mouseDown(screen.getByRole("tab", { name: "Applications" }));
-      const appList = await screen.findByRole("list", { name: "Applications" }, T);
-      const appCard = (await within(appList).findByText("Spring Cloud Drive", {}, T)).closest(
-        "li",
-      )!;
-      expect(document.body.textContent).not.toContain(createdApp.resumeFileId);
+      const appList = await openApplicationsTab();
+      const appCard = await cardWith(appList, "Spring Cloud Drive");
+      expect(document.body.textContent).not.toContain(created.resumeFileId);
 
       fireEvent.click(within(appCard).getByRole("button", { name: "Open résumé" }));
-      await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(1), T);
-      const [openedUrl, target, features] = openSpy.mock.calls[0]!;
-      expect(target).toBe("_blank");
-      expect(features).toBe("noopener,noreferrer");
-      expect(document.body.innerHTML).not.toContain(String(openedUrl));
+      await expectOpenedOnce(openSpy, 1);
 
       // Offline disables file controls and sends nothing.
       const beforeOffline = countRequests(fetchSpy, "GET", "/placement-files/");
@@ -176,56 +196,38 @@ describe("M67 résumé and offer letter controls", () => {
       assertCleanOutput(consoleSpies, [
         "secret-learner-resume.pdf",
         "not-a-pdf.png",
-        createdApp.resumeFileId,
+        created.resumeFileId,
         learnerName,
       ]);
-      view.unmount();
     } finally {
-      online.mockRestore();
-      fetchSpy.mockRestore();
-      openSpy.mockRestore();
-      for (const s of consoleSpies) s.mockRestore();
-      act(() => window.dispatchEvent(new Event("online")));
+      restore();
     }
   });
 
   it("lets a Northbridge admin send offers with and without an offer letter, open files, and shows no Apply button", async () => {
     seedOpenDrive("drive-nb-offer-test", "Platform Engineering Drive");
     const nbLearner = mockDb.learners.find((l) => l.tenantId === TENANT.northbridge)!;
-    seedSelectedApp(
-      "app-nb-sel-no-letter",
-      "drive-nb-offer-test",
-      nbLearner.id,
-      "file-resume-sel-2",
-    );
-    seedSelectedApp(
-      "app-nb-sel-with-letter",
-      "drive-nb-offer-test",
-      nbLearner.id,
-      "file-resume-sel-1",
-    );
+    for (const [appId, fileId] of [
+      ["app-nb-sel-no-letter", "file-resume-sel-2"],
+      ["app-nb-sel-with-letter", "file-resume-sel-1"],
+    ] as const) {
+      seedSelectedApp(appId, "drive-nb-offer-test", nbLearner.id, fileId);
+    }
 
-    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
-    const fetchSpy = vi.spyOn(globalThis, "fetch");
-    const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
-    const consoleSpies = spyConsole();
+    const { fetchSpy, openSpy, consoleSpies, restore } = startSpies();
 
     try {
-      const view = renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
+      const view = renderAs(TENANT.northbridge, "admin");
       await screen.findByRole("list", { name: "Drives" }, T);
       expect(screen.queryByRole("button", { name: "Apply" })).not.toBeInTheDocument();
 
-      fireEvent.mouseDown(screen.getByRole("tab", { name: "Applications" }));
-      const appList = await screen.findByRole("list", { name: "Applications" }, T);
+      const appList = await openApplicationsTab();
       const cards = await within(appList).findAllByRole("listitem", {}, T);
 
       // Offer 1: with PDF offer letter.
       fireEvent.click(within(cards[0]!).getByRole("button", { name: "Make offer" }));
       const dialog1 = await screen.findByRole("dialog", { name: "Make placement offer" }, T);
-      fireEvent.change(within(dialog1).getByLabelText(/Role/), { target: { value: "Staff SWE" } });
-      fireEvent.change(within(dialog1).getByLabelText(/Annual CTC/), {
-        target: { value: "6100000" },
-      });
+      fillOffer(dialog1, "Staff SWE", "6100000");
       fireEvent.change(within(dialog1).getByLabelText(/Offer letter \(PDF\)/), {
         target: { files: [pdfFile("confidential-offer-letter.pdf")] },
       });
@@ -233,9 +235,7 @@ describe("M67 résumé and offer letter controls", () => {
       expect(await screen.findByText("Offer created", {}, T)).toBeVisible();
       expect(countRequests(fetchSpy, "POST", "/placement-files/uploads")).toBe(1);
 
-      const offerWithLetter = mockDb.placementOffers.find(
-        (o) => o.applicationId === "app-nb-sel-with-letter",
-      )!;
+      const offerWithLetter = offerFor("app-nb-sel-with-letter");
       expect(offerWithLetter.offerLetterFileId).not.toBeNull();
       fireEvent.click(within(cards[0]!).getByRole("button", { name: "Show offers" }));
       const offerList1 = await within(cards[0]!).findByRole("list", { name: "Offers" }, T);
@@ -243,34 +243,16 @@ describe("M67 résumé and offer letter controls", () => {
       fireEvent.click(
         await within(offerList1).findByRole("button", { name: "Open offer letter" }, T),
       );
-      await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(1), T);
-      const [openedUrl, target, features] = openSpy.mock.calls[0]!;
-      expect(target).toBe("_blank");
-      expect(features).toBe("noopener,noreferrer");
-      expect(document.body.innerHTML).not.toContain(String(openedUrl));
+      await expectOpenedOnce(openSpy, 1);
 
       // Offer 2: without offer letter -> offerLetterFileId: null, no new upload.
       fireEvent.click(within(cards[1]!).getByRole("button", { name: "Make offer" }));
       const dialog2 = await screen.findByRole("dialog", { name: "Make placement offer" }, T);
-      fireEvent.change(within(dialog2).getByLabelText(/Role/), {
-        target: { value: "Data Analyst" },
-      });
-      fireEvent.change(within(dialog2).getByLabelText(/Annual CTC/), {
-        target: { value: "4200000" },
-      });
+      fillOffer(dialog2, "Data Analyst", "4200000");
       fireEvent.click(within(dialog2).getByRole("button", { name: "Save offer" }));
-      await waitFor(
-        () =>
-          expect(
-            screen.queryByRole("dialog", { name: "Make placement offer" }),
-          ).not.toBeInTheDocument(),
-        T,
-      );
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), T);
       expect(countRequests(fetchSpy, "POST", "/placement-files/uploads")).toBe(1);
-      expect(
-        mockDb.placementOffers.find((o) => o.applicationId === "app-nb-sel-no-letter")!
-          .offerLetterFileId,
-      ).toBeNull();
+      expect(offerFor("app-nb-sel-no-letter").offerLetterFileId).toBeNull();
       assertCleanOutput(consoleSpies, [
         "confidential-offer-letter.pdf",
         "6100000",
@@ -279,38 +261,20 @@ describe("M67 résumé and offer letter controls", () => {
       view.unmount();
 
       // Learner opens their own offer letter; expired 403 shows fixed message.
-      const learnerView = renderApp(route, {
-        as: persona(TENANT.northbridge, "learner"),
-        modules: MODULES,
-      });
+      const learnerView = renderAs(TENANT.northbridge, "learner");
       await screen.findByRole("list", { name: "Drives" }, T);
-      fireEvent.mouseDown(screen.getByRole("tab", { name: "Applications" }));
-      const learnerApps = await screen.findByRole("list", { name: "Applications" }, T);
-      const learnerCard = (
-        await within(learnerApps).findAllByText("Platform Engineering Drive", {}, T)
-      )[0]!.closest("li")!;
-      fireEvent.click(within(learnerCard).getByRole("button", { name: "Show offers" }));
-      const openLetterBtn = await within(learnerCard).findByRole(
-        "button",
-        { name: "Open offer letter" },
-        T,
-      );
-      fireEvent.click(openLetterBtn);
-      await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(2), T);
-      server.use(
-        http.get("*/placement-files/:id/file", () =>
-          HttpResponse.json({ error: { code: "forbidden", message: "Expired" } }, { status: 403 }),
-        ),
-      );
-      fireEvent.click(openLetterBtn);
+      const learnerApps = await openApplicationsTab();
+      const card = await cardWith(learnerApps, "Platform Engineering Drive");
+      fireEvent.click(within(card).getByRole("button", { name: "Show offers" }));
+      const openBtn = await within(card).findByRole("button", { name: "Open offer letter" }, T);
+      fireEvent.click(openBtn);
+      await expectOpenedOnce(openSpy, 2);
+      server.use(http.get("*/placement-files/:id/file", () => apiError(403, "forbidden")));
+      fireEvent.click(openBtn);
       expect(await screen.findByText("Link expired — try again", {}, T)).toBeVisible();
       learnerView.unmount();
     } finally {
-      online.mockRestore();
-      fetchSpy.mockRestore();
-      openSpy.mockRestore();
-      for (const s of consoleSpies) s.mockRestore();
-      act(() => window.dispatchEvent(new Event("online")));
+      restore();
     }
   });
 
@@ -320,29 +284,17 @@ describe("M67 résumé and offer letter controls", () => {
       ...teacherRole.permissions.filter((p) => !p.startsWith("m67.")),
       "m67.placement.read",
     ];
-    const teacherView = renderApp(route, {
-      as: persona(TENANT.riverside, "teacher"),
-      modules: MODULES,
-    });
+    const teacherView = renderAs(TENANT.riverside, "teacher");
     await screen.findByRole("list", { name: "Drives" }, T);
-    expect(
-      screen.queryByRole("button", { name: /apply|open résumé|open offer letter/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: FILE_CONTROLS })).not.toBeInTheDocument();
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Applications" }));
     await screen.findByRole("heading", { name: "Applications", level: 2 }, T);
-    expect(
-      screen.queryByRole("button", { name: /apply|open résumé|open offer letter/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: FILE_CONTROLS })).not.toBeInTheDocument();
     teacherView.unmount();
 
-    const guardianView = renderApp(route, {
-      as: persona(TENANT.riverside, "guardian"),
-      modules: MODULES,
-    });
+    const guardianView = renderAs(TENANT.riverside, "guardian");
     expect(await screen.findByRole("heading", { name: "No access" }, T)).toBeVisible();
-    expect(
-      screen.queryByRole("button", { name: /apply|open résumé|open offer letter/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: FILE_CONTROLS })).not.toBeInTheDocument();
     guardianView.unmount();
   });
 });
