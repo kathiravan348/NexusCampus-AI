@@ -21,6 +21,7 @@ import {
   useM67Permission,
   useOwnStaffProfileId,
 } from "./actionError";
+import { ActionFooter } from "./ActionFooter";
 
 const NOTES_CLASS =
   "min-h-20 w-full rounded-md border border-border-default bg-bg-surface px-3 py-2 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
@@ -47,34 +48,6 @@ function NotesField({
         onChange={(e) => onChange(e.target.value)}
         className={NOTES_CLASS}
       />
-    </div>
-  );
-}
-
-function GuidanceFooter({
-  online,
-  pending,
-  onCancel,
-}: {
-  readonly online: boolean;
-  readonly pending: boolean;
-  readonly onCancel: () => void;
-}) {
-  const t = useText();
-  return (
-    <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-      <Button
-        type="button"
-        variant="secondary"
-        className="min-h-11"
-        disabled={pending}
-        onClick={onCancel}
-      >
-        {t("common.cancel")}
-      </Button>
-      <Button type="submit" variant="primary" className="min-h-11" disabled={!online || pending}>
-        {pending ? t("m67.action.saving") : t("m67.guidance.form.save")}
-      </Button>
     </div>
   );
 }
@@ -193,7 +166,14 @@ function AddGuidanceForm({
           {t(submitError)}
         </p>
       )}
-      <GuidanceFooter online={online} pending={addSession.isPending} onCancel={onClose} />
+      <ActionFooter
+        variant="primary"
+        submitType="submit"
+        confirmLabel="m67.guidance.form.save"
+        online={online}
+        pending={addSession.isPending}
+        onCancel={onClose}
+      />
     </form>
   );
 }
@@ -297,7 +277,10 @@ export function EditGuidanceDialog({
               {t(submitError)}
             </p>
           )}
-          <GuidanceFooter
+          <ActionFooter
+            variant="primary"
+            submitType="submit"
+            confirmLabel="m67.guidance.form.save"
             online={online}
             pending={updateSession.isPending}
             onCancel={() => setOpen(false)}

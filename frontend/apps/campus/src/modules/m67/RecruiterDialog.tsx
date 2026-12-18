@@ -11,6 +11,7 @@ import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
+import { ActionFooter } from "./ActionFooter";
 import { m67ErrorKey, serverFieldPaths, useM67Permission } from "./actionError";
 
 type FieldName = "name" | "sector" | "website" | "contactName" | "contactEmail";
@@ -159,20 +160,14 @@ function RecruiterForm({
           {t(submitError)}
         </p>
       )}
-      <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-        <Button
-          type="button"
-          variant="secondary"
-          className="min-h-11"
-          disabled={pending}
-          onClick={onClose}
-        >
-          {t("common.cancel")}
-        </Button>
-        <Button type="submit" variant="primary" className="min-h-11" disabled={!online || pending}>
-          {pending ? t("m67.action.saving") : t("m67.recruiter.form.save")}
-        </Button>
-      </div>
+      <ActionFooter
+        online={online}
+        pending={pending}
+        variant="primary"
+        submitType="submit"
+        confirmLabel="m67.recruiter.form.save"
+        onCancel={onClose}
+      />
     </form>
   );
 }
@@ -279,26 +274,14 @@ export function RecruiterActions({
                 {t(error)}
               </p>
             )}
-            <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-              <Button
-                type="button"
-                variant="secondary"
-                className="min-h-11"
-                disabled={updateRecruiter.isPending}
-                onClick={() => setConfirmBlock(false)}
-              >
-                {t("common.cancel")}
-              </Button>
-              <Button
-                type="button"
-                variant="danger"
-                className="min-h-11"
-                disabled={!online || updateRecruiter.isPending}
-                onClick={() => void handleBlock()}
-              >
-                {updateRecruiter.isPending ? t("m67.action.saving") : t("m67.recruiter.block")}
-              </Button>
-            </div>
+            <ActionFooter
+              online={online}
+              pending={updateRecruiter.isPending}
+              variant="danger"
+              confirmLabel="m67.recruiter.block"
+              onCancel={() => setConfirmBlock(false)}
+              onConfirm={() => void handleBlock()}
+            />
           </div>
         </Modal>
       )}
