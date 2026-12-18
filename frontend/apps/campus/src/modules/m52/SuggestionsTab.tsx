@@ -5,7 +5,13 @@ import {
   type RouteSuggestionDecision,
   type RouteSuggestionKind,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useRouteSuggestions, useTransportRoutes } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
@@ -13,6 +19,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./RoutesTab";
+import { SuggestionDecision } from "./SuggestionDecision";
 
 const DECISION_TONE: Readonly<
   Record<RouteSuggestionDecision, "neutral" | "success" | "info" | "danger">
@@ -23,11 +30,12 @@ const DECISION_TONE: Readonly<
   rejected: "danger",
 };
 
-/** AI route suggestions (M52, `m52.transport.manage` only; read only — decisions come with NEX-583). */
+/** AI route suggestions (M52, `m52.transport.manage` only; human decision required on pending rows). */
 export function SuggestionsTab() {
   const t = useText();
   const [kind, setKind] = useState<RouteSuggestionKind | "">("");
   const [decision, setDecision] = useState<RouteSuggestionDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const suggestions = useRouteSuggestions({
     ...(kind === "" ? {} : { kind }),
@@ -59,6 +67,13 @@ export function SuggestionsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m52.tab.suggestions")}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select
@@ -88,6 +103,7 @@ export function SuggestionsTab() {
               key={suggestion.id}
               suggestion={suggestion}
               routeLabel={routeLabels.get(suggestion.routeId) ?? t("m52.route.unknown")}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -99,9 +115,11 @@ export function SuggestionsTab() {
 function SuggestionCard({
   suggestion,
   routeLabel,
+  onNotice,
 }: {
   readonly suggestion: RouteSuggestion;
   readonly routeLabel: string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -135,6 +153,7 @@ function SuggestionCard({
           })}
         </p>
       )}
+      <SuggestionDecision suggestion={suggestion} onNotice={onNotice} />
     </li>
   );
 }

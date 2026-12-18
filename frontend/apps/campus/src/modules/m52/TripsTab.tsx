@@ -4,14 +4,23 @@ import {
   type TransportTrip,
   type TransportTripStatus,
 } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { useText, type MessageKey } from "@nexus/i18n";
 import { useTransportRoutes, useTransportTrips, useVehicles } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM52Permission } from "./actionError";
+import { DelayAlertDialog } from "./DelayAlertDialog";
 import { card } from "./RoutesTab";
+import { TripActions } from "./TripActions";
 import { TripDetail } from "./TripDetail";
+
+interface TripNotice {
+  readonly key: MessageKey;
+  readonly count?: number;
+}
 
 const TRIP_STATUS_TONE: Readonly<
   Record<TransportTripStatus, "info" | "brand" | "success" | "danger">
@@ -25,9 +34,12 @@ const TRIP_STATUS_TONE: Readonly<
 /** Daily transport trips (M52, `m52.transport.read`). Trip details load only when a trip is opened. */
 export function TripsTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM52Permission("m52.transport.manage");
   const [date, setDate] = useState("");
   const [status, setStatus] = useState<TransportTripStatus | "">("");
   const [selectedTripId, setSelectedTripId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<TripNotice | null>(null);
 
   const trips = useTransportTrips({
     ...(date === "" ? {} : { date }),
@@ -59,7 +71,19 @@ export function TripsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m52.tab.trips")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m52.tab.trips")}</h2>
+        {canManage && !online && (
+          <p className="text-body-sm text-text-secondary">{t("m52.action.offline")}</p>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {notice.count !== undefined ? t(notice.key, { count: notice.count }) : t(notice.key)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Input
@@ -101,6 +125,7 @@ export function TripsTab() {
                 plate={plateById.get(trip.vehicleId)}
                 open={open}
                 onToggle={() => setSelectedTripId(open ? null : trip.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -116,12 +141,14 @@ function TripCard({
   plate,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly trip: TransportTrip;
   readonly route: TransportRoute | undefined;
   readonly plate: string | undefined;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (notice: TripNotice) => void;
 }) {
   const t = useText();
   const formatCalDate = useCalendarDate();
@@ -147,18 +174,25 @@ function TripCard({
             )}
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m52.trip.hideDetail" : "m52.trip.showDetail")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <TripActions trip={trip} onNotice={(key) => onNotice({ key })} />
+          <DelayAlertDialog
+            trip={trip}
+            onSent={(count) => onNotice({ key: "m52.alert.sent", count })}
+          />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m52.trip.hideDetail" : "m52.trip.showDetail")}
+          </Button>
+        </div>
       </div>
-      {open && <TripDetail trip={trip} route={route} />}
+      {open && <TripDetail trip={trip} route={route} onNotice={(key) => onNotice({ key })} />}
     </li>
   );
 }
