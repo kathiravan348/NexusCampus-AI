@@ -768,6 +768,18 @@ export const queryKeys = {
     allocationSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m53", "allocation-suggestions", filters),
   },
+  m64: {
+    campusEvents: (s: KeyScope, filters: unknown) => scoped(s, "m64", "campus-events", filters),
+    clubs: (s: KeyScope, filters: unknown) => scoped(s, "m64", "clubs", filters),
+    clubMemberships: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m64", "club-memberships", filters),
+    eventRegistrations: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m64", "event-registrations", filters),
+    houses: (s: KeyScope, filters: unknown) => scoped(s, "m64", "houses", filters),
+    housePoints: (s: KeyScope, filters: unknown) => scoped(s, "m64", "house-points", filters),
+    eventPlanDrafts: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m64", "event-plan-drafts", filters),
+  },
   m54: {
     menuItems: (s: KeyScope, filters: unknown) => scoped(s, "m54", "menu-items", filters),
     dailyMenus: (s: KeyScope, filters: unknown) => scoped(s, "m54", "daily-menus", "list", filters),

@@ -1,4 +1,11 @@
 import * as F from "./fixtures";
+import { CAMPUS_EVENTS, CLUBS, CLUB_MEMBERSHIPS } from "./fixtures/activities";
+import {
+  EVENT_PLAN_DRAFTS,
+  EVENT_REGISTRATIONS,
+  HOUSES,
+  HOUSE_POINTS,
+} from "./fixtures/activities-2";
 import { BED_ALLOCATIONS, HOSTEL_BLOCKS, HOSTEL_ROOMS } from "./fixtures/hostel";
 import {
   ALLOCATION_SUGGESTIONS,
@@ -387,6 +394,13 @@ function createDb() {
     outPasses: clone(OUT_PASSES),
     messSubscriptions: clone(MESS_SUBSCRIPTIONS),
     allocationSuggestions: clone(ALLOCATION_SUGGESTIONS),
+    campusEvents: clone(CAMPUS_EVENTS),
+    clubs: clone(CLUBS),
+    clubMemberships: clone(CLUB_MEMBERSHIPS),
+    eventRegistrations: clone(EVENT_REGISTRATIONS),
+    houses: clone(HOUSES),
+    housePoints: clone(HOUSE_POINTS),
+    eventPlanDrafts: clone(EVENT_PLAN_DRAFTS),
   };
 }
 
