@@ -1,5 +1,12 @@
 import { ShopSaleSchema, type ShopSale } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useShopSales } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -7,6 +14,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./ProductsTab";
+import { TillSaleForm } from "./TillSaleForm";
 
 const KIND_TONE: Readonly<Record<ShopSale["kind"], "neutral" | "warning">> = {
   sale: "neutral",
@@ -25,6 +33,7 @@ const PAYMENT_TONE: Readonly<Record<ShopSale["payment"], "info" | "neutral">> = 
 export function SalesTab() {
   const t = useText();
   const [kind, setKind] = useState<ShopSale["kind"] | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const sales = useShopSales(kind === "" ? {} : { kind });
 
   const options = [
@@ -37,7 +46,17 @@ export function SalesTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m55.tab.sales")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m55.tab.sales")}</h2>
+        <TillSaleForm sales={sales.data?.items ?? []} onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m55.filter.kind")}

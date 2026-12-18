@@ -4,14 +4,25 @@ import {
   type ShopOrderPayment,
   type ShopOrderStatus,
 } from "@nexus/contracts";
-import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useShopOrders } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM55Permission } from "./actionError";
+import { OrderActions } from "./OrderActions";
+import { OrderDialog } from "./OrderDialog";
 import { card, ShopVariantLabelsProvider, useVariantLabel } from "./ProductsTab";
 
 const STATUS_TONE: Readonly<
@@ -37,8 +48,13 @@ const PAYMENT_TONE: Readonly<Record<ShopOrderPayment, "info" | "brand" | "neutra
  */
 export function OrdersTab() {
   const t = useText();
+  const online = useOnline();
+  const hasOrderCreate = useM55Permission("m55.order.create");
+  const hasStoreManage = useM55Permission("m55.store.manage");
+  const canOrder = hasOrderCreate || hasStoreManage;
   const [status, setStatus] = useState<ShopOrderStatus | "">("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const orders = useShopOrders(status === "" ? {} : { status });
 
   const options = [
@@ -51,7 +67,20 @@ export function OrdersTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m55.tab.orders")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m55.tab.orders")}</h2>
+        <OrderDialog onNotice={setNotice} />
+      </div>
+      {canOrder && !online && (
+        <p className="text-body-sm text-text-secondary">{t("m55.action.offline")}</p>
+      )}
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m55.filter.status")}
@@ -77,6 +106,7 @@ export function OrdersTab() {
                 order={order}
                 open={open}
                 onToggle={() => setExpandedId(open ? null : order.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -90,10 +120,12 @@ function OrderCard({
   order,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly order: ShopOrder;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -141,6 +173,7 @@ function OrderCard({
           {t(open ? "m55.order.hideItems" : "m55.order.showItems")}
         </Button>
       </div>
+      <OrderActions order={order} onNotice={onNotice} />
       {open && <OrderLinesList order={order} />}
     </li>
   );
