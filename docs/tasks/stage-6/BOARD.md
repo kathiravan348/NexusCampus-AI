@@ -96,7 +96,7 @@
 | NEX-576 | M54 writes (mocks + services): menu items and daily menus, meal plans, pre-orders (allergy check against M61 tags), offline till sales (L3 outbox, wallet entry, audited allergy override), forecast decisions (D197) | B | done | Codex | 523, 574 (ledger helper) |
 | NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | planned | → Gemini | 576 |
 | NEX-578 | M55 writes (mocks + services): products and variants, online orders (wallet / online, collection), offline till sales and returns (L2 outbox, wallet entry), restock decisions (D197) | B | done | Codex | 524, 574, 576 |
-| NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
+| NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | planned | → Gemini | 578 |
 | NEX-580 | M61 files (mocks + services): allergy emergency-plan and immunisation evidence upload (D126 two-step) and short-lived signed fetch links, same visibility as the row; audited (D202) | B | done | Codex | 570 |
 | NEX-581 | M61 file controls: attach and open plan / evidence files in the Health centre forms, anaphylaxis allergies with their plan, i18n, guides (D202) | C | planned | → Gemini | 580, 571 |
 | NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | planned | → Codex | 556 |
