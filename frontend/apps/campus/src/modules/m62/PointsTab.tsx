@@ -1,12 +1,20 @@
 import { BehaviourKindSchema, type BehaviourKind, type BehaviourPoint } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useBehaviourPoints } from "@nexus/services";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import { useAwardBehaviourPoint, useBehaviourPoints } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { IncidentForm } from "./IncidentForm";
+import { PointForm } from "./PointForm";
 
 export const card = "min-w-0 space-y-1 break-words rounded-lg border border-border-default p-3";
 
@@ -15,11 +23,13 @@ const KIND_TONE: Readonly<Record<BehaviourKind, "success" | "warning">> = {
   negative: "warning",
 };
 
-/** Behaviour points (M62, `m62.behaviour.read`): append-only ledger with signed badges. */
-export function PointsTab() {
+/** Behaviour points (M62, `m62.behaviour.read` or `m62.behaviour.record`): append-only ledger. */
+export function PointsTab({ ownOnly = false }: { readonly ownOnly?: boolean } = {}) {
   const t = useText();
   const [kind, setKind] = useState<BehaviourKind | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const points = useBehaviourPoints(kind === "" ? {} : { kind });
+  const awardPoint = useAwardBehaviourPoint();
 
   const options = [
     { value: "", label: t("m62.filter.allKinds") },
@@ -31,7 +41,20 @@ export function PointsTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m62.tab.points")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">
+          {ownOnly ? t("m62.point.ownHeading") : t("m62.tab.points")}
+        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <PointForm awardPoint={awardPoint} onNotice={setNotice} />
+          {ownOnly && <IncidentForm variant="secondary" onNotice={setNotice} />}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m62.filter.kind")}

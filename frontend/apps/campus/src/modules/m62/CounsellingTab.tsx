@@ -1,5 +1,11 @@
 import type { CounsellingMode, CounsellingSession } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useCounsellingSessions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
@@ -7,6 +13,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { AddSessionModal, EditSessionModal } from "./CounsellingForms";
 import { card } from "./PointsTab";
 
 const MODE_TONE: Readonly<Record<CounsellingMode, "info" | "neutral">> = {
@@ -18,11 +25,20 @@ const MODE_TONE: Readonly<Record<CounsellingMode, "info" | "neutral">> = {
 /** Counselling sessions (M62, `m62.counselling.manage`): sealed notes stay in expandable detail. */
 export function CounsellingTab() {
   const t = useText();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const sessions = useCounsellingSessions();
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m62.tab.counselling")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m62.tab.counselling")}</h2>
+        <AddSessionModal onNotice={setNotice} />
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       {!sessions.data ? (
         <TimeQueryState query={sessions} />
       ) : sessions.data.items.length === 0 ? (
@@ -30,7 +46,7 @@ export function CounsellingTab() {
       ) : (
         <ul aria-label={t("m62.tab.counselling")} className="grid gap-2 sm:grid-cols-2">
           {sessions.data.items.map((session) => (
-            <SessionCard key={session.id} session={session} />
+            <SessionCard key={session.id} session={session} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -38,7 +54,13 @@ export function CounsellingTab() {
   );
 }
 
-function SessionCard({ session }: { readonly session: CounsellingSession }) {
+function SessionCard({
+  session,
+  onNotice,
+}: {
+  readonly session: CounsellingSession;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -87,6 +109,9 @@ function SessionCard({ session }: { readonly session: CounsellingSession }) {
             )}
           </>
         )}
+      </div>
+      <div className="pt-1">
+        <EditSessionModal session={session} onNotice={onNotice} />
       </div>
     </li>
   );

@@ -3,7 +3,13 @@ import {
   type BehaviourIncident,
   type BehaviourSeverity,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useBehaviourIncidents } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { AlertTriangle } from "lucide-react";
@@ -12,6 +18,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { IncidentForm } from "./IncidentForm";
 import { card } from "./PointsTab";
 
 const SEVERITY_TONE: Readonly<Record<BehaviourSeverity, "neutral" | "warning" | "danger">> = {
@@ -24,6 +31,7 @@ const SEVERITY_TONE: Readonly<Record<BehaviourSeverity, "neutral" | "warning" | 
 export function IncidentsTab() {
   const t = useText();
   const [severity, setSeverity] = useState<BehaviourSeverity | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const incidents = useBehaviourIncidents(severity === "" ? {} : { severity });
 
   const options = [
@@ -36,7 +44,15 @@ export function IncidentsTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m62.tab.incidents")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m62.tab.incidents")}</h2>
+        <IncidentForm onNotice={setNotice} />
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m62.filter.severity")}

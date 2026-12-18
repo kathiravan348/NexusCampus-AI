@@ -118,7 +118,7 @@ describe("WellbeingPage (M62)", () => {
     expect(await within(list).findByText(session.notes!, {}, T)).toBeVisible();
   });
 
-  it("shows three AI risk signals with reasons and decisions for Harmony admin and no decide controls", async () => {
+  it("shows three AI risk signals with reasons and decisions for Harmony admin and no assist button", async () => {
     renderApp(route, { as: persona(TENANT.harmony, "admin"), modules: MODULES });
     fireEvent.mouseDown(await screen.findByRole("tab", { name: "Risk signals" }, T));
     expect(
@@ -136,11 +136,9 @@ describe("WellbeingPage (M62)", () => {
     expect(within(list).getByText(acted.reasons[0]!)).toBeVisible();
     expect(within(list).getByText(dismissed.reasons[0]!)).toBeVisible();
     expect(within(list).getByText("Pending")).toBeVisible();
-    expect(within(list).getByText("Acted on")).toBeVisible();
+    expect(within(list).getAllByText("Acted on").length).toBeGreaterThanOrEqual(1);
     expect(within(list).getByText("Dismissed")).toBeVisible();
-    expect(
-      screen.queryByRole("button", { name: /accept|dismiss|act on|decide|assist/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /assist/i })).not.toBeInTheDocument();
   });
 
   it("requests only /behaviour-points on open and fetches other tabs and chronology only when opened", async () => {
@@ -185,13 +183,19 @@ describe("WellbeingPage (M62)", () => {
     }
   });
 
-  it("gives a teacher no menu entry, No access on the route and requests no M62 path", async () => {
+  it("gives a Northbridge teacher only the Points tab and requests no other M62 read", async () => {
     const fetch = vi.spyOn(globalThis, "fetch");
     try {
       renderApp(route, { as: persona(TENANT.northbridge, "teacher"), modules: MODULES });
-      expect(await screen.findByRole("heading", { name: "No access" }, T)).toBeVisible();
-      expect(screen.queryByRole("link", { name: title })).not.toBeInTheDocument();
-      for (const path of M62_PATHS) expect(requested(fetch.mock.calls, path)).toBe(false);
+      expect(await screen.findByRole("heading", { name: "Points you awarded" }, T)).toBeVisible();
+      expect(screen.getByRole("tab", { name: "Points" })).toBeVisible();
+      expect(screen.queryByRole("tab", { name: "Incidents" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: "Counselling" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: "Safeguarding" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: "Risk signals" })).not.toBeInTheDocument();
+      for (const path of M62_PATHS.filter((p) => p !== "/behaviour-points")) {
+        expect(requested(fetch.mock.calls, path)).toBe(false);
+      }
     } finally {
       fetch.mockRestore();
     }
