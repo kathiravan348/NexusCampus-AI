@@ -78,7 +78,7 @@
 | NEX-561 | MSW handlers + services (M67): placement; wires Stage 6 access on the first (D195) | B | done | Codex | 548, 560 |
 | NEX-549 | Fixtures (M68): internships for the 5 demo tenants (D195: one module per task) | B | done | Codex | 548 |
 | NEX-562 | MSW handlers + services (M68): internships; wires Stage 6 access on the first (D195) | B | done | Codex | 549, 561 |
-| NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 549 |
+| NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | ready-for-review | Codex | 549 |
 | NEX-563 | MSW handlers + services (M69): international; wires Stage 6 access on the first (D195) | B | planned | → Codex | 550, 562 |
 | NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | draft | — | 550 |
 | NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
