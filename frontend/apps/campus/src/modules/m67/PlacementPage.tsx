@@ -32,27 +32,30 @@ export function PlacementPage() {
 
   const canReadLearners = permissions.includes("m13.learner.read");
   const canReadPrograms = permissions.includes("m15.structure.read");
+  const canManage = permissions.includes("m67.placement.manage");
+  const canSubmit = permissions.includes("m67.application.submit");
+  const canDecide = permissions.includes("m67.match.decide");
 
   const items = [
     {
       value: "drives",
       label: t("m67.tab.drives"),
-      content: <DrivesTab canReadPrograms={canReadPrograms} />,
+      content: <DrivesTab canReadPrograms={canReadPrograms} canManage={canManage} />,
     },
     {
       value: "applications",
       label: t("m67.tab.applications"),
-      content: <ApplicationsTab />,
+      content: <ApplicationsTab canManage={canManage} canSubmit={canSubmit} />,
     },
     {
       value: "guidance",
       label: t("m67.tab.guidance"),
-      content: <GuidanceTab />,
+      content: <GuidanceTab canManage={canManage} />,
     },
     {
       value: "ai-advice",
       label: t("m67.tab.aiAdvice"),
-      content: <AiAdviceTab />,
+      content: <AiAdviceTab canSubmit={canSubmit} canDecide={canDecide} />,
     },
   ];
 

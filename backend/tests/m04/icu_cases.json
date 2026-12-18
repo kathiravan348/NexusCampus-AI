@@ -584,6 +584,14 @@
     "valid": true
   },
   {
+    "text": "3-अक्षर मुद्रा कोड दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "3-எழுத்து நாணயக் குறியீட்டை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "30 से अधिक विद्यार्थी न चुनें।",
     "valid": true
   },
@@ -796,6 +804,10 @@
     "valid": true
   },
   {
+    "text": "AI résumé advice is for you only and never shown to recruiters.",
+    "valid": true
+  },
+  {
     "text": "AI settings",
     "valid": true
   },
@@ -973,6 +985,10 @@
   },
   {
     "text": "AI योजना",
+    "valid": true
+  },
+  {
+    "text": "AI रेज़्यूमे सलाह केवल आपके लिए है और कभी भर्तीकर्ताओं को नहीं दिखाई जाती।",
     "valid": true
   },
   {
@@ -1157,6 +1173,10 @@
   },
   {
     "text": "AI க்குப் பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "AI சுயவிவர ஆலோசனை உங்களுக்கு மட்டுமே; நிறுவனங்களுக்கு ஒருபோதும் காட்டப்படாது.",
     "valid": true
   },
   {
@@ -1413,6 +1433,10 @@
   },
   {
     "text": "Accept AI suggestion",
+    "valid": true
+  },
+  {
+    "text": "Accept offer",
     "valid": true
   },
   {
@@ -1768,6 +1792,10 @@
     "valid": true
   },
   {
+    "text": "Add drive",
+    "valid": true
+  },
+  {
     "text": "Add enquiry",
     "valid": true
   },
@@ -1789,6 +1817,10 @@
   },
   {
     "text": "Add goal",
+    "valid": true
+  },
+  {
+    "text": "Add guidance session",
     "valid": true
   },
   {
@@ -1856,11 +1888,19 @@
     "valid": true
   },
   {
+    "text": "Add placement drive",
+    "valid": true
+  },
+  {
     "text": "Add product",
     "valid": true
   },
   {
     "text": "Add rating",
+    "valid": true
+  },
+  {
+    "text": "Add recruiter",
     "valid": true
   },
   {
@@ -2021,6 +2061,10 @@
   },
   {
     "text": "Adults",
+    "valid": true
+  },
+  {
+    "text": "Advance to next round",
     "valid": true
   },
   {
@@ -2424,6 +2468,10 @@
     "valid": true
   },
   {
+    "text": "Annual CTC (minor units)",
+    "valid": true
+  },
+  {
     "text": "Anonymous",
     "valid": true
   },
@@ -2532,6 +2580,14 @@
     "valid": true
   },
   {
+    "text": "Application (optional)",
+    "valid": true
+  },
+  {
+    "text": "Application advanced to next round",
+    "valid": true
+  },
+  {
     "text": "Application approved.",
     "valid": true
   },
@@ -2540,7 +2596,19 @@
     "valid": true
   },
   {
+    "text": "Application marked as not selected",
+    "valid": true
+  },
+  {
+    "text": "Application marked as selected",
+    "valid": true
+  },
+  {
     "text": "Application rejected.",
+    "valid": true
+  },
+  {
+    "text": "Application shortlisted",
     "valid": true
   },
   {
@@ -2549,6 +2617,10 @@
   },
   {
     "text": "Application window: {start} – {end}",
+    "valid": true
+  },
+  {
+    "text": "Application withdrawn",
     "valid": true
   },
   {
@@ -2821,6 +2893,10 @@
   },
   {
     "text": "Ask about your institution. Answers are AI-generated from your records and always list their sources.",
+    "valid": true
+  },
+  {
+    "text": "Ask for a résumé review",
     "valid": true
   },
   {
@@ -3480,6 +3556,10 @@
     "valid": true
   },
   {
+    "text": "Block recruiter",
+    "valid": true
+  },
+  {
     "text": "Block type",
     "valid": true
   },
@@ -3501,6 +3581,10 @@
   },
   {
     "text": "Blocked categories",
+    "valid": true
+  },
+  {
+    "text": "Blocked recruiters cannot be used for new drives. Existing records stay intact.",
     "valid": true
   },
   {
@@ -4752,6 +4836,10 @@
     "valid": true
   },
   {
+    "text": "Choose an active recruiter",
+    "valid": true
+  },
+  {
     "text": "Choose an active team",
     "valid": true
   },
@@ -4900,11 +4988,19 @@
     "valid": true
   },
   {
+    "text": "Choose the session date and time",
+    "valid": true
+  },
+  {
     "text": "Choose two different academic years.",
     "valid": true
   },
   {
     "text": "Choose up to 20 outcomes.",
+    "valid": true
+  },
+  {
+    "text": "Choose when the drive opens",
     "valid": true
   },
   {
@@ -5044,6 +5140,10 @@
     "valid": true
   },
   {
+    "text": "Close drive",
+    "valid": true
+  },
+  {
     "text": "Close job post",
     "valid": true
   },
@@ -5053,6 +5153,10 @@
   },
   {
     "text": "Close notification",
+    "valid": true
+  },
+  {
+    "text": "Close placement drive",
     "valid": true
   },
   {
@@ -5100,11 +5204,23 @@
     "valid": true
   },
   {
+    "text": "Closes at",
+    "valid": true
+  },
+  {
     "text": "Closes {date}",
     "valid": true
   },
   {
     "text": "Closes {time}",
+    "valid": true
+  },
+  {
+    "text": "Closing this drive stops new applications. You can still record round results and offers.",
+    "valid": true
+  },
+  {
+    "text": "Closing time must be after opening time",
     "valid": true
   },
   {
@@ -5272,6 +5388,10 @@
     "valid": true
   },
   {
+    "text": "Complete drive",
+    "valid": true
+  },
+  {
     "text": "Complete event",
     "valid": true
   },
@@ -5368,6 +5488,10 @@
     "valid": true
   },
   {
+    "text": "Confirm not selected",
+    "valid": true
+  },
+  {
     "text": "Confirm payment",
     "valid": true
   },
@@ -5416,7 +5540,15 @@
     "valid": true
   },
   {
+    "text": "Confirm that you want to accept this placement offer.",
+    "valid": true
+  },
+  {
     "text": "Confirm that you want to cancel this scheduled meeting.",
+    "valid": true
+  },
+  {
+    "text": "Confirm that you want to decline this placement offer.",
     "valid": true
   },
   {
@@ -5433,6 +5565,10 @@
   },
   {
     "text": "Confirm the project’s new status.",
+    "valid": true
+  },
+  {
+    "text": "Confirm this outcome. A person decides every selection result — never the AI.",
     "valid": true
   },
   {
@@ -6128,6 +6264,10 @@
     "valid": true
   },
   {
+    "text": "Currency (3-letter code)",
+    "valid": true
+  },
+  {
     "text": "Currency code",
     "valid": true
   },
@@ -6229,6 +6369,10 @@
   },
   {
     "text": "Daily limit ({currency})",
+    "valid": true
+  },
+  {
+    "text": "Daily limit reached — try tomorrow",
     "valid": true
   },
   {
@@ -6461,6 +6605,14 @@
   },
   {
     "text": "Decision recorded: {date}",
+    "valid": true
+  },
+  {
+    "text": "Decline",
+    "valid": true
+  },
+  {
+    "text": "Decline offer",
     "valid": true
   },
   {
@@ -7056,6 +7208,30 @@
     "valid": true
   },
   {
+    "text": "Drive added",
+    "valid": true
+  },
+  {
+    "text": "Drive closed",
+    "valid": true
+  },
+  {
+    "text": "Drive completed",
+    "valid": true
+  },
+  {
+    "text": "Drive opened",
+    "valid": true
+  },
+  {
+    "text": "Drive title",
+    "valid": true
+  },
+  {
+    "text": "Drive updated",
+    "valid": true
+  },
+  {
     "text": "Driver",
     "valid": true
   },
@@ -7296,6 +7472,10 @@
     "valid": true
   },
   {
+    "text": "Edit guidance session",
+    "valid": true
+  },
+  {
     "text": "Edit hostel block",
     "valid": true
   },
@@ -7320,11 +7500,19 @@
     "valid": true
   },
   {
+    "text": "Edit placement drive",
+    "valid": true
+  },
+  {
     "text": "Edit product",
     "valid": true
   },
   {
     "text": "Edit quantity",
+    "valid": true
+  },
+  {
+    "text": "Edit recruiter",
     "valid": true
   },
   {
@@ -7788,6 +7976,10 @@
     "valid": true
   },
   {
+    "text": "Enter a non-negative annual CTC",
+    "valid": true
+  },
+  {
     "text": "Enter a non-zero whole number from -500 to 500",
     "valid": true
   },
@@ -8000,6 +8192,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid contact email",
+    "valid": true
+  },
+  {
     "text": "Enter a valid date",
     "valid": true
   },
@@ -8029,6 +8225,14 @@
   },
   {
     "text": "Enter a valid hex colour (for example, #1F5FD1).",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid https:// website",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid joining date",
     "valid": true
   },
   {
@@ -8232,6 +8436,14 @@
     "valid": true
   },
   {
+    "text": "Enter at least one role",
+    "valid": true
+  },
+  {
+    "text": "Enter at least one unique round name",
+    "valid": true
+  },
+  {
     "text": "Enter between 5 and 180 minutes",
     "valid": true
   },
@@ -8296,6 +8508,14 @@
     "valid": true
   },
   {
+    "text": "Enter the contact name",
+    "valid": true
+  },
+  {
+    "text": "Enter the drive title",
+    "valid": true
+  },
+  {
     "text": "Enter the edited draft text.",
     "valid": true
   },
@@ -8320,7 +8540,15 @@
     "valid": true
   },
   {
+    "text": "Enter the offered role",
+    "valid": true
+  },
+  {
     "text": "Enter the online payment reference",
+    "valid": true
+  },
+  {
+    "text": "Enter the organisation name",
     "valid": true
   },
   {
@@ -8360,7 +8588,15 @@
     "valid": true
   },
   {
+    "text": "Enter the sector",
+    "valid": true
+  },
+  {
     "text": "Enter the session focus",
+    "valid": true
+  },
+  {
+    "text": "Enter the session topic",
     "valid": true
   },
   {
@@ -8381,6 +8617,10 @@
   },
   {
     "text": "Enter up to 20 unique grade levels.",
+    "valid": true
+  },
+  {
+    "text": "Enter valid non-negative CTC values with minimum not above maximum",
     "valid": true
   },
   {
@@ -9544,6 +9784,10 @@
     "valid": true
   },
   {
+    "text": "Graduation years (comma-separated)",
+    "valid": true
+  },
+  {
     "text": "Graduation years: {years}",
     "valid": true
   },
@@ -9653,6 +9897,14 @@
   },
   {
     "text": "Guidance",
+    "valid": true
+  },
+  {
+    "text": "Guidance session added",
+    "valid": true
+  },
+  {
+    "text": "Guidance session updated",
     "valid": true
   },
   {
@@ -10648,6 +10900,14 @@
     "valid": true
   },
   {
+    "text": "Job match dismissed",
+    "valid": true
+  },
+  {
+    "text": "Job match shown to learner",
+    "valid": true
+  },
+  {
     "text": "Job matches",
     "valid": true
   },
@@ -10669,6 +10929,10 @@
   },
   {
     "text": "Joined: {date}",
+    "valid": true
+  },
+  {
+    "text": "Joining date",
     "valid": true
   },
   {
@@ -11492,6 +11756,14 @@
     "valid": true
   },
   {
+    "text": "Make offer",
+    "valid": true
+  },
+  {
+    "text": "Make placement offer",
+    "valid": true
+  },
+  {
     "text": "Make this menu visible for viewing and pre-orders?",
     "valid": true
   },
@@ -11780,6 +12052,10 @@
     "valid": true
   },
   {
+    "text": "Mark as not selected",
+    "valid": true
+  },
+  {
     "text": "Mark as reviewed",
     "valid": true
   },
@@ -11945,6 +12221,10 @@
   },
   {
     "text": "Maximum",
+    "valid": true
+  },
+  {
+    "text": "Maximum annual CTC (minor units)",
     "valid": true
   },
   {
@@ -12233,6 +12513,14 @@
   },
   {
     "text": "Minimum",
+    "valid": true
+  },
+  {
+    "text": "Minimum annual CTC (minor units)",
+    "valid": true
+  },
+  {
+    "text": "Minimum grade (%)",
     "valid": true
   },
   {
@@ -12689,6 +12977,10 @@
   },
   {
     "text": "Next review on {date}",
+    "valid": true
+  },
+  {
+    "text": "Next step",
     "valid": true
   },
   {
@@ -14468,11 +14760,27 @@
     "valid": true
   },
   {
+    "text": "Offer accepted",
+    "valid": true
+  },
+  {
+    "text": "Offer created",
+    "valid": true
+  },
+  {
+    "text": "Offer declined",
+    "valid": true
+  },
+  {
     "text": "Offer response recorded as accepted.",
     "valid": true
   },
   {
     "text": "Offer response recorded as declined.",
+    "valid": true
+  },
+  {
+    "text": "Offer revoked",
     "valid": true
   },
   {
@@ -14724,6 +15032,10 @@
     "valid": true
   },
   {
+    "text": "Open drive",
+    "valid": true
+  },
+  {
     "text": "Open elective",
     "valid": true
   },
@@ -14801,6 +15113,10 @@
   },
   {
     "text": "Opens",
+    "valid": true
+  },
+  {
+    "text": "Opens at",
     "valid": true
   },
   {
@@ -14905,6 +15221,10 @@
   },
   {
     "text": "Organisation hierarchy",
+    "valid": true
+  },
+  {
+    "text": "Organisation name",
     "valid": true
   },
   {
@@ -17112,6 +17432,18 @@
     "valid": true
   },
   {
+    "text": "Recruiter added",
+    "valid": true
+  },
+  {
+    "text": "Recruiter blocked",
+    "valid": true
+  },
+  {
+    "text": "Recruiter updated",
+    "valid": true
+  },
+  {
     "text": "Recruiters",
     "valid": true
   },
@@ -18096,6 +18428,10 @@
     "valid": true
   },
   {
+    "text": "Revoke offer",
+    "valid": true
+  },
+  {
     "text": "Revoke {credential}? Public verification will show it as revoked. This cannot be undone.",
     "valid": true
   },
@@ -18105,6 +18441,10 @@
   },
   {
     "text": "Revoked on {date}: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Revoking this offer marks it as withdrawn by the institution. This cannot be undone.",
     "valid": true
   },
   {
@@ -18177,6 +18517,10 @@
   },
   {
     "text": "Roles",
+    "valid": true
+  },
+  {
+    "text": "Roles (comma-separated)",
     "valid": true
   },
   {
@@ -18388,6 +18732,10 @@
     "valid": true
   },
   {
+    "text": "Résumé review requested",
+    "valid": true
+  },
+  {
     "text": "Résumé reviews",
     "valid": true
   },
@@ -18544,6 +18892,10 @@
     "valid": true
   },
   {
+    "text": "Save drive",
+    "valid": true
+  },
+  {
     "text": "Save edited forecast",
     "valid": true
   },
@@ -18580,6 +18932,10 @@
     "valid": true
   },
   {
+    "text": "Save offer",
+    "valid": true
+  },
+  {
     "text": "Save outcome",
     "valid": true
   },
@@ -18593,6 +18949,10 @@
   },
   {
     "text": "Save progress",
+    "valid": true
+  },
+  {
+    "text": "Save recruiter",
     "valid": true
   },
   {
@@ -18920,6 +19280,10 @@
     "valid": true
   },
   {
+    "text": "Sector",
+    "valid": true
+  },
+  {
     "text": "Secure",
     "valid": true
   },
@@ -19132,6 +19496,10 @@
     "valid": true
   },
   {
+    "text": "Selection rounds (comma-separated)",
+    "valid": true
+  },
+  {
     "text": "Self",
     "valid": true
   },
@@ -19324,6 +19692,10 @@
     "valid": true
   },
   {
+    "text": "Session date and time",
+    "valid": true
+  },
+  {
     "text": "Session ended.",
     "valid": true
   },
@@ -19448,6 +19820,10 @@
     "valid": true
   },
   {
+    "text": "Shortlist",
+    "valid": true
+  },
+  {
     "text": "Shortlisted",
     "valid": true
   },
@@ -19536,6 +19912,10 @@
     "valid": true
   },
   {
+    "text": "Show to learner",
+    "valid": true
+  },
+  {
     "text": "Show trip details",
     "valid": true
   },
@@ -19565,6 +19945,10 @@
   },
   {
     "text": "Shown as {amount}",
+    "valid": true
+  },
+  {
+    "text": "Shown as: {amount}",
     "valid": true
   },
   {
@@ -21740,6 +22124,10 @@
     "valid": true
   },
   {
+    "text": "Topic",
+    "valid": true
+  },
+  {
     "text": "Topical",
     "valid": true
   },
@@ -23232,6 +23620,10 @@
     "valid": true
   },
   {
+    "text": "Website (https://)",
+    "valid": true
+  },
+  {
     "text": "Wednesday",
     "valid": true
   },
@@ -23424,6 +23816,10 @@
     "valid": true
   },
   {
+    "text": "Withdraw application",
+    "valid": true
+  },
+  {
     "text": "Withdraw consent",
     "valid": true
   },
@@ -23453,6 +23849,10 @@
   },
   {
     "text": "Withdraw trip consent",
+    "valid": true
+  },
+  {
+    "text": "Withdrawing this application removes it from active rounds.",
     "valid": true
   },
   {
@@ -26984,6 +27384,10 @@
     "valid": true
   },
   {
+    "text": "अगला कदम",
+    "valid": true
+  },
+  {
     "text": "अगला कदम: {step}",
     "valid": true
   },
@@ -27012,6 +27416,10 @@
     "valid": true
   },
   {
+    "text": "अगले राउंड में आगे बढ़ाएँ",
+    "valid": true
+  },
+  {
     "text": "अगले वर्ष की कक्षा",
     "valid": true
   },
@@ -27033,6 +27441,14 @@
   },
   {
     "text": "अग्रनीत",
+    "valid": true
+  },
+  {
+    "text": "अचयनित की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "अचयनित के रूप में चिह्नित करें",
     "valid": true
   },
   {
@@ -27197,6 +27613,10 @@
   },
   {
     "text": "अधिकतम अंक: {marks}",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम वार्षिक सीटीसी (छोटी इकाई)",
     "valid": true
   },
   {
@@ -29664,6 +30084,18 @@
     "valid": true
   },
   {
+    "text": "आवेदन (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "आवेदन अगले राउंड में आगे बढ़ाया गया",
+    "valid": true
+  },
+  {
+    "text": "आवेदन अचयनित के रूप में चिह्नित किया गया",
+    "valid": true
+  },
+  {
     "text": "आवेदन अवधि: {start} – {end}",
     "valid": true
   },
@@ -29692,6 +30124,10 @@
     "valid": true
   },
   {
+    "text": "आवेदन चयनित के रूप में चिह्नित किया गया",
+    "valid": true
+  },
+  {
     "text": "आवेदन जमा किया गया।",
     "valid": true
   },
@@ -29704,11 +30140,19 @@
     "valid": true
   },
   {
+    "text": "आवेदन वापस लिया गया",
+    "valid": true
+  },
+  {
     "text": "आवेदन वापस लिया गया।",
     "valid": true
   },
   {
     "text": "आवेदन वापस लें",
+    "valid": true
+  },
+  {
+    "text": "आवेदन शॉर्टलिस्ट किया गया",
     "valid": true
   },
   {
@@ -29872,6 +30316,10 @@
     "valid": true
   },
   {
+    "text": "इस आवेदन को वापस लेने से यह सक्रिय राउंड से हट जाएगा।",
+    "valid": true
+  },
+  {
     "text": "इस ईमेल का पहले से एक खाता है।",
     "valid": true
   },
@@ -29885,6 +30333,10 @@
   },
   {
     "text": "इस ऑडिट में अभी तक किसी परिसंपत्ति की जाँच नहीं हुई है।",
+    "valid": true
+  },
+  {
+    "text": "इस ऑफ़र को वापस लेने पर यह संस्थान द्वारा वापस लिया गया चिह्नित होगा। इसे बदला नहीं जा सकता।",
     "valid": true
   },
   {
@@ -30024,6 +30476,10 @@
     "valid": true
   },
   {
+    "text": "इस ड्राइव को बंद करने से नए आवेदन रुक जाएँगे। आप फिर भी राउंड परिणाम और ऑफ़र दर्ज कर सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "इस ढाँचे में अभी कोई अधिगम परिणाम नहीं है।",
     "valid": true
   },
@@ -30068,6 +30524,10 @@
     "valid": true
   },
   {
+    "text": "इस परिणाम की पुष्टि करें। हर चयन निर्णय व्यक्ति करता है — कभी AI नहीं।",
+    "valid": true
+  },
+  {
     "text": "इस परिसंपत्ति के लिए कोई मूल्यह्रास दर्ज नहीं है।",
     "valid": true
   },
@@ -30097,6 +30557,10 @@
   },
   {
     "text": "इस पोर्टफ़ोलियो में एक ZIP के लिए बहुत अधिक फ़ाइलें हैं।",
+    "valid": true
+  },
+  {
+    "text": "इस प्रकार दिखेगा: {amount}",
     "valid": true
   },
   {
@@ -31176,6 +31640,10 @@
     "valid": true
   },
   {
+    "text": "एक सक्रिय भर्तीकर्ता चुनें",
+    "valid": true
+  },
+  {
     "text": "एक सक्रिय लक्ष्य चुनें।",
     "valid": true
   },
@@ -31432,7 +31900,19 @@
     "valid": true
   },
   {
+    "text": "ऑफ़र अस्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र अस्वीकार किया गया",
+    "valid": true
+  },
+  {
     "text": "ऑफ़र किया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र की गई भूमिका दर्ज करें",
     "valid": true
   },
   {
@@ -31441,6 +31921,34 @@
   },
   {
     "text": "ऑफ़र दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र दें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र वापस लिया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र वापस लें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र सहेजें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र स्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़र स्वीकार किया गया",
     "valid": true
   },
   {
@@ -31796,6 +32304,10 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक अद्वितीय राउंड नाम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक आइटम चुनें।",
     "valid": true
   },
@@ -31825,6 +32337,10 @@
   },
   {
     "text": "कम से कम एक ब्लॉक जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक भूमिका दर्ज करें",
     "valid": true
   },
   {
@@ -33760,6 +34276,10 @@
     "valid": true
   },
   {
+    "text": "क्षेत्र दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "खंड {number}",
     "valid": true
   },
@@ -33917,6 +34437,10 @@
   },
   {
     "text": "खुलता है {opens} · बंद होता है {closes}",
+    "valid": true
+  },
+  {
+    "text": "खुलने का समय",
     "valid": true
   },
   {
@@ -34208,6 +34732,10 @@
     "valid": true
   },
   {
+    "text": "गैर-ऋणात्मक वार्षिक सीटीसी दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "गैर-खाली फ़ाइल चुनें",
     "valid": true
   },
@@ -34341,6 +34869,10 @@
   },
   {
     "text": "चयन करें",
+    "valid": true
+  },
+  {
+    "text": "चयन राउंड (अल्पविराम से अलग)",
     "valid": true
   },
   {
@@ -35732,7 +36264,59 @@
     "valid": true
   },
   {
+    "text": "ड्राइव अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "ड्राइव के लिए आवेदन करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव खुलने का समय चुनें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव खोला गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव खोलें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव पूरा करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव पूरा हुआ",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव बंद करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव बंद किया गया",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव शीर्षक दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइव सहेजें",
     "valid": true
   },
   {
@@ -36468,6 +37052,10 @@
     "valid": true
   },
   {
+    "text": "दैनिक सीमा पूरी हो गई — कल प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "दैनिक सीमा: {amount}",
     "valid": true
   },
@@ -37156,7 +37744,15 @@
     "valid": true
   },
   {
+    "text": "नौकरी मिलान ख़ारिज किया गया",
+    "valid": true
+  },
+  {
     "text": "नौकरी मिलान तय करें",
+    "valid": true
+  },
+  {
+    "text": "नौकरी मिलान शिक्षार्थी को दिखाया गया",
     "valid": true
   },
   {
@@ -37172,7 +37768,15 @@
     "valid": true
   },
   {
+    "text": "न्यूनतम ग्रेड (%)",
+    "valid": true
+  },
+  {
     "text": "न्यूनतम ग्रेड: {value}",
+    "valid": true
+  },
+  {
+    "text": "न्यूनतम वार्षिक सीटीसी (छोटी इकाई)",
     "valid": true
   },
   {
@@ -38349,6 +38953,14 @@
   },
   {
     "text": "पुष्टि करें कि आप इस पूरी हुई समीक्षा को अंतिम स्वीकृति देना चाहते हैं।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें कि आप इस प्लेसमेंट ऑफ़र को अस्वीकार करना चाहते हैं।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें कि आप इस प्लेसमेंट ऑफ़र को स्वीकार करना चाहते हैं।",
     "valid": true
   },
   {
@@ -39892,6 +40504,10 @@
     "valid": true
   },
   {
+    "text": "प्लेसमेंट ऑफ़र दें",
+    "valid": true
+  },
+  {
     "text": "प्लेसमेंट और करियर",
     "valid": true
   },
@@ -39901,6 +40517,18 @@
   },
   {
     "text": "प्लेसमेंट ड्राइव",
+    "valid": true
+  },
+  {
+    "text": "प्लेसमेंट ड्राइव जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "प्लेसमेंट ड्राइव बंद करें",
+    "valid": true
+  },
+  {
+    "text": "प्लेसमेंट ड्राइव संपादित करें",
     "valid": true
   },
   {
@@ -40217,6 +40845,14 @@
   },
   {
     "text": "बंद हुई",
+    "valid": true
+  },
+  {
+    "text": "बंद होने का समय",
+    "valid": true
+  },
+  {
+    "text": "बंद होने का समय खुलने के समय के बाद होना चाहिए",
     "valid": true
   },
   {
@@ -40780,6 +41416,10 @@
     "valid": true
   },
   {
+    "text": "ब्लॉक करें",
+    "valid": true
+  },
+  {
     "text": "ब्लॉक का नाम",
     "valid": true
   },
@@ -40789,6 +41429,10 @@
   },
   {
     "text": "ब्लॉक का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "ब्लॉक किए गए भर्तीकर्ता नए ड्राइव के लिए उपयोग नहीं किए जा सकते। मौजूदा रिकॉर्ड सुरक्षित रहेंगे।",
     "valid": true
   },
   {
@@ -40873,6 +41517,34 @@
   },
   {
     "text": "भर्तीकर्ता",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता ब्लॉक करें",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता ब्लॉक किया गया",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "भर्तीकर्ता सहेजें",
     "valid": true
   },
   {
@@ -41105,6 +41777,10 @@
   },
   {
     "text": "भूमिकाएँ",
+    "valid": true
+  },
+  {
+    "text": "भूमिकाएँ (अल्पविराम से अलग)",
     "valid": true
   },
   {
@@ -41496,6 +42172,10 @@
     "valid": true
   },
   {
+    "text": "मान्य https:// वेबसाइट दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य आगमन समय दर्ज करें",
     "valid": true
   },
@@ -41521,6 +42201,10 @@
   },
   {
     "text": "मान्य गैर-ऋणात्मक मूल्य दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "मान्य गैर-ऋणात्मक सीटीसी मान दर्ज करें जहाँ न्यूनतम अधिकतम से अधिक न हो",
     "valid": true
   },
   {
@@ -41580,11 +42264,19 @@
     "valid": true
   },
   {
+    "text": "मान्य शामिल होने की तिथि दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य श्रेणी चुनें।",
     "valid": true
   },
   {
     "text": "मान्य संख्याएँ लिखें। अधिकतम मान न्यूनतम से कम नहीं होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "मान्य संपर्क ईमेल दर्ज करें",
     "valid": true
   },
   {
@@ -41721,6 +42413,22 @@
   },
   {
     "text": "मार्गदर्शन",
+    "valid": true
+  },
+  {
+    "text": "मार्गदर्शन सत्र अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "मार्गदर्शन सत्र जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "मार्गदर्शन सत्र जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मार्गदर्शन सत्र संपादित करें",
     "valid": true
   },
   {
@@ -41865,6 +42573,10 @@
   },
   {
     "text": "मुद्रा",
+    "valid": true
+  },
+  {
+    "text": "मुद्रा (3-अक्षर कोड)",
     "valid": true
   },
   {
@@ -43204,6 +43916,14 @@
     "valid": true
   },
   {
+    "text": "रेज़्यूमे समीक्षा का अनुरोध करें",
+    "valid": true
+  },
+  {
+    "text": "रेज़्यूमे समीक्षा का अनुरोध किया गया",
+    "valid": true
+  },
+  {
     "text": "रेज़्यूमे समीक्षाएँ",
     "valid": true
   },
@@ -43800,6 +44520,10 @@
     "valid": true
   },
   {
+    "text": "वार्षिक सीटीसी (छोटी इकाई)",
+    "valid": true
+  },
+  {
     "text": "वास्तविक",
     "valid": true
   },
@@ -44296,6 +45020,10 @@
     "valid": true
   },
   {
+    "text": "वेबसाइट (https://)",
+    "valid": true
+  },
+  {
     "text": "वेरिएंट",
     "valid": true
   },
@@ -44640,6 +45368,10 @@
     "valid": true
   },
   {
+    "text": "शामिल होने की तिथि",
+    "valid": true
+  },
+  {
     "text": "शारीरिक",
     "valid": true
   },
@@ -44801,6 +45533,10 @@
   },
   {
     "text": "शिक्षार्थी के साथ रहते हैं",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी को दिखाएँ",
     "valid": true
   },
   {
@@ -45080,6 +45816,10 @@
     "valid": true
   },
   {
+    "text": "शॉर्टलिस्ट करें",
+    "valid": true
+  },
+  {
     "text": "शॉर्टलिस्ट किया गया",
     "valid": true
   },
@@ -45188,7 +45928,15 @@
     "valid": true
   },
   {
+    "text": "संगठन का नाम",
+    "valid": true
+  },
+  {
     "text": "संगठन का नाम 100 अक्षरों से कम रखें।",
+    "valid": true
+  },
+  {
+    "text": "संगठन का नाम दर्ज करें",
     "valid": true
   },
   {
@@ -45373,6 +46121,10 @@
   },
   {
     "text": "संपर्क व्यक्ति का नाम",
+    "valid": true
+  },
+  {
+    "text": "संपर्क व्यक्ति का नाम दर्ज करें",
     "valid": true
   },
   {
@@ -45809,6 +46561,14 @@
   },
   {
     "text": "सत्र की तिथि",
+    "valid": true
+  },
+  {
+    "text": "सत्र की तिथि और समय",
+    "valid": true
+  },
+  {
+    "text": "सत्र की तिथि और समय चुनें",
     "valid": true
   },
   {
@@ -47912,6 +48672,10 @@
     "valid": true
   },
   {
+    "text": "स्नातक वर्ष (अल्पविराम से अलग)",
+    "valid": true
+  },
+  {
     "text": "स्नातक वर्ष: {years}",
     "valid": true
   },
@@ -48636,11 +49400,19 @@
     "valid": true
   },
   {
+    "text": "அடுத்த சுற்றுக்கு முன்னேற்று",
+    "valid": true
+  },
+  {
     "text": "அடுத்த நிலைக்கு இன்னும் வகுப்பு இல்லை",
     "valid": true
   },
   {
     "text": "அடுத்த பக்கம்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த படி",
     "valid": true
   },
   {
@@ -48901,6 +49673,10 @@
   },
   {
     "text": "அதிக வருமானம்",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்ச ஆண்டு ஊதியம் (சிறு அலகுகள்)",
     "valid": true
   },
   {
@@ -49296,6 +50072,10 @@
     "valid": true
   },
   {
+    "text": "அமர்வின் தலைப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "அமர்வின் நோக்கத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -49313,6 +50093,14 @@
   },
   {
     "text": "அமர்வு சேர்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு தேதி மற்றும் நேரத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு தேதி மற்றும் நேரம்",
     "valid": true
   },
   {
@@ -50104,6 +50892,10 @@
     "valid": true
   },
   {
+    "text": "ஆண்டு ஊதியம் (சிறு அலகுகள்)",
+    "valid": true
+  },
+  {
     "text": "ஆண்டு தொடங்கும் நாள்",
     "valid": true
   },
@@ -50740,6 +51532,10 @@
     "valid": true
   },
   {
+    "text": "இணையதளம் (https://)",
+    "valid": true
+  },
+  {
     "text": "இணையத் தேர்வுகளுக்குத் திரும்புக",
     "valid": true
   },
@@ -51300,6 +52096,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முகாமை மூடினால் புதிய விண்ணப்பங்கள் நிறுத்தப்படும். சுற்று முடிவுகளையும் வாய்ப்புகளையும் தொடர்ந்து பதிவு செய்யலாம்.",
+    "valid": true
+  },
+  {
     "text": "இந்த முடிவு கொள்முதல் ஆணையை உருவாக்காது.",
     "valid": true
   },
@@ -51313,6 +52113,10 @@
   },
   {
     "text": "இந்த முடிவுகளை அந்தப் பணியாளரும் அவரது மேலாளரும் மட்டுமே பார்ப்பார்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த முடிவை உறுதிப்படுத்தவும். ஒவ்வொரு தேர்வு முடிவையும் மனிதரே எடுக்கிறார் — ஒருபோதும் AI அல்ல.",
     "valid": true
   },
   {
@@ -51408,6 +52212,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வாய்ப்பைத் திரும்பப் பெற்றால் அது நிறுவனத்தால் ரத்து செய்யப்பட்டதாகக் குறிக்கப்படும். இதை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்த வார வருகையின்மைகள்",
     "valid": true
   },
@@ -51444,6 +52252,10 @@
     "valid": true
   },
   {
+    "text": "இந்த விண்ணப்பத்தைத் திரும்பப் பெற்றால் அது செயலில் உள்ள சுற்றுகளிலிருந்து நீக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த விலைப்பட்டியலுக்கு மூன்று வழிப் பொருத்தம் இன்னும் கணக்கிடப்படவில்லை.",
     "valid": true
   },
@@ -51465,6 +52277,14 @@
   },
   {
     "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு ஏற்கனவே மாறிவிட்டது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வேலைவாய்ப்பை ஏற்றுக்கொள்ள விரும்புகிறீர்கள் என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வேலைவாய்ப்பை மறுக்க விரும்புகிறீர்கள் என்பதை உறுதிப்படுத்தவும்.",
     "valid": true
   },
   {
@@ -54252,6 +55072,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்மறையல்லாத ஆண்டு ஊதியத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "எதிர்வினை",
     "valid": true
   },
@@ -55712,6 +56536,10 @@
     "valid": true
   },
   {
+    "text": "கண்டறியப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "கண்டறியப்பட்ட இடம்: {location}",
     "valid": true
   },
@@ -56257,6 +57085,10 @@
   },
   {
     "text": "காட்டப்படும் தொகை: {amount}",
+    "valid": true
+  },
+  {
+    "text": "காட்டப்படும் விதம்: {amount}",
     "valid": true
   },
   {
@@ -56960,6 +57792,10 @@
     "valid": true
   },
   {
+    "text": "குறும்பட்டியலிடு",
+    "valid": true
+  },
+  {
     "text": "குறைகிறது",
     "valid": true
   },
@@ -57016,6 +57852,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு தனித்துவமான சுற்று பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு தலைவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -57029,6 +57869,10 @@
   },
   {
     "text": "குறைந்தது ஒரு பங்கேற்பாளர் வகையைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு பதவியை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -57048,11 +57892,23 @@
     "valid": true
   },
   {
+    "text": "குறைந்தபட்ச ஆண்டு ஊதியம் (சிறு அலகுகள்)",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தபட்ச மதிப்பெண் (%)",
+    "valid": true
+  },
+  {
     "text": "குறைந்தபட்ச மதிப்பெண்: {value}",
     "valid": true
   },
   {
     "text": "குறைந்தபட்சம்",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தபட்சம் அதிகபட்சத்தை விட அதிகமாக இல்லாமல் சரியான ஊதிய மதிப்புகளை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -57984,6 +58840,10 @@
     "valid": true
   },
   {
+    "text": "சரியான https:// இணையதளத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான எண் பலகையை உள்ளிடவும் (2–15 எழுத்துகள்).",
     "valid": true
   },
@@ -57993,6 +58853,10 @@
   },
   {
     "text": "சரியான எதிர்மறையற்ற விலையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான சேரும் தேதியை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -58009,6 +58873,10 @@
   },
   {
     "text": "சரியான தொடக்க தேதி மற்றும் நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "சரியான தொடர்பு மின்னஞ்சலை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -58384,6 +59252,14 @@
     "valid": true
   },
   {
+    "text": "சுயவிவர மதிப்பாய்வு கோரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சுயவிவர மதிப்பாய்வு கோரு",
+    "valid": true
+  },
+  {
     "text": "சுயவிவர மதிப்பாய்வுகள்",
     "valid": true
   },
@@ -58557,6 +59433,10 @@
   },
   {
     "text": "செயலில் உள்ள கிடங்குகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள நிறுவனத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -59004,6 +59884,10 @@
     "valid": true
   },
   {
+    "text": "சேரும் தேதி",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கப்படுபவை",
     "valid": true
   },
@@ -59385,6 +60269,14 @@
   },
   {
     "text": "தச்சு வேலை",
+    "valid": true
+  },
+  {
+    "text": "தடு",
+    "valid": true
+  },
+  {
+    "text": "தடுக்கப்பட்ட நிறுவனங்களைப் புதிய முகாம்களுக்குப் பயன்படுத்த முடியாது. ஏற்கனவே உள்ள பதிவுகள் அப்படியே இருக்கும்.",
     "valid": true
   },
   {
@@ -60116,6 +61008,10 @@
     "valid": true
   },
   {
+    "text": "தினசரி வரம்பு முடிந்தது — நாளை முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "தினசரி வரம்பு: {amount}",
     "valid": true
   },
@@ -60316,6 +61212,10 @@
     "valid": true
   },
   {
+    "text": "திறக்கும் நேரம்",
+    "valid": true
+  },
+  {
     "text": "திறந்த",
     "valid": true
   },
@@ -60456,6 +61356,10 @@
     "valid": true
   },
   {
+    "text": "துறையை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "தூக்கம்",
     "valid": true
   },
@@ -60545,6 +61449,14 @@
   },
   {
     "text": "தேர்ந்தெடுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்படவில்லை எனக் குறிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்படவில்லை என்பதை உறுதிப்படுத்து",
     "valid": true
   },
   {
@@ -60669,6 +61581,10 @@
   },
   {
     "text": "தேர்வு கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு சுற்றுகள் (காற்புள்ளியால் பிரிக்கப்பட்டவை)",
     "valid": true
   },
   {
@@ -61053,6 +61969,14 @@
   },
   {
     "text": "தொடர்பாடல்",
+    "valid": true
+  },
+  {
+    "text": "தொடர்பாளர் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "தொடர்பாளர் பெயர்",
     "valid": true
   },
   {
@@ -61469,6 +62393,10 @@
   },
   {
     "text": "நாணயம்",
+    "valid": true
+  },
+  {
+    "text": "நாணயம் (3-எழுத்துக் குறியீடு)",
     "valid": true
   },
   {
@@ -62080,11 +63008,35 @@
     "valid": true
   },
   {
+    "text": "நிறுவனத்தின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தின் பெயர்",
+    "valid": true
+  },
+  {
     "text": "நிறுவனத்திற்குப் பொருந்தும் நடைமுறையிலுள்ள அறிக்கைத் தொகுப்பைத் தேர்ந்தெடுத்து அறிக்கைக் காலத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
     "text": "நிறுவனத்தை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தைத் தடு",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தைத் திருத்து",
     "valid": true
   },
   {
@@ -62112,7 +63064,19 @@
     "valid": true
   },
   {
+    "text": "நிறுவனம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் தடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நிறுவனம் நிதியளிக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -63028,6 +63992,10 @@
     "valid": true
   },
   {
+    "text": "பட்டமளிப்பு ஆண்டுகள் (காற்புள்ளியால் பிரிக்கப்பட்டவை)",
+    "valid": true
+  },
+  {
     "text": "பட்டமளிப்பு ஆண்டுகள்: {years}",
     "valid": true
   },
@@ -63488,6 +64456,10 @@
     "valid": true
   },
   {
+    "text": "பதவி",
+    "valid": true
+  },
+  {
     "text": "பதவி ஒதுக்கப்படவில்லை",
     "valid": true
   },
@@ -63513,6 +64485,10 @@
   },
   {
     "text": "பதவிகள்",
+    "valid": true
+  },
+  {
+    "text": "பதவிகள் (காற்புள்ளியால் பிரிக்கப்பட்டவை)",
     "valid": true
   },
   {
@@ -66232,6 +67208,10 @@
     "valid": true
   },
   {
+    "text": "மறுத்துவிடு",
+    "valid": true
+  },
+  {
     "text": "மறுப்பதற்கான காரணம்",
     "valid": true
   },
@@ -66313,6 +67293,10 @@
   },
   {
     "text": "மாணவருக்கு வழங்கப்பட்ட தடுப்பூசித் தவணையைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "மாணவருக்குக் காட்டு",
     "valid": true
   },
   {
@@ -66800,7 +67784,59 @@
     "valid": true
   },
   {
+    "text": "முகாமை நிறைவு செய்",
+    "valid": true
+  },
+  {
+    "text": "முகாமை மூடு",
+    "valid": true
+  },
+  {
+    "text": "முகாமைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "முகாமைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "முகாமைத் திற",
+    "valid": true
+  },
+  {
     "text": "முகாம்",
+    "valid": true
+  },
+  {
+    "text": "முகாம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முகாம் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "முகாம் தலைப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "முகாம் திறக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முகாம் திறக்கும் நேரத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "முகாம் நிறைவடைந்தது",
+    "valid": true
+  },
+  {
+    "text": "முகாம் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முகாம் மூடப்பட்டது",
     "valid": true
   },
   {
@@ -67517,6 +68553,14 @@
   },
   {
     "text": "மூடு",
+    "valid": true
+  },
+  {
+    "text": "மூடும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "மூடும் நேரம் திறக்கும் நேரத்திற்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -68764,6 +69808,10 @@
     "valid": true
   },
   {
+    "text": "வழங்கப்படும் பதவியை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "வழங்கப்பட்ட அனைத்துச் சான்றுகள்",
     "valid": true
   },
@@ -68980,6 +70028,22 @@
     "valid": true
   },
   {
+    "text": "வழிகாட்டல் அமர்வு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டல் அமர்வு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டல் அமர்வைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டல் அமர்வைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "வழிகாட்டி உள்ளீடு",
     "valid": true
   },
@@ -69176,6 +70240,26 @@
     "valid": true
   },
   {
+    "text": "வாய்ப்பு உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பு ஏற்றுக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பு திரும்பப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பு மறுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பு வழங்கு",
+    "valid": true
+  },
+  {
     "text": "வாய்ப்பு: {level}",
     "valid": true
   },
@@ -69189,6 +70273,22 @@
   },
   {
     "text": "வாய்ப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பை ஏற்றுக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பை மறுத்துவிடு",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "வாய்ப்பைத் திரும்பப் பெறு",
     "valid": true
   },
   {
@@ -69584,7 +70684,19 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பம் (விருப்பமானது)",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் அடுத்த சுற்றுக்கு முன்னேற்றப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பம் குறித்த முடிவை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் குறும்பட்டியலிடப்பட்டது",
     "valid": true
   },
   {
@@ -69592,7 +70704,19 @@
     "valid": true
   },
   {
+    "text": "விண்ணப்பம் திரும்பப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விண்ணப்பம் திரும்பப் பெறப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் தேர்ந்தெடுக்கப்படவில்லை எனக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பம் தேர்ந்தெடுக்கப்பட்டதாகக் குறிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -70304,11 +71428,31 @@
     "valid": true
   },
   {
+    "text": "வேலைப் பொருத்தம் நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வேலைப் பொருத்தம் மாணவருக்குக் காட்டப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வேலைவாய்ப்பு தரவைப் பார்க்க இணைக்கவும்",
     "valid": true
   },
   {
     "text": "வேலைவாய்ப்பு மற்றும் தொழில்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு முகாமை மூடு",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு முகாமைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு முகாமைத் திருத்து",
     "valid": true
   },
   {
@@ -70321,6 +71465,10 @@
   },
   {
     "text": "வேலைவாய்ப்பு முகாம்கள், விண்ணப்பங்கள், வாய்ப்புகள், தொழில் வழிகாட்டல் அமர்வுகள் மற்றும் AI உதவியுடன் ஆலோசனையைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்பு வழங்கு",
     "valid": true
   },
   {

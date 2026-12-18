@@ -13,15 +13,20 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import { usePlacementApplications, usePlacementDrives, usePlacementOffers } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./DrivesTab";
+import { RespondOfferActions, WithdrawApplicationAction } from "./LearnerActions";
+import { MakeOfferDialog, RevokeOfferDialog } from "./OfferDialogs";
+import { RoundResultActions } from "./RoundResultActions";
 
 const APPLICATION_STATUS_TONE: Readonly<
   Record<PlacementApplicationStatus, "neutral" | "info" | "brand" | "success" | "danger">
@@ -47,11 +52,19 @@ const OFFER_STATUS_TONE: Readonly<
  * Placement applications and offers (M67, `m67.placement.read`).
  * Offers load only when an application is expanded; never renders `resumeFileId` or `offerLetterFileId`.
  */
-export function ApplicationsTab() {
+export function ApplicationsTab({
+  canManage,
+  canSubmit,
+}: {
+  readonly canManage: boolean;
+  readonly canSubmit: boolean;
+}) {
   const t = useText();
+  const online = useOnline();
   const [driveId, setDriveId] = useState("");
   const [status, setStatus] = useState<PlacementApplicationStatus | "">("");
   const [openApplicationId, setOpenApplicationId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const drives = usePlacementDrives();
   const applications = usePlacementApplications({
@@ -81,7 +94,17 @@ export function ApplicationsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m67.tab.applications")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m67.tab.applications")}</h2>
+        {(canManage || canSubmit) && !online && (
+          <p className="text-body-sm text-text-secondary">{t("m67.action.offline")}</p>
+        )}
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -121,6 +144,7 @@ export function ApplicationsTab() {
                 drive={driveById.get(application.driveId)}
                 open={open}
                 onToggle={() => setOpenApplicationId(open ? null : application.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -135,11 +159,13 @@ function ApplicationCard({
   drive,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly application: PlacementApplication;
   readonly drive: PlacementDrive | undefined;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const learnerName = usePatientName("learner", application.learnerId);
@@ -166,23 +192,34 @@ function ApplicationCard({
             </span>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m67.application.hideOffers" : "m67.application.showOffers")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <MakeOfferDialog application={application} drive={drive} onNotice={onNotice} />
+          <WithdrawApplicationAction application={application} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m67.application.hideOffers" : "m67.application.showOffers")}
+          </Button>
+        </div>
       </div>
-      {open && <ApplicationOffers applicationId={application.id} />}
+      <RoundResultActions application={application} drive={drive} onNotice={onNotice} />
+      {open && <ApplicationOffers applicationId={application.id} onNotice={onNotice} />}
     </li>
   );
 }
 
-function ApplicationOffers({ applicationId }: { readonly applicationId: string }) {
+function ApplicationOffers({
+  applicationId,
+  onNotice,
+}: {
+  readonly applicationId: string;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const offers = usePlacementOffers({ applicationId });
 
@@ -196,7 +233,7 @@ function ApplicationOffers({ applicationId }: { readonly applicationId: string }
       ) : (
         <ul aria-label={t("m67.offer.section")} className="space-y-2">
           {offers.data.items.map((offer) => (
-            <OfferRow key={offer.id} offer={offer} />
+            <OfferRow key={offer.id} offer={offer} onNotice={onNotice} />
           ))}
         </ul>
       )}
@@ -204,7 +241,13 @@ function ApplicationOffers({ applicationId }: { readonly applicationId: string }
   );
 }
 
-function OfferRow({ offer }: { readonly offer: PlacementOffer }) {
+function OfferRow({
+  offer,
+  onNotice,
+}: {
+  readonly offer: PlacementOffer;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -236,6 +279,10 @@ function OfferRow({ offer }: { readonly offer: PlacementOffer }) {
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-text-secondary">
         <span>{t("m67.offer.joining", { date: joining })}</span>
         <span>{t("m67.offer.responded", { time: responded })}</span>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 pt-2">
+        <RevokeOfferDialog offer={offer} onNotice={onNotice} />
+        <RespondOfferActions offer={offer} onNotice={onNotice} />
       </div>
     </li>
   );
