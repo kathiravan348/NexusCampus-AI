@@ -1,10 +1,11 @@
 import {
   PreOrderStatusSchema,
   type DailyMenu,
+  type MenuItem,
   type PreOrder,
   type PreOrderStatus,
 } from "@nexus/contracts";
-import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useDailyMenus, useMenuItems, usePreOrders } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
@@ -13,6 +14,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./MenusTab";
+import { CancelPreOrderButton, PreOrderDialog } from "./PreOrderDialog";
 
 const STATUS_TONE: Readonly<Record<PreOrderStatus, "info" | "success" | "neutral" | "danger">> = {
   placed: "info",
@@ -25,6 +27,7 @@ const STATUS_TONE: Readonly<Record<PreOrderStatus, "info" | "success" | "neutral
 export function PreOrdersTab() {
   const t = useText();
   const [status, setStatus] = useState<PreOrderStatus | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const orders = usePreOrders(status === "" ? {} : { status });
   const menus = useDailyMenus();
   const menuItems = useMenuItems();
@@ -37,6 +40,14 @@ export function PreOrdersTab() {
     return map;
   }, [menus.data]);
 
+  const itemById = useMemo(() => {
+    const map = new Map<string, MenuItem>();
+    for (const item of menuItems.data?.items ?? []) {
+      map.set(item.id, item);
+    }
+    return map;
+  }, [menuItems.data]);
+
   const itemNameById = useMemo(() => {
     const map = new Map<string, string>();
     for (const item of menuItems.data?.items ?? []) {
@@ -44,6 +55,11 @@ export function PreOrdersTab() {
     }
     return map;
   }, [menuItems.data]);
+
+  const learnerIds = useMemo(
+    () => [...new Set((orders.data?.items ?? []).map((order) => order.learnerId))],
+    [orders.data],
+  );
 
   const options = [
     { value: "", label: t("m54.filter.allStatuses") },
@@ -55,7 +71,22 @@ export function PreOrdersTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m54.tab.preOrders")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m54.tab.preOrders")}</h2>
+        <PreOrderDialog
+          learnerIds={learnerIds}
+          menus={menus.data?.items ?? []}
+          itemById={itemById}
+          onNotice={setNotice}
+        />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m54.filter.status")}
@@ -76,6 +107,7 @@ export function PreOrdersTab() {
               order={order}
               menu={menuById.get(order.dailyMenuId) ?? null}
               itemNameById={itemNameById}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -88,10 +120,12 @@ function PreOrderRow({
   order,
   menu,
   itemNameById,
+  onNotice,
 }: {
   readonly order: PreOrder;
   readonly menu: DailyMenu | null;
   readonly itemNameById: ReadonlyMap<string, string>;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -125,6 +159,9 @@ function PreOrderRow({
           {t("m54.preorder.refusedAllergyNote")}
         </p>
       )}
+      <div className="pt-1">
+        <CancelPreOrderButton order={order} onNotice={onNotice} />
+      </div>
     </li>
   );
 }

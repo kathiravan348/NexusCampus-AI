@@ -2,29 +2,39 @@ import {
   ForecastDecisionSchema,
   type DailyMenu,
   type DemandForecast,
-  type ForecastDecision,
+  type ForecastDecision as ForecastDecisionValue,
 } from "@nexus/contracts";
-import { formatDate, formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useDailyMenus, useDemandForecasts, useMenuItems } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ForecastDecision } from "./ForecastDecision";
 import { card } from "./MenusTab";
 
-const DECISION_TONE: Readonly<Record<ForecastDecision, "neutral" | "success" | "info" | "danger">> =
-  {
-    pending: "neutral",
-    accepted: "success",
-    edited: "info",
-    rejected: "danger",
-  };
+const DECISION_TONE: Readonly<
+  Record<ForecastDecisionValue, "neutral" | "success" | "info" | "danger">
+> = {
+  pending: "neutral",
+  accepted: "success",
+  edited: "info",
+  rejected: "danger",
+};
 
-/** AI demand and waste forecasts (M54, `m54.menu.manage` only; read only — decision controls come with NEX-577). */
+/** AI demand and waste forecasts (M54, `m54.menu.manage` only; human decision required, A-3). */
 export function ForecastsTab() {
   const t = useText();
-  const [decision, setDecision] = useState<ForecastDecision | "">("");
+  const [decision, setDecision] = useState<ForecastDecisionValue | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const forecasts = useDemandForecasts(decision === "" ? {} : { decision });
   const menus = useDailyMenus();
   const menuItems = useMenuItems();
@@ -56,12 +66,19 @@ export function ForecastsTab() {
   return (
     <section className="space-y-3">
       <h2 className="text-section-title font-semibold">{t("m54.tab.forecasts")}</h2>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m54.filter.decision")}
           options={options}
           value={decision}
-          onChange={(event) => setDecision(event.target.value as ForecastDecision | "")}
+          onChange={(event) => setDecision(event.target.value as ForecastDecisionValue | "")}
         />
       </div>
       {!forecasts.data ? (
@@ -76,6 +93,7 @@ export function ForecastsTab() {
               forecast={forecast}
               menu={menuById.get(forecast.dailyMenuId) ?? null}
               itemNameById={itemNameById}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -88,10 +106,12 @@ function ForecastCard({
   forecast,
   menu,
   itemNameById,
+  onNotice,
 }: {
   readonly forecast: DemandForecast;
   readonly menu: DailyMenu | null;
   readonly itemNameById: ReadonlyMap<string, string>;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -141,6 +161,7 @@ function ForecastCard({
           })}
         </p>
       )}
+      <ForecastDecision forecast={forecast} itemNameById={itemNameById} onNotice={onNotice} />
     </li>
   );
 }

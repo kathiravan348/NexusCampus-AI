@@ -1,6 +1,13 @@
 import { PosPaymentSchema, type PosPayment, type PosSale } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { usePosSales } from "@nexus/services";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
+import { usePosSales, useRecordPosSale } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -8,6 +15,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./MenusTab";
+import { TillSaleForm } from "./TillSaleForm";
 
 const PAYMENT_TONE: Readonly<Record<PosPayment, "info" | "neutral" | "success">> = {
   wallet: "info",
@@ -22,7 +30,9 @@ const PAYMENT_TONE: Readonly<Record<PosPayment, "info" | "neutral" | "success">>
 export function SalesTab() {
   const t = useText();
   const [payment, setPayment] = useState<PosPayment | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const sales = usePosSales(payment === "" ? {} : { payment });
+  const recordSale = useRecordPosSale();
 
   const options = [
     { value: "", label: t("m54.filter.allPayments") },
@@ -34,7 +44,17 @@ export function SalesTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m54.tab.sales")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m54.tab.sales")}</h2>
+        <TillSaleForm record={recordSale} onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m54.filter.payment")}

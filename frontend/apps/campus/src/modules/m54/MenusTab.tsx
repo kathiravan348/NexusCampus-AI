@@ -4,24 +4,96 @@ import {
   type MealService,
   type MenuItem,
 } from "@nexus/contracts";
-import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useDailyMenus, useMenuItems } from "@nexus/services";
-import { Badge, EmptyState, Select } from "@nexus/ui-core";
+import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { DailyMenuDialog, PublishDailyMenuButton } from "./DailyMenuDialog";
+import { MenuItemDialog } from "./MenuItemDialog";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
+
+export function FormStatus({
+  online,
+  error,
+}: {
+  readonly online: boolean;
+  readonly error: MessageKey | null;
+}) {
+  const t = useText();
+  return (
+    <>
+      {!online && <p className="text-body-sm text-text-secondary">{t("m54.action.offline")}</p>}
+      {error && (
+        <p role="alert" className="text-body-sm text-danger-text">
+          {t(error)}
+        </p>
+      )}
+    </>
+  );
+}
+
+export function DialogFooter({
+  busy,
+  disabled = false,
+  cancelLabel,
+  submitLabel,
+  submitVariant = "primary",
+  onCancel,
+  onSubmitClick,
+}: {
+  readonly busy: boolean;
+  readonly disabled?: boolean;
+  readonly cancelLabel: string;
+  readonly submitLabel: string;
+  readonly submitVariant?: "primary" | "danger";
+  readonly onCancel: () => void;
+  readonly onSubmitClick?: () => void;
+}) {
+  return (
+    <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+      <Button variant="secondary" className="min-h-11" disabled={busy} onClick={onCancel}>
+        {cancelLabel}
+      </Button>
+      <Button
+        type={onSubmitClick ? "button" : "submit"}
+        variant={submitVariant}
+        className="min-h-11"
+        disabled={disabled || busy}
+        onClick={onSubmitClick}
+      >
+        {submitLabel}
+      </Button>
+    </div>
+  );
+}
 
 /** Daily canteen menus grouped by date (M54, `m54.menu.read`): active items with prices, allergens and diet tags. */
 export function MenusTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const [service, setService] = useState<MealService | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const menus = useDailyMenus(service === "" ? {} : { service });
   const menuItems = useMenuItems();
+
+  const activeItems = useMemo(
+    () => (menuItems.data?.items ?? []).filter((item) => item.active),
+    [menuItems.data],
+  );
 
   const itemById = useMemo(() => {
     const map = new Map<string, MenuItem>();
@@ -54,7 +126,25 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m54.tab.menus")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m54.tab.menus")}</h2>
+        {canManage && (
+          <div className="flex flex-wrap items-center gap-2">
+            <MenuItemDialog onNotice={setNotice} />
+            <DailyMenuDialog activeItems={activeItems} onNotice={setNotice} />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m54.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m54.filter.service")}
@@ -81,7 +171,13 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
                 className="space-y-3"
               >
                 {dayMenus.map((menu) => (
-                  <DailyMenuCard key={menu.id} menu={menu} itemById={itemById} />
+                  <DailyMenuCard
+                    key={menu.id}
+                    menu={menu}
+                    itemById={itemById}
+                    canManage={canManage}
+                    onNotice={setNotice}
+                  />
                 ))}
               </ul>
             </section>
@@ -95,9 +191,13 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
 function DailyMenuCard({
   menu,
   itemById,
+  canManage,
+  onNotice,
 }: {
   readonly menu: DailyMenu;
   readonly itemById: ReadonlyMap<string, MenuItem>;
+  readonly canManage: boolean;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale } = useRuntime();
@@ -108,11 +208,14 @@ function DailyMenuCard({
 
   return (
     <li className={card}>
-      <div className="flex flex-wrap items-center gap-2">
-        <h4 className="font-semibold text-text-primary">
-          {t(`m54.service.${camel(menu.service)}`)}
-        </h4>
-        {menu.publishedAt === null && <Badge tone="warning">{t("m54.menu.notPublished")}</Badge>}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h4 className="font-semibold text-text-primary">
+            {t(`m54.service.${camel(menu.service)}`)}
+          </h4>
+          {menu.publishedAt === null && <Badge tone="warning">{t("m54.menu.notPublished")}</Badge>}
+        </div>
+        {canManage && <PublishDailyMenuButton menu={menu} onNotice={onNotice} />}
       </div>
       {activeItems.length === 0 ? (
         <p className="text-body-sm text-text-secondary">{t("m54.menu.noActiveItems")}</p>
@@ -146,6 +249,11 @@ function DailyMenuCard({
                   </Badge>
                 ))}
               </div>
+              {canManage && (
+                <div className="pt-1">
+                  <MenuItemDialog item={item} onNotice={onNotice} />
+                </div>
+              )}
             </li>
           ))}
         </ul>
