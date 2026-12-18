@@ -1,8 +1,10 @@
-﻿import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
+import { TripConsentFileUploadSchema } from "@nexus/contracts";
+import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { LEARNER, TENANT, USER } from "../fixtures";
 import { server } from "../node";
+import { sha256Hex } from "./m66-file-store";
 
 const tenant = TENANT.riverside;
 function post(path: string, body: unknown, user: string) {
@@ -131,4 +133,64 @@ it("debits the learner wallet once and keeps payment errors free of values", asy
   expect(await response.text()).not.toContain(learner.id);
   expect(mockDb.walletEntries).toHaveLength(count + 1);
   expect(mockDb.auditEvents.at(-1)?.changes.every((c) => typeof c.field === "string")).toBe(true);
+});
+
+it("requires a completed file for the same trip and learner, used only once", async () => {
+  const learner = mockDb.learners.find((l) => l.id === LEARNER.rvOliver)!;
+  const trip = mockDb.trips.find(
+    (t) => t.tenantId === tenant && t.learnerIds.includes(learner.id),
+  )!;
+  trip.status = "open_for_consent";
+  const guardian = mockDb.guardianRelationships.find(
+    (r) => r.tenantId === tenant && r.learnerPersonId === learner.personId,
+  )!;
+  const bytes = new TextEncoder().encode("%PDF");
+  async function initiate(learnerId: string) {
+    const response = await post(
+      "/trip-consent-files/uploads",
+      {
+        tripId: trip.id,
+        learnerId,
+        contentType: "application/pdf",
+        sizeBytes: bytes.length,
+        sha256: await sha256Hex(bytes),
+      },
+      USER.rvHelen,
+    );
+    expect(response.status).toBe(201);
+    return TripConsentFileUploadSchema.parse(await response.json());
+  }
+  async function finish(file: Awaited<ReturnType<typeof initiate>>) {
+    const form = new FormData();
+    form.append("file", new Blob([bytes], { type: "application/pdf" }));
+    expect((await fetch(file.upload.url, { method: "POST", body: form })).status).toBe(204);
+    expect(
+      (await post(`/trip-consent-files/${file.fileId}/complete`, {}, USER.rvHelen)).status,
+    ).toBe(200);
+  }
+  const file = await initiate(learner.id);
+  const body = {
+    tripId: trip.id,
+    learnerId: learner.id,
+    guardianPersonId: guardian.guardianPersonId,
+    decision: "given",
+    medicalNoteShared: false,
+    signatureMethod: "paper_scan",
+    paperFileId: file.fileId,
+  };
+  async function rejected(paperFileId: string) {
+    const response = await post("/trip-consents", { ...body, paperFileId }, USER.rvHelen);
+    expect(response.status).toBe(422);
+    expect(await response.json()).toMatchObject({
+      error: { details: [{ path: "paperFileId", message: "Invalid field" }] },
+    });
+  }
+  await rejected(file.fileId);
+  const other = trip.learnerIds.find((id) => id !== learner.id)!;
+  const otherFile = await initiate(other);
+  await finish(otherFile);
+  await rejected(otherFile.fileId);
+  await finish(file);
+  expect((await post("/trip-consents", body, USER.rvHelen)).status).toBe(201);
+  await rejected(file.fileId);
 });

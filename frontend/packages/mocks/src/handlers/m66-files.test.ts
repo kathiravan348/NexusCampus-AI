@@ -1,0 +1,180 @@
+import {
+  FileLinkSchema,
+  TripConsentFileSchema,
+  TripConsentFileUploadSchema,
+} from "@nexus/contracts";
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
+import { MOCK_HEADER } from "../context";
+import { mockDb, resetMockDb } from "../db";
+import { LEARNER, TENANT, USER } from "../fixtures";
+import { server } from "../node";
+import { sha256Hex } from "./m66-file-store";
+
+const bytes = new TextEncoder().encode("%PDF-private-file-bytes");
+const secret = "Private learner name";
+let digest: string;
+const rv = TENANT.riverside;
+const audit = () => mockDb.auditEvents.filter((event) => event.moduleId === "M66");
+const request = (
+  path: string,
+  body?: unknown,
+  key: string = crypto.randomUUID(),
+  userId: string = USER.rvHelen,
+  tenantId: string = rv,
+  method = body === undefined ? "GET" : "POST",
+) =>
+  fetch(`http://localhost/api/v1${path}`, {
+    method,
+    headers: {
+      [MOCK_HEADER.tenant]: tenantId,
+      [MOCK_HEADER.user]: userId,
+      "Idempotency-Key": key,
+      "Content-Type": "application/json",
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+
+function assertNoClinicalText(value: unknown) {
+  const text = JSON.stringify(value);
+  for (const privateValue of [secret, "%PDF-private-file-bytes", "t/", "a".repeat(64), digest]) {
+    expect(text).not.toContain(privateValue);
+  }
+}
+
+async function read(response: Response, status: number) {
+  expect(response.status).toBe(status);
+  const body: unknown = await response.json();
+  if (status >= 400) assertNoClinicalText(body);
+  else expect(JSON.stringify(body)).not.toContain("t/");
+  return body;
+}
+
+function input() {
+  return {
+    tripId: mockDb.trips.find((t) => t.tenantId === rv && t.learnerIds.includes(LEARNER.rvLeo))!.id,
+    learnerId: LEARNER.rvLeo,
+    contentType: "application/pdf",
+    sizeBytes: bytes.length,
+    sha256: digest,
+  };
+}
+
+async function initiate(overrides: Record<string, unknown> = {}) {
+  return TripConsentFileUploadSchema.parse(
+    await read(await request("/trip-consent-files/uploads", { ...input(), ...overrides }), 201),
+  );
+}
+
+function upload(url: string, contentType = "application/pdf") {
+  const form = new FormData();
+  form.append("file", new Blob([bytes], { type: contentType }));
+  return fetch(url, { method: "POST", body: form });
+}
+
+const complete = (id: string) => request(`/trip-consent-files/${id}/complete`, {});
+const link = (id: string) => request(`/trip-consent-files/${id}/file`);
+let spies: ReturnType<typeof consoleSpies>;
+function consoleSpies() {
+  return (["debug", "info", "log", "warn", "error"] as const).map((level) =>
+    vi.spyOn(console, level),
+  );
+}
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
+beforeEach(async () => {
+  digest = await sha256Hex(bytes);
+  spies = consoleSpies();
+});
+afterEach(() => {
+  try {
+    for (const event of audit()) assertNoClinicalText(event);
+    for (const spy of spies) assertNoClinicalText(spy.mock.calls);
+  } finally {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    resetMockDb();
+    server.resetHandlers();
+  }
+});
+afterAll(() => server.close());
+
+it("replays initiation, completes once, and expires signed links", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  const body = input();
+  const initial = TripConsentFileUploadSchema.parse(
+    await read(await request("/trip-consent-files/uploads", body, "same"), 201),
+  );
+  expect(await read(await request("/trip-consent-files/uploads", body, "same"), 201)).toEqual(
+    initial,
+  );
+  await read(await request("/trip-consent-files/uploads", { ...body, sizeBytes: 1 }, "same"), 409);
+  expect(audit()).toHaveLength(1);
+  await read(await complete(initial.fileId), 409);
+  await read(await link(initial.fileId), 404);
+  expect((await upload(initial.upload.url)).status).toBe(204);
+  const row = TripConsentFileSchema.parse(await read(await complete(initial.fileId), 200));
+  expect(await read(await complete(initial.fileId), 200)).toEqual(row);
+  expect(audit()).toHaveLength(2);
+  expect((await upload(initial.upload.url)).status).toBe(403);
+  const signed = FileLinkSchema.parse(await read(await link(row.id), 200));
+  expect(new Uint8Array(await (await fetch(signed.url)).arrayBuffer())).toEqual(bytes);
+  vi.setSystemTime(Date.now() + 5 * 60_000);
+  expect((await fetch(signed.url)).status).toBe(403);
+  const expiring = await initiate();
+  vi.setSystemTime(Date.now() + 15 * 60_000);
+  expect((await upload(expiring.upload.url)).status).toBe(403);
+});
+
+it("rejects mismatched bytes, invalid trip or learner, and cross-tenant ids", async () => {
+  for (const [override, field] of [
+    [{ sha256: "a".repeat(64) }, "sha256"],
+    [{ sizeBytes: 1 }, "sizeBytes"],
+    [{ contentType: "image/png" }, "contentType"],
+  ] as const) {
+    const initial = await initiate(override);
+    expect((await upload(initial.upload.url)).status).toBe(204);
+    expect(await read(await complete(initial.fileId), 422)).toMatchObject({
+      error: { details: expect.arrayContaining([expect.objectContaining({ path: field })]) },
+    });
+    await read(await complete(initial.fileId), 409);
+  }
+  await read(await request("/trip-consent-files/uploads", { ...input(), tripId: "missing" }), 422);
+  await read(
+    await request("/trip-consent-files/uploads", { ...input(), learnerId: "missing" }),
+    422,
+  );
+  await read(await request("/trip-consent-files/uploads", { ...input(), name: secret }), 422);
+  const initial = await initiate();
+  expect((await upload(initial.upload.url)).status).toBe(204);
+  await read(await complete(initial.fileId), 200);
+  await read(
+    await request(
+      `/trip-consent-files/${initial.fileId}/file`,
+      undefined,
+      undefined,
+      USER.lsPriya,
+      TENANT.littleSteps,
+    ),
+    404,
+  );
+});
+
+it("denies unrelated roles and disabled modules", async () => {
+  const initial = await initiate();
+  for (const user of [USER.rvTom, USER.rvGrace]) {
+    await read(await request("/trip-consent-files/uploads", {}, undefined, user), 403);
+    await read(
+      await request(`/trip-consent-files/${initial.fileId}/complete`, {}, undefined, user),
+      403,
+    );
+    await read(
+      await request(`/trip-consent-files/${initial.fileId}/file`, undefined, undefined, user),
+      403,
+    );
+  }
+  mockDb.entitlements = mockDb.entitlements.filter(
+    (row) => row.tenantId !== rv || row.moduleId !== "M66",
+  );
+  await read(await request("/trip-consent-files/uploads", {}), 403);
+  await read(await complete(initial.fileId), 403);
+  await read(await link(initial.fileId), 403);
+});

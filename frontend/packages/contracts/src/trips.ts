@@ -6,6 +6,7 @@ import {
   NameSchema,
   UtcDateTimeSchema,
 } from "./common";
+import { SignedUploadFormSchema } from "./portfolios";
 
 /**
  * M66 trips & consent contracts (NEX-506, D192 rules 1, 3 and 6): trips with numbered versions, a risk assessment per
@@ -332,3 +333,36 @@ export const TripRollCallInputSchema = z
   })
   .refine((r) => isUnique(r.marks.map((m) => m.learnerId)), { path: ["marks"] });
 export type TripRollCallInput = z.infer<typeof TripRollCallInputSchema>;
+
+const TripConsentFileContentTypeSchema = z.enum(["application/pdf", "image/jpeg", "image/png"]);
+const TripConsentFileSizeSchema = z
+  .int()
+  .min(1)
+  .max(10 * 1024 * 1024);
+
+export const TripConsentFileUploadRequestSchema = z.strictObject({
+  tripId: IdSchema,
+  learnerId: IdSchema,
+  contentType: TripConsentFileContentTypeSchema,
+  sizeBytes: TripConsentFileSizeSchema,
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export type TripConsentFileUploadRequest = z.infer<typeof TripConsentFileUploadRequestSchema>;
+
+export const TripConsentFileUploadSchema = z.strictObject({
+  fileId: FileIdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type TripConsentFileUpload = z.infer<typeof TripConsentFileUploadSchema>;
+
+export const TripConsentFileSchema = z.strictObject({
+  id: FileIdSchema,
+  tenantId: IdSchema,
+  tripId: IdSchema,
+  learnerId: IdSchema,
+  contentType: TripConsentFileContentTypeSchema,
+  sizeBytes: TripConsentFileSizeSchema,
+  uploadedByStaffProfileId: IdSchema,
+  completedAt: UtcDateTimeSchema,
+});
+export type TripConsentFile = z.infer<typeof TripConsentFileSchema>;
