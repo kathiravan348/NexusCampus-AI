@@ -119,9 +119,9 @@ function activeFilter(url: URL): boolean | null {
 }
 
 export function registrationResponseSchema(viewer: Viewer) {
-  return EventRegistrationSchema.transform((row) =>
-    canManage(viewer) ? row : { ...row, providerReference: null },
-  );
+  return canManage(viewer)
+    ? EventRegistrationSchema
+    : EventRegistrationSchema.transform((row) => ({ ...row, providerReference: null }));
 }
 
 export const m64Handlers = [
@@ -179,7 +179,7 @@ export const m64Handlers = [
           (status === null || row.status === status),
       )
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-    return list(ctx, rows, pageSchema(EventRegistrationSchema));
+    return list(ctx, rows, pageSchema(registrationResponseSchema(ctx.viewer)));
   }),
   get("/houses", READ, (ctx) => {
     const active = activeFilter(ctx.url);

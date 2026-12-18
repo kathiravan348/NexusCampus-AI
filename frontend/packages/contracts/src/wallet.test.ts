@@ -206,3 +206,7 @@ it("validates strict write inputs", () => {
   expect(AccessTapInputSchema.parse(tap)).toEqual(tap);
   expect(AccessTapInputSchema.safeParse({ ...tap, deviceId: null }).success).toBe(false);
 });
+
+it("accepts an M64 ticket purchase", () => {
+  expect(WalletEntrySchema.parse({ ...purchase, sourceModule: "M64" }).sourceModule).toBe("M64");
+});
