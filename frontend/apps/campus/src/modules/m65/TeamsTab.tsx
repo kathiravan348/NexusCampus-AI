@@ -9,7 +9,8 @@ import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM65Permission } from "./actionError";
-import { SquadDialog, TeamDialog } from "./TeamDialogs";
+import { SquadDialog } from "./SquadDialog";
+import { TeamDialog } from "./TeamDialogs";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 

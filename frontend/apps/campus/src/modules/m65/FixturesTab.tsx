@@ -21,7 +21,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { FixtureContributionsList } from "./ContributionDialog";
-import { AddFixtureDialog, FixtureActions } from "./FixtureDialogs";
+import { FixtureActions } from "./FixtureActions";
+import { AddFixtureDialog } from "./FixtureDialogs";
 import { card } from "./TeamsTab";
 
 const HousesContext = createContext<ReadonlyMap<string, House>>(new Map());
