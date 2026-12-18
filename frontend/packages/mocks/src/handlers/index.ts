@@ -117,6 +117,8 @@ import { m55TillWriteHandlers } from "./m55-till-writes";
 import { m64WriteHandlers } from "./m64-writes";
 import { m64TicketWriteHandlers } from "./m64-ticket-writes";
 import { m64Handlers } from "./m64";
+import { m65WriteHandlers } from "./m65-writes";
+import { m65TrainingWriteHandlers } from "./m65-training-writes";
 import { m65Handlers } from "./m65";
 import { m66Handlers } from "./m66";
 import { m67Handlers } from "./m67";
@@ -255,6 +257,8 @@ export const handlers: HttpHandler[] = [
   ...m64WriteHandlers,
   ...m64TicketWriteHandlers,
   ...m64Handlers,
+  ...m65WriteHandlers,
+  ...m65TrainingWriteHandlers,
   ...m65Handlers,
   ...m66Handlers,
   ...m67Handlers,

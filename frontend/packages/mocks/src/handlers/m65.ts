@@ -20,7 +20,7 @@ const FITNESS = { module: "M65", permission: "m65.fitness.record" } as const;
 
 const canManage = (viewer: Viewer) => viewer.permissions.has("m65.sports.manage");
 
-function coachedTeamIds(viewer: Viewer): Set<string> {
+export function coachedTeamIds(viewer: Viewer): Set<string> {
   const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
