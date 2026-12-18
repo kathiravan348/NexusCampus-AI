@@ -22,7 +22,8 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM62StaffName, useOwnStaffProfileId } from "./actionError";
 import { card } from "./PointsTab";
-import { AddChronologyModal, OpenCaseModal, UpdateCaseModal } from "./SafeguardingForms";
+import { AddChronologyModal } from "./ChronologyForm";
+import { OpenCaseModal, UpdateCaseModal } from "./SafeguardingForms";
 
 const LEVEL_TONE: Readonly<Record<SafeguardingLevel, "neutral" | "info" | "warning" | "danger">> = {
   concern: "neutral",
