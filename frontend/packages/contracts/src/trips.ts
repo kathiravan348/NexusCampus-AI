@@ -240,3 +240,95 @@ export const TripRollCallSchema = z
     path: ["marks"],
   });
 export type TripRollCall = z.infer<typeof TripRollCallSchema>;
+
+export const TripInputSchema = z
+  .strictObject({
+    campusId: TripSchema.shape.campusId,
+    title: NameSchema,
+    leaderStaffProfileId: IdSchema,
+    staffStaffProfileIds: TripSchema.shape.staffStaffProfileIds,
+    learnerIds: TripSchema.shape.learnerIds,
+  })
+  .refine(
+    (t) =>
+      isUnique(t.staffStaffProfileIds) && !t.staffStaffProfileIds.includes(t.leaderStaffProfileId),
+    { path: ["staffStaffProfileIds"] },
+  )
+  .refine((t) => isUnique(t.learnerIds), { path: ["learnerIds"] });
+export type TripInput = z.infer<typeof TripInputSchema>;
+
+export const TripVersionInputSchema = z
+  .strictObject({
+    departsAt: UtcDateTimeSchema,
+    returnsAt: UtcDateTimeSchema,
+    destination: TripVersionSchema.shape.destination,
+    itinerary: TripVersionSchema.shape.itinerary,
+    costPerLearner: TripVersionSchema.shape.costPerLearner,
+    currency: CurrencyCodeSchema,
+    changeSummary: TripVersionSchema.shape.changeSummary,
+  })
+  .refine((v) => at(v.returnsAt) > at(v.departsAt), { path: ["returnsAt"] })
+  .refine((v) => !v.itinerary.some((s, i) => i > 0 && at(s.at) < at(v.itinerary[i - 1]!.at)), {
+    path: ["itinerary"],
+  });
+export type TripVersionInput = z.infer<typeof TripVersionInputSchema>;
+export const TripCreateInputSchema = z.strictObject({
+  trip: TripInputSchema,
+  version: TripVersionInputSchema,
+});
+export type TripCreateInput = z.infer<typeof TripCreateInputSchema>;
+export const TripLifecycleInputSchema = z.strictObject({
+  action: z.enum(["open_consent", "confirm", "start", "complete", "cancel"]),
+});
+export type TripLifecycleInput = z.infer<typeof TripLifecycleInputSchema>;
+export const RiskAssessmentInputSchema = z.strictObject({
+  tripId: IdSchema,
+  hazards: RiskAssessmentSchema.shape.hazards,
+});
+export type RiskAssessmentInput = z.infer<typeof RiskAssessmentInputSchema>;
+export const TripAiDraftDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "edited", "rejected"]),
+    hazards: RiskAssessmentSchema.shape.hazards.optional(),
+  })
+  .refine((d) => (d.decision === "edited") === (d.hazards !== undefined), { path: ["hazards"] });
+export type TripAiDraftDecisionInput = z.infer<typeof TripAiDraftDecisionInputSchema>;
+export const TripConsentInputSchema = z
+  .strictObject({
+    tripId: IdSchema,
+    learnerId: IdSchema,
+    guardianPersonId: IdSchema.nullable(),
+    decision: ConsentDecisionSchema,
+    medicalNoteShared: z.boolean(),
+    signatureMethod: ConsentSignatureMethodSchema,
+    paperFileId: FileIdSchema.nullable(),
+  })
+  .refine((c) => (c.signatureMethod === "paper_scan") === (c.paperFileId !== null), {
+    path: ["paperFileId"],
+  })
+  .refine((c) => (c.signatureMethod === "paper_scan") === (c.guardianPersonId !== null), {
+    path: ["guardianPersonId"],
+  });
+export type TripConsentInput = z.infer<typeof TripConsentInputSchema>;
+export const TripPaymentInputSchema = z
+  .strictObject({
+    tripId: IdSchema,
+    learnerId: IdSchema,
+    method: TripPaymentMethodSchema,
+    providerReference: TripPaymentSchema.shape.providerReference,
+  })
+  .refine((p) => (p.method === "online") === (p.providerReference !== null), {
+    path: ["providerReference"],
+  });
+export type TripPaymentInput = z.infer<typeof TripPaymentInputSchema>;
+export const TripRollCallInputSchema = z
+  .strictObject({
+    tripId: IdSchema,
+    point: TripRollCallSchema.shape.point,
+    takenAt: UtcDateTimeSchema,
+    marks: TripRollCallSchema.shape.marks,
+    clientId: z.uuid(),
+    deviceId: IdSchema,
+  })
+  .refine((r) => isUnique(r.marks.map((m) => m.learnerId)), { path: ["marks"] });
+export type TripRollCallInput = z.infer<typeof TripRollCallInputSchema>;
