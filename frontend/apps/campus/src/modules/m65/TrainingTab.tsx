@@ -1,18 +1,28 @@
 import type {
+  SportTeam,
   TrainingAttendance,
   TrainingAttendanceStatus,
   TrainingSession,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useSportTeams, useTrainingAttendance, useTrainingSessions } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { AttendanceForm } from "./AttendanceForm";
 import { card } from "./TeamsTab";
+import { TrainingSessionDialog } from "./TrainingSessionDialog";
 
 const ATTENDANCE_TONE: Readonly<
   Record<TrainingAttendanceStatus, "success" | "danger" | "info" | "warning">
@@ -29,10 +39,12 @@ const ATTENDANCE_TONE: Readonly<
  */
 export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
   const [teamId, setTeamId] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [openSessionId, setOpenSessionId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const teams = useSportTeams(canManage ? {} : { active: true });
   const sessions = useTrainingSessions({
@@ -43,7 +55,7 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
   const staffName = useStaffName();
 
   const teamById = useMemo(
-    () => new Map((teams.data?.items ?? []).map((team) => [team.id, team.name])),
+    () => new Map((teams.data?.items ?? []).map((team) => [team.id, team])),
     [teams.data],
   );
 
@@ -65,7 +77,24 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m65.tab.training")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m65.tab.training")}</h2>
+        {canManage && (
+          <div className="flex flex-wrap items-center gap-2">
+            <TrainingSessionDialog teams={teams.data?.items ?? []} onNotice={setNotice} />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m65.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -109,14 +138,17 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
         <ul aria-label={t("m65.tab.training")} className="space-y-3">
           {sortedSessions.map((session) => {
             const open = openSessionId === session.id;
+            const team = teamById.get(session.teamId);
             return (
               <SessionCard
                 key={session.id}
                 session={session}
-                teamName={teamById.get(session.teamId) ?? t("m65.common.unknownTeam")}
+                team={team}
+                teamName={team?.name ?? t("m65.common.unknownTeam")}
                 coachName={staffName(session.coachStaffProfileId)}
                 open={open}
                 onToggle={() => setOpenSessionId(open ? null : session.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -128,16 +160,20 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
 
 function SessionCard({
   session,
+  team,
   teamName,
   coachName,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly session: TrainingSession;
+  readonly team: SportTeam | undefined;
   readonly teamName: string;
   readonly coachName: string;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -155,16 +191,19 @@ function SessionCard({
           </div>
           <p className="text-body-sm text-text-primary">{session.focus}</p>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m65.training.hideAttendance" : "m65.training.showAttendance")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AttendanceForm session={session} team={team} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m65.training.hideAttendance" : "m65.training.showAttendance")}
+          </Button>
+        </div>
       </div>
       {open && <SessionAttendanceList sessionId={session.id} />}
     </li>
