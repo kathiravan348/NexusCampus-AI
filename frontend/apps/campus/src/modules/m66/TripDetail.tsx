@@ -1,5 +1,12 @@
 import type { Trip, TripRollCall, TripRollCallStatus, TripVersion } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useTripRollCalls, useTripVersions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useMemo } from "react";
@@ -9,6 +16,9 @@ import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { RiskAssessmentsSection } from "./RiskAssessments";
+import { RollCallForm } from "./RollCallForm";
+import { NewVersionDialog } from "./TripDialogs";
+import { TripStatusActions } from "./TripStatusActions";
 
 const ROLL_STATUS_TONE: Readonly<Record<TripRollCallStatus, "success" | "danger" | "info">> = {
   present: "success",
@@ -23,9 +33,13 @@ const ROLL_STATUS_TONE: Readonly<Record<TripRollCallStatus, "success" | "danger"
 export function TripDetail({
   trip,
   canViewRisks,
+  isTripStaff,
+  onNotice,
 }: {
   readonly trip: Trip;
   readonly canViewRisks: boolean;
+  readonly isTripStaff: boolean;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const versions = useTripVersions({ tripId: trip.id });
@@ -48,6 +62,14 @@ export function TripDetail({
 
   return (
     <div className="space-y-4 border-t border-border-default pt-3 text-body-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <TripStatusActions trip={trip} onNotice={onNotice} />
+        <NewVersionDialog
+          trip={trip}
+          {...(current ? { currentVersion: current } : {})}
+          onNotice={onNotice}
+        />
+      </div>
       {!versions.data ? (
         <TimeQueryState query={versions} />
       ) : !current ? (
@@ -60,11 +82,19 @@ export function TripDetail({
       )}
 
       {canViewRisks && (
-        <RiskAssessmentsSection tripId={trip.id} versionById={versionById} staffName={staffName} />
+        <RiskAssessmentsSection
+          tripId={trip.id}
+          versionById={versionById}
+          staffName={staffName}
+          onNotice={onNotice}
+        />
       )}
 
       <div className="space-y-2">
-        <h4 className="font-medium text-text-primary">{t("m66.rollCall.heading")}</h4>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="font-medium text-text-primary">{t("m66.rollCall.heading")}</h4>
+          <RollCallForm trip={trip} isTripStaff={isTripStaff} onNotice={onNotice} />
+        </div>
         {!rollCalls.data ? (
           <TimeQueryState query={rollCalls} />
         ) : rollCalls.data.items.length === 0 ? (

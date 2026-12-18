@@ -288,6 +288,10 @@
     "valid": true
   },
   {
+    "text": "0 या उससे अधिक पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "0 से 200 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
@@ -309,6 +313,10 @@
   },
   {
     "text": "0 அல்லது அதற்கு மேற்பட்ட எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0 அல்லது அதற்கு மேற்பட்ட முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -561,6 +569,14 @@
   },
   {
     "text": "2–40 ஆங்கில எழுத்துகள் அல்லது இலக்கங்களைப் பயன்படுத்துங்கள். முதல் எழுத்து சிறிய ஆங்கில எழுத்தாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "3 अक्षरों का मुद्रा कोड दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "3 எழுத்து நாணயக் குறியீட்டை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -880,6 +896,10 @@
     "valid": true
   },
   {
+    "text": "AI जोखिम मसौदा संपादित करें और स्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "AI जोखिम मसौदे",
     "valid": true
   },
@@ -1085,6 +1105,10 @@
   },
   {
     "text": "AI ஆபத்து வரைவுகள்",
+    "valid": true
+  },
+  {
+    "text": "AI ஆபத்து வரைவைத் திருத்தி ஏற்கவும்",
     "valid": true
   },
   {
@@ -1424,6 +1448,10 @@
     "valid": true
   },
   {
+    "text": "Accepting creates an unapproved risk assessment. Approve it separately on the trip before opening consent.",
+    "valid": true
+  },
+  {
     "text": "Access",
     "valid": true
   },
@@ -1676,6 +1704,10 @@
     "valid": true
   },
   {
+    "text": "Add another hazard",
+    "valid": true
+  },
+  {
     "text": "Add at least one block.",
     "valid": true
   },
@@ -1836,6 +1868,10 @@
     "valid": true
   },
   {
+    "text": "Add risk assessment",
+    "valid": true
+  },
+  {
     "text": "Add role",
     "valid": true
   },
@@ -1892,6 +1928,10 @@
     "valid": true
   },
   {
+    "text": "Add trip version",
+    "valid": true
+  },
+  {
     "text": "Add variant",
     "valid": true
   },
@@ -1917,6 +1957,10 @@
   },
   {
     "text": "Additional details",
+    "valid": true
+  },
+  {
+    "text": "Additional staff",
     "valid": true
   },
   {
@@ -2352,6 +2396,10 @@
     "valid": true
   },
   {
+    "text": "Amount due: {amount}",
+    "valid": true
+  },
+  {
     "text": "Amount exceeds the remaining balance of the selected invoices.",
     "valid": true
   },
@@ -2580,6 +2628,10 @@
     "valid": true
   },
   {
+    "text": "Approve a risk assessment for this version first",
+    "valid": true
+  },
+  {
     "text": "Approve access",
     "valid": true
   },
@@ -2713,6 +2765,10 @@
   },
   {
     "text": "Archived items cannot be published.",
+    "valid": true
+  },
+  {
+    "text": "Are you sure you want to cancel this trip? This cannot be undone.",
     "valid": true
   },
   {
@@ -4112,6 +4168,10 @@
     "valid": true
   },
   {
+    "text": "Change summary",
+    "valid": true
+  },
+  {
     "text": "Changed by staff",
     "valid": true
   },
@@ -4645,6 +4705,10 @@
   },
   {
     "text": "Choose a trip",
+    "valid": true
+  },
+  {
+    "text": "Choose a trip leader",
     "valid": true
   },
   {
@@ -5212,6 +5276,14 @@
     "valid": true
   },
   {
+    "text": "Complete the itinerary stop with times in order",
+    "valid": true
+  },
+  {
+    "text": "Complete trip",
+    "valid": true
+  },
+  {
     "text": "Completed",
     "valid": true
   },
@@ -5296,6 +5368,10 @@
     "valid": true
   },
   {
+    "text": "Confirm payment",
+    "valid": true
+  },
+  {
     "text": "Confirm real emergency",
     "valid": true
   },
@@ -5348,11 +5424,23 @@
     "valid": true
   },
   {
+    "text": "Confirm that you want to withdraw consent for this trip version.",
+    "valid": true
+  },
+  {
     "text": "Confirm the application decision.",
     "valid": true
   },
   {
     "text": "Confirm the project’s new status.",
+    "valid": true
+  },
+  {
+    "text": "Confirm trip",
+    "valid": true
+  },
+  {
+    "text": "Confirm waiver",
     "valid": true
   },
   {
@@ -5424,11 +5512,19 @@
     "valid": true
   },
   {
+    "text": "Consent recorded",
+    "valid": true
+  },
+  {
     "text": "Consent records",
     "valid": true
   },
   {
     "text": "Consent request",
+    "valid": true
+  },
+  {
+    "text": "Consent withdrawn",
     "valid": true
   },
   {
@@ -5520,6 +5616,10 @@
     "valid": true
   },
   {
+    "text": "Controls",
+    "valid": true
+  },
+  {
     "text": "Controls: {text}",
     "valid": true
   },
@@ -5577,6 +5677,10 @@
   },
   {
     "text": "Corrects an earlier entry",
+    "valid": true
+  },
+  {
+    "text": "Cost per learner (minor units)",
     "valid": true
   },
   {
@@ -6504,6 +6608,10 @@
     "valid": true
   },
   {
+    "text": "Departs at",
+    "valid": true
+  },
+  {
     "text": "Departs: {time}",
     "valid": true
   },
@@ -6529,6 +6637,10 @@
   },
   {
     "text": "Dessert",
+    "valid": true
+  },
+  {
+    "text": "Destination",
     "valid": true
   },
   {
@@ -6868,7 +6980,15 @@
     "valid": true
   },
   {
+    "text": "Draft accepted — approve the new risk assessment on the trip",
+    "valid": true
+  },
+  {
     "text": "Draft edited and accepted",
+    "valid": true
+  },
+  {
+    "text": "Draft edited and accepted — approve the new risk assessment on the trip",
     "valid": true
   },
   {
@@ -7140,6 +7260,10 @@
     "valid": true
   },
   {
+    "text": "Edit and accept AI risk draft",
+    "valid": true
+  },
+  {
     "text": "Edit campus",
     "valid": true
   },
@@ -7237,6 +7361,10 @@
   },
   {
     "text": "Edit transport route",
+    "valid": true
+  },
+  {
+    "text": "Edit trip",
     "valid": true
   },
   {
@@ -7584,6 +7712,10 @@
     "valid": true
   },
   {
+    "text": "Enter a 3-letter currency code",
+    "valid": true
+  },
+  {
     "text": "Enter a block name",
     "valid": true
   },
@@ -7600,11 +7732,19 @@
     "valid": true
   },
   {
+    "text": "Enter a change summary for the new version",
+    "valid": true
+  },
+  {
     "text": "Enter a club name",
     "valid": true
   },
   {
     "text": "Enter a departure time on or after arrival",
+    "valid": true
+  },
+  {
+    "text": "Enter a destination",
     "valid": true
   },
   {
@@ -7768,6 +7908,10 @@
     "valid": true
   },
   {
+    "text": "Enter a roll-call point",
+    "valid": true
+  },
+  {
     "text": "Enter a room number",
     "valid": true
   },
@@ -7828,6 +7972,10 @@
     "valid": true
   },
   {
+    "text": "Enter a trip title",
+    "valid": true
+  },
+  {
     "text": "Enter a unique criterion of up to 200 characters and choose a score for each rating.",
     "valid": true
   },
@@ -7857,6 +8005,10 @@
   },
   {
     "text": "Enter a valid date (YYYY-MM-DD).",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid date and time",
     "valid": true
   },
   {
@@ -8020,6 +8172,10 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number of 0 or more",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number of 1 or more",
     "valid": true
   },
@@ -8165,6 +8321,10 @@
   },
   {
     "text": "Enter the online payment reference",
+    "valid": true
+  },
+  {
+    "text": "Enter the payment reference",
     "valid": true
   },
   {
@@ -8828,6 +8988,10 @@
     "valid": true
   },
   {
+    "text": "Fill in the hazard and controls for each row",
+    "valid": true
+  },
+  {
     "text": "Filter by action",
     "valid": true
   },
@@ -9240,6 +9404,10 @@
     "valid": true
   },
   {
+    "text": "Give consent",
+    "valid": true
+  },
+  {
     "text": "Give each option a different valid key and at least one label. Add at least one option.",
     "valid": true
   },
@@ -9533,6 +9701,10 @@
   },
   {
     "text": "Has a low cover workload",
+    "valid": true
+  },
+  {
+    "text": "Hazard",
     "valid": true
   },
   {
@@ -11068,6 +11240,10 @@
     "valid": true
   },
   {
+    "text": "Likelihood",
+    "valid": true
+  },
+  {
     "text": "Likelihood: {level}",
     "valid": true
   },
@@ -12485,6 +12661,14 @@
   },
   {
     "text": "New status",
+    "valid": true
+  },
+  {
+    "text": "New version",
+    "valid": true
+  },
+  {
+    "text": "New version saved — guardians are asked again",
     "valid": true
   },
   {
@@ -14040,6 +14224,10 @@
     "valid": true
   },
   {
+    "text": "Not possible — already paid, nothing to pay or not enough in the wallet",
+    "valid": true
+  },
+  {
     "text": "Not published yet",
     "valid": true
   },
@@ -15184,7 +15372,15 @@
     "valid": true
   },
   {
+    "text": "Pay",
+    "valid": true
+  },
+  {
     "text": "Pay date: {date}",
+    "valid": true
+  },
+  {
+    "text": "Pay for trip",
     "valid": true
   },
   {
@@ -15249,6 +15445,18 @@
   },
   {
     "text": "Payment receipt recorded.",
+    "valid": true
+  },
+  {
+    "text": "Payment recorded",
+    "valid": true
+  },
+  {
+    "text": "Payment reference",
+    "valid": true
+  },
+  {
+    "text": "Payment waived",
     "valid": true
   },
   {
@@ -15549,6 +15757,10 @@
   },
   {
     "text": "Plan status",
+    "valid": true
+  },
+  {
+    "text": "Plan trip",
     "valid": true
   },
   {
@@ -16668,6 +16880,10 @@
     "valid": true
   },
   {
+    "text": "Record consent",
+    "valid": true
+  },
+  {
     "text": "Record count",
     "valid": true
   },
@@ -17148,6 +17364,10 @@
     "valid": true
   },
   {
+    "text": "Remove hazard",
+    "valid": true
+  },
+  {
     "text": "Remove holiday {name}",
     "valid": true
   },
@@ -17624,6 +17844,10 @@
     "valid": true
   },
   {
+    "text": "Return time must be after departure time",
+    "valid": true
+  },
+  {
     "text": "Return time must be after leave time (at most 30 days)",
     "valid": true
   },
@@ -17645,6 +17869,10 @@
   },
   {
     "text": "Returned {date}",
+    "valid": true
+  },
+  {
+    "text": "Returns at",
     "valid": true
   },
   {
@@ -17880,6 +18108,14 @@
     "valid": true
   },
   {
+    "text": "Risk assessment added",
+    "valid": true
+  },
+  {
+    "text": "Risk assessment approved",
+    "valid": true
+  },
+  {
     "text": "Risk assessments",
     "valid": true
   },
@@ -17960,6 +18196,10 @@
     "valid": true
   },
   {
+    "text": "Roll call recorded",
+    "valid": true
+  },
+  {
     "text": "Roll call started",
     "valid": true
   },
@@ -17973,6 +18213,10 @@
   },
   {
     "text": "Roll-call marks",
+    "valid": true
+  },
+  {
+    "text": "Roll-call point",
     "valid": true
   },
   {
@@ -18360,6 +18604,14 @@
     "valid": true
   },
   {
+    "text": "Save risk assessment",
+    "valid": true
+  },
+  {
+    "text": "Save roll call",
+    "valid": true
+  },
+  {
     "text": "Save room",
     "valid": true
   },
@@ -18400,11 +18652,19 @@
     "valid": true
   },
   {
+    "text": "Save trip",
+    "valid": true
+  },
+  {
     "text": "Save variant",
     "valid": true
   },
   {
     "text": "Save vehicle",
+    "valid": true
+  },
+  {
+    "text": "Save version",
     "valid": true
   },
   {
@@ -19144,6 +19404,10 @@
     "valid": true
   },
   {
+    "text": "Share medical note with the trip leader",
+    "valid": true
+  },
+  {
     "text": "Share photos and videos of this child?",
     "valid": true
   },
@@ -19297,6 +19561,10 @@
   },
   {
     "text": "Shown",
+    "valid": true
+  },
+  {
+    "text": "Shown as {amount}",
     "valid": true
   },
   {
@@ -19712,6 +19980,10 @@
     "valid": true
   },
   {
+    "text": "Start trip",
+    "valid": true
+  },
+  {
     "text": "Start work",
     "valid": true
   },
@@ -19844,6 +20116,10 @@
     "valid": true
   },
   {
+    "text": "Stop activity",
+    "valid": true
+  },
+  {
     "text": "Stop assignment added",
     "valid": true
   },
@@ -19857,6 +20133,14 @@
   },
   {
     "text": "Stop name",
+    "valid": true
+  },
+  {
+    "text": "Stop place",
+    "valid": true
+  },
+  {
+    "text": "Stop time",
     "valid": true
   },
   {
@@ -20321,6 +20605,10 @@
   },
   {
     "text": "Take muster roll",
+    "valid": true
+  },
+  {
+    "text": "Take roll call",
     "valid": true
   },
   {
@@ -21588,7 +21876,27 @@
     "valid": true
   },
   {
+    "text": "Trip leader",
+    "valid": true
+  },
+  {
+    "text": "Trip planned",
+    "valid": true
+  },
+  {
     "text": "Trip started",
+    "valid": true
+  },
+  {
+    "text": "Trip status updated",
+    "valid": true
+  },
+  {
+    "text": "Trip title",
+    "valid": true
+  },
+  {
+    "text": "Trip updated",
     "valid": true
   },
   {
@@ -22848,6 +23156,14 @@
     "valid": true
   },
   {
+    "text": "Waive payment",
+    "valid": true
+  },
+  {
+    "text": "Waive trip payment",
+    "valid": true
+  },
+  {
     "text": "Waived",
     "valid": true
   },
@@ -23108,6 +23424,10 @@
     "valid": true
   },
   {
+    "text": "Withdraw consent",
+    "valid": true
+  },
+  {
     "text": "Withdraw offer",
     "valid": true
   },
@@ -23129,6 +23449,10 @@
   },
   {
     "text": "Withdraw this sent offer? A withdrawn offer cannot be accepted.",
+    "valid": true
+  },
+  {
+    "text": "Withdraw trip consent",
     "valid": true
   },
   {
@@ -26785,6 +27109,10 @@
   },
   {
     "text": "अतिभारित",
+    "valid": true
+  },
+  {
+    "text": "अतिरिक्त कर्मचारी",
     "valid": true
   },
   {
@@ -30692,6 +31020,10 @@
     "valid": true
   },
   {
+    "text": "एक और जोखिम जोड़ें",
+    "valid": true
+  },
+  {
     "text": "एक कमरा चुनें",
     "valid": true
   },
@@ -31952,6 +32284,10 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम के पड़ाव सही क्रम में भरें",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम के लिए पंजीकरण करें",
     "valid": true
   },
@@ -32720,6 +33056,10 @@
     "valid": true
   },
   {
+    "text": "कोई परिसर चुनें",
+    "valid": true
+  },
+  {
     "text": "कोई परीक्षा निर्धारित नहीं है।",
     "valid": true
   },
@@ -33085,6 +33425,10 @@
   },
   {
     "text": "क्या {total} पूरी धनवापसी करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या आप वाकई इस यात्रा को रद्द करना चाहते हैं? इसे पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -33665,6 +34009,14 @@
   },
   {
     "text": "खोलें",
+    "valid": true
+  },
+  {
+    "text": "गंतव्य",
+    "valid": true
+  },
+  {
+    "text": "गंतव्य दर्ज करें",
     "valid": true
   },
   {
@@ -34760,6 +35112,22 @@
     "valid": true
   },
   {
+    "text": "जोखिम मूल्यांकन जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "जोखिम मूल्यांकन जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "जोखिम मूल्यांकन सहेजें",
+    "valid": true
+  },
+  {
+    "text": "जोखिम मूल्यांकन स्वीकृत हुआ",
+    "valid": true
+  },
+  {
     "text": "जोखिम संकेत",
     "valid": true
   },
@@ -34785,6 +35153,10 @@
   },
   {
     "text": "जोखिम स्तर",
+    "valid": true
+  },
+  {
+    "text": "जोखिम हटाएँ",
     "valid": true
   },
   {
@@ -35988,6 +36360,10 @@
     "valid": true
   },
   {
+    "text": "देय राशि: {amount}",
+    "valid": true
+  },
+  {
     "text": "देयता",
     "valid": true
   },
@@ -36188,6 +36564,10 @@
     "valid": true
   },
   {
+    "text": "नए संस्करण के लिए परिवर्तन सारांश दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "नकद",
     "valid": true
   },
@@ -36237,6 +36617,14 @@
   },
   {
     "text": "नया संदेश लिखें",
+    "valid": true
+  },
+  {
+    "text": "नया संस्करण",
+    "valid": true
+  },
+  {
+    "text": "नया संस्करण सहेजा गया — अभिभावकों से फिर सहमति माँगी जाती है",
     "valid": true
   },
   {
@@ -36397,6 +36785,10 @@
   },
   {
     "text": "निम्न-मध्यम आय",
+    "valid": true
+  },
+  {
+    "text": "नियंत्रण उपाय",
     "valid": true
   },
   {
@@ -36864,6 +37256,18 @@
     "valid": true
   },
   {
+    "text": "पड़ाव का समय",
+    "valid": true
+  },
+  {
+    "text": "पड़ाव का स्थान",
+    "valid": true
+  },
+  {
+    "text": "पड़ाव की गतिविधि",
+    "valid": true
+  },
+  {
     "text": "पढ़ना और संपादित करना",
     "valid": true
   },
@@ -37069,6 +37473,10 @@
   },
   {
     "text": "परिवर्तन सहेजे नहीं जा सके",
+    "valid": true
+  },
+  {
+    "text": "परिवर्तन सारांश",
     "valid": true
   },
   {
@@ -37441,6 +37849,10 @@
   },
   {
     "text": "पहले इस डिवाइस को पंजीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "पहले इस संस्करण के लिए जोखिम मूल्यांकन स्वीकृत करें",
     "valid": true
   },
   {
@@ -37937,6 +38349,10 @@
   },
   {
     "text": "पुष्टि करें कि आप इस पूरी हुई समीक्षा को अंतिम स्वीकृति देना चाहते हैं।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि करें कि आप इस यात्रा संस्करण के लिए सहमति वापस लेना चाहते हैं।",
     "valid": true
   },
   {
@@ -38460,6 +38876,10 @@
     "valid": true
   },
   {
+    "text": "प्रति शिक्षार्थी लागत (छोटी इकाइयों में)",
+    "valid": true
+  },
+  {
     "text": "प्रति शिक्षार्थी शुल्क: {amount}",
     "valid": true
   },
@@ -38628,6 +39048,10 @@
     "valid": true
   },
   {
+    "text": "प्रत्येक पंक्ति के लिए जोखिम और नियंत्रण भरें",
+    "valid": true
+  },
+  {
     "text": "प्रत्येक पंक्ति में एक राशि भरें। कुल डेबिट और कुल क्रेडिट बराबर होने चाहिए।",
     "valid": true
   },
@@ -38657,6 +39081,10 @@
   },
   {
     "text": "प्रदर्शन कैलेंडर में वर्ष की शुरुआत: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रदर्शित राशि: {amount}",
     "valid": true
   },
   {
@@ -40524,7 +40952,15 @@
     "valid": true
   },
   {
+    "text": "भुगतान करें",
+    "valid": true
+  },
+  {
     "text": "भुगतान किया गया",
+    "valid": true
+  },
+  {
+    "text": "भुगतान की पुष्टि करें",
     "valid": true
   },
   {
@@ -40541,6 +40977,10 @@
   },
   {
     "text": "भुगतान दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "भुगतान दर्ज हो गया",
     "valid": true
   },
   {
@@ -40572,6 +41012,14 @@
     "valid": true
   },
   {
+    "text": "भुगतान माफ़ करें",
+    "valid": true
+  },
+  {
+    "text": "भुगतान माफ़ किया गया",
+    "valid": true
+  },
+  {
     "text": "भुगतान रसीद दर्ज हो गई।",
     "valid": true
   },
@@ -40597,6 +41045,14 @@
   },
   {
     "text": "भुगतान विफल",
+    "valid": true
+  },
+  {
+    "text": "भुगतान संदर्भ",
+    "valid": true
+  },
+  {
+    "text": "भुगतान संदर्भ दर्ज करें",
     "valid": true
   },
   {
@@ -40836,6 +41292,10 @@
     "valid": true
   },
   {
+    "text": "मसौदा अस्वीकृत",
+    "valid": true
+  },
+  {
     "text": "मसौदा छिपाएँ",
     "valid": true
   },
@@ -40856,7 +41316,15 @@
     "valid": true
   },
   {
+    "text": "मसौदा संपादित और स्वीकृत — यात्रा पर नए जोखिम मूल्यांकन को स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "मसौदा सहेजें",
+    "valid": true
+  },
+  {
+    "text": "मसौदा स्वीकृत — यात्रा पर नए जोखिम मूल्यांकन को स्वीकृत करें",
     "valid": true
   },
   {
@@ -41080,6 +41548,10 @@
     "valid": true
   },
   {
+    "text": "मान्य दिनांक और समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य धनात्मक राशि दर्ज करें।",
     "valid": true
   },
@@ -41145,6 +41617,10 @@
   },
   {
     "text": "माफ़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "माफ़ी की पुष्टि करें",
     "valid": true
   },
   {
@@ -42160,7 +42636,59 @@
     "valid": true
   },
   {
+    "text": "यात्रा अपडेट हो गई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा का भुगतान करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "यात्रा का शीर्षक दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "यात्रा की तिथि के लिए इस मार्ग पर कोई शिक्षार्थी असाइन नहीं है",
+    "valid": true
+  },
+  {
+    "text": "यात्रा की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा की योजना बन गई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा की योजना बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "यात्रा की स्थिति अपडेट हो गई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा पूर्ण करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा प्रमुख",
+    "valid": true
+  },
+  {
+    "text": "यात्रा प्रमुख के साथ चिकित्सा नोट साझा करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा प्रमुख चुनें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा भुगतान माफ़ करें",
     "valid": true
   },
   {
@@ -42180,7 +42708,19 @@
     "valid": true
   },
   {
+    "text": "यात्रा शुरू करें",
+    "valid": true
+  },
+  {
     "text": "यात्रा शुरू हुई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा संस्करण जोड़ें",
     "valid": true
   },
   {
@@ -42193,6 +42733,14 @@
   },
   {
     "text": "यात्रा सहमति दें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा सहमति वापस लें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा सहेजें",
     "valid": true
   },
   {
@@ -42405,6 +42953,10 @@
   },
   {
     "text": "रद्द करने का कारण: {reason}",
+    "valid": true
+  },
+  {
+    "text": "रद्द करने की पुष्टि करें",
     "valid": true
   },
   {
@@ -43208,6 +43760,10 @@
     "valid": true
   },
   {
+    "text": "वापसी का समय प्रस्थान समय के बाद होना चाहिए",
+    "valid": true
+  },
+  {
     "text": "वापसी की तिथि",
     "valid": true
   },
@@ -43225,6 +43781,10 @@
   },
   {
     "text": "वापसी योग्य नहीं",
+    "valid": true
+  },
+  {
+    "text": "वापसी समय",
     "valid": true
   },
   {
@@ -44836,6 +45396,10 @@
     "valid": true
   },
   {
+    "text": "संपादित करें और स्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "संपादित किया गया",
     "valid": true
   },
@@ -44873,6 +45437,14 @@
   },
   {
     "text": "संबंधित शिक्षार्थी",
+    "valid": true
+  },
+  {
+    "text": "संभव नहीं — पहले ही भुगतान हो चुका है, कुछ देय नहीं है या वॉलेट में पर्याप्त राशि नहीं है",
+    "valid": true
+  },
+  {
+    "text": "संभावना",
     "valid": true
   },
   {
@@ -44973,6 +45545,10 @@
   },
   {
     "text": "संस्करण मंज़ूर करें",
+    "valid": true
+  },
+  {
+    "text": "संस्करण सहेजें",
     "valid": true
   },
   {
@@ -46092,6 +46668,18 @@
     "valid": true
   },
   {
+    "text": "सहमति के लिए खोलें",
+    "valid": true
+  },
+  {
+    "text": "सहमति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "सहमति दर्ज हो गई",
+    "valid": true
+  },
+  {
     "text": "सहमति दें",
     "valid": true
   },
@@ -46101,6 +46689,14 @@
   },
   {
     "text": "सहमति रिकॉर्ड",
+    "valid": true
+  },
+  {
+    "text": "सहमति वापस ली गई",
+    "valid": true
+  },
+  {
+    "text": "सहमति वापस लें",
     "valid": true
   },
   {
@@ -47476,6 +48072,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकार करने से एक अस्वीकृत जोखिम मूल्यांकन बनता है। सहमति खोलने से पहले इसे यात्रा पर अलग से स्वीकृत करें।",
+    "valid": true
+  },
+  {
     "text": "स्वीकार करें",
     "valid": true
   },
@@ -47840,6 +48440,22 @@
     "valid": true
   },
   {
+    "text": "हाज़िरी दर्ज हो गई",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी बिंदु",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी बिंदु दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी लें",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी लेने के लिए कक्षा समूह और सत्र चुनें।",
     "valid": true
   },
@@ -47849,6 +48465,10 @@
   },
   {
     "text": "हाज़िरी शुरू हुई",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी सहेजें",
     "valid": true
   },
   {
@@ -49632,11 +50252,35 @@
     "valid": true
   },
   {
+    "text": "ஆபத்து",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்து மதிப்பீடு அங்கீகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்து மதிப்பீடு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஆபத்து மதிப்பீடுகள்",
     "valid": true
   },
   {
+    "text": "ஆபத்து மதிப்பீட்டைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்து மதிப்பீட்டைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "ஆபத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆபத்தை நீக்கு",
     "valid": true
   },
   {
@@ -51040,6 +51684,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையம் திரும்பியதும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையம் வந்ததும் அனுப்பப்படும்",
     "valid": true
   },
@@ -51349,6 +51997,14 @@
   },
   {
     "text": "இந்தப் பயணத்தின் நிறுத்தத்தில் மாணவர் ஏறியது, இறங்கியது அல்லது வராததைப் பதிவுசெய்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணத்தை ரத்துசெய்ய விரும்புகிறீர்களா? இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணப் பதிப்பிற்கான ஒப்புதலைத் திரும்பப் பெற விரும்புகிறீர்களா என்பதை உறுதிப்படுத்தவும்.",
     "valid": true
   },
   {
@@ -52197,6 +52853,10 @@
   },
   {
     "text": "இலக்குத் தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "இலக்கை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -53884,6 +54544,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்பது அங்கீகரிக்கப்படாத ஆபத்து மதிப்பீட்டை உருவாக்கும். ஒப்புதலைத் திறப்பதற்கு முன் பயணத்தில் அதைத் தனியாக அங்கீகரிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுகிறது…",
     "valid": true
   },
@@ -54100,7 +54764,19 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதலுக்குத் திற",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதலுக்குத் திறந்துள்ளது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதலைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதலைப் பதிவுசெய்",
     "valid": true
   },
   {
@@ -54124,11 +54800,19 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் கொடு",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் கோப்பில் உள்ளது",
     "valid": true
   },
   {
     "text": "ஒப்புதல் கோரிக்கை",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் திரும்பப் பெறப்பட்டது",
     "valid": true
   },
   {
@@ -54145,6 +54829,10 @@
   },
   {
     "text": "ஒப்புதல் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் பதிவுசெய்யப்பட்டது",
     "valid": true
   },
   {
@@ -54201,6 +54889,10 @@
   },
   {
     "text": "ஒரு கற்பவரின் திறந்த பட்டியல்களுக்கு பணம், காசோலை அல்லது வங்கிப் பரிமாற்ற ரசீதைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு கற்பவருக்கான கட்டணம் (சிறு அலகுகளில்)",
     "valid": true
   },
   {
@@ -54472,6 +55164,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு வரிசைக்கும் ஆபத்து மற்றும் கட்டுப்பாடுகளை நிரப்பவும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு வரியிலும் ஒரு தொகையை மட்டும் உள்ளிடவும். மொத்தப் பற்றும் மொத்த வரவும் சமமாக இருக்க வேண்டும்.",
     "valid": true
   },
@@ -54724,6 +55420,14 @@
     "valid": true
   },
   {
+    "text": "கட்டணக் குறிப்பு எண்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணக் குறிப்பு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "கட்டணங்களையும் செலுத்திய தொகைகளையும் நிர்வகி",
     "valid": true
   },
@@ -54757,6 +55461,14 @@
   },
   {
     "text": "கட்டணத்தில் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத்தை உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத்தைத் தள்ளுபடி செய்",
     "valid": true
   },
   {
@@ -54796,6 +55508,10 @@
     "valid": true
   },
   {
+    "text": "கட்டணம் தள்ளுபடி செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கட்டணம் தோல்வி",
     "valid": true
   },
@@ -54805,6 +55521,10 @@
   },
   {
     "text": "கட்டணம் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணம் பதிவுசெய்யப்பட்டது",
     "valid": true
   },
   {
@@ -54873,6 +55593,10 @@
   },
   {
     "text": "கட்டுப்பாடுகள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்பாட்டு நடவடிக்கைகள்",
     "valid": true
   },
   {
@@ -54997,6 +55721,10 @@
   },
   {
     "text": "கண்டறியப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கண்டுபிடிக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -55525,6 +56253,10 @@
   },
   {
     "text": "காட்ட மதிப்பெண் மாற்றங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்டப்படும் தொகை: {amount}",
     "valid": true
   },
   {
@@ -56268,6 +57000,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு கற்பவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு காப்பாளரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -56457,6 +57193,10 @@
   },
   {
     "text": "கூடுதல் நேரம்: {percent, number, percent}",
+    "valid": true
+  },
+  {
+    "text": "கூடுதல் பணியாளர்கள்",
     "valid": true
   },
   {
@@ -57256,6 +57996,10 @@
     "valid": true
   },
   {
+    "text": "சரியான தேதி மற்றும் நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான தேதியை உள்ளிடவும்",
     "valid": true
   },
@@ -57388,7 +58132,15 @@
     "valid": true
   },
   {
+    "text": "சாத்தியக்கூறு",
+    "valid": true
+  },
+  {
     "text": "சாத்தியமானது",
+    "valid": true
+  },
+  {
+    "text": "சாத்தியமில்லை — ஏற்கனவே செலுத்தப்பட்டது, செலுத்த எதுவும் இல்லை அல்லது பணப்பையில் போதுமான இருப்பு இல்லை",
     "valid": true
   },
   {
@@ -58032,6 +58784,10 @@
     "valid": true
   },
   {
+    "text": "செலுத்த வேண்டிய தொகை: {amount}",
+    "valid": true
+  },
+  {
     "text": "செலுத்த வேண்டிய நாள் {date}",
     "valid": true
   },
@@ -58061,6 +58817,10 @@
   },
   {
     "text": "செலுத்தியது",
+    "valid": true
+  },
+  {
+    "text": "செலுத்து",
     "valid": true
   },
   {
@@ -59008,6 +59768,10 @@
     "valid": true
   },
   {
+    "text": "தள்ளுபடியை உறுதிசெய்",
+    "valid": true
+  },
+  {
     "text": "தவணை {number}",
     "valid": true
   },
@@ -59529,6 +60293,10 @@
   },
   {
     "text": "திரும்பும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "திரும்பும் நேரம் புறப்படும் நேரத்திற்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -61120,6 +61888,10 @@
     "valid": true
   },
   {
+    "text": "நிறுத்த இடம்",
+    "valid": true
+  },
+  {
     "text": "நிறுத்த ஒதுக்கீடு சேர்க்கப்பட்டது",
     "valid": true
   },
@@ -61133,6 +61905,14 @@
   },
   {
     "text": "நிறுத்த ஒதுக்கீட்டை முடி",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்த செயல்பாடு",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்த நேரம்",
     "valid": true
   },
   {
@@ -62784,6 +63564,10 @@
     "valid": true
   },
   {
+    "text": "பதிப்பைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "பதிலளி",
     "valid": true
   },
@@ -63124,7 +63908,15 @@
     "valid": true
   },
   {
+    "text": "பயண ஒப்புதலைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
     "text": "பயண ஒப்புதல் கொடு",
+    "valid": true
+  },
+  {
+    "text": "பயண நிலை புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -63137,6 +63929,14 @@
   },
   {
     "text": "பயண விவரங்களைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "பயணக் கட்டணத்தைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
+    "text": "பயணக் கட்டணம் செலுத்து",
     "valid": true
   },
   {
@@ -63160,7 +63960,39 @@
     "valid": true
   },
   {
+    "text": "பயணத் தலைவருடன் மருத்துவக் குறிப்பைப் பகிர்",
+    "valid": true
+  },
+  {
+    "text": "பயணத் தலைவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பயணத் தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "பயணத் திட்ட நிறுத்தங்களை வரிசையாக நிரப்பவும்",
+    "valid": true
+  },
+  {
     "text": "பயணத் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தின் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தின் தலைப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தை உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தை நிறைவுசெய்",
     "valid": true
   },
   {
@@ -63172,11 +64004,39 @@
     "valid": true
   },
   {
+    "text": "பயணத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தைத் திட்டமிடு",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பதிப்பைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "பயணம்",
     "valid": true
   },
   {
+    "text": "பயணம் திட்டமிடப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பயணம் தொடங்கியது",
+    "valid": true
+  },
+  {
+    "text": "பயணம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -64316,6 +65176,18 @@
     "valid": true
   },
   {
+    "text": "புதிய பதிப்பிற்கான மாற்றச் சுருக்கத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "புதிய பதிப்பு",
+    "valid": true
+  },
+  {
+    "text": "புதிய பதிப்பு சேமிக்கப்பட்டது — பாதுகாவலர்களிடம் மீண்டும் ஒப்புதல் கேட்கப்படும்",
+    "valid": true
+  },
+  {
     "text": "புதிய பாடத் திட்டம்",
     "valid": true
   },
@@ -64373,6 +65245,10 @@
   },
   {
     "text": "புறக்கணிப்பு",
+    "valid": true
+  },
+  {
+    "text": "புறப்படும் நேரம்",
     "valid": true
   },
   {
@@ -65408,6 +66284,10 @@
     "valid": true
   },
   {
+    "text": "மற்றொரு ஆபத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "மற்றொரு கோரிக்கையுடன் மோதுகிறது அல்லது உங்கள் இருப்பை மீறுகிறது",
     "valid": true
   },
@@ -65637,6 +66517,10 @@
   },
   {
     "text": "மாற்றங்கள்: {summary}",
+    "valid": true
+  },
+  {
+    "text": "மாற்றச் சுருக்கம்",
     "valid": true
   },
   {
@@ -66281,6 +67165,10 @@
   },
   {
     "text": "முதலில் இந்தச் சாதனத்தைப் பதிவுசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் இந்தப் பதிப்பிற்கான ஆபத்து மதிப்பீட்டை அங்கீகரிக்கவும்",
     "valid": true
   },
   {
@@ -66936,6 +67824,10 @@
     "valid": true
   },
   {
+    "text": "ரத்துசெய்வதை உறுதிசெய்",
+    "valid": true
+  },
+  {
     "text": "ரத்துப் பதிவு",
     "valid": true
   },
@@ -67480,6 +68372,18 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பதிவு இடத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு இடம்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவு செய்",
     "valid": true
   },
@@ -67505,6 +68409,10 @@
   },
   {
     "text": "வருகைப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவைச் சேமி",
     "valid": true
   },
   {
@@ -67580,7 +68488,15 @@
     "valid": true
   },
   {
+    "text": "வரைவு ஏற்கப்பட்டது — பயணத்தில் புதிய ஆபத்து மதிப்பீட்டை அங்கீகரிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "வரைவு திருத்தப்பட்டு ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வரைவு திருத்தி ஏற்கப்பட்டது — பயணத்தில் புதிய ஆபத்து மதிப்பீட்டை அங்கீகரிக்கவும்",
     "valid": true
   },
   {

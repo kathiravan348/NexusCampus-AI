@@ -10,6 +10,7 @@ import { ApiRequestError, useRiskAssessments } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AddRiskAssessmentDialog, ApproveRiskAssessmentButton } from "./RiskDialogs";
 
 /** M66 risk assessments of an opened trip (NEX-529): requested only for managers and trip staff; 404 renders nothing. */
 const RISK_LEVEL_KEY: Readonly<Record<number, MessageKey>> = {
@@ -32,10 +33,12 @@ export function RiskAssessmentsSection({
   tripId,
   versionById,
   staffName,
+  onNotice,
 }: {
   readonly tripId: string;
   readonly versionById: ReadonlyMap<string, number>;
   readonly staffName: (id: string) => string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const risks = useRiskAssessments({ tripId });
@@ -46,7 +49,10 @@ export function RiskAssessmentsSection({
 
   return (
     <div className="space-y-2">
-      <h4 className="font-medium text-text-primary">{t("m66.risk.heading")}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-medium text-text-primary">{t("m66.risk.heading")}</h4>
+        <AddRiskAssessmentDialog tripId={tripId} onNotice={onNotice} />
+      </div>
       {!risks.data ? (
         <TimeQueryState query={risks} />
       ) : risks.data.items.length === 0 ? (
@@ -59,6 +65,7 @@ export function RiskAssessmentsSection({
               assessment={assessment}
               version={versionById.get(assessment.tripVersionId)}
               staffName={staffName}
+              onNotice={onNotice}
             />
           ))}
         </ul>
@@ -71,10 +78,12 @@ function RiskAssessmentCard({
   assessment,
   version,
   staffName,
+  onNotice,
 }: {
   readonly assessment: RiskAssessment;
   readonly version: number | undefined;
   readonly staffName: (id: string) => string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -83,21 +92,24 @@ function RiskAssessmentCard({
 
   return (
     <li className="min-w-0 space-y-2 rounded-md border border-border-default p-2.5">
-      <div className="flex flex-wrap items-center gap-2">
-        {version !== undefined && (
-          <Badge tone="neutral">{t("m66.trip.version", { version })}</Badge>
-        )}
-        <Badge tone={approved ? "success" : "warning"}>
-          {t(approved ? "m66.risk.approved" : "m66.risk.notApproved")}
-        </Badge>
-        {approved && (
-          <span className="text-text-secondary">
-            {t("m66.risk.approvedBy", {
-              name: staffName(assessment.approvedByStaffProfileId!),
-              time: formatDateTime(assessment.approvedAt!, { locale: safeLocale, timeZone }),
-            })}
-          </span>
-        )}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {version !== undefined && (
+            <Badge tone="neutral">{t("m66.trip.version", { version })}</Badge>
+          )}
+          <Badge tone={approved ? "success" : "warning"}>
+            {t(approved ? "m66.risk.approved" : "m66.risk.notApproved")}
+          </Badge>
+          {approved && (
+            <span className="text-text-secondary">
+              {t("m66.risk.approvedBy", {
+                name: staffName(assessment.approvedByStaffProfileId!),
+                time: formatDateTime(assessment.approvedAt!, { locale: safeLocale, timeZone }),
+              })}
+            </span>
+          )}
+        </div>
+        <ApproveRiskAssessmentButton assessment={assessment} onNotice={onNotice} />
       </div>
       <HazardList hazards={assessment.hazards} />
     </li>
