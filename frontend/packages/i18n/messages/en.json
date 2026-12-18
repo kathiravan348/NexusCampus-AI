@@ -25311,6 +25311,402 @@
     "message": "Manage safeguarding",
     "description": "Permission description: Open, view and act on safeguarding cases."
   },
+  "m62.action.saving": {
+    "message": "Saving…",
+    "description": "Button label while an M62 write is submitting"
+  },
+  "m62.action.offline": {
+    "message": "Needs a connection",
+    "description": "Message shown when an online-only M62 control is disabled offline"
+  },
+  "m62.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown on HTTP 409 conflict during an M62 write"
+  },
+  "m62.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown on HTTP 403 forbidden during an M62 write"
+  },
+  "m62.action.notFound": {
+    "message": "Record not found",
+    "description": "Error shown on HTTP 404 not found during an M62 write"
+  },
+  "m62.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Generic validation error on an M62 form"
+  },
+  "m62.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Fallback error when an M62 write fails unexpectedly"
+  },
+  "m62.offline.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Confirmation message when an L2 behaviour point write is queued offline"
+  },
+  "m62.point.ownHeading": {
+    "message": "Points you awarded",
+    "description": "Heading on the Points tab for staff who hold behaviour record without full read"
+  },
+  "m62.point.awardAction": {
+    "message": "Award points",
+    "description": "Button to open or submit the award behaviour points dialog"
+  },
+  "m62.point.awardTitle": {
+    "message": "Award behaviour points",
+    "description": "Title of the award behaviour points modal"
+  },
+  "m62.point.awardDescription": {
+    "message": "Record positive or negative behaviour points. Works offline.",
+    "description": "Description of the award behaviour points modal"
+  },
+  "m62.point.learnerLabel": {
+    "message": "Learner",
+    "description": "Field label for selecting a learner in M62 forms"
+  },
+  "m62.point.learnerPlaceholder": {
+    "message": "Select a learner",
+    "description": "Placeholder option for learner select in M62 forms"
+  },
+  "m62.point.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected"
+  },
+  "m62.point.kindLabel": {
+    "message": "Kind",
+    "description": "Field label for behaviour point kind"
+  },
+  "m62.point.categoryLabel": {
+    "message": "Category",
+    "description": "Field label for behaviour point category"
+  },
+  "m62.point.categoryRequired": {
+    "message": "Enter a category",
+    "description": "Validation error when behaviour point category is blank"
+  },
+  "m62.point.pointsLabel": {
+    "message": "Points (1–50)",
+    "description": "Field label for behaviour point magnitude (1 to 50)"
+  },
+  "m62.point.pointsInvalid": {
+    "message": "Enter a whole number from 1 to 50",
+    "description": "Validation error when points value is outside 1 to 50"
+  },
+  "m62.point.noteLabel": {
+    "message": "Note (optional)",
+    "description": "Field label for optional behaviour point note"
+  },
+  "m62.point.recorded": {
+    "message": "Points recorded",
+    "description": "Confirmation message when behaviour points are saved online"
+  },
+  "m62.incident.reportAction": {
+    "message": "Report incident",
+    "description": "Button to open or submit the report behaviour incident dialog"
+  },
+  "m62.incident.reportTitle": {
+    "message": "Report behaviour incident",
+    "description": "Title of the report behaviour incident modal"
+  },
+  "m62.incident.reportDescription": {
+    "message": "Record a behaviour incident. High-severity incidents need a guardian notice time.",
+    "description": "Description of the report behaviour incident modal"
+  },
+  "m62.incident.learnersLabel": {
+    "message": "Learners involved",
+    "description": "Fieldset legend for selecting 1 to 20 learners in a behaviour incident"
+  },
+  "m62.incident.learnersRequired": {
+    "message": "Select at least one learner",
+    "description": "Validation error when no learner is selected for an incident"
+  },
+  "m62.incident.occurredAtLabel": {
+    "message": "Occurred at",
+    "description": "Field label for incident occurrence date and time"
+  },
+  "m62.incident.occurredAtInvalid": {
+    "message": "Enter when the incident occurred",
+    "description": "Validation error when incident occurrence time is missing or invalid"
+  },
+  "m62.incident.placeLabel": {
+    "message": "Place",
+    "description": "Field label for incident location"
+  },
+  "m62.incident.placeRequired": {
+    "message": "Enter where it happened",
+    "description": "Validation error when incident place is blank"
+  },
+  "m62.incident.severityLabel": {
+    "message": "Severity",
+    "description": "Field label for incident severity"
+  },
+  "m62.incident.narrativeLabel": {
+    "message": "Narrative",
+    "description": "Field label for incident narrative"
+  },
+  "m62.incident.narrativeRequired": {
+    "message": "Enter what happened",
+    "description": "Validation error when incident narrative is blank"
+  },
+  "m62.incident.actionTakenLabel": {
+    "message": "Action taken (optional)",
+    "description": "Field label for optional action taken on a behaviour incident"
+  },
+  "m62.incident.guardianNotifiedLabel": {
+    "message": "Guardian notified at",
+    "description": "Field label for when the guardian was notified of the incident"
+  },
+  "m62.incident.guardianNoticeRequired": {
+    "message": "Enter when the guardian was notified",
+    "description": "Validation error when a high-severity incident lacks guardian notice time"
+  },
+  "m62.incident.reported": {
+    "message": "Incident reported",
+    "description": "Confirmation message when a behaviour incident is saved"
+  },
+  "m62.counselling.addAction": {
+    "message": "Add session",
+    "description": "Button to open or submit the add counselling session dialog"
+  },
+  "m62.counselling.addTitle": {
+    "message": "Add counselling session",
+    "description": "Title of the add counselling session modal"
+  },
+  "m62.counselling.addDescription": {
+    "message": "Record a counselling session. Notes stay restricted.",
+    "description": "Description of the add counselling session modal"
+  },
+  "m62.counselling.startsAtLabel": {
+    "message": "Starts at",
+    "description": "Field label for counselling session start date and time"
+  },
+  "m62.counselling.startsAtInvalid": {
+    "message": "Enter when the session started",
+    "description": "Validation error when counselling session start time is missing or invalid"
+  },
+  "m62.counselling.durationLabel": {
+    "message": "Duration (minutes)",
+    "description": "Field label for counselling session duration in minutes"
+  },
+  "m62.counselling.durationInvalid": {
+    "message": "Enter between 5 and 180 minutes",
+    "description": "Validation error when counselling session duration is outside 5–180 minutes"
+  },
+  "m62.counselling.modeLabel": {
+    "message": "Mode",
+    "description": "Field label for counselling session mode"
+  },
+  "m62.counselling.notesLabel": {
+    "message": "Notes (optional)",
+    "description": "Field label for counselling session notes"
+  },
+  "m62.counselling.followUpLabel": {
+    "message": "Follow-up date (optional)",
+    "description": "Field label for optional counselling follow-up date"
+  },
+  "m62.counselling.followUpInvalid": {
+    "message": "Enter a valid date",
+    "description": "Validation error when counselling follow-up date is invalid"
+  },
+  "m62.counselling.added": {
+    "message": "Session recorded",
+    "description": "Confirmation message when a counselling session is created"
+  },
+  "m62.counselling.editAction": {
+    "message": "Edit session",
+    "description": "Button to edit own counselling session notes or follow-up"
+  },
+  "m62.counselling.editTitle": {
+    "message": "Edit counselling session",
+    "description": "Title of the edit counselling session modal"
+  },
+  "m62.counselling.editDescription": {
+    "message": "Update your session notes or follow-up date.",
+    "description": "Description of the edit counselling session modal"
+  },
+  "m62.counselling.updated": {
+    "message": "Session updated",
+    "description": "Confirmation message when a counselling session is updated"
+  },
+  "m62.case.openAction": {
+    "message": "Open case",
+    "description": "Button to open or submit the open safeguarding case dialog"
+  },
+  "m62.case.openTitle": {
+    "message": "Open safeguarding case",
+    "description": "Title of the open safeguarding case modal"
+  },
+  "m62.case.openDescription": {
+    "message": "Open a new safeguarding case for a learner.",
+    "description": "Description of the open safeguarding case modal"
+  },
+  "m62.case.categoryLabel": {
+    "message": "Category",
+    "description": "Field label for safeguarding case category"
+  },
+  "m62.case.levelLabel": {
+    "message": "Level",
+    "description": "Field label for safeguarding case level"
+  },
+  "m62.case.statusLabel": {
+    "message": "Status",
+    "description": "Field label for safeguarding case status"
+  },
+  "m62.case.leadLabel": {
+    "message": "Case lead",
+    "description": "Field label for safeguarding case lead staff profile"
+  },
+  "m62.case.leadRequired": {
+    "message": "Choose a case lead",
+    "description": "Validation error when safeguarding case lead is invalid or missing"
+  },
+  "m62.case.externalRefLabel": {
+    "message": "Agency reference (last 4 characters, optional)",
+    "description": "Field label for optional last 4 characters of external agency reference"
+  },
+  "m62.case.externalRefInvalid": {
+    "message": "Enter exactly 4 letters or digits",
+    "description": "Validation error when agency reference last 4 is not 4 alphanumeric characters"
+  },
+  "m62.case.opened": {
+    "message": "Case opened",
+    "description": "Confirmation message when a safeguarding case is opened"
+  },
+  "m62.case.updateAction": {
+    "message": "Update case",
+    "description": "Button to open or submit the update safeguarding case dialog"
+  },
+  "m62.case.updateTitle": {
+    "message": "Update safeguarding case",
+    "description": "Title of the update safeguarding case modal"
+  },
+  "m62.case.updateDescription": {
+    "message": "Change level, status or lead. Closed cases cannot be edited.",
+    "description": "Description of the update safeguarding case modal"
+  },
+  "m62.case.updated": {
+    "message": "Case updated",
+    "description": "Confirmation message when a safeguarding case is updated"
+  },
+  "m62.chronology.addAction": {
+    "message": "Add chronology entry",
+    "description": "Button to open or submit the add safeguarding chronology entry dialog"
+  },
+  "m62.chronology.addTitle": {
+    "message": "Add chronology entry",
+    "description": "Title of the add safeguarding chronology entry modal"
+  },
+  "m62.chronology.addDescription": {
+    "message": "Append a dated entry to the case chronology.",
+    "description": "Description of the add safeguarding chronology entry modal"
+  },
+  "m62.chronology.kindLabel": {
+    "message": "Entry kind",
+    "description": "Field label for safeguarding chronology entry kind"
+  },
+  "m62.chronology.atLabel": {
+    "message": "Date and time",
+    "description": "Field label for safeguarding chronology entry date and time"
+  },
+  "m62.chronology.atInvalid": {
+    "message": "Enter a valid date and time not in the future",
+    "description": "Validation error when chronology entry timestamp is missing or in the future"
+  },
+  "m62.chronology.textLabel": {
+    "message": "Entry text",
+    "description": "Field label for safeguarding chronology entry text"
+  },
+  "m62.chronology.textRequired": {
+    "message": "Enter chronology text",
+    "description": "Validation error when chronology entry text is blank"
+  },
+  "m62.chronology.added": {
+    "message": "Chronology entry added",
+    "description": "Confirmation message when a safeguarding chronology entry is appended"
+  },
+  "m62.risk.actOnAction": {
+    "message": "Acted on",
+    "description": "Button to mark a pending AI risk signal as acted on"
+  },
+  "m62.risk.dismissAction": {
+    "message": "Dismiss",
+    "description": "Button to dismiss a pending AI risk signal"
+  },
+  "m62.risk.confirmActTitle": {
+    "message": "Mark signal as acted on",
+    "description": "Confirmation dialog title for marking a risk signal acted on"
+  },
+  "m62.risk.confirmDismissTitle": {
+    "message": "Dismiss risk signal",
+    "description": "Confirmation dialog title for dismissing a risk signal"
+  },
+  "m62.risk.confirmDecisionBody": {
+    "message": "This decision is recorded and cannot be undone.",
+    "description": "Confirmation dialog description for deciding a risk signal"
+  },
+  "m62.risk.decided": {
+    "message": "Decision recorded",
+    "description": "Confirmation message when a risk signal decision is saved"
+  },
+  "m62.risk.settingHeading": {
+    "message": "AI risk signals setting",
+    "description": "Heading for the tenant AI risk signal switch panel"
+  },
+  "m62.risk.settingOn": {
+    "message": "Risk signals are on",
+    "description": "Status text when tenant AI risk signals are enabled"
+  },
+  "m62.risk.settingOff": {
+    "message": "Risk signals are off",
+    "description": "Status text when tenant AI risk signals are disabled"
+  },
+  "m62.risk.settingChanged": {
+    "message": "Changed by {changer} on {time}",
+    "description": "Shows who last changed the risk signal setting and when"
+  },
+  "m62.risk.settingPia": {
+    "message": "PIA file: {fileId}",
+    "description": "Shows the opaque privacy impact assessment file ID on the risk signal setting"
+  },
+  "m62.risk.switchOnAction": {
+    "message": "Switch on",
+    "description": "Button to switch AI risk signals on"
+  },
+  "m62.risk.switchOffAction": {
+    "message": "Switch off",
+    "description": "Button to switch AI risk signals off"
+  },
+  "m62.risk.switchOnTitle": {
+    "message": "Switch on AI risk signals",
+    "description": "Modal title when enabling AI risk signals"
+  },
+  "m62.risk.switchOnDescription": {
+    "message": "Enter the privacy impact assessment file ID before enabling risk signals.",
+    "description": "Modal description when enabling AI risk signals"
+  },
+  "m62.risk.piaFileIdLabel": {
+    "message": "PIA file ID",
+    "description": "Field label for the privacy impact assessment file ID"
+  },
+  "m62.risk.piaFileIdRequired": {
+    "message": "Enter a valid PIA file ID",
+    "description": "Validation error when PIA file ID is missing or invalid"
+  },
+  "m62.risk.switchOffTitle": {
+    "message": "Switch off AI risk signals",
+    "description": "Modal title when disabling AI risk signals"
+  },
+  "m62.risk.switchOffDescription": {
+    "message": "Risk signals will be hidden until switched back on. Existing records are kept.",
+    "description": "Modal description when disabling AI risk signals"
+  },
+  "m62.risk.settingUpdated": {
+    "message": "Risk signal setting updated",
+    "description": "Confirmation message when the tenant risk signal setting is changed"
+  },
+  "m62.staff.unknown": {
+    "message": "Staff",
+    "description": "Fallback label for a staff profile when its name is unavailable"
+  },
   "m64.permission.eventsRead": {
     "message": "View events",
     "description": "Permission description: View events, clubs and house points."

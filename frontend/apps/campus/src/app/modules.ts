@@ -88,8 +88,8 @@ export interface ModuleEntry {
   readonly icon: LucideIcon;
   /** Permission that grants access. With no audience, `null` permits every user. */
   readonly permission: string | null;
-  /** Also grants access when the signed-in user holds this permission. */
-  readonly alsoPermission?: string;
+  /** Also grants access when the signed-in user holds any listed permission. */
+  readonly alsoPermissions?: readonly string[];
   /**
    * Also grants access for an active profile of a listed kind in the current tenant.
    * notStaff and notGuardian exclude profiles of any status there. notLeader excludes
@@ -759,7 +759,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m53.nav.summary",
     icon: BedDouble,
     permission: "m53.hostel.read",
-    alsoPermission: "m53.outpass.request",
+    alsoPermissions: ["m53.outpass.request"],
     offlineLevel: "L2",
     load: () => import("../modules/m53/HostelPage"),
   },
@@ -810,7 +810,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m61.nav.summary",
     icon: HeartPulse,
     permission: "m61.health.read",
-    alsoPermission: "m61.medication.administer",
+    alsoPermissions: ["m61.medication.administer"],
     offlineLevel: "L2",
     aiBlocked: true,
     load: () => import("../modules/m61/HealthCentrePage"),
@@ -822,6 +822,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m62.nav.summary",
     icon: HandHeart,
     permission: "m62.behaviour.read",
+    alsoPermissions: ["m62.behaviour.record", "m62.counselling.manage", "m62.safeguarding.manage"],
     offlineLevel: "L2",
     aiBlocked: true,
     load: () => import("../modules/m62/WellbeingPage"),

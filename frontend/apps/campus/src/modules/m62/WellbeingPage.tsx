@@ -29,26 +29,37 @@ export function WellbeingPage() {
 
   const { permissions } = me.data;
   const behaviourRead = permissions.includes("m62.behaviour.read");
-  const counsellingRead = permissions.includes("m62.counselling.manage");
-  const safeguardingRead = permissions.includes("m62.safeguarding.manage");
-  if (!behaviourRead && !counsellingRead && !safeguardingRead) return <Forbidden />;
+  const behaviourRecord = permissions.includes("m62.behaviour.record");
+  const counsellingManage = permissions.includes("m62.counselling.manage");
+  const safeguardingManage = permissions.includes("m62.safeguarding.manage");
+  if (!behaviourRead && !behaviourRecord && !counsellingManage && !safeguardingManage) {
+    return <Forbidden />;
+  }
 
   const canReadLearners = permissions.includes("m13.learner.read");
   const items = [];
-  if (behaviourRead) {
-    items.push(
-      { value: "points", label: t("m62.tab.points"), content: <PointsTab /> },
-      { value: "incidents", label: t("m62.tab.incidents"), content: <IncidentsTab /> },
-    );
+  if (behaviourRead || behaviourRecord) {
+    items.push({
+      value: "points",
+      label: t("m62.tab.points"),
+      content: <PointsTab ownOnly={!behaviourRead} />,
+    });
   }
-  if (counsellingRead) {
+  if (behaviourRead) {
+    items.push({
+      value: "incidents",
+      label: t("m62.tab.incidents"),
+      content: <IncidentsTab />,
+    });
+  }
+  if (counsellingManage) {
     items.push({
       value: "counselling",
       label: t("m62.tab.counselling"),
       content: <CounsellingTab />,
     });
   }
-  if (safeguardingRead) {
+  if (safeguardingManage) {
     items.push(
       { value: "safeguarding", label: t("m62.tab.safeguarding"), content: <SafeguardingTab /> },
       { value: "risk-signals", label: t("m62.tab.riskSignals"), content: <RiskSignalsTab /> },

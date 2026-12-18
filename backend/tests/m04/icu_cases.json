@@ -316,6 +316,10 @@
     "valid": true
   },
   {
+    "text": "1 से 50 तक की पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 से 500 वर्णों का नोट लिखें।",
     "valid": true
   },
@@ -361,6 +365,10 @@
   },
   {
     "text": "1 முதல் 40 எழுத்துகள் கொண்ட அறிக்கைக் காலத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 50 வரையிலான முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -445,6 +453,14 @@
   },
   {
     "text": "4000 எழுத்துகள் வரை பதில் எழுதவும்.",
+    "valid": true
+  },
+  {
+    "text": "5 से 180 मिनट के बीच दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "5 முதல் 180 நிமிடங்களுக்குள் உள்ளிடவும்",
     "valid": true
   },
   {
@@ -596,6 +612,10 @@
     "valid": true
   },
   {
+    "text": "AI risk signals setting",
+    "valid": true
+  },
+  {
     "text": "AI settings",
     "valid": true
   },
@@ -689,6 +709,18 @@
   },
   {
     "text": "AI चालू या बंद करें और तय करें कि Assist क्या उपयोग कर सकता है।",
+    "valid": true
+  },
+  {
+    "text": "AI जोखिम संकेत चालू करें",
+    "valid": true
+  },
+  {
+    "text": "AI जोखिम संकेत बंद करें",
+    "valid": true
+  },
+  {
+    "text": "AI जोखिम संकेत सेटिंग",
     "valid": true
   },
   {
@@ -869,6 +901,18 @@
   },
   {
     "text": "AI ஆலோசனை",
+    "valid": true
+  },
+  {
+    "text": "AI இடர் சிக்னல் அமைப்பு",
+    "valid": true
+  },
+  {
+    "text": "AI இடர் சிக்னல்களை அணை",
+    "valid": true
+  },
+  {
+    "text": "AI இடர் சிக்னல்களை இயக்கு",
     "valid": true
   },
   {
@@ -1300,6 +1344,10 @@
     "valid": true
   },
   {
+    "text": "Action taken (optional)",
+    "valid": true
+  },
+  {
     "text": "Action taken: {action}",
     "valid": true
   },
@@ -1412,11 +1460,19 @@
     "valid": true
   },
   {
+    "text": "Add chronology entry",
+    "valid": true
+  },
+  {
     "text": "Add class group",
     "valid": true
   },
   {
     "text": "Add comment",
+    "valid": true
+  },
+  {
+    "text": "Add counselling session",
     "valid": true
   },
   {
@@ -1477,6 +1533,10 @@
   },
   {
     "text": "Add section",
+    "valid": true
+  },
+  {
+    "text": "Add session",
     "valid": true
   },
   {
@@ -1577,6 +1637,10 @@
   },
   {
     "text": "Age eligibility",
+    "valid": true
+  },
+  {
+    "text": "Agency reference (last 4 characters, optional)",
     "valid": true
   },
   {
@@ -1957,6 +2021,10 @@
   },
   {
     "text": "App",
+    "valid": true
+  },
+  {
+    "text": "Append a dated entry to the case chronology.",
     "valid": true
   },
   {
@@ -2584,6 +2652,10 @@
     "valid": true
   },
   {
+    "text": "Award behaviour points",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -2593,6 +2665,10 @@
   },
   {
     "text": "Award house points",
+    "valid": true
+  },
+  {
+    "text": "Award points",
     "valid": true
   },
   {
@@ -3328,6 +3404,18 @@
     "valid": true
   },
   {
+    "text": "Case lead",
+    "valid": true
+  },
+  {
+    "text": "Case opened",
+    "valid": true
+  },
+  {
+    "text": "Case updated",
+    "valid": true
+  },
+  {
     "text": "Cash",
     "valid": true
   },
@@ -3388,11 +3476,19 @@
     "valid": true
   },
   {
+    "text": "Change level, status or lead. Closed cases cannot be edited.",
+    "valid": true
+  },
+  {
     "text": "Change status",
     "valid": true
   },
   {
     "text": "Changed by staff",
+    "valid": true
+  },
+  {
+    "text": "Changed by {changer} on {time}",
     "valid": true
   },
   {
@@ -3637,6 +3733,10 @@
   },
   {
     "text": "Choose a campus.",
+    "valid": true
+  },
+  {
+    "text": "Choose a case lead",
     "valid": true
   },
   {
@@ -3977,6 +4077,10 @@
   },
   {
     "text": "Chronology",
+    "valid": true
+  },
+  {
+    "text": "Chronology entry added",
     "valid": true
   },
   {
@@ -5164,6 +5268,10 @@
     "valid": true
   },
   {
+    "text": "Date and time",
+    "valid": true
+  },
+  {
     "text": "Date of birth",
     "valid": true
   },
@@ -5285,6 +5393,10 @@
   },
   {
     "text": "Decision pending",
+    "valid": true
+  },
+  {
+    "text": "Decision recorded",
     "valid": true
   },
   {
@@ -5608,6 +5720,10 @@
     "valid": true
   },
   {
+    "text": "Dismiss risk signal",
+    "valid": true
+  },
+  {
     "text": "Dismissed",
     "valid": true
   },
@@ -5892,6 +6008,10 @@
     "valid": true
   },
   {
+    "text": "Duration (minutes)",
+    "valid": true
+  },
+  {
     "text": "Duration in seconds: {seconds, number}",
     "valid": true
   },
@@ -5984,6 +6104,10 @@
     "valid": true
   },
   {
+    "text": "Edit counselling session",
+    "valid": true
+  },
+  {
     "text": "Edit custom role",
     "valid": true
   },
@@ -6005,6 +6129,10 @@
   },
   {
     "text": "Edit section",
+    "valid": true
+  },
+  {
+    "text": "Edit session",
     "valid": true
   },
   {
@@ -6292,6 +6420,10 @@
     "valid": true
   },
   {
+    "text": "Enter a category",
+    "valid": true
+  },
+  {
     "text": "Enter a departure time on or after arrival",
     "valid": true
   },
@@ -6452,6 +6584,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid PIA file ID",
+    "valid": true
+  },
+  {
     "text": "Enter a valid arrival time",
     "valid": true
   },
@@ -6465,6 +6601,10 @@
   },
   {
     "text": "Enter a valid date (YYYY-MM-DD).",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid date and time not in the future",
     "valid": true
   },
   {
@@ -6544,6 +6684,10 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from 1 to 50",
+    "valid": true
+  },
+  {
     "text": "Enter an authority reference of at most 100 characters.",
     "valid": true
   },
@@ -6580,11 +6724,23 @@
     "valid": true
   },
   {
+    "text": "Enter between 5 and 180 minutes",
+    "valid": true
+  },
+  {
+    "text": "Enter chronology text",
+    "valid": true
+  },
+  {
     "text": "Enter conditions of 1 to 1,000 characters.",
     "valid": true
   },
   {
     "text": "Enter custom wording for this language…",
+    "valid": true
+  },
+  {
+    "text": "Enter exactly 4 letters or digits",
     "valid": true
   },
   {
@@ -6644,6 +6800,10 @@
     "valid": true
   },
   {
+    "text": "Enter the privacy impact assessment file ID before enabling risk signals.",
+    "valid": true
+  },
+  {
     "text": "Enter the purpose of the visit.",
     "valid": true
   },
@@ -6677,6 +6837,14 @@
   },
   {
     "text": "Enter when the guardian was notified",
+    "valid": true
+  },
+  {
+    "text": "Enter when the incident occurred",
+    "valid": true
+  },
+  {
+    "text": "Enter when the session started",
     "valid": true
   },
   {
@@ -7353,6 +7521,10 @@
   },
   {
     "text": "Follow-up date",
+    "valid": true
+  },
+  {
+    "text": "Follow-up date (optional)",
     "valid": true
   },
   {
@@ -8976,6 +9148,10 @@
     "valid": true
   },
   {
+    "text": "Learners involved",
+    "valid": true
+  },
+  {
     "text": "Learning package",
     "valid": true
   },
@@ -9161,6 +9337,10 @@
   },
   {
     "text": "Letters, numbers, dots, hyphens or underscores (up to 32 characters).",
+    "valid": true
+  },
+  {
+    "text": "Level",
     "valid": true
   },
   {
@@ -9756,6 +9936,10 @@
     "valid": true
   },
   {
+    "text": "Mark signal as acted on",
+    "valid": true
+  },
+  {
     "text": "Mark status",
     "valid": true
   },
@@ -10341,6 +10525,10 @@
   },
   {
     "text": "Nappy: {state}",
+    "valid": true
+  },
+  {
+    "text": "Narrative",
     "valid": true
   },
   {
@@ -11952,6 +12140,10 @@
     "valid": true
   },
   {
+    "text": "Notes (optional)",
+    "valid": true
+  },
+  {
     "text": "Nothing borrowed, reserved or suggested yet.",
     "valid": true
   },
@@ -12296,6 +12488,10 @@
     "valid": true
   },
   {
+    "text": "Open a new safeguarding case for a learner.",
+    "valid": true
+  },
+  {
     "text": "Open a report card to see subject grades and remarks.",
     "valid": true
   },
@@ -12313,6 +12509,10 @@
   },
   {
     "text": "Open capacity",
+    "valid": true
+  },
+  {
+    "text": "Open case",
     "valid": true
   },
   {
@@ -12353,6 +12553,10 @@
   },
   {
     "text": "Open plan",
+    "valid": true
+  },
+  {
+    "text": "Open safeguarding case",
     "valid": true
   },
   {
@@ -12645,6 +12849,30 @@
   },
   {
     "text": "PDPA (சிங்கப்பூர்)",
+    "valid": true
+  },
+  {
+    "text": "PIA file ID",
+    "valid": true
+  },
+  {
+    "text": "PIA file: {fileId}",
+    "valid": true
+  },
+  {
+    "text": "PIA फ़ाइल ID",
+    "valid": true
+  },
+  {
+    "text": "PIA फ़ाइल: {fileId}",
+    "valid": true
+  },
+  {
+    "text": "PIA கோப்பு ID",
+    "valid": true
+  },
+  {
+    "text": "PIA கோப்பு: {fileId}",
     "valid": true
   },
   {
@@ -13193,6 +13421,18 @@
   },
   {
     "text": "Points",
+    "valid": true
+  },
+  {
+    "text": "Points (1–50)",
+    "valid": true
+  },
+  {
+    "text": "Points recorded",
+    "valid": true
+  },
+  {
+    "text": "Points you awarded",
     "valid": true
   },
   {
@@ -14036,7 +14276,15 @@
     "valid": true
   },
   {
+    "text": "Record a behaviour incident. High-severity incidents need a guardian notice time.",
+    "valid": true
+  },
+  {
     "text": "Record a cash, cheque or bank-transfer receipt against open invoices for one learner.",
+    "valid": true
+  },
+  {
+    "text": "Record a counselling session. Notes stay restricted.",
     "valid": true
   },
   {
@@ -14169,6 +14417,10 @@
   },
   {
     "text": "Record payment",
+    "valid": true
+  },
+  {
+    "text": "Record positive or negative behaviour points. Works offline.",
     "valid": true
   },
   {
@@ -14597,6 +14849,10 @@
   },
   {
     "text": "Report a problem",
+    "valid": true
+  },
+  {
+    "text": "Report behaviour incident",
     "valid": true
   },
   {
@@ -15184,7 +15440,23 @@
     "valid": true
   },
   {
+    "text": "Risk signal setting updated",
+    "valid": true
+  },
+  {
     "text": "Risk signals",
+    "valid": true
+  },
+  {
+    "text": "Risk signals are off",
+    "valid": true
+  },
+  {
+    "text": "Risk signals are on",
+    "valid": true
+  },
+  {
+    "text": "Risk signals will be hidden until switched back on. Existing records are kept.",
     "valid": true
   },
   {
@@ -15844,6 +16116,10 @@
     "valid": true
   },
   {
+    "text": "Select at least one learner",
+    "valid": true
+  },
+  {
     "text": "Select at least one open invoice.",
     "valid": true
   },
@@ -16072,11 +16348,19 @@
     "valid": true
   },
   {
+    "text": "Session recorded",
+    "valid": true
+  },
+  {
     "text": "Session summary",
     "valid": true
   },
   {
     "text": "Session title",
+    "valid": true
+  },
+  {
+    "text": "Session updated",
     "valid": true
   },
   {
@@ -16648,6 +16932,10 @@
     "valid": true
   },
   {
+    "text": "Starts at",
+    "valid": true
+  },
+  {
     "text": "Starts on",
     "valid": true
   },
@@ -17064,7 +17352,15 @@
     "valid": true
   },
   {
+    "text": "Switch off AI risk signals",
+    "valid": true
+  },
+  {
     "text": "Switch on",
+    "valid": true
+  },
+  {
+    "text": "Switch on AI risk signals",
     "valid": true
   },
   {
@@ -17773,6 +18069,10 @@
   },
   {
     "text": "This decision does not raise a requisition.",
+    "valid": true
+  },
+  {
+    "text": "This decision is recorded and cannot be undone.",
     "valid": true
   },
   {
@@ -18576,7 +18876,15 @@
     "valid": true
   },
   {
+    "text": "Update case",
+    "valid": true
+  },
+  {
     "text": "Update on-brand ({onBrand}) and brand-primary-text ({brandText}) so buttons and links pass contrast checks.",
+    "valid": true
+  },
+  {
+    "text": "Update safeguarding case",
     "valid": true
   },
   {
@@ -18585,6 +18893,10 @@
   },
   {
     "text": "Update the text for this criterion.",
+    "valid": true
+  },
+  {
+    "text": "Update your session notes or follow-up date.",
     "valid": true
   },
   {
@@ -20365,6 +20677,10 @@
   },
   {
     "text": "{cap} இல் {used}",
+    "valid": true
+  },
+  {
+    "text": "{changer} द्वारा {time} को बदला गया",
     "valid": true
   },
   {
@@ -22604,6 +22920,10 @@
     "valid": true
   },
   {
+    "text": "{time} அன்று {changer} மாற்றினார்",
+    "valid": true
+  },
+  {
     "text": "{time} அன்று சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -22808,6 +23128,10 @@
     "valid": true
   },
   {
+    "text": "अंक (1–50)",
+    "valid": true
+  },
+  {
     "text": "अंक {max} में से {score}",
     "valid": true
   },
@@ -22837,6 +23161,14 @@
   },
   {
     "text": "अंक दर्ज करने या देखने के लिए कक्षा समूह और मूल्यांकन चुनें।",
+    "valid": true
+  },
+  {
+    "text": "अंक दर्ज हो गए",
+    "valid": true
+  },
+  {
+    "text": "अंक दें",
     "valid": true
   },
   {
@@ -23628,6 +23960,10 @@
     "valid": true
   },
   {
+    "text": "अपने सत्र के नोट्स या फ़ॉलो-अप तिथि अपडेट करें।",
+    "valid": true
+  },
+  {
     "text": "अपलोड करें",
     "valid": true
   },
@@ -24309,6 +24645,10 @@
   },
   {
     "text": "अवधि",
+    "valid": true
+  },
+  {
+    "text": "अवधि (मिनट)",
     "valid": true
   },
   {
@@ -25017,6 +25357,10 @@
   },
   {
     "text": "आपके देखने योग्य कोई सर्वेक्षण नहीं।",
+    "valid": true
+  },
+  {
+    "text": "आपके द्वारा दिए गए अंक",
     "valid": true
   },
   {
@@ -26676,6 +27020,10 @@
     "valid": true
   },
   {
+    "text": "एक शिक्षार्थी चुनें",
+    "valid": true
+  },
+  {
     "text": "एक संस्थान और एक भूमिका चुनें। यह प्रोटोटाइप काल्पनिक डेमो डेटा का उपयोग करता है और इसमें पासवर्ड नहीं चाहिए।",
     "valid": true
   },
@@ -26709,6 +27057,10 @@
   },
   {
     "text": "एज सर्वर",
+    "valid": true
+  },
+  {
+    "text": "एजेंसी संदर्भ (अंतिम 4 अक्षर, वैकल्पिक)",
     "valid": true
   },
   {
@@ -27236,6 +27588,10 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक शिक्षार्थी चुनें",
+    "valid": true
+  },
+  {
     "text": "कमज़ोर",
     "valid": true
   },
@@ -27676,6 +28032,18 @@
     "valid": true
   },
   {
+    "text": "कालक्रम पाठ दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कालक्रम प्रविष्टि जुड़ गई",
+    "valid": true
+  },
+  {
+    "text": "कालक्रम प्रविष्टि जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कालांश",
     "valid": true
   },
@@ -27777,6 +28145,10 @@
   },
   {
     "text": "किसे सौंपें",
+    "valid": true
+  },
+  {
+    "text": "की गई कार्रवाई (वैकल्पिक)",
     "valid": true
   },
   {
@@ -29220,7 +29592,15 @@
     "valid": true
   },
   {
+    "text": "घटना का विवरण दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "घटना का समय",
+    "valid": true
+  },
+  {
+    "text": "घटना का समय दर्ज करें",
     "valid": true
   },
   {
@@ -29233,6 +29613,10 @@
   },
   {
     "text": "घटना दर्ज की गई",
+    "valid": true
+  },
+  {
+    "text": "घटना दर्ज हो गई",
     "valid": true
   },
   {
@@ -29968,6 +30352,26 @@
     "valid": true
   },
   {
+    "text": "जोखिम संकेत ख़ारिज करें",
+    "valid": true
+  },
+  {
+    "text": "जोखिम संकेत चालू करने से पहले गोपनीयता प्रभाव आकलन फ़ाइल ID दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "जोखिम संकेत चालू हैं",
+    "valid": true
+  },
+  {
+    "text": "जोखिम संकेत बंद हैं",
+    "valid": true
+  },
+  {
+    "text": "जोखिम संकेत सेटिंग अपडेट हो गई",
+    "valid": true
+  },
+  {
     "text": "जोखिम स्तर",
     "valid": true
   },
@@ -30233,6 +30637,10 @@
   },
   {
     "text": "ट्रैकर: {provider}",
+    "valid": true
+  },
+  {
+    "text": "ठीक 4 अक्षर या अंक दर्ज करें",
     "valid": true
   },
   {
@@ -30900,6 +31308,10 @@
     "valid": true
   },
   {
+    "text": "दिनांक और समय",
+    "valid": true
+  },
+  {
     "text": "दिया गया",
     "valid": true
   },
@@ -31436,6 +31848,10 @@
     "valid": true
   },
   {
+    "text": "निर्णय दर्ज हो गया",
+    "valid": true
+  },
+  {
     "text": "निर्णय बदलें",
     "valid": true
   },
@@ -31609,6 +32025,10 @@
   },
   {
     "text": "नोटिस अवधि में",
+    "valid": true
+  },
+  {
+    "text": "नोट्स (वैकल्पिक)",
     "valid": true
   },
   {
@@ -31789,6 +32209,18 @@
   },
   {
     "text": "परामर्श प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "परामर्श सत्र जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "परामर्श सत्र दर्ज करें। नोट्स प्रतिबंधित रहते हैं।",
+    "valid": true
+  },
+  {
+    "text": "परामर्श सत्र संपादित करें",
     "valid": true
   },
   {
@@ -32248,6 +32680,10 @@
     "valid": true
   },
   {
+    "text": "पहले ही बदल गया — रीफ़्रेश करें",
+    "valid": true
+  },
+  {
     "text": "पहले ही बदल चुका है — रीफ़्रेश करें",
     "valid": true
   },
@@ -32613,6 +33049,10 @@
   },
   {
     "text": "पुनः गणना करें",
+    "valid": true
+  },
+  {
+    "text": "पुनः चालू करने तक जोखिम संकेत छिपे रहेंगे। मौजूदा रिकॉर्ड सुरक्षित रहेंगे।",
     "valid": true
   },
   {
@@ -33512,6 +33952,10 @@
     "valid": true
   },
   {
+    "text": "प्रविष्टि पाठ",
+    "valid": true
+  },
+  {
     "text": "प्रविष्टि प्रकार",
     "valid": true
   },
@@ -34125,6 +34569,10 @@
   },
   {
     "text": "फ़ॉर्म, फ़ील्ड और कार्यप्रवाह प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "फ़ॉलो-अप तिथि (वैकल्पिक)",
     "valid": true
   },
   {
@@ -34828,6 +35276,10 @@
     "valid": true
   },
   {
+    "text": "भविष्य से पहले की मान्य तिथि और समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "भाग लेने वालों की संख्या उपलब्ध नहीं है",
     "valid": true
   },
@@ -35244,6 +35696,10 @@
     "valid": true
   },
   {
+    "text": "माध्यम",
+    "valid": true
+  },
+  {
     "text": "मान अनुपलब्ध है",
     "valid": true
   },
@@ -35317,6 +35773,10 @@
   },
   {
     "text": "मान्य HTTPS लिंक दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य PIA फ़ाइल ID दर्ज करें",
     "valid": true
   },
   {
@@ -35409,6 +35869,34 @@
   },
   {
     "text": "माफ़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "मामला अपडेट करें",
+    "valid": true
+  },
+  {
+    "text": "मामला अपडेट हो गया",
+    "valid": true
+  },
+  {
+    "text": "मामला खुल गया",
+    "valid": true
+  },
+  {
+    "text": "मामला खोलें",
+    "valid": true
+  },
+  {
+    "text": "मामला प्रमुख",
+    "valid": true
+  },
+  {
+    "text": "मामला प्रमुख चुनें",
+    "valid": true
+  },
+  {
+    "text": "मामले के कालक्रम में दिनांकित प्रविष्टि जोड़ें।",
     "valid": true
   },
   {
@@ -35989,6 +36477,10 @@
   },
   {
     "text": "यह निगरानी सत्र आपके संस्थान में नहीं है या आपको इसे देखने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह निर्णय दर्ज किया जाता है और पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -37700,6 +38192,18 @@
     "valid": true
   },
   {
+    "text": "व्यवहार अंक दें",
+    "valid": true
+  },
+  {
+    "text": "व्यवहार घटना दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "व्यवहार घटना दर्ज करें। उच्च गंभीरता वाली घटनाओं के लिए अभिभावक सूचना समय आवश्यक है।",
+    "valid": true
+  },
+  {
     "text": "व्यवहार दर्ज करें",
     "valid": true
   },
@@ -37937,6 +38441,10 @@
   },
   {
     "text": "शिक्षार्थी की बुकिंग हो गई।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी के लिए नया सुरक्षा मामला खोलें।",
     "valid": true
   },
   {
@@ -38276,11 +38784,19 @@
     "valid": true
   },
   {
+    "text": "श्रेणी दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "संकट लॉग",
     "valid": true
   },
   {
     "text": "संकट लॉग प्रविष्टि जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "संकेत को कार्रवाई की गई के रूप में चिह्नित करें",
     "valid": true
   },
   {
@@ -38524,6 +39040,10 @@
     "valid": true
   },
   {
+    "text": "संबंधित शिक्षार्थी",
+    "valid": true
+  },
+  {
     "text": "संयुक्त राज्य (US)",
     "valid": true
   },
@@ -38744,6 +39264,10 @@
     "valid": true
   },
   {
+    "text": "सकारात्मक या नकारात्मक व्यवहार अंक दर्ज करें। ऑफ़लाइन भी काम करता है।",
+    "valid": true
+  },
+  {
     "text": "सक्रिय",
     "valid": true
   },
@@ -38828,6 +39352,14 @@
     "valid": true
   },
   {
+    "text": "सत्र अपडेट हो गया",
+    "valid": true
+  },
+  {
+    "text": "सत्र का प्रारंभ समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "सत्र का शीर्षक",
     "valid": true
   },
@@ -38848,6 +39380,14 @@
     "valid": true
   },
   {
+    "text": "सत्र जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "सत्र दर्ज हो गया",
+    "valid": true
+  },
+  {
     "text": "सत्र दिखाएँ",
     "valid": true
   },
@@ -38865,6 +39405,10 @@
   },
   {
     "text": "सत्र पैक",
+    "valid": true
+  },
+  {
+    "text": "सत्र संपादित करें",
     "valid": true
   },
   {
@@ -39688,6 +40232,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा नहीं जा सका — पुनः प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "सहेजा नहीं जा सका — फिर से प्रयास करें",
     "valid": true
   },
@@ -40136,6 +40684,14 @@
     "valid": true
   },
   {
+    "text": "सुरक्षा मामला अपडेट करें",
+    "valid": true
+  },
+  {
+    "text": "सुरक्षा मामला खोलें",
+    "valid": true
+  },
+  {
     "text": "सुरक्षा मामले प्रबंधित करें",
     "valid": true
   },
@@ -40497,6 +41053,10 @@
   },
   {
     "text": "स्तर परीक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "स्तर, स्थिति या प्रमुख बदलें। बंद मामले संपादित नहीं किए जा सकते।",
     "valid": true
   },
   {
@@ -41420,6 +41980,10 @@
     "valid": true
   },
   {
+    "text": "அணை",
+    "valid": true
+  },
+  {
     "text": "அணைக்கப்பட்டால் Assist மறைக்கப்படும்; ஒவ்வொரு திரையும் வழக்கம்போல் இயங்கும்.",
     "valid": true
   },
@@ -41780,7 +42344,23 @@
     "valid": true
   },
   {
+    "text": "அமர்வு சேர்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு தொடங்கிய நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "அமர்வு நடைபெறுகிறது",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -41833,6 +42413,10 @@
   },
   {
     "text": "அமர்வைத் திட்டமிடுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைத் திருத்து",
     "valid": true
   },
   {
@@ -42776,6 +43360,18 @@
     "valid": true
   },
   {
+    "text": "ஆலோசனை அமர்வு சேர்",
+    "valid": true
+  },
+  {
+    "text": "ஆலோசனை அமர்வைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "ஆலோசனை அமர்வைப் பதிவுசெய். குறிப்புகள் கட்டுப்படுத்தப்பட்டவை.",
+    "valid": true
+  },
+  {
     "text": "ஆலோசனைப் பரிந்துரை",
     "valid": true
   },
@@ -42900,7 +43496,27 @@
     "valid": true
   },
   {
+    "text": "இடர் சிக்னலைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல் அமைப்பு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல்களை இயக்கும் முன் தனியுரிமை தாக்க மதிப்பீட்டு கோப்பு ID-ஐ உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "இடர் சிக்னல்கள்",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல்கள் அணைக்கப்பட்டுள்ளன",
+    "valid": true
+  },
+  {
+    "text": "இடர் சிக்னல்கள் இயக்கத்தில் உள்ளன",
     "valid": true
   },
   {
@@ -43344,6 +43960,10 @@
     "valid": true
   },
   {
+    "text": "இந்த சாதனத்தில் சேமிக்கப்பட்டது — ஆன்லைனில் வந்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
     "text": "இந்த சேர்க்கை விசாரணை தொடர்பாக {institution} என்னைத் தொடர்புகொள்ள சம்மதிக்கிறேன்.",
     "valid": true
   },
@@ -43517,6 +44137,10 @@
   },
   {
     "text": "இந்த முடிவு கொள்முதல் கோரிக்கையை உருவாக்காது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த முடிவு பதிவு செய்யப்படும், மாற்ற முடியாது.",
     "valid": true
   },
   {
@@ -44960,6 +45584,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் அமர்வு குறிப்புகள் அல்லது தொடர் தேதியைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் ஆதரவில் அடங்கும்",
     "valid": true
   },
@@ -45892,6 +46520,10 @@
     "valid": true
   },
   {
+    "text": "எடுக்கப்பட்ட நடவடிக்கை (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "எடுக்கப்பட்ட நடவடிக்கை: {action}",
     "valid": true
   },
@@ -45989,6 +46621,10 @@
   },
   {
     "text": "எதிர் {opponent}",
+    "valid": true
+  },
+  {
+    "text": "எதிர்காலத்தில் இல்லாத சரியான தேதி மற்றும் நேரத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -46117,6 +46753,10 @@
   },
   {
     "text": "என்ன செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "என்ன நடந்தது என்பதை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -46633,6 +47273,10 @@
   },
   {
     "text": "ஒரு மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -47936,6 +48580,10 @@
     "valid": true
   },
   {
+    "text": "கால அளவு (நிமிடங்கள்)",
+    "valid": true
+  },
+  {
     "text": "கால அளவு (வினாடிகள்): {seconds, number}",
     "valid": true
   },
@@ -47973,6 +48621,18 @@
   },
   {
     "text": "காலவரிசை",
+    "valid": true
+  },
+  {
+    "text": "காலவரிசை உரையை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "காலவரிசை பதிவு சேர்",
+    "valid": true
+  },
+  {
+    "text": "காலவரிசை பதிவு சேர்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -48300,6 +48960,10 @@
     "valid": true
   },
   {
+    "text": "குறிப்புகள் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "குறிப்புகள் இல்லை",
     "valid": true
   },
@@ -48397,6 +49061,10 @@
   },
   {
     "text": "குறைந்தது ஒரு பாடத்திட்ட தலைப்பையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -49260,6 +49928,14 @@
     "valid": true
   },
   {
+    "text": "சரியாக 4 எழுத்துகள் அல்லது எண்களை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "சரியான PIA கோப்பு ID-ஐ உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான எண் பலகையை உள்ளிடவும் (2–15 எழுத்துகள்).",
     "valid": true
   },
@@ -49461,6 +50137,10 @@
   },
   {
     "text": "சிக்கல் பட்டியலிலுள்ள அறையில் இல்லையெனில் இதைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "சிக்னலை நடவடிக்கை எடுக்கப்பட்டதாகக் குறி",
     "valid": true
   },
   {
@@ -51412,6 +52092,10 @@
     "valid": true
   },
   {
+    "text": "தேதி மற்றும் நேரம்",
+    "valid": true
+  },
+  {
     "text": "தேதி: {date}",
     "valid": true
   },
@@ -51840,6 +52524,10 @@
     "valid": true
   },
   {
+    "text": "தொடர் தேதி (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "தொடர் தேதி {date}",
     "valid": true
   },
@@ -51893,6 +52581,10 @@
   },
   {
     "text": "தொடர்புடைய மருத்துவமனை வருகை",
+    "valid": true
+  },
+  {
+    "text": "தொடர்புடைய மாணவர்கள்",
     "valid": true
   },
   {
@@ -52000,7 +52692,19 @@
     "valid": true
   },
   {
+    "text": "நடத்தை நிகழ்வைப் பதிவுசெய். அதிக தீவிர நிகழ்வுகளுக்கு பெற்றோர் அறிவிப்பு நேரம் தேவை.",
+    "valid": true
+  },
+  {
+    "text": "நடத்தை நிகழ்வைப் புகாரளி",
+    "valid": true
+  },
+  {
     "text": "நடத்தை புள்ளிகள் மற்றும் நிகழ்வுகள், ஆலோசனை அமர்வுகள், பாதுகாப்பு வழக்குகள் மற்றும் AI இடர் சிக்னல்களைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நடத்தை புள்ளிகள் வழங்கு",
     "valid": true
   },
   {
@@ -52248,6 +52952,14 @@
     "valid": true
   },
   {
+    "text": "நிகழ்ந்த இடத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்ந்த நேரம்",
+    "valid": true
+  },
+  {
     "text": "நிகழ்விற்கு ஒரு தலைப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -52257,6 +52969,14 @@
   },
   {
     "text": "நிகழ்வு தொடங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு நடந்த நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -52301,6 +53021,10 @@
   },
   {
     "text": "நிகழ்வைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைப் புகாரளி",
     "valid": true
   },
   {
@@ -52596,6 +53320,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவன குறிப்பு (கடைசி 4 எழுத்துகள், விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "நிறுவன குறிப்பு முடிவு {last4}",
     "valid": true
   },
@@ -52816,6 +53544,10 @@
     "valid": true
   },
   {
+    "text": "நிலை, நிலைமை அல்லது பொறுப்பாளரை மாற்றவும். மூடப்பட்ட வழக்குகளைத் திருத்த முடியாது.",
+    "valid": true
+  },
+  {
     "text": "நிலைகள் எதுவும் பதிவு செய்யப்படவில்லை",
     "valid": true
   },
@@ -52829,6 +53561,10 @@
   },
   {
     "text": "நிலைப்படி வடிகட்டவும்",
+    "valid": true
+  },
+  {
+    "text": "நிலைமை",
     "valid": true
   },
   {
@@ -52997,6 +53733,10 @@
   },
   {
     "text": "நீங்கள் மட்டும் (HYOK)",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் வழங்கிய புள்ளிகள்",
     "valid": true
   },
   {
@@ -53229,6 +53969,10 @@
   },
   {
     "text": "நேர்மறை",
+    "valid": true
+  },
+  {
+    "text": "நேர்மறை அல்லது எதிர்மறை நடத்தை புள்ளிகளைப் பதிவுசெய். ஆஃப்லைனிலும் செயல்படும்.",
     "valid": true
   },
   {
@@ -54104,6 +54848,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு உரை",
+    "valid": true
+  },
+  {
     "text": "பதிவு காணப்படவில்லை",
     "valid": true
   },
@@ -54916,7 +55664,15 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பு வழக்கு திற",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்பு வழக்குகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாப்பு வழக்கைப் புதுப்பி",
     "valid": true
   },
   {
@@ -55200,6 +55956,10 @@
     "valid": true
   },
   {
+    "text": "பிரிவை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "பிரிவைச் சேர்க்கவும்",
     "valid": true
   },
@@ -55420,6 +56180,18 @@
     "valid": true
   },
   {
+    "text": "புள்ளிகள் (1–50)",
+    "valid": true
+  },
+  {
+    "text": "புள்ளிகள் பதிவு செய்யப்பட்டன",
+    "valid": true
+  },
+  {
+    "text": "புள்ளிகள் வழங்கு",
+    "valid": true
+  },
+  {
     "text": "புள்ளிவிவரப் பலகைகளை ஏற்ற இயலவில்லை.",
     "valid": true
   },
@@ -55557,6 +56329,14 @@
   },
   {
     "text": "பெற்றுக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பெற்றோருக்கு அறிவித்த நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பெற்றோருக்கு அறிவித்த நேரம்",
     "valid": true
   },
   {
@@ -56236,6 +57016,10 @@
     "valid": true
   },
   {
+    "text": "மாணவருக்கான புதிய பாதுகாப்பு வழக்கைத் திறக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "மாணவருக்கு வழங்கப்பட்ட தடுப்பூசித் தவணையைப் பதிவுசெய்யவும்.",
     "valid": true
   },
@@ -56588,6 +57372,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் இயக்கும் வரை இடர் சிக்னல்கள் மறைக்கப்படும். உள்ள பதிவுகள் பாதுகாக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் ஏற்று",
     "valid": true
   },
@@ -56801,6 +57589,10 @@
   },
   {
     "text": "முடிவு பதிவான நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "முடிவு பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -58240,6 +59032,34 @@
     "valid": true
   },
   {
+    "text": "வழக்கு காலவரிசையில் தேதியிட்ட பதிவைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு திற",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு திறக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு பொறுப்பாளரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு பொறுப்பாளர்",
+    "valid": true
+  },
+  {
+    "text": "வழக்கைப் புதுப்பி",
+    "valid": true
+  },
+  {
     "text": "வழங்க முன்வந்த நாள்: {date}",
     "valid": true
   },
@@ -59265,6 +60085,10 @@
   },
   {
     "text": "விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "விவரிப்பு",
     "valid": true
   },
   {

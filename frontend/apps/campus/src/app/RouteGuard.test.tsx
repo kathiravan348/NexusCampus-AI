@@ -165,17 +165,22 @@ describe("module audience", () => {
   });
 });
 
-describe("alsoPermission", () => {
+describe("alsoPermissions", () => {
   afterEach(() => {
     overridePermissions = undefined;
   });
 
   const m61Entry = MODULES.find((entry) => entry.moduleId === "M61")!;
+  const m62Entry = MODULES.find((entry) => entry.moduleId === "M62")!;
   const alsoModules: readonly ModuleEntry[] = [
     ...TEST_MODULES,
     {
       ...m61Entry,
       load: () => Promise.resolve({ default: () => <p>health centre screen</p> }),
+    },
+    {
+      ...m62Entry,
+      load: () => Promise.resolve({ default: () => <p>wellbeing screen</p> }),
     },
   ];
 
@@ -195,7 +200,7 @@ describe("alsoPermission", () => {
     expect(await screen.findByText("health centre screen", {}, { timeout: 5000 })).toBeVisible();
   });
 
-  it("denies M61 when the user holds neither permission and keeps entries without alsoPermission unchanged", async () => {
+  it("denies M61 when the user holds neither permission and keeps entries without alsoPermissions unchanged", async () => {
     overridePermissions = [];
     renderApp("/campus/health", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
     expect(
@@ -204,6 +209,39 @@ describe("alsoPermission", () => {
 
     overridePermissions = ["m61.medication.administer"];
     renderApp("/people", { as: persona(TENANT.riverside, "teacher"), modules: alsoModules });
+    expect(
+      await screen.findByRole("heading", { name: "No access" }, { timeout: 5000 }),
+    ).toBeInTheDocument();
+  });
+
+  it.each(["m62.behaviour.record", "m62.counselling.manage", "m62.safeguarding.manage"])(
+    "lets a user holding only %s see and open M62",
+    async (grant) => {
+      overridePermissions = [grant];
+      renderApp("/", { as: persona(TENANT.northbridge, "teacher"), modules: alsoModules });
+      await waitFor(
+        () => {
+          const paths = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+          expect(paths).toContain("/campus/wellbeing");
+          expect(paths).not.toContain("/campus/health");
+        },
+        { timeout: 5000 },
+      );
+
+      renderApp("/campus/wellbeing", {
+        as: persona(TENANT.northbridge, "teacher"),
+        modules: alsoModules,
+      });
+      expect(await screen.findByText("wellbeing screen", {}, { timeout: 5000 })).toBeVisible();
+    },
+  );
+
+  it("denies M62 when the user holds none of its permissions", async () => {
+    overridePermissions = [];
+    renderApp("/campus/wellbeing", {
+      as: persona(TENANT.northbridge, "teacher"),
+      modules: alsoModules,
+    });
     expect(
       await screen.findByRole("heading", { name: "No access" }, { timeout: 5000 }),
     ).toBeInTheDocument();

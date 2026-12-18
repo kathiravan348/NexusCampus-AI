@@ -6,15 +6,24 @@ import {
   type SafeguardingLevel,
   type SafeguardingStatus,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useSafeguardingCases, useSafeguardingChronology } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM62StaffName, useOwnStaffProfileId } from "./actionError";
 import { card } from "./PointsTab";
+import { AddChronologyModal } from "./ChronologyForm";
+import { OpenCaseModal, UpdateCaseModal } from "./SafeguardingForms";
 
 const LEVEL_TONE: Readonly<Record<SafeguardingLevel, "neutral" | "info" | "warning" | "danger">> = {
   concern: "neutral",
@@ -44,11 +53,22 @@ export function SafeguardingTab() {
   const t = useText();
   const [status, setStatus] = useState<SafeguardingStatus | "">("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const cases = useSafeguardingCases(status === "" ? {} : { status });
-  const items = cases.data?.items ?? [];
+  const items = useMemo(() => cases.data?.items ?? [], [cases.data?.items]);
+  const ownStaffId = useOwnStaffProfileId();
+  const staffName = useM62StaffName();
+
+  const leadOptions = useMemo(() => {
+    const ids = new Set<string>();
+    if (ownStaffId) ids.add(ownStaffId);
+    for (const item of items) ids.add(item.leadStaffProfileId);
+    return [...ids].map((id) => ({ value: id, label: staffName(id) }));
+  }, [items, ownStaffId, staffName]);
+
   // No default selection: the chronology is a second audited read, so it loads only on a choice.
-  const activeSelection =
-    selectedId !== null && items.some((item) => item.id === selectedId) ? selectedId : null;
+  const selectedCase =
+    selectedId !== null ? (items.find((item) => item.id === selectedId) ?? null) : null;
 
   const options = [
     { value: "", label: t("m62.filter.allStatuses") },
@@ -60,7 +80,15 @@ export function SafeguardingTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m62.tab.safeguarding")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m62.tab.safeguarding")}</h2>
+        <OpenCaseModal onNotice={setNotice} />
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m62.filter.status")}
@@ -80,12 +108,14 @@ export function SafeguardingTab() {
               <CaseCard
                 key={item.id}
                 item={item}
-                selected={item.id === activeSelection}
+                selected={item.id === selectedCase?.id}
+                leadOptions={leadOptions}
                 onSelect={() => setSelectedId(item.id)}
+                onNotice={setNotice}
               />
             ))}
           </ul>
-          {activeSelection !== null && <ChronologyList caseId={activeSelection} />}
+          {selectedCase !== null && <ChronologyList item={selectedCase} onNotice={setNotice} />}
         </div>
       )}
     </section>
@@ -95,11 +125,15 @@ export function SafeguardingTab() {
 function CaseCard({
   item,
   selected,
+  leadOptions,
   onSelect,
+  onNotice,
 }: {
   readonly item: SafeguardingCase;
   readonly selected: boolean;
+  readonly leadOptions: readonly { readonly value: string; readonly label: string }[];
   readonly onSelect: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -139,19 +173,31 @@ function CaseCard({
           {t("m62.case.externalRef", { last4: item.externalReferenceLast4 })}
         </p>
       )}
+      <div className="pt-1">
+        <UpdateCaseModal item={item} leadOptions={leadOptions} onNotice={onNotice} />
+      </div>
     </li>
   );
 }
 
-function ChronologyList({ caseId }: { readonly caseId: string }) {
+function ChronologyList({
+  item,
+  onNotice,
+}: {
+  readonly item: SafeguardingCase;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
-  const chronology = useSafeguardingChronology(caseId);
+  const chronology = useSafeguardingChronology(item.id);
 
   return (
     <div className="space-y-2">
-      <h3 className="text-body font-semibold text-text-primary">
-        {t("m62.case.chronologyHeading")}
-      </h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-body font-semibold text-text-primary">
+          {t("m62.case.chronologyHeading")}
+        </h3>
+        <AddChronologyModal item={item} onNotice={onNotice} />
+      </div>
       {!chronology.data ? (
         <TimeQueryState query={chronology} />
       ) : chronology.data.items.length === 0 ? (
