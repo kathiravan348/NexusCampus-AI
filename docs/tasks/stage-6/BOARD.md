@@ -70,7 +70,7 @@
 | NEX-557 | MSW handlers + services (M53): hostel; wires Stage 6 access on the first (D195) | B | done | Codex | 544, 556 |
 | NEX-545 | Fixtures (M64): events & clubs for the 5 demo tenants (D195: one module per task) | B | done | Codex | 544 |
 | NEX-558 | MSW handlers + services (M64): events & clubs; wires Stage 6 access on the first (D195) | B | planned | → Codex | 545, 557 |
-| NEX-546 | Fixtures (M65): sports for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 545 |
+| NEX-546 | Fixtures (M65): sports for the 5 demo tenants (D195: one module per task) | B | planned | → Gemini (D201) | 545 |
 | NEX-559 | MSW handlers + services (M65): sports; wires Stage 6 access on the first (D195) | B | planned | → Codex | 546, 558 |
 | NEX-547 | Fixtures (M66): trips & consent for the 5 demo tenants (D195: one module per task) | B | draft | — | 546 |
 | NEX-560 | MSW handlers + services (M66): trips & consent; wires Stage 6 access on the first (D195) | B | draft | — | 547, 559 |
