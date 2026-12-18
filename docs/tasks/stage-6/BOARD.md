@@ -102,7 +102,7 @@
 | NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | done | Codex | 556 |
 | NEX-583 | M52 write controls in the Transport screens (offline L3 boarding scans), i18n, guides (D197) | C | planned | → Gemini | 582, 525 |
 | NEX-584 | M53 writes (mocks + services): blocks and rooms, bed allocations, roll calls and marks (L2 outbox, append-only), out-pass requests / guardian approval / decisions, mess subscriptions, allocation suggestion decisions (D197) | B | done | Codex | 557 |
-| NEX-585 | M53 write controls in the Hostel screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 584, 526 |
+| NEX-585 | M53 write controls in the Hostel screens (offline L2 roll calls), i18n, guides (D197) | C | planned | → Gemini | 584, 526 |
 | NEX-586 | M64 writes (mocks + services): events and clubs, memberships, registrations and tickets (free / online), offline door check-ins (L2 outbox), house point awards and corrections (append-only), plan draft decisions (D197) | B | planned | → Codex | 558 |
 | NEX-587 | M64 write controls in the Events & clubs screens (offline L2 door check-ins), i18n, guides (D197) | C | draft | — | 586, 527 |
 | NEX-588 | M65 writes (mocks + services): teams and squads, fixtures and results, match contributions (append-only), offline pitch-side attendance (L2 outbox, append-only), restricted fitness entries; audited (D197) | B | planned | → Codex | 559 |
