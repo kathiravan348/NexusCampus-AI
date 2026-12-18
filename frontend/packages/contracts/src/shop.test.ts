@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  ShopProductInputSchema,
+  ShopProductPatchSchema,
+  ShopVariantInputSchema,
+  ShopOrderInputSchema,
+  ShopOrderStatusInputSchema,
+  ShopSaleInputSchema,
+  RestockDecisionInputSchema,
   RestockSuggestionSchema,
   ShopOrderSchema,
   ShopProductSchema,
@@ -11,6 +18,63 @@ import {
   type ShopSale,
   type ShopVariant,
 } from "./shop";
+
+it("validates strict shop write inputs", () => {
+  const product = {
+    campusId: null,
+    name: "Book",
+    category: "books",
+    gradeLevels: [],
+    active: true,
+  };
+  expect(ShopProductInputSchema.safeParse(product).success).toBe(true);
+  expect(ShopProductInputSchema.safeParse({ ...product, id: "forged" }).success).toBe(false);
+  expect(ShopProductPatchSchema.safeParse({}).success).toBe(false);
+  expect(ShopProductPatchSchema.safeParse({ active: false }).success).toBe(true);
+  expect(
+    ShopVariantInputSchema.safeParse({
+      label: "Book",
+      sku: "BOOK",
+      price: 100,
+      currency: "GBP",
+      stockItemId: null,
+      active: true,
+    }).success,
+  ).toBe(true);
+  const order = {
+    campusId: "cmp-1",
+    learnerId: "lrn-1",
+    lines: [{ variantId: "sv-1", quantity: 1 }],
+    payment: "online",
+    providerReference: "reference",
+  };
+  expect(ShopOrderInputSchema.safeParse(order).success).toBe(true);
+  expect(ShopOrderInputSchema.safeParse({ ...order, providerReference: null }).success).toBe(false);
+  expect(ShopOrderStatusInputSchema.safeParse({ status: "paid" }).success).toBe(false);
+  const sale = {
+    campusId: "cmp-1",
+    kind: "sale",
+    returnsSaleId: null,
+    lines: [{ variantId: "sv-1", quantity: 1, unitPrice: 100 }],
+    total: 100,
+    currency: "GBP",
+    payment: "cash",
+    walletId: null,
+    at: "2026-12-18T05:00:00Z",
+    clientId: "a4b5c6d7-e8f9-4a14-9526-91a2b3c4d5e6",
+    deviceId: "dev-1",
+  };
+  expect(ShopSaleInputSchema.safeParse(sale).success).toBe(true);
+  expect(ShopSaleInputSchema.safeParse({ ...sale, deviceId: null }).success).toBe(false);
+  expect(ShopSaleInputSchema.safeParse({ ...sale, total: 1 }).success).toBe(false);
+  expect(RestockDecisionInputSchema.safeParse({ decision: "edited" }).success).toBe(false);
+  expect(
+    RestockDecisionInputSchema.safeParse({
+      decision: "edited",
+      lines: [{ variantId: "sv-1", suggestedQuantity: 1 }],
+    }).success,
+  ).toBe(true);
+});
 
 type Schema = { parse: (v: unknown) => unknown; safeParse: (v: unknown) => { success: boolean } };
 

@@ -202,3 +202,73 @@ export const RestockSuggestionSchema = z
     }
   });
 export type RestockSuggestion = z.infer<typeof RestockSuggestionSchema>;
+
+export const ShopProductInputSchema = z.strictObject(ShopProductSchema.shape).omit({
+  id: true,
+  tenantId: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type ShopProductInput = z.infer<typeof ShopProductInputSchema>;
+export const ShopProductPatchSchema = ShopProductInputSchema.partial().refine(
+  (value) => Object.keys(value).length > 0,
+);
+export type ShopProductPatch = z.infer<typeof ShopProductPatchSchema>;
+export const ShopVariantInputSchema = ShopVariantSchema.omit({
+  id: true,
+  tenantId: true,
+  productId: true,
+});
+export type ShopVariantInput = z.infer<typeof ShopVariantInputSchema>;
+export const ShopOrderInputSchema = z
+  .strictObject({
+    campusId: IdSchema,
+    learnerId: IdSchema.nullable(),
+    lines: z
+      .array(ShopOrderLineSchema.omit({ unitPrice: true }))
+      .min(1)
+      .max(30),
+    payment: ShopOrderPaymentSchema,
+    providerReference: ShopOrderSchema.shape.providerReference,
+  })
+  .refine((value) => (value.payment === "online") === (value.providerReference !== null), {
+    path: ["providerReference"],
+  });
+export type ShopOrderInput = z.infer<typeof ShopOrderInputSchema>;
+export const ShopOrderStatusInputSchema = z.strictObject({
+  status: z.enum(["ready", "collected", "cancelled"]),
+});
+export type ShopOrderStatusInput = z.infer<typeof ShopOrderStatusInputSchema>;
+export const ShopSaleInputSchema = z
+  .strictObject(ShopSaleSchema.shape)
+  .omit({
+    id: true,
+    tenantId: true,
+    walletEntryId: true,
+    recordedByStaffProfileId: true,
+  })
+  .extend({
+    walletId: IdSchema.nullable(),
+    deviceId: IdSchema,
+  })
+  .superRefine((sale, ctx) => {
+    if ((sale.payment === "wallet") !== (sale.walletId !== null))
+      issue(ctx, "walletId", "walletId is set iff paid from the wallet");
+    const isReturn = sale.kind === "return";
+    if (isReturn !== (sale.returnsSaleId !== null))
+      issue(ctx, "returnsSaleId", "returnsSaleId is set iff a return");
+    if (sale.lines.some((line) => (isReturn ? line.quantity >= 0 : line.quantity <= 0)))
+      issue(ctx, "lines", "Sale quantities are positive and return quantities negative");
+    if (lineTotal(sale.lines) !== sale.total)
+      issue(ctx, "total", "total must equal the sum of the lines");
+  });
+export type ShopSaleInput = z.infer<typeof ShopSaleInputSchema>;
+export const RestockDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "edited", "rejected"]),
+    lines: RestockSuggestionSchema.shape.lines.optional(),
+  })
+  .refine((value) => (value.decision === "edited") === (value.lines !== undefined), {
+    path: ["lines"],
+  });
+export type RestockDecisionInput = z.infer<typeof RestockDecisionInputSchema>;

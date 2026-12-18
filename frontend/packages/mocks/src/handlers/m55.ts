@@ -20,7 +20,7 @@ const MANAGE = { module: "M55", permission: "m55.store.manage" } as const;
 
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
 
-function scopedOrders(viewer: Viewer) {
+export function scopedOrders(viewer: Viewer) {
   const rows = ofTenant(mockDb.shopOrders, viewer.tenantId);
   if (canManage(viewer)) return rows;
 
@@ -38,7 +38,7 @@ const MaskedOrderSchema = ShopOrderSchema.transform((order) => ({
   providerReference: null,
 }));
 
-function orderResponseSchema(viewer: Viewer) {
+export function orderResponseSchema(viewer: Viewer) {
   return canManage(viewer) ? ShopOrderSchema : MaskedOrderSchema;
 }
 
