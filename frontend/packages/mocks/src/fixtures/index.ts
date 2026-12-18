@@ -70,6 +70,9 @@ export {
 } from "./ids-stage6-sports";
 export * from "./sports";
 export * from "./sports-2";
+export * from "./ids-stage6-trips";
+export * from "./trips";
+export * from "./trips-2";
 export * from "./ids-stage4-learning";
 export * from "./curriculum";
 export * from "./content";
