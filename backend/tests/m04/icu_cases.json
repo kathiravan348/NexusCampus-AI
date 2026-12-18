@@ -1748,6 +1748,10 @@
     "valid": true
   },
   {
+    "text": "All teams",
+    "valid": true
+  },
+  {
     "text": "All types",
     "valid": true
   },
@@ -2348,6 +2352,10 @@
     "valid": true
   },
   {
+    "text": "Assist",
+    "valid": true
+  },
+  {
     "text": "Assist could not answer. Try again.",
     "valid": true
   },
@@ -2572,6 +2580,10 @@
     "valid": true
   },
   {
+    "text": "Award",
+    "valid": true
+  },
+  {
     "text": "Award credit",
     "valid": true
   },
@@ -2609,6 +2621,10 @@
   },
   {
     "text": "Awards: {count}",
+    "valid": true
+  },
+  {
+    "text": "Away",
     "valid": true
   },
   {
@@ -2889,6 +2905,10 @@
   },
   {
     "text": "Borrower {number}",
+    "valid": true
+  },
+  {
+    "text": "Boys",
     "valid": true
   },
   {
@@ -4148,6 +4168,14 @@
     "valid": true
   },
   {
+    "text": "Coach: {name}",
+    "valid": true
+  },
+  {
+    "text": "Coaches: {names}",
+    "valid": true
+  },
+  {
     "text": "Code",
     "valid": true
   },
@@ -4513,6 +4541,10 @@
   },
   {
     "text": "Contrast guard",
+    "valid": true
+  },
+  {
+    "text": "Contributions",
     "valid": true
   },
   {
@@ -5752,6 +5784,10 @@
     "valid": true
   },
   {
+    "text": "Draw",
+    "valid": true
+  },
+  {
     "text": "Drawn signature",
     "valid": true
   },
@@ -5893,6 +5929,10 @@
   },
   {
     "text": "Earlier",
+    "valid": true
+  },
+  {
+    "text": "Earlier marks",
     "valid": true
   },
   {
@@ -7216,6 +7256,10 @@
     "valid": true
   },
   {
+    "text": "Fitness",
+    "valid": true
+  },
+  {
     "text": "Fitness certificate expires {date}",
     "valid": true
   },
@@ -7249,6 +7293,10 @@
   },
   {
     "text": "Fixed-term",
+    "valid": true
+  },
+  {
+    "text": "Fixtures",
     "valid": true
   },
   {
@@ -7505,6 +7553,10 @@
   },
   {
     "text": "Get help from your institution and follow the progress of your requests.",
+    "valid": true
+  },
+  {
+    "text": "Girls",
     "valid": true
   },
   {
@@ -7848,6 +7900,14 @@
     "valid": true
   },
   {
+    "text": "Hide attendance",
+    "valid": true
+  },
+  {
+    "text": "Hide contributions",
+    "valid": true
+  },
+  {
     "text": "Hide criteria",
     "valid": true
   },
@@ -7897,6 +7957,10 @@
   },
   {
     "text": "Hide sections",
+    "valid": true
+  },
+  {
+    "text": "Hide squad",
     "valid": true
   },
   {
@@ -9273,6 +9337,10 @@
   },
   {
     "text": "Long text",
+    "valid": true
+  },
+  {
+    "text": "Loss",
     "valid": true
   },
   {
@@ -11532,6 +11600,10 @@
     "valid": true
   },
   {
+    "text": "No squad members yet",
+    "valid": true
+  },
+  {
     "text": "No staff profiles available.",
     "valid": true
   },
@@ -12065,6 +12137,10 @@
   },
   {
     "text": "Offline — showing cached events, clubs and house standings.",
+    "valid": true
+  },
+  {
+    "text": "Offline — showing cached sports data.",
     "valid": true
   },
   {
@@ -13104,7 +13180,15 @@
     "valid": true
   },
   {
+    "text": "Played",
+    "valid": true
+  },
+  {
     "text": "Plumbing",
+    "valid": true
+  },
+  {
+    "text": "Point",
     "valid": true
   },
   {
@@ -13197,6 +13281,10 @@
   },
   {
     "text": "Posting date",
+    "valid": true
+  },
+  {
+    "text": "Postponed",
     "valid": true
   },
   {
@@ -14172,6 +14260,10 @@
     "valid": true
   },
   {
+    "text": "Recorded by: {name}",
+    "valid": true
+  },
+  {
     "text": "Recorded on",
     "valid": true
   },
@@ -14752,6 +14844,10 @@
     "valid": true
   },
   {
+    "text": "Restricted — fitness records are visible only to authorised coaches and health staff.",
+    "valid": true
+  },
+  {
     "text": "Restriction added",
     "valid": true
   },
@@ -15244,6 +15340,10 @@
     "valid": true
   },
   {
+    "text": "Run",
+    "valid": true
+  },
+  {
     "text": "Run accessibility check",
     "valid": true
   },
@@ -15485,6 +15585,10 @@
   },
   {
     "text": "Scholarships & aid",
+    "valid": true
+  },
+  {
+    "text": "School",
     "valid": true
   },
   {
@@ -16056,6 +16160,14 @@
     "valid": true
   },
   {
+    "text": "Show attendance",
+    "valid": true
+  },
+  {
+    "text": "Show contributions",
+    "valid": true
+  },
+  {
     "text": "Show details",
     "valid": true
   },
@@ -16089,6 +16201,10 @@
   },
   {
     "text": "Show sessions",
+    "valid": true
+  },
+  {
+    "text": "Show squad",
     "valid": true
   },
   {
@@ -16328,11 +16444,19 @@
     "valid": true
   },
   {
+    "text": "Sports & athletics",
+    "valid": true
+  },
+  {
     "text": "Spot learners who may need support, with reasons.",
     "valid": true
   },
   {
     "text": "Spreadsheet file",
+    "valid": true
+  },
+  {
+    "text": "Squad",
     "valid": true
   },
   {
@@ -17148,11 +17272,23 @@
     "valid": true
   },
   {
+    "text": "Team",
+    "valid": true
+  },
+  {
     "text": "Team member {number}",
     "valid": true
   },
   {
     "text": "Team role",
+    "valid": true
+  },
+  {
+    "text": "Teams",
+    "valid": true
+  },
+  {
+    "text": "Teams, fixtures, training sessions and fitness records",
     "valid": true
   },
   {
@@ -17221,6 +17357,10 @@
   },
   {
     "text": "Test {number}",
+    "valid": true
+  },
+  {
+    "text": "Tested: {date}",
     "valid": true
   },
   {
@@ -19100,6 +19240,10 @@
     "valid": true
   },
   {
+    "text": "View teams and squads, fixtures and results, training sessions and attendance.",
+    "valid": true
+  },
+  {
     "text": "View term results and report cards.",
     "valid": true
   },
@@ -19465,6 +19609,14 @@
   },
   {
     "text": "Why: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Wicket",
+    "valid": true
+  },
+  {
+    "text": "Win",
     "valid": true
   },
   {
@@ -19940,7 +20092,15 @@
     "valid": true
   },
   {
+    "text": "cm",
+    "valid": true
+  },
+  {
     "text": "cmi5",
+    "valid": true
+  },
+  {
+    "text": "count",
     "valid": true
   },
   {
@@ -20012,6 +20172,10 @@
     "valid": true
   },
   {
+    "text": "level",
+    "valid": true
+  },
+  {
     "text": "litre",
     "valid": true
   },
@@ -20021,6 +20185,10 @@
   },
   {
     "text": "lupin",
+    "valid": true
+  },
+  {
+    "text": "m",
     "valid": true
   },
   {
@@ -20092,6 +20260,10 @@
     "valid": true
   },
   {
+    "text": "s",
+    "valid": true
+  },
+  {
     "text": "semester hours",
     "valid": true
   },
@@ -20125,6 +20297,10 @@
   },
   {
     "text": "tree nuts",
+    "valid": true
+  },
+  {
+    "text": "vs {opponent}",
     "valid": true
   },
   {
@@ -21768,6 +21944,18 @@
     "valid": true
   },
   {
+    "text": "{minute} min",
+    "valid": true
+  },
+  {
+    "text": "{minute} मि.",
+    "valid": true
+  },
+  {
+    "text": "{minute} நிமிடம்",
+    "valid": true
+  },
+  {
     "text": "{min}–{max} credits per learner",
     "valid": true
   },
@@ -22013,6 +22201,10 @@
   },
   {
     "text": "{option} என்பதை மேலே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "{ours} – {theirs}",
     "valid": true
   },
   {
@@ -22600,7 +22792,15 @@
     "valid": true
   },
   {
+    "text": "{value} {unit}",
+    "valid": true
+  },
+  {
     "text": "{value}%",
+    "valid": true
+  },
+  {
+    "text": "×{value}",
     "valid": true
   },
   {
@@ -23133,6 +23333,10 @@
   },
   {
     "text": "अनुमत",
+    "valid": true
+  },
+  {
+    "text": "अनुमत अवकाश",
     "valid": true
   },
   {
@@ -23956,6 +24160,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई स्क्वाड सदस्य नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई हस्तक्षेप नहीं।",
     "valid": true
   },
@@ -24192,6 +24400,10 @@
     "valid": true
   },
   {
+    "text": "अवे",
+    "valid": true
+  },
+  {
     "text": "अवैतनिक दिन",
     "valid": true
   },
@@ -24213,6 +24425,10 @@
   },
   {
     "text": "असाइनमेंट सूची पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "असिस्ट",
     "valid": true
   },
   {
@@ -26260,6 +26476,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति छिपाएँ",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति दर",
     "valid": true
   },
@@ -26269,6 +26489,10 @@
   },
   {
     "text": "उपस्थिति दर्ज की गई",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति दिखाएँ",
     "valid": true
   },
   {
@@ -26712,6 +26936,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन — कैश किया गया खेल डेटा दिखाया जा रहा है।",
+    "valid": true
+  },
+  {
     "text": "ऑफ़लाइन — पहले से लोड किए गए छात्रावास रिकॉर्ड दिखाए जा रहे हैं।",
     "valid": true
   },
@@ -26733,6 +26961,10 @@
   },
   {
     "text": "ऑर्डर पर निर्मित",
+    "valid": true
+  },
+  {
+    "text": "ओपन",
     "valid": true
   },
   {
@@ -28228,6 +28460,14 @@
     "valid": true
   },
   {
+    "text": "कोच: {names}",
+    "valid": true
+  },
+  {
+    "text": "कोच: {name}",
+    "valid": true
+  },
+  {
     "text": "कोटेशन",
     "valid": true
   },
@@ -28700,11 +28940,19 @@
     "valid": true
   },
   {
+    "text": "खेल और एथलेटिक्स",
+    "valid": true
+  },
+  {
     "text": "खेल देखें",
     "valid": true
   },
   {
     "text": "खेल प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "खेला गया",
     "valid": true
   },
   {
@@ -28925,6 +29173,10 @@
   },
   {
     "text": "गोपनीय — उत्तर केवल सर्वेक्षण स्वामी देखते हैं",
+    "valid": true
+  },
+  {
+    "text": "गोल",
     "valid": true
   },
   {
@@ -29688,6 +29940,10 @@
     "valid": true
   },
   {
+    "text": "जीत",
+    "valid": true
+  },
+  {
     "text": "जुर्माने",
     "valid": true
   },
@@ -29821,6 +30077,22 @@
   },
   {
     "text": "टीकाकरण जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "टीम",
+    "valid": true
+  },
+  {
+    "text": "टीमें",
+    "valid": true
+  },
+  {
+    "text": "टीमें और स्क्वाड, मैच कार्यक्रम और परिणाम, प्रशिक्षण सत्र और उपस्थिति देखें।",
+    "valid": true
+  },
+  {
+    "text": "टीमें, मैच कार्यक्रम, प्रशिक्षण सत्र और फ़िटनेस रिकॉर्ड",
     "valid": true
   },
   {
@@ -30248,6 +30520,10 @@
     "valid": true
   },
   {
+    "text": "ड्रॉ",
+    "valid": true
+  },
+  {
     "text": "ढाँचा: {name}",
     "valid": true
   },
@@ -30461,6 +30737,10 @@
   },
   {
     "text": "दर्ज समय {time}",
+    "valid": true
+  },
+  {
+    "text": "दर्जकर्ता: {name}",
     "valid": true
   },
   {
@@ -31812,6 +32092,10 @@
     "valid": true
   },
   {
+    "text": "परीक्षण तिथि: {date}",
+    "valid": true
+  },
+  {
     "text": "परीक्षा",
     "valid": true
   },
@@ -32264,6 +32548,10 @@
     "valid": true
   },
   {
+    "text": "पिछली प्रविष्टियाँ",
+    "valid": true
+  },
+  {
     "text": "पिछली बार {date} को पूरा हुआ",
     "valid": true
   },
@@ -32341,6 +32629,10 @@
   },
   {
     "text": "पुनर्मूल्यांकन अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "पुरस्कार",
     "valid": true
   },
   {
@@ -32901,6 +33193,10 @@
   },
   {
     "text": "प्रतिबंधित स्वास्थ्य डेटा — हर बार देखने का रिकॉर्ड रखा जाता है",
+    "valid": true
+  },
+  {
+    "text": "प्रतिबंधित — फ़िटनेस रिकॉर्ड केवल अधिकृत कोच और स्वास्थ्य कर्मचारियों को दिखाई देते हैं।",
     "valid": true
   },
   {
@@ -33760,6 +34056,10 @@
     "valid": true
   },
   {
+    "text": "फ़िटनेस",
+    "valid": true
+  },
+  {
     "text": "फ़िटनेस दर्ज करें",
     "valid": true
   },
@@ -34129,6 +34429,10 @@
   },
   {
     "text": "बनाने की तारीख {date}",
+    "valid": true
+  },
+  {
+    "text": "बनाम {opponent}",
     "valid": true
   },
   {
@@ -35192,6 +35496,10 @@
     "valid": true
   },
   {
+    "text": "मी.",
+    "valid": true
+  },
+  {
     "text": "मीटर",
     "valid": true
   },
@@ -35437,6 +35745,10 @@
   },
   {
     "text": "मैं समझता/समझती हूँ कि Nexus सहायता कर्मचारी {end} तक यह डेटा देखेंगे।",
+    "valid": true
+  },
+  {
+    "text": "मैच कार्यक्रम",
     "valid": true
   },
   {
@@ -35964,6 +36276,18 @@
     "valid": true
   },
   {
+    "text": "योगदान",
+    "valid": true
+  },
+  {
+    "text": "योगदान छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "योगदान दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "योग्यता",
     "valid": true
   },
@@ -36085,6 +36409,10 @@
   },
   {
     "text": "रद्द किया गया",
+    "valid": true
+  },
+  {
+    "text": "रन",
     "valid": true
   },
   {
@@ -36393,6 +36721,14 @@
   },
   {
     "text": "लक्ष्य, सुविधाएँ, सत्र और प्रगति देखने के लिए सहायता योजना खोलें।",
+    "valid": true
+  },
+  {
+    "text": "लड़कियाँ",
+    "valid": true
+  },
+  {
+    "text": "लड़के",
     "valid": true
   },
   {
@@ -36836,6 +37172,10 @@
     "valid": true
   },
   {
+    "text": "विकेट",
+    "valid": true
+  },
+  {
     "text": "विक्रेता",
     "valid": true
   },
@@ -36937,6 +37277,10 @@
   },
   {
     "text": "विद्यार्थी सीमा",
+    "valid": true
+  },
+  {
+    "text": "विद्यालय",
     "valid": true
   },
   {
@@ -38616,6 +38960,10 @@
     "valid": true
   },
   {
+    "text": "सभी आयु वर्ग",
+    "valid": true
+  },
+  {
     "text": "सभी आवेदन",
     "valid": true
   },
@@ -38653,6 +39001,10 @@
   },
   {
     "text": "सभी जारी प्रमाण-पत्र",
+    "valid": true
+  },
+  {
+    "text": "सभी टीमें",
     "valid": true
   },
   {
@@ -39896,11 +40248,19 @@
     "valid": true
   },
   {
+    "text": "से.",
+    "valid": true
+  },
+  {
     "text": "सेट नहीं",
     "valid": true
   },
   {
     "text": "सेटिंग्स सहेजने के लिए कनेक्शन चाहिए",
+    "valid": true
+  },
+  {
+    "text": "सेमी",
     "valid": true
   },
   {
@@ -39977,6 +40337,18 @@
   },
   {
     "text": "स्कोर {score}",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "स्क्वाड दिखाएँ",
     "valid": true
   },
   {
@@ -40117,6 +40489,10 @@
   },
   {
     "text": "स्तंभ: {column}",
+    "valid": true
+  },
+  {
+    "text": "स्तर",
     "valid": true
   },
   {
@@ -40708,6 +41084,10 @@
     "valid": true
   },
   {
+    "text": "हार",
+    "valid": true
+  },
+  {
     "text": "हाल की आवाजाही",
     "valid": true
   },
@@ -40953,6 +41333,22 @@
   },
   {
     "text": "அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "அணி",
+    "valid": true
+  },
+  {
+    "text": "அணிகள்",
+    "valid": true
+  },
+  {
+    "text": "அணிகள் மற்றும் குழுக்கள், போட்டிகள் மற்றும் முடிவுகள், பயிற்சி அமர்வுகள் மற்றும் வருகையைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அணிகள், போட்டி அட்டவணை, பயிற்சி அமர்வுகள் மற்றும் உடற்தகுதி பதிவுகள்",
     "valid": true
   },
   {
@@ -41248,7 +41644,15 @@
     "valid": true
   },
   {
+    "text": "அனைத்து அணிகள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து கட்டண முறைகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து கற்பவர்கள்",
     "valid": true
   },
   {
@@ -41273,6 +41677,10 @@
   },
   {
     "text": "அனைத்து நிலைகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து நிலைகள்",
     "valid": true
   },
   {
@@ -41301,6 +41709,10 @@
   },
   {
     "text": "அனைத்து வகைகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து வயதினரும்",
     "valid": true
   },
   {
@@ -41937,6 +42349,10 @@
   },
   {
     "text": "ஆஃப்லைன் — சேமிக்கப்பட்ட வளாக அட்டை மற்றும் பணப்பை தரவு காட்டப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "ஆஃப்லைன் — சேமிக்கப்பட்ட விளையாட்டுத் தரவு காட்டப்படுகிறது.",
     "valid": true
   },
   {
@@ -44860,6 +45276,10 @@
     "valid": true
   },
   {
+    "text": "உடற்தகுதி",
+    "valid": true
+  },
+  {
     "text": "உடற்தகுதியைப் பதிவுசெய்",
     "valid": true
   },
@@ -44969,6 +45389,10 @@
   },
   {
     "text": "உண்மையான அவசரநிலையை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "உதவி",
     "valid": true
   },
   {
@@ -45561,6 +45985,10 @@
   },
   {
     "text": "எண்ணை நாட்டுக் குறியீட்டுடன் உள்ளிடவும், எ.கா. +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "எதிர் {opponent}",
     "valid": true
   },
   {
@@ -46368,6 +46796,10 @@
     "valid": true
   },
   {
+    "text": "ஓட்டம்",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநர் உரிமம்",
     "valid": true
   },
@@ -46697,6 +47129,10 @@
   },
   {
     "text": "கட்டுப்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்படுத்தப்பட்டது — உடற்தகுதி பதிவுகள் அங்கீகரிக்கப்பட்ட பயிற்சியாளர்கள் மற்றும் சுகாதாரப் பணியாளர்களுக்கு மட்டுமே தெரியும்.",
     "valid": true
   },
   {
@@ -48032,6 +48468,10 @@
     "valid": true
   },
   {
+    "text": "குழு உறுப்பினர்கள் இன்னும் இல்லை",
+    "valid": true
+  },
+  {
     "text": "குழு, கூட்டத் தலைப்பு, நிகழ்ச்சி நிரல் ஆகியவற்றை உள்ளிடுங்கள். கூட்டம் தொடங்கிய பிறகு 12 மணிநேரத்துக்குள் முடிய வேண்டும்.",
     "valid": true
   },
@@ -48065,6 +48505,14 @@
   },
   {
     "text": "குழுமம்",
+    "valid": true
+  },
+  {
+    "text": "குழுவை மறை",
+    "valid": true
+  },
+  {
+    "text": "குழுவைக் காட்டு",
     "valid": true
   },
   {
@@ -48456,6 +48904,10 @@
     "valid": true
   },
   {
+    "text": "கோல்",
+    "valid": true
+  },
+  {
     "text": "கோஷர்",
     "valid": true
   },
@@ -48581,6 +49033,10 @@
   },
   {
     "text": "சனி",
+    "valid": true
+  },
+  {
+    "text": "சமநிலை",
     "valid": true
   },
   {
@@ -49044,6 +49500,14 @@
     "valid": true
   },
   {
+    "text": "சிறுமிகள்",
+    "valid": true
+  },
+  {
+    "text": "சிறுவர்கள்",
+    "valid": true
+  },
+  {
     "text": "சிற்றுண்டி",
     "valid": true
   },
@@ -49169,6 +49633,10 @@
   },
   {
     "text": "சூழலில் முன்னோட்டம்",
+    "valid": true
+  },
+  {
+    "text": "செ.மீ.",
     "valid": true
   },
   {
@@ -49824,6 +50292,10 @@
     "valid": true
   },
   {
+    "text": "சொந்த மைதானம்",
+    "valid": true
+  },
+  {
     "text": "சொந்தப் பதிவுகள் மட்டும்",
     "valid": true
   },
@@ -49845,6 +50317,10 @@
   },
   {
     "text": "சோதனை ஓட்டம் தயார். உறுதிசெய்வதற்கு முன் முடிவுகளைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சோதனை தேதி: {date}",
     "valid": true
   },
   {
@@ -50757,6 +51233,10 @@
   },
   {
     "text": "திறக்கிறது…",
+    "valid": true
+  },
+  {
+    "text": "திறந்த",
     "valid": true
   },
   {
@@ -52860,6 +53340,18 @@
     "valid": true
   },
   {
+    "text": "பங்களிப்புகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "பங்களிப்புகளைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "பங்களிப்புகள்",
+    "valid": true
+  },
+  {
     "text": "பங்கின் பெயர்",
     "valid": true
   },
@@ -53628,6 +54120,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்தவர்: {name}",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்யப்படவில்லை",
     "valid": true
   },
@@ -53952,6 +54448,14 @@
     "valid": true
   },
   {
+    "text": "பயிற்சியாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சியாளர்கள்: {names}",
+    "valid": true
+  },
+  {
     "text": "பயிற்றுநர்",
     "valid": true
   },
@@ -54141,6 +54645,10 @@
   },
   {
     "text": "பலவீனமானது",
+    "valid": true
+  },
+  {
+    "text": "பள்ளி",
     "valid": true
   },
   {
@@ -54904,6 +55412,10 @@
     "valid": true
   },
   {
+    "text": "புள்ளி",
+    "valid": true
+  },
+  {
     "text": "புள்ளிகள்",
     "valid": true
   },
@@ -55237,6 +55749,10 @@
   },
   {
     "text": "போக்குவரத்தைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "போட்டிகள்",
     "valid": true
   },
   {
@@ -56064,6 +56580,10 @@
     "valid": true
   },
   {
+    "text": "மீ.",
+    "valid": true
+  },
+  {
     "text": "மீட்டர்",
     "valid": true
   },
@@ -56453,6 +56973,10 @@
   },
   {
     "text": "முந்தைய பக்கம்",
+    "valid": true
+  },
+  {
+    "text": "முந்தைய பதிவுகள்",
     "valid": true
   },
   {
@@ -57464,7 +57988,15 @@
     "valid": true
   },
   {
+    "text": "வருகையை மறை",
+    "valid": true
+  },
+  {
     "text": "வருகையை முடி",
+    "valid": true
+  },
+  {
+    "text": "வருகையைக் காட்டு",
     "valid": true
   },
   {
@@ -58120,6 +58652,14 @@
     "valid": true
   },
   {
+    "text": "வி.",
+    "valid": true
+  },
+  {
+    "text": "விக்கெட்",
+    "valid": true
+  },
+  {
     "text": "விசாரணை",
     "valid": true
   },
@@ -58448,6 +58988,10 @@
     "valid": true
   },
   {
+    "text": "விருது",
+    "valid": true
+  },
+  {
     "text": "விருது வரவு",
     "valid": true
   },
@@ -58648,7 +59192,15 @@
     "valid": true
   },
   {
+    "text": "விளையாடப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விளையாட்டு",
+    "valid": true
+  },
+  {
+    "text": "விளையாட்டு மற்றும் தடகளம்",
     "valid": true
   },
   {
@@ -58753,6 +59305,10 @@
   },
   {
     "text": "வெளி மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "வெளி மைதானம்",
     "valid": true
   },
   {

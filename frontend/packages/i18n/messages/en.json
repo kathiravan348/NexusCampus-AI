@@ -25691,6 +25691,322 @@
     "message": "Record fitness",
     "description": "Permission description: Record and view restricted fitness records."
   },
+  "m65.nav.title": {
+    "message": "Sports & athletics",
+    "description": "Navigation title and page heading for the M65 Sports & athletics module."
+  },
+  "m65.nav.summary": {
+    "message": "Teams, fixtures, training sessions and fitness records",
+    "description": "One-line module summary shown on the home tile for M65."
+  },
+  "m65.page.intro": {
+    "message": "View teams and squads, fixtures and results, training sessions and attendance.",
+    "description": "Introductory sentence under the M65 Sports & athletics page heading."
+  },
+  "m65.page.offline": {
+    "message": "Offline — showing cached sports data.",
+    "description": "Status note shown on the M65 screen when the device is offline."
+  },
+  "m65.tab.teams": {
+    "message": "Teams",
+    "description": "Tab label and section heading for sports teams and squads in M65."
+  },
+  "m65.tab.fixtures": {
+    "message": "Fixtures",
+    "description": "Tab label and section heading for sports fixtures and results in M65."
+  },
+  "m65.tab.training": {
+    "message": "Training",
+    "description": "Tab label and section heading for training sessions and attendance in M65."
+  },
+  "m65.tab.fitness": {
+    "message": "Fitness",
+    "description": "Tab label and section heading for restricted fitness records in M65."
+  },
+  "m65.common.none": {
+    "message": "—",
+    "description": "Em dash placeholder when an optional M65 value (position, minute or note) is absent."
+  },
+  "m65.common.unknownTeam": {
+    "message": "Team",
+    "description": "Fallback label when a fixture or training session's team name is not loaded."
+  },
+  "m65.badge.inactive": {
+    "message": "Inactive",
+    "description": "Badge shown on inactive sports teams visible to sports managers."
+  },
+  "m65.filter.includeInactive": {
+    "message": "Include inactive",
+    "description": "Switch label allowing sports managers to include inactive teams in the Teams tab."
+  },
+  "m65.filter.team": {
+    "message": "Team",
+    "description": "Select filter label for filtering fixtures or training sessions by team."
+  },
+  "m65.filter.allTeams": {
+    "message": "All teams",
+    "description": "Default option in the M65 team filter select."
+  },
+  "m65.filter.status": {
+    "message": "Status",
+    "description": "Select filter label for filtering fixtures by status."
+  },
+  "m65.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in the M65 fixture status filter select."
+  },
+  "m65.filter.from": {
+    "message": "From",
+    "description": "Start date filter label for fixtures and training sessions."
+  },
+  "m65.filter.to": {
+    "message": "To",
+    "description": "End date filter label for fixtures and training sessions."
+  },
+  "m65.filter.learner": {
+    "message": "Learner",
+    "description": "Select filter label for filtering fitness records by learner."
+  },
+  "m65.filter.allLearners": {
+    "message": "All learners",
+    "description": "Default option in the M65 fitness learner filter select."
+  },
+  "m65.team.allAges": {
+    "message": "All ages",
+    "description": "Label shown when a sports team has no specific age group."
+  },
+  "m65.team.coaches": {
+    "message": "Coaches: {names}",
+    "description": "Comma-separated list of coach names on a sports team card."
+  },
+  "m65.team.showSquad": {
+    "message": "Show squad",
+    "description": "Button label to expand a team card and view its squad members."
+  },
+  "m65.team.hideSquad": {
+    "message": "Hide squad",
+    "description": "Button label to collapse an expanded team card's squad list."
+  },
+  "m65.team.squadHeading": {
+    "message": "Squad",
+    "description": "Accessible label for the expanded squad member list of a team."
+  },
+  "m65.team.emptySquad": {
+    "message": "No squad members yet",
+    "description": "Empty state shown when an opened team has no visible squad members."
+  },
+  "m65.team.captain": {
+    "message": "Captain",
+    "description": "Badge marking the team captain in a squad list."
+  },
+  "m65.team.gender.boys": {
+    "message": "Boys",
+    "description": "Team gender badge for boys teams."
+  },
+  "m65.team.gender.girls": {
+    "message": "Girls",
+    "description": "Team gender badge for girls teams."
+  },
+  "m65.team.gender.mixed": {
+    "message": "Mixed",
+    "description": "Team gender badge for mixed teams."
+  },
+  "m65.team.gender.open": {
+    "message": "Open",
+    "description": "Team gender badge for open teams."
+  },
+  "m65.fixture.opponent": {
+    "message": "vs {opponent}",
+    "description": "Opponent label on a sports fixture row."
+  },
+  "m65.fixture.score": {
+    "message": "{ours} – {theirs}",
+    "description": "Score line for a played fixture (our score and opponent score)."
+  },
+  "m65.fixture.showContributions": {
+    "message": "Show contributions",
+    "description": "Button label to expand a played fixture and view match contributions."
+  },
+  "m65.fixture.hideContributions": {
+    "message": "Hide contributions",
+    "description": "Button label to collapse an expanded played fixture's contributions list."
+  },
+  "m65.fixture.contributionsHeading": {
+    "message": "Contributions",
+    "description": "Heading and list label for match contributions inside an opened played fixture."
+  },
+  "m65.fixture.opponentKind.school": {
+    "message": "School",
+    "description": "Opponent kind badge for a school opponent."
+  },
+  "m65.fixture.opponentKind.house": {
+    "message": "House",
+    "description": "Opponent kind badge for a house opponent."
+  },
+  "m65.fixture.opponentKind.club": {
+    "message": "Club",
+    "description": "Opponent kind badge for a club opponent."
+  },
+  "m65.fixture.homeAway.home": {
+    "message": "Home",
+    "description": "Venue designation badge for a home fixture."
+  },
+  "m65.fixture.homeAway.away": {
+    "message": "Away",
+    "description": "Venue designation badge for an away fixture."
+  },
+  "m65.fixture.homeAway.neutral": {
+    "message": "Neutral",
+    "description": "Venue designation badge for a neutral-venue fixture."
+  },
+  "m65.fixture.status.scheduled": {
+    "message": "Scheduled",
+    "description": "Fixture status badge for a scheduled fixture."
+  },
+  "m65.fixture.status.played": {
+    "message": "Played",
+    "description": "Fixture status badge for a played fixture."
+  },
+  "m65.fixture.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Fixture status badge for a cancelled fixture."
+  },
+  "m65.fixture.status.postponed": {
+    "message": "Postponed",
+    "description": "Fixture status badge for a postponed fixture."
+  },
+  "m65.fixture.outcome.win": {
+    "message": "Win",
+    "description": "Fixture outcome badge for a win."
+  },
+  "m65.fixture.outcome.draw": {
+    "message": "Draw",
+    "description": "Fixture outcome badge for a draw."
+  },
+  "m65.fixture.outcome.loss": {
+    "message": "Loss",
+    "description": "Fixture outcome badge for a loss."
+  },
+  "m65.contribution.kind.goal": {
+    "message": "Goal",
+    "description": "Match contribution kind badge for a goal."
+  },
+  "m65.contribution.kind.point": {
+    "message": "Point",
+    "description": "Match contribution kind badge for points."
+  },
+  "m65.contribution.kind.assist": {
+    "message": "Assist",
+    "description": "Match contribution kind badge for an assist."
+  },
+  "m65.contribution.kind.wicket": {
+    "message": "Wicket",
+    "description": "Match contribution kind badge for a wicket."
+  },
+  "m65.contribution.kind.run": {
+    "message": "Run",
+    "description": "Match contribution kind badge for runs."
+  },
+  "m65.contribution.kind.award": {
+    "message": "Award",
+    "description": "Match contribution kind badge for an award."
+  },
+  "m65.contribution.kind.other": {
+    "message": "Other",
+    "description": "Match contribution kind badge for other contributions."
+  },
+  "m65.contribution.value": {
+    "message": "×{value}",
+    "description": "Count or value of a match contribution (e.g. ×2 for two goals)."
+  },
+  "m65.contribution.minute": {
+    "message": "{minute} min",
+    "description": "Minute of a match contribution when recorded."
+  },
+  "m65.training.duration": {
+    "message": "{minutes} min",
+    "description": "Duration in minutes of a training session."
+  },
+  "m65.training.coach": {
+    "message": "Coach: {name}",
+    "description": "Coach name shown on a training session card."
+  },
+  "m65.training.showAttendance": {
+    "message": "Show attendance",
+    "description": "Button label to expand a training session and view attendance marks."
+  },
+  "m65.training.hideAttendance": {
+    "message": "Hide attendance",
+    "description": "Button label to collapse an expanded training session's attendance list."
+  },
+  "m65.training.attendanceHeading": {
+    "message": "Attendance",
+    "description": "Heading and list label for latest training attendance marks."
+  },
+  "m65.training.earlierMarks": {
+    "message": "Earlier marks",
+    "description": "Heading and list label for superseded training attendance marks replaced by a correction."
+  },
+  "m65.training.status.present": {
+    "message": "Present",
+    "description": "Training attendance status badge for present."
+  },
+  "m65.training.status.absent": {
+    "message": "Absent",
+    "description": "Training attendance status badge for absent."
+  },
+  "m65.training.status.excused": {
+    "message": "Excused",
+    "description": "Training attendance status badge for excused."
+  },
+  "m65.training.status.injured": {
+    "message": "Injured",
+    "description": "Training attendance status badge for injured."
+  },
+  "m65.fitness.restricted": {
+    "message": "Restricted — fitness records are visible only to authorised coaches and health staff.",
+    "description": "Privacy notice at the top of the M65 Fitness tab."
+  },
+  "m65.fitness.valueWithUnit": {
+    "message": "{value} {unit}",
+    "description": "Formatted fitness test measurement with its unit."
+  },
+  "m65.fitness.testedOn": {
+    "message": "Tested: {date}",
+    "description": "Date label for when a fitness test was conducted."
+  },
+  "m65.fitness.recordedBy": {
+    "message": "Recorded by: {name}",
+    "description": "Staff recorder label on a fitness record card."
+  },
+  "m65.fitness.note": {
+    "message": "Note: {note}",
+    "description": "Optional note line on a fitness record card."
+  },
+  "m65.fitness.unit.seconds": {
+    "message": "s",
+    "description": "Unit label for seconds in fitness records."
+  },
+  "m65.fitness.unit.metres": {
+    "message": "m",
+    "description": "Unit label for metres in fitness records."
+  },
+  "m65.fitness.unit.count": {
+    "message": "count",
+    "description": "Unit label for repetition count in fitness records."
+  },
+  "m65.fitness.unit.kg": {
+    "message": "kg",
+    "description": "Unit label for kilograms in fitness records."
+  },
+  "m65.fitness.unit.cm": {
+    "message": "cm",
+    "description": "Unit label for centimetres in fitness records."
+  },
+  "m65.fitness.unit.level": {
+    "message": "level",
+    "description": "Unit label for level in multi-stage fitness tests."
+  },
   "m66.permission.tripsRead": {
     "message": "View trips",
     "description": "Permission description: View trips, versions and itineraries."
