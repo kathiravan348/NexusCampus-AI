@@ -90,7 +90,7 @@ export function useLearnerOptions(): { value: string; label: string }[] {
     for (const p of people.data?.items ?? []) byPerson.set(p.id, p.preferredName ?? p.legalName);
     return (learners.data?.items ?? []).map((learner) => ({
       value: learner.id,
-      label: byPerson.get(learner.personId) ?? t("m61.patient.learner"),
+      label: byPerson.get(learner.personId) ?? t("m69.learner.fallback"),
     }));
   }, [learners.data, people.data, t]);
 }

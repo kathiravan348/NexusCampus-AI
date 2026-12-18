@@ -10,7 +10,7 @@ import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m69ErrorKey, useM69Permission } from "./actionError";
-import { DialogFooter } from "./ProfileDialogs";
+import { DialogFooter } from "./DialogFooter";
 
 /**
  * Online-only credit transfer decision controls (`m69.transfer.decide` only, deny by default).

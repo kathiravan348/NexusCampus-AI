@@ -24,12 +24,8 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM69Permission } from "./actionError";
-import {
-  AgreementActions,
-  AgreementDialog,
-  EnrolmentActions,
-  NominateDialog,
-} from "./ExchangeDialogs";
+import { EnrolmentActions, NominateDialog } from "./EnrolmentDialogs";
+import { AgreementActions, AgreementDialog } from "./ExchangeDialogs";
 import { card, countryName } from "./LearnersTab";
 
 const STATUS_TONE: Readonly<Record<ExchangeAgreementStatus, "neutral" | "success" | "warning">> = {

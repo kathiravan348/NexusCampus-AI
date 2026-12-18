@@ -32859,6 +32859,10 @@
     "message": "AI help — a person decides. Suggested items are not changed.",
     "description": "Reminder beside AI mobility checklist decision buttons that a person decides and items stay unchanged."
   },
+  "m69.learner.fallback": {
+    "message": "Learner",
+    "description": "Fallback label in international profile and exchange learner pickers when a person's name is not loaded"
+  },
   "m70.permission.alumniRead": {
     "message": "View alumni",
     "description": "Permission description: View alumni records and events."
