@@ -94,12 +94,12 @@
 | NEX-574 | M56 writes (mocks + services): top-ups (provider reference only), guardian spending limits, freeze / block / report lost, adjustments and refunds (append-only ledger), access taps (L3 outbox) (D197) | B | done | Codex | 522 |
 | NEX-575 | M56 write controls in the Campus card & wallet screens (offline L3 taps), i18n, guides (D197) | C | planned | → Gemini | 574 |
 | NEX-576 | M54 writes (mocks + services): menu items and daily menus, meal plans, pre-orders (allergy check against M61 tags), offline till sales (L3 outbox, wallet entry, audited allergy override), forecast decisions (D197) | B | done | Codex | 523, 574 (ledger helper) |
-| NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | draft | — | 576 |
+| NEX-577 | M54 write controls in the Canteen screens (offline L3 till with allergy checks), i18n, guides (D197) | C | planned | → Gemini | 576 |
 | NEX-578 | M55 writes (mocks + services): products and variants, online orders (wallet / online, collection), offline till sales and returns (L2 outbox, wallet entry), restock decisions (D197) | B | planned | → Codex | 524, 574, 576 |
 | NEX-579 | M55 write controls in the Campus store screens (offline L2 till), i18n, guides (D197) | C | draft | — | 578 |
 | NEX-580 | M61 files (mocks + services): allergy emergency-plan and immunisation evidence upload (D126 two-step) and short-lived signed fetch links, same visibility as the row; audited (D202) | B | planned | → Codex | 570 |
 | NEX-581 | M61 file controls: attach and open plan / evidence files in the Health centre forms, anaphylaxis allergies with their plan, i18n, guides (D202) | C | draft | — | 580, 571 |
-| NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | draft | — | 556 |
+| NEX-582 | M52 writes (mocks + services): routes and stops, vehicles, driver and stop assignments, trip start / end, boarding scans (L3 outbox, append-only), delay alerts, route suggestion decisions (D197) | B | planned | → Codex | 556 |
 | NEX-583 | M52 write controls in the Transport screens (offline L3 boarding scans), i18n, guides (D197) | C | draft | — | 582, 525 |
 | NEX-584 | M53 writes (mocks + services): blocks and rooms, bed allocations, roll calls and marks (L2 outbox, append-only), out-pass requests / guardian approval / decisions, mess subscriptions, allocation suggestion decisions (D197) | B | draft | — | 557 |
 | NEX-585 | M53 write controls in the Hostel screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 584, 526 |
