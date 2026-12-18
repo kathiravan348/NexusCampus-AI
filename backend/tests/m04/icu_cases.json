@@ -252,6 +252,14 @@
     "valid": true
   },
   {
+    "text": "-500 से 500 के बीच गैर-शून्य पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "-500 முதல் 500 வரை பூஜ்ஜியமற்ற முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": ".csv या .xlsx फ़ाइल चुनें।",
     "valid": true
   },
@@ -312,11 +320,19 @@
     "valid": true
   },
   {
+    "text": "1 या उससे अधिक की पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 से 1,000 अक्षरों की समीक्षा टिप्पणी लिखें।",
     "valid": true
   },
   {
     "text": "1 से 1,000 वर्णों में शर्तें दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 10 के बीच की पूर्ण संख्या दर्ज करें",
     "valid": true
   },
   {
@@ -356,6 +372,10 @@
     "valid": true
   },
   {
+    "text": "1 से 500 के बीच की पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 से 500 वर्णों का नोट लिखें।",
     "valid": true
   },
@@ -368,6 +388,10 @@
     "valid": true
   },
   {
+    "text": "1 அல்லது அதற்கு மேற்பட்ட முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 1,000 எழுத்துகளுக்குள் நிபந்தனைகளை உள்ளிடுங்கள்.",
     "valid": true
   },
@@ -377,6 +401,10 @@
   },
   {
     "text": "1 முதல் 10 வரை தவணை எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 10 வரையிலான முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -417,6 +445,10 @@
   },
   {
     "text": "1 முதல் 500 எழுத்துகள் கொண்ட ஆதாரச் சுருக்கத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 500 வரையிலான முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -1536,7 +1568,15 @@
     "valid": true
   },
   {
+    "text": "Add a house points entry. Entries cannot be edited or deleted.",
+    "valid": true
+  },
+  {
     "text": "Add a language…",
+    "valid": true
+  },
+  {
+    "text": "Add a learner to this club.",
     "valid": true
   },
   {
@@ -1612,6 +1652,10 @@
     "valid": true
   },
   {
+    "text": "Add club",
+    "valid": true
+  },
+  {
     "text": "Add comment",
     "valid": true
   },
@@ -1637,6 +1681,10 @@
   },
   {
     "text": "Add entry",
+    "valid": true
+  },
+  {
+    "text": "Add event",
     "valid": true
   },
   {
@@ -1677,6 +1725,10 @@
   },
   {
     "text": "Add meal plan",
+    "valid": true
+  },
+  {
+    "text": "Add member",
     "valid": true
   },
   {
@@ -2141,6 +2193,10 @@
   },
   {
     "text": "Allowed answer formats",
+    "valid": true
+  },
+  {
+    "text": "Already a member or the club is full",
     "valid": true
   },
   {
@@ -2873,6 +2929,10 @@
   },
   {
     "text": "Attended",
+    "valid": true
+  },
+  {
+    "text": "Attendee",
     "valid": true
   },
   {
@@ -3692,6 +3752,10 @@
     "valid": true
   },
   {
+    "text": "Cancel registration",
+    "valid": true
+  },
+  {
     "text": "Cancel request",
     "valid": true
   },
@@ -3705,6 +3769,14 @@
   },
   {
     "text": "Cancel this cover assignment? The period will need cover again.",
+    "valid": true
+  },
+  {
+    "text": "Cancel this event registration?",
+    "valid": true
+  },
+  {
+    "text": "Cancel this event? No new registrations will be accepted.",
     "valid": true
   },
   {
@@ -3773,6 +3845,10 @@
   },
   {
     "text": "Capacity",
+    "valid": true
+  },
+  {
+    "text": "Capacity or price can't change now — tickets exist",
     "valid": true
   },
   {
@@ -4048,6 +4124,10 @@
     "valid": true
   },
   {
+    "text": "Check the highlighted fields and try again",
+    "valid": true
+  },
+  {
     "text": "Check the highlighted fields and try again.",
     "valid": true
   },
@@ -4117,6 +4197,10 @@
   },
   {
     "text": "Checked by a teacher",
+    "valid": true
+  },
+  {
+    "text": "Checked in",
     "valid": true
   },
   {
@@ -4300,6 +4384,10 @@
     "valid": true
   },
   {
+    "text": "Choose a house",
+    "valid": true
+  },
+  {
     "text": "Choose a learner",
     "valid": true
   },
@@ -4361,6 +4449,14 @@
   },
   {
     "text": "Choose a programme, learner and academic year to start a draft.",
+    "valid": true
+  },
+  {
+    "text": "Choose a published event",
+    "valid": true
+  },
+  {
+    "text": "Choose a published event, attendee and payment method.",
     "valid": true
   },
   {
@@ -4504,6 +4600,10 @@
     "valid": true
   },
   {
+    "text": "Choose an attendee",
+    "valid": true
+  },
+  {
     "text": "Choose an effective return pack for the institution and enter the reporting period.",
     "valid": true
   },
@@ -4536,7 +4636,15 @@
     "valid": true
   },
   {
+    "text": "Choose at least one audience",
+    "valid": true
+  },
+  {
     "text": "Choose at least one item.",
+    "valid": true
+  },
+  {
+    "text": "Choose at least one leader",
     "valid": true
   },
   {
@@ -4824,7 +4932,19 @@
     "valid": true
   },
   {
+    "text": "Club added",
+    "valid": true
+  },
+  {
     "text": "Club memberships",
+    "valid": true
+  },
+  {
+    "text": "Club name",
+    "valid": true
+  },
+  {
+    "text": "Club updated",
     "valid": true
   },
   {
@@ -4964,6 +5084,10 @@
     "valid": true
   },
   {
+    "text": "Complete event",
+    "valid": true
+  },
+  {
     "text": "Completed",
     "valid": true
   },
@@ -5045,6 +5169,10 @@
   },
   {
     "text": "Confirm real emergency",
+    "valid": true
+  },
+  {
+    "text": "Confirm registration",
     "valid": true
   },
   {
@@ -5304,6 +5432,10 @@
     "valid": true
   },
   {
+    "text": "Correct house points",
+    "valid": true
+  },
+  {
     "text": "Correction",
     "valid": true
   },
@@ -5397,6 +5529,10 @@
   },
   {
     "text": "Could not save changes",
+    "valid": true
+  },
+  {
+    "text": "Could not save changes — try again",
     "valid": true
   },
   {
@@ -5613,6 +5749,14 @@
   },
   {
     "text": "Create a class group under a program and academic year.",
+    "valid": true
+  },
+  {
+    "text": "Create a new campus event as a draft.",
+    "valid": true
+  },
+  {
+    "text": "Create a new club and assign active staff leaders.",
     "valid": true
   },
   {
@@ -6852,11 +6996,23 @@
     "valid": true
   },
   {
+    "text": "Edit club",
+    "valid": true
+  },
+  {
     "text": "Edit counselling session",
     "valid": true
   },
   {
     "text": "Edit custom role",
+    "valid": true
+  },
+  {
+    "text": "Edit event",
+    "valid": true
+  },
+  {
+    "text": "Edit event plan draft",
     "valid": true
   },
   {
@@ -6917,6 +7073,10 @@
   },
   {
     "text": "Edit text override",
+    "valid": true
+  },
+  {
+    "text": "Edit the sections before saving your decision. Nothing is created automatically.",
     "valid": true
   },
   {
@@ -7148,6 +7308,10 @@
     "valid": true
   },
   {
+    "text": "End membership",
+    "valid": true
+  },
+  {
     "text": "End restriction",
     "valid": true
   },
@@ -7165,6 +7329,10 @@
   },
   {
     "text": "End time",
+    "valid": true
+  },
+  {
+    "text": "End time must be after start time",
     "valid": true
   },
   {
@@ -7197,6 +7365,10 @@
   },
   {
     "text": "Ends",
+    "valid": true
+  },
+  {
+    "text": "Ends at",
     "valid": true
   },
   {
@@ -7272,6 +7444,10 @@
     "valid": true
   },
   {
+    "text": "Enter a club name",
+    "valid": true
+  },
+  {
     "text": "Enter a departure time on or after arrival",
     "valid": true
   },
@@ -7309,6 +7485,10 @@
   },
   {
     "text": "Enter a name up to 200 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a non-zero whole number from -500 to 500",
     "valid": true
   },
   {
@@ -7532,6 +7712,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid non-negative price",
+    "valid": true
+  },
+  {
     "text": "Enter a valid non-negative price.",
     "valid": true
   },
@@ -7600,11 +7784,19 @@
     "valid": true
   },
   {
+    "text": "Enter a venue",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number between 0 and 600",
     "valid": true
   },
   {
     "text": "Enter a whole number between 1 and 2,000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number between 1 and 500",
     "valid": true
   },
   {
@@ -7624,11 +7816,19 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from 1 to 10",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from 1 to 12",
     "valid": true
   },
   {
     "text": "Enter a whole number from 1 to 50",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number of 1 or more",
     "valid": true
   },
   {
@@ -7649,6 +7849,10 @@
   },
   {
     "text": "Enter an end date.",
+    "valid": true
+  },
+  {
+    "text": "Enter an event title",
     "valid": true
   },
   {
@@ -7716,6 +7920,10 @@
     "valid": true
   },
   {
+    "text": "Enter text for this section",
+    "valid": true
+  },
+  {
     "text": "Enter the allergen",
     "valid": true
   },
@@ -7740,6 +7948,10 @@
     "valid": true
   },
   {
+    "text": "Enter the guest's name",
+    "valid": true
+  },
+  {
     "text": "Enter the log entry text.",
     "valid": true
   },
@@ -7749,6 +7961,10 @@
   },
   {
     "text": "Enter the number with its country code, for example +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "Enter the online payment reference",
     "valid": true
   },
   {
@@ -7972,6 +8188,14 @@
     "valid": true
   },
   {
+    "text": "Event (optional)",
+    "valid": true
+  },
+  {
+    "text": "Event added",
+    "valid": true
+  },
+  {
     "text": "Event cancelled",
     "valid": true
   },
@@ -7980,7 +8204,23 @@
     "valid": true
   },
   {
+    "text": "Event marked completed",
+    "valid": true
+  },
+  {
+    "text": "Event published",
+    "valid": true
+  },
+  {
     "text": "Event started",
+    "valid": true
+  },
+  {
+    "text": "Event title",
+    "valid": true
+  },
+  {
+    "text": "Event updated",
     "valid": true
   },
   {
@@ -9020,6 +9260,10 @@
     "valid": true
   },
   {
+    "text": "Guest name",
+    "valid": true
+  },
+  {
     "text": "Guest: {name}",
     "valid": true
   },
@@ -9329,6 +9573,14 @@
   },
   {
     "text": "House",
+    "valid": true
+  },
+  {
+    "text": "House point correction recorded",
+    "valid": true
+  },
+  {
+    "text": "House points recorded",
     "valid": true
   },
   {
@@ -10272,11 +10524,19 @@
     "valid": true
   },
   {
+    "text": "Leaders",
+    "valid": true
+  },
+  {
     "text": "Leaders: {names}",
     "valid": true
   },
   {
     "text": "Learner",
+    "valid": true
+  },
+  {
+    "text": "Learner (optional)",
     "valid": true
   },
   {
@@ -10365,6 +10625,14 @@
   },
   {
     "text": "Leave balances",
+    "valid": true
+  },
+  {
+    "text": "Leave blank for a free event",
+    "valid": true
+  },
+  {
+    "text": "Leave blank for no limit",
     "valid": true
   },
   {
@@ -11140,6 +11408,10 @@
     "valid": true
   },
   {
+    "text": "Mark left",
+    "valid": true
+  },
+  {
     "text": "Mark paid",
     "valid": true
   },
@@ -11180,11 +11452,19 @@
     "valid": true
   },
   {
+    "text": "Mark this event as completed?",
+    "valid": true
+  },
+  {
     "text": "Mark this learner's identity as not verified? This decision cannot be undone.",
     "valid": true
   },
   {
     "text": "Mark this learner's identity as verified? This decision cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Mark this member as having left the club today?",
     "valid": true
   },
   {
@@ -11376,6 +11656,10 @@
     "valid": true
   },
   {
+    "text": "Meeting pattern",
+    "valid": true
+  },
+  {
     "text": "Meeting scheduled.",
     "valid": true
   },
@@ -11392,7 +11676,19 @@
     "valid": true
   },
   {
+    "text": "Member added",
+    "valid": true
+  },
+  {
+    "text": "Member limit",
+    "valid": true
+  },
+  {
     "text": "Members",
+    "valid": true
+  },
+  {
+    "text": "Membership ended",
     "valid": true
   },
   {
@@ -11781,6 +12077,14 @@
   },
   {
     "text": "My requests",
+    "valid": true
+  },
+  {
+    "text": "Myself (guardian)",
+    "valid": true
+  },
+  {
+    "text": "Myself (staff)",
     "valid": true
   },
   {
@@ -13488,6 +13792,10 @@
     "valid": true
   },
   {
+    "text": "Not possible now — the event may be full or the wallet short",
+    "valid": true
+  },
+  {
     "text": "Not published yet",
     "valid": true
   },
@@ -13833,6 +14141,10 @@
   },
   {
     "text": "On site",
+    "valid": true
+  },
+  {
+    "text": "On the waitlist",
     "valid": true
   },
   {
@@ -14948,6 +15260,18 @@
     "valid": true
   },
   {
+    "text": "Plan draft accepted — nothing was created automatically",
+    "valid": true
+  },
+  {
+    "text": "Plan draft rejected",
+    "valid": true
+  },
+  {
+    "text": "Plan draft saved as edited — nothing was created automatically",
+    "valid": true
+  },
+  {
     "text": "Plan drafts",
     "valid": true
   },
@@ -15488,6 +15812,10 @@
     "valid": true
   },
   {
+    "text": "Publish event",
+    "valid": true
+  },
+  {
     "text": "Publish job post",
     "valid": true
   },
@@ -15509,6 +15837,10 @@
   },
   {
     "text": "Publish report cards",
+    "valid": true
+  },
+  {
+    "text": "Publish this event so eligible audiences can see and register for it?",
     "valid": true
   },
   {
@@ -15996,6 +16328,10 @@
     "valid": true
   },
   {
+    "text": "Record a new opposite entry. The original entry stays in the log.",
+    "valid": true
+  },
+  {
     "text": "Record a pack",
     "valid": true
   },
@@ -16368,6 +16704,10 @@
     "valid": true
   },
   {
+    "text": "Register for event",
+    "valid": true
+  },
+  {
     "text": "Register for events",
     "valid": true
   },
@@ -16389,6 +16729,10 @@
   },
   {
     "text": "Registration",
+    "valid": true
+  },
+  {
+    "text": "Registration cancelled",
     "valid": true
   },
   {
@@ -17644,6 +17988,10 @@
     "valid": true
   },
   {
+    "text": "Save club",
+    "valid": true
+  },
+  {
     "text": "Save daily menu",
     "valid": true
   },
@@ -17664,6 +18012,10 @@
     "valid": true
   },
   {
+    "text": "Save event",
+    "valid": true
+  },
+  {
     "text": "Save intervention",
     "valid": true
   },
@@ -17681,6 +18033,10 @@
   },
   {
     "text": "Save outcome",
+    "valid": true
+  },
+  {
+    "text": "Save points",
     "valid": true
   },
   {
@@ -17965,6 +18321,14 @@
   },
   {
     "text": "Section {number}",
+    "valid": true
+  },
+  {
+    "text": "Section {number} details",
+    "valid": true
+  },
+  {
+    "text": "Section {number} title",
     "valid": true
   },
   {
@@ -20600,6 +20964,14 @@
     "valid": true
   },
   {
+    "text": "Ticket price ({currency})",
+    "valid": true
+  },
+  {
+    "text": "Tickets",
+    "valid": true
+  },
+  {
     "text": "Till sales",
     "valid": true
   },
@@ -21116,6 +21488,10 @@
     "valid": true
   },
   {
+    "text": "Update club details, leaders or active status.",
+    "valid": true
+  },
+  {
     "text": "Update on-brand ({onBrand}) and brand-primary-text ({brandText}) so buttons and links pass contrast checks.",
     "valid": true
   },
@@ -21133,6 +21509,10 @@
   },
   {
     "text": "Update status",
+    "valid": true
+  },
+  {
+    "text": "Update the details for this campus event.",
     "valid": true
   },
   {
@@ -21497,6 +21877,10 @@
   },
   {
     "text": "Vendors",
+    "valid": true
+  },
+  {
+    "text": "Venue",
     "valid": true
   },
   {
@@ -25736,6 +26120,10 @@
     "valid": true
   },
   {
+    "text": "अंक सहेजें",
+    "valid": true
+  },
+  {
     "text": "अंक: {score}",
     "valid": true
   },
@@ -25984,6 +26372,14 @@
     "valid": true
   },
   {
+    "text": "अतिथि का नाम",
+    "valid": true
+  },
+  {
+    "text": "अतिथि का नाम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "अतिथि: {name}",
     "valid": true
   },
@@ -26201,6 +26597,14 @@
   },
   {
     "text": "अनुभाग",
+    "valid": true
+  },
+  {
+    "text": "अनुभाग {number} विवरण",
+    "valid": true
+  },
+  {
+    "text": "अनुभाग {number} शीर्षक",
     "valid": true
   },
   {
@@ -26425,6 +26829,10 @@
   },
   {
     "text": "अपना चयन जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "अपना निर्णय सहेजने से पहले अनुभाग संपादित करें। कुछ भी स्वचालित रूप से नहीं बनाया जाता।",
     "valid": true
   },
   {
@@ -27208,6 +27616,10 @@
     "valid": true
   },
   {
+    "text": "अभी संभव नहीं — कार्यक्रम भर चुका है या वॉलेट में पर्याप्त राशि नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी समाप्त नहीं हुआ",
     "valid": true
   },
@@ -27429,6 +27841,10 @@
   },
   {
     "text": "असीमित",
+    "valid": true
+  },
+  {
+    "text": "असीमित के लिए खाली छोड़ें",
     "valid": true
   },
   {
@@ -28664,6 +29080,10 @@
     "valid": true
   },
   {
+    "text": "इस अनुभाग के लिए पाठ दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "इस अनुमति के तहत कुछ नहीं किया गया।",
     "valid": true
   },
@@ -28788,6 +29208,10 @@
     "valid": true
   },
   {
+    "text": "इस क्लब में एक शिक्षार्थी जोड़ें।",
+    "valid": true
+  },
+  {
     "text": "इस खाते के लिए कोई संस्थान कॉन्फ़िगर नहीं है।",
     "valid": true
   },
@@ -28909,6 +29333,10 @@
   },
   {
     "text": "इस परिसंपत्ति के लिए कोई मूल्यह्रास दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस परिसर कार्यक्रम का विवरण अपडेट करें।",
     "valid": true
   },
   {
@@ -29868,6 +30296,10 @@
     "valid": true
   },
   {
+    "text": "एक नई विपरीत प्रविष्टि दर्ज करें। मूल प्रविष्टि लॉग में बनी रहती है।",
+    "valid": true
+  },
+  {
     "text": "एक परिसर चुनें",
     "valid": true
   },
@@ -29880,7 +30312,19 @@
     "valid": true
   },
   {
+    "text": "एक प्रकाशित कार्यक्रम चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक प्रकाशित कार्यक्रम, प्रतिभागी और भुगतान विधि चुनें।",
+    "valid": true
+  },
+  {
     "text": "एक प्रति और एक उधारकर्ता चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक प्रतिभागी चुनें",
     "valid": true
   },
   {
@@ -29977,6 +30421,10 @@
   },
   {
     "text": "एक सलाहकार AI सलाह की समीक्षा करता है। यह कभी किसी विद्यार्थी का पंजीकरण नहीं करती।",
+    "valid": true
+  },
+  {
+    "text": "एक हाउस चुनें",
     "valid": true
   },
   {
@@ -30209,6 +30657,10 @@
   },
   {
     "text": "ऑनलाइन परीक्षाओं पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऑनलाइन भुगतान संदर्भ दर्ज करें",
     "valid": true
   },
   {
@@ -30588,7 +31040,15 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक दर्शक वर्ग चुनें",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक पाठ्यक्रम विषय चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक प्रमुख चुनें",
     "valid": true
   },
   {
@@ -31028,11 +31488,27 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम और कक्षाएँ",
     "valid": true
   },
   {
     "text": "कार्यक्रम और क्लब",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम का शीर्षक दर्ज करें",
     "valid": true
   },
   {
@@ -31044,6 +31520,14 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम देखें",
     "valid": true
   },
@@ -31052,7 +31536,43 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम पूर्ण करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम पूर्ण चिह्नित किया गया",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम प्रकाशित हो गया",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम योजना प्रारूप संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम रद्द किया गया",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम सहेजें",
     "valid": true
   },
   {
@@ -32124,6 +32644,22 @@
     "valid": true
   },
   {
+    "text": "क्या इस कार्यक्रम को पूर्ण के रूप में चिह्नित करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस कार्यक्रम को प्रकाशित करें ताकि पात्र लोग इसे देख सकें और पंजीकरण कर सकें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस कार्यक्रम को रद्द करें? नए पंजीकरण स्वीकार नहीं किए जाएँगे।",
+    "valid": true
+  },
+  {
+    "text": "क्या इस कार्यक्रम पंजीकरण को रद्द करें?",
+    "valid": true
+  },
+  {
     "text": "क्या इस गिनती को स्वीकृत करके स्टॉक में सुधार लागू करें?",
     "valid": true
   },
@@ -32165,6 +32701,10 @@
   },
   {
     "text": "क्या इस सक्रिय घटना को रद्द करें? इसका उपयोग केवल तभी करें जब यह गलती से शुरू हुई हो।",
+    "valid": true
+  },
+  {
+    "text": "क्या इस सदस्य को आज क्लब छोड़ने के रूप में चिह्नित करें?",
     "valid": true
   },
   {
@@ -32308,7 +32848,39 @@
     "valid": true
   },
   {
+    "text": "क्लब अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "क्लब का नाम",
+    "valid": true
+  },
+  {
+    "text": "क्लब का नाम दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "क्लब का विवरण, प्रमुख या सक्रिय स्थिति अपडेट करें।",
+    "valid": true
+  },
+  {
+    "text": "क्लब जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "क्लब जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "क्लब संपादित करें",
+    "valid": true
+  },
+  {
     "text": "क्लब सदस्यताएँ",
+    "valid": true
+  },
+  {
+    "text": "क्लब सहेजें",
     "valid": true
   },
   {
@@ -32353,6 +32925,10 @@
   },
   {
     "text": "क्षमता",
+    "valid": true
+  },
+  {
+    "text": "क्षमता या मूल्य अब नहीं बदला जा सकता — टिकट मौजूद हैं",
     "valid": true
   },
   {
@@ -33108,6 +33684,10 @@
     "valid": true
   },
   {
+    "text": "चिह्नित फ़ील्ड जाँचें और फिर से प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "चिह्नित फ़ील्ड जाँचें।",
     "valid": true
   },
@@ -33205,6 +33785,14 @@
   },
   {
     "text": "चेक-इन",
+    "valid": true
+  },
+  {
+    "text": "चेक-इन करें",
+    "valid": true
+  },
+  {
+    "text": "चेक-इन पूरा हुआ",
     "valid": true
   },
   {
@@ -33437,6 +34025,10 @@
   },
   {
     "text": "छोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "छोड़ा चिह्नित करें",
     "valid": true
   },
   {
@@ -33752,6 +34344,10 @@
     "valid": true
   },
   {
+    "text": "टिकट",
+    "valid": true
+  },
+  {
     "text": "टिकट {ticket} के लिए डायग्नोस्टिक्स · {date} · {size}",
     "valid": true
   },
@@ -33765,6 +34361,10 @@
   },
   {
     "text": "टिकट बंद करें",
+    "valid": true
+  },
+  {
+    "text": "टिकट मूल्य ({currency})",
     "valid": true
   },
   {
@@ -34572,6 +35172,10 @@
     "valid": true
   },
   {
+    "text": "दर्शक वर्ग",
+    "valid": true
+  },
+  {
     "text": "दर्शक: {list}",
     "valid": true
   },
@@ -35112,6 +35716,10 @@
     "valid": true
   },
   {
+    "text": "नया क्लब बनाएँ और सक्रिय स्टाफ़ प्रमुख चुनें।",
+    "valid": true
+  },
+  {
     "text": "नया पाठ",
     "valid": true
   },
@@ -35205,6 +35813,10 @@
   },
   {
     "text": "निःशुल्क",
+    "valid": true
+  },
+  {
+    "text": "निःशुल्क कार्यक्रम के लिए खाली छोड़ें",
     "valid": true
   },
   {
@@ -35693,6 +36305,22 @@
   },
   {
     "text": "पंजीकरण",
+    "valid": true
+  },
+  {
+    "text": "पंजीकरण करें",
+    "valid": true
+  },
+  {
+    "text": "पंजीकरण की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "पंजीकरण रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "पंजीकरण रद्द किया गया",
     "valid": true
   },
   {
@@ -36297,6 +36925,10 @@
   },
   {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
+    "valid": true
+  },
+  {
+    "text": "पहले से सदस्य हैं या क्लब भर चुका है",
     "valid": true
   },
   {
@@ -36952,6 +37584,10 @@
     "valid": true
   },
   {
+    "text": "पूर्ण करें",
+    "valid": true
+  },
+  {
     "text": "पूर्ण चिह्नित करें",
     "valid": true
   },
@@ -37604,6 +38240,10 @@
     "valid": true
   },
   {
+    "text": "प्रमुख",
+    "valid": true
+  },
+  {
     "text": "प्रमुख मापदंड",
     "valid": true
   },
@@ -38168,6 +38808,10 @@
     "valid": true
   },
   {
+    "text": "प्रारूप के रूप में नया परिसर कार्यक्रम बनाएँ।",
+    "valid": true
+  },
+  {
     "text": "प्रारूप सहेजें",
     "valid": true
   },
@@ -38692,6 +39336,10 @@
     "valid": true
   },
   {
+    "text": "बदलाव सहेजे नहीं जा सके — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "बदलाव सहेजे नहीं जा सके। चिह्नित फ़ील्ड जाँचें और फिर से कोशिश करें।",
     "valid": true
   },
@@ -39001,6 +39649,10 @@
   },
   {
     "text": "बैठक का शीर्षक",
+    "valid": true
+  },
+  {
+    "text": "बैठक का समय",
     "valid": true
   },
   {
@@ -39801,6 +40453,10 @@
   },
   {
     "text": "मान्य गैर-ऋणात्मक कीमत दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य गैर-ऋणात्मक मूल्य दर्ज करें",
     "valid": true
   },
   {
@@ -41025,6 +41681,18 @@
   },
   {
     "text": "योजना प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "योजना प्रारूप अस्वीकृत",
+    "valid": true
+  },
+  {
+    "text": "योजना प्रारूप संपादित रूप में सहेजा गया — कुछ भी स्वचालित रूप से नहीं बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "योजना प्रारूप स्वीकृत — कुछ भी स्वचालित रूप से नहीं बनाया गया",
     "valid": true
   },
   {
@@ -42580,6 +43248,10 @@
     "valid": true
   },
   {
+    "text": "वॉलेट भुगतान वापस वॉलेट में लौटाया जाता है।",
+    "valid": true
+  },
+  {
     "text": "वॉलेट में पैसे डालें",
     "valid": true
   },
@@ -42881,6 +43553,10 @@
   },
   {
     "text": "शिक्षार्थी",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी (वैकल्पिक)",
     "valid": true
   },
   {
@@ -43956,7 +44632,19 @@
     "valid": true
   },
   {
+    "text": "सदस्य जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "सदस्य जोड़ें",
+    "valid": true
+  },
+  {
     "text": "सदस्य दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "सदस्य सीमा",
     "valid": true
   },
   {
@@ -43969,6 +44657,14 @@
   },
   {
     "text": "सदस्यता समाप्त",
+    "valid": true
+  },
+  {
+    "text": "सदस्यता समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "सदस्यता समाप्त हुई",
     "valid": true
   },
   {
@@ -44465,6 +45161,10 @@
   },
   {
     "text": "समाप्ति समय प्रारंभ के बाद और 7 दिनों के भीतर होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए",
     "valid": true
   },
   {
@@ -45332,6 +46032,10 @@
     "valid": true
   },
   {
+    "text": "सुधारें",
+    "valid": true
+  },
+  {
     "text": "सुबह का सत्र",
     "valid": true
   },
@@ -46008,6 +46712,14 @@
     "valid": true
   },
   {
+    "text": "स्वयं (अभिभावक)",
+    "valid": true
+  },
+  {
+    "text": "स्वयं (स्टाफ़)",
+    "valid": true
+  },
+  {
     "text": "स्वयं नामांकन",
     "valid": true
   },
@@ -46365,6 +47077,26 @@
   },
   {
     "text": "हाउस",
+    "valid": true
+  },
+  {
+    "text": "हाउस अंक दर्ज किए गए",
+    "valid": true
+  },
+  {
+    "text": "हाउस अंक दें",
+    "valid": true
+  },
+  {
+    "text": "हाउस अंक प्रविष्टि जोड़ें। प्रविष्टियाँ बदली या हटाई नहीं जा सकतीं।",
+    "valid": true
+  },
+  {
+    "text": "हाउस अंक सुधार दर्ज किया गया",
+    "valid": true
+  },
+  {
+    "text": "हाउस अंक सुधारें",
     "valid": true
   },
   {
@@ -48436,6 +49168,10 @@
     "valid": true
   },
   {
+    "text": "இடத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "இடமாற்றம்",
     "valid": true
   },
@@ -48601,6 +49337,10 @@
   },
   {
     "text": "இணைய இணைப்பு தேவை",
+    "valid": true
+  },
+  {
+    "text": "இணையக் கட்டண குறிப்பை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -48896,6 +49636,10 @@
     "valid": true
   },
   {
+    "text": "இந்த உறுப்பினர் இன்று மன்றத்திலிருந்து விலகியதாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த ஊதிய ஓட்டத்திற்கு முரண்பாட்டுக் கொடிகள் இல்லை",
     "valid": true
   },
@@ -48996,6 +49740,18 @@
     "valid": true
   },
   {
+    "text": "இந்த நிகழ்வுப் பதிவை ரத்து செய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிகழ்வை நிறைவடைந்ததாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிகழ்வை ரத்து செய்யவா? புதிய பதிவுகள் ஏற்கப்படாது.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிதியுதவிப் பதிவு இப்போது கிடைக்கவில்லை.",
     "valid": true
   },
@@ -49089,6 +49845,10 @@
   },
   {
     "text": "இந்த மதிப்பெண்ணை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மன்றத்தில் ஒரு மாணவரைச் சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -49237,6 +49997,10 @@
   },
   {
     "text": "இந்த வரைவை வெளியிட ஒப்புதல் அளிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வளாக நிகழ்வின் விவரங்களைப் புதுப்பிக்கவும்.",
     "valid": true
   },
   {
@@ -49693,6 +50457,10 @@
   },
   {
     "text": "இந்தத் தொகுப்பை யாரோ ஏற்கனவே மதிப்பாய்வு செய்துவிட்டார். இதை மூடிவிட்டுப் பட்டியலைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பகுதிக்கான உரையை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -50352,6 +51120,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது முடியாது — நிகழ்வு நிரம்பியிருக்கலாம் அல்லது பணப்பையில் இருப்பு போதாமல் இருக்கலாம்",
+    "valid": true
+  },
+  {
     "text": "இப்போதே திரும்பப் பெறு",
     "valid": true
   },
@@ -50672,6 +51444,10 @@
     "valid": true
   },
   {
+    "text": "இலவச நிகழ்வுக்குக் காலியாக விடவும்",
+    "valid": true
+  },
+  {
     "text": "இலவசம்",
     "valid": true
   },
@@ -50681,6 +51457,22 @@
   },
   {
     "text": "இல்லங்கள்",
+    "valid": true
+  },
+  {
+    "text": "இல்லப் புள்ளி திருத்தம் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இல்லப் புள்ளி பதிவைச் சேர்க்கவும். பதிவுகளைத் திருத்தவோ நீக்கவோ முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இல்லப் புள்ளிகளைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "இல்லப் புள்ளிகள் பதிவு செய்யப்பட்டன",
     "valid": true
   },
   {
@@ -51021,6 +51813,10 @@
   },
   {
     "text": "உங்கள் முடிவு",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் முடிவைச் சேமிப்பதற்கு முன் பகுதிகளைத் திருத்தவும். எதுவும் தானாக உருவாக்கப்படாது.",
     "valid": true
   },
   {
@@ -51481,6 +52277,26 @@
   },
   {
     "text": "உறுப்பினர்",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர் சேர்",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர் சேர்க்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர் நிலை முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர் நிலையை முடி",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர் வரம்பு",
     "valid": true
   },
   {
@@ -52204,6 +53020,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கனவே உறுப்பினராக உள்ளார் அல்லது மன்றம் நிரம்பிவிட்டது",
+    "valid": true
+  },
+  {
     "text": "ஏற்கனவே மதிப்பாய்வு செய்யப்பட்டது",
     "valid": true
   },
@@ -52568,6 +53388,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு இல்லத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஒரு கற்பவரின் திறந்த பட்டியல்களுக்கு பணம், காசோலை அல்லது வங்கிப் பரிமாற்ற ரசீதைப் பதிவு செய்யவும்.",
     "valid": true
   },
@@ -52601,6 +53425,10 @@
   },
   {
     "text": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பங்கேற்பாளரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -53073,6 +53901,10 @@
   },
   {
     "text": "கட்டண வழங்குநர்",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வழங்குநர் குறிப்பு",
     "valid": true
   },
   {
@@ -54424,6 +55256,10 @@
     "valid": true
   },
   {
+    "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "valid": true
   },
@@ -54628,11 +55464,19 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு தலைவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு திறந்த பட்டியலையாவது தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
     "text": "குறைந்தது ஒரு பகுதியைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு பங்கேற்பாளர் வகையைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -54805,6 +55649,10 @@
   },
   {
     "text": "கூடுமிடம்: {point}",
+    "valid": true
+  },
+  {
+    "text": "கூட்ட அட்டவணை",
     "valid": true
   },
   {
@@ -55005,6 +55853,10 @@
   },
   {
     "text": "கொள்ளளவு",
+    "valid": true
+  },
+  {
+    "text": "கொள்ளளவு அல்லது விலையை இப்போது மாற்ற முடியாது — நுழைவுச்சீட்டுகள் உள்ளன",
     "valid": true
   },
   {
@@ -55557,6 +56409,10 @@
   },
   {
     "text": "சரியான எண் பலகையை உள்ளிடவும் (2–15 எழுத்துகள்).",
+    "valid": true
+  },
+  {
+    "text": "சரியான எதிர்மறையற்ற விலையை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -56896,6 +57752,10 @@
     "valid": true
   },
   {
+    "text": "தகுதியுள்ளவர்கள் பார்க்கவும் பதிவு செய்யவும் இந்த நிகழ்வை வெளியிடவா?",
+    "valid": true
+  },
+  {
     "text": "தங்குமிடம்",
     "valid": true
   },
@@ -57240,6 +58100,10 @@
     "valid": true
   },
   {
+    "text": "தலைவர்கள்",
+    "valid": true
+  },
+  {
     "text": "தலைவர்கள்: {names}",
     "valid": true
   },
@@ -57405,6 +58269,18 @@
   },
   {
     "text": "திட்ட நிலை",
+    "valid": true
+  },
+  {
+    "text": "திட்ட வரைவு ஏற்கப்பட்டது — எதுவும் தானாக உருவாக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "திட்ட வரைவு திருத்தப்பட்டதாகச் சேமிக்கப்பட்டது — எதுவும் தானாக உருவாக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "திட்ட வரைவு நிராகரிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -58952,6 +59828,14 @@
     "valid": true
   },
   {
+    "text": "நான் (பணியாளர்)",
+    "valid": true
+  },
+  {
+    "text": "நான் (பாதுகாவலர்)",
+    "valid": true
+  },
+  {
     "text": "நாளுக்கு அதிகபட்ச மாற்றுப் பாடவேளைகள்: {count, number}",
     "valid": true
   },
@@ -59004,11 +59888,35 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வு (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு சேர்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு தலைப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு தொடங்கப்பட்டது",
     "valid": true
   },
   {
     "text": "நிகழ்வு நடந்த நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு நிறைவடைந்ததாகக் குறிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -59020,11 +59928,19 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு முடிக்கப்பட்டது",
     "valid": true
   },
   {
     "text": "நிகழ்வு ரத்து செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு வெளியிடப்பட்டது",
     "valid": true
   },
   {
@@ -59044,11 +59960,35 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வுக்குப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வுக்குப் பதிவுசெய்",
     "valid": true
   },
   {
+    "text": "நிகழ்வுத் திட்ட வரைவைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வை நிறைவு செய்",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வை வெளியிடு",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைத் திருத்து",
     "valid": true
   },
   {
@@ -59548,6 +60488,10 @@
     "valid": true
   },
   {
+    "text": "நிறைவு செய்",
+    "valid": true
+  },
+  {
     "text": "நிறைவு செய்யச் சமர்ப்பிக்கவும்",
     "valid": true
   },
@@ -59864,6 +60808,14 @@
     "valid": true
   },
   {
+    "text": "நுழைவுச்சீட்டு விலை ({currency})",
+    "valid": true
+  },
+  {
+    "text": "நுழைவுச்சீட்டுகள்",
+    "valid": true
+  },
+  {
     "text": "நுழைவுச்சீட்டுகள் எதுவும் வழங்கப்படவில்லை.",
     "valid": true
   },
@@ -60120,6 +61072,14 @@
     "valid": true
   },
   {
+    "text": "பகுதி {number} தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "பகுதி {number} விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "பகுதி செலுத்தப்பட்டது",
     "valid": true
   },
@@ -60237,6 +61197,10 @@
   },
   {
     "text": "பங்கேற்பாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "பங்கேற்பாளர்கள்",
     "valid": true
   },
   {
@@ -60465,6 +61429,10 @@
   },
   {
     "text": "பணப்பைகள்",
+    "valid": true
+  },
+  {
+    "text": "பணப்பைக் கட்டணம் பணப்பைக்குத் திருப்பி அளிக்கப்படும்.",
     "valid": true
   },
   {
@@ -61056,6 +62024,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்கிறது…",
     "valid": true
   },
@@ -61117,6 +62089,10 @@
   },
   {
     "text": "பதிவு மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "பதிவு ரத்து செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -61213,6 +62189,14 @@
   },
   {
     "text": "பதிவேற்றவும்",
+    "valid": true
+  },
+  {
+    "text": "பதிவை உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "பதிவை ரத்து செய்",
     "valid": true
   },
   {
@@ -62368,6 +63352,10 @@
     "valid": true
   },
   {
+    "text": "புதிய எதிர் பதிவைச் சேர்க்கவும். மூலப் பதிவு பதிவேட்டில் இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய கொள்முதல் கோரிக்கை",
     "valid": true
   },
@@ -62397,6 +63385,10 @@
   },
   {
     "text": "புதிய பாடம்",
+    "valid": true
+  },
+  {
+    "text": "புதிய மன்றத்தை உருவாக்கி செயலில் உள்ள பணியாளர் தலைவர்களை நியமிக்கவும்.",
     "valid": true
   },
   {
@@ -62485,6 +63477,10 @@
   },
   {
     "text": "புள்ளி",
+    "valid": true
+  },
+  {
+    "text": "புள்ளிகளைச் சேமி",
     "valid": true
   },
   {
@@ -63228,11 +64224,43 @@
     "valid": true
   },
   {
+    "text": "மன்ற விவரங்கள், தலைவர்கள் அல்லது செயல்பாட்டு நிலையைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "மன்றங்கள்",
     "valid": true
   },
   {
+    "text": "மன்றத்தின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "மன்றத்தின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "மன்றத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "மன்றத்தைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "மன்றம்",
+    "valid": true
+  },
+  {
+    "text": "மன்றம் சேர்",
+    "valid": true
+  },
+  {
+    "text": "மன்றம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மன்றம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -63464,6 +64492,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "மாணவர் {number}",
     "valid": true
   },
@@ -63609,6 +64641,10 @@
   },
   {
     "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை",
+    "valid": true
+  },
+  {
+    "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை — மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
   {
@@ -64013,6 +65049,10 @@
   },
   {
     "text": "முடியும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "முடியும் நேரம் தொடங்கும் நேரத்திற்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -65080,6 +66120,10 @@
     "valid": true
   },
   {
+    "text": "வகைப்பாட்டை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "வகையின் பெயர், விலை அல்லது செயல்நிலையைப் புதுப்பிக்கவும்.",
     "valid": true
   },
@@ -65181,6 +66225,10 @@
   },
   {
     "text": "வரம்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வரம்பு இல்லை என்றால் காலியாக விடவும்",
     "valid": true
   },
   {
@@ -65392,6 +66440,10 @@
     "valid": true
   },
   {
+    "text": "வருகை பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வருகை மற்றும் நடத்தையின் அடிப்படையில் மட்டுமே AI பரிந்துரைகள். பயிற்சி பெற்ற நபர் முடிவெடுக்கிறார்.",
     "valid": true
   },
@@ -65513,6 +66565,10 @@
   },
   {
     "text": "வரை",
+    "valid": true
+  },
+  {
+    "text": "வரைவாக புதிய வளாக நிகழ்வை உருவாக்கவும்.",
     "valid": true
   },
   {
@@ -66704,7 +67760,15 @@
     "valid": true
   },
   {
+    "text": "விருந்தினரின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "விருந்தினர்",
+    "valid": true
+  },
+  {
+    "text": "விருந்தினர் பெயர்",
     "valid": true
   },
   {
@@ -66828,11 +67892,19 @@
     "valid": true
   },
   {
+    "text": "விலகியதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "விலகியது",
     "valid": true
   },
   {
     "text": "விலகியவர்",
+    "valid": true
+  },
+  {
+    "text": "விலகு",
     "valid": true
   },
   {
@@ -67141,6 +68213,14 @@
   },
   {
     "text": "வெளியிடப்பட்ட நாள் {date}",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட நிகழ்வு, பங்கேற்பாளர் மற்றும் கட்டண முறையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட நிகழ்வைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {

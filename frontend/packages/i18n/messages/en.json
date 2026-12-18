@@ -28367,6 +28367,574 @@
     "message": "Rejected",
     "description": "AI event plan draft decision: rejected."
   },
+  "m64.action.offline": {
+    "message": "Needs a connection",
+    "description": "Message shown when an online-only Events & clubs write is unavailable offline."
+  },
+  "m64.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an Events & clubs write fails with HTTP 409 conflict."
+  },
+  "m64.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an Events & clubs write fails with HTTP 403."
+  },
+  "m64.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an Events & clubs write target is not found (HTTP 404)."
+  },
+  "m64.action.invalid": {
+    "message": "Check the highlighted fields and try again",
+    "description": "Error shown when an Events & clubs write fails validation (HTTP 400 or 422)."
+  },
+  "m64.action.failed": {
+    "message": "Could not save changes — try again",
+    "description": "Fallback error shown when an Events & clubs write fails unexpectedly."
+  },
+  "m64.action.saving": {
+    "message": "Saving…",
+    "description": "Button label while an Events & clubs write request is in progress."
+  },
+  "m64.event.add.open": {
+    "message": "Add event",
+    "description": "Button label to open the add campus event dialog."
+  },
+  "m64.event.add.title": {
+    "message": "Add event",
+    "description": "Dialog heading for creating a new campus event."
+  },
+  "m64.event.add.description": {
+    "message": "Create a new campus event as a draft.",
+    "description": "Dialog description for creating a new campus event."
+  },
+  "m64.event.edit.open": {
+    "message": "Edit",
+    "description": "Button label on an event card to open the edit event dialog."
+  },
+  "m64.event.edit.title": {
+    "message": "Edit event",
+    "description": "Dialog heading for editing an existing campus event."
+  },
+  "m64.event.edit.description": {
+    "message": "Update the details for this campus event.",
+    "description": "Dialog description for editing a campus event."
+  },
+  "m64.event.form.title": {
+    "message": "Event title",
+    "description": "Form field label for a campus event title."
+  },
+  "m64.event.form.titleRequired": {
+    "message": "Enter an event title",
+    "description": "Validation error when the event title is empty."
+  },
+  "m64.event.form.kind": {
+    "message": "Kind",
+    "description": "Form field label for campus event kind."
+  },
+  "m64.event.form.campus": {
+    "message": "Campus",
+    "description": "Form field label for selecting a campus for an event."
+  },
+  "m64.event.form.allCampuses": {
+    "message": "All campuses",
+    "description": "Option meaning an event applies to every campus."
+  },
+  "m64.event.form.startsAt": {
+    "message": "Starts at",
+    "description": "Form field label for event start date and time."
+  },
+  "m64.event.form.endsAt": {
+    "message": "Ends at",
+    "description": "Form field label for event end date and time."
+  },
+  "m64.event.form.endsAtInvalid": {
+    "message": "End time must be after start time",
+    "description": "Validation error when an event end time is not after its start time."
+  },
+  "m64.event.form.venue": {
+    "message": "Venue",
+    "description": "Form field label for the campus event venue."
+  },
+  "m64.event.form.venueRequired": {
+    "message": "Enter a venue",
+    "description": "Validation error when the event venue is empty."
+  },
+  "m64.event.form.audiences": {
+    "message": "Audiences",
+    "description": "Group label for selecting which audiences may attend an event."
+  },
+  "m64.event.form.audiencesRequired": {
+    "message": "Choose at least one audience",
+    "description": "Validation error when no event audience is selected."
+  },
+  "m64.event.form.capacity": {
+    "message": "Capacity",
+    "description": "Form field label for optional event capacity."
+  },
+  "m64.event.form.capacityHint": {
+    "message": "Leave blank for no limit",
+    "description": "Helper text for optional event capacity field."
+  },
+  "m64.event.form.capacityInvalid": {
+    "message": "Enter a whole number of 1 or more",
+    "description": "Validation error when capacity is not a valid positive integer."
+  },
+  "m64.event.form.ticketPrice": {
+    "message": "Ticket price ({currency})",
+    "description": "Form field label for optional ticket price in the tenant currency."
+  },
+  "m64.event.form.ticketPriceHint": {
+    "message": "Leave blank for a free event",
+    "description": "Helper text for optional ticket price field."
+  },
+  "m64.event.form.ticketPriceInvalid": {
+    "message": "Enter a valid non-negative price",
+    "description": "Validation error when ticket price cannot be parsed as a valid amount."
+  },
+  "m64.event.form.save": {
+    "message": "Save event",
+    "description": "Submit button label in the add or edit event dialog."
+  },
+  "m64.event.created": {
+    "message": "Event added",
+    "description": "Status notice shown after a campus event is created."
+  },
+  "m64.event.updated": {
+    "message": "Event updated",
+    "description": "Status notice shown after a campus event is updated."
+  },
+  "m64.event.conflictTickets": {
+    "message": "Capacity or price can't change now — tickets exist",
+    "description": "Error shown when updating event capacity or ticket price fails with 409 because tickets already exist."
+  },
+  "m64.event.statusAction.publish": {
+    "message": "Publish",
+    "description": "Button label to publish a draft campus event."
+  },
+  "m64.event.statusAction.complete": {
+    "message": "Complete",
+    "description": "Button label to mark a published campus event as completed."
+  },
+  "m64.event.statusAction.cancel": {
+    "message": "Cancel",
+    "description": "Button label to cancel a draft or published campus event."
+  },
+  "m64.event.statusAction.publishTitle": {
+    "message": "Publish event",
+    "description": "Confirmation dialog title for publishing a campus event."
+  },
+  "m64.event.statusAction.publishConfirm": {
+    "message": "Publish this event so eligible audiences can see and register for it?",
+    "description": "Confirmation dialog message for publishing a campus event."
+  },
+  "m64.event.statusAction.completeTitle": {
+    "message": "Complete event",
+    "description": "Confirmation dialog title for completing a campus event."
+  },
+  "m64.event.statusAction.completeConfirm": {
+    "message": "Mark this event as completed?",
+    "description": "Confirmation dialog message for completing a campus event."
+  },
+  "m64.event.statusAction.cancelTitle": {
+    "message": "Cancel event",
+    "description": "Confirmation dialog title for cancelling a campus event."
+  },
+  "m64.event.statusAction.cancelConfirm": {
+    "message": "Cancel this event? No new registrations will be accepted.",
+    "description": "Confirmation dialog message for cancelling a campus event."
+  },
+  "m64.event.published": {
+    "message": "Event published",
+    "description": "Status notice shown after a campus event is published."
+  },
+  "m64.event.completed": {
+    "message": "Event marked completed",
+    "description": "Status notice shown after a campus event is marked completed."
+  },
+  "m64.event.cancelled": {
+    "message": "Event cancelled",
+    "description": "Status notice shown after a campus event is cancelled."
+  },
+  "m64.club.add.open": {
+    "message": "Add club",
+    "description": "Button label to open the add club dialog."
+  },
+  "m64.club.add.title": {
+    "message": "Add club",
+    "description": "Dialog heading for creating a new club."
+  },
+  "m64.club.add.description": {
+    "message": "Create a new club and assign active staff leaders.",
+    "description": "Dialog description for creating a new club."
+  },
+  "m64.club.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a club card to open the edit club dialog."
+  },
+  "m64.club.edit.title": {
+    "message": "Edit club",
+    "description": "Dialog heading for editing an existing club."
+  },
+  "m64.club.edit.description": {
+    "message": "Update club details, leaders or active status.",
+    "description": "Dialog description for editing a club."
+  },
+  "m64.club.form.name": {
+    "message": "Club name",
+    "description": "Form field label for a club name."
+  },
+  "m64.club.form.nameRequired": {
+    "message": "Enter a club name",
+    "description": "Validation error when the club name is empty."
+  },
+  "m64.club.form.category": {
+    "message": "Category",
+    "description": "Form field label for a club category."
+  },
+  "m64.club.form.categoryRequired": {
+    "message": "Enter a category",
+    "description": "Validation error when the club category is empty."
+  },
+  "m64.club.form.leaders": {
+    "message": "Leaders",
+    "description": "Group label for selecting club leaders from active staff."
+  },
+  "m64.club.form.leadersRequired": {
+    "message": "Choose at least one leader",
+    "description": "Validation error when no club leader is selected."
+  },
+  "m64.club.form.meetingPattern": {
+    "message": "Meeting pattern",
+    "description": "Form field label for optional club meeting schedule."
+  },
+  "m64.club.form.maxMembers": {
+    "message": "Member limit",
+    "description": "Form field label for optional maximum club members."
+  },
+  "m64.club.form.maxMembersInvalid": {
+    "message": "Enter a whole number between 1 and 500",
+    "description": "Validation error when maxMembers is out of range."
+  },
+  "m64.club.form.active": {
+    "message": "Active",
+    "description": "Switch label controlling whether a club is active."
+  },
+  "m64.club.form.save": {
+    "message": "Save club",
+    "description": "Submit button label in the add or edit club dialog."
+  },
+  "m64.club.created": {
+    "message": "Club added",
+    "description": "Status notice shown after a club is created."
+  },
+  "m64.club.updated": {
+    "message": "Club updated",
+    "description": "Status notice shown after a club is updated."
+  },
+  "m64.club.member.add.open": {
+    "message": "Add member",
+    "description": "Button label to open the add club member dialog."
+  },
+  "m64.club.member.add.title": {
+    "message": "Add member",
+    "description": "Dialog heading for adding a learner to a club."
+  },
+  "m64.club.member.add.description": {
+    "message": "Add a learner to this club.",
+    "description": "Dialog description for adding a club member."
+  },
+  "m64.club.member.form.learner": {
+    "message": "Learner",
+    "description": "Select label for picking a learner to add to a club."
+  },
+  "m64.club.member.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for club membership."
+  },
+  "m64.club.member.form.role": {
+    "message": "Role",
+    "description": "Select label for choosing a club member's role."
+  },
+  "m64.club.member.form.save": {
+    "message": "Add member",
+    "description": "Submit button label in the add club member dialog."
+  },
+  "m64.club.member.added": {
+    "message": "Member added",
+    "description": "Status notice shown after a learner is added to a club."
+  },
+  "m64.club.member.conflict": {
+    "message": "Already a member or the club is full",
+    "description": "Error shown when adding a club member returns HTTP 409."
+  },
+  "m64.club.member.leave.open": {
+    "message": "Leave",
+    "description": "Button label on an open club membership row to end the membership."
+  },
+  "m64.club.member.leave.title": {
+    "message": "End membership",
+    "description": "Confirmation dialog heading for marking a club member as having left."
+  },
+  "m64.club.member.leave.confirm": {
+    "message": "Mark this member as having left the club today?",
+    "description": "Confirmation dialog text for ending a club membership."
+  },
+  "m64.club.member.leave.submit": {
+    "message": "Mark left",
+    "description": "Confirm button label in the leave club dialog."
+  },
+  "m64.club.member.left": {
+    "message": "Membership ended",
+    "description": "Status notice shown after a club membership is marked left."
+  },
+  "m64.registration.add.open": {
+    "message": "Register",
+    "description": "Button label to open the event registration dialog."
+  },
+  "m64.registration.add.title": {
+    "message": "Register for event",
+    "description": "Dialog heading for registering an attendee for a published event."
+  },
+  "m64.registration.add.description": {
+    "message": "Choose a published event, attendee and payment method.",
+    "description": "Dialog description for registering for a campus event."
+  },
+  "m64.registration.form.event": {
+    "message": "Event",
+    "description": "Select label for choosing a published event to register for."
+  },
+  "m64.registration.form.eventRequired": {
+    "message": "Choose a published event",
+    "description": "Validation error when no event is selected for registration."
+  },
+  "m64.registration.form.attendee": {
+    "message": "Attendee",
+    "description": "Select label for choosing who is attending the event."
+  },
+  "m64.registration.form.attendeeRequired": {
+    "message": "Choose an attendee",
+    "description": "Validation error when no attendee is selected for registration."
+  },
+  "m64.registration.form.selfStaff": {
+    "message": "Myself (staff)",
+    "description": "Attendee option for the signed-in staff member."
+  },
+  "m64.registration.form.selfGuardian": {
+    "message": "Myself (guardian)",
+    "description": "Attendee option for the signed-in guardian."
+  },
+  "m64.registration.form.guestOption": {
+    "message": "Guest",
+    "description": "Attendee option for a manager registering a public guest."
+  },
+  "m64.registration.form.guestName": {
+    "message": "Guest name",
+    "description": "Text input label for a guest attendee's name."
+  },
+  "m64.registration.form.guestNameRequired": {
+    "message": "Enter the guest's name",
+    "description": "Validation error when guest name is missing for a guest registration."
+  },
+  "m64.registration.form.ticketCount": {
+    "message": "Tickets",
+    "description": "Numeric input label for number of tickets to register."
+  },
+  "m64.registration.form.ticketCountInvalid": {
+    "message": "Enter a whole number from 1 to 10",
+    "description": "Validation error when ticket count is not between 1 and 10."
+  },
+  "m64.registration.form.payment": {
+    "message": "Payment method",
+    "description": "Select label for choosing event ticket payment method."
+  },
+  "m64.registration.form.providerReference": {
+    "message": "Provider reference",
+    "description": "Text input label for the online payment provider reference."
+  },
+  "m64.registration.form.providerReferenceRequired": {
+    "message": "Enter the online payment reference",
+    "description": "Validation error when provider reference is missing for online payment."
+  },
+  "m64.registration.form.save": {
+    "message": "Confirm registration",
+    "description": "Submit button label in the event registration dialog."
+  },
+  "m64.registration.registered": {
+    "message": "Registered",
+    "description": "Status notice shown when an event registration is confirmed."
+  },
+  "m64.registration.waitlisted": {
+    "message": "On the waitlist",
+    "description": "Status notice shown when a free event registration is placed on the waitlist."
+  },
+  "m64.registration.conflict": {
+    "message": "Not possible now — the event may be full or the wallet short",
+    "description": "Error shown when event registration fails with HTTP 409."
+  },
+  "m64.registration.cancel.open": {
+    "message": "Cancel",
+    "description": "Button label on a registration row to cancel the registration."
+  },
+  "m64.registration.cancel.title": {
+    "message": "Cancel registration",
+    "description": "Confirmation dialog heading for cancelling an event registration."
+  },
+  "m64.registration.cancel.confirm": {
+    "message": "Cancel this event registration?",
+    "description": "Confirmation dialog text for cancelling a non-wallet registration."
+  },
+  "m64.registration.cancel.walletNote": {
+    "message": "A wallet payment is refunded to the wallet.",
+    "description": "Confirmation dialog note when cancelling a wallet-paid registration."
+  },
+  "m64.registration.cancel.submit": {
+    "message": "Cancel registration",
+    "description": "Confirm button label in the cancel registration dialog."
+  },
+  "m64.registration.cancelled": {
+    "message": "Registration cancelled",
+    "description": "Status notice shown after an event registration is cancelled."
+  },
+  "m64.checkin.button": {
+    "message": "Check in",
+    "description": "Button label on a registered attendee row to record a door check-in."
+  },
+  "m64.checkin.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Helper message shown when door check-in is disabled because this device has no registered device id."
+  },
+  "m64.checkin.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice shown when a door check-in is queued offline in the outbox."
+  },
+  "m64.checkin.done": {
+    "message": "Checked in",
+    "description": "Status notice shown when a door check-in succeeds online."
+  },
+  "m64.houses.award.open": {
+    "message": "Award points",
+    "description": "Button label to open the award house points dialog."
+  },
+  "m64.houses.award.title": {
+    "message": "Award house points",
+    "description": "Dialog heading for awarding house points."
+  },
+  "m64.houses.award.description": {
+    "message": "Add a house points entry. Entries cannot be edited or deleted.",
+    "description": "Dialog description for awarding house points."
+  },
+  "m64.houses.correct.open": {
+    "message": "Correct",
+    "description": "Button label on a house point row to create an opposite-sign correction entry."
+  },
+  "m64.houses.correct.title": {
+    "message": "Correct house points",
+    "description": "Dialog heading for recording an opposite-sign correction house point entry."
+  },
+  "m64.houses.correct.description": {
+    "message": "Record a new opposite entry. The original entry stays in the log.",
+    "description": "Dialog description for correcting house points."
+  },
+  "m64.houses.correct.defaultReason": {
+    "message": "Correction",
+    "description": "Default prefilled reason when opening the house points correction dialog."
+  },
+  "m64.houses.form.house": {
+    "message": "House",
+    "description": "Select label for choosing a house when awarding points."
+  },
+  "m64.houses.form.houseRequired": {
+    "message": "Choose a house",
+    "description": "Validation error when no house is selected."
+  },
+  "m64.houses.form.points": {
+    "message": "Points",
+    "description": "Input label for signed house points (-500 to 500, non-zero)."
+  },
+  "m64.houses.form.pointsInvalid": {
+    "message": "Enter a non-zero whole number from -500 to 500",
+    "description": "Validation error when house points is zero or outside -500..500."
+  },
+  "m64.houses.form.reason": {
+    "message": "Reason",
+    "description": "Input label for the reason for awarding or correcting house points."
+  },
+  "m64.houses.form.reasonRequired": {
+    "message": "Enter a reason",
+    "description": "Validation error when house point reason is empty."
+  },
+  "m64.houses.form.learner": {
+    "message": "Learner (optional)",
+    "description": "Optional select label for linking a learner to house points."
+  },
+  "m64.houses.form.event": {
+    "message": "Event (optional)",
+    "description": "Optional select label for linking a campus event to house points."
+  },
+  "m64.houses.form.none": {
+    "message": "None",
+    "description": "Default option meaning no learner or event is linked."
+  },
+  "m64.houses.form.save": {
+    "message": "Save points",
+    "description": "Submit button label in the house points dialog."
+  },
+  "m64.houses.awarded": {
+    "message": "House points recorded",
+    "description": "Status notice shown after house points are awarded."
+  },
+  "m64.houses.corrected": {
+    "message": "House point correction recorded",
+    "description": "Status notice shown after a house point correction is recorded."
+  },
+  "m64.draft.accept": {
+    "message": "Accept",
+    "description": "Button label to accept a pending AI event plan draft."
+  },
+  "m64.draft.edit.open": {
+    "message": "Edit",
+    "description": "Button label to edit sections of a pending AI event plan draft."
+  },
+  "m64.draft.edit.title": {
+    "message": "Edit event plan draft",
+    "description": "Dialog heading for editing sections of a pending AI event plan draft."
+  },
+  "m64.draft.edit.description": {
+    "message": "Edit the sections before saving your decision. Nothing is created automatically.",
+    "description": "Dialog description for editing an AI event plan draft."
+  },
+  "m64.draft.edit.sectionTitle": {
+    "message": "Section {number} title",
+    "description": "Input label for an editable plan draft section title."
+  },
+  "m64.draft.edit.sectionBody": {
+    "message": "Section {number} details",
+    "description": "Input label for an editable plan draft section body."
+  },
+  "m64.draft.edit.sectionRequired": {
+    "message": "Enter text for this section",
+    "description": "Validation error when an edited plan draft section title or body is blank."
+  },
+  "m64.draft.edit.save": {
+    "message": "Save decision",
+    "description": "Submit button label in the edit event plan draft dialog."
+  },
+  "m64.draft.reject": {
+    "message": "Reject",
+    "description": "Button label to reject a pending AI event plan draft."
+  },
+  "m64.draft.accepted": {
+    "message": "Plan draft accepted — nothing was created automatically",
+    "description": "Status notice shown after accepting an AI event plan draft, clarifying that no event or task was created."
+  },
+  "m64.draft.edited": {
+    "message": "Plan draft saved as edited — nothing was created automatically",
+    "description": "Status notice shown after saving an edited AI event plan draft."
+  },
+  "m64.draft.rejected": {
+    "message": "Plan draft rejected",
+    "description": "Status notice shown after rejecting an AI event plan draft."
+  },
   "m65.permission.sportsRead": {
     "message": "View sports",
     "description": "Permission description: View teams, fixtures and results."

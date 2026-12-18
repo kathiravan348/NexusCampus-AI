@@ -1,12 +1,21 @@
 import type { House, HousePoint } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useHousePoints, useHouses } from "@nexus/services";
 import { Badge, EmptyState, Switch } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM64Permission } from "./actionError";
 import { card } from "./EventsTab";
+import { HousePointDialog } from "./HousePointDialog";
 
 /**
  * House standings and append-only points log (M64, `m64.events.read`).
@@ -14,7 +23,10 @@ import { card } from "./EventsTab";
  */
 export function HousesTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
+  const canAward = useM64Permission("m64.housepoints.award");
   const [includeInactive, setIncludeInactive] = useState(false);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const houses = useHouses(canManage && includeInactive ? {} : { active: true });
   const points = useHousePoints();
@@ -40,16 +52,27 @@ export function HousesTab({ canManage }: { readonly canManage: boolean }) {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-section-title font-semibold">{t("m64.houses.standings")}</h2>
-          {canManage && (
-            <div className="flex min-h-11 items-center">
-              <Switch
-                label={t("m64.filter.includeInactive")}
-                checked={includeInactive}
-                onCheckedChange={setIncludeInactive}
-              />
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {canManage && (
+              <div className="flex min-h-11 items-center">
+                <Switch
+                  label={t("m64.filter.includeInactive")}
+                  checked={includeInactive}
+                  onCheckedChange={setIncludeInactive}
+                />
+              </div>
+            )}
+            <HousePointDialog houses={houses.data?.items ?? []} onNotice={setNotice} />
+            {!online && (canManage || canAward) && (
+              <span className="text-body-sm text-text-secondary">{t("m64.action.offline")}</span>
+            )}
+          </div>
         </div>
+        {notice && (
+          <p role="status" className="text-body-sm text-success-text">
+            {t(notice)}
+          </p>
+        )}
         {!standings ? (
           <TimeQueryState query={houses} />
         ) : standings.length === 0 ? (
@@ -72,7 +95,13 @@ export function HousesTab({ canManage }: { readonly canManage: boolean }) {
         ) : (
           <ul aria-label={t("m64.houses.latestPoints")} className="space-y-2">
             {points.data.items.map((point) => (
-              <HousePointRow key={point.id} point={point} house={houseById.get(point.houseId)} />
+              <HousePointRow
+                key={point.id}
+                point={point}
+                house={houseById.get(point.houseId)}
+                houses={houses.data?.items ?? []}
+                onNotice={setNotice}
+              />
             ))}
           </ul>
         )}
@@ -121,9 +150,13 @@ function HouseStandingRow({
 function HousePointRow({
   point,
   house,
+  houses,
+  onNotice,
 }: {
   readonly point: HousePoint;
   readonly house: House | undefined;
+  readonly houses: readonly House[];
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -146,6 +179,9 @@ function HousePointRow({
       </div>
       <p className="text-body-sm text-text-primary">{point.reason}</p>
       {point.learnerId !== null && <PointLearner learnerId={point.learnerId} />}
+      <div className="pt-1">
+        <HousePointDialog houses={houses} correctionOf={point} onNotice={onNotice} />
+      </div>
     </li>
   );
 }
