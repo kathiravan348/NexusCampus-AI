@@ -23703,6 +23703,350 @@
     "message": "Unknown card",
     "description": "Access tap denied reason: unknown_card."
   },
+  "m56.action.offline": {
+    "message": "Needs a connection",
+    "description": "Status notice shown next to online-only M56 write buttons when offline."
+  },
+  "m56.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an M56 write returns 409 conflict."
+  },
+  "m56.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an M56 write returns 403 forbidden."
+  },
+  "m56.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M56 write returns 404 not found."
+  },
+  "m56.action.invalid": {
+    "message": "Check the highlighted fields and try again.",
+    "description": "Generic validation error for an M56 write form."
+  },
+  "m56.action.failed": {
+    "message": "Could not save. Try again.",
+    "description": "Fallback error when an M56 write fails unexpectedly."
+  },
+  "m56.action.saving": {
+    "message": "Saving…",
+    "description": "Button label while an M56 write request is in flight."
+  },
+  "m56.topUp.open": {
+    "message": "Top up",
+    "description": "Button that opens the top-up dialog on an opened wallet in M56."
+  },
+  "m56.topUp.title": {
+    "message": "Top up wallet",
+    "description": "Modal title for topping up a wallet in M56."
+  },
+  "m56.topUp.description": {
+    "message": "Record a top-up payment for this wallet using the provider reference.",
+    "description": "Modal description for topping up a wallet in M56."
+  },
+  "m56.topUp.amount": {
+    "message": "Amount ({currency})",
+    "description": "Label for the top-up amount field in major units of the wallet currency."
+  },
+  "m56.topUp.amountHint": {
+    "message": "Enter the amount in major units, for example 25.00.",
+    "description": "Helper text under the top-up amount field in M56."
+  },
+  "m56.topUp.amountInvalid": {
+    "message": "Enter a valid positive amount.",
+    "description": "Validation error when the top-up amount is missing, zero, negative or out of range."
+  },
+  "m56.topUp.providerLabel": {
+    "message": "Payment provider",
+    "description": "Label for the payment provider select in the M56 top-up dialog."
+  },
+  "m56.topUp.providerRequired": {
+    "message": "Select a payment provider.",
+    "description": "Validation error when no payment provider is selected in the M56 top-up dialog."
+  },
+  "m56.topUp.providerOption.demoPay": {
+    "message": "Demo Pay",
+    "description": "Payment provider option in M56 top-up dialog: demo-pay."
+  },
+  "m56.topUp.providerOption.cardGateway": {
+    "message": "Card gateway",
+    "description": "Payment provider option in M56 top-up dialog: card-gateway."
+  },
+  "m56.topUp.providerOption.bankTransfer": {
+    "message": "Bank transfer",
+    "description": "Payment provider option in M56 top-up dialog: bank-transfer."
+  },
+  "m56.topUp.providerOption.upi": {
+    "message": "UPI",
+    "description": "Payment provider option in M56 top-up dialog: upi."
+  },
+  "m56.topUp.reference": {
+    "message": "Provider reference",
+    "description": "Label for the payment provider reference input in the M56 top-up dialog."
+  },
+  "m56.topUp.referenceHint": {
+    "message": "Enter the reference number from the payment provider.",
+    "description": "Helper text under the provider reference input in M56."
+  },
+  "m56.topUp.referenceRequired": {
+    "message": "Enter the provider reference.",
+    "description": "Validation error when the provider reference is blank or too long in M56."
+  },
+  "m56.topUp.submit": {
+    "message": "Top up",
+    "description": "Submit button label inside the M56 top-up dialog."
+  },
+  "m56.topUp.succeeded": {
+    "message": "Wallet topped up",
+    "description": "Success status notice after topping up a wallet in M56 (must not include amount)."
+  },
+  "m56.limit.edit.open": {
+    "message": "Set spending limits",
+    "description": "Button that opens the spending limits dialog on a learner wallet in M56."
+  },
+  "m56.limit.edit.title": {
+    "message": "Set spending limits",
+    "description": "Modal title for editing spending limits in M56."
+  },
+  "m56.limit.edit.description": {
+    "message": "Set daily and weekly spending limits or block spending categories.",
+    "description": "Modal description for editing spending limits in M56."
+  },
+  "m56.limit.edit.daily": {
+    "message": "Daily limit ({currency})",
+    "description": "Label for the daily spending limit field in M56."
+  },
+  "m56.limit.edit.weekly": {
+    "message": "Weekly limit ({currency})",
+    "description": "Label for the weekly spending limit field in M56."
+  },
+  "m56.limit.edit.emptyHint": {
+    "message": "Leave empty for no limit.",
+    "description": "Helper text under daily and weekly spending limit fields in M56."
+  },
+  "m56.limit.edit.amountInvalid": {
+    "message": "Enter a valid non-negative amount.",
+    "description": "Validation error when a daily or weekly spending limit is invalid in M56."
+  },
+  "m56.limit.edit.weeklyBelowDaily": {
+    "message": "Weekly limit must be at least the daily limit.",
+    "description": "Validation error when the weekly spending limit is below the daily limit in M56."
+  },
+  "m56.limit.edit.blockedLegend": {
+    "message": "Blocked categories",
+    "description": "Fieldset legend for blocked spending category checkboxes in M56."
+  },
+  "m56.limit.edit.submit": {
+    "message": "Save limits",
+    "description": "Submit button label in the M56 spending limits dialog."
+  },
+  "m56.limit.saved": {
+    "message": "Spending limits saved",
+    "description": "Success status notice after saving spending limits in M56."
+  },
+  "m56.wallet.freeze.open": {
+    "message": "Freeze wallet",
+    "description": "Button that opens the freeze wallet confirmation dialog in M56."
+  },
+  "m56.wallet.freeze.title": {
+    "message": "Freeze wallet",
+    "description": "Confirmation modal title for freezing a wallet in M56."
+  },
+  "m56.wallet.freeze.confirm": {
+    "message": "Freezing stops top-ups and purchases until the wallet is unfrozen.",
+    "description": "Confirmation text for freezing a wallet in M56."
+  },
+  "m56.wallet.freeze.submit": {
+    "message": "Freeze wallet",
+    "description": "Confirm button inside the freeze wallet dialog in M56."
+  },
+  "m56.wallet.frozen": {
+    "message": "Wallet frozen",
+    "description": "Success status notice after freezing a wallet in M56."
+  },
+  "m56.wallet.unfreeze.open": {
+    "message": "Unfreeze wallet",
+    "description": "Button that opens the unfreeze wallet confirmation dialog in M56."
+  },
+  "m56.wallet.unfreeze.title": {
+    "message": "Unfreeze wallet",
+    "description": "Confirmation modal title for unfreezing a wallet in M56."
+  },
+  "m56.wallet.unfreeze.confirm": {
+    "message": "Unfreezing allows top-ups and purchases on this wallet again.",
+    "description": "Confirmation text for unfreezing a wallet in M56."
+  },
+  "m56.wallet.unfreeze.submit": {
+    "message": "Unfreeze wallet",
+    "description": "Confirm button inside the unfreeze wallet dialog in M56."
+  },
+  "m56.wallet.unfrozen": {
+    "message": "Wallet unfrozen",
+    "description": "Success status notice after unfreezing a wallet in M56."
+  },
+  "m56.entry.add.open": {
+    "message": "Add ledger entry",
+    "description": "Button that opens the add ledger entry dialog in M56."
+  },
+  "m56.entry.add.title": {
+    "message": "Add ledger entry",
+    "description": "Modal title for adding a ledger entry in M56."
+  },
+  "m56.entry.add.description": {
+    "message": "Record an adjustment, refund or reversal as a new ledger entry.",
+    "description": "Modal description for adding a ledger entry in M56."
+  },
+  "m56.entry.add.kind": {
+    "message": "Entry kind",
+    "description": "Label for the ledger entry kind select in M56."
+  },
+  "m56.entry.add.amount": {
+    "message": "Amount ({currency})",
+    "description": "Label for the ledger entry amount input in M56."
+  },
+  "m56.entry.add.refundHint": {
+    "message": "Enter a positive amount in major units.",
+    "description": "Helper text under the amount field when recording a refund in M56."
+  },
+  "m56.entry.add.adjustmentHint": {
+    "message": "Enter a positive or negative amount in major units.",
+    "description": "Helper text under the amount field when recording an adjustment in M56."
+  },
+  "m56.entry.add.amountInvalid": {
+    "message": "Enter a valid non-zero amount.",
+    "description": "Validation error when an adjustment amount is zero or invalid in M56."
+  },
+  "m56.entry.add.refundPositive": {
+    "message": "Enter a positive refund amount.",
+    "description": "Validation error when a refund amount is zero, negative or invalid in M56."
+  },
+  "m56.entry.add.reversesEntry": {
+    "message": "Entry to reverse",
+    "description": "Label for the entry picker when recording a reversal in M56."
+  },
+  "m56.entry.add.reversesPlaceholder": {
+    "message": "Select an entry",
+    "description": "Placeholder option for the entry picker when recording a reversal in M56."
+  },
+  "m56.entry.add.reversesRequired": {
+    "message": "Select an entry to reverse.",
+    "description": "Validation error when no entry is selected for a reversal in M56."
+  },
+  "m56.entry.add.noReversible": {
+    "message": "No entries are available to reverse.",
+    "description": "Shown when a wallet has no unreversed entries available to reverse in M56."
+  },
+  "m56.entry.add.reversalOption": {
+    "message": "{kind} · {amount} · {at}",
+    "description": "Option label in the reversal entry picker in M56."
+  },
+  "m56.entry.add.submit": {
+    "message": "Record entry",
+    "description": "Submit button inside the add ledger entry dialog in M56."
+  },
+  "m56.entry.added": {
+    "message": "Ledger entry recorded",
+    "description": "Success status notice after adding a ledger entry in M56 (must not include amount)."
+  },
+  "m56.card.reportLost.open": {
+    "message": "Report lost",
+    "description": "Button to report an active campus card lost in M56."
+  },
+  "m56.card.reportLost.title": {
+    "message": "Report card lost",
+    "description": "Confirmation modal title for reporting a campus card lost in M56."
+  },
+  "m56.card.reportLost.confirm": {
+    "message": "Mark this card as lost so it cannot be used normally.",
+    "description": "Confirmation text for reporting a campus card lost in M56."
+  },
+  "m56.card.reportLost.submit": {
+    "message": "Report lost",
+    "description": "Confirm button inside the report card lost dialog in M56."
+  },
+  "m56.card.reportedLost": {
+    "message": "Card reported lost",
+    "description": "Success status notice after reporting a card lost in M56 (no card digits or name)."
+  },
+  "m56.card.block.open": {
+    "message": "Block card",
+    "description": "Button to permanently block an active or lost campus card in M56."
+  },
+  "m56.card.block.title": {
+    "message": "Block card",
+    "description": "Confirmation modal title for permanently blocking a campus card in M56."
+  },
+  "m56.card.block.confirm": {
+    "message": "Blocking a card is permanent and cannot be undone.",
+    "description": "Confirmation text for blocking a campus card in M56."
+  },
+  "m56.card.block.submit": {
+    "message": "Block card",
+    "description": "Confirm button inside the block card dialog in M56."
+  },
+  "m56.card.blocked": {
+    "message": "Card blocked",
+    "description": "Success status notice after blocking a card in M56 (no card digits or name)."
+  },
+  "m56.tap.record.open": {
+    "message": "Record tap",
+    "description": "Button that opens the record access tap modal in M56."
+  },
+  "m56.tap.record.title": {
+    "message": "Record access tap",
+    "description": "Modal title for recording a door or turnstile access tap in M56."
+  },
+  "m56.tap.record.description": {
+    "message": "Record a door or turnstile card tap. Saved on this device when offline.",
+    "description": "Modal description for recording an access tap in M56."
+  },
+  "m56.tap.record.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Notice shown when Record tap is disabled because this device has no registered device ID."
+  },
+  "m56.tap.record.card": {
+    "message": "Card",
+    "description": "Label for the card picker (by last 4 digits) in the M56 record tap dialog."
+  },
+  "m56.tap.record.cardPlaceholder": {
+    "message": "Select a card",
+    "description": "Placeholder option for the card picker in the M56 record tap dialog."
+  },
+  "m56.tap.record.cardRequired": {
+    "message": "Select a card.",
+    "description": "Validation error when no card is selected in the M56 record tap dialog."
+  },
+  "m56.tap.record.reader": {
+    "message": "Reader ID",
+    "description": "Label for the door or turnstile reader ID input in the M56 record tap dialog."
+  },
+  "m56.tap.record.readerRequired": {
+    "message": "Enter the reader ID.",
+    "description": "Validation error when reader ID is missing in the M56 record tap dialog."
+  },
+  "m56.tap.record.result": {
+    "message": "Result",
+    "description": "Label for the access tap result select (granted or denied) in M56."
+  },
+  "m56.tap.record.deniedReason": {
+    "message": "Denied reason",
+    "description": "Label for the denied reason select when an access tap is denied in M56."
+  },
+  "m56.tap.record.deniedReasonRequired": {
+    "message": "Select a denied reason.",
+    "description": "Validation error when denied reason is missing for a denied tap in M56."
+  },
+  "m56.tap.record.submit": {
+    "message": "Save tap",
+    "description": "Submit button inside the M56 record access tap dialog."
+  },
+  "m56.tap.recorded": {
+    "message": "Tap recorded",
+    "description": "Success status notice after recording an access tap online in M56 (no card digits)."
+  },
+  "m56.tap.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice after queuing an access tap offline in M56 (no card digits)."
+  },
   "m60.permission.visitorRead": {
     "message": "View visitors",
     "description": "Permission description: View visitor passes and expected visits."

@@ -1,11 +1,18 @@
 import { AccessTapSchema, type AccessTap } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useAccessTaps, useCampusCards } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AccessTapForm } from "./AccessTapForm";
 import { card } from "./WalletsTab";
 
 type TapResult = AccessTap["result"];
@@ -19,6 +26,7 @@ const RESULT_TONE: Readonly<Record<TapResult, "success" | "danger">> = {
 export function AccessTapsTab() {
   const t = useText();
   const [result, setResult] = useState<TapResult | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const taps = useAccessTaps(result === "" ? {} : { result });
   const cards = useCampusCards();
 
@@ -40,7 +48,17 @@ export function AccessTapsTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m56.tab.accessTaps")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m56.tab.accessTaps")}</h2>
+        <AccessTapForm cards={cards.data?.items ?? []} onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m56.filter.result")}
