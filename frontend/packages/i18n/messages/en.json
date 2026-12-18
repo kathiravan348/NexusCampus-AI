@@ -22963,6 +22963,10 @@
     "message": "Suggestion rejected",
     "description": "Live status notice after rejecting an AI route suggestion."
   },
+  "m52.learner.fallback": {
+    "message": "Learner",
+    "description": "Fallback label for a learner in Transport forms when their name is unavailable"
+  },
   "m53.permission.hostelRead": {
     "message": "View hostel",
     "description": "Permission description: View hostel blocks, rooms and allocations."

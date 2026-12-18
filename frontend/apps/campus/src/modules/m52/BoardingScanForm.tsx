@@ -60,7 +60,7 @@ function BoardingScanFields({
     return [...validAssignments.keys()].map((id) => {
       const learner = canReadLearners ? learnerById.get(id) : undefined;
       const name = learner ? byPerson.get(learner.personId) : undefined;
-      return { value: id, label: name ?? t("m61.patient.learner") };
+      return { value: id, label: name ?? t("m52.learner.fallback") };
     });
   }, [validAssignments, canReadLearners, learners.data, people.data, t]);
 

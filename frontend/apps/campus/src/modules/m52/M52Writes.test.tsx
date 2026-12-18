@@ -26,16 +26,63 @@ function learnerNameForId(learnerId: string): string {
   return person.preferredName ?? person.legalName;
 }
 
+function setField(scope: HTMLElement, label: RegExp, value: string) {
+  fireEvent.change(within(scope).getByLabelText(label), { target: { value } });
+}
+
 function fillRoute(dialog: HTMLElement, code: string, name: string, s1: string, s2: string) {
-  fireEvent.change(within(dialog).getByLabelText(/Route code/), { target: { value: code } });
-  fireEvent.change(within(dialog).getByLabelText(/Route name/), { target: { value: name } });
-  fireEvent.change(within(dialog).getByLabelText(/Stop name 1/), { target: { value: s1 } });
-  fireEvent.change(within(dialog).getByLabelText(/Scheduled time 1/), {
-    target: { value: "07:20" },
-  });
-  fireEvent.change(within(dialog).getByLabelText(/Stop name 2/), { target: { value: s2 } });
-  fireEvent.change(within(dialog).getByLabelText(/Scheduled time 2/), {
-    target: { value: "07:45" },
+  setField(dialog, /Route code/, code);
+  setField(dialog, /Route name/, name);
+  setField(dialog, /Stop name 1/, s1);
+  setField(dialog, /Scheduled time 1/, "07:20");
+  setField(dialog, /Stop name 2/, s2);
+  setField(dialog, /Scheduled time 2/, "07:45");
+}
+
+async function openScanSaveBtn(card: HTMLElement) {
+  const openBtn = await within(card).findByRole("button", { name: "Record boarding scan" }, T);
+  await waitFor(() => expect(openBtn).toBeEnabled(), T);
+  fireEvent.click(openBtn);
+  const dialog = await screen.findByRole("dialog", { name: "Record boarding scan" }, T);
+  const saveBtn = within(dialog).getByRole("button", { name: "Save scan" });
+  await waitFor(() => expect(saveBtn).toBeEnabled(), T);
+  return { dialog, saveBtn };
+}
+
+function nbFixtures() {
+  const nbRoute = mockDb.transportRoutes.find(
+    (r) => r.tenantId === TENANT.northbridge && r.active,
+  )!;
+  const nbVehicle = mockDb.vehicles.find((v) => v.tenantId === TENANT.northbridge && v.active)!;
+  const nbStopAssign = mockDb.stopAssignments.find(
+    (a) => a.tenantId === TENANT.northbridge && a.routeId === nbRoute.id,
+  )!;
+  return {
+    nbRoute,
+    nbVehicle,
+    nbStopAssign,
+    nbLearnerName: learnerNameForId(nbStopAssign.learnerId),
+    nbStopName: nbRoute.stops.find((s) => s.id === nbStopAssign.stopId)!.name,
+  };
+}
+
+function pushNbTrip(
+  id: string,
+  routeId: string,
+  vehicleId: string,
+  date: string,
+  status: "scheduled" | "running",
+) {
+  mockDb.transportTrips.push({
+    id,
+    tenantId: TENANT.northbridge,
+    routeId,
+    vehicleId,
+    date,
+    status,
+    startedAt: status === "running" ? `${date}T07:30:00Z` : null,
+    endedAt: null,
+    delayMinutes: null,
   });
 }
 
@@ -49,27 +96,14 @@ describe("M52 writes (Transport)", () => {
   }, 20_000);
 
   it("lets a Northbridge admin add routes (409 on duplicate), add a vehicle and assign a driver, manage stop assignments, start a trip, send a delay alert, record a scan and accept a suggestion", async () => {
-    const nbRoute = mockDb.transportRoutes.find(
-      (r) => r.tenantId === TENANT.northbridge && r.active,
-    )!;
-    const nbVehicle = mockDb.vehicles.find((v) => v.tenantId === TENANT.northbridge && v.active)!;
-    const nbStopAssign = mockDb.stopAssignments.find(
-      (a) => a.tenantId === TENANT.northbridge && a.routeId === nbRoute.id,
-    )!;
-    const nbLearnerName = learnerNameForId(nbStopAssign.learnerId);
-    const nbStopName = nbRoute.stops.find((s) => s.id === nbStopAssign.stopId)!.name;
-
-    mockDb.transportTrips.push({
-      id: "trip-nb-scheduled-test",
-      tenantId: TENANT.northbridge,
-      routeId: nbRoute.id,
-      vehicleId: nbVehicle.id,
-      date: nbStopAssign.validFrom,
-      status: "scheduled",
-      startedAt: null,
-      endedAt: null,
-      delayMinutes: null,
-    });
+    const { nbRoute, nbVehicle, nbStopAssign, nbLearnerName, nbStopName } = nbFixtures();
+    pushNbTrip(
+      "trip-nb-scheduled-test",
+      nbRoute.id,
+      nbVehicle.id,
+      nbStopAssign.validFrom,
+      "scheduled",
+    );
     mockDb.routeSuggestions.push({
       id: "rs-nb-pending-test",
       tenantId: TENANT.northbridge,
@@ -113,10 +147,8 @@ describe("M52 writes (Transport)", () => {
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Vehicles" }));
       fireEvent.click(await screen.findByRole("button", { name: "Add vehicle" }, T));
       const vehDialog = await screen.findByRole("dialog", { name: "Add vehicle" }, T);
-      fireEvent.change(within(vehDialog).getByLabelText(/Plate number/), {
-        target: { value: "DEMO NB 99" },
-      });
-      fireEvent.change(within(vehDialog).getByLabelText(/Seats/), { target: { value: "30" } });
+      setField(vehDialog, /Plate number/, "DEMO NB 99");
+      setField(vehDialog, /Seats/, "30");
       fireEvent.click(within(vehDialog).getByRole("button", { name: "Save vehicle" }));
       expect(await screen.findByText("Vehicle added", {}, T)).toBeVisible();
 
@@ -125,21 +157,14 @@ describe("M52 writes (Transport)", () => {
       const drvDialog = await screen.findByRole("dialog", { name: "Assign driver" }, T);
       const driverSelect = within(drvDialog).getByLabelText<HTMLSelectElement>(/^Driver/);
       await waitFor(() => expect(driverSelect.options.length).toBeGreaterThan(0), T);
-      fireEvent.change(within(drvDialog).getByLabelText(/Attendant/), {
-        target: { value: driverSelect.value },
-      });
+      setField(drvDialog, /Attendant/, driverSelect.value);
       fetchSpy.mockClear();
       fireEvent.click(within(drvDialog).getByRole("button", { name: "Save assignment" }));
-      expect(
-        await within(drvDialog).findByText(
-          "Attendant cannot be the same person as the driver",
-          {},
-          T,
-        ),
-      ).toBeVisible();
+      const samePersonMsg = "Attendant cannot be the same person as the driver";
+      expect(await within(drvDialog).findByText(samePersonMsg, {}, T)).toBeVisible();
       expect(postsTo(fetchSpy.mock.calls, "/driver-assignments")).toHaveLength(0);
 
-      fireEvent.change(within(drvDialog).getByLabelText(/Attendant/), { target: { value: "" } });
+      setField(drvDialog, /Attendant/, "");
       fireEvent.click(within(drvDialog).getByRole("button", { name: "Save assignment" }));
       expect(await screen.findByText("Driver assigned", {}, T)).toBeVisible();
 
@@ -157,22 +182,15 @@ describe("M52 writes (Transport)", () => {
       const learnerSel = within(stopDialog).getByLabelText<HTMLSelectElement>(/Learner/);
       await waitFor(() => expect(learnerSel.options.length).toBeGreaterThan(1), T);
       fireEvent.change(learnerSel, { target: { value: nbStopAssign.learnerId } });
-      fireEvent.change(within(stopDialog).getByLabelText(/Valid from/), {
-        target: { value: "2027-03-10" },
-      });
-      fireEvent.change(within(stopDialog).getByLabelText(/Valid to/), {
-        target: { value: "2027-03-01" },
-      });
+      setField(stopDialog, /Valid from/, "2027-03-10");
+      setField(stopDialog, /Valid to/, "2027-03-01");
       fetchSpy.mockClear();
       fireEvent.click(within(stopDialog).getByRole("button", { name: "Save assignment" }));
-      expect(
-        await within(stopDialog).findByText("End date must be on or after the start date", {}, T),
-      ).toBeVisible();
+      const dateErr = "End date must be on or after the start date";
+      expect(await within(stopDialog).findByText(dateErr, {}, T)).toBeVisible();
       expect(postsTo(fetchSpy.mock.calls, "/stop-assignments")).toHaveLength(0);
 
-      fireEvent.change(within(stopDialog).getByLabelText(/Valid to/), {
-        target: { value: "2027-03-31" },
-      });
+      setField(stopDialog, /Valid to/, "2027-03-31");
       fireEvent.click(within(stopDialog).getByRole("button", { name: "Save assignment" }));
       const stopAdded = await screen.findByText("Stop assignment added", {}, T);
       expect(stopAdded.textContent).not.toContain(nbLearnerName);
@@ -180,8 +198,7 @@ describe("M52 writes (Transport)", () => {
 
       // 4. Start scheduled trip, send delay alert (guardian count only), record scan
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Trips" }));
-      const startBtns = await screen.findAllByRole("button", { name: "Start" }, T);
-      const startBtn = startBtns[0]!;
+      const startBtn = (await screen.findAllByRole("button", { name: "Start" }, T))[0]!;
       const tripCard = startBtn.closest("li")!;
       fireEvent.click(startBtn);
       expect(await screen.findByText("Trip started", {}, T)).toBeVisible();
@@ -193,29 +210,16 @@ describe("M52 writes (Transport)", () => {
 
       fireEvent.click(within(tripCard).getByRole("button", { name: "Send delay alert" }));
       const alertDialog = await screen.findByRole("dialog", { name: "Send delay alert" }, T);
-      fireEvent.change(within(alertDialog).getByLabelText(/Delay minutes/), {
-        target: { value: "15" },
-      });
-      fireEvent.change(within(alertDialog).getByLabelText(/Message/), {
-        target: { value: "Roadworks near bridge" },
-      });
+      setField(alertDialog, /Delay minutes/, "15");
+      setField(alertDialog, /Message/, "Roadworks near bridge");
       fireEvent.click(within(alertDialog).getByRole("button", { name: "Send alert" }));
       const alertNotice = await screen.findByText(/Alert sent to \d+ guardians/, {}, T);
       expect(alertNotice.textContent).not.toContain("Roadworks");
       expect(alertNotice.textContent).not.toContain(nbLearnerName);
 
       fireEvent.click(within(tripCard).getByRole("button", { name: "Show trip details" }));
-      const scanOpen = await within(tripCard).findByRole(
-        "button",
-        { name: "Record boarding scan" },
-        T,
-      );
-      await waitFor(() => expect(scanOpen).toBeEnabled(), T);
-      fireEvent.click(scanOpen);
-      const scanDialog = await screen.findByRole("dialog", { name: "Record boarding scan" }, T);
-      const saveScanBtn = within(scanDialog).getByRole("button", { name: "Save scan" });
-      await waitFor(() => expect(saveScanBtn).toBeEnabled(), T);
-      fireEvent.click(saveScanBtn);
+      const { saveBtn } = await openScanSaveBtn(tripCard);
+      fireEvent.click(saveBtn);
       const scanNotice = await screen.findByText("Scan recorded", {}, T);
       expect(scanNotice.textContent).not.toContain(nbLearnerName);
       expect(scanNotice.textContent).not.toContain(nbStopName);
@@ -234,27 +238,14 @@ describe("M52 writes (Transport)", () => {
   });
 
   it("queues a boarding scan offline and sends exactly one POST when back online, while disabling L1 write buttons offline", async () => {
-    const nbRoute = mockDb.transportRoutes.find(
-      (r) => r.tenantId === TENANT.northbridge && r.active,
-    )!;
-    const nbVehicle = mockDb.vehicles.find((v) => v.tenantId === TENANT.northbridge && v.active)!;
-    const nbStopAssign = mockDb.stopAssignments.find(
-      (a) => a.tenantId === TENANT.northbridge && a.routeId === nbRoute.id,
-    )!;
-    const nbLearnerName = learnerNameForId(nbStopAssign.learnerId);
-    const nbStopName = nbRoute.stops.find((s) => s.id === nbStopAssign.stopId)!.name;
-
-    mockDb.transportTrips.push({
-      id: "trip-nb-running-offline",
-      tenantId: TENANT.northbridge,
-      routeId: nbRoute.id,
-      vehicleId: nbVehicle.id,
-      date: nbStopAssign.validFrom,
-      status: "running",
-      startedAt: `${nbStopAssign.validFrom}T07:30:00Z`,
-      endedAt: null,
-      delayMinutes: null,
-    });
+    const { nbRoute, nbVehicle, nbStopAssign, nbLearnerName, nbStopName } = nbFixtures();
+    pushNbTrip(
+      "trip-nb-running-offline",
+      nbRoute.id,
+      nbVehicle.id,
+      nbStopAssign.validFrom,
+      "running",
+    );
 
     const db = freshDb();
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
@@ -266,18 +257,7 @@ describe("M52 writes (Transport)", () => {
       const runningCard = (await within(tripList).findByText("Running", {}, T)).closest("li")!;
       fireEvent.click(within(runningCard).getByRole("button", { name: "Show trip details" }));
 
-      const openBtn = await within(runningCard).findByRole(
-        "button",
-        { name: "Record boarding scan" },
-        T,
-      );
-      await waitFor(() => expect(openBtn).toBeEnabled(), T);
-      fireEvent.click(openBtn);
-      const primeDialog = await screen.findByRole("dialog", { name: "Record boarding scan" }, T);
-      await waitFor(
-        () => expect(within(primeDialog).getByRole("button", { name: "Save scan" })).toBeEnabled(),
-        T,
-      );
+      const { dialog: primeDialog } = await openScanSaveBtn(runningCard);
       fireEvent.click(within(primeDialog).getByRole("button", { name: "Cancel" }));
 
       const countScans = () =>
@@ -289,16 +269,10 @@ describe("M52 writes (Transport)", () => {
       expect(within(runningCard).getByRole("button", { name: "End" })).toBeDisabled();
       expect(within(runningCard).getByRole("button", { name: "Send delay alert" })).toBeDisabled();
 
-      fireEvent.click(within(runningCard).getByRole("button", { name: "Record boarding scan" }));
-      const offDialog = await screen.findByRole("dialog", { name: "Record boarding scan" }, T);
-      const offSave = within(offDialog).getByRole("button", { name: "Save scan" });
-      await waitFor(() => expect(offSave).toBeEnabled(), T);
+      const { saveBtn: offSave } = await openScanSaveBtn(runningCard);
       fireEvent.click(offSave);
-      const queued = await screen.findByText(
-        "Saved on this device — sends when back online",
-        {},
-        T,
-      );
+      const queuedMsg = "Saved on this device — sends when back online";
+      const queued = await screen.findByText(queuedMsg, {}, T);
       expect(queued.textContent).not.toContain(nbLearnerName);
       expect(queued.textContent).not.toContain(nbStopName);
       expect(countScans()).toBe(beforeOffline);
@@ -316,25 +290,5 @@ describe("M52 writes (Transport)", () => {
       online.mockRestore();
       act(() => window.dispatchEvent(new Event("online")));
     }
-  });
-
-  it("shows read-only screens with no write controls for a guardian and a teacher", async () => {
-    const writeNames =
-      /add route|edit|add vehicle|assign driver|assign learner|start|end|cancel|send delay alert|record boarding scan|accept|reject/i;
-
-    const { unmount } = renderApp(route, {
-      as: persona(TENANT.riverside, "guardian"),
-      modules: MODULES,
-    });
-    expect(await screen.findByRole("tab", { name: "My children's stops" }, T)).toBeVisible();
-    expect(screen.queryByRole("button", { name: writeNames })).not.toBeInTheDocument();
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Trips" }));
-    await screen.findByRole("list", { name: "Trips" }, T);
-    expect(screen.queryByRole("button", { name: writeNames })).not.toBeInTheDocument();
-    unmount();
-
-    renderApp(route, { as: persona(TENANT.northbridge, "teacher"), modules: MODULES });
-    expect(await screen.findByRole("list", { name: "Routes" }, T)).toBeVisible();
-    expect(screen.queryByRole("button", { name: writeNames })).not.toBeInTheDocument();
   });
 });

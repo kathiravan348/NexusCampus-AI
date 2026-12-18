@@ -5740,6 +5740,7 @@
   "m52.suggestion.action.accepted": "सुझाव स्वीकार किया गया",
   "m52.suggestion.action.edited": "सुझाव संपादित के रूप में चिह्नित किया गया",
   "m52.suggestion.action.rejected": "सुझाव अस्वीकार किया गया",
+  "m52.learner.fallback": "शिक्षार्थी",
   "m53.permission.hostelRead": "छात्रावास देखें",
   "m53.permission.hostelManage": "छात्रावास प्रबंधित करें",
   "m53.permission.rollcallRecord": "छात्रावास हाज़िरी लें",

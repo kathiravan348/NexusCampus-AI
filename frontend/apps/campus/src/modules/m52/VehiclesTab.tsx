@@ -8,7 +8,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { dayIn } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { DriverAssignmentDialog } from "./AssignmentDialogs";
+import { DriverAssignmentDialog } from "./DriverAssignmentDialog";
 import { card } from "./RoutesTab";
 import { VehicleDialog } from "./VehicleDialog";
 

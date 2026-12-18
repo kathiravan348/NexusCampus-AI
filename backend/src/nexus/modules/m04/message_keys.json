@@ -4060,6 +4060,7 @@
   "m52.filter.includeInactive",
   "m52.filter.kind",
   "m52.filter.status",
+  "m52.learner.fallback",
   "m52.nav.summary",
   "m52.nav.title",
   "m52.page.intro",

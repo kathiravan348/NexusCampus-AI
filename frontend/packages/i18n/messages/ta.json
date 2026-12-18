@@ -5740,6 +5740,7 @@
   "m52.suggestion.action.accepted": "பரிந்துரை ஏற்கப்பட்டது",
   "m52.suggestion.action.edited": "பரிந்துரை திருத்தப்பட்டதாகக் குறிக்கப்பட்டது",
   "m52.suggestion.action.rejected": "பரிந்துரை நிராகரிக்கப்பட்டது",
+  "m52.learner.fallback": "மாணவர்",
   "m53.permission.hostelRead": "விடுதியைப் பார்",
   "m53.permission.hostelManage": "விடுதியை நிர்வகி",
   "m53.permission.rollcallRecord": "விடுதி வருகைப் பதிவு எடு",
