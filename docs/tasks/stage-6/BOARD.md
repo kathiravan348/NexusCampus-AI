@@ -45,7 +45,7 @@
 | NEX-525 | M52 Transport screens, read only (D197: writes split to NEX-582 / 583) | C | done | Gemini | 556, 524 |
 | NEX-526 | M53 Hostel & boarding screens, read only (D197: writes split to NEX-584 / 585) | C | done | Gemini | 557, 525 |
 | NEX-527 | M64 Events, clubs & activities screens, read only (D197: writes split to NEX-586 / 587) | C | planned | → Gemini | 558, 526 |
-| NEX-528 | M65 Sports & athletics | C | draft | — | 559, 527 |
+| NEX-528 | M65 Sports & athletics screens, read only (D197: writes split to NEX-588 / 589) | C | planned | → Gemini | 559, 527 |
 | NEX-529 | M66 Trips & consent (offline L2 roll calls) | C | draft | — | 560, 528 |
 | NEX-530 | M67 Placement & careers (AI suggestions, a person decides) | C | draft | — | 561, 529 |
 | NEX-531 | M68 Internships & apprenticeships | C | draft | — | 562, 530 |
@@ -72,7 +72,7 @@
 | NEX-558 | MSW handlers + services (M64): events & clubs; wires Stage 6 access on the first (D195) | B | done | Codex | 545, 557 |
 | NEX-546 | Fixtures (M65): sports for the 5 demo tenants (D195: one module per task) | B | done | Gemini | 545 |
 | NEX-559 | MSW handlers + services (M65): sports; wires Stage 6 access on the first (D195) | B | planned | → Codex | 546, 558 |
-| NEX-547 | Fixtures (M66): trips & consent for the 5 demo tenants (D195: one module per task) | B | draft | — | 546 |
+| NEX-547 | Fixtures (M66): trips & consent for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 546 |
 | NEX-560 | MSW handlers + services (M66): trips & consent; wires Stage 6 access on the first (D195) | B | draft | — | 547, 559 |
 | NEX-548 | Fixtures (M67): placement for the 5 demo tenants (D195: one module per task) | B | draft | — | 547 |
 | NEX-561 | MSW handlers + services (M67): placement; wires Stage 6 access on the first (D195) | B | draft | — | 548, 560 |
@@ -105,3 +105,5 @@
 | NEX-585 | M53 write controls in the Hostel screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 584, 526 |
 | NEX-586 | M64 writes (mocks + services): events and clubs, memberships, registrations and tickets (free / online), offline door check-ins (L2 outbox), house point awards and corrections (append-only), plan draft decisions (D197) | B | draft | — | 558 |
 | NEX-587 | M64 write controls in the Events & clubs screens (offline L2 door check-ins), i18n, guides (D197) | C | draft | — | 586, 527 |
+| NEX-588 | M65 writes (mocks + services): teams and squads, fixtures and results, match contributions (append-only), offline pitch-side attendance (L2 outbox, append-only), restricted fitness entries; audited (D197) | B | draft | — | 559 |
+| NEX-589 | M65 write controls in the Sports & athletics screens (offline L2 attendance), i18n, guides (D197) | C | draft | — | 588, 528 |
