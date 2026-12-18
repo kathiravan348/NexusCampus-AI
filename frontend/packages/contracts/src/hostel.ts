@@ -237,3 +237,70 @@ export const AllocationSuggestionSchema = z
       issue(ctx, "decidedAt", "decidedAt is before createdAt");
   });
 export type AllocationSuggestion = z.infer<typeof AllocationSuggestionSchema>;
+
+export const HostelBlockInputSchema = HostelBlockSchema.omit({ id: true, tenantId: true });
+export type HostelBlockInput = z.infer<typeof HostelBlockInputSchema>;
+export const HostelRoomInputSchema = HostelRoomSchema.omit({ id: true, tenantId: true });
+export type HostelRoomInput = z.infer<typeof HostelRoomInputSchema>;
+export const BedAllocationInputSchema = z
+  .strictObject({
+    roomId: IdSchema,
+    bedNumber: BedAllocationSchema.shape.bedNumber,
+    learnerId: IdSchema,
+    fromDate: IsoDateSchema,
+    toDate: IsoDateSchema.nullable(),
+  })
+  .refine((a) => a.toDate === null || a.toDate >= a.fromDate, {
+    path: ["toDate"],
+    message: "toDate is before fromDate",
+  });
+export type BedAllocationInput = z.infer<typeof BedAllocationInputSchema>;
+export const BedAllocationEndInputSchema = z.strictObject({ endedReason: trimmed(200) });
+export type BedAllocationEndInput = z.infer<typeof BedAllocationEndInputSchema>;
+export const MessSubscriptionInputSchema = z
+  .strictObject(MessSubscriptionSchema.shape)
+  .omit({ id: true, tenantId: true })
+  .refine((m) => m.toDate >= m.fromDate, {
+    path: ["toDate"],
+    message: "toDate is before fromDate",
+  });
+export type MessSubscriptionInput = z.infer<typeof MessSubscriptionInputSchema>;
+export const RollCallInputSchema = RollCallSchema.omit({
+  id: true,
+  tenantId: true,
+  takenByStaffProfileId: true,
+}).extend({ deviceId: IdSchema });
+export type RollCallInput = z.infer<typeof RollCallInputSchema>;
+export const RollCallMarkInputSchema = RollCallMarkSchema.omit({ id: true, tenantId: true }).extend(
+  {
+    deviceId: IdSchema,
+  },
+);
+export type RollCallMarkInput = z.infer<typeof RollCallMarkInputSchema>;
+export const OutPassRequestInputSchema = z
+  .strictObject({
+    learnerId: IdSchema,
+    reason: OutPassSchema.shape.reason,
+    leaveAt: UtcDateTimeSchema,
+    returnBy: UtcDateTimeSchema,
+    collectorKind: CollectorKindSchema,
+    collectorRefId: IdSchema.nullable(),
+  })
+  .superRefine((pass, ctx) => {
+    const window = at(pass.returnBy) - at(pass.leaveAt);
+    if (window <= 0 || window > THIRTY_DAYS_MS) issue(ctx, "returnBy", "Invalid pass window");
+    const withRef = pass.collectorKind === "guardian" || pass.collectorKind === "authorised_person";
+    if (withRef !== (pass.collectorRefId !== null))
+      issue(ctx, "collectorRefId", "Invalid collector reference");
+  });
+export type OutPassRequestInput = z.infer<typeof OutPassRequestInputSchema>;
+export const OutPassDecisionInputSchema = z.strictObject({
+  decision: z.enum(["approved", "rejected"]),
+});
+export type OutPassDecisionInput = z.infer<typeof OutPassDecisionInputSchema>;
+export const AllocationSuggestionDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "edited", "rejected"]),
+});
+export type AllocationSuggestionDecisionInput = z.infer<
+  typeof AllocationSuggestionDecisionInputSchema
+>;

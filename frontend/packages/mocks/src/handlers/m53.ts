@@ -31,7 +31,7 @@ const FAMILY_READ = {
 
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
 
-function wardenBlockIds(viewer: Viewer): Set<string> {
+export function wardenBlockIds(viewer: Viewer): Set<string> {
   if (!viewer.permissions.has(RECORD)) return new Set();
   const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
