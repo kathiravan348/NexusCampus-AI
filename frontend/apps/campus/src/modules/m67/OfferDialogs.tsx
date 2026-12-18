@@ -5,14 +5,22 @@ import {
   type PlacementOffer,
 } from "@nexus/contracts";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useLocaleSettings, useMakeOffer, useRevokeOffer } from "@nexus/services";
+import {
+  ApiRequestError,
+  useLocaleSettings,
+  useMakeOffer,
+  useRevokeOffer,
+  useUploadPlacementFile,
+} from "@nexus/services";
 import { Button, Input, Modal } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { ActionFooter } from "./ActionFooter";
 import { m67ErrorKey, serverFieldPaths, useM67Permission } from "./actionError";
+import { OfferLetterField, placementUploadErrorKey } from "./OfferLetterField";
 
-type FieldName = "role" | "ctcAnnual" | "currency" | "joiningOn";
+type FieldName = "role" | "ctcAnnual" | "currency" | "joiningOn" | "offerLetterFileId";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
 
 function MakeOfferForm({
@@ -31,14 +39,18 @@ function MakeOfferForm({
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const settings = useLocaleSettings();
+  const upload = useUploadPlacementFile();
   const makeOffer = useMakeOffer();
 
   const [role, setRole] = useState(drive?.roles[0] ?? "");
   const [ctcText, setCtcText] = useState(drive?.ctcMin != null ? String(drive.ctcMin) : "");
   const [currency, setCurrency] = useState(drive?.currency ?? settings.data?.currency ?? "GBP");
   const [joiningOn, setJoiningOn] = useState("");
+  const [letterFile, setLetterFile] = useState<File | null>(null);
+  const [uploadedLetterId, setUploadedLetterId] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
+  const busy = upload.isPending || makeOffer.isPending;
 
   const ctcNum = ctcText.trim() ? Number(ctcText.trim()) : Number.NaN;
   const ctcPreview =
@@ -57,18 +69,41 @@ function MakeOfferForm({
     if (!/^[A-Z]{3}$/.test(cleanCurrency)) errors.currency = "m67.drive.form.currencyInvalid";
     if (Object.keys(errors).length > 0) return (setFieldErrors(errors), setSubmitError(null));
 
+    setFieldErrors({});
+    setSubmitError(null);
+
+    let letterFileId = uploadedLetterId;
+    if (letterFileId === null && letterFile !== null) {
+      try {
+        const uploaded = await upload.mutateAsync({
+          file: letterFile,
+          kind: "offer_letter",
+          applicationId: application.id,
+        });
+        letterFileId = uploaded.id;
+        setUploadedLetterId(uploaded.id);
+      } catch (err) {
+        if (err instanceof ApiRequestError && err.status === 422) {
+          setFieldErrors({ offerLetterFileId: "m67.offer.form.letterInvalid" });
+        } else {
+          setSubmitError(placementUploadErrorKey(err));
+        }
+        return;
+      } finally {
+        upload.reset();
+      }
+    }
+
     const parsed = PlacementOfferInputSchema.safeParse({
       applicationId: application.id,
       role: role.trim(),
       ctcAnnual: ctcNum,
       currency: cleanCurrency,
       joiningOn: joiningOn.trim() ? joiningOn.trim() : null,
-      offerLetterFileId: null,
+      offerLetterFileId: letterFileId,
     });
     if (!parsed.success) return setSubmitError("m67.action.invalid");
 
-    setFieldErrors({});
-    setSubmitError(null);
     try {
       await makeOffer.mutateAsync(parsed.data);
       onClose();
@@ -80,6 +115,10 @@ function MakeOfferForm({
       if (paths.has("ctcAnnual")) next.ctcAnnual = "m67.offer.form.ctcRequired";
       if (paths.has("currency")) next.currency = "m67.drive.form.currencyInvalid";
       if (paths.has("joiningOn")) next.joiningOn = "m67.offer.form.joiningInvalid";
+      if (paths.has("offerLetterFileId")) {
+        setUploadedLetterId(null);
+        next.offerLetterFileId = "m67.offer.form.letterInvalid";
+      }
       if (Object.keys(next).length > 0) return (setFieldErrors(next), setSubmitError(null));
       setSubmitError(m67ErrorKey(err));
     }
@@ -128,30 +167,33 @@ function MakeOfferForm({
         onChange={(e) => setJoiningOn(e.target.value)}
         {...(fieldErrors.joiningOn ? { error: t(fieldErrors.joiningOn) } : {})}
       />
+      <OfferLetterField
+        file={letterFile}
+        uploadedFileId={uploadedLetterId}
+        pending={upload.isPending}
+        error={fieldErrors.offerLetterFileId ?? null}
+        onFileSelect={(file, err) => {
+          setLetterFile(file);
+          setUploadedLetterId(null);
+          setFieldErrors((prev) => ({
+            ...prev,
+            ...(err ? { offerLetterFileId: err } : { offerLetterFileId: undefined }),
+          }));
+        }}
+      />
       {submitError && (
         <p role="alert" className="text-body-sm text-danger-text">
           {t(submitError)}
         </p>
       )}
-      <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-        <Button
-          type="button"
-          variant="secondary"
-          className="min-h-11"
-          disabled={makeOffer.isPending}
-          onClick={onClose}
-        >
-          {t("common.cancel")}
-        </Button>
-        <Button
-          type="submit"
-          variant="primary"
-          className="min-h-11"
-          disabled={!online || makeOffer.isPending}
-        >
-          {makeOffer.isPending ? t("m67.action.saving") : t("m67.offer.form.save")}
-        </Button>
-      </div>
+      <ActionFooter
+        online={online}
+        pending={busy}
+        variant="primary"
+        submitType="submit"
+        confirmLabel="m67.offer.form.save"
+        onCancel={onClose}
+      />
     </form>
   );
 }
@@ -243,26 +285,14 @@ export function RevokeOfferDialog({
             {t(error)}
           </p>
         )}
-        <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-          <Button
-            type="button"
-            variant="secondary"
-            className="min-h-11"
-            disabled={revokeOffer.isPending}
-            onClick={() => setOpen(false)}
-          >
-            {t("common.cancel")}
-          </Button>
-          <Button
-            type="button"
-            variant="danger"
-            className="min-h-11"
-            disabled={!online || revokeOffer.isPending}
-            onClick={() => void handleRevoke()}
-          >
-            {revokeOffer.isPending ? t("m67.action.saving") : t("m67.offer.revoke")}
-          </Button>
-        </div>
+        <ActionFooter
+          online={online}
+          pending={revokeOffer.isPending}
+          variant="danger"
+          confirmLabel="m67.offer.revoke"
+          onCancel={() => setOpen(false)}
+          onConfirm={() => void handleRevoke()}
+        />
       </div>
     </Modal>
   );

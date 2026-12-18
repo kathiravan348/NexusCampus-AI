@@ -31427,6 +31427,86 @@
     "message": "Daily limit reached — try tomorrow",
     "description": "Error message when a learner exceeds the daily résumé review limit (409)."
   },
+  "m67.apply.button": {
+    "message": "Apply",
+    "description": "Button label on an open placement drive for a learner to apply with a résumé."
+  },
+  "m67.apply.title": {
+    "message": "Apply to drive",
+    "description": "Dialog title when a learner applies to a placement drive with a PDF résumé."
+  },
+  "m67.apply.description": {
+    "message": "Upload your résumé as a PDF (up to 5 MB) to apply to this drive.",
+    "description": "Dialog description explaining the PDF résumé requirement for applying to a placement drive."
+  },
+  "m67.apply.resumeLabel": {
+    "message": "Résumé (PDF)",
+    "description": "File input label for the learner's PDF résumé in the apply dialog."
+  },
+  "m67.apply.resumeRequired": {
+    "message": "Choose a PDF résumé",
+    "description": "Validation error when the learner submits the apply dialog without selecting a PDF résumé."
+  },
+  "m67.apply.resumeInvalid": {
+    "message": "This résumé could not be used — choose it again",
+    "description": "Field error when the server rejects the uploaded résumé file id with 422."
+  },
+  "m67.apply.sentNotice": {
+    "message": "Application sent",
+    "description": "Status notice after a learner applies to a placement drive (contains no names or file details)."
+  },
+  "m67.offer.form.letterLabel": {
+    "message": "Offer letter (PDF)",
+    "description": "Optional file input label for attaching a PDF offer letter in the make offer form."
+  },
+  "m67.offer.form.letterInvalid": {
+    "message": "This offer letter could not be used — choose it again",
+    "description": "Field error when the server rejects offerLetterFileId with 422."
+  },
+  "m67.file.pdfHint": {
+    "message": "PDF only, up to 5 MB.",
+    "description": "Helper text under M67 PDF file inputs."
+  },
+  "m67.file.unsupportedType": {
+    "message": "Choose a PDF file",
+    "description": "Validation error when a non-PDF file is chosen for a placement résumé or offer letter."
+  },
+  "m67.file.empty": {
+    "message": "This file is empty",
+    "description": "Validation error when a zero-byte file is chosen for a placement résumé or offer letter."
+  },
+  "m67.file.tooLarge": {
+    "message": "File must be 5 MB or smaller",
+    "description": "Validation error when a chosen placement PDF exceeds 5 MB."
+  },
+  "m67.file.selected": {
+    "message": "PDF ready to upload",
+    "description": "Badge indicating a valid PDF is selected for upload, without showing the file name."
+  },
+  "m67.file.uploaded": {
+    "message": "PDF uploaded",
+    "description": "Badge indicating the PDF has been uploaded and will be reused on retry, without showing the file name."
+  },
+  "m67.file.clear": {
+    "message": "Remove",
+    "description": "Button label to clear a selected or uploaded placement PDF."
+  },
+  "m67.file.uploading": {
+    "message": "Uploading PDF…",
+    "description": "Live status text while a placement PDF is uploading."
+  },
+  "m67.file.openResume": {
+    "message": "Open résumé",
+    "description": "Button label on an application row to open the résumé PDF in a new tab."
+  },
+  "m67.file.openOfferLetter": {
+    "message": "Open offer letter",
+    "description": "Button label on an offer row to open the offer letter PDF in a new tab."
+  },
+  "m67.file.linkExpired": {
+    "message": "Link expired — try again",
+    "description": "Error message when a signed placement upload form or download link returns 403 because it expired."
+  },
   "m68.permission.internshipRead": {
     "message": "View internships",
     "description": "Permission description: View internships, logbooks and reviews."
