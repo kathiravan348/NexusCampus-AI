@@ -56,27 +56,26 @@ export const InternationalSponsorSchema = z.enum([
 export type InternationalSponsor = z.infer<typeof InternationalSponsorSchema>;
 
 /** An international learner. Never a full passport number (D192 rule 5). */
-export const InternationalProfileSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    learnerId: IdSchema,
-    nationality: CountryCodeSchema,
-    secondNationality: CountryCodeSchema.nullable(),
-    passportLast4: LastFourSchema,
-    passportExpiresOn: IsoDateSchema,
-    passportFileIds: z.array(FileIdSchema).max(3),
-    sponsor: InternationalSponsorSchema,
-    arrivalOn: IsoDateSchema.nullable(),
-    createdAt: UtcDateTimeSchema,
-    updatedAt: UtcDateTimeSchema,
-  })
-  .superRefine((p, ctx) => {
-    if (p.secondNationality === p.nationality) {
-      issue(ctx, "secondNationality", "secondNationality must differ from nationality");
-    }
-    if (at(p.updatedAt) < at(p.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
-  });
+const InternationalProfileFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  learnerId: IdSchema,
+  nationality: CountryCodeSchema,
+  secondNationality: CountryCodeSchema.nullable(),
+  passportLast4: LastFourSchema,
+  passportExpiresOn: IsoDateSchema,
+  passportFileIds: z.array(FileIdSchema).max(3),
+  sponsor: InternationalSponsorSchema,
+  arrivalOn: IsoDateSchema.nullable(),
+  createdAt: UtcDateTimeSchema,
+  updatedAt: UtcDateTimeSchema,
+});
+export const InternationalProfileSchema = InternationalProfileFields.superRefine((p, ctx) => {
+  if (p.secondNationality === p.nationality) {
+    issue(ctx, "secondNationality", "secondNationality must differ from nationality");
+  }
+  if (at(p.updatedAt) < at(p.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
+});
 export type InternationalProfile = z.infer<typeof InternationalProfileSchema>;
 
 export const VisaKindSchema = z.enum(["student", "exchange", "dependant", "work", "other"]);
@@ -85,34 +84,33 @@ export type VisaKind = z.infer<typeof VisaKindSchema>;
 export const VisaStatusSchema = z.enum(["planned", "applied", "granted", "refused", "expired"]);
 export type VisaStatus = z.infer<typeof VisaStatusSchema>;
 
-export const VisaRecordSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    learnerId: IdSchema,
-    country: CountryCodeSchema,
-    kind: VisaKindSchema,
-    referenceLast4: LastFourSchema.nullable(),
-    status: VisaStatusSchema,
-    /** Set iff `granted` or `expired`. */
-    issuedOn: IsoDateSchema.nullable(),
-    /** Set iff `granted` or `expired`; after `issuedOn`. */
-    expiresOn: IsoDateSchema.nullable(),
-    conditions: trimmed(300).nullable(),
-    fileIds: z.array(FileIdSchema).max(5),
-    createdAt: UtcDateTimeSchema,
-    updatedAt: UtcDateTimeSchema,
-  })
-  .superRefine((v, ctx) => {
-    const issued = v.status === "granted" || v.status === "expired";
-    if (issued !== (v.issuedOn !== null) || issued !== (v.expiresOn !== null)) {
-      issue(ctx, "issuedOn", "issuedOn and expiresOn are set iff granted or expired");
-    }
-    if (v.issuedOn !== null && v.expiresOn !== null && v.expiresOn <= v.issuedOn) {
-      issue(ctx, "expiresOn", "expiresOn must be after issuedOn");
-    }
-    if (at(v.updatedAt) < at(v.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
-  });
+const VisaRecordFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  learnerId: IdSchema,
+  country: CountryCodeSchema,
+  kind: VisaKindSchema,
+  referenceLast4: LastFourSchema.nullable(),
+  status: VisaStatusSchema,
+  /** Set iff `granted` or `expired`. */
+  issuedOn: IsoDateSchema.nullable(),
+  /** Set iff `granted` or `expired`; after `issuedOn`. */
+  expiresOn: IsoDateSchema.nullable(),
+  conditions: trimmed(300).nullable(),
+  fileIds: z.array(FileIdSchema).max(5),
+  createdAt: UtcDateTimeSchema,
+  updatedAt: UtcDateTimeSchema,
+});
+export const VisaRecordSchema = VisaRecordFields.superRefine((v, ctx) => {
+  const issued = v.status === "granted" || v.status === "expired";
+  if (issued !== (v.issuedOn !== null) || issued !== (v.expiresOn !== null)) {
+    issue(ctx, "issuedOn", "issuedOn and expiresOn are set iff granted or expired");
+  }
+  if (v.issuedOn !== null && v.expiresOn !== null && v.expiresOn <= v.issuedOn) {
+    issue(ctx, "expiresOn", "expiresOn must be after issuedOn");
+  }
+  if (at(v.updatedAt) < at(v.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
+});
 export type VisaRecord = z.infer<typeof VisaRecordSchema>;
 
 export const ExchangeDirectionSchema = z.enum(["inbound", "outbound", "both"]);
@@ -124,24 +122,26 @@ export type ExchangeCreditSystem = z.infer<typeof ExchangeCreditSystemSchema>;
 export const ExchangeAgreementStatusSchema = z.enum(["draft", "active", "expired"]);
 export type ExchangeAgreementStatus = z.infer<typeof ExchangeAgreementStatusSchema>;
 
-export const ExchangeAgreementSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    partnerName: NameSchema,
-    partnerCountry: CountryCodeSchema,
-    direction: ExchangeDirectionSchema,
-    startsOn: IsoDateSchema,
-    endsOn: IsoDateSchema,
-    seatsPerYear: z.int().min(1).max(500),
-    creditSystem: ExchangeCreditSystemSchema,
-    status: ExchangeAgreementStatusSchema,
-    createdAt: UtcDateTimeSchema,
-  })
-  .refine((a) => a.endsOn > a.startsOn, {
+const ExchangeAgreementFields = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  partnerName: NameSchema,
+  partnerCountry: CountryCodeSchema,
+  direction: ExchangeDirectionSchema,
+  startsOn: IsoDateSchema,
+  endsOn: IsoDateSchema,
+  seatsPerYear: z.int().min(1).max(500),
+  creditSystem: ExchangeCreditSystemSchema,
+  status: ExchangeAgreementStatusSchema,
+  createdAt: UtcDateTimeSchema,
+});
+export const ExchangeAgreementSchema = ExchangeAgreementFields.refine(
+  (a) => a.endsOn > a.startsOn,
+  {
     message: "endsOn must be after startsOn",
     path: ["endsOn"],
-  });
+  },
+);
 export type ExchangeAgreement = z.infer<typeof ExchangeAgreementSchema>;
 
 export const ExchangeEnrolmentStatusSchema = z.enum([
@@ -239,3 +239,98 @@ export const MobilityChecklistSchema = z
     checkDecided(ctx, c.decision !== "pending", c);
   });
 export type MobilityChecklist = z.infer<typeof MobilityChecklistSchema>;
+
+const nonempty = (value: object) => Object.keys(value).length > 0;
+export const InternationalProfileInputSchema = InternationalProfileFields.omit({
+  id: true,
+  tenantId: true,
+  passportFileIds: true,
+  createdAt: true,
+  updatedAt: true,
+}).refine((p) => p.secondNationality !== p.nationality, {
+  path: ["secondNationality"],
+  message: "Nationalities must differ",
+});
+export type InternationalProfileInput = z.infer<typeof InternationalProfileInputSchema>;
+export const InternationalProfilePatchSchema = InternationalProfileFields.omit({
+  id: true,
+  tenantId: true,
+  learnerId: true,
+  createdAt: true,
+  updatedAt: true,
+})
+  .partial()
+  .refine(nonempty);
+export type InternationalProfilePatch = z.infer<typeof InternationalProfilePatchSchema>;
+export const VisaRecordInputSchema = VisaRecordFields.omit({
+  id: true,
+  tenantId: true,
+  fileIds: true,
+  createdAt: true,
+  updatedAt: true,
+}).superRefine((v, ctx) => {
+  const issued = v.status === "granted" || v.status === "expired";
+  if (issued !== (v.issuedOn !== null) || issued !== (v.expiresOn !== null))
+    issue(ctx, "issuedOn", "issuedOn and expiresOn are set iff granted or expired");
+  if (v.issuedOn !== null && v.expiresOn !== null && v.expiresOn <= v.issuedOn)
+    issue(ctx, "expiresOn", "expiresOn must be after issuedOn");
+});
+export type VisaRecordInput = z.infer<typeof VisaRecordInputSchema>;
+export const VisaRecordPatchSchema = VisaRecordFields.pick({
+  status: true,
+  referenceLast4: true,
+  issuedOn: true,
+  expiresOn: true,
+  conditions: true,
+  fileIds: true,
+})
+  .partial()
+  .refine(nonempty);
+export type VisaRecordPatch = z.infer<typeof VisaRecordPatchSchema>;
+export const ExchangeAgreementInputSchema = ExchangeAgreementFields.omit({
+  id: true,
+  tenantId: true,
+  status: true,
+  createdAt: true,
+}).refine((a) => a.endsOn > a.startsOn, {
+  path: ["endsOn"],
+  message: "endsOn must be after startsOn",
+});
+export type ExchangeAgreementInput = z.infer<typeof ExchangeAgreementInputSchema>;
+export const ExchangeAgreementPatchSchema = ExchangeAgreementFields.pick({
+  status: true,
+  seatsPerYear: true,
+  endsOn: true,
+})
+  .partial()
+  .refine(nonempty);
+export type ExchangeAgreementPatch = z.infer<typeof ExchangeAgreementPatchSchema>;
+export const ExchangeEnrolmentInputSchema = z.strictObject({
+  agreementId: IdSchema,
+  learnerId: IdSchema,
+  direction: ExchangeDirectionSchema.exclude(["both"]),
+  term: trimmed(40),
+});
+export type ExchangeEnrolmentInput = z.infer<typeof ExchangeEnrolmentInputSchema>;
+export const ExchangeEnrolmentStatusInputSchema = z.strictObject({
+  status: ExchangeEnrolmentStatusSchema,
+});
+export type ExchangeEnrolmentStatusInput = z.infer<typeof ExchangeEnrolmentStatusInputSchema>;
+export const CreditTransferDecisionInputSchema = z
+  .strictObject({
+    decision: CreditTransferStatusSchema.exclude(["requested"]),
+    grantedCredits: CreditsSchema.nullable().optional(),
+    mappedCourseId: IdSchema.nullable(),
+    reason: trimmed(300).nullable().optional(),
+  })
+  .superRefine((t, ctx) => {
+    if ((t.decision === "approved") !== (t.grantedCredits != null))
+      issue(ctx, "grantedCredits", "grantedCredits is set iff approved");
+    if (t.decision === "rejected" && t.reason == null)
+      issue(ctx, "reason", "A rejected transfer needs a reason");
+  });
+export type CreditTransferDecisionInput = z.infer<typeof CreditTransferDecisionInputSchema>;
+export const MobilityChecklistDecisionInputSchema = z.strictObject({
+  decision: MobilityChecklistDecisionSchema.exclude(["pending"]),
+});
+export type MobilityChecklistDecisionInput = z.infer<typeof MobilityChecklistDecisionInputSchema>;

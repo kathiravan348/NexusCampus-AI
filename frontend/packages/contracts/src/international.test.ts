@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  CreditTransferDecisionInputSchema,
+  InternationalProfileInputSchema,
+  InternationalProfilePatchSchema,
+  VisaRecordPatchSchema,
+  MobilityChecklistDecisionInputSchema,
   CreditTransferSchema,
   ExchangeAgreementSchema,
   ExchangeEnrolmentSchema,
@@ -177,4 +182,35 @@ describe("international contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("validates strict write inputs", () => {
+  const { id, tenantId, passportFileIds, createdAt, updatedAt, ...body } = profile;
+  expect(InternationalProfileInputSchema.parse(body)).toEqual(body);
+  expect(
+    InternationalProfileInputSchema.safeParse({ ...body, passportLast4: "123456789" }).success,
+  ).toBe(false);
+  expect(
+    InternationalProfileInputSchema.safeParse({
+      ...body,
+      id,
+      tenantId,
+      passportFileIds,
+      createdAt,
+      updatedAt,
+    }).success,
+  ).toBe(false);
+  expect(InternationalProfilePatchSchema.safeParse({}).success).toBe(false);
+  expect(VisaRecordPatchSchema.safeParse({ referenceLast4: "123456789" }).success).toBe(false);
+  expect(
+    CreditTransferDecisionInputSchema.safeParse({
+      decision: "rejected",
+      grantedCredits: null,
+      mappedCourseId: null,
+      reason: null,
+    }).success,
+  ).toBe(false);
+  expect(MobilityChecklistDecisionInputSchema.safeParse({ decision: "pending" }).success).toBe(
+    false,
+  );
 });
