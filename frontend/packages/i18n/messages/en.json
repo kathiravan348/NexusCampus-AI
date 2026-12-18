@@ -23351,6 +23351,506 @@
     "message": "Decided {time}",
     "description": "Line showing when a staff member decided an AI room allocation suggestion."
   },
+  "m53.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown when an online-only M53 hostel write button is disabled offline."
+  },
+  "m53.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Generic HTTP 409 conflict message for M53 hostel writes."
+  },
+  "m53.action.forbidden": {
+    "message": "No access",
+    "description": "Error message when an M53 hostel write returns HTTP 403."
+  },
+  "m53.action.notFound": {
+    "message": "Not found",
+    "description": "Error message when an M53 hostel write returns HTTP 404."
+  },
+  "m53.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Error message when an M53 hostel write returns HTTP 422 or 400."
+  },
+  "m53.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Fallback error message when an M53 hostel write fails unexpectedly."
+  },
+  "m53.action.saving": {
+    "message": "Saving…",
+    "description": "Submit button label while an M53 hostel write request is in flight."
+  },
+  "m53.action.edit": {
+    "message": "Edit",
+    "description": "Button label to edit a hostel block, room or mess subscription."
+  },
+  "m53.action.active": {
+    "message": "Active",
+    "description": "Switch label for whether a hostel block or room is active."
+  },
+  "m53.block.add": {
+    "message": "Add block",
+    "description": "Button label to open the add hostel block dialog."
+  },
+  "m53.block.addTitle": {
+    "message": "Add hostel block",
+    "description": "Modal title for creating a hostel block."
+  },
+  "m53.block.editTitle": {
+    "message": "Edit hostel block",
+    "description": "Modal title for editing a hostel block."
+  },
+  "m53.block.form.campus": {
+    "message": "Campus",
+    "description": "Campus selector label in the hostel block form."
+  },
+  "m53.block.form.campusRequired": {
+    "message": "Choose a campus",
+    "description": "Validation error when no campus is selected for a hostel block."
+  },
+  "m53.block.form.name": {
+    "message": "Block name",
+    "description": "Input label for the hostel block name."
+  },
+  "m53.block.form.nameRequired": {
+    "message": "Enter a block name",
+    "description": "Validation error when the hostel block name is empty."
+  },
+  "m53.block.form.gender": {
+    "message": "Gender",
+    "description": "Gender selector label in the hostel block form."
+  },
+  "m53.block.form.wardens": {
+    "message": "Wardens",
+    "description": "Fieldset legend for selecting wardens in the hostel block form."
+  },
+  "m53.block.form.wardensRequired": {
+    "message": "Choose at least one warden",
+    "description": "Validation error when no warden is selected for a hostel block."
+  },
+  "m53.block.form.save": {
+    "message": "Save block",
+    "description": "Submit button label in the hostel block form."
+  },
+  "m53.block.added": {
+    "message": "Block added",
+    "description": "Confirmation notice after adding a hostel block."
+  },
+  "m53.block.updated": {
+    "message": "Block updated",
+    "description": "Confirmation notice after updating a hostel block."
+  },
+  "m53.room.add": {
+    "message": "Add room",
+    "description": "Button label to open the add hostel room dialog."
+  },
+  "m53.room.addTitle": {
+    "message": "Add hostel room",
+    "description": "Modal title for creating a hostel room."
+  },
+  "m53.room.editTitle": {
+    "message": "Edit hostel room",
+    "description": "Modal title for editing a hostel room."
+  },
+  "m53.room.form.number": {
+    "message": "Room number",
+    "description": "Input label for the hostel room number."
+  },
+  "m53.room.form.numberRequired": {
+    "message": "Enter a room number",
+    "description": "Validation error when the hostel room number is empty."
+  },
+  "m53.room.form.floor": {
+    "message": "Floor",
+    "description": "Input label for the hostel room floor."
+  },
+  "m53.room.form.floorInvalid": {
+    "message": "Enter a whole number from -2 to 50",
+    "description": "Validation error when the hostel room floor is outside -2..50."
+  },
+  "m53.room.form.beds": {
+    "message": "Beds",
+    "description": "Input label for the number of beds in a hostel room."
+  },
+  "m53.room.form.bedsInvalid": {
+    "message": "Enter a whole number from 1 to 12",
+    "description": "Validation error when the hostel room bed count is outside 1..12."
+  },
+  "m53.room.form.accessible": {
+    "message": "Accessible",
+    "description": "Switch label for whether a hostel room is accessible."
+  },
+  "m53.room.form.save": {
+    "message": "Save room",
+    "description": "Submit button label in the hostel room form."
+  },
+  "m53.room.conflict": {
+    "message": "Room number already in use or a bed is still allocated",
+    "description": "HTTP 409 conflict message when saving a hostel room."
+  },
+  "m53.room.added": {
+    "message": "Room added",
+    "description": "Confirmation notice after adding a hostel room."
+  },
+  "m53.room.updated": {
+    "message": "Room updated",
+    "description": "Confirmation notice after updating a hostel room."
+  },
+  "m53.allocation.add": {
+    "message": "Allocate bed",
+    "description": "Button label to open the allocate bed dialog."
+  },
+  "m53.allocation.addTitle": {
+    "message": "Allocate bed",
+    "description": "Modal title for creating a bed allocation."
+  },
+  "m53.allocation.form.room": {
+    "message": "Room",
+    "description": "Room selector label in the bed allocation form."
+  },
+  "m53.allocation.form.roomRequired": {
+    "message": "Choose a room",
+    "description": "Validation error when no room is selected for a bed allocation."
+  },
+  "m53.allocation.form.bedNumber": {
+    "message": "Bed number",
+    "description": "Bed number selector label in the bed allocation form."
+  },
+  "m53.allocation.form.bedInvalid": {
+    "message": "Choose a valid bed number",
+    "description": "Validation error when the bed number is invalid."
+  },
+  "m53.allocation.form.learner": {
+    "message": "Learner",
+    "description": "Learner selector label in the bed allocation form."
+  },
+  "m53.allocation.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for a bed allocation."
+  },
+  "m53.allocation.form.fromDate": {
+    "message": "From date",
+    "description": "Start date input label in the bed allocation form."
+  },
+  "m53.allocation.form.fromDateRequired": {
+    "message": "Choose a start date",
+    "description": "Validation error when start date is missing in the bed allocation form."
+  },
+  "m53.allocation.form.toDate": {
+    "message": "To date (optional)",
+    "description": "Optional end date input label in the bed allocation form."
+  },
+  "m53.allocation.form.toDateInvalid": {
+    "message": "End date cannot be before start date",
+    "description": "Validation error when toDate is before fromDate in the bed allocation form."
+  },
+  "m53.allocation.form.save": {
+    "message": "Save allocation",
+    "description": "Submit button label in the bed allocation form."
+  },
+  "m53.allocation.conflict": {
+    "message": "Bed or learner already allocated",
+    "description": "HTTP 409 conflict message when allocating a bed."
+  },
+  "m53.allocation.added": {
+    "message": "Bed allocated",
+    "description": "Confirmation notice after allocating a bed."
+  },
+  "m53.allocation.end": {
+    "message": "End",
+    "description": "Button label to end an active bed allocation."
+  },
+  "m53.allocation.endTitle": {
+    "message": "End bed allocation",
+    "description": "Modal title for ending an active bed allocation."
+  },
+  "m53.allocation.endDescription": {
+    "message": "Confirm ending this bed allocation.",
+    "description": "Modal description for ending an active bed allocation."
+  },
+  "m53.allocation.endReason": {
+    "message": "Reason for ending",
+    "description": "Input label for the reason a bed allocation is ending."
+  },
+  "m53.allocation.endReasonRequired": {
+    "message": "Enter a reason",
+    "description": "Validation error when the end allocation reason is empty."
+  },
+  "m53.allocation.endConfirm": {
+    "message": "End allocation",
+    "description": "Confirm submit button in the end bed allocation modal."
+  },
+  "m53.allocation.ended": {
+    "message": "Allocation ended",
+    "description": "Confirmation notice after ending a bed allocation."
+  },
+  "m53.mess.add": {
+    "message": "Add subscription",
+    "description": "Button label to open the add mess subscription dialog."
+  },
+  "m53.mess.addTitle": {
+    "message": "Add mess subscription",
+    "description": "Modal title for creating a mess subscription."
+  },
+  "m53.mess.editTitle": {
+    "message": "Edit mess subscription",
+    "description": "Modal title for editing a mess subscription."
+  },
+  "m53.mess.form.learner": {
+    "message": "Learner",
+    "description": "Learner selector label in the mess subscription form."
+  },
+  "m53.mess.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for a mess subscription."
+  },
+  "m53.mess.form.block": {
+    "message": "Block",
+    "description": "Block selector label in the mess subscription form."
+  },
+  "m53.mess.form.blockRequired": {
+    "message": "Choose a block",
+    "description": "Validation error when no block is selected for a mess subscription."
+  },
+  "m53.mess.form.services": {
+    "message": "Meal services",
+    "description": "Fieldset legend for meal services in the mess subscription form."
+  },
+  "m53.mess.form.servicesRequired": {
+    "message": "Choose at least one meal service",
+    "description": "Validation error when no meal service is selected."
+  },
+  "m53.mess.form.dietTags": {
+    "message": "Dietary preferences",
+    "description": "Fieldset legend for optional diet tags in the mess subscription form."
+  },
+  "m53.mess.form.fromDate": {
+    "message": "From date",
+    "description": "Start date input label in the mess subscription form."
+  },
+  "m53.mess.form.fromDateRequired": {
+    "message": "Choose a start date",
+    "description": "Validation error when start date is missing in the mess subscription form."
+  },
+  "m53.mess.form.toDate": {
+    "message": "To date",
+    "description": "End date input label in the mess subscription form."
+  },
+  "m53.mess.form.toDateInvalid": {
+    "message": "End date cannot be before start date",
+    "description": "Validation error when toDate is before fromDate in the mess subscription form."
+  },
+  "m53.mess.form.save": {
+    "message": "Save subscription",
+    "description": "Submit button label in the mess subscription form."
+  },
+  "m53.mess.conflict": {
+    "message": "Learner has no bed in this block",
+    "description": "HTTP 409 conflict message when saving a mess subscription."
+  },
+  "m53.mess.added": {
+    "message": "Mess subscription added",
+    "description": "Confirmation notice after adding a mess subscription."
+  },
+  "m53.mess.updated": {
+    "message": "Mess subscription updated",
+    "description": "Confirmation notice after updating a mess subscription."
+  },
+  "m53.rollCall.start": {
+    "message": "Start roll call",
+    "description": "Button label to open the start roll call dialog."
+  },
+  "m53.rollCall.startTitle": {
+    "message": "Start roll call",
+    "description": "Modal title for starting a hostel roll call."
+  },
+  "m53.rollCall.form.block": {
+    "message": "Block",
+    "description": "Block selector label in the start roll call form."
+  },
+  "m53.rollCall.form.blockRequired": {
+    "message": "Choose a block",
+    "description": "Validation error when no block is selected for a roll call."
+  },
+  "m53.rollCall.form.kind": {
+    "message": "Roll call kind",
+    "description": "Kind selector label in the start roll call form."
+  },
+  "m53.rollCall.form.submit": {
+    "message": "Start roll call",
+    "description": "Submit button label in the start roll call form."
+  },
+  "m53.rollCall.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Notice shown when roll call controls are disabled because no device id is registered."
+  },
+  "m53.rollCall.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Confirmation notice when an offline roll call or mark is queued in the outbox."
+  },
+  "m53.rollCall.started": {
+    "message": "Roll call started",
+    "description": "Confirmation notice when a roll call is started online."
+  },
+  "m53.rollCall.mark": {
+    "message": "Mark",
+    "description": "Button label to record a roll call mark for a boarder."
+  },
+  "m53.rollCall.markStatus": {
+    "message": "Status",
+    "description": "Accessible label for the roll call mark status selector."
+  },
+  "m53.rollCall.markRecorded": {
+    "message": "Mark recorded",
+    "description": "Confirmation notice when a roll call mark is recorded online."
+  },
+  "m53.rollCall.boardersHeading": {
+    "message": "Boarders in this block",
+    "description": "Subheading for the list of active boarders who can be marked in a roll call."
+  },
+  "m53.rollCall.noBoarders": {
+    "message": "No active boarders in this block.",
+    "description": "Message shown when a roll call block has no active bed allocations."
+  },
+  "m53.rollCall.pendingSync": {
+    "message": "Queued on this device",
+    "description": "Badge shown on a roll call or mark created offline while waiting to sync."
+  },
+  "m53.outPass.request": {
+    "message": "Request out-pass",
+    "description": "Button label to open the request out-pass dialog."
+  },
+  "m53.outPass.requestTitle": {
+    "message": "Request out-pass",
+    "description": "Modal title for requesting a hostel out-pass."
+  },
+  "m53.outPass.form.learner": {
+    "message": "Learner",
+    "description": "Learner selector label in the request out-pass form."
+  },
+  "m53.outPass.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for an out-pass."
+  },
+  "m53.outPass.form.reason": {
+    "message": "Reason",
+    "description": "Input label for the out-pass reason."
+  },
+  "m53.outPass.form.reasonRequired": {
+    "message": "Enter a reason",
+    "description": "Validation error when the out-pass reason is empty."
+  },
+  "m53.outPass.form.leaveAt": {
+    "message": "Leave at",
+    "description": "Date-time input label for when the boarder leaves campus."
+  },
+  "m53.outPass.form.leaveAtRequired": {
+    "message": "Enter a leave time",
+    "description": "Validation error when leave time is missing."
+  },
+  "m53.outPass.form.returnBy": {
+    "message": "Return by",
+    "description": "Date-time input label for when the boarder must return."
+  },
+  "m53.outPass.form.returnByInvalid": {
+    "message": "Return time must be after leave time (at most 30 days)",
+    "description": "Validation error when returnBy is not after leaveAt or exceeds 30 days."
+  },
+  "m53.outPass.form.collectorKind": {
+    "message": "Collector",
+    "description": "Collector kind selector label in the request out-pass form."
+  },
+  "m53.outPass.form.collectorRef": {
+    "message": "Collector person",
+    "description": "Collector person selector label when guardian or authorised person is chosen."
+  },
+  "m53.outPass.form.collectorRefRequired": {
+    "message": "Choose a collector",
+    "description": "Validation error when collectorRefId is required but missing."
+  },
+  "m53.outPass.form.submit": {
+    "message": "Submit request",
+    "description": "Submit button label in the request out-pass form."
+  },
+  "m53.outPass.requested": {
+    "message": "Out-pass requested",
+    "description": "Confirmation notice after requesting an out-pass."
+  },
+  "m53.outPass.guardianApprove": {
+    "message": "Approve as guardian",
+    "description": "Button label for a guardian to approve a requested out-pass."
+  },
+  "m53.outPass.guardianApproveTitle": {
+    "message": "Approve out-pass as guardian",
+    "description": "Confirm modal title for guardian approval of an out-pass."
+  },
+  "m53.outPass.guardianApproveDescription": {
+    "message": "Confirm your guardian approval for this out-pass request.",
+    "description": "Confirm modal description for guardian approval of an out-pass."
+  },
+  "m53.outPass.guardianApprovedNotice": {
+    "message": "Guardian approval recorded",
+    "description": "Confirmation notice after guardian approval is recorded."
+  },
+  "m53.outPass.approve": {
+    "message": "Approve",
+    "description": "Button label for staff approver to approve a requested out-pass."
+  },
+  "m53.outPass.reject": {
+    "message": "Reject",
+    "description": "Button label for staff approver to reject a requested out-pass."
+  },
+  "m53.outPass.approveTitle": {
+    "message": "Approve out-pass",
+    "description": "Confirm modal title for approving an out-pass."
+  },
+  "m53.outPass.approveDescription": {
+    "message": "Confirm approving this out-pass request.",
+    "description": "Confirm modal description for approving an out-pass."
+  },
+  "m53.outPass.rejectTitle": {
+    "message": "Reject out-pass",
+    "description": "Confirm modal title for rejecting an out-pass."
+  },
+  "m53.outPass.rejectDescription": {
+    "message": "Confirm rejecting this out-pass request.",
+    "description": "Confirm modal description for rejecting an out-pass."
+  },
+  "m53.outPass.decideConflict": {
+    "message": "Needs the guardian's approval first or already decided",
+    "description": "HTTP 409 conflict message when deciding an out-pass."
+  },
+  "m53.outPass.approvedNotice": {
+    "message": "Out-pass approved",
+    "description": "Confirmation notice after approving an out-pass."
+  },
+  "m53.outPass.rejectedNotice": {
+    "message": "Out-pass rejected",
+    "description": "Confirmation notice after rejecting an out-pass."
+  },
+  "m53.suggestion.accept": {
+    "message": "Accept",
+    "description": "Button label to accept a pending AI room allocation suggestion."
+  },
+  "m53.suggestion.edit": {
+    "message": "Edit",
+    "description": "Button label to record an edited decision on a pending AI room allocation suggestion."
+  },
+  "m53.suggestion.reject": {
+    "message": "Reject",
+    "description": "Button label to reject a pending AI room allocation suggestion."
+  },
+  "m53.suggestion.acceptedNotice": {
+    "message": "Suggestion accepted — allocate beds in the Allocations tab",
+    "description": "Confirmation notice after accepting an AI room allocation suggestion, clarifying that beds are not allocated automatically."
+  },
+  "m53.suggestion.editedNotice": {
+    "message": "Suggestion marked as edited",
+    "description": "Confirmation notice after marking an AI room allocation suggestion as edited."
+  },
+  "m53.suggestion.rejectedNotice": {
+    "message": "Suggestion rejected",
+    "description": "Confirmation notice after rejecting an AI room allocation suggestion."
+  },
   "m54.permission.menuRead": {
     "message": "View menu",
     "description": "Permission description: View canteen menus, allergens and meal plans."

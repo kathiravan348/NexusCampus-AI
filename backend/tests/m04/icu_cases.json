@@ -244,6 +244,14 @@
     "valid": true
   },
   {
+    "text": "-2 से 50 तक एक पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "-2 முதல் 50 வரை முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": ".csv या .xlsx फ़ाइल चुनें।",
     "valid": true
   },
@@ -320,6 +328,10 @@
     "valid": true
   },
   {
+    "text": "1 से 12 तक एक पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 से 2,000 के बीच पूर्ण संख्या दर्ज करें।",
     "valid": true
   },
@@ -369,6 +381,10 @@
   },
   {
     "text": "1 முதல் 1000 எழுத்துகள் கொண்ட நிராகரிப்புக் குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 12 வரை முழு எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -1636,6 +1652,14 @@
     "valid": true
   },
   {
+    "text": "Add hostel block",
+    "valid": true
+  },
+  {
+    "text": "Add hostel room",
+    "valid": true
+  },
+  {
     "text": "Add immunisation",
     "valid": true
   },
@@ -1657,6 +1681,10 @@
   },
   {
     "text": "Add menu item",
+    "valid": true
+  },
+  {
+    "text": "Add mess subscription",
     "valid": true
   },
   {
@@ -1684,6 +1712,10 @@
     "valid": true
   },
   {
+    "text": "Add room",
+    "valid": true
+  },
+  {
     "text": "Add route",
     "valid": true
   },
@@ -1701,6 +1733,10 @@
   },
   {
     "text": "Add stop",
+    "valid": true
+  },
+  {
+    "text": "Add subscription",
     "valid": true
   },
   {
@@ -2072,6 +2108,14 @@
     "valid": true
   },
   {
+    "text": "Allocate bed",
+    "valid": true
+  },
+  {
+    "text": "Allocation ended",
+    "valid": true
+  },
+  {
     "text": "Allocation suggestions",
     "valid": true
   },
@@ -2396,6 +2440,10 @@
     "valid": true
   },
   {
+    "text": "Approve as guardian",
+    "valid": true
+  },
+  {
     "text": "Approve invoice",
     "valid": true
   },
@@ -2417,6 +2465,10 @@
   },
   {
     "text": "Approve out-pass",
+    "valid": true
+  },
+  {
+    "text": "Approve out-pass as guardian",
     "valid": true
   },
   {
@@ -3140,7 +3192,23 @@
     "valid": true
   },
   {
+    "text": "Bed allocated",
+    "valid": true
+  },
+  {
+    "text": "Bed number",
+    "valid": true
+  },
+  {
+    "text": "Bed or learner already allocated",
+    "valid": true
+  },
+  {
     "text": "Bed {number}",
+    "valid": true
+  },
+  {
+    "text": "Beds",
     "valid": true
   },
   {
@@ -3188,11 +3256,23 @@
     "valid": true
   },
   {
+    "text": "Block added",
+    "valid": true
+  },
+  {
     "text": "Block card",
     "valid": true
   },
   {
+    "text": "Block name",
+    "valid": true
+  },
+  {
     "text": "Block type",
+    "valid": true
+  },
+  {
+    "text": "Block updated",
     "valid": true
   },
   {
@@ -3225,6 +3305,10 @@
   },
   {
     "text": "Boarded",
+    "valid": true
+  },
+  {
+    "text": "Boarders in this block",
     "valid": true
   },
   {
@@ -4104,6 +4188,10 @@
     "valid": true
   },
   {
+    "text": "Choose a block",
+    "valid": true
+  },
+  {
     "text": "Choose a borrower",
     "valid": true
   },
@@ -4129,6 +4217,10 @@
   },
   {
     "text": "Choose a class of the next academic year.",
+    "valid": true
+  },
+  {
+    "text": "Choose a collector",
     "valid": true
   },
   {
@@ -4308,6 +4400,10 @@
     "valid": true
   },
   {
+    "text": "Choose a room",
+    "valid": true
+  },
+  {
     "text": "Choose a score for each rubric criterion.",
     "valid": true
   },
@@ -4328,6 +4424,10 @@
     "valid": true
   },
   {
+    "text": "Choose a start date",
+    "valid": true
+  },
+  {
     "text": "Choose a start date.",
     "valid": true
   },
@@ -4345,6 +4445,10 @@
   },
   {
     "text": "Choose a trip",
+    "valid": true
+  },
+  {
+    "text": "Choose a valid bed number",
     "valid": true
   },
   {
@@ -4436,11 +4540,19 @@
     "valid": true
   },
   {
+    "text": "Choose at least one meal service",
+    "valid": true
+  },
+  {
     "text": "Choose at least one menu item.",
     "valid": true
   },
   {
     "text": "Choose at least one service.",
+    "valid": true
+  },
+  {
+    "text": "Choose at least one warden",
     "valid": true
   },
   {
@@ -4768,6 +4880,10 @@
     "valid": true
   },
   {
+    "text": "Collector person",
+    "valid": true
+  },
+  {
     "text": "Colour mode",
     "valid": true
   },
@@ -4904,6 +5020,10 @@
     "valid": true
   },
   {
+    "text": "Confirm approving this out-pass request.",
+    "valid": true
+  },
+  {
     "text": "Confirm booking",
     "valid": true
   },
@@ -4916,11 +5036,19 @@
     "valid": true
   },
   {
+    "text": "Confirm ending this bed allocation.",
+    "valid": true
+  },
+  {
     "text": "Confirm issue",
     "valid": true
   },
   {
     "text": "Confirm real emergency",
+    "valid": true
+  },
+  {
+    "text": "Confirm rejecting this out-pass request.",
     "valid": true
   },
   {
@@ -4973,6 +5101,10 @@
   },
   {
     "text": "Confirm your decision on this AI suggestion.",
+    "valid": true
+  },
+  {
+    "text": "Confirm your guardian approval for this out-pass request.",
     "valid": true
   },
   {
@@ -6180,6 +6312,10 @@
     "valid": true
   },
   {
+    "text": "Dietary preferences",
+    "valid": true
+  },
+  {
     "text": "Digital",
     "valid": true
   },
@@ -6728,6 +6864,14 @@
     "valid": true
   },
   {
+    "text": "Edit hostel block",
+    "valid": true
+  },
+  {
+    "text": "Edit hostel room",
+    "valid": true
+  },
+  {
     "text": "Edit lesson",
     "valid": true
   },
@@ -6737,6 +6881,10 @@
   },
   {
     "text": "Edit menu item",
+    "valid": true
+  },
+  {
+    "text": "Edit mess subscription",
     "valid": true
   },
   {
@@ -6968,11 +7116,23 @@
     "valid": true
   },
   {
+    "text": "End allocation",
+    "valid": true
+  },
+  {
     "text": "End assignment",
     "valid": true
   },
   {
+    "text": "End bed allocation",
+    "valid": true
+  },
+  {
     "text": "End date",
+    "valid": true
+  },
+  {
+    "text": "End date cannot be before start date",
     "valid": true
   },
   {
@@ -7096,6 +7256,10 @@
     "valid": true
   },
   {
+    "text": "Enter a block name",
+    "valid": true
+  },
+  {
     "text": "Enter a body, meeting title and agenda. The end must be after the start and within 12 hours.",
     "valid": true
   },
@@ -7121,6 +7285,10 @@
   },
   {
     "text": "Enter a label of up to 120 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a leave time",
     "valid": true
   },
   {
@@ -7204,6 +7372,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason",
+    "valid": true
+  },
+  {
     "text": "Enter a reason before denying entry.",
     "valid": true
   },
@@ -7249,6 +7421,10 @@
   },
   {
     "text": "Enter a revocation reason.",
+    "valid": true
+  },
+  {
+    "text": "Enter a room number",
     "valid": true
   },
   {
@@ -7440,7 +7616,15 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from -2 to 50",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from 0 to 5000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 1 to 12",
     "valid": true
   },
   {
@@ -8332,6 +8516,10 @@
     "valid": true
   },
   {
+    "text": "Floor",
+    "valid": true
+  },
+  {
     "text": "Floor {floor}",
     "valid": true
   },
@@ -8568,6 +8756,10 @@
     "valid": true
   },
   {
+    "text": "Gender",
+    "valid": true
+  },
+  {
     "text": "General",
     "valid": true
   },
@@ -8777,6 +8969,10 @@
   },
   {
     "text": "Guardian",
+    "valid": true
+  },
+  {
+    "text": "Guardian approval recorded",
     "valid": true
   },
   {
@@ -10084,6 +10280,10 @@
     "valid": true
   },
   {
+    "text": "Learner has no bed in this block",
+    "valid": true
+  },
+  {
     "text": "Learner limit",
     "valid": true
   },
@@ -10157,6 +10357,10 @@
   },
   {
     "text": "Leave",
+    "valid": true
+  },
+  {
+    "text": "Leave at",
     "valid": true
   },
   {
@@ -10892,6 +11096,10 @@
     "valid": true
   },
   {
+    "text": "Mark",
+    "valid": true
+  },
+  {
     "text": "Mark all present",
     "valid": true
   },
@@ -11096,6 +11304,10 @@
     "valid": true
   },
   {
+    "text": "Meal services",
+    "valid": true
+  },
+  {
     "text": "Means tests",
     "valid": true
   },
@@ -11225,6 +11437,14 @@
   },
   {
     "text": "Mess",
+    "valid": true
+  },
+  {
+    "text": "Mess subscription added",
+    "valid": true
+  },
+  {
+    "text": "Mess subscription updated",
     "valid": true
   },
   {
@@ -11648,6 +11868,10 @@
     "valid": true
   },
   {
+    "text": "Needs the guardian's approval first or already decided",
+    "valid": true
+  },
+  {
     "text": "Needs the safeguarding switch below.",
     "valid": true
   },
@@ -11913,6 +12137,10 @@
   },
   {
     "text": "No accommodations yet.",
+    "valid": true
+  },
+  {
+    "text": "No active boarders in this block.",
     "valid": true
   },
   {
@@ -13956,6 +14184,18 @@
     "valid": true
   },
   {
+    "text": "Out-pass approved",
+    "valid": true
+  },
+  {
+    "text": "Out-pass rejected",
+    "valid": true
+  },
+  {
+    "text": "Out-pass requested",
+    "valid": true
+  },
+  {
     "text": "Out-passes",
     "valid": true
   },
@@ -15416,6 +15656,10 @@
     "valid": true
   },
   {
+    "text": "Queued on this device",
+    "valid": true
+  },
+  {
     "text": "Queued — sends when you are back online",
     "valid": true
   },
@@ -15585,6 +15829,10 @@
   },
   {
     "text": "Reason for denying",
+    "valid": true
+  },
+  {
+    "text": "Reason for ending",
     "valid": true
   },
   {
@@ -16180,6 +16428,10 @@
     "valid": true
   },
   {
+    "text": "Reject out-pass",
+    "valid": true
+  },
+  {
     "text": "Reject recommendation",
     "valid": true
   },
@@ -16708,6 +16960,10 @@
     "valid": true
   },
   {
+    "text": "Return by",
+    "valid": true
+  },
+  {
     "text": "Return draft created.",
     "valid": true
   },
@@ -16733,6 +16989,10 @@
   },
   {
     "text": "Return the report to drafting so its sections can be edited?",
+    "valid": true
+  },
+  {
+    "text": "Return time must be after leave time (at most 30 days)",
     "valid": true
   },
   {
@@ -17064,6 +17324,14 @@
     "valid": true
   },
   {
+    "text": "Roll call kind",
+    "valid": true
+  },
+  {
+    "text": "Roll call started",
+    "valid": true
+  },
+  {
     "text": "Roll calls",
     "valid": true
   },
@@ -17116,6 +17384,10 @@
     "valid": true
   },
   {
+    "text": "Room added",
+    "valid": true
+  },
+  {
     "text": "Room bookings",
     "valid": true
   },
@@ -17124,7 +17396,19 @@
     "valid": true
   },
   {
+    "text": "Room number",
+    "valid": true
+  },
+  {
+    "text": "Room number already in use or a bed is still allocated",
+    "valid": true
+  },
+  {
     "text": "Room risk checks",
+    "valid": true
+  },
+  {
+    "text": "Room updated",
     "valid": true
   },
   {
@@ -17336,6 +17620,10 @@
     "valid": true
   },
   {
+    "text": "Save allocation",
+    "valid": true
+  },
+  {
     "text": "Save and accept",
     "valid": true
   },
@@ -17345,6 +17633,10 @@
   },
   {
     "text": "Save assignment",
+    "valid": true
+  },
+  {
+    "text": "Save block",
     "valid": true
   },
   {
@@ -17404,6 +17696,10 @@
     "valid": true
   },
   {
+    "text": "Save room",
+    "valid": true
+  },
+  {
     "text": "Save route",
     "valid": true
   },
@@ -17417,6 +17713,10 @@
   },
   {
     "text": "Save session",
+    "valid": true
+  },
+  {
+    "text": "Save subscription",
     "valid": true
   },
   {
@@ -18692,6 +18992,10 @@
     "valid": true
   },
   {
+    "text": "Start roll call",
+    "valid": true
+  },
+  {
     "text": "Start test",
     "valid": true
   },
@@ -19077,6 +19381,10 @@
   },
   {
     "text": "Suggestion accepted",
+    "valid": true
+  },
+  {
+    "text": "Suggestion accepted — allocate beds in the Allocations tab",
     "valid": true
   },
   {
@@ -20373,6 +20681,10 @@
   },
   {
     "text": "To date",
+    "valid": true
+  },
+  {
+    "text": "To date (optional)",
     "valid": true
   },
   {
@@ -21793,6 +22105,10 @@
   },
   {
     "text": "Wallets",
+    "valid": true
+  },
+  {
+    "text": "Wardens",
     "valid": true
   },
   {
@@ -26024,6 +26340,10 @@
     "valid": true
   },
   {
+    "text": "अनुरोध भेजें",
+    "valid": true
+  },
+  {
     "text": "अनुरोध रद्द करें",
     "valid": true
   },
@@ -26300,6 +26620,14 @@
     "valid": true
   },
   {
+    "text": "अभिभावक के रूप में आउट-पास स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक के रूप में स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "अभिभावक के साथ",
     "valid": true
   },
@@ -26333,6 +26661,10 @@
   },
   {
     "text": "अभिभावक सर्वेक्षण",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक स्वीकृति दर्ज की गई",
     "valid": true
   },
   {
@@ -27256,11 +27588,31 @@
     "valid": true
   },
   {
+    "text": "आउट-पास अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "आउट-पास अनुरोध भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "आउट-पास अस्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "आउट-पास अस्वीकृत किया गया",
+    "valid": true
+  },
+  {
     "text": "आउट-पास माँगें",
     "valid": true
   },
   {
     "text": "आउट-पास स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "आउट-पास स्वीकृत किया गया",
     "valid": true
   },
   {
@@ -28052,6 +28404,18 @@
     "valid": true
   },
   {
+    "text": "आवंटन समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "आवंटन समाप्त किया गया",
+    "valid": true
+  },
+  {
+    "text": "आवंटन सहेजें",
+    "valid": true
+  },
+  {
     "text": "आवंटन सुझाव",
     "valid": true
   },
@@ -28224,6 +28588,10 @@
     "valid": true
   },
   {
+    "text": "आहार प्राथमिकताएँ",
+    "valid": true
+  },
+  {
     "text": "आहार संबंधी",
     "valid": true
   },
@@ -28321,6 +28689,18 @@
   },
   {
     "text": "इस आइटम की गिनती पहले ही हो चुकी है या गिनती की स्थिति बदल गई है।",
+    "valid": true
+  },
+  {
+    "text": "इस आउट-पास अनुरोध के लिए अपनी अभिभावक स्वीकृति की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "इस आउट-पास अनुरोध को अस्वीकृत करने की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "इस आउट-पास अनुरोध को स्वीकृत करने की पुष्टि करें।",
     "valid": true
   },
   {
@@ -28445,6 +28825,10 @@
   },
   {
     "text": "इस ट्यूटर को सेट अप करने के लिए सेटिंग्स चुनें।",
+    "valid": true
+  },
+  {
+    "text": "इस डिवाइस पर कतार में",
     "valid": true
   },
   {
@@ -28604,7 +28988,23 @@
     "valid": true
   },
   {
+    "text": "इस बिस्तर आवंटन को समाप्त करने की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "इस ब्लॉक के बोर्डर",
+    "valid": true
+  },
+  {
     "text": "इस ब्लॉक को पाठ से हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "इस ब्लॉक में कोई सक्रिय बोर्डर नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस ब्लॉक में शिक्षार्थी का कोई बिस्तर नहीं है",
     "valid": true
   },
   {
@@ -29448,6 +29848,10 @@
     "valid": true
   },
   {
+    "text": "एक कमरा चुनें",
+    "valid": true
+  },
+  {
     "text": "एक कारण चुनें",
     "valid": true
   },
@@ -29461,6 +29865,10 @@
   },
   {
     "text": "एक धनात्मक रिफ़ंड राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक परिसर चुनें",
     "valid": true
   },
   {
@@ -29481,6 +29889,10 @@
   },
   {
     "text": "एक बार का पासकोड",
+    "valid": true
+  },
+  {
+    "text": "एक ब्लॉक चुनें",
     "valid": true
   },
   {
@@ -29505,6 +29917,10 @@
   },
   {
     "text": "एक मान्य परिसर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक मान्य बिस्तर संख्या चुनें",
     "valid": true
   },
   {
@@ -30184,11 +30600,19 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक भोजन सेवा चुनें",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक मान्य आइटम पंक्ति जोड़ें।",
     "valid": true
   },
   {
     "text": "कम से कम एक मेनू आइटम चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक वार्डन चुनें",
     "valid": true
   },
   {
@@ -30220,7 +30644,35 @@
     "valid": true
   },
   {
+    "text": "कमरा अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "कमरा जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "कमरा जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कमरा दूसरों के लिए खाली हो जाएगा। इसे वापस नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "कमरा संख्या",
+    "valid": true
+  },
+  {
+    "text": "कमरा संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कमरा संख्या पहले से उपयोग में है या कोई बिस्तर अभी भी आवंटित है",
+    "valid": true
+  },
+  {
+    "text": "कमरा सहेजें",
     "valid": true
   },
   {
@@ -30497,6 +30949,10 @@
   },
   {
     "text": "कारण {max} या उससे कम अक्षरों का होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "कारण दर्ज करें",
     "valid": true
   },
   {
@@ -32808,6 +33264,14 @@
     "valid": true
   },
   {
+    "text": "छात्रावास कमरा जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास कमरा संपादित करें",
+    "valid": true
+  },
+  {
     "text": "छात्रावास देखें",
     "valid": true
   },
@@ -32821,6 +33285,14 @@
   },
   {
     "text": "छात्रावास ब्लॉक और कमरे, बिस्तर आवंटन, हाज़िरी, आउट-पास, मेस सदस्यता और कमरा आवंटन सुझाव देखें।",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास ब्लॉक जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास ब्लॉक संपादित करें",
     "valid": true
   },
   {
@@ -33073,6 +33545,14 @@
   },
   {
     "text": "जानकारी दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "जाने का समय",
+    "valid": true
+  },
+  {
+    "text": "जाने का समय दर्ज करें",
     "valid": true
   },
   {
@@ -35788,6 +36268,10 @@
     "valid": true
   },
   {
+    "text": "पहले अभिभावक की स्वीकृति आवश्यक है या निर्णय पहले ही हो चुका है",
+    "valid": true
+  },
+  {
     "text": "पहले इस डिवाइस को पंजीकृत करें",
     "valid": true
   },
@@ -35829,6 +36313,10 @@
   },
   {
     "text": "पहले ही बदल चुका है — रीफ़्रेश करें",
+    "valid": true
+  },
+  {
+    "text": "पहले ही बदल दिया गया है — रीफ़्रेश करें",
     "valid": true
   },
   {
@@ -38376,7 +38864,31 @@
     "valid": true
   },
   {
+    "text": "बिस्तर",
+    "valid": true
+  },
+  {
     "text": "बिस्तर {number}",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर आवंटन समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर आवंटित करें",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर आवंटित किया गया",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर या शिक्षार्थी पहले से आवंटित है",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर संख्या",
     "valid": true
   },
   {
@@ -38588,7 +39100,19 @@
     "valid": true
   },
   {
+    "text": "ब्लॉक अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "ब्लॉक और कमरे",
+    "valid": true
+  },
+  {
+    "text": "ब्लॉक का नाम",
+    "valid": true
+  },
+  {
+    "text": "ब्लॉक का नाम दर्ज करें",
     "valid": true
   },
   {
@@ -38596,7 +39120,15 @@
     "valid": true
   },
   {
+    "text": "ब्लॉक जोड़ा गया",
+    "valid": true
+  },
+  {
     "text": "ब्लॉक जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "ब्लॉक सहेजें",
     "valid": true
   },
   {
@@ -38972,11 +39504,19 @@
     "valid": true
   },
   {
+    "text": "भोजन सेवाएँ",
+    "valid": true
+  },
+  {
     "text": "भौतिक",
     "valid": true
   },
   {
     "text": "मंगलवार",
+    "valid": true
+  },
+  {
+    "text": "मंज़िल",
     "valid": true
   },
   {
@@ -39805,6 +40345,22 @@
   },
   {
     "text": "मेस",
+    "valid": true
+  },
+  {
+    "text": "मेस सदस्यता अपडेट की गई",
+    "valid": true
+  },
+  {
+    "text": "मेस सदस्यता जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "मेस सदस्यता जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मेस सदस्यता संपादित करें",
     "valid": true
   },
   {
@@ -41004,6 +41560,10 @@
     "valid": true
   },
   {
+    "text": "लिंग",
+    "valid": true
+  },
+  {
     "text": "ली गई",
     "valid": true
   },
@@ -41021,6 +41581,14 @@
   },
   {
     "text": "ले जाने की अनुमति नहीं",
+    "valid": true
+  },
+  {
+    "text": "ले जाने वाला",
+    "valid": true
+  },
+  {
+    "text": "ले जाने वाले व्यक्ति को चुनें",
     "valid": true
   },
   {
@@ -41312,6 +41880,14 @@
     "valid": true
   },
   {
+    "text": "वापसी का समय",
+    "valid": true
+  },
+  {
+    "text": "वापसी का समय जाने के समय के बाद होना चाहिए (अधिकतम 30 दिन)",
+    "valid": true
+  },
+  {
     "text": "वापसी की तिथि",
     "valid": true
   },
@@ -41333,6 +41909,10 @@
   },
   {
     "text": "वापसी: {time}",
+    "valid": true
+  },
+  {
+    "text": "वार्डन",
     "valid": true
   },
   {
@@ -43384,7 +43964,15 @@
     "valid": true
   },
   {
+    "text": "सदस्यता जोड़ें",
+    "valid": true
+  },
+  {
     "text": "सदस्यता समाप्त",
+    "valid": true
+  },
+  {
+    "text": "सदस्यता सहेजें",
     "valid": true
   },
   {
@@ -43808,6 +44396,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति का कारण",
+    "valid": true
+  },
+  {
     "text": "समाप्ति का कारण: {reason}",
     "valid": true
   },
@@ -43836,6 +44428,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति तिथि (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "समाप्ति तिथि चुनें।",
     "valid": true
   },
@@ -43849,6 +44445,10 @@
   },
   {
     "text": "समाप्ति तिथि प्रारंभ तिथि या उसके बाद होनी चाहिए",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती",
     "valid": true
   },
   {
@@ -44676,6 +45276,10 @@
     "valid": true
   },
   {
+    "text": "सुझाव अस्वीकृत किया गया",
+    "valid": true
+  },
+  {
     "text": "सुझाव अस्वीकृत किया गया।",
     "valid": true
   },
@@ -44705,6 +45309,10 @@
   },
   {
     "text": "सुझाव स्वीकार किया गया।",
+    "valid": true
+  },
+  {
+    "text": "सुझाव स्वीकृत — आवंटन टैब में बिस्तर आवंटित करें",
     "valid": true
   },
   {
@@ -44785,6 +45393,10 @@
   },
   {
     "text": "सुलझे",
+    "valid": true
+  },
+  {
+    "text": "सुलभ",
     "valid": true
   },
   {
@@ -45780,7 +46392,15 @@
     "valid": true
   },
   {
+    "text": "हाज़िरी का प्रकार",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी चिह्न",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी दर्ज की गई",
     "valid": true
   },
   {
@@ -45793,6 +46413,14 @@
   },
   {
     "text": "हाज़िरी लेने के लिए कक्षा समूह और सत्र चुनें।",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी शुरू हुई",
     "valid": true
   },
   {
@@ -46920,6 +47548,30 @@
     "valid": true
   },
   {
+    "text": "அறை எண்",
+    "valid": true
+  },
+  {
+    "text": "அறை எண் ஏற்கனவே பயன்பாட்டில் உள்ளது அல்லது ஒரு படுக்கை இன்னும் ஒதுக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
+    "text": "அறை எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "அறை சேர்",
+    "valid": true
+  },
+  {
+    "text": "அறை சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அறை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அறை மற்றவர்களுக்குக் கிடைக்கும். இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
@@ -46961,6 +47613,10 @@
   },
   {
     "text": "அறையின் பெயர் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அறையைச் சேமி",
     "valid": true
   },
   {
@@ -47077,6 +47733,10 @@
   },
   {
     "text": "அழைக்கப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்பவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -48628,6 +49288,18 @@
     "valid": true
   },
   {
+    "text": "இந்த வெளிச்செல்லும் அனுமதி கோரிக்கைக்கான உங்கள் பாதுகாவலர் ஒப்புதலை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வெளிச்செல்லும் அனுமதி கோரிக்கைக்கு ஒப்புதல் அளிப்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வெளிச்செல்லும் அனுமதி கோரிக்கையை நிராகரிப்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு AI ஆல் வரையப்பட்டது. எழுதப்பட்டவாறு வெளியிடவா?",
     "valid": true
   },
@@ -48872,6 +49544,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தில் வரிசையில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனம்",
     "valid": true
   },
@@ -49000,6 +49676,18 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தொகுதியில் உள்ள மாணவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தொகுதியில் செயலில் உள்ள மாணவர்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தொகுதியில் மாணவருக்குப் படுக்கை இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தொகுப்பை நிராகரிக்கவா? இது ஒருபோதும் அனுப்பப்படாது.",
     "valid": true
   },
@@ -49021,6 +49709,10 @@
   },
   {
     "text": "இந்தப் படத்தைத் தயாரிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் படுக்கை ஒதுக்கீட்டை முடிப்பதை உறுதிப்படுத்தவும்.",
     "valid": true
   },
   {
@@ -50416,6 +51108,22 @@
     "valid": true
   },
   {
+    "text": "உணவகச் சந்தா சேர்",
+    "valid": true
+  },
+  {
+    "text": "உணவகச் சந்தா சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உணவகச் சந்தா புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உணவகச் சந்தாவைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "உணவகத்தில் விற்பனை செய்",
     "valid": true
   },
@@ -50464,6 +51172,10 @@
     "valid": true
   },
   {
+    "text": "உணவு சேவைகள்",
+    "valid": true
+  },
+  {
     "text": "உணவு முன்பதிவு செய்",
     "valid": true
   },
@@ -50477,6 +51189,10 @@
   },
   {
     "text": "உணவு வகைகள்",
+    "valid": true
+  },
+  {
+    "text": "உணவு விருப்பங்கள்",
     "valid": true
   },
   {
@@ -51648,6 +52364,10 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கீடு முடிந்தது",
+    "valid": true
+  },
+  {
     "text": "ஒதுக்கீடுகள்",
     "valid": true
   },
@@ -51840,6 +52560,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு அறையைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஒரு ஆலோசகர் AI ஆலோசனையைச் சரிபார்க்கிறார். அது ஒருபோதும் கற்பவரைப் பதிவு செய்யாது.",
     "valid": true
   },
@@ -51861,6 +52585,10 @@
   },
   {
     "text": "ஒரு தலைப்பைக் கண்டறிந்து, எந்தப் படிகள் அலமாரியில் உள்ளன என்று பார்த்து, உங்கள் இரவல்களைப் பின்தொடருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு தொகுதியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -51937,6 +52665,10 @@
   },
   {
     "text": "ஒரு மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு வளாகத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -53256,6 +53988,10 @@
     "valid": true
   },
   {
+    "text": "காப்பாளர்கள்",
+    "valid": true
+  },
+  {
     "text": "காப்பாளர்கள்: {names}",
     "valid": true
   },
@@ -53289,6 +54025,10 @@
   },
   {
     "text": "காரணத்தை 300 எழுத்துகளுக்குள் வைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "காரணத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -53668,6 +54408,10 @@
     "valid": true
   },
   {
+    "text": "குறி",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட கேள்விகள்: {count, number}",
     "valid": true
   },
@@ -53864,7 +54608,15 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு உணவு சேவையைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு உணவையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு காப்பாளரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -54512,7 +55264,15 @@
     "valid": true
   },
   {
+    "text": "சந்தா சேர்",
+    "valid": true
+  },
+  {
     "text": "சந்தாக்கள்",
+    "valid": true
+  },
+  {
+    "text": "சந்தாவைச் சேமி",
     "valid": true
   },
   {
@@ -54821,6 +55581,10 @@
   },
   {
     "text": "சரியான நேர்மறைத் தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான படுக்கை எண்ணைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -57024,6 +57788,14 @@
     "valid": true
   },
   {
+    "text": "திரும்பும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "திரும்பும் நேரம் வெளியேறும் நேரத்திற்குப் பிறகு இருக்க வேண்டும் (அதிகபட்சம் 30 நாட்கள்)",
+    "valid": true
+  },
+  {
     "text": "திற",
     "valid": true
   },
@@ -57500,6 +58272,26 @@
     "valid": true
   },
   {
+    "text": "தொகுதி சேர்",
+    "valid": true
+  },
+  {
+    "text": "தொகுதி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தொகுதி புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தொகுதி பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "தொகுதி பெயர்",
+    "valid": true
+  },
+  {
     "text": "தொகுதிகளை இயக்கு அல்லது அணை",
     "valid": true
   },
@@ -57525,6 +58317,10 @@
   },
   {
     "text": "தொகுதித் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "தொகுதியைச் சேமி",
     "valid": true
   },
   {
@@ -58065,6 +58861,10 @@
   },
   {
     "text": "நபரின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "நபரைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -59548,6 +60348,30 @@
     "valid": true
   },
   {
+    "text": "படுக்கை அல்லது மாணவர் ஏற்கனவே ஒதுக்கப்பட்டுள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "படுக்கை எண்",
+    "valid": true
+  },
+  {
+    "text": "படுக்கை ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "படுக்கை ஒதுக்கீட்டை முடி",
+    "valid": true
+  },
+  {
+    "text": "படுக்கை ஒதுக்கு",
+    "valid": true
+  },
+  {
+    "text": "படுக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "பட்டத் தணிக்கை",
     "valid": true
   },
@@ -60692,6 +61516,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரை ஏற்கப்பட்டது — ஒதுக்கீடுகள் தாவலில் படுக்கைகளை ஒதுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரை ஏற்கப்பட்டது.",
     "valid": true
   },
@@ -61168,6 +61996,14 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலராக ஒப்புக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலராக வெளிச்செல்லும் அனுமதிக்கு ஒப்புதல்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலரின் ஒப்புதல் தேவை",
     "valid": true
   },
@@ -61193,6 +62029,10 @@
   },
   {
     "text": "பாதுகாவலர்",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலர் ஒப்புதல் பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -61317,6 +62157,10 @@
   },
   {
     "text": "பார்வையாளர்கள்: {list}",
+    "valid": true
+  },
+  {
+    "text": "பாலினம்",
     "valid": true
   },
   {
@@ -63144,6 +63988,10 @@
     "valid": true
   },
   {
+    "text": "முடிப்பதற்கான காரணம்",
+    "valid": true
+  },
+  {
     "text": "முடியும் தேதி",
     "valid": true
   },
@@ -63276,6 +64124,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுத் தேதி (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி (விருப்பம்)",
     "valid": true
   },
@@ -63289,6 +64141,10 @@
   },
   {
     "text": "முடிவுத் தேதி தொடக்கத் தேதி அல்லது அதற்குப் பிறகு இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்க முடியாது",
     "valid": true
   },
   {
@@ -63413,6 +64269,10 @@
   },
   {
     "text": "முதலில் ஒவ்வொரு AI வரைவையும் மதிப்பாய்வு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் பாதுகாவலர் ஒப்புதல் தேவை அல்லது ஏற்கனவே முடிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -64584,6 +65444,18 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு தொடங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு வகை",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவு: {time}",
     "valid": true
   },
@@ -64593,6 +65465,10 @@
   },
   {
     "text": "வருகைப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவைத் தொடங்கு",
     "valid": true
   },
   {
@@ -65528,6 +66404,14 @@
     "valid": true
   },
   {
+    "text": "விடுதி அறை சேர்",
+    "valid": true
+  },
+  {
+    "text": "விடுதி அறையைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "விடுதி மற்றும் தங்குமிடம்",
     "valid": true
   },
@@ -65540,7 +66424,15 @@
     "valid": true
   },
   {
+    "text": "விடுதித் தொகுதி சேர்",
+    "valid": true
+  },
+  {
     "text": "விடுதித் தொகுதிகள் மற்றும் அறைகள், படுக்கை ஒதுக்கீடுகள், வருகைப் பதிவுகள், வெளிச்செல்லும் அனுமதிகள், உணவுச் சந்தாக்கள் மற்றும் அறை ஒதுக்கீடு பரிந்துரைகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "விடுதித் தொகுதியைத் திருத்து",
     "valid": true
   },
   {
@@ -66176,7 +67068,23 @@
     "valid": true
   },
   {
+    "text": "வெளிச்செல்லும் அனுமதி ஒப்புக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதி கோரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதி கோரிக்கை",
+    "valid": true
+  },
+  {
     "text": "வெளிச்செல்லும் அனுமதி கோரு",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதி நிராகரிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -66185,6 +67093,10 @@
   },
   {
     "text": "வெளிச்செல்லும் அனுமதியை ஒப்புக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதியை நிராகரி",
     "valid": true
   },
   {
@@ -66265,6 +67177,14 @@
   },
   {
     "text": "வெளியேறு",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறும் நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறும் நேரம்",
     "valid": true
   },
   {

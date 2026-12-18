@@ -113,7 +113,7 @@ describe("HostelPage (M53)", () => {
     expect(await within(messList).findByText("Vegan", {}, T)).toBeVisible();
     expect(within(messList).getAllByText("Dinner").length).toBeGreaterThan(0);
 
-    // Allocation suggestions: AI label, proposals, reasons, decision badge, NO write controls.
+    // Allocation suggestions: AI label, proposals, reasons, decision badges; decided card has no controls.
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Allocation suggestions" }));
     const sugList = await screen.findByRole("list", { name: "Allocation suggestions" }, T);
     expect(
@@ -123,11 +123,9 @@ describe("HostelPage (M53)", () => {
       within(sugList).getByText("The accessible room matches the stated ground-floor preference."),
     ).toBeVisible();
     expect(within(sugList).getByText("Pending")).toBeVisible();
-    expect(within(sugList).getByText("Accepted")).toBeVisible();
+    const acceptedCard = within(sugList).getByText("Accepted").closest("li")!;
     expect(
-      screen.queryByRole("button", {
-        name: /accept|edit|reject|save|create|delete|send|start|end|record|approve|request/i,
-      }),
+      within(acceptedCard).queryByRole("button", { name: /accept|edit|reject/i }),
     ).not.toBeInTheDocument();
   });
 

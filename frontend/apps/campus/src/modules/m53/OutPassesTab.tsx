@@ -1,14 +1,23 @@
 import { OutPassStatusSchema, type OutPass, type OutPassStatus } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useOutPasses } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM53Permission } from "./actionError";
 import { card } from "./BlocksTab";
+import { OutPassActions, RequestOutPassDialog } from "./OutPassDialogs";
 
 const PASS_TONE: Readonly<
   Record<OutPassStatus, "neutral" | "info" | "danger" | "brand" | "success">
@@ -27,8 +36,12 @@ const PASS_TONE: Readonly<
  */
 export function OutPassesTab() {
   const t = useText();
+  const online = useOnline();
+  const canRequest = useM53Permission("m53.outpass.request");
+  const canApprove = useM53Permission("m53.outpass.approve");
   const [status, setStatus] = useState<OutPassStatus | "">("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const passes = useOutPasses(status === "" ? {} : { status });
   const staffName = useStaffName();
@@ -47,7 +60,20 @@ export function OutPassesTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m53.tab.outPasses")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m53.tab.outPasses")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <RequestOutPassDialog onNotice={setNotice} />
+          {(canRequest || canApprove) && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m53.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select
@@ -80,6 +106,7 @@ export function OutPassesTab() {
                 }
                 open={open}
                 onToggle={() => setOpenId(open ? null : pass.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -94,11 +121,13 @@ function OutPassCard({
   deciderName,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly pass: OutPass;
   readonly deciderName: string | null;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -124,16 +153,19 @@ function OutPassCard({
             })}
           </p>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m53.outPass.hideDetails" : "m53.outPass.showDetails")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <OutPassActions pass={pass} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m53.outPass.hideDetails" : "m53.outPass.showDetails")}
+          </Button>
+        </div>
       </div>
       {open && (
         <div className="space-y-1 border-t border-border-default pt-2 text-body-sm text-text-secondary">
