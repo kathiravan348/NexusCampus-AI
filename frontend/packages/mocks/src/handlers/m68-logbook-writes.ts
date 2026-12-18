@@ -1,9 +1,27 @@
-﻿import { LogbookEntrySchema, LogbookWeekInputSchema } from "@nexus/contracts";
-import { ApiFailure, apiError } from "../context";
+import {
+  LogbookEntrySchema,
+  LogbookReturnInputSchema,
+  LogbookSummaryDecisionInputSchema,
+  LogbookSummarySchema,
+  LogbookWeekInputSchema,
+} from "@nexus/contracts";
+import { ApiFailure, apiError, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownIds } from "./m68";
-import { create, input, tenantRow, update, writeM68 } from "./m68-writes";
+import { APPROVE, create, input, scoped, tenantRow, update, writeM68 } from "./m68-writes";
 import { json, newId } from "./write";
+
+function entryScope(viewer: Viewer, id: string | undefined) {
+  const row = tenantRow(mockDb.logbookEntries, viewer.tenantId, id);
+  scoped(viewer, row.internshipId);
+  return row;
+}
+
+function summaryScope(viewer: Viewer, id: string | undefined) {
+  const row = tenantRow(mockDb.logbookSummaries, viewer.tenantId, id);
+  scoped(viewer, row.internshipId);
+  return row;
+}
 
 export const m68LogbookWriteHandlers = [
   writeM68(
@@ -90,5 +108,75 @@ export const m68LogbookWriteHandlers = [
       );
     },
     true,
+  ),
+  writeM68(
+    "post",
+    "/logbook-entries/:id/approve",
+    APPROVE,
+    (ctx) => {
+      const old = entryScope(ctx.viewer, ctx.id);
+      if (old.status !== "submitted") throw new ApiFailure("conflict");
+      const row = input(LogbookEntrySchema, {
+        ...old,
+        status: "approved",
+        approvedAt: ctx.now,
+        supervisorComment: null,
+        updatedAt: ctx.now,
+      });
+      return update(mockDb.logbookEntries, old, row, "logbookEntry", [
+        "status",
+        "approvedAt",
+        "supervisorComment",
+        "updatedAt",
+      ]);
+    },
+    false,
+    entryScope,
+  ),
+  writeM68(
+    "post",
+    "/logbook-entries/:id/return",
+    APPROVE,
+    (ctx) => {
+      const old = entryScope(ctx.viewer, ctx.id);
+      const body = input(LogbookReturnInputSchema, ctx.raw);
+      if (old.status !== "submitted") throw new ApiFailure("conflict");
+      const row = input(LogbookEntrySchema, {
+        ...old,
+        ...body,
+        status: "returned",
+        updatedAt: ctx.now,
+      });
+      return update(mockDb.logbookEntries, old, row, "logbookEntry", [
+        "status",
+        "supervisorComment",
+        "updatedAt",
+      ]);
+    },
+    false,
+    entryScope,
+  ),
+  writeM68(
+    "post",
+    "/logbook-summaries/:id/decide",
+    APPROVE,
+    (ctx) => {
+      const old = summaryScope(ctx.viewer, ctx.id);
+      const body = input(LogbookSummaryDecisionInputSchema, ctx.raw);
+      if (old.decision !== "pending") throw new ApiFailure("conflict");
+      const row = input(LogbookSummarySchema, {
+        ...old,
+        ...body,
+        decidedByStaffProfileId: ctx.staffId,
+        decidedAt: ctx.now,
+      });
+      return update(mockDb.logbookSummaries, old, row, "logbookSummary", [
+        ...Object.keys(body),
+        "decidedByStaffProfileId",
+        "decidedAt",
+      ]);
+    },
+    false,
+    summaryScope,
   ),
 ];
