@@ -27379,6 +27379,354 @@
     "message": "Decide credit transfers",
     "description": "Permission description: Approve or reject credit transfer requests."
   },
+  "m69.nav.title": {
+    "message": "International & mobility",
+    "description": "Navigation title and page heading for the International & mobility module (M69)."
+  },
+  "m69.nav.summary": {
+    "message": "International learners, visas, exchanges, credit transfers, and AI checklists.",
+    "description": "Short summary on the home tile for the International & mobility module."
+  },
+  "m69.page.intro": {
+    "message": "Review international learner profiles, visa records, exchange partnerships, credit transfers, and AI mobility checklists.",
+    "description": "Introductory text under the International & mobility page heading."
+  },
+  "m69.page.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown when the International & mobility screen is opened offline (L1 online-only module)."
+  },
+  "m69.tab.learners": {
+    "message": "Learners",
+    "description": "Tab label for international learner profiles and visas."
+  },
+  "m69.tab.exchange": {
+    "message": "Exchange",
+    "description": "Tab label for exchange agreements and enrolments."
+  },
+  "m69.tab.transfers": {
+    "message": "Credit transfers",
+    "description": "Tab label for credit transfer requests and decisions."
+  },
+  "m69.tab.checklists": {
+    "message": "AI checklists",
+    "description": "Tab label for AI-suggested mobility document checklists."
+  },
+  "m69.common.none": {
+    "message": "—",
+    "description": "Placeholder dash shown when an optional date, reference, condition, or credit value is not set."
+  },
+  "m69.common.decidedBy": {
+    "message": "Decided by {name} on {time}",
+    "description": "Shows the staff member and timestamp of a credit transfer or checklist decision."
+  },
+  "m69.common.notDecided": {
+    "message": "Not decided",
+    "description": "Shown when a credit transfer or AI mobility checklist has not yet been decided by a person."
+  },
+  "m69.filter.sponsor": {
+    "message": "Sponsor",
+    "description": "Filter label for funding sponsor on the Learners tab."
+  },
+  "m69.filter.allSponsors": {
+    "message": "All sponsors",
+    "description": "Default option showing international learners with any sponsor."
+  },
+  "m69.filter.status": {
+    "message": "Status",
+    "description": "Filter label for agreement or transfer status."
+  },
+  "m69.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option showing records of any status."
+  },
+  "m69.filter.direction": {
+    "message": "Direction",
+    "description": "Filter label for exchange direction."
+  },
+  "m69.filter.allDirections": {
+    "message": "All directions",
+    "description": "Default option showing exchange agreements in any direction."
+  },
+  "m69.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for AI checklist decision status."
+  },
+  "m69.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option showing AI checklists with any decision status."
+  },
+  "m69.learner.empty": {
+    "message": "No international learners to show",
+    "description": "Empty state title when no international learner profiles match the current filter."
+  },
+  "m69.learner.sponsor.self": {
+    "message": "Self",
+    "description": "Sponsor badge for self-funded international learner."
+  },
+  "m69.learner.sponsor.family": {
+    "message": "Family",
+    "description": "Sponsor badge for family-funded international learner."
+  },
+  "m69.learner.sponsor.scholarship": {
+    "message": "Scholarship",
+    "description": "Sponsor badge for scholarship-funded international learner."
+  },
+  "m69.learner.sponsor.employer": {
+    "message": "Employer",
+    "description": "Sponsor badge for employer-sponsored international learner."
+  },
+  "m69.learner.sponsor.government": {
+    "message": "Government",
+    "description": "Sponsor badge for government-sponsored international learner."
+  },
+  "m69.learner.nationality": {
+    "message": "Nationality: {nationality}",
+    "description": "Displays an international learner's nationality country name."
+  },
+  "m69.learner.nationalityDual": {
+    "message": "Nationality: {nationality}, {second}",
+    "description": "Displays an international learner's primary and second nationality country names."
+  },
+  "m69.learner.arrival": {
+    "message": "Arrival: {date}",
+    "description": "Displays the learner's arrival date or a dash when not set."
+  },
+  "m69.learner.passport": {
+    "message": "Passport ending {last4}",
+    "description": "Displays only the last four characters of a learner's passport number."
+  },
+  "m69.learner.passportExpires": {
+    "message": "Expires {date}",
+    "description": "Displays the passport expiry date next to the masked passport number."
+  },
+  "m69.learner.showVisas": {
+    "message": "Show visas",
+    "description": "Button label to expand and load a learner's visa records."
+  },
+  "m69.learner.hideVisas": {
+    "message": "Hide visas",
+    "description": "Button label to collapse a learner's visa records."
+  },
+  "m69.visa.heading": {
+    "message": "Visa records",
+    "description": "Heading for an opened learner's visa records section."
+  },
+  "m69.visa.empty": {
+    "message": "No visa records on file",
+    "description": "Shown when an opened international learner has no visa records."
+  },
+  "m69.visa.kind.student": {
+    "message": "Student",
+    "description": "Visa kind badge for a student visa."
+  },
+  "m69.visa.kind.exchange": {
+    "message": "Exchange",
+    "description": "Visa kind badge for an exchange visa."
+  },
+  "m69.visa.kind.dependant": {
+    "message": "Dependant",
+    "description": "Visa kind badge for a dependant visa."
+  },
+  "m69.visa.kind.work": {
+    "message": "Work",
+    "description": "Visa kind badge for a work visa."
+  },
+  "m69.visa.kind.other": {
+    "message": "Other",
+    "description": "Visa kind badge for another visa kind."
+  },
+  "m69.visa.status.planned": {
+    "message": "Planned",
+    "description": "Visa status badge when the visa is planned."
+  },
+  "m69.visa.status.applied": {
+    "message": "Applied",
+    "description": "Visa status badge when the visa application has been submitted."
+  },
+  "m69.visa.status.granted": {
+    "message": "Granted",
+    "description": "Visa status badge when the visa is granted."
+  },
+  "m69.visa.status.refused": {
+    "message": "Refused",
+    "description": "Visa status badge when the visa was refused."
+  },
+  "m69.visa.status.expired": {
+    "message": "Expired",
+    "description": "Visa status badge when the visa has expired."
+  },
+  "m69.visa.reference": {
+    "message": "Reference ending {last4}",
+    "description": "Displays only the last four characters of a visa reference number."
+  },
+  "m69.visa.issued": {
+    "message": "Issued: {date}",
+    "description": "Displays the visa issue date or a dash."
+  },
+  "m69.visa.expires": {
+    "message": "Expires: {date}",
+    "description": "Displays the visa expiry date or a dash."
+  },
+  "m69.visa.conditions": {
+    "message": "Conditions: {conditions}",
+    "description": "Displays visa conditions or a dash when none are recorded."
+  },
+  "m69.visa.filesCount": {
+    "message": "{count, plural, one {# file on record} other {# files on record}}",
+    "description": "Shows the count of files attached to a visa record without exposing file ids."
+  },
+  "m69.exchange.empty": {
+    "message": "No exchange agreements to show",
+    "description": "Empty state title when no exchange agreements match the current filters."
+  },
+  "m69.exchange.status.draft": {
+    "message": "Draft",
+    "description": "Exchange agreement status badge for a draft agreement."
+  },
+  "m69.exchange.status.active": {
+    "message": "Active",
+    "description": "Exchange agreement status badge for an active agreement."
+  },
+  "m69.exchange.status.expired": {
+    "message": "Expired",
+    "description": "Exchange agreement status badge for an expired agreement."
+  },
+  "m69.exchange.direction.inbound": {
+    "message": "Inbound",
+    "description": "Direction badge for inbound exchange."
+  },
+  "m69.exchange.direction.outbound": {
+    "message": "Outbound",
+    "description": "Direction badge for outbound exchange."
+  },
+  "m69.exchange.direction.both": {
+    "message": "Inbound & outbound",
+    "description": "Direction badge for bidirectional exchange agreements."
+  },
+  "m69.exchange.creditSystem.ects": {
+    "message": "ECTS",
+    "description": "Credit system name for European Credit Transfer and Accumulation System."
+  },
+  "m69.exchange.creditSystem.usCredit": {
+    "message": "US credit",
+    "description": "Credit system name for US credit hours."
+  },
+  "m69.exchange.creditSystem.cbcs": {
+    "message": "CBCS",
+    "description": "Credit system name for Choice Based Credit System."
+  },
+  "m69.exchange.creditSystem.other": {
+    "message": "Other",
+    "description": "Credit system name when another system is used."
+  },
+  "m69.exchange.creditSystemLabel": {
+    "message": "Credit system: {system}",
+    "description": "Shows the credit system used by an exchange agreement."
+  },
+  "m69.exchange.seatsPerYear": {
+    "message": "Seats per year: {seats}",
+    "description": "Shows the annual seat capacity of an exchange agreement."
+  },
+  "m69.exchange.dates": {
+    "message": "{starts} – {ends}",
+    "description": "Date range from start to end of an exchange agreement."
+  },
+  "m69.exchange.showEnrolments": {
+    "message": "Show enrolments",
+    "description": "Button label to expand and load enrolments for an exchange agreement."
+  },
+  "m69.exchange.hideEnrolments": {
+    "message": "Hide enrolments",
+    "description": "Button label to collapse enrolments for an exchange agreement."
+  },
+  "m69.enrolment.heading": {
+    "message": "Exchange enrolments",
+    "description": "Heading for an opened agreement's exchange enrolments section."
+  },
+  "m69.enrolment.empty": {
+    "message": "No enrolments for this agreement",
+    "description": "Shown when an opened exchange agreement has no enrolments."
+  },
+  "m69.enrolment.status.nominated": {
+    "message": "Nominated",
+    "description": "Exchange enrolment status badge when nominated."
+  },
+  "m69.enrolment.status.accepted": {
+    "message": "Accepted",
+    "description": "Exchange enrolment status badge when accepted."
+  },
+  "m69.enrolment.status.inProgress": {
+    "message": "In progress",
+    "description": "Exchange enrolment status badge when in progress."
+  },
+  "m69.enrolment.status.completed": {
+    "message": "Completed",
+    "description": "Exchange enrolment status badge when completed."
+  },
+  "m69.enrolment.status.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Exchange enrolment status badge when withdrawn."
+  },
+  "m69.transfer.empty": {
+    "message": "No credit transfers to show",
+    "description": "Empty state title when no credit transfers match the current filter."
+  },
+  "m69.transfer.status.requested": {
+    "message": "Requested",
+    "description": "Credit transfer status badge when requested."
+  },
+  "m69.transfer.status.approved": {
+    "message": "Approved",
+    "description": "Credit transfer status badge when approved."
+  },
+  "m69.transfer.status.rejected": {
+    "message": "Rejected",
+    "description": "Credit transfer status badge when rejected."
+  },
+  "m69.transfer.credits": {
+    "message": "External credits: {external} · Granted credits: {granted}",
+    "description": "Displays external credits and granted credits (or dash) for a credit transfer."
+  },
+  "m69.transfer.reason": {
+    "message": "Reason: {reason}",
+    "description": "Displays the rejection reason on a rejected credit transfer."
+  },
+  "m69.transfer.evidenceCount": {
+    "message": "{count, plural, one {# evidence file} other {# evidence files}}",
+    "description": "Shows the count of evidence files for a credit transfer without exposing file ids."
+  },
+  "m69.checklist.empty": {
+    "message": "No AI checklists to show",
+    "description": "Empty state title when no AI mobility checklists match the current filter."
+  },
+  "m69.checklist.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure label on every AI-generated mobility checklist."
+  },
+  "m69.checklist.destination": {
+    "message": "Destination: {country}",
+    "description": "Displays the destination country name on a mobility checklist."
+  },
+  "m69.checklist.decision.pending": {
+    "message": "Pending",
+    "description": "AI checklist decision badge when pending human review."
+  },
+  "m69.checklist.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI checklist decision badge when accepted by a person."
+  },
+  "m69.checklist.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "AI checklist decision badge when dismissed by a person."
+  },
+  "m69.checklist.itemsLabel": {
+    "message": "Suggested documents",
+    "description": "Subheading for the list of suggested documents in an AI mobility checklist."
+  },
+  "m69.checklist.reasonsLabel": {
+    "message": "Why this checklist was suggested",
+    "description": "Subheading for the reasons explaining an AI mobility checklist."
+  },
   "m70.permission.alumniRead": {
     "message": "View alumni",
     "description": "Permission description: View alumni records and events."

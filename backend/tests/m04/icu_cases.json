@@ -552,6 +552,10 @@
     "valid": true
   },
   {
+    "text": "AI checklists",
+    "valid": true
+  },
+  {
     "text": "AI credits",
     "valid": true
   },
@@ -1852,6 +1856,10 @@
     "valid": true
   },
   {
+    "text": "All sponsors",
+    "valid": true
+  },
+  {
     "text": "All staff",
     "valid": true
   },
@@ -2341,6 +2349,10 @@
   },
   {
     "text": "Areas they may see",
+    "valid": true
+  },
+  {
+    "text": "Arrival: {date}",
     "valid": true
   },
   {
@@ -3201,6 +3213,10 @@
   },
   {
     "text": "CASE இறக்குமதி",
+    "valid": true
+  },
+  {
+    "text": "CBCS",
     "valid": true
   },
   {
@@ -4520,6 +4536,10 @@
     "valid": true
   },
   {
+    "text": "Conditions: {conditions}",
+    "valid": true
+  },
+  {
     "text": "Conference paper",
     "valid": true
   },
@@ -5160,6 +5180,14 @@
     "valid": true
   },
   {
+    "text": "Credit system: {system}",
+    "valid": true
+  },
+  {
+    "text": "Credit transfers",
+    "valid": true
+  },
+  {
     "text": "Credits renew at the start of next month, or your administrator can add more.",
     "valid": true
   },
@@ -5464,6 +5492,10 @@
     "valid": true
   },
   {
+    "text": "Decided by {name} on {time}",
+    "valid": true
+  },
+  {
     "text": "Decided by {name} · {time}",
     "valid": true
   },
@@ -5656,6 +5688,10 @@
     "valid": true
   },
   {
+    "text": "Dependant",
+    "valid": true
+  },
+  {
     "text": "Depreciation",
     "valid": true
   },
@@ -5677,6 +5713,10 @@
   },
   {
     "text": "Destination store",
+    "valid": true
+  },
+  {
+    "text": "Destination: {country}",
     "valid": true
   },
   {
@@ -6168,6 +6208,10 @@
     "valid": true
   },
   {
+    "text": "ECTS",
+    "valid": true
+  },
+  {
     "text": "ECTS credits",
     "valid": true
   },
@@ -6417,6 +6461,10 @@
   },
   {
     "text": "Employee {number}",
+    "valid": true
+  },
+  {
+    "text": "Employer",
     "valid": true
   },
   {
@@ -7228,6 +7276,14 @@
     "valid": true
   },
   {
+    "text": "Exchange",
+    "valid": true
+  },
+  {
+    "text": "Exchange enrolments",
+    "valid": true
+  },
+  {
     "text": "Excused",
     "valid": true
   },
@@ -7280,6 +7336,10 @@
     "valid": true
   },
   {
+    "text": "Expires: {date}",
+    "valid": true
+  },
+  {
     "text": "Explain",
     "valid": true
   },
@@ -7309,6 +7369,10 @@
   },
   {
     "text": "Exports could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "External credits: {external} · Granted credits: {granted}",
     "valid": true
   },
   {
@@ -8256,6 +8320,10 @@
     "valid": true
   },
   {
+    "text": "Hide enrolments",
+    "valid": true
+  },
+  {
     "text": "Hide entry",
     "valid": true
   },
@@ -8317,6 +8385,10 @@
   },
   {
     "text": "Hide variants",
+    "valid": true
+  },
+  {
+    "text": "Hide visas",
     "valid": true
   },
   {
@@ -8596,6 +8668,14 @@
     "valid": true
   },
   {
+    "text": "Inbound",
+    "valid": true
+  },
+  {
+    "text": "Inbound & outbound",
+    "valid": true
+  },
+  {
     "text": "Incident",
     "valid": true
   },
@@ -8777,6 +8857,14 @@
   },
   {
     "text": "Internal only",
+    "valid": true
+  },
+  {
+    "text": "International & mobility",
+    "valid": true
+  },
+  {
+    "text": "International learners, visas, exchanges, credit transfers, and AI checklists.",
     "valid": true
   },
   {
@@ -10780,6 +10868,14 @@
     "valid": true
   },
   {
+    "text": "Nationality: {nationality}",
+    "valid": true
+  },
+  {
+    "text": "Nationality: {nationality}, {second}",
+    "valid": true
+  },
+  {
     "text": "Navigation menu",
     "valid": true
   },
@@ -11033,6 +11129,10 @@
   },
   {
     "text": "No 3-way match computed for this invoice yet.",
+    "valid": true
+  },
+  {
+    "text": "No AI checklists to show",
     "valid": true
   },
   {
@@ -11356,6 +11456,10 @@
     "valid": true
   },
   {
+    "text": "No credit transfers to show",
+    "valid": true
+  },
+  {
     "text": "No data requests.",
     "valid": true
   },
@@ -11420,6 +11524,10 @@
     "valid": true
   },
   {
+    "text": "No enrolments for this agreement",
+    "valid": true
+  },
+  {
     "text": "No enrolments recorded.",
     "valid": true
   },
@@ -11449,6 +11557,10 @@
   },
   {
     "text": "No exams scheduled.",
+    "valid": true
+  },
+  {
+    "text": "No exchange agreements to show",
     "valid": true
   },
   {
@@ -11545,6 +11657,10 @@
   },
   {
     "text": "No institution overrides are set for {locale} yet. The exported file will have an empty entries object.",
+    "valid": true
+  },
+  {
+    "text": "No international learners to show",
     "valid": true
   },
   {
@@ -12232,6 +12348,10 @@
     "valid": true
   },
   {
+    "text": "No visa records on file",
+    "valid": true
+  },
+  {
     "text": "No weak-topic plans.",
     "valid": true
   },
@@ -12245,6 +12365,10 @@
   },
   {
     "text": "No-show",
+    "valid": true
+  },
+  {
+    "text": "Nominated",
     "valid": true
   },
   {
@@ -13016,6 +13140,10 @@
     "valid": true
   },
   {
+    "text": "Outbound",
+    "valid": true
+  },
+  {
     "text": "Outcome",
     "valid": true
   },
@@ -13365,6 +13493,10 @@
   },
   {
     "text": "Passport",
+    "valid": true
+  },
+  {
+    "text": "Passport ending {last4}",
     "valid": true
   },
   {
@@ -14928,6 +15060,10 @@
     "valid": true
   },
   {
+    "text": "Reference ending {last4}",
+    "valid": true
+  },
+  {
     "text": "Reference: {reference}",
     "valid": true
   },
@@ -15672,6 +15808,10 @@
     "valid": true
   },
   {
+    "text": "Review international learner profiles, visa records, exchange partnerships, credit transfers, and AI mobility checklists.",
+    "valid": true
+  },
+  {
     "text": "Review lab safety, equipment and practical training.",
     "valid": true
   },
@@ -16364,6 +16504,10 @@
     "valid": true
   },
   {
+    "text": "Seats per year: {seats}",
+    "valid": true
+  },
+  {
     "text": "Second half",
     "valid": true
   },
@@ -16565,6 +16709,10 @@
   },
   {
     "text": "Selected topics must belong to this subject's syllabus.",
+    "valid": true
+  },
+  {
+    "text": "Self",
     "valid": true
   },
   {
@@ -16888,6 +17036,10 @@
     "valid": true
   },
   {
+    "text": "Show enrolments",
+    "valid": true
+  },
+  {
     "text": "Show entry",
     "valid": true
   },
@@ -16941,6 +17093,10 @@
   },
   {
     "text": "Show variants",
+    "valid": true
+  },
+  {
+    "text": "Show visas",
     "valid": true
   },
   {
@@ -17681,6 +17837,10 @@
   },
   {
     "text": "Suggested category: {category}",
+    "valid": true
+  },
+  {
+    "text": "Suggested documents",
     "valid": true
   },
   {
@@ -19224,6 +19384,18 @@
     "valid": true
   },
   {
+    "text": "US credit",
+    "valid": true
+  },
+  {
+    "text": "US क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "US மதிப்பெண்",
+    "valid": true
+  },
+  {
     "text": "Unanswered",
     "valid": true
   },
@@ -20116,6 +20288,10 @@
     "valid": true
   },
   {
+    "text": "Visa records",
+    "valid": true
+  },
+  {
     "text": "Visible to requester",
     "valid": true
   },
@@ -20428,6 +20604,10 @@
     "valid": true
   },
   {
+    "text": "Why this checklist was suggested",
+    "valid": true
+  },
+  {
     "text": "Why this draft was suggested",
     "valid": true
   },
@@ -20505,6 +20685,10 @@
   },
   {
     "text": "Withdrawn",
+    "valid": true
+  },
+  {
+    "text": "Work",
     "valid": true
   },
   {
@@ -21380,7 +21564,15 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# evidence file} other {# evidence files}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# field} other {# fields}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# file on record} other {# files on record}}",
     "valid": true
   },
   {
@@ -21616,6 +21808,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# फ़ाइल रिकॉर्ड पर} other {# फ़ाइलें रिकॉर्ड पर}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# फ़ील्ड} other {# फ़ील्ड}}",
     "valid": true
   },
@@ -21656,6 +21852,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# साक्ष्य फ़ाइल} other {# साक्ष्य फ़ाइलें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# सिंक टकराव} other {# सिंक टकराव}}",
     "valid": true
   },
@@ -21673,6 +21873,10 @@
   },
   {
     "text": "{count, plural, one {# அலகு} other {# அலகுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# ஆதாரக் கோப்பு} other {# ஆதாரக் கோப்புகள்}}",
     "valid": true
   },
   {
@@ -21701,6 +21905,10 @@
   },
   {
     "text": "{count, plural, one {# காத்திருக்கிறது} other {# காத்திருக்கின்றன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# கோப்பு பதிவில் உள்ளது} other {# கோப்புகள் பதிவில் உள்ளன}}",
     "valid": true
   },
   {
@@ -22644,6 +22852,14 @@
     "valid": true
   },
   {
+    "text": "{last4} இல் முடியும் கடவுச்சீட்டு",
+    "valid": true
+  },
+  {
+    "text": "{last4} இல் முடியும் குறிப்பு",
+    "valid": true
+  },
+  {
     "text": "{last4} என முடியும் அட்டை",
     "valid": true
   },
@@ -22949,6 +23165,10 @@
   },
   {
     "text": "{name} द्वारा {date} को स्वीकृत",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा {time} को निर्णय लिया गया",
     "valid": true
   },
   {
@@ -23516,6 +23736,10 @@
     "valid": true
   },
   {
+    "text": "{time} அன்று {name} முடிவு செய்தார்",
+    "valid": true
+  },
+  {
     "text": "{time} அன்று சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -23808,11 +24032,23 @@
     "valid": true
   },
   {
+    "text": "अंतरराष्ट्रीय और गतिशीलता",
+    "valid": true
+  },
+  {
     "text": "अंतरराष्ट्रीय देखें",
     "valid": true
   },
   {
     "text": "अंतरराष्ट्रीय प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "अंतरराष्ट्रीय शिक्षार्थी प्रोफ़ाइल, वीज़ा रिकॉर्ड, एक्सचेंज साझेदारी, क्रेडिट ट्रांसफ़र और एआई गतिशीलता चेकलिस्ट देखें।",
+    "valid": true
+  },
+  {
+    "text": "अंतरराष्ट्रीय शिक्षार्थी, वीज़ा, एक्सचेंज, क्रेडिट ट्रांसफ़र और एआई चेकलिस्ट।",
     "valid": true
   },
   {
@@ -25664,6 +25900,10 @@
     "valid": true
   },
   {
+    "text": "आगमन: {date}",
+    "valid": true
+  },
+  {
     "text": "आगमन: {time}",
     "valid": true
   },
@@ -26340,6 +26580,14 @@
     "valid": true
   },
   {
+    "text": "आवक",
+    "valid": true
+  },
+  {
+    "text": "आवक और जावक",
+    "valid": true
+  },
+  {
     "text": "आवश्यक",
     "valid": true
   },
@@ -26476,7 +26724,15 @@
     "valid": true
   },
   {
+    "text": "आवेदित",
+    "valid": true
+  },
+  {
     "text": "आश्रय",
+    "valid": true
+  },
+  {
+    "text": "आश्रित",
     "valid": true
   },
   {
@@ -27060,6 +27316,10 @@
     "valid": true
   },
   {
+    "text": "इस समझौते के लिए कोई नामांकन नहीं",
+    "valid": true
+  },
+  {
     "text": "इस समय उनका पीरियड खाली है",
     "valid": true
   },
@@ -27576,6 +27836,10 @@
     "valid": true
   },
   {
+    "text": "एआई चेकलिस्ट",
+    "valid": true
+  },
+  {
     "text": "एआई ट्यूटर और सीखने के पथ",
     "valid": true
   },
@@ -27709,6 +27973,14 @@
   },
   {
     "text": "एकत्रित होने का स्थान: {point}",
+    "valid": true
+  },
+  {
+    "text": "एक्सचेंज",
+    "valid": true
+  },
+  {
+    "text": "एक्सचेंज नामांकन",
     "valid": true
   },
   {
@@ -29772,6 +30044,10 @@
     "valid": true
   },
   {
+    "text": "क्रेडिट ट्रांसफ़र",
+    "valid": true
+  },
+  {
     "text": "क्रेडिट ट्रांसफ़र तय करें",
     "valid": true
   },
@@ -29781,6 +30057,10 @@
   },
   {
     "text": "क्रेडिट नियम, ऐच्छिक पंजीकरण, डिग्री ऑडिट और शोध-प्रबंध।",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट प्रणाली: {system}",
     "valid": true
   },
   {
@@ -30085,6 +30365,10 @@
   },
   {
     "text": "गंतव्य भंडार",
+    "valid": true
+  },
+  {
+    "text": "गंतव्य: {country}",
     "valid": true
   },
   {
@@ -31037,6 +31321,10 @@
   },
   {
     "text": "जारीकर्ता: {name}",
+    "valid": true
+  },
+  {
+    "text": "जावक",
     "valid": true
   },
   {
@@ -32016,6 +32304,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई अंतरराष्ट्रीय शिक्षार्थी नहीं",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई अनुरोध नहीं है",
     "valid": true
   },
@@ -32025,6 +32317,18 @@
   },
   {
     "text": "दिखाने के लिए कोई इंटर्नशिप नहीं",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई एआई चेकलिस्ट नहीं",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई एक्सचेंज समझौता नहीं",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई क्रेडिट ट्रांसफ़र नहीं",
     "valid": true
   },
   {
@@ -32444,11 +32748,23 @@
     "valid": true
   },
   {
+    "text": "नामांकन छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "नामांकन दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "नामांकन लोड नहीं हो सके।",
     "valid": true
   },
   {
     "text": "नामांकित",
+    "valid": true
+  },
+  {
+    "text": "नामित",
     "valid": true
   },
   {
@@ -32561,6 +32877,10 @@
   },
   {
     "text": "नियुक्ति की अनुशंसा: {value}",
+    "valid": true
+  },
+  {
+    "text": "नियोक्ता",
     "valid": true
   },
   {
@@ -33792,6 +34112,10 @@
     "valid": true
   },
   {
+    "text": "पासपोर्ट अंतिम {last4}",
+    "valid": true
+  },
+  {
     "text": "पासवर्ड",
     "valid": true
   },
@@ -34421,6 +34745,10 @@
   },
   {
     "text": "प्रति माह AI क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति वर्ष सीटें: {seats}",
     "valid": true
   },
   {
@@ -35372,6 +35700,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल पर कोई वीज़ा रिकॉर्ड नहीं",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल प्रारूप",
     "valid": true
   },
@@ -35821,6 +36153,10 @@
   },
   {
     "text": "बाहर स्थानांतरण",
+    "valid": true
+  },
+  {
+    "text": "बाहरी क्रेडिट: {external} · स्वीकृत क्रेडिट: {granted}",
     "valid": true
   },
   {
@@ -37388,6 +37724,10 @@
     "valid": true
   },
   {
+    "text": "यह चेकलिस्ट क्यों सुझाई गई",
+    "valid": true
+  },
+  {
     "text": "यह छुट्टी अनुरोध अस्वीकार किए जाने का कारण टिप्पणी में लिखें।",
     "valid": true
   },
@@ -37925,6 +38265,14 @@
   },
   {
     "text": "राष्ट्रीय पहचान पत्र",
+    "valid": true
+  },
+  {
+    "text": "राष्ट्रीयता: {nationality}",
+    "valid": true
+  },
+  {
+    "text": "राष्ट्रीयता: {nationality}, {second}",
     "valid": true
   },
   {
@@ -38896,6 +39244,18 @@
     "valid": true
   },
   {
+    "text": "वीज़ा छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा रिकॉर्ड",
+    "valid": true
+  },
+  {
     "text": "वीडियो",
     "valid": true
   },
@@ -39257,6 +39617,10 @@
   },
   {
     "text": "शर्तें",
+    "valid": true
+  },
+  {
+    "text": "शर्तें: {conditions}",
     "valid": true
   },
   {
@@ -39873,6 +40237,10 @@
   },
   {
     "text": "संदर्भ",
+    "valid": true
+  },
+  {
+    "text": "संदर्भ अंतिम {last4}",
     "valid": true
   },
   {
@@ -40600,6 +40968,10 @@
     "valid": true
   },
   {
+    "text": "सभी प्रायोजक",
+    "valid": true
+  },
+  {
     "text": "सभी ब्लॉक",
     "valid": true
   },
@@ -40905,6 +41277,10 @@
   },
   {
     "text": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति: {date}",
     "valid": true
   },
   {
@@ -41660,6 +42036,10 @@
     "valid": true
   },
   {
+    "text": "सुझाए गए दस्तावेज़",
+    "valid": true
+  },
+  {
     "text": "सुझाव",
     "valid": true
   },
@@ -42325,6 +42705,10 @@
   },
   {
     "text": "स्वतः जमा",
+    "valid": true
+  },
+  {
+    "text": "स्वयं",
     "valid": true
   },
   {
@@ -43300,6 +43684,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து ஆதரவாளர்கள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து கட்டண முறைகளும்",
     "valid": true
   },
@@ -43317,6 +43705,10 @@
   },
   {
     "text": "அனைத்து திசைகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து திசைகள்",
     "valid": true
   },
   {
@@ -44224,6 +44616,14 @@
     "valid": true
   },
   {
+    "text": "ஆண்டுக்கு இடங்கள்: {seats}",
+    "valid": true
+  },
+  {
+    "text": "ஆதரவாளர்",
+    "valid": true
+  },
+  {
     "text": "ஆதரவு அமர்வைப் பதிவுசெய்",
     "valid": true
   },
@@ -45088,11 +45488,19 @@
     "valid": true
   },
   {
+    "text": "இந்த ஒப்பந்தத்திற்கு சேர்க்கைகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்த கிடங்கிற்கான சரக்கு அளவுகள் எதுவும் இல்லை.",
     "valid": true
   },
   {
     "text": "இந்த கிடங்கிற்கான சரக்கு எண்ணிக்கைகள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த சரிபார்ப்புப் பட்டியல் ஏன் பரிந்துரைக்கப்பட்டது",
     "valid": true
   },
   {
@@ -46672,6 +47080,10 @@
     "valid": true
   },
   {
+    "text": "இலக்கு: {country}",
+    "valid": true
+  },
+  {
     "text": "இலக்குகள்",
     "valid": true
   },
@@ -47200,6 +47612,10 @@
     "valid": true
   },
   {
+    "text": "உதவித்தொகை",
+    "valid": true
+  },
+  {
     "text": "உதவியாளர்: {name}",
     "valid": true
   },
@@ -47485,6 +47901,14 @@
   },
   {
     "text": "உள்ளே",
+    "valid": true
+  },
+  {
+    "text": "உள்வரும்",
+    "valid": true
+  },
+  {
+    "text": "உள்வரும் & வெளிச்செல்லும்",
     "valid": true
   },
   {
@@ -48033,6 +48457,14 @@
   },
   {
     "text": "எழுந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஏஐ சரிபார்ப்புப் பட்டியல்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஏஐ பரிந்துரை — மனிதரே முடிவு செய்கிறார்",
     "valid": true
   },
   {
@@ -49568,6 +50000,10 @@
     "valid": true
   },
   {
+    "text": "காட்ட ஏஐ சரிபார்ப்புப் பட்டியல்கள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "காட்ட ஒப்படைப்புகள் எதுவும் இல்லை",
     "valid": true
   },
@@ -49581,6 +50017,10 @@
   },
   {
     "text": "காட்ட சந்தேகங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "காட்ட சர்வதேச மாணவர்கள் இல்லை",
     "valid": true
   },
   {
@@ -49609,6 +50049,14 @@
   },
   {
     "text": "காட்ட பயிற்சிப் பணிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட பரிமாற்ற ஒப்பந்தங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட மதிப்பெண் மாற்றங்கள் இல்லை",
     "valid": true
   },
   {
@@ -49876,11 +50324,19 @@
     "valid": true
   },
   {
+    "text": "காலாவதி {date}",
+    "valid": true
+  },
+  {
     "text": "காலாவதி தேதி இல்லை",
     "valid": true
   },
   {
     "text": "காலாவதி தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "காலாவதி: {date}",
     "valid": true
   },
   {
@@ -50684,6 +51140,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பில் விசா பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "கோப்பு",
     "valid": true
   },
@@ -51248,11 +51708,23 @@
     "valid": true
   },
   {
+    "text": "சர்வதேச மாணவர் சுயவிவரங்கள், விசா பதிவுகள், பரிமாற்ற கூட்டாண்மைகள், மதிப்பெண் மாற்றங்கள் மற்றும் ஏஐ இயக்க சரிபார்ப்புப் பட்டியல்களைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சர்வதேச மாணவர்கள், விசாக்கள், பரிமாற்றங்கள், மதிப்பெண் மாற்றங்கள் மற்றும் ஏஐ சரிபார்ப்புப் பட்டியல்கள்.",
+    "valid": true
+  },
+  {
     "text": "சர்வதேசப் பதிவுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "சர்வதேசப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "சர்வதேசம் & இயக்கம்",
     "valid": true
   },
   {
@@ -51361,6 +51833,10 @@
   },
   {
     "text": "சான்றைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
+    "text": "சார்ந்தவர்",
     "valid": true
   },
   {
@@ -51529,6 +52005,10 @@
   },
   {
     "text": "சுய மதிப்பாய்வை எழுது",
+    "valid": true
+  },
+  {
+    "text": "சுயமாக",
     "valid": true
   },
   {
@@ -52125,6 +52605,14 @@
   },
   {
     "text": "சேர்க்கைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கைகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கைகளைக் காட்டு",
     "valid": true
   },
   {
@@ -53384,6 +53872,14 @@
     "valid": true
   },
   {
+    "text": "தேசியம்: {nationality}",
+    "valid": true
+  },
+  {
+    "text": "தேசியம்: {nationality}, {second}",
+    "valid": true
+  },
+  {
     "text": "தேடல்",
     "valid": true
   },
@@ -54453,6 +54949,10 @@
   },
   {
     "text": "நிபந்தனைகள்",
+    "valid": true
+  },
+  {
+    "text": "நிபந்தனைகள்: {conditions}",
     "valid": true
   },
   {
@@ -55716,6 +56216,10 @@
     "valid": true
   },
   {
+    "text": "பணி",
+    "valid": true
+  },
+  {
     "text": "பணி ஒதுக்கப்பட்டது",
     "valid": true
   },
@@ -56700,6 +57204,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்ட ஆவணங்கள்",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கப்பட்ட ஒதுக்கீடுகள்",
     "valid": true
   },
@@ -56753,6 +57261,14 @@
   },
   {
     "text": "பரிந்துரையைப் பயன்படுத்து ({color})",
+    "valid": true
+  },
+  {
+    "text": "பரிமாற்ற சேர்க்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "பரிமாற்றம்",
     "valid": true
   },
   {
@@ -58184,11 +58700,19 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் மாற்றங்கள்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் மாற்றத்தை முடிவுசெய்",
     "valid": true
   },
   {
     "text": "மதிப்பெண் மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் முறை: {system}",
     "valid": true
   },
   {
@@ -59181,6 +59705,10 @@
   },
   {
     "text": "முதற்கட்டத் தேர்வு",
+    "valid": true
+  },
+  {
+    "text": "முதலாளி",
     "valid": true
   },
   {
@@ -60212,6 +60740,10 @@
     "valid": true
   },
   {
+    "text": "வருகை: {date}",
+    "valid": true
+  },
+  {
     "text": "வருகை: {percent}",
     "valid": true
   },
@@ -60992,6 +61524,18 @@
     "valid": true
   },
   {
+    "text": "விசா பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "விசாக்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "விசாக்களைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "விசாரணை",
     "valid": true
   },
@@ -61644,11 +62188,19 @@
     "valid": true
   },
   {
+    "text": "வெளி மதிப்பெண்கள்: {external} · வழங்கப்பட்ட மதிப்பெண்கள்: {granted}",
+    "valid": true
+  },
+  {
     "text": "வெளி மாற்றம்",
     "valid": true
   },
   {
     "text": "வெளி மைதானம்",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும்",
     "valid": true
   },
   {

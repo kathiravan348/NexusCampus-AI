@@ -910,6 +910,17 @@ Open **Internships & apprenticeships** where your institution has enabled it and
 
 When offline, **Showing saved data** appears and previously loaded data remains readable from the device cache. Creating or editing internships, writing logbook weeks offline, approving or returning weeks, issuing employer review links, and deciding on AI summaries are not available on this screen yet.
 
+## International & mobility
+
+Open **International & mobility** where your institution has enabled it and your role has restricted access to view international records. Only authorised staff can open this screen; teachers, learners, and guardians do not see the menu entry and see **No access** if they visit the page directly. Opening profiles or visas is recorded in the audit log. Each tab loads only when you open it.
+
+- In **Learners**, filter by **Sponsor** (**Self**, **Family**, **Scholarship**, **Employer**, or **Government**) to view international learner profiles with learner name, nationality (and second nationality where recorded), sponsor, arrival date, and passport shown only as **Passport ending …** with its expiry date. Choose **Show visas** to load a learner's visa records showing country, kind, status, masked reference (**Reference ending …** or **—**), issue and expiry dates, conditions, and the number of files on record.
+- In **Exchange**, filter by **Status** (**Draft**, **Active**, or **Expired**) and **Direction** (**Inbound**, **Outbound**, or **Inbound & outbound**) to view partner agreements with country, credit system, seats per year, and dates. Choose **Show enrolments** to load the agreement's enrolments with term, learner, direction, and status.
+- In **Credit transfers**, filter by **Status** (**Requested**, **Approved**, or **Rejected**) to view transfer requests with learner, external institution and course, external and granted credits, rejection reason where rejected, decider and decision time (or **Not decided**), and the number of evidence files.
+- In **AI checklists**, filter by **Decision** (**Pending**, **Accepted**, or **Dismissed**) to review AI-suggested document checklists. Every checklist is labelled **AI suggestion — a person decides** and shows the learner, destination country, suggested documents with reasons, why the checklist was suggested, decision status, and decider details (or **Not decided**).
+
+This screen requires an internet connection: when offline, **Needs a connection** appears and no cached rows are shown. Creating or editing profiles, visas, agreements, and enrolments, uploading documents, and deciding credit transfers or AI checklists are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
