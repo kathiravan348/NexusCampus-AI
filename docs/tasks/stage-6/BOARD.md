@@ -49,7 +49,7 @@
 | NEX-529 | M66 Trips & consent screens, read only (D197: writes split to NEX-590 / 591) | C | done | Gemini | 560, 528 |
 | NEX-530 | M67 Placement & careers screens, read only (AI suggestions, a person decides; D197: writes split to NEX-592 / 593) | C | planned | → Gemini | 561, 529 |
 | NEX-531 | M68 Internships & apprenticeships screens, read only (D197: writes split to NEX-594 / 595) | C | planned | → Gemini | 562, 530 |
-| NEX-532 | M69 International & mobility | C | draft | — | 563, 531 |
+| NEX-532 | M69 International & mobility screens, read only (D197: writes split to NEX-596 / 597) | C | planned | → Gemini | 563, 531 |
 | NEX-533 | M70 Alumni & fundraising | C | draft | — | 564, 532 |
 | NEX-534 | Stage 6 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 518–533 |
 | NEX-535 | Stage 6 freeze (planner + Owner); build tasks planned at the freeze | — | draft | — | 534 |
@@ -80,7 +80,7 @@
 | NEX-562 | MSW handlers + services (M68): internships; wires Stage 6 access on the first (D195) | B | done | Codex | 549, 561 |
 | NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 549 |
 | NEX-563 | MSW handlers + services (M69): international; wires Stage 6 access on the first (D195) | B | planned | → Codex | 550, 562 |
-| NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | draft | — | 550 |
+| NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 550 |
 | NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
 | NEX-565 | M60 writes (mocks + services): pre-register, check-in / out, deny, cancel; gate entries and corrections (L3 outbox); restrictions (D197) | B | done | Codex | 518 |
 | NEX-566 | M60 write controls in the Visitors & gate screens (offline L3 gate log), i18n, guides (D197) | C | done | Gemini | 565 |
@@ -113,3 +113,5 @@
 | NEX-593 | M67 write controls in the Placement & careers screens, i18n, guides (D197) | C | draft | — | 592, 530 |
 | NEX-594 | M68 writes (mocks + services): internships, logbook weeks (L2 outbox), approval and return, employer review links, AI summary decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 562 |
 | NEX-595 | M68 write controls in the Internships screens (offline L2 logbook), i18n, guides (D197) | C | draft | — | 594, 531 |
+| NEX-596 | M69 writes (mocks + services): international profiles and visas (last 4 + D126 files), exchange agreements and enrolments, credit transfer decisions, AI checklist decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 563 |
+| NEX-597 | M69 write controls in the International & mobility screens (online only, L1), i18n, guides (D197) | C | draft | — | 596, 532 |
