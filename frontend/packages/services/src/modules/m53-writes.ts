@@ -216,7 +216,9 @@ export function useRecordRollCallMark() {
         headers: idempotencyHeaders(key),
       });
       if (scope)
-        await qc.invalidateQueries({ queryKey: queryKeys.m53.rollCalls(scope, null).slice(0, -1) });
+        await qc.invalidateQueries({
+          queryKey: queryKeys.m53.rollCallMarks(scope, body.rollCallId),
+        });
       return result;
     },
   });
