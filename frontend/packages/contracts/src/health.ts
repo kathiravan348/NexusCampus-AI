@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "./common";
+import { SignedUploadFormSchema } from "./portfolios";
 
 /**
  * M61 health centre contracts (NEX-497, D192 rule 2): clinic visits, medication orders and their append-only
@@ -288,3 +289,37 @@ export const HealthIncidentInputSchema = z
   .omit({ id: true, tenantId: true, reportedByStaffProfileId: true, createdAt: true })
   .superRefine(checkIncidentNotice);
 export type HealthIncidentInput = z.infer<typeof HealthIncidentInputSchema>;
+
+export const HealthFilePurposeSchema = z.enum(["allergy_plan", "immunisation_evidence"]);
+export type HealthFilePurpose = z.infer<typeof HealthFilePurposeSchema>;
+
+const healthFileFields = {
+  purpose: HealthFilePurposeSchema,
+  learnerId: IdSchema,
+  contentType: z.enum(["application/pdf", "image/jpeg", "image/png"]),
+  sizeBytes: z
+    .int()
+    .min(1)
+    .max(10 * 1024 * 1024),
+};
+
+export const HealthFileUploadRequestSchema = z.strictObject({
+  ...healthFileFields,
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export type HealthFileUploadRequest = z.infer<typeof HealthFileUploadRequestSchema>;
+
+export const HealthFileUploadSchema = z.strictObject({
+  fileId: FileIdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type HealthFileUpload = z.infer<typeof HealthFileUploadSchema>;
+
+export const HealthFileSchema = z.strictObject({
+  id: FileIdSchema,
+  tenantId: IdSchema,
+  ...healthFileFields,
+  uploadedByStaffProfileId: IdSchema,
+  completedAt: UtcDateTimeSchema,
+});
+export type HealthFile = z.infer<typeof HealthFileSchema>;

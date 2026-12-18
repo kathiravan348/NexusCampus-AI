@@ -19,11 +19,13 @@ import {
   type HealthWriteContext,
 } from "./m61-writes";
 import { found } from "./route";
+import { checkHealthFile, m61FileHandlers } from "./m61-files";
 
 function addAllergy(ctx: HealthWriteContext) {
   const input = healthInput(AllergyInputSchema, ctx.raw);
   if (!ownHealthRow(mockDb.learners, ctx, input.learnerId)) throw invalidHealthInput("learnerId");
 
+  checkHealthFile(ctx.tenantId, input.learnerId, input.emergencyPlanFileId, "allergy_plan");
   const now = ctx.now.toISOString();
   const row = healthInput(AllergySchema, {
     ...input,
@@ -46,6 +48,9 @@ function updateAllergy(ctx: HealthWriteContext, id: string | undefined) {
   const allergies = mockDb.allergies;
   const allergy = found(ownHealthRow(allergies, ctx, id));
   const input = healthInput(AllergyUpdateInputSchema, ctx.raw);
+  if (input.emergencyPlanFileId !== allergy.emergencyPlanFileId) {
+    checkHealthFile(ctx.tenantId, allergy.learnerId, input.emergencyPlanFileId, "allergy_plan");
+  }
   const row = healthInput(AllergySchema, {
     ...allergy,
     ...input,
@@ -66,6 +71,7 @@ function updateAllergy(ctx: HealthWriteContext, id: string | undefined) {
 function addImmunisation(ctx: HealthWriteContext) {
   const input = healthInput(ImmunisationInputSchema, ctx.raw);
   if (!ownHealthRow(mockDb.learners, ctx, input.learnerId)) throw invalidHealthInput("learnerId");
+  checkHealthFile(ctx.tenantId, input.learnerId, input.evidenceFileId, "immunisation_evidence");
   if (input.givenOn > tenantDate(ctx.tenantId, ctx.now)) throw invalidHealthInput("givenOn");
 
   const row = healthInput(ImmunisationSchema, {
@@ -124,4 +130,5 @@ export const m61CareWriteHandlers = [
   writeM61("patch", "/allergies/:id", [RECORD_HEALTH], "required", updateAllergy),
   writeM61("post", "/immunisations", [RECORD_HEALTH], "required", addImmunisation),
   writeM61("post", "/health-incidents", [RECORD_HEALTH], "required", reportIncident),
+  ...m61FileHandlers,
 ];

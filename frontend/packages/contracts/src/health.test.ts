@@ -6,6 +6,9 @@ import {
   ClinicVisitCloseInputSchema,
   ClinicVisitOpenInputSchema,
   ClinicVisitSchema,
+  HealthFileUploadRequestSchema,
+  HealthFileUploadSchema,
+  HealthFileSchema,
   HealthIncidentInputSchema,
   HealthIncidentSchema,
   ImmunisationInputSchema,
@@ -263,4 +266,39 @@ describe("health write contracts", () => {
         .success,
     ).toBe(false);
   });
+});
+
+it("validates opaque health file uploads and completed metadata", () => {
+  const input = {
+    purpose: "allergy_plan",
+    learnerId: "learner-1",
+    contentType: "application/pdf",
+    sizeBytes: 12,
+    sha256: "a".repeat(64),
+  };
+  expect(HealthFileUploadRequestSchema.parse(input)).toEqual(input);
+  for (const extra of [{ fileName: "private" }, { sizeBytes: 0 }, { sha256: "A".repeat(64) }]) {
+    expect(HealthFileUploadRequestSchema.safeParse({ ...input, ...extra }).success).toBe(false);
+  }
+  const { sha256, ...metadata } = input;
+  expect(sha256).toHaveLength(64);
+  const row = {
+    ...metadata,
+    id: "file-1",
+    tenantId: "tenant-1",
+    uploadedByStaffProfileId: "staff-1",
+    completedAt: "2026-12-18T00:00:00Z",
+  };
+  expect(HealthFileSchema.parse(row)).toEqual(row);
+  expect(HealthFileSchema.safeParse({ ...row, storageKey: "private" }).success).toBe(false);
+  expect(
+    HealthFileUploadSchema.parse({
+      fileId: row.id,
+      upload: {
+        url: "https://storage.invalid/m61/uploads/token",
+        fields: {},
+        expiresAt: row.completedAt,
+      },
+    }).fileId,
+  ).toBe(row.id);
 });
