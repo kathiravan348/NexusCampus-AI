@@ -109,7 +109,7 @@
 | NEX-589 | M65 write controls in the Sports & athletics screens (offline L2 attendance), i18n, guides (D197) | C | draft | — | 588, 528 |
 | NEX-590 | M66 writes (mocks + services): trips and versions, risk assessment approval, AI risk draft decisions, guardian consent and withdrawal, trip payments (wallet / online / waived), offline roll calls (L2 outbox, append-only); audited (D197) | B | planned | → Codex | 560 |
 | NEX-591 | M66 write controls in the Trips & consent screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 590, 529 |
-| NEX-592 | M67 writes (mocks + services): recruiters and drives, applying and withdrawing, round results, offers and responses, guidance sessions, résumé review requests, job match decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 561 |
+| NEX-592 | M67 writes (mocks + services): recruiters and drives, applying and withdrawing, round results, offers and responses, guidance sessions, résumé review requests, job match decisions (a person decides, D192 rule 7); audited (D197) | B | planned | → Codex | 561 |
 | NEX-593 | M67 write controls in the Placement & careers screens, i18n, guides (D197) | C | draft | — | 592, 530 |
 | NEX-594 | M68 writes (mocks + services): internships, logbook weeks (L2 outbox), approval and return, employer review links, AI summary decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 562 |
 | NEX-595 | M68 write controls in the Internships screens (offline L2 logbook), i18n, guides (D197) | C | draft | — | 594, 531 |
