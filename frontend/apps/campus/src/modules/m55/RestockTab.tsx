@@ -3,14 +3,24 @@ import {
   type RestockDecision,
   type RestockSuggestion,
 } from "@nexus/contracts";
-import { formatDate, formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useRestockSuggestions } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM55Permission } from "./actionError";
 import { card, ShopVariantLabelsProvider, useVariantLabel } from "./ProductsTab";
+import { RestockDecision as RestockDecisionControls } from "./RestockDecision";
 
 const DECISION_TONE: Readonly<Record<RestockDecision, "neutral" | "success" | "info" | "danger">> =
   {
@@ -20,10 +30,13 @@ const DECISION_TONE: Readonly<Record<RestockDecision, "neutral" | "success" | "i
     rejected: "danger",
   };
 
-/** AI restock suggestions (M55, `m55.store.manage` only; read only — decision controls come with NEX-579). */
+/** AI restock suggestions (M55, `m55.store.manage` only; human decision controls on pending items). */
 export function RestockTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM55Permission("m55.store.manage");
   const [decision, setDecision] = useState<RestockDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const suggestions = useRestockSuggestions(decision === "" ? {} : { decision });
 
   const options = [
@@ -37,6 +50,16 @@ export function RestockTab() {
   return (
     <section className="space-y-3">
       <h2 className="text-section-title font-semibold">{t("m55.tab.restock")}</h2>
+      {canManage && !online && (
+        <p className="text-body-sm text-text-secondary">{t("m55.action.offline")}</p>
+      )}
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m55.filter.decision")}
@@ -53,7 +76,7 @@ export function RestockTab() {
         <ShopVariantLabelsProvider>
           <ul aria-label={t("m55.tab.restock")} className="space-y-3">
             {suggestions.data.items.map((suggestion) => (
-              <RestockCard key={suggestion.id} suggestion={suggestion} />
+              <RestockCard key={suggestion.id} suggestion={suggestion} onNotice={setNotice} />
             ))}
           </ul>
         </ShopVariantLabelsProvider>
@@ -62,7 +85,13 @@ export function RestockTab() {
   );
 }
 
-function RestockCard({ suggestion }: { readonly suggestion: RestockSuggestion }) {
+function RestockCard({
+  suggestion,
+  onNotice,
+}: {
+  readonly suggestion: RestockSuggestion;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -102,6 +131,7 @@ function RestockCard({ suggestion }: { readonly suggestion: RestockSuggestion })
           })}
         </p>
       )}
+      <RestockDecisionControls suggestion={suggestion} onNotice={onNotice} />
     </li>
   );
 }

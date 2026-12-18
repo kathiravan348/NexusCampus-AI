@@ -288,6 +288,10 @@
     "valid": true
   },
   {
+    "text": "1 और 5000 के बीच एक पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 1,000 अक्षरों की समीक्षा टिप्पणी लिखें।",
     "valid": true
   },
@@ -385,6 +389,10 @@
   },
   {
     "text": "1 முதல் 500 எழுத்துகள் கொண்ட ஆதாரச் சுருக்கத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 5000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -529,6 +537,10 @@
   },
   {
     "text": "A selected teacher is already scheduled at this day and time.",
+    "valid": true
+  },
+  {
+    "text": "A wallet payment is refunded to the wallet.",
     "valid": true
   },
   {
@@ -1480,6 +1492,10 @@
     "valid": true
   },
   {
+    "text": "Add a new product to the campus store catalogue.",
+    "valid": true
+  },
+  {
     "text": "Add a note explaining why this flag is dismissed.",
     "valid": true
   },
@@ -1497,6 +1513,10 @@
   },
   {
     "text": "Add a role",
+    "valid": true
+  },
+  {
+    "text": "Add a size, colour or edition variant with its price.",
     "valid": true
   },
   {
@@ -1612,6 +1632,10 @@
     "valid": true
   },
   {
+    "text": "Add product",
+    "valid": true
+  },
+  {
     "text": "Add rating",
     "valid": true
   },
@@ -1641,6 +1665,10 @@
   },
   {
     "text": "Add timetable slot",
+    "valid": true
+  },
+  {
+    "text": "Add variant",
     "valid": true
   },
   {
@@ -1677,6 +1705,10 @@
   },
   {
     "text": "Adjust expected portions before saving your decision.",
+    "valid": true
+  },
+  {
+    "text": "Adjust the suggested quantities before saving your decision.",
     "valid": true
   },
   {
@@ -2876,6 +2908,14 @@
     "valid": true
   },
   {
+    "text": "A–Z, 0–9 और - का उपयोग करके बड़े अक्षरों में SKU दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "A–Z, 0–9 மற்றும் - பயன்படுத்தி பெரிய எழுத்து SKU உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "Back",
     "valid": true
   },
@@ -3501,6 +3541,10 @@
   },
   {
     "text": "Cancel this expected visit? The pass cannot be checked in afterwards.",
+    "valid": true
+  },
+  {
+    "text": "Cancel this order?",
     "valid": true
   },
   {
@@ -4204,11 +4248,23 @@
     "valid": true
   },
   {
+    "text": "Choose a valid category.",
+    "valid": true
+  },
+  {
     "text": "Choose a visitor",
     "valid": true
   },
   {
     "text": "Choose a visitor pass.",
+    "valid": true
+  },
+  {
+    "text": "Choose a wallet",
+    "valid": true
+  },
+  {
+    "text": "Choose a wallet.",
     "valid": true
   },
   {
@@ -4249,6 +4305,10 @@
   },
   {
     "text": "Choose an end time after the start time.",
+    "valid": true
+  },
+  {
+    "text": "Choose an item and a quantity between 1 and 20.",
     "valid": true
   },
   {
@@ -4296,6 +4356,10 @@
     "valid": true
   },
   {
+    "text": "Choose items and a payment method for campus collection.",
+    "valid": true
+  },
+  {
     "text": "Choose settings to set up this tutor.",
     "valid": true
   },
@@ -4321,6 +4385,10 @@
   },
   {
     "text": "Choose the next employment status for this staff record.",
+    "valid": true
+  },
+  {
+    "text": "Choose the original sale.",
     "valid": true
   },
   {
@@ -6536,7 +6604,15 @@
     "valid": true
   },
   {
+    "text": "Edit product",
+    "valid": true
+  },
+  {
     "text": "Edit quantity",
+    "valid": true
+  },
+  {
+    "text": "Edit restock quantities",
     "valid": true
   },
   {
@@ -6557,6 +6633,10 @@
   },
   {
     "text": "Edit text override",
+    "valid": true
+  },
+  {
+    "text": "Edit variant",
     "valid": true
   },
   {
@@ -6944,6 +7024,10 @@
     "valid": true
   },
   {
+    "text": "Enter a product name.",
+    "valid": true
+  },
+  {
     "text": "Enter a reason before denying entry.",
     "valid": true
   },
@@ -7088,6 +7172,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid non-negative price.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid non-zero amount.",
     "valid": true
   },
@@ -7148,7 +7236,15 @@
     "valid": true
   },
   {
+    "text": "Enter a variant label.",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number between 1 and 2,000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number between 1 and 5000.",
     "valid": true
   },
   {
@@ -7189,6 +7285,10 @@
   },
   {
     "text": "Enter an item name.",
+    "valid": true
+  },
+  {
+    "text": "Enter an uppercase SKU using A–Z, 0–9 and -.",
     "valid": true
   },
   {
@@ -7276,7 +7376,15 @@
     "valid": true
   },
   {
+    "text": "Enter the payment reference from your online receipt.",
+    "valid": true
+  },
+  {
     "text": "Enter the person's name.",
+    "valid": true
+  },
+  {
+    "text": "Enter the price in major units, for example 12.50.",
     "valid": true
   },
   {
@@ -7313,6 +7421,10 @@
   },
   {
     "text": "Enter times in your device time zone ({zone}).",
+    "valid": true
+  },
+  {
+    "text": "Enter up to 20 unique grade levels.",
     "valid": true
   },
   {
@@ -8384,6 +8496,10 @@
     "valid": true
   },
   {
+    "text": "Grade levels",
+    "valid": true
+  },
+  {
     "text": "Gradebook",
     "valid": true
   },
@@ -9437,6 +9553,10 @@
   },
   {
     "text": "Item statistics could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Item {index}",
     "valid": true
   },
   {
@@ -10588,6 +10708,10 @@
     "valid": true
   },
   {
+    "text": "Mark collected",
+    "valid": true
+  },
+  {
     "text": "Mark completed",
     "valid": true
   },
@@ -10609,6 +10733,10 @@
   },
   {
     "text": "Mark pay run paid",
+    "valid": true
+  },
+  {
+    "text": "Mark ready",
     "valid": true
   },
   {
@@ -12472,6 +12600,10 @@
     "valid": true
   },
   {
+    "text": "No recorded sales available to return.",
+    "valid": true
+  },
+  {
     "text": "No recordings to show",
     "valid": true
   },
@@ -13504,6 +13636,10 @@
     "valid": true
   },
   {
+    "text": "Optional comma-separated grades, for example: Grade 5, Grade 6.",
+    "valid": true
+  },
+  {
     "text": "Optional — leave blank if ongoing",
     "valid": true
   },
@@ -13524,7 +13660,23 @@
     "valid": true
   },
   {
+    "text": "Order cancelled",
+    "valid": true
+  },
+  {
     "text": "Order lines",
+    "valid": true
+  },
+  {
+    "text": "Order marked collected",
+    "valid": true
+  },
+  {
+    "text": "Order marked ready",
+    "valid": true
+  },
+  {
+    "text": "Order placed",
     "valid": true
   },
   {
@@ -13553,6 +13705,10 @@
   },
   {
     "text": "Original marks: {marks}",
+    "valid": true
+  },
+  {
+    "text": "Original sale",
     "valid": true
   },
   {
@@ -14256,6 +14412,10 @@
     "valid": true
   },
   {
+    "text": "Place order",
+    "valid": true
+  },
+  {
     "text": "Place pre-order",
     "valid": true
   },
@@ -14637,6 +14797,18 @@
   },
   {
     "text": "Procurement sections",
+    "valid": true
+  },
+  {
+    "text": "Product added",
+    "valid": true
+  },
+  {
+    "text": "Product name",
+    "valid": true
+  },
+  {
+    "text": "Product updated",
     "valid": true
   },
   {
@@ -15304,6 +15476,10 @@
     "valid": true
   },
   {
+    "text": "Record a counter sale or return. Entries save offline and send once when back online.",
+    "valid": true
+  },
+  {
     "text": "Record a door or turnstile card tap. Saved on this device when offline.",
     "valid": true
   },
@@ -15525,6 +15701,10 @@
   },
   {
     "text": "Record till sale",
+    "valid": true
+  },
+  {
+    "text": "Record till sale or return",
     "valid": true
   },
   {
@@ -16168,6 +16348,18 @@
     "valid": true
   },
   {
+    "text": "Restock suggestion accepted",
+    "valid": true
+  },
+  {
+    "text": "Restock suggestion rejected",
+    "valid": true
+  },
+  {
+    "text": "Restock suggestion saved as edited",
+    "valid": true
+  },
+  {
     "text": "Restock suggestions",
     "valid": true
   },
@@ -16265,6 +16457,10 @@
   },
   {
     "text": "Return packs",
+    "valid": true
+  },
+  {
+    "text": "Return recorded",
     "valid": true
   },
   {
@@ -16776,6 +16972,22 @@
     "valid": true
   },
   {
+    "text": "SKU",
+    "valid": true
+  },
+  {
+    "text": "SKU already in use",
+    "valid": true
+  },
+  {
+    "text": "SKU पहले से उपयोग में है",
+    "valid": true
+  },
+  {
+    "text": "SKU ஏற்கனவே பயன்பாட்டில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "SKU: {sku}",
     "valid": true
   },
@@ -16896,6 +17108,10 @@
     "valid": true
   },
   {
+    "text": "Save product",
+    "valid": true
+  },
+  {
     "text": "Save progress",
     "valid": true
   },
@@ -16917,6 +17133,10 @@
   },
   {
     "text": "Save this asset as disposed? Its status is final.",
+    "valid": true
+  },
+  {
+    "text": "Save variant",
     "valid": true
   },
   {
@@ -18037,6 +18257,10 @@
   },
   {
     "text": "Staff only",
+    "valid": true
+  },
+  {
+    "text": "Staff order",
     "valid": true
   },
   {
@@ -20204,6 +20428,10 @@
     "valid": true
   },
   {
+    "text": "Update product details or turn it inactive.",
+    "valid": true
+  },
+  {
     "text": "Update safeguarding case",
     "valid": true
   },
@@ -20217,6 +20445,10 @@
   },
   {
     "text": "Update the text for this criterion.",
+    "valid": true
+  },
+  {
+    "text": "Update the variant label, price or active status.",
     "valid": true
   },
   {
@@ -20293,6 +20525,10 @@
   },
   {
     "text": "Uppercase letters, numbers and hyphens (max 16 characters).",
+    "valid": true
+  },
+  {
+    "text": "Uppercase letters, numbers and hyphens only.",
     "valid": true
   },
   {
@@ -20469,6 +20705,18 @@
   },
   {
     "text": "Variance: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Variant added",
+    "valid": true
+  },
+  {
+    "text": "Variant label",
+    "valid": true
+  },
+  {
+    "text": "Variant updated",
     "valid": true
   },
   {
@@ -25048,6 +25296,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 20 अद्वितीय कक्षा स्तर दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम 20 परिणाम चुनें।",
     "valid": true
   },
@@ -25432,7 +25684,15 @@
     "valid": true
   },
   {
+    "text": "अपना निर्णय सहेजने से पहले सुझाई गई मात्राएँ समायोजित करें।",
+    "valid": true
+  },
+  {
     "text": "अपना सारांश देखें और अपने पृष्ठ खोलें।",
+    "valid": true
+  },
+  {
+    "text": "अपनी ऑनलाइन रसीद से भुगतान संदर्भ दर्ज करें।",
     "valid": true
   },
   {
@@ -26505,6 +26765,10 @@
   },
   {
     "text": "आइटम",
+    "valid": true
+  },
+  {
+    "text": "आइटम {index}",
     "valid": true
   },
   {
@@ -28336,6 +28600,38 @@
     "valid": true
   },
   {
+    "text": "उत्पाद अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद का नाम",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद का विवरण अपडेट करें या इसे निष्क्रिय करें।",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "उत्पाद सहेजें",
+    "valid": true
+  },
+  {
     "text": "उत्पाद, कूपन, ऑर्डर और सदस्यताएँ।",
     "valid": true
   },
@@ -28673,6 +28969,10 @@
   },
   {
     "text": "एक अनुशंसा चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक आइटम और 1 से 20 के बीच की मात्रा चुनें।",
     "valid": true
   },
   {
@@ -29096,11 +29396,35 @@
     "valid": true
   },
   {
+    "text": "ऑर्डर तैयार चिह्नित किया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर दिया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर दें",
+    "valid": true
+  },
+  {
     "text": "ऑर्डर पंक्तियाँ",
     "valid": true
   },
   {
     "text": "ऑर्डर पर निर्मित",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर प्राप्त चिह्नित किया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "ऑर्डर रद्द किया गया",
     "valid": true
   },
   {
@@ -29273,6 +29597,10 @@
   },
   {
     "text": "कक्षा समूह बनाया गया।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा स्तर",
     "valid": true
   },
   {
@@ -29601,6 +29929,10 @@
   },
   {
     "text": "काउंटर बिक्री दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "काउंटर बिक्री या वापसी दर्ज करें। प्रविष्टियाँ ऑफ़लाइन सहेजी जाती हैं और ऑनलाइन होने पर एक बार भेजी जाती हैं।",
     "valid": true
   },
   {
@@ -30020,6 +30352,14 @@
     "valid": true
   },
   {
+    "text": "कीमत के साथ आकार, रंग या संस्करण वेरिएंट जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "कीमत प्रमुख इकाइयों में दर्ज करें, जैसे 12.50।",
+    "valid": true
+  },
+  {
     "text": "कीमतों और एलर्जी टैग के साथ दैनिक मेनू, भोजन योजनाएँ, प्री-ऑर्डर, कैंटीन बिक्री और मांग पूर्वानुमान।",
     "valid": true
   },
@@ -30168,6 +30508,10 @@
     "valid": true
   },
   {
+    "text": "केवल बड़े अक्षर, अंक और हाइफ़न।",
+    "valid": true
+  },
+  {
     "text": "केवल संकेत",
     "valid": true
   },
@@ -30248,11 +30592,19 @@
     "valid": true
   },
   {
+    "text": "कैंपस से लेने के लिए आइटम और भुगतान विधि चुनें।",
+    "valid": true
+  },
+  {
     "text": "कैंपस स्टोर",
     "valid": true
   },
   {
     "text": "कैंपस स्टोर के उत्पाद, वेरिएंट और कीमतें देखें, ऑर्डर ट्रैक करें, और टिल बिक्री व पुनः स्टॉक सुझावों की समीक्षा करें।",
+    "valid": true
+  },
+  {
+    "text": "कैंपस स्टोर कैटलॉग में एक नया उत्पाद जोड़ें।",
     "valid": true
   },
   {
@@ -30833,6 +31185,10 @@
   },
   {
     "text": "क्या इस उत्पाद को बिक्री से हटाएँ? मौजूदा खरीदारों की पहुँच बनी रहेगी।",
+    "valid": true
+  },
+  {
+    "text": "क्या इस ऑर्डर को रद्द करें?",
     "valid": true
   },
   {
@@ -32496,6 +32852,14 @@
     "valid": true
   },
   {
+    "text": "टिल बिक्री दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "टिल बिक्री या वापसी दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "टीकाकरण",
     "valid": true
   },
@@ -33061,6 +33425,10 @@
   },
   {
     "text": "तैयार",
+    "valid": true
+  },
+  {
+    "text": "तैयार चिह्नित करें",
     "valid": true
   },
   {
@@ -34312,6 +34680,10 @@
     "valid": true
   },
   {
+    "text": "पंक्ति योग: {amount}",
+    "valid": true
+  },
+  {
     "text": "पंक्ति हटाएँ",
     "valid": true
   },
@@ -35304,7 +35676,23 @@
     "valid": true
   },
   {
+    "text": "पुनः स्टॉक मात्राएँ संपादित करें",
+    "valid": true
+  },
+  {
     "text": "पुनः स्टॉक सुझाव",
+    "valid": true
+  },
+  {
+    "text": "पुनः स्टॉक सुझाव अस्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "पुनः स्टॉक सुझाव संपादित रूप में सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "पुनः स्टॉक सुझाव स्वीकार किया गया",
     "valid": true
   },
   {
@@ -36596,6 +36984,10 @@
     "valid": true
   },
   {
+    "text": "प्राप्त चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "प्राप्त मात्रा",
     "valid": true
   },
@@ -37348,6 +37740,10 @@
     "valid": true
   },
   {
+    "text": "बिक्री दर्ज की गई",
+    "valid": true
+  },
+  {
     "text": "बिक्री दर्ज हुई",
     "valid": true
   },
@@ -37832,6 +38228,10 @@
     "valid": true
   },
   {
+    "text": "भुगतान विधि",
+    "valid": true
+  },
+  {
     "text": "भुगतान विफल",
     "valid": true
   },
@@ -38268,6 +38668,14 @@
     "valid": true
   },
   {
+    "text": "मान्य कैंपस चुनें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य गैर-ऋणात्मक कीमत दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "मान्य ठहराएँ",
     "valid": true
   },
@@ -38313,6 +38721,10 @@
   },
   {
     "text": "मान्य बदलाव लागू करें",
+    "valid": true
+  },
+  {
+    "text": "मान्य श्रेणी चुनें।",
     "valid": true
   },
   {
@@ -38581,6 +38993,14 @@
   },
   {
     "text": "मूल कोष: {amount}",
+    "valid": true
+  },
+  {
+    "text": "मूल बिक्री",
+    "valid": true
+  },
+  {
+    "text": "मूल बिक्री चुनें।",
     "valid": true
   },
   {
@@ -40240,6 +40660,14 @@
     "valid": true
   },
   {
+    "text": "वापसी के लिए कोई दर्ज बिक्री उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "वापसी दर्ज की गई",
+    "valid": true
+  },
+  {
     "text": "वापसी योग्य",
     "valid": true
   },
@@ -40728,7 +41156,23 @@
     "valid": true
   },
   {
+    "text": "वेरिएंट अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट का नाम, कीमत या सक्रिय स्थिति अपडेट करें।",
+    "valid": true
+  },
+  {
     "text": "वेरिएंट छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट जोड़ें",
     "valid": true
   },
   {
@@ -40736,7 +41180,27 @@
     "valid": true
   },
   {
+    "text": "वेरिएंट लेबल",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट लेबल दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "वेरिएंट सहेजें",
+    "valid": true
+  },
+  {
     "text": "वैकल्पिक",
+    "valid": true
+  },
+  {
+    "text": "वैकल्पिक कॉमा से अलग कक्षाएँ, उदाहरण: Grade 5, Grade 6।",
     "valid": true
   },
   {
@@ -40816,6 +41280,14 @@
     "valid": true
   },
   {
+    "text": "वॉलेट चुनें",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट चुनें।",
+    "valid": true
+  },
+  {
     "text": "वॉलेट टॉप-अप करें",
     "valid": true
   },
@@ -40845,6 +41317,10 @@
   },
   {
     "text": "वॉलेट विवरण",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट से किया गया भुगतान वॉलेट में वापस कर दिया जाता है।",
     "valid": true
   },
   {
@@ -42289,6 +42765,10 @@
   },
   {
     "text": "सभी कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "सभी कैंपस",
     "valid": true
   },
   {
@@ -43776,6 +44256,10 @@
     "valid": true
   },
   {
+    "text": "स्टाफ़ ऑर्डर",
+    "valid": true
+  },
+  {
     "text": "स्टाफ़ ओवरराइड कारण",
     "valid": true
   },
@@ -44496,6 +44980,10 @@
     "valid": true
   },
   {
+    "text": "हाइलाइट किए गए फ़ील्ड जाँचें।",
+    "valid": true
+  },
+  {
     "text": "हाउस",
     "valid": true
   },
@@ -44669,6 +45157,14 @@
   },
   {
     "text": "அசல் நிதி: {amount}",
+    "valid": true
+  },
+  {
+    "text": "அசல் விற்பனை",
+    "valid": true
+  },
+  {
+    "text": "அசல் விற்பனையைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -44949,6 +45445,10 @@
   },
   {
     "text": "அதிகபட்சம் 100 எழுத்துகள் கொண்ட அதிகார அமைப்பின் குறிப்பு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் 20 தனிப்பட்ட வகுப்பு நிலைகளை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -46360,6 +46860,30 @@
     "valid": true
   },
   {
+    "text": "ஆர்டரை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர் செய்",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர் தயார் எனக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர் பெறப்பட்டது எனக் குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஆர்டர் ரத்து செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஆர்டர் வரிகள்",
     "valid": true
   },
@@ -46877,6 +47401,10 @@
   },
   {
     "text": "இந்த ஆர்டருக்கு இனி திருப்பித் தர முடியாது. புதுப்பித்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆர்டரை ரத்து செய்யவா?",
     "valid": true
   },
   {
@@ -47529,6 +48057,10 @@
   },
   {
     "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையம் வந்ததும் அனுப்பப்படும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணையம் வந்தவுடன் அனுப்பப்படும்",
     "valid": true
   },
   {
@@ -48452,6 +48984,22 @@
     "valid": true
   },
   {
+    "text": "இருப்பு நிரப்புதல் அளவுகளைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "இருப்பு நிரப்புதல் பரிந்துரை ஏற்றுக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இருப்பு நிரப்புதல் பரிந்துரை திருத்தப்பட்டதாக சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இருப்பு நிரப்புதல் பரிந்துரை நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "இருப்பு நிரப்புதல் பரிந்துரைகள்",
     "valid": true
   },
@@ -48689,6 +49237,10 @@
   },
   {
     "text": "உங்கள் ஆதரவில் அடங்கும்",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் ஆன்லைன் ரசீதிலிருந்து கட்டணக் குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -48969,6 +49521,10 @@
   },
   {
     "text": "உங்கள் முடிவு",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் முடிவைச் சேமிப்பதற்கு முன் பரிந்துரைக்கப்பட்ட அளவுகளை மாற்றவும்.",
     "valid": true
   },
   {
@@ -50524,6 +51080,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பொருளையும் 1 முதல் 20 வரையிலான அளவையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -50789,6 +51349,18 @@
   },
   {
     "text": "கடை விற்பனை",
+    "valid": true
+  },
+  {
+    "text": "கடை விற்பனை அல்லது திரும்பப் பெறுதலைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "கடை விற்பனை அல்லது திரும்பப் பெறுதலைப் பதிவு செய்யவும். பதிவுகள் ஆஃப்லைனில் சேமிக்கப்பட்டு இணையம் வந்தவுடன் ஒருமுறை அனுப்பப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "கடை விற்பனையைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -52264,6 +52836,10 @@
     "valid": true
   },
   {
+    "text": "குறிப்பிடப்பட்ட புலங்களைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறிப்பிட்ட இலக்கு இல்லை",
     "valid": true
   },
@@ -53348,6 +53924,10 @@
     "valid": true
   },
   {
+    "text": "சரியான எதிர்மறையற்ற விலையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "சரியான தேதியை உள்ளிடவும்",
     "valid": true
   },
@@ -53377,6 +53957,10 @@
   },
   {
     "text": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான வகையைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -54804,6 +55388,10 @@
     "valid": true
   },
   {
+    "text": "தயார் எனக் குறி",
+    "valid": true
+  },
+  {
     "text": "தரகு {amount}",
     "valid": true
   },
@@ -55472,11 +56060,19 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெறுதல் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெறும் காரணம்",
     "valid": true
   },
   {
     "text": "திரும்பப் பெறும் காலக்கெடு",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெறுவதற்குப் பதிவு செய்யப்பட்ட விற்பனைகள் இல்லை.",
     "valid": true
   },
   {
@@ -58304,6 +58900,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் ஆர்டர்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் எண் {number}",
     "valid": true
   },
@@ -60148,6 +60748,10 @@
     "valid": true
   },
   {
+    "text": "பெரிய எழுத்துகள், எண்கள் மற்றும் கோடுகள் மட்டுமே.",
+    "valid": true
+  },
+  {
     "text": "பெரிய எழுத்துகள், எண்கள், இடைவெளி அல்லது கோடு",
     "valid": true
   },
@@ -60165,6 +60769,10 @@
   },
   {
     "text": "பெறப்பட்டது {date}",
+    "valid": true
+  },
+  {
+    "text": "பெறப்பட்டது எனக் குறி",
     "valid": true
   },
   {
@@ -60392,7 +61000,43 @@
     "valid": true
   },
   {
+    "text": "பொருளின் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பொருளின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "பொருளின் விவரங்களைப் புதுப்பிக்கவும் அல்லது செயலற்றதாக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பொருளைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "பொருளைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பொருளைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "பொருள்",
+    "valid": true
+  },
+  {
+    "text": "பொருள் {index}",
+    "valid": true
+  },
+  {
+    "text": "பொருள் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பொருள் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -62428,6 +63072,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்பு நிலைகள்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு மாற்ற முடிவுகள்",
     "valid": true
   },
@@ -62508,6 +63156,14 @@
     "valid": true
   },
   {
+    "text": "வகை சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வகை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வகைகளை மறை",
     "valid": true
   },
@@ -62524,7 +63180,31 @@
     "valid": true
   },
   {
+    "text": "வகைப் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "வகைப் பெயர்",
+    "valid": true
+  },
+  {
     "text": "வகைப்பாடு",
+    "valid": true
+  },
+  {
+    "text": "வகையின் பெயர், விலை அல்லது செயல்நிலையைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வகையைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "வகையைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வகையைத் திருத்து",
     "valid": true
   },
   {
@@ -63080,6 +63760,10 @@
     "valid": true
   },
   {
+    "text": "வளாகக் கடை பட்டியலில் புதிய பொருளைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "வளாகக் கடையின் பொருட்கள், வகைகள் மற்றும் விலைகளைப் பார்க்கவும், ஆர்டர்களைக் கண்காணிக்கவும், கடை விற்பனை மற்றும் இருப்பு நிரப்புதல் பரிந்துரைகளை மதிப்பாய்வு செய்யவும்.",
     "valid": true
   },
@@ -63105,6 +63789,10 @@
   },
   {
     "text": "வளாகத்தில் ஏற்பட்ட காயம் அல்லது உடல்நலக் குறைவைப் பதிவுசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "வளாகத்தில் பெறுவதற்கு பொருட்களையும் கட்டண முறையையும் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -63648,6 +64336,18 @@
     "valid": true
   },
   {
+    "text": "வாலெட் கட்டணம் மீண்டும் வாலெட்டில் திருப்பிச் செலுத்தப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வாலெட்டைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வாலெட்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "வி.",
     "valid": true
   },
@@ -64036,6 +64736,10 @@
     "valid": true
   },
   {
+    "text": "விருப்பத்தேர்வு காற்புள்ளியால் பிரிக்கப்பட்ட வகுப்புகள், எ.கா.: Grade 5, Grade 6.",
+    "valid": true
+  },
+  {
     "text": "விருப்பத்தேர்வு — தொடர்ந்தால் காலியாக விடவும்",
     "valid": true
   },
@@ -64193,6 +64897,14 @@
   },
   {
     "text": "விலைப்புள்ளியைப் பதிவுசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "விலையுடன் அளவு, நிறம் அல்லது பதிப்பு வகையைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "விலையை முதன்மை அலகுகளில் உள்ளிடவும், எ.கா. 12.50.",
     "valid": true
   },
   {

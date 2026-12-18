@@ -23867,6 +23867,410 @@
     "message": "Rejected",
     "description": "Decision badge for a rejected restock suggestion."
   },
+  "m55.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown on online-only M55 store controls when the device is offline."
+  },
+  "m55.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an M55 store write hits a 409 conflict."
+  },
+  "m55.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an M55 store write returns 403."
+  },
+  "m55.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M55 store write returns 404."
+  },
+  "m55.action.invalid": {
+    "message": "Check the highlighted fields.",
+    "description": "Fallback validation error message on M55 store forms."
+  },
+  "m55.action.failed": {
+    "message": "Could not save. Try again.",
+    "description": "Generic error message when an M55 store write fails unexpectedly."
+  },
+  "m55.action.saving": {
+    "message": "Saving…",
+    "description": "Submit button label while an M55 store write is in progress."
+  },
+  "m55.form.active": {
+    "message": "Active",
+    "description": "Switch label for toggling active status on a store product or variant."
+  },
+  "m55.product.add.open": {
+    "message": "Add product",
+    "description": "Button label to open the add product dialog in M55 Products."
+  },
+  "m55.product.add.title": {
+    "message": "Add product",
+    "description": "Dialog title for adding a new campus store product."
+  },
+  "m55.product.add.description": {
+    "message": "Add a new product to the campus store catalogue.",
+    "description": "Dialog description for adding a new campus store product."
+  },
+  "m55.product.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a product card to open the edit product dialog."
+  },
+  "m55.product.edit.title": {
+    "message": "Edit product",
+    "description": "Dialog title for editing an existing campus store product."
+  },
+  "m55.product.edit.description": {
+    "message": "Update product details or turn it inactive.",
+    "description": "Dialog description for editing an existing campus store product."
+  },
+  "m55.product.form.name": {
+    "message": "Product name",
+    "description": "Input label for the campus store product name."
+  },
+  "m55.product.form.nameRequired": {
+    "message": "Enter a product name.",
+    "description": "Validation error when the product name is empty."
+  },
+  "m55.product.form.categoryInvalid": {
+    "message": "Choose a valid category.",
+    "description": "Validation error when the product category is invalid."
+  },
+  "m55.product.form.campus": {
+    "message": "Campus",
+    "description": "Select label for the optional campus scope of a store product."
+  },
+  "m55.product.form.allCampuses": {
+    "message": "All campuses",
+    "description": "Option meaning a store product is available across all campuses."
+  },
+  "m55.product.form.campusInvalid": {
+    "message": "Choose a valid campus.",
+    "description": "Validation error when the selected product campus is invalid."
+  },
+  "m55.product.form.gradeLevels": {
+    "message": "Grade levels",
+    "description": "Input label for optional comma-separated grade levels on a product."
+  },
+  "m55.product.form.gradeLevelsHint": {
+    "message": "Optional comma-separated grades, for example: Grade 5, Grade 6.",
+    "description": "Helper text for the product grade levels input."
+  },
+  "m55.product.form.gradesInvalid": {
+    "message": "Enter up to 20 unique grade levels.",
+    "description": "Validation error when grade levels are duplicated or exceed limits."
+  },
+  "m55.product.form.save": {
+    "message": "Save product",
+    "description": "Submit button label in the add/edit product dialog."
+  },
+  "m55.product.created": {
+    "message": "Product added",
+    "description": "Status notice after adding a campus store product."
+  },
+  "m55.product.updated": {
+    "message": "Product updated",
+    "description": "Status notice after updating a campus store product."
+  },
+  "m55.variant.add.open": {
+    "message": "Add variant",
+    "description": "Button label inside a product card to open the add variant dialog."
+  },
+  "m55.variant.add.title": {
+    "message": "Add variant",
+    "description": "Dialog title for adding a new variant to a store product."
+  },
+  "m55.variant.add.description": {
+    "message": "Add a size, colour or edition variant with its price.",
+    "description": "Dialog description for adding a new store variant."
+  },
+  "m55.variant.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a variant card to open the edit variant dialog."
+  },
+  "m55.variant.edit.title": {
+    "message": "Edit variant",
+    "description": "Dialog title for editing an existing store variant."
+  },
+  "m55.variant.edit.description": {
+    "message": "Update the variant label, price or active status.",
+    "description": "Dialog description for editing an existing store variant."
+  },
+  "m55.variant.form.label": {
+    "message": "Variant label",
+    "description": "Input label for a store variant label (size, colour, edition)."
+  },
+  "m55.variant.form.labelRequired": {
+    "message": "Enter a variant label.",
+    "description": "Validation error when the variant label is empty."
+  },
+  "m55.variant.form.sku": {
+    "message": "SKU",
+    "description": "Input label for a store variant SKU code."
+  },
+  "m55.variant.form.skuHint": {
+    "message": "Uppercase letters, numbers and hyphens only.",
+    "description": "Helper text describing valid SKU characters."
+  },
+  "m55.variant.form.skuInvalid": {
+    "message": "Enter an uppercase SKU using A–Z, 0–9 and -.",
+    "description": "Validation error when a SKU does not match the required pattern."
+  },
+  "m55.variant.form.skuDuplicate": {
+    "message": "SKU already in use",
+    "description": "Field error shown under SKU when the server returns 409 for a duplicate SKU."
+  },
+  "m55.variant.form.price": {
+    "message": "Price ({currency})",
+    "description": "Input label for variant price in major units of the tenant currency."
+  },
+  "m55.variant.form.priceHint": {
+    "message": "Enter the price in major units, for example 12.50.",
+    "description": "Helper text for entering a variant price in major currency units."
+  },
+  "m55.variant.form.priceInvalid": {
+    "message": "Enter a valid non-negative price.",
+    "description": "Validation error when the variant price is empty, negative or malformed."
+  },
+  "m55.variant.form.save": {
+    "message": "Save variant",
+    "description": "Submit button label in the add/edit variant dialog."
+  },
+  "m55.variant.created": {
+    "message": "Variant added",
+    "description": "Status notice after adding a store variant."
+  },
+  "m55.variant.updated": {
+    "message": "Variant updated",
+    "description": "Status notice after updating a store variant."
+  },
+  "m55.order.place.open": {
+    "message": "Place order",
+    "description": "Button label in M55 Orders to open the place order dialog."
+  },
+  "m55.order.place.title": {
+    "message": "Place order",
+    "description": "Dialog title for placing a campus store order."
+  },
+  "m55.order.place.description": {
+    "message": "Choose items and a payment method for campus collection.",
+    "description": "Dialog description for placing a campus store order."
+  },
+  "m55.order.place.submit": {
+    "message": "Place order",
+    "description": "Submit button label in the place order dialog."
+  },
+  "m55.order.placed": {
+    "message": "Order placed",
+    "description": "Status notice after placing a campus store order (never includes amount or reference)."
+  },
+  "m55.order.form.campus": {
+    "message": "Campus",
+    "description": "Select label for the campus where a store order or till sale occurs."
+  },
+  "m55.order.form.campusRequired": {
+    "message": "Choose a campus.",
+    "description": "Validation error when no campus is selected."
+  },
+  "m55.order.form.learner": {
+    "message": "Learner",
+    "description": "Select label for choosing which learner a store order is for."
+  },
+  "m55.order.form.learnerRequired": {
+    "message": "Choose a learner.",
+    "description": "Validation error when a learner is required for an order."
+  },
+  "m55.order.form.staffOrder": {
+    "message": "Staff order",
+    "description": "Option in the learner picker for a manager placing a staff order with no learner."
+  },
+  "m55.order.form.items": {
+    "message": "Items",
+    "description": "Section label above the line items in the place order form."
+  },
+  "m55.order.form.variant": {
+    "message": "Item {index}",
+    "description": "Select label for one variant line in the place order form."
+  },
+  "m55.order.form.quantity": {
+    "message": "Quantity",
+    "description": "Input label for item quantity in store order and till forms."
+  },
+  "m55.order.form.lineTotal": {
+    "message": "Line total: {amount}",
+    "description": "Computed subtotal for one line in the place order form."
+  },
+  "m55.order.form.removeLine": {
+    "message": "Remove",
+    "description": "Button label to remove an item line from the place order form."
+  },
+  "m55.order.form.addLine": {
+    "message": "Add item",
+    "description": "Button label to add another item line to the place order form."
+  },
+  "m55.order.form.linesInvalid": {
+    "message": "Choose an item and a quantity between 1 and 20.",
+    "description": "Validation error when an order or till line has an invalid item or quantity."
+  },
+  "m55.order.form.total": {
+    "message": "Total: {amount}",
+    "description": "Computed total shown in the place order and till sale forms."
+  },
+  "m55.order.form.payment": {
+    "message": "Payment method",
+    "description": "Select label for payment method in store order and till forms."
+  },
+  "m55.order.form.reference": {
+    "message": "Provider reference",
+    "description": "Input label for the online payment provider reference."
+  },
+  "m55.order.form.referenceHint": {
+    "message": "Enter the payment reference from your online receipt.",
+    "description": "Helper text for the online payment provider reference input."
+  },
+  "m55.order.form.referenceRequired": {
+    "message": "Enter the provider reference.",
+    "description": "Validation error when an online order is missing a provider reference."
+  },
+  "m55.order.markReady": {
+    "message": "Mark ready",
+    "description": "Manager button label to mark a store order ready for collection."
+  },
+  "m55.order.markedReady": {
+    "message": "Order marked ready",
+    "description": "Status notice after marking a store order ready."
+  },
+  "m55.order.markCollected": {
+    "message": "Mark collected",
+    "description": "Manager button label to mark a ready store order collected."
+  },
+  "m55.order.markedCollected": {
+    "message": "Order marked collected",
+    "description": "Status notice after marking a store order collected."
+  },
+  "m55.order.cancel.open": {
+    "message": "Cancel",
+    "description": "Button label on an order card to open the cancel confirmation dialog."
+  },
+  "m55.order.cancel.title": {
+    "message": "Cancel order",
+    "description": "Confirmation dialog title for cancelling a store order."
+  },
+  "m55.order.cancel.confirm": {
+    "message": "Cancel this order?",
+    "description": "Confirmation text for cancelling a store order not paid by wallet."
+  },
+  "m55.order.cancel.walletNote": {
+    "message": "A wallet payment is refunded to the wallet.",
+    "description": "Confirmation text for cancelling a store order that was paid from a wallet."
+  },
+  "m55.order.cancel.submit": {
+    "message": "Cancel order",
+    "description": "Confirm button label inside the cancel order dialog."
+  },
+  "m55.order.cancelled": {
+    "message": "Order cancelled",
+    "description": "Status notice after cancelling a store order."
+  },
+  "m55.till.open": {
+    "message": "Record till sale",
+    "description": "Button label in M55 Till sales to open the till sale/return modal."
+  },
+  "m55.till.title": {
+    "message": "Record till sale or return",
+    "description": "Modal title for recording a campus store till sale or return."
+  },
+  "m55.till.description": {
+    "message": "Record a counter sale or return. Entries save offline and send once when back online.",
+    "description": "Modal description for recording an offline-capable till sale or return."
+  },
+  "m55.till.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Notice shown next to the disabled Record till sale button when no device id is registered."
+  },
+  "m55.till.originalSale": {
+    "message": "Original sale",
+    "description": "Select label for choosing which recorded till sale is being returned."
+  },
+  "m55.till.noSalesToReturn": {
+    "message": "No recorded sales available to return.",
+    "description": "Empty state text when recording a till return with no loaded sales."
+  },
+  "m55.till.saleRequired": {
+    "message": "Choose the original sale.",
+    "description": "Validation error when recording a return without selecting an original sale."
+  },
+  "m55.till.variant": {
+    "message": "Item",
+    "description": "Select label for the item variant in the till sale/return form."
+  },
+  "m55.till.wallet": {
+    "message": "Wallet",
+    "description": "Select label for choosing a holder wallet in the till sale/return form."
+  },
+  "m55.till.walletPlaceholder": {
+    "message": "Choose a wallet",
+    "description": "Placeholder option for the wallet picker in the till form."
+  },
+  "m55.till.walletRequired": {
+    "message": "Choose a wallet.",
+    "description": "Validation error when wallet payment is chosen without selecting a wallet."
+  },
+  "m55.till.submit": {
+    "message": "Record entry",
+    "description": "Submit button label in the till sale/return modal."
+  },
+  "m55.till.saleRecorded": {
+    "message": "Sale recorded",
+    "description": "Status notice after recording a till sale online (never includes amount or name)."
+  },
+  "m55.till.returnRecorded": {
+    "message": "Return recorded",
+    "description": "Status notice after recording a till return online (never includes amount or name)."
+  },
+  "m55.till.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Status notice after queueing a till sale or return offline."
+  },
+  "m55.restock.accept": {
+    "message": "Accept",
+    "description": "Button label to accept a pending AI restock suggestion."
+  },
+  "m55.restock.accepted": {
+    "message": "Restock suggestion accepted",
+    "description": "Status notice after accepting a restock suggestion."
+  },
+  "m55.restock.reject": {
+    "message": "Reject",
+    "description": "Button label to reject a pending AI restock suggestion."
+  },
+  "m55.restock.rejected": {
+    "message": "Restock suggestion rejected",
+    "description": "Status notice after rejecting a restock suggestion."
+  },
+  "m55.restock.edit.open": {
+    "message": "Edit",
+    "description": "Button label to edit quantities on a pending AI restock suggestion."
+  },
+  "m55.restock.edit.title": {
+    "message": "Edit restock quantities",
+    "description": "Modal title for editing suggested restock quantities."
+  },
+  "m55.restock.edit.description": {
+    "message": "Adjust the suggested quantities before saving your decision.",
+    "description": "Modal description for editing suggested restock quantities."
+  },
+  "m55.restock.edit.quantityInvalid": {
+    "message": "Enter a whole number between 1 and 5000.",
+    "description": "Validation error when an edited restock quantity is out of range."
+  },
+  "m55.restock.edit.save": {
+    "message": "Save decision",
+    "description": "Submit button label in the edit restock quantities modal."
+  },
+  "m55.restock.edited": {
+    "message": "Restock suggestion saved as edited",
+    "description": "Status notice after saving an edited restock suggestion."
+  },
   "m56.permission.walletRead": {
     "message": "View wallet",
     "description": "Permission description: View campus card wallet balance and history."

@@ -4,7 +4,7 @@ import {
   type ShopProduct,
   type ShopVariant,
 } from "@nexus/contracts";
-import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useShopProducts, useShopVariants } from "@nexus/services";
 import { Badge, Button, EmptyState, Select, Switch } from "@nexus/ui-core";
 import {
@@ -16,9 +16,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ProductDialog } from "./ProductDialog";
+import { VariantDialog } from "./VariantDialog";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -87,9 +90,11 @@ export function useVariantLabel(variantId: string): string {
 /** Campus store product catalogue (M55, `m55.store.read`): variants load only when a product is chosen. */
 export function ProductsTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
   const [category, setCategory] = useState<ShopCategory | "">("");
   const [includeInactive, setIncludeInactive] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const products = useShopProducts({
     ...(category === "" ? {} : { category }),
@@ -106,7 +111,20 @@ export function ProductsTab({ canManage }: { readonly canManage: boolean }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m55.tab.products")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m55.tab.products")}</h2>
+        {canManage && <ProductDialog onNotice={setNotice} />}
+      </div>
+      {canManage && !online && (
+        <p className="text-body-sm text-text-secondary">{t("m55.action.offline")}</p>
+      )}
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select
@@ -145,6 +163,7 @@ export function ProductsTab({ canManage }: { readonly canManage: boolean }) {
                 includeInactive={includeInactive}
                 selected={selected}
                 onToggle={() => setSelectedProductId(selected ? null : product.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -160,12 +179,14 @@ function ProductCard({
   includeInactive,
   selected,
   onToggle,
+  onNotice,
 }: {
   readonly product: ShopProduct;
   readonly canManage: boolean;
   readonly includeInactive: boolean;
   readonly selected: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
 
@@ -186,22 +207,26 @@ function ProductCard({
             </p>
           )}
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={selected}
-          onClick={onToggle}
-        >
-          {t(selected ? "m55.product.hideVariants" : "m55.product.showVariants")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {canManage && <ProductDialog product={product} onNotice={onNotice} />}
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={selected}
+            onClick={onToggle}
+          >
+            {t(selected ? "m55.product.hideVariants" : "m55.product.showVariants")}
+          </Button>
+        </div>
       </div>
       {selected && (
         <ProductVariantsPanel
           productId={product.id}
           canManage={canManage}
           includeInactive={includeInactive}
+          onNotice={onNotice}
         />
       )}
     </li>
@@ -212,10 +237,12 @@ function ProductVariantsPanel({
   productId,
   canManage,
   includeInactive,
+  onNotice,
 }: {
   readonly productId: string;
   readonly canManage: boolean;
   readonly includeInactive: boolean;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale } = useRuntime();
@@ -229,36 +256,44 @@ function ProductVariantsPanel({
       ? variants.data.items
       : variants.data.items.filter((variant) => variant.active);
 
-  if (visible.length === 0) {
-    return <p className="text-body-sm text-text-secondary">{t("m55.product.noVariants")}</p>;
-  }
-
   return (
-    <ul aria-label={t("m55.product.variantsHeading")} className="grid gap-2 pt-1 sm:grid-cols-2">
-      {visible.map((variant) => (
-        <li
-          key={variant.id}
-          className="min-w-0 space-y-1 break-words rounded-md border border-border-default p-2.5"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-medium text-text-primary">{variant.label}</span>
-            <span className="text-body-sm font-medium text-text-primary">
-              {formatMoney(variant.price, variant.currency, safeLocale)}
-            </span>
-          </div>
-          <p className="text-body-sm text-text-secondary">
-            {t("m55.variant.sku", { sku: variant.sku })}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {variant.stockItemId === null && (
-              <Badge tone="info">{t("m55.variant.madeToOrder")}</Badge>
-            )}
-            {canManage && !variant.active && (
-              <Badge tone="warning">{t("m55.badge.inactive")}</Badge>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-2 pt-1">
+      {canManage && <VariantDialog productId={productId} onNotice={onNotice} />}
+      {visible.length === 0 ? (
+        <p className="text-body-sm text-text-secondary">{t("m55.product.noVariants")}</p>
+      ) : (
+        <ul aria-label={t("m55.product.variantsHeading")} className="grid gap-2 sm:grid-cols-2">
+          {visible.map((variant) => (
+            <li
+              key={variant.id}
+              className="min-w-0 space-y-1 break-words rounded-md border border-border-default p-2.5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-medium text-text-primary">{variant.label}</span>
+                <span className="text-body-sm font-medium text-text-primary">
+                  {formatMoney(variant.price, variant.currency, safeLocale)}
+                </span>
+              </div>
+              <p className="text-body-sm text-text-secondary">
+                {t("m55.variant.sku", { sku: variant.sku })}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {variant.stockItemId === null && (
+                    <Badge tone="info">{t("m55.variant.madeToOrder")}</Badge>
+                  )}
+                  {canManage && !variant.active && (
+                    <Badge tone="warning">{t("m55.badge.inactive")}</Badge>
+                  )}
+                </div>
+                {canManage && (
+                  <VariantDialog productId={productId} variant={variant} onNotice={onNotice} />
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
