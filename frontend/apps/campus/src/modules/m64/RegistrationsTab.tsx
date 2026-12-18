@@ -1,5 +1,12 @@
 import type { ClubMembership, EventRegistration } from "@nexus/contracts";
-import { formatDate, formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import {
   useCampusEvents,
   useClubMemberships,
@@ -7,13 +14,17 @@ import {
   useEventRegistrations,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM64Permission } from "./actionError";
+import { CheckInButton } from "./CheckInButton";
 import { CLUB_ROLE_TONE } from "./ClubsTab";
 import { card, PAYMENT_TONE, REG_STATUS_TONE } from "./EventsTab";
+import { CancelRegistrationButton, RegisterDialog } from "./RegistrationDialogs";
 
 /**
  * Own registrations and club memberships (M64, `m64.events.read` without `m64.events.manage`).
@@ -21,6 +32,10 @@ import { card, PAYMENT_TONE, REG_STATUS_TONE } from "./EventsTab";
  */
 export function RegistrationsTab() {
   const t = useText();
+  const online = useOnline();
+  const canRegister = useM64Permission("m64.registration.create");
+  const canManage = useM64Permission("m64.events.manage");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const registrations = useEventRegistrations();
   const events = useCampusEvents();
   const memberships = useClubMemberships();
@@ -38,7 +53,20 @@ export function RegistrationsTab() {
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h2 className="text-section-title font-semibold">{t("m64.tab.registrations")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-section-title font-semibold">{t("m64.tab.registrations")}</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <RegisterDialog events={events.data?.items ?? []} onNotice={setNotice} />
+            {!online && (canRegister || canManage) && (
+              <span className="text-body-sm text-text-secondary">{t("m64.action.offline")}</span>
+            )}
+          </div>
+        </div>
+        {notice && (
+          <p role="status" className="text-body-sm text-success-text">
+            {t(notice)}
+          </p>
+        )}
         {!registrations.data ? (
           <TimeQueryState query={registrations} />
         ) : registrations.data.items.length === 0 ? (
@@ -50,6 +78,7 @@ export function RegistrationsTab() {
                 key={reg.id}
                 registration={reg}
                 eventTitle={eventTitles.get(reg.eventId) ?? t("m64.event.unknown")}
+                onNotice={setNotice}
               />
             ))}
           </ul>
@@ -81,9 +110,11 @@ export function RegistrationsTab() {
 function OwnRegistrationCard({
   registration,
   eventTitle,
+  onNotice,
 }: {
   readonly registration: EventRegistration;
   readonly eventTitle: string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -120,6 +151,10 @@ function OwnRegistrationCard({
             })}
           </span>
         )}
+      </div>
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <CheckInButton registration={registration} onNotice={onNotice} />
+        <CancelRegistrationButton registration={registration} onNotice={onNotice} />
       </div>
     </li>
   );

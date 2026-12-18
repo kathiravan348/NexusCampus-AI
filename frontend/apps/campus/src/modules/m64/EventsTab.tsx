@@ -8,15 +8,25 @@ import {
   type RegistrationStatus,
   type TicketPayment,
 } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useCampusEvents, useEventRegistrations } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { CheckInButton } from "./CheckInButton";
+import { EventDialog, EventStatusActions } from "./EventDialog";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -52,11 +62,13 @@ export const PAYMENT_TONE: Readonly<Record<TicketPayment, "neutral" | "info" | "
  */
 export function EventsTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
   const [kind, setKind] = useState<CampusEventKind | "">("");
   const [status, setStatus] = useState<CampusEventStatus | "">("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const events = useCampusEvents({
     ...(kind === "" ? {} : { kind }),
@@ -83,7 +95,20 @@ export function EventsTab({ canManage }: { readonly canManage: boolean }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m64.tab.events")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m64.tab.events")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <EventDialog onNotice={setNotice} />
+          {!online && canManage && (
+            <span className="text-body-sm text-text-secondary">{t("m64.action.offline")}</span>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -147,6 +172,7 @@ export function EventsTab({ canManage }: { readonly canManage: boolean }) {
                 canManage={canManage}
                 open={open}
                 onToggle={() => setOpenId(open ? null : item.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -161,11 +187,13 @@ function EventCard({
   canManage,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly event: CampusEvent;
   readonly canManage: boolean;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -201,16 +229,20 @@ function EventCard({
             {t("m64.event.audiences", { list: audiences })}
           </p>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m64.event.hideDetails" : "m64.event.showDetails")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <EventDialog event={event} onNotice={onNotice} />
+          <EventStatusActions event={event} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m64.event.hideDetails" : "m64.event.showDetails")}
+          </Button>
+        </div>
       </div>
       {open && (
         <div className="space-y-3 border-t border-border-default pt-2 text-body-sm">
@@ -226,14 +258,20 @@ function EventCard({
               })}
             </span>
           </div>
-          {canManage && <EventRegistrationsList eventId={event.id} />}
+          {canManage && <EventRegistrationsList eventId={event.id} onNotice={onNotice} />}
         </div>
       )}
     </li>
   );
 }
 
-function EventRegistrationsList({ eventId }: { readonly eventId: string }) {
+function EventRegistrationsList({
+  eventId,
+  onNotice,
+}: {
+  readonly eventId: string;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const registrations = useEventRegistrations({ eventId });
   const staffName = useStaffName();
@@ -248,7 +286,12 @@ function EventRegistrationsList({ eventId }: { readonly eventId: string }) {
       ) : (
         <ul aria-label={t("m64.event.registrationsHeading")} className="space-y-2">
           {registrations.data.items.map((reg) => (
-            <ManagerRegistrationRow key={reg.id} registration={reg} staffName={staffName} />
+            <ManagerRegistrationRow
+              key={reg.id}
+              registration={reg}
+              staffName={staffName}
+              onNotice={onNotice}
+            />
           ))}
         </ul>
       )}
@@ -259,9 +302,11 @@ function EventRegistrationsList({ eventId }: { readonly eventId: string }) {
 function ManagerRegistrationRow({
   registration,
   staffName,
+  onNotice,
 }: {
   readonly registration: EventRegistration;
   readonly staffName: (id: string) => string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -305,6 +350,7 @@ function ManagerRegistrationRow({
           </span>
         )}
       </div>
+      <CheckInButton registration={registration} onNotice={onNotice} />
     </li>
   );
 }

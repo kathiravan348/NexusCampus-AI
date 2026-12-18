@@ -3,14 +3,22 @@ import {
   type EventPlanDecision,
   type EventPlanDraft,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useCampusEvents, useEventPlanDrafts } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./EventsTab";
+import { PlanDecision } from "./PlanDecision";
 
 const DECISION_TONE: Readonly<
   Record<EventPlanDecision, "neutral" | "success" | "info" | "danger">
@@ -21,10 +29,12 @@ const DECISION_TONE: Readonly<
   rejected: "danger",
 };
 
-/** AI event plan drafts (M64, `m64.events.manage` only; read only — decisions come with NEX-587). */
+/** AI event plan drafts (M64, `m64.events.manage` only). */
 export function PlanDraftsTab() {
   const t = useText();
+  const online = useOnline();
   const [decision, setDecision] = useState<EventPlanDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const drafts = useEventPlanDrafts(decision === "" ? {} : { decision });
   const events = useCampusEvents();
@@ -44,7 +54,17 @@ export function PlanDraftsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m64.tab.planDrafts")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m64.tab.planDrafts")}</h2>
+        {!online && (
+          <span className="text-body-sm text-text-secondary">{t("m64.action.offline")}</span>
+        )}
+      </div>
+      {notice && (
+        <p role="status" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m64.filter.decision")}
@@ -68,6 +88,7 @@ export function PlanDraftsTab() {
                   ? t("m64.draft.noEvent")
                   : (eventTitles.get(draft.eventId) ?? t("m64.event.unknown"))
               }
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -79,9 +100,11 @@ export function PlanDraftsTab() {
 function PlanDraftCard({
   draft,
   eventTitle,
+  onNotice,
 }: {
   readonly draft: EventPlanDraft;
   readonly eventTitle: string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -124,6 +147,7 @@ function PlanDraftCard({
           })}
         </p>
       )}
+      <PlanDecision draft={draft} onNotice={onNotice} />
     </li>
   );
 }
