@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  BehaviourIncidentInputSchema,
+  BehaviourPointInputSchema,
+  RiskSignalSettingInputSchema,
+  SafeguardingCaseUpdateInputSchema,
   BehaviourIncidentSchema,
   BehaviourPointSchema,
   CounsellingSessionSchema,
@@ -185,4 +189,16 @@ describe("wellbeing contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("enforces strict write inputs and the privacy assessment rule", () => {
+  expect(BehaviourPointInputSchema.safeParse(plusFive).success).toBe(false);
+  expect(BehaviourIncidentInputSchema.safeParse(highIncident).success).toBe(false);
+  expect(SafeguardingCaseUpdateInputSchema.safeParse({}).success).toBe(false);
+  expect(RiskSignalSettingInputSchema.safeParse({ enabled: true, piaFileId: null }).success).toBe(
+    false,
+  );
+  expect(
+    RiskSignalSettingInputSchema.safeParse({ enabled: true, piaFileId: "pia-1" }).success,
+  ).toBe(true);
 });

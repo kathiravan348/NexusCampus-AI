@@ -19,7 +19,7 @@ const checkTimestamps = (ctx: z.RefinementCtx, v: { createdAt: string; updatedAt
 };
 
 /** D126 opaque file id: no URL, no storage path. */
-const FileIdSchema = z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$/, {
+export const FileIdSchema = z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$/, {
   message: "Must be an opaque file id",
 });
 

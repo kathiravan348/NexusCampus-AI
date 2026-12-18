@@ -13,10 +13,11 @@ import {
   SafeguardingStatusSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant } from "../context";
+import { ApiFailure, ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { found, get, list, ok, param, type RouteContext } from "./route";
 import { appendAudit } from "./write";
+import { riskSetting } from "./m62-case-writes";
 
 /**
  * M62 wellbeing, behaviour & safeguarding read handlers (NEX-552, D192 rule 2, D199, V-2). Each route names one
@@ -85,18 +86,41 @@ const caseOf = (ctx: RouteContext) =>
   );
 
 export const m62Handlers = [
-  get("/behaviour-points", BEHAVIOUR, (ctx) => {
-    const learnerId = learnerOf(ctx);
-    const kind = oneOf(ctx.url, "kind", BehaviourKindSchema);
-    const rows = ofTenant(mockDb.behaviourPoints, ctx.viewer.tenantId)
-      .filter(
+  get(
+    "/behaviour-points",
+    { module: "M62", permission: ["m62.behaviour.read", "m62.behaviour.record"] },
+    (ctx) => {
+      const { tenantId, personId, permissions } = ctx.viewer;
+      const fullRead = permissions.has("m62.behaviour.read");
+      const today = tenantDate(tenantId, new Date());
+      const staff = mockDb.roleProfiles.find(
         (row) =>
-          (learnerId === null || row.learnerId === learnerId) &&
-          (kind === null || row.kind === kind),
-      )
-      .sort(newestFirst((row) => row.awardedAt));
-    return audited(ctx, "behaviourPoint", null, list(ctx, rows, pageSchema(BehaviourPointSchema)));
-  }),
+          row.tenantId === tenantId &&
+          row.personId === personId &&
+          row.kind === "staff" &&
+          row.status === "active" &&
+          row.effectiveFrom <= today &&
+          (row.effectiveTo === null || row.effectiveTo >= today),
+      );
+      if (!fullRead && !staff) throw new ApiFailure("forbidden");
+      const learnerId = learnerOf(ctx);
+      const kind = oneOf(ctx.url, "kind", BehaviourKindSchema);
+      const rows = ofTenant(mockDb.behaviourPoints, ctx.viewer.tenantId)
+        .filter(
+          (row) =>
+            (fullRead || row.awardedByStaffProfileId === staff?.id) &&
+            (learnerId === null || row.learnerId === learnerId) &&
+            (kind === null || row.kind === kind),
+        )
+        .sort(newestFirst((row) => row.awardedAt));
+      return audited(
+        ctx,
+        "behaviourPoint",
+        null,
+        list(ctx, rows, pageSchema(BehaviourPointSchema)),
+      );
+    },
+  ),
   get("/behaviour-incidents", BEHAVIOUR, (ctx) => {
     const learnerId = learnerOf(ctx);
     const severity = oneOf(ctx.url, "severity", BehaviourSeveritySchema);
@@ -172,9 +196,11 @@ export const m62Handlers = [
   get("/risk-signals", SAFEGUARDING, (ctx) => {
     const decision = oneOf(ctx.url, "decision", RiskDecisionSchema);
     const level = oneOf(ctx.url, "level", RiskSignalLevelSchema);
+    const enabled = riskSetting(ctx.viewer.tenantId).enabled;
     const rows = ofTenant(mockDb.riskSignals, ctx.viewer.tenantId)
       .filter(
         (row) =>
+          enabled &&
           (decision === null || row.decision === decision) &&
           (level === null || row.level === level),
       )

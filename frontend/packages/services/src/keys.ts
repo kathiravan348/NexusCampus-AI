@@ -727,6 +727,7 @@ export const queryKeys = {
     chronology: (s: KeyScope, caseId: string | null) =>
       scoped(s, "m62", "safeguarding-cases", "chronology", caseId),
     riskSignals: (s: KeyScope, filters: unknown) => scoped(s, "m62", "risk-signals", filters),
+    riskSignalSetting: (s: KeyScope) => scoped(s, "m62", "risk-signal-setting"),
   },
   m56: {
     campusCards: (s: KeyScope, filters: unknown) => scoped(s, "m56", "campus-cards", filters),

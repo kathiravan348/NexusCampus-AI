@@ -362,6 +362,7 @@ function createDb() {
     safeguardingCases: clone(F.SAFEGUARDING_CASES),
     safeguardingChronology: clone(F.SAFEGUARDING_CHRONOLOGY),
     riskSignals: clone(F.RISK_SIGNALS),
+    riskSignalSettings: [] as import("@nexus/contracts").RiskSignalSetting[],
     campusCards: clone(F.CAMPUS_CARDS),
     wallets: clone(F.WALLETS),
     walletEntries: clone(F.WALLET_ENTRIES),
