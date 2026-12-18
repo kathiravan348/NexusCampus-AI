@@ -30499,6 +30499,82 @@
     "message": "Saved on this device — sends when back online",
     "description": "Live status notice after a roll call is queued in the offline outbox."
   },
+  "m66.consent.paper.record": {
+    "message": "Record paper consent",
+    "description": "Button label for a trip manager to open the paper-scan consent modal."
+  },
+  "m66.consent.paper.recordTitle": {
+    "message": "Record paper consent",
+    "description": "Modal title for recording a guardian's signed paper consent form."
+  },
+  "m66.consent.paper.guardian": {
+    "message": "Guardian",
+    "description": "Select label for choosing the guardian who signed the paper consent form."
+  },
+  "m66.consent.paper.noGuardian": {
+    "message": "No guardian linked",
+    "description": "Field error shown when the selected learner has no linked guardian for paper consent."
+  },
+  "m66.consent.paper.medicalNoteShared": {
+    "message": "Medical note may be shared",
+    "description": "Checkbox label indicating the guardian's paper consent permits sharing the learner's medical note with the trip leader."
+  },
+  "m66.consent.paper.scanLabel": {
+    "message": "Signed form scan",
+    "description": "File input label for uploading the scanned signed paper consent form."
+  },
+  "m66.consent.paper.scanHint": {
+    "message": "PDF, JPEG or PNG, up to 10 MB.",
+    "description": "Helper text describing accepted file types and size limit for a paper consent scan."
+  },
+  "m66.consent.paper.fileRequired": {
+    "message": "Choose a scan of the signed form",
+    "description": "Field error when submitting paper consent without selecting a scan file."
+  },
+  "m66.consent.paper.unsupportedType": {
+    "message": "Only PDF, JPEG or PNG files are accepted",
+    "description": "Field error when a selected paper consent scan is not a PDF, JPEG or PNG."
+  },
+  "m66.consent.paper.fileEmpty": {
+    "message": "This file is empty",
+    "description": "Field error when the selected paper consent scan has zero bytes."
+  },
+  "m66.consent.paper.fileTooLarge": {
+    "message": "File must be 10 MB or smaller",
+    "description": "Field error when the selected paper consent scan exceeds the 10 MiB limit."
+  },
+  "m66.consent.paper.fileInvalid": {
+    "message": "This scan could not be verified — choose it again",
+    "description": "Field error when the server rejects the paper consent scan (422) or image verification fails."
+  },
+  "m66.consent.paper.guardianInvalid": {
+    "message": "Choose a guardian linked to this learner",
+    "description": "Field error when the server rejects the chosen guardian (422 on guardianPersonId)."
+  },
+  "m66.consent.paper.uploading": {
+    "message": "Uploading scan…",
+    "description": "Progress status text shown while the paper consent scan is uploading."
+  },
+  "m66.consent.paper.uploaded": {
+    "message": "Scan uploaded",
+    "description": "Badge shown when the paper consent scan is uploaded and ready to be attached to the consent."
+  },
+  "m66.consent.paper.submit": {
+    "message": "Record",
+    "description": "Submit button label in the paper-scan consent modal."
+  },
+  "m66.consent.paper.recorded": {
+    "message": "Paper consent recorded",
+    "description": "Live status notice after a paper-scan consent is recorded (never includes names or ids)."
+  },
+  "m66.consent.paper.openScan": {
+    "message": "Open scan",
+    "description": "Button label on a paper-scan consent row to open the stored scan in a new tab."
+  },
+  "m66.consent.paper.linkExpired": {
+    "message": "Link expired — try again",
+    "description": "Error shown when a signed upload form or scan link has expired (HTTP 403 from storage)."
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."
