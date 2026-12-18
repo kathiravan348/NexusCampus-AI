@@ -160,3 +160,74 @@ export const LogbookSummarySchema = z
     }
   });
 export type LogbookSummary = z.infer<typeof LogbookSummarySchema>;
+
+export const InternshipInputSchema = z
+  .strictObject(InternshipSchema.shape)
+  .omit({
+    id: true,
+    tenantId: true,
+    status: true,
+    terminatedReason: true,
+    createdAt: true,
+    updatedAt: true,
+  })
+  .superRefine((i, ctx) => {
+    if (i.endsOn < i.startsOn) issue(ctx, "endsOn", "endsOn is before startsOn");
+    if ((i.stipendMonthly === null) !== (i.currency === null)) {
+      issue(ctx, "currency", "stipendMonthly and currency are set together");
+    }
+  });
+export type InternshipInput = z.infer<typeof InternshipInputSchema>;
+
+export const InternshipPatchSchema = z
+  .strictObject(InternshipInputSchema.shape)
+  .omit({ learnerId: true })
+  .extend({
+    status: InternshipStatusSchema,
+    terminatedReason: InternshipSchema.shape.terminatedReason,
+  })
+  .partial()
+  .superRefine((i, ctx) => {
+    if (Object.keys(i).length === 0) issue(ctx, "body", "At least one field is required");
+    if (i.status === "terminated" && !i.terminatedReason) {
+      issue(ctx, "terminatedReason", "A termination reason is required");
+    }
+  });
+export type InternshipPatch = z.infer<typeof InternshipPatchSchema>;
+
+export const LogbookWeekInputSchema = z.strictObject({
+  ...z.strictObject(LogbookEntrySchema.shape).pick({
+    internshipId: true,
+    weekStarting: true,
+    tasks: true,
+    learning: true,
+    hours: true,
+    clientId: true,
+  }).shape,
+  deviceId: IdSchema,
+  submit: z.boolean(),
+});
+export type LogbookWeekInput = z.infer<typeof LogbookWeekInputSchema>;
+
+export const LogbookReturnInputSchema = z.strictObject({ supervisorComment: trimmed(500) });
+export type LogbookReturnInput = z.infer<typeof LogbookReturnInputSchema>;
+
+export const EmployerReviewInputSchema = z
+  .strictObject(EmployerReviewSchema.shape)
+  .pick({ stage: true, ratings: true, comments: true, recommendHire: true })
+  .refine((r) => isUnique(r.ratings.map((rating) => rating.criterion)), {
+    message: "Criteria must be unique",
+    path: ["ratings"],
+  });
+export type EmployerReviewInput = z.infer<typeof EmployerReviewInputSchema>;
+
+export const LogbookSummaryDecisionInputSchema = z
+  .strictObject({
+    decision: z.enum(["accepted", "edited", "rejected"]),
+    summary: trimmed(2000).optional(),
+  })
+  .refine((s) => (s.decision === "edited") === (s.summary !== undefined), {
+    message: "Summary is required iff edited",
+    path: ["summary"],
+  });
+export type LogbookSummaryDecisionInput = z.infer<typeof LogbookSummaryDecisionInputSchema>;

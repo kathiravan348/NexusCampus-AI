@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   EmployerReviewSchema,
+  EmployerReviewInputSchema,
+  InternshipInputSchema,
+  InternshipPatchSchema,
+  LogbookWeekInputSchema,
+  LogbookReturnInputSchema,
+  LogbookSummaryDecisionInputSchema,
   InternshipSchema,
   LogbookEntrySchema,
   LogbookSummarySchema,
@@ -160,5 +166,52 @@ describe("internship contracts reject unsafe records", () => {
     ],
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
+  });
+});
+
+it("validates strict write inputs", () => {
+  const body = Object.fromEntries(
+    Object.entries(summer).filter(
+      ([key]) =>
+        !["id", "tenantId", "status", "terminatedReason", "createdAt", "updatedAt"].includes(key),
+    ),
+  );
+  expect(InternshipInputSchema.parse(body)).toEqual(body);
+  expect(InternshipInputSchema.safeParse({ ...body, currency: null }).success).toBe(false);
+  expect(InternshipPatchSchema.safeParse({}).success).toBe(false);
+  expect(InternshipPatchSchema.safeParse({ status: "terminated" }).success).toBe(false);
+  const week = {
+    internshipId: approvedWeek.internshipId,
+    weekStarting: approvedWeek.weekStarting,
+    tasks: approvedWeek.tasks,
+    learning: approvedWeek.learning,
+    hours: approvedWeek.hours,
+    clientId: approvedWeek.clientId,
+    deviceId: approvedWeek.deviceId,
+    submit: true,
+  };
+  expect(LogbookWeekInputSchema.parse(week)).toEqual(week);
+  expect(LogbookWeekInputSchema.safeParse({ ...week, deviceId: null }).success).toBe(false);
+  expect(LogbookReturnInputSchema.safeParse({ supervisorComment: "" }).success).toBe(false);
+  const review = {
+    stage: finalReview.stage,
+    ratings: finalReview.ratings,
+    comments: finalReview.comments,
+    recommendHire: finalReview.recommendHire,
+  };
+  expect(EmployerReviewInputSchema.parse(review)).toEqual(review);
+  expect(
+    EmployerReviewInputSchema.safeParse({
+      ...review,
+      ratings: [review.ratings[0], review.ratings[0]],
+    }).success,
+  ).toBe(false);
+  expect(LogbookSummaryDecisionInputSchema.safeParse({ decision: "edited" }).success).toBe(false);
+  expect(
+    LogbookSummaryDecisionInputSchema.safeParse({ decision: "accepted", summary: "text" }).success,
+  ).toBe(false);
+  expect(LogbookSummaryDecisionInputSchema.parse({ decision: "edited", summary: "text" })).toEqual({
+    decision: "edited",
+    summary: "text",
   });
 });

@@ -18,7 +18,7 @@ import { found, get, list } from "./route";
 const READ = { module: "M68", permission: "m68.internship.read" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has("m68.internship.manage");
 
-function mentoredIds(viewer: Viewer): Set<string> {
+export function mentoredIds(viewer: Viewer): Set<string> {
   const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
@@ -35,7 +35,7 @@ function mentoredIds(viewer: Viewer): Set<string> {
   );
 }
 
-function ownIds(viewer: Viewer): Set<string> {
+export function ownIds(viewer: Viewer): Set<string> {
   const own = ownLearnerIds(viewer);
   // M68 is learner-only, including for viewers who also have guardian relationships.
   const self = new Set(
