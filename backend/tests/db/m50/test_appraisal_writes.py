@@ -1,6 +1,7 @@
 """M50 write transitions, access, sealed storage and idempotency against PostgreSQL."""
 
 from collections.abc import Iterator
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -253,7 +254,9 @@ def test_ai_decision_and_common_guards(client: TestClient, kc: FakeKeycloak, rec
     response = post(client, AI, 200, body, key=key)
     decided = response.json()
     assert decided["decision"] == "accepted" and decided["decidedByStaffProfileId"] == PRIYA
-    assert decided["decidedAt"] >= decided["createdAt"] and decided["text"] == "Suggested next steps."
+    decided_at = datetime.fromisoformat(decided["decidedAt"])
+    assert decided_at >= datetime.fromisoformat(decided["createdAt"])
+    assert decided["text"] == "Suggested next steps."
     replay = post(client, AI, 200, body, key=key)
     assert replay.headers["Idempotent-Replay"] == "true" and replay.json() == decided
     post(client, AI, 409, body)
