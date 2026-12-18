@@ -23155,6 +23155,466 @@
     "message": "Decided {time}",
     "description": "Timestamp showing when a staff member decided on a demand forecast."
   },
+  "m54.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown next to online-only canteen actions when the device is offline."
+  },
+  "m54.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error message when a canteen write conflicts with a newer state on the server."
+  },
+  "m54.action.forbidden": {
+    "message": "No access",
+    "description": "Error message when the viewer does not have permission for a canteen action."
+  },
+  "m54.action.notFound": {
+    "message": "Not found",
+    "description": "Error message when the target canteen record is no longer found."
+  },
+  "m54.action.invalid": {
+    "message": "Check the highlighted fields.",
+    "description": "Generic validation error message on canteen forms."
+  },
+  "m54.action.failed": {
+    "message": "Could not save. Try again.",
+    "description": "Fallback error message when a canteen write fails unexpectedly."
+  },
+  "m54.action.saving": {
+    "message": "Saving…",
+    "description": "Submit button label while a canteen write request is in progress."
+  },
+  "m54.item.add.open": {
+    "message": "Add item",
+    "description": "Button label on the Menus tab to open the add menu item dialog."
+  },
+  "m54.item.add.title": {
+    "message": "Add menu item",
+    "description": "Modal title for adding a new canteen menu item."
+  },
+  "m54.item.add.description": {
+    "message": "Add a dish or drink to the canteen catalogue.",
+    "description": "Modal description for adding a new canteen menu item."
+  },
+  "m54.item.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a menu item card to open the edit menu item dialog."
+  },
+  "m54.item.edit.title": {
+    "message": "Edit menu item",
+    "description": "Modal title for editing an existing canteen menu item."
+  },
+  "m54.item.edit.description": {
+    "message": "Update the item name, price, tags or availability.",
+    "description": "Modal description for editing an existing canteen menu item."
+  },
+  "m54.item.name": {
+    "message": "Item name",
+    "description": "Label for the menu item name input."
+  },
+  "m54.item.nameRequired": {
+    "message": "Enter an item name.",
+    "description": "Validation error when the menu item name is empty."
+  },
+  "m54.item.category": {
+    "message": "Category",
+    "description": "Label for the menu item category selector."
+  },
+  "m54.item.price": {
+    "message": "Price ({currency})",
+    "description": "Label for the menu item price input in major currency units."
+  },
+  "m54.item.priceInvalid": {
+    "message": "Enter a valid price.",
+    "description": "Validation error when the menu item price is missing or invalid."
+  },
+  "m54.item.allergens": {
+    "message": "Allergens",
+    "description": "Fieldset legend for allergen checkboxes on the menu item form."
+  },
+  "m54.item.diets": {
+    "message": "Diet tags",
+    "description": "Fieldset legend for diet tag checkboxes on the menu item form."
+  },
+  "m54.item.active": {
+    "message": "Active on menus",
+    "description": "Switch label controlling whether a menu item is active."
+  },
+  "m54.item.save": {
+    "message": "Save item",
+    "description": "Submit button label on the add or edit menu item form."
+  },
+  "m54.item.added": {
+    "message": "Menu item added",
+    "description": "Status notice shown after adding a menu item."
+  },
+  "m54.item.updated": {
+    "message": "Menu item updated",
+    "description": "Status notice shown after updating a menu item."
+  },
+  "m54.dailyMenu.add.open": {
+    "message": "Add daily menu",
+    "description": "Button label on the Menus tab to open the add daily menu dialog."
+  },
+  "m54.dailyMenu.add.title": {
+    "message": "Add daily menu",
+    "description": "Modal title for creating a new daily canteen menu."
+  },
+  "m54.dailyMenu.add.description": {
+    "message": "Choose the campus, date, service and active items.",
+    "description": "Modal description for creating a new daily canteen menu."
+  },
+  "m54.dailyMenu.campus": {
+    "message": "Campus",
+    "description": "Label for the campus selector on the daily menu form."
+  },
+  "m54.dailyMenu.campusRequired": {
+    "message": "Choose a campus.",
+    "description": "Validation error when no campus is selected on the daily menu form."
+  },
+  "m54.dailyMenu.date": {
+    "message": "Date",
+    "description": "Label for the date input on the daily menu form."
+  },
+  "m54.dailyMenu.dateRequired": {
+    "message": "Choose a date.",
+    "description": "Validation error when no date is entered on the daily menu form."
+  },
+  "m54.dailyMenu.service": {
+    "message": "Service",
+    "description": "Label for the meal service selector on the daily menu form."
+  },
+  "m54.dailyMenu.items": {
+    "message": "Menu items",
+    "description": "Fieldset legend for active menu item checkboxes on the daily menu form."
+  },
+  "m54.dailyMenu.itemsRequired": {
+    "message": "Choose at least one menu item.",
+    "description": "Validation error when no menu items are checked on the daily menu form."
+  },
+  "m54.dailyMenu.submit": {
+    "message": "Save daily menu",
+    "description": "Submit button label on the add daily menu form."
+  },
+  "m54.dailyMenu.added": {
+    "message": "Daily menu added",
+    "description": "Status notice shown after creating a daily menu."
+  },
+  "m54.dailyMenu.publish.open": {
+    "message": "Publish",
+    "description": "Button label on an unpublished daily menu card to open the publish confirmation."
+  },
+  "m54.dailyMenu.publish.title": {
+    "message": "Publish daily menu",
+    "description": "Modal title for confirming publication of a daily menu."
+  },
+  "m54.dailyMenu.publish.confirm": {
+    "message": "Make this menu visible for viewing and pre-orders?",
+    "description": "Confirmation text in the publish daily menu modal."
+  },
+  "m54.dailyMenu.publish.submit": {
+    "message": "Publish menu",
+    "description": "Confirm button label in the publish daily menu modal."
+  },
+  "m54.dailyMenu.published": {
+    "message": "Daily menu published",
+    "description": "Status notice shown after publishing a daily menu."
+  },
+  "m54.mealPlan.add.open": {
+    "message": "Add meal plan",
+    "description": "Button label on the Meal plans tab to open the add meal plan dialog."
+  },
+  "m54.mealPlan.add.title": {
+    "message": "Add meal plan",
+    "description": "Modal title for creating a learner meal plan."
+  },
+  "m54.mealPlan.add.description": {
+    "message": "Assign a meal plan to a learner.",
+    "description": "Modal description for creating a learner meal plan."
+  },
+  "m54.mealPlan.learner": {
+    "message": "Learner",
+    "description": "Label for the learner selector on the meal plan form."
+  },
+  "m54.mealPlan.learnerPlaceholder": {
+    "message": "Select a learner",
+    "description": "Placeholder option for the learner selector on the meal plan form."
+  },
+  "m54.mealPlan.learnerRequired": {
+    "message": "Choose a learner.",
+    "description": "Validation error when no learner is selected on the meal plan form."
+  },
+  "m54.mealPlan.name": {
+    "message": "Plan name",
+    "description": "Label for the meal plan name input."
+  },
+  "m54.mealPlan.nameRequired": {
+    "message": "Enter a plan name.",
+    "description": "Validation error when the meal plan name is empty."
+  },
+  "m54.mealPlan.servicesField": {
+    "message": "Included services",
+    "description": "Fieldset legend for meal service checkboxes on the meal plan form."
+  },
+  "m54.mealPlan.servicesRequired": {
+    "message": "Choose at least one service.",
+    "description": "Validation error when no meal service is checked on the meal plan form."
+  },
+  "m54.mealPlan.startsOn": {
+    "message": "Starts on",
+    "description": "Label for the start date input on the meal plan form."
+  },
+  "m54.mealPlan.startsOnRequired": {
+    "message": "Choose a start date.",
+    "description": "Validation error when the meal plan start date is missing."
+  },
+  "m54.mealPlan.endsOn": {
+    "message": "Ends on",
+    "description": "Label for the end date input on the meal plan form."
+  },
+  "m54.mealPlan.endsOnRequired": {
+    "message": "Choose an end date.",
+    "description": "Validation error when the meal plan end date is missing."
+  },
+  "m54.mealPlan.endsBeforeStarts": {
+    "message": "End date must be on or after the start date.",
+    "description": "Validation error when the meal plan end date is earlier than the start date."
+  },
+  "m54.mealPlan.price": {
+    "message": "Price ({currency})",
+    "description": "Label for the meal plan price input in major currency units."
+  },
+  "m54.mealPlan.priceInvalid": {
+    "message": "Enter a valid price.",
+    "description": "Validation error when the meal plan price is invalid."
+  },
+  "m54.mealPlan.submit": {
+    "message": "Save meal plan",
+    "description": "Submit button label on the add meal plan form."
+  },
+  "m54.mealPlan.added": {
+    "message": "Meal plan added",
+    "description": "Status notice shown after adding a meal plan."
+  },
+  "m54.mealPlan.statusLabel": {
+    "message": "Plan status",
+    "description": "Label for the status selector on a meal plan card."
+  },
+  "m54.mealPlan.statusUpdated": {
+    "message": "Meal plan status updated",
+    "description": "Status notice shown after changing a meal plan's status."
+  },
+  "m54.preorder.create.open": {
+    "message": "Pre-order",
+    "description": "Button label on the Pre-orders tab to open the place pre-order dialog."
+  },
+  "m54.preorder.create.title": {
+    "message": "Place pre-order",
+    "description": "Modal title for placing a meal pre-order."
+  },
+  "m54.preorder.create.description": {
+    "message": "Choose a published menu and items to pre-order.",
+    "description": "Modal description for placing a meal pre-order."
+  },
+  "m54.preorder.create.learner": {
+    "message": "Learner",
+    "description": "Label for the learner selector on the pre-order form."
+  },
+  "m54.preorder.create.learnerRequired": {
+    "message": "Choose a learner.",
+    "description": "Validation error when no learner is selected on the pre-order form."
+  },
+  "m54.preorder.create.menu": {
+    "message": "Daily menu",
+    "description": "Label for the daily menu selector on the pre-order form."
+  },
+  "m54.preorder.create.menuRequired": {
+    "message": "Choose a daily menu.",
+    "description": "Validation error when no daily menu is selected on the pre-order form."
+  },
+  "m54.preorder.create.noMenus": {
+    "message": "No upcoming published menus are available.",
+    "description": "Notice shown in the pre-order dialog when there are no published menus dated today or later."
+  },
+  "m54.preorder.create.items": {
+    "message": "Items",
+    "description": "Fieldset legend for menu item checkboxes on the pre-order form."
+  },
+  "m54.preorder.create.itemsRequired": {
+    "message": "Choose at least one item.",
+    "description": "Validation error when no items are selected on the pre-order form."
+  },
+  "m54.preorder.create.submit": {
+    "message": "Place pre-order",
+    "description": "Submit button label on the pre-order form."
+  },
+  "m54.preorder.placed": {
+    "message": "Pre-order placed",
+    "description": "Status notice shown when a pre-order is accepted with status placed."
+  },
+  "m54.preorder.refusedAllergy": {
+    "message": "Refused — allergy check: ask the canteen",
+    "description": "Privacy-safe status notice shown when a pre-order is refused by the allergy check without naming any allergen."
+  },
+  "m54.preorder.cancel.open": {
+    "message": "Cancel",
+    "description": "Button label on a placed pre-order card to open the cancel confirmation."
+  },
+  "m54.preorder.cancel.title": {
+    "message": "Cancel pre-order",
+    "description": "Modal title for confirming cancellation of a pre-order."
+  },
+  "m54.preorder.cancel.confirm": {
+    "message": "Cancel this pre-order?",
+    "description": "Confirmation text in the cancel pre-order modal."
+  },
+  "m54.preorder.cancel.keep": {
+    "message": "Keep pre-order",
+    "description": "Dismiss button label in the cancel pre-order modal."
+  },
+  "m54.preorder.cancel.submit": {
+    "message": "Cancel pre-order",
+    "description": "Confirm button label in the cancel pre-order modal."
+  },
+  "m54.preorder.cancelled": {
+    "message": "Pre-order cancelled",
+    "description": "Status notice shown after cancelling a pre-order."
+  },
+  "m54.sale.record.open": {
+    "message": "Record sale",
+    "description": "Button label on the Sales tab to open the till sale modal."
+  },
+  "m54.sale.record.title": {
+    "message": "Record till sale",
+    "description": "Modal title for recording a canteen till sale."
+  },
+  "m54.sale.record.description": {
+    "message": "Record a canteen counter sale. Works offline and sends once.",
+    "description": "Modal description for recording a canteen till sale."
+  },
+  "m54.sale.record.campus": {
+    "message": "Campus",
+    "description": "Label for the campus selector on the till sale form."
+  },
+  "m54.sale.record.campusRequired": {
+    "message": "Choose a campus.",
+    "description": "Validation error when no campus is selected on the till sale form."
+  },
+  "m54.sale.record.buyer": {
+    "message": "Buyer",
+    "description": "Label for the buyer selector on the till sale form."
+  },
+  "m54.sale.record.cardLearner": {
+    "message": "Card ending {last4} (Learner)",
+    "description": "Buyer option label for a learner's campus card identified by its last 4 digits."
+  },
+  "m54.sale.record.cardStaff": {
+    "message": "Card ending {last4} (Staff)",
+    "description": "Buyer option label for a staff member's campus card identified by its last 4 digits."
+  },
+  "m54.sale.record.payment": {
+    "message": "Payment",
+    "description": "Label for the payment method selector on the till sale form."
+  },
+  "m54.sale.record.lines": {
+    "message": "Items",
+    "description": "Section heading for sale item lines on the till sale form."
+  },
+  "m54.sale.record.item": {
+    "message": "Item",
+    "description": "Label for the menu item selector on a till sale line."
+  },
+  "m54.sale.record.quantity": {
+    "message": "Quantity",
+    "description": "Label for the quantity input on a till sale line."
+  },
+  "m54.sale.record.addLine": {
+    "message": "Add line",
+    "description": "Button label to add another item line to a till sale."
+  },
+  "m54.sale.record.removeLine": {
+    "message": "Remove",
+    "description": "Button label to remove an item line from a till sale."
+  },
+  "m54.sale.record.linesRequired": {
+    "message": "Add at least one valid item line.",
+    "description": "Validation error when a till sale has no valid item lines."
+  },
+  "m54.sale.record.total": {
+    "message": "Total: {amount}",
+    "description": "Computed sale total shown inside the till sale form."
+  },
+  "m54.sale.record.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Notice shown when the till sale button is disabled because this browser has no registered device id."
+  },
+  "m54.sale.record.allergyPrompt": {
+    "message": "Allergy check: a staff override with a reason is needed",
+    "description": "Prompt shown inside the till sale form when the server refuses a sale with allergy_check and requires a staff override reason."
+  },
+  "m54.sale.record.overrideReason": {
+    "message": "Staff override reason",
+    "description": "Label for the required staff override reason textarea on the till sale form."
+  },
+  "m54.sale.record.overrideReasonRequired": {
+    "message": "Enter a staff override reason.",
+    "description": "Validation error when the staff override reason is empty."
+  },
+  "m54.sale.record.submit": {
+    "message": "Save sale",
+    "description": "Submit button label on the till sale form."
+  },
+  "m54.sale.record.overrideSubmit": {
+    "message": "Override and save sale",
+    "description": "Submit button label on the till sale form when submitting with a staff allergy override reason."
+  },
+  "m54.sale.recorded": {
+    "message": "Sale recorded",
+    "description": "Privacy-safe status notice shown when a till sale is recorded online."
+  },
+  "m54.sale.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Privacy-safe status notice shown when a till sale is queued offline in the outbox."
+  },
+  "m54.forecast.accept.open": {
+    "message": "Accept",
+    "description": "Button label on a pending demand forecast to accept it."
+  },
+  "m54.forecast.reject.open": {
+    "message": "Reject",
+    "description": "Button label on a pending demand forecast to reject it."
+  },
+  "m54.forecast.edit.open": {
+    "message": "Edit",
+    "description": "Button label on a pending demand forecast to edit portion counts."
+  },
+  "m54.forecast.edit.title": {
+    "message": "Edit forecast portions",
+    "description": "Modal title for editing expected portions on a pending demand forecast."
+  },
+  "m54.forecast.edit.description": {
+    "message": "Adjust expected portions before saving your decision.",
+    "description": "Modal description for editing expected portions on a pending demand forecast."
+  },
+  "m54.forecast.edit.quantityInvalid": {
+    "message": "Enter a whole number from 0 to 5000.",
+    "description": "Validation error when an edited forecast portion count is not an integer between 0 and 5000."
+  },
+  "m54.forecast.edit.submit": {
+    "message": "Save edited forecast",
+    "description": "Submit button label on the edit forecast portions modal."
+  },
+  "m54.forecast.accepted": {
+    "message": "Forecast accepted",
+    "description": "Status notice shown after accepting a demand forecast."
+  },
+  "m54.forecast.rejected": {
+    "message": "Forecast rejected",
+    "description": "Status notice shown after rejecting a demand forecast."
+  },
+  "m54.forecast.edited": {
+    "message": "Forecast updated",
+    "description": "Status notice shown after saving an edited demand forecast."
+  },
   "m55.permission.storeRead": {
     "message": "View store",
     "description": "Permission description: View the campus store catalogue and stock."

@@ -264,11 +264,19 @@
     "valid": true
   },
   {
+    "text": "0 से 5000 तक एक पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "0 से {max} तक 0.5 के अंतर में मान्य अंक दर्ज करें।",
     "valid": true
   },
   {
     "text": "0 से {max} तक, 0.5 के अंतर से",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 5000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -1420,6 +1428,10 @@
     "valid": true
   },
   {
+    "text": "Active on menus",
+    "valid": true
+  },
+  {
     "text": "Active only",
     "valid": true
   },
@@ -1457,6 +1469,10 @@
   },
   {
     "text": "Adaptive learning path",
+    "valid": true
+  },
+  {
+    "text": "Add a dish or drink to the canteen catalogue.",
     "valid": true
   },
   {
@@ -1504,6 +1520,10 @@
     "valid": true
   },
   {
+    "text": "Add at least one valid item line.",
+    "valid": true
+  },
+  {
     "text": "Add block",
     "valid": true
   },
@@ -1536,6 +1556,10 @@
     "valid": true
   },
   {
+    "text": "Add daily menu",
+    "valid": true
+  },
+  {
     "text": "Add enquiry",
     "valid": true
   },
@@ -1560,11 +1584,23 @@
     "valid": true
   },
   {
+    "text": "Add item",
+    "valid": true
+  },
+  {
     "text": "Add ledger entry",
     "valid": true
   },
   {
     "text": "Add line",
+    "valid": true
+  },
+  {
+    "text": "Add meal plan",
+    "valid": true
+  },
+  {
+    "text": "Add menu item",
     "valid": true
   },
   {
@@ -1637,6 +1673,10 @@
   },
   {
     "text": "Adds a correction entry; the earlier entry stays in the log.",
+    "valid": true
+  },
+  {
+    "text": "Adjust expected portions before saving your decision.",
     "valid": true
   },
   {
@@ -1916,6 +1956,10 @@
     "valid": true
   },
   {
+    "text": "Allergens",
+    "valid": true
+  },
+  {
     "text": "Allergies",
     "valid": true
   },
@@ -1929,6 +1973,10 @@
   },
   {
     "text": "Allergy check overridden",
+    "valid": true
+  },
+  {
+    "text": "Allergy check: a staff override with a reason is needed",
     "valid": true
   },
   {
@@ -2497,6 +2545,10 @@
   },
   {
     "text": "Assign",
+    "valid": true
+  },
+  {
+    "text": "Assign a meal plan to a learner.",
     "valid": true
   },
   {
@@ -3244,6 +3296,10 @@
     "valid": true
   },
   {
+    "text": "Buyer",
+    "valid": true
+  },
+  {
     "text": "Buyer: {email}",
     "valid": true
   },
@@ -3420,6 +3476,10 @@
     "valid": true
   },
   {
+    "text": "Cancel pre-order",
+    "valid": true
+  },
+  {
     "text": "Cancel reason: {reason}",
     "valid": true
   },
@@ -3449,6 +3509,10 @@
   },
   {
     "text": "Cancel this pending leave request? The pending days will return to your balance.",
+    "valid": true
+  },
+  {
+    "text": "Cancel this pre-order?",
     "valid": true
   },
   {
@@ -3529,6 +3593,14 @@
   },
   {
     "text": "Card ending {last4}",
+    "valid": true
+  },
+  {
+    "text": "Card ending {last4} (Learner)",
+    "valid": true
+  },
+  {
+    "text": "Card ending {last4} (Staff)",
     "valid": true
   },
   {
@@ -3760,6 +3832,10 @@
     "valid": true
   },
   {
+    "text": "Check the highlighted fields.",
+    "valid": true
+  },
+  {
     "text": "Check the information and try again.",
     "valid": true
   },
@@ -3948,7 +4024,15 @@
     "valid": true
   },
   {
+    "text": "Choose a daily menu.",
+    "valid": true
+  },
+  {
     "text": "Choose a date from the plan start up to today.",
+    "valid": true
+  },
+  {
+    "text": "Choose a date.",
     "valid": true
   },
   {
@@ -4037,6 +4121,10 @@
   },
   {
     "text": "Choose a programme, learner and academic year to start a draft.",
+    "valid": true
+  },
+  {
+    "text": "Choose a published menu and items to pre-order.",
     "valid": true
   },
   {
@@ -4156,6 +4244,10 @@
     "valid": true
   },
   {
+    "text": "Choose an end date.",
+    "valid": true
+  },
+  {
     "text": "Choose an end time after the start time.",
     "valid": true
   },
@@ -4176,6 +4268,18 @@
     "valid": true
   },
   {
+    "text": "Choose at least one item.",
+    "valid": true
+  },
+  {
+    "text": "Choose at least one menu item.",
+    "valid": true
+  },
+  {
+    "text": "Choose at least one service.",
+    "valid": true
+  },
+  {
     "text": "Choose cash, cheque or bank transfer.",
     "valid": true
   },
@@ -4193,6 +4297,10 @@
   },
   {
     "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
+    "text": "Choose the campus, date, service and active items.",
     "valid": true
   },
   {
@@ -5420,6 +5528,18 @@
     "valid": true
   },
   {
+    "text": "Daily menu",
+    "valid": true
+  },
+  {
+    "text": "Daily menu added",
+    "valid": true
+  },
+  {
+    "text": "Daily menu published",
+    "valid": true
+  },
+  {
     "text": "Daily menus with allergen tags, meal plans, pre-orders, till sales and AI demand forecasts.",
     "valid": true
   },
@@ -5853,6 +5973,10 @@
   },
   {
     "text": "Did not pass interview",
+    "valid": true
+  },
+  {
+    "text": "Diet tags",
     "valid": true
   },
   {
@@ -6396,11 +6520,19 @@
     "valid": true
   },
   {
+    "text": "Edit forecast portions",
+    "valid": true
+  },
+  {
     "text": "Edit lesson",
     "valid": true
   },
   {
     "text": "Edit lesson plan",
+    "valid": true
+  },
+  {
+    "text": "Edit menu item",
     "valid": true
   },
   {
@@ -6616,6 +6748,10 @@
     "valid": true
   },
   {
+    "text": "End date must be on or after the start date.",
+    "valid": true
+  },
+  {
     "text": "End restriction",
     "valid": true
   },
@@ -6792,6 +6928,10 @@
     "valid": true
   },
   {
+    "text": "Enter a plan name.",
+    "valid": true
+  },
+  {
     "text": "Enter a positive amount in major units.",
     "valid": true
   },
@@ -6853,6 +6993,10 @@
   },
   {
     "text": "Enter a sponsor, currency code and positive requested amount.",
+    "valid": true
+  },
+  {
+    "text": "Enter a staff override reason.",
     "valid": true
   },
   {
@@ -6964,6 +7108,10 @@
     "valid": true
   },
   {
+    "text": "Enter a valid price.",
+    "valid": true
+  },
+  {
     "text": "Enter a valid question ID.",
     "valid": true
   },
@@ -7004,6 +7152,10 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from 0 to 5000.",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from 1 to 50",
     "valid": true
   },
@@ -7033,6 +7185,10 @@
   },
   {
     "text": "Enter an https:// URL or a path starting with /.",
+    "valid": true
+  },
+  {
+    "text": "Enter an item name.",
     "valid": true
   },
   {
@@ -7917,6 +8073,18 @@
   },
   {
     "text": "For staff",
+    "valid": true
+  },
+  {
+    "text": "Forecast accepted",
+    "valid": true
+  },
+  {
+    "text": "Forecast rejected",
+    "valid": true
+  },
+  {
+    "text": "Forecast updated",
     "valid": true
   },
   {
@@ -8872,6 +9040,10 @@
     "valid": true
   },
   {
+    "text": "Included services",
+    "valid": true
+  },
+  {
     "text": "Inclusion support",
     "valid": true
   },
@@ -9256,11 +9428,19 @@
     "valid": true
   },
   {
+    "text": "Item name",
+    "valid": true
+  },
+  {
     "text": "Item statistics",
     "valid": true
   },
   {
     "text": "Item statistics could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Items",
     "valid": true
   },
   {
@@ -9369,6 +9549,10 @@
   },
   {
     "text": "Keep pay run",
+    "valid": true
+  },
+  {
+    "text": "Keep pre-order",
     "valid": true
   },
   {
@@ -10112,6 +10296,10 @@
     "valid": true
   },
   {
+    "text": "Make this menu visible for viewing and pre-orders?",
+    "valid": true
+  },
+  {
     "text": "Make-up",
     "valid": true
   },
@@ -10560,6 +10748,14 @@
     "valid": true
   },
   {
+    "text": "Meal plan added",
+    "valid": true
+  },
+  {
+    "text": "Meal plan status updated",
+    "valid": true
+  },
+  {
     "text": "Meal plans",
     "valid": true
   },
@@ -10665,6 +10861,18 @@
   },
   {
     "text": "Menu item",
+    "valid": true
+  },
+  {
+    "text": "Menu item added",
+    "valid": true
+  },
+  {
+    "text": "Menu item updated",
+    "valid": true
+  },
+  {
+    "text": "Menu items",
     "valid": true
   },
   {
@@ -12532,6 +12740,10 @@
     "valid": true
   },
   {
+    "text": "No upcoming published menus are available.",
+    "valid": true
+  },
+  {
     "text": "No upcoming sessions.",
     "valid": true
   },
@@ -13476,6 +13688,10 @@
     "valid": true
   },
   {
+    "text": "Override and save sale",
+    "valid": true
+  },
+  {
     "text": "Override removed",
     "valid": true
   },
@@ -14040,6 +14256,10 @@
     "valid": true
   },
   {
+    "text": "Place pre-order",
+    "valid": true
+  },
+  {
     "text": "Place store orders",
     "valid": true
   },
@@ -14092,11 +14312,19 @@
     "valid": true
   },
   {
+    "text": "Plan name",
+    "valid": true
+  },
+  {
     "text": "Plan next year's class for every learner. Nothing moves until you confirm.",
     "valid": true
   },
   {
     "text": "Plan sections",
+    "valid": true
+  },
+  {
+    "text": "Plan status",
     "valid": true
   },
   {
@@ -14280,7 +14508,19 @@
     "valid": true
   },
   {
+    "text": "Pre-order",
+    "valid": true
+  },
+  {
+    "text": "Pre-order cancelled",
+    "valid": true
+  },
+  {
     "text": "Pre-order meals",
+    "valid": true
+  },
+  {
+    "text": "Pre-order placed",
     "valid": true
   },
   {
@@ -14337,6 +14577,10 @@
   },
   {
     "text": "Previously loaded lab information is available offline.",
+    "valid": true
+  },
+  {
+    "text": "Price ({currency})",
     "valid": true
   },
   {
@@ -14580,7 +14824,15 @@
     "valid": true
   },
   {
+    "text": "Publish daily menu",
+    "valid": true
+  },
+  {
     "text": "Publish job post",
+    "valid": true
+  },
+  {
+    "text": "Publish menu",
     "valid": true
   },
   {
@@ -15040,6 +15292,10 @@
     "valid": true
   },
   {
+    "text": "Record a canteen counter sale. Works offline and sends once.",
+    "valid": true
+  },
+  {
     "text": "Record a cash, cheque or bank-transfer receipt against open invoices for one learner.",
     "valid": true
   },
@@ -15220,6 +15476,10 @@
     "valid": true
   },
   {
+    "text": "Record sale",
+    "valid": true
+  },
+  {
     "text": "Record staff observations",
     "valid": true
   },
@@ -15261,6 +15521,10 @@
   },
   {
     "text": "Record this session",
+    "valid": true
+  },
+  {
+    "text": "Record till sale",
     "valid": true
   },
   {
@@ -15393,6 +15657,10 @@
   },
   {
     "text": "Refused (allergy)",
+    "valid": true
+  },
+  {
+    "text": "Refused — allergy check: ask the canteen",
     "valid": true
   },
   {
@@ -15545,6 +15813,10 @@
   },
   {
     "text": "Remote",
+    "valid": true
+  },
+  {
+    "text": "Remove",
     "valid": true
   },
   {
@@ -16536,6 +16808,10 @@
     "valid": true
   },
   {
+    "text": "Sale recorded",
+    "valid": true
+  },
+  {
     "text": "Sales",
     "valid": true
   },
@@ -16580,11 +16856,19 @@
     "valid": true
   },
   {
+    "text": "Save daily menu",
+    "valid": true
+  },
+  {
     "text": "Save decision",
     "valid": true
   },
   {
     "text": "Save draft",
+    "valid": true
+  },
+  {
+    "text": "Save edited forecast",
     "valid": true
   },
   {
@@ -16596,7 +16880,15 @@
     "valid": true
   },
   {
+    "text": "Save item",
+    "valid": true
+  },
+  {
     "text": "Save limits",
+    "valid": true
+  },
+  {
+    "text": "Save meal plan",
     "valid": true
   },
   {
@@ -16609,6 +16901,10 @@
   },
   {
     "text": "Save review",
+    "valid": true
+  },
+  {
+    "text": "Save sale",
     "valid": true
   },
   {
@@ -17741,6 +18037,10 @@
   },
   {
     "text": "Staff only",
+    "valid": true
+  },
+  {
+    "text": "Staff override reason",
     "valid": true
   },
   {
@@ -19909,6 +20209,10 @@
   },
   {
     "text": "Update status",
+    "valid": true
+  },
+  {
+    "text": "Update the item name, price, tags or availability.",
     "valid": true
   },
   {
@@ -23264,7 +23568,23 @@
     "valid": true
   },
   {
+    "text": "{last4} पर समाप्त कार्ड (विद्यार्थी)",
+    "valid": true
+  },
+  {
+    "text": "{last4} पर समाप्त कार्ड (स्टाफ़)",
+    "valid": true
+  },
+  {
     "text": "{last4} से समाप्त होने वाला कार्ड",
+    "valid": true
+  },
+  {
+    "text": "{last4} இல் முடியும் அட்டை (பணியாளர்)",
+    "valid": true
+  },
+  {
+    "text": "{last4} இல் முடியும் அட்டை (மாணவர்)",
     "valid": true
   },
   {
@@ -26128,6 +26448,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृत — एलर्जी जाँच: कैंटीन से पूछें",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत: इसमें विद्यार्थी के रिकॉर्ड में दर्ज एक एलर्जेन शामिल है",
     "valid": true
   },
@@ -26184,11 +26508,31 @@
     "valid": true
   },
   {
+    "text": "आइटम का नाम",
+    "valid": true
+  },
+  {
+    "text": "आइटम का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "आइटम का नाम, कीमत, टैग या उपलब्धता अपडेट करें।",
+    "valid": true
+  },
+  {
     "text": "आइटम छिपाएँ",
     "valid": true
   },
   {
+    "text": "आइटम जोड़ें",
+    "valid": true
+  },
+  {
     "text": "आइटम दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "आइटम सहेजें",
     "valid": true
   },
   {
@@ -27165,6 +27509,10 @@
   },
   {
     "text": "आश्रित",
+    "valid": true
+  },
+  {
+    "text": "आहार टैग",
     "valid": true
   },
   {
@@ -28524,6 +28872,10 @@
     "valid": true
   },
   {
+    "text": "एलर्जी जाँच: कारण सहित स्टाफ़ ओवरराइड आवश्यक है",
+    "valid": true
+  },
+  {
     "text": "एलर्जी जोड़ी गई",
     "valid": true
   },
@@ -28772,6 +29124,10 @@
     "valid": true
   },
   {
+    "text": "ओवरराइड करें और बिक्री सहेजें",
+    "valid": true
+  },
+  {
     "text": "ओवरराइड निर्यात करें",
     "valid": true
   },
@@ -29008,6 +29364,10 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक आइटम चुनें।",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक खुला चालान चुनें।",
     "valid": true
   },
@@ -29028,7 +29388,19 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक मान्य आइटम पंक्ति जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक मेनू आइटम चुनें।",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक शिक्षार्थी चुनें",
+    "valid": true
+  },
+  {
+    "text": "कम से कम एक सेवा चुनें।",
     "valid": true
   },
   {
@@ -29225,6 +29597,10 @@
   },
   {
     "text": "कहाँ",
+    "valid": true
+  },
+  {
+    "text": "काउंटर बिक्री दर्ज करें",
     "valid": true
   },
   {
@@ -29608,6 +29984,10 @@
     "valid": true
   },
   {
+    "text": "किसी विद्यार्थी को भोजन योजना सौंपें।",
+    "valid": true
+  },
+  {
     "text": "किसी व्यक्ति की समीक्षा की प्रतीक्षा",
     "valid": true
   },
@@ -29633,6 +30013,10 @@
   },
   {
     "text": "की गई कार्रवाई: {action}",
+    "valid": true
+  },
+  {
+    "text": "कीमत ({currency})",
     "valid": true
   },
   {
@@ -29800,7 +30184,15 @@
     "valid": true
   },
   {
+    "text": "कैंटीन काउंटर बिक्री दर्ज करें। ऑफ़लाइन काम करता है और एक बार भेजता है।",
+    "valid": true
+  },
+  {
     "text": "कैंटीन में बिक्री करें",
+    "valid": true
+  },
+  {
+    "text": "कैंटीन सूची में कोई व्यंजन या पेय जोड़ें।",
     "valid": true
   },
   {
@@ -29836,6 +30228,10 @@
     "valid": true
   },
   {
+    "text": "कैंपस चुनें।",
+    "valid": true
+  },
+  {
     "text": "कैंपस जोड़ें",
     "valid": true
   },
@@ -29857,6 +30253,10 @@
   },
   {
     "text": "कैंपस स्टोर के उत्पाद, वेरिएंट और कीमतें देखें, ऑर्डर ट्रैक करें, और टिल बिक्री व पुनः स्टॉक सुझावों की समीक्षा करें।",
+    "valid": true
+  },
+  {
+    "text": "कैंपस, तिथि, सेवा और सक्रिय आइटम चुनें।",
     "valid": true
   },
   {
@@ -29921,6 +30321,10 @@
   },
   {
     "text": "कोई अवरुद्ध श्रेणी नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई आगामी प्रकाशित मेनू उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -30452,6 +30856,14 @@
     "valid": true
   },
   {
+    "text": "क्या इस प्री-ऑर्डर को रद्द करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या इस मेनू को देखने और प्री-ऑर्डर के लिए उपलब्ध कराएँ?",
+    "valid": true
+  },
+  {
     "text": "क्या इस विद्यार्थी की पहचान को सत्यापित के रूप में चिह्नित करें? यह निर्णय बदला नहीं जा सकता।",
     "valid": true
   },
@@ -30729,6 +31141,10 @@
   },
   {
     "text": "खरीद लागत: {amount}",
+    "valid": true
+  },
+  {
+    "text": "खरीदार",
     "valid": true
   },
   {
@@ -31389,6 +31805,10 @@
   },
   {
     "text": "चिह्नित फ़ील्ड जाँचें",
+    "valid": true
+  },
+  {
+    "text": "चिह्नित फ़ील्ड जाँचें।",
     "valid": true
   },
   {
@@ -32616,6 +33036,10 @@
     "valid": true
   },
   {
+    "text": "तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "तिथि: {date}",
     "valid": true
   },
@@ -33152,6 +33576,34 @@
     "valid": true
   },
   {
+    "text": "दैनिक मेनू",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू चुनें।",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू प्रकाशित हुआ",
+    "valid": true
+  },
+  {
+    "text": "दैनिक मेनू सहेजें",
+    "valid": true
+  },
+  {
     "text": "दैनिक संदेश सीमा",
     "valid": true
   },
@@ -33605,6 +34057,10 @@
   },
   {
     "text": "निर्णय समय: {time}",
+    "valid": true
+  },
+  {
+    "text": "निर्णय सहेजने से पहले अनुमानित हिस्से समायोजित करें।",
     "valid": true
   },
   {
@@ -34496,6 +34952,10 @@
     "valid": true
   },
   {
+    "text": "पहुँच नहीं है",
+    "valid": true
+  },
+  {
     "text": "पहुँच रद्द की गई।",
     "valid": true
   },
@@ -35137,6 +35597,22 @@
   },
   {
     "text": "पूर्वानुमान",
+    "valid": true
+  },
+  {
+    "text": "पूर्वानुमान अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "पूर्वानुमान अस्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "पूर्वानुमान स्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "पूर्वानुमान हिस्से संपादित करें",
     "valid": true
   },
   {
@@ -36208,6 +36684,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभ तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "प्रारंभ तिथि दर्ज करें।",
     "valid": true
   },
@@ -36261,6 +36741,34 @@
   },
   {
     "text": "प्री-ऑर्डर",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर करें",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर के लिए प्रकाशित मेनू और आइटम चुनें।",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर दर्ज हुआ",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर रखें",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "प्री-ऑर्डर रद्द किया गया",
     "valid": true
   },
   {
@@ -36836,7 +37344,19 @@
     "valid": true
   },
   {
+    "text": "बिक्री दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "बिक्री दर्ज हुई",
+    "valid": true
+  },
+  {
     "text": "बिक्री में नहीं",
+    "valid": true
+  },
+  {
+    "text": "बिक्री सहेजें",
     "valid": true
   },
   {
@@ -37444,6 +37964,22 @@
     "valid": true
   },
   {
+    "text": "भोजन योजना की स्थिति अपडेट की गई",
+    "valid": true
+  },
+  {
+    "text": "भोजन योजना जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "भोजन योजना जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "भोजन योजना सहेजें",
+    "valid": true
+  },
+  {
     "text": "भोजन योजनाएँ",
     "valid": true
   },
@@ -37725,6 +38261,10 @@
   },
   {
     "text": "मान्य उत्तर दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "मान्य कीमत दर्ज करें।",
     "valid": true
   },
   {
@@ -38116,11 +38656,35 @@
     "valid": true
   },
   {
+    "text": "मेनू आइटम अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "मेनू आइटम जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "मेनू आइटम जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मेनू आइटम संपादित करें",
+    "valid": true
+  },
+  {
     "text": "मेनू खोलें",
     "valid": true
   },
   {
     "text": "मेनू देखें",
+    "valid": true
+  },
+  {
+    "text": "मेनू पर सक्रिय",
+    "valid": true
+  },
+  {
+    "text": "मेनू प्रकाशित करें",
     "valid": true
   },
   {
@@ -38804,7 +39368,19 @@
     "valid": true
   },
   {
+    "text": "योजना का नाम",
+    "valid": true
+  },
+  {
+    "text": "योजना का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "योजना की शुरुआत से आज तक की तिथि चुनें।",
+    "valid": true
+  },
+  {
+    "text": "योजना की स्थिति",
     "valid": true
   },
   {
@@ -39840,6 +40416,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी ने रद्द किया",
     "valid": true
   },
@@ -40417,6 +40997,10 @@
   },
   {
     "text": "शामिल सप्ताह: {from} – {to}",
+    "valid": true
+  },
+  {
+    "text": "शामिल सेवाएँ",
     "valid": true
   },
   {
@@ -41173,6 +41757,10 @@
   },
   {
     "text": "संपादित पाठ",
+    "valid": true
+  },
+  {
+    "text": "संपादित पूर्वानुमान सहेजें",
     "valid": true
   },
   {
@@ -42056,7 +42644,15 @@
     "valid": true
   },
   {
+    "text": "समाप्ति तिथि चुनें।",
+    "valid": true
+  },
+  {
     "text": "समाप्ति तिथि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि प्रारंभ तिथि के बराबर या बाद की होनी चाहिए।",
     "valid": true
   },
   {
@@ -43180,6 +43776,14 @@
     "valid": true
   },
   {
+    "text": "स्टाफ़ ओवरराइड कारण",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ़ ओवरराइड कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "स्टाफ़ के लिए",
     "valid": true
   },
@@ -43985,6 +44589,10 @@
   },
   {
     "text": "அகற்றிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "அகற்று",
     "valid": true
   },
   {
@@ -46592,6 +47200,10 @@
     "valid": true
   },
   {
+    "text": "இந்த முன்பதிவை ரத்து செய்யவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த மூல வகைக்குப் பதிவுகள் இல்லை",
     "valid": true
   },
@@ -47093,6 +47705,10 @@
   },
   {
     "text": "இந்தப் பட்டியலில் மாணவர்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பட்டியலைப் பார்க்கவும் முன்பதிவு செய்யவும் வெளியிடவா?",
     "valid": true
   },
   {
@@ -48428,7 +49044,19 @@
     "valid": true
   },
   {
+    "text": "உணவக விற்பனையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "உணவக விற்பனையைப் பதிவு செய்யவும். ஆஃப்லைனிலும் செயல்பட்டு ஒருமுறை அனுப்பும்.",
+    "valid": true
+  },
+  {
     "text": "உணவகத்தில் விற்பனை செய்",
+    "valid": true
+  },
+  {
+    "text": "உணவகப் பட்டியலில் ஒரு உணவு அல்லது பானத்தைச் சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -48440,11 +49068,39 @@
     "valid": true
   },
   {
+    "text": "உணவின் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "உணவின் பெயர்",
+    "valid": true
+  },
+  {
     "text": "உணவு",
     "valid": true
   },
   {
+    "text": "உணவு உருப்படி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உணவு உருப்படி புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "உணவு உருப்படியைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "உணவு ஒவ்வாமைக் குறிச்சொற்கள்",
+    "valid": true
+  },
+  {
+    "text": "உணவு சேர்",
+    "valid": true
+  },
+  {
+    "text": "உணவு முன்பதிவு செய்",
     "valid": true
   },
   {
@@ -48456,7 +49112,19 @@
     "valid": true
   },
   {
+    "text": "உணவு வகைகள்",
+    "valid": true
+  },
+  {
+    "text": "உணவுகள்",
+    "valid": true
+  },
+  {
     "text": "உணவுகள்: {items}",
+    "valid": true
+  },
+  {
+    "text": "உணவுக் குறிப்புகள்",
     "valid": true
   },
   {
@@ -48464,11 +49132,27 @@
     "valid": true
   },
   {
+    "text": "உணவுத் திட்ட நிலை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "உணவுத் திட்டங்கள்",
     "valid": true
   },
   {
+    "text": "உணவுத் திட்டத்தைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "உணவுத் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "உணவுத் திட்டம் சேர்",
+    "valid": true
+  },
+  {
+    "text": "உணவுத் திட்டம் சேர்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -48477,6 +49161,10 @@
   },
   {
     "text": "உணவுப் பட்டியலைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "உணவுப் பட்டியல் உருப்படி சேர்",
     "valid": true
   },
   {
@@ -48573,6 +49261,14 @@
   },
   {
     "text": "உருப்படி",
+    "valid": true
+  },
+  {
+    "text": "உருப்படியின் பெயர், விலை, குறிப்புகள் அல்லது இருப்பைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "உருப்படியைச் சேமி",
     "valid": true
   },
   {
@@ -48777,6 +49473,10 @@
   },
   {
     "text": "உள்ளடக்கிய வாரங்கள்: {from} – {to}",
+    "valid": true
+  },
+  {
+    "text": "உள்ளடக்கிய வேளைகள்",
     "valid": true
   },
   {
@@ -49932,6 +50632,14 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வாமைச் சரிபார்ப்பு: காரணத்துடன் பணியாளர் மீறல் தேவை",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமைப் பொருட்கள்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வாமைப் பொருளை உள்ளிடவும்",
     "valid": true
   },
@@ -50273,6 +50981,10 @@
   },
   {
     "text": "கட்டணப் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணம்",
     "valid": true
   },
   {
@@ -51532,6 +52244,10 @@
     "valid": true
   },
   {
+    "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "valid": true
   },
@@ -51704,7 +52420,15 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு உணவையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு குழுவையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு சரியான உணவு வரியையாவது சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -51725,6 +52449,10 @@
   },
   {
     "text": "குறைந்தது ஒரு வழியையாவது தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஒரு வேளையாவது தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -52661,6 +53389,10 @@
   },
   {
     "text": "சரியான வளாகத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான விலையை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -54400,6 +55132,10 @@
     "valid": true
   },
   {
+    "text": "திட்ட நிலை",
+    "valid": true
+  },
+  {
     "text": "திட்ட வரைவுகள்",
     "valid": true
   },
@@ -54457,6 +55193,14 @@
   },
   {
     "text": "திட்டத்தின் புதிய நிலையை உறுதிப்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தின் பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தின் பெயர்",
     "valid": true
   },
   {
@@ -54548,7 +55292,39 @@
     "valid": true
   },
   {
+    "text": "தினசரி உணவுப் பட்டியல் சேர்",
+    "valid": true
+  },
+  {
     "text": "தினசரி செய்தி வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியலை வெளியிடு",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியலைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியலைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியல் சேர்",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியல் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தினசரி பட்டியல் வெளியிடப்பட்டது",
     "valid": true
   },
   {
@@ -54621,6 +55397,10 @@
   },
   {
     "text": "திருத்திய மதிப்பெண்: {marks}",
+    "valid": true
+  },
+  {
+    "text": "திருத்திய முன்னறிவிப்பைச் சேமி",
     "valid": true
   },
   {
@@ -54933,6 +55713,10 @@
   },
   {
     "text": "தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "தேதியைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -55376,7 +56160,15 @@
     "valid": true
   },
   {
+    "text": "தொடங்கும் தேதி",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "தொடங்கும் தேதியைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -57236,7 +58028,15 @@
     "valid": true
   },
   {
+    "text": "பட்டியலில் செயலில்",
+    "valid": true
+  },
+  {
     "text": "பட்டியலுக்குத் திரும்பு",
+    "valid": true
+  },
+  {
+    "text": "பட்டியலை வெளியிடு",
     "valid": true
   },
   {
@@ -57577,6 +58377,14 @@
   },
   {
     "text": "பணியாளர் மாற்றியுள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் மீறல் காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் மீறல் காரணம்",
     "valid": true
   },
   {
@@ -60052,6 +60860,10 @@
     "valid": true
   },
   {
+    "text": "மறுக்கப்பட்டது — ஒவ்வாமைச் சரிபார்ப்பு: உணவகத்தை அணுகவும்",
+    "valid": true
+  },
+  {
     "text": "மறுக்கப்பட்டது: மாணவரின் பதிவில் உள்ள ஒவ்வாமைப் பொருள் இதில் உள்ளது",
     "valid": true
   },
@@ -60132,6 +60944,10 @@
     "valid": true
   },
   {
+    "text": "மாணவருக்கு உணவுத் திட்டத்தை ஒதுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "மாணவருக்கு வழங்கப்பட்ட தடுப்பூசித் தவணையைப் பதிவுசெய்யவும்.",
     "valid": true
   },
@@ -60141,6 +60957,10 @@
   },
   {
     "text": "மாணவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "மாணவரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -60568,6 +61388,10 @@
     "valid": true
   },
   {
+    "text": "மீறி விற்பனையைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "முகப்பு",
     "valid": true
   },
@@ -60664,7 +61488,19 @@
     "valid": true
   },
   {
+    "text": "முடியும் தேதி",
+    "valid": true
+  },
+  {
     "text": "முடியும் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "முடியும் தேதி தொடங்கும் தேதியிலோ அதற்குப் பிறகோ இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "முடியும் தேதியைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -60828,6 +61664,10 @@
     "valid": true
   },
   {
+    "text": "முடிவைச் சேமிப்பதற்கு முன் எதிர்பார்க்கப்படும் பங்குகளை மாற்றவும்.",
+    "valid": true
+  },
+  {
     "text": "முடிவைப் பதிவு செய்",
     "valid": true
   },
@@ -60893,6 +61733,10 @@
   },
   {
     "text": "முதலில் இந்த சாதனத்தைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் இந்தச் சாதனத்தைப் பதிவு செய்யவும்",
     "valid": true
   },
   {
@@ -60973,6 +61817,22 @@
   },
   {
     "text": "முன் தேவைகள்: {modules}",
+    "valid": true
+  },
+  {
+    "text": "முன்னறிவிப்பு ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முன்னறிவிப்பு நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முன்னறிவிப்பு பங்குகளைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "முன்னறிவிப்பு புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -61076,7 +61936,15 @@
     "valid": true
   },
   {
+    "text": "முன்பதிவு செய்ய வெளியிடப்பட்ட பட்டியல் மற்றும் உணவுகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முன்பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவு ரத்து செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -61089,6 +61957,10 @@
   },
   {
     "text": "முன்பதிவை நிராகரி",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவை ரத்து செய்",
     "valid": true
   },
   {
@@ -61752,6 +62624,10 @@
     "valid": true
   },
   {
+    "text": "வரவிருக்கும் வெளியிடப்பட்ட பட்டியல்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "வரவிருப்பவை",
     "valid": true
   },
@@ -61821,6 +62697,10 @@
   },
   {
     "text": "வரி {rate}",
+    "valid": true
+  },
+  {
+    "text": "வரி சேர்",
     "valid": true
   },
   {
@@ -62260,6 +63140,10 @@
     "valid": true
   },
   {
+    "text": "வளாகம், தேதி, வேளை மற்றும் செயலில் உள்ள உணவுகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "வழக்கமான முன்னுரிமை",
     "valid": true
   },
@@ -62597,6 +63481,10 @@
   },
   {
     "text": "வாங்கிய விலை: {amount}",
+    "valid": true
+  },
+  {
+    "text": "வாங்குபவர்",
     "valid": true
   },
   {
@@ -63192,6 +64080,10 @@
     "valid": true
   },
   {
+    "text": "விற்பனை பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விற்பனையாளரின் விலைப்புள்ளி",
     "valid": true
   },
@@ -63201,6 +64093,14 @@
   },
   {
     "text": "விற்பனையில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "விற்பனையைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "விற்பனையைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -63229,6 +64129,10 @@
   },
   {
     "text": "விலகியவர்",
+    "valid": true
+  },
+  {
+    "text": "விலை ({currency})",
     "valid": true
   },
   {
