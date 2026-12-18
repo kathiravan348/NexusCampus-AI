@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { HazardList } from "./TripDetail";
+import { HazardList } from "./RiskAssessments";
 import { card } from "./TripsTab";
 
 const DECISION_TONE: Readonly<Record<TripAiDecision, "neutral" | "success" | "info" | "danger">> = {
