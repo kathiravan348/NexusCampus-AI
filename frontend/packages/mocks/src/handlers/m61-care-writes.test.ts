@@ -18,9 +18,9 @@ const RV = TENANT.riverside;
 const allergyInput = {
   allergen: "Private allergen",
   allergenTags: ["peanuts"],
-  severity: "anaphylaxis",
+  severity: "severe",
   reaction: "Private reaction",
-  emergencyPlanFileId: "file-emergency-plan",
+  emergencyPlanFileId: null,
 };
 const allergy = { ...allergyInput, learnerId: LEARNER.rvLeo };
 const allergyUpdate = { ...allergyInput, reaction: "Private updated reaction" };
@@ -181,7 +181,10 @@ it("stores and replays each write with exactly one field-only audit event", asyn
 
 it("validates notices, tenant references, allergy plans, and administration dates", async () => {
   const post = (path: string, body: unknown) => request("POST", path, body);
-  await read(await post("/allergies", { ...allergy, emergencyPlanFileId: null }), 422);
+  await read(
+    await post("/allergies", { ...allergy, severity: "anaphylaxis", emergencyPlanFileId: null }),
+    422,
+  );
   await read(await post("/allergies", { ...allergy, learnerId: LEARNER.lsKavya }), 422);
   await read(await post("/immunisations", { ...immunisation, givenOn: "2999-01-01" }), 422);
   await read(await post("/health-incidents", { ...incident, guardianNotifiedAt: null }), 422);
@@ -228,4 +231,21 @@ it("denies all L1 writes to teachers, guardians, and a dose-only role", async ()
     await read(await request("POST", "/health-incidents", incident, { userId }), 403);
   }
   expect(writeAudit()).toHaveLength(0);
+});
+
+it("keeps unchanged fixture plan ids editable but rejects newly supplied unknown ids", async () => {
+  const stored = mockDb.allergies.find((row) => row.id === ALLERGY.rvLeoPeanut)!;
+  const patch = {
+    ...allergyUpdate,
+    severity: stored.severity,
+    emergencyPlanFileId: stored.emergencyPlanFileId,
+  };
+  const path = `/allergies/${stored.id}`;
+  await read(await request("PATCH", path, patch), 200);
+  await read(await request("PATCH", path, { ...patch, emergencyPlanFileId: "unknown" }), 422);
+  await read(
+    await request("POST", "/immunisations", { ...immunisation, evidenceFileId: "unknown" }),
+    422,
+  );
+  expect(writeAudit()).toHaveLength(1);
 });
