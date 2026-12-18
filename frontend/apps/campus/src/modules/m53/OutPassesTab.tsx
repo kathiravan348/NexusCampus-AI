@@ -1,0 +1,151 @@
+import { OutPassStatusSchema, type OutPass, type OutPassStatus } from "@nexus/contracts";
+import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { useOutPasses } from "@nexus/services";
+import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
+import { useState } from "react";
+import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
+import { useStaffName } from "../m41/SessionSchedule";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { usePatientName } from "../m61/usePatientName";
+import { card } from "./BlocksTab";
+
+const PASS_TONE: Readonly<
+  Record<OutPassStatus, "neutral" | "info" | "danger" | "brand" | "success">
+> = {
+  requested: "neutral",
+  approved: "info",
+  rejected: "danger",
+  out: "brand",
+  returned: "success",
+  overdue: "danger",
+};
+
+/**
+ * Hostel out-passes (M53). Server scopes rows per role.
+ * `reason` is sealed personal data (V-7): rendered only inside an opened row, never in titles, URLs, toasts or logs.
+ */
+export function OutPassesTab() {
+  const t = useText();
+  const [status, setStatus] = useState<OutPassStatus | "">("");
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const passes = useOutPasses(status === "" ? {} : { status });
+  const staffName = useStaffName();
+
+  const statusOptions = [
+    { value: "", label: t("m53.filter.allStatuses") },
+    ...OutPassStatusSchema.options.map((value) => ({
+      value,
+      label: t(`m53.outPass.status.${camel(value)}`),
+    })),
+  ];
+
+  const sorted = passes.data
+    ? [...passes.data.items].sort((a, b) => Date.parse(b.leaveAt) - Date.parse(a.leaveAt))
+    : null;
+
+  return (
+    <section className="space-y-4">
+      <h2 className="text-section-title font-semibold">{t("m53.tab.outPasses")}</h2>
+      <div className="flex flex-wrap items-end gap-4">
+        <div className="min-w-48 max-w-xs flex-1">
+          <Select
+            label={t("m53.filter.status")}
+            options={statusOptions}
+            value={status}
+            onChange={(event) => {
+              setStatus(event.target.value as OutPassStatus | "");
+              setOpenId(null);
+            }}
+          />
+        </div>
+      </div>
+      {!sorted ? (
+        <TimeQueryState query={passes} />
+      ) : sorted.length === 0 ? (
+        <EmptyState title={t("common.empty")} />
+      ) : (
+        <ul aria-label={t("m53.tab.outPasses")} className="space-y-3">
+          {sorted.map((pass) => {
+            const open = openId === pass.id;
+            return (
+              <OutPassCard
+                key={pass.id}
+                pass={pass}
+                deciderName={
+                  pass.decidedByStaffProfileId === null
+                    ? null
+                    : staffName(pass.decidedByStaffProfileId)
+                }
+                open={open}
+                onToggle={() => setOpenId(open ? null : pass.id)}
+              />
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function OutPassCard({
+  pass,
+  deciderName,
+  open,
+  onToggle,
+}: {
+  readonly pass: OutPass;
+  readonly deciderName: string | null;
+  readonly open: boolean;
+  readonly onToggle: () => void;
+}) {
+  const t = useText();
+  const { locale, timeZone } = useRuntime();
+  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const learnerName = usePatientName("learner", pass.learnerId);
+  const time = (instant: string) => formatDateTime(instant, { locale: safeLocale, timeZone });
+
+  return (
+    <li className={card}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-semibold text-text-primary">{learnerName}</h3>
+            <Badge tone="neutral">{t(`m53.outPass.collector.${camel(pass.collectorKind)}`)}</Badge>
+            <Badge tone={PASS_TONE[pass.status]}>
+              {t(`m53.outPass.status.${camel(pass.status)}`)}
+            </Badge>
+          </div>
+          <p className="text-body-sm text-text-secondary">
+            {t("m53.outPass.window", {
+              leave: time(pass.leaveAt),
+              returnBy: time(pass.returnBy),
+            })}
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          className="min-h-11"
+          aria-expanded={open}
+          onClick={onToggle}
+        >
+          {t(open ? "m53.outPass.hideDetails" : "m53.outPass.showDetails")}
+        </Button>
+      </div>
+      {open && (
+        <div className="space-y-1 border-t border-border-default pt-2 text-body-sm text-text-secondary">
+          <p className="text-text-primary">{t("m53.outPass.reason", { reason: pass.reason })}</p>
+          {pass.guardianApprovedAt !== null && (
+            <p>{t("m53.outPass.guardianApproved", { time: time(pass.guardianApprovedAt) })}</p>
+          )}
+          {deciderName !== null && pass.decidedAt !== null && (
+            <p>{t("m53.outPass.decidedBy", { name: deciderName, time: time(pass.decidedAt) })}</p>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}

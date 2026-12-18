@@ -43,7 +43,7 @@
 | NEX-523 | M54 Canteen & meal plans screens, read only (D197: writes split to NEX-576 / 577) | C | done | Gemini | 554, 522 |
 | NEX-524 | M55 Campus store screens, read only (D197: writes split to NEX-578 / 579) | C | done | Gemini | 555, 523 |
 | NEX-525 | M52 Transport screens, read only (D197: writes split to NEX-582 / 583) | C | done | Gemini | 556, 524 |
-| NEX-526 | M53 Hostel & boarding screens, read only (D197: writes split to NEX-584 / 585) | C | planned | → Gemini | 557, 525 |
+| NEX-526 | M53 Hostel & boarding screens, read only (D197: writes split to NEX-584 / 585) | C | done | Gemini | 557, 525 |
 | NEX-527 | M64 Events, clubs & activities screens, read only (D197: writes split to NEX-586 / 587) | C | planned | → Gemini | 558, 526 |
 | NEX-528 | M65 Sports & athletics | C | draft | — | 559, 527 |
 | NEX-529 | M66 Trips & consent (offline L2 roll calls) | C | draft | — | 560, 528 |

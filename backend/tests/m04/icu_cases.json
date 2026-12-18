@@ -960,6 +960,10 @@
     "valid": true
   },
   {
+    "text": "AI பரிந்துரை — மனிதர் முடிவு செய்கிறார்",
+    "valid": true
+  },
+  {
     "text": "AI பரிந்துரை — மனிதர் முடிவெடுப்பார்",
     "valid": true
   },
@@ -1209,6 +1213,10 @@
   },
   {
     "text": "Accessibility check queued offline. It will sync when you reconnect.",
+    "valid": true
+  },
+  {
+    "text": "Accessible",
     "valid": true
   },
   {
@@ -1620,6 +1628,10 @@
     "valid": true
   },
   {
+    "text": "All blocks",
+    "valid": true
+  },
+  {
     "text": "All campuses",
     "valid": true
   },
@@ -1749,6 +1761,14 @@
   },
   {
     "text": "Allergy updated",
+    "valid": true
+  },
+  {
+    "text": "Allocation suggestions",
+    "valid": true
+  },
+  {
+    "text": "Allocations",
     "valid": true
   },
   {
@@ -2712,6 +2732,10 @@
     "valid": true
   },
   {
+    "text": "Bed {number}",
+    "valid": true
+  },
+  {
     "text": "Behaviour, counselling, safeguarding cases and risk signals.",
     "valid": true
   },
@@ -2773,6 +2797,14 @@
   },
   {
     "text": "Blocked categories",
+    "valid": true
+  },
+  {
+    "text": "Blocks & rooms",
+    "valid": true
+  },
+  {
+    "text": "Blocks, rooms, allocations, roll calls, out-passes, mess and suggestions.",
     "valid": true
   },
   {
@@ -5116,6 +5148,10 @@
     "valid": true
   },
   {
+    "text": "Decided by {name} · {time}",
+    "valid": true
+  },
+  {
     "text": "Decided by {person} · {time}",
     "valid": true
   },
@@ -6084,6 +6120,10 @@
     "valid": true
   },
   {
+    "text": "Ended reason: {reason}",
+    "valid": true
+  },
+  {
     "text": "Ended {time}",
     "valid": true
   },
@@ -7020,6 +7060,10 @@
     "valid": true
   },
   {
+    "text": "Female",
+    "valid": true
+  },
+  {
     "text": "Field key",
     "valid": true
   },
@@ -7173,6 +7217,10 @@
   },
   {
     "text": "Flight",
+    "valid": true
+  },
+  {
+    "text": "Floor {floor}",
     "valid": true
   },
   {
@@ -7568,6 +7616,10 @@
     "valid": true
   },
   {
+    "text": "Guardian approved: {time}",
+    "valid": true
+  },
+  {
     "text": "Guardian consent for AI",
     "valid": true
   },
@@ -7736,6 +7788,10 @@
     "valid": true
   },
   {
+    "text": "Hide ended reason",
+    "valid": true
+  },
+  {
     "text": "Hide from family",
     "valid": true
   },
@@ -7748,6 +7804,10 @@
     "valid": true
   },
   {
+    "text": "Hide marks",
+    "valid": true
+  },
+  {
     "text": "Hide notes",
     "valid": true
   },
@@ -7757,6 +7817,10 @@
   },
   {
     "text": "Hide project details",
+    "valid": true
+  },
+  {
+    "text": "Hide rooms",
     "valid": true
   },
   {
@@ -7841,6 +7905,14 @@
   },
   {
     "text": "Hospital",
+    "valid": true
+  },
+  {
+    "text": "Hostel & boarding",
+    "valid": true
+  },
+  {
+    "text": "Hostel block",
     "valid": true
   },
   {
@@ -8800,6 +8872,10 @@
     "valid": true
   },
   {
+    "text": "Leave {leave} · Return by {returnBy}",
+    "valid": true
+  },
+  {
     "text": "Lecturer",
     "valid": true
   },
@@ -9197,6 +9273,10 @@
   },
   {
     "text": "Make-up for an earlier booking",
+    "valid": true
+  },
+  {
+    "text": "Male",
     "valid": true
   },
   {
@@ -9732,6 +9812,10 @@
     "valid": true
   },
   {
+    "text": "Mess",
+    "valid": true
+  },
+  {
     "text": "Message",
     "valid": true
   },
@@ -9933,6 +10017,10 @@
   },
   {
     "text": "Monthly withholding",
+    "valid": true
+  },
+  {
+    "text": "Morning",
     "valid": true
   },
   {
@@ -10325,6 +10413,10 @@
   },
   {
     "text": "NexusCampus இலிருந்து பதிவிறக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "Night",
     "valid": true
   },
   {
@@ -11864,6 +11956,10 @@
     "valid": true
   },
   {
+    "text": "Offline — showing previously loaded hostel records.",
+    "valid": true
+  },
+  {
     "text": "Offset {offset}",
     "valid": true
   },
@@ -12189,6 +12285,10 @@
   },
   {
     "text": "Out of hours",
+    "valid": true
+  },
+  {
+    "text": "Out-passes",
     "valid": true
   },
   {
@@ -13225,6 +13325,10 @@
   },
   {
     "text": "Proposed",
+    "valid": true
+  },
+  {
+    "text": "Proposed allocations",
     "valid": true
   },
   {
@@ -14888,6 +14992,10 @@
     "valid": true
   },
   {
+    "text": "Roll calls",
+    "valid": true
+  },
+  {
     "text": "Roll number {roll}",
     "valid": true
   },
@@ -14941,6 +15049,10 @@
   },
   {
     "text": "Room risk checks",
+    "valid": true
+  },
+  {
+    "text": "Room {number}",
     "valid": true
   },
   {
@@ -15804,6 +15916,10 @@
     "valid": true
   },
   {
+    "text": "Show ended reason",
+    "valid": true
+  },
+  {
     "text": "Show items",
     "valid": true
   },
@@ -15812,7 +15928,15 @@
     "valid": true
   },
   {
+    "text": "Show marks",
+    "valid": true
+  },
+  {
     "text": "Show notes",
+    "valid": true
+  },
+  {
+    "text": "Show rooms",
     "valid": true
   },
   {
@@ -15845,6 +15969,10 @@
   },
   {
     "text": "Sibling",
+    "valid": true
+  },
+  {
+    "text": "Sick bay",
     "valid": true
   },
   {
@@ -16785,6 +16913,10 @@
   },
   {
     "text": "Taken at",
+    "valid": true
+  },
+  {
+    "text": "Taken by {name}",
     "valid": true
   },
   {
@@ -18640,6 +18772,10 @@
     "valid": true
   },
   {
+    "text": "View hostel blocks and rooms, bed allocations, roll calls, out-passes, mess subscriptions and room allocation suggestions.",
+    "valid": true
+  },
+  {
     "text": "View households, family members, guardian pickup rights and authorised pickups.",
     "valid": true
   },
@@ -19013,6 +19149,10 @@
   },
   {
     "text": "Wallets",
+    "valid": true
+  },
+  {
+    "text": "Wardens: {names}",
     "valid": true
   },
   {
@@ -20028,6 +20168,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# bed} other {# beds}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# change is} other {# changes are}} still waiting to sync. Connect and sync before signing out.",
     "valid": true
   },
@@ -20288,6 +20432,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# बिस्तर} other {# बिस्तर}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
     "valid": true
   },
@@ -20389,6 +20537,10 @@
   },
   {
     "text": "{count, plural, one {# படி} other {# படிகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# படுக்கை} other {# படுக்கைகள்}}",
     "valid": true
   },
   {
@@ -21112,6 +21264,10 @@
     "valid": true
   },
   {
+    "text": "{from} — {to}",
+    "valid": true
+  },
+  {
     "text": "{from} → {to}",
     "valid": true
   },
@@ -21253,6 +21409,10 @@
   },
   {
     "text": "{last4} என முடியும் அட்டை",
+    "valid": true
+  },
+  {
+    "text": "{learner} — {room}, {bed}",
     "valid": true
   },
   {
@@ -21548,11 +21708,23 @@
     "valid": true
   },
   {
+    "text": "{name} द्वारा निर्णय · {time}",
+    "valid": true
+  },
+  {
+    "text": "{name} द्वारा लिया गया",
+    "valid": true
+  },
+  {
     "text": "{name} ने {date} को मंज़ूरी दी",
     "valid": true
   },
   {
     "text": "{name} ने {date} को समीक्षा की",
+    "valid": true
+  },
+  {
+    "text": "{name} எடுத்தது",
     "valid": true
   },
   {
@@ -21581,6 +21753,10 @@
   },
   {
     "text": "{name} பதிவு செய்தது",
+    "valid": true
+  },
+  {
+    "text": "{name} முடிவு செய்தார் · {time}",
     "valid": true
   },
   {
@@ -22524,6 +22700,10 @@
     "valid": true
   },
   {
+    "text": "अतिदेय",
+    "valid": true
+  },
+  {
     "text": "अतिभारित",
     "valid": true
   },
@@ -23137,6 +23317,10 @@
   },
   {
     "text": "अभिभावक सर्वेक्षण",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक स्वीकृति: {time}",
     "valid": true
   },
   {
@@ -23972,6 +24156,10 @@
     "valid": true
   },
   {
+    "text": "आउट-पास",
+    "valid": true
+  },
+  {
     "text": "आउट-पास माँगें",
     "valid": true
   },
@@ -24749,6 +24937,14 @@
   },
   {
     "text": "आर्थिक स्थिति का आकलन",
+    "valid": true
+  },
+  {
+    "text": "आवंटन",
+    "valid": true
+  },
+  {
+    "text": "आवंटन सुझाव",
     "valid": true
   },
   {
@@ -26324,6 +26520,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन — पहले से लोड किए गए छात्रावास रिकॉर्ड दिखाए जा रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "ऑफ़लाइन — सहेजे गए कल्याण रिकॉर्ड दिखाए जा रहे हैं।",
     "valid": true
   },
@@ -26612,11 +26812,27 @@
     "valid": true
   },
   {
+    "text": "कमरा {number}",
+    "valid": true
+  },
+  {
     "text": "कमरा दूसरों के लिए खाली हो जाएगा। इसे वापस नहीं किया जा सकता।",
     "valid": true
   },
   {
+    "text": "कमरे",
+    "valid": true
+  },
+  {
     "text": "कमरे का नाम उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कमरे छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "कमरे दिखाएँ",
     "valid": true
   },
   {
@@ -28708,6 +28924,10 @@
     "valid": true
   },
   {
+    "text": "चिकित्सा कक्ष",
+    "valid": true
+  },
+  {
     "text": "चिकित्सा दस्तावेज़",
     "valid": true
   },
@@ -28872,11 +29092,23 @@
     "valid": true
   },
   {
+    "text": "छात्रावास और बोर्डिंग",
+    "valid": true
+  },
+  {
     "text": "छात्रावास देखें",
     "valid": true
   },
   {
     "text": "छात्रावास प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास ब्लॉक",
+    "valid": true
+  },
+  {
+    "text": "छात्रावास ब्लॉक और कमरे, बिस्तर आवंटन, हाज़िरी, आउट-पास, मेस सदस्यता और कमरा आवंटन सुझाव देखें।",
     "valid": true
   },
   {
@@ -29813,6 +30045,10 @@
   },
   {
     "text": "तारीख",
+    "valid": true
+  },
+  {
+    "text": "तिथि",
     "valid": true
   },
   {
@@ -31852,6 +32088,10 @@
     "valid": true
   },
   {
+    "text": "पुरुष",
+    "valid": true
+  },
+  {
     "text": "पुश",
     "valid": true
   },
@@ -32225,6 +32465,10 @@
   },
   {
     "text": "पोस्ट का उत्तर दें",
+    "valid": true
+  },
+  {
+    "text": "प्याज और लहसुन रहित",
     "valid": true
   },
   {
@@ -32924,6 +33168,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्तावित आवंटन",
+    "valid": true
+  },
+  {
     "text": "प्रस्तुत",
     "valid": true
   },
@@ -32948,6 +33196,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्थान {leave} · वापसी {returnBy}",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान {time}",
     "valid": true
   },
@@ -32965,6 +33217,10 @@
   },
   {
     "text": "प्रस्थान: {time}",
+    "valid": true
+  },
+  {
+    "text": "प्रातः",
     "valid": true
   },
   {
@@ -33644,6 +33900,10 @@
     "valid": true
   },
   {
+    "text": "बाहर",
+    "valid": true
+  },
+  {
     "text": "बाहर स्थानांतरण",
     "valid": true
   },
@@ -33701,6 +33961,10 @@
   },
   {
     "text": "बिल मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "बिस्तर {number}",
     "valid": true
   },
   {
@@ -33904,6 +34168,10 @@
     "valid": true
   },
   {
+    "text": "ब्लॉक और कमरे",
+    "valid": true
+  },
+  {
     "text": "ब्लॉक का प्रकार",
     "valid": true
   },
@@ -33913,6 +34181,10 @@
   },
   {
     "text": "ब्लॉक हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "ब्लॉक, कमरे, आवंटन, हाज़िरी, आउट-पास, मेस और सुझाव।",
     "valid": true
   },
   {
@@ -34244,6 +34516,10 @@
     "valid": true
   },
   {
+    "text": "मंज़िल {floor}",
+    "valid": true
+  },
+  {
     "text": "मंज़ूर",
     "valid": true
   },
@@ -34333,6 +34609,10 @@
   },
   {
     "text": "मस्टर रोल से एक शिक्षार्थी चुनें।",
+    "valid": true
+  },
+  {
+    "text": "महिला",
     "valid": true
   },
   {
@@ -34873,6 +35153,10 @@
   },
   {
     "text": "मेवे",
+    "valid": true
+  },
+  {
+    "text": "मेस",
     "valid": true
   },
   {
@@ -35560,6 +35844,14 @@
     "valid": true
   },
   {
+    "text": "रात्रि",
+    "valid": true
+  },
+  {
+    "text": "रात्रि भोजन",
+    "valid": true
+  },
+  {
     "text": "राशि ({currency})",
     "valid": true
   },
@@ -36028,6 +36320,10 @@
     "valid": true
   },
   {
+    "text": "लौट आए",
+    "valid": true
+  },
+  {
     "text": "लौटाई गई",
     "valid": true
   },
@@ -36197,6 +36493,10 @@
   },
   {
     "text": "वापसी योग्य नहीं",
+    "valid": true
+  },
+  {
+    "text": "वार्डन: {names}",
     "valid": true
   },
   {
@@ -38092,6 +38392,10 @@
     "valid": true
   },
   {
+    "text": "सभी ब्लॉक",
+    "valid": true
+  },
+  {
     "text": "सभी भंडार",
     "valid": true
   },
@@ -38333,6 +38637,18 @@
   },
   {
     "text": "समाप्ति का समय आरंभ के बाद का चुनें।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति कारण छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति कारण दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति कारण: {reason}",
     "valid": true
   },
   {
@@ -39025,6 +39341,10 @@
   },
   {
     "text": "सीरीज़ पर वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "सुगम",
     "valid": true
   },
   {
@@ -40040,6 +40360,18 @@
     "valid": true
   },
   {
+    "text": "हाज़िरी अंक",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी अंक छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "हाज़िरी अंक दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी दर्ज नहीं हुई। सत्र जाँचें और फिर कोशिश करें।",
     "valid": true
   },
@@ -40297,6 +40629,10 @@
   },
   {
     "text": "அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "அணுகக்கூடியது",
     "valid": true
   },
   {
@@ -40601,6 +40937,10 @@
   },
   {
     "text": "அனைத்து தீவிரங்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து தொகுதிகளும்",
     "valid": true
   },
   {
@@ -40976,6 +41316,10 @@
     "valid": true
   },
   {
+    "text": "அறை {number}",
+    "valid": true
+  },
+  {
     "text": "அறை இடர் சோதனைகள்",
     "valid": true
   },
@@ -41005,6 +41349,14 @@
   },
   {
     "text": "அறை: {room}",
+    "valid": true
+  },
+  {
+    "text": "அறைகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "அறைகளைக் காட்டு",
     "valid": true
   },
   {
@@ -41264,6 +41616,10 @@
     "valid": true
   },
   {
+    "text": "ஆஃப்லைன் — முன்பு ஏற்றப்பட்ட விடுதிப் பதிவுகள் காட்டப்படுகின்றன.",
+    "valid": true
+  },
+  {
     "text": "ஆசிய-பசிபிக் (APAC)",
     "valid": true
   },
@@ -41357,6 +41713,10 @@
   },
   {
     "text": "ஆணையை வெளியிடவும்",
+    "valid": true
+  },
+  {
+    "text": "ஆண்கள்",
     "valid": true
   },
   {
@@ -43592,6 +43952,10 @@
     "valid": true
   },
   {
+    "text": "இரவு",
+    "valid": true
+  },
+  {
     "text": "இரவு உணவு",
     "valid": true
   },
@@ -45240,6 +45604,10 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கீடு பரிந்துரைகள்",
+    "valid": true
+  },
+  {
     "text": "ஒதுக்கீடுகள்",
     "valid": true
   },
@@ -46668,6 +47036,10 @@
     "valid": true
   },
   {
+    "text": "காப்பாளர்கள்: {names}",
+    "valid": true
+  },
+  {
     "text": "காப்பு வரம்பு",
     "valid": true
   },
@@ -46829,6 +47201,10 @@
   },
   {
     "text": "காலியாக இல்லாத கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "காலை",
     "valid": true
   },
   {
@@ -49560,6 +49936,10 @@
     "valid": true
   },
   {
+    "text": "தளம் {floor}",
+    "valid": true
+  },
+  {
     "text": "தளவமைப்பு அடர்த்தி",
     "valid": true
   },
@@ -49973,6 +50353,10 @@
   },
   {
     "text": "திரும்பிச் செல்",
+    "valid": true
+  },
+  {
+    "text": "திரும்பினார்",
     "valid": true
   },
   {
@@ -50393,6 +50777,14 @@
   },
   {
     "text": "தொகுதிகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "தொகுதிகள் மற்றும் அறைகள்",
+    "valid": true
+  },
+  {
+    "text": "தொகுதிகள், அறைகள், ஒதுக்கீடுகள், வருகைப் பதிவுகள், வெளிச்செல்லும் அனுமதிகள், உணவு மற்றும் பரிந்துரைகள்.",
     "valid": true
   },
   {
@@ -52212,6 +52604,10 @@
     "valid": true
   },
   {
+    "text": "படுக்கை {number}",
+    "valid": true
+  },
+  {
     "text": "பட்டத் தணிக்கை",
     "valid": true
   },
@@ -53228,6 +53624,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைக்கப்பட்ட ஒதுக்கீடுகள்",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கப்பட்ட திட்டங்கள்",
     "valid": true
   },
@@ -53656,6 +54056,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலர் ஒப்புதல்: {time}",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர் பதிவு",
     "valid": true
   },
@@ -54052,6 +54456,10 @@
     "valid": true
   },
   {
+    "text": "புறப்பாடு {leave} · திரும்புதல் {returnBy}",
+    "valid": true
+  },
+  {
     "text": "புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
@@ -54113,6 +54521,10 @@
   },
   {
     "text": "பெட்டி",
+    "valid": true
+  },
+  {
+    "text": "பெண்கள்",
     "valid": true
   },
   {
@@ -54701,6 +55113,10 @@
   },
   {
     "text": "மரச்சாமான்கள்",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவ அறை",
     "valid": true
   },
   {
@@ -55317,6 +55733,18 @@
   },
   {
     "text": "முடி",
+    "valid": true
+  },
+  {
+    "text": "முடிந்த காரணத்தை மறை",
+    "valid": true
+  },
+  {
+    "text": "முடிந்த காரணத்தைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "முடிந்த காரணம்: {reason}",
     "valid": true
   },
   {
@@ -56308,6 +56736,10 @@
     "valid": true
   },
   {
+    "text": "வந்தவர்",
+    "valid": true
+  },
+  {
     "text": "வந்துள்ளார்",
     "valid": true
   },
@@ -56381,6 +56813,10 @@
   },
   {
     "text": "வரவேற்கிறோம், {name}",
+    "valid": true
+  },
+  {
+    "text": "வராதவர்",
     "valid": true
   },
   {
@@ -56565,6 +57001,10 @@
   },
   {
     "text": "வருகைப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவுகள்",
     "valid": true
   },
   {
@@ -57280,7 +57720,19 @@
     "valid": true
   },
   {
+    "text": "விடுதி மற்றும் தங்குமிடம்",
+    "valid": true
+  },
+  {
     "text": "விடுதி வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
+    "text": "விடுதித் தொகுதி",
+    "valid": true
+  },
+  {
+    "text": "விடுதித் தொகுதிகள் மற்றும் அறைகள், படுக்கை ஒதுக்கீடுகள், வருகைப் பதிவுகள், வெளிச்செல்லும் அனுமதிகள், உணவுச் சந்தாக்கள் மற்றும் அறை ஒதுக்கீடு பரிந்துரைகளைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -57820,6 +58272,10 @@
     "valid": true
   },
   {
+    "text": "வெங்காயம், பூண்டு இல்லை",
+    "valid": true
+  },
+  {
     "text": "வெப்பமூட்டல், காற்றோட்டம் மற்றும் குளிரூட்டல்",
     "valid": true
   },
@@ -57837,6 +58293,10 @@
   },
   {
     "text": "வெளிச்செல்லும் அனுமதி கோரு",
+    "valid": true
+  },
+  {
+    "text": "வெளிச்செல்லும் அனுமதிகள்",
     "valid": true
   },
   {
