@@ -560,6 +560,14 @@
     "valid": true
   },
   {
+    "text": "10 एमबी तक PDF, JPEG या PNG",
+    "valid": true
+  },
+  {
+    "text": "10 எம்பி வரை PDF, JPEG அல்லது PNG",
+    "valid": true
+  },
+  {
     "text": "120 எழுத்துகளுக்குள் ஒரு பெயரை உள்ளிடுங்கள்.",
     "valid": true
   },
@@ -3209,6 +3217,14 @@
   },
   {
     "text": "At most {max} hours, as requested.",
+    "valid": true
+  },
+  {
+    "text": "Attach at least one evidence file",
+    "valid": true
+  },
+  {
+    "text": "Attach up to 5 evidence files",
     "valid": true
   },
   {
@@ -8840,6 +8856,14 @@
     "valid": true
   },
   {
+    "text": "Enter the external course",
+    "valid": true
+  },
+  {
+    "text": "Enter the external institution",
+    "valid": true
+  },
+  {
     "text": "Enter the final scores. The server computes the match outcome.",
     "valid": true
   },
@@ -9208,6 +9232,10 @@
     "valid": true
   },
   {
+    "text": "Evidence files",
+    "valid": true
+  },
+  {
     "text": "Evidence linked.",
     "valid": true
   },
@@ -9348,11 +9376,23 @@
     "valid": true
   },
   {
+    "text": "External course",
+    "valid": true
+  },
+  {
+    "text": "External credits",
+    "valid": true
+  },
+  {
     "text": "External credits: {external} · Granted credits: {granted}",
     "valid": true
   },
   {
     "text": "External examiner: {name}",
+    "valid": true
+  },
+  {
+    "text": "External institution",
     "valid": true
   },
   {
@@ -9548,11 +9588,19 @@
     "valid": true
   },
   {
+    "text": "File check failed — try again",
+    "valid": true
+  },
+  {
     "text": "File evidence",
     "valid": true
   },
   {
     "text": "File format",
+    "valid": true
+  },
+  {
+    "text": "File is empty",
     "valid": true
   },
   {
@@ -12668,6 +12716,10 @@
     "valid": true
   },
   {
+    "text": "Maximum number of scans already attached",
+    "valid": true
+  },
+  {
     "text": "Maximum of 10 evidence entries selected.",
     "valid": true
   },
@@ -15552,6 +15604,10 @@
     "valid": true
   },
   {
+    "text": "Open scan {index}",
+    "valid": true
+  },
+  {
     "text": "Open service desk tickets",
     "valid": true
   },
@@ -15577,6 +15633,10 @@
   },
   {
     "text": "Opened {time}",
+    "valid": true
+  },
+  {
+    "text": "Opening scan…",
     "valid": true
   },
   {
@@ -15960,6 +16020,10 @@
     "valid": true
   },
   {
+    "text": "PDF, JPEG or PNG up to 10 MB",
+    "valid": true
+  },
+  {
     "text": "PDF, JPEG or PNG, up to 10 MB",
     "valid": true
   },
@@ -16213,6 +16277,10 @@
   },
   {
     "text": "Passport expiry date",
+    "valid": true
+  },
+  {
+    "text": "Passport scan uploaded",
     "valid": true
   },
   {
@@ -17772,6 +17840,10 @@
     "valid": true
   },
   {
+    "text": "Record credit transfer request",
+    "valid": true
+  },
+  {
     "text": "Record declined",
     "valid": true
   },
@@ -17937,6 +18009,10 @@
   },
   {
     "text": "Record training attendance",
+    "valid": true
+  },
+  {
+    "text": "Record transfer request",
     "valid": true
   },
   {
@@ -18280,6 +18356,10 @@
     "valid": true
   },
   {
+    "text": "Remove file {index}",
+    "valid": true
+  },
+  {
     "text": "Remove hazard",
     "valid": true
   },
@@ -18465,6 +18545,10 @@
   },
   {
     "text": "Request out-pass",
+    "valid": true
+  },
+  {
+    "text": "Request recorded",
     "valid": true
   },
   {
@@ -19581,6 +19665,10 @@
   },
   {
     "text": "Save recruiter",
+    "valid": true
+  },
+  {
+    "text": "Save request",
     "valid": true
   },
   {
@@ -23380,6 +23468,14 @@
     "valid": true
   },
   {
+    "text": "Upload passport scan",
+    "valid": true
+  },
+  {
+    "text": "Upload visa scan",
+    "valid": true
+  },
+  {
     "text": "Upload your résumé as a PDF (up to 5 MB) to apply to this drive.",
     "valid": true
   },
@@ -23393,6 +23489,10 @@
   },
   {
     "text": "Uploading PDF…",
+    "valid": true
+  },
+  {
+    "text": "Uploading evidence…",
     "valid": true
   },
   {
@@ -24149,6 +24249,10 @@
   },
   {
     "text": "Visa saved",
+    "valid": true
+  },
+  {
+    "text": "Visa scan uploaded",
     "valid": true
   },
   {
@@ -25536,6 +25640,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# evidence file attached} other {# evidence files attached}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# evidence file} other {# evidence files}}",
     "valid": true
   },
@@ -25573,6 +25681,10 @@
   },
   {
     "text": "{count, plural, one {# outcome} other {# outcomes}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# passport scan} other {# passport scans}}",
     "valid": true
   },
   {
@@ -25768,6 +25880,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# पासपोर्ट स्कैन} other {# पासपोर्ट स्कैन}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# पीरियड / सप्ताह} other {# पीरियड / सप्ताह}}",
     "valid": true
   },
@@ -25824,6 +25940,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# साक्ष्य फ़ाइल संलग्न} other {# साक्ष्य फ़ाइलें संलग्न}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# साक्ष्य फ़ाइल} other {# साक्ष्य फ़ाइलें}}",
     "valid": true
   },
@@ -25845,6 +25965,10 @@
   },
   {
     "text": "{count, plural, one {# அலகு} other {# அலகுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# ஆதாரக் கோப்பு இணைக்கப்பட்டது} other {# ஆதாரக் கோப்புகள் இணைக்கப்பட்டன}}",
     "valid": true
   },
   {
@@ -25873,6 +25997,10 @@
   },
   {
     "text": "{count, plural, one {# ஒத்திசைவு முரண்பாடு} other {# ஒத்திசைவு முரண்பாடுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# கடவுச்சீட்டு நகல்} other {# கடவுச்சீட்டு நகல்கள்}}",
     "valid": true
   },
   {
@@ -28392,6 +28520,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 5 साक्ष्य फ़ाइलें संलग्न करें",
+    "valid": true
+  },
+  {
     "text": "अधिकतम 500 अक्षरों में चित्र का वर्णन करें।",
     "valid": true
   },
@@ -28417,6 +28549,10 @@
   },
   {
     "text": "अधिकतम वार्षिक सीटीसी (छोटी इकाई)",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम संख्या में स्कैन पहले से संलग्न हैं",
     "valid": true
   },
   {
@@ -28672,6 +28808,10 @@
     "valid": true
   },
   {
+    "text": "अनुरोध दर्ज किया गया",
+    "valid": true
+  },
+  {
     "text": "अनुरोध देखें",
     "valid": true
   },
@@ -28701,6 +28841,10 @@
   },
   {
     "text": "अनुरोध विवरण",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध सहेजें",
     "valid": true
   },
   {
@@ -33312,6 +33456,10 @@
     "valid": true
   },
   {
+    "text": "कम से कम एक साक्ष्य फ़ाइल संलग्न करें",
+    "valid": true
+  },
+  {
     "text": "कम से कम एक सेवा चुनें।",
     "valid": true
   },
@@ -35129,6 +35277,10 @@
   },
   {
     "text": "क्रेडिट ट्रांसफ़र",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट ट्रांसफ़र अनुरोध दर्ज करें",
     "valid": true
   },
   {
@@ -37057,6 +37209,10 @@
   },
   {
     "text": "ट्यूशन",
+    "valid": true
+  },
+  {
+    "text": "ट्रांसफ़र अनुरोध दर्ज करें",
     "valid": true
   },
   {
@@ -39908,6 +40064,14 @@
     "valid": true
   },
   {
+    "text": "पासपोर्ट स्कैन अपलोड करें",
+    "valid": true
+  },
+  {
+    "text": "पासपोर्ट स्कैन अपलोड हो गया",
+    "valid": true
+  },
+  {
     "text": "पासवर्ड",
     "valid": true
   },
@@ -41720,7 +41884,15 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल 10 एमबी या उससे छोटी होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल 5 MB या उससे छोटी होनी चाहिए",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल {index} हटाएं",
     "valid": true
   },
   {
@@ -41736,11 +41908,19 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल खाली है",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल खोलें",
     "valid": true
   },
   {
     "text": "फ़ाइल चुनें",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल जांच विफल रही — फिर से प्रयास करें",
     "valid": true
   },
   {
@@ -42248,6 +42428,10 @@
     "valid": true
   },
   {
+    "text": "बाहरी क्रेडिट",
+    "valid": true
+  },
+  {
     "text": "बाहरी क्रेडिट: {external} · स्वीकृत क्रेडिट: {granted}",
     "valid": true
   },
@@ -42256,11 +42440,27 @@
     "valid": true
   },
   {
+    "text": "बाहरी पाठ्यक्रम",
+    "valid": true
+  },
+  {
+    "text": "बाहरी पाठ्यक्रम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "बाहरी प्रदाता",
     "valid": true
   },
   {
     "text": "बाहरी प्रायोजक",
+    "valid": true
+  },
+  {
+    "text": "बाहरी संस्थान",
+    "valid": true
+  },
+  {
+    "text": "बाहरी संस्थान दर्ज करें",
     "valid": true
   },
   {
@@ -45368,6 +45568,10 @@
     "valid": true
   },
   {
+    "text": "लिंक की समय सीमा समाप्त हो गई — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
     "valid": true
   },
@@ -46157,6 +46361,14 @@
   },
   {
     "text": "वीज़ा सहेजें",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा स्कैन अपलोड करें",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा स्कैन अपलोड हो गया",
     "valid": true
   },
   {
@@ -49048,6 +49260,10 @@
     "valid": true
   },
   {
+    "text": "साक्ष्य अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
     "text": "साक्ष्य का 1 से 500 वर्णों का सारांश दर्ज करें।",
     "valid": true
   },
@@ -49073,6 +49289,10 @@
   },
   {
     "text": "साक्ष्य फ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "साक्ष्य फ़ाइलें",
     "valid": true
   },
   {
@@ -49728,11 +49948,19 @@
     "valid": true
   },
   {
+    "text": "स्कैन {index} खोलें",
+    "valid": true
+  },
+  {
     "text": "स्कैन अपलोड हो गया",
     "valid": true
   },
   {
     "text": "स्कैन अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
+    "text": "स्कैन खुल रहा है…",
     "valid": true
   },
   {
@@ -51132,6 +51360,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்ச நகல்கள் ஏற்கனவே இணைக்கப்பட்டுள்ளன",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்ச மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -51157,6 +51389,10 @@
   },
   {
     "text": "அதிகபட்சம் 30 கற்பவர்களைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் 5 ஆதாரக் கோப்புகளை இணைக்கவும்",
     "valid": true
   },
   {
@@ -52472,6 +52708,10 @@
     "valid": true
   },
   {
+    "text": "ஆதாரக் கோப்புகள்",
+    "valid": true
+  },
+  {
     "text": "ஆதாரங்கள்",
     "valid": true
   },
@@ -52497,6 +52737,10 @@
   },
   {
     "text": "ஆதாரம் இன்னும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "ஆதாரம் பதிவேற்றப்படுகிறது…",
     "valid": true
   },
   {
@@ -52969,6 +53213,10 @@
   },
   {
     "text": "இணைப்பு",
+    "valid": true
+  },
+  {
+    "text": "இணைப்பு காலாவதியாகிவிட்டது — மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
   {
@@ -57660,6 +57908,14 @@
     "valid": true
   },
   {
+    "text": "கடவுச்சீட்டு நகலைப் பதிவேற்று",
+    "valid": true
+  },
+  {
+    "text": "கடவுச்சீட்டு நகல் பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கடவுச்சொல்",
     "valid": true
   },
@@ -59452,6 +59708,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்தது ஒரு ஆதாரக் கோப்பை இணைக்கவும்",
+    "valid": true
+  },
+  {
     "text": "குறைந்தது ஒரு உணவு சேவையைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -59960,7 +60220,15 @@
     "valid": true
   },
   {
+    "text": "கோப்பு 10 எம்பி அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "கோப்பு 5 MB அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பு {index} நீக்கு",
     "valid": true
   },
   {
@@ -59968,7 +60236,15 @@
     "valid": true
   },
   {
+    "text": "கோப்பு காலியாக உள்ளது",
+    "valid": true
+  },
+  {
     "text": "கோப்பு கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "கோப்பு சரிபார்ப்பு தோல்வியடைந்தது — மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
   {
@@ -60017,6 +60293,10 @@
   },
   {
     "text": "கோரிக்கை சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கை பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -60077,6 +60357,10 @@
   },
   {
     "text": "கோரிக்கையைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையைச் சேமி",
     "valid": true
   },
   {
@@ -63916,7 +64200,23 @@
     "valid": true
   },
   {
+    "text": "நகலைத் திற",
+    "valid": true
+  },
+  {
+    "text": "நகல் {index} திற",
+    "valid": true
+  },
+  {
     "text": "நகல் அல்லது ஒட்டுதல்",
+    "valid": true
+  },
+  {
+    "text": "நகல் திறக்கப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "நகல் பதிவேற்றப்படுகிறது…",
     "valid": true
   },
   {
@@ -68896,6 +69196,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் மாற்றக் கோரிக்கையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் மாற்றங்கள்",
     "valid": true
   },
@@ -69441,6 +69745,10 @@
   },
   {
     "text": "மாற்ற வரலாற்றை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "மாற்றக் கோரிக்கையைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -72488,6 +72796,14 @@
     "valid": true
   },
   {
+    "text": "விசா நகலைப் பதிவேற்று",
+    "valid": true
+  },
+  {
+    "text": "விசா நகல் பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "விசா பதிவுகள்",
     "valid": true
   },
@@ -73288,6 +73604,18 @@
     "valid": true
   },
   {
+    "text": "வெளி நிறுவனத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வெளி நிறுவனம்",
+    "valid": true
+  },
+  {
+    "text": "வெளி மதிப்பெண்கள்",
+    "valid": true
+  },
+  {
     "text": "வெளி மதிப்பெண்கள்: {external} · வழங்கப்பட்ட மதிப்பெண்கள்: {granted}",
     "valid": true
   },
@@ -73337,6 +73665,14 @@
   },
   {
     "text": "வெளித் தேர்வாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "வெளிப் பாடத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வெளிப் பாடம்",
     "valid": true
   },
   {

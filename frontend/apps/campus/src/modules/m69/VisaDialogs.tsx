@@ -23,6 +23,7 @@ import {
   type VisaField,
 } from "./actionError";
 import { DialogFooter } from "./DialogFooter";
+import { ScanControls } from "./ScanControls";
 import { VisaGrantDialog } from "./VisaGrantDialog";
 
 /** Online-only Add visa record dialog (`m69.international.manage`, last 4 digits only). */
@@ -212,7 +213,8 @@ export function VisaStatusActions({
   const canManage = useM69Permission("m69.international.manage");
   const updateVisa = useUpdateVisaRecord();
   const [error, setError] = useState<MessageKey | null>(null);
-  if (!canManage || visa.status === "refused" || visa.status === "expired") return null;
+  if (!canManage) return null;
+  const canAdvance = visa.status !== "refused" && visa.status !== "expired";
 
   async function moveTo(status: "applied" | "refused" | "expired") {
     if (!online) return setError("m69.action.offline");
@@ -229,53 +231,55 @@ export function VisaStatusActions({
 
   return (
     <div className="space-y-1 pt-1">
-      <div className="flex flex-wrap items-center gap-2">
-        {visa.status === "planned" && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            disabled={!online || updateVisa.isPending}
-            onClick={() => void moveTo("applied")}
-          >
-            {t("m69.visa.markApplied")}
-          </Button>
-        )}
-        {visa.status === "applied" && (
-          <>
-            <VisaGrantDialog visa={visa} disabled={updateVisa.isPending} onNotice={onNotice} />
+      {canAdvance && (
+        <div className="flex flex-wrap items-center gap-2">
+          {visa.status === "planned" && (
             <Button
               type="button"
-              variant="danger"
+              variant="secondary"
               size="sm"
               className="min-h-11"
               disabled={!online || updateVisa.isPending}
-              onClick={() => void moveTo("refused")}
+              onClick={() => void moveTo("applied")}
             >
-              {t("m69.visa.markRefused")}
+              {t("m69.visa.markApplied")}
             </Button>
-          </>
-        )}
-        {visa.status === "granted" && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            disabled={!online || updateVisa.isPending}
-            onClick={() => void moveTo("expired")}
-          >
-            {t("m69.visa.markExpired")}
-          </Button>
-        )}
-      </div>
-      {!online && <p className="text-body-sm text-text-secondary">{t("m69.action.offline")}</p>}
+          )}
+          {visa.status === "applied" && (
+            <>
+              <VisaGrantDialog visa={visa} disabled={updateVisa.isPending} onNotice={onNotice} />
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                className="min-h-11"
+                disabled={!online || updateVisa.isPending}
+                onClick={() => void moveTo("refused")}
+              >
+                {t("m69.visa.markRefused")}
+              </Button>
+            </>
+          )}
+          {visa.status === "granted" && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="min-h-11"
+              disabled={!online || updateVisa.isPending}
+              onClick={() => void moveTo("expired")}
+            >
+              {t("m69.visa.markExpired")}
+            </Button>
+          )}
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-body-sm text-danger-text">
           {t(error)}
         </p>
       )}
+      <ScanControls kind="visa" visa={visa} onNotice={onNotice} />
     </div>
   );
 }

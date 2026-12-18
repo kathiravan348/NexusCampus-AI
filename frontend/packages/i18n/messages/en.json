@@ -33019,6 +33019,134 @@
     "message": "Learner",
     "description": "Fallback label in international profile and exchange learner pickers when a person's name is not loaded"
   },
+  "m69.scan.uploadPassport": {
+    "message": "Upload passport scan",
+    "description": "File input label to upload a passport scan on an international learner profile."
+  },
+  "m69.scan.uploadVisa": {
+    "message": "Upload visa scan",
+    "description": "File input label to upload a visa scan on a visa record."
+  },
+  "m69.scan.hint": {
+    "message": "PDF, JPEG or PNG up to 10 MB",
+    "description": "Helper text under M69 file upload controls showing allowed formats and maximum size."
+  },
+  "m69.scan.passportCount": {
+    "message": "{count, plural, one {# passport scan} other {# passport scans}}",
+    "description": "Shows how many passport scans are attached to an international learner profile."
+  },
+  "m69.scan.open": {
+    "message": "Open scan",
+    "description": "Button label to open a single stored passport or visa scan in a new tab."
+  },
+  "m69.scan.openNumber": {
+    "message": "Open scan {index}",
+    "description": "Button label to open a numbered stored passport or visa scan when more than one is attached."
+  },
+  "m69.scan.uploading": {
+    "message": "Uploading scan…",
+    "description": "Status message shown while a passport or visa scan is uploading."
+  },
+  "m69.scan.opening": {
+    "message": "Opening scan…",
+    "description": "Status message shown while requesting a short-lived link to open a scan."
+  },
+  "m69.scan.passportSaved": {
+    "message": "Passport scan uploaded",
+    "description": "Fixed live-region notice after uploading and attaching a passport scan."
+  },
+  "m69.scan.visaSaved": {
+    "message": "Visa scan uploaded",
+    "description": "Fixed live-region notice after uploading and attaching a visa scan."
+  },
+  "m69.scan.unsupportedType": {
+    "message": "Choose a PDF, JPEG or PNG file",
+    "description": "Validation error when a selected file is not a PDF, JPEG or PNG."
+  },
+  "m69.scan.empty": {
+    "message": "File is empty",
+    "description": "Validation error when a selected file has zero bytes."
+  },
+  "m69.scan.tooLarge": {
+    "message": "File must be 10 MB or smaller",
+    "description": "Validation error when a selected file exceeds 10 MB."
+  },
+  "m69.scan.limitReached": {
+    "message": "Maximum number of scans already attached",
+    "description": "Notice shown when a profile or visa record already has the maximum allowed scans."
+  },
+  "m69.scan.checkFailed": {
+    "message": "File check failed — try again",
+    "description": "Error shown when file upload verification fails on the server."
+  },
+  "m69.scan.linkExpired": {
+    "message": "Link expired — try again",
+    "description": "Error shown when a signed upload form or short-lived scan link has expired (403)."
+  },
+  "m69.transfer.request": {
+    "message": "Record transfer request",
+    "description": "Button label in the Credit transfers tab to open the record credit transfer request dialog."
+  },
+  "m69.transfer.requestTitle": {
+    "message": "Record credit transfer request",
+    "description": "Modal heading for recording a new credit transfer request."
+  },
+  "m69.transfer.submitRequest": {
+    "message": "Save request",
+    "description": "Submit button label in the Record credit transfer request dialog."
+  },
+  "m69.transfer.requestedNotice": {
+    "message": "Request recorded",
+    "description": "Fixed live-region notice after recording a credit transfer request."
+  },
+  "m69.transfer.form.externalInstitution": {
+    "message": "External institution",
+    "description": "Field label for the external institution name in the credit transfer request dialog."
+  },
+  "m69.transfer.form.externalInstitutionRequired": {
+    "message": "Enter the external institution",
+    "description": "Validation error when the external institution name is empty or too long."
+  },
+  "m69.transfer.form.externalCourse": {
+    "message": "External course",
+    "description": "Field label for the external course title in the credit transfer request dialog."
+  },
+  "m69.transfer.form.externalCourseRequired": {
+    "message": "Enter the external course",
+    "description": "Validation error when the external course title is empty or too long."
+  },
+  "m69.transfer.form.externalCredits": {
+    "message": "External credits",
+    "description": "Field label for the external course credits in the credit transfer request dialog."
+  },
+  "m69.transfer.form.externalCreditsInvalid": {
+    "message": "Enter credits between 0 and 60 in steps of 0.5",
+    "description": "Validation error when external credits is outside 0 to 60 or not in 0.5 steps."
+  },
+  "m69.transfer.form.evidence": {
+    "message": "Evidence files",
+    "description": "File input label for uploading one or more credit transfer evidence files."
+  },
+  "m69.transfer.form.evidenceRequired": {
+    "message": "Attach at least one evidence file",
+    "description": "Validation error when submitting a credit transfer request without evidence files."
+  },
+  "m69.transfer.form.evidenceMax": {
+    "message": "Attach up to 5 evidence files",
+    "description": "Validation error when more than 5 evidence files are selected for a credit transfer request."
+  },
+  "m69.transfer.form.evidenceUploading": {
+    "message": "Uploading evidence…",
+    "description": "Status message shown while credit transfer evidence files are uploading."
+  },
+  "m69.transfer.form.evidenceAttached": {
+    "message": "{count, plural, one {# evidence file attached} other {# evidence files attached}}",
+    "description": "Shows the number of uploaded evidence files attached to a credit transfer request draft."
+  },
+  "m69.transfer.form.removeEvidence": {
+    "message": "Remove file {index}",
+    "description": "Button label to remove an attached evidence file by index before submitting a credit transfer request."
+  },
   "m70.permission.alumniRead": {
     "message": "View alumni",
     "description": "Permission description: View alumni records and events."

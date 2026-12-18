@@ -22,6 +22,7 @@ import {
   useM69Permission,
 } from "./actionError";
 import { DialogFooter } from "./DialogFooter";
+import { ScanControls } from "./ScanControls";
 
 type ProfileField =
   | "learnerId"
@@ -90,33 +91,36 @@ export function ProfileDialog({
 
   const isEdit = profile !== undefined;
   return (
-    <Modal
-      open={open}
-      onOpenChange={setOpen}
-      trigger={
-        <Button
-          type="button"
-          variant={isEdit ? "secondary" : "primary"}
-          size="sm"
-          className="min-h-11"
-          disabled={!online}
-        >
-          {t(isEdit ? "m69.action.edit" : "m69.profile.add")}
-        </Button>
-      }
-      title={t(isEdit ? "m69.profile.editTitle" : "m69.profile.addTitle")}
-    >
-      {open && (
-        <ProfileForm
-          profile={profile}
-          onClose={() => setOpen(false)}
-          onSaved={() => {
-            setOpen(false);
-            onNotice("m69.profile.saved");
-          }}
-        />
-      )}
-    </Modal>
+    <>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        trigger={
+          <Button
+            type="button"
+            variant={isEdit ? "secondary" : "primary"}
+            size="sm"
+            className="min-h-11"
+            disabled={!online}
+          >
+            {t(isEdit ? "m69.action.edit" : "m69.profile.add")}
+          </Button>
+        }
+        title={t(isEdit ? "m69.profile.editTitle" : "m69.profile.addTitle")}
+      >
+        {open && (
+          <ProfileForm
+            profile={profile}
+            onClose={() => setOpen(false)}
+            onSaved={() => {
+              setOpen(false);
+              onNotice("m69.profile.saved");
+            }}
+          />
+        )}
+      </Modal>
+      {isEdit && <ScanControls kind="passport" profile={profile} onNotice={onNotice} />}
+    </>
   );
 }
 
