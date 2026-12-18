@@ -16,6 +16,8 @@ import {
 } from "./fixtures/hostel-2";
 import { SHOP_PRODUCTS, SHOP_VARIANTS } from "./fixtures/shop";
 import { RESTOCK_SUGGESTIONS, SHOP_ORDERS, SHOP_SALES } from "./fixtures/shop-2";
+import { MATCH_CONTRIBUTIONS, SPORT_FIXTURES, SPORT_TEAMS } from "./fixtures/sports";
+import { FITNESS_RECORDS, TRAINING_ATTENDANCE, TRAINING_SESSIONS } from "./fixtures/sports-2";
 import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
@@ -401,6 +403,12 @@ function createDb() {
     houses: clone(HOUSES),
     housePoints: clone(HOUSE_POINTS),
     eventPlanDrafts: clone(EVENT_PLAN_DRAFTS),
+    sportTeams: clone(SPORT_TEAMS),
+    sportFixtures: clone(SPORT_FIXTURES),
+    matchContributions: clone(MATCH_CONTRIBUTIONS),
+    trainingSessions: clone(TRAINING_SESSIONS),
+    trainingAttendance: clone(TRAINING_ATTENDANCE),
+    fitnessRecords: clone(FITNESS_RECORDS),
   };
 }
 
