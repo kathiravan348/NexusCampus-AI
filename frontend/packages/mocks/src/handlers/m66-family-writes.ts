@@ -1,4 +1,4 @@
-﻿import {
+import {
   TripConsentInputSchema,
   TripConsentSchema,
   TripPaymentInputSchema,
