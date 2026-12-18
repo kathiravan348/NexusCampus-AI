@@ -116,7 +116,7 @@
 | NEX-596 | M69 writes (mocks + services): international profiles and visas (last 4; file uploads NEX-598, D205), exchange agreements and enrolments, credit transfer decisions, AI checklist decisions (a person decides, D192 rule 7); audited (D197) | B | done | Codex | 563 |
 | NEX-597 | M69 write controls in the International & mobility screens (online only, L1), i18n, guides (D197) | C | draft | — | 596, 532 |
 | NEX-598 | M69 files (mocks + services): passport and visa scans, credit transfer requests with evidence, signed upload / open links (D126, D205; as NEX-580) | B | planned | → Codex | 596 |
-| NEX-599 | M66 files (mocks + services): paper consent scans, signed upload / open links (D126, D206; as NEX-580) | B | planned | → Codex | 590 |
+| NEX-599 | M66 files (mocks + services): paper consent scans, signed upload / open links (D126, D206; as NEX-580) | B | done | Codex | 590 |
 | NEX-600 | M67 files (mocks + services): learner résumé uploads and offer letters, signed upload / open links (D126, D206; as NEX-580) | B | draft | — | 592 |
 | NEX-601 | M66 paper-scan consent control (upload + record), i18n, guides (D206) | C | draft | — | 599, 591 |
 | NEX-602 | M67 apply with a résumé and offer letter controls, i18n, guides (D206) | C | draft | — | 600, 593 |

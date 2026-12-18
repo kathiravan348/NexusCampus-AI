@@ -92,3 +92,4 @@ export function useTripAiDrafts(filters: TripAiDraftFilters = {}) {
     (c, signal) => c.get("/trip-ai-drafts", TripAiDraftPage, { ...all, ...filters }, { signal }),
   );
 }
+export * from "./m66-files";

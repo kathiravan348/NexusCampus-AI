@@ -3,6 +3,9 @@ import {
   RiskAssessmentSchema,
   TripAiDraftSchema,
   TripConsentSchema,
+  TripConsentFileSchema,
+  TripConsentFileUploadRequestSchema,
+  TripConsentFileUploadSchema,
   TripPaymentSchema,
   TripRollCallSchema,
   TripSchema,
@@ -253,4 +256,45 @@ it("validates strict input contracts", async () => {
       deviceId: null,
     }).success,
   ).toBe(false);
+});
+
+it("validates consent upload metadata without exposing storage details", () => {
+  const body = {
+    tripId: trip.id,
+    learnerId: consent.learnerId,
+    contentType: "application/pdf",
+    sizeBytes: 1024,
+    sha256: "a".repeat(64),
+  };
+  expect(TripConsentFileUploadRequestSchema.parse(body)).toEqual(body);
+  for (const extra of [
+    { name: "private.pdf" },
+    { contentType: "image/webp" },
+    { sizeBytes: 0 },
+    { sizeBytes: 10 * 1024 * 1024 + 1 },
+    { sha256: "A".repeat(64) },
+  ]) {
+    expect(TripConsentFileUploadRequestSchema.safeParse({ ...body, ...extra }).success).toBe(false);
+  }
+  const row = {
+    tripId: body.tripId,
+    learnerId: body.learnerId,
+    contentType: body.contentType,
+    sizeBytes: body.sizeBytes,
+    id: "file-1",
+    tenantId: trip.tenantId,
+    uploadedByStaffProfileId: trip.leaderStaffProfileId,
+    completedAt: trip.createdAt,
+  };
+  expect(TripConsentFileSchema.parse(row)).toEqual(row);
+  expect(TripConsentFileSchema.safeParse({ ...row, storageKey: "t/secret" }).success).toBe(false);
+  const upload = {
+    fileId: row.id,
+    upload: {
+      url: "https://storage.invalid/m66/uploads/token",
+      fields: { "Content-Type": body.contentType },
+      expiresAt: trip.createdAt,
+    },
+  };
+  expect(TripConsentFileUploadSchema.parse(upload)).toEqual(upload);
 });

@@ -10,6 +10,7 @@ import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { scopedTrip, staffedTripIds } from "./m66";
+import { checkTripConsentFile, m66FileHandlers } from "./m66-files";
 import { currentVersion, FAMILY, MANAGE, RECORD, writeM66, type Context } from "./m66-writes";
 import { create, input, tenantRow } from "./m53-writes";
 import { found } from "./route";
@@ -50,6 +51,7 @@ function consent(ctx: Context) {
   if (!["open_for_consent", "confirmed"].includes(trip.status)) throw new ApiFailure("conflict");
   const guardianPersonId = body.guardianPersonId ?? ctx.viewer.personId;
   if (!linked(ctx, body.learnerId, guardianPersonId)) throw new ApiFailure("not_found");
+  if (paper) checkTripConsentFile(ctx.tenantId, trip.id, body.learnerId, body.paperFileId);
   const latest = mockDb.tripConsents
     .filter(
       (c) =>
@@ -167,4 +169,5 @@ export const m66FamilyWriteHandlers = [
   writeM66("post", "/trip-consents", FAMILY, consent),
   writeM66("post", "/trip-payments", FAMILY, pay),
   writeM66("post", "/trip-roll-calls", RECORD, roll),
+  ...m66FileHandlers,
 ];
