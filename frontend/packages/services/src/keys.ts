@@ -768,6 +768,17 @@ export const queryKeys = {
     allocationSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m53", "allocation-suggestions", filters),
   },
+  m65: {
+    sportTeams: (s: KeyScope, filters: unknown) => scoped(s, "m65", "sport-teams", filters),
+    sportFixtures: (s: KeyScope, filters: unknown) => scoped(s, "m65", "sport-fixtures", filters),
+    matchContributions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m65", "match-contributions", filters),
+    trainingSessions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m65", "training-sessions", filters),
+    trainingAttendance: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m65", "training-attendance", filters),
+    fitnessRecords: (s: KeyScope, filters: unknown) => scoped(s, "m65", "fitness-records", filters),
+  },
   m64: {
     campusEvents: (s: KeyScope, filters: unknown) => scoped(s, "m64", "campus-events", filters),
     clubs: (s: KeyScope, filters: unknown) => scoped(s, "m64", "clubs", filters),
