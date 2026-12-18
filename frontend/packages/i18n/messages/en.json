@@ -27739,6 +27739,370 @@
     "message": "Manage donations",
     "description": "Permission description: Record donations, campaigns and funds."
   },
+  "m70.nav.title": {
+    "message": "Alumni & fundraising",
+    "description": "Navigation and page title for the M70 Alumni & fundraising module."
+  },
+  "m70.nav.summary": {
+    "message": "Alumni directory, events, funds, campaigns, donations and AI outreach.",
+    "description": "Short summary on the home tile for M70 Alumni & fundraising."
+  },
+  "m70.page.intro": {
+    "message": "View alumni records, events, endowment funds, campaigns, donations and AI outreach suggestions.",
+    "description": "Introductory line under the M70 page heading."
+  },
+  "m70.page.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown on the M70 screen when offline (L1 online-only module)."
+  },
+  "m70.tab.alumni": {
+    "message": "Alumni",
+    "description": "Tab label for the alumni directory in M70."
+  },
+  "m70.tab.events": {
+    "message": "Events",
+    "description": "Tab label for alumni events in M70."
+  },
+  "m70.tab.fundraising": {
+    "message": "Fundraising",
+    "description": "Tab label for endowment funds and campaigns in M70."
+  },
+  "m70.tab.donations": {
+    "message": "Donations",
+    "description": "Tab label for donor gift records in M70 (donation office only)."
+  },
+  "m70.tab.aiOutreach": {
+    "message": "AI outreach",
+    "description": "Tab label for AI donor segments and appeal drafts in M70."
+  },
+  "m70.common.none": {
+    "message": "—",
+    "description": "Em dash placeholder when an optional M70 field has no value."
+  },
+  "m70.filter.status": {
+    "message": "Status",
+    "description": "Filter label for status in M70 lists."
+  },
+  "m70.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in M70 status filters."
+  },
+  "m70.filter.graduationYear": {
+    "message": "Graduation year",
+    "description": "Filter label for graduation year in the M70 alumni list."
+  },
+  "m70.filter.allYears": {
+    "message": "All years",
+    "description": "Default option in the M70 graduation-year filter."
+  },
+  "m70.filter.mode": {
+    "message": "Mode",
+    "description": "Filter label for event mode in the M70 alumni events list."
+  },
+  "m70.filter.allModes": {
+    "message": "All modes",
+    "description": "Default option in the M70 event mode filter."
+  },
+  "m70.filter.campaign": {
+    "message": "Campaign",
+    "description": "Filter label for campaign in the M70 donations list."
+  },
+  "m70.filter.allCampaigns": {
+    "message": "All campaigns",
+    "description": "Default option in the M70 campaign filter."
+  },
+  "m70.filter.method": {
+    "message": "Method",
+    "description": "Filter label for payment method in the M70 donations list."
+  },
+  "m70.filter.allMethods": {
+    "message": "All methods",
+    "description": "Default option in the M70 donation method filter."
+  },
+  "m70.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for review decision in the M70 donor segments list."
+  },
+  "m70.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option in the M70 decision filter."
+  },
+  "m70.alumnus.empty": {
+    "message": "No alumni match the selected filters.",
+    "description": "Empty state when no alumni match the M70 filters."
+  },
+  "m70.alumnus.status.active": {
+    "message": "Active",
+    "description": "Status badge for an active alumnus."
+  },
+  "m70.alumnus.status.unsubscribed": {
+    "message": "Unsubscribed",
+    "description": "Status badge for an alumnus who unsubscribed from communications."
+  },
+  "m70.alumnus.status.deceased": {
+    "message": "Deceased",
+    "description": "Status badge for a deceased alumnus."
+  },
+  "m70.alumnus.consent.agreed": {
+    "message": "Agreed to contact",
+    "description": "Consent badge when an alumnus has agreed to be contacted."
+  },
+  "m70.alumnus.consent.noContact": {
+    "message": "No contact",
+    "description": "Consent badge when an alumnus has not consented to be contacted."
+  },
+  "m70.alumnus.graduationYear": {
+    "message": "Class of {year}",
+    "description": "Graduation year label on an alumnus row."
+  },
+  "m70.alumnus.programme": {
+    "message": "Programme: {programme}",
+    "description": "Programme name label on an alumnus row."
+  },
+  "m70.alumnus.location": {
+    "message": "Location: {location}",
+    "description": "City and country label on an alumnus row."
+  },
+  "m70.alumnus.locationCityCountry": {
+    "message": "{city}, {country}",
+    "description": "Combined city and country name on an alumnus row."
+  },
+  "m70.alumnus.employer": {
+    "message": "Employer: {employer}",
+    "description": "Employer label on an alumnus row."
+  },
+  "m70.alumnus.email": {
+    "message": "Email: ",
+    "description": "Prefix label before an alumnus email address or dash."
+  },
+  "m70.alumnus.phone": {
+    "message": "Phone: ",
+    "description": "Prefix label before an alumnus phone number or dash."
+  },
+  "m70.event.empty": {
+    "message": "No alumni events match the selected filters.",
+    "description": "Empty state when no alumni events match the M70 filters."
+  },
+  "m70.event.status.draft": {
+    "message": "Draft",
+    "description": "Status badge for a draft alumni event."
+  },
+  "m70.event.status.published": {
+    "message": "Published",
+    "description": "Status badge for a published alumni event."
+  },
+  "m70.event.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Status badge for a cancelled alumni event."
+  },
+  "m70.event.status.completed": {
+    "message": "Completed",
+    "description": "Status badge for a completed alumni event."
+  },
+  "m70.event.mode.inPerson": {
+    "message": "In person",
+    "description": "Mode badge for an in-person alumni event."
+  },
+  "m70.event.mode.online": {
+    "message": "Online",
+    "description": "Mode badge for an online alumni event."
+  },
+  "m70.event.mode.hybrid": {
+    "message": "Hybrid",
+    "description": "Mode badge for a hybrid alumni event."
+  },
+  "m70.event.when": {
+    "message": "{starts} – {ends}",
+    "description": "Start and end date-time range for an alumni event."
+  },
+  "m70.event.venue": {
+    "message": "Venue: {venue}",
+    "description": "Venue label on an alumni event row."
+  },
+  "m70.event.venueOnline": {
+    "message": "Online",
+    "description": "Venue fallback shown for an online-only alumni event."
+  },
+  "m70.event.capacity": {
+    "message": "Capacity: {count}",
+    "description": "Capacity label on an alumni event row."
+  },
+  "m70.event.noLimit": {
+    "message": "No limit",
+    "description": "Capacity label when an alumni event has no attendee limit."
+  },
+  "m70.fundraising.fundsHeading": {
+    "message": "Endowment funds",
+    "description": "Section heading for endowment funds on the M70 Fundraising tab."
+  },
+  "m70.fundraising.fundsEmpty": {
+    "message": "No endowment funds recorded.",
+    "description": "Empty state when no endowment funds exist."
+  },
+  "m70.fundraising.restricted": {
+    "message": "Restricted",
+    "description": "Badge indicating an endowment fund may be spent only on its stated purpose."
+  },
+  "m70.fundraising.corpus": {
+    "message": "Corpus: {amount}",
+    "description": "Formatted corpus amount on an endowment fund row."
+  },
+  "m70.fundraising.campaignsHeading": {
+    "message": "Campaigns",
+    "description": "Section heading for fundraising campaigns on the M70 Fundraising tab."
+  },
+  "m70.fundraising.campaignsEmpty": {
+    "message": "No campaigns match the selected status.",
+    "description": "Empty state when no fundraising campaigns match the selected status filter."
+  },
+  "m70.fundraising.fund": {
+    "message": "Fund: {fund}",
+    "description": "Linked endowment fund label on a campaign row."
+  },
+  "m70.fundraising.generalFund": {
+    "message": "General",
+    "description": "Fund label when a campaign is not tied to a specific endowment fund."
+  },
+  "m70.fundraising.goal": {
+    "message": "Goal: {amount}",
+    "description": "Formatted fundraising goal amount on a campaign row."
+  },
+  "m70.fundraising.dates": {
+    "message": "{starts} – {ends}",
+    "description": "Start and end calendar dates for a fundraising campaign."
+  },
+  "m70.campaign.status.draft": {
+    "message": "Draft",
+    "description": "Status badge for a draft fundraising campaign."
+  },
+  "m70.campaign.status.live": {
+    "message": "Live",
+    "description": "Status badge for a live fundraising campaign."
+  },
+  "m70.campaign.status.closed": {
+    "message": "Closed",
+    "description": "Status badge for a closed fundraising campaign."
+  },
+  "m70.donation.empty": {
+    "message": "No donations match the selected filters.",
+    "description": "Empty state when no donations match the M70 filters."
+  },
+  "m70.donation.anonymous": {
+    "message": "Anonymous",
+    "description": "Badge indicating the donor asked to remain anonymous in public recognition."
+  },
+  "m70.donation.method.online": {
+    "message": "Online",
+    "description": "Payment method badge for an online donation."
+  },
+  "m70.donation.method.bankTransfer": {
+    "message": "Bank transfer",
+    "description": "Payment method badge for a bank transfer donation."
+  },
+  "m70.donation.method.cheque": {
+    "message": "Cheque",
+    "description": "Payment method badge for a cheque donation."
+  },
+  "m70.donation.method.cash": {
+    "message": "Cash",
+    "description": "Payment method badge for a cash donation."
+  },
+  "m70.donation.designationBoth": {
+    "message": "{campaign} · {fund}",
+    "description": "Combined campaign title and endowment fund name on a donation row."
+  },
+  "m70.donation.receivedOn": {
+    "message": "Received {date}",
+    "description": "Received date label on a donation row."
+  },
+  "m70.donation.receipt": {
+    "message": "Receipt {number}",
+    "description": "Receipt number label on a donation row."
+  },
+  "m70.donation.receiptPending": {
+    "message": "Receipt pending",
+    "description": "Label when a donation receipt has not yet been issued."
+  },
+  "m70.donation.refundedOn": {
+    "message": "Refunded {date}",
+    "description": "Badge showing the date a donation was refunded."
+  },
+  "m70.ai.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure badge shown on every AI donor segment and appeal draft."
+  },
+  "m70.ai.segmentsHeading": {
+    "message": "Donor segments",
+    "description": "Section heading for AI donor segments on the M70 AI outreach tab."
+  },
+  "m70.ai.segmentsEmpty": {
+    "message": "No donor segments match the selected decision.",
+    "description": "Empty state when no AI donor segments match the decision filter."
+  },
+  "m70.ai.segmentCount": {
+    "message": "{count} alumni",
+    "description": "Count of consenting alumni in an AI donor segment (no member list)."
+  },
+  "m70.ai.segmentDecision.pending": {
+    "message": "Pending",
+    "description": "Decision badge for a pending AI donor segment."
+  },
+  "m70.ai.segmentDecision.accepted": {
+    "message": "Accepted",
+    "description": "Decision badge for an accepted AI donor segment."
+  },
+  "m70.ai.segmentDecision.dismissed": {
+    "message": "Dismissed",
+    "description": "Decision badge for a dismissed AI donor segment."
+  },
+  "m70.ai.draftsHeading": {
+    "message": "Appeal drafts",
+    "description": "Section heading for AI appeal drafts on the M70 AI outreach tab."
+  },
+  "m70.ai.draftsEmpty": {
+    "message": "No appeal drafts available.",
+    "description": "Empty state when no AI appeal drafts exist."
+  },
+  "m70.ai.draftDecision.pending": {
+    "message": "Pending",
+    "description": "Decision badge for a pending AI appeal draft."
+  },
+  "m70.ai.draftDecision.accepted": {
+    "message": "Accepted",
+    "description": "Decision badge for an accepted AI appeal draft."
+  },
+  "m70.ai.draftDecision.edited": {
+    "message": "Edited",
+    "description": "Decision badge for an edited AI appeal draft."
+  },
+  "m70.ai.draftDecision.rejected": {
+    "message": "Rejected",
+    "description": "Decision badge for a rejected AI appeal draft."
+  },
+  "m70.ai.language": {
+    "message": "Language: {language}",
+    "description": "Language label on an AI appeal draft row."
+  },
+  "m70.ai.showDraft": {
+    "message": "Show draft",
+    "description": "Disclosure button label to reveal an AI appeal draft body."
+  },
+  "m70.ai.hideDraft": {
+    "message": "Hide draft",
+    "description": "Disclosure button label to hide an AI appeal draft body."
+  },
+  "m70.ai.reasons": {
+    "message": "Why this was suggested",
+    "description": "Heading above the list of AI reasons on a donor segment or appeal draft."
+  },
+  "m70.ai.decidedBy": {
+    "message": "Decided by {name} on {time}",
+    "description": "Attribution line showing who decided an AI suggestion and when."
+  },
+  "m70.ai.notDecided": {
+    "message": "Not decided",
+    "description": "Line shown on an AI suggestion that has not yet been decided by a person."
+  },
   "m85.permission.emergencyRead": {
     "message": "View emergencies",
     "description": "Permission description: View drills, alerts and emergency plans."

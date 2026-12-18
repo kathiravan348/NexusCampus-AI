@@ -612,6 +612,10 @@
     "valid": true
   },
   {
+    "text": "AI outreach",
+    "valid": true
+  },
+  {
     "text": "AI plan",
     "valid": true
   },
@@ -1724,6 +1728,10 @@
     "valid": true
   },
   {
+    "text": "Agreed to contact",
+    "valid": true
+  },
+  {
     "text": "Aid programmes",
     "valid": true
   },
@@ -1753,6 +1761,10 @@
   },
   {
     "text": "All blocks",
+    "valid": true
+  },
+  {
+    "text": "All campaigns",
     "valid": true
   },
   {
@@ -1809,6 +1821,10 @@
   },
   {
     "text": "All levels",
+    "valid": true
+  },
+  {
+    "text": "All methods",
     "valid": true
   },
   {
@@ -1885,6 +1901,10 @@
   },
   {
     "text": "All types",
+    "valid": true
+  },
+  {
+    "text": "All years",
     "valid": true
   },
   {
@@ -1981,6 +2001,14 @@
   },
   {
     "text": "Alumni",
+    "valid": true
+  },
+  {
+    "text": "Alumni & fundraising",
+    "valid": true
+  },
+  {
+    "text": "Alumni directory, events, funds, campaigns, donations and AI outreach.",
     "valid": true
   },
   {
@@ -2089,6 +2117,10 @@
   },
   {
     "text": "App",
+    "valid": true
+  },
+  {
+    "text": "Appeal drafts",
     "valid": true
   },
   {
@@ -3284,6 +3316,10 @@
     "valid": true
   },
   {
+    "text": "Campaigns",
+    "valid": true
+  },
+  {
     "text": "Campus",
     "valid": true
   },
@@ -4220,6 +4256,10 @@
     "valid": true
   },
   {
+    "text": "Class of {year}",
+    "valid": true
+  },
+  {
     "text": "Class sessions",
     "valid": true
   },
@@ -4809,6 +4849,10 @@
   },
   {
     "text": "Corporate social responsibility",
+    "valid": true
+  },
+  {
+    "text": "Corpus: {amount}",
     "valid": true
   },
   {
@@ -5460,6 +5504,10 @@
     "valid": true
   },
   {
+    "text": "Deceased",
+    "valid": true
+  },
+  {
     "text": "Decide",
     "valid": true
   },
@@ -5964,6 +6012,10 @@
     "valid": true
   },
   {
+    "text": "Donations",
+    "valid": true
+  },
+  {
     "text": "Done",
     "valid": true
   },
@@ -5973,6 +6025,10 @@
   },
   {
     "text": "Donor",
+    "valid": true
+  },
+  {
+    "text": "Donor segments",
     "valid": true
   },
   {
@@ -6412,6 +6468,10 @@
     "valid": true
   },
   {
+    "text": "Email: ",
+    "valid": true
+  },
+  {
     "text": "Email: {email}",
     "valid": true
   },
@@ -6465,6 +6525,10 @@
   },
   {
     "text": "Employer",
+    "valid": true
+  },
+  {
+    "text": "Employer: {employer}",
     "valid": true
   },
   {
@@ -6545,6 +6609,10 @@
   },
   {
     "text": "Ended {time}",
+    "valid": true
+  },
+  {
+    "text": "Endowment funds",
     "valid": true
   },
   {
@@ -7884,6 +7952,10 @@
     "valid": true
   },
   {
+    "text": "Fund: {fund}",
+    "valid": true
+  },
+  {
     "text": "Funded by the institution",
     "valid": true
   },
@@ -7893,6 +7965,10 @@
   },
   {
     "text": "Funding start date",
+    "valid": true
+  },
+  {
+    "text": "Fundraising",
     "valid": true
   },
   {
@@ -8016,6 +8092,10 @@
     "valid": true
   },
   {
+    "text": "Goal: {amount}",
+    "valid": true
+  },
+  {
     "text": "Goals",
     "valid": true
   },
@@ -8069,6 +8149,10 @@
   },
   {
     "text": "Graduated",
+    "valid": true
+  },
+  {
+    "text": "Graduation year",
     "valid": true
   },
   {
@@ -8313,6 +8397,10 @@
   },
   {
     "text": "Hide details",
+    "valid": true
+  },
+  {
+    "text": "Hide draft",
     "valid": true
   },
   {
@@ -9316,6 +9404,10 @@
     "valid": true
   },
   {
+    "text": "Language: {language}",
+    "valid": true
+  },
+  {
     "text": "Last 4 characters",
     "valid": true
   },
@@ -9721,6 +9813,10 @@
   },
   {
     "text": "Literacy",
+    "valid": true
+  },
+  {
+    "text": "Live",
     "valid": true
   },
   {
@@ -11212,11 +11308,23 @@
     "valid": true
   },
   {
+    "text": "No alumni events match the selected filters.",
+    "valid": true
+  },
+  {
+    "text": "No alumni match the selected filters.",
+    "valid": true
+  },
+  {
     "text": "No anomaly flags for this pay run",
     "valid": true
   },
   {
     "text": "No answers yet.",
+    "valid": true
+  },
+  {
+    "text": "No appeal drafts available.",
     "valid": true
   },
   {
@@ -11332,6 +11440,10 @@
     "valid": true
   },
   {
+    "text": "No campaigns match the selected status.",
+    "valid": true
+  },
+  {
     "text": "No campuses added yet.",
     "valid": true
   },
@@ -11397,6 +11509,10 @@
   },
   {
     "text": "No consent records match.",
+    "valid": true
+  },
+  {
+    "text": "No contact",
     "valid": true
   },
   {
@@ -11504,6 +11620,14 @@
     "valid": true
   },
   {
+    "text": "No donations match the selected filters.",
+    "valid": true
+  },
+  {
+    "text": "No donor segments match the selected decision.",
+    "valid": true
+  },
+  {
     "text": "No doubts to show.",
     "valid": true
   },
@@ -11521,6 +11645,10 @@
   },
   {
     "text": "No employer reviews to show",
+    "valid": true
+  },
+  {
+    "text": "No endowment funds recorded.",
     "valid": true
   },
   {
@@ -13732,6 +13860,10 @@
     "valid": true
   },
   {
+    "text": "Phone: ",
+    "valid": true
+  },
+  {
     "text": "Phone: {phone}",
     "valid": true
   },
@@ -14193,6 +14325,10 @@
   },
   {
     "text": "Programme unavailable",
+    "valid": true
+  },
+  {
+    "text": "Programme: {programme}",
     "valid": true
   },
   {
@@ -14716,7 +14852,15 @@
     "valid": true
   },
   {
+    "text": "Receipt pending",
+    "valid": true
+  },
+  {
     "text": "Receipt saved offline. Waiting to sync.",
+    "valid": true
+  },
+  {
+    "text": "Receipt {number}",
     "valid": true
   },
   {
@@ -15093,6 +15237,10 @@
   },
   {
     "text": "Refunded",
+    "valid": true
+  },
+  {
+    "text": "Refunded {date}",
     "valid": true
   },
   {
@@ -17029,6 +17177,10 @@
   },
   {
     "text": "Show details",
+    "valid": true
+  },
+  {
+    "text": "Show draft",
     "valid": true
   },
   {
@@ -19508,6 +19660,10 @@
     "valid": true
   },
   {
+    "text": "Unsubscribed",
+    "valid": true
+  },
+  {
     "text": "Until",
     "valid": true
   },
@@ -19860,6 +20016,10 @@
     "valid": true
   },
   {
+    "text": "Venue: {venue}",
+    "valid": true
+  },
+  {
     "text": "Verification code",
     "valid": true
   },
@@ -19941,6 +20101,10 @@
   },
   {
     "text": "View alumni",
+    "valid": true
+  },
+  {
+    "text": "View alumni records, events, endowment funds, campaigns, donations and AI outreach suggestions.",
     "valid": true
   },
   {
@@ -20613,6 +20777,10 @@
   },
   {
     "text": "Why this estimate",
+    "valid": true
+  },
+  {
+    "text": "Why this was suggested",
     "valid": true
   },
   {
@@ -21380,6 +21548,10 @@
     "valid": true
   },
   {
+    "text": "{campaign} · {fund}",
+    "valid": true
+  },
+  {
     "text": "{capacity, plural, one {# स्थान} other {# स्थानों}} में से {booked, number} बुक",
     "valid": true
   },
@@ -21397,6 +21569,10 @@
   },
   {
     "text": "{changer} द्वारा {time} को बदला गया",
+    "valid": true
+  },
+  {
+    "text": "{city}, {country}",
     "valid": true
   },
   {
@@ -22132,6 +22308,10 @@
     "valid": true
   },
   {
+    "text": "{count} alumni",
+    "valid": true
+  },
+  {
     "text": "{count} from pool",
     "valid": true
   },
@@ -22144,11 +22324,19 @@
     "valid": true
   },
   {
+    "text": "{count} पूर्व छात्र",
+    "valid": true
+  },
+  {
     "text": "{count} मिनट / सप्ताह",
     "valid": true
   },
   {
     "text": "{count} நிமிடம் / வாரம்",
+    "valid": true
+  },
+  {
+    "text": "{count} முன்னாள் மாணவர்கள்",
     "valid": true
   },
   {
@@ -23220,6 +23408,10 @@
     "valid": true
   },
   {
+    "text": "{name} என்பவரால் {time} அன்று முடிவெடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "{name} என்பவருக்கு ஒதுக்கப்பட்டது",
     "valid": true
   },
@@ -23933,6 +24125,10 @@
   },
   {
     "text": "{value}%",
+    "valid": true
+  },
+  {
+    "text": "{year} அணி",
     "valid": true
   },
   {
@@ -24809,6 +25005,10 @@
   },
   {
     "text": "अपलोड की सुविधा बाद में उपलब्ध होगी",
+    "valid": true
+  },
+  {
+    "text": "अपील मसौदे",
     "valid": true
   },
   {
@@ -27428,6 +27628,10 @@
     "valid": true
   },
   {
+    "text": "ईमेल: ",
+    "valid": true
+  },
+  {
     "text": "ईमेल: {email}",
     "valid": true
   },
@@ -27860,6 +28064,10 @@
     "valid": true
   },
   {
+    "text": "एआई संपर्क",
+    "valid": true
+  },
+  {
     "text": "एआई सुझाव",
     "valid": true
   },
@@ -27869,6 +28077,10 @@
   },
   {
     "text": "एआई सुझाव — निर्णय व्यक्ति लेता है",
+    "valid": true
+  },
+  {
+    "text": "एआई सुझाव — व्यक्ति निर्णय लेता है",
     "valid": true
   },
   {
@@ -28928,6 +29140,10 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम: {programme}",
+    "valid": true
+  },
+  {
     "text": "कार्यप्रवाह और क्रमांकन",
     "valid": true
   },
@@ -29388,6 +29604,10 @@
     "valid": true
   },
   {
+    "text": "कोई अपील मसौदा उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई अभिभावक दर्ज नहीं है।",
     "valid": true
   },
@@ -29609,6 +29829,10 @@
   },
   {
     "text": "कोई फ़ोटो, वीडियो, ऑडियो फ़ाइल या PDF चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कोई बंदोबस्ती कोष दर्ज नहीं है।",
     "valid": true
   },
   {
@@ -29869,6 +30093,10 @@
   },
   {
     "text": "कोशर",
+    "valid": true
+  },
+  {
+    "text": "कोष: {fund}",
     "valid": true
   },
   {
@@ -30692,7 +30920,27 @@
     "valid": true
   },
   {
+    "text": "चयनित निर्णय से कोई दाता समूह मेल नहीं खाता।",
+    "valid": true
+  },
+  {
+    "text": "चयनित फ़िल्टर से कोई दान मेल नहीं खाता।",
+    "valid": true
+  },
+  {
+    "text": "चयनित फ़िल्टर से कोई पूर्व छात्र कार्यक्रम मेल नहीं खाता।",
+    "valid": true
+  },
+  {
+    "text": "चयनित फ़िल्टर से कोई पूर्व छात्र मेल नहीं खाता।",
+    "valid": true
+  },
+  {
     "text": "चयनित शेष: {amount}",
+    "valid": true
+  },
+  {
+    "text": "चयनित स्थिति से कोई अभियान मेल नहीं खाता।",
     "valid": true
   },
   {
@@ -32292,7 +32540,15 @@
     "valid": true
   },
   {
+    "text": "दाता समूह",
+    "valid": true
+  },
+  {
     "text": "दादा-दादी / नाना-नानी",
+    "valid": true
+  },
+  {
+    "text": "दान",
     "valid": true
   },
   {
@@ -32405,6 +32661,10 @@
   },
   {
     "text": "दिया गया: {date}",
+    "valid": true
+  },
+  {
+    "text": "दिवंगत",
     "valid": true
   },
   {
@@ -32577,6 +32837,10 @@
   },
   {
     "text": "द्वितीयक",
+    "valid": true
+  },
+  {
+    "text": "धन संग्रह",
     "valid": true
   },
   {
@@ -32881,6 +33145,10 @@
   },
   {
     "text": "नियोक्ता",
+    "valid": true
+  },
+  {
+    "text": "नियोक्ता: {employer}",
     "valid": true
   },
   {
@@ -34480,11 +34748,23 @@
     "valid": true
   },
   {
+    "text": "पूर्व छात्र और धन संग्रह",
+    "valid": true
+  },
+  {
     "text": "पूर्व छात्र देखें",
     "valid": true
   },
   {
+    "text": "पूर्व छात्र निर्देशिका, कार्यक्रम, कोष, अभियान, दान और एआई संपर्क।",
+    "valid": true
+  },
+  {
     "text": "पूर्व छात्र प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "पूर्व छात्र रिकॉर्ड, कार्यक्रम, बंदोबस्ती कोष, अभियान, दान और एआई संपर्क सुझाव देखें।",
     "valid": true
   },
   {
@@ -35852,6 +36132,10 @@
     "valid": true
   },
   {
+    "text": "फ़ोन: ",
+    "valid": true
+  },
+  {
     "text": "फ़ोन: {phone}",
     "valid": true
   },
@@ -35941,6 +36225,10 @@
   },
   {
     "text": "बंद होने पर Assist छिप जाता है और हर स्क्रीन सामान्य रूप से काम करती है।",
+    "valid": true
+  },
+  {
+    "text": "बंदोबस्ती कोष",
     "valid": true
   },
   {
@@ -36296,6 +36584,10 @@
     "valid": true
   },
   {
+    "text": "बैच {year}",
+    "valid": true
+  },
+  {
     "text": "बैच कार्यक्रम",
     "valid": true
   },
@@ -36569,6 +36861,10 @@
   },
   {
     "text": "भाषा सेटिंग सहेजी गईं।",
+    "valid": true
+  },
+  {
+    "text": "भाषा: {language}",
     "valid": true
   },
   {
@@ -36852,7 +37148,15 @@
     "valid": true
   },
   {
+    "text": "मसौदा छिपाएँ",
+    "valid": true
+  },
+  {
     "text": "मसौदा तैयार हो रहा है",
+    "valid": true
+  },
+  {
+    "text": "मसौदा दिखाएँ",
     "valid": true
   },
   {
@@ -37341,6 +37645,10 @@
   },
   {
     "text": "मूल अंक: {marks}",
+    "valid": true
+  },
+  {
+    "text": "मूल कोष: {amount}",
     "valid": true
   },
   {
@@ -37972,6 +38280,10 @@
     "valid": true
   },
   {
+    "text": "यह सुझाव क्यों दिया गया",
+    "valid": true
+  },
+  {
     "text": "यह स्लॉट किसी मौजूदा समय-सारणी स्लॉट से टकराता है।",
     "valid": true
   },
@@ -38212,11 +38524,19 @@
     "valid": true
   },
   {
+    "text": "रसीद {number}",
+    "valid": true
+  },
+  {
     "text": "रसीद ऑफ़लाइन सहेजी गई। सिंक होने की प्रतीक्षा में।",
     "valid": true
   },
   {
     "text": "रसीद दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "रसीद लंबित",
     "valid": true
   },
   {
@@ -38533,6 +38853,10 @@
   },
   {
     "text": "लक्ष्य, सुविधाएँ, सत्र और प्रगति देखने के लिए सहायता योजना खोलें।",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य: {amount}",
     "valid": true
   },
   {
@@ -38884,6 +39208,10 @@
     "valid": true
   },
   {
+    "text": "वापस किया गया {date}",
+    "valid": true
+  },
+  {
     "text": "वापस जाएँ",
     "valid": true
   },
@@ -39109,6 +39437,10 @@
   },
   {
     "text": "विद्यालय चरण",
+    "valid": true
+  },
+  {
+    "text": "विधि",
     "valid": true
   },
   {
@@ -40348,6 +40680,14 @@
     "valid": true
   },
   {
+    "text": "संपर्क के लिए सहमत",
+    "valid": true
+  },
+  {
+    "text": "संपर्क नहीं",
+    "valid": true
+  },
+  {
     "text": "संपर्क प्राथमिकता {priority}",
     "valid": true
   },
@@ -40828,6 +41168,10 @@
     "valid": true
   },
   {
+    "text": "सदस्यता समाप्त",
+    "valid": true
+  },
+  {
     "text": "सदस्यताएँ",
     "valid": true
   },
@@ -40877,6 +41221,10 @@
   },
   {
     "text": "सभी अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "सभी अभियान",
     "valid": true
   },
   {
@@ -40988,6 +41336,10 @@
     "valid": true
   },
   {
+    "text": "सभी माध्यम",
+    "valid": true
+  },
+  {
     "text": "सभी मोड",
     "valid": true
   },
@@ -40997,6 +41349,14 @@
   },
   {
     "text": "सभी रोगी",
+    "valid": true
+  },
+  {
+    "text": "सभी वर्ष",
+    "valid": true
+  },
+  {
+    "text": "सभी विधियाँ",
     "valid": true
   },
   {
@@ -42532,6 +42892,10 @@
     "valid": true
   },
   {
+    "text": "स्थान: {venue}",
+    "valid": true
+  },
+  {
     "text": "स्थानांतरण",
     "valid": true
   },
@@ -42621,6 +42985,10 @@
   },
   {
     "text": "स्नातक के योग्य — स्नातक की पुष्टि एक व्यक्ति करता है",
+    "valid": true
+  },
+  {
+    "text": "स्नातक वर्ष",
     "valid": true
   },
   {
@@ -43228,6 +43596,10 @@
     "valid": true
   },
   {
+    "text": "அசல் நிதி: {amount}",
+    "valid": true
+  },
+  {
     "text": "அசிஸ்டிடம் கேளுங்கள்",
     "valid": true
   },
@@ -43684,7 +44056,15 @@
     "valid": true
   },
   {
+    "text": "அனைத்து ஆண்டுகளும்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து ஆதரவாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து இயக்கங்களும்",
     "valid": true
   },
   {
@@ -43765,6 +44145,10 @@
   },
   {
     "text": "அனைத்து முடிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து முறைகளும்",
     "valid": true
   },
   {
@@ -43957,6 +44341,14 @@
   },
   {
     "text": "அரை நாள்",
+    "valid": true
+  },
+  {
+    "text": "அறக்கட்டளை நிதிகள்",
+    "valid": true
+  },
+  {
+    "text": "அறக்கட்டளை நிதிகள் எதுவும் பதிவு செய்யப்படவில்லை.",
     "valid": true
   },
   {
@@ -45024,6 +45416,10 @@
     "valid": true
   },
   {
+    "text": "இடம்: {venue}",
+    "valid": true
+  },
+  {
     "text": "இடர் சிக்னலைத் தள்ளுபடி செய்",
     "valid": true
   },
@@ -45217,6 +45613,10 @@
   },
   {
     "text": "இது உண்மையான அவசரநிலையைத் தொடங்கும். இது பயிற்சி அல்ல என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இது ஏன் பரிந்துரைக்கப்பட்டது",
     "valid": true
   },
   {
@@ -46820,6 +47220,10 @@
     "valid": true
   },
   {
+    "text": "இயக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "இயக்கத் திறன்கள்",
     "valid": true
   },
@@ -47077,6 +47481,10 @@
   },
   {
     "text": "இலக்கு முன்னேற்றத்தைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "இலக்கு: {amount}",
     "valid": true
   },
   {
@@ -48464,7 +48872,15 @@
     "valid": true
   },
   {
+    "text": "ஏஐ தொடர்பு",
+    "valid": true
+  },
+  {
     "text": "ஏஐ பரிந்துரை — மனிதரே முடிவு செய்கிறார்",
+    "valid": true
+  },
+  {
+    "text": "ஏஐ பரிந்துரை — மனிதர் முடிவெடுப்பார்",
     "valid": true
   },
   {
@@ -50881,6 +51297,10 @@
   },
   {
     "text": "குழுமம்",
+    "valid": true
+  },
+  {
+    "text": "குழுவிலகியவர்",
     "valid": true
   },
   {
@@ -53636,6 +54056,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பி அளிக்கப்பட்டது {date}",
+    "valid": true
+  },
+  {
     "text": "திருப்பித் தர வேண்டிய தேதி",
     "valid": true
   },
@@ -53948,7 +54372,27 @@
     "valid": true
   },
   {
+    "text": "தேர்ந்தெடுக்கப்பட்ட நிலைக்கு பொருந்தும் இயக்கங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுக்கப்பட்ட பாட வகுப்பு இந்த நிறுவனத்திற்குச் செல்லாது.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்பட்ட முடிவுக்கு பொருந்தும் நன்கொடையாளர் பிரிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்பட்ட வடிகட்டிகளுக்கு பொருந்தும் நன்கொடைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்பட்ட வடிகட்டிகளுக்கு பொருந்தும் நிகழ்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுக்கப்பட்ட வடிகட்டிகளுக்கு பொருந்தும் முன்னாள் மாணவர்கள் இல்லை.",
     "valid": true
   },
   {
@@ -54384,6 +54828,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்பு இல்லை",
+    "valid": true
+  },
+  {
     "text": "தொடர்பு எண்",
     "valid": true
   },
@@ -54413,6 +54861,10 @@
   },
   {
     "text": "தொடர்புகொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தொடர்புக்கு சம்மதித்தார்",
     "valid": true
   },
   {
@@ -54465,6 +54917,10 @@
   },
   {
     "text": "தொலைபேசி எண்ணையோ மின்னஞ்சல் முகவரியையோ உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "தொலைபேசி: ",
     "valid": true
   },
   {
@@ -54588,6 +55044,10 @@
     "valid": true
   },
   {
+    "text": "நடப்பில்",
+    "valid": true
+  },
+  {
     "text": "நடப்பு இரவல்கள்",
     "valid": true
   },
@@ -54656,7 +55116,15 @@
     "valid": true
   },
   {
+    "text": "நன்கொடைகள்",
+    "valid": true
+  },
+  {
     "text": "நன்கொடையாளர்",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடையாளர் பிரிவுகள்",
     "valid": true
   },
   {
@@ -54876,6 +55344,10 @@
     "valid": true
   },
   {
+    "text": "நிதி திரட்டல்",
+    "valid": true
+  },
+  {
     "text": "நிதி தொடங்கும் தேதி",
     "valid": true
   },
@@ -54885,6 +55357,10 @@
   },
   {
     "text": "நிதி வழங்கல்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிதி: {fund}",
     "valid": true
   },
   {
@@ -55297,6 +55773,10 @@
   },
   {
     "text": "நிறுவனம் ரத்துசெய்கிறது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம்: {employer}",
     "valid": true
   },
   {
@@ -56105,6 +56585,10 @@
   },
   {
     "text": "பட்டத் தணிக்கை",
+    "valid": true
+  },
+  {
+    "text": "பட்டமளிப்பு ஆண்டு",
     "valid": true
   },
   {
@@ -57480,6 +57964,10 @@
     "valid": true
   },
   {
+    "text": "பாடத்திட்டம்: {programme}",
+    "valid": true
+  },
+  {
     "text": "பாடத்தைச் சேமிக்க முடியவில்லை. அனுமதியைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -58196,6 +58684,10 @@
     "valid": true
   },
   {
+    "text": "பெயர் வெளியிடாதவர்",
+    "valid": true
+  },
+  {
     "text": "பெரிய எழுத்துகள்",
     "valid": true
   },
@@ -58217,6 +58709,10 @@
   },
   {
     "text": "பெறப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பெறப்பட்டது {date}",
     "valid": true
   },
   {
@@ -58944,6 +59440,10 @@
     "valid": true
   },
   {
+    "text": "மறைந்தவர்",
+    "valid": true
+  },
+  {
     "text": "மறைமுகச் செலவு",
     "valid": true
   },
@@ -59313,6 +59813,10 @@
   },
   {
     "text": "மின்னஞ்சல் டொமைன்கள்",
+    "valid": true
+  },
+  {
+    "text": "மின்னஞ்சல்: ",
     "valid": true
   },
   {
@@ -59804,6 +60308,14 @@
     "valid": true
   },
   {
+    "text": "முன்னாள் மாணவர் பட்டியல், நிகழ்வுகள், நிதிகள், இயக்கங்கள், நன்கொடைகள் மற்றும் ஏஐ தொடர்பு.",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர் பதிவுகள், நிகழ்வுகள், அறக்கட்டளை நிதிகள், இயக்கங்கள், நன்கொடைகள் மற்றும் ஏஐ தொடர்பு பரிந்துரைகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முன்னாள் மாணவர்களை நிர்வகி",
     "valid": true
   },
@@ -59813,6 +60325,10 @@
   },
   {
     "text": "முன்னாள் மாணவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர்கள் மற்றும் நிதி திரட்டல்",
     "valid": true
   },
   {
@@ -60236,6 +60752,10 @@
     "valid": true
   },
   {
+    "text": "மொழி: {language}",
+    "valid": true
+  },
+  {
     "text": "மொழியைச் சேர்…",
     "valid": true
   },
@@ -60264,7 +60784,15 @@
     "valid": true
   },
   {
+    "text": "ரசீது {number}",
+    "valid": true
+  },
+  {
     "text": "ரசீது ஆஃப்லைனில் சேமிக்கப்பட்டது. ஒத்திசைவுக்காகக் காத்திருக்கிறது.",
+    "valid": true
+  },
+  {
+    "text": "ரசீது நிலுவையில்",
     "valid": true
   },
   {
@@ -60885,6 +61413,14 @@
   },
   {
     "text": "வரைவை உருவாக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வரைவை மறை",
+    "valid": true
+  },
+  {
+    "text": "வரைவைக் காட்டு",
     "valid": true
   },
   {
@@ -62325,6 +62861,14 @@
   },
   {
     "text": "வேகமானது",
+    "valid": true
+  },
+  {
+    "text": "வேண்டுகோள் வரைவுகள்",
+    "valid": true
+  },
+  {
+    "text": "வேண்டுகோள் வரைவுகள் எதுவும் இல்லை.",
     "valid": true
   },
   {
