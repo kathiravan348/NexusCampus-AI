@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  DailyMenuInputSchema,
+  MenuItemInputSchema,
+  MealPlanInputSchema,
+  MealPlanStatusInputSchema,
+  PreOrderInputSchema,
+  PosSaleInputSchema,
+  ForecastDecisionInputSchema,
   DailyMenuSchema,
   DemandForecastSchema,
   MealPlanSchema,
@@ -174,4 +181,67 @@ describe("canteen contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("validates strict inputs and preserves stored invariants", () => {
+  const menu = {
+    campusId: lunch.campusId,
+    date: lunch.date,
+    service: lunch.service,
+    itemIds: lunch.itemIds,
+  };
+  expect(DailyMenuInputSchema.safeParse(menu).success).toBe(true);
+  expect(DailyMenuInputSchema.safeParse(lunch).success).toBe(false);
+  const item = {
+    name: pasta.name,
+    category: pasta.category,
+    price: pasta.price,
+    currency: pasta.currency,
+    allergenTags: pasta.allergenTags,
+    dietTags: pasta.dietTags,
+    active: pasta.active,
+  };
+  expect(MenuItemInputSchema.safeParse(item).success).toBe(true);
+  expect(MenuItemInputSchema.safeParse(pasta).success).toBe(false);
+  const meal = {
+    learnerId: plan.learnerId,
+    name: plan.name,
+    services: plan.services,
+    startsOn: plan.startsOn,
+    endsOn: plan.endsOn,
+    price: plan.price,
+    currency: plan.currency,
+  };
+  expect(MealPlanInputSchema.safeParse(meal).success).toBe(true);
+  expect(MealPlanInputSchema.safeParse({ ...meal, endsOn: "2020-01-01" }).success).toBe(false);
+  expect(MealPlanStatusInputSchema.safeParse({ status: "paused" }).success).toBe(true);
+  expect(
+    PreOrderInputSchema.safeParse({
+      learnerId: placed.learnerId,
+      dailyMenuId: placed.dailyMenuId,
+      itemIds: placed.itemIds,
+    }).success,
+  ).toBe(true);
+  const sale = {
+    campusId: walletSale.campusId,
+    buyerKind: walletSale.buyerKind,
+    buyerRefId: walletSale.buyerRefId,
+    lines: walletSale.lines,
+    total: walletSale.total,
+    currency: walletSale.currency,
+    payment: walletSale.payment,
+    at: walletSale.at,
+    clientId: walletSale.clientId,
+    deviceId: "device",
+    overrideReason: null,
+  };
+  expect(PosSaleInputSchema.safeParse(sale).success).toBe(true);
+  expect(PosSaleInputSchema.safeParse({ ...sale, total: -1 }).success).toBe(false);
+  expect(PosSaleInputSchema.safeParse({ ...sale, deviceId: null }).success).toBe(false);
+  expect(
+    ForecastDecisionInputSchema.safeParse({ decision: "edited", lines: forecast.lines }).success,
+  ).toBe(true);
+  expect(
+    ForecastDecisionInputSchema.safeParse({ decision: "accepted", lines: forecast.lines }).success,
+  ).toBe(false);
 });

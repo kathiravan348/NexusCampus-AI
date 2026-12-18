@@ -147,6 +147,7 @@ export * from "./modules/m56-writes";
 export * from "./modules/m52";
 export * from "./modules/m53";
 export * from "./modules/m54";
+export * from "./modules/m54-writes";
 export * from "./modules/m55";
 export * from "./modules/m64";
 export * from "./modules/m65";
