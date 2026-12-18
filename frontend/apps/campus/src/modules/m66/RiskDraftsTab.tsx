@@ -13,7 +13,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { HazardList } from "./RiskAssessments";
-import { RiskDraftDecisionActions } from "./RiskDialogs";
+import { RiskDraftDecisionActions } from "./RiskDraftActions";
 import { card } from "./TripsTab";
 
 const DECISION_TONE: Readonly<Record<TripAiDecision, "neutral" | "success" | "info" | "danger">> = {

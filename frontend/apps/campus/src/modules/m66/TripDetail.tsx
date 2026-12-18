@@ -17,7 +17,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
-import { NewVersionDialog } from "./TripDialogs";
+import { NewVersionDialog } from "./VersionDialogs";
 import { TripStatusActions } from "./TripStatusActions";
 
 const ROLL_STATUS_TONE: Readonly<Record<TripRollCallStatus, "success" | "danger" | "info">> = {

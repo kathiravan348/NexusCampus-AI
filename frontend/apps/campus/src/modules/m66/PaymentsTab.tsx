@@ -16,7 +16,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
-import { PayTripDialog, WaivePaymentDialog } from "./ConsentPaymentDialogs";
+import { PayTripDialog, WaivePaymentDialog } from "./PaymentDialogs";
 import { card } from "./TripsTab";
 
 const METHOD_TONE: Readonly<Record<TripPaymentMethod, "info" | "brand" | "neutral">> = {
