@@ -14,13 +14,16 @@ import {
 import { useCreditTransfers } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM69Permission } from "./actionError";
 import { TransferDecisionActions } from "./DecisionActions";
 import { card } from "./LearnersTab";
+import { TransferRequestDialog } from "./TransferRequestDialog";
 
 const STATUS_TONE: Readonly<Record<CreditTransferStatus, "neutral" | "success" | "danger">> = {
   requested: "neutral",
@@ -34,6 +37,8 @@ const STATUS_TONE: Readonly<Record<CreditTransferStatus, "neutral" | "success" |
  */
 export function TransfersTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM69Permission("m69.international.manage");
   const [status, setStatus] = useState<CreditTransferStatus | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
@@ -52,7 +57,15 @@ export function TransfersTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m69.tab.transfers")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m69.tab.transfers")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <TransferRequestDialog onNotice={setNotice} />
+          {canManage && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m69.action.offline")}</p>
+          )}
+        </div>
+      </div>
       {notice && (
         <p role="status" aria-live="polite" className="text-body-sm text-success-text">
           {t(notice)}
