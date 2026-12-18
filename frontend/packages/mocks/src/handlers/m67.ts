@@ -22,7 +22,7 @@ import { found, get, list } from "./route";
 const READ = { module: "M67", permission: "m67.placement.read" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has("m67.placement.manage");
 
-function ownLearners(viewer: Viewer): Set<string> {
+export function ownLearners(viewer: Viewer): Set<string> {
   const own = ownLearnerIds(viewer);
   return new Set(
     ofTenant(mockDb.learners, viewer.tenantId)
@@ -31,7 +31,7 @@ function ownLearners(viewer: Viewer): Set<string> {
   );
 }
 
-function staffProfileId(viewer: Viewer): string | null {
+export function staffProfileId(viewer: Viewer): string | null {
   const today = tenantDate(viewer.tenantId);
   return (
     ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
