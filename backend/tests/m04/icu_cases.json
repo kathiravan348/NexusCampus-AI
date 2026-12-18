@@ -264,6 +264,10 @@
     "valid": true
   },
   {
+    "text": "0 और 600 के बीच पूर्ण संख्या दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "0 से 5000 तक एक पूर्ण संख्या दर्ज करें।",
     "valid": true
   },
@@ -280,6 +284,10 @@
     "valid": true
   },
   {
+    "text": "0 முதல் 600 வரையிலான முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "0 முதல் {max} வரை 0.5 படிகளில் சரியான மதிப்பெண்ணை உள்ளிடவும்.",
     "valid": true
   },
@@ -289,6 +297,10 @@
   },
   {
     "text": "1 और 5000 के बीच एक पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 और 600 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
   {
@@ -404,6 +416,10 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 600 வரையிலான முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "120 எழுத்துகளுக்குள் ஒரு பெயரை உள்ளிடுங்கள்.",
     "valid": true
   },
@@ -461,6 +477,14 @@
   },
   {
     "text": "30 கற்பவர்களுக்கு மேல் தேர்ந்தெடுக்க வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "4 और 90 के बीच सीट संख्या दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "4 முதல் 90 வரையிலான இருக்கை எண்ணிக்கையை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -1448,6 +1472,10 @@
     "valid": true
   },
   {
+    "text": "Active route",
+    "valid": true
+  },
+  {
     "text": "Active sessions",
     "valid": true
   },
@@ -1457,6 +1485,10 @@
   },
   {
     "text": "Active until",
+    "valid": true
+  },
+  {
+    "text": "Active vehicle",
     "valid": true
   },
   {
@@ -1541,6 +1573,10 @@
   },
   {
     "text": "Add at least one valid item line.",
+    "valid": true
+  },
+  {
+    "text": "Add at least two stops",
     "valid": true
   },
   {
@@ -1648,6 +1684,10 @@
     "valid": true
   },
   {
+    "text": "Add route",
+    "valid": true
+  },
+  {
     "text": "Add section",
     "valid": true
   },
@@ -1660,6 +1700,10 @@
     "valid": true
   },
   {
+    "text": "Add stop",
+    "valid": true
+  },
+  {
     "text": "Add team member",
     "valid": true
   },
@@ -1668,7 +1712,15 @@
     "valid": true
   },
   {
+    "text": "Add transport route",
+    "valid": true
+  },
+  {
     "text": "Add variant",
+    "valid": true
+  },
+  {
+    "text": "Add vehicle",
     "valid": true
   },
   {
@@ -1809,6 +1861,10 @@
   },
   {
     "text": "Aid programmes",
+    "valid": true
+  },
+  {
+    "text": "Alert sent to {count} guardians",
     "valid": true
   },
   {
@@ -2580,6 +2636,14 @@
     "valid": true
   },
   {
+    "text": "Assign a driver and optional attendant to this vehicle.",
+    "valid": true
+  },
+  {
+    "text": "Assign a learner to a stop on an active transport route.",
+    "valid": true
+  },
+  {
     "text": "Assign a meal plan to a learner.",
     "valid": true
   },
@@ -2589,6 +2653,14 @@
   },
   {
     "text": "Assign by hand requires access to the staff directory.",
+    "valid": true
+  },
+  {
+    "text": "Assign driver",
+    "valid": true
+  },
+  {
+    "text": "Assign learner to stop",
     "valid": true
   },
   {
@@ -2733,6 +2805,14 @@
   },
   {
     "text": "Attendance: {percent}",
+    "valid": true
+  },
+  {
+    "text": "Attendant (optional)",
+    "valid": true
+  },
+  {
+    "text": "Attendant cannot be the same person as the driver",
     "valid": true
   },
   {
@@ -3568,7 +3648,15 @@
     "valid": true
   },
   {
+    "text": "Cancel this scheduled trip. This cannot be undone.",
+    "valid": true
+  },
+  {
     "text": "Cancel this stock count?",
+    "valid": true
+  },
+  {
+    "text": "Cancel trip",
     "valid": true
   },
   {
@@ -4648,6 +4736,10 @@
     "valid": true
   },
   {
+    "text": "Code already in use or a removed stop is still assigned",
+    "valid": true
+  },
+  {
     "text": "Code: {code}",
     "valid": true
   },
@@ -5169,6 +5261,10 @@
   },
   {
     "text": "Could not roll back this override.",
+    "valid": true
+  },
+  {
+    "text": "Could not save changes",
     "valid": true
   },
   {
@@ -5880,6 +5976,10 @@
     "valid": true
   },
   {
+    "text": "Define a transport route with its ordered stops and scheduled times.",
+    "valid": true
+  },
+  {
     "text": "Degree",
     "valid": true
   },
@@ -5889,6 +5989,14 @@
   },
   {
     "text": "Delay alerts",
+    "valid": true
+  },
+  {
+    "text": "Delay minutes",
+    "valid": true
+  },
+  {
+    "text": "Delay minutes (optional)",
     "valid": true
   },
   {
@@ -6404,6 +6512,14 @@
     "valid": true
   },
   {
+    "text": "Driver",
+    "valid": true
+  },
+  {
+    "text": "Driver assigned",
+    "valid": true
+  },
+  {
     "text": "Driver assignments",
     "valid": true
   },
@@ -6656,7 +6772,15 @@
     "valid": true
   },
   {
+    "text": "Edit transport route",
+    "valid": true
+  },
+  {
     "text": "Edit variant",
+    "valid": true
+  },
+  {
+    "text": "Edit vehicle",
     "valid": true
   },
   {
@@ -6844,11 +6968,19 @@
     "valid": true
   },
   {
+    "text": "End assignment",
+    "valid": true
+  },
+  {
     "text": "End date",
     "valid": true
   },
   {
     "text": "End date cannot be before the start date.",
+    "valid": true
+  },
+  {
+    "text": "End date must be on or after the start date",
     "valid": true
   },
   {
@@ -6860,7 +6992,15 @@
     "valid": true
   },
   {
+    "text": "End stop assignment",
+    "valid": true
+  },
+  {
     "text": "End the session on {device}",
+    "valid": true
+  },
+  {
+    "text": "End this stop assignment today so it is no longer open.",
     "valid": true
   },
   {
@@ -6873,6 +7013,10 @@
   },
   {
     "text": "End time must be after start time.",
+    "valid": true
+  },
+  {
+    "text": "End trip",
     "valid": true
   },
   {
@@ -6988,6 +7132,14 @@
     "valid": true
   },
   {
+    "text": "Enter a message (up to 300 characters)",
+    "valid": true
+  },
+  {
+    "text": "Enter a name and HH:MM time for every stop",
+    "valid": true
+  },
+  {
     "text": "Enter a name up to 200 characters.",
     "valid": true
   },
@@ -7097,6 +7249,14 @@
   },
   {
     "text": "Enter a revocation reason.",
+    "valid": true
+  },
+  {
+    "text": "Enter a route name",
+    "valid": true
+  },
+  {
+    "text": "Enter a seat count between 4 and 90",
     "valid": true
   },
   {
@@ -7264,11 +7424,19 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number between 0 and 600",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number between 1 and 2,000.",
     "valid": true
   },
   {
     "text": "Enter a whole number between 1 and 5000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number between 1 and 600",
     "valid": true
   },
   {
@@ -8089,6 +8257,10 @@
   },
   {
     "text": "Fitness certificate expires {date}",
+    "valid": true
+  },
+  {
+    "text": "Fitness certificate expiry (optional)",
     "valid": true
   },
   {
@@ -10812,6 +10984,10 @@
     "valid": true
   },
   {
+    "text": "Mark this running trip as completed with an optional delay in minutes.",
+    "valid": true
+  },
+  {
     "text": "Mark withdrawn",
     "valid": true
   },
@@ -12324,6 +12500,10 @@
     "valid": true
   },
   {
+    "text": "No learners are assigned to this route for the trip date",
+    "valid": true
+  },
+  {
     "text": "No learners match",
     "valid": true
   },
@@ -13720,6 +13900,10 @@
     "valid": true
   },
   {
+    "text": "Ordered stops",
+    "valid": true
+  },
+  {
     "text": "Ordered: {quantity}",
     "valid": true
   },
@@ -14557,6 +14741,14 @@
   },
   {
     "text": "Plans & refunds",
+    "valid": true
+  },
+  {
+    "text": "Plate already in use",
+    "valid": true
+  },
+  {
+    "text": "Plate number",
     "valid": true
   },
   {
@@ -15536,7 +15728,15 @@
     "valid": true
   },
   {
+    "text": "Record a delay notice for guardians of learners assigned to this route.",
+    "valid": true
+  },
+  {
     "text": "Record a door or turnstile card tap. Saved on this device when offline.",
+    "valid": true
+  },
+  {
+    "text": "Record a learner boarding, alighting or absent at a stop on this running trip.",
     "valid": true
   },
   {
@@ -15601,6 +15801,10 @@
   },
   {
     "text": "Record boarding",
+    "valid": true
+  },
+  {
+    "text": "Record boarding scan",
     "valid": true
   },
   {
@@ -15909,6 +16113,10 @@
   },
   {
     "text": "Register a CSV or Excel file to start an import job. Only the record type, file name and format are sent — file contents stay on your device because parsing runs on the server.",
+    "valid": true
+  },
+  {
+    "text": "Register a transport vehicle with its plate, capacity and tracker.",
     "valid": true
   },
   {
@@ -16960,7 +17168,23 @@
     "valid": true
   },
   {
+    "text": "Route added",
+    "valid": true
+  },
+  {
+    "text": "Route code",
+    "valid": true
+  },
+  {
+    "text": "Route name",
+    "valid": true
+  },
+  {
     "text": "Route suggestions",
+    "valid": true
+  },
+  {
+    "text": "Route updated",
     "valid": true
   },
   {
@@ -17120,6 +17344,10 @@
     "valid": true
   },
   {
+    "text": "Save assignment",
+    "valid": true
+  },
+  {
     "text": "Save changes",
     "valid": true
   },
@@ -17176,7 +17404,15 @@
     "valid": true
   },
   {
+    "text": "Save route",
+    "valid": true
+  },
+  {
     "text": "Save sale",
+    "valid": true
+  },
+  {
+    "text": "Save scan",
     "valid": true
   },
   {
@@ -17193,6 +17429,10 @@
   },
   {
     "text": "Save variant",
+    "valid": true
+  },
+  {
+    "text": "Save vehicle",
     "valid": true
   },
   {
@@ -17244,6 +17484,10 @@
     "valid": true
   },
   {
+    "text": "Scan recorded",
+    "valid": true
+  },
+  {
     "text": "Schedule",
     "valid": true
   },
@@ -17277,6 +17521,10 @@
   },
   {
     "text": "Scheduled on: {date}",
+    "valid": true
+  },
+  {
+    "text": "Scheduled time",
     "valid": true
   },
   {
@@ -17373,6 +17621,10 @@
   },
   {
     "text": "Seating plan generated.",
+    "valid": true
+  },
+  {
+    "text": "Seats",
     "valid": true
   },
   {
@@ -17504,6 +17756,10 @@
     "valid": true
   },
   {
+    "text": "Select a campus",
+    "valid": true
+  },
+  {
     "text": "Select a campus in this institution.",
     "valid": true
   },
@@ -17524,6 +17780,10 @@
     "valid": true
   },
   {
+    "text": "Select a driver",
+    "valid": true
+  },
+  {
     "text": "Select a learner",
     "valid": true
   },
@@ -17540,11 +17800,23 @@
     "valid": true
   },
   {
+    "text": "Select a route",
+    "valid": true
+  },
+  {
     "text": "Select a run to review its totals and the decision for each learner.",
     "valid": true
   },
   {
     "text": "Select a score",
+    "valid": true
+  },
+  {
+    "text": "Select a start date",
+    "valid": true
+  },
+  {
+    "text": "Select a stop",
     "valid": true
   },
   {
@@ -17660,6 +17932,10 @@
     "valid": true
   },
   {
+    "text": "Send alert",
+    "valid": true
+  },
+  {
     "text": "Send an admissions enquiry. Enter a phone number or email address so the admissions team can contact you.",
     "valid": true
   },
@@ -17681,6 +17957,10 @@
   },
   {
     "text": "Send broadcasts",
+    "valid": true
+  },
+  {
+    "text": "Send delay alert",
     "valid": true
   },
   {
@@ -18552,7 +18832,23 @@
     "valid": true
   },
   {
+    "text": "Stop assignment added",
+    "valid": true
+  },
+  {
+    "text": "Stop assignment ended",
+    "valid": true
+  },
+  {
     "text": "Stop assignments",
+    "valid": true
+  },
+  {
+    "text": "Stop name",
+    "valid": true
+  },
+  {
+    "text": "Stop times must not go backwards along the route",
     "valid": true
   },
   {
@@ -18785,6 +19081,10 @@
   },
   {
     "text": "Suggestion accepted.",
+    "valid": true
+  },
+  {
+    "text": "Suggestion marked as edited",
     "valid": true
   },
   {
@@ -20140,6 +20440,10 @@
     "valid": true
   },
   {
+    "text": "Tracker provider (optional)",
+    "valid": true
+  },
+  {
     "text": "Tracker: {provider}",
     "valid": true
   },
@@ -20217,6 +20521,18 @@
   },
   {
     "text": "Trip",
+    "valid": true
+  },
+  {
+    "text": "Trip cancelled",
+    "valid": true
+  },
+  {
+    "text": "Trip ended",
+    "valid": true
+  },
+  {
+    "text": "Trip started",
     "valid": true
   },
   {
@@ -20496,6 +20812,10 @@
     "valid": true
   },
   {
+    "text": "Update route details, active status or ordered stops.",
+    "valid": true
+  },
+  {
     "text": "Update safeguarding case",
     "valid": true
   },
@@ -20513,6 +20833,10 @@
   },
   {
     "text": "Update the variant label, price or active status.",
+    "valid": true
+  },
+  {
+    "text": "Update vehicle details, tracker provider or active status.",
     "valid": true
   },
   {
@@ -20644,6 +20968,14 @@
     "valid": true
   },
   {
+    "text": "Use uppercase letters, numbers and hyphens (1–16 characters)",
+    "valid": true
+  },
+  {
+    "text": "Use uppercase letters, numbers, spaces or hyphens (2–15 characters)",
+    "valid": true
+  },
+  {
     "text": "Used",
     "valid": true
   },
@@ -20728,6 +21060,10 @@
     "valid": true
   },
   {
+    "text": "Valid to (optional)",
+    "valid": true
+  },
+  {
     "text": "Valid until",
     "valid": true
   },
@@ -20804,11 +21140,23 @@
     "valid": true
   },
   {
+    "text": "Vehicle added",
+    "valid": true
+  },
+  {
     "text": "Vehicle plate",
     "valid": true
   },
   {
     "text": "Vehicle positions",
+    "valid": true
+  },
+  {
+    "text": "Vehicle type",
+    "valid": true
+  },
+  {
+    "text": "Vehicle updated",
     "valid": true
   },
   {
@@ -23168,6 +23516,10 @@
     "valid": true
   },
   {
+    "text": "{count} अभिभावकों को सूचना भेजी गई",
+    "valid": true
+  },
+  {
     "text": "{count} पूर्व छात्र",
     "valid": true
   },
@@ -23177,6 +23529,10 @@
   },
   {
     "text": "{count} நிமிடம் / வாரம்",
+    "valid": true
+  },
+  {
+    "text": "{count} பாதுகாவலர்களுக்கு அறிவிப்பு அனுப்பப்பட்டது",
     "valid": true
   },
   {
@@ -26720,6 +27076,14 @@
     "valid": true
   },
   {
+    "text": "असाइनमेंट समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "असाइनमेंट सहेजें",
+    "valid": true
+  },
+  {
     "text": "असाइनमेंट सूची पर वापस जाएँ",
     "valid": true
   },
@@ -28056,6 +28420,10 @@
     "valid": true
   },
   {
+    "text": "इस चल रही यात्रा के किसी स्टॉप पर शिक्षार्थी के चढ़ने, उतरने या अनुपस्थित होने को दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "इस चेतावनी को मान्य ठहराने के लिए एक टिप्पणी दर्ज करें।",
     "valid": true
   },
@@ -28137,6 +28505,10 @@
   },
   {
     "text": "इस निर्णय से खरीद अनुरोध नहीं बनता।",
+    "valid": true
+  },
+  {
+    "text": "इस निर्धारित यात्रा को रद्द करें। इसे पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -28280,6 +28652,10 @@
     "valid": true
   },
   {
+    "text": "इस मार्ग पर असाइन शिक्षार्थियों के अभिभावकों के लिए देरी की सूचना दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "इस मेनू में कोई सक्रिय आइटम नहीं है।",
     "valid": true
   },
@@ -28317,6 +28693,10 @@
   },
   {
     "text": "इस वर्ष स्तर में अभी कोई कक्षा समूह नहीं।",
+    "valid": true
+  },
+  {
+    "text": "इस वाहन के लिए ड्राइवर और वैकल्पिक परिचर असाइन करें।",
     "valid": true
   },
   {
@@ -28489,6 +28869,10 @@
   },
   {
     "text": "इस सेवा केंद्र का रिकॉर्ड बदल गया है। फिर से लोड करके कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "इस स्टॉप असाइनमेंट को आज समाप्त करें ताकि यह अब खुला न रहे।",
     "valid": true
   },
   {
@@ -29813,6 +30197,10 @@
   },
   {
     "text": "कम से कम एक सेवा चुनें।",
+    "valid": true
+  },
+  {
+    "text": "कम से कम दो स्टॉप जोड़ें",
     "valid": true
   },
   {
@@ -31208,6 +31596,10 @@
     "valid": true
   },
   {
+    "text": "कोड पहले से उपयोग में है या हटाया गया स्टॉप अभी भी असाइन है",
+    "valid": true
+  },
+  {
     "text": "कोड: {code}",
     "valid": true
   },
@@ -31393,6 +31785,14 @@
   },
   {
     "text": "क्रमबद्ध कोटेशन",
+    "valid": true
+  },
+  {
+    "text": "क्रमबद्ध स्टॉप",
+    "valid": true
+  },
+  {
+    "text": "क्रमबद्ध स्टॉप और निर्धारित समय के साथ परिवहन मार्ग परिभाषित करें।",
     "valid": true
   },
   {
@@ -33128,6 +33528,10 @@
     "valid": true
   },
   {
+    "text": "ट्रैकर प्रदाता (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "ट्रैकर: {provider}",
     "valid": true
   },
@@ -33372,7 +33776,23 @@
     "valid": true
   },
   {
+    "text": "ड्राइवर",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर असाइन करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर असाइन किया गया",
+    "valid": true
+  },
+  {
     "text": "ड्राइवर असाइनमेंट",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर चुनें",
     "valid": true
   },
   {
@@ -33996,11 +34416,19 @@
     "valid": true
   },
   {
+    "text": "देरी की सूचना भेजें",
+    "valid": true
+  },
+  {
     "text": "देरी की सूचनाएँ",
     "valid": true
   },
   {
     "text": "देरी के मिनट",
+    "valid": true
+  },
+  {
+    "text": "देरी के मिनट (वैकल्पिक)",
     "valid": true
   },
   {
@@ -34540,6 +34968,10 @@
     "valid": true
   },
   {
+    "text": "निर्धारित समय",
+    "valid": true
+  },
+  {
     "text": "निर्मित",
     "valid": true
   },
@@ -34912,6 +35344,14 @@
     "valid": true
   },
   {
+    "text": "परिचर (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "परिचर और ड्राइवर एक ही व्यक्ति नहीं हो सकते",
+    "valid": true
+  },
+  {
     "text": "परिचर: {name}",
     "valid": true
   },
@@ -35000,6 +35440,10 @@
     "valid": true
   },
   {
+    "text": "परिवर्तन सहेजे नहीं जा सके",
+    "valid": true
+  },
+  {
     "text": "परिवर्तन: {summary}",
     "valid": true
   },
@@ -35013,6 +35457,14 @@
   },
   {
     "text": "परिवहन प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "परिवहन मार्ग जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "परिवहन मार्ग संपादित करें",
     "valid": true
   },
   {
@@ -36504,6 +36956,10 @@
     "valid": true
   },
   {
+    "text": "प्रत्येक स्टॉप के लिए नाम और HH:MM समय दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "प्रथम आगमन: {time}",
     "valid": true
   },
@@ -36601,6 +37057,10 @@
   },
   {
     "text": "प्रभावी तिथि तक",
+    "valid": true
+  },
+  {
+    "text": "प्रभावी तिथि तक (वैकल्पिक)",
     "valid": true
   },
   {
@@ -37164,6 +37624,10 @@
     "valid": true
   },
   {
+    "text": "प्रारंभ तिथि चुनें",
+    "valid": true
+  },
+  {
     "text": "प्रारंभ तिथि चुनें।",
     "valid": true
   },
@@ -37261,6 +37725,18 @@
   },
   {
     "text": "प्रोफ़ाइल, कैंपस, भाषा और प्रारूप, और स्कूल कैलेंडर।",
+    "valid": true
+  },
+  {
+    "text": "प्लेट नंबर",
+    "valid": true
+  },
+  {
+    "text": "प्लेट नंबर पहले से उपयोग में है",
+    "valid": true
+  },
+  {
+    "text": "प्लेट, क्षमता और ट्रैकर के साथ परिवहन वाहन पंजीकृत करें।",
     "valid": true
   },
   {
@@ -37369,6 +37845,10 @@
   },
   {
     "text": "फ़िटनेस दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "फ़िटनेस प्रमाणपत्र समाप्ति (वैकल्पिक)",
     "valid": true
   },
   {
@@ -37665,6 +38145,14 @@
   },
   {
     "text": "बड़े अक्षर, अंक और हाइफ़न (अधिकतम 16 वर्ण)।",
+    "valid": true
+  },
+  {
+    "text": "बड़े अक्षर, अंक और हाइफ़न का उपयोग करें (1–16 अक्षर)",
+    "valid": true
+  },
+  {
+    "text": "बड़े अक्षर, अंक, स्थान या हाइफ़न का उपयोग करें (2–15 अक्षर)",
     "valid": true
   },
   {
@@ -38069,6 +38557,10 @@
   },
   {
     "text": "बोर्डिंग स्कैन",
+    "valid": true
+  },
+  {
+    "text": "बोर्डिंग स्कैन दर्ज करें",
     "valid": true
   },
   {
@@ -38901,6 +39393,46 @@
   },
   {
     "text": "मार्ग",
+    "valid": true
+  },
+  {
+    "text": "मार्ग अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "मार्ग कोड",
+    "valid": true
+  },
+  {
+    "text": "मार्ग चुनें",
+    "valid": true
+  },
+  {
+    "text": "मार्ग जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "मार्ग जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मार्ग नाम",
+    "valid": true
+  },
+  {
+    "text": "मार्ग नाम दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "मार्ग पर स्टॉप का समय पिछले स्टॉप से पहले नहीं हो सकता",
+    "valid": true
+  },
+  {
+    "text": "मार्ग विवरण, सक्रिय स्थिति या क्रमबद्ध स्टॉप अपडेट करें।",
+    "valid": true
+  },
+  {
+    "text": "मार्ग सहेजें",
     "valid": true
   },
   {
@@ -39788,11 +40320,35 @@
     "valid": true
   },
   {
+    "text": "यात्रा की तिथि के लिए इस मार्ग पर कोई शिक्षार्थी असाइन नहीं है",
+    "valid": true
+  },
+  {
+    "text": "यात्रा रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा रद्द हुई",
+    "valid": true
+  },
+  {
     "text": "यात्रा विवरण छिपाएँ",
     "valid": true
   },
   {
     "text": "यात्रा विवरण दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "यात्रा शुरू हुई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा समाप्त हुई",
     "valid": true
   },
   {
@@ -40800,11 +41356,39 @@
     "valid": true
   },
   {
+    "text": "वाहन अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "वाहन का प्रकार",
+    "valid": true
+  },
+  {
     "text": "वाहन की स्थिति",
     "valid": true
   },
   {
+    "text": "वाहन जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "वाहन जोड़ें",
+    "valid": true
+  },
+  {
     "text": "वाहन नंबर प्लेट",
+    "valid": true
+  },
+  {
+    "text": "वाहन विवरण, ट्रैकर प्रदाता या सक्रिय स्थिति अपडेट करें।",
+    "valid": true
+  },
+  {
+    "text": "वाहन संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "वाहन सहेजें",
     "valid": true
   },
   {
@@ -41308,6 +41892,10 @@
     "valid": true
   },
   {
+    "text": "वैकल्पिक देरी (मिनटों में) के साथ इस चल रही यात्रा को पूर्ण चिह्नित करें।",
+    "valid": true
+  },
+  {
     "text": "वैकल्पिक पाठ",
     "valid": true
   },
@@ -41745,6 +42333,10 @@
   },
   {
     "text": "शिक्षार्थी को दी गई वैक्सीन खुराक दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी को स्टॉप असाइन करें",
     "valid": true
   },
   {
@@ -42220,6 +42812,10 @@
     "valid": true
   },
   {
+    "text": "संदेश दर्ज करें (अधिकतम 300 अक्षर)",
+    "valid": true
+  },
+  {
     "text": "संदेश भेजें",
     "valid": true
   },
@@ -42600,11 +43196,23 @@
     "valid": true
   },
   {
+    "text": "सक्रिय परिवहन मार्ग के किसी स्टॉप पर शिक्षार्थी को असाइन करें।",
+    "valid": true
+  },
+  {
     "text": "सक्रिय परिवहन मार्ग, वाहन, दैनिक यात्राएँ, स्टॉप असाइनमेंट और मार्ग सुझाव देखें।",
     "valid": true
   },
   {
+    "text": "सक्रिय मार्ग",
+    "valid": true
+  },
+  {
     "text": "सक्रिय रखें",
+    "valid": true
+  },
+  {
+    "text": "सक्रिय वाहन",
     "valid": true
   },
   {
@@ -43237,6 +43845,10 @@
   },
   {
     "text": "समाप्ति तिथि प्रारंभ तिथि के बराबर या बाद की होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि प्रारंभ तिथि या उसके बाद होनी चाहिए",
     "valid": true
   },
   {
@@ -43972,6 +44584,10 @@
     "valid": true
   },
   {
+    "text": "सीटें",
+    "valid": true
+  },
+  {
     "text": "सीधा आवेदन",
     "valid": true
   },
@@ -44073,6 +44689,10 @@
   },
   {
     "text": "सुझाव लागू करें",
+    "valid": true
+  },
+  {
+    "text": "सुझाव संपादित के रूप में चिह्नित किया गया",
     "valid": true
   },
   {
@@ -44197,6 +44817,10 @@
   },
   {
     "text": "सूचना बंद करें",
+    "valid": true
+  },
+  {
+    "text": "सूचना भेजें",
     "valid": true
   },
   {
@@ -44340,6 +44964,14 @@
     "valid": true
   },
   {
+    "text": "स्कैन दर्ज किया गया",
+    "valid": true
+  },
+  {
+    "text": "स्कैन सहेजें",
+    "valid": true
+  },
+  {
     "text": "स्कोर {score}",
     "valid": true
   },
@@ -44456,11 +45088,35 @@
     "valid": true
   },
   {
+    "text": "स्टॉप असाइनमेंट जोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप असाइनमेंट समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप असाइनमेंट समाप्त हुआ",
+    "valid": true
+  },
+  {
     "text": "स्टॉप का क्रम बदलें",
     "valid": true
   },
   {
+    "text": "स्टॉप का नाम",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप चुनें",
+    "valid": true
+  },
+  {
     "text": "स्टॉप छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप जोड़ें",
     "valid": true
   },
   {
@@ -47664,6 +48320,10 @@
     "valid": true
   },
   {
+    "text": "இந்த திட்டமிட்ட பயணத்தை ரத்துசெய்யவும். இதை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்த நகர்வுக்குப் போதுமான சரக்கு இல்லை.",
     "valid": true
   },
@@ -47677,6 +48337,10 @@
   },
   {
     "text": "இந்த நிதியுதவிப் பதிவு இப்போது கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிறுத்த ஒதுக்கீட்டை இன்று முடிக்கவும்.",
     "valid": true
   },
   {
@@ -47913,6 +48577,14 @@
   },
   {
     "text": "இந்த வரைவை வெளியிட ஒப்புதல் அளிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வழித்தடத்தில் உள்ள மாணவர்களின் பாதுகாவலர்களுக்கான தாமத அறிவிப்பைப் பதிவுசெய்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வாகனத்திற்கு ஓட்டுநர் மற்றும் விருப்ப உதவியாளரை ஒதுக்கவும்.",
     "valid": true
   },
   {
@@ -48457,6 +49129,14 @@
   },
   {
     "text": "இந்தப் பதிவை நிராகரிப்பதற்கான காரணத்தை உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணத் தேதிக்கு இந்த வழித்தடத்தில் மாணவர்கள் யாரும் ஒதுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணத்தின் நிறுத்தத்தில் மாணவர் ஏறியது, இறங்கியது அல்லது வராததைப் பதிவுசெய்.",
     "valid": true
   },
   {
@@ -49081,6 +49761,10 @@
   },
   {
     "text": "இருக்கை ஒதுக்கீடு",
+    "valid": true
+  },
+  {
+    "text": "இருக்கைகள்",
     "valid": true
   },
   {
@@ -49884,6 +50568,14 @@
     "valid": true
   },
   {
+    "text": "உதவியாளரும் ஓட்டுநரும் ஒரே நபராக இருக்க முடியாது",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "உதவியாளர்: {name}",
     "valid": true
   },
@@ -50436,6 +51128,14 @@
     "valid": true
   },
   {
+    "text": "எண் பலகை ஏற்கனவே பயன்பாட்டில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "எண் பலகை, இருக்கைகள் மற்றும் டிராக்கருடன் வாகனத்தைப் பதிவுசெய்.",
+    "valid": true
+  },
+  {
     "text": "எண் வடிவங்கள்",
     "valid": true
   },
@@ -50776,6 +51476,10 @@
     "valid": true
   },
   {
+    "text": "ஏறுதல் ஸ்கேன் பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "ஏறுதல் ஸ்கேன்கள்",
     "valid": true
   },
@@ -50948,7 +51652,15 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கீட்டை முடி",
+    "valid": true
+  },
+  {
     "text": "ஒதுக்கீட்டை ரத்துசெய்",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கீட்டைச் சேமி",
     "valid": true
   },
   {
@@ -51376,6 +52088,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு நிறுத்தத்திற்கும் பெயர் மற்றும் HH:MM நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு மதிப்பீட்டுக்கும் 200 எழுத்துகளுக்குள் தனித்த அளவுகோலை உள்ளிட்டு மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -51396,7 +52112,23 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநரை ஒதுக்கு",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர்",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநர் உரிமம்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் ஒதுக்கப்பட்டார்",
     "valid": true
   },
   {
@@ -52436,6 +53168,10 @@
     "valid": true
   },
   {
+    "text": "காணப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "காணவில்லை",
     "valid": true
   },
@@ -53068,6 +53804,10 @@
     "valid": true
   },
   {
+    "text": "குறியீடு ஏற்கனவே பயன்பாட்டில் உள்ளது அல்லது நீக்கப்பட்ட நிறுத்தம் இன்னும் ஒதுக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
     "text": "குறியீடு: {code}",
     "valid": true
   },
@@ -53117,6 +53857,10 @@
   },
   {
     "text": "குறைந்தது {min} {system}",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது இரண்டு நிறுத்தங்களைச் சேர்க்கவும்",
     "valid": true
   },
   {
@@ -54604,6 +55348,18 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள போக்குவரத்து வழித்தடத்தின் நிறுத்தத்திற்கு மாணவரை ஒதுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வழித்தடம்",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வாகனம்",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள வார்ப்புரு, ஒரு கற்பவர் மற்றும் சான்றாக அதிகபட்சம் 10 பணிக்கோப்புப் பதிவுகளைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -54741,6 +55497,10 @@
   },
   {
     "text": "செய்தியின் தொடரியலைச் சரிசெய்யவும், எ.கா. விடுபட்ட மூடும் அடைப்புக்குறி.",
+    "valid": true
+  },
+  {
+    "text": "செய்தியை உள்ளிடவும் (அதிகபட்சம் 300 எழுத்துகள்)",
     "valid": true
   },
   {
@@ -55284,6 +56044,10 @@
     "valid": true
   },
   {
+    "text": "டிராக்கர் வழங்குநர் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "டிராக்கர்: {provider}",
     "valid": true
   },
@@ -55349,6 +56113,10 @@
   },
   {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
+    "text": "தகுதிச் சான்றிதழ் காலாவதி (விருப்பம்)",
     "valid": true
   },
   {
@@ -55816,6 +56584,10 @@
     "valid": true
   },
   {
+    "text": "தாமத அறிவிப்பு அனுப்பு",
+    "valid": true
+  },
+  {
     "text": "தாமத அறிவிப்புகள்",
     "valid": true
   },
@@ -55825,6 +56597,14 @@
   },
   {
     "text": "தாமத கணிப்பு",
+    "valid": true
+  },
+  {
+    "text": "தாமத நிமிடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "தாமத நிமிடங்கள் (விருப்பம்)",
     "valid": true
   },
   {
@@ -55989,6 +56769,10 @@
   },
   {
     "text": "திட்டமிட்ட நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "திட்டமிட்ட நேரம்",
     "valid": true
   },
   {
@@ -56828,6 +57612,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -56889,6 +57677,10 @@
   },
   {
     "text": "தொடங்கியது: {time}",
+    "valid": true
+  },
+  {
+    "text": "தொடங்கு",
     "valid": true
   },
   {
@@ -57704,7 +58496,19 @@
     "valid": true
   },
   {
+    "text": "நிறுத்த ஒதுக்கீடு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்த ஒதுக்கீடு முடிந்தது",
+    "valid": true
+  },
+  {
     "text": "நிறுத்த ஒதுக்கீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்த ஒதுக்கீட்டை முடி",
     "valid": true
   },
   {
@@ -57724,6 +58528,14 @@
     "valid": true
   },
   {
+    "text": "நிறுத்தத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தப் பெயர்",
+    "valid": true
+  },
+  {
     "text": "நிறுத்தப்பட்ட காரணம்: {reason}",
     "valid": true
   },
@@ -57733,6 +58545,10 @@
   },
   {
     "text": "நிறுத்தம்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம் சேர்",
     "valid": true
   },
   {
@@ -59636,7 +60452,27 @@
     "valid": true
   },
   {
+    "text": "பயணத்தை முடி",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தை ரத்துசெய்",
+    "valid": true
+  },
+  {
     "text": "பயணம்",
+    "valid": true
+  },
+  {
+    "text": "பயணம் தொடங்கியது",
+    "valid": true
+  },
+  {
+    "text": "பயணம் முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "பயணம் ரத்துசெய்யப்பட்டது",
     "valid": true
   },
   {
@@ -59857,6 +60693,10 @@
   },
   {
     "text": "பரிந்துரை ஏற்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரை திருத்தப்பட்டதாகக் குறிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -60896,11 +61736,19 @@
     "valid": true
   },
   {
+    "text": "பெரிய எழுத்துகள், எண்கள் மற்றும் கோடுகளைப் பயன்படுத்தவும் (1–16 எழுத்துகள்)",
+    "valid": true
+  },
+  {
     "text": "பெரிய எழுத்துகள், எண்கள் மற்றும் கோடுகள் மட்டுமே.",
     "valid": true
   },
   {
     "text": "பெரிய எழுத்துகள், எண்கள், இடைவெளி அல்லது கோடு",
+    "valid": true
+  },
+  {
+    "text": "பெரிய எழுத்துகள், எண்கள், இடைவெளி அல்லது கோடுகளைப் பயன்படுத்தவும் (2–15 எழுத்துகள்)",
     "valid": true
   },
   {
@@ -61205,6 +62053,14 @@
   },
   {
     "text": "போக்குவரத்து",
+    "valid": true
+  },
+  {
+    "text": "போக்குவரத்து வழித்தடத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "போக்குவரத்து வழித்தடம் சேர்",
     "valid": true
   },
   {
@@ -61744,6 +62600,10 @@
     "valid": true
   },
   {
+    "text": "மாணவரை நிறுத்தத்திற்கு ஒதுக்கு",
+    "valid": true
+  },
+  {
     "text": "மாணவரை யார் அழைத்துச் சென்றார் மற்றும் பணியாளர்கள் எவ்வாறு உறுதிப்படுத்தினர் என்பதைப் பதிவு செய்யவும்.",
     "valid": true
   },
@@ -61901,6 +62761,10 @@
   },
   {
     "text": "மாற்றங்களைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை",
     "valid": true
   },
   {
@@ -62412,11 +63276,19 @@
     "valid": true
   },
   {
+    "text": "முடிவுத் தேதி (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி {date}",
     "valid": true
   },
   {
     "text": "முடிவுத் தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதி தொடக்கத் தேதி அல்லது அதற்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -62529,6 +63401,10 @@
   },
   {
     "text": "முதலில் இந்தச் சாதனத்தைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் இந்தச் சாதனத்தைப் பதிவுசெய்யவும்",
     "valid": true
   },
   {
@@ -63108,6 +63984,10 @@
     "valid": true
   },
   {
+    "text": "யாரும் இல்லை",
+    "valid": true
+  },
+  {
     "text": "யாரும் தெரியவில்லை",
     "valid": true
   },
@@ -63561,6 +64441,14 @@
   },
   {
     "text": "வரிசை எண்கள், நெடுவரிசைப் பெயர்கள் மற்றும் சிக்கல் வகைகள் மட்டுமே காட்டப்படும் — கலத்தின் மதிப்புகள் ஒருபோதும் காட்டப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "வரிசை நிறுத்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வரிசைப்படுத்தப்பட்ட நிறுத்தங்கள் மற்றும் நேரங்களுடன் போக்குவரத்து வழித்தடத்தை உருவாக்கவும்.",
     "valid": true
   },
   {
@@ -64268,6 +65156,14 @@
     "valid": true
   },
   {
+    "text": "வழித்தட விவரங்கள், செயல்நிலை அல்லது வரிசை நிறுத்தங்களைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "வழித்தடங்கள்",
     "valid": true
   },
@@ -64276,7 +65172,39 @@
     "valid": true
   },
   {
+    "text": "வழித்தடத்தில் நிறுத்த நேரங்கள் பின்னோக்கிச் செல்லக்கூடாது",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடப் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடப் பெயர்",
+    "valid": true
+  },
+  {
     "text": "வழித்தடம்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடம் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -64292,11 +65220,39 @@
     "valid": true
   },
   {
+    "text": "வாகன வகை",
+    "valid": true
+  },
+  {
+    "text": "வாகன விவரங்கள், டிராக்கர் வழங்குநர் அல்லது செயல்நிலையைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "வாகனங்கள்",
     "valid": true
   },
   {
+    "text": "வாகனத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "வாகனத்தைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "வாகனம்",
+    "valid": true
+  },
+  {
+    "text": "வாகனம் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வாகனம் சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாகனம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -64861,6 +65817,10 @@
   },
   {
     "text": "விருந்தினர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "விருப்ப தாமத நிமிடங்களுடன் இந்த பயணத்தை முடிந்ததாகக் குறிக்கவும்.",
     "valid": true
   },
   {
@@ -65461,6 +66421,14 @@
   },
   {
     "text": "வைத்திருப்பவர்",
+    "valid": true
+  },
+  {
+    "text": "ஸ்கேனைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "ஸ்கேன் பதிவுசெய்யப்பட்டது",
     "valid": true
   },
   {

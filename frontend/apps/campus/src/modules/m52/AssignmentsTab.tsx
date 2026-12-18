@@ -7,12 +7,15 @@ import {
   useVehicles,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { useCalendarDate } from "../m38/SupportPlanList";
 import { dayIn, useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM52Permission } from "./actionError";
+import { EndStopAssignmentButton, StopAssignmentDialog } from "./AssignmentDialogs";
 import { card } from "./RoutesTab";
 
 /** Stop assignments list (M52): server-scoped to own children for guardians, tenant-wide for crew/managers. */
@@ -22,6 +25,9 @@ export function StopAssignmentsList({
   readonly headingKey?: MessageKey;
 }) {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM52Permission("m52.transport.manage");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const assignments = useStopAssignments();
   const routes = useTransportRoutes();
 
@@ -39,7 +45,24 @@ export function StopAssignmentsList({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t(headingKey)}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t(headingKey)}</h2>
+        {canManage && (
+          <div className="flex flex-wrap items-center gap-2">
+            <StopAssignmentDialog onNotice={setNotice} />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m52.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       {!assignments.data ? (
         <TimeQueryState query={assignments} />
       ) : assignments.data.items.length === 0 ? (
@@ -52,6 +75,7 @@ export function StopAssignmentsList({
               assignment={row}
               routeLabel={routeLabels.get(row.routeId) ?? t("m52.route.unknown")}
               stopName={stopNames.get(row.stopId) ?? t("m52.stop.unknown")}
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -64,10 +88,12 @@ function StopAssignmentCard({
   assignment,
   routeLabel,
   stopName,
+  onNotice,
 }: {
   readonly assignment: StopAssignment;
   readonly routeLabel: string;
   readonly stopName: string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { timeZone } = useRuntime();
@@ -92,6 +118,9 @@ function StopAssignmentCard({
               to: formatCalDate(assignment.validTo),
             })}
       </p>
+      <div className="pt-1">
+        <EndStopAssignmentButton assignment={assignment} onNotice={onNotice} />
+      </div>
     </li>
   );
 }
