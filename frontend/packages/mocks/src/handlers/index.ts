@@ -106,6 +106,7 @@ import { m53Handlers } from "./m53";
 import { m55Handlers } from "./m55";
 import { m64Handlers } from "./m64";
 import { m65Handlers } from "./m65";
+import { m66Handlers } from "./m66";
 
 export { API_BASE } from "./route";
 export { DemoTenantEntrySchema, TenantResponseSchema } from "./m01";
@@ -227,4 +228,5 @@ export const handlers: HttpHandler[] = [
   ...m55Handlers,
   ...m64Handlers,
   ...m65Handlers,
+  ...m66Handlers,
 ];

@@ -35,6 +35,8 @@ import {
   TRANSPORT_TRIPS,
   VEHICLE_POSITIONS,
 } from "./fixtures/transport-2";
+import { RISK_ASSESSMENTS, TRIP_AI_DRAFTS, TRIP_VERSIONS, TRIPS } from "./fixtures/trips";
+import { TRIP_CONSENTS, TRIP_PAYMENTS, TRIP_ROLL_CALLS } from "./fixtures/trips-2";
 
 /** A mutable deep copy, so screen tasks' write handlers can change rows without touching the fixtures. */
 function clone<T>(items: readonly T[]): T[] {
@@ -410,6 +412,13 @@ function createDb() {
     trainingSessions: clone(TRAINING_SESSIONS),
     trainingAttendance: clone(TRAINING_ATTENDANCE),
     fitnessRecords: clone(FITNESS_RECORDS),
+    trips: clone(TRIPS),
+    tripVersions: clone(TRIP_VERSIONS),
+    riskAssessments: clone(RISK_ASSESSMENTS),
+    tripAiDrafts: clone(TRIP_AI_DRAFTS),
+    tripConsents: clone(TRIP_CONSENTS),
+    tripPayments: clone(TRIP_PAYMENTS),
+    tripRollCalls: clone(TRIP_ROLL_CALLS),
   };
 }
 

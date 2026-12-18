@@ -769,6 +769,16 @@ export const queryKeys = {
     allocationSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m53", "allocation-suggestions", filters),
   },
+  m66: {
+    trips: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trips", filters),
+    tripVersions: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-versions", filters),
+    riskAssessments: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m66", "risk-assessments", filters),
+    tripConsents: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-consents", filters),
+    tripPayments: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-payments", filters),
+    tripRollCalls: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-roll-calls", filters),
+    tripAiDrafts: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-ai-drafts", filters),
+  },
   m65: {
     sportTeams: (s: KeyScope, filters: unknown) => scoped(s, "m65", "sport-teams", filters),
     sportFixtures: (s: KeyScope, filters: unknown) => scoped(s, "m65", "sport-fixtures", filters),
