@@ -837,6 +837,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m64/EventsPage"),
   },
   {
+    moduleId: "M65",
+    path: "campus/sports",
+    navKey: "m65.nav.title",
+    summaryKey: "m65.nav.summary",
+    icon: Trophy,
+    permission: "m65.sports.read",
+    offlineLevel: "L2",
+    load: () => import("../modules/m65/SportsPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",

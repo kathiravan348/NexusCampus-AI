@@ -866,6 +866,17 @@ Open **Events & clubs** where your institution has enabled it and your role can 
 
 Previously loaded records remain available offline. Creating or editing events and clubs, registering for events, taking offline door check-ins, awarding house points and deciding on event plan drafts are not available on this screen yet.
 
+## Sports & athletics
+
+Open **Sports & athletics** where your institution has enabled it and your role can view sports teams, fixtures and training sessions. Every viewer sees active teams, fixtures and results, and training sessions scoped to their role: learners and guardians see only their own or linked learners in squads, match contributions and training attendance, while coaches see their teams in full. Sports managers also see inactive teams and full squads across the institution. Authorised coaches and health staff with fitness-record access also see the restricted **Fitness** tab. Each tab loads only when you open it, and match contributions or training attendance load only when you expand a row.
+
+- In **Teams**, browse teams in name order with sport, age group (or **All ages**), gender badge and coaches. Sports managers can turn on **Include inactive** to view inactive teams marked **Inactive**. Choose **Show squad** to view squad members returned for your scope with learner name, position (or **—**) and **Captain** badge, or **No squad members yet** when empty.
+- In **Fixtures**, filter by **Team**, **Status** (**Scheduled**, **Played**, **Cancelled**, or **Postponed**) and **From** / **To** dates. Each row shows the team, opponent (with the house name and colour swatch for **House** fixtures), opponent kind, date and time in your institution's time zone, venue, **Home** / **Away** / **Neutral** badge and status. **Played** fixtures also show the score and outcome (**Win**, **Draw**, or **Loss**); choose **Show contributions** to view learner contributions with kind, count and minute (or **—**).
+- In **Training**, filter by **Team** and **From** / **To** dates to view sessions soonest first with team, date and time, duration, focus and coach. Choose **Show attendance** to view each learner's latest mark (**Present**, **Absent**, **Excused**, or **Injured**) and time; any earlier mark replaced by a correction appears under **Earlier marks** rather than being merged or hidden.
+- In **Fitness** (restricted to authorised coaches and health staff), filter by **Learner** to review fitness records newest first with learner, test name, measurement and unit, tested date, note (or **—**) and recorder.
+
+Previously loaded records remain available offline. Creating or editing teams and squads, scheduling fixtures and recording results or contributions, taking offline pitch-side attendance and adding fitness entries are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

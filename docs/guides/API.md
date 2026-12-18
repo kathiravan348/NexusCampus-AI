@@ -103,4 +103,5 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M61 | Health centre | [m61.md](api/campus-life/m61.md) |
 | M62 | Wellbeing & safeguarding | [m62.md](api/campus-life/m62.md) |
 | M64 | Events & clubs | [m64.md](api/campus-life/m64.md) |
+| M65 | Sports & athletics | [m65.md](api/campus-life/m65.md) |
 | M85 | Emergency & safety | [m85.md](api/campus-life/m85.md) |
