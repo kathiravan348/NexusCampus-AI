@@ -16,13 +16,8 @@ import {
 type TransferField =
   "learnerId" | "externalInstitution" | "externalCourse" | "externalCredits" | "evidenceFileIds";
 
-interface Draft {
-  learnerId: string;
-  externalInstitution: string;
-  externalCourse: string;
-  externalCredits: string;
-  mappedCourseId: string;
-}
+type Draft = Record<Exclude<TransferField, "evidenceFileIds"> | "mappedCourseId", string>;
+type Notice = (key: MessageKey) => void;
 
 const MAX_EVIDENCE = 5;
 const EMPTY: Draft = {
@@ -66,11 +61,7 @@ function validateDraft(draft: Draft, learnerId: string, evidenceFileIds: readonl
  * Online-only Record credit transfer request dialog (`m69.international.manage`, deny by default).
  * Uploads evidence files (`transfer_evidence`) before posting; never logs or echoes private text (V-7).
  */
-export function TransferRequestDialog({
-  onNotice,
-}: {
-  readonly onNotice: (key: MessageKey) => void;
-}) {
+export function TransferRequestDialog({ onNotice }: { readonly onNotice: Notice }) {
   const t = useText();
   const online = useOnline();
   const canManage = useM69Permission("m69.international.manage");
