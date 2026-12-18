@@ -26419,6 +26419,302 @@
     "message": "Take trip roll call",
     "description": "Permission description: Take headcounts on a trip, also offline."
   },
+  "m66.nav.title": {
+    "message": "Trips & consent",
+    "description": "Navigation label and page title for M66 Trips & consent."
+  },
+  "m66.nav.summary": {
+    "message": "Trips, itineraries, risk assessments, consents and roll calls.",
+    "description": "One-line summary on the home tile for M66 Trips & consent."
+  },
+  "m66.page.intro": {
+    "message": "Review planned and active trips, itineraries, risk assessments, guardian consents, payments and roll calls.",
+    "description": "Introductory paragraph at the top of the M66 Trips & consent screen."
+  },
+  "m66.page.offline": {
+    "message": "Offline — showing cached trip records.",
+    "description": "Status notice shown on M66 Trips & consent when the device is offline."
+  },
+  "m66.tab.trips": {
+    "message": "Trips",
+    "description": "Tab label for the trips list on the M66 screen."
+  },
+  "m66.tab.consents": {
+    "message": "Consents",
+    "description": "Tab label for the guardian consents list on the M66 screen."
+  },
+  "m66.tab.payments": {
+    "message": "Payments",
+    "description": "Tab label for the trip payments list on the M66 screen."
+  },
+  "m66.tab.riskDrafts": {
+    "message": "AI risk drafts",
+    "description": "Tab label for AI-suggested risk assessment drafts visible to trip managers."
+  },
+  "m66.filter.status": {
+    "message": "Status",
+    "description": "Filter label for trip status on the Trips tab."
+  },
+  "m66.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Option to show trips of any status."
+  },
+  "m66.filter.trip": {
+    "message": "Trip",
+    "description": "Filter label for selecting a trip on Consents, Payments and AI risk drafts tabs."
+  },
+  "m66.filter.allTrips": {
+    "message": "All trips",
+    "description": "Option to show records across all visible trips."
+  },
+  "m66.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for AI risk draft decision status."
+  },
+  "m66.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Option to show AI risk drafts regardless of decision."
+  },
+  "m66.trip.status.planning": {
+    "message": "Planning",
+    "description": "Trip status badge: trip is still being planned."
+  },
+  "m66.trip.status.openForConsent": {
+    "message": "Open for consent",
+    "description": "Trip status badge: trip is open for guardian consent."
+  },
+  "m66.trip.status.confirmed": {
+    "message": "Confirmed",
+    "description": "Trip status badge: trip is confirmed to go ahead."
+  },
+  "m66.trip.status.running": {
+    "message": "Running",
+    "description": "Trip status badge: trip is currently in progress."
+  },
+  "m66.trip.status.completed": {
+    "message": "Completed",
+    "description": "Trip status badge: trip has finished."
+  },
+  "m66.trip.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Trip status badge: trip was cancelled."
+  },
+  "m66.trip.leader": {
+    "message": "Leader: {name}",
+    "description": "Trip leader name displayed on a trip card."
+  },
+  "m66.trip.learners": {
+    "message": "{count, plural, one {# learner} other {# learners}}",
+    "description": "Number of learners on a trip as returned for the viewer's scope."
+  },
+  "m66.trip.version": {
+    "message": "Version {version}",
+    "description": "Version number label for a trip plan or consent record."
+  },
+  "m66.trip.showDetails": {
+    "message": "Show details",
+    "description": "Button label to expand a trip card and view versions, risk assessments and roll calls."
+  },
+  "m66.trip.hideDetails": {
+    "message": "Hide details",
+    "description": "Button label to collapse an expanded trip card."
+  },
+  "m66.trip.unknown": {
+    "message": "Trip",
+    "description": "Fallback trip title when the trip is not found in the loaded list."
+  },
+  "m66.version.currentHeading": {
+    "message": "Current version",
+    "description": "Subheading for the active version details of an opened trip."
+  },
+  "m66.version.departs": {
+    "message": "Departs: {time}",
+    "description": "Departure date and time in the institution's time zone."
+  },
+  "m66.version.returns": {
+    "message": "Returns: {time}",
+    "description": "Return date and time in the institution's time zone."
+  },
+  "m66.version.destination": {
+    "message": "Destination: {place}",
+    "description": "Destination place of a trip version."
+  },
+  "m66.version.overnight": {
+    "message": "Overnight",
+    "description": "Badge shown when a trip crosses a calendar date."
+  },
+  "m66.version.cost": {
+    "message": "Cost per learner: {amount}",
+    "description": "Formatted cost per learner for the current trip version."
+  },
+  "m66.version.free": {
+    "message": "Free",
+    "description": "Label shown when the trip cost per learner is zero."
+  },
+  "m66.version.changeSummary": {
+    "message": "Changes: {summary}",
+    "description": "Summary of what changed in a revised trip version."
+  },
+  "m66.version.itinerary": {
+    "message": "Itinerary",
+    "description": "Subheading and list label for ordered itinerary stops of a trip version."
+  },
+  "m66.version.earlierHeading": {
+    "message": "Earlier versions",
+    "description": "Subheading and list label for previous versions of a trip."
+  },
+  "m66.version.initial": {
+    "message": "Initial version",
+    "description": "Fallback summary shown for version 1 when listed under earlier versions."
+  },
+  "m66.risk.heading": {
+    "message": "Risk assessments",
+    "description": "Subheading and list label for risk assessments inside an opened trip."
+  },
+  "m66.risk.approved": {
+    "message": "Approved",
+    "description": "Badge indicating a risk assessment has been approved."
+  },
+  "m66.risk.notApproved": {
+    "message": "Not approved",
+    "description": "Badge indicating a risk assessment has not been approved yet."
+  },
+  "m66.risk.approvedBy": {
+    "message": "Approved by {name} on {time}",
+    "description": "Approver name and approval timestamp for an approved risk assessment."
+  },
+  "m66.risk.hazards": {
+    "message": "Hazards",
+    "description": "List label for hazards in a risk assessment or AI risk draft."
+  },
+  "m66.risk.likelihood": {
+    "message": "Likelihood: {level}",
+    "description": "Badge showing the hazard likelihood level in words."
+  },
+  "m66.risk.severity": {
+    "message": "Severity: {level}",
+    "description": "Badge showing the hazard severity level in words."
+  },
+  "m66.risk.controls": {
+    "message": "Controls: {text}",
+    "description": "Control measures listed for a hazard."
+  },
+  "m66.risk.level.veryLow": {
+    "message": "Very low",
+    "description": "Risk rating word for level 1."
+  },
+  "m66.risk.level.low": {
+    "message": "Low",
+    "description": "Risk rating word for level 2."
+  },
+  "m66.risk.level.medium": {
+    "message": "Medium",
+    "description": "Risk rating word for level 3."
+  },
+  "m66.risk.level.high": {
+    "message": "High",
+    "description": "Risk rating word for level 4."
+  },
+  "m66.risk.level.veryHigh": {
+    "message": "Very high",
+    "description": "Risk rating word for level 5."
+  },
+  "m66.rollCall.heading": {
+    "message": "Roll calls",
+    "description": "Subheading and list label for roll calls inside an opened trip."
+  },
+  "m66.rollCall.takenBy": {
+    "message": "Taken by {name}",
+    "description": "Staff member who recorded a roll call."
+  },
+  "m66.rollCall.marks": {
+    "message": "Roll-call marks",
+    "description": "Accessible label for the learner marks list inside a roll call."
+  },
+  "m66.rollCall.status.present": {
+    "message": "Present",
+    "description": "Roll-call mark badge: learner is present."
+  },
+  "m66.rollCall.status.missing": {
+    "message": "Missing",
+    "description": "Roll-call mark badge: learner is missing."
+  },
+  "m66.rollCall.status.withGuardian": {
+    "message": "With guardian",
+    "description": "Roll-call mark badge: learner is with their guardian."
+  },
+  "m66.consent.decision.given": {
+    "message": "Given",
+    "description": "Consent decision badge: consent was given."
+  },
+  "m66.consent.decision.refused": {
+    "message": "Refused",
+    "description": "Consent decision badge: consent was refused."
+  },
+  "m66.consent.decision.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Consent decision badge: consent was withdrawn."
+  },
+  "m66.consent.signature.portalClick": {
+    "message": "Portal",
+    "description": "Consent signature method badge: confirmed in the portal."
+  },
+  "m66.consent.signature.otp": {
+    "message": "OTP",
+    "description": "Consent signature method badge: verified by one-time passcode."
+  },
+  "m66.consent.signature.paperScan": {
+    "message": "Paper scan",
+    "description": "Consent signature method badge: scanned paper form."
+  },
+  "m66.consent.medicalShared": {
+    "message": "Medical note shared",
+    "description": "Badge shown when the guardian shared the learner's medical note for the trip."
+  },
+  "m66.payment.method.wallet": {
+    "message": "Wallet",
+    "description": "Trip payment method badge: paid from campus wallet."
+  },
+  "m66.payment.method.online": {
+    "message": "Online",
+    "description": "Trip payment method badge: paid online."
+  },
+  "m66.payment.method.waived": {
+    "message": "Waived",
+    "description": "Trip payment method badge: fee was waived."
+  },
+  "m66.draft.chooseTrip": {
+    "message": "Choose a trip",
+    "description": "Placeholder option and empty-state prompt on the AI risk drafts tab before a trip is selected."
+  },
+  "m66.draft.aiLabel": {
+    "message": "AI draft — a person decides",
+    "description": "Mandatory AI disclosure badge on every AI risk assessment draft."
+  },
+  "m66.draft.reasons": {
+    "message": "Why this draft was suggested",
+    "description": "Heading above the list of reasons for an AI risk draft."
+  },
+  "m66.draft.decidedAt": {
+    "message": "Decided {time}",
+    "description": "Timestamp showing when a person decided on an AI risk draft."
+  },
+  "m66.draft.decision.pending": {
+    "message": "Pending",
+    "description": "AI risk draft decision badge: awaiting human decision."
+  },
+  "m66.draft.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI risk draft decision badge: accepted by a person."
+  },
+  "m66.draft.decision.edited": {
+    "message": "Edited",
+    "description": "AI risk draft decision badge: edited by a person."
+  },
+  "m66.draft.decision.rejected": {
+    "message": "Rejected",
+    "description": "AI risk draft decision badge: rejected by a person."
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."
