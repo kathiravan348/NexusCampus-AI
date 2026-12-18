@@ -48,7 +48,7 @@
 | NEX-528 | M65 Sports & athletics screens, read only (D197: writes split to NEX-588 / 589) | C | done | Gemini | 559, 527 |
 | NEX-529 | M66 Trips & consent screens, read only (D197: writes split to NEX-590 / 591) | C | planned | → Gemini | 560, 528 |
 | NEX-530 | M67 Placement & careers screens, read only (AI suggestions, a person decides; D197: writes split to NEX-592 / 593) | C | planned | → Gemini | 561, 529 |
-| NEX-531 | M68 Internships & apprenticeships | C | draft | — | 562, 530 |
+| NEX-531 | M68 Internships & apprenticeships screens, read only (D197: writes split to NEX-594 / 595) | C | planned | → Gemini | 562, 530 |
 | NEX-532 | M69 International & mobility | C | draft | — | 563, 531 |
 | NEX-533 | M70 Alumni & fundraising | C | draft | — | 564, 532 |
 | NEX-534 | Stage 6 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 518–533 |
@@ -78,7 +78,7 @@
 | NEX-561 | MSW handlers + services (M67): placement; wires Stage 6 access on the first (D195) | B | done | Codex | 548, 560 |
 | NEX-549 | Fixtures (M68): internships for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 548 |
 | NEX-562 | MSW handlers + services (M68): internships; wires Stage 6 access on the first (D195) | B | planned | → Codex | 549, 561 |
-| NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | draft | — | 549 |
+| NEX-550 | Fixtures (M69): international for the 5 demo tenants (D195: one module per task) | B | planned | → Codex | 549 |
 | NEX-563 | MSW handlers + services (M69): international; wires Stage 6 access on the first (D195) | B | draft | — | 550, 562 |
 | NEX-551 | Fixtures (M70): alumni & fundraising for the 5 demo tenants (D195: one module per task) | B | draft | — | 550 |
 | NEX-564 | MSW handlers + services (M70): alumni & fundraising; wires Stage 6 access on the first (D195) | B | draft | — | 551, 563 |
@@ -111,3 +111,5 @@
 | NEX-591 | M66 write controls in the Trips & consent screens (offline L2 roll calls), i18n, guides (D197) | C | draft | — | 590, 529 |
 | NEX-592 | M67 writes (mocks + services): recruiters and drives, applying and withdrawing, round results, offers and responses, guidance sessions, résumé review requests, job match decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 561 |
 | NEX-593 | M67 write controls in the Placement & careers screens, i18n, guides (D197) | C | draft | — | 592, 530 |
+| NEX-594 | M68 writes (mocks + services): internships, logbook weeks (L2 outbox), approval and return, employer review links, AI summary decisions (a person decides, D192 rule 7); audited (D197) | B | draft | — | 562 |
+| NEX-595 | M68 write controls in the Internships screens (offline L2 logbook), i18n, guides (D197) | C | draft | — | 594, 531 |
