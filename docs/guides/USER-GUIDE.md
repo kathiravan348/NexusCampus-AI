@@ -888,6 +888,17 @@ Open **Trips & consent** where your institution has enabled it and your role can
 
 Previously loaded records remain available offline. Creating or editing trips and versions, approving risk assessments, deciding on AI drafts, giving or withdrawing consent, recording payments and taking offline roll calls are not available on this screen yet.
 
+## Placement & careers
+
+Open **Placement & careers** where your institution has enabled it and your role can view placements. Every viewer sees recruiters and drives scoped to their role: placement managers see all recruiters (including **Blocked** recruiters) and all drives (including **Draft** drives), while other viewers see only active recruiters and drives past **Draft**. Applications, offers and guidance sessions are scoped to placement managers, the counsellor who ran a session, and the learner. Each tab loads only when you open it, and offers load only when you expand an application.
+
+- In **Drives**, filter by **Status** (**Draft**, **Open**, **Closed**, or **Completed**) and **Recruiter** to browse placement drives in the server's order with title, recruiter name and sector, mode (**On campus**, **Virtual**, or **Off campus**), status, opening and closing times in your institution's time zone, roles, selection rounds in order, annual CTC range (or **Not disclosed**), and eligibility (programmes, minimum grade percentage and graduation years). Choose **Show details** to view the recruiter's business contact name and email. The **Recruiters** list below shows your visible recruiters, with a **Blocked** badge for blocked recruiters visible to managers.
+- In **Applications**, filter by **Drive** and **Status** (**Applied**, **Shortlisted**, **In rounds**, **Selected**, **Not selected**, or **Withdrawn**) to view applications with drive, learner, status and round progress (**Round … of …**). Choose **Show offers** to view offers for an application with role, annual CTC, joining date, status (**Offered**, **Accepted**, **Declined**, or **Revoked**) and response time.
+- In **Guidance**, browse career guidance sessions newest first with learner, counsellor, time, topic and next step. Sealed session notes stay hidden until you choose **Show notes**.
+- In **AI advice**, every item is clearly labelled **AI suggestion — a person decides**. **Résumé reviews** shows a learner's own AI résumé advice (linked drive or **General**, suggestions by section and reasons; empty for staff). **Job matches** shows matches a person has **Shown** to a learner, or all matches (**Pending**, **Shown**, or **Dismissed**) to staff who decide matches, with worded match band (**Strong**, **Possible**, or **Weak**), reasons, decision and decider details (or **Not decided**).
+
+Connect to see placement data when offline. Managing recruiters and drives, applying or withdrawing, recording round results and offers, logging guidance sessions, requesting résumé reviews and deciding on job matches are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
