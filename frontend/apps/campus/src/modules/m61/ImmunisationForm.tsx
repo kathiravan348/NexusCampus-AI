@@ -1,4 +1,9 @@
-import { ImmunisationSourceSchema, type ImmunisationSource } from "@nexus/contracts";
+import {
+  ImmunisationInputSchema,
+  ImmunisationSourceSchema,
+  type ImmunisationInput,
+  type ImmunisationSource,
+} from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useAddImmunisation } from "@nexus/services";
 import { Input, Select } from "@nexus/ui-core";
@@ -7,9 +12,46 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { m61ErrorKey, m61FieldPaths, useLearnerPickerData } from "./actionError";
 import { M61FormFooter, OnlineCareModal } from "./FormParts";
-import { localDateInZone, validateImmunisation } from "./validation";
+import { HealthFileField } from "./HealthFileField";
+import { localDateInZone, type ValidationResult } from "./validation";
 
 type Notice = (key: MessageKey) => void;
+type ImmunisationFieldError = "learnerId" | "vaccine" | "doseNumber" | "givenOn" | "evidenceFileId";
+
+function validateImmunisationForm(
+  today: string,
+  v: {
+    learnerId: string;
+    vaccine: string;
+    doseNumber: string;
+    givenOn: string;
+    source: ImmunisationSource;
+    evidenceFileId: string | null;
+  },
+): ValidationResult<ImmunisationInput, ImmunisationFieldError> {
+  const dose = Number(v.doseNumber);
+  const fields: Partial<Record<ImmunisationFieldError, MessageKey>> = {};
+  if (!v.learnerId) fields.learnerId = "m61.allergy.learnerRequired";
+  if (!v.vaccine.trim()) fields.vaccine = "m61.immunisation.vaccineRequired";
+  if (!Number.isInteger(dose) || dose < 1 || dose > 10) {
+    fields.doseNumber = "m61.immunisation.doseNumberInvalid";
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.givenOn) || v.givenOn > today) {
+    fields.givenOn = "m61.immunisation.givenOnInvalid";
+  }
+  if (Object.keys(fields).length > 0) return { ok: false, fields };
+  const parsed = ImmunisationInputSchema.safeParse({
+    learnerId: v.learnerId,
+    vaccine: v.vaccine.trim(),
+    doseNumber: dose,
+    givenOn: v.givenOn,
+    source: v.source,
+    evidenceFileId: v.evidenceFileId,
+  });
+  return parsed.success
+    ? { ok: true, data: parsed.data }
+    : { ok: false, fields: {}, form: "m61.action.invalid" };
+}
 
 function ImmunisationFields({
   onClose,
@@ -29,15 +71,14 @@ function ImmunisationFields({
     doseNumber: "1",
     givenOn: today,
     source: "clinic" as ImmunisationSource,
+    evidenceFileId: null as string | null,
   });
-  const [errors, setErrors] = useState<
-    Partial<Record<"learnerId" | "vaccine" | "doseNumber" | "givenOn", MessageKey>>
-  >({});
+  const [errors, setErrors] = useState<Partial<Record<ImmunisationFieldError, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const res = validateImmunisation(today, f);
+    const res = validateImmunisationForm(today, f);
     if (!res.ok) {
       setErrors(res.fields);
       return setSubmitError(res.form ?? null);
@@ -49,8 +90,9 @@ function ImmunisationFields({
       onClose();
       onNotice("m61.immunisation.added");
     } catch (err) {
-      if (m61FieldPaths(err).has("givenOn"))
-        setErrors({ givenOn: "m61.immunisation.givenOnInvalid" });
+      const paths = m61FieldPaths(err);
+      if (paths.has("givenOn")) setErrors({ givenOn: "m61.immunisation.givenOnInvalid" });
+      else if (paths.has("evidenceFileId")) setErrors({ evidenceFileId: "m61.file.checkFailed" });
       else setSubmitError(m61ErrorKey(err));
     }
   }
@@ -65,8 +107,8 @@ function ImmunisationFields({
         required
         className="min-h-11"
         onChange={(e) => {
-          setF((p) => ({ ...p, learnerId: e.target.value }));
-          setErrors((p) => ({ ...p, learnerId: undefined }));
+          setF((p) => ({ ...p, learnerId: e.target.value, evidenceFileId: null }));
+          setErrors((p) => ({ ...p, learnerId: undefined, evidenceFileId: undefined }));
         }}
         {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}
       />
@@ -122,6 +164,16 @@ function ImmunisationFields({
           onChange={(e) => setF((p) => ({ ...p, source: e.target.value as ImmunisationSource }))}
         />
       </div>
+      <HealthFileField
+        learnerId={f.learnerId}
+        purpose="immunisation_evidence"
+        fileId={f.evidenceFileId}
+        error={errors.evidenceFileId}
+        onChange={(fileId) => {
+          setF((p) => ({ ...p, evidenceFileId: fileId }));
+          setErrors((p) => ({ ...p, evidenceFileId: undefined }));
+        }}
+      />
       <M61FormFooter
         pending={add.isPending}
         submitKey="m61.immunisation.addAction"

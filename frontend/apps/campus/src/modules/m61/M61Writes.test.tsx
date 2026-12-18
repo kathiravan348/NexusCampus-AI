@@ -109,28 +109,28 @@ describe("M61 writes (Health centre)", () => {
     expect(await within(doseList).findByText("Taken after lunch", {}, T)).toBeVisible();
     expect(within(doseList).queryByRole("button")).not.toBeInTheDocument();
 
-    // 4. Add an allergy (anaphylaxis shows plan note and blocks submit; normal allergy adds and edits, text not in toast)
+    // 4. Add an allergy (anaphylaxis needs its emergency plan; normal allergy adds and edits, text not in toast)
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Allergies" }));
     fireEvent.click(await screen.findByRole("button", { name: "Add allergy" }, T));
     const allergyDialog = await screen.findByRole("dialog", { name: "Add allergy" }, T);
-    fireEvent.change(within(allergyDialog).getByLabelText(/Severity/), {
-      target: { value: "anaphylaxis" },
-    });
-    expect(
-      await within(allergyDialog).findByText(
-        "An anaphylaxis allergy needs its plan file — add it when file upload arrives",
-        {},
-        T,
-      ),
-    ).toBeVisible();
-    expect(within(allergyDialog).getByRole("button", { name: "Add allergy" })).toBeDisabled();
-
     fireEvent.change(within(allergyDialog).getByLabelText(/Learner/), {
       target: { value: nbLearner.id },
     });
     fireEvent.change(within(allergyDialog).getByLabelText(/Allergen/), {
       target: { value: "Sesame seeds" },
     });
+    fireEvent.change(within(allergyDialog).getByLabelText(/Severity/), {
+      target: { value: "anaphylaxis" },
+    });
+    fireEvent.click(within(allergyDialog).getByRole("button", { name: "Add allergy" }));
+    expect(
+      await within(allergyDialog).findByText(
+        "An anaphylaxis allergy needs its emergency plan",
+        {},
+        T,
+      ),
+    ).toBeVisible();
+
     fireEvent.change(within(allergyDialog).getByLabelText(/Severity/), {
       target: { value: "moderate" },
     });

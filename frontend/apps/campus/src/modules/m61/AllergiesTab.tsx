@@ -7,6 +7,7 @@ import { useState } from "react";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AllergyFormModal } from "./AllergyForm";
+import { HealthFileOpen } from "./HealthFileOpen";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
@@ -103,9 +104,16 @@ function AllergyCard({
       {allergy.reaction && (
         <p className="text-body-sm">{t("m61.allergy.reaction", { reaction: allergy.reaction })}</p>
       )}
-      <div className="flex flex-wrap gap-2 pt-1">
+      <div className="flex flex-wrap items-center gap-2 pt-1">
         {allergy.emergencyPlanFileId !== null && (
-          <Badge tone="info">{t("m61.allergy.planOnFile")}</Badge>
+          <>
+            <Badge tone="info">{t("m61.allergy.planOnFile")}</Badge>
+            <HealthFileOpen
+              fileId={allergy.emergencyPlanFileId}
+              purpose="allergy_plan"
+              onNotice={onNotice}
+            />
+          </>
         )}
         {allergy.verifiedByStaffProfileId !== null && (
           <Badge tone="success">{t("m61.allergy.verified")}</Badge>
