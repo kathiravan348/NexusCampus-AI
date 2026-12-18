@@ -1,4 +1,6 @@
 import * as F from "./fixtures";
+import { ALUMNI, ALUMNI_EVENTS, ENDOWMENT_FUNDS } from "./fixtures/alumni";
+import { APPEAL_DRAFTS, CAMPAIGNS, DONATIONS, DONOR_SEGMENTS } from "./fixtures/alumni-2";
 import { CAMPUS_EVENTS, CLUBS, CLUB_MEMBERSHIPS } from "./fixtures/activities";
 import {
   EVENT_PLAN_DRAFTS,
@@ -455,6 +457,13 @@ function createDb() {
     exchangeEnrolments: clone(EXCHANGE_ENROLMENTS),
     creditTransfers: clone(CREDIT_TRANSFERS),
     mobilityChecklists: clone(MOBILITY_CHECKLISTS),
+    alumni: clone(ALUMNI),
+    alumniEvents: clone(ALUMNI_EVENTS),
+    endowmentFunds: clone(ENDOWMENT_FUNDS),
+    campaigns: clone(CAMPAIGNS),
+    donations: clone(DONATIONS),
+    donorSegments: clone(DONOR_SEGMENTS),
+    appealDrafts: clone(APPEAL_DRAFTS),
   };
 }
 

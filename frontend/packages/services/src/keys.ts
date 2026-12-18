@@ -769,6 +769,15 @@ export const queryKeys = {
     allocationSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m53", "allocation-suggestions", filters),
   },
+  m70: {
+    alumni: (s: KeyScope, filters: unknown) => scoped(s, "m70", "alumni", filters),
+    alumniEvents: (s: KeyScope, filters: unknown) => scoped(s, "m70", "alumni-events", filters),
+    endowmentFunds: (s: KeyScope) => scoped(s, "m70", "endowment-funds"),
+    campaigns: (s: KeyScope, filters: unknown) => scoped(s, "m70", "campaigns", filters),
+    donations: (s: KeyScope, filters: unknown) => scoped(s, "m70", "donations", filters),
+    donorSegments: (s: KeyScope, filters: unknown) => scoped(s, "m70", "donor-segments", filters),
+    appealDrafts: (s: KeyScope, filters: unknown) => scoped(s, "m70", "appeal-drafts", filters),
+  },
   m69: {
     internationalProfiles: (s: KeyScope, filters: unknown) =>
       scoped(s, "m69", "international-profiles", filters),
