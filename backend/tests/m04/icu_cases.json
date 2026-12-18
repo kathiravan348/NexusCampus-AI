@@ -4756,6 +4756,10 @@
     "valid": true
   },
   {
+    "text": "Choose a guardian linked to this learner",
+    "valid": true
+  },
+  {
     "text": "Choose a house",
     "valid": true
   },
@@ -4869,6 +4873,10 @@
   },
   {
     "text": "Choose a room",
+    "valid": true
+  },
+  {
+    "text": "Choose a scan of the signed form",
     "valid": true
   },
   {
@@ -11912,6 +11920,10 @@
     "valid": true
   },
   {
+    "text": "Link expired — try again",
+    "valid": true
+  },
+  {
     "text": "Link to this risk score",
     "valid": true
   },
@@ -12693,6 +12705,10 @@
   },
   {
     "text": "Medical",
+    "valid": true
+  },
+  {
+    "text": "Medical note may be shared",
     "valid": true
   },
   {
@@ -14036,6 +14052,10 @@
     "valid": true
   },
   {
+    "text": "No guardian linked",
+    "valid": true
+  },
+  {
     "text": "No guardians recorded.",
     "valid": true
   },
@@ -15364,6 +15384,10 @@
     "valid": true
   },
   {
+    "text": "Only PDF, JPEG or PNG files are accepted",
+    "valid": true
+  },
+  {
     "text": "Only accepted or edited broadcast drafts for this event can be used.",
     "valid": true
   },
@@ -15489,6 +15513,10 @@
   },
   {
     "text": "Open safeguarding case",
+    "valid": true
+  },
+  {
+    "text": "Open scan",
     "valid": true
   },
   {
@@ -15856,6 +15884,10 @@
     "valid": true
   },
   {
+    "text": "PDF, JPEG or PNG, up to 10 MB.",
+    "valid": true
+  },
+  {
     "text": "PDF, JPEG या PNG फ़ाइल चुनें",
     "valid": true
   },
@@ -15864,11 +15896,23 @@
     "valid": true
   },
   {
+    "text": "PDF, JPEG या PNG, अधिकतम 10 MB।",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG அல்லது PNG கோப்புகள் மட்டுமே ஏற்றுக்கொள்ளப்படும்",
+    "valid": true
+  },
+  {
     "text": "PDF, JPEG அல்லது PNG கோப்பைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
     "text": "PDF, JPEG அல்லது PNG, அதிகபட்சம் 10 MB",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG அல்லது PNG, அதிகபட்சம் 10 MB.",
     "valid": true
   },
   {
@@ -15981,6 +16025,10 @@
   },
   {
     "text": "Paper",
+    "valid": true
+  },
+  {
+    "text": "Paper consent recorded",
     "valid": true
   },
   {
@@ -17516,6 +17564,10 @@
     "valid": true
   },
   {
+    "text": "Record",
+    "valid": true
+  },
+  {
     "text": "Record a behaviour incident. High-severity incidents need a guardian notice time.",
     "valid": true
   },
@@ -17705,6 +17757,10 @@
   },
   {
     "text": "Record pack",
+    "valid": true
+  },
+  {
+    "text": "Record paper consent",
     "valid": true
   },
   {
@@ -19572,6 +19628,10 @@
     "valid": true
   },
   {
+    "text": "Scan uploaded",
+    "valid": true
+  },
+  {
     "text": "Schedule",
     "valid": true
   },
@@ -20521,6 +20581,10 @@
   },
   {
     "text": "Signatures",
+    "valid": true
+  },
+  {
+    "text": "Signed form scan",
     "valid": true
   },
   {
@@ -22240,6 +22304,10 @@
     "valid": true
   },
   {
+    "text": "This file is empty",
+    "valid": true
+  },
+  {
     "text": "This flag was already decided. Refresh and try again",
     "valid": true
   },
@@ -22457,6 +22525,10 @@
   },
   {
     "text": "This row has a validation issue.",
+    "valid": true
+  },
+  {
+    "text": "This scan could not be verified — choose it again",
     "valid": true
   },
   {
@@ -23225,6 +23297,10 @@
   },
   {
     "text": "Uploading media needs a connection.",
+    "valid": true
+  },
+  {
+    "text": "Uploading scan…",
     "valid": true
   },
   {
@@ -31472,6 +31548,10 @@
     "valid": true
   },
   {
+    "text": "इस शिक्षार्थी से जुड़ा अभिभावक चुनें",
+    "valid": true
+  },
+  {
     "text": "इस शैक्षणिक वर्ष के लिए इस कोड का कक्षा समूह पहले से मौजूद है।",
     "valid": true
   },
@@ -31597,6 +31677,10 @@
   },
   {
     "text": "इस सेवा केंद्र का रिकॉर्ड बदल गया है। फिर से लोड करके कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "इस स्कैन की पुष्टि नहीं हो सकी — इसे फिर से चुनें",
     "valid": true
   },
   {
@@ -33340,6 +33424,14 @@
     "valid": true
   },
   {
+    "text": "कागज़ी सहमति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कागज़ी सहमति दर्ज हो गई",
+    "valid": true
+  },
+  {
     "text": "कागज़ी स्कैन",
     "valid": true
   },
@@ -33928,6 +34020,10 @@
     "valid": true
   },
   {
+    "text": "केवल PDF, JPEG या PNG फ़ाइलें स्वीकार की जाती हैं",
+    "valid": true
+  },
+  {
     "text": "केवल अंदरूनी उपयोग के लिए",
     "valid": true
   },
@@ -34137,6 +34233,10 @@
   },
   {
     "text": "कोई अपील मसौदा उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई अभिभावक जुड़ा नहीं है",
     "valid": true
   },
   {
@@ -35797,6 +35897,10 @@
   },
   {
     "text": "चिकित्सा नोट साझा किया गया",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा नोट साझा किया जा सकता है",
     "valid": true
   },
   {
@@ -44104,6 +44208,10 @@
     "valid": true
   },
   {
+    "text": "यह फ़ाइल खाली है",
+    "valid": true
+  },
+  {
     "text": "यह फ़ाइल खोली नहीं जा सकती",
     "valid": true
   },
@@ -45113,6 +45221,10 @@
   },
   {
     "text": "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "लिंक समाप्त हो गया — फिर से प्रयास करें",
     "valid": true
   },
   {
@@ -49468,6 +49580,18 @@
     "valid": true
   },
   {
+    "text": "स्कैन अपलोड हो गया",
+    "valid": true
+  },
+  {
+    "text": "स्कैन अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
+    "text": "स्कैन खोलें",
+    "valid": true
+  },
+  {
     "text": "स्कैन दर्ज किया गया",
     "valid": true
   },
@@ -50253,6 +50377,14 @@
   },
   {
     "text": "हस्ताक्षर मान्य",
+    "valid": true
+  },
+  {
+    "text": "हस्ताक्षरित फ़ॉर्म का स्कैन",
+    "valid": true
+  },
+  {
+    "text": "हस्ताक्षरित फ़ॉर्म का स्कैन चुनें",
     "valid": true
   },
   {
@@ -52692,6 +52824,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பு காலாவதியானது — மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "இணைப்பு தேவை",
     "valid": true
   },
@@ -53500,6 +53636,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஸ்கேனைச் சரிபார்க்க முடியவில்லை — மீண்டும் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கடன் மாறியுள்ளது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -53549,6 +53689,10 @@
   },
   {
     "text": "இந்தக் கற்பவருக்குச் செய்முறைப் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவருடன் இணைக்கப்பட்ட பாதுகாவலரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -53629,6 +53773,10 @@
   },
   {
     "text": "இந்தக் கொள்முதல் கோரிக்கையை ரத்துசெய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோப்பு காலியாக உள்ளது",
     "valid": true
   },
   {
@@ -58288,6 +58436,14 @@
     "valid": true
   },
   {
+    "text": "காகித ஒப்புதலைப் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "காகித ஒப்புதல் பதிவுசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "காகித ஸ்கேன்",
     "valid": true
   },
@@ -59521,6 +59677,14 @@
   },
   {
     "text": "கையொப்பங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கையொப்பமிட்ட படிவத்தின் ஸ்கேனைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கையொப்பமிட்ட படிவத்தின் ஸ்கேன்",
     "valid": true
   },
   {
@@ -66296,6 +66460,10 @@
     "valid": true
   },
   {
+    "text": "பதிவுசெய்",
+    "valid": true
+  },
+  {
     "text": "பதிவுசெய்த தேதி",
     "valid": true
   },
@@ -67357,6 +67525,10 @@
   },
   {
     "text": "பாதுகாவலர்",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலர் இணைக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -68717,6 +68889,10 @@
   },
   {
     "text": "மருத்துவக் குறிப்பு பகிரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவக் குறிப்பைப் பகிரலாம்",
     "valid": true
   },
   {
@@ -73260,7 +73436,19 @@
     "valid": true
   },
   {
+    "text": "ஸ்கேனைத் திற",
+    "valid": true
+  },
+  {
     "text": "ஸ்கேன் பதிவுசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஸ்கேன் பதிவேற்றப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "ஸ்கேன் பதிவேற்றப்பட்டது",
     "valid": true
   },
   {

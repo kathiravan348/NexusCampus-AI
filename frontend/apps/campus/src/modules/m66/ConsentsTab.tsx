@@ -15,7 +15,9 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
-import { GiveConsentDialog, WithdrawConsentDialog } from "./ConsentPaymentDialogs";
+import { GiveConsentDialog, isFamilyTrip, WithdrawConsentDialog } from "./ConsentPaymentDialogs";
+import { ConsentScanLink } from "./ConsentScanLink";
+import { PaperConsentDialog } from "./PaperConsentDialog";
 import { card } from "./TripsTab";
 
 const DECISION_TONE: Readonly<Record<ConsentDecision, "success" | "danger" | "warning">> = {
@@ -32,6 +34,7 @@ export function ConsentsTab() {
   const t = useText();
   const online = useOnline();
   const canConsent = useM66Permission("m66.consent.give");
+  const canManage = useM66Permission("m66.trips.manage");
   const [tripId, setTripId] = useState("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
@@ -42,6 +45,8 @@ export function ConsentsTab() {
     () => new Map((trips.data?.items ?? []).map((trip) => [trip.id, trip])),
     [trips.data],
   );
+  const selectedTrip = tripId ? tripById.get(tripId) : undefined;
+  const canRecordPaper = canManage && selectedTrip !== undefined && isFamilyTrip(selectedTrip);
 
   const tripOptions = [
     { value: "", label: t("m66.filter.allTrips") },
@@ -58,7 +63,11 @@ export function ConsentsTab() {
         <h2 className="text-section-title font-semibold">{t("m66.tab.consents")}</h2>
         <div className="flex flex-wrap items-center gap-2">
           <GiveConsentDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
-          {canConsent && !online && (
+          <PaperConsentDialog
+            {...(selectedTrip ? { trip: selectedTrip } : {})}
+            onNotice={setNotice}
+          />
+          {(canConsent || canRecordPaper) && !online && (
             <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
           )}
         </div>
@@ -130,7 +139,14 @@ function ConsentRow({
           </Badge>
           {consent.medicalNoteShared && <Badge tone="info">{t("m66.consent.medicalShared")}</Badge>}
         </div>
-        <WithdrawConsentDialog consent={consent} {...(trip ? { trip } : {})} onNotice={onNotice} />
+        <div className="flex flex-wrap items-center gap-2">
+          <ConsentScanLink consent={consent} />
+          <WithdrawConsentDialog
+            consent={consent}
+            {...(trip ? { trip } : {})}
+            onNotice={onNotice}
+          />
+        </div>
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-body-sm text-text-secondary">
         <span>{learnerName}</span>
