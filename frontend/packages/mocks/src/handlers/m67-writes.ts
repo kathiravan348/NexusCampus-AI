@@ -17,6 +17,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { checkOfferLetterFile } from "./m67-files";
 import { ownLearners, staffProfileId } from "./m67";
 import { input, save, tenantRow } from "./m64-ticket-writes";
 import { invalidWalletInput } from "./m56-writes";
@@ -206,6 +207,8 @@ function offer(ctx: Context) {
   const { tenantId } = ctx.viewer;
   const data = input(PlacementOfferInputSchema, ctx.raw);
   const application = tenantRow(mockDb.placementApplications, tenantId, data.applicationId);
+  if (data.offerLetterFileId !== null)
+    checkOfferLetterFile(tenantId, application.id, data.offerLetterFileId);
   if (
     application.status !== "selected" ||
     mockDb.placementOffers.some(

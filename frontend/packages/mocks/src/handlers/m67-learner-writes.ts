@@ -8,6 +8,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
+import { checkResumeFile, m67FileHandlers } from "./m67-files";
 import { newId } from "./write";
 import { input, scopedSave, SUBMIT, tenantRow, writeM67, type Context } from "./m67-writes";
 
@@ -24,6 +25,7 @@ function own(ctx: Context, row: { learnerId: string }) {
 function apply(ctx: Context) {
   const { tenantId } = ctx.viewer;
   const data = input(PlacementApplicationInputSchema, ctx.raw);
+  checkResumeFile(tenantId, ctx.actor, data.resumeFileId);
   const drive = tenantRow(mockDb.placementDrives, tenantId, data.driveId);
   const now = Date.parse(ctx.now);
   if (
@@ -144,4 +146,5 @@ export const m67LearnerWriteHandlers = [
   writeM67("post", "/placement-applications/:id/withdraw", SUBMIT, withdraw),
   writeM67("post", "/placement-offers/:id/respond", SUBMIT, respond),
   writeM67("post", "/resume-reviews", SUBMIT, review),
+  ...m67FileHandlers,
 ];
