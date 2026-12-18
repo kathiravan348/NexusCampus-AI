@@ -159,7 +159,12 @@ describe("Stage 6 M68 fixtures (NEX-549)", () => {
       expect(summary.aiGenerated).toBe(true);
       expect(summary.summary).not.toMatch(/grade|score|mark/i);
       expect(summary.reasons.join(" ")).not.toMatch(/grade|score|mark/i);
+      const decided = summary.decision !== "pending";
+      expect(summary.decidedByStaffProfileId !== null).toBe(decided);
+      expect(summary.decidedAt !== null).toBe(decided);
       if (summary.decidedByStaffProfileId !== null) expectStaff(summary.decidedByStaffProfileId);
+      if (summary.decidedAt !== null) expect(summary.decidedAt >= summary.createdAt).toBe(true);
+      expect(summary.fromWeek <= summary.toWeek).toBe(true);
     }
   });
 
