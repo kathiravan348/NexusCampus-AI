@@ -7,14 +7,29 @@ import {
   type ExchangeEnrolment,
   type ExchangeEnrolmentStatus,
 } from "@nexus/contracts";
-import { formatDate, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useExchangeAgreements, useExchangeEnrolments } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM69Permission } from "./actionError";
+import {
+  AgreementActions,
+  AgreementDialog,
+  EnrolmentActions,
+  NominateDialog,
+} from "./ExchangeDialogs";
 import { card, countryName } from "./LearnersTab";
 
 const STATUS_TONE: Readonly<Record<ExchangeAgreementStatus, "neutral" | "success" | "warning">> = {
@@ -45,9 +60,12 @@ const ENROLMENT_TONE: Readonly<
  */
 export function ExchangeTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM69Permission("m69.international.manage");
   const [status, setStatus] = useState<ExchangeAgreementStatus | "">("");
   const [direction, setDirection] = useState<ExchangeDirection | "">("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const agreements = useExchangeAgreements({
     ...(status === "" ? {} : { status }),
@@ -74,7 +92,20 @@ export function ExchangeTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m69.tab.exchange")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m69.tab.exchange")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <AgreementDialog onNotice={setNotice} />
+          {canManage && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m69.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -113,6 +144,7 @@ export function ExchangeTab() {
                 agreement={agreement}
                 open={open}
                 onToggle={() => setOpenId(open ? null : agreement.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -126,10 +158,12 @@ function AgreementCard({
   agreement,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly agreement: ExchangeAgreement;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -170,30 +204,44 @@ function AgreementCard({
             </span>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m69.exchange.hideEnrolments" : "m69.exchange.showEnrolments")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AgreementActions agreement={agreement} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m69.exchange.hideEnrolments" : "m69.exchange.showEnrolments")}
+          </Button>
+        </div>
       </div>
-      {open && <AgreementEnrolments agreementId={agreement.id} />}
+      {open && <AgreementEnrolments agreement={agreement} onNotice={onNotice} />}
     </li>
   );
 }
 
-function AgreementEnrolments({ agreementId }: { readonly agreementId: string }) {
+function AgreementEnrolments({
+  agreement,
+  onNotice,
+}: {
+  readonly agreement: ExchangeAgreement;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
-  const enrolments = useExchangeEnrolments({ agreementId });
+  const enrolments = useExchangeEnrolments({ agreementId: agreement.id });
   const rows = enrolments.data?.items ?? null;
 
   return (
     <div className="space-y-2 border-t border-border-default pt-3">
-      <h4 className="text-body-sm font-semibold text-text-primary">{t("m69.enrolment.heading")}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-body-sm font-semibold text-text-primary">
+          {t("m69.enrolment.heading")}
+        </h4>
+        <NominateDialog agreement={agreement} onNotice={onNotice} />
+      </div>
       {!rows ? (
         <TimeQueryState query={enrolments} />
       ) : rows.length === 0 ? (
@@ -201,7 +249,7 @@ function AgreementEnrolments({ agreementId }: { readonly agreementId: string }) 
       ) : (
         <ul aria-label={t("m69.enrolment.heading")} className="space-y-2">
           {rows.map((enrolment) => (
-            <EnrolmentItem key={enrolment.id} enrolment={enrolment} />
+            <EnrolmentItem key={enrolment.id} enrolment={enrolment} onNotice={onNotice} />
           ))}
         </ul>
       )}
@@ -209,7 +257,13 @@ function AgreementEnrolments({ agreementId }: { readonly agreementId: string }) 
   );
 }
 
-function EnrolmentItem({ enrolment }: { readonly enrolment: ExchangeEnrolment }) {
+function EnrolmentItem({
+  enrolment,
+  onNotice,
+}: {
+  readonly enrolment: ExchangeEnrolment;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const learnerName = usePatientName("learner", enrolment.learnerId);
 
@@ -226,6 +280,7 @@ function EnrolmentItem({ enrolment }: { readonly enrolment: ExchangeEnrolment })
         <Badge tone={ENROLMENT_TONE[enrolment.status]}>
           {t(`m69.enrolment.status.${camel(enrolment.status)}`)}
         </Badge>
+        <EnrolmentActions enrolment={enrolment} onNotice={onNotice} />
       </div>
     </li>
   );

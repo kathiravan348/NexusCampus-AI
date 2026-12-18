@@ -95,13 +95,13 @@ describe("InternationalPage (M69)", () => {
     expect(within(checklistList).getByText("Not decided")).toBeVisible();
     expect(within(checklistList).getByText("Proof of funds")).toBeVisible();
 
-    // Privacy & read-only checks.
+    // Privacy & out-of-scope action checks.
     expect(document.title).not.toContain("J7K2");
     expect(document.title).not.toContain("V2W6");
     expect(document.title).not.toContain("file-");
     expect(
       screen.queryByRole("button", {
-        name: /add|create|edit|delete|save|submit|approve|reject|accept|dismiss|decide|upload/i,
+        name: /delete|upload/i,
       }),
     ).not.toBeInTheDocument();
   });
