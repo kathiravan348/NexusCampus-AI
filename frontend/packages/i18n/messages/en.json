@@ -22443,6 +22443,526 @@
     "message": "Decided {time}",
     "description": "Timestamp when a staff member decided on a route suggestion."
   },
+  "m52.action.saving": {
+    "message": "Saving…",
+    "description": "Button label shown while an M52 transport write request is in flight."
+  },
+  "m52.action.offline": {
+    "message": "Needs a connection",
+    "description": "Hint shown when an online-only M52 write control is disabled offline."
+  },
+  "m52.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an M52 write returns HTTP 409 conflict."
+  },
+  "m52.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an M52 write returns HTTP 403 forbidden."
+  },
+  "m52.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M52 write returns HTTP 404 not found."
+  },
+  "m52.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Fallback validation error shown when an M52 form cannot be submitted."
+  },
+  "m52.action.failed": {
+    "message": "Could not save changes",
+    "description": "Generic error shown when an M52 write fails unexpectedly."
+  },
+  "m52.route.add.open": {
+    "message": "Add route",
+    "description": "Button that opens the modal to create a transport route."
+  },
+  "m52.route.add.title": {
+    "message": "Add transport route",
+    "description": "Modal title for creating a transport route."
+  },
+  "m52.route.add.description": {
+    "message": "Define a transport route with its ordered stops and scheduled times.",
+    "description": "Modal description for creating a transport route."
+  },
+  "m52.route.edit.open": {
+    "message": "Edit",
+    "description": "Button on a route card that opens the edit route modal."
+  },
+  "m52.route.edit.title": {
+    "message": "Edit transport route",
+    "description": "Modal title for editing an existing transport route."
+  },
+  "m52.route.edit.description": {
+    "message": "Update route details, active status or ordered stops.",
+    "description": "Modal description for editing an existing transport route."
+  },
+  "m52.route.campus": {
+    "message": "Campus",
+    "description": "Select label for the campus a transport route serves."
+  },
+  "m52.route.campusRequired": {
+    "message": "Select a campus",
+    "description": "Validation error when no campus is selected for a route."
+  },
+  "m52.route.code": {
+    "message": "Route code",
+    "description": "Input label for the transport route code."
+  },
+  "m52.route.codeInvalid": {
+    "message": "Use uppercase letters, numbers and hyphens (1–16 characters)",
+    "description": "Validation error for an invalid transport route code."
+  },
+  "m52.route.name": {
+    "message": "Route name",
+    "description": "Input label for the transport route name."
+  },
+  "m52.route.nameRequired": {
+    "message": "Enter a route name",
+    "description": "Validation error when the route name is empty."
+  },
+  "m52.route.direction": {
+    "message": "Direction",
+    "description": "Select label for route direction in the route modal."
+  },
+  "m52.route.active": {
+    "message": "Active route",
+    "description": "Switch label controlling whether a transport route is active."
+  },
+  "m52.route.stops": {
+    "message": "Ordered stops",
+    "description": "Fieldset legend for the ordered stop list in the route modal."
+  },
+  "m52.route.stopName": {
+    "message": "Stop name",
+    "description": "Input label for a route stop's name."
+  },
+  "m52.route.stopTime": {
+    "message": "Scheduled time",
+    "description": "Input label for a route stop's scheduled HH:MM time."
+  },
+  "m52.route.addStop": {
+    "message": "Add stop",
+    "description": "Button to append a new stop row in the route modal."
+  },
+  "m52.route.removeStop": {
+    "message": "Remove",
+    "description": "Button to remove a stop row in the route modal."
+  },
+  "m52.route.moveUp": {
+    "message": "Move up",
+    "description": "Button to move a stop earlier in the route order."
+  },
+  "m52.route.moveDown": {
+    "message": "Move down",
+    "description": "Button to move a stop later in the route order."
+  },
+  "m52.route.stopsMin": {
+    "message": "Add at least two stops",
+    "description": "Validation error when fewer than two stops are configured."
+  },
+  "m52.route.stopsInvalid": {
+    "message": "Enter a name and HH:MM time for every stop",
+    "description": "Validation error when a stop is missing a name or valid HH:MM time."
+  },
+  "m52.route.stopsOrder": {
+    "message": "Stop times must not go backwards along the route",
+    "description": "Validation error when a stop's scheduled time is earlier than the previous stop."
+  },
+  "m52.route.save": {
+    "message": "Save route",
+    "description": "Submit button label in the add/edit route modal."
+  },
+  "m52.route.added": {
+    "message": "Route added",
+    "description": "Live status notice after creating a transport route."
+  },
+  "m52.route.updated": {
+    "message": "Route updated",
+    "description": "Live status notice after updating a transport route."
+  },
+  "m52.route.conflict": {
+    "message": "Code already in use or a removed stop is still assigned",
+    "description": "Error shown when saving a route returns 409 conflict (duplicate code or removed stop still in use)."
+  },
+  "m52.vehicle.add.open": {
+    "message": "Add vehicle",
+    "description": "Button that opens the modal to add a transport vehicle."
+  },
+  "m52.vehicle.add.title": {
+    "message": "Add vehicle",
+    "description": "Modal title for creating a transport vehicle."
+  },
+  "m52.vehicle.add.description": {
+    "message": "Register a transport vehicle with its plate, capacity and tracker.",
+    "description": "Modal description for creating a transport vehicle."
+  },
+  "m52.vehicle.edit.open": {
+    "message": "Edit",
+    "description": "Button on a vehicle card that opens the edit vehicle modal."
+  },
+  "m52.vehicle.edit.title": {
+    "message": "Edit vehicle",
+    "description": "Modal title for editing an existing transport vehicle."
+  },
+  "m52.vehicle.edit.description": {
+    "message": "Update vehicle details, tracker provider or active status.",
+    "description": "Modal description for editing an existing transport vehicle."
+  },
+  "m52.vehicle.plate": {
+    "message": "Plate number",
+    "description": "Input label for the vehicle registration plate."
+  },
+  "m52.vehicle.plateInvalid": {
+    "message": "Use uppercase letters, numbers, spaces or hyphens (2–15 characters)",
+    "description": "Validation error for an invalid vehicle plate."
+  },
+  "m52.vehicle.plateConflict": {
+    "message": "Plate already in use",
+    "description": "Field error shown under Plate number when saving returns 409 conflict."
+  },
+  "m52.vehicle.seatsField": {
+    "message": "Seats",
+    "description": "Input label for the vehicle seat count."
+  },
+  "m52.vehicle.seatsInvalid": {
+    "message": "Enter a seat count between 4 and 90",
+    "description": "Validation error when the seat count is outside 4–90."
+  },
+  "m52.vehicle.kindField": {
+    "message": "Vehicle type",
+    "description": "Select label for the vehicle type (bus, minibus, van, car)."
+  },
+  "m52.vehicle.trackerField": {
+    "message": "Tracker provider (optional)",
+    "description": "Input label for the optional provider-neutral vehicle tracker name."
+  },
+  "m52.vehicle.fitnessField": {
+    "message": "Fitness certificate expiry (optional)",
+    "description": "Date input label for the vehicle fitness certificate expiry."
+  },
+  "m52.vehicle.active": {
+    "message": "Active vehicle",
+    "description": "Switch label controlling whether a vehicle is active."
+  },
+  "m52.vehicle.save": {
+    "message": "Save vehicle",
+    "description": "Submit button label in the add/edit vehicle modal."
+  },
+  "m52.vehicle.added": {
+    "message": "Vehicle added",
+    "description": "Live status notice after creating a vehicle."
+  },
+  "m52.vehicle.updated": {
+    "message": "Vehicle updated",
+    "description": "Live status notice after updating a vehicle."
+  },
+  "m52.driverAssignment.open": {
+    "message": "Assign driver",
+    "description": "Button on a vehicle card that opens the assign driver modal."
+  },
+  "m52.driverAssignment.title": {
+    "message": "Assign driver",
+    "description": "Modal title for assigning a driver and optional attendant to a vehicle."
+  },
+  "m52.driverAssignment.description": {
+    "message": "Assign a driver and optional attendant to this vehicle.",
+    "description": "Modal description for assigning a driver to a vehicle."
+  },
+  "m52.driverAssignment.driver": {
+    "message": "Driver",
+    "description": "Select label for the driver staff member."
+  },
+  "m52.driverAssignment.driverRequired": {
+    "message": "Select a driver",
+    "description": "Validation error when no driver is selected."
+  },
+  "m52.driverAssignment.attendant": {
+    "message": "Attendant (optional)",
+    "description": "Select label for the optional attendant staff member."
+  },
+  "m52.driverAssignment.noAttendant": {
+    "message": "None",
+    "description": "Option label indicating no attendant is assigned."
+  },
+  "m52.driverAssignment.samePerson": {
+    "message": "Attendant cannot be the same person as the driver",
+    "description": "Field error shown when the same staff member is picked as both driver and attendant."
+  },
+  "m52.driverAssignment.validFrom": {
+    "message": "Valid from",
+    "description": "Start date input label for a driver assignment."
+  },
+  "m52.driverAssignment.validTo": {
+    "message": "Valid to (optional)",
+    "description": "Optional end date input label for a driver assignment."
+  },
+  "m52.driverAssignment.validFromRequired": {
+    "message": "Select a start date",
+    "description": "Validation error when a driver assignment has no start date."
+  },
+  "m52.driverAssignment.validToBeforeFrom": {
+    "message": "End date must be on or after the start date",
+    "description": "Validation error when a driver assignment end date is before the start date."
+  },
+  "m52.driverAssignment.submit": {
+    "message": "Save assignment",
+    "description": "Submit button label in the assign driver modal."
+  },
+  "m52.driverAssignment.added": {
+    "message": "Driver assigned",
+    "description": "Live status notice after creating a driver assignment."
+  },
+  "m52.stopAssignment.add.open": {
+    "message": "Assign learner to stop",
+    "description": "Button that opens the modal to assign a learner to a route stop."
+  },
+  "m52.stopAssignment.add.title": {
+    "message": "Assign learner to stop",
+    "description": "Modal title for creating a learner stop assignment."
+  },
+  "m52.stopAssignment.add.description": {
+    "message": "Assign a learner to a stop on an active transport route.",
+    "description": "Modal description for creating a learner stop assignment."
+  },
+  "m52.stopAssignment.learner": {
+    "message": "Learner",
+    "description": "Select label for the learner in the stop assignment modal."
+  },
+  "m52.stopAssignment.learnerPlaceholder": {
+    "message": "Select a learner",
+    "description": "Placeholder option when no learner is selected."
+  },
+  "m52.stopAssignment.learnerRequired": {
+    "message": "Select a learner",
+    "description": "Validation error when no learner is selected for a stop assignment."
+  },
+  "m52.stopAssignment.route": {
+    "message": "Route",
+    "description": "Select label for the route in the stop assignment modal."
+  },
+  "m52.stopAssignment.routeRequired": {
+    "message": "Select a route",
+    "description": "Validation error when no route is selected."
+  },
+  "m52.stopAssignment.stop": {
+    "message": "Stop",
+    "description": "Select label for the stop in the stop assignment modal."
+  },
+  "m52.stopAssignment.stopRequired": {
+    "message": "Select a stop",
+    "description": "Validation error when no stop is selected."
+  },
+  "m52.stopAssignment.validFrom": {
+    "message": "Valid from",
+    "description": "Start date input label for a stop assignment."
+  },
+  "m52.stopAssignment.validTo": {
+    "message": "Valid to (optional)",
+    "description": "Optional end date input label for a stop assignment."
+  },
+  "m52.stopAssignment.validFromRequired": {
+    "message": "Select a start date",
+    "description": "Validation error when a stop assignment has no start date."
+  },
+  "m52.stopAssignment.validToBeforeFrom": {
+    "message": "End date must be on or after the start date",
+    "description": "Validation error when a stop assignment end date is before the start date."
+  },
+  "m52.stopAssignment.submit": {
+    "message": "Save assignment",
+    "description": "Submit button label in the stop assignment modal."
+  },
+  "m52.stopAssignment.added": {
+    "message": "Stop assignment added",
+    "description": "Live status notice after creating a learner stop assignment."
+  },
+  "m52.stopAssignment.end.open": {
+    "message": "End",
+    "description": "Button on an open stop assignment card to end it."
+  },
+  "m52.stopAssignment.end.title": {
+    "message": "End stop assignment",
+    "description": "Confirmation modal title for ending an open stop assignment."
+  },
+  "m52.stopAssignment.end.description": {
+    "message": "End this stop assignment today so it is no longer open.",
+    "description": "Confirmation modal description for ending a stop assignment."
+  },
+  "m52.stopAssignment.end.confirm": {
+    "message": "End assignment",
+    "description": "Confirm button label in the end stop assignment modal."
+  },
+  "m52.stopAssignment.ended": {
+    "message": "Stop assignment ended",
+    "description": "Live status notice after ending a stop assignment."
+  },
+  "m52.trip.action.start": {
+    "message": "Start",
+    "description": "Button on a scheduled trip to start it."
+  },
+  "m52.trip.action.started": {
+    "message": "Trip started",
+    "description": "Live status notice after starting a scheduled trip."
+  },
+  "m52.trip.action.end": {
+    "message": "End",
+    "description": "Button on a running trip to open the end trip modal."
+  },
+  "m52.trip.action.endTitle": {
+    "message": "End trip",
+    "description": "Modal title for ending a running trip."
+  },
+  "m52.trip.action.endDescription": {
+    "message": "Mark this running trip as completed with an optional delay in minutes.",
+    "description": "Modal description for ending a running trip."
+  },
+  "m52.trip.action.delayMinutes": {
+    "message": "Delay minutes (optional)",
+    "description": "Input label for optional delay minutes when ending a trip."
+  },
+  "m52.trip.action.delayInvalid": {
+    "message": "Enter a whole number between 0 and 600",
+    "description": "Validation error when end-trip delay minutes is outside 0–600."
+  },
+  "m52.trip.action.endConfirm": {
+    "message": "End trip",
+    "description": "Submit button label in the end trip modal."
+  },
+  "m52.trip.action.ended": {
+    "message": "Trip ended",
+    "description": "Live status notice after ending a running trip."
+  },
+  "m52.trip.action.cancel": {
+    "message": "Cancel",
+    "description": "Button on a scheduled trip to open the cancel trip confirmation."
+  },
+  "m52.trip.action.cancelTitle": {
+    "message": "Cancel trip",
+    "description": "Confirmation modal title for cancelling a scheduled trip."
+  },
+  "m52.trip.action.cancelDescription": {
+    "message": "Cancel this scheduled trip. This cannot be undone.",
+    "description": "Confirmation modal description for cancelling a scheduled trip."
+  },
+  "m52.trip.action.cancelConfirm": {
+    "message": "Cancel trip",
+    "description": "Confirm button label in the cancel trip modal."
+  },
+  "m52.trip.action.cancelled": {
+    "message": "Trip cancelled",
+    "description": "Live status notice after cancelling a scheduled trip."
+  },
+  "m52.alert.open": {
+    "message": "Send delay alert",
+    "description": "Button on a scheduled or running trip to open the delay alert modal."
+  },
+  "m52.alert.title": {
+    "message": "Send delay alert",
+    "description": "Modal title for sending a trip delay alert."
+  },
+  "m52.alert.description": {
+    "message": "Record a delay notice for guardians of learners assigned to this route.",
+    "description": "Modal description for sending a trip delay alert."
+  },
+  "m52.alert.delayMinutes": {
+    "message": "Delay minutes",
+    "description": "Input label for the delay alert minutes (1–600)."
+  },
+  "m52.alert.delayInvalid": {
+    "message": "Enter a whole number between 1 and 600",
+    "description": "Validation error when delay alert minutes is outside 1–600."
+  },
+  "m52.alert.message": {
+    "message": "Message",
+    "description": "Textarea label for the delay alert message."
+  },
+  "m52.alert.messageRequired": {
+    "message": "Enter a message (up to 300 characters)",
+    "description": "Validation error when the delay alert message is empty or over 300 characters."
+  },
+  "m52.alert.submit": {
+    "message": "Send alert",
+    "description": "Submit button label in the send delay alert modal."
+  },
+  "m52.alert.sent": {
+    "message": "Alert sent to {count} guardians",
+    "description": "Live status notice after sending a delay alert, showing only the recipient count."
+  },
+  "m52.scan.record.open": {
+    "message": "Record boarding scan",
+    "description": "Button on a running trip detail panel to open the boarding scan modal."
+  },
+  "m52.scan.record.title": {
+    "message": "Record boarding scan",
+    "description": "Modal title for recording a manual boarding scan."
+  },
+  "m52.scan.record.description": {
+    "message": "Record a learner boarding, alighting or absent at a stop on this running trip.",
+    "description": "Modal description for recording a boarding scan on a running trip."
+  },
+  "m52.scan.record.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Hint shown when the boarding scan button is disabled because the device has no registered device id."
+  },
+  "m52.scan.record.learner": {
+    "message": "Learner",
+    "description": "Select label for the learner in the boarding scan modal."
+  },
+  "m52.scan.record.learnerRequired": {
+    "message": "Select a learner",
+    "description": "Validation error when no learner is selected for a boarding scan."
+  },
+  "m52.scan.record.noLearners": {
+    "message": "No learners are assigned to this route for the trip date",
+    "description": "Hint shown in the boarding scan modal when no stop assignments match the route and trip date."
+  },
+  "m52.scan.record.stop": {
+    "message": "Stop",
+    "description": "Select label for the stop in the boarding scan modal."
+  },
+  "m52.scan.record.stopRequired": {
+    "message": "Select a stop",
+    "description": "Validation error when no stop is selected for a boarding scan."
+  },
+  "m52.scan.record.event": {
+    "message": "Event",
+    "description": "Select label for the boarding scan event (boarded, alighted, absent)."
+  },
+  "m52.scan.record.submit": {
+    "message": "Save scan",
+    "description": "Submit button label in the boarding scan modal."
+  },
+  "m52.scan.recorded": {
+    "message": "Scan recorded",
+    "description": "Live status notice after a boarding scan is saved online (no learner or stop name)."
+  },
+  "m52.scan.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Live status notice after a boarding scan is queued offline in the outbox."
+  },
+  "m52.suggestion.action.accept": {
+    "message": "Accept",
+    "description": "Button to accept a pending AI route suggestion."
+  },
+  "m52.suggestion.action.edit": {
+    "message": "Edit",
+    "description": "Button to record an edited decision on a pending AI route suggestion."
+  },
+  "m52.suggestion.action.reject": {
+    "message": "Reject",
+    "description": "Button to reject a pending AI route suggestion."
+  },
+  "m52.suggestion.action.accepted": {
+    "message": "Suggestion accepted",
+    "description": "Live status notice after accepting an AI route suggestion."
+  },
+  "m52.suggestion.action.edited": {
+    "message": "Suggestion marked as edited",
+    "description": "Live status notice after recording an edited decision on an AI route suggestion."
+  },
+  "m52.suggestion.action.rejected": {
+    "message": "Suggestion rejected",
+    "description": "Live status notice after rejecting an AI route suggestion."
+  },
   "m53.permission.hostelRead": {
     "message": "View hostel",
     "description": "Permission description: View hostel blocks, rooms and allocations."

@@ -5,7 +5,13 @@ import type {
   TransportRoute,
   TransportTrip,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import {
   ApiRequestError,
   useBoardingScans,
@@ -13,11 +19,12 @@ import {
   useVehiclePositions,
 } from "@nexus/services";
 import { Badge } from "@nexus/ui-core";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { BoardingScanForm } from "./BoardingScanForm";
 
 const SCAN_EVENT_TONE: Readonly<Record<BoardingEvent, "success" | "info" | "warning">> = {
   boarded: "success",
@@ -53,11 +60,18 @@ function closestStop(
 export function TripDetail({
   trip,
   route,
+  onNotice,
 }: {
   readonly trip: TransportTrip;
   readonly route: TransportRoute | undefined;
+  readonly onNotice?: (key: MessageKey) => void;
 }) {
   const t = useText();
+  const [localNotice, setLocalNotice] = useState<MessageKey | null>(null);
+  const handleNotice = (key: MessageKey) => {
+    if (onNotice) onNotice(key);
+    else setLocalNotice(key);
+  };
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const formatTime = (value: string) => formatDateTime(value, { locale: safeLocale, timeZone });
@@ -128,9 +142,17 @@ export function TripDetail({
       </div>
 
       <div className="space-y-2">
-        <h4 className="text-body-sm font-semibold text-text-primary">
-          {t("m52.trip.scansHeading")}
-        </h4>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="text-body-sm font-semibold text-text-primary">
+            {t("m52.trip.scansHeading")}
+          </h4>
+          <BoardingScanForm trip={trip} route={route} onNotice={handleNotice} />
+        </div>
+        {localNotice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(localNotice)}
+          </p>
+        )}
         {!scans.data ? (
           <TimeQueryState query={scans} />
         ) : scans.data.items.length === 0 ? (
