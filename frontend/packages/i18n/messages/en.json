@@ -25327,6 +25327,358 @@
     "message": "Award house points",
     "description": "Permission description: Give house points to learners."
   },
+  "m64.nav.title": {
+    "message": "Events & clubs",
+    "description": "Navigation label and page heading for the Events & clubs module (M64)."
+  },
+  "m64.nav.summary": {
+    "message": "Campus events, clubs, registrations, house standings and event plan drafts.",
+    "description": "One-line home tile summary for the Events & clubs module (M64)."
+  },
+  "m64.page.intro": {
+    "message": "View campus events, clubs, registrations and house standings.",
+    "description": "Introductory line below the Events & clubs page heading."
+  },
+  "m64.page.offline": {
+    "message": "Offline — showing cached events, clubs and house standings.",
+    "description": "Status line shown when the device is offline on the Events & clubs page."
+  },
+  "m64.tab.events": {
+    "message": "Events",
+    "description": "Tab label for the campus events list."
+  },
+  "m64.tab.clubs": {
+    "message": "Clubs",
+    "description": "Tab label for the clubs and memberships list."
+  },
+  "m64.tab.registrations": {
+    "message": "My registrations",
+    "description": "Tab label for the viewer's own event registrations and club memberships."
+  },
+  "m64.tab.houses": {
+    "message": "Houses",
+    "description": "Tab label for house standings and house points."
+  },
+  "m64.tab.planDrafts": {
+    "message": "Plan drafts",
+    "description": "Tab label for AI event plan drafts visible to event managers."
+  },
+  "m64.filter.kind": {
+    "message": "Kind",
+    "description": "Filter label for campus event kind."
+  },
+  "m64.filter.allKinds": {
+    "message": "All kinds",
+    "description": "Default option in the event kind filter showing every kind."
+  },
+  "m64.filter.status": {
+    "message": "Status",
+    "description": "Filter label for campus event status."
+  },
+  "m64.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in the event status filter showing every status."
+  },
+  "m64.filter.from": {
+    "message": "From",
+    "description": "Start date filter label for campus events."
+  },
+  "m64.filter.to": {
+    "message": "To",
+    "description": "End date filter label for campus events."
+  },
+  "m64.filter.includeInactive": {
+    "message": "Include inactive",
+    "description": "Switch label allowing managers to include inactive clubs or houses."
+  },
+  "m64.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for AI event plan draft decision status."
+  },
+  "m64.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option in the plan draft decision filter."
+  },
+  "m64.badge.inactive": {
+    "message": "Inactive",
+    "description": "Badge label on an inactive club or house."
+  },
+  "m64.event.kind.academic": {
+    "message": "Academic",
+    "description": "Campus event kind: academic."
+  },
+  "m64.event.kind.cultural": {
+    "message": "Cultural",
+    "description": "Campus event kind: cultural."
+  },
+  "m64.event.kind.sports": {
+    "message": "Sports",
+    "description": "Campus event kind: sports."
+  },
+  "m64.event.kind.community": {
+    "message": "Community",
+    "description": "Campus event kind: community."
+  },
+  "m64.event.kind.openDay": {
+    "message": "Open day",
+    "description": "Campus event kind: open day."
+  },
+  "m64.event.kind.other": {
+    "message": "Other",
+    "description": "Campus event kind: other."
+  },
+  "m64.event.status.draft": {
+    "message": "Draft",
+    "description": "Campus event status: draft."
+  },
+  "m64.event.status.published": {
+    "message": "Published",
+    "description": "Campus event status: published."
+  },
+  "m64.event.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Campus event status: cancelled."
+  },
+  "m64.event.status.completed": {
+    "message": "Completed",
+    "description": "Campus event status: completed."
+  },
+  "m64.event.audience.learners": {
+    "message": "Learners",
+    "description": "Event audience: learners."
+  },
+  "m64.event.audience.staff": {
+    "message": "Staff",
+    "description": "Event audience: staff."
+  },
+  "m64.event.audience.guardians": {
+    "message": "Guardians",
+    "description": "Event audience: guardians."
+  },
+  "m64.event.audience.alumni": {
+    "message": "Alumni",
+    "description": "Event audience: alumni."
+  },
+  "m64.event.audience.public": {
+    "message": "Public",
+    "description": "Event audience: public."
+  },
+  "m64.event.free": {
+    "message": "Free",
+    "description": "Price label for a free campus event."
+  },
+  "m64.event.noLimit": {
+    "message": "No limit",
+    "description": "Capacity label when an event has no attendee limit."
+  },
+  "m64.event.capacity": {
+    "message": "Capacity: {count}",
+    "description": "Capacity label on a campus event card."
+  },
+  "m64.event.audiences": {
+    "message": "Audience: {list}",
+    "description": "Comma-separated list of event audiences on a campus event card."
+  },
+  "m64.event.showDetails": {
+    "message": "Show details",
+    "description": "Button label to expand an event card."
+  },
+  "m64.event.hideDetails": {
+    "message": "Hide details",
+    "description": "Button label to collapse an event card."
+  },
+  "m64.event.startsAt": {
+    "message": "Starts: {time}",
+    "description": "Event start date and time inside expanded event details."
+  },
+  "m64.event.endsAt": {
+    "message": "Ends: {time}",
+    "description": "Event end date and time inside expanded event details."
+  },
+  "m64.event.registrationsHeading": {
+    "message": "Registrations",
+    "description": "Subheading for the registrations list inside an opened event for managers."
+  },
+  "m64.event.unknown": {
+    "message": "Event",
+    "description": "Fallback title when a referenced campus event is not loaded."
+  },
+  "m64.registration.attendeeKind.learner": {
+    "message": "Learner",
+    "description": "Registration attendee kind: learner."
+  },
+  "m64.registration.attendeeKind.staff": {
+    "message": "Staff",
+    "description": "Registration attendee kind: staff."
+  },
+  "m64.registration.attendeeKind.guardian": {
+    "message": "Guardian",
+    "description": "Registration attendee kind: guardian."
+  },
+  "m64.registration.attendeeKind.guest": {
+    "message": "Guest",
+    "description": "Registration attendee kind: guest."
+  },
+  "m64.registration.guestWithName": {
+    "message": "Guest: {name}",
+    "description": "Attendee label for a guest registration shown to managers inside an opened event."
+  },
+  "m64.registration.status.registered": {
+    "message": "Registered",
+    "description": "Event registration status: registered."
+  },
+  "m64.registration.status.waitlisted": {
+    "message": "Waitlisted",
+    "description": "Event registration status: waitlisted."
+  },
+  "m64.registration.status.cancelled": {
+    "message": "Cancelled",
+    "description": "Event registration status: cancelled."
+  },
+  "m64.registration.status.attended": {
+    "message": "Attended",
+    "description": "Event registration status: attended."
+  },
+  "m64.registration.status.noShow": {
+    "message": "No show",
+    "description": "Event registration status: no show."
+  },
+  "m64.registration.payment.free": {
+    "message": "Free",
+    "description": "Ticket payment method: free."
+  },
+  "m64.registration.payment.wallet": {
+    "message": "Wallet",
+    "description": "Ticket payment method: campus wallet."
+  },
+  "m64.registration.payment.online": {
+    "message": "Online",
+    "description": "Ticket payment method: online."
+  },
+  "m64.registration.tickets": {
+    "message": "{count, plural, one {# ticket} other {# tickets}}",
+    "description": "Ticket count on an event registration."
+  },
+  "m64.registration.checkedInAt": {
+    "message": "Checked in: {time}",
+    "description": "Door check-in time on an attended event registration."
+  },
+  "m64.registration.you": {
+    "message": "You",
+    "description": "Attendee label when a guardian or staff member views their own registration."
+  },
+  "m64.registration.attendee": {
+    "message": "Attendee: {name}",
+    "description": "Attendee name line on a registration in My registrations."
+  },
+  "m64.registrations.memberships": {
+    "message": "Club memberships",
+    "description": "Section heading for own learners' club memberships under My registrations."
+  },
+  "m64.club.leaders": {
+    "message": "Leaders: {names}",
+    "description": "Club leader staff names on a club card."
+  },
+  "m64.club.noMeetingPattern": {
+    "message": "Schedule to be announced",
+    "description": "Fallback text when a club has no meeting pattern set."
+  },
+  "m64.club.noLimit": {
+    "message": "No limit",
+    "description": "Member limit label when a club has no maximum member count."
+  },
+  "m64.club.maxMembers": {
+    "message": "Up to {count} members",
+    "description": "Maximum member count on a club card."
+  },
+  "m64.club.showMembers": {
+    "message": "Show members",
+    "description": "Button label to expand a club card and load its memberships."
+  },
+  "m64.club.hideMembers": {
+    "message": "Hide members",
+    "description": "Button label to collapse a club card."
+  },
+  "m64.club.membersHeading": {
+    "message": "Members",
+    "description": "Accessible label for the list of club memberships."
+  },
+  "m64.club.role.member": {
+    "message": "Member",
+    "description": "Club membership role: member."
+  },
+  "m64.club.role.captain": {
+    "message": "Captain",
+    "description": "Club membership role: captain."
+  },
+  "m64.club.role.secretary": {
+    "message": "Secretary",
+    "description": "Club membership role: secretary."
+  },
+  "m64.club.leftBadge": {
+    "message": "Left",
+    "description": "Badge shown on a club membership that has ended."
+  },
+  "m64.club.joinedOn": {
+    "message": "Joined: {date}",
+    "description": "Date a learner joined a club."
+  },
+  "m64.club.leftOn": {
+    "message": "Left: {date}",
+    "description": "Date a learner left a club."
+  },
+  "m64.club.unknown": {
+    "message": "Club",
+    "description": "Fallback club name when the club is not loaded."
+  },
+  "m64.houses.standings": {
+    "message": "House standings",
+    "description": "Section heading for houses ordered by total points."
+  },
+  "m64.houses.latestPoints": {
+    "message": "Latest house points",
+    "description": "Section heading for the chronological list of house point awards and corrections."
+  },
+  "m64.houses.totalPoints": {
+    "message": "{count, plural, one {# point} other {# points}}",
+    "description": "Total points displayed next to a house in standings."
+  },
+  "m64.houses.unknown": {
+    "message": "House",
+    "description": "Fallback house name when the house is not loaded."
+  },
+  "m64.draft.aiLabel": {
+    "message": "AI draft — a person decides",
+    "description": "AI disclosure badge on every AI event plan draft."
+  },
+  "m64.draft.noEvent": {
+    "message": "Not linked to an event",
+    "description": "Title shown on an event plan draft that is not yet linked to a campus event."
+  },
+  "m64.draft.reasons": {
+    "message": "Reasons",
+    "description": "Subheading for the reasons listed on an AI event plan draft."
+  },
+  "m64.draft.decidedAt": {
+    "message": "Decided: {time}",
+    "description": "Timestamp showing when a staff member decided on an AI event plan draft."
+  },
+  "m64.draft.decision.pending": {
+    "message": "Pending",
+    "description": "AI event plan draft decision: pending."
+  },
+  "m64.draft.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI event plan draft decision: accepted."
+  },
+  "m64.draft.decision.edited": {
+    "message": "Edited",
+    "description": "AI event plan draft decision: edited."
+  },
+  "m64.draft.decision.rejected": {
+    "message": "Rejected",
+    "description": "AI event plan draft decision: rejected."
+  },
   "m65.permission.sportsRead": {
     "message": "View sports",
     "description": "Permission description: View teams, fixtures and results."

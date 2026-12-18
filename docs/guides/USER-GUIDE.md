@@ -854,6 +854,18 @@ Open **Hostel & boarding** where your institution has enabled it and your role c
 
 Previously loaded records remain available offline. Managing blocks, rooms and allocations, taking offline roll calls, requesting or deciding out-passes, changing mess subscriptions and deciding on allocation suggestions are not available on this screen yet.
 
+## Events & clubs
+
+Open **Events & clubs** where your institution has enabled it and your role can view events, clubs and house points. Every viewer sees upcoming and past events, active clubs and house standings. Learners, guardians and staff without event-management access also see **My registrations** with their own registrations and club memberships. Event managers also see draft events, inactive clubs and houses, each event's registrations (including guests) inside the opened event, and **Plan drafts**. Each tab loads only when you open it, and event registrations or club memberships load only when you expand a row.
+
+- In **Events**, filter by **Kind** and **From** / **To** dates (event managers can also filter by **Status** including **Draft**). Each event lists its title, kind, date and time in your institution's time zone, venue, audience, **Free** or ticket price, capacity or **No limit**, and status (**Cancelled** is highlighted). Choose **Show details** to view start and end times; event managers also see **Registrations** with attendee kind, name (or **Guest** name), status, payment method, ticket count and check-in time.
+- In **Clubs**, browse clubs in name order with category, leaders, meeting pattern and member limit. Event managers can turn on **Include inactive** to view inactive clubs marked **Inactive**. Choose **Show members** to view memberships returned for your scope (managers across the institution, club leaders for their clubs, and learners or guardians for themselves) with role (**Member**, **Captain**, or **Secretary**), joined date and **Left** badge with date when ended.
+- In **My registrations** (shown for non-managers), review your own or your learners' event registrations newest first with event title, attendee, status, payment method and ticket count, followed by your learners' **Club memberships**.
+- In **Houses**, view **House standings** ordered by total points (each house shows its colour swatch alongside its name; event managers can turn on **Include inactive**), followed by **Latest house points** with house, signed points, reason, time and learner name where visible. Negative corrections appear as their own rows rather than changing earlier entries.
+- In **Plan drafts** (event managers only), filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review drafts labelled **AI draft — a person decides**, showing the linked event (or **Not linked to an event**), sections, reasons and decision status.
+
+Previously loaded records remain available offline. Creating or editing events and clubs, registering for events, taking offline door check-ins, awarding house points and deciding on event plan drafts are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

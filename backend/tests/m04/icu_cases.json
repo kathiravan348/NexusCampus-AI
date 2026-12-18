@@ -548,6 +548,10 @@
     "valid": true
   },
   {
+    "text": "AI draft — a person decides",
+    "valid": true
+  },
+  {
     "text": "AI drafts",
     "valid": true
   },
@@ -725,6 +729,10 @@
   },
   {
     "text": "AI प्रारूप",
+    "valid": true
+  },
+  {
+    "text": "AI प्रारूप — निर्णय व्यक्ति लेता है",
     "valid": true
   },
   {
@@ -1041,6 +1049,10 @@
   },
   {
     "text": "AI வரைவு",
+    "valid": true
+  },
+  {
+    "text": "AI வரைவு — மனிதர் முடிவெடுப்பார்",
     "valid": true
   },
   {
@@ -2452,11 +2464,19 @@
     "valid": true
   },
   {
+    "text": "Attendee: {name}",
+    "valid": true
+  },
+  {
     "text": "Attendees: {count}",
     "valid": true
   },
   {
     "text": "Audience",
+    "valid": true
+  },
+  {
+    "text": "Audience: {list}",
     "valid": true
   },
   {
@@ -3088,6 +3108,10 @@
     "valid": true
   },
   {
+    "text": "Campus events, clubs, registrations, house standings and event plan drafts.",
+    "valid": true
+  },
+  {
     "text": "Campus name",
     "valid": true
   },
@@ -3228,7 +3252,15 @@
     "valid": true
   },
   {
+    "text": "Capacity: {count}",
+    "valid": true
+  },
+  {
     "text": "Capacity: {value}",
+    "valid": true
+  },
+  {
+    "text": "Captain",
     "valid": true
   },
   {
@@ -3509,6 +3541,10 @@
   },
   {
     "text": "Checked by a teacher",
+    "valid": true
+  },
+  {
+    "text": "Checked in: {time}",
     "valid": true
   },
   {
@@ -4093,6 +4129,18 @@
   },
   {
     "text": "Closes {time}",
+    "valid": true
+  },
+  {
+    "text": "Club",
+    "valid": true
+  },
+  {
+    "text": "Club memberships",
+    "valid": true
+  },
+  {
+    "text": "Clubs",
     "valid": true
   },
   {
@@ -4904,6 +4952,10 @@
     "valid": true
   },
   {
+    "text": "Cultural",
+    "valid": true
+  },
+  {
     "text": "Currency",
     "valid": true
   },
@@ -5173,6 +5225,10 @@
   },
   {
     "text": "Decided {time}",
+    "valid": true
+  },
+  {
+    "text": "Decided: {time}",
     "valid": true
   },
   {
@@ -6148,6 +6204,10 @@
     "valid": true
   },
   {
+    "text": "Ends: {time}",
+    "valid": true
+  },
+  {
     "text": "Enquiries",
     "valid": true
   },
@@ -6733,6 +6793,10 @@
   },
   {
     "text": "Events",
+    "valid": true
+  },
+  {
+    "text": "Events & clubs",
     "valid": true
   },
   {
@@ -7660,6 +7724,10 @@
     "valid": true
   },
   {
+    "text": "Guest: {name}",
+    "valid": true
+  },
+  {
     "text": "Guiding questions",
     "valid": true
   },
@@ -7808,6 +7876,10 @@
     "valid": true
   },
   {
+    "text": "Hide members",
+    "valid": true
+  },
+  {
     "text": "Hide notes",
     "valid": true
   },
@@ -7920,6 +7992,14 @@
     "valid": true
   },
   {
+    "text": "House",
+    "valid": true
+  },
+  {
+    "text": "House standings",
+    "valid": true
+  },
+  {
     "text": "Household size: {count}",
     "valid": true
   },
@@ -7933,6 +8013,10 @@
   },
   {
     "text": "Households, guardians, pickup rights and authorised pickups.",
+    "valid": true
+  },
+  {
+    "text": "Houses",
     "valid": true
   },
   {
@@ -8540,6 +8624,10 @@
     "valid": true
   },
   {
+    "text": "Joined: {date}",
+    "valid": true
+  },
+  {
     "text": "Journal",
     "valid": true
   },
@@ -8752,6 +8840,10 @@
     "valid": true
   },
   {
+    "text": "Latest house points",
+    "valid": true
+  },
+  {
     "text": "Launch path: {path}",
     "valid": true
   },
@@ -8761,6 +8853,10 @@
   },
   {
     "text": "Lead time (days, optional)",
+    "valid": true
+  },
+  {
+    "text": "Leaders: {names}",
     "valid": true
   },
   {
@@ -8897,6 +8993,10 @@
   },
   {
     "text": "Left {time}",
+    "valid": true
+  },
+  {
+    "text": "Left: {date}",
     "valid": true
   },
   {
@@ -10133,6 +10233,10 @@
   },
   {
     "text": "My records",
+    "valid": true
+  },
+  {
+    "text": "My registrations",
     "valid": true
   },
   {
@@ -11404,6 +11508,10 @@
     "valid": true
   },
   {
+    "text": "No show",
+    "valid": true
+  },
+  {
     "text": "No single sign-on provider is set up yet.",
     "valid": true
   },
@@ -11665,6 +11773,10 @@
   },
   {
     "text": "Not in your plan",
+    "valid": true
+  },
+  {
+    "text": "Not linked to an event",
     "valid": true
   },
   {
@@ -11952,6 +12064,10 @@
     "valid": true
   },
   {
+    "text": "Offline — showing cached events, clubs and house standings.",
+    "valid": true
+  },
+  {
     "text": "Offline — showing cached wellbeing records.",
     "valid": true
   },
@@ -12125,6 +12241,10 @@
   },
   {
     "text": "Open clinic visit",
+    "valid": true
+  },
+  {
+    "text": "Open day",
     "valid": true
   },
   {
@@ -12952,6 +13072,10 @@
     "valid": true
   },
   {
+    "text": "Plan drafts",
+    "valid": true
+  },
+  {
     "text": "Plan next year's class for every learner. Nothing moves until you confirm.",
     "valid": true
   },
@@ -13361,6 +13485,10 @@
   },
   {
     "text": "Provision users with SCIM",
+    "valid": true
+  },
+  {
+    "text": "Public",
     "valid": true
   },
   {
@@ -14148,6 +14276,10 @@
     "valid": true
   },
   {
+    "text": "Registered",
+    "valid": true
+  },
+  {
     "text": "Registered CSV and Excel import jobs will appear here.",
     "valid": true
   },
@@ -14157,6 +14289,10 @@
   },
   {
     "text": "Registration windows",
+    "valid": true
+  },
+  {
+    "text": "Registrations",
     "valid": true
   },
   {
@@ -15320,6 +15456,10 @@
     "valid": true
   },
   {
+    "text": "Schedule to be announced",
+    "valid": true
+  },
+  {
     "text": "Schedule unavailable",
     "valid": true
   },
@@ -15437,6 +15577,10 @@
   },
   {
     "text": "Secondary",
+    "valid": true
+  },
+  {
+    "text": "Secretary",
     "valid": true
   },
   {
@@ -15932,6 +16076,10 @@
     "valid": true
   },
   {
+    "text": "Show members",
+    "valid": true
+  },
+  {
     "text": "Show notes",
     "valid": true
   },
@@ -16393,6 +16541,10 @@
   },
   {
     "text": "Starts {time}",
+    "valid": true
+  },
+  {
+    "text": "Starts: {time}",
     "valid": true
   },
   {
@@ -18272,6 +18424,10 @@
     "valid": true
   },
   {
+    "text": "Up to {count} members",
+    "valid": true
+  },
+  {
     "text": "Upcoming",
     "valid": true
   },
@@ -18705,6 +18861,10 @@
   },
   {
     "text": "View campus cards, wallet balances, ledger entries, top-ups and spending limits.",
+    "valid": true
+  },
+  {
+    "text": "View campus events, clubs, registrations and house standings.",
     "valid": true
   },
   {
@@ -20236,6 +20396,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# point} other {# points}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# portion} other {# portions}}",
     "valid": true
   },
@@ -20280,6 +20444,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# ticket} other {# tickets}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# topic} other {# topics}}",
     "valid": true
   },
@@ -20297,6 +20465,10 @@
   },
   {
     "text": "{count, plural, one {# warning} other {# warnings}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# अंक} other {# अंक}}",
     "valid": true
   },
   {
@@ -20373,6 +20545,10 @@
   },
   {
     "text": "{count, plural, one {# टकराव} other {# टकराव}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# टिकट} other {# टिकट}}",
     "valid": true
   },
   {
@@ -20528,6 +20704,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# நுழைவுச்சீட்டு} other {# நுழைவுச்சீட்டுகள்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# பங்கு} other {# பங்குகள்}}",
     "valid": true
   },
@@ -20565,6 +20745,10 @@
   },
   {
     "text": "{count, plural, one {# புலம்} other {# புலங்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# புள்ளி} other {# புள்ளிகள்}}",
     "valid": true
   },
   {
@@ -22700,6 +22884,10 @@
     "valid": true
   },
   {
+    "text": "अतिथि: {name}",
+    "valid": true
+  },
+  {
     "text": "अतिदेय",
     "valid": true
   },
@@ -22769,6 +22957,10 @@
   },
   {
     "text": "अधिकतम 500 अक्षर।",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम {count} सदस्य",
     "valid": true
   },
   {
@@ -26528,6 +26720,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन — सहेजे गए कार्यक्रम, क्लब और हाउस अंक दिखाए जा रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "ऑर्डर",
     "valid": true
   },
@@ -26537,6 +26733,10 @@
   },
   {
     "text": "ऑर्डर पर निर्मित",
+    "valid": true
+  },
+  {
+    "text": "ओपन डे",
     "valid": true
   },
   {
@@ -26737,6 +26937,10 @@
   },
   {
     "text": "कनेक्शन चाहिए",
+    "valid": true
+  },
+  {
+    "text": "कप्तान",
     "valid": true
   },
   {
@@ -27132,6 +27336,10 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम और क्लब",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम के क्रेडिट नियम, ऐच्छिक अनुरोध, हर विद्यार्थी का डिग्री ऑडिट, शोध-प्रबंध पर्यवेक्षण और AI पथ सलाह देखें। AI सलाह चिह्नित है और कभी किसी का पंजीकरण नहीं करती।",
     "valid": true
   },
@@ -27305,6 +27513,10 @@
   },
   {
     "text": "किसी कार्यक्रम और शैक्षणिक वर्ष के अंतर्गत नया कक्षा समूह बनाएँ।",
+    "valid": true
+  },
+  {
+    "text": "किसी कार्यक्रम से जुड़ा नहीं",
     "valid": true
   },
   {
@@ -28252,6 +28464,14 @@
     "valid": true
   },
   {
+    "text": "क्लब",
+    "valid": true
+  },
+  {
+    "text": "क्लब सदस्यताएँ",
+    "valid": true
+  },
+  {
     "text": "क्लाइंट ID",
     "valid": true
   },
@@ -28301,6 +28521,10 @@
   },
   {
     "text": "क्षमता: {capacity}",
+    "valid": true
+  },
+  {
+    "text": "क्षमता: {count}",
     "valid": true
   },
   {
@@ -29044,6 +29268,10 @@
     "valid": true
   },
   {
+    "text": "चेक-इन: {time}",
+    "valid": true
+  },
+  {
     "text": "चेतावनियाँ",
     "valid": true
   },
@@ -29244,11 +29472,19 @@
     "valid": true
   },
   {
+    "text": "छोड़ दिया",
+    "valid": true
+  },
+  {
     "text": "छोड़ने की तिथि",
     "valid": true
   },
   {
     "text": "छोड़ा गया",
+    "valid": true
+  },
+  {
+    "text": "छोड़ा: {date}",
     "valid": true
   },
   {
@@ -30228,6 +30464,10 @@
     "valid": true
   },
   {
+    "text": "दर्शक: {list}",
+    "valid": true
+  },
+  {
     "text": "दल का सदस्य {number}",
     "valid": true
   },
@@ -30676,6 +30916,10 @@
     "valid": true
   },
   {
+    "text": "नवीनतम हाउस अंक",
+    "valid": true
+  },
+  {
     "text": "नवीनीकरण करें",
     "valid": true
   },
@@ -31028,6 +31272,10 @@
     "valid": true
   },
   {
+    "text": "नेता: {names}",
+    "valid": true
+  },
+  {
     "text": "नेविगेशन मेनू",
     "valid": true
   },
@@ -31165,6 +31413,10 @@
   },
   {
     "text": "पंजीकरण विंडो",
+    "valid": true
+  },
+  {
+    "text": "पंजीकृत",
     "valid": true
   },
   {
@@ -31489,6 +31741,14 @@
   },
   {
     "text": "परिसर",
+    "valid": true
+  },
+  {
+    "text": "परिसर कार्यक्रम, क्लब, पंजीकरण और हाउस अंक देखें।",
+    "valid": true
+  },
+  {
+    "text": "परिसर कार्यक्रम, क्लब, पंजीकरण, हाउस अंक और कार्यक्रम योजना प्रारूप।",
     "valid": true
   },
   {
@@ -32652,6 +32912,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिभागी: {name}",
+    "valid": true
+  },
+  {
     "text": "प्रतियाँ",
     "valid": true
   },
@@ -33369,6 +33633,10 @@
   },
   {
     "text": "प्रारंभ: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ: {time}",
     "valid": true
   },
   {
@@ -35144,6 +35412,10 @@
     "valid": true
   },
   {
+    "text": "मेरे पंजीकरण",
+    "valid": true
+  },
+  {
     "text": "मेरे बच्चों के स्टॉप",
     "valid": true
   },
@@ -35733,6 +36005,10 @@
   },
   {
     "text": "योजना खोलें",
+    "valid": true
+  },
+  {
+    "text": "योजना प्रारूप",
     "valid": true
   },
   {
@@ -37164,6 +37440,10 @@
     "valid": true
   },
   {
+    "text": "शामिल हुए: {date}",
+    "valid": true
+  },
+  {
     "text": "शामिल है: {allergens}",
     "valid": true
   },
@@ -38144,6 +38424,10 @@
     "valid": true
   },
   {
+    "text": "सचिव",
+    "valid": true
+  },
+  {
     "text": "सतहें और बॉर्डर",
     "valid": true
   },
@@ -38261,6 +38545,14 @@
   },
   {
     "text": "सदस्य",
+    "valid": true
+  },
+  {
+    "text": "सदस्य छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "सदस्य दिखाएँ",
     "valid": true
   },
   {
@@ -38516,6 +38808,10 @@
     "valid": true
   },
   {
+    "text": "समय-सारणी घोषित की जाएगी",
+    "valid": true
+  },
+  {
     "text": "समय-सारणी देखें",
     "valid": true
   },
@@ -38677,6 +38973,10 @@
   },
   {
     "text": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति: {time}",
     "valid": true
   },
   {
@@ -39060,6 +39360,10 @@
     "valid": true
   },
   {
+    "text": "सांस्कृतिक",
+    "valid": true
+  },
+  {
     "text": "साइड डिश",
     "valid": true
   },
@@ -39220,6 +39524,10 @@
     "valid": true
   },
   {
+    "text": "सामुदायिक",
+    "valid": true
+  },
+  {
     "text": "सारांश",
     "valid": true
   },
@@ -39233,6 +39541,10 @@
   },
   {
     "text": "सारांश में शामिल करें",
+    "valid": true
+  },
+  {
+    "text": "सार्वजनिक",
     "valid": true
   },
   {
@@ -40352,6 +40664,14 @@
     "valid": true
   },
   {
+    "text": "हाउस",
+    "valid": true
+  },
+  {
+    "text": "हाउस तालिका",
+    "valid": true
+  },
+  {
     "text": "हाउस पॉइंट दें",
     "valid": true
   },
@@ -40616,6 +40936,10 @@
     "valid": true
   },
   {
+    "text": "அட்டவணை அறிவிக்கப்படும்",
+    "valid": true
+  },
+  {
     "text": "அட்டவணையிடப்பட்டது",
     "valid": true
   },
@@ -40733,6 +41057,10 @@
   },
   {
     "text": "அதிகபட்சம் 500 எழுத்துகள்.",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்சம் {count} உறுப்பினர்கள்",
     "valid": true
   },
   {
@@ -42221,6 +42549,10 @@
   },
   {
     "text": "இணைப்பில்லாதபோது ஏற்கெனவே ஏற்றிய தகவல்களைப் பார்க்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "இணைப்பில்லை — சேமிக்கப்பட்ட நிகழ்வுகள், மன்றங்கள் மற்றும் இல்லப் புள்ளிகள் காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -44156,7 +44488,19 @@
     "valid": true
   },
   {
+    "text": "இல்ல நிலைகள்",
+    "valid": true
+  },
+  {
+    "text": "இல்லங்கள்",
+    "valid": true
+  },
+  {
     "text": "இல்லப் புள்ளிகள் வழங்கு",
+    "valid": true
+  },
+  {
+    "text": "இல்லம்",
     "valid": true
   },
   {
@@ -44816,6 +45160,14 @@
     "valid": true
   },
   {
+    "text": "உறுப்பினர்களை மறை",
+    "valid": true
+  },
+  {
+    "text": "உறுப்பினர்களைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "உறுப்பினர்கள்",
     "valid": true
   },
@@ -45273,6 +45625,10 @@
   },
   {
     "text": "எந்த அமர்வும் பயன்படுத்தப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "எந்த நிகழ்வுடனும் இணைக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -46740,6 +47096,10 @@
     "valid": true
   },
   {
+    "text": "கல்வி",
+    "valid": true
+  },
+  {
     "text": "கல்வி அமைப்பு",
     "valid": true
   },
@@ -47948,6 +48308,10 @@
     "valid": true
   },
   {
+    "text": "கொள்ளளவு: {count}",
+    "valid": true
+  },
+  {
     "text": "கொள்ளளவு: {value}",
     "valid": true
   },
@@ -48285,6 +48649,10 @@
   },
   {
     "text": "சமர்ப்பியுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "சமீபத்திய இல்லப் புள்ளிகள்",
     "valid": true
   },
   {
@@ -48856,6 +49224,10 @@
     "valid": true
   },
   {
+    "text": "செயலாளர்",
+    "valid": true
+  },
+  {
     "text": "செயலி",
     "valid": true
   },
@@ -49353,6 +49725,10 @@
   },
   {
     "text": "சேர்த்தது",
+    "valid": true
+  },
+  {
+    "text": "சேர்ந்த நாள்: {date}",
     "valid": true
   },
   {
@@ -49928,6 +50304,14 @@
     "valid": true
   },
   {
+    "text": "தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "தலைவர்கள்: {names}",
+    "valid": true
+  },
+  {
     "text": "தள இயல்புநிலை",
     "valid": true
   },
@@ -50073,6 +50457,10 @@
   },
   {
     "text": "திசை",
+    "valid": true
+  },
+  {
+    "text": "திட்ட வரைவுகள்",
     "valid": true
   },
   {
@@ -50373,6 +50761,10 @@
   },
   {
     "text": "திறந்த கட்டணப் பட்டியல்கள்",
+    "valid": true
+  },
+  {
+    "text": "திறந்த நாள்",
     "valid": true
   },
   {
@@ -50916,6 +51308,10 @@
     "valid": true
   },
   {
+    "text": "தொடக்கம்: {time}",
+    "valid": true
+  },
+  {
     "text": "தொடங்கவில்லை",
     "valid": true
   },
@@ -51405,6 +51801,10 @@
   },
   {
     "text": "நிகழ்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுகள் மற்றும் மன்றங்கள்",
     "valid": true
   },
   {
@@ -52508,6 +52908,10 @@
     "valid": true
   },
   {
+    "text": "பங்கேற்பாளர்: {name}",
+    "valid": true
+  },
+  {
     "text": "பங்கேற்பின் அடிப்படையில் வருகையைப் பரிந்துரைக்கவும்",
     "valid": true
   },
@@ -52661,6 +53065,10 @@
   },
   {
     "text": "பணத்தைத் திருப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணப்பை",
     "valid": true
   },
   {
@@ -52993,6 +53401,10 @@
   },
   {
     "text": "பணியைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பண்பாடு",
     "valid": true
   },
   {
@@ -54176,6 +54588,10 @@
     "valid": true
   },
   {
+    "text": "பார்வையாளர்கள்: {list}",
+    "valid": true
+  },
+  {
     "text": "பாலியல்",
     "valid": true
   },
@@ -54704,6 +55120,10 @@
     "valid": true
   },
   {
+    "text": "பொதுமக்கள்",
+    "valid": true
+  },
+  {
     "text": "பொத்தான்களும் இணைப்புகளும் மாறுபாட்டுச் சரிபார்ப்பில் தேற on-brand ({onBrand}) மற்றும் brand-primary-text ({brandText}) ஐப் புதுப்பிக்கவும்.",
     "valid": true
   },
@@ -55109,6 +55529,18 @@
   },
   {
     "text": "மனிதவளம்",
+    "valid": true
+  },
+  {
+    "text": "மன்ற உறுப்பினர் விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மன்றங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மன்றம்",
     "valid": true
   },
   {
@@ -55852,6 +56284,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு: {time}",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள்",
     "valid": true
   },
@@ -55909,6 +56345,10 @@
   },
   {
     "text": "முடிவெடுக்கப்பட்ட நேரம்: {time}",
+    "valid": true
+  },
+  {
+    "text": "முடிவெடுத்த நேரம்: {time}",
     "valid": true
   },
   {
@@ -56057,6 +56497,10 @@
   },
   {
     "text": "முன்னாள் மாணவர்களைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர்கள்",
     "valid": true
   },
   {
@@ -57000,6 +57444,10 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பதிவு: {time}",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவுகளைப் பார்",
     "valid": true
   },
@@ -57149,6 +57597,14 @@
   },
   {
     "text": "வளாக அட்டைகள், பணப்பை இருப்பு, கணக்குப் பதிவுகள், பணம் சேர்ப்புகள் மற்றும் செலவு வரம்புகளைக் காண்க.",
+    "valid": true
+  },
+  {
+    "text": "வளாக நிகழ்வுகள், மன்றங்கள், பதிவுகள் மற்றும் இல்லப் புள்ளிகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வளாக நிகழ்வுகள், மன்றங்கள், பதிவுகள், இல்லப் புள்ளிகள் மற்றும் நிகழ்வுத் திட்ட வரைவுகள்.",
     "valid": true
   },
   {
@@ -58000,6 +58456,10 @@
     "valid": true
   },
   {
+    "text": "விருந்தினர்: {name}",
+    "valid": true
+  },
+  {
     "text": "விருப்பங்கள்",
     "valid": true
   },
@@ -58081,6 +58541,10 @@
   },
   {
     "text": "விலகிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "விலகிய நாள்: {date}",
     "valid": true
   },
   {
