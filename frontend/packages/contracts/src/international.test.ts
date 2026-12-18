@@ -5,6 +5,8 @@ import {
   InternationalProfilePatchSchema,
   VisaRecordPatchSchema,
   MobilityChecklistDecisionInputSchema,
+} from "./international-inputs";
+import {
   CreditTransferSchema,
   ExchangeAgreementSchema,
   ExchangeEnrolmentSchema,
