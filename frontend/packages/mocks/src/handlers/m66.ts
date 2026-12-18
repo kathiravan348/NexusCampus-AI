@@ -179,7 +179,7 @@ export const m66Handlers = [
       .map((row) =>
         full ? row : { ...row, marks: row.marks.filter((mark) => own.has(mark.learnerId)) },
       )
-      .filter((row) => row.marks.length > 0)
+      .filter((row) => full || row.marks.length > 0)
       .sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt));
     return list(ctx, rows, pageSchema(TripRollCallSchema));
   }),
