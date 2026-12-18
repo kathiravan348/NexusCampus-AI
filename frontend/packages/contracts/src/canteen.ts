@@ -199,3 +199,64 @@ export const DemandForecastSchema = z
     }
   });
 export type DemandForecast = z.infer<typeof DemandForecastSchema>;
+
+export const MenuItemInputSchema = z.strictObject(MenuItemSchema.shape).omit({
+  id: true,
+  tenantId: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type MenuItemInput = z.infer<typeof MenuItemInputSchema>;
+
+export const DailyMenuInputSchema = DailyMenuSchema.omit({
+  id: true,
+  tenantId: true,
+  publishedAt: true,
+});
+export type DailyMenuInput = z.infer<typeof DailyMenuInputSchema>;
+
+export const MealPlanInputSchema = z
+  .strictObject(MealPlanSchema.shape)
+  .omit({ id: true, tenantId: true, status: true })
+  .refine((plan) => plan.endsOn >= plan.startsOn, {
+    message: "endsOn is before startsOn",
+    path: ["endsOn"],
+  });
+export type MealPlanInput = z.infer<typeof MealPlanInputSchema>;
+
+export const MealPlanStatusInputSchema = z.strictObject({ status: MealPlanSchema.shape.status });
+export type MealPlanStatusInput = z.infer<typeof MealPlanStatusInputSchema>;
+
+export const PreOrderInputSchema = z.strictObject(PreOrderSchema.shape).pick({
+  learnerId: true,
+  dailyMenuId: true,
+  itemIds: true,
+});
+export type PreOrderInput = z.infer<typeof PreOrderInputSchema>;
+
+export const PosSaleInputSchema = z
+  .strictObject(PosSaleSchema.shape)
+  .omit({
+    id: true,
+    tenantId: true,
+    walletEntryId: true,
+    recordedByStaffProfileId: true,
+    allergyOverride: true,
+  })
+  .extend({ deviceId: IdSchema, overrideReason: trimmed(300).nullable() })
+  .superRefine((sale, ctx) => {
+    if ((sale.buyerKind === "guest") === (sale.buyerRefId !== null)) {
+      issue(ctx, "buyerRefId", "Invalid buyer");
+    }
+    if (sale.lines.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0) !== sale.total) {
+      issue(ctx, "total", "Invalid total");
+    }
+  });
+export type PosSaleInput = z.infer<typeof PosSaleInputSchema>;
+
+export const ForecastDecisionInputSchema = z.discriminatedUnion("decision", [
+  z.strictObject({ decision: z.literal("accepted") }),
+  z.strictObject({ decision: z.literal("rejected") }),
+  z.strictObject({ decision: z.literal("edited"), lines: DemandForecastSchema.shape.lines }),
+]);
+export type ForecastDecisionInput = z.infer<typeof ForecastDecisionInputSchema>;
