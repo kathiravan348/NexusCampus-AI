@@ -899,6 +899,17 @@ Open **Placement & careers** where your institution has enabled it and your role
 
 Connect to see placement data when offline. Managing recruiters and drives, applying or withdrawing, recording round results and offers, logging guidance sessions, requesting résumé reviews and deciding on job matches are not available on this screen yet.
 
+## Internships & apprenticeships
+
+Open **Internships & apprenticeships** where your institution has enabled it and your role can view internships. Managers see all internships across the institution, faculty mentors see the internships they mentor, and learners see only their own. Each tab loads only when you open it.
+
+- In **Internships**, filter by **Status** (**Planned**, **Active**, **Completed**, or **Terminated**) and **Kind** (**Internship**, **Apprenticeship**, or **Industrial training**) to view internships in the server's order with learner, host, role, kind, status, start and end dates in your institution's time zone, faculty mentor, required hours, credits, monthly stipend (or **Unpaid**), and any termination reason. Choose **Show details** to view the workplace supervisor's name and email.
+- In **Logbook**, filter by **Internship** and **Status** (**Draft — only you can see this**, **Submitted**, **Approved**, or **Returned**) to view weekly logbook entries in chronological order with week starting date, hours, status and approval time. Draft weeks are visible only to the learner who wrote them. Choose **Show entry** to view the recorded tasks, learning reflection, and any supervisor comment on a **Returned** week.
+- In **Reviews**, filter by **Internship** to view employer reviews with stage (**Mid-point** or **Final**), submission channel (**Portal link** or **Mentor entry**), submission time, criteria ratings worded as **… of 5**, hire recommendation (**Yes**, **No**, or **Not stated**), and comments.
+- In **AI summaries**, filter by **Internship** and **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review AI-generated summaries of logbook weeks for managers and mentors. Every summary is labelled **AI suggestion — a person decides** and shows the weeks covered, summary text, reasons, decision, and decider details (or **Not decided**). Learners see **No summaries to show**.
+
+When offline, **Showing saved data** appears and previously loaded data remains readable from the device cache. Creating or editing internships, writing logbook weeks offline, approving or returning weeks, issuing employer review links, and deciding on AI summaries are not available on this screen yet.
+
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.

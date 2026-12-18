@@ -48,7 +48,7 @@
 | NEX-528 | M65 Sports & athletics screens, read only (D197: writes split to NEX-588 / 589) | C | done | Gemini | 559, 527 |
 | NEX-529 | M66 Trips & consent screens, read only (D197: writes split to NEX-590 / 591) | C | done | Gemini | 560, 528 |
 | NEX-530 | M67 Placement & careers screens, read only (AI suggestions, a person decides; D197: writes split to NEX-592 / 593) | C | done | Gemini | 561, 529 |
-| NEX-531 | M68 Internships & apprenticeships screens, read only (D197: writes split to NEX-594 / 595) | C | planned | → Gemini | 562, 530 |
+| NEX-531 | M68 Internships & apprenticeships screens, read only (D197: writes split to NEX-594 / 595) | C | done | Gemini | 562, 530 |
 | NEX-532 | M69 International & mobility screens, read only (D197: writes split to NEX-596 / 597) | C | planned | → Gemini | 563, 531 |
 | NEX-533 | M70 Alumni & fundraising | C | planned | → Gemini | 564, 532 |
 | NEX-534 | Stage 6 review build: walkthrough per persona × institution type, Playwright smoke | C | draft | — | 518–533 |

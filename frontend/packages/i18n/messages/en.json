@@ -27075,6 +27075,298 @@
     "message": "Approve logbooks",
     "description": "Permission description: Approve or return logbook weeks and hours."
   },
+  "m68.nav.title": {
+    "message": "Internships & apprenticeships",
+    "description": "Navigation and page title for the M68 Internships & apprenticeships module."
+  },
+  "m68.nav.summary": {
+    "message": "Internships, weekly logbooks, employer reviews and AI summaries.",
+    "description": "One-line summary on the home tile for M68 Internships & apprenticeships."
+  },
+  "m68.page.intro": {
+    "message": "View internships and apprenticeships, weekly logbook entries, employer reviews and AI logbook summaries.",
+    "description": "Introductory paragraph under the M68 page heading."
+  },
+  "m68.page.offline": {
+    "message": "Showing saved data.",
+    "description": "Status message shown on M68 when the browser is offline."
+  },
+  "m68.tab.internships": {
+    "message": "Internships",
+    "description": "Tab label for the internships list in M68."
+  },
+  "m68.tab.logbook": {
+    "message": "Logbook",
+    "description": "Tab label for weekly logbook entries in M68."
+  },
+  "m68.tab.reviews": {
+    "message": "Reviews",
+    "description": "Tab label for employer reviews in M68."
+  },
+  "m68.tab.summaries": {
+    "message": "AI summaries",
+    "description": "Tab label for AI logbook summaries in M68."
+  },
+  "m68.common.none": {
+    "message": "—",
+    "description": "Placeholder dash when an optional M68 field is empty."
+  },
+  "m68.common.unknownInternship": {
+    "message": "Internship",
+    "description": "Fallback label when an internship record is not yet loaded."
+  },
+  "m68.filter.status": {
+    "message": "Status",
+    "description": "Filter label for status in M68 lists."
+  },
+  "m68.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in M68 status filter."
+  },
+  "m68.filter.kind": {
+    "message": "Kind",
+    "description": "Filter label for internship kind in M68."
+  },
+  "m68.filter.allKinds": {
+    "message": "All kinds",
+    "description": "Default option in M68 internship kind filter."
+  },
+  "m68.filter.internship": {
+    "message": "Internship",
+    "description": "Filter label for selecting an internship in M68 tabs."
+  },
+  "m68.filter.allInternships": {
+    "message": "All internships",
+    "description": "Default option in M68 internship picker."
+  },
+  "m68.filter.decision": {
+    "message": "Decision",
+    "description": "Filter label for AI logbook summary decision."
+  },
+  "m68.filter.allDecisions": {
+    "message": "All decisions",
+    "description": "Default option in M68 AI summary decision filter."
+  },
+  "m68.internship.kind.internship": {
+    "message": "Internship",
+    "description": "Internship kind enum label: internship."
+  },
+  "m68.internship.kind.apprenticeship": {
+    "message": "Apprenticeship",
+    "description": "Internship kind enum label: apprenticeship."
+  },
+  "m68.internship.kind.industrialTraining": {
+    "message": "Industrial training",
+    "description": "Internship kind enum label: industrial_training."
+  },
+  "m68.internship.status.planned": {
+    "message": "Planned",
+    "description": "Internship status enum label: planned."
+  },
+  "m68.internship.status.active": {
+    "message": "Active",
+    "description": "Internship status enum label: active."
+  },
+  "m68.internship.status.completed": {
+    "message": "Completed",
+    "description": "Internship status enum label: completed."
+  },
+  "m68.internship.status.terminated": {
+    "message": "Terminated",
+    "description": "Internship status enum label: terminated."
+  },
+  "m68.internship.empty": {
+    "message": "No internships to show",
+    "description": "Empty state title when no internships match."
+  },
+  "m68.internship.dates": {
+    "message": "{starts} – {ends}",
+    "description": "Start and end dates of an internship."
+  },
+  "m68.internship.mentor": {
+    "message": "Mentor: {name}",
+    "description": "Faculty mentor name on an internship card."
+  },
+  "m68.internship.requiredHours": {
+    "message": "Required hours: {hours}",
+    "description": "Required hours on an internship card."
+  },
+  "m68.internship.credits": {
+    "message": "Credits: {credits}",
+    "description": "Academic credits on an internship card."
+  },
+  "m68.internship.stipendPerMonth": {
+    "message": "{amount} / month",
+    "description": "Formatted monthly stipend on an internship card."
+  },
+  "m68.internship.unpaid": {
+    "message": "Unpaid",
+    "description": "Label when an internship has no monthly stipend."
+  },
+  "m68.internship.terminatedReason": {
+    "message": "Terminated reason: {reason}",
+    "description": "Reason shown on a terminated internship card."
+  },
+  "m68.internship.showDetails": {
+    "message": "Show details",
+    "description": "Button to reveal workplace supervisor contact details on an internship."
+  },
+  "m68.internship.hideDetails": {
+    "message": "Hide details",
+    "description": "Button to hide workplace supervisor contact details on an internship."
+  },
+  "m68.internship.supervisor": {
+    "message": "Supervisor: {name} ({email})",
+    "description": "Workplace supervisor name and email shown only inside an opened internship."
+  },
+  "m68.logbook.status.draft": {
+    "message": "Draft — only you can see this",
+    "description": "Logbook entry status enum label for draft, indicating learner-only visibility."
+  },
+  "m68.logbook.status.submitted": {
+    "message": "Submitted",
+    "description": "Logbook entry status enum label: submitted."
+  },
+  "m68.logbook.status.approved": {
+    "message": "Approved",
+    "description": "Logbook entry status enum label: approved."
+  },
+  "m68.logbook.status.returned": {
+    "message": "Returned",
+    "description": "Logbook entry status enum label: returned."
+  },
+  "m68.logbook.empty": {
+    "message": "No logbook entries to show",
+    "description": "Empty state title when no logbook weeks match."
+  },
+  "m68.logbook.weekStarting": {
+    "message": "Week starting {date}",
+    "description": "Heading for a weekly logbook entry."
+  },
+  "m68.logbook.hours": {
+    "message": "{hours} hours",
+    "description": "Hours logged in a logbook week."
+  },
+  "m68.logbook.approvedAt": {
+    "message": "Approved: {time}",
+    "description": "Approval timestamp (or dash) on a logbook week card."
+  },
+  "m68.logbook.showEntry": {
+    "message": "Show entry",
+    "description": "Disclosure button to reveal tasks, learning and returned supervisor comment."
+  },
+  "m68.logbook.hideEntry": {
+    "message": "Hide entry",
+    "description": "Disclosure button to hide tasks, learning and returned supervisor comment."
+  },
+  "m68.logbook.tasksLabel": {
+    "message": "Tasks",
+    "description": "Subheading for tasks inside an opened logbook entry."
+  },
+  "m68.logbook.learningLabel": {
+    "message": "Learning",
+    "description": "Subheading for learning reflection inside an opened logbook entry."
+  },
+  "m68.logbook.supervisorCommentLabel": {
+    "message": "Supervisor comment",
+    "description": "Subheading for supervisor comment on a returned logbook entry."
+  },
+  "m68.review.stage.mid": {
+    "message": "Mid-point",
+    "description": "Employer review stage enum label: mid."
+  },
+  "m68.review.stage.final": {
+    "message": "Final",
+    "description": "Employer review stage enum label: final."
+  },
+  "m68.review.channel.portalLink": {
+    "message": "Portal link",
+    "description": "Employer review channel enum label: portal_link."
+  },
+  "m68.review.channel.mentorEntry": {
+    "message": "Mentor entry",
+    "description": "Employer review channel enum label: mentor_entry."
+  },
+  "m68.review.empty": {
+    "message": "No employer reviews to show",
+    "description": "Empty state title when no employer reviews match."
+  },
+  "m68.review.submittedVia": {
+    "message": "Submitted via: {channel}",
+    "description": "Channel through which an employer review was submitted."
+  },
+  "m68.review.submittedAt": {
+    "message": "Submitted: {time}",
+    "description": "Submission timestamp of an employer review."
+  },
+  "m68.review.ratingsLabel": {
+    "message": "Ratings",
+    "description": "Subheading for criteria ratings in an employer review."
+  },
+  "m68.review.scoreOfFive": {
+    "message": "{score} of 5",
+    "description": "Text score out of 5 for an employer review criterion."
+  },
+  "m68.review.recommendLabel": {
+    "message": "Recommend to hire: {value}",
+    "description": "Recommend-to-hire field on an employer review card."
+  },
+  "m68.review.recommendYes": {
+    "message": "Yes",
+    "description": "Recommend to hire value when true."
+  },
+  "m68.review.recommendNo": {
+    "message": "No",
+    "description": "Recommend to hire value when false."
+  },
+  "m68.review.recommendNotStated": {
+    "message": "Not stated",
+    "description": "Recommend to hire value when null."
+  },
+  "m68.review.commentsLabel": {
+    "message": "Comments: {comments}",
+    "description": "Comments line on an employer review card."
+  },
+  "m68.summary.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Required AI disclosure badge on every AI logbook summary."
+  },
+  "m68.summary.decision.pending": {
+    "message": "Pending",
+    "description": "AI logbook summary decision enum label: pending."
+  },
+  "m68.summary.decision.accepted": {
+    "message": "Accepted",
+    "description": "AI logbook summary decision enum label: accepted."
+  },
+  "m68.summary.decision.edited": {
+    "message": "Edited",
+    "description": "AI logbook summary decision enum label: edited."
+  },
+  "m68.summary.decision.rejected": {
+    "message": "Rejected",
+    "description": "AI logbook summary decision enum label: rejected."
+  },
+  "m68.summary.empty": {
+    "message": "No summaries to show",
+    "description": "Empty state title when no AI logbook summaries are returned (including for learners)."
+  },
+  "m68.summary.weeksCovered": {
+    "message": "Weeks covered: {from} – {to}",
+    "description": "Date range of logbook weeks covered by an AI summary."
+  },
+  "m68.summary.reasonsLabel": {
+    "message": "Reasons",
+    "description": "Subheading for AI reasoning/sources on a logbook summary card."
+  },
+  "m68.summary.decidedBy": {
+    "message": "Decided by {name} · {time}",
+    "description": "Decider staff name and decision timestamp on an AI logbook summary."
+  },
+  "m68.summary.notDecided": {
+    "message": "Not decided",
+    "description": "Shown when an AI logbook summary has not been decided yet."
+  },
   "m69.permission.internationalRead": {
     "message": "View international",
     "description": "Permission description: View international profiles, visas and exchanges."
