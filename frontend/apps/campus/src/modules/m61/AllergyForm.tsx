@@ -1,6 +1,8 @@
 import {
   AllergenTagSchema,
+  AllergyInputSchema,
   AllergySeveritySchema,
+  AllergyUpdateInputSchema,
   type AllergenTag,
   type Allergy,
   type AllergyInput,
@@ -14,9 +16,44 @@ import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
 import { m61ErrorKey, m61FieldPaths, useLearnerPickerData } from "./actionError";
 import { M61FormFooter, OnlineCareModal } from "./FormParts";
-import { validateAllergy } from "./validation";
+import { HealthFileField } from "./HealthFileField";
+import type { ValidationResult } from "./validation";
 
 type Notice = (key: MessageKey) => void;
+type AllergyFieldError = "learnerId" | "allergen" | "emergencyPlanFileId";
+
+function validateAllergyForm(
+  isEdit: boolean,
+  v: {
+    learnerId: string;
+    allergen: string;
+    severity: AllergySeverity;
+    tags: readonly AllergenTag[];
+    reaction: string;
+    emergencyPlanFileId: string | null;
+  },
+): ValidationResult<AllergyInput | AllergyUpdateInput, AllergyFieldError> {
+  const fields: Partial<Record<AllergyFieldError, MessageKey>> = {};
+  if (!isEdit && !v.learnerId) fields.learnerId = "m61.allergy.learnerRequired";
+  if (!v.allergen.trim()) fields.allergen = "m61.allergy.allergenRequired";
+  if (v.severity === "anaphylaxis" && v.emergencyPlanFileId === null) {
+    fields.emergencyPlanFileId = "m61.allergy.anaphylaxisPlanNote";
+  }
+  if (Object.keys(fields).length > 0) return { ok: false, fields };
+  const base = {
+    allergen: v.allergen.trim(),
+    allergenTags: [...v.tags],
+    severity: v.severity,
+    reaction: v.reaction.trim() || null,
+    emergencyPlanFileId: v.emergencyPlanFileId,
+  };
+  const parsed = isEdit
+    ? AllergyUpdateInputSchema.safeParse(base)
+    : AllergyInputSchema.safeParse({ ...base, learnerId: v.learnerId });
+  return parsed.success
+    ? { ok: true, data: parsed.data }
+    : { ok: false, fields: {}, form: "m61.action.invalid" };
+}
 
 function AllergyFields({
   allergy,
@@ -37,16 +74,15 @@ function AllergyFields({
     severity: (allergy?.severity ?? "mild") as AllergySeverity,
     tags: (allergy?.allergenTags ?? []) as readonly AllergenTag[],
     reaction: allergy?.reaction ?? "",
+    emergencyPlanFileId: allergy?.emergencyPlanFileId ?? null,
   });
-  const [errors, setErrors] = useState<Partial<Record<"learnerId" | "allergen", MessageKey>>>({});
+  const [errors, setErrors] = useState<Partial<Record<AllergyFieldError, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
   const isEdit = allergy !== undefined;
-  const blocked = f.severity === "anaphylaxis";
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (blocked) return;
-    const res = validateAllergy(isEdit, f);
+    const res = validateAllergyForm(isEdit, f);
     if (!res.ok) {
       setErrors(res.fields);
       return setSubmitError(res.form ?? null);
@@ -67,7 +103,14 @@ function AllergyFields({
       const paths = m61FieldPaths(err);
       if (paths.has("learnerId")) setErrors({ learnerId: "m61.allergy.learnerRequired" });
       else if (paths.has("allergen")) setErrors({ allergen: "m61.allergy.allergenRequired" });
-      else setSubmitError(m61ErrorKey(err));
+      else if (paths.has("emergencyPlanFileId")) {
+        setErrors({
+          emergencyPlanFileId:
+            f.severity === "anaphylaxis" && f.emergencyPlanFileId === null
+              ? "m61.allergy.anaphylaxisPlanNote"
+              : "m61.file.checkFailed",
+        });
+      } else setSubmitError(m61ErrorKey(err));
     }
   }
 
@@ -82,8 +125,8 @@ function AllergyFields({
           required
           className="min-h-11"
           onChange={(e) => {
-            setF((p) => ({ ...p, learnerId: e.target.value }));
-            setErrors((p) => ({ ...p, learnerId: undefined }));
+            setF((p) => ({ ...p, learnerId: e.target.value, emergencyPlanFileId: null }));
+            setErrors((p) => ({ ...p, learnerId: undefined, emergencyPlanFileId: undefined }));
           }}
           {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}
         />
@@ -109,14 +152,23 @@ function AllergyFields({
           }))}
           value={f.severity}
           className="min-h-11"
-          onChange={(e) => setF((p) => ({ ...p, severity: e.target.value as AllergySeverity }))}
+          onChange={(e) => {
+            setF((p) => ({ ...p, severity: e.target.value as AllergySeverity }));
+            setErrors((p) => ({ ...p, emergencyPlanFileId: undefined }));
+          }}
         />
       </div>
-      {blocked && (
-        <p role="alert" className="text-body-sm text-warning-text">
-          {t("m61.allergy.anaphylaxisPlanNote")}
-        </p>
-      )}
+      <HealthFileField
+        learnerId={f.learnerId}
+        purpose="allergy_plan"
+        fileId={f.emergencyPlanFileId}
+        required={f.severity === "anaphylaxis"}
+        error={errors.emergencyPlanFileId}
+        onChange={(fileId) => {
+          setF((p) => ({ ...p, emergencyPlanFileId: fileId }));
+          setErrors((p) => ({ ...p, emergencyPlanFileId: undefined }));
+        }}
+      />
       <fieldset className="space-y-2">
         <legend className="text-body-sm font-medium text-text-primary">
           {t("m61.allergy.tagsLabel")}
@@ -146,7 +198,6 @@ function AllergyFields({
       <M61FormFooter
         pending={add.isPending || update.isPending}
         submitKey={isEdit ? "common.save" : "m61.allergy.addAction"}
-        submitDisabled={blocked}
         error={submitError}
         onClose={onClose}
       />

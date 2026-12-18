@@ -5,6 +5,7 @@ import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { HealthFileOpen } from "./HealthFileOpen";
 import { ImmunisationFormModal } from "./ImmunisationForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
@@ -35,7 +36,7 @@ export function ImmunisationsTab() {
       ) : (
         <ul aria-label={t("m61.tab.immunisations")} className="grid gap-2 sm:grid-cols-2">
           {immunisations.data.items.map((item) => (
-            <ImmunisationCard key={item.id} item={item} />
+            <ImmunisationCard key={item.id} item={item} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -43,7 +44,13 @@ export function ImmunisationsTab() {
   );
 }
 
-function ImmunisationCard({ item }: { readonly item: Immunisation }) {
+function ImmunisationCard({
+  item,
+  onNotice,
+}: {
+  readonly item: Immunisation;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const date = useCalendarDate();
   const learner = usePatientName("learner", item.learnerId);
@@ -60,8 +67,13 @@ function ImmunisationCard({ item }: { readonly item: Immunisation }) {
         {t("m61.immunisation.givenOn", { date: date(item.givenOn) })}
       </p>
       {item.evidenceFileId !== null && (
-        <div className="pt-1">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <Badge tone="info">{t("m61.immunisation.evidenceOnFile")}</Badge>
+          <HealthFileOpen
+            fileId={item.evidenceFileId}
+            purpose="immunisation_evidence"
+            onNotice={onNotice}
+          />
         </div>
       )}
     </li>

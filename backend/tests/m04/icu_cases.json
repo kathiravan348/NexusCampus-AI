@@ -2116,7 +2116,7 @@
     "valid": true
   },
   {
-    "text": "An anaphylaxis allergy needs its plan file — add it when file upload arrives",
+    "text": "An anaphylaxis allergy needs its emergency plan",
     "valid": true
   },
   {
@@ -2685,6 +2685,10 @@
   },
   {
     "text": "At most {max} hours, as requested.",
+    "valid": true
+  },
+  {
+    "text": "Attached",
     "valid": true
   },
   {
@@ -4008,6 +4012,10 @@
     "valid": true
   },
   {
+    "text": "Choose a PDF, JPEG or PNG file",
+    "valid": true
+  },
+  {
     "text": "Choose a borrower",
     "valid": true
   },
@@ -4116,6 +4124,10 @@
     "valid": true
   },
   {
+    "text": "Choose a learner before attaching a file",
+    "valid": true
+  },
+  {
     "text": "Choose a learner for this restriction.",
     "valid": true
   },
@@ -4141,6 +4153,10 @@
   },
   {
     "text": "Choose a leave type.",
+    "valid": true
+  },
+  {
+    "text": "Choose a non-empty file",
     "valid": true
   },
   {
@@ -5189,6 +5205,10 @@
   },
   {
     "text": "Could not submit. Check your answers and try again.",
+    "valid": true
+  },
+  {
+    "text": "Could not upload — try again",
     "valid": true
   },
   {
@@ -6756,6 +6776,10 @@
     "valid": true
   },
   {
+    "text": "Emergency plan",
+    "valid": true
+  },
+  {
     "text": "Emergency plan on file",
     "valid": true
   },
@@ -7652,6 +7676,10 @@
     "valid": true
   },
   {
+    "text": "Evidence file",
+    "valid": true
+  },
+  {
     "text": "Evidence linked.",
     "valid": true
   },
@@ -7989,6 +8017,10 @@
   },
   {
     "text": "File kind",
+    "valid": true
+  },
+  {
+    "text": "File must be 10 MB or smaller",
     "valid": true
   },
   {
@@ -13544,6 +13576,10 @@
     "valid": true
   },
   {
+    "text": "Open evidence",
+    "valid": true
+  },
+  {
     "text": "Open file",
     "valid": true
   },
@@ -13897,6 +13933,26 @@
   },
   {
     "text": "PDF மட்டும்",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG or PNG, up to 10 MB",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG या PNG फ़ाइल चुनें",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG या PNG, अधिकतम 10 MB",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG அல்லது PNG கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "PDF, JPEG அல்லது PNG, அதிகபட்சம் 10 MB",
     "valid": true
   },
   {
@@ -19616,6 +19672,14 @@
     "valid": true
   },
   {
+    "text": "This file can't be opened",
+    "valid": true
+  },
+  {
+    "text": "This file could not be checked — choose it again",
+    "valid": true
+  },
+  {
     "text": "This flag was already decided. Refresh and try again",
     "valid": true
   },
@@ -20509,6 +20573,10 @@
   },
   {
     "text": "Uploading teaching files needs a connection.",
+    "valid": true
+  },
+  {
+    "text": "Uploading…",
     "valid": true
   },
   {
@@ -25820,6 +25888,14 @@
     "valid": true
   },
   {
+    "text": "अपलोड नहीं हो सका — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
+    "text": "अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
     "text": "अपील मसौदे",
     "valid": true
   },
@@ -27412,6 +27488,10 @@
     "valid": true
   },
   {
+    "text": "आपातकालीन योजना",
+    "valid": true
+  },
+  {
     "text": "आपातकालीन योजना फ़ाइल में है",
     "valid": true
   },
@@ -28121,6 +28201,10 @@
   },
   {
     "text": "इस प्रस्ताव की स्थिति पहले ही बदल चुकी है। पृष्ठ ताज़ा कर स्थिति जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ाइल की जाँच नहीं हो सकी — इसे फिर से चुनें",
     "valid": true
   },
   {
@@ -29136,7 +29220,7 @@
     "valid": true
   },
   {
-    "text": "एनाफ़िलैक्सिस एलर्जी के लिए इसकी योजना फ़ाइल आवश्यक है — फ़ाइल अपलोड उपलब्ध होने पर इसे जोड़ें",
+    "text": "एनाफ़िलैक्सिस एलर्जी के लिए इसकी आपातकालीन योजना आवश्यक है",
     "valid": true
   },
   {
@@ -31865,6 +31949,10 @@
   },
   {
     "text": "गेट से गुजरने वाले आगंतुक या वाहन को दर्ज करें। ऑफ़लाइन भी काम करता है।",
+    "valid": true
+  },
+  {
+    "text": "गैर-खाली फ़ाइल चुनें",
     "valid": true
   },
   {
@@ -37228,6 +37316,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल 10 MB या उससे छोटी होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल अपलोड करें",
     "valid": true
   },
@@ -37257,6 +37349,10 @@
   },
   {
     "text": "फ़ाइल बदल गई या पहुँची नहीं। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल संलग्न करने से पहले शिक्षार्थी चुनें",
     "valid": true
   },
   {
@@ -39481,6 +39577,10 @@
   },
   {
     "text": "यह प्रति अब शेल्फ़ पर नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ाइल खोली नहीं जा सकती",
     "valid": true
   },
   {
@@ -42276,6 +42376,10 @@
     "valid": true
   },
   {
+    "text": "संलग्न",
+    "valid": true
+  },
+  {
     "text": "संवाद",
     "valid": true
   },
@@ -43628,11 +43732,19 @@
     "valid": true
   },
   {
+    "text": "साक्ष्य खोलें",
+    "valid": true
+  },
+  {
     "text": "साक्ष्य जोड़ दिया गया।",
     "valid": true
   },
   {
     "text": "साक्ष्य जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "साक्ष्य फ़ाइल",
     "valid": true
   },
   {
@@ -45548,7 +45660,7 @@
     "valid": true
   },
   {
-    "text": "அனாபிலாக்சிஸ் ஒவ்வாமைக்கு அதன் திட்டக் கோப்பு தேவை — கோப்பு பதிவேற்றம் வந்ததும் அதைச் சேர்க்கவும்",
+    "text": "அனாபிலாக்சிஸ் ஒவ்வாமைக்கு அதன் அவசரத் திட்டம் தேவை",
     "valid": true
   },
   {
@@ -46369,6 +46481,10 @@
   },
   {
     "text": "அவசரச் செய்திகளை அனுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அவசரத் திட்டம்",
     "valid": true
   },
   {
@@ -47977,6 +48093,14 @@
   },
   {
     "text": "இந்தக் கொள்முதல் கோரிக்கையை ரத்துசெய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோப்பைச் சரிபார்க்க முடியவில்லை — மீண்டும் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோப்பைத் திறக்க முடியாது",
     "valid": true
   },
   {
@@ -53408,6 +53532,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பு 10 MB அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "கோப்பு ஆதாரம்",
     "valid": true
   },
@@ -53433,6 +53561,10 @@
   },
   {
     "text": "கோப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பை இணைப்பதற்கு முன் மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -54108,7 +54240,15 @@
     "valid": true
   },
   {
+    "text": "சான்றுக் கோப்பு",
+    "valid": true
+  },
+  {
     "text": "சான்றைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
+    "text": "சான்றைத் திற",
     "valid": true
   },
   {
@@ -59416,7 +59556,15 @@
     "valid": true
   },
   {
+    "text": "பதிவேற்ற முடியவில்லை — மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பதிவேற்ற வசதி பின்னர் கிடைக்கும்",
+    "valid": true
+  },
+  {
+    "text": "பதிவேற்றப்படுகிறது…",
     "valid": true
   },
   {
@@ -65041,6 +65189,10 @@
   },
   {
     "text": "வெற்றி",
+    "valid": true
+  },
+  {
+    "text": "வெற்று அல்லாத கோப்பைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {

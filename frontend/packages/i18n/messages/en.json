@@ -26104,8 +26104,8 @@
     "description": "Field label for optional allergy reaction details"
   },
   "m61.allergy.anaphylaxisPlanNote": {
-    "message": "An anaphylaxis allergy needs its plan file — add it when file upload arrives",
-    "description": "Message shown when anaphylaxis severity is selected while file upload is not yet available"
+    "message": "An anaphylaxis allergy needs its emergency plan",
+    "description": "Validation error when an anaphylaxis allergy is submitted without an emergency plan file"
   },
   "m61.allergy.added": {
     "message": "Allergy added",
@@ -26218,6 +26218,66 @@
   "m61.incident.descriptionRequired": {
     "message": "Enter what happened",
     "description": "Validation error when incident description is blank"
+  },
+  "m61.file.planLabel": {
+    "message": "Emergency plan",
+    "description": "Field label for attaching an allergy emergency plan file"
+  },
+  "m61.file.evidenceLabel": {
+    "message": "Evidence file",
+    "description": "Field label for attaching an immunisation evidence file"
+  },
+  "m61.file.hint": {
+    "message": "PDF, JPEG or PNG, up to 10 MB",
+    "description": "Hint showing allowed file types and maximum size for health file uploads"
+  },
+  "m61.file.chooseLearnerFirst": {
+    "message": "Choose a learner before attaching a file",
+    "description": "Helper text when the health file input is disabled until a learner is selected"
+  },
+  "m61.file.uploading": {
+    "message": "Uploading…",
+    "description": "Status text shown while a health file is uploading"
+  },
+  "m61.file.attached": {
+    "message": "Attached",
+    "description": "Badge shown when a health file is attached to an allergy or immunisation form"
+  },
+  "m61.file.remove": {
+    "message": "Remove",
+    "description": "Button label to detach an uploaded health file from the form"
+  },
+  "m61.file.openPlan": {
+    "message": "Open plan",
+    "description": "Button label to open an allergy emergency plan file in a new tab"
+  },
+  "m61.file.openEvidence": {
+    "message": "Open evidence",
+    "description": "Button label to open an immunisation evidence file in a new tab"
+  },
+  "m61.file.unsupportedType": {
+    "message": "Choose a PDF, JPEG or PNG file",
+    "description": "Validation error when a selected health file is not PDF, JPEG or PNG"
+  },
+  "m61.file.tooLarge": {
+    "message": "File must be 10 MB or smaller",
+    "description": "Validation error when a selected health file exceeds 10 MB"
+  },
+  "m61.file.empty": {
+    "message": "Choose a non-empty file",
+    "description": "Validation error when a selected health file is empty"
+  },
+  "m61.file.checkFailed": {
+    "message": "This file could not be checked — choose it again",
+    "description": "Error shown when a health file fails server verification (HTTP 422)"
+  },
+  "m61.file.uploadFailed": {
+    "message": "Could not upload — try again",
+    "description": "Generic error shown when a health file upload fails"
+  },
+  "m61.file.cannotOpen": {
+    "message": "This file can't be opened",
+    "description": "Notice shown when a health file link cannot be opened (HTTP 403 or 404)"
   },
   "m62.nav.title": {
     "message": "Wellbeing & safeguarding",
