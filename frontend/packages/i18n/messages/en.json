@@ -30067,6 +30067,438 @@
     "message": "Rejected",
     "description": "AI risk draft decision badge: rejected by a person."
   },
+  "m66.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown next to disabled online-only write controls in M66 when the device is offline."
+  },
+  "m66.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Generic 409 conflict error shown when an M66 record changed before the action completed."
+  },
+  "m66.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when the user lacks permission for an M66 action (HTTP 403)."
+  },
+  "m66.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M66 target record is not found (HTTP 404)."
+  },
+  "m66.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Fallback validation error message for an M66 form (HTTP 400/422)."
+  },
+  "m66.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Fallback error message when an M66 write request fails unexpectedly."
+  },
+  "m66.action.saving": {
+    "message": "Saving…",
+    "description": "Button label shown while an M66 write mutation is in progress."
+  },
+  "m66.action.edit": {
+    "message": "Edit",
+    "description": "Button label to edit a trip in planning or open for consent status."
+  },
+  "m66.trip.plan": {
+    "message": "Plan trip",
+    "description": "Button label on the Trips tab to open the create trip modal."
+  },
+  "m66.trip.planTitle": {
+    "message": "Plan trip",
+    "description": "Modal title for creating a new trip and its first version."
+  },
+  "m66.trip.editTitle": {
+    "message": "Edit trip",
+    "description": "Modal title for editing an existing trip."
+  },
+  "m66.trip.created": {
+    "message": "Trip planned",
+    "description": "Live status notice after creating a new trip."
+  },
+  "m66.trip.updated": {
+    "message": "Trip updated",
+    "description": "Live status notice after updating a trip."
+  },
+  "m66.trip.form.campus": {
+    "message": "Campus",
+    "description": "Select label for the campus in the trip form."
+  },
+  "m66.trip.form.campusRequired": {
+    "message": "Choose a campus",
+    "description": "Validation error when no campus is selected in the trip form."
+  },
+  "m66.trip.form.title": {
+    "message": "Trip title",
+    "description": "Input label for the trip title."
+  },
+  "m66.trip.form.titleRequired": {
+    "message": "Enter a trip title",
+    "description": "Validation error when the trip title is empty."
+  },
+  "m66.trip.form.leader": {
+    "message": "Trip leader",
+    "description": "Select label for the trip leader staff profile."
+  },
+  "m66.trip.form.leaderRequired": {
+    "message": "Choose a trip leader",
+    "description": "Validation error when no trip leader is chosen."
+  },
+  "m66.trip.form.staff": {
+    "message": "Additional staff",
+    "description": "Fieldset legend for selecting additional trip staff."
+  },
+  "m66.trip.form.learners": {
+    "message": "Learners",
+    "description": "Fieldset legend for selecting learners on the trip."
+  },
+  "m66.trip.form.learnersRequired": {
+    "message": "Select at least one learner",
+    "description": "Validation error when no learners are selected for a trip."
+  },
+  "m66.trip.form.save": {
+    "message": "Save trip",
+    "description": "Submit button label for creating or editing a trip."
+  },
+  "m66.version.add": {
+    "message": "New version",
+    "description": "Button label to publish a new version of a trip plan."
+  },
+  "m66.version.addTitle": {
+    "message": "Add trip version",
+    "description": "Modal title for publishing a new version of a trip."
+  },
+  "m66.version.added": {
+    "message": "New version saved — guardians are asked again",
+    "description": "Live status notice after publishing a new trip version (D192 rule 6)."
+  },
+  "m66.version.form.departsAt": {
+    "message": "Departs at",
+    "description": "Date-time input label for trip departure."
+  },
+  "m66.version.form.returnsAt": {
+    "message": "Returns at",
+    "description": "Date-time input label for trip return."
+  },
+  "m66.version.form.timeRequired": {
+    "message": "Enter a valid date and time",
+    "description": "Validation error for an invalid departure or itinerary time."
+  },
+  "m66.version.form.returnsAfterDeparts": {
+    "message": "Return time must be after departure time",
+    "description": "Validation error when returnsAt is not after departsAt."
+  },
+  "m66.version.form.destination": {
+    "message": "Destination",
+    "description": "Input label for the trip destination."
+  },
+  "m66.version.form.destinationRequired": {
+    "message": "Enter a destination",
+    "description": "Validation error when destination is empty."
+  },
+  "m66.version.form.costMinor": {
+    "message": "Cost per learner (minor units)",
+    "description": "Input label for cost per learner in integer minor currency units."
+  },
+  "m66.version.form.costPreview": {
+    "message": "Shown as {amount}",
+    "description": "Formatted currency preview next to the minor-units cost input."
+  },
+  "m66.version.form.costInvalid": {
+    "message": "Enter a whole number of 0 or more",
+    "description": "Validation error when cost per learner is negative or not an integer."
+  },
+  "m66.version.form.currency": {
+    "message": "Currency",
+    "description": "Input label for the 3-letter ISO currency code."
+  },
+  "m66.version.form.currencyInvalid": {
+    "message": "Enter a 3-letter currency code",
+    "description": "Validation error when currency code is invalid."
+  },
+  "m66.version.form.stopTime": {
+    "message": "Stop time",
+    "description": "Date-time input label for an itinerary stop."
+  },
+  "m66.version.form.stopPlace": {
+    "message": "Stop place",
+    "description": "Input label for an itinerary stop location."
+  },
+  "m66.version.form.stopActivity": {
+    "message": "Stop activity",
+    "description": "Input label for an itinerary stop activity."
+  },
+  "m66.version.form.itineraryInvalid": {
+    "message": "Complete the itinerary stop with times in order",
+    "description": "Validation error for itinerary stops."
+  },
+  "m66.version.form.changeSummary": {
+    "message": "Change summary",
+    "description": "Input label for the required change summary when adding a new trip version."
+  },
+  "m66.version.form.changeSummaryRequired": {
+    "message": "Enter a change summary for the new version",
+    "description": "Validation error when changeSummary is empty on a new trip version."
+  },
+  "m66.version.form.save": {
+    "message": "Save version",
+    "description": "Submit button label for publishing a new trip version."
+  },
+  "m66.status.openConsent": {
+    "message": "Open for consent",
+    "description": "Action button to move a planning trip to open for consent."
+  },
+  "m66.status.confirm": {
+    "message": "Confirm trip",
+    "description": "Action button to move an open-for-consent trip to confirmed."
+  },
+  "m66.status.start": {
+    "message": "Start trip",
+    "description": "Action button to move a confirmed trip to running."
+  },
+  "m66.status.complete": {
+    "message": "Complete trip",
+    "description": "Action button to move a running trip to completed."
+  },
+  "m66.status.cancel": {
+    "message": "Cancel trip",
+    "description": "Action button to cancel a trip."
+  },
+  "m66.status.cancelTitle": {
+    "message": "Cancel trip",
+    "description": "Confirmation modal title for cancelling a trip."
+  },
+  "m66.status.cancelBody": {
+    "message": "Are you sure you want to cancel this trip? This cannot be undone.",
+    "description": "Confirmation modal message before cancelling a trip."
+  },
+  "m66.status.cancelConfirm": {
+    "message": "Confirm cancellation",
+    "description": "Confirm button label inside the cancel trip modal."
+  },
+  "m66.status.updated": {
+    "message": "Trip status updated",
+    "description": "Live status notice after changing a trip's lifecycle status."
+  },
+  "m66.status.openConsentConflict": {
+    "message": "Approve a risk assessment for this version first",
+    "description": "409 conflict message when opening consent without an approved risk assessment for the current version."
+  },
+  "m66.risk.add": {
+    "message": "Add risk assessment",
+    "description": "Button label to open the add risk assessment modal."
+  },
+  "m66.risk.addTitle": {
+    "message": "Add risk assessment",
+    "description": "Modal title for adding a risk assessment to the current trip version."
+  },
+  "m66.risk.added": {
+    "message": "Risk assessment added",
+    "description": "Live status notice after adding a risk assessment."
+  },
+  "m66.risk.approve": {
+    "message": "Approve",
+    "description": "Button label to approve an unapproved risk assessment."
+  },
+  "m66.risk.approvedNotice": {
+    "message": "Risk assessment approved",
+    "description": "Live status notice after approving a risk assessment."
+  },
+  "m66.risk.form.hazard": {
+    "message": "Hazard",
+    "description": "Input label for a hazard description."
+  },
+  "m66.risk.form.likelihood": {
+    "message": "Likelihood",
+    "description": "Select label for hazard likelihood (1-5)."
+  },
+  "m66.risk.form.severity": {
+    "message": "Severity",
+    "description": "Select label for hazard severity (1-5)."
+  },
+  "m66.risk.form.controls": {
+    "message": "Controls",
+    "description": "Input label for hazard control measures."
+  },
+  "m66.risk.form.addHazard": {
+    "message": "Add another hazard",
+    "description": "Button label to add a hazard row in the risk editor."
+  },
+  "m66.risk.form.removeHazard": {
+    "message": "Remove hazard",
+    "description": "Button label to remove a hazard row in the risk editor."
+  },
+  "m66.risk.form.hazardsRequired": {
+    "message": "Fill in the hazard and controls for each row",
+    "description": "Validation error when any hazard or controls field is empty."
+  },
+  "m66.risk.form.save": {
+    "message": "Save risk assessment",
+    "description": "Submit button label for saving a new risk assessment."
+  },
+  "m66.draft.accept": {
+    "message": "Accept",
+    "description": "Button label to accept a pending AI risk draft."
+  },
+  "m66.draft.editAccept": {
+    "message": "Edit and accept",
+    "description": "Button label to edit hazards and accept a pending AI risk draft."
+  },
+  "m66.draft.editAcceptTitle": {
+    "message": "Edit and accept AI risk draft",
+    "description": "Modal title for editing hazards before accepting an AI risk draft."
+  },
+  "m66.draft.reject": {
+    "message": "Reject",
+    "description": "Button label to reject a pending AI risk draft."
+  },
+  "m66.draft.separateApprovalNote": {
+    "message": "Accepting creates an unapproved risk assessment. Approve it separately on the trip before opening consent.",
+    "description": "Note explaining that accepting an AI draft does not approve the risk assessment (D192 rule 7)."
+  },
+  "m66.draft.acceptedNotice": {
+    "message": "Draft accepted — approve the new risk assessment on the trip",
+    "description": "Live status notice after accepting an AI risk draft."
+  },
+  "m66.draft.editedNotice": {
+    "message": "Draft edited and accepted — approve the new risk assessment on the trip",
+    "description": "Live status notice after editing and accepting an AI risk draft."
+  },
+  "m66.draft.rejectedNotice": {
+    "message": "Draft rejected",
+    "description": "Live status notice after rejecting an AI risk draft."
+  },
+  "m66.consent.give": {
+    "message": "Give consent",
+    "description": "Button label for a guardian to open the consent modal."
+  },
+  "m66.consent.giveTitle": {
+    "message": "Give trip consent",
+    "description": "Modal title for a guardian recording trip consent."
+  },
+  "m66.consent.withdraw": {
+    "message": "Withdraw consent",
+    "description": "Button label for a guardian to withdraw previously given consent."
+  },
+  "m66.consent.withdrawTitle": {
+    "message": "Withdraw trip consent",
+    "description": "Confirmation modal title for withdrawing consent."
+  },
+  "m66.consent.withdrawBody": {
+    "message": "Confirm that you want to withdraw consent for this trip version.",
+    "description": "Confirmation message before withdrawing guardian consent."
+  },
+  "m66.consent.form.trip": {
+    "message": "Trip",
+    "description": "Select label for choosing a trip in the consent or payment modal."
+  },
+  "m66.consent.form.learner": {
+    "message": "Learner",
+    "description": "Select label for choosing a learner in the consent or payment modal."
+  },
+  "m66.consent.form.decision": {
+    "message": "Decision",
+    "description": "Select label for choosing consent decision (given or refused)."
+  },
+  "m66.consent.form.medicalNoteShared": {
+    "message": "Share medical note with the trip leader",
+    "description": "Switch label for sharing the learner's medical summary for this trip."
+  },
+  "m66.consent.form.submit": {
+    "message": "Record consent",
+    "description": "Submit button label in the guardian consent modal."
+  },
+  "m66.consent.recorded": {
+    "message": "Consent recorded",
+    "description": "Live status notice after recording guardian consent."
+  },
+  "m66.consent.withdrawn": {
+    "message": "Consent withdrawn",
+    "description": "Live status notice after withdrawing guardian consent."
+  },
+  "m66.payment.pay": {
+    "message": "Pay",
+    "description": "Button label for a guardian to open the trip payment modal."
+  },
+  "m66.payment.payTitle": {
+    "message": "Pay for trip",
+    "description": "Modal title for a guardian paying for a trip."
+  },
+  "m66.payment.waive": {
+    "message": "Waive payment",
+    "description": "Button label for a trip manager to waive a learner's trip payment."
+  },
+  "m66.payment.waiveTitle": {
+    "message": "Waive trip payment",
+    "description": "Modal title for waiving a learner's trip payment."
+  },
+  "m66.payment.form.method": {
+    "message": "Payment method",
+    "description": "Select label for choosing wallet or online payment."
+  },
+  "m66.payment.form.amount": {
+    "message": "Amount due: {amount}",
+    "description": "Displays the current version's cost per learner in the payment modal."
+  },
+  "m66.payment.form.providerReference": {
+    "message": "Payment reference",
+    "description": "Input label for the online payment provider reference."
+  },
+  "m66.payment.form.referenceRequired": {
+    "message": "Enter the payment reference",
+    "description": "Validation error when online payment method is selected without a provider reference."
+  },
+  "m66.payment.form.submit": {
+    "message": "Confirm payment",
+    "description": "Submit button label in the guardian payment modal."
+  },
+  "m66.payment.form.waiveSubmit": {
+    "message": "Confirm waiver",
+    "description": "Submit button label in the staff waive payment modal."
+  },
+  "m66.payment.recorded": {
+    "message": "Payment recorded",
+    "description": "Live status notice after a trip payment succeeds."
+  },
+  "m66.payment.waived": {
+    "message": "Payment waived",
+    "description": "Live status notice after a trip manager waives a payment."
+  },
+  "m66.payment.conflict": {
+    "message": "Not possible — already paid, nothing to pay or not enough in the wallet",
+    "description": "409 conflict message for trip payment (never echoes amounts)."
+  },
+  "m66.rollCall.record": {
+    "message": "Take roll call",
+    "description": "Button label to open the offline-capable roll call modal on a running trip."
+  },
+  "m66.rollCall.recordTitle": {
+    "message": "Take roll call",
+    "description": "Modal title for taking a trip roll call."
+  },
+  "m66.rollCall.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Hint shown when the device is not registered so roll calls cannot be taken."
+  },
+  "m66.rollCall.form.point": {
+    "message": "Roll-call point",
+    "description": "Input label for the checkpoint name of the roll call."
+  },
+  "m66.rollCall.form.pointRequired": {
+    "message": "Enter a roll-call point",
+    "description": "Validation error when the roll-call point is empty."
+  },
+  "m66.rollCall.form.submit": {
+    "message": "Save roll call",
+    "description": "Submit button label for recording a trip roll call."
+  },
+  "m66.rollCall.recorded": {
+    "message": "Roll call recorded",
+    "description": "Live status notice after a roll call is sent online."
+  },
+  "m66.rollCall.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Live status notice after a roll call is queued in the offline outbox."
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

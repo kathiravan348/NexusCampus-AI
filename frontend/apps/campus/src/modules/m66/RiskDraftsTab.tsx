@@ -1,5 +1,11 @@
 import { TripAiDecisionSchema, type TripAiDecision, type TripAiDraft } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useTripAiDrafts, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -7,6 +13,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { HazardList } from "./RiskAssessments";
+import { RiskDraftDecisionActions } from "./RiskDraftActions";
 import { card } from "./TripsTab";
 
 const DECISION_TONE: Readonly<Record<TripAiDecision, "neutral" | "success" | "info" | "danger">> = {
@@ -24,6 +31,7 @@ export function RiskDraftsTab() {
   const t = useText();
   const [tripId, setTripId] = useState("");
   const [decision, setDecision] = useState<TripAiDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const trips = useTrips();
 
@@ -43,6 +51,11 @@ export function RiskDraftsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m66.tab.riskDrafts")}</h2>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -64,7 +77,7 @@ export function RiskDraftsTab() {
       {tripId === "" ? (
         <EmptyState title={t("m66.draft.chooseTrip")} />
       ) : (
-        <TripRiskDraftsList tripId={tripId} decision={decision} />
+        <TripRiskDraftsList tripId={tripId} decision={decision} onNotice={setNotice} />
       )}
     </section>
   );
@@ -73,9 +86,11 @@ export function RiskDraftsTab() {
 function TripRiskDraftsList({
   tripId,
   decision,
+  onNotice,
 }: {
   readonly tripId: string;
   readonly decision: TripAiDecision | "";
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const drafts = useTripAiDrafts({
@@ -93,13 +108,19 @@ function TripRiskDraftsList({
   return (
     <ul aria-label={t("m66.tab.riskDrafts")} className="space-y-3">
       {sorted.map((draft) => (
-        <RiskDraftCard key={draft.id} draft={draft} />
+        <RiskDraftCard key={draft.id} draft={draft} onNotice={onNotice} />
       ))}
     </ul>
   );
 }
 
-function RiskDraftCard({ draft }: { readonly draft: TripAiDraft }) {
+function RiskDraftCard({
+  draft,
+  onNotice,
+}: {
+  readonly draft: TripAiDraft;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -135,6 +156,7 @@ function RiskDraftCard({ draft }: { readonly draft: TripAiDraft }) {
           })}
         </p>
       )}
+      <RiskDraftDecisionActions draft={draft} onNotice={onNotice} />
     </li>
   );
 }

@@ -1,12 +1,21 @@
-import type { ConsentDecision, TripConsent } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import type { ConsentDecision, Trip, TripConsent } from "@nexus/contracts";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useTripConsents, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM66Permission } from "./actionError";
+import { GiveConsentDialog, WithdrawConsentDialog } from "./ConsentPaymentDialogs";
 import { card } from "./TripsTab";
 
 const DECISION_TONE: Readonly<Record<ConsentDecision, "success" | "danger" | "warning">> = {
@@ -21,13 +30,16 @@ const DECISION_TONE: Readonly<Record<ConsentDecision, "success" | "danger" | "wa
  */
 export function ConsentsTab() {
   const t = useText();
+  const online = useOnline();
+  const canConsent = useM66Permission("m66.consent.give");
   const [tripId, setTripId] = useState("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const trips = useTrips();
   const consents = useTripConsents(tripId === "" ? {} : { tripId });
 
-  const tripTitles = useMemo(
-    () => new Map((trips.data?.items ?? []).map((trip) => [trip.id, trip.title])),
+  const tripById = useMemo(
+    () => new Map((trips.data?.items ?? []).map((trip) => [trip.id, trip])),
     [trips.data],
   );
 
@@ -42,7 +54,20 @@ export function ConsentsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m66.tab.consents")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m66.tab.consents")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <GiveConsentDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
+          {canConsent && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m66.filter.trip")}
@@ -57,13 +82,18 @@ export function ConsentsTab() {
         <EmptyState title={t("common.empty")} />
       ) : (
         <ul aria-label={t("m66.tab.consents")} className="space-y-3">
-          {sorted.map((consent) => (
-            <ConsentRow
-              key={consent.id}
-              consent={consent}
-              tripTitle={tripTitles.get(consent.tripId) ?? t("m66.trip.unknown")}
-            />
-          ))}
+          {sorted.map((consent) => {
+            const trip = tripById.get(consent.tripId);
+            return (
+              <ConsentRow
+                key={consent.id}
+                consent={consent}
+                trip={trip}
+                tripTitle={trip?.title ?? t("m66.trip.unknown")}
+                onNotice={setNotice}
+              />
+            );
+          })}
         </ul>
       )}
     </section>
@@ -72,10 +102,14 @@ export function ConsentsTab() {
 
 function ConsentRow({
   consent,
+  trip,
   tripTitle,
+  onNotice,
 }: {
   readonly consent: TripConsent;
+  readonly trip?: Trip;
   readonly tripTitle: string;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -84,14 +118,19 @@ function ConsentRow({
 
   return (
     <li className={card}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-semibold text-text-primary">{tripTitle}</span>
-        <Badge tone="neutral">{t("m66.trip.version", { version: consent.tripVersion })}</Badge>
-        <Badge tone={DECISION_TONE[consent.decision]}>
-          {t(`m66.consent.decision.${camel(consent.decision)}`)}
-        </Badge>
-        <Badge tone="neutral">{t(`m66.consent.signature.${camel(consent.signatureMethod)}`)}</Badge>
-        {consent.medicalNoteShared && <Badge tone="info">{t("m66.consent.medicalShared")}</Badge>}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold text-text-primary">{tripTitle}</span>
+          <Badge tone="neutral">{t("m66.trip.version", { version: consent.tripVersion })}</Badge>
+          <Badge tone={DECISION_TONE[consent.decision]}>
+            {t(`m66.consent.decision.${camel(consent.decision)}`)}
+          </Badge>
+          <Badge tone="neutral">
+            {t(`m66.consent.signature.${camel(consent.signatureMethod)}`)}
+          </Badge>
+          {consent.medicalNoteShared && <Badge tone="info">{t("m66.consent.medicalShared")}</Badge>}
+        </div>
+        <WithdrawConsentDialog consent={consent} {...(trip ? { trip } : {})} onNotice={onNotice} />
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-body-sm text-text-secondary">
         <span>{learnerName}</span>

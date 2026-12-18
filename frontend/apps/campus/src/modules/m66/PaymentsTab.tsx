@@ -1,12 +1,22 @@
 import type { TripPayment, TripPaymentMethod } from "@nexus/contracts";
-import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatMoney,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useTripPayments, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM66Permission } from "./actionError";
+import { PayTripDialog, WaivePaymentDialog } from "./PaymentDialogs";
 import { card } from "./TripsTab";
 
 const METHOD_TONE: Readonly<Record<TripPaymentMethod, "info" | "brand" | "neutral">> = {
@@ -22,7 +32,11 @@ const METHOD_TONE: Readonly<Record<TripPaymentMethod, "info" | "brand" | "neutra
  */
 export function PaymentsTab() {
   const t = useText();
+  const online = useOnline();
+  const canConsent = useM66Permission("m66.consent.give");
+  const canManage = useM66Permission("m66.trips.manage");
   const [tripId, setTripId] = useState("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const trips = useTrips();
   const payments = useTripPayments(tripId === "" ? {} : { tripId });
@@ -43,7 +57,21 @@ export function PaymentsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m66.tab.payments")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m66.tab.payments")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <PayTripDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
+          <WaivePaymentDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
+          {(canConsent || canManage) && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m66.filter.trip")}

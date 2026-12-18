@@ -1,12 +1,14 @@
 import { TripStatusSchema, type Trip, type TripStatus } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
-import { useTrips } from "@nexus/services";
+import { useText, type MessageKey } from "@nexus/i18n";
+import { useMe, useTrips } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { TripDetail } from "./TripDetail";
+import { TripDialog, type StaffOption } from "./TripDialogs";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -30,11 +32,30 @@ export function TripsTab({
   readonly staffProfileIds: ReadonlySet<string>;
 }) {
   const t = useText();
+  const online = useOnline();
+  const me = useMe();
   const [status, setStatus] = useState<TripStatus | "">("");
   const [openTripId, setOpenTripId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const trips = useTrips(status === "" ? {} : { status });
   const staffName = useStaffName();
+
+  const staffOptions = useMemo<readonly StaffOption[]>(() => {
+    const ids = new Set<string>();
+    for (const p of me.data?.roleProfiles ?? []) {
+      if (p.kind === "staff" && p.status === "active") ids.add(p.id);
+    }
+    for (const tr of trips.data?.items ?? []) {
+      ids.add(tr.leaderStaffProfileId);
+      for (const id of tr.staffStaffProfileIds) ids.add(id);
+    }
+    const ownName = me.data?.person.preferredName ?? me.data?.person.legalName;
+    return [...ids].map((id) => ({
+      id,
+      label: staffProfileIds.has(id) && ownName ? ownName : staffName(id),
+    }));
+  }, [me.data, trips.data, staffProfileIds, staffName]);
 
   const statusOptions = [
     { value: "", label: t("m66.filter.allStatuses") },
@@ -50,7 +71,20 @@ export function TripsTab({
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m66.tab.trips")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m66.tab.trips")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <TripDialog staffOptions={staffOptions} onNotice={setNotice} />
+          {canManage && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="max-w-xs">
         <Select
           label={t("m66.filter.status")}
@@ -78,9 +112,12 @@ export function TripsTab({
                 key={trip.id}
                 trip={trip}
                 leaderName={staffName(trip.leaderStaffProfileId)}
+                staffOptions={staffOptions}
                 canViewRisks={canManage || isTripStaff}
+                isTripStaff={isTripStaff}
                 open={open}
                 onToggle={() => setOpenTripId(open ? null : trip.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -93,15 +130,21 @@ export function TripsTab({
 function TripCard({
   trip,
   leaderName,
+  staffOptions,
   canViewRisks,
+  isTripStaff,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly trip: Trip;
   readonly leaderName: string;
+  readonly staffOptions: readonly StaffOption[];
   readonly canViewRisks: boolean;
+  readonly isTripStaff: boolean;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
 
@@ -121,18 +164,28 @@ function TripCard({
             <span>{t("m66.trip.learners", { count: trip.learnerIds.length })}</span>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m66.trip.hideDetails" : "m66.trip.showDetails")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <TripDialog trip={trip} staffOptions={staffOptions} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m66.trip.hideDetails" : "m66.trip.showDetails")}
+          </Button>
+        </div>
       </div>
-      {open && <TripDetail trip={trip} canViewRisks={canViewRisks} />}
+      {open && (
+        <TripDetail
+          trip={trip}
+          canViewRisks={canViewRisks}
+          isTripStaff={isTripStaff}
+          onNotice={onNotice}
+        />
+      )}
     </li>
   );
 }
