@@ -769,6 +769,21 @@ export const queryKeys = {
     allocationSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m53", "allocation-suggestions", filters),
   },
+  m69: {
+    internationalProfiles: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m69", "international-profiles", filters),
+    internationalProfile: (s: KeyScope, id: string) =>
+      scoped(s, "m69", "international-profile", id),
+    visaRecords: (s: KeyScope, filters: unknown) => scoped(s, "m69", "visa-records", filters),
+    exchangeAgreements: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m69", "exchange-agreements", filters),
+    exchangeEnrolments: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m69", "exchange-enrolments", filters),
+    creditTransfers: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m69", "credit-transfers", filters),
+    mobilityChecklists: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m69", "mobility-checklists", filters),
+  },
   m68: {
     internships: (s: KeyScope, filters: unknown) => scoped(s, "m68", "internships", filters),
     logbookEntries: (s: KeyScope, filters: unknown) => scoped(s, "m68", "logbook-entries", filters),
