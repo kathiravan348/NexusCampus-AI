@@ -8,8 +8,9 @@ import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM53Permission } from "./actionError";
-import { AllocateBedDialog, EndAllocationDialog } from "./AllocationDialogs";
+import { AllocateBedDialog } from "./AllocationDialogs";
 import { card } from "./BlocksTab";
+import { EndAllocationDialog } from "./EndAllocationDialog";
 
 const STATUS_TONE: Readonly<Record<BedAllocation["status"], "success" | "neutral">> = {
   active: "success",

@@ -7,7 +7,8 @@ import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { BlockDialog, RoomDialog } from "./BlockRoomDialogs";
+import { BlockDialog } from "./BlockDialog";
+import { RoomDialog } from "./RoomDialog";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 

@@ -4,9 +4,7 @@ import {
   type RollCall,
   type RollCallInput,
   type RollCallKind,
-  type RollCallMark,
   type RollCallMarkInput,
-  type RollCallStatus,
 } from "@nexus/contracts";
 import {
   formatDateTime,
@@ -20,7 +18,6 @@ import {
   useHostelBlocks,
   useHostelRooms,
   useMe,
-  useRollCallMarks,
   useRollCalls,
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
@@ -29,16 +26,9 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { usePatientName } from "../m61/usePatientName";
 import { card } from "./BlocksTab";
-import { RollCallMarkPanel, StartRollCallDialog } from "./RollCallForm";
-
-const MARK_TONE: Readonly<Record<RollCallStatus, "success" | "danger" | "info" | "warning">> = {
-  present: "success",
-  absent: "danger",
-  on_leave: "info",
-  sick_bay: "warning",
-};
+import { StartRollCallDialog } from "./RollCallForm";
+import { RollCallMarksList } from "./RollCallMarkPanel";
 
 const EMPTY_BOARDERS: ReadonlyMap<string, readonly string[]> = new Map();
 
@@ -185,10 +175,7 @@ function RollCallsContent({
               label={t("m53.filter.block")}
               options={blockOptions}
               value={blockId}
-              onChange={(event) => {
-                setBlockId(event.target.value);
-                setOpenCallId(null);
-              }}
+              onChange={(event) => (setBlockId(event.target.value), setOpenCallId(null))}
             />
           </div>
         )}
@@ -197,10 +184,10 @@ function RollCallsContent({
             label={t("m53.filter.kind")}
             options={kindOptions}
             value={kind}
-            onChange={(event) => {
-              setKind(event.target.value as RollCallKind | "");
-              setOpenCallId(null);
-            }}
+            onChange={(event) => (
+              setKind(event.target.value as RollCallKind | ""),
+              setOpenCallId(null)
+            )}
           />
         </div>
         <div className="min-w-44 max-w-xs flex-1">
@@ -209,10 +196,7 @@ function RollCallsContent({
             label={t("m53.filter.date")}
             value={date}
             className="min-h-11"
-            onChange={(event) => {
-              setDate(event.target.value);
-              setOpenCallId(null);
-            }}
+            onChange={(event) => (setDate(event.target.value), setOpenCallId(null))}
           />
         </div>
       </div>
@@ -307,103 +291,6 @@ function RollCallCard({
           onNotice={onNotice}
         />
       )}
-    </li>
-  );
-}
-
-function RollCallMarksList({
-  rollCallId,
-  localOnly,
-  boarderIds,
-  queuedMarks,
-  onMarked,
-  onNotice,
-}: {
-  readonly rollCallId: string;
-  readonly localOnly: boolean;
-  readonly boarderIds: readonly string[];
-  readonly queuedMarks: readonly RollCallMarkInput[];
-  readonly onMarked: (input: RollCallMarkInput, queued: boolean) => void;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const marks = useRollCallMarks(localOnly ? null : rollCallId);
-
-  const ordered = useMemo(() => {
-    const serverItems: readonly RollCallMark[] = marks.data?.items ?? [];
-    const seenClientIds = new Set(serverItems.map((m) => m.clientId));
-    const localItems: RollCallMark[] = queuedMarks
-      .filter((m) => !seenClientIds.has(m.clientId))
-      .map((m) => ({ ...m, id: m.clientId, tenantId: "" }));
-    return [...serverItems, ...localItems].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  }, [marks.data, queuedMarks]);
-
-  const latestByLearner = useMemo(() => {
-    const map = new Map<string, RollCallStatus>();
-    for (const mark of ordered) map.set(mark.learnerId, mark.status);
-    return map;
-  }, [ordered]);
-
-  if (!localOnly && !marks.data && queuedMarks.length === 0) {
-    return <TimeQueryState query={marks} />;
-  }
-
-  const seenLearners = new Set<string>();
-  const rows = ordered.map((mark) => {
-    const isCorrection = seenLearners.has(mark.learnerId);
-    seenLearners.add(mark.learnerId);
-    return { mark, isCorrection };
-  });
-
-  return (
-    <div className="space-y-3">
-      <RollCallMarkPanel
-        rollCallId={rollCallId}
-        boarderIds={boarderIds}
-        latestByLearner={latestByLearner}
-        onMarked={onMarked}
-        onNotice={onNotice}
-      />
-      {rows.length === 0 ? (
-        <EmptyState title={t("common.empty")} />
-      ) : (
-        <ol
-          aria-label={t("m53.rollCall.marksHeading")}
-          className="space-y-2 border-t border-border-default pt-2"
-        >
-          {rows.map(({ mark, isCorrection }) => (
-            <RollCallMarkRow key={mark.id} mark={mark} isCorrection={isCorrection} />
-          ))}
-        </ol>
-      )}
-    </div>
-  );
-}
-
-function RollCallMarkRow({
-  mark,
-  isCorrection,
-}: {
-  readonly mark: RollCallMark;
-  readonly isCorrection: boolean;
-}) {
-  const t = useText();
-  const { locale, timeZone } = useRuntime();
-  const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const learnerName = usePatientName("learner", mark.learnerId);
-
-  return (
-    <li className="flex flex-wrap items-center justify-between gap-2 text-body-sm">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium text-text-primary">{learnerName}</span>
-        <Badge tone={MARK_TONE[mark.status]}>
-          {t(`m53.rollCall.status.${camel(mark.status)}`)}
-        </Badge>
-        {isCorrection && <Badge tone="warning">{t("m53.badge.correction")}</Badge>}
-      </div>
-      <span className="text-text-secondary">
-        {formatDateTime(mark.at, { locale: safeLocale, timeZone })}
-      </span>
     </li>
   );
 }

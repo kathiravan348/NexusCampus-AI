@@ -1,28 +1,16 @@
 import {
   RollCallInputSchema,
   RollCallKindSchema,
-  RollCallMarkInputSchema,
-  RollCallStatusSchema,
   type HostelBlock,
   type RollCallInput,
   type RollCallKind,
-  type RollCallMarkInput,
-  type RollCallStatus,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useMe, useRecordRollCallMark, useStartRollCall, useThisDeviceId } from "@nexus/services";
-import { Badge, Button, Modal, Select } from "@nexus/ui-core";
+import { useMe, useStartRollCall, useThisDeviceId } from "@nexus/services";
+import { Button, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
-import { usePatientName } from "../m61/usePatientName";
 import { m53ErrorKey, useM53Permission } from "./actionError";
-
-const STATUS_TONE: Readonly<Record<RollCallStatus, "success" | "danger" | "info" | "warning">> = {
-  present: "success",
-  absent: "danger",
-  on_leave: "info",
-  sick_bay: "warning",
-};
 
 function StartRollCallFields({
   blocks,
@@ -189,147 +177,6 @@ export function StartRollCallDialog({
       </Modal>
       {deviceId === null && (
         <p className="text-body-sm text-text-secondary">{t("m53.rollCall.deviceRequired")}</p>
-      )}
-    </div>
-  );
-}
-
-function BoarderMarkRow({
-  rollCallId,
-  learnerId,
-  latestStatus,
-  deviceId,
-  onMarked,
-  onNotice,
-}: {
-  readonly rollCallId: string;
-  readonly learnerId: string;
-  readonly latestStatus: RollCallStatus | undefined;
-  readonly deviceId: string | null;
-  readonly onMarked: (input: RollCallMarkInput, queued: boolean) => void;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const learnerName = usePatientName("learner", learnerId);
-  const recordMark = useRecordRollCallMark();
-  const [status, setStatus] = useState<RollCallStatus>(latestStatus ?? "present");
-  const [error, setError] = useState<MessageKey | null>(null);
-
-  const statusOptions = RollCallStatusSchema.options.map((v) => ({
-    value: v,
-    label: t(`m53.rollCall.status.${camel(v)}`),
-  }));
-
-  async function handleMark() {
-    if (deviceId === null) return;
-    const parsed = RollCallMarkInputSchema.safeParse({
-      rollCallId,
-      learnerId,
-      status,
-      at: new Date().toISOString(),
-      clientId: globalThis.crypto.randomUUID(),
-      deviceId,
-    });
-    if (!parsed.success) {
-      setError("m53.action.invalid");
-      return;
-    }
-    setError(null);
-    try {
-      const outcome = await recordMark.mutateAsync(parsed.data);
-      onMarked(parsed.data, outcome.queued);
-      onNotice(outcome.queued ? "m53.rollCall.queued" : "m53.rollCall.markRecorded");
-    } catch (err) {
-      setError(m53ErrorKey(err, { allowOffline: true }));
-    }
-  }
-
-  return (
-    <li className="space-y-1 rounded-md border border-border-default p-2.5 text-body-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-text-primary">{learnerName}</span>
-          {latestStatus && (
-            <Badge tone={STATUS_TONE[latestStatus]}>
-              {t(`m53.rollCall.status.${camel(latestStatus)}`)}
-            </Badge>
-          )}
-        </div>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t("m53.rollCall.markStatus")}
-            options={statusOptions}
-            value={status}
-            className="min-h-11"
-            onChange={(e) => setStatus(e.target.value as RollCallStatus)}
-          />
-          <Button
-            type="button"
-            variant="primary"
-            size="sm"
-            className="min-h-11"
-            disabled={deviceId === null || recordMark.isPending}
-            onClick={() => void handleMark()}
-          >
-            {t("m53.rollCall.mark")}
-          </Button>
-        </div>
-      </div>
-      {error && (
-        <p role="alert" className="text-body-sm text-danger-text">
-          {t(error)}
-        </p>
-      )}
-    </li>
-  );
-}
-
-/** L2 append-only boarder marking panel inside an opened roll call (`m53.rollcall.record` or manager). */
-export function RollCallMarkPanel({
-  rollCallId,
-  boarderIds,
-  latestByLearner,
-  onMarked,
-  onNotice,
-}: {
-  readonly rollCallId: string;
-  readonly boarderIds: readonly string[];
-  readonly latestByLearner: ReadonlyMap<string, RollCallStatus>;
-  readonly onMarked: (input: RollCallMarkInput, queued: boolean) => void;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const canManage = useM53Permission("m53.hostel.manage");
-  const canRollCall = useM53Permission("m53.rollcall.record");
-  const canRecord = canManage || canRollCall;
-  const deviceId = useThisDeviceId();
-
-  if (!canRecord) return null;
-
-  return (
-    <div className="space-y-2 border-t border-border-default pt-2">
-      <h4 className="text-body-sm font-medium text-text-secondary">
-        {t("m53.rollCall.boardersHeading")}
-      </h4>
-      {deviceId === null && (
-        <p className="text-body-sm text-text-secondary">{t("m53.rollCall.deviceRequired")}</p>
-      )}
-      {boarderIds.length === 0 ? (
-        <p className="text-body-sm text-text-secondary">{t("m53.rollCall.noBoarders")}</p>
-      ) : (
-        <ul aria-label={t("m53.rollCall.boardersHeading")} className="space-y-2">
-          {boarderIds.map((learnerId) => (
-            <BoarderMarkRow
-              key={learnerId}
-              rollCallId={rollCallId}
-              learnerId={learnerId}
-              latestStatus={latestByLearner.get(learnerId)}
-              deviceId={deviceId}
-              onMarked={onMarked}
-              onNotice={onNotice}
-            />
-          ))}
-        </ul>
       )}
     </div>
   );
