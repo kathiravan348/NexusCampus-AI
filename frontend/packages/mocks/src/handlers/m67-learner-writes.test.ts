@@ -127,7 +127,7 @@ describe("M67 learner writes", () => {
     expect((await post(`/placement-offers/${offer.id}/revoke`, {}, adminUser())).status).toBe(409);
   });
 
-  it("limits generic rÃ©sumÃ© reviews per tenant date and rejects private input", async () => {
+  it("limits generic résumé reviews per tenant date and rejects private input", async () => {
     mockDb.resumeReviews = [];
     for (let i = 0; i < 3; i++) {
       const response = await post("/resume-reviews", { applicationId: null });
