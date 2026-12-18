@@ -1,8 +1,10 @@
+import { InternationalFileUploadSchema } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { TENANT, roleId } from "../fixtures";
 import { server } from "../node";
+import { sha256Hex } from "./m69-file-store";
 
 const tenant = TENANT.northbridge;
 function write(
@@ -35,7 +37,7 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-it("adds a profile once, validates tails and permits only existing file ids", async () => {
+it("adds a profile once, validates tails and supports dropping file ids", async () => {
   const learner = mockDb.learners.find(
     (l) => l.tenantId === tenant && !mockDb.internationalProfiles.some((p) => p.learnerId === l.id),
   )!;
@@ -135,4 +137,42 @@ it("rejects writes without entitlement", async () => {
   );
   expect(response.status).toBe(403);
   expect(await response.json()).toMatchObject({ error: { code: "module_disabled" } });
+});
+
+it("rejects a simultaneous attachment of one visa scan to two rows", async () => {
+  const profile = mockDb.internationalProfiles.find((p) => p.tenantId === tenant)!;
+  const bytes = new TextEncoder().encode("%PDF-private");
+  const initiated = await write("/international-files/uploads", {
+    learnerId: profile.learnerId,
+    purpose: "visa",
+    contentType: "application/pdf",
+    sizeBytes: bytes.length,
+    sha256: await sha256Hex(bytes),
+  });
+  expect(initiated.status).toBe(201);
+  const { fileId, upload } = InternationalFileUploadSchema.parse(await initiated.json());
+  const form = new FormData();
+  form.append("file", new Blob([bytes], { type: "application/pdf" }));
+  expect((await fetch(upload.url, { method: "POST", body: form })).status).toBe(204);
+  expect((await write(`/international-files/${fileId}/complete`, {})).status).toBe(200);
+  const body = {
+    learnerId: profile.learnerId,
+    country: "GB",
+    kind: "student",
+    status: "planned",
+    referenceLast4: "ZX98",
+    issuedOn: null,
+    expiresOn: null,
+    conditions: null,
+  };
+  const first = await write("/visa-records", body);
+  const second = await write("/visa-records", body);
+  expect(first.status).toBe(201);
+  expect(second.status).toBe(201);
+  const results = await Promise.all([
+    write(`/visa-records/${(await first.json()).id}`, { fileIds: [fileId] }, "PATCH"),
+    write(`/visa-records/${(await second.json()).id}`, { fileIds: [fileId] }, "PATCH"),
+  ]);
+  expect(results.map((response) => response.status).sort()).toEqual([200, 422]);
+  expect(JSON.stringify(mockDb.auditEvents)).not.toContain("ZX98");
 });

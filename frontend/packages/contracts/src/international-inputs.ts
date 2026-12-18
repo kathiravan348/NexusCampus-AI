@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { IdSchema } from "./common";
+import { IdSchema, UtcDateTimeSchema } from "./common";
+import { FileIdSchema, HealthFileUploadRequestSchema } from "./health";
+import { SignedUploadFormSchema } from "./portfolios";
 import {
   CreditTransferSchema,
   CreditTransferStatusSchema,
@@ -124,3 +126,51 @@ export const MobilityChecklistDecisionInputSchema = z.strictObject({
   decision: MobilityChecklistDecisionSchema.exclude(["pending"]),
 });
 export type MobilityChecklistDecisionInput = z.infer<typeof MobilityChecklistDecisionInputSchema>;
+
+export const InternationalFilePurposeSchema = z.enum(["passport", "visa", "transfer_evidence"]);
+export type InternationalFilePurpose = z.infer<typeof InternationalFilePurposeSchema>;
+
+const internationalFileFields = {
+  purpose: InternationalFilePurposeSchema,
+  learnerId: InternationalProfileSchema.shape.learnerId,
+  contentType: HealthFileUploadRequestSchema.shape.contentType,
+  sizeBytes: HealthFileUploadRequestSchema.shape.sizeBytes,
+};
+
+export const InternationalFileUploadRequestSchema = z.strictObject({
+  ...internationalFileFields,
+  sha256: HealthFileUploadRequestSchema.shape.sha256,
+});
+export type InternationalFileUploadRequest = z.infer<typeof InternationalFileUploadRequestSchema>;
+
+export const InternationalFileUploadSchema = z.strictObject({
+  fileId: FileIdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type InternationalFileUpload = z.infer<typeof InternationalFileUploadSchema>;
+
+export const InternationalFileSchema = z.strictObject({
+  id: FileIdSchema,
+  tenantId: InternationalProfileSchema.shape.tenantId,
+  ...internationalFileFields,
+  uploadedByStaffProfileId: IdSchema,
+  completedAt: UtcDateTimeSchema,
+});
+export type InternationalFile = z.infer<typeof InternationalFileSchema>;
+
+export const CreditTransferRequestInputSchema = z
+  .strictObject(CreditTransferSchema.shape)
+  .pick({
+    learnerId: true,
+    exchangeEnrolmentId: true,
+    externalInstitution: true,
+    externalCourse: true,
+    externalCredits: true,
+    mappedCourseId: true,
+    evidenceFileIds: true,
+  })
+  .refine((row) => new Set(row.evidenceFileIds).size === row.evidenceFileIds.length, {
+    path: ["evidenceFileIds"],
+    message: "Evidence files must be unique",
+  });
+export type CreditTransferRequestInput = z.infer<typeof CreditTransferRequestInputSchema>;
