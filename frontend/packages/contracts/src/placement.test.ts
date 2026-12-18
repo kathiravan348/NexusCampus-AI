@@ -8,7 +8,7 @@ import {
   RoundResultInputSchema,
   PlacementApplicationInputSchema,
   PlacementOfferInputSchema,
-  OfferResponseInputSchema,
+  PlacementOfferResponseInputSchema,
   GuidanceSessionInputSchema,
   GuidanceSessionPatchSchema,
   ResumeReviewRequestInputSchema,
@@ -219,7 +219,7 @@ describe("placement write inputs", () => {
       applicationId: offer.applicationId, role: offer.role, ctcAnnual: offer.ctcAnnual,
       currency: offer.currency, joiningOn: offer.joiningOn, offerLetterFileId: offer.offerLetterFileId,
     })).toBeTruthy();
-    expect(OfferResponseInputSchema.parse({ response: "accepted" })).toBeTruthy();
+    expect(PlacementOfferResponseInputSchema.parse({ response: "accepted" })).toBeTruthy();
     expect(GuidanceSessionInputSchema.parse({
       learnerId: guidance.learnerId, at: guidance.at, topic: guidance.topic,
       notes: guidance.notes, nextStep: guidance.nextStep,

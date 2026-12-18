@@ -1,5 +1,5 @@
 import {
-  OfferResponseInputSchema,
+  PlacementOfferResponseInputSchema,
   PlacementApplicationInputSchema,
   PlacementApplicationSchema,
   PlacementOfferSchema,
@@ -51,7 +51,7 @@ function respond(ctx: Context) {
   const previous = tenantRow(mockDb.placementOffers, ctx.viewer.tenantId, ctx.id);
   ownApplication(ctx, previous.applicationId);
   if (previous.status !== "offered") throw new ApiFailure("conflict");
-  const data = input(OfferResponseInputSchema, ctx.raw);
+  const data = input(PlacementOfferResponseInputSchema, ctx.raw);
   const row = input(PlacementOfferSchema, {
     ...previous, status: data.response, respondedAt: ctx.now,
   });

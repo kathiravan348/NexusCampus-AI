@@ -272,10 +272,10 @@ export const PlacementOfferInputSchema = z.strictObject({
   offerLetterFileId: FileIdSchema.nullable(),
 });
 export type PlacementOfferInput = z.infer<typeof PlacementOfferInputSchema>;
-export const OfferResponseInputSchema = z.strictObject({
+export const PlacementOfferResponseInputSchema = z.strictObject({
   response: z.enum(["accepted", "declined"]),
 });
-export type OfferResponseInput = z.infer<typeof OfferResponseInputSchema>;
+export type PlacementOfferResponseInput = z.infer<typeof PlacementOfferResponseInputSchema>;
 export const GuidanceSessionInputSchema = GuidanceSessionSchema.omit({
   id: true,
   tenantId: true,

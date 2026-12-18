@@ -16,7 +16,7 @@ import {
   type GuidanceSessionPatch,
   type JobMatchDecisionInput,
   type PlacementApplicationInput,
-  type OfferResponseInput,
+  type PlacementOfferResponseInput,
   type ResumeReviewRequestInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -180,7 +180,7 @@ export function useWithdrawApplication() {
 export function useRespondToOffer() {
   return useOnlineWrite(
     "POST",
-    ({ offerId, input }: { offerId: string; input: OfferResponseInput }) => ({
+    ({ offerId, input }: { offerId: string; input: PlacementOfferResponseInput }) => ({
       path: `/placement-offers/${encodeURIComponent(offerId)}/respond`,
       body: input,
     }),
