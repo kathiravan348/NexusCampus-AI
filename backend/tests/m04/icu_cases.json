@@ -456,11 +456,19 @@
     "valid": true
   },
   {
+    "text": "5 में से {score}",
+    "valid": true
+  },
+  {
     "text": "5 से 180 मिनट के बीच दर्ज करें",
     "valid": true
   },
   {
     "text": "5 முதல் 180 நிமிடங்களுக்குள் உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "5-க்கு {score}",
     "valid": true
   },
   {
@@ -657,6 +665,10 @@
   },
   {
     "text": "AI suggestions from attendance and behaviour only. A trained person decides.",
+    "valid": true
+  },
+  {
+    "text": "AI summaries",
     "valid": true
   },
   {
@@ -860,6 +872,10 @@
     "valid": true
   },
   {
+    "text": "AI सुझाव — व्यक्ति निर्णय लेता है",
+    "valid": true
+  },
+  {
     "text": "AI सुविधाएँ",
     "valid": true
   },
@@ -965,6 +981,10 @@
   },
   {
     "text": "AI க்குப் பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
+    "text": "AI சுருக்கங்கள்",
     "valid": true
   },
   {
@@ -1768,6 +1788,10 @@
     "valid": true
   },
   {
+    "text": "All internships",
+    "valid": true
+  },
+  {
     "text": "All issued credentials",
     "valid": true
   },
@@ -2172,6 +2196,10 @@
     "valid": true
   },
   {
+    "text": "Apprenticeship",
+    "valid": true
+  },
+  {
     "text": "Approval workflows",
     "valid": true
   },
@@ -2269,6 +2297,10 @@
   },
   {
     "text": "Approved: {date}",
+    "valid": true
+  },
+  {
+    "text": "Approved: {time}",
     "valid": true
   },
   {
@@ -4408,6 +4440,10 @@
     "valid": true
   },
   {
+    "text": "Comments: {comments}",
+    "valid": true
+  },
+  {
     "text": "Commission {amount}",
     "valid": true
   },
@@ -5125,6 +5161,10 @@
   },
   {
     "text": "Credits renew at the start of next month, or your administrator can add more.",
+    "valid": true
+  },
+  {
+    "text": "Credits: {credits}",
     "valid": true
   },
   {
@@ -5981,6 +6021,10 @@
   },
   {
     "text": "Draft — not shared with the learner",
+    "valid": true
+  },
+  {
+    "text": "Draft — only you can see this",
     "valid": true
   },
   {
@@ -7488,6 +7532,10 @@
     "valid": true
   },
   {
+    "text": "Final",
+    "valid": true
+  },
+  {
     "text": "Finance",
     "valid": true
   },
@@ -8208,6 +8256,10 @@
     "valid": true
   },
   {
+    "text": "Hide entry",
+    "valid": true
+  },
+  {
     "text": "Hide from family",
     "valid": true
   },
@@ -8608,6 +8660,10 @@
     "valid": true
   },
   {
+    "text": "Industrial training",
+    "valid": true
+  },
+  {
     "text": "Info",
     "valid": true
   },
@@ -8721,6 +8777,22 @@
   },
   {
     "text": "Internal only",
+    "valid": true
+  },
+  {
+    "text": "Internship",
+    "valid": true
+  },
+  {
+    "text": "Internships",
+    "valid": true
+  },
+  {
+    "text": "Internships & apprenticeships",
+    "valid": true
+  },
+  {
+    "text": "Internships, weekly logbooks, employer reviews and AI summaries.",
     "valid": true
   },
   {
@@ -9292,6 +9364,10 @@
     "valid": true
   },
   {
+    "text": "Learning",
+    "valid": true
+  },
+  {
     "text": "Learning package",
     "valid": true
   },
@@ -9649,6 +9725,10 @@
   },
   {
     "text": "Log entry added",
+    "valid": true
+  },
+  {
+    "text": "Logbook",
     "valid": true
   },
   {
@@ -10292,6 +10372,14 @@
     "valid": true
   },
   {
+    "text": "Mentor entry",
+    "valid": true
+  },
+  {
+    "text": "Mentor: {name}",
+    "valid": true
+  },
+  {
     "text": "Menu details unavailable",
     "valid": true
   },
@@ -10373,6 +10461,10 @@
   },
   {
     "text": "Micro-credential",
+    "valid": true
+  },
+  {
+    "text": "Mid-point",
     "valid": true
   },
   {
@@ -11324,6 +11416,10 @@
     "valid": true
   },
   {
+    "text": "No employer reviews to show",
+    "valid": true
+  },
+  {
     "text": "No enrolments recorded.",
     "valid": true
   },
@@ -11452,6 +11548,10 @@
     "valid": true
   },
   {
+    "text": "No internships to show",
+    "valid": true
+  },
+  {
     "text": "No interventions yet.",
     "valid": true
   },
@@ -11557,6 +11657,10 @@
   },
   {
     "text": "No location recorded",
+    "valid": true
+  },
+  {
+    "text": "No logbook entries to show",
     "valid": true
   },
   {
@@ -12012,6 +12116,10 @@
     "valid": true
   },
   {
+    "text": "No summaries to show",
+    "valid": true
+  },
+  {
     "text": "No summary yet",
     "valid": true
   },
@@ -12289,6 +12397,10 @@
   },
   {
     "text": "Not started yet",
+    "valid": true
+  },
+  {
+    "text": "Not stated",
     "valid": true
   },
   {
@@ -13680,6 +13792,10 @@
     "valid": true
   },
   {
+    "text": "Portal link",
+    "valid": true
+  },
+  {
     "text": "Portfolio",
     "valid": true
   },
@@ -14316,6 +14432,10 @@
     "valid": true
   },
   {
+    "text": "Ratings",
+    "valid": true
+  },
+  {
     "text": "Re-evaluation requests",
     "valid": true
   },
@@ -14501,6 +14621,10 @@
   },
   {
     "text": "Recipient",
+    "valid": true
+  },
+  {
+    "text": "Recommend to hire: {value}",
     "valid": true
   },
   {
@@ -15217,6 +15341,10 @@
   },
   {
     "text": "Required",
+    "valid": true
+  },
+  {
+    "text": "Required hours: {hours}",
     "valid": true
   },
   {
@@ -16760,6 +16888,10 @@
     "valid": true
   },
   {
+    "text": "Show entry",
+    "valid": true
+  },
+  {
     "text": "Show items",
     "valid": true
   },
@@ -16813,6 +16945,10 @@
   },
   {
     "text": "Showing applicants",
+    "valid": true
+  },
+  {
+    "text": "Showing saved data.",
     "valid": true
   },
   {
@@ -17492,6 +17628,10 @@
     "valid": true
   },
   {
+    "text": "Submitted via: {channel}",
+    "valid": true
+  },
+  {
     "text": "Submitted {date}",
     "valid": true
   },
@@ -17501,6 +17641,10 @@
   },
   {
     "text": "Submitted: {date}",
+    "valid": true
+  },
+  {
+    "text": "Submitted: {time}",
     "valid": true
   },
   {
@@ -17597,6 +17741,14 @@
   },
   {
     "text": "Superseded",
+    "valid": true
+  },
+  {
+    "text": "Supervisor comment",
+    "valid": true
+  },
+  {
+    "text": "Supervisor: {name} ({email})",
     "valid": true
   },
   {
@@ -17820,6 +17972,10 @@
     "valid": true
   },
   {
+    "text": "Tasks",
+    "valid": true
+  },
+  {
     "text": "Tax",
     "valid": true
   },
@@ -17921,6 +18077,14 @@
   },
   {
     "text": "Term",
+    "valid": true
+  },
+  {
+    "text": "Terminated",
+    "valid": true
+  },
+  {
+    "text": "Terminated reason: {reason}",
     "valid": true
   },
   {
@@ -19156,6 +19320,10 @@
     "valid": true
   },
   {
+    "text": "Unpaid",
+    "valid": true
+  },
+  {
     "text": "Unpaid invoices",
     "valid": true
   },
@@ -19736,6 +19904,10 @@
     "valid": true
   },
   {
+    "text": "View internships and apprenticeships, weekly logbook entries, employer reviews and AI logbook summaries.",
+    "valid": true
+  },
+  {
     "text": "View inventory and assets",
     "valid": true
   },
@@ -20144,6 +20316,10 @@
     "valid": true
   },
   {
+    "text": "Week starting {date}",
+    "valid": true
+  },
+  {
     "text": "Weekday",
     "valid": true
   },
@@ -20169,6 +20345,10 @@
   },
   {
     "text": "Weekly timetable",
+    "valid": true
+  },
+  {
+    "text": "Weeks covered: {from} – {to}",
     "valid": true
   },
   {
@@ -20961,6 +21141,18 @@
   },
   {
     "text": "xAPI",
+    "valid": true
+  },
+  {
+    "text": "{amount} / month",
+    "valid": true
+  },
+  {
+    "text": "{amount} / माह",
+    "valid": true
+  },
+  {
+    "text": "{amount} / மாதம்",
     "valid": true
   },
   {
@@ -21984,6 +22176,10 @@
     "valid": true
   },
   {
+    "text": "{date} से शुरू सप्ताह",
+    "valid": true
+  },
+  {
     "text": "{date} அன்று {name} ஒப்புதல் அளித்தார்",
     "valid": true
   },
@@ -22105,6 +22301,10 @@
   },
   {
     "text": "{date} இன் மறையாக்கப்பட்ட காப்புப்பிரதி · {size}",
+    "valid": true
+  },
+  {
+    "text": "{date} தொடங்கும் வாரம்",
     "valid": true
   },
   {
@@ -22328,6 +22528,10 @@
     "valid": true
   },
   {
+    "text": "{hours} hours",
+    "valid": true
+  },
+  {
     "text": "{hours} hrs",
     "valid": true
   },
@@ -22353,6 +22557,10 @@
   },
   {
     "text": "{hours} மணி {minutes} நிமிடம்",
+    "valid": true
+  },
+  {
+    "text": "{hours} மணிநேரம்",
     "valid": true
   },
   {
@@ -22820,6 +23028,10 @@
     "valid": true
   },
   {
+    "text": "{name} முடிவெடுத்தார் · {time}",
+    "valid": true
+  },
+  {
     "text": "{name} விடுமுறையை நீக்கு",
     "valid": true
   },
@@ -23088,6 +23300,10 @@
     "valid": true
   },
   {
+    "text": "{score} of 5",
+    "valid": true
+  },
+  {
     "text": "{score} — {descriptor}",
     "valid": true
   },
@@ -23169,6 +23385,10 @@
   },
   {
     "text": "{startHour, number, ::integer-width/*00}:{startMinute, number, ::integer-width/*00}–{endHour, number, ::integer-width/*00}:{endMinute, number, ::integer-width/*00}",
+    "valid": true
+  },
+  {
+    "text": "{starts} – {ends}",
     "valid": true
   },
   {
@@ -23597,6 +23817,10 @@
   },
   {
     "text": "अंतराल {offset}",
+    "valid": true
+  },
+  {
+    "text": "अंतिम",
     "valid": true
   },
   {
@@ -25148,6 +25372,10 @@
     "valid": true
   },
   {
+    "text": "अवैतनिक",
+    "valid": true
+  },
+  {
     "text": "अवैतनिक दिन",
     "valid": true
   },
@@ -26116,6 +26344,10 @@
     "valid": true
   },
   {
+    "text": "आवश्यक घंटे: {hours}",
+    "valid": true
+  },
+  {
     "text": "आवश्यक नहीं",
     "valid": true
   },
@@ -26272,11 +26504,27 @@
     "valid": true
   },
   {
+    "text": "इंटर्नशिप",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप और प्रशिक्षुता",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप और प्रशिक्षुता, साप्ताहिक लॉगबुक प्रविष्टियां, नियोक्ता समीक्षाएं और AI लॉगबुक सारांश देखें।",
+    "valid": true
+  },
+  {
     "text": "इंटर्नशिप देखें",
     "valid": true
   },
   {
     "text": "इंटर्नशिप प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप, साप्ताहिक लॉगबुक, नियोक्ता समीक्षाएं और AI सारांश।",
     "valid": true
   },
   {
@@ -27276,6 +27524,10 @@
     "valid": true
   },
   {
+    "text": "उल्लिखित नहीं",
+    "valid": true
+  },
+  {
     "text": "उसी परिसर में काम करते हैं",
     "valid": true
   },
@@ -27773,6 +28025,10 @@
   },
   {
     "text": "ओवरराइड हटाया गया",
+    "valid": true
+  },
+  {
+    "text": "औद्योगिक प्रशिक्षण",
     "valid": true
   },
   {
@@ -28325,6 +28581,10 @@
   },
   {
     "text": "कार्ड अवरुद्ध",
+    "valid": true
+  },
+  {
+    "text": "कार्य",
     "valid": true
   },
   {
@@ -29521,6 +29781,10 @@
   },
   {
     "text": "क्रेडिट नियम, ऐच्छिक पंजीकरण, डिग्री ऑडिट और शोध-प्रबंध।",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट: {credits}",
     "valid": true
   },
   {
@@ -30916,6 +31180,10 @@
     "valid": true
   },
   {
+    "text": "टिप्पणियां: {comments}",
+    "valid": true
+  },
+  {
     "text": "टिप्पणी",
     "valid": true
   },
@@ -31416,6 +31684,10 @@
     "valid": true
   },
   {
+    "text": "ड्राफ्ट — इसे केवल आप देख सकते हैं",
+    "valid": true
+  },
+  {
     "text": "ड्रॉ",
     "valid": true
   },
@@ -31752,7 +32024,15 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई इंटर्नशिप नहीं",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई जारी दस्तावेज़ नहीं है",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई नियोक्ता समीक्षा नहीं",
     "valid": true
   },
   {
@@ -31780,11 +32060,19 @@
     "valid": true
   },
   {
+    "text": "दिखाने के लिए कोई लॉगबुक प्रविष्टि नहीं",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई शंका नहीं।",
     "valid": true
   },
   {
     "text": "दिखाने के लिए कोई सहायता योजना नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "दिखाने के लिए कोई सारांश नहीं",
     "valid": true
   },
   {
@@ -32272,6 +32560,10 @@
     "valid": true
   },
   {
+    "text": "नियुक्ति की अनुशंसा: {value}",
+    "valid": true
+  },
+  {
     "text": "नियोजित",
     "valid": true
   },
@@ -32353,6 +32645,10 @@
   },
   {
     "text": "निर्णय दर्ज हो गया",
+    "valid": true
+  },
+  {
+    "text": "निर्णय नहीं हुआ",
     "valid": true
   },
   {
@@ -33120,7 +33416,15 @@
     "valid": true
   },
   {
+    "text": "पर्यवेक्षक की टिप्पणी",
+    "valid": true
+  },
+  {
     "text": "पर्यवेक्षक: {names}",
+    "valid": true
+  },
+  {
+    "text": "पर्यवेक्षक: {name} ({email})",
     "valid": true
   },
   {
@@ -33988,6 +34292,10 @@
     "valid": true
   },
   {
+    "text": "पोर्टल लिंक",
+    "valid": true
+  },
+  {
     "text": "पोस्ट करने से पहले उत्तर लिखें।",
     "valid": true
   },
@@ -34476,6 +34784,10 @@
     "valid": true
   },
   {
+    "text": "प्रविष्टि छिपाएं",
+    "valid": true
+  },
+  {
     "text": "प्रविष्टि जोड़ें",
     "valid": true
   },
@@ -34493,6 +34805,10 @@
   },
   {
     "text": "प्रविष्टि दर्ज हो गई।",
+    "valid": true
+  },
+  {
+    "text": "प्रविष्टि दिखाएं",
     "valid": true
   },
   {
@@ -34601,6 +34917,10 @@
   },
   {
     "text": "प्रशिक्षु",
+    "valid": true
+  },
+  {
+    "text": "प्रशिक्षुता",
     "valid": true
   },
   {
@@ -34729,6 +35049,10 @@
   },
   {
     "text": "प्रस्तुत: {date}",
+    "valid": true
+  },
+  {
+    "text": "प्रस्तुत: {time}",
     "valid": true
   },
   {
@@ -36168,6 +36492,10 @@
     "valid": true
   },
   {
+    "text": "मध्य-बिंदु",
+    "valid": true
+  },
+  {
     "text": "मध्यम",
     "valid": true
   },
@@ -36281,6 +36609,10 @@
   },
   {
     "text": "माध्यम",
+    "valid": true
+  },
+  {
+    "text": "माध्यम: {channel}",
     "valid": true
   },
   {
@@ -36725,6 +37057,14 @@
   },
   {
     "text": "मूल्यांकन जारी",
+    "valid": true
+  },
+  {
+    "text": "मेंटर प्रविष्टि",
+    "valid": true
+  },
+  {
+    "text": "मेंटर: {name}",
     "valid": true
   },
   {
@@ -37708,6 +38048,10 @@
     "valid": true
   },
   {
+    "text": "रेटिंग",
+    "valid": true
+  },
+  {
     "text": "रेटिंग {number, number}",
     "valid": true
   },
@@ -38013,6 +38357,10 @@
   },
   {
     "text": "लॉग प्रविष्टि विवरण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "लॉगबुक",
     "valid": true
   },
   {
@@ -38452,6 +38800,10 @@
     "valid": true
   },
   {
+    "text": "विवरण छिपाएं",
+    "valid": true
+  },
+  {
     "text": "विवरण जाँचकर फिर कोशिश करें।",
     "valid": true
   },
@@ -38465,6 +38817,10 @@
   },
   {
     "text": "विवरण दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "विवरण दिखाएं",
     "valid": true
   },
   {
@@ -38921,6 +39277,10 @@
   },
   {
     "text": "शाकाहारी",
+    "valid": true
+  },
+  {
+    "text": "शामिल सप्ताह: {from} – {to}",
     "valid": true
   },
   {
@@ -40164,6 +40524,10 @@
     "valid": true
   },
   {
+    "text": "सभी इंटर्नशिप",
+    "valid": true
+  },
+  {
     "text": "सभी उत्पाद",
     "valid": true
   },
@@ -40293,6 +40657,10 @@
   },
   {
     "text": "सभी स्थितियाँ",
+    "valid": true
+  },
+  {
+    "text": "सभी स्थितियां",
     "valid": true
   },
   {
@@ -40488,6 +40856,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति का कारण: {reason}",
+    "valid": true
+  },
+  {
     "text": "समाप्ति का समय",
     "valid": true
   },
@@ -40657,6 +41029,10 @@
   },
   {
     "text": "समीक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "समीक्षाएं",
     "valid": true
   },
   {
@@ -40889,6 +41265,10 @@
   },
   {
     "text": "सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "सहेजा गया डेटा दिखाया जा रहा है।",
     "valid": true
   },
   {
@@ -41201,6 +41581,10 @@
   },
   {
     "text": "सिस्टम भूमिकाएँ केवल पढ़ने के लिए हैं।",
+    "valid": true
+  },
+  {
+    "text": "सीख",
     "valid": true
   },
   {
@@ -42100,6 +42484,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत: {time}",
+    "valid": true
+  },
+  {
     "text": "स्वीकृति और वित्तपोषण की तिथियाँ दर्ज करें। वित्तपोषण की समाप्ति तिथि आरंभ तिथि के बाद होनी चाहिए।",
     "valid": true
   },
@@ -42273,6 +42661,10 @@
   },
   {
     "text": "हाँ, हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "हां",
     "valid": true
   },
   {
@@ -42960,6 +43352,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து பயிற்சிப் பணிகள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து பாட வகுப்புகளும்",
     "valid": true
   },
@@ -42976,11 +43372,19 @@
     "valid": true
   },
   {
+    "text": "அனைத்து முடிவுகள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து வகுப்புக் குழுக்களும்",
     "valid": true
   },
   {
     "text": "அனைத்து வகைகளும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து வகைகள்",
     "valid": true
   },
   {
@@ -44265,6 +44669,10 @@
   },
   {
     "text": "இடைநிறுத்து",
+    "valid": true
+  },
+  {
+    "text": "இடைநிலை",
     "valid": true
   },
   {
@@ -46212,6 +46620,10 @@
     "valid": true
   },
   {
+    "text": "இறுதி",
+    "valid": true
+  },
+  {
     "text": "இறுதி ஒப்புதல் அளி",
     "valid": true
   },
@@ -47048,6 +47460,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளடக்கிய வாரங்கள்: {from} – {to}",
+    "valid": true
+  },
+  {
     "text": "உள்ளிட்ட தகவலைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -47057,6 +47473,14 @@
   },
   {
     "text": "உள்ளிட்டதைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உள்ளீட்டை மறை",
+    "valid": true
+  },
+  {
+    "text": "உள்ளீட்டைக் காட்டு",
     "valid": true
   },
   {
@@ -47221,6 +47645,10 @@
   },
   {
     "text": "ஊதியப் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "ஊதியமில்லாதது",
     "valid": true
   },
   {
@@ -47949,6 +48377,10 @@
   },
   {
     "text": "ஒப்புதல் பெற்றது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல்: {time}",
     "valid": true
   },
   {
@@ -48700,6 +49132,10 @@
     "valid": true
   },
   {
+    "text": "கருத்துகள்: {comments}",
+    "valid": true
+  },
+  {
     "text": "கருத்தைச் சேர்",
     "valid": true
   },
@@ -48857,6 +49293,10 @@
   },
   {
     "text": "கற்பித்தல் கோப்பைப் பதிவேற்றவும்",
+    "valid": true
+  },
+  {
+    "text": "கற்றல்",
     "valid": true
   },
   {
@@ -49144,6 +49584,14 @@
     "valid": true
   },
   {
+    "text": "காட்ட சுருக்கங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட நிறுவன மதிப்பாய்வுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "காட்ட நேரலை அமர்வுகள் இல்லை",
     "valid": true
   },
@@ -49153,6 +49601,14 @@
   },
   {
     "text": "காட்ட பதிவுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட பதிவேட்டு உள்ளீடுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்ட பயிற்சிப் பணிகள் இல்லை",
     "valid": true
   },
   {
@@ -49528,6 +49984,10 @@
     "valid": true
   },
   {
+    "text": "கிரெடிட்கள்: {credits}",
+    "valid": true
+  },
+  {
     "text": "கிலோ",
     "valid": true
   },
@@ -49673,6 +50133,10 @@
   },
   {
     "text": "குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பிடப்படவில்லை",
     "valid": true
   },
   {
@@ -50512,6 +50976,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிக்கப்பட்டது: {time}",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிக்கவும்",
     "valid": true
   },
@@ -50529,6 +50997,10 @@
   },
   {
     "text": "சமர்ப்பித்த நேரம் {time}",
+    "valid": true
+  },
+  {
+    "text": "சமர்ப்பித்த வழி: {channel}",
     "valid": true
   },
   {
@@ -51569,6 +52041,10 @@
   },
   {
     "text": "சேமிக்கப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கப்பட்ட தரவு காட்டப்படுகிறது.",
     "valid": true
   },
   {
@@ -53168,6 +53644,10 @@
     "valid": true
   },
   {
+    "text": "தேவையான மணிநேரம்: {hours}",
+    "valid": true
+  },
+  {
     "text": "தேவையில்லை",
     "valid": true
   },
@@ -53501,6 +53981,14 @@
   },
   {
     "text": "தொழில் மற்றும் தொழில்நுட்பக் கல்வி",
+    "valid": true
+  },
+  {
+    "text": "தொழில்துறை பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "தொழில்பயிற்சி",
     "valid": true
   },
   {
@@ -54125,6 +54613,10 @@
   },
   {
     "text": "நிறுத்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தப்பட்ட காரணம்: {reason}",
     "valid": true
   },
   {
@@ -55300,11 +55792,19 @@
     "valid": true
   },
   {
+    "text": "பணிகள்",
+    "valid": true
+  },
+  {
     "text": "பணிகள் அடிக்கடி தாமதம்",
     "valid": true
   },
   {
     "text": "பணிகள் சமர்ப்பிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பணிக்கு பரிந்துரை: {value}",
     "valid": true
   },
   {
@@ -56076,11 +56576,31 @@
     "valid": true
   },
   {
+    "text": "பயிற்சிப் பணி",
+    "valid": true
+  },
+  {
     "text": "பயிற்சிப் பணிகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "பயிற்சிப் பணிகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகள்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகள் & தொழில்பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகள், வாராந்திர பதிவேடுகள், நிறுவன மதிப்பாய்வுகள் மற்றும் AI சுருக்கங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணிகள், வாராந்திர பதிவேட்டு உள்ளீடுகள், நிறுவன மதிப்பாய்வுகள் மற்றும் AI பதிவேட்டு சுருக்கங்களைப் பார்க்கவும்.",
     "valid": true
   },
   {
@@ -57444,6 +57964,10 @@
     "valid": true
   },
   {
+    "text": "போர்டல் இணைப்பு",
+    "valid": true
+  },
+  {
     "text": "மணி அட்டவணைகள்",
     "valid": true
   },
@@ -58592,6 +59116,10 @@
     "valid": true
   },
   {
+    "text": "முடிவெடுக்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "முடிவெடுக்கப்பட்ட நேரம்: {time}",
     "valid": true
   },
@@ -59033,6 +59561,14 @@
   },
   {
     "text": "மேற்கோள் ஆதாரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மேற்பார்வையாளர் கருத்து",
+    "valid": true
+  },
+  {
+    "text": "மேற்பார்வையாளர்: {name} ({email})",
     "valid": true
   },
   {
@@ -59788,6 +60324,10 @@
     "valid": true
   },
   {
+    "text": "வரைவு — இதை நீங்கள் மட்டுமே பார்க்க முடியும்",
+    "valid": true
+  },
+  {
     "text": "வரைவு — கற்பவருடன் பகிரப்படவில்லை",
     "valid": true
   },
@@ -60217,6 +60757,14 @@
   },
   {
     "text": "வழிகாட்டல்",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டி உள்ளீடு",
+    "valid": true
+  },
+  {
+    "text": "வழிகாட்டி: {name}",
     "valid": true
   },
   {
