@@ -60,6 +60,16 @@ export * from "./hostel-2";
 export * from "./ids-stage6-activities";
 export * from "./activities";
 export * from "./activities-2";
+export {
+  FITNESS_RECORD,
+  MATCH_CONTRIBUTION,
+  SPORT_FIXTURE,
+  SPORT_TEAM,
+  TRAINING_ATTENDANCE as TRAINING_ATTENDANCE_ID,
+  TRAINING_SESSION,
+} from "./ids-stage6-sports";
+export * from "./sports";
+export * from "./sports-2";
 export * from "./ids-stage4-learning";
 export * from "./curriculum";
 export * from "./content";
