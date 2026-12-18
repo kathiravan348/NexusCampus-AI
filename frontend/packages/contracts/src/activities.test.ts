@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   CampusEventSchema,
+  CampusEventInputSchema,
+  CampusEventPatchSchema,
+  ClubInputSchema,
+  ClubPatchSchema,
+  ClubMembershipInputSchema,
+  EventRegistrationInputSchema,
+  DoorCheckInInputSchema,
+  HousePointInputSchema,
+  EventPlanDecisionInputSchema,
   ClubMembershipSchema,
   ClubSchema,
   EventPlanDraftSchema,
@@ -222,4 +231,60 @@ describe("activities contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("validates strict M64 write inputs", () => {
+  const event = {
+    campusId: cultural.campusId,
+    title: cultural.title,
+    kind: cultural.kind,
+    startsAt: cultural.startsAt,
+    endsAt: cultural.endsAt,
+    venue: cultural.venue,
+    audiences: cultural.audiences,
+    capacity: cultural.capacity,
+    ticketPrice: null,
+    currency: null,
+  };
+  expect(CampusEventInputSchema.parse(event)).toEqual(event);
+  expect(CampusEventInputSchema.safeParse({ ...event, endsAt: event.startsAt }).success).toBe(
+    false,
+  );
+  expect(CampusEventPatchSchema.safeParse({}).success).toBe(false);
+  expect(CampusEventPatchSchema.parse({ status: "published" })).toEqual({ status: "published" });
+  expect(ClubInputSchema.safeParse(club).success).toBe(false);
+  expect(ClubPatchSchema.parse({ active: false })).toEqual({ active: false });
+  expect(
+    ClubMembershipInputSchema.parse({ clubId: "cl-1", learnerId: "lrn-1", role: "member" }),
+  ).toBeTruthy();
+  expect(
+    EventRegistrationInputSchema.safeParse({
+      eventId: "ev-1",
+      attendeeKind: "guest",
+      attendeeRefId: null,
+      guestName: "Guest",
+      ticketCount: 1,
+      payment: "online",
+      providerReference: null,
+    }).success,
+  ).toBe(false);
+  expect(
+    DoorCheckInInputSchema.safeParse({
+      at: guestAttended.checkedInAt,
+      clientId: guestAttended.clientId,
+    }).success,
+  ).toBe(false);
+  expect(
+    HousePointInputSchema.safeParse({
+      houseId: "h-1",
+      points: 0,
+      reason: "Reason",
+      learnerId: null,
+      eventId: null,
+    }).success,
+  ).toBe(false);
+  expect(EventPlanDecisionInputSchema.safeParse({ decision: "edited" }).success).toBe(false);
+  expect(
+    EventPlanDecisionInputSchema.parse({ decision: "edited", sections: draft.sections }),
+  ).toBeTruthy();
 });

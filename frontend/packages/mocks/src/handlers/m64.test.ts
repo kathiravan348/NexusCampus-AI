@@ -9,6 +9,7 @@ import {
   HouseSchema,
   pageSchema,
 } from "@nexus/contracts";
+import { z } from "zod";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER, ofTenant } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -22,6 +23,7 @@ const EventPage = pageSchema(CampusEventSchema);
 const ClubPage = pageSchema(ClubSchema);
 const MembershipPage = pageSchema(ClubMembershipSchema);
 const RegistrationPage = pageSchema(EventRegistrationSchema);
+const MaskedRegistrationPage = pageSchema(z.strictObject(EventRegistrationSchema.shape));
 const HousePage = pageSchema(HouseSchema);
 const PointPage = pageSchema(HousePointSchema);
 const DraftPage = pageSchema(EventPlanDraftSchema);
@@ -183,7 +185,7 @@ describe("M64 read handlers", () => {
     for (const user of [learner, guardian.id]) {
       const memberships = await read(get("/club-memberships", user), MembershipPage);
       expect(memberships.map((row) => row.id)).toEqual([membership.id]);
-      const registrations = await read(get("/event-registrations", user), RegistrationPage);
+      const registrations = await read(get("/event-registrations", user), MaskedRegistrationPage);
       expect(registrations.map((row) => row.id)).toEqual(
         user === learner
           ? [relay.id]
@@ -202,7 +204,9 @@ describe("M64 read handlers", () => {
       attendeeRefId: staff.id,
     });
     expect(
-      (await read(get("/event-registrations", teacher), RegistrationPage)).map((row) => row.id),
+      (await read(get("/event-registrations", teacher), MaskedRegistrationPage)).map(
+        (row) => row.id,
+      ),
     ).toEqual(["staff-ticket"]);
   });
 

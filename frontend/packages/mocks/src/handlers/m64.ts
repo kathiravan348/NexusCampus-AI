@@ -24,7 +24,7 @@ const MANAGE = { module: "M64", permission: "m64.events.manage" } as const;
 
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
 
-function staffProfileId(viewer: Viewer): string | null {
+export function staffProfileId(viewer: Viewer): string | null {
   const today = tenantDate(viewer.tenantId);
   return (
     ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
@@ -38,7 +38,7 @@ function staffProfileId(viewer: Viewer): string | null {
   );
 }
 
-function ledClubIds(viewer: Viewer): Set<string> {
+export function ledClubIds(viewer: Viewer): Set<string> {
   const staff = staffProfileId(viewer);
   if (staff === null) return new Set();
   return new Set(
@@ -56,7 +56,7 @@ function scopedMemberships(viewer: Viewer) {
   return rows.filter((row) => clubs.has(row.clubId) || own.has(row.learnerId));
 }
 
-function scopedRegistrations(viewer: Viewer) {
+export function scopedRegistrations(viewer: Viewer) {
   const rows = ofTenant(mockDb.eventRegistrations, viewer.tenantId);
   if (canManage(viewer)) return rows;
   const own = ownLearnerIds(viewer);
@@ -118,6 +118,12 @@ function activeFilter(url: URL): boolean | null {
   return value === "true";
 }
 
+export function registrationResponseSchema(viewer: Viewer) {
+  return canManage(viewer)
+    ? EventRegistrationSchema
+    : EventRegistrationSchema.transform((row) => ({ ...row, providerReference: null }));
+}
+
 export const m64Handlers = [
   get("/campus-events", READ, (ctx) => {
     const kind = filterValue(ctx.url, "kind", CampusEventKindSchema);
@@ -173,7 +179,7 @@ export const m64Handlers = [
           (status === null || row.status === status),
       )
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-    return list(ctx, rows, pageSchema(EventRegistrationSchema));
+    return list(ctx, rows, pageSchema(registrationResponseSchema(ctx.viewer)));
   }),
   get("/houses", READ, (ctx) => {
     const active = activeFilter(ctx.url);

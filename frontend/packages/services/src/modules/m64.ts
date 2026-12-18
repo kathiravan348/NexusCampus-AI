@@ -13,6 +13,7 @@ import {
   type EventPlanDecision,
   type RegistrationStatus,
 } from "@nexus/contracts";
+import { z } from "zod";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -20,7 +21,17 @@ const all = { pageSize: PAGE_SIZE_MAX };
 const CampusEventPage = pageSchema(CampusEventSchema);
 const ClubPage = pageSchema(ClubSchema);
 const ClubMembershipPage = pageSchema(ClubMembershipSchema);
-const EventRegistrationPage = pageSchema(EventRegistrationSchema);
+export const EventRegistrationResponseSchema = z
+  .strictObject(EventRegistrationSchema.shape)
+  .superRefine((row, ctx) => {
+    const result = EventRegistrationSchema.safeParse(row);
+    if (result.success) return;
+    for (const issue of result.error.issues) {
+      if (issue.path[0] === "providerReference" && row.providerReference === null) continue;
+      ctx.addIssue({ code: "custom", path: issue.path, message: issue.message });
+    }
+  });
+const EventRegistrationPage = pageSchema(EventRegistrationResponseSchema);
 const HousePage = pageSchema(HouseSchema);
 const HousePointPage = pageSchema(HousePointSchema);
 const EventPlanDraftPage = pageSchema(EventPlanDraftSchema);

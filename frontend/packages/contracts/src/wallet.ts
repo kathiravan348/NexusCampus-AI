@@ -76,7 +76,7 @@ export const WalletEntryKindSchema = z.enum([
 ]);
 export type WalletEntryKind = z.infer<typeof WalletEntryKindSchema>;
 
-export const WalletSourceModuleSchema = z.enum(["M54", "M55", "M56", "M66"]);
+export const WalletSourceModuleSchema = z.enum(["M54", "M55", "M56", "M64", "M66"]);
 export type WalletSourceModule = z.infer<typeof WalletSourceModuleSchema>;
 
 const CREDIT_KINDS = new Set<WalletEntryKind>(["top_up", "refund", "transfer_in"]);
