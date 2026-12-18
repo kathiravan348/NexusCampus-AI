@@ -352,6 +352,10 @@
     "valid": true
   },
   {
+    "text": "0.5 के चरणों में 0 और 60 के बीच क्रेडिट दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "0.5 के चरणों में 0 से 60 तक क्रेडिट दर्ज करें",
     "valid": true
   },
@@ -360,7 +364,15 @@
     "valid": true
   },
   {
+    "text": "0.5 படிகளில் 0 முதல் 60 வரை மதிப்பெண்களை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "1 और 4000 के बीच पूर्ण घंटे दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "1 और 500 के बीच एक पूर्ण संख्या दर्ज करें",
     "valid": true
   },
   {
@@ -801,6 +813,10 @@
   },
   {
     "text": "AI generated",
+    "valid": true
+  },
+  {
+    "text": "AI help — a person decides. Suggested items are not changed.",
     "valid": true
   },
   {
@@ -1644,6 +1660,10 @@
     "valid": true
   },
   {
+    "text": "Activate",
+    "valid": true
+  },
+  {
     "text": "Active",
     "valid": true
   },
@@ -1756,6 +1776,10 @@
     "valid": true
   },
   {
+    "text": "Add agreement",
+    "valid": true
+  },
+  {
     "text": "Add allergy",
     "valid": true
   },
@@ -1852,6 +1876,10 @@
     "valid": true
   },
   {
+    "text": "Add exchange agreement",
+    "valid": true
+  },
+  {
     "text": "Add fixture",
     "valid": true
   },
@@ -1881,6 +1909,10 @@
   },
   {
     "text": "Add immunisation",
+    "valid": true
+  },
+  {
+    "text": "Add international profile",
     "valid": true
   },
   {
@@ -1941,6 +1973,10 @@
   },
   {
     "text": "Add product",
+    "valid": true
+  },
+  {
+    "text": "Add profile",
     "valid": true
   },
   {
@@ -2025,6 +2061,14 @@
   },
   {
     "text": "Add vehicle",
+    "valid": true
+  },
+  {
+    "text": "Add visa",
+    "valid": true
+  },
+  {
+    "text": "Add visa record",
     "valid": true
   },
   {
@@ -2173,6 +2217,14 @@
   },
   {
     "text": "Agreed to contact",
+    "valid": true
+  },
+  {
+    "text": "Agreement saved",
+    "valid": true
+  },
+  {
+    "text": "Agreement updated",
     "valid": true
   },
   {
@@ -2764,6 +2816,10 @@
     "valid": true
   },
   {
+    "text": "Approve credit transfer",
+    "valid": true
+  },
+  {
     "text": "Approve invoice",
     "valid": true
   },
@@ -2813,6 +2869,10 @@
   },
   {
     "text": "Approve this requisition?",
+    "valid": true
+  },
+  {
+    "text": "Approve transfer",
     "valid": true
   },
   {
@@ -2897,6 +2957,10 @@
   },
   {
     "text": "Areas they may see",
+    "valid": true
+  },
+  {
+    "text": "Arrival date (optional)",
     "valid": true
   },
   {
@@ -4516,6 +4580,14 @@
     "valid": true
   },
   {
+    "text": "Checklist accepted",
+    "valid": true
+  },
+  {
+    "text": "Checklist dismissed",
+    "valid": true
+  },
+  {
     "text": "Chemical disposal",
     "valid": true
   },
@@ -5500,6 +5572,14 @@
     "valid": true
   },
   {
+    "text": "Conditions (optional)",
+    "valid": true
+  },
+  {
+    "text": "Conditions must be 300 characters or fewer",
+    "valid": true
+  },
+  {
     "text": "Conditions: {conditions}",
     "valid": true
   },
@@ -5645,6 +5725,10 @@
   },
   {
     "text": "Confirm waiver",
+    "valid": true
+  },
+  {
+    "text": "Confirm withdrawal",
     "valid": true
   },
   {
@@ -6268,7 +6352,19 @@
     "valid": true
   },
   {
+    "text": "Credit system",
+    "valid": true
+  },
+  {
     "text": "Credit system: {system}",
+    "valid": true
+  },
+  {
+    "text": "Credit transfer approved",
+    "valid": true
+  },
+  {
+    "text": "Credit transfer rejected",
     "valid": true
   },
   {
@@ -7548,6 +7644,10 @@
     "valid": true
   },
   {
+    "text": "Edit exchange agreement",
+    "valid": true
+  },
+  {
     "text": "Edit fixture",
     "valid": true
   },
@@ -7565,6 +7665,10 @@
   },
   {
     "text": "Edit hostel room",
+    "valid": true
+  },
+  {
+    "text": "Edit international profile",
     "valid": true
   },
   {
@@ -7872,6 +7976,10 @@
     "valid": true
   },
   {
+    "text": "End date must be after start date",
+    "valid": true
+  },
+  {
     "text": "End date must be on or after the start date",
     "valid": true
   },
@@ -7981,6 +8089,14 @@
   },
   {
     "text": "Enrolled",
+    "valid": true
+  },
+  {
+    "text": "Enrolment saved",
+    "valid": true
+  },
+  {
+    "text": "Enrolment updated",
     "valid": true
   },
   {
@@ -8180,6 +8296,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason for rejecting this transfer",
+    "valid": true
+  },
+  {
     "text": "Enter a reason for the adjustment.",
     "valid": true
   },
@@ -8261,6 +8381,10 @@
   },
   {
     "text": "Enter a team name",
+    "valid": true
+  },
+  {
+    "text": "Enter a term",
     "valid": true
   },
   {
@@ -8596,6 +8720,10 @@
     "valid": true
   },
   {
+    "text": "Enter credits between 0 and 60 in steps of 0.5",
+    "valid": true
+  },
+  {
     "text": "Enter credits from 0 to 60 in 0.5 steps",
     "valid": true
   },
@@ -8605,6 +8733,10 @@
   },
   {
     "text": "Enter employer review",
+    "valid": true
+  },
+  {
+    "text": "Enter exactly 4 digits",
     "valid": true
   },
   {
@@ -8713,6 +8845,10 @@
   },
   {
     "text": "Enter the organisation name",
+    "valid": true
+  },
+  {
+    "text": "Enter the partner institution name",
     "valid": true
   },
   {
@@ -9145,6 +9281,14 @@
   },
   {
     "text": "Expires: {date}",
+    "valid": true
+  },
+  {
+    "text": "Expiry date",
+    "valid": true
+  },
+  {
+    "text": "Expiry date must be after issued date",
     "valid": true
   },
   {
@@ -9989,6 +10133,10 @@
   },
   {
     "text": "Granted",
+    "valid": true
+  },
+  {
+    "text": "Granted credits",
     "valid": true
   },
   {
@@ -11000,7 +11148,15 @@
     "valid": true
   },
   {
+    "text": "Issued and expiry dates are required",
+    "valid": true
+  },
+  {
     "text": "Issued credentials",
+    "valid": true
+  },
+  {
+    "text": "Issued date",
     "valid": true
   },
   {
@@ -11309,6 +11465,14 @@
   },
   {
     "text": "Last 4 characters",
+    "valid": true
+  },
+  {
+    "text": "Last 4 characters of passport",
+    "valid": true
+  },
+  {
+    "text": "Last 4 digits of the visa reference",
     "valid": true
   },
   {
@@ -12240,6 +12404,10 @@
     "valid": true
   },
   {
+    "text": "Mapped course (optional)",
+    "valid": true
+  },
+  {
     "text": "Mapped outcomes",
     "valid": true
   },
@@ -12253,6 +12421,10 @@
   },
   {
     "text": "Mark applicant as withdrawn",
+    "valid": true
+  },
+  {
+    "text": "Mark applied",
     "valid": true
   },
   {
@@ -12288,6 +12460,14 @@
     "valid": true
   },
   {
+    "text": "Mark expired",
+    "valid": true
+  },
+  {
+    "text": "Mark granted",
+    "valid": true
+  },
+  {
     "text": "Mark held",
     "valid": true
   },
@@ -12309,6 +12489,10 @@
   },
   {
     "text": "Mark recorded",
+    "valid": true
+  },
+  {
+    "text": "Mark refused",
     "valid": true
   },
   {
@@ -12357,6 +12541,10 @@
   },
   {
     "text": "Mark this running trip as completed with an optional delay in minutes.",
+    "valid": true
+  },
+  {
+    "text": "Mark visa granted",
     "valid": true
   },
   {
@@ -13029,6 +13217,10 @@
   },
   {
     "text": "National ID",
+    "valid": true
+  },
+  {
+    "text": "Nationality",
     "valid": true
   },
   {
@@ -14612,6 +14804,14 @@
     "valid": true
   },
   {
+    "text": "Nominate learner",
+    "valid": true
+  },
+  {
+    "text": "Nominate learner for exchange",
+    "valid": true
+  },
+  {
     "text": "Nominated",
     "valid": true
   },
@@ -15844,6 +16044,14 @@
     "valid": true
   },
   {
+    "text": "Partner country",
+    "valid": true
+  },
+  {
+    "text": "Partner institution",
+    "valid": true
+  },
+  {
     "text": "Pass",
     "valid": true
   },
@@ -15873,6 +16081,10 @@
   },
   {
     "text": "Passport ending {last4}",
+    "valid": true
+  },
+  {
+    "text": "Passport expiry date",
     "valid": true
   },
   {
@@ -16649,6 +16861,10 @@
   },
   {
     "text": "Profile",
+    "valid": true
+  },
+  {
+    "text": "Profile saved",
     "valid": true
   },
   {
@@ -17812,6 +18028,10 @@
     "valid": true
   },
   {
+    "text": "Reject credit transfer",
+    "valid": true
+  },
+  {
     "text": "Reject invoice",
     "valid": true
   },
@@ -17841,6 +18061,10 @@
   },
   {
     "text": "Reject this request? The learner will see it was not accepted.",
+    "valid": true
+  },
+  {
+    "text": "Reject transfer",
     "valid": true
   },
   {
@@ -19092,6 +19316,10 @@
     "valid": true
   },
   {
+    "text": "Save agreement",
+    "valid": true
+  },
+  {
     "text": "Save allocation",
     "valid": true
   },
@@ -19184,6 +19412,10 @@
     "valid": true
   },
   {
+    "text": "Save nomination",
+    "valid": true
+  },
+  {
     "text": "Save offer",
     "valid": true
   },
@@ -19197,6 +19429,10 @@
   },
   {
     "text": "Save product",
+    "valid": true
+  },
+  {
+    "text": "Save profile",
     "valid": true
   },
   {
@@ -19277,6 +19513,10 @@
   },
   {
     "text": "Save version",
+    "valid": true
+  },
+  {
+    "text": "Save visa",
     "valid": true
   },
   {
@@ -19488,11 +19728,23 @@
     "valid": true
   },
   {
+    "text": "Seats per year",
+    "valid": true
+  },
+  {
     "text": "Seats per year: {seats}",
     "valid": true
   },
   {
     "text": "Second half",
+    "valid": true
+  },
+  {
+    "text": "Second nationality (optional)",
+    "valid": true
+  },
+  {
+    "text": "Second nationality must differ from primary nationality",
     "valid": true
   },
   {
@@ -20824,6 +21076,10 @@
     "valid": true
   },
   {
+    "text": "Stored reference: •••• {last4}",
+    "valid": true
+  },
+  {
     "text": "Stores, stock levels, recent movements, the asset register, stock counts and asset audits.",
     "valid": true
   },
@@ -22049,6 +22305,10 @@
   },
   {
     "text": "This job post was drafted by AI. Publish it as written?",
+    "valid": true
+  },
+  {
+    "text": "This learner already has a profile",
     "valid": true
   },
   {
@@ -23704,7 +23964,19 @@
     "valid": true
   },
   {
+    "text": "Visa kind",
+    "valid": true
+  },
+  {
     "text": "Visa records",
+    "valid": true
+  },
+  {
+    "text": "Visa saved",
+    "valid": true
+  },
+  {
+    "text": "Visa updated",
     "valid": true
   },
   {
@@ -24144,6 +24416,10 @@
     "valid": true
   },
   {
+    "text": "Withdraw enrolment",
+    "valid": true
+  },
+  {
     "text": "Withdraw offer",
     "valid": true
   },
@@ -24153,6 +24429,10 @@
   },
   {
     "text": "Withdraw this application?",
+    "valid": true
+  },
+  {
+    "text": "Withdraw this enrolment? This cannot be undone.",
     "valid": true
   },
   {
@@ -27616,6 +27896,14 @@
     "valid": true
   },
   {
+    "text": "अंतरराष्ट्रीय प्रोफ़ाइल जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "अंतरराष्ट्रीय प्रोफ़ाइल संपादित करें",
+    "valid": true
+  },
+  {
     "text": "अंतरराष्ट्रीय शिक्षार्थी प्रोफ़ाइल, वीज़ा रिकॉर्ड, एक्सचेंज साझेदारी, क्रेडिट ट्रांसफ़र और एआई गतिशीलता चेकलिस्ट देखें।",
     "valid": true
   },
@@ -29372,6 +29660,10 @@
     "valid": true
   },
   {
+    "text": "अस्वीकृत चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "अस्वीकृत दर्ज करें",
     "valid": true
   },
@@ -29617,6 +29909,10 @@
   },
   {
     "text": "आगमन के समय या उसके बाद का प्रस्थान समय दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "आगमन तिथि (वैकल्पिक)",
     "valid": true
   },
   {
@@ -30508,6 +30804,10 @@
     "valid": true
   },
   {
+    "text": "आवेदित चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "आश्रय",
     "valid": true
   },
@@ -30825,6 +31125,10 @@
   },
   {
     "text": "इस ट्यूटर को सेट अप करने के लिए सेटिंग्स चुनें।",
+    "valid": true
+  },
+  {
+    "text": "इस ट्रांसफ़र को अस्वीकृत करने का कारण दर्ज करें",
     "valid": true
   },
   {
@@ -31149,6 +31453,10 @@
   },
   {
     "text": "इस वेतन-चक्र के लिए कोई विसंगति संकेत नहीं",
+    "valid": true
+  },
+  {
+    "text": "इस शिक्षार्थी की प्रोफ़ाइल पहले से मौजूद है",
     "valid": true
   },
   {
@@ -31840,6 +32148,10 @@
     "valid": true
   },
   {
+    "text": "एआई सहायता — निर्णय व्यक्ति लेता है। सुझाए गए आइटम बदले नहीं जाते।",
+    "valid": true
+  },
+  {
     "text": "एआई सुझाव",
     "valid": true
   },
@@ -31964,6 +32276,10 @@
     "valid": true
   },
   {
+    "text": "एक मान्य तिथि दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "एक मान्य धनात्मक राशि दर्ज करें।",
     "valid": true
   },
@@ -32044,6 +32360,10 @@
     "valid": true
   },
   {
+    "text": "एक सत्र दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "एक सप्ताह के कार्य, सीख और घंटे दर्ज करें। ऑफ़लाइन काम करता है।",
     "valid": true
   },
@@ -32068,7 +32388,19 @@
     "valid": true
   },
   {
+    "text": "एक्सचेंज के लिए शिक्षार्थी नामांकित करें",
+    "valid": true
+  },
+  {
     "text": "एक्सचेंज नामांकन",
+    "valid": true
+  },
+  {
+    "text": "एक्सचेंज समझौता जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "एक्सचेंज समझौता संपादित करें",
     "valid": true
   },
   {
@@ -34396,6 +34728,10 @@
     "valid": true
   },
   {
+    "text": "क्या इस नामांकन को वापस लेना है? इसे पूर्ववत नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "क्या इस नौकरी के विज्ञापन को प्रकाशित करें ताकि आवेदक आवेदन कर सकें?",
     "valid": true
   },
@@ -34560,7 +34896,23 @@
     "valid": true
   },
   {
+    "text": "क्रेडिट ट्रांसफ़र अस्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट ट्रांसफ़र अस्वीकृत हुआ",
+    "valid": true
+  },
+  {
     "text": "क्रेडिट ट्रांसफ़र तय करें",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट ट्रांसफ़र स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट ट्रांसफ़र स्वीकृत हुआ",
     "valid": true
   },
   {
@@ -34569,6 +34921,10 @@
   },
   {
     "text": "क्रेडिट नियम, ऐच्छिक पंजीकरण, डिग्री ऑडिट और शोध-प्रबंध।",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट प्रणाली",
     "valid": true
   },
   {
@@ -35580,6 +35936,14 @@
     "valid": true
   },
   {
+    "text": "चेकलिस्ट खारिज की गई",
+    "valid": true
+  },
+  {
+    "text": "चेकलिस्ट स्वीकार की गई",
+    "valid": true
+  },
+  {
     "text": "चेतावनियाँ",
     "valid": true
   },
@@ -35932,7 +36296,15 @@
     "valid": true
   },
   {
+    "text": "जारी और समाप्ति तिथियां आवश्यक हैं",
+    "valid": true
+  },
+  {
     "text": "जारी करने की तारीख {date}",
+    "valid": true
+  },
+  {
+    "text": "जारी करने की तिथि",
     "valid": true
   },
   {
@@ -36448,6 +36820,14 @@
     "valid": true
   },
   {
+    "text": "ट्रांसफ़र अस्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "ट्रांसफ़र स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "ट्राइमेस्टर",
     "valid": true
   },
@@ -36461,6 +36841,10 @@
   },
   {
     "text": "ट्रैकर: {provider}",
+    "valid": true
+  },
+  {
+    "text": "ठीक 4 अंक दर्ज करें",
     "valid": true
   },
   {
@@ -37336,6 +37720,14 @@
     "valid": true
   },
   {
+    "text": "दूसरी राष्ट्रीयता (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "दूसरी राष्ट्रीयता प्राथमिक राष्ट्रीयता से भिन्न होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "दूसरे कर्मचारी को चुनें",
     "valid": true
   },
@@ -37716,6 +38108,10 @@
     "valid": true
   },
   {
+    "text": "नामांकन अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "नामांकन छिपाएँ",
     "valid": true
   },
@@ -37725,6 +38121,18 @@
   },
   {
     "text": "नामांकन लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "नामांकन वापस लें",
+    "valid": true
+  },
+  {
+    "text": "नामांकन सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "नामांकन सहेजें",
     "valid": true
   },
   {
@@ -39252,6 +39660,14 @@
     "valid": true
   },
   {
+    "text": "पासपोर्ट के अंतिम 4 अक्षर या अंक",
+    "valid": true
+  },
+  {
+    "text": "पासपोर्ट समाप्ति तिथि",
+    "valid": true
+  },
+  {
     "text": "पासवर्ड",
     "valid": true
   },
@@ -39949,6 +40365,10 @@
   },
   {
     "text": "प्रति माह AI क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति वर्ष सीटें",
     "valid": true
   },
   {
@@ -40953,6 +41373,18 @@
   },
   {
     "text": "प्रोफ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "प्रोफ़ाइल जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "प्रोफ़ाइल सहेजी गई",
+    "valid": true
+  },
+  {
+    "text": "प्रोफ़ाइल सहेजें",
     "valid": true
   },
   {
@@ -43404,6 +43836,10 @@
     "valid": true
   },
   {
+    "text": "मैप किया गया पाठ्यक्रम (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "मॉक टेस्ट सीरीज़, उत्तरों और हर विद्यार्थी की प्रगति पर नज़र रखें। AI योजनाएँ और उत्तर चिह्नित हैं।",
     "valid": true
   },
@@ -44300,6 +44736,10 @@
     "valid": true
   },
   {
+    "text": "राष्ट्रीयता",
+    "valid": true
+  },
+  {
     "text": "राष्ट्रीयता: {nationality}",
     "valid": true
   },
@@ -45036,6 +45476,10 @@
     "valid": true
   },
   {
+    "text": "वापसी की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "वापसी के लिए कोई दर्ज बिक्री उपलब्ध नहीं है।",
     "valid": true
   },
@@ -45416,7 +45860,15 @@
     "valid": true
   },
   {
+    "text": "वीज़ा अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "वीज़ा छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा जोड़ें",
     "valid": true
   },
   {
@@ -45424,7 +45876,31 @@
     "valid": true
   },
   {
+    "text": "वीज़ा प्रकार",
+    "valid": true
+  },
+  {
     "text": "वीज़ा रिकॉर्ड",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा रिकॉर्ड जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा संदर्भ के अंतिम 4 अंक",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा सहेजें",
+    "valid": true
+  },
+  {
+    "text": "वीज़ा स्वीकृत चिह्नित करें",
     "valid": true
   },
   {
@@ -45876,6 +46352,14 @@
     "valid": true
   },
   {
+    "text": "शर्तें (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "शर्तें 300 अक्षरों या उससे कम होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "शर्तें: {conditions}",
     "valid": true
   },
@@ -46113,6 +46597,10 @@
   },
   {
     "text": "शिक्षार्थी नहीं मिला",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी नामांकित करें",
     "valid": true
   },
   {
@@ -47004,6 +47492,10 @@
     "valid": true
   },
   {
+    "text": "सक्रिय करें",
+    "valid": true
+  },
+  {
     "text": "सक्रिय परिवहन मार्ग के किसी स्टॉप पर शिक्षार्थी को असाइन करें।",
     "valid": true
   },
@@ -47516,6 +48008,22 @@
     "valid": true
   },
   {
+    "text": "समझौता अपडेट किया गया",
+    "valid": true
+  },
+  {
+    "text": "समझौता जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "समझौता सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "समझौता सहेजें",
+    "valid": true
+  },
+  {
     "text": "समय",
     "valid": true
   },
@@ -47652,6 +48160,10 @@
     "valid": true
   },
   {
+    "text": "समाप्त चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "समाप्त नहीं होता",
     "valid": true
   },
@@ -47740,11 +48252,19 @@
     "valid": true
   },
   {
+    "text": "समाप्ति तिथि जारी तिथि के बाद होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "समाप्ति तिथि दर्ज करें।",
     "valid": true
   },
   {
     "text": "समाप्ति तिथि प्रारंभ तिथि के बराबर या बाद की होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि प्रारंभ तिथि के बाद होनी चाहिए",
     "valid": true
   },
   {
@@ -48176,6 +48696,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा गया संदर्भ: •••• {last4}",
+    "valid": true
+  },
+  {
     "text": "सहेजा गया।",
     "valid": true
   },
@@ -48321,6 +48845,18 @@
   },
   {
     "text": "साझा नहीं किया जाता",
+    "valid": true
+  },
+  {
+    "text": "साझेदार देश",
+    "valid": true
+  },
+  {
+    "text": "साझेदार संस्थान",
+    "valid": true
+  },
+  {
+    "text": "साझेदार संस्थान का नाम दर्ज करें",
     "valid": true
   },
   {
@@ -49497,6 +50033,14 @@
   },
   {
     "text": "स्वीकृत करें…",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत चिह्नित करें",
     "valid": true
   },
   {
@@ -51576,6 +52120,10 @@
     "valid": true
   },
   {
+    "text": "ஆண்டுக்கான இடங்கள்",
+    "valid": true
+  },
+  {
     "text": "ஆண்டுக்கு இடங்கள்: {seats}",
     "valid": true
   },
@@ -52113,6 +52661,10 @@
   },
   {
     "text": "இணை ஆய்வாளர்",
+    "valid": true
+  },
+  {
+    "text": "இணைக்கப்பட்ட பாடம் (விருப்பத்திற்குரியது)",
     "valid": true
   },
   {
@@ -52700,11 +53252,19 @@
     "valid": true
   },
   {
+    "text": "இந்த மாணவருக்கு ஏற்கனவே சுயவிவரம் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "இந்த மாணவருக்குப் பணிக்கோப்புப் பதிவுகள் இல்லை.",
     "valid": true
   },
   {
     "text": "இந்த மாத AI வரவுகள்",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாற்றத்தை நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -53229,6 +53789,10 @@
   },
   {
     "text": "இந்தச் செய்முறைப் பதிவு மாறிவிட்டது. பக்கத்தைப் புதுப்பித்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேர்க்கையைத் திரும்பப் பெறவா? இதை மீட்டெடுக்க முடியாது.",
     "valid": true
   },
   {
@@ -54073,6 +54637,14 @@
   },
   {
     "text": "இரண்டாம் பாதி",
+    "valid": true
+  },
+  {
+    "text": "இரண்டாவது தேசியம் (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "இரண்டாவது தேசியம் முதன்மை தேசியத்திலிருந்து வேறுபட்டிருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -55912,6 +56484,10 @@
     "valid": true
   },
   {
+    "text": "ஏஐ உதவி — மனிதரே முடிவு செய்கிறார். பரிந்துரைக்கப்பட்ட உருப்படிகள் மாற்றப்படாது.",
+    "valid": true
+  },
+  {
     "text": "ஏஐ சரிபார்ப்புப் பட்டியல்கள்",
     "valid": true
   },
@@ -56232,7 +56808,23 @@
     "valid": true
   },
   {
+    "text": "ஒப்பந்தத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "ஒப்பந்தத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "ஒப்பந்தப் பணி",
+    "valid": true
+  },
+  {
+    "text": "ஒப்பந்தம் சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்பந்தம் புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -56437,6 +57029,10 @@
   },
   {
     "text": "ஒரு பரிந்துரையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பருவத்தை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -56744,7 +57340,15 @@
     "valid": true
   },
   {
+    "text": "கடவுச்சீட்டின் கடைசி 4 எழுத்துகள் அல்லது எண்கள்",
+    "valid": true
+  },
+  {
     "text": "கடவுச்சீட்டு",
+    "valid": true
+  },
+  {
+    "text": "கடவுச்சீட்டு காலாவதி தேதி",
     "valid": true
   },
   {
@@ -58060,7 +58664,15 @@
     "valid": true
   },
   {
+    "text": "காலாவதி தேதி",
+    "valid": true
+  },
+  {
     "text": "காலாவதி தேதி இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காலாவதி தேதி வழங்கப்பட்ட தேதிக்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -58077,6 +58689,10 @@
   },
   {
     "text": "காலாவதியாகும் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "காலாவதியானதாகக் குறி",
     "valid": true
   },
   {
@@ -58341,6 +58957,10 @@
   },
   {
     "text": "குறிப்பிடப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பிடப்பட்ட புலங்களைச் சரிபார்க்கவும்",
     "valid": true
   },
   {
@@ -58813,6 +59433,18 @@
   },
   {
     "text": "கூட்டம் ரத்து செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கூட்டாளர் நாடு",
+    "valid": true
+  },
+  {
+    "text": "கூட்டாளர் நிறுவனத்தின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "கூட்டாளர் நிறுவனம்",
     "valid": true
   },
   {
@@ -59524,6 +60156,18 @@
     "valid": true
   },
   {
+    "text": "சரிபார்ப்புப் பட்டியல் ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்புப் பட்டியல் நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சரியாக 4 இலக்கங்களை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியாக 4 எழுத்துகள் அல்லது எண்களை உள்ளிடவும்",
     "valid": true
   },
@@ -59629,6 +60273,14 @@
   },
   {
     "text": "சரியான ஹெக்ஸ் நிறத்தை உள்ளிடவும் (எ.கா. #1F5FD1).",
+    "valid": true
+  },
+  {
+    "text": "சர்வதேச சுயவிவரத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "சர்வதேச சுயவிவரத்தைத் திருத்து",
     "valid": true
   },
   {
@@ -59964,11 +60616,23 @@
     "valid": true
   },
   {
+    "text": "சுயவிவரத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "சுயவிவரத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "சுயவிவரப் பரிசீலனைப் பரிந்துரைகள்",
     "valid": true
   },
   {
     "text": "சுயவிவரம்",
+    "valid": true
+  },
+  {
+    "text": "சுயவிவரம் சேமிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -60213,6 +60877,10 @@
   },
   {
     "text": "செயல்படுத்த வேண்டியவை",
+    "valid": true
+  },
+  {
+    "text": "செயல்படுத்து",
     "valid": true
   },
   {
@@ -60464,6 +61132,10 @@
     "valid": true
   },
   {
+    "text": "செல்லுபடியாகும் தேதியை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "செல்லுபடியாகும் தேதியை உள்ளிடவும் (YYYY-MM-DD).",
     "valid": true
   },
@@ -60552,6 +61224,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கப்பட்ட குறிப்பு: •••• {last4}",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கப்பட்ட தரவு காட்டப்படுகிறது.",
     "valid": true
   },
@@ -60616,6 +61292,14 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கை சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கை முடிந்தது",
     "valid": true
   },
@@ -60677,6 +61361,10 @@
   },
   {
     "text": "சேர்க்கைப் பிரிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கையைத் திரும்பப் பெறு",
     "valid": true
   },
   {
@@ -61896,6 +62584,10 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெறுவதை உறுதிசெய்",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெற்றதாகக் குறி",
     "valid": true
   },
@@ -62109,6 +62801,10 @@
   },
   {
     "text": "தேசிய அடையாள அட்டை",
+    "valid": true
+  },
+  {
+    "text": "தேசியம்",
     "valid": true
   },
   {
@@ -62549,6 +63245,10 @@
   },
   {
     "text": "தொகை: {amount}",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க தேதி",
     "valid": true
   },
   {
@@ -63405,6 +64105,14 @@
   },
   {
     "text": "நிபந்தனைகள்",
+    "valid": true
+  },
+  {
+    "text": "நிபந்தனைகள் (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
+    "text": "நிபந்தனைகள் 300 எழுத்துகள் அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -66216,11 +66924,27 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரையைச் சேமி",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரையைப் பயன்படுத்து ({color})",
     "valid": true
   },
   {
+    "text": "பரிமாற்ற ஒப்பந்தத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பரிமாற்ற ஒப்பந்தத்தைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "பரிமாற்ற சேர்க்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "பரிமாற்றத்திற்கு மாணவரைப் பரிந்துரைக்கவும்",
     "valid": true
   },
   {
@@ -67832,11 +68556,31 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் மாற்றத்திற்கு ஒப்புதல் அளி",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் மாற்றத்திற்கு ஒப்புதல் அளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் மாற்றத்தை நிராகரி",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் மாற்றத்தை முடிவுசெய்",
     "valid": true
   },
   {
     "text": "மதிப்பெண் மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் மாற்றம் நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் முறை",
     "valid": true
   },
   {
@@ -68064,6 +68808,10 @@
     "valid": true
   },
   {
+    "text": "மறுக்கப்பட்டதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "மறுக்கப்பட்டது",
     "valid": true
   },
@@ -68193,6 +68941,10 @@
   },
   {
     "text": "மாணவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மாணவரைப் பரிந்துரை",
     "valid": true
   },
   {
@@ -68397,6 +69149,14 @@
   },
   {
     "text": "மாற்றத்தின் வகை மட்டுமே இங்கே காட்டப்படும், அதன் உள்ளடக்கம் ஒருபோதும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "மாற்றத்திற்கு ஒப்புதல் அளி",
+    "valid": true
+  },
+  {
+    "text": "மாற்றத்தை நிராகரி",
     "valid": true
   },
   {
@@ -68873,6 +69633,14 @@
   },
   {
     "text": "முடிவு செய்யப்பட்ட அளவு: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "முடிவு தேதி",
+    "valid": true
+  },
+  {
+    "text": "முடிவு தேதி தொடக்க தேதிக்குப் பிறகு இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -70256,6 +71024,10 @@
     "valid": true
   },
   {
+    "text": "வருகை தேதி (விருப்பத்திற்குரியது)",
+    "valid": true
+  },
+  {
     "text": "வருகை தொடங்கும் நேரத்தை உள்ளிடவும்.",
     "valid": true
   },
@@ -70760,6 +71532,10 @@
     "valid": true
   },
   {
+    "text": "வழங்கப்பட்ட தேதி",
+    "valid": true
+  },
+  {
     "text": "வழங்கப்பட்ட தொகை",
     "valid": true
   },
@@ -70773,6 +71549,18 @@
   },
   {
     "text": "வழங்கப்பட்ட நாள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட மதிப்பெண்கள்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட மற்றும் காலாவதி தேதிகள் தேவை",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்டதாகக் குறி",
     "valid": true
   },
   {
@@ -71340,7 +72128,35 @@
     "valid": true
   },
   {
+    "text": "விசா குறிப்பின் கடைசி 4 இலக்கங்கள்",
+    "valid": true
+  },
+  {
+    "text": "விசா சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "விசா சேர்",
+    "valid": true
+  },
+  {
     "text": "விசா பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "விசா பதிவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "விசா புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "விசா வகை",
+    "valid": true
+  },
+  {
+    "text": "விசா வழங்கப்பட்டதாகக் குறி",
     "valid": true
   },
   {
@@ -71405,6 +72221,10 @@
   },
   {
     "text": "விசாலமானது",
+    "valid": true
+  },
+  {
+    "text": "விசாவைச் சேமி",
     "valid": true
   },
   {
@@ -71673,6 +72493,10 @@
   },
   {
     "text": "விண்ணப்பித்த தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பித்ததாகக் குறி",
     "valid": true
   },
   {

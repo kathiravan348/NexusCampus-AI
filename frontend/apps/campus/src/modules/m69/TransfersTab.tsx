@@ -3,7 +3,14 @@ import {
   type CreditTransfer,
   type CreditTransferStatus,
 } from "@nexus/contracts";
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useCreditTransfers } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -12,6 +19,7 @@ import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { TransferDecisionActions } from "./DecisionActions";
 import { card } from "./LearnersTab";
 
 const STATUS_TONE: Readonly<Record<CreditTransferStatus, "neutral" | "success" | "danger">> = {
@@ -21,12 +29,13 @@ const STATUS_TONE: Readonly<Record<CreditTransferStatus, "neutral" | "success" |
 };
 
 /**
- * Credit transfers (M69, `m69.international.read`).
- * Read only (D197): no approve or reject controls. Evidence files show count only (never file ids).
+ * Credit transfers (M69, `m69.international.read`; decisions require `m69.transfer.decide`).
+ * Evidence files show count only (never file ids).
  */
 export function TransfersTab() {
   const t = useText();
   const [status, setStatus] = useState<CreditTransferStatus | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const transfers = useCreditTransfers(status === "" ? {} : { status });
   const staffName = useStaffName();
@@ -44,6 +53,11 @@ export function TransfersTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m69.tab.transfers")}</h2>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -69,6 +83,7 @@ export function TransfersTab() {
                   ? staffName(transfer.decidedByStaffProfileId)
                   : null
               }
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -80,9 +95,11 @@ export function TransfersTab() {
 function TransferCard({
   transfer,
   deciderName,
+  onNotice,
 }: {
   readonly transfer: CreditTransfer;
   readonly deciderName: string | null;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -130,6 +147,7 @@ function TransferCard({
             })
           : t("m69.common.notDecided")}
       </p>
+      <TransferDecisionActions transfer={transfer} onNotice={onNotice} />
     </li>
   );
 }

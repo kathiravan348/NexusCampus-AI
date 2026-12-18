@@ -32459,6 +32459,410 @@
     "message": "Why this checklist was suggested",
     "description": "Subheading for the reasons explaining an AI mobility checklist."
   },
+  "m69.action.offline": {
+    "message": "Needs a connection",
+    "description": "Notice shown next to disabled M69 write controls when offline."
+  },
+  "m69.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an M69 write fails with 409 because the record changed."
+  },
+  "m69.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an M69 write returns 403."
+  },
+  "m69.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M69 write returns 404."
+  },
+  "m69.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Error shown when an M69 write returns 400 or 422."
+  },
+  "m69.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Fallback error shown when an M69 write fails unexpectedly."
+  },
+  "m69.action.cancel": {
+    "message": "Cancel",
+    "description": "Cancel button label in M69 dialogs."
+  },
+  "m69.action.save": {
+    "message": "Save",
+    "description": "Generic save button label in M69 dialogs."
+  },
+  "m69.action.edit": {
+    "message": "Edit",
+    "description": "Edit button label on an international profile or exchange agreement card."
+  },
+  "m69.profile.add": {
+    "message": "Add profile",
+    "description": "Button label to open the Add international profile dialog."
+  },
+  "m69.profile.addTitle": {
+    "message": "Add international profile",
+    "description": "Modal title for adding a learner's international profile."
+  },
+  "m69.profile.editTitle": {
+    "message": "Edit international profile",
+    "description": "Modal title for editing a learner's international profile."
+  },
+  "m69.profile.save": {
+    "message": "Save profile",
+    "description": "Submit button label in the international profile dialog."
+  },
+  "m69.profile.saved": {
+    "message": "Profile saved",
+    "description": "Fixed live-region notice after adding or updating an international profile."
+  },
+  "m69.profile.duplicate": {
+    "message": "This learner already has a profile",
+    "description": "Error shown when adding an international profile returns 409 because one already exists."
+  },
+  "m69.profile.form.learner": {
+    "message": "Learner",
+    "description": "Field label for choosing a learner in M69 profile and enrolment dialogs."
+  },
+  "m69.profile.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected."
+  },
+  "m69.profile.form.nationality": {
+    "message": "Nationality",
+    "description": "Field label for primary nationality in the international profile dialog."
+  },
+  "m69.profile.form.secondNationality": {
+    "message": "Second nationality (optional)",
+    "description": "Field label for optional second nationality in the international profile dialog."
+  },
+  "m69.profile.form.noneOption": {
+    "message": "None",
+    "description": "Empty option label for optional dropdown fields in M69 dialogs."
+  },
+  "m69.profile.form.secondNationalitySame": {
+    "message": "Second nationality must differ from primary nationality",
+    "description": "Validation error when second nationality matches primary nationality."
+  },
+  "m69.profile.form.passportLast4": {
+    "message": "Last 4 characters of passport",
+    "description": "Field label for the last four characters of a passport number."
+  },
+  "m69.profile.form.passportLast4Invalid": {
+    "message": "Enter exactly 4 letters or digits",
+    "description": "Validation error when passport last-4 value is not 4 letters or digits."
+  },
+  "m69.profile.form.passportExpiresOn": {
+    "message": "Passport expiry date",
+    "description": "Field label for passport expiry date."
+  },
+  "m69.profile.form.dateRequired": {
+    "message": "Enter a valid date",
+    "description": "Validation error when a required date field is empty or invalid."
+  },
+  "m69.profile.form.sponsor": {
+    "message": "Sponsor",
+    "description": "Field label for funding sponsor in the international profile dialog."
+  },
+  "m69.profile.form.arrivalOn": {
+    "message": "Arrival date (optional)",
+    "description": "Field label for optional arrival date in the international profile dialog."
+  },
+  "m69.visa.add": {
+    "message": "Add visa",
+    "description": "Button label to open the Add visa record dialog."
+  },
+  "m69.visa.addTitle": {
+    "message": "Add visa record",
+    "description": "Modal title for adding a visa record."
+  },
+  "m69.visa.grantTitle": {
+    "message": "Mark visa granted",
+    "description": "Modal title for recording issued and expiry dates when marking a visa granted."
+  },
+  "m69.visa.save": {
+    "message": "Save visa",
+    "description": "Submit button label in visa dialogs."
+  },
+  "m69.visa.saved": {
+    "message": "Visa saved",
+    "description": "Fixed live-region notice after adding a visa record."
+  },
+  "m69.visa.updated": {
+    "message": "Visa updated",
+    "description": "Fixed live-region notice after updating a visa record."
+  },
+  "m69.visa.markApplied": {
+    "message": "Mark applied",
+    "description": "Button to move a planned visa to applied."
+  },
+  "m69.visa.markGranted": {
+    "message": "Mark granted",
+    "description": "Button to move an applied visa to granted with dates."
+  },
+  "m69.visa.markRefused": {
+    "message": "Mark refused",
+    "description": "Button to move an applied visa to refused."
+  },
+  "m69.visa.markExpired": {
+    "message": "Mark expired",
+    "description": "Button to move a granted visa to expired."
+  },
+  "m69.visa.maskedReference": {
+    "message": "Stored reference: •••• {last4}",
+    "description": "Shows the masked last four characters of an existing visa reference inside the update dialog."
+  },
+  "m69.visa.form.country": {
+    "message": "Country",
+    "description": "Field label for the visa issuing country."
+  },
+  "m69.visa.form.kind": {
+    "message": "Visa kind",
+    "description": "Field label for the visa kind."
+  },
+  "m69.visa.form.status": {
+    "message": "Status",
+    "description": "Field label for the initial visa status."
+  },
+  "m69.visa.form.referenceLast4": {
+    "message": "Last 4 digits of the visa reference",
+    "description": "Field label for typing the last four digits of a visa reference."
+  },
+  "m69.visa.form.referenceLast4Invalid": {
+    "message": "Enter exactly 4 digits",
+    "description": "Validation error when the visa reference field is not exactly 4 digits."
+  },
+  "m69.visa.form.issuedOn": {
+    "message": "Issued date",
+    "description": "Field label for the visa issued date."
+  },
+  "m69.visa.form.expiresOn": {
+    "message": "Expiry date",
+    "description": "Field label for the visa expiry date."
+  },
+  "m69.visa.form.datesRequired": {
+    "message": "Issued and expiry dates are required",
+    "description": "Validation error when issued or expiry date is missing for a granted or expired visa."
+  },
+  "m69.visa.form.expiresAfterIssued": {
+    "message": "Expiry date must be after issued date",
+    "description": "Validation error when visa expiry date is not after issued date."
+  },
+  "m69.visa.form.conditions": {
+    "message": "Conditions (optional)",
+    "description": "Field label for optional visa conditions."
+  },
+  "m69.visa.form.conditionsTooLong": {
+    "message": "Conditions must be 300 characters or fewer",
+    "description": "Validation error when visa conditions exceed 300 characters."
+  },
+  "m69.exchange.add": {
+    "message": "Add agreement",
+    "description": "Button label to open the Add exchange agreement dialog."
+  },
+  "m69.exchange.addTitle": {
+    "message": "Add exchange agreement",
+    "description": "Modal title for adding an exchange agreement."
+  },
+  "m69.exchange.editTitle": {
+    "message": "Edit exchange agreement",
+    "description": "Modal title for editing an exchange agreement's seats and end date."
+  },
+  "m69.exchange.save": {
+    "message": "Save agreement",
+    "description": "Submit button label in exchange agreement dialogs."
+  },
+  "m69.exchange.saved": {
+    "message": "Agreement saved",
+    "description": "Fixed live-region notice after adding an exchange agreement."
+  },
+  "m69.exchange.updated": {
+    "message": "Agreement updated",
+    "description": "Fixed live-region notice after updating an exchange agreement."
+  },
+  "m69.exchange.activate": {
+    "message": "Activate",
+    "description": "Button to move a draft exchange agreement to active."
+  },
+  "m69.exchange.markExpired": {
+    "message": "Mark expired",
+    "description": "Button to move an active exchange agreement to expired."
+  },
+  "m69.exchange.form.partnerName": {
+    "message": "Partner institution",
+    "description": "Field label for the partner institution name."
+  },
+  "m69.exchange.form.partnerNameRequired": {
+    "message": "Enter the partner institution name",
+    "description": "Validation error when partner institution name is empty."
+  },
+  "m69.exchange.form.partnerCountry": {
+    "message": "Partner country",
+    "description": "Field label for the partner country."
+  },
+  "m69.exchange.form.direction": {
+    "message": "Direction",
+    "description": "Field label for exchange direction."
+  },
+  "m69.exchange.form.startsOn": {
+    "message": "Start date",
+    "description": "Field label for agreement start date."
+  },
+  "m69.exchange.form.endsOn": {
+    "message": "End date",
+    "description": "Field label for agreement end date."
+  },
+  "m69.exchange.form.endsAfterStarts": {
+    "message": "End date must be after start date",
+    "description": "Validation error when agreement end date is not after start date."
+  },
+  "m69.exchange.form.seatsPerYear": {
+    "message": "Seats per year",
+    "description": "Field label for seats per year in an exchange agreement."
+  },
+  "m69.exchange.form.seatsInvalid": {
+    "message": "Enter a whole number between 1 and 500",
+    "description": "Validation error when seats per year is outside 1..500."
+  },
+  "m69.exchange.form.creditSystem": {
+    "message": "Credit system",
+    "description": "Field label for the partner's credit system."
+  },
+  "m69.enrolment.nominate": {
+    "message": "Nominate learner",
+    "description": "Button label to open the Nominate learner dialog on an active agreement."
+  },
+  "m69.enrolment.nominateTitle": {
+    "message": "Nominate learner for exchange",
+    "description": "Modal title for nominating a learner to an active exchange agreement."
+  },
+  "m69.enrolment.save": {
+    "message": "Save nomination",
+    "description": "Submit button label in the nominate learner dialog."
+  },
+  "m69.enrolment.saved": {
+    "message": "Enrolment saved",
+    "description": "Fixed live-region notice after nominating a learner."
+  },
+  "m69.enrolment.updated": {
+    "message": "Enrolment updated",
+    "description": "Fixed live-region notice after changing an exchange enrolment status."
+  },
+  "m69.enrolment.accept": {
+    "message": "Accept",
+    "description": "Button to move a nominated enrolment to accepted."
+  },
+  "m69.enrolment.start": {
+    "message": "Start",
+    "description": "Button to move an accepted enrolment to in progress."
+  },
+  "m69.enrolment.complete": {
+    "message": "Complete",
+    "description": "Button to move an in-progress enrolment to completed."
+  },
+  "m69.enrolment.withdraw": {
+    "message": "Withdraw",
+    "description": "Button to open the withdrawal confirmation dialog for an exchange enrolment."
+  },
+  "m69.enrolment.withdrawTitle": {
+    "message": "Withdraw enrolment",
+    "description": "Confirmation modal title for withdrawing an exchange enrolment."
+  },
+  "m69.enrolment.withdrawBody": {
+    "message": "Withdraw this enrolment? This cannot be undone.",
+    "description": "Confirmation text for withdrawing an exchange enrolment."
+  },
+  "m69.enrolment.confirmWithdraw": {
+    "message": "Confirm withdrawal",
+    "description": "Confirm button label in the withdraw enrolment modal."
+  },
+  "m69.enrolment.form.direction": {
+    "message": "Direction",
+    "description": "Field label for enrolment direction."
+  },
+  "m69.enrolment.form.term": {
+    "message": "Term",
+    "description": "Field label for the exchange term."
+  },
+  "m69.enrolment.form.termRequired": {
+    "message": "Enter a term",
+    "description": "Validation error when the exchange term is empty."
+  },
+  "m69.transfer.approve": {
+    "message": "Approve",
+    "description": "Button to open the Approve credit transfer dialog."
+  },
+  "m69.transfer.approveTitle": {
+    "message": "Approve credit transfer",
+    "description": "Modal title for approving a credit transfer request."
+  },
+  "m69.transfer.confirmApprove": {
+    "message": "Approve transfer",
+    "description": "Submit button label in the Approve credit transfer dialog."
+  },
+  "m69.transfer.reject": {
+    "message": "Reject",
+    "description": "Button to open the Reject credit transfer dialog."
+  },
+  "m69.transfer.rejectTitle": {
+    "message": "Reject credit transfer",
+    "description": "Modal title for rejecting a credit transfer request."
+  },
+  "m69.transfer.confirmReject": {
+    "message": "Reject transfer",
+    "description": "Submit button label in the Reject credit transfer dialog."
+  },
+  "m69.transfer.approvedNotice": {
+    "message": "Credit transfer approved",
+    "description": "Fixed live-region notice after approving a credit transfer."
+  },
+  "m69.transfer.rejectedNotice": {
+    "message": "Credit transfer rejected",
+    "description": "Fixed live-region notice after rejecting a credit transfer."
+  },
+  "m69.transfer.form.grantedCredits": {
+    "message": "Granted credits",
+    "description": "Field label for credits granted when approving a transfer."
+  },
+  "m69.transfer.form.grantedCreditsInvalid": {
+    "message": "Enter credits between 0 and 60 in steps of 0.5",
+    "description": "Validation error when granted credits is invalid."
+  },
+  "m69.transfer.form.mappedCourse": {
+    "message": "Mapped course (optional)",
+    "description": "Field label for optional mapped subject when approving a credit transfer."
+  },
+  "m69.transfer.form.reason": {
+    "message": "Rejection reason",
+    "description": "Field label for the required rejection reason on a credit transfer."
+  },
+  "m69.transfer.form.reasonRequired": {
+    "message": "Enter a reason for rejecting this transfer",
+    "description": "Validation error when rejection reason is empty or over 300 characters."
+  },
+  "m69.checklist.accept": {
+    "message": "Accept",
+    "description": "Button for a person to accept a pending AI mobility checklist."
+  },
+  "m69.checklist.dismiss": {
+    "message": "Dismiss",
+    "description": "Button for a person to dismiss a pending AI mobility checklist."
+  },
+  "m69.checklist.acceptedNotice": {
+    "message": "Checklist accepted",
+    "description": "Fixed live-region notice after accepting an AI mobility checklist."
+  },
+  "m69.checklist.dismissedNotice": {
+    "message": "Checklist dismissed",
+    "description": "Fixed live-region notice after dismissing an AI mobility checklist."
+  },
+  "m69.checklist.humanDecisionNote": {
+    "message": "AI help — a person decides. Suggested items are not changed.",
+    "description": "Reminder beside AI mobility checklist decision buttons that a person decides and items stay unchanged."
+  },
+  "m69.learner.fallback": {
+    "message": "Learner",
+    "description": "Fallback label in international profile and exchange learner pickers when a person's name is not loaded"
+  },
   "m70.permission.alumniRead": {
     "message": "View alumni",
     "description": "Permission description: View alumni records and events."

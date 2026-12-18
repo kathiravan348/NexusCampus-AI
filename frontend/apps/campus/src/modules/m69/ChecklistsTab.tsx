@@ -3,7 +3,13 @@ import {
   type MobilityChecklist,
   type MobilityChecklistDecision,
 } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useMobilityChecklists } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -12,6 +18,7 @@ import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { ChecklistDecisionActions } from "./DecisionActions";
 import { card, countryName } from "./LearnersTab";
 
 const DECISION_TONE: Readonly<Record<MobilityChecklistDecision, "neutral" | "success" | "danger">> =
@@ -22,12 +29,13 @@ const DECISION_TONE: Readonly<Record<MobilityChecklistDecision, "neutral" | "suc
   };
 
 /**
- * AI mobility checklists (M69, `m69.international.read`; D192 rule 7, A-3…A-5, V-7).
- * Every row carries "AI suggestion — a person decides" and no accept / dismiss control (D197).
+ * AI mobility checklists (M69, `m69.international.read`; human decisions require `m69.international.manage`, D192 rule 7).
+ * Every row carries "AI suggestion — a person decides".
  */
 export function ChecklistsTab() {
   const t = useText();
   const [decision, setDecision] = useState<MobilityChecklistDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const checklists = useMobilityChecklists(decision === "" ? {} : { decision });
   const staffName = useStaffName();
@@ -45,6 +53,11 @@ export function ChecklistsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m69.tab.checklists")}</h2>
+      {notice && (
+        <p role="status" aria-live="polite" className="text-body-sm text-success-text">
+          {t(notice)}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -70,6 +83,7 @@ export function ChecklistsTab() {
                   ? staffName(checklist.decidedByStaffProfileId)
                   : null
               }
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -81,9 +95,11 @@ export function ChecklistsTab() {
 function ChecklistCard({
   checklist,
   deciderName,
+  onNotice,
 }: {
   readonly checklist: MobilityChecklist;
   readonly deciderName: string | null;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -137,6 +153,7 @@ function ChecklistCard({
             })
           : t("m69.common.notDecided")}
       </p>
+      <ChecklistDecisionActions checklist={checklist} onNotice={onNotice} />
     </li>
   );
 }
