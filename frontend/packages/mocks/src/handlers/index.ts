@@ -125,6 +125,8 @@ import { m66FamilyWriteHandlers } from "./m66-family-writes";
 import { m66RiskWriteHandlers } from "./m66-risk-writes";
 import { m66Handlers } from "./m66";
 import { m67Handlers } from "./m67";
+import { m67WriteHandlers } from "./m67-writes";
+import { m67LearnerWriteHandlers } from "./m67-learner-writes";
 import { m68Handlers } from "./m68";
 import { m69Handlers } from "./m69";
 import { m70Handlers } from "./m70";
@@ -267,6 +269,8 @@ export const handlers: HttpHandler[] = [
   ...m66FamilyWriteHandlers,
   ...m66RiskWriteHandlers,
   ...m66Handlers,
+  ...m67WriteHandlers,
+  ...m67LearnerWriteHandlers,
   ...m67Handlers,
   ...m68Handlers,
   ...m69Handlers,

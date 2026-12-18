@@ -28,7 +28,6 @@ const FileIdSchema = z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$/, {
 
 export const RecruiterStatusSchema = z.enum(["active", "blocked"]);
 export type RecruiterStatus = z.infer<typeof RecruiterStatusSchema>;
-
 /** A recruiting organisation; the contact is a business contact, not a learner. */
 export const RecruiterSchema = z.strictObject({
   id: IdSchema,
@@ -45,10 +44,8 @@ export type Recruiter = z.infer<typeof RecruiterSchema>;
 
 export const PlacementDriveModeSchema = z.enum(["on_campus", "virtual", "off_campus"]);
 export type PlacementDriveMode = z.infer<typeof PlacementDriveModeSchema>;
-
 export const PlacementDriveStatusSchema = z.enum(["draft", "open", "closed", "completed"]);
 export type PlacementDriveStatus = z.infer<typeof PlacementDriveStatusSchema>;
-
 export const PlacementEligibilitySchema = z
   .strictObject({
     programmeIds: z.array(IdSchema).max(50),
@@ -63,38 +60,46 @@ export const PlacementEligibilitySchema = z
   });
 export type PlacementEligibility = z.infer<typeof PlacementEligibilitySchema>;
 
-export const PlacementDriveSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    recruiterId: IdSchema,
-    title: NameSchema,
-    roles: z.array(trimmed(80)).min(1).max(10),
-    mode: PlacementDriveModeSchema,
-    opensAt: UtcDateTimeSchema,
-    closesAt: UtcDateTimeSchema,
-    eligibility: PlacementEligibilitySchema,
-    /** Round names in the order they run. */
-    rounds: z.array(trimmed(40)).min(1).max(8),
-    ctcMin: MinorUnitsSchema.min(0).nullable(),
-    ctcMax: MinorUnitsSchema.min(0).nullable(),
-    /** Set iff `ctcMin` or `ctcMax` is set. */
-    currency: CurrencyCodeSchema.nullable(),
-    status: PlacementDriveStatusSchema,
-    createdAt: UtcDateTimeSchema,
-    updatedAt: UtcDateTimeSchema,
-  })
-  .superRefine((d, ctx) => {
-    if (at(d.closesAt) <= at(d.opensAt)) issue(ctx, "closesAt", "closesAt must be after opensAt");
-    if (!isUnique(d.rounds)) issue(ctx, "rounds", "Rounds must be unique");
-    if (d.ctcMin !== null && d.ctcMax !== null && d.ctcMin > d.ctcMax) {
-      issue(ctx, "ctcMax", "ctcMin must not be above ctcMax");
-    }
-    if ((d.ctcMin !== null || d.ctcMax !== null) !== (d.currency !== null)) {
-      issue(ctx, "currency", "currency is set iff a CTC is set");
-    }
-    if (at(d.updatedAt) < at(d.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
-  });
+const PlacementDriveObject = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  recruiterId: IdSchema,
+  title: NameSchema,
+  roles: z.array(trimmed(80)).min(1).max(10),
+  mode: PlacementDriveModeSchema,
+  opensAt: UtcDateTimeSchema,
+  closesAt: UtcDateTimeSchema,
+  eligibility: PlacementEligibilitySchema,
+  /** Round names in the order they run. */
+  rounds: z.array(trimmed(40)).min(1).max(8),
+  ctcMin: MinorUnitsSchema.min(0).nullable(),
+  ctcMax: MinorUnitsSchema.min(0).nullable(),
+  /** Set iff `ctcMin` or `ctcMax` is set. */
+  currency: CurrencyCodeSchema.nullable(),
+  status: PlacementDriveStatusSchema,
+  createdAt: UtcDateTimeSchema,
+  updatedAt: UtcDateTimeSchema,
+});
+function validateDrive(
+  d: Pick<
+    z.infer<typeof PlacementDriveObject>,
+    "opensAt" | "closesAt" | "rounds" | "ctcMin" | "ctcMax" | "currency"
+  >,
+  ctx: z.RefinementCtx,
+) {
+  if (at(d.closesAt) <= at(d.opensAt)) issue(ctx, "closesAt", "closesAt must be after opensAt");
+  if (!isUnique(d.rounds)) issue(ctx, "rounds", "Rounds must be unique");
+  if (d.ctcMin !== null && d.ctcMax !== null && d.ctcMin > d.ctcMax) {
+    issue(ctx, "ctcMax", "ctcMin must not be above ctcMax");
+  }
+  if ((d.ctcMin !== null || d.ctcMax !== null) !== (d.currency !== null)) {
+    issue(ctx, "currency", "currency is set iff a CTC is set");
+  }
+}
+export const PlacementDriveSchema = PlacementDriveObject.superRefine((d, ctx) => {
+  validateDrive(d, ctx);
+  if (at(d.updatedAt) < at(d.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
+});
 export type PlacementDrive = z.infer<typeof PlacementDriveSchema>;
 
 export const PlacementApplicationStatusSchema = z.enum([
@@ -106,7 +111,6 @@ export const PlacementApplicationStatusSchema = z.enum([
   "withdrawn",
 ]);
 export type PlacementApplicationStatus = z.infer<typeof PlacementApplicationStatusSchema>;
-
 export const PlacementApplicationSchema = z
   .strictObject({
     id: IdSchema,
@@ -132,7 +136,6 @@ export type PlacementApplication = z.infer<typeof PlacementApplicationSchema>;
 
 export const PlacementOfferStatusSchema = z.enum(["offered", "accepted", "declined", "revoked"]);
 export type PlacementOfferStatus = z.infer<typeof PlacementOfferStatusSchema>;
-
 export const PlacementOfferSchema = z
   .strictObject({
     id: IdSchema,
@@ -194,10 +197,8 @@ export type ResumeReview = z.infer<typeof ResumeReviewSchema>;
 
 export const JobMatchBandSchema = z.enum(["strong", "possible", "weak"]);
 export type JobMatchBand = z.infer<typeof JobMatchBandSchema>;
-
 export const JobMatchDecisionSchema = z.enum(["pending", "shown", "dismissed"]);
 export type JobMatchDecision = z.infer<typeof JobMatchDecisionSchema>;
-
 /**
  * AI job match between a learner and a drive (D140 rule 2, D192 rule 7): a suggestion with reasons from programme,
  * grades, skills and stated interests only — never gender, age, religion, caste, disability, photo or address. No
@@ -227,3 +228,72 @@ export const JobMatchSchema = z
     }
   });
 export type JobMatch = z.infer<typeof JobMatchSchema>;
+const nonEmpty = (value: object) => Object.values(value).some((field) => field !== undefined);
+export const RecruiterInputSchema = RecruiterSchema.omit({
+  id: true,
+  tenantId: true,
+  status: true,
+  createdAt: true,
+});
+export type RecruiterInput = z.infer<typeof RecruiterInputSchema>;
+export const RecruiterPatchSchema = RecruiterInputSchema.extend({ status: RecruiterStatusSchema })
+  .partial()
+  .refine(nonEmpty);
+export type RecruiterPatch = z.infer<typeof RecruiterPatchSchema>;
+const DriveInputObject = PlacementDriveObject.omit({
+  id: true,
+  tenantId: true,
+  status: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export const PlacementDriveInputSchema = DriveInputObject.superRefine(validateDrive);
+export type PlacementDriveInput = z.infer<typeof PlacementDriveInputSchema>;
+export const PlacementDrivePatchSchema = DriveInputObject.omit({ recruiterId: true })
+  .extend({ status: PlacementDriveStatusSchema })
+  .partial()
+  .refine(nonEmpty);
+export type PlacementDrivePatch = z.infer<typeof PlacementDrivePatchSchema>;
+export const PlacementApplicationInputSchema = z.strictObject({
+  driveId: IdSchema,
+  resumeFileId: FileIdSchema,
+});
+export type PlacementApplicationInput = z.infer<typeof PlacementApplicationInputSchema>;
+export const RoundResultInputSchema = z.strictObject({
+  outcome: z.enum(["shortlist", "advance", "selected", "not_selected"]),
+});
+export type RoundResultInput = z.infer<typeof RoundResultInputSchema>;
+export const PlacementOfferInputSchema = z.strictObject({
+  applicationId: IdSchema,
+  role: trimmed(80),
+  ctcAnnual: MinorUnitsSchema.min(0),
+  currency: CurrencyCodeSchema,
+  joiningOn: IsoDateSchema.nullable(),
+  offerLetterFileId: FileIdSchema.nullable(),
+});
+export type PlacementOfferInput = z.infer<typeof PlacementOfferInputSchema>;
+export const OfferResponseInputSchema = z.strictObject({
+  response: z.enum(["accepted", "declined"]),
+});
+export type OfferResponseInput = z.infer<typeof OfferResponseInputSchema>;
+export const GuidanceSessionInputSchema = GuidanceSessionSchema.omit({
+  id: true,
+  tenantId: true,
+  counsellorStaffProfileId: true,
+});
+export type GuidanceSessionInput = z.infer<typeof GuidanceSessionInputSchema>;
+export const GuidanceSessionPatchSchema = GuidanceSessionInputSchema.pick({
+  notes: true,
+  nextStep: true,
+})
+  .partial()
+  .refine(nonEmpty);
+export type GuidanceSessionPatch = z.infer<typeof GuidanceSessionPatchSchema>;
+export const ResumeReviewRequestInputSchema = z.strictObject({
+  applicationId: IdSchema.nullable(),
+});
+export type ResumeReviewRequestInput = z.infer<typeof ResumeReviewRequestInputSchema>;
+export const JobMatchDecisionInputSchema = z.strictObject({
+  decision: z.enum(["shown", "dismissed"]),
+});
+export type JobMatchDecisionInput = z.infer<typeof JobMatchDecisionInputSchema>;
