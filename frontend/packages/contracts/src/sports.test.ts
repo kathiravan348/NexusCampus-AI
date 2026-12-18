@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   FitnessRecordSchema,
+  SportTeamPatchSchema,
+  SquadInputSchema,
+  FixtureInputSchema,
+  FixturePatchSchema,
+  TrainingAttendanceInputSchema,
+  SportTeamInputSchema,
+  FixtureResultInputSchema,
+  MatchContributionInputSchema,
+  TrainingSessionInputSchema,
+  FitnessRecordInputSchema,
   FixtureSchema,
   MatchContributionSchema,
   SportTeamSchema,
@@ -161,4 +171,101 @@ describe("sports contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("validates strict sports write inputs", () => {
+  expect(SportTeamPatchSchema.safeParse({}).success).toBe(false);
+  expect(SportTeamPatchSchema.safeParse({ active: false }).success).toBe(true);
+  expect(SportTeamPatchSchema.safeParse({ id: team.id }).success).toBe(false);
+  expect(SquadInputSchema.safeParse({ squad: team.squad }).success).toBe(true);
+  expect(
+    SquadInputSchema.safeParse({ squad: team.squad.map((m) => ({ ...m, captain: true })) }).success,
+  ).toBe(false);
+  expect(
+    FixtureInputSchema.safeParse({
+      teamId: "team",
+      opponentKind: "house",
+      opponentName: "Oak",
+      houseId: null,
+      startsAt: awayWin.startsAt,
+      venue: "Field",
+      homeAway: "home",
+      eventId: null,
+    }).success,
+  ).toBe(false);
+  expect(FixturePatchSchema.safeParse({ status: "played" }).success).toBe(false);
+  expect(
+    TrainingAttendanceInputSchema.safeParse({
+      sessionId: present.sessionId,
+      learnerId: present.learnerId,
+      status: present.status,
+      clientId: present.clientId,
+      deviceId: null,
+      at: present.at,
+    }).success,
+  ).toBe(false);
+});
+it("accepts complete write inputs without server-managed fields", () => {
+  expect(
+    SportTeamInputSchema.parse({
+      sport: team.sport,
+      name: team.name,
+      ageGroup: team.ageGroup,
+      gender: team.gender,
+      coachStaffProfileIds: team.coachStaffProfileIds,
+      active: team.active,
+    }).name,
+  ).toBe(team.name);
+  expect(
+    FixtureInputSchema.parse({
+      teamId: awayWin.teamId,
+      opponentKind: awayWin.opponentKind,
+      opponentName: awayWin.opponentName,
+      houseId: awayWin.houseId,
+      startsAt: awayWin.startsAt,
+      venue: awayWin.venue,
+      homeAway: awayWin.homeAway,
+      eventId: awayWin.eventId,
+    }).teamId,
+  ).toBe(team.id);
+  expect(FixtureResultInputSchema.parse({ ourScore: 3, theirScore: 1 })).toEqual({
+    ourScore: 3,
+    theirScore: 1,
+  });
+  expect(
+    MatchContributionInputSchema.parse({
+      learnerId: goal.learnerId,
+      kind: goal.kind,
+      value: goal.value,
+      minute: goal.minute,
+    }).value,
+  ).toBe(1);
+  expect(
+    TrainingSessionInputSchema.parse({
+      teamId: session.teamId,
+      startsAt: session.startsAt,
+      durationMinutes: session.durationMinutes,
+      focus: session.focus,
+    }).teamId,
+  ).toBe(team.id);
+  expect(
+    TrainingAttendanceInputSchema.parse({
+      sessionId: present.sessionId,
+      learnerId: present.learnerId,
+      status: present.status,
+      clientId: present.clientId,
+      deviceId: present.deviceId,
+      at: present.at,
+    }).clientId,
+  ).toBe(present.clientId);
+  expect(
+    FitnessRecordInputSchema.parse({
+      learnerId: sprint.learnerId,
+      testName: sprint.testName,
+      value: sprint.value,
+      unit: sprint.unit,
+      testedOn: sprint.testedOn,
+      notes: sprint.notes,
+    }).value,
+  ).toBe(sprint.value);
 });

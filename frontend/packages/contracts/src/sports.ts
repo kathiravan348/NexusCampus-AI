@@ -25,28 +25,30 @@ export const SquadMemberSchema = z.strictObject({
 });
 export type SquadMember = z.infer<typeof SquadMemberSchema>;
 
-export const SportTeamSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    sport: trimmed(40),
-    name: NameSchema,
-    ageGroup: trimmed(20).nullable(),
-    gender: TeamGenderSchema,
-    coachStaffProfileIds: z
-      .array(IdSchema)
-      .min(1)
-      .max(4)
-      .refine(isUnique, { message: "Coaches must be unique" }),
-    squad: z.array(SquadMemberSchema).max(60),
-    active: z.boolean(),
-  })
-  .superRefine((team, ctx) => {
-    if (!isUnique(team.squad.map((m) => m.learnerId)))
-      issue(ctx, "squad", "Squad members must be unique");
-    if (team.squad.filter((m) => m.captain).length > 1)
-      issue(ctx, "squad", "A team has at most one captain");
-  });
+const SportTeamBaseSchema = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  sport: trimmed(40),
+  name: NameSchema,
+  ageGroup: trimmed(20).nullable(),
+  gender: TeamGenderSchema,
+  coachStaffProfileIds: z
+    .array(IdSchema)
+    .min(1)
+    .max(4)
+    .refine(isUnique, { message: "Coaches must be unique" }),
+  squad: z.array(SquadMemberSchema).max(60),
+  active: z.boolean(),
+});
+
+function validateSquad(team: { squad: SquadMember[] }, ctx: z.RefinementCtx) {
+  if (!isUnique(team.squad.map((m) => m.learnerId)))
+    issue(ctx, "squad", "Squad members must be unique");
+  if (team.squad.filter((m) => m.captain).length > 1)
+    issue(ctx, "squad", "A team has at most one captain");
+}
+
+export const SportTeamSchema = SportTeamBaseSchema.superRefine(validateSquad);
 export type SportTeam = z.infer<typeof SportTeamSchema>;
 
 export const OpponentKindSchema = z.enum(["school", "house", "club"]);
@@ -60,47 +62,46 @@ export type FixtureOutcome = z.infer<typeof FixtureOutcomeSchema>;
 
 const ScoreSchema = z.int().min(0).max(999);
 
-export const FixtureSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    teamId: IdSchema,
-    opponentKind: OpponentKindSchema,
-    opponentName: NameSchema,
-    /** Set iff the opponent is a house (M64). */
-    houseId: IdSchema.nullable(),
-    startsAt: UtcDateTimeSchema,
-    venue: trimmed(100),
-    homeAway: z.enum(["home", "away", "neutral"]),
-    /** M64 event, when the fixture is part of one. */
-    eventId: IdSchema.nullable(),
-    status: FixtureStatusSchema,
-    /** Both set iff `played`. */
-    ourScore: ScoreSchema.nullable(),
-    theirScore: ScoreSchema.nullable(),
-    /** Set iff `played`; must match the scores. */
-    outcome: FixtureOutcomeSchema.nullable(),
-    createdAt: UtcDateTimeSchema,
-    updatedAt: UtcDateTimeSchema,
-  })
-  .superRefine((f, ctx) => {
-    if ((f.opponentKind === "house") !== (f.houseId !== null))
-      issue(ctx, "houseId", "houseId is set iff a house");
-    const played = f.status === "played";
-    if (
-      played !== (f.ourScore !== null) ||
-      played !== (f.theirScore !== null) ||
-      played !== (f.outcome !== null)
-    ) {
-      issue(ctx, "outcome", "scores and outcome are set iff played");
-    }
-    if (f.ourScore !== null && f.theirScore !== null && f.outcome !== null) {
-      const expected =
-        f.ourScore > f.theirScore ? "win" : f.ourScore < f.theirScore ? "loss" : "draw";
-      if (f.outcome !== expected) issue(ctx, "outcome", "outcome does not match the scores");
-    }
-    if (at(f.updatedAt) < at(f.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
-  });
+const FixtureBaseSchema = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  teamId: IdSchema,
+  opponentKind: OpponentKindSchema,
+  opponentName: NameSchema,
+  /** Set iff the opponent is a house (M64). */
+  houseId: IdSchema.nullable(),
+  startsAt: UtcDateTimeSchema,
+  venue: trimmed(100),
+  homeAway: z.enum(["home", "away", "neutral"]),
+  /** M64 event, when the fixture is part of one. */
+  eventId: IdSchema.nullable(),
+  status: FixtureStatusSchema,
+  /** Both set iff `played`. */
+  ourScore: ScoreSchema.nullable(),
+  theirScore: ScoreSchema.nullable(),
+  /** Set iff `played`; must match the scores. */
+  outcome: FixtureOutcomeSchema.nullable(),
+  createdAt: UtcDateTimeSchema,
+  updatedAt: UtcDateTimeSchema,
+});
+export const FixtureSchema = FixtureBaseSchema.superRefine((f, ctx) => {
+  if ((f.opponentKind === "house") !== (f.houseId !== null))
+    issue(ctx, "houseId", "houseId is set iff a house");
+  const played = f.status === "played";
+  if (
+    played !== (f.ourScore !== null) ||
+    played !== (f.theirScore !== null) ||
+    played !== (f.outcome !== null)
+  ) {
+    issue(ctx, "outcome", "scores and outcome are set iff played");
+  }
+  if (f.ourScore !== null && f.theirScore !== null && f.outcome !== null) {
+    const expected =
+      f.ourScore > f.theirScore ? "win" : f.ourScore < f.theirScore ? "loss" : "draw";
+    if (f.outcome !== expected) issue(ctx, "outcome", "outcome does not match the scores");
+  }
+  if (at(f.updatedAt) < at(f.createdAt)) issue(ctx, "updatedAt", "updatedAt is before createdAt");
+});
 export type Fixture = z.infer<typeof FixtureSchema>;
 
 export const ContributionKindSchema = z.enum([
@@ -171,3 +172,69 @@ export const FitnessRecordSchema = z.strictObject({
   createdAt: UtcDateTimeSchema,
 });
 export type FitnessRecord = z.infer<typeof FitnessRecordSchema>;
+
+export const SportTeamInputSchema = SportTeamBaseSchema.omit({
+  id: true,
+  tenantId: true,
+  squad: true,
+});
+export type SportTeamInput = z.infer<typeof SportTeamInputSchema>;
+export const SportTeamPatchSchema = SportTeamInputSchema.partial().refine(
+  (value) => Object.keys(value).length > 0,
+);
+export type SportTeamPatch = z.infer<typeof SportTeamPatchSchema>;
+export const SquadInputSchema = SportTeamBaseSchema.pick({ squad: true }).superRefine(
+  validateSquad,
+);
+export type SquadInput = z.infer<typeof SquadInputSchema>;
+export const FixtureInputSchema = FixtureBaseSchema.pick({
+  teamId: true,
+  opponentKind: true,
+  opponentName: true,
+  houseId: true,
+  startsAt: true,
+  venue: true,
+  homeAway: true,
+  eventId: true,
+}).superRefine((f, ctx) => {
+  if ((f.opponentKind === "house") !== (f.houseId !== null))
+    issue(ctx, "houseId", "houseId is set iff a house");
+});
+export type FixtureInput = z.infer<typeof FixtureInputSchema>;
+export const FixturePatchSchema = FixtureBaseSchema.pick({ startsAt: true, venue: true })
+  .extend({
+    status: z.enum(["scheduled", "postponed", "cancelled"]),
+  })
+  .partial()
+  .refine((value) => Object.keys(value).length > 0);
+export type FixturePatch = z.infer<typeof FixturePatchSchema>;
+export const FixtureResultInputSchema = z.strictObject({
+  ourScore: ScoreSchema,
+  theirScore: ScoreSchema,
+});
+export type FixtureResultInput = z.infer<typeof FixtureResultInputSchema>;
+export const MatchContributionInputSchema = MatchContributionSchema.omit({
+  id: true,
+  tenantId: true,
+  fixtureId: true,
+});
+export type MatchContributionInput = z.infer<typeof MatchContributionInputSchema>;
+export const TrainingSessionInputSchema = TrainingSessionSchema.omit({
+  id: true,
+  tenantId: true,
+  coachStaffProfileId: true,
+});
+export type TrainingSessionInput = z.infer<typeof TrainingSessionInputSchema>;
+export const TrainingAttendanceInputSchema = TrainingAttendanceSchema.omit({
+  id: true,
+  tenantId: true,
+  recordedByStaffProfileId: true,
+}).extend({ deviceId: IdSchema });
+export type TrainingAttendanceInput = z.infer<typeof TrainingAttendanceInputSchema>;
+export const FitnessRecordInputSchema = FitnessRecordSchema.omit({
+  id: true,
+  tenantId: true,
+  recordedByStaffProfileId: true,
+  createdAt: true,
+});
+export type FitnessRecordInput = z.infer<typeof FitnessRecordInputSchema>;
