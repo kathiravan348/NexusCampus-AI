@@ -1,11 +1,21 @@
 import type { EmployerReview, EmployerReviewStage } from "@nexus/contracts";
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useEmployerReviews, useInternships } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM68Permission } from "./actionError";
+import { EmployerReviewDialog } from "./EmployerReviewDialog";
 import { card, internshipLabel } from "./InternshipsTab";
 
 const STAGE_TONE: Readonly<Record<EmployerReviewStage, "info" | "success">> = {
@@ -19,7 +29,11 @@ const STAGE_TONE: Readonly<Record<EmployerReviewStage, "info" | "success">> = {
  */
 export function ReviewsTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM68Permission("m68.internship.manage");
+  const canApprove = useM68Permission("m68.logbook.approve");
   const [internshipId, setInternshipId] = useState("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
   const reviews = useEmployerReviews(internshipId === "" ? {} : { internshipId });
@@ -41,7 +55,28 @@ export function ReviewsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m68.tab.reviews")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-section-title font-semibold">{t("m68.tab.reviews")}</h2>
+        {(canManage || canApprove) && (
+          <div className="flex flex-wrap items-center gap-3">
+            <EmployerReviewDialog
+              internships={internships.data?.items ?? []}
+              reviews={rows ?? []}
+              onNotice={setNotice}
+            />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m68.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m68.filter.internship")}

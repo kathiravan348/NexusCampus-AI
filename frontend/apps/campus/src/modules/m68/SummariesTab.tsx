@@ -3,15 +3,25 @@ import {
   type LogbookSummary,
   type LogbookSummaryDecision,
 } from "@nexus/contracts";
-import { formatDate, formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDate,
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useInternships, useLogbookSummaries } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM68Permission } from "./actionError";
 import { card, internshipLabel } from "./InternshipsTab";
+import { SummaryDecisionDialog } from "./SummaryDecisionDialog";
 
 const DECISION_TONE: Readonly<
   Record<LogbookSummaryDecision, "neutral" | "success" | "info" | "danger">
@@ -30,8 +40,11 @@ const DECISION_TONE: Readonly<
  */
 export function SummariesTab() {
   const t = useText();
+  const online = useOnline();
+  const canApprove = useM68Permission("m68.logbook.approve");
   const [internshipId, setInternshipId] = useState("");
   const [decision, setDecision] = useState<LogbookSummaryDecision | "">("");
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
   const summaries = useLogbookSummaries({
@@ -65,7 +78,19 @@ export function SummariesTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m68.tab.summaries")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-section-title font-semibold">{t("m68.tab.summaries")}</h2>
+        {canApprove && !online && (
+          <p className="text-body-sm text-text-secondary">{t("m68.action.offline")}</p>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -102,6 +127,7 @@ export function SummariesTab() {
                   ? staffName(summary.decidedByStaffProfileId)
                   : null
               }
+              onNotice={setNotice}
             />
           ))}
         </ul>
@@ -114,10 +140,12 @@ function LogbookSummaryCard({
   summary,
   internshipText,
   deciderName,
+  onNotice,
 }: {
   readonly summary: LogbookSummary;
   readonly internshipText: string;
   readonly deciderName: string | null;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -151,14 +179,17 @@ function LogbookSummaryCard({
           ))}
         </ul>
       </div>
-      <p className="text-body-sm text-text-secondary">
-        {deciderName !== null && summary.decidedAt !== null
-          ? t("m68.summary.decidedBy", {
-              name: deciderName,
-              time: formatDateTime(summary.decidedAt, { locale: safeLocale, timeZone }),
-            })
-          : t("m68.summary.notDecided")}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-body-sm text-text-secondary">
+          {deciderName !== null && summary.decidedAt !== null
+            ? t("m68.summary.decidedBy", {
+                name: deciderName,
+                time: formatDateTime(summary.decidedAt, { locale: safeLocale, timeZone }),
+              })
+            : t("m68.summary.notDecided")}
+        </p>
+        <SummaryDecisionDialog summary={summary} onNotice={onNotice} />
+      </div>
     </li>
   );
 }

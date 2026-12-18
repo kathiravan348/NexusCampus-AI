@@ -12,15 +12,20 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import { useInternships } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM68Permission } from "./actionError";
+import { InternshipDialog } from "./InternshipDialogs";
+import { InternshipStatusActions } from "./InternshipStatusActions";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -48,9 +53,12 @@ const STATUS_TONE: Readonly<Record<InternshipStatus, "neutral" | "info" | "succe
  */
 export function InternshipsTab() {
   const t = useText();
+  const online = useOnline();
+  const canManage = useM68Permission("m68.internship.manage");
   const [status, setStatus] = useState<InternshipStatus | "">("");
   const [kind, setKind] = useState<InternshipKind | "">("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships({
     ...(status === "" ? {} : { status }),
@@ -78,7 +86,24 @@ export function InternshipsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m68.tab.internships")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-section-title font-semibold">{t("m68.tab.internships")}</h2>
+        {canManage && (
+          <div className="flex flex-wrap items-center gap-3">
+            <InternshipDialog internships={rows ?? []} onNotice={setNotice} />
+            {!online && (
+              <p className="text-body-sm text-text-secondary">{t("m68.action.offline")}</p>
+            )}
+          </div>
+        )}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -115,9 +140,11 @@ export function InternshipsTab() {
               <InternshipCard
                 key={internship.id}
                 internship={internship}
+                internships={rows}
                 mentorName={staffName(internship.mentorStaffProfileId)}
                 open={open}
                 onToggle={() => setOpenId(open ? null : internship.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -129,14 +156,18 @@ export function InternshipsTab() {
 
 function InternshipCard({
   internship,
+  internships,
   mentorName,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly internship: Internship;
+  readonly internships: readonly Internship[];
   readonly mentorName: string;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -180,16 +211,20 @@ function InternshipCard({
             </span>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m68.internship.hideDetails" : "m68.internship.showDetails")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <InternshipDialog internship={internship} internships={internships} onNotice={onNotice} />
+          <InternshipStatusActions internship={internship} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m68.internship.hideDetails" : "m68.internship.showDetails")}
+          </Button>
+        </div>
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-body-sm text-text-secondary">
         <span>

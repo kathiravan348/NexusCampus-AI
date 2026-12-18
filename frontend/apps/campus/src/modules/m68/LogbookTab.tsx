@@ -1,5 +1,6 @@
 import {
   LogbookEntryStatusSchema,
+  type Internship,
   type LogbookEntry,
   type LogbookEntryStatus,
 } from "@nexus/contracts";
@@ -10,14 +11,19 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import { useInternships, useLogbookEntries } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { useM68Permission } from "./actionError";
 import { card, internshipLabel } from "./InternshipsTab";
+import { LogbookReviewActions } from "./LogbookReviewActions";
+import { LogbookWeekForm } from "./LogbookWeekForm";
 
 const STATUS_TONE: Readonly<
   Record<LogbookEntryStatus, "neutral" | "info" | "success" | "warning">
@@ -35,9 +41,12 @@ const STATUS_TONE: Readonly<
  */
 export function LogbookTab() {
   const t = useText();
+  const online = useOnline();
+  const canApprove = useM68Permission("m68.logbook.approve");
   const [internshipId, setInternshipId] = useState("");
   const [status, setStatus] = useState<LogbookEntryStatus | "">("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
   const entries = useLogbookEntries({
@@ -68,9 +77,26 @@ export function LogbookTab() {
 
   const rows = entries.data?.items ?? null;
 
+  const internshipList = internships.data?.items ?? [];
+
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m68.tab.logbook")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-section-title font-semibold">{t("m68.tab.logbook")}</h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <LogbookWeekForm internships={internshipList} onNotice={setNotice} />
+          {canApprove && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m68.action.offline")}</p>
+          )}
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t(notice)}
+          </p>
+        )}
+      </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-44 max-w-xs flex-1">
           <Select
@@ -107,11 +133,13 @@ export function LogbookTab() {
               <LogbookEntryCard
                 key={entry.id}
                 entry={entry}
+                internships={internshipList}
                 internshipText={
                   internshipLabels.get(entry.internshipId) ?? t("m68.common.unknownInternship")
                 }
                 open={open}
                 onToggle={() => setOpenId(open ? null : entry.id)}
+                onNotice={setNotice}
               />
             );
           })}
@@ -123,14 +151,18 @@ export function LogbookTab() {
 
 function LogbookEntryCard({
   entry,
+  internships,
   internshipText,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly entry: LogbookEntry;
+  readonly internships: readonly Internship[];
   readonly internshipText: string;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -161,16 +193,20 @@ function LogbookEntryCard({
             <span>{t("m68.logbook.approvedAt", { time: approvedText })}</span>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m68.logbook.hideEntry" : "m68.logbook.showEntry")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <LogbookWeekForm entry={entry} internships={internships} onNotice={onNotice} />
+          <LogbookReviewActions entry={entry} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m68.logbook.hideEntry" : "m68.logbook.showEntry")}
+          </Button>
+        </div>
       </div>
       {open && (
         <div className="space-y-2 border-t border-border-default pt-2 text-body-sm">

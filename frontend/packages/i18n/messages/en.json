@@ -31659,6 +31659,446 @@
     "message": "Not decided",
     "description": "Shown when an AI logbook summary has not been decided yet."
   },
+  "m68.action.offline": {
+    "message": "Needs a connection",
+    "description": "Shown when an online-only M68 write control is disabled because the browser is offline."
+  },
+  "m68.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error shown when an M68 write returns HTTP 409 conflict."
+  },
+  "m68.action.forbidden": {
+    "message": "No access",
+    "description": "Error shown when an M68 write returns HTTP 403 forbidden."
+  },
+  "m68.action.notFound": {
+    "message": "Not found",
+    "description": "Error shown when an M68 write returns HTTP 404 not found."
+  },
+  "m68.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Generic validation error for an M68 write form."
+  },
+  "m68.action.failed": {
+    "message": "Could not save changes — try again",
+    "description": "Fallback error shown when an M68 write fails unexpectedly."
+  },
+  "m68.action.saving": {
+    "message": "Saving…",
+    "description": "Busy label on M68 submit buttons while a write is in flight."
+  },
+  "m68.learner.fallback": {
+    "message": "Learner",
+    "description": "Fallback label when a learner name is not loaded in an M68 selector."
+  },
+  "m68.internship.add": {
+    "message": "Add internship",
+    "description": "Button label to open the Add internship dialog."
+  },
+  "m68.internship.addTitle": {
+    "message": "Add internship",
+    "description": "Modal title for creating a new internship."
+  },
+  "m68.internship.addDescription": {
+    "message": "Set up an internship or apprenticeship placement.",
+    "description": "Modal description for creating a new internship."
+  },
+  "m68.internship.edit": {
+    "message": "Edit",
+    "description": "Button label on a planned or active internship card to edit it."
+  },
+  "m68.internship.editTitle": {
+    "message": "Edit internship",
+    "description": "Modal title for editing an internship."
+  },
+  "m68.internship.editDescription": {
+    "message": "Update placement details.",
+    "description": "Modal description for editing an internship."
+  },
+  "m68.internship.save": {
+    "message": "Save internship",
+    "description": "Submit button label in the add/edit internship dialog."
+  },
+  "m68.internship.added": {
+    "message": "Internship added",
+    "description": "Live-region notice after adding an internship (no personal data)."
+  },
+  "m68.internship.updated": {
+    "message": "Internship updated",
+    "description": "Live-region notice after editing an internship (no personal data)."
+  },
+  "m68.internship.field.learner": {
+    "message": "Learner",
+    "description": "Field label for selecting the learner on Add internship."
+  },
+  "m68.internship.field.mentor": {
+    "message": "Faculty mentor",
+    "description": "Field label for selecting the active staff mentor on an internship."
+  },
+  "m68.internship.field.kind": {
+    "message": "Kind",
+    "description": "Field label for selecting the internship kind."
+  },
+  "m68.internship.field.hostName": {
+    "message": "Host organisation",
+    "description": "Field label for the host organisation name."
+  },
+  "m68.internship.field.role": {
+    "message": "Role",
+    "description": "Field label for the learner's role at the host."
+  },
+  "m68.internship.field.supervisorName": {
+    "message": "Workplace supervisor",
+    "description": "Field label for the workplace supervisor's name."
+  },
+  "m68.internship.field.supervisorEmail": {
+    "message": "Supervisor email",
+    "description": "Field label for the workplace supervisor's email."
+  },
+  "m68.internship.field.startsOn": {
+    "message": "Start date",
+    "description": "Field label for the internship start date."
+  },
+  "m68.internship.field.endsOn": {
+    "message": "End date",
+    "description": "Field label for the internship end date."
+  },
+  "m68.internship.field.requiredHours": {
+    "message": "Required hours",
+    "description": "Field label for required hours on an internship."
+  },
+  "m68.internship.field.credits": {
+    "message": "Credits (optional)",
+    "description": "Field label for optional academic credits."
+  },
+  "m68.internship.field.stipend": {
+    "message": "Monthly stipend (optional)",
+    "description": "Field label for optional monthly stipend amount."
+  },
+  "m68.internship.field.currency": {
+    "message": "Currency (3-letter code)",
+    "description": "Field label for the 3-letter currency code paired with stipend."
+  },
+  "m68.internship.error.learner": {
+    "message": "Select a learner",
+    "description": "Field error when no learner is selected."
+  },
+  "m68.internship.error.mentor": {
+    "message": "Select an active faculty mentor",
+    "description": "Field error when no active faculty mentor is selected."
+  },
+  "m68.internship.error.hostName": {
+    "message": "Enter a host organisation name (up to 120 characters)",
+    "description": "Field error for invalid host organisation name."
+  },
+  "m68.internship.error.role": {
+    "message": "Enter a role (up to 80 characters)",
+    "description": "Field error for invalid internship role."
+  },
+  "m68.internship.error.supervisorName": {
+    "message": "Enter a workplace supervisor name",
+    "description": "Field error for invalid workplace supervisor name."
+  },
+  "m68.internship.error.supervisorEmail": {
+    "message": "Enter a valid supervisor email",
+    "description": "Field error for invalid workplace supervisor email."
+  },
+  "m68.internship.error.startsOn": {
+    "message": "Enter a valid start date",
+    "description": "Field error for invalid start date."
+  },
+  "m68.internship.error.endsOn": {
+    "message": "End date cannot be before start date",
+    "description": "Field error when internship end date is before start date."
+  },
+  "m68.internship.error.requiredHours": {
+    "message": "Enter whole hours between 1 and 4000",
+    "description": "Field error for invalid required hours."
+  },
+  "m68.internship.error.credits": {
+    "message": "Enter credits from 0 to 60 in 0.5 steps",
+    "description": "Field error for invalid credits."
+  },
+  "m68.internship.error.stipend": {
+    "message": "Enter a non-negative stipend amount with a currency",
+    "description": "Field error for invalid stipend amount."
+  },
+  "m68.internship.error.currency": {
+    "message": "Enter a 3-letter currency code together with stipend",
+    "description": "Field error when stipend and currency are not both set or currency is invalid."
+  },
+  "m68.internship.start": {
+    "message": "Start",
+    "description": "Button label to move a planned internship to active."
+  },
+  "m68.internship.complete": {
+    "message": "Complete",
+    "description": "Button label to move an active internship to completed."
+  },
+  "m68.internship.terminate": {
+    "message": "Terminate",
+    "description": "Button label to open the terminate internship confirmation dialog."
+  },
+  "m68.internship.terminateTitle": {
+    "message": "Terminate internship",
+    "description": "Modal title for terminating an internship."
+  },
+  "m68.internship.terminateDescription": {
+    "message": "Confirm termination and give a reason. Terminated internships cannot be restarted.",
+    "description": "Modal description for terminating an internship."
+  },
+  "m68.internship.terminateReasonLabel": {
+    "message": "Termination reason",
+    "description": "Field label for the required termination reason."
+  },
+  "m68.internship.terminateConfirm": {
+    "message": "Confirm termination",
+    "description": "Submit button label to confirm terminating an internship."
+  },
+  "m68.internship.error.terminatedReason": {
+    "message": "Enter a termination reason (up to 300 characters)",
+    "description": "Field error when termination reason is blank or too long."
+  },
+  "m68.internship.started": {
+    "message": "Internship started",
+    "description": "Live-region notice after starting an internship."
+  },
+  "m68.internship.completed": {
+    "message": "Internship completed",
+    "description": "Live-region notice after completing an internship."
+  },
+  "m68.internship.terminated": {
+    "message": "Internship terminated",
+    "description": "Live-region notice after terminating an internship."
+  },
+  "m68.logbook.write": {
+    "message": "Write week",
+    "description": "Button label for a learner to write a new weekly logbook entry."
+  },
+  "m68.logbook.writeTitle": {
+    "message": "Write logbook week",
+    "description": "Modal title for creating a new weekly logbook entry."
+  },
+  "m68.logbook.writeDescription": {
+    "message": "Record tasks, learning and hours for one week. Works offline.",
+    "description": "Modal description for writing a weekly logbook entry."
+  },
+  "m68.logbook.edit": {
+    "message": "Edit",
+    "description": "Button label on a draft or returned logbook entry to edit it."
+  },
+  "m68.logbook.editTitle": {
+    "message": "Edit logbook week",
+    "description": "Modal title for editing a draft or returned logbook entry."
+  },
+  "m68.logbook.editDescription": {
+    "message": "Update your draft or returned logbook week.",
+    "description": "Modal description for editing a draft or returned logbook entry."
+  },
+  "m68.logbook.deviceRequired": {
+    "message": "Register this device first",
+    "description": "Shown when the browser device id is not registered yet for offline logbook writes."
+  },
+  "m68.logbook.field.internship": {
+    "message": "Internship",
+    "description": "Field label for selecting an active internship in the logbook form."
+  },
+  "m68.logbook.field.weekStarting": {
+    "message": "Week starting (Monday)",
+    "description": "Field label for the Monday start date of a logbook week."
+  },
+  "m68.logbook.field.tasks": {
+    "message": "Tasks completed",
+    "description": "Field label for tasks completed during the logbook week."
+  },
+  "m68.logbook.field.learning": {
+    "message": "Learning reflection",
+    "description": "Field label for learning reflection during the logbook week."
+  },
+  "m68.logbook.field.hours": {
+    "message": "Hours",
+    "description": "Field label for hours logged in a logbook week."
+  },
+  "m68.logbook.saveDraft": {
+    "message": "Save draft",
+    "description": "Button label to save a logbook week as a draft."
+  },
+  "m68.logbook.submit": {
+    "message": "Submit",
+    "description": "Button label to submit a logbook week for approval."
+  },
+  "m68.logbook.queued": {
+    "message": "Saved on this device — sends when back online",
+    "description": "Live-region notice when a logbook week is queued offline in the outbox."
+  },
+  "m68.logbook.saved": {
+    "message": "Week saved",
+    "description": "Live-region notice after saving a logbook week as draft online (no entry text)."
+  },
+  "m68.logbook.submitted": {
+    "message": "Week submitted",
+    "description": "Live-region notice after submitting a logbook week online (no entry text)."
+  },
+  "m68.logbook.error.internship": {
+    "message": "Select an active internship",
+    "description": "Field error when no active internship is selected for a logbook week."
+  },
+  "m68.logbook.error.weekStarting": {
+    "message": "Choose a Monday within the internship dates",
+    "description": "Field error when weekStarting is not a Monday or is outside internship dates."
+  },
+  "m68.logbook.error.tasks": {
+    "message": "Enter tasks completed (up to 2000 characters)",
+    "description": "Field error for invalid tasks in a logbook week."
+  },
+  "m68.logbook.error.learning": {
+    "message": "Enter learning reflection (up to 2000 characters)",
+    "description": "Field error for invalid learning reflection in a logbook week."
+  },
+  "m68.logbook.error.hours": {
+    "message": "Enter hours from 0 to 80 in 0.25 steps",
+    "description": "Field error for invalid hours in a logbook week."
+  },
+  "m68.logbook.approve": {
+    "message": "Approve",
+    "description": "Button label to approve a submitted logbook week."
+  },
+  "m68.logbook.return": {
+    "message": "Return",
+    "description": "Button label to open the return dialog on a submitted logbook week."
+  },
+  "m68.logbook.returnTitle": {
+    "message": "Return logbook week",
+    "description": "Modal title for returning a submitted logbook week with a comment."
+  },
+  "m68.logbook.returnDescription": {
+    "message": "Give a comment so the learner knows what to update.",
+    "description": "Modal description for returning a submitted logbook week."
+  },
+  "m68.logbook.returnCommentLabel": {
+    "message": "Supervisor comment",
+    "description": "Field label for the required supervisor comment when returning a week."
+  },
+  "m68.logbook.returnConfirm": {
+    "message": "Return week",
+    "description": "Submit button label to confirm returning a logbook week."
+  },
+  "m68.logbook.error.supervisorComment": {
+    "message": "Enter a comment (up to 500 characters)",
+    "description": "Field error when supervisor comment is blank or exceeds 500 characters."
+  },
+  "m68.logbook.approved": {
+    "message": "Week approved",
+    "description": "Live-region notice after approving a logbook week (no entry text or name)."
+  },
+  "m68.logbook.returned": {
+    "message": "Week returned",
+    "description": "Live-region notice after returning a logbook week (no comment text or name)."
+  },
+  "m68.review.enter": {
+    "message": "Enter employer review",
+    "description": "Button label to open the mentor-entered employer review dialog."
+  },
+  "m68.review.enterTitle": {
+    "message": "Enter employer review",
+    "description": "Modal title for entering an employer review."
+  },
+  "m68.review.mentorEntryNote": {
+    "message": "Entered by the mentor as the employer gave it.",
+    "description": "Modal description clarifying the employer review is recorded by the mentor."
+  },
+  "m68.review.field.internship": {
+    "message": "Internship",
+    "description": "Field label for choosing an internship in the employer review dialog."
+  },
+  "m68.review.field.stage": {
+    "message": "Review stage",
+    "description": "Field label for choosing mid-point or final review stage."
+  },
+  "m68.review.field.ratings": {
+    "message": "Criteria ratings",
+    "description": "Section label for criteria and scores in the employer review dialog."
+  },
+  "m68.review.field.criterion": {
+    "message": "Criterion {index}",
+    "description": "Input label for a rating criterion row in the employer review dialog."
+  },
+  "m68.review.field.score": {
+    "message": "Score {index}",
+    "description": "Select label for a rating score (1-5) in the employer review dialog."
+  },
+  "m68.review.addCriterion": {
+    "message": "Add criterion",
+    "description": "Button label to add another criterion row in the employer review dialog."
+  },
+  "m68.review.removeCriterion": {
+    "message": "Remove criterion {index}",
+    "description": "Button label to remove a criterion row in the employer review dialog."
+  },
+  "m68.review.field.recommendHire": {
+    "message": "Recommend to hire",
+    "description": "Select label for the employer's hire recommendation."
+  },
+  "m68.review.field.comments": {
+    "message": "Comments (optional)",
+    "description": "Textarea label for optional employer review comments."
+  },
+  "m68.review.save": {
+    "message": "Save review",
+    "description": "Submit button label in the employer review dialog."
+  },
+  "m68.review.added": {
+    "message": "Employer review saved",
+    "description": "Live-region notice after saving an employer review (no ratings or comments)."
+  },
+  "m68.review.error.ratings": {
+    "message": "Enter 1 to 8 criteria with scores from 1 to 5",
+    "description": "Field error when criteria ratings are missing or invalid."
+  },
+  "m68.review.error.duplicateCriterion": {
+    "message": "Each criterion must be unique",
+    "description": "Field error when two criteria in an employer review have the same name."
+  },
+  "m68.review.error.comments": {
+    "message": "Comments must be 2000 characters or fewer",
+    "description": "Field error when employer review comments exceed 2000 characters."
+  },
+  "m68.summary.review": {
+    "message": "Review summary",
+    "description": "Button label on a pending AI summary card to open the human decision dialog."
+  },
+  "m68.summary.reviewTitle": {
+    "message": "Review AI logbook summary",
+    "description": "Modal title for deciding on a pending AI logbook summary."
+  },
+  "m68.summary.reviewDescription": {
+    "message": "Choose whether to accept, edit and accept, or reject this AI suggestion. Nothing is accepted until you choose.",
+    "description": "Modal description explaining that a human must explicitly decide on an AI summary."
+  },
+  "m68.summary.field.editedSummary": {
+    "message": "Edited summary (required for Edit and accept)",
+    "description": "Textarea label for editing an AI logbook summary before accepting."
+  },
+  "m68.summary.accept": {
+    "message": "Accept",
+    "description": "Explicit button to accept an AI logbook summary as written."
+  },
+  "m68.summary.editAndAccept": {
+    "message": "Edit and accept",
+    "description": "Explicit button to save edited text and accept an AI logbook summary."
+  },
+  "m68.summary.reject": {
+    "message": "Reject",
+    "description": "Explicit button to reject an AI logbook summary."
+  },
+  "m68.summary.error.summary": {
+    "message": "Enter summary text (up to 2000 characters)",
+    "description": "Field error when edited summary text is blank or exceeds 2000 characters."
+  },
+  "m68.summary.decided": {
+    "message": "Summary decision saved",
+    "description": "Live-region notice after deciding on an AI logbook summary (no summary text)."
+  },
   "m69.permission.internationalRead": {
     "message": "View international",
     "description": "Permission description: View international profiles, visas and exchanges."

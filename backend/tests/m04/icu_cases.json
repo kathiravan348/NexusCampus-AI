@@ -344,6 +344,26 @@
     "valid": true
   },
   {
+    "text": "0.25 के चरणों में 0 से 80 तक घंटे दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "0.25 படிகளில் 0 முதல் 80 வரை மணிநேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0.5 के चरणों में 0 से 60 तक क्रेडिट दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "0.5 படிகளில் 0 முதல் 60 வரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "1 और 4000 के बीच पूर्ण घंटे दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "1 और 5000 के बीच एक पूर्ण संख्या दर्ज करें।",
     "valid": true
   },
@@ -401,6 +421,10 @@
   },
   {
     "text": "1 से 40 वर्णों की रिपोर्टिंग अवधि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 5 के अंकों के साथ 1 से 8 मानदंड दर्ज करें",
     "valid": true
   },
   {
@@ -477,6 +501,14 @@
   },
   {
     "text": "1 முதல் 40 எழுத்துகள் கொண்ட அறிக்கைக் காலத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 4000 வரையிலான முழு மணிநேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 5 மதிப்பெண்களுடன் 1 முதல் 8 அளவுகோல்களை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -992,6 +1024,10 @@
     "valid": true
   },
   {
+    "text": "AI लॉगबुक सारांश की समीक्षा करें",
+    "valid": true
+  },
+  {
     "text": "AI विषय सारांश",
     "valid": true
   },
@@ -1205,6 +1241,10 @@
   },
   {
     "text": "AI பதில்",
+    "valid": true
+  },
+  {
+    "text": "AI பதிவேட்டு சுருக்கத்தை மதிப்பாய்வு செய்",
     "valid": true
   },
   {
@@ -1784,6 +1824,10 @@
     "valid": true
   },
   {
+    "text": "Add criterion",
+    "valid": true
+  },
+  {
     "text": "Add custom field",
     "valid": true
   },
@@ -1837,6 +1881,10 @@
   },
   {
     "text": "Add immunisation",
+    "valid": true
+  },
+  {
+    "text": "Add internship",
     "valid": true
   },
   {
@@ -4516,6 +4564,10 @@
     "valid": true
   },
   {
+    "text": "Choose a Monday within the internship dates",
+    "valid": true
+  },
+  {
     "text": "Choose a PDF, JPEG or PNG file",
     "valid": true
   },
@@ -5012,6 +5064,10 @@
     "valid": true
   },
   {
+    "text": "Choose whether to accept, edit and accept, or reject this AI suggestion. Nothing is accepted until you choose.",
+    "valid": true
+  },
+  {
     "text": "Choose…",
     "valid": true
   },
@@ -5344,6 +5400,10 @@
     "valid": true
   },
   {
+    "text": "Comments must be 2000 characters or fewer",
+    "valid": true
+  },
+  {
     "text": "Comments: {comments}",
     "valid": true
   },
@@ -5517,6 +5577,14 @@
   },
   {
     "text": "Confirm submission",
+    "valid": true
+  },
+  {
+    "text": "Confirm termination",
+    "valid": true
+  },
+  {
+    "text": "Confirm termination and give a reason. Terminated internships cannot be restarted.",
     "valid": true
   },
   {
@@ -6208,6 +6276,10 @@
     "valid": true
   },
   {
+    "text": "Credits (optional)",
+    "valid": true
+  },
+  {
     "text": "Credits renew at the start of next month, or your administrator can add more.",
     "valid": true
   },
@@ -6232,6 +6304,10 @@
     "valid": true
   },
   {
+    "text": "Criteria ratings",
+    "valid": true
+  },
+  {
     "text": "Criteria waived",
     "valid": true
   },
@@ -6241,6 +6317,10 @@
   },
   {
     "text": "Criterion",
+    "valid": true
+  },
+  {
+    "text": "Criterion {index}",
     "valid": true
   },
   {
@@ -7376,6 +7456,10 @@
     "valid": true
   },
   {
+    "text": "Each criterion must be unique",
+    "valid": true
+  },
+  {
     "text": "Each learner can appear only once in a squad",
     "valid": true
   },
@@ -7484,11 +7568,19 @@
     "valid": true
   },
   {
+    "text": "Edit internship",
+    "valid": true
+  },
+  {
     "text": "Edit lesson",
     "valid": true
   },
   {
     "text": "Edit lesson plan",
+    "valid": true
+  },
+  {
+    "text": "Edit logbook week",
     "valid": true
   },
   {
@@ -7577,6 +7669,10 @@
   },
   {
     "text": "Edited summary",
+    "valid": true
+  },
+  {
+    "text": "Edited summary (required for Edit and accept)",
     "valid": true
   },
   {
@@ -7701,6 +7797,10 @@
   },
   {
     "text": "Employer",
+    "valid": true
+  },
+  {
+    "text": "Employer review saved",
     "valid": true
   },
   {
@@ -7900,7 +8000,15 @@
     "valid": true
   },
   {
+    "text": "Enter 1 to 8 criteria with scores from 1 to 5",
+    "valid": true
+  },
+  {
     "text": "Enter a 3-letter currency code",
+    "valid": true
+  },
+  {
+    "text": "Enter a 3-letter currency code together with stipend",
     "valid": true
   },
   {
@@ -7928,6 +8036,10 @@
     "valid": true
   },
   {
+    "text": "Enter a comment (up to 500 characters)",
+    "valid": true
+  },
+  {
     "text": "Enter a departure time on or after arrival",
     "valid": true
   },
@@ -7945,6 +8057,10 @@
   },
   {
     "text": "Enter a duration from 15 to 300 minutes",
+    "valid": true
+  },
+  {
+    "text": "Enter a host organisation name (up to 120 characters)",
     "valid": true
   },
   {
@@ -7977,6 +8093,10 @@
   },
   {
     "text": "Enter a non-negative annual CTC",
+    "valid": true
+  },
+  {
+    "text": "Enter a non-negative stipend amount with a currency",
     "valid": true
   },
   {
@@ -8100,6 +8220,10 @@
     "valid": true
   },
   {
+    "text": "Enter a role (up to 80 characters)",
+    "valid": true
+  },
+  {
     "text": "Enter a roll-call point",
     "valid": true
   },
@@ -8137,6 +8261,10 @@
   },
   {
     "text": "Enter a team name",
+    "valid": true
+  },
+  {
+    "text": "Enter a termination reason (up to 300 characters)",
     "valid": true
   },
   {
@@ -8288,7 +8416,15 @@
     "valid": true
   },
   {
+    "text": "Enter a valid start date",
+    "valid": true
+  },
+  {
     "text": "Enter a valid start date and time",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid supervisor email",
     "valid": true
   },
   {
@@ -8384,6 +8520,10 @@
     "valid": true
   },
   {
+    "text": "Enter a workplace supervisor name",
+    "valid": true
+  },
+  {
     "text": "Enter an authority reference of at most 100 characters.",
     "valid": true
   },
@@ -8456,7 +8596,15 @@
     "valid": true
   },
   {
+    "text": "Enter credits from 0 to 60 in 0.5 steps",
+    "valid": true
+  },
+  {
     "text": "Enter custom wording for this language…",
+    "valid": true
+  },
+  {
+    "text": "Enter employer review",
     "valid": true
   },
   {
@@ -8465,6 +8613,14 @@
   },
   {
     "text": "Enter exactly 4 letters or digits, together with a document kind.",
+    "valid": true
+  },
+  {
+    "text": "Enter hours from 0 to 80 in 0.25 steps",
+    "valid": true
+  },
+  {
+    "text": "Enter learning reflection (up to 2000 characters)",
     "valid": true
   },
   {
@@ -8481,6 +8637,14 @@
   },
   {
     "text": "Enter one amount per line and make the debit and credit totals match.",
+    "valid": true
+  },
+  {
+    "text": "Enter summary text (up to 2000 characters)",
+    "valid": true
+  },
+  {
+    "text": "Enter tasks completed (up to 2000 characters)",
     "valid": true
   },
   {
@@ -8660,7 +8824,15 @@
     "valid": true
   },
   {
+    "text": "Enter whole hours between 1 and 4000",
+    "valid": true
+  },
+  {
     "text": "Enter whole minutes between 1 and 600.",
+    "valid": true
+  },
+  {
+    "text": "Entered by the mentor as the employer gave it.",
     "valid": true
   },
   {
@@ -9049,6 +9221,10 @@
   },
   {
     "text": "Facility is the percentage of learners who answered the item correctly. Discrimination shows how well the item separates higher- and lower-scoring attempts (from -1.00 to 1.00, or — when not available).",
+    "valid": true
+  },
+  {
+    "text": "Faculty mentor",
     "valid": true
   },
   {
@@ -9644,6 +9820,10 @@
     "valid": true
   },
   {
+    "text": "Give a comment so the learner knows what to update.",
+    "valid": true
+  },
+  {
     "text": "Give consent",
     "valid": true
   },
@@ -10204,6 +10384,10 @@
     "valid": true
   },
   {
+    "text": "Host organisation",
+    "valid": true
+  },
+  {
     "text": "Hostel & boarding",
     "valid": true
   },
@@ -10625,6 +10809,26 @@
   },
   {
     "text": "Internship",
+    "valid": true
+  },
+  {
+    "text": "Internship added",
+    "valid": true
+  },
+  {
+    "text": "Internship completed",
+    "valid": true
+  },
+  {
+    "text": "Internship started",
+    "valid": true
+  },
+  {
+    "text": "Internship terminated",
+    "valid": true
+  },
+  {
+    "text": "Internship updated",
     "valid": true
   },
   {
@@ -11273,6 +11477,10 @@
   },
   {
     "text": "Learning portfolios, photos and sharing choices.",
+    "valid": true
+  },
+  {
+    "text": "Learning reflection",
     "valid": true
   },
   {
@@ -12641,6 +12849,10 @@
   },
   {
     "text": "Monitoring",
+    "valid": true
+  },
+  {
+    "text": "Monthly stipend (optional)",
     "valid": true
   },
   {
@@ -17064,6 +17276,10 @@
     "valid": true
   },
   {
+    "text": "Recommend to hire",
+    "valid": true
+  },
+  {
     "text": "Recommend to hire: {value}",
     "valid": true
   },
@@ -17325,6 +17541,10 @@
   },
   {
     "text": "Record tap",
+    "valid": true
+  },
+  {
+    "text": "Record tasks, learning and hours for one week. Works offline.",
     "valid": true
   },
   {
@@ -17696,6 +17916,10 @@
     "valid": true
   },
   {
+    "text": "Remove criterion {index}",
+    "valid": true
+  },
+  {
     "text": "Remove hazard",
     "valid": true
   },
@@ -17917,6 +18141,10 @@
   },
   {
     "text": "Required",
+    "valid": true
+  },
+  {
+    "text": "Required hours",
     "valid": true
   },
   {
@@ -18152,6 +18380,10 @@
     "valid": true
   },
   {
+    "text": "Return logbook week",
+    "valid": true
+  },
+  {
     "text": "Return pack",
     "valid": true
   },
@@ -18185,6 +18417,10 @@
   },
   {
     "text": "Return to drafting",
+    "valid": true
+  },
+  {
+    "text": "Return week",
     "valid": true
   },
   {
@@ -18233,6 +18469,10 @@
   },
   {
     "text": "Review & publish",
+    "valid": true
+  },
+  {
+    "text": "Review AI logbook summary",
     "valid": true
   },
   {
@@ -18336,7 +18576,15 @@
     "valid": true
   },
   {
+    "text": "Review stage",
+    "valid": true
+  },
+  {
     "text": "Review started.",
+    "valid": true
+  },
+  {
+    "text": "Review summary",
     "valid": true
   },
   {
@@ -18916,6 +19164,10 @@
     "valid": true
   },
   {
+    "text": "Save internship",
+    "valid": true
+  },
+  {
     "text": "Save intervention",
     "valid": true
   },
@@ -19149,6 +19401,10 @@
   },
   {
     "text": "Score",
+    "valid": true
+  },
+  {
+    "text": "Score {index}",
     "valid": true
   },
   {
@@ -19429,6 +19685,14 @@
   },
   {
     "text": "Select a stop",
+    "valid": true
+  },
+  {
+    "text": "Select an active faculty mentor",
+    "valid": true
+  },
+  {
+    "text": "Select an active internship",
     "valid": true
   },
   {
@@ -19753,6 +20017,10 @@
   },
   {
     "text": "Set squad",
+    "valid": true
+  },
+  {
+    "text": "Set up an internship or apprenticeship placement.",
     "valid": true
   },
   {
@@ -20796,6 +21064,10 @@
     "valid": true
   },
   {
+    "text": "Summary decision saved",
+    "valid": true
+  },
+  {
     "text": "Summary decision saved.",
     "valid": true
   },
@@ -20809,6 +21081,10 @@
   },
   {
     "text": "Supervisor comment",
+    "valid": true
+  },
+  {
+    "text": "Supervisor email",
     "valid": true
   },
   {
@@ -21048,6 +21324,10 @@
     "valid": true
   },
   {
+    "text": "Tasks completed",
+    "valid": true
+  },
+  {
     "text": "Tax",
     "valid": true
   },
@@ -21164,11 +21444,23 @@
     "valid": true
   },
   {
+    "text": "Terminate",
+    "valid": true
+  },
+  {
+    "text": "Terminate internship",
+    "valid": true
+  },
+  {
     "text": "Terminated",
     "valid": true
   },
   {
     "text": "Terminated reason: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Termination reason",
     "valid": true
   },
   {
@@ -22568,6 +22860,10 @@
     "valid": true
   },
   {
+    "text": "Update placement details.",
+    "valid": true
+  },
+  {
     "text": "Update product details or turn it inactive.",
     "valid": true
   },
@@ -22609,6 +22905,10 @@
   },
   {
     "text": "Update vehicle details, tracker provider or active status.",
+    "valid": true
+  },
+  {
+    "text": "Update your draft or returned logbook week.",
     "valid": true
   },
   {
@@ -23632,11 +23932,31 @@
     "valid": true
   },
   {
+    "text": "Week approved",
+    "valid": true
+  },
+  {
+    "text": "Week returned",
+    "valid": true
+  },
+  {
+    "text": "Week saved",
+    "valid": true
+  },
+  {
     "text": "Week starting",
     "valid": true
   },
   {
+    "text": "Week starting (Monday)",
+    "valid": true
+  },
+  {
     "text": "Week starting {date}",
+    "valid": true
+  },
+  {
+    "text": "Week submitted",
     "valid": true
   },
   {
@@ -23880,6 +24200,10 @@
     "valid": true
   },
   {
+    "text": "Workplace supervisor",
+    "valid": true
+  },
+  {
     "text": "Works at the same campus",
     "valid": true
   },
@@ -23904,11 +24228,19 @@
     "valid": true
   },
   {
+    "text": "Write logbook week",
+    "valid": true
+  },
+  {
     "text": "Write manager review",
     "valid": true
   },
   {
     "text": "Write self review",
+    "valid": true
+  },
+  {
+    "text": "Write week",
     "valid": true
   },
   {
@@ -27180,6 +27512,10 @@
     "valid": true
   },
   {
+    "text": "अंक {index}",
+    "valid": true
+  },
+  {
     "text": "अंक {max} में से {score}",
     "valid": true
   },
@@ -27973,6 +28309,10 @@
   },
   {
     "text": "अपना चयन जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "अपना ड्राफ्ट या लौटाया गया लॉगबुक सप्ताह अपडेट करें।",
     "valid": true
   },
   {
@@ -30004,6 +30344,10 @@
     "valid": true
   },
   {
+    "text": "आवश्यक घंटे",
+    "valid": true
+  },
+  {
     "text": "आवश्यक घंटे: {hours}",
     "valid": true
   },
@@ -30208,6 +30552,10 @@
     "valid": true
   },
   {
+    "text": "इंटर्नशिप अपडेट की गई",
+    "valid": true
+  },
+  {
     "text": "इंटर्नशिप और प्रशिक्षुता",
     "valid": true
   },
@@ -30216,11 +30564,51 @@
     "valid": true
   },
   {
+    "text": "इंटर्नशिप जोड़ी गई",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप तिथियों के भीतर कोई सोमवार चुनें",
+    "valid": true
+  },
+  {
     "text": "इंटर्नशिप देखें",
     "valid": true
   },
   {
+    "text": "इंटर्नशिप पूर्ण की गई",
+    "valid": true
+  },
+  {
     "text": "इंटर्नशिप प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप या प्रशिक्षुता प्लेसमेंट सेट करें।",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप शुरू की गई",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप समाप्त की गई",
+    "valid": true
+  },
+  {
+    "text": "इंटर्नशिप सहेजें",
     "valid": true
   },
   {
@@ -31628,6 +32016,10 @@
     "valid": true
   },
   {
+    "text": "एक सक्रिय इंटर्नशिप चुनें",
+    "valid": true
+  },
+  {
     "text": "एक सक्रिय टीम चुनें",
     "valid": true
   },
@@ -31645,6 +32037,14 @@
   },
   {
     "text": "एक सक्रिय लक्ष्य चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक सक्रिय संकाय मेंटर चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक सप्ताह के कार्य, सीख और घंटे दर्ज करें। ऑफ़लाइन काम करता है।",
     "valid": true
   },
   {
@@ -32932,6 +33332,14 @@
     "valid": true
   },
   {
+    "text": "कार्यस्थल पर्यवेक्षक",
+    "valid": true
+  },
+  {
+    "text": "कार्यस्थल पर्यवेक्षक का नाम दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "कार्रवाइयाँ",
     "valid": true
   },
@@ -33592,6 +34000,10 @@
     "valid": true
   },
   {
+    "text": "कोई पहुंच नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई पाठ्यक्रम स्थान उपलब्ध नहीं है",
     "valid": true
   },
@@ -34125,6 +34537,10 @@
   },
   {
     "text": "क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "क्रेडिट (वैकल्पिक)",
     "valid": true
   },
   {
@@ -35128,6 +35544,10 @@
     "valid": true
   },
   {
+    "text": "चुनें कि इस AI सुझाव को स्वीकार करना है, संपादित कर स्वीकार करना है, या अस्वीकार करना है। आपके चुनने तक कुछ भी स्वीकार नहीं होता।",
+    "valid": true
+  },
+  {
     "text": "चुनें कि बच्चे ने कितना लिया।",
     "valid": true
   },
@@ -35756,6 +36176,14 @@
     "valid": true
   },
   {
+    "text": "टिप्पणियां (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणियां 2000 अक्षरों या उससे कम होनी चाहिए",
+    "valid": true
+  },
+  {
     "text": "टिप्पणियां: {comments}",
     "valid": true
   },
@@ -35789,6 +36217,14 @@
   },
   {
     "text": "टिप्पणी जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणी दर्ज करें (500 अक्षरों तक)",
+    "valid": true
+  },
+  {
+    "text": "टिप्पणी दें ताकि शिक्षार्थी जान सके कि क्या अपडेट करना है।",
     "valid": true
   },
   {
@@ -36389,6 +36825,10 @@
   },
   {
     "text": "ड्राफ़्ट — समीक्षा नहीं हुई",
+    "valid": true
+  },
+  {
+    "text": "ड्राफ्ट सहेजें",
     "valid": true
   },
   {
@@ -37416,11 +37856,23 @@
     "valid": true
   },
   {
+    "text": "नियुक्ति की अनुशंसा",
+    "valid": true
+  },
+  {
     "text": "नियुक्ति की अनुशंसा: {value}",
     "valid": true
   },
   {
     "text": "नियोक्ता",
+    "valid": true
+  },
+  {
+    "text": "नियोक्ता समीक्षा दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "नियोक्ता समीक्षा सहेजी गई",
     "valid": true
   },
   {
@@ -38080,6 +38532,10 @@
     "valid": true
   },
   {
+    "text": "परिवर्तन सहेजे नहीं जा सके — पुनः प्रयास करें",
+    "valid": true
+  },
+  {
     "text": "परिवर्तन सारांश",
     "valid": true
   },
@@ -38380,7 +38836,15 @@
     "valid": true
   },
   {
+    "text": "पर्यवेक्षक ईमेल",
+    "valid": true
+  },
+  {
     "text": "पर्यवेक्षक की टिप्पणी",
+    "valid": true
+  },
+  {
+    "text": "पर्यवेक्षक टिप्पणी",
     "valid": true
   },
   {
@@ -39144,6 +39608,14 @@
     "valid": true
   },
   {
+    "text": "पूरे किए गए कार्य",
+    "valid": true
+  },
+  {
+    "text": "पूरे किए गए कार्य दर्ज करें (2000 अक्षरों तक)",
+    "valid": true
+  },
+  {
     "text": "पूरे संस्थान के लिए",
     "valid": true
   },
@@ -39669,6 +40141,10 @@
   },
   {
     "text": "प्रत्येक पहचान जाँच का निर्णय कोई व्यक्ति करता है। स्वचालित चेहरा मिलान कभी उपयोग नहीं होता।",
+    "valid": true
+  },
+  {
+    "text": "प्रत्येक मानदंड अद्वितीय होना चाहिए",
     "valid": true
   },
   {
@@ -40545,6 +41021,10 @@
   },
   {
     "text": "प्लेसमेंट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "प्लेसमेंट विवरण अपडेट करें।",
     "valid": true
   },
   {
@@ -41768,6 +42248,10 @@
     "valid": true
   },
   {
+    "text": "भूमिका दर्ज करें (80 अक्षरों तक)",
+    "valid": true
+  },
+  {
     "text": "भूमिका सहेजी गई।",
     "valid": true
   },
@@ -42112,6 +42596,14 @@
     "valid": true
   },
   {
+    "text": "मानदंड {index}",
+    "valid": true
+  },
+  {
+    "text": "मानदंड {index} हटाएं",
+    "valid": true
+  },
+  {
     "text": "मानदंड चुनें",
     "valid": true
   },
@@ -42124,6 +42616,10 @@
     "valid": true
   },
   {
+    "text": "मानदंड जोड़ें",
+    "valid": true
+  },
+  {
     "text": "मानदंड देखें",
     "valid": true
   },
@@ -42133,6 +42629,10 @@
   },
   {
     "text": "मानदंड पूरे हुए",
+    "valid": true
+  },
+  {
+    "text": "मानदंड रेटिंग",
     "valid": true
   },
   {
@@ -42252,11 +42752,19 @@
     "valid": true
   },
   {
+    "text": "मान्य पर्यवेक्षक ईमेल दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य प्रश्न आईडी दर्ज करें।",
     "valid": true
   },
   {
     "text": "मान्य प्रारंभ तिथि और समय दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "मान्य प्रारंभ तिथि दर्ज करें",
     "valid": true
   },
   {
@@ -42444,6 +42952,10 @@
     "valid": true
   },
   {
+    "text": "मासिक वजीफ़ा (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "मिटाना लंबित",
     "valid": true
   },
@@ -42580,6 +43092,10 @@
     "valid": true
   },
   {
+    "text": "मुद्रा के साथ गैर-ऋणात्मक वजीफ़ा राशि दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मुद्रा कोड",
     "valid": true
   },
@@ -42672,6 +43188,10 @@
     "valid": true
   },
   {
+    "text": "मेंटर द्वारा नियोक्ता के दिए अनुसार दर्ज किया गया।",
+    "valid": true
+  },
+  {
     "text": "मेंटर प्रविष्टि",
     "valid": true
   },
@@ -42681,6 +43201,14 @@
   },
   {
     "text": "मेक-अप",
+    "valid": true
+  },
+  {
+    "text": "मेज़बान संगठन",
+    "valid": true
+  },
+  {
+    "text": "मेज़बान संगठन का नाम दर्ज करें (120 अक्षरों तक)",
     "valid": true
   },
   {
@@ -44268,6 +44796,18 @@
     "valid": true
   },
   {
+    "text": "लॉगबुक सप्ताह लिखें",
+    "valid": true
+  },
+  {
+    "text": "लॉगबुक सप्ताह लौटाएं",
+    "valid": true
+  },
+  {
+    "text": "लॉगबुक सप्ताह संपादित करें",
+    "valid": true
+  },
+  {
     "text": "लॉगबुक स्वीकृत करें",
     "valid": true
   },
@@ -44308,11 +44848,19 @@
     "valid": true
   },
   {
+    "text": "लौटाएं",
+    "valid": true
+  },
+  {
     "text": "लौटाया गया",
     "valid": true
   },
   {
     "text": "ल्यूपिन",
+    "valid": true
+  },
+  {
+    "text": "वजीफ़े के साथ 3-अक्षर मुद्रा कोड दर्ज करें",
     "valid": true
   },
   {
@@ -45900,6 +46448,10 @@
     "valid": true
   },
   {
+    "text": "संकाय मेंटर",
+    "valid": true
+  },
+  {
     "text": "संकेत को कार्रवाई की गई के रूप में चिह्नित करें",
     "valid": true
   },
@@ -46144,6 +46696,10 @@
     "valid": true
   },
   {
+    "text": "संपादित कर स्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "संपादित करें",
     "valid": true
   },
@@ -46173,6 +46729,10 @@
   },
   {
     "text": "संपादित सारांश",
+    "valid": true
+  },
+  {
+    "text": "संपादित सारांश (संपादित कर स्वीकार करने के लिए आवश्यक)",
     "valid": true
   },
   {
@@ -46700,6 +47260,34 @@
     "valid": true
   },
   {
+    "text": "सप्ताह जमा किया गया",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह प्रारंभ (सोमवार)",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह लिखें",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह लौटाएं",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह लौटाया गया",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "सप्ताह स्वीकृत किया गया",
+    "valid": true
+  },
+  {
     "text": "सप्ताहांत के दिन",
     "valid": true
   },
@@ -47104,6 +47692,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति का कारण दर्ज करें (300 अक्षरों तक)",
+    "valid": true
+  },
+  {
     "text": "समाप्ति का कारण: {reason}",
     "valid": true
   },
@@ -47125,6 +47717,14 @@
   },
   {
     "text": "समाप्ति कारण: {reason}",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति की पुष्टि करें और कारण बताएं। समाप्त इंटर्नशिप पुनः शुरू नहीं की जा सकती।",
     "valid": true
   },
   {
@@ -47253,6 +47853,10 @@
   },
   {
     "text": "समीक्षा को अंतिम स्वीकृति मिली",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा चरण",
     "valid": true
   },
   {
@@ -47812,6 +48416,18 @@
     "valid": true
   },
   {
+    "text": "सारांश की समीक्षा करें",
+    "valid": true
+  },
+  {
+    "text": "सारांश निर्णय सहेजा गया",
+    "valid": true
+  },
+  {
+    "text": "सारांश पाठ दर्ज करें (2000 अक्षरों तक)",
+    "valid": true
+  },
+  {
     "text": "सारांश में शामिल करें",
     "valid": true
   },
@@ -47905,6 +48521,14 @@
   },
   {
     "text": "सीख",
+    "valid": true
+  },
+  {
+    "text": "सीखने का चिंतन",
+    "valid": true
+  },
+  {
+    "text": "सीखने का चिंतन दर्ज करें (2000 अक्षरों तक)",
     "valid": true
   },
   {
@@ -49133,6 +49757,10 @@
   },
   {
     "text": "हाइलाइट किए गए फ़ील्ड जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "हाइलाइट किए गए फ़ील्ड जांचें",
     "valid": true
   },
   {
@@ -50564,7 +51192,23 @@
     "valid": true
   },
   {
+    "text": "அளவுகோல் {index}",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல் {index} நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல் சேர்",
+    "valid": true
+  },
+  {
     "text": "அளவுகோல் புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல் மதிப்பீடுகள்",
     "valid": true
   },
   {
@@ -50813,6 +51457,10 @@
   },
   {
     "text": "ஆசிரியர் வழங்கிய பாதை",
+    "valid": true
+  },
+  {
+    "text": "ஆசிரியர் வழிகாட்டி",
     "valid": true
   },
   {
@@ -51673,6 +52321,10 @@
   },
   {
     "text": "இந்த AI பரிந்துரைக்கு ஏற்கனவே முடிவு எடுக்கப்பட்டுவிட்டது. முடிவைப் பார்க்க புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த AI பரிந்துரையை ஏற்கலாமா, திருத்தி ஏற்கலாமா, அல்லது நிராகரிக்கலாமா என்பதைத் தேர்ந்தெடுக்கவும். நீங்கள் தேர்ந்தெடுக்கும் வரை எதுவும் ஏற்கப்படாது.",
     "valid": true
   },
   {
@@ -54072,6 +54724,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் வரைவு அல்லது திருப்பியனுப்பப்பட்ட பதிவேட்டு வாரத்தைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் வரைவுத் தீமில் உரை மற்றும் ஒரு மாதிரி இணைப்பின் முன்னோட்டம்.",
     "valid": true
   },
@@ -54329,6 +54985,10 @@
   },
   {
     "text": "உதவித்தொகை",
+    "valid": true
+  },
+  {
+    "text": "உதவித்தொகையுடன் 3 எழுத்து நாணயக் குறியீட்டை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -55832,6 +56492,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு வாரத்தின் பணிகள், கற்றல் மற்றும் மணிநேரத்தைப் பதிவு செய்யவும். ஆஃப்லைனில் வேலை செய்யும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -55953,6 +56617,10 @@
   },
   {
     "text": "ஒவ்வொரு அளவுகோலுக்கும் ஒரு புள்ளியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு அளவுகோலும் தனித்துவமானதாக இருக்க வேண்டும்",
     "valid": true
   },
   {
@@ -56584,11 +57252,23 @@
     "valid": true
   },
   {
+    "text": "கருத்துகள் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "கருத்துகள் 2000 எழுத்துக்கள் அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "கருத்துகள் இல்லை",
     "valid": true
   },
   {
     "text": "கருத்துகள்: {comments}",
+    "valid": true
+  },
+  {
+    "text": "கருத்தை உள்ளிடவும் (500 எழுத்துக்கள் வரை)",
     "valid": true
   },
   {
@@ -56781,6 +57461,14 @@
   },
   {
     "text": "கற்றல் பாதைகள்",
+    "valid": true
+  },
+  {
+    "text": "கற்றல் பிரதிபலிப்பு",
+    "valid": true
+  },
+  {
+    "text": "கற்றல் பிரதிபலிப்பை உள்ளிடவும் (2000 எழுத்துக்கள் வரை)",
     "valid": true
   },
   {
@@ -58604,6 +59292,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பி",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிக்க முடியவில்லை. பதில்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -58876,6 +59568,10 @@
     "valid": true
   },
   {
+    "text": "சரியான தொடக்கத் தேதியை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "சரியான தொடர்பு மின்னஞ்சலை உள்ளிடவும்",
     "valid": true
   },
@@ -58905,6 +59601,10 @@
   },
   {
     "text": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான மேற்பார்வையாளர் மின்னஞ்சலை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -59288,7 +59988,19 @@
     "valid": true
   },
   {
+    "text": "சுருக்க உரையை உள்ளிடவும் (2000 எழுத்துக்கள் வரை)",
+    "valid": true
+  },
+  {
+    "text": "சுருக்க முடிவு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சுருக்கத்தில் சேர்",
+    "valid": true
+  },
+  {
+    "text": "சுருக்கத்தை மதிப்பாய்வு செய்",
     "valid": true
   },
   {
@@ -59424,6 +60136,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள ஆசிரியர் வழிகாட்டியைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள இலக்கைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -59441,6 +60157,10 @@
   },
   {
     "text": "செயலில் உள்ள பணியாளர்கள் யாரும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள பயிற்சிப் பணியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -61044,6 +61764,10 @@
     "valid": true
   },
   {
+    "text": "திருத்தப்பட்ட சுருக்கம் (திருத்தி ஏற்பதற்குத் தேவை)",
+    "valid": true
+  },
+  {
     "text": "திருத்தப்பட்ட வரைவு உரை",
     "valid": true
   },
@@ -61061,6 +61785,10 @@
   },
   {
     "text": "திருத்தி ஏற்கவும்",
+    "valid": true
+  },
+  {
+    "text": "திருத்தி ஏற்றுக்கொள்",
     "valid": true
   },
   {
@@ -61117,6 +61845,10 @@
   },
   {
     "text": "திருப்பித் தர வேண்டிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "திருப்பியனுப்பு",
     "valid": true
   },
   {
@@ -61681,6 +62413,10 @@
   },
   {
     "text": "தேவையான உதவியின் வகையைத் தேர்ந்தெடுத்து, நடந்ததை விவரிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தேவையான மணிநேரம்",
     "valid": true
   },
   {
@@ -62392,7 +63128,15 @@
     "valid": true
   },
   {
+    "text": "நாணயத்துடன் எதிர்மறையற்ற உதவித்தொகையை உள்ளிடவும்",
+    "valid": true
+  },
+  {
     "text": "நாணயம்",
+    "valid": true
+  },
+  {
+    "text": "நாணயம் (3 எழுத்து குறியீடு)",
     "valid": true
   },
   {
@@ -62860,6 +63604,14 @@
     "valid": true
   },
   {
+    "text": "நிறுத்தத்தை உறுதிசெய்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தத்தை உறுதிசெய்து காரணம் அளிக்கவும். நிறுத்தப்பட்ட பயிற்சியை மீண்டும் தொடங்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "நிறுத்தத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -62904,6 +63656,14 @@
     "valid": true
   },
   {
+    "text": "நிறுத்துவதற்கான காரணத்தை உள்ளிடவும் (300 எழுத்துக்கள் வரை)",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்துவதற்கான காரணம்",
+    "valid": true
+  },
+  {
     "text": "நிறுவன ஃபேவிகான் முன்னோட்டம்",
     "valid": true
   },
@@ -62941,6 +63701,14 @@
   },
   {
     "text": "நிறுவன நேர மண்டலத்தைப் பயன்படுத்துகிறது ({timeZone})",
+    "valid": true
+  },
+  {
+    "text": "நிறுவன மதிப்பாய்வு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவன மதிப்பாய்வை உள்ளிடு",
     "valid": true
   },
   {
@@ -63009,6 +63777,10 @@
   },
   {
     "text": "நிறுவனத்தின் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனத்தின் பெயரை உள்ளிடவும் (120 எழுத்துக்கள் வரை)",
     "valid": true
   },
   {
@@ -63089,6 +63861,10 @@
   },
   {
     "text": "நிறுவனம் ரத்துசெய்கிறது",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் வழங்கியபடி வழிகாட்டியால் உள்ளிடப்படுகிறது.",
     "valid": true
   },
   {
@@ -64232,6 +65008,10 @@
     "valid": true
   },
   {
+    "text": "பணிக்கு பரிந்துரை",
+    "valid": true
+  },
+  {
     "text": "பணிக்கு பரிந்துரை: {value}",
     "valid": true
   },
@@ -64273,6 +65053,14 @@
   },
   {
     "text": "பணிநீக்கம்",
+    "valid": true
+  },
+  {
+    "text": "பணிப் பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பணிப் பொறுப்பை உள்ளிடவும் (80 எழுத்துக்கள் வரை)",
     "valid": true
   },
   {
@@ -64425,6 +65213,14 @@
   },
   {
     "text": "பணியாளர்கள் வெளியிடும்போது",
+    "valid": true
+  },
+  {
+    "text": "பணியிட மேற்பார்வையாளர்",
+    "valid": true
+  },
+  {
+    "text": "பணியிட மேற்பார்வையாளர் பெயரை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -64832,6 +65628,18 @@
     "valid": true
   },
   {
+    "text": "பதிவேட்டு வாரத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "பதிவேட்டு வாரத்தைத் திருப்பியனுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பதிவேட்டு வாரம் எழுது",
+    "valid": true
+  },
+  {
     "text": "பதிவேட்டை எழுது",
     "valid": true
   },
@@ -65148,6 +65956,10 @@
     "valid": true
   },
   {
+    "text": "பயிற்சி விவரங்களைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பயிற்சி, மதிப்பெண் மற்றும் தகவமைப்புத் தேர்வுகள், முயற்சிகள் மற்றும் வினாப் புள்ளிவிவரங்கள்.",
     "valid": true
   },
@@ -65160,7 +65972,39 @@
     "valid": true
   },
   {
+    "text": "பயிற்சித் தேதிகளுக்குள் உள்ள திங்கட்கிழமையைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பயிற்சிப் பணி",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி அல்லது தொழில்பயிற்சி இடத்தை அமைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி சேர்",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி தொடங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி நிறுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணி முடிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -65185,6 +66029,18 @@
   },
   {
     "text": "பயிற்சிப் பணிகள், வாராந்திர பதிவேட்டு உள்ளீடுகள், நிறுவன மதிப்பாய்வுகள் மற்றும் AI பதிவேட்டு சுருக்கங்களைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணியை நிறுத்து",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணியைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "பயிற்சிப் பணியைத் திருத்து",
     "valid": true
   },
   {
@@ -66740,6 +67596,10 @@
     "valid": true
   },
   {
+    "text": "மணிநேரம்",
+    "valid": true
+  },
+  {
     "text": "மண்டபம்",
     "valid": true
   },
@@ -66784,6 +67644,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வு நிலை",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வு மற்றும் வெளியீடு",
     "valid": true
   },
@@ -66813,6 +67677,10 @@
   },
   {
     "text": "மதிப்பாய்வைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பாய்வைச் சேமி",
     "valid": true
   },
   {
@@ -66916,6 +67784,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் {index}",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் {max}-இல் {score}",
     "valid": true
   },
@@ -66937,6 +67809,10 @@
   },
   {
     "text": "மதிப்பெண் அறிக்கைப் பட்டியலுக்குத் திரும்புக",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் அலகுகள் (விருப்பம்)",
     "valid": true
   },
   {
@@ -67340,6 +68216,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் எதைப் புதுப்பிக்க வேண்டும் என்பதை அறியக் கருத்தை எழுதவும்.",
+    "valid": true
+  },
+  {
     "text": "மாணவர் சேர்க்கை",
     "valid": true
   },
@@ -67365,6 +68245,10 @@
   },
   {
     "text": "மாதத்திற்கான AI வரவுகள்",
+    "valid": true
+  },
+  {
+    "text": "மாதாந்திர உதவித்தொகை (விருப்பம்)",
     "valid": true
   },
   {
@@ -67481,6 +68365,10 @@
   },
   {
     "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை — மீண்டும் முயற்சிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை — மீண்டும் முயலவும்",
     "valid": true
   },
   {
@@ -67872,6 +68760,14 @@
     "valid": true
   },
   {
+    "text": "முடித்த பணிகளை உள்ளிடவும் (2000 எழுத்துக்கள் வரை)",
+    "valid": true
+  },
+  {
+    "text": "முடித்த பணிகள்",
+    "valid": true
+  },
+  {
     "text": "முடிந்த காரணத்தை மறை",
     "valid": true
   },
@@ -68081,6 +68977,10 @@
   },
   {
     "text": "முடிவுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "முடிவுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்கக் கூடாது",
     "valid": true
   },
   {
@@ -68637,6 +69537,10 @@
   },
   {
     "text": "மேற்பார்வையாளர் கருத்து",
+    "valid": true
+  },
+  {
+    "text": "மேற்பார்வையாளர் மின்னஞ்சல்",
     "valid": true
   },
   {
@@ -69520,6 +70424,10 @@
     "valid": true
   },
   {
+    "text": "வரைவாகச் சேமி",
+    "valid": true
+  },
+  {
     "text": "வரைவு",
     "valid": true
   },
@@ -70308,6 +71216,10 @@
     "valid": true
   },
   {
+    "text": "வாரத்தைத் திருப்பியனுப்பு",
+    "valid": true
+  },
+  {
     "text": "வாரத்தைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -70316,7 +71228,31 @@
     "valid": true
   },
   {
+    "text": "வாரம் எழுது",
+    "valid": true
+  },
+  {
+    "text": "வாரம் ஒப்புக்கொள்ளப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாரம் சமர்ப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாரம் சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாரம் திருப்பியனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வாரம் தொடங்கும் தேதி",
+    "valid": true
+  },
+  {
+    "text": "வாரம் தொடங்கும் தேதி (திங்கள்)",
     "valid": true
   },
   {
