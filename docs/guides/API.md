@@ -105,4 +105,5 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M64 | Events & clubs | [m64.md](api/campus-life/m64.md) |
 | M65 | Sports & athletics | [m65.md](api/campus-life/m65.md) |
 | M66 | Trips & consent | [m66.md](api/campus-life/m66.md) |
+| M67 | Placement & careers | [m67.md](api/campus-life/m67.md) |
 | M85 | Emergency & safety | [m85.md](api/campus-life/m85.md) |

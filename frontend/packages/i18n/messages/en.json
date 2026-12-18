@@ -26731,6 +26731,334 @@
     "message": "Decide job matches",
     "description": "Permission description: Review AI job matches before learners see them."
   },
+  "m67.nav.title": {
+    "message": "Placement & careers",
+    "description": "Navigation and page title for the M67 Placement & careers module."
+  },
+  "m67.nav.summary": {
+    "message": "Browse placement drives, applications, career guidance and AI advice.",
+    "description": "One-line summary on the home tile for Placement & careers."
+  },
+  "m67.page.intro": {
+    "message": "View placement drives, applications, offers, career guidance sessions and AI-assisted advice.",
+    "description": "Introductory subtitle on the Placement & careers page."
+  },
+  "m67.page.offline": {
+    "message": "Connect to see placement data",
+    "description": "Offline status notice on Placement & careers (L1 module)."
+  },
+  "m67.tab.drives": {
+    "message": "Drives",
+    "description": "Tab label for recruiters and placement drives."
+  },
+  "m67.tab.applications": {
+    "message": "Applications",
+    "description": "Tab label for placement applications and offers."
+  },
+  "m67.tab.guidance": {
+    "message": "Guidance",
+    "description": "Tab label for career guidance sessions."
+  },
+  "m67.tab.aiAdvice": {
+    "message": "AI advice",
+    "description": "Tab label for AI résumé reviews and job matches."
+  },
+  "m67.common.none": {
+    "message": "—",
+    "description": "Em-dash placeholder when an optional placement field is empty or null."
+  },
+  "m67.common.unknownDrive": {
+    "message": "Placement drive",
+    "description": "Fallback label when a placement drive title is not loaded."
+  },
+  "m67.common.unknownRecruiter": {
+    "message": "Recruiter",
+    "description": "Fallback label when a recruiter name is not loaded."
+  },
+  "m67.common.unknownProgramme": {
+    "message": "Programme",
+    "description": "Fallback label when an eligible programme name is not loaded."
+  },
+  "m67.filter.status": {
+    "message": "Status",
+    "description": "Label for the status filter dropdown in Drives and Applications."
+  },
+  "m67.filter.allStatuses": {
+    "message": "All statuses",
+    "description": "Default option in the status filter dropdown."
+  },
+  "m67.filter.recruiter": {
+    "message": "Recruiter",
+    "description": "Label for the recruiter filter dropdown in Drives."
+  },
+  "m67.filter.allRecruiters": {
+    "message": "All recruiters",
+    "description": "Default option in the recruiter filter dropdown."
+  },
+  "m67.filter.drive": {
+    "message": "Drive",
+    "description": "Label for the drive filter dropdown in Applications."
+  },
+  "m67.filter.allDrives": {
+    "message": "All drives",
+    "description": "Default option in the drive filter dropdown."
+  },
+  "m67.drive.status.draft": {
+    "message": "Draft",
+    "description": "Placement drive status badge: draft."
+  },
+  "m67.drive.status.open": {
+    "message": "Open",
+    "description": "Placement drive status badge: open."
+  },
+  "m67.drive.status.closed": {
+    "message": "Closed",
+    "description": "Placement drive status badge: closed."
+  },
+  "m67.drive.status.completed": {
+    "message": "Completed",
+    "description": "Placement drive status badge: completed."
+  },
+  "m67.drive.mode.onCampus": {
+    "message": "On campus",
+    "description": "Placement drive mode badge: on_campus."
+  },
+  "m67.drive.mode.virtual": {
+    "message": "Virtual",
+    "description": "Placement drive mode badge: virtual."
+  },
+  "m67.drive.mode.offCampus": {
+    "message": "Off campus",
+    "description": "Placement drive mode badge: off_campus."
+  },
+  "m67.recruiter.section": {
+    "message": "Recruiters",
+    "description": "Section heading for the recruiters list in the Drives tab."
+  },
+  "m67.recruiter.blocked": {
+    "message": "Blocked",
+    "description": "Status badge shown on a blocked recruiter (visible to managers only)."
+  },
+  "m67.recruiter.contact": {
+    "message": "Contact: {name} ({email})",
+    "description": "Recruiter business contact name and email shown inside an opened drive."
+  },
+  "m67.drive.opensCloses": {
+    "message": "Opens {opens} · Closes {closes}",
+    "description": "Opening and closing date-times of a placement drive."
+  },
+  "m67.drive.roles": {
+    "message": "Roles: {roles}",
+    "description": "Comma-separated list of roles offered in a placement drive."
+  },
+  "m67.drive.rounds": {
+    "message": "Rounds: {rounds}",
+    "description": "Ordered list of selection rounds in a placement drive."
+  },
+  "m67.drive.ctcRange": {
+    "message": "CTC: {min} – {max}",
+    "description": "Annual CTC range for a placement drive."
+  },
+  "m67.drive.ctcSingle": {
+    "message": "CTC: {amount}",
+    "description": "Single annual CTC value when only one bound is set."
+  },
+  "m67.drive.ctcNotDisclosed": {
+    "message": "Not disclosed",
+    "description": "Label when a placement drive does not disclose CTC."
+  },
+  "m67.drive.eligibilityProgrammes": {
+    "message": "Programmes: {programmes}",
+    "description": "Eligible programme names for a placement drive."
+  },
+  "m67.drive.eligibilityMinGrade": {
+    "message": "Minimum grade: {value}",
+    "description": "Minimum grade point requirement for a placement drive."
+  },
+  "m67.drive.eligibilityMinGradePercent": {
+    "message": "{percent}%",
+    "description": "Minimum grade point displayed as a percentage of basis points."
+  },
+  "m67.drive.eligibilityYears": {
+    "message": "Graduation years: {years}",
+    "description": "Eligible graduation years for a placement drive."
+  },
+  "m67.drive.showDetails": {
+    "message": "Show details",
+    "description": "Button label to expand a placement drive and show recruiter contact details."
+  },
+  "m67.drive.hideDetails": {
+    "message": "Hide details",
+    "description": "Button label to collapse an expanded placement drive."
+  },
+  "m67.drive.empty": {
+    "message": "No placement drives yet",
+    "description": "Empty state when no placement drives match the current filters."
+  },
+  "m67.application.status.applied": {
+    "message": "Applied",
+    "description": "Placement application status badge: applied."
+  },
+  "m67.application.status.shortlisted": {
+    "message": "Shortlisted",
+    "description": "Placement application status badge: shortlisted."
+  },
+  "m67.application.status.inRounds": {
+    "message": "In rounds",
+    "description": "Placement application status badge: in_rounds."
+  },
+  "m67.application.status.selected": {
+    "message": "Selected",
+    "description": "Placement application status badge: selected."
+  },
+  "m67.application.status.notSelected": {
+    "message": "Not selected",
+    "description": "Placement application status badge: not_selected."
+  },
+  "m67.application.status.withdrawn": {
+    "message": "Withdrawn",
+    "description": "Placement application status badge: withdrawn."
+  },
+  "m67.application.round": {
+    "message": "Round {n} of {total}",
+    "description": "Current selection round progress for a placement application."
+  },
+  "m67.application.showOffers": {
+    "message": "Show offers",
+    "description": "Button label to expand an application and load its offers."
+  },
+  "m67.application.hideOffers": {
+    "message": "Hide offers",
+    "description": "Button label to collapse an application's offers list."
+  },
+  "m67.application.empty": {
+    "message": "No applications yet",
+    "description": "Empty state when there are no placement applications."
+  },
+  "m67.offer.section": {
+    "message": "Offers",
+    "description": "Subheading for the offers list inside an opened application."
+  },
+  "m67.offer.empty": {
+    "message": "No offers yet",
+    "description": "Empty state when an opened application has no offers."
+  },
+  "m67.offer.ctc": {
+    "message": "CTC: {amount}",
+    "description": "Annual CTC amount on a placement offer."
+  },
+  "m67.offer.joining": {
+    "message": "Joining: {date}",
+    "description": "Expected joining date on a placement offer."
+  },
+  "m67.offer.responded": {
+    "message": "Responded: {time}",
+    "description": "Timestamp when the learner responded to a placement offer."
+  },
+  "m67.offer.status.offered": {
+    "message": "Offered",
+    "description": "Placement offer status badge: offered."
+  },
+  "m67.offer.status.accepted": {
+    "message": "Accepted",
+    "description": "Placement offer status badge: accepted."
+  },
+  "m67.offer.status.declined": {
+    "message": "Declined",
+    "description": "Placement offer status badge: declined."
+  },
+  "m67.offer.status.revoked": {
+    "message": "Revoked",
+    "description": "Placement offer status badge: revoked."
+  },
+  "m67.guidance.counsellor": {
+    "message": "Counsellor: {name}",
+    "description": "Counsellor name shown on a career guidance session."
+  },
+  "m67.guidance.nextStep": {
+    "message": "Next step: {step}",
+    "description": "Next step summary shown on a career guidance session."
+  },
+  "m67.guidance.showNotes": {
+    "message": "Show notes",
+    "description": "Disclosure button to reveal sealed career guidance notes."
+  },
+  "m67.guidance.hideNotes": {
+    "message": "Hide notes",
+    "description": "Disclosure button to hide career guidance notes."
+  },
+  "m67.guidance.notesLabel": {
+    "message": "Notes",
+    "description": "Label above revealed career guidance notes."
+  },
+  "m67.guidance.empty": {
+    "message": "No guidance sessions yet",
+    "description": "Empty state when there are no career guidance sessions."
+  },
+  "m67.ai.label": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure label on every résumé review and job match row."
+  },
+  "m67.ai.resumeReviews": {
+    "message": "Résumé reviews",
+    "description": "Section heading for AI résumé reviews in the AI advice tab."
+  },
+  "m67.ai.resumeReviewsEmpty": {
+    "message": "No résumé reviews yet",
+    "description": "Empty state for the Résumé reviews section."
+  },
+  "m67.ai.general": {
+    "message": "General",
+    "description": "Label for a résumé review not tied to a specific placement drive."
+  },
+  "m67.ai.suggestions": {
+    "message": "Suggestions",
+    "description": "Label above the list of résumé suggestions."
+  },
+  "m67.ai.reasons": {
+    "message": "Reasons",
+    "description": "Label above the list of reasons for an AI résumé review or job match."
+  },
+  "m67.ai.jobMatches": {
+    "message": "Job matches",
+    "description": "Section heading for AI job matches in the AI advice tab."
+  },
+  "m67.ai.jobMatchesEmpty": {
+    "message": "No job matches yet",
+    "description": "Empty state for the Job matches section."
+  },
+  "m67.ai.band.strong": {
+    "message": "Strong",
+    "description": "Job match band badge word: strong."
+  },
+  "m67.ai.band.possible": {
+    "message": "Possible",
+    "description": "Job match band badge word: possible."
+  },
+  "m67.ai.band.weak": {
+    "message": "Weak",
+    "description": "Job match band badge word: weak."
+  },
+  "m67.ai.decision.pending": {
+    "message": "Pending",
+    "description": "Job match decision badge: pending."
+  },
+  "m67.ai.decision.shown": {
+    "message": "Shown",
+    "description": "Job match decision badge: shown."
+  },
+  "m67.ai.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "Job match decision badge: dismissed."
+  },
+  "m67.ai.decidedBy": {
+    "message": "Decided by {name} · {time}",
+    "description": "Decider name and decision timestamp for a decided job match."
+  },
+  "m67.ai.notDecided": {
+    "message": "Not decided",
+    "description": "Label when a job match has not yet been decided by a person."
+  },
   "m68.permission.internshipRead": {
     "message": "View internships",
     "description": "Permission description: View internships, logbooks and reviews."
