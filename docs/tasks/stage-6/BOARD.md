@@ -118,6 +118,6 @@
 | NEX-598 | M69 files (mocks + services): passport and visa scans, credit transfer requests with evidence, signed upload / open links (D126, D205; as NEX-580) | B | done | Codex | 596 |
 | NEX-599 | M66 files (mocks + services): paper consent scans, signed upload / open links (D126, D206; as NEX-580) | B | done | Codex | 590 |
 | NEX-600 | M67 files (mocks + services): learner résumé uploads and offer letters, signed upload / open links (D126, D206; as NEX-580) | B | done | Codex | 592 |
-| NEX-601 | M66 paper-scan consent control (upload + record), i18n, guides (D206) | C | draft | — | 599, 591 |
-| NEX-602 | M67 apply with a résumé and offer letter controls, i18n, guides (D206) | C | draft | — | 600, 593 |
+| NEX-601 | M66 paper-scan consent control (upload + record), i18n, guides (D206) | C | planned | → Gemini | 599, 591 |
+| NEX-602 | M67 apply with a résumé and offer letter controls, i18n, guides (D206) | C | planned | → Gemini | 600, 593 |
 | NEX-603 | M69 scan upload / open and credit transfer request controls, i18n, guides (D207) | C | planned | → Gemini | 598, 597 |
