@@ -20,7 +20,7 @@ const READ = { module: "M66", permission: "m66.trips.read" } as const;
 const MANAGE = { module: "M66", permission: "m66.trips.manage" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
 
-function staffedTripIds(viewer: Viewer): Set<string> {
+export function staffedTripIds(viewer: Viewer): Set<string> {
   const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
@@ -41,7 +41,7 @@ function staffedTripIds(viewer: Viewer): Set<string> {
   );
 }
 
-function familyTripIds(viewer: Viewer): Set<string> {
+export function familyTripIds(viewer: Viewer): Set<string> {
   const own = ownLearnerIds(viewer);
   return new Set(
     ofTenant(mockDb.trips, viewer.tenantId)
@@ -50,7 +50,7 @@ function familyTripIds(viewer: Viewer): Set<string> {
   );
 }
 
-function scopedTrip(viewer: Viewer, tripId: string) {
+export function scopedTrip(viewer: Viewer, tripId: string) {
   const staffed = staffedTripIds(viewer);
   const family = familyTripIds(viewer);
   return found(

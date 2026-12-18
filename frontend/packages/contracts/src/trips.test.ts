@@ -218,3 +218,14 @@ describe("trips contracts reject unsafe records", () => {
     expect(schema.safeParse(value).success).toBe(false);
   });
 });
+
+it("validates strict input contracts", async () => {
+  const { TripInputSchema, TripVersionInputSchema, TripAiDraftDecisionInputSchema, TripConsentInputSchema, TripPaymentInputSchema, TripRollCallInputSchema } = await import("./trips");
+  expect(TripInputSchema.safeParse(trip).success).toBe(false);
+  expect(TripVersionInputSchema.safeParse(v1).success).toBe(false);
+  expect(TripAiDraftDecisionInputSchema.safeParse({ decision: "edited" }).success).toBe(false);
+  expect(TripAiDraftDecisionInputSchema.safeParse({ decision: "edited", hazards: [hazard] }).success).toBe(true);
+  expect(TripConsentInputSchema.safeParse(consent).success).toBe(false);
+  expect(TripPaymentInputSchema.safeParse({ tripId: "trip", learnerId: "learner", method: "online", providerReference: null }).success).toBe(false);
+  expect(TripRollCallInputSchema.safeParse({ tripId: "trip", point: "Gate", takenAt: v1.departsAt, marks: [{ learnerId: "learner", status: "present" }], clientId: crypto.randomUUID(), deviceId: null }).success).toBe(false);
+});
