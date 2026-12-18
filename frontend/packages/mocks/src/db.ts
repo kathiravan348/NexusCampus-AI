@@ -46,6 +46,16 @@ import {
 import { GUIDANCE_SESSIONS, JOB_MATCHES, RESUME_REVIEWS } from "./fixtures/placement-2";
 import { INTERNSHIPS, LOGBOOK_ENTRIES } from "./fixtures/internships";
 import { EMPLOYER_REVIEWS, LOGBOOK_SUMMARIES } from "./fixtures/internships-2";
+import {
+  EXCHANGE_AGREEMENTS,
+  INTERNATIONAL_PROFILES,
+  VISA_RECORDS,
+} from "./fixtures/international";
+import {
+  CREDIT_TRANSFERS,
+  EXCHANGE_ENROLMENTS,
+  MOBILITY_CHECKLISTS,
+} from "./fixtures/international-2";
 
 /** A mutable deep copy, so screen tasks' write handlers can change rows without touching the fixtures. */
 function clone<T>(items: readonly T[]): T[] {
@@ -439,6 +449,12 @@ function createDb() {
     logbookEntries: clone(LOGBOOK_ENTRIES),
     employerReviews: clone(EMPLOYER_REVIEWS),
     logbookSummaries: clone(LOGBOOK_SUMMARIES),
+    internationalProfiles: clone(INTERNATIONAL_PROFILES),
+    visaRecords: clone(VISA_RECORDS),
+    exchangeAgreements: clone(EXCHANGE_AGREEMENTS),
+    exchangeEnrolments: clone(EXCHANGE_ENROLMENTS),
+    creditTransfers: clone(CREDIT_TRANSFERS),
+    mobilityChecklists: clone(MOBILITY_CHECKLISTS),
   };
 }
 
