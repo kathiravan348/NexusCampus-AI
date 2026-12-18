@@ -6,9 +6,11 @@ import {
   VisaRecordPatchSchema,
   VisaRecordSchema,
 } from "@nexus/contracts";
-import { ApiFailure, apiError, tenantDate } from "../context";
+import { ApiFailure, apiError } from "../context";
 import { mockDb } from "../db";
-import { activeProfile, create, input, tenantRow, update } from "./m53-writes";
+import { create, input, tenantRow, update } from "./m53-writes";
+import { checkFileIds, fileState, internationalStaffId } from "./m69-file-store";
+import { m69FileHandlers } from "./m69-files";
 import { appendAudit, json, newId, writeRoute } from "./write";
 
 export const MANAGE = "m69.international.manage";
@@ -25,7 +27,6 @@ const states = new WeakMap<
   object,
   {
     rows: Map<string, { row: { id: string }; status: number }>;
-    pending: Map<string, Promise<unknown>>;
   }
 >();
 
@@ -40,12 +41,8 @@ export function writeM69(
     path,
     { module: "M69", permission },
     async ({ viewer, request, url, params }) => {
-      const { tenantId, userId, personId } = viewer;
-      const today = tenantDate(tenantId, new Date());
-      const staff = mockDb.roleProfiles.find(
-        (p) => p.personId === personId && p.kind === "staff" && activeProfile(tenantId, today, p),
-      );
-      if (!staff) throw new ApiFailure("forbidden");
+      const { tenantId, userId } = viewer;
+      const staffId = internationalStaffId(viewer);
       const key = request.headers.get("Idempotency-Key")?.trim();
       if (!key)
         return apiError(422, "invalid_request", [
@@ -55,16 +52,17 @@ export function writeM69(
       const raw: unknown = await request.json().catch(() => undefined);
       let state = states.get(mockDb.internationalProfiles);
       if (!state) {
-        state = { rows: new Map(), pending: new Map() };
+        state = { rows: new Map() };
         states.set(mockDb.internationalProfiles, state);
       }
-      const { rows, pending } = state;
-      const write = (pending.get(tenantId) ?? Promise.resolve()).then(async () => {
+      const { rows } = state;
+      const files = fileState();
+      const write = files.tail.then(async () => {
         const cached = rows.get(replay);
         if (cached) return json(cached.row, cached.status);
         const result = action({
           tenantId,
-          staffId: staff.id,
+          staffId,
           id: params["id"],
           raw,
           now: new Date().toISOString(),
@@ -81,22 +79,15 @@ export function writeM69(
         return json(result.row, result.status);
       });
       const tail = write.catch(() => undefined);
-      pending.set(tenantId, tail);
+      files.tail = tail;
       try {
         return await write;
       } catch (error) {
         if (error instanceof Response) return error;
         throw error;
-      } finally {
-        if (pending.get(tenantId) === tail) pending.delete(tenantId);
       }
     },
   );
-}
-
-function keepFiles(old: string[], next: string[] | undefined, path: string) {
-  if (next?.some((id) => !old.includes(id)))
-    throw apiError(422, "invalid_request", [{ path, message: "Invalid field" }]);
 }
 
 function addProfile(ctx: Context) {
@@ -122,7 +113,14 @@ function addProfile(ctx: Context) {
 function patchProfile(ctx: Context) {
   const old = tenantRow(mockDb.internationalProfiles, ctx.tenantId, ctx.id);
   const body = input(InternationalProfilePatchSchema, ctx.raw);
-  keepFiles(old.passportFileIds, body.passportFileIds, "passportFileIds");
+  checkFileIds(
+    ctx.tenantId,
+    old.learnerId,
+    old.passportFileIds,
+    body.passportFileIds,
+    "passport",
+    "passportFileIds",
+  );
   const row = input(InternationalProfileSchema, { ...old, ...body, updatedAt: ctx.now });
   return update(mockDb.internationalProfiles, old, row, "internationalProfile", Object.keys(body));
 }
@@ -163,7 +161,7 @@ function patchVisa(ctx: Context) {
     !transitions[old.status]?.includes(body.status)
   )
     throw new ApiFailure("conflict");
-  keepFiles(old.fileIds, body.fileIds, "fileIds");
+  checkFileIds(ctx.tenantId, old.learnerId, old.fileIds, body.fileIds, "visa", "fileIds");
   const row = input(VisaRecordSchema, { ...old, ...body, updatedAt: ctx.now });
   return update(mockDb.visaRecords, old, row, "visaRecord", Object.keys(body));
 }
@@ -173,4 +171,5 @@ export const m69WriteHandlers = [
   writeM69("patch", "/international-profiles/:id", MANAGE, patchProfile),
   writeM69("post", "/visa-records", MANAGE, addVisa),
   writeM69("patch", "/visa-records/:id", MANAGE, patchVisa),
+  ...m69FileHandlers,
 ];

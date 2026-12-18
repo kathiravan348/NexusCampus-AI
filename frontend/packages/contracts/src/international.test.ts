@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   CreditTransferDecisionInputSchema,
+  CreditTransferRequestInputSchema,
+  InternationalFileUploadRequestSchema,
+  InternationalFileUploadSchema,
+  InternationalFileSchema,
   InternationalProfileInputSchema,
   InternationalProfilePatchSchema,
   VisaRecordPatchSchema,
@@ -215,4 +219,62 @@ it("validates strict write inputs", () => {
   expect(MobilityChecklistDecisionInputSchema.safeParse({ decision: "pending" }).success).toBe(
     false,
   );
+});
+
+it("validates international file metadata and unique transfer evidence", () => {
+  const upload = {
+    purpose: "passport",
+    learnerId: profile.learnerId,
+    contentType: "application/pdf",
+    sizeBytes: 4,
+    sha256: "a".repeat(64),
+  };
+  expect(InternationalFileUploadRequestSchema.parse(upload)).toEqual(upload);
+  expect(
+    InternationalFileUploadRequestSchema.safeParse({ ...upload, filename: "private.pdf" }).success,
+  ).toBe(false);
+  expect(InternationalFileUploadRequestSchema.safeParse({ ...upload, sizeBytes: 0 }).success).toBe(
+    false,
+  );
+  expect(
+    InternationalFileUploadRequestSchema.safeParse({ ...upload, sha256: "A".repeat(64) }).success,
+  ).toBe(false);
+  const { sha256, ...metadata } = upload;
+  const file = {
+    ...metadata,
+    id: "file-1",
+    tenantId: profile.tenantId,
+    uploadedByStaffProfileId: "staff-1",
+    completedAt: profile.createdAt,
+  };
+  expect(InternationalFileSchema.parse(file)).toEqual(file);
+  expect(InternationalFileSchema.safeParse({ ...file, sha256 }).success).toBe(false);
+  const signed = {
+    fileId: file.id,
+    upload: {
+      url: "https://storage.invalid/upload/token",
+      fields: {},
+      expiresAt: profile.createdAt,
+    },
+  };
+  expect(InternationalFileUploadSchema.parse(signed)).toEqual(signed);
+  const transfer = {
+    learnerId: approved.learnerId,
+    exchangeEnrolmentId: approved.exchangeEnrolmentId,
+    externalInstitution: approved.externalInstitution,
+    externalCourse: approved.externalCourse,
+    externalCredits: approved.externalCredits,
+    mappedCourseId: approved.mappedCourseId,
+    evidenceFileIds: ["file-1", "file-2"],
+  };
+  expect(CreditTransferRequestInputSchema.parse(transfer)).toEqual(transfer);
+  expect(
+    CreditTransferRequestInputSchema.safeParse({
+      ...transfer,
+      evidenceFileIds: ["file-1", "file-1"],
+    }).success,
+  ).toBe(false);
+  expect(
+    CreditTransferRequestInputSchema.safeParse({ ...transfer, evidenceFileIds: [] }).success,
+  ).toBe(false);
 });
