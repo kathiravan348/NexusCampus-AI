@@ -1,5 +1,11 @@
 import type { JobMatch, JobMatchBand, JobMatchDecision, ResumeReview } from "@nexus/contracts";
-import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import {
+  formatDateTime,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import {
   useJobMatches,
   usePlacementApplications,
@@ -7,13 +13,16 @@ import {
   useResumeReviews,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./DrivesTab";
+import { RequestResumeReviewDialog } from "./LearnerActions";
+import { MatchDecision } from "./MatchDecision";
 
 const BAND_TONE: Readonly<Record<JobMatchBand, "success" | "info" | "neutral">> = {
   strong: "success",
@@ -32,8 +41,16 @@ const DECISION_TONE: Readonly<Record<JobMatchDecision, "neutral" | "success" | "
  * Renders résumé reviews (learner's own only) and job matches strictly as the server scopes them.
  * Every row is labelled "AI suggestion — a person decides"; read-only (no decide controls).
  */
-export function AiAdviceTab() {
+export function AiAdviceTab({
+  canSubmit,
+  canDecide,
+}: {
+  readonly canSubmit: boolean;
+  readonly canDecide: boolean;
+}) {
   const t = useText();
+  const online = useOnline();
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const reviews = useResumeReviews();
   const matches = useJobMatches();
   const drives = usePlacementDrives();
@@ -52,8 +69,25 @@ export function AiAdviceTab() {
 
   return (
     <div className="space-y-6">
+      {notice && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t(notice)}
+        </p>
+      )}
       <section className="space-y-3">
-        <h2 className="text-section-title font-semibold">{t("m67.ai.resumeReviews")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-section-title font-semibold">{t("m67.ai.resumeReviews")}</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <RequestResumeReviewDialog
+              applications={applications.data?.items ?? []}
+              driveTitles={driveTitles}
+              onNotice={setNotice}
+            />
+            {canSubmit && !online && (
+              <p className="text-body-sm text-text-secondary">{t("m67.action.offline")}</p>
+            )}
+          </div>
+        </div>
         {!reviews.data ? (
           <TimeQueryState query={reviews} />
         ) : reviews.data.items.length === 0 ? (
@@ -77,7 +111,12 @@ export function AiAdviceTab() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-section-title font-semibold">{t("m67.ai.jobMatches")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-section-title font-semibold">{t("m67.ai.jobMatches")}</h2>
+          {canDecide && !online && (
+            <p className="text-body-sm text-text-secondary">{t("m67.action.offline")}</p>
+          )}
+        </div>
         {!matches.data ? (
           <TimeQueryState query={matches} />
         ) : matches.data.items.length === 0 ? (
@@ -94,6 +133,7 @@ export function AiAdviceTab() {
                     ? staffName(match.decidedByStaffProfileId)
                     : null
                 }
+                onNotice={setNotice}
               />
             ))}
           </ul>
@@ -151,10 +191,12 @@ function JobMatchCard({
   match,
   driveTitle,
   deciderName,
+  onNotice,
 }: {
   readonly match: JobMatch;
   readonly driveTitle: string;
   readonly deciderName: string | null;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -190,6 +232,7 @@ function JobMatchCard({
             })
           : t("m67.ai.notDecided")}
       </p>
+      <MatchDecision match={match} onNotice={onNotice} />
     </li>
   );
 }

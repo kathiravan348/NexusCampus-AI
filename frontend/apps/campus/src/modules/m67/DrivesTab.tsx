@@ -7,18 +7,22 @@ import {
 } from "@nexus/contracts";
 import {
   formatDateTime,
-  formatMoney,
   formatNumber,
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
+  type MessageKey,
 } from "@nexus/i18n";
 import { usePlacementDrives, usePrograms, useRecruiters } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { formatDriveCtc } from "./actionError";
+import { AddDriveDialog, DriveActions } from "./DriveDialogs";
+import { RecruiterActions, RecruiterDialog } from "./RecruiterDialog";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -54,16 +58,24 @@ function ProgramNamesProvider({ children }: { readonly children: ReactNode }) {
  * Renders drives in server order; blocked recruiters carry a "Blocked" badge (managers only);
  * recruiter contact name and email appear only inside an opened drive.
  */
-export function DrivesTab({ canReadPrograms }: { readonly canReadPrograms: boolean }) {
-  const content = <DrivesContent />;
+export function DrivesTab({
+  canReadPrograms,
+  canManage,
+}: {
+  readonly canReadPrograms: boolean;
+  readonly canManage: boolean;
+}) {
+  const content = <DrivesContent canManage={canManage} />;
   return canReadPrograms ? <ProgramNamesProvider>{content}</ProgramNamesProvider> : content;
 }
 
-function DrivesContent() {
+function DrivesContent({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
+  const online = useOnline();
   const [status, setStatus] = useState<PlacementDriveStatus | "">("");
   const [recruiterId, setRecruiterId] = useState("");
   const [openDriveId, setOpenDriveId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const recruiters = useRecruiters();
   const drives = usePlacementDrives({
@@ -95,7 +107,21 @@ function DrivesContent() {
   return (
     <section className="space-y-6">
       <div className="space-y-4">
-        <h2 className="text-section-title font-semibold">{t("m67.tab.drives")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-section-title font-semibold">{t("m67.tab.drives")}</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <RecruiterDialog onNotice={setNotice} />
+            <AddDriveDialog recruiters={recruiterItems} onNotice={setNotice} />
+            {canManage && !online && (
+              <p className="text-body-sm text-text-secondary">{t("m67.action.offline")}</p>
+            )}
+          </div>
+        </div>
+        {notice && (
+          <p role="status" className="text-body-sm text-text-secondary">
+            {t(notice)}
+          </p>
+        )}
         <div className="flex flex-wrap items-end gap-4">
           <div className="min-w-44 max-w-xs flex-1">
             <Select
@@ -135,6 +161,7 @@ function DrivesContent() {
                   recruiter={recruiterById.get(drive.recruiterId)}
                   open={open}
                   onToggle={() => setOpenDriveId(open ? null : drive.id)}
+                  onNotice={setNotice}
                 />
               );
             })}
@@ -148,12 +175,15 @@ function DrivesContent() {
           <ul aria-label={t("m67.recruiter.section")} className="space-y-2">
             {recruiterItems.map((recruiter) => (
               <li key={recruiter.id} className={card}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-text-primary">{recruiter.name}</span>
-                  <span className="text-body-sm text-text-secondary">{recruiter.sector}</span>
-                  {recruiter.status === "blocked" && (
-                    <Badge tone="danger">{t("m67.recruiter.blocked")}</Badge>
-                  )}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-text-primary">{recruiter.name}</span>
+                    <span className="text-body-sm text-text-secondary">{recruiter.sector}</span>
+                    {recruiter.status === "blocked" && (
+                      <Badge tone="danger">{t("m67.recruiter.blocked")}</Badge>
+                    )}
+                  </div>
+                  <RecruiterActions recruiter={recruiter} onNotice={setNotice} />
                 </div>
               </li>
             ))}
@@ -169,18 +199,20 @@ function DriveCard({
   recruiter,
   open,
   onToggle,
+  onNotice,
 }: {
   readonly drive: PlacementDrive;
   readonly recruiter: Recruiter | undefined;
   readonly open: boolean;
   readonly onToggle: () => void;
+  readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const programNames = useContext(ProgramNamesContext);
 
-  const ctcText = formatCtc(drive, safeLocale, t);
+  const ctcText = formatDriveCtc(drive, safeLocale, t);
   const programmes =
     drive.eligibility.programmeIds.length > 0
       ? drive.eligibility.programmeIds
@@ -219,16 +251,19 @@ function DriveCard({
             {recruiter && <span>{recruiter.sector}</span>}
           </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="min-h-11"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          {t(open ? "m67.drive.hideDetails" : "m67.drive.showDetails")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <DriveActions drive={drive} onNotice={onNotice} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="min-h-11"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            {t(open ? "m67.drive.hideDetails" : "m67.drive.showDetails")}
+          </Button>
+        </div>
       </div>
       <div className="space-y-1 text-body-sm text-text-secondary">
         <p>
@@ -258,20 +293,4 @@ function DriveCard({
       )}
     </li>
   );
-}
-
-function formatCtc(drive: PlacementDrive, locale: string, t: ReturnType<typeof useText>): string {
-  if (drive.currency === null || (drive.ctcMin === null && drive.ctcMax === null)) {
-    return t("m67.drive.ctcNotDisclosed");
-  }
-  if (drive.ctcMin !== null && drive.ctcMax !== null) {
-    return t("m67.drive.ctcRange", {
-      min: formatMoney(drive.ctcMin, drive.currency, locale),
-      max: formatMoney(drive.ctcMax, drive.currency, locale),
-    });
-  }
-  const single = drive.ctcMin ?? drive.ctcMax ?? 0;
-  return t("m67.drive.ctcSingle", {
-    amount: formatMoney(single, drive.currency, locale),
-  });
 }

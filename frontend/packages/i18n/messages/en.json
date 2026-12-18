@@ -30843,6 +30843,514 @@
     "message": "Not decided",
     "description": "Label when a job match has not yet been decided by a person."
   },
+  "m67.action.offline": {
+    "message": "Needs a connection",
+    "description": "Status notice when an online-only M67 placement action is disabled offline."
+  },
+  "m67.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "Error message when an M67 write receives a 409 conflict."
+  },
+  "m67.action.forbidden": {
+    "message": "No access",
+    "description": "Error message when an M67 write receives a 403 forbidden response."
+  },
+  "m67.action.notFound": {
+    "message": "Not found",
+    "description": "Error message when an M67 write receives a 404 not found response."
+  },
+  "m67.action.invalid": {
+    "message": "Check the highlighted fields",
+    "description": "Error message when an M67 form fails validation."
+  },
+  "m67.action.failed": {
+    "message": "Could not save — try again",
+    "description": "Generic fallback error message for an M67 write."
+  },
+  "m67.action.saving": {
+    "message": "Saving…",
+    "description": "Busy button label while an M67 write is submitting."
+  },
+  "m67.action.edit": {
+    "message": "Edit",
+    "description": "Button label to edit a recruiter, placement drive or guidance session."
+  },
+  "m67.recruiter.add": {
+    "message": "Add recruiter",
+    "description": "Button label to open the add recruiter dialog."
+  },
+  "m67.recruiter.addTitle": {
+    "message": "Add recruiter",
+    "description": "Dialog title when adding a recruiter."
+  },
+  "m67.recruiter.editTitle": {
+    "message": "Edit recruiter",
+    "description": "Dialog title when editing a recruiter."
+  },
+  "m67.recruiter.added": {
+    "message": "Recruiter added",
+    "description": "Status notice after adding a recruiter (contains no name or contact)."
+  },
+  "m67.recruiter.updated": {
+    "message": "Recruiter updated",
+    "description": "Status notice after updating a recruiter (contains no name or contact)."
+  },
+  "m67.recruiter.block": {
+    "message": "Block",
+    "description": "Button label to block an active recruiter."
+  },
+  "m67.recruiter.blockTitle": {
+    "message": "Block recruiter",
+    "description": "Confirmation dialog title when blocking a recruiter."
+  },
+  "m67.recruiter.blockDescription": {
+    "message": "Blocked recruiters cannot be used for new drives. Existing records stay intact.",
+    "description": "Confirmation dialog description when blocking a recruiter."
+  },
+  "m67.recruiter.blockedNotice": {
+    "message": "Recruiter blocked",
+    "description": "Status notice after blocking a recruiter."
+  },
+  "m67.recruiter.status.active": {
+    "message": "Active",
+    "description": "Recruiter status option: active."
+  },
+  "m67.recruiter.status.blocked": {
+    "message": "Blocked",
+    "description": "Recruiter status option: blocked."
+  },
+  "m67.recruiter.form.name": {
+    "message": "Organisation name",
+    "description": "Form label for recruiter organisation name."
+  },
+  "m67.recruiter.form.nameRequired": {
+    "message": "Enter the organisation name",
+    "description": "Validation error when recruiter name is empty."
+  },
+  "m67.recruiter.form.sector": {
+    "message": "Sector",
+    "description": "Form label for recruiter sector."
+  },
+  "m67.recruiter.form.sectorRequired": {
+    "message": "Enter the sector",
+    "description": "Validation error when recruiter sector is empty."
+  },
+  "m67.recruiter.form.website": {
+    "message": "Website (https://)",
+    "description": "Form label for optional recruiter HTTPS website."
+  },
+  "m67.recruiter.form.websiteInvalid": {
+    "message": "Enter a valid https:// website",
+    "description": "Validation error when recruiter website is not a valid HTTPS URL."
+  },
+  "m67.recruiter.form.contactName": {
+    "message": "Contact name",
+    "description": "Form label for recruiter business contact name."
+  },
+  "m67.recruiter.form.contactNameRequired": {
+    "message": "Enter the contact name",
+    "description": "Validation error when recruiter contact name is empty."
+  },
+  "m67.recruiter.form.contactEmail": {
+    "message": "Contact email",
+    "description": "Form label for recruiter business contact email."
+  },
+  "m67.recruiter.form.contactEmailRequired": {
+    "message": "Enter a valid contact email",
+    "description": "Validation error when recruiter contact email is missing or invalid."
+  },
+  "m67.recruiter.form.status": {
+    "message": "Status",
+    "description": "Form label for recruiter status when editing."
+  },
+  "m67.recruiter.form.save": {
+    "message": "Save recruiter",
+    "description": "Submit button label in the recruiter form."
+  },
+  "m67.drive.add": {
+    "message": "Add drive",
+    "description": "Button label to open the add placement drive dialog."
+  },
+  "m67.drive.addTitle": {
+    "message": "Add placement drive",
+    "description": "Dialog title when adding a placement drive."
+  },
+  "m67.drive.editTitle": {
+    "message": "Edit placement drive",
+    "description": "Dialog title when editing a placement drive."
+  },
+  "m67.drive.added": {
+    "message": "Drive added",
+    "description": "Status notice after creating a placement drive."
+  },
+  "m67.drive.updated": {
+    "message": "Drive updated",
+    "description": "Status notice after updating a placement drive."
+  },
+  "m67.drive.step.open": {
+    "message": "Open drive",
+    "description": "Button label to move a draft placement drive to open."
+  },
+  "m67.drive.step.close": {
+    "message": "Close drive",
+    "description": "Button label to move an open placement drive to closed."
+  },
+  "m67.drive.step.complete": {
+    "message": "Complete drive",
+    "description": "Button label to move a closed placement drive to completed."
+  },
+  "m67.drive.openedNotice": {
+    "message": "Drive opened",
+    "description": "Status notice after opening a placement drive."
+  },
+  "m67.drive.closedNotice": {
+    "message": "Drive closed",
+    "description": "Status notice after closing a placement drive."
+  },
+  "m67.drive.completedNotice": {
+    "message": "Drive completed",
+    "description": "Status notice after completing a placement drive."
+  },
+  "m67.drive.closeTitle": {
+    "message": "Close placement drive",
+    "description": "Confirmation dialog title when closing a placement drive."
+  },
+  "m67.drive.closeDescription": {
+    "message": "Closing this drive stops new applications. You can still record round results and offers.",
+    "description": "Confirmation dialog description when closing a placement drive."
+  },
+  "m67.drive.form.recruiter": {
+    "message": "Recruiter",
+    "description": "Form label for selecting an active recruiter for a new drive."
+  },
+  "m67.drive.form.recruiterRequired": {
+    "message": "Choose an active recruiter",
+    "description": "Validation error when no active recruiter is chosen for a drive."
+  },
+  "m67.drive.form.title": {
+    "message": "Drive title",
+    "description": "Form label for placement drive title."
+  },
+  "m67.drive.form.titleRequired": {
+    "message": "Enter the drive title",
+    "description": "Validation error when drive title is empty."
+  },
+  "m67.drive.form.roles": {
+    "message": "Roles (comma-separated)",
+    "description": "Form label for comma-separated roles in a drive."
+  },
+  "m67.drive.form.rolesRequired": {
+    "message": "Enter at least one role",
+    "description": "Validation error when no roles are entered for a drive."
+  },
+  "m67.drive.form.mode": {
+    "message": "Mode",
+    "description": "Form label for placement drive mode."
+  },
+  "m67.drive.form.opensAt": {
+    "message": "Opens at",
+    "description": "Form label for drive opening date and time."
+  },
+  "m67.drive.form.opensAtRequired": {
+    "message": "Choose when the drive opens",
+    "description": "Validation error when drive opening time is missing."
+  },
+  "m67.drive.form.closesAt": {
+    "message": "Closes at",
+    "description": "Form label for drive closing date and time."
+  },
+  "m67.drive.form.closesAtInvalid": {
+    "message": "Closing time must be after opening time",
+    "description": "Validation error when drive closing time is missing or not after opening time."
+  },
+  "m67.drive.form.rounds": {
+    "message": "Selection rounds (comma-separated)",
+    "description": "Form label for comma-separated selection round names."
+  },
+  "m67.drive.form.roundsInvalid": {
+    "message": "Enter at least one unique round name",
+    "description": "Validation error when selection rounds are empty or duplicated."
+  },
+  "m67.drive.form.ctcMin": {
+    "message": "Minimum annual CTC (minor units)",
+    "description": "Form label for optional minimum annual CTC in integer minor currency units."
+  },
+  "m67.drive.form.ctcMax": {
+    "message": "Maximum annual CTC (minor units)",
+    "description": "Form label for optional maximum annual CTC in integer minor currency units."
+  },
+  "m67.drive.form.ctcInvalid": {
+    "message": "Enter valid non-negative CTC values with minimum not above maximum",
+    "description": "Validation error when CTC values are invalid or minimum exceeds maximum."
+  },
+  "m67.drive.form.currency": {
+    "message": "Currency (3-letter code)",
+    "description": "Form label for 3-letter ISO currency code."
+  },
+  "m67.drive.form.currencyInvalid": {
+    "message": "Enter a 3-letter currency code",
+    "description": "Validation error when currency is not a valid 3-letter code."
+  },
+  "m67.drive.form.ctcPreview": {
+    "message": "Shown as: {amount}",
+    "description": "Live formatted currency preview for minor-unit CTC inputs."
+  },
+  "m67.drive.form.minGrade": {
+    "message": "Minimum grade (%)",
+    "description": "Form label for optional minimum grade percentage eligibility."
+  },
+  "m67.drive.form.graduationYears": {
+    "message": "Graduation years (comma-separated)",
+    "description": "Form label for optional comma-separated graduation years."
+  },
+  "m67.drive.form.save": {
+    "message": "Save drive",
+    "description": "Submit button label in the placement drive form."
+  },
+  "m67.round.shortlist": {
+    "message": "Shortlist",
+    "description": "Button label to shortlist an applied placement application."
+  },
+  "m67.round.advance": {
+    "message": "Advance to next round",
+    "description": "Button label to advance an application to the next selection round."
+  },
+  "m67.round.selected": {
+    "message": "Selected",
+    "description": "Button label to mark an application as selected."
+  },
+  "m67.round.notSelected": {
+    "message": "Not selected",
+    "description": "Button label to open the confirmation to mark an application as not selected."
+  },
+  "m67.round.shortlistedNotice": {
+    "message": "Application shortlisted",
+    "description": "Status notice after shortlisting an application."
+  },
+  "m67.round.advancedNotice": {
+    "message": "Application advanced to next round",
+    "description": "Status notice after advancing an application to the next round."
+  },
+  "m67.round.selectedNotice": {
+    "message": "Application marked as selected",
+    "description": "Status notice after marking an application as selected."
+  },
+  "m67.round.notSelectedNotice": {
+    "message": "Application marked as not selected",
+    "description": "Status notice after marking an application as not selected."
+  },
+  "m67.round.notSelectedTitle": {
+    "message": "Mark as not selected",
+    "description": "Confirmation dialog title when marking an application as not selected."
+  },
+  "m67.round.notSelectedDescription": {
+    "message": "Confirm this outcome. A person decides every selection result — never the AI.",
+    "description": "Confirmation dialog description for not_selected reminding that a person decides (D192 rule 7)."
+  },
+  "m67.round.notSelectedConfirm": {
+    "message": "Confirm not selected",
+    "description": "Confirm button label in the not-selected dialog."
+  },
+  "m67.offer.make": {
+    "message": "Make offer",
+    "description": "Button label to open the make offer dialog on a selected application."
+  },
+  "m67.offer.makeTitle": {
+    "message": "Make placement offer",
+    "description": "Dialog title when creating a placement offer."
+  },
+  "m67.offer.madeNotice": {
+    "message": "Offer created",
+    "description": "Status notice after creating a placement offer (contains no role, CTC or learner name)."
+  },
+  "m67.offer.revoke": {
+    "message": "Revoke",
+    "description": "Button label to revoke an offered placement offer."
+  },
+  "m67.offer.revokeTitle": {
+    "message": "Revoke offer",
+    "description": "Confirmation dialog title when revoking an offer."
+  },
+  "m67.offer.revokeDescription": {
+    "message": "Revoking this offer marks it as withdrawn by the institution. This cannot be undone.",
+    "description": "Confirmation dialog description when revoking an offer."
+  },
+  "m67.offer.revokedNotice": {
+    "message": "Offer revoked",
+    "description": "Status notice after revoking an offer."
+  },
+  "m67.offer.form.role": {
+    "message": "Role",
+    "description": "Form label for offered role."
+  },
+  "m67.offer.form.roleRequired": {
+    "message": "Enter the offered role",
+    "description": "Validation error when offered role is empty."
+  },
+  "m67.offer.form.ctcAnnual": {
+    "message": "Annual CTC (minor units)",
+    "description": "Form label for annual CTC in integer minor currency units."
+  },
+  "m67.offer.form.ctcRequired": {
+    "message": "Enter a non-negative annual CTC",
+    "description": "Validation error when annual CTC is missing or negative."
+  },
+  "m67.offer.form.joiningOn": {
+    "message": "Joining date",
+    "description": "Form label for optional joining date on a placement offer."
+  },
+  "m67.offer.form.joiningInvalid": {
+    "message": "Enter a valid joining date",
+    "description": "Validation error when joining date is invalid."
+  },
+  "m67.offer.form.save": {
+    "message": "Save offer",
+    "description": "Submit button label in the make offer form."
+  },
+  "m67.guidance.add": {
+    "message": "Add session",
+    "description": "Button label to open the add guidance session dialog."
+  },
+  "m67.guidance.addTitle": {
+    "message": "Add guidance session",
+    "description": "Dialog title when adding a career guidance session."
+  },
+  "m67.guidance.editTitle": {
+    "message": "Edit guidance session",
+    "description": "Dialog title when editing notes and next step of an own guidance session."
+  },
+  "m67.guidance.addedNotice": {
+    "message": "Guidance session added",
+    "description": "Status notice after adding a guidance session (contains no learner name or notes)."
+  },
+  "m67.guidance.updatedNotice": {
+    "message": "Guidance session updated",
+    "description": "Status notice after updating a guidance session (contains no learner name or notes)."
+  },
+  "m67.guidance.form.learner": {
+    "message": "Learner",
+    "description": "Form label for selecting a learner for a guidance session."
+  },
+  "m67.guidance.form.learnerRequired": {
+    "message": "Choose a learner",
+    "description": "Validation error when no learner is selected for a guidance session."
+  },
+  "m67.guidance.form.at": {
+    "message": "Session date and time",
+    "description": "Form label for guidance session date and time."
+  },
+  "m67.guidance.form.atRequired": {
+    "message": "Choose the session date and time",
+    "description": "Validation error when guidance session date and time is missing."
+  },
+  "m67.guidance.form.topic": {
+    "message": "Topic",
+    "description": "Form label for guidance session topic."
+  },
+  "m67.guidance.form.topicRequired": {
+    "message": "Enter the session topic",
+    "description": "Validation error when guidance session topic is empty."
+  },
+  "m67.guidance.form.notes": {
+    "message": "Notes",
+    "description": "Form label for optional sealed guidance session notes."
+  },
+  "m67.guidance.form.nextStep": {
+    "message": "Next step",
+    "description": "Form label for optional guidance session next step."
+  },
+  "m67.guidance.form.save": {
+    "message": "Save session",
+    "description": "Submit button label in the guidance session form."
+  },
+  "m67.ai.showToLearner": {
+    "message": "Show to learner",
+    "description": "Button label for staff to approve showing a pending AI job match to the learner."
+  },
+  "m67.ai.dismiss": {
+    "message": "Dismiss",
+    "description": "Button label for staff to dismiss a pending AI job match."
+  },
+  "m67.ai.matchShownNotice": {
+    "message": "Job match shown to learner",
+    "description": "Status notice after showing an AI job match to the learner."
+  },
+  "m67.ai.matchDismissedNotice": {
+    "message": "Job match dismissed",
+    "description": "Status notice after dismissing an AI job match."
+  },
+  "m67.application.withdraw": {
+    "message": "Withdraw",
+    "description": "Button label for a learner to withdraw their own application."
+  },
+  "m67.application.withdrawTitle": {
+    "message": "Withdraw application",
+    "description": "Confirmation dialog title when withdrawing a placement application."
+  },
+  "m67.application.withdrawDescription": {
+    "message": "Withdrawing this application removes it from active rounds.",
+    "description": "Confirmation dialog description when withdrawing a placement application."
+  },
+  "m67.application.withdrawnNotice": {
+    "message": "Application withdrawn",
+    "description": "Status notice after a learner withdraws their application."
+  },
+  "m67.offer.accept": {
+    "message": "Accept",
+    "description": "Button label for a learner to accept an offered placement offer."
+  },
+  "m67.offer.decline": {
+    "message": "Decline",
+    "description": "Button label for a learner to decline an offered placement offer."
+  },
+  "m67.offer.acceptTitle": {
+    "message": "Accept offer",
+    "description": "Confirmation dialog title when accepting an offer."
+  },
+  "m67.offer.acceptDescription": {
+    "message": "Confirm that you want to accept this placement offer.",
+    "description": "Confirmation dialog description when accepting an offer."
+  },
+  "m67.offer.declineTitle": {
+    "message": "Decline offer",
+    "description": "Confirmation dialog title when declining an offer."
+  },
+  "m67.offer.declineDescription": {
+    "message": "Confirm that you want to decline this placement offer.",
+    "description": "Confirmation dialog description when declining an offer."
+  },
+  "m67.offer.acceptedNotice": {
+    "message": "Offer accepted",
+    "description": "Status notice after a learner accepts an offer."
+  },
+  "m67.offer.declinedNotice": {
+    "message": "Offer declined",
+    "description": "Status notice after a learner declines an offer."
+  },
+  "m67.ai.requestResumeReview": {
+    "message": "Ask for a résumé review",
+    "description": "Button label for a learner to request an AI résumé review."
+  },
+  "m67.ai.requestResumeReviewTitle": {
+    "message": "Ask for a résumé review",
+    "description": "Dialog title when requesting an AI résumé review."
+  },
+  "m67.ai.requestResumeReviewDescription": {
+    "message": "AI résumé advice is for you only and never shown to recruiters.",
+    "description": "Dialog description explaining that AI résumé reviews are private to the learner."
+  },
+  "m67.ai.form.application": {
+    "message": "Application (optional)",
+    "description": "Form label to optionally link a résumé review request to one of the learner's own applications."
+  },
+  "m67.ai.resumeReviewRequestedNotice": {
+    "message": "Résumé review requested",
+    "description": "Status notice after requesting a résumé review."
+  },
+  "m67.ai.resumeReviewLimit": {
+    "message": "Daily limit reached — try tomorrow",
+    "description": "Error message when a learner exceeds the daily résumé review limit (409)."
+  },
   "m68.permission.internshipRead": {
     "message": "View internships",
     "description": "Permission description: View internships, logbooks and reviews."
