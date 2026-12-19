@@ -1,0 +1,1 @@
+"""Hostel and boarding."""
