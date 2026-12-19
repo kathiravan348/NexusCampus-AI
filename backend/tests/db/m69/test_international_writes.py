@@ -1,7 +1,9 @@
 """M69 staff decisions and transitions."""
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import IntegrityError
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
@@ -34,6 +36,11 @@ def test_transitions(client: TestClient, kc: FakeKeycloak, international_db: Eng
     path = API + f"visa-records/{visa['id']}"
     assert client.patch(path, json={"status": "granted"}, headers=key()).status_code == 409
     assert client.patch(path, json={"status": "applied"}, headers=key()).status_code == 200
+    response = client.patch(path, json={"conditions": "Updated private note"}, headers=key())
+    assert response.status_code == 200, response.text
+    assert response.json()["conditions"] == "Updated private note"
+    with international_db.begin() as conn:
+        assert conn.scalar(text("SELECT conditions FROM visa_records")) != "Updated private note"
     assert client.patch(path, json={"status": "granted"}, headers=key()).status_code == 422
     granted = {"status": "granted", "issuedOn": "2026-01-01", "expiresOn": "2027-01-01"}
     assert client.patch(path, json=granted, headers=key()).status_code == 200
@@ -46,6 +53,24 @@ def test_transitions(client: TestClient, kc: FakeKeycloak, international_db: Eng
     post(client, "exchange-enrolments", {**nomination, "direction": "outbound"}, 409)
     row = post(client, "exchange-enrolments", nomination, 201)
     post(client, "exchange-enrolments", nomination, 409)
+    with pytest.raises(IntegrityError), international_db.begin() as conn:
+        conn.execute(
+            text("""
+                INSERT INTO exchange_enrolments
+                SELECT 'duplicate', tenant_id, agreement_id, learner_id, direction, term,
+                    status, created_at, updated_at
+                FROM exchange_enrolments WHERE id = :id
+            """),
+            {"id": row["id"]},
+        )
+    for change in (
+        "direction = 'both'",
+        "term = ' '",
+        "status = 'unknown'",
+        "updated_at = created_at - interval '1 day'",
+    ):
+        with pytest.raises(IntegrityError), international_db.begin() as conn:
+            conn.execute(text(f"UPDATE exchange_enrolments SET {change}"))  # noqa: S608
     post(client, f"exchange-enrolments/{row['id']}/status", {"status": "completed"}, 409)
     post(client, f"exchange-enrolments/{row['id']}/status", {"status": "accepted"}, 200)
 
@@ -66,6 +91,18 @@ def test_checklist_decision(client: TestClient, kc: FakeKeycloak, international_
         )
     rows = client.get(API + "mobility-checklists?decision=pending").json()["items"]
     assert rows[0]["aiGenerated"] is True
+    for change in (
+        "destination_country = 'invalid'",
+        "items = '{}'::jsonb",
+        "items = '[]'::jsonb",
+        "reasons = ARRAY[]::text[]",
+        "reasons = ARRAY[' ']",
+        "decision = 'unknown'",
+        "decision = 'accepted'",
+        "decided_at = now()",
+    ):
+        with pytest.raises(IntegrityError), international_db.begin() as conn:
+            conn.execute(text(f"UPDATE mobility_checklists SET {change}"))  # noqa: S608
     result = post(client, "mobility-checklists/m69-checklist/decide", {"decision": "accepted"}, 200)
     assert result["decidedByStaffProfileId"]
     assert result["decidedAt"]

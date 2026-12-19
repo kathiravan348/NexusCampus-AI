@@ -142,10 +142,10 @@
 | NEX-633 | Build: DB + API (reads, writes, files) for M67 recruiters, drives, applications, offers, guidance, résumé reviews and job matches (AI, a person decides) — migration `0112` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 630 |
 | NEX-636 | Build: DB + API (reads, writes) for M68 internships, logbook weeks (L2), hours, employer reviews (mentor entry only, D204), logbook summaries (AI) — migration `0113` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 633 |
 <<<<<<< HEAD
-| NEX-638 | Build: DB + API (reads, writes, files) for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3; D209: one task per module) | D | in-progress | Codex | 636 |
+| NEX-638 | Build: DB + API (reads, writes, files) for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3; D209: one task per module) | D | ready-for-review | Codex | 636 |
 | NEX-641 | Build: DB + API (reads, writes) for M70 alumni (contact with consent), events, funds, campaigns, donations (provider reference only), donor segments and appeal drafts (AI) — migration `0115` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 638, 604 |
 =======
-| NEX-638 | Build: DB + API (reads, writes, files) for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3; D209: one task per module) | D | in-progress | Codex | 636 |
+| NEX-638 | Build: DB + API (reads, writes, files) for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3; D209: one task per module) | D | ready-for-review | Codex | 636 |
 | NEX-641 | Build: DB + API (reads, writes) for M70 alumni (contact with consent), events, funds, campaigns, donations (provider reference only), donor segments and appeal drafts (AI) — migration `0115` (D208 rules 2, 3; D209: one task per module) | D | planned | → Codex | 638, 604 |
 >>>>>>> main
 | NEX-643 | Stage 6 demo seed (part 1): seed plumbing (`stage6` in the fixture export, `seed/stage6.py`) + M60, M85, M61, M62, M56, M54, M55, M52 rows — runs beside NEX-624 onwards (D209) | D | done | Gemini | 622 |

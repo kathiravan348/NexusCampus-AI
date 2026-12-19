@@ -46,7 +46,18 @@ def test_reads(client: TestClient, kc: FakeKeycloak, international_db: Engine) -
         assert response.json()["total"] == total
     assert client.get(API + f"international-profiles/{profile['id']}").json() == profile
     assert client.get(API + "visa-records").json()["items"][0]["conditions"] == "Private note"
-    assert client.get(API + "visa-records?status=unknown").status_code == 400
+    for path, field in (
+        ("international-profiles?sponsor=unknown", "sponsor"),
+        ("visa-records?status=unknown", "status"),
+        ("exchange-agreements?direction=unknown", "direction"),
+        ("exchange-enrolments?status=unknown", "status"),
+        ("credit-transfers?status=unknown", "status"),
+        ("mobility-checklists?decision=unknown", "decision"),
+    ):
+        response = client.get(API + path)
+        assert response.status_code == 400, response.text
+        assert f'"path":"{field}"' in response.text
+        assert '"message":"Invalid filter value"' in response.text
     for path in (
         "international-profiles/unknown",
         "visa-records?learnerId=unknown",
@@ -130,6 +141,30 @@ def test_reads(client: TestClient, kc: FakeKeycloak, international_db: Engine) -
         } <= audited
         conn.execute(text("UPDATE entitlements SET enabled = false WHERE tenant_id = 'ten-nb' AND module_id = 'M69'"))
     assert client.get(API + "international-profiles").status_code == 403
+
+
+def test_read_order(client: TestClient, kc: FakeKeycloak, international_db: Engine) -> None:
+    manager(client, kc)
+    with international_db.begin() as conn:
+        learner = tenant_ids(conn, TENANT_A)["learner"]
+    post(client, "international-profiles", profile_input(learner), 201)
+    planned = post(client, "visa-records", visa_input(learner), 201)
+    granted = post(
+        client,
+        "visa-records",
+        {**visa_input(learner), "status": "granted", "issuedOn": "2026-01-01", "expiresOn": "2027-01-01"},
+        201,
+    )
+    assert [row["id"] for row in client.get(API + "visa-records").json()["items"]] == [
+        granted["id"],
+        planned["id"],
+    ]
+    older = post(client, "exchange-agreements", agreement_input(), 201)
+    newer = post(client, "exchange-agreements", {**agreement_input(), "startsOn": "2027-01-01"}, 201)
+    assert [row["id"] for row in client.get(API + "exchange-agreements?status=draft").json()["items"]] == [
+        newer["id"],
+        older["id"],
+    ]
 
 
 def test_grants(test_db: DbUrls, international_db: Engine) -> None:

@@ -12,6 +12,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m13.models import Learner
 from nexus.modules.m15.models import Subject
 from nexus.modules.m47.service import conflict, not_found
+from nexus.modules.m54.service import values
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import WriteInput, _parse
 from nexus.modules.m69 import files, service
@@ -104,7 +105,12 @@ async def visa(writer: Writer, body: VisaIn | VisaPatch, cipher: FieldCipher, ro
             {"planned": ("applied",), "applied": ("granted", "refused"), "granted": ("expired",)},
         )
         await files.check_ids(writer, row.learner_id, row.file_ids, body.file_ids, "visa", "fileIds")
-        old = await service.visa_out(row, cipher)
+        # A replacement can be validated without opening the previous sealed note.
+        old = (
+            VisaOut.model_validate({**values(row, VisaOut, "conditions"), "conditions": data["conditions"]})
+            if "conditions" in data
+            else await service.visa_out(row, cipher)
+        )
         merged = old.model_dump(
             mode="json", by_alias=True, exclude={"id", "tenant_id", "created_at", "updated_at", "file_ids"}
         )

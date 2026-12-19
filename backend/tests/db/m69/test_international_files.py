@@ -14,7 +14,7 @@ from nexus.core.storage import FakeStore
 from nexus.modules.m69 import files
 from tests.db.auth_fixtures import sign_in
 from tests.db.m52 import key, manager, post
-from tests.db.m60 import API, TEACHER, TENANT_A, grant_role_permission, revoke_role_permission, tenant_ids
+from tests.db.m60 import API, TEACHER, TENANT_A, TENANT_B, grant_role_permission, revoke_role_permission, tenant_ids
 from tests.db.m64 import activities_db as activities_db
 from tests.db.m69 import international_db as international_db
 from tests.db.m69 import profile_input
@@ -52,9 +52,33 @@ def test_evidence(
     post(client, path + "/complete", {}, 422)
     store.put(TENANT_A, upload["upload"]["fields"]["key"], "application/pdf", content)
     post(client, path + "/complete", {}, 200)
+    assert post(client, path + "/complete", {}, 200)["id"] == upload["fileId"]
+    for change in (
+        "purpose = 'unknown'",
+        "content_type = 'text/plain'",
+        "size_bytes = 0",
+        "sha256 = 'invalid'",
+    ):
+        with pytest.raises(IntegrityError), international_db.begin() as conn:
+            conn.execute(text(f"UPDATE international_files SET {change}"))  # noqa: S608
     response = client.get(API + path + "/file")
     assert response.status_code == 200, response.text
     assert response.headers["Cache-Control"] == "no-store"
+    assert client.get(API + "international-files/unknown/file").status_code == 404
+    with international_db.begin() as conn:
+        other_learner = tenant_ids(conn, TENANT_B)["learner"]
+        conn.execute(
+            text("""
+                INSERT INTO international_files
+                SELECT 'm69-other-file', CAST(:tenant AS varchar), purpose, :learner, content_type, size_bytes,
+                    sha256, object_key, (SELECT id FROM role_profiles WHERE tenant_id = CAST(:tenant AS varchar)
+                        AND kind = 'staff' LIMIT 1), uploaded_by_user_id, expires_at, completed_at, created_at
+                FROM international_files WHERE id = :id
+            """),
+            {"tenant": TENANT_B, "learner": other_learner, "id": upload["fileId"]},
+        )
+    assert client.get(API + "international-files/m69-other-file/file").status_code == 404
+    post(client, "international-files/m69-other-file/complete", {}, 404)
     transfer = {
         "learnerId": learner,
         "exchangeEnrolmentId": None,
@@ -64,6 +88,8 @@ def test_evidence(
         "mappedCourseId": None,
         "evidenceFileIds": [upload["fileId"]],
     }
+    post(client, "credit-transfers", {**transfer, "exchangeEnrolmentId": "unknown"}, 404)
+    post(client, "credit-transfers", {**transfer, "evidenceFileIds": ["m69-other-file"]}, 422)
     headers = key()
     response = client.post(API + "credit-transfers", json=transfer, headers=headers)
     assert response.status_code == 201, response.text
