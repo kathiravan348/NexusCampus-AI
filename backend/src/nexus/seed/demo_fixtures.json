@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "tenants": [
     {
       "id": "ten-ls",
@@ -45470,6 +45470,5707 @@
         ],
         "createdAt": "2026-01-15T09:00:00Z",
         "updatedAt": "2026-08-20T10:30:00Z"
+      }
+    ]
+  },
+  "stage6": {
+    "visitorPasses": [
+      {
+        "visitorPhone": "+919800000101",
+        "organisation": null,
+        "hostStaffProfileId": "rp-ls-arjun-staff",
+        "expectedFrom": "2026-12-14T03:30:00Z",
+        "expectedTo": "2026-12-14T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": "V-014",
+        "checkedInAt": "2026-12-14T04:05:00Z",
+        "checkedOutAt": "2026-12-14T06:40:00Z",
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-12-14T02:00:00Z",
+        "updatedAt": "2026-12-14T07:00:00Z",
+        "id": "vp-ls-guardian-visit",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "visitorName": "Meera Pillai",
+        "kind": "guardian_visit",
+        "purpose": "Settling-in meeting with the key worker",
+        "status": "checked_out"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": "City Fire Services",
+        "hostStaffProfileId": "rp-ls-arjun-staff",
+        "expectedFrom": "2026-12-21T03:30:00Z",
+        "expectedTo": "2026-12-21T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-12-21T02:00:00Z",
+        "updatedAt": "2026-12-21T02:00:00Z",
+        "id": "vp-ls-pre-registered",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "visitorName": "Ravi Nair",
+        "kind": "official",
+        "purpose": "Fire safety inspection",
+        "status": "pre_registered"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": "Northside Heating",
+        "hostStaffProfileId": "rp-rv-tom-staff",
+        "expectedFrom": "2026-12-15T03:30:00Z",
+        "expectedTo": "2026-12-15T11:30:00Z",
+        "idDocumentKind": "driving_licence",
+        "idDocumentLast4": "7Q21",
+        "photoFileId": null,
+        "badgeNumber": "C-102",
+        "checkedInAt": "2026-12-15T04:05:00Z",
+        "checkedOutAt": "2026-12-15T06:40:00Z",
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T07:00:00Z",
+        "id": "vp-rv-contractor",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "visitorName": "Sam Carter",
+        "kind": "contractor",
+        "purpose": "Boiler service",
+        "status": "checked_out"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-rv-helen-staff",
+        "expectedFrom": "2026-12-16T03:30:00Z",
+        "expectedTo": "2026-12-16T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": "Not on the learner's authorised pickup list.",
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-12-16T02:00:00Z",
+        "updatedAt": "2026-12-16T07:00:00Z",
+        "id": "vp-rv-denied",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "visitorName": "Alex Morgan",
+        "kind": "other",
+        "purpose": "Asked to collect a learner",
+        "status": "denied"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-rv-tom-staff",
+        "expectedFrom": "2026-12-22T03:30:00Z",
+        "expectedTo": "2026-12-22T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-22T02:00:00Z",
+        "updatedAt": "2026-12-22T02:00:00Z",
+        "id": "vp-rv-pre-registered",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "visitorName": "Grace Lee",
+        "kind": "guest",
+        "purpose": "Careers talk for Year 10",
+        "status": "pre_registered"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-nb-robert-staff",
+        "expectedFrom": "2026-12-15T03:30:00Z",
+        "expectedTo": "2026-12-15T11:30:00Z",
+        "idDocumentKind": "passport",
+        "idDocumentLast4": "K482",
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": "2026-12-15T04:05:00Z",
+        "checkedOutAt": "2026-12-15T06:40:00Z",
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T07:00:00Z",
+        "id": "vp-nb-interviewee",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "visitorName": "Daniel Okafor",
+        "kind": "interviewee",
+        "purpose": "Interview for lab technician",
+        "status": "checked_out"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": "Regional Accreditation Board",
+        "hostStaffProfileId": "rp-nb-robert-staff",
+        "expectedFrom": "2026-12-17T03:30:00Z",
+        "expectedTo": "2026-12-17T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": "O-007",
+        "checkedInAt": "2026-12-17T04:05:00Z",
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-17T02:00:00Z",
+        "updatedAt": "2026-12-17T07:00:00Z",
+        "id": "vp-nb-official-inside",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "visitorName": "Rekha Menon",
+        "kind": "official",
+        "purpose": "Accreditation site visit",
+        "status": "checked_in"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-nb-robert-staff",
+        "expectedFrom": "2026-12-23T03:30:00Z",
+        "expectedTo": "2026-12-23T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-23T02:00:00Z",
+        "updatedAt": "2026-12-23T02:00:00Z",
+        "id": "vp-nb-pre-registered",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "visitorName": "Hannah Brooks",
+        "kind": "guest",
+        "purpose": "Guest lecture on climate data",
+        "status": "pre_registered"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": "Chennai Print House",
+        "hostStaffProfileId": "rp-ax-karthik-staff",
+        "expectedFrom": "2026-12-16T03:30:00Z",
+        "expectedTo": "2026-12-16T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": "2026-12-16T04:05:00Z",
+        "checkedOutAt": "2026-12-16T06:40:00Z",
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-12-16T02:00:00Z",
+        "updatedAt": "2026-12-16T07:00:00Z",
+        "id": "vp-ax-delivery",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "visitorName": "Kumar Selvam",
+        "kind": "delivery",
+        "purpose": "Printed test booklets",
+        "status": "checked_out"
+      },
+      {
+        "visitorPhone": "+919800000202",
+        "organisation": null,
+        "hostStaffProfileId": "rp-ax-karthik-staff",
+        "expectedFrom": "2026-12-21T03:30:00Z",
+        "expectedTo": "2026-12-21T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-12-21T02:00:00Z",
+        "updatedAt": "2026-12-21T02:00:00Z",
+        "id": "vp-ax-pre-registered",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "visitorName": "Lakshmi Iyer",
+        "kind": "guardian_visit",
+        "purpose": "Progress meeting",
+        "status": "pre_registered"
+      },
+      {
+        "visitorPhone": "+6580000303",
+        "organisation": null,
+        "hostStaffProfileId": "rp-hm-weiling-staff",
+        "expectedFrom": "2026-12-12T03:30:00Z",
+        "expectedTo": "2026-12-12T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": "2026-12-12T04:05:00Z",
+        "checkedOutAt": "2026-12-12T06:40:00Z",
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-12T02:00:00Z",
+        "updatedAt": "2026-12-12T07:00:00Z",
+        "id": "vp-hm-guest",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "visitorName": "Tan Mei Hua",
+        "kind": "guest",
+        "purpose": "Piano masterclass",
+        "status": "checked_out"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-hm-weiling-staff",
+        "expectedFrom": "2026-12-18T03:30:00Z",
+        "expectedTo": "2026-12-18T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-18T02:00:00Z",
+        "updatedAt": "2026-12-18T02:00:00Z",
+        "id": "vp-hm-cancelled",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "visitorName": "Lim Jun Hao",
+        "kind": "contractor",
+        "purpose": "Piano tuning",
+        "status": "cancelled"
+      },
+      {
+        "visitorPhone": null,
+        "organisation": null,
+        "hostStaffProfileId": "rp-hm-weiling-staff",
+        "expectedFrom": "2026-12-22T03:30:00Z",
+        "expectedTo": "2026-12-22T11:30:00Z",
+        "idDocumentKind": null,
+        "idDocumentLast4": null,
+        "photoFileId": null,
+        "badgeNumber": null,
+        "checkedInAt": null,
+        "checkedOutAt": null,
+        "deniedReason": null,
+        "createdByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-22T02:00:00Z",
+        "updatedAt": "2026-12-22T02:00:00Z",
+        "id": "vp-hm-pre-registered",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "visitorName": "Nur Aisyah",
+        "kind": "guest",
+        "purpose": "Examiner briefing",
+        "status": "pre_registered"
+      }
+    ],
+    "gateLogEntries": [
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-ls-guardian-visit",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0001-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-ls-main",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "gateId": "gate-ls-main",
+        "id": "gl-ls-guardian-in",
+        "at": "2026-12-14T04:05:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-ls-guardian-visit",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0002-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-ls-main",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "gateId": "gate-ls-main",
+        "id": "gl-ls-guardian-out",
+        "at": "2026-12-14T06:40:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "learner",
+        "subjectRefId": "rp-ls-rohan-learner",
+        "vehiclePlate": null,
+        "method": "card",
+        "correctsEntryId": null,
+        "clientId": "6a0e0003-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-ls-main",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "gateId": "gate-ls-main",
+        "id": "gl-ls-learner-out",
+        "at": "2026-12-15T07:10:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-rv-contractor",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0004-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-rv-north",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "gateId": "gate-rv-north",
+        "id": "gl-rv-contractor-in",
+        "at": "2026-12-15T04:05:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-rv-contractor",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0005-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-rv-north",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "gateId": "gate-rv-north",
+        "id": "gl-rv-contractor-out",
+        "at": "2026-12-15T06:40:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "learner",
+        "subjectRefId": "rp-rv-mia-learner",
+        "vehiclePlate": null,
+        "method": "card",
+        "correctsEntryId": null,
+        "clientId": "6a0e0006-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-rv-north",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "gateId": "gate-rv-north",
+        "id": "gl-rv-learner-out",
+        "at": "2026-12-16T09:20:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "vehicle",
+        "subjectRefId": null,
+        "vehiclePlate": "RV12 KTE",
+        "method": "manual",
+        "correctsEntryId": null,
+        "clientId": "6a0e0007-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "gateId": "gate-rv-north",
+        "id": "gl-rv-vehicle-in",
+        "at": "2026-12-16T02:50:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-nb-interviewee",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0008-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-nb-main",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "gateId": "gate-nb-main",
+        "id": "gl-nb-interviewee-in",
+        "at": "2026-12-15T04:05:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-nb-official-inside",
+        "vehiclePlate": null,
+        "method": "manual",
+        "correctsEntryId": null,
+        "clientId": "6a0e0009-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "gateId": "gate-nb-main",
+        "id": "gl-nb-interviewee-out-wrong",
+        "at": "2026-12-15T05:40:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-nb-interviewee",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": "gl-nb-interviewee-out-wrong",
+        "clientId": "6a0e0010-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-nb-main",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "gateId": "gate-nb-main",
+        "id": "gl-nb-interviewee-out-fixed",
+        "at": "2026-12-15T06:40:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-nb-official-inside",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0011-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-nb-main",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "gateId": "gate-nb-main",
+        "id": "gl-nb-official-in",
+        "at": "2026-12-17T04:05:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-ax-delivery",
+        "vehiclePlate": null,
+        "method": "qr",
+        "correctsEntryId": null,
+        "clientId": "6a0e0012-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-ax-main",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "gateId": "gate-ax-main",
+        "id": "gl-ax-delivery-in",
+        "at": "2026-12-16T04:05:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-ax-delivery",
+        "vehiclePlate": null,
+        "method": "qr",
+        "correctsEntryId": null,
+        "clientId": "6a0e0013-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-ax-main",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "gateId": "gate-ax-main",
+        "id": "gl-ax-delivery-out",
+        "at": "2026-12-16T06:40:00Z"
+      },
+      {
+        "direction": "in",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-hm-guest",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0014-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-hm-main",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "gateId": "gate-hm-main",
+        "id": "gl-hm-guest-in",
+        "at": "2026-12-12T04:05:00Z"
+      },
+      {
+        "direction": "out",
+        "subjectKind": "visitor",
+        "subjectRefId": "vp-hm-guest",
+        "vehiclePlate": null,
+        "method": "badge",
+        "correctsEntryId": null,
+        "clientId": "6a0e0015-5b1c-4d2e-8f3a-0c1d2e3f4a5b",
+        "deviceId": "dev-gate-hm-main",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "gateId": "gate-hm-main",
+        "id": "gl-hm-guest-out",
+        "at": "2026-12-12T06:40:00Z"
+      }
+    ],
+    "gateRestrictions": [
+      {
+        "id": "gr-ls-pickup-blocked",
+        "tenantId": "ten-ls",
+        "kind": "pickup_blocked",
+        "subjectName": "Vikram Rao",
+        "learnerId": "lrn-ls-rohan",
+        "note": "Court order on file; call the head of centre.",
+        "activeFrom": "2026-09-01",
+        "activeTo": null,
+        "createdByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-09-01T04:00:00Z"
+      },
+      {
+        "id": "gr-rv-custody-limit",
+        "tenantId": "ten-rv",
+        "kind": "custody_limit",
+        "subjectName": "Chris Walker",
+        "learnerId": "lrn-rv-mia",
+        "note": "Weekday pickups only; check the custody schedule.",
+        "activeFrom": "2026-10-01",
+        "activeTo": "2027-07-31",
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-10-01T04:00:00Z"
+      },
+      {
+        "id": "gr-nb-deny-entry",
+        "tenantId": "ten-nb",
+        "kind": "deny_entry",
+        "subjectName": "Former contractor (J. Doyle)",
+        "learnerId": null,
+        "note": "Access withdrawn by facilities.",
+        "activeFrom": "2026-11-10",
+        "activeTo": null,
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-11-10T04:00:00Z"
+      },
+      {
+        "id": "gr-nb-deny-entry-ended",
+        "tenantId": "ten-nb",
+        "kind": "deny_entry",
+        "subjectName": "Sales visitor (M. Grant)",
+        "learnerId": null,
+        "note": "Repeated unannounced visits.",
+        "activeFrom": "2026-03-01",
+        "activeTo": "2026-06-30",
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-03-01T04:00:00Z"
+      }
+    ],
+    "emergencyEvents": [
+      {
+        "startedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-11-12T04:30:00Z",
+        "updatedAt": "2026-11-12T05:00:00Z",
+        "id": "em-ls-fire-drill",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "kind": "fire",
+        "mode": "drill",
+        "title": "Term fire drill",
+        "status": "ended",
+        "startedAt": "2026-11-12T04:30:00Z",
+        "endedAt": "2026-11-12T05:00:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-11-18T10:00:00Z",
+        "updatedAt": "2026-11-18T10:40:00Z",
+        "id": "em-rv-lockdown-drill",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "kind": "lockdown",
+        "mode": "drill",
+        "title": "North campus lockdown drill",
+        "status": "ended",
+        "startedAt": "2026-11-18T10:00:00Z",
+        "endedAt": "2026-11-18T10:40:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-12-03T09:15:00Z",
+        "updatedAt": "2026-12-03T13:30:00Z",
+        "id": "em-rv-storm",
+        "tenantId": "ten-rv",
+        "campusId": null,
+        "kind": "weather",
+        "mode": "real",
+        "title": "Storm warning: early closure",
+        "status": "ended",
+        "startedAt": "2026-12-03T09:15:00Z",
+        "endedAt": "2026-12-03T13:30:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-11-25T15:00:00Z",
+        "updatedAt": "2026-11-25T15:30:00Z",
+        "id": "em-nb-evacuation-drill",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "kind": "evacuation",
+        "mode": "drill",
+        "title": "Library evacuation drill",
+        "status": "ended",
+        "startedAt": "2026-11-25T15:00:00Z",
+        "endedAt": "2026-11-25T15:30:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-17T05:00:00Z",
+        "updatedAt": "2026-12-17T05:00:00Z",
+        "id": "em-nb-shelter-drill-active",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "kind": "shelter",
+        "mode": "drill",
+        "title": "Shelter-in-place drill",
+        "status": "active",
+        "startedAt": "2026-12-17T05:00:00Z",
+        "endedAt": null
+      },
+      {
+        "startedByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-11-20T05:30:00Z",
+        "updatedAt": "2026-11-20T06:00:00Z",
+        "id": "em-ax-shelter-drill",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "kind": "shelter",
+        "mode": "drill",
+        "title": "Shelter drill (cyclone season)",
+        "status": "ended",
+        "startedAt": "2026-11-20T05:30:00Z",
+        "endedAt": "2026-11-20T06:00:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-02T02:00:00Z",
+        "updatedAt": "2026-12-02T02:25:00Z",
+        "id": "em-hm-fire-drill",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "kind": "fire",
+        "mode": "drill",
+        "title": "Fire drill, all blocks",
+        "status": "ended",
+        "startedAt": "2026-12-02T02:00:00Z",
+        "endedAt": "2026-12-02T02:25:00Z"
+      },
+      {
+        "startedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-10T03:00:00Z",
+        "updatedAt": "2026-12-10T03:02:00Z",
+        "id": "em-hm-cancelled-drill",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "kind": "evacuation",
+        "mode": "drill",
+        "title": "Evacuation drill (rain)",
+        "status": "cancelled",
+        "startedAt": "2026-12-10T03:00:00Z",
+        "endedAt": "2026-12-10T03:02:00Z"
+      }
+    ],
+    "emergencyBroadcasts": [
+      {
+        "aiDraftId": null,
+        "sentByStaffProfileId": "rp-ls-arjun-staff",
+        "delivered": 14,
+        "failed": 0,
+        "id": "eb-ls-fire-drill",
+        "tenantId": "ten-ls",
+        "eventId": "em-ls-fire-drill",
+        "channels": [
+          "push"
+        ],
+        "audiences": [
+          "staff",
+          "guardians"
+        ],
+        "message": "Fire drill this morning at the nursery. All children are safe. No action needed.",
+        "sentAt": "2026-11-12T05:02:00Z",
+        "queued": 14
+      },
+      {
+        "aiDraftId": null,
+        "sentByStaffProfileId": "rp-rv-helen-staff",
+        "delivered": 118,
+        "failed": 2,
+        "id": "eb-rv-lockdown-drill",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-lockdown-drill",
+        "channels": [
+          "push",
+          "panel"
+        ],
+        "audiences": [
+          "staff",
+          "learners"
+        ],
+        "message": "The drill is over. Thank you, everyone. Classes continue as normal.",
+        "sentAt": "2026-11-18T10:41:00Z",
+        "queued": 120
+      },
+      {
+        "aiDraftId": "ead-rv-storm-accepted",
+        "sentByStaffProfileId": "rp-rv-helen-staff",
+        "delivered": 251,
+        "failed": 6,
+        "id": "eb-rv-storm",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "channels": [
+          "push",
+          "sms",
+          "email"
+        ],
+        "audiences": [
+          "staff",
+          "guardians"
+        ],
+        "message": "Storm warning: school closes at 13:00 today. Please collect your child from the main hall. Buses run early.",
+        "sentAt": "2026-12-03T09:40:00Z",
+        "queued": 260
+      },
+      {
+        "aiDraftId": null,
+        "sentByStaffProfileId": "rp-nb-robert-staff",
+        "delivered": 85,
+        "failed": 0,
+        "id": "eb-nb-evacuation-drill",
+        "tenantId": "ten-nb",
+        "eventId": "em-nb-evacuation-drill",
+        "channels": [
+          "push",
+          "email"
+        ],
+        "audiences": [
+          "staff",
+          "learners",
+          "visitors"
+        ],
+        "message": "The drill is over. Thank you, everyone. Classes continue as normal.",
+        "sentAt": "2026-11-25T15:31:00Z",
+        "queued": 85
+      },
+      {
+        "aiDraftId": null,
+        "sentByStaffProfileId": "rp-ax-karthik-staff",
+        "delivered": 60,
+        "failed": 1,
+        "id": "eb-ax-shelter-drill",
+        "tenantId": "ten-ax",
+        "eventId": "em-ax-shelter-drill",
+        "channels": [
+          "sms",
+          "panel"
+        ],
+        "audiences": [
+          "staff",
+          "learners"
+        ],
+        "message": "தங்குமிடப் பயிற்சி முடிந்தது. வகுப்புகள் வழக்கம் போல் தொடரும்.",
+        "sentAt": "2026-11-20T06:01:00Z",
+        "queued": 64
+      },
+      {
+        "aiDraftId": null,
+        "sentByStaffProfileId": "rp-hm-weiling-staff",
+        "delivered": 40,
+        "failed": 0,
+        "id": "eb-hm-fire-drill",
+        "tenantId": "ten-hm",
+        "eventId": "em-hm-fire-drill",
+        "channels": [
+          "push"
+        ],
+        "audiences": [
+          "staff"
+        ],
+        "message": "The drill is over. Thank you, everyone. Classes continue as normal.",
+        "sentAt": "2026-12-02T02:26:00Z",
+        "queued": 40
+      }
+    ],
+    "musterEntries": [
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0001-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "eventId": "em-ls-fire-drill",
+        "status": "safe",
+        "personKind": "learner",
+        "personRefId": "rp-ls-kavya-learner",
+        "id": "mu-ls-kavya-safe",
+        "at": "2026-11-12T04:36:00Z"
+      },
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0002-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "eventId": "em-ls-fire-drill",
+        "status": "safe",
+        "id": "mu-ls-staff-safe",
+        "personKind": "staff",
+        "personRefId": "rp-ls-arjun-staff",
+        "at": "2026-11-12T04:37:00Z"
+      },
+      {
+        "assemblyPoint": null,
+        "clientId": "7b1f0003-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-lockdown-drill",
+        "status": "safe",
+        "personKind": "learner",
+        "personRefId": "rp-rv-leo-learner",
+        "id": "mu-rv-drill-leo-safe",
+        "at": "2026-11-18T10:12:00Z"
+      },
+      {
+        "assemblyPoint": null,
+        "clientId": "7b1f0004-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-lockdown-drill",
+        "status": "safe",
+        "id": "mu-rv-drill-staff-safe",
+        "personKind": "staff",
+        "personRefId": "rp-rv-tom-staff",
+        "at": "2026-11-18T10:13:00Z"
+      },
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0005-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "eventId": "em-nb-evacuation-drill",
+        "status": "safe",
+        "personKind": "learner",
+        "personRefId": "rp-nb-jordan-learner",
+        "id": "mu-nb-jordan-safe",
+        "at": "2026-11-25T15:09:00Z"
+      },
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0006-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "tenantId": "ten-nb",
+        "eventId": "em-nb-evacuation-drill",
+        "status": "safe",
+        "id": "mu-nb-staff-safe",
+        "personKind": "staff",
+        "personRefId": "rp-nb-robert-staff",
+        "at": "2026-11-25T15:10:00Z"
+      },
+      {
+        "assemblyPoint": "மண்டபம்",
+        "clientId": "7b1f0007-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-ax",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "tenantId": "ten-ax",
+        "eventId": "em-ax-shelter-drill",
+        "status": "safe",
+        "personKind": "learner",
+        "personRefId": "rp-ax-vijay-learner",
+        "id": "mu-ax-vijay-safe",
+        "at": "2026-11-20T05:40:00Z"
+      },
+      {
+        "assemblyPoint": "மண்டபம்",
+        "clientId": "7b1f0008-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "tenantId": "ten-ax",
+        "eventId": "em-ax-shelter-drill",
+        "status": "safe",
+        "id": "mu-ax-staff-safe",
+        "personKind": "staff",
+        "personRefId": "rp-ax-karthik-staff",
+        "at": "2026-11-20T05:41:00Z"
+      },
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0009-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-hm",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "tenantId": "ten-hm",
+        "eventId": "em-hm-fire-drill",
+        "status": "safe",
+        "personKind": "learner",
+        "personRefId": "rp-hm-ethan-learner",
+        "id": "mu-hm-ethan-safe",
+        "at": "2026-12-02T02:08:00Z"
+      },
+      {
+        "assemblyPoint": "Assembly point A",
+        "clientId": "7b1f0010-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "tenantId": "ten-hm",
+        "eventId": "em-hm-fire-drill",
+        "status": "safe",
+        "id": "mu-hm-staff-safe",
+        "personKind": "staff",
+        "personRefId": "rp-hm-weiling-staff",
+        "at": "2026-12-02T02:09:00Z"
+      },
+      {
+        "assemblyPoint": "Main hall",
+        "clientId": "7b1f0011-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "mu-rv-mia-missing",
+        "tenantId": "ten-rv",
+        "personKind": "learner",
+        "personRefId": "rp-rv-mia-learner",
+        "eventId": "em-rv-storm",
+        "status": "missing",
+        "at": "2026-12-03T09:50:00Z"
+      },
+      {
+        "assemblyPoint": "Main hall",
+        "clientId": "7b1f0012-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "mu-rv-mia-safe",
+        "tenantId": "ten-rv",
+        "personKind": "learner",
+        "personRefId": "rp-rv-mia-learner",
+        "eventId": "em-rv-storm",
+        "status": "safe",
+        "at": "2026-12-03T10:05:00Z"
+      },
+      {
+        "assemblyPoint": "Main hall",
+        "clientId": "7b1f0013-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "mu-rv-oliver-injured",
+        "tenantId": "ten-rv",
+        "personKind": "learner",
+        "personRefId": "rp-rv-oliver-learner",
+        "eventId": "em-rv-storm",
+        "status": "injured",
+        "at": "2026-12-03T09:52:00Z"
+      },
+      {
+        "assemblyPoint": "Main hall",
+        "clientId": "7b1f0014-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "mu-rv-staff-safe",
+        "tenantId": "ten-rv",
+        "personKind": "staff",
+        "personRefId": "rp-rv-helen-staff",
+        "eventId": "em-rv-storm",
+        "status": "safe",
+        "at": "2026-12-03T09:48:00Z"
+      },
+      {
+        "assemblyPoint": null,
+        "clientId": "7b1f0015-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "id": "mu-nb-active-visitor-safe",
+        "tenantId": "ten-nb",
+        "personKind": "visitor",
+        "personRefId": "vp-nb-official-inside",
+        "eventId": "em-nb-shelter-drill-active",
+        "status": "safe",
+        "at": "2026-12-17T05:06:00Z"
+      },
+      {
+        "assemblyPoint": null,
+        "clientId": "7b1f0016-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "id": "mu-nb-active-sofia-off-site",
+        "tenantId": "ten-nb",
+        "personKind": "learner",
+        "personRefId": "rp-nb-sofia-learner",
+        "eventId": "em-nb-shelter-drill-active",
+        "status": "off_site",
+        "at": "2026-12-17T05:07:00Z"
+      }
+    ],
+    "reunifications": [
+      {
+        "clientId": "7b1f0101-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "id": "ru-ls-rohan-guardian",
+        "tenantId": "ten-ls",
+        "eventId": "em-ls-fire-drill",
+        "learnerId": "lrn-ls-rohan",
+        "collectorKind": "guardian",
+        "collectorRefId": "per-ls-sunita",
+        "verification": "known_to_staff",
+        "releasedAt": "2026-11-12T05:20:00Z"
+      },
+      {
+        "clientId": "7b1f0102-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "id": "ru-ls-ishaan-staff",
+        "tenantId": "ten-ls",
+        "eventId": "em-ls-fire-drill",
+        "learnerId": "lrn-ls-ishaan",
+        "collectorKind": "staff",
+        "collectorRefId": null,
+        "verification": "known_to_staff",
+        "releasedAt": "2026-11-12T05:05:00Z"
+      },
+      {
+        "clientId": "7b1f0103-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "ru-rv-oliver-guardian",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "learnerId": "lrn-rv-oliver",
+        "collectorKind": "guardian",
+        "collectorRefId": "per-rv-grace",
+        "verification": "photo_id",
+        "releasedAt": "2026-12-03T11:10:00Z"
+      },
+      {
+        "clientId": "7b1f0104-6c2d-4e3f-9a4b-1d2e3f4a5b6c",
+        "deviceId": "dev-muster-ten-rv",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "id": "ru-rv-mia-authorised",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "learnerId": "lrn-rv-mia",
+        "collectorKind": "authorised_person",
+        "collectorRefId": "pku-riverside",
+        "verification": "password",
+        "releasedAt": "2026-12-03T11:25:00Z"
+      }
+    ],
+    "crisisLogEntries": [
+      {
+        "id": "cl-rv-storm-decision",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "decision",
+        "text": "Close both campuses at 13:00; outdoor lessons stop now.",
+        "at": "2026-12-03T09:25:00Z",
+        "authorStaffProfileId": "rp-rv-helen-staff"
+      },
+      {
+        "id": "cl-rv-storm-action",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "action",
+        "text": "Headcount started in the main hall; buses asked to arrive early.",
+        "at": "2026-12-03T09:45:00Z",
+        "authorStaffProfileId": "rp-rv-helen-staff"
+      },
+      {
+        "id": "cl-rv-storm-update",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "update",
+        "text": "All learners and staff accounted for in the main hall.",
+        "at": "2026-12-03T10:10:00Z",
+        "authorStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "id": "cl-rv-storm-stand-down",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "decision",
+        "text": "All learners collected or on buses. Event closed.",
+        "at": "2026-12-03T13:30:00Z",
+        "authorStaffProfileId": "rp-rv-helen-staff"
+      }
+    ],
+    "emergencyAiDrafts": [
+      {
+        "aiGenerated": true,
+        "decidedByStaffProfileId": "rp-ls-arjun-staff",
+        "id": "ead-ls-checklist",
+        "tenantId": "ten-ls",
+        "eventId": null,
+        "kind": "drill_checklist",
+        "text": "1. Brief key workers.\n2. Check cot evacuation sheets.\n3. Sound alarm.\n4. Count at the assembly point.\n5. Record the time to clear.",
+        "reasons": [
+          "Children under two need cot evacuation sheets",
+          "Last drill took over four minutes"
+        ],
+        "decision": "accepted",
+        "createdAt": "2026-11-10T06:00:00Z",
+        "decidedAt": "2026-11-10T08:30:00Z"
+      },
+      {
+        "aiGenerated": true,
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "id": "ead-rv-storm-accepted",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "broadcast_message",
+        "text": "Storm warning: school closes at 13:00 today. Please collect your child from the main hall. Buses run early.",
+        "reasons": [
+          "Weather service warning for this afternoon",
+          "Guardians need the collection point"
+        ],
+        "decision": "accepted",
+        "createdAt": "2026-12-03T09:20:00Z",
+        "decidedAt": "2026-12-03T09:35:00Z"
+      },
+      {
+        "aiGenerated": true,
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "id": "ead-rv-storm-rejected",
+        "tenantId": "ten-rv",
+        "eventId": "em-rv-storm",
+        "kind": "broadcast_message",
+        "text": "School is closed today due to the storm.",
+        "reasons": [
+          "Weather service warning for this afternoon"
+        ],
+        "decision": "rejected",
+        "createdAt": "2026-12-03T09:18:00Z",
+        "decidedAt": "2026-12-03T09:22:00Z"
+      },
+      {
+        "aiGenerated": true,
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "id": "ead-nb-active-edited",
+        "tenantId": "ten-nb",
+        "eventId": "em-nb-shelter-drill-active",
+        "kind": "broadcast_message",
+        "text": "Shelter-in-place drill in progress. Stay in your room until the all-clear.",
+        "reasons": [
+          "Drill started on the main campus",
+          "Visitors on site need the same instruction"
+        ],
+        "decision": "edited",
+        "createdAt": "2026-12-17T05:01:00Z",
+        "decidedAt": "2026-12-17T05:03:00Z"
+      },
+      {
+        "aiGenerated": true,
+        "decidedByStaffProfileId": null,
+        "id": "ead-ax-pending",
+        "tenantId": "ten-ax",
+        "eventId": null,
+        "kind": "broadcast_message",
+        "text": "பயிற்சி அறிவிப்பு: நாளை காலை 11 மணிக்கு வெளியேற்றப் பயிற்சி நடைபெறும்.",
+        "reasons": [
+          "Next drill is due this month"
+        ],
+        "decision": "pending",
+        "createdAt": "2026-12-15T04:00:00Z",
+        "decidedAt": null
+      }
+    ],
+    "clinicVisits": [
+      {
+        "patientKind": "learner",
+        "patientRefId": "rp-ls-kavya-learner",
+        "leftAt": "2026-11-24T05:40:00Z",
+        "assessment": "Mild rash, no swelling; snack had no egg. Watched for 30 minutes.",
+        "outcome": "rested",
+        "guardianNotifiedAt": null,
+        "seenByStaffProfileId": "rp-ls-arjun-staff",
+        "clientId": "8c2a0001-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": "dev-clinic-ten-ls",
+        "createdAt": "2026-11-24T05:10:00Z",
+        "updatedAt": "2026-11-24T05:40:00Z",
+        "id": "cv-ls-kavya-rash",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "arrivedAt": "2026-11-24T05:10:00Z",
+        "complaint": "Itchy rash on the arm after snack time"
+      },
+      {
+        "patientKind": "learner",
+        "patientRefId": "rp-rv-oliver-learner",
+        "leftAt": "2026-12-03T10:45:00Z",
+        "assessment": "Graze cleaned and dressed.",
+        "outcome": "sent_home",
+        "guardianNotifiedAt": "2026-12-03T10:20:00Z",
+        "seenByStaffProfileId": "rp-rv-helen-staff",
+        "clientId": "8c2a0002-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": "dev-clinic-ten-rv",
+        "createdAt": "2026-12-03T10:00:00Z",
+        "updatedAt": "2026-12-03T10:45:00Z",
+        "id": "cv-rv-oliver-storm",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "arrivedAt": "2026-12-03T10:00:00Z",
+        "complaint": "Grazed knee during the storm evacuation"
+      },
+      {
+        "patientKind": "staff",
+        "patientRefId": "rp-rv-tom-staff",
+        "leftAt": "2026-12-08T12:50:00Z",
+        "assessment": null,
+        "outcome": "returned_to_class",
+        "guardianNotifiedAt": null,
+        "seenByStaffProfileId": "rp-rv-helen-staff",
+        "clientId": "8c2a0003-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": null,
+        "createdAt": "2026-12-08T12:30:00Z",
+        "updatedAt": "2026-12-08T12:50:00Z",
+        "id": "cv-rv-staff-headache",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-south",
+        "arrivedAt": "2026-12-08T12:30:00Z",
+        "complaint": "Headache"
+      },
+      {
+        "patientKind": "learner",
+        "patientRefId": "rp-nb-sofia-learner",
+        "leftAt": null,
+        "assessment": null,
+        "outcome": null,
+        "guardianNotifiedAt": null,
+        "seenByStaffProfileId": "rp-nb-robert-staff",
+        "clientId": "8c2a0004-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": null,
+        "createdAt": "2026-12-17T04:20:00Z",
+        "updatedAt": "2026-12-17T04:20:00Z",
+        "id": "cv-nb-sofia-open",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "arrivedAt": "2026-12-17T04:20:00Z",
+        "complaint": "Feeling dizzy before the lecture"
+      },
+      {
+        "patientKind": "learner",
+        "patientRefId": "rp-ax-vijay-learner",
+        "leftAt": "2026-11-27T07:30:00Z",
+        "assessment": "Temperature 38.4 °C. Referred to the family doctor.",
+        "outcome": "referred",
+        "guardianNotifiedAt": null,
+        "seenByStaffProfileId": "rp-ax-karthik-staff",
+        "clientId": "8c2a0005-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": "dev-clinic-ten-ax",
+        "createdAt": "2026-11-27T06:00:00Z",
+        "updatedAt": "2026-11-27T07:30:00Z",
+        "id": "cv-ax-vijay-fever",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "arrivedAt": "2026-11-27T06:00:00Z",
+        "complaint": "காய்ச்சல்"
+      },
+      {
+        "patientKind": "learner",
+        "patientRefId": "rp-hm-ethan-learner",
+        "leftAt": "2026-12-09T09:30:00Z",
+        "assessment": "Possible sprain; X-ray advised.",
+        "outcome": "hospital",
+        "guardianNotifiedAt": "2026-12-09T08:25:00Z",
+        "seenByStaffProfileId": "rp-hm-weiling-staff",
+        "clientId": "8c2a0006-7d3e-4f4a-8b5c-2e3f4a5b6c7d",
+        "deviceId": null,
+        "createdAt": "2026-12-09T08:15:00Z",
+        "updatedAt": "2026-12-09T09:30:00Z",
+        "id": "cv-hm-ethan-sprain",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "arrivedAt": "2026-12-09T08:15:00Z",
+        "complaint": "Ankle pain after a fall in PE"
+      }
+    ],
+    "allergies": [
+      {
+        "reaction": "Hives",
+        "emergencyPlanFileId": null,
+        "verifiedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-09-01T04:00:00Z",
+        "updatedAt": "2026-09-01T04:00:00Z",
+        "id": "al-ls-kavya-egg",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-kavya",
+        "allergen": "Egg",
+        "allergenTags": [
+          "eggs"
+        ],
+        "severity": "moderate"
+      },
+      {
+        "reaction": "Swelling and breathing difficulty",
+        "emergencyPlanFileId": "file-rv-leo-allergy-plan",
+        "verifiedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-09-01T04:00:00Z",
+        "updatedAt": "2026-09-01T04:00:00Z",
+        "id": "al-rv-leo-peanut",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-leo",
+        "allergen": "Peanut and tree nuts",
+        "allergenTags": [
+          "peanuts",
+          "tree_nuts"
+        ],
+        "severity": "anaphylaxis"
+      },
+      {
+        "reaction": null,
+        "emergencyPlanFileId": null,
+        "verifiedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-09-01T04:00:00Z",
+        "updatedAt": "2026-09-01T04:00:00Z",
+        "id": "al-nb-jordan-latex",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-jordan",
+        "allergen": "Latex",
+        "allergenTags": [],
+        "severity": "mild"
+      },
+      {
+        "reaction": null,
+        "emergencyPlanFileId": null,
+        "verifiedByStaffProfileId": null,
+        "createdAt": "2026-09-01T04:00:00Z",
+        "updatedAt": "2026-09-01T04:00:00Z",
+        "id": "al-hm-chloe-sesame",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-chloe",
+        "allergen": "Sesame",
+        "allergenTags": [
+          "sesame"
+        ],
+        "severity": "severe"
+      }
+    ],
+    "immunisations": [
+      {
+        "id": "im-ls-kavya-clinic",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-kavya",
+        "vaccine": "MMR",
+        "doseNumber": 1,
+        "givenOn": "2026-10-14",
+        "source": "clinic",
+        "evidenceFileId": null,
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-10-14T06:00:00Z"
+      },
+      {
+        "id": "im-ls-rohan-guardian-record",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-rohan",
+        "vaccine": "DTaP",
+        "doseNumber": 3,
+        "givenOn": "2026-06-02",
+        "source": "guardian_record",
+        "evidenceFileId": "file-im-ls-rohan-guardian-record",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-06-02T06:00:00Z"
+      },
+      {
+        "id": "im-hm-ethan-outside",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-ethan",
+        "vaccine": "HPV",
+        "doseNumber": 1,
+        "givenOn": "2026-08-20",
+        "source": "outside_provider",
+        "evidenceFileId": "file-im-hm-ethan-outside",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-08-20T06:00:00Z"
+      }
+    ],
+    "medicationOrders": [
+      {
+        "endsOn": null,
+        "consentFileId": "file-rv-mia-inhaler-consent",
+        "storedAt": "Learner carries; spare in the health centre",
+        "createdByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-09-02T04:00:00Z",
+        "updatedAt": "2026-09-02T04:00:00Z",
+        "id": "mo-rv-mia-inhaler",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-mia",
+        "name": "Reliever inhaler",
+        "dose": "2 puffs",
+        "route": "inhaled",
+        "schedule": "as_needed",
+        "instructions": "When wheezing or short of breath; tell the guardian after use.",
+        "startsOn": "2026-09-02"
+      },
+      {
+        "endsOn": "2026-11-20",
+        "consentFileId": null,
+        "storedAt": "Health centre cabinet",
+        "createdByStaffProfileId": "rp-ax-karthik-staff",
+        "createdAt": "2026-11-16T04:00:00Z",
+        "updatedAt": "2026-11-16T04:00:00Z",
+        "id": "mo-ax-divya-daily-ended",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-divya",
+        "name": "Antibiotic course",
+        "dose": "5 ml",
+        "route": "oral",
+        "schedule": "daily",
+        "instructions": "Once a day at lunch for five days.",
+        "startsOn": "2026-11-16"
+      },
+      {
+        "endsOn": null,
+        "consentFileId": null,
+        "storedAt": "Health centre cabinet",
+        "createdByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-09-05T04:00:00Z",
+        "updatedAt": "2026-09-05T04:00:00Z",
+        "id": "mo-hm-chloe-antihistamine",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-chloe",
+        "name": "Antihistamine",
+        "dose": "1 tablet",
+        "route": "oral",
+        "schedule": "as_needed",
+        "instructions": "For a mild allergic reaction; call the guardian.",
+        "startsOn": "2026-09-05"
+      }
+    ],
+    "medicationAdministrations": [
+      {
+        "id": "ma-rv-mia-given",
+        "tenantId": "ten-rv",
+        "orderId": "mo-rv-mia-inhaler",
+        "givenAt": "2026-10-21T09:40:00Z",
+        "outcome": "given",
+        "note": null,
+        "givenByStaffProfileId": "rp-rv-helen-staff",
+        "clientId": "9d3b0001-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null
+      },
+      {
+        "id": "ma-rv-mia-refused",
+        "tenantId": "ten-rv",
+        "orderId": "mo-rv-mia-inhaler",
+        "givenAt": "2026-11-30T13:10:00Z",
+        "outcome": "refused",
+        "note": "Said she felt fine.",
+        "givenByStaffProfileId": "rp-rv-helen-staff",
+        "clientId": "9d3b0002-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-clinic-ten-rv"
+      },
+      {
+        "id": "ma-ax-divya-given",
+        "tenantId": "ten-ax",
+        "orderId": "mo-ax-divya-daily-ended",
+        "givenAt": "2026-11-16T07:00:00Z",
+        "outcome": "given",
+        "note": null,
+        "givenByStaffProfileId": "rp-ax-karthik-staff",
+        "clientId": "9d3b0003-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null
+      },
+      {
+        "id": "ma-ax-divya-missed",
+        "tenantId": "ten-ax",
+        "orderId": "mo-ax-divya-daily-ended",
+        "givenAt": "2026-11-17T07:00:00Z",
+        "outcome": "missed",
+        "note": null,
+        "givenByStaffProfileId": "rp-ax-karthik-staff",
+        "clientId": "9d3b0004-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-clinic-ten-ax"
+      },
+      {
+        "id": "ma-ax-divya-missed-corrected",
+        "tenantId": "ten-ax",
+        "orderId": "mo-ax-divya-daily-ended",
+        "givenAt": "2026-11-17T07:35:00Z",
+        "outcome": "given",
+        "note": "Correction: given late after the class trip.",
+        "givenByStaffProfileId": "rp-ax-karthik-staff",
+        "clientId": "9d3b0005-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null
+      },
+      {
+        "id": "ma-hm-chloe-not-available",
+        "tenantId": "ten-hm",
+        "orderId": "mo-hm-chloe-antihistamine",
+        "givenAt": "2026-12-11T05:20:00Z",
+        "outcome": "not_available",
+        "note": "Stock out; guardian brought a new pack.",
+        "givenByStaffProfileId": "rp-hm-weiling-staff",
+        "clientId": "9d3b0006-8e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-clinic-ten-hm"
+      }
+    ],
+    "healthIncidents": [
+      {
+        "emergencyEventId": "em-rv-storm",
+        "clinicVisitId": "cv-rv-oliver-storm",
+        "guardianNotifiedAt": "2026-12-03T10:20:00Z",
+        "reportedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-03T09:45:00Z",
+        "id": "hi-rv-oliver-storm",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "learnerId": "lrn-rv-oliver",
+        "occurredAt": "2026-12-03T09:45:00Z",
+        "place": "North stairwell",
+        "description": "Slipped on wet steps while moving to the main hall; grazed knee.",
+        "injury": "minor"
+      },
+      {
+        "emergencyEventId": null,
+        "clinicVisitId": null,
+        "guardianNotifiedAt": null,
+        "reportedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-12-01T06:30:00Z",
+        "id": "hi-ls-ishaan-bump",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "learnerId": "lrn-ls-ishaan",
+        "occurredAt": "2026-12-01T06:30:00Z",
+        "place": "Garden",
+        "description": "Bumped into another child; no mark, carried on playing.",
+        "injury": "none"
+      },
+      {
+        "emergencyEventId": null,
+        "clinicVisitId": "cv-hm-ethan-sprain",
+        "guardianNotifiedAt": "2026-12-09T08:25:00Z",
+        "reportedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-09T08:05:00Z",
+        "id": "hi-hm-ethan-sprain",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "learnerId": "lrn-hm-ethan",
+        "occurredAt": "2026-12-09T08:05:00Z",
+        "place": "Sports hall",
+        "description": "Fell awkwardly during a relay; ankle pain.",
+        "injury": "needs_treatment"
+      }
+    ],
+    "behaviourPoints": [
+      {
+        "awardedByStaffProfileId": "rp-ls-arjun-staff",
+        "note": "Helped a friend tidy the reading corner",
+        "clientId": "9d3b0001-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-class-ten-ls",
+        "id": "bp-ls-anaya-helpful",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-anaya",
+        "kind": "positive",
+        "category": "Helping others",
+        "points": 2,
+        "awardedAt": "2026-12-01T05:30:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-ls-arjun-staff",
+        "note": null,
+        "clientId": "9d3b0002-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-ls-rohan-snatching",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-rohan",
+        "kind": "negative",
+        "category": "Sharing",
+        "points": -1,
+        "awardedAt": "2026-12-02T06:00:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-rv-tom-staff",
+        "note": "Led her group in the science fair set-up",
+        "clientId": "9d3b0003-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-class-ten-rv",
+        "id": "bp-rv-ella-teamwork",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-ella",
+        "kind": "positive",
+        "category": "Teamwork",
+        "points": 3,
+        "awardedAt": "2026-12-04T08:15:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-rv-tom-staff",
+        "note": "Late to registration",
+        "clientId": "9d3b0004-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-rv-leo-late",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-leo",
+        "kind": "negative",
+        "category": "Punctuality",
+        "points": -2,
+        "awardedAt": "2026-12-07T03:20:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-rv-helen-staff",
+        "note": "Reverses the punctuality entry: the bus was delayed",
+        "clientId": "9d3b0005-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-rv-leo-late-corrected",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-leo",
+        "kind": "positive",
+        "category": "Correction",
+        "points": 2,
+        "awardedAt": "2026-12-07T09:00:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-nb-robert-staff",
+        "note": null,
+        "clientId": "9d3b0006-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-nb-aiden-kindness",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-aiden",
+        "kind": "positive",
+        "category": "Kindness",
+        "points": 2,
+        "awardedAt": "2026-12-03T13:00:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-nb-robert-staff",
+        "note": "Repeated talking during the test",
+        "clientId": "9d3b0007-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-class-ten-nb",
+        "id": "bp-nb-nora-disruption",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-nora",
+        "kind": "negative",
+        "category": "Classroom conduct",
+        "points": -3,
+        "awardedAt": "2026-12-05T14:10:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-ax-karthik-staff",
+        "note": "Finished the robotics project ahead of time",
+        "clientId": "9d3b0008-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-ax-arun-project",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-arun",
+        "kind": "positive",
+        "category": "Effort",
+        "points": 5,
+        "awardedAt": "2026-12-02T09:45:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-ax-karthik-staff",
+        "note": null,
+        "clientId": "9d3b0009-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-ax-nila-phone",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-nila",
+        "kind": "negative",
+        "category": "Phone use",
+        "points": -1,
+        "awardedAt": "2026-12-09T07:30:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-hm-weiling-staff",
+        "note": "Ran the debate club meeting",
+        "clientId": "9d3b0010-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-hm-marcus-leadership",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-marcus",
+        "kind": "positive",
+        "category": "Leadership",
+        "points": 4,
+        "awardedAt": "2026-12-08T15:00:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-hm-weiling-staff",
+        "note": null,
+        "clientId": "9d3b0011-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": "dev-class-ten-hm",
+        "id": "bp-hm-rachel-late",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-rachel",
+        "kind": "negative",
+        "category": "Punctuality",
+        "points": -2,
+        "awardedAt": "2026-12-01T14:05:00Z"
+      },
+      {
+        "awardedByStaffProfileId": "rp-hm-weiling-staff",
+        "note": "Two assignments missing",
+        "clientId": "9d3b0012-6e4f-4a5b-9c6d-3f4a5b6c7d8e",
+        "deviceId": null,
+        "id": "bp-hm-rachel-homework",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-rachel",
+        "kind": "negative",
+        "category": "Homework",
+        "points": -1,
+        "awardedAt": "2026-12-10T14:30:00Z"
+      }
+    ],
+    "behaviourIncidents": [
+      {
+        "actionTaken": "Talked about taking turns",
+        "guardianNotifiedAt": null,
+        "escalatedCaseId": null,
+        "reportedByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-12-02T06:10:00Z",
+        "updatedAt": "2026-12-02T06:10:00Z",
+        "id": "bi-ls-rohan-push",
+        "tenantId": "ten-ls",
+        "learnerIds": [
+          "lrn-ls-rohan"
+        ],
+        "occurredAt": "2026-12-02T06:10:00Z",
+        "place": "Outdoor play area",
+        "severity": "low",
+        "narrative": "Pushed a classmate while queueing for the slide; no one was hurt."
+      },
+      {
+        "actionTaken": "Restorative conversation with both learners",
+        "guardianNotifiedAt": "2026-12-09T10:00:00Z",
+        "escalatedCaseId": null,
+        "reportedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-09T07:40:00Z",
+        "updatedAt": "2026-12-09T07:40:00Z",
+        "id": "bi-rv-ella-leo-argument",
+        "tenantId": "ten-rv",
+        "learnerIds": [
+          "lrn-rv-ella",
+          "lrn-rv-leo"
+        ],
+        "occurredAt": "2026-12-09T07:40:00Z",
+        "place": "Lunch hall",
+        "severity": "medium",
+        "narrative": "Loud argument over a seat that became shoving; separated by the duty teacher."
+      },
+      {
+        "actionTaken": "Messages removed; passed to the safeguarding lead",
+        "guardianNotifiedAt": "2026-12-11T09:00:00Z",
+        "escalatedCaseId": "sg-nb-nora-online",
+        "reportedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-11T08:30:00Z",
+        "updatedAt": "2026-12-11T08:30:00Z",
+        "id": "bi-nb-nora-online",
+        "tenantId": "ten-nb",
+        "learnerIds": [
+          "lrn-nb-nora"
+        ],
+        "occurredAt": "2026-12-10T16:00:00Z",
+        "place": "Class group chat",
+        "severity": "high",
+        "narrative": "Unkind messages about another learner were shared in the class chat."
+      }
+    ],
+    "counsellingSessions": [
+      {
+        "counsellorStaffProfileId": "rp-rv-helen-staff",
+        "notes": "Worried about the coming exams; agreed a weekly revision plan.",
+        "followUpOn": "2026-12-16",
+        "createdAt": "2026-12-02T09:00:00Z",
+        "updatedAt": "2026-12-02T09:00:00Z",
+        "id": "cs-rv-mia-in-person",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-mia",
+        "startsAt": "2026-12-02T09:00:00Z",
+        "durationMinutes": 30,
+        "mode": "in_person"
+      },
+      {
+        "counsellorStaffProfileId": "rp-ax-karthik-staff",
+        "notes": "Settling into the hostel; feels homesick at weekends. Suggested the Sunday club.",
+        "followUpOn": null,
+        "createdAt": "2026-12-08T11:00:00Z",
+        "updatedAt": "2026-12-08T11:00:00Z",
+        "id": "cs-ax-nila-online",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-nila",
+        "startsAt": "2026-12-08T11:00:00Z",
+        "durationMinutes": 45,
+        "mode": "online"
+      },
+      {
+        "counsellorStaffProfileId": "rp-hm-weiling-staff",
+        "notes": null,
+        "followUpOn": "2026-12-18",
+        "createdAt": "2026-12-11T15:30:00Z",
+        "updatedAt": "2026-12-11T15:30:00Z",
+        "id": "cs-hm-rachel-phone",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-rachel",
+        "startsAt": "2026-12-11T15:30:00Z",
+        "durationMinutes": 20,
+        "mode": "phone"
+      }
+    ],
+    "safeguardingCases": [
+      {
+        "leadStaffProfileId": "rp-ls-arjun-staff",
+        "closedAt": null,
+        "externalReferenceLast4": null,
+        "createdAt": "2026-11-20T05:00:00Z",
+        "updatedAt": "2026-11-27T08:00:00Z",
+        "id": "sg-ls-ishaan-concern",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-ishaan",
+        "category": "neglect",
+        "level": "concern",
+        "status": "monitoring",
+        "openedAt": "2026-11-20T05:00:00Z"
+      },
+      {
+        "leadStaffProfileId": "rp-nb-robert-staff",
+        "closedAt": null,
+        "externalReferenceLast4": "K7Q2",
+        "createdAt": "2026-12-11T09:30:00Z",
+        "updatedAt": "2026-12-14T10:00:00Z",
+        "id": "sg-nb-nora-online",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-nora",
+        "category": "online",
+        "level": "referral",
+        "status": "open",
+        "openedAt": "2026-12-11T09:30:00Z"
+      },
+      {
+        "leadStaffProfileId": "rp-hm-weiling-staff",
+        "closedAt": "2026-11-30T12:00:00Z",
+        "externalReferenceLast4": null,
+        "createdAt": "2026-10-05T10:00:00Z",
+        "updatedAt": "2026-11-30T12:00:00Z",
+        "id": "sg-hm-marcus-early-help",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-marcus",
+        "category": "emotional",
+        "level": "early_help",
+        "status": "closed",
+        "openedAt": "2026-10-05T10:00:00Z"
+      }
+    ],
+    "safeguardingChronology": [
+      {
+        "authorStaffProfileId": "rp-ls-arjun-staff",
+        "id": "sge-ls-ishaan-concern",
+        "tenantId": "ten-ls",
+        "caseId": "sg-ls-ishaan-concern",
+        "at": "2026-11-20T05:00:00Z",
+        "kind": "concern",
+        "text": "Arrived without a packed lunch on three days this week and seemed tired."
+      },
+      {
+        "authorStaffProfileId": "rp-ls-arjun-staff",
+        "id": "sge-ls-ishaan-meeting",
+        "tenantId": "ten-ls",
+        "caseId": "sg-ls-ishaan-concern",
+        "at": "2026-11-27T08:00:00Z",
+        "kind": "meeting",
+        "text": "Met the guardian, who is working night shifts; agreed breakfast club for a month."
+      },
+      {
+        "authorStaffProfileId": "rp-nb-robert-staff",
+        "id": "sge-nb-nora-concern",
+        "tenantId": "ten-nb",
+        "caseId": "sg-nb-nora-online",
+        "at": "2026-12-11T09:30:00Z",
+        "kind": "concern",
+        "text": "Escalated from the class chat incident; learner says older users message her."
+      },
+      {
+        "authorStaffProfileId": "rp-nb-robert-staff",
+        "id": "sge-nb-nora-action",
+        "tenantId": "ten-nb",
+        "caseId": "sg-nb-nora-online",
+        "at": "2026-12-11T13:00:00Z",
+        "kind": "action",
+        "text": "Guardian informed; online safety settings reviewed together with the learner."
+      },
+      {
+        "authorStaffProfileId": "rp-nb-robert-staff",
+        "id": "sge-nb-nora-referral",
+        "tenantId": "ten-nb",
+        "caseId": "sg-nb-nora-online",
+        "at": "2026-12-14T10:00:00Z",
+        "kind": "referral",
+        "text": "Referred to the local child protection team."
+      },
+      {
+        "authorStaffProfileId": "rp-hm-weiling-staff",
+        "id": "sge-hm-marcus-concern",
+        "tenantId": "ten-hm",
+        "caseId": "sg-hm-marcus-early-help",
+        "at": "2026-10-05T10:00:00Z",
+        "kind": "concern",
+        "text": "Withdrawn in class since a family bereavement."
+      },
+      {
+        "authorStaffProfileId": "rp-hm-weiling-staff",
+        "id": "sge-hm-marcus-action",
+        "tenantId": "ten-hm",
+        "caseId": "sg-hm-marcus-early-help",
+        "at": "2026-10-12T10:00:00Z",
+        "kind": "action",
+        "text": "Weekly check-ins with his tutor arranged."
+      },
+      {
+        "authorStaffProfileId": "rp-hm-weiling-staff",
+        "id": "sge-hm-marcus-outcome",
+        "tenantId": "ten-hm",
+        "caseId": "sg-hm-marcus-early-help",
+        "at": "2026-11-30T12:00:00Z",
+        "kind": "outcome",
+        "text": "Settled and taking part again; case closed with the guardian's agreement."
+      }
+    ],
+    "riskSignals": [
+      {
+        "tenantId": "ten-hm",
+        "aiGenerated": true,
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "id": "rs-hm-rachel-pending",
+        "learnerId": "lrn-hm-rachel",
+        "level": "watch",
+        "reasons": [
+          "Attendance fell from 96% to 84% over the last four weeks",
+          "Two negative behaviour points in ten days"
+        ],
+        "createdAt": "2026-12-12T02:00:00Z"
+      },
+      {
+        "tenantId": "ten-hm",
+        "aiGenerated": true,
+        "decision": "acted_on",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-10-05T09:30:00Z",
+        "id": "rs-hm-marcus-acted-on",
+        "learnerId": "lrn-hm-marcus",
+        "level": "elevated",
+        "reasons": [
+          "Attendance below 80% for six weeks",
+          "No positive behaviour points for a month"
+        ],
+        "createdAt": "2026-10-03T02:00:00Z"
+      },
+      {
+        "tenantId": "ten-hm",
+        "aiGenerated": true,
+        "decision": "dismissed",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-12-06T08:00:00Z",
+        "id": "rs-hm-ethan-dismissed",
+        "learnerId": "lrn-hm-ethan",
+        "level": "watch",
+        "reasons": [
+          "Attendance dropped for two weeks"
+        ],
+        "createdAt": "2026-12-05T02:00:00Z"
+      }
+    ],
+    "campusCards": [
+      {
+        "id": "cc-ls-kavya",
+        "tenantId": "ten-ls",
+        "holderKind": "learner",
+        "holderRefId": "rp-ls-kavya-learner",
+        "cardNumberLast4": "1101",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-ls-rohan",
+        "tenantId": "ten-ls",
+        "holderKind": "learner",
+        "holderRefId": "rp-ls-rohan-learner",
+        "cardNumberLast4": "1102",
+        "form": "physical",
+        "status": "lost",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-12-12T05:00:00Z"
+      },
+      {
+        "id": "cc-ls-arjun",
+        "tenantId": "ten-ls",
+        "holderKind": "staff",
+        "holderRefId": "rp-ls-arjun-staff",
+        "cardNumberLast4": "1103",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-rv-oliver",
+        "tenantId": "ten-rv",
+        "holderKind": "learner",
+        "holderRefId": "rp-rv-oliver-learner",
+        "cardNumberLast4": "1201",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-rv-mia",
+        "tenantId": "ten-rv",
+        "holderKind": "learner",
+        "holderRefId": "rp-rv-mia-learner",
+        "cardNumberLast4": "1202",
+        "form": "physical",
+        "status": "blocked",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-12-12T10:00:00Z"
+      },
+      {
+        "id": "cc-rv-tom",
+        "tenantId": "ten-rv",
+        "holderKind": "staff",
+        "holderRefId": "rp-rv-tom-staff",
+        "cardNumberLast4": "1203",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-rv-helen",
+        "tenantId": "ten-rv",
+        "holderKind": "staff",
+        "holderRefId": "rp-rv-helen-staff",
+        "cardNumberLast4": "1204",
+        "form": "virtual",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-nb-jordan",
+        "tenantId": "ten-nb",
+        "holderKind": "learner",
+        "holderRefId": "rp-nb-jordan-learner",
+        "cardNumberLast4": "1301",
+        "form": "virtual",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-nb-sofia",
+        "tenantId": "ten-nb",
+        "holderKind": "learner",
+        "holderRefId": "rp-nb-sofia-learner",
+        "cardNumberLast4": "1302",
+        "form": "physical",
+        "status": "expired",
+        "issuedOn": "2026-09-01",
+        "expiresOn": "2026-12-11",
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-12-11T08:00:00Z"
+      },
+      {
+        "id": "cc-nb-robert",
+        "tenantId": "ten-nb",
+        "holderKind": "staff",
+        "holderRefId": "rp-nb-robert-staff",
+        "cardNumberLast4": "1303",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-ax-vijay",
+        "tenantId": "ten-ax",
+        "holderKind": "learner",
+        "holderRefId": "rp-ax-vijay-learner",
+        "cardNumberLast4": "1401",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-ax-divya",
+        "tenantId": "ten-ax",
+        "holderKind": "learner",
+        "holderRefId": "rp-ax-divya-learner",
+        "cardNumberLast4": "1402",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-ax-karthik",
+        "tenantId": "ten-ax",
+        "holderKind": "staff",
+        "holderRefId": "rp-ax-karthik-staff",
+        "cardNumberLast4": "1403",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-hm-ethan",
+        "tenantId": "ten-hm",
+        "holderKind": "learner",
+        "holderRefId": "rp-hm-ethan-learner",
+        "cardNumberLast4": "1501",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-hm-chloe",
+        "tenantId": "ten-hm",
+        "holderKind": "learner",
+        "holderRefId": "rp-hm-chloe-learner",
+        "cardNumberLast4": "1502",
+        "form": "virtual",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "cc-hm-weiling",
+        "tenantId": "ten-hm",
+        "holderKind": "staff",
+        "holderRefId": "rp-hm-weiling-staff",
+        "cardNumberLast4": "1503",
+        "form": "physical",
+        "status": "active",
+        "issuedOn": "2026-09-01",
+        "expiresOn": null,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      }
+    ],
+    "wallets": [
+      {
+        "id": "wl-ls-kavya",
+        "tenantId": "ten-ls",
+        "holderKind": "learner",
+        "holderRefId": "rp-ls-kavya-learner",
+        "currency": "INR",
+        "balance": 44000,
+        "status": "active",
+        "lowBalanceAlert": 10000,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-ls-rohan",
+        "tenantId": "ten-ls",
+        "holderKind": "learner",
+        "holderRefId": "rp-ls-rohan-learner",
+        "currency": "INR",
+        "balance": 9000,
+        "status": "frozen",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-ls-arjun",
+        "tenantId": "ten-ls",
+        "holderKind": "staff",
+        "holderRefId": "rp-ls-arjun-staff",
+        "currency": "INR",
+        "balance": 25000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-rv-oliver",
+        "tenantId": "ten-rv",
+        "holderKind": "learner",
+        "holderRefId": "rp-rv-oliver-learner",
+        "currency": "GBP",
+        "balance": 3450,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-rv-mia",
+        "tenantId": "ten-rv",
+        "holderKind": "learner",
+        "holderRefId": "rp-rv-mia-learner",
+        "currency": "GBP",
+        "balance": 0,
+        "status": "closed",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-rv-tom",
+        "tenantId": "ten-rv",
+        "holderKind": "staff",
+        "holderRefId": "rp-rv-tom-staff",
+        "currency": "GBP",
+        "balance": 8500,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-rv-helen",
+        "tenantId": "ten-rv",
+        "holderKind": "staff",
+        "holderRefId": "rp-rv-helen-staff",
+        "currency": "GBP",
+        "balance": 5500,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-nb-jordan",
+        "tenantId": "ten-nb",
+        "holderKind": "learner",
+        "holderRefId": "rp-nb-jordan-learner",
+        "currency": "USD",
+        "balance": 5700,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-nb-sofia",
+        "tenantId": "ten-nb",
+        "holderKind": "learner",
+        "holderRefId": "rp-nb-sofia-learner",
+        "currency": "USD",
+        "balance": 1500,
+        "status": "active",
+        "lowBalanceAlert": 2000,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-nb-robert",
+        "tenantId": "ten-nb",
+        "holderKind": "staff",
+        "holderRefId": "rp-nb-robert-staff",
+        "currency": "USD",
+        "balance": 4000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-ax-vijay",
+        "tenantId": "ten-ax",
+        "holderKind": "learner",
+        "holderRefId": "rp-ax-vijay-learner",
+        "currency": "INR",
+        "balance": 33500,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-ax-divya",
+        "tenantId": "ten-ax",
+        "holderKind": "learner",
+        "holderRefId": "rp-ax-divya-learner",
+        "currency": "INR",
+        "balance": 20000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-ax-karthik",
+        "tenantId": "ten-ax",
+        "holderKind": "staff",
+        "holderRefId": "rp-ax-karthik-staff",
+        "currency": "INR",
+        "balance": 25000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-hm-ethan",
+        "tenantId": "ten-hm",
+        "holderKind": "learner",
+        "holderRefId": "rp-hm-ethan-learner",
+        "currency": "SGD",
+        "balance": 3450,
+        "status": "active",
+        "lowBalanceAlert": 1500,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-hm-chloe",
+        "tenantId": "ten-hm",
+        "holderKind": "learner",
+        "holderRefId": "rp-hm-chloe-learner",
+        "currency": "SGD",
+        "balance": 2000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "wl-hm-weiling",
+        "tenantId": "ten-hm",
+        "holderKind": "staff",
+        "holderRefId": "rp-hm-weiling-staff",
+        "currency": "SGD",
+        "balance": 5000,
+        "status": "active",
+        "lowBalanceAlert": null,
+        "updatedAt": "2026-12-15T08:00:00Z"
+      }
+    ],
+    "walletEntries": [
+      {
+        "id": "we-ls-kavya-credit",
+        "kind": "top_up",
+        "amount": 50000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": null,
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "currency": "INR",
+        "balanceAfter": 50000
+      },
+      {
+        "id": "we-ls-canteen",
+        "kind": "purchase",
+        "amount": -6000,
+        "at": "2026-12-09T12:00:00Z",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-ls-wallet",
+        "reversesEntryId": null,
+        "clientId": "56ab0001-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-ls",
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "currency": "INR",
+        "balanceAfter": 44000
+      },
+      {
+        "id": "we-ls-store",
+        "kind": "purchase",
+        "amount": -12500,
+        "at": "2026-12-10T12:00:00Z",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "sourceModule": "M55",
+        "sourceRefId": "so-ls-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "currency": "INR",
+        "balanceAfter": 31500
+      },
+      {
+        "id": "we-ls-store-reversal",
+        "kind": "reversal",
+        "amount": 12500,
+        "at": "2026-12-11T12:00:00Z",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": "we-ls-store",
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "currency": "INR",
+        "balanceAfter": 44000
+      },
+      {
+        "id": "we-ls-rohan-credit",
+        "kind": "top_up",
+        "amount": 9000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-rohan",
+        "currency": "INR",
+        "balanceAfter": 9000
+      },
+      {
+        "id": "we-ls-arjun-credit",
+        "kind": "top_up",
+        "amount": 25000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-arjun",
+        "currency": "INR",
+        "balanceAfter": 25000
+      },
+      {
+        "id": "we-rv-oliver-credit",
+        "kind": "top_up",
+        "amount": 5000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-oliver",
+        "currency": "GBP",
+        "balanceAfter": 5000
+      },
+      {
+        "id": "we-rv-canteen",
+        "kind": "purchase",
+        "amount": -450,
+        "at": "2026-12-09T12:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-rv-wallet",
+        "reversesEntryId": null,
+        "clientId": "56ab0002-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-rv",
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-oliver",
+        "currency": "GBP",
+        "balanceAfter": 4550
+      },
+      {
+        "id": "we-rv-store",
+        "kind": "purchase",
+        "amount": -1100,
+        "at": "2026-12-10T12:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "sourceModule": "M55",
+        "sourceRefId": "so-rv-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-oliver",
+        "currency": "GBP",
+        "balanceAfter": 3450
+      },
+      {
+        "id": "we-rv-mia-credit",
+        "kind": "top_up",
+        "amount": 2000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": null,
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-mia",
+        "currency": "GBP",
+        "balanceAfter": 2000
+      },
+      {
+        "id": "we-rv-mia-reversal",
+        "kind": "reversal",
+        "amount": -2000,
+        "at": "2026-12-11T12:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": "we-rv-mia-credit",
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-mia",
+        "currency": "GBP",
+        "balanceAfter": 0
+      },
+      {
+        "id": "we-rv-tom-credit",
+        "kind": "top_up",
+        "amount": 10000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-tom",
+        "currency": "GBP",
+        "balanceAfter": 10000
+      },
+      {
+        "id": "we-rv-transfer-out",
+        "kind": "transfer_out",
+        "amount": -1500,
+        "at": "2026-12-11T12:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "sourceModule": "M56",
+        "sourceRefId": "wt-rv-staff",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-tom",
+        "currency": "GBP",
+        "balanceAfter": 8500
+      },
+      {
+        "id": "we-rv-helen-credit",
+        "kind": "top_up",
+        "amount": 4000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-helen",
+        "currency": "GBP",
+        "balanceAfter": 4000
+      },
+      {
+        "id": "we-rv-transfer-in",
+        "kind": "transfer_in",
+        "amount": 1500,
+        "at": "2026-12-11T12:00:00Z",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "sourceModule": "M56",
+        "sourceRefId": "wt-rv-staff",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-helen",
+        "currency": "GBP",
+        "balanceAfter": 5500
+      },
+      {
+        "id": "we-nb-jordan-credit",
+        "kind": "top_up",
+        "amount": 7500,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-jordan",
+        "currency": "USD",
+        "balanceAfter": 7500
+      },
+      {
+        "id": "we-nb-canteen",
+        "kind": "purchase",
+        "amount": -650,
+        "at": "2026-12-09T12:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-nb-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-jordan",
+        "currency": "USD",
+        "balanceAfter": 6850
+      },
+      {
+        "id": "we-nb-store",
+        "kind": "purchase",
+        "amount": -1400,
+        "at": "2026-12-10T12:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": "M55",
+        "sourceRefId": "so-nb-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-jordan",
+        "currency": "USD",
+        "balanceAfter": 5450
+      },
+      {
+        "id": "we-nb-canteen-refund",
+        "kind": "refund",
+        "amount": 250,
+        "at": "2026-12-11T12:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-nb-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-jordan",
+        "currency": "USD",
+        "balanceAfter": 5700
+      },
+      {
+        "id": "we-nb-sofia-credit",
+        "kind": "top_up",
+        "amount": 1500,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-sofia",
+        "currency": "USD",
+        "balanceAfter": 1500
+      },
+      {
+        "id": "we-nb-robert-credit",
+        "kind": "top_up",
+        "amount": 4000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-robert",
+        "currency": "USD",
+        "balanceAfter": 4000
+      },
+      {
+        "id": "we-ax-vijay-credit",
+        "kind": "top_up",
+        "amount": 60000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-vijay",
+        "currency": "INR",
+        "balanceAfter": 60000
+      },
+      {
+        "id": "we-ax-canteen",
+        "kind": "purchase",
+        "amount": -8500,
+        "at": "2026-12-09T12:00:00Z",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-ax-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-vijay",
+        "currency": "INR",
+        "balanceAfter": 51500
+      },
+      {
+        "id": "we-ax-store",
+        "kind": "purchase",
+        "amount": -18000,
+        "at": "2026-12-10T12:00:00Z",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "sourceModule": "M55",
+        "sourceRefId": "so-ax-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-vijay",
+        "currency": "INR",
+        "balanceAfter": 33500
+      },
+      {
+        "id": "we-ax-divya-credit",
+        "kind": "top_up",
+        "amount": 20000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-divya",
+        "currency": "INR",
+        "balanceAfter": 20000
+      },
+      {
+        "id": "we-ax-karthik-credit",
+        "kind": "adjustment",
+        "amount": 25000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-karthik",
+        "currency": "INR",
+        "balanceAfter": 25000
+      },
+      {
+        "id": "we-hm-ethan-credit",
+        "kind": "top_up",
+        "amount": 6000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-ethan",
+        "currency": "SGD",
+        "balanceAfter": 6000
+      },
+      {
+        "id": "we-hm-canteen",
+        "kind": "purchase",
+        "amount": -750,
+        "at": "2026-12-09T12:00:00Z",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "sourceModule": "M54",
+        "sourceRefId": "pos-hm-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-ethan",
+        "currency": "SGD",
+        "balanceAfter": 5250
+      },
+      {
+        "id": "we-hm-store",
+        "kind": "purchase",
+        "amount": -1800,
+        "at": "2026-12-10T12:00:00Z",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "sourceModule": "M55",
+        "sourceRefId": "so-hm-wallet",
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-ethan",
+        "currency": "SGD",
+        "balanceAfter": 3450
+      },
+      {
+        "id": "we-hm-chloe-credit",
+        "kind": "top_up",
+        "amount": 2000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-chloe",
+        "currency": "SGD",
+        "balanceAfter": 2000
+      },
+      {
+        "id": "we-hm-weiling-credit",
+        "kind": "top_up",
+        "amount": 5000,
+        "at": "2026-12-08T08:00:00Z",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "sourceModule": null,
+        "sourceRefId": null,
+        "reversesEntryId": null,
+        "clientId": null,
+        "deviceId": null,
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-weiling",
+        "currency": "SGD",
+        "balanceAfter": 5000
+      }
+    ],
+    "topUps": [
+      {
+        "id": "tu-ls-kavya",
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "amount": 50000,
+        "currency": "INR",
+        "payerPersonId": "per-ls-arjun",
+        "provider": "demo-pay",
+        "providerReference": "dp_ls-kavya",
+        "status": "succeeded",
+        "walletEntryId": "we-ls-kavya-credit",
+        "createdAt": "2026-12-08T07:59:00Z",
+        "updatedAt": "2026-12-08T08:00:00Z"
+      },
+      {
+        "id": "tu-ls-rohan",
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-rohan",
+        "amount": 15000,
+        "currency": "INR",
+        "payerPersonId": "per-ls-sunita",
+        "provider": "demo-pay",
+        "providerReference": "dp_ls-rohan",
+        "status": "failed",
+        "walletEntryId": null,
+        "createdAt": "2026-12-08T07:59:00Z",
+        "updatedAt": "2026-12-08T07:59:00Z"
+      },
+      {
+        "id": "tu-rv-helen",
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-helen",
+        "amount": 3000,
+        "currency": "GBP",
+        "payerPersonId": "per-rv-helen",
+        "provider": "demo-pay",
+        "providerReference": "dp_rv-helen",
+        "status": "pending",
+        "walletEntryId": null,
+        "createdAt": "2026-12-08T07:59:00Z",
+        "updatedAt": "2026-12-08T07:59:00Z"
+      },
+      {
+        "id": "tu-rv-mia",
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-mia",
+        "amount": 2000,
+        "currency": "GBP",
+        "payerPersonId": "per-rv-grace",
+        "provider": "demo-pay",
+        "providerReference": "dp_rv-mia",
+        "status": "refunded",
+        "walletEntryId": "we-rv-mia-credit",
+        "createdAt": "2026-12-08T07:59:00Z",
+        "updatedAt": "2026-12-11T12:00:00Z"
+      }
+    ],
+    "spendingLimits": [
+      {
+        "id": "sl-ls-kavya",
+        "tenantId": "ten-ls",
+        "walletId": "wl-ls-kavya",
+        "setByGuardianPersonId": "per-ls-arjun",
+        "dailyLimit": 15000,
+        "weeklyLimit": 45000,
+        "currency": "INR",
+        "blockedCategories": [
+          "events"
+        ],
+        "updatedAt": "2026-12-08T07:00:00Z"
+      },
+      {
+        "id": "sl-rv-oliver",
+        "tenantId": "ten-rv",
+        "walletId": "wl-rv-oliver",
+        "setByGuardianPersonId": "per-rv-grace",
+        "dailyLimit": null,
+        "weeklyLimit": 3500,
+        "currency": "GBP",
+        "blockedCategories": [],
+        "updatedAt": "2026-12-08T07:00:00Z"
+      },
+      {
+        "id": "sl-nb-jordan",
+        "tenantId": "ten-nb",
+        "walletId": "wl-nb-jordan",
+        "setByGuardianPersonId": "per-nb-marcus",
+        "dailyLimit": 2000,
+        "weeklyLimit": 6000,
+        "currency": "USD",
+        "blockedCategories": [],
+        "updatedAt": "2026-12-08T07:00:00Z"
+      },
+      {
+        "id": "sl-ax-vijay",
+        "tenantId": "ten-ax",
+        "walletId": "wl-ax-vijay",
+        "setByGuardianPersonId": "per-ax-meena",
+        "dailyLimit": 20000,
+        "weeklyLimit": 55000,
+        "currency": "INR",
+        "blockedCategories": [],
+        "updatedAt": "2026-12-08T07:00:00Z"
+      },
+      {
+        "id": "sl-hm-ethan",
+        "tenantId": "ten-hm",
+        "walletId": "wl-hm-ethan",
+        "setByGuardianPersonId": "per-hm-daniel",
+        "dailyLimit": 2000,
+        "weeklyLimit": 6000,
+        "currency": "SGD",
+        "blockedCategories": [],
+        "updatedAt": "2026-12-08T07:00:00Z"
+      }
+    ],
+    "accessTaps": [
+      {
+        "id": "at-ls-kavya-granted",
+        "tenantId": "ten-ls",
+        "cardId": "cc-ls-kavya",
+        "readerId": "rdr-ls-main",
+        "at": "2026-12-14T03:15:00Z",
+        "result": "granted",
+        "deniedReason": null,
+        "clientId": "56ac0001-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-ls-main"
+      },
+      {
+        "id": "at-ls-rohan-lost",
+        "tenantId": "ten-ls",
+        "cardId": "cc-ls-rohan",
+        "readerId": "rdr-ls-main",
+        "at": "2026-12-14T03:17:00Z",
+        "result": "denied",
+        "deniedReason": "card_blocked",
+        "clientId": "56ac0002-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-ls-main"
+      },
+      {
+        "id": "at-rv-oliver-late",
+        "tenantId": "ten-rv",
+        "cardId": "cc-rv-oliver",
+        "readerId": "rdr-rv-north",
+        "at": "2026-12-14T22:05:00Z",
+        "result": "denied",
+        "deniedReason": "out_of_hours",
+        "clientId": "56ac0003-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-rv-north"
+      },
+      {
+        "id": "at-rv-mia-blocked",
+        "tenantId": "ten-rv",
+        "cardId": "cc-rv-mia",
+        "readerId": "rdr-rv-north",
+        "at": "2026-12-14T08:07:00Z",
+        "result": "denied",
+        "deniedReason": "card_blocked",
+        "clientId": "56ac0004-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-rv-north"
+      },
+      {
+        "id": "at-nb-sofia-expired",
+        "tenantId": "ten-nb",
+        "cardId": "cc-nb-sofia",
+        "readerId": "rdr-nb-library",
+        "at": "2026-12-14T14:10:00Z",
+        "result": "denied",
+        "deniedReason": "not_permitted",
+        "clientId": "56ac0005-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-nb-library"
+      },
+      {
+        "id": "at-ax-karthik-granted",
+        "tenantId": "ten-ax",
+        "cardId": "cc-ax-karthik",
+        "readerId": "rdr-ax-main",
+        "at": "2026-12-14T03:05:00Z",
+        "result": "granted",
+        "deniedReason": null,
+        "clientId": "56ac0006-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-ax-main"
+      },
+      {
+        "id": "at-hm-chloe-unknown",
+        "tenantId": "ten-hm",
+        "cardId": "cc-hm-chloe",
+        "readerId": "rdr-hm-main",
+        "at": "2026-12-14T00:20:00Z",
+        "result": "denied",
+        "deniedReason": "unknown_card",
+        "clientId": "56ac0007-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-rdr-hm-main"
+      }
+    ],
+    "menuItems": [
+      {
+        "id": "mi-ls-egg-rice",
+        "tenantId": "ten-ls",
+        "name": "Egg fried rice",
+        "category": "main",
+        "price": 6000,
+        "currency": "INR",
+        "allergenTags": [
+          "eggs"
+        ],
+        "dietTags": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ls-apple",
+        "tenantId": "ten-ls",
+        "name": "Apple slices",
+        "category": "side",
+        "price": 2000,
+        "currency": "INR",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ls-milk",
+        "tenantId": "ten-ls",
+        "name": "Warm milk",
+        "category": "drink",
+        "price": 2500,
+        "currency": "INR",
+        "allergenTags": [
+          "milk"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ls-custard",
+        "tenantId": "ten-ls",
+        "name": "Vanilla custard",
+        "category": "dessert",
+        "price": 3500,
+        "currency": "INR",
+        "allergenTags": [
+          "milk",
+          "eggs"
+        ],
+        "dietTags": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-rv-jacket-potato",
+        "tenantId": "ten-rv",
+        "name": "Jacket potato with beans",
+        "category": "main",
+        "price": 450,
+        "currency": "GBP",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-rv-peanut-bar",
+        "tenantId": "ten-rv",
+        "name": "Peanut oat bar",
+        "category": "snack",
+        "price": 150,
+        "currency": "GBP",
+        "allergenTags": [
+          "peanuts",
+          "gluten"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-rv-fruit-cup",
+        "tenantId": "ten-rv",
+        "name": "Seasonal fruit cup",
+        "category": "side",
+        "price": 125,
+        "currency": "GBP",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-rv-cocoa",
+        "tenantId": "ten-rv",
+        "name": "Hot cocoa",
+        "category": "drink",
+        "price": 180,
+        "currency": "GBP",
+        "allergenTags": [
+          "milk"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-nb-bean-wrap",
+        "tenantId": "ten-nb",
+        "name": "Black bean wrap",
+        "category": "main",
+        "price": 650,
+        "currency": "USD",
+        "allergenTags": [
+          "gluten"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-nb-carrots",
+        "tenantId": "ten-nb",
+        "name": "Carrot sticks",
+        "category": "side",
+        "price": 175,
+        "currency": "USD",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-nb-lemonade",
+        "tenantId": "ten-nb",
+        "name": "Lemonade",
+        "category": "drink",
+        "price": 225,
+        "currency": "USD",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-nb-cookie",
+        "tenantId": "ten-nb",
+        "name": "Oat cookie",
+        "category": "dessert",
+        "price": 200,
+        "currency": "USD",
+        "allergenTags": [
+          "gluten",
+          "milk"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ax-chickpea-rice",
+        "tenantId": "ten-ax",
+        "name": "Chickpea rice bowl",
+        "category": "main",
+        "price": 8500,
+        "currency": "INR",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ax-cucumber",
+        "tenantId": "ten-ax",
+        "name": "Cucumber salad",
+        "category": "side",
+        "price": 2500,
+        "currency": "INR",
+        "allergenTags": [],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ax-poha",
+        "tenantId": "ten-ax",
+        "name": "Lemon poha",
+        "category": "snack",
+        "price": 4000,
+        "currency": "INR",
+        "allergenTags": [
+          "peanuts"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-ax-lassi",
+        "tenantId": "ten-ax",
+        "name": "Mango lassi",
+        "category": "drink",
+        "price": 4500,
+        "currency": "INR",
+        "allergenTags": [
+          "milk"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-hm-noodle-bowl",
+        "tenantId": "ten-hm",
+        "name": "Vegetable noodle bowl",
+        "category": "main",
+        "price": 750,
+        "currency": "SGD",
+        "allergenTags": [
+          "gluten",
+          "soy"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-hm-edamame",
+        "tenantId": "ten-hm",
+        "name": "Steamed edamame",
+        "category": "side",
+        "price": 250,
+        "currency": "SGD",
+        "allergenTags": [
+          "soy"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-hm-soy-milk",
+        "tenantId": "ten-hm",
+        "name": "Soy milk",
+        "category": "drink",
+        "price": 200,
+        "currency": "SGD",
+        "allergenTags": [
+          "soy"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "mi-hm-mango-pudding",
+        "tenantId": "ten-hm",
+        "name": "Mango pudding",
+        "category": "dessert",
+        "price": 350,
+        "currency": "SGD",
+        "allergenTags": [
+          "milk"
+        ],
+        "dietTags": [
+          "vegetarian"
+        ],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      }
+    ],
+    "dailyMenus": [
+      {
+        "id": "dm-ls-past-lunch",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "date": "2026-12-09",
+        "service": "lunch",
+        "itemIds": [
+          "mi-ls-egg-rice",
+          "mi-ls-apple"
+        ],
+        "publishedAt": "2026-12-07T08:00:00Z"
+      },
+      {
+        "id": "dm-ls-lunch",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "date": "2027-01-11",
+        "service": "lunch",
+        "itemIds": [
+          "mi-ls-egg-rice",
+          "mi-ls-apple"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-ls-snack",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "date": "2027-01-12",
+        "service": "snack",
+        "itemIds": [
+          "mi-ls-apple",
+          "mi-ls-milk"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-rv-lunch",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "date": "2027-01-11",
+        "service": "lunch",
+        "itemIds": [
+          "mi-rv-jacket-potato",
+          "mi-rv-fruit-cup"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-rv-snack",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "date": "2027-01-12",
+        "service": "snack",
+        "itemIds": [
+          "mi-rv-peanut-bar",
+          "mi-rv-fruit-cup"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-nb-lunch",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "date": "2027-01-11",
+        "service": "lunch",
+        "itemIds": [
+          "mi-nb-bean-wrap",
+          "mi-nb-carrots"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-nb-breakfast",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "date": "2027-01-12",
+        "service": "breakfast",
+        "itemIds": [
+          "mi-nb-carrots",
+          "mi-nb-lemonade"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-ax-lunch",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "date": "2027-01-11",
+        "service": "lunch",
+        "itemIds": [
+          "mi-ax-chickpea-rice",
+          "mi-ax-cucumber"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-ax-breakfast",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "date": "2027-01-12",
+        "service": "breakfast",
+        "itemIds": [
+          "mi-ax-poha"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-hm-lunch",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "date": "2027-01-11",
+        "service": "lunch",
+        "itemIds": [
+          "mi-hm-noodle-bowl",
+          "mi-hm-edamame"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      },
+      {
+        "id": "dm-hm-dinner",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "date": "2027-01-12",
+        "service": "dinner",
+        "itemIds": [
+          "mi-hm-noodle-bowl",
+          "mi-hm-soy-milk"
+        ],
+        "publishedAt": "2026-12-17T08:00:00Z"
+      }
+    ],
+    "mealPlans": [
+      {
+        "id": "mp-ls-kavya",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-kavya",
+        "name": "Weekday lunch plan",
+        "services": [
+          "lunch"
+        ],
+        "startsOn": "2026-12-01",
+        "endsOn": "2027-01-29",
+        "price": 90000,
+        "currency": "INR",
+        "status": "active"
+      },
+      {
+        "id": "mp-rv-oliver",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-oliver",
+        "name": "Weekday lunch plan",
+        "services": [
+          "lunch"
+        ],
+        "startsOn": "2026-12-01",
+        "endsOn": "2027-01-29",
+        "price": 6000,
+        "currency": "GBP",
+        "status": "active"
+      },
+      {
+        "id": "mp-nb-jordan",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-jordan",
+        "name": "Weekday lunch plan",
+        "services": [
+          "lunch"
+        ],
+        "startsOn": "2026-12-01",
+        "endsOn": "2027-01-29",
+        "price": 8000,
+        "currency": "USD",
+        "status": "paused"
+      },
+      {
+        "id": "mp-ax-vijay",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-vijay",
+        "name": "Weekday lunch plan",
+        "services": [
+          "lunch"
+        ],
+        "startsOn": "2026-12-01",
+        "endsOn": "2026-12-11",
+        "price": 110000,
+        "currency": "INR",
+        "status": "ended"
+      },
+      {
+        "id": "mp-hm-ethan",
+        "tenantId": "ten-hm",
+        "learnerId": "lrn-hm-ethan",
+        "name": "Weekday lunch plan",
+        "services": [
+          "lunch"
+        ],
+        "startsOn": "2026-12-01",
+        "endsOn": "2027-01-29",
+        "price": 9000,
+        "currency": "SGD",
+        "status": "active"
+      }
+    ],
+    "preOrders": [
+      {
+        "id": "po-ls-collected",
+        "tenantId": "ten-ls",
+        "learnerId": "lrn-ls-kavya",
+        "dailyMenuId": "dm-ls-past-lunch",
+        "itemIds": [
+          "mi-ls-apple"
+        ],
+        "status": "collected",
+        "placedByPersonId": "per-ls-arjun",
+        "createdAt": "2026-12-08T08:00:00Z",
+        "updatedAt": "2026-12-09T12:00:00Z"
+      },
+      {
+        "id": "po-rv-refused",
+        "tenantId": "ten-rv",
+        "learnerId": "lrn-rv-leo",
+        "dailyMenuId": "dm-rv-snack",
+        "itemIds": [
+          "mi-rv-peanut-bar"
+        ],
+        "status": "refused_allergy",
+        "placedByPersonId": "per-rv-amira",
+        "createdAt": "2026-12-17T09:00:00Z",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "po-nb-placed",
+        "tenantId": "ten-nb",
+        "learnerId": "lrn-nb-jordan",
+        "dailyMenuId": "dm-nb-lunch",
+        "itemIds": [
+          "mi-nb-bean-wrap"
+        ],
+        "status": "placed",
+        "placedByPersonId": "per-nb-jordan",
+        "createdAt": "2026-12-17T09:00:00Z",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "po-ax-cancelled",
+        "tenantId": "ten-ax",
+        "learnerId": "lrn-ax-vijay",
+        "dailyMenuId": "dm-ax-lunch",
+        "itemIds": [
+          "mi-ax-chickpea-rice",
+          "mi-ax-cucumber"
+        ],
+        "status": "cancelled",
+        "placedByPersonId": "per-ax-vijay",
+        "createdAt": "2026-12-17T09:00:00Z",
+        "updatedAt": "2026-12-17T10:00:00Z"
+      }
+    ],
+    "posSales": [
+      {
+        "id": "pos-ls-wallet",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-ls-kavya-learner",
+        "lines": [
+          {
+            "itemId": "mi-ls-egg-rice",
+            "quantity": 1,
+            "unitPrice": 6000
+          }
+        ],
+        "total": 6000,
+        "currency": "INR",
+        "payment": "wallet",
+        "walletEntryId": "we-ls-canteen",
+        "allergyOverride": {
+          "reason": "Parent confirmed by phone",
+          "byStaffProfileId": "rp-ls-arjun-staff"
+        },
+        "at": "2026-12-09T12:00:00Z",
+        "clientId": "56ab0001-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff"
+      },
+      {
+        "id": "pos-rv-wallet",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-rv-oliver-learner",
+        "lines": [
+          {
+            "itemId": "mi-rv-jacket-potato",
+            "quantity": 1,
+            "unitPrice": 450
+          }
+        ],
+        "total": 450,
+        "currency": "GBP",
+        "payment": "wallet",
+        "walletEntryId": "we-rv-canteen",
+        "allergyOverride": null,
+        "at": "2026-12-09T12:00:00Z",
+        "clientId": "56ab0002-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "id": "pos-nb-wallet",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-nb-jordan-learner",
+        "lines": [
+          {
+            "itemId": "mi-nb-bean-wrap",
+            "quantity": 1,
+            "unitPrice": 650
+          }
+        ],
+        "total": 650,
+        "currency": "USD",
+        "payment": "wallet",
+        "walletEntryId": "we-nb-canteen",
+        "allergyOverride": null,
+        "at": "2026-12-09T12:00:00Z",
+        "clientId": "54cb0001-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff"
+      },
+      {
+        "id": "pos-ax-wallet",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-ax-vijay-learner",
+        "lines": [
+          {
+            "itemId": "mi-ax-chickpea-rice",
+            "quantity": 1,
+            "unitPrice": 8500
+          }
+        ],
+        "total": 8500,
+        "currency": "INR",
+        "payment": "wallet",
+        "walletEntryId": "we-ax-canteen",
+        "allergyOverride": null,
+        "at": "2026-12-09T12:00:00Z",
+        "clientId": "54cb0002-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-ax",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff"
+      },
+      {
+        "id": "pos-hm-wallet",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-hm-ethan-learner",
+        "lines": [
+          {
+            "itemId": "mi-hm-noodle-bowl",
+            "quantity": 1,
+            "unitPrice": 750
+          }
+        ],
+        "total": 750,
+        "currency": "SGD",
+        "payment": "wallet",
+        "walletEntryId": "we-hm-canteen",
+        "allergyOverride": null,
+        "at": "2026-12-09T12:00:00Z",
+        "clientId": "54cb0003-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-hm",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff"
+      },
+      {
+        "id": "ps-nb-cash",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "buyerKind": "guest",
+        "buyerRefId": null,
+        "lines": [
+          {
+            "itemId": "mi-nb-lemonade",
+            "quantity": 2,
+            "unitPrice": 225
+          }
+        ],
+        "total": 450,
+        "currency": "USD",
+        "payment": "cash",
+        "walletEntryId": null,
+        "allergyOverride": null,
+        "at": "2026-12-15T15:00:00Z",
+        "clientId": "54cb0004-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff"
+      },
+      {
+        "id": "ps-hm-meal-plan",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "buyerKind": "learner",
+        "buyerRefId": "rp-hm-ethan-learner",
+        "lines": [
+          {
+            "itemId": "mi-hm-noodle-bowl",
+            "quantity": 1,
+            "unitPrice": 750
+          }
+        ],
+        "total": 750,
+        "currency": "SGD",
+        "payment": "meal_plan",
+        "walletEntryId": null,
+        "allergyOverride": null,
+        "at": "2026-12-15T04:00:00Z",
+        "clientId": "54cb0005-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-pos-hm",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff"
+      }
+    ],
+    "demandForecasts": [
+      {
+        "id": "df-ls-pending",
+        "tenantId": "ten-ls",
+        "dailyMenuId": "dm-ls-lunch",
+        "aiGenerated": true,
+        "lines": [
+          {
+            "itemId": "mi-ls-egg-rice",
+            "expectedPortions": 32
+          },
+          {
+            "itemId": "mi-ls-apple",
+            "expectedPortions": 28
+          }
+        ],
+        "expectedWastePortions": 3,
+        "reasons": [
+          "Recent lunch menus show steady demand for rice dishes."
+        ],
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "createdAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "df-rv-accepted",
+        "tenantId": "ten-rv",
+        "dailyMenuId": "dm-rv-lunch",
+        "aiGenerated": true,
+        "lines": [
+          {
+            "itemId": "mi-rv-jacket-potato",
+            "expectedPortions": 58
+          }
+        ],
+        "expectedWastePortions": 4,
+        "reasons": [
+          "Attendance totals have been steady over the last four comparable lunch days."
+        ],
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "decidedAt": "2026-12-17T10:00:00Z",
+        "createdAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "df-nb-edited",
+        "tenantId": "ten-nb",
+        "dailyMenuId": "dm-nb-lunch",
+        "aiGenerated": true,
+        "lines": [
+          {
+            "itemId": "mi-nb-bean-wrap",
+            "expectedPortions": 90
+          }
+        ],
+        "expectedWastePortions": 8,
+        "reasons": [
+          "Similar wrap menus used fewer portions in the last two lunch services."
+        ],
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-12-17T10:15:00Z",
+        "createdAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "df-ax-rejected",
+        "tenantId": "ten-ax",
+        "dailyMenuId": "dm-ax-breakfast",
+        "aiGenerated": true,
+        "lines": [
+          {
+            "itemId": "mi-ax-poha",
+            "expectedPortions": 36
+          }
+        ],
+        "expectedWastePortions": 6,
+        "reasons": [
+          "Recent attendance totals were lower on comparable breakfast days."
+        ],
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-12-17T10:30:00Z",
+        "createdAt": "2026-12-17T09:00:00Z"
+      }
+    ],
+    "shopProducts": [
+      {
+        "id": "sp-ls-polo",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "name": "School polo",
+        "category": "uniform",
+        "gradeLevels": [
+          "Seedlings",
+          "Explorer"
+        ],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-ls-brush",
+        "tenantId": "ten-ls",
+        "campusId": null,
+        "name": "Wide paint brush",
+        "category": "stationery",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-ls-apron",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "name": "Art apron",
+        "category": "other",
+        "gradeLevels": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-rv-workbook",
+        "tenantId": "ten-rv",
+        "campusId": null,
+        "name": "Maths practice workbook",
+        "category": "books",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-rv-paper",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "name": "A4 paper",
+        "category": "stationery",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-rv-cap",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "name": "Field sports cap",
+        "category": "sports",
+        "gradeLevels": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-nb-studio-kit",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "name": "Studio tool kit",
+        "category": "kit",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-nb-clay",
+        "tenantId": "ten-nb",
+        "campusId": null,
+        "name": "Pottery clay",
+        "category": "other",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-nb-portfolio",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "name": "Drawing portfolio",
+        "category": "stationery",
+        "gradeLevels": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-ax-exam-guide",
+        "tenantId": "ten-ax",
+        "campusId": null,
+        "name": "Exam practice guide",
+        "category": "books",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-ax-pencils",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "name": "Exam pencils",
+        "category": "stationery",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-ax-folder",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "name": "Revision folder",
+        "category": "stationery",
+        "gradeLevels": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-hm-music-book",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "name": "Music practice book",
+        "category": "books",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-hm-cable",
+        "tenantId": "ten-hm",
+        "campusId": null,
+        "name": "Speaker cable",
+        "category": "kit",
+        "gradeLevels": [],
+        "active": true,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      },
+      {
+        "id": "sp-hm-bag",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "name": "Sheet music bag",
+        "category": "other",
+        "gradeLevels": [],
+        "active": false,
+        "createdAt": "2026-09-01T08:00:00Z",
+        "updatedAt": "2026-09-01T08:00:00Z"
+      }
+    ],
+    "shopVariants": [
+      {
+        "id": "sv-ls-polo-small",
+        "tenantId": "ten-ls",
+        "productId": "sp-ls-polo",
+        "label": "Small",
+        "sku": "POLO-S",
+        "price": 12500,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ls-polo-medium",
+        "tenantId": "ten-ls",
+        "productId": "sp-ls-polo",
+        "label": "Medium",
+        "sku": "POLO-M",
+        "price": 13500,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ls-brush-single",
+        "tenantId": "ten-ls",
+        "productId": "sp-ls-brush",
+        "label": "Single",
+        "sku": "BRUSH-ONE",
+        "price": 8000,
+        "currency": "INR",
+        "stockItemId": "item-ls-brush",
+        "active": true
+      },
+      {
+        "id": "sv-ls-brush-pair",
+        "tenantId": "ten-ls",
+        "productId": "sp-ls-brush",
+        "label": "Pair",
+        "sku": "BRUSH-TWO",
+        "price": 15000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ls-apron-red",
+        "tenantId": "ten-ls",
+        "productId": "sp-ls-apron",
+        "label": "Red",
+        "sku": "APRON-RED",
+        "price": 16000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": false
+      },
+      {
+        "id": "sv-rv-workbook-one",
+        "tenantId": "ten-rv",
+        "productId": "sp-rv-workbook",
+        "label": "Book 1",
+        "sku": "MATHS-ONE",
+        "price": 1100,
+        "currency": "GBP",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-rv-workbook-two",
+        "tenantId": "ten-rv",
+        "productId": "sp-rv-workbook",
+        "label": "Book 2",
+        "sku": "MATHS-TWO",
+        "price": 1200,
+        "currency": "GBP",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-rv-paper-ream",
+        "tenantId": "ten-rv",
+        "productId": "sp-rv-paper",
+        "label": "Ream",
+        "sku": "A4-REAM",
+        "price": 550,
+        "currency": "GBP",
+        "stockItemId": "item-rv-paper",
+        "active": true
+      },
+      {
+        "id": "sv-rv-paper-case",
+        "tenantId": "ten-rv",
+        "productId": "sp-rv-paper",
+        "label": "Case",
+        "sku": "A4-CASE",
+        "price": 2600,
+        "currency": "GBP",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-rv-cap-navy",
+        "tenantId": "ten-rv",
+        "productId": "sp-rv-cap",
+        "label": "Navy",
+        "sku": "CAP-NAVY",
+        "price": 850,
+        "currency": "GBP",
+        "stockItemId": null,
+        "active": false
+      },
+      {
+        "id": "sv-nb-kit-starter",
+        "tenantId": "ten-nb",
+        "productId": "sp-nb-studio-kit",
+        "label": "Starter",
+        "sku": "STUDIO-START",
+        "price": 1400,
+        "currency": "USD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-nb-kit-extended",
+        "tenantId": "ten-nb",
+        "productId": "sp-nb-studio-kit",
+        "label": "Extended",
+        "sku": "STUDIO-EXT",
+        "price": 2400,
+        "currency": "USD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-nb-clay-one-kg",
+        "tenantId": "ten-nb",
+        "productId": "sp-nb-clay",
+        "label": "1 kg",
+        "sku": "CLAY-ONE",
+        "price": 400,
+        "currency": "USD",
+        "stockItemId": "item-nb-clay",
+        "active": true
+      },
+      {
+        "id": "sv-nb-clay-two-kg",
+        "tenantId": "ten-nb",
+        "productId": "sp-nb-clay",
+        "label": "2 kg",
+        "sku": "CLAY-TWO",
+        "price": 750,
+        "currency": "USD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-nb-portfolio-a3",
+        "tenantId": "ten-nb",
+        "productId": "sp-nb-portfolio",
+        "label": "A3",
+        "sku": "PORTFOLIO-A3",
+        "price": 750,
+        "currency": "USD",
+        "stockItemId": null,
+        "active": false
+      },
+      {
+        "id": "sv-ax-guide-foundation",
+        "tenantId": "ten-ax",
+        "productId": "sp-ax-exam-guide",
+        "label": "Foundation",
+        "sku": "GUIDE-FDN",
+        "price": 18000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ax-guide-advanced",
+        "tenantId": "ten-ax",
+        "productId": "sp-ax-exam-guide",
+        "label": "Advanced",
+        "sku": "GUIDE-ADV",
+        "price": 22000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ax-pencils-box",
+        "tenantId": "ten-ax",
+        "productId": "sp-ax-pencils",
+        "label": "Box",
+        "sku": "PENCILS-BOX",
+        "price": 14000,
+        "currency": "INR",
+        "stockItemId": "item-ax-pencil",
+        "active": true
+      },
+      {
+        "id": "sv-ax-pencils-twin",
+        "tenantId": "ten-ax",
+        "productId": "sp-ax-pencils",
+        "label": "Two boxes",
+        "sku": "PENCILS-TWIN",
+        "price": 27000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-ax-folder-a4",
+        "tenantId": "ten-ax",
+        "productId": "sp-ax-folder",
+        "label": "A4",
+        "sku": "FOLDER-A4",
+        "price": 7000,
+        "currency": "INR",
+        "stockItemId": null,
+        "active": false
+      },
+      {
+        "id": "sv-hm-book-beginner",
+        "tenantId": "ten-hm",
+        "productId": "sp-hm-music-book",
+        "label": "Beginner",
+        "sku": "MUSIC-BEG",
+        "price": 1800,
+        "currency": "SGD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-hm-book-intermediate",
+        "tenantId": "ten-hm",
+        "productId": "sp-hm-music-book",
+        "label": "Intermediate",
+        "sku": "MUSIC-INT",
+        "price": 2200,
+        "currency": "SGD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-hm-cable-short",
+        "tenantId": "ten-hm",
+        "productId": "sp-hm-cable",
+        "label": "1 m",
+        "sku": "CABLE-ONE",
+        "price": 400,
+        "currency": "SGD",
+        "stockItemId": "item-hm-cable",
+        "active": true
+      },
+      {
+        "id": "sv-hm-cable-long",
+        "tenantId": "ten-hm",
+        "productId": "sp-hm-cable",
+        "label": "3 m",
+        "sku": "CABLE-THREE",
+        "price": 1100,
+        "currency": "SGD",
+        "stockItemId": null,
+        "active": true
+      },
+      {
+        "id": "sv-hm-bag-canvas",
+        "tenantId": "ten-hm",
+        "productId": "sp-hm-bag",
+        "label": "Canvas",
+        "sku": "BAG-CANVAS",
+        "price": 1250,
+        "currency": "SGD",
+        "stockItemId": null,
+        "active": false
+      }
+    ],
+    "shopOrders": [
+      {
+        "walletEntryId": null,
+        "providerReference": null,
+        "collectedAt": null,
+        "id": "so-ls-wallet",
+        "campusId": "cmp-ls-main",
+        "payment": "wallet",
+        "status": "cancelled",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-11T12:00:00Z",
+        "tenantId": "ten-ls",
+        "currency": "INR",
+        "learnerId": "lrn-ls-kavya",
+        "placedByPersonId": "per-ls-arjun",
+        "lines": [
+          {
+            "variantId": "sv-ls-polo-small",
+            "quantity": 1,
+            "unitPrice": 12500
+          }
+        ],
+        "total": 12500
+      },
+      {
+        "walletEntryId": "we-rv-store",
+        "providerReference": null,
+        "collectedAt": "2026-12-11T09:30:00Z",
+        "id": "so-rv-wallet",
+        "campusId": "cmp-rv-north",
+        "payment": "wallet",
+        "status": "collected",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-11T09:30:00Z",
+        "tenantId": "ten-rv",
+        "currency": "GBP",
+        "learnerId": "lrn-rv-oliver",
+        "placedByPersonId": "per-rv-grace",
+        "lines": [
+          {
+            "variantId": "sv-rv-paper-ream",
+            "quantity": 2,
+            "unitPrice": 550
+          }
+        ],
+        "total": 1100
+      },
+      {
+        "walletEntryId": "we-nb-store",
+        "providerReference": null,
+        "collectedAt": null,
+        "id": "so-nb-wallet",
+        "campusId": "cmp-nb-main",
+        "payment": "wallet",
+        "status": "paid",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-10T12:00:00Z",
+        "tenantId": "ten-nb",
+        "currency": "USD",
+        "learnerId": "lrn-nb-jordan",
+        "placedByPersonId": "per-nb-marcus",
+        "lines": [
+          {
+            "variantId": "sv-nb-kit-starter",
+            "quantity": 1,
+            "unitPrice": 1400
+          }
+        ],
+        "total": 1400
+      },
+      {
+        "walletEntryId": "we-ax-store",
+        "providerReference": null,
+        "collectedAt": null,
+        "id": "so-ax-wallet",
+        "campusId": "cmp-ax-main",
+        "payment": "wallet",
+        "status": "ready",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-11T10:00:00Z",
+        "tenantId": "ten-ax",
+        "currency": "INR",
+        "learnerId": "lrn-ax-vijay",
+        "placedByPersonId": "per-ax-meena",
+        "lines": [
+          {
+            "variantId": "sv-ax-guide-foundation",
+            "quantity": 1,
+            "unitPrice": 18000
+          }
+        ],
+        "total": 18000
+      },
+      {
+        "walletEntryId": "we-hm-store",
+        "providerReference": null,
+        "collectedAt": null,
+        "id": "so-hm-wallet",
+        "campusId": "cmp-hm-main",
+        "payment": "wallet",
+        "status": "ready",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-11T09:00:00Z",
+        "tenantId": "ten-hm",
+        "currency": "SGD",
+        "learnerId": "lrn-hm-ethan",
+        "placedByPersonId": "per-hm-daniel",
+        "lines": [
+          {
+            "variantId": "sv-hm-book-beginner",
+            "quantity": 1,
+            "unitPrice": 1800
+          }
+        ],
+        "total": 1800
+      },
+      {
+        "walletEntryId": null,
+        "providerReference": "pay_demo_ls_0001",
+        "collectedAt": null,
+        "id": "so-ls-online",
+        "campusId": "cmp-ls-main",
+        "payment": "online",
+        "status": "paid",
+        "createdAt": "2026-12-15T08:00:00Z",
+        "updatedAt": "2026-12-15T08:03:00Z",
+        "tenantId": "ten-ls",
+        "currency": "INR",
+        "learnerId": "lrn-ls-rohan",
+        "placedByPersonId": "per-ls-sunita",
+        "lines": [
+          {
+            "variantId": "sv-ls-polo-medium",
+            "quantity": 1,
+            "unitPrice": 13500
+          }
+        ],
+        "total": 13500
+      },
+      {
+        "walletEntryId": null,
+        "providerReference": null,
+        "collectedAt": null,
+        "id": "so-rv-collection",
+        "campusId": "cmp-rv-north",
+        "payment": "cash_on_collection",
+        "status": "placed",
+        "createdAt": "2026-12-16T13:00:00Z",
+        "updatedAt": "2026-12-16T13:00:00Z",
+        "tenantId": "ten-rv",
+        "currency": "GBP",
+        "learnerId": "lrn-rv-oliver",
+        "placedByPersonId": "per-rv-grace",
+        "lines": [
+          {
+            "variantId": "sv-rv-workbook-one",
+            "quantity": 1,
+            "unitPrice": 1100
+          }
+        ],
+        "total": 1100
+      }
+    ],
+    "shopSales": [
+      {
+        "id": "ss-ls-cash",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "kind": "sale",
+        "returnsSaleId": null,
+        "lines": [
+          {
+            "variantId": "sv-ls-brush-single",
+            "quantity": 1,
+            "unitPrice": 8000
+          }
+        ],
+        "total": 8000,
+        "currency": "INR",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-12T09:00:00Z",
+        "clientId": "55ca0001-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff"
+      },
+      {
+        "id": "ss-rv-cash",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "kind": "sale",
+        "returnsSaleId": null,
+        "lines": [
+          {
+            "variantId": "sv-rv-paper-ream",
+            "quantity": 3,
+            "unitPrice": 550
+          }
+        ],
+        "total": 1650,
+        "currency": "GBP",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-12T09:00:00Z",
+        "clientId": "55ca0002-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "id": "ss-nb-cash",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "kind": "sale",
+        "returnsSaleId": null,
+        "lines": [
+          {
+            "variantId": "sv-nb-clay-one-kg",
+            "quantity": 1,
+            "unitPrice": 400
+          }
+        ],
+        "total": 400,
+        "currency": "USD",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-12T09:00:00Z",
+        "clientId": "55ca0003-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff"
+      },
+      {
+        "id": "ss-ax-cash",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "kind": "sale",
+        "returnsSaleId": null,
+        "lines": [
+          {
+            "variantId": "sv-ax-pencils-box",
+            "quantity": 2,
+            "unitPrice": 14000
+          }
+        ],
+        "total": 28000,
+        "currency": "INR",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-12T09:00:00Z",
+        "clientId": "55ca0004-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-ax",
+        "recordedByStaffProfileId": "rp-ax-karthik-staff"
+      },
+      {
+        "id": "ss-hm-cash",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "kind": "sale",
+        "returnsSaleId": null,
+        "lines": [
+          {
+            "variantId": "sv-hm-cable-short",
+            "quantity": 2,
+            "unitPrice": 400
+          }
+        ],
+        "total": 800,
+        "currency": "SGD",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-12T09:00:00Z",
+        "clientId": "55ca0005-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-hm",
+        "recordedByStaffProfileId": "rp-hm-weiling-staff"
+      },
+      {
+        "id": "ss-ls-return",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "kind": "return",
+        "returnsSaleId": "ss-ls-cash",
+        "lines": [
+          {
+            "variantId": "sv-ls-brush-single",
+            "quantity": -1,
+            "unitPrice": 8000
+          }
+        ],
+        "total": -8000,
+        "currency": "INR",
+        "payment": "cash",
+        "walletEntryId": null,
+        "at": "2026-12-13T09:00:00Z",
+        "clientId": "55ca0006-ed4a-4af1-8ab1-ac4a5b6c7d8e",
+        "deviceId": "dev-shop-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff"
+      }
+    ],
+    "restockSuggestions": [
+      {
+        "id": "rsg-rv-pending",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "aiGenerated": true,
+        "createdAt": "2026-12-14T08:00:00Z",
+        "lines": [
+          {
+            "variantId": "sv-rv-paper-ream",
+            "suggestedQuantity": 20
+          }
+        ],
+        "reasons": [
+          "Till sales and campus collections used five reams.",
+          "Stock was below its reorder level after a transfer."
+        ],
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null
+      },
+      {
+        "id": "rsg-ax-accepted",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "aiGenerated": true,
+        "createdAt": "2026-12-14T08:00:00Z",
+        "lines": [
+          {
+            "variantId": "sv-ax-pencils-box",
+            "suggestedQuantity": 20
+          }
+        ],
+        "reasons": [
+          "The till sold two boxes of pencils.",
+          "Stock was already below its reorder level."
+        ],
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-ax-karthik-staff",
+        "decidedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "id": "rsg-ls-edited",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "aiGenerated": true,
+        "createdAt": "2026-12-14T08:00:00Z",
+        "lines": [
+          {
+            "variantId": "sv-ls-brush-single",
+            "suggestedQuantity": 4
+          }
+        ],
+        "reasons": [
+          "A till return offset the brush sale.",
+          "The previous stock receipt was sixteen brushes."
+        ],
+        "decision": "edited",
+        "decidedByStaffProfileId": "rp-ls-arjun-staff",
+        "decidedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "id": "rsg-nb-rejected",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "aiGenerated": true,
+        "createdAt": "2026-12-14T08:00:00Z",
+        "lines": [
+          {
+            "variantId": "sv-nb-clay-one-kg",
+            "suggestedQuantity": 10
+          }
+        ],
+        "reasons": [
+          "The till sold one kilogram of clay.",
+          "The previous stock receipt was twenty-five kilograms."
+        ],
+        "decision": "rejected",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "transportRoutes": [
+      {
+        "id": "m52rt-ls-inbound",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "code": "LS-AM",
+        "name": "Morning campus shuttle",
+        "direction": "to_campus",
+        "stops": [
+          {
+            "name": "Lake Road stop",
+            "latitude": 12.966,
+            "longitude": 77.67,
+            "id": "m52rs-ls-inbound-first",
+            "order": 1,
+            "scheduledTime": "07:25"
+          },
+          {
+            "name": "Market Square stop",
+            "latitude": 12.971,
+            "longitude": 77.656,
+            "id": "m52rs-ls-inbound-second",
+            "order": 2,
+            "scheduledTime": "07:35"
+          },
+          {
+            "name": "Park Gate stop",
+            "latitude": 12.978,
+            "longitude": 77.646,
+            "id": "m52rs-ls-inbound-third",
+            "order": 3,
+            "scheduledTime": "07:45"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-ls-outbound",
+        "tenantId": "ten-ls",
+        "campusId": "cmp-ls-main",
+        "code": "LS-PM",
+        "name": "Afternoon campus shuttle",
+        "direction": "from_campus",
+        "stops": [
+          {
+            "name": "Park Gate stop",
+            "latitude": 12.978,
+            "longitude": 77.646,
+            "id": "m52rs-ls-outbound-first",
+            "order": 1,
+            "scheduledTime": "15:40"
+          },
+          {
+            "name": "Market Square stop",
+            "latitude": 12.971,
+            "longitude": 77.656,
+            "id": "m52rs-ls-outbound-second",
+            "order": 2,
+            "scheduledTime": "15:50"
+          },
+          {
+            "name": "Lake Road stop",
+            "latitude": 12.966,
+            "longitude": 77.67,
+            "id": "m52rs-ls-outbound-third",
+            "order": 3,
+            "scheduledTime": "16:00"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-rv-inbound",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "code": "RV-AM",
+        "name": "Morning campus shuttle",
+        "direction": "to_campus",
+        "stops": [
+          {
+            "name": "Hill Park stop",
+            "latitude": 53.833,
+            "longitude": -1.589,
+            "id": "m52rs-rv-inbound-first",
+            "order": 1,
+            "scheduledTime": "07:25"
+          },
+          {
+            "name": "Library Square stop",
+            "latitude": 53.824,
+            "longitude": -1.569,
+            "id": "m52rs-rv-inbound-second",
+            "order": 2,
+            "scheduledTime": "07:35"
+          },
+          {
+            "name": "North Parade stop",
+            "latitude": 53.813,
+            "longitude": -1.55,
+            "id": "m52rs-rv-inbound-third",
+            "order": 3,
+            "scheduledTime": "07:45"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-rv-outbound",
+        "tenantId": "ten-rv",
+        "campusId": "cmp-rv-north",
+        "code": "RV-PM",
+        "name": "Afternoon campus shuttle",
+        "direction": "from_campus",
+        "stops": [
+          {
+            "name": "North Parade stop",
+            "latitude": 53.813,
+            "longitude": -1.55,
+            "id": "m52rs-rv-outbound-first",
+            "order": 1,
+            "scheduledTime": "15:40"
+          },
+          {
+            "name": "Library Square stop",
+            "latitude": 53.824,
+            "longitude": -1.569,
+            "id": "m52rs-rv-outbound-second",
+            "order": 2,
+            "scheduledTime": "15:50"
+          },
+          {
+            "name": "Hill Park stop",
+            "latitude": 53.833,
+            "longitude": -1.589,
+            "id": "m52rs-rv-outbound-third",
+            "order": 3,
+            "scheduledTime": "16:00"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-nb-inbound",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "code": "NB-AM",
+        "name": "Morning campus shuttle",
+        "direction": "to_campus",
+        "stops": [
+          {
+            "name": "West Park stop",
+            "latitude": 42.683,
+            "longitude": -73.833,
+            "id": "m52rs-nb-inbound-first",
+            "order": 1,
+            "scheduledTime": "07:25"
+          },
+          {
+            "name": "Civic Plaza stop",
+            "latitude": 42.676,
+            "longitude": -73.814,
+            "id": "m52rs-nb-inbound-second",
+            "order": 2,
+            "scheduledTime": "07:35"
+          },
+          {
+            "name": "College Green stop",
+            "latitude": 42.666,
+            "longitude": -73.796,
+            "id": "m52rs-nb-inbound-third",
+            "order": 3,
+            "scheduledTime": "07:45"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-nb-outbound",
+        "tenantId": "ten-nb",
+        "campusId": "cmp-nb-main",
+        "code": "NB-PM",
+        "name": "Afternoon campus shuttle",
+        "direction": "from_campus",
+        "stops": [
+          {
+            "name": "College Green stop",
+            "latitude": 42.666,
+            "longitude": -73.796,
+            "id": "m52rs-nb-outbound-first",
+            "order": 1,
+            "scheduledTime": "15:40"
+          },
+          {
+            "name": "Civic Plaza stop",
+            "latitude": 42.676,
+            "longitude": -73.814,
+            "id": "m52rs-nb-outbound-second",
+            "order": 2,
+            "scheduledTime": "15:50"
+          },
+          {
+            "name": "West Park stop",
+            "latitude": 42.683,
+            "longitude": -73.833,
+            "id": "m52rs-nb-outbound-third",
+            "order": 3,
+            "scheduledTime": "16:00"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-ax-inbound",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "code": "AX-AM",
+        "name": "Morning campus shuttle",
+        "direction": "to_campus",
+        "stops": [
+          {
+            "name": "Garden Road stop",
+            "latitude": 13.039,
+            "longitude": 80.221,
+            "id": "m52rs-ax-inbound-first",
+            "order": 1,
+            "scheduledTime": "07:25"
+          },
+          {
+            "name": "Clock Tower stop",
+            "latitude": 13.049,
+            "longitude": 80.236,
+            "id": "m52rs-ax-inbound-second",
+            "order": 2,
+            "scheduledTime": "07:35"
+          },
+          {
+            "name": "Museum Gate stop",
+            "latitude": 13.06,
+            "longitude": 80.253,
+            "id": "m52rs-ax-inbound-third",
+            "order": 3,
+            "scheduledTime": "07:45"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-ax-outbound",
+        "tenantId": "ten-ax",
+        "campusId": "cmp-ax-main",
+        "code": "AX-PM",
+        "name": "Afternoon campus shuttle",
+        "direction": "from_campus",
+        "stops": [
+          {
+            "name": "Museum Gate stop",
+            "latitude": 13.06,
+            "longitude": 80.253,
+            "id": "m52rs-ax-outbound-first",
+            "order": 1,
+            "scheduledTime": "15:40"
+          },
+          {
+            "name": "Clock Tower stop",
+            "latitude": 13.049,
+            "longitude": 80.236,
+            "id": "m52rs-ax-outbound-second",
+            "order": 2,
+            "scheduledTime": "15:50"
+          },
+          {
+            "name": "Garden Road stop",
+            "latitude": 13.039,
+            "longitude": 80.221,
+            "id": "m52rs-ax-outbound-third",
+            "order": 3,
+            "scheduledTime": "16:00"
+          }
+        ],
+        "active": false
+      },
+      {
+        "id": "m52rt-hm-inbound",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "code": "HM-AM",
+        "name": "Morning campus shuttle",
+        "direction": "to_campus",
+        "stops": [
+          {
+            "name": "Reservoir Park stop",
+            "latitude": 1.369,
+            "longitude": 103.841,
+            "id": "m52rs-hm-inbound-first",
+            "order": 1,
+            "scheduledTime": "07:25"
+          },
+          {
+            "name": "Community Hall stop",
+            "latitude": 1.354,
+            "longitude": 103.848,
+            "id": "m52rs-hm-inbound-second",
+            "order": 2,
+            "scheduledTime": "07:35"
+          },
+          {
+            "name": "Arts Plaza stop",
+            "latitude": 1.339,
+            "longitude": 103.854,
+            "id": "m52rs-hm-inbound-third",
+            "order": 3,
+            "scheduledTime": "07:45"
+          }
+        ],
+        "active": true
+      },
+      {
+        "id": "m52rt-hm-outbound",
+        "tenantId": "ten-hm",
+        "campusId": "cmp-hm-main",
+        "code": "HM-PM",
+        "name": "Afternoon campus shuttle",
+        "direction": "from_campus",
+        "stops": [
+          {
+            "name": "Arts Plaza stop",
+            "latitude": 1.339,
+            "longitude": 103.854,
+            "id": "m52rs-hm-outbound-first",
+            "order": 1,
+            "scheduledTime": "15:40"
+          },
+          {
+            "name": "Community Hall stop",
+            "latitude": 1.354,
+            "longitude": 103.848,
+            "id": "m52rs-hm-outbound-second",
+            "order": 2,
+            "scheduledTime": "15:50"
+          },
+          {
+            "name": "Reservoir Park stop",
+            "latitude": 1.369,
+            "longitude": 103.841,
+            "id": "m52rs-hm-outbound-third",
+            "order": 3,
+            "scheduledTime": "16:00"
+          }
+        ],
+        "active": true
+      }
+    ],
+    "vehicles": [
+      {
+        "id": "m52vh-ls-bus",
+        "tenantId": "ten-ls",
+        "plate": "DEMO LS 01",
+        "seats": 36,
+        "kind": "bus",
+        "trackerProvider": "Demo GPS",
+        "fitnessCertificateExpiresOn": "2027-09-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-ls-minibus",
+        "tenantId": "ten-ls",
+        "plate": "DEMO LS 02",
+        "seats": 16,
+        "kind": "minibus",
+        "trackerProvider": null,
+        "fitnessCertificateExpiresOn": "2027-08-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-rv-bus",
+        "tenantId": "ten-rv",
+        "plate": "DEMO RV 01",
+        "seats": 36,
+        "kind": "bus",
+        "trackerProvider": "Demo GPS",
+        "fitnessCertificateExpiresOn": "2027-09-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-rv-minibus",
+        "tenantId": "ten-rv",
+        "plate": "DEMO RV 02",
+        "seats": 16,
+        "kind": "minibus",
+        "trackerProvider": null,
+        "fitnessCertificateExpiresOn": "2027-08-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-nb-bus",
+        "tenantId": "ten-nb",
+        "plate": "DEMO NB 01",
+        "seats": 36,
+        "kind": "bus",
+        "trackerProvider": "Demo GPS",
+        "fitnessCertificateExpiresOn": "2027-09-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-nb-minibus",
+        "tenantId": "ten-nb",
+        "plate": "DEMO NB 02",
+        "seats": 16,
+        "kind": "minibus",
+        "trackerProvider": null,
+        "fitnessCertificateExpiresOn": "2027-08-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-ax-bus",
+        "tenantId": "ten-ax",
+        "plate": "DEMO AX 01",
+        "seats": 36,
+        "kind": "bus",
+        "trackerProvider": "Demo GPS",
+        "fitnessCertificateExpiresOn": "2027-09-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-ax-minibus",
+        "tenantId": "ten-ax",
+        "plate": "DEMO AX 02",
+        "seats": 16,
+        "kind": "minibus",
+        "trackerProvider": null,
+        "fitnessCertificateExpiresOn": "2026-11-30",
+        "active": false
+      },
+      {
+        "id": "m52vh-hm-bus",
+        "tenantId": "ten-hm",
+        "plate": "DEMO HM 01",
+        "seats": 36,
+        "kind": "bus",
+        "trackerProvider": "Demo GPS",
+        "fitnessCertificateExpiresOn": "2027-09-01",
+        "active": true
+      },
+      {
+        "id": "m52vh-hm-minibus",
+        "tenantId": "ten-hm",
+        "plate": "DEMO HM 02",
+        "seats": 16,
+        "kind": "minibus",
+        "trackerProvider": null,
+        "fitnessCertificateExpiresOn": "2027-08-01",
+        "active": true
+      }
+    ],
+    "driverAssignments": [
+      {
+        "id": "m52da-ls-bus",
+        "tenantId": "ten-ls",
+        "vehicleId": "m52vh-ls-bus",
+        "driverStaffProfileId": "rp-ls-arjun-staff",
+        "attendantStaffProfileId": null,
+        "validFrom": "2026-12-01",
+        "validTo": null
+      },
+      {
+        "id": "m52da-rv-bus",
+        "tenantId": "ten-rv",
+        "vehicleId": "m52vh-rv-bus",
+        "driverStaffProfileId": "rp-rv-tom-staff",
+        "attendantStaffProfileId": "rp-rv-helen-staff",
+        "validFrom": "2026-12-01",
+        "validTo": null
+      },
+      {
+        "id": "m52da-nb-bus",
+        "tenantId": "ten-nb",
+        "vehicleId": "m52vh-nb-bus",
+        "driverStaffProfileId": "rp-nb-robert-staff",
+        "attendantStaffProfileId": null,
+        "validFrom": "2026-12-01",
+        "validTo": null
+      },
+      {
+        "id": "m52da-ax-bus",
+        "tenantId": "ten-ax",
+        "vehicleId": "m52vh-ax-bus",
+        "driverStaffProfileId": "rp-ax-karthik-staff",
+        "attendantStaffProfileId": null,
+        "validFrom": "2026-12-01",
+        "validTo": null
+      },
+      {
+        "id": "m52da-hm-bus",
+        "tenantId": "ten-hm",
+        "vehicleId": "m52vh-hm-bus",
+        "driverStaffProfileId": "rp-hm-weiling-staff",
+        "attendantStaffProfileId": null,
+        "validFrom": "2026-12-01",
+        "validTo": null
+      },
+      {
+        "id": "m52da-ax-minibus",
+        "tenantId": "ten-ax",
+        "vehicleId": "m52vh-ax-minibus",
+        "driverStaffProfileId": "rp-ax-karthik-staff",
+        "attendantStaffProfileId": null,
+        "validFrom": "2026-09-01",
+        "validTo": "2026-11-30"
+      }
+    ],
+    "stopAssignments": [
+      {
+        "tenantId": "ten-ls",
+        "routeId": "m52rt-ls-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ls-first",
+        "learnerId": "lrn-ls-kavya",
+        "stopId": "m52rs-ls-inbound-first",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-ls",
+        "routeId": "m52rt-ls-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ls-second",
+        "learnerId": "lrn-ls-rohan",
+        "stopId": "m52rs-ls-inbound-second",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-ls",
+        "routeId": "m52rt-ls-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ls-third",
+        "learnerId": "lrn-ls-ishaan",
+        "stopId": "m52rs-ls-inbound-third",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "routeId": "m52rt-rv-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-rv-first",
+        "learnerId": "lrn-rv-oliver",
+        "stopId": "m52rs-rv-inbound-first",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "routeId": "m52rt-rv-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-rv-second",
+        "learnerId": "lrn-rv-mia",
+        "stopId": "m52rs-rv-inbound-second",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "routeId": "m52rt-rv-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-rv-third",
+        "learnerId": "lrn-rv-leo",
+        "stopId": "m52rs-rv-inbound-third",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-nb",
+        "routeId": "m52rt-nb-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-nb-first",
+        "learnerId": "lrn-nb-jordan",
+        "stopId": "m52rs-nb-inbound-first",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-nb",
+        "routeId": "m52rt-nb-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-nb-second",
+        "learnerId": "lrn-nb-sofia",
+        "stopId": "m52rs-nb-inbound-second",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-nb",
+        "routeId": "m52rt-nb-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-nb-third",
+        "learnerId": "lrn-nb-aiden",
+        "stopId": "m52rs-nb-inbound-third",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-ax",
+        "routeId": "m52rt-ax-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ax-first",
+        "learnerId": "lrn-ax-vijay",
+        "stopId": "m52rs-ax-inbound-first",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-ax",
+        "routeId": "m52rt-ax-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ax-second",
+        "learnerId": "lrn-ax-divya",
+        "stopId": "m52rs-ax-inbound-second",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-ax",
+        "routeId": "m52rt-ax-inbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-ax-third",
+        "learnerId": "lrn-ax-arun",
+        "stopId": "m52rs-ax-inbound-third",
+        "validTo": "2026-12-12"
+      },
+      {
+        "tenantId": "ten-hm",
+        "routeId": "m52rt-hm-outbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-hm-first",
+        "learnerId": "lrn-hm-ethan",
+        "stopId": "m52rs-hm-outbound-first",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-hm",
+        "routeId": "m52rt-hm-outbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-hm-second",
+        "learnerId": "lrn-hm-chloe",
+        "stopId": "m52rs-hm-outbound-second",
+        "validTo": null
+      },
+      {
+        "tenantId": "ten-hm",
+        "routeId": "m52rt-hm-outbound",
+        "createdAt": "2026-12-01T00:00:00Z",
+        "validFrom": "2026-12-01",
+        "id": "m52sa-hm-third",
+        "learnerId": "lrn-hm-rachel",
+        "stopId": "m52rs-hm-outbound-third",
+        "validTo": null
+      }
+    ],
+    "transportTrips": [
+      {
+        "id": "m52tp-ls-daily",
+        "tenantId": "ten-ls",
+        "routeId": "m52rt-ls-inbound",
+        "vehicleId": "m52vh-ls-bus",
+        "date": "2026-12-17",
+        "status": "completed",
+        "startedAt": "2026-12-17T01:55:00Z",
+        "endedAt": "2026-12-17T02:30:00Z",
+        "delayMinutes": null
+      },
+      {
+        "id": "m52tp-rv-daily",
+        "tenantId": "ten-rv",
+        "routeId": "m52rt-rv-inbound",
+        "vehicleId": "m52vh-rv-bus",
+        "date": "2026-12-18",
+        "status": "running",
+        "startedAt": "2026-12-18T07:37:00Z",
+        "endedAt": null,
+        "delayMinutes": 12
+      },
+      {
+        "id": "m52tp-nb-daily",
+        "tenantId": "ten-nb",
+        "routeId": "m52rt-nb-inbound",
+        "vehicleId": "m52vh-nb-bus",
+        "date": "2026-12-18",
+        "status": "scheduled",
+        "startedAt": null,
+        "endedAt": null,
+        "delayMinutes": null
+      },
+      {
+        "id": "m52tp-ax-daily",
+        "tenantId": "ten-ax",
+        "routeId": "m52rt-ax-inbound",
+        "vehicleId": "m52vh-ax-bus",
+        "date": "2026-12-18",
+        "status": "cancelled",
+        "startedAt": null,
+        "endedAt": null,
+        "delayMinutes": null
+      },
+      {
+        "id": "m52tp-hm-daily",
+        "tenantId": "ten-hm",
+        "routeId": "m52rt-hm-outbound",
+        "vehicleId": "m52vh-hm-bus",
+        "date": "2026-12-17",
+        "status": "completed",
+        "startedAt": "2026-12-17T07:30:00Z",
+        "endedAt": "2026-12-17T08:05:00Z",
+        "delayMinutes": null
+      }
+    ],
+    "vehiclePositions": [
+      {
+        "vehicleId": "m52vh-ls-bus",
+        "tripId": "m52tp-ls-daily",
+        "at": "2026-12-17T01:55:00.000Z",
+        "latitude": 12.966,
+        "longitude": 77.67,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-ls-bus",
+        "tripId": "m52tp-ls-daily",
+        "at": "2026-12-17T02:05:00.000Z",
+        "latitude": 12.971,
+        "longitude": 77.656,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-ls-bus",
+        "tripId": "m52tp-ls-daily",
+        "at": "2026-12-17T02:15:00.000Z",
+        "latitude": 12.978,
+        "longitude": 77.646,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-rv-bus",
+        "tripId": "m52tp-rv-daily",
+        "at": "2026-12-18T07:37:00.000Z",
+        "latitude": 53.833,
+        "longitude": -1.589,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-rv-bus",
+        "tripId": "m52tp-rv-daily",
+        "at": "2026-12-18T07:47:00.000Z",
+        "latitude": 53.824,
+        "longitude": -1.569,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-rv-bus",
+        "tripId": "m52tp-rv-daily",
+        "at": "2026-12-18T07:57:00.000Z",
+        "latitude": 53.813,
+        "longitude": -1.55,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-hm-bus",
+        "tripId": "m52tp-hm-daily",
+        "at": "2026-12-17T07:40:00.000Z",
+        "latitude": 1.339,
+        "longitude": 103.854,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-hm-bus",
+        "tripId": "m52tp-hm-daily",
+        "at": "2026-12-17T07:50:00.000Z",
+        "latitude": 1.354,
+        "longitude": 103.848,
+        "speedKph": 0
+      },
+      {
+        "vehicleId": "m52vh-hm-bus",
+        "tripId": "m52tp-hm-daily",
+        "at": "2026-12-17T08:00:00.000Z",
+        "latitude": 1.369,
+        "longitude": 103.841,
+        "speedKph": 0
+      }
+    ],
+    "boardingScans": [
+      {
+        "id": "m52bs-ls-absent",
+        "event": "absent",
+        "method": "manual",
+        "clientId": "52bc000a-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-m52bus-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "tripId": "m52tp-ls-daily",
+        "learnerId": "lrn-ls-kavya",
+        "stopId": "m52rs-ls-inbound-first",
+        "at": "2026-12-17T01:55:00.000Z"
+      },
+      {
+        "id": "m52bs-ls-correction",
+        "event": "boarded",
+        "method": "manual",
+        "clientId": "52bc000b-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-m52bus-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "tripId": "m52tp-ls-daily",
+        "learnerId": "lrn-ls-kavya",
+        "stopId": "m52rs-ls-inbound-first",
+        "at": "2026-12-17T01:56:00.000Z"
+      },
+      {
+        "id": "m52bs-ls-boarded",
+        "event": "boarded",
+        "method": "card",
+        "clientId": "52bc000c-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-m52bus-ls",
+        "recordedByStaffProfileId": "rp-ls-arjun-staff",
+        "tenantId": "ten-ls",
+        "tripId": "m52tp-ls-daily",
+        "learnerId": "lrn-ls-rohan",
+        "stopId": "m52rs-ls-inbound-second",
+        "at": "2026-12-17T02:05:00.000Z"
+      },
+      {
+        "id": "m52bs-rv-boarded",
+        "event": "boarded",
+        "method": "qr",
+        "clientId": "52bc000d-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": "dev-m52bus-rv",
+        "recordedByStaffProfileId": "rp-rv-helen-staff",
+        "tenantId": "ten-rv",
+        "tripId": "m52tp-rv-daily",
+        "learnerId": "lrn-rv-oliver",
+        "stopId": "m52rs-rv-inbound-first",
+        "at": "2026-12-18T07:37:00.000Z"
+      },
+      {
+        "id": "m52bs-hm-alighted",
+        "event": "alighted",
+        "method": "manual",
+        "clientId": "52bc000e-ed4a-4af1-8ab1-6c4a5b6c7d8e",
+        "deviceId": null,
+        "recordedByStaffProfileId": "rp-hm-weiling-staff",
+        "tenantId": "ten-hm",
+        "tripId": "m52tp-hm-daily",
+        "learnerId": "lrn-hm-rachel",
+        "stopId": "m52rs-hm-outbound-third",
+        "at": "2026-12-17T08:00:00.000Z"
+      }
+    ],
+    "delayAlerts": [
+      {
+        "id": "m52dl-rv-traffic",
+        "tenantId": "ten-rv",
+        "tripId": "m52tp-rv-daily",
+        "delayMinutes": 12,
+        "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+        "sentAt": "2026-12-18T07:50:00.000Z",
+        "sentByStaffProfileId": "rp-rv-helen-staff",
+        "recipients": 3
+      }
+    ],
+    "routeSuggestions": [
+      {
+        "id": "m52sg-ls-pending",
+        "tenantId": "ten-ls",
+        "routeId": "m52rt-ls-inbound",
+        "kind": "reorder_stops",
+        "aiGenerated": true,
+        "summary": "Review the order of the first two stops in the morning timetable.",
+        "reasons": [
+          "Traffic is lighter on the approach to the second stop before the morning peak."
+        ],
+        "decision": "pending",
+        "decidedAt": null,
+        "decidedByStaffProfileId": null,
+        "createdAt": "2026-12-17T04:00:00Z"
+      },
+      {
+        "id": "m52sg-rv-accepted",
+        "tenantId": "ten-rv",
+        "routeId": "m52rt-rv-inbound",
+        "kind": "delay_prediction",
+        "aiGenerated": true,
+        "summary": "Allow an extra 12 minutes for the morning shuttle in the arrival timetable.",
+        "reasons": [
+          "Recent vehicle positions are twelve minutes behind the published timetable."
+        ],
+        "decision": "accepted",
+        "decidedAt": "2026-12-18T07:50:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-12-18T07:48:00Z"
+      },
+      {
+        "id": "m52sg-nb-edited",
+        "tenantId": "ten-nb",
+        "routeId": "m52rt-nb-inbound",
+        "kind": "delay_prediction",
+        "aiGenerated": true,
+        "summary": "Allow several extra minutes between the first two stops on the timetable.",
+        "reasons": [
+          "Traffic near the plaza is slower during the scheduled departure window."
+        ],
+        "decision": "edited",
+        "decidedAt": "2026-12-17T18:00:00Z",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-17T17:00:00Z"
+      },
+      {
+        "id": "m52sg-hm-rejected",
+        "tenantId": "ten-hm",
+        "routeId": "m52rt-hm-outbound",
+        "kind": "reorder_stops",
+        "aiGenerated": true,
+        "summary": "Try serving the final two stops in reverse order in the afternoon timetable.",
+        "reasons": [
+          "Afternoon traffic is forecast to ease earlier on the approach to the final stop."
+        ],
+        "decision": "rejected",
+        "decidedAt": "2026-12-17T09:00:00Z",
+        "decidedByStaffProfileId": "rp-hm-weiling-staff",
+        "createdAt": "2026-12-17T08:15:00Z"
       }
     ]
   }

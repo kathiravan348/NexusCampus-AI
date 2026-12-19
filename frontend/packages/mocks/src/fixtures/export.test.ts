@@ -279,6 +279,67 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     }
   });
 
+  it("exports the stored Stage 6 (part 1) collections with tenant-scoped rows", () => {
+    const { stage6, tenants } = demoFixtures();
+    const { vehiclePositions, ...tenantCollections } = stage6;
+    expect(Object.keys(tenantCollections)).toEqual([
+      "visitorPasses",
+      "gateLogEntries",
+      "gateRestrictions",
+      "emergencyEvents",
+      "emergencyBroadcasts",
+      "musterEntries",
+      "reunifications",
+      "crisisLogEntries",
+      "emergencyAiDrafts",
+      "clinicVisits",
+      "allergies",
+      "immunisations",
+      "medicationOrders",
+      "medicationAdministrations",
+      "healthIncidents",
+      "behaviourPoints",
+      "behaviourIncidents",
+      "counsellingSessions",
+      "safeguardingCases",
+      "safeguardingChronology",
+      "riskSignals",
+      "campusCards",
+      "wallets",
+      "walletEntries",
+      "topUps",
+      "spendingLimits",
+      "accessTaps",
+      "menuItems",
+      "dailyMenus",
+      "mealPlans",
+      "preOrders",
+      "posSales",
+      "demandForecasts",
+      "shopProducts",
+      "shopVariants",
+      "shopOrders",
+      "shopSales",
+      "restockSuggestions",
+      "transportRoutes",
+      "vehicles",
+      "driverAssignments",
+      "stopAssignments",
+      "transportTrips",
+      "boardingScans",
+      "delayAlerts",
+      "routeSuggestions",
+    ]);
+    const tenantIds = new Set(tenants.map(({ id }) => id));
+    for (const [key, rows] of Object.entries(tenantCollections)) {
+      expect(rows.length, key).toBeGreaterThan(0);
+      for (const { tenantId } of rows) expect(tenantIds.has(tenantId), key).toBe(true);
+    }
+    const tripIds = new Set(stage6.transportTrips.map(({ id }) => id));
+    expect(vehiclePositions.length).toBeGreaterThan(0);
+    for (const { tripId } of vehiclePositions) expect(tripIds.has(tripId)).toBe(true);
+  });
+
   it("exports Stage 6 permissions, system-role grants and entitlements once", () => {
     const { permissions, roles, entitlements, tenants } = demoFixtures();
     const stage6Codes = STAGE6_PERMISSIONS.map(({ code }) => code);
