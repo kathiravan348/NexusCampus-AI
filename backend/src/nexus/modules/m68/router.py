@@ -1,0 +1,110 @@
+"""M68 scoped reads."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import or_, select
+
+from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.pagination import Page, PageQuery, page_query
+from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.service import read_page
+from nexus.modules.m53.service import filter_value
+from nexus.modules.m68 import service
+from nexus.modules.m68.models import EmployerReview, Internship, LogbookEntry, LogbookSummary
+from nexus.modules.m68.schemas import EmployerReviewOut, InternshipOut, LogbookEntryOut, LogbookSummaryOut
+
+router = APIRouter(prefix="/api/v1", tags=["m68"])
+Read = Annotated[Authorized, Depends(require(service.READ, "M68"), scope="function")]
+Paging = Annotated[PageQuery, Depends(page_query)]
+
+
+def checked_filter(value: str | None, key: str, allowed: tuple[str, ...] | None = None) -> str | None:
+    try:
+        return filter_value(value, key, allowed)
+    except ApiError:
+        raise ApiError(
+            400,
+            "invalid_request",
+            "The request is not valid.",
+            [ApiErrorDetail(path=key, message="Invalid filter value")],
+        ) from None
+
+
+@router.get("/internships")
+async def internships(
+    auth: Read, page: Paging, status: str | None = None, kind: str | None = None
+) -> Page[InternshipOut]:
+    status = checked_filter(status, "status", ("planned", "active", "completed", "terminated"))
+    kind = checked_filter(kind, "kind", ("internship", "apprenticeship", "industrial_training"))
+    stmt = select(Internship).order_by(Internship.starts_on.desc(), Internship.id)
+    if status is not None:
+        stmt = stmt.where(Internship.status == status)
+    if kind is not None:
+        stmt = stmt.where(Internship.kind == kind)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(or_(Internship.id.in_(service.own(auth)), Internship.id.in_(await service.mentored(auth))))
+    return await read_page(auth, stmt, InternshipOut, page)
+
+
+@router.get("/logbook-entries")
+async def entries(
+    auth: Read,
+    page: Paging,
+    internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
+    status: str | None = None,
+) -> Page[LogbookEntryOut]:
+    internship_id = checked_filter(internship_id, "internshipId")
+    status = checked_filter(status, "status", ("draft", "submitted", "approved", "returned"))
+    stmt = select(LogbookEntry).order_by(LogbookEntry.week_starting, LogbookEntry.id)
+    if internship_id is not None:
+        await service.scoped(auth, internship_id)
+        stmt = stmt.where(LogbookEntry.internship_id == internship_id)
+    if status is not None:
+        stmt = stmt.where(LogbookEntry.status == status)
+    visible = LogbookEntry.status != "draft"
+    if not auth.grants.has(service.MANAGE):
+        visible = visible & LogbookEntry.internship_id.in_(await service.mentored(auth))
+    stmt = stmt.where(or_(LogbookEntry.internship_id.in_(service.own(auth)), visible))
+    return await read_page(auth, stmt, LogbookEntryOut, page)
+
+
+@router.get("/employer-reviews")
+async def reviews(
+    auth: Read,
+    page: Paging,
+    internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
+) -> Page[EmployerReviewOut]:
+    internship_id = checked_filter(internship_id, "internshipId")
+    stmt = select(EmployerReview).order_by(EmployerReview.stage.desc(), EmployerReview.id)
+    if internship_id is not None:
+        await service.scoped(auth, internship_id)
+        stmt = stmt.where(EmployerReview.internship_id == internship_id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(
+            or_(
+                EmployerReview.internship_id.in_(service.own(auth)),
+                EmployerReview.internship_id.in_(await service.mentored(auth)),
+            )
+        )
+    return await read_page(auth, stmt, EmployerReviewOut, page)
+
+
+@router.get("/logbook-summaries")
+async def summaries(
+    auth: Read,
+    page: Paging,
+    internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
+    decision: str | None = None,
+) -> Page[LogbookSummaryOut]:
+    internship_id = checked_filter(internship_id, "internshipId")
+    decision = checked_filter(decision, "decision", ("pending", "accepted", "edited", "rejected"))
+    stmt = select(LogbookSummary).order_by(LogbookSummary.created_at.desc(), LogbookSummary.id)
+    if internship_id is not None:
+        await service.scoped(auth, internship_id)
+        stmt = stmt.where(LogbookSummary.internship_id == internship_id)
+    if decision is not None:
+        stmt = stmt.where(LogbookSummary.decision == decision)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(LogbookSummary.internship_id.in_(await service.mentored(auth)))
+    return await read_page(auth, stmt, LogbookSummaryOut, page)
