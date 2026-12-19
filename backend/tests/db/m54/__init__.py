@@ -1,0 +1,1 @@
+"""Canteen database tests."""
