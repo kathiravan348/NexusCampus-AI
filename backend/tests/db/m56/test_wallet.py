@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
 
+from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
 from tests.db.m60 import (
@@ -70,17 +71,22 @@ def test_reads(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
         assert response.status_code == 200, response.text
         assert response.json()["total"] == 2
         assert client.get(API + path + "?holderKind=staff").json()["total"] == 1
+        assert client.get(API + path + "?status=active").json()["total"] == 2
+        assert client.get(API + path + "?holderKind=unknown").status_code == 422
         assert client.get(API + path + "?status=unknown").status_code == 422
     wallet = API + "wallets/m56-ten-nb-learner"
     assert client.get(wallet).json()["balance"] == 0
     for path in ("entries", "top-ups"):
         assert client.get(wallet + "/" + path).json()["total"] == 0
+    assert client.get(wallet + "/entries?kind=unknown").status_code == 422
+    assert client.get(wallet + "/top-ups?status=unknown").status_code == 422
     assert client.get(wallet + "/spending-limit").status_code == 404
     assert client.get(API + "wallets/m56-ten-rv-learner").status_code == 404
     assert client.get(API + "access-taps?cardId=m56-ten-rv-learner").status_code == 404
     assert client.get(API + "access-taps").json()["total"] == 0
     sign_in(client, kc, **TEACHER)
     assert client.get(API + "access-taps").status_code == 403
+    assert client.get(API + "wallets").status_code == 403
 
 
 def test_guardian_scope_and_disabled_module(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
@@ -105,6 +111,12 @@ def test_guardian_scope_and_disabled_module(client: TestClient, kc: FakeKeycloak
             assert response.status_code == 200, response.text
             assert [row["id"] for row in response.json()["items"]] == ["m56-ten-nb-learner"]
         assert client.get(API + "wallets/m56-ten-nb-staff").status_code == 404
+        client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+        lost = client.post(
+            API + "campus-cards/m56-ten-nb-learner/report-lost", headers={"Idempotency-Key": str(uuid4())}
+        )
+        assert lost.status_code == 200, lost.text
+        assert lost.json()["status"] == "lost"
         with wallet_db.begin() as conn:
             conn.execute(
                 text("UPDATE entitlements SET enabled = false WHERE tenant_id = 'ten-nb' AND module_id = 'M56'")
@@ -149,6 +161,21 @@ def test_staff_holder_scope(client: TestClient, kc: FakeKeycloak, wallet_db: Eng
             assert response.status_code == 200, response.text
             assert [row["id"] for row in response.json()["items"]] == ["m56-ten-nb-staff"]
         assert client.get(API + "wallets/m56-ten-nb-learner").status_code == 404
+        with wallet_db.begin() as conn:
+            original_status = conn.scalar(text("SELECT status FROM role_profiles WHERE id = :id"), {"id": staff_id})
+            conn.execute(text("UPDATE role_profiles SET status = 'inactive' WHERE id = :id"), {"id": staff_id})
+        try:
+            client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+            response = client.post(
+                API + "campus-cards/m56-ten-nb-staff/report-lost", headers={"Idempotency-Key": str(uuid4())}
+            )
+            assert response.status_code == 403
+        finally:
+            with wallet_db.begin() as conn:
+                conn.execute(
+                    text("UPDATE role_profiles SET status = :status WHERE id = :id"),
+                    {"id": staff_id, "status": original_status},
+                )
     finally:
         with wallet_db.begin() as conn:
             if not already_granted:
@@ -180,6 +207,9 @@ def test_learner_holder_scope(client: TestClient, kc: FakeKeycloak, wallet_db: E
             assert response.status_code == 200, response.text
             assert [row["id"] for row in response.json()["items"]] == ["m56-ten-rv-learner"]
         assert client.get(API + "wallets/m56-ten-rv-staff").status_code == 404
+        client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+        response = client.post(API + "campus-cards/m56-ten-rv-learner/block", headers={"Idempotency-Key": str(uuid4())})
+        assert response.status_code == 403
     finally:
         with wallet_db.begin() as conn:
             conn.execute(text("DELETE FROM learners WHERE id = 'm56-oliver'"))
