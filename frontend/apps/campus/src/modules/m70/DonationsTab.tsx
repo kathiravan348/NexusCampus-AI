@@ -7,6 +7,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
+import { DonationDialog, RefundDialog } from "./DonationDialogs";
+import { WriteNotice } from "./DialogFooter";
 
 const METHOD_TONE: Readonly<Record<DonationMethod, "brand" | "info" | "neutral">> = {
   online: "brand",
@@ -62,60 +64,67 @@ export function DonationsTab() {
   const rows = donations.data?.items ?? null;
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m70.tab.donations")}</h2>
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="min-w-44 max-w-xs flex-1">
-          <Select
-            label={t("m70.filter.campaign")}
-            options={campaignOptions}
-            value={campaignId}
-            onChange={(event) => setCampaignId(event.target.value)}
-          />
+    <WriteNotice>
+      <section className="space-y-4">
+        <h2 className="text-section-title font-semibold">{t("m70.tab.donations")}</h2>
+        <DonationDialog
+          alumni={alumni.data?.items ?? []}
+          campaigns={campaigns.data?.items ?? []}
+          funds={funds.data?.items ?? []}
+        />
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="min-w-44 max-w-xs flex-1">
+            <Select
+              label={t("m70.filter.campaign")}
+              options={campaignOptions}
+              value={campaignId}
+              onChange={(event) => setCampaignId(event.target.value)}
+            />
+          </div>
+          <div className="min-w-44 max-w-xs flex-1">
+            <Select
+              label={t("m70.filter.method")}
+              options={methodOptions}
+              value={method}
+              onChange={(event) => setMethod(event.target.value as DonationMethod | "")}
+            />
+          </div>
         </div>
-        <div className="min-w-44 max-w-xs flex-1">
-          <Select
-            label={t("m70.filter.method")}
-            options={methodOptions}
-            value={method}
-            onChange={(event) => setMethod(event.target.value as DonationMethod | "")}
-          />
-        </div>
-      </div>
-      {!rows ? (
-        <TimeQueryState query={donations} />
-      ) : rows.length === 0 ? (
-        <EmptyState title={t("m70.donation.empty")} />
-      ) : (
-        <ul aria-label={t("m70.tab.donations")} className="space-y-3">
-          {rows.map((donation) => {
-            const none = t("m70.common.none");
-            const donor =
-              donation.alumnusId !== null
-                ? (alumnusNames.get(donation.alumnusId) ?? none)
-                : (donation.donorName ?? none);
-            const campaignTitle =
-              donation.campaignId !== null
-                ? (campaignTitles.get(donation.campaignId) ?? null)
-                : null;
-            const fundName =
-              donation.fundId !== null ? (fundNames.get(donation.fundId) ?? null) : null;
-            const designation =
-              campaignTitle !== null && fundName !== null
-                ? t("m70.donation.designationBoth", { campaign: campaignTitle, fund: fundName })
-                : (campaignTitle ?? fundName ?? none);
-            return (
-              <DonationCard
-                key={donation.id}
-                donation={donation}
-                donor={donor}
-                designation={designation}
-              />
-            );
-          })}
-        </ul>
-      )}
-    </section>
+        {!rows ? (
+          <TimeQueryState query={donations} />
+        ) : rows.length === 0 ? (
+          <EmptyState title={t("m70.donation.empty")} />
+        ) : (
+          <ul aria-label={t("m70.tab.donations")} className="space-y-3">
+            {rows.map((donation) => {
+              const none = t("m70.common.none");
+              const donor =
+                donation.alumnusId !== null
+                  ? (alumnusNames.get(donation.alumnusId) ?? none)
+                  : (donation.donorName ?? none);
+              const campaignTitle =
+                donation.campaignId !== null
+                  ? (campaignTitles.get(donation.campaignId) ?? null)
+                  : null;
+              const fundName =
+                donation.fundId !== null ? (fundNames.get(donation.fundId) ?? null) : null;
+              const designation =
+                campaignTitle !== null && fundName !== null
+                  ? t("m70.donation.designationBoth", { campaign: campaignTitle, fund: fundName })
+                  : (campaignTitle ?? fundName ?? none);
+              return (
+                <DonationCard
+                  key={donation.id}
+                  donation={donation}
+                  donor={donor}
+                  designation={designation}
+                />
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </WriteNotice>
   );
 }
 
@@ -166,6 +175,7 @@ function DonationCard({
             : t("m70.donation.receiptPending")}
         </span>
       </div>
+      <RefundDialog donation={donation} />
     </li>
   );
 }

@@ -33523,6 +33523,282 @@
     "message": "Not decided",
     "description": "Line shown on an AI suggestion that has not yet been decided by a person."
   },
+  "m70.action.cancel": {
+    "message": "Cancel",
+    "description": "M70 action text for Cancel."
+  },
+  "m70.action.save": {
+    "message": "Save",
+    "description": "M70 action text for Save."
+  },
+  "m70.action.confirm": {
+    "message": "Confirm",
+    "description": "M70 action text for Confirm."
+  },
+  "m70.action.saved": {
+    "message": "Saved",
+    "description": "M70 action text for Saved."
+  },
+  "m70.action.edit": {
+    "message": "Edit",
+    "description": "M70 action text for Edit."
+  },
+  "m70.action.conflict": {
+    "message": "Already changed — refresh",
+    "description": "M70 action text for Already changed — refresh."
+  },
+  "m70.action.forbidden": {
+    "message": "No access",
+    "description": "M70 action text for No access."
+  },
+  "m70.action.notFound": {
+    "message": "Not found",
+    "description": "M70 action text for Not found."
+  },
+  "m70.action.invalid": {
+    "message": "Check the fields",
+    "description": "M70 action text for Check the fields."
+  },
+  "m70.action.invalidField": {
+    "message": "Enter a valid value",
+    "description": "M70 action text for Enter a valid value."
+  },
+  "m70.action.failed": {
+    "message": "Could not save",
+    "description": "M70 action text for Could not save."
+  },
+  "m70.action.duplicate": {
+    "message": "This learner is already an alumnus",
+    "description": "M70 action text for This learner is already an alumnus."
+  },
+  "m70.action.addAlumnus": {
+    "message": "Add alumnus",
+    "description": "M70 action text for Add alumnus."
+  },
+  "m70.action.recordConsent": {
+    "message": "Record consent to contact",
+    "description": "M70 action text for Record consent to contact."
+  },
+  "m70.action.withdrawConsent": {
+    "message": "Withdraw consent",
+    "description": "M70 action text for Withdraw consent."
+  },
+  "m70.action.confirmConsent": {
+    "message": "Confirm that the alumnus agreed to be contacted.",
+    "description": "M70 action text for Confirm that the alumnus agreed to be contacted.."
+  },
+  "m70.action.confirmWithdraw": {
+    "message": "Withdraw consent to contact?",
+    "description": "M70 action text for Withdraw consent to contact?."
+  },
+  "m70.action.markDeceased": {
+    "message": "Mark deceased",
+    "description": "M70 action text for Mark deceased."
+  },
+  "m70.action.reactivate": {
+    "message": "Reactivate",
+    "description": "M70 action text for Reactivate."
+  },
+  "m70.action.unsubscribe": {
+    "message": "Unsubscribe",
+    "description": "M70 action text for Unsubscribe."
+  },
+  "m70.action.confirmDeceased": {
+    "message": "Confirm deceased status. Contact consent will be cleared.",
+    "description": "M70 action text for Confirm deceased status. Contact consent will be cleared.."
+  },
+  "m70.action.confirmStatus": {
+    "message": "Confirm this status change.",
+    "description": "M70 action text for Confirm this status change.."
+  },
+  "m70.action.addEvent": {
+    "message": "Add event",
+    "description": "M70 action text for Add event."
+  },
+  "m70.action.publish": {
+    "message": "Publish",
+    "description": "M70 action text for Publish."
+  },
+  "m70.action.complete": {
+    "message": "Complete",
+    "description": "M70 action text for Complete."
+  },
+  "m70.action.cancelEvent": {
+    "message": "Cancel event",
+    "description": "M70 action text for Cancel event."
+  },
+  "m70.action.confirmCancelEvent": {
+    "message": "Confirm cancellation of this event.",
+    "description": "M70 action text for Confirm cancellation of this event.."
+  },
+  "m70.action.addFund": {
+    "message": "Add fund",
+    "description": "M70 action text for Add fund."
+  },
+  "m70.action.addCampaign": {
+    "message": "Add campaign",
+    "description": "M70 action text for Add campaign."
+  },
+  "m70.action.makeLive": {
+    "message": "Make live",
+    "description": "M70 action text for Make live."
+  },
+  "m70.action.closeCampaign": {
+    "message": "Close campaign",
+    "description": "M70 action text for Close campaign."
+  },
+  "m70.action.recordGift": {
+    "message": "Record gift",
+    "description": "M70 action text for Record gift."
+  },
+  "m70.action.refund": {
+    "message": "Refund",
+    "description": "M70 action text for Refund."
+  },
+  "m70.action.confirmRefund": {
+    "message": "Confirm refund of this gift.",
+    "description": "M70 action text for Confirm refund of this gift.."
+  },
+  "m70.action.accept": {
+    "message": "Accept",
+    "description": "M70 action text for Accept."
+  },
+  "m70.action.dismiss": {
+    "message": "Dismiss",
+    "description": "M70 action text for Dismiss."
+  },
+  "m70.action.reject": {
+    "message": "Reject",
+    "description": "M70 action text for Reject."
+  },
+  "m70.action.editAccept": {
+    "message": "Edit and accept",
+    "description": "M70 action text for Edit and accept."
+  },
+  "m70.action.sendsNothing": {
+    "message": "Accepting sends nothing.",
+    "description": "M70 action text for Accepting sends nothing.."
+  },
+  "m70.action.consentConflict": {
+    "message": "A member no longer agrees to contact — refresh",
+    "description": "M70 action text for A member no longer agrees to contact — refresh."
+  },
+  "m70.field.learner": {
+    "message": "Learner",
+    "description": "M70 field text for Learner."
+  },
+  "m70.field.name": {
+    "message": "Name",
+    "description": "M70 field text for Name."
+  },
+  "m70.field.programme": {
+    "message": "Programme",
+    "description": "M70 field text for Programme."
+  },
+  "m70.field.email": {
+    "message": "Email",
+    "description": "M70 field text for Email."
+  },
+  "m70.field.phone": {
+    "message": "Phone",
+    "description": "M70 field text for Phone."
+  },
+  "m70.field.city": {
+    "message": "City",
+    "description": "M70 field text for City."
+  },
+  "m70.field.country": {
+    "message": "Country code",
+    "description": "M70 field text for Country code."
+  },
+  "m70.field.employer": {
+    "message": "Employer",
+    "description": "M70 field text for Employer."
+  },
+  "m70.field.title": {
+    "message": "Title",
+    "description": "M70 field text for Title."
+  },
+  "m70.field.startsUtc": {
+    "message": "Starts (UTC)",
+    "description": "M70 field text for Starts (UTC)."
+  },
+  "m70.field.endsUtc": {
+    "message": "Ends (UTC)",
+    "description": "M70 field text for Ends (UTC)."
+  },
+  "m70.field.venue": {
+    "message": "Venue",
+    "description": "M70 field text for Venue."
+  },
+  "m70.field.capacity": {
+    "message": "Capacity",
+    "description": "M70 field text for Capacity."
+  },
+  "m70.field.purpose": {
+    "message": "Purpose",
+    "description": "M70 field text for Purpose."
+  },
+  "m70.field.currency": {
+    "message": "Currency code",
+    "description": "M70 field text for Currency code."
+  },
+  "m70.field.corpus": {
+    "message": "Corpus (major units)",
+    "description": "M70 field text for Corpus (major units)."
+  },
+  "m70.field.yes": {
+    "message": "Yes",
+    "description": "M70 field text for Yes."
+  },
+  "m70.field.no": {
+    "message": "No",
+    "description": "M70 field text for No."
+  },
+  "m70.field.fund": {
+    "message": "Fund",
+    "description": "M70 field text for Fund."
+  },
+  "m70.field.goal": {
+    "message": "Goal (major units)",
+    "description": "M70 field text for Goal (major units)."
+  },
+  "m70.field.startsOn": {
+    "message": "Start date",
+    "description": "M70 field text for Start date."
+  },
+  "m70.field.endsOn": {
+    "message": "End date",
+    "description": "M70 field text for End date."
+  },
+  "m70.field.alumnus": {
+    "message": "Alumnus",
+    "description": "M70 field text for Alumnus."
+  },
+  "m70.field.donorName": {
+    "message": "Donor name",
+    "description": "M70 field text for Donor name."
+  },
+  "m70.field.amount": {
+    "message": "Amount (major units)",
+    "description": "M70 field text for Amount (major units)."
+  },
+  "m70.field.receiptNumber": {
+    "message": "Receipt number",
+    "description": "M70 field text for Receipt number."
+  },
+  "m70.field.receivedOn": {
+    "message": "Received date",
+    "description": "M70 field text for Received date."
+  },
+  "m70.field.subject": {
+    "message": "Subject",
+    "description": "M70 field text for Subject."
+  },
+  "m70.field.body": {
+    "message": "Body",
+    "description": "M70 field text for Body."
+  },
   "m85.permission.emergencyRead": {
     "message": "View emergencies",
     "description": "Permission description: View drills, alerts and emergency plans."

@@ -107,11 +107,9 @@ describe("AlumniPage (M70)", () => {
     expect(document.title).not.toContain("Jordan Lee");
     expect(document.title).not.toContain("pay_demo_");
     expect(document.title).not.toContain("Help expand");
-    expect(
-      screen.queryByRole("button", {
-        name: /add|create|edit|delete|save|submit|approve|reject|accept|dismiss|decide|send|refund/i,
-      }),
-    ).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Accept" }).length).toBeGreaterThan(0);
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Alumni" }));
+    expect(await screen.findByRole("button", { name: "Add alumnus" }, T)).toBeVisible();
   });
 
   it("scopes Riverside admin to Riverside rows only including cancelled event and anonymous donation", async () => {

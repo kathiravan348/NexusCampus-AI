@@ -14,6 +14,8 @@ import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
+import { DraftDecisions, SegmentDecisions } from "./OutreachDecisions";
+import { WriteNotice } from "./DialogFooter";
 
 const SEGMENT_TONE: Readonly<Record<DonorSegmentDecision, "neutral" | "success" | "danger">> = {
   pending: "neutral",
@@ -70,67 +72,69 @@ export function AiOutreachTab() {
   const draftRows = drafts.data?.items ?? null;
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-4">
-        <h2 className="text-section-title font-semibold">{t("m70.ai.segmentsHeading")}</h2>
-        <div className="max-w-xs">
-          <Select
-            label={t("m70.filter.decision")}
-            options={decisionOptions}
-            value={decision}
-            onChange={(event) => setDecision(event.target.value as DonorSegmentDecision | "")}
-          />
-        </div>
-        {!segmentRows ? (
-          <TimeQueryState query={segments} />
-        ) : segmentRows.length === 0 ? (
-          <EmptyState title={t("m70.ai.segmentsEmpty")} />
-        ) : (
-          <ul aria-label={t("m70.ai.segmentsHeading")} className="space-y-3">
-            {segmentRows.map((segment) => (
-              <SegmentCard
-                key={segment.id}
-                segment={segment}
-                deciderName={
-                  segment.decidedByStaffProfileId !== null
-                    ? staffName(segment.decidedByStaffProfileId)
-                    : null
-                }
-              />
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-section-title font-semibold">{t("m70.ai.draftsHeading")}</h2>
-        {!draftRows ? (
-          <TimeQueryState query={drafts} />
-        ) : draftRows.length === 0 ? (
-          <EmptyState title={t("m70.ai.draftsEmpty")} />
-        ) : (
-          <ul aria-label={t("m70.ai.draftsHeading")} className="space-y-3">
-            {draftRows.map((draft) => {
-              const open = openDraftId === draft.id;
-              return (
-                <DraftCard
-                  key={draft.id}
-                  draft={draft}
-                  campaignTitle={campaignTitles.get(draft.campaignId) ?? t("m70.common.none")}
+    <WriteNotice>
+      <div className="space-y-6">
+        <section className="space-y-4">
+          <h2 className="text-section-title font-semibold">{t("m70.ai.segmentsHeading")}</h2>
+          <div className="max-w-xs">
+            <Select
+              label={t("m70.filter.decision")}
+              options={decisionOptions}
+              value={decision}
+              onChange={(event) => setDecision(event.target.value as DonorSegmentDecision | "")}
+            />
+          </div>
+          {!segmentRows ? (
+            <TimeQueryState query={segments} />
+          ) : segmentRows.length === 0 ? (
+            <EmptyState title={t("m70.ai.segmentsEmpty")} />
+          ) : (
+            <ul aria-label={t("m70.ai.segmentsHeading")} className="space-y-3">
+              {segmentRows.map((segment) => (
+                <SegmentCard
+                  key={segment.id}
+                  segment={segment}
                   deciderName={
-                    draft.decidedByStaffProfileId !== null
-                      ? staffName(draft.decidedByStaffProfileId)
+                    segment.decidedByStaffProfileId !== null
+                      ? staffName(segment.decidedByStaffProfileId)
                       : null
                   }
-                  open={open}
-                  onToggle={() => setOpenDraftId(open ? null : draft.id)}
                 />
-              );
-            })}
-          </ul>
-        )}
-      </section>
-    </div>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-section-title font-semibold">{t("m70.ai.draftsHeading")}</h2>
+          {!draftRows ? (
+            <TimeQueryState query={drafts} />
+          ) : draftRows.length === 0 ? (
+            <EmptyState title={t("m70.ai.draftsEmpty")} />
+          ) : (
+            <ul aria-label={t("m70.ai.draftsHeading")} className="space-y-3">
+              {draftRows.map((draft) => {
+                const open = openDraftId === draft.id;
+                return (
+                  <DraftCard
+                    key={draft.id}
+                    draft={draft}
+                    campaignTitle={campaignTitles.get(draft.campaignId) ?? t("m70.common.none")}
+                    deciderName={
+                      draft.decidedByStaffProfileId !== null
+                        ? staffName(draft.decidedByStaffProfileId)
+                        : null
+                    }
+                    open={open}
+                    onToggle={() => setOpenDraftId(open ? null : draft.id)}
+                  />
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </div>
+    </WriteNotice>
   );
 }
 
@@ -175,6 +179,7 @@ function SegmentCard({
             })
           : t("m70.ai.notDecided")}
       </p>
+      <SegmentDecisions segment={segment} />
     </li>
   );
 }
@@ -244,6 +249,7 @@ function DraftCard({
             })
           : t("m70.ai.notDecided")}
       </p>
+      <DraftDecisions draft={draft} />
     </li>
   );
 }

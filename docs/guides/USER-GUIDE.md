@@ -946,7 +946,13 @@ Open **Alumni & fundraising** where your institution has enabled it and your rol
 - In **Donations** (shown only to roles authorised to manage donations, and audited on every read), filter by **Campaign** and **Method** (**Online**, **Bank transfer**, **Cheque**, or **Cash**) to view gifts with donor name (plus an **Anonymous** badge when the donor asked to stay anonymous in public recognition), campaign or fund, amount, received date, receipt number (or **Receipt pending**), and **Refunded** date where refunded.
 - In **AI outreach**, every suggested segment and draft is labelled **AI suggestion — a person decides**. Filter **Donor segments** by **Decision** (**Pending**, **Accepted**, or **Dismissed**) to see each segment's consenting alumni count, reasons, decision, and decider details (or **Not decided**). Under **Appeal drafts**, view each draft's campaign, language, subject, reasons, decision, and decider details, and choose **Show draft** to read the draft text.
 
-This screen requires an internet connection: when offline, **Needs a connection** appears and no cached rows are shown. Adding or editing alumni, changing contact consent, managing events, funds, campaigns, donations, or receipts, and deciding AI segments or appeal drafts are not available on this screen yet.
+This screen requires an internet connection: when offline, **Needs a connection** appears and no cached rows are shown. All changes require a connection.
+
+- Alumni managers use **Add alumnus** and **Edit**. Use **Record consent to contact** only after the alumnus has agreed, and **Withdraw consent** when they withdraw it. Changing an alumnus to **Unsubscribed** or **Deceased** clears consent. Confirm deceased status before saving.
+- Alumni managers use **Add event**, **Edit**, **Publish**, **Complete** and **Cancel event**. An in-person or hybrid event needs a venue.
+- Donation managers use **Add fund**, **Add campaign**, **Edit**, **Make live** and **Close campaign**. Enter amounts in major currency units.
+- Donation managers use **Record gift** for bank transfer, cheque or cash gifts received offline, and **Refund** to confirm a reversal. Online payments cannot be recorded by hand.
+- Donation managers decide AI suggestions using **Accept**, **Dismiss**, **Edit and accept** or **Reject**. Accepting sends nothing.
 
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.

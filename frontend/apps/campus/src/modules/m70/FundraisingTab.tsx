@@ -12,6 +12,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
+import { CampaignDialog, FundDialog } from "./CampaignDialogs";
+import { WriteNotice } from "./DialogFooter";
 
 const CAMPAIGN_STATUS_TONE: Readonly<Record<CampaignStatus, "neutral" | "success" | "warning">> = {
   draft: "neutral",
@@ -44,55 +46,60 @@ export function FundraisingTab() {
   const campaignRows = campaigns.data?.items ?? null;
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="text-section-title font-semibold">{t("m70.fundraising.fundsHeading")}</h2>
-        {!fundRows ? (
-          <TimeQueryState query={funds} />
-        ) : fundRows.length === 0 ? (
-          <EmptyState title={t("m70.fundraising.fundsEmpty")} />
-        ) : (
-          <ul aria-label={t("m70.fundraising.fundsHeading")} className="space-y-3">
-            {fundRows.map((fund) => (
-              <FundCard key={fund.id} fund={fund} />
-            ))}
-          </ul>
-        )}
-      </section>
+    <WriteNotice>
+      <div className="space-y-6">
+        <section className="space-y-3">
+          <h2 className="text-section-title font-semibold">{t("m70.fundraising.fundsHeading")}</h2>
+          <FundDialog />
+          {!fundRows ? (
+            <TimeQueryState query={funds} />
+          ) : fundRows.length === 0 ? (
+            <EmptyState title={t("m70.fundraising.fundsEmpty")} />
+          ) : (
+            <ul aria-label={t("m70.fundraising.fundsHeading")} className="space-y-3">
+              {fundRows.map((fund) => (
+                <FundCard key={fund.id} fund={fund} />
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <section className="space-y-4">
-        <h2 className="text-section-title font-semibold">
-          {t("m70.fundraising.campaignsHeading")}
-        </h2>
-        <div className="max-w-xs">
-          <Select
-            label={t("m70.filter.status")}
-            options={statusOptions}
-            value={status}
-            onChange={(event) => setStatus(event.target.value as CampaignStatus | "")}
-          />
-        </div>
-        {!campaignRows ? (
-          <TimeQueryState query={campaigns} />
-        ) : campaignRows.length === 0 ? (
-          <EmptyState title={t("m70.fundraising.campaignsEmpty")} />
-        ) : (
-          <ul aria-label={t("m70.fundraising.campaignsHeading")} className="space-y-3">
-            {campaignRows.map((campaign) => (
-              <CampaignCard
-                key={campaign.id}
-                campaign={campaign}
-                fundName={
-                  campaign.fundId !== null
-                    ? (fundNames.get(campaign.fundId) ?? t("m70.fundraising.generalFund"))
-                    : t("m70.fundraising.generalFund")
-                }
-              />
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
+        <section className="space-y-4">
+          <h2 className="text-section-title font-semibold">
+            {t("m70.fundraising.campaignsHeading")}
+          </h2>
+          <CampaignDialog funds={fundRows ?? []} />
+          <div className="max-w-xs">
+            <Select
+              label={t("m70.filter.status")}
+              options={statusOptions}
+              value={status}
+              onChange={(event) => setStatus(event.target.value as CampaignStatus | "")}
+            />
+          </div>
+          {!campaignRows ? (
+            <TimeQueryState query={campaigns} />
+          ) : campaignRows.length === 0 ? (
+            <EmptyState title={t("m70.fundraising.campaignsEmpty")} />
+          ) : (
+            <ul aria-label={t("m70.fundraising.campaignsHeading")} className="space-y-3">
+              {campaignRows.map((campaign) => (
+                <CampaignCard
+                  key={campaign.id}
+                  campaign={campaign}
+                  funds={fundRows ?? []}
+                  fundName={
+                    campaign.fundId !== null
+                      ? (fundNames.get(campaign.fundId) ?? t("m70.fundraising.generalFund"))
+                      : t("m70.fundraising.generalFund")
+                  }
+                />
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </WriteNotice>
   );
 }
 
@@ -115,6 +122,7 @@ function FundCard({ fund }: { readonly fund: EndowmentFund }) {
         </span>
       </div>
       <p className="text-body-sm text-text-secondary">{fund.purpose}</p>
+      <FundDialog fund={fund} />
     </li>
   );
 }
@@ -122,9 +130,11 @@ function FundCard({ fund }: { readonly fund: EndowmentFund }) {
 function CampaignCard({
   campaign,
   fundName,
+  funds,
 }: {
   readonly campaign: Campaign;
   readonly fundName: string;
+  readonly funds: readonly EndowmentFund[];
 }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
@@ -154,6 +164,7 @@ function CampaignCard({
           })}
         </span>
       </div>
+      <CampaignDialog campaign={campaign} funds={funds} />
     </li>
   );
 }

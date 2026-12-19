@@ -708,6 +708,10 @@
     "valid": true
   },
   {
+    "text": "A member no longer agrees to contact — refresh",
+    "valid": true
+  },
+  {
     "text": "A new version of NexusCampus is ready.",
     "valid": true
   },
@@ -1540,6 +1544,10 @@
     "valid": true
   },
   {
+    "text": "Accepting sends nothing.",
+    "valid": true
+  },
+  {
     "text": "Access",
     "valid": true
   },
@@ -1792,6 +1800,10 @@
     "valid": true
   },
   {
+    "text": "Add alumnus",
+    "valid": true
+  },
+  {
     "text": "Add an entry to the administration log. Corrections are recorded as a new dose.",
     "valid": true
   },
@@ -1817,6 +1829,10 @@
   },
   {
     "text": "Add block",
+    "valid": true
+  },
+  {
+    "text": "Add campaign",
     "valid": true
   },
   {
@@ -1889,6 +1905,10 @@
   },
   {
     "text": "Add fixture",
+    "valid": true
+  },
+  {
+    "text": "Add fund",
     "valid": true
   },
   {
@@ -2540,7 +2560,15 @@
     "valid": true
   },
   {
+    "text": "Alumnus",
+    "valid": true
+  },
+  {
     "text": "Amount",
+    "valid": true
+  },
+  {
+    "text": "Amount (major units)",
     "valid": true
   },
   {
@@ -3748,6 +3776,10 @@
     "valid": true
   },
   {
+    "text": "Body",
+    "valid": true
+  },
+  {
     "text": "Body and UI font",
     "valid": true
   },
@@ -4489,6 +4521,10 @@
   },
   {
     "text": "Check the entered information and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the fields",
     "valid": true
   },
   {
@@ -5300,6 +5336,10 @@
     "valid": true
   },
   {
+    "text": "Close campaign",
+    "valid": true
+  },
+  {
     "text": "Close clinic visit",
     "valid": true
   },
@@ -5652,6 +5692,14 @@
     "valid": true
   },
   {
+    "text": "Confirm cancellation of this event.",
+    "valid": true
+  },
+  {
+    "text": "Confirm deceased status. Contact consent will be cleared.",
+    "valid": true
+  },
+  {
     "text": "Confirm decision",
     "valid": true
   },
@@ -5680,6 +5728,10 @@
     "valid": true
   },
   {
+    "text": "Confirm refund of this gift.",
+    "valid": true
+  },
+  {
     "text": "Confirm registration",
     "valid": true
   },
@@ -5705,6 +5757,10 @@
   },
   {
     "text": "Confirm termination and give a reason. Terminated internships cannot be restarted.",
+    "valid": true
+  },
+  {
+    "text": "Confirm that the alumnus agreed to be contacted.",
     "valid": true
   },
   {
@@ -5757,6 +5813,10 @@
   },
   {
     "text": "Confirm this outcome. A person decides every selection result — never the AI.",
+    "valid": true
+  },
+  {
+    "text": "Confirm this status change.",
     "valid": true
   },
   {
@@ -5984,6 +6044,10 @@
     "valid": true
   },
   {
+    "text": "Corpus (major units)",
+    "valid": true
+  },
+  {
     "text": "Corpus: {amount}",
     "valid": true
   },
@@ -6093,6 +6157,10 @@
   },
   {
     "text": "Could not roll back this override.",
+    "valid": true
+  },
+  {
+    "text": "Could not save",
     "valid": true
   },
   {
@@ -6209,6 +6277,10 @@
   },
   {
     "text": "Country",
+    "valid": true
+  },
+  {
+    "text": "Country code",
     "valid": true
   },
   {
@@ -7288,6 +7360,10 @@
     "valid": true
   },
   {
+    "text": "Donor name",
+    "valid": true
+  },
+  {
     "text": "Donor segments",
     "valid": true
   },
@@ -8088,6 +8164,10 @@
     "valid": true
   },
   {
+    "text": "Ends (UTC)",
+    "valid": true
+  },
+  {
     "text": "Ends at",
     "valid": true
   },
@@ -8601,6 +8681,10 @@
   },
   {
     "text": "Enter a valid time within the order dates",
+    "valid": true
+  },
+  {
+    "text": "Enter a valid value",
     "valid": true
   },
   {
@@ -9964,6 +10048,10 @@
     "valid": true
   },
   {
+    "text": "Fund",
+    "valid": true
+  },
+  {
     "text": "Fund: {fund}",
     "valid": true
   },
@@ -10097,6 +10185,10 @@
   },
   {
     "text": "Goal",
+    "valid": true
+  },
+  {
+    "text": "Goal (major units)",
     "valid": true
   },
   {
@@ -12208,6 +12300,10 @@
     "valid": true
   },
   {
+    "text": "Make live",
+    "valid": true
+  },
+  {
     "text": "Make offer",
     "valid": true
   },
@@ -12529,6 +12625,10 @@
   },
   {
     "text": "Mark completed",
+    "valid": true
+  },
+  {
+    "text": "Mark deceased",
     "valid": true
   },
   {
@@ -17640,6 +17740,10 @@
     "valid": true
   },
   {
+    "text": "Receipt number",
+    "valid": true
+  },
+  {
     "text": "Receipt pending",
     "valid": true
   },
@@ -17657,6 +17761,10 @@
   },
   {
     "text": "Received at",
+    "valid": true
+  },
+  {
+    "text": "Received date",
     "valid": true
   },
   {
@@ -17836,6 +17944,10 @@
     "valid": true
   },
   {
+    "text": "Record consent to contact",
+    "valid": true
+  },
+  {
     "text": "Record count",
     "valid": true
   },
@@ -17861,6 +17973,10 @@
   },
   {
     "text": "Record gate entry",
+    "valid": true
+  },
+  {
+    "text": "Record gift",
     "valid": true
   },
   {
@@ -21156,6 +21272,10 @@
     "valid": true
   },
   {
+    "text": "Starts (UTC)",
+    "valid": true
+  },
+  {
     "text": "Starts at",
     "valid": true
   },
@@ -22552,6 +22672,10 @@
     "valid": true
   },
   {
+    "text": "This learner is already an alumnus",
+    "valid": true
+  },
+  {
     "text": "This learner record does not exist or is outside your access.",
     "valid": true
   },
@@ -23325,6 +23449,10 @@
   },
   {
     "text": "Unread messages",
+    "valid": true
+  },
+  {
+    "text": "Unsubscribe",
     "valid": true
   },
   {
@@ -24693,6 +24821,10 @@
   },
   {
     "text": "Withdraw consent",
+    "valid": true
+  },
+  {
+    "text": "Withdraw consent to contact?",
     "valid": true
   },
   {
@@ -29176,6 +29308,14 @@
     "valid": true
   },
   {
+    "text": "अभियान जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "अभियान बंद करें",
+    "valid": true
+  },
+  {
     "text": "अभिरक्षक: {name}",
     "valid": true
   },
@@ -32716,6 +32856,10 @@
     "valid": true
   },
   {
+    "text": "एक सदस्य अब संपर्क के लिए सहमत नहीं है — रीफ़्रेश करें",
+    "valid": true
+  },
+  {
     "text": "एक सप्ताह के कार्य, सीख और घंटे दर्ज करें। ऑफ़लाइन काम करता है।",
     "valid": true
   },
@@ -33952,6 +34096,10 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम रद्द करने की पुष्टि करें।",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम रद्द करें",
     "valid": true
   },
@@ -35041,6 +35189,14 @@
   },
   {
     "text": "कोशर",
+    "valid": true
+  },
+  {
+    "text": "कोष",
+    "valid": true
+  },
+  {
+    "text": "कोष जोड़ें",
     "valid": true
   },
   {
@@ -37948,6 +38104,10 @@
     "valid": true
   },
   {
+    "text": "दाता का नाम",
+    "valid": true
+  },
+  {
     "text": "दाता समूह",
     "valid": true
   },
@@ -37960,7 +38120,15 @@
     "valid": true
   },
   {
+    "text": "दान दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "दान प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "दान वापसी की पुष्टि करें।",
     "valid": true
   },
   {
@@ -38073,6 +38241,14 @@
   },
   {
     "text": "दिवंगत",
+    "valid": true
+  },
+  {
+    "text": "दिवंगत चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "दिवंगत स्थिति की पुष्टि करें। संपर्क सहमति हट जाएगी।",
     "valid": true
   },
   {
@@ -38217,6 +38393,10 @@
   },
   {
     "text": "देश",
+    "valid": true
+  },
+  {
+    "text": "देश कोड",
     "valid": true
   },
   {
@@ -39776,6 +39956,10 @@
     "valid": true
   },
   {
+    "text": "पहले ही बदला गया — रीफ़्रेश करें",
+    "valid": true
+  },
+  {
     "text": "पहले ही रद्द या समाप्त हो चुका है।",
     "valid": true
   },
@@ -40272,6 +40456,10 @@
     "valid": true
   },
   {
+    "text": "पुष्टि करें कि पूर्व छात्र ने संपर्क की सहमति दी है।",
+    "valid": true
+  },
+  {
     "text": "पुष्टि करें या खारिज करें चुनें।",
     "valid": true
   },
@@ -40477,6 +40665,10 @@
   },
   {
     "text": "पूर्व छात्र और धन संग्रह",
+    "valid": true
+  },
+  {
+    "text": "पूर्व छात्र जोड़ें",
     "valid": true
   },
   {
@@ -41620,6 +41812,10 @@
     "valid": true
   },
   {
+    "text": "प्राप्ति तिथि",
+    "valid": true
+  },
+  {
     "text": "प्राप्ति तिथि व समय",
     "valid": true
   },
@@ -41653,6 +41849,10 @@
   },
   {
     "text": "प्रायोजक, मुद्रा कोड और शून्य से अधिक माँगी गई राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभ (UTC)",
     "valid": true
   },
   {
@@ -41984,6 +42184,10 @@
     "valid": true
   },
   {
+    "text": "फ़ील्ड जाँचें",
+    "valid": true
+  },
+  {
     "text": "फ़ील्ड जाँचें और दोबारा कोशिश करें।",
     "valid": true
   },
@@ -42101,6 +42305,10 @@
   },
   {
     "text": "फ़्रीज़ करने से वॉलेट अनफ़्रीज़ होने तक टॉप-अप और खरीदारी रुक जाएगी।",
+    "valid": true
+  },
+  {
+    "text": "फिर सक्रिय करें",
     "valid": true
   },
   {
@@ -43648,6 +43856,10 @@
     "valid": true
   },
   {
+    "text": "मान्य मान दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "मान्य शामिल होने की तिथि दर्ज करें",
     "valid": true
   },
@@ -43997,6 +44209,10 @@
   },
   {
     "text": "मूल अंक: {marks}",
+    "valid": true
+  },
+  {
+    "text": "मूल कोष (मुख्य इकाइयाँ)",
     "valid": true
   },
   {
@@ -44664,6 +44880,10 @@
     "valid": true
   },
   {
+    "text": "यह विद्यार्थी पहले से पूर्व छात्र है",
+    "valid": true
+  },
+  {
     "text": "यह वेतन-चक्र बदल गया है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
     "valid": true
   },
@@ -45136,6 +45356,10 @@
     "valid": true
   },
   {
+    "text": "रसीद संख्या",
+    "valid": true
+  },
+  {
     "text": "राउंड {n} / {total}",
     "valid": true
   },
@@ -45169,6 +45393,10 @@
   },
   {
     "text": "राशि ({currency})",
+    "valid": true
+  },
+  {
+    "text": "राशि (मुख्य इकाइयाँ)",
     "valid": true
   },
   {
@@ -45445,6 +45673,10 @@
   },
   {
     "text": "लक्ष्य",
+    "valid": true
+  },
+  {
+    "text": "लक्ष्य (मुख्य इकाइयाँ)",
     "valid": true
   },
   {
@@ -45881,6 +46113,10 @@
   },
   {
     "text": "वापस",
+    "valid": true
+  },
+  {
+    "text": "वापस करें",
     "valid": true
   },
   {
@@ -47616,6 +47852,14 @@
     "valid": true
   },
   {
+    "text": "संपर्क की सहमति दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "संपर्क की सहमति वापस लें?",
+    "valid": true
+  },
+  {
     "text": "संपर्क के लिए सहमत",
     "valid": true
   },
@@ -48660,6 +48904,10 @@
     "valid": true
   },
   {
+    "text": "समाप्ति (UTC)",
+    "valid": true
+  },
+  {
     "text": "समाप्ति ({timeZone})",
     "valid": true
   },
@@ -49129,6 +49377,10 @@
   },
   {
     "text": "सहायता सत्र दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "सहेज नहीं सके",
     "valid": true
   },
   {
@@ -50308,6 +50560,10 @@
     "valid": true
   },
   {
+    "text": "स्थिति परिवर्तन की पुष्टि करें।",
+    "valid": true
+  },
+  {
     "text": "स्थिति बदल गई है। नई स्थिति देखने के लिए यह संवाद बंद करें।",
     "valid": true
   },
@@ -50497,6 +50753,10 @@
   },
   {
     "text": "स्वीकार करने से एक अस्वीकृत जोखिम मूल्यांकन बनता है। सहमति खोलने से पहले इसे यात्रा पर अलग से स्वीकृत करें।",
+    "valid": true
+  },
+  {
+    "text": "स्वीकार करने से कुछ भी भेजा नहीं जाता।",
     "valid": true
   },
   {
@@ -51041,6 +51301,10 @@
   },
   {
     "text": "அங்கீகாரமும் ஆய்வும்",
+    "valid": true
+  },
+  {
+    "text": "அசல் நிதி (முக்கிய அலகுகள்)",
     "valid": true
   },
   {
@@ -54108,6 +54372,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கற்றவர் ஏற்கனவே முன்னாள் மாணவர்",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கலந்துரையாடலில் இன்னும் பதில்கள் இல்லை.",
     "valid": true
   },
@@ -55148,6 +55416,14 @@
     "valid": true
   },
   {
+    "text": "இயக்கத்தை மூடு",
+    "valid": true
+  },
+  {
+    "text": "இயக்கத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "இயக்கம்",
     "valid": true
   },
@@ -55417,6 +55693,10 @@
   },
   {
     "text": "இலக்கு",
+    "valid": true
+  },
+  {
+    "text": "இலக்கு (முக்கிய அலகுகள்)",
     "valid": true
   },
   {
@@ -57188,6 +57468,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்றுக்கொள்வதால் எதுவும் அனுப்பப்படாது.",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுமதி",
     "valid": true
   },
@@ -57517,6 +57801,10 @@
   },
   {
     "text": "ஒரு இல்லத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு உறுப்பினர் தொடர்புக்கு சம்மதிக்கவில்லை — புதுப்பிக்கவும்",
     "valid": true
   },
   {
@@ -58665,6 +58953,10 @@
   },
   {
     "text": "கற்றல் விளைவுக் கட்டமைப்பு",
+    "valid": true
+  },
+  {
+    "text": "கற்றவர்",
     "valid": true
   },
   {
@@ -59908,6 +60200,10 @@
     "valid": true
   },
   {
+    "text": "குழுவிலகு",
+    "valid": true
+  },
+  {
     "text": "குழுவை அமை",
     "valid": true
   },
@@ -60636,6 +60932,10 @@
     "valid": true
   },
   {
+    "text": "சம்மதத்தைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
     "text": "சரக்கு",
     "valid": true
   },
@@ -60849,6 +61149,10 @@
   },
   {
     "text": "சரியான பெயரை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சரியான மதிப்பை உள்ளிடவும்",
     "valid": true
   },
   {
@@ -61821,6 +62125,10 @@
   },
   {
     "text": "சேமிக்க இணையத்துடன் இணையுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க முடியவில்லை",
     "valid": true
   },
   {
@@ -63160,6 +63468,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பியளி",
+    "valid": true
+  },
+  {
     "text": "திருப்பியளிக்கப்பட்டது",
     "valid": true
   },
@@ -63860,6 +64172,10 @@
     "valid": true
   },
   {
+    "text": "தொகை (முக்கிய அலகுகள்)",
+    "valid": true
+  },
+  {
     "text": "தொகை தேர்ந்தெடுத்த பட்டியல்களின் மீதமுள்ள நிலுவையை விட அதிகம்.",
     "valid": true
   },
@@ -63921,6 +64237,10 @@
   },
   {
     "text": "தொடக்கம்",
+    "valid": true
+  },
+  {
+    "text": "தொடக்கம் (UTC)",
     "valid": true
   },
   {
@@ -64045,6 +64365,14 @@
   },
   {
     "text": "தொடர்பு எண்",
+    "valid": true
+  },
+  {
+    "text": "தொடர்பு சம்மதத்தைத் திரும்பப் பெறவா?",
+    "valid": true
+  },
+  {
+    "text": "தொடர்பு சம்மதத்தைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -64360,6 +64688,18 @@
     "valid": true
   },
   {
+    "text": "நன்கொடையாளர் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடையைத் திருப்பியளிப்பதை உறுதிசெய்.",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "நன்னடத்தைச் சான்றிதழ்",
     "valid": true
   },
@@ -64453,6 +64793,10 @@
   },
   {
     "text": "நாட்குறிப்பைப் பார்க்க ஒரு குழந்தையையும் ஒரு நாளையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நாட்டுக் குறியீடு",
     "valid": true
   },
   {
@@ -64632,11 +64976,23 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வை ரத்துசெய்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வை ரத்துசெய்வதை உறுதிசெய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வை வெளியிடு",
     "valid": true
   },
   {
     "text": "நிகழ்வைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வைச் சேர்",
     "valid": true
   },
   {
@@ -64733,6 +65089,10 @@
   },
   {
     "text": "நிதியுதவியை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "நிதியைச் சேர்",
     "valid": true
   },
   {
@@ -65252,6 +65612,10 @@
     "valid": true
   },
   {
+    "text": "நிறைவுசெய்",
+    "valid": true
+  },
+  {
     "text": "நிறைவுச் சான்றிதழ்",
     "valid": true
   },
@@ -65317,6 +65681,10 @@
   },
   {
     "text": "நிலை மாறியுள்ளது. தற்போதைய நிலையைக் காண இந்த உரையாடலை மூடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிலை மாற்றத்தை உறுதிசெய்யவும்.",
     "valid": true
   },
   {
@@ -68460,6 +68828,10 @@
     "valid": true
   },
   {
+    "text": "புலங்களைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "புலங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
@@ -68645,6 +69017,10 @@
   },
   {
     "text": "பெற்ற சரியான நாளையும் நேரத்தையும் உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "பெற்ற தேதி",
     "valid": true
   },
   {
@@ -69524,6 +69900,14 @@
     "valid": true
   },
   {
+    "text": "மறைந்தவர் எனக் குறி",
+    "valid": true
+  },
+  {
+    "text": "மறைந்தவர் நிலையை உறுதிசெய். தொடர்பு சம்மதம் நீக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "மறைமுகச் செலவு",
     "valid": true
   },
@@ -70268,6 +70652,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு (UTC)",
+    "valid": true
+  },
+  {
     "text": "முடிவு ({timeZone})",
     "valid": true
   },
@@ -70636,7 +71024,15 @@
     "valid": true
   },
   {
+    "text": "முன்னாள் மாணவரைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "முன்னாள் மாணவர்",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் மாணவர் தொடர்புக்கு சம்மதித்ததை உறுதிசெய்யவும்.",
     "valid": true
   },
   {
@@ -71153,6 +71549,10 @@
   },
   {
     "text": "ரசீது ஆஃப்லைனில் சேமிக்கப்பட்டது. ஒத்திசைவுக்காகக் காத்திருக்கிறது.",
+    "valid": true
+  },
+  {
+    "text": "ரசீது எண்",
     "valid": true
   },
   {
@@ -73849,6 +74249,10 @@
   },
   {
     "text": "வேறொரு விலைப்புள்ளியைத் தேர்வுசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "வேலை வழங்குநர்",
     "valid": true
   },
   {

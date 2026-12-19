@@ -13,6 +13,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
+import { EventDialog } from "./EventDialogs";
+import { WriteNotice } from "./DialogFooter";
 
 const MODE_TONE: Readonly<Record<AlumniEventMode, "brand" | "info" | "neutral">> = {
   in_person: "brand",
@@ -58,38 +60,41 @@ export function EventsTab() {
   const rows = events.data?.items ?? null;
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m70.tab.events")}</h2>
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="min-w-44 max-w-xs flex-1">
-          <Select
-            label={t("m70.filter.status")}
-            options={statusOptions}
-            value={status}
-            onChange={(event) => setStatus(event.target.value as AlumniEventStatus | "")}
-          />
+    <WriteNotice>
+      <section className="space-y-4">
+        <h2 className="text-section-title font-semibold">{t("m70.tab.events")}</h2>
+        <EventDialog />
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="min-w-44 max-w-xs flex-1">
+            <Select
+              label={t("m70.filter.status")}
+              options={statusOptions}
+              value={status}
+              onChange={(event) => setStatus(event.target.value as AlumniEventStatus | "")}
+            />
+          </div>
+          <div className="min-w-44 max-w-xs flex-1">
+            <Select
+              label={t("m70.filter.mode")}
+              options={modeOptions}
+              value={mode}
+              onChange={(event) => setMode(event.target.value as AlumniEventMode | "")}
+            />
+          </div>
         </div>
-        <div className="min-w-44 max-w-xs flex-1">
-          <Select
-            label={t("m70.filter.mode")}
-            options={modeOptions}
-            value={mode}
-            onChange={(event) => setMode(event.target.value as AlumniEventMode | "")}
-          />
-        </div>
-      </div>
-      {!rows ? (
-        <TimeQueryState query={events} />
-      ) : rows.length === 0 ? (
-        <EmptyState title={t("m70.event.empty")} />
-      ) : (
-        <ul aria-label={t("m70.tab.events")} className="space-y-3">
-          {rows.map((item) => (
-            <EventCard key={item.id} event={item} />
-          ))}
-        </ul>
-      )}
-    </section>
+        {!rows ? (
+          <TimeQueryState query={events} />
+        ) : rows.length === 0 ? (
+          <EmptyState title={t("m70.event.empty")} />
+        ) : (
+          <ul aria-label={t("m70.tab.events")} className="space-y-3">
+            {rows.map((item) => (
+              <EventCard key={item.id} event={item} />
+            ))}
+          </ul>
+        )}
+      </section>
+    </WriteNotice>
   );
 }
 
@@ -121,6 +126,7 @@ function EventCard({ event }: { readonly event: AlumniEvent }) {
             : t("m70.event.noLimit")}
         </span>
       </div>
+      <EventDialog event={event} />
     </li>
   );
 }
