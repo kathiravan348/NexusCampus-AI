@@ -234,7 +234,11 @@ def test_posting_constraints(wallet_db: Engine) -> None:
                 """),
                 {"amount": amount, "currency": currency, "balance": balance},
             )
-    for table in ("wallet_entries, top_ups, pos_sales, pos_sale_lines", "access_taps"):
+    for table in (
+        "wallet_entries, top_ups, pos_sales, pos_sale_lines, "
+        "shop_orders, shop_order_lines, shop_sales, shop_sale_lines",
+        "access_taps",
+    ):
         with pytest.raises(ProgrammingError, match="append-only"), wallet_db.begin() as conn:
             conn.execute(text(f"TRUNCATE {table}"))
 
