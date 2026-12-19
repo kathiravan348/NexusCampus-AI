@@ -51,6 +51,7 @@ async def update_case(writer: Writer, row: SafeguardingCase, data: CaseUpdateIn)
         lead = await writer.auth.ctx.db.scalar(
             select(RoleProfile.id).where(
                 RoleProfile.id == data.lead_staff_profile_id,
+                RoleProfile.tenant_id == writer.auth.ctx.tenant.tenant_id,
                 RoleProfile.kind == "staff",
                 RoleProfile.status == "active",
                 RoleProfile.effective_from <= today,
