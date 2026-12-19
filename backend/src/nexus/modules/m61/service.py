@@ -53,7 +53,7 @@ async def tenant_date(auth: Authorized, instant: datetime) -> date:
 async def own_row[Row: (ClinicVisit, Allergy, HealthFile, HealthIncident, MedicationOrder)](
     auth: Authorized, model: type[Row], row_id: str, *, lock: bool = False
 ) -> Row:
-    if "\\x00" in row_id:
+    if "\x00" in row_id:
         raise not_found()
     stmt = select(model).where(model.id == row_id, model.tenant_id == auth.ctx.tenant.tenant_id)
     if lock:
