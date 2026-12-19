@@ -10,7 +10,7 @@
 
 ## 1. Current stage
 **Stage 6 — Campus life & services, build (frozen D208; design D192): `docs/tasks/stage-6/BOARD.md`**
-(M52–M56, M60–M62, M64–M70, M85; M70 writes → access → DB + read API and writes per module → seed → parity → real
+(M52–M56, M60–M62, M64–M70, M85; M70 writes → access → one DB + API task per module (D209) → seed → parity → real
 data → release, NEX-604 first). Stages 1 (D54), 2 (D70), 3 (D86), 4 (D139) and 5 (D191, 2026-12-17) are released; their contracts and screens change only through a task with the Owner's OK. Full plan: `docs/PLAN.md`; modules: `docs/MODULES.md`. Never build a module from a
 later stage.
 v1 is archived at git tag `legacy-v1`: never read or copy it.

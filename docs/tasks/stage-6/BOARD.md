@@ -124,47 +124,47 @@
 | NEX-604 | M70 writes (mocks + services): alumni and contact consent, events, funds and campaigns, offline gifts and refunds, AI segment and draft decisions — D208 rule 1 (M70 was built read-only) | B | done | Codex | 535 |
 | NEX-605 | M70 write controls in the Alumni & fundraising screens, i18n, guides — split from NEX-604 (D197, D208 rule 1) | C | planned | → Codex (D201) | 604 |
 | NEX-606 | Build: Stage 6 access goes real (permission catalogue, grants, entitlements through the fixture export, D196) — migration `0099`; no file overlap with NEX-604 / 605 | D | planned | → Gemini (D201) | 535 |
-| NEX-607 | Build: DB + read API for M60 visitor passes, gate log (append-only, L3), gate restrictions — migration `0100` (D208 rules 2, 3) | D | planned | → Codex | 606 |
-| NEX-608 | Build: M60 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | planned | → Codex | 607 |
-| NEX-609 | Build: DB + read API for M85 emergency events, broadcasts, muster rolls and reunifications (append-only, L3), crisis log, AI drafts — migration `0101` (D208 rules 2, 3) | D | draft | — | 607 |
-| NEX-610 | Build: M85 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 609 |
-| NEX-611 | Build: DB + read API for M61 clinic visits, medication and doses, immunisations, allergies, health incidents (all text sealed `field_health`, audited reads, no AI) — migration `0102` (D208 rules 2, 3) | D | draft | — | 609 |
-| NEX-612 | Build: M61 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 611 |
-| NEX-613 | Build: M61 files on the real backend: allergy emergency plans and immunisation evidence (D126 two-step signed upload / open; D208 rule 2) | D | draft | — | 612 |
-| NEX-614 | Build: DB + read API for M62 behaviour points (append-only), incidents, counselling, safeguarding cases and chronology (sealed `field_health`, audited reads), risk signals and the per-tenant switch (off by default, D203) — migration `0103` (D208 rules 2, 3) | D | draft | — | 611 |
-| NEX-615 | Build: M62 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 614 |
-| NEX-616 | Build: DB + read API for M56 cards, wallets, append-only ledger (balance computed), top-ups (provider reference only), spending limits, access taps (L3) — migration `0104` (D208 rules 2, 3) | D | draft | — | 614 |
-| NEX-617 | Build: M56 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 616 |
-| NEX-618 | Build: DB + read API for M54 menus, allergen tags, meal plans, pre-orders, POS sales (L3, wallet ledger), demand forecasts (AI) — migration `0105` (D208 rules 2, 3) | D | draft | — | 616 |
-| NEX-619 | Build: M54 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 618 |
-| NEX-620 | Build: DB + read API for M55 catalogue, variants, stock, POS and online orders (wallet ledger), stock suggestions (AI) — migration `0106` (D208 rules 2, 3) | D | draft | — | 618 |
-| NEX-621 | Build: M55 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 620 |
-| NEX-622 | Build: DB + read API for M52 routes, stops, vehicles, drivers, trips, vehicle positions (never a child), boarding scans (append-only, L3), delay alerts — migration `0107` (D208 rules 2, 3) | D | draft | — | 620 |
-| NEX-623 | Build: M52 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 622 |
-| NEX-624 | Build: DB + read API for M53 blocks, rooms, allocations, roll calls and marks (append-only, L2), out-passes, mess, allocation suggestions (AI) — migration `0108` (D208 rules 2, 3) | D | draft | — | 622 |
-| NEX-625 | Build: M53 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 624 |
-| NEX-626 | Build: DB + read API for M64 events, clubs, memberships, registrations and tickets, door check-ins (L2), house points (append-only), plan drafts (AI) — migration `0109` (D208 rules 2, 3) | D | draft | — | 624 |
-| NEX-627 | Build: M64 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 626 |
-| NEX-628 | Build: DB + read API for M65 teams, squads, fixtures, results, match contributions (append-only), attendance (L2), fitness records (restricted) — migration `0110` (D208 rules 2, 3) | D | draft | — | 626 |
-| NEX-629 | Build: M65 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 628 |
-| NEX-630 | Build: DB + read API for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3) | D | draft | — | 628 |
-| NEX-631 | Build: M66 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 630 |
-| NEX-632 | Build: M66 files on the real backend: paper consent scans (D126 two-step signed upload / open; D208 rule 2) | D | draft | — | 631 |
-| NEX-633 | Build: DB + read API for M67 recruiters, drives, applications, offers, guidance, résumé reviews and job matches (AI, a person decides) — migration `0112` (D208 rules 2, 3) | D | draft | — | 630 |
-| NEX-634 | Build: M67 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 633 |
-| NEX-635 | Build: M67 files on the real backend: résumés and offer letters (D126 two-step signed upload / open; D208 rule 2) | D | draft | — | 634 |
-| NEX-636 | Build: DB + read API for M68 internships, logbook weeks (L2), hours, employer reviews (mentor entry only, D204), logbook summaries (AI) — migration `0113` (D208 rules 2, 3) | D | draft | — | 633 |
-| NEX-637 | Build: M68 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 636 |
-| NEX-638 | Build: DB + read API for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3) | D | draft | — | 636 |
-| NEX-639 | Build: M69 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 638 |
-| NEX-640 | Build: M69 files on the real backend: passport / visa scans and transfer evidence (D126 two-step signed upload / open; D208 rule 2) | D | draft | — | 639 |
-| NEX-641 | Build: DB + read API for M70 alumni (contact with consent), events, funds, campaigns, donations (provider reference only), donor segments and appeal drafts (AI) — migration `0115` (D208 rules 2, 3) | D | draft | — | 638 |
-| NEX-642 | Build: M70 writes on the real backend (no migration; the NEX-604 writes; D208 rule 2) | D | draft | — | 641, 604 |
-| NEX-643 | Stage 6 demo seed (part 1): seed plumbing (`stage6` in the fixture export, `seed/stage6.py`) + M60, M85, M61, M62, M56 rows | D | draft | — | 616 |
-| NEX-644 | Stage 6 demo seed (part 2): M54, M55, M52, M53, M64 rows | D | draft | — | 643, 626 |
-| NEX-645 | Stage 6 demo seed (part 3): M65, M66, M67, M68, M69, M70 rows | D | draft | — | 644, 641 |
-| NEX-646 | Stage 6 route parity: every Stage 6 mock route served by the real backend (differences listed, as NEX-459) | D | draft | — | 645, all Stage 6 writes and files tasks |
-| NEX-647 | Stage 6 contract parity (part 1): M60, M85, M61, M62, M56, M54, M55, M52 response models (as D189) | D | draft | — | 646 |
-| NEX-648 | Stage 6 contract parity (part 2): M53, M64–M70 response models (as D189) | D | draft | — | 647 |
-| NEX-649 | Stage 6 screens on real data: real-mode spec (as NEX-460) | C | draft | — | 648, 605 |
+| NEX-607 | Build: DB + API (reads, writes) for M60 visitor passes, gate log (append-only, L3), gate restrictions — migration `0100` (D208 rules 2, 3; D209: one task per module) | D | planned | → Codex | 606 |
+| NEX-608 | Build: M60 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-607 (D209) | D | withdrawn | — | 607 |
+| NEX-609 | Build: DB + API (reads, writes) for M85 emergency events, broadcasts, muster rolls and reunifications (append-only, L3), crisis log, AI drafts — migration `0101` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 607 |
+| NEX-610 | Build: M85 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-609 (D209) | D | withdrawn | — | 609 |
+| NEX-611 | Build: DB + API (reads, writes, files) for M61 clinic visits, medication and doses, immunisations, allergies, health incidents (all text sealed `field_health`, audited reads, no AI) — migration `0102` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 609 |
+| NEX-612 | Build: M61 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-611 (D209) | D | withdrawn | — | 611 |
+| NEX-613 | Build: M61 files on the real backend: allergy emergency plans and immunisation evidence (D126 two-step signed upload / open; D208 rule 2) — merged into NEX-611 (D209) | D | withdrawn | — | 612 |
+| NEX-614 | Build: DB + API (reads, writes) for M62 behaviour points (append-only), incidents, counselling, safeguarding cases and chronology (sealed `field_health`, audited reads), risk signals and the per-tenant switch (off by default, D203) — migration `0103` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 611 |
+| NEX-615 | Build: M62 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-614 (D209) | D | withdrawn | — | 614 |
+| NEX-616 | Build: DB + API (reads, writes) for M56 cards, wallets, append-only ledger (balance computed), top-ups (provider reference only), spending limits, access taps (L3) — migration `0104` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 614 |
+| NEX-617 | Build: M56 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-616 (D209) | D | withdrawn | — | 616 |
+| NEX-618 | Build: DB + API (reads, writes) for M54 menus, allergen tags, meal plans, pre-orders, POS sales (L3, wallet ledger), demand forecasts (AI) — migration `0105` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 616 |
+| NEX-619 | Build: M54 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-618 (D209) | D | withdrawn | — | 618 |
+| NEX-620 | Build: DB + API (reads, writes) for M55 catalogue, variants, stock, POS and online orders (wallet ledger), stock suggestions (AI) — migration `0106` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 618 |
+| NEX-621 | Build: M55 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-620 (D209) | D | withdrawn | — | 620 |
+| NEX-622 | Build: DB + API (reads, writes) for M52 routes, stops, vehicles, drivers, trips, vehicle positions (never a child), boarding scans (append-only, L3), delay alerts — migration `0107` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 620 |
+| NEX-623 | Build: M52 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-622 (D209) | D | withdrawn | — | 622 |
+| NEX-624 | Build: DB + API (reads, writes) for M53 blocks, rooms, allocations, roll calls and marks (append-only, L2), out-passes, mess, allocation suggestions (AI) — migration `0108` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 622 |
+| NEX-625 | Build: M53 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-624 (D209) | D | withdrawn | — | 624 |
+| NEX-626 | Build: DB + API (reads, writes) for M64 events, clubs, memberships, registrations and tickets, door check-ins (L2), house points (append-only), plan drafts (AI) — migration `0109` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 624 |
+| NEX-627 | Build: M64 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-626 (D209) | D | withdrawn | — | 626 |
+| NEX-628 | Build: DB + API (reads, writes) for M65 teams, squads, fixtures, results, match contributions (append-only), attendance (L2), fitness records (restricted) — migration `0110` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 626 |
+| NEX-629 | Build: M65 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-628 (D209) | D | withdrawn | — | 628 |
+| NEX-630 | Build: DB + API (reads, writes, files) for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 628 |
+| NEX-631 | Build: M66 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-630 (D209) | D | withdrawn | — | 630 |
+| NEX-632 | Build: M66 files on the real backend: paper consent scans (D126 two-step signed upload / open; D208 rule 2) — merged into NEX-630 (D209) | D | withdrawn | — | 631 |
+| NEX-633 | Build: DB + API (reads, writes, files) for M67 recruiters, drives, applications, offers, guidance, résumé reviews and job matches (AI, a person decides) — migration `0112` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 630 |
+| NEX-634 | Build: M67 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-633 (D209) | D | withdrawn | — | 633 |
+| NEX-635 | Build: M67 files on the real backend: résumés and offer letters (D126 two-step signed upload / open; D208 rule 2) — merged into NEX-633 (D209) | D | withdrawn | — | 634 |
+| NEX-636 | Build: DB + API (reads, writes) for M68 internships, logbook weeks (L2), hours, employer reviews (mentor entry only, D204), logbook summaries (AI) — migration `0113` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 633 |
+| NEX-637 | Build: M68 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-636 (D209) | D | withdrawn | — | 636 |
+| NEX-638 | Build: DB + API (reads, writes, files) for M69 international profiles and visas (last 4 only), exchange agreements and enrolments, credit transfers, checklists (AI) — migration `0114` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 636 |
+| NEX-639 | Build: M69 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) — merged into NEX-638 (D209) | D | withdrawn | — | 638 |
+| NEX-640 | Build: M69 files on the real backend: passport / visa scans and transfer evidence (D126 two-step signed upload / open; D208 rule 2) — merged into NEX-638 (D209) | D | withdrawn | — | 639 |
+| NEX-641 | Build: DB + API (reads, writes) for M70 alumni (contact with consent), events, funds, campaigns, donations (provider reference only), donor segments and appeal drafts (AI) — migration `0115` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 638, 604 |
+| NEX-642 | Build: M70 writes on the real backend (no migration; the NEX-604 writes; D208 rule 2) — merged into NEX-641 (D209) | D | withdrawn | — | 641, 604 |
+| NEX-643 | Stage 6 demo seed (part 1): seed plumbing (`stage6` in the fixture export, `seed/stage6.py`) + M60, M85, M61, M62, M56, M54, M55, M52 rows — runs beside NEX-624 onwards (D209) | D | draft | — | 622 |
+| NEX-644 | Stage 6 demo seed (part 2): M53, M64, M65, M66, M67, M68, M69, M70 rows (D209) | D | draft | — | 643, 641 |
+| NEX-645 | Stage 6 demo seed (part 3): M65, M66, M67, M68, M69, M70 rows — merged into NEX-644 (D209) | D | withdrawn | — | 644, 641 |
+| NEX-646 | Stage 6 parity (part 1): routes and response models for M60, M85, M61, M62, M56, M54, M55, M52, mock vs real (as NEX-459 + D189; D209) | D | draft | — | 643 |
+| NEX-647 | Stage 6 parity (part 2): routes and response models for M53, M64–M70, mock vs real (as NEX-459 + D189; D209) | D | draft | — | 646, 644 |
+| NEX-648 | Stage 6 contract parity (part 2): M53, M64–M70 response models (as D189) — merged into NEX-647 (D209) | D | withdrawn | — | 647 |
+| NEX-649 | Stage 6 screens on real data: real-mode spec (as NEX-460) | C | draft | — | 647, 605 |
 | NEX-650 | Stage 6 harden & release: offline (L3 gate, muster, boarding, till, taps), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (sealed text list as D190), guides | D | draft | — | 649 |
