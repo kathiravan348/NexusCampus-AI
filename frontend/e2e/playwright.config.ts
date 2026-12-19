@@ -12,7 +12,8 @@ const CONTROL = "http://127.0.0.1:4312";
 export default defineConfig({
   testDir: ".",
   outputDir: "../test-results",
-  timeout: 60_000,
+  // Stage 6 admin menus open 70+ screens sequentially per persona; 60s is no longer enough under parallel workers.
+  timeout: 180_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   retries: 0,

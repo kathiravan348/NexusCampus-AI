@@ -211,3 +211,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-16 | NEX-479 | Frontend verification passed 4,454 tests and all builds in 8m 34.7s. Tests took 6m 56.3s against the 2m soft budget. The DB-required backend check passed 1,170 tests with zero skips in 8m 12.3s. |
 | 2026-12-16 | NEX-480 | Frontend verification passed 4,455 tests and all builds in 8m 22.5s. Tests took 6m 50.1s against the 2m soft budget. The DB-required backend check passed 1,177 tests with zero skips in 7m 28.0s. |
 | 2026-12-17 | NEX-565 | `task:check` passed in 4m 18.2s against the 3m soft budget. The affected contract, mock and service suites passed 3,635 tests in 3m 28.6s against the 2m soft budget. |
+| 2026-12-19 | NEX-534 | All 73 review-browser tests passed in 5m 11.2s with 12 workers and bundled Chromium, above the 3m soft budget (admin menus now open 70+ screens sequentially with Stage 6). |
