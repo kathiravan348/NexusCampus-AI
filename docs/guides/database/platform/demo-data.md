@@ -2,7 +2,7 @@
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
 each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
-`demo_fixtures.json` version 21 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+`demo_fixtures.json` version 22 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
 before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
 rows are removed.
 
@@ -42,6 +42,14 @@ rows are removed.
 | M88 | `statutory_return_packs`, `statutory_return_runs`, `statutory_return_issues`, `archive_records`, `archive_record_versions` |
 | M90 | `governance_bodies`, `governance_meetings`, `governance_resolutions`, `governance_minutes`, `governance_minutes_ai_summaries`, `policies`, `policy_versions`, `policy_acknowledgements` |
 | M91 | `learner_media_consents`, `media_items`, `portfolios`, `portfolio_entries` |
+| M60 | `visitor_passes`, `gate_log_entries`, `gate_restrictions` |
+| M85 | `emergency_events`, `emergency_ai_drafts`, `emergency_broadcasts`, `muster_entries`, `reunifications`, `crisis_log_entries` |
+| M61 | `health_files`, `clinic_visits`, `medication_orders`, `medication_administrations`, `immunisations`, `allergies`, `health_incidents` |
+| M62 | `safeguarding_cases`, `behaviour_points`, `behaviour_incidents`, `behaviour_incident_learners`, `counselling_sessions`, `safeguarding_chronology_entries`, `risk_signals`, `risk_signal_settings` |
+| M56 | `campus_cards`, `wallets`, `wallet_entries`, `top_ups`, `spending_limits`, `access_taps` |
+| M54 | `menu_items`, `daily_menus`, `daily_menu_items`, `meal_plans`, `pre_orders`, `pre_order_items`, `pos_sales`, `pos_sale_lines`, `demand_forecasts` |
+| M55 | `shop_products`, `shop_variants`, `shop_orders`, `shop_order_lines`, `shop_sales`, `shop_sale_lines`, `restock_suggestions` |
+| M52 | `transport_routes`, `transport_route_stops`, `vehicles`, `driver_assignments`, `stop_assignments`, `transport_trips`, `vehicle_positions`, `boarding_scans`, `delay_alerts`, `route_suggestions` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
 from the answers when read. Demo credentials carry public proof references with a null stored signature. Harmony's
@@ -59,7 +67,17 @@ updates them, and only a dev reset deletes them, with the WORM trigger off insid
 references (`recordRef`, `subject`, `sourceRef`, acknowledgement subjects) are stored as their entity and id columns.
 Each tenant’s seed transaction rejects a fixture ID that already belongs to a different tenant.
 Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
-The shared test database starts with empty Stage 3 through Stage 5 module tables.
+The shared test database starts with empty Stage 3 through Stage 6 module tables.
+Stage 6 (part 1, NEX-643) loads M60, M85, M61, M62, M56, M54, M55 and M52 rows from `stage6` after Stage 5, and
+clears all 56 tables first on reset in child-first order (`transport_routes` … `visitor_passes`). Nested contract
+arrays (`stops`, `itemIds`, `lines`, `learnerIds`) expand into their child tables, `pos_sales.allergyOverride` splits
+into sealed `override_reason` and `override_by_staff_profile_id`, and `health_files` gets metadata-only rows (no file
+bytes) for the file IDs referenced by M61 fixtures. `vehicle_positions` takes its trip's tenant; computed fields
+(`aiGenerated`, wallet `balance`) are dropped. `risk_signal_settings` stays empty until configured. Append-only tables
+(`gate_log_entries`, `muster_entries`, `reunifications`, `crisis_log_entries`, `medication_administrations`,
+`behaviour_points`, `safeguarding_chronology_entries`, `wallet_entries`, `access_taps`, `pos_sales`, `pos_sale_lines`,
+`shop_sales`, `shop_sale_lines`, `boarding_scans`) insert with `ON CONFLICT DO NOTHING` and a tenant owner check;
+only a dev `--reset` disables and re-enables their `_append_only` triggers inside its single transaction.
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
 `backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with
