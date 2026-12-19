@@ -139,10 +139,10 @@
 | NEX-626 | Build: DB + API (reads, writes) for M64 events, clubs, memberships, registrations and tickets, door check-ins (L2), house points (append-only), plan drafts (AI) — migration `0109` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 624 |
 | NEX-628 | Build: DB + API (reads, writes) for M65 teams, squads, fixtures, results, match contributions (append-only), attendance (L2), fitness records (restricted) — migration `0110` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 626 |
 <<<<<<< HEAD
-| NEX-630 | Build: DB + API (reads, writes, files) for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3; D209: one task per module) | D | ready-for-review | Codex | 628 |
+| NEX-630 | Build: DB + API (reads, writes, files) for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 628 |
 | NEX-633 | Build: DB + API (reads, writes, files) for M67 recruiters, drives, applications, offers, guidance, résumé reviews and job matches (AI, a person decides) — migration `0112` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 630 |
 =======
-| NEX-630 | Build: DB + API (reads, writes, files) for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3; D209: one task per module) | D | ready-for-review | Codex | 628 |
+| NEX-630 | Build: DB + API (reads, writes, files) for M66 trips and versions, risk assessments and AI drafts, guardian consent per version, payments, roll calls (append-only, L2) — migration `0111` (D208 rules 2, 3; D209: one task per module) | D | done | Codex | 628 |
 | NEX-633 | Build: DB + API (reads, writes, files) for M67 recruiters, drives, applications, offers, guidance, résumé reviews and job matches (AI, a person decides) — migration `0112` (D208 rules 2, 3; D209: one task per module) | D | planned | → Codex | 630 |
 >>>>>>> main
 | NEX-636 | Build: DB + API (reads, writes) for M68 internships, logbook weeks (L2), hours, employer reviews (mentor entry only, D204), logbook summaries (AI) — migration `0113` (D208 rules 2, 3; D209: one task per module) | D | draft | — | 633 |
