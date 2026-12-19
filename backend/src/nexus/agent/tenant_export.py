@@ -48,6 +48,18 @@ class EncryptedField:
 #: Columns encrypted with `FieldCipher`: `(table, column) -> EncryptedField(purpose, field_path)`.
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
+    ("clinic_visits", "complaint"): EncryptedField("field_health", "clinic_visits.complaint"),
+    ("clinic_visits", "assessment"): EncryptedField("field_health", "clinic_visits.assessment"),
+    ("medication_orders", "name"): EncryptedField("field_health", "medication_orders.name"),
+    ("medication_orders", "dose"): EncryptedField("field_health", "medication_orders.dose"),
+    ("medication_orders", "instructions"): EncryptedField("field_health", "medication_orders.instructions"),
+    ("medication_orders", "stored_at"): EncryptedField("field_health", "medication_orders.stored_at"),
+    ("medication_administrations", "note"): EncryptedField("field_health", "medication_administrations.note"),
+    ("immunisations", "vaccine"): EncryptedField("field_health", "immunisations.vaccine"),
+    ("allergies", "allergen"): EncryptedField("field_health", "allergies.allergen"),
+    ("allergies", "reaction"): EncryptedField("field_health", "allergies.reaction"),
+    ("health_incidents", "place"): EncryptedField("field_health", "health_incidents.place"),
+    ("health_incidents", "description"): EncryptedField("field_health", "health_incidents.description"),
     ("aid_applications", "statement"): EncryptedField("tenant_data", "aid_applications.statement"),
     ("aid_applications", "decision_note"): EncryptedField("tenant_data", "aid_applications.decision_note"),
     ("aid_awards", "end_reason"): EncryptedField("tenant_data", "aid_awards.end_reason"),
