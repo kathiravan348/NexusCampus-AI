@@ -48,6 +48,13 @@ class EncryptedField:
 #: Columns encrypted with `FieldCipher`: `(table, column) -> EncryptedField(purpose, field_path)`.
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
+    ("behaviour_points", "note"): EncryptedField("field_health", "behaviour_points.note"),
+    ("behaviour_incidents", "place"): EncryptedField("field_health", "behaviour_incidents.place"),
+    ("behaviour_incidents", "narrative"): EncryptedField("field_health", "behaviour_incidents.narrative"),
+    ("behaviour_incidents", "action_taken"): EncryptedField("field_health", "behaviour_incidents.action_taken"),
+    ("counselling_sessions", "notes"): EncryptedField("field_health", "counselling_sessions.notes"),
+    ("safeguarding_chronology_entries", "text"): EncryptedField("field_health", "safeguarding_chronology_entries.text"),
+    ("risk_signals", "reasons"): EncryptedField("field_health", "risk_signals.reasons"),
     ("clinic_visits", "complaint"): EncryptedField("field_health", "clinic_visits.complaint"),
     ("clinic_visits", "assessment"): EncryptedField("field_health", "clinic_visits.assessment"),
     ("medication_orders", "name"): EncryptedField("field_health", "medication_orders.name"),

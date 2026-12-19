@@ -1,0 +1,107 @@
+"""Safeguarding transitions and opt-in risk decisions."""
+
+from datetime import timedelta
+from uuid import uuid4
+
+from sqlalchemy import or_, select
+
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.modules.m02.models import RoleProfile
+from nexus.modules.m60.service import require_learner
+from nexus.modules.m60.writes import invalid_field
+from nexus.modules.m62 import service
+from nexus.modules.m62.models import RiskSignal, RiskSignalSetting, SafeguardingCase, SafeguardingChronologyEntry
+from nexus.modules.m62.schemas import (
+    CaseIn,
+    CaseOut,
+    CaseUpdateIn,
+    ChronologyIn,
+    ChronologyOut,
+    DecisionIn,
+    SettingIn,
+    SettingOut,
+)
+from nexus.modules.m62.writes import Writer
+
+
+async def open_case(writer: Writer, data: CaseIn) -> SafeguardingCase:
+    ctx = writer.auth.ctx
+    await require_learner(writer.auth, data.learner_id)
+    now = service.now()
+    row = SafeguardingCase(
+        id=f"case-{uuid4()}",
+        tenant_id=ctx.tenant.tenant_id,
+        lead_staff_profile_id=writer.staff_id,
+        status="open",
+        opened_at=now,
+        closed_at=None,
+        created_at=now,
+        updated_at=now,
+        **data.model_dump(),
+    )
+    ctx.db.add(row)
+    await writer.audit("safeguardingCase", row.id, *CaseOut.model_fields)
+    return row
+
+
+async def update_case(writer: Writer, row: SafeguardingCase, data: CaseUpdateIn) -> None:
+    now = service.now()
+    if data.lead_staff_profile_id is not None:
+        today = await service.tenant_date(writer.auth, now)
+        lead = await writer.auth.ctx.db.scalar(
+            select(RoleProfile.id).where(
+                RoleProfile.id == data.lead_staff_profile_id,
+                RoleProfile.kind == "staff",
+                RoleProfile.status == "active",
+                RoleProfile.effective_from <= today,
+                or_(RoleProfile.effective_to.is_(None), RoleProfile.effective_to >= today),
+            )
+        )
+        if lead is None:
+            raise invalid_field("leadStaffProfileId")
+    values = data.model_dump(exclude_unset=True)
+    for name, value in values.items():
+        setattr(row, name, value)
+    row.updated_at = now
+    fields = [*values, "updated_at"]
+    if row.status == "closed":
+        row.closed_at = now
+        fields.append("closed_at")
+    await writer.audit("safeguardingCase", row.id, *fields)
+
+
+async def chronology(
+    writer: Writer, case: SafeguardingCase, data: ChronologyIn, cipher: FieldCipher
+) -> SafeguardingChronologyEntry:
+    if data.at > service.now() + timedelta(minutes=5):
+        raise invalid_field("at")
+    row = SafeguardingChronologyEntry(
+        id=f"chronology-{uuid4()}",
+        tenant_id=case.tenant_id,
+        case_id=case.id,
+        author_staff_profile_id=writer.staff_id,
+        **await service.seal_values(data, case.tenant_id, "safeguarding_chronology_entries", cipher),
+    )
+    writer.auth.ctx.db.add(row)
+    await writer.audit("safeguardingChronology", row.id, *ChronologyOut.model_fields)
+    return row
+
+
+async def decide(writer: Writer, row: RiskSignal, data: DecisionIn) -> None:
+    row.decision = data.decision
+    row.decided_by_staff_profile_id = writer.staff_id
+    row.decided_at = service.now()
+    await writer.audit("riskSignal", row.id, "decision", "decided_by_staff_profile_id", "decided_at")
+
+
+async def setting(writer: Writer, row: RiskSignalSetting | None, data: SettingIn) -> RiskSignalSetting:
+    ctx = writer.auth.ctx
+    if row is None:
+        row = RiskSignalSetting(tenant_id=ctx.tenant.tenant_id)
+        ctx.db.add(row)
+    row.enabled = data.enabled
+    row.pia_file_id = data.pia_file_id
+    row.changed_by_staff_profile_id = writer.staff_id
+    row.changed_at = service.now()
+    await writer.audit("riskSignalSetting", row.tenant_id, *SettingOut.model_fields)
+    return row

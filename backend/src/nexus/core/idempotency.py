@@ -38,7 +38,8 @@ MAX_KEY = 128
 TTL = timedelta(hours=24)
 UNSAFE = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 RESPONSE_FIELD = "idempotency_keys.response"
-HEALTH_MODULES = frozenset({"M13", "M38", "M49", "M61"})  # M61: clinic and health records (D192 rule 2, D208 rule 3)
+# M62: wellbeing, behaviour and safeguarding records (D192 rule 2, D208 rule 3)
+HEALTH_MODULES = frozenset({"M13", "M38", "M49", "M61", "M62"})
 log = logging.getLogger("nexus.idempotency")
 
 

@@ -3,7 +3,7 @@
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
 `backend/tests/db/test_migrations.py` proves the SQLAlchemy models equal the migrated schema.
 
-Migrations: product `0102_health`, Nexus Control `c0021_payment_links`.
+Migrations: product `0103_wellbeing`, Nexus Control `c0021_payment_links`.
 
 ## Platform
 
@@ -104,3 +104,4 @@ Migrations: product `0102_health`, Nexus Control `c0021_payment_links`.
 | M60 | Visitors and gate | [m60.md](database/campus-life/m60.md) |
 | M85 | Emergency and safety | [m85.md](database/campus-life/m85.md) |
 | M61 | Health centre | [m61.md](database/campus-life/m61.md) |
+| M62 | Wellbeing & safeguarding | [m62.md](database/campus-life/m62.md) |
