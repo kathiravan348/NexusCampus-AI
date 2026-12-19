@@ -7,6 +7,8 @@ services:
   db:
     # PostgreSQL 16 with pgvector (D47). Pinned by tag here; images are pinned by digest for installs (NEX-064).
     image: pgvector/pgvector:0.8.0-pg16
+    # The full backend check downgrades ~100 migrations on parallel workers; the default 64 locks run out.
+    command: ["postgres", "-c", "max_locks_per_transaction=256"]
     environment:
       POSTGRES_DB: nexus
       POSTGRES_USER: nexus
