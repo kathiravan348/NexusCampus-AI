@@ -65,6 +65,7 @@ test("offline: shell, cached L1 data, L0 notice, queued write, sync on reconnect
 
   await test.step("reconnect syncs the write, then sign-out works", async () => {
     await context.setOffline(false);
+    await expect(page.getByRole("banner").getByRole("status", { name: /^Synced/ })).toBeVisible();
     await expect(visibleText(page, /Last synced/)).toBeVisible();
     await page.getByRole("button", { name: "Sign out" }).click();
     await expect(
