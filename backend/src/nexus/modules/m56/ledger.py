@@ -26,6 +26,7 @@ async def post_entry(
     client_id: UUID | None = None,
     device_id: str | None = None,
     currency: str | None = None,
+    at: datetime | None = None,
 ) -> WalletEntry:
     balance_after = await service.balance(writer.auth, wallet) + amount
     if (
@@ -55,7 +56,7 @@ async def post_entry(
         source_module=source[0] if source else None,
         source_ref_id=source[1] if source else None,
         reverses_entry_id=reverses,
-        at=now,
+        at=at if at is not None else now,
         recorded_by_staff_profile_id=recorder,
         client_id=client_id,
         device_id=device_id,
