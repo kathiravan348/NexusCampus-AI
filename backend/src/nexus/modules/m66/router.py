@@ -1,0 +1,153 @@
+"""M66 reads."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import or_, select
+
+from nexus.core.pagination import Page, PageQuery, page_query
+from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.service import not_found, read_page
+from nexus.modules.m52.service import own_learners
+from nexus.modules.m53.service import filter_value
+from nexus.modules.m54.service import mapped_page
+from nexus.modules.m60.service import invalid_query
+from nexus.modules.m66 import service
+from nexus.modules.m66.models import (
+    RiskAssessment,
+    Trip,
+    TripAiDraft,
+    TripConsent,
+    TripPayment,
+    TripRollCall,
+    TripRollCallMark,
+    TripVersion,
+)
+from nexus.modules.m66.schemas import (
+    RiskAssessmentOut,
+    TripAiDraftOut,
+    TripConsentOut,
+    TripOut,
+    TripPaymentOut,
+    TripRollCallOut,
+    TripVersionOut,
+)
+
+router = APIRouter(prefix="/api/v1", tags=["m66"])
+Read = Annotated[Authorized, Depends(require(service.READ, "M66"), scope="function")]
+Manage = Annotated[Authorized, Depends(require(service.MANAGE, "M66"), scope="function")]
+Paging = Annotated[PageQuery, Depends(page_query)]
+TripId = Annotated[str | None, Query(alias="tripId")]
+
+
+async def trip_filter(auth: Authorized, value: str | None, *, required: bool = False) -> str | None:
+    value = filter_value(value, "tripId")
+    if value is None:
+        if required:
+            raise invalid_query("tripId", "Invalid filter value")
+    else:
+        await service.scoped_trip(auth, value)
+    return value
+
+
+@router.get("/trips")
+async def trips(auth: Read, page: Paging, status: str | None = None) -> Page[TripOut]:
+    status = filter_value(
+        status, "status", ("planning", "open_for_consent", "confirmed", "running", "completed", "cancelled")
+    )
+    stmt = (await service.scope(auth)).order_by(Trip.updated_at.desc(), Trip.id)
+    if status is not None:
+        stmt = stmt.where(Trip.status == status)
+    return await mapped_page(auth, stmt, page, service.trip_out)
+
+
+@router.get("/trip-versions")
+async def versions(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripVersionOut]:
+    trip_id = await trip_filter(auth, trip_id, required=True)
+    stmt = select(TripVersion).where(TripVersion.trip_id == trip_id).order_by(TripVersion.version, TripVersion.id)
+    return await read_page(auth, stmt, TripVersionOut, page)
+
+
+@router.get("/risk-assessments")
+async def risks(auth: Read, page: Paging, trip_id: TripId = None) -> Page[RiskAssessmentOut]:
+    trip_id = await trip_filter(auth, trip_id, required=True)
+    assert trip_id is not None
+    if not await service.full_scope(auth, trip_id):
+        raise not_found()
+    stmt = (
+        select(RiskAssessment)
+        .join(TripVersion, RiskAssessment.trip_version_id == TripVersion.id)
+        .where(TripVersion.trip_id == trip_id)
+        .order_by(TripVersion.version, RiskAssessment.id)
+    )
+    return await read_page(auth, stmt, RiskAssessmentOut, page)
+
+
+@router.get("/trip-consents")
+async def consents(
+    auth: Read,
+    page: Paging,
+    trip_id: TripId = None,
+    learner_id: Annotated[str | None, Query(alias="learnerId")] = None,
+) -> Page[TripConsentOut]:
+    trip_id = filter_value(trip_id, "tripId")
+    learner_id = filter_value(learner_id, "learnerId")
+    await trip_filter(auth, trip_id)
+    stmt = select(TripConsent).order_by(TripConsent.at, TripConsent.id)
+    if trip_id is not None:
+        stmt = stmt.where(TripConsent.trip_id == trip_id)
+    if learner_id is not None:
+        stmt = stmt.where(TripConsent.learner_id == learner_id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(
+            or_(
+                TripConsent.trip_id.in_(await service.staffed(auth)),
+                TripConsent.trip_id.in_(service.family(auth))
+                & TripConsent.learner_id.in_(own_learners(auth))
+                & or_(
+                    TripConsent.guardian_person_id == auth.ctx.person_id,
+                    TripConsent.learner_id.in_(service.self_learners(auth)),
+                ),
+            )
+        )
+    return await read_page(auth, stmt, TripConsentOut, page)
+
+
+@router.get("/trip-payments")
+async def payments(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripPaymentOut]:
+    trip_id = await trip_filter(auth, trip_id)
+    stmt = select(TripPayment).order_by(TripPayment.at, TripPayment.id)
+    if trip_id is not None:
+        stmt = stmt.where(TripPayment.trip_id == trip_id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(TripPayment.trip_id.in_(service.family(auth)), TripPayment.learner_id.in_(own_learners(auth)))
+    return await read_page(auth, stmt, TripPaymentOut, page)
+
+
+@router.get("/trip-roll-calls")
+async def rolls(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripRollCallOut]:
+    trip_id = await trip_filter(auth, trip_id, required=True)
+    assert trip_id is not None
+    stmt = select(TripRollCall).where(TripRollCall.trip_id == trip_id).order_by(TripRollCall.taken_at, TripRollCall.id)
+    if not await service.full_scope(auth, trip_id):
+        stmt = stmt.where(
+            TripRollCall.id.in_(
+                select(TripRollCallMark.roll_call_id).where(TripRollCallMark.learner_id.in_(own_learners(auth)))
+            )
+        )
+    return await mapped_page(auth, stmt, page, service.roll_out)
+
+
+@router.get("/trip-ai-drafts")
+async def drafts(
+    auth: Manage, page: Paging, trip_id: TripId = None, decision: str | None = None
+) -> Page[TripAiDraftOut]:
+    trip_id = filter_value(trip_id, "tripId")
+    decision = filter_value(decision, "decision", ("pending", "accepted", "edited", "rejected"))
+    await trip_filter(auth, trip_id)
+    stmt = select(TripAiDraft).order_by(TripAiDraft.created_at.desc(), TripAiDraft.id)
+    if trip_id is not None:
+        stmt = stmt.where(TripAiDraft.trip_version_id.in_(select(TripVersion.id).where(TripVersion.trip_id == trip_id)))
+    if decision is not None:
+        stmt = stmt.where(TripAiDraft.decision == decision)
+    return await read_page(auth, stmt, TripAiDraftOut, page)

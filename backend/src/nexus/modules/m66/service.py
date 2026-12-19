@@ -1,0 +1,105 @@
+"""M66 tenant and trip scope."""
+
+from sqlalchemy import Select, or_, select
+
+from nexus.core.permissions import Authorized
+from nexus.modules.m13.models import Learner
+from nexus.modules.m47.service import not_found
+from nexus.modules.m52.service import own_learners
+from nexus.modules.m54.service import values
+from nexus.modules.m64.service import staff_id
+from nexus.modules.m66.models import Trip, TripLearner, TripRollCall, TripRollCallMark, TripStaff, TripVersion
+from nexus.modules.m66.schemas import TripOut, TripRollCallOut
+
+READ = "m66.trips.read"
+MANAGE = "m66.trips.manage"
+FAMILY = "m66.consent.give"
+RECORD = "m66.rollcall.record"
+
+
+async def staffed(auth: Authorized) -> Select[str]:
+    staff = await staff_id(auth)
+    return select(Trip.id).where(
+        or_(
+            Trip.leader_staff_profile_id == staff,
+            Trip.id.in_(select(TripStaff.trip_id).where(TripStaff.staff_profile_id == staff)),
+        )
+    )
+
+
+def family(auth: Authorized) -> Select[str]:
+    return select(Trip.id).where(
+        Trip.status != "planning",
+        Trip.id.in_(select(TripLearner.trip_id).where(TripLearner.learner_id.in_(own_learners(auth)))),
+    )
+
+
+async def scope(auth: Authorized) -> Select[Trip]:
+    stmt = select(Trip)
+    if not auth.grants.has(MANAGE):
+        stmt = stmt.where(or_(Trip.id.in_(await staffed(auth)), Trip.id.in_(family(auth))))
+    return stmt
+
+
+async def scoped_trip(auth: Authorized, trip_id: str, *, lock: bool = False) -> Trip:
+    if "\x00" in trip_id:
+        raise not_found()
+    stmt = (await scope(auth)).where(Trip.id == trip_id)
+    if lock:
+        stmt = stmt.with_for_update().execution_options(populate_existing=True)
+    row = await auth.ctx.db.scalar(stmt)
+    if row is None:
+        raise not_found()
+    return row
+
+
+async def full_scope(auth: Authorized, trip_id: str) -> bool:
+    return (
+        auth.grants.has(MANAGE) or await auth.ctx.db.scalar((await staffed(auth)).where(Trip.id == trip_id)) is not None
+    )
+
+
+async def trip_out(auth: Authorized, row: Trip) -> TripOut:
+    db = auth.ctx.db
+    learners = select(TripLearner.learner_id).where(TripLearner.trip_id == row.id)
+    if not await full_scope(auth, row.id):
+        learners = learners.where(TripLearner.learner_id.in_(own_learners(auth)))
+    return TripOut.model_validate(
+        {
+            **values(row, TripOut, "staff_staff_profile_ids", "learner_ids"),
+            "staff_staff_profile_ids": list(
+                await db.scalars(
+                    select(TripStaff.staff_profile_id).where(TripStaff.trip_id == row.id).order_by(TripStaff.position)
+                )
+            ),
+            "learner_ids": list(await db.scalars(learners.order_by(TripLearner.position))),
+        }
+    )
+
+
+async def roll_out(auth: Authorized, row: TripRollCall) -> TripRollCallOut:
+    marks = select(TripRollCallMark).where(TripRollCallMark.roll_call_id == row.id)
+    if not await full_scope(auth, row.trip_id):
+        marks = marks.where(TripRollCallMark.learner_id.in_(own_learners(auth)))
+    return TripRollCallOut.model_validate(
+        {
+            **values(row, TripRollCallOut, "marks"),
+            "marks": [
+                {"learnerId": mark.learner_id, "status": mark.status}
+                for mark in await auth.ctx.db.scalars(marks.order_by(TripRollCallMark.position))
+            ],
+        }
+    )
+
+
+async def current_version(auth: Authorized, trip: Trip) -> TripVersion:
+    row = await auth.ctx.db.scalar(
+        select(TripVersion).where(TripVersion.trip_id == trip.id, TripVersion.version == trip.current_version)
+    )
+    if row is None:
+        raise not_found()
+    return row
+
+
+def self_learners(auth: Authorized) -> Select[str]:
+    return select(Learner.id).where(Learner.person_id == auth.ctx.person_id)
