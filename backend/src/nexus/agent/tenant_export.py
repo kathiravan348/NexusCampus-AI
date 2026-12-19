@@ -51,6 +51,8 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ("pos_sales", "override_reason"): EncryptedField("field_health", "pos_sales.override_reason"),
     ("out_passes", "reason"): EncryptedField("field_health", "out_passes.reason"),
     ("house_points", "reason"): EncryptedField("field_health", "house_points.reason"),
+    ("guidance_sessions", "notes"): EncryptedField("field_health", "guidance_sessions.notes"),
+    ("guidance_sessions", "next_step"): EncryptedField("field_health", "guidance_sessions.next_step"),
     ("fitness_records", "test_name"): EncryptedField("field_health", "fitness_records.test_name"),
     ("fitness_records", "value"): EncryptedField("field_health", "fitness_records.value"),
     ("fitness_records", "notes"): EncryptedField("field_health", "fitness_records.notes"),
