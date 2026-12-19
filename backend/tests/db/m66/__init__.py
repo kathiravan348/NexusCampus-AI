@@ -1,0 +1,75 @@
+"""M66 isolated trip test data."""
+
+from collections.abc import Iterator
+
+import pytest
+from sqlalchemy import Engine, text
+
+from tests.db.m64 import activities_db as activities_db
+
+
+@pytest.fixture
+def trips_db(activities_db: Engine) -> Iterator[Engine]:
+    with activities_db.begin() as conn:
+        enabled = conn.scalar(text("SELECT enabled FROM entitlements WHERE tenant_id = 'ten-nb' AND module_id = 'M66'"))
+        conn.execute(
+            text("""
+                INSERT INTO entitlements
+                SELECT (jsonb_populate_record(NULL::entitlements,
+                    to_jsonb(e) || jsonb_build_object('module_id', 'M66', 'enabled', true))).*
+                FROM entitlements e WHERE tenant_id = 'ten-nb' AND module_id = 'M64'
+                ON CONFLICT (tenant_id, module_id) DO UPDATE SET enabled = true
+            """)
+        )
+    try:
+        yield activities_db
+    finally:
+        with activities_db.begin() as conn:
+            if enabled is None:
+                conn.execute(text("DELETE FROM entitlements WHERE tenant_id = 'ten-nb' AND module_id = 'M66'"))
+            else:
+                conn.execute(
+                    text("UPDATE entitlements SET enabled = :enabled WHERE tenant_id = 'ten-nb' AND module_id = 'M66'"),
+                    {"enabled": enabled},
+                )
+            append_only = ("trip_consents", "trip_payments", "trip_roll_calls", "trip_roll_call_marks")
+            for table in append_only:
+                conn.execute(text(f"ALTER TABLE {table} DISABLE TRIGGER {table}_append_only"))
+            for table in (
+                "trip_roll_call_marks",
+                "trip_roll_calls",
+                "trip_consents",
+                "trip_payments",
+                "trip_consent_files",
+                "risk_assessments",
+                "trip_ai_drafts",
+                "trip_versions",
+                "trip_staff",
+                "trip_learners",
+                "trips",
+            ):
+                conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
+            for table in append_only:
+                conn.execute(text(f"ALTER TABLE {table} ENABLE TRIGGER {table}_append_only"))
+
+
+def trip_input(ids: dict[str, str]) -> dict[str, object]:
+    return {
+        "campusId": ids["campus"],
+        "title": "Museum",
+        "leaderStaffProfileId": ids["staff1"],
+        "staffStaffProfileIds": [],
+        "learnerIds": [ids["learner"]],
+    }
+
+
+def version_input() -> dict[str, object]:
+    return {
+        "departsAt": "2026-12-20T07:00:00Z",
+        "returnsAt": "2026-12-20T12:00:00Z",
+        "destination": "Museum",
+        "itinerary": [{"at": "2026-12-20T09:00:00Z", "place": "Museum", "activity": "Visit"}],
+        "costPerLearner": 100,
+        "currency": "INR",
+        "changeSummary": None,
+    }
