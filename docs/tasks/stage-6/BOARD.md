@@ -123,7 +123,7 @@
 | NEX-603 | M69 scan upload / open and credit transfer request controls, i18n, guides (D207) | C | done | Gemini | 598, 597 |
 | NEX-604 | M70 writes (mocks + services): alumni and contact consent, events, funds and campaigns, offline gifts and refunds, AI segment and draft decisions — D208 rule 1 (M70 was built read-only) | B | planned | → Codex | 535 |
 | NEX-605 | M70 write controls in the Alumni & fundraising screens, i18n, guides — split from NEX-604 (D197, D208 rule 1) | C | planned | → Gemini | 604 |
-| NEX-606 | Build: Stage 6 access goes real (permission catalogue, grants, entitlements through the fixture export, D196) — migration `0099`; no file overlap with NEX-604 / 605 | D | ready-for-review | Gemini | 535 |
+| NEX-606 | Build: Stage 6 access goes real (permission catalogue, grants, entitlements through the fixture export, D196) — migration `0099`; no file overlap with NEX-604 / 605 | D | done | Gemini | 535 |
 | NEX-607 | Build: DB + read API for M60 visitor passes, gate log (append-only, L3), gate restrictions — migration `0100` (D208 rules 2, 3) | D | draft | — | 606 |
 | NEX-608 | Build: M60 writes on the real backend (no migration; runs beside the next read task, D208 rule 2) | D | draft | — | 607 |
 | NEX-609 | Build: DB + read API for M85 emergency events, broadcasts, muster rolls and reunifications (append-only, L3), crisis log, AI drafts — migration `0101` (D208 rules 2, 3) | D | draft | — | 607 |
