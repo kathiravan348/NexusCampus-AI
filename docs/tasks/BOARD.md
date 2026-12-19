@@ -5,7 +5,7 @@
 
 **Planning lock:** —
 **Next builder:** by lane (D200, D201): lane B → Codex, lane C screens → Gemini; a builder with no startable task in its lane takes the next startable task of any lane (D201). Models fixed: Codex gpt-6.2-sol medium, Gemini gemini-4-neon-medium. Claude plans, reviews and merges
-**Current stage:** Stage 6 — Campus life & services, design (D192): [`stage-6/BOARD.md`](stage-6/BOARD.md)
+**Current stage:** Stage 6 — Campus life & services, build (frozen D208; design D192): [`stage-6/BOARD.md`](stage-6/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@
 | 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
-| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–573 | **current** — design (D192, order approved D193) |
+| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–650 | **current** — build (frozen D208, 2026-12-19) |
 | 7 | Enterprise & ecosystem | — | — | later |
 
 ## Rules

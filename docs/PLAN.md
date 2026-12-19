@@ -14,7 +14,7 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: Stage 6 — design (D192), `docs/tasks/stage-6/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139), Stage 5 released 2026-12-17 (D191). Do not build modules of a later stage.
+**Current: Stage 6 — build (frozen D208; design D192), `docs/tasks/stage-6/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139), Stage 5 released 2026-12-17 (D191). Do not build modules of a later stage.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
 updates and support before any school module ships to them.
 
@@ -80,7 +80,7 @@ in Tamil (D42); the Group exercises inherited/locked themes and text overrides.
 | 2. Data layer | 511 Stage 6 access (mock only) · 512–514 fixtures for the 5 demo tenants and the Group · 515–517 MSW handlers + services | Demo gates, drills, clinic visits, wallets, meals, routes, rooms, events, trips and placements served through MSW |
 | 3. Screens | 518–533: one task per module (M60, M85, M61, M62, M56, M54, M55, M52, M53, M64, M65, M66, M67, M68, M69, M70) with its offline level and its AI helper mocked behind M11 | Every Stage 6 screen clickable in demo mode, per persona and institution type |
 | 4. Review | 534 review build + walkthrough · 535 freeze | Frozen Stage 6 scope; build tasks planned at the freeze |
-| 5. Build, harden & release | planned at the freeze (DB + API per module, sealed health and safeguarding text from the start, L3 offline, provider adapters when the Owner supplies accounts, seed, parity, real data, release) | Stage 6 released |
+| 5. Build, harden & release | 604–650 (D208): M70 writes and controls (604, 605), Stage 6 access real (606, `0099`), per module a DB + read API task (`0100`–`0115`) and a writes task, files tasks for M61, M66, M67, M69; sealed health, safeguarding and note text from the start; append-only safety records in the database; seed, route and contract parity, real data, harden & release; provider adapters when the Owner supplies accounts | Stage 6 released |
 
 ## Stage 2 — Nexus Control & delivery (outline; detail at Stage 1 freeze)
 Prototype `apps/control`: accounts → plans and quotes → SaaS provisioning → billing and metering → licence files →
