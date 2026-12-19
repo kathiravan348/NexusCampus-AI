@@ -21,6 +21,7 @@ from tests.fake_keycloak import FakeKeycloak
 from tests.routes import api_routes
 
 LS = TenantContext("ten-ls")
+RV = TenantContext("ten-rv")
 ARJUN = {"email": "arjun.mehta@littlesteps.example.edu", "sub": "kc-arjun"}
 SUNITA = {"email": "sunita.rao@family.test", "sub": "kc-sunita"}
 
@@ -32,10 +33,49 @@ async def app_sessions(test_db: DbUrls) -> AsyncIterator[async_sessionmaker[Asyn
     await engine.dispose()
 
 
-async def grants_of(sessions: async_sessionmaker[AsyncSession], user_id: str, today: date | None = None) -> Grants:
+async def grants_of(
+    sessions: async_sessionmaker[AsyncSession],
+    user_id: str,
+    today: date | None = None,
+    tenant: TenantContext = LS,
+) -> Grants:
     async with sessions() as s, s.begin():
-        await bind_tenant(s, LS)
+        await bind_tenant(s, tenant)
         return await load_grants(s, user_id, today)
+
+
+@pytest.mark.anyio
+async def test_stage6_seeded_k12_owner_and_teacher_grants(app_sessions: async_sessionmaker[AsyncSession]) -> None:
+    fixtures = load_fixtures()
+    stage6_modules = {
+        "M52",
+        "M53",
+        "M54",
+        "M55",
+        "M56",
+        "M60",
+        "M61",
+        "M62",
+        "M64",
+        "M65",
+        "M66",
+        "M67",
+        "M68",
+        "M69",
+        "M70",
+        "M85",
+    }
+    stage6_codes = {p["code"] for p in fixtures["permissions"] if p["moduleId"] in stage6_modules}
+    owner_mock = {
+        c for r in fixtures["roles"] if r["id"] == "role-rv-owner" for c in r["permissions"] if c in stage6_codes
+    }
+    helen = await grants_of(app_sessions, "usr-rv-helen", tenant=RV)
+    assert stage6_codes <= set(helen.permissions)
+    assert owner_mock == stage6_codes
+
+    tom = await grants_of(app_sessions, "usr-rv-tom", tenant=RV)
+    restricted_prefixes = ("m61.", "m62.safeguarding.", "m69.", "m70.")
+    assert [c for c in tom.permissions if c.startswith(restricted_prefixes)] == []
 
 
 @pytest.mark.anyio

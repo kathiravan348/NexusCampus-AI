@@ -5,6 +5,8 @@ import { icuCasesJson, messageKeysJson } from "./catalogue";
 import { designTokensJson } from "./design-tokens";
 import { paritySamplesJson } from "./parity";
 import { demoFixtures, demoFixturesJson } from "./export";
+import { STAGE6_ENTITLEMENTS, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS } from "./stage6-access";
+import { roleId, SYSTEM_ROLE_KEYS } from "./ids";
 
 const EXPORTED = path.resolve(
   __dirname,
@@ -274,6 +276,34 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
       expect(sourceConsents.filter((consent) => consent.id === row.consentId)).toMatchObject([
         { tenantId: row.tenantId },
       ]);
+    }
+  });
+
+  it("exports Stage 6 permissions, system-role grants and entitlements once", () => {
+    const { permissions, roles, entitlements, tenants } = demoFixtures();
+    const stage6Codes = STAGE6_PERMISSIONS.map(({ code }) => code);
+    const exportedCodes = permissions.map(({ code }) => code);
+
+    expect(new Set(exportedCodes).size).toBe(exportedCodes.length);
+    for (const perm of STAGE6_PERMISSIONS) {
+      expect(permissions.filter(({ code }) => code === perm.code)).toEqual([perm]);
+    }
+
+    for (const { id: tenantId } of tenants) {
+      for (const key of SYSTEM_ROLE_KEYS) {
+        const role = roles.find(({ id }) => id === roleId(tenantId, key));
+        expect(role, `${tenantId}:${key}`).toBeDefined();
+        const roleStage6 = role!.permissions.filter((code) => stage6Codes.includes(code));
+        expect(roleStage6, `${tenantId}:${key}`).toEqual([...STAGE6_ROLE_PERMISSIONS[key]]);
+      }
+    }
+
+    for (const ent of STAGE6_ENTITLEMENTS) {
+      expect(
+        entitlements.filter(
+          ({ tenantId, moduleId }) => tenantId === ent.tenantId && moduleId === ent.moduleId,
+        ),
+      ).toEqual([ent]);
     }
   });
 
