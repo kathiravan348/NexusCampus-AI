@@ -295,6 +295,7 @@ def _assert_staff_reads(client: TestClient, sessions: dict[tuple[str, str], str]
 def test_stage4_demo_seed(test_db: DbUrls, client: TestClient) -> None:
     fixtures = load_fixtures()
     fixtures.pop("stage5")
+    fixtures.pop("stage6", None)
     vault: Vault = cast(FastAPI, client.app).state.vault
     engine = create_engine(test_db.owner_url)
     try:
@@ -376,7 +377,7 @@ def test_stage5_demo_seed(test_db: DbUrls, client: TestClient) -> None:
         )
     }
     try:
-        seed(test_db.owner_url, reset=True, data={**fixtures, "stage5": {}}, vault=vault)
+        seed(test_db.owner_url, reset=True, data={**fixtures, "stage5": {}, "stage6": {}}, vault=vault)
         with engine.connect() as conn:
             earlier_rows = _seeded_rows(conn, vault, earlier_tables)
         seed(test_db.owner_url, vault=vault)
