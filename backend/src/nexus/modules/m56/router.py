@@ -1,0 +1,106 @@
+"""M56 wallet reads."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import func, select
+
+from nexus.core.pagination import Page, PageQuery, page_query
+from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.service import not_found, read_page
+from nexus.modules.m56 import service
+from nexus.modules.m56.models import AccessTap, CampusCard, SpendingLimit, TopUp, Wallet, WalletEntry
+from nexus.modules.m56.schemas import AccessTapOut, CampusCardOut, SpendingLimitOut, TopUpOut, WalletEntryOut, WalletOut
+
+router = APIRouter(prefix="/api/v1", tags=["m56"])
+Read = Annotated[Authorized, Depends(require(service.READ, "M56"), scope="function")]
+Manage = Annotated[Authorized, Depends(require(service.MANAGE, "M56"), scope="function")]
+Paging = Annotated[PageQuery, Depends(page_query)]
+Holder = Annotated[str | None, Query(alias="holderKind")]
+
+
+@router.get("/campus-cards")
+async def campus_cards(
+    auth: Read, page: Paging, holder_kind: Holder = None, status: str | None = None
+) -> Page[CampusCardOut]:
+    holder_kind = service.filter_value(holder_kind, "holderKind", ("learner", "staff"))
+    status = service.filter_value(status, "status", ("active", "lost", "blocked", "expired"))
+    stmt = service.visible(auth, CampusCard).order_by(CampusCard.id)
+    if holder_kind is not None:
+        stmt = stmt.where(CampusCard.holder_kind == holder_kind)
+    if status is not None:
+        stmt = stmt.where(CampusCard.status == status)
+    return await read_page(auth, stmt, CampusCardOut, page)
+
+
+@router.get("/wallets")
+async def wallets(auth: Read, page: Paging, holder_kind: Holder = None, status: str | None = None) -> Page[WalletOut]:
+    holder_kind = service.filter_value(holder_kind, "holderKind", ("learner", "staff"))
+    status = service.filter_value(status, "status", ("active", "frozen", "closed"))
+    stmt = service.visible(auth, Wallet).order_by(Wallet.id)
+    if holder_kind is not None:
+        stmt = stmt.where(Wallet.holder_kind == holder_kind)
+    if status is not None:
+        stmt = stmt.where(Wallet.status == status)
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
+    rows = await db.scalars(stmt.limit(page.page_size).offset(page.offset))
+    return Page.of([await service.wallet_out(auth, row) for row in rows], total, page)
+
+
+@router.get("/wallets/{wallet_id}")
+async def wallet(auth: Read, wallet_id: str) -> WalletOut:
+    return await service.wallet_out(auth, await service.held(auth, Wallet, wallet_id))
+
+
+@router.get("/wallets/{wallet_id}/entries")
+async def entries(auth: Read, wallet_id: str, page: Paging, kind: str | None = None) -> Page[WalletEntryOut]:
+    await service.held(auth, Wallet, wallet_id)
+    kind = service.filter_value(
+        kind, "kind", ("top_up", "purchase", "refund", "reversal", "adjustment", "transfer_in", "transfer_out")
+    )
+    stmt = (
+        select(WalletEntry)
+        .where(WalletEntry.wallet_id == wallet_id)
+        .order_by(WalletEntry.at.desc(), WalletEntry.seq.desc())
+    )
+    if kind is not None:
+        stmt = stmt.where(WalletEntry.kind == kind)
+    return await read_page(auth, stmt, WalletEntryOut, page)
+
+
+@router.get("/wallets/{wallet_id}/top-ups")
+async def top_ups(auth: Read, wallet_id: str, page: Paging, status: str | None = None) -> Page[TopUpOut]:
+    await service.held(auth, Wallet, wallet_id)
+    status = service.filter_value(status, "status", ("pending", "succeeded", "failed", "refunded"))
+    stmt = select(TopUp).where(TopUp.wallet_id == wallet_id).order_by(TopUp.created_at.desc(), TopUp.id)
+    if status is not None:
+        stmt = stmt.where(TopUp.status == status)
+    return await read_page(auth, stmt, TopUpOut, page)
+
+
+@router.get("/wallets/{wallet_id}/spending-limit")
+async def spending_limit(auth: Read, wallet_id: str) -> SpendingLimitOut:
+    await service.held(auth, Wallet, wallet_id)
+    row = await auth.ctx.db.scalar(select(SpendingLimit).where(SpendingLimit.wallet_id == wallet_id))
+    if row is None:
+        raise not_found()
+    return SpendingLimitOut.model_validate(row, from_attributes=True)
+
+
+@router.get("/access-taps")
+async def taps(
+    auth: Manage,
+    page: Paging,
+    card_id: Annotated[str | None, Query(alias="cardId")] = None,
+    result: str | None = None,
+) -> Page[AccessTapOut]:
+    card_id = service.filter_value(card_id, "cardId")
+    result = service.filter_value(result, "result", ("granted", "denied"))
+    stmt = select(AccessTap).order_by(AccessTap.at.desc(), AccessTap.id)
+    if card_id is not None:
+        await service.held(auth, CampusCard, card_id)
+        stmt = stmt.where(AccessTap.card_id == card_id)
+    if result is not None:
+        stmt = stmt.where(AccessTap.result == result)
+    return await read_page(auth, stmt, AccessTapOut, page)
