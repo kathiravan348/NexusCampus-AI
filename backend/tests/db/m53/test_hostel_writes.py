@@ -53,6 +53,8 @@ def test_catalogue(client: TestClient, kc: FakeKeycloak, hostel_db: Engine) -> N
         "UPDATE bed_allocations SET ended_reason = 'Invalid'",
         "UPDATE bed_allocations SET bed_number = 0",
         "UPDATE bed_allocations SET to_date = from_date - 1",
+        "UPDATE bed_allocations SET status = 'invalid'",
+        "UPDATE bed_allocations SET status = 'ended', ended_reason = ' '",
     ):
         with pytest.raises(IntegrityError), hostel_db.begin() as conn:
             conn.execute(text(sql))

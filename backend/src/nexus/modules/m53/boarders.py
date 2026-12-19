@@ -183,7 +183,10 @@ async def approve_guardian(writer: Writer, row: OutPass) -> OutPass:
     await guardian_scope(writer, row)
     if row.status != "requested" or row.guardian_approved_at is not None:
         raise conflict()
-    row.guardian_approved_at = row.updated_at = datetime.now(UTC)
+    now = datetime.now(UTC)
+    if now < row.created_at:
+        raise invalid_field("updatedAt")
+    row.guardian_approved_at = row.updated_at = now
     await writer.audit("outPass", row.id, "guardianApprovedAt", "updatedAt")
     return row
 

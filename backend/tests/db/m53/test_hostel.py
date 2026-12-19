@@ -130,7 +130,13 @@ def test_checks(hostel_db: Engine) -> None:
         "UPDATE hostel_rooms SET beds = 13",
         "UPDATE allocation_suggestions SET proposals = '[]'",
         "UPDATE allocation_suggestions SET reasons = ARRAY[' ']",
+        "UPDATE allocation_suggestions SET decision = 'invalid'",
         "UPDATE allocation_suggestions SET decision = 'accepted'",
+        "UPDATE allocation_suggestions SET decided_at = now()",
+        "UPDATE allocation_suggestions SET decision = 'accepted', decided_at = now()",
+        "UPDATE allocation_suggestions SET decision = 'accepted', decided_at = created_at - interval '1 day', "
+        "decided_by_staff_profile_id = (SELECT staff_profile_id FROM hostel_block_wardens "
+        "WHERE block_id = allocation_suggestions.block_id LIMIT 1)",
     ):
         with pytest.raises(IntegrityError), hostel_db.begin() as conn:
             conn.execute(text(sql))

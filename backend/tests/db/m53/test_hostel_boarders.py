@@ -50,15 +50,26 @@ def test_roll_calls(client: TestClient, kc: FakeKeycloak, hostel_db: Engine) -> 
         """)
             )
         )
+        read_held = bool(
+            conn.scalar(
+                text("""
+            SELECT count(*) FROM role_permissions WHERE tenant_id = 'ten-nb'
+              AND role_id = 'role-nb-teacher' AND permission_code = 'm53.hostel.read'
+        """)
+            )
+        )
         grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m53.rollcall.record")
+        grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m53.hostel.read")
     try:
         sign_in(client, kc, **TEACHER)
         client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
         verify_roll_calls(client, kc, hostel_db, ids)
     finally:
-        if not held:
-            with hostel_db.begin() as conn:
+        with hostel_db.begin() as conn:
+            if not held:
                 revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m53.rollcall.record")
+            if not read_held:
+                revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m53.hostel.read")
 
 
 def verify_roll_calls(client: TestClient, kc: FakeKeycloak, hostel_db: Engine, ids: dict[str, str]) -> None:
@@ -101,9 +112,24 @@ def verify_roll_calls(client: TestClient, kc: FakeKeycloak, hostel_db: Engine, i
         },
         201,
     )
+    post(
+        client,
+        "out-passes",
+        {
+            "learnerId": ids["learner"],
+            "reason": "Family visit",
+            "leaveAt": now,
+            "returnBy": (datetime.fromisoformat(now) + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+            "collectorKind": "staff",
+            "collectorRefId": None,
+        },
+        201,
+    )
     sign_in(client, kc, **TEACHER)
     client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
     assert client.get(API + "roll-calls").json()["total"] == 1
+    assert client.get(API + "bed-allocations").json()["total"] == 1
+    assert client.get(API + "out-passes").json()["total"] == 1
     assert client.get(API + f"roll-calls/{other_call.json()['id']}/marks").status_code == 404
     response = client.post(API + "roll-call-marks", json=mark)
     assert response.status_code == 201, response.text
@@ -111,6 +137,26 @@ def verify_roll_calls(client: TestClient, kc: FakeKeycloak, hostel_db: Engine, i
     assert replay.status_code == 200 and replay.json() == response.json()
     assert client.post(API + "roll-call-marks", json={**mark, "deviceId": "other"}).status_code == 409
     assert client.get(API + f"roll-calls/{call['clientId']}/marks").json()["total"] == 1
+    correction = {**mark, "clientId": str(uuid4()), "at": "2000-01-01T00:00:00Z", "status": "absent"}
+    response = client.post(API + "roll-call-marks", json=correction)
+    assert response.status_code == 201, response.text
+    marks = client.get(API + f"roll-calls/{call['clientId']}/marks").json()["items"]
+    assert [row["status"] for row in marks] == ["absent", "present"]
+    with hostel_db.begin() as conn:
+        conn.execute(text("UPDATE hostel_rooms SET block_id = 'block-annex' WHERE id = 'room-ten-nb'"))
+    assert client.get(API + "bed-allocations").json()["total"] == 0
+    assert client.get(API + "out-passes").json()["total"] == 0
+    for sql in (
+        "INSERT INTO roll_calls SELECT 'invalid', tenant_id, block_id, kind, taken_at, "
+        "taken_by_staff_profile_id, gen_random_uuid(), device_id FROM roll_calls LIMIT 1",
+        "INSERT INTO roll_calls SELECT new_id::text, tenant_id, block_id, 'invalid', taken_at, "
+        "taken_by_staff_profile_id, new_id, device_id FROM roll_calls "
+        "CROSS JOIN (SELECT gen_random_uuid() AS new_id) AS generated LIMIT 1",
+        "INSERT INTO roll_call_marks SELECT 'invalid', tenant_id, roll_call_id, learner_id, 'invalid', at, "
+        "gen_random_uuid(), device_id FROM roll_call_marks LIMIT 1",
+    ):
+        with pytest.raises(IntegrityError), hostel_db.begin() as conn:
+            conn.execute(text(sql))
     for sql in (
         "UPDATE roll_calls SET kind = 'other'",
         "DELETE FROM roll_calls",
@@ -161,8 +207,11 @@ def test_out_pass(client: TestClient, kc: FakeKeycloak, hostel_db: Engine) -> No
     for sql in (
         "UPDATE out_passes SET reason = 'plain'",
         "UPDATE out_passes SET return_by = leave_at + interval '31 days'",
+        "UPDATE out_passes SET collector_kind = 'invalid'",
         "UPDATE out_passes SET collector_ref_id = 'invalid'",
+        "UPDATE out_passes SET status = 'invalid'",
         "UPDATE out_passes SET status = 'approved'",
+        "UPDATE out_passes SET decided_at = now()",
         "UPDATE out_passes SET left_at = now()",
         "UPDATE out_passes SET returned_at = now()",
         "UPDATE out_passes SET updated_at = created_at - interval '1 second'",
@@ -215,10 +264,14 @@ def test_guardian_approval(client: TestClient, kc: FakeKeycloak, hostel_db: Engi
         """),
             ids,
         )
-        read_held = bool(conn.scalar(text("""
+        read_held = bool(
+            conn.scalar(
+                text("""
             SELECT count(*) FROM role_permissions WHERE tenant_id = 'ten-nb'
                 AND role_id = 'role-nb-guardian' AND permission_code = 'm53.hostel.read'
-        """)))
+        """)
+            )
+        )
         grant_role_permission(conn, TENANT_A, "role-nb-guardian", "m53.hostel.read")
     try:
         now = datetime.now(UTC)
@@ -231,14 +284,31 @@ def test_guardian_approval(client: TestClient, kc: FakeKeycloak, hostel_db: Engi
             "collectorRefId": None,
         }
         for index, learner_id in enumerate((ids["learner"], "m53-other-learner"), 1):
-            post(client, "bed-allocations", {
-                "roomId": "room-ten-nb", "bedNumber": index, "learnerId": learner_id,
-                "fromDate": "2000-01-01", "toDate": None,
-            }, 201)
-            post(client, "mess-subscriptions", {
-                "blockId": "block-ten-nb", "learnerId": learner_id, "services": ["lunch"],
-                "dietTags": [], "fromDate": "2000-01-01", "toDate": "2099-01-01",
-            }, 201)
+            post(
+                client,
+                "bed-allocations",
+                {
+                    "roomId": "room-ten-nb",
+                    "bedNumber": index,
+                    "learnerId": learner_id,
+                    "fromDate": "2000-01-01",
+                    "toDate": None,
+                },
+                201,
+            )
+            post(
+                client,
+                "mess-subscriptions",
+                {
+                    "blockId": "block-ten-nb",
+                    "learnerId": learner_id,
+                    "services": ["lunch"],
+                    "dietTags": [],
+                    "fromDate": "2000-01-01",
+                    "toDate": "2099-01-01",
+                },
+                201,
+            )
         post(client, "out-passes", {**body, "learnerId": "m53-other-learner"}, 201)
         sign_in(client, kc, **GUARDIAN)
         client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
