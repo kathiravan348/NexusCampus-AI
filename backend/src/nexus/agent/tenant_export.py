@@ -58,6 +58,7 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
         "tenant_data", "aid_means_tests.annual_household_income"
     ),
     ("gate_restrictions", "note"): EncryptedField("tenant_data", "gate_restrictions.note"),
+    ("crisis_log_entries", "text"): EncryptedField("tenant_data", "crisis_log_entries.text"),
     ("visitor_passes", "denied_reason"): EncryptedField("tenant_data", "visitor_passes.denied_reason"),
     ("appraisal_ai_suggestions", "text"): EncryptedField("tenant_data", "appraisal_ai_suggestions.text"),
     ("appraisal_reviews", "manager_comments"): EncryptedField("tenant_data", "appraisal_reviews.manager_comments"),
