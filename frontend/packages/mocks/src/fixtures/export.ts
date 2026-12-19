@@ -16,6 +16,7 @@ import { ACCESS_GRANTS, ACCESS_REQUESTS, BREAK_GLASS_NOTICES, KEY_STATUSES } fro
 import { demoAccessFixtures } from "./stage3-access";
 import { withStage4Access } from "./stage4-access";
 import { withStage5Access } from "./stage5-access";
+import { withStage6Access } from "./stage6-access";
 import { stage4Fixtures } from "./stage4-data";
 import { stage5Fixtures } from "./stage5-data";
 import { FONTS, TEXT_OVERRIDE_REVISIONS, TEXT_OVERRIDES, THEMES } from "./studio";
@@ -31,7 +32,7 @@ export const DEMO_FIXTURES_VERSION = 21;
  * hash-chained audit log in chain order (NEX-044), identity (NEX-045), RBAC and entitlements (NEX-046), vault keys and provider access (NEX-050/051), privacy (NEX-052), themes and fonts (NEX-053), text overrides (NEX-054), plans and usage (NEX-055), notifications (NEX-056), devices (NEX-057), AI settings and credits (NEX-058), and a `tenants` list with each tenant's region.
  */
 export function demoFixtures() {
-  const access = withStage5Access(withStage4Access(demoAccessFixtures()));
+  const access = withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures())));
   return {
     version: DEMO_FIXTURES_VERSION,
     tenants: DEMO_TENANTS.map((t) => ({

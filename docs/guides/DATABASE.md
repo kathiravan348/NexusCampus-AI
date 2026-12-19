@@ -3,7 +3,7 @@
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
 `backend/tests/db/test_migrations.py` proves the SQLAlchemy models equal the migrated schema.
 
-Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_links`.
+Migrations: product `0099_stage6_access`, Nexus Control `c0021_payment_links`.
 
 ## Platform
 
@@ -95,3 +95,9 @@ Migrations: product `0083_procurement_orders`, Nexus Control `c0021_payment_link
 | M88 | Archive and statutory returns | [m88.md](database/people-ops/m88.md) |
 | M89 | Labs, workshops and equipment | [m89.md](database/people-ops/m89.md) |
 | M90 | Governance | [m90.md](database/people-ops/m90.md) |
+
+## Campus life
+
+| Module | Name | File |
+|---|---|---|
+| M52–M56, M60–M62, M64–M70, M85 | Stage 6 access | [access.md](database/campus-life/access.md) |
