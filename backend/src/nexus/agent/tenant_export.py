@@ -49,6 +49,7 @@ class EncryptedField:
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ("pos_sales", "override_reason"): EncryptedField("field_health", "pos_sales.override_reason"),
+    ("out_passes", "reason"): EncryptedField("field_health", "out_passes.reason"),
     ("behaviour_points", "note"): EncryptedField("field_health", "behaviour_points.note"),
     ("behaviour_incidents", "place"): EncryptedField("field_health", "behaviour_incidents.place"),
     ("behaviour_incidents", "narrative"): EncryptedField("field_health", "behaviour_incidents.narrative"),
