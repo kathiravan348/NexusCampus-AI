@@ -76,6 +76,8 @@ from nexus.modules.m51 import router as m51
 from nexus.modules.m51 import write_router as m51_writes
 from nexus.modules.m54 import router as m54
 from nexus.modules.m54 import write_router as m54_writes
+from nexus.modules.m55 import router as m55
+from nexus.modules.m55 import write_router as m55_writes
 from nexus.modules.m56 import router as m56
 from nexus.modules.m56 import write_router as m56_writes
 from nexus.modules.m57 import router as m57
@@ -233,6 +235,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m51_writes.router)
     app.include_router(m54.router)
     app.include_router(m54_writes.router)
+    app.include_router(m55.router)
+    app.include_router(m55_writes.router)
     app.include_router(m56.router)
     app.include_router(m56_writes.router)
     app.include_router(m57.router)
