@@ -1,0 +1,174 @@
+"""M52 transport read routes."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import select
+
+from nexus.core.pagination import Page, PageQuery, page_query
+from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.service import read_page
+from nexus.modules.m52 import service
+from nexus.modules.m52.models import (
+    BoardingScan,
+    DelayAlert,
+    DriverAssignment,
+    RouteSuggestion,
+    StopAssignment,
+    TransportRoute,
+    TransportTrip,
+    Vehicle,
+    VehiclePosition,
+)
+from nexus.modules.m52.schemas import (
+    BoardingScanOut,
+    DelayAlertOut,
+    DriverAssignmentOut,
+    RouteSuggestionOut,
+    StopAssignmentOut,
+    TransportRouteOut,
+    TransportTripOut,
+    VehicleOut,
+    VehiclePositionOut,
+)
+
+router = APIRouter(prefix="/api/v1", tags=["m52"])
+Read = Annotated[Authorized, Depends(require(service.READ, "M52"), scope="function")]
+Manage = Annotated[Authorized, Depends(require(service.MANAGE, "M52"), scope="function")]
+Paging = Annotated[PageQuery, Depends(page_query)]
+RouteId = Annotated[str | None, Query(alias="routeId")]
+LearnerId = Annotated[str | None, Query(alias="learnerId")]
+TripId = Annotated[str | None, Query(alias="tripId")]
+VehicleId = Annotated[str | None, Query(alias="vehicleId")]
+
+
+@router.get("/transport-routes")
+async def routes(
+    auth: Read,
+    page: Paging,
+    campus_id: Annotated[str | None, Query(alias="campusId")] = None,
+    direction: str | None = None,
+    active: str | None = None,
+) -> Page[TransportRouteOut]:
+    campus_id = service.filter_value(campus_id, "campusId")
+    direction = service.filter_value(direction, "direction", ("to_campus", "from_campus"))
+    enabled = service.active_filter(active)
+    stmt = select(TransportRoute).order_by(TransportRoute.code, TransportRoute.id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(TransportRoute.active.is_(True))
+    if campus_id is not None:
+        stmt = stmt.where(TransportRoute.campus_id == campus_id)
+    if direction is not None:
+        stmt = stmt.where(TransportRoute.direction == direction)
+    if enabled is not None:
+        stmt = stmt.where(TransportRoute.active.is_(enabled))
+    return await service.route_page(auth, stmt, page)
+
+
+@router.get("/vehicles")
+async def vehicles(auth: Read, page: Paging, active: str | None = None) -> Page[VehicleOut]:
+    enabled = service.active_filter(active)
+    stmt = select(Vehicle).order_by(Vehicle.plate, Vehicle.id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(Vehicle.active.is_(True))
+    if enabled is not None:
+        stmt = stmt.where(Vehicle.active.is_(enabled))
+    return await read_page(auth, stmt, VehicleOut, page)
+
+
+@router.get("/transport-trips")
+async def trips(
+    auth: Read,
+    page: Paging,
+    route_id: RouteId = None,
+    status: str | None = None,
+    date: str | None = None,
+) -> Page[TransportTripOut]:
+    route_id = service.filter_value(route_id, "routeId")
+    status = service.filter_value(status, "status", ("scheduled", "running", "completed", "cancelled"))
+    day = service.date_filter(date)
+    stmt = select(TransportTrip).order_by(TransportTrip.date.desc(), TransportTrip.id)
+    if route_id is not None:
+        stmt = stmt.where(TransportTrip.route_id == route_id)
+    if status is not None:
+        stmt = stmt.where(TransportTrip.status == status)
+    if day is not None:
+        stmt = stmt.where(TransportTrip.date == day)
+    return await read_page(auth, stmt, TransportTripOut, page)
+
+
+@router.get("/transport-trips/{trip_id}/positions")
+async def positions(auth: Read, page: Paging, trip_id: str) -> Page[VehiclePositionOut]:
+    await service.require_trip(auth, trip_id)
+    stmt = (
+        select(VehiclePosition)
+        .where(VehiclePosition.trip_id == trip_id)
+        .order_by(VehiclePosition.at, VehiclePosition.vehicle_id)
+    )
+    return await read_page(auth, stmt, VehiclePositionOut, page)
+
+
+@router.get("/stop-assignments")
+async def stops(
+    auth: Read, page: Paging, learner_id: LearnerId = None, route_id: RouteId = None
+) -> Page[StopAssignmentOut]:
+    learner_id = service.filter_value(learner_id, "learnerId")
+    route_id = service.filter_value(route_id, "routeId")
+    stmt = select(StopAssignment).order_by(StopAssignment.id)
+    if not service.crew(auth):
+        stmt = stmt.where(StopAssignment.learner_id.in_(service.own_learners(auth)))
+    if learner_id is not None:
+        stmt = stmt.where(StopAssignment.learner_id == learner_id)
+    if route_id is not None:
+        stmt = stmt.where(StopAssignment.route_id == route_id)
+    return await read_page(auth, stmt, StopAssignmentOut, page)
+
+
+@router.get("/boarding-scans")
+async def scans(
+    auth: Read, page: Paging, trip_id: TripId = None, learner_id: LearnerId = None
+) -> Page[BoardingScanOut]:
+    trip_id = service.filter_value(trip_id, "tripId")
+    learner_id = service.filter_value(learner_id, "learnerId")
+    stmt = select(BoardingScan).order_by(BoardingScan.at.desc(), BoardingScan.id)
+    if not service.crew(auth):
+        stmt = stmt.where(BoardingScan.learner_id.in_(service.own_learners(auth)))
+    if trip_id is not None:
+        stmt = stmt.where(BoardingScan.trip_id == trip_id)
+    if learner_id is not None:
+        stmt = stmt.where(BoardingScan.learner_id == learner_id)
+    return await read_page(auth, stmt, BoardingScanOut, page)
+
+
+@router.get("/delay-alerts")
+async def alerts(auth: Read, page: Paging, trip_id: TripId = None) -> Page[DelayAlertOut]:
+    trip_id = service.filter_value(trip_id, "tripId")
+    stmt = select(DelayAlert).order_by(DelayAlert.sent_at.desc(), DelayAlert.id)
+    if not service.crew(auth):
+        stmt = stmt.where(DelayAlert.trip_id.in_(await service.scoped_trips(auth)))
+    if trip_id is not None:
+        stmt = stmt.where(DelayAlert.trip_id == trip_id)
+    return await read_page(auth, stmt, DelayAlertOut, page)
+
+
+@router.get("/driver-assignments")
+async def drivers(auth: Manage, page: Paging, vehicle_id: VehicleId = None) -> Page[DriverAssignmentOut]:
+    vehicle_id = service.filter_value(vehicle_id, "vehicleId")
+    stmt = select(DriverAssignment).order_by(DriverAssignment.id)
+    if vehicle_id is not None:
+        stmt = stmt.where(DriverAssignment.vehicle_id == vehicle_id)
+    return await read_page(auth, stmt, DriverAssignmentOut, page)
+
+
+@router.get("/route-suggestions")
+async def suggestions(
+    auth: Manage, page: Paging, kind: str | None = None, decision: str | None = None
+) -> Page[RouteSuggestionOut]:
+    kind = service.filter_value(kind, "kind", ("reorder_stops", "delay_prediction"))
+    decision = service.filter_value(decision, "decision", ("pending", "accepted", "edited", "rejected"))
+    stmt = select(RouteSuggestion).order_by(RouteSuggestion.created_at.desc(), RouteSuggestion.id)
+    if kind is not None:
+        stmt = stmt.where(RouteSuggestion.kind == kind)
+    if decision is not None:
+        stmt = stmt.where(RouteSuggestion.decision == decision)
+    return await read_page(auth, stmt, RouteSuggestionOut, page)
