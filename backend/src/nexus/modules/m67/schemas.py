@@ -2,7 +2,7 @@
 
 import re
 from datetime import date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from urllib.parse import urlsplit
 
 from pydantic import BeforeValidator, Field, model_validator
@@ -10,6 +10,7 @@ from pydantic import BeforeValidator, Field, model_validator
 from nexus.core.schemas import Contract
 from nexus.modules.m60.write_router import Day, RecordId, UtcInstant, WriteInput, _trimmed
 from nexus.modules.m60.writes import invalid_field
+from nexus.modules.m67.models import JobMatch, ResumeReview
 
 Name = Annotated[str, BeforeValidator(_trimmed(200))]
 Role = Annotated[str, BeforeValidator(_trimmed(80))]
@@ -287,7 +288,17 @@ class ResumeReviewOut(Contract):
     suggestions: Annotated[list[ResumeSuggestion], Field(min_length=1, max_length=10)]
     reasons: Annotated[list[NextStep], Field(min_length=1, max_length=5)]
     created_at: datetime
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, ResumeReview):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)
 
 
 class JobMatchOut(Contract):
@@ -301,4 +312,14 @@ class JobMatchOut(Contract):
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
     created_at: datetime
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, JobMatch):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)

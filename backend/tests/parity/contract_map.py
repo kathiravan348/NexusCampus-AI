@@ -227,6 +227,16 @@ from nexus.modules.m52.schemas import (
     VehicleOut,
     VehiclePositionOut,
 )
+from nexus.modules.m53.schemas import (
+    AllocationSuggestionOut,
+    BedAllocationOut,
+    HostelBlockOut,
+    HostelRoomOut,
+    MessSubscriptionOut,
+    OutPassOut,
+    RollCallMarkOut,
+    RollCallOut,
+)
 from nexus.modules.m54.schemas import (
     DailyMenuOut,
     DemandForecastOut,
@@ -307,6 +317,56 @@ from nexus.modules.m63.schemas import (
     ServiceRequestEventOut,
     ServiceRequestOut,
 )
+from nexus.modules.m64.schemas import (
+    CampusEventOut,
+    ClubMembershipOut,
+    ClubOut,
+    EventPlanDraftOut,
+    EventRegistrationOut,
+    HouseOut,
+    HousePointOut,
+)
+from nexus.modules.m65.schemas import (
+    FitnessRecordOut,
+    MatchContributionOut,
+    SportFixtureOut,
+    SportTeamOut,
+    TrainingAttendanceOut,
+    TrainingSessionOut,
+)
+from nexus.modules.m66.schemas import (
+    RiskAssessmentOut,
+    TripAiDraftOut,
+    TripConsentFileOut,
+    TripConsentOut,
+    TripOut,
+    TripPaymentOut,
+    TripRollCallOut,
+    TripVersionOut,
+)
+from nexus.modules.m67.schemas import ApplicationOut as PlacementApplicationOut
+from nexus.modules.m67.schemas import DriveOut as PlacementDriveOut
+from nexus.modules.m67.schemas import GuidanceOut as GuidanceSessionOut
+from nexus.modules.m67.schemas import JobMatchOut, PlacementFileOut, RecruiterOut, ResumeReviewOut
+from nexus.modules.m67.schemas import OfferOut as PlacementOfferOut
+from nexus.modules.m68.schemas import (
+    EmployerReviewOut,
+    InternshipOut,
+    LogbookEntryOut,
+    LogbookSummaryOut,
+)
+from nexus.modules.m69.schemas import AgreementOut as ExchangeAgreementOut
+from nexus.modules.m69.schemas import ChecklistOut as MobilityChecklistOut
+from nexus.modules.m69.schemas import EnrolmentOut as ExchangeEnrolmentOut
+from nexus.modules.m69.schemas import FileOut as InternationalFileOut
+from nexus.modules.m69.schemas import ProfileOut as InternationalProfileOut
+from nexus.modules.m69.schemas import TransferOut as CreditTransferOut
+from nexus.modules.m69.schemas import VisaOut as VisaRecordOut
+from nexus.modules.m70.schemas import AlumnusOut, CampaignOut, DonationOut
+from nexus.modules.m70.schemas import DraftOut as AppealDraftOut
+from nexus.modules.m70.schemas import EventOut as AlumniEventOut
+from nexus.modules.m70.schemas import FundOut as EndowmentFundOut
+from nexus.modules.m70.schemas import SegmentOut as DonorSegmentOut
 from nexus.modules.m71.schemas import (
     ResearchBudgetLineOut,
     ResearchEthicsApprovalOut,
@@ -743,6 +803,65 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "HealthFile": HealthFileOut,
     "HealthFileUpload": UploadOut,
     "RiskSignalSetting": SettingOut,
+    # Stage 6 part 2 (NEX-647).
+    "HostelBlock": HostelBlockOut,
+    "HostelRoom": HostelRoomOut,
+    "BedAllocation": BedAllocationOut,
+    "RollCall": RollCallOut,
+    "RollCallMark": RollCallMarkOut,
+    "OutPass": OutPassOut,
+    "MessSubscription": MessSubscriptionOut,
+    "AllocationSuggestion": AllocationSuggestionOut,
+    "CampusEvent": CampusEventOut,
+    "Club": ClubOut,
+    "ClubMembership": ClubMembershipOut,
+    "EventRegistration": EventRegistrationOut,
+    "House": HouseOut,
+    "HousePoint": HousePointOut,
+    "EventPlanDraft": EventPlanDraftOut,
+    "SportTeam": SportTeamOut,
+    "Fixture": SportFixtureOut,
+    "MatchContribution": MatchContributionOut,
+    "TrainingSession": TrainingSessionOut,
+    "TrainingAttendance": TrainingAttendanceOut,
+    "FitnessRecord": FitnessRecordOut,
+    "Trip": TripOut,
+    "TripVersion": TripVersionOut,
+    "TripAiDraft": TripAiDraftOut,
+    "RiskAssessment": RiskAssessmentOut,
+    "TripConsent": TripConsentOut,
+    "TripPayment": TripPaymentOut,
+    "TripRollCall": TripRollCallOut,
+    "TripConsentFile": TripConsentFileOut,
+    "TripConsentFileUpload": UploadOut,
+    "Recruiter": RecruiterOut,
+    "PlacementDrive": PlacementDriveOut,
+    "PlacementApplication": PlacementApplicationOut,
+    "PlacementOffer": PlacementOfferOut,
+    "GuidanceSession": GuidanceSessionOut,
+    "ResumeReview": ResumeReviewOut,
+    "JobMatch": JobMatchOut,
+    "PlacementFile": PlacementFileOut,
+    "PlacementFileUpload": UploadOut,
+    "Internship": InternshipOut,
+    "LogbookEntry": LogbookEntryOut,
+    "EmployerReview": EmployerReviewOut,
+    "LogbookSummary": LogbookSummaryOut,
+    "InternationalProfile": InternationalProfileOut,
+    "VisaRecord": VisaRecordOut,
+    "ExchangeAgreement": ExchangeAgreementOut,
+    "ExchangeEnrolment": ExchangeEnrolmentOut,
+    "CreditTransfer": CreditTransferOut,
+    "MobilityChecklist": MobilityChecklistOut,
+    "InternationalFile": InternationalFileOut,
+    "InternationalFileUpload": UploadOut,
+    "Alumnus": AlumnusOut,
+    "AlumniEvent": AlumniEventOut,
+    "EndowmentFund": EndowmentFundOut,
+    "Campaign": CampaignOut,
+    "Donation": DonationOut,
+    "DonorSegment": DonorSegmentOut,
+    "AppealDraft": AppealDraftOut,
 }
 
 # Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.

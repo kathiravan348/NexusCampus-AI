@@ -1,7 +1,7 @@
 """M69 contract validation and responses."""
 
 from datetime import date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import AfterValidator, BeforeValidator, Field, model_validator
 
@@ -10,6 +10,7 @@ from nexus.modules.m14.schemas import country_code
 from nexus.modules.m60.write_router import Day, RecordId, WriteInput, _trimmed
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m67.schemas import FileId, Name, PatchInput
+from nexus.modules.m69.models import Checklist
 
 Country = Annotated[str, AfterValidator(country_code)]
 LastFour = Annotated[str, Field(pattern=r"^[A-Za-z0-9]{4}$")]
@@ -235,7 +236,17 @@ class ChecklistOut(RowOut):
     decision: str
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, Checklist):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)
 
     @model_validator(mode="after")
     def unique(self) -> Self:

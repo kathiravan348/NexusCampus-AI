@@ -1,5 +1,32 @@
 import * as C from "@nexus/contracts";
 import type { z } from "zod";
+import { BED_ALLOCATIONS, HOSTEL_BLOCKS, HOSTEL_ROOMS } from "./hostel";
+import {
+  ALLOCATION_SUGGESTIONS,
+  MESS_SUBSCRIPTIONS,
+  OUT_PASSES,
+  ROLL_CALL_MARKS,
+  ROLL_CALLS,
+} from "./hostel-2";
+import { CAMPUS_EVENTS, CLUB_MEMBERSHIPS, CLUBS } from "./activities";
+import { EVENT_PLAN_DRAFTS, EVENT_REGISTRATIONS, HOUSE_POINTS, HOUSES } from "./activities-2";
+import { MATCH_CONTRIBUTIONS, SPORT_FIXTURES, SPORT_TEAMS } from "./sports";
+import { FITNESS_RECORDS, TRAINING_ATTENDANCE, TRAINING_SESSIONS } from "./sports-2";
+import { RISK_ASSESSMENTS, TRIP_AI_DRAFTS, TRIP_VERSIONS, TRIPS } from "./trips";
+import { TRIP_CONSENTS, TRIP_PAYMENTS, TRIP_ROLL_CALLS } from "./trips-2";
+import {
+  PLACEMENT_APPLICATIONS,
+  PLACEMENT_DRIVES,
+  PLACEMENT_OFFERS,
+  RECRUITERS,
+} from "./placement";
+import { GUIDANCE_SESSIONS, JOB_MATCHES, RESUME_REVIEWS } from "./placement-2";
+import { INTERNSHIPS, LOGBOOK_ENTRIES } from "./internships";
+import { EMPLOYER_REVIEWS, LOGBOOK_SUMMARIES } from "./internships-2";
+import { EXCHANGE_AGREEMENTS, INTERNATIONAL_PROFILES, VISA_RECORDS } from "./international";
+import { CREDIT_TRANSFERS, EXCHANGE_ENROLMENTS, MOBILITY_CHECKLISTS } from "./international-2";
+import { ALUMNI, ALUMNI_EVENTS, ENDOWMENT_FUNDS } from "./alumni";
+import { APPEAL_DRAFTS, CAMPAIGNS, DONATIONS, DONOR_SEGMENTS } from "./alumni-2";
 import { AI_CREDITS, AI_SETTINGS, ASSIST_ANSWERS } from "./ai";
 import { AUDIT_EVENTS } from "./audit";
 import { ACADEMIC_CALENDARS } from "./calendars";
@@ -621,6 +648,150 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
         piaFileId: null,
         changedByStaffProfileId: null,
         changedAt: null,
+      },
+    ],
+  ],
+  // Stage 6 part 2 (NEX-647)
+  ["HostelBlock", C.HostelBlockSchema, HOSTEL_BLOCKS],
+  ["HostelRoom", C.HostelRoomSchema, HOSTEL_ROOMS],
+  ["BedAllocation", C.BedAllocationSchema, BED_ALLOCATIONS],
+  ["RollCall", C.RollCallSchema, ROLL_CALLS],
+  ["RollCallMark", C.RollCallMarkSchema, ROLL_CALL_MARKS],
+  ["OutPass", C.OutPassSchema, OUT_PASSES],
+  ["MessSubscription", C.MessSubscriptionSchema, MESS_SUBSCRIPTIONS],
+  ["AllocationSuggestion", C.AllocationSuggestionSchema, ALLOCATION_SUGGESTIONS],
+  ["CampusEvent", C.CampusEventSchema, CAMPUS_EVENTS],
+  ["Club", C.ClubSchema, CLUBS],
+  ["ClubMembership", C.ClubMembershipSchema, CLUB_MEMBERSHIPS],
+  ["EventRegistration", C.EventRegistrationSchema, EVENT_REGISTRATIONS],
+  ["House", C.HouseSchema, HOUSES],
+  ["HousePoint", C.HousePointSchema, HOUSE_POINTS],
+  ["EventPlanDraft", C.EventPlanDraftSchema, EVENT_PLAN_DRAFTS],
+  ["SportTeam", C.SportTeamSchema, SPORT_TEAMS],
+  ["Fixture", C.FixtureSchema, SPORT_FIXTURES],
+  ["MatchContribution", C.MatchContributionSchema, MATCH_CONTRIBUTIONS],
+  ["TrainingSession", C.TrainingSessionSchema, TRAINING_SESSIONS],
+  ["TrainingAttendance", C.TrainingAttendanceSchema, TRAINING_ATTENDANCE],
+  ["FitnessRecord", C.FitnessRecordSchema, FITNESS_RECORDS],
+  ["Trip", C.TripSchema, TRIPS],
+  ["TripVersion", C.TripVersionSchema, TRIP_VERSIONS],
+  ["TripAiDraft", C.TripAiDraftSchema, TRIP_AI_DRAFTS],
+  ["RiskAssessment", C.RiskAssessmentSchema, RISK_ASSESSMENTS],
+  ["TripConsent", C.TripConsentSchema, TRIP_CONSENTS],
+  ["TripPayment", C.TripPaymentSchema, TRIP_PAYMENTS],
+  ["TripRollCall", C.TripRollCallSchema, TRIP_ROLL_CALLS],
+  ["Recruiter", C.RecruiterSchema, RECRUITERS],
+  ["PlacementDrive", C.PlacementDriveSchema, PLACEMENT_DRIVES],
+  ["PlacementApplication", C.PlacementApplicationSchema, PLACEMENT_APPLICATIONS],
+  ["PlacementOffer", C.PlacementOfferSchema, PLACEMENT_OFFERS],
+  ["GuidanceSession", C.GuidanceSessionSchema, GUIDANCE_SESSIONS],
+  ["ResumeReview", C.ResumeReviewSchema, RESUME_REVIEWS],
+  ["JobMatch", C.JobMatchSchema, JOB_MATCHES],
+  ["Internship", C.InternshipSchema, INTERNSHIPS],
+  ["LogbookEntry", C.LogbookEntrySchema, LOGBOOK_ENTRIES],
+  ["EmployerReview", C.EmployerReviewSchema, EMPLOYER_REVIEWS],
+  ["LogbookSummary", C.LogbookSummarySchema, LOGBOOK_SUMMARIES],
+  ["InternationalProfile", C.InternationalProfileSchema, INTERNATIONAL_PROFILES],
+  ["VisaRecord", C.VisaRecordSchema, VISA_RECORDS],
+  ["ExchangeAgreement", C.ExchangeAgreementSchema, EXCHANGE_AGREEMENTS],
+  ["ExchangeEnrolment", C.ExchangeEnrolmentSchema, EXCHANGE_ENROLMENTS],
+  ["CreditTransfer", C.CreditTransferSchema, CREDIT_TRANSFERS],
+  ["MobilityChecklist", C.MobilityChecklistSchema, MOBILITY_CHECKLISTS],
+  ["Alumnus", C.AlumnusSchema, ALUMNI],
+  ["AlumniEvent", C.AlumniEventSchema, ALUMNI_EVENTS],
+  ["EndowmentFund", C.EndowmentFundSchema, ENDOWMENT_FUNDS],
+  ["Campaign", C.CampaignSchema, CAMPAIGNS],
+  ["Donation", C.DonationSchema, DONATIONS],
+  ["DonorSegment", C.DonorSegmentSchema, DONOR_SEGMENTS],
+  ["AppealDraft", C.AppealDraftSchema, APPEAL_DRAFTS],
+  [
+    "TripConsentFile",
+    C.TripConsentFileSchema,
+    [
+      {
+        id: "trip-file-sample",
+        tenantId: "ten-ls",
+        tripId: "trip-sample",
+        learnerId: "lrn-sample",
+        contentType: "application/pdf",
+        sizeBytes: 100,
+        uploadedByStaffProfileId: "rp-sample",
+        completedAt: "2026-11-01T10:00:00Z",
+      },
+    ],
+  ],
+  [
+    "PlacementFile",
+    C.PlacementFileSchema,
+    [
+      {
+        id: "placement-file-sample",
+        tenantId: "ten-ls",
+        kind: "resume",
+        learnerId: "lrn-sample",
+        applicationId: null,
+        contentType: "application/pdf",
+        sizeBytes: 100,
+        uploadedByProfileId: "rp-sample",
+        completedAt: "2026-11-01T10:00:00Z",
+      },
+    ],
+  ],
+  [
+    "InternationalFile",
+    C.InternationalFileSchema,
+    [
+      {
+        id: "international-file-sample",
+        tenantId: "ten-ls",
+        purpose: "passport",
+        learnerId: "lrn-sample",
+        contentType: "application/pdf",
+        sizeBytes: 100,
+        uploadedByStaffProfileId: "rp-sample",
+        completedAt: "2026-11-01T10:00:00Z",
+      },
+    ],
+  ],
+  [
+    "TripConsentFileUpload",
+    C.TripConsentFileUploadSchema,
+    [
+      {
+        fileId: "file-sample",
+        upload: {
+          url: "https://files.example.test/uploads/sample",
+          fields: { key: "sample" },
+          expiresAt: "2026-11-01T10:15:00Z",
+        },
+      },
+    ],
+  ],
+  [
+    "PlacementFileUpload",
+    C.PlacementFileUploadSchema,
+    [
+      {
+        fileId: "file-sample",
+        upload: {
+          url: "https://files.example.test/uploads/sample",
+          fields: { key: "sample" },
+          expiresAt: "2026-11-01T10:15:00Z",
+        },
+      },
+    ],
+  ],
+  [
+    "InternationalFileUpload",
+    C.InternationalFileUploadSchema,
+    [
+      {
+        fileId: "file-sample",
+        upload: {
+          url: "https://files.example.test/uploads/sample",
+          fields: { key: "sample" },
+          expiresAt: "2026-11-01T10:15:00Z",
+        },
       },
     ],
   ],

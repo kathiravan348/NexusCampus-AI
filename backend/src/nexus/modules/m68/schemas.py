@@ -1,7 +1,7 @@
 """M68 contract inputs and outputs."""
 
 from datetime import date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
 from pydantic import BeforeValidator, Field, model_validator
@@ -10,6 +10,7 @@ from nexus.core.schemas import Contract
 from nexus.modules.m60.write_router import ClientId, Day, RecordId, WriteInput, _trimmed
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m67.schemas import Currency, Email, Money, Name, Notes, PatchInput, Role
+from nexus.modules.m68.models import LogbookSummary
 
 Kind = Literal["internship", "apprenticeship", "industrial_training"]
 Status = Literal["planned", "active", "completed", "terminated"]
@@ -180,4 +181,14 @@ class LogbookSummaryOut(Contract):
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
     created_at: datetime
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, LogbookSummary):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)
