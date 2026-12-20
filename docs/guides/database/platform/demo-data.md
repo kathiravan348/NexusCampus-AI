@@ -91,9 +91,11 @@ Stage 6 (part 2, NEX-644) loads M53 and M64–M70 rows from `stage6b` after part
 cleared first on reset, in child-first order (`appeal_drafts` through `hostel_blocks`). Ordered staff, learner,
 squad and roll call mark arrays expand into child tables. Placement eligibility expands into its stored columns.
 Computed read fields are omitted. Trip consent and placement file references have metadata-only rows for foreign
-keys. International file references retain their IDs, and `international_files` stays empty. No file bytes are seeded.
+keys. Placement resumes precede applications, then offer letters precede offers; reset deletes offer letters before
+applications and resumes afterwards. International file references retain their IDs, and `international_files` stays
+empty. No file bytes are seeded.
 Roll calls, roll call marks, house points, match contributions, training attendance, trip consents, payments, roll calls
-and marks, and donations insert only when absent with a tenant owner check. Dev reset temporarily disables their
+and marks, employer reviews and donations insert only when absent with a tenant owner check. Dev reset temporarily disables their
 append-only or donation immutability triggers within its own transaction.
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from

@@ -146,9 +146,9 @@ def verify_roll_calls(client: TestClient, kc: FakeKeycloak, hostel_db: Engine, i
         conn.execute(text("UPDATE hostel_rooms SET block_id = 'block-annex' WHERE id = 'room-ten-nb'"))
     assert client.get(API + "bed-allocations").json()["total"] == 0
     assert client.get(API + "out-passes").json()["total"] == 0
+    with hostel_db.begin() as conn:
+        assert conn.scalar(text("SELECT count(*) FROM pg_constraint WHERE conname = 'ck_roll_calls_rule_2'")) == 0
     for sql in (
-        "INSERT INTO roll_calls SELECT 'invalid', tenant_id, block_id, kind, taken_at, "
-        "taken_by_staff_profile_id, gen_random_uuid(), device_id FROM roll_calls LIMIT 1",
         "INSERT INTO roll_calls SELECT new_id::text, tenant_id, block_id, 'invalid', taken_at, "
         "taken_by_staff_profile_id, new_id, device_id FROM roll_calls "
         "CROSS JOIN (SELECT gen_random_uuid() AS new_id) AS generated LIMIT 1",

@@ -112,6 +112,8 @@ def test_stage6b_seed_round_trips_and_matches_api(test_db: DbUrls, client: TestC
 def _assert_append_only(engine: Engine) -> None:
     with engine.begin() as conn, pytest.raises(DBAPIError, match="append-only"):
         conn.execute(text("UPDATE house_points SET tenant_id = tenant_id"))
+    with engine.begin() as conn, pytest.raises(DBAPIError, match="append-only"):
+        conn.execute(text("UPDATE employer_reviews SET tenant_id = tenant_id"))
 
 
 def test_stage6b_seed_rejects_cross_tenant_id(test_db: DbUrls, client: TestClient) -> None:

@@ -99,18 +99,26 @@ _APPEND_ONLY = frozenset(
         "trip_payments",
         "trip_roll_calls",
         "trip_roll_call_marks",
+        "employer_reviews",
         "donations",
     }
 )
-RESET_SQL = {
+RESET_SQL: dict[str, tuple[str, ...]] = {
     name: (
         f"ALTER TABLE {name} DISABLE TRIGGER {trigger}",
         f"DELETE FROM {name} WHERE tenant_id = :t",  # noqa: S608
         f"ALTER TABLE {name} ENABLE TRIGGER {trigger}",
     )
     for name in sorted(_APPEND_ONLY)
-    for trigger in ["donation_immutable" if name == "donations" else f"{name}_append_only"]
+    for trigger in [
+        {"donations": "donation_immutable", "employer_reviews": "immutable_review"}.get(name, f"{name}_append_only")
+    ]
 }
+# Offer letters reference applications, which themselves reference resume files.
+RESET_SQL["placement_applications"] = (
+    "DELETE FROM placement_files WHERE tenant_id = :t AND kind = 'offer_letter'",
+    "DELETE FROM placement_applications WHERE tenant_id = :t",
+)
 
 
 def _file_metadata(file_id: str, tenant_id: str, at: str) -> Row:
@@ -199,8 +207,15 @@ def _tenant_rows(data: Row, key: str, tenant_id: str) -> list[Row]:
 def seed_stage6b(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> dict[str, int]:
     """Upsert one tenant's Stage 6 part 2 rows, returning counts per table."""
     counts: dict[str, int] = {}
-    for key, name in STAGE6B_TABLES:
-        rows = _tenant_rows(data, key, tenant_id)
+    seed_order = list(STAGE6B_TABLES)
+    seed_order.insert(seed_order.index(("placementOffers", "placement_offers")), ("offerFiles", "placement_files"))
+    for key, name in seed_order:
+        if key == "offerFiles":
+            rows = [row for row in _placement_files(data, tenant_id) if row["kind"] == "offer_letter"]
+        elif key == "placementFiles":
+            rows = [row for row in _placement_files(data, tenant_id) if row["kind"] == "resume"]
+        else:
+            rows = _tenant_rows(data, key, tenant_id)
         if not rows:
             continue
         columns = _columns(conn, name)
@@ -235,5 +250,5 @@ def seed_stage6b(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) ->
             ).returning(destination.c.tenant_id)
             if conn.scalar(statement) is None:
                 raise ValueError(f"Cannot seed {name}: a fixture ID belongs to a different tenant")
-        counts[name] = len(rows)
+        counts[name] = counts.get(name, 0) + len(rows)
     return counts
