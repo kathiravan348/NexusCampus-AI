@@ -21,6 +21,9 @@ import { CAMPUSES, GROUPS, INSTITUTIONS } from "./tenants";
 import { INSTALLS } from "./install";
 import { ACCESS_GRANTS, ACCESS_REQUESTS, BREAK_GLASS_NOTICES, KEY_STATUSES } from "./vault";
 import * as F from "./index";
+import { stage6Fixtures } from "./stage6-data";
+
+const stage6 = stage6Fixtures();
 
 const DOMAIN_EVENT = {
   eventId: "evt-0001",
@@ -526,6 +529,101 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["Policy", C.PolicySchema, F.POLICIES],
   ["PolicyVersion", C.PolicyVersionSchema, F.POLICY_VERSIONS],
   ["PolicyAcknowledgement", C.PolicyAcknowledgementSchema, F.POLICY_ACKNOWLEDGEMENTS],
+  // Stage 6 part 1 (NEX-646)
+  ["VisitorPass", C.VisitorPassSchema, stage6.visitorPasses],
+  ["GateLogEntry", C.GateLogEntrySchema, stage6.gateLogEntries],
+  ["GateRestriction", C.GateRestrictionSchema, stage6.gateRestrictions],
+  ["EmergencyEvent", C.EmergencyEventSchema, stage6.emergencyEvents],
+  ["EmergencyBroadcast", C.EmergencyBroadcastSchema, stage6.emergencyBroadcasts],
+  ["MusterEntry", C.MusterEntrySchema, stage6.musterEntries],
+  ["Reunification", C.ReunificationSchema, stage6.reunifications],
+  ["CrisisLogEntry", C.CrisisLogEntrySchema, stage6.crisisLogEntries],
+  ["EmergencyAiDraft", C.EmergencyAiDraftSchema, stage6.emergencyAiDrafts],
+  ["ClinicVisit", C.ClinicVisitSchema, stage6.clinicVisits],
+  ["Allergy", C.AllergySchema, stage6.allergies],
+  ["Immunisation", C.ImmunisationSchema, stage6.immunisations],
+  ["MedicationOrder", C.MedicationOrderSchema, stage6.medicationOrders],
+  ["MedicationAdministration", C.MedicationAdministrationSchema, stage6.medicationAdministrations],
+  ["HealthIncident", C.HealthIncidentSchema, stage6.healthIncidents],
+  ["BehaviourPoint", C.BehaviourPointSchema, stage6.behaviourPoints],
+  ["BehaviourIncident", C.BehaviourIncidentSchema, stage6.behaviourIncidents],
+  ["CounsellingSession", C.CounsellingSessionSchema, stage6.counsellingSessions],
+  ["SafeguardingCase", C.SafeguardingCaseSchema, stage6.safeguardingCases],
+  [
+    "SafeguardingChronologyEntry",
+    C.SafeguardingChronologyEntrySchema,
+    stage6.safeguardingChronology,
+  ],
+  ["RiskSignal", C.RiskSignalSchema, stage6.riskSignals],
+  ["CampusCard", C.CampusCardSchema, stage6.campusCards],
+  ["Wallet", C.WalletSchema, stage6.wallets],
+  ["WalletEntry", C.WalletEntrySchema, stage6.walletEntries],
+  ["TopUp", C.TopUpSchema, stage6.topUps],
+  ["SpendingLimit", C.SpendingLimitSchema, stage6.spendingLimits],
+  ["AccessTap", C.AccessTapSchema, stage6.accessTaps],
+  ["MenuItem", C.MenuItemSchema, stage6.menuItems],
+  ["DailyMenu", C.DailyMenuSchema, stage6.dailyMenus],
+  ["MealPlan", C.MealPlanSchema, stage6.mealPlans],
+  ["PreOrder", C.PreOrderSchema, stage6.preOrders],
+  ["PosSale", C.PosSaleSchema, stage6.posSales],
+  ["DemandForecast", C.DemandForecastSchema, stage6.demandForecasts],
+  ["ShopProduct", C.ShopProductSchema, stage6.shopProducts],
+  ["ShopVariant", C.ShopVariantSchema, stage6.shopVariants],
+  ["ShopOrder", C.ShopOrderSchema, stage6.shopOrders],
+  ["ShopSale", C.ShopSaleSchema, stage6.shopSales],
+  ["RestockSuggestion", C.RestockSuggestionSchema, stage6.restockSuggestions],
+  ["TransportRoute", C.TransportRouteSchema, stage6.transportRoutes],
+  ["Vehicle", C.VehicleSchema, stage6.vehicles],
+  ["DriverAssignment", C.DriverAssignmentSchema, stage6.driverAssignments],
+  ["StopAssignment", C.StopAssignmentSchema, stage6.stopAssignments],
+  ["TransportTrip", C.TransportTripSchema, stage6.transportTrips],
+  ["VehiclePosition", C.VehiclePositionSchema, stage6.vehiclePositions],
+  ["BoardingScan", C.BoardingScanSchema, stage6.boardingScans],
+  ["DelayAlert", C.DelayAlertSchema, stage6.delayAlerts],
+  ["RouteSuggestion", C.RouteSuggestionSchema, stage6.routeSuggestions],
+  [
+    "HealthFile",
+    C.HealthFileSchema,
+    [
+      {
+        id: "health-file-sample",
+        tenantId: "ten-ls",
+        purpose: "allergy_plan",
+        learnerId: "lrn-sample",
+        contentType: "application/pdf",
+        sizeBytes: 100,
+        uploadedByStaffProfileId: "rp-sample",
+        completedAt: "2026-11-01T10:00:00Z",
+      },
+    ],
+  ],
+  [
+    "HealthFileUpload",
+    C.HealthFileUploadSchema,
+    [
+      {
+        fileId: "health-file-sample",
+        upload: {
+          url: "https://files.example.test/uploads/sample",
+          fields: { key: "sample" },
+          expiresAt: "2026-11-01T10:15:00Z",
+        },
+      },
+    ],
+  ],
+  [
+    "RiskSignalSetting",
+    C.RiskSignalSettingSchema,
+    [
+      {
+        tenantId: "ten-ls",
+        enabled: false,
+        piaFileId: null,
+        changedByStaffProfileId: null,
+        changedAt: null,
+      },
+    ],
+  ],
 ];
 
 /** Contracts with no backend response model of their own (`docs/CONTRACTS.md`: "frontend only"). */

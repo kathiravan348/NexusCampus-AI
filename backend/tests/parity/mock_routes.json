@@ -1185,6 +1185,336 @@
     "path": "/cover-proposals/{id}/override"
   },
   {
+    "module": "M52",
+    "method": "GET",
+    "path": "/boarding-scans"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/delay-alerts"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/driver-assignments"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/route-suggestions"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/stop-assignments"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/transport-routes"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/transport-trips"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/transport-trips/{id}/positions"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/vehicles"
+  },
+  {
+    "module": "M52",
+    "method": "PATCH",
+    "path": "/transport-routes/{id}"
+  },
+  {
+    "module": "M52",
+    "method": "PATCH",
+    "path": "/vehicles/{id}"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/boarding-scans"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/delay-alerts"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/driver-assignments"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/route-suggestions/{id}/decide"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/stop-assignments"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/stop-assignments/{id}/end"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/transport-routes"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/transport-trips/{id}/status"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/vehicles"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/daily-menus"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/daily-menus/{id}"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/demand-forecasts"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/meal-plans"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/menu-items"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/pos-sales"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
+    "path": "/pre-orders"
+  },
+  {
+    "module": "M54",
+    "method": "PATCH",
+    "path": "/meal-plans/{id}"
+  },
+  {
+    "module": "M54",
+    "method": "PATCH",
+    "path": "/menu-items/{id}"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/daily-menus"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/daily-menus/{id}/publish"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/demand-forecasts/{id}/decide"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/meal-plans"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/menu-items"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/pos-sales"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/pre-orders"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/pre-orders/{id}/cancel"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/restock-suggestions"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/shop-orders"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/shop-orders/{id}"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/shop-products"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/shop-products/{id}/variants"
+  },
+  {
+    "module": "M55",
+    "method": "GET",
+    "path": "/shop-sales"
+  },
+  {
+    "module": "M55",
+    "method": "PATCH",
+    "path": "/shop-orders/{id}"
+  },
+  {
+    "module": "M55",
+    "method": "PATCH",
+    "path": "/shop-products/{id}"
+  },
+  {
+    "module": "M55",
+    "method": "PATCH",
+    "path": "/shop-variants/{id}"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/restock-suggestions/{id}/decide"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/shop-orders"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/shop-orders/{id}/cancel"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/shop-products"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/shop-products/{id}/variants"
+  },
+  {
+    "module": "M55",
+    "method": "POST",
+    "path": "/shop-sales"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/access-taps"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/campus-cards"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/wallets"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/wallets/{id}"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/wallets/{id}/entries"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/wallets/{id}/spending-limit"
+  },
+  {
+    "module": "M56",
+    "method": "GET",
+    "path": "/wallets/{id}/top-ups"
+  },
+  {
+    "module": "M56",
+    "method": "PATCH",
+    "path": "/wallets/{id}"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/access-taps"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/campus-cards/{id}/block"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/campus-cards/{id}/report-lost"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/wallets/{id}/entries"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/wallets/{id}/top-ups"
+  },
+  {
+    "module": "M56",
+    "method": "PUT",
+    "path": "/wallets/{id}/spending-limit"
+  },
+  {
     "module": "M57",
     "method": "GET",
     "path": "/asset-audit-lines"
@@ -1430,6 +1760,256 @@
     "path": "/maintenance-tickets/{id}/status"
   },
   {
+    "module": "M60",
+    "method": "GET",
+    "path": "/gate-log"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/gate-log/{id}"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/gate-restrictions"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/gate-restrictions/{id}"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/visitor-passes"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/visitor-passes/{id}"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/gate-log"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/gate-restrictions"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/gate-restrictions/{id}/end"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/cancel"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/check-in"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/check-out"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/deny"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/allergies"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/clinic-visits"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/clinic-visits/{id}"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/health-files/{id}/file"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/health-incidents"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/health-incidents/{id}"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/immunisations"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/medication-administrations"
+  },
+  {
+    "module": "M61",
+    "method": "GET",
+    "path": "/medication-orders"
+  },
+  {
+    "module": "M61",
+    "method": "PATCH",
+    "path": "/allergies/{id}"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/allergies"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/clinic-visits"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/clinic-visits/{id}/close"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/health-files/{id}/complete"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/health-files/uploads"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/health-incidents"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/immunisations"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/medication-administrations"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/behaviour-incidents"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/behaviour-incidents/{id}"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/behaviour-points"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/counselling-sessions"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/risk-signal-setting"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/risk-signals"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/safeguarding-cases"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/safeguarding-cases/{id}"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/safeguarding-cases/{id}/chronology"
+  },
+  {
+    "module": "M62",
+    "method": "PATCH",
+    "path": "/counselling-sessions/{id}"
+  },
+  {
+    "module": "M62",
+    "method": "PATCH",
+    "path": "/safeguarding-cases/{id}"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/behaviour-incidents"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/behaviour-points"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/counselling-sessions"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/risk-signals/{id}/decide"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/safeguarding-cases"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/safeguarding-cases/{id}/chronology"
+  },
+  {
+    "module": "M62",
+    "method": "PUT",
+    "path": "/risk-signal-setting"
+  },
+  {
     "module": "M63",
     "method": "GET",
     "path": "/service-catalogue-items"
@@ -1588,6 +2168,86 @@
     "module": "M72",
     "method": "POST",
     "path": "/accreditation-self-study-reports/{id}/status"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/crisis-log"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/emergency-ai-drafts"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/emergency-ai-drafts/{id}"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/emergency-broadcasts"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/emergency-events"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/emergency-events/{id}"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/muster-entries"
+  },
+  {
+    "module": "M85",
+    "method": "GET",
+    "path": "/reunifications"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/crisis-log"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/emergency-ai-drafts/{id}/decide"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/emergency-broadcasts"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/emergency-events"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/emergency-events/{id}/cancel"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/emergency-events/{id}/end"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/muster-entries"
+  },
+  {
+    "module": "M85",
+    "method": "POST",
+    "path": "/reunifications"
   },
   {
     "module": "M87",
