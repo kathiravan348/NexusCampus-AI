@@ -145,7 +145,7 @@ class TripRollCallOut(Contract):
     taken_at: datetime
     taken_by_staff_profile_id: str
     client_id: UUID
-    device_id: str
+    device_id: str | None
     marks: list[Mark]
 
 

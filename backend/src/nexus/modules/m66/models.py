@@ -284,7 +284,7 @@ class TripRollCall(Base):
     taken_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     taken_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     client_id: Mapped[UUID] = mapped_column(sa.UUID(as_uuid=True))
-    device_id: Mapped[str] = mapped_column(sa.String(128))
+    device_id: Mapped[str | None] = mapped_column(sa.String(128))
 
 
 class TripRollCallMark(Base):

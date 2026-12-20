@@ -2,7 +2,7 @@
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
 each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
-`demo_fixtures.json` version 22 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+`demo_fixtures.json` version 23 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
 before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
 rows are removed.
 
@@ -50,6 +50,14 @@ rows are removed.
 | M54 | `menu_items`, `daily_menus`, `daily_menu_items`, `meal_plans`, `pre_orders`, `pre_order_items`, `pos_sales`, `pos_sale_lines`, `demand_forecasts` |
 | M55 | `shop_products`, `shop_variants`, `shop_orders`, `shop_order_lines`, `shop_sales`, `shop_sale_lines`, `restock_suggestions` |
 | M52 | `transport_routes`, `transport_route_stops`, `vehicles`, `driver_assignments`, `stop_assignments`, `transport_trips`, `vehicle_positions`, `boarding_scans`, `delay_alerts`, `route_suggestions` |
+| M53 | `hostel_blocks`, `hostel_block_wardens`, `hostel_rooms`, `bed_allocations`, `roll_calls`, `roll_call_marks`, `out_passes`, `mess_subscriptions`, `allocation_suggestions` |
+| M64 | `campus_events`, `clubs`, `club_leaders`, `club_memberships`, `event_registrations`, `houses`, `house_points`, `event_plan_drafts` |
+| M65 | `sport_teams`, `sport_team_coaches`, `sport_team_squad`, `sport_fixtures`, `match_contributions`, `training_sessions`, `training_attendance`, `fitness_records` |
+| M66 | `trips`, `trip_staff`, `trip_learners`, `trip_versions`, `trip_ai_drafts`, `risk_assessments`, `trip_consent_files`, `trip_consents`, `trip_payments`, `trip_roll_calls`, `trip_roll_call_marks` |
+| M67 | `recruiters`, `placement_drives`, `placement_files`, `placement_applications`, `placement_offers`, `guidance_sessions`, `resume_reviews`, `job_matches` |
+| M68 | `internships`, `logbook_entries`, `employer_reviews`, `logbook_summaries` |
+| M69 | `international_files`, `international_profiles`, `visa_records`, `exchange_agreements`, `exchange_enrolments`, `credit_transfers`, `mobility_checklists` |
+| M70 | `alumni`, `alumni_events`, `endowment_funds`, `campaigns`, `donations`, `donor_segments`, `appeal_drafts` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
 from the answers when read. Demo credentials carry public proof references with a null stored signature. Harmony's
@@ -69,7 +77,7 @@ Each tenant’s seed transaction rejects a fixture ID that already belongs to a 
 Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
 The shared test database starts with empty Stage 3 through Stage 6 module tables.
 Stage 6 (part 1, NEX-643) loads M60, M85, M61, M62, M56, M54, M55 and M52 rows from `stage6` after Stage 5, and
-clears all 56 tables first on reset in child-first order (`transport_routes` … `visitor_passes`). Nested contract
+clears all 56 tables after Stage 6 part 2 on reset in child-first order (`transport_routes` … `visitor_passes`). Nested contract
 arrays (`stops`, `itemIds`, `lines`, `learnerIds`) expand into their child tables, `pos_sales.allergyOverride` splits
 into sealed `override_reason` and `override_by_staff_profile_id`, and `health_files` gets metadata-only rows (no file
 bytes) for the file IDs referenced by M61 fixtures. `vehicle_positions` takes its trip's tenant; computed fields
@@ -78,6 +86,17 @@ bytes) for the file IDs referenced by M61 fixtures. `vehicle_positions` takes it
 `behaviour_points`, `safeguarding_chronology_entries`, `wallet_entries`, `access_taps`, `pos_sales`, `pos_sale_lines`,
 `shop_sales`, `shop_sale_lines`, `boarding_scans`) insert with `ON CONFLICT DO NOTHING` and a tenant owner check;
 only a dev `--reset` disables and re-enables their `_append_only` triggers inside its single transaction.
+
+Stage 6 (part 2, NEX-644) loads M53 and M64–M70 rows from `stage6b` after part 1. Its 62 tables are
+cleared first on reset, in child-first order (`appeal_drafts` through `hostel_blocks`). Ordered staff, learner,
+squad and roll call mark arrays expand into child tables. Placement eligibility expands into its stored columns.
+Computed read fields are omitted. Trip consent and placement file references have metadata-only rows for foreign
+keys. Placement resumes precede applications, then offer letters precede offers; reset deletes offer letters before
+applications and resumes afterwards. International file references retain their IDs, and `international_files` stays
+empty. No file bytes are seeded.
+Roll calls, roll call marks, house points, match contributions, training attendance, trip consents, payments, roll calls
+and marks, employer reviews and donations insert only when absent with a tenant owner check. Dev reset temporarily disables their
+append-only or donation immutability triggers within its own transaction.
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
 `backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with
