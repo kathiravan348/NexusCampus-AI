@@ -1,7 +1,7 @@
 # Stage 6 — release checklist
 
 > For the Owner's release review (NEX-650), 2026-12-20, against the tree at d5236685. Migrations 0099–0116.
-> Release approval is pending. The security evidence and proposed remediation are in [STAGE-6-SECURITY.md](STAGE-6-SECURITY.md).
+> Reviewer runs filled by Claude 2026-12-20. Release approval is pending. The security evidence and proposed remediation are in [STAGE-6-SECURITY.md](STAGE-6-SECURITY.md).
 
 ## 1. Result at a glance
 
@@ -14,11 +14,11 @@
 | Contract and route parity, part 1 (NEX-646 review) | Pass; 132 new routes, MOCK_ONLY empty; DB-required backend-check 1522 passed plus six storage tests passed on rerun, 574xx overrides. |
 | Contract and route parity, part 2 (NEX-647 review) | Pass; 155 more routes (287 Stage 6, 673 overall), MOCK_ONLY empty; DB-required backend-check 1587 passed and lint/types clean. |
 | Screens on real data (NEX-649 review) | Pass; ten-ax 7, ten-ls 9, ten-rv 15 screens, 0 backend 5xx; M68 is covered by parity only. |
-| Frontend review:check on main | reviewer runs at review |
-| Backend-check on main | reviewer runs at review |
-| Mock e2e (personas, axe light/dark, en/hi/ta, pseudo-locale at 360px, offline queue incl. L3 gate, muster, boarding, till and taps) | reviewer runs at review |
-| AI evaluation (nexus-ai-eval, fake provider) | reviewer runs at review |
-| Demo seed (two runs, compare counts and sealed values) | reviewer runs at review |
+| Frontend review:check on main | **Pass** — 815 files, 5,729 tests (Claude, main at d5236685; NEX-650 changes docs only) |
+| Backend-check on main | **Pass** — `NEXUS_REQUIRE_DB=1 backend-check`: 1,587 passed, 0 failed (5 m 40 s); lint, format and mypy clean |
+| Mock e2e (personas, axe light/dark, en/hi/ta, pseudo-locale at 360px, offline queue incl. L3 gate, muster, boarding, till and taps) | **Pass with load flake** — 71 passed, 2 failed (6 m 40 s; budget 180 s, 220 s over). Both failures were the 10 s page-heading wait (Riverside teacher `/campus/trips` desktop, Apex admin `/people/hr` 360 px); re-run alone 4 / 4 passed. Same load timeout as the Stage 5 known flake; Owner item 11 |
+| AI evaluation (nexus-ai-eval, fake provider) | **Pass** — 5 / 5 |
+| Demo seed (two runs, compare counts and sealed values) | **Pass** — dev DB at `0116`; `nexus-seed --clear`, then `nexus-seed` twice gave identical counts; the 32 sealed Stage 6 columns hold 106 values, all `v1:` |
 | Guides | Both API and database indexes reference all 16 Stage 6 module guides in campus-life; all 32 files exist. |
 | Compose install / upgrade / backup (0099–0116) | Owner item; pending. |
 
@@ -37,7 +37,7 @@ The board contains 134 active rows, 133 done and this task. D209 removed 22 with
 
 ## 3. How the runs were done
 
-Prior reviews ran with PostgreSQL required and the 574xx port overrides due to Windows-reserved ports. NEX-649 upgraded the dev database to 0116, re-seeded, ran nexus-keycloak-dev, nexus-dev and dev:real for the in and eu cells. The builder used bt.cmd be (full run about 14 minutes, followed by the one passing storage retry), bt.cmd belint, and task:check. The storage retry used the existing private test storage on loopback port 57433 after it was started. The development containers started for this run were stopped afterward. The existing Stage 6 walkthrough and feedback sheet remain available for the Owner review; the feedback result cells are blank. Reviewer runs remain pending.
+Prior reviews ran with PostgreSQL required and the 574xx port overrides due to Windows-reserved ports. NEX-649 upgraded the dev database to 0116, re-seeded, ran nexus-keycloak-dev, nexus-dev and dev:real for the in and eu cells. The builder used bt.cmd be (full run about 14 minutes, followed by the one passing storage retry), bt.cmd belint, and task:check. The storage retry used the existing private test storage on loopback port 57433 after it was started. The development containers started for this run were stopped afterward. The existing Stage 6 walkthrough and feedback sheet remain available for the Owner review; the feedback result cells are blank. Reviewer runs (Claude, 2026-12-20): Compose `db redis keycloak vault` with the 574xx override plus the test store on 57433, `alembic upgrade head`, `nexus-seed --clear`, `nexus-seed` twice, `nexus-ai-eval`, `check-main.sh` (review:check + backend-check with the database), then `pnpm --dir frontend e2e` under the check lock.
 
 ## 4. Fixes found by the release runs
 
@@ -55,3 +55,4 @@ The security report records plain personal notes, contextual text and verificati
 8. Compose install/upgrade/backup test of 0099–0116 on a Stage 5 install.
 9. Live proof of M68 in SSO-only ten-nb (us region); parity already passed, employer portal links remain deferred (D204).
 10. Release approval after reviewer results and disposition of findings.
+11. Mock e2e now takes 6 m 40 s against a 180 s budget and two persona screens hit the 10 s heading wait under load (pass alone). Proposed task: split the e2e run or raise the per-screen wait for the persona sweep.

@@ -148,4 +148,4 @@
 | NEX-646 | Stage 6 parity (part 1): routes and response models for M60, M85, M61, M62, M56, M54, M55, M52, mock vs real (as NEX-459 + D189; D209) | D | done | Codex | 643 |
 | NEX-647 | Stage 6 parity (part 2): routes and response models for M53, M64–M70, mock vs real (as NEX-459 + D189; D209) | D | done | Codex | 646, 644 |
 | NEX-649 | Stage 6 screens on real data: real-mode spec (as NEX-460) | C | done | Codex | 647, 605 |
-| NEX-650 | Stage 6 harden & release: offline (L3 gate, muster, boarding, till, taps), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (sealed text list as D190), guides | D | ready-for-review | Codex | 649 |
+| NEX-650 | Stage 6 harden & release: offline (L3 gate, muster, boarding, till, taps), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (sealed text list as D190), guides | D | done | Codex | 649 |
