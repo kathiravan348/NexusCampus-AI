@@ -216,6 +216,38 @@ from nexus.modules.m51.schemas import (
     CoverProposalOut,
     CoverRequestOut,
 )
+from nexus.modules.m52.schemas import (
+    BoardingScanOut,
+    DelayAlertOut,
+    DriverAssignmentOut,
+    RouteSuggestionOut,
+    StopAssignmentOut,
+    TransportRouteOut,
+    TransportTripOut,
+    VehicleOut,
+    VehiclePositionOut,
+)
+from nexus.modules.m54.schemas import (
+    DailyMenuOut,
+    DemandForecastOut,
+    MealPlanOut,
+    MenuItemOut,
+    PosSaleOut,
+    PreOrderOut,
+)
+from nexus.modules.m55.schemas import OrderOut as ShopOrderOut
+from nexus.modules.m55.schemas import ProductOut as ShopProductOut
+from nexus.modules.m55.schemas import RestockOut as RestockSuggestionOut
+from nexus.modules.m55.schemas import SaleOut as ShopSaleOut
+from nexus.modules.m55.schemas import VariantOut as ShopVariantOut
+from nexus.modules.m56.schemas import (
+    AccessTapOut,
+    CampusCardOut,
+    SpendingLimitOut,
+    TopUpOut,
+    WalletEntryOut,
+    WalletOut,
+)
 from nexus.modules.m57.audit_schemas import (
     AssetAuditLineOut,
     AssetAuditOut,
@@ -247,6 +279,28 @@ from nexus.modules.m59.schemas import (
     MaintenancePlanOut,
     MaintenanceTicketOut,
 )
+from nexus.modules.m60.schemas import (
+    GateLogEntryOut,
+    GateRestrictionOut,
+    VisitorPassOut,
+)
+from nexus.modules.m61.schemas import (
+    AllergyOut,
+    ClinicVisitOut,
+    HealthFileOut,
+    HealthIncidentOut,
+    ImmunisationOut,
+    MedicationAdministrationOut,
+    MedicationOrderOut,
+    UploadOut,
+)
+from nexus.modules.m62.schemas import CaseOut as SafeguardingCaseOut
+from nexus.modules.m62.schemas import ChronologyOut as SafeguardingChronologyEntryOut
+from nexus.modules.m62.schemas import IncidentOut as BehaviourIncidentOut
+from nexus.modules.m62.schemas import PointOut as BehaviourPointOut
+from nexus.modules.m62.schemas import RiskOut as RiskSignalOut
+from nexus.modules.m62.schemas import SessionOut as CounsellingSessionOut
+from nexus.modules.m62.schemas import SettingOut
 from nexus.modules.m63.schemas import (
     ServiceCatalogueItemOut,
     ServiceDeskAiSuggestionOut,
@@ -269,6 +323,14 @@ from nexus.modules.m72.schemas import (
 from nexus.modules.m83.access import AccessGrantOut, AccessRequestOut, BreakGlassNoticeOut
 from nexus.modules.m83.keys import KeyStatusOut
 from nexus.modules.m84.router import DiagnosticBundle, DiagnosticContent
+from nexus.modules.m85.schemas import (
+    CrisisLogEntryOut,
+    EmergencyAiDraftOut,
+    EmergencyBroadcastOut,
+    EmergencyEventOut,
+    MusterEntryOut,
+    ReunificationOut,
+)
 from nexus.modules.m86.schemas import PromotionDecisionOut, RolloverRunOut
 from nexus.modules.m87.schemas import (
     AidApplicationOut,
@@ -630,6 +692,57 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Policy": PolicyOut,
     "PolicyVersion": PolicyVersionOut,
     "PolicyAcknowledgement": PolicyAcknowledgementOut,
+    # Stage 6 part 1 (NEX-646).
+    "VisitorPass": VisitorPassOut,
+    "GateLogEntry": GateLogEntryOut,
+    "GateRestriction": GateRestrictionOut,
+    "EmergencyEvent": EmergencyEventOut,
+    "EmergencyBroadcast": EmergencyBroadcastOut,
+    "MusterEntry": MusterEntryOut,
+    "Reunification": ReunificationOut,
+    "CrisisLogEntry": CrisisLogEntryOut,
+    "EmergencyAiDraft": EmergencyAiDraftOut,
+    "ClinicVisit": ClinicVisitOut,
+    "Allergy": AllergyOut,
+    "Immunisation": ImmunisationOut,
+    "MedicationOrder": MedicationOrderOut,
+    "MedicationAdministration": MedicationAdministrationOut,
+    "HealthIncident": HealthIncidentOut,
+    "BehaviourPoint": BehaviourPointOut,
+    "BehaviourIncident": BehaviourIncidentOut,
+    "CounsellingSession": CounsellingSessionOut,
+    "SafeguardingCase": SafeguardingCaseOut,
+    "SafeguardingChronologyEntry": SafeguardingChronologyEntryOut,
+    "RiskSignal": RiskSignalOut,
+    "CampusCard": CampusCardOut,
+    "Wallet": WalletOut,
+    "WalletEntry": WalletEntryOut,
+    "TopUp": TopUpOut,
+    "SpendingLimit": SpendingLimitOut,
+    "AccessTap": AccessTapOut,
+    "MenuItem": MenuItemOut,
+    "DailyMenu": DailyMenuOut,
+    "MealPlan": MealPlanOut,
+    "PreOrder": PreOrderOut,
+    "PosSale": PosSaleOut,
+    "DemandForecast": DemandForecastOut,
+    "ShopProduct": ShopProductOut,
+    "ShopVariant": ShopVariantOut,
+    "ShopOrder": ShopOrderOut,
+    "ShopSale": ShopSaleOut,
+    "RestockSuggestion": RestockSuggestionOut,
+    "TransportRoute": TransportRouteOut,
+    "Vehicle": VehicleOut,
+    "DriverAssignment": DriverAssignmentOut,
+    "StopAssignment": StopAssignmentOut,
+    "TransportTrip": TransportTripOut,
+    "VehiclePosition": VehiclePositionOut,
+    "BoardingScan": BoardingScanOut,
+    "DelayAlert": DelayAlertOut,
+    "RouteSuggestion": RouteSuggestionOut,
+    "HealthFile": HealthFileOut,
+    "HealthFileUpload": UploadOut,
+    "RiskSignalSetting": SettingOut,
 }
 
 # Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.

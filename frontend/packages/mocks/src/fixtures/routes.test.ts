@@ -5,7 +5,7 @@ import { mockRoutes, mockRoutesJson } from "./routes";
 
 const EXPORTED = path.resolve(__dirname, "../../../../../backend/tests/parity/mock_routes.json");
 
-describe("Stage 4 and 5 mock route export", () => {
+describe("Stage 4–6 mock route export", () => {
   it("matches the committed backend export (run `bt.cmd keys` to regenerate)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(mockRoutesJson());
   });
@@ -64,6 +64,25 @@ describe("Stage 4 and 5 mock route export", () => {
     const methods = new Set(mockRoutes([module]).map(({ method }) => method));
     expect(methods).toContain("GET");
     expect(methods).toContain("POST");
+  });
+
+  it.each(["M60", "M85", "M61", "M62", "M56", "M54", "M55", "M52"] as const)(
+    "includes Stage 6 reads and writes from %s",
+    (module) => {
+      const methods = new Set(mockRoutes([module]).map(({ method }) => method));
+      expect(methods).toContain("GET");
+      expect(methods).toContain("POST");
+    },
+  );
+
+  it("includes health file API routes", () => {
+    expect(mockRoutes(["M61"])).toEqual(
+      expect.arrayContaining([
+        { module: "M61", method: "POST", path: "/health-files/uploads" },
+        { module: "M61", method: "POST", path: "/health-files/{id}/complete" },
+        { module: "M61", method: "GET", path: "/health-files/{id}/file" },
+      ]),
+    );
   });
 
   it("normalizes paths and includes the M33 learner-attempt routes", () => {

@@ -60,6 +60,31 @@ import { m90Handlers } from "../handlers/m90";
 import { m90WriteHandlers } from "../handlers/m90-writes";
 import { m90PolicyWriteHandlers } from "../handlers/m90-policy-writes";
 import { m91Handlers } from "../handlers/m91";
+import { m60WriteHandlers } from "../handlers/m60-writes";
+import { m60Handlers } from "../handlers/m60";
+import { m85RollWriteHandlers } from "../handlers/m85-roll-writes";
+import { m85WriteHandlers } from "../handlers/m85-writes";
+import { m85Handlers } from "../handlers/m85";
+import { m61CareWriteHandlers } from "../handlers/m61-care-writes";
+import { m61FileHandlers } from "../handlers/m61-files";
+import { m61WriteHandlers } from "../handlers/m61-writes";
+import { m61Handlers } from "../handlers/m61";
+import { m62CaseWriteHandlers } from "../handlers/m62-case-writes";
+import { m62WriteHandlers } from "../handlers/m62-writes";
+import { m62Handlers } from "../handlers/m62";
+import { m56CardWriteHandlers } from "../handlers/m56-card-writes";
+import { m56WriteHandlers } from "../handlers/m56-writes";
+import { m56Handlers } from "../handlers/m56";
+import { m54TillWriteHandlers } from "../handlers/m54-till-writes";
+import { m54WriteHandlers } from "../handlers/m54-writes";
+import { m54Handlers } from "../handlers/m54";
+import { m55TillWriteHandlers } from "../handlers/m55-till-writes";
+import { m55WriteHandlers } from "../handlers/m55-writes";
+import { m55Handlers } from "../handlers/m55";
+import { m52TripWriteHandlers } from "../handlers/m52-trip-writes";
+import { m52WriteHandlers } from "../handlers/m52-writes";
+import { m52Handlers } from "../handlers/m52";
+import { storageHandlers } from "../handlers/m61-file-store";
 import { API_BASE } from "../handlers/route";
 
 // m33-attempts.ts, m39-write.ts and m58-match.ts supply helpers without registering their own routes.
@@ -98,6 +123,20 @@ const MODULE_HANDLERS = {
   M88: [...m88Handlers, ...m88WriteHandlers],
   M89: [...m89Handlers, ...m89WriteHandlers],
   M90: [...m90Handlers, ...m90WriteHandlers, ...m90PolicyWriteHandlers],
+  M60: [...m60WriteHandlers, ...m60Handlers],
+  M85: [...m85RollWriteHandlers, ...m85WriteHandlers, ...m85Handlers],
+  M61: [
+    ...m61CareWriteHandlers,
+    // Signed object-store requests are outside the Campus API.
+    ...m61FileHandlers.filter((handler) => !storageHandlers.some((storage) => storage === handler)),
+    ...m61WriteHandlers,
+    ...m61Handlers,
+  ],
+  M62: [...m62CaseWriteHandlers, ...m62WriteHandlers, ...m62Handlers],
+  M56: [...m56CardWriteHandlers, ...m56WriteHandlers, ...m56Handlers],
+  M54: [...m54TillWriteHandlers, ...m54WriteHandlers, ...m54Handlers],
+  M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],
+  M52: [...m52TripWriteHandlers, ...m52WriteHandlers, ...m52Handlers],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;
