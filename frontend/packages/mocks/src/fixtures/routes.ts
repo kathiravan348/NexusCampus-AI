@@ -84,6 +84,34 @@ import { m52TripWriteHandlers } from "../handlers/m52-trip-writes";
 import { m52WriteHandlers } from "../handlers/m52-writes";
 import { m52Handlers } from "../handlers/m52";
 import { storageHandlers } from "../handlers/m61-file-store";
+import { m53BoarderWriteHandlers } from "../handlers/m53-boarder-writes";
+import { m53WriteHandlers } from "../handlers/m53-writes";
+import { m53Handlers } from "../handlers/m53";
+import { m64TicketWriteHandlers } from "../handlers/m64-ticket-writes";
+import { m64WriteHandlers } from "../handlers/m64-writes";
+import { m64Handlers } from "../handlers/m64";
+import { m65TrainingWriteHandlers } from "../handlers/m65-training-writes";
+import { m65WriteHandlers } from "../handlers/m65-writes";
+import { m65Handlers } from "../handlers/m65";
+import { m66FamilyWriteHandlers } from "../handlers/m66-family-writes";
+import { m66RiskWriteHandlers } from "../handlers/m66-risk-writes";
+import { m66WriteHandlers } from "../handlers/m66-writes";
+import { m66Handlers } from "../handlers/m66";
+import { storageHandlers as m66StorageHandlers } from "../handlers/m66-file-store";
+import { m67LearnerWriteHandlers } from "../handlers/m67-learner-writes";
+import { m67WriteHandlers } from "../handlers/m67-writes";
+import { m67Handlers } from "../handlers/m67";
+import { storageHandlers as m67StorageHandlers } from "../handlers/m67-file-store";
+import { m68LogbookWriteHandlers } from "../handlers/m68-logbook-writes";
+import { m68WriteHandlers } from "../handlers/m68-writes";
+import { m68Handlers } from "../handlers/m68";
+import { m69MobilityWriteHandlers } from "../handlers/m69-mobility-writes";
+import { m69WriteHandlers } from "../handlers/m69-writes";
+import { m69Handlers } from "../handlers/m69";
+import { storageHandlers as m69StorageHandlers } from "../handlers/m69-file-store";
+import { m70GivingWriteHandlers } from "../handlers/m70-giving-writes";
+import { m70WriteHandlers } from "../handlers/m70-writes";
+import { m70Handlers } from "../handlers/m70";
 import { API_BASE } from "../handlers/route";
 
 // m33-attempts.ts, m39-write.ts and m58-match.ts supply helpers without registering their own routes.
@@ -135,6 +163,27 @@ const MODULE_HANDLERS = {
   M54: [...m54TillWriteHandlers, ...m54WriteHandlers, ...m54Handlers],
   M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],
   M52: [...m52TripWriteHandlers, ...m52WriteHandlers, ...m52Handlers],
+  M53: [...m53BoarderWriteHandlers, ...m53WriteHandlers, ...m53Handlers],
+  M64: [...m64TicketWriteHandlers, ...m64WriteHandlers, ...m64Handlers],
+  M65: [...m65TrainingWriteHandlers, ...m65WriteHandlers, ...m65Handlers],
+  M66: [
+    ...m66FamilyWriteHandlers.filter((handler) => !m66StorageHandlers.includes(handler)),
+    ...m66RiskWriteHandlers,
+    ...m66WriteHandlers,
+    ...m66Handlers,
+  ],
+  M67: [
+    ...m67LearnerWriteHandlers.filter((handler) => !m67StorageHandlers.includes(handler)),
+    ...m67WriteHandlers,
+    ...m67Handlers,
+  ],
+  M68: [...m68LogbookWriteHandlers, ...m68WriteHandlers, ...m68Handlers],
+  M69: [
+    ...m69MobilityWriteHandlers,
+    ...m69WriteHandlers.filter((handler) => !m69StorageHandlers.includes(handler)),
+    ...m69Handlers,
+  ],
+  M70: [...m70GivingWriteHandlers, ...m70WriteHandlers, ...m70Handlers],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;

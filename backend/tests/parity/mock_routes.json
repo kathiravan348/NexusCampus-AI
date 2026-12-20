@@ -1285,6 +1285,116 @@
     "path": "/vehicles"
   },
   {
+    "module": "M53",
+    "method": "GET",
+    "path": "/allocation-suggestions"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/bed-allocations"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/hostel-blocks"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/hostel-rooms"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/mess-subscriptions"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/out-passes"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/roll-calls"
+  },
+  {
+    "module": "M53",
+    "method": "GET",
+    "path": "/roll-calls/{id}/marks"
+  },
+  {
+    "module": "M53",
+    "method": "PATCH",
+    "path": "/hostel-blocks/{id}"
+  },
+  {
+    "module": "M53",
+    "method": "PATCH",
+    "path": "/hostel-rooms/{id}"
+  },
+  {
+    "module": "M53",
+    "method": "PATCH",
+    "path": "/mess-subscriptions/{id}"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/allocation-suggestions/{id}/decide"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/bed-allocations"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/bed-allocations/{id}/end"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/hostel-blocks"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/hostel-rooms"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/mess-subscriptions"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/out-passes"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/out-passes/{id}/decide"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/out-passes/{id}/guardian-approve"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/roll-call-marks"
+  },
+  {
+    "module": "M53",
+    "method": "POST",
+    "path": "/roll-calls"
+  },
+  {
     "module": "M54",
     "method": "GET",
     "path": "/daily-menus"
@@ -2058,6 +2168,671 @@
     "module": "M63",
     "method": "POST",
     "path": "/service-requests/{id}/status"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/campus-events"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/club-memberships"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/clubs"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/event-plan-drafts"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/event-registrations"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/house-points"
+  },
+  {
+    "module": "M64",
+    "method": "GET",
+    "path": "/houses"
+  },
+  {
+    "module": "M64",
+    "method": "PATCH",
+    "path": "/campus-events/{id}"
+  },
+  {
+    "module": "M64",
+    "method": "PATCH",
+    "path": "/clubs/{id}"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/campus-events"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/club-memberships"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/club-memberships/{id}/leave"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/clubs"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/event-plan-drafts/{id}/decide"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/event-registrations"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/event-registrations/{id}/cancel"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/event-registrations/{id}/check-in"
+  },
+  {
+    "module": "M64",
+    "method": "POST",
+    "path": "/house-points"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/fitness-records"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/match-contributions"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/sport-fixtures"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/sport-teams"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/training-attendance"
+  },
+  {
+    "module": "M65",
+    "method": "GET",
+    "path": "/training-sessions"
+  },
+  {
+    "module": "M65",
+    "method": "PATCH",
+    "path": "/sport-fixtures/{id}"
+  },
+  {
+    "module": "M65",
+    "method": "PATCH",
+    "path": "/sport-teams/{id}"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/fitness-records"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/sport-fixtures"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/sport-fixtures/{id}/contributions"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/sport-fixtures/{id}/result"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/sport-teams"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/sport-teams/{id}/squad"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/training-attendance"
+  },
+  {
+    "module": "M65",
+    "method": "POST",
+    "path": "/training-sessions"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/risk-assessments"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-ai-drafts"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-consent-files/{id}/file"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-consents"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-payments"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-roll-calls"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trip-versions"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trips"
+  },
+  {
+    "module": "M66",
+    "method": "PATCH",
+    "path": "/trips/{id}"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/risk-assessments"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/risk-assessments/{id}/approve"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-ai-drafts/{id}/decide"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-consent-files/{id}/complete"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-consent-files/uploads"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-consents"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-payments"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-roll-calls"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/status"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/versions"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/guidance-sessions"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/job-matches"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/placement-applications"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/placement-drives"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/placement-files/{id}/file"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/placement-offers"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/recruiters"
+  },
+  {
+    "module": "M67",
+    "method": "GET",
+    "path": "/resume-reviews"
+  },
+  {
+    "module": "M67",
+    "method": "PATCH",
+    "path": "/guidance-sessions/{id}"
+  },
+  {
+    "module": "M67",
+    "method": "PATCH",
+    "path": "/placement-drives/{id}"
+  },
+  {
+    "module": "M67",
+    "method": "PATCH",
+    "path": "/recruiters/{id}"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/guidance-sessions"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/job-matches/{id}/decide"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-applications"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-applications/{id}/result"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-applications/{id}/withdraw"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-drives"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-files/{id}/complete"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-files/uploads"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-offers"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-offers/{id}/respond"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/placement-offers/{id}/revoke"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/recruiters"
+  },
+  {
+    "module": "M67",
+    "method": "POST",
+    "path": "/resume-reviews"
+  },
+  {
+    "module": "M68",
+    "method": "GET",
+    "path": "/employer-reviews"
+  },
+  {
+    "module": "M68",
+    "method": "GET",
+    "path": "/internships"
+  },
+  {
+    "module": "M68",
+    "method": "GET",
+    "path": "/logbook-entries"
+  },
+  {
+    "module": "M68",
+    "method": "GET",
+    "path": "/logbook-summaries"
+  },
+  {
+    "module": "M68",
+    "method": "PATCH",
+    "path": "/internships/{id}"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/internships"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/internships/{id}/employer-reviews"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/logbook-entries"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/logbook-entries/{id}/approve"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/logbook-entries/{id}/return"
+  },
+  {
+    "module": "M68",
+    "method": "POST",
+    "path": "/logbook-summaries/{id}/decide"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/credit-transfers"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/exchange-agreements"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/exchange-enrolments"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/international-files/{id}/file"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/international-profiles"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/international-profiles/{id}"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/mobility-checklists"
+  },
+  {
+    "module": "M69",
+    "method": "GET",
+    "path": "/visa-records"
+  },
+  {
+    "module": "M69",
+    "method": "PATCH",
+    "path": "/exchange-agreements/{id}"
+  },
+  {
+    "module": "M69",
+    "method": "PATCH",
+    "path": "/international-profiles/{id}"
+  },
+  {
+    "module": "M69",
+    "method": "PATCH",
+    "path": "/visa-records/{id}"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/credit-transfers"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/credit-transfers/{id}/decide"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/exchange-agreements"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/exchange-enrolments"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/exchange-enrolments/{id}/status"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/international-files/{id}/complete"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/international-files/uploads"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/international-profiles"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/mobility-checklists/{id}/decide"
+  },
+  {
+    "module": "M69",
+    "method": "POST",
+    "path": "/visa-records"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/alumni"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/alumni-events"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/appeal-drafts"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/campaigns"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/donations"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/donor-segments"
+  },
+  {
+    "module": "M70",
+    "method": "GET",
+    "path": "/endowment-funds"
+  },
+  {
+    "module": "M70",
+    "method": "PATCH",
+    "path": "/alumni-events/{id}"
+  },
+  {
+    "module": "M70",
+    "method": "PATCH",
+    "path": "/alumni/{id}"
+  },
+  {
+    "module": "M70",
+    "method": "PATCH",
+    "path": "/campaigns/{id}"
+  },
+  {
+    "module": "M70",
+    "method": "PATCH",
+    "path": "/endowment-funds/{id}"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/alumni"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/alumni-events"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/alumni-events/{id}/status"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/alumni/{id}/consent"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/alumni/{id}/status"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/appeal-drafts/{id}/decide"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/campaigns"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/campaigns/{id}/status"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/donations"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/donations/{id}/refund"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/donor-segments/{id}/decide"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/endowment-funds"
   },
   {
     "module": "M71",

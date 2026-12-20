@@ -1,7 +1,7 @@
 """M70 input and response contracts."""
 
 from datetime import date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import BeforeValidator, Field, field_validator, model_validator
 
@@ -11,6 +11,7 @@ from nexus.modules.m60.write_router import Day, RecordId, UtcInstant, WriteInput
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m67.schemas import Currency, Email, Name, PatchInput
 from nexus.modules.m69.schemas import Country
+from nexus.modules.m70.models import Draft, Segment
 
 City = Annotated[str, BeforeValidator(_trimmed(80))]
 Employer = Annotated[str, BeforeValidator(_trimmed(120))]
@@ -268,7 +269,20 @@ class SegmentOut(Contract):
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
     created_at: datetime
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, Segment):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        elif isinstance(obj, dict) and "aiGenerated" not in obj and "ai_generated" not in obj:
+            # The service maps the stored segment to a dict after filtering member consent.
+            obj = {**obj, "aiGenerated": True}
+        return super().model_validate(obj, **kwargs)
 
 
 class DraftOut(Contract):
@@ -283,7 +297,17 @@ class DraftOut(Contract):
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
     created_at: datetime
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, Draft):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)
 
     @field_validator("locale")
     @classmethod

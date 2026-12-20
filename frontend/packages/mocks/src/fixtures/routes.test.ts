@@ -66,14 +66,28 @@ describe("Stage 4–6 mock route export", () => {
     expect(methods).toContain("POST");
   });
 
-  it.each(["M60", "M85", "M61", "M62", "M56", "M54", "M55", "M52"] as const)(
-    "includes Stage 6 reads and writes from %s",
-    (module) => {
-      const methods = new Set(mockRoutes([module]).map(({ method }) => method));
-      expect(methods).toContain("GET");
-      expect(methods).toContain("POST");
-    },
-  );
+  it.each([
+    "M60",
+    "M85",
+    "M61",
+    "M62",
+    "M56",
+    "M54",
+    "M55",
+    "M52",
+    "M53",
+    "M64",
+    "M65",
+    "M66",
+    "M67",
+    "M68",
+    "M69",
+    "M70",
+  ] as const)("includes Stage 6 reads and writes from %s", (module) => {
+    const methods = new Set(mockRoutes([module]).map(({ method }) => method));
+    expect(methods).toContain("GET");
+    expect(methods).toContain("POST");
+  });
 
   it("includes health file API routes", () => {
     expect(mockRoutes(["M61"])).toEqual(
@@ -81,6 +95,20 @@ describe("Stage 4–6 mock route export", () => {
         { module: "M61", method: "POST", path: "/health-files/uploads" },
         { module: "M61", method: "POST", path: "/health-files/{id}/complete" },
         { module: "M61", method: "GET", path: "/health-files/{id}/file" },
+      ]),
+    );
+  });
+
+  it.each([
+    ["M66", "/trip-consent-files"],
+    ["M67", "/placement-files"],
+    ["M69", "/international-files"],
+  ] as const)("includes file API routes from %s", (module, path) => {
+    expect(mockRoutes([module])).toEqual(
+      expect.arrayContaining([
+        { module, method: "POST", path: `${path}/uploads` },
+        { module, method: "POST", path: `${path}/{id}/complete` },
+        { module, method: "GET", path: `${path}/{id}/file` },
       ]),
     );
   });
