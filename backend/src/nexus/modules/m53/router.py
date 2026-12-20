@@ -87,6 +87,7 @@ async def rooms(auth: Read, page: Paging, block_id: BlockId = None, active: str 
 async def allocations(
     auth: Read,
     page: Paging,
+    request: Request,
     room_id: Annotated[str | None, Query(alias="roomId")] = None,
     learner_id: LearnerId = None,
     status: str | None = None,
@@ -108,7 +109,11 @@ async def allocations(
         stmt = stmt.where(BedAllocation.learner_id == learner_id)
     if status is not None:
         stmt = stmt.where(BedAllocation.status == status)
-    return await read_page(auth, stmt, BedAllocationOut, page)
+
+    async def mapper(_: Authorized, row: BedAllocation) -> BedAllocationOut:
+        return await service.reveal_allocation(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)
 
 
 @router.get("/roll-calls")

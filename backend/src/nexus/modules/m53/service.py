@@ -10,7 +10,7 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import not_found
 from nexus.modules.m52.service import own_learners as own_learners
 from nexus.modules.m53.models import BedAllocation, HostelBlock, HostelBlockWarden, HostelRoom, OutPass, RollCall
-from nexus.modules.m53.schemas import HostelBlockOut, OutPassOut
+from nexus.modules.m53.schemas import BedAllocationOut, HostelBlockOut, OutPassOut
 from nexus.modules.m54.service import values
 from nexus.modules.m56.service import filter_value as base_filter
 from nexus.modules.m60.service import JS_WHITESPACE, invalid_query, tenant_today
@@ -105,3 +105,17 @@ async def reveal(row: OutPass, cipher: FieldCipher) -> OutPassOut:
         return OutPassOut.model_validate({**values(row, OutPassOut, "reason"), "reason": plain})
     except (FieldUnreadable, KeyDestroyed, ValueError):
         raise ApiError(500, "internal", "Could not read the out-pass.") from None
+
+
+async def reveal_allocation(row: BedAllocation, cipher: FieldCipher) -> BedAllocationOut:
+    reason = None
+    if row.ended_reason is not None:
+        try:
+            plain = await cipher.decrypt(
+                key_name(row.tenant_id, "tenant_data"), "bed_allocations.ended_reason", row.ended_reason
+            )
+            if plain and plain.strip(JS_WHITESPACE) == plain and len(plain.encode("utf-16-le")) <= 400:
+                reason = plain
+        except (FieldUnreadable, KeyDestroyed, ValueError):
+            pass
+    return BedAllocationOut.model_validate({**values(row, BedAllocationOut, "ended_reason"), "ended_reason": reason})
