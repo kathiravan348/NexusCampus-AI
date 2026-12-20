@@ -186,7 +186,9 @@ Plain structured identifiers/contact fields (visitor name, telephone, organisati
 
 ## Route guard inspection
 
-The registered routes were walked without starting the app lifespan, inspecting each dependency with guard_of. Counts by module are M52 20, M53 22, M54 17, M55 15, M56 14, M60 14, M61 18, M62 18, M64 18, M65 16, M66 20, M67 24, M68 11, M69 21, M70 23, M85 16. Unguarded route list: []; wrong-module guard list: []. The 107 module-only guards require their handler/service authorization to be checked separately (V-7 and role tests cover parts of that scope).
+The registered routes were walked without starting the app lifespan, inspecting each dependency with guard_of. Counts by module are M52 20, M53 22, M54 17, M55 15, M56 14, M60 14, M61 18, M62 18, M64 18, M65 16, M66 20, M67 24, M68 11, M69 21, M70 23, M85 16. Unguarded route list: []; wrong-module guard list: []. NEX-652 walked all 107 module-only operations and called each with a signed-in teacher whose sole role had all Stage 6 permissions removed. Northbridge (15 enabled Stage 6 modules) and Riverside (M66 enabled) supplied same-tenant seeded records and enabled entitlements. The seven file completion/download operations without matching seeded file rows used random UUIDs. All 107 operations refused with HTTP 403 or 404, an error-only body, and no seeded personal values. `KNOWN_GAPS` is empty; no permission fix tasks are proposed.
+
+V-4: `test_stage6_route_permissions.py` exercised one successful write in each of the 16 Stage 6 modules with a permitted owner session and captured DEBUG-level logs separately for each write. No tested seeded names, notes, phone numbers, emails or personal test payload values appeared. The full security suite passed (31 tests, zero skipped).
 
 ## Database grants
 
