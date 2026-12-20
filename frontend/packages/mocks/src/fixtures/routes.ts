@@ -66,7 +66,6 @@ import { m85RollWriteHandlers } from "../handlers/m85-roll-writes";
 import { m85WriteHandlers } from "../handlers/m85-writes";
 import { m85Handlers } from "../handlers/m85";
 import { m61CareWriteHandlers } from "../handlers/m61-care-writes";
-import { m61FileHandlers } from "../handlers/m61-files";
 import { m61WriteHandlers } from "../handlers/m61-writes";
 import { m61Handlers } from "../handlers/m61";
 import { m62CaseWriteHandlers } from "../handlers/m62-case-writes";
@@ -126,9 +125,8 @@ const MODULE_HANDLERS = {
   M60: [...m60WriteHandlers, ...m60Handlers],
   M85: [...m85RollWriteHandlers, ...m85WriteHandlers, ...m85Handlers],
   M61: [
-    ...m61CareWriteHandlers,
-    // Signed object-store requests are outside the Campus API.
-    ...m61FileHandlers.filter((handler) => !storageHandlers.some((storage) => storage === handler)),
+    // Care writes include file handlers; signed object-store requests are outside the Campus API.
+    ...m61CareWriteHandlers.filter((handler) => !storageHandlers.includes(handler)),
     ...m61WriteHandlers,
     ...m61Handlers,
   ],

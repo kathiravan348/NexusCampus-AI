@@ -1,13 +1,14 @@
 """Shop input and output contracts."""
 
 from datetime import datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
 from pydantic import BeforeValidator, Field, model_validator
 from pydantic.alias_generators import to_camel
 
 from nexus.core.schemas import Contract
+from nexus.modules.m55.models import RestockSuggestion
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m85.write_router import ClientId, RecordId, UtcInstant, WriteInput, _trimmed
 
@@ -220,10 +221,20 @@ class SaleOut(RowOut):
 
 class RestockOut(RowOut):
     campus_id: str
-    ai_generated: Literal[True] = True
+    ai_generated: Literal[True]
     lines: list[RestockLine]
     reasons: list[str]
     decision: Decision
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
     created_at: datetime
+
+    @classmethod
+    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
+        # The AI marker is derived from the stored suggestion, but required on the wire.
+        if isinstance(obj, RestockSuggestion):
+            obj = {
+                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
+                for name, field in cls.model_fields.items()
+            }
+        return super().model_validate(obj, **kwargs)

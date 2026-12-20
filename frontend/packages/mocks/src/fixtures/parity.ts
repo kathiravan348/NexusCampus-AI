@@ -543,11 +543,7 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["Allergy", C.AllergySchema, stage6.allergies],
   ["Immunisation", C.ImmunisationSchema, stage6.immunisations],
   ["MedicationOrder", C.MedicationOrderSchema, stage6.medicationOrders],
-  [
-    "MedicationAdministration",
-    C.MedicationAdministrationSchema,
-    stage6.medicationAdministrations,
-  ],
+  ["MedicationAdministration", C.MedicationAdministrationSchema, stage6.medicationAdministrations],
   ["HealthIncident", C.HealthIncidentSchema, stage6.healthIncidents],
   ["BehaviourPoint", C.BehaviourPointSchema, stage6.behaviourPoints],
   ["BehaviourIncident", C.BehaviourIncidentSchema, stage6.behaviourIncidents],
