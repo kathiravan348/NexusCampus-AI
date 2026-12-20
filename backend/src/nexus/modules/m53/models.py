@@ -124,7 +124,6 @@ class RollCall(Base):
         ),
         sa.UniqueConstraint("tenant_id", "client_id", name="uq_roll_calls_client_id"),
         sa.CheckConstraint("kind IN ('night','morning','other')", name="rule_1"),
-        sa.CheckConstraint("id = client_id::text", name="rule_2"),
         sa.Index("ix_roll_calls_tenant_block_id", "tenant_id", "block_id"),
         sa.Index("ix_roll_calls_tenant_taken_at", "tenant_id", "taken_at"),
     )

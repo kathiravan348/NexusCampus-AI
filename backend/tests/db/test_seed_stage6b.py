@@ -14,10 +14,10 @@ from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.vault import Vault
 from nexus.seed import demo
 from nexus.seed.demo import load_fixtures, seed
-from nexus.seed.stage3 import STAGE3_TABLES, Sealer
+from nexus.seed.stage3 import STAGE3_TABLES, Sealer, _snake
 from nexus.seed.stage4 import STAGE4_TABLES
 from nexus.seed.stage5 import STAGE5_TABLES
-from nexus.seed.stage6 import STAGE6_TABLES, _snake
+from nexus.seed.stage6 import STAGE6_TABLES
 from nexus.seed.stage6b import STAGE6B_TABLES, _tenant_rows, seed_stage6b
 from tests.db.conftest import DbUrls
 from tests.db.test_seed import _assert_seeded_columns_are_sealed, _seeded_rows, _staff_session
@@ -110,9 +110,8 @@ def test_stage6b_seed_round_trips_and_matches_api(test_db: DbUrls, client: TestC
 
 
 def _assert_append_only(engine: Engine) -> None:
-    with engine.begin() as conn:
-        with pytest.raises(DBAPIError, match="append-only"):
-            conn.execute(text("UPDATE house_points SET tenant_id = tenant_id"))
+    with engine.begin() as conn, pytest.raises(DBAPIError, match="append-only"):
+        conn.execute(text("UPDATE house_points SET tenant_id = tenant_id"))
 
 
 def test_stage6b_seed_rejects_cross_tenant_id(test_db: DbUrls, client: TestClient) -> None:

@@ -6,7 +6,8 @@ from uuid import NAMESPACE_URL, uuid5
 from sqlalchemy import Connection, and_, column, select, table
 from sqlalchemy.dialects.postgresql import JSONB, insert
 
-from nexus.seed.stage6 import _JSON, Row, Sealer, _columns, _snake, row_tenant
+from nexus.seed.stage3 import _JSON, Row, Sealer, _columns, _snake
+from nexus.seed.stage6 import row_tenant
 
 STAGE6B_TABLES: tuple[tuple[str, str], ...] = (
     ("hostelBlocks", "hostel_blocks"),
@@ -127,9 +128,7 @@ def _file_metadata(file_id: str, tenant_id: str, at: str) -> Row:
 
 
 def _trip_files(data: Row, tenant_id: str) -> list[Row]:
-    leaders = {
-        row["id"]: row["leaderStaffProfileId"] for row in data.get("trips", []) if row["tenantId"] == tenant_id
-    }
+    leaders = {row["id"]: row["leaderStaffProfileId"] for row in data.get("trips", []) if row["tenantId"] == tenant_id}
     return [
         {
             **_file_metadata(row["paperFileId"], tenant_id, row["at"]),
@@ -143,9 +142,7 @@ def _trip_files(data: Row, tenant_id: str) -> list[Row]:
 
 
 def _placement_files(data: Row, tenant_id: str) -> list[Row]:
-    applications = {
-        row["id"]: row for row in data.get("placementApplications", []) if row["tenantId"] == tenant_id
-    }
+    applications = {row["id"]: row for row in data.get("placementApplications", []) if row["tenantId"] == tenant_id}
     files: dict[str, Row] = {}
     for row in applications.values():
         file_id = row["resumeFileId"]
