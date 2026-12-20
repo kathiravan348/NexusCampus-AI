@@ -151,18 +151,21 @@ async def patch_mess(writer: Manager, request: Request, row_id: str) -> MessSubs
 async def allocate(writer: Manager, request: Request) -> BedAllocationOut:
     await _claim(writer, request)
     row = await writes.allocate(writer, _parse(BedAllocationIn, await request.body()))
-    return BedAllocationOut.model_validate(row, from_attributes=True)
+    return await service.reveal_allocation(row, request.app.state.field_cipher)
 
 
 @router.post("/bed-allocations/{row_id}/end")
-async def end(writer: Manager, request: Request, row_id: str) -> BedAllocationOut:
-    await _claim(writer, request)
+async def end(writer: Manager, request: Request, row_id: str, response: Response) -> BedAllocationOut:
+    await _claim(writer, request, private=True)
     row = await writer.get(BedAllocation, row_id, lock=True)
-    if row.status != "active":
-        raise conflict()
-    return BedAllocationOut.model_validate(
-        await writes.end(writer, row, _parse(BedAllocationEndIn, await request.body())), from_attributes=True
-    )
+    cipher = request.app.state.field_cipher
+    replay_status = idempotency.replay_status(request)
+    if replay_status is None:
+        if row.status != "active":
+            raise conflict()
+        await writes.end(writer, row, _parse(BedAllocationEndIn, await request.body()), cipher)
+    idempotency.answer_replay(response, replay_status)
+    return await service.reveal_allocation(row, cipher)
 
 
 @router.post("/allocation-suggestions/{row_id}/decide")

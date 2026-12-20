@@ -82,7 +82,7 @@ class BedAllocation(Base):
         sa.CheckConstraint("to_date >= from_date", name="rule_2"),
         sa.CheckConstraint("status IN ('active','ended')", name="rule_3"),
         sa.CheckConstraint("(status = 'ended') = (ended_reason IS NOT NULL)", name="rule_4"),
-        sa.CheckConstraint(_label("ended_reason", 200), name="rule_5"),
+        sa.CheckConstraint("ended_reason IS NULL OR ended_reason LIKE 'v1:%'", name="ended_reason_sealed"),
         sa.Index("ix_bed_allocations_tenant_room_id", "tenant_id", "room_id"),
         sa.Index("ix_bed_allocations_tenant_learner_id", "tenant_id", "learner_id"),
         sa.Index(

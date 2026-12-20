@@ -7,7 +7,9 @@ from uuid import uuid4
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
+from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
@@ -202,12 +204,18 @@ async def allocate(writer: Writer, data: BedAllocationIn) -> BedAllocation:
     return row
 
 
-async def end(writer: Writer, row: BedAllocation, data: BedAllocationEndIn) -> BedAllocation:
+async def end(writer: Writer, row: BedAllocation, data: BedAllocationEndIn, cipher: FieldCipher) -> BedAllocation:
     day = row.to_date or await tenant_today(writer.auth)
     if day < row.from_date:
         raise invalid_field("toDate")
+    try:
+        sealed = await cipher.encrypt(
+            key_name(writer.tenant_id, "tenant_data"), "bed_allocations.ended_reason", data.ended_reason
+        )
+    except KeyDestroyed:
+        raise conflict() from None
     row.status = "ended"
-    row.ended_reason = data.ended_reason
+    row.ended_reason = sealed
     row.to_date = day
     await writer.audit("bedAllocation", row.id, "status", "endedReason", "toDate")
     return row

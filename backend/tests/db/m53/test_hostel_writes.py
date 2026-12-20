@@ -1,10 +1,15 @@
 """M53 catalogue writes and transitions."""
 
+from typing import cast
+
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import key_name
 from tests.db.m52 import key, manager, post
 from tests.db.m53 import hostel_db as hostel_db
 from tests.db.m60 import API, MANAGER, TENANT_A, tenant_ids
@@ -81,7 +86,35 @@ def test_catalogue(client: TestClient, kc: FakeKeycloak, hostel_db: Engine) -> N
         headers=key(),
     )
     assert response.status_code == 200, response.text
-    post(client, f"bed-allocations/{allocated['id']}/end", {"endedReason": "Term complete"}, 200)
+    assert allocated["endedReason"] is None
+    endpoint = API + f"bed-allocations/{allocated['id']}/end"
+    reason = {"endedReason": "Term complete"}
+    headers = key()
+    ended = client.post(endpoint, json=reason, headers=headers)
+    assert ended.status_code == 200, ended.text
+    assert ended.json()["endedReason"] == reason["endedReason"]
+    assert client.post(endpoint, json=reason, headers=headers).json() == ended.json()
+    query = API + "bed-allocations?status=ended"
+    assert client.get(query).json()["items"][0]["endedReason"] == reason["endedReason"]
+    with hostel_db.begin() as conn:
+        sealed = conn.scalar(text("SELECT ended_reason FROM bed_allocations WHERE id = :id"), {"id": allocated["id"]})
+        assert sealed and sealed.startswith("v1:") and sealed != reason["endedReason"]
+    with pytest.raises(IntegrityError), hostel_db.begin() as conn:
+        conn.execute(
+            text("UPDATE bed_allocations SET ended_reason = 'plaintext' WHERE id = :id"), {"id": allocated["id"]}
+        )
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
+    assert client.portal is not None
+    wrong_key = client.portal.call(
+        cipher.encrypt, key_name(TENANT_A, "field_health"), "bed_allocations.ended_reason", reason["endedReason"]
+    )
+    with hostel_db.begin() as conn:
+        conn.execute(
+            text("UPDATE bed_allocations SET ended_reason = :reason WHERE id = :id"),
+            {"reason": wrong_key, "id": allocated["id"]},
+        )
+    assert client.get(query).json()["items"][0]["endedReason"] is None
+    assert client.post(endpoint, json=reason, headers=headers).json()["endedReason"] is None
     post(client, f"bed-allocations/{allocated['id']}/end", {}, 409)
     post(client, "mess-subscriptions", mess, 409)
     post(client, "allocation-suggestions/block-ten-nb/decide", {"decision": "accepted"}, 200)
