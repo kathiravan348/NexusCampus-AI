@@ -27,13 +27,16 @@ from nexus.seed.stage5 import RESET_SQL as STAGE5_RESET_SQL
 from nexus.seed.stage5 import STAGE5_TABLES_CHILD_FIRST, seed_stage5, seed_stage5_globals
 from nexus.seed.stage6 import RESET_SQL as STAGE6_RESET_SQL
 from nexus.seed.stage6 import STAGE6_TABLES_CHILD_FIRST, seed_stage6
+from nexus.seed.stage6b import RESET_SQL as STAGE6B_RESET_SQL
+from nexus.seed.stage6b import STAGE6B_TABLES_CHILD_FIRST, seed_stage6b
 from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
-FIXTURES_VERSION = 22
-RESET_SQL = {**STAGE5_RESET_SQL, **STAGE6_RESET_SQL}
+FIXTURES_VERSION = 23
+RESET_SQL = {**STAGE5_RESET_SQL, **STAGE6_RESET_SQL, **STAGE6B_RESET_SQL}
 #: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
+    *STAGE6B_TABLES_CHILD_FIRST,
     *STAGE6_TABLES_CHILD_FIRST,
     *STAGE5_TABLES_CHILD_FIRST,
     *STAGE4_TABLES_CHILD_FIRST,
@@ -295,7 +298,8 @@ def seed(
                     stage4 = seed_stage4(conn, fixtures.get("stage4", {}), tenant["id"], sealer)
                     stage5 = seed_stage5(conn, stage5_data, tenant["id"], sealer)
                     stage6 = seed_stage6(conn, fixtures.get("stage6", {}), tenant["id"], sealer)
-                    for table, count in (stage3 | stage4 | stage5 | stage6).items():
+                    stage6b = seed_stage6b(conn, fixtures.get("stage6b", {}), tenant["id"], sealer)
+                    for table, count in (stage3 | stage4 | stage5 | stage6 | stage6b).items():
                         stage_counts[table] = stage_counts.get(table, 0) + count
     finally:
         if sealer is not None:

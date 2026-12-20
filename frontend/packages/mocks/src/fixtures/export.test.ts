@@ -340,6 +340,69 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     for (const { tripId } of vehiclePositions) expect(tripIds.has(tripId)).toBe(true);
   });
 
+  it("exports every Stage 6 (part 2) stored collection", () => {
+    const { stage6b, tenants } = demoFixtures();
+    expect(Object.keys(stage6b)).toEqual([
+      "hostelBlocks",
+      "hostelRooms",
+      "bedAllocations",
+      "rollCalls",
+      "rollCallMarks",
+      "outPasses",
+      "messSubscriptions",
+      "allocationSuggestions",
+      "campusEvents",
+      "clubs",
+      "clubMemberships",
+      "eventRegistrations",
+      "houses",
+      "housePoints",
+      "eventPlanDrafts",
+      "sportTeams",
+      "sportFixtures",
+      "matchContributions",
+      "trainingSessions",
+      "trainingAttendance",
+      "fitnessRecords",
+      "trips",
+      "tripVersions",
+      "riskAssessments",
+      "tripAiDrafts",
+      "tripConsents",
+      "tripPayments",
+      "tripRollCalls",
+      "recruiters",
+      "placementDrives",
+      "placementApplications",
+      "placementOffers",
+      "guidanceSessions",
+      "resumeReviews",
+      "jobMatches",
+      "internships",
+      "logbookEntries",
+      "employerReviews",
+      "logbookSummaries",
+      "internationalProfiles",
+      "visaRecords",
+      "exchangeAgreements",
+      "exchangeEnrolments",
+      "creditTransfers",
+      "mobilityChecklists",
+      "alumni",
+      "alumniEvents",
+      "endowmentFunds",
+      "campaigns",
+      "donations",
+      "donorSegments",
+      "appealDrafts",
+    ]);
+    const tenantIds = new Set(tenants.map(({ id }) => id));
+    for (const [key, rows] of Object.entries(stage6b)) {
+      expect(rows.length, key).toBeGreaterThan(0);
+      for (const { tenantId } of rows) expect(tenantIds.has(tenantId), key).toBe(true);
+    }
+  });
+
   it("exports Stage 6 permissions, system-role grants and entitlements once", () => {
     const { permissions, roles, entitlements, tenants } = demoFixtures();
     const stage6Codes = STAGE6_PERMISSIONS.map(({ code }) => code);
