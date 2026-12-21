@@ -51,6 +51,19 @@ export const CampusCardSchema = z
   });
 export type CampusCard = z.infer<typeof CampusCardSchema>;
 
+export const CampusCardReplaceInputSchema = z.strictObject({
+  cardNumberLast4: CampusCardSchema.shape.cardNumberLast4.length(4),
+  form: CampusCardSchema.shape.form,
+  expiresOn: CampusCardSchema.shape.expiresOn,
+});
+export type CampusCardReplaceInput = z.infer<typeof CampusCardReplaceInputSchema>;
+
+export const CampusCardIssueInputSchema = CampusCardReplaceInputSchema.extend({
+  holderKind: CardHolderKindSchema,
+  holderRefId: IdSchema,
+});
+export type CampusCardIssueInput = z.infer<typeof CampusCardIssueInputSchema>;
+
 /** One wallet per holder and currency. `balance` is computed by the server from the ledger, never written. */
 export const WalletSchema = z.strictObject({
   id: IdSchema,

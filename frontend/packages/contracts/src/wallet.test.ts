@@ -7,6 +7,8 @@ import {
   WalletStatusInputSchema,
   WalletEntryInputSchema,
   CampusCardSchema,
+  CampusCardIssueInputSchema,
+  CampusCardReplaceInputSchema,
   SpendingLimitSchema,
   TopUpSchema,
   WalletEntrySchema,
@@ -209,4 +211,17 @@ it("validates strict write inputs", () => {
 
 it("accepts an M64 ticket purchase", () => {
   expect(WalletEntrySchema.parse({ ...purchase, sourceModule: "M64" }).sourceModule).toBe("M64");
+});
+
+it("accepts only last-four card issuance and replacement inputs", () => {
+  const replacement = { cardNumberLast4: "0042", form: "virtual", expiresOn: null };
+  const issuance = { ...replacement, holderKind: "learner", holderRefId: card.holderRefId };
+  for (const [schema, input] of [
+    [CampusCardIssueInputSchema, issuance],
+    [CampusCardReplaceInputSchema, replacement],
+  ] as const) {
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.safeParse({ ...input, cardNumber: "123456789" }).success).toBe(false);
+    expect(schema.safeParse({ ...input, cardNumberLast4: "12345" }).success).toBe(false);
+  }
 });

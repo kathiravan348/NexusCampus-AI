@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from datetime import date
 from hashlib import sha256
 from typing import Annotated, Literal, Self
 
@@ -48,6 +49,17 @@ class LimitIn(WriteInput):
 
 class StatusIn(WriteInput):
     status: Literal["active", "frozen"]
+
+
+class CardReplaceIn(WriteInput):
+    card_number_last4: Annotated[str, Field(min_length=4, max_length=4, pattern=r"^[0-9]{4}$")]
+    form: Literal["physical", "virtual"]
+    expires_on: date | None
+
+
+class CardIssueIn(CardReplaceIn):
+    holder_kind: Literal["learner", "staff"]
+    holder_ref_id: RecordId
 
 
 class EntryIn(WriteInput):
@@ -159,6 +171,21 @@ async def entry(writer: Manager, request: Request, wallet_id: str) -> WalletEntr
     await _claim(writer, request)
     row = await writes.add_entry(writer, wallet, parse(EntryIn, await request.body()))
     return WalletEntryOut.model_validate(row, from_attributes=True)
+
+
+@router.post("/campus-cards", status_code=201)
+async def issue_card(writer: Manager, request: Request) -> CampusCardOut:
+    await _claim(writer, request)
+    row = await card_writes.issue_card(writer, parse(CardIssueIn, await request.body()))
+    return CampusCardOut.model_validate(row, from_attributes=True)
+
+
+@router.post("/campus-cards/{card_id}/replace", status_code=201)
+async def replace_card(writer: Manager, request: Request, card_id: str) -> CampusCardOut:
+    card = await service.held(writer.auth, CampusCard, card_id, lock=True)
+    await _claim(writer, request)
+    row = await card_writes.replace_card(writer, card, parse(CardReplaceIn, await request.body()))
+    return CampusCardOut.model_validate(row, from_attributes=True)
 
 
 @router.post("/campus-cards/{card_id}/report-lost")

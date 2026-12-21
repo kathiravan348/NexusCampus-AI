@@ -1602,7 +1602,17 @@
   {
     "module": "M56",
     "method": "POST",
+    "path": "/campus-cards"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
     "path": "/campus-cards/{id}/block"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/campus-cards/{id}/replace"
   },
   {
     "module": "M56",
