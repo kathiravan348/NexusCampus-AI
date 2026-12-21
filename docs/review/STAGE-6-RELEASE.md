@@ -1,7 +1,7 @@
 # Stage 6 — release checklist
 
 > For the Owner's release review (NEX-650), 2026-12-20, against the tree at d5236685. Migrations 0099–0116.
-> Reviewer runs filled by Claude 2026-12-20. Release approval is pending. The security evidence and proposed remediation are in [STAGE-6-SECURITY.md](STAGE-6-SECURITY.md).
+> Reviewer runs filled by Claude 2026-12-20. Fixes NEX-651–655 (migrations 0117–0119) merged 2026-12-21 (D213). Release approved by the Owner 2026-12-21 (D215). The security evidence and proposed remediation are in [STAGE-6-SECURITY.md](STAGE-6-SECURITY.md).
 
 ## 1. Result at a glance
 
