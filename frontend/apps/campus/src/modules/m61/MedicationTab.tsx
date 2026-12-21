@@ -17,6 +17,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { DoseForm, type RecordDoseMutation } from "./DoseForm";
+import { EndOrderForm } from "./EndOrderForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
@@ -150,7 +151,10 @@ function DoseList({
         <h3 className="text-body font-semibold text-text-primary">
           {t("m61.medication.dosesHeading")}
         </h3>
-        <DoseForm order={order} recordDose={recordDose} onNotice={onNotice} />
+        <div className="flex flex-wrap items-center gap-2">
+          <EndOrderForm order={order} onNotice={onNotice} />
+          <DoseForm order={order} recordDose={recordDose} onNotice={onNotice} />
+        </div>
       </div>
       {!doses.data ? (
         <TimeQueryState query={doses} />

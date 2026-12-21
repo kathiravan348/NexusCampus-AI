@@ -4792,6 +4792,10 @@
     "valid": true
   },
   {
+    "text": "Choose a day from today, not after the current end",
+    "valid": true
+  },
+  {
     "text": "Choose a due date from today up to 120 days ahead.",
     "valid": true
   },
@@ -8104,7 +8108,15 @@
     "valid": true
   },
   {
+    "text": "End medication order",
+    "valid": true
+  },
+  {
     "text": "End membership",
+    "valid": true
+  },
+  {
+    "text": "End order",
     "valid": true
   },
   {
@@ -11645,6 +11657,10 @@
   },
   {
     "text": "Last checked {date}",
+    "valid": true
+  },
+  {
+    "text": "Last day",
     "valid": true
   },
   {
@@ -15809,6 +15825,10 @@
   },
   {
     "text": "Order cancelled",
+    "valid": true
+  },
+  {
+    "text": "Order ended",
     "valid": true
   },
   {
@@ -28392,6 +28412,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम दिन",
+    "valid": true
+  },
+  {
     "text": "अंतिम पृष्ठ",
     "valid": true
   },
@@ -30432,6 +30456,10 @@
     "valid": true
   },
   {
+    "text": "आज से कोई दिन चुनें, वर्तमान अंत के बाद नहीं",
+    "valid": true
+  },
+  {
     "text": "आत्म-हानि",
     "valid": true
   },
@@ -30453,6 +30481,14 @@
   },
   {
     "text": "आदेश रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "आदेश समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "आदेश समाप्त हुआ",
     "valid": true
   },
   {
@@ -38045,6 +38081,10 @@
   },
   {
     "text": "दवा",
+    "valid": true
+  },
+  {
+    "text": "दवा आदेश समाप्त करें",
     "valid": true
   },
   {
@@ -52836,6 +52876,10 @@
     "valid": true
   },
   {
+    "text": "ஆணை முடிந்தது",
+    "valid": true
+  },
+  {
     "text": "ஆணை வரிகள்",
     "valid": true
   },
@@ -52849,6 +52893,10 @@
   },
   {
     "text": "ஆணையிடப்பட்டது: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "ஆணையை முடி",
     "valid": true
   },
   {
@@ -55397,6 +55445,10 @@
   },
   {
     "text": "இன்று முதல் 120 நாட்களுக்குள் ஒரு தேதியைத் தேர்வுசெய்க.",
+    "valid": true
+  },
+  {
+    "text": "இன்று முதல் ஒரு நாளைத் தேர்வுசெய்க, தற்போதைய முடிவுக்குப் பின் அல்ல",
     "valid": true
   },
   {
@@ -58273,6 +58325,10 @@
   },
   {
     "text": "கடைசி ஒத்திசைவு",
+    "valid": true
+  },
+  {
+    "text": "கடைசி நாள்",
     "valid": true
   },
   {
@@ -69813,6 +69869,10 @@
   },
   {
     "text": "மருந்து",
+    "valid": true
+  },
+  {
+    "text": "மருந்து ஆணையை முடி",
     "valid": true
   },
   {

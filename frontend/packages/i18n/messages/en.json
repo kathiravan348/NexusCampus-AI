@@ -27319,6 +27319,30 @@
     "message": "This file can't be opened",
     "description": "Notice shown when a health file link cannot be opened (HTTP 403 or 404)"
   },
+  "m61.medication.end.open": {
+    "message": "End order",
+    "description": "Button that opens the modal to end an active medication order"
+  },
+  "m61.medication.end.title": {
+    "message": "End medication order",
+    "description": "Title of the modal for ending an active medication order"
+  },
+  "m61.medication.end.date": {
+    "message": "Last day",
+    "description": "Label for the last-day date input when ending a medication order"
+  },
+  "m61.medication.end.dateInvalid": {
+    "message": "Choose a day from today, not after the current end",
+    "description": "Validation error when the chosen last day for a medication order is before today, before the start date, or after the current end date"
+  },
+  "m61.medication.end.submit": {
+    "message": "End order",
+    "description": "Submit button inside the end medication order modal"
+  },
+  "m61.medication.end.done": {
+    "message": "Order ended",
+    "description": "Status notice shown after a medication order is ended"
+  },
   "m62.nav.title": {
     "message": "Wellbeing & safeguarding",
     "description": "M62 navigation title"
