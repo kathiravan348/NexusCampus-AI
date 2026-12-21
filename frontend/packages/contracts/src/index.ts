@@ -103,3 +103,4 @@ export * as Trust from "./trust";
 export * from "./integrations";
 export * from "./extensions";
 export * as Website from "./website";
+export * from "./edge";
