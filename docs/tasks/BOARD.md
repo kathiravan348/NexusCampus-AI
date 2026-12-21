@@ -5,7 +5,7 @@
 
 **Planning lock:** —
 **Next builder:** by lane (D200, D201): lane B → Codex, lane C screens → Gemini; a builder with no startable task in its lane takes the next startable task of any lane (D201). Models fixed: Codex gpt-6.2-sol medium, Gemini gemini-helium-medium (D210). Claude plans, reviews and merges
-**Current stage:** none — Stage 6 released (D215); Stage 7 opens when the Owner says so
+**Current stage:** Stage 7 — Enterprise & ecosystem, design (D216): [`stage-7/BOARD.md`](stage-7/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
 | 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–655 | **done** — released 2026-12-21 (D215) |
-| 7 | Enterprise & ecosystem | — | — | later |
+| 7 | Enterprise & ecosystem | [`stage-7/BOARD.md`](stage-7/BOARD.md) | NEX-656–684 | **current** — design (D216); module order waits for the Owner's OK |
 
 ## Rules
 - The planner opens the next stage's folder (`stage-N/BOARD.md` + task files) at the current stage's freeze, and
