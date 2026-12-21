@@ -90,7 +90,7 @@
 | NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) — **SP** | D | done | Codex | 712 (migration) |
 | NEX-738 | Build (M62): PIA file upload (D126 flow, replaces the opaque id of D203) — split from NEX-715 (D220) — **SP** | D | done | Codex | 715 (migration) |
 | NEX-716 | Screens (M62): escalate action on an incident — split (D225) | C | done | Gemini | 715 |
-| NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | in-progress | Gemini | 738, 716 |
+| NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | ready-for-review | Gemini | 738, 716 |
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
 | NEX-718 | Screens (M61): order write hooks and the "End order" action — split (D222) | C | done | Gemini | 717 |
 | NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | done | Gemini | 718 |

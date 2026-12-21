@@ -107,15 +107,16 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
       expect(
         await within(dialog).findByText("Upload the privacy impact assessment", {}, T),
       ).toBeVisible();
-      expect(countRequests(fetchSpy, "POST", (u) => u.includes("/wellbeing-files"))).toHaveLength(0);
-      expect(countRequests(fetchSpy, "PUT", (u) => u.includes("/risk-signal-setting"))).toHaveLength(
+      expect(countRequests(fetchSpy, "POST", (u) => u.includes("/wellbeing-files"))).toHaveLength(
         0,
       );
+      expect(
+        countRequests(fetchSpy, "PUT", (u) => u.includes("/risk-signal-setting")),
+      ).toHaveLength(0);
 
       // Wrong type (.txt) and 11 MB PDF → field errors, uploads nothing.
-      const fileInput = within(dialog).getByLabelText<HTMLInputElement>(
-        /Privacy impact assessment/,
-      );
+      const fileInput =
+        within(dialog).getByLabelText<HTMLInputElement>(/Privacy impact assessment/);
       fireEvent.change(fileInput, {
         target: { files: [new File(["nope"], "pia.txt", { type: "text/plain" })] },
       });
@@ -127,7 +128,9 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
         target: { files: [oversizedPdf("pia-huge.pdf")] },
       });
       expect(await within(dialog).findByText("File must be 10 MB or smaller", {}, T)).toBeVisible();
-      expect(countRequests(fetchSpy, "POST", (u) => u.includes("/wellbeing-files"))).toHaveLength(0);
+      expect(countRequests(fetchSpy, "POST", (u) => u.includes("/wellbeing-files"))).toHaveLength(
+        0,
+      );
 
       // Valid PDF → upload, complete, switch on with returned file id.
       fetchSpy.mockClear();
@@ -141,7 +144,9 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
       expect(await screen.findByText("Risk signals are on", {}, T)).toBeVisible();
       expect(await screen.findByText("PIA on file", {}, T)).toBeVisible();
 
-      const uploads = countRequests(fetchSpy, "POST", (u) => u.endsWith("/wellbeing-files/uploads"));
+      const uploads = countRequests(fetchSpy, "POST", (u) =>
+        u.endsWith("/wellbeing-files/uploads"),
+      );
       const completes = countRequests(fetchSpy, "POST", (u) =>
         /\/wellbeing-files\/[^/]+\/complete$/.test(u),
       );
@@ -150,7 +155,8 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
       expect(completes).toHaveLength(1);
       expect(puts).toHaveLength(1);
 
-      const completeUrl = completes[0]![0] instanceof Request ? completes[0]![0].url : String(completes[0]![0]);
+      const completeUrl =
+        completes[0]![0] instanceof Request ? completes[0]![0].url : String(completes[0]![0]);
       const completedId = completeUrl.split("/wellbeing-files/")[1]!.replace("/complete", "");
       const putReq = puts[0]![0];
       const putBody = JSON.parse(
@@ -165,9 +171,7 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
       expect(openSpy.mock.calls[0]![1]).toBe("_blank");
       expect(openSpy.mock.calls[0]![2]).toBe("noopener,noreferrer");
       expect(
-        countRequests(fetchSpy, "GET", (u) =>
-          u.endsWith(`/wellbeing-files/${completedId}/file`),
-        ),
+        countRequests(fetchSpy, "GET", (u) => u.endsWith(`/wellbeing-files/${completedId}/file`)),
       ).toHaveLength(1);
     } finally {
       openSpy.mockRestore();
@@ -188,9 +192,8 @@ describe("M62 PIA file upload on the risk-signal switch (D225)", () => {
       fireEvent.mouseDown(await screen.findByRole("tab", { name: "Risk signals" }, T));
       fireEvent.click(await screen.findByRole("button", { name: "Switch on" }, T));
       const dialog = await screen.findByRole("dialog", { name: "Switch on AI risk signals" }, T);
-      const fileInput = within(dialog).getByLabelText<HTMLInputElement>(
-        /Privacy impact assessment/,
-      );
+      const fileInput =
+        within(dialog).getByLabelText<HTMLInputElement>(/Privacy impact assessment/);
       expect(fileInput).not.toBeDisabled();
 
       setOnline(onlineSpy, false);
