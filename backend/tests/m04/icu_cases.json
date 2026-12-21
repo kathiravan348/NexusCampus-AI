@@ -18980,6 +18980,10 @@
     "valid": true
   },
   {
+    "text": "Return was due {time}",
+    "valid": true
+  },
+  {
     "text": "Return week",
     "valid": true
   },
@@ -18997,6 +19001,10 @@
   },
   {
     "text": "Returned {date}",
+    "valid": true
+  },
+  {
+    "text": "Returned {time}",
     "valid": true
   },
   {
@@ -20757,6 +20765,10 @@
   },
   {
     "text": "Show offers",
+    "valid": true
+  },
+  {
+    "text": "Show overdue",
     "valid": true
   },
   {
@@ -38388,6 +38400,10 @@
     "valid": true
   },
   {
+    "text": "देरी वाले दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "देरी से",
     "valid": true
   },
@@ -42632,6 +42648,10 @@
     "valid": true
   },
   {
+    "text": "बाहर गए: {time}",
+    "valid": true
+  },
+  {
     "text": "बाहर स्थानांतरण",
     "valid": true
   },
@@ -45992,6 +46012,10 @@
     "valid": true
   },
   {
+    "text": "लौटे: {time}",
+    "valid": true
+  },
+  {
     "text": "ल्यूपिन",
     "valid": true
   },
@@ -46165,6 +46189,10 @@
   },
   {
     "text": "वापसी का समय जाने के समय के बाद होना चाहिए (अधिकतम 30 दिन)",
+    "valid": true
+  },
+  {
+    "text": "वापसी का समय था: {time}",
     "valid": true
   },
   {
@@ -63104,6 +63132,10 @@
     "valid": true
   },
   {
+    "text": "தாமதமானவற்றைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "தாமதம்",
     "valid": true
   },
@@ -63476,6 +63508,10 @@
     "valid": true
   },
   {
+    "text": "திரும்ப வேண்டிய நேரம்: {time}",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெற இயலாதது",
     "valid": true
   },
@@ -63537,6 +63573,10 @@
   },
   {
     "text": "திரும்பினார்",
+    "valid": true
+  },
+  {
+    "text": "திரும்பியது: {time}",
     "valid": true
   },
   {
@@ -74153,6 +74193,10 @@
   },
   {
     "text": "வெளியேறினார்",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறியது: {time}",
     "valid": true
   },
   {

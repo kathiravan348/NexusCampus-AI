@@ -23851,6 +23851,22 @@
     "message": "Suggestion rejected",
     "description": "Confirmation notice after rejecting an AI room allocation suggestion."
   },
+  "m53.outPass.leftAt": {
+    "message": "Left {time}",
+    "description": "Actual gate departure time on an out-pass card."
+  },
+  "m53.outPass.returnedAt": {
+    "message": "Returned {time}",
+    "description": "Actual gate return time on an out-pass card."
+  },
+  "m53.outPass.overdueSince": {
+    "message": "Return was due {time}",
+    "description": "Scheduled return time on an overdue out-pass card."
+  },
+  "m53.filter.showOverdue": {
+    "message": "Show overdue",
+    "description": "Toggle the hostel out-pass list between overdue passes and all statuses."
+  },
   "m54.permission.menuRead": {
     "message": "View menu",
     "description": "Permission description: View canteen menus, allergens and meal plans."
