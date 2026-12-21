@@ -33,7 +33,16 @@ from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
 FIXTURES_VERSION = 23
-RESET_SQL = {**STAGE5_RESET_SQL, **STAGE6_RESET_SQL, **STAGE6B_RESET_SQL}
+RESET_SQL = {
+    **STAGE5_RESET_SQL,
+    **STAGE6_RESET_SQL,
+    **STAGE6B_RESET_SQL,
+    "pickup_checks": (
+        "ALTER TABLE pickup_checks DISABLE TRIGGER pickup_checks_append_only",
+        "DELETE FROM pickup_checks WHERE tenant_id = :t",
+        "ALTER TABLE pickup_checks ENABLE TRIGGER pickup_checks_append_only",
+    ),
+}
 #: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
     *STAGE6B_TABLES_CHILD_FIRST,

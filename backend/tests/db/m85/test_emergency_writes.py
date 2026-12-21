@@ -34,6 +34,10 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
         201,
     ).json()
     event_id = event["id"]
+    with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
+        conn.execute(text("SET LOCAL ROLE nexus_app"))
+        conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
+        conn.execute(text("UPDATE emergency_events SET title = title WHERE id = :id"), {"id": event_id})
     body = {
         "eventId": event_id,
         "personKind": "learner",
@@ -129,8 +133,13 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
         )
         created = _post(client, "reunifications", release, 201, key=None).json()
         assert _post(client, "reunifications", release, 200, key=None).json() == created
-        _post(client, "muster-entries", body, 201, key=None)
-        _post(client, "muster-entries", body, 200, key=None)
+        _post(client, "reunifications", {**release, "deviceId": "tablet-2"}, 409, key=None)
+        assert _post(client, "reunifications", release, 200, key=None).json() == created
+        body["deviceId"] = "tablet-1"
+        mark = _post(client, "muster-entries", body, 201, key=None).json()
+        _post(client, "muster-entries", {**body, "deviceId": "tablet-2"}, 409, key=None)
+        _post(client, "muster-entries", {**body, "deviceId": None}, 409, key=None)
+        assert _post(client, "muster-entries", body, 200, key=None).json() == mark
         _post(client, "reunifications", {**release, "clientId": str(uuid4())}, 409, key=None)
         _post(
             client,
@@ -218,6 +227,10 @@ def test_draft_broadcast_and_permission_guards(
     assert _post(client, "emergency-events", payload, 201, key=key).json() == event
     _post(client, "emergency-events", payload, 409)
     event_id = event["id"]
+    with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
+        conn.execute(text("SET LOCAL ROLE nexus_app"))
+        conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
+        conn.execute(text("UPDATE emergency_events SET title = title WHERE id = :id"), {"id": event_id})
     with engine.begin() as conn:
         conn.execute(
             text("""

@@ -449,8 +449,10 @@ def m37(test_db: DbUrls, client: TestClient, monkeypatch: pytest.MonkeyPatch) ->
         yield engine
     finally:
         with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE pickup_checks DISABLE TRIGGER pickup_checks_append_only"))
             for table in TABLES:
                 conn.execute(text(f"DELETE FROM {table} WHERE tenant_id LIKE 'ten-%'"))  # noqa: S608
+            conn.execute(text("ALTER TABLE pickup_checks ENABLE TRIGGER pickup_checks_append_only"))
             for table, col, pat in (
                 ("learners", "id", "m37-%"),
                 ("class_groups", "id", "m37-%"),
@@ -552,6 +554,7 @@ def test_destroyed_key_blocks_sealed_reads(client: TestClient, kc: FakeKeycloak)
 def test_seal_migration_refuses_existing_plaintext(m37: Engine) -> None:
     migration = import_module("migrations.versions.0066_seal_early_years")
     with m37.connect() as conn, conn.begin() as txn, Operations.context(MigrationContext.configure(conn)):
+        import_module("migrations.versions.0119_stage6_safety_hardening").downgrade()
         migration.downgrade()
         for table, column, row_id in (
             ("diary_entries", "note", D2),
@@ -783,9 +786,6 @@ def test_db_checks_grants_and_isolation(m37: Engine, test_db: DbUrls) -> None:
         "UPDATE milestone_progress SET achieved_on = NULL WHERE id = 'm37-mp-1'",
         "UPDATE milestone_progress SET outcome_id = 'm37-out-rv' WHERE id = 'm37-mp-1'",  # another tenant's outcome
         "UPDATE milestone_progress SET learner_id = 'm37-l-rohan', outcome_id = 'm37-out-1' WHERE id = 'm37-mp-2'",
-        "UPDATE pickup_checks SET collector_ref_id = NULL WHERE id = 'm37-p1'",  # a guardian without a reference
-        "UPDATE pickup_checks SET refused_reason = NULL WHERE id = 'm37-p2'",
-        "UPDATE pickup_checks SET refused_reason = 'Plain fixture' WHERE id = 'm37-p2'",
         "UPDATE ratio_snapshots SET within_ratio = true WHERE id = 'm37-r2'",
         "UPDATE ratio_snapshots SET max_children_per_staff = 31 WHERE id = 'm37-r1'",
         "UPDATE day_summaries SET text = 'Plain fixture' WHERE id = 'm37-s1'",
@@ -794,6 +794,26 @@ def test_db_checks_grants_and_isolation(m37: Engine, test_db: DbUrls) -> None:
         "UPDATE day_summaries SET sources = '[]' WHERE id = 'm37-s1'",
     ):
         with pytest.raises(IntegrityError), m37.begin() as conn:
+            conn.execute(text(sql))
+
+    # Exercise the underlying constraints independently of the new append-only trigger.
+    with m37.connect() as conn, conn.begin() as txn:
+        conn.execute(text("ALTER TABLE pickup_checks DISABLE TRIGGER pickup_checks_append_only"))
+        for sql in (
+            "UPDATE pickup_checks SET collector_ref_id = NULL WHERE id = 'm37-p1'",
+            "UPDATE pickup_checks SET refused_reason = NULL WHERE id = 'm37-p2'",
+            "UPDATE pickup_checks SET refused_reason = 'Plain fixture' WHERE id = 'm37-p2'",
+        ):
+            with pytest.raises(IntegrityError), conn.begin_nested():
+                conn.execute(text(sql))
+        txn.rollback()
+
+    for sql in (
+        "UPDATE pickup_checks SET id = id WHERE id = 'm37-p1'",
+        "DELETE FROM pickup_checks WHERE id = 'm37-p1'",
+        "TRUNCATE pickup_checks",
+    ):
+        with pytest.raises(DBAPIError, match="append-only"), m37.begin() as conn:
             conn.execute(text(sql))
 
     app = create_engine(test_db.app_url)
