@@ -22,9 +22,9 @@ Test paths below are relative to `backend/tests/`. Static evidence is recorded h
 
 | Rule | Database / service evidence | Automated gate | Result |
 |---|---|---|---|
-| Append-only gate log, pickups, muster, reunification | `0100` and `0101` reject UPDATE, DELETE, TRUNCATE on gate log, broadcasts, muster, reunifications and crisis log. Pickup verification reuses M37 pickup_checks: migration 0050 grants SELECT only, and 0066 seals refused_reason. It lacks the Stage 6 all-role append-only trigger; no new pickup table is created here. | `db/m60/test_visitors.py::test_db_append_only_no_delete_rls_and_checks`, `db/m85/test_emergency.py::test_tenant_isolation_and_database_permissions`, `db/m85/test_emergency_writes.py::test_emergency_and_guardian_release`, `db/m37/test_early_years.py::test_db_checks_grants_and_isolation` | Finding: inherited pickup_checks is app-read-only but lacks the all-role append-only trigger |
+| Append-only gate log, pickups, muster, reunification | `0100` and `0101` reject UPDATE, DELETE, TRUNCATE on gate log, broadcasts, muster, reunifications and crisis log. Pickup verification reuses M37 pickup_checks: migration 0050 grants SELECT only, and 0066 seals refused_reason. Migration 0119 adds row and truncate triggers to enforce append-only pickup checks. | `db/m60/test_visitors.py::test_db_append_only_no_delete_rls_and_checks`, `db/m85/test_emergency.py::test_tenant_isolation_and_database_permissions`, `db/m85/test_emergency_writes.py::test_emergency_and_guardian_release`, `db/m37/test_early_years.py::test_db_checks_grants_and_isolation` | Hardened in NEX-654 (0119) |
 | Append-only boarding, roll calls, ledger, points, match contributions, safeguarding chronology | `0103`, `0104`, `0107`–`0111` triggers reject UPDATE/DELETE/TRUNCATE on relevant tables; `0116` retains triggers. | `db/m52/test_transport.py::test_database_privileges`, `db/m53/test_hostel.py::test_privileges`, `db/m56/test_wallet.py::test_database_grants`, `db/m64/test_activities.py::test_grants`, `db/m65/test_sports.py::test_privileges`, `db/m66/test_trips.py::test_grants`, `db/m62/test_wellbeing.py::test_privileges` | Static pass |
-| L3 M60/M85/M52/M54/M56 | Migrations constrain tenant + client UUID; device recorded separately. M52 boarding, M54 till and M56 taps check device mismatch. M60 record_gate_entry and M85 _saved compare the recording staff id without comparing device id. M60 allows an omitted device id; M85 allows null. Same-staff replay across devices can return the prior row. | `db/m60/test_visitor_writes.py::test_gate_log_l3_replay_and_correction`, `db/m85/test_emergency_writes.py::test_emergency_and_guardian_release`, `db/m52/test_transport_trips.py::test_trips`, `db/m54/test_canteen_till.py::test_cash_and_replay`, `db/m56/test_wallet_writes.py::test_card_and_tap` | Finding: device replay mismatch / nullable device ids |
+| L3 M60/M85/M52/M54/M56 | Migrations constrain tenant + client UUID; device recorded separately. M52 boarding, M54 till and M56 taps check device mismatch. NEX-654 checks both staff and device ids in M60 record_gate_entry and M85 _saved. Null matches null. | `db/m60/test_visitor_writes.py::test_gate_log_l3_replay_and_correction`, `db/m85/test_emergency_writes.py::test_emergency_and_guardian_release`, `db/m52/test_transport_trips.py::test_trips`, `db/m54/test_canteen_till.py::test_cash_and_replay`, `db/m56/test_wallet_writes.py::test_card_and_tap` | Hardened in NEX-654 |
 | M61/M62 sealed text and audited restricted reads; AI blocked | `0102`, `0103` ciphertext constraints; registry and seed assertions. | `db/m61/test_health.py::test_reads`, `db/m62/test_wellbeing.py::test_read_guards`, `security/test_no_access.py::test_V2_vault_and_health_modules_are_blocked_from_ai` | Review remaining plaintext below |
 | Minor-unit money, currency, calculated wallet balance | `0104` ledger posting trigger, reversal fields; `0105`, `0106` integer money, currency. | `db/m56/test_wallet.py::test_posting_constraints`, `test_posting_order`, `db/m54/test_canteen.py::test_sale_checks`, `db/m54/test_canteen_till.py::test_wallet_and_allergy` | Static pass |
 | M52 vehicle location only | `0107` vehicle_positions references trip and vehicle; boarding events reference learner but contain no coordinates. | `db/m52/test_transport.py::test_guardian_scope`, `test_database_checks` | Static pass |
@@ -192,7 +192,55 @@ V-4: `test_stage6_route_permissions.py` exercised one successful write in each o
 
 ## Database grants
 
-The 118 Stage 6 tables have whole-table SELECT grants under forced RLS. The permission catalogue migration (0099) and the roll-call correction (0116) add no Stage 6 table grants. Across the module migrations, writes use whole-table INSERT on service-created records. Only visitor_passes (0100) and emergency_events (0101) have whole-table UPDATE; all other UPDATE grants name columns explicitly. DELETE is granted for transport_route_stops (0107), hostel_block_wardens (0108), club_leaders (0109), sport_team_coaches and sport_team_squad (0110), and trip_staff and trip_learners (0111). The append-only records have no ordinary DELETE grants. Proposed task: narrow the two whole-table UPDATE grants and review the whole-table INSERT grants with the prior-stage grant review.
+The 118 Stage 6 tables have whole-table SELECT grants under forced RLS. The permission catalogue migration (0099) and the roll-call correction (0116) add no Stage 6 table grants. Across the module migrations, writes use whole-table INSERT on service-created records. Migration 0119 narrows UPDATE on visitor_passes and emergency_events to the columns used in their write handlers. All Stage 6 UPDATE grants name columns explicitly. DELETE is granted for transport_route_stops (0107), hostel_block_wardens (0108), club_leaders (0109), sport_team_coaches and sport_team_squad (0110), and trip_staff and trip_learners (0111). The append-only records have no ordinary DELETE grants. Whole-table INSERT grants remain for the prior-stage grant review.
+
+### Whole-table UPDATE grants in migrations 0001–0098
+
+One line per source grant, with loop targets expanded. This inventory includes historical grants and downgrade statements.
+
+- `0002_audit_outbox.py:99` — `audit_chain_heads`
+- `0002_audit_outbox.py:100` — `domain_events_outbox`
+- `0003_identity.py:131` — `sessions`
+- `0004_rbac_entitlements.py:135` — `entitlements`
+- `0006_sso_scim.py:59` — `sso_providers, scim_tokens`
+- `0007_vault_keys.py:47` — `vault_keys`
+- `0010_themes_fonts.py:59` — `themes`
+- `0017_install_status.py:44` — `install_status`
+- `0018_install_jobs.py:57` — `install_backups, install_diagnostics`
+- `0021_broker_reports.py:35` — `broker_reports`
+- `0022_tenant_freeze.py:31` — `tenants` (downgrade)
+- `0046_test_attempt_writes.py:37` — `test_attempts, test_responses`
+- `0048_tutor.py:222` — `tutor_settings`
+- `0052_early_warning.py:279` — `interventions`
+- `0053_media_portfolios.py:227` — `learner_media_consents`
+- `0054_library.py:268` — `loans, holds, library_copies`
+- `0073_staff_records.py:187` — `positions, staff_employments, onboarding_tasks`
+- `0074_recruitment.py:251` — `job_posts, applicants, cv_screening_suggestions, interviews, offers`
+- `0076_payroll.py:198` — `salary_structures, pay_runs, payslips`
+- `0077_payroll_outputs.py:215` — `statutory_filings, bank_payment_files, payroll_anomaly_flags`
+- `0080_inventory.py:253` — `stock_levels`
+- `0080_inventory.py:254` — `assets`
+- `0081_inventory_audits.py:291` — `stock_counts`
+- `0081_inventory_audits.py:293` — `stock_reorder_suggestions`
+- `0082_procurement.py:285` — `purchase_requisitions`
+- `0082_procurement.py:287` — `procurement_quote_comparisons`
+- `0083_procurement_orders.py:293` — `purchase_orders, vendor_invoices`
+- `0084_facilities.py:282` — `facility_bookings, maintenance_tickets`
+- `0084_facilities.py:283` — `maintenance_ai_triages`
+- `0086_practical_signoff.py:124` — `practical_log_entries`
+- `0087_service_desk.py:285` — `service_requests`
+- `0087_service_desk.py:287` — `service_desk_ai_suggestions`
+- `0088_aid.py:241` — `aid_applications`
+- `0089_aid_awards.py:235` — `aid_eligibility_matches`
+- `0090_statutory_returns.py:220` — `statutory_return_runs`
+- `0092_governance.py:302` — `governance_meetings`
+- `0092_governance.py:304` — `governance_minutes`
+- `0092_governance.py:305` — `governance_minutes_ai_summaries`
+- `0093_policies.py:189` — `policy_versions`
+- `0094_research.py:205` — `research_projects, research_grants`
+- `0095_research_outputs.py:189` — `research_ethics_approvals`
+- `0096_accreditation.py:261` — `accreditation_evidence_links`
+- `0096_accreditation.py:262` — `accreditation_self_study_reports`
 
 ## AI outputs (D192 rule 7, A-3…A-5)
 

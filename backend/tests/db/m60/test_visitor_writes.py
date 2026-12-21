@@ -6,9 +6,11 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from httpx2 import Response
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import ProgrammingError
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
@@ -128,6 +130,11 @@ def test_visitor_pass_create_replay_and_transitions(
 
     assert client.get(f"{API}visitor-passes/{denied_pass}").json()["deniedReason"] == denied_text
 
+    with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
+        conn.execute(text("SET LOCAL ROLE nexus_app"))
+        conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
+        conn.execute(text("UPDATE visitor_passes SET visitor_name = visitor_name WHERE id = :id"), {"id": pass_id})
+
 
 def test_gate_log_l3_replay_and_correction(client: TestClient, kc: FakeKeycloak, visitors_db: dict[str, Any]) -> None:
     ids_a = visitors_db["ids_a"]
@@ -160,7 +167,14 @@ def test_gate_log_l3_replay_and_correction(client: TestClient, kc: FakeKeycloak,
 
         # Same recorder retries same clientId -> 200 stored entry
         replayed = _post(client, "gate-log", body, 200, key=None).json()
-        assert replayed["id"] == created["id"]
+        assert replayed == created
+        _post(client, "gate-log", {**body, "deviceId": "tablet-2"}, 409, key=None)
+        _post(client, "gate-log", {**body, "deviceId": None}, 409, key=None)
+        assert _post(client, "gate-log", body, 200, key=None).json() == created
+        no_device = {**body, "clientId": str(uuid4()), "deviceId": None}
+        saved = _post(client, "gate-log", no_device, 201, key=None).json()
+        assert _post(client, "gate-log", no_device, 200, key=None).json() == saved
+        _post(client, "gate-log", {**no_device, "deviceId": "tablet-1"}, 409, key=None)
 
         # Future > 5 min -> 422
         future = (datetime.now(UTC) + timedelta(minutes=10)).isoformat().replace("+00:00", "Z")

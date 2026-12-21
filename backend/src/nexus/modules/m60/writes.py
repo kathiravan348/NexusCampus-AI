@@ -239,7 +239,7 @@ async def record_gate_entry(writer: Writer, data: GateLogEntryIn) -> tuple[GateL
     ctx = writer.auth.ctx
     existing = await ctx.db.scalar(select(GateLogEntry).where(GateLogEntry.client_id == data.client_id))
     if existing is not None:
-        if existing.recorded_by_staff_profile_id != writer.staff_id:
+        if existing.recorded_by_staff_profile_id != writer.staff_id or existing.device_id != data.device_id:
             raise conflict()
         return existing, False
 
@@ -288,7 +288,7 @@ async def record_gate_entry(writer: Writer, data: GateLogEntryIn) -> tuple[GateL
         if cname == "uq_gate_log_entries_tenant_client_id":
             stored = await ctx.db.scalar(select(GateLogEntry).where(GateLogEntry.client_id == data.client_id))
             if stored is not None:
-                if stored.recorded_by_staff_profile_id != writer.staff_id:
+                if stored.recorded_by_staff_profile_id != writer.staff_id or stored.device_id != data.device_id:
                     raise conflict() from None
                 return stored, False
         if cname == "uq_gate_log_entries_tenant_corrects":

@@ -178,13 +178,17 @@ async def decide(writer: Writer, row: EmergencyAiDraft, data: DecisionIn) -> Non
     await writer.audit("emergencyAiDraft", "decided", row.id, "decision", "decidedAt")
 
 
-async def _saved[Row: (MusterEntry, Reunification)](writer: Writer, model: type[Row], client_id: UUID) -> Row | None:
+async def _saved[Row: (MusterEntry, Reunification)](
+    writer: Writer, model: type[Row], client_id: UUID, device_id: str | None
+) -> Row | None:
     ctx = writer.auth.ctx
     # Serialize retries even when a device repeats the client id with a different event.
     scope = f"m85:{ctx.tenant.tenant_id}:{model.__tablename__}:{client_id}"
     await ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
     existing = await ctx.db.scalar(select(model).where(model.client_id == client_id))
-    if existing is not None and existing.recorded_by_staff_profile_id != writer.staff_id:
+    if existing is not None and (
+        existing.recorded_by_staff_profile_id != writer.staff_id or existing.device_id != device_id
+    ):
         raise conflict()
     return existing
 
@@ -198,7 +202,7 @@ async def _insert[Row: (MusterEntry, Reunification)](writer: Writer, model: type
     except IntegrityError as exc:
         constraint = _constraint_name(exc)
         if constraint == f"uq_{model.__tablename__}_tenant_client_id":
-            stored = await _saved(writer, model, row.client_id)
+            stored = await _saved(writer, model, row.client_id, row.device_id)
             if stored is not None:
                 return stored, False
         if constraint == "uq_reunifications_tenant_event_learner":
@@ -215,12 +219,12 @@ async def _roll_event(writer: Writer, event_id: str) -> EmergencyEvent:
 
 
 async def muster(writer: Writer, data: MusterIn) -> tuple[MusterEntry, bool]:
-    existing = await _saved(writer, MusterEntry, data.client_id)
+    existing = await _saved(writer, MusterEntry, data.client_id, data.device_id)
     if existing is not None:
         return existing, False
     ctx = writer.auth.ctx
     event = await _roll_event(writer, data.event_id)
-    existing = await _saved(writer, MusterEntry, data.client_id)
+    existing = await _saved(writer, MusterEntry, data.client_id, data.device_id)
     if existing is not None:
         return existing, False
     if (
@@ -298,12 +302,12 @@ async def _check_collector(writer: Writer, data: ReunificationIn, person_id: str
 
 
 async def reunify(writer: Writer, data: ReunificationIn) -> tuple[Reunification, bool]:
-    existing = await _saved(writer, Reunification, data.client_id)
+    existing = await _saved(writer, Reunification, data.client_id, data.device_id)
     if existing is not None:
         return existing, False
     ctx = writer.auth.ctx
     event = await _roll_event(writer, data.event_id)
-    existing = await _saved(writer, Reunification, data.client_id)
+    existing = await _saved(writer, Reunification, data.client_id, data.device_id)
     if existing is not None:
         return existing, False
     person = await ctx.db.scalar(select(Learner.person_id).where(Learner.id == data.learner_id))

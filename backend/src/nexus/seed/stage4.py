@@ -292,7 +292,14 @@ def seed_stage4(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> 
                 if name in columns
             }
             keys = _COMPOSITE_KEYS.get(table, _POSITION_KEYS.get(table))
-            if keys is not None:
+            if table == "pickup_checks":
+                names = ", ".join(f'"{name}"' for name in record)
+                binds = ", ".join(f":{name}" for name in record)
+                conn.execute(
+                    text(f"INSERT INTO pickup_checks ({names}) VALUES ({binds}) ON CONFLICT (id) DO NOTHING"),  # noqa: S608
+                    record,
+                )
+            elif keys is not None:
                 _upsert_composite(conn, table, keys, record)
             else:
                 _upsert(conn, table, columns, record)
