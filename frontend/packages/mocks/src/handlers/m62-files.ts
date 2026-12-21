@@ -205,6 +205,60 @@ function link(request: Request, id: string) {
   });
 }
 
+function findBytes(haystack: Uint8Array, needle: Uint8Array, from: number): number {
+  outer: for (let i = from; i <= haystack.byteLength - needle.byteLength; i += 1) {
+    for (let j = 0; j < needle.byteLength; j += 1) {
+      if (haystack[i + j] !== needle[j]) continue outer;
+    }
+    return i;
+  }
+  return -1;
+}
+
+type StoredObject = { bytes: Uint8Array; contentType: string };
+
+/** Parses RFC 7578 multipart/form-data bytes directly (avoids jsdom/undici `request.formData()` mismatch). */
+async function parseMultipart(
+  request: Request,
+): Promise<{ fields: Map<string, string>; file: StoredObject | null } | null> {
+  const match = /boundary=(?:"([^"]+)"|([^\s;]+))/i.exec(request.headers.get("content-type") ?? "");
+  const boundary = match?.[1] ?? match?.[2];
+  if (!boundary) return null;
+  const raw = new Uint8Array(await request.arrayBuffer());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const delim = enc.encode(`--${boundary}`);
+  const sep = enc.encode("\r\n\r\n");
+  const fields = new Map<string, string>();
+  let file: StoredObject | null = null;
+  let pos = findBytes(raw, delim, 0);
+  while (pos >= 0) {
+    pos += delim.byteLength;
+    if (raw[pos] === 0x2d && raw[pos + 1] === 0x2d) break;
+    if (raw[pos] === 0x0d && raw[pos + 1] === 0x0a) pos += 2;
+    const headerEnd = findBytes(raw, sep, pos);
+    if (headerEnd < 0) break;
+    const headersText = dec.decode(raw.subarray(pos, headerEnd));
+    const bodyStart = headerEnd + sep.byteLength;
+    const nextDelim = findBytes(raw, delim, bodyStart);
+    if (nextDelim < 0) break;
+    const bodyEnd =
+      nextDelim >= 2 && raw[nextDelim - 2] === 0x0d && raw[nextDelim - 1] === 0x0a
+        ? nextDelim - 2
+        : nextDelim;
+    const name = /name="([^"]+)"/i.exec(headersText)?.[1];
+    const partBytes = raw.slice(bodyStart, bodyEnd);
+    if (name === "file") {
+      const typeMatch = /^content-type:\s*([^\r\n;]+)/im.exec(headersText);
+      file = { bytes: partBytes, contentType: typeMatch?.[1]?.trim() ?? "" };
+    } else if (name) {
+      fields.set(name, dec.decode(partBytes));
+    }
+    pos = nextDelim;
+  }
+  return { fields, file };
+}
+
 export const m62FileHandlers = [
   http.post(`*${API_BASE}/wellbeing-files/uploads`, ({ request }) => initiate(request)),
   http.post(`*${API_BASE}/wellbeing-files/:id/complete`, ({ request, params }) =>
@@ -214,19 +268,20 @@ export const m62FileHandlers = [
     link(request, String(params["id"])),
   ),
   http.post(`${STORAGE}/upload`, async ({ request }) => {
-    const form = await request.formData();
-    const pending = state().pending.get(String(form.get("key")));
-    const file = form.get("file");
+    const parsed = await parseMultipart(request);
+    if (!parsed) return new HttpResponse(null, { status: 400 });
+    const pending = state().pending.get(parsed.fields.get("key") ?? "");
+    const file = parsed.file;
     if (
       !pending ||
-      pending.token !== form.get("token") ||
+      pending.token !== parsed.fields.get("token") ||
       Date.parse(pending.expiresAt) < Date.now()
     )
       return new HttpResponse(null, { status: 403 });
-    if (!(file instanceof Blob) || file.size > 10 * 1024 * 1024)
+    if (!file || file.bytes.byteLength > 10 * 1024 * 1024)
       return new HttpResponse(null, { status: 400 });
-    pending.bytes = new Uint8Array(await file.arrayBuffer());
-    pending.contentType = file.type;
+    pending.bytes = file.bytes;
+    pending.contentType = file.contentType;
     return new HttpResponse(null, { status: 204 });
   }),
   http.get(`${STORAGE}/file`, ({ request }) => {

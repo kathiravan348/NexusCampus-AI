@@ -90,23 +90,17 @@
 | NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) — **SP** | D | done | Codex | 712 (migration) |
 | NEX-738 | Build (M62): PIA file upload (D126 flow, replaces the opaque id of D203) — split from NEX-715 (D220) — **SP** | D | done | Codex | 715 (migration) |
 | NEX-716 | Screens (M62): escalate action on an incident — split (D225) | C | done | Gemini | 715 |
-| NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | planned | → Gemini | 738, 716 |
+| NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | done | Gemini | 738, 716 |
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
 | NEX-718 | Screens (M61): order write hooks and the "End order" action — split (D222) | C | done | Gemini | 717 |
 | NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | done | Gemini | 718 |
 | NEX-719 | Build (M56): issue and replace cards (last 4 only), audited — split (D227); blocking exists (NEX-616) — migration `0125` (D228) — **SP** | D | done | Codex | 738 (migration) |
-<<<<<<< HEAD
-| NEX-741 | Build (M56): open wallets for new people (single and bulk from M02), audited — split from NEX-719 (D227) — migration `0126` (D228) — **SP** | D | ready-for-review | Codex | 719 (migration) |
-| NEX-720 | Screens (M56): issue card, open wallet, bulk open | C | draft | — | 719, 741 |
-| NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`), M57 stock movements from sales and returns — **SP** | D | draft | — | 719 |
-=======
-| NEX-741 | Build (M56): open wallets for new people (single and bulk from M02), audited — split from NEX-719 (D227) — migration `0126` (D228) — **SP** | D | ready-for-review | Codex | 719 (migration) |
+| NEX-741 | Build (M56): open wallets for new people (single and bulk from M02), audited — split from NEX-719 (D227) — migration `0126` (D228) — **SP** | D | done | Codex | 719 (migration) |
 | NEX-720 | Screens (M56): issue card and replace a lost / blocked card — split: wallet opening is NEX-742 (D229) | C | planned | → Gemini | 719 |
-| NEX-742 | Screens (M56): open wallet and bulk open — split from NEX-720 (D229) | C | draft | — | 741, 720 |
+| NEX-742 | Screens (M56): open wallet and bulk open — split from NEX-720 (D229) | C | planned | → Gemini | 741, 720 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`) — split: stock movements are NEX-743 (D229) — **SP** | D | planned | → Codex | 719 |
 | NEX-743 | Build (M55/M57): M57 stock movements from store sales and returns — split from NEX-721 (D229) | D | draft | — | 721 |
->>>>>>> main
-| NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | draft | — | 721 |
+| NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | planned | → Gemini | 721 |
 | NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
 | NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
