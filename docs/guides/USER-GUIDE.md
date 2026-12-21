@@ -864,6 +864,8 @@ Open **Hostel & boarding** where your institution has enabled it and your role c
 
 Previously loaded records remain available offline, and roll calls and marks can be recorded offline on a registered device. All other hostel changes require a connection. Recording gate departure and return belongs to campus security and is not done on this screen.
 
+When campus security records a matching gate departure or return, the pass becomes **Out** or **Returned** automatically. If the return-by time passes while a learner is out, the pass becomes **Overdue** and urgent push and email notices are queued for the block wardens and guardians.
+
 ## Events & clubs
 
 Open **Events & clubs** where your institution has enabled it and your role can view events, clubs and house points. Every viewer sees upcoming and past events, active clubs and house standings. Learners, guardians and staff without event-management access also see **My registrations** with their own registrations and club memberships. Event managers also see draft events, inactive clubs and houses, each event's registrations (including guests) inside the opened event, and **Plan drafts**. Each tab loads only when you open it, and event registrations or club memberships load only when you expand a row.

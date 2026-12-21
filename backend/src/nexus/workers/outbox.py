@@ -15,6 +15,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
+from time import monotonic
 
 import httpx2
 from sqlalchemy import text
@@ -28,6 +29,7 @@ from nexus.core.timing import utf8_console
 from nexus.core.vault import HttpVault
 from nexus.modules.m07.channels import Channel, dev_channels
 from nexus.modules.m07.dispatch import Event, dispatch
+from nexus.modules.m53.overdue import sweep_all
 from nexus.settings import Settings, get_settings
 
 log = logging.getLogger("nexus.worker")
@@ -115,10 +117,19 @@ async def _main(once: bool, interval: float) -> None:
     db.init_engine(settings)
     handler = notifications(dev_channels())
     signed_day = None
+    last_sweep = float("-inf")
     async with httpx2.AsyncClient(timeout=10.0) as http:
         vault = HttpVault(settings, http)
         try:
             while True:
+                if monotonic() - last_sweep >= 60:
+                    last_sweep = monotonic()
+                    try:
+                        count = await sweep_all(db.sessionmaker(), settings, datetime.now(UTC))
+                        if count:
+                            log.info("overdue out-passes: %d", count)
+                    except Exception:
+                        log.exception("out-pass sweep failed")
                 published = await run_once(db.sessionmaker(), settings, handler)
                 if published:
                     log.info("published %d events", published)
