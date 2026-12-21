@@ -45,6 +45,8 @@ RESET_SQL = {
 }
 #: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
+    # PIA files are uploaded through the API (NEX-738), never seeded; they reference staff role profiles.
+    "wellbeing_files",
     *STAGE6B_TABLES_CHILD_FIRST,
     *STAGE6_TABLES_CHILD_FIRST,
     *STAGE5_TABLES_CHILD_FIRST,
