@@ -4,6 +4,9 @@ import {
   BehaviourIncidentInputSchema,
   BehaviourPointInputSchema,
   RiskSignalSettingInputSchema,
+  WellbeingFileSchema,
+  WellbeingFileUploadRequestSchema,
+  WellbeingFileUploadSchema,
   SafeguardingCaseUpdateInputSchema,
   BehaviourIncidentSchema,
   BehaviourPointSchema,
@@ -215,4 +218,42 @@ it("accepts only safeguarding case input when escalating an incident", () => {
   expect(
     BehaviourIncidentEscalateInputSchema.safeParse({ ...input, narrative: "private" }).success,
   ).toBe(false);
+});
+
+it("validates PIA upload metadata without learner details", () => {
+  const input = {
+    purpose: "pia",
+    contentType: "application/pdf",
+    sizeBytes: 3,
+    sha256: "a".repeat(64),
+  };
+  expect(WellbeingFileUploadRequestSchema.safeParse(input).success).toBe(true);
+  for (const invalid of [
+    { ...input, purpose: "allergy_plan" },
+    { ...input, learnerId: "learner-1" },
+    { ...input, sizeBytes: 0 },
+    { ...input, sha256: "invalid" },
+  ])
+    expect(WellbeingFileUploadRequestSchema.safeParse(invalid).success).toBe(false);
+  expect(
+    WellbeingFileSchema.safeParse({
+      purpose: input.purpose,
+      contentType: input.contentType,
+      sizeBytes: input.sizeBytes,
+      id: "pia-1",
+      tenantId: "tenant-1",
+      uploadedByStaffProfileId: "staff-1",
+      completedAt: "2026-12-18T06:00:00Z",
+    }).success,
+  ).toBe(true);
+  expect(
+    WellbeingFileUploadSchema.safeParse({
+      fileId: "pia-1",
+      upload: {
+        url: "https://example.test/upload",
+        fields: { key: "pia-1" },
+        expiresAt: "2026-12-18T06:00:00Z",
+      },
+    }).success,
+  ).toBe(true);
 });

@@ -198,3 +198,18 @@ class SettingOut(Contract):
     pia_file_id: str | None
     changed_by_staff_profile_id: str | None
     changed_at: datetime | None
+
+
+class WellbeingFileUploadIn(WriteInput):
+    purpose: Literal["pia"]
+    content_type: Literal["application/pdf", "image/jpeg", "image/png"]
+    size_bytes: Annotated[int, Field(ge=1, le=10485760)]
+    sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class WellbeingFileOut(Identified):
+    purpose: Literal["pia"]
+    content_type: Literal["application/pdf", "image/jpeg", "image/png"]
+    size_bytes: int
+    uploaded_by_staff_profile_id: str
+    completed_at: datetime

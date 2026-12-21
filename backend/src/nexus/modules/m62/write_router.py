@@ -14,7 +14,8 @@ from nexus.core.errors import ApiError
 from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, forbidden, not_found, own_active_staff
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m62 import case_writes, service, writes
+from nexus.modules.m61.schemas import FetchOut, UploadOut
+from nexus.modules.m62 import case_writes, files, service, writes
 from nexus.modules.m62.models import BehaviourIncident, CounsellingSession, RiskSignal, SafeguardingCase
 from nexus.modules.m62.schemas import (
     CaseIn,
@@ -34,6 +35,8 @@ from nexus.modules.m62.schemas import (
     SessionUpdateIn,
     SettingIn,
     SettingOut,
+    WellbeingFileOut,
+    WellbeingFileUploadIn,
 )
 from nexus.modules.m85.write_router import _parse
 
@@ -65,6 +68,9 @@ PointRecorder = Annotated[writes.Writer, Depends(_guard(service.RECORD, required
 Recorder = Annotated[writes.Writer, Depends(_guard(service.RECORD), scope="function")]
 Counselling = Annotated[writes.Writer, Depends(_guard(service.COUNSELLING), scope="function")]
 Safeguarding = Annotated[writes.Writer, Depends(_guard(service.SAFEGUARDING), scope="function")]
+
+
+FileSafeguarding = Annotated[writes.Writer, Depends(_guard(service.SAFEGUARDING, required=False), scope="function")]
 
 
 async def _claim(writer: writes.Writer, request: Request) -> None:
@@ -177,5 +183,23 @@ async def setting(writer: Safeguarding, request: Request) -> SettingOut:
     await service.setting_lock(writer.auth)
     row = await service.setting_row(writer.auth, lock=True)
     await _claim(writer, request)
-    result = await case_writes.setting(writer, row, _parse(SettingIn, await request.body()))
+    result = await case_writes.setting(writer, row, _parse(SettingIn, await request.body()), request.app.state.settings)
     return SettingOut.model_validate(result, from_attributes=True)
+
+
+@router.post("/wellbeing-files/uploads", status_code=201)
+async def upload(writer: Safeguarding, request: Request) -> UploadOut:
+    await _claim(writer, request)
+    return await files.initiate(writer, _parse(WellbeingFileUploadIn, await request.body()), request)
+
+
+@router.post("/wellbeing-files/{row_id}/complete")
+async def complete(writer: FileSafeguarding, request: Request, row_id: str) -> WellbeingFileOut:
+    row = await files.own_file(writer, row_id, lock=True)
+    return await files.complete(writer, row, request)
+
+
+@router.get("/wellbeing-files/{row_id}/file")
+async def fetch(writer: FileSafeguarding, request: Request, response: Response, row_id: str) -> FetchOut:
+    row = await files.own_file(writer, row_id)
+    return await files.link(writer, row, request, response)

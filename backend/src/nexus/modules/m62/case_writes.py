@@ -9,7 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m60.service import require_learner
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m62 import service
+from nexus.modules.m62 import files, service
 from nexus.modules.m62.models import (
     BehaviourIncident,
     BehaviourIncidentLearner,
@@ -29,6 +29,7 @@ from nexus.modules.m62.schemas import (
     SettingOut,
 )
 from nexus.modules.m62.writes import Writer
+from nexus.settings import Settings
 
 
 async def open_case(writer: Writer, data: CaseIn) -> SafeguardingCase:
@@ -121,8 +122,12 @@ async def decide(writer: Writer, row: RiskSignal, data: DecisionIn) -> None:
     await writer.audit("riskSignal", row.id, "decision", "decided_by_staff_profile_id", "decided_at")
 
 
-async def setting(writer: Writer, row: RiskSignalSetting | None, data: SettingIn) -> RiskSignalSetting:
+async def setting(
+    writer: Writer, row: RiskSignalSetting | None, data: SettingIn, settings: Settings
+) -> RiskSignalSetting:
     ctx = writer.auth.ctx
+    if data.enabled or data.pia_file_id != (row.pia_file_id if row else None):
+        await files.check_pia_file(writer, data.pia_file_id, settings)
     if row is None:
         row = RiskSignalSetting(tenant_id=ctx.tenant.tenant_id)
         ctx.db.add(row)

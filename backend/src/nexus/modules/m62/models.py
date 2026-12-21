@@ -215,3 +215,26 @@ class RiskSignalSetting(Base):
     pia_file_id: Mapped[str | None] = mapped_column(sa.String(128))
     changed_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     changed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+
+
+class WellbeingFile(Base):
+    __tablename__ = "wellbeing_files"
+    __table_args__ = (
+        _ref("uploaded_by_staff_profile_id", "role_profiles"),
+        sa.CheckConstraint("id ~ '^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$'", name="file_id"),
+        sa.CheckConstraint("size_bytes BETWEEN 1 AND 10485760", name="size"),
+        sa.CheckConstraint("sha256 ~ '^[a-f0-9]{64}$'", name="sha256"),
+        sa.CheckConstraint("purpose IN ('pia')", name="purpose"),
+        sa.CheckConstraint("content_type IN ('application/pdf', 'image/jpeg', 'image/png')", name="content_type"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_wellbeing_files_ref_tenant"),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"))
+    purpose: Mapped[str] = mapped_column(sa.Text())
+    content_type: Mapped[str] = mapped_column(sa.Text())
+    size_bytes: Mapped[int] = mapped_column(sa.Integer())
+    sha256: Mapped[str] = mapped_column(sa.Text())
+    object_key: Mapped[str] = mapped_column(sa.Text())
+    uploaded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    completed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

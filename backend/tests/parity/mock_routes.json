@@ -2086,6 +2086,11 @@
   },
   {
     "module": "M62",
+    "method": "GET",
+    "path": "/wellbeing-files/{id}/file"
+  },
+  {
+    "module": "M62",
     "method": "PATCH",
     "path": "/counselling-sessions/{id}"
   },
@@ -2128,6 +2133,16 @@
     "module": "M62",
     "method": "POST",
     "path": "/safeguarding-cases/{id}/chronology"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/{id}/complete"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/uploads"
   },
   {
     "module": "M62",
