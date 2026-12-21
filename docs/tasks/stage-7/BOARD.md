@@ -87,8 +87,9 @@
 | NEX-712 | Build (M85): start and end an emergency offline (L3 outbox, `clientId` / `deviceId`, same-staff-same-device replay as NEX-654) + screen change — **SP** | D | planned | → Codex | 711, 713, 717 |
 | NEX-713 | Build (M53): M60 gate marks an out-pass `out` / `returned` (append-only gate entry), `overdue` sweep job, warden and guardian notice through M07 — **SP** | D | done | Codex | 711 |
 | NEX-714 | Screens (M53): out-pass gate status and overdue list | C | planned | → Codex | 713 |
-| NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) and PIA file upload (D126 flow, replaces the opaque id of D203) — **SP** | D | draft | — | — |
-| NEX-716 | Screens (M62): escalate action and PIA upload | C | draft | — | 715 |
+| NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) — **SP** | D | planned | → Codex | 712 (migration) |
+| NEX-738 | Build (M62): PIA file upload (D126 flow, replaces the opaque id of D203) — split from NEX-715 (D220) — **SP** | D | draft | — | 715 |
+| NEX-716 | Screens (M62): escalate action and PIA upload | C | draft | — | 715, 738 |
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
 | NEX-718 | Screens (M61): medication order form, end order, consent upload | C | draft | — | 717 |
 | NEX-719 | Build (M56): issue, replace and block cards (last 4 only) and open wallets for new people (single and bulk from M02), audited — **SP** | D | draft | — | — |
