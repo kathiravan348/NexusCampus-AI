@@ -768,7 +768,7 @@ Open **Emergency & safety** where your institution has enabled it and your role 
 - If your role manages emergencies, open **Crisis log** to read leadership decisions, updates and actions oldest first. On an event that is not cancelled, use **Add crisis log entry** to append a **Decision**, **Update** or **Action** entry; entries cannot be edited or deleted.
 - If your role manages emergencies or sends broadcasts, open **AI drafts** to review suggested **Drill checklist** and **Broadcast message** drafts marked **AI draft**, their **Reasons**, and each draft's **Decision** (**Pending**, **Accepted**, **Edited** or **Rejected**). On a **Pending** draft, choose **Accept**, **Edit** (to change the text and **Save and accept**) or **Reject**. A broadcast draft is only available to send after a person accepts or edits it.
 
-Previously loaded records remain available offline. Muster roll marks and child releases work offline: they show **Saved on this device — sends when back online** and sync once when your connection returns. Starting, ending or cancelling events, sending broadcasts, adding crisis log entries and deciding AI drafts require a connection (**Needs a connection**).
+Previously loaded records remain available offline. Starting, ending and cancelling events, muster roll marks and child releases work offline: they show **Saved on this device — sends when back online** and sync once when your connection returns. Sending broadcasts, adding crisis log entries and deciding AI drafts require a connection (**Needs a connection**).
 
 ## Health centre
 

@@ -11,6 +11,7 @@ import {
   type EmergencyAiDecision,
   type EmergencyAiDecisionInput,
   type EmergencyBroadcastInput,
+  type EmergencyFinishInput,
   type EmergencyMode,
   type EmergencyStartInput,
   type EmergencyStatus,
@@ -156,7 +157,8 @@ function useOnlineWrite<T, R>(
 }
 
 export function useStartEmergency() {
-  return useOnlineWrite(
+  return useRollWrite(
+    "event.start",
     (body: EmergencyStartInput) => ({ path: "/emergency-events", body }),
     EmergencyEventSchema,
     eventPrefix,
@@ -164,9 +166,11 @@ export function useStartEmergency() {
 }
 
 function useFinishEmergency(action: "end" | "cancel") {
-  return useOnlineWrite(
-    ({ eventId }: { eventId: string }) => ({
+  return useRollWrite(
+    action === "end" ? "event.end" : "event.cancel",
+    ({ eventId, ...body }: EmergencyFinishInput & { eventId: string }) => ({
       path: `/emergency-events/${encodeURIComponent(eventId)}/${action}`,
+      body,
     }),
     EmergencyEventSchema,
     eventPrefix,
@@ -209,8 +213,9 @@ export function useDecideEmergencyAiDraft() {
 }
 
 function useRollWrite<T, R>(
-  operation: "muster.record" | "reunification.record",
-  path: string,
+  operation:
+    "muster.record" | "reunification.record" | "event.start" | "event.end" | "event.cancel",
+  request: (vars: T) => { path: string; body: unknown },
   schema: Parser<R>,
   prefix: (scope: KeyScope) => QueryKey,
 ) {
@@ -221,7 +226,8 @@ function useRollWrite<T, R>(
     operation,
     mergeRule: "append-only",
     priority: "high",
-    send: async (client, body, key) => {
+    send: async (client, vars, key) => {
+      const { path, body } = request(vars);
       const result = await client.send("POST", path, body, schema, {
         headers: idempotencyHeaders(key),
       });
@@ -234,7 +240,7 @@ function useRollWrite<T, R>(
 export function useRecordMusterEntry() {
   return useRollWrite<MusterEntryInput, MusterEntry>(
     "muster.record",
-    "/muster-entries",
+    (body) => ({ path: "/muster-entries", body }),
     MusterEntrySchema,
     musterPrefix,
   );
@@ -243,7 +249,7 @@ export function useRecordMusterEntry() {
 export function useRecordReunification() {
   return useRollWrite<ReunificationInput, Reunification>(
     "reunification.record",
-    "/reunifications",
+    (body) => ({ path: "/reunifications", body }),
     ReunificationSchema,
     releasePrefix,
   );

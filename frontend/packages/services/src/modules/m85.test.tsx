@@ -2,6 +2,7 @@ import {
   EMERGENCY_AI_DRAFT,
   EMERGENCY_EVENT,
   LEARNER,
+  mockDb,
   TENANT,
   USER,
   resetMockDb,
@@ -15,6 +16,7 @@ import {
   useEmergencyBroadcasts,
   useEmergencyEvent,
   useEmergencyEvents,
+  useEndEmergency,
   useMusterEntries,
   useRecordMusterEntry,
   useRecordReunification,
@@ -80,6 +82,7 @@ describe("M85 hooks", () => {
     const { result, rerender } = renderHook(
       (eventId: string | undefined) => ({
         start: useStartEmergency(),
+        end: useEndEmergency(),
         mark: useRecordMusterEntry(),
         release: useRecordReunification(),
         originalMuster: useMusterEntries({
@@ -101,12 +104,23 @@ describe("M85 hooks", () => {
     );
     const personRefId = result.current.originalMuster.data!.items[0]!.personRefId;
     const collectorRefId = result.current.originalReleases.data!.items[0]!.collectorRefId;
-    const event = await result.current.start.mutateAsync({
+    connection.mockReturnValue(false);
+    const started = await result.current.start.mutateAsync({
       campusId: null,
       kind: "fire",
       mode: "drill",
       title: "Offline test drill",
+      clientId: globalThis.crypto.randomUUID(),
+      deviceId: null,
     });
+    expect(started.queued).toBe(true);
+    expect(mockDb.emergencyEvents.some((row) => row.title === "Offline test drill")).toBe(false);
+    connection.mockReturnValue(true);
+    window.dispatchEvent(new Event("online"));
+    await waitFor(() =>
+      expect(mockDb.emergencyEvents.some((row) => row.title === "Offline test drill")).toBe(true),
+    );
+    const event = mockDb.emergencyEvents.find((row) => row.title === "Offline test drill")!;
     rerender(event.id);
     await waitFor(
       () => {
@@ -162,5 +176,16 @@ describe("M85 hooks", () => {
     );
     expect(posts("/muster-entries")).toHaveLength(1);
     expect(posts("/reunifications")).toHaveLength(1);
+    const finish = { clientId: globalThis.crypto.randomUUID(), deviceId: null };
+    await act(async () => {
+      const ended = await result.current.end.mutateAsync({ eventId: event.id, ...finish });
+      expect(ended.queued).toBe(false);
+    });
+    const endPosts = posts(`/emergency-events/${event.id}/end`);
+    expect(endPosts).toHaveLength(1);
+    const [request, init] = endPosts[0]!;
+    const body =
+      request instanceof Request ? await request.clone().json() : JSON.parse(String(init?.body));
+    expect(body).toEqual(finish);
   });
 });

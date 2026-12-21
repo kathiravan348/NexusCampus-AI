@@ -37,7 +37,15 @@ from nexus.modules.m85.models import (
 )
 
 if TYPE_CHECKING:
-    from nexus.modules.m85.write_router import BroadcastIn, CrisisIn, DecisionIn, EventIn, MusterIn, ReunificationIn
+    from nexus.modules.m85.write_router import (
+        BroadcastIn,
+        CrisisIn,
+        DecisionIn,
+        EventIn,
+        FinishIn,
+        MusterIn,
+        ReunificationIn,
+    )
 
 
 @dataclass(frozen=True)
@@ -67,12 +75,15 @@ def _now() -> datetime:
     return now.replace(microsecond=now.microsecond // 1000 * 1000)
 
 
-async def start(writer: Writer, data: EventIn) -> EmergencyEvent:
+async def start(writer: Writer, data: EventIn) -> tuple[EmergencyEvent, bool]:
     ctx = writer.auth.ctx
-    if data.campus_id is not None and await ctx.db.scalar(select(Campus.id).where(Campus.id == data.campus_id)) is None:
-        raise invalid_field("campusId")
     # Serialize overlapping starts, including the all-campus case.
     await ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended("m85:" + ctx.tenant.tenant_id, 0))))
+    existing = await _saved(writer, EmergencyEvent, data.client_id, data.device_id)
+    if existing is not None:
+        return existing, False
+    if data.campus_id is not None and await ctx.db.scalar(select(Campus.id).where(Campus.id == data.campus_id)) is None:
+        raise invalid_field("campusId")
     stmt = select(EmergencyEvent.id).where(EmergencyEvent.status == "active")
     if data.campus_id is not None:
         stmt = stmt.where((EmergencyEvent.campus_id.is_(None)) | (EmergencyEvent.campus_id == data.campus_id))
@@ -90,21 +101,44 @@ async def start(writer: Writer, data: EventIn) -> EmergencyEvent:
         started_at=now,
         ended_at=None,
         started_by_staff_profile_id=writer.staff_id,
+        client_id=data.client_id,
+        device_id=data.device_id,
         created_at=now,
         updated_at=now,
     )
-    ctx.db.add(row)
-    await writer.audit("emergencyEvent", "started", row.id, "campusId", "kind", "mode", "status", "startedAt")
-    return row
+    try:
+        async with ctx.db.begin_nested():
+            ctx.db.add(row)
+            await ctx.db.flush()
+    except IntegrityError as exc:
+        if _constraint_name(exc) == "uq_emergency_events_tenant_client_id":
+            existing = await _saved(writer, EmergencyEvent, data.client_id, data.device_id)
+            if existing is not None:
+                return existing, False
+        raise
+    await writer.audit(
+        "emergencyEvent", "started", row.id, "campusId", "kind", "mode", "status", "startedAt", "clientId"
+    )
+    return row, True
 
 
-async def finish(writer: Writer, row: EmergencyEvent, status: str) -> None:
+async def finish(writer: Writer, row: EmergencyEvent, status: str, data: FinishIn) -> EmergencyEvent:
+    existing = await _saved(writer, EmergencyEvent, data.client_id, data.device_id, ending=True)
+    if existing is not None:
+        # A client id replayed against another event is a conflict, never that event's row.
+        if existing.id != row.id:
+            raise conflict()
+        return existing
     now = _now()
     if row.status != "active" or now < max(row.started_at, row.created_at):
         raise conflict()
     row.status = status
     row.ended_at = row.updated_at = now
+    row.ended_client_id = data.client_id
+    row.ended_device_id = data.device_id
+    row.ended_by_staff_profile_id = writer.staff_id
     await writer.audit("emergencyEvent", status, row.id, "status", "endedAt", "updatedAt")
+    return row
 
 
 async def broadcast(writer: Writer, data: BroadcastIn) -> EmergencyBroadcast:
@@ -225,18 +259,24 @@ async def decide(writer: Writer, row: EmergencyAiDraft, data: DecisionIn) -> Non
     await writer.audit("emergencyAiDraft", "decided", row.id, "decision", "decidedAt")
 
 
-async def _saved[Row: (MusterEntry, Reunification)](
-    writer: Writer, model: type[Row], client_id: UUID, device_id: str | None
+async def _saved[Row: (MusterEntry, Reunification, EmergencyEvent)](
+    writer: Writer, model: type[Row], client_id: UUID, device_id: str | None, *, ending: bool = False
 ) -> Row | None:
     ctx = writer.auth.ctx
     # Serialize retries even when a device repeats the client id with a different event.
     scope = f"m85:{ctx.tenant.tenant_id}:{model.__tablename__}:{client_id}"
     await ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
-    existing = await ctx.db.scalar(select(model).where(model.client_id == client_id))
-    if existing is not None and (
-        existing.recorded_by_staff_profile_id != writer.staff_id or existing.device_id != device_id
-    ):
-        raise conflict()
+    column = EmergencyEvent.ended_client_id if ending else model.client_id
+    existing = await ctx.db.scalar(select(model).where(column == client_id))
+    if existing is not None:
+        if isinstance(existing, EmergencyEvent):
+            staff = existing.ended_by_staff_profile_id if ending else existing.started_by_staff_profile_id
+            device = existing.ended_device_id if ending else existing.device_id
+        else:
+            staff = existing.recorded_by_staff_profile_id
+            device = existing.device_id
+        if staff != writer.staff_id or device != device_id:
+            raise conflict()
     return existing
 
 

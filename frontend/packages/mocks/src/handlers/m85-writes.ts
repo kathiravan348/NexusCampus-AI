@@ -6,8 +6,10 @@ import {
   EmergencyBroadcastInputSchema,
   EmergencyBroadcastSchema,
   EmergencyEventSchema,
+  EmergencyFinishInputSchema,
   EmergencyStartInputSchema,
   type BroadcastAudience,
+  type EmergencyFinishInput,
 } from "@nexus/contracts";
 import { HttpResponse, http, type JsonBodyType } from "msw";
 import type { ZodType } from "zod";
@@ -41,6 +43,26 @@ interface WriteResult {
 
 // Resetting the mock database replaces the table and drops its replay cache.
 const replayCache = new WeakMap<object, Map<string, WriteResult>>();
+const eventReplays = new WeakMap<
+  object,
+  Map<string, { id: string; staff: string; device: string | null }>
+>();
+
+function eventReplay(ctx: M85WriteContext, body: EmergencyFinishInput, ending: boolean) {
+  const table = mockDb.emergencyEvents;
+  let cache = eventReplays.get(table);
+  if (!cache) eventReplays.set(table, (cache = new Map()));
+  const key = JSON.stringify([ctx.tenantId, ending, body.clientId]);
+  const saved = cache.get(key);
+  if (saved && (saved.staff !== ctx.staffProfileId || saved.device !== body.deviceId)) {
+    throw new ApiFailure("conflict");
+  }
+  return {
+    row: saved ? found(ownM85Row(table, ctx, saved.id)) : undefined,
+    remember: (id: string) =>
+      cache.set(key, { id, staff: ctx.staffProfileId, device: body.deviceId }),
+  };
+}
 
 export function invalidM85Input(...paths: string[]) {
   return apiError(
@@ -74,6 +96,7 @@ export function postM85(
   action: (ctx: M85WriteContext, id: unknown) => WriteResult,
 ) {
   const outbox = permissions.includes(MUSTER);
+  const eventWrite = path.startsWith("/emergency-events");
   return http.post(`*${API_BASE}${path}`, async ({ request, params }) => {
     const early = await applyScenario(readScenario(request));
     if (early) return early;
@@ -108,11 +131,12 @@ export function postM85(
 
       const raw: unknown = await request.json().catch(() => undefined);
       const ctx = { tenantId, staffProfileId: staff.id, now, raw };
-      const result = outbox
-        ? action(ctx, params["id"])
-        : replay(JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]), () =>
-            action(ctx, params["id"]),
-          );
+      const result =
+        outbox || eventWrite
+          ? action(ctx, params["id"])
+          : replay(JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]), () =>
+              action(ctx, params["id"]),
+            );
       return HttpResponse.json(result.body, { status: result.status });
     } catch (error) {
       if (error instanceof ApiFailure) return failureResponse(error);
@@ -135,6 +159,9 @@ function replay(key: string, action: () => WriteResult): WriteResult {
 
 function startEmergency(ctx: M85WriteContext): WriteResult {
   const body = m85Input(EmergencyStartInputSchema, ctx.raw);
+  const replay = eventReplay(ctx, body, false);
+  if (replay.row) return { status: 200, body: replay.row };
+  const { campusId, kind, mode, title } = body;
   if (body.campusId !== null && !ownM85Row(mockDb.campuses, ctx, body.campusId)) {
     throw invalidM85Input("campusId");
   }
@@ -148,7 +175,10 @@ function startEmergency(ctx: M85WriteContext): WriteResult {
 
   const now = ctx.now.toISOString();
   const event = EmergencyEventSchema.parse({
-    ...body,
+    campusId,
+    kind,
+    mode,
+    title,
     id: `emergency-event-${globalThis.crypto.randomUUID()}`,
     tenantId: ctx.tenantId,
     status: "active",
@@ -159,6 +189,7 @@ function startEmergency(ctx: M85WriteContext): WriteResult {
     updatedAt: now,
   });
   mockDb.emergencyEvents.push(event);
+  replay.remember(event.id);
   return { status: 201, body: event };
 }
 
@@ -166,12 +197,16 @@ function finishEmergency(status: "ended" | "cancelled") {
   return (ctx: M85WriteContext, id: unknown): WriteResult => {
     const events = mockDb.emergencyEvents;
     const event = found(ownM85Row(events, ctx, id));
+    const body = m85Input(EmergencyFinishInputSchema, ctx.raw);
+    const replay = eventReplay(ctx, body, true);
+    if (replay.row) return { status: 200, body: replay.row };
     if (event.status !== "active" || ctx.now.getTime() < Date.parse(event.startedAt)) {
       throw new ApiFailure("conflict");
     }
     const now = ctx.now.toISOString();
     const updated = EmergencyEventSchema.parse({ ...event, status, endedAt: now, updatedAt: now });
     events[events.indexOf(event)] = updated;
+    replay.remember(updated.id);
     return { status: 200, body: updated };
   };
 }
