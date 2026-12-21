@@ -151,5 +151,5 @@
 | NEX-650 | Stage 6 harden & release: offline (L3 gate, muster, boarding, till, taps), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (sealed text list as D190), guides | D | done | Codex | 649 |
 | NEX-651 | Seal Stage 6 care notes: M53 `bed_allocations.ended_reason` (`tenant_data`) — migration `0117`; M61 `injury`, M56 `denied_reason` stay plain codes (D213, D214, as D190) | D | done | Codex | 650 |
 | NEX-652 | Prove role and permission checks on the 107 module-only Stage 6 routes and ids-only logs — tests only, gaps listed (D213) | D | done | Codex | 650 |
-| NEX-653 | Seal Stage 6 futures notes: M67 guidance topic and AI reasons, M68 logbook, reviews and summaries, M69 checklist reasons — migration `0118` (D213, as D190) | D | planned | → Codex | 651 |
+| NEX-653 | Seal Stage 6 futures notes: M67 guidance topic and AI reasons, M68 logbook, reviews and summaries, M69 checklist reasons — migration `0118` (D213, as D190) | D | in-progress | Codex | 651 |
 | NEX-654 | Stage 6 safety hardening: column UPDATE grants on `visitor_passes` / `emergency_events`, M37 `pickup_checks` append-only trigger, M60 / M85 device replay — migration `0119` (D213) | D | planned | → Codex | 653 |
