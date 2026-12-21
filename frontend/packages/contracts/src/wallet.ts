@@ -78,6 +78,32 @@ export const WalletSchema = z.strictObject({
 });
 export type Wallet = z.infer<typeof WalletSchema>;
 
+export const WalletOpenInputSchema = WalletSchema.pick({
+  holderKind: true,
+  holderRefId: true,
+  currency: true,
+  lowBalanceAlert: true,
+});
+export type WalletOpenInput = z.infer<typeof WalletOpenInputSchema>;
+
+export const WalletBulkOpenInputSchema = WalletOpenInputSchema.pick({
+  holderKind: true,
+  currency: true,
+}).extend({
+  holderRefIds: z
+    .array(IdSchema)
+    .min(1)
+    .max(200)
+    .refine((ids) => new Set(ids).size === ids.length, { message: "Holder ids must be unique" }),
+});
+export type WalletBulkOpenInput = z.infer<typeof WalletBulkOpenInputSchema>;
+
+export const WalletBulkOpenResultSchema = z.strictObject({
+  opened: z.array(WalletSchema),
+  skippedHolderRefIds: z.array(IdSchema),
+});
+export type WalletBulkOpenResult = z.infer<typeof WalletBulkOpenResultSchema>;
+
 export const WalletEntryKindSchema = z.enum([
   "top_up",
   "purchase",

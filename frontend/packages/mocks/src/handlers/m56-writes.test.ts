@@ -33,6 +33,71 @@ afterEach(() => {
 afterAll(() => server.close());
 
 describe("wallet writes", () => {
+  it("opens wallets once, skips existing holders and validates the entire batch", async () => {
+    const existing = mockDb.wallets.find((row) => row.id === WALLET.rvOliver)!;
+    const profile = mockDb.roleProfiles.find((row) => row.id === existing.holderRefId)!;
+    mockDb.roleProfiles.push(
+      { ...profile, id: "new-learner" },
+      { ...profile, id: "another-learner" },
+      { ...profile, id: "inactive-learner", status: "inactive" },
+    );
+    const admin = USER.rvHelen;
+    const body = {
+      holderKind: "learner",
+      holderRefId: "new-learner",
+      currency: existing.currency,
+      lowBalanceAlert: 10,
+    };
+    const key = crypto.randomUUID();
+    const count = mockDb.wallets.length;
+    const audits = mockDb.auditEvents.length;
+    expect((await send("/wallets", body, USER.rvGrace)).status).toBe(403);
+    expect(
+      (await send("/wallets", { ...body, holderRefId: "inactive-learner" }, admin)).status,
+    ).toBe(422);
+    expect((await send("/wallets", { ...body, holderKind: "staff" }, admin)).status).toBe(422);
+    expect((await send("/wallets", { ...body, balance: 0 }, admin)).status).toBe(422);
+    const opened = await send("/wallets", body, admin, "POST", key);
+    expect(opened.status).toBe(201);
+    expect(await opened.json()).toMatchObject({
+      balance: 0,
+      status: "active",
+      lowBalanceAlert: 10,
+    });
+    expect((await send("/wallets", body, admin, "POST", key)).status).toBe(200);
+    expect((await send("/wallets", body, admin)).status).toBe(409);
+    const batch = {
+      holderKind: "learner",
+      currency: existing.currency,
+      holderRefIds: ["another-learner", "unknown"],
+    };
+    expect((await send("/wallets/bulk-open", batch, admin)).status).toBe(422);
+    expect(mockDb.wallets).toHaveLength(count + 1);
+    const result = await send(
+      "/wallets/bulk-open",
+      { ...batch, holderRefIds: [existing.holderRefId, "another-learner"] },
+      admin,
+    );
+    expect(result.status).toBe(201);
+    expect(await result.json()).toMatchObject({
+      opened: [{ holderRefId: "another-learner", balance: 0, lowBalanceAlert: null }],
+      skippedHolderRefIds: [existing.holderRefId],
+    });
+    expect(mockDb.wallets).toHaveLength(count + 2);
+    expect(mockDb.auditEvents).toHaveLength(audits + 2);
+    const skipped = await send(
+      "/wallets/bulk-open",
+      { ...batch, holderRefIds: ["new-learner", "another-learner"] },
+      admin,
+    );
+    expect(skipped.status).toBe(201);
+    expect(await skipped.json()).toEqual({
+      opened: [],
+      skippedHolderRefIds: ["new-learner", "another-learner"],
+    });
+    expect(mockDb.auditEvents).toHaveLength(audits + 2);
+  });
+
   it("posts a guardian top-up once, checks scope and audits fields", async () => {
     const wallet = mockDb.wallets.find((row) => row.id === WALLET.rvOliver)!;
     const balance = wallet.balance;

@@ -17,7 +17,15 @@ from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, forbidden, own_active_staff, parse
 from nexus.modules.m56 import card_writes, service, writes
 from nexus.modules.m56.models import CampusCard, Wallet
-from nexus.modules.m56.schemas import AccessTapOut, CampusCardOut, SpendingLimitOut, TopUpOut, WalletEntryOut, WalletOut
+from nexus.modules.m56.schemas import (
+    AccessTapOut,
+    CampusCardOut,
+    SpendingLimitOut,
+    TopUpOut,
+    WalletBulkOpenResult,
+    WalletEntryOut,
+    WalletOut,
+)
 from nexus.modules.m60.write_router import ClientId, RecordId, UtcInstant, WriteInput, _trimmed
 
 router = APIRouter(prefix="/api/v1", tags=["m56"])
@@ -49,6 +57,25 @@ class LimitIn(WriteInput):
 
 class StatusIn(WriteInput):
     status: Literal["active", "frozen"]
+
+
+class WalletOpenIn(WriteInput):
+    holder_kind: Literal["learner", "staff"]
+    holder_ref_id: RecordId
+    currency: Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
+    low_balance_alert: NonNegative | None
+
+
+class WalletBulkOpenIn(WriteInput):
+    holder_kind: Literal["learner", "staff"]
+    currency: Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
+    holder_ref_ids: Annotated[list[RecordId], Field(min_length=1, max_length=200)]
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        if len(set(self.holder_ref_ids)) != len(self.holder_ref_ids):
+            raise writes.invalid_field("holderRefIds")
+        return self
 
 
 class CardReplaceIn(WriteInput):
@@ -135,6 +162,23 @@ async def _claim(writer: writes.Writer, request: Request) -> None:
 
     scoped = Request({**request.scope, "headers": headers}, receive)
     await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M56")
+
+
+@router.post("/wallets", status_code=201)
+async def open_wallet(writer: Manager, request: Request) -> WalletOut:
+    await _claim(writer, request)
+    row = await writes.open_wallet(writer, parse(WalletOpenIn, await request.body()))
+    return await service.wallet_out(writer.auth, row)
+
+
+@router.post("/wallets/bulk-open", status_code=201)
+async def bulk_open(writer: Manager, request: Request) -> WalletBulkOpenResult:
+    await _claim(writer, request)
+    opened, skipped = await writes.bulk_open(writer, parse(WalletBulkOpenIn, await request.body()))
+    return WalletBulkOpenResult(
+        opened=[await service.wallet_out(writer.auth, row) for row in opened],
+        skipped_holder_ref_ids=skipped,
+    )
 
 
 @router.post("/wallets/{wallet_id}/top-ups", status_code=201)
