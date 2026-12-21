@@ -1,4 +1,5 @@
 import {
+  BehaviourIncidentEscalateInputSchema,
   SafeguardingCaseSchema,
   SafeguardingCaseInputSchema,
   SafeguardingCaseUpdateInputSchema,
@@ -57,6 +58,22 @@ function openCase(ctx: WellbeingWriteContext) {
     targetType: "safeguardingCase",
     fields: Object.keys(row),
     apply: () => mockDb.safeguardingCases.push(row),
+  } as const;
+}
+
+function escalate(ctx: WellbeingWriteContext, id: string | undefined) {
+  const incident = found(ownWellbeingRow(mockDb.behaviourIncidents, ctx, id));
+  if (incident.escalatedCaseId !== null) throw new ApiFailure("conflict");
+  const input = wellbeingInput(BehaviourIncidentEscalateInputSchema, ctx.raw);
+  if (!incident.learnerIds.includes(input.learnerId)) throw invalidWellbeingInput("learnerId");
+  const opened = openCase(ctx);
+  return {
+    ...opened,
+    apply: () => {
+      opened.apply();
+      incident.escalatedCaseId = opened.row.id;
+      incident.updatedAt = ctx.now.toISOString();
+    },
   } as const;
 }
 
@@ -162,6 +179,7 @@ function setting(ctx: WellbeingWriteContext) {
 }
 
 export const m62CaseWriteHandlers = [
+  writeM62("post", "/behaviour-incidents/:id/escalate", [SAFEGUARDING], "required", escalate),
   writeM62("post", "/safeguarding-cases", [SAFEGUARDING], "required", openCase),
   writeM62("patch", "/safeguarding-cases/:id", [SAFEGUARDING], "required", updateCase),
   writeM62("post", "/safeguarding-cases/:id/chronology", [SAFEGUARDING], "required", chronology),

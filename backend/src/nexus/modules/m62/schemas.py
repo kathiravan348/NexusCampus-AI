@@ -77,6 +77,9 @@ class CaseIn(WriteInput):
     external_reference_last4: Reference | None
 
 
+IncidentEscalateIn = CaseIn
+
+
 class CaseUpdateIn(WriteInput):
     level: Level | None = None
     status: Status | None = None

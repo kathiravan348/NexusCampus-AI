@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BehaviourIncidentEscalateInputSchema,
   BehaviourIncidentInputSchema,
   BehaviourPointInputSchema,
   RiskSignalSettingInputSchema,
@@ -201,4 +202,17 @@ it("enforces strict write inputs and the privacy assessment rule", () => {
   expect(
     RiskSignalSettingInputSchema.safeParse({ enabled: true, piaFileId: "pia-1" }).success,
   ).toBe(true);
+});
+
+it("accepts only safeguarding case input when escalating an incident", () => {
+  const input = {
+    learnerId: "lrn-1",
+    category: "other",
+    level: "concern",
+    externalReferenceLast4: null,
+  };
+  expect(BehaviourIncidentEscalateInputSchema.parse(input)).toEqual(input);
+  expect(
+    BehaviourIncidentEscalateInputSchema.safeParse({ ...input, narrative: "private" }).success,
+  ).toBe(false);
 });

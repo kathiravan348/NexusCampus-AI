@@ -296,3 +296,99 @@ def test_case_transitions(client: TestClient, kc: FakeKeycloak, wellbeing_db: di
                     """),
                 {"id": str(uuid4()), "kind": kind, "plain": plain, "original": recorded["id"]},
             )
+
+
+def test_incident_escalation(client: TestClient, kc: FakeKeycloak, wellbeing_db: dict[str, Any]) -> None:
+    sign_in(client, kc, **MANAGER)
+    learner = wellbeing_db["ids"]["learner"]
+    incident = _post(
+        client,
+        "behaviour-incidents",
+        {
+            "learnerIds": [learner],
+            "occurredAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+            "place": "Fictional place",
+            "severity": "low",
+            "narrative": "Private escalation narrative",
+            "actionTaken": None,
+            "guardianNotifiedAt": None,
+        },
+        201,
+    ).json()
+    path = f"behaviour-incidents/{incident['id']}/escalate"
+    body = {"learnerId": learner, "category": "other", "level": "concern", "externalReferenceLast4": None}
+    _post(client, path, body, 422, key=None, field="Idempotency-Key")
+    _post(client, path, {**body, "learnerId": "missing"}, 422, field="learnerId")
+    with wellbeing_db["engine"].begin() as conn:
+        conn.execute(
+            text("UPDATE behaviour_incidents SET escalated_case_id = NULL WHERE id = :id"),
+            {"id": incident["id"]},
+        )
+        conn.execute(
+            text("""
+                INSERT INTO behaviour_incidents (id, tenant_id, occurred_at, place, severity, narrative,
+                    reported_by_staff_profile_id, created_at, updated_at)
+                SELECT 'foreign-incident', CAST(:tenant AS varchar), occurred_at, place, severity, narrative,
+                    (SELECT id FROM role_profiles WHERE tenant_id = :tenant AND kind = 'staff' LIMIT 1),
+                    created_at, updated_at FROM behaviour_incidents WHERE id = :id
+            """),
+            {"tenant": TENANT_B, "id": incident["id"]},
+        )
+    with pytest.raises(ProgrammingError, match="escalation is permanent"), wellbeing_db["engine"].begin() as conn:
+        conn.execute(text("SET LOCAL ROLE nexus_app"))
+        conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
+        conn.execute(
+            text("UPDATE behaviour_incidents SET escalated_case_id = NULL WHERE id = :id"),
+            {"id": incident["id"]},
+        )
+    _post(client, "behaviour-incidents/foreign-incident/escalate", body, 404)
+    sign_in(client, kc, **TEACHER)
+    _post(client, path, body, 403)
+    with wellbeing_db["engine"].begin() as conn:
+        grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m62.behaviour.read")
+        revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m62.behaviour.record")
+    try:
+        sign_in(client, kc, **TEACHER)
+        _post(client, path, body, 403)
+    finally:
+        with wellbeing_db["engine"].begin() as conn:
+            revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m62.behaviour.read")
+            grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m62.behaviour.record")
+    sign_in(client, kc, **MANAGER)
+    key = str(uuid4())
+    case = _post(client, path, body, 201, key=key).json()
+    assert case["leadStaffProfileId"] == incident["reportedByStaffProfileId"]
+    assert case["status"] == "open" and "narrative" not in case
+    assert _post(client, path, body, 201, key=key).json() == case
+    _post(client, path, body, 409)
+    assert client.get(API + f"behaviour-incidents/{incident['id']}").json()["escalatedCaseId"] == case["id"]
+    with wellbeing_db["engine"].begin() as conn:
+        assert conn.scalar(text("SELECT count(*) FROM safeguarding_cases")) == 1
+        assert (
+            conn.scalar(
+                text("SELECT escalated_case_id FROM behaviour_incidents WHERE id = :id"),
+                {"id": incident["id"]},
+            )
+            == case["id"]
+        )
+    other = _post(client, "safeguarding-cases", body, 201).json()
+    for replacement in (None, other["id"]):
+        with pytest.raises(ProgrammingError, match="escalation is permanent"), wellbeing_db["engine"].begin() as conn:
+            conn.execute(
+                text("UPDATE behaviour_incidents SET escalated_case_id = :case WHERE id = :id"),
+                {"case": replacement, "id": incident["id"]},
+            )
+        with pytest.raises(ProgrammingError, match="escalation is permanent"), wellbeing_db["engine"].begin() as conn:
+            conn.execute(text("SET LOCAL ROLE nexus_app"))
+            conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
+            conn.execute(
+                text("UPDATE behaviour_incidents SET escalated_case_id = :case WHERE id = :id"),
+                {"case": replacement, "id": incident["id"]},
+            )
+    with wellbeing_db["engine"].begin() as conn:
+        assert not conn.scalar(
+            text("SELECT has_column_privilege('nexus_app', 'behaviour_incidents', 'narrative', 'UPDATE')")
+        )
+        audits = list(conn.scalars(text("SELECT to_jsonb(audit_events)::text FROM audit_events")))
+        assert audits
+        assert all("Private escalation narrative" not in audit for audit in audits)
