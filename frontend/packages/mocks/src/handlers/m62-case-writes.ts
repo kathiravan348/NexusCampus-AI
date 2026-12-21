@@ -12,6 +12,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
+import { checkPiaFile, m62FileHandlers } from "./m62-files";
 import { found, get, ok } from "./route";
 import { appendAudit } from "./write";
 import {
@@ -159,6 +160,8 @@ function decide(ctx: WellbeingWriteContext, id: string | undefined) {
 
 function setting(ctx: WellbeingWriteContext) {
   const input = wellbeingInput(RiskSignalSettingInputSchema, ctx.raw);
+  if (input.enabled || input.piaFileId !== riskSetting(ctx.tenantId).piaFileId)
+    checkPiaFile(ctx.tenantId, input.piaFileId);
   const row = wellbeingInput(RiskSignalSettingSchema, {
     ...input,
     tenantId: ctx.tenantId,
@@ -179,6 +182,7 @@ function setting(ctx: WellbeingWriteContext) {
 }
 
 export const m62CaseWriteHandlers = [
+  ...m62FileHandlers,
   writeM62("post", "/behaviour-incidents/:id/escalate", [SAFEGUARDING], "required", escalate),
   writeM62("post", "/safeguarding-cases", [SAFEGUARDING], "required", openCase),
   writeM62("patch", "/safeguarding-cases/:id", [SAFEGUARDING], "required", updateCase),

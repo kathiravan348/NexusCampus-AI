@@ -3,6 +3,7 @@ import {
   SafeguardingCaseSchema,
   RiskSignalSchema,
   RiskSignalSettingSchema,
+  WellbeingFileUploadSchema,
   pageSchema,
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
@@ -78,8 +79,35 @@ it("decides signals only while enabled and requires a PIA to switch on", async (
   const list = await request("/risk-signals", "GET");
   expect(pageSchema(RiskSignalSchema).parse(await list.json()).items).toEqual([]);
   expect((await request(path, "POST", { decision: "dismissed" })).status).toBe(404);
+  const opaque = await request("/risk-signal-setting", "PUT", {
+    enabled: true,
+    piaFileId: "pia-1",
+  });
+  expect(opaque.status).toBe(422);
+  expect((await opaque.json()).error.details[0].path).toBe("piaFileId");
+  const bytes = new TextEncoder().encode("PIA");
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const sha256 = Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+  const response = await request("/wellbeing-files/uploads", "POST", {
+    purpose: "pia",
+    contentType: "application/pdf",
+    sizeBytes: bytes.length,
+    sha256,
+  });
+  expect(response.status).toBe(201);
+  const upload = WellbeingFileUploadSchema.parse(await response.json());
+  const form = new FormData();
+  for (const [key, value] of Object.entries(upload.upload.fields)) form.append(key, value);
+  form.append("file", new Blob([bytes], { type: "application/pdf" }));
+  expect((await fetch(upload.upload.url, { method: "POST", body: form })).status).toBe(204);
   expect(
-    (await request("/risk-signal-setting", "PUT", { enabled: true, piaFileId: "pia-1" })).status,
+    (await request(`/wellbeing-files/${upload.fileId}/complete`, "POST", {})).status,
+  ).toBe(200);
+  expect(
+    (await request("/risk-signal-setting", "PUT", { enabled: true, piaFileId: upload.fileId }))
+      .status,
   ).toBe(200);
   expect(
     RiskSignalSettingSchema.parse(await (await request("/risk-signal-setting", "GET")).json())

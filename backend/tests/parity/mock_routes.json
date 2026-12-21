@@ -2042,6 +2042,21 @@
   {
     "module": "M62",
     "method": "GET",
+    "path": "/wellbeing-files/{id}/file"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/{id}/complete"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/uploads"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
     "path": "/behaviour-incidents"
   },
   {

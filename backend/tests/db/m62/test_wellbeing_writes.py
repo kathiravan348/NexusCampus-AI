@@ -3,6 +3,7 @@
 import asyncio
 import json
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from typing import Any, cast
 from uuid import uuid4
 
@@ -15,7 +16,9 @@ from sqlalchemy.exc import IntegrityError, ProgrammingError
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.idempotency import _purpose
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.storage import FakeStore
 from nexus.core.vault import key_name
+from nexus.modules.m62 import files
 from tests.db.auth_fixtures import sign_in
 from tests.db.m60 import (
     API,
@@ -97,7 +100,9 @@ def test_session_replay(client: TestClient, kc: FakeKeycloak, wellbeing_db: dict
             revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m62.counselling.manage")
 
 
-def test_risk_switch_replay(client: TestClient, kc: FakeKeycloak, wellbeing_db: dict[str, Any]) -> None:
+def test_risk_switch_replay(
+    client: TestClient, kc: FakeKeycloak, wellbeing_db: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
     sign_in(client, kc, **MANAGER)
     cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
     reasons = ["Fictional attendance count"]
@@ -117,10 +122,33 @@ def test_risk_switch_replay(client: TestClient, kc: FakeKeycloak, wellbeing_db: 
     decision = {"decision": "dismissed"}
     _post(client, "risk-signals/risk-test/decide", decision, 404, key=key)
 
+    store = FakeStore(cast(FastAPI, client.app).state.settings)
+    monkeypatch.setattr(files, "object_store", lambda settings: store)
+    content = b"Fictional PIA"
+    upload = _post(
+        client,
+        "wellbeing-files/uploads",
+        {
+            "purpose": "pia",
+            "contentType": "application/pdf",
+            "sizeBytes": len(content),
+            "sha256": sha256(content).hexdigest(),
+        },
+        201,
+    ).json()
+    store.put(TENANT_A, upload["upload"]["fields"]["key"], "application/pdf", content)
+    _post(client, f"wellbeing-files/{upload['fileId']}/complete", {}, 200)
+    opaque = client.put(
+        API + "risk-signal-setting",
+        json={"enabled": True, "piaFileId": "pia-test"},
+        headers={CSRF_HEADER: client.cookies[CSRF_COOKIE], "Idempotency-Key": str(uuid4())},
+    )
+    assert opaque.status_code == 422 and opaque.json()["error"]["details"][0]["path"] == "piaFileId"
+
     def switch(enabled: bool) -> None:
         response = client.put(
             API + "risk-signal-setting",
-            json={"enabled": enabled, "piaFileId": "pia-test" if enabled else None},
+            json={"enabled": enabled, "piaFileId": upload["fileId"] if enabled else None},
             headers={CSRF_HEADER: client.cookies[CSRF_COOKIE], "Idempotency-Key": str(uuid4())},
         )
         assert response.status_code == 200, response.text

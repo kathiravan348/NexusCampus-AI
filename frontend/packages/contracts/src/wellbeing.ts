@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { FileIdSchema } from "./health";
+import {
+  FileIdSchema,
+  HealthFileSchema,
+  HealthFileUploadRequestSchema,
+  HealthFileUploadSchema,
+} from "./health";
 import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "./common";
 
 /**
@@ -291,3 +296,17 @@ export const RiskSignalSettingSchema = z
     message: "Changer and time must be set together",
   });
 export type RiskSignalSetting = z.infer<typeof RiskSignalSettingSchema>;
+
+
+export const WellbeingFileUploadRequestSchema = HealthFileUploadRequestSchema.omit({
+  learnerId: true,
+}).extend({ purpose: z.literal("pia") });
+export type WellbeingFileUploadRequest = z.infer<typeof WellbeingFileUploadRequestSchema>;
+
+export const WellbeingFileUploadSchema = HealthFileUploadSchema;
+export type WellbeingFileUpload = z.infer<typeof WellbeingFileUploadSchema>;
+
+export const WellbeingFileSchema = HealthFileSchema.omit({ learnerId: true }).extend({
+  purpose: z.literal("pia"),
+});
+export type WellbeingFile = z.infer<typeof WellbeingFileSchema>;
