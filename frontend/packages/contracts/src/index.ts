@@ -98,5 +98,3 @@ export * from "./international-inputs";
 export * from "./alumni";
 export * from "./alumni-inputs";
 export * from "./group-console";
-export { KpiUnitSchema, type KpiUnit } from "./homes";
-export { KpiUnitSchema as GroupKpiUnitSchema, type KpiUnit as GroupKpiUnit } from "./group-console";

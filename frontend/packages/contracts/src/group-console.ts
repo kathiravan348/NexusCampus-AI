@@ -26,8 +26,8 @@ export const GroupKpiCodeSchema = z.enum([
 ]);
 export type GroupKpiCode = z.infer<typeof GroupKpiCodeSchema>;
 
-export const KpiUnitSchema = z.enum(["count", "bps", "minor_units"]);
-export type KpiUnit = z.infer<typeof KpiUnitSchema>;
+export const GroupKpiUnitSchema = z.enum(["count", "bps", "minor_units"]);
+export type GroupKpiUnit = z.infer<typeof GroupKpiUnitSchema>;
 
 /**
  * Aggregates only: no person id, name or row ever appears.
@@ -42,7 +42,7 @@ export const GroupKpiValueSchema = z
     code: GroupKpiCodeSchema,
     periodFrom: IsoDateSchema,
     periodTo: IsoDateSchema,
-    unit: KpiUnitSchema,
+    unit: GroupKpiUnitSchema,
     value: z.int().min(0).nullable(),
     currency: CurrencyCodeSchema.nullable(),
     suppressed: z.boolean(),
