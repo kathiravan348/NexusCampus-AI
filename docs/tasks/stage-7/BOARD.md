@@ -24,7 +24,7 @@
 | NEX-662 | Contracts (M77): app profiles (brand from M02 theme), build requests and builds, store listings, signing-key references (OpenBao), release tracks | B | done | Codex | 661 |
 | NEX-663 | Contracts (M79): Edge nodes, enrolment, health, sync state and conflicts (append-only records stay append-only), modules served offline (L3) | B | done | Codex | 659 |
 | NEX-664 | Contracts (M80): devices (provider-neutral), device identity, readings, access hardware events (L3), energy meters; biometric templates never leave the device; energy suggestions (AI) | B | done | Codex | 663 |
-| NEX-665 | Contracts (M81): energy, water, waste and travel records, emission factors, carbon reports per period; report drafts (AI, a person approves) | B | planned | → Codex | 664 |
+| NEX-665 | Contracts (M81): energy, water, waste and travel records, emission factors, carbon reports per period; report drafts (AI, a person approves) | B | ready-for-review | Codex | 664 |
 | NEX-666 | Stage 7 access (mock only): permission catalogue, roles and entitlements for M73–M82 (`fixtures/stage7-access.ts`) | B | draft | — | 665 |
 | NEX-667 | Stage 7 fixtures (part 1): M73, M74, M82 for the 5 demo tenants and the Group | B | draft | — | 666 |
 | NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 667 |
