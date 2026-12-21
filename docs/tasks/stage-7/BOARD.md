@@ -8,7 +8,7 @@
 > module per task, ≤ 120 lines; a split is noted in the row.
 
 **Step:** design (D216; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
-**Module list and order:** proposed in D216, waiting for the Owner's OK. NEX-656 and NEX-657 do not depend on it.
+**Module list and order:** approved by the Owner as proposed in D216 (D224, 2026-12-21): M73, M74, M82, M75, M76, M78, M77, M79, M80, M81. NEX-658–684 may now be planned.
 > D217 (2026-12-21): NEX-685–710 are **estimated** build-step rows for the Owner's count and planning; they are
 > re-planned at the freeze (NEX-684) and may be merged, split or withdrawn then (as D208 / D209). Total: 55 tasks.
 > D218 (2026-12-21): NEX-711–737 are the Stage 6 completion backlog (section at the end, 27 rows). Total: 82 tasks.
@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|
 | NEX-656 | Contracts (M73): group KPIs (aggregates only, small counts suppressed), shared catalogues and adoption, inherited settings (locked / default) and overrides, franchise agreements and royalty statements, cross-campus comparison suggestions (AI, a person decides) | B | done | Claude | 146 |
 | NEX-657 | Contracts (M74): datasets (sealed fields never listed), report definitions (run with the viewer's permissions), runs and exports (D126 files), schedules (staff recipients only), dashboards and embeds, natural-language report drafts (AI, a person runs them) | B | done | Claude | 656 |
-| NEX-658 | Contracts (M82): service status and incidents, certifications, sub-processors, data-residency report per tenant (no tenant data on public pages) | B | draft | — | 146 |
+| NEX-658 | Contracts (M82): service status and incidents, certifications, sub-processors, data-residency report per tenant (no tenant data on public pages) | B | planned | → Codex | 146 |
 | NEX-659 | Contracts (M75): API clients and scopes (deny by default, secrets only in OpenBao), webhooks (signed) and deliveries, integration connections (provider key + external ids, D140 rule 1), sync jobs, LTI / OneRoster mappings, mapping suggestions (AI) | B | draft | — | 657 |
 | NEX-660 | Contracts (M76): extensions and versions (signed), declared permissions, institution approval and installs, themes and language packs, review process | B | draft | — | 659 |
 | NEX-661 | Contracts (M78): sites, pages and blocks, admissions landing pages (M08 enquiries), SEO, languages, publishing; page and copy drafts (AI, a person publishes) | B | draft | — | 146 |
@@ -89,9 +89,11 @@
 | NEX-714 | Screens (M53): out-pass gate status and overdue list | C | done | Codex | 713 |
 | NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) — **SP** | D | ready-for-review | Codex | 712 (migration) |
 | NEX-738 | Build (M62): PIA file upload (D126 flow, replaces the opaque id of D203) — split from NEX-715 (D220) — **SP** | D | planned | → Codex | 715 (migration) |
-| NEX-716 | Screens (M62): escalate action and PIA upload | C | draft | — | 715, 738 |
+| NEX-716 | Screens (M62): escalate action on an incident — split (D225) | C | planned | → Gemini | 715 |
+| NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | draft | — | 738, 716 |
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
-| NEX-718 | Screens (M61): medication order form, end order, consent upload | C | draft | — | 717 |
+| NEX-718 | Screens (M61): order write hooks and the "End order" action — split (D222) | C | planned | → Gemini | 717 |
+| NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | planned | → Gemini | 718 |
 | NEX-719 | Build (M56): issue, replace and block cards (last 4 only) and open wallets for new people (single and bulk from M02), audited — **SP** | D | draft | — | — |
 | NEX-720 | Screens (M56): issue card, open wallet, bulk open | C | draft | — | 719 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`), M57 stock movements from sales and returns — **SP** | D | draft | — | 719 |
