@@ -99,3 +99,4 @@ export * from "./alumni";
 export * from "./alumni-inputs";
 export * from "./group-console";
 export * from "./bi";
+export * as Trust from "./trust";
