@@ -896,7 +896,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m70.nav.summary",
     icon: HandHeart,
     permission: "m70.alumni.read",
-    offlineLevel: "L1",
+    offlineLevel: "L0",
     load: () => import("../modules/m70/AlumniPage"),
   },
   {

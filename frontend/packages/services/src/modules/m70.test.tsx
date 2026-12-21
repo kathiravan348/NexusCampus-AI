@@ -1,4 +1,5 @@
 import { TENANT, roleId } from "@nexus/mocks";
+import { useQueryClient } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { mockDb } from "../../../mocks/src/db";
@@ -11,6 +12,7 @@ import {
   useDonorSegments,
   useEndowmentFunds,
 } from "../index";
+import { shouldPersistQuery } from "../query";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
 startMockServer();
@@ -25,6 +27,7 @@ describe("M70 hooks", () => {
     const campaignId = "alcp-nb-library";
     const { result } = renderHook(
       () => ({
+        qc: useQueryClient(),
         alumni: useAlumni({ status: "active", graduationYear: 2026, consentToContact: true }),
         events: useAlumniEvents({ mode: "online", status: "completed" }),
         funds: useEndowmentFunds(),
@@ -51,5 +54,14 @@ describe("M70 hooks", () => {
       },
       { timeout: 5000 },
     );
+    const m70Queries = result.current.qc
+      .getQueryCache()
+      .getAll()
+      .filter((query) => query.queryKey.includes("m70"));
+    expect(m70Queries).toHaveLength(7);
+    for (const query of m70Queries) {
+      expect(query.meta?.["persist"]).toBe(false);
+      expect(shouldPersistQuery(query)).toBe(false);
+    }
   });
 });

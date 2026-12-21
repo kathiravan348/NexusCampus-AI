@@ -14,8 +14,8 @@ import { TransfersTab } from "./TransfersTab";
 
 /**
  * M69 International & mobility (NEX-532): read-only screens (D192 rules 5 and 7, D197).
- * Restricted to `m69.international.read` (deny by default). L1 online only: offline shows
- * "Needs a connection" and renders no cached rows. Only the selected tab mounts.
+ * Restricted to `m69.international.read` (deny by default). L1: cached rows stay visible
+ * offline under a status line; checklists are sealed and need a connection. Only the selected tab mounts.
  */
 export function InternationalPage() {
   const t = useText();
@@ -73,15 +73,12 @@ export function InternationalPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m69.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m69.page.intro")}</p>
       </header>
-      {!online ? (
+      {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
-          {t("m69.page.offline")}
+          {t("m69.page.offlineCached")}
         </p>
-      ) : canReadLearners ? (
-        <LearnerNamesProvider>{tabs}</LearnerNamesProvider>
-      ) : (
-        tabs
       )}
+      {canReadLearners ? <LearnerNamesProvider>{tabs}</LearnerNamesProvider> : tabs}
     </div>
   );
 }

@@ -169,16 +169,34 @@ describe("InternationalPage (M69)", () => {
     }
   });
 
-  it("shows Needs a connection and no cached rows when offline (L1)", async () => {
-    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  it("keeps cached learner rows visible offline under a status line and gates AI checklists (L1)", async () => {
     const fetch = vi.spyOn(globalThis, "fetch");
+    let onlineSpy: ReturnType<typeof vi.spyOn> | undefined;
     try {
       renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
-      expect(await screen.findByText("Needs a connection", {}, T)).toBeVisible();
-      expect(screen.queryByRole("tab", { name: "Learners" })).not.toBeInTheDocument();
-      for (const path of M69_PATHS) expect(requested(fetch.mock.calls, path)).toBe(false);
+      const learnerList = await screen.findByRole("list", { name: "Learners" }, T);
+      expect(await within(learnerList).findByText("Passport ending J7K2", {}, T)).toBeVisible();
+      expect(requested(fetch.mock.calls, "/mobility-checklists")).toBe(false);
+
+      fetch.mockClear();
+      onlineSpy = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+      window.dispatchEvent(new Event("offline"));
+
+      expect(
+        await screen.findByText(
+          "Offline: showing the records saved on this device. Changes need a connection.",
+          {},
+          T,
+        ),
+      ).toBeVisible();
+      expect(within(learnerList).getByText("Passport ending J7K2")).toBeVisible();
+
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "AI checklists" }));
+      expect(await screen.findByText("Connect to see checklists", {}, T)).toBeVisible();
+      expect(requested(fetch.mock.calls, "/mobility-checklists")).toBe(false);
     } finally {
-      online.mockRestore();
+      onlineSpy?.mockRestore();
+      window.dispatchEvent(new Event("online"));
       fetch.mockRestore();
     }
   });
