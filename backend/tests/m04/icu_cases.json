@@ -5892,6 +5892,10 @@
     "valid": true
   },
   {
+    "text": "Connect to see checklists",
+    "valid": true
+  },
+  {
     "text": "Connect to see payroll",
     "valid": true
   },
@@ -15509,6 +15513,10 @@
   },
   {
     "text": "Offline — showing previously loaded hostel records.",
+    "valid": true
+  },
+  {
+    "text": "Offline: showing the records saved on this device. Changes need a connection.",
     "valid": true
   },
   {
@@ -33380,6 +33388,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन: इस डिवाइस पर सहेजे गए रिकॉर्ड दिख रहे हैं। बदलावों के लिए कनेक्शन चाहिए।",
+    "valid": true
+  },
+  {
     "text": "ऑर्डर",
     "valid": true
   },
@@ -36637,6 +36649,10 @@
   },
   {
     "text": "चेकलिस्ट खारिज की गई",
+    "valid": true
+  },
+  {
+    "text": "चेकलिस्ट देखने के लिए कनेक्ट करें",
     "valid": true
   },
   {
@@ -52944,6 +52960,10 @@
     "valid": true
   },
   {
+    "text": "ஆஃப்லைன்: இந்தச் சாதனத்தில் சேமிக்கப்பட்ட பதிவுகள் காட்டப்படுகின்றன. மாற்றங்களுக்கு இணைப்பு தேவை.",
+    "valid": true
+  },
+  {
     "text": "ஆசிய-பசிபிக் (APAC)",
     "valid": true
   },
@@ -61329,6 +61349,10 @@
   },
   {
     "text": "சரிபார்ப்புப் பட்டியல் நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்புப் பட்டியல்களைப் பார்க்க இணைக்கவும்",
     "valid": true
   },
   {

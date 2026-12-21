@@ -197,12 +197,12 @@ describe("AlumniPage (M70)", () => {
     }
   });
 
-  it("shows Needs a connection and no cached rows when offline (L1)", async () => {
+  it("shows the route guard's Needs a connection heading and no tabs or requests when offline (L0)", async () => {
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     try {
       renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
-      expect(await screen.findByText("Needs a connection", {}, T)).toBeVisible();
+      expect(await screen.findByRole("heading", { name: "Needs a connection" }, T)).toBeVisible();
       expect(screen.queryByRole("tab", { name: "Alumni" })).not.toBeInTheDocument();
       for (const path of M70_PATHS) expect(requested(fetchSpy.mock.calls, path)).toBe(false);
     } finally {

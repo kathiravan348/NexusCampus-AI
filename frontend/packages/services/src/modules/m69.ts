@@ -16,7 +16,7 @@ import {
   type VisaStatus,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { NO_PERSIST, useScopedQuery } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const InternationalProfilePage = pageSchema(InternationalProfileSchema);
@@ -97,11 +97,13 @@ export function useCreditTransfers(filters: CreditTransferFilters = {}) {
   );
 }
 
-export function useMobilityChecklists(filters: MobilityChecklistFilters = {}) {
+export function useMobilityChecklists(filters: MobilityChecklistFilters = {}, enabled = true) {
   return useScopedQuery(
     (s) => queryKeys.m69.mobilityChecklists(s, filters),
     (c, signal) =>
       c.get("/mobility-checklists", MobilityChecklistPage, { ...all, ...filters }, { signal }),
+    enabled,
+    NO_PERSIST,
   );
 }
 
