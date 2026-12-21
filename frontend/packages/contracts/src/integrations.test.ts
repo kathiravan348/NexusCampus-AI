@@ -153,6 +153,7 @@ describe("Webhook subscriptions", () => {
   );
   it.each([
     { url: "http://example.test/events" },
+    { url: "https://user:pass@example.test/events" },
     { url: "invalid" },
     { eventTypes: ["invalid"] },
     { eventTypes: [webhook.eventTypes[0], webhook.eventTypes[0]] },

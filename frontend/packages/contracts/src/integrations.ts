@@ -59,7 +59,11 @@ export const WebhookSubscriptionSchema = z
     url: z
       .url()
       .max(2048)
-      .refine((url) => URL.canParse(url) && new URL(url).protocol === "https:", "HTTPS required"),
+      .refine((url) => URL.canParse(url) && new URL(url).protocol === "https:", "HTTPS required")
+      .refine(
+        (url) => !URL.canParse(url) || (!new URL(url).username && !new URL(url).password),
+        "No credentials in the URL",
+      ),
     eventTypes: z.array(EventTypeSchema).min(1).max(50),
     status: z.enum(["active", "paused", "disabled"]),
     signingSecretLast4: Last4Schema,
