@@ -93,7 +93,7 @@
 | NEX-740 | Screens (M62): PIA file upload on the risk-signal switch — split from NEX-716 (D225) | C | planned | → Gemini | 738, 716 |
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
 | NEX-718 | Screens (M61): order write hooks and the "End order" action — split (D222) | C | done | Gemini | 717 |
-| NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | planned | → Gemini | 718 |
+| NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | done | Gemini | 718 |
 | NEX-719 | Build (M56): issue, replace and block cards (last 4 only) and open wallets for new people (single and bulk from M02), audited — **SP** | D | draft | — | — |
 | NEX-720 | Screens (M56): issue card, open wallet, bulk open | C | draft | — | 719 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`), M57 stock movements from sales and returns — **SP** | D | draft | — | 719 |

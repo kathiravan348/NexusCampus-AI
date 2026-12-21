@@ -27343,6 +27343,66 @@
     "message": "Order ended",
     "description": "Status notice shown after a medication order is ended"
   },
+  "m61.medication.add.open": {
+    "message": "New order",
+    "description": "Button that opens the modal to add a new medication order"
+  },
+  "m61.medication.add.title": {
+    "message": "New medication order",
+    "description": "Title of the modal for creating a new medication order"
+  },
+  "m61.medication.field.name": {
+    "message": "Medication",
+    "description": "Label for the medication name input in the new medication order form"
+  },
+  "m61.medication.field.dose": {
+    "message": "Dose",
+    "description": "Label for the medication dose input in the new medication order form"
+  },
+  "m61.medication.field.route": {
+    "message": "Route",
+    "description": "Label for the medication route select in the new medication order form"
+  },
+  "m61.medication.field.schedule": {
+    "message": "Schedule",
+    "description": "Label for the medication schedule select in the new medication order form"
+  },
+  "m61.medication.field.instructions": {
+    "message": "Instructions",
+    "description": "Label for the medication instructions textarea in the new medication order form"
+  },
+  "m61.medication.field.startsOn": {
+    "message": "First day",
+    "description": "Label for the first day date input in the new medication order form"
+  },
+  "m61.medication.field.endsOn": {
+    "message": "Last day (optional)",
+    "description": "Label for the optional last day date input in the new medication order form"
+  },
+  "m61.medication.field.storedAt": {
+    "message": "Stored at",
+    "description": "Label for the medication storage location input in the new medication order form"
+  },
+  "m61.medication.field.consent": {
+    "message": "Guardian consent",
+    "description": "Legend label for the required guardian consent file upload in the new medication order form"
+  },
+  "m61.medication.add.required": {
+    "message": "Fill in this field",
+    "description": "Validation error shown when a required field in the new medication order form is empty"
+  },
+  "m61.medication.add.datesInvalid": {
+    "message": "The last day is before the first day, or the first day is too far back",
+    "description": "Validation error shown when a medication order's start date is more than 7 days in the past or end date is before the start date"
+  },
+  "m61.medication.add.consentRequired": {
+    "message": "Upload the guardian's consent",
+    "description": "Validation error shown when the guardian consent file is missing or rejected on the new medication order form"
+  },
+  "m61.medication.add.done": {
+    "message": "Order added",
+    "description": "Status notice shown after a new medication order is created"
+  },
   "m62.nav.title": {
     "message": "Wellbeing & safeguarding",
     "description": "M62 navigation title"

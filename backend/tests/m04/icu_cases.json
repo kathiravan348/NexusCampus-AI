@@ -7376,6 +7376,10 @@
     "valid": true
   },
   {
+    "text": "Dose",
+    "valid": true
+  },
+  {
     "text": "Dose given",
     "valid": true
   },
@@ -9736,6 +9740,10 @@
     "valid": true
   },
   {
+    "text": "Fill in this field",
+    "valid": true
+  },
+  {
     "text": "Filter by action",
     "valid": true
   },
@@ -9769,6 +9777,10 @@
   },
   {
     "text": "Fire",
+    "valid": true
+  },
+  {
+    "text": "First day",
     "valid": true
   },
   {
@@ -10365,6 +10377,10 @@
   },
   {
     "text": "Guardian approved: {time}",
+    "valid": true
+  },
+  {
+    "text": "Guardian consent",
     "valid": true
   },
   {
@@ -11128,6 +11144,10 @@
     "valid": true
   },
   {
+    "text": "Instructions",
+    "valid": true
+  },
+  {
     "text": "Instructor",
     "valid": true
   },
@@ -11673,6 +11693,10 @@
   },
   {
     "text": "Last day",
+    "valid": true
+  },
+  {
+    "text": "Last day (optional)",
     "valid": true
   },
   {
@@ -13557,6 +13581,14 @@
   },
   {
     "text": "New lesson plan",
+    "valid": true
+  },
+  {
+    "text": "New medication order",
+    "valid": true
+  },
+  {
+    "text": "New order",
     "valid": true
   },
   {
@@ -15837,6 +15869,10 @@
   },
   {
     "text": "Oral",
+    "valid": true
+  },
+  {
+    "text": "Order added",
     "valid": true
   },
   {
@@ -21476,6 +21512,10 @@
     "valid": true
   },
   {
+    "text": "Stored at",
+    "valid": true
+  },
+  {
     "text": "Stored at: {place}",
     "valid": true
   },
@@ -22345,6 +22385,10 @@
   },
   {
     "text": "The issuer URL must start with https://",
+    "valid": true
+  },
+  {
+    "text": "The last day is before the first day, or the first day is too far back",
     "valid": true
   },
   {
@@ -23649,6 +23693,10 @@
   },
   {
     "text": "Upload passport scan",
+    "valid": true
+  },
+  {
+    "text": "Upload the guardian's consent",
     "valid": true
   },
   {
@@ -28436,6 +28484,14 @@
     "valid": true
   },
   {
+    "text": "अंतिम दिन (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "अंतिम दिन पहले दिन से पहले है, या पहला दिन बहुत पुराना है",
+    "valid": true
+  },
+  {
     "text": "अंतिम पृष्ठ",
     "valid": true
   },
@@ -29301,6 +29357,14 @@
   },
   {
     "text": "अभिभावक अभिलेख",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक की सहमति अपलोड करें",
     "valid": true
   },
   {
@@ -30501,6 +30565,10 @@
   },
   {
     "text": "आदेश जारी करें",
+    "valid": true
+  },
+  {
+    "text": "आदेश जोड़ा गया",
     "valid": true
   },
   {
@@ -33912,6 +33980,10 @@
     "valid": true
   },
   {
+    "text": "कहाँ रखी है",
+    "valid": true
+  },
+  {
     "text": "काउंटर बिक्री दर्ज करें",
     "valid": true
   },
@@ -35809,6 +35881,10 @@
   },
   {
     "text": "खारिज करें",
+    "valid": true
+  },
+  {
+    "text": "खुराक",
     "valid": true
   },
   {
@@ -38400,6 +38476,10 @@
     "valid": true
   },
   {
+    "text": "देने का तरीका",
+    "valid": true
+  },
+  {
     "text": "देने का समय",
     "valid": true
   },
@@ -38684,11 +38764,19 @@
     "valid": true
   },
   {
+    "text": "नया आदेश",
+    "valid": true
+  },
+  {
     "text": "नया आयात",
     "valid": true
   },
   {
     "text": "नया क्लब बनाएँ और सक्रिय स्टाफ़ प्रमुख चुनें।",
+    "valid": true
+  },
+  {
+    "text": "नया दवा आदेश",
     "valid": true
   },
   {
@@ -39057,6 +39145,10 @@
   },
   {
     "text": "निर्णय सहेजें",
+    "valid": true
+  },
+  {
+    "text": "निर्देश",
     "valid": true
   },
   {
@@ -39957,6 +40049,10 @@
   },
   {
     "text": "पहचाना गया प्रारूप: {format}",
+    "valid": true
+  },
+  {
+    "text": "पहला दिन",
     "valid": true
   },
   {
@@ -44873,6 +44969,10 @@
   },
   {
     "text": "यह फ़ील्ड जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ील्ड भरें",
     "valid": true
   },
   {
@@ -52464,6 +52564,10 @@
     "valid": true
   },
   {
+    "text": "அறிவுறுத்தல்கள்",
+    "valid": true
+  },
+  {
     "text": "அறை",
     "valid": true
   },
@@ -52913,6 +53017,10 @@
   },
   {
     "text": "ஆட்சேர்ப்பை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "ஆணை சேர்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -55049,6 +55157,10 @@
   },
   {
     "text": "இந்தப் புலத்தில் சரியான மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் புலத்தை நிரப்புக",
     "valid": true
   },
   {
@@ -58380,6 +58492,14 @@
     "valid": true
   },
   {
+    "text": "கடைசி நாள் (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
+    "text": "கடைசி நாள் முதல் நாளுக்கு முன் உள்ளது, அல்லது முதல் நாள் மிகப் பழையது",
+    "valid": true
+  },
+  {
     "text": "கடைசி நாள்: {date}",
     "valid": true
   },
@@ -60553,6 +60673,10 @@
   },
   {
     "text": "கொடியைத் தள்ளுபடி செய்",
+    "valid": true
+  },
+  {
+    "text": "கொடுக்கும் முறை",
     "valid": true
   },
   {
@@ -68520,6 +68644,14 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலர் ஒப்புதலைப் பதிவேற்றுக",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாவலர் ஒப்புதல்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர் ஒப்புதல் பதிவு செய்யப்பட்டது",
     "valid": true
   },
@@ -68856,6 +68988,10 @@
     "valid": true
   },
   {
+    "text": "புதிய ஆணை",
+    "valid": true
+  },
+  {
     "text": "புதிய இறக்குமதி",
     "valid": true
   },
@@ -68913,6 +69049,10 @@
   },
   {
     "text": "புதிய மன்றத்தை உருவாக்கி செயலில் உள்ள பணியாளர் தலைவர்களை நியமிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "புதிய மருந்து ஆணை",
     "valid": true
   },
   {
@@ -71085,6 +71225,10 @@
   },
   {
     "text": "முதல்",
+    "valid": true
+  },
+  {
+    "text": "முதல் நாள்",
     "valid": true
   },
   {
@@ -74521,6 +74665,10 @@
   },
   {
     "text": "வேளைகள்: {services}",
+    "valid": true
+  },
+  {
+    "text": "வைக்கப்பட்ட இடம்",
     "valid": true
   },
   {
