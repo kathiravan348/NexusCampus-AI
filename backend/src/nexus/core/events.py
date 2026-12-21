@@ -48,11 +48,12 @@ async def emit_event(
     payload: dict[str, Any],
     schema_version: int = 1,
     occurred_at: datetime | None = None,
+    event_id: str | None = None,
 ) -> DomainEvent:
     """Validates and stores one event for `ctx` in the current transaction."""
     when = normalize_instant(occurred_at or datetime.now(UTC))
     event = DomainEvent(
-        event_id=new_id("evt"),
+        event_id=new_id("evt") if event_id is None else event_id,
         tenant_id=ctx.tenant_id,
         module_id=event_type[:3].upper(),
         event_type=event_type,

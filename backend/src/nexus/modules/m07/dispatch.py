@@ -2,7 +2,7 @@
 
 Events that notify people carry `payload.recipientPersonIds` (people of the tenant) and `payload.values` (the
 template's placeholders); `payload.urgent: true` marks a safety event that ignores quiet hours. For each recipient
-and channel with an enabled template:
+and channel with an enabled template (restricted to `payload.channels` when it is a list):
 
 1. template locale: the person's preferred locale → the institution default → English (exact tag first,
    then the same language, so `en` finds `en-IN`);
@@ -126,7 +126,10 @@ async def dispatch(db: AsyncSession, event: Event, channels: dict[str, Channel],
         text(TEMPLATE_SELECT + " WHERE event_type = :e AND enabled ORDER BY channel, locale"), {"e": event.event_type}
     )
     by_channel: dict[str, list[dict[str, Any]]] = {}
+    selected = event.payload.get("channels")
     for t in rows.mappings():
+        if isinstance(selected, list) and t["channel"] not in selected:
+            continue
         by_channel.setdefault(t["channel"], []).append(dict(t))
     default_locale = (
         await db.execute(text("SELECT default_locale FROM institutions ORDER BY created_at, id LIMIT 1"))

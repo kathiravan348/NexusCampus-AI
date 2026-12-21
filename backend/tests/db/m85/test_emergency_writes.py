@@ -7,7 +7,11 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from nexus.modules.m07.channels import LogChannel, dev_channels
+from nexus.settings import Settings
+from nexus.workers.outbox import notifications, run_once
 from tests.db.auth_fixtures import sign_in
 from tests.db.m60 import (
     GUARDIAN,
@@ -15,12 +19,113 @@ from tests.db.m60 import (
     OTHER_STAFF,
     TEACHER,
     TENANT_A,
+    TENANT_B,
     grant_role_permission,
     revoke_role_permission,
 )
 from tests.db.m60.test_visitor_writes import _post
 from tests.db.m85.test_emergency import emergency_db as emergency_db
 from tests.fake_keycloak import FakeKeycloak
+
+
+@pytest.mark.anyio
+async def test_broadcast_worker(client: TestClient, kc: FakeKeycloak, emergency_db: dict[str, Any]) -> None:
+    sign_in(client, kc, **MANAGER)
+    event = _post(
+        client, "emergency-events", {"kind": "fire", "mode": "drill", "title": "Drill", "campusId": None}, 201
+    ).json()
+    body = {
+        "eventId": event["id"],
+        "channels": ["sms", "push"],
+        "audiences": ["staff", "guardians"],
+        "message": "Proceed to assembly point",
+        "aiDraftId": None,
+    }
+    sent = _post(client, "emergency-broadcasts", body, 201).json()
+    assert sent["delivered"] == sent["failed"] == 0
+    _post(client, "emergency-broadcasts", body, 201)
+    _post(client, "emergency-broadcasts", {**body, "channels": ["email"]}, 201)
+    engine = emergency_db["engine"]
+    with engine.begin() as conn:
+        people = set(
+            conn.scalars(
+                text(
+                    "SELECT DISTINCT person_id FROM role_profiles "
+                    "WHERE tenant_id = :t AND kind IN ('staff', 'guardian')"
+                ),
+                {"t": TENANT_A},
+            )
+        )
+        outbox = conn.execute(
+            text("SELECT correlation_id, payload FROM domain_events_outbox WHERE event_id = :id"), {"id": sent["id"]}
+        ).one()
+        assert outbox.correlation_id == sent["id"]
+        assert set(outbox.payload["recipientPersonIds"]) == people
+        assert outbox.payload == {
+            "recipientPersonIds": outbox.payload["recipientPersonIds"],
+            "urgent": True,
+            "channels": body["channels"],
+            "values": {"message": body["message"]},
+        }
+        assert sent["queued"] == len(people)
+        assert (
+            conn.scalar(text("SELECT count(*) FROM notification_templates WHERE event_type = 'm85.broadcast.sent'"))
+            == 9
+        )
+        users = conn.execute(
+            text(
+                "SELECT DISTINCT u.id, u.person_id FROM users u JOIN role_profiles r ON r.person_id = u.person_id "
+                "WHERE r.tenant_id = :t AND r.kind IN ('staff', 'guardian') ORDER BY u.id LIMIT 2"
+            ),
+            {"t": TENANT_A},
+        ).all()
+        assert len(users) == 2
+        for index, (user, _) in enumerate(users):
+            conn.execute(
+                text(
+                    "INSERT INTO notification_preferences (id, tenant_id, user_id, channel, event_type, enabled, "
+                    "quiet_start, quiet_end, time_zone) VALUES (:id, :t, :u, 'sms', 'm85.broadcast.sent', "
+                    ":enabled, '00:00', '23:59', 'UTC')"
+                ),
+                {"id": f"m85-test-pref-{index}", "t": TENANT_A, "u": user, "enabled": index == 1},
+            )
+    async_engine = create_async_engine(emergency_db["urls"].app_url)
+    sink = LogChannel()
+    try:
+        assert (
+            await run_once(
+                async_sessionmaker(async_engine),
+                Settings(environment="test", region="in"),
+                notifications(dev_channels(sink)),
+            )
+            >= 3
+        )
+    finally:
+        await async_engine.dispose()
+        with engine.begin() as conn:
+            conn.execute(text("DELETE FROM notification_preferences WHERE id LIKE 'm85-test-pref-%'"))
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT recipient_person_id, channel, status FROM notification_deliveries WHERE event_id = :id"),
+            {"id": sent["id"]},
+        ).all()
+    delivered = {person for person, channel, status in rows if channel == "sms" and status == "sent"}
+    assert delivered
+    assert users[0].person_id not in delivered
+    assert users[1].person_id in delivered
+    assert all(status == "failed" for _, channel, status in rows if channel == "push")
+    assert all(channel in ("sms", "push") for _, channel, _ in rows)
+    assert {m.recipient_person_id for m in sink.sent if m.channel == "sms" and m.body == body["message"]} == delivered
+    found = next(row for row in client.get("/api/v1/emergency-broadcasts").json()["items"] if row["id"] == sent["id"])
+    assert found["delivered"] == len(delivered)
+    assert found["failed"] == len(people - delivered)
+    with engine.begin() as conn:
+        conn.execute(text("SET LOCAL ROLE nexus_app"))
+        conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_B})
+        assert (
+            conn.scalar(text("SELECT count(*) FROM notification_deliveries WHERE event_id = :id"), {"id": sent["id"]})
+            == 0
+        )
 
 
 def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, emergency_db: dict[str, Any]) -> None:
