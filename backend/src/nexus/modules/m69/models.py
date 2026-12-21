@@ -231,7 +231,7 @@ class Checklist(Base):
             "CASE WHEN jsonb_typeof(items) = 'array' THEN jsonb_array_length(items) BETWEEN 1 AND 20 ELSE false END",
             name="rule_2",
         ),
-        sa.CheckConstraint("cardinality(reasons) BETWEEN 1 AND 5 AND m53_valid_reasons(reasons)", name="rule_3"),
+        sa.CheckConstraint("reasons IS NULL OR reasons LIKE 'v1:%'", name="reasons_sealed"),
         sa.CheckConstraint("decision IN ('pending','accepted','dismissed')", name="rule_4"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_at IS NOT NULL)", name="rule_5"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_by_staff_profile_id IS NOT NULL)", name="rule_6"),
@@ -245,7 +245,7 @@ class Checklist(Base):
     learner_id: Mapped[str] = mapped_column(sa.String(128))
     destination_country: Mapped[str] = mapped_column(sa.Text())
     items: Mapped[list[dict[str, str]]] = mapped_column(JSONB())
-    reasons: Mapped[list[str]] = mapped_column(ARRAY(sa.Text()))
+    reasons: Mapped[str] = mapped_column(sa.Text())
     decision: Mapped[str] = mapped_column(sa.Text())
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

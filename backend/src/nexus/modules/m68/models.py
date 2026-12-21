@@ -5,7 +5,7 @@ from decimal import Decimal
 from uuid import UUID
 
 import sqlalchemy as sa
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from nexus.core.models import Base
@@ -39,7 +39,9 @@ class Internship(Base):
         sa.CheckConstraint("(stipend_monthly IS NULL) = (currency IS NULL)", name="rule_11"),
         sa.CheckConstraint("currency COLLATE \"C\" ~ '^[A-Z]{3}$'", name="rule_12"),
         sa.CheckConstraint("status IN ('planned','active','completed','terminated')", name="rule_13"),
-        sa.CheckConstraint(_label("terminated_reason", 300), name="rule_14"),
+        sa.CheckConstraint(
+            "terminated_reason IS NULL OR terminated_reason LIKE 'v1:%'", name="terminated_reason_sealed"
+        ),
         sa.CheckConstraint("(status = 'terminated') = (terminated_reason IS NOT NULL)", name="rule_15"),
         sa.CheckConstraint("updated_at >= created_at", name="rule_16"),
         sa.Index("ix_internships_tenant_starts_on", "tenant_id", "starts_on"),
@@ -77,11 +79,13 @@ class LogbookEntry(Base):
         sa.UniqueConstraint("tenant_id", "client_id"),
         sa.UniqueConstraint("tenant_id", "internship_id", "week_starting"),
         sa.CheckConstraint("extract(isodow from week_starting) = 1", name="rule_1"),
-        sa.CheckConstraint(_label("tasks", 2000), name="rule_2"),
-        sa.CheckConstraint(_label("learning", 2000), name="rule_3"),
+        sa.CheckConstraint("tasks IS NULL OR tasks LIKE 'v1:%'", name="tasks_sealed"),
+        sa.CheckConstraint("learning IS NULL OR learning LIKE 'v1:%'", name="learning_sealed"),
         sa.CheckConstraint("hours BETWEEN 0 AND 80 AND mod(hours, 0.25) = 0", name="rule_4"),
         sa.CheckConstraint("status IN ('draft','submitted','approved','returned')", name="rule_5"),
-        sa.CheckConstraint(_label("supervisor_comment", 500), name="rule_6"),
+        sa.CheckConstraint(
+            "supervisor_comment IS NULL OR supervisor_comment LIKE 'v1:%'", name="supervisor_comment_sealed"
+        ),
         sa.CheckConstraint("status <> 'returned' OR supervisor_comment IS NOT NULL", name="rule_7"),
         sa.CheckConstraint("(status = 'approved') = (approved_at IS NOT NULL)", name="rule_8"),
         sa.CheckConstraint(
@@ -119,7 +123,7 @@ class EmployerReview(Base):
             "CASE WHEN jsonb_typeof(ratings) = 'array' THEN jsonb_array_length(ratings) BETWEEN 1 AND 8 ELSE false END",
             name="rule_2",
         ),
-        sa.CheckConstraint(_label("comments", 2000), name="rule_3"),
+        sa.CheckConstraint("comments IS NULL OR comments LIKE 'v1:%'", name="comments_sealed"),
         sa.CheckConstraint("submitted_via IN ('portal_link','mentor_entry')", name="rule_4"),
         sa.Index("ix_employer_reviews_tenant_internship_id", "tenant_id", "internship_id"),
     )
@@ -145,8 +149,8 @@ class LogbookSummary(Base):
             ["role_profiles.id", "role_profiles.tenant_id"],
         ),
         sa.CheckConstraint("from_week <= to_week", name="rule_1"),
-        sa.CheckConstraint(_label("summary", 2000), name="rule_2"),
-        sa.CheckConstraint("cardinality(reasons) BETWEEN 1 AND 5 AND m67_labels(reasons,300)", name="rule_3"),
+        sa.CheckConstraint("summary IS NULL OR summary LIKE 'v1:%'", name="summary_sealed"),
+        sa.CheckConstraint("reasons IS NULL OR reasons LIKE 'v1:%'", name="reasons_sealed"),
         sa.CheckConstraint("decision IN ('pending','accepted','edited','rejected')", name="rule_4"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_by_staff_profile_id IS NOT NULL)", name="rule_5"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_at IS NOT NULL)", name="rule_6"),
@@ -161,7 +165,7 @@ class LogbookSummary(Base):
     from_week: Mapped[date] = mapped_column(sa.Date())
     to_week: Mapped[date] = mapped_column(sa.Date())
     summary: Mapped[str] = mapped_column(sa.Text())
-    reasons: Mapped[list[str]] = mapped_column(ARRAY(sa.Text()))
+    reasons: Mapped[str] = mapped_column(sa.Text())
     decision: Mapped[str] = mapped_column(sa.Text())
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

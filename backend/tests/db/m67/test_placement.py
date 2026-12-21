@@ -159,14 +159,14 @@ def test_contract_constraints(client: TestClient, kc: FakeKeycloak, placement_db
             text("""
                 INSERT INTO resume_reviews (id, tenant_id, learner_id, application_id, suggestions, reasons, created_at)
                 VALUES ('m67-review', :tenant, :learner, 'm67-application',
-                    '[{"section":"Experience","suggestion":"Describe achievements"}]'::jsonb, ARRAY['Examples'], now())
+                    '[{"section":"Experience","suggestion":"Describe achievements"}]'::jsonb, 'v1:unreadable', now())
             """),
             {"tenant": TENANT_A, **ids},
         )
         conn.execute(
             text("""
                 INSERT INTO job_matches (id, tenant_id, learner_id, drive_id, band, reasons, decision, created_at)
-                VALUES ('m67-match', :tenant, :learner, :drive, 'strong', ARRAY['Skills'], 'pending', now())
+                VALUES ('m67-match', :tenant, :learner, :drive, 'strong', 'v1:unreadable', 'pending', now())
             """),
             {"tenant": TENANT_A, "drive": drive["id"], **ids},
         )
@@ -279,8 +279,8 @@ def test_contract_constraints(client: TestClient, kc: FakeKeycloak, placement_db
             (
                 "suggestions = '{}'::jsonb",
                 "suggestions = '[]'::jsonb",
-                "reasons = ARRAY[]::text[]",
-                "reasons = ARRAY[' ']",
+                "reasons = ''",
+                "reasons = 'plaintext'",
             ),
         ),
         (
@@ -288,8 +288,8 @@ def test_contract_constraints(client: TestClient, kc: FakeKeycloak, placement_db
             "m67-match",
             (
                 "band = 'unknown'",
-                "reasons = ARRAY[]::text[]",
-                "reasons = ARRAY[' ']",
+                "reasons = ''",
+                "reasons = 'plaintext'",
                 "decision = 'unknown'",
                 "decision = 'shown'",
                 "decision = 'shown', decided_by_staff_profile_id = :staff",

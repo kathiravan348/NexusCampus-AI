@@ -82,7 +82,9 @@ Decider = Annotated[Writer, Depends(_guard(service.DECIDE), scope="function")]
 FileWriter = Annotated[Writer, Depends(_guard(None), scope="function")]
 
 
-async def claim(writer: Writer, request: Request, *, upload: bool = False, body_hash: bool = False) -> None:
+async def claim(
+    writer: Writer, request: Request, *, upload: bool = False, body_hash: bool = False, private: bool = False
+) -> None:
     key = request.headers.get(idempotency.HEADER, "").strip()
     if not key or ((upload or body_hash) and (len(key) > 128 or any(not 32 <= ord(c) <= 126 for c in key))):
         raise invalid_field("Idempotency-Key")
@@ -91,14 +93,16 @@ async def claim(writer: Writer, request: Request, *, upload: bool = False, body_
     key = sha256(repr(scope).encode()).hexdigest()
     headers = [(name, value) for name, value in request.scope["headers"] if name != _HEADER]
     headers.append((_HEADER, key.encode()))
-    body = await request.body() if upload or body_hash else b""
+    body = await request.body() if upload or body_hash or private else b""
 
     async def receive() -> Message:
         return {"type": "http.request", "body": body}
 
     scoped = Request({**request.scope, "headers": headers}, receive)
     try:
-        await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M69")
+        await idempotency.claim(
+            ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M69", replay_from_handler=private
+        )
     except idempotency.Replay as replay:
         data = replay.body
         if not isinstance(data, dict):
@@ -188,12 +192,18 @@ async def transfer_decide(writer: Decider, request: Request, row_id: str) -> Tra
 
 
 @router.post("/mobility-checklists/{row_id}/decide")
-async def checklist_decide(writer: Manager, request: Request, row_id: str) -> ChecklistOut:
-    await claim(writer, request)
+async def checklist_decide(writer: Manager, request: Request, row_id: str, response: Response) -> ChecklistOut:
+    await claim(writer, request, private=True)
     row = await service.row_of(writer.auth, Checklist, row_id)
+    status = idempotency.replay_status(request)
+    if status is not None:
+        idempotency.answer_replay(response, status)
+        return await service.checklist_out(row, request.app.state.field_cipher)
     if row.decision != "pending":
         raise conflict()
-    return await writes.decide_checklist(writer, row, _parse(DecideChecklist, await request.body()))
+    return await writes.decide_checklist(
+        writer, row, _parse(DecideChecklist, await request.body()), request.app.state.field_cipher
+    )
 
 
 @router.post("/international-files/uploads", status_code=201)

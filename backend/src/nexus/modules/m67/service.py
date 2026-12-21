@@ -1,13 +1,14 @@
 """M67 scoped reads and contract mapping."""
 
+import json
+
 from sqlalchemy import Select, select
 
-from nexus.core.errors import ApiError
 from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m13.models import Learner
-from nexus.modules.m47.service import not_found
+from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m53.service import profiles
 from nexus.modules.m54.service import values
 from nexus.modules.m60.service import JS_WHITESPACE
@@ -21,7 +22,7 @@ from nexus.modules.m67.models import (
     Recruiter,
     ResumeReview,
 )
-from nexus.modules.m67.schemas import DriveOut, GuidanceOut, PlacementFileOut
+from nexus.modules.m67.schemas import DriveOut, GuidanceOut, JobMatchOut, PlacementFileOut, ResumeReviewOut
 
 READ = "m67.placement.read"
 MANAGE = "m67.placement.manage"
@@ -67,23 +68,12 @@ async def drive_out(auth: Authorized, row: Drive) -> DriveOut:
 
 
 async def guidance_out(auth: Authorized, row: Guidance, cipher: FieldCipher) -> GuidanceOut:
-    try:
-        plain = {}
-        for field, limit in (("notes", 2000), ("next_step", 300)):
-            sealed = getattr(row, field)
-            value = (
-                None
-                if sealed is None
-                else await cipher.decrypt(key_name(row.tenant_id, "field_health"), f"guidance_sessions.{field}", sealed)
-            )
-            if value is not None and (
-                not value or value.strip(JS_WHITESPACE) != value or len(value.encode("utf-16-le")) > limit * 2
-            ):
-                raise ValueError("Invalid sealed field")
-            plain[field] = value
-        return GuidanceOut.model_validate({**values(row, GuidanceOut, "notes", "next_step"), **plain})
-    except (FieldUnreadable, KeyDestroyed, ValueError):
-        raise ApiError(500, "internal", "Could not read the guidance session.") from None
+    plain = {}
+    for field, limit in (("topic", 120), ("notes", 2000), ("next_step", 300)):
+        plain[field] = await reveal_text(
+            cipher, row.tenant_id, f"guidance_sessions.{field}", getattr(row, field), limit, purpose="field_health"
+        )
+    return GuidanceOut.model_validate({**values(row, GuidanceOut, "topic", "notes", "next_step"), **plain})
 
 
 def file_out(row: PlacementFile) -> PlacementFileOut:
@@ -91,5 +81,64 @@ def file_out(row: PlacementFile) -> PlacementFileOut:
         {
             **values(row, PlacementFileOut, "uploaded_by_profile_id"),
             "uploaded_by_profile_id": row.uploaded_by_learner_id or row.uploaded_by_staff_profile_id,
+        }
+    )
+
+
+async def seal_text(cipher: FieldCipher, tenant: str, field: str, value: str) -> str:
+    try:
+        return await cipher.encrypt(key_name(tenant, "tenant_data"), field, value)
+    except KeyDestroyed:
+        raise conflict() from None
+
+
+def valid_text(value: object, limit: int) -> bool:
+    return (
+        isinstance(value, str)
+        and bool(value)
+        and value.strip(JS_WHITESPACE) == value
+        and len(value.encode("utf-16-le")) <= limit * 2
+    )
+
+
+async def reveal_text(
+    cipher: FieldCipher, tenant: str, field: str, sealed: str | None, limit: int, *, purpose: str = "tenant_data"
+) -> str | None:
+    if sealed is None:
+        return None
+    try:
+        plain = await cipher.decrypt(key_name(tenant, purpose), field, sealed)
+        return plain if valid_text(plain, limit) else None
+    except (KeyDestroyed, FieldUnreadable, ValueError):
+        return None
+
+
+async def reveal_reasons(cipher: FieldCipher, tenant: str, field: str, sealed: str) -> list[str] | None:
+    try:
+        plain = await cipher.decrypt(key_name(tenant, "tenant_data"), field, sealed)
+        reasons = json.loads(plain)
+        if isinstance(reasons, list) and 1 <= len(reasons) <= 5 and all(valid_text(reason, 300) for reason in reasons):
+            return [str(reason) for reason in reasons]
+    except (KeyDestroyed, FieldUnreadable, ValueError):
+        pass
+    return None
+
+
+async def resume_out(row: ResumeReview, cipher: FieldCipher) -> ResumeReviewOut:
+    return ResumeReviewOut.model_validate(
+        {
+            **values(row, ResumeReviewOut, "reasons", "ai_generated"),
+            "ai_generated": True,
+            "reasons": await reveal_reasons(cipher, row.tenant_id, "resume_reviews.reasons", row.reasons),
+        }
+    )
+
+
+async def match_out(row: JobMatch, cipher: FieldCipher) -> JobMatchOut:
+    return JobMatchOut.model_validate(
+        {
+            **values(row, JobMatchOut, "reasons", "ai_generated"),
+            "ai_generated": True,
+            "reasons": await reveal_reasons(cipher, row.tenant_id, "job_matches.reasons", row.reasons),
         }
     )

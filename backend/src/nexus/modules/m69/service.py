@@ -11,9 +11,10 @@ from nexus.modules.m15.models import Subject
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m54.service import values
 from nexus.modules.m60.service import JS_WHITESPACE
+from nexus.modules.m67.service import reveal_reasons
 from nexus.modules.m67.service import staff_actor as staff_actor
 from nexus.modules.m69.models import Agreement, Checklist, Enrolment, InternationalFile, Profile, Transfer, Visa
-from nexus.modules.m69.schemas import TransferOut, VisaOut
+from nexus.modules.m69.schemas import ChecklistOut, TransferOut, VisaOut
 
 READ = "m69.international.read"
 MANAGE = "m69.international.manage"
@@ -66,5 +67,15 @@ async def transfer_out(row: Transfer, cipher: FieldCipher) -> TransferOut:
         {
             **values(row, TransferOut, "reason"),
             "reason": await reveal(cipher, row.tenant_id, "credit_transfers.reason", row.reason),
+        }
+    )
+
+
+async def checklist_out(row: Checklist, cipher: FieldCipher) -> ChecklistOut:
+    return ChecklistOut.model_validate(
+        {
+            **values(row, ChecklistOut, "reasons", "ai_generated"),
+            "ai_generated": True,
+            "reasons": await reveal_reasons(cipher, row.tenant_id, "mobility_checklists.reasons", row.reasons),
         }
     )

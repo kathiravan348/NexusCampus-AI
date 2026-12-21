@@ -134,7 +134,10 @@ async def guidance_sessions(
 
 @router.get("/resume-reviews")
 async def resume_reviews(
-    auth: Read, page: Paging, application_id: Annotated[str | None, Query(alias="applicationId")] = None
+    auth: Read,
+    request: Request,
+    page: Paging,
+    application_id: Annotated[str | None, Query(alias="applicationId")] = None,
 ) -> Page[ResumeReviewOut]:
     application_id = filter_value(application_id, "applicationId")
     if application_id is not None:
@@ -143,12 +146,17 @@ async def resume_reviews(
     if application_id is not None:
         stmt = stmt.where(ResumeReview.application_id == application_id)
     stmt = stmt.where(ResumeReview.learner_id.in_(service.own_learners(auth)))
-    return await read_page(auth, stmt, ResumeReviewOut, page)
+
+    async def mapper(auth: Authorized, row: ResumeReview) -> ResumeReviewOut:
+        return await service.resume_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)
 
 
 @router.get("/job-matches")
 async def job_matches(
     auth: Read,
+    request: Request,
     page: Paging,
     decision: str | None = None,
     drive_id: Annotated[str | None, Query(alias="driveId")] = None,
@@ -164,4 +172,8 @@ async def job_matches(
         stmt = stmt.where(JobMatch.drive_id == drive_id)
     if not auth.grants.has(service.DECIDE):
         stmt = stmt.where(JobMatch.learner_id.in_(service.own_learners(auth)), JobMatch.decision == "shown")
-    return await read_page(auth, stmt, JobMatchOut, page)
+
+    async def mapper(auth: Authorized, row: JobMatch) -> JobMatchOut:
+        return await service.match_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)

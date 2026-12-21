@@ -26,12 +26,27 @@ def test_staff_writes(client: TestClient, kc: FakeKeycloak, internships_db: Engi
     row = first.json()
     path = API + f"internships/{row['id']}"
     assert client.patch(path, json={}, headers=key()).status_code == 422
-    review = {"stage": "mid", "ratings": [{"criterion": "Skills", "score": 4}], "comments": None, "recommendHire": None}
+    review = {
+        "stage": "mid",
+        "ratings": [{"criterion": "Skills", "score": 4}],
+        "comments": "Excellent work",
+        "recommendHire": None,
+    }
     post(client, f"internships/{row['id']}/employer-reviews", review, 409)
     assert client.patch(path, json={"status": "completed"}, headers=key()).status_code == 409
     assert client.patch(path, json={"status": "active"}, headers=key()).status_code == 200
-    saved = post(client, f"internships/{row['id']}/employer-reviews", review, 201)
+    headers = key()
+    endpoint = API + f"internships/{row['id']}/employer-reviews"
+    created = client.post(endpoint, json=review, headers=headers)
+    assert created.status_code == 201
+    saved = created.json()
+    replay = client.post(endpoint, json=review, headers=headers)
+    assert replay.status_code == 200 and replay.json() == saved
     assert saved["submittedVia"] == "mentor_entry"
+    assert saved["comments"] == "Excellent work"
+    with internships_db.begin() as conn:
+        sealed = conn.scalar(text("SELECT comments FROM employer_reviews WHERE id = :id"), {"id": saved["id"]})
+        assert sealed and sealed.startswith("v1:")
     for statement in (
         "UPDATE employer_reviews SET stage = stage",
         "DELETE FROM employer_reviews",
@@ -47,6 +62,12 @@ def test_staff_writes(client: TestClient, kc: FakeKeycloak, internships_db: Engi
     assert client.patch(path, json={"status": "terminated"}, headers=key()).status_code == 422
     reply = client.patch(path, json={"status": "terminated", "terminatedReason": "Ended"}, headers=key())
     assert reply.status_code == 200
+    assert reply.json()["terminatedReason"] == "Ended"
+    with internships_db.begin() as conn:
+        sealed = conn.scalar(text("SELECT terminated_reason FROM internships WHERE id = :id"), {"id": other["id"]})
+        assert sealed and sealed.startswith("v1:")
+    with pytest.raises(DBAPIError), internships_db.begin() as conn:
+        conn.execute(text("UPDATE internships SET terminated_reason = 'plaintext' WHERE id = :id"), {"id": other["id"]})
     with internships_db.begin() as conn:
         nonstaff = conn.scalar(text("SELECT role_profile_id FROM learners WHERE id = :id"), {"id": body["learnerId"]})
     post(client, "internships", {**body, "mentorStaffProfileId": nonstaff}, 409)

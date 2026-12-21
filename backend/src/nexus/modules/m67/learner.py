@@ -1,5 +1,6 @@
 """M67 learner writes."""
 
+import json
 from datetime import UTC, datetime
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -7,6 +8,7 @@ from zoneinfo import ZoneInfo
 from pydantic.alias_generators import to_camel
 from sqlalchemy import func, select
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m01.models import Institution
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
@@ -78,7 +80,7 @@ async def respond(writer: Writer, row: Offer, body: ResponseIn) -> OfferOut:
     return OfferOut.model_validate(row, from_attributes=True)
 
 
-async def review(writer: Writer, body: ReviewIn) -> ResumeReviewOut:
+async def review(writer: Writer, body: ReviewIn, cipher: FieldCipher, row_id: str) -> ResumeReviewOut:
     auth = writer.auth
     db = auth.ctx.db
     if body.application_id is not None:
@@ -99,14 +101,19 @@ async def review(writer: Writer, body: ReviewIn) -> ResumeReviewOut:
     if count is not None and count >= 3:
         raise conflict()
     row = ResumeReview(
-        id=f"resume-review-{uuid4()}",
+        id=row_id,
         tenant_id=auth.ctx.tenant.tenant_id,
         learner_id=writer.staff_id,
         application_id=body.application_id,
         suggestions=[{"section": "Experience", "suggestion": "Describe achievements using specific examples."}],
-        reasons=["Specific examples help readers understand experience."],
+        reasons=await service.seal_text(
+            cipher,
+            auth.ctx.tenant.tenant_id,
+            "resume_reviews.reasons",
+            json.dumps(["Specific examples help readers understand experience."]),
+        ),
         created_at=now,
     )
     db.add(row)
     await writer.audit("resumeReview", row.id, *(to_camel(name) for name in ResumeReviewOut.model_fields))
-    return ResumeReviewOut.model_validate(row, from_attributes=True)
+    return await service.resume_out(row, cipher)

@@ -223,9 +223,9 @@ async def decide_transfer(writer: Writer, row: Transfer, body: DecideTransfer, c
     return await service.transfer_out(row, cipher)
 
 
-async def decide_checklist(writer: Writer, row: Checklist, body: DecideChecklist) -> ChecklistOut:
+async def decide_checklist(writer: Writer, row: Checklist, body: DecideChecklist, cipher: FieldCipher) -> ChecklistOut:
     row.decision = body.decision
     row.decided_by_staff_profile_id = writer.staff_id
     row.decided_at = datetime.now(UTC)
     await writer.audit("mobilityChecklist", row.id, "decision", "decidedByStaffProfileId", "decidedAt")
-    return ChecklistOut.model_validate(row, from_attributes=True)
+    return await service.checklist_out(row, cipher)

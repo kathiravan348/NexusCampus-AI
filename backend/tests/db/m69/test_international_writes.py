@@ -1,11 +1,16 @@
 """M69 staff decisions and transitions."""
 
+from typing import cast
+
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
+from nexus.core.vault import key_name
 from tests.db.auth_fixtures import sign_in
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, grant_role_permission, revoke_role_permission, tenant_ids
@@ -77,6 +82,15 @@ def test_transitions(client: TestClient, kc: FakeKeycloak, international_db: Eng
 
 def test_checklist_decision(client: TestClient, kc: FakeKeycloak, international_db: Engine) -> None:
     manager(client, kc)
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
+    assert client.portal is not None
+    reasons = '["Travel requirements"]'
+    sealed = client.portal.call(
+        cipher.encrypt, key_name(TENANT_A, "tenant_data"), "mobility_checklists.reasons", reasons
+    )
+    wrong = client.portal.call(
+        cipher.encrypt, key_name(TENANT_A, "field_health"), "mobility_checklists.reasons", reasons
+    )
     with international_db.begin() as conn:
         learner = tenant_ids(conn, TENANT_A)["learner"]
         conn.execute(
@@ -85,25 +99,42 @@ def test_checklist_decision(client: TestClient, kc: FakeKeycloak, international_
                     (id, tenant_id, learner_id, destination_country, items, reasons, decision, created_at)
                 VALUES ('m69-checklist', :tenant, :learner, 'IN',
                     '[{"document":"Travel consent","why":"Required"}]'::jsonb,
-                    ARRAY['Travel requirements'], 'pending', now())
+                    :sealed, 'pending', now())
             """),
-            {"tenant": TENANT_A, "learner": learner},
+            {"tenant": TENANT_A, "learner": learner, "sealed": sealed},
         )
     rows = client.get(API + "mobility-checklists?decision=pending").json()["items"]
     assert rows[0]["aiGenerated"] is True
+    assert rows[0]["reasons"] == ["Travel requirements"]
     for change in (
         "destination_country = 'invalid'",
         "items = '{}'::jsonb",
         "items = '[]'::jsonb",
-        "reasons = ARRAY[]::text[]",
-        "reasons = ARRAY[' ']",
+        "reasons = ''",
+        "reasons = 'plaintext'",
         "decision = 'unknown'",
         "decision = 'accepted'",
         "decided_at = now()",
     ):
         with pytest.raises(IntegrityError), international_db.begin() as conn:
             conn.execute(text(f"UPDATE mobility_checklists SET {change}"))  # noqa: S608
-    result = post(client, "mobility-checklists/m69-checklist/decide", {"decision": "accepted"}, 200)
+    headers = key()
+    path = API + "mobility-checklists/m69-checklist/decide"
+    body = {"decision": "accepted"}
+    decision = client.post(path, json=body, headers=headers)
+    assert decision.status_code == 200, decision.text
+    assert decision.json()["reasons"] == ["Travel requirements"]
+    with international_db.begin() as conn:
+        stored = conn.scalar(text("SELECT reasons FROM mobility_checklists WHERE id = 'm69-checklist'"))
+        assert stored == sealed and stored.startswith("v1:")
+        conn.execute(
+            text("UPDATE mobility_checklists SET reasons = :wrong WHERE id = 'm69-checklist'"), {"wrong": wrong}
+        )
+    assert client.get(API + "mobility-checklists?decision=accepted").json()["items"][0]["reasons"] is None
+    replay = client.post(path, json=body, headers=headers)
+    assert replay.status_code == 200
+    result = replay.json()
+    assert result["reasons"] is None
     assert result["decidedByStaffProfileId"]
     assert result["decidedAt"]
     post(client, "mobility-checklists/m69-checklist/decide", {"decision": "dismissed"}, 409)

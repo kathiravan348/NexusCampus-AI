@@ -20,7 +20,7 @@ from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m67.service import staff_actor
 from nexus.modules.m68 import logbook, service, writes
-from nexus.modules.m68.models import LogbookEntry, LogbookSummary
+from nexus.modules.m68.models import EmployerReview, LogbookEntry, LogbookSummary
 from nexus.modules.m68.schemas import (
     DecideIn,
     EmployerReviewOut,
@@ -69,14 +69,15 @@ LearnerWriter = Annotated[Writer, Depends(_guard(service.WRITE), scope="function
 Approver = Annotated[Writer, Depends(_guard(service.APPROVE), scope="function")]
 
 
-async def claim(writer: Writer, request: Request) -> None:
+async def claim(writer: Writer, request: Request, *, private: bool = False) -> str:
     key = request.headers.get(idempotency.HEADER, "").strip()
     if not key:
         raise invalid_field("Idempotency-Key")
     ctx = writer.auth.ctx
     scope = ("M68", ctx.tenant.tenant_id, ctx.user_id, request.method, request.url.path, key)
     headers = [(name, value) for name, value in request.scope["headers"] if name != _HEADER]
-    headers.append((_HEADER, sha256(repr(scope).encode()).hexdigest().encode()))
+    key = sha256(repr(scope).encode()).hexdigest()
+    headers.append((_HEADER, key.encode()))
     body = await request.body()
 
     async def receive() -> Message:
@@ -84,9 +85,12 @@ async def claim(writer: Writer, request: Request) -> None:
 
     scoped = Request({**request.scope, "headers": headers}, receive)
     try:
-        await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M68")
+        await idempotency.claim(
+            ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M68", replay_from_handler=private
+        )
     except idempotency.Replay as replay:
         raise idempotency.Replay(200, replay.body) from None
+    return key
 
 
 @router.post("/internships", status_code=201)
@@ -96,17 +100,30 @@ async def create(writer: Manager, request: Request) -> InternshipOut:
 
 
 @router.patch("/internships/{row_id}")
-async def patch(writer: Manager, request: Request, row_id: str) -> InternshipOut:
+async def patch(writer: Manager, request: Request, row_id: str, response: Response) -> InternshipOut:
     row = await service.scoped(writer.auth, row_id, write=True)
-    await claim(writer, request)
-    return await writes.patch(writer, row, _parse(InternshipPatch, await request.body()))
+    await claim(writer, request, private=True)
+    if idempotency.replay_status(request) is not None:
+        idempotency.answer_replay(response, 200)
+        return await service.internship_out(row, request.app.state.field_cipher)
+    return await writes.patch(
+        writer, row, _parse(InternshipPatch, await request.body()), request.app.state.field_cipher
+    )
 
 
 @router.post("/internships/{row_id}/employer-reviews", status_code=201)
-async def review(writer: Reviewer, request: Request, row_id: str) -> EmployerReviewOut:
+async def review(writer: Reviewer, request: Request, row_id: str, response: Response) -> EmployerReviewOut:
     row = await service.scoped(writer.auth, row_id, write=True)
-    await claim(writer, request)
-    return await writes.review(writer, row, _parse(ReviewIn, await request.body()))
+    key = await claim(writer, request, private=True)
+    review_id = f"employer-review-{key}"
+    cipher = request.app.state.field_cipher
+    if idempotency.replay_status(request) is not None:
+        saved = await service.row_of(writer.auth, EmployerReview, review_id)
+        if saved.internship_id != row.id:
+            raise not_found()
+        idempotency.answer_replay(response, 200)
+        return await service.review_out(saved, cipher)
+    return await writes.review(writer, row, _parse(ReviewIn, await request.body()), cipher, review_id)
 
 
 @router.post("/logbook-entries", status_code=201)
@@ -119,7 +136,7 @@ async def save(writer: LearnerWriter, request: Request, response: Response) -> L
     if not isinstance(data, dict) or not isinstance(data.get("internshipId"), str):
         raise not_found()
     internship = await service.own_internship(writer.auth, data["internshipId"])
-    entry, status = await logbook.save(writer, internship, _parse(WeekIn, raw))
+    entry, status = await logbook.save(writer, internship, _parse(WeekIn, raw), request.app.state.field_cipher)
     response.status_code = status
     return entry
 
@@ -131,22 +148,33 @@ async def entry_scope(writer: Writer, row_id: str) -> LogbookEntry:
 
 
 @router.post("/logbook-entries/{row_id}/approve")
-async def approve(writer: Approver, request: Request, row_id: str) -> LogbookEntryOut:
+async def approve(writer: Approver, request: Request, row_id: str, response: Response) -> LogbookEntryOut:
     row = await entry_scope(writer, row_id)
-    await claim(writer, request)
-    return await logbook.approve(writer, row)
+    await claim(writer, request, private=True)
+    if idempotency.replay_status(request) is not None:
+        idempotency.answer_replay(response, 200)
+        return await service.entry_out(row, request.app.state.field_cipher)
+    return await logbook.approve(writer, row, request.app.state.field_cipher)
 
 
 @router.post("/logbook-entries/{row_id}/return")
-async def return_week(writer: Approver, request: Request, row_id: str) -> LogbookEntryOut:
+async def return_week(writer: Approver, request: Request, row_id: str, response: Response) -> LogbookEntryOut:
     row = await entry_scope(writer, row_id)
-    await claim(writer, request)
-    return await logbook.return_week(writer, row, _parse(ReturnIn, await request.body()))
+    await claim(writer, request, private=True)
+    if idempotency.replay_status(request) is not None:
+        idempotency.answer_replay(response, 200)
+        return await service.entry_out(row, request.app.state.field_cipher)
+    return await logbook.return_week(
+        writer, row, _parse(ReturnIn, await request.body()), request.app.state.field_cipher
+    )
 
 
 @router.post("/logbook-summaries/{row_id}/decide")
-async def decide(writer: Approver, request: Request, row_id: str) -> LogbookSummaryOut:
+async def decide(writer: Approver, request: Request, row_id: str, response: Response) -> LogbookSummaryOut:
     row = await service.row_of(writer.auth, LogbookSummary, row_id)
     await service.scoped(writer.auth, row.internship_id, write=True)
-    await claim(writer, request)
-    return await logbook.decide(writer, row, _parse(DecideIn, await request.body()))
+    await claim(writer, request, private=True)
+    if idempotency.replay_status(request) is not None:
+        idempotency.answer_replay(response, 200)
+        return await service.summary_out(row, request.app.state.field_cipher)
+    return await logbook.decide(writer, row, _parse(DecideIn, await request.body()), request.app.state.field_cipher)

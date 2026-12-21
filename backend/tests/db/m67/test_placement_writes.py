@@ -1,10 +1,15 @@
 """M67 staff writes."""
 
+from typing import cast
+
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import key_name
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
@@ -37,19 +42,40 @@ def test_guidance_sealed(client: TestClient, kc: FakeKeycloak, placement_db: Eng
     manager(client, kc)
     with placement_db.begin() as conn:
         ids = tenant_ids(conn, TENANT_A)
-    row = post(
-        client,
-        "guidance-sessions",
-        {
-            "learnerId": ids["learner"],
-            "at": "2026-12-19T00:00:00Z",
-            "topic": "Career planning",
-            "notes": "Discuss interests",
-            "nextStep": "Prepare examples",
-        },
-        201,
-    )
+    body = {
+        "learnerId": ids["learner"],
+        "at": "2026-12-19T00:00:00Z",
+        "topic": "Career planning",
+        "notes": "Discuss interests",
+        "nextStep": "Prepare examples",
+    }
+    headers = key()
+    response = client.post(API + "guidance-sessions", json=body, headers=headers)
+    assert response.status_code == 201, response.text
+    row = response.json()
     assert row["notes"] == "Discuss interests"
+    assert row["topic"] == "Career planning"
+    with placement_db.begin() as conn:
+        sealed = conn.scalar(text("SELECT topic FROM guidance_sessions WHERE id = :id"), {"id": row["id"]})
+        assert sealed and sealed.startswith("v1:") and sealed != row["topic"]
+    with pytest.raises(IntegrityError), placement_db.begin() as conn:
+        conn.execute(text("UPDATE guidance_sessions SET topic = 'plaintext' WHERE id = :id"), {"id": row["id"]})
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
+    assert client.portal is not None
+    wrong = client.portal.call(
+        cipher.encrypt, key_name(TENANT_A, "tenant_data"), "guidance_sessions.topic", row["topic"]
+    )
+    with placement_db.begin() as conn:
+        conn.execute(
+            text("UPDATE guidance_sessions SET topic = :wrong WHERE id = :id"), {"id": row["id"], "wrong": wrong}
+        )
+    assert client.get(API + "guidance-sessions").json()["items"][0]["topic"] is None
+    replay = client.post(API + "guidance-sessions", json=body, headers=headers)
+    assert replay.status_code == 201 and replay.json()["topic"] is None
+    with placement_db.begin() as conn:
+        assert (
+            conn.scalar(text("SELECT count(*) FROM idempotency_keys WHERE response IS NULL AND status_code = 201")) >= 1
+        )
     with placement_db.begin() as conn:
         assert (
             conn.scalar(text("SELECT notes FROM guidance_sessions WHERE id = :id"), {"id": row["id"]}) != row["notes"]
@@ -88,7 +114,7 @@ def test_results_offers_and_match(client: TestClient, kc: FakeKeycloak, placemen
         conn.execute(
             text("""
             INSERT INTO job_matches (id, tenant_id, drive_id, learner_id, band, reasons, decision, created_at)
-            VALUES ('m67-match', :tenant, :drive, :learner, 'strong', ARRAY['Skills'], 'pending', now())
+            VALUES ('m67-match', :tenant, :drive, :learner, 'strong', 'v1:unreadable', 'pending', now())
         """),
             {"tenant": TENANT_A, "drive": drive["id"], **ids},
         )

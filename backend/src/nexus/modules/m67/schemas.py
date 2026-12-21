@@ -270,7 +270,7 @@ class GuidanceOut(Contract):
     learner_id: str
     counsellor_staff_profile_id: str
     at: datetime
-    topic: str
+    topic: str | None
     notes: str | None
     next_step: str | None
 
@@ -286,7 +286,7 @@ class ResumeReviewOut(Contract):
     learner_id: str
     application_id: str | None
     suggestions: Annotated[list[ResumeSuggestion], Field(min_length=1, max_length=10)]
-    reasons: Annotated[list[NextStep], Field(min_length=1, max_length=5)]
+    reasons: Annotated[list[NextStep], Field(min_length=1, max_length=5)] | None
     created_at: datetime
     ai_generated: Literal[True]
 
@@ -307,7 +307,7 @@ class JobMatchOut(Contract):
     learner_id: str
     drive_id: str
     band: str
-    reasons: list[str]
+    reasons: list[str] | None
     decision: str
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None

@@ -145,8 +145,8 @@ class LogbookEntryOut(Contract):
     tenant_id: str
     internship_id: str
     week_starting: date
-    tasks: str
-    learning: str
+    tasks: str | None
+    learning: str | None
     hours: float
     status: str
     supervisor_comment: str | None
@@ -175,8 +175,8 @@ class LogbookSummaryOut(Contract):
     internship_id: str
     from_week: date
     to_week: date
-    summary: str
-    reasons: list[str]
+    summary: str | None
+    reasons: list[str] | None
     decision: str
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None
