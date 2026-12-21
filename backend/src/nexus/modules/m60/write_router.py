@@ -20,6 +20,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import guard_of, require
 from nexus.core.schemas import Contract
 from nexus.modules.m47.service import own_active_staff, require_key
+from nexus.modules.m53 import gate
 from nexus.modules.m60 import service, writes
 from nexus.modules.m60.models import GateRestriction, VisitorPass
 from nexus.modules.m60.schemas import (
@@ -299,7 +300,9 @@ async def cancel_visitor_pass(writer: Manager, request: Request, cipher: Cipher,
 async def record_gate_entry(writer: Recorder, request: Request, response: Response) -> GateLogEntryOut:
     data = _parse(GateLogEntryIn, await request.body())
     row, created = await writes.record_gate_entry(writer, data)
-    if not created:
+    if created:
+        await gate.apply(writer.auth, row)
+    else:
         response.status_code = 200
     return service.gate_entry_out(row)
 
