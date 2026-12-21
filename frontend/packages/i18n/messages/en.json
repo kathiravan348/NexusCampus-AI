@@ -32399,10 +32399,6 @@
     "message": "Review international learner profiles, visa records, exchange partnerships, credit transfers, and AI mobility checklists.",
     "description": "Introductory text under the International & mobility page heading."
   },
-  "m69.page.offline": {
-    "message": "Needs a connection",
-    "description": "Notice shown when the International & mobility screen is opened offline (L1 online-only module)."
-  },
   "m69.tab.learners": {
     "message": "Learners",
     "description": "Tab label for international learner profiles and visas."
