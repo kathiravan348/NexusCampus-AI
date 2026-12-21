@@ -200,6 +200,11 @@ it("allows a dose-only role, dedupes doses, and rejects that role on visits", as
   expect(await read(await post("/medication-administrations", input), 200)).toEqual(dose);
   expect(mockDb.medicationAdministrations).toHaveLength(count + 1);
   await read(await post("/clinic-visits", visitInput()), 403);
+  await read(await post("/medication-orders", {}, { key: "order" }), 403);
+  await read(
+    await post(`/medication-orders/${MEDICATION_ORDER.rvMiaInhaler}/end`, {}, { key: "end" }),
+    403,
+  );
   await read(await post(`/clinic-visits/${CLINIC_VISIT.rvOliverStorm}/close`, closeInput), 403);
   expect(writeAudit()).toHaveLength(1);
   expect(writeAudit()[0]).toMatchObject({

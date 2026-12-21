@@ -13,7 +13,7 @@ from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61 import service
-from nexus.modules.m61.models import Allergy, HealthFile, Immunisation
+from nexus.modules.m61.models import Allergy, HealthFile, Immunisation, MedicationOrder
 from nexus.modules.m61.schemas import FetchOut, HealthFileOut, HealthFileUploadIn, UploadForm, UploadOut
 from nexus.modules.m61.writes import Writer
 from nexus.settings import Settings
@@ -113,6 +113,11 @@ async def link(writer: Writer, row: HealthFile, request: Request, response: Resp
     referenced = (
         referenced
         or await db.scalar(select(Immunisation.id).where(Immunisation.evidence_file_id == row.id).limit(1)) is not None
+    )
+    referenced = (
+        referenced
+        or await db.scalar(select(MedicationOrder.id).where(MedicationOrder.consent_file_id == row.id).limit(1))
+        is not None
     )
     permission = service.READ if referenced else service.RECORD
     if not auth.grants.has(permission):

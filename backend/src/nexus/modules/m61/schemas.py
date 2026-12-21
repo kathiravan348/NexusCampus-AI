@@ -37,7 +37,7 @@ type CalendarDate = Annotated[date, BeforeValidator(_date)]
 class HealthFileOut(Contract):
     id: str
     tenant_id: str
-    purpose: Literal["allergy_plan", "immunisation_evidence"]
+    purpose: Literal["allergy_plan", "immunisation_evidence", "medication_consent"]
     learner_id: str
     content_type: Literal["application/pdf", "image/jpeg", "image/png"]
     size_bytes: int
@@ -158,7 +158,7 @@ class HealthIncidentOut(Contract):
 
 
 class HealthFileUploadIn(WriteInput):
-    purpose: Literal["allergy_plan", "immunisation_evidence"]
+    purpose: Literal["allergy_plan", "immunisation_evidence", "medication_consent"]
     learner_id: RecordId
     content_type: Literal["application/pdf", "image/jpeg", "image/png"]
     size_bytes: Annotated[int, Field(ge=1, le=10485760)]
@@ -180,6 +180,29 @@ class VisitCloseIn(WriteInput):
     assessment: Annotated[str | None, BeforeValidator(_trimmed(2000))]
     outcome: Literal["returned_to_class", "rested", "sent_home", "referred", "hospital"]
     guardian_notified_at: UtcInstant | None
+
+
+class MedicationOrderIn(WriteInput):
+    learner_id: RecordId
+    name: Annotated[str, BeforeValidator(_trimmed(120))]
+    dose: Annotated[str, BeforeValidator(_trimmed(60))]
+    route: Literal["oral", "inhaled", "topical", "injection", "other"]
+    schedule: Literal["as_needed", "daily", "with_meals", "other"]
+    instructions: Annotated[str, BeforeValidator(_trimmed(500))]
+    starts_on: CalendarDate
+    ends_on: CalendarDate | None
+    consent_file_id: FileId
+    stored_at: Annotated[str, BeforeValidator(_trimmed(60))]
+
+    @model_validator(mode="after")
+    def check_dates(self) -> Self:
+        if self.ends_on is not None and self.ends_on < self.starts_on:
+            raise invalid_field("endsOn")
+        return self
+
+
+class MedicationOrderEndIn(WriteInput):
+    ends_on: CalendarDate
 
 
 class DoseIn(WriteInput):
