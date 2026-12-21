@@ -95,7 +95,7 @@ Decider = Annotated[Writer, Depends(_guard(service.DECIDE), scope="function")]
 FileWriter = Annotated[Writer, Depends(_guard(None), scope="function")]
 
 
-async def claim(writer: Writer, request: Request, *, upload: bool = False) -> None:
+async def claim(writer: Writer, request: Request, *, upload: bool = False, private: bool = False) -> str:
     key = request.headers.get(idempotency.HEADER, "").strip()
     if not key or (upload and (len(key) > 128 or any(not 32 <= ord(c) <= 126 for c in key))):
         raise invalid_field("Idempotency-Key")
@@ -111,7 +111,9 @@ async def claim(writer: Writer, request: Request, *, upload: bool = False) -> No
 
     scoped = Request({**request.scope, "headers": headers}, receive)
     try:
-        await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M67")
+        await idempotency.claim(
+            ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M67", replay_from_handler=private
+        )
     except idempotency.Replay as replay:
         data = replay.body
         if not isinstance(data, dict):
@@ -161,6 +163,7 @@ async def claim(writer: Writer, request: Request, *, upload: bool = False) -> No
         elif "/job-matches" in path:
             await service.row_of(writer.auth, JobMatch, row_id)
         raise
+    return key
 
 
 async def file_actor(writer: Writer, kind: str) -> Writer:
@@ -227,30 +230,48 @@ async def placement_offers_revoke_post(writer: Manager, request: Request, row_id
 
 
 @router.post("/guidance-sessions", status_code=201)
-async def guidance_sessions_post(writer: Manager, request: Request) -> GuidanceOut:
-    await claim(writer, request)
+async def guidance_sessions_post(writer: Manager, request: Request, response: Response) -> GuidanceOut:
+    key = await claim(writer, request, private=True)
+    row_id = f"guidance-session-{key}"
+    cipher = request.app.state.field_cipher
+    status = idempotency.replay_status(request)
+    if status is not None:
+        row = await service.row_of(writer.auth, Guidance, row_id)
+        if row.counsellor_staff_profile_id != writer.staff_id:
+            raise not_found()
+        idempotency.answer_replay(response, status)
+        return await service.guidance_out(writer.auth, row, cipher)
     data = _parse(GuidanceIn, await request.body())
-    return await writes.guidance(writer, data, request.app.state.field_cipher)
+    return await writes.guidance(writer, data, cipher, row_id=row_id)
 
 
 @router.patch("/guidance-sessions/{row_id}")
-async def guidance_sessions_patch(writer: Manager, request: Request, row_id: str) -> GuidanceOut:
-    await claim(writer, request)
+async def guidance_sessions_patch(writer: Manager, request: Request, row_id: str, response: Response) -> GuidanceOut:
+    await claim(writer, request, private=True)
     row = await service.row_of(writer.auth, Guidance, row_id)
     if row.counsellor_staff_profile_id != writer.staff_id:
         raise not_found()
+    cipher = request.app.state.field_cipher
+    status = idempotency.replay_status(request)
+    if status is not None:
+        idempotency.answer_replay(response, status)
+        return await service.guidance_out(writer.auth, row, cipher)
     data = _parse(GuidancePatch, await request.body())
-    return await writes.guidance(writer, data, request.app.state.field_cipher, row)
+    return await writes.guidance(writer, data, cipher, row)
 
 
 @router.post("/job-matches/{row_id}/decide")
-async def job_matches_decide_post(writer: Decider, request: Request, row_id: str) -> JobMatchOut:
-    await claim(writer, request)
+async def job_matches_decide_post(writer: Decider, request: Request, row_id: str, response: Response) -> JobMatchOut:
+    await claim(writer, request, private=True)
     row = await service.row_of(writer.auth, JobMatch, row_id)
+    status = idempotency.replay_status(request)
+    if status is not None:
+        idempotency.answer_replay(response, status)
+        return await service.match_out(row, request.app.state.field_cipher)
     if row.decision != "pending":
         raise conflict()
     data = _parse(DecideIn, await request.body())
-    return await writes.decide(writer, row, data)
+    return await writes.decide(writer, row, data, request.app.state.field_cipher)
 
 
 @router.post("/placement-applications", status_code=201)
@@ -279,10 +300,21 @@ async def placement_offers_respond_post(writer: LearnerWriter, request: Request,
 
 
 @router.post("/resume-reviews", status_code=201)
-async def resume_reviews_post(writer: LearnerWriter, request: Request) -> ResumeReviewOut:
-    await claim(writer, request)
+async def resume_reviews_post(writer: LearnerWriter, request: Request, response: Response) -> ResumeReviewOut:
+    key = await claim(writer, request, private=True)
+    row_id = f"resume-review-{key}"
+    cipher = request.app.state.field_cipher
+    status = idempotency.replay_status(request)
+    if status is not None:
+        row = await service.row_of(writer.auth, ResumeReview, row_id)
+        if row.learner_id != writer.staff_id:
+            raise not_found()
+        if row.application_id is not None:
+            await learner.own_application(writer, row.application_id)
+        idempotency.answer_replay(response, status)
+        return await service.resume_out(row, cipher)
     data = _parse(ReviewIn, await request.body())
-    return await learner.review(writer, data)
+    return await learner.review(writer, data, cipher, row_id)
 
 
 @router.post("/placement-files/uploads", status_code=201)

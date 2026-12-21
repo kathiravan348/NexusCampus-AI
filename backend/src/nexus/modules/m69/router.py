@@ -132,10 +132,15 @@ async def credit_transfers(auth: Read, page: Paging, request: Request, status: s
 
 
 @router.get("/mobility-checklists")
-async def mobility_checklists(auth: Read, page: Paging, decision: str | None = None) -> Page[ChecklistOut]:
+async def mobility_checklists(
+    auth: Read, request: Request, page: Paging, decision: str | None = None
+) -> Page[ChecklistOut]:
     decision = filter_value(decision, "decision", ("pending", "accepted", "dismissed"))
     stmt = select(Checklist).order_by(Checklist.created_at.desc(), Checklist.id)
     if decision is not None:
         stmt = stmt.where(Checklist.decision == decision)
-    result = await read_page(auth, stmt, ChecklistOut, page)
-    return result
+
+    async def mapper(auth: Authorized, row: Checklist) -> ChecklistOut:
+        return await service.checklist_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)

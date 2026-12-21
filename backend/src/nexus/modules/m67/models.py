@@ -228,7 +228,7 @@ class Guidance(Base):
             ["counsellor_staff_profile_id", "tenant_id"],
             ["role_profiles.id", "role_profiles.tenant_id"],
         ),
-        sa.CheckConstraint(_label("topic", 120), name="rule_1"),
+        sa.CheckConstraint("topic IS NULL OR topic LIKE 'v1:%'", name="topic_sealed"),
         sa.CheckConstraint("notes IS NULL OR m87_valid_ciphertext(notes)", name="rule_2"),
         sa.CheckConstraint("next_step IS NULL OR m87_valid_ciphertext(next_step)", name="rule_3"),
         sa.Index("ix_guidance_sessions_tenant_learner_id", "tenant_id", "learner_id"),
@@ -258,7 +258,7 @@ class ResumeReview(Base):
             "AND 10 ELSE false END",
             name="rule_1",
         ),
-        sa.CheckConstraint("cardinality(reasons) BETWEEN 1 AND 5 AND m53_valid_reasons(reasons)", name="rule_2"),
+        sa.CheckConstraint("reasons IS NULL OR reasons LIKE 'v1:%'", name="reasons_sealed"),
         sa.Index("ix_resume_reviews_tenant_learner_id", "tenant_id", "learner_id"),
     )
 
@@ -267,7 +267,7 @@ class ResumeReview(Base):
     learner_id: Mapped[str] = mapped_column(sa.String(128))
     application_id: Mapped[str | None] = mapped_column(sa.String(128))
     suggestions: Mapped[list[dict[str, object]]] = mapped_column(JSONB())
-    reasons: Mapped[list[str]] = mapped_column(ARRAY(sa.Text()))
+    reasons: Mapped[str] = mapped_column(sa.Text())
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 
 
@@ -283,7 +283,7 @@ class JobMatch(Base):
         ),
         sa.UniqueConstraint("tenant_id", "learner_id", "drive_id"),
         sa.CheckConstraint("band IN ('strong','possible','weak')", name="rule_1"),
-        sa.CheckConstraint("cardinality(reasons) BETWEEN 1 AND 5 AND m53_valid_reasons(reasons)", name="rule_2"),
+        sa.CheckConstraint("reasons IS NULL OR reasons LIKE 'v1:%'", name="reasons_sealed"),
         sa.CheckConstraint("decision IN ('pending','shown','dismissed')", name="rule_3"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_by_staff_profile_id IS NOT NULL)", name="rule_4"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_at IS NOT NULL)", name="rule_5"),
@@ -297,7 +297,7 @@ class JobMatch(Base):
     learner_id: Mapped[str] = mapped_column(sa.String(128))
     drive_id: Mapped[str] = mapped_column(sa.String(128))
     band: Mapped[str] = mapped_column(sa.Text())
-    reasons: Mapped[list[str]] = mapped_column(ARRAY(sa.Text()))
+    reasons: Mapped[str] = mapped_column(sa.Text())
     decision: Mapped[str] = mapped_column(sa.Text())
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

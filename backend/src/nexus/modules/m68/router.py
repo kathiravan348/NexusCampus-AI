@@ -2,14 +2,14 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import or_, select
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m47.service import read_page
 from nexus.modules.m53.service import filter_value
+from nexus.modules.m54.service import mapped_page
 from nexus.modules.m68 import service
 from nexus.modules.m68.models import EmployerReview, Internship, LogbookEntry, LogbookSummary
 from nexus.modules.m68.schemas import EmployerReviewOut, InternshipOut, LogbookEntryOut, LogbookSummaryOut
@@ -33,7 +33,7 @@ def checked_filter(value: str | None, key: str, allowed: tuple[str, ...] | None 
 
 @router.get("/internships")
 async def internships(
-    auth: Read, page: Paging, status: str | None = None, kind: str | None = None
+    auth: Read, request: Request, page: Paging, status: str | None = None, kind: str | None = None
 ) -> Page[InternshipOut]:
     status = checked_filter(status, "status", ("planned", "active", "completed", "terminated"))
     kind = checked_filter(kind, "kind", ("internship", "apprenticeship", "industrial_training"))
@@ -44,12 +44,17 @@ async def internships(
         stmt = stmt.where(Internship.kind == kind)
     if not auth.grants.has(service.MANAGE):
         stmt = stmt.where(or_(Internship.id.in_(service.own(auth)), Internship.id.in_(await service.mentored(auth))))
-    return await read_page(auth, stmt, InternshipOut, page)
+
+    async def mapper(auth: Authorized, row: Internship) -> InternshipOut:
+        return await service.internship_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)
 
 
 @router.get("/logbook-entries")
 async def entries(
     auth: Read,
+    request: Request,
     page: Paging,
     internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
     status: str | None = None,
@@ -66,12 +71,17 @@ async def entries(
     if not auth.grants.has(service.MANAGE):
         visible = visible & LogbookEntry.internship_id.in_(await service.mentored(auth))
     stmt = stmt.where(or_(LogbookEntry.internship_id.in_(service.own(auth)), visible))
-    return await read_page(auth, stmt, LogbookEntryOut, page)
+
+    async def mapper(auth: Authorized, row: LogbookEntry) -> LogbookEntryOut:
+        return await service.entry_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)
 
 
 @router.get("/employer-reviews")
 async def reviews(
     auth: Read,
+    request: Request,
     page: Paging,
     internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
 ) -> Page[EmployerReviewOut]:
@@ -87,12 +97,17 @@ async def reviews(
                 EmployerReview.internship_id.in_(await service.mentored(auth)),
             )
         )
-    return await read_page(auth, stmt, EmployerReviewOut, page)
+
+    async def mapper(auth: Authorized, row: EmployerReview) -> EmployerReviewOut:
+        return await service.review_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)
 
 
 @router.get("/logbook-summaries")
 async def summaries(
     auth: Read,
+    request: Request,
     page: Paging,
     internship_id: Annotated[str | None, Query(alias="internshipId")] = None,
     decision: str | None = None,
@@ -107,4 +122,8 @@ async def summaries(
         stmt = stmt.where(LogbookSummary.decision == decision)
     if not auth.grants.has(service.MANAGE):
         stmt = stmt.where(LogbookSummary.internship_id.in_(await service.mentored(auth)))
-    return await read_page(auth, stmt, LogbookSummaryOut, page)
+
+    async def mapper(auth: Authorized, row: LogbookSummary) -> LogbookSummaryOut:
+        return await service.summary_out(row, request.app.state.field_cipher)
+
+    return await mapped_page(auth, stmt, page, mapper)

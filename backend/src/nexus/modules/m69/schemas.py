@@ -232,7 +232,7 @@ class ChecklistOut(RowOut):
     learner_id: str
     destination_country: str
     items: Annotated[list[ChecklistItem], Field(min_length=1, max_length=20)]
-    reasons: Annotated[list[Note], Field(min_length=1, max_length=5)]
+    reasons: Annotated[list[Note], Field(min_length=1, max_length=5)] | None
     decision: str
     decided_by_staff_profile_id: str | None
     decided_at: datetime | None

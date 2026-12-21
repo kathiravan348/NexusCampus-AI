@@ -1,11 +1,17 @@
 """M68 learner logbook scope and human summary decisions."""
 
 from concurrent.futures import ThreadPoolExecutor
+from typing import cast
 from uuid import uuid4
 
+import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import IntegrityError
 
+from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.vault import key_name
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API
 from tests.db.m64 import activities_db as activities_db
@@ -24,8 +30,8 @@ def test_summary_decisions(client: TestClient, kc: FakeKeycloak, internships_db:
                 text("""
                 INSERT INTO logbook_summaries
                     (id, tenant_id, internship_id, from_week, to_week, summary, reasons, decision, created_at)
-                VALUES (:id, 'ten-nb', :internship, '2026-01-05', '2026-01-12', 'Example',
-                    ARRAY['Evidence'], 'pending', now())
+                VALUES (:id, 'ten-nb', :internship, '2026-01-05', '2026-01-12', 'v1:unreadable',
+                    'v1:unreadable', 'pending', now())
             """),
                 {"id": decision, "internship": row["id"]},
             )
@@ -38,6 +44,8 @@ def test_summary_decisions(client: TestClient, kc: FakeKeycloak, internships_db:
         result = post(client, path, data, 200)
         assert result["decision"] == decision
         assert result["aiGenerated"] is True
+        assert result["reasons"] is None
+        assert result["summary"] == ("Edited" if decision == "edited" else None)
         assert result["decidedByStaffProfileId"] is not None
         post(client, path, data, 409)
 
@@ -68,6 +76,11 @@ def test_logbook_scope(client: TestClient, kc: FakeKeycloak, internships_db: Eng
     assert sorted(response.status_code for response in responses) == [200, 201]
     row_id = responses[0].json()["id"]
     assert responses[1].json()["id"] == row_id
+    assert responses[0].json()["tasks"] == body["tasks"]
+    assert responses[0].json()["learning"] == body["learning"]
+    with internships_db.begin() as conn:
+        sealed = conn.execute(text("SELECT tasks, learning FROM logbook_entries WHERE id = :id"), {"id": row_id}).one()
+        assert all(value.startswith("v1:") for value in sealed)
     assert client.get(API + "logbook-entries?status=draft").json()["total"] == 1
     assert client.post(API + "logbook-entries", json={**body, "internshipId": other["id"]}).status_code == 409
     response = client.post(
@@ -86,10 +99,26 @@ def test_logbook_scope(client: TestClient, kc: FakeKeycloak, internships_db: Eng
     assert client.post(API + "logbook-entries", json={**body, "tasks": "Changed"}).status_code == 409
     manager(client, kc)
     assert client.get(API + "logbook-entries?status=submitted").json()["total"] == 1
-    post(client, f"logbook-entries/{row_id}/return", {"supervisorComment": "Revise"}, 200)
+    returned = post(client, f"logbook-entries/{row_id}/return", {"supervisorComment": "Revise"}, 200)
+    assert returned["supervisorComment"] == "Revise"
+    with internships_db.begin() as conn:
+        sealed = conn.scalar(text("SELECT supervisor_comment FROM logbook_entries WHERE id = :id"), {"id": row_id})
+        assert sealed and sealed.startswith("v1:")
     post(client, f"logbook-entries/{row_id}/return", {"supervisorComment": "Revise"}, 409)
     sign_in_learner(client, kc, internships_db)
     assert client.post(API + "logbook-entries", json=body).status_code == 200
     manager(client, kc)
     post(client, f"logbook-entries/{row_id}/approve", {}, 200)
     post(client, f"logbook-entries/{row_id}/approve", {}, 409)
+    with pytest.raises(IntegrityError), internships_db.begin() as conn:
+        conn.execute(text("UPDATE logbook_entries SET tasks = 'plaintext' WHERE id = :id"), {"id": row_id})
+    cipher: FieldCipher = cast(FastAPI, client.app).state.field_cipher
+    assert client.portal is not None
+    wrong = client.portal.call(
+        cipher.encrypt, key_name("ten-nb", "field_health"), "logbook_entries.tasks", str(body["tasks"])
+    )
+    with internships_db.begin() as conn:
+        conn.execute(text("UPDATE logbook_entries SET tasks = :wrong WHERE id = :id"), {"wrong": wrong, "id": row_id})
+    record = client.get(API + "logbook-entries?status=approved").json()["items"][0]
+    assert record["tasks"] is None
+    assert record["learning"] == body["learning"]

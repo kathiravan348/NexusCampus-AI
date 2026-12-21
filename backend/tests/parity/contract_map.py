@@ -865,4 +865,12 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
 }
 
 # Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.
-NULL_WHEN_UNREADABLE: dict[str, frozenset[str]] = {"AppraisalAiSuggestion": frozenset({"text"})}
+NULL_WHEN_UNREADABLE: dict[str, frozenset[str]] = {
+    "AppraisalAiSuggestion": frozenset({"text"}),
+    "GuidanceSession": frozenset({"topic"}),
+    "ResumeReview": frozenset({"reasons"}),
+    "JobMatch": frozenset({"reasons"}),
+    "LogbookEntry": frozenset({"tasks", "learning"}),
+    "LogbookSummary": frozenset({"summary", "reasons"}),
+    "MobilityChecklist": frozenset({"reasons"}),
+}

@@ -170,7 +170,12 @@ async def revoke(writer: Writer, row: Offer) -> OfferOut:
 
 
 async def guidance(
-    writer: Writer, body: GuidanceIn | GuidancePatch, cipher: FieldCipher, row: Guidance | None = None
+    writer: Writer,
+    body: GuidanceIn | GuidancePatch,
+    cipher: FieldCipher,
+    row: Guidance | None = None,
+    *,
+    row_id: str | None = None,
 ) -> GuidanceOut:
     auth = writer.auth
     data = body.model_dump(exclude_unset=True)
@@ -178,12 +183,14 @@ async def guidance(
     if row is None:
         assert isinstance(body, GuidanceIn)
         await service.row_of(auth, Learner, body.learner_id)
-        row = Guidance(id=f"guidance-session-{uuid4()}", tenant_id=tenant, counsellor_staff_profile_id=writer.staff_id)
+        row = Guidance(
+            id=row_id or f"guidance-session-{uuid4()}", tenant_id=tenant, counsellor_staff_profile_id=writer.staff_id
+        )
         auth.ctx.db.add(row)
     elif row.counsellor_staff_profile_id != writer.staff_id:
         raise not_found()
     try:
-        for name in ("notes", "next_step"):
+        for name in ("topic", "notes", "next_step"):
             if name in data and data[name] is not None:
                 data[name] = await cipher.encrypt(
                     key_name(tenant, "field_health"), f"guidance_sessions.{name}", data[name]
@@ -196,11 +203,11 @@ async def guidance(
     return await service.guidance_out(auth, row, cipher)
 
 
-async def decide(writer: Writer, row: JobMatch, body: DecideIn) -> JobMatchOut:
+async def decide(writer: Writer, row: JobMatch, body: DecideIn, cipher: FieldCipher) -> JobMatchOut:
     if row.decision != "pending":
         raise conflict()
     row.decision = body.decision
     row.decided_by_staff_profile_id = writer.staff_id
     row.decided_at = datetime.now(UTC)
     await writer.audit("jobMatch", row.id, "decision", "decidedByStaffProfileId", "decidedAt")
-    return JobMatchOut.model_validate(row, from_attributes=True)
+    return await service.match_out(row, cipher)

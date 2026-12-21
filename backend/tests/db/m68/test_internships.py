@@ -122,9 +122,9 @@ def test_read_scopes(client: TestClient, kc: FakeKeycloak, internships_db: Engin
                 text("""
                     INSERT INTO logbook_entries (id, tenant_id, internship_id, week_starting, tasks, learning,
                         hours, status, client_id, created_at, updated_at)
-                    VALUES ('m68-draft', 'ten-nb', :internship, '2026-01-05', 'Tasks', 'Learning',
+                    VALUES ('m68-draft', 'ten-nb', :internship, '2026-01-05', 'v1:unreadable', 'v1:unreadable',
                         1, 'draft', gen_random_uuid(), now(), now()),
-                        ('m68-submitted', 'ten-nb', :internship, '2026-01-12', 'Tasks', 'Learning',
+                        ('m68-submitted', 'ten-nb', :internship, '2026-01-12', 'v1:unreadable', 'v1:unreadable',
                         1, 'submitted', gen_random_uuid(), now(), now())
                 """),
                 {"internship": row["id"]},
@@ -134,7 +134,7 @@ def test_read_scopes(client: TestClient, kc: FakeKeycloak, internships_db: Engin
                     INSERT INTO logbook_summaries (id, tenant_id, internship_id, from_week, to_week,
                         summary, reasons, decision, created_at)
                     VALUES ('m68-summary', 'ten-nb', :internship, '2026-01-05', '2026-01-12',
-                        'Summary', ARRAY['Evidence'], 'pending', now())
+                        'v1:unreadable', 'v1:unreadable', 'pending', now())
                 """),
                 {"internship": row["id"]},
             )

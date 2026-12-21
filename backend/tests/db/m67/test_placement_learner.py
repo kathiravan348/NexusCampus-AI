@@ -99,6 +99,10 @@ def test_learner_application_and_reviews(
     for _ in range(3):
         review = post(client, "resume-reviews", {"applicationId": row["id"]}, 201)
         assert review["aiGenerated"] is True
+        assert review["reasons"] == ["Specific examples help readers understand experience."]
+        with placement_db.begin() as conn:
+            sealed = conn.scalar(text("SELECT reasons FROM resume_reviews WHERE id = :id"), {"id": review["id"]})
+            assert sealed and sealed.startswith("v1:")
     post(client, "resume-reviews", {"applicationId": row["id"]}, 409)
     assert client.get(API + "resume-reviews").json()["total"] == 3
     post(client, "recruiters", recruiter_input(), 403)
@@ -124,7 +128,7 @@ def test_learner_application_and_reviews(
         conn.execute(
             text("""
                 INSERT INTO job_matches (id, tenant_id, learner_id, drive_id, band, reasons, decision, created_at)
-                VALUES ('m67-own-match', :tenant, :learner, :drive, 'possible', ARRAY['Skills'], 'pending', now())
+                VALUES ('m67-own-match', :tenant, :learner, :drive, 'possible', 'v1:unreadable', 'pending', now())
             """),
             {"tenant": TENANT_A, "learner": learner_id, "drive": drive["id"]},
         )

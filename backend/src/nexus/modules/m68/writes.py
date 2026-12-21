@@ -7,6 +7,7 @@ from uuid import uuid4
 from pydantic.alias_generators import to_camel
 from sqlalchemy import select
 
+from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict
@@ -16,7 +17,8 @@ from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m66.writes import own_row
 from nexus.modules.m67.models import Recruiter
-from nexus.modules.m67.service import row_of
+from nexus.modules.m67.service import row_of, seal_text
+from nexus.modules.m68 import service
 from nexus.modules.m68.models import EmployerReview, Internship
 from nexus.modules.m68.schemas import EmployerReviewOut, InternshipIn, InternshipOut, InternshipPatch, ReviewIn
 
@@ -54,7 +56,7 @@ async def create(writer: Writer, body: InternshipIn) -> InternshipOut:
     return InternshipOut.model_validate(row, from_attributes=True)
 
 
-async def patch(writer: Writer, row: Internship, body: InternshipPatch) -> InternshipOut:
+async def patch(writer: Writer, row: Internship, body: InternshipPatch, cipher: FieldCipher) -> InternshipOut:
     if row.status not in ("planned", "active"):
         raise conflict()
     data = body.model_dump(exclude_unset=True)
@@ -63,7 +65,7 @@ async def patch(writer: Writer, row: Internship, body: InternshipPatch) -> Inter
         {"planned": "active", "active": "completed"}[row.status],
     ):
         raise conflict()
-    old = InternshipOut.model_validate(row, from_attributes=True)
+    old = await service.internship_out(row, cipher)
     merged = old.model_dump(mode="json", by_alias=True, include=set(InternshipIn.model_fields))
     merged.update(
         body.model_dump(mode="json", by_alias=True, exclude_unset=True, exclude={"status", "terminated_reason"})
@@ -73,15 +75,21 @@ async def patch(writer: Writer, row: Internship, body: InternshipPatch) -> Inter
         data.get("terminated_reason", row.terminated_reason) is not None
     ):
         raise invalid_field("terminatedReason")
+    if data.get("terminated_reason") is not None:
+        data["terminated_reason"] = await seal_text(
+            cipher, row.tenant_id, "internships.terminated_reason", data["terminated_reason"]
+        )
     for name, value in data.items():
         setattr(row, name, value)
     row.updated_at = datetime.now(UTC)
     await references(writer, row)
     await writer.audit("internship", row.id, *(to_camel(name) for name in data), "updatedAt")
-    return InternshipOut.model_validate(row, from_attributes=True)
+    return await service.internship_out(row, cipher)
 
 
-async def review(writer: Writer, internship: Internship, body: ReviewIn) -> EmployerReviewOut:
+async def review(
+    writer: Writer, internship: Internship, body: ReviewIn, cipher: FieldCipher, row_id: str
+) -> EmployerReviewOut:
     db = writer.auth.ctx.db
     if internship.status not in ("active", "completed") or await db.scalar(
         select(EmployerReview.id).where(
@@ -90,13 +98,16 @@ async def review(writer: Writer, internship: Internship, body: ReviewIn) -> Empl
     ):
         raise conflict()
     row = EmployerReview(
-        id=f"employer-review-{uuid4()}",
+        id=row_id,
         tenant_id=internship.tenant_id,
         internship_id=internship.id,
         submitted_via="mentor_entry",
         submitted_at=datetime.now(UTC),
-        **body.model_dump(),
+        comments=await seal_text(cipher, internship.tenant_id, "employer_reviews.comments", body.comments)
+        if body.comments is not None
+        else None,
+        **body.model_dump(exclude={"comments"}),
     )
     db.add(row)
     await writer.audit("employerReview", row.id, *(to_camel(name) for name in EmployerReviewOut.model_fields))
-    return EmployerReviewOut.model_validate(row, from_attributes=True)
+    return await service.review_out(row, cipher)
