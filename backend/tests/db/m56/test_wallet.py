@@ -254,9 +254,19 @@ def test_database_grants(wallet_db: Engine, test_db: DbUrls) -> None:
             for table in ("campus_cards", "wallets", "wallet_entries", "top_ups", "spending_limits", "access_taps"):
                 with pytest.raises(ProgrammingError), conn.begin():
                     conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
-            for table in ("campus_cards", "wallets"):
-                with pytest.raises(ProgrammingError), conn.begin():
-                    conn.execute(text(f"INSERT INTO {table} (id) VALUES ('forbidden')"))  # noqa: S608
+            with conn.begin():
+                conn.execute(
+                    text("""
+                    INSERT INTO campus_cards(id, tenant_id, holder_kind, holder_ref_id, card_number_last4,
+                        form, status, issued_on, created_at, updated_at)
+                    SELECT 'm56-grant-card', tenant_id, holder_kind, holder_ref_id, '5678',
+                        'virtual', 'blocked', current_date, now(), now()
+                    FROM campus_cards WHERE id = 'm56-ten-nb-learner'
+                    """)
+                )
+                assert conn.scalar(text("SELECT count(*) FROM campus_cards WHERE id = 'm56-grant-card'")) == 1
+            with pytest.raises(ProgrammingError), conn.begin():
+                conn.execute(text("INSERT INTO wallets (id) VALUES ('forbidden')"))
             for table in ("wallet_entries", "access_taps"):
                 with pytest.raises(ProgrammingError), conn.begin():
                     conn.execute(text(f"UPDATE {table} SET id = id"))  # noqa: S608

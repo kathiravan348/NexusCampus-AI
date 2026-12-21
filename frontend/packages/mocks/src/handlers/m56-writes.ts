@@ -65,7 +65,7 @@ export function writeM56(
   method: "post" | "put" | "patch",
   path: string,
   permissions: readonly string[],
-  target: "wallet" | "card" | "tap",
+  target: "wallet" | "card" | "tap" | "create",
   action: (ctx: WriteContext) => WriteResult | Response,
 ) {
   return writeRoute(
