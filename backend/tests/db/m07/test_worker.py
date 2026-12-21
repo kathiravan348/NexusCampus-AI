@@ -109,6 +109,24 @@ async def test_quiet_hours_suppress_unless_urgent(sessions: async_sessionmaker[A
         assert statuses == {"in_app": "delivered", "email": "sent"}
 
 
+async def test_channel_filter(sessions: async_sessionmaker[AsyncSession]) -> None:
+    async with sessions() as s, s.begin():
+        await bind_tenant(s, AX)
+        for suffix, selected, expected in (
+            ("email", ["email"], {"email": "sent"}),
+            ("empty", [], {}),
+            ("legacy", "email", {"email": "sent", "in_app": "delivered"}),
+        ):
+            event = Event(
+                f"evt-test-filter-{suffix}",
+                "ten-ax",
+                ANNOUNCE,
+                {"recipientPersonIds": ["per-ax-meena"], "values": VALUES, "channels": selected},
+            )
+            assert await dispatch(s, event, dev_channels()) == len(expected)
+            assert await channel_statuses(s, event.event_id) == expected
+
+
 async def test_failures_retry_with_backoff(sessions: async_sessionmaker[AsyncSession], test_db: DbUrls) -> None:
     event_id = await emit(sessions, ["per-ax-meena"])
 

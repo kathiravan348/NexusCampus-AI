@@ -25,6 +25,11 @@ def emergency_db(test_db: DbUrls) -> Iterator[dict[str, Any]]:
         yield {"engine": engine, "ids": ids, "urls": test_db}
     finally:
         with engine.begin() as conn:
+            conn.execute(
+                text("DELETE FROM notification_deliveries WHERE event_id IN (SELECT id FROM emergency_broadcasts)")
+            )
+            conn.execute(text("DELETE FROM domain_events_outbox WHERE event_type = 'm85.broadcast.sent'"))
+            conn.execute(text("DELETE FROM notification_templates WHERE event_type = 'm85.broadcast.sent'"))
             for table in ("muster_entries", "reunifications", "crisis_log_entries"):
                 conn.execute(text(f"ALTER TABLE {table} DISABLE TRIGGER {table}_append_only"))
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608

@@ -9,13 +9,17 @@ from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 
 from nexus.core.audit import AuditInput, changes, record_audit
+from nexus.core.events import emit_event
 from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Campus, Institution
 from nexus.modules.m02.models import RoleProfile
+from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import AuthorisedPickup, GuardianRelationship
 from nexus.modules.m47.service import conflict, forbidden
@@ -119,9 +123,7 @@ async def broadcast(writer: Writer, data: BroadcastIn) -> EmergencyBroadcast:
         ):
             raise invalid_field("aiDraftId")
     kinds = [kind for kind, audience in service.AUDIENCES.items() if audience in data.audiences]
-    people = await ctx.db.scalar(
-        select(func.count(func.distinct(RoleProfile.person_id))).where(RoleProfile.kind.in_(kinds))
-    )
+    people = list(await ctx.db.scalars(select(RoleProfile.person_id).where(RoleProfile.kind.in_(kinds)).distinct()))
     visitors = await ctx.db.scalar(select(func.count()).select_from(VisitorPass)) if "visitors" in data.audiences else 0
     row = EmergencyBroadcast(
         id=f"emergency-broadcast-{uuid4()}",
@@ -133,13 +135,58 @@ async def broadcast(writer: Writer, data: BroadcastIn) -> EmergencyBroadcast:
         ai_draft_id=data.ai_draft_id,
         sent_at=_now(),
         sent_by_staff_profile_id=writer.staff_id,
-        queued=(people or 0) + (visitors or 0),
+        queued=len(people) + (visitors or 0),
         delivered=0,
         failed=0,
     )
     ctx.db.add(row)
     await writer.audit("emergencyBroadcast", "queued", row.id, "eventId", "channels", "audiences", "queued")
+    channels: list[str] = [channel for channel in data.channels if channel in ("push", "sms", "email")]
+    await _broadcast_templates(writer, channels)
+    await emit_event(
+        ctx.db,
+        ctx.tenant,
+        event_type="m85.broadcast.sent",
+        event_id=row.id,
+        actor_id=ctx.user_id,
+        correlation_id=row.id,
+        payload={
+            "recipientPersonIds": people,
+            "values": {"message": data.message},
+            "urgent": True,
+            "channels": channels,
+        },
+    )
     return row
+
+
+async def _broadcast_templates(writer: Writer, channels: list[str]) -> None:
+    ctx = writer.auth.ctx
+    subjects = {"en": "Emergency notice", "hi": "आपातकालीन सूचना", "ta": "அவசர அறிவிப்பு"}
+    for channel in sorted(set(channels)):
+        for locale, subject in subjects.items():
+            stmt = (
+                insert(NotificationTemplate)
+                .values(
+                    id=new_id("ntp"),
+                    tenant_id=ctx.tenant.tenant_id,
+                    event_type="m85.broadcast.sent",
+                    channel=channel,
+                    locale=locale,
+                    subject=subject if channel == "email" else None,
+                    body="{message}",
+                    version=1,
+                    enabled=True,
+                    updated_at=_now(),
+                )
+                .on_conflict_do_nothing(constraint="one_per_event_channel_locale")
+                .returning(NotificationTemplate.id)
+            )
+            inserted = await ctx.db.scalar(stmt)
+            if inserted is not None:
+                await writer.audit(
+                    "notificationTemplate", "created", inserted, "eventType", "channel", "locale", "enabled"
+                )
 
 
 async def crisis(writer: Writer, data: CrisisIn, cipher: FieldCipher) -> CrisisLogEntry:
