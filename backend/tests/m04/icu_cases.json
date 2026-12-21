@@ -4348,6 +4348,10 @@
     "valid": true
   },
   {
+    "text": "Case opened and linked",
+    "valid": true
+  },
+  {
     "text": "Case updated",
     "valid": true
   },
@@ -9189,6 +9193,14 @@
   },
   {
     "text": "Errors: {errors} · Warnings: {warnings}",
+    "valid": true
+  },
+  {
+    "text": "Escalate",
+    "valid": true
+  },
+  {
+    "text": "Escalate to a safeguarding case",
     "valid": true
   },
   {
@@ -15761,6 +15773,10 @@
   },
   {
     "text": "Opens",
+    "valid": true
+  },
+  {
+    "text": "Opens a new safeguarding case for one learner and links it to this incident. The link cannot be removed.",
     "valid": true
   },
   {
@@ -22645,6 +22661,10 @@
   },
   {
     "text": "This import job does not exist or belongs to another institution.",
+    "valid": true
+  },
+  {
+    "text": "This incident is already escalated",
     "valid": true
   },
   {
@@ -30436,6 +30456,10 @@
     "valid": true
   },
   {
+    "text": "आगे बढ़ाएँ",
+    "valid": true
+  },
+  {
     "text": "आगे संपर्क करने के लिए फ़ोन नंबर या ईमेल पता दर्ज करें।",
     "valid": true
   },
@@ -32861,6 +32885,10 @@
   },
   {
     "text": "एक शिक्षार्थी के खुले चालानों के लिए नकद, चेक या बैंक ट्रांसफ़र रसीद दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "एक शिक्षार्थी के लिए नया सुरक्षा मामला खोलता है और उसे इस घटना से जोड़ता है। यह जुड़ाव हटाया नहीं जा सकता।",
     "valid": true
   },
   {
@@ -43984,6 +44012,10 @@
     "valid": true
   },
   {
+    "text": "मामला खोला और जोड़ा गया",
+    "valid": true
+  },
+  {
     "text": "मामला खोलें",
     "valid": true
   },
@@ -44729,6 +44761,10 @@
   },
   {
     "text": "यह खरीद माँग समीक्षा के लिए जमा करें?",
+    "valid": true
+  },
+  {
+    "text": "यह घटना पहले ही आगे बढ़ाई जा चुकी है",
     "valid": true
   },
   {
@@ -50064,6 +50100,10 @@
     "valid": true
   },
   {
+    "text": "सुरक्षा मामले में आगे बढ़ाएँ",
+    "valid": true
+  },
+  {
     "text": "सुरक्षा लॉग",
     "valid": true
   },
@@ -54009,6 +54049,10 @@
   },
   {
     "text": "இந்த நிகழ்விற்கு ஏற்கப்பட்ட அல்லது திருத்தப்பட்ட அறிவிப்பு வரைவுகளை மட்டுமே பயன்படுத்த முடியும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிகழ்வு ஏற்கனவே மேலே அனுப்பப்பட்டது",
     "valid": true
   },
   {
@@ -57985,6 +58029,10 @@
   },
   {
     "text": "ஒரு மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவருக்கு புதிய பாதுகாப்பு வழக்கைத் திறந்து இந்த நிகழ்வுடன் இணைக்கிறது. இந்த இணைப்பை நீக்க முடியாது.",
     "valid": true
   },
   {
@@ -68384,6 +68432,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பு வழக்காக மேலே அனுப்பு",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்பு வழக்கு திற",
     "valid": true
   },
@@ -71536,6 +71588,10 @@
     "valid": true
   },
   {
+    "text": "மேலே அனுப்பு",
+    "valid": true
+  },
+  {
     "text": "மேலே நகர்த்து",
     "valid": true
   },
@@ -72613,6 +72669,10 @@
   },
   {
     "text": "வழக்கு திறக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வழக்கு திறக்கப்பட்டு இணைக்கப்பட்டது",
     "valid": true
   },
   {

@@ -266,6 +266,123 @@ describe("M62 writes (Wellbeing & safeguarding)", () => {
     expect(await screen.findByText("No risk signals", {}, T)).toBeVisible();
   });
 
+  it("lets Riverside admin escalate an unlinked incident, checks 409/offline, and hides Escalate without safeguarding.manage", async () => {
+    const db = freshDb();
+    const incident = mockDb.behaviourIncidents.find(
+      (i) => i.tenantId === TENANT.riverside && i.escalatedCaseId === null,
+    )!;
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const onlineSpy = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    try {
+      renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES, db });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Incidents" }, T));
+      const card = (await screen.findByText(`Place: ${incident.place}`, {}, T)).closest("li")!;
+
+      // Offline disables Escalate with Needs a connection.
+      setOnline(onlineSpy, false);
+      expect(await within(card).findByText("Needs a connection", {}, T)).toBeVisible();
+      expect(within(card).getByRole("button", { name: "Escalate" })).toBeDisabled();
+      setOnline(onlineSpy, true);
+      await waitFor(
+        () => expect(within(card).getByRole("button", { name: "Escalate" })).not.toBeDisabled(),
+        T,
+      );
+
+      // Escalate modal lists only this incident's learners.
+      fireEvent.click(within(card).getByRole("button", { name: "Escalate" }));
+      const dlg = await screen.findByRole("dialog", { name: "Escalate to a safeguarding case" }, T);
+      const learnerSel = within(dlg).getByLabelText<HTMLSelectElement>(/^Learner/);
+      const optionValues = [...learnerSel.options].map((o) => o.value).filter(Boolean);
+      expect(optionValues).toEqual(incident.learnerIds);
+
+      if (!learnerSel.value) {
+        fireEvent.change(learnerSel, { target: { value: incident.learnerIds[0]! } });
+      }
+      fireEvent.change(within(dlg).getByLabelText(/Agency reference/), {
+        target: { value: "E7Q2" },
+      });
+      fireEvent.click(within(dlg).getByRole("button", { name: "Escalate" }));
+      expect(await screen.findByText("Case opened and linked", {}, T)).toBeVisible();
+
+      const escalateCalls = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return method === "POST" && url.endsWith(`/behaviour-incidents/${incident.id}/escalate`);
+      });
+      expect(escalateCalls).toHaveLength(1);
+      const [req, init] = escalateCalls[0]!;
+      const bodyText = req instanceof Request ? await req.clone().text() : String(init?.body ?? "");
+      const body = JSON.parse(bodyText) as Record<string, unknown>;
+      expect(Object.keys(body).sort()).toEqual([
+        "category",
+        "externalReferenceLast4",
+        "learnerId",
+        "level",
+      ]);
+      expect(bodyText).not.toContain(incident.narrative);
+
+      await waitFor(() => {
+        const updatedCard = screen.getByText(`Place: ${incident.place}`).closest("li")!;
+        expect(within(updatedCard).getByText("Escalated to a case")).toBeVisible();
+        expect(
+          within(updatedCard).queryByRole("button", { name: "Escalate" }),
+        ).not.toBeInTheDocument();
+      }, T);
+
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Safeguarding" }));
+      expect(await screen.findByText("Agency reference ends E7Q2", {}, T)).toBeVisible();
+    } finally {
+      onlineSpy.mockRestore();
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("shows the conflict message on a 409 escalation response", async () => {
+    const db = freshDb();
+    const incident = mockDb.behaviourIncidents.find(
+      (i) => i.tenantId === TENANT.riverside && i.escalatedCaseId === null,
+    )!;
+    const realFetch = globalThis.fetch.bind(globalThis);
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = input instanceof Request ? input.url : String(input);
+      const method = init?.method ?? (input instanceof Request ? input.method : "GET");
+      if (method === "POST" && url.endsWith(`/behaviour-incidents/${incident.id}/escalate`)) {
+        return new Response(JSON.stringify({ code: "conflict", message: "Already escalated" }), {
+          status: 409,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return realFetch(input, init);
+    });
+    try {
+      renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES, db });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Incidents" }, T));
+      const card = (await screen.findByText(`Place: ${incident.place}`, {}, T)).closest("li")!;
+      fireEvent.click(within(card).getByRole("button", { name: "Escalate" }));
+      const dlg = await screen.findByRole("dialog", { name: "Escalate to a safeguarding case" }, T);
+      const learnerSel = within(dlg).getByLabelText<HTMLSelectElement>(/^Learner/);
+      if (!learnerSel.value) {
+        fireEvent.change(learnerSel, { target: { value: incident.learnerIds[0]! } });
+      }
+      fireEvent.click(within(dlg).getByRole("button", { name: "Escalate" }));
+      expect(
+        await within(dlg).findByText("This incident is already escalated", {}, T),
+      ).toBeVisible();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("hides Escalate for a role that can read incidents without safeguarding.manage", async () => {
+    const db = freshDb();
+    const user = persona(TENANT.northbridge, "teacher");
+    setOnlyCustomRole(TENANT.northbridge, user.userId, "Behaviour reader", ["m62.behaviour.read"]);
+    renderApp(route, { as: user, modules: MODULES, db });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Incidents" }, T));
+    await screen.findByRole("list", { name: "Incidents" }, T);
+    expect(screen.queryByRole("button", { name: "Escalate" })).not.toBeInTheDocument();
+  });
+
   it("gives a guardian no Wellbeing menu entry and No access on the route", async () => {
     renderApp("/", { as: persona(TENANT.northbridge, "guardian"), modules: MODULES });
     await waitFor(() => {
