@@ -25951,6 +25951,66 @@
     "message": "Saved on this device — sends when back online",
     "description": "Status notice after queuing an access tap offline in M56 (no card digits)."
   },
+  "m56.card.issue.open": {
+    "message": "Issue card",
+    "description": "Button above the cards list to open the issue campus card dialog in M56."
+  },
+  "m56.card.issue.title": {
+    "message": "Issue a campus card",
+    "description": "Modal title for issuing a new campus card in M56."
+  },
+  "m56.card.replace.open": {
+    "message": "Replace card",
+    "description": "Button on a lost or blocked campus card to open the replace card dialog in M56."
+  },
+  "m56.card.replace.title": {
+    "message": "Replace this card",
+    "description": "Modal title for replacing a lost or blocked campus card in M56."
+  },
+  "m56.card.field.holder": {
+    "message": "Card holder",
+    "description": "Select field label for choosing the wallet holder when issuing a campus card in M56."
+  },
+  "m56.card.field.last4": {
+    "message": "Last 4 digits of the card number",
+    "description": "Input field label for the last four digits of a campus card number in M56."
+  },
+  "m56.card.field.form": {
+    "message": "Card type",
+    "description": "Select field label for physical or virtual campus card type in M56."
+  },
+  "m56.card.field.expiresOn": {
+    "message": "Expiry date (optional)",
+    "description": "Optional date input label for a campus card expiry date in M56."
+  },
+  "m56.card.issue.submit": {
+    "message": "Issue",
+    "description": "Submit button inside the issue or replace campus card dialog in M56."
+  },
+  "m56.card.issue.noHolders": {
+    "message": "Everyone with a wallet already has an active card",
+    "description": "Empty-state message in the issue card dialog when every wallet holder already has an active card in M56."
+  },
+  "m56.card.issue.last4Invalid": {
+    "message": "Enter exactly 4 digits",
+    "description": "Field validation error when the last 4 digits input is not exactly 4 numeric digits in M56."
+  },
+  "m56.card.issue.expiryInvalid": {
+    "message": "The expiry date must be after today",
+    "description": "Field validation error when the optional card expiry date is today or earlier in M56."
+  },
+  "m56.card.issue.holderInvalid": {
+    "message": "Choose an active card holder",
+    "description": "Field validation error when no eligible card holder is selected or server rejects the holder in M56."
+  },
+  "m56.card.issued": {
+    "message": "Card issued",
+    "description": "Success status notice after issuing a campus card in M56 (no card digits or name)."
+  },
+  "m56.card.replaced": {
+    "message": "Card replaced",
+    "description": "Success status notice after replacing a lost or blocked campus card in M56 (no card digits or name)."
+  },
   "m60.permission.visitorRead": {
     "message": "View visitors",
     "description": "Permission description: View visitor passes and expected visits."

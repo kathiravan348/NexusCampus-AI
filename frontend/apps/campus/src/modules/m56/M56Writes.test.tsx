@@ -136,6 +136,8 @@ describe("M56 writes (Campus card & wallet)", () => {
     const ownCard = (await within(cardList).findByText("Card ending 1301", {}, T)).closest("li")!;
     expect(within(ownCard).getByRole("button", { name: "Report lost" })).toBeVisible();
     expect(within(ownCard).queryByRole("button", { name: "Block card" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Issue card" })).not.toBeInTheDocument();
+    expect(within(ownCard).queryByRole("button", { name: "Replace card" })).not.toBeInTheDocument();
   });
 
   it("lets an admin freeze/unfreeze, refund, reverse an entry, block a lost card, queue offline taps once, and disables L1 buttons offline", async () => {
@@ -232,7 +234,13 @@ describe("M56 writes (Campus card & wallet)", () => {
       await waitFor(() => {
         const blocked = within(cardList).getByText("Card ending 1301").closest("li")!;
         expect(blocked).toHaveTextContent("Blocked");
-        expect(within(blocked).queryByRole("button")).not.toBeInTheDocument();
+        expect(
+          within(blocked).queryByRole("button", { name: "Report lost" }),
+        ).not.toBeInTheDocument();
+        expect(
+          within(blocked).queryByRole("button", { name: "Block card" }),
+        ).not.toBeInTheDocument();
+        expect(within(blocked).getByRole("button", { name: "Replace card" })).toBeVisible();
       }, T);
 
       // Access taps tab: record online, then queue offline and send exactly once on reconnect.
@@ -305,6 +313,135 @@ describe("M56 writes (Campus card & wallet)", () => {
       expect(m56Calls).toHaveLength(0);
     } finally {
       fetchSpy.mockRestore();
+    }
+  });
+
+  it("lets a manager issue and replace campus cards with validation, active-holder filtering, and offline disabling", async () => {
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Cards" }, T));
+      const cardList = await screen.findByRole("list", { name: "Cards" }, T);
+
+      // Active card has no Replace card button.
+      const card1301 = (await within(cardList).findByText("Card ending 1301", {}, T)).closest(
+        "li",
+      )!;
+      expect(
+        within(card1301).queryByRole("button", { name: "Replace card" }),
+      ).not.toBeInTheDocument();
+
+      // Report card 1301 lost so its holder has no active card and Replace card appears.
+      fireEvent.click(within(card1301).getByRole("button", { name: "Report lost" }));
+      const lostDialog = await screen.findByRole("dialog", { name: "Report card lost" }, T);
+      fireEvent.click(within(lostDialog).getByRole("button", { name: "Report lost" }));
+      await waitFor(
+        () =>
+          expect(within(cardList).getByText("Card ending 1301").closest("li")!).toHaveTextContent(
+            "Lost",
+          ),
+        T,
+      );
+
+      // Offline disables both Issue card and Replace card.
+      setOnline(online, false);
+      expect(screen.getByRole("button", { name: "Issue card" })).toBeDisabled();
+      const lostCard = within(cardList).getByText("Card ending 1301").closest("li")!;
+      expect(within(lostCard).getByRole("button", { name: "Replace card" })).toBeDisabled();
+      setOnline(online, true);
+
+      // Holders who already have an active card are not offered in Issue card.
+      const activeHolderKeys = new Set(
+        mockDb.campusCards
+          .filter((c) => c.tenantId === TENANT.northbridge && c.status === "active")
+          .map((c) => `${c.holderKind}:${c.holderRefId}`),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Issue card" }));
+      const issueDialog = await screen.findByRole("dialog", { name: "Issue a campus card" }, T);
+      const holderSelect = await within(issueDialog).findByLabelText<HTMLSelectElement>(
+        /Card holder/,
+        {},
+        T,
+      );
+      const offeredKeys = Array.from(holderSelect.options).map((o) => o.value);
+      expect(offeredKeys.length).toBeGreaterThan(0);
+      for (const key of offeredKeys) expect(activeHolderKeys.has(key)).toBe(false);
+
+      // 3 digits or 5 digits shows field error and sends nothing.
+      fetchSpy.mockClear();
+      const last4Input = within(issueDialog).getByLabelText(/Last 4 digits/);
+      fireEvent.change(last4Input, { target: { value: "123" } });
+      fireEvent.click(within(issueDialog).getByRole("button", { name: "Issue" }));
+      expect(await within(issueDialog).findByText("Enter exactly 4 digits", {}, T)).toBeVisible();
+      fireEvent.change(last4Input, { target: { value: "12345" } });
+      fireEvent.click(within(issueDialog).getByRole("button", { name: "Issue" }));
+      expect(await within(issueDialog).findByText("Enter exactly 4 digits", {}, T)).toBeVisible();
+      expect(
+        fetchSpy.mock.calls.filter(([req, init]) => {
+          const url = req instanceof Request ? req.url : String(req);
+          const method = req instanceof Request ? req.method : init?.method;
+          return url.endsWith("/campus-cards") && method === "POST";
+        }),
+      ).toHaveLength(0);
+
+      // Valid issue sends one POST /campus-cards with only the five contract keys.
+      fireEvent.change(last4Input, { target: { value: "4455" } });
+      fireEvent.click(within(issueDialog).getByRole("button", { name: "Issue" }));
+      expect(await screen.findByText("Card issued", {}, T)).toBeVisible();
+      await waitFor(() => expect(within(cardList).getByText("Card ending 4455")).toBeVisible(), T);
+      const issuePosts = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return url.endsWith("/campus-cards") && method === "POST";
+      });
+      expect(issuePosts).toHaveLength(1);
+      const sentReq = issuePosts[0]![0];
+      const sentBody =
+        sentReq instanceof Request
+          ? await sentReq.clone().json()
+          : JSON.parse(String(issuePosts[0]![1]?.body));
+      expect(Object.keys(sentBody).sort()).toEqual([
+        "cardNumberLast4",
+        "expiresOn",
+        "form",
+        "holderKind",
+        "holderRefId",
+      ]);
+
+      // Report the new card 4455 lost, then replace it: new card listed, old card stays Lost.
+      const card4455 = within(cardList).getByText("Card ending 4455").closest("li")!;
+      fireEvent.click(within(card4455).getByRole("button", { name: "Report lost" }));
+      const lostDialog2 = await screen.findByRole("dialog", { name: "Report card lost" }, T);
+      fireEvent.click(within(lostDialog2).getByRole("button", { name: "Report lost" }));
+      await waitFor(
+        () =>
+          expect(within(cardList).getByText("Card ending 4455").closest("li")!).toHaveTextContent(
+            "Lost",
+          ),
+        T,
+      );
+      fireEvent.click(
+        within(within(cardList).getByText("Card ending 4455").closest("li")!).getByRole("button", {
+          name: "Replace card",
+        }),
+      );
+      const replaceDialog = await screen.findByRole("dialog", { name: "Replace this card" }, T);
+      fireEvent.change(within(replaceDialog).getByLabelText(/Last 4 digits/), {
+        target: { value: "6677" },
+      });
+      fireEvent.click(within(replaceDialog).getByRole("button", { name: "Issue" }));
+      expect(await screen.findByText("Card replaced", {}, T)).toBeVisible();
+      await waitFor(() => {
+        expect(within(cardList).getByText("Card ending 6677")).toBeVisible();
+        expect(within(cardList).getByText("Card ending 4455").closest("li")!).toHaveTextContent(
+          "Lost",
+        );
+      }, T);
+    } finally {
+      fetchSpy.mockRestore();
+      online.mockRestore();
+      act(() => window.dispatchEvent(new Event("online")));
     }
   });
 });
