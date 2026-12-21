@@ -100,7 +100,7 @@
 | NEX-742 | Screens (M56): open wallet and bulk open — split from NEX-720 (D229) | C | planned | → Gemini | 741, 720 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`) — split: stock movements are NEX-743 (D229) — **SP** | D | planned | → Codex | 719 |
 | NEX-743 | Build (M55/M57): M57 stock movements from store sales and returns — split from NEX-721 (D229) | D | draft | — | 721 |
-| NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | draft | — | 721 |
+| NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | planned | → Gemini | 721 |
 | NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
 | NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
