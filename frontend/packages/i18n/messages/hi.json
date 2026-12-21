@@ -8316,6 +8316,8 @@
   "m69.transfer.form.evidenceUploading": "साक्ष्य अपलोड हो रहा है…",
   "m69.transfer.form.evidenceAttached": "{count, plural, one {# साक्ष्य फ़ाइल संलग्न} other {# साक्ष्य फ़ाइलें संलग्न}}",
   "m69.transfer.form.removeEvidence": "फ़ाइल {index} हटाएं",
+  "m69.page.offlineCached": "ऑफ़लाइन: इस डिवाइस पर सहेजे गए रिकॉर्ड दिख रहे हैं। बदलावों के लिए कनेक्शन चाहिए।",
+  "m69.checklist.offlineConnect": "चेकलिस्ट देखने के लिए कनेक्ट करें",
   "m70.permission.alumniRead": "पूर्व छात्र देखें",
   "m70.permission.alumniManage": "पूर्व छात्र प्रबंधित करें",
   "m70.permission.donationManage": "दान प्रबंधित करें",

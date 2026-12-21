@@ -13,6 +13,7 @@ import {
 import { useMobilityChecklists } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
@@ -34,10 +35,11 @@ const DECISION_TONE: Readonly<Record<MobilityChecklistDecision, "neutral" | "suc
  */
 export function ChecklistsTab() {
   const t = useText();
+  const online = useOnline();
   const [decision, setDecision] = useState<MobilityChecklistDecision | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
-  const checklists = useMobilityChecklists(decision === "" ? {} : { decision });
+  const checklists = useMobilityChecklists(decision === "" ? {} : { decision }, online);
   const staffName = useStaffName();
 
   const decisionOptions = [
@@ -48,7 +50,7 @@ export function ChecklistsTab() {
     })),
   ];
 
-  const rows = checklists.data?.items ?? null;
+  const rows = online ? (checklists.data?.items ?? null) : null;
 
   return (
     <section className="space-y-4">
@@ -68,7 +70,9 @@ export function ChecklistsTab() {
           />
         </div>
       </div>
-      {!rows ? (
+      {!online ? (
+        <EmptyState title={t("m69.checklist.offlineConnect")} />
+      ) : !rows ? (
         <TimeQueryState query={checklists} />
       ) : rows.length === 0 ? (
         <EmptyState title={t("m69.checklist.empty")} />

@@ -8316,6 +8316,8 @@
   "m69.transfer.form.evidenceUploading": "ஆதாரம் பதிவேற்றப்படுகிறது…",
   "m69.transfer.form.evidenceAttached": "{count, plural, one {# ஆதாரக் கோப்பு இணைக்கப்பட்டது} other {# ஆதாரக் கோப்புகள் இணைக்கப்பட்டன}}",
   "m69.transfer.form.removeEvidence": "கோப்பு {index} நீக்கு",
+  "m69.page.offlineCached": "ஆஃப்லைன்: இந்தச் சாதனத்தில் சேமிக்கப்பட்ட பதிவுகள் காட்டப்படுகின்றன. மாற்றங்களுக்கு இணைப்பு தேவை.",
+  "m69.checklist.offlineConnect": "சரிபார்ப்புப் பட்டியல்களைப் பார்க்க இணைக்கவும்",
   "m70.permission.alumniRead": "முன்னாள் மாணவர்களைப் பார்",
   "m70.permission.alumniManage": "முன்னாள் மாணவர்களை நிர்வகி",
   "m70.permission.donationManage": "நன்கொடைகளை நிர்வகி",

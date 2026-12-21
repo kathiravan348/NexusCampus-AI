@@ -17,7 +17,7 @@ import {
   type DonorSegmentDecision,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { NO_PERSIST, useScopedQuery } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const AlumnusPage = pageSchema(AlumnusSchema);
@@ -38,6 +38,8 @@ export function useAlumni(filters: AlumnusFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.alumni(s, filters),
     (c, signal) => c.get("/alumni", AlumnusPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -50,6 +52,8 @@ export function useAlumniEvents(filters: AlumniEventFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.alumniEvents(s, filters),
     (c, signal) => c.get("/alumni-events", AlumniEventPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -57,6 +61,8 @@ export function useEndowmentFunds() {
   return useScopedQuery(
     (s) => queryKeys.m70.endowmentFunds(s),
     (c, signal) => c.get("/endowment-funds", EndowmentFundPage, all, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -69,6 +75,8 @@ export function useCampaigns(filters: CampaignFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.campaigns(s, filters),
     (c, signal) => c.get("/campaigns", CampaignPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -82,6 +90,8 @@ export function useDonations(filters: DonationFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.donations(s, filters),
     (c, signal) => c.get("/donations", DonationPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -93,6 +103,8 @@ export function useDonorSegments(filters: DonorSegmentFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.donorSegments(s, filters),
     (c, signal) => c.get("/donor-segments", DonorSegmentPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }
 
@@ -105,5 +117,7 @@ export function useAppealDrafts(filters: AppealDraftFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.appealDrafts(s, filters),
     (c, signal) => c.get("/appeal-drafts", AppealDraftPage, { ...all, ...filters }, { signal }),
+    true,
+    NO_PERSIST,
   );
 }

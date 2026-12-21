@@ -33267,6 +33267,14 @@
     "message": "Remove file {index}",
     "description": "Button label to remove an attached evidence file by index before submitting a credit transfer request."
   },
+  "m69.page.offlineCached": {
+    "message": "Offline: showing the records saved on this device. Changes need a connection.",
+    "description": "Status notice shown above the tabs when International & mobility is opened offline (L1 cached records)."
+  },
+  "m69.checklist.offlineConnect": {
+    "message": "Connect to see checklists",
+    "description": "Empty state shown on the AI checklists tab when offline because checklists are sealed and not cached on the device."
+  },
   "m70.permission.alumniRead": {
     "message": "View alumni",
     "description": "Permission description: View alumni records and events."
