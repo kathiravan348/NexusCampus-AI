@@ -15,7 +15,7 @@
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
-| NEX-656 | Contracts (M73): group KPIs (aggregates only, small counts suppressed), shared catalogues and adoption, inherited settings (locked / default) and overrides, franchise agreements and royalty statements, cross-campus comparison suggestions (AI, a person decides) | B | planned | → Codex | 146 |
+| NEX-656 | Contracts (M73): group KPIs (aggregates only, small counts suppressed), shared catalogues and adoption, inherited settings (locked / default) and overrides, franchise agreements and royalty statements, cross-campus comparison suggestions (AI, a person decides) | B | ready-for-review | Codex | 146 |
 | NEX-657 | Contracts (M74): datasets (sealed fields never listed), report definitions (run with the viewer's permissions), runs and exports (D126 files), schedules (staff recipients only), dashboards and embeds, natural-language report drafts (AI, a person runs them) | B | planned | → Codex | 656 |
 | NEX-658 | Contracts (M82): service status and incidents, certifications, sub-processors, data-residency report per tenant (no tenant data on public pages) | B | draft | — | 146 |
 | NEX-659 | Contracts (M75): API clients and scopes (deny by default, secrets only in OpenBao), webhooks (signed) and deliveries, integration connections (provider key + external ids, D140 rule 1), sync jobs, LTI / OneRoster mappings, mapping suggestions (AI) | B | draft | — | 657 |
