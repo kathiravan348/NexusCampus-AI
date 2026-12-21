@@ -86,7 +86,8 @@ function StartEventForm({
       onSuccess(result.queued);
     } catch (err) {
       setConfirmReal(false);
-      if (!applyPaths(serverFieldPaths(err))) setSubmitError(m85ErrorKey(err, { allowOffline: true }));
+      if (!applyPaths(serverFieldPaths(err)))
+        setSubmitError(m85ErrorKey(err, { allowOffline: true }));
     }
   }
 

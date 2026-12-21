@@ -117,7 +117,9 @@ describe("M85 hooks", () => {
     expect(mockDb.emergencyEvents.some((row) => row.title === "Offline test drill")).toBe(false);
     connection.mockReturnValue(true);
     window.dispatchEvent(new Event("online"));
-    await waitFor(() => expect(mockDb.emergencyEvents.some((row) => row.title === "Offline test drill")).toBe(true));
+    await waitFor(() =>
+      expect(mockDb.emergencyEvents.some((row) => row.title === "Offline test drill")).toBe(true),
+    );
     const event = mockDb.emergencyEvents.find((row) => row.title === "Offline test drill")!;
     rerender(event.id);
     await waitFor(
@@ -182,7 +184,8 @@ describe("M85 hooks", () => {
     const endPosts = posts(`/emergency-events/${event.id}/end`);
     expect(endPosts).toHaveLength(1);
     const [request, init] = endPosts[0]!;
-    const body = request instanceof Request ? await request.clone().json() : JSON.parse(String(init?.body));
+    const body =
+      request instanceof Request ? await request.clone().json() : JSON.parse(String(init?.body));
     expect(body).toEqual(finish);
   });
 });

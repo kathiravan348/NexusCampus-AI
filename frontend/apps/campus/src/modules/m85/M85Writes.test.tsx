@@ -166,7 +166,9 @@ describe("M85 writes (Emergency & safety)", () => {
       expect(screen.getByRole("button", { name: "Start event" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Start event" }));
       const offlineDialog = await screen.findByRole("dialog", { name: "Start emergency event" }, T);
-      fireEvent.change(within(offlineDialog).getByLabelText(/Title/), { target: { value: "Offline drill" } });
+      fireEvent.change(within(offlineDialog).getByLabelText(/Title/), {
+        target: { value: "Offline drill" },
+      });
       fireEvent.click(within(offlineDialog).getByRole("button", { name: "Start event" }));
       expect(await screen.findByText(/Saved on this device/, {}, T)).toBeVisible();
       expect(mockDb.emergencyEvents.some((event) => event.title === "Offline drill")).toBe(false);

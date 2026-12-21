@@ -85,7 +85,9 @@ describe("M85 online writes", () => {
     expect(await replay.json()).toEqual(record);
     expect(mockDb.emergencyEvents).toHaveLength(before + 1);
     expect((await post(start, drill)).status).toBe(200);
-    expect((await post(start, { ...drill, deviceId: "other" }, { key: "same-key" })).status).toBe(409);
+    expect((await post(start, { ...drill, deviceId: "other" }, { key: "same-key" })).status).toBe(
+      409,
+    );
     expect((await post(start, { ...drill, ...offline() })).status).toBe(409);
 
     const endPath = `${start}/${record.id}/end`;

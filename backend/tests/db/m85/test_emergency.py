@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -80,11 +81,18 @@ def test_tenant_isolation_and_database_permissions(
     assert client.get(API + "emergency-events").json()["total"] == 0
     assert client.get(API + "emergency-events/m85-tenant-b").status_code == 404
     assert client.get(API + "emergency-broadcasts?eventId=m85-tenant-b").status_code == 404
-    _post(client, "emergency-events/m85-tenant-b/end", {}, 404)
+    _post(client, "emergency-events/m85-tenant-b/end", {"clientId": str(uuid4()), "deviceId": None}, 404)
     _post(
         client,
         "emergency-events",
-        {"campusId": ids_b["campus"], "kind": "fire", "mode": "drill", "title": "Wrong campus"},
+        {
+            "campusId": ids_b["campus"],
+            "kind": "fire",
+            "mode": "drill",
+            "title": "Wrong campus",
+            "clientId": str(uuid4()),
+            "deviceId": None,
+        },
         422,
         field="campusId",
     )

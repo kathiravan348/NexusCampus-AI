@@ -213,7 +213,9 @@ describe("M85 write inputs", () => {
     const { campusId, kind, mode, title } = fireDrill;
     const start = { campusId, kind, mode, title, clientId: missing.clientId, deviceId: null };
     expect(EmergencyStartInputSchema.safeParse({ ...start, clientId: "bad" }).success).toBe(false);
-    expect(EmergencyFinishInputSchema.safeParse({ clientId: "bad", deviceId: null }).success).toBe(false);
+    expect(EmergencyFinishInputSchema.safeParse({ clientId: "bad", deviceId: null }).success).toBe(
+      false,
+    );
     expect(EmergencyStartInputSchema.parse(start)).toEqual(start);
     expect(EmergencyStartInputSchema.safeParse({ ...start, status: "active" }).success).toBe(false);
 

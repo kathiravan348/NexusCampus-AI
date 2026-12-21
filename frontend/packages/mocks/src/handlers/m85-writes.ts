@@ -43,7 +43,10 @@ interface WriteResult {
 
 // Resetting the mock database replaces the table and drops its replay cache.
 const replayCache = new WeakMap<object, Map<string, WriteResult>>();
-const eventReplays = new WeakMap<object, Map<string, { id: string; staff: string; device: string | null }>>();
+const eventReplays = new WeakMap<
+  object,
+  Map<string, { id: string; staff: string; device: string | null }>
+>();
 
 function eventReplay(ctx: M85WriteContext, body: EmergencyFinishInput, ending: boolean) {
   const table = mockDb.emergencyEvents;
@@ -56,7 +59,8 @@ function eventReplay(ctx: M85WriteContext, body: EmergencyFinishInput, ending: b
   }
   return {
     row: saved ? found(ownM85Row(table, ctx, saved.id)) : undefined,
-    remember: (id: string) => cache.set(key, { id, staff: ctx.staffProfileId, device: body.deviceId }),
+    remember: (id: string) =>
+      cache.set(key, { id, staff: ctx.staffProfileId, device: body.deviceId }),
   };
 }
 
@@ -127,11 +131,12 @@ export function postM85(
 
       const raw: unknown = await request.json().catch(() => undefined);
       const ctx = { tenantId, staffProfileId: staff.id, now, raw };
-      const result = outbox || eventWrite
-        ? action(ctx, params["id"])
-        : replay(JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]), () =>
-            action(ctx, params["id"]),
-          );
+      const result =
+        outbox || eventWrite
+          ? action(ctx, params["id"])
+          : replay(JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]), () =>
+              action(ctx, params["id"]),
+            );
       return HttpResponse.json(result.body, { status: result.status });
     } catch (error) {
       if (error instanceof ApiFailure) return failureResponse(error);

@@ -213,7 +213,8 @@ export function useDecideEmergencyAiDraft() {
 }
 
 function useRollWrite<T, R>(
-  operation: "muster.record" | "reunification.record" | "event.start" | "event.end" | "event.cancel",
+  operation:
+    "muster.record" | "reunification.record" | "event.start" | "event.end" | "event.cancel",
   request: (vars: T) => { path: string; body: unknown },
   schema: Parser<R>,
   prefix: (scope: KeyScope) => QueryKey,
