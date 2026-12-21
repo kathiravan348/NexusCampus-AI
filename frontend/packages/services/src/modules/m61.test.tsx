@@ -14,10 +14,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   useAddAllergy,
   useAddImmunisation,
+  useAddMedicationOrder,
   useAllergies,
   useClinicVisit,
   useClinicVisits,
   useCloseClinicVisit,
+  useEndMedicationOrder,
   useHealthIncident,
   useHealthIncidents,
   useImmunisations,
@@ -27,6 +29,7 @@ import {
   useRecordDose,
   useReportHealthIncident,
   useUpdateAllergy,
+  useUploadHealthFile,
 } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
@@ -263,5 +266,104 @@ describe("M61 hooks", () => {
       },
       { timeout: 5000 },
     );
+  });
+
+  it("refuses medication order writes offline, posts to expected paths, and invalidates order lists", async () => {
+    signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const { result } = renderHook(
+      () => ({
+        orders: useMedicationOrders({ active: true }),
+        addOrder: useAddMedicationOrder(),
+        endOrder: useEndMedicationOrder(),
+        upload: useUploadHealthFile(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    const wait = { timeout: 5000 };
+    await waitFor(() => expect(result.current.orders.data?.items).toBeDefined(), wait);
+
+    const today = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Dublin",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    await act(async () => {
+      await expect(
+        result.current.addOrder.mutateAsync({
+          learnerId: LEARNER.rvOliver,
+          name: "Salbutamol",
+          dose: "2 puffs",
+          route: "inhaled",
+          schedule: "as_needed",
+          instructions: "Use before sport",
+          startsOn: today,
+          endsOn: null,
+          consentFileId: "placeholder-file-id",
+          storedAt: "Health office",
+        }),
+      ).rejects.toThrow("Connect to save");
+      await expect(
+        result.current.endOrder.mutateAsync({
+          orderId: MEDICATION_ORDER.rvMiaInhaler,
+          input: { endsOn: today },
+        }),
+      ).rejects.toThrow("Connect to save");
+    });
+
+    online.mockReturnValue(true);
+    fetchSpy.mockClear();
+    let consentFileId = "";
+    await act(async () => {
+      const uploaded = await result.current.upload.mutateAsync({
+        file: new Blob([new Uint8Array([0x25, 0x50, 0x44, 0x46])], { type: "application/pdf" }),
+        learnerId: LEARNER.rvOliver,
+        purpose: "medication_consent",
+      });
+      consentFileId = uploaded.id;
+    });
+    const orderInput = {
+      learnerId: LEARNER.rvOliver,
+      name: "Salbutamol",
+      dose: "2 puffs",
+      route: "inhaled" as const,
+      schedule: "as_needed" as const,
+      instructions: "Use before sport",
+      startsOn: today,
+      endsOn: null,
+      consentFileId,
+      storedAt: "Health office",
+    };
+    let createdId = "";
+    await act(async () => {
+      const created = await result.current.addOrder.mutateAsync(orderInput);
+      createdId = created.id;
+    });
+    await waitFor(() => {
+      expect(result.current.orders.data?.items).toContainEqual(
+        expect.objectContaining({ id: createdId, name: "Salbutamol" }),
+      );
+    }, wait);
+    await act(async () => {
+      await result.current.endOrder.mutateAsync({
+        orderId: createdId,
+        input: { endsOn: today },
+      });
+    });
+    await waitFor(() => {
+      expect(result.current.orders.data?.items).toContainEqual(
+        expect.objectContaining({ id: createdId, endsOn: today }),
+      );
+    }, wait);
+    const posts = fetchSpy.mock.calls.flatMap(([req, init]) => {
+      const method = init?.method ?? (req instanceof Request ? req.method : "GET");
+      if (method !== "POST") return [];
+      const url = req instanceof Request ? req.url : String(req);
+      return [new URL(url, window.location.href).pathname];
+    });
+    expect(posts).toContain("/api/v1/medication-orders");
+    expect(posts).toContain(`/api/v1/medication-orders/${createdId}/end`);
   });
 });

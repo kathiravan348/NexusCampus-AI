@@ -16,6 +16,8 @@ import {
   type ImmunisationInput,
   type InjuryLevel,
   type MedicationAdministrationInput,
+  type MedicationOrderEndInput,
+  type MedicationOrderInput,
   type PatientKind,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
@@ -128,6 +130,7 @@ export function useMedicationAdministrations(orderId: string | null = null) {
 
 const visitPrefix = (s: KeyScope) => queryKeys.m61.clinicVisits(s, null).slice(0, -2);
 const dosePrefix = (s: KeyScope) => queryKeys.m61.medicationAdministrations(s, null).slice(0, -1);
+const orderPrefix = (s: KeyScope) => queryKeys.m61.medicationOrders(s, {}).slice(0, -1);
 const allergyPrefix = (s: KeyScope) => queryKeys.m61.allergies(s, null).slice(0, -1);
 const immunisationPrefix = (s: KeyScope) => queryKeys.m61.immunisations(s, null).slice(0, -1);
 const incidentPrefix = (s: KeyScope) => queryKeys.m61.incidents(s, null).slice(0, -2);
@@ -212,6 +215,27 @@ export function useRecordDose() {
     (body: MedicationAdministrationInput) => ({ path: "/medication-administrations", body }),
     MedicationAdministrationSchema,
     dosePrefix,
+  );
+}
+
+export function useAddMedicationOrder() {
+  return useOnlineWrite(
+    "POST",
+    (body: MedicationOrderInput) => ({ path: "/medication-orders", body }),
+    MedicationOrderSchema,
+    orderPrefix,
+  );
+}
+
+export function useEndMedicationOrder() {
+  return useOnlineWrite(
+    "POST",
+    ({ orderId, input }: { orderId: string; input: MedicationOrderEndInput }) => ({
+      path: `/medication-orders/${encodeURIComponent(orderId)}/end`,
+      body: input,
+    }),
+    MedicationOrderSchema,
+    orderPrefix,
   );
 }
 
