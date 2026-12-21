@@ -1,4 +1,11 @@
-import { AccessTapInputSchema, AccessTapSchema, CampusCardSchema } from "@nexus/contracts";
+import {
+  AccessTapInputSchema,
+  AccessTapSchema,
+  CampusCardIssueInputSchema,
+  CampusCardReplaceInputSchema,
+  CampusCardSchema,
+  type CampusCardIssueInput,
+} from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { heldInScope } from "./m56";
@@ -6,7 +13,68 @@ import { MANAGE, READ, invalidWalletInput, walletInput, writeM56 } from "./m56-w
 import { found } from "./route";
 import { json, newId } from "./write";
 
+function issueCard(input: CampusCardIssueInput, tenantId: string, now: Date) {
+  const issuedOn = now.toISOString().slice(0, 10);
+  const holder = mockDb.roleProfiles.find(
+    (row) =>
+      row.tenantId === tenantId &&
+      row.id === input.holderRefId &&
+      row.kind === input.holderKind &&
+      row.status === "active",
+  );
+  if (!holder) throw invalidWalletInput("holderRefId");
+  if (input.expiresOn !== null && input.expiresOn <= issuedOn)
+    throw invalidWalletInput("expiresOn");
+  if (
+    mockDb.campusCards.some(
+      (row) =>
+        row.tenantId === tenantId && row.holderRefId === holder.id && row.status === "active",
+    )
+  )
+    throw new ApiFailure("conflict");
+  const row = walletInput(CampusCardSchema, {
+    ...input,
+    id: newId("campus-card"),
+    tenantId,
+    status: "active",
+    issuedOn,
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString(),
+  });
+  return {
+    status: 201 as const,
+    row,
+    targetType: "campusCard",
+    fields: [
+      "id",
+      "holderKind",
+      "holderRefId",
+      "cardNumberLast4",
+      "form",
+      "status",
+      "issuedOn",
+      "expiresOn",
+    ],
+    apply: () => {
+      mockDb.campusCards.push(row);
+    },
+  };
+}
+
 export const m56CardWriteHandlers = [
+  writeM56("post", "/campus-cards", [MANAGE], "create", ({ viewer, raw, now }) =>
+    issueCard(walletInput(CampusCardIssueInputSchema, raw), viewer.tenantId, now),
+  ),
+  writeM56("post", "/campus-cards/:id/replace", [MANAGE], "create", ({ viewer, id, raw, now }) => {
+    const card = found(heldInScope(mockDb.campusCards, viewer).find((row) => row.id === id));
+    const input = walletInput(CampusCardReplaceInputSchema, raw);
+    if (card.status !== "lost" && card.status !== "blocked") throw new ApiFailure("conflict");
+    return issueCard(
+      { ...input, holderKind: card.holderKind, holderRefId: card.holderRefId },
+      viewer.tenantId,
+      now,
+    );
+  }),
   writeM56(
     "post",
     "/campus-cards/:id/report-lost",

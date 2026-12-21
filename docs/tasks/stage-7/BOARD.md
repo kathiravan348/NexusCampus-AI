@@ -94,7 +94,7 @@
 | NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | done | Codex | 713 |
 | NEX-718 | Screens (M61): order write hooks and the "End order" action — split (D222) | C | done | Gemini | 717 |
 | NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | done | Gemini | 718 |
-| NEX-719 | Build (M56): issue and replace cards (last 4 only), audited — split (D227); blocking exists (NEX-616) — migration `0125` (D228) — **SP** | D | changes-requested | Codex | 738 (migration) |
+| NEX-719 | Build (M56): issue and replace cards (last 4 only), audited — split (D227); blocking exists (NEX-616) — migration `0125` (D228) — **SP** | D | ready-for-review | Codex | 738 (migration) |
 | NEX-741 | Build (M56): open wallets for new people (single and bulk from M02), audited — split from NEX-719 (D227) — migration `0126` (D228) — **SP** | D | planned | → Codex | 719 (migration) |
 | NEX-720 | Screens (M56): issue card, open wallet, bulk open | C | draft | — | 719, 741 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`), M57 stock movements from sales and returns — **SP** | D | draft | — | 719 |
