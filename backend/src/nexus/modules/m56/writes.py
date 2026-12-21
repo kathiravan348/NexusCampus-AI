@@ -7,17 +7,20 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.permissions import Authorized
+from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import conflict, forbidden
 from nexus.modules.m56.ledger import post_entry
 from nexus.modules.m56.models import SpendingLimit, TopUp, Wallet, WalletEntry
+from nexus.modules.m60.writes import _constraint_name
 from nexus.modules.m60.writes import invalid_field as invalid_field
 
 if TYPE_CHECKING:
-    from nexus.modules.m56.write_router import EntryIn, LimitIn, TopUpIn
+    from nexus.modules.m56.write_router import EntryIn, LimitIn, TopUpIn, WalletBulkOpenIn, WalletOpenIn
 
 
 @dataclass(frozen=True)
@@ -41,6 +44,80 @@ class Writer:
                 changes=changes(*fields),
             ),
         )
+
+
+async def _lock_holders(writer: Writer, kind: str, ids: list[str], currency: str, field: str) -> set[str]:
+    ctx = writer.auth.ctx
+    tenant = ctx.tenant.tenant_id
+    for holder in sorted(ids):
+        scope = f"m56-wallet:{tenant}:{holder}:{currency}"
+        await ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
+    valid = set(
+        await ctx.db.scalars(
+            select(RoleProfile.id).where(
+                RoleProfile.tenant_id == tenant,
+                RoleProfile.id.in_(ids),
+                RoleProfile.kind == kind,
+                RoleProfile.status == "active",
+            )
+        )
+    )
+    if valid != set(ids):
+        raise invalid_field(field)
+    return set(
+        await ctx.db.scalars(
+            select(Wallet.holder_ref_id).where(
+                Wallet.tenant_id == tenant,
+                Wallet.holder_kind == kind,
+                Wallet.holder_ref_id.in_(ids),
+                Wallet.currency == currency,
+            )
+        )
+    )
+
+
+async def _new_wallet(writer: Writer, kind: str, holder: str, currency: str, alert: int | None) -> Wallet:
+    row = Wallet(
+        id=f"wallet-{uuid4()}",
+        tenant_id=writer.auth.ctx.tenant.tenant_id,
+        holder_kind=kind,
+        holder_ref_id=holder,
+        currency=currency,
+        low_balance_alert=alert,
+        status="active",
+        updated_at=datetime.now(UTC),
+    )
+    db = writer.auth.ctx.db
+    try:
+        async with db.begin_nested():
+            db.add(row)
+            await writer.audit(
+                "wallet", row.id, "id", "holderKind", "holderRefId", "currency", "status", "lowBalanceAlert"
+            )
+    except IntegrityError as exc:
+        if _constraint_name(exc) == "uq_wallets_tenant_holder_currency":
+            raise conflict() from None
+        raise
+    return row
+
+
+async def open_wallet(writer: Writer, data: WalletOpenIn) -> Wallet:
+    existing = await _lock_holders(writer, data.holder_kind, [data.holder_ref_id], data.currency, "holderRefId")
+    if existing:
+        raise conflict()
+    return await _new_wallet(writer, data.holder_kind, data.holder_ref_id, data.currency, data.low_balance_alert)
+
+
+async def bulk_open(writer: Writer, data: WalletBulkOpenIn) -> tuple[list[Wallet], list[str]]:
+    existing = await _lock_holders(writer, data.holder_kind, data.holder_ref_ids, data.currency, "holderRefIds")
+    opened = []
+    skipped = []
+    for holder in data.holder_ref_ids:
+        if holder in existing:
+            skipped.append(holder)
+        else:
+            opened.append(await _new_wallet(writer, data.holder_kind, holder, data.currency, None))
+    return opened, skipped
 
 
 async def top_up(writer: Writer, wallet: Wallet, data: TopUpIn) -> TopUp:

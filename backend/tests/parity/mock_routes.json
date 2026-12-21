@@ -1622,12 +1622,22 @@
   {
     "module": "M56",
     "method": "POST",
+    "path": "/wallets"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
     "path": "/wallets/{id}/entries"
   },
   {
     "module": "M56",
     "method": "POST",
     "path": "/wallets/{id}/top-ups"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
+    "path": "/wallets/bulk-open"
   },
   {
     "module": "M56",

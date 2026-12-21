@@ -33,6 +33,11 @@ class WalletOut(Contract):
     balance: int
 
 
+class WalletBulkOpenResult(Contract):
+    opened: list[WalletOut]
+    skipped_holder_ref_ids: list[str]
+
+
 class WalletEntryOut(Contract):
     id: str
     tenant_id: str

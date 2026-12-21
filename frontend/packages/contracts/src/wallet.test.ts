@@ -13,6 +13,9 @@ import {
   TopUpSchema,
   WalletEntrySchema,
   WalletSchema,
+  WalletOpenInputSchema,
+  WalletBulkOpenInputSchema,
+  WalletBulkOpenResultSchema,
   type AccessTap,
   type CampusCard,
   type SpendingLimit,
@@ -224,4 +227,33 @@ it("accepts only last-four card issuance and replacement inputs", () => {
     expect(schema.safeParse({ ...input, cardNumber: "123456789" }).success).toBe(false);
     expect(schema.safeParse({ ...input, cardNumberLast4: "12345" }).success).toBe(false);
   }
+});
+
+it("validates strict wallet opening inputs and bulk results", () => {
+  const single = {
+    holderKind: "learner",
+    holderRefId: "rp-1",
+    currency: "INR",
+    lowBalanceAlert: 0,
+  };
+  const bulk = { holderKind: "learner", currency: "INR", holderRefIds: ["rp-1", "rp-2"] };
+  expect(WalletOpenInputSchema.parse(single)).toEqual(single);
+  expect(WalletBulkOpenInputSchema.parse(bulk)).toEqual(bulk);
+  expect(
+    WalletBulkOpenResultSchema.parse({ opened: [wallet], skippedHolderRefIds: ["rp-2"] }),
+  ).toEqual({
+    opened: [wallet],
+    skippedHolderRefIds: ["rp-2"],
+  });
+  expect(WalletOpenInputSchema.safeParse({ ...single, balance: 0 }).success).toBe(false);
+  expect(WalletOpenInputSchema.safeParse({ ...single, currency: "inr" }).success).toBe(false);
+  expect(
+    WalletBulkOpenInputSchema.safeParse({ ...bulk, holderRefIds: ["rp-1", "rp-1"] }).success,
+  ).toBe(false);
+  expect(
+    WalletBulkOpenInputSchema.safeParse({
+      ...bulk,
+      holderRefIds: Array.from({ length: 201 }, (_, i) => `rp-${i}`),
+    }).success,
+  ).toBe(false);
 });
