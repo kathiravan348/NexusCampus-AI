@@ -20,7 +20,7 @@
 | NEX-658 | Contracts (M82): service status and incidents, certifications, sub-processors, data-residency report per tenant (no tenant data on public pages) | B | done | Codex | 146 |
 | NEX-659 | Contracts (M75): API clients and scopes (deny by default, secrets only in OpenBao), webhooks (signed) and deliveries, integration connections (provider key + external ids, D140 rule 1), sync jobs, LTI / OneRoster mappings, mapping suggestions (AI) | B | done | Claude | 657 |
 | NEX-660 | Contracts (M76): extensions and versions (signed), declared permissions, institution approval and installs, themes and language packs, review process | B | done | Codex | 659 |
-| NEX-661 | Contracts (M78): sites, pages and blocks, admissions landing pages (M08 enquiries), SEO, languages, publishing; page and copy drafts (AI, a person publishes) | B | ready-for-review | Codex | 146 |
+| NEX-661 | Contracts (M78): sites, pages and blocks, admissions landing pages (M08 enquiries), SEO, languages, publishing; page and copy drafts (AI, a person publishes) | B | done | Codex | 146 |
 | NEX-662 | Contracts (M77): app profiles (brand from M02 theme), build requests and builds, store listings, signing-key references (OpenBao), release tracks | B | draft | — | 661 |
 | NEX-663 | Contracts (M79): Edge nodes, enrolment, health, sync state and conflicts (append-only records stay append-only), modules served offline (L3) | B | draft | — | 659 |
 | NEX-664 | Contracts (M80): devices (provider-neutral), device identity, readings, access hardware events (L3), energy meters; biometric templates never leave the device; energy suggestions (AI) | B | draft | — | 663 |
