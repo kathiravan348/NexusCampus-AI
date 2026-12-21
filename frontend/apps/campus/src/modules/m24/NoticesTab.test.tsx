@@ -1,6 +1,6 @@
 import { TENANT, mockDb } from "@nexus/mocks";
 import { fireEvent, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
 
@@ -11,6 +11,13 @@ async function openNoticesTab() {
 }
 
 describe("NoticesTab", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-24T08:00:00Z"));
+  });
+
+  afterEach(() => vi.useRealTimers());
+
   it("shows all tenant notices with status and acknowledgement badges for publishers", async () => {
     renderApp("/messages", { as: persona(TENANT.riverside, "admin"), modules: MODULES });
     await openNoticesTab();

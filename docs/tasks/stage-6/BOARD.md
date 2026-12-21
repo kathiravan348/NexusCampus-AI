@@ -153,4 +153,4 @@
 | NEX-652 | Prove role and permission checks on the 107 module-only Stage 6 routes and ids-only logs — tests only, gaps listed (D213) | D | done | Codex | 650 |
 | NEX-653 | Seal Stage 6 futures notes: M67 guidance topic and AI reasons, M68 logbook, reviews and summaries, M69 checklist reasons — migration `0118` (D213, as D190) | D | done | Codex | 651 |
 | NEX-654 | Stage 6 safety hardening: column UPDATE grants on `visitor_passes` / `emergency_events`, M37 `pickup_checks` append-only trigger, M60 / M85 device replay — migration `0119` (D213) | D | done | Codex | 653 |
-| NEX-655 | Fix M24 `NoticesTab` guardian test: freeze `Date` (sample notice expired 2026-12-20; `review:check` red on `main`) — test only | C | planned | → Gemini | 654 |
+| NEX-655 | Fix M24 `NoticesTab` guardian test: freeze `Date` (sample notice expired 2026-12-20; `review:check` red on `main`) — test only | C | done | Codex | 654 |
