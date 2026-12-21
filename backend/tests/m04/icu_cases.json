@@ -8576,10 +8576,6 @@
     "valid": true
   },
   {
-    "text": "Enter a valid PIA file ID",
-    "valid": true
-  },
-  {
     "text": "Enter a valid arrival time",
     "valid": true
   },
@@ -15676,6 +15672,10 @@
     "valid": true
   },
   {
+    "text": "Open PIA",
+    "valid": true
+  },
+  {
     "text": "Open a new safeguarding case for a learner.",
     "valid": true
   },
@@ -16252,27 +16252,23 @@
     "valid": true
   },
   {
-    "text": "PIA file ID",
+    "text": "PIA on file",
     "valid": true
   },
   {
-    "text": "PIA file: {fileId}",
+    "text": "PIA खोलें",
     "valid": true
   },
   {
-    "text": "PIA फ़ाइल ID",
+    "text": "PIA फ़ाइल में है",
     "valid": true
   },
   {
-    "text": "PIA फ़ाइल: {fileId}",
+    "text": "PIA கோப்பில் உள்ளது",
     "valid": true
   },
   {
-    "text": "PIA கோப்பு ID",
-    "valid": true
-  },
-  {
-    "text": "PIA கோப்பு: {fileId}",
+    "text": "PIA-ஐத் திற",
     "valid": true
   },
   {
@@ -17165,6 +17161,10 @@
   },
   {
     "text": "Priority",
+    "valid": true
+  },
+  {
+    "text": "Privacy impact assessment",
     "valid": true
   },
   {
@@ -22692,6 +22692,10 @@
     "valid": true
   },
   {
+    "text": "This file can't be used — upload it again",
+    "valid": true
+  },
+  {
     "text": "This file could not be checked — choose it again",
     "valid": true
   },
@@ -23705,6 +23709,10 @@
   },
   {
     "text": "Upload the guardian's consent",
+    "valid": true
+  },
+  {
+    "text": "Upload the privacy impact assessment",
     "valid": true
   },
   {
@@ -29317,6 +29325,10 @@
   },
   {
     "text": "अपलोड नहीं हो सका — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
+    "text": "अपलोड हो गया",
     "valid": true
   },
   {
@@ -36225,6 +36237,14 @@
   },
   {
     "text": "गोपनीय — उत्तर केवल सर्वेक्षण स्वामी देखते हैं",
+    "valid": true
+  },
+  {
+    "text": "गोपनीयता प्रभाव आकलन",
+    "valid": true
+  },
+  {
+    "text": "गोपनीयता प्रभाव आकलन अपलोड करें",
     "valid": true
   },
   {
@@ -43952,10 +43972,6 @@
     "valid": true
   },
   {
-    "text": "मान्य PIA फ़ाइल ID दर्ज करें",
-    "valid": true
-  },
-  {
     "text": "मान्य https:// वेबसाइट दर्ज करें",
     "valid": true
   },
@@ -44969,6 +44985,10 @@
   },
   {
     "text": "यह प्रति अब शेल्फ़ पर नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ाइल उपयोग नहीं की जा सकती — फिर से अपलोड करें",
     "valid": true
   },
   {
@@ -54712,6 +54732,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோப்பைப் பயன்படுத்த முடியாது — மீண்டும் பதிவேற்றுக",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோரிக்கை ஏற்கெனவே உள்ள நிதியுதவிப் பதிவுடன் முரண்படுகிறது. பக்கத்தைப் புதுப்பித்து நிலையைப் பார்க்கவும்.",
     "valid": true
   },
@@ -61364,10 +61388,6 @@
     "valid": true
   },
   {
-    "text": "சரியான PIA கோப்பு ID-ஐ உள்ளிடவும்",
-    "valid": true
-  },
-  {
     "text": "சரியான https:// இணையதளத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -63029,6 +63049,14 @@
   },
   {
     "text": "தனிப்பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "தனியுரிமை தாக்க மதிப்பீடு",
+    "valid": true
+  },
+  {
+    "text": "தனியுரிமை தாக்க மதிப்பீட்டைப் பதிவேற்றுக",
     "valid": true
   },
   {

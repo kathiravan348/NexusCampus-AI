@@ -14,12 +14,14 @@ import {
   useDecideRiskSignal,
   useRiskSignalSetting,
   useSetRiskSignalSetting,
+  useWellbeingFileLink,
 } from "@nexus/services";
-import { Badge, Button, Input, Modal } from "@nexus/ui-core";
+import { Badge, Button, Modal } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { m62ErrorKey, m62FieldPaths, useM62Permission, useM62StaffName } from "./actionError";
+import { PiaFileField } from "./PiaFileField";
 import { M62FormFooter } from "./PointForm";
 
 /**
@@ -118,7 +120,7 @@ function SettingSwitchModal({
   const online = useOnline();
   const setSetting = useSetRiskSignalSetting();
   const [open, setOpen] = useState(false);
-  const [piaFileId, setPiaFileId] = useState(setting.piaFileId ?? "");
+  const [piaFileId, setPiaFileId] = useState<string | null>(null);
   const [piaError, setPiaError] = useState<MessageKey | null>(null);
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
@@ -126,14 +128,14 @@ function SettingSwitchModal({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextPia = enabling ? piaFileId.trim() || null : setting.piaFileId;
+    const nextPia = enabling ? piaFileId : setting.piaFileId;
     const parsed = RiskSignalSettingInputSchema.safeParse({
       enabled: enabling,
       piaFileId: nextPia,
     });
     if (!parsed.success) {
       if (enabling) {
-        setPiaError("m62.risk.piaFileIdRequired");
+        setPiaError("m62.risk.piaFileRequired");
         return setSubmitError(null);
       }
       return setSubmitError("m62.action.invalid");
@@ -147,7 +149,7 @@ function SettingSwitchModal({
       onNotice("m62.risk.settingUpdated");
     } catch (err) {
       if (m62FieldPaths(err).has("piaFileId")) {
-        setPiaError("m62.risk.piaFileIdRequired");
+        setPiaError("m62.risk.piaFileRejected");
       } else {
         setSubmitError(m62ErrorKey(err));
       }
@@ -161,7 +163,7 @@ function SettingSwitchModal({
         onOpenChange={(next) => {
           setOpen(next);
           if (next) {
-            setPiaFileId(setting.piaFileId ?? "");
+            setPiaFileId(null);
             setPiaError(null);
             setSubmitError(null);
           }
@@ -181,17 +183,14 @@ function SettingSwitchModal({
         {open && (
           <form noValidate onSubmit={(e) => void onSubmit(e)} className="space-y-3">
             {enabling && (
-              <Input
-                label={t("m62.risk.piaFileIdLabel")}
-                value={piaFileId}
+              <PiaFileField
+                fileId={piaFileId}
                 required
-                maxLength={128}
-                className="min-h-11"
-                onChange={(e) => {
-                  setPiaFileId(e.target.value);
+                error={piaError ?? undefined}
+                onChange={(next) => {
+                  setPiaFileId(next);
                   setPiaError(null);
                 }}
-                {...(piaError ? { error: t(piaError) } : {})}
               />
             )}
             <M62FormFooter
@@ -211,8 +210,8 @@ function SettingSwitchModal({
 }
 
 /**
- * Tenant AI risk-signal switch panel (`m62.safeguarding.manage`, D203).
- * Shows current state, changer and PIA file id; switching on requires the PIA file id.
+ * Tenant AI risk-signal switch panel (`m62.safeguarding.manage`, D203 / D225).
+ * Shows current state, changer and PIA link; switching on requires uploading a PIA file.
  */
 export function RiskSignalSwitchPanel({
   onNotice,
@@ -222,10 +221,25 @@ export function RiskSignalSwitchPanel({
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const canManage = useM62Permission("m62.safeguarding.manage");
+  const online = useOnline();
   const staffName = useM62StaffName();
   const settingQuery = useRiskSignalSetting();
+  const fileLink = useWellbeingFileLink();
   const setting = settingQuery.data;
   if (!setting) return null;
+
+  async function onOpenPia(fileId: string) {
+    if (!online || fileLink.isPending) return;
+    try {
+      const { url } = await fileLink.mutateAsync(fileId);
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch {
+      onNotice(!online ? "m62.action.offline" : "m62.file.cannotOpen");
+    } finally {
+      fileLink.reset();
+    }
+  }
 
   return (
     <div className="space-y-2 rounded-lg border border-border-default bg-bg-raised p-3">
@@ -240,10 +254,20 @@ export function RiskSignalSwitchPanel({
         </div>
         <SettingSwitchModal setting={setting} onNotice={onNotice} />
       </div>
-      {setting.piaFileId && (
-        <p className="text-body-sm text-text-secondary">
-          {t("m62.risk.settingPia", { fileId: setting.piaFileId })}
-        </p>
+      {canManage && setting.piaFileId && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-body-sm text-text-secondary">{t("m62.risk.piaOnFile")}</span>
+          <Button
+            type="button"
+            variant="secondary"
+            className="min-h-11"
+            loading={fileLink.isPending}
+            disabled={!online || fileLink.isPending}
+            onClick={() => void onOpenPia(setting.piaFileId!)}
+          >
+            {t("m62.risk.piaOpen")}
+          </Button>
+        </div>
       )}
       {setting.changedByStaffProfileId && setting.changedAt && (
         <p className="text-body-sm text-text-secondary">

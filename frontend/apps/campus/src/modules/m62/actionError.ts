@@ -50,6 +50,24 @@ export function m62ErrorKey(
   return "m62.action.failed";
 }
 
+/** Maps an M62 PIA file upload error to a fixed message key (never echoes file metadata or server text, V-7). */
+export function m62FileUploadErrorKey(error: unknown): MessageKey {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return "m62.action.offline";
+  }
+  if (error instanceof ApiRequestError) {
+    if (error.status === 422) return "m61.file.checkFailed";
+    if (error.status === 403) return "m62.action.forbidden";
+    if (error.status === 404) return "m62.action.notFound";
+    if (error.status === 409) return "m62.action.conflict";
+    if (error.status === 400) return "m62.action.invalid";
+  }
+  if (error instanceof Error && error.message === "Connect to save") {
+    return "m62.action.offline";
+  }
+  return "m61.file.uploadFailed";
+}
+
 /** Field paths reported by a 400 / 422 API error (paths only, never server messages). */
 export function m62FieldPaths(error: unknown): ReadonlySet<string> {
   if (!(error instanceof ApiRequestError) || (error.status !== 422 && error.status !== 400)) {
