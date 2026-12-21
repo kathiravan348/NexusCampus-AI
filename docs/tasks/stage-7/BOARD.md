@@ -110,6 +110,6 @@
 | NEX-732 | Build (M67): enforce drive eligibility on apply (server-side refusal, reason codes) + screen message | D | draft | — | — |
 | NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | draft | — | — |
 | NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |
-| NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | draft | — | — |
+| NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | planned | → Gemini | — |
 | NEX-736 | E2E: run time and load waits (D213 item 11), the two 10 s heading waits | D | draft | — | — |
 | NEX-737 | Stage 6 completion harden: parity for changed routes, guides, hi / ta texts, i18n, V-1…V-7 on the SP rows, Compose upgrade test through the new migrations | D | draft | — | 711–736 |
