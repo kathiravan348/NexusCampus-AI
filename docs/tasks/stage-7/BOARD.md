@@ -11,6 +11,7 @@
 **Module list and order:** proposed in D216, waiting for the Owner's OK. NEX-656 and NEX-657 do not depend on it.
 > D217 (2026-12-21): NEX-685–710 are **estimated** build-step rows for the Owner's count and planning; they are
 > re-planned at the freeze (NEX-684) and may be merged, split or withdrawn then (as D208 / D209). Total: 55 tasks.
+> D218 (2026-12-21): NEX-711–737 are the Stage 6 completion backlog (section at the end, 27 rows). Total: 82 tasks.
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
@@ -69,3 +70,43 @@
 | NEX-708 | Stage 7 parity (part 2): routes and response models for M78, M77, M79, M80, M81, mock vs real | D | draft | — | 707, 706 |
 | NEX-709 | Stage 7 screens on real data: real-mode spec | D | draft | — | 708 |
 | NEX-710 | Stage 7 harden & release: offline (L3 Edge, devices), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (API scopes, extensions, BI exports), Compose / Helm install, guides | D | draft | — | 709 |
+
+## Stage 6 completion (D218)
+
+> D218 (2026-12-21): `draft` rows for the Stage 6 workflows that its build tasks left out of scope (NEX-607–641
+> "Out of scope"). Each lane D row amends its own Stage 6 contract, mock, route and tests (D208 is lifted for exactly
+> that row) and takes the next free migration number when merged; the Stage 7 build rows' numbers (`0120`–`0130`) are
+> renumbered at the freeze (NEX-684). Rows marked **SP** carry a Claude security pass. They do not wait for Stage 7.
+> Deferred, not rows: M52 driver app and vehicle positions (→ M80 device gateway, NEX-703, re-planned at the freeze);
+> M67 recruiter access and the M68 employer portal (D204); online donations and real SMS / push / email / payment
+> providers (when the Owner supplies an account, D216 rule 6); live AI generation (D213 item 6).
+
+| ID | Title | Lane | Status | Owner | Depends on |
+|---|---|---|---|---|---|
+| NEX-711 | Build (M85): send broadcasts through M07 `dispatch` (dev log channel until a provider is connected; emergency ignores quiet hours; delivery counts from the M07 delivery log, no longer 0) — **SP** | D | draft | — | — |
+| NEX-712 | Build (M85): start and end an emergency offline (L3 outbox, `clientId` / `deviceId`, same-staff-same-device replay as NEX-654) + screen change — **SP** | D | draft | — | 711 |
+| NEX-713 | Build (M53): M60 gate marks an out-pass `out` / `returned` (append-only gate entry), `overdue` sweep job, warden and guardian notice through M07 — **SP** | D | draft | — | — |
+| NEX-714 | Screens (M53): out-pass gate status and overdue list | C | draft | — | 713 |
+| NEX-715 | Build (M62): escalate a behaviour incident into a safeguarding case (restricted role, audited, link kept) and PIA file upload (D126 flow, replaces the opaque id of D203) — **SP** | D | draft | — | — |
+| NEX-716 | Screens (M62): escalate action and PIA upload | C | draft | — | 715 |
+| NEX-717 | Build (M61): create and end medication orders, medication consent upload (D126 flow), audited; no AI (V-2) — **SP** | D | draft | — | — |
+| NEX-718 | Screens (M61): medication order form, end order, consent upload | C | draft | — | 717 |
+| NEX-719 | Build (M56): issue, replace and block cards (last 4 only) and open wallets for new people (single and bulk from M02), audited — **SP** | D | draft | — | — |
+| NEX-720 | Screens (M56): issue card, open wallet, bulk open | C | draft | — | 719 |
+| NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`), M57 stock movements from sales and returns — **SP** | D | draft | — | 719 |
+| NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | draft | — | 721 |
+| NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
+| NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
+| NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
+| NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | draft | — | 717 |
+| NEX-727 | Screens (M66): refund action, leader's medical summary view | C | draft | — | 725, 726 |
+| NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
+| NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
+| NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |
+| NEX-731 | Screens (M60): photo capture / upload and badge print | C | draft | — | 730 |
+| NEX-732 | Build (M67): enforce drive eligibility on apply (server-side refusal, reason codes) + screen message | D | draft | — | — |
+| NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | draft | — | — |
+| NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |
+| NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | draft | — | — |
+| NEX-736 | E2E: run time and load waits (D213 item 11), the two 10 s heading waits | D | draft | — | — |
+| NEX-737 | Stage 6 completion harden: parity for changed routes, guides, hi / ta texts, i18n, V-1…V-7 on the SP rows, Compose upgrade test through the new migrations | D | draft | — | 711–736 |
