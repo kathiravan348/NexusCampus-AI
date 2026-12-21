@@ -8,7 +8,7 @@
 > module per task, ≤ 120 lines; a split is noted in the row.
 
 **Step:** design (D216; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
-**Module list and order:** proposed in D216, waiting for the Owner's OK. NEX-656 and NEX-657 do not depend on it.
+**Module list and order:** approved by the Owner as proposed in D216 (D224, 2026-12-21): M73, M74, M82, M75, M76, M78, M77, M79, M80, M81. NEX-658–684 may now be planned.
 > D217 (2026-12-21): NEX-685–710 are **estimated** build-step rows for the Owner's count and planning; they are
 > re-planned at the freeze (NEX-684) and may be merged, split or withdrawn then (as D208 / D209). Total: 55 tasks.
 > D218 (2026-12-21): NEX-711–737 are the Stage 6 completion backlog (section at the end, 27 rows). Total: 82 tasks.
