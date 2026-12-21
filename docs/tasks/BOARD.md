@@ -4,7 +4,7 @@
 > Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
 
 **Planning lock:** —
-**Next builder:** Codex only, any lane (D219, 2026-12-21; Gemini paused until the Owner says its limit reset). Model fixed: Codex gpt-6.2-sol medium (D201); one trial build on gpt-6.3-astra low (D221). Claude plans, reviews and merges
+**Next builder:** Codex lanes B/D; Gemini lane C (screens) past 80% weekly until its reset 2026-12-23 14:28 (D223). Model fixed: Codex gpt-6.2-sol medium (D201); one trial build on gpt-6.3-astra low (D221). Claude plans, reviews and merges
 **Current stage:** Stage 7 — Enterprise & ecosystem, design (D216): [`stage-7/BOARD.md`](stage-7/BOARD.md)
 
 | Stage | Name | Board | Tasks | Status |
