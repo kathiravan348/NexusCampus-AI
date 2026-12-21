@@ -2042,21 +2042,6 @@
   {
     "module": "M62",
     "method": "GET",
-    "path": "/wellbeing-files/{id}/file"
-  },
-  {
-    "module": "M62",
-    "method": "POST",
-    "path": "/wellbeing-files/{id}/complete"
-  },
-  {
-    "module": "M62",
-    "method": "POST",
-    "path": "/wellbeing-files/uploads"
-  },
-  {
-    "module": "M62",
-    "method": "GET",
     "path": "/behaviour-incidents"
   },
   {
@@ -2098,6 +2083,11 @@
     "module": "M62",
     "method": "GET",
     "path": "/safeguarding-cases/{id}/chronology"
+  },
+  {
+    "module": "M62",
+    "method": "GET",
+    "path": "/wellbeing-files/{id}/file"
   },
   {
     "module": "M62",
@@ -2143,6 +2133,16 @@
     "module": "M62",
     "method": "POST",
     "path": "/safeguarding-cases/{id}/chronology"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/{id}/complete"
+  },
+  {
+    "module": "M62",
+    "method": "POST",
+    "path": "/wellbeing-files/uploads"
   },
   {
     "module": "M62",

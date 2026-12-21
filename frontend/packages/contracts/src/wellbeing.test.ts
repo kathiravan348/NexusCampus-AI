@@ -220,7 +220,6 @@ it("accepts only safeguarding case input when escalating an incident", () => {
   ).toBe(false);
 });
 
-
 it("validates PIA upload metadata without learner details", () => {
   const input = {
     purpose: "pia",

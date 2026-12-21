@@ -102,9 +102,9 @@ it("decides signals only while enabled and requires a PIA to switch on", async (
   for (const [key, value] of Object.entries(upload.upload.fields)) form.append(key, value);
   form.append("file", new Blob([bytes], { type: "application/pdf" }));
   expect((await fetch(upload.upload.url, { method: "POST", body: form })).status).toBe(204);
-  expect(
-    (await request(`/wellbeing-files/${upload.fileId}/complete`, "POST", {})).status,
-  ).toBe(200);
+  expect((await request(`/wellbeing-files/${upload.fileId}/complete`, "POST", {})).status).toBe(
+    200,
+  );
   expect(
     (await request("/risk-signal-setting", "PUT", { enabled: true, piaFileId: upload.fileId }))
       .status,

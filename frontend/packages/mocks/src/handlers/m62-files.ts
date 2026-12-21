@@ -21,6 +21,8 @@ import { invalidWellbeingInput, SAFEGUARDING } from "./m62-writes";
 import { API_BASE } from "./route";
 import { appendAudit } from "./write";
 
+const STORAGE = "https://storage.invalid/m62";
+
 type Pending = {
   tenantId: string;
   staffId: string;
@@ -142,7 +144,7 @@ function initiate(request: Request) {
     const response: WellbeingFileUpload = {
       fileId: id,
       upload: {
-        url: new URL("/mock-wellbeing-storage/upload", request.url).href,
+        url: `${STORAGE}/upload`,
         fields: { key: id, token, "Content-Type": input.contentType },
         expiresAt,
       },
@@ -193,7 +195,7 @@ function link(request: Request, id: string) {
     stored.token = crypto.randomUUID();
     stored.expiresAt = new Date(Date.now() + 5 * 60_000).toISOString();
     await audit(viewer, id, [], true);
-    const url = new URL("/mock-wellbeing-storage/file", request.url);
+    const url = new URL(`${STORAGE}/file`);
     url.searchParams.set("id", id);
     url.searchParams.set("token", stored.token);
     return HttpResponse.json(
@@ -211,7 +213,7 @@ export const m62FileHandlers = [
   http.get(`*${API_BASE}/wellbeing-files/:id/file`, ({ request, params }) =>
     link(request, String(params["id"])),
   ),
-  http.post("*/mock-wellbeing-storage/upload", async ({ request }) => {
+  http.post(`${STORAGE}/upload`, async ({ request }) => {
     const form = await request.formData();
     const pending = state().pending.get(String(form.get("key")));
     const file = form.get("file");
@@ -227,7 +229,7 @@ export const m62FileHandlers = [
     pending.contentType = file.type;
     return new HttpResponse(null, { status: 204 });
   }),
-  http.get("*/mock-wellbeing-storage/file", ({ request }) => {
+  http.get(`${STORAGE}/file`, ({ request }) => {
     const url = new URL(request.url);
     const stored = state().completed.get(url.searchParams.get("id") ?? "");
     if (

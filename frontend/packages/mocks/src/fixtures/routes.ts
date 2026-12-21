@@ -158,7 +158,13 @@ const MODULE_HANDLERS = {
     ...m61WriteHandlers,
     ...m61Handlers,
   ],
-  M62: [...m62CaseWriteHandlers, ...m62WriteHandlers, ...m62Handlers],
+  M62: [
+    ...m62CaseWriteHandlers.filter(
+      (handler) => !String(handler.info.path).startsWith("https://storage.invalid/"),
+    ),
+    ...m62WriteHandlers,
+    ...m62Handlers,
+  ],
   M56: [...m56CardWriteHandlers, ...m56WriteHandlers, ...m56Handlers],
   M54: [...m54TillWriteHandlers, ...m54WriteHandlers, ...m54Handlers],
   M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],

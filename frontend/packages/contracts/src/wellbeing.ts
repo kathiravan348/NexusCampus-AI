@@ -297,7 +297,6 @@ export const RiskSignalSettingSchema = z
   });
 export type RiskSignalSetting = z.infer<typeof RiskSignalSettingSchema>;
 
-
 export const WellbeingFileUploadRequestSchema = HealthFileUploadRequestSchema.omit({
   learnerId: true,
 }).extend({ purpose: z.literal("pia") });
