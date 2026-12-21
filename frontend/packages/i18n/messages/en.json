@@ -28055,10 +28055,6 @@
     "message": "Changed by {changer} on {time}",
     "description": "Shows who last changed the risk signal setting and when"
   },
-  "m62.risk.settingPia": {
-    "message": "PIA file: {fileId}",
-    "description": "Shows the opaque privacy impact assessment file ID on the risk signal setting"
-  },
   "m62.risk.switchOnAction": {
     "message": "Switch on",
     "description": "Button to switch AI risk signals on"
@@ -28074,14 +28070,6 @@
   "m62.risk.switchOnDescription": {
     "message": "Enter the privacy impact assessment file ID before enabling risk signals.",
     "description": "Modal description when enabling AI risk signals"
-  },
-  "m62.risk.piaFileIdLabel": {
-    "message": "PIA file ID",
-    "description": "Field label for the privacy impact assessment file ID"
-  },
-  "m62.risk.piaFileIdRequired": {
-    "message": "Enter a valid PIA file ID",
-    "description": "Validation error when PIA file ID is missing or invalid"
   },
   "m62.risk.switchOffTitle": {
     "message": "Switch off AI risk signals",
@@ -28118,6 +28106,34 @@
   "m62.incident.escalateDone": {
     "message": "Case opened and linked",
     "description": "Confirmation message when an incident is escalated to a new safeguarding case"
+  },
+  "m62.risk.piaFileLabel": {
+    "message": "Privacy impact assessment",
+    "description": "Field label for uploading the privacy impact assessment before enabling AI risk signals"
+  },
+  "m62.risk.piaFileRequired": {
+    "message": "Upload the privacy impact assessment",
+    "description": "Validation error when switching on AI risk signals without uploading a PIA file"
+  },
+  "m62.risk.piaFileRejected": {
+    "message": "This file can't be used — upload it again",
+    "description": "Error shown when the server rejects the PIA file on the risk signal setting (HTTP 422 on piaFileId)"
+  },
+  "m62.risk.piaOnFile": {
+    "message": "PIA on file",
+    "description": "Label shown on the AI risk signals setting panel when a privacy impact assessment file is stored"
+  },
+  "m62.risk.piaOpen": {
+    "message": "Open PIA",
+    "description": "Button label for safeguarding leads to open the stored privacy impact assessment file in a new tab"
+  },
+  "m62.file.cannotOpen": {
+    "message": "This file can't be opened",
+    "description": "Notice shown when a wellbeing PIA file link cannot be opened (HTTP 403 or 404)"
+  },
+  "m62.file.uploaded": {
+    "message": "Uploaded",
+    "description": "Badge shown when a wellbeing PIA file has finished uploading in the switch-on modal"
   },
   "m64.permission.eventsRead": {
     "message": "View events",
