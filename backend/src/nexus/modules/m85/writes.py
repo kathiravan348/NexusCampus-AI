@@ -125,6 +125,9 @@ async def start(writer: Writer, data: EventIn) -> tuple[EmergencyEvent, bool]:
 async def finish(writer: Writer, row: EmergencyEvent, status: str, data: FinishIn) -> EmergencyEvent:
     existing = await _saved(writer, EmergencyEvent, data.client_id, data.device_id, ending=True)
     if existing is not None:
+        # A client id replayed against another event is a conflict, never that event's row.
+        if existing.id != row.id:
+            raise conflict()
         return existing
     now = _now()
     if row.status != "active" or now < max(row.started_at, row.created_at):

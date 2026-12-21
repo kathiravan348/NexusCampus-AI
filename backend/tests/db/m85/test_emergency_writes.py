@@ -343,6 +343,10 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
                 revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m85.emergency.manage")
         sign_in(client, kc, **MANAGER)
         _post(client, f"emergency-events/{event_id}/cancel", {"clientId": str(uuid4()), "deviceId": None}, 409)
+        start = {"campusId": ids["campus"], "kind": "fire", "mode": "drill", "title": "Second drill"}
+        other = _post(client, "emergency-events", {**start, "clientId": str(uuid4()), "deviceId": None}, 201).json()
+        _post(client, f"emergency-events/{other['id']}/end", finish, 409)
+        _post(client, f"emergency-events/{other['id']}/cancel", {"clientId": str(uuid4()), "deviceId": None}, 200)
     finally:
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM guardian_relationships WHERE id = :id"), {"id": relationship})
