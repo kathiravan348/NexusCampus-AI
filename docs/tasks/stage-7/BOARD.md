@@ -96,7 +96,7 @@
 | NEX-739 | Screens (M61): new medication order form with consent upload — split from NEX-718 (D222) | C | done | Gemini | 718 |
 | NEX-719 | Build (M56): issue and replace cards (last 4 only), audited — split (D227); blocking exists (NEX-616) — migration `0125` (D228) — **SP** | D | done | Codex | 738 (migration) |
 | NEX-741 | Build (M56): open wallets for new people (single and bulk from M02), audited — split from NEX-719 (D227) — migration `0126` (D228) — **SP** | D | done | Codex | 719 (migration) |
-| NEX-720 | Screens (M56): issue card and replace a lost / blocked card — split: wallet opening is NEX-742 (D229) | C | planned | → Gemini | 719 |
+| NEX-720 | Screens (M56): issue card and replace a lost / blocked card — split: wallet opening is NEX-742 (D229) | C | done | Gemini | 719 |
 | NEX-742 | Screens (M56): open wallet and bulk open — split from NEX-720 (D229) | C | planned | → Gemini | 741, 720 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`) — split: stock movements are NEX-743 (D229) — **SP** | D | planned | → Codex | 719 |
 | NEX-743 | Build (M55/M57): link shop variants to their M57 store (`stockStoreId`) — migration `0127` — split (D230) — **SP** | D | planned | → Codex | 721 |

@@ -4316,7 +4316,23 @@
     "valid": true
   },
   {
+    "text": "Card holder",
+    "valid": true
+  },
+  {
+    "text": "Card issued",
+    "valid": true
+  },
+  {
+    "text": "Card replaced",
+    "valid": true
+  },
+  {
     "text": "Card reported lost",
+    "valid": true
+  },
+  {
+    "text": "Card type",
     "valid": true
   },
   {
@@ -5037,6 +5053,10 @@
   },
   {
     "text": "Choose active accounts for all lines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an active card holder",
     "valid": true
   },
   {
@@ -9320,6 +9340,10 @@
     "valid": true
   },
   {
+    "text": "Everyone with a wallet already has an active card",
+    "valid": true
+  },
+  {
     "text": "Everything on this device is sent.",
     "valid": true
   },
@@ -9449,6 +9473,10 @@
   },
   {
     "text": "Expiry date",
+    "valid": true
+  },
+  {
+    "text": "Expiry date (optional)",
     "valid": true
   },
   {
@@ -11332,11 +11360,19 @@
     "valid": true
   },
   {
+    "text": "Issue a campus card",
+    "valid": true
+  },
+  {
     "text": "Issue a copy",
     "valid": true
   },
   {
     "text": "Issue another",
+    "valid": true
+  },
+  {
+    "text": "Issue card",
     "valid": true
   },
   {
@@ -11681,6 +11717,10 @@
   },
   {
     "text": "Last 4 characters of passport",
+    "valid": true
+  },
+  {
+    "text": "Last 4 digits of the card number",
     "valid": true
   },
   {
@@ -18620,6 +18660,14 @@
     "valid": true
   },
   {
+    "text": "Replace card",
+    "valid": true
+  },
+  {
+    "text": "Replace this card",
+    "valid": true
+  },
+  {
     "text": "Replies could not be loaded.",
     "valid": true
   },
@@ -22357,6 +22405,10 @@
   },
   {
     "text": "The entry could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The expiry date must be after today",
     "valid": true
   },
   {
@@ -34140,6 +34192,10 @@
     "valid": true
   },
   {
+    "text": "कार्ड का प्रकार",
+    "valid": true
+  },
+  {
     "text": "कार्ड खोने की रिपोर्ट करें",
     "valid": true
   },
@@ -34152,6 +34208,26 @@
     "valid": true
   },
   {
+    "text": "कार्ड जारी करें",
+    "valid": true
+  },
+  {
+    "text": "कार्ड जारी किया गया",
+    "valid": true
+  },
+  {
+    "text": "कार्ड नंबर के अंतिम 4 अंक",
+    "valid": true
+  },
+  {
+    "text": "कार्ड बदला गया",
+    "valid": true
+  },
+  {
+    "text": "कार्ड बदलें",
+    "valid": true
+  },
+  {
     "text": "कार्ड ब्लॉक करना स्थायी है और इसे वापस नहीं किया जा सकता।",
     "valid": true
   },
@@ -34161,6 +34237,10 @@
   },
   {
     "text": "कार्ड ब्लॉक किया गया",
+    "valid": true
+  },
+  {
+    "text": "कार्डधारक",
     "valid": true
   },
   {
@@ -34740,6 +34820,10 @@
     "valid": true
   },
   {
+    "text": "कैंपस कार्ड जारी करें",
+    "valid": true
+  },
+  {
     "text": "कैंपस कार्ड, वॉलेट शेष, खाता-बही और एक्सेस टैप।",
     "valid": true
   },
@@ -35213,6 +35297,10 @@
   },
   {
     "text": "कोई सक्रिय कर्मचारी उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई सक्रिय कार्डधारक चुनें",
     "valid": true
   },
   {
@@ -37041,6 +37129,10 @@
   },
   {
     "text": "जारी करने की तिथि",
+    "valid": true
+  },
+  {
+    "text": "जारी करें",
     "valid": true
   },
   {
@@ -44856,6 +44948,10 @@
     "valid": true
   },
   {
+    "text": "यह कार्ड बदलें",
+    "valid": true
+  },
+  {
     "text": "यह कार्य पूरा नहीं हो सका। फिर से कोशिश करें।",
     "valid": true
   },
@@ -47168,6 +47264,10 @@
     "valid": true
   },
   {
+    "text": "वॉलेट वाले सभी लोगों के पास पहले से सक्रिय कार्ड है",
+    "valid": true
+  },
+  {
     "text": "वॉलेट विवरण",
     "valid": true
   },
@@ -49205,6 +49305,10 @@
   },
   {
     "text": "समाप्ति तिथि (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति तिथि आज के बाद की होनी चाहिए",
     "valid": true
   },
   {
@@ -51704,6 +51808,10 @@
     "valid": true
   },
   {
+    "text": "அட்டை எண்ணின் கடைசி 4 இலக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "அட்டை தடுக்கப்பட்டது",
     "valid": true
   },
@@ -51724,7 +51832,31 @@
     "valid": true
   },
   {
+    "text": "அட்டை மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அட்டை வகை",
+    "valid": true
+  },
+  {
+    "text": "அட்டை வழங்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அட்டை வழங்கு",
+    "valid": true
+  },
+  {
     "text": "அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "அட்டைதாரர்",
+    "valid": true
+  },
+  {
+    "text": "அட்டையை மாற்று",
     "valid": true
   },
   {
@@ -53941,6 +54073,10 @@
   },
   {
     "text": "இந்த அட்டை சாதாரணமாகப் பயன்படுத்தப்படாமல் இருக்க தொலைந்ததாகக் குறிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அட்டையை மாற்றுதல்",
     "valid": true
   },
   {
@@ -59828,6 +59964,14 @@
     "valid": true
   },
   {
+    "text": "காலாவதி தேதி (விருப்பத்தேர்வு)",
+    "valid": true
+  },
+  {
+    "text": "காலாவதி தேதி இன்றைக்குப் பிறகு இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "காலாவதி தேதி இல்லை",
     "valid": true
   },
@@ -61384,6 +61528,10 @@
     "valid": true
   },
   {
+    "text": "சரியாக 4 இலக்கங்களை உள்ளிடுக",
+    "valid": true
+  },
+  {
     "text": "சரியாக 4 எழுத்துகள் அல்லது எண்களை உள்ளிடவும்",
     "valid": true
   },
@@ -62005,6 +62153,10 @@
   },
   {
     "text": "செயலில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள அட்டைதாரரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -66869,6 +67021,10 @@
   },
   {
     "text": "பணப்பை",
+    "valid": true
+  },
+  {
+    "text": "பணப்பை உள்ள அனைவரிடமும் ஏற்கனவே செயலில் உள்ள அட்டை உள்ளது",
     "valid": true
   },
   {
@@ -72728,6 +72884,10 @@
     "valid": true
   },
   {
+    "text": "வளாக அட்டை வழங்குதல்",
+    "valid": true
+  },
+  {
     "text": "வளாக அட்டைகள், பணப்பை இருப்பு, கணக்குப் பதிவுகள் மற்றும் நுழைவுத் தட்டல்கள்.",
     "valid": true
   },
@@ -73037,6 +73197,10 @@
   },
   {
     "text": "வழங்கியவர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "வழங்கு",
     "valid": true
   },
   {

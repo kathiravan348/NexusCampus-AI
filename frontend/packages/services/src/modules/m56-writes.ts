@@ -7,6 +7,8 @@ import {
   WalletSchema,
   type AccessTapInput,
   type AccessTap,
+  type CampusCardIssueInput,
+  type CampusCardReplaceInput,
   type TopUpInput,
   type SpendingLimitInput,
   type WalletStatusInput,
@@ -114,6 +116,27 @@ export function useReportCardLost() {
 
 export function useBlockCard() {
   return useCardAction("block");
+}
+
+export function useIssueCampusCard() {
+  return useOnlineWrite(
+    "POST",
+    (input: CampusCardIssueInput) => ({ path: "/campus-cards", body: input }),
+    CampusCardSchema,
+    cards,
+  );
+}
+
+export function useReplaceCampusCard() {
+  return useOnlineWrite(
+    "POST",
+    ({ cardId, ...input }: { cardId: string } & CampusCardReplaceInput) => ({
+      path: `/campus-cards/${encodeURIComponent(cardId)}/replace`,
+      body: input,
+    }),
+    CampusCardSchema,
+    cards,
+  );
 }
 
 export function useRecordAccessTap() {

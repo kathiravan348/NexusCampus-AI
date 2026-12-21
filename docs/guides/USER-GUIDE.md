@@ -804,12 +804,13 @@ Open **Campus card & wallet** where your institution has enabled it and your rol
   - Guardians and wallet managers with spending-limit access can select **Set spending limits** on a learner wallet to set daily and weekly limits (leave empty for no limit) and choose **Blocked categories** (**Canteen**, **Store**, **Trips**, **Events**, **Other**). The weekly limit must be at least the daily limit.
   - Wallet managers can select **Freeze wallet** or **Unfreeze wallet** on open wallets, and **Add ledger entry** to record an **Adjustment**, **Refund**, or **Reversal** (choosing an unreversed entry from the wallet's ledger; existing ledger rows are never edited or removed).
 - In **Cards**, view each card's holder, masked label (**Card ending** with the last four digits only), form (**Physical** or **Virtual**), status (**Active**, **Lost**, **Blocked**, or **Expired**), and issue and expiry dates.
+  - Wallet managers can select **Issue card** to give a wallet holder without an active card a new card (last four digits, type, optional expiry), and **Replace card** on a **Lost** or **Blocked** card, which issues a new card to the same holder and keeps the old one as it is.
   - Card holders, guardians (for their children's cards), and wallet managers can select **Report lost** on an **Active** card.
   - Wallet managers can select **Block card** on an **Active** or **Lost** card. Blocking a card is permanent and cannot be undone.
 - In **Access taps** (wallet managers only), filter by **Result** (**Granted** or **Denied**) to review door and turnstile taps with the card's last four digits, reader, time, result badge and denied reason when denied.
   - Wallet managers can select **Record tap** on a registered device to log a card tap by its last four digits, **Reader ID**, **Result**, and **Denied reason** (when **Denied**).
 
-Previously loaded records remain available offline. **Record tap** also works offline: taps are queued on the device (**Saved on this device — sends when back online**) and sent once when a connection returns. All other actions (**Top up**, **Set spending limits**, **Freeze wallet**, **Unfreeze wallet**, **Add ledger entry**, **Report lost**, and **Block card**) require a connection and are disabled offline with **Needs a connection**.
+Previously loaded records remain available offline. **Record tap** also works offline: taps are queued on the device (**Saved on this device — sends when back online**) and sent once when a connection returns. All other actions (**Top up**, **Set spending limits**, **Freeze wallet**, **Unfreeze wallet**, **Add ledger entry**, **Report lost**, **Block card**, **Issue card**, and **Replace card**) require a connection and are disabled offline with **Needs a connection**.
 
 ## Canteen & meal plans
 

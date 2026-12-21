@@ -5,6 +5,7 @@ import { Button, Modal } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m56ErrorKey, useM56Permission } from "./actionError";
+import { IssueCardDialog } from "./IssueCardDialog";
 
 /**
  * Online-only campus card actions (M56):
@@ -30,8 +31,9 @@ export function CardActions({
 
   const showReportLost = card.status === "active" && (canManage || canRead);
   const showBlock = (card.status === "active" || card.status === "lost") && canManage;
+  const showReplace = (card.status === "lost" || card.status === "blocked") && canManage;
 
-  if (!showReportLost && !showBlock) return null;
+  if (!showReportLost && !showBlock && !showReplace) return null;
 
   const busy = reportLost.isPending || blockCard.isPending;
 
@@ -157,6 +159,7 @@ export function CardActions({
             )}
           </Modal>
         )}
+        {showReplace && <IssueCardDialog mode="replace" cardId={card.id} onNotice={onNotice} />}
       </div>
       {!online && <p className="text-body-sm text-text-secondary">{t("m56.action.offline")}</p>}
     </div>
