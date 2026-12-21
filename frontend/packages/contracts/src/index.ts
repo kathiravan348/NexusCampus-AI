@@ -98,3 +98,4 @@ export * from "./international-inputs";
 export * from "./alumni";
 export * from "./alumni-inputs";
 export * from "./group-console";
+export * from "./bi";
