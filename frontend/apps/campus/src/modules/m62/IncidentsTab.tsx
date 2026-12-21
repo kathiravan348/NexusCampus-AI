@@ -18,6 +18,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { EscalateIncidentModal } from "./IncidentEscalate";
 import { IncidentForm } from "./IncidentForm";
 import { card } from "./PointsTab";
 
@@ -68,7 +69,7 @@ export function IncidentsTab() {
       ) : (
         <ul aria-label={t("m62.tab.incidents")} className="grid gap-2 sm:grid-cols-2">
           {incidents.data.items.map((incident) => (
-            <IncidentCard key={incident.id} incident={incident} />
+            <IncidentCard key={incident.id} incident={incident} onNotice={setNotice} />
           ))}
         </ul>
       )}
@@ -80,7 +81,13 @@ function LearnerLabel({ learnerId }: { readonly learnerId: string }) {
   return <>{usePatientName("learner", learnerId)}</>;
 }
 
-function IncidentCard({ incident }: { readonly incident: BehaviourIncident }) {
+function IncidentCard({
+  incident,
+  onNotice,
+}: {
+  readonly incident: BehaviourIncident;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -118,9 +125,13 @@ function IncidentCard({ incident }: { readonly incident: BehaviourIncident }) {
           {t("m62.incident.guardianNotifiedAt", { time: time(incident.guardianNotifiedAt) })}
         </p>
       )}
-      {incident.escalatedCaseId !== null && (
+      {incident.escalatedCaseId !== null ? (
         <div className="flex flex-wrap gap-2 pt-1">
           <Badge tone="warning">{t("m62.incident.escalated")}</Badge>
+        </div>
+      ) : (
+        <div className="pt-1">
+          <EscalateIncidentModal incident={incident} onNotice={onNotice} />
         </div>
       )}
       <div className="pt-1">

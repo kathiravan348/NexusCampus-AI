@@ -28039,6 +28039,26 @@
     "message": "Staff",
     "description": "Fallback label for a staff profile when its name is unavailable"
   },
+  "m62.incident.escalateAction": {
+    "message": "Escalate",
+    "description": "Button to open or submit the escalate behaviour incident dialog"
+  },
+  "m62.incident.escalateTitle": {
+    "message": "Escalate to a safeguarding case",
+    "description": "Title of the escalate behaviour incident modal"
+  },
+  "m62.incident.escalateDescription": {
+    "message": "Opens a new safeguarding case for one learner and links it to this incident. The link cannot be removed.",
+    "description": "Description of the escalate behaviour incident modal"
+  },
+  "m62.incident.escalateConflict": {
+    "message": "This incident is already escalated",
+    "description": "Error shown when escalating an incident that is already linked to a safeguarding case"
+  },
+  "m62.incident.escalateDone": {
+    "message": "Case opened and linked",
+    "description": "Confirmation message when an incident is escalated to a new safeguarding case"
+  },
   "m64.permission.eventsRead": {
     "message": "View events",
     "description": "Permission description: View events, clubs and house points."

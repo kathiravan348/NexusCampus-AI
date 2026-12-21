@@ -8,6 +8,7 @@ import {
   RiskSignalSettingSchema,
   type BehaviourPointInput,
   type BehaviourIncidentInput,
+  type BehaviourIncidentEscalateInput,
   type CounsellingSessionInput,
   type CounsellingSessionUpdateInput,
   type SafeguardingCaseInput,
@@ -78,6 +79,18 @@ export function useReportBehaviourIncident() {
     (body: BehaviourIncidentInput) => ({ path: "/behaviour-incidents", body }),
     BehaviourIncidentSchema,
     incidents,
+  );
+}
+export function useEscalateBehaviourIncident() {
+  return useOnlineWrite(
+    "POST",
+    ({ incidentId, input }: { incidentId: string; input: BehaviourIncidentEscalateInput }) => ({
+      path: `/behaviour-incidents/${encodeURIComponent(incidentId)}/escalate`,
+      body: input,
+    }),
+    SafeguardingCaseSchema,
+    incidents,
+    cases,
   );
 }
 export function useAddCounsellingSession() {

@@ -17,7 +17,7 @@ import { camel } from "../m38/SupportPlanList";
 import { m62ErrorKey, m62FieldPaths } from "./actionError";
 import { LearnerField, M62FormFooter, OnlineActionModal } from "./PointForm";
 
-const LAST4 = /^[A-Za-z0-9]{4}$/;
+export const LAST4 = /^[A-Za-z0-9]{4}$/;
 export type NoticeFn = (key: MessageKey) => void;
 type Option = { readonly value: string; readonly label: string };
 
