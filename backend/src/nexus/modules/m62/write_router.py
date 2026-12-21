@@ -15,7 +15,7 @@ from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, forbidden, not_found, own_active_staff
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m62 import case_writes, service, writes
-from nexus.modules.m62.models import CounsellingSession, RiskSignal, SafeguardingCase
+from nexus.modules.m62.models import BehaviourIncident, CounsellingSession, RiskSignal, SafeguardingCase
 from nexus.modules.m62.schemas import (
     CaseIn,
     CaseOut,
@@ -23,6 +23,7 @@ from nexus.modules.m62.schemas import (
     ChronologyIn,
     ChronologyOut,
     DecisionIn,
+    IncidentEscalateIn,
     IncidentIn,
     IncidentOut,
     PointIn,
@@ -124,6 +125,16 @@ async def update_session(writer: Counselling, request: Request, row_id: str) -> 
 async def open_case(writer: Safeguarding, request: Request) -> CaseOut:
     await _claim(writer, request)
     row = await case_writes.open_case(writer, _parse(CaseIn, await request.body()))
+    return CaseOut.model_validate(row, from_attributes=True)
+
+
+@router.post("/behaviour-incidents/{row_id}/escalate", status_code=201)
+async def escalate(writer: Safeguarding, request: Request, row_id: str) -> CaseOut:
+    incident = await service.own_row(writer.auth, BehaviourIncident, row_id, lock=True)
+    await _claim(writer, request)
+    if incident.escalated_case_id is not None:
+        raise conflict()
+    row = await case_writes.escalate(writer, incident, _parse(IncidentEscalateIn, await request.body()))
     return CaseOut.model_validate(row, from_attributes=True)
 
 

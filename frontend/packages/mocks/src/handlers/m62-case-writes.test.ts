@@ -1,4 +1,5 @@
 import {
+  BehaviourIncidentSchema,
   SafeguardingCaseSchema,
   RiskSignalSchema,
   RiskSignalSettingSchema,
@@ -23,6 +24,7 @@ function request(
   body?: unknown,
   tenant: string = TENANT.harmony,
   user: string = USER.hmWeiLing,
+  key: string = crypto.randomUUID(),
 ) {
   return fetch(`http://localhost/api/v1${path}`, {
     method,
@@ -30,7 +32,7 @@ function request(
       [MOCK_HEADER.tenant]: tenant,
       [MOCK_HEADER.user]: user,
       "Content-Type": "application/json",
-      "Idempotency-Key": crypto.randomUUID(),
+      "Idempotency-Key": key,
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -89,6 +91,7 @@ it("denies unentitled and restricted users", async () => {
   for (const user of [USER.rvGrace, USER.rvOliver]) {
     for (const [path, method] of [
       ["/safeguarding-cases", "POST"],
+      ["/behaviour-incidents/id/escalate", "POST"],
       ["/safeguarding-cases/id", "PATCH"],
       ["/safeguarding-cases/id/chronology", "POST"],
       ["/risk-signals/id/decide", "POST"],
@@ -101,4 +104,88 @@ it("denies unentitled and restricted users", async () => {
     (row) => !(row.tenantId === TENANT.harmony && row.moduleId === "M62"),
   );
   expect((await request("/risk-signal-setting", "PUT", {})).status).toBe(403);
+});
+
+it("escalates an incident once and preserves its case link", async () => {
+  const now = new Date().toISOString();
+  const staff = mockDb.roleProfiles.find(
+    (row) => row.tenantId === TENANT.harmony && row.kind === "staff",
+  )!;
+  const incident = BehaviourIncidentSchema.parse({
+    id: "incident-escalation-test",
+    tenantId: TENANT.harmony,
+    learnerIds: [LEARNER.hmMarcus],
+    occurredAt: now,
+    place: "Fictional place",
+    severity: "low",
+    narrative: "Private escalation narrative",
+    actionTaken: null,
+    guardianNotifiedAt: null,
+    escalatedCaseId: null,
+    reportedByStaffProfileId: staff.id,
+    createdAt: now,
+    updatedAt: now,
+  });
+  mockDb.behaviourIncidents.push(incident);
+  const path = `/behaviour-incidents/${incident.id}`;
+  const input = {
+    learnerId: incident.learnerIds[0],
+    category: "other",
+    level: "concern",
+    externalReferenceLast4: null,
+  };
+  const bad = await request(path + "/escalate", "POST", { ...input, learnerId: "missing" });
+  expect(bad.status).toBe(422);
+  expect((await bad.json()).error.details[0].path).toBe("learnerId");
+  const missingKey = await request(
+    path + "/escalate",
+    "POST",
+    input,
+    TENANT.harmony,
+    USER.hmWeiLing,
+    "",
+  );
+  expect(missingKey.status).toBe(422);
+  const foreignCase = mockDb.safeguardingCases.find(
+    (row) => row.id === SAFEGUARDING_CASE.nbNoraOnline,
+  )!;
+  const foreign = BehaviourIncidentSchema.parse({
+    ...incident,
+    id: "foreign-incident-test",
+    tenantId: foreignCase.tenantId,
+    learnerIds: [foreignCase.learnerId],
+    reportedByStaffProfileId: foreignCase.leadStaffProfileId,
+  });
+  mockDb.behaviourIncidents.push(foreign);
+  expect((await request(`/behaviour-incidents/${foreign.id}/escalate`, "POST", input)).status).toBe(
+    404,
+  );
+  const key = crypto.randomUUID();
+  const before = mockDb.safeguardingCases.length;
+  const response = await request(
+    path + "/escalate",
+    "POST",
+    input,
+    TENANT.harmony,
+    USER.hmWeiLing,
+    key,
+  );
+  expect(response.status).toBe(201);
+  const row = SafeguardingCaseSchema.parse(await response.json());
+  expect(row.status).toBe("open");
+  expect(row.learnerId).toBe(input.learnerId);
+  const replay = await request(
+    path + "/escalate",
+    "POST",
+    input,
+    TENANT.harmony,
+    USER.hmWeiLing,
+    key,
+  );
+  expect(replay.status).toBe(200);
+  expect(await replay.json()).toEqual(row);
+  expect(mockDb.safeguardingCases.length).toBe(before + 1);
+  expect((await request(path + "/escalate", "POST", input)).status).toBe(409);
+  const read = BehaviourIncidentSchema.parse(await (await request(path, "GET")).json());
+  expect(read.escalatedCaseId).toBe(row.id);
 });

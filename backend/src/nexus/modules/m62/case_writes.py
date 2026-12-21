@@ -10,7 +10,14 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m60.service import require_learner
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m62 import service
-from nexus.modules.m62.models import RiskSignal, RiskSignalSetting, SafeguardingCase, SafeguardingChronologyEntry
+from nexus.modules.m62.models import (
+    BehaviourIncident,
+    BehaviourIncidentLearner,
+    RiskSignal,
+    RiskSignalSetting,
+    SafeguardingCase,
+    SafeguardingChronologyEntry,
+)
 from nexus.modules.m62.schemas import (
     CaseIn,
     CaseOut,
@@ -42,6 +49,25 @@ async def open_case(writer: Writer, data: CaseIn) -> SafeguardingCase:
     ctx.db.add(row)
     await writer.audit("safeguardingCase", row.id, *CaseOut.model_fields)
     return row
+
+
+async def escalate(writer: Writer, incident: BehaviourIncident, data: CaseIn) -> SafeguardingCase:
+    db = writer.auth.ctx.db
+    member = await db.scalar(
+        select(BehaviourIncidentLearner.id).where(
+            BehaviourIncidentLearner.tenant_id == incident.tenant_id,
+            BehaviourIncidentLearner.incident_id == incident.id,
+            BehaviourIncidentLearner.learner_id == data.learner_id,
+        )
+    )
+    if member is None:
+        raise invalid_field("learnerId")
+    case = await open_case(writer, data)
+    await db.flush()
+    incident.escalated_case_id = case.id
+    incident.updated_at = service.now()
+    await writer.audit("behaviourIncident", incident.id, "escalated_case_id", "updated_at")
+    return case
 
 
 async def update_case(writer: Writer, row: SafeguardingCase, data: CaseUpdateIn) -> None:
