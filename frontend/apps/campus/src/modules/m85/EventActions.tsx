@@ -18,16 +18,16 @@ import { FormStatus, m85ErrorKey, useM85Permission } from "./EventsTab";
 export { ActionModal, DialogFooter, FormStatus, m85ErrorKey, serverFieldPaths, useM85Permission };
 
 function StartEventForm({
+  start,
   onClose,
   onSuccess,
 }: {
+  readonly start: ReturnType<typeof useStartEmergency>;
   readonly onClose: () => void;
-  readonly onSuccess: () => void;
+  readonly onSuccess: (queued: boolean) => void;
 }) {
   const t = useText();
-  const online = useOnline();
   const tenant = useTenant();
-  const start = useStartEmergency();
   const [campusId, setCampusId] = useState("");
   const [kind, setKind] = useState<EmergencyKind>("fire");
   const [mode, setMode] = useState<EmergencyMode>("drill");
@@ -59,12 +59,13 @@ function StartEventForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!online) return setSubmitError("m85.action.offline");
     const parsed = EmergencyStartInputSchema.safeParse({
       campusId: campusId === "" ? null : campusId,
       kind,
       mode,
       title: title.trim(),
+      clientId: globalThis.crypto.randomUUID(),
+      deviceId: null,
     });
     if (!parsed.success) {
       const hasField = applyPaths(new Set(parsed.error.issues.map((i) => String(i.path[0] ?? ""))));
@@ -80,12 +81,12 @@ function StartEventForm({
     setFieldErrors({});
     setSubmitError(null);
     try {
-      await start.mutateAsync(parsed.data);
+      const result = await start.mutateAsync(parsed.data);
       onClose();
-      onSuccess();
+      onSuccess(result.queued);
     } catch (err) {
       setConfirmReal(false);
-      if (!applyPaths(serverFieldPaths(err))) setSubmitError(m85ErrorKey(err));
+      if (!applyPaths(serverFieldPaths(err))) setSubmitError(m85ErrorKey(err, { allowOffline: true }));
     }
   }
 
@@ -145,10 +146,10 @@ function StartEventForm({
           {t("m85.event.start.realConfirm")}
         </p>
       )}
-      <FormStatus online={online} error={submitError} />
+      <FormStatus online={true} error={submitError} />
       <DialogFooter
         busy={start.isPending}
-        online={online}
+        online={true}
         cancelLabel={confirmReal ? t("m85.event.start.back") : t("common.cancel")}
         submitLabel={
           start.isPending
@@ -164,12 +165,12 @@ function StartEventForm({
   );
 }
 
-/** Online-only "Start event" button and dialog (`m85.emergency.manage`). */
+/** Offline-capable "Start event" button and dialog (`m85.emergency.manage`). */
 export function StartEventAction({ onNotice }: { readonly onNotice: (key: MessageKey) => void }) {
   const t = useText();
-  const online = useOnline();
   const canManage = useM85Permission("m85.emergency.manage");
   const [open, setOpen] = useState(false);
+  const start = useStartEmergency();
 
   if (!canManage) return null;
 
@@ -179,22 +180,22 @@ export function StartEventAction({ onNotice }: { readonly onNotice: (key: Messag
         open={open}
         onOpenChange={setOpen}
         variant="primary"
-        disabled={!online}
+        disabled={false}
         label={t("m85.event.start.open")}
         title={t("m85.event.start.title")}
         description={t("m85.event.start.description")}
       >
         <StartEventForm
+          start={start}
           onClose={() => setOpen(false)}
-          onSuccess={() => onNotice("m85.event.started")}
+          onSuccess={(queued) => onNotice(queued ? "m85.offline.queued" : "m85.event.started")}
         />
       </ActionModal>
-      {!online && <p className="text-body-sm text-text-secondary">{t("m85.action.offline")}</p>}
     </div>
   );
 }
 
-/** Online-only actions on an active emergency event (End, Cancel, Send broadcast). */
+/** Actions on an active emergency event (End, Cancel, Send broadcast). */
 export function EventActions({
   event,
   onNotice,
@@ -203,9 +204,9 @@ export function EventActions({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const online = useOnline();
   const canManage = useM85Permission("m85.emergency.manage");
   const canBroadcast = useM85Permission("m85.broadcast.send");
+  const online = useOnline();
   const endEvent = useEndEmergency();
   const cancelEvent = useCancelEmergency();
   const [cancelOpen, setCancelOpen] = useState(false);
@@ -214,15 +215,14 @@ export function EventActions({
   if (event.status !== "active" || (!canManage && !canBroadcast)) return null;
   const busy = endEvent.isPending || cancelEvent.isPending;
 
-  async function run(fn: () => Promise<unknown>, okKey: MessageKey) {
-    if (!online) return setActionError("m85.action.offline");
+  async function run(fn: () => Promise<{ queued: boolean }>, okKey: MessageKey) {
     setActionError(null);
     try {
-      await fn();
+      const result = await fn();
       setCancelOpen(false);
-      onNotice(okKey);
+      onNotice(result.queued ? "m85.offline.queued" : okKey);
     } catch (err) {
-      setActionError(m85ErrorKey(err));
+      setActionError(m85ErrorKey(err, { allowOffline: true }));
     }
   }
 
@@ -235,9 +235,17 @@ export function EventActions({
             <Button
               variant="secondary"
               className="min-h-11"
-              disabled={!online || busy}
+              disabled={busy}
               onClick={() =>
-                void run(() => endEvent.mutateAsync({ eventId: event.id }), "m85.event.ended")
+                void run(
+                  () =>
+                    endEvent.mutateAsync({
+                      eventId: event.id,
+                      clientId: globalThis.crypto.randomUUID(),
+                      deviceId: null,
+                    }),
+                  "m85.event.ended",
+                )
               }
             >
               {endEvent.isPending ? t("m85.action.saving") : t("m85.event.end.open")}
@@ -248,16 +256,16 @@ export function EventActions({
                 setCancelOpen(o);
                 if (!o) setActionError(null);
               }}
-              disabled={!online || busy}
+              disabled={busy}
               label={t("m85.event.cancel.open")}
               title={t("m85.event.cancel.title")}
               description={t("m85.event.cancel.confirm")}
             >
               <div className="space-y-4">
-                <FormStatus online={online} error={actionError} />
+                <FormStatus online={true} error={actionError} />
                 <DialogFooter
                   busy={cancelEvent.isPending}
-                  online={online}
+                  online={true}
                   cancelLabel={t("m85.event.cancel.keep")}
                   submitLabel={
                     cancelEvent.isPending ? t("m85.action.saving") : t("m85.event.cancel.submit")
@@ -266,7 +274,12 @@ export function EventActions({
                   onCancel={() => setCancelOpen(false)}
                   onSubmitClick={() =>
                     void run(
-                      () => cancelEvent.mutateAsync({ eventId: event.id }),
+                      () =>
+                        cancelEvent.mutateAsync({
+                          eventId: event.id,
+                          clientId: globalThis.crypto.randomUUID(),
+                          deviceId: null,
+                        }),
                       "m85.event.cancelled",
                     )
                   }
@@ -276,7 +289,7 @@ export function EventActions({
           </>
         )}
       </div>
-      <FormStatus online={online} error={cancelOpen ? null : actionError} />
+      <FormStatus online={online || !canBroadcast} error={cancelOpen ? null : actionError} />
     </div>
   );
 }

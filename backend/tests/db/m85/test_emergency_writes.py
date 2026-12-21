@@ -32,7 +32,17 @@ from tests.fake_keycloak import FakeKeycloak
 async def test_broadcast_worker(client: TestClient, kc: FakeKeycloak, emergency_db: dict[str, Any]) -> None:
     sign_in(client, kc, **MANAGER)
     event = _post(
-        client, "emergency-events", {"kind": "fire", "mode": "drill", "title": "Drill", "campusId": None}, 201
+        client,
+        "emergency-events",
+        {
+            "kind": "fire",
+            "mode": "drill",
+            "title": "Drill",
+            "campusId": None,
+            "clientId": str(uuid4()),
+            "deviceId": None,
+        },
+        201,
     ).json()
     body = {
         "eventId": event["id"],
@@ -135,14 +145,21 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
     event = _post(
         client,
         "emergency-events",
-        {"campusId": ids["campus"], "kind": "fire", "mode": "drill", "title": "Evacuation drill"},
+        {
+            "campusId": ids["campus"],
+            "kind": "fire",
+            "mode": "drill",
+            "title": "Evacuation drill",
+            "clientId": str(uuid4()),
+            "deviceId": None,
+        },
         201,
     ).json()
     event_id = event["id"]
     with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
         conn.execute(text("SET LOCAL ROLE nexus_app"))
         conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
-        conn.execute(text("UPDATE emergency_events SET title = title WHERE id = :id"), {"id": event_id})
+        conn.execute(text("UPDATE emergency_events SET client_id = client_id WHERE id = :id"), {"id": event_id})
     body = {
         "eventId": event_id,
         "personKind": "learner",
@@ -312,8 +329,20 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
             with engine.begin() as conn:
                 revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m85.muster.record")
         sign_in(client, kc, **MANAGER)
-        _post(client, f"emergency-events/{event_id}/end", {}, 200)
-        _post(client, f"emergency-events/{event_id}/cancel", {}, 409)
+        finish = {"clientId": str(uuid4()), "deviceId": "tablet-1"}
+        ended = _post(client, f"emergency-events/{event_id}/end", finish, 200).json()
+        assert _post(client, f"emergency-events/{event_id}/end", finish, 200).json() == ended
+        _post(client, f"emergency-events/{event_id}/end", {**finish, "clientId": str(uuid4())}, 409)
+        with engine.begin() as conn:
+            grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m85.emergency.manage")
+        try:
+            sign_in(client, kc, **OTHER_STAFF)
+            _post(client, f"emergency-events/{event_id}/end", finish, 409)
+        finally:
+            with engine.begin() as conn:
+                revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m85.emergency.manage")
+        sign_in(client, kc, **MANAGER)
+        _post(client, f"emergency-events/{event_id}/cancel", {"clientId": str(uuid4()), "deviceId": None}, 409)
     finally:
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM guardian_relationships WHERE id = :id"), {"id": relationship})
@@ -325,17 +354,26 @@ def test_draft_broadcast_and_permission_guards(
 ) -> None:
     engine = emergency_db["engine"]
     sign_in(client, kc, **MANAGER)
-    payload = {"campusId": None, "kind": "fire", "mode": "drill", "title": "Drill"}
+    payload = {
+        "campusId": None,
+        "kind": "fire",
+        "mode": "drill",
+        "title": "Drill",
+        "clientId": str(uuid4()),
+        "deviceId": None,
+    }
     _post(client, "emergency-events", payload, 400, key=None)
     key = str(uuid4())
     event = _post(client, "emergency-events", payload, 201, key=key).json()
     assert _post(client, "emergency-events", payload, 201, key=key).json() == event
-    _post(client, "emergency-events", payload, 409)
+    assert _post(client, "emergency-events", payload, 200).json() == event
+    _post(client, "emergency-events", {**payload, "deviceId": "other"}, 409)
+    _post(client, "emergency-events", {**payload, "clientId": str(uuid4())}, 409)
     event_id = event["id"]
     with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
         conn.execute(text("SET LOCAL ROLE nexus_app"))
         conn.execute(text("SELECT set_config('app.tenant_id', :tenant, true)"), {"tenant": TENANT_A})
-        conn.execute(text("UPDATE emergency_events SET title = title WHERE id = :id"), {"id": event_id})
+        conn.execute(text("UPDATE emergency_events SET client_id = client_id WHERE id = :id"), {"id": event_id})
     with engine.begin() as conn:
         conn.execute(
             text("""
@@ -396,6 +434,6 @@ def test_draft_broadcast_and_permission_guards(
     sign_in(client, kc, **TEACHER)
     _post(client, "emergency-events", payload, 403)
     sign_in(client, kc, **MANAGER)
-    _post(client, f"emergency-events/{event_id}/cancel", {}, 200)
+    _post(client, f"emergency-events/{event_id}/cancel", {"clientId": str(uuid4()), "deviceId": None}, 200)
     _post(client, "emergency-broadcasts", broadcast, 409)
     _post(client, "crisis-log", {"eventId": event_id, "kind": "action", "text": "Cancelled"}, 409)

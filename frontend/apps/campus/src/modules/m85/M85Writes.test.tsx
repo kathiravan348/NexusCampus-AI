@@ -155,10 +155,23 @@ describe("M85 writes (Emergency & safety)", () => {
       fireEvent.click(within(dialog).getByRole("button", { name: "Confirm real emergency" }));
       expect(await screen.findByText("Event started", {}, T)).toBeVisible();
 
-      // Offline disables online-only controls
+      // Broadcast stays online-only, while event actions remain available.
       setOnline(online, false);
-      expect(screen.getByRole("button", { name: "Start event" })).toBeDisabled();
       expect(screen.getAllByText("Needs a connection").length).toBeGreaterThan(0);
+      expect(screen.getByRole("button", { name: "End" })).toBeEnabled();
+      setOnline(online, true);
+      fireEvent.click(screen.getByRole("button", { name: "End" }));
+      expect(await screen.findByText("Event ended", {}, T)).toBeVisible();
+      setOnline(online, false);
+      expect(screen.getByRole("button", { name: "Start event" })).toBeEnabled();
+      fireEvent.click(screen.getByRole("button", { name: "Start event" }));
+      const offlineDialog = await screen.findByRole("dialog", { name: "Start emergency event" }, T);
+      fireEvent.change(within(offlineDialog).getByLabelText(/Title/), { target: { value: "Offline drill" } });
+      fireEvent.click(within(offlineDialog).getByRole("button", { name: "Start event" }));
+      expect(await screen.findByText(/Saved on this device/, {}, T)).toBeVisible();
+      expect(mockDb.emergencyEvents.some((event) => event.title === "Offline drill")).toBe(false);
+      setOnline(online, true);
+      expect(await screen.findByRole("heading", { name: "Offline drill" }, T)).toBeVisible();
     } finally {
       online.mockRestore();
       act(() => window.dispatchEvent(new Event("online")));

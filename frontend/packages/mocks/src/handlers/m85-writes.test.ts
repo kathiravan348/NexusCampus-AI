@@ -15,7 +15,8 @@ const server = setupServer(...m85WriteHandlers);
 const base = `http://localhost${API_BASE}`;
 const tenantId = TENANT.riverside;
 const now = "2027-01-15T10:00:00.000Z";
-const drill = { campusId: null, kind: "fire", mode: "drill", title: "Fire drill" };
+const offline = () => ({ clientId: globalThis.crypto.randomUUID(), deviceId: null });
+const drill = { campusId: null, kind: "fire", mode: "drill", title: "Fire drill", ...offline() };
 const start = "/emergency-events";
 const event = EMERGENCY_EVENT.rvStorm;
 const draft = EMERGENCY_AI_DRAFT.rvStormAccepted;
@@ -80,20 +81,25 @@ describe("M85 online writes", () => {
     const record = EmergencyEventSchema.parse(await created.json());
     expect(record).toMatchObject({ status: "active", startedAt: now, tenantId });
     const replay = await post(start, drill, { key: "same-key" });
-    expect(replay.status).toBe(201);
+    expect(replay.status).toBe(200);
     expect(await replay.json()).toEqual(record);
     expect(mockDb.emergencyEvents).toHaveLength(before + 1);
-    expect((await post(start, drill)).status).toBe(409);
+    expect((await post(start, drill)).status).toBe(200);
+    expect((await post(start, { ...drill, deviceId: "other" }, { key: "same-key" })).status).toBe(409);
+    expect((await post(start, { ...drill, ...offline() })).status).toBe(409);
 
     const endPath = `${start}/${record.id}/end`;
-    const ended = await post(endPath, undefined, { key: "same-key" });
+    const finish = offline();
+    const ended = await post(endPath, finish, { key: "same-key" });
     expect(ended.status).toBe(200);
     expect(EmergencyEventSchema.parse(await ended.json())).toMatchObject({
       status: "ended",
       endedAt: now,
     });
-    expect((await post(endPath, undefined, { key: "same-key" })).status).toBe(200);
-    expect((await post(endPath)).status).toBe(409);
+    expect((await post(endPath, finish, { key: "same-key" })).status).toBe(200);
+    expect((await post(endPath, finish)).status).toBe(200);
+    expect((await post(endPath, { ...finish, deviceId: "other" })).status).toBe(409);
+    expect((await post(endPath, offline())).status).toBe(409);
   });
 
   it("sends a broadcast only with a matching draft that a person accepted", async () => {
@@ -134,7 +140,7 @@ describe("M85 online writes", () => {
       delivered: 0,
       failed: 0,
     });
-    expect((await post(`${start}/${event}/end`)).status).toBe(200);
+    expect((await post(`${start}/${event}/end`, offline())).status).toBe(200);
     expect((await post("/emergency-broadcasts", body)).status).toBe(409);
   });
 
@@ -145,7 +151,7 @@ describe("M85 online writes", () => {
     const log = await post("/crisis-log", entry);
     expect(log.status).toBe(201);
     expect(await log.json()).toMatchObject({ ...entry, at: now, tenantId });
-    expect((await post(`${start}/${id}/cancel`)).status).toBe(200);
+    expect((await post(`${start}/${id}/cancel`, offline())).status).toBe(200);
     expect((await post("/crisis-log", entry)).status).toBe(409);
   });
 

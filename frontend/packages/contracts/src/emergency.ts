@@ -215,12 +215,20 @@ export const EmergencyAiDraftSchema = z
 export type EmergencyAiDraft = z.infer<typeof EmergencyAiDraftSchema>;
 
 export const EmergencyStartInputSchema = z.strictObject({
+  clientId: offlineFields.clientId,
+  deviceId: offlineFields.deviceId,
   campusId: EmergencyEventSchema.shape.campusId,
   kind: EmergencyKindSchema,
   mode: EmergencyModeSchema,
   title: NameSchema,
 });
 export type EmergencyStartInput = z.infer<typeof EmergencyStartInputSchema>;
+
+export const EmergencyFinishInputSchema = z.strictObject({
+  clientId: offlineFields.clientId,
+  deviceId: offlineFields.deviceId,
+});
+export type EmergencyFinishInput = z.infer<typeof EmergencyFinishInputSchema>;
 
 export const EmergencyBroadcastInputSchema = EmergencyBroadcastSchema.pick({
   eventId: true,

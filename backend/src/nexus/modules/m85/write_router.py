@@ -83,7 +83,12 @@ class WriteInput(Contract):
     model_config = ConfigDict(strict=True, populate_by_name=False, hide_input_in_errors=True)
 
 
-class EventIn(WriteInput):
+class FinishIn(WriteInput):
+    client_id: ClientId
+    device_id: RecordId | None
+
+
+class EventIn(FinishIn):
     campus_id: RecordId | None
     kind: Literal["fire", "lockdown", "shelter", "weather", "evacuation", "medical", "other"]
     mode: Literal["drill", "real"]
@@ -217,9 +222,11 @@ async def _claim(writer: writes.Writer, request: Request) -> None:
 
 
 @router.post("/emergency-events", status_code=201)
-async def start(writer: Manager, request: Request) -> EmergencyEventOut:
+async def start(writer: Manager, request: Request, response: Response) -> EmergencyEventOut:
     await _claim(writer, request)
-    row = await writes.start(writer, _parse(EventIn, await request.body()))
+    row, created = await writes.start(writer, _parse(EventIn, await request.body()))
+    if not created:
+        response.status_code = 200
     return EmergencyEventOut.model_validate(row, from_attributes=True)
 
 
@@ -227,7 +234,7 @@ async def start(writer: Manager, request: Request) -> EmergencyEventOut:
 async def end(writer: Manager, request: Request, event_id: str) -> EmergencyEventOut:
     row = await service.own_row(writer.auth, EmergencyEvent, event_id, lock=True)
     await _claim(writer, request)
-    await writes.finish(writer, row, "ended")
+    row = await writes.finish(writer, row, "ended", _parse(FinishIn, await request.body()))
     return EmergencyEventOut.model_validate(row, from_attributes=True)
 
 
@@ -235,7 +242,7 @@ async def end(writer: Manager, request: Request, event_id: str) -> EmergencyEven
 async def cancel(writer: Manager, request: Request, event_id: str) -> EmergencyEventOut:
     row = await service.own_row(writer.auth, EmergencyEvent, event_id, lock=True)
     await _claim(writer, request)
-    await writes.finish(writer, row, "cancelled")
+    row = await writes.finish(writer, row, "cancelled", _parse(FinishIn, await request.body()))
     return EmergencyEventOut.model_validate(row, from_attributes=True)
 
 

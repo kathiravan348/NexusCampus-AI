@@ -30,6 +30,9 @@ class EmergencyEvent(Base):
     __table_args__ = (
         _ref("campus_id", "campuses"),
         _ref("started_by_staff_profile_id", "role_profiles"),
+        _ref("ended_by_staff_profile_id", "role_profiles"),
+        sa.UniqueConstraint("tenant_id", "client_id", name="uq_emergency_events_tenant_client_id"),
+        sa.UniqueConstraint("tenant_id", "ended_client_id", name="uq_emergency_events_tenant_ended_client_id"),
         sa.UniqueConstraint("id", "tenant_id", name="uq_emergency_events_ref_tenant"),
         sa.CheckConstraint(
             "kind IN ('fire','lockdown','shelter','weather','evacuation','medical','other')",
@@ -54,6 +57,11 @@ class EmergencyEvent(Base):
     started_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     started_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    client_id: Mapped[UUID | None] = mapped_column(sa.UUID(as_uuid=True))
+    device_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    ended_client_id: Mapped[UUID | None] = mapped_column(sa.UUID(as_uuid=True))
+    ended_device_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
+    ended_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(ID_LENGTH))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 
