@@ -86,6 +86,18 @@ export function OutPassesTab() {
             }}
           />
         </div>
+        <Button
+          type="button"
+          variant="secondary"
+          className="min-h-11"
+          aria-pressed={status === "overdue"}
+          onClick={() => {
+            setStatus(status === "overdue" ? "" : "overdue");
+            setOpenId(null);
+          }}
+        >
+          {t("m53.filter.showOverdue")}
+        </Button>
       </div>
       {!sorted ? (
         <TimeQueryState query={passes} />
@@ -136,7 +148,10 @@ function OutPassCard({
   const time = (instant: string) => formatDateTime(instant, { locale: safeLocale, timeZone });
 
   return (
-    <li className={card}>
+    <li
+      className={card}
+      aria-label={pass.status === "overdue" ? t("m53.outPass.status.overdue") : undefined}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -152,6 +167,21 @@ function OutPassCard({
               returnBy: time(pass.returnBy),
             })}
           </p>
+          {pass.leftAt !== null && (
+            <p className="text-body-sm text-text-secondary">
+              {t("m53.outPass.leftAt", { time: time(pass.leftAt) })}
+            </p>
+          )}
+          {pass.returnedAt !== null && (
+            <p className="text-body-sm text-text-secondary">
+              {t("m53.outPass.returnedAt", { time: time(pass.returnedAt) })}
+            </p>
+          )}
+          {pass.status === "overdue" && (
+            <p className="text-body-sm text-danger-text">
+              {t("m53.outPass.overdueSince", { time: time(pass.returnBy) })}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <OutPassActions pass={pass} onNotice={onNotice} />
