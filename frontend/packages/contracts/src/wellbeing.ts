@@ -246,6 +246,8 @@ export const SafeguardingCaseInputSchema = SafeguardingCaseFields.pick({
   externalReferenceLast4: true,
 });
 export type SafeguardingCaseInput = z.infer<typeof SafeguardingCaseInputSchema>;
+export const BehaviourIncidentEscalateInputSchema = SafeguardingCaseInputSchema;
+export type BehaviourIncidentEscalateInput = z.infer<typeof BehaviourIncidentEscalateInputSchema>;
 export const SafeguardingCaseUpdateInputSchema = SafeguardingCaseFields.pick({
   level: true,
   status: true,
