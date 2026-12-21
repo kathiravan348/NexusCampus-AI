@@ -18,6 +18,7 @@ import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { DoseForm, type RecordDoseMutation } from "./DoseForm";
 import { EndOrderForm } from "./EndOrderForm";
+import { MedicationOrderForm } from "./MedicationOrderForm";
 import { usePatientName } from "./usePatientName";
 import { card } from "./VisitsTab";
 
@@ -54,12 +55,13 @@ export function MedicationTab() {
           </p>
         )}
       </div>
-      <div className="flex min-h-11 items-center">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
         <Switch
           label={t("m61.medication.activeOnly")}
           checked={activeOnly}
           onCheckedChange={setActiveOnly}
         />
+        <MedicationOrderForm onNotice={setNotice} />
       </div>
       {!orders.data ? (
         <TimeQueryState query={orders} />
