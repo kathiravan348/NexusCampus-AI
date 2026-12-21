@@ -227,3 +227,7 @@ def test_dose_and_care(client: TestClient, kc: FakeKeycloak, health_db: dict[str
             """),
                 {"outcome": outcome, "note": note, "staff": ids["staff1"], "client": str(uuid4())},
             )
+
+    with health_db["engine"].begin() as conn:
+        conn.execute(text("UPDATE medication_orders SET ends_on = '2000-01-02' WHERE id = 'm61-order'"))
+    _post(client, "medication-orders/m61-order/end", {"endsOn": "2099-01-01"}, 409)

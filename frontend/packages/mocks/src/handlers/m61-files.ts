@@ -1,5 +1,8 @@
 import {
   HealthFileSchema,
+  MedicationOrderEndInputSchema,
+  MedicationOrderInputSchema,
+  MedicationOrderSchema,
   HealthFileUploadRequestSchema,
   type HealthFilePurpose,
 } from "@nexus/contracts";
@@ -23,8 +26,16 @@ import {
   signedUpload,
   storageHandlers,
 } from "./m61-file-store";
-import { invalidHealthInput, RECORD_HEALTH } from "./m61-writes";
-import { API_BASE } from "./route";
+import {
+  healthId,
+  healthInput,
+  invalidHealthInput,
+  ownHealthRow,
+  RECORD_HEALTH,
+  writeM61,
+  type HealthWriteContext,
+} from "./m61-writes";
+import { API_BASE, found } from "./route";
 import { appendAudit } from "./write";
 
 const READ = "m61.health.read";
@@ -168,7 +179,8 @@ function link(request: Request, id: string) {
       mockDb.allergies.some(
         (a) => a.tenantId === viewer.tenantId && a.emergencyPlanFileId === id,
       ) ||
-      mockDb.immunisations.some((i) => i.tenantId === viewer.tenantId && i.evidenceFileId === id);
+      mockDb.immunisations.some((i) => i.tenantId === viewer.tenantId && i.evidenceFileId === id) ||
+      mockDb.medicationOrders.some((o) => o.tenantId === viewer.tenantId && o.consentFileId === id);
     if (!row) throw new ApiFailure("not_found");
     const permission = referenced ? READ : RECORD_HEALTH;
     if (!viewer.permissions.has(permission)) throw new ApiFailure("forbidden");
@@ -186,10 +198,75 @@ export function checkHealthFile(
   if (id === null) return;
   const row = completedFile(tenantId, id);
   if (row?.learnerId !== learnerId || row.purpose !== purpose)
-    throw invalidHealthInput(purpose === "allergy_plan" ? "emergencyPlanFileId" : "evidenceFileId");
+    throw invalidHealthInput(
+      {
+        allergy_plan: "emergencyPlanFileId",
+        immunisation_evidence: "evidenceFileId",
+        medication_consent: "consentFileId",
+      }[purpose],
+    );
+}
+
+function addMedicationOrder(ctx: HealthWriteContext) {
+  const body = healthInput(MedicationOrderInputSchema, ctx.raw);
+  if (!ownHealthRow(mockDb.learners, ctx, body.learnerId)) throw new ApiFailure("not_found");
+  const earliest = new Date(tenantDate(ctx.tenantId, ctx.now));
+  earliest.setUTCDate(earliest.getUTCDate() - 7);
+  if (body.startsOn < earliest.toISOString().slice(0, 10)) throw invalidHealthInput("startsOn");
+  checkHealthFile(ctx.tenantId, body.learnerId, body.consentFileId, "medication_consent");
+  const now = ctx.now.toISOString();
+  const row = healthInput(MedicationOrderSchema, {
+    ...body,
+    id: healthId("medication-order"),
+    tenantId: ctx.tenantId,
+    createdByStaffProfileId: ctx.staffProfileId,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return {
+    status: 201 as const,
+    row,
+    targetType: "medicationOrder",
+    fields: Object.keys(row),
+    apply: () => mockDb.medicationOrders.push(row),
+  };
+}
+
+function endMedicationOrder(ctx: HealthWriteContext, id: string | undefined) {
+  const orders = mockDb.medicationOrders;
+  const order = found(ownHealthRow(orders, ctx, id));
+  const body = healthInput(MedicationOrderEndInputSchema, ctx.raw);
+  const today = tenantDate(ctx.tenantId, ctx.now);
+  if (order.endsOn !== null && order.endsOn < today) throw new ApiFailure("conflict");
+  if (
+    body.endsOn < today ||
+    body.endsOn < order.startsOn ||
+    (order.endsOn !== null && body.endsOn > order.endsOn)
+  ) {
+    throw invalidHealthInput("endsOn");
+  }
+  const row = { ...order, endsOn: body.endsOn, updatedAt: ctx.now.toISOString() };
+  return {
+    status: 200 as const,
+    row,
+    targetType: "medicationOrder",
+    fields: ["endsOn", "updatedAt"],
+    apply: () => {
+      orders[orders.indexOf(order)] = row;
+    },
+  };
 }
 
 export const m61FileHandlers = [
+  writeM61("post", "/medication-orders", [RECORD_HEALTH], "required", addMedicationOrder, true),
+  writeM61(
+    "post",
+    "/medication-orders/:id/end",
+    [RECORD_HEALTH],
+    "required",
+    endMedicationOrder,
+    true,
+  ),
   http.post(`*${API_BASE}/health-files/uploads`, ({ request }) => initiate(request)),
   http.post(`*${API_BASE}/health-files/:id/complete`, ({ request, params }) =>
     complete(request, String(params["id"])),

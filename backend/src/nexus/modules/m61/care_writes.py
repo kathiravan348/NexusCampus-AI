@@ -1,5 +1,6 @@
 """Restricted care records."""
 
+from datetime import timedelta
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -9,9 +10,10 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
+from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61 import files, service
-from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile, HealthIncident, Immunisation
+from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile, HealthIncident, Immunisation, MedicationOrder
 from nexus.modules.m61.schemas import (
     AllergyIn,
     AllergyOut,
@@ -20,6 +22,9 @@ from nexus.modules.m61.schemas import (
     ImmunisationIn,
     ImmunisationOut,
     IncidentIn,
+    MedicationOrderEndIn,
+    MedicationOrderIn,
+    MedicationOrderOut,
 )
 from nexus.modules.m61.writes import Writer
 from nexus.modules.m85.models import EmergencyEvent
@@ -37,12 +42,51 @@ async def check_file(writer: Writer, learner_id: str, file_id: str | None, purpo
             HealthFile.completed_at.is_not(None),
         )
     )
-    field = "emergencyPlanFileId" if purpose == "allergy_plan" else "evidenceFileId"
+    field = {
+        "allergy_plan": "emergencyPlanFileId",
+        "immunisation_evidence": "evidenceFileId",
+        "medication_consent": "consentFileId",
+    }[purpose]
     if row is None:
         raise invalid_field(field)
     store = await run_in_threadpool(files.object_store, settings)
     if await run_in_threadpool(store.stat, row.tenant_id, row.object_key) is None:
         raise invalid_field(field)
+
+
+async def add_medication_order(
+    writer: Writer, data: MedicationOrderIn, cipher: FieldCipher, settings: Settings
+) -> MedicationOrder:
+    ctx = writer.auth.ctx
+    if await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id)) is None:
+        raise not_found()
+    now = service.now()
+    if data.starts_on < await service.tenant_date(writer.auth, now) - timedelta(days=7):
+        raise invalid_field("startsOn")
+    await check_file(writer, data.learner_id, data.consent_file_id, "medication_consent", settings)
+    row = MedicationOrder(
+        id=f"medication-order-{uuid4()}",
+        tenant_id=ctx.tenant.tenant_id,
+        created_by_staff_profile_id=writer.staff_id,
+        created_at=now,
+        updated_at=now,
+        **await service.seal_values(data, ctx.tenant.tenant_id, "medication_orders", cipher),
+    )
+    ctx.db.add(row)
+    await writer.audit("medicationOrder", row.id, *MedicationOrderOut.model_fields.keys())
+    return row
+
+
+async def end_medication_order(writer: Writer, row: MedicationOrder, data: MedicationOrderEndIn) -> None:
+    now = service.now()
+    today = await service.tenant_date(writer.auth, now)
+    if row.ends_on is not None and row.ends_on < today:
+        raise conflict()
+    if data.ends_on < max(today, row.starts_on) or (row.ends_on is not None and data.ends_on > row.ends_on):
+        raise invalid_field("endsOn")
+    row.ends_on = data.ends_on
+    row.updated_at = now
+    await writer.audit("medicationOrder", row.id, "ends_on", "updated_at")
 
 
 async def add_allergy(writer: Writer, data: AllergyIn, cipher: FieldCipher, settings: Settings) -> Allergy:

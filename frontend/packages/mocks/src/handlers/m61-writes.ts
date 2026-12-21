@@ -30,7 +30,7 @@ interface WriteResult {
 }
 
 interface ReplayState {
-  readonly rows: Map<string, WriteResult["row"]>;
+  readonly rows: Map<string, { row: WriteResult["row"]; status: 200 | 201; body: string }>;
   readonly pending: Map<string, Promise<unknown>>;
 }
 
@@ -69,6 +69,7 @@ export function writeM61(
   permissions: readonly (typeof RECORD_HEALTH | typeof ADMINISTER)[],
   idempotency: "required" | "optional" | "clientId",
   action: (ctx: HealthWriteContext, id: string | undefined) => WriteResult | Response,
+  strictReplay = false,
 ) {
   return writeRoute(method, path, { module: "M61", permission: null }, async (route) => {
     try {
@@ -98,7 +99,12 @@ export function writeM61(
     if (!staff) throw new ApiFailure("forbidden");
 
     const key = request.headers.get("Idempotency-Key")?.trim();
-    if (idempotency === "required" && !key) throw invalidHealthInput("Idempotency-Key");
+    if (
+      (idempotency === "required" && !key) ||
+      (strictReplay && key && (key.length > 128 || /[^\x20-\x7e]/.test(key)))
+    ) {
+      throw invalidHealthInput("Idempotency-Key");
+    }
     const replayKey =
       idempotency !== "clientId" && key
         ? JSON.stringify([tenantId, userId, method, url.pathname, key])
@@ -116,7 +122,10 @@ export function writeM61(
     const { rows, pending } = state;
     const write = (pending.get(tenantId) ?? Promise.resolve()).then(async () => {
       const cached = replayKey === null ? undefined : rows.get(replayKey);
-      if (cached) return json(cached);
+      if (cached) {
+        if (strictReplay && cached.body !== JSON.stringify(raw)) throw new ApiFailure("conflict");
+        return json(cached.row, strictReplay ? cached.status : 200);
+      }
 
       const result = action(
         { tenantId, staffProfileId: staff.id, now: new Date(), raw },
@@ -131,7 +140,13 @@ export function writeM61(
         fields: result.fields,
       });
       result.apply();
-      if (replayKey !== null) rows.set(replayKey, result.row);
+      if (replayKey !== null) {
+        rows.set(replayKey, {
+          row: result.row,
+          status: result.status,
+          body: JSON.stringify(raw) ?? "",
+        });
+      }
       return json(result.row, result.status);
     });
     const tail = write.catch(() => undefined);

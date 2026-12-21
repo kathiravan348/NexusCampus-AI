@@ -113,6 +113,25 @@ export const MedicationOrderSchema = z
   });
 export type MedicationOrder = z.infer<typeof MedicationOrderSchema>;
 
+export const MedicationOrderInputSchema = z
+  .strictObject(MedicationOrderSchema.shape)
+  .omit({
+    id: true,
+    tenantId: true,
+    createdByStaffProfileId: true,
+    createdAt: true,
+    updatedAt: true,
+  })
+  .extend({ consentFileId: FileIdSchema })
+  .superRefine((order, ctx) => {
+    if (order.endsOn !== null && order.endsOn < order.startsOn)
+      issue(ctx, "endsOn", "endsOn is before startsOn");
+  });
+export type MedicationOrderInput = z.infer<typeof MedicationOrderInputSchema>;
+
+export const MedicationOrderEndInputSchema = z.strictObject({ endsOn: IsoDateSchema });
+export type MedicationOrderEndInput = z.infer<typeof MedicationOrderEndInputSchema>;
+
 export const AdministrationOutcomeSchema = z.enum(["given", "refused", "missed", "not_available"]);
 export type AdministrationOutcome = z.infer<typeof AdministrationOutcomeSchema>;
 
@@ -290,7 +309,11 @@ export const HealthIncidentInputSchema = z
   .superRefine(checkIncidentNotice);
 export type HealthIncidentInput = z.infer<typeof HealthIncidentInputSchema>;
 
-export const HealthFilePurposeSchema = z.enum(["allergy_plan", "immunisation_evidence"]);
+export const HealthFilePurposeSchema = z.enum([
+  "allergy_plan",
+  "immunisation_evidence",
+  "medication_consent",
+]);
 export type HealthFilePurpose = z.infer<typeof HealthFilePurposeSchema>;
 
 const healthFileFields = {

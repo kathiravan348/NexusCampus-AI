@@ -208,3 +208,73 @@ it("requires the row permission after attachment and record permission before at
   await read(await link(row.id), 200);
   await read(await link(unlinked.fileId), 403);
 });
+
+it("requires completed learner consent, creates an order, and ends its dose window", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-10-21T12:00:00Z"));
+  const consent = await initiate({ purpose: "medication_consent" });
+  const body = {
+    learnerId: LEARNER.rvLeo,
+    name: "Private medicine",
+    dose: "Private dose",
+    route: "oral",
+    schedule: "daily",
+    instructions: "Private instructions",
+    startsOn: "2026-10-21",
+    endsOn: null,
+    consentFileId: consent.fileId,
+    storedAt: "Private cabinet",
+  };
+  await read(await request("/medication-orders", body), 422);
+  expect((await upload(consent.upload.url)).status).toBe(204);
+  await read(await complete(consent.fileId), 200);
+  await read(await request("/medication-orders", { ...body, learnerId: LEARNER.rvOliver }), 422);
+  const otherLearner = mockDb.learners.find((learner) => learner.tenantId !== rv)!;
+  await read(await request("/medication-orders", { ...body, learnerId: otherLearner.id }), 404);
+  await read(await request("/medication-orders", { ...body, consentFileId: "missing" }), 422);
+  await read(await request("/medication-orders", { ...body, startsOn: "2026-10-13" }), 422);
+  const response = await request("/medication-orders", body, "create-order");
+  expect(response.status).toBe(201);
+  await read(await request("/medication-orders", body, "create-order"), 201);
+  await read(
+    await request("/medication-orders", { ...body, dose: "Changed" }, "create-order"),
+    409,
+  );
+  const row = mockDb.medicationOrders.find((order) => order.consentFileId === consent.fileId)!;
+  expect(row).toMatchObject(body);
+  const end = `/medication-orders/${row.id}/end`;
+  await read(
+    await request(end, { endsOn: "2026-10-21" }, undefined, USER.lsPriya, TENANT.littleSteps),
+    404,
+  );
+  await read(await request(end, { endsOn: "2026-10-21" }), 200);
+  await read(await request(end, { endsOn: "2026-10-22" }), 422);
+  const dose = {
+    orderId: row.id,
+    outcome: "given",
+    note: null,
+    deviceId: null,
+  };
+  await read(
+    await request("/medication-administrations", {
+      ...dose,
+      clientId: crypto.randomUUID(),
+      givenAt: "2026-10-21T12:00:00Z",
+    }),
+    201,
+  );
+  await read(
+    await request("/medication-administrations", {
+      ...dose,
+      clientId: crypto.randomUUID(),
+      givenAt: "2026-10-22T12:00:00Z",
+    }),
+    422,
+  );
+  vi.setSystemTime(new Date("2026-10-22T12:00:00Z"));
+  await read(await request(end, { endsOn: "2026-10-22" }), 409);
+  for (const field of [body.name, body.dose, body.instructions, body.storedAt]) {
+    expect(JSON.stringify(audit())).not.toContain(field);
+    for (const spy of spies) expect(JSON.stringify(spy.mock.calls)).not.toContain(field);
+  }
+});

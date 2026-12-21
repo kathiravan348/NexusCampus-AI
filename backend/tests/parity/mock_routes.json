@@ -2030,6 +2030,16 @@
     "path": "/medication-administrations"
   },
   {
+    "module": "M61",
+    "method": "POST",
+    "path": "/medication-orders"
+  },
+  {
+    "module": "M61",
+    "method": "POST",
+    "path": "/medication-orders/{id}/end"
+  },
+  {
     "module": "M62",
     "method": "GET",
     "path": "/behaviour-incidents"

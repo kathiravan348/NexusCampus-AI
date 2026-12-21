@@ -16,6 +16,8 @@ import {
   MedicationAdministrationInputSchema,
   MedicationAdministrationSchema,
   MedicationOrderSchema,
+  MedicationOrderInputSchema,
+  MedicationOrderEndInputSchema,
   type Allergy,
   type ClinicVisit,
   type HealthIncident,
@@ -277,6 +279,9 @@ it("validates opaque health file uploads and completed metadata", () => {
     sha256: "a".repeat(64),
   };
   expect(HealthFileUploadRequestSchema.parse(input)).toEqual(input);
+  expect(
+    HealthFileUploadRequestSchema.parse({ ...input, purpose: "medication_consent" }).purpose,
+  ).toBe("medication_consent");
   for (const extra of [{ fileName: "private" }, { sizeBytes: 0 }, { sha256: "A".repeat(64) }]) {
     expect(HealthFileUploadRequestSchema.safeParse({ ...input, ...extra }).success).toBe(false);
   }
@@ -301,4 +306,33 @@ it("validates opaque health file uploads and completed metadata", () => {
       },
     }).fileId,
   ).toBe(row.id);
+});
+
+it("requires consent and valid dates for medication orders", () => {
+  const input = {
+    learnerId: inhaler.learnerId,
+    name: inhaler.name,
+    dose: inhaler.dose,
+    route: inhaler.route,
+    schedule: inhaler.schedule,
+    instructions: inhaler.instructions,
+    startsOn: inhaler.startsOn,
+    endsOn: null,
+    consentFileId: inhaler.consentFileId,
+    storedAt: inhaler.storedAt,
+  };
+  expect(MedicationOrderInputSchema.parse(input)).toEqual(input);
+  for (const invalid of [
+    { consentFileId: null },
+    { consentFileId: undefined },
+    { endsOn: "2026-05-31" },
+    { name: "" },
+    { id: "server-field" },
+  ]) {
+    expect(MedicationOrderInputSchema.safeParse({ ...input, ...invalid }).success).toBe(false);
+  }
+  expect(MedicationOrderEndInputSchema.parse({ endsOn: "2026-06-01" })).toEqual({
+    endsOn: "2026-06-01",
+  });
+  expect(MedicationOrderEndInputSchema.safeParse({ endsOn: null }).success).toBe(false);
 });

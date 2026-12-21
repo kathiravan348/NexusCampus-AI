@@ -15,7 +15,7 @@ from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, forbidden, own_active_staff
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61 import care_writes, files, service, writes
-from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile
+from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile, MedicationOrder
 from nexus.modules.m61.schemas import (
     AllergyIn,
     AllergyOut,
@@ -30,6 +30,9 @@ from nexus.modules.m61.schemas import (
     ImmunisationOut,
     IncidentIn,
     MedicationAdministrationOut,
+    MedicationOrderEndIn,
+    MedicationOrderIn,
+    MedicationOrderOut,
     UploadOut,
     VisitCloseIn,
     VisitOpenIn,
@@ -116,6 +119,24 @@ async def dose(writer: DoseRecorder, request: Request, response: Response) -> Me
     if not created:
         response.status_code = 200
     return await service.reveal(row, MedicationAdministrationOut, cipher)
+
+
+@router.post("/medication-orders", status_code=201)
+async def add_medication_order(writer: Care, request: Request) -> MedicationOrderOut:
+    await _claim(writer, request)
+    cipher = request.app.state.field_cipher
+    row = await care_writes.add_medication_order(
+        writer, _parse(MedicationOrderIn, await request.body()), cipher, request.app.state.settings
+    )
+    return await service.reveal(row, MedicationOrderOut, cipher)
+
+
+@router.post("/medication-orders/{row_id}/end")
+async def end_medication_order(writer: Care, request: Request, row_id: str) -> MedicationOrderOut:
+    row = await service.own_row(writer.auth, MedicationOrder, row_id, lock=True)
+    await _claim(writer, request)
+    await care_writes.end_medication_order(writer, row, _parse(MedicationOrderEndIn, await request.body()))
+    return await service.reveal(row, MedicationOrderOut, request.app.state.field_cipher)
 
 
 @router.post("/allergies", status_code=201)
