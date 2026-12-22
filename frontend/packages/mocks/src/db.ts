@@ -517,6 +517,10 @@ function createDb() {
     iotAccessEvents: clone(F.IOT_EVENTS),
     iotMeters: clone(F.IOT_METERS),
     iotSuggestions: clone(F.IOT_SUGGESTIONS),
+    esgRecords: clone(F.ESG_FX_RECORDS),
+    esgFactors: clone(F.ESG_FX_FACTORS),
+    esgReports: clone(F.ESG_FX_REPORTS),
+    esgReportDrafts: clone(F.ESG_FX_DRAFTS),
   };
 }
 
