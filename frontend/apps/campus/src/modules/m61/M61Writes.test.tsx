@@ -1,6 +1,6 @@
 import { mockDb, TENANT } from "@nexus/mocks";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
 
@@ -53,6 +53,11 @@ function addMedOnlyCustomRole(tenantId: string, userId: string) {
 }
 
 describe("M61 writes (Health centre)", () => {
+  // Load the page first, so that a busy machine does not use up the first test's waiting time.
+  beforeAll(async () => {
+    await MODULES.find((m) => m.moduleId === "M61")?.load();
+  }, 20_000);
+
   it("opens and closes a visit with guardian-notice validation, records a dose, adds/edits an allergy, adds an immunisation and reports an incident", async () => {
     const db = freshDb();
     const nbLearner = mockDb.learners.find((l) => l.tenantId === TENANT.northbridge)!;

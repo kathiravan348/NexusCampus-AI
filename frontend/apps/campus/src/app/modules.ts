@@ -78,6 +78,7 @@ import {
   PanelsTopLeft,
   Smartphone,
   Server,
+  Radio,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -980,6 +981,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m79.edge.manage", "m79.enrolment.decide", "m79.conflicts.resolve"],
     offlineLevel: "L0",
     load: () => import("../modules/m79/EdgePage"),
+  },
+  {
+    moduleId: "M80",
+    path: "smart-campus",
+    navKey: "m80.nav.title",
+    summaryKey: "m80.nav.summary",
+    icon: Radio,
+    permission: "m80.devices.read",
+    alsoPermissions: ["m80.devices.manage", "m80.access.read", "m80.energy.decide"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m80/SmartCampusPage"),
   },
   {
     moduleId: "M82",
