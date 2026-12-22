@@ -872,6 +872,21 @@ export const queryKeys = {
     restockSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m55", "restock-suggestions", filters),
   },
+  m73: {
+    kpis: (s: KeyScope, filters: unknown) => scoped(s, "m73", "kpis", filters),
+    comparisonSuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m73", "comparison-suggestions", filters),
+    catalogueItems: (s: KeyScope, filters: unknown) => scoped(s, "m73", "catalogue-items", filters),
+    catalogueAdoptions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m73", "catalogue-adoptions", filters),
+    settings: (s: KeyScope) => scoped(s, "m73", "settings"),
+    settingOverrides: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m73", "setting-overrides", filters),
+    franchiseAgreements: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m73", "franchise-agreements", filters),
+    royaltyStatements: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m73", "royalty-statements", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>
