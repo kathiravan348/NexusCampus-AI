@@ -30835,6 +30835,46 @@
     "message": "Link expired — try again",
     "description": "Error shown when a signed upload form or scan link has expired (HTTP 403 from storage)."
   },
+  "m66.medical.heading": {
+    "message": "Medical summary",
+    "description": "Heading for the trip leader's medical summary section inside trip details (M66)"
+  },
+  "m66.medical.show": {
+    "message": "Show medical summary",
+    "description": "Button label that fetches and reveals the trip leader's medical summary (M66)"
+  },
+  "m66.medical.hide": {
+    "message": "Hide medical summary",
+    "description": "Button label that hides the trip leader's medical summary and clears it from memory (M66)"
+  },
+  "m66.medical.consentNote": {
+    "message": "Only learners whose guardians agreed to share are listed. Each view is recorded.",
+    "description": "Privacy and audit notice shown above the trip medical summary list (M66)"
+  },
+  "m66.medical.allergies": {
+    "message": "Allergies",
+    "description": "Subheading for a learner's allergies inside the trip medical summary (M66)"
+  },
+  "m66.medical.medication": {
+    "message": "Medication",
+    "description": "Subheading for a learner's active medication orders inside the trip medical summary (M66)"
+  },
+  "m66.medical.noAllergies": {
+    "message": "No allergies recorded",
+    "description": "Text shown when a learner listed in the trip medical summary has no allergies (M66)"
+  },
+  "m66.medical.noMedication": {
+    "message": "No active medication",
+    "description": "Text shown when a learner listed in the trip medical summary has no active medication orders (M66)"
+  },
+  "m66.medical.empty": {
+    "message": "No medical summary has been shared for this trip",
+    "description": "Empty state when no learner has a shared medical summary for the trip (M66)"
+  },
+  "m66.medical.outsideDates": {
+    "message": "Available only on the trip's dates",
+    "description": "Message shown when the trip leader opens the medical summary outside the trip's dates (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

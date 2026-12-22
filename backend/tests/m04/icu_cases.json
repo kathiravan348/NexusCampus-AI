@@ -3448,6 +3448,10 @@
     "valid": true
   },
   {
+    "text": "Available only on the trip's dates",
+    "valid": true
+  },
+  {
     "text": "Available until {date}",
     "valid": true
   },
@@ -10692,6 +10696,10 @@
     "valid": true
   },
   {
+    "text": "Hide medical summary",
+    "valid": true
+  },
+  {
     "text": "Hide members",
     "valid": true
   },
@@ -13088,6 +13096,10 @@
     "valid": true
   },
   {
+    "text": "Medical summary",
+    "valid": true
+  },
+  {
     "text": "Medication",
     "valid": true
   },
@@ -13960,6 +13972,10 @@
     "valid": true
   },
   {
+    "text": "No active medication",
+    "valid": true
+  },
+  {
     "text": "No active sessions.",
     "valid": true
   },
@@ -13985,6 +14001,10 @@
   },
   {
     "text": "No affiliates yet.",
+    "valid": true
+  },
+  {
+    "text": "No allergies recorded",
     "valid": true
   },
   {
@@ -14621,6 +14641,10 @@
   },
   {
     "text": "No matching messages",
+    "valid": true
+  },
+  {
+    "text": "No medical summary has been shared for this trip",
     "valid": true
   },
   {
@@ -15785,6 +15809,10 @@
   },
   {
     "text": "Only field names are recorded, never the values.",
+    "valid": true
+  },
+  {
+    "text": "Only learners whose guardians agreed to share are listed. Each view is recorded.",
     "valid": true
   },
   {
@@ -21013,6 +21041,10 @@
   },
   {
     "text": "Show marks",
+    "valid": true
+  },
+  {
+    "text": "Show medical summary",
     "valid": true
   },
   {
@@ -32296,6 +32328,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्रा के लिए कोई चिकित्सा सारांश साझा नहीं किया गया है",
+    "valid": true
+  },
+  {
     "text": "इस रिकॉर्ड प्रकार के लिए कोई फ़ील्ड नहीं है",
     "valid": true
   },
@@ -35052,6 +35088,14 @@
     "valid": true
   },
   {
+    "text": "केवल यात्रा की तारीखों पर उपलब्ध",
+    "valid": true
+  },
+  {
+    "text": "केवल वे विद्यार्थी दिखाए गए हैं जिनके अभिभावकों ने साझा करने की सहमति दी है। हर बार देखना दर्ज होता है।",
+    "valid": true
+  },
+  {
     "text": "केवल संकेत",
     "valid": true
   },
@@ -35248,6 +35292,10 @@
     "valid": true
   },
   {
+    "text": "कोई एलर्जी दर्ज नहीं है",
+    "valid": true
+  },
+  {
     "text": "कोई ऑडिट घटना मेल नहीं खाती।",
     "valid": true
   },
@@ -35285,6 +35333,10 @@
   },
   {
     "text": "कोई खर्च सीमा तय नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई चालू दवा नहीं है",
     "valid": true
   },
   {
@@ -36893,6 +36945,18 @@
   },
   {
     "text": "चिकित्सा नोट साझा किया जा सकता है",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा सारांश",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा सारांश छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "चिकित्सा सारांश दिखाएँ",
     "valid": true
   },
   {
@@ -38621,6 +38685,10 @@
   },
   {
     "text": "दवाइयाँ",
+    "valid": true
+  },
+  {
+    "text": "दवाएँ",
     "valid": true
   },
   {
@@ -55724,6 +55792,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணத்திற்கு மருத்துவச் சுருக்கம் எதுவும் பகிரப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணத்தை ரத்துசெய்ய விரும்புகிறீர்களா? இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
@@ -58905,6 +58977,10 @@
   },
   {
     "text": "ஒவ்வாமை",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமை எதுவும் பதிவாகவில்லை",
     "valid": true
   },
   {
@@ -63876,6 +63952,10 @@
     "valid": true
   },
   {
+    "text": "தற்போதைய மருந்து எதுவும் இல்லை",
+    "valid": true
+  },
+  {
     "text": "தற்போதைய வகுப்புக்கு ஆண்டு நிலை இல்லை",
     "valid": true
   },
@@ -67208,6 +67288,10 @@
     "valid": true
   },
   {
+    "text": "பகிரப் பாதுகாவலர்கள் ஒப்புக்கொண்ட மாணவர்கள் மட்டுமே பட்டியலில் உள்ளனர். ஒவ்வொரு பார்வையும் பதிவு செய்யப்படும்.",
+    "valid": true
+  },
+  {
     "text": "பகிரப்படாது",
     "valid": true
   },
@@ -68529,6 +68613,10 @@
   },
   {
     "text": "பயணத் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "பயணத் தேதிகளில் மட்டுமே கிடைக்கும்",
     "valid": true
   },
   {
@@ -70817,6 +70905,18 @@
   },
   {
     "text": "மருத்துவக் குறிப்பைப் பகிரலாம்",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவச் சுருக்கத்தை மறை",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவச் சுருக்கத்தைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "மருத்துவச் சுருக்கம்",
     "valid": true
   },
   {

@@ -15,6 +15,8 @@ import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM66Permission } from "./actionError";
+import { MedicalSummarySection } from "./MedicalSummarySection";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
 import { NewVersionDialog } from "./VersionDialogs";
@@ -33,15 +35,20 @@ const ROLL_STATUS_TONE: Readonly<Record<TripRollCallStatus, "success" | "danger"
 export function TripDetail({
   trip,
   canViewRisks,
+  isTripLeader,
   isTripStaff,
   onNotice,
 }: {
   readonly trip: Trip;
   readonly canViewRisks: boolean;
+  readonly isTripLeader: boolean;
   readonly isTripStaff: boolean;
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
+  const canRecordRollCall = useM66Permission("m66.rollcall.record");
+  const canViewMedical =
+    isTripLeader && canRecordRollCall && (trip.status === "confirmed" || trip.status === "running");
   const versions = useTripVersions({ tripId: trip.id });
   const rollCalls = useTripRollCalls({ tripId: trip.id });
   const staffName = useStaffName();
@@ -89,6 +96,8 @@ export function TripDetail({
           onNotice={onNotice}
         />
       )}
+
+      {canViewMedical && <MedicalSummarySection tripId={trip.id} />}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
