@@ -7984,6 +7984,8 @@
   "m68.internship.dates": "{starts} – {ends}",
   "m68.internship.mentor": "வழிகாட்டி: {name}",
   "m68.internship.requiredHours": "தேவையான மணிநேரம்: {hours}",
+  "m68.internship.hours": "அங்கீகரிக்கப்பட்ட மணிநேரம்: {required} இல் {approved}",
+  "m68.internship.hoursWaiting": "அங்கீகாரத்திற்காகக் காத்திருப்பவை: {hours}",
   "m68.internship.credits": "கிரெடிட்கள்: {credits}",
   "m68.internship.stipendPerMonth": "{amount} / மாதம்",
   "m68.internship.unpaid": "ஊதியமில்லாதது",

@@ -25,6 +25,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM68Permission } from "./actionError";
 import { InternshipDialog } from "./InternshipDialogs";
+import { InternshipHours } from "./InternshipHours";
 import { InternshipStatusActions } from "./InternshipStatusActions";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
@@ -241,13 +242,14 @@ function InternshipCard({
         </p>
       )}
       {open && (
-        <div className="border-t border-border-default pt-2 text-body-sm text-text-primary">
+        <div className="space-y-1 border-t border-border-default pt-2 text-body-sm text-text-primary">
           <p>
             {t("m68.internship.supervisor", {
               name: internship.supervisorName,
               email: internship.supervisorEmail,
             })}
           </p>
+          <InternshipHours internshipId={internship.id} />
         </div>
       )}
     </li>

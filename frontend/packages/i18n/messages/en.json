@@ -31939,6 +31939,14 @@
     "message": "Required hours: {hours}",
     "description": "Required hours on an internship card."
   },
+  "m68.internship.hours": {
+    "message": "Approved hours: {approved} of {required}",
+    "description": "Approved logbook hours against the required hours in an opened internship."
+  },
+  "m68.internship.hoursWaiting": {
+    "message": "Waiting for approval: {hours}",
+    "description": "Submitted logbook hours that nobody has approved yet, in an opened internship."
+  },
   "m68.internship.credits": {
     "message": "Credits: {credits}",
     "description": "Academic credits on an internship card."

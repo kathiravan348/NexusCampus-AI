@@ -174,6 +174,44 @@ describe("M68 read handlers", () => {
     }
   });
 
+  it("sums approved and submitted hours for the manager, own mentor and own learner", async () => {
+    const weeks = mockDb.logbookEntries.filter((row) => row.internshipId === sofia);
+    const statuses = ["approved", "submitted", "returned"] as const;
+    weeks.forEach((row, index) => {
+      row.status = statuses[index]!;
+      row.hours = [30.5, 8.25, 40][index]!;
+    });
+    mockDb.logbookEntries.push({ ...weeks[0]!, id: "draft-week", status: "draft", hours: 20 });
+    const path = `/internships/${sofia}/hours`;
+    const internship = mockDb.internships.find((row) => row.id === sofia)!;
+    const admin = roleUser("admin");
+    const mentor = roleUser("teacher");
+    const mentorPerson = mockDb.users.find((row) => row.id === mentor)!.personId;
+    internship.mentorStaffProfileId = mockDb.roleProfiles.find(
+      (row) => row.tenantId === nb && row.personId === mentorPerson && row.kind === "staff",
+    )!.id;
+    const totals = {
+      internshipId: sofia,
+      requiredHours: internship.requiredHours,
+      approvedHours: 30.5,
+      submittedHours: 8.25,
+    };
+    for (const user of [admin, mentor, learnerUser(LEARNER.nbSofia)]) {
+      const response = await get(path, user);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual(totals);
+    }
+    expect((await get(path, learnerUser(LEARNER.nbJordan))).status).toBe(404);
+    expect((await get("/internships/unknown/hours", admin)).status).toBe(404);
+    mockDb.internships.push({ ...internship, id: "foreign", tenantId: TENANT.riverside });
+    expect((await get("/internships/foreign/hours", admin)).status).toBe(404);
+    mockDb.logbookEntries = [];
+    expect(await (await get(path, admin)).json()).toMatchObject({
+      approvedHours: 0,
+      submittedHours: 0,
+    });
+  });
+
   it("never reads foreign tenant records, even with the same internship id", async () => {
     const tenantId = TENANT.riverside;
     mockDb.internships.push({ ...mockDb.internships[0]!, id: "foreign-internship", tenantId });

@@ -292899,6 +292899,148 @@
       ]
     },
     {
+      "contract": "InternshipHours",
+      "samples": [
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": 8,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": null,
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": 12345,
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": null,
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": "12345",
+            "approvedHours": 120.5,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": null,
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": "12345",
+            "submittedHours": 8
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": 120.5
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "internshipId": "internship-sample",
+            "requiredHours": 200,
+            "approvedHours": 120.5,
+            "submittedHours": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "LogbookEntry",
       "samples": [
         {

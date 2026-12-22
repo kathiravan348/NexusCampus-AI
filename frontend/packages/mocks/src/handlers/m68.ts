@@ -1,6 +1,7 @@
 import {
   EmployerReviewSchema,
   IdSchema,
+  InternshipHoursSchema,
   InternshipKindSchema,
   InternshipSchema,
   InternshipStatusSchema,
@@ -14,6 +15,7 @@ import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { found, get, list } from "./route";
+import { json } from "./write";
 
 const READ = { module: "M68", permission: "m68.internship.read" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has("m68.internship.manage");
@@ -91,6 +93,21 @@ export const m68Handlers = [
       )
       .sort((a, b) => b.startsOn.localeCompare(a.startsOn));
     return list(ctx, rows, pageSchema(InternshipSchema));
+  }),
+  get("/internships/:id/hours", READ, (ctx) => {
+    const row = scopedInternship(ctx.viewer, ctx.params["id"] ?? "");
+    const total = (status: "approved" | "submitted") =>
+      ofTenant(mockDb.logbookEntries, ctx.viewer.tenantId)
+        .filter((entry) => entry.internshipId === row.id && entry.status === status)
+        .reduce((sum, entry) => sum + entry.hours, 0);
+    return json(
+      InternshipHoursSchema.parse({
+        internshipId: row.id,
+        requiredHours: row.requiredHours,
+        approvedHours: total("approved"),
+        submittedHours: total("submitted"),
+      }),
+    );
   }),
   get("/logbook-entries", READ, (ctx) => {
     const { viewer } = ctx;

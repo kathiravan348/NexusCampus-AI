@@ -353,6 +353,7 @@ from nexus.modules.m67.schemas import JobMatchOut, PlacementFileOut, RecruiterOu
 from nexus.modules.m67.schemas import OfferOut as PlacementOfferOut
 from nexus.modules.m68.schemas import (
     EmployerReviewOut,
+    InternshipHoursOut,
     InternshipOut,
     LogbookEntryOut,
     LogbookSummaryOut,
@@ -848,6 +849,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "PlacementFile": PlacementFileOut,
     "PlacementFileUpload": UploadOut,
     "Internship": InternshipOut,
+    "InternshipHours": InternshipHoursOut,
     "LogbookEntry": LogbookEntryOut,
     "EmployerReview": EmployerReviewOut,
     "LogbookSummary": LogbookSummaryOut,

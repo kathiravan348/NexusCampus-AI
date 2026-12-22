@@ -1,5 +1,6 @@
 import {
   EmployerReviewSchema,
+  InternshipHoursSchema,
   InternshipSchema,
   LogbookEntrySchema,
   LogbookSummarySchema,
@@ -40,6 +41,19 @@ export function useInternships(filters: InternshipFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m68.internships(s, filters),
     (c, signal) => c.get("/internships", InternshipPage, { ...all, ...filters }, { signal }),
+  );
+}
+
+export function useInternshipHours(internshipId: string) {
+  return useScopedQuery(
+    (s) => queryKeys.m68.internshipHours(s, internshipId),
+    (c, signal) =>
+      c.get(
+        `/internships/${encodeURIComponent(internshipId)}/hours`,
+        InternshipHoursSchema,
+        undefined,
+        { signal },
+      ),
   );
 }
 

@@ -117,6 +117,13 @@ class DecideIn(WriteInput):
         return self
 
 
+class InternshipHoursOut(Contract):
+    internship_id: str
+    required_hours: int
+    approved_hours: float
+    submitted_hours: float
+
+
 class InternshipOut(Contract):
     id: str
     tenant_id: str

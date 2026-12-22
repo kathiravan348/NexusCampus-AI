@@ -2637,6 +2637,11 @@
   {
     "module": "M68",
     "method": "GET",
+    "path": "/internships/{id}/hours"
+  },
+  {
+    "module": "M68",
+    "method": "GET",
     "path": "/logbook-entries"
   },
   {

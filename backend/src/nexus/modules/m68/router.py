@@ -1,9 +1,10 @@
 """M68 scoped reads."""
 
+from decimal import Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
-from sqlalchemy import or_, select
+from sqlalchemy import ColumnElement, func, or_, select
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery, page_query
@@ -12,7 +13,13 @@ from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m68 import service
 from nexus.modules.m68.models import EmployerReview, Internship, LogbookEntry, LogbookSummary
-from nexus.modules.m68.schemas import EmployerReviewOut, InternshipOut, LogbookEntryOut, LogbookSummaryOut
+from nexus.modules.m68.schemas import (
+    EmployerReviewOut,
+    InternshipHoursOut,
+    InternshipOut,
+    LogbookEntryOut,
+    LogbookSummaryOut,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["m68"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M68"), scope="function")]
@@ -49,6 +56,27 @@ async def internships(
         return await service.internship_out(row, request.app.state.field_cipher)
 
     return await mapped_page(auth, stmt, page, mapper)
+
+
+@router.get("/internships/{row_id}/hours")
+async def hours(auth: Read, row_id: str) -> InternshipHoursOut:
+    row = await service.scoped(auth, row_id)
+
+    def total(status: str) -> ColumnElement[Decimal]:
+        return func.coalesce(func.sum(LogbookEntry.hours).filter(LogbookEntry.status == status), 0)
+
+    sums = await auth.ctx.db.execute(
+        select(total("approved"), total("submitted")).where(LogbookEntry.internship_id == row.id)
+    )
+    approved, submitted = sums.one()
+    return InternshipHoursOut.model_validate(
+        {
+            "internship_id": row.id,
+            "required_hours": row.required_hours,
+            "approved_hours": float(approved),
+            "submitted_hours": float(submitted),
+        }
+    )
 
 
 @router.get("/logbook-entries")
