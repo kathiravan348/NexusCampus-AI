@@ -36699,6 +36699,254 @@
     "message": "Decide on energy recommendations",
     "description": "Permission description: Decide on energy recommendations."
   },
+  "m80.nav.title": {
+    "message": "Smart campus",
+    "description": "Menu entry and page title of the smart campus."
+  },
+  "m80.nav.summary": {
+    "message": "Door readers, sensors and meters",
+    "description": "Home tile text of the smart campus."
+  },
+  "m80.page.intro": {
+    "message": "See the devices on your campus, what they measure and what the doors recorded.",
+    "description": "Introduction of the smart campus."
+  },
+  "m80.tab.devices": {
+    "message": "Devices",
+    "description": "Tab and heading for the devices."
+  },
+  "m80.tab.access": {
+    "message": "Door events",
+    "description": "Tab and heading for what door readers recorded."
+  },
+  "m80.tab.energy": {
+    "message": "Energy ideas",
+    "description": "Tab and heading for ideas to save energy."
+  },
+  "m80.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m80.device.empty": {
+    "message": "No devices.",
+    "description": "Empty state of the devices."
+  },
+  "m80.device.installed": {
+    "message": "Installed {time}",
+    "description": "When a device was installed."
+  },
+  "m80.device.retired": {
+    "message": "Taken out of use {time}",
+    "description": "When a device was taken out of use."
+  },
+  "m80.deviceStatus.pending": {
+    "message": "Not installed yet",
+    "description": "State of a device."
+  },
+  "m80.deviceStatus.active": {
+    "message": "Working",
+    "description": "State of a device."
+  },
+  "m80.deviceStatus.faulty": {
+    "message": "Faulty",
+    "description": "State of a device."
+  },
+  "m80.deviceStatus.retired": {
+    "message": "No longer used",
+    "description": "State of a device."
+  },
+  "m80.kind.accessReader": {
+    "message": "Door reader",
+    "description": "Kind of device."
+  },
+  "m80.kind.environmentSensor": {
+    "message": "Room sensor",
+    "description": "Kind of device."
+  },
+  "m80.kind.occupancyCounter": {
+    "message": "People counter",
+    "description": "Kind of device that counts how many people are in a room."
+  },
+  "m80.kind.energyMeter": {
+    "message": "Meter",
+    "description": "Kind of device that measures energy or water."
+  },
+  "m80.reading.title": {
+    "message": "Latest readings",
+    "description": "Heading above the newest values of a device."
+  },
+  "m80.reading.none": {
+    "message": "No recent readings.",
+    "description": "Shown when a device sent no recent values."
+  },
+  "m80.metric.temperature": {
+    "message": "Temperature: {value} °C",
+    "description": "A measured value."
+  },
+  "m80.metric.humidity": {
+    "message": "Humidity: {value}%",
+    "description": "A measured value."
+  },
+  "m80.metric.co2": {
+    "message": "Carbon dioxide: {value} ppm",
+    "description": "A measured value."
+  },
+  "m80.metric.occupancy": {
+    "message": "People in the room: {value}",
+    "description": "A count of people, never who they are."
+  },
+  "m80.metric.energy": {
+    "message": "Meter reading: {value} kWh",
+    "description": "A meter value."
+  },
+  "m80.metric.water": {
+    "message": "Meter reading: {value} litres",
+    "description": "A meter value."
+  },
+  "m80.certificate.none": {
+    "message": "No certificate.",
+    "description": "Shown when a device has no certificate."
+  },
+  "m80.certificate.expires": {
+    "message": "Certificate valid until {time}",
+    "description": "Until when the certificate of a device is valid."
+  },
+  "m80.certificate.revoked": {
+    "message": "Certificate withdrawn {time}",
+    "description": "When the certificate of a device was withdrawn."
+  },
+  "m80.access.intro": {
+    "message": "This list does not say who passed, and you cannot look for a person in it.",
+    "description": "Introduction of the door events."
+  },
+  "m80.access.empty": {
+    "message": "No door events.",
+    "description": "Empty state of the door events."
+  },
+  "m80.access.visitorIn": {
+    "message": "A visitor, going in",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.visitorOut": {
+    "message": "A visitor, going out",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.staffIn": {
+    "message": "A staff member, going in",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.staffOut": {
+    "message": "A staff member, going out",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.learnerIn": {
+    "message": "A learner, going in",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.learnerOut": {
+    "message": "A learner, going out",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.vehicleIn": {
+    "message": "A vehicle, going in",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.vehicleOut": {
+    "message": "A vehicle, going out",
+    "description": "A door event; the badge says whether the door opened."
+  },
+  "m80.access.notSent": {
+    "message": "Not sent by the campus server yet.",
+    "description": "Shown when a door event is still only on the campus server."
+  },
+  "m80.outcome.granted": {
+    "message": "Opened",
+    "description": "Result of a door event."
+  },
+  "m80.outcome.denied": {
+    "message": "Refused",
+    "description": "Result of a door event."
+  },
+  "m80.credential.card": {
+    "message": "Card",
+    "description": "What was used at the door."
+  },
+  "m80.credential.qr": {
+    "message": "QR code",
+    "description": "What was used at the door."
+  },
+  "m80.credential.pin": {
+    "message": "PIN",
+    "description": "What was used at the door."
+  },
+  "m80.credential.biometric": {
+    "message": "Fingerprint or face, checked on the reader only",
+    "description": "What was used at the door; no fingerprint or face data leaves the reader."
+  },
+  "m80.denied.cardBlocked": {
+    "message": "The card is blocked.",
+    "description": "Why a door stayed closed."
+  },
+  "m80.denied.outOfHours": {
+    "message": "Outside the allowed hours.",
+    "description": "Why a door stayed closed."
+  },
+  "m80.denied.notPermitted": {
+    "message": "Not allowed here.",
+    "description": "Why a door stayed closed."
+  },
+  "m80.denied.unknownCard": {
+    "message": "The card is not known.",
+    "description": "Why a door stayed closed."
+  },
+  "m80.energy.intro": {
+    "message": "The AI suggests ways to save energy. A person decides, and nothing changes by itself.",
+    "description": "Introduction of the energy ideas."
+  },
+  "m80.energy.empty": {
+    "message": "No energy ideas.",
+    "description": "Empty state of the energy ideas."
+  },
+  "m80.energy.why": {
+    "message": "Why",
+    "description": "Heading above the reasons for an idea."
+  },
+  "m80.energy.saving": {
+    "message": "Could save about {value} kWh",
+    "description": "Estimated saving of an idea."
+  },
+  "m80.energy.suggested": {
+    "message": "Suggested {time}",
+    "description": "When an idea was made."
+  },
+  "m80.energy.decided": {
+    "message": "Decided {time}",
+    "description": "When an idea was decided."
+  },
+  "m80.action.schedule": {
+    "message": "Change the times",
+    "description": "Kind of energy idea."
+  },
+  "m80.action.setpoint": {
+    "message": "Change the temperature setting",
+    "description": "Kind of energy idea."
+  },
+  "m80.action.maintenance": {
+    "message": "Check the equipment",
+    "description": "Kind of energy idea."
+  },
+  "m80.decision.pending": {
+    "message": "Waiting for a decision",
+    "description": "State of an energy idea."
+  },
+  "m80.decision.accepted": {
+    "message": "Accepted",
+    "description": "State of an energy idea."
+  },
+  "m80.decision.dismissed": {
+    "message": "Not taken up",
+    "description": "State of an energy idea."
+  },
   "m81.permission.sustainabilityRead": {
     "message": "View sustainability data",
     "description": "Permission description: View sustainability data."

@@ -728,6 +728,14 @@
     "valid": true
   },
   {
+    "text": "A learner, going in",
+    "valid": true
+  },
+  {
+    "text": "A learner, going out",
+    "valid": true
+  },
+  {
     "text": "A matching name already exists in this institution.",
     "valid": true
   },
@@ -776,7 +784,31 @@
     "valid": true
   },
   {
+    "text": "A staff member, going in",
+    "valid": true
+  },
+  {
+    "text": "A staff member, going out",
+    "valid": true
+  },
+  {
     "text": "A team can have only one captain",
+    "valid": true
+  },
+  {
+    "text": "A vehicle, going in",
+    "valid": true
+  },
+  {
+    "text": "A vehicle, going out",
+    "valid": true
+  },
+  {
+    "text": "A visitor, going in",
+    "valid": true
+  },
+  {
+    "text": "A visitor, going out",
     "valid": true
   },
   {
@@ -993,6 +1025,10 @@
   },
   {
     "text": "AI उत्तर",
+    "valid": true
+  },
+  {
+    "text": "AI ऊर्जा बचाने के तरीके सुझाता है। निर्णय व्यक्ति लेता है, अपने आप कुछ नहीं बदलता।",
     "valid": true
   },
   {
@@ -4576,6 +4612,10 @@
     "valid": true
   },
   {
+    "text": "Carbon dioxide: {value} ppm",
+    "valid": true
+  },
+  {
     "text": "Card",
     "valid": true
   },
@@ -4692,6 +4732,14 @@
     "valid": true
   },
   {
+    "text": "Certificate valid until {time}",
+    "valid": true
+  },
+  {
+    "text": "Certificate withdrawn {time}",
+    "valid": true
+  },
+  {
     "text": "Certificates, badges and diplomas, and checking a code.",
     "valid": true
   },
@@ -4733,6 +4781,14 @@
   },
   {
     "text": "Change summary",
+    "valid": true
+  },
+  {
+    "text": "Change the temperature setting",
+    "valid": true
+  },
+  {
+    "text": "Change the times",
     "valid": true
   },
   {
@@ -4841,6 +4897,10 @@
   },
   {
     "text": "Check the entered information and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the equipment",
     "valid": true
   },
   {
@@ -6604,6 +6664,10 @@
     "valid": true
   },
   {
+    "text": "Could save about {value} kWh",
+    "valid": true
+  },
+  {
     "text": "Couldn’t save the mark. Check the session and try again.",
     "valid": true
   },
@@ -7808,6 +7872,18 @@
     "valid": true
   },
   {
+    "text": "Door events",
+    "valid": true
+  },
+  {
+    "text": "Door reader",
+    "valid": true
+  },
+  {
+    "text": "Door readers, sensors and meters",
+    "valid": true
+  },
+  {
     "text": "Dose",
     "valid": true
   },
@@ -8649,6 +8725,10 @@
   },
   {
     "text": "Ends: {time}",
+    "valid": true
+  },
+  {
+    "text": "Energy ideas",
     "valid": true
   },
   {
@@ -10104,6 +10184,10 @@
     "valid": true
   },
   {
+    "text": "Faulty",
+    "valid": true
+  },
+  {
     "text": "Favicon URL",
     "valid": true
   },
@@ -10289,6 +10373,10 @@
   },
   {
     "text": "Fingerprint (SHA-256):",
+    "valid": true
+  },
+  {
+    "text": "Fingerprint or face, checked on the reader only",
     "valid": true
   },
   {
@@ -11404,6 +11492,10 @@
     "valid": true
   },
   {
+    "text": "Humidity: {value}%",
+    "valid": true
+  },
+  {
     "text": "Hybrid",
     "valid": true
   },
@@ -12429,6 +12521,10 @@
   },
   {
     "text": "Latest house points",
+    "valid": true
+  },
+  {
+    "text": "Latest readings",
     "valid": true
   },
   {
@@ -13924,6 +14020,18 @@
     "valid": true
   },
   {
+    "text": "Meter",
+    "valid": true
+  },
+  {
+    "text": "Meter reading: {value} kWh",
+    "valid": true
+  },
+  {
+    "text": "Meter reading: {value} litres",
+    "valid": true
+  },
+  {
     "text": "Method",
     "valid": true
   },
@@ -14872,6 +14980,10 @@
     "valid": true
   },
   {
+    "text": "No certificate.",
+    "valid": true
+  },
+  {
     "text": "No certifications are listed.",
     "valid": true
   },
@@ -15056,6 +15168,10 @@
     "valid": true
   },
   {
+    "text": "No devices.",
+    "valid": true
+  },
+  {
     "text": "No diagnostic bundles.",
     "valid": true
   },
@@ -15073,6 +15189,10 @@
   },
   {
     "text": "No donor segments match the selected decision.",
+    "valid": true
+  },
+  {
+    "text": "No door events.",
     "valid": true
   },
   {
@@ -15097,6 +15217,10 @@
   },
   {
     "text": "No endowment funds recorded.",
+    "valid": true
+  },
+  {
+    "text": "No energy ideas.",
     "valid": true
   },
   {
@@ -15676,6 +15800,10 @@
     "valid": true
   },
   {
+    "text": "No recent readings.",
+    "valid": true
+  },
+  {
     "text": "No recorded sales available to return.",
     "valid": true
   },
@@ -16108,6 +16236,10 @@
     "valid": true
   },
   {
+    "text": "Not allowed here.",
+    "valid": true
+  },
+  {
     "text": "Not answered yet",
     "valid": true
   },
@@ -16165,6 +16297,10 @@
   },
   {
     "text": "Not in your plan",
+    "valid": true
+  },
+  {
+    "text": "Not installed yet",
     "valid": true
   },
   {
@@ -16252,6 +16388,10 @@
     "valid": true
   },
   {
+    "text": "Not sent by the campus server yet.",
+    "valid": true
+  },
+  {
     "text": "Not set",
     "valid": true
   },
@@ -16281,6 +16421,10 @@
   },
   {
     "text": "Not submitted yet",
+    "valid": true
+  },
+  {
+    "text": "Not taken up",
     "valid": true
   },
   {
@@ -16884,6 +17028,10 @@
     "valid": true
   },
   {
+    "text": "Opened",
+    "valid": true
+  },
+  {
     "text": "Opened {time}",
     "valid": true
   },
@@ -17132,6 +17280,10 @@
     "valid": true
   },
   {
+    "text": "Outside the allowed hours.",
+    "valid": true
+  },
+  {
     "text": "Outside your home region",
     "valid": true
   },
@@ -17365,6 +17517,10 @@
   },
   {
     "text": "PIN",
+    "valid": true
+  },
+  {
+    "text": "PIN எண்",
     "valid": true
   },
   {
@@ -17741,6 +17897,14 @@
   },
   {
     "text": "People",
+    "valid": true
+  },
+  {
+    "text": "People counter",
+    "valid": true
+  },
+  {
+    "text": "People in the room: {value}",
     "valid": true
   },
   {
@@ -20776,6 +20940,10 @@
     "valid": true
   },
   {
+    "text": "Room sensor",
+    "valid": true
+  },
+  {
     "text": "Room updated",
     "valid": true
   },
@@ -21569,6 +21737,10 @@
   },
   {
     "text": "See the data vault and provider access",
+    "valid": true
+  },
+  {
+    "text": "See the devices on your campus, what they measure and what the doors recorded.",
     "valid": true
   },
   {
@@ -22404,6 +22576,10 @@
     "valid": true
   },
   {
+    "text": "Smart campus",
+    "valid": true
+  },
+  {
     "text": "Snack",
     "valid": true
   },
@@ -23172,6 +23348,10 @@
     "valid": true
   },
   {
+    "text": "Suggested {time}",
+    "valid": true
+  },
+  {
     "text": "Suggestion accepted",
     "valid": true
   },
@@ -23468,6 +23648,10 @@
     "valid": true
   },
   {
+    "text": "Taken out of use {time}",
+    "valid": true
+  },
+  {
     "text": "Taking tests comes later",
     "valid": true
   },
@@ -23593,6 +23777,10 @@
   },
   {
     "text": "Teens",
+    "valid": true
+  },
+  {
+    "text": "Temperature: {value} °C",
     "valid": true
   },
   {
@@ -23764,6 +23952,10 @@
     "valid": true
   },
   {
+    "text": "The AI suggests ways to save energy. A person decides, and nothing changes by itself.",
+    "valid": true
+  },
+  {
     "text": "The AI uses only your public website content. Nothing goes online until a person publishes it.",
     "valid": true
   },
@@ -23789,6 +23981,14 @@
   },
   {
     "text": "The campus server's change was kept.",
+    "valid": true
+  },
+  {
+    "text": "The card is blocked.",
+    "valid": true
+  },
+  {
+    "text": "The card is not known.",
     "valid": true
   },
   {
@@ -24361,6 +24561,10 @@
   },
   {
     "text": "This leave request can no longer be changed. Refresh and check its status.",
+    "valid": true
+  },
+  {
+    "text": "This list does not say who passed, and you cannot look for a person in it.",
     "valid": true
   },
   {
@@ -26621,6 +26825,10 @@
   },
   {
     "text": "Whole survey",
+    "valid": true
+  },
+  {
+    "text": "Why",
     "valid": true
   },
   {
@@ -31312,6 +31520,10 @@
     "valid": true
   },
   {
+    "text": "अनुमत समय के बाहर।",
+    "valid": true
+  },
+  {
     "text": "अनुमति नहीं है",
     "valid": true
   },
@@ -31573,6 +31785,10 @@
   },
   {
     "text": "अपने उपलब्ध छुट्टी शेष से अवकाश का अनुरोध करें।",
+    "valid": true
+  },
+  {
+    "text": "अपने कैंपस के उपकरण, उनके माप और दरवाज़ों के रिकॉर्ड देखें।",
     "valid": true
   },
   {
@@ -32400,6 +32616,10 @@
     "valid": true
   },
   {
+    "text": "अभी लगा नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी लाइव",
     "valid": true
   },
@@ -32937,6 +33157,14 @@
   },
   {
     "text": "आगंतुक प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक, अंदर जाते हुए",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक, बाहर जाते हुए",
     "valid": true
   },
   {
@@ -35044,6 +35272,10 @@
     "valid": true
   },
   {
+    "text": "उपकरण की जाँच करें",
+    "valid": true
+  },
+  {
     "text": "उपकरण देखें",
     "valid": true
   },
@@ -35081,6 +35313,10 @@
   },
   {
     "text": "उपयोग में नहीं",
+    "valid": true
+  },
+  {
+    "text": "उपयोग से हटाया गया {time}",
     "valid": true
   },
   {
@@ -35245,6 +35481,10 @@
   },
   {
     "text": "ऊपर ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऊर्जा सुझाव",
     "valid": true
   },
   {
@@ -36456,11 +36696,19 @@
     "valid": true
   },
   {
+    "text": "कमरे का सेंसर",
+    "valid": true
+  },
+  {
     "text": "कमरे छिपाएँ",
     "valid": true
   },
   {
     "text": "कमरे दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "कमरे में लोग: {value}",
     "valid": true
   },
   {
@@ -36601,6 +36849,14 @@
   },
   {
     "text": "कर्मचारी समूह",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी, अंदर जाते हुए",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी, बाहर जाते हुए",
     "valid": true
   },
   {
@@ -36804,6 +37060,14 @@
     "valid": true
   },
   {
+    "text": "कार्ड पहचाना नहीं गया।",
+    "valid": true
+  },
+  {
+    "text": "कार्ड बंद है।",
+    "valid": true
+  },
+  {
     "text": "कार्ड बदला गया",
     "valid": true
   },
@@ -36825,6 +37089,10 @@
   },
   {
     "text": "कार्डधारक",
+    "valid": true
+  },
+  {
+    "text": "कार्बन डाइऑक्साइड: {value} ppm",
     "valid": true
   },
   {
@@ -37504,6 +37772,10 @@
     "valid": true
   },
   {
+    "text": "कैंपस सर्वर ने अभी नहीं भेजा।",
+    "valid": true
+  },
+  {
     "text": "कैंपस सहेजा गया।",
     "valid": true
   },
@@ -37624,11 +37896,19 @@
     "valid": true
   },
   {
+    "text": "कोई उपकरण नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई उपयोगकर्ता मेल नहीं खाता।",
     "valid": true
   },
   {
     "text": "कोई उपयोगी चालान नहीं — पहले शुल्क में बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "कोई ऊर्जा सुझाव नहीं।",
     "valid": true
   },
   {
@@ -37825,6 +38105,10 @@
   },
   {
     "text": "कोई प्रकाशित स्रोत उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई प्रमाणपत्र नहीं।",
     "valid": true
   },
   {
@@ -38093,6 +38377,10 @@
   },
   {
     "text": "कोई हानिकारक कोड नहीं मिला",
+    "valid": true
+  },
+  {
+    "text": "कोई हालिया माप नहीं।",
     "valid": true
   },
   {
@@ -38368,6 +38656,10 @@
     "valid": true
   },
   {
+    "text": "क्यों",
+    "valid": true
+  },
+  {
     "text": "क्यों:",
     "valid": true
   },
@@ -38597,6 +38889,10 @@
   },
   {
     "text": "खंड {number}",
+    "valid": true
+  },
+  {
+    "text": "खराब",
     "valid": true
   },
   {
@@ -40976,6 +41272,18 @@
     "valid": true
   },
   {
+    "text": "ताज़ा माप",
+    "valid": true
+  },
+  {
+    "text": "तापमान सेटिंग बदलें",
+    "valid": true
+  },
+  {
+    "text": "तापमान: {value} °C",
+    "valid": true
+  },
+  {
     "text": "तारीख",
     "valid": true
   },
@@ -41104,7 +41412,23 @@
     "valid": true
   },
   {
+    "text": "दरवाज़ा रीडर",
+    "valid": true
+  },
+  {
+    "text": "दरवाज़ा रीडर, सेंसर और मीटर",
+    "valid": true
+  },
+  {
     "text": "दरवाज़े या टर्नस्टाइल कार्ड टैप दर्ज करें। ऑफ़लाइन होने पर इस डिवाइस पर सहेजा जाता है।",
+    "valid": true
+  },
+  {
+    "text": "दरवाज़ों का कोई रिकॉर्ड नहीं।",
+    "valid": true
+  },
+  {
+    "text": "दरवाज़ों के रिकॉर्ड",
     "valid": true
   },
   {
@@ -41812,6 +42136,10 @@
     "valid": true
   },
   {
+    "text": "नमी: {value}%",
+    "valid": true
+  },
+  {
     "text": "नमूना फ़ील्ड",
     "valid": true
   },
@@ -41889,6 +42217,10 @@
   },
   {
     "text": "नहीं",
+    "valid": true
+  },
+  {
+    "text": "नहीं अपनाया गया",
     "valid": true
   },
   {
@@ -44672,11 +45004,19 @@
     "valid": true
   },
   {
+    "text": "प्रमाणपत्र {time} तक मान्य",
+    "valid": true
+  },
+  {
     "text": "प्रमाणपत्र जारी",
     "valid": true
   },
   {
     "text": "प्रमाणपत्र देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र वापस लिया गया {time}",
     "valid": true
   },
   {
@@ -45537,6 +45877,10 @@
   },
   {
     "text": "फ़िंगरप्रिंट (SHA-256):",
+    "valid": true
+  },
+  {
+    "text": "फ़िंगरप्रिंट या चेहरा, जाँच केवल रीडर पर",
     "valid": true
   },
   {
@@ -47012,6 +47356,10 @@
     "valid": true
   },
   {
+    "text": "मना किया गया",
+    "valid": true
+  },
+  {
     "text": "मरम्मत में",
     "valid": true
   },
@@ -47597,6 +47945,14 @@
   },
   {
     "text": "मीटर",
+    "valid": true
+  },
+  {
+    "text": "मीटर रीडिंग: {value} kWh",
+    "valid": true
+  },
+  {
+    "text": "मीटर रीडिंग: {value} लीटर",
     "valid": true
   },
   {
@@ -48520,11 +48876,19 @@
     "valid": true
   },
   {
+    "text": "यह सूची नहीं बताती कि कौन गुज़रा, और इसमें किसी व्यक्ति को खोजा नहीं जा सकता।",
+    "valid": true
+  },
+  {
     "text": "यह स्लॉट किसी मौजूदा समय-सारणी स्लॉट से टकराता है।",
     "valid": true
   },
   {
     "text": "यह हस्तक्षेप बंद है।",
+    "valid": true
+  },
+  {
+    "text": "यहाँ अनुमति नहीं है।",
     "valid": true
   },
   {
@@ -49392,6 +49756,14 @@
     "valid": true
   },
   {
+    "text": "लगभग {value} kWh की बचत हो सकती है",
+    "valid": true
+  },
+  {
+    "text": "लगाया गया {time}",
+    "valid": true
+  },
+  {
     "text": "लड़कियाँ",
     "valid": true
   },
@@ -49637,6 +50009,10 @@
   },
   {
     "text": "लोगो URL",
+    "valid": true
+  },
+  {
+    "text": "लोगों की गिनती का उपकरण",
     "valid": true
   },
   {
@@ -49972,6 +50348,14 @@
     "valid": true
   },
   {
+    "text": "वाहन, अंदर जाते हुए",
+    "valid": true
+  },
+  {
+    "text": "वाहन, बाहर जाते हुए",
+    "valid": true
+  },
+  {
     "text": "विंडो पर वापस जाएँ",
     "valid": true
   },
@@ -50121,6 +50505,14 @@
   },
   {
     "text": "विद्यार्थी सीमा",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी, अंदर जाते हुए",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी, बाहर जाते हुए",
     "valid": true
   },
   {
@@ -52640,6 +53032,10 @@
     "valid": true
   },
   {
+    "text": "समय बदलें",
+    "valid": true
+  },
+  {
     "text": "समय समाप्त",
     "valid": true
   },
@@ -53856,6 +54252,10 @@
     "valid": true
   },
   {
+    "text": "सुझाया गया {time}",
+    "valid": true
+  },
+  {
     "text": "सुझाव",
     "valid": true
   },
@@ -54641,6 +55041,10 @@
   },
   {
     "text": "स्प्रेडशीट फ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "स्मार्ट कैंपस",
     "valid": true
   },
   {
@@ -55568,6 +55972,10 @@
     "valid": true
   },
   {
+    "text": "அட்டை அடையாளம் காணப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "அட்டை எண்ணின் கடைசி 4 இலக்கங்கள்",
     "valid": true
   },
@@ -55593,6 +56001,10 @@
   },
   {
     "text": "அட்டை மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அட்டை முடக்கப்பட்டுள்ளது.",
     "valid": true
   },
   {
@@ -55997,6 +56409,10 @@
   },
   {
     "text": "அனுமதிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அனுமதித்த நேரத்திற்கு வெளியே.",
     "valid": true
   },
   {
@@ -56604,6 +57020,10 @@
     "valid": true
   },
   {
+    "text": "அறை உணரி",
+    "valid": true
+  },
+  {
     "text": "அறை எண்",
     "valid": true
   },
@@ -56669,6 +57089,10 @@
   },
   {
     "text": "அறையின் பெயர் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அறையில் உள்ளவர்கள்: {value}",
     "valid": true
   },
   {
@@ -57025,6 +57449,10 @@
   },
   {
     "text": "ஆசிரியர்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆட்களை எண்ணும் கருவி",
     "valid": true
   },
   {
@@ -57472,7 +57900,19 @@
     "valid": true
   },
   {
+    "text": "ஆற்றலைச் சேமிக்கும் வழிகளை AI பரிந்துரைக்கிறது. ஒருவரே முடிவெடுப்பார்; எதுவும் தானாக மாறாது.",
+    "valid": true
+  },
+  {
     "text": "ஆற்றல் பரிந்துரைகளில் முடிவெடுக்க",
+    "valid": true
+  },
+  {
+    "text": "ஆற்றல் யோசனைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஆற்றல் யோசனைகள் இல்லை.",
     "valid": true
   },
   {
@@ -57569,6 +58009,10 @@
   },
   {
     "text": "இங்குள்ள பணியாளர்களுக்கு மட்டுமே அனுப்பப்படும். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடியது மட்டுமே கிடைக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "இங்கே அனுமதி இல்லை.",
     "valid": true
   },
   {
@@ -59676,6 +60120,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் நிறுவவில்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் நீட்சிகள் இல்லை.",
     "valid": true
   },
@@ -60336,6 +60784,10 @@
     "valid": true
   },
   {
+    "text": "ஈரப்பதம்: {value}%",
+    "valid": true
+  },
+  {
     "text": "ஈரம்",
     "valid": true
   },
@@ -60724,6 +61176,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் வளாகத்தின் சாதனங்கள், அவற்றின் அளவீடுகள், கதவுப் பதிவுகளைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் விசாரணை {institution} நிறுவனத்திற்கு அனுப்பப்பட்டுள்ளது. நீங்கள் வழங்கிய விவரங்களின் மூலம் சேர்க்கைக் குழு உங்களைத் தொடர்புகொள்ளும்.",
     "valid": true
   },
@@ -61013,6 +61469,10 @@
   },
   {
     "text": "உபகரணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "உபகரணத்தைச் சரிபார்த்தல்",
     "valid": true
   },
   {
@@ -62029,6 +62489,10 @@
   },
   {
     "text": "ஏதோ தவறு நடந்தது",
+    "valid": true
+  },
+  {
+    "text": "ஏன்",
     "valid": true
   },
   {
@@ -63524,6 +63988,22 @@
     "valid": true
   },
   {
+    "text": "கதவு ரீடர்",
+    "valid": true
+  },
+  {
+    "text": "கதவு ரீடர்கள், உணரிகள், மீட்டர்கள்",
+    "valid": true
+  },
+  {
+    "text": "கதவுப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "கதவுப் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கருத்தாய்வுகளுக்குத் திரும்பு",
     "valid": true
   },
@@ -64277,6 +64757,10 @@
   },
   {
     "text": "கார்",
+    "valid": true
+  },
+  {
+    "text": "கார்பன் டை ஆக்சைடு: {value} ppm",
     "valid": true
   },
   {
@@ -65356,6 +65840,10 @@
     "valid": true
   },
   {
+    "text": "கைரேகை அல்லது முகம், ரீடரில் மட்டும் சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கைவிடப்பட்டது",
     "valid": true
   },
@@ -65876,6 +66364,14 @@
     "valid": true
   },
   {
+    "text": "சமீபத்திய அளவீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "சமீபத்திய அளவீடுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "சமீபத்திய இல்லப் புள்ளிகள்",
     "valid": true
   },
@@ -66232,6 +66728,10 @@
     "valid": true
   },
   {
+    "text": "சாதனங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "சாதனத்தை வை",
     "valid": true
   },
@@ -66281,6 +66781,18 @@
   },
   {
     "text": "சான்றிதழ் அல்லது பதக்கத்தில் அச்சிடப்பட்ட குறியீட்டை உள்ளிடுங்கள். பதிலில் சான்று, நிறுவனம், தேதிகள் மட்டுமே தெரியும் — அதை வைத்திருப்பவர் ஒருபோதும் தெரியமாட்டார்.",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் செல்லுபடியாகும் காலம் {time} வரை",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் திரும்பப் பெற்றது {time}",
     "valid": true
   },
   {
@@ -66513,6 +67025,10 @@
   },
   {
     "text": "சுகாதாரப் புலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "சுமார் {value} kWh சேமிக்கலாம்",
     "valid": true
   },
   {
@@ -68840,6 +69356,10 @@
     "valid": true
   },
   {
+    "text": "திறன்மிகு வளாகம்",
+    "valid": true
+  },
+  {
     "text": "திறப்பு {opens} · முடிவு {closes}",
     "valid": true
   },
@@ -70904,6 +71424,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவியது {time}",
+    "valid": true
+  },
+  {
     "text": "நிறுவியது: {time}",
     "valid": true
   },
@@ -71449,6 +71973,10 @@
   },
   {
     "text": "நேரத்திற்கு அப்பாற்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நேரத்தை மாற்றுதல்",
     "valid": true
   },
   {
@@ -72356,6 +72884,14 @@
     "valid": true
   },
   {
+    "text": "பணியாளர், உள்ளே செல்லும்போது",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர், வெளியே செல்லும்போது",
+    "valid": true
+  },
+  {
     "text": "பணியாளர்களுக்கு",
     "valid": true
   },
@@ -73096,6 +73632,10 @@
     "valid": true
   },
   {
+    "text": "பயன்பாட்டிலிருந்து நீக்கியது {time}",
+    "valid": true
+  },
+  {
     "text": "பயன்பாட்டில்",
     "valid": true
   },
@@ -73400,6 +73940,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைத்தது {time}",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரையை ஏற்கவும்",
     "valid": true
   },
@@ -73497,6 +74041,10 @@
   },
   {
     "text": "பள்ளி நிலை",
+    "valid": true
+  },
+  {
+    "text": "பழுது",
     "valid": true
   },
   {
@@ -73977,6 +74525,14 @@
   },
   {
     "text": "பார்வையாளர் வெளியேறினார்",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர், உள்ளே செல்லும்போது",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர், வெளியே செல்லும்போது",
     "valid": true
   },
   {
@@ -75608,6 +76164,14 @@
     "valid": true
   },
   {
+    "text": "மாணவர், உள்ளே செல்லும்போது",
+    "valid": true
+  },
+  {
+    "text": "மாணவர், வெளியே செல்லும்போது",
+    "valid": true
+  },
+  {
     "text": "மாணவர்கள்",
     "valid": true
   },
@@ -75989,6 +76553,14 @@
   },
   {
     "text": "மீட்டர்",
+    "valid": true
+  },
+  {
+    "text": "மீட்டர் அளவு: {value} kWh",
+    "valid": true
+  },
+  {
+    "text": "மீட்டர் அளவு: {value} லிட்டர்",
     "valid": true
   },
   {
@@ -77228,6 +77800,10 @@
     "valid": true
   },
   {
+    "text": "யார் கடந்தார் என்பதை இந்தப் பட்டியல் காட்டாது; இதில் ஒருவரைத் தேடவும் முடியாது.",
+    "valid": true
+  },
+  {
     "text": "யார் ரத்துசெய்கிறார்?",
     "valid": true
   },
@@ -78220,6 +78796,10 @@
     "valid": true
   },
   {
+    "text": "வளாகச் சேவையகம் இன்னும் அனுப்பவில்லை.",
+    "valid": true
+  },
+  {
     "text": "வளாகத்திற்கு வெளியே",
     "valid": true
   },
@@ -78713,6 +79293,14 @@
   },
   {
     "text": "வாகனம் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாகனம், உள்ளே செல்லும்போது",
+    "valid": true
+  },
+  {
+    "text": "வாகனம், வெளியே செல்லும்போது",
     "valid": true
   },
   {
@@ -79801,6 +80389,14 @@
   },
   {
     "text": "வெங்காயம், பூண்டு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வெப்பநிலை அமைப்பை மாற்றுதல்",
+    "valid": true
+  },
+  {
+    "text": "வெப்பநிலை: {value} °C",
     "valid": true
   },
   {
