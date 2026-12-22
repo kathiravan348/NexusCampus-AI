@@ -700,6 +700,10 @@
     "valid": true
   },
   {
+    "text": "A guardian has blocked canteen purchases on this wallet",
+    "valid": true
+  },
+  {
     "text": "A guardian has blocked store purchases on this wallet",
     "valid": true
   },
@@ -14840,6 +14844,10 @@
     "valid": true
   },
   {
+    "text": "No pre-order",
+    "valid": true
+  },
+  {
     "text": "No preference",
     "valid": true
   },
@@ -15357,6 +15365,10 @@
   },
   {
     "text": "Not possible — already paid, nothing to pay or not enough in the wallet",
+    "valid": true
+  },
+  {
+    "text": "Not possible — the pre-order was already collected or cancelled, or the wallet balance is too low",
     "valid": true
   },
   {
@@ -17277,6 +17289,10 @@
   },
   {
     "text": "Pre-order placed",
+    "valid": true
+  },
+  {
+    "text": "Pre-order to collect",
     "valid": true
   },
   {
@@ -33160,6 +33176,10 @@
     "valid": true
   },
   {
+    "text": "एक अभिभावक ने इस वॉलेट पर कैंटीन की खरीदारी रोक दी है",
+    "valid": true
+  },
+  {
     "text": "एक अभिभावक ने इस वॉलेट पर स्टोर की खरीदारी रोक दी है",
     "valid": true
   },
@@ -35485,6 +35505,10 @@
   },
   {
     "text": "कोई प्राथमिकता नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई प्री-ऑर्डर नहीं",
     "valid": true
   },
   {
@@ -46636,6 +46660,10 @@
     "valid": true
   },
   {
+    "text": "लेने के लिए प्री-ऑर्डर",
+    "valid": true
+  },
+  {
     "text": "लेने वाला व्यक्ति",
     "valid": true
   },
@@ -48745,6 +48773,10 @@
   },
   {
     "text": "संभव नहीं — पहले ही भुगतान हो चुका है, कुछ देय नहीं है या वॉलेट में पर्याप्त राशि नहीं है",
+    "valid": true
+  },
+  {
+    "text": "संभव नहीं — प्री-ऑर्डर पहले ही लिया या रद्द किया जा चुका है, या वॉलेट में पैसे कम हैं",
     "valid": true
   },
   {
@@ -55181,6 +55213,10 @@
   },
   {
     "text": "இந்த வார்ப்புரு செயலில் இல்லை அல்லது இந்தச் சான்று இந்த மாணவருடையது அல்ல.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வாலட்டில் உணவகக் கொள்முதலை ஒரு பாதுகாவலர் தடுத்துள்ளார்",
     "valid": true
   },
   {
@@ -62333,6 +62369,10 @@
   },
   {
     "text": "சாத்தியமில்லை — ஏற்கனவே செலுத்தப்பட்டது, செலுத்த எதுவும் இல்லை அல்லது பணப்பையில் போதுமான இருப்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "சாத்தியமில்லை — முன்பதிவு ஏற்கனவே பெறப்பட்டது அல்லது ரத்து செய்யப்பட்டது, அல்லது வாலட்டில் போதிய இருப்பு இல்லை",
     "valid": true
   },
   {
@@ -70168,6 +70208,10 @@
     "valid": true
   },
   {
+    "text": "பெற வேண்டிய முன்பதிவு",
+    "valid": true
+  },
+  {
     "text": "பெறப்பட்டது",
     "valid": true
   },
@@ -72317,6 +72361,10 @@
   },
   {
     "text": "முன்பதிவில்",
+    "valid": true
+  },
+  {
+    "text": "முன்பதிவு இல்லை",
     "valid": true
   },
   {

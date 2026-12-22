@@ -24607,6 +24607,30 @@
     "message": "Override and save sale",
     "description": "Submit button label on the till sale form when submitting with a staff allergy override reason."
   },
+  "m54.sale.record.preOrder": {
+    "message": "Pre-order to collect",
+    "description": "Label of the pre-order picker in the canteen till sale dialog."
+  },
+  "m54.sale.record.preOrderNone": {
+    "message": "No pre-order",
+    "description": "First option of the pre-order picker in the canteen till sale dialog: the sale collects no pre-order."
+  },
+  "m54.sale.record.preOrderConflict": {
+    "message": "Not possible — the pre-order was already collected or cancelled, or the wallet balance is too low",
+    "description": "Error shown in the canteen till sale dialog when a sale with a chosen pre-order is refused."
+  },
+  "m54.limit.blocked": {
+    "message": "A guardian has blocked canteen purchases on this wallet",
+    "description": "Error shown in the canteen till sale dialog when a wallet sale is refused because a guardian blocked canteen purchases on the wallet."
+  },
+  "m54.limit.daily": {
+    "message": "This purchase is over today's spending limit",
+    "description": "Error shown in the canteen till sale dialog when a wallet sale is refused because it would exceed today's spending limit."
+  },
+  "m54.limit.weekly": {
+    "message": "This purchase is over this week's spending limit",
+    "description": "Error shown in the canteen till sale dialog when a wallet sale is refused because it would exceed this week's spending limit."
+  },
   "m54.sale.recorded": {
     "message": "Sale recorded",
     "description": "Privacy-safe status notice shown when a till sale is recorded online."

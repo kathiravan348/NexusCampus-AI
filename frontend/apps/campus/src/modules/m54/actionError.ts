@@ -36,6 +36,38 @@ export function m54ErrorKey(
   return "m54.action.failed";
 }
 
+const SPENDING_LIMIT_KEYS = {
+  blocked: "m54.limit.blocked",
+  daily: "m54.limit.daily",
+  weekly: "m54.limit.weekly",
+} as const satisfies Record<"blocked" | "daily" | "weekly", MessageKey>;
+
+export type SpendingLimitReason = keyof typeof SPENDING_LIMIT_KEYS;
+
+/** Returns the spending-limit refusal code on a 409 `spending_limit` detail, or `null` otherwise. */
+export function spendingLimitReason(error: unknown): SpendingLimitReason | null {
+  if (!(error instanceof ApiRequestError) || error.status !== 409) return null;
+  for (const { path, message } of error.error.details ?? []) {
+    if (path !== "spending_limit") continue;
+    if (message === "blocked" || message === "daily" || message === "weekly") return message;
+  }
+  return null;
+}
+
+/** Maps a spending-limit refusal code to its fixed message key. */
+export function spendingLimitKey(reason: SpendingLimitReason): MessageKey {
+  return SPENDING_LIMIT_KEYS[reason];
+}
+
+/** Error text of a till sale: the limit that stopped it, then the pre-order, then the generic text. */
+export function saleErrorKey(error: unknown, withPreOrder: boolean): MessageKey {
+  const reason = spendingLimitReason(error);
+  if (reason) return spendingLimitKey(reason);
+  if (withPreOrder && error instanceof ApiRequestError && error.status === 409)
+    return "m54.sale.record.preOrderConflict";
+  return m54ErrorKey(error, { allowOffline: true });
+}
+
 /** Extracts 422 field paths from an `ApiRequestError` without echoing server message text. */
 export function serverFieldPaths(error: unknown): ReadonlySet<string> {
   if (!(error instanceof ApiRequestError) || error.status !== 422) return new Set();
