@@ -7,7 +7,7 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useTripPayments, useTrips } from "@nexus/services";
+import { useTripPayments, useTripRefunds, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -17,6 +17,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
 import { PayTripDialog, WaivePaymentDialog } from "./PaymentDialogs";
+import { RefundTripDialog } from "./RefundTripDialog";
 import { card } from "./TripsTab";
 
 const METHOD_TONE: Readonly<Record<TripPaymentMethod, "info" | "brand" | "neutral">> = {
@@ -36,10 +37,17 @@ export function PaymentsTab() {
   const canConsent = useM66Permission("m66.consent.give");
   const canManage = useM66Permission("m66.trips.manage");
   const [tripId, setTripId] = useState("");
-  const [notice, setNotice] = useState<MessageKey | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const onNotice = (key: MessageKey) => setNotice(t(key));
 
   const trips = useTrips();
   const payments = useTripPayments(tripId === "" ? {} : { tripId });
+  const refunds = useTripRefunds(tripId === "" ? {} : { tripId });
+  const refundedPaymentIds = useMemo(
+    () => new Set((refunds.data?.items ?? []).map((row) => row.tripPaymentId)),
+    [refunds.data],
+  );
+  const selectedTrip = trips.data?.items.find((trip) => trip.id === tripId);
 
   const tripTitles = useMemo(
     () => new Map((trips.data?.items ?? []).map((trip) => [trip.id, trip.title])),
@@ -60,8 +68,17 @@ export function PaymentsTab() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-section-title font-semibold">{t("m66.tab.payments")}</h2>
         <div className="flex flex-wrap items-center gap-2">
-          <PayTripDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
-          <WaivePaymentDialog trips={trips.data?.items ?? []} onNotice={setNotice} />
+          <PayTripDialog trips={trips.data?.items ?? []} onNotice={onNotice} />
+          <WaivePaymentDialog trips={trips.data?.items ?? []} onNotice={onNotice} />
+          {selectedTrip && payments.data && refunds.data && (
+            <RefundTripDialog
+              key={selectedTrip.id}
+              trip={selectedTrip}
+              payments={payments.data.items}
+              refundedPaymentIds={refundedPaymentIds}
+              onRefunded={(count) => setNotice(t("m66.refund.saved", { count }))}
+            />
+          )}
           {(canConsent || canManage) && !online && (
             <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
           )}
@@ -69,7 +86,7 @@ export function PaymentsTab() {
       </div>
       {notice && (
         <p role="status" aria-live="polite" className="text-body-sm text-success-text">
-          {t(notice)}
+          {notice}
         </p>
       )}
       <div className="max-w-xs">
@@ -90,6 +107,7 @@ export function PaymentsTab() {
             <PaymentRow
               key={payment.id}
               payment={payment}
+              refunded={refundedPaymentIds.has(payment.id)}
               tripTitle={tripTitles.get(payment.tripId) ?? t("m66.trip.unknown")}
             />
           ))}
@@ -101,9 +119,11 @@ export function PaymentsTab() {
 
 function PaymentRow({
   payment,
+  refunded,
   tripTitle,
 }: {
   readonly payment: TripPayment;
+  readonly refunded: boolean;
   readonly tripTitle: string;
 }) {
   const t = useText();
@@ -119,6 +139,7 @@ function PaymentRow({
           <Badge tone={METHOD_TONE[payment.method]}>
             {t(`m66.payment.method.${camel(payment.method)}`)}
           </Badge>
+          {refunded && <Badge tone="success">{t("m66.refund.badge")}</Badge>}
         </div>
         <span className="font-semibold text-text-primary">
           {formatMoney(payment.amount, payment.currency, safeLocale)}

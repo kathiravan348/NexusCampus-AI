@@ -30811,6 +30811,38 @@
     "message": "Payment waived",
     "description": "Live status notice after a trip manager waives a payment."
   },
+  "m66.refund.open": {
+    "message": "Refund wallet payments",
+    "description": "Button and title of the dialog that refunds the wallet payments of a cancelled trip."
+  },
+  "m66.refund.description": {
+    "message": "{count, plural, one {# wallet payment will be refunded in full} other {# wallet payments will be refunded in full}}",
+    "description": "How many wallet payments the trip refund dialog will refund."
+  },
+  "m66.refund.total": {
+    "message": "Total: {amount}",
+    "description": "Total to refund in one currency, in the trip refund dialog."
+  },
+  "m66.refund.onlineNote": {
+    "message": "{count, plural, one {# online payment must be refunded with the payment provider} other {# online payments must be refunded with the payment provider}}",
+    "description": "Note in the trip refund dialog about payments made online."
+  },
+  "m66.refund.submit": {
+    "message": "Refund",
+    "description": "Submit button of the trip refund dialog."
+  },
+  "m66.refund.saved": {
+    "message": "{count, plural, one {# payment refunded} other {# payments refunded}}",
+    "description": "Notice after trip payments were refunded."
+  },
+  "m66.refund.conflict": {
+    "message": "Only a cancelled trip can be refunded — refresh and try again",
+    "description": "Error when the server refuses to refund a trip."
+  },
+  "m66.refund.badge": {
+    "message": "Refunded",
+    "description": "Badge on a trip payment that was refunded."
+  },
   "m66.payment.conflict": {
     "message": "Not possible — already paid, nothing to pay or not enough in the wallet",
     "description": "409 conflict message for trip payment (never echoes amounts)."
