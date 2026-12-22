@@ -62,7 +62,7 @@
 | NEX-769 | Mobile app actions (M77): edit profiles and store pages, ask for builds, send releases, rotate keys (D255) — **SP** | C | draft | — | 679 |
 | NEX-680 | Screens (M79): Edge node console, read only (D256) — **SP** | C | done | Claude | 672 |
 | NEX-770 | Edge node actions (M79): add and retire servers, decide joining requests with a second person, settle conflicts (D256) — **SP** | C | draft | — | 680 |
-| NEX-681 | Screens (M80): devices, readings, door events, energy ideas, read only (D257) — **SP** | C | ready-for-review | Claude | 761 |
+| NEX-681 | Screens (M80): devices, readings, door events, energy ideas, read only (D257) — **SP** | C | done | Claude | 761 |
 | NEX-771 | Smart campus actions (M80): add and retire devices, withdraw certificates, decide energy ideas (D257) — **SP** | C | draft | — | 681 |
 | NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 762 |
 | NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682, 763–771 |
