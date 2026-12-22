@@ -54,7 +54,7 @@
 | NEX-765 | Trust centre upkeep (M82): status, incidents and certificates edited by platform staff in the control app; report downloads; take `m82.status.manage` from tenant roles (D250) — **SP** | C | draft | — | 675 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks, read only (D252) — **SP** | C | done | Claude | 671 |
 | NEX-766 | Integrations actions (M75): API clients and webhooks with a one-time secret, connections, mapping decisions (D252) — **SP** | C | draft | — | 676 |
-| NEX-677 | Screens (M76): marketplace, installs and reviews, read only (D253) — **SP** | C | ready-for-review | Claude | 758 |
+| NEX-677 | Screens (M76): marketplace, installs and reviews, read only (D253) — **SP** | C | done | Claude | 758 |
 | NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | draft | — | 677 |
 | NEX-678 | Screens (M78): website builder | C | draft | — | 759 |
 | NEX-679 | Screens (M77): white-label app profiles and builds | C | draft | — | 760 |
