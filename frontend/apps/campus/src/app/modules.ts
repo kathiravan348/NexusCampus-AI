@@ -76,6 +76,7 @@ import {
   Plug,
   Puzzle,
   PanelsTopLeft,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -945,6 +946,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m76.extensions.install", "m76.extensions.approve"],
     offlineLevel: "L0",
     load: () => import("../modules/m76/MarketplacePage"),
+  },
+  {
+    moduleId: "M77",
+    path: "mobile-apps",
+    navKey: "m77.nav.title",
+    summaryKey: "m77.nav.summary",
+    icon: Smartphone,
+    permission: "m77.apps.read",
+    alsoPermissions: ["m77.apps.manage", "m77.releases.submit"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m77/MobileAppsPage"),
   },
   {
     moduleId: "M78",

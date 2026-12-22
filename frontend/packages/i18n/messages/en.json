@@ -36075,6 +36075,194 @@
     "message": "Submit app releases",
     "description": "Permission description: Submit app releases."
   },
+  "m77.nav.title": {
+    "message": "Mobile apps",
+    "description": "Menu entry and page title of the institution's own mobile apps."
+  },
+  "m77.nav.summary": {
+    "message": "Your own app, its builds and store pages",
+    "description": "Home tile text of the mobile apps."
+  },
+  "m77.page.intro": {
+    "message": "See your institution's own app, how its builds went and what is in the stores.",
+    "description": "Introduction of the mobile apps."
+  },
+  "m77.tab.apps": {
+    "message": "Apps",
+    "description": "Tab and heading for the apps and their builds."
+  },
+  "m77.tab.listings": {
+    "message": "Store pages",
+    "description": "Tab and heading for the texts in the app stores."
+  },
+  "m77.tab.keys": {
+    "message": "Signing keys",
+    "description": "Tab and heading for the keys that sign the apps."
+  },
+  "m77.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m77.platform.ios": {
+    "message": "iPhone and iPad",
+    "description": "Kind of device an app is for."
+  },
+  "m77.platform.android": {
+    "message": "Android",
+    "description": "Kind of device an app is for: a product name."
+  },
+  "m77.app.empty": {
+    "message": "No app yet.",
+    "description": "Empty state of the apps."
+  },
+  "m77.app.languages": {
+    "message": "Languages: {languages}",
+    "description": "Languages of the app."
+  },
+  "m77.app.id": {
+    "message": "App ID:",
+    "description": "Label before the technical id of the app in the stores."
+  },
+  "m77.appStatus.draft": {
+    "message": "Being set up",
+    "description": "State of an app."
+  },
+  "m77.appStatus.active": {
+    "message": "In use",
+    "description": "State of an app."
+  },
+  "m77.appStatus.retired": {
+    "message": "No longer used",
+    "description": "State of an app."
+  },
+  "m77.build.title": {
+    "message": "Builds",
+    "description": "Heading above the builds of an app."
+  },
+  "m77.build.listOf": {
+    "message": "Builds of {name}",
+    "description": "Label of the list of builds of one app."
+  },
+  "m77.build.empty": {
+    "message": "No builds yet.",
+    "description": "Empty state of the builds of an app."
+  },
+  "m77.build.requested": {
+    "message": "Asked for {time}",
+    "description": "When a build was requested."
+  },
+  "m77.build.failure.signing": {
+    "message": "The app could not be signed.",
+    "description": "Reason why a build failed."
+  },
+  "m77.build.failure.other": {
+    "message": "The build did not work.",
+    "description": "General reason why a build failed."
+  },
+  "m77.buildStatus.queued": {
+    "message": "Waiting",
+    "description": "State of a build."
+  },
+  "m77.buildStatus.building": {
+    "message": "Being built",
+    "description": "State of a build."
+  },
+  "m77.buildStatus.succeeded": {
+    "message": "Built",
+    "description": "State of a build."
+  },
+  "m77.buildStatus.failed": {
+    "message": "Failed",
+    "description": "State of a build."
+  },
+  "m77.buildStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "State of a build."
+  },
+  "m77.track.internal": {
+    "message": "For our own testing",
+    "description": "Who gets a release: internal testers."
+  },
+  "m77.track.beta": {
+    "message": "For invited testers",
+    "description": "Who gets a release: beta testers."
+  },
+  "m77.track.production": {
+    "message": "For everyone",
+    "description": "Who gets a release: the public."
+  },
+  "m77.releaseStatus.ready": {
+    "message": "Ready to send",
+    "description": "State of a release. A person sends it to the store."
+  },
+  "m77.releaseStatus.submitted": {
+    "message": "Sent to the store",
+    "description": "State of a release."
+  },
+  "m77.releaseStatus.inReview": {
+    "message": "The store is checking it",
+    "description": "State of a release."
+  },
+  "m77.releaseStatus.released": {
+    "message": "Available",
+    "description": "State of a release: the people it is for can get it."
+  },
+  "m77.releaseStatus.rejected": {
+    "message": "Turned down by the store",
+    "description": "State of a release."
+  },
+  "m77.releaseStatus.withdrawn": {
+    "message": "Taken back",
+    "description": "State of a release."
+  },
+  "m77.listing.empty": {
+    "message": "No store pages yet.",
+    "description": "Empty state of the store pages."
+  },
+  "m77.listing.privacy": {
+    "message": "Privacy policy: {address}",
+    "description": "Web address of the privacy policy."
+  },
+  "m77.listing.support": {
+    "message": "Help: {address}",
+    "description": "Web address where people get help."
+  },
+  "m77.listing.shots": {
+    "message": "Pictures: {shots}. Changed {time}.",
+    "description": "Number of screenshots and when the store page was changed."
+  },
+  "m77.key.intro": {
+    "message": "A key proves that an app comes from you. The key itself is never shown.",
+    "description": "Introduction of the signing keys."
+  },
+  "m77.key.empty": {
+    "message": "No signing keys.",
+    "description": "Empty state of the signing keys."
+  },
+  "m77.key.fingerprint": {
+    "message": "Fingerprint (SHA-256):",
+    "description": "Label before the fingerprint of a key."
+  },
+  "m77.key.created": {
+    "message": "Made {time}",
+    "description": "When a key was made."
+  },
+  "m77.key.ended": {
+    "message": "Out of use since {time}",
+    "description": "When a key was replaced or revoked."
+  },
+  "m77.keyStatus.active": {
+    "message": "In use",
+    "description": "State of a signing key."
+  },
+  "m77.keyStatus.rotated": {
+    "message": "Replaced",
+    "description": "State of a signing key."
+  },
+  "m77.keyStatus.revoked": {
+    "message": "Revoked",
+    "description": "State of a signing key."
+  },
   "m78.permission.websiteRead": {
     "message": "View website",
     "description": "Permission description: View website."
