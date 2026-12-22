@@ -259303,6 +259303,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": true,
@@ -259318,6 +259319,7 @@
             "price": 13500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": true,
@@ -259333,6 +259335,7 @@
             "price": 8000,
             "currency": "INR",
             "stockItemId": "item-ls-brush",
+            "stockStoreId": null,
             "active": true
           },
           "valid": true,
@@ -259348,6 +259351,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true,
             "unexpectedField": 1
           },
@@ -259363,6 +259367,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259378,6 +259383,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259393,6 +259399,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259407,6 +259414,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259422,6 +259430,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259437,6 +259446,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259451,6 +259461,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259466,6 +259477,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259481,6 +259493,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259495,6 +259508,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259510,6 +259524,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259525,6 +259540,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259539,6 +259555,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259554,6 +259571,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259569,6 +259587,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259583,6 +259602,7 @@
             "sku": "POLO-S",
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259598,6 +259618,7 @@
             "price": null,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259613,6 +259634,7 @@
             "price": "12345",
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259627,6 +259649,7 @@
             "sku": "POLO-S",
             "price": 12500,
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259642,6 +259665,7 @@
             "price": 12500,
             "currency": null,
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259657,6 +259681,7 @@
             "price": 12500,
             "currency": 12345,
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259671,6 +259696,7 @@
             "sku": "POLO-S",
             "price": 12500,
             "currency": "INR",
+            "stockStoreId": null,
             "active": true
           },
           "valid": false,
@@ -259686,6 +259712,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": true
           },
           "valid": true,
@@ -259700,7 +259727,8 @@
             "sku": "POLO-S",
             "price": 12500,
             "currency": "INR",
-            "stockItemId": null
+            "stockItemId": null,
+            "active": true
           },
           "valid": false,
           "shapeValid": false
@@ -259715,6 +259743,38 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
+            "active": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "sv-ls-polo-small",
+            "tenantId": "ten-ls",
+            "productId": "sp-ls-polo",
+            "label": "Small",
+            "sku": "POLO-S",
+            "price": 12500,
+            "currency": "INR",
+            "stockItemId": null,
+            "stockStoreId": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "sv-ls-polo-small",
+            "tenantId": "ten-ls",
+            "productId": "sp-ls-polo",
+            "label": "Small",
+            "sku": "POLO-S",
+            "price": 12500,
+            "currency": "INR",
+            "stockItemId": null,
+            "stockStoreId": null,
             "active": null
           },
           "valid": false,
@@ -259730,6 +259790,7 @@
             "price": 12500,
             "currency": "INR",
             "stockItemId": null,
+            "stockStoreId": null,
             "active": "yes"
           },
           "valid": false,

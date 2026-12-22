@@ -52,6 +52,8 @@ class ShopVariant(Base):
         sa.UniqueConstraint("id", "tenant_id", name="uq_shop_variants_ref_tenant"),
         sa.ForeignKeyConstraint(["product_id", "tenant_id"], ["shop_products.id", "shop_products.tenant_id"]),
         sa.ForeignKeyConstraint(["stock_item_id", "tenant_id"], ["stock_items.id", "stock_items.tenant_id"]),
+        sa.ForeignKeyConstraint(["stock_store_id", "tenant_id"], ["inventory_stores.id", "inventory_stores.tenant_id"]),
+        sa.CheckConstraint("stock_store_id IS NULL OR stock_item_id IS NOT NULL", name="stock_store_requires_item"),
         sa.UniqueConstraint("tenant_id", "sku", name="uq_shop_variants_sku"),
         sa.CheckConstraint(_label("label", 40), name="rule_1"),
         sa.CheckConstraint("sku COLLATE \"C\" ~ '^[A-Z0-9][A-Z0-9-]{0,31}$'", name="rule_2"),
@@ -68,6 +70,7 @@ class ShopVariant(Base):
     price: Mapped[int] = mapped_column(sa.BigInteger())
     currency: Mapped[str] = mapped_column(sa.Text())
     stock_item_id: Mapped[str | None] = mapped_column(sa.String(128))
+    stock_store_id: Mapped[str | None] = mapped_column(sa.String(128))
     active: Mapped[bool] = mapped_column(sa.Boolean())
 
 

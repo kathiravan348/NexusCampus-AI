@@ -3,6 +3,7 @@ import {
   ShopProductInputSchema,
   ShopProductPatchSchema,
   ShopVariantInputSchema,
+  ShopVariantPatchSchema,
   ShopOrderInputSchema,
   ShopOrderStatusInputSchema,
   ShopSaleInputSchema,
@@ -99,6 +100,7 @@ const small: ShopVariant = {
   price: 180_000,
   currency: "INR",
   stockItemId: "si-1",
+  stockStoreId: "store-1",
   active: true,
 };
 const large: ShopVariant = {
@@ -115,6 +117,7 @@ const kit: ShopVariant = {
   label: "Robotics kit",
   sku: "KIT-ROBO",
   stockItemId: null,
+  stockStoreId: null,
 };
 
 const walletOrder: ShopOrder = {
@@ -260,4 +263,20 @@ describe("shop contracts reject unsafe records", () => {
   ])("rejects %s", (_label, schema, value) => {
     expect(schema.safeParse(value).success).toBe(false);
   });
+});
+
+it("requires the nullable store in variant responses and permits it on input", () => {
+  const { id, tenantId, productId, stockStoreId, ...body } = small;
+  expect(ShopVariantInputSchema.parse(body)).toEqual(body);
+  expect(ShopVariantInputSchema.parse({ ...body, stockStoreId })).toEqual({
+    ...body,
+    stockStoreId,
+  });
+  expect(ShopVariantInputSchema.safeParse({ ...body, stockStoreId: null }).success).toBe(true);
+  expect(ShopVariantSchema.safeParse({ id, tenantId, productId, ...body }).success).toBe(false);
+  expect(ShopVariantInputSchema.safeParse({ ...body, stockStoreId: 123 }).success).toBe(false);
+  expect(ShopVariantPatchSchema.parse({ stockStoreId })).toEqual({ stockStoreId });
+  expect(ShopVariantPatchSchema.parse({ stockStoreId: null })).toEqual({ stockStoreId: null });
+  expect(ShopVariantPatchSchema.safeParse({}).success).toBe(false);
+  expect(ShopVariantPatchSchema.safeParse({ stockItemId: "si-1" }).success).toBe(false);
 });

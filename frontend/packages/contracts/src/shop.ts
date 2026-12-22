@@ -66,6 +66,8 @@ export const ShopVariantSchema = z.strictObject({
   currency: CurrencyCodeSchema,
   /** M57 stock item; null for made-to-order. */
   stockItemId: IdSchema.nullable(),
+  /** M57 inventory store the shop sells from; needs a stock item. Null when not linked. */
+  stockStoreId: IdSchema.nullable(),
   active: z.boolean(),
 });
 export type ShopVariant = z.infer<typeof ShopVariantSchema>;
@@ -218,8 +220,17 @@ export const ShopVariantInputSchema = ShopVariantSchema.omit({
   id: true,
   tenantId: true,
   productId: true,
-});
+}).extend({ stockStoreId: IdSchema.nullable().optional() });
 export type ShopVariantInput = z.infer<typeof ShopVariantInputSchema>;
+export const ShopVariantPatchSchema = ShopVariantInputSchema.pick({
+  price: true,
+  active: true,
+  label: true,
+  stockStoreId: true,
+})
+  .partial()
+  .refine((value) => Object.keys(value).length > 0);
+export type ShopVariantPatch = z.infer<typeof ShopVariantPatchSchema>;
 export const ShopOrderInputSchema = z
   .strictObject({
     campusId: IdSchema,
