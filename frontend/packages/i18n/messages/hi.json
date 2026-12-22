@@ -7984,6 +7984,8 @@
   "m68.internship.dates": "{starts} – {ends}",
   "m68.internship.mentor": "मेंटर: {name}",
   "m68.internship.requiredHours": "आवश्यक घंटे: {hours}",
+  "m68.internship.hours": "स्वीकृत घंटे: {required} में से {approved}",
+  "m68.internship.hoursWaiting": "स्वीकृति की प्रतीक्षा में: {hours}",
   "m68.internship.credits": "क्रेडिट: {credits}",
   "m68.internship.stipendPerMonth": "{amount} / माह",
   "m68.internship.unpaid": "अवैतनिक",

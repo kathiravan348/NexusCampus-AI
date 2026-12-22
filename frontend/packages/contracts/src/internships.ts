@@ -65,6 +65,15 @@ export const InternshipSchema = z
   });
 export type Internship = z.infer<typeof InternshipSchema>;
 
+/** Logbook hours of one internship; draft and returned weeks are in neither sum. */
+export const InternshipHoursSchema = z.strictObject({
+  internshipId: IdSchema,
+  requiredHours: InternshipSchema.shape.requiredHours,
+  approvedHours: z.number().min(0).multipleOf(0.25),
+  submittedHours: z.number().min(0).multipleOf(0.25),
+});
+export type InternshipHours = z.infer<typeof InternshipHoursSchema>;
+
 export const LogbookEntryStatusSchema = z.enum(["draft", "submitted", "approved", "returned"]);
 export type LogbookEntryStatus = z.infer<typeof LogbookEntryStatusSchema>;
 

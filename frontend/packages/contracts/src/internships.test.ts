@@ -7,6 +7,7 @@ import {
   LogbookWeekInputSchema,
   LogbookReturnInputSchema,
   LogbookSummaryDecisionInputSchema,
+  InternshipHoursSchema,
   InternshipSchema,
   LogbookEntrySchema,
   LogbookSummarySchema,
@@ -214,4 +215,16 @@ it("validates strict write inputs", () => {
     decision: "edited",
     summary: "text",
   });
+});
+
+it("validates strict hour totals", () => {
+  const hours = {
+    internshipId: "in-1",
+    requiredHours: 200,
+    approvedHours: 120.5,
+    submittedHours: 0,
+  };
+  expect(InternshipHoursSchema.parse(hours)).toEqual(hours);
+  for (const change of [{ approvedHours: -1 }, { submittedHours: 0.3 }, { learnerName: "Name" }])
+    expect(InternshipHoursSchema.safeParse({ ...hours, ...change }).success).toBe(false);
 });

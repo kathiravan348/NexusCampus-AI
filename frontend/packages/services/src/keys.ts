@@ -795,6 +795,8 @@ export const queryKeys = {
   },
   m68: {
     internships: (s: KeyScope, filters: unknown) => scoped(s, "m68", "internships", filters),
+    internshipHours: (s: KeyScope, internshipId: string | null) =>
+      scoped(s, "m68", "internship-hours", internshipId),
     logbookEntries: (s: KeyScope, filters: unknown) => scoped(s, "m68", "logbook-entries", filters),
     employerReviews: (s: KeyScope, filters: unknown) =>
       scoped(s, "m68", "employer-reviews", filters),

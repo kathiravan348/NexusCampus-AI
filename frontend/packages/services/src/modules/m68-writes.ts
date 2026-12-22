@@ -17,11 +17,17 @@ import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useServices } from "../query";
 
+/** A saved or decided week changes the entries and the hour totals. */
+const logbookKeys = (scope: KeyScope): readonly QueryKey[] => [
+  queryKeys.m68.logbookEntries(scope, null).slice(0, -1),
+  queryKeys.m68.internshipHours(scope, null).slice(0, -1),
+];
+
 function useOnlineWrite<T, R>(
   method: "POST" | "PATCH",
   request: (vars: T) => { path: string; body?: unknown },
   schema: Parser<R>,
-  prefix: (scope: KeyScope) => QueryKey,
+  prefixes: (scope: KeyScope) => readonly QueryKey[],
 ) {
   const { client, scope } = useServices();
   const qc = useQueryClient();
@@ -35,7 +41,7 @@ function useOnlineWrite<T, R>(
       const result = await client.send(method, path, body, schema, {
         headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
       });
-      await qc.invalidateQueries({ queryKey: prefix(scope) });
+      await Promise.all(prefixes(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
       return result;
     },
   });
@@ -46,7 +52,7 @@ export function useAddInternship() {
     "POST",
     (body: InternshipInput) => ({ path: "/internships", body }),
     InternshipSchema,
-    (scope) => queryKeys.m68.internships(scope, null).slice(0, -1),
+    (scope) => [queryKeys.m68.internships(scope, null).slice(0, -1)],
   );
 }
 
@@ -58,7 +64,10 @@ export function useUpdateInternship() {
       body: input,
     }),
     InternshipSchema,
-    (scope) => queryKeys.m68.internships(scope, null).slice(0, -1),
+    (scope) => [
+      queryKeys.m68.internships(scope, null).slice(0, -1),
+      queryKeys.m68.internshipHours(scope, null).slice(0, -1),
+    ],
   );
 }
 
@@ -70,7 +79,7 @@ export function useApproveLogbookWeek() {
       body: {},
     }),
     LogbookEntrySchema,
-    (scope) => queryKeys.m68.logbookEntries(scope, null).slice(0, -1),
+    logbookKeys,
   );
 }
 
@@ -82,7 +91,7 @@ export function useReturnLogbookWeek() {
       body: input,
     }),
     LogbookEntrySchema,
-    (scope) => queryKeys.m68.logbookEntries(scope, null).slice(0, -1),
+    logbookKeys,
   );
 }
 
@@ -94,7 +103,7 @@ export function useAddEmployerReview() {
       body: input,
     }),
     EmployerReviewSchema,
-    (scope) => queryKeys.m68.employerReviews(scope, null).slice(0, -1),
+    (scope) => [queryKeys.m68.employerReviews(scope, null).slice(0, -1)],
   );
 }
 
@@ -106,7 +115,7 @@ export function useDecideLogbookSummary() {
       body: input,
     }),
     LogbookSummarySchema,
-    (scope) => queryKeys.m68.logbookSummaries(scope, null).slice(0, -1),
+    (scope) => [queryKeys.m68.logbookSummaries(scope, null).slice(0, -1)],
   );
 }
 
@@ -122,9 +131,7 @@ export function useSaveLogbookWeek() {
         headers: idempotencyHeaders(key),
       });
       if (scope)
-        await qc.invalidateQueries({
-          queryKey: queryKeys.m68.logbookEntries(scope, null).slice(0, -1),
-        });
+        await Promise.all(logbookKeys(scope).map((queryKey) => qc.invalidateQueries({ queryKey })));
       return result;
     },
   });

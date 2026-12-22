@@ -725,6 +725,18 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["ResumeReview", C.ResumeReviewSchema, RESUME_REVIEWS],
   ["JobMatch", C.JobMatchSchema, JOB_MATCHES],
   ["Internship", C.InternshipSchema, INTERNSHIPS],
+  [
+    "InternshipHours",
+    C.InternshipHoursSchema,
+    [
+      {
+        internshipId: "internship-sample",
+        requiredHours: 200,
+        approvedHours: 120.5,
+        submittedHours: 8,
+      },
+    ],
+  ],
   ["LogbookEntry", C.LogbookEntrySchema, LOGBOOK_ENTRIES],
   ["EmployerReview", C.EmployerReviewSchema, EMPLOYER_REVIEWS],
   ["LogbookSummary", C.LogbookSummarySchema, LOGBOOK_SUMMARIES],
