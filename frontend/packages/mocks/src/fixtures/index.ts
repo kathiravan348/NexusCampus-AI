@@ -226,3 +226,5 @@ export * from "./ids-stage7-website";
 export * from "./website";
 export * from "./ids-stage7-apps";
 export * from "./mobile-apps";
+export * from "./ids-stage7-edge";
+export * from "./edge-nodes";

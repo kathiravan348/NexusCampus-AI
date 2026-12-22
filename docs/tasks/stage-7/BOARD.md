@@ -33,7 +33,7 @@
 | NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | done | Codex | 668 |
 | NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) — **SP** | B | done | Claude | 747 |
 | NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | done | Claude | 748 |
-| NEX-669 | Fixtures (M79): Edge nodes, enrolments, health, sync conflicts — split from "Stage 7 fixtures (part 3)" (D236) — **SP** | B | planned | → Claude | 749 |
+| NEX-669 | Fixtures (M79): Edge nodes, enrolments, health, sync conflicts — split from "Stage 7 fixtures (part 3)" (D236) — **SP** | B | ready-for-review | Claude | 749 |
 | NEX-752 | Fixtures (M80): devices, identities, readings, access events, meters, suggestions — split (D236) — **SP** | B | planned | → Claude | 669 |
 | NEX-753 | Fixtures (M81): resource records, factors, carbon reports, report drafts — split (D236) — **SP** | B | planned | → Claude | 752 |
 | NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
