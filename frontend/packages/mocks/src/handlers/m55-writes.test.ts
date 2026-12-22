@@ -177,3 +177,39 @@ it("checks permissions and entitlement before invalid bodies", async () => {
   );
   expect((await write("/shop-products", product)).status).toBe(403);
 });
+
+it("links and unlinks stock stores with tenant, active and item checks", async () => {
+  const productResponse = await write("/shop-products", product);
+  const row = ShopProductSchema.parse(await productResponse.json());
+  const path = `/shop-products/${row.id}/variants`;
+  const item = mockDb.stockItems.find((value) => value.tenantId === tenantId)!;
+  const store = mockDb.inventoryStores.find(
+    (value) => value.tenantId === tenantId && value.active,
+  )!;
+  const other = mockDb.inventoryStores.find((value) => value.tenantId !== tenantId)!;
+  const linkedInput = { ...variant, stockItemId: item.id, stockStoreId: store.id };
+  const created = await write(path, linkedInput);
+  expect(created.status).toBe(201);
+  const linked = ShopVariantSchema.parse(await created.json());
+  expect(linked.stockStoreId).toBe(store.id);
+  const patchPath = `/shop-variants/${linked.id}`;
+  const patch = (stockStoreId: string | null, userId: string = USER.rvHelen) =>
+    write(patchPath, { stockStoreId }, userId, "PATCH");
+  expect((await patch(null)).status).toBe(200);
+  expect(mockDb.shopVariants.find((value) => value.id === linked.id)?.stockStoreId).toBeNull();
+  expect((await patch(store.id)).status).toBe(200);
+  expect(mockDb.auditEvents.at(-1)?.changes).toEqual([{ field: "stockStoreId", sensitive: false }]);
+  expect((await patch(null, USER.rvGrace)).status).toBe(403);
+  const foreign = await patch(other.id);
+  expect(foreign.status).toBe(422);
+  expect(await foreign.text()).toContain("stockStoreId");
+  store.active = false;
+  const inactive = await patch(store.id);
+  expect(inactive.status).toBe(422);
+  expect(await inactive.text()).toContain("stockStoreId");
+  store.active = true;
+  const noItem = await write(path, { ...variant, sku: "TEST-NO-ITEM", stockStoreId: store.id });
+  expect(noItem.status).toBe(422);
+  expect(await noItem.text()).toContain("stockStoreId");
+  expect(mockDb.shopVariants.find((value) => value.id === linked.id)?.stockStoreId).toBe(store.id);
+});

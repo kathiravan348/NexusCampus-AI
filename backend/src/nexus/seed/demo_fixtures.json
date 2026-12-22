@@ -49593,6 +49593,7 @@
         "price": 12500,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49604,6 +49605,7 @@
         "price": 13500,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49615,6 +49617,7 @@
         "price": 8000,
         "currency": "INR",
         "stockItemId": "item-ls-brush",
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49626,6 +49629,7 @@
         "price": 15000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49637,6 +49641,7 @@
         "price": 16000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": false
       },
       {
@@ -49648,6 +49653,7 @@
         "price": 1100,
         "currency": "GBP",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49659,6 +49665,7 @@
         "price": 1200,
         "currency": "GBP",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49670,6 +49677,7 @@
         "price": 550,
         "currency": "GBP",
         "stockItemId": "item-rv-paper",
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49681,6 +49689,7 @@
         "price": 2600,
         "currency": "GBP",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49692,6 +49701,7 @@
         "price": 850,
         "currency": "GBP",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": false
       },
       {
@@ -49703,6 +49713,7 @@
         "price": 1400,
         "currency": "USD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49714,6 +49725,7 @@
         "price": 2400,
         "currency": "USD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49725,6 +49737,7 @@
         "price": 400,
         "currency": "USD",
         "stockItemId": "item-nb-clay",
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49736,6 +49749,7 @@
         "price": 750,
         "currency": "USD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49747,6 +49761,7 @@
         "price": 750,
         "currency": "USD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": false
       },
       {
@@ -49758,6 +49773,7 @@
         "price": 18000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49769,6 +49785,7 @@
         "price": 22000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49780,6 +49797,7 @@
         "price": 14000,
         "currency": "INR",
         "stockItemId": "item-ax-pencil",
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49791,6 +49809,7 @@
         "price": 27000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49802,6 +49821,7 @@
         "price": 7000,
         "currency": "INR",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": false
       },
       {
@@ -49813,6 +49833,7 @@
         "price": 1800,
         "currency": "SGD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49824,6 +49845,7 @@
         "price": 2200,
         "currency": "SGD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49835,6 +49857,7 @@
         "price": 400,
         "currency": "SGD",
         "stockItemId": "item-hm-cable",
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49846,6 +49869,7 @@
         "price": 1100,
         "currency": "SGD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": true
       },
       {
@@ -49857,6 +49881,7 @@
         "price": 1250,
         "currency": "SGD",
         "stockItemId": null,
+        "stockStoreId": null,
         "active": false
       }
     ],

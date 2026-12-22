@@ -22,8 +22,8 @@ from nexus.modules.m55.schemas import (
     VariantPatch,
 )
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m57.models import StockItem
-from nexus.modules.m60.writes import _constraint_name
+from nexus.modules.m57.models import InventoryStore, StockItem
+from nexus.modules.m60.writes import _constraint_name, invalid_field
 
 
 async def product(writer: Writer, body: ProductIn | ProductPatch, row: ShopProduct | None = None) -> ProductOut:
@@ -50,6 +50,13 @@ async def variant(
 ) -> VariantOut:
     auth = writer.auth
     data = body.model_dump(exclude_unset=True)
+    if body.stock_store_id is not None:
+        stock_item_id = row.stock_item_id if row is not None else None
+        if isinstance(body, VariantIn):
+            stock_item_id = body.stock_item_id
+        store = await auth.ctx.db.get(InventoryStore, body.stock_store_id)
+        if stock_item_id is None or store is None or not store.active or store.tenant_id != auth.ctx.tenant.tenant_id:
+            raise invalid_field("stockStoreId")
     if row is None:
         row = ShopVariant(
             id=f"shop-variant-{uuid4()}", tenant_id=auth.ctx.tenant.tenant_id, product_id=product_id, **data

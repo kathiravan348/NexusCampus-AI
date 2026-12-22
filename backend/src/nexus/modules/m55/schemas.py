@@ -66,10 +66,12 @@ class VariantIn(WriteInput):
     price: Price
     currency: Currency
     stock_item_id: RecordId | None
+    stock_store_id: RecordId | None = None
     active: bool
 
 
 class VariantPatch(WriteInput):
+    stock_store_id: RecordId | None = None
     label: Label | None = None
     price: Price | None = None
     active: bool | None = None
@@ -78,7 +80,7 @@ class VariantPatch(WriteInput):
     def rules(self) -> Self:
         if not self.model_fields_set:
             raise invalid_field("body")
-        for name in self.model_fields_set:
+        for name in self.model_fields_set - {"stock_store_id"}:
             if getattr(self, name) is None:
                 raise invalid_field(name)
         return self
@@ -179,6 +181,7 @@ class VariantOut(RowOut):
     price: int
     currency: str
     stock_item_id: str | None
+    stock_store_id: str | None
     active: bool
 
 
