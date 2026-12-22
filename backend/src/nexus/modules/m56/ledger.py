@@ -2,16 +2,66 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
+from sqlalchemy import Date, cast, func, select
+
+from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.modules.m01.models import Institution
 from nexus.modules.m47.service import conflict
 from nexus.modules.m56 import service
-from nexus.modules.m56.models import Wallet, WalletEntry
+from nexus.modules.m56.models import SpendingLimit, Wallet, WalletEntry
+from nexus.modules.m61.service import tenant_date
 
 if TYPE_CHECKING:
     from nexus.modules.m56.writes import Writer
+
+
+def limit_conflict(reason: str) -> ApiError:
+    return ApiError(
+        409,
+        "conflict",
+        "The record is not in a state that allows this.",
+        [ApiErrorDetail(path="spending_limit", message=reason)],
+    )
+
+
+async def check_limit(writer: Writer, wallet: Wallet, category: str, amount: int, at: datetime) -> None:
+    """Check purchase limits while the caller holds the wallet row lock."""
+    auth = writer.auth
+    db = auth.ctx.db
+    limit = await db.scalar(
+        select(SpendingLimit).where(SpendingLimit.tenant_id == wallet.tenant_id, SpendingLimit.wallet_id == wallet.id)
+    )
+    if limit is None:
+        return
+    if category in limit.blocked_categories:
+        raise limit_conflict("blocked")
+    if limit.daily_limit is None and limit.weekly_limit is None:
+        return
+
+    day = await tenant_date(auth, at)
+    monday = day - timedelta(days=day.weekday())
+    zone = select(Institution.time_zone).order_by(Institution.id).limit(1).scalar_subquery()
+    entry_day = cast(func.timezone(zone, WalletEntry.at), Date)
+    rows = await db.execute(
+        select(entry_day, func.sum(-WalletEntry.amount))
+        .where(
+            WalletEntry.tenant_id == wallet.tenant_id,
+            WalletEntry.wallet_id == wallet.id,
+            WalletEntry.kind.in_(("purchase", "refund")),
+            entry_day >= monday,
+            entry_day < monday + timedelta(days=7),
+        )
+        .group_by(entry_day)
+    )
+    spent = {entry_date: int(total) for entry_date, total in rows}
+    if limit.daily_limit is not None and max(0, spent.get(day, 0)) + amount > limit.daily_limit:
+        raise limit_conflict("daily")
+    if limit.weekly_limit is not None and max(0, sum(spent.values())) + amount > limit.weekly_limit:
+        raise limit_conflict("weekly")
 
 
 async def post_entry(

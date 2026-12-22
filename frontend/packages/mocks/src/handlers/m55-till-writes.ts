@@ -7,6 +7,7 @@ import {
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { orderResponseSchema, scopedOrders } from "./m55";
+import { checkSpendingLimit } from "./m56-limits";
 import { invalidWalletInput, walletInput as input } from "./m56-writes";
 import { found } from "./route";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
@@ -207,10 +208,14 @@ export const m55TillWriteHandlers = [
       }
       checkReturn({ ...sale, walletId }, tenantId);
       const id = newId("shop-sale");
+      const wallet = walletId === null ? undefined : tenantRow(mockDb.wallets, tenantId, walletId);
+      if (wallet && sale.kind === "sale") {
+        checkSpendingLimit(wallet.id, "store", sale.total, sale.at);
+      }
       const posting =
-        walletId === null
+        wallet === undefined
           ? undefined
-          : walletPosting(tenantRow(mockDb.wallets, tenantId, walletId), {
+          : walletPosting(wallet, {
               id,
               amount: -sale.total,
               currency: sale.currency,
