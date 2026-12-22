@@ -111,7 +111,7 @@
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
 | NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
 | NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
-| NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | ready-for-review | Gemini | 726 |
+| NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | done | Gemini | 726 |
 | NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | draft | — | 725, 727 |
 | NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
