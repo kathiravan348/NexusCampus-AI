@@ -912,6 +912,13 @@ export const queryKeys = {
     reviews: (s: KeyScope, filters: unknown) => scoped(s, "m76", "reviews", filters),
     installs: (s: KeyScope, filters: unknown) => scoped(s, "m76", "installs", filters),
   },
+  m77: {
+    profiles: (s: KeyScope, filters: unknown) => scoped(s, "m77", "profiles", filters),
+    builds: (s: KeyScope, filters: unknown) => scoped(s, "m77", "builds", filters),
+    listings: (s: KeyScope, filters: unknown) => scoped(s, "m77", "listings", filters),
+    releases: (s: KeyScope, filters: unknown) => scoped(s, "m77", "releases", filters),
+    signingKeys: (s: KeyScope, filters: unknown) => scoped(s, "m77", "signing-keys", filters),
+  },
   m78: {
     sites: (s: KeyScope, filters: unknown) => scoped(s, "m78", "sites", filters),
     pages: (s: KeyScope, filters: unknown) => scoped(s, "m78", "pages", filters),

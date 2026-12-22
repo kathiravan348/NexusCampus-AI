@@ -502,6 +502,11 @@ function createDb() {
     websites: clone(F.WEB_SITES),
     websitePages: clone(F.WEB_PAGES),
     websitePageDrafts: clone(F.WEB_PAGE_DRAFTS),
+    mobileAppProfiles: clone(F.APP_PROFILES),
+    mobileAppSigningKeys: clone(F.APP_KEYS),
+    mobileAppBuilds: clone(F.APP_BUILDS),
+    mobileAppListings: clone(F.APP_LISTINGS),
+    mobileAppReleases: clone(F.APP_RELEASES),
   };
 }
 
