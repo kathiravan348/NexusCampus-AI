@@ -10,9 +10,17 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import read_page
-from nexus.modules.m54 import service
-from nexus.modules.m54.models import DailyMenu, DemandForecast, MealPlan, MenuItem, PosSale, PreOrder
-from nexus.modules.m54.schemas import DailyMenuOut, DemandForecastOut, MealPlanOut, MenuItemOut, PosSaleOut, PreOrderOut
+from nexus.modules.m54 import refunds, service
+from nexus.modules.m54.models import DailyMenu, DemandForecast, MealPlan, MenuItem, PosSale, PosSaleRefund, PreOrder
+from nexus.modules.m54.schemas import (
+    DailyMenuOut,
+    DemandForecastOut,
+    MealPlanOut,
+    MenuItemOut,
+    PosSaleOut,
+    PosSaleRefundOut,
+    PreOrderOut,
+)
 from nexus.modules.m56.service import filter_value
 from nexus.modules.m60.service import invalid_query
 
@@ -104,6 +112,17 @@ async def pos_sales(auth: Manage, page: Paging, request: Request, payment: str |
         return await service.sale_out(auth, row, cipher)
 
     return await service.mapped_page(auth, stmt, page, mapper)
+
+
+@router.get("/pos-sale-refunds")
+async def pos_sale_refunds(
+    auth: Manage, page: Paging, sale_id: Annotated[str | None, Query(alias="saleId")] = None
+) -> Page[PosSaleRefundOut]:
+    sale_id = filter_value(sale_id, "saleId")
+    stmt = select(PosSaleRefund).order_by(PosSaleRefund.at.desc(), PosSaleRefund.id)
+    if sale_id is not None:
+        stmt = stmt.where(PosSaleRefund.pos_sale_id == sale_id)
+    return await service.mapped_page(auth, stmt, page, refunds.refund_out)
 
 
 @router.get("/demand-forecasts")

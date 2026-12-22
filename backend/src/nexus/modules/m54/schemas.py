@@ -18,6 +18,8 @@ type PlanStatus = Literal["active", "paused", "ended"]
 type OrderStatus = Literal["placed", "collected", "cancelled", "refused_allergy"]
 type Payment = Literal["wallet", "cash", "meal_plan"]
 type Buyer = Literal["learner", "staff", "guest"]
+type RefundKind = Literal["refund", "void"]
+type RefundReason = Literal["wrong_item", "quality", "duplicate", "other"]
 type Decision = Literal["pending", "accepted", "edited", "rejected"]
 type Price = Annotated[int, Field(ge=0, le=9007199254740991)]
 type Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
@@ -148,6 +150,23 @@ class ForecastDecisionIn(WriteInput):
         return self
 
 
+class PosSaleRefundIn(WriteInput):
+    """The reason is a fixed list: free text could hold health data (V-2)."""
+
+    kind: RefundKind
+    reason: RefundReason
+    lines: Annotated[list[SaleLine], Field(min_length=1, max_length=20)] | None = None
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        if self.kind == "void":
+            if "lines" in self.model_fields_set:
+                raise invalid_field("body")
+        elif self.lines is None or len({(row.item_id, row.unit_price) for row in self.lines}) != len(self.lines):
+            raise invalid_field("lines")
+        return self
+
+
 class RowOut(Contract):
     id: str
     tenant_id: str
@@ -219,6 +238,18 @@ class PosSaleOut(RowOut):
     client_id: UUID
     device_id: str | None
     recorded_by_staff_profile_id: str
+
+
+class PosSaleRefundOut(RowOut):
+    sale_id: str
+    kind: RefundKind
+    lines: list[SaleLineOut]
+    total: int
+    currency: str
+    reason: RefundReason
+    wallet_entry_id: str | None
+    recorded_by_staff_profile_id: str
+    at: datetime
 
 
 class ForecastLineOut(Contract):

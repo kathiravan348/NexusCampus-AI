@@ -217,6 +217,62 @@ class PosSaleLine(Base):
     unit_price: Mapped[int] = mapped_column(sa.BigInteger())
 
 
+class PosSaleRefund(Base):
+    __tablename__ = "pos_sale_refunds"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(["pos_sale_id", "tenant_id"], ["pos_sales.id", "pos_sales.tenant_id"]),
+        sa.ForeignKeyConstraint(["wallet_entry_id", "tenant_id"], ["wallet_entries.id", "wallet_entries.tenant_id"]),
+        sa.ForeignKeyConstraint(
+            ["recorded_by_staff_profile_id", "tenant_id"],
+            ["role_profiles.id", "role_profiles.tenant_id"],
+        ),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_pos_sale_refunds_ref_tenant"),
+        sa.UniqueConstraint("tenant_id", "wallet_entry_id", name="uq_pos_sale_refunds_wallet_entry_id"),
+        sa.CheckConstraint("kind IN ('refund','void')", name="rule_1"),
+        sa.CheckConstraint("total BETWEEN 0 AND 9007199254740991", name="rule_2"),
+        sa.CheckConstraint("currency ~ '^[A-Z]{3}$'", name="rule_3"),
+        sa.CheckConstraint("reason IN ('wrong_item','quality','duplicate','other')", name="rule_4"),
+        sa.Index("ix_pos_sale_refunds_tenant_sale", "tenant_id", "pos_sale_id"),
+        sa.Index("ix_pos_sale_refunds_tenant_at", "tenant_id", "at"),
+        sa.Index(
+            "uq_pos_sale_refunds_void",
+            "tenant_id",
+            "pos_sale_id",
+            unique=True,
+            postgresql_where=sa.text("kind = 'void'"),
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"), index=True)
+    pos_sale_id: Mapped[str] = mapped_column(sa.String(128))
+    kind: Mapped[str] = mapped_column(sa.Text())
+    total: Mapped[int] = mapped_column(sa.BigInteger())
+    currency: Mapped[str] = mapped_column(sa.Text())
+    reason: Mapped[str] = mapped_column(sa.Text())
+    wallet_entry_id: Mapped[str | None] = mapped_column(sa.String(128))
+    recorded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+
+class PosSaleRefundLine(Base):
+    __tablename__ = "pos_sale_refund_lines"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(["refund_id", "tenant_id"], ["pos_sale_refunds.id", "pos_sale_refunds.tenant_id"]),
+        sa.ForeignKeyConstraint(["item_id", "tenant_id"], ["menu_items.id", "menu_items.tenant_id"]),
+        sa.CheckConstraint("position BETWEEN 0 AND 19", name="rule_1"),
+        sa.CheckConstraint("quantity BETWEEN 1 AND 20", name="rule_2"),
+        sa.CheckConstraint("unit_price BETWEEN 0 AND 9007199254740991", name="rule_3"),
+    )
+
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"), index=True)
+    refund_id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    position: Mapped[int] = mapped_column(sa.Integer(), primary_key=True)
+    item_id: Mapped[str] = mapped_column(sa.String(128))
+    quantity: Mapped[int] = mapped_column(sa.Integer())
+    unit_price: Mapped[int] = mapped_column(sa.BigInteger())
+
+
 class DemandForecast(Base):
     __tablename__ = "demand_forecasts"
     __table_args__ = (

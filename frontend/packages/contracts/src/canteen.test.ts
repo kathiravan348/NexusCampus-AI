@@ -11,6 +11,8 @@ import {
   DemandForecastSchema,
   MealPlanSchema,
   MenuItemSchema,
+  PosSaleRefundInputSchema,
+  PosSaleRefundSchema,
   PosSaleSchema,
   PreOrderSchema,
   type DailyMenu,
@@ -254,4 +256,35 @@ it("validates strict inputs and preserves stored invariants", () => {
   expect(
     ForecastDecisionInputSchema.safeParse({ decision: "accepted", lines: forecast.lines }).success,
   ).toBe(false);
+});
+
+it("checks refund and void rows and inputs", () => {
+  const line = { itemId: "item", quantity: 2, unitPrice: 100 };
+  const row = {
+    id: "refund",
+    tenantId: "tenant",
+    saleId: "sale",
+    kind: "refund",
+    lines: [line],
+    total: 200,
+    currency: "INR",
+    reason: "quality",
+    walletEntryId: null,
+    recordedByStaffProfileId: "staff",
+    at: "2026-12-22T06:00:00Z",
+  };
+  expect(PosSaleRefundSchema.safeParse(row).success).toBe(true);
+  expect(PosSaleRefundSchema.safeParse({ ...row, total: 100 }).success).toBe(false);
+  expect(PosSaleRefundSchema.safeParse({ ...row, note: "text" }).success).toBe(false);
+  const valid = (input: unknown) => PosSaleRefundInputSchema.safeParse(input).success;
+  expect(valid({ kind: "void", reason: "duplicate" })).toBe(true);
+  expect(valid({ kind: "void", reason: "duplicate", lines: [line] })).toBe(false);
+  expect(valid({ kind: "refund", reason: "quality", lines: [line] })).toBe(true);
+  expect(valid({ kind: "refund", reason: "quality" })).toBe(false);
+  expect(valid({ kind: "refund", reason: "quality", lines: [] })).toBe(false);
+  expect(valid({ kind: "refund", reason: "quality", lines: [line, line] })).toBe(false);
+  expect(
+    valid({ kind: "refund", reason: "quality", lines: [line, { ...line, unitPrice: 50 }] }),
+  ).toBe(true);
+  expect(valid({ kind: "refund", reason: "Free text", lines: [line] })).toBe(false);
 });

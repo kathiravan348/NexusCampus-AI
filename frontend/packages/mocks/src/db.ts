@@ -397,6 +397,7 @@ function createDb() {
     mealPlans: clone(F.MEAL_PLANS),
     preOrders: clone(F.PRE_ORDERS),
     posSales: clone(F.POS_SALES),
+    posSaleRefunds: [] as import("@nexus/contracts").PosSaleRefund[],
     demandForecasts: clone(F.DEMAND_FORECASTS),
     shopProducts: clone(SHOP_PRODUCTS),
     shopVariants: clone(SHOP_VARIANTS),

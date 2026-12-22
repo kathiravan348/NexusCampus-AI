@@ -105,6 +105,7 @@ import { m56CardWriteHandlers } from "./m56-card-writes";
 import { m54Handlers } from "./m54";
 import { m54WriteHandlers } from "./m54-writes";
 import { m54TillWriteHandlers } from "./m54-till-writes";
+import { m54RefundHandlers } from "./m54-refunds";
 import { m52WriteHandlers } from "./m52-writes";
 import { m52TripWriteHandlers } from "./m52-trip-writes";
 import { m52Handlers } from "./m52";
@@ -255,6 +256,7 @@ export const handlers: HttpHandler[] = [
   ...m56Handlers,
   ...m54WriteHandlers,
   ...m54TillWriteHandlers,
+  ...m54RefundHandlers,
   ...m54Handlers,
   ...m52WriteHandlers,
   ...m52TripWriteHandlers,

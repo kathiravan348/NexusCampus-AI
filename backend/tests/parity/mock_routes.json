@@ -1422,6 +1422,11 @@
   {
     "module": "M54",
     "method": "GET",
+    "path": "/pos-sale-refunds"
+  },
+  {
+    "module": "M54",
+    "method": "GET",
     "path": "/pos-sales"
   },
   {
@@ -1468,6 +1473,11 @@
     "module": "M54",
     "method": "POST",
     "path": "/pos-sales"
+  },
+  {
+    "module": "M54",
+    "method": "POST",
+    "path": "/pos-sales/{id}/refunds"
   },
   {
     "module": "M54",

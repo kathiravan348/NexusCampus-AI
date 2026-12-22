@@ -75,6 +75,7 @@ import { m56CardWriteHandlers } from "../handlers/m56-card-writes";
 import { m56WriteHandlers } from "../handlers/m56-writes";
 import { m56Handlers } from "../handlers/m56";
 import { m54TillWriteHandlers } from "../handlers/m54-till-writes";
+import { m54RefundHandlers } from "../handlers/m54-refunds";
 import { m54WriteHandlers } from "../handlers/m54-writes";
 import { m54Handlers } from "../handlers/m54";
 import { m55TillWriteHandlers } from "../handlers/m55-till-writes";
@@ -166,7 +167,7 @@ const MODULE_HANDLERS = {
     ...m62Handlers,
   ],
   M56: [...m56CardWriteHandlers, ...m56WriteHandlers, ...m56Handlers],
-  M54: [...m54TillWriteHandlers, ...m54WriteHandlers, ...m54Handlers],
+  M54: [...m54TillWriteHandlers, ...m54RefundHandlers, ...m54WriteHandlers, ...m54Handlers],
   M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],
   M52: [...m52TripWriteHandlers, ...m52WriteHandlers, ...m52Handlers],
   M53: [...m53BoarderWriteHandlers, ...m53WriteHandlers, ...m53Handlers],

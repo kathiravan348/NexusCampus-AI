@@ -243,6 +243,7 @@ from nexus.modules.m54.schemas import (
     MealPlanOut,
     MenuItemOut,
     PosSaleOut,
+    PosSaleRefundOut,
     PreOrderOut,
 )
 from nexus.modules.m55.schemas import OrderOut as ShopOrderOut
@@ -786,6 +787,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "MealPlan": MealPlanOut,
     "PreOrder": PreOrderOut,
     "PosSale": PosSaleOut,
+    "PosSaleRefund": PosSaleRefundOut,
     "DemandForecast": DemandForecastOut,
     "ShopProduct": ShopProductOut,
     "ShopVariant": ShopVariantOut,
