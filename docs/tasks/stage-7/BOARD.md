@@ -38,7 +38,7 @@
 | NEX-753 | Fixtures (M81): resource records, factors, carbon reports, report drafts — split (D236) — **SP** | B | done | Claude | 752 |
 | NEX-670 | MSW read handlers + services (M73); Stage 7 access in the mock database — split from "part 1" (D238) — **SP** | B | done | Claude | 667 |
 | NEX-755 | MSW read handlers + services (M74): reports and dashboards — split (D238) — **SP** | B | done | Claude | 745, 670 |
-| NEX-756 | MSW read handlers + services (M82): trust centre — split (D238) — **SP** | B | planned | → Claude | 746, 755 |
+| NEX-756 | MSW read handlers + services (M82): trust centre — split (D238) — **SP** | B | ready-for-review | Claude | 746, 755 |
 | NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 747–749, 756 |
 | NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 753, 671 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |

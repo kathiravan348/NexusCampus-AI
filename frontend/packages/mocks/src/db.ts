@@ -483,6 +483,11 @@ function createDb() {
     reportSchedules: clone(F.BI_REPORT_SCHEDULES),
     dashboards: clone(F.BI_DASHBOARDS),
     nlReportDrafts: clone(F.BI_NL_REPORT_DRAFTS),
+    trustStatus: structuredClone(F.TRUST_STATUS),
+    trustIncidents: clone(F.TRUST_INCIDENTS),
+    trustCertifications: clone(F.TRUST_CERTIFICATIONS),
+    trustSubProcessors: clone(F.TRUST_SUBPROCESSORS),
+    residencyReports: clone(F.TRUST_RESIDENCY_REPORTS),
   };
 }
 
