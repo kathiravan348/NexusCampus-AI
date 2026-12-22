@@ -48,7 +48,7 @@
 | NEX-762 | MSW read handlers + services (M81): sustainability — split (D245) — **SP** | B | done | Claude | 761 |
 | NEX-673 | Screens (M73): group & franchise console, read only (D248) — **SP** | C | done | Claude | 670 |
 | NEX-763 | Mock writes + screens (M73): catalogue, settings, royalties, comparison decisions — split (D248) — **SP** | C | draft | — | 673 |
-| NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | ready-for-review | Claude | 755 |
+| NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
 | NEX-764 | Result rows contract, mock writes + screens (M74): build, run, export, schedule, share, draft decisions — split (D249) — **SP** | C | draft | — | 674 |
 | NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 756 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks | C | draft | — | 671 |
