@@ -1,6 +1,6 @@
 """M66 contracts and write input validation."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
@@ -146,6 +146,29 @@ class TripPaymentOut(Contract):
     provider_reference: str | None
     waived_by_staff_profile_id: str | None
     at: datetime
+
+
+class TripAllergyOut(Contract):
+    allergen: Annotated[str, BeforeValidator(_trimmed(80))]
+    severity: Literal["mild", "moderate", "severe", "anaphylaxis"]
+    reaction: Annotated[str | None, BeforeValidator(_trimmed(300))]
+
+
+class TripMedicationOut(Contract):
+    name: Annotated[str, BeforeValidator(_trimmed(120))]
+    dose: Annotated[str, BeforeValidator(_trimmed(60))]
+    route: Literal["oral", "inhaled", "topical", "injection", "other"]
+    schedule: Literal["as_needed", "daily", "with_meals", "other"]
+    instructions: Annotated[str, BeforeValidator(_trimmed(500))]
+
+
+class TripMedicalSummaryOut(Contract):
+    trip_id: str
+    learner_id: str
+    allergies: Annotated[list[TripAllergyOut], Field(max_length=20)]
+    medications: Annotated[list[TripMedicationOut], Field(max_length=20)]
+    available_from: date
+    available_to: date
 
 
 class TripRollCallOut(Contract):

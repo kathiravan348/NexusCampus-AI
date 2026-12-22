@@ -2,11 +2,13 @@ import { z } from "zod";
 import {
   CurrencyCodeSchema,
   IdSchema,
+  IsoDateSchema,
   MinorUnitsSchema,
   NameSchema,
   UtcDateTimeSchema,
 } from "./common";
 import { SignedUploadFormSchema } from "./portfolios";
+import { AllergySchema, MedicationOrderSchema } from "./health";
 
 /**
  * M66 trips & consent contracts (NEX-506, D192 rules 1, 3 and 6): trips with numbered versions, a risk assessment per
@@ -184,6 +186,31 @@ export const TripConsentSchema = z
     path: ["paperFileId"],
   });
 export type TripConsent = z.infer<typeof TripConsentSchema>;
+
+/** Leader only, trip dates only, current consent with medicalNoteShared; audited, never cached or sent to AI. */
+export const TripMedicalSummarySchema = z.strictObject({
+  tripId: IdSchema,
+  learnerId: IdSchema,
+  allergies: z
+    .array(
+      z.strictObject(AllergySchema.shape).pick({ allergen: true, severity: true, reaction: true }),
+    )
+    .max(20),
+  medications: z
+    .array(
+      z.strictObject(MedicationOrderSchema.shape).pick({
+        name: true,
+        dose: true,
+        route: true,
+        schedule: true,
+        instructions: true,
+      }),
+    )
+    .max(20),
+  availableFrom: IsoDateSchema,
+  availableTo: IsoDateSchema,
+});
+export type TripMedicalSummary = z.infer<typeof TripMedicalSummarySchema>;
 
 export const TripPaymentMethodSchema = z.enum(["wallet", "online", "waived"]);
 export type TripPaymentMethod = z.infer<typeof TripPaymentMethodSchema>;
