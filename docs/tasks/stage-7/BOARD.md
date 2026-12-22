@@ -28,7 +28,7 @@
 | NEX-666 | Stage 7 access (mock only): permission catalogue, roles and entitlements for M73–M82 (`fixtures/stage7-access.ts`) | B | done | Codex | 665, 740 (message files) |
 | NEX-667 | Fixtures (M73): group & franchise for the Riverside group — split from "Stage 7 fixtures (part 1)" (D231) | B | done | Codex | 666 |
 | NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | planned | → Codex | 667 |
-| NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | draft | — | 745 |
+| NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | planned | → Codex | 745 |
 | NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 746 |
 | NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 668 |
 | NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
