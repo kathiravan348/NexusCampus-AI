@@ -19,7 +19,7 @@ import { PublicEnquiryForm } from "./PublicEnquiryForm";
 
 export const PUBLIC_LOCALE_KEY_PREFIX = "nexus.publicLocale.";
 
-function readSavedLocale(formId: string | undefined): string | null {
+export function readSavedLocale(formId: string | undefined): string | null {
   if (!formId) return null;
   try {
     return localStorage.getItem(`${PUBLIC_LOCALE_KEY_PREFIX}${formId}`);
@@ -28,7 +28,7 @@ function readSavedLocale(formId: string | undefined): string | null {
   }
 }
 
-function writeSavedLocale(formId: string, locale: string): void {
+export function writeSavedLocale(formId: string, locale: string): void {
   try {
     localStorage.setItem(`${PUBLIC_LOCALE_KEY_PREFIX}${formId}`, locale);
   } catch {
@@ -36,7 +36,7 @@ function writeSavedLocale(formId: string, locale: string): void {
   }
 }
 
-function detectBrowserLocale(): string {
+export function detectBrowserLocale(): string {
   if (typeof navigator === "undefined") return SOURCE_LOCALE;
   let candidates: readonly string[] = [];
   if (navigator.languages?.length) candidates = navigator.languages;

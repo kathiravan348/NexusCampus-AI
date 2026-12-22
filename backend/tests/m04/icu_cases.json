@@ -844,6 +844,10 @@
     "valid": true
   },
   {
+    "text": "AI helpers",
+    "valid": true
+  },
+  {
     "text": "AI is switched off for your institution",
     "valid": true
   },
@@ -1100,6 +1104,10 @@
     "valid": true
   },
   {
+    "text": "AI सहायक",
+    "valid": true
+  },
+  {
     "text": "AI सारांश",
     "valid": true
   },
@@ -1233,6 +1241,10 @@
   },
   {
     "text": "AI உதவி பெற்றது",
+    "valid": true
+  },
+  {
+    "text": "AI உதவியாளர்கள்",
     "valid": true
   },
   {
@@ -2228,6 +2240,10 @@
     "valid": true
   },
   {
+    "text": "Affects: {parts}",
+    "valid": true
+  },
+  {
     "text": "Affiliates",
     "valid": true
   },
@@ -2477,6 +2493,10 @@
   },
   {
     "text": "All years",
+    "valid": true
+  },
+  {
+    "text": "All your data is kept in your home region.",
     "valid": true
   },
   {
@@ -4472,6 +4492,10 @@
     "valid": true
   },
   {
+    "text": "Cause found",
+    "valid": true
+  },
+  {
     "text": "Celery",
     "valid": true
   },
@@ -4485,6 +4509,10 @@
   },
   {
     "text": "Certifications",
+    "valid": true
+  },
+  {
+    "text": "Certified",
     "valid": true
   },
   {
@@ -5696,6 +5724,10 @@
     "valid": true
   },
   {
+    "text": "Companies involved: {names}",
+    "valid": true
+  },
+  {
     "text": "Compare your institutions and campuses, and see what they share.",
     "valid": true
   },
@@ -6045,6 +6077,10 @@
   },
   {
     "text": "Contact",
+    "valid": true
+  },
+  {
+    "text": "Contact details",
     "valid": true
   },
   {
@@ -6400,6 +6436,10 @@
     "valid": true
   },
   {
+    "text": "Countries: {countries}",
+    "valid": true
+  },
+  {
     "text": "Country",
     "valid": true
   },
@@ -6660,6 +6700,10 @@
     "valid": true
   },
   {
+    "text": "Critical impact",
+    "valid": true
+  },
+  {
     "text": "Crustaceans",
     "valid": true
   },
@@ -6848,6 +6892,10 @@
     "valid": true
   },
   {
+    "text": "Data service",
+    "valid": true
+  },
+  {
     "text": "Data vault & access",
     "valid": true
   },
@@ -6861,6 +6909,10 @@
   },
   {
     "text": "Data:",
+    "valid": true
+  },
+  {
+    "text": "Data: {kinds}",
     "valid": true
   },
   {
@@ -7544,6 +7596,10 @@
     "valid": true
   },
   {
+    "text": "Down",
+    "valid": true
+  },
+  {
     "text": "Download",
     "valid": true
   },
@@ -8205,6 +8261,10 @@
   },
   {
     "text": "Encrypted export of {date} · {size}",
+    "valid": true
+  },
+  {
+    "text": "Encrypted where it is stored",
     "valid": true
   },
   {
@@ -9480,6 +9540,10 @@
     "valid": true
   },
   {
+    "text": "Everything is working.",
+    "valid": true
+  },
+  {
     "text": "Everything on this device is sent.",
     "valid": true
   },
@@ -9913,6 +9977,14 @@
   },
   {
     "text": "File not available.",
+    "valid": true
+  },
+  {
+    "text": "File storage",
+    "valid": true
+  },
+  {
+    "text": "Files",
     "valid": true
   },
   {
@@ -11016,6 +11088,10 @@
     "valid": true
   },
   {
+    "text": "How the service is running, which standards it meets and who processes data.",
+    "valid": true
+  },
+  {
     "text": "How you hear from us",
     "valid": true
   },
@@ -11608,6 +11684,10 @@
     "valid": true
   },
   {
+    "text": "Issued by {issuer}",
+    "valid": true
+  },
+  {
     "text": "Issued credentials",
     "valid": true
   },
@@ -11920,6 +12000,10 @@
     "valid": true
   },
   {
+    "text": "Large impact",
+    "valid": true
+  },
+  {
     "text": "Last 4 characters",
     "valid": true
   },
@@ -11937,6 +12021,10 @@
   },
   {
     "text": "Last checked {date}",
+    "valid": true
+  },
+  {
+    "text": "Last checked {time}.",
     "valid": true
   },
   {
@@ -12053,6 +12141,10 @@
   },
   {
     "text": "Learner progress",
+    "valid": true
+  },
+  {
+    "text": "Learner records",
     "valid": true
   },
   {
@@ -12525,6 +12617,10 @@
   },
   {
     "text": "Long text",
+    "valid": true
+  },
+  {
+    "text": "Looking into it",
     "valid": true
   },
   {
@@ -13580,6 +13676,10 @@
     "valid": true
   },
   {
+    "text": "Mobile sync",
+    "valid": true
+  },
+  {
     "text": "Mode",
     "valid": true
   },
@@ -14352,6 +14452,10 @@
     "valid": true
   },
   {
+    "text": "No certifications are listed.",
+    "valid": true
+  },
+  {
     "text": "No certifications yet",
     "valid": true
   },
@@ -14389,6 +14493,10 @@
   },
   {
     "text": "No comments",
+    "valid": true
+  },
+  {
+    "text": "No companies are listed.",
     "valid": true
   },
   {
@@ -14708,6 +14816,10 @@
     "valid": true
   },
   {
+    "text": "No incidents.",
+    "valid": true
+  },
+  {
     "text": "No injury",
     "valid": true
   },
@@ -14849,6 +14961,10 @@
   },
   {
     "text": "No logbook entries to show",
+    "valid": true
+  },
+  {
+    "text": "No longer used",
     "valid": true
   },
   {
@@ -16232,6 +16348,10 @@
     "valid": true
   },
   {
+    "text": "Open the public page",
+    "valid": true
+  },
+  {
     "text": "Open transcript",
     "valid": true
   },
@@ -16497,6 +16617,10 @@
   },
   {
     "text": "Outside provider",
+    "valid": true
+  },
+  {
+    "text": "Outside your home region",
     "valid": true
   },
   {
@@ -16865,6 +16989,10 @@
   },
   {
     "text": "Partly covered",
+    "valid": true
+  },
+  {
+    "text": "Partly down",
     "valid": true
   },
   {
@@ -17349,6 +17477,10 @@
   },
   {
     "text": "Planned",
+    "valid": true
+  },
+  {
+    "text": "Planned maintenance is under way.",
     "valid": true
   },
   {
@@ -18757,6 +18889,10 @@
   },
   {
     "text": "Recording…",
+    "valid": true
+  },
+  {
+    "text": "Records",
     "valid": true
   },
   {
@@ -21184,6 +21320,14 @@
     "valid": true
   },
   {
+    "text": "Service status",
+    "valid": true
+  },
+  {
+    "text": "Service status, certifications and where data is kept",
+    "valid": true
+  },
+  {
     "text": "Service: {name}",
     "valid": true
   },
@@ -21612,6 +21756,14 @@
     "valid": true
   },
   {
+    "text": "Slow",
+    "valid": true
+  },
+  {
+    "text": "Small impact",
+    "valid": true
+  },
+  {
     "text": "Snack",
     "valid": true
   },
@@ -21624,7 +21776,19 @@
     "valid": true
   },
   {
+    "text": "Some data is kept outside your home region.",
+    "valid": true
+  },
+  {
     "text": "Some file or outcome choices could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Some parts are not working.",
+    "valid": true
+  },
+  {
+    "text": "Some parts are slower than usual.",
     "valid": true
   },
   {
@@ -22744,6 +22908,10 @@
     "valid": true
   },
   {
+    "text": "Technical logs",
+    "valid": true
+  },
+  {
     "text": "Teens",
     "valid": true
   },
@@ -22761,6 +22929,10 @@
   },
   {
     "text": "Templates",
+    "valid": true
+  },
+  {
+    "text": "Temporary copies",
     "valid": true
   },
   {
@@ -23092,6 +23264,14 @@
     "valid": true
   },
   {
+    "text": "The report is public. It cannot be downloaded here yet.",
+    "valid": true
+  },
+  {
+    "text": "The report is shared under a confidentiality agreement.",
+    "valid": true
+  },
+  {
     "text": "The review could not be saved. Try again.",
     "valid": true
   },
@@ -23129,6 +23309,10 @@
   },
   {
     "text": "The selected year level does not belong to this program.",
+    "valid": true
+  },
+  {
+    "text": "The service is not working.",
     "valid": true
   },
   {
@@ -23177,6 +23361,10 @@
   },
   {
     "text": "There is not enough stock for this movement.",
+    "valid": true
+  },
+  {
+    "text": "These companies process data for the service.",
     "valid": true
   },
   {
@@ -23728,6 +23916,10 @@
     "valid": true
   },
   {
+    "text": "Times are in {zone}.",
+    "valid": true
+  },
+  {
     "text": "Timetable",
     "valid": true
   },
@@ -23989,6 +24181,10 @@
   },
   {
     "text": "Trips, itineraries, risk assessments, consents and roll calls.",
+    "valid": true
+  },
+  {
+    "text": "Trust centre",
     "valid": true
   },
   {
@@ -25424,6 +25620,10 @@
     "valid": true
   },
   {
+    "text": "Watching closely",
+    "valid": true
+  },
+  {
     "text": "Weak",
     "valid": true
   },
@@ -25441,6 +25641,10 @@
   },
   {
     "text": "Website (https://)",
+    "valid": true
+  },
+  {
+    "text": "Website and app",
     "valid": true
   },
   {
@@ -25572,6 +25776,10 @@
     "valid": true
   },
   {
+    "text": "Where our data is kept",
+    "valid": true
+  },
+  {
     "text": "Who",
     "valid": true
   },
@@ -25581,6 +25789,10 @@
   },
   {
     "text": "Who cancels?",
+    "valid": true
+  },
+  {
+    "text": "Who processes data",
     "valid": true
   },
   {
@@ -25737,6 +25949,10 @@
   },
   {
     "text": "Workflows & numbering",
+    "valid": true
+  },
+  {
+    "text": "Working",
     "valid": true
   },
   {
@@ -26081,6 +26297,10 @@
   },
   {
     "text": "Your enquiry has been sent to {institution}. The admissions team will contact you using the details you provided.",
+    "valid": true
+  },
+  {
+    "text": "Your home region: {region}",
     "valid": true
   },
   {
@@ -28177,6 +28397,10 @@
   },
   {
     "text": "{institution} பதிப்பு {version} இன் சொந்த நகலை வைத்துள்ளது",
+    "valid": true
+  },
+  {
+    "text": "{issuer} द्वारा जारी",
     "valid": true
   },
   {
@@ -30448,6 +30672,10 @@
     "valid": true
   },
   {
+    "text": "अब उपयोग में नहीं",
+    "valid": true
+  },
+  {
     "text": "अभिभावक",
     "valid": true
   },
@@ -31328,6 +31556,10 @@
     "valid": true
   },
   {
+    "text": "अस्थायी प्रतियाँ",
+    "valid": true
+  },
+  {
     "text": "अस्पताल",
     "valid": true
   },
@@ -31433,6 +31665,10 @@
   },
   {
     "text": "आंशिक रूप से प्राप्त",
+    "valid": true
+  },
+  {
+    "text": "आंशिक रूप से बंद",
     "valid": true
   },
   {
@@ -31888,6 +32124,14 @@
     "valid": true
   },
   {
+    "text": "आपका मूल क्षेत्र: {region}",
+    "valid": true
+  },
+  {
+    "text": "आपका सारा डेटा आपके मूल क्षेत्र में रखा है।",
+    "valid": true
+  },
+  {
     "text": "आपकी खोज से कोई शीर्षक मेल नहीं खाता।",
     "valid": true
   },
@@ -32017,6 +32261,10 @@
   },
   {
     "text": "आपके बच्चों के प्रमाण-पत्र",
+    "valid": true
+  },
+  {
+    "text": "आपके मूल क्षेत्र के बाहर",
     "valid": true
   },
   {
@@ -34888,6 +35136,10 @@
     "valid": true
   },
   {
+    "text": "कम प्रभाव",
+    "valid": true
+  },
+  {
     "text": "कम प्राथमिकता",
     "valid": true
   },
@@ -35276,6 +35528,10 @@
     "valid": true
   },
   {
+    "text": "काम कर रहा है",
+    "valid": true
+  },
+  {
     "text": "काम जमा करने का समय समाप्त हो गया है।",
     "valid": true
   },
@@ -35321,6 +35577,10 @@
   },
   {
     "text": "कारण दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "कारण मिला",
     "valid": true
   },
   {
@@ -35796,6 +36056,10 @@
     "valid": true
   },
   {
+    "text": "कुछ डेटा आपके मूल क्षेत्र के बाहर रखा है।",
+    "valid": true
+  },
+  {
     "text": "कुछ नहीं",
     "valid": true
   },
@@ -35805,6 +36069,14 @@
   },
   {
     "text": "कुछ फ़ाइलों या परिणामों के विकल्प लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "कुछ हिस्से काम नहीं कर रहे हैं।",
+    "valid": true
+  },
+  {
+    "text": "कुछ हिस्से सामान्य से धीमे हैं।",
     "valid": true
   },
   {
@@ -36160,6 +36432,10 @@
     "valid": true
   },
   {
+    "text": "कोई कंपनी सूचीबद्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "कोई कक्ष जोखिम जाँच नहीं है।",
     "valid": true
   },
@@ -36193,6 +36469,10 @@
   },
   {
     "text": "कोई खर्च सीमा तय नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई घटना नहीं।",
     "valid": true
   },
   {
@@ -36325,6 +36605,10 @@
   },
   {
     "text": "कोई प्रकाशित स्रोत उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई प्रमाणपत्र सूचीबद्ध नहीं है।",
     "valid": true
   },
   {
@@ -37340,6 +37624,10 @@
     "valid": true
   },
   {
+    "text": "गंभीर प्रभाव",
+    "valid": true
+  },
+  {
     "text": "गंभीरता",
     "valid": true
   },
@@ -38308,6 +38596,10 @@
     "valid": true
   },
   {
+    "text": "जाँच जारी",
+    "valid": true
+  },
+  {
     "text": "जाँच नहीं हुई",
     "valid": true
   },
@@ -39064,6 +39356,10 @@
     "valid": true
   },
   {
+    "text": "डेटा कौन संसाधित करता है",
+    "valid": true
+  },
+  {
     "text": "डेटा क्षेत्र",
     "valid": true
   },
@@ -39108,7 +39404,15 @@
     "valid": true
   },
   {
+    "text": "डेटा सेवा",
+    "valid": true
+  },
+  {
     "text": "डेटा:",
+    "valid": true
+  },
+  {
+    "text": "डेटा: {kinds}",
     "valid": true
   },
   {
@@ -39321,6 +39625,10 @@
   },
   {
     "text": "तक",
+    "valid": true
+  },
+  {
+    "text": "तकनीकी लॉग",
     "valid": true
   },
   {
@@ -39956,6 +40264,10 @@
     "valid": true
   },
   {
+    "text": "देश: {countries}",
+    "valid": true
+  },
+  {
     "text": "देश: {country}",
     "valid": true
   },
@@ -40060,6 +40372,10 @@
     "valid": true
   },
   {
+    "text": "धीमा",
+    "valid": true
+  },
+  {
     "text": "ध्यान देने योग्य बातें",
     "valid": true
   },
@@ -40137,6 +40453,10 @@
   },
   {
     "text": "नग",
+    "valid": true
+  },
+  {
+    "text": "नज़र रख रहे हैं",
     "valid": true
   },
   {
@@ -40445,6 +40765,10 @@
   },
   {
     "text": "नियोजित और सक्रिय यात्राओं, कार्यक्रमों, जोखिम मूल्यांकनों, अभिभावक सहमति, भुगतान और हाज़िरी की समीक्षा करें।",
+    "valid": true
+  },
+  {
+    "text": "नियोजित रखरखाव चल रहा है।",
     "valid": true
   },
   {
@@ -41880,6 +42204,10 @@
     "valid": true
   },
   {
+    "text": "पिछली जाँच: {time}।",
+    "valid": true
+  },
+  {
     "text": "पिछली प्रविष्टि को उलटता है",
     "valid": true
   },
@@ -42892,6 +43220,10 @@
     "valid": true
   },
   {
+    "text": "प्रभावित: {parts}",
+    "valid": true
+  },
+  {
     "text": "प्रभावी तारीख दर्ज करें। अगर समीक्षा की तारीख देते हैं, तो वह प्रभावी तारीख के बाद होनी चाहिए।",
     "valid": true
   },
@@ -42957,6 +43289,10 @@
   },
   {
     "text": "प्रमाणपत्र देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित",
     "valid": true
   },
   {
@@ -43768,6 +44104,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल भंडारण",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल संलग्न करने से पहले शिक्षार्थी चुनें",
     "valid": true
   },
@@ -43777,6 +44117,10 @@
   },
   {
     "text": "फ़ाइलिंग और बैंक फ़ाइलें",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइलें",
     "valid": true
   },
   {
@@ -44109,6 +44453,10 @@
   },
   {
     "text": "बट्टे खाते में डाला गया",
+    "valid": true
+  },
+  {
+    "text": "बड़ा प्रभाव",
     "valid": true
   },
   {
@@ -46200,6 +46548,10 @@
     "valid": true
   },
   {
+    "text": "मोबाइल सिंक",
+    "valid": true
+  },
+  {
     "text": "मोलस्क",
     "valid": true
   },
@@ -46848,6 +47200,10 @@
     "valid": true
   },
   {
+    "text": "ये कंपनियाँ सेवा के लिए डेटा संसाधित करती हैं।",
+    "valid": true
+  },
+  {
     "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
     "valid": true
   },
@@ -47148,6 +47504,10 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्ड",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्ड का प्रकार",
     "valid": true
   },
@@ -47228,6 +47588,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट गोपनीयता समझौते के तहत साझा की जाती है।",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट चलाएँ",
     "valid": true
   },
@@ -47253,6 +47617,10 @@
   },
   {
     "text": "रिपोर्ट समय-सारणी प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट सार्वजनिक है। अभी यहाँ से डाउनलोड नहीं हो सकती।",
     "valid": true
   },
   {
@@ -48224,6 +48592,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी रिकॉर्ड",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी सीमा",
     "valid": true
   },
@@ -48337,6 +48709,10 @@
   },
   {
     "text": "विश्वसनीयता: {percent}%",
+    "valid": true
+  },
+  {
+    "text": "विश्वास केंद्र",
     "valid": true
   },
   {
@@ -48573,6 +48949,10 @@
   },
   {
     "text": "वेबसाइट (https://)",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइट और ऐप",
     "valid": true
   },
   {
@@ -48941,6 +49321,10 @@
   },
   {
     "text": "शाकाहारी",
+    "valid": true
+  },
+  {
+    "text": "शामिल कंपनियाँ: {names}",
     "valid": true
   },
   {
@@ -49576,6 +49960,10 @@
     "valid": true
   },
   {
+    "text": "संग्रहित स्थान पर एन्क्रिप्टेड",
+    "valid": true
+  },
+  {
     "text": "संग्रहीत",
     "valid": true
   },
@@ -49737,6 +50125,10 @@
   },
   {
     "text": "संपर्क फ़ोन",
+    "valid": true
+  },
+  {
+    "text": "संपर्क विवरण",
     "valid": true
   },
   {
@@ -50404,6 +50796,10 @@
     "valid": true
   },
   {
+    "text": "सब कुछ काम कर रहा है।",
+    "valid": true
+  },
+  {
     "text": "सबसे अधिक {field}",
     "valid": true
   },
@@ -50645,6 +51041,10 @@
   },
   {
     "text": "समय {timeZone} में है। ज़रूरी सुरक्षा संदेश फिर भी आएँगे।",
+    "valid": true
+  },
+  {
+    "text": "समय {zone} में है।",
     "valid": true
   },
   {
@@ -51660,6 +52060,10 @@
     "valid": true
   },
   {
+    "text": "सार्वजनिक पृष्ठ खोलें",
+    "valid": true
+  },
+  {
     "text": "सार्वजनिक फ़ॉर्म",
     "valid": true
   },
@@ -51980,6 +52384,10 @@
     "valid": true
   },
   {
+    "text": "सुलझ गया",
+    "valid": true
+  },
+  {
     "text": "सुलझे",
     "valid": true
   },
@@ -52104,11 +52512,27 @@
     "valid": true
   },
   {
+    "text": "सेवा काम नहीं कर रही है।",
+    "valid": true
+  },
+  {
+    "text": "सेवा की स्थिति",
+    "valid": true
+  },
+  {
+    "text": "सेवा की स्थिति, प्रमाणपत्र और डेटा कहाँ रखा है",
+    "valid": true
+  },
+  {
     "text": "सेवा केंद्र",
     "valid": true
   },
   {
     "text": "सेवा केंद्र का यह रिकॉर्ड अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "सेवा कैसी चल रही है, किन मानकों को पूरा करती है और डेटा कौन संसाधित करता है।",
     "valid": true
   },
   {
@@ -52885,6 +53309,10 @@
   },
   {
     "text": "हम आपसे कैसे संपर्क करें",
+    "valid": true
+  },
+  {
+    "text": "हमारा डेटा कहाँ रखा है",
     "valid": true
   },
   {
@@ -54052,6 +54480,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்தும் இயங்குகின்றன.",
+    "valid": true
+  },
+  {
     "text": "அனைவரும்",
     "valid": true
   },
@@ -54229,6 +54661,10 @@
   },
   {
     "text": "அறிக்கை தயாரிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கை பொதுவானது. இங்கே இன்னும் பதிவிறக்க முடியாது.",
     "valid": true
   },
   {
@@ -55276,6 +55712,10 @@
     "valid": true
   },
   {
+    "text": "ஆராய்கிறோம்",
+    "valid": true
+  },
+  {
     "text": "ஆராய்ச்சி வெளியீடு",
     "valid": true
   },
@@ -55645,6 +56085,10 @@
   },
   {
     "text": "இணையதளப் பக்கங்களை வெளியிட",
+    "valid": true
+  },
+  {
+    "text": "இணையதளமும் செயலியும்",
     "valid": true
   },
   {
@@ -56089,6 +56533,10 @@
   },
   {
     "text": "இந்த நிறுத்த ஒதுக்கீட்டை இன்று முடிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிறுவனங்கள் சேவைக்காகத் தரவைக் கையாளுகின்றன.",
     "valid": true
   },
   {
@@ -57600,6 +58048,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது பயன்பாட்டில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இப்போது முடியாது — நிகழ்வு நிரம்பியிருக்கலாம் அல்லது பணப்பையில் இருப்பு போதாமல் இருக்கலாம்",
     "valid": true
   },
@@ -57633,6 +58085,10 @@
   },
   {
     "text": "இயக்கு",
+    "valid": true
+  },
+  {
+    "text": "இயங்கவில்லை",
     "valid": true
   },
   {
@@ -58068,6 +58524,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் எல்லாத் தரவும் உங்கள் சொந்தப் பகுதியில் உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் ஒதுக்கப்பட்ட பணி நேரம், தினசரி வருகை, நேரப் பதிவுகள், விடுப்பு இருப்பு மற்றும் விடுப்புக் கோரிக்கைகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -58125,6 +58585,14 @@
   },
   {
     "text": "உங்கள் சொந்தச் சேவையகங்களில் இயங்குகிறது",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் சொந்தப் பகுதி: {region}",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் சொந்தப் பகுதிக்கு வெளியே",
     "valid": true
   },
   {
@@ -59169,6 +59637,10 @@
   },
   {
     "text": "எ.கா. m02.user.invited",
+    "valid": true
+  },
+  {
+    "text": "எங்கள் தரவு எங்கே உள்ளது",
     "valid": true
   },
   {
@@ -60616,6 +61088,10 @@
     "valid": true
   },
   {
+    "text": "கடைசியாகச் சரிபார்த்தது: {time}.",
+    "valid": true
+  },
+  {
     "text": "கடைசியாகப் பார்த்தது",
     "valid": true
   },
@@ -60977,6 +61453,10 @@
   },
   {
     "text": "கண்காணிக்கப்படும் தேர்வு. அமர்வுகள் உங்கள் நிறுவனத்தின் கண்காணிப்பு விதிகளைப் பின்பற்றும்.",
+    "valid": true
+  },
+  {
+    "text": "கண்காணிக்கிறோம்",
     "valid": true
   },
   {
@@ -61720,6 +62200,10 @@
     "valid": true
   },
   {
+    "text": "காப்புப் பிரதிகள்",
+    "valid": true
+  },
+  {
     "text": "காப்புப்பிரதிகள்",
     "valid": true
   },
@@ -61765,6 +62249,10 @@
   },
   {
     "text": "காரணம் {max} எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "காரணம் தெரிந்தது",
     "valid": true
   },
   {
@@ -62972,6 +63460,10 @@
     "valid": true
   },
   {
+    "text": "கோப்புச் சேமிப்பு",
+    "valid": true
+  },
+  {
     "text": "கோப்பை இணைப்பதற்கு முன் மாணவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -63720,6 +64212,10 @@
     "valid": true
   },
   {
+    "text": "சான்றளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சான்றிதழ்",
     "valid": true
   },
@@ -63733,6 +64229,10 @@
   },
   {
     "text": "சான்றிதழ்கள்",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ்கள் பட்டியலிடப்படவில்லை.",
     "valid": true
   },
   {
@@ -63860,6 +64360,10 @@
     "valid": true
   },
   {
+    "text": "சிறிய பாதிப்பு",
+    "valid": true
+  },
+  {
     "text": "சிறியது",
     "valid": true
   },
@@ -63885,6 +64389,18 @@
   },
   {
     "text": "சில கோப்புகள் அல்லது கற்றல் விளைவுகளை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சில தரவு உங்கள் சொந்தப் பகுதிக்கு வெளியே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "சில பகுதிகள் இயங்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சில பகுதிகள் வழக்கத்தை விட மெதுவாக உள்ளன.",
     "valid": true
   },
   {
@@ -64628,6 +65144,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கும் இடத்தில் குறியாக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கும் முன் கீழே தோல்வியடைந்த ஒவ்வொரு நிற இணையையும் சரிசெய்யவும் அல்லது பரிந்துரையைப் பயன்படுத்தவும்.",
     "valid": true
   },
@@ -64773,6 +65293,22 @@
   },
   {
     "text": "சேவை",
+    "valid": true
+  },
+  {
+    "text": "சேவை இயங்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "சேவை எப்படி இயங்குகிறது, எந்தத் தரநிலைகளைப் பூர்த்தி செய்கிறது, தரவை யார் கையாளுகிறார்கள்.",
+    "valid": true
+  },
+  {
+    "text": "சேவை நிலை",
+    "valid": true
+  },
+  {
+    "text": "சேவை நிலை, சான்றிதழ்கள், தரவு எங்கே உள்ளது",
     "valid": true
   },
   {
@@ -65312,6 +65848,10 @@
     "valid": true
   },
   {
+    "text": "தரவு: {kinds}",
+    "valid": true
+  },
+  {
     "text": "தரவுக் கோரிக்கைகளுக்கான கெடு",
     "valid": true
   },
@@ -65329,6 +65869,10 @@
   },
   {
     "text": "தரவுச் செயலாக்கம்",
+    "valid": true
+  },
+  {
+    "text": "தரவுச் சேவை",
     "valid": true
   },
   {
@@ -65357,6 +65901,14 @@
   },
   {
     "text": "தரவை இறக்குமதி செய்",
+    "valid": true
+  },
+  {
+    "text": "தரவை யார் கையாளுகிறார்கள்",
+    "valid": true
+  },
+  {
+    "text": "தற்காலிக நகல்கள்",
     "valid": true
   },
   {
@@ -65792,6 +66344,10 @@
     "valid": true
   },
   {
+    "text": "திட்டமிட்ட பராமரிப்பு நடைபெறுகிறது.",
+    "valid": true
+  },
+  {
     "text": "திட்டம்",
     "valid": true
   },
@@ -66221,6 +66777,10 @@
   },
   {
     "text": "தீர்க்கப்பட்டவை",
+    "valid": true
+  },
+  {
+    "text": "தீர்ந்தது",
     "valid": true
   },
   {
@@ -66960,6 +67520,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்பு விவரங்கள்",
+    "valid": true
+  },
+  {
     "text": "தொடர்பு: {name} ({email})",
     "valid": true
   },
@@ -66973,6 +67537,10 @@
   },
   {
     "text": "தொடர்புக்கு சம்மதித்தார்",
+    "valid": true
+  },
+  {
+    "text": "தொடர்புடைய நிறுவனங்கள்: {names}",
     "valid": true
   },
   {
@@ -67049,6 +67617,10 @@
   },
   {
     "text": "தொழில்துறை பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "தொழில்நுட்பப் பதிவுகள்",
     "valid": true
   },
   {
@@ -67324,6 +67896,10 @@
     "valid": true
   },
   {
+    "text": "நம்பிக்கை மையம்",
+    "valid": true
+  },
+  {
     "text": "நல அறிக்கைகள் & ஆதரவு கண்டறிதல்கள்",
     "valid": true
   },
@@ -67349,6 +67925,10 @@
   },
   {
     "text": "நாடு: {country}",
+    "valid": true
+  },
+  {
+    "text": "நாடுகள்: {countries}",
     "valid": true
   },
   {
@@ -67525,6 +68105,10 @@
   },
   {
     "text": "நிகழ்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வுகள் இல்லை.",
     "valid": true
   },
   {
@@ -68041,6 +68625,10 @@
   },
   {
     "text": "நிறுவனங்கள் இதை மாற்றலாம்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனங்கள் பட்டியலிடப்படவில்லை.",
     "valid": true
   },
   {
@@ -68672,6 +69260,10 @@
     "valid": true
   },
   {
+    "text": "நேரங்கள் {zone} இல் உள்ளன.",
+    "valid": true
+  },
+  {
     "text": "நேரடி",
     "valid": true
   },
@@ -68837,6 +69429,10 @@
   },
   {
     "text": "பகுதி {number} விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பகுதி இயங்கவில்லை",
     "valid": true
   },
   {
@@ -70956,6 +71552,10 @@
     "valid": true
   },
   {
+    "text": "பாதிக்கப்பட்டவை: {parts}",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்பது",
     "valid": true
   },
@@ -71684,6 +72284,10 @@
     "valid": true
   },
   {
+    "text": "பெரிய பாதிப்பு",
+    "valid": true
+  },
+  {
     "text": "பெரியவர்கள்",
     "valid": true
   },
@@ -71837,6 +72441,10 @@
   },
   {
     "text": "பொதுத் தேர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "பொதுப் பக்கத்தைத் திற",
     "valid": true
   },
   {
@@ -72752,6 +73360,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் பெயர்",
     "valid": true
   },
@@ -73069,6 +73681,10 @@
   },
   {
     "text": "மிக முக்கியம்",
+    "valid": true
+  },
+  {
+    "text": "மிகக் கடுமையான பாதிப்பு",
     "valid": true
   },
   {
@@ -74108,6 +74724,10 @@
     "valid": true
   },
   {
+    "text": "மெதுவாக உள்ளது",
+    "valid": true
+  },
+  {
     "text": "மெய்நிகர் அட்டை",
     "valid": true
   },
@@ -74272,6 +74892,10 @@
     "valid": true
   },
   {
+    "text": "மொபைல் ஒத்திசைவு",
+    "valid": true
+  },
+  {
     "text": "மொபைல் செயலிகளை நிர்வகிக்க",
     "valid": true
   },
@@ -74333,6 +74957,10 @@
   },
   {
     "text": "யுபிஐ",
+    "valid": true
+  },
+  {
+    "text": "ரகசியத்தன்மை ஒப்பந்தத்தின் கீழ் அறிக்கை பகிரப்படும்.",
     "valid": true
   },
   {
@@ -75521,6 +76149,10 @@
   },
   {
     "text": "வழங்கியவர்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கியவர்: {issuer}",
     "valid": true
   },
   {

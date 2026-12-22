@@ -4,6 +4,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { Home } from "../pages/Home";
 import { NotFound } from "../pages/NotFound";
 import { PublicEnquiry } from "../pages/PublicEnquiry";
+import { PublicTrust } from "../pages/PublicTrust";
 import { SignIn } from "../pages/SignIn";
 import { MODULES, type ModuleEntry } from "./modules";
 import { RouteGuard } from "./RouteGuard";
@@ -37,6 +38,7 @@ export function appRoutes(modules: readonly ModuleEntry[] = MODULES): RouteObjec
   return [
     { path: "/sign-in", element: <SignIn /> },
     { path: "/apply/:formId", element: <PublicEnquiry /> },
+    { path: "/trust", element: <PublicTrust /> },
     {
       path: "/",
       element: (
