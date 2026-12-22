@@ -107,9 +107,10 @@
 | NEX-743 | Build (M55/M57): link shop variants to their M57 store (`stockStoreId`) — migration `0127` — split (D230) — **SP** | D | done | Codex | 721 |
 | NEX-744 | Build (M55/M57): M57 stock movements from till sales, returns and order collection — split from NEX-743 (D230) — **SP** | D | planned | → Codex | 743 (migration) |
 | NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | done | Gemini | 721 |
-| NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
-| NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
-| NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
+| NEX-723 | Build (M54): pre-order collection at the till, spending limits through the shared check (NEX-721) — split: refunds and voids are NEX-751 (D234) — **SP** | D | planned | → Codex | 721 |
+| NEX-751 | Build (M54): sale refunds and voids as reversing ledger entries (append-only) — migration — split from NEX-723 (D234) — **SP** | D | draft | — | 723 (migration) |
+| NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723, 751 |
+| NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 751 |
 | NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
 | NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | planned | → Gemini | 726 |
 | NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | draft | — | 725, 727 |
