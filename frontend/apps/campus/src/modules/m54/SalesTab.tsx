@@ -1,4 +1,9 @@
-import { PosPaymentSchema, type PosPayment, type PosSale } from "@nexus/contracts";
+import {
+  PosPaymentSchema,
+  type PosPayment,
+  type PosSale,
+  type PosSaleRefund,
+} from "@nexus/contracts";
 import {
   formatDateTime,
   formatMoney,
@@ -7,7 +12,7 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { usePosSales, useRecordPosSale } from "@nexus/services";
+import { usePosSaleRefunds, usePosSales, useRecordPosSale } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -15,6 +20,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { card } from "./MenusTab";
+import { RefundDialog } from "./RefundDialog";
 import { TillSaleForm } from "./TillSaleForm";
 
 const PAYMENT_TONE: Readonly<Record<PosPayment, "info" | "neutral" | "success">> = {
@@ -32,6 +38,7 @@ export function SalesTab() {
   const [payment, setPayment] = useState<PosPayment | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const sales = usePosSales(payment === "" ? {} : { payment });
+  const refunds = usePosSaleRefunds();
   const recordSale = useRecordPosSale();
 
   const options = [
@@ -70,7 +77,12 @@ export function SalesTab() {
       ) : (
         <ul aria-label={t("m54.tab.sales")} className="grid gap-2 sm:grid-cols-2">
           {sales.data.items.map((sale) => (
-            <PosSaleRow key={sale.id} sale={sale} />
+            <PosSaleRow
+              key={sale.id}
+              sale={sale}
+              refunds={refunds.data?.items.filter((row) => row.saleId === sale.id) ?? null}
+              onNotice={setNotice}
+            />
           ))}
         </ul>
       )}
@@ -78,7 +90,16 @@ export function SalesTab() {
   );
 }
 
-function PosSaleRow({ sale }: { readonly sale: PosSale }) {
+function PosSaleRow({
+  sale,
+  refunds,
+  onNotice,
+}: {
+  readonly sale: PosSale;
+  /** `null` while the refunds are unknown: no badge and no refund button. */
+  readonly refunds: readonly PosSaleRefund[] | null;
+  readonly onNotice: (key: MessageKey) => void;
+}) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -87,6 +108,8 @@ function PosSaleRow({ sale }: { readonly sale: PosSale }) {
     sale.buyerRefId ?? "",
   );
   const buyer = sale.buyerKind === "guest" ? t("m54.sale.buyer.guest") : resolvedName;
+  const time = formatDateTime(sale.at, { locale: safeLocale, timeZone });
+  const refunded = (refunds ?? []).reduce((sum, row) => sum + row.total, 0);
 
   return (
     <li className={card}>
@@ -96,9 +119,7 @@ function PosSaleRow({ sale }: { readonly sale: PosSale }) {
           {formatMoney(sale.total, sale.currency, safeLocale)}
         </span>
       </div>
-      <p className="text-body-sm text-text-secondary">
-        {formatDateTime(sale.at, { locale: safeLocale, timeZone })}
-      </p>
+      <p className="text-body-sm text-text-secondary">{time}</p>
       <p className="text-body-sm text-text-secondary">
         {t("m54.sale.linesCount", { count: sale.lines.length })}
       </p>
@@ -109,7 +130,24 @@ function PosSaleRow({ sale }: { readonly sale: PosSale }) {
         {sale.allergyOverride !== null && (
           <Badge tone="warning">{t("m54.sale.allergyOverride")}</Badge>
         )}
+        {refunds !== null && refunds.length > 0 && (
+          <Badge tone="danger">
+            {refunds.some((row) => row.kind === "void")
+              ? t("m54.refund.voided")
+              : t("m54.refund.refunded", {
+                  amount: formatMoney(refunded, sale.currency, safeLocale),
+                })}
+          </Badge>
+        )}
       </div>
+      {refunds !== null && (
+        <RefundDialog
+          sale={sale}
+          refunds={refunds}
+          saleName={`${buyer}, ${time}`}
+          onNotice={onNotice}
+        />
+      )}
     </li>
   );
 }
