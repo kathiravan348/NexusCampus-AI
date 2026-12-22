@@ -79,6 +79,23 @@ describe("M66 read handlers", () => {
     consent.decision = "given";
     consent.medicalNoteShared = true;
     consent.tripVersion = trip.currentVersion;
+    const allergy = ofTenant(mockDb.allergies, rv)[0]!;
+    mockDb.allergies = mockDb.allergies.filter((row) => row.learnerId !== consent.learnerId);
+    mockDb.allergies.push(
+      ...Array.from({ length: 20 }, (_, index) => ({
+        ...allergy,
+        id: `allergy-a-${String(index).padStart(2, "0")}`,
+        learnerId: consent.learnerId,
+        severity: "mild" as const,
+        allergen: `Mild ${index}`,
+      })),
+      ...(["anaphylaxis", "severe", "moderate"] as const).map((severity) => ({
+        ...allergy,
+        id: `allergy-z-${severity}`,
+        learnerId: consent.learnerId,
+        severity,
+      })),
+    );
     const medication = ofTenant(mockDb.medicationOrders, rv)[0]!;
     mockDb.medicationOrders.push(
       {
@@ -107,10 +124,21 @@ describe("M66 read handlers", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
     const summaries = summary.parse(await response.json()).items;
     expect(summaries.map((row) => row.learnerId)).toEqual([consent.learnerId]);
+    expect(summaries[0]!.allergies.map((row) => row.severity)).toEqual([
+      "anaphylaxis",
+      "severe",
+      "moderate",
+      ...Array(17).fill("mild"),
+    ]);
+    expect(summaries[0]!.allergies.slice(3).map((row) => row.allergen)).toEqual(
+      Array.from({ length: 17 }, (_, index) => `Mild ${index}`),
+    );
     expect(summaries[0]!.medications.map((row) => row.name)).toContain("Active sample");
     expect(summaries[0]!.medications.map((row) => row.name)).not.toContain("Ended sample");
     expect((await get("/trip-medical-summaries", user.id)).status).toBe(422);
-    expect((await get(`/trip-medical-summaries?tripId=${TRIP.ls.garden}`, user.id)).status).toBe(404);
+    expect((await get(`/trip-medical-summaries?tripId=${TRIP.ls.garden}`, user.id)).status).toBe(
+      404,
+    );
     expect((await get(path, USER.rvHelen)).status).toBe(403);
     expect((await get(path, USER.rvGrace)).status).toBe(403);
     for (const date of ["2026-12-09T12:00:00Z", "2026-12-12T12:00:00Z"]) {
@@ -126,6 +154,12 @@ describe("M66 read handlers", () => {
     consent.tripVersion = trip.currentVersion + 1;
     expect(await read(get(path, user.id), summary)).toEqual([]);
     consent.tripVersion = trip.currentVersion;
+    mockDb.tripConsents.push({
+      ...consent,
+      id: "other-guardian-consent",
+      guardianPersonId: "other-guardian",
+    });
+    expect(await read(get(path, user.id), summary)).toHaveLength(1);
     mockDb.tripConsents.push({
       ...consent,
       id: "withdrawal",

@@ -1,6 +1,6 @@
 """Date-limited, consented health summaries for the trip leader."""
 
-from sqlalchemy import or_, select
+from sqlalchemy import case, or_, select
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
@@ -47,7 +47,10 @@ async def summaries(
         .order_by(TripConsent.learner_id, TripConsent.guardian_person_id, TripConsent.at.desc(), TripConsent.id.desc())
         .subquery()
     )
-    eligible = select(latest.c.learner_id).where(latest.c.decision == "given", latest.c.medical_note_shared)
+    dissenting = select(latest.c.learner_id).where(latest.c.decision != "given")
+    eligible = select(latest.c.learner_id).where(
+        latest.c.decision == "given", latest.c.medical_note_shared, latest.c.learner_id.not_in(dissenting)
+    )
     learners = (
         select(TripLearner)
         .where(TripLearner.trip_id == trip.id, TripLearner.learner_id.in_(eligible))
@@ -56,8 +59,12 @@ async def summaries(
 
     async def summary(auth: Authorized, learner: TripLearner) -> TripMedicalSummaryOut:
         allergies = []
+        severity_rank = case({"anaphylaxis": 0, "severe": 1, "moderate": 2, "mild": 3}, value=Allergy.severity)
         for row in await auth.ctx.db.scalars(
-            select(Allergy).where(Allergy.learner_id == learner.learner_id).order_by(Allergy.id).limit(20)
+            select(Allergy)
+            .where(Allergy.learner_id == learner.learner_id)
+            .order_by(severity_rank, Allergy.id)
+            .limit(20)
         ):
             value = await reveal(row, AllergyOut, cipher)
             allergies.append(TripAllergyOut(allergen=value.allergen, severity=value.severity, reaction=value.reaction))
@@ -83,10 +90,14 @@ async def summaries(
                 )
             )
         return TripMedicalSummaryOut(
-            trip_id=trip.id, learner_id=learner.learner_id, allergies=allergies, medications=medications,
-            available_from=start, available_to=end,
+            trip_id=trip.id,
+            learner_id=learner.learner_id,
+            allergies=allergies,
+            medications=medications,
+            available_from=start,
+            available_to=end,
         )
 
     result = await mapped_page(auth, learners, page, summary)
-    await audit(auth, "m66.medical_summary.read", "trip", trip.id, "allergies", "medications")
+    await audit(auth, "m66.medicalSummary.read", "trip", trip.id, "allergies", "medications")
     return result

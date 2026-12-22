@@ -21,6 +21,7 @@ import { appendAudit } from "./write";
 const READ = { module: "M66", permission: "m66.trips.read" } as const;
 const MANAGE = { module: "M66", permission: "m66.trips.manage" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
+const allergySeverityRank = { anaphylaxis: 0, severe: 1, moderate: 2, mild: 3 } as const;
 
 function activeStaff(viewer: Viewer) {
   const today = tenantDate(viewer.tenantId);
@@ -96,7 +97,9 @@ export const m66Handlers = [
     if (!viewer.permissions.has("m66.rollcall.record")) throw new ApiFailure("forbidden");
     const parsed = IdSchema.safeParse(ctx.url.searchParams.get("tripId")?.trim());
     if (!parsed.success) {
-      return apiError(422, "invalid_request", [{ path: "tripId", message: "Invalid filter value" }]);
+      return apiError(422, "invalid_request", [
+        { path: "tripId", message: "Invalid filter value" },
+      ]);
     }
     const tripId = parsed.data;
     const trip = found(ofTenant(mockDb.trips, tenantId).find((row) => row.id === tripId));
@@ -127,11 +130,13 @@ export const m66Handlers = [
       latest.set(consent.learnerId, guardians);
     }
     const rows = trip.learnerIds
-      .filter((id) =>
-        [...(latest.get(id)?.values() ?? [])].some(
-          (row) => row.decision === "given" && row.medicalNoteShared,
-        ),
-      )
+      .filter((id) => {
+        const consents = [...(latest.get(id)?.values() ?? [])];
+        return (
+          consents.every((row) => row.decision === "given") &&
+          consents.some((row) => row.medicalNoteShared)
+        );
+      })
       .map((learnerId) => ({
         tripId,
         learnerId,
@@ -139,7 +144,11 @@ export const m66Handlers = [
         availableTo,
         allergies: ofTenant(mockDb.allergies, tenantId)
           .filter((row) => row.learnerId === learnerId)
-          .sort((a, b) => a.id.localeCompare(b.id))
+          .sort(
+            (a, b) =>
+              allergySeverityRank[a.severity] - allergySeverityRank[b.severity] ||
+              a.id.localeCompare(b.id),
+          )
           .slice(0, 20)
           .map(({ allergen, severity, reaction }) => ({ allergen, severity, reaction })),
         medications: ofTenant(mockDb.medicationOrders, tenantId)
@@ -163,7 +172,7 @@ export const m66Handlers = [
     response.headers.set("Cache-Control", "no-store");
     await appendAudit(viewer, {
       module: "M66",
-      action: "m66.medical_summary.read",
+      action: "m66.medicalSummary.read",
       targetType: "trip",
       targetId: tripId,
       fields: ["allergies", "medications"],
