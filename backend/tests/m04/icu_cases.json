@@ -712,6 +712,10 @@
     "valid": true
   },
   {
+    "text": "A key proves that an app comes from you. The key itself is never shown.",
+    "valid": true
+  },
+  {
     "text": "A matching name already exists in this institution.",
     "valid": true
   },
@@ -2852,6 +2856,10 @@
     "valid": true
   },
   {
+    "text": "App ID:",
+    "valid": true
+  },
+  {
     "text": "Appeal drafts",
     "valid": true
   },
@@ -3153,6 +3161,10 @@
   },
   {
     "text": "Approving this draft supersedes the current approved version.",
+    "valid": true
+  },
+  {
+    "text": "Apps",
     "valid": true
   },
   {
@@ -3876,7 +3888,15 @@
     "valid": true
   },
   {
+    "text": "Being built",
+    "valid": true
+  },
+  {
     "text": "Being prepared",
+    "valid": true
+  },
+  {
+    "text": "Being set up",
     "valid": true
   },
   {
@@ -4157,6 +4177,18 @@
   },
   {
     "text": "Building works",
+    "valid": true
+  },
+  {
+    "text": "Builds",
+    "valid": true
+  },
+  {
+    "text": "Builds of {name}",
+    "valid": true
+  },
+  {
+    "text": "Built",
     "valid": true
   },
   {
@@ -10208,6 +10240,10 @@
     "valid": true
   },
   {
+    "text": "Fingerprint (SHA-256):",
+    "valid": true
+  },
+  {
     "text": "Fire",
     "valid": true
   },
@@ -10372,7 +10408,15 @@
     "valid": true
   },
   {
+    "text": "For everyone",
+    "valid": true
+  },
+  {
     "text": "For families",
+    "valid": true
+  },
+  {
+    "text": "For invited testers",
     "valid": true
   },
   {
@@ -10381,6 +10425,10 @@
   },
   {
     "text": "For me",
+    "valid": true
+  },
+  {
+    "text": "For our own testing",
     "valid": true
   },
   {
@@ -11025,6 +11073,10 @@
   },
   {
     "text": "Held by",
+    "valid": true
+  },
+  {
+    "text": "Help: {address}",
     "valid": true
   },
   {
@@ -12932,6 +12984,10 @@
     "valid": true
   },
   {
+    "text": "Made {time}",
+    "valid": true
+  },
+  {
     "text": "Main",
     "valid": true
   },
@@ -13924,6 +13980,10 @@
     "valid": true
   },
   {
+    "text": "Mobile apps",
+    "valid": true
+  },
+  {
     "text": "Mobile sync",
     "valid": true
   },
@@ -14604,6 +14664,10 @@
     "valid": true
   },
   {
+    "text": "No app yet.",
+    "valid": true
+  },
+  {
     "text": "No appeal drafts available.",
     "valid": true
   },
@@ -14717,6 +14781,10 @@
   },
   {
     "text": "No budgets yet.",
+    "valid": true
+  },
+  {
+    "text": "No builds yet.",
     "valid": true
   },
   {
@@ -15664,6 +15732,10 @@
     "valid": true
   },
   {
+    "text": "No signing keys.",
+    "valid": true
+  },
+  {
     "text": "No single sign-on provider is set up yet.",
     "valid": true
   },
@@ -15717,6 +15789,10 @@
   },
   {
     "text": "No stock movements recorded yet.",
+    "valid": true
+  },
+  {
+    "text": "No store pages yet.",
     "valid": true
   },
   {
@@ -16880,6 +16956,10 @@
     "valid": true
   },
   {
+    "text": "Out of use since {time}",
+    "valid": true
+  },
+  {
     "text": "Out-pass approved",
     "valid": true
   },
@@ -17704,6 +17784,10 @@
     "valid": true
   },
   {
+    "text": "Pictures: {shots}. Changed {time}.",
+    "valid": true
+  },
+  {
     "text": "Pie chart",
     "valid": true
   },
@@ -18109,6 +18193,10 @@
   },
   {
     "text": "Privacy impact assessment",
+    "valid": true
+  },
+  {
+    "text": "Privacy policy: {address}",
     "valid": true
   },
   {
@@ -18697,6 +18785,10 @@
   },
   {
     "text": "Ready to collect",
+    "valid": true
+  },
+  {
+    "text": "Ready to send",
     "valid": true
   },
   {
@@ -19625,6 +19717,10 @@
   },
   {
     "text": "Replace this card",
+    "valid": true
+  },
+  {
+    "text": "Replaced",
     "valid": true
   },
   {
@@ -21396,6 +21492,10 @@
     "valid": true
   },
   {
+    "text": "See your institution's own app, how its builds went and what is in the stores.",
+    "valid": true
+  },
+  {
     "text": "See your plan, switch optional modules on or off, and follow this period's usage.",
     "valid": true
   },
@@ -21685,6 +21785,10 @@
   },
   {
     "text": "Sent on {date}",
+    "valid": true
+  },
+  {
+    "text": "Sent to the store",
     "valid": true
   },
   {
@@ -22101,6 +22205,10 @@
   },
   {
     "text": "Signed with a secret that ends in {last4}. Tries: up to {attempts}.",
+    "valid": true
+  },
+  {
+    "text": "Signing keys",
     "valid": true
   },
   {
@@ -22696,6 +22804,10 @@
     "valid": true
   },
   {
+    "text": "Store pages",
+    "valid": true
+  },
+  {
     "text": "Store: {name}",
     "valid": true
   },
@@ -23204,6 +23316,10 @@
     "valid": true
   },
   {
+    "text": "Taken back",
+    "valid": true
+  },
+  {
     "text": "Taken by {name}",
     "valid": true
   },
@@ -23512,7 +23628,15 @@
     "valid": true
   },
   {
+    "text": "The app could not be signed.",
+    "valid": true
+  },
+  {
     "text": "The assigned rooms do not have enough seats.",
+    "valid": true
+  },
+  {
+    "text": "The build did not work.",
     "valid": true
   },
   {
@@ -23761,6 +23885,10 @@
   },
   {
     "text": "The status has changed. Close this dialog to see the latest status.",
+    "valid": true
+  },
+  {
+    "text": "The store is checking it",
     "valid": true
   },
   {
@@ -24689,6 +24817,10 @@
   },
   {
     "text": "Turned down",
+    "valid": true
+  },
+  {
+    "text": "Turned down by the store",
     "valid": true
   },
   {
@@ -26832,6 +26964,10 @@
     "valid": true
   },
   {
+    "text": "Your own app, its builds and store pages",
+    "valid": true
+  },
+  {
     "text": "Your portal could not be loaded.",
     "valid": true
   },
@@ -26968,7 +27104,15 @@
     "valid": true
   },
   {
+    "text": "iPhone and iPad",
+    "valid": true
+  },
+  {
     "text": "iPhone or iPad",
+    "valid": true
+  },
+  {
+    "text": "iPhone और iPad",
     "valid": true
   },
   {
@@ -26977,6 +27121,10 @@
   },
   {
     "text": "iPhone அல்லது iPad",
+    "valid": true
+  },
+  {
+    "text": "iPhone மற்றும் iPad",
     "valid": true
   },
   {
@@ -29360,6 +29508,10 @@
     "valid": true
   },
   {
+    "text": "{name} के बिल्ड",
+    "valid": true
+  },
+  {
     "text": "{name} को सौंपा गया",
     "valid": true
   },
@@ -29417,6 +29569,10 @@
   },
   {
     "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} உருவாக்கங்கள்",
     "valid": true
   },
   {
@@ -29932,6 +30088,10 @@
     "valid": true
   },
   {
+    "text": "{time} को बनाई गई",
+    "valid": true
+  },
+  {
     "text": "{time} को भुगतान",
     "valid": true
   },
@@ -29981,6 +30141,10 @@
   },
   {
     "text": "{time} पर प्रस्थान दर्ज हुआ",
+    "valid": true
+  },
+  {
+    "text": "{time} से उपयोग में नहीं",
     "valid": true
   },
   {
@@ -30037,6 +30201,10 @@
   },
   {
     "text": "{time} முதல் இணையத்தில்",
+    "valid": true
+  },
+  {
+    "text": "{time} முதல் பயன்பாட்டில் இல்லை",
     "valid": true
   },
   {
@@ -31216,6 +31384,10 @@
     "valid": true
   },
   {
+    "text": "अपने संस्थान का ऐप, उसके बिल्ड की स्थिति और स्टोर में क्या है, देखें।",
+    "valid": true
+  },
+  {
     "text": "अपने संस्थान की उपस्थिति, शुल्क, प्रवेश और नामांकन के आँकड़े देखें।",
     "valid": true
   },
@@ -31520,6 +31692,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई ऐप नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई ऑनबोर्डिंग कार्य नहीं",
     "valid": true
   },
@@ -31740,6 +31916,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई बिल्ड नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई बैंक भुगतान फ़ाइल नहीं",
     "valid": true
   },
@@ -31913,6 +32093,10 @@
   },
   {
     "text": "अभी कोई स्क्वाड सदस्य नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई स्टोर पृष्ठ नहीं।",
     "valid": true
   },
   {
@@ -32744,6 +32928,10 @@
     "valid": true
   },
   {
+    "text": "आपका अपना ऐप, उसके बिल्ड और स्टोर पृष्ठ",
+    "valid": true
+  },
+  {
     "text": "आपका उत्तर",
     "valid": true
   },
@@ -33097,6 +33285,10 @@
   },
   {
     "text": "आमंत्रित",
+    "valid": true
+  },
+  {
+    "text": "आमंत्रित परीक्षकों के लिए",
     "valid": true
   },
   {
@@ -35312,11 +35504,19 @@
     "valid": true
   },
   {
+    "text": "ऐप ID:",
+    "valid": true
+  },
+  {
     "text": "ऐप इंस्टॉल करें",
     "valid": true
   },
   {
     "text": "ऐप का कोई भी टेक्स्ट, हर भाषा में बदलें।",
+    "valid": true
+  },
+  {
+    "text": "ऐप पर हस्ताक्षर नहीं हो सके।",
     "valid": true
   },
   {
@@ -36756,6 +36956,10 @@
     "valid": true
   },
   {
+    "text": "कुंजी साबित करती है कि ऐप आपका है। कुंजी खुद कभी नहीं दिखाई जाती।",
+    "valid": true
+  },
+  {
     "text": "कुछ गलत हो गया",
     "valid": true
   },
@@ -37585,6 +37789,10 @@
   },
   {
     "text": "कोई स्थिति दर्ज नहीं की गई",
+    "valid": true
+  },
+  {
+    "text": "कोई हस्ताक्षर कुंजी नहीं।",
     "valid": true
   },
   {
@@ -38580,6 +38788,10 @@
     "valid": true
   },
   {
+    "text": "गोपनीयता नीति: {address}",
+    "valid": true
+  },
+  {
     "text": "गोपनीयता प्रभाव आकलन",
     "valid": true
   },
@@ -38893,6 +39105,10 @@
   },
   {
     "text": "चित्र",
+    "valid": true
+  },
+  {
+    "text": "चित्र: {shots}। बदला गया {time}।",
     "valid": true
   },
   {
@@ -44984,6 +45200,10 @@
     "valid": true
   },
   {
+    "text": "फ़िंगरप्रिंट (SHA-256):",
+    "valid": true
+  },
+  {
     "text": "फ़िटनेस",
     "valid": true
   },
@@ -45416,6 +45636,10 @@
     "valid": true
   },
   {
+    "text": "बदली गई",
+    "valid": true
+  },
+  {
     "text": "बदली जा रही है",
     "valid": true
   },
@@ -45429,6 +45653,14 @@
   },
   {
     "text": "बदलें",
+    "valid": true
+  },
+  {
+    "text": "बन गया",
+    "valid": true
+  },
+  {
+    "text": "बन रहा है",
     "valid": true
   },
   {
@@ -45601,6 +45833,14 @@
   },
   {
     "text": "बिल मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "बिल्ड",
+    "valid": true
+  },
+  {
+    "text": "बिल्ड नहीं हो सका।",
     "valid": true
   },
   {
@@ -46260,6 +46500,10 @@
     "valid": true
   },
   {
+    "text": "भेजने के लिए तैयार",
+    "valid": true
+  },
+  {
     "text": "भेजने से पहले उत्तर दर्ज करें।",
     "valid": true
   },
@@ -46393,6 +46637,10 @@
   },
   {
     "text": "मतदान से विरत",
+    "valid": true
+  },
+  {
+    "text": "मदद: {address}",
     "valid": true
   },
   {
@@ -47433,6 +47681,10 @@
   },
   {
     "text": "मोड",
+    "valid": true
+  },
+  {
+    "text": "मोबाइल ऐप",
     "valid": true
   },
   {
@@ -51820,6 +52072,10 @@
     "valid": true
   },
   {
+    "text": "सभी के लिए",
+    "valid": true
+  },
+  {
     "text": "सभी कैंपस",
     "valid": true
   },
@@ -53784,7 +54040,23 @@
     "valid": true
   },
   {
+    "text": "स्टोर को भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "स्टोर जाँच रहा है",
+    "valid": true
+  },
+  {
     "text": "स्टोर देखें",
+    "valid": true
+  },
+  {
+    "text": "स्टोर ने अस्वीकार किया",
+    "valid": true
+  },
+  {
+    "text": "स्टोर पृष्ठ",
     "valid": true
   },
   {
@@ -54304,6 +54576,10 @@
     "valid": true
   },
   {
+    "text": "हमारी अपनी जाँच के लिए",
+    "valid": true
+  },
+  {
     "text": "हमारे वॉल्ट में आपकी कुंजी (BYOK)",
     "valid": true
   },
@@ -54421,6 +54697,10 @@
   },
   {
     "text": "हस्ताक्षर अमान्य — इंस्टॉल न करें",
+    "valid": true
+  },
+  {
+    "text": "हस्ताक्षर कुंजियाँ",
     "valid": true
   },
   {
@@ -55256,6 +55536,10 @@
     "valid": true
   },
   {
+    "text": "அனுப்பத் தயார்",
+    "valid": true
+  },
+  {
     "text": "அனுப்பப்படவில்லை",
     "valid": true
   },
@@ -55504,6 +55788,10 @@
     "valid": true
   },
   {
+    "text": "அனைவருக்கும்",
+    "valid": true
+  },
+  {
     "text": "அனைவரும்",
     "valid": true
   },
@@ -55633,6 +55921,10 @@
   },
   {
     "text": "அமைக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அமைக்கப்படுகிறது",
     "valid": true
   },
   {
@@ -56121,6 +56413,10 @@
   },
   {
     "text": "அழுக்கு",
+    "valid": true
+  },
+  {
+    "text": "அழைக்கப்பட்ட சோதனையாளர்களுக்கு",
     "valid": true
   },
   {
@@ -58756,6 +59052,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் உருவாக்கங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் உள்ளடக்கம் இல்லை",
     "valid": true
   },
@@ -58797,6 +59097,10 @@
   },
   {
     "text": "இன்னும் ஒற்றை உள்நுழைவு வழங்குநர் அமைக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் கடைப் பக்கங்கள் இல்லை.",
     "valid": true
   },
   {
@@ -58897,6 +59201,10 @@
   },
   {
     "text": "இன்னும் சுருக்கம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் செயலி இல்லை.",
     "valid": true
   },
   {
@@ -59704,6 +60012,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் சொந்தச் செயலி, அதன் உருவாக்கங்கள், கடைப் பக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "உங்கள் சொந்தச் சேவையகங்களில் இயங்குகிறது",
     "valid": true
   },
@@ -59781,6 +60093,10 @@
   },
   {
     "text": "உங்கள் நிறுவனத்தின் கண்காணிக்கப்படும் தேர்வு அமர்வுகள் இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் நிறுவனத்தின் சொந்தச் செயலி, அதன் உருவாக்கங்களின் நிலை, கடைகளில் உள்ளவை ஆகியவற்றைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -60216,6 +60532,10 @@
     "valid": true
   },
   {
+    "text": "உதவி: {address}",
+    "valid": true
+  },
+  {
     "text": "உதவித் தொழில்நுட்பம்",
     "valid": true
   },
@@ -60320,6 +60640,14 @@
     "valid": true
   },
   {
+    "text": "உருவாகிறது",
+    "valid": true
+  },
+  {
+    "text": "உருவாக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "உருவாக்கப்பட்டது",
     "valid": true
   },
@@ -60328,11 +60656,23 @@
     "valid": true
   },
   {
+    "text": "உருவாக்கம் வெற்றி பெறவில்லை.",
+    "valid": true
+  },
+  {
     "text": "உருவாக்கிய நாள் {date}",
     "valid": true
   },
   {
     "text": "உருவாக்கியது",
+    "valid": true
+  },
+  {
+    "text": "உருவாக்கியது: {time}",
+    "valid": true
+  },
+  {
+    "text": "உருவானது",
     "valid": true
   },
   {
@@ -60773,6 +61113,10 @@
   },
   {
     "text": "எ.கா. m02.user.invited",
+    "valid": true
+  },
+  {
+    "text": "எங்கள் சொந்தச் சோதனைக்கு",
     "valid": true
   },
   {
@@ -62192,6 +62536,14 @@
     "valid": true
   },
   {
+    "text": "கடை சரிபார்க்கிறது",
+    "valid": true
+  },
+  {
+    "text": "கடை மறுத்தது",
+    "valid": true
+  },
+  {
     "text": "கடை விற்பனை",
     "valid": true
   },
@@ -62205,6 +62557,10 @@
   },
   {
     "text": "கடை விற்பனையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "கடைக்கு அனுப்பப்பட்டது",
     "valid": true
   },
   {
@@ -62273,6 +62629,10 @@
   },
   {
     "text": "கடைசியாகப் புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கடைப் பக்கங்கள்",
     "valid": true
   },
   {
@@ -64480,6 +64840,14 @@
     "valid": true
   },
   {
+    "text": "கையொப்பச் சாவிகள்",
+    "valid": true
+  },
+  {
+    "text": "கையொப்பச் சாவிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கையொப்பமிட்ட படிவத்தின் ஸ்கேனைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -64493,6 +64861,10 @@
   },
   {
     "text": "கையொப்பம் செல்லும்",
+    "valid": true
+  },
+  {
+    "text": "கைரேகை (SHA-256):",
     "valid": true
   },
   {
@@ -65852,7 +66224,19 @@
     "valid": true
   },
   {
+    "text": "செயலி ID:",
+    "valid": true
+  },
+  {
+    "text": "செயலி உங்களிடமிருந்து வந்தது என்பதைச் சாவி நிரூபிக்கிறது. சாவி ஒருபோதும் காட்டப்படுவதில்லை.",
+    "valid": true
+  },
+  {
     "text": "செயலி வெளியீடுகளைச் சமர்ப்பிக்க",
+    "valid": true
+  },
+  {
+    "text": "செயலிகள்",
     "valid": true
   },
   {
@@ -65861,6 +66245,10 @@
   },
   {
     "text": "செயலியில்",
+    "valid": true
+  },
+  {
+    "text": "செயலியில் கையொப்பமிட முடியவில்லை.",
     "valid": true
   },
   {
@@ -66981,6 +67369,10 @@
   },
   {
     "text": "தனியுரிமை தாக்க மதிப்பீட்டைப் பதிவேற்றுக",
+    "valid": true
+  },
+  {
+    "text": "தனியுரிமைக் கொள்கை: {address}",
     "valid": true
   },
   {
@@ -70865,6 +71257,10 @@
   },
   {
     "text": "படங்கள் மற்றும் உரை",
+    "valid": true
+  },
+  {
+    "text": "படங்கள்: {shots}. மாற்றியது {time}.",
     "valid": true
   },
   {
@@ -76241,6 +76637,10 @@
   },
   {
     "text": "மொபைல் செயலிகளைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "மொபைல் செயலிகள்",
     "valid": true
   },
   {

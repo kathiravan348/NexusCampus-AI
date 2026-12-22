@@ -58,7 +58,7 @@
 | NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | draft | — | 677 |
 | NEX-678 | Screens (M78): website builder, read only (D254) — **SP** | C | done | Claude | 759 |
 | NEX-768 | Website editing (M78): edit pages, publish, decide on AI drafts, domain (D254) — **SP** | C | draft | — | 678 |
-| NEX-679 | Screens (M77): white-label app profiles, builds and store pages, read only (D255) — **SP** | C | planned | → Claude | 760 |
+| NEX-679 | Screens (M77): white-label app profiles, builds and store pages, read only (D255) — **SP** | C | ready-for-review | Claude | 760 |
 | NEX-769 | Mobile app actions (M77): edit profiles and store pages, ask for builds, send releases, rotate keys (D255) — **SP** | C | draft | — | 679 |
 | NEX-680 | Screens (M79): Edge node console (L3) | C | draft | — | 672 |
 | NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 761 |
