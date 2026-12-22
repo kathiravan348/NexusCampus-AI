@@ -30,7 +30,7 @@
 | NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | done | Codex | 667 |
 | NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | done | Codex | 745 |
 | NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | done | Codex | 746 |
-| NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | draft | — | 668 |
+| NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | planned | → Codex | 668 |
 | NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) | B | draft | — | 747 |
 | NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | draft | — | 748 |
 | NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 749 |
@@ -105,7 +105,7 @@
 | NEX-742 | Screens (M56): open wallet and bulk open — split from NEX-720 (D229) | C | done | Gemini | 741, 720 |
 | NEX-721 | Build (M55): guardian spending limits enforced on till sales and online orders (`ledger.py`) — split: stock movements are NEX-743 (D229) — **SP** | D | done | Claude | 719 |
 | NEX-743 | Build (M55/M57): link shop variants to their M57 store (`stockStoreId`) — migration `0127` — split (D230) — **SP** | D | done | Codex | 721 |
-| NEX-744 | Build (M55/M57): M57 stock movements from till sales, returns and order collection — split from NEX-743 (D230) — **SP** | D | draft | — | 743 (migration) |
+| NEX-744 | Build (M55/M57): M57 stock movements from till sales, returns and order collection — split from NEX-743 (D230) — **SP** | D | planned | → Codex | 743 (migration) |
 | NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | done | Gemini | 721 |
 | NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
