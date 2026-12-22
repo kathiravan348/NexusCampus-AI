@@ -1,49 +1,16 @@
 ﻿import {
   PosSaleInputSchema,
   PosSaleSchema,
+  type Learner,
   type PosSaleInput,
-  type Wallet,
 } from "@nexus/contracts";
 import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
+import { checkSpendingLimit } from "./m56-limits";
 import { found } from "./route";
 import { allergyMatch, input, tenantRow, writeM54 } from "./m54-writes";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
 import { json, newId } from "./write";
-
-function checkLimit(wallet: Wallet, sale: PosSaleInput) {
-  const limit = mockDb.spendingLimits.find(
-    (row) => row.tenantId === wallet.tenantId && row.walletId === wallet.id,
-  );
-  if (!limit) return;
-  const day = tenantDate(wallet.tenantId, new Date(sale.at));
-  const monday = new Date(day + "T00:00:00Z");
-  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-  const start = monday.toISOString().slice(0, 10);
-  const sunday = new Date(monday);
-  sunday.setUTCDate(sunday.getUTCDate() + 6);
-  const end = sunday.toISOString().slice(0, 10);
-  let daily = sale.total;
-  let weekly = sale.total;
-  for (const entry of mockDb.walletEntries) {
-    if (
-      entry.tenantId !== wallet.tenantId ||
-      entry.walletId !== wallet.id ||
-      entry.kind !== "purchase"
-    )
-      continue;
-    const date = tenantDate(wallet.tenantId, new Date(entry.at));
-    if (date === day) daily -= entry.amount;
-    if (date >= start && date <= end) weekly -= entry.amount;
-  }
-  if (
-    limit.blockedCategories.includes("canteen") ||
-    (limit.dailyLimit !== null && daily > limit.dailyLimit) ||
-    (limit.weeklyLimit !== null && weekly > limit.weeklyLimit)
-  ) {
-    throw new ApiFailure("conflict");
-  }
-}
 
 function walletPosting(tenantId: string, sale: PosSaleInput, id: string, staffId: string) {
   const wallet = found(
@@ -55,7 +22,7 @@ function walletPosting(tenantId: string, sale: PosSaleInput, id: string, staffId
         row.currency === sale.currency,
     ),
   );
-  checkLimit(wallet, sale);
+  checkSpendingLimit(wallet.id, "canteen", sale.total, sale.at);
   const entry = prepareWalletEntry(wallet, {
     id: newId("wallet-entry"),
     tenantId,
@@ -74,13 +41,29 @@ function walletPosting(tenantId: string, sale: PosSaleInput, id: string, staffId
   return { wallet, entry };
 }
 
+/** The buyer's own placed pre-order on this campus, or null when the sale names none. */
+function placedOrder(
+  tenantId: string,
+  orderId: string | null | undefined,
+  campusId: string,
+  learner: Learner | null,
+) {
+  if (orderId == null) return null;
+  const order = tenantRow(mockDb.preOrders, tenantId, orderId);
+  if (order.learnerId !== learner?.id) throw new ApiFailure("not_found");
+  const menu = tenantRow(mockDb.dailyMenus, tenantId, order.dailyMenuId);
+  if (order.status !== "placed" || menu.campusId !== campusId) throw new ApiFailure("conflict");
+  return order;
+}
+
 export const m54TillWriteHandlers = [
   writeM54(
     "post",
     "/pos-sales",
     "m54.pos.sell",
     (ctx) => {
-      const { overrideReason, ...sale } = input(PosSaleInputSchema, ctx.raw);
+      const body = input(PosSaleInputSchema, ctx.raw);
+      const { overrideReason, preOrderId, ...sale } = body;
       const { tenantId, staffId } = ctx;
       const existing = mockDb.posSales.find(
         (row) => row.tenantId === tenantId && row.clientId === sale.clientId,
@@ -121,12 +104,10 @@ export const m54TillWriteHandlers = [
         )
           throw new ApiFailure("conflict");
       }
+      const order = placedOrder(tenantId, preOrderId, sale.campusId, learner);
       const id = newId("pos-sale");
       if (sale.payment === "wallet" && !profile) throw new ApiFailure("conflict");
-      const posting =
-        sale.payment === "wallet"
-          ? walletPosting(tenantId, { ...sale, overrideReason }, id, staffId)
-          : null;
+      const posting = sale.payment === "wallet" ? walletPosting(tenantId, body, id, staffId) : null;
       const row = input(PosSaleSchema, {
         ...sale,
         id,
@@ -141,9 +122,13 @@ export const m54TillWriteHandlers = [
         targetType: "posSale",
         fields: Object.keys(row),
         override: matched,
+        also: order
+          ? [{ targetType: "preOrder", targetId: order.id, fields: ["status", "updatedAt"] }]
+          : [],
         apply: () => {
           if (posting) appendWalletEntry(posting.wallet, posting.entry);
           mockDb.posSales.push(row);
+          if (order) Object.assign(order, { status: "collected", updatedAt: ctx.now });
         },
       };
     },

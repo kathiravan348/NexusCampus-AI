@@ -238,6 +238,16 @@ it("validates strict inputs and preserves stored invariants", () => {
   expect(PosSaleInputSchema.safeParse(sale).success).toBe(true);
   expect(PosSaleInputSchema.safeParse({ ...sale, total: -1 }).success).toBe(false);
   expect(PosSaleInputSchema.safeParse({ ...sale, deviceId: null }).success).toBe(false);
+  const learnerSale = { ...sale, buyerKind: "learner", buyerRefId: "profile" };
+  expect(PosSaleInputSchema.safeParse({ ...learnerSale, preOrderId: "order" }).success).toBe(true);
+  expect(PosSaleInputSchema.safeParse({ ...learnerSale, preOrderId: null }).success).toBe(true);
+  for (const buyer of [
+    { buyerKind: "guest", buyerRefId: null },
+    { buyerKind: "staff", buyerRefId: "profile" },
+  ]) {
+    const result = PosSaleInputSchema.safeParse({ ...sale, ...buyer, preOrderId: "order" });
+    expect(result.error?.issues.map((row) => row.path.join("."))).toEqual(["preOrderId"]);
+  }
   expect(
     ForecastDecisionInputSchema.safeParse({ decision: "edited", lines: forecast.lines }).success,
   ).toBe(true);

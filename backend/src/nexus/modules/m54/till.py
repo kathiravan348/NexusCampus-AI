@@ -1,8 +1,7 @@
 """Append-only till recording and spending-limit enforcement."""
 
-from datetime import datetime, time, timedelta
+from datetime import UTC, datetime
 from uuid import uuid4
-from zoneinfo import ZoneInfo
 
 from pydantic.alias_generators import to_camel
 from sqlalchemy import func, select
@@ -11,53 +10,18 @@ from sqlalchemy.exc import IntegrityError
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
-from nexus.modules.m01.models import Campus, Institution
+from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
-from nexus.modules.m47.service import conflict, forbidden, not_found
+from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m54 import service
-from nexus.modules.m54.models import MealPlan, PosSale, PosSaleLine
+from nexus.modules.m54.models import DailyMenu, MealPlan, PosSale, PosSaleLine, PreOrder
 from nexus.modules.m54.schemas import PosSaleIn, PosSaleOut
-from nexus.modules.m56.ledger import post_entry
-from nexus.modules.m56.models import SpendingLimit, Wallet, WalletEntry
+from nexus.modules.m56.ledger import check_limit, post_entry
+from nexus.modules.m56.models import Wallet
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.writes import _constraint_name
 from nexus.modules.m61.service import tenant_date
-
-
-async def check_limit(writer: Writer, wallet: Wallet, data: PosSaleIn) -> None:
-    auth = writer.auth
-    limit = await auth.ctx.db.scalar(select(SpendingLimit).where(SpendingLimit.wallet_id == wallet.id))
-    if limit is None:
-        return
-    zone_name = await auth.ctx.db.scalar(select(Institution.time_zone).order_by(Institution.id).limit(1))
-    if zone_name is None:
-        raise forbidden()
-    zone = ZoneInfo(zone_name)
-    day = data.at.astimezone(zone).date()
-    monday = day - timedelta(days=day.weekday())
-    start = datetime.combine(monday, time.min, zone)
-    end = datetime.combine(monday + timedelta(days=7), time.min, zone)
-    daily = weekly = data.total
-    entries = await auth.ctx.db.execute(
-        select(WalletEntry.at, WalletEntry.amount).where(
-            WalletEntry.wallet_id == wallet.id,
-            WalletEntry.kind == "purchase",
-            WalletEntry.at >= start,
-            WalletEntry.at < end,
-        )
-    )
-    for instant, amount in entries:
-        entry_day = instant.astimezone(zone).date()
-        if entry_day == day:
-            daily -= amount
-        weekly -= amount
-    if (
-        "canteen" in limit.blocked_categories
-        or (limit.daily_limit is not None and daily > limit.daily_limit)
-        or (limit.weekly_limit is not None and weekly > limit.weekly_limit)
-    ):
-        raise conflict()
 
 
 async def wallet_posting(writer: Writer, data: PosSaleIn, row_id: str) -> str:
@@ -74,7 +38,7 @@ async def wallet_posting(writer: Writer, data: PosSaleIn, row_id: str) -> str:
     )
     if wallet is None:
         raise not_found()
-    await check_limit(writer, wallet, data)
+    await check_limit(writer, wallet, "canteen", data.total, data.at)
     entry = await post_entry(
         writer,
         wallet,
@@ -88,6 +52,19 @@ async def wallet_posting(writer: Writer, data: PosSaleIn, row_id: str) -> str:
         at=data.at,
     )
     return entry.id
+
+
+async def placed_order(writer: Writer, data: PosSaleIn, learner: Learner | None) -> PreOrder | None:
+    """Lock the buyer's own placed pre-order; the caller marks it collected with the sale."""
+    if data.pre_order_id is None:
+        return None
+    order = await service.own_row(writer.auth, PreOrder, data.pre_order_id, lock=True)
+    if learner is None or order.learner_id != learner.id:
+        raise not_found()
+    menu = await service.own_row(writer.auth, DailyMenu, order.daily_menu_id)
+    if order.status != "placed" or menu.campus_id != data.campus_id:
+        raise conflict()
+    return order
 
 
 async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[PosSale, bool]:
@@ -140,6 +117,7 @@ async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[Po
         )
         if plan is None:
             raise conflict()
+    order = await placed_order(writer, data, learner)
     row_id = f"pos-sale-{uuid4()}"
     try:
         async with ctx.db.begin_nested():
@@ -161,7 +139,7 @@ async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[Po
                 override_reason=reason,
                 override_by_staff_profile_id=writer.staff_id if matched else None,
                 recorded_by_staff_profile_id=writer.staff_id,
-                **data.model_dump(exclude={"lines", "override_reason"}),
+                **data.model_dump(exclude={"lines", "override_reason", "pre_order_id"}),
             )
             ctx.db.add(row)
             await ctx.db.flush()
@@ -171,6 +149,9 @@ async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[Po
                     for position, line in enumerate(data.lines)
                 ]
             )
+            if order is not None:
+                order.status = "collected"
+                order.updated_at = datetime.now(UTC)
             await ctx.db.flush()
     except IntegrityError as exc:
         if _constraint_name(exc) in ("uq_pos_sales_client_id", "uq_wallet_entries_tenant_client_id"):
@@ -180,6 +161,8 @@ async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[Po
             raise conflict() from None
         raise
     await writer.audit("posSale", row.id, *(to_camel(name) for name in PosSaleOut.model_fields))
+    if order is not None:
+        await writer.audit("preOrder", order.id, "status", "updatedAt")
     if matched:
         await Writer(auth, "m54.allergy.override", writer.staff_id).audit("posSale", row.id, "allergyOverride")
     return row, True

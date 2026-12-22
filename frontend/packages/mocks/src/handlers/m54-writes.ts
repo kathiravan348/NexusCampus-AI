@@ -38,6 +38,8 @@ interface Result {
   fields: string[];
   apply: () => void;
   override?: boolean;
+  /** Other rows this write changed: audited after the main row. */
+  also?: { targetType: string; targetId: string; fields: string[] }[];
 }
 
 const states = new WeakMap<
@@ -134,6 +136,8 @@ export function writeM54(
         targetId: result.row.id,
         fields: result.fields,
       });
+      for (const target of result.also ?? [])
+        await appendAudit(viewer, { module: "M54", action: permission, ...target });
       if (result.override)
         await appendAudit(viewer, {
           module: "M54",
