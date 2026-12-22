@@ -29,10 +29,13 @@
 | NEX-667 | Fixtures (M73): group & franchise for the Riverside group — split from "Stage 7 fixtures (part 1)" (D231) | B | done | Codex | 666 |
 | NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | done | Codex | 667 |
 | NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | done | Codex | 745 |
-| NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 746 |
-| NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 668 |
+| NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | planned | → Codex | 746 |
+| NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | draft | — | 668 |
+| NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) | B | draft | — | 747 |
+| NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | draft | — | 748 |
+| NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 749 |
 | NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
-| NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 670 |
+| NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 747–749, 670 |
 | NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 669, 671 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |
 | NEX-674 | Screens (M74): report builder, runs, schedules, dashboards | C | draft | — | 670 |
