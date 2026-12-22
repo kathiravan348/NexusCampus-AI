@@ -858,6 +858,7 @@ export const queryKeys = {
     mealPlans: (s: KeyScope, filters: unknown) => scoped(s, "m54", "meal-plans", filters),
     preOrders: (s: KeyScope, filters: unknown) => scoped(s, "m54", "pre-orders", filters),
     posSales: (s: KeyScope, filters: unknown) => scoped(s, "m54", "pos-sales", filters),
+    posSaleRefunds: (s: KeyScope) => scoped(s, "m54", "pos-sale-refunds"),
     demandForecasts: (s: KeyScope, filters: unknown) =>
       scoped(s, "m54", "demand-forecasts", filters),
   },

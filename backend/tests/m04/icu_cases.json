@@ -10264,6 +10264,10 @@
     "valid": true
   },
   {
+    "text": "Give the cash back to the buyer yourself",
+    "valid": true
+  },
+  {
     "text": "Give the role a name, at least one permission and at least one scope.",
     "valid": true
   },
@@ -15372,6 +15376,10 @@
     "valid": true
   },
   {
+    "text": "Not possible — this sale was already refunded or can no longer be voided",
+    "valid": true
+  },
+  {
     "text": "Not published yet",
     "valid": true
   },
@@ -17760,6 +17768,10 @@
     "valid": true
   },
   {
+    "text": "Quality problem",
+    "valid": true
+  },
+  {
     "text": "Quantity",
     "valid": true
   },
@@ -18468,6 +18480,10 @@
     "valid": true
   },
   {
+    "text": "Recorded twice",
+    "valid": true
+  },
+  {
     "text": "Recorded {time}",
     "valid": true
   },
@@ -18536,6 +18552,18 @@
     "valid": true
   },
   {
+    "text": "Refund items",
+    "valid": true
+  },
+  {
+    "text": "Refund or void",
+    "valid": true
+  },
+  {
+    "text": "Refund recorded",
+    "valid": true
+  },
+  {
     "text": "Refund {total} in full?",
     "valid": true
   },
@@ -18545,6 +18573,10 @@
   },
   {
     "text": "Refunded",
+    "valid": true
+  },
+  {
+    "text": "Refunded {amount}",
     "valid": true
   },
   {
@@ -23388,6 +23420,10 @@
     "valid": true
   },
   {
+    "text": "To give back: {amount}",
+    "valid": true
+  },
+  {
     "text": "Today's date & time",
     "valid": true
   },
@@ -24876,6 +24912,14 @@
     "valid": true
   },
   {
+    "text": "Void the whole sale",
+    "valid": true
+  },
+  {
+    "text": "Voided",
+    "valid": true
+  },
+  {
     "text": "Votes against",
     "valid": true
   },
@@ -25365,6 +25409,10 @@
   },
   {
     "text": "Wrong answer penalty: {points}",
+    "valid": true
+  },
+  {
+    "text": "Wrong item",
     "valid": true
   },
   {
@@ -26813,6 +26861,10 @@
   },
   {
     "text": "{count} from pool",
+    "valid": true
+  },
+  {
+    "text": "{count} left to refund",
     "valid": true
   },
   {
@@ -34976,6 +35028,10 @@
     "valid": true
   },
   {
+    "text": "कुछ चीज़ों का रिफ़ंड",
+    "valid": true
+  },
+  {
     "text": "कुछ नहीं",
     "valid": true
   },
@@ -36556,6 +36612,10 @@
     "valid": true
   },
   {
+    "text": "गलत चीज़",
+    "valid": true
+  },
+  {
     "text": "गायब",
     "valid": true
   },
@@ -36617,6 +36677,10 @@
   },
   {
     "text": "गीली",
+    "valid": true
+  },
+  {
+    "text": "गुणवत्ता की समस्या",
     "valid": true
   },
   {
@@ -39152,6 +39216,10 @@
     "valid": true
   },
   {
+    "text": "दो बार दर्ज हुई",
+    "valid": true
+  },
+  {
     "text": "दोपहर का भोजन",
     "valid": true
   },
@@ -39245,6 +39313,10 @@
   },
   {
     "text": "नकद",
+    "valid": true
+  },
+  {
+    "text": "नकद राशि खरीदार को स्वयं लौटाएँ",
     "valid": true
   },
   {
@@ -41309,6 +41381,10 @@
   },
   {
     "text": "पूरी पंक्ति",
+    "valid": true
+  },
+  {
+    "text": "पूरी बिक्री रद्द करें",
     "valid": true
   },
   {
@@ -46292,6 +46368,22 @@
     "valid": true
   },
   {
+    "text": "रिफ़ंड के लिए बाकी: {count}",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड दर्ज किया गया",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड या रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड: {amount}",
+    "valid": true
+  },
+  {
     "text": "रियायतें",
     "valid": true
   },
@@ -46765,6 +46857,10 @@
   },
   {
     "text": "लौटाएं",
+    "valid": true
+  },
+  {
+    "text": "लौटाने की राशि: {amount}",
     "valid": true
   },
   {
@@ -48769,6 +48865,10 @@
   },
   {
     "text": "संबंधित शिक्षार्थी",
+    "valid": true
+  },
+  {
+    "text": "संभव नहीं — इस बिक्री का रिफ़ंड हो चुका है या इसे अब रद्द नहीं किया जा सकता",
     "valid": true
   },
   {
@@ -56576,6 +56676,10 @@
     "valid": true
   },
   {
+    "text": "இருமுறை பதிவானது",
+    "valid": true
+  },
+  {
     "text": "இருவரின் ஒப்புதலுடன் Nexus அவசர அணுகலைப் பயன்படுத்தியது, உடனே உங்களுக்குத் தெரிவித்தது.",
     "valid": true
   },
@@ -62368,6 +62472,10 @@
     "valid": true
   },
   {
+    "text": "சாத்தியமில்லை — இந்த விற்பனைக்கு ஏற்கனவே பணம் திருப்பப்பட்டது அல்லது இதை இனி ரத்து செய்ய முடியாது",
+    "valid": true
+  },
+  {
     "text": "சாத்தியமில்லை — ஏற்கனவே செலுத்தப்பட்டது, செலுத்த எதுவும் இல்லை அல்லது பணப்பையில் போதுமான இருப்பு இல்லை",
     "valid": true
   },
@@ -62533,6 +62641,10 @@
   },
   {
     "text": "சிற்றுண்டி",
+    "valid": true
+  },
+  {
+    "text": "சில உணவுகளுக்குப் பணம் திருப்பு",
     "valid": true
   },
   {
@@ -63904,6 +64016,10 @@
     "valid": true
   },
   {
+    "text": "தரப் பிரச்சினை",
+    "valid": true
+  },
+  {
     "text": "தரவரிசை {rank, number}",
     "valid": true
   },
@@ -64153,6 +64269,10 @@
   },
   {
     "text": "தவறான JSON. செய்திச் சாவிகளை உரையுடன் இணைக்கும் JSON பொருளை வழங்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தவறான உணவு",
     "valid": true
   },
   {
@@ -64560,7 +64680,15 @@
     "valid": true
   },
   {
+    "text": "திருப்ப மீதமுள்ளவை: {count}",
+    "valid": true
+  },
+  {
     "text": "திருப்ப வேண்டியது {date}",
+    "valid": true
+  },
+  {
+    "text": "திருப்பப்பட்டது: {amount}",
     "valid": true
   },
   {
@@ -64589,6 +64717,10 @@
   },
   {
     "text": "திருப்பித் தர வேண்டிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "திருப்பித் தர வேண்டியது: {amount}",
     "valid": true
   },
   {
@@ -67813,6 +67945,14 @@
   },
   {
     "text": "பணம் திருப்பித் தரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பணம் திருப்பு அல்லது ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "பணம் திருப்புதல் பதிவு செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -72492,6 +72632,10 @@
     "valid": true
   },
   {
+    "text": "முழு விற்பனையையும் ரத்து செய்",
+    "valid": true
+  },
+  {
     "text": "முழுக் கருத்தாய்வு",
     "valid": true
   },
@@ -72869,6 +73013,10 @@
   },
   {
     "text": "ரீம்",
+    "valid": true
+  },
+  {
+    "text": "ரொக்கத்தை வாங்குபவரிடம் நீங்களே திருப்பிக் கொடுங்கள்",
     "valid": true
   },
   {

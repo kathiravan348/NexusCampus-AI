@@ -4,6 +4,7 @@
   MealPlanSchema,
   PreOrderSchema,
   DemandForecastSchema,
+  PosSaleRefundSchema,
   PosSaleSchema,
   type MenuItemInput,
   type DailyMenuInput,
@@ -13,6 +14,7 @@
   type ForecastDecisionInput,
   type PosSaleInput,
   type PosSale,
+  type PosSaleRefundInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { Parser } from "../client";
@@ -23,6 +25,7 @@ import { useServices } from "../query";
 const items = (s: KeyScope) => queryKeys.m54.menuItems(s, null).slice(0, -1);
 const menus = (s: KeyScope) => queryKeys.m54.dailyMenus(s, null).slice(0, -2);
 const plans = (s: KeyScope) => queryKeys.m54.mealPlans(s, null).slice(0, -1);
+const wallets = (s: KeyScope) => queryKeys.m56.wallets(s, null).slice(0, -2);
 const orders = (s: KeyScope) => queryKeys.m54.preOrders(s, null).slice(0, -1);
 const forecasts = (s: KeyScope) => queryKeys.m54.demandForecasts(s, null).slice(0, -1);
 
@@ -31,6 +34,7 @@ function useOnlineWrite<T, R>(
   request: (vars: T) => { path: string; body?: unknown },
   schema: Parser<R>,
   prefix: (scope: KeyScope) => QueryKey,
+  also?: (scope: KeyScope, result: R) => QueryKey | null,
 ) {
   const { client, scope } = useServices();
   const qc = useQueryClient();
@@ -45,6 +49,8 @@ function useOnlineWrite<T, R>(
         headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
       });
       await qc.invalidateQueries({ queryKey: prefix(scope) });
+      const queryKey = also?.(scope, result);
+      if (queryKey) await qc.invalidateQueries({ queryKey });
       return result;
     },
   });
@@ -136,6 +142,19 @@ export function useDecideForecast() {
   );
 }
 
+export function useRefundPosSale() {
+  return useOnlineWrite(
+    "POST",
+    ({ saleId, input }: { saleId: string; input: PosSaleRefundInput }) => ({
+      path: `/pos-sales/${encodeURIComponent(saleId)}/refunds`,
+      body: input,
+    }),
+    PosSaleRefundSchema,
+    queryKeys.m54.posSaleRefunds,
+    (s, refund) => (refund.walletEntryId === null ? null : wallets(s)),
+  );
+}
+
 export function useRecordPosSale() {
   const { scope } = useServices();
   const qc = useQueryClient();
@@ -151,8 +170,7 @@ export function useRecordPosSale() {
       if (scope) {
         await qc.invalidateQueries({ queryKey: queryKeys.m54.posSales(scope, null).slice(0, -1) });
         if (body.preOrderId) await qc.invalidateQueries({ queryKey: orders(scope) });
-        if (result.payment === "wallet")
-          await qc.invalidateQueries({ queryKey: queryKeys.m56.wallets(scope, null).slice(0, -2) });
+        if (result.payment === "wallet") await qc.invalidateQueries({ queryKey: wallets(scope) });
       }
       return result;
     },

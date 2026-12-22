@@ -4,6 +4,7 @@ import {
   MealPlanSchema,
   MenuItemSchema,
   PAGE_SIZE_MAX,
+  PosSaleRefundSchema,
   PosSaleSchema,
   PreOrderSchema,
   pageSchema,
@@ -23,6 +24,7 @@ const DailyMenuPage = pageSchema(DailyMenuSchema);
 const MealPlanPage = pageSchema(MealPlanSchema);
 const PreOrderPage = pageSchema(PreOrderSchema);
 const PosSalePage = pageSchema(PosSaleSchema);
+const PosSaleRefundPage = pageSchema(PosSaleRefundSchema);
 const DemandForecastPage = pageSchema(DemandForecastSchema);
 
 export interface MenuItemFilters {
@@ -94,6 +96,13 @@ export function usePosSales(filters: PosSaleFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m54.posSales(s, filters),
     (c, signal) => c.get("/pos-sales", PosSalePage, { ...all, ...filters }, { signal }),
+  );
+}
+
+export function usePosSaleRefunds() {
+  return useScopedQuery(
+    (s) => queryKeys.m54.posSaleRefunds(s),
+    (c, signal) => c.get("/pos-sale-refunds", PosSaleRefundPage, all, { signal }),
   );
 }
 

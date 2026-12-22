@@ -24619,6 +24619,70 @@
     "message": "Not possible — the pre-order was already collected or cancelled, or the wallet balance is too low",
     "description": "Error shown in the canteen till sale dialog when a sale with a chosen pre-order is refused."
   },
+  "m54.refund.open": {
+    "message": "Refund or void",
+    "description": "Button and title of the dialog that refunds items of a canteen sale or voids it."
+  },
+  "m54.refund.items": {
+    "message": "Refund items",
+    "description": "Choice in the canteen refund dialog: refund some items."
+  },
+  "m54.refund.void": {
+    "message": "Void the whole sale",
+    "description": "Choice in the canteen refund dialog: void the whole sale."
+  },
+  "m54.refund.reason": {
+    "message": "Reason",
+    "description": "Label of the reason select in the canteen refund dialog."
+  },
+  "m54.refund.reason.wrongItem": {
+    "message": "Wrong item",
+    "description": "Canteen refund reason: the wrong item was sold."
+  },
+  "m54.refund.reason.quality": {
+    "message": "Quality problem",
+    "description": "Canteen refund reason: a quality problem."
+  },
+  "m54.refund.reason.duplicate": {
+    "message": "Recorded twice",
+    "description": "Canteen refund reason: the sale was recorded twice."
+  },
+  "m54.refund.reason.other": {
+    "message": "Other",
+    "description": "Canteen refund reason: any other reason."
+  },
+  "m54.refund.left": {
+    "message": "{count} left to refund",
+    "description": "How many of a sold item can still be refunded."
+  },
+  "m54.refund.amount": {
+    "message": "To give back: {amount}",
+    "description": "Amount the buyer gets back in the canteen refund dialog."
+  },
+  "m54.refund.cashNote": {
+    "message": "Give the cash back to the buyer yourself",
+    "description": "Note in the canteen refund dialog for a sale that was paid in cash."
+  },
+  "m54.refund.submit": {
+    "message": "Confirm",
+    "description": "Submit button of the canteen refund dialog."
+  },
+  "m54.refund.saved": {
+    "message": "Refund recorded",
+    "description": "Notice after a canteen refund or void was recorded."
+  },
+  "m54.refund.conflict": {
+    "message": "Not possible — this sale was already refunded or can no longer be voided",
+    "description": "Error when the server refuses a canteen refund or void."
+  },
+  "m54.refund.voided": {
+    "message": "Voided",
+    "description": "Badge on a voided canteen sale."
+  },
+  "m54.refund.refunded": {
+    "message": "Refunded {amount}",
+    "description": "Badge on a partly or fully refunded canteen sale, with the amount."
+  },
   "m54.limit.blocked": {
     "message": "A guardian has blocked canteen purchases on this wallet",
     "description": "Error shown in the canteen till sale dialog when a wallet sale is refused because a guardian blocked canteen purchases on the wallet."
