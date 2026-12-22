@@ -906,6 +906,12 @@ export const queryKeys = {
     webhookDeliveries: (s: KeyScope, filters: unknown) =>
       scoped(s, "m75", "webhook-deliveries", filters),
   },
+  m76: {
+    extensions: (s: KeyScope, filters: unknown) => scoped(s, "m76", "extensions", filters),
+    versions: (s: KeyScope, filters: unknown) => scoped(s, "m76", "versions", filters),
+    reviews: (s: KeyScope, filters: unknown) => scoped(s, "m76", "reviews", filters),
+    installs: (s: KeyScope, filters: unknown) => scoped(s, "m76", "installs", filters),
+  },
   m82: {
     status: (): QueryKey => ["public", "m82", "status"],
     incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],
