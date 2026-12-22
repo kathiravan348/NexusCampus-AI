@@ -50,7 +50,8 @@
 | NEX-763 | Mock writes + screens (M73): catalogue, settings, royalties, comparison decisions — split (D248) — **SP** | C | draft | — | 673 |
 | NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
 | NEX-764 | Result rows contract, mock writes + screens (M74): build, run, export, schedule, share, draft decisions — split (D249) — **SP** | C | draft | — | 674 |
-| NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 756 |
+| NEX-675 | Screens (M82): public trust page, in-app trust centre, residency report — **SP** | C | done | Claude | 756 |
+| NEX-765 | Trust centre upkeep (M82): status, incidents and certificates edited by platform staff in the control app; report downloads; take `m82.status.manage` from tenant roles (D250) — **SP** | C | draft | — | 675 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks | C | draft | — | 671 |
 | NEX-677 | Screens (M76): marketplace, installs and approvals | C | draft | — | 758 |
 | NEX-678 | Screens (M78): website builder | C | draft | — | 759 |
@@ -58,7 +59,7 @@
 | NEX-680 | Screens (M79): Edge node console (L3) | C | draft | — | 672 |
 | NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 761 |
 | NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 762 |
-| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682, 763, 764 |
+| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682, 763–765 |
 | NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | draft | — | 683 |
 | NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0120` | D | draft | — | 656–684 |
 | NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0121` | D | draft | — | 685 |
@@ -130,7 +131,7 @@
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
 | NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |
 | NEX-731 | Screens (M60): photo capture / upload and badge print | C | draft | — | 730 |
-| NEX-732 | Build (M67): enforce drive eligibility on apply (server-side refusal, reason codes) + screen message — waits for the Owner: no learner grade point, backlog or graduation year data (D236) | D | draft | — | — |
+| NEX-732 | Build (M67): enforce the drive's programme rule on apply (server-side refusal) + screen message; other rules shown as not checked by the system (D251) — **SP** | D | planned | → Claude | — |
 | NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | done | Claude | 727 (message files) |
 | NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |
 | NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | done | Gemini | — |

@@ -35666,5 +35666,281 @@
   "m82.permission.residencyRead": {
     "message": "View data residency",
     "description": "Permission description: View data residency."
+  },
+  "m82.nav.title": {
+    "message": "Trust centre",
+    "description": "Menu entry and page title of the trust centre."
+  },
+  "m82.nav.summary": {
+    "message": "Service status, certifications and where data is kept",
+    "description": "Home tile summary."
+  },
+  "m82.page.intro": {
+    "message": "How the service is running, which standards it meets and who processes data.",
+    "description": "Page introduction."
+  },
+  "m82.page.openPublic": {
+    "message": "Open the public page",
+    "description": "Link from the app to the public trust page."
+  },
+  "m82.tab.status": {
+    "message": "Service status",
+    "description": "Tab and heading for the service status."
+  },
+  "m82.tab.certifications": {
+    "message": "Certifications",
+    "description": "Tab and heading for certifications."
+  },
+  "m82.tab.subProcessors": {
+    "message": "Who processes data",
+    "description": "Tab and heading for outside companies that process data."
+  },
+  "m82.tab.residency": {
+    "message": "Where our data is kept",
+    "description": "Tab and heading for the data residency report."
+  },
+  "m82.timeZone": {
+    "message": "Times are in {zone}.",
+    "description": "Names the time zone of the times on the page."
+  },
+  "m82.overall.operational": {
+    "message": "Everything is working.",
+    "description": "Overall service status."
+  },
+  "m82.overall.degraded": {
+    "message": "Some parts are slower than usual.",
+    "description": "Overall service status."
+  },
+  "m82.overall.partialOutage": {
+    "message": "Some parts are not working.",
+    "description": "Overall service status."
+  },
+  "m82.overall.majorOutage": {
+    "message": "The service is not working.",
+    "description": "Overall service status."
+  },
+  "m82.overall.maintenance": {
+    "message": "Planned maintenance is under way.",
+    "description": "Overall service status."
+  },
+  "m82.state.operational": {
+    "message": "Working",
+    "description": "State of one part of the service."
+  },
+  "m82.state.degraded": {
+    "message": "Slow",
+    "description": "State of one part of the service."
+  },
+  "m82.state.partialOutage": {
+    "message": "Partly down",
+    "description": "State of one part of the service."
+  },
+  "m82.state.majorOutage": {
+    "message": "Down",
+    "description": "State of one part of the service."
+  },
+  "m82.state.maintenance": {
+    "message": "Maintenance",
+    "description": "State of one part of the service, or the kind of an incident."
+  },
+  "m82.status.checked": {
+    "message": "Last checked {time}.",
+    "description": "When the information was produced."
+  },
+  "m82.component.api": {
+    "message": "Data service",
+    "description": "Part of the service."
+  },
+  "m82.component.webApp": {
+    "message": "Website and app",
+    "description": "Part of the service."
+  },
+  "m82.component.mobileSync": {
+    "message": "Mobile sync",
+    "description": "Part of the service."
+  },
+  "m82.component.fileStorage": {
+    "message": "File storage",
+    "description": "Part of the service."
+  },
+  "m82.component.aiGateway": {
+    "message": "AI helpers",
+    "description": "Part of the service."
+  },
+  "m82.component.notifications": {
+    "message": "Notifications",
+    "description": "Part of the service."
+  },
+  "m82.incident.title": {
+    "message": "Incidents",
+    "description": "Heading above service incidents."
+  },
+  "m82.incident.empty": {
+    "message": "No incidents.",
+    "description": "Empty state of the incident list."
+  },
+  "m82.incident.affects": {
+    "message": "Affects: {parts}",
+    "description": "Parts of the service that an incident affects."
+  },
+  "m82.incidentState.investigating": {
+    "message": "Looking into it",
+    "description": "State of an incident."
+  },
+  "m82.incidentState.identified": {
+    "message": "Cause found",
+    "description": "State of an incident."
+  },
+  "m82.incidentState.monitoring": {
+    "message": "Watching closely",
+    "description": "State of an incident."
+  },
+  "m82.incidentState.resolved": {
+    "message": "Resolved",
+    "description": "State of an incident."
+  },
+  "m82.impact.minor": {
+    "message": "Small impact",
+    "description": "Impact of an incident."
+  },
+  "m82.impact.major": {
+    "message": "Large impact",
+    "description": "Impact of an incident."
+  },
+  "m82.impact.critical": {
+    "message": "Critical impact",
+    "description": "Impact of an incident."
+  },
+  "m82.cert.empty": {
+    "message": "No certifications are listed.",
+    "description": "Empty state of the certifications list."
+  },
+  "m82.cert.issuer": {
+    "message": "Issued by {issuer}",
+    "description": "Who issued a certificate."
+  },
+  "m82.cert.valid": {
+    "message": "{from} to {to}",
+    "description": "Period of a certificate or of a company's work."
+  },
+  "m82.cert.reportNda": {
+    "message": "The report is shared under a confidentiality agreement.",
+    "description": "How the report of a certificate is shared."
+  },
+  "m82.cert.reportPublic": {
+    "message": "The report is public. It cannot be downloaded here yet.",
+    "description": "How the report of a certificate is shared."
+  },
+  "m82.certStatus.planned": {
+    "message": "Planned",
+    "description": "State of a certification."
+  },
+  "m82.certStatus.inProgress": {
+    "message": "In progress",
+    "description": "State of a certification."
+  },
+  "m82.certStatus.certified": {
+    "message": "Certified",
+    "description": "State of a certification."
+  },
+  "m82.certStatus.expired": {
+    "message": "Expired",
+    "description": "State of a certification."
+  },
+  "m82.subProcessor.intro": {
+    "message": "These companies process data for the service.",
+    "description": "Introduction to the list of companies."
+  },
+  "m82.subProcessor.empty": {
+    "message": "No companies are listed.",
+    "description": "Empty state of the list of companies."
+  },
+  "m82.subProcessor.ended": {
+    "message": "No longer used",
+    "description": "Badge on a company that no longer processes data."
+  },
+  "m82.subProcessor.data": {
+    "message": "Data: {kinds}",
+    "description": "Kinds of data a company processes."
+  },
+  "m82.subProcessor.countries": {
+    "message": "Countries: {countries}",
+    "description": "Countries where a company processes data."
+  },
+  "m82.subProcessor.since": {
+    "message": "Since {from}",
+    "description": "When a company started to process data."
+  },
+  "m82.category.account": {
+    "message": "Accounts",
+    "description": "Kind of data."
+  },
+  "m82.category.usage": {
+    "message": "Usage",
+    "description": "Kind of data."
+  },
+  "m82.category.learnerRecord": {
+    "message": "Learner records",
+    "description": "Kind of data."
+  },
+  "m82.category.contact": {
+    "message": "Contact details",
+    "description": "Kind of data."
+  },
+  "m82.category.billing": {
+    "message": "Payments",
+    "description": "Kind of data."
+  },
+  "m82.category.logs": {
+    "message": "Technical logs",
+    "description": "Kind of data."
+  },
+  "m82.residency.home": {
+    "message": "Your home region: {region}",
+    "description": "The region the institution chose for its data."
+  },
+  "m82.residency.allInside": {
+    "message": "All your data is kept in your home region.",
+    "description": "Residency result."
+  },
+  "m82.residency.someOutside": {
+    "message": "Some data is kept outside your home region.",
+    "description": "Residency result."
+  },
+  "m82.residency.outside": {
+    "message": "Outside your home region",
+    "description": "Badge on a place outside the home region."
+  },
+  "m82.residency.encrypted": {
+    "message": "Encrypted where it is stored",
+    "description": "The stored data is encrypted."
+  },
+  "m82.residency.companies": {
+    "message": "Companies involved: {names}",
+    "description": "Companies that process this institution's data."
+  },
+  "m82.store.database": {
+    "message": "Records",
+    "description": "Kind of data store: the main database."
+  },
+  "m82.store.objectStorage": {
+    "message": "Files",
+    "description": "Kind of data store."
+  },
+  "m82.store.backup": {
+    "message": "Backups",
+    "description": "Kind of data store."
+  },
+  "m82.store.search": {
+    "message": "Search",
+    "description": "Kind of data store."
+  },
+  "m82.store.cache": {
+    "message": "Temporary copies",
+    "description": "Kind of data store."
+  },
+  "m82.store.logs": {
+    "message": "Technical logs",
+    "description": "Kind of data store."
   }
 }

@@ -922,6 +922,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m74/ReportsPage"),
   },
   {
+    moduleId: "M82",
+    path: "trust-centre",
+    navKey: "m82.nav.title",
+    summaryKey: "m82.nav.summary",
+    icon: ShieldCheck,
+    permission: "m82.trust.read",
+    offlineLevel: "L0",
+    load: () => import("../modules/m82/TrustPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",
