@@ -1508,6 +1508,10 @@
     "valid": true
   },
   {
+    "text": "API के माध्यम से:",
+    "valid": true
+  },
+  {
     "text": "API क्लाइंट",
     "valid": true
   },
@@ -1525,6 +1529,10 @@
   },
   {
     "text": "API கிளையண்டுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "API வழியாக:",
     "valid": true
   },
   {
@@ -2212,6 +2220,10 @@
     "valid": true
   },
   {
+    "text": "Added here",
+    "valid": true
+  },
+  {
     "text": "Added to fees",
     "valid": true
   },
@@ -2617,6 +2629,10 @@
   },
   {
     "text": "Allowed answer formats",
+    "valid": true
+  },
+  {
+    "text": "Allowed here:",
     "valid": true
   },
   {
@@ -3084,6 +3100,10 @@
     "valid": true
   },
   {
+    "text": "Approved, not installed yet",
+    "valid": true
+  },
+  {
     "text": "Approved: {date}",
     "valid": true
   },
@@ -3197,6 +3217,14 @@
   },
   {
     "text": "Asked for {time}",
+    "valid": true
+  },
+  {
+    "text": "Asks for no rights.",
+    "valid": true
+  },
+  {
+    "text": "Asks only for rights it needs",
     "valid": true
   },
   {
@@ -4024,6 +4052,10 @@
     "valid": true
   },
   {
+    "text": "Browse",
+    "valid": true
+  },
+  {
     "text": "Browse accreditation criteria and prepare evidence and self-study reports for your institution.",
     "valid": true
   },
@@ -4621,6 +4653,10 @@
   },
   {
     "text": "Changes could not be saved. Check the highlighted fields and try again.",
+    "valid": true
+  },
+  {
+    "text": "Changes needed",
     "valid": true
   },
   {
@@ -5741,6 +5777,10 @@
   },
   {
     "text": "Columns:",
+    "valid": true
+  },
+  {
+    "text": "Comes from the publisher",
     "valid": true
   },
   {
@@ -9808,6 +9848,10 @@
     "valid": true
   },
   {
+    "text": "Extension",
+    "valid": true
+  },
+  {
     "text": "External course",
     "valid": true
   },
@@ -9829,6 +9873,10 @@
   },
   {
     "text": "External sponsor",
+    "valid": true
+  },
+  {
+    "text": "Extra modules, themes and language packs",
     "valid": true
   },
   {
@@ -10417,6 +10465,10 @@
   },
   {
     "text": "From {module}",
+    "valid": true
+  },
+  {
+    "text": "From {name}",
     "valid": true
   },
   {
@@ -11500,6 +11552,14 @@
     "valid": true
   },
   {
+    "text": "Installed",
+    "valid": true
+  },
+  {
+    "text": "Installed {time}",
+    "valid": true
+  },
+  {
     "text": "Instalments",
     "valid": true
   },
@@ -12108,7 +12168,15 @@
     "valid": true
   },
   {
+    "text": "Language pack",
+    "valid": true
+  },
+  {
     "text": "Language: {language}",
+    "valid": true
+  },
+  {
+    "text": "Languages: {languages}",
     "valid": true
   },
   {
@@ -13345,6 +13413,10 @@
   },
   {
     "text": "Marketing",
+    "valid": true
+  },
+  {
+    "text": "Marketplace",
     "valid": true
   },
   {
@@ -14872,6 +14944,10 @@
     "valid": true
   },
   {
+    "text": "No extensions yet.",
+    "valid": true
+  },
+  {
     "text": "No external channels",
     "valid": true
   },
@@ -14941,6 +15017,10 @@
   },
   {
     "text": "No hall tickets issued.",
+    "valid": true
+  },
+  {
+    "text": "No harmful code found",
     "valid": true
   },
   {
@@ -15105,6 +15185,10 @@
   },
   {
     "text": "No logbook entries to show",
+    "valid": true
+  },
+  {
+    "text": "No longer offered",
     "valid": true
   },
   {
@@ -15904,6 +15988,10 @@
     "valid": true
   },
   {
+    "text": "Not reviewed yet",
+    "valid": true
+  },
+  {
     "text": "Not saved, retry",
     "valid": true
   },
@@ -15985,6 +16073,10 @@
   },
   {
     "text": "Nothing borrowed, reserved or suggested yet.",
+    "valid": true
+  },
+  {
+    "text": "Nothing has been added yet.",
     "valid": true
   },
   {
@@ -19408,6 +19500,14 @@
     "valid": true
   },
   {
+    "text": "Removed",
+    "valid": true
+  },
+  {
+    "text": "Removed {time}",
+    "valid": true
+  },
+  {
     "text": "Renew",
     "valid": true
   },
@@ -20004,6 +20104,10 @@
     "valid": true
   },
   {
+    "text": "Review failed",
+    "valid": true
+  },
+  {
     "text": "Review fee invoices and payment receipts, and record manual payments.",
     "valid": true
   },
@@ -20029,6 +20133,10 @@
   },
   {
     "text": "Review note",
+    "valid": true
+  },
+  {
+    "text": "Review passed",
     "valid": true
   },
   {
@@ -20557,6 +20665,10 @@
   },
   {
     "text": "Safety log",
+    "valid": true
+  },
+  {
+    "text": "Safety review",
     "valid": true
   },
   {
@@ -21169,6 +21281,10 @@
   },
   {
     "text": "See what this device still has to send, sync it, and manage the institution's devices and conflicts.",
+    "valid": true
+  },
+  {
+    "text": "See which extensions passed the review and what each one may do.",
     "valid": true
   },
   {
@@ -23556,6 +23672,10 @@
     "valid": true
   },
   {
+    "text": "Theme",
+    "valid": true
+  },
+  {
     "text": "Theme could not be saved. Review any contrast or locked-token errors and try again.",
     "valid": true
   },
@@ -24084,6 +24204,10 @@
     "valid": true
   },
   {
+    "text": "Through the API:",
+    "valid": true
+  },
+  {
     "text": "Thursday",
     "valid": true
   },
@@ -24453,6 +24577,10 @@
   },
   {
     "text": "Turn {module} on",
+    "valid": true
+  },
+  {
+    "text": "Turned down",
     "valid": true
   },
   {
@@ -25184,6 +25312,10 @@
     "valid": true
   },
   {
+    "text": "Version {version}, {time}",
+    "valid": true
+  },
+  {
     "text": "Version: {version}",
     "valid": true
   },
@@ -25764,6 +25896,10 @@
     "valid": true
   },
   {
+    "text": "Waiting for approval",
+    "valid": true
+  },
+  {
     "text": "Waiting for approval: {hours}",
     "valid": true
   },
@@ -25988,6 +26124,10 @@
     "valid": true
   },
   {
+    "text": "What it asks to do:",
+    "valid": true
+  },
+  {
     "text": "What it may do:",
     "valid": true
   },
@@ -26209,6 +26349,10 @@
   },
   {
     "text": "Works at the same campus",
+    "valid": true
+  },
+  {
+    "text": "Works for people with disabilities",
     "valid": true
   },
   {
@@ -26761,6 +26905,10 @@
   },
   {
     "text": "none yet",
+    "valid": true
+  },
+  {
+    "text": "nothing",
     "valid": true
   },
   {
@@ -29076,6 +29224,10 @@
     "valid": true
   },
   {
+    "text": "{name} की ओर से",
+    "valid": true
+  },
+  {
     "text": "{name} को सौंपा गया",
     "valid": true
   },
@@ -29648,6 +29800,10 @@
     "valid": true
   },
   {
+    "text": "{time} को माँगा गया",
+    "valid": true
+  },
+  {
     "text": "{time} को रद्द किया गया",
     "valid": true
   },
@@ -29665,6 +29821,14 @@
   },
   {
     "text": "{time} को समीक्षा की गई",
+    "valid": true
+  },
+  {
+    "text": "{time} को स्थापित",
+    "valid": true
+  },
+  {
+    "text": "{time} को हटाया गया",
     "valid": true
   },
   {
@@ -30321,6 +30485,10 @@
   },
   {
     "text": "अतिरिक्त कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "अतिरिक्त मॉड्यूल, थीम और भाषा पैक",
     "valid": true
   },
   {
@@ -31004,6 +31172,10 @@
     "valid": true
   },
   {
+    "text": "अब उपलब्ध नहीं",
+    "valid": true
+  },
+  {
     "text": "अभिभावक",
     "valid": true
   },
@@ -31132,6 +31304,10 @@
     "valid": true
   },
   {
+    "text": "अभी कुछ नहीं जोड़ा गया।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई AI मसौदा नहीं है।",
     "valid": true
   },
@@ -31189,6 +31365,10 @@
   },
   {
     "text": "अभी कोई उपस्थिति नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई एक्सटेंशन नहीं।",
     "valid": true
   },
   {
@@ -31585,6 +31765,10 @@
   },
   {
     "text": "अभी जमा नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "अभी जाँच नहीं हुई",
     "valid": true
   },
   {
@@ -34828,6 +35012,10 @@
     "valid": true
   },
   {
+    "text": "एक्सटेंशन",
+    "valid": true
+  },
+  {
     "text": "एक्सटेंशन अनुमोदित करें",
     "valid": true
   },
@@ -36528,6 +36716,10 @@
     "valid": true
   },
   {
+    "text": "केवल ज़रूरी अनुमतियाँ माँगता है",
+    "valid": true
+  },
+  {
     "text": "केवल दस्तावेज़ का प्रकार और उसके अंतिम चार अक्षर दर्ज करें।",
     "valid": true
   },
@@ -36713,6 +36905,10 @@
   },
   {
     "text": "कोई अधिकृत व्यक्ति दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई अनुमति नहीं माँगता।",
     "valid": true
   },
   {
@@ -37217,6 +37413,10 @@
   },
   {
     "text": "कोई स्थिति दर्ज नहीं की गई",
+    "valid": true
+  },
+  {
+    "text": "कोई हानिकारक कोड नहीं मिला",
     "valid": true
   },
   {
@@ -38976,6 +39176,14 @@
     "valid": true
   },
   {
+    "text": "जाँच में पास",
+    "valid": true
+  },
+  {
+    "text": "जाँच में विफल",
+    "valid": true
+  },
+  {
     "text": "जाँच समय: {date}",
     "valid": true
   },
@@ -40120,6 +40328,10 @@
     "valid": true
   },
   {
+    "text": "थीम",
+    "valid": true
+  },
+  {
     "text": "थीम संपादक के भाग",
     "valid": true
   },
@@ -40488,6 +40700,10 @@
     "valid": true
   },
   {
+    "text": "दिव्यांग लोगों के लिए काम करता है",
+    "valid": true
+  },
+  {
     "text": "दिशा",
     "valid": true
   },
@@ -40553,6 +40769,10 @@
   },
   {
     "text": "देखें कि कौन सी बाहरी सेवाएँ जुड़ी हैं और डेटा सही चल रहा है या नहीं।",
+    "valid": true
+  },
+  {
+    "text": "देखें कि कौन से एक्सटेंशन जाँच में पास हुए और हर एक क्या कर सकता है।",
     "valid": true
   },
   {
@@ -42536,6 +42756,14 @@
     "valid": true
   },
   {
+    "text": "पास",
+    "valid": true
+  },
+  {
+    "text": "पास नहीं",
+    "valid": true
+  },
+  {
     "text": "पास रखें",
     "valid": true
   },
@@ -43197,6 +43425,10 @@
   },
   {
     "text": "प्रकाशक",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशक की ओर से ही है",
     "valid": true
   },
   {
@@ -44932,6 +45164,10 @@
     "valid": true
   },
   {
+    "text": "बदलाव ज़रूरी",
+    "valid": true
+  },
+  {
     "text": "बदलाव वापस लिए गए",
     "valid": true
   },
@@ -45592,6 +45828,10 @@
     "valid": true
   },
   {
+    "text": "भाषा पैक",
+    "valid": true
+  },
+  {
     "text": "भाषा सेटिंग लोड नहीं हो सकीं।",
     "valid": true
   },
@@ -45601,6 +45841,10 @@
   },
   {
     "text": "भाषा: {language}",
+    "valid": true
+  },
+  {
+    "text": "भाषाएँ: {languages}",
     "valid": true
   },
   {
@@ -45901,6 +46145,14 @@
   },
   {
     "text": "मंज़ूर करें",
+    "valid": true
+  },
+  {
+    "text": "मंज़ूर, अभी स्थापित नहीं",
+    "valid": true
+  },
+  {
+    "text": "मंज़ूरी की प्रतीक्षा",
     "valid": true
   },
   {
@@ -46373,6 +46625,10 @@
   },
   {
     "text": "मामूली",
+    "valid": true
+  },
+  {
+    "text": "मार्केटप्लेस",
     "valid": true
   },
   {
@@ -47116,6 +47372,10 @@
     "valid": true
   },
   {
+    "text": "यह क्या करने की अनुमति माँगता है:",
+    "valid": true
+  },
+  {
     "text": "यह क्लॉक प्रविष्टि दर्ज नहीं हो सकी। पृष्ठ ताज़ा कर अपनी प्रविष्टियाँ जाँचें।",
     "valid": true
   },
@@ -47452,6 +47712,10 @@
     "valid": true
   },
   {
+    "text": "यहाँ अनुमति है:",
+    "valid": true
+  },
+  {
     "text": "यहाँ अभी कुछ साझा नहीं किया गया है।",
     "valid": true
   },
@@ -47461,6 +47725,10 @@
   },
   {
     "text": "यहाँ कोई टकराव नहीं।",
+    "valid": true
+  },
+  {
+    "text": "यहाँ जोड़े गए",
     "valid": true
   },
   {
@@ -50780,6 +51048,10 @@
     "valid": true
   },
   {
+    "text": "संस्करण {version}, {time}",
+    "valid": true
+  },
+  {
     "text": "संस्करण मंज़ूर करें",
     "valid": true
   },
@@ -52816,6 +53088,10 @@
     "valid": true
   },
   {
+    "text": "सुरक्षा जाँच",
+    "valid": true
+  },
+  {
     "text": "सुरक्षा परीक्षण",
     "valid": true
   },
@@ -53389,6 +53665,10 @@
   },
   {
     "text": "स्थानापन्न शिक्षण की ज़िम्मेदारियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थापित",
     "valid": true
   },
   {
@@ -54133,6 +54413,10 @@
   },
   {
     "text": "அகற்றிய தேதி",
+    "valid": true
+  },
+  {
+    "text": "அகற்றியது: {time}",
     "valid": true
   },
   {
@@ -56368,6 +56652,10 @@
     "valid": true
   },
   {
+    "text": "இங்கே அனுமதித்தவை:",
+    "valid": true
+  },
+  {
     "text": "இங்கே இன்னும் எதுவும் இல்லை",
     "valid": true
   },
@@ -56381,6 +56669,10 @@
   },
   {
     "text": "இங்கே காட்டலாம்: {sites}",
+    "valid": true
+  },
+  {
+    "text": "இங்கே சேர்த்தவை",
     "valid": true
   },
   {
@@ -56689,6 +56981,10 @@
   },
   {
     "text": "இது ஏன் பரிந்துரைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இது கேட்கும் அனுமதிகள்:",
     "valid": true
   },
   {
@@ -58216,6 +58512,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் எதுவும் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் எந்த நிறுவனமும் இதைப் பயன்படுத்தவில்லை.",
     "valid": true
   },
@@ -58376,6 +58676,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் நீட்சிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் நேரப் பதிவுகள் இல்லை",
     "valid": true
   },
@@ -58433,6 +58737,10 @@
   },
   {
     "text": "இன்னும் பயிற்சிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பரிசீலிக்கவில்லை",
     "valid": true
   },
   {
@@ -58597,6 +58905,10 @@
   },
   {
     "text": "இப்போது முடியாது — நிகழ்வு நிரம்பியிருக்கலாம் அல்லது பணப்பையில் இருப்பு போதாமல் இருக்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "இப்போது வழங்கப்படுவதில்லை",
     "valid": true
   },
   {
@@ -59900,6 +60212,10 @@
     "valid": true
   },
   {
+    "text": "உலாவு",
+    "valid": true
+  },
+  {
     "text": "உள் பயன்பாட்டுக்கு மட்டும்",
     "valid": true
   },
@@ -60440,6 +60756,10 @@
     "valid": true
   },
   {
+    "text": "எந்த அனுமதியும் கேட்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "எந்த அமர்வும் பயன்படுத்தப்படவில்லை",
     "valid": true
   },
@@ -60449,6 +60769,10 @@
   },
   {
     "text": "எந்த நிலையும்",
+    "valid": true
+  },
+  {
+    "text": "எந்த நீட்சிகள் பரிசீலனையில் தேறின, ஒவ்வொன்றும் என்ன செய்யலாம் என்று பாருங்கள்.",
     "valid": true
   },
   {
@@ -60988,6 +61312,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதலுக்குக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதலுக்குத் திற",
     "valid": true
   },
@@ -61061,6 +61389,10 @@
   },
   {
     "text": "ஒப்புதல் பெற்றது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் பெற்றது, இன்னும் நிறுவவில்லை",
     "valid": true
   },
   {
@@ -63676,6 +64008,10 @@
     "valid": true
   },
   {
+    "text": "கூடுதல் தொகுதிகள், தீம்கள், மொழித் தொகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "கூடுதல் நேரம்",
     "valid": true
   },
@@ -63797,6 +64133,10 @@
   },
   {
     "text": "கேட்ட நேரம்: {time}",
+    "valid": true
+  },
+  {
+    "text": "கேட்டது: {time}",
     "valid": true
   },
   {
@@ -64285,6 +64625,10 @@
   },
   {
     "text": "சந்தேகங்கள்",
+    "valid": true
+  },
+  {
+    "text": "சந்தை",
     "valid": true
   },
   {
@@ -67320,7 +67664,15 @@
     "valid": true
   },
   {
+    "text": "தீங்கான குறியீடு இல்லை",
+    "valid": true
+  },
+  {
     "text": "தீமைச் சேமிக்க முடியவில்லை. மாறுபாடு அல்லது பூட்டிய டோக்கன் பிழைகளைப் பார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "தீம்",
     "valid": true
   },
   {
@@ -67724,6 +68076,14 @@
     "valid": true
   },
   {
+    "text": "தேறவில்லை",
+    "valid": true
+  },
+  {
+    "text": "தேறியது",
+    "valid": true
+  },
+  {
     "text": "தேவை",
     "valid": true
   },
@@ -67737,6 +68097,10 @@
   },
   {
     "text": "தேவைப்படும்போது",
+    "valid": true
+  },
+  {
+    "text": "தேவையான அனுமதிகளை மட்டுமே கேட்கிறது",
     "valid": true
   },
   {
@@ -69336,7 +69700,15 @@
     "valid": true
   },
   {
+    "text": "நிறுவப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "நிறுவல் & புதுப்பிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவியது: {time}",
     "valid": true
   },
   {
@@ -69669,6 +70041,10 @@
   },
   {
     "text": "நீங்கள் வழங்கிய புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "நீட்சி",
     "valid": true
   },
   {
@@ -70896,6 +71272,10 @@
     "valid": true
   },
   {
+    "text": "பதிப்பு {version}, {time}",
+    "valid": true
+  },
+  {
     "text": "பதிப்பு {version}, புதுப்பித்தது {date}",
     "valid": true
   },
@@ -71692,6 +72072,14 @@
     "valid": true
   },
   {
+    "text": "பரிசீலனையில் தேறவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பரிசீலனையில் தேறியது",
+    "valid": true
+  },
+  {
     "text": "பரிசீலனையைத் தொடங்கவும்",
     "valid": true
   },
@@ -72209,6 +72597,10 @@
   },
   {
     "text": "பாதுகாப்புப் பதிவேட்டில் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பாதுகாப்புப் பரிசீலனை",
     "valid": true
   },
   {
@@ -74148,6 +74540,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றங்கள் தேவை",
+    "valid": true
+  },
+  {
     "text": "மாற்றங்கள்: {summary}",
     "valid": true
   },
@@ -74269,6 +74665,10 @@
   },
   {
     "text": "மாற்றுச் சான்றிதழ்",
+    "valid": true
+  },
+  {
+    "text": "மாற்றுத்திறனாளிகளுக்கும் பயன்படும்",
     "valid": true
   },
   {
@@ -75545,6 +75945,14 @@
   },
   {
     "text": "மொழி: {language}",
+    "valid": true
+  },
+  {
+    "text": "மொழிகள்: {languages}",
+    "valid": true
+  },
+  {
+    "text": "மொழித் தொகுப்பு",
     "valid": true
   },
   {
@@ -76877,6 +77285,10 @@
   },
   {
     "text": "வழங்குநர்கள், கொள்முதல் கோரிக்கைகள், விலைப்புள்ளிகள், கொள்முதல் ஆணைகள், ரசீதுகள் மற்றும் விலைப்பட்டியல் பொருத்தத்தைப் பார்.",
+    "valid": true
+  },
+  {
+    "text": "வழங்குபவர்: {name}",
     "valid": true
   },
   {
@@ -78281,6 +78693,10 @@
   },
   {
     "text": "வெளியீடுகள்",
+    "valid": true
+  },
+  {
+    "text": "வெளியீட்டாளரிடமிருந்தே வந்தது",
     "valid": true
   },
   {

@@ -35903,6 +35903,166 @@
     "message": "Approve extensions",
     "description": "Permission description: Approve extensions."
   },
+  "m76.nav.title": {
+    "message": "Marketplace",
+    "description": "Menu entry and page title of the marketplace."
+  },
+  "m76.nav.summary": {
+    "message": "Extra modules, themes and language packs",
+    "description": "Home tile text of the marketplace."
+  },
+  "m76.page.intro": {
+    "message": "See which extensions passed the review and what each one may do.",
+    "description": "Introduction of the marketplace."
+  },
+  "m76.tab.catalogue": {
+    "message": "Browse",
+    "description": "Tab and heading for the extensions on offer."
+  },
+  "m76.tab.installs": {
+    "message": "Added here",
+    "description": "Tab and heading for the extensions this institution installed or asked for."
+  },
+  "m76.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m76.kind.module": {
+    "message": "Module",
+    "description": "Kind of extension."
+  },
+  "m76.kind.theme": {
+    "message": "Theme",
+    "description": "Kind of extension."
+  },
+  "m76.kind.languagePack": {
+    "message": "Language pack",
+    "description": "Kind of extension."
+  },
+  "m76.catalogue.empty": {
+    "message": "No extensions yet.",
+    "description": "Empty state of the marketplace."
+  },
+  "m76.extension.publisher": {
+    "message": "From {name}",
+    "description": "Who publishes an extension."
+  },
+  "m76.extension.notOffered": {
+    "message": "No longer offered",
+    "description": "Badge on an extension that was taken out of the marketplace."
+  },
+  "m76.version.published": {
+    "message": "Version {version}, {time}",
+    "description": "Version number and when it was published."
+  },
+  "m76.version.languages": {
+    "message": "Languages: {languages}",
+    "description": "Languages in a language pack."
+  },
+  "m76.version.asksFor": {
+    "message": "What it asks to do:",
+    "description": "Label above the rights an extension asks for."
+  },
+  "m76.version.noPermissions": {
+    "message": "Asks for no rights.",
+    "description": "Shown when an extension asks for no rights."
+  },
+  "m76.version.apiScopes": {
+    "message": "Through the API:",
+    "description": "Label before the API rights of an extension."
+  },
+  "m76.install.empty": {
+    "message": "Nothing has been added yet.",
+    "description": "Empty state of the installs."
+  },
+  "m76.install.unknown": {
+    "message": "Extension",
+    "description": "Shown when the name of an extension is not known."
+  },
+  "m76.install.requestedAt": {
+    "message": "Asked for {time}",
+    "description": "When an extension was requested."
+  },
+  "m76.install.installedAt": {
+    "message": "Installed {time}",
+    "description": "When an extension was installed."
+  },
+  "m76.install.removedAt": {
+    "message": "Removed {time}",
+    "description": "When an extension was removed."
+  },
+  "m76.install.granted": {
+    "message": "Allowed here:",
+    "description": "Label before the rights that the institution gave to an extension."
+  },
+  "m76.install.grantedNone": {
+    "message": "nothing",
+    "description": "Follows the label Allowed here when no rights were given."
+  },
+  "m76.installStatus.requested": {
+    "message": "Waiting for approval",
+    "description": "State of an install."
+  },
+  "m76.installStatus.approved": {
+    "message": "Approved, not installed yet",
+    "description": "State of an install."
+  },
+  "m76.installStatus.installed": {
+    "message": "Installed",
+    "description": "State of an install."
+  },
+  "m76.installStatus.rejected": {
+    "message": "Turned down",
+    "description": "State of an install."
+  },
+  "m76.installStatus.removed": {
+    "message": "Removed",
+    "description": "State of an install."
+  },
+  "m76.review.title": {
+    "message": "Safety review",
+    "description": "Heading above the review of an extension."
+  },
+  "m76.reviewStatus.pending": {
+    "message": "Not reviewed yet",
+    "description": "State of a review."
+  },
+  "m76.reviewStatus.approved": {
+    "message": "Review passed",
+    "description": "State of a review."
+  },
+  "m76.reviewStatus.rejected": {
+    "message": "Review failed",
+    "description": "State of a review."
+  },
+  "m76.reviewStatus.changesRequested": {
+    "message": "Changes needed",
+    "description": "State of a review."
+  },
+  "m76.check.signatureValid": {
+    "message": "Comes from the publisher",
+    "description": "A safety check: the signature is valid."
+  },
+  "m76.check.malwareScanClean": {
+    "message": "No harmful code found",
+    "description": "A safety check: the malware scan is clean."
+  },
+  "m76.check.permissionsJustified": {
+    "message": "Asks only for rights it needs",
+    "description": "A safety check: the rights are justified."
+  },
+  "m76.check.accessible": {
+    "message": "Works for people with disabilities",
+    "description": "A safety check: the extension is accessible."
+  },
+  "m76.check.passed": {
+    "message": "Passed",
+    "description": "Result of one safety check."
+  },
+  "m76.check.failed": {
+    "message": "Not passed",
+    "description": "Result of one safety check."
+  },
   "m77.permission.appsRead": {
     "message": "View mobile apps",
     "description": "Permission description: View mobile apps."

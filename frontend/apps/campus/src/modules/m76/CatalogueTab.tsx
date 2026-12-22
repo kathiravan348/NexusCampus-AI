@@ -1,0 +1,127 @@
+import type { ExtensionKind, ExtensionVersion, MarketplaceExtension } from "@nexus/contracts";
+import { isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
+import { useExtensionVersions, useMarketplaceExtensions } from "@nexus/services";
+import { Badge, EmptyState } from "@nexus/ui-core";
+import { useRuntime } from "../../app/TenantRuntime";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { card, MoreRows, useFormats } from "./shared";
+
+const KIND_KEY = {
+  module: "m76.kind.module",
+  theme: "m76.kind.theme",
+  language_pack: "m76.kind.languagePack",
+} as const satisfies Readonly<Record<ExtensionKind, MessageKey>>;
+
+function languageName(code: string, locale: string) {
+  try {
+    return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/** What an institution may add: reviewed extensions, and what each would be allowed to do (D242). */
+export function CatalogueTab() {
+  const t = useText();
+  const extensions = useMarketplaceExtensions();
+  const versions = useExtensionVersions();
+  const waiting = [extensions, versions].find((query) => !query.data);
+  const rows = extensions.data?.items ?? [];
+  return (
+    <section className="space-y-4">
+      <h2 className="text-section-title font-semibold">{t("m76.tab.catalogue")}</h2>
+      {waiting ? (
+        <TimeQueryState query={waiting} />
+      ) : rows.length === 0 ? (
+        <EmptyState title={t("m76.catalogue.empty")} />
+      ) : (
+        <>
+          <ul aria-label={t("m76.tab.catalogue")} className="space-y-3">
+            {rows.map((row) => (
+              <ExtensionCard
+                key={row.id}
+                extension={row}
+                version={versions.data?.items
+                  .filter((version) => version.extensionId === row.id)
+                  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+                  .at(0)}
+              />
+            ))}
+          </ul>
+          {extensions.data && <MoreRows page={extensions.data} />}
+        </>
+      )}
+    </section>
+  );
+}
+
+function ExtensionCard({
+  extension,
+  version,
+}: {
+  readonly extension: MarketplaceExtension;
+  readonly version: ExtensionVersion | undefined;
+}) {
+  const t = useText();
+  const { locale } = useRuntime();
+  const { time } = useFormats();
+  const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  return (
+    <li className={card}>
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-semibold text-text-primary">{extension.name}</h3>
+        <Badge>{t(KIND_KEY[extension.kind])}</Badge>
+        {extension.status !== "listed" && (
+          <Badge tone="warning">{t("m76.extension.notOffered")}</Badge>
+        )}
+      </div>
+      <p>{extension.summary}</p>
+      <p className="text-body-sm text-text-secondary">
+        {t("m76.extension.publisher", { name: extension.publisher })}
+      </p>
+      {version && (
+        <>
+          <p className="text-body-sm text-text-secondary">
+            {t("m76.version.published", {
+              version: version.version,
+              time: time(version.publishedAt),
+            })}
+          </p>
+          {version.locales.length > 0 && (
+            <p>
+              {t("m76.version.languages", {
+                languages: version.locales.map((code) => languageName(code, safe)).join(" · "),
+              })}
+            </p>
+          )}
+          <AskedPermissions version={version} />
+        </>
+      )}
+    </li>
+  );
+}
+
+/** Every right the version asks for, with the publisher's reason, and the API scopes it uses. */
+export function AskedPermissions({ version }: { readonly version: ExtensionVersion }) {
+  const t = useText();
+  if (version.permissions.length === 0 && version.apiScopes.length === 0) {
+    return <p>{t("m76.version.noPermissions")}</p>;
+  }
+  return (
+    <>
+      <p>{t("m76.version.asksFor")}</p>
+      <ul className="list-disc ps-5">
+        {version.permissions.map((entry) => (
+          <li key={entry.permission}>
+            <code>{entry.permission}</code> — {entry.reason}
+          </li>
+        ))}
+      </ul>
+      {version.apiScopes.length > 0 && (
+        <p>
+          {t("m76.version.apiScopes")} <code>{version.apiScopes.join(" · ")}</code>
+        </p>
+      )}
+    </>
+  );
+}
