@@ -912,6 +912,16 @@ export const MODULES: readonly ModuleEntry[] = [
     load: () => import("../modules/m73/GroupConsolePage"),
   },
   {
+    moduleId: "M74",
+    path: "reports",
+    navKey: "m74.nav.title",
+    summaryKey: "m74.nav.summary",
+    icon: ChartColumn,
+    permission: "m74.reports.read",
+    offlineLevel: "L0",
+    load: () => import("../modules/m74/ReportsPage"),
+  },
+  {
     moduleId: "M83",
     path: "vault",
     navKey: "m83.nav.title",

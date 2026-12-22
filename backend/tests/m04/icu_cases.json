@@ -1056,6 +1056,10 @@
     "valid": true
   },
   {
+    "text": "AI मसौदे",
+    "valid": true
+  },
+  {
     "text": "AI यह डेटा कभी नहीं पढ़ता।",
     "valid": true
   },
@@ -1565,6 +1569,10 @@
   },
   {
     "text": "Accepted vs ordered difference: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Accepted with changes",
     "valid": true
   },
   {
@@ -2612,6 +2620,10 @@
     "valid": true
   },
   {
+    "text": "Amount collected",
+    "valid": true
+  },
+  {
     "text": "Amount due: {amount}",
     "valid": true
   },
@@ -3112,6 +3124,10 @@
     "valid": true
   },
   {
+    "text": "Asked for {time}",
+    "valid": true
+  },
+  {
     "text": "Assembly point (optional)",
     "valid": true
   },
@@ -3484,6 +3500,10 @@
     "valid": true
   },
   {
+    "text": "Average of {field}",
+    "valid": true
+  },
+  {
     "text": "Average percentile: {percentile}",
     "valid": true
   },
@@ -3677,6 +3697,10 @@
   },
   {
     "text": "Bank transfer",
+    "valid": true
+  },
+  {
+    "text": "Bar chart",
     "valid": true
   },
   {
@@ -5620,6 +5644,10 @@
     "valid": true
   },
   {
+    "text": "Columns:",
+    "valid": true
+  },
+  {
     "text": "Comfortable",
     "valid": true
   },
@@ -6344,6 +6372,10 @@
     "valid": true
   },
   {
+    "text": "Count of {field}",
+    "valid": true
+  },
+  {
     "text": "Count or value",
     "valid": true
   },
@@ -6825,6 +6857,10 @@
   },
   {
     "text": "Data vault sections",
+    "valid": true
+  },
+  {
+    "text": "Data:",
     "valid": true
   },
   {
@@ -9416,7 +9452,19 @@
     "valid": true
   },
   {
+    "text": "Every day at {time}",
+    "valid": true
+  },
+  {
+    "text": "Every month on day {day} at {time}",
+    "valid": true
+  },
+  {
     "text": "Every {days} days",
+    "valid": true
+  },
+  {
+    "text": "Every {day} at {time}",
     "valid": true
   },
   {
@@ -9749,6 +9797,10 @@
   },
   {
     "text": "Fee credit",
+    "valid": true
+  },
+  {
+    "text": "Fee head",
     "valid": true
   },
   {
@@ -10524,6 +10576,10 @@
     "valid": true
   },
   {
+    "text": "Grouped by:",
+    "valid": true
+  },
+  {
     "text": "Guardian",
     "valid": true
   },
@@ -10848,6 +10904,10 @@
     "valid": true
   },
   {
+    "text": "Highest {field}",
+    "valid": true
+  },
+  {
     "text": "Hijri (Umm al-Qura)",
     "valid": true
   },
@@ -11157,6 +11217,10 @@
   },
   {
     "text": "Included services",
+    "valid": true
+  },
+  {
+    "text": "Includes personal data",
     "valid": true
   },
   {
@@ -12300,6 +12364,10 @@
     "valid": true
   },
   {
+    "text": "Line chart",
+    "valid": true
+  },
+  {
     "text": "Line manager: {name}",
     "valid": true
   },
@@ -12509,6 +12577,10 @@
   },
   {
     "text": "Lowercase",
+    "valid": true
+  },
+  {
+    "text": "Lowest {field}",
     "valid": true
   },
   {
@@ -13140,6 +13212,10 @@
     "valid": true
   },
   {
+    "text": "May be shown on: {sites}",
+    "valid": true
+  },
+  {
     "text": "Meal",
     "valid": true
   },
@@ -13688,6 +13764,10 @@
     "valid": true
   },
   {
+    "text": "My runs",
+    "valid": true
+  },
+  {
     "text": "Myself (guardian)",
     "valid": true
   },
@@ -13916,6 +13996,10 @@
     "valid": true
   },
   {
+    "text": "Next: {time}",
+    "valid": true
+  },
+  {
     "text": "Nexus Assist",
     "valid": true
   },
@@ -14033,6 +14117,10 @@
   },
   {
     "text": "No AI checklists to show",
+    "valid": true
+  },
+  {
+    "text": "No AI drafts yet.",
     "valid": true
   },
   {
@@ -14393,6 +14481,10 @@
   },
   {
     "text": "No credit transfers to show",
+    "valid": true
+  },
+  {
+    "text": "No dashboards for you yet.",
     "valid": true
   },
   {
@@ -15056,6 +15148,10 @@
     "valid": true
   },
   {
+    "text": "No reports for you yet.",
+    "valid": true
+  },
+  {
     "text": "No requests in this window.",
     "valid": true
   },
@@ -15117,6 +15213,10 @@
   },
   {
     "text": "No sales through this affiliate yet.",
+    "valid": true
+  },
+  {
+    "text": "No schedules yet.",
     "valid": true
   },
   {
@@ -15552,6 +15652,10 @@
     "valid": true
   },
   {
+    "text": "Not shown on other websites.",
+    "valid": true
+  },
+  {
     "text": "Not started",
     "valid": true
   },
@@ -15884,6 +15988,10 @@
     "valid": true
   },
   {
+    "text": "On screen",
+    "valid": true
+  },
+  {
     "text": "On site",
     "valid": true
   },
@@ -15993,6 +16101,10 @@
   },
   {
     "text": "Only the staff member and their manager see these results.",
+    "valid": true
+  },
+  {
+    "text": "Only where:",
     "valid": true
   },
   {
@@ -17124,6 +17236,10 @@
     "valid": true
   },
   {
+    "text": "Pie chart",
+    "valid": true
+  },
+  {
     "text": "Pinned",
     "valid": true
   },
@@ -17521,6 +17637,10 @@
   },
   {
     "text": "Privacy impact assessment",
+    "valid": true
+  },
+  {
+    "text": "Private",
     "valid": true
   },
   {
@@ -19116,6 +19236,18 @@
     "valid": true
   },
   {
+    "text": "Reports",
+    "valid": true
+  },
+  {
+    "text": "Reports & dashboards",
+    "valid": true
+  },
+  {
+    "text": "Reports, dashboards and scheduled exports",
+    "valid": true
+  },
+  {
     "text": "Request",
     "valid": true
   },
@@ -20008,6 +20140,10 @@
     "valid": true
   },
   {
+    "text": "Rows: {count}",
+    "valid": true
+  },
+  {
     "text": "Royalty statements",
     "valid": true
   },
@@ -20469,6 +20605,14 @@
   },
   {
     "text": "Scheduled time",
+    "valid": true
+  },
+  {
+    "text": "Schedules",
+    "valid": true
+  },
+  {
+    "text": "Schedules send to staff here only. Each person receives only what they may read.",
     "valid": true
   },
   {
@@ -21180,6 +21324,10 @@
     "valid": true
   },
   {
+    "text": "Shared with your role",
+    "valid": true
+  },
+  {
     "text": "Sharing allowed",
     "valid": true
   },
@@ -21412,6 +21560,10 @@
     "valid": true
   },
   {
+    "text": "Single figure",
+    "valid": true
+  },
+  {
     "text": "Single sign-on",
     "valid": true
   },
@@ -21485,6 +21637,10 @@
   },
   {
     "text": "Something went wrong",
+    "valid": true
+  },
+  {
+    "text": "Sorted by:",
     "valid": true
   },
   {
@@ -21689,6 +21845,10 @@
   },
   {
     "text": "Staff survey",
+    "valid": true
+  },
+  {
+    "text": "Staff who receive it: {count}",
     "valid": true
   },
   {
@@ -22212,6 +22372,10 @@
     "valid": true
   },
   {
+    "text": "Sum of {field}",
+    "valid": true
+  },
+  {
     "text": "Summary",
     "valid": true
   },
@@ -22401,6 +22565,10 @@
   },
   {
     "text": "Tab switch",
+    "valid": true
+  },
+  {
+    "text": "Table",
     "valid": true
   },
   {
@@ -22816,6 +22984,10 @@
     "valid": true
   },
   {
+    "text": "The file could not be made. Nothing was exported.",
+    "valid": true
+  },
+  {
     "text": "The full receipt history is needed to record another receipt.",
     "valid": true
   },
@@ -23093,6 +23265,10 @@
   },
   {
     "text": "This cover record has changed. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This dashboard has no reports that you may open.",
     "valid": true
   },
   {
@@ -23432,6 +23608,10 @@
     "valid": true
   },
   {
+    "text": "This shows which reports are on each dashboard. Results are not shown yet.",
+    "valid": true
+  },
+  {
     "text": "This slot clashes with an existing timetable slot.",
     "valid": true
   },
@@ -23537,6 +23717,10 @@
   },
   {
     "text": "Time zone override",
+    "valid": true
+  },
+  {
+    "text": "Time zone: {zone}",
     "valid": true
   },
   {
@@ -23665,6 +23849,10 @@
   },
   {
     "text": "Totals for all your children",
+    "valid": true
+  },
+  {
+    "text": "Totals:",
     "valid": true
   },
   {
@@ -25416,6 +25604,10 @@
     "valid": true
   },
   {
+    "text": "Why this draft",
+    "valid": true
+  },
+  {
     "text": "Why this draft was suggested",
     "valid": true
   },
@@ -25816,11 +26008,19 @@
     "valid": true
   },
   {
+    "text": "You have not run a report yet.",
+    "valid": true
+  },
+  {
     "text": "You have the latest version.",
     "valid": true
   },
   {
     "text": "You joined at {time} · Minutes: {minutes, number}",
+    "valid": true
+  },
+  {
+    "text": "You see only reports on data that you may read.",
     "valid": true
   },
   {
@@ -27628,7 +27828,163 @@
     "valid": true
   },
   {
+    "text": "{field} is at least {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is at most {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is between {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is empty",
+    "valid": true
+  },
+  {
+    "text": "{field} is not {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is on or after {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is on or before {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is one of {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} is {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} {value} नहीं है",
+    "valid": true
+  },
+  {
+    "text": "{field} {value} या उसके बाद",
+    "valid": true
+  },
+  {
+    "text": "{field} {value} या उससे पहले",
+    "valid": true
+  },
+  {
+    "text": "{field} {value} है",
+    "valid": true
+  },
+  {
+    "text": "{field} अधिक से अधिक {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} इनके बीच: {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} इनमें से एक है: {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} कम से कम {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} का औसत",
+    "valid": true
+  },
+  {
+    "text": "{field} का जोड़",
+    "valid": true
+  },
+  {
+    "text": "{field} की गिनती",
+    "valid": true
+  },
+  {
+    "text": "{field} खाली है",
+    "valid": true
+  },
+  {
+    "text": "{field} இவற்றில் ஒன்று: {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} இவற்றுக்கு இடையில்: {value}",
+    "valid": true
+  },
+  {
+    "text": "{field} எண்ணிக்கை",
+    "valid": true
+  },
+  {
+    "text": "{field} காலியாக உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "{field} கூட்டுத்தொகை",
+    "valid": true
+  },
+  {
+    "text": "{field} சராசரி",
+    "valid": true
+  },
+  {
+    "text": "{field}, highest or latest first",
+    "valid": true
+  },
+  {
+    "text": "{field}, lowest or earliest first",
+    "valid": true
+  },
+  {
+    "text": "{field}, सबसे अधिक या नया पहले",
+    "valid": true
+  },
+  {
+    "text": "{field}, सबसे कम या पुराना पहले",
+    "valid": true
+  },
+  {
+    "text": "{field}, அதிகமானது அல்லது பிந்தையது முதலில்",
+    "valid": true
+  },
+  {
+    "text": "{field}, குறைந்தது அல்லது முந்தையது முதலில்",
+    "valid": true
+  },
+  {
     "text": "{field}: {detail}",
+    "valid": true
+  },
+  {
+    "text": "{field}: {value}",
+    "valid": true
+  },
+  {
+    "text": "{field}: {value} அல்ல",
+    "valid": true
+  },
+  {
+    "text": "{field}: {value} அல்லது அதற்கு முன்",
+    "valid": true
+  },
+  {
+    "text": "{field}: {value} அல்லது அதற்குப் பின்",
+    "valid": true
+  },
+  {
+    "text": "{field}: அதிகபட்சம் {value}",
+    "valid": true
+  },
+  {
+    "text": "{field}: குறைந்தது {value}",
     "valid": true
   },
   {
@@ -28992,6 +29348,18 @@
     "valid": true
   },
   {
+    "text": "{value} (smallest currency unit)",
+    "valid": true
+  },
+  {
+    "text": "{value} (मुद्रा की सबसे छोटी इकाई)",
+    "valid": true
+  },
+  {
+    "text": "{value} (நாணயத்தின் மிகச்சிறிய அலகு)",
+    "valid": true
+  },
+  {
     "text": "{value} B",
     "valid": true
   },
@@ -29269,6 +29637,10 @@
   },
   {
     "text": "अगला पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "अगला: {time}",
     "valid": true
   },
   {
@@ -29740,6 +30112,10 @@
     "valid": true
   },
   {
+    "text": "अनुरोध का समय: {time}",
+    "valid": true
+  },
+  {
     "text": "अनुरोध किया गया",
     "valid": true
   },
@@ -29849,6 +30225,10 @@
   },
   {
     "text": "अन्य योजना",
+    "valid": true
+  },
+  {
+    "text": "अन्य वेबसाइटों पर नहीं दिखता।",
     "valid": true
   },
   {
@@ -30193,6 +30573,10 @@
   },
   {
     "text": "अभी किसी विद्यार्थी के पास पैक, परीक्षा या प्रतिक्रिया नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई AI मसौदा नहीं है।",
     "valid": true
   },
   {
@@ -30589,6 +30973,10 @@
   },
   {
     "text": "अभी कोई सदस्यता नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई समय-सारणी नहीं है।",
     "valid": true
   },
   {
@@ -31536,6 +31924,10 @@
     "valid": true
   },
   {
+    "text": "आपकी भूमिका के साथ साझा",
+    "valid": true
+  },
+  {
     "text": "आपकी योजना के मॉड्यूल, AI क्रेडिट और उपयोग।",
     "valid": true
   },
@@ -31636,6 +32028,14 @@
     "valid": true
   },
   {
+    "text": "आपके लिए अभी कोई डैशबोर्ड नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "आपके लिए अभी कोई रिपोर्ट नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आपके लिए उपलब्ध परिवार यहाँ दिखाई देंगे।",
     "valid": true
   },
@@ -31684,6 +32084,10 @@
     "valid": true
   },
   {
+    "text": "आपको केवल उस डेटा की रिपोर्ट दिखती हैं जिसे आप पढ़ सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "आपको बताया गया",
     "valid": true
   },
@@ -31697,6 +32101,10 @@
   },
   {
     "text": "आपको यह बदलाव सहेजने की अनुमति नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "आपने अभी कोई रिपोर्ट नहीं चलाई है।",
     "valid": true
   },
   {
@@ -32513,6 +32921,10 @@
   },
   {
     "text": "इस डिवाइस से सब कुछ भेजा जा चुका है।",
+    "valid": true
+  },
+  {
+    "text": "इस डैशबोर्ड पर ऐसी कोई रिपोर्ट नहीं है जिसे आप खोल सकें।",
     "valid": true
   },
   {
@@ -33573,6 +33985,10 @@
   },
   {
     "text": "एक अभिभावक ने इस वॉलेट पर स्टोर की खरीदारी रोक दी है",
+    "valid": true
+  },
+  {
+    "text": "एक आँकड़ा",
     "valid": true
   },
   {
@@ -35484,6 +35900,10 @@
     "valid": true
   },
   {
+    "text": "केवल जहाँ:",
+    "valid": true
+  },
+  {
     "text": "केवल दस्तावेज़ का प्रकार और उसके अंतिम चार अक्षर दर्ज करें।",
     "valid": true
   },
@@ -35649,6 +36069,10 @@
   },
   {
     "text": "कॉर्पोरेट सामाजिक उत्तरदायित्व",
+    "valid": true
+  },
+  {
+    "text": "कॉलम:",
     "valid": true
   },
   {
@@ -36413,6 +36837,10 @@
   },
   {
     "text": "क्रम {rank, number}",
+    "valid": true
+  },
+  {
+    "text": "क्रम:",
     "valid": true
   },
   {
@@ -37305,6 +37733,10 @@
   },
   {
     "text": "चर्चाएँ लोड नहीं हो सकीं।",
+    "valid": true
+  },
+  {
+    "text": "चल रहा है",
     "valid": true
   },
   {
@@ -38676,6 +39108,10 @@
     "valid": true
   },
   {
+    "text": "डेटा:",
+    "valid": true
+  },
+  {
     "text": "डेबिट",
     "valid": true
   },
@@ -38909,6 +39345,10 @@
   },
   {
     "text": "तारीख",
+    "valid": true
+  },
+  {
+    "text": "तालिका",
     "valid": true
   },
   {
@@ -39908,6 +40348,10 @@
     "valid": true
   },
   {
+    "text": "निजी",
+    "valid": true
+  },
+  {
     "text": "निपटान की पुष्टि करें",
     "valid": true
   },
@@ -40385,6 +40829,10 @@
   },
   {
     "text": "पंक्ति हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "पंक्तियाँ: {count}",
     "valid": true
   },
   {
@@ -41164,6 +41612,10 @@
     "valid": true
   },
   {
+    "text": "पाई चार्ट",
+    "valid": true
+  },
+  {
     "text": "पाठ",
     "valid": true
   },
@@ -41341,6 +41793,10 @@
   },
   {
     "text": "पात्रता सुझाव",
+    "valid": true
+  },
+  {
+    "text": "पाने वाले कर्मचारी: {count}",
     "valid": true
   },
   {
@@ -43296,6 +43752,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल नहीं बन सकी। कुछ भी निर्यात नहीं हुआ।",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल पर कोई वीज़ा रिकॉर्ड नहीं",
     "valid": true
   },
@@ -43736,6 +44196,10 @@
     "valid": true
   },
   {
+    "text": "बदलावों के साथ स्वीकृत",
+    "valid": true
+  },
+  {
     "text": "बदली जा रही है",
     "valid": true
   },
@@ -43805,6 +44269,10 @@
   },
   {
     "text": "बाद में शेष: {amount}",
+    "valid": true
+  },
+  {
+    "text": "बार चार्ट",
     "valid": true
   },
   {
@@ -45604,6 +46072,10 @@
     "valid": true
   },
   {
+    "text": "मेरे रन",
+    "valid": true
+  },
+  {
     "text": "मेरे लिए",
     "valid": true
   },
@@ -46064,6 +46536,10 @@
     "valid": true
   },
   {
+    "text": "यह मसौदा क्यों",
+    "valid": true
+  },
+  {
     "text": "यह मसौदा क्यों सुझाया गया",
     "valid": true
   },
@@ -46201,6 +46677,14 @@
   },
   {
     "text": "यहाँ कोई टकराव नहीं।",
+    "valid": true
+  },
+  {
+    "text": "यहाँ दिखता है कि हर डैशबोर्ड पर कौन-सी रिपोर्ट हैं। परिणाम अभी नहीं दिखते।",
+    "valid": true
+  },
+  {
+    "text": "यहाँ दिखाया जा सकता है: {sites}",
     "valid": true
   },
   {
@@ -46365,6 +46849,10 @@
   },
   {
     "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
+    "valid": true
+  },
+  {
+    "text": "योग:",
     "valid": true
   },
   {
@@ -46700,6 +47188,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट और डैशबोर्ड",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट कार्ड",
     "valid": true
   },
@@ -46761,6 +47253,10 @@
   },
   {
     "text": "रिपोर्ट समय-सारणी प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट, डैशबोर्ड और निर्धारित निर्यात",
     "valid": true
   },
   {
@@ -47021,6 +47517,10 @@
   },
   {
     "text": "लाइट थीम पर जाएँ",
+    "valid": true
+  },
+  {
+    "text": "लाइन चार्ट",
     "valid": true
   },
   {
@@ -47405,6 +47905,10 @@
   },
   {
     "text": "वसूला गया शुल्क",
+    "valid": true
+  },
+  {
+    "text": "वसूली गई राशि",
     "valid": true
   },
   {
@@ -48301,6 +48805,10 @@
   },
   {
     "text": "व्यक्तिगत अधिगम योजना",
+    "valid": true
+  },
+  {
+    "text": "व्यक्तिगत डेटा शामिल",
     "valid": true
   },
   {
@@ -49896,7 +50404,15 @@
     "valid": true
   },
   {
+    "text": "सबसे अधिक {field}",
+    "valid": true
+  },
+  {
     "text": "सबसे ऊपर की सेट परत लागू होती है। नीचे की परतें विकल्प के रूप में रहती हैं।",
+    "valid": true
+  },
+  {
+    "text": "सबसे कम {field}",
     "valid": true
   },
   {
@@ -50140,6 +50656,10 @@
     "valid": true
   },
   {
+    "text": "समय क्षेत्र: {zone}",
+    "valid": true
+  },
+  {
     "text": "समय निर्धारित करें",
     "valid": true
   },
@@ -50173,6 +50693,10 @@
   },
   {
     "text": "समय-सारणी उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "समय-सारणी केवल यहाँ के कर्मचारियों को भेजती है। हर व्यक्ति को वही मिलता है जो वह पढ़ सकता है।",
     "valid": true
   },
   {
@@ -50584,6 +51108,10 @@
     "valid": true
   },
   {
+    "text": "समूह का आधार:",
+    "valid": true
+  },
+  {
     "text": "समूह का मान: {value}",
     "valid": true
   },
@@ -50961,6 +51489,10 @@
   },
   {
     "text": "साक्ष्यों की संख्या {count}",
+    "valid": true
+  },
+  {
+    "text": "साझा",
     "valid": true
   },
   {
@@ -51664,6 +52196,10 @@
     "valid": true
   },
   {
+    "text": "स्क्रीन पर",
+    "valid": true
+  },
+  {
     "text": "स्क्वाड",
     "valid": true
   },
@@ -52364,11 +52900,19 @@
     "valid": true
   },
   {
+    "text": "हर {day} {time} बजे",
+    "valid": true
+  },
+  {
     "text": "हर जगह",
     "valid": true
   },
   {
     "text": "हर दिन",
+    "valid": true
+  },
+  {
+    "text": "हर दिन {time} बजे",
     "valid": true
   },
   {
@@ -52389,6 +52933,10 @@
   },
   {
     "text": "हर महीने {rate}",
+    "valid": true
+  },
+  {
+    "text": "हर महीने की {day} तारीख को {time} बजे",
     "valid": true
   },
   {
@@ -52849,6 +53397,10 @@
   },
   {
     "text": "அடுத்த வகுப்புக்கு உயர்த்துதல்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்தது: {time}",
     "valid": true
   },
   {
@@ -53697,6 +54249,18 @@
   },
   {
     "text": "அறிக்கைகளைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகள் & தகவல் பலகைகள்",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகள், தகவல் பலகைகள், திட்டமிட்ட ஏற்றுமதிகள்",
     "valid": true
   },
   {
@@ -54852,11 +55416,19 @@
     "valid": true
   },
   {
+    "text": "இங்குள்ள பணியாளர்களுக்கு மட்டுமே அனுப்பப்படும். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடியது மட்டுமே கிடைக்கும்.",
+    "valid": true
+  },
+  {
     "text": "இங்கே இன்னும் எதுவும் இல்லை",
     "valid": true
   },
   {
     "text": "இங்கே இன்னும் எதுவும் பகிரப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இங்கே காட்டலாம்: {sites}",
     "valid": true
   },
   {
@@ -55768,6 +56340,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வரைவு ஏன்",
+    "valid": true
+  },
+  {
     "text": "இந்த வரைவு ஏன் பரிந்துரைக்கப்பட்டது",
     "valid": true
   },
@@ -56460,6 +57036,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பலகையில் நீங்கள் திறக்கக்கூடிய அறிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பாட வகுப்புக்கான பாடத் திட்ட வரைவுகள் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -56553,6 +57133,10 @@
   },
   {
     "text": "இனிப்பு",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் AI வரைவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -56713,6 +57297,10 @@
   },
   {
     "text": "இன்னும் கால அட்டவணை நேரங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் கால அட்டவணைகள் இல்லை.",
     "valid": true
   },
   {
@@ -57412,6 +58000,10 @@
     "valid": true
   },
   {
+    "text": "இவை மட்டும்:",
+    "valid": true
+  },
+  {
     "text": "ஈடு அல்ல",
     "valid": true
   },
@@ -57433,6 +58025,14 @@
   },
   {
     "text": "உங்களுக்கான திறந்த கருத்தாய்வுகளுக்கு இணையமின்றி கூட பதிலளியுங்கள். உங்கள் பங்கு அனுமதித்தால் முடிவுகளைப் பாருங்கள் — யாரையும் அடையாளம் காண முடியாதபடி சிறிய குழுக்கள் மறைக்கப்படும்; AI சுருக்கங்கள் யாரையும் மேற்கோள் காட்டாமல் கருப்பொருள்களை விவரிக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்களுக்கு இன்னும் அறிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "உங்களுக்கு இன்னும் தகவல் பலகைகள் இல்லை.",
     "valid": true
   },
   {
@@ -57717,6 +58317,10 @@
   },
   {
     "text": "உங்கள் பெற்றோர் அல்லது பாதுகாவலரிடம் அவர்களின் ஒப்புதல் அமைப்புகளில் AI அம்சங்களை அனுமதிக்கச் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பொறுப்புடன் பகிரப்பட்டது",
     "valid": true
   },
   {
@@ -58848,6 +59452,10 @@
     "valid": true
   },
   {
+    "text": "எனது இயக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "எனது ஊதியச் சீட்டுகள்",
     "valid": true
   },
@@ -59676,6 +60284,10 @@
     "valid": true
   },
   {
+    "text": "ஒற்றை எண்",
+    "valid": true
+  },
+  {
     "text": "ஒற்றைத் தேர்வு",
     "valid": true
   },
@@ -59752,6 +60364,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு {day} {time} மணிக்கு",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு அடையாளச் சரிபார்ப்பையும் ஒரு மனிதரே தீர்மானிக்கிறார். தானியங்கி முகப் பொருத்தம் ஒருபோதும் பயன்படுத்தப்படுவதில்லை.",
     "valid": true
   },
@@ -59784,11 +60400,19 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு தகவல் பலகையிலும் உள்ள அறிக்கைகளை இது காட்டுகிறது. முடிவுகள் இன்னும் காட்டப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு நிறுத்தத்திற்கும் பெயர் மற்றும் HH:MM நேரத்தை உள்ளிடவும்",
     "valid": true
   },
   {
     "text": "ஒவ்வொரு மதிப்பீட்டுக்கும் 200 எழுத்துகளுக்குள் தனித்த அளவுகோலை உள்ளிட்டு மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு மாதமும் {day} ஆம் தேதி {time} மணிக்கு",
     "valid": true
   },
   {
@@ -60061,6 +60685,10 @@
   },
   {
     "text": "கட்டண ரசீதைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வகை",
     "valid": true
   },
   {
@@ -61180,6 +61808,10 @@
     "valid": true
   },
   {
+    "text": "கால அட்டவணைகள்",
+    "valid": true
+  },
+  {
     "text": "கால அட்டவணைப் பிரிவுகள்",
     "valid": true
   },
@@ -62108,6 +62740,10 @@
     "valid": true
   },
   {
+    "text": "கேட்ட நேரம்: {time}",
+    "valid": true
+  },
+  {
     "text": "கேப்டன் {index}",
     "valid": true
   },
@@ -62272,6 +62908,10 @@
     "valid": true
   },
   {
+    "text": "கோட்டு வரைபடம்",
+    "valid": true
+  },
+  {
     "text": "கோப்பில் விசா பதிவுகள் இல்லை",
     "valid": true
   },
@@ -62333,6 +62973,10 @@
   },
   {
     "text": "கோப்பை இணைப்பதற்கு முன் மாணவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பை உருவாக்க முடியவில்லை. எதுவும் ஏற்றுமதி ஆகவில்லை.",
     "valid": true
   },
   {
@@ -64392,6 +65036,10 @@
     "valid": true
   },
   {
+    "text": "தகவல் பலகைகள்",
+    "valid": true
+  },
+  {
     "text": "தகுதி",
     "valid": true
   },
@@ -64556,6 +65204,14 @@
     "valid": true
   },
   {
+    "text": "தனிப்பட்ட தரவு உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "தனிப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "தனிப்பயன்",
     "valid": true
   },
@@ -64649,6 +65305,10 @@
   },
   {
     "text": "தரவு வசிப்பிட விதிகளை மதிக்க உருவாக்கிய பின் மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "தரவு:",
     "valid": true
   },
   {
@@ -65220,6 +65880,10 @@
     "valid": true
   },
   {
+    "text": "தினமும் {time} மணிக்கு",
+    "valid": true
+  },
+  {
     "text": "திரண்ட தேய்மானம்",
     "valid": true
   },
@@ -65445,6 +66109,10 @@
   },
   {
     "text": "திரும்பும் நேரம் வெளியேறும் நேரத்திற்குப் பிறகு இருக்க வேண்டும் (அதிகபட்சம் 30 நாட்கள்)",
+    "valid": true
+  },
+  {
+    "text": "திரையில்",
     "valid": true
   },
   {
@@ -65949,6 +66617,10 @@
   },
   {
     "text": "தேவையில்லை",
+    "valid": true
+  },
+  {
+    "text": "தொகுக்கும் அடிப்படை:",
     "valid": true
   },
   {
@@ -67236,6 +67908,10 @@
     "valid": true
   },
   {
+    "text": "நிறுத்தப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
     "text": "நிறுத்தம்",
     "valid": true
   },
@@ -67772,11 +68448,19 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் இன்னும் அறிக்கை எதையும் இயக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் ஒப்புதல் அளித்தால் Nexus ஆதரவுக் குழுவுக்குச் செல்வது சரியாக இதுதான். தனிப்பட்ட தரவு நீக்கப்பட்டுள்ளது. நீங்கள் ஒப்புதல் அளிக்கும் வரை உங்கள் நிறுவலிலிருந்து எதுவும் வெளியே செல்லாது; எந்தத் தேர்வையும் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
     "text": "நீங்கள் கற்பிக்கும் அல்லது சேர்ந்துள்ள பாடநெறி இடங்கள் இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் படிக்க அனுமதியுள்ள தரவின் அறிக்கைகள் மட்டுமே தெரியும்.",
     "valid": true
   },
   {
@@ -67920,6 +68604,10 @@
     "valid": true
   },
   {
+    "text": "நெடுவரிசைகள்:",
+    "valid": true
+  },
+  {
     "text": "நெருக்கடிப் பதிவு",
     "valid": true
   },
@@ -67965,6 +68653,10 @@
   },
   {
     "text": "நேர மண்டலம்",
+    "valid": true
+  },
+  {
+    "text": "நேர மண்டலம்: {zone}",
     "valid": true
   },
   {
@@ -68489,6 +69181,10 @@
   },
   {
     "text": "பட்டியைத் திற",
+    "valid": true
+  },
+  {
+    "text": "பட்டை வரைபடம்",
     "valid": true
   },
   {
@@ -71024,6 +71720,10 @@
     "valid": true
   },
   {
+    "text": "பெறும் பணியாளர்கள்: {count}",
+    "valid": true
+  },
+  {
     "text": "பெறும்போது பணம் செலுத்துதல்",
     "valid": true
   },
@@ -71952,6 +72652,10 @@
     "valid": true
   },
   {
+    "text": "மற்ற இணையதளங்களில் காட்டப்படாது.",
+    "valid": true
+  },
+  {
     "text": "மற்றவை",
     "valid": true
   },
@@ -72176,6 +72880,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றங்களுடன் ஏற்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "மாற்றங்களை முன்னோட்டமிடு",
     "valid": true
   },
@@ -72352,11 +73060,19 @@
     "valid": true
   },
   {
+    "text": "மிக அதிக {field}",
+    "valid": true
+  },
+  {
     "text": "மிக அதிகம்",
     "valid": true
   },
   {
     "text": "மிக முக்கியம்",
+    "valid": true
+  },
+  {
+    "text": "மிகக் குறைந்த {field}",
     "valid": true
   },
   {
@@ -73536,6 +74252,10 @@
     "valid": true
   },
   {
+    "text": "மொத்தங்கள்:",
+    "valid": true
+  },
+  {
     "text": "மொத்தப் பற்று",
     "valid": true
   },
@@ -73908,11 +74628,19 @@
     "valid": true
   },
   {
+    "text": "வசூலான தொகை",
+    "valid": true
+  },
+  {
     "text": "வசூலிக்கப்பட்ட கட்டணம்",
     "valid": true
   },
   {
     "text": "வடிவத்தின் நேரடி முன்னோட்டம்",
+    "valid": true
+  },
+  {
+    "text": "வட்ட வரைபடம்",
     "valid": true
   },
   {
@@ -73933,6 +74661,10 @@
   },
   {
     "text": "வந்தவர்",
+    "valid": true
+  },
+  {
+    "text": "வந்தவர்கள்",
     "valid": true
   },
   {
@@ -74097,6 +74829,14 @@
   },
   {
     "text": "வரிசை நிறுத்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வரிசை:",
+    "valid": true
+  },
+  {
+    "text": "வரிசைகள்: {count}",
     "valid": true
   },
   {

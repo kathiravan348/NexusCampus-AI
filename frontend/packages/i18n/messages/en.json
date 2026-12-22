@@ -35211,6 +35211,354 @@
     "message": "Manage dashboards",
     "description": "Permission description: Manage dashboards."
   },
+  "m74.nav.title": {
+    "message": "Reports & dashboards",
+    "description": "Menu entry and page title of the reports screen."
+  },
+  "m74.nav.summary": {
+    "message": "Reports, dashboards and scheduled exports",
+    "description": "Home tile summary."
+  },
+  "m74.page.intro": {
+    "message": "You see only reports on data that you may read.",
+    "description": "Page introduction."
+  },
+  "m74.tab.reports": {
+    "message": "Reports",
+    "description": "Tab with report definitions."
+  },
+  "m74.tab.dashboards": {
+    "message": "Dashboards",
+    "description": "Tab with dashboards."
+  },
+  "m74.tab.runs": {
+    "message": "My runs",
+    "description": "Tab with the viewer's own report runs."
+  },
+  "m74.tab.schedules": {
+    "message": "Schedules",
+    "description": "Tab with scheduled reports."
+  },
+  "m74.tab.drafts": {
+    "message": "AI drafts",
+    "description": "Tab with report drafts suggested by AI."
+  },
+  "m74.list.truncated": {
+    "message": "Showing the first {shown} of {total}.",
+    "description": "Shown when a list is longer than one page."
+  },
+  "m74.report.empty": {
+    "message": "No reports for you yet.",
+    "description": "Empty state of the Reports tab."
+  },
+  "m74.report.unknown": {
+    "message": "Report",
+    "description": "Fallback when a report name is not available."
+  },
+  "m74.report.private": {
+    "message": "Private",
+    "description": "Only the owner can open this."
+  },
+  "m74.report.shared": {
+    "message": "Shared",
+    "description": "The owner shares this with roles."
+  },
+  "m74.report.sharedWithYou": {
+    "message": "Shared with your role",
+    "description": "Another person shares this with the viewer's role."
+  },
+  "m74.report.personal": {
+    "message": "Includes personal data",
+    "description": "Badge on a report that uses a field about a person."
+  },
+  "m74.report.updated": {
+    "message": "Updated {date}",
+    "description": "Date of the last change."
+  },
+  "m74.shape.source": {
+    "message": "Data:",
+    "description": "Label before the data source of a report."
+  },
+  "m74.shape.columns": {
+    "message": "Columns:",
+    "description": "Label before the columns."
+  },
+  "m74.shape.groupBy": {
+    "message": "Grouped by:",
+    "description": "Label before the grouping fields."
+  },
+  "m74.shape.filters": {
+    "message": "Only where:",
+    "description": "Label before the filters."
+  },
+  "m74.shape.totals": {
+    "message": "Totals:",
+    "description": "Label before the aggregates."
+  },
+  "m74.shape.sort": {
+    "message": "Sorted by:",
+    "description": "Label before the sort order."
+  },
+  "m74.field.date": {
+    "message": "Date",
+    "description": "Report field."
+  },
+  "m74.field.classGroup": {
+    "message": "Class",
+    "description": "Report field."
+  },
+  "m74.field.attendedCount": {
+    "message": "Present",
+    "description": "Report field: number present."
+  },
+  "m74.field.learnerCount": {
+    "message": "Learners",
+    "description": "Report field: number of learners."
+  },
+  "m74.field.learnerDisplayName": {
+    "message": "Learner name",
+    "description": "Report field."
+  },
+  "m74.field.feeHead": {
+    "message": "Fee head",
+    "description": "Report field."
+  },
+  "m74.field.collectedMinor": {
+    "message": "Amount collected",
+    "description": "Report field."
+  },
+  "m74.field.currency": {
+    "message": "Currency",
+    "description": "Report field."
+  },
+  "m74.field.academicYear": {
+    "message": "Academic year",
+    "description": "Report field."
+  },
+  "m74.field.capacity": {
+    "message": "Capacity",
+    "description": "Report field."
+  },
+  "m74.field.department": {
+    "message": "Department",
+    "description": "Report field."
+  },
+  "m74.field.staffCount": {
+    "message": "Staff",
+    "description": "Report field: number of staff."
+  },
+  "m74.value.minorUnits": {
+    "message": "{value} (smallest currency unit)",
+    "description": "An amount in minor units whose currency is not known."
+  },
+  "m74.fn.count": {
+    "message": "Count of {field}",
+    "description": "Aggregate of a field."
+  },
+  "m74.fn.sum": {
+    "message": "Sum of {field}",
+    "description": "Aggregate of a field."
+  },
+  "m74.fn.avg": {
+    "message": "Average of {field}",
+    "description": "Aggregate of a field."
+  },
+  "m74.fn.min": {
+    "message": "Lowest {field}",
+    "description": "Aggregate of a field."
+  },
+  "m74.fn.max": {
+    "message": "Highest {field}",
+    "description": "Aggregate of a field."
+  },
+  "m74.op.eq": {
+    "message": "{field} is {value}",
+    "description": "Report filter."
+  },
+  "m74.op.neq": {
+    "message": "{field} is not {value}",
+    "description": "Report filter."
+  },
+  "m74.op.in": {
+    "message": "{field} is one of {value}",
+    "description": "Report filter."
+  },
+  "m74.op.gte": {
+    "message": "{field} is on or after {value}",
+    "description": "Report filter on a date."
+  },
+  "m74.op.lte": {
+    "message": "{field} is on or before {value}",
+    "description": "Report filter on a date."
+  },
+  "m74.op.atLeast": {
+    "message": "{field} is at least {value}",
+    "description": "Report filter on a number."
+  },
+  "m74.op.atMost": {
+    "message": "{field} is at most {value}",
+    "description": "Report filter on a number."
+  },
+  "m74.op.between": {
+    "message": "{field} is between {value}",
+    "description": "Report filter; the value holds both ends."
+  },
+  "m74.op.isNull": {
+    "message": "{field} is empty",
+    "description": "Report filter."
+  },
+  "m74.sort.asc": {
+    "message": "{field}, lowest or earliest first",
+    "description": "Sort order."
+  },
+  "m74.sort.desc": {
+    "message": "{field}, highest or latest first",
+    "description": "Sort order."
+  },
+  "m74.dashboard.layoutOnly": {
+    "message": "This shows which reports are on each dashboard. Results are not shown yet.",
+    "description": "Explains that dashboards have no results yet."
+  },
+  "m74.dashboard.empty": {
+    "message": "No dashboards for you yet.",
+    "description": "Empty state of the Dashboards tab."
+  },
+  "m74.dashboard.noTiles": {
+    "message": "This dashboard has no reports that you may open.",
+    "description": "Shown when no tile is visible to the viewer."
+  },
+  "m74.dashboard.embed": {
+    "message": "May be shown on: {sites}",
+    "description": "Websites on which the dashboard may be embedded."
+  },
+  "m74.dashboard.noEmbed": {
+    "message": "Not shown on other websites.",
+    "description": "The dashboard cannot be embedded."
+  },
+  "m74.chart.table": {
+    "message": "Table",
+    "description": "Chart type."
+  },
+  "m74.chart.bar": {
+    "message": "Bar chart",
+    "description": "Chart type."
+  },
+  "m74.chart.line": {
+    "message": "Line chart",
+    "description": "Chart type."
+  },
+  "m74.chart.kpi": {
+    "message": "Single figure",
+    "description": "Chart type."
+  },
+  "m74.chart.pie": {
+    "message": "Pie chart",
+    "description": "Chart type."
+  },
+  "m74.format.screen": {
+    "message": "On screen",
+    "description": "Run format: shown on screen, no file."
+  },
+  "m74.run.empty": {
+    "message": "You have not run a report yet.",
+    "description": "Empty state of the My runs tab."
+  },
+  "m74.run.asked": {
+    "message": "Asked for {time}",
+    "description": "When the run was requested."
+  },
+  "m74.run.rows": {
+    "message": "Rows: {count}",
+    "description": "Number of rows in the result."
+  },
+  "m74.run.failed": {
+    "message": "The file could not be made. Nothing was exported.",
+    "description": "Shown on a failed run."
+  },
+  "m74.runStatus.queued": {
+    "message": "Waiting",
+    "description": "Status of a run."
+  },
+  "m74.runStatus.running": {
+    "message": "Running",
+    "description": "Status of a run."
+  },
+  "m74.runStatus.succeeded": {
+    "message": "Done",
+    "description": "Status of a run."
+  },
+  "m74.runStatus.failed": {
+    "message": "Failed",
+    "description": "Status of a run."
+  },
+  "m74.schedule.intro": {
+    "message": "Schedules send to staff here only. Each person receives only what they may read.",
+    "description": "Introduction to schedules."
+  },
+  "m74.schedule.empty": {
+    "message": "No schedules yet.",
+    "description": "Empty state of the Schedules tab."
+  },
+  "m74.schedule.active": {
+    "message": "Active",
+    "description": "Status of a schedule."
+  },
+  "m74.schedule.paused": {
+    "message": "Paused",
+    "description": "Status of a schedule."
+  },
+  "m74.schedule.daily": {
+    "message": "Every day at {time}",
+    "description": "When a schedule runs."
+  },
+  "m74.schedule.weekly": {
+    "message": "Every {day} at {time}",
+    "description": "When a schedule runs."
+  },
+  "m74.schedule.monthly": {
+    "message": "Every month on day {day} at {time}",
+    "description": "When a schedule runs."
+  },
+  "m74.schedule.timeZone": {
+    "message": "Time zone: {zone}",
+    "description": "Time zone of a schedule."
+  },
+  "m74.schedule.recipients": {
+    "message": "Staff who receive it: {count}",
+    "description": "Number of recipients."
+  },
+  "m74.schedule.next": {
+    "message": "Next: {time}",
+    "description": "Next run of a schedule."
+  },
+  "m74.draft.empty": {
+    "message": "No AI drafts yet.",
+    "description": "Empty state of the AI drafts tab."
+  },
+  "m74.draft.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure badge."
+  },
+  "m74.draft.reasons": {
+    "message": "Why this draft",
+    "description": "Heading above the reasons of an AI draft."
+  },
+  "m74.decision.pending": {
+    "message": "Not decided",
+    "description": "Decision on an AI draft."
+  },
+  "m74.decision.accepted": {
+    "message": "Accepted",
+    "description": "Decision on an AI draft."
+  },
+  "m74.decision.edited": {
+    "message": "Accepted with changes",
+    "description": "Decision on an AI draft."
+  },
+  "m74.decision.rejected": {
+    "message": "Rejected",
+    "description": "Decision on an AI draft."
+  },
   "m75.permission.integrationsRead": {
     "message": "View integrations",
     "description": "Permission description: View integrations."
