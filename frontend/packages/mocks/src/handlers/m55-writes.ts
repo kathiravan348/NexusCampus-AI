@@ -17,6 +17,7 @@ import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { orderResponseSchema, scopedOrders } from "./m55";
+import { prepareShopStock } from "./m55-stock";
 import { checkSpendingLimit } from "./m56-limits";
 import { walletInput as input } from "./m56-writes";
 import { found } from "./route";
@@ -126,10 +127,15 @@ function orderResult(
   posting?: { apply: () => WalletEntry },
 ) {
   const result = save(mockDb.shopOrders, row, "shopOrder", previous);
+  const stock =
+    previous?.status === "ready" && row.status === "collected"
+      ? prepareShopStock(ctx, row.lines, "issue", row.id, ctx.now)
+      : undefined;
   return {
     ...result,
     response: orderResponseSchema(ctx.viewer).parse(row),
     apply: () => {
+      stock?.apply();
       posting?.apply();
       result.apply();
     },

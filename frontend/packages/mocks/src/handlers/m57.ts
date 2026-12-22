@@ -53,8 +53,8 @@ export function onHandAt(tenantId: string, storeId: string, stockItemId: string)
   return mockDb.stockLevels[levelIndex(tenantId, storeId, stockItemId)]?.onHand ?? 0;
 }
 
-/** Commits an inventory batch with one movement per store/item pair. */
-export function applyStockMovements(movements: readonly StockMovement[]) {
+/** Validates an inventory batch with one movement per store/item pair before applying it. */
+export function prepareStockMovements(movements: readonly StockMovement[]) {
   const updates = movements.map(({ tenantId, storeId, stockItemId, kind, quantity }) => {
     const item = found(inventoryRow(mockDb.stockItems, tenantId, stockItemId));
     const index = levelIndex(tenantId, storeId, stockItemId);
@@ -70,11 +70,19 @@ export function applyStockMovements(movements: readonly StockMovement[]) {
     });
     return { index, row };
   });
-  for (const { index, row } of updates) {
-    if (index < 0) mockDb.stockLevels.push(row);
-    else mockDb.stockLevels[index] = row;
-  }
-  for (const movement of movements) mockDb.stockMovements.push(movement);
+  return {
+    apply: () => {
+      for (const { index, row } of updates) {
+        if (index < 0) mockDb.stockLevels.push(row);
+        else mockDb.stockLevels[index] = row;
+      }
+      for (const movement of movements) mockDb.stockMovements.push(movement);
+    },
+  };
+}
+
+export function applyStockMovements(movements: readonly StockMovement[]) {
+  prepareStockMovements(movements).apply();
 }
 
 export function applyStockCountCorrections(count: StockCount, staffId: string, at: string) {
