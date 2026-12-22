@@ -76,7 +76,7 @@ def test_proposal_decisions(client: TestClient, kc: FakeKeycloak, records: Engin
                 {"id": PRIYA, "row": REQUEST},
             )
     with records.begin() as conn:
-        baseline = conn.scalar(text("SELECT max(seq) FROM audit_events"))
+        baseline = conn.scalar(text("SELECT max(seq) FROM audit_events WHERE tenant_id = 'ten-ls'"))
         conn.execute(text("UPDATE cover_proposals SET updated_at = '2099-01-01Z' WHERE id = :id"), {"id": REQUEST})
 
     key = str(uuid4())
@@ -98,7 +98,10 @@ def test_proposal_decisions(client: TestClient, kc: FakeKeycloak, records: Engin
     )
     assert _request_state(client)[0] == "covered"
     with records.connect() as conn:
-        (audit,) = conn.execute(text("SELECT action, changes FROM audit_events WHERE seq > :seq"), {"seq": baseline})
+        (audit,) = conn.execute(
+            text("SELECT action, changes FROM audit_events WHERE tenant_id = 'ten-ls' AND seq > :seq"),
+            {"seq": baseline},
+        )
         updated_at = conn.scalar(text("SELECT updated_at FROM cover_proposals WHERE id = :id"), {"id": REQUEST})
     assert audit.action == f"m51.coverProposal.{proposal.decision}"
     assert updated_at == proposal.decided_at
