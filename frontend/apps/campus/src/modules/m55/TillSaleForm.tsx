@@ -19,7 +19,13 @@ import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { m55ErrorKey, serverFieldPaths, useM55Permission } from "./actionError";
+import {
+  m55ErrorKey,
+  serverFieldPaths,
+  spendingLimitKey,
+  spendingLimitReason,
+  useM55Permission,
+} from "./actionError";
 import { CatalogVariantsLoader, type CatalogVariant } from "./OrderDialog";
 
 type SaleKind = ShopSale["kind"];
@@ -207,6 +213,8 @@ function TillSaleFields({
             : "m55.till.saleRecorded",
       );
     } catch (err) {
+      const limit = spendingLimitReason(err);
+      if (limit) return setSubmitError(spendingLimitKey(limit));
       const paths = serverFieldPaths(err);
       const next: FieldErrors = {};
       if (paths.has("walletId")) next.walletId = "m55.till.walletRequired";

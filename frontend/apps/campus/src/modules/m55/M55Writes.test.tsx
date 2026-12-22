@@ -1,5 +1,7 @@
 import { mockDb, resetMockDb, TENANT } from "@nexus/mocks";
+import { server } from "@nexus/mocks/node";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
@@ -331,5 +333,116 @@ describe("M55 writes (Campus store)", () => {
     } finally {
       fetchSpy.mockRestore();
     }
+  });
+
+  it("shows spending-limit refusal reasons on wallet till sales and orders, keeping generic 409 text otherwise", async () => {
+    const wallet = mockDb.wallets.find(
+      (w) => w.tenantId === TENANT.northbridge && w.holderKind === "learner",
+    )!;
+    wallet.status = "active";
+    wallet.balance = 500000;
+    mockDb.spendingLimits = mockDb.spendingLimits.filter((row) => row.walletId !== wallet.id);
+    const limit = {
+      id: "nb-limit-test",
+      walletId: wallet.id,
+      tenantId: TENANT.northbridge,
+      setByGuardianPersonId: "nb-guardian-test",
+      currency: wallet.currency,
+      dailyLimit: 0 as number | null,
+      weeklyLimit: null as number | null,
+      blockedCategories: [] as "store"[],
+      updatedAt: "2026-12-20T08:00:00Z",
+    };
+    mockDb.spendingLimits.push(limit);
+
+    const db = freshDb();
+    await db.meta.put({ key: "deviceId", value: "dev-nb-till-02" });
+    const beforeSales = mockDb.shopSales.filter((s) => s.tenantId === TENANT.northbridge).length;
+    const beforeOrders = mockDb.shopOrders.filter((o) => o.tenantId === TENANT.northbridge).length;
+
+    renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES, db });
+    await screen.findByRole("list", { name: "Products" }, T);
+
+    // Daily limit on wallet till sale.
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Till sales" }));
+    const tillBtn = await screen.findByRole("button", { name: "Record till sale" }, T);
+    await waitFor(() => expect(tillBtn).toBeEnabled(), T);
+    fireEvent.click(tillBtn);
+    const saleDialog = await screen.findByRole("dialog", { name: "Record till sale or return" }, T);
+    await waitFor(
+      () => expect(within(saleDialog).getByRole("button", { name: "Record entry" })).toBeEnabled(),
+      T,
+    );
+    fireEvent.change(within(saleDialog).getByLabelText(/Payment method/), {
+      target: { value: "wallet" },
+    });
+    const walletSelect = await within(saleDialog).findByLabelText(/Wallet/, {}, T);
+    await waitFor(
+      () => expect(within(walletSelect).queryAllByRole("option").length).toBeGreaterThan(1),
+      T,
+    );
+    fireEvent.change(walletSelect, { target: { value: wallet.id } });
+    fireEvent.click(within(saleDialog).getByRole("button", { name: "Record entry" }));
+    expect(
+      await within(saleDialog).findByText("This purchase is over today's spending limit", {}, T),
+    ).toBeVisible();
+    expect(saleDialog).toBeVisible();
+    expect(mockDb.shopSales.filter((s) => s.tenantId === TENANT.northbridge).length).toBe(
+      beforeSales,
+    );
+
+    // Blocked store category on wallet till sale.
+    limit.dailyLimit = null;
+    limit.blockedCategories = ["store"];
+    fireEvent.click(within(saleDialog).getByRole("button", { name: "Record entry" }));
+    expect(
+      await within(saleDialog).findByText(
+        "A guardian has blocked store purchases on this wallet",
+        {},
+        T,
+      ),
+    ).toBeVisible();
+    expect(saleDialog).toBeVisible();
+    expect(mockDb.shopSales.filter((s) => s.tenantId === TENANT.northbridge).length).toBe(
+      beforeSales,
+    );
+
+    // Generic 409 without spending_limit detail keeps the generic conflict message.
+    server.use(
+      http.post("*/api/v1/shop-sales", () =>
+        HttpResponse.json(
+          { error: { code: "conflict", message: "Conflict", details: [] } },
+          { status: 409 },
+        ),
+      ),
+    );
+    fireEvent.click(within(saleDialog).getByRole("button", { name: "Record entry" }));
+    expect(await within(saleDialog).findByText("Already changed — refresh", {}, T)).toBeVisible();
+    fireEvent.click(within(saleDialog).getByRole("button", { name: "Cancel" }));
+    server.resetHandlers();
+
+    // Weekly limit on online wallet order.
+    limit.blockedCategories = [];
+    limit.weeklyLimit = 0;
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Orders" }));
+    const placeBtn = await screen.findByRole("button", { name: "Place order" }, T);
+    fireEvent.click(placeBtn);
+    const orderDialog = await screen.findByRole("dialog", { name: "Place order" }, T);
+    await waitFor(
+      () => expect(within(orderDialog).getByRole("button", { name: "Place order" })).toBeEnabled(),
+      T,
+    );
+    fireEvent.click(within(orderDialog).getByRole("button", { name: "Place order" }));
+    expect(
+      await within(orderDialog).findByText(
+        "This purchase is over this week's spending limit",
+        {},
+        T,
+      ),
+    ).toBeVisible();
+    expect(orderDialog).toBeVisible();
+    expect(mockDb.shopOrders.filter((o) => o.tenantId === TENANT.northbridge).length).toBe(
+      beforeOrders,
+    );
   });
 });

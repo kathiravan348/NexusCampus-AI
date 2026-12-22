@@ -29,6 +29,33 @@ export function isConflictError(error: unknown): boolean {
   return error instanceof ApiRequestError && error.status === 409;
 }
 
+const SPENDING_LIMIT_KEYS = {
+  blocked: "m55.limit.blocked",
+  daily: "m55.limit.daily",
+  weekly: "m55.limit.weekly",
+} as const satisfies Record<"blocked" | "daily" | "weekly", MessageKey>;
+
+export type SpendingLimitReason = keyof typeof SPENDING_LIMIT_KEYS;
+
+/** Returns the spending-limit refusal code on a 409 `spending_limit` detail, or `null` otherwise. */
+export function spendingLimitReason(error: unknown): SpendingLimitReason | null {
+  if (!(error instanceof ApiRequestError) || error.status !== 409) return null;
+  for (const detail of error.error.details ?? []) {
+    if (
+      detail.path === "spending_limit" &&
+      (detail.message === "blocked" || detail.message === "daily" || detail.message === "weekly")
+    ) {
+      return detail.message;
+    }
+  }
+  return null;
+}
+
+/** Maps a spending-limit refusal code to its fixed message key. */
+export function spendingLimitKey(reason: SpendingLimitReason): MessageKey {
+  return SPENDING_LIMIT_KEYS[reason];
+}
+
 /** Extracts 422 field paths (and top-level segments) without echoing server message text. */
 export function serverFieldPaths(error: unknown): ReadonlySet<string> {
   if (!(error instanceof ApiRequestError) || error.status !== 422) return new Set();

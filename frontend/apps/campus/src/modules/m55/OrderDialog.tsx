@@ -18,7 +18,13 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { m55ErrorKey, serverFieldPaths, useM55Permission } from "./actionError";
+import {
+  m55ErrorKey,
+  serverFieldPaths,
+  spendingLimitKey,
+  spendingLimitReason,
+  useM55Permission,
+} from "./actionError";
 
 export interface CatalogVariant {
   readonly variant: ShopVariant;
@@ -208,6 +214,8 @@ function OrderForm({
       onClose();
       onSuccess();
     } catch (err) {
+      const limit = spendingLimitReason(err);
+      if (limit) return setSubmitError(spendingLimitKey(limit));
       const paths = serverFieldPaths(err);
       const next: FieldErrors = {};
       if (paths.has("providerReference"))
