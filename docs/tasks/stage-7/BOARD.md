@@ -43,7 +43,7 @@
 | NEX-758 | MSW read handlers + services (M76): marketplace — split (D241) — **SP** | B | done | Claude | 747, 671 |
 | NEX-759 | MSW read handlers + services (M78): website builder — split (D241) — **SP** | B | done | Claude | 748, 758 |
 | NEX-760 | MSW read handlers + services (M77): white-label apps — split (D241) — **SP** | B | done | Claude | 749, 759 |
-| NEX-672 | MSW read handlers + services (M79): Edge nodes — split from "part 3" (D245) — **SP** | B | planned | → Claude | 753, 760 |
+| NEX-672 | MSW read handlers + services (M79): Edge nodes — split from "part 3" (D245) — **SP** | B | ready-for-review | Claude | 753, 760 |
 | NEX-761 | MSW read handlers + services (M80): smart campus devices — split (D245) — **SP** | B | draft | — | 672 |
 | NEX-762 | MSW read handlers + services (M81): sustainability — split (D245) — **SP** | B | draft | — | 761 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |

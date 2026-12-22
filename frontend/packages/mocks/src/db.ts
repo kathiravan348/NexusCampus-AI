@@ -507,6 +507,10 @@ function createDb() {
     mobileAppBuilds: clone(F.APP_BUILDS),
     mobileAppListings: clone(F.APP_LISTINGS),
     mobileAppReleases: clone(F.APP_RELEASES),
+    edgeNodes: clone(F.EDGE_NODES),
+    edgeHealth: clone(F.EDGE_HEALTH),
+    edgeEnrolments: clone(F.EDGE_ENROLMENTS),
+    edgeConflicts: clone(F.EDGE_CONFLICTS),
   };
 }
 
