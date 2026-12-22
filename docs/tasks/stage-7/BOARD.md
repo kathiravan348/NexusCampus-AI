@@ -39,15 +39,18 @@
 | NEX-670 | MSW read handlers + services (M73); Stage 7 access in the mock database — split from "part 1" (D238) — **SP** | B | done | Claude | 667 |
 | NEX-755 | MSW read handlers + services (M74): reports and dashboards — split (D238) — **SP** | B | done | Claude | 745, 670 |
 | NEX-756 | MSW read handlers + services (M82): trust centre — split (D238) — **SP** | B | done | Claude | 746, 755 |
-| NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 747–749, 756 |
-| NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 753, 671 |
+| NEX-671 | MSW read handlers + services (M75): integrations hub and public API — split from "part 2" (D241) — **SP** | B | done | Claude | 668, 756 |
+| NEX-758 | MSW read handlers + services (M76): marketplace — split (D241) — **SP** | B | draft | — | 747, 671 |
+| NEX-759 | MSW read handlers + services (M78): website builder — split (D241) — **SP** | B | draft | — | 748, 758 |
+| NEX-760 | MSW read handlers + services (M77): white-label apps — split (D241) — **SP** | B | draft | — | 749, 759 |
+| NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 753, 760 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |
 | NEX-674 | Screens (M74): report builder, runs, schedules, dashboards | C | draft | — | 755 |
 | NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 756 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks | C | draft | — | 671 |
-| NEX-677 | Screens (M76): marketplace, installs and approvals | C | draft | — | 671 |
-| NEX-678 | Screens (M78): website builder | C | draft | — | 671 |
-| NEX-679 | Screens (M77): white-label app profiles and builds | C | draft | — | 671 |
+| NEX-677 | Screens (M76): marketplace, installs and approvals | C | draft | — | 758 |
+| NEX-678 | Screens (M78): website builder | C | draft | — | 759 |
+| NEX-679 | Screens (M77): white-label app profiles and builds | C | draft | — | 760 |
 | NEX-680 | Screens (M79): Edge node console (L3) | C | draft | — | 672 |
 | NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 672 |
 | NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 672 |
