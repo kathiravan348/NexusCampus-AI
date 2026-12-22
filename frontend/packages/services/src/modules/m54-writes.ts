@@ -150,6 +150,7 @@ export function useRecordPosSale() {
       });
       if (scope) {
         await qc.invalidateQueries({ queryKey: queryKeys.m54.posSales(scope, null).slice(0, -1) });
+        if (body.preOrderId) await qc.invalidateQueries({ queryKey: orders(scope) });
         if (result.payment === "wallet")
           await qc.invalidateQueries({ queryKey: queryKeys.m56.wallets(scope, null).slice(0, -2) });
       }

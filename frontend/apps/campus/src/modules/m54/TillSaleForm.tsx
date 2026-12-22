@@ -15,10 +15,12 @@ import {
 } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { isAllergyCheckConflict, m54ErrorKey, useM54Permission } from "./actionError";
+import { isAllergyCheckConflict, saleErrorKey, useM54Permission } from "./actionError";
 import { DialogFooter } from "./MenusTab";
+import { PreOrderPicker } from "./PreOrderPicker";
 
 export type PosSaleMutation = ReturnType<typeof useRecordPosSale>;
 interface DraftLine {
@@ -73,6 +75,7 @@ function TillSaleFields({
   const [cards, setCards] = useState<readonly CampusCard[]>([]);
   const [campusId, setCampusId] = useState("");
   const [buyerChoice, setBuyerChoice] = useState("guest");
+  const [preOrderId, setPreOrderId] = useState("");
   const [payment, setPayment] = useState<PosPayment>("cash");
   const [lines, setLines] = useState<DraftLine[]>([{ key: 1, itemId: "", quantity: "1" }]);
   const [nextKey, setNextKey] = useState(2);
@@ -85,6 +88,11 @@ function TillSaleFields({
   const effectiveCampusId = campusId || campuses[0]?.id || "";
   const selectedCard =
     buyerChoice === "guest" ? null : (cards.find((c) => c.id === buyerChoice) ?? null);
+  const mayReadPreOrders = [
+    useM54Permission("m54.preorder.create"),
+    useM54Permission("m54.menu.manage"),
+  ].includes(true);
+  const online = useOnline();
   const effectivePayment: PosPayment = selectedCard ? payment : "cash";
   const currency = activeItems[0]?.currency ?? localeSettings.data?.currency ?? "USD";
 
@@ -157,6 +165,7 @@ function TillSaleFields({
       clientId: globalThis.crypto.randomUUID(),
       deviceId,
       overrideReason: allergyPrompt ? trimmedReason : null,
+      ...(preOrderId ? { preOrderId } : {}),
     });
     if (!parsed.success) return setSubmitError("m54.action.invalid");
 
@@ -172,7 +181,7 @@ function TillSaleFields({
         setAllergyPrompt(true);
         setSubmitError(null);
       } else {
-        setSubmitError(m54ErrorKey(err, { allowOffline: true }));
+        setSubmitError(saleErrorKey(err, preOrderId !== ""));
       }
     }
   }
@@ -205,6 +214,15 @@ function TillSaleFields({
           }}
         />
       </div>
+      {online && mayReadPreOrders && selectedCard?.holderKind === "learner" && (
+        <PreOrderPicker
+          key={`${selectedCard.id}:${effectiveCampusId}`}
+          holderProfileId={selectedCard.holderRefId}
+          campusId={effectiveCampusId}
+          value={preOrderId}
+          onChange={setPreOrderId}
+        />
+      )}
       <Select
         label={t("m54.sale.record.payment")}
         options={paymentOptions}
