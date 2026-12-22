@@ -56,6 +56,7 @@ function catalog(tenantId: string, campusId: string, specs: readonly ProductSpec
         price,
         currency,
         stockItemId: stockSku ? stockItemId(tenantId, stockSku) : null,
+        stockStoreId: null,
         active,
       })),
     }),

@@ -8,6 +8,7 @@ import {
   ShopProductPatchSchema,
   ShopProductSchema,
   ShopVariantInputSchema,
+  ShopVariantPatchSchema,
   ShopVariantSchema,
   type ShopOrder,
   type WalletEntry,
@@ -66,20 +67,30 @@ function variant(ctx: Context, patch: boolean) {
   const previous = patch ? tenantRow(mockDb.shopVariants, tenantId, ctx.id) : undefined;
   const productId = previous?.productId ?? tenantRow(mockDb.shopProducts, tenantId, ctx.id).id;
   const data = patch
-    ? input(
-        ShopVariantInputSchema.pick({ price: true, active: true, label: true })
-          .partial()
-          .refine((value) => Object.keys(value).length > 0),
-        ctx.raw,
-      )
+    ? input(ShopVariantPatchSchema, ctx.raw)
     : input(ShopVariantInputSchema, ctx.raw);
   const row = input(ShopVariantSchema, {
+    stockStoreId: null,
     ...previous,
     ...data,
     id: previous?.id ?? newId("shop-variant"),
     tenantId,
     productId,
   });
+  if (data.stockStoreId != null) {
+    input(
+      ShopVariantSchema.refine(
+        (value) =>
+          value.stockItemId !== null &&
+          mockDb.inventoryStores.some(
+            (store) =>
+              store.id === value.stockStoreId && store.tenantId === tenantId && store.active,
+          ),
+        { path: ["stockStoreId"] },
+      ),
+      row,
+    );
+  }
   if (row.stockItemId) tenantRow(mockDb.stockItems, tenantId, row.stockItemId);
   if (
     mockDb.shopVariants.some((v) => v.tenantId === tenantId && v.sku === row.sku && v.id !== row.id)
