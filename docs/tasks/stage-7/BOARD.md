@@ -29,7 +29,7 @@
 | NEX-667 | Fixtures (M73): group & franchise for the Riverside group — split from "Stage 7 fixtures (part 1)" (D231) | B | done | Codex | 666 |
 | NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | done | Codex | 667 |
 | NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | done | Codex | 745 |
-| NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | ready-for-review | Codex | 746 |
+| NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | done | Codex | 746 |
 | NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | draft | — | 668 |
 | NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) | B | draft | — | 747 |
 | NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | draft | — | 748 |
