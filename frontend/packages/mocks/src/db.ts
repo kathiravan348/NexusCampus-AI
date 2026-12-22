@@ -499,6 +499,9 @@ function createDb() {
     extensionVersions: clone(F.MKT_VERSIONS),
     extensionReviews: clone(F.MKT_REVIEWS),
     extensionInstalls: clone(F.MKT_INSTALLS),
+    websites: clone(F.WEB_SITES),
+    websitePages: clone(F.WEB_PAGES),
+    websitePageDrafts: clone(F.WEB_PAGE_DRAFTS),
   };
 }
 
