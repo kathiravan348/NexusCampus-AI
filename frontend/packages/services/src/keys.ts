@@ -895,6 +895,13 @@ export const queryKeys = {
     schedules: (s: KeyScope, filters: unknown) => scoped(s, "m74", "schedules", filters),
     drafts: (s: KeyScope, filters: unknown) => scoped(s, "m74", "drafts", filters),
   },
+  m82: {
+    status: (): QueryKey => ["public", "m82", "status"],
+    incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],
+    certifications: (): QueryKey => ["public", "m82", "certifications"],
+    subProcessors: (): QueryKey => ["public", "m82", "sub-processors"],
+    residencyReport: (s: KeyScope) => scoped(s, "m82", "residency-report"),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>

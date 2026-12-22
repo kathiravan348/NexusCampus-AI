@@ -1,0 +1,60 @@
+import { Trust, PAGE_SIZE_MAX, pageSchema } from "@nexus/contracts";
+import { useQuery, type QueryKey } from "@tanstack/react-query";
+import type { Parser } from "../client";
+import { API_BASE } from "../config";
+import { queryKeys } from "../keys";
+import { NO_PERSIST, useScopedQuery } from "../query";
+
+const IncidentPage = pageSchema(Trust.StatusIncidentSchema);
+const CertificationPage = pageSchema(Trust.CertificationSchema);
+const SubProcessorPage = pageSchema(Trust.SubProcessorSchema);
+const all = { pageSize: String(PAGE_SIZE_MAX) };
+
+/** Public trust pages: no sign-in, and no cookie or identity is sent (D240). */
+function usePublicTrust<T>(
+  queryKey: QueryKey,
+  path: string,
+  schema: Parser<T>,
+  query: Readonly<Record<string, string>> = {},
+) {
+  return useQuery({
+    queryKey,
+    queryFn: async ({ signal }) => {
+      const url = new URL(`${API_BASE}/trust/${path}`, window.location.origin);
+      for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+      const response = await fetch(url, { credentials: "omit", signal });
+      if (!response.ok) throw new Error(`Trust centre request failed (${response.status})`);
+      return schema.parse(await response.json());
+    },
+  });
+}
+
+export function useServiceStatus() {
+  return usePublicTrust(queryKeys.m82.status(), "status", Trust.ServiceStatusSchema);
+}
+
+export function useStatusIncidents(filters: { readonly status?: Trust.StatusIncidentState } = {}) {
+  return usePublicTrust(queryKeys.m82.incidents(filters), "incidents", IncidentPage, {
+    ...all,
+    ...filters,
+  });
+}
+
+export function useCertifications() {
+  return usePublicTrust(queryKeys.m82.certifications(), "certifications", CertificationPage, all);
+}
+
+export function useSubProcessors() {
+  return usePublicTrust(queryKeys.m82.subProcessors(), "sub-processors", SubProcessorPage, all);
+}
+
+/** The signed-in admin's own tenant only; never kept on the device. */
+export function useResidencyReport(enabled = true) {
+  return useScopedQuery(
+    (s) => queryKeys.m82.residencyReport(s),
+    (c, signal) =>
+      c.get("/trust/residency-report", Trust.DataResidencyReportSchema, undefined, { signal }),
+    enabled,
+    NO_PERSIST,
+  );
+}
