@@ -66,6 +66,7 @@ export const ShopVariantSchema = z.strictObject({
   currency: CurrencyCodeSchema,
   /** M57 stock item; null for made-to-order. */
   stockItemId: IdSchema.nullable(),
+  /** M57 inventory store the shop sells from; needs a stock item. Null when not linked. */
   stockStoreId: IdSchema.nullable(),
   active: z.boolean(),
 });
