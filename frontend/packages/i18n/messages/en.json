@@ -36447,6 +36447,242 @@
     "message": "Resolve sync conflicts",
     "description": "Permission description: Resolve sync conflicts."
   },
+  "m79.nav.title": {
+    "message": "Campus servers",
+    "description": "Menu entry and page title of the Edge node console."
+  },
+  "m79.nav.summary": {
+    "message": "Servers that keep work going when the internet is down",
+    "description": "Home tile text of the campus servers."
+  },
+  "m79.page.intro": {
+    "message": "A campus server keeps important work going when the internet is down, and sends the changes later.",
+    "description": "Introduction of the campus servers."
+  },
+  "m79.tab.nodes": {
+    "message": "Campus servers",
+    "description": "Tab and heading for the campus servers."
+  },
+  "m79.tab.enrolments": {
+    "message": "Joining requests",
+    "description": "Tab and heading for servers that ask to join."
+  },
+  "m79.tab.conflicts": {
+    "message": "Sync conflicts",
+    "description": "Tab and heading for changes that clash."
+  },
+  "m79.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m79.node.empty": {
+    "message": "No campus servers.",
+    "description": "Empty state of the campus servers."
+  },
+  "m79.node.unknown": {
+    "message": "Campus server",
+    "description": "Shown when the name of a server is not known."
+  },
+  "m79.node.lastSeen": {
+    "message": "Last heard from {time}",
+    "description": "When a server last reported."
+  },
+  "m79.node.neverSeen": {
+    "message": "Not heard from yet",
+    "description": "Shown when a server never reported."
+  },
+  "m79.node.software": {
+    "message": "Software version {version}",
+    "description": "Software version of a server."
+  },
+  "m79.node.encrypted": {
+    "message": "The data on it is encrypted.",
+    "description": "Every campus server encrypts its data."
+  },
+  "m79.node.serves": {
+    "message": "Works without internet",
+    "description": "Heading above the modules that a server keeps going."
+  },
+  "m79.nodeStatus.enrolling": {
+    "message": "Joining",
+    "description": "State of a campus server."
+  },
+  "m79.nodeStatus.active": {
+    "message": "Working",
+    "description": "State of a campus server."
+  },
+  "m79.nodeStatus.degraded": {
+    "message": "Has problems",
+    "description": "State of a campus server."
+  },
+  "m79.nodeStatus.offline": {
+    "message": "Not reachable",
+    "description": "State of a campus server."
+  },
+  "m79.nodeStatus.retired": {
+    "message": "No longer used",
+    "description": "State of a campus server."
+  },
+  "m79.served.items": {
+    "message": "{module}: {items} records, copied {time}",
+    "description": "Records of a module that a server holds."
+  },
+  "m79.served.empty": {
+    "message": "{module}: nothing copied yet",
+    "description": "Shown when a server holds no records of a module yet."
+  },
+  "m79.health.title": {
+    "message": "Sync",
+    "description": "Heading above how a server is doing."
+  },
+  "m79.health.none": {
+    "message": "No report yet.",
+    "description": "Shown when a server sent no health report."
+  },
+  "m79.health.reported": {
+    "message": "Report from {time}",
+    "description": "When the health report was sent."
+  },
+  "m79.health.load": {
+    "message": "Processor in use: {cpu}%. Free disk space: {disk}%.",
+    "description": "How busy a server is."
+  },
+  "m79.health.nothingWaiting": {
+    "message": "No changes are waiting to be sent.",
+    "description": "Shown when everything was sent."
+  },
+  "m79.health.waiting": {
+    "message": "{changes} changes are waiting to be sent, the oldest from {time}.",
+    "description": "Changes that a server has not sent yet."
+  },
+  "m79.health.issue.diskLow": {
+    "message": "The disk is almost full.",
+    "description": "A problem of a campus server."
+  },
+  "m79.health.issue.syncFailing": {
+    "message": "Changes cannot be sent at the moment.",
+    "description": "A problem of a campus server."
+  },
+  "m79.health.issue.other": {
+    "message": "There is a problem we have no text for yet.",
+    "description": "General text for an unknown problem of a campus server."
+  },
+  "m79.syncState.inSync": {
+    "message": "Up to date",
+    "description": "How the sync of a server is doing."
+  },
+  "m79.syncState.behind": {
+    "message": "Behind",
+    "description": "How the sync of a server is doing."
+  },
+  "m79.syncState.paused": {
+    "message": "Paused",
+    "description": "How the sync of a server is doing."
+  },
+  "m79.syncState.failing": {
+    "message": "Not working",
+    "description": "How the sync of a server is doing."
+  },
+  "m79.enrolment.intro": {
+    "message": "A server can join only after a second person approves it. Codes run out within a day.",
+    "description": "Introduction of the joining requests."
+  },
+  "m79.enrolment.empty": {
+    "message": "No joining requests.",
+    "description": "Empty state of the joining requests."
+  },
+  "m79.enrolment.code": {
+    "message": "Code ends in {hint}",
+    "description": "Last four characters of a joining code."
+  },
+  "m79.enrolment.asked": {
+    "message": "Asked {time}",
+    "description": "When a server asked to join."
+  },
+  "m79.enrolment.expires": {
+    "message": "The code runs out {time}.",
+    "description": "When a joining code expires."
+  },
+  "m79.enrolment.decided": {
+    "message": "Decided {time}",
+    "description": "When a joining request was decided."
+  },
+  "m79.enrolmentStatus.pending": {
+    "message": "Waiting for approval",
+    "description": "State of a joining request."
+  },
+  "m79.enrolmentStatus.approved": {
+    "message": "Approved",
+    "description": "State of a joining request."
+  },
+  "m79.enrolmentStatus.rejected": {
+    "message": "Turned down",
+    "description": "State of a joining request."
+  },
+  "m79.enrolmentStatus.expired": {
+    "message": "Ran out",
+    "description": "State of a joining request."
+  },
+  "m79.conflict.intro": {
+    "message": "The same record was changed on a campus server and centrally.",
+    "description": "Introduction of the sync conflicts."
+  },
+  "m79.conflict.empty": {
+    "message": "No sync conflicts.",
+    "description": "Empty state of the sync conflicts."
+  },
+  "m79.conflict.open": {
+    "message": "Needs a decision",
+    "description": "State of a sync conflict."
+  },
+  "m79.conflict.resolved": {
+    "message": "Settled",
+    "description": "State of a sync conflict."
+  },
+  "m79.conflict.since": {
+    "message": "Found {time}",
+    "description": "When a sync conflict was found."
+  },
+  "m79.conflict.safety": {
+    "message": "This is a safety record. A campus server can never overwrite it.",
+    "description": "Shown on a conflict about a safety record."
+  },
+  "m79.conflict.gateRecorded": {
+    "message": "Someone passed the gate",
+    "description": "What a sync conflict is about."
+  },
+  "m79.conflict.passChanged": {
+    "message": "A gate pass was changed",
+    "description": "What a sync conflict is about."
+  },
+  "m79.conflict.walletDebited": {
+    "message": "Money was taken from a wallet",
+    "description": "What a sync conflict is about."
+  },
+  "m79.conflict.cardChanged": {
+    "message": "A card was changed",
+    "description": "What a sync conflict is about."
+  },
+  "m79.conflict.musterMarked": {
+    "message": "Someone was marked at an assembly point",
+    "description": "What a sync conflict is about."
+  },
+  "m79.conflict.other": {
+    "message": "A record was changed",
+    "description": "General text for what a sync conflict is about."
+  },
+  "m79.resolution.keepServer": {
+    "message": "The central record was kept.",
+    "description": "How a sync conflict was settled."
+  },
+  "m79.resolution.keepNode": {
+    "message": "The campus server's change was kept.",
+    "description": "How a sync conflict was settled."
+  },
+  "m79.resolution.merged": {
+    "message": "Both changes were joined.",
+    "description": "How a sync conflict was settled."
+  },
   "m80.permission.devicesRead": {
     "message": "View devices",
     "description": "Permission description: View devices."

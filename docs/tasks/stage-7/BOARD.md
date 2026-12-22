@@ -60,7 +60,7 @@
 | NEX-768 | Website editing (M78): edit pages, publish, decide on AI drafts, domain (D254) — **SP** | C | draft | — | 678 |
 | NEX-679 | Screens (M77): white-label app profiles, builds and store pages, read only (D255) — **SP** | C | done | Claude | 760 |
 | NEX-769 | Mobile app actions (M77): edit profiles and store pages, ask for builds, send releases, rotate keys (D255) — **SP** | C | draft | — | 679 |
-| NEX-680 | Screens (M79): Edge node console, read only (D256) — **SP** | C | planned | → Claude | 672 |
+| NEX-680 | Screens (M79): Edge node console, read only (D256) — **SP** | C | ready-for-review | Claude | 672 |
 | NEX-770 | Edge node actions (M79): add and retire servers, decide joining requests with a second person, settle conflicts (D256) — **SP** | C | draft | — | 680 |
 | NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 761 |
 | NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 762 |

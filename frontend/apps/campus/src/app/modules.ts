@@ -77,6 +77,7 @@ import {
   Puzzle,
   PanelsTopLeft,
   Smartphone,
+  Server,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -968,6 +969,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m78.website.manage", "m78.pages.publish"],
     offlineLevel: "L0",
     load: () => import("../modules/m78/WebsitePage"),
+  },
+  {
+    moduleId: "M79",
+    path: "edge-nodes",
+    navKey: "m79.nav.title",
+    summaryKey: "m79.nav.summary",
+    icon: Server,
+    permission: "m79.edge.read",
+    alsoPermissions: ["m79.edge.manage", "m79.enrolment.decide", "m79.conflicts.resolve"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m79/EdgePage"),
   },
   {
     moduleId: "M82",
