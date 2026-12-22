@@ -887,6 +887,14 @@ export const queryKeys = {
     royaltyStatements: (s: KeyScope, filters: unknown) =>
       scoped(s, "m73", "royalty-statements", filters),
   },
+  m74: {
+    datasets: (s: KeyScope) => scoped(s, "m74", "datasets"),
+    reports: (s: KeyScope, filters: unknown) => scoped(s, "m74", "reports", filters),
+    dashboards: (s: KeyScope) => scoped(s, "m74", "dashboards"),
+    runs: (s: KeyScope, filters: unknown) => scoped(s, "m74", "runs", filters),
+    schedules: (s: KeyScope, filters: unknown) => scoped(s, "m74", "schedules", filters),
+    drafts: (s: KeyScope, filters: unknown) => scoped(s, "m74", "drafts", filters),
+  },
   m07: {
     templates: (s: KeyScope) => scoped(s, "m07", "templates"),
     deliveries: (s: KeyScope, page: number, pageSize: number, filters: unknown) =>

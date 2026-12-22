@@ -477,6 +477,12 @@ function createDb() {
     franchiseAgreements: clone(F.FRANCHISE_AGREEMENTS),
     royaltyStatements: clone(F.ROYALTY_STATEMENTS),
     comparisonSuggestions: clone(F.COMPARISON_SUGGESTIONS),
+    biDatasets: clone(F.BI_DATASETS),
+    reportDefinitions: clone(F.BI_REPORT_DEFINITIONS),
+    reportRuns: clone(F.BI_REPORT_RUNS),
+    reportSchedules: clone(F.BI_REPORT_SCHEDULES),
+    dashboards: clone(F.BI_DASHBOARDS),
+    nlReportDrafts: clone(F.BI_NL_REPORT_DRAFTS),
   };
 }
 
