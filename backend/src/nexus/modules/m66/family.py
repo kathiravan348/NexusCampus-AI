@@ -134,7 +134,8 @@ async def pay(writer: Writer, body: PaymentIn) -> TripPaymentOut:
     trip = await family_trip(writer, body.trip_id, body.learner_id, paper)
     version = await service.current_version(auth, trip)
     if (
-        version.cost_per_learner == 0
+        trip.status == "cancelled"
+        or version.cost_per_learner == 0
         or await db.scalar(
             select(TripPayment.id).where(TripPayment.trip_id == trip.id, TripPayment.learner_id == body.learner_id)
         )

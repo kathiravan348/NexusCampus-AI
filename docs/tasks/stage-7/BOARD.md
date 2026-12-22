@@ -113,7 +113,7 @@
 | NEX-751 | Build (M54): sale refunds and voids as append-only entries — migration `0128` — split from NEX-723 (D234) — **SP** | D | done | Claude | 723 (migration) |
 | NEX-724 | Screens (M54): collect a pre-order at the till, limit messages — split: refund / void is NEX-754 (D236) | C | planned | → Claude | 723, 727 (message files) |
 | NEX-754 | Screens (M54): refund items of a sale or void it — split from NEX-724 (D236) | C | planned | → Claude | 751, 724 |
-| NEX-725 | Build (M66): refund wallet payments of a cancelled trip as append-only entries, audited — migration `0129` — **SP** | D | planned | → Claude | 751 (migration) |
+| NEX-725 | Build (M66): refund wallet payments of a cancelled trip as append-only entries, audited — migration `0129` — **SP** | D | done | Claude | 751 (migration) |
 | NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
 | NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | done | Gemini | 726 |
 | NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | planned | → Claude | 725, 727, 754 (message files) |

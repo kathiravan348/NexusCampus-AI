@@ -148,6 +148,25 @@ class TripPaymentOut(Contract):
     at: datetime
 
 
+class TripRefundOut(Contract):
+    id: str
+    tenant_id: str
+    trip_id: str
+    trip_payment_id: str
+    learner_id: str
+    amount: int
+    currency: str
+    wallet_entry_id: str
+    recorded_by_staff_profile_id: str
+    at: datetime
+
+
+class TripRefundRunOut(Contract):
+    trip_id: str
+    refunds: list[TripRefundOut]
+    other_payment_count: int
+
+
 class TripAllergyOut(Contract):
     allergen: Annotated[str, BeforeValidator(_trimmed(80))]
     severity: Literal["mild", "moderate", "severe", "anaphylaxis"]

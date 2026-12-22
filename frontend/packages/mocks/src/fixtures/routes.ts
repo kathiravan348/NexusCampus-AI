@@ -95,6 +95,7 @@ import { m65TrainingWriteHandlers } from "../handlers/m65-training-writes";
 import { m65WriteHandlers } from "../handlers/m65-writes";
 import { m65Handlers } from "../handlers/m65";
 import { m66FamilyWriteHandlers } from "../handlers/m66-family-writes";
+import { m66RefundHandlers } from "../handlers/m66-refunds";
 import { m66RiskWriteHandlers } from "../handlers/m66-risk-writes";
 import { m66WriteHandlers } from "../handlers/m66-writes";
 import { m66Handlers } from "../handlers/m66";
@@ -175,6 +176,7 @@ const MODULE_HANDLERS = {
   M65: [...m65TrainingWriteHandlers, ...m65WriteHandlers, ...m65Handlers],
   M66: [
     ...m66FamilyWriteHandlers.filter((handler) => !m66StorageHandlers.includes(handler)),
+    ...m66RefundHandlers,
     ...m66RiskWriteHandlers,
     ...m66WriteHandlers,
     ...m66Handlers,

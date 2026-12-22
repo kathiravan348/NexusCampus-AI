@@ -2432,6 +2432,11 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trip-refunds"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trip-roll-calls"
   },
   {
@@ -2493,6 +2498,11 @@
     "module": "M66",
     "method": "POST",
     "path": "/trips"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/refunds"
   },
   {
     "module": "M66",

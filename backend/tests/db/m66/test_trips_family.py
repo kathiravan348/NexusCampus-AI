@@ -70,7 +70,7 @@ def test_roll_and_waive(client: TestClient, kc: FakeKeycloak, trips_db: Engine) 
     for statement in (
         "UPDATE trip_payments SET amount = 1",
         "DELETE FROM trip_payments",
-        "TRUNCATE trip_payments",
+        "TRUNCATE trip_payments, trip_refunds",
         "UPDATE trip_roll_calls SET point = 'Updated'",
         "DELETE FROM trip_roll_calls",
         "UPDATE trip_roll_call_marks SET status = 'missing'",

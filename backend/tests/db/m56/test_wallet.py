@@ -236,7 +236,7 @@ def test_posting_constraints(wallet_db: Engine) -> None:
             )
     for table in (
         "wallet_entries, top_ups, pos_sales, pos_sale_lines, pos_sale_refunds, pos_sale_refund_lines, "
-        "shop_orders, shop_order_lines, shop_sales, shop_sale_lines, event_registrations, trip_payments",
+        "shop_orders, shop_order_lines, shop_sales, shop_sale_lines, event_registrations, trip_payments, trip_refunds",
         "access_taps",
     ):
         with pytest.raises(ProgrammingError, match="append-only"), wallet_db.begin() as conn:

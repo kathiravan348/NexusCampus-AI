@@ -285667,6 +285667,720 @@
       ]
     },
     {
+      "contract": "TripRefund",
+      "samples": [
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": null,
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": 12345,
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": null,
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": 12345,
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": null,
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": 12345,
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": null,
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": 12345,
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": null,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": "12345",
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": null,
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": 12345,
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": 12345,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": null,
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": 12345,
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "trip-refund-sample",
+            "tenantId": "ten-sample",
+            "tripId": "trip-sample",
+            "tripPaymentId": "trip-payment-sample",
+            "learnerId": "learner-sample",
+            "amount": 100,
+            "currency": "INR",
+            "walletEntryId": "wallet-entry-sample",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "TripRefundRun",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": 1
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": 1,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": null,
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": "not-a-list",
+            "otherPaymentCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "refunds": [
+              {
+                "id": "trip-refund-sample",
+                "tenantId": "ten-sample",
+                "tripId": "trip-sample",
+                "tripPaymentId": "trip-payment-sample",
+                "learnerId": "learner-sample",
+                "amount": 100,
+                "currency": "INR",
+                "walletEntryId": "wallet-entry-sample",
+                "recordedByStaffProfileId": "staff-sample",
+                "at": "2026-12-22T06:00:00Z"
+              }
+            ],
+            "otherPaymentCount": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripRollCall",
       "samples": [
         {

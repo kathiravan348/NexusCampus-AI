@@ -8,6 +8,7 @@ import {
   TripConsentFileUploadRequestSchema,
   TripConsentFileUploadSchema,
   TripPaymentSchema,
+  TripRefundRunSchema,
   TripRollCallSchema,
   TripSchema,
   TripVersionSchema,
@@ -326,4 +327,27 @@ it("validates consent upload metadata without exposing storage details", () => {
     },
   };
   expect(TripConsentFileUploadSchema.parse(upload)).toEqual(upload);
+});
+
+it("validates a strict refund run", () => {
+  const refund = {
+    id: "refund-1",
+    tenantId: "tenant-1",
+    tripId: "trip-1",
+    tripPaymentId: "payment-1",
+    learnerId: "learner-1",
+    amount: 100,
+    currency: "INR",
+    walletEntryId: "entry-1",
+    recordedByStaffProfileId: "staff-1",
+    at: "2026-12-22T06:00:00Z",
+  };
+  const run = { tripId: "trip-1", refunds: [refund], otherPaymentCount: 1 };
+  expect(TripRefundRunSchema.parse(run)).toEqual(run);
+  expect(TripRefundRunSchema.safeParse({ ...run, refunds: [] }).success).toBe(true);
+  for (const change of [{ amount: 0 }, { walletEntryId: null }, { learnerName: "Name" }])
+    expect(
+      TripRefundRunSchema.safeParse({ ...run, refunds: [{ ...refund, ...change }] }).success,
+    ).toBe(false);
+  expect(TripRefundRunSchema.safeParse({ ...run, otherPaymentCount: -1 }).success).toBe(false);
 });

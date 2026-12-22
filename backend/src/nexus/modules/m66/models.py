@@ -264,6 +264,36 @@ class TripPayment(Base):
     at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 
 
+class TripRefund(Base):
+    __tablename__ = "trip_refunds"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(["trip_id", "tenant_id"], ["trips.id", "trips.tenant_id"]),
+        sa.ForeignKeyConstraint(["trip_payment_id", "tenant_id"], ["trip_payments.id", "trip_payments.tenant_id"]),
+        sa.ForeignKeyConstraint(["learner_id", "tenant_id"], ["learners.id", "learners.tenant_id"]),
+        sa.ForeignKeyConstraint(["wallet_entry_id", "tenant_id"], ["wallet_entries.id", "wallet_entries.tenant_id"]),
+        sa.ForeignKeyConstraint(
+            ["recorded_by_staff_profile_id", "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"]
+        ),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_trip_refunds_ref_tenant"),
+        sa.UniqueConstraint("tenant_id", "trip_payment_id", name="uq_trip_refunds_1"),
+        sa.UniqueConstraint("tenant_id", "wallet_entry_id", name="uq_trip_refunds_2"),
+        sa.CheckConstraint("amount BETWEEN 1 AND 9007199254740991", name="rule_1"),
+        sa.CheckConstraint("currency COLLATE \"C\" ~ '^[A-Z]{3}$'", name="rule_2"),
+        sa.Index("ix_trip_refunds_tenant_trip_id", "tenant_id", "trip_id"),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"))
+    trip_id: Mapped[str] = mapped_column(sa.String(128))
+    trip_payment_id: Mapped[str] = mapped_column(sa.String(128))
+    learner_id: Mapped[str] = mapped_column(sa.String(128))
+    amount: Mapped[int] = mapped_column(sa.BigInteger())
+    currency: Mapped[str] = mapped_column(sa.Text())
+    wallet_entry_id: Mapped[str] = mapped_column(sa.String(128))
+    recorded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+
 class TripRollCall(Base):
     __tablename__ = "trip_roll_calls"
     __table_args__ = (

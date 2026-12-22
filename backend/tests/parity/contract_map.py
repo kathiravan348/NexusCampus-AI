@@ -343,6 +343,8 @@ from nexus.modules.m66.schemas import (
     TripMedicalSummaryOut,
     TripOut,
     TripPaymentOut,
+    TripRefundOut,
+    TripRefundRunOut,
     TripRollCallOut,
     TripVersionOut,
 )
@@ -834,6 +836,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "RiskAssessment": RiskAssessmentOut,
     "TripConsent": TripConsentOut,
     "TripPayment": TripPaymentOut,
+    "TripRefund": TripRefundOut,
+    "TripRefundRun": TripRefundRunOut,
     "TripRollCall": TripRollCallOut,
     "TripConsentFile": TripConsentFileOut,
     "TripMedicalSummary": TripMedicalSummaryOut,

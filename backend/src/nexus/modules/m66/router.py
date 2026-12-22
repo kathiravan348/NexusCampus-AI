@@ -19,6 +19,7 @@ from nexus.modules.m66.models import (
     TripAiDraft,
     TripConsent,
     TripPayment,
+    TripRefund,
     TripRollCall,
     TripRollCallMark,
     TripVersion,
@@ -30,6 +31,7 @@ from nexus.modules.m66.schemas import (
     TripMedicalSummaryOut,
     TripOut,
     TripPaymentOut,
+    TripRefundOut,
     TripRollCallOut,
     TripVersionOut,
 )
@@ -135,6 +137,17 @@ async def payments(auth: Read, page: Paging, trip_id: TripId = None) -> Page[Tri
     if not auth.grants.has(service.MANAGE):
         stmt = stmt.where(TripPayment.trip_id.in_(service.family(auth)), TripPayment.learner_id.in_(own_learners(auth)))
     return await read_page(auth, stmt, TripPaymentOut, page)
+
+
+@router.get("/trip-refunds")
+async def trip_refunds(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripRefundOut]:
+    trip_id = await trip_filter(auth, trip_id)
+    stmt = select(TripRefund).order_by(TripRefund.at, TripRefund.id)
+    if trip_id is not None:
+        stmt = stmt.where(TripRefund.trip_id == trip_id)
+    if not auth.grants.has(service.MANAGE):
+        stmt = stmt.where(TripRefund.trip_id.in_(service.family(auth)), TripRefund.learner_id.in_(own_learners(auth)))
+    return await read_page(auth, stmt, TripRefundOut, page)
 
 
 @router.get("/trip-roll-calls")

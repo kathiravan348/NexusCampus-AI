@@ -440,6 +440,7 @@ function createDb() {
     tripAiDrafts: clone(TRIP_AI_DRAFTS),
     tripConsents: clone(TRIP_CONSENTS),
     tripPayments: clone(TRIP_PAYMENTS),
+    tripRefunds: [] as import("@nexus/contracts").TripRefund[],
     tripRollCalls: clone(TRIP_ROLL_CALLS),
     recruiters: clone(RECRUITERS),
     placementDrives: clone(PLACEMENT_DRIVES),
