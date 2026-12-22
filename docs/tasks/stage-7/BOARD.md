@@ -26,10 +26,12 @@
 | NEX-664 | Contracts (M80): devices (provider-neutral), device identity, readings, access hardware events (L3), energy meters; biometric templates never leave the device; energy suggestions (AI) | B | done | Codex | 663 |
 | NEX-665 | Contracts (M81): energy, water, waste and travel records, emission factors, carbon reports per period; report drafts (AI, a person approves) | B | done | Codex | 664 |
 | NEX-666 | Stage 7 access (mock only): permission catalogue, roles and entitlements for M73–M82 (`fixtures/stage7-access.ts`) | B | planned | → Codex | 665, 740 (message files) |
-| NEX-667 | Stage 7 fixtures (part 1): M73, M74, M82 for the 5 demo tenants and the Group | B | draft | — | 666 |
-| NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 667 |
+| NEX-667 | Fixtures (M73): group & franchise for the Riverside group — split from "Stage 7 fixtures (part 1)" (D231) | B | planned | → Codex | 666 |
+| NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | draft | — | 667 |
+| NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | draft | — | 745 |
+| NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 746 |
 | NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 668 |
-| NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667 |
+| NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
 | NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 670 |
 | NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 669, 671 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |
