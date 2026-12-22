@@ -895,6 +895,17 @@ export const queryKeys = {
     schedules: (s: KeyScope, filters: unknown) => scoped(s, "m74", "schedules", filters),
     drafts: (s: KeyScope, filters: unknown) => scoped(s, "m74", "drafts", filters),
   },
+  m75: {
+    connections: (s: KeyScope, filters: unknown) => scoped(s, "m75", "connections", filters),
+    syncJobs: (s: KeyScope, filters: unknown) => scoped(s, "m75", "sync-jobs", filters),
+    mappingSets: (s: KeyScope, filters: unknown) => scoped(s, "m75", "mapping-sets", filters),
+    mappingSuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m75", "mapping-suggestions", filters),
+    apiClients: (s: KeyScope, filters: unknown) => scoped(s, "m75", "api-clients", filters),
+    webhooks: (s: KeyScope, filters: unknown) => scoped(s, "m75", "webhooks", filters),
+    webhookDeliveries: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m75", "webhook-deliveries", filters),
+  },
   m82: {
     status: (): QueryKey => ["public", "m82", "status"],
     incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],

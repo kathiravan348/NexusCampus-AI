@@ -39,7 +39,7 @@
 | NEX-670 | MSW read handlers + services (M73); Stage 7 access in the mock database — split from "part 1" (D238) — **SP** | B | done | Claude | 667 |
 | NEX-755 | MSW read handlers + services (M74): reports and dashboards — split (D238) — **SP** | B | done | Claude | 745, 670 |
 | NEX-756 | MSW read handlers + services (M82): trust centre — split (D238) — **SP** | B | done | Claude | 746, 755 |
-| NEX-671 | MSW read handlers + services (M75): integrations hub and public API — split from "part 2" (D241) — **SP** | B | planned | → Claude | 668, 756 |
+| NEX-671 | MSW read handlers + services (M75): integrations hub and public API — split from "part 2" (D241) — **SP** | B | ready-for-review | Claude | 668, 756 |
 | NEX-758 | MSW read handlers + services (M76): marketplace — split (D241) — **SP** | B | draft | — | 747, 671 |
 | NEX-759 | MSW read handlers + services (M78): website builder — split (D241) — **SP** | B | draft | — | 748, 758 |
 | NEX-760 | MSW read handlers + services (M77): white-label apps — split (D241) — **SP** | B | draft | — | 749, 759 |

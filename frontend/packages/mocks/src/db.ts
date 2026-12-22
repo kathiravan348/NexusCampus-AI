@@ -488,6 +488,13 @@ function createDb() {
     trustCertifications: clone(F.TRUST_CERTIFICATIONS),
     trustSubProcessors: clone(F.TRUST_SUBPROCESSORS),
     residencyReports: clone(F.TRUST_RESIDENCY_REPORTS),
+    apiClients: clone(F.HUB_API_CLIENTS),
+    webhookSubscriptions: clone(F.HUB_WEBHOOKS),
+    webhookDeliveries: clone(F.HUB_DELIVERIES),
+    integrationConnections: clone(F.HUB_CONNECTIONS),
+    syncJobs: clone(F.HUB_SYNC_JOBS),
+    mappingSets: clone(F.HUB_MAPPING_SETS),
+    mappingSuggestions: clone(F.HUB_MAPPING_SUGGESTIONS),
   };
 }
 
