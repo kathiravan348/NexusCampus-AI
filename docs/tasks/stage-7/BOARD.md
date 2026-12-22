@@ -27,7 +27,7 @@
 | NEX-665 | Contracts (M81): energy, water, waste and travel records, emission factors, carbon reports per period; report drafts (AI, a person approves) | B | done | Codex | 664 |
 | NEX-666 | Stage 7 access (mock only): permission catalogue, roles and entitlements for M73–M82 (`fixtures/stage7-access.ts`) | B | done | Codex | 665, 740 (message files) |
 | NEX-667 | Fixtures (M73): group & franchise for the Riverside group — split from "Stage 7 fixtures (part 1)" (D231) | B | done | Codex | 666 |
-| NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | draft | — | 667 |
+| NEX-745 | Fixtures (M74): datasets, report definitions, runs, schedules, dashboards for the 5 demo tenants — split (D231) | B | planned | → Codex | 667 |
 | NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | draft | — | 745 |
 | NEX-668 | Stage 7 fixtures (part 2): M75, M76, M78, M77 | B | draft | — | 746 |
 | NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 668 |
@@ -107,7 +107,7 @@
 | NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
 | NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
-| NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | draft | — | 717 |
+| NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | planned | → Codex | 717 |
 | NEX-727 | Screens (M66): refund action, leader's medical summary view | C | draft | — | 725, 726 |
 | NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
