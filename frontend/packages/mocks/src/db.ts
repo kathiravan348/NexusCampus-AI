@@ -24,6 +24,7 @@ import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
 import { withStage6Access } from "./fixtures/stage6-access";
+import { withStage7Access } from "./fixtures/stage7-access";
 import {
   DRIVER_ASSIGNMENTS,
   STOP_ASSIGNMENTS,
@@ -65,8 +66,10 @@ function clone<T>(items: readonly T[]): T[] {
 }
 
 function createDb() {
-  // Stage 6 access reaches the mock database only, not `export.ts` (D192, D196).
-  const access = withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures())));
+  // Stage 7 access reaches the mock database only, not `export.ts` (D238).
+  const access = withStage7Access(
+    withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures()))),
+  );
   return {
     groups: clone(F.GROUPS),
     institutions: clone(F.INSTITUTIONS),
@@ -466,6 +469,14 @@ function createDb() {
     donations: clone(DONATIONS),
     donorSegments: clone(DONOR_SEGMENTS),
     appealDrafts: clone(APPEAL_DRAFTS),
+    groupKpiValues: clone(F.GROUP_KPI_VALUES),
+    groupCatalogueItems: clone(F.GROUP_CATALOGUE_ITEMS),
+    catalogueAdoptions: clone(F.CATALOGUE_ADOPTIONS),
+    groupSettings: clone(F.GROUP_SETTINGS),
+    settingOverrides: clone(F.SETTING_OVERRIDES),
+    franchiseAgreements: clone(F.FRANCHISE_AGREEMENTS),
+    royaltyStatements: clone(F.ROYALTY_STATEMENTS),
+    comparisonSuggestions: clone(F.COMPARISON_SUGGESTIONS),
   };
 }
 

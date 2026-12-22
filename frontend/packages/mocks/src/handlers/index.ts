@@ -132,6 +132,7 @@ import { m67LearnerWriteHandlers } from "./m67-learner-writes";
 import { m68WriteHandlers } from "./m68-writes";
 import { m68LogbookWriteHandlers } from "./m68-logbook-writes";
 import { m68Handlers } from "./m68";
+import { m73Handlers } from "./m73";
 import { m69WriteHandlers } from "./m69-writes";
 import { m69MobilityWriteHandlers } from "./m69-mobility-writes";
 import { m69Handlers } from "./m69";
@@ -291,4 +292,5 @@ export const handlers: HttpHandler[] = [
   ...m70WriteHandlers,
   ...m70GivingWriteHandlers,
   ...m70Handlers,
+  ...m73Handlers,
 ];

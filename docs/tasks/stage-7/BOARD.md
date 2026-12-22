@@ -36,7 +36,7 @@
 | NEX-669 | Fixtures (M79): Edge nodes, enrolments, health, sync conflicts — split from "Stage 7 fixtures (part 3)" (D236) — **SP** | B | done | Claude | 749 |
 | NEX-752 | Fixtures (M80): devices, identities, readings, access events, meters, suggestions — split (D236) — **SP** | B | done | Claude | 669 |
 | NEX-753 | Fixtures (M81): resource records, factors, carbon reports, report drafts — split (D236) — **SP** | B | done | Claude | 752 |
-| NEX-670 | MSW read handlers + services (M73); Stage 7 access in the mock database — split from "part 1" (D238) — **SP** | B | planned | → Claude | 667 |
+| NEX-670 | MSW read handlers + services (M73); Stage 7 access in the mock database — split from "part 1" (D238) — **SP** | B | done | Claude | 667 |
 | NEX-755 | MSW read handlers + services (M74): reports and dashboards — split (D238) — **SP** | B | draft | — | 745, 670 |
 | NEX-756 | MSW read handlers + services (M82): trust centre — split (D238) — **SP** | B | draft | — | 746, 755 |
 | NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 747–749, 756 |
