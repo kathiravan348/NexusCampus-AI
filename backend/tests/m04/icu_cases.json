@@ -700,6 +700,10 @@
     "valid": true
   },
   {
+    "text": "A guardian has blocked store purchases on this wallet",
+    "valid": true
+  },
+  {
     "text": "A guardian's consent is needed",
     "valid": true
   },
@@ -23064,6 +23068,14 @@
     "valid": true
   },
   {
+    "text": "This purchase is over this week's spending limit",
+    "valid": true
+  },
+  {
+    "text": "This purchase is over today's spending limit",
+    "valid": true
+  },
+  {
     "text": "This record changed. Refresh and try again",
     "valid": true
   },
@@ -33101,6 +33113,10 @@
   },
   {
     "text": "एक अनुशंसा चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक अभिभावक ने इस वॉलेट पर स्टोर की खरीदारी रोक दी है",
     "valid": true
   },
   {
@@ -45288,6 +45304,14 @@
     "valid": true
   },
   {
+    "text": "यह खरीदारी आज की खर्च सीमा से अधिक है",
+    "valid": true
+  },
+  {
+    "text": "यह खरीदारी इस सप्ताह की खर्च सीमा से अधिक है",
+    "valid": true
+  },
+  {
     "text": "यह घटना पहले ही आगे बढ़ाई जा चुकी है",
     "valid": true
   },
@@ -55068,6 +55092,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வாலெட்டில் கடைக் கொள்முதலை ஒரு பாதுகாவலர் தடுத்துள்ளார்",
+    "valid": true
+  },
+  {
     "text": "இந்த விசாரணை இணைப்பு செயலில் உள்ள சேர்க்கைப் படிவத்துடன் பொருந்தவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -55265,6 +55293,14 @@
   },
   {
     "text": "இந்தக் கொடிக்கு ஏற்கனவே முடிவெடுக்கப்பட்டது. புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கொள்முதல் இந்த வாரச் செலவு வரம்பை மீறுகிறது",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கொள்முதல் இன்றைய செலவு வரம்பை மீறுகிறது",
     "valid": true
   },
   {

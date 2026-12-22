@@ -25311,6 +25311,18 @@
     "message": "Restock suggestion saved as edited",
     "description": "Status notice after saving an edited restock suggestion."
   },
+  "m55.limit.blocked": {
+    "message": "A guardian has blocked store purchases on this wallet",
+    "description": "Error shown in the campus store till or order dialog when a wallet purchase is refused because a guardian blocked store purchases on the wallet."
+  },
+  "m55.limit.daily": {
+    "message": "This purchase is over today's spending limit",
+    "description": "Error shown in the campus store till or order dialog when a wallet purchase is refused because it would exceed today's spending limit."
+  },
+  "m55.limit.weekly": {
+    "message": "This purchase is over this week's spending limit",
+    "description": "Error shown in the campus store till or order dialog when a wallet purchase is refused because it would exceed this week's spending limit."
+  },
   "m56.permission.walletRead": {
     "message": "View wallet",
     "description": "Permission description: View campus card wallet balance and history."

@@ -35,6 +35,9 @@ const orders = (s: KeyScope) => queryKeys.m55.orders(s, null).slice(0, -2);
 const sales = (s: KeyScope) => queryKeys.m55.sales(s, null).slice(0, -1);
 const restock = (s: KeyScope) => queryKeys.m55.restockSuggestions(s, null).slice(0, -1);
 const wallets = (s: KeyScope) => queryKeys.m56.wallets(s, null).slice(0, -2);
+const stockLevels = (s: KeyScope) => queryKeys.m57.stockLevels(s, null).slice(0, -1);
+const stockMovements = (s: KeyScope) => queryKeys.m57.stockMovements(s, null, null).slice(0, -2);
+const stockItems = (s: KeyScope) => queryKeys.m57.stockItems(s);
 
 function useOnlineWrite<T, R>(
   method: "POST" | "PATCH",
@@ -121,7 +124,7 @@ export function usePlaceShopOrder() {
       body: input,
     }),
     orderResponse,
-    [orders, wallets],
+    [orders, wallets, stockLevels, stockMovements, stockItems],
   );
 }
 export function useCancelShopOrder() {
@@ -131,7 +134,7 @@ export function useCancelShopOrder() {
       path: `/shop-orders/${encodeURIComponent(orderId)}/cancel`,
     }),
     orderResponse,
-    [orders, wallets],
+    [orders, wallets, stockLevels, stockMovements, stockItems],
   );
 }
 export function useSetShopOrderStatus() {
@@ -168,8 +171,15 @@ export function useRecordShopSale() {
         headers: idempotencyHeaders(key),
       });
       if (scope) {
-        await qc.invalidateQueries({ queryKey: sales(scope) });
-        if (body.payment === "wallet") await qc.invalidateQueries({ queryKey: wallets(scope) });
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: sales(scope) }),
+          qc.invalidateQueries({ queryKey: stockLevels(scope) }),
+          qc.invalidateQueries({ queryKey: stockMovements(scope) }),
+          qc.invalidateQueries({ queryKey: stockItems(scope) }),
+          ...(body.payment === "wallet"
+            ? [qc.invalidateQueries({ queryKey: wallets(scope) })]
+            : []),
+        ]);
       }
       return result;
     },

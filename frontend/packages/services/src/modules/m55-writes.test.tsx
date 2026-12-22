@@ -2,7 +2,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { useRecordShopSale, useCreateShopProduct } from "./m55-writes";
+import { queryKeys } from "../keys";
+import { useCreateShopProduct, usePlaceShopOrder, useRecordShopSale } from "./m55-writes";
 
 const mocks = vi.hoisted(() => ({
   send: vi.fn(),
@@ -87,4 +88,49 @@ it("refuses online-only writes offline", async () => {
     ).rejects.toThrow("Connect to save");
   });
   expect(mocks.send).not.toHaveBeenCalled();
+});
+
+it("invalidates M57 stock queries after a till sale and after a wallet order", async () => {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  mocks.enqueue.mockImplementation(async (_db, _scope, entry) => ({ id: "queued", ...entry }));
+  mocks.flush.mockImplementation(async (_db, _scope, transport) => {
+    const entry = mocks.enqueue.mock.calls.at(-1)?.[2];
+    if (entry) await transport(entry);
+  });
+  mocks.send.mockResolvedValue({ id: "ok" });
+
+  const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+  const invalidate = vi.spyOn(client, "invalidateQueries");
+  const qcWrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  );
+  const scope = { tenantId: "tenant-test", userId: "user-test" };
+  const expectedM57 = [
+    queryKeys.m57.stockLevels(scope, null).slice(0, -1),
+    queryKeys.m57.stockMovements(scope, null, null).slice(0, -2),
+    queryKeys.m57.stockItems(scope),
+  ];
+
+  const saleHook = renderHook(() => useRecordShopSale(), { wrapper: qcWrapper });
+  await act(async () => {
+    await saleHook.result.current.mutateAsync(sale);
+  });
+  for (const key of expectedM57) {
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: key });
+  }
+
+  invalidate.mockClear();
+  const orderHook = renderHook(() => usePlaceShopOrder(), { wrapper: qcWrapper });
+  await act(async () => {
+    await orderHook.result.current.mutateAsync({
+      campusId: "campus-test",
+      learnerId: "learner-test",
+      lines: [{ variantId: "variant-test", quantity: 1 }],
+      payment: "wallet",
+      providerReference: null,
+    });
+  });
+  for (const key of expectedM57) {
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: key });
+  }
 });
