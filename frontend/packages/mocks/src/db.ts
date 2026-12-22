@@ -495,6 +495,10 @@ function createDb() {
     syncJobs: clone(F.HUB_SYNC_JOBS),
     mappingSets: clone(F.HUB_MAPPING_SETS),
     mappingSuggestions: clone(F.HUB_MAPPING_SUGGESTIONS),
+    marketplaceExtensions: clone(F.MKT_EXTENSIONS),
+    extensionVersions: clone(F.MKT_VERSIONS),
+    extensionReviews: clone(F.MKT_REVIEWS),
+    extensionInstalls: clone(F.MKT_INSTALLS),
   };
 }
 
