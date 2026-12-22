@@ -75,6 +75,7 @@ import {
   WalletCards,
   Plug,
   Puzzle,
+  PanelsTopLeft,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -944,6 +945,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m76.extensions.install", "m76.extensions.approve"],
     offlineLevel: "L0",
     load: () => import("../modules/m76/MarketplacePage"),
+  },
+  {
+    moduleId: "M78",
+    path: "website",
+    navKey: "m78.nav.title",
+    summaryKey: "m78.nav.summary",
+    icon: PanelsTopLeft,
+    permission: "m78.website.read",
+    alsoPermissions: ["m78.website.manage", "m78.pages.publish"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m78/WebsitePage"),
   },
   {
     moduleId: "M82",

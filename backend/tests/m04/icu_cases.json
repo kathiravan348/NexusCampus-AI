@@ -720,6 +720,10 @@
     "valid": true
   },
   {
+    "text": "A new page",
+    "valid": true
+  },
+  {
     "text": "A new version of NexusCampus is ready.",
     "valid": true
   },
@@ -980,6 +984,10 @@
     "valid": true
   },
   {
+    "text": "AI केवल आपकी सार्वजनिक वेबसाइट की सामग्री का उपयोग करता है। जब तक कोई व्यक्ति प्रकाशित न करे, कुछ भी ऑनलाइन नहीं जाता।",
+    "valid": true
+  },
+  {
     "text": "AI केवल फ़ील्ड के नाम मिलाता है और रिकॉर्ड कभी नहीं देखता। सुझाव अपने आप कुछ नहीं बदलता।",
     "valid": true
   },
@@ -1045,6 +1053,10 @@
   },
   {
     "text": "AI द्वारा बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "AI द्वारा लिखा",
     "valid": true
   },
   {
@@ -1260,6 +1272,10 @@
     "valid": true
   },
   {
+    "text": "AI உங்கள் பொது இணையதள உள்ளடக்கத்தை மட்டுமே பயன்படுத்துகிறது. ஒருவர் வெளியிடும் வரை எதுவும் இணையத்தில் வராது.",
+    "valid": true
+  },
+  {
     "text": "AI உதவி பெற்றது",
     "valid": true
   },
@@ -1277,6 +1293,10 @@
   },
   {
     "text": "AI உறுதியாக இல்லை",
+    "valid": true
+  },
+  {
+    "text": "AI எழுதியது",
     "valid": true
   },
   {
@@ -1477,6 +1497,10 @@
   },
   {
     "text": "AI வரைவுகள்",
+    "valid": true
+  },
+  {
+    "text": "AI வரைவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -2244,6 +2268,10 @@
     "valid": true
   },
   {
+    "text": "Address: {address}",
+    "valid": true
+  },
+  {
     "text": "Adds a correction entry; the earlier entry stays in the log.",
     "valid": true
   },
@@ -2277,6 +2305,10 @@
   },
   {
     "text": "Admissions enquiry",
+    "valid": true
+  },
+  {
+    "text": "Admissions page",
     "valid": true
   },
   {
@@ -8556,6 +8588,10 @@
     "valid": true
   },
   {
+    "text": "Enquiry form",
+    "valid": true
+  },
+  {
     "text": "Enquiry form not found",
     "valid": true
   },
@@ -11400,6 +11436,10 @@
     "valid": true
   },
   {
+    "text": "In search results:",
+    "valid": true
+  },
+  {
     "text": "In store",
     "valid": true
   },
@@ -12685,6 +12725,10 @@
   },
   {
     "text": "Link to this risk score",
+    "valid": true
+  },
+  {
+    "text": "Link: {label} ({address})",
     "valid": true
   },
   {
@@ -14268,11 +14312,23 @@
     "valid": true
   },
   {
+    "text": "New text for a page",
+    "valid": true
+  },
+  {
+    "text": "New text for search results",
+    "valid": true
+  },
+  {
     "text": "New version",
     "valid": true
   },
   {
     "text": "New version saved — guardians are asked again",
+    "valid": true
+  },
+  {
+    "text": "News",
     "valid": true
   },
   {
@@ -14433,6 +14489,10 @@
   },
   {
     "text": "No AI drafts yet.",
+    "valid": true
+  },
+  {
+    "text": "No AI drafts.",
     "valid": true
   },
   {
@@ -15324,6 +15384,10 @@
     "valid": true
   },
   {
+    "text": "No pages yet.",
+    "valid": true
+  },
+  {
     "text": "No papers for this exam.",
     "valid": true
   },
@@ -15816,6 +15880,10 @@
     "valid": true
   },
   {
+    "text": "No website yet.",
+    "valid": true
+  },
+  {
     "text": "No year level",
     "valid": true
   },
@@ -15937,6 +16005,10 @@
   },
   {
     "text": "Not on sale",
+    "valid": true
+  },
+  {
+    "text": "Not online yet",
     "valid": true
   },
   {
@@ -16409,6 +16481,10 @@
   },
   {
     "text": "Online gateway",
+    "valid": true
+  },
+  {
+    "text": "Online since {time}",
     "valid": true
   },
   {
@@ -17148,6 +17224,14 @@
     "valid": true
   },
   {
+    "text": "Pages",
+    "valid": true
+  },
+  {
+    "text": "Pages of {name}",
+    "valid": true
+  },
+  {
     "text": "Pagination",
     "valid": true
   },
@@ -17613,6 +17697,10 @@
   },
   {
     "text": "Pickup not allowed",
+    "valid": true
+  },
+  {
+    "text": "Picture: {text}",
     "valid": true
   },
   {
@@ -21104,6 +21192,10 @@
     "valid": true
   },
   {
+    "text": "Search engines are asked not to list this page.",
+    "valid": true
+  },
+  {
     "text": "Search interface texts, customise wording per language, review history, and import or export overrides.",
     "valid": true
   },
@@ -21273,6 +21365,14 @@
   },
   {
     "text": "See users and people",
+    "valid": true
+  },
+  {
+    "text": "See what is on your public website and which pages are not published yet.",
+    "valid": true
+  },
+  {
+    "text": "See what is on your public website.",
     "valid": true
   },
   {
@@ -23108,6 +23208,10 @@
     "valid": true
   },
   {
+    "text": "Taken offline",
+    "valid": true
+  },
+  {
     "text": "Taking tests comes later",
     "valid": true
   },
@@ -23401,6 +23505,10 @@
   },
   {
     "text": "The AI compares field names only and never sees records. A suggestion changes nothing by itself.",
+    "valid": true
+  },
+  {
+    "text": "The AI uses only your public website content. Nothing goes online until a person publishes it.",
     "valid": true
   },
   {
@@ -25308,6 +25416,10 @@
     "valid": true
   },
   {
+    "text": "Version {version}, changed {time}",
+    "valid": true
+  },
+  {
     "text": "Version {version}, updated {date}",
     "valid": true
   },
@@ -26028,6 +26140,10 @@
     "valid": true
   },
   {
+    "text": "Websites",
+    "valid": true
+  },
+  {
     "text": "Wednesday",
     "valid": true
   },
@@ -26220,6 +26336,10 @@
     "valid": true
   },
   {
+    "text": "Why:",
+    "valid": true
+  },
+  {
     "text": "Why: {reason}",
     "valid": true
   },
@@ -26393,6 +26513,10 @@
   },
   {
     "text": "Write your reply…",
+    "valid": true
+  },
+  {
+    "text": "Written by AI",
     "valid": true
   },
   {
@@ -26713,6 +26837,10 @@
   },
   {
     "text": "Your progress",
+    "valid": true
+  },
+  {
+    "text": "Your public website and its pages",
     "valid": true
   },
   {
@@ -29228,6 +29356,10 @@
     "valid": true
   },
   {
+    "text": "{name} के पृष्ठ",
+    "valid": true
+  },
+  {
     "text": "{name} को सौंपा गया",
     "valid": true
   },
@@ -29309,6 +29441,10 @@
   },
   {
     "text": "{name} காலத்தை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{name} பக்கங்கள்",
     "valid": true
   },
   {
@@ -29848,6 +29984,10 @@
     "valid": true
   },
   {
+    "text": "{time} से ऑनलाइन",
+    "valid": true
+  },
+  {
     "text": "{time} से जुड़ा",
     "valid": true
   },
@@ -29893,6 +30033,10 @@
   },
   {
     "text": "{time} முதல் இணைந்துள்ளது",
+    "valid": true
+  },
+  {
+    "text": "{time} முதல் இணையத்தில்",
     "valid": true
   },
   {
@@ -31292,6 +31436,10 @@
     "valid": true
   },
   {
+    "text": "अभी ऑनलाइन नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी किसी कमरे की बुकिंग नहीं है।",
     "valid": true
   },
@@ -31532,6 +31680,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई पृष्ठ नहीं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई प्रगति दर्ज नहीं।",
     "valid": true
   },
@@ -31669,6 +31821,10 @@
   },
   {
     "text": "अभी कोई वेतन-चक्र नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई वेबसाइट नहीं।",
     "valid": true
   },
   {
@@ -32713,6 +32869,10 @@
   },
   {
     "text": "आपकी सहायता में शामिल",
+    "valid": true
+  },
+  {
+    "text": "आपकी सार्वजनिक वेबसाइट और उसके पृष्ठ",
     "valid": true
   },
   {
@@ -35340,6 +35500,10 @@
     "valid": true
   },
   {
+    "text": "ऑफ़लाइन किया गया",
+    "valid": true
+  },
+  {
     "text": "ऑफ़लाइन बंडल से",
     "valid": true
   },
@@ -36520,6 +36684,10 @@
     "valid": true
   },
   {
+    "text": "किसी पृष्ठ के लिए नया पाठ",
+    "valid": true
+  },
+  {
     "text": "किसी प्रदाता को पहुँच नहीं दी गई है।",
     "valid": true
   },
@@ -36889,6 +37057,10 @@
   },
   {
     "text": "कॉलम:",
+    "valid": true
+  },
+  {
+    "text": "कोई AI मसौदा नहीं।",
     "valid": true
   },
   {
@@ -37684,6 +37856,10 @@
     "valid": true
   },
   {
+    "text": "क्यों:",
+    "valid": true
+  },
+  {
     "text": "क्यों: {reason}",
     "valid": true
   },
@@ -38141,6 +38317,18 @@
   },
   {
     "text": "खोज",
+    "valid": true
+  },
+  {
+    "text": "खोज इंजनों से इस पृष्ठ को न दिखाने को कहा गया है।",
+    "valid": true
+  },
+  {
+    "text": "खोज परिणामों के लिए नया पाठ",
+    "valid": true
+  },
+  {
+    "text": "खोज परिणामों में:",
     "valid": true
   },
   {
@@ -38705,6 +38893,10 @@
   },
   {
     "text": "चित्र",
+    "valid": true
+  },
+  {
+    "text": "चित्र: {text}",
     "valid": true
   },
   {
@@ -40764,6 +40956,14 @@
     "valid": true
   },
   {
+    "text": "देखें कि आपकी सार्वजनिक वेबसाइट पर क्या है और कौन से पृष्ठ अभी प्रकाशित नहीं हैं।",
+    "valid": true
+  },
+  {
+    "text": "देखें कि आपकी सार्वजनिक वेबसाइट पर क्या है।",
+    "valid": true
+  },
+  {
     "text": "देखें कि इस डिवाइस से अभी क्या भेजना बाकी है, उसे सिंक करें और संस्था के डिवाइस और टकराव प्रबंधित करें।",
     "valid": true
   },
@@ -41105,6 +41305,10 @@
   },
   {
     "text": "नया पाठ",
+    "valid": true
+  },
+  {
+    "text": "नया पृष्ठ",
     "valid": true
   },
   {
@@ -41861,6 +42065,10 @@
   },
   {
     "text": "पता पंक्ति 2",
+    "valid": true
+  },
+  {
+    "text": "पता: {address}",
     "valid": true
   },
   {
@@ -43076,6 +43284,10 @@
     "valid": true
   },
   {
+    "text": "पूछताछ फ़ॉर्म",
+    "valid": true
+  },
+  {
     "text": "पूछताछ फ़ॉर्म नहीं मिला",
     "valid": true
   },
@@ -44097,6 +44309,10 @@
   },
   {
     "text": "प्रवेश पूछताछ भेजें। फ़ोन नंबर या ईमेल पता दर्ज करें ताकि प्रवेश टीम आपसे संपर्क कर सके।",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश पृष्ठ",
     "valid": true
   },
   {
@@ -48660,6 +48876,10 @@
     "valid": true
   },
   {
+    "text": "लिंक: {label} ({address})",
+    "valid": true
+  },
+  {
     "text": "लिंग",
     "valid": true
   },
@@ -49673,6 +49893,10 @@
   },
   {
     "text": "वेबसाइट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइटें",
     "valid": true
   },
   {
@@ -51052,6 +51276,10 @@
     "valid": true
   },
   {
+    "text": "संस्करण {version}, बदला गया {time}",
+    "valid": true
+  },
+  {
     "text": "संस्करण मंज़ूर करें",
     "valid": true
   },
@@ -51889,6 +52117,10 @@
   },
   {
     "text": "समस्या की सूचना दें",
+    "valid": true
+  },
+  {
+    "text": "समाचार",
     "valid": true
   },
   {
@@ -56860,6 +57092,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பு: {label} ({address})",
+    "valid": true
+  },
+  {
     "text": "இணைப்புகள்",
     "valid": true
   },
@@ -56893,6 +57129,10 @@
   },
   {
     "text": "இணையக் கட்டண குறிப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "இணையதளங்கள்",
     "valid": true
   },
   {
@@ -56933,6 +57173,14 @@
   },
   {
     "text": "இணையத் தேர்வை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இணையத்திலிருந்து நீக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இணையத்தில்",
     "valid": true
   },
   {
@@ -58180,6 +58428,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பக்கத்தைப் பட்டியலிட வேண்டாம் என்று தேடுபொறிகளிடம் கேட்கப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பக்கம் ஆன்லைனில் மட்டுமே இயங்கும். இணையத்துடன் இணைத்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -58472,7 +58724,15 @@
     "valid": true
   },
   {
+    "text": "இன்னும் இணையதளம் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் இணையத் தேர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் இணையத்தில் இல்லை",
     "valid": true
   },
   {
@@ -58685,6 +58945,10 @@
   },
   {
     "text": "இன்னும் நேர்காணல்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பக்கங்கள் இல்லை.",
     "valid": true
   },
   {
@@ -59641,6 +59905,18 @@
   },
   {
     "text": "உங்கள் பெற்றோர் அல்லது பாதுகாவலரிடம் அவர்களின் ஒப்புதல் அமைப்புகளில் AI அம்சங்களை அனுமதிக்கச் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பொது இணையதளத்தில் என்ன உள்ளது என்று பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பொது இணையதளத்தில் என்ன உள்ளது, எந்தப் பக்கங்கள் இன்னும் வெளியிடப்படவில்லை என்று பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பொது இணையதளமும் அதன் பக்கங்களும்",
     "valid": true
   },
   {
@@ -60972,6 +61248,10 @@
     "valid": true
   },
   {
+    "text": "ஏன்:",
+    "valid": true
+  },
+  {
     "text": "ஏன்: {reason}",
     "valid": true
   },
@@ -61485,6 +61765,10 @@
   },
   {
     "text": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பக்கத்துக்குப் புதிய உரை",
     "valid": true
   },
   {
@@ -63041,6 +63325,10 @@
   },
   {
     "text": "காத்திருப்புப் பட்டியல் காலியாக உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "காப்பகத்தில்",
     "valid": true
   },
   {
@@ -66172,6 +66460,10 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கைப் பக்கம்",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கைப் பதிவுகளை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -67797,6 +68089,14 @@
   },
   {
     "text": "தேடல்",
+    "valid": true
+  },
+  {
+    "text": "தேடல் முடிவுகளில்:",
+    "valid": true
+  },
+  {
+    "text": "தேடல் முடிவுகளுக்குப் புதிய உரை",
     "valid": true
   },
   {
@@ -70436,6 +70736,10 @@
     "valid": true
   },
   {
+    "text": "பக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "பக்கச் சரிபார்ப்பு: {count, plural, one {# நிகழ்வு இணைக்கப்பட்டு முழுமையாக உள்ளது} other {# நிகழ்வுகள் இணைக்கப்பட்டு முழுமையாக உள்ளன}}.",
     "valid": true
   },
@@ -70573,6 +70877,10 @@
   },
   {
     "text": "படம் அமைக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "படம்: {text}",
     "valid": true
   },
   {
@@ -71277,6 +71585,10 @@
   },
   {
     "text": "பதிப்பு {version}, புதுப்பித்தது {date}",
+    "valid": true
+  },
+  {
+    "text": "பதிப்பு {version}, மாற்றியது {time}",
     "valid": true
   },
   {
@@ -73025,6 +73337,10 @@
   },
   {
     "text": "புதிய நிலை",
+    "valid": true
+  },
+  {
+    "text": "புதிய பக்கம்",
     "valid": true
   },
   {
@@ -74849,6 +75165,10 @@
   },
   {
     "text": "முகவரி வரி 2",
+    "valid": true
+  },
+  {
+    "text": "முகவரி: {address}",
     "valid": true
   },
   {
@@ -77793,6 +78113,10 @@
   },
   {
     "text": "விசாரணைப் படிவத்தை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "விசாரணைப் படிவம்",
     "valid": true
   },
   {
