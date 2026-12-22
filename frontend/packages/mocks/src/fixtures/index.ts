@@ -30,6 +30,7 @@ export * from "./stage3-access";
 export * from "./stage4-access";
 export * from "./stage5-access";
 export * from "./stage6-access";
+export * from "./stage7-access";
 export * from "./ids-stage6-gate";
 export * from "./visitors-gate";
 export * from "./visitors-gate-2";

@@ -1436,6 +1436,14 @@
     "valid": true
   },
   {
+    "text": "API क्लाइंट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "API கிளையண்டுகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "Ability enhancement",
     "valid": true
   },
@@ -2864,6 +2872,10 @@
     "valid": true
   },
   {
+    "text": "Approve extensions",
+    "valid": true
+  },
+  {
     "text": "Approve invoice",
     "valid": true
   },
@@ -2897,6 +2909,10 @@
   },
   {
     "text": "Approve sending",
+    "valid": true
+  },
+  {
+    "text": "Approve sustainability reports",
     "valid": true
   },
   {
@@ -6852,6 +6868,18 @@
     "valid": true
   },
   {
+    "text": "Decide on Edge enrolment",
+    "valid": true
+  },
+  {
+    "text": "Decide on campus comparisons",
+    "valid": true
+  },
+  {
+    "text": "Decide on energy recommendations",
+    "valid": true
+  },
+  {
     "text": "Decide research ethics reviews",
     "valid": true
   },
@@ -9516,6 +9544,10 @@
     "valid": true
   },
   {
+    "text": "Export reports",
+    "valid": true
+  },
+  {
     "text": "Exports",
     "valid": true
   },
@@ -11120,6 +11152,10 @@
     "valid": true
   },
   {
+    "text": "Install extensions",
+    "valid": true
+  },
+  {
     "text": "Instalments",
     "valid": true
   },
@@ -12436,6 +12472,14 @@
     "valid": true
   },
   {
+    "text": "Manage API clients",
+    "valid": true
+  },
+  {
+    "text": "Manage Edge nodes",
+    "valid": true
+  },
+  {
     "text": "Manage academic structure",
     "valid": true
   },
@@ -12465,6 +12509,14 @@
   },
   {
     "text": "Manage counselling",
+    "valid": true
+  },
+  {
+    "text": "Manage dashboards",
+    "valid": true
+  },
+  {
+    "text": "Manage devices",
     "valid": true
   },
   {
@@ -12504,7 +12556,15 @@
     "valid": true
   },
   {
+    "text": "Manage franchises",
+    "valid": true
+  },
+  {
     "text": "Manage governance records",
+    "valid": true
+  },
+  {
+    "text": "Manage group settings",
     "valid": true
   },
   {
@@ -12517,6 +12577,10 @@
   },
   {
     "text": "Manage institutional policies",
+    "valid": true
+  },
+  {
+    "text": "Manage integrations",
     "valid": true
   },
   {
@@ -12552,6 +12616,10 @@
     "valid": true
   },
   {
+    "text": "Manage mobile apps",
+    "valid": true
+  },
+  {
     "text": "Manage notification templates",
     "valid": true
   },
@@ -12565,6 +12633,14 @@
   },
   {
     "text": "Manage recruitment",
+    "valid": true
+  },
+  {
+    "text": "Manage report schedules",
+    "valid": true
+  },
+  {
+    "text": "Manage reports",
     "valid": true
   },
   {
@@ -12588,6 +12664,10 @@
     "valid": true
   },
   {
+    "text": "Manage shared catalogues",
+    "valid": true
+  },
+  {
     "text": "Manage single sign-on",
     "valid": true
   },
@@ -12601,6 +12681,10 @@
   },
   {
     "text": "Manage staff records",
+    "valid": true
+  },
+  {
+    "text": "Manage status updates",
     "valid": true
   },
   {
@@ -12624,6 +12708,10 @@
     "valid": true
   },
   {
+    "text": "Manage sustainability data",
+    "valid": true
+  },
+  {
     "text": "Manage timetables",
     "valid": true
   },
@@ -12641,6 +12729,14 @@
   },
   {
     "text": "Manage wallets",
+    "valid": true
+  },
+  {
+    "text": "Manage webhooks",
+    "valid": true
+  },
+  {
+    "text": "Manage website",
     "valid": true
   },
   {
@@ -17516,6 +17612,10 @@
     "valid": true
   },
   {
+    "text": "Publish website pages",
+    "valid": true
+  },
+  {
     "text": "Published",
     "valid": true
   },
@@ -18944,6 +19044,10 @@
     "valid": true
   },
   {
+    "text": "Resolve sync conflicts",
+    "valid": true
+  },
+  {
     "text": "Resolved",
     "valid": true
   },
@@ -19689,6 +19793,10 @@
   },
   {
     "text": "Run payroll",
+    "valid": true
+  },
+  {
+    "text": "Run reports",
     "valid": true
   },
   {
@@ -21681,6 +21789,10 @@
   },
   {
     "text": "Submit",
+    "valid": true
+  },
+  {
+    "text": "Submit app releases",
     "valid": true
   },
   {
@@ -24192,6 +24304,10 @@
     "valid": true
   },
   {
+    "text": "View Edge nodes",
+    "valid": true
+  },
+  {
     "text": "View academic structure",
     "valid": true
   },
@@ -24272,7 +24388,15 @@
     "valid": true
   },
   {
+    "text": "View data residency",
+    "valid": true
+  },
+  {
     "text": "View details",
+    "valid": true
+  },
+  {
+    "text": "View devices",
     "valid": true
   },
   {
@@ -24316,6 +24440,10 @@
     "valid": true
   },
   {
+    "text": "View group",
+    "valid": true
+  },
+  {
     "text": "View health records",
     "valid": true
   },
@@ -24337,6 +24465,10 @@
   },
   {
     "text": "View institutional policies",
+    "valid": true
+  },
+  {
+    "text": "View integrations",
     "valid": true
   },
   {
@@ -24376,6 +24508,10 @@
     "valid": true
   },
   {
+    "text": "View marketplace",
+    "valid": true
+  },
+  {
     "text": "View mastery, learning paths and tutor sessions.",
     "valid": true
   },
@@ -24385,6 +24521,10 @@
   },
   {
     "text": "View menu",
+    "valid": true
+  },
+  {
+    "text": "View mobile apps",
     "valid": true
   },
   {
@@ -24401,6 +24541,10 @@
   },
   {
     "text": "View payslips",
+    "valid": true
+  },
+  {
+    "text": "View physical access records",
     "valid": true
   },
   {
@@ -24429,6 +24573,10 @@
   },
   {
     "text": "View report cards",
+    "valid": true
+  },
+  {
+    "text": "View reports",
     "valid": true
   },
   {
@@ -24500,6 +24648,10 @@
     "valid": true
   },
   {
+    "text": "View sustainability data",
+    "valid": true
+  },
+  {
     "text": "View teams and squads, fixtures and results, training sessions and attendance.",
     "valid": true
   },
@@ -24528,6 +24680,10 @@
     "valid": true
   },
   {
+    "text": "View trust centre",
+    "valid": true
+  },
+  {
     "text": "View vendors, purchase requisitions, quotes, purchase orders, receipts and invoice matching.",
     "valid": true
   },
@@ -24537,6 +24693,10 @@
   },
   {
     "text": "View wallet",
+    "valid": true
+  },
+  {
+    "text": "View website",
     "valid": true
   },
   {
@@ -32636,6 +32796,14 @@
     "valid": true
   },
   {
+    "text": "उपकरण देखें",
+    "valid": true
+  },
+  {
+    "text": "उपकरण प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "उपचार आवश्यक",
     "valid": true
   },
@@ -32829,6 +32997,10 @@
   },
   {
     "text": "ऊपर ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऊर्जा सुझावों पर निर्णय लें",
     "valid": true
   },
   {
@@ -33152,6 +33324,14 @@
     "valid": true
   },
   {
+    "text": "एकीकरण देखें",
+    "valid": true
+  },
+  {
+    "text": "एकीकरण प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "एक्सचेंज",
     "valid": true
   },
@@ -33172,11 +33352,31 @@
     "valid": true
   },
   {
+    "text": "एक्सटेंशन अनुमोदित करें",
+    "valid": true
+  },
+  {
+    "text": "एक्सटेंशन स्थापित करें",
+    "valid": true
+  },
+  {
     "text": "एक्सेस टैप",
     "valid": true
   },
   {
     "text": "एक्सेस टैप दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "एज नोड देखें",
+    "valid": true
+  },
+  {
+    "text": "एज नोड प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "एज पंजीकरण पर निर्णय लें",
     "valid": true
   },
   {
@@ -33297,6 +33497,10 @@
   },
   {
     "text": "ऐप में",
+    "valid": true
+  },
+  {
+    "text": "ऐप रिलीज़ सबमिट करें",
     "valid": true
   },
   {
@@ -37896,6 +38100,10 @@
     "valid": true
   },
   {
+    "text": "डेटा निवास देखें",
+    "valid": true
+  },
+  {
     "text": "डेटा निवास नियमों का पालन करने के लिए बनाने के बाद तय रहता है।",
     "valid": true
   },
@@ -37961,6 +38169,10 @@
   },
   {
     "text": "डैशबोर्ड",
+    "valid": true
+  },
+  {
+    "text": "डैशबोर्ड प्रबंधित करें",
     "valid": true
   },
   {
@@ -40073,6 +40285,10 @@
   },
   {
     "text": "परिसर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "परिसर तुलनाओं पर निर्णय लें",
     "valid": true
   },
   {
@@ -42708,6 +42924,10 @@
     "valid": true
   },
   {
+    "text": "फ्रेंचाइज़ी प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "बंडल",
     "valid": true
   },
@@ -43832,6 +44052,10 @@
     "valid": true
   },
   {
+    "text": "भौतिक प्रवेश रिकॉर्ड देखें",
+    "valid": true
+  },
+  {
     "text": "मंगलवार",
     "valid": true
   },
@@ -44321,6 +44545,10 @@
   },
   {
     "text": "मामूली",
+    "valid": true
+  },
+  {
+    "text": "मार्केटप्लेस देखें",
     "valid": true
   },
   {
@@ -44893,6 +45121,14 @@
   },
   {
     "text": "मोड",
+    "valid": true
+  },
+  {
+    "text": "मोबाइल ऐप देखें",
+    "valid": true
+  },
+  {
+    "text": "मोबाइल ऐप प्रबंधित करें",
     "valid": true
   },
   {
@@ -45892,11 +46128,31 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट चलाएँ",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट तैयार की जा रही है।",
     "valid": true
   },
   {
+    "text": "रिपोर्ट देखें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट निर्यात करें",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट पढ़ें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट समय-सारणी प्रबंधित करें",
     "valid": true
   },
   {
@@ -46928,6 +47184,10 @@
     "valid": true
   },
   {
+    "text": "विश्वास केंद्र देखें",
+    "valid": true
+  },
+  {
     "text": "विषय",
     "valid": true
   },
@@ -47157,6 +47417,22 @@
   },
   {
     "text": "वेबसाइट (https://)",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइट देखें",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइट पृष्ठ प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वेबहुक प्रबंधित करें",
     "valid": true
   },
   {
@@ -48660,6 +48936,18 @@
     "valid": true
   },
   {
+    "text": "सततता डेटा देखें",
+    "valid": true
+  },
+  {
+    "text": "सततता डेटा प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "सततता रिपोर्ट अनुमोदित करें",
+    "valid": true
+  },
+  {
     "text": "सतहें और बॉर्डर",
     "valid": true
   },
@@ -49616,7 +49904,15 @@
     "valid": true
   },
   {
+    "text": "समूह देखें",
+    "valid": true
+  },
+  {
     "text": "समूह द्वारा लॉक",
+    "valid": true
+  },
+  {
+    "text": "समूह सेटिंग प्रबंधित करें",
     "valid": true
   },
   {
@@ -49988,6 +50284,10 @@
     "valid": true
   },
   {
+    "text": "साझा कैटलॉग प्रबंधित करें",
+    "valid": true
+  },
+  {
     "text": "साझा न करें",
     "valid": true
   },
@@ -50145,6 +50445,10 @@
   },
   {
     "text": "सिंक टकराव",
+    "valid": true
+  },
+  {
+    "text": "सिंक टकराव हल करें",
     "valid": true
   },
   {
@@ -50961,6 +51265,10 @@
   },
   {
     "text": "स्थिति अद्यतन करें",
+    "valid": true
+  },
+  {
+    "text": "स्थिति अपडेट प्रबंधित करें",
     "valid": true
   },
   {
@@ -52628,11 +52936,31 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை அட்டவணைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை தயாரிக்கப்படுகிறது.",
     "valid": true
   },
   {
     "text": "அறிக்கை வரைவு உருவாக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகளை இயக்க",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகளை ஏற்றுமதி செய்ய",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கைகளைப் பார்க்க",
     "valid": true
   },
   {
@@ -53692,6 +54020,10 @@
     "valid": true
   },
   {
+    "text": "ஆற்றல் பரிந்துரைகளில் முடிவெடுக்க",
+    "valid": true
+  },
+  {
     "text": "ஆலோசகர்: {name}",
     "valid": true
   },
@@ -53989,6 +54321,18 @@
   },
   {
     "text": "இணையக் கட்டண குறிப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "இணையதளத்தை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "இணையதளத்தைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "இணையதளப் பக்கங்களை வெளியிட",
     "valid": true
   },
   {
@@ -56948,6 +57292,10 @@
     "valid": true
   },
   {
+    "text": "உரிமைக் கிளைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "உரிய தேதி இல்லை",
     "valid": true
   },
@@ -57469,6 +57817,18 @@
   },
   {
     "text": "எட்ஜ் சேவையகம்",
+    "valid": true
+  },
+  {
+    "text": "எட்ஜ் பதிவில் முடிவெடுக்க",
+    "valid": true
+  },
+  {
+    "text": "எட்ஜ் முனைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "எட்ஜ் முனைகளைப் பார்க்க",
     "valid": true
   },
   {
@@ -58076,6 +58436,10 @@
     "valid": true
   },
   {
+    "text": "ஒத்திசைவு முரண்பாடுகளைத் தீர்க்க",
+    "valid": true
+  },
+  {
     "text": "ஒத்திசைவு முரண்பாடுகள்",
     "valid": true
   },
@@ -58433,6 +58797,14 @@
   },
   {
     "text": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒருங்கிணைப்புகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "ஒருங்கிணைப்புகளைப் பார்க்க",
     "valid": true
   },
   {
@@ -60660,6 +61032,10 @@
     "valid": true
   },
   {
+    "text": "குழு அமைப்புகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "குழு உறுப்பினரைச் சேர்",
     "valid": true
   },
@@ -60737,6 +61113,10 @@
   },
   {
     "text": "குழுவைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "குழுவைப் பார்க்க",
     "valid": true
   },
   {
@@ -61344,6 +61724,10 @@
     "valid": true
   },
   {
+    "text": "சந்தையைப் பார்க்க",
+    "valid": true
+  },
+  {
     "text": "சனி",
     "valid": true
   },
@@ -61765,6 +62149,14 @@
   },
   {
     "text": "சாதனங்களை அழித்து முரண்பாடுகளைத் தீர்",
+    "valid": true
+  },
+  {
+    "text": "சாதனங்களை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "சாதனங்களைப் பார்க்க",
     "valid": true
   },
   {
@@ -62213,6 +62605,10 @@
   },
   {
     "text": "செயலி",
+    "valid": true
+  },
+  {
+    "text": "செயலி வெளியீடுகளைச் சமர்ப்பிக்க",
     "valid": true
   },
   {
@@ -63100,6 +63496,10 @@
     "valid": true
   },
   {
+    "text": "தகவல் பலகைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "தகுதி",
     "valid": true
   },
@@ -63337,6 +63737,10 @@
   },
   {
     "text": "தரவு அணுகல்",
+    "valid": true
+  },
+  {
+    "text": "தரவு இருப்பிடத்தைப் பார்க்க",
     "valid": true
   },
   {
@@ -65308,6 +65712,10 @@
     "valid": true
   },
   {
+    "text": "நம்பிக்கை மையத்தைப் பார்க்க",
+    "valid": true
+  },
+  {
     "text": "நல அறிக்கைகள் & ஆதரவு கண்டறிதல்கள்",
     "valid": true
   },
@@ -66268,6 +66676,22 @@
     "valid": true
   },
   {
+    "text": "நிலைத்தன்மை அறிக்கைகளை அங்கீகரிக்க",
+    "valid": true
+  },
+  {
+    "text": "நிலைத்தன்மைத் தரவை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "நிலைத்தன்மைத் தரவைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "நிலைப் புதுப்பிப்புகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
     "text": "நிலைப்படி வடிகட்டவும்",
     "valid": true
   },
@@ -66448,6 +66872,14 @@
     "valid": true
   },
   {
+    "text": "நீட்சிகளை அங்கீகரிக்க",
+    "valid": true
+  },
+  {
+    "text": "நீட்சிகளை நிறுவ",
+    "valid": true
+  },
+  {
     "text": "நீண்ட உரை",
     "valid": true
   },
@@ -66616,6 +67048,10 @@
     "valid": true
   },
   {
+    "text": "நேரடி அணுகல் பதிவுகளைப் பார்க்க",
+    "valid": true
+  },
+  {
     "text": "நேரடி மாறுபாட்டுச் சரிபார்ப்புடன் உங்கள் நிறுவனத்தின் வெளிர் மற்றும் இருண்ட நிறங்கள், எழுத்துருக்கள், இடைவெளி மற்றும் பிராண்ட் சொத்துகளைத் தனிப்பயனாக்கவும்.",
     "valid": true
   },
@@ -66737,6 +67173,10 @@
   },
   {
     "text": "பகிரப்படாது",
+    "valid": true
+  },
+  {
+    "text": "பகிரப்பட்ட பட்டியல்களை நிர்வகிக்க",
     "valid": true
   },
   {
@@ -72092,6 +72532,14 @@
     "valid": true
   },
   {
+    "text": "மொபைல் செயலிகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "மொபைல் செயலிகளைப் பார்க்க",
+    "valid": true
+  },
+  {
     "text": "மொழி",
     "valid": true
   },
@@ -72993,6 +73441,10 @@
   },
   {
     "text": "வளாக அட்டைகள், பணப்பை இருப்பு, கணக்குப் பதிவுகள், பணம் சேர்ப்புகள் மற்றும் செலவு வரம்புகளைக் காண்க.",
+    "valid": true
+  },
+  {
+    "text": "வளாக ஒப்பீடுகளில் முடிவெடுக்க",
     "valid": true
   },
   {
@@ -74609,6 +75061,10 @@
   },
   {
     "text": "வெப்பமூட்டல், காற்றோட்டம் மற்றும் குளிரூட்டல்",
+    "valid": true
+  },
+  {
+    "text": "வெப்ஹுக்குகளை நிர்வகிக்க",
     "valid": true
   },
   {

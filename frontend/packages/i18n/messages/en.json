@@ -34678,5 +34678,157 @@
   "m85.reunification.recorded": {
     "message": "Release recorded",
     "description": "Generic status notice when a reunification release is saved online."
+  },
+  "m73.permission.groupRead": {
+    "message": "View group",
+    "description": "Permission description: View group."
+  },
+  "m73.permission.catalogueManage": {
+    "message": "Manage shared catalogues",
+    "description": "Permission description: Manage shared catalogues."
+  },
+  "m73.permission.settingsManage": {
+    "message": "Manage group settings",
+    "description": "Permission description: Manage group settings."
+  },
+  "m73.permission.franchiseManage": {
+    "message": "Manage franchises",
+    "description": "Permission description: Manage franchises."
+  },
+  "m73.permission.comparisonDecide": {
+    "message": "Decide on campus comparisons",
+    "description": "Permission description: Decide on campus comparisons."
+  },
+  "m74.permission.reportsRead": {
+    "message": "View reports",
+    "description": "Permission description: View reports."
+  },
+  "m74.permission.reportsManage": {
+    "message": "Manage reports",
+    "description": "Permission description: Manage reports."
+  },
+  "m74.permission.reportsRun": {
+    "message": "Run reports",
+    "description": "Permission description: Run reports."
+  },
+  "m74.permission.reportsExport": {
+    "message": "Export reports",
+    "description": "Permission description: Export reports."
+  },
+  "m74.permission.schedulesManage": {
+    "message": "Manage report schedules",
+    "description": "Permission description: Manage report schedules."
+  },
+  "m74.permission.dashboardsManage": {
+    "message": "Manage dashboards",
+    "description": "Permission description: Manage dashboards."
+  },
+  "m75.permission.integrationsRead": {
+    "message": "View integrations",
+    "description": "Permission description: View integrations."
+  },
+  "m75.permission.integrationsManage": {
+    "message": "Manage integrations",
+    "description": "Permission description: Manage integrations."
+  },
+  "m75.permission.apiclientsManage": {
+    "message": "Manage API clients",
+    "description": "Permission description: Manage API clients."
+  },
+  "m75.permission.webhooksManage": {
+    "message": "Manage webhooks",
+    "description": "Permission description: Manage webhooks."
+  },
+  "m76.permission.marketplaceRead": {
+    "message": "View marketplace",
+    "description": "Permission description: View marketplace."
+  },
+  "m76.permission.extensionsInstall": {
+    "message": "Install extensions",
+    "description": "Permission description: Install extensions."
+  },
+  "m76.permission.extensionsApprove": {
+    "message": "Approve extensions",
+    "description": "Permission description: Approve extensions."
+  },
+  "m77.permission.appsRead": {
+    "message": "View mobile apps",
+    "description": "Permission description: View mobile apps."
+  },
+  "m77.permission.appsManage": {
+    "message": "Manage mobile apps",
+    "description": "Permission description: Manage mobile apps."
+  },
+  "m77.permission.releasesSubmit": {
+    "message": "Submit app releases",
+    "description": "Permission description: Submit app releases."
+  },
+  "m78.permission.websiteRead": {
+    "message": "View website",
+    "description": "Permission description: View website."
+  },
+  "m78.permission.websiteManage": {
+    "message": "Manage website",
+    "description": "Permission description: Manage website."
+  },
+  "m78.permission.pagesPublish": {
+    "message": "Publish website pages",
+    "description": "Permission description: Publish website pages."
+  },
+  "m79.permission.edgeRead": {
+    "message": "View Edge nodes",
+    "description": "Permission description: View Edge nodes."
+  },
+  "m79.permission.edgeManage": {
+    "message": "Manage Edge nodes",
+    "description": "Permission description: Manage Edge nodes."
+  },
+  "m79.permission.enrolmentDecide": {
+    "message": "Decide on Edge enrolment",
+    "description": "Permission description: Decide on Edge enrolment."
+  },
+  "m79.permission.conflictsResolve": {
+    "message": "Resolve sync conflicts",
+    "description": "Permission description: Resolve sync conflicts."
+  },
+  "m80.permission.devicesRead": {
+    "message": "View devices",
+    "description": "Permission description: View devices."
+  },
+  "m80.permission.devicesManage": {
+    "message": "Manage devices",
+    "description": "Permission description: Manage devices."
+  },
+  "m80.permission.accessRead": {
+    "message": "View physical access records",
+    "description": "Permission description: View physical access records."
+  },
+  "m80.permission.energyDecide": {
+    "message": "Decide on energy recommendations",
+    "description": "Permission description: Decide on energy recommendations."
+  },
+  "m81.permission.sustainabilityRead": {
+    "message": "View sustainability data",
+    "description": "Permission description: View sustainability data."
+  },
+  "m81.permission.sustainabilityManage": {
+    "message": "Manage sustainability data",
+    "description": "Permission description: Manage sustainability data."
+  },
+  "m81.permission.reportsApprove": {
+    "message": "Approve sustainability reports",
+    "description": "Permission description: Approve sustainability reports."
+  },
+  "m82.permission.trustRead": {
+    "message": "View trust centre",
+    "description": "Permission description: View trust centre."
+  },
+  "m82.permission.statusManage": {
+    "message": "Manage status updates",
+    "description": "Permission description: Manage status updates."
+  },
+  "m82.permission.residencyRead": {
+    "message": "View data residency",
+    "description": "Permission description: View data residency."
   }
 }
