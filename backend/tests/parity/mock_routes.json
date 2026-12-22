@@ -2412,6 +2412,11 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trip-medical-summaries"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trip-payments"
   },
   {

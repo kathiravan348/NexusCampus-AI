@@ -304121,6 +304121,484 @@
       ]
     },
     {
+      "contract": "TripMedicalSummary",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": null,
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": 12345,
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": null,
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": 12345,
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": null,
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": 12345,
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": null,
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": "not-a-list",
+            "medications": [
+              {
+                "name": "Sample medicine",
+                "dose": "One tablet",
+                "route": "oral",
+                "schedule": "daily",
+                "instructions": "With water"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "learnerId": "lrn-sample",
+            "availableFrom": "2026-11-01",
+            "availableTo": "2026-11-02",
+            "allergies": [
+              {
+                "allergen": "Pollen",
+                "severity": "mild",
+                "reaction": null
+              }
+            ],
+            "medications": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripConsentFile",
       "samples": [
         {

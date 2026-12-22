@@ -31,7 +31,7 @@
 | NEX-746 | Fixtures (M82): status, incidents, certifications, sub-processors, residency reports — split (D231) | B | done | Codex | 745 |
 | NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | done | Codex | 746 |
 | NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | ready-for-review | Codex | 668 |
-| NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) | B | draft | — | 747 |
+| NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) — **SP** | B | planned | → Codex | 747 |
 | NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | draft | — | 748 |
 | NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 749 |
 | NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
@@ -110,8 +110,9 @@
 | NEX-723 | Build (M54): pre-order collection at the till, sale refunds and voids as reversing ledger entries (append-only), spending limits as NEX-721 — **SP** | D | draft | — | 721 |
 | NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723 |
 | NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 723 |
-| NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | planned | → Codex | 717 |
-| NEX-727 | Screens (M66): refund action, leader's medical summary view | C | draft | — | 725, 726 |
+| NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
+| NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | planned | → Gemini | 726 |
+| NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | draft | — | 725, 727 |
 | NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
 | NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |

@@ -3,6 +3,7 @@ import {
   RiskAssessmentSchema,
   TripAiDraftSchema,
   TripConsentSchema,
+  TripMedicalSummarySchema,
   TripConsentFileSchema,
   TripConsentFileUploadRequestSchema,
   TripConsentFileUploadSchema,
@@ -20,6 +21,34 @@ import {
 } from "./trips";
 
 type Schema = { parse: (v: unknown) => unknown; safeParse: (v: unknown) => { success: boolean } };
+
+it("validates the bounded and strict medical summary", () => {
+  const allergy = { allergen: "Pollen", severity: "mild", reaction: null };
+  const medication = {
+    name: "Sample medicine",
+    dose: "One tablet",
+    route: "oral",
+    schedule: "daily",
+    instructions: "With water",
+  };
+  const row = {
+    tripId: "trip",
+    learnerId: "learner",
+    availableFrom: "2026-11-01",
+    availableTo: "2026-11-02",
+    allergies: [allergy],
+    medications: [medication],
+  };
+  expect(TripMedicalSummarySchema.parse(row)).toEqual(row);
+  for (const invalid of [
+    { ...row, tenantId: "tenant" },
+    { ...row, allergies: Array(21).fill(allergy) },
+    { ...row, medications: Array(21).fill(medication) },
+    { ...row, allergies: [{ ...allergy, id: "private" }] },
+  ]) {
+    expect(TripMedicalSummarySchema.safeParse(invalid).success).toBe(false);
+  }
+});
 
 const trip: Trip = {
   id: "tp-1",

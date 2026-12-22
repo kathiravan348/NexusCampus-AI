@@ -4,6 +4,7 @@ import {
   TripAiDecisionSchema,
   TripAiDraftSchema,
   TripConsentSchema,
+  TripMedicalSummarySchema,
   TripPaymentSchema,
   TripRollCallSchema,
   TripSchema,
@@ -11,18 +12,20 @@ import {
   TripVersionSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
+import { ApiFailure, apiError, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { found, get, list } from "./route";
+import { appendAudit } from "./write";
 
 const READ = { module: "M66", permission: "m66.trips.read" } as const;
 const MANAGE = { module: "M66", permission: "m66.trips.manage" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
+const allergySeverityRank = { anaphylaxis: 0, severe: 1, moderate: 2, mild: 3 } as const;
 
-export function staffedTripIds(viewer: Viewer): Set<string> {
+function activeStaff(viewer: Viewer) {
   const today = tenantDate(viewer.tenantId);
-  const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
+  return ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
       row.personId === viewer.personId &&
       row.kind === "staff" &&
@@ -30,6 +33,10 @@ export function staffedTripIds(viewer: Viewer): Set<string> {
       row.effectiveFrom <= today &&
       (row.effectiveTo === null || row.effectiveTo >= today),
   );
+}
+
+export function staffedTripIds(viewer: Viewer): Set<string> {
+  const staff = activeStaff(viewer);
   if (!staff) return new Set();
   return new Set(
     ofTenant(mockDb.trips, viewer.tenantId)
@@ -84,6 +91,94 @@ function requiredTripId(url: URL): string {
 }
 
 export const m66Handlers = [
+  get("/trip-medical-summaries", READ, async (ctx) => {
+    const { viewer } = ctx;
+    const tenantId = viewer.tenantId;
+    if (!viewer.permissions.has("m66.rollcall.record")) throw new ApiFailure("forbidden");
+    const parsed = IdSchema.safeParse(ctx.url.searchParams.get("tripId")?.trim());
+    if (!parsed.success) {
+      return apiError(422, "invalid_request", [
+        { path: "tripId", message: "Invalid filter value" },
+      ]);
+    }
+    const tripId = parsed.data;
+    const trip = found(ofTenant(mockDb.trips, tenantId).find((row) => row.id === tripId));
+    if (activeStaff(viewer)?.id !== trip.leaderStaffProfileId) throw new ApiFailure("forbidden");
+    const version = found(
+      ofTenant(mockDb.tripVersions, tenantId).find(
+        (row) => row.tripId === tripId && row.version === trip.currentVersion,
+      ),
+    );
+    const today = tenantDate(tenantId);
+    const availableFrom = tenantDate(tenantId, new Date(version.departsAt));
+    const availableTo = tenantDate(tenantId, new Date(version.returnsAt));
+    if (
+      !["confirmed", "running"].includes(trip.status) ||
+      today < availableFrom ||
+      today > availableTo
+    ) {
+      throw new ApiFailure("forbidden", [
+        { path: "outside_trip_dates", message: "Outside trip dates" },
+      ]);
+    }
+    const latest = new Map<string, Map<string, (typeof mockDb.tripConsents)[number]>>();
+    for (const consent of ofTenant(mockDb.tripConsents, tenantId)
+      .filter((row) => row.tripId === tripId && row.tripVersion === trip.currentVersion)
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id))) {
+      const guardians = latest.get(consent.learnerId) ?? new Map();
+      guardians.set(consent.guardianPersonId, consent);
+      latest.set(consent.learnerId, guardians);
+    }
+    const rows = trip.learnerIds
+      .filter((id) => {
+        const consents = [...(latest.get(id)?.values() ?? [])];
+        return (
+          consents.every((row) => row.decision === "given") &&
+          consents.some((row) => row.medicalNoteShared)
+        );
+      })
+      .map((learnerId) => ({
+        tripId,
+        learnerId,
+        availableFrom,
+        availableTo,
+        allergies: ofTenant(mockDb.allergies, tenantId)
+          .filter((row) => row.learnerId === learnerId)
+          .sort(
+            (a, b) =>
+              allergySeverityRank[a.severity] - allergySeverityRank[b.severity] ||
+              a.id.localeCompare(b.id),
+          )
+          .slice(0, 20)
+          .map(({ allergen, severity, reaction }) => ({ allergen, severity, reaction })),
+        medications: ofTenant(mockDb.medicationOrders, tenantId)
+          .filter(
+            (row) =>
+              row.learnerId === learnerId &&
+              row.startsOn <= today &&
+              (row.endsOn === null || row.endsOn >= today),
+          )
+          .sort((a, b) => a.id.localeCompare(b.id))
+          .slice(0, 20)
+          .map(({ name, dose, route, schedule, instructions }) => ({
+            name,
+            dose,
+            route,
+            schedule,
+            instructions,
+          })),
+      }));
+    const response = list(ctx, rows, pageSchema(TripMedicalSummarySchema));
+    response.headers.set("Cache-Control", "no-store");
+    await appendAudit(viewer, {
+      module: "M66",
+      action: "m66.medicalSummary.read",
+      targetType: "trip",
+      targetId: tripId,
+      fields: ["allergies", "medications"],
+    });
+    return response;
+  }),
   get("/trips", READ, (ctx) => {
     const { viewer } = ctx;
     const status = filterValue(ctx.url, "status", TripStatusSchema);
