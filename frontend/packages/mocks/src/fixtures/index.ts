@@ -216,3 +216,5 @@ export * from "./governance-2";
 export * from "./policies";
 export * from "./ids-stage7-bi";
 export * from "./bi-reports";
+export * from "./ids-stage7-trust";
+export * from "./trust-centre";
