@@ -26,7 +26,7 @@ import { appendAudit } from "./write";
 const SUBMIT = "m67.application.submit";
 const MANAGE = "m67.placement.manage";
 
-function invalid(...paths: string[]) {
+export function invalid(...paths: string[]) {
   return apiError(
     422,
     "invalid_request",

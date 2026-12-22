@@ -105,7 +105,7 @@ function ApplyForm({
         setFieldError("m67.apply.resumeInvalid");
         return;
       }
-      setSubmitError(m67ErrorKey(err));
+      setSubmitError(paths.has("driveId") ? "m67.apply.notYourProgramme" : m67ErrorKey(err));
     }
   }
 

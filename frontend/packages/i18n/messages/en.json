@@ -31163,6 +31163,18 @@
     "message": "Graduation years: {years}",
     "description": "Eligible graduation years for a placement drive."
   },
+  "m67.drive.eligibilityBacklogs": {
+    "message": "Most active backlogs: {value}",
+    "description": "Highest number of unfinished papers a drive accepts."
+  },
+  "m67.drive.allProgrammes": {
+    "message": "All programmes",
+    "description": "Shown when a drive is open to every programme."
+  },
+  "m67.drive.checkedByTeam": {
+    "message": "Checked by the placement team, not the system:",
+    "description": "Label before the drive rules that the system does not enforce."
+  },
   "m67.drive.showDetails": {
     "message": "Show details",
     "description": "Button label to expand a placement drive and show recruiter contact details."
@@ -31870,6 +31882,10 @@
   "m67.apply.resumeInvalid": {
     "message": "This résumé could not be used — choose it again",
     "description": "Field error when the server rejects the uploaded résumé file id with 422."
+  },
+  "m67.apply.notYourProgramme": {
+    "message": "This drive is not open to your programme.",
+    "description": "Shown when a learner applies to a drive for other programmes."
   },
   "m67.apply.sentNotice": {
     "message": "Application sent",
