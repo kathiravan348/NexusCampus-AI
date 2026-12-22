@@ -80,6 +80,7 @@ function pay(ctx: Context) {
   const trip = familyTrip(ctx, body.tripId, body.learnerId, body.method === "waived");
   const version = currentVersion(trip);
   if (
+    trip.status === "cancelled" ||
     version.costPerLearner === 0 ||
     mockDb.tripPayments.some(
       (p) => p.tenantId === ctx.tenantId && p.tripId === trip.id && p.learnerId === body.learnerId,

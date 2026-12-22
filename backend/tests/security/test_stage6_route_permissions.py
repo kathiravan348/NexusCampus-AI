@@ -102,7 +102,7 @@ def test_V7_stage6_module_only_routes_deny_ungranted_roles(
     client: TestClient, kc: FakeKeycloak, test_db: DbUrls, stage6_data: dict[str, Any]
 ) -> None:
     operations = _module_routes(client)
-    assert len(operations) == 107
+    assert len(operations) == 108
     rows = {**stage6_data["stage6"], **stage6_data["stage6b"]}
     personal = _personal_values(stage6_data)
     engine = create_engine(test_db.owner_url)

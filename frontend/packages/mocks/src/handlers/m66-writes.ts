@@ -31,10 +31,16 @@ export interface Context {
   today: string;
 }
 type Result = ReturnType<typeof create>;
+/** A write that adds several rows: each is audited, and `body` is the response. */
+export interface RunResult {
+  body: object;
+  audits: { targetType: string; targetId: string; fields: string[] }[];
+  apply: () => void;
+}
 const states = new WeakMap<
   object,
   {
-    rows: Map<string, { id: string; learnerId?: string }>;
+    rows: Map<string, object & { learnerId?: string }>;
     pending: Map<string, Promise<unknown>>;
   }
 >();
@@ -43,7 +49,7 @@ export function writeM66(
   method: "post" | "patch",
   path: string,
   permission: string,
-  action: (ctx: Context) => Result | Response,
+  action: (ctx: Context) => Result | RunResult | Response,
 ) {
   return writeRoute(
     method,
@@ -98,6 +104,13 @@ export function writeM66(
           today,
         });
         if (result instanceof Response) return result;
+        if ("audits" in result) {
+          for (const target of result.audits)
+            await appendAudit(viewer, { module: "M66", action: used, ...target });
+          result.apply();
+          if (replay !== null) rows.set(replay, result.body);
+          return json(result.body);
+        }
         await appendAudit(viewer, {
           module: "M66",
           action: used,

@@ -51,6 +51,18 @@ import * as F from "./index";
 import { stage6Fixtures } from "./stage6-data";
 
 const stage6 = stage6Fixtures();
+const TRIP_REFUND = {
+  id: "trip-refund-sample",
+  tenantId: "ten-sample",
+  tripId: "trip-sample",
+  tripPaymentId: "trip-payment-sample",
+  learnerId: "learner-sample",
+  amount: 100,
+  currency: "INR",
+  walletEntryId: "wallet-entry-sample",
+  recordedByStaffProfileId: "staff-sample",
+  at: "2026-12-22T06:00:00Z",
+};
 
 const DOMAIN_EVENT = {
   eventId: "evt-0001",
@@ -698,6 +710,12 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["RiskAssessment", C.RiskAssessmentSchema, RISK_ASSESSMENTS],
   ["TripConsent", C.TripConsentSchema, TRIP_CONSENTS],
   ["TripPayment", C.TripPaymentSchema, TRIP_PAYMENTS],
+  ["TripRefund", C.TripRefundSchema, [TRIP_REFUND]],
+  [
+    "TripRefundRun",
+    C.TripRefundRunSchema,
+    [{ tripId: TRIP_REFUND.tripId, refunds: [TRIP_REFUND], otherPaymentCount: 1 }],
+  ],
   ["TripRollCall", C.TripRollCallSchema, TRIP_ROLL_CALLS],
   ["Recruiter", C.RecruiterSchema, RECRUITERS],
   ["PlacementDrive", C.PlacementDriveSchema, PLACEMENT_DRIVES],

@@ -20,7 +20,7 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadOut
-from nexus.modules.m66 import family, files, service, writes
+from nexus.modules.m66 import family, files, refunds, service, writes
 from nexus.modules.m66.models import Trip, TripConsentFile
 from nexus.modules.m66.schemas import (
     ConsentIn,
@@ -37,6 +37,7 @@ from nexus.modules.m66.schemas import (
     TripIn,
     TripOut,
     TripPaymentOut,
+    TripRefundRunOut,
     TripRollCallOut,
     TripVersionOut,
     UploadIn,
@@ -131,6 +132,12 @@ async def status(writer: Manager, request: Request, row_id: str) -> TripOut:
     await claim(writer, request)
     row = await writes.own_row(writer.auth, Trip, row_id, lock=True)
     return await writes.status(writer, row, _parse(StatusIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/refunds")
+async def refund(writer: Manager, request: Request, row_id: str) -> TripRefundRunOut:
+    await claim(writer, request)
+    return await refunds.refund_trip(writer, row_id)
 
 
 @router.post("/risk-assessments", status_code=201)

@@ -244,6 +244,30 @@ export const TripPaymentSchema = z
   });
 export type TripPayment = z.infer<typeof TripPaymentSchema>;
 
+/** The full wallet credit of one payment of a cancelled trip (append-only, once per payment). */
+export const TripRefundSchema = z.strictObject({
+  id: IdSchema,
+  tenantId: IdSchema,
+  tripId: IdSchema,
+  tripPaymentId: IdSchema,
+  learnerId: IdSchema,
+  amount: MinorUnitsSchema.min(1),
+  currency: CurrencyCodeSchema,
+  walletEntryId: IdSchema,
+  recordedByStaffProfileId: IdSchema,
+  at: UtcDateTimeSchema,
+});
+export type TripRefund = z.infer<typeof TripRefundSchema>;
+
+export const TripRefundRunSchema = z.strictObject({
+  tripId: IdSchema,
+  /** Every refund of the trip, old and new. */
+  refunds: z.array(TripRefundSchema),
+  /** Online payments: a person refunds these with the payment provider. */
+  otherPaymentCount: z.int().min(0),
+});
+export type TripRefundRun = z.infer<typeof TripRefundRunSchema>;
+
 export const TripRollCallStatusSchema = z.enum(["present", "missing", "with_guardian"]);
 export type TripRollCallStatus = z.infer<typeof TripRollCallStatusSchema>;
 
