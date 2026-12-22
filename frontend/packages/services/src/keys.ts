@@ -823,6 +823,8 @@ export const queryKeys = {
     tripPayments: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-payments", filters),
     tripRollCalls: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-roll-calls", filters),
     tripAiDrafts: (s: KeyScope, filters: unknown) => scoped(s, "m66", "trip-ai-drafts", filters),
+    tripMedicalSummaries: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m66", "trip-medical-summaries", filters),
   },
   m65: {
     sportTeams: (s: KeyScope, filters: unknown) => scoped(s, "m65", "sport-teams", filters),

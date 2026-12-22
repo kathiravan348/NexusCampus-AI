@@ -104,9 +104,9 @@ export function TripsTab({
         <ul aria-label={t("m66.tab.trips")} className="space-y-3">
           {sorted.map((trip) => {
             const open = openTripId === trip.id;
+            const isTripLeader = staffProfileIds.has(trip.leaderStaffProfileId);
             const isTripStaff =
-              staffProfileIds.has(trip.leaderStaffProfileId) ||
-              trip.staffStaffProfileIds.some((id) => staffProfileIds.has(id));
+              isTripLeader || trip.staffStaffProfileIds.some((id) => staffProfileIds.has(id));
             return (
               <TripCard
                 key={trip.id}
@@ -114,6 +114,7 @@ export function TripsTab({
                 leaderName={staffName(trip.leaderStaffProfileId)}
                 staffOptions={staffOptions}
                 canViewRisks={canManage || isTripStaff}
+                isTripLeader={isTripLeader}
                 isTripStaff={isTripStaff}
                 open={open}
                 onToggle={() => setOpenTripId(open ? null : trip.id)}
@@ -132,6 +133,7 @@ function TripCard({
   leaderName,
   staffOptions,
   canViewRisks,
+  isTripLeader,
   isTripStaff,
   open,
   onToggle,
@@ -141,6 +143,7 @@ function TripCard({
   readonly leaderName: string;
   readonly staffOptions: readonly StaffOption[];
   readonly canViewRisks: boolean;
+  readonly isTripLeader: boolean;
   readonly isTripStaff: boolean;
   readonly open: boolean;
   readonly onToggle: () => void;
@@ -182,6 +185,7 @@ function TripCard({
         <TripDetail
           trip={trip}
           canViewRisks={canViewRisks}
+          isTripLeader={isTripLeader}
           isTripStaff={isTripStaff}
           onNotice={onNotice}
         />

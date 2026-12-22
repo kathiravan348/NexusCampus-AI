@@ -93,3 +93,4 @@ export function useTripAiDrafts(filters: TripAiDraftFilters = {}) {
   );
 }
 export * from "./m66-files";
+export * from "./m66-medical";
