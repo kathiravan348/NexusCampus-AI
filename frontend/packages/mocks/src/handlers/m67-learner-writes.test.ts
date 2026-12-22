@@ -73,6 +73,31 @@ describe("M67 learner writes", () => {
     data.append("file", new Blob([bytes], { type: "application/pdf" }));
     expect((await fetch(form.url, { method: "POST", body: data })).status).toBe(204);
     expect((await post(`/placement-files/${fileId}/complete`, {})).status).toBe(200);
+    const enrolment = mockDb.enrolments.find(
+      (r) => r.learnerId === learnerId && r.status === "active",
+    )!;
+    const { programId, effectiveTo } = enrolment;
+    const refused = async () => {
+      const rows = [mockDb.placementApplications.length, mockDb.auditEvents.length];
+      const response = await post("/placement-applications", body);
+      expect(response.status).toBe(422);
+      expect(JSON.stringify(await response.json())).toContain("driveId");
+      expect([mockDb.placementApplications.length, mockDb.auditEvents.length]).toEqual(rows);
+    };
+    drive.eligibility.programmeIds = ["programme-other"];
+    await refused();
+    drive.eligibility.programmeIds = [programId];
+    enrolment.effectiveTo = "2026-01-01";
+    await refused();
+    Object.assign(enrolment, { effectiveTo, status: "withdrawn" });
+    await refused();
+    drive.eligibility.programmeIds = [];
+    const open = await post("/placement-applications", body);
+    expect(open.status).toBe(201);
+    const { id: openId } = await open.json();
+    expect((await post(`/placement-applications/${openId}/withdraw`, {})).status).toBe(200);
+    enrolment.status = "active";
+    drive.eligibility.programmeIds = [programId];
     const key = crypto.randomUUID();
     const before = mockDb.auditEvents.length;
     const [first, second] = await Promise.all([

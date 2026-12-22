@@ -2432,6 +2432,10 @@
     "valid": true
   },
   {
+    "text": "All programmes",
+    "valid": true
+  },
+  {
     "text": "All purposes",
     "valid": true
   },
@@ -4741,6 +4745,10 @@
   },
   {
     "text": "Checked by a teacher",
+    "valid": true
+  },
+  {
+    "text": "Checked by the placement team, not the system:",
     "valid": true
   },
   {
@@ -13749,6 +13757,10 @@
   },
   {
     "text": "Most",
+    "valid": true
+  },
+  {
+    "text": "Most active backlogs: {value}",
     "valid": true
   },
   {
@@ -23488,6 +23500,10 @@
     "valid": true
   },
   {
+    "text": "This drive is not open to your programme.",
+    "valid": true
+  },
+  {
     "text": "This email already has an account.",
     "valid": true
   },
@@ -30097,6 +30113,10 @@
   },
   {
     "text": "अधिकतम संख्या में स्कैन पहले से संलग्न हैं",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम सक्रिय बैकलॉग: {value}",
     "valid": true
   },
   {
@@ -43988,6 +44008,10 @@
     "valid": true
   },
   {
+    "text": "प्लेसमेंट टीम जाँचती है, सिस्टम नहीं:",
+    "valid": true
+  },
+  {
     "text": "प्लेसमेंट डेटा देखने के लिए कनेक्ट करें",
     "valid": true
   },
@@ -46753,6 +46777,10 @@
   },
   {
     "text": "यह डिवाइस, ऑफ़लाइन बदलाव और सिंक टकराव।",
+    "valid": true
+  },
+  {
+    "text": "यह ड्राइव आपके कार्यक्रम के लिए खुली नहीं है।",
     "valid": true
   },
   {
@@ -50864,6 +50892,10 @@
     "valid": true
   },
   {
+    "text": "सभी कार्यक्रम",
+    "valid": true
+  },
+  {
     "text": "सभी कैंपस",
     "valid": true
   },
@@ -54100,6 +54132,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்ச நிலுவைத் தேர்வுகள்: {value}",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்ச மதிப்பெண்: {marks}",
     "valid": true
   },
@@ -56697,6 +56733,10 @@
   },
   {
     "text": "இந்த முகாமை மூடினால் புதிய விண்ணப்பங்கள் நிறுத்தப்படும். சுற்று முடிவுகளையும் வாய்ப்புகளையும் தொடர்ந்து பதிவு செய்யலாம்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த முகாம் உங்கள் பாடத்திட்டத்துக்குத் திறக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -60001,6 +60041,10 @@
   },
   {
     "text": "எல்லா வயதினருக்கும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லாப் பாடத்திட்டங்களும்",
     "valid": true
   },
   {
@@ -77837,6 +77881,10 @@
   },
   {
     "text": "வேலைவாய்ப்புகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "வேலைவாய்ப்புக் குழு சரிபார்க்கும், கணினி அல்ல:",
     "valid": true
   },
   {

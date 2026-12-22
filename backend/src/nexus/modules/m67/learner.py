@@ -6,13 +6,15 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from pydantic.alias_generators import to_camel
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m01.models import Institution
+from nexus.modules.m13.models import Enrolment
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.writes import invalid_field
+from nexus.modules.m61.service import tenant_date
 from nexus.modules.m67 import service
 from nexus.modules.m67.models import Application, Drive, Offer, PlacementFile, ResumeReview
 from nexus.modules.m67.schemas import ApplicationIn, ApplicationOut, OfferOut, ResponseIn, ResumeReviewOut, ReviewIn
@@ -23,6 +25,26 @@ async def own_application(writer: Writer, row_id: str) -> Application:
     if row.learner_id != writer.staff_id:
         raise not_found()
     return row
+
+
+async def in_programmes(writer: Writer, programme_ids: list[str], now: datetime) -> bool:
+    """The learner's own active enrolment today decides; an empty list means every programme (D251)."""
+    if not programme_ids:
+        return True
+    today = await tenant_date(writer.auth, now)
+    found = await writer.auth.ctx.db.scalar(
+        select(Enrolment.id)
+        .where(
+            Enrolment.tenant_id == writer.auth.ctx.tenant.tenant_id,
+            Enrolment.learner_id == writer.staff_id,
+            Enrolment.status == "active",
+            Enrolment.program_id.in_(programme_ids),
+            Enrolment.effective_from <= today,
+            or_(Enrolment.effective_to.is_(None), Enrolment.effective_to >= today),
+        )
+        .limit(1)
+    )
+    return found is not None
 
 
 async def apply(writer: Writer, body: ApplicationIn) -> ApplicationOut:
@@ -48,6 +70,8 @@ async def apply(writer: Writer, body: ApplicationIn) -> ApplicationOut:
         is not None
     ):
         raise conflict()
+    if not await in_programmes(writer, drive.eligible_programme_ids, now):
+        raise invalid_field("driveId")
     row = Application(
         id=f"placement-application-{uuid4()}",
         tenant_id=drive.tenant_id,

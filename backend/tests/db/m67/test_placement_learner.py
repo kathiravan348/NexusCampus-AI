@@ -235,3 +235,119 @@ def test_other_learner_scope_and_replay(client: TestClient, kc: FakeKeycloak, pl
             for permission in ("m67.application.submit", "m67.placement.read"):
                 if permission not in held:
                     revoke_role_permission(conn, TENANT_A, "role-nb-guardian", permission)
+
+
+def test_only_a_learner_of_the_drives_programme_can_apply(
+    client: TestClient, kc: FakeKeycloak, placement_db: Engine
+) -> None:
+    """D251: the learner's own active enrolment decides; the other drive rules are information only."""
+    manager(client, kc)
+    recruiter = post(client, "recruiters", recruiter_input(), 201)
+    drive = post(client, "placement-drives", drive_input(recruiter["id"]), 201)
+    learner = sign_in_learner(client, kc, placement_db)
+    body = {"driveId": drive["id"], "resumeFileId": "m67-programme-resume"}
+
+    def run(sql: str, **values: object) -> None:
+        with placement_db.begin() as conn:
+            conn.execute(text(sql), values)
+
+    def rule(*programmes: str) -> None:
+        run(
+            "UPDATE placement_drives SET eligible_programme_ids = :ids WHERE id = :id",
+            ids=list(programmes),
+            id=drive["id"],
+        )
+
+    def counts() -> tuple[object, ...]:
+        with placement_db.begin() as conn:
+            return tuple(
+                conn.execute(
+                    text("""
+                        SELECT (SELECT count(*) FROM placement_applications),
+                            (SELECT count(*) FROM audit_events WHERE tenant_id = :tenant)
+                    """),
+                    {"tenant": TENANT_A},
+                ).one()
+            )
+
+    def refused() -> None:
+        before = counts()
+        error = post(client, "placement-applications", body, 422)
+        assert "driveId" in str(error)
+        assert counts() == before
+
+    def accepted() -> None:
+        row = post(client, "placement-applications", body, 201)
+        post(client, f"placement-applications/{row['id']}/withdraw", {}, 200)
+
+    try:
+        with placement_db.begin() as conn:
+            scope = {
+                "tenant": TENANT_A,
+                "learner": learner,
+                "institution": conn.scalar(text("SELECT institution_id FROM learners WHERE id = :id"), {"id": learner}),
+                "year": conn.scalar(
+                    text("SELECT id FROM academic_calendars WHERE tenant_id = :id ORDER BY id LIMIT 1"),
+                    {"id": TENANT_A},
+                ),
+            }
+        for programme in ("m67-pr-own", "m67-pr-other"):
+            run(
+                "INSERT INTO programs (id, tenant_id, institution_id, code, name, kind, active) "
+                "VALUES (:id, :tenant, :institution, :id, 'Programme', 'course', true)",
+                id=programme,
+                tenant=scope["tenant"],
+                institution=scope["institution"],
+            )
+        run(
+            "INSERT INTO class_groups (id, tenant_id, institution_id, academic_year_id, program_id, kind, code, name) "
+            "VALUES ('m67-cg', :tenant, :institution, :year, 'm67-pr-own', 'group', 'M67', 'Group')",
+            tenant=scope["tenant"],
+            institution=scope["institution"],
+            year=scope["year"],
+        )
+        run(
+            """
+            INSERT INTO placement_files (id, tenant_id, kind, learner_id, content_type, size_bytes, sha256,
+                object_key, uploaded_by_learner_id, uploaded_by_user_id, expires_at, completed_at, created_at)
+            VALUES ('m67-programme-resume', :tenant, 'resume', :learner, 'application/pdf', 1, repeat('a',64),
+                'private', :learner, 'uploader', now(), now(), now())
+            """,
+            tenant=TENANT_A,
+            learner=learner,
+        )
+        run("UPDATE placement_drives SET status = 'open' WHERE id = :id", id=drive["id"])
+
+        rule("m67-pr-own")
+        refused()  # no enrolment at all
+        run(
+            "INSERT INTO enrolments (id, tenant_id, learner_id, academic_year_id, program_id, class_group_id, "
+            "status, effective_from) VALUES ('m67-en', :tenant, :learner, :year, 'm67-pr-own', 'm67-cg', "
+            "'active', '2026-01-01')",
+            tenant=TENANT_A,
+            learner=learner,
+            year=scope["year"],
+        )
+        accepted()
+        rule("m67-pr-other")
+        refused()
+        rule("m67-pr-other", "m67-pr-own")
+        run("UPDATE enrolments SET effective_to = '2026-02-01' WHERE id = 'm67-en'")
+        refused()
+        run("UPDATE enrolments SET effective_to = NULL, effective_from = '2099-01-01' WHERE id = 'm67-en'")
+        refused()
+        run(
+            "UPDATE enrolments SET status = 'withdrawn', effective_from = '2026-01-01', effective_to = '2099-01-01' "
+            "WHERE id = 'm67-en'"
+        )
+        refused()
+        rule()
+        accepted()
+        post(client, "placement-applications", {**body, "driveId": "m67-unknown"}, 404)
+    finally:
+        for table, column in (
+            ("enrolments", "id = 'm67-en'"),
+            ("class_groups", "id = 'm67-cg'"),
+            ("programs", "id IN ('m67-pr-own', 'm67-pr-other')"),
+        ):
+            run(f"DELETE FROM {table} WHERE {column}")  # noqa: S608

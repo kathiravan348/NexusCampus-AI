@@ -63,7 +63,7 @@ export function DriveCard({
       ? drive.eligibility.programmeIds
           .map((id) => programNames.get(id) ?? t("m67.common.unknownProgramme"))
           .join(", ")
-      : t("m67.common.none");
+      : t("m67.drive.allProgrammes");
   const minGrade =
     drive.eligibility.minGradePointBps !== null
       ? t("m67.drive.eligibilityMinGradePercent", {
@@ -73,6 +73,10 @@ export function DriveCard({
   const years =
     drive.eligibility.graduationYears.length > 0
       ? drive.eligibility.graduationYears.join(", ")
+      : t("m67.common.none");
+  const backlogs =
+    drive.eligibility.maxActiveBacklogs !== null
+      ? formatNumber(drive.eligibility.maxActiveBacklogs, safeLocale)
       : t("m67.common.none");
 
   return (
@@ -121,9 +125,11 @@ export function DriveCard({
         <p>{t("m67.drive.roles", { roles: drive.roles.join(", ") })}</p>
         <p>{t("m67.drive.rounds", { rounds: drive.rounds.join(" → ") })}</p>
         <p className="font-medium text-text-primary">{ctcText}</p>
+        <p>{t("m67.drive.eligibilityProgrammes", { programmes })}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <span>{t("m67.drive.eligibilityProgrammes", { programmes })}</span>
+          <span>{t("m67.drive.checkedByTeam")}</span>
           <span>{t("m67.drive.eligibilityMinGrade", { value: minGrade })}</span>
+          <span>{t("m67.drive.eligibilityBacklogs", { value: backlogs })}</span>
           <span>{t("m67.drive.eligibilityYears", { years })}</span>
         </div>
       </div>

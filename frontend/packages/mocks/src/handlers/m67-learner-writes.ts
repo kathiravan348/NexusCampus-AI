@@ -8,7 +8,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
-import { checkResumeFile, m67FileHandlers } from "./m67-files";
+import { checkResumeFile, invalid, m67FileHandlers } from "./m67-files";
 import { newId } from "./write";
 import { input, scopedSave, SUBMIT, tenantRow, writeM67, type Context } from "./m67-writes";
 
@@ -20,6 +20,24 @@ function ownApplication(ctx: Context, id: string) {
 
 function own(ctx: Context, row: { learnerId: string }) {
   return row.learnerId === ctx.actor;
+}
+
+/** The learner's own active enrolment today decides; an empty list means every programme (D251). */
+function inProgrammes(ctx: Context, programmeIds: readonly string[]) {
+  const { tenantId } = ctx.viewer;
+  const today = tenantDate(tenantId, ctx.now);
+  return (
+    programmeIds.length === 0 ||
+    mockDb.enrolments.some(
+      (row) =>
+        row.tenantId === tenantId &&
+        row.learnerId === ctx.actor &&
+        row.status === "active" &&
+        programmeIds.includes(row.programId) &&
+        row.effectiveFrom <= today &&
+        (row.effectiveTo === null || row.effectiveTo >= today),
+    )
+  );
 }
 
 function apply(ctx: Context) {
@@ -41,6 +59,9 @@ function apply(ctx: Context) {
     )
   )
     throw new ApiFailure("conflict");
+  if (!inProgrammes(ctx, drive.eligibility.programmeIds)) {
+    throw invalid("driveId");
+  }
   const row = input(PlacementApplicationSchema, {
     ...data,
     tenantId,

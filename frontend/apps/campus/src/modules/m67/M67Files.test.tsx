@@ -204,6 +204,27 @@ describe("M67 résumé and offer letter controls", () => {
     }
   });
 
+  it("tells a learner when a drive is not open to their programme, and which rules people check", async () => {
+    seedOpenDrive("drive-nb-other-programme", "Other Programme Drive");
+    const drive = mockDb.placementDrives[0]!;
+    drive.eligibility = { ...drive.eligibility, programmeIds: ["programme-other"] };
+    const before = mockDb.placementApplications.length;
+    renderAs(TENANT.northbridge, "learner");
+    const driveList = await screen.findByRole("list", { name: "Drives" }, T);
+    const card = await cardWith(driveList, "Other Programme Drive");
+    expect(within(card).getByText("Checked by the placement team, not the system:")).toBeVisible();
+    fireEvent.click(await within(card).findByRole("button", { name: "Apply" }, T));
+    const dialog = await screen.findByRole("dialog", { name: "Apply to drive" }, T);
+    fireEvent.change(within(dialog).getByLabelText(/Résumé \(PDF\)/), {
+      target: { files: [pdfFile("resume.pdf")] },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Apply" }));
+    expect(
+      await within(dialog).findByText("This drive is not open to your programme.", {}, T),
+    ).toBeVisible();
+    expect(mockDb.placementApplications).toHaveLength(before);
+  });
+
   it("lets a Northbridge admin send offers with and without an offer letter, open files, and shows no Apply button", async () => {
     seedOpenDrive("drive-nb-offer-test", "Platform Engineering Drive");
     const nbLearner = mockDb.learners.find((l) => l.tenantId === TENANT.northbridge)!;
