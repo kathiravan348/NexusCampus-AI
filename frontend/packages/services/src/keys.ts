@@ -939,6 +939,12 @@ export const queryKeys = {
     energySuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m80", "energy-suggestions", filters),
   },
+  m81: {
+    records: (s: KeyScope, filters: unknown) => scoped(s, "m81", "records", filters),
+    factors: (s: KeyScope, filters: unknown) => scoped(s, "m81", "factors", filters),
+    reports: (s: KeyScope, filters: unknown) => scoped(s, "m81", "reports", filters),
+    drafts: (s: KeyScope, filters: unknown) => scoped(s, "m81", "drafts", filters),
+  },
   m82: {
     status: (): QueryKey => ["public", "m82", "status"],
     incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],
