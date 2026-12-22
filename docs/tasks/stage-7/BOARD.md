@@ -46,7 +46,7 @@
 | NEX-672 | MSW read handlers + services (M79): Edge nodes — split from "part 3" (D245) — **SP** | B | done | Claude | 753, 760 |
 | NEX-761 | MSW read handlers + services (M80): smart campus devices — split (D245) — **SP** | B | done | Claude | 672 |
 | NEX-762 | MSW read handlers + services (M81): sustainability — split (D245) — **SP** | B | done | Claude | 761 |
-| NEX-673 | Screens (M73): group & franchise console, read only (D248) — **SP** | C | ready-for-review | Claude | 670 |
+| NEX-673 | Screens (M73): group & franchise console, read only (D248) — **SP** | C | done | Claude | 670 |
 | NEX-763 | Mock writes + screens (M73): catalogue, settings, royalties, comparison decisions — split (D248) — **SP** | C | draft | — | 673 |
 | NEX-674 | Screens (M74): report builder, runs, schedules, dashboards | C | draft | — | 755 |
 | NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 756 |
