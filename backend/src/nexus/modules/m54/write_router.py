@@ -14,7 +14,7 @@ from nexus.core.errors import ApiError
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m54 import service, till, writes
+from nexus.modules.m54 import refunds, service, till, writes
 from nexus.modules.m54.models import DailyMenu, DemandForecast, MealPlan, MenuItem, PreOrder
 from nexus.modules.m54.schemas import (
     DailyMenuIn,
@@ -28,6 +28,8 @@ from nexus.modules.m54.schemas import (
     MenuItemOut,
     PosSaleIn,
     PosSaleOut,
+    PosSaleRefundIn,
+    PosSaleRefundOut,
     PreOrderIn,
     PreOrderOut,
 )
@@ -134,3 +136,9 @@ async def sell(writer: Seller, request: Request, response: Response) -> PosSaleO
     if not created:
         response.status_code = 200
     return await service.sale_out(writer.auth, row, cipher)
+
+
+@router.post("/pos-sales/{row_id}/refunds", status_code=201)
+async def refund(writer: Manager, request: Request, row_id: str) -> PosSaleRefundOut:
+    row = await refunds.refund(writer, row_id, _parse(PosSaleRefundIn, await request.body()))
+    return await refunds.refund_out(writer.auth, row)

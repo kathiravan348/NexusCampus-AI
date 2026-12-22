@@ -235,7 +235,7 @@ def test_posting_constraints(wallet_db: Engine) -> None:
                 {"amount": amount, "currency": currency, "balance": balance},
             )
     for table in (
-        "wallet_entries, top_ups, pos_sales, pos_sale_lines, "
+        "wallet_entries, top_ups, pos_sales, pos_sale_lines, pos_sale_refunds, pos_sale_refund_lines, "
         "shop_orders, shop_order_lines, shop_sales, shop_sale_lines, event_registrations, trip_payments",
         "access_taps",
     ):

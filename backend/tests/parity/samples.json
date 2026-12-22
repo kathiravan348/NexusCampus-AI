@@ -257817,6 +257817,765 @@
       ]
     },
     {
+      "contract": "PosSaleRefund",
+      "samples": [
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": null,
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": 12345,
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": null,
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": 12345,
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": null,
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": 12345,
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": null,
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": "not-a-list",
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": null,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": "12345",
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": null,
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": 12345,
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": null,
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": 12345,
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": null,
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": 12345,
+            "at": "2026-12-22T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pos-sale-refund-sample",
+            "tenantId": "ten-sample",
+            "saleId": "pos-sale-sample",
+            "kind": "refund",
+            "lines": [
+              {
+                "itemId": "menu-item-sample",
+                "quantity": 1,
+                "unitPrice": 100
+              }
+            ],
+            "total": 100,
+            "currency": "INR",
+            "reason": "wrong_item",
+            "walletEntryId": null,
+            "recordedByStaffProfileId": "staff-sample",
+            "at": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "DemandForecast",
       "samples": [
         {

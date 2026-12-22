@@ -162,6 +162,36 @@ export const PosSaleSchema = z
   });
 export type PosSale = z.infer<typeof PosSaleSchema>;
 
+/** A fixed list: free text here could hold health data (V-2). */
+export const PosRefundReasonSchema = z.enum(["wrong_item", "quality", "duplicate", "other"]);
+export type PosRefundReason = z.infer<typeof PosRefundReasonSchema>;
+
+/**
+ * An append-only correction of a sale, which itself never changes. A `void` takes back the whole sale on the day it
+ * was made; a `refund` takes back some of its items.
+ */
+export const PosSaleRefundSchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    saleId: IdSchema,
+    kind: z.enum(["refund", "void"]),
+    lines: z.array(PosSaleLineSchema).min(1).max(20),
+    /** Σ quantity × unitPrice. */
+    total: PriceSchema,
+    currency: CurrencyCodeSchema,
+    reason: PosRefundReasonSchema,
+    /** The wallet credit; null for cash, meal plan and zero totals. */
+    walletEntryId: IdSchema.nullable(),
+    recordedByStaffProfileId: IdSchema,
+    at: UtcDateTimeSchema,
+  })
+  .superRefine((refund, ctx) => {
+    const sum = refund.lines.reduce((acc, line) => acc + line.quantity * line.unitPrice, 0);
+    if (sum !== refund.total) issue(ctx, "total", "total must equal the sum of the lines");
+  });
+export type PosSaleRefund = z.infer<typeof PosSaleRefundSchema>;
+
 export const ForecastDecisionSchema = z.enum(["pending", "accepted", "edited", "rejected"]);
 export type ForecastDecision = z.infer<typeof ForecastDecisionSchema>;
 
@@ -261,6 +291,25 @@ export const PosSaleInputSchema = z
     }
   });
 export type PosSaleInput = z.infer<typeof PosSaleInputSchema>;
+
+export const PosSaleRefundInputSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("void"), reason: PosRefundReasonSchema }),
+  z.strictObject({
+    kind: z.literal("refund"),
+    reason: PosRefundReasonSchema,
+    lines: z
+      .array(PosSaleLineSchema)
+      .min(1)
+      .max(20)
+      .refine(
+        (lines) =>
+          new Set(lines.map((line) => JSON.stringify([line.itemId, line.unitPrice]))).size ===
+          lines.length,
+        { message: "Each item and price once" },
+      ),
+  }),
+]);
+export type PosSaleRefundInput = z.infer<typeof PosSaleRefundInputSchema>;
 
 export const ForecastDecisionInputSchema = z.discriminatedUnion("decision", [
   z.strictObject({ decision: z.literal("accepted") }),
