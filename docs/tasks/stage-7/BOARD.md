@@ -43,7 +43,9 @@
 | NEX-758 | MSW read handlers + services (M76): marketplace — split (D241) — **SP** | B | done | Claude | 747, 671 |
 | NEX-759 | MSW read handlers + services (M78): website builder — split (D241) — **SP** | B | done | Claude | 748, 758 |
 | NEX-760 | MSW read handlers + services (M77): white-label apps — split (D241) — **SP** | B | done | Claude | 749, 759 |
-| NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 753, 760 |
+| NEX-672 | MSW read handlers + services (M79): Edge nodes — split from "part 3" (D245) — **SP** | B | planned | → Claude | 753, 760 |
+| NEX-761 | MSW read handlers + services (M80): smart campus devices — split (D245) — **SP** | B | draft | — | 672 |
+| NEX-762 | MSW read handlers + services (M81): sustainability — split (D245) — **SP** | B | draft | — | 761 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |
 | NEX-674 | Screens (M74): report builder, runs, schedules, dashboards | C | draft | — | 755 |
 | NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 756 |
@@ -52,8 +54,8 @@
 | NEX-678 | Screens (M78): website builder | C | draft | — | 759 |
 | NEX-679 | Screens (M77): white-label app profiles and builds | C | draft | — | 760 |
 | NEX-680 | Screens (M79): Edge node console (L3) | C | draft | — | 672 |
-| NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 672 |
-| NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 672 |
+| NEX-681 | Screens (M80): devices, readings, access events (L3) | C | draft | — | 761 |
+| NEX-682 | Screens (M81): sustainability and ESG reports | C | draft | — | 762 |
 | NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682 |
 | NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | draft | — | 683 |
 | NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0120` | D | draft | — | 656–684 |
