@@ -8,6 +8,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { CardActions } from "./CardActions";
+import { IssueCardDialog } from "./IssueCardDialog";
 import { card } from "./WalletsTab";
 
 const FORM_TONE: Readonly<Record<CampusCard["form"], "neutral" | "info">> = {
@@ -32,7 +33,10 @@ export function CardsTab() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-section-title font-semibold">{t("m56.tab.cards")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m56.tab.cards")}</h2>
+        <IssueCardDialog mode="issue" onNotice={setNotice} />
+      </div>
       <div aria-live="polite" aria-atomic="true">
         {notice && (
           <p role="status" className="text-body-sm text-text-primary">

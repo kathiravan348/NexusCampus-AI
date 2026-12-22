@@ -4,8 +4,11 @@ import {
   TopUpInputSchema,
   TopUpSchema,
   WalletEntryInputSchema,
+  WalletBulkOpenInputSchema,
+  WalletOpenInputSchema,
   WalletStatusInputSchema,
   WalletSchema,
+  type WalletBulkOpenResult,
   type Wallet,
 } from "@nexus/contracts";
 import type { ZodType } from "zod";
@@ -31,7 +34,7 @@ interface WriteContext {
 
 interface WriteResult {
   status: 200 | 201;
-  row: { id: string };
+  row: { id: string } | WalletBulkOpenResult;
   targetType: string;
   fields: readonly string[];
   apply: () => void;
@@ -118,13 +121,15 @@ export function writeM56(
             id,
           });
           if (result instanceof Response) return result;
-          await appendAudit(viewer, {
-            module: "M56",
-            action: permission,
-            targetType: result.targetType,
-            targetId: result.row.id,
-            fields: result.fields,
-          });
+          for (const row of "opened" in result.row ? result.row.opened : [result.row]) {
+            await appendAudit(viewer, {
+              module: "M56",
+              action: permission,
+              targetType: result.targetType,
+              targetId: row.id,
+              fields: result.fields,
+            });
+          }
           result.apply();
           if (replayKey !== null) rows.set(replayKey, result.row);
           return json(result.row, result.status);
@@ -272,7 +277,69 @@ function addEntry(ctx: WriteContext): WriteResult {
   };
 }
 
+function openWallets(ctx: WriteContext, bulk: boolean): WriteResult {
+  const input = bulk
+    ? walletInput(WalletBulkOpenInputSchema, ctx.raw)
+    : walletInput(WalletOpenInputSchema, ctx.raw);
+  const ids = "holderRefIds" in input ? input.holderRefIds : [input.holderRefId];
+  const tenantId = ctx.viewer.tenantId;
+  if (
+    ids.some(
+      (id) =>
+        !mockDb.roleProfiles.some(
+          (profile) =>
+            profile.tenantId === tenantId &&
+            profile.id === id &&
+            profile.kind === input.holderKind &&
+            profile.status === "active",
+        ),
+    )
+  )
+    throw invalidWalletInput(bulk ? "holderRefIds" : "holderRefId");
+  const opened: Wallet[] = [];
+  const skippedHolderRefIds: string[] = [];
+  for (const holderRefId of ids) {
+    if (
+      mockDb.wallets.some(
+        (wallet) =>
+          wallet.tenantId === tenantId &&
+          wallet.holderKind === input.holderKind &&
+          wallet.holderRefId === holderRefId &&
+          wallet.currency === input.currency,
+      )
+    ) {
+      if (!bulk) throw new ApiFailure("conflict");
+      skippedHolderRefIds.push(holderRefId);
+    } else {
+      opened.push(
+        WalletSchema.parse({
+          id: newId("wallet"),
+          tenantId,
+          holderRefId,
+          holderKind: input.holderKind,
+          currency: input.currency,
+          balance: 0,
+          status: "active",
+          lowBalanceAlert: "lowBalanceAlert" in input ? input.lowBalanceAlert : null,
+          updatedAt: ctx.now.toISOString(),
+        }),
+      );
+    }
+  }
+  return {
+    status: 201,
+    row: bulk ? { opened, skippedHolderRefIds } : opened[0]!,
+    targetType: "wallet",
+    fields: ["id", "holderKind", "holderRefId", "currency", "status", "lowBalanceAlert"],
+    apply: () => {
+      mockDb.wallets.push(...opened);
+    },
+  };
+}
+
 export const m56WriteHandlers = [
+  writeM56("post", "/wallets", [MANAGE], "create", (ctx) => openWallets(ctx, false)),
+  writeM56("post", "/wallets/bulk-open", [MANAGE], "create", (ctx) => openWallets(ctx, true)),
   writeM56("post", "/wallets/:id/top-ups", [TOPUP], "wallet", topUp),
   writeM56("put", "/wallets/:id/spending-limit", [LIMIT], "wallet", setLimit),
   writeM56("patch", "/wallets/:id", [MANAGE], "wallet", setStatus),

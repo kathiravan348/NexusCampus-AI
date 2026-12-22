@@ -254,7 +254,7 @@ def test_database_grants(wallet_db: Engine, test_db: DbUrls) -> None:
             for table in ("campus_cards", "wallets", "wallet_entries", "top_ups", "spending_limits", "access_taps"):
                 with pytest.raises(ProgrammingError), conn.begin():
                     conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
-            with conn.begin():
+            with conn.begin() as trans:
                 conn.execute(
                     text("""
                     INSERT INTO campus_cards(id, tenant_id, holder_kind, holder_ref_id, card_number_last4,
@@ -265,8 +265,17 @@ def test_database_grants(wallet_db: Engine, test_db: DbUrls) -> None:
                     """)
                 )
                 assert conn.scalar(text("SELECT count(*) FROM campus_cards WHERE id = 'm56-grant-card'")) == 1
-            with pytest.raises(ProgrammingError), conn.begin():
-                conn.execute(text("INSERT INTO wallets (id) VALUES ('forbidden')"))
+                trans.rollback()
+            with conn.begin() as trans:
+                conn.execute(
+                    text("""
+                    INSERT INTO wallets (id, tenant_id, holder_kind, holder_ref_id, currency, status, updated_at)
+                    SELECT 'm56-grant-wallet', tenant_id, holder_kind, holder_ref_id, 'GBP', 'active', now()
+                    FROM wallets WHERE id = 'm56-ten-nb-learner'
+                    """)
+                )
+                assert conn.scalar(text("SELECT count(*) FROM wallets WHERE id = 'm56-grant-wallet'")) == 1
+                trans.rollback()
             for table in ("wallet_entries", "access_taps"):
                 with pytest.raises(ProgrammingError), conn.begin():
                     conn.execute(text(f"UPDATE {table} SET id = id"))  # noqa: S608
