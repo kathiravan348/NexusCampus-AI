@@ -34879,6 +34879,314 @@
     "message": "Decide on campus comparisons",
     "description": "Permission description: Decide on campus comparisons."
   },
+  "m73.nav.title": {
+    "message": "Group & franchise",
+    "description": "Menu entry and page title of the group console."
+  },
+  "m73.nav.summary": {
+    "message": "Figures, shared items, settings and royalties across your group",
+    "description": "Home tile summary."
+  },
+  "m73.page.intro": {
+    "message": "Compare your institutions and campuses, and see what they share.",
+    "description": "Page introduction."
+  },
+  "m73.tab.figures": {
+    "message": "Figures",
+    "description": "Tab with consolidated figures."
+  },
+  "m73.tab.catalogue": {
+    "message": "Shared catalogue",
+    "description": "Tab with items the group shares."
+  },
+  "m73.tab.settings": {
+    "message": "Group settings",
+    "description": "Tab with settings inherited from the group."
+  },
+  "m73.tab.franchise": {
+    "message": "Franchise",
+    "description": "Tab with franchise agreements and royalties."
+  },
+  "m73.scope.group": {
+    "message": "Whole group",
+    "description": "Fallback name of the group."
+  },
+  "m73.scope.institution": {
+    "message": "Institution",
+    "description": "Fallback name of an institution."
+  },
+  "m73.scope.campus": {
+    "message": "Campus",
+    "description": "Fallback name of a campus."
+  },
+  "m73.period": {
+    "message": "{from} to {to}",
+    "description": "Date range."
+  },
+  "m73.value.percent": {
+    "message": "{percent}%",
+    "description": "Percentage; the number is already formatted."
+  },
+  "m73.list.truncated": {
+    "message": "Showing the first {shown} of {total}.",
+    "description": "Shown when a list is longer than one page."
+  },
+  "m73.figures.empty": {
+    "message": "No figures yet.",
+    "description": "Empty state of the Figures tab."
+  },
+  "m73.figures.suppressed": {
+    "message": "Hidden: fewer than 5 people",
+    "description": "Shown instead of a value built from fewer than five people."
+  },
+  "m73.figures.noData": {
+    "message": "No data",
+    "description": "Shown when a figure has no value."
+  },
+  "m73.figures.ratio": {
+    "message": "{count} to 1",
+    "description": "Learners per staff member as a ratio."
+  },
+  "m73.kpi.enrolment": {
+    "message": "Learners enrolled",
+    "description": "Figure name."
+  },
+  "m73.kpi.attendanceRate": {
+    "message": "Attendance",
+    "description": "Figure name: learner attendance rate."
+  },
+  "m73.kpi.feeCollectionRate": {
+    "message": "Fees collected",
+    "description": "Figure name: share of fees collected."
+  },
+  "m73.kpi.feesOutstanding": {
+    "message": "Fees outstanding",
+    "description": "Figure name."
+  },
+  "m73.kpi.staffCount": {
+    "message": "Staff",
+    "description": "Figure name: number of staff."
+  },
+  "m73.kpi.staffAttendanceRate": {
+    "message": "Staff attendance",
+    "description": "Figure name."
+  },
+  "m73.kpi.admissionsConversion": {
+    "message": "Enquiries that became admissions",
+    "description": "Figure name."
+  },
+  "m73.kpi.learnerStaffRatio": {
+    "message": "Learners per staff member",
+    "description": "Figure name."
+  },
+  "m73.comparison.title": {
+    "message": "AI comparisons",
+    "description": "Heading above AI comparison suggestions."
+  },
+  "m73.comparison.aiLabel": {
+    "message": "AI suggestion — a person decides",
+    "description": "Mandatory AI disclosure badge."
+  },
+  "m73.comparison.empty": {
+    "message": "No comparisons yet.",
+    "description": "Empty state of AI comparisons."
+  },
+  "m73.decision.pending": {
+    "message": "Not decided",
+    "description": "Decision on an AI comparison."
+  },
+  "m73.decision.accepted": {
+    "message": "Accepted",
+    "description": "Decision on an AI comparison."
+  },
+  "m73.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "Decision on an AI comparison."
+  },
+  "m73.kind.feeHeads": {
+    "message": "Fee heads",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.gradingSchemes": {
+    "message": "Grading schemes",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.curriculum": {
+    "message": "Curriculum",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.content": {
+    "message": "Learning content",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.policies": {
+    "message": "Policies",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.messageTemplates": {
+    "message": "Message templates",
+    "description": "Kind of shared item."
+  },
+  "m73.kind.storeItems": {
+    "message": "Store items",
+    "description": "Kind of shared item."
+  },
+  "m73.itemStatus.draft": {
+    "message": "Draft",
+    "description": "Status of a shared item."
+  },
+  "m73.itemStatus.published": {
+    "message": "Published",
+    "description": "Status of a shared item."
+  },
+  "m73.itemStatus.retired": {
+    "message": "Retired",
+    "description": "Status of a shared item."
+  },
+  "m73.catalogue.kind": {
+    "message": "Kind",
+    "description": "Filter label."
+  },
+  "m73.catalogue.allKinds": {
+    "message": "All kinds",
+    "description": "Filter option."
+  },
+  "m73.catalogue.empty": {
+    "message": "Nothing is shared here yet.",
+    "description": "Empty state of the catalogue."
+  },
+  "m73.catalogue.version": {
+    "message": "Version {version}, updated {date}",
+    "description": "Version and update date of a shared item."
+  },
+  "m73.catalogue.notUsed": {
+    "message": "No institution uses this yet.",
+    "description": "Shown when no institution adopted an item."
+  },
+  "m73.catalogue.inherit": {
+    "message": "{institution} follows the group (version {version})",
+    "description": "An institution that takes new versions automatically."
+  },
+  "m73.catalogue.copy": {
+    "message": "{institution} keeps its own copy of version {version}",
+    "description": "An institution that keeps its own copy."
+  },
+  "m73.setting.empty": {
+    "message": "The group has no shared settings yet.",
+    "description": "Empty state of group settings."
+  },
+  "m73.setting.locked": {
+    "message": "Locked by the group",
+    "description": "Institutions cannot change this setting."
+  },
+  "m73.setting.default": {
+    "message": "Institutions can change this",
+    "description": "Institutions may use their own value."
+  },
+  "m73.setting.groupValue": {
+    "message": "Group value: {value}",
+    "description": "The value set by the group."
+  },
+  "m73.setting.override": {
+    "message": "{institution} uses its own value: {value}",
+    "description": "An institution's own value."
+  },
+  "m73.setting.updated": {
+    "message": "Updated {date}",
+    "description": "Date of the last change."
+  },
+  "m73.setting.on": {
+    "message": "On",
+    "description": "A setting that is switched on."
+  },
+  "m73.setting.off": {
+    "message": "Off",
+    "description": "A setting that is switched off."
+  },
+  "m73.setting.lateAfterMinutes": {
+    "message": "Minutes before a learner is late",
+    "description": "Setting name."
+  },
+  "m73.setting.feeReminderDays": {
+    "message": "Days between fee reminders",
+    "description": "Setting name."
+  },
+  "m73.setting.primaryLocale": {
+    "message": "Main language",
+    "description": "Setting name."
+  },
+  "m73.franchise.empty": {
+    "message": "No franchise agreements yet.",
+    "description": "Empty state of the Franchise tab."
+  },
+  "m73.franchise.agreements": {
+    "message": "Agreements",
+    "description": "Name of the list of agreements."
+  },
+  "m73.franchise.active": {
+    "message": "Active",
+    "description": "Status of an agreement."
+  },
+  "m73.franchise.ended": {
+    "message": "Ended",
+    "description": "Status of an agreement."
+  },
+  "m73.franchise.since": {
+    "message": "Since {from}",
+    "description": "Start date of an agreement without an end date."
+  },
+  "m73.franchise.statements": {
+    "message": "Royalty statements",
+    "description": "Heading above statements."
+  },
+  "m73.franchise.noStatements": {
+    "message": "No statements yet.",
+    "description": "Shown when an agreement has no statements."
+  },
+  "m73.franchise.royalty": {
+    "message": "Royalty: {amount}",
+    "description": "Royalty amount."
+  },
+  "m73.franchise.base": {
+    "message": "Fees it is based on: {amount}",
+    "description": "Fee amount the royalty is calculated from."
+  },
+  "m73.franchise.replaced": {
+    "message": "Replaced by a correction",
+    "description": "A statement that a later one corrects."
+  },
+  "m73.franchise.correction": {
+    "message": "Correction",
+    "description": "A statement that corrects an earlier one."
+  },
+  "m73.basis.percentOfFees": {
+    "message": "{rate} of fees collected",
+    "description": "Royalty basis."
+  },
+  "m73.basis.fixedPerLearner": {
+    "message": "{rate} per learner",
+    "description": "Royalty basis."
+  },
+  "m73.basis.fixedMonthly": {
+    "message": "{rate} each month",
+    "description": "Royalty basis."
+  },
+  "m73.statementStatus.draft": {
+    "message": "Draft",
+    "description": "Status of a royalty statement."
+  },
+  "m73.statementStatus.issued": {
+    "message": "Issued",
+    "description": "Status of a royalty statement."
+  },
+  "m73.statementStatus.paid": {
+    "message": "Paid",
+    "description": "Status of a royalty statement."
+  },
+  "m73.statementStatus.disputed": {
+    "message": "Disputed",
+    "description": "Status of a royalty statement."
+  },
   "m74.permission.reportsRead": {
     "message": "View reports",
     "description": "Permission description: View reports."

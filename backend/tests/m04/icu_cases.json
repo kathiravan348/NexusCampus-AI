@@ -788,6 +788,10 @@
     "valid": true
   },
   {
+    "text": "AI comparisons",
+    "valid": true
+  },
+  {
     "text": "AI credits",
     "valid": true
   },
@@ -1005,6 +1009,10 @@
   },
   {
     "text": "AI तक पहुँचने से पहले व्यक्तिगत डेटा हमेशा छिपाया जाता है, और बच्चों के AI उपयोग के लिए हमेशा अभिभावक की सहमति चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "AI तुलनाएँ",
     "valid": true
   },
   {
@@ -1236,6 +1244,10 @@
     "valid": true
   },
   {
+    "text": "AI ஒப்பீடுகள்",
+    "valid": true
+  },
+  {
     "text": "AI கருத்து",
     "valid": true
   },
@@ -1333,6 +1345,10 @@
   },
   {
     "text": "AI பரிந்துரை — மனிதர் முடிவெடுப்பார்",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரை — முடிவெடுப்பவர் ஒரு நபர்",
     "valid": true
   },
   {
@@ -2269,6 +2285,10 @@
   },
   {
     "text": "Agreement updated",
+    "valid": true
+  },
+  {
+    "text": "Agreements",
     "valid": true
   },
   {
@@ -5648,6 +5668,10 @@
     "valid": true
   },
   {
+    "text": "Compare your institutions and campuses, and see what they share.",
+    "valid": true
+  },
+  {
     "text": "Competencies",
     "valid": true
   },
@@ -6848,6 +6872,10 @@
     "valid": true
   },
   {
+    "text": "Days between fee reminders",
+    "valid": true
+  },
+  {
     "text": "Days: {days}",
     "valid": true
   },
@@ -7373,6 +7401,10 @@
   },
   {
     "text": "Disposed on",
+    "valid": true
+  },
+  {
+    "text": "Disputed",
     "valid": true
   },
   {
@@ -8285,6 +8317,10 @@
   },
   {
     "text": "Enquiries",
+    "valid": true
+  },
+  {
+    "text": "Enquiries that became admissions",
     "valid": true
   },
   {
@@ -9752,6 +9788,10 @@
     "valid": true
   },
   {
+    "text": "Fees it is based on: {amount}",
+    "valid": true
+  },
+  {
     "text": "Fees outstanding",
     "valid": true
   },
@@ -9777,6 +9817,14 @@
   },
   {
     "text": "Fields",
+    "valid": true
+  },
+  {
+    "text": "Figures",
+    "valid": true
+  },
+  {
+    "text": "Figures, shared items, settings and royalties across your group",
     "valid": true
   },
   {
@@ -10088,6 +10136,10 @@
     "valid": true
   },
   {
+    "text": "Franchise",
+    "valid": true
+  },
+  {
     "text": "Free",
     "valid": true
   },
@@ -10388,6 +10440,10 @@
     "valid": true
   },
   {
+    "text": "Grading schemes",
+    "valid": true
+  },
+  {
     "text": "Graduate",
     "valid": true
   },
@@ -10449,6 +10505,18 @@
   },
   {
     "text": "Group",
+    "valid": true
+  },
+  {
+    "text": "Group & franchise",
+    "valid": true
+  },
+  {
+    "text": "Group settings",
+    "valid": true
+  },
+  {
+    "text": "Group value: {value}",
     "valid": true
   },
   {
@@ -10649,6 +10717,10 @@
   },
   {
     "text": "Hidden — fewer than {min, number} responses",
+    "valid": true
+  },
+  {
+    "text": "Hidden: fewer than 5 people",
     "valid": true
   },
   {
@@ -11233,6 +11305,10 @@
   },
   {
     "text": "Institution-wide",
+    "valid": true
+  },
+  {
+    "text": "Institutions can change this",
     "valid": true
   },
   {
@@ -11948,11 +12024,23 @@
     "valid": true
   },
   {
+    "text": "Learners enrolled",
+    "valid": true
+  },
+  {
     "text": "Learners involved",
     "valid": true
   },
   {
+    "text": "Learners per staff member",
+    "valid": true
+  },
+  {
     "text": "Learning",
+    "valid": true
+  },
+  {
+    "text": "Learning content",
     "valid": true
   },
   {
@@ -12340,6 +12428,10 @@
     "valid": true
   },
   {
+    "text": "Locked by the group",
+    "valid": true
+  },
+  {
     "text": "Locked by the group override. Institution administrators cannot modify or remove this wording.",
     "valid": true
   },
@@ -12437,6 +12529,10 @@
   },
   {
     "text": "Main",
+    "valid": true
+  },
+  {
+    "text": "Main language",
     "valid": true
   },
   {
@@ -13252,6 +13348,10 @@
     "valid": true
   },
   {
+    "text": "Message templates",
+    "valid": true
+  },
+  {
     "text": "Message templates, delivery log and your own preferences.",
     "valid": true
   },
@@ -13353,6 +13453,10 @@
   },
   {
     "text": "Minutes approved.",
+    "valid": true
+  },
+  {
+    "text": "Minutes before a learner is late",
     "valid": true
   },
   {
@@ -14200,6 +14304,10 @@
     "valid": true
   },
   {
+    "text": "No comparisons yet.",
+    "valid": true
+  },
+  {
     "text": "No completion recorded",
     "valid": true
   },
@@ -14285,6 +14393,10 @@
   },
   {
     "text": "No credit transfers to show",
+    "valid": true
+  },
+  {
+    "text": "No data",
     "valid": true
   },
   {
@@ -14440,6 +14552,10 @@
     "valid": true
   },
   {
+    "text": "No figures yet.",
+    "valid": true
+  },
+  {
     "text": "No files attached to this item.",
     "valid": true
   },
@@ -14449,6 +14565,10 @@
   },
   {
     "text": "No forms",
+    "valid": true
+  },
+  {
+    "text": "No franchise agreements yet.",
     "valid": true
   },
   {
@@ -14505,6 +14625,10 @@
   },
   {
     "text": "No institution overrides are set for {locale} yet. The exported file will have an empty entries object.",
+    "valid": true
+  },
+  {
+    "text": "No institution uses this yet.",
     "valid": true
   },
   {
@@ -15064,6 +15188,10 @@
     "valid": true
   },
   {
+    "text": "No statements yet.",
+    "valid": true
+  },
+  {
     "text": "No statutory filings yet",
     "valid": true
   },
@@ -15488,6 +15616,10 @@
     "valid": true
   },
   {
+    "text": "Nothing is shared here yet.",
+    "valid": true
+  },
+  {
     "text": "Nothing was done under this grant.",
     "valid": true
   },
@@ -15605,6 +15737,10 @@
   },
   {
     "text": "Occurred: {time}",
+    "valid": true
+  },
+  {
+    "text": "Off",
     "valid": true
   },
   {
@@ -18880,6 +19016,10 @@
     "valid": true
   },
   {
+    "text": "Replaced by a correction",
+    "valid": true
+  },
+  {
     "text": "Replies could not be loaded.",
     "valid": true
   },
@@ -19865,6 +20005,14 @@
   },
   {
     "text": "Rows per page",
+    "valid": true
+  },
+  {
+    "text": "Royalty statements",
+    "valid": true
+  },
+  {
+    "text": "Royalty: {amount}",
     "valid": true
   },
   {
@@ -21020,6 +21168,10 @@
     "valid": true
   },
   {
+    "text": "Shared catalogue",
+    "valid": true
+  },
+  {
     "text": "Shared with family",
     "valid": true
   },
@@ -21168,6 +21320,10 @@
     "valid": true
   },
   {
+    "text": "Showing the first {shown} of {total}.",
+    "valid": true
+  },
+  {
     "text": "Showing {start, number}–{end, number} of {total, number}",
     "valid": true
   },
@@ -21245,6 +21401,10 @@
   },
   {
     "text": "Signed off {date}",
+    "valid": true
+  },
+  {
+    "text": "Since {from}",
     "valid": true
   },
   {
@@ -21437,6 +21597,10 @@
   },
   {
     "text": "Staff",
+    "valid": true
+  },
+  {
+    "text": "Staff attendance",
     "valid": true
   },
   {
@@ -21789,6 +21953,10 @@
   },
   {
     "text": "Store item",
+    "valid": true
+  },
+  {
+    "text": "Store items",
     "valid": true
   },
   {
@@ -22649,6 +22817,10 @@
   },
   {
     "text": "The full receipt history is needed to record another receipt.",
+    "valid": true
+  },
+  {
+    "text": "The group has no shared settings yet.",
     "valid": true
   },
   {
@@ -23960,6 +24132,10 @@
     "valid": true
   },
   {
+    "text": "Updated {date}",
+    "valid": true
+  },
+  {
     "text": "Updated {time}",
     "valid": true
   },
@@ -24381,6 +24557,10 @@
   },
   {
     "text": "Version {version}",
+    "valid": true
+  },
+  {
+    "text": "Version {version}, updated {date}",
     "valid": true
   },
   {
@@ -25213,6 +25393,10 @@
   },
   {
     "text": "Who cancels?",
+    "valid": true
+  },
+  {
+    "text": "Whole group",
     "valid": true
   },
   {
@@ -26900,6 +27084,10 @@
     "valid": true
   },
   {
+    "text": "{count} : 1",
+    "valid": true
+  },
+  {
     "text": "{count} alumni",
     "valid": true
   },
@@ -26917,6 +27105,10 @@
   },
   {
     "text": "{count} of {max} characters",
+    "valid": true
+  },
+  {
+    "text": "{count} to 1",
     "valid": true
   },
   {
@@ -27017,6 +27209,10 @@
   },
   {
     "text": "{date} को अनुरोध किया गया",
+    "valid": true
+  },
+  {
+    "text": "{date} को अपडेट किया गया",
     "valid": true
   },
   {
@@ -27452,7 +27648,15 @@
     "valid": true
   },
   {
+    "text": "{from} to {to}",
+    "valid": true
+  },
+  {
     "text": "{from} से",
+    "valid": true
+  },
+  {
+    "text": "{from} से {to} तक",
     "valid": true
   },
   {
@@ -27465,6 +27669,10 @@
   },
   {
     "text": "{from} முதல்",
+    "valid": true
+  },
+  {
+    "text": "{from} முதல் {to} வரை",
     "valid": true
   },
   {
@@ -27564,6 +27772,22 @@
     "valid": true
   },
   {
+    "text": "{institution} follows the group (version {version})",
+    "valid": true
+  },
+  {
+    "text": "{institution} keeps its own copy of version {version}",
+    "valid": true
+  },
+  {
+    "text": "{institution} uses its own value: {value}",
+    "valid": true
+  },
+  {
+    "text": "{institution} अपना मान उपयोग करता है: {value}",
+    "valid": true
+  },
+  {
     "text": "{institution} में {role} के रूप में साइन इन करें",
     "valid": true
   },
@@ -27572,11 +27796,31 @@
     "valid": true
   },
   {
+    "text": "{institution} संस्करण {version} की अपनी प्रति रखता है",
+    "valid": true
+  },
+  {
+    "text": "{institution} समूह का अनुसरण करता है (संस्करण {version})",
+    "valid": true
+  },
+  {
     "text": "{institution} இல் {role} ஆக உள்நுழைக",
     "valid": true
   },
   {
     "text": "{institution} இல் நீங்கள் செய்யக்கூடிய அனைத்தும் ஒரே இடத்தில். தொடங்க ஒரு தொகுதியைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "{institution} குழுமத்தைப் பின்பற்றுகிறது (பதிப்பு {version})",
+    "valid": true
+  },
+  {
+    "text": "{institution} தன் சொந்த மதிப்பைப் பயன்படுத்துகிறது: {value}",
+    "valid": true
+  },
+  {
+    "text": "{institution} பதிப்பு {version} இன் சொந்த நகலை வைத்துள்ளது",
     "valid": true
   },
   {
@@ -28276,6 +28520,18 @@
     "valid": true
   },
   {
+    "text": "{rate} each month",
+    "valid": true
+  },
+  {
+    "text": "{rate} of fees collected",
+    "valid": true
+  },
+  {
+    "text": "{rate} per learner",
+    "valid": true
+  },
+  {
     "text": "{rating, number} out of {total, number}",
     "valid": true
   },
@@ -28668,7 +28924,15 @@
     "valid": true
   },
   {
+    "text": "{total} में से पहले {shown} दिखाए जा रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "{total} இல் {done} முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "{total} இல் முதல் {shown} காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -29360,6 +29624,10 @@
     "valid": true
   },
   {
+    "text": "अनुबंध",
+    "valid": true
+  },
+  {
     "text": "अनुभाग",
     "valid": true
   },
@@ -29732,6 +30000,10 @@
     "valid": true
   },
   {
+    "text": "अपने संस्थानों और परिसरों की तुलना करें और देखें कि वे क्या साझा करते हैं।",
+    "valid": true
+  },
+  {
     "text": "अपने सत्र के नोट्स या फ़ॉलो-अप तिथि अपडेट करें।",
     "valid": true
   },
@@ -29948,6 +30220,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई आँकड़े नहीं हैं।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई आयात कार्य नहीं",
     "valid": true
   },
@@ -30080,6 +30356,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई तुलना नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई निगरानी सत्र नहीं है",
     "valid": true
   },
@@ -30176,6 +30456,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई फ़्रैंचाइज़ी अनुबंध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई बजट नहीं है।",
     "valid": true
   },
@@ -30244,6 +30528,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई विवरण नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई विषय नहीं",
     "valid": true
   },
@@ -30289,6 +30577,10 @@
   },
   {
     "text": "अभी कोई संदेश संवाद नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई संस्थान इसका उपयोग नहीं करता।",
     "valid": true
   },
   {
@@ -30733,6 +31025,10 @@
   },
   {
     "text": "अस्वीकृति टिप्पणी: {note}",
+    "valid": true
+  },
+  {
+    "text": "आँकड़े",
     "valid": true
   },
   {
@@ -34416,6 +34712,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी उपस्थिति",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी उपस्थिति और छुट्टी",
     "valid": true
   },
@@ -34925,6 +35225,10 @@
   },
   {
     "text": "किट",
+    "valid": true
+  },
+  {
+    "text": "कितने मिनट बाद विद्यार्थी देर से माना जाए",
     "valid": true
   },
   {
@@ -36828,6 +37132,10 @@
     "valid": true
   },
   {
+    "text": "ग्रेडिंग योजनाएँ",
+    "valid": true
+  },
+  {
     "text": "ग्लूटेन",
     "valid": true
   },
@@ -37352,6 +37660,10 @@
     "valid": true
   },
   {
+    "text": "छिपाया गया: 5 से कम लोग",
+    "valid": true
+  },
+  {
     "text": "छुट्टियाँ",
     "valid": true
   },
@@ -37713,6 +38025,10 @@
   },
   {
     "text": "जिस पोस्ट का आपने उत्तर दिया वह अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "जिस शुल्क पर आधारित: {amount}",
     "valid": true
   },
   {
@@ -38321,6 +38637,10 @@
   },
   {
     "text": "डेटा तक पहुँच",
+    "valid": true
+  },
+  {
+    "text": "डेटा नहीं",
     "valid": true
   },
   {
@@ -39524,6 +39844,10 @@
     "valid": true
   },
   {
+    "text": "नामांकित विद्यार्थी",
+    "valid": true
+  },
+  {
     "text": "नामित",
     "valid": true
   },
@@ -39761,6 +40085,10 @@
   },
   {
     "text": "निर्णय बदलें",
+    "valid": true
+  },
+  {
+    "text": "निर्णय बाकी",
     "valid": true
   },
   {
@@ -41408,6 +41736,10 @@
     "valid": true
   },
   {
+    "text": "पूरा समूह",
+    "valid": true
+  },
+  {
     "text": "पूरा सर्वेक्षण",
     "valid": true
   },
@@ -41449,6 +41781,10 @@
   },
   {
     "text": "पूरे संस्थान के लिए",
+    "valid": true
+  },
+  {
+    "text": "पूरे समूह के आँकड़े, साझा सामग्री, सेटिंग और रॉयल्टी",
     "valid": true
   },
   {
@@ -41772,6 +42108,10 @@
     "valid": true
   },
   {
+    "text": "प्रति कर्मचारी विद्यार्थी",
+    "valid": true
+  },
+  {
     "text": "प्रति जारी कर दी गई।",
     "valid": true
   },
@@ -41797,6 +42137,10 @@
   },
   {
     "text": "प्रति विद्यार्थी {min}–{max} क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "प्रति विद्यार्थी {rate}",
     "valid": true
   },
   {
@@ -42329,6 +42673,10 @@
   },
   {
     "text": "प्रवेश प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश में बदली पूछताछ",
     "valid": true
   },
   {
@@ -43129,6 +43477,10 @@
   },
   {
     "text": "फ़्रीज़ करने से वॉलेट अनफ़्रीज़ होने तक टॉप-अप और खरीदारी रुक जाएगी।",
+    "valid": true
+  },
+  {
+    "text": "फ़्रैंचाइज़ी",
     "valid": true
   },
   {
@@ -45008,6 +45360,10 @@
     "valid": true
   },
   {
+    "text": "मुख्य भाषा",
+    "valid": true
+  },
+  {
     "text": "मुख्य मॉड्यूल हमेशा चालू रहते हैं। आपकी योजना के वैकल्पिक मॉड्यूल बंद किए जा सकते हैं; बंद मॉड्यूल सभी के मेनू से हट जाते हैं।",
     "valid": true
   },
@@ -45836,6 +46192,10 @@
     "valid": true
   },
   {
+    "text": "यहाँ अभी कुछ साझा नहीं किया गया है।",
+    "valid": true
+  },
+  {
     "text": "यहाँ केवल बदलाव का प्रकार दिखता है, उसकी सामग्री कभी नहीं।",
     "valid": true
   },
@@ -46520,6 +46880,14 @@
     "valid": true
   },
   {
+    "text": "रॉयल्टी विवरण",
+    "valid": true
+  },
+  {
+    "text": "रॉयल्टी: {amount}",
+    "valid": true
+  },
+  {
     "text": "रोक दें",
     "valid": true
   },
@@ -47040,6 +47408,10 @@
     "valid": true
   },
   {
+    "text": "वसूले गए शुल्क का {rate}",
+    "valid": true
+  },
+  {
     "text": "वही विषय पढ़ाते हैं",
     "valid": true
   },
@@ -47445,6 +47817,10 @@
   },
   {
     "text": "विवरणी पैक उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "विवादित",
     "valid": true
   },
   {
@@ -48428,6 +48804,10 @@
     "valid": true
   },
   {
+    "text": "शुल्क मद",
+    "valid": true
+  },
+  {
     "text": "शुल्क मदें",
     "valid": true
   },
@@ -48437,6 +48817,10 @@
   },
   {
     "text": "शुल्क में समायोजन",
+    "valid": true
+  },
+  {
+    "text": "शुल्क याद दिलाने के बीच के दिन",
     "valid": true
   },
   {
@@ -48752,6 +49136,10 @@
     "valid": true
   },
   {
+    "text": "संदेश टेम्पलेट",
+    "valid": true
+  },
+  {
     "text": "संदेश टेम्पलेट, डिलीवरी लॉग और आपकी अपनी प्राथमिकताएँ।",
     "valid": true
   },
@@ -49036,6 +49424,10 @@
     "valid": true
   },
   {
+    "text": "संस्करण {version}, {date} को अपडेट किया गया",
+    "valid": true
+  },
+  {
     "text": "संस्करण मंज़ूर करें",
     "valid": true
   },
@@ -49093,6 +49485,10 @@
   },
   {
     "text": "संस्थान",
+    "valid": true
+  },
+  {
+    "text": "संस्थान इसे बदल सकते हैं",
     "valid": true
   },
   {
@@ -50184,7 +50580,19 @@
     "valid": true
   },
   {
+    "text": "समूह और फ़्रैंचाइज़ी",
+    "valid": true
+  },
+  {
+    "text": "समूह का मान: {value}",
+    "valid": true
+  },
+  {
     "text": "समूह कार्य",
+    "valid": true
+  },
+  {
+    "text": "समूह की अभी कोई साझा सेटिंग नहीं है।",
     "valid": true
   },
   {
@@ -50197,6 +50605,10 @@
   },
   {
     "text": "समूह द्वारा लॉक",
+    "valid": true
+  },
+  {
+    "text": "समूह सेटिंग",
     "valid": true
   },
   {
@@ -50569,6 +50981,10 @@
   },
   {
     "text": "साझा किया गया",
+    "valid": true
+  },
+  {
+    "text": "साझा कैटलॉग",
     "valid": true
   },
   {
@@ -50957,6 +51373,10 @@
   },
   {
     "text": "सुधार के लिए लौटाएँ",
+    "valid": true
+  },
+  {
+    "text": "सुधार से बदला गया",
     "valid": true
   },
   {
@@ -51417,6 +51837,10 @@
   },
   {
     "text": "स्टोर ऑर्डर दें",
+    "valid": true
+  },
+  {
+    "text": "स्टोर की वस्तुएँ",
     "valid": true
   },
   {
@@ -51964,6 +52388,10 @@
     "valid": true
   },
   {
+    "text": "हर महीने {rate}",
+    "valid": true
+  },
+  {
     "text": "हर महीने बिल",
     "valid": true
   },
@@ -52365,6 +52793,10 @@
   },
   {
     "text": "அடிப்படை ஊதியம்",
+    "valid": true
+  },
+  {
+    "text": "அடிப்படையான கட்டணம்: {amount}",
     "valid": true
   },
   {
@@ -54424,6 +54856,10 @@
     "valid": true
   },
   {
+    "text": "இங்கே இன்னும் எதுவும் பகிரப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இங்கே தட்டச்சு செய்க…",
     "valid": true
   },
@@ -56124,6 +56560,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் அறிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் அறிவிக்கப்படவில்லை",
     "valid": true
   },
@@ -56180,6 +56620,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் உரிமைக் கிளை ஒப்பந்தங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் உள்ளடக்கம் இல்லை",
     "valid": true
   },
@@ -56192,6 +56636,14 @@
     "valid": true
   },
   {
+    "text": "இன்னும் எண்ணிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் எந்த நிறுவனமும் இதைப் பயன்படுத்தவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் எந்தக் கற்பவருக்கும் தணிக்கை, ஆய்வேடு அல்லது ஆலோசனை இல்லை.",
     "valid": true
   },
@@ -56201,6 +56653,10 @@
   },
   {
     "text": "இன்னும் ஏற்றுமதிகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் ஒப்பீடுகள் இல்லை.",
     "valid": true
   },
   {
@@ -57120,6 +57576,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனங்களையும் வளாகங்களையும் ஒப்பிட்டு, அவை பகிர்பவற்றைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனத்தின் அறை முன்பதிவுகளையும் பராமரிப்பு நிலையையும் பார்க்கவும்.",
     "valid": true
   },
@@ -57612,11 +58072,23 @@
     "valid": true
   },
   {
+    "text": "உரிமத்தொகை அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "உரிமத்தொகை: {amount}",
+    "valid": true
+  },
+  {
     "text": "உரிமம்",
     "valid": true
   },
   {
     "text": "உரிமம் இந்த சேவையகத்திலேயே சரிபார்க்கப்படுகிறது, எங்களை அழைக்காமல்.",
+    "valid": true
+  },
+  {
+    "text": "உரிமைக் கிளை",
     "valid": true
   },
   {
@@ -58212,6 +58684,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கைக் குறிப்பு",
     "valid": true
   },
@@ -58340,6 +58816,10 @@
     "valid": true
   },
   {
+    "text": "எத்தனை நிமிடத்துக்குப் பின் தாமதம்",
+    "valid": true
+  },
+  {
     "text": "எந்த அமர்வும் பயன்படுத்தப்படவில்லை",
     "valid": true
   },
@@ -58433,6 +58913,10 @@
   },
   {
     "text": "எல்லா நிலைகளும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா வகைகளும்",
     "valid": true
   },
   {
@@ -58828,6 +59312,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்பந்தங்கள்",
+    "valid": true
+  },
+  {
     "text": "ஒப்பந்ததாரர்",
     "valid": true
   },
@@ -59036,6 +59524,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பணியாளருக்கு மாணவர்கள்",
+    "valid": true
+  },
+  {
     "text": "ஒரு பணியாளரைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -59089,6 +59581,10 @@
   },
   {
     "text": "ஒரு மதிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு மாணவருக்கு {rate}",
     "valid": true
   },
   {
@@ -59504,6 +60000,10 @@
     "valid": true
   },
   {
+    "text": "கடைப் பொருட்கள்",
+    "valid": true
+  },
+  {
     "text": "கடைப் பொருள்",
     "valid": true
   },
@@ -59532,6 +60032,10 @@
     "valid": true
   },
   {
+    "text": "கட்டண நினைவூட்டல்களுக்கு இடையிலான நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "கட்டண நிலுவைகள்",
     "valid": true
   },
@@ -59557,6 +60061,10 @@
   },
   {
     "text": "கட்டண ரசீதைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வகைகள்",
     "valid": true
   },
   {
@@ -61404,6 +61912,14 @@
     "valid": true
   },
   {
+    "text": "குழும அமைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "குழும மதிப்பு: {value}",
+    "valid": true
+  },
+  {
     "text": "குழும மேலெழுதலால் பூட்டப்பட்டது",
     "valid": true
   },
@@ -61420,7 +61936,23 @@
     "valid": true
   },
   {
+    "text": "குழுமத்துக்கு இன்னும் பகிரப்பட்ட அமைப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "குழுமம்",
+    "valid": true
+  },
+  {
+    "text": "குழுமம் & உரிமைக் கிளை",
+    "valid": true
+  },
+  {
+    "text": "குழுமம் பூட்டியது",
+    "valid": true
+  },
+  {
+    "text": "குழுமம் முழுவதற்குமான எண்ணிக்கைகள், பகிரப்பட்டவை, அமைப்புகள், உரிமத்தொகை",
     "valid": true
   },
   {
@@ -62436,6 +62968,10 @@
     "valid": true
   },
   {
+    "text": "சர்ச்சையில்",
+    "valid": true
+  },
+  {
     "text": "சர்வதேச சுயவிவரத்தைச் சேர்",
     "valid": true
   },
@@ -63144,6 +63680,10 @@
     "valid": true
   },
   {
+    "text": "செய்தி வார்ப்புருக்கள்",
+    "valid": true
+  },
+  {
     "text": "செய்தி வார்ப்புருக்கள், விநியோகப் பதிவு மற்றும் உங்கள் சொந்த விருப்பங்கள்.",
     "valid": true
   },
@@ -63564,6 +64104,10 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கையாக மாறிய விசாரணைகள்",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கையைத் திரும்பப் பெறு",
     "valid": true
   },
@@ -63577,6 +64121,10 @@
   },
   {
     "text": "சேர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "சேர்ந்துள்ள மாணவர்கள்",
     "valid": true
   },
   {
@@ -64076,6 +64624,10 @@
     "valid": true
   },
   {
+    "text": "தரமதிப்பீட்டு முறைகள்",
+    "valid": true
+  },
+  {
     "text": "தரவரிசை {rank, number}",
     "valid": true
   },
@@ -64089,6 +64641,10 @@
   },
   {
     "text": "தரவு இருப்பிடத்தைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "தரவு இல்லை",
     "valid": true
   },
   {
@@ -64673,6 +65229,10 @@
   },
   {
     "text": "திருத்தங்கள் தேவை",
+    "valid": true
+  },
+  {
+    "text": "திருத்தத்தால் மாற்றப்பட்டது",
     "valid": true
   },
   {
@@ -66804,6 +67364,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனங்கள் இதை மாற்றலாம்",
+    "valid": true
+  },
+  {
     "text": "நிறுவனத் தலைமைப் பலகைகளைப் பார்",
     "valid": true
   },
@@ -67556,6 +68120,10 @@
     "valid": true
   },
   {
+    "text": "பகிரப்பட்ட பட்டியல்",
+    "valid": true
+  },
+  {
     "text": "பகிரப்பட்ட பட்டியல்களை நிர்வகிக்க",
     "valid": true
   },
@@ -68304,6 +68872,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் வருகை",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் வருகை மற்றும் விடுப்பு",
     "valid": true
   },
@@ -68441,6 +69013,10 @@
   },
   {
     "text": "பதிப்பு {version}",
+    "valid": true
+  },
+  {
+    "text": "பதிப்பு {version}, புதுப்பித்தது {date}",
     "valid": true
   },
   {
@@ -70220,6 +70796,10 @@
     "valid": true
   },
   {
+    "text": "புதுப்பித்தது {date}",
+    "valid": true
+  },
+  {
     "text": "புதுப்பித்தல் சரிபார்ப்புகள்",
     "valid": true
   },
@@ -71348,6 +71928,10 @@
     "valid": true
   },
   {
+    "text": "மறைக்கப்பட்டது: 5 பேருக்கும் குறைவு",
+    "valid": true
+  },
+  {
     "text": "மறைந்தவர்",
     "valid": true
   },
@@ -71485,6 +72069,10 @@
   },
   {
     "text": "மாதத்திற்கான AI வரவுகள்",
+    "valid": true
+  },
+  {
+    "text": "மாதந்தோறும் {rate}",
     "valid": true
   },
   {
@@ -72000,6 +72588,10 @@
     "valid": true
   },
   {
+    "text": "முடக்கத்தில்",
+    "valid": true
+  },
+  {
     "text": "முடக்கப்பட்டது",
     "valid": true
   },
@@ -72325,6 +72917,10 @@
   },
   {
     "text": "முதன்மை உணவு",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை மொழி",
     "valid": true
   },
   {
@@ -72705,6 +73301,10 @@
   },
   {
     "text": "முழுக் கருத்தாய்வு",
+    "valid": true
+  },
+  {
+    "text": "முழுக் குழுமம்",
     "valid": true
   },
   {
@@ -73297,6 +73897,14 @@
   },
   {
     "text": "வசனங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வசூலான கட்டணத்தில் {rate}",
+    "valid": true
+  },
+  {
+    "text": "வசூலான கட்டணம்",
     "valid": true
   },
   {
@@ -75273,6 +75881,10 @@
   },
   {
     "text": "விலகு",
+    "valid": true
+  },
+  {
+    "text": "விலக்கப்பட்டது",
     "valid": true
   },
   {
