@@ -52,7 +52,7 @@
 | NEX-764 | Result rows contract, mock writes + screens (M74): build, run, export, schedule, share, draft decisions — split (D249) — **SP** | C | draft | — | 674 |
 | NEX-675 | Screens (M82): public trust page, in-app trust centre, residency report — **SP** | C | done | Claude | 756 |
 | NEX-765 | Trust centre upkeep (M82): status, incidents and certificates edited by platform staff in the control app; report downloads; take `m82.status.manage` from tenant roles (D250) — **SP** | C | draft | — | 675 |
-| NEX-676 | Screens (M75): integrations hub, API clients, webhooks, read only (D252) — **SP** | C | planned | → Claude | 671 |
+| NEX-676 | Screens (M75): integrations hub, API clients, webhooks, read only (D252) — **SP** | C | ready-for-review | Claude | 671 |
 | NEX-766 | Integrations actions (M75): API clients and webhooks with a one-time secret, connections, mapping decisions (D252) — **SP** | C | draft | — | 676 |
 | NEX-677 | Screens (M76): marketplace, installs and approvals | C | draft | — | 758 |
 | NEX-678 | Screens (M78): website builder | C | draft | — | 759 |

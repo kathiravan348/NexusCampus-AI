@@ -35591,6 +35591,306 @@
     "message": "Manage webhooks",
     "description": "Permission description: Manage webhooks."
   },
+  "m75.nav.title": {
+    "message": "Integrations",
+    "description": "Menu entry and page title of the integrations hub."
+  },
+  "m75.nav.summary": {
+    "message": "Connected services, API clients and webhooks",
+    "description": "Home tile text of the integrations hub."
+  },
+  "m75.page.intro": {
+    "message": "See which outside services are connected and whether data moves as it should.",
+    "description": "Introduction of the integrations hub."
+  },
+  "m75.tab.connections": {
+    "message": "Connections",
+    "description": "Tab and heading for connected services."
+  },
+  "m75.tab.suggestions": {
+    "message": "Suggested matches",
+    "description": "Tab and heading for field matches that the AI suggests."
+  },
+  "m75.tab.apiClients": {
+    "message": "API clients",
+    "description": "Tab and heading for programs that call the API."
+  },
+  "m75.tab.webhooks": {
+    "message": "Webhooks",
+    "description": "Tab and heading for webhooks."
+  },
+  "m75.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m75.kind.lti": {
+    "message": "Learning tool (LTI)",
+    "description": "Kind of connected service."
+  },
+  "m75.kind.oneroster": {
+    "message": "Class lists (OneRoster)",
+    "description": "Kind of connected service."
+  },
+  "m75.kind.googleWorkspace": {
+    "message": "Google Workspace",
+    "description": "Kind of connected service: a product name."
+  },
+  "m75.kind.microsoft365": {
+    "message": "Microsoft 365",
+    "description": "Kind of connected service: a product name."
+  },
+  "m75.kind.paymentGateway": {
+    "message": "Payments",
+    "description": "Kind of connected service."
+  },
+  "m75.kind.messagingGateway": {
+    "message": "Messages",
+    "description": "Kind of connected service."
+  },
+  "m75.kind.governmentPortal": {
+    "message": "Government portal",
+    "description": "Kind of connected service."
+  },
+  "m75.kind.other": {
+    "message": "Other",
+    "description": "Kind of connected service."
+  },
+  "m75.connection.empty": {
+    "message": "No services are connected.",
+    "description": "Empty state of the connections list."
+  },
+  "m75.connection.since": {
+    "message": "Connected since {time}",
+    "description": "When a service was connected."
+  },
+  "m75.connectionStatus.draft": {
+    "message": "Not finished",
+    "description": "State of a connection that is still being set up."
+  },
+  "m75.connectionStatus.connected": {
+    "message": "Connected",
+    "description": "State of a connection."
+  },
+  "m75.connectionStatus.error": {
+    "message": "Problem",
+    "description": "State of a connection."
+  },
+  "m75.connectionStatus.disconnected": {
+    "message": "Disconnected",
+    "description": "State of a connection."
+  },
+  "m75.job.title": {
+    "message": "Latest syncs",
+    "description": "Heading above the syncs of a connection."
+  },
+  "m75.job.import": {
+    "message": "{entity}: brought in",
+    "description": "A sync that brings data in. {entity} is a kind of record."
+  },
+  "m75.job.export": {
+    "message": "{entity}: sent out",
+    "description": "A sync that sends data out. {entity} is a kind of record."
+  },
+  "m75.job.started": {
+    "message": "Started {time}",
+    "description": "When a sync started."
+  },
+  "m75.job.counts": {
+    "message": "{created} added, {updated} changed, {skipped} skipped, {failed} failed",
+    "description": "Number of records in a sync."
+  },
+  "m75.jobStatus.queued": {
+    "message": "Waiting",
+    "description": "State of a sync."
+  },
+  "m75.jobStatus.running": {
+    "message": "Running",
+    "description": "State of a sync."
+  },
+  "m75.jobStatus.succeeded": {
+    "message": "Done",
+    "description": "State of a sync."
+  },
+  "m75.jobStatus.failed": {
+    "message": "Failed",
+    "description": "State of a sync."
+  },
+  "m75.jobStatus.cancelled": {
+    "message": "Cancelled",
+    "description": "State of a sync."
+  },
+  "m75.entity.person": {
+    "message": "People",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.class": {
+    "message": "Classes",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.enrolment": {
+    "message": "Enrolments",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.grade": {
+    "message": "Grades",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.calendar": {
+    "message": "Calendar",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.payment": {
+    "message": "Payments",
+    "description": "Kind of record that is synced."
+  },
+  "m75.entity.message": {
+    "message": "Messages",
+    "description": "Kind of record that is synced."
+  },
+  "m75.error.tokenExpired": {
+    "message": "The sign-in to this service has expired.",
+    "description": "Reason for a problem with a connection."
+  },
+  "m75.error.mappingInvalid": {
+    "message": "The fields do not match. Check the matched fields.",
+    "description": "Reason why a sync failed."
+  },
+  "m75.error.other": {
+    "message": "Something went wrong with this service.",
+    "description": "General reason for a problem with a connection or sync."
+  },
+  "m75.mapping.title": {
+    "message": "Matched fields",
+    "description": "Heading above the list of matched fields."
+  },
+  "m75.suggestion.intro": {
+    "message": "The AI compares field names only and never sees records. A suggestion changes nothing by itself.",
+    "description": "Introduction of the suggested matches."
+  },
+  "m75.suggestion.empty": {
+    "message": "No suggestions.",
+    "description": "Empty state of the suggested matches."
+  },
+  "m75.suggestion.aiLabel": {
+    "message": "Suggested by AI",
+    "description": "Badge on every AI suggestion."
+  },
+  "m75.suggestion.unsure": {
+    "message": "AI is not sure",
+    "description": "Badge on a suggestion with low confidence."
+  },
+  "m75.decision.pending": {
+    "message": "Waiting for a decision",
+    "description": "State of a suggestion."
+  },
+  "m75.decision.accepted": {
+    "message": "Accepted",
+    "description": "State of a suggestion."
+  },
+  "m75.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "State of a suggestion."
+  },
+  "m75.client.intro": {
+    "message": "Programs that may read or change data through the API. Each can do only what is listed.",
+    "description": "Introduction of the API clients."
+  },
+  "m75.client.empty": {
+    "message": "No API clients.",
+    "description": "Empty state of the API clients."
+  },
+  "m75.client.id": {
+    "message": "Client ID:",
+    "description": "Label before the public id of an API client."
+  },
+  "m75.client.scopes": {
+    "message": "What it may do:",
+    "description": "Label above the permissions of an API client."
+  },
+  "m75.client.limit": {
+    "message": "Up to {limit} requests a minute",
+    "description": "Request limit of an API client."
+  },
+  "m75.client.secret": {
+    "message": "Secret ends in {last4}, changed {time}",
+    "description": "Last four characters of a secret and when it was changed."
+  },
+  "m75.client.revokedAt": {
+    "message": "Revoked {time}",
+    "description": "When an API client was revoked."
+  },
+  "m75.clientStatus.active": {
+    "message": "Active",
+    "description": "State of an API client."
+  },
+  "m75.clientStatus.suspended": {
+    "message": "Suspended",
+    "description": "State of an API client."
+  },
+  "m75.clientStatus.revoked": {
+    "message": "Revoked",
+    "description": "State of an API client."
+  },
+  "m75.webhook.intro": {
+    "message": "A webhook tells another system when something happens here. Only the host is shown, because the full address can hold a key.",
+    "description": "Introduction of the webhooks."
+  },
+  "m75.webhook.empty": {
+    "message": "No webhooks.",
+    "description": "Empty state of the webhooks."
+  },
+  "m75.webhook.events": {
+    "message": "Sends:",
+    "description": "Label before the events that a webhook sends."
+  },
+  "m75.webhook.signed": {
+    "message": "Signed with a secret that ends in {last4}. Tries: up to {attempts}.",
+    "description": "How a webhook is signed and how often it is tried."
+  },
+  "m75.webhookStatus.active": {
+    "message": "Active",
+    "description": "State of a webhook."
+  },
+  "m75.webhookStatus.paused": {
+    "message": "Paused",
+    "description": "State of a webhook."
+  },
+  "m75.webhookStatus.disabled": {
+    "message": "Turned off",
+    "description": "State of a webhook."
+  },
+  "m75.delivery.title": {
+    "message": "Latest deliveries",
+    "description": "Heading above the deliveries of a webhook."
+  },
+  "m75.delivery.attempt": {
+    "message": "Try {attempt}, {time}",
+    "description": "Number of the try and when the event was sent."
+  },
+  "m75.delivery.answer": {
+    "message": "The receiver answered with code {code}.",
+    "description": "HTTP status that the receiving system returned."
+  },
+  "m75.delivery.next": {
+    "message": "Next try {time}",
+    "description": "When a delivery is tried again."
+  },
+  "m75.deliveryStatus.pending": {
+    "message": "Waiting",
+    "description": "State of a delivery."
+  },
+  "m75.deliveryStatus.delivered": {
+    "message": "Delivered",
+    "description": "State of a delivery."
+  },
+  "m75.deliveryStatus.failed": {
+    "message": "Failed, will retry",
+    "description": "State of a delivery."
+  },
+  "m75.deliveryStatus.abandoned": {
+    "message": "Gave up",
+    "description": "State of a delivery that is not tried again."
+  },
   "m76.permission.marketplaceRead": {
     "message": "View marketplace",
     "description": "Permission description: View marketplace."
