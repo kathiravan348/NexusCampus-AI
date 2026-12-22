@@ -930,6 +930,15 @@ export const queryKeys = {
     enrolments: (s: KeyScope, filters: unknown) => scoped(s, "m79", "enrolments", filters),
     conflicts: (s: KeyScope, filters: unknown) => scoped(s, "m79", "conflicts", filters),
   },
+  m80: {
+    devices: (s: KeyScope, filters: unknown) => scoped(s, "m80", "devices", filters),
+    identities: (s: KeyScope, filters: unknown) => scoped(s, "m80", "identities", filters),
+    readings: (s: KeyScope, filters: unknown) => scoped(s, "m80", "readings", filters),
+    meters: (s: KeyScope) => scoped(s, "m80", "meters"),
+    accessEvents: (s: KeyScope, filters: unknown) => scoped(s, "m80", "access-events", filters),
+    energySuggestions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m80", "energy-suggestions", filters),
+  },
   m82: {
     status: (): QueryKey => ["public", "m82", "status"],
     incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],

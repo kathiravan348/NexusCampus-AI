@@ -511,6 +511,12 @@ function createDb() {
     edgeHealth: clone(F.EDGE_HEALTH),
     edgeEnrolments: clone(F.EDGE_ENROLMENTS),
     edgeConflicts: clone(F.EDGE_CONFLICTS),
+    iotDevices: clone(F.IOT_DEVICES),
+    iotIdentities: clone(F.IOT_IDENTITIES),
+    iotReadings: clone(F.IOT_READINGS),
+    iotAccessEvents: clone(F.IOT_EVENTS),
+    iotMeters: clone(F.IOT_METERS),
+    iotSuggestions: clone(F.IOT_SUGGESTIONS),
   };
 }
 
