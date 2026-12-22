@@ -7,6 +7,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { OpenWalletDialog, type OpenWalletNotice } from "./OpenWalletDialog";
 import { WalletDetail } from "./WalletDetail";
 
 export const card = "min-w-0 space-y-1 break-words rounded-lg border border-border-default p-3";
@@ -24,6 +25,7 @@ export function WalletsTab() {
   const t = useText();
   const [status, setStatus] = useState<WalletStatus | "">("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<OpenWalletNotice | null>(null);
   const wallets = useWallets(status === "" ? {} : { status });
   const items = wallets.data?.items ?? [];
   const selectedWallet =
@@ -39,7 +41,18 @@ export function WalletsTab() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-section-title font-semibold">{t("m56.tab.wallets")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-section-title font-semibold">{t("m56.tab.wallets")}</h2>
+        <OpenWalletDialog onNotice={setNotice} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {notice && (
+          <p role="status" className="text-body-sm text-text-primary">
+            {t("m56.wallet.opened", { count: notice.opened })}
+            {notice.skipped > 0 && ` · ${t("m56.wallet.open.skipped", { count: notice.skipped })}`}
+          </p>
+        )}
+      </div>
       <div className="max-w-xs">
         <Select
           label={t("m56.filter.status")}
