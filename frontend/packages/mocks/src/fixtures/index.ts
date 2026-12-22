@@ -218,3 +218,5 @@ export * from "./ids-stage7-bi";
 export * from "./bi-reports";
 export * from "./ids-stage7-trust";
 export * from "./trust-centre";
+export * from "./ids-stage7-integrations";
+export * from "./integrations-hub";
