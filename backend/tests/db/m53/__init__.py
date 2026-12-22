@@ -68,6 +68,7 @@ def hostel_db(test_db: DbUrls) -> Iterator[Engine]:
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
             for table in ("roll_call_marks", "roll_calls"):
                 conn.execute(text(f"ALTER TABLE {table} ENABLE TRIGGER {table}_append_only"))
+            conn.execute(text("DELETE FROM guardian_relationships WHERE id LIKE 'gate-test-%'"))
             conn.execute(text("DELETE FROM learners WHERE id LIKE 'm60-lrn-%'"))
             conn.execute(text("DELETE FROM learners WHERE id = 'm53-other-learner'"))
             conn.execute(text("DELETE FROM idempotency_keys WHERE tenant_id IN ('ten-nb', 'ten-rv')"))
