@@ -36087,6 +36087,162 @@
     "message": "Publish website pages",
     "description": "Permission description: Publish website pages."
   },
+  "m78.nav.title": {
+    "message": "Website",
+    "description": "Menu entry and page title of the website builder."
+  },
+  "m78.nav.summary": {
+    "message": "Your public website and its pages",
+    "description": "Home tile text of the website builder."
+  },
+  "m78.page.intro": {
+    "message": "See what is on your public website and which pages are not published yet.",
+    "description": "Introduction for people who edit or publish."
+  },
+  "m78.page.introReader": {
+    "message": "See what is on your public website.",
+    "description": "Introduction for people who only read."
+  },
+  "m78.tab.sites": {
+    "message": "Websites",
+    "description": "Tab and heading for the websites and their pages."
+  },
+  "m78.tab.drafts": {
+    "message": "AI drafts",
+    "description": "Tab and heading for texts that the AI suggests."
+  },
+  "m78.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m78.site.empty": {
+    "message": "No website yet.",
+    "description": "Empty state of the websites."
+  },
+  "m78.site.address": {
+    "message": "Address: {address}",
+    "description": "Web address of the website."
+  },
+  "m78.site.languages": {
+    "message": "Languages: {languages}",
+    "description": "Languages of the website."
+  },
+  "m78.site.publishedAt": {
+    "message": "Online since {time}",
+    "description": "When the website was published."
+  },
+  "m78.site.pages": {
+    "message": "Pages",
+    "description": "Heading above the pages of a website."
+  },
+  "m78.site.pagesOf": {
+    "message": "Pages of {name}",
+    "description": "Label of the list of pages of one website."
+  },
+  "m78.site.noPages": {
+    "message": "No pages yet.",
+    "description": "Empty state of the pages of a website."
+  },
+  "m78.siteStatus.draft": {
+    "message": "Not online yet",
+    "description": "State of a website."
+  },
+  "m78.siteStatus.published": {
+    "message": "Online",
+    "description": "State of a website."
+  },
+  "m78.siteStatus.offline": {
+    "message": "Taken offline",
+    "description": "State of a website."
+  },
+  "m78.pageStatus.draft": {
+    "message": "Draft",
+    "description": "State of a website page."
+  },
+  "m78.pageStatus.published": {
+    "message": "Published",
+    "description": "State of a website page."
+  },
+  "m78.pageStatus.archived": {
+    "message": "Archived",
+    "description": "State of a website page."
+  },
+  "m78.pageKind.standard": {
+    "message": "Page",
+    "description": "Kind of website page."
+  },
+  "m78.pageKind.admissions": {
+    "message": "Admissions page",
+    "description": "Kind of website page."
+  },
+  "m78.pageKind.news": {
+    "message": "News",
+    "description": "Kind of website page."
+  },
+  "m78.pageRow.version": {
+    "message": "Version {version}, changed {time}",
+    "description": "Version of a page and when it was changed."
+  },
+  "m78.block.image": {
+    "message": "Picture: {text}",
+    "description": "Stands for a picture on a page. {text} describes it."
+  },
+  "m78.block.link": {
+    "message": "Link: {label} ({address})",
+    "description": "Stands for a link on a page."
+  },
+  "m78.block.enquiryForm": {
+    "message": "Enquiry form",
+    "description": "Stands for the enquiry form on an admissions page."
+  },
+  "m78.seo.title": {
+    "message": "In search results:",
+    "description": "Label above the title and description that search engines show."
+  },
+  "m78.seo.hidden": {
+    "message": "Search engines are asked not to list this page.",
+    "description": "Shown when a page is hidden from search engines."
+  },
+  "m78.draft.intro": {
+    "message": "The AI uses only your public website content. Nothing goes online until a person publishes it.",
+    "description": "Introduction of the AI drafts."
+  },
+  "m78.draft.empty": {
+    "message": "No AI drafts.",
+    "description": "Empty state of the AI drafts."
+  },
+  "m78.draft.aiLabel": {
+    "message": "Written by AI",
+    "description": "Badge on every AI draft."
+  },
+  "m78.draft.why": {
+    "message": "Why:",
+    "description": "Label above the reasons for an AI draft."
+  },
+  "m78.target.page": {
+    "message": "A new page",
+    "description": "What an AI draft is for."
+  },
+  "m78.target.blockCopy": {
+    "message": "New text for a page",
+    "description": "What an AI draft is for."
+  },
+  "m78.target.seo": {
+    "message": "New text for search results",
+    "description": "What an AI draft is for."
+  },
+  "m78.decision.pending": {
+    "message": "Waiting for a decision",
+    "description": "State of an AI draft."
+  },
+  "m78.decision.accepted": {
+    "message": "Accepted",
+    "description": "State of an AI draft."
+  },
+  "m78.decision.dismissed": {
+    "message": "Dismissed",
+    "description": "State of an AI draft."
+  },
   "m79.permission.edgeRead": {
     "message": "View Edge nodes",
     "description": "Permission description: View Edge nodes."
