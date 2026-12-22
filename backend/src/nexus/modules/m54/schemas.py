@@ -117,11 +117,14 @@ class PosSaleIn(WriteInput):
     client_id: ClientId
     device_id: RecordId
     override_reason: Annotated[str, BeforeValidator(_trimmed(300))] | None
+    pre_order_id: RecordId | None = None
 
     @model_validator(mode="after")
     def rules(self) -> Self:
         if (self.buyer_kind == "guest") != (self.buyer_ref_id is None):
             raise invalid_field("buyerRefId")
+        if self.pre_order_id is not None and self.buyer_kind != "learner":
+            raise invalid_field("preOrderId")
         if self.total != sum(line.quantity * line.unit_price for line in self.lines):
             raise invalid_field("total")
         return self

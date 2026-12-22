@@ -243,10 +243,18 @@ export const PosSaleInputSchema = z
     recordedByStaffProfileId: true,
     allergyOverride: true,
   })
-  .extend({ deviceId: IdSchema, overrideReason: trimmed(300).nullable() })
+  .extend({
+    deviceId: IdSchema,
+    overrideReason: trimmed(300).nullable(),
+    /** The learner's placed pre-order this sale collects; not stored on the sale. */
+    preOrderId: IdSchema.nullable().optional(),
+  })
   .superRefine((sale, ctx) => {
     if ((sale.buyerKind === "guest") === (sale.buyerRefId !== null)) {
       issue(ctx, "buyerRefId", "Invalid buyer");
+    }
+    if (sale.preOrderId != null && sale.buyerKind !== "learner") {
+      issue(ctx, "preOrderId", "Only a learner can collect a pre-order");
     }
     if (sale.lines.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0) !== sale.total) {
       issue(ctx, "total", "Invalid total");
