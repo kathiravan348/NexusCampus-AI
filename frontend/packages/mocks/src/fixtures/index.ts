@@ -228,3 +228,5 @@ export * from "./ids-stage7-apps";
 export * from "./mobile-apps";
 export * from "./ids-stage7-edge";
 export * from "./edge-nodes";
+export * from "./ids-stage7-iot";
+export * from "./smart-campus";
