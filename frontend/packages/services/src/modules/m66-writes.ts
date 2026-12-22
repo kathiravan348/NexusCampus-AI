@@ -5,6 +5,7 @@ import {
   TripAiDraftSchema,
   TripConsentSchema,
   TripPaymentSchema,
+  TripRefundRunSchema,
   TripRollCallSchema,
   type TripCreateInput,
   type TripInput,
@@ -120,6 +121,17 @@ export function usePayTrip() {
     "POST",
     (body: TripPaymentInput) => ({ path: "/trip-payments", body }),
     TripPaymentSchema,
+    true,
+  );
+}
+/** Refunds every wallet payment of a cancelled trip; a repeat adds nothing. */
+export function useRefundTrip() {
+  return useOnlineWrite(
+    "POST",
+    ({ tripId }: { tripId: string }) => ({
+      path: `/trips/${encodeURIComponent(tripId)}/refunds`,
+    }),
+    TripRefundRunSchema,
     true,
   );
 }

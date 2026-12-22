@@ -4,6 +4,7 @@ import {
   TripAiDraftSchema,
   TripConsentSchema,
   TripPaymentSchema,
+  TripRefundSchema,
   TripRollCallSchema,
   TripSchema,
   TripVersionSchema,
@@ -20,6 +21,7 @@ const TripVersionPage = pageSchema(TripVersionSchema);
 const RiskAssessmentPage = pageSchema(RiskAssessmentSchema);
 const TripConsentPage = pageSchema(TripConsentSchema);
 const TripPaymentPage = pageSchema(TripPaymentSchema);
+const TripRefundPage = pageSchema(TripRefundSchema);
 const TripRollCallPage = pageSchema(TripRollCallSchema);
 const TripAiDraftPage = pageSchema(TripAiDraftSchema);
 
@@ -76,6 +78,13 @@ export function useTripPayments(filters: TripFiltersById = {}) {
   return useScopedQuery(
     (s) => queryKeys.m66.tripPayments(s, filters),
     (c, signal) => c.get("/trip-payments", TripPaymentPage, { ...all, ...filters }, { signal }),
+  );
+}
+
+export function useTripRefunds(filters: TripFiltersById = {}) {
+  return useScopedQuery(
+    (s) => queryKeys.m66.tripRefunds(s, filters),
+    (c, signal) => c.get("/trip-refunds", TripRefundPage, { ...all, ...filters }, { signal }),
   );
 }
 

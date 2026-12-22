@@ -15824,6 +15824,10 @@
     "valid": true
   },
   {
+    "text": "Only a cancelled trip can be refunded — refresh and try again",
+    "valid": true
+  },
+  {
     "text": "Only accepted or edited broadcast drafts for this event can be used.",
     "valid": true
   },
@@ -18561,6 +18565,10 @@
   },
   {
     "text": "Refund recorded",
+    "valid": true
+  },
+  {
+    "text": "Refund wallet payments",
     "valid": true
   },
   {
@@ -26280,11 +26288,19 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# online payment must be refunded with the payment provider} other {# online payments must be refunded with the payment provider}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# outcome} other {# outcomes}}",
     "valid": true
   },
   {
     "text": "{count, plural, one {# passport scan} other {# passport scans}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# payment refunded} other {# payments refunded}}",
     "valid": true
   },
   {
@@ -26376,6 +26392,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# wallet payment will be refunded in full} other {# wallet payments will be refunded in full}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# warning} other {# warnings}}",
     "valid": true
   },
@@ -26417,6 +26437,10 @@
   },
   {
     "text": "{count, plural, one {# उत्तर} other {# उत्तरों}} पर आधारित",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# ऑनलाइन भुगतान भुगतान प्रदाता के ज़रिए लौटाना होगा} other {# ऑनलाइन भुगतान भुगतान प्रदाता के ज़रिए लौटाने होंगे}}",
     "valid": true
   },
   {
@@ -26532,6 +26556,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# भुगतान लौटाया गया} other {# भुगतान लौटाए गए}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
     "valid": true
   },
@@ -26541,6 +26569,10 @@
   },
   {
     "text": "{count, plural, one {# वॉलेट खोला गया} other {# वॉलेट खोले गए}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# वॉलेट भुगतान पूरा लौटाया जाएगा} other {# वॉलेट भुगतान पूरे लौटाए जाएँगे}}",
     "valid": true
   },
   {
@@ -26592,6 +26624,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# ஆன்லைன் கட்டணத்தைக் கட்டண வழங்குநர் மூலம் திருப்ப வேண்டும்} other {# ஆன்லைன் கட்டணங்களைக் கட்டண வழங்குநர் மூலம் திருப்ப வேண்டும்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# இருக்கை} other {# இருக்கைகள்}}",
     "valid": true
   },
@@ -26617,6 +26653,10 @@
   },
   {
     "text": "{count, plural, one {# கடவுச்சீட்டு நகல்} other {# கடவுச்சீட்டு நகல்கள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# கட்டணம் திருப்பப்பட்டது} other {# கட்டணங்கள் திருப்பப்பட்டன}}",
     "valid": true
   },
   {
@@ -26685,6 +26725,10 @@
   },
   {
     "text": "{count, plural, one {# பணப்பை திறக்கப்பட்டது} other {# பணப்பைகள் திறக்கப்பட்டன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பணப்பைக் கட்டணம் முழுமையாகத் திருப்பப்படும்} other {# பணப்பைக் கட்டணங்கள் முழுமையாகத் திருப்பப்படும்}}",
     "valid": true
   },
   {
@@ -35173,6 +35217,10 @@
   },
   {
     "text": "केवल यात्रा की तारीखों पर उपलब्ध",
+    "valid": true
+  },
+  {
+    "text": "केवल रद्द की गई यात्रा का भुगतान लौटाया जा सकता है — रीफ़्रेश करके फिर से कोशिश करें",
     "valid": true
   },
   {
@@ -46856,6 +46904,10 @@
     "valid": true
   },
   {
+    "text": "लौटाएँ",
+    "valid": true
+  },
+  {
     "text": "लौटाएं",
     "valid": true
   },
@@ -47825,6 +47877,10 @@
   },
   {
     "text": "वॉलेट फ़्रीज़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट भुगतान लौटाएँ",
     "valid": true
   },
   {
@@ -64688,6 +64744,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "திருப்பப்பட்டது: {amount}",
     "valid": true
   },
@@ -64733,6 +64793,10 @@
   },
   {
     "text": "திருப்பியளிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "திருப்பு",
     "valid": true
   },
   {
@@ -67901,6 +67965,10 @@
   },
   {
     "text": "பணப்பைகள்",
+    "valid": true
+  },
+  {
+    "text": "பணப்பைக் கட்டணங்களைத் திருப்பு",
     "valid": true
   },
   {
@@ -72977,6 +73045,10 @@
   },
   {
     "text": "ரத்து செய்ததற்கான காரணம்: {reason}",
+    "valid": true
+  },
+  {
+    "text": "ரத்து செய்யப்பட்ட பயணத்திற்கு மட்டுமே பணம் திருப்ப முடியும் — புதுப்பித்து மீண்டும் முயலவும்",
     "valid": true
   },
   {
