@@ -5152,6 +5152,10 @@
     "valid": true
   },
   {
+    "text": "Choose at most 200 people at a time",
+    "valid": true
+  },
+  {
     "text": "Choose between 1 and 4 different active coaches",
     "valid": true
   },
@@ -9337,6 +9341,10 @@
   },
   {
     "text": "Everyone",
+    "valid": true
+  },
+  {
+    "text": "Everyone already has a wallet in this currency",
     "valid": true
   },
   {
@@ -15828,6 +15836,10 @@
     "valid": true
   },
   {
+    "text": "Open wallets",
+    "valid": true
+  },
+  {
     "text": "Open {opens} to {closes}",
     "valid": true
   },
@@ -16673,6 +16685,14 @@
   },
   {
     "text": "Pending review",
+    "valid": true
+  },
+  {
+    "text": "People",
+    "valid": true
+  },
+  {
+    "text": "People without a wallet",
     "valid": true
   },
   {
@@ -21089,6 +21109,10 @@
   },
   {
     "text": "Some file or outcome choices could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Someone chosen is not active any more — refresh and try again",
     "valid": true
   },
   {
@@ -25996,6 +26020,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# person already had one} other {# people already had one}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# photo} other {# photos}}",
     "valid": true
   },
@@ -26065,6 +26093,10 @@
   },
   {
     "text": "{count, plural, one {# waiting} other {# waiting}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# wallet opened} other {# wallets opened}}",
     "valid": true
   },
   {
@@ -26232,6 +26264,14 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# वॉलेट खोला गया} other {# वॉलेट खोले गए}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# व्यक्ति के पास पहले से था} other {# लोगों के पास पहले से था}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# शिक्षार्थी} other {# शिक्षार्थी}}",
     "valid": true
   },
@@ -26336,6 +26376,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# நபரிடம் ஏற்கனவே இருந்தது} other {# நபர்களிடம் ஏற்கனவே இருந்தது}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# நிராகரிக்கப்பட்டது} other {# நிராகரிக்கப்பட்டன}}",
     "valid": true
   },
@@ -26361,6 +26405,10 @@
   },
   {
     "text": "{count, plural, one {# படுக்கை} other {# படுக்கைகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பணப்பை திறக்கப்பட்டது} other {# பணப்பைகள் திறக்கப்பட்டன}}",
     "valid": true
   },
   {
@@ -32060,6 +32108,10 @@
     "valid": true
   },
   {
+    "text": "इस मुद्रा में सभी के पास पहले से वॉलेट है",
+    "valid": true
+  },
+  {
     "text": "इस मेनू में कोई सक्रिय आइटम नहीं है।",
     "valid": true
   },
@@ -32957,6 +33009,10 @@
   },
   {
     "text": "एक बार का पासकोड",
+    "valid": true
+  },
+  {
+    "text": "एक बार में अधिकतम 200 लोग चुनें",
     "valid": true
   },
   {
@@ -36649,6 +36705,10 @@
   },
   {
     "text": "चुना गया कार्यक्रम इस संस्था के लिए मान्य नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "चुना गया कोई व्यक्ति अब सक्रिय नहीं है — रीफ़्रेश करके फिर से कोशिश करें",
     "valid": true
   },
   {
@@ -43024,6 +43084,10 @@
     "valid": true
   },
   {
+    "text": "बिना वॉलेट वाले लोग",
+    "valid": true
+  },
+  {
     "text": "बिना समाप्ति",
     "valid": true
   },
@@ -46280,6 +46344,10 @@
     "valid": true
   },
   {
+    "text": "लोग",
+    "valid": true
+  },
+  {
     "text": "लोग: {people, number} · कुल मिनट: {minutes, number}",
     "valid": true
   },
@@ -47221,6 +47289,10 @@
   },
   {
     "text": "वॉलेट अनफ़्रीज़ किया गया",
+    "valid": true
+  },
+  {
+    "text": "वॉलेट खोलें",
     "valid": true
   },
   {
@@ -54328,6 +54400,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நாணயத்தில் அனைவருக்கும் ஏற்கனவே பணப்பை உள்ளது",
+    "valid": true
+  },
+  {
     "text": "இந்த நாளுக்குப் பதிவுகள் இல்லை.",
     "valid": true
   },
@@ -58381,6 +58457,10 @@
   },
   {
     "text": "ஒருவர் முடிவு செய்கிறார். டிக்கெட்டின் வகையும் முன்னுரிமையும் மட்டும் மாறும்; யாருக்கும் ஒதுக்கப்படாது, எதுவும் மூடப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "ஒரே நேரத்தில் அதிகபட்சம் 200 நபர்களைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -64348,6 +64428,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ந்தெடுத்த ஒருவர் இப்போது செயலில் இல்லை — புதுப்பித்து மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுத்த கல்வியாண்டு இந்த நிறுவனத்திற்குச் செல்லாது.",
     "valid": true
   },
@@ -65209,6 +65293,10 @@
   },
   {
     "text": "நபர்களை அழைக்கவும், பங்குகளை வழங்கவும், யார் உள்நுழைந்துள்ளனர் எனப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நபர்கள்",
     "valid": true
   },
   {
@@ -67024,6 +67112,10 @@
     "valid": true
   },
   {
+    "text": "பணப்பை இல்லாத நபர்கள்",
+    "valid": true
+  },
+  {
     "text": "பணப்பை உள்ள அனைவரிடமும் ஏற்கனவே செயலில் உள்ள அட்டை உள்ளது",
     "valid": true
   },
@@ -67041,6 +67133,14 @@
   },
   {
     "text": "பணப்பைகளை நிர்வகி",
+    "valid": true
+  },
+  {
+    "text": "பணப்பைகளைத் திற",
+    "valid": true
+  },
+  {
+    "text": "பணப்பைகளைத் திறத்தல்",
     "valid": true
   },
   {

@@ -140,6 +140,158 @@ describe("M56 writes (Campus card & wallet)", () => {
     expect(within(ownCard).queryByRole("button", { name: "Replace card" })).not.toBeInTheDocument();
   });
 
+  it("lets a wallet manager open one wallet and bulk-open two, filters existing holders, shows 422 message, hides from reader-only, and disables offline", async () => {
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const addedWallets: string[] = [];
+    const savedLearnersLen = mockDb.learners.length;
+    const savedPeopleLen = mockDb.people.length;
+    const savedProfilesLen = mockDb.roleProfiles.length;
+    const existingLearnerWallet = mockDb.wallets.find(
+      (w) => w.tenantId === TENANT.northbridge && w.holderKind === "learner",
+    )!;
+    const existingHolderName = learnerNameFor(existingLearnerWallet.id);
+    const currency = existingLearnerWallet.currency;
+
+    // Seed three active Northbridge learners without wallets so single + bulk + 422 can all run deterministically.
+    const makeLearner = (id: string, name: string) => {
+      const personId = `per-${id}`;
+      const rpId = `rp-${id}`;
+      mockDb.people.push({
+        ...mockDb.people.find((p) => p.tenantId === TENANT.northbridge)!,
+        id: personId,
+        legalName: name,
+        preferredName: name,
+      });
+      mockDb.roleProfiles.push({
+        ...mockDb.roleProfiles.find(
+          (r) => r.tenantId === TENANT.northbridge && r.kind === "learner" && r.status === "active",
+        )!,
+        id: rpId,
+        personId,
+        status: "active",
+      });
+      mockDb.learners.push({
+        ...mockDb.learners.find((l) => l.tenantId === TENANT.northbridge)!,
+        id: `lrn-${id}`,
+        personId,
+        roleProfileId: rpId,
+        learnerNumber: `TEST-${id.toUpperCase()}`,
+      });
+      return { rpId, name };
+    };
+
+    try {
+      // Reader-only role sees no Open wallets button.
+      const readerView = renderApp(route, {
+        as: persona(TENANT.northbridge, "learner"),
+        modules: MODULES,
+      });
+      await screen.findByRole("list", { name: "Wallets" }, T);
+      expect(screen.queryByRole("button", { name: "Open wallets" })).not.toBeInTheDocument();
+      readerView.unmount();
+
+      const l1 = makeLearner("wopen1", "Zara One");
+      const l2 = makeLearner("wopen2", "Yuri Two");
+      const l3 = makeLearner("wopen3", "Xena Three");
+      const l4 = makeLearner("wopen4", "Wade Four");
+
+      renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
+      const walletList = await screen.findByRole("list", { name: "Wallets" }, T);
+
+      // Offline disables Open wallets button.
+      const openBtn = await screen.findByRole("button", { name: "Open wallets" }, T);
+      setOnline(online, false);
+      expect(openBtn).toBeDisabled();
+      expect(screen.getByText("Needs a connection")).toBeVisible();
+      setOnline(online, true);
+
+      // Existing wallet holder is not listed in the dialog.
+      fireEvent.click(openBtn);
+      const dialog = await screen.findByRole("dialog", { name: "Open wallets" }, T);
+      expect(await within(dialog).findByLabelText(l1.name, {}, T)).toBeVisible();
+      expect(within(dialog).queryByLabelText(existingHolderName)).not.toBeInTheDocument();
+
+      // One learner ticked -> POST /wallets, notice "1 wallet opened", wallet listed.
+      fetchSpy.mockClear();
+      fireEvent.click(within(dialog).getByLabelText(l1.name));
+      fireEvent.click(within(dialog).getByRole("button", { name: "Open" }));
+      expect(await screen.findByText("1 wallet opened", {}, T)).toBeVisible();
+      await waitFor(() => expect(within(walletList).getByText(l1.name)).toBeVisible(), T);
+      const created1 = mockDb.wallets.find(
+        (w) => w.tenantId === TENANT.northbridge && w.holderRefId === l1.rpId,
+      );
+      if (created1) addedWallets.push(created1.id);
+      const singlePosts = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return url.endsWith("/wallets") && method === "POST";
+      });
+      expect(singlePosts).toHaveLength(1);
+
+      // Two learners ticked -> POST /wallets/bulk-open with both ids.
+      fetchSpy.mockClear();
+      fireEvent.click(screen.getByRole("button", { name: "Open wallets" }));
+      const bulkDialog = await screen.findByRole("dialog", { name: "Open wallets" }, T);
+      fireEvent.click(await within(bulkDialog).findByLabelText(l2.name, {}, T));
+      fireEvent.click(within(bulkDialog).getByLabelText(l3.name));
+      fireEvent.click(within(bulkDialog).getByRole("button", { name: "Open" }));
+      expect(await screen.findByText("2 wallets opened", {}, T)).toBeVisible();
+      await waitFor(() => {
+        expect(within(walletList).getByText(l2.name)).toBeVisible();
+        expect(within(walletList).getByText(l3.name)).toBeVisible();
+      }, T);
+      for (const rpId of [l2.rpId, l3.rpId]) {
+        const w = mockDb.wallets.find(
+          (row) => row.tenantId === TENANT.northbridge && row.holderRefId === rpId,
+        );
+        if (w) addedWallets.push(w.id);
+      }
+      const bulkPosts = fetchSpy.mock.calls.filter(([req, init]) => {
+        const url = req instanceof Request ? req.url : String(req);
+        const method = req instanceof Request ? req.method : init?.method;
+        return url.endsWith("/wallets/bulk-open") && method === "POST";
+      });
+      expect(bulkPosts).toHaveLength(1);
+      const bulkReq = bulkPosts[0]![0];
+      const bulkBody =
+        bulkReq instanceof Request
+          ? await bulkReq.clone().json()
+          : JSON.parse(String(bulkPosts[0]![1]?.body));
+      expect(bulkBody).toEqual({
+        holderKind: "learner",
+        currency,
+        holderRefIds: [l2.rpId, l3.rpId],
+      });
+
+      // Mock 422 (inactive profile) shows the invalid message.
+      const rp4 = mockDb.roleProfiles.find((r) => r.id === l4.rpId)!;
+      rp4.status = "inactive";
+      fireEvent.click(screen.getByRole("button", { name: "Open wallets" }));
+      const errDialog = await screen.findByRole("dialog", { name: "Open wallets" }, T);
+      fireEvent.click(await within(errDialog).findByLabelText(l4.name, {}, T));
+      fireEvent.click(within(errDialog).getByRole("button", { name: "Open" }));
+      expect(
+        await within(errDialog).findByText(
+          "Someone chosen is not active any more — refresh and try again",
+          {},
+          T,
+        ),
+      ).toBeVisible();
+    } finally {
+      for (const id of addedWallets) {
+        const idx = mockDb.wallets.findIndex((w) => w.id === id);
+        if (idx >= 0) mockDb.wallets.splice(idx, 1);
+      }
+      mockDb.learners.length = savedLearnersLen;
+      mockDb.roleProfiles.length = savedProfilesLen;
+      mockDb.people.length = savedPeopleLen;
+      fetchSpy.mockRestore();
+      online.mockRestore();
+      act(() => window.dispatchEvent(new Event("online")));
+    }
+  });
+
   it("lets an admin freeze/unfreeze, refund, reverse an entry, block a lost card, queue offline taps once, and disables L1 buttons offline", async () => {
     const admin = persona(TENANT.northbridge, "admin");
     const db = freshDb();
@@ -204,7 +356,7 @@ describe("M56 writes (Campus card & wallet)", () => {
       expect(screen.getByRole("button", { name: "Set spending limits" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Freeze wallet" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Add ledger entry" })).toBeDisabled();
-      expect(screen.getByText("Needs a connection")).toBeVisible();
+      expect(screen.getAllByText("Needs a connection").length).toBeGreaterThanOrEqual(1);
       setOnline(online, true);
 
       // Cards tab: report lost then block the lost card; no unblock control.

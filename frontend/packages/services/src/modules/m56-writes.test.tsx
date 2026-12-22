@@ -4,7 +4,9 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import {
+  useBulkOpenWallets,
   useIssueCampusCard,
+  useOpenWallet,
   useRecordAccessTap,
   useReplaceCampusCard,
   useTopUpWallet,
@@ -165,4 +167,65 @@ it("replaces a campus card with cardId in the path only and Idempotency-Key", as
   const body = send.mock.calls[0]?.[2] as Record<string, unknown>;
   expect(body).not.toHaveProperty("cardId");
   expect(Object.keys(body).sort()).toEqual(["cardNumberLast4", "expiresOn", "form"]);
+});
+
+it("opens a single wallet with POST /wallets, exact body, and Idempotency-Key", async () => {
+  const input = {
+    holderKind: "learner" as const,
+    holderRefId: "rp-1",
+    currency: "USD",
+    lowBalanceAlert: null,
+  };
+  send.mockResolvedValue({
+    id: "wal-new",
+    tenantId: scope.tenantId,
+    ...input,
+    balance: 0,
+    status: "active",
+    updatedAt: "2026-12-22T00:00:00.000Z",
+  });
+  const { result } = renderHook(useOpenWallet, { wrapper });
+  await act(async () => {
+    await result.current.mutateAsync(input);
+  });
+  expect(send).toHaveBeenCalledWith(
+    "POST",
+    "/wallets",
+    input,
+    expect.anything(),
+    expect.objectContaining({
+      headers: expect.objectContaining({ "Idempotency-Key": expect.any(String) }),
+    }),
+  );
+  const body = send.mock.calls[0]?.[2] as Record<string, unknown>;
+  expect(Object.keys(body).sort()).toEqual([
+    "currency",
+    "holderKind",
+    "holderRefId",
+    "lowBalanceAlert",
+  ]);
+});
+
+it("opens wallets in bulk with POST /wallets/bulk-open, exact body, and Idempotency-Key", async () => {
+  const input = {
+    holderKind: "learner" as const,
+    currency: "USD",
+    holderRefIds: ["rp-1", "rp-2"],
+  };
+  send.mockResolvedValue({ opened: [], skippedHolderRefIds: [] });
+  const { result } = renderHook(useBulkOpenWallets, { wrapper });
+  await act(async () => {
+    await result.current.mutateAsync(input);
+  });
+  expect(send).toHaveBeenCalledWith(
+    "POST",
+    "/wallets/bulk-open",
+    input,
+    expect.anything(),
+    expect.objectContaining({
+      headers: expect.objectContaining({ "Idempotency-Key": expect.any(String) }),
+    }),
+  );
+  const body = send.mock.calls[0]?.[2] as Record<string, unknown>;
+  expect(Object.keys(body).sort()).toEqual(["currency", "holderKind", "holderRefIds"]);
 });

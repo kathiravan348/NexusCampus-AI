@@ -26011,6 +26011,58 @@
     "message": "Card replaced",
     "description": "Success status notice after replacing a lost or blocked campus card in M56 (no card digits or name)."
   },
+  "m56.wallet.open.open": {
+    "message": "Open wallets",
+    "description": "Button label above the wallets list to open wallets for people without one"
+  },
+  "m56.wallet.open.title": {
+    "message": "Open wallets",
+    "description": "Heading of the dialog for opening one or more wallets"
+  },
+  "m56.wallet.open.kind": {
+    "message": "People",
+    "description": "Label for the holder kind selector (learners or staff) in the open wallets dialog"
+  },
+  "m56.wallet.open.kindLearner": {
+    "message": "Learners",
+    "description": "Option label for learner holders in the open wallets dialog"
+  },
+  "m56.wallet.open.kindStaff": {
+    "message": "Staff",
+    "description": "Option label for staff holders in the open wallets dialog"
+  },
+  "m56.wallet.open.currency": {
+    "message": "Currency",
+    "description": "Label for the currency selector or input in the open wallets dialog"
+  },
+  "m56.wallet.open.people": {
+    "message": "People without a wallet",
+    "description": "Legend/label for the checklist of people who do not yet have a wallet in the selected currency"
+  },
+  "m56.wallet.open.submit": {
+    "message": "Open",
+    "description": "Submit button label in the open wallets dialog"
+  },
+  "m56.wallet.open.nobody": {
+    "message": "Everyone already has a wallet in this currency",
+    "description": "Empty state shown in the open wallets dialog when no eligible person lacks a wallet in the chosen currency"
+  },
+  "m56.wallet.open.tooMany": {
+    "message": "Choose at most 200 people at a time",
+    "description": "Validation error shown when more than 200 people are ticked in the open wallets dialog"
+  },
+  "m56.wallet.open.invalid": {
+    "message": "Someone chosen is not active any more — refresh and try again",
+    "description": "Error shown when opening wallets returns 422 because a selected holder is not an active profile"
+  },
+  "m56.wallet.opened": {
+    "message": "{count, plural, one {# wallet opened} other {# wallets opened}}",
+    "description": "Success notice after opening one or more wallets; {count} is the number opened"
+  },
+  "m56.wallet.open.skipped": {
+    "message": "{count, plural, one {# person already had one} other {# people already had one}}",
+    "description": "Notice suffix after bulk-opening wallets when some chosen people already had a wallet; {count} is skipped count"
+  },
   "m60.permission.visitorRead": {
     "message": "View visitors",
     "description": "Permission description: View visitor passes and expected visits."

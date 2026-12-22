@@ -3,6 +3,7 @@ import {
   CampusCardSchema,
   SpendingLimitSchema,
   TopUpSchema,
+  WalletBulkOpenResultSchema,
   WalletEntrySchema,
   WalletSchema,
   type AccessTapInput,
@@ -11,6 +12,8 @@ import {
   type CampusCardReplaceInput,
   type TopUpInput,
   type SpendingLimitInput,
+  type WalletBulkOpenInput,
+  type WalletOpenInput,
   type WalletStatusInput,
   type WalletEntryInput,
 } from "@nexus/contracts";
@@ -50,6 +53,24 @@ function useOnlineWrite<T, R>(
 }
 
 const walletPath = (id: string) => `/wallets/${encodeURIComponent(id)}`;
+
+export function useOpenWallet() {
+  return useOnlineWrite(
+    "POST",
+    (input: WalletOpenInput) => ({ path: "/wallets", body: input }),
+    WalletSchema,
+    wallets,
+  );
+}
+
+export function useBulkOpenWallets() {
+  return useOnlineWrite(
+    "POST",
+    (input: WalletBulkOpenInput) => ({ path: "/wallets/bulk-open", body: input }),
+    WalletBulkOpenResultSchema,
+    wallets,
+  );
+}
 
 export function useTopUpWallet() {
   return useOnlineWrite(
