@@ -924,6 +924,12 @@ export const queryKeys = {
     pages: (s: KeyScope, filters: unknown) => scoped(s, "m78", "pages", filters),
     drafts: (s: KeyScope, filters: unknown) => scoped(s, "m78", "drafts", filters),
   },
+  m79: {
+    nodes: (s: KeyScope, filters: unknown) => scoped(s, "m79", "nodes", filters),
+    health: (s: KeyScope, filters: unknown) => scoped(s, "m79", "health", filters),
+    enrolments: (s: KeyScope, filters: unknown) => scoped(s, "m79", "enrolments", filters),
+    conflicts: (s: KeyScope, filters: unknown) => scoped(s, "m79", "conflicts", filters),
+  },
   m82: {
     status: (): QueryKey => ["public", "m82", "status"],
     incidents: (filters: unknown): QueryKey => ["public", "m82", "incidents", filters],
