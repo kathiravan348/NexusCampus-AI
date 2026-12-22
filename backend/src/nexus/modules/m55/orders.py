@@ -13,6 +13,7 @@ from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m55 import service
 from nexus.modules.m55.models import ShopOrder, ShopOrderLine, ShopProduct, ShopVariant
 from nexus.modules.m55.schemas import OrderIn, OrderOut
+from nexus.modules.m55.stock import move_stock
 from nexus.modules.m56.ledger import check_limit, post_entry
 from nexus.modules.m56.models import Wallet, WalletEntry
 from nexus.modules.m56.writes import Writer
@@ -135,6 +136,9 @@ async def update(writer: Writer, row: ShopOrder, status: str) -> OrderOut:
             raise conflict()
     elif row.status != "ready":
         raise conflict()
+    if status == "collected":
+        lines = await auth.ctx.db.scalars(select(ShopOrderLine).where(ShopOrderLine.order_id == row.id))
+        await move_stock(writer, lines, "issue", row.id, now)
     row.status = status
     row.collected_at = now if status == "collected" else None
     row.updated_at = now

@@ -7,6 +7,7 @@ import {
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { orderResponseSchema, scopedOrders } from "./m55";
+import { prepareShopStock } from "./m55-stock";
 import { checkSpendingLimit } from "./m56-limits";
 import { invalidWalletInput, walletInput as input } from "./m56-writes";
 import { found } from "./route";
@@ -231,12 +232,20 @@ export const m55TillWriteHandlers = [
         recordedByStaffProfileId: ctx.staffId,
         walletEntryId: posting?.entry.id ?? null,
       });
+      const stock = prepareShopStock(
+        ctx,
+        sale.lines,
+        sale.kind === "sale" ? "issue" : "receipt",
+        id,
+        sale.at,
+      );
       return {
         row,
         status: 201,
         targetType: "shopSale",
         fields: Object.keys(row),
         apply: () => {
+          stock.apply();
           posting?.apply();
           mockDb.shopSales.push(row);
         },

@@ -13,6 +13,7 @@ from nexus.modules.m47.service import conflict
 from nexus.modules.m55 import service
 from nexus.modules.m55.models import ShopSale, ShopSaleLine, ShopVariant
 from nexus.modules.m55.schemas import SaleIn, SaleOut
+from nexus.modules.m55.stock import move_stock
 from nexus.modules.m56.ledger import check_limit, post_entry
 from nexus.modules.m56.models import Wallet, WalletEntry
 from nexus.modules.m56.writes import Writer
@@ -109,6 +110,7 @@ async def sell(writer: Writer, data: SaleIn) -> tuple[ShopSale, bool]:
                 ]
             )
             await db.flush()
+            await move_stock(writer, data.lines, "issue" if data.kind == "sale" else "receipt", row.id, data.at)
     except IntegrityError as exc:
         if _constraint_name(exc) in ("uq_shop_sales_client_id", "uq_wallet_entries_tenant_client_id"):
             existing = await saved()
