@@ -32,11 +32,13 @@
 | NEX-668 | Fixtures (M75): API clients, webhooks, connections, sync jobs, mappings — split from "Stage 7 fixtures (part 2)" (D232) — **SP** | B | done | Codex | 746 |
 | NEX-747 | Fixtures (M76): extensions, versions, approvals, installs, themes, language packs, reviews — split (D232) | B | done | Codex | 668 |
 | NEX-748 | Fixtures (M78): sites, pages, blocks, landing pages, SEO, page drafts — split (D232) — **SP** | B | planned | → Codex | 747 |
-| NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | draft | — | 748 |
-| NEX-669 | Stage 7 fixtures (part 3): M79, M80, M81 | B | draft | — | 749 |
+| NEX-749 | Fixtures (M77): app profiles, builds, store listings, release tracks — split (D232) | B | planned | → Codex | 748 |
+| NEX-669 | Fixtures (M79): Edge nodes, enrolments, health, sync conflicts — split from "Stage 7 fixtures (part 3)" (D236) — **SP** | B | planned | → Codex | 749 |
+| NEX-752 | Fixtures (M80): devices, identities, readings, access events, meters, suggestions — split (D236) — **SP** | B | planned | → Codex | 669 |
+| NEX-753 | Fixtures (M81): resource records, factors, carbon reports, report drafts — split (D236) — **SP** | B | planned | → Codex | 752 |
 | NEX-670 | MSW handlers + services (part 1): M73, M74, M82 | B | draft | — | 667, 745, 746 |
 | NEX-671 | MSW handlers + services (part 2): M75, M76, M78, M77 | B | draft | — | 668, 747–749, 670 |
-| NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 669, 671 |
+| NEX-672 | MSW handlers + services (part 3): M79, M80, M81 | B | draft | — | 753, 671 |
 | NEX-673 | Screens (M73): group & franchise console | C | draft | — | 670 |
 | NEX-674 | Screens (M74): report builder, runs, schedules, dashboards | C | draft | — | 670 |
 | NEX-675 | Screens (M82): trust centre (public status and admin residency report) | C | draft | — | 670 |
@@ -108,18 +110,19 @@
 | NEX-744 | Build (M55/M57): M57 stock movements from till sales, returns and order collection — split from NEX-743 (D230) — **SP** | D | planned | → Codex | 743 (migration) |
 | NEX-722 | Screens (M55): limit refusal messages, stock after sale | C | done | Gemini | 721 |
 | NEX-723 | Build (M54): pre-order collection at the till, spending limits through the shared check (NEX-721) — split: refunds and voids are NEX-751 (D234) — **SP** | D | planned | → Codex | 721 |
-| NEX-751 | Build (M54): sale refunds and voids as reversing ledger entries (append-only) — migration — split from NEX-723 (D234) — **SP** | D | draft | — | 723 (migration) |
-| NEX-724 | Screens (M54): collect pre-order, refund / void | C | draft | — | 723, 751 |
-| NEX-725 | Build (M66): cancellation refunds to the wallet as reversing ledger entries, audited — **SP** | D | draft | — | 751 |
+| NEX-751 | Build (M54): sale refunds and voids as append-only entries — migration `0128` — split from NEX-723 (D234) — **SP** | D | planned | → Codex | 723 (migration) |
+| NEX-724 | Screens (M54): collect a pre-order at the till, limit messages — split: refund / void is NEX-754 (D236) | C | planned | → Gemini | 723, 727 (message files) |
+| NEX-754 | Screens (M54): refund items of a sale or void it — split from NEX-724 (D236) | C | planned | → Gemini | 751, 724 |
+| NEX-725 | Build (M66): refund wallet payments of a cancelled trip as append-only entries, audited — migration `0129` — **SP** | D | planned | → Codex | 751 (migration) |
 | NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
 | NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | planned | → Gemini | 726 |
-| NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | draft | — | 725, 727 |
+| NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | planned | → Gemini | 725, 727, 754 (message files) |
 | NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
 | NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |
 | NEX-731 | Screens (M60): photo capture / upload and badge print | C | draft | — | 730 |
-| NEX-732 | Build (M67): enforce drive eligibility on apply (server-side refusal, reason codes) + screen message | D | draft | — | — |
-| NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | draft | — | — |
+| NEX-732 | Build (M67): enforce drive eligibility on apply (server-side refusal, reason codes) + screen message — waits for the Owner: no learner grade point, backlog or graduation year data (D236) | D | draft | — | — |
+| NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | planned | → Codex | 727 (message files) |
 | NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |
 | NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | done | Gemini | — |
 | NEX-736 | E2E: run time and load waits (D213 item 11), the two 10 s heading waits | D | draft | — | — |
