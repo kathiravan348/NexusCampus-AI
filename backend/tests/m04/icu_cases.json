@@ -756,6 +756,10 @@
     "valid": true
   },
   {
+    "text": "A webhook tells another system when something happens here. Only the host is shown, because the full address can hold a key.",
+    "valid": true
+  },
+  {
     "text": "AI",
     "valid": true
   },
@@ -845,6 +849,10 @@
   },
   {
     "text": "AI helpers",
+    "valid": true
+  },
+  {
+    "text": "AI is not sure",
     "valid": true
   },
   {
@@ -960,11 +968,19 @@
     "valid": true
   },
   {
+    "text": "AI का सुझाव",
+    "valid": true
+  },
+  {
     "text": "AI की सहायता से तैयार किया गया। इसे प्रकाशित करने से पहले किसी व्यक्ति द्वारा समीक्षा आवश्यक है।",
     "valid": true
   },
   {
     "text": "AI के लिए अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "AI केवल फ़ील्ड के नाम मिलाता है और रिकॉर्ड कभी नहीं देखता। सुझाव अपने आप कुछ नहीं बदलता।",
     "valid": true
   },
   {
@@ -1033,6 +1049,10 @@
   },
   {
     "text": "AI द्वारा लिखा पाठ",
+    "valid": true
+  },
+  {
+    "text": "AI निश्चित नहीं है",
     "valid": true
   },
   {
@@ -1256,6 +1276,10 @@
     "valid": true
   },
   {
+    "text": "AI உறுதியாக இல்லை",
+    "valid": true
+  },
+  {
     "text": "AI ஐ இயக்கவும் அணைக்கவும், Assist எதைப் பயன்படுத்தலாம் என்பதை நிர்வகிக்கவும்.",
     "valid": true
   },
@@ -1396,6 +1420,10 @@
     "valid": true
   },
   {
+    "text": "AI புலப் பெயர்களை மட்டுமே ஒப்பிடுகிறது; பதிவுகளைப் பார்ப்பதில்லை. பரிந்துரை தானாக எதையும் மாற்றாது.",
+    "valid": true
+  },
+  {
     "text": "AI மதிப்பீடு",
     "valid": true
   },
@@ -1476,11 +1504,31 @@
     "valid": true
   },
   {
+    "text": "API clients",
+    "valid": true
+  },
+  {
+    "text": "API क्लाइंट",
+    "valid": true
+  },
+  {
     "text": "API क्लाइंट प्रबंधित करें",
     "valid": true
   },
   {
     "text": "API கிளையண்டுகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "API கிளையண்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "API கிளையண்டுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "API வழியாகத் தரவைப் படிக்க அல்லது மாற்றக்கூடிய நிரல்கள். பட்டியலில் உள்ளதை மட்டுமே ஒவ்வொன்றும் செய்யலாம்.",
     "valid": true
   },
   {
@@ -5400,6 +5448,10 @@
     "valid": true
   },
   {
+    "text": "Class lists (OneRoster)",
+    "valid": true
+  },
+  {
     "text": "Class next year",
     "valid": true
   },
@@ -5409,6 +5461,10 @@
   },
   {
     "text": "Class sessions",
+    "valid": true
+  },
+  {
+    "text": "Classes",
     "valid": true
   },
   {
@@ -5437,6 +5493,10 @@
   },
   {
     "text": "Client ID",
+    "valid": true
+  },
+  {
+    "text": "Client ID:",
     "valid": true
   },
   {
@@ -6053,6 +6113,22 @@
   },
   {
     "text": "Connect to see this",
+    "valid": true
+  },
+  {
+    "text": "Connected",
+    "valid": true
+  },
+  {
+    "text": "Connected services, API clients and webhooks",
+    "valid": true
+  },
+  {
+    "text": "Connected since {time}",
+    "valid": true
+  },
+  {
+    "text": "Connections",
     "valid": true
   },
   {
@@ -7421,6 +7497,10 @@
   },
   {
     "text": "Discarded",
+    "valid": true
+  },
+  {
+    "text": "Disconnected",
     "valid": true
   },
   {
@@ -9796,6 +9876,10 @@
     "valid": true
   },
   {
+    "text": "Failed, will retry",
+    "valid": true
+  },
+  {
     "text": "Fairness rules",
     "valid": true
   },
@@ -10404,6 +10488,10 @@
     "valid": true
   },
   {
+    "text": "Gave up",
+    "valid": true
+  },
+  {
     "text": "Gender",
     "valid": true
   },
@@ -10528,6 +10616,10 @@
     "valid": true
   },
   {
+    "text": "Google Workspace",
+    "valid": true
+  },
+  {
     "text": "Governance & policies",
     "valid": true
   },
@@ -10548,6 +10640,10 @@
     "valid": true
   },
   {
+    "text": "Government portal",
+    "valid": true
+  },
+  {
     "text": "Grace period",
     "valid": true
   },
@@ -10565,6 +10661,10 @@
   },
   {
     "text": "Graded",
+    "valid": true
+  },
+  {
+    "text": "Grades",
     "valid": true
   },
   {
@@ -11472,6 +11572,10 @@
     "valid": true
   },
   {
+    "text": "Integrations",
+    "valid": true
+  },
+  {
     "text": "Interactive lessons, media, packages, accessibility checks and publishing.",
     "valid": true
   },
@@ -12092,7 +12196,15 @@
     "valid": true
   },
   {
+    "text": "Latest deliveries",
+    "valid": true
+  },
+  {
     "text": "Latest house points",
+    "valid": true
+  },
+  {
+    "text": "Latest syncs",
     "valid": true
   },
   {
@@ -12225,6 +12337,10 @@
   },
   {
     "text": "Learning reflection",
+    "valid": true
+  },
+  {
+    "text": "Learning tool (LTI)",
     "valid": true
   },
   {
@@ -13280,6 +13396,10 @@
     "valid": true
   },
   {
+    "text": "Matched fields",
+    "valid": true
+  },
+  {
     "text": "Max {max}",
     "valid": true
   },
@@ -13569,6 +13689,10 @@
   },
   {
     "text": "Micro-credential",
+    "valid": true
+  },
+  {
+    "text": "Microsoft 365",
     "valid": true
   },
   {
@@ -14108,6 +14232,10 @@
     "valid": true
   },
   {
+    "text": "Next try {time}",
+    "valid": true
+  },
+  {
     "text": "Next: {time}",
     "valid": true
   },
@@ -14245,6 +14373,10 @@
   },
   {
     "text": "No AI suggestions for this ticket.",
+    "valid": true
+  },
+  {
+    "text": "No API clients.",
     "valid": true
   },
   {
@@ -15356,6 +15488,10 @@
     "valid": true
   },
   {
+    "text": "No services are connected.",
+    "valid": true
+  },
+  {
     "text": "No session packs for this course.",
     "valid": true
   },
@@ -15457,6 +15593,10 @@
   },
   {
     "text": "No subscriptions yet.",
+    "valid": true
+  },
+  {
+    "text": "No suggestions.",
     "valid": true
   },
   {
@@ -15588,6 +15728,10 @@
     "valid": true
   },
   {
+    "text": "No webhooks.",
+    "valid": true
+  },
+  {
     "text": "No year level",
     "valid": true
   },
@@ -15677,6 +15821,10 @@
   },
   {
     "text": "Not entered",
+    "valid": true
+  },
+  {
+    "text": "Not finished",
     "valid": true
   },
   {
@@ -17792,6 +17940,10 @@
     "valid": true
   },
   {
+    "text": "Problem",
+    "valid": true
+  },
+  {
     "text": "Problem reported.",
     "valid": true
   },
@@ -17897,6 +18049,10 @@
   },
   {
     "text": "Programs and class groups for this institution will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Programs that may read or change data through the API. Each can do only what is listed.",
     "valid": true
   },
   {
@@ -20024,6 +20180,10 @@
     "valid": true
   },
   {
+    "text": "Revoked {time}",
+    "valid": true
+  },
+  {
     "text": "Revoking this offer marks it as withdrawn by the institution. This cannot be undone.",
     "valid": true
   },
@@ -20896,6 +21056,10 @@
     "valid": true
   },
   {
+    "text": "Secret ends in {last4}, changed {time}",
+    "valid": true
+  },
+  {
     "text": "Secretary",
     "valid": true
   },
@@ -21005,6 +21169,10 @@
   },
   {
     "text": "See what this device still has to send, sync it, and manage the institution's devices and conflicts.",
+    "valid": true
+  },
+  {
+    "text": "See which outside services are connected and whether data moves as it should.",
     "valid": true
   },
   {
@@ -21281,6 +21449,10 @@
   },
   {
     "text": "Sending…",
+    "valid": true
+  },
+  {
+    "text": "Sends:",
     "valid": true
   },
   {
@@ -21628,6 +21800,10 @@
     "valid": true
   },
   {
+    "text": "Showing {shown} of {total}.",
+    "valid": true
+  },
+  {
     "text": "Showing {start, number}–{end, number} of {total, number}",
     "valid": true
   },
@@ -21705,6 +21881,10 @@
   },
   {
     "text": "Signed off {date}",
+    "valid": true
+  },
+  {
+    "text": "Signed with a secret that ends in {last4}. Tries: up to {attempts}.",
     "valid": true
   },
   {
@@ -21813,6 +21993,10 @@
   },
   {
     "text": "Something went wrong",
+    "valid": true
+  },
+  {
+    "text": "Something went wrong with this service.",
     "valid": true
   },
   {
@@ -22492,11 +22676,19 @@
     "valid": true
   },
   {
+    "text": "Suggested by AI",
+    "valid": true
+  },
+  {
     "text": "Suggested category: {category}",
     "valid": true
   },
   {
     "text": "Suggested documents",
+    "valid": true
+  },
+  {
+    "text": "Suggested matches",
     "valid": true
   },
   {
@@ -23092,6 +23284,10 @@
     "valid": true
   },
   {
+    "text": "The AI compares field names only and never sees records. A suggestion changes nothing by itself.",
+    "valid": true
+  },
+  {
     "text": "The assigned rooms do not have enough seats.",
     "valid": true
   },
@@ -23161,6 +23357,10 @@
   },
   {
     "text": "The expiry date must be after today",
+    "valid": true
+  },
+  {
+    "text": "The fields do not match. Check the matched fields.",
     "valid": true
   },
   {
@@ -23260,6 +23460,10 @@
     "valid": true
   },
   {
+    "text": "The receiver answered with code {code}.",
+    "valid": true
+  },
+  {
     "text": "The record could not be saved. Try again.",
     "valid": true
   },
@@ -23325,6 +23529,10 @@
   },
   {
     "text": "The service is not working.",
+    "valid": true
+  },
+  {
+    "text": "The sign-in to this service has expired.",
     "valid": true
   },
   {
@@ -24232,6 +24440,10 @@
     "valid": true
   },
   {
+    "text": "Try {attempt}, {time}",
+    "valid": true
+  },
+  {
     "text": "Tuesday",
     "valid": true
   },
@@ -24241,6 +24453,10 @@
   },
   {
     "text": "Turn {module} on",
+    "valid": true
+  },
+  {
+    "text": "Turned off",
     "valid": true
   },
   {
@@ -24453,6 +24669,10 @@
   },
   {
     "text": "Up to {count} members",
+    "valid": true
+  },
+  {
+    "text": "Up to {limit} requests a minute",
     "valid": true
   },
   {
@@ -25532,6 +25752,10 @@
     "valid": true
   },
   {
+    "text": "Waiting for a decision",
+    "valid": true
+  },
+  {
     "text": "Waiting for a person's review",
     "valid": true
   },
@@ -25652,6 +25876,10 @@
     "valid": true
   },
   {
+    "text": "Webhooks",
+    "valid": true
+  },
+  {
     "text": "Website",
     "valid": true
   },
@@ -25757,6 +25985,10 @@
   },
   {
     "text": "What is wrong?",
+    "valid": true
+  },
+  {
+    "text": "What it may do:",
     "valid": true
   },
   {
@@ -27600,6 +27832,18 @@
     "valid": true
   },
   {
+    "text": "{created} added, {updated} changed, {skipped} skipped, {failed} failed",
+    "valid": true
+  },
+  {
+    "text": "{created} जोड़े, {updated} बदले, {skipped} छोड़े, {failed} विफल",
+    "valid": true
+  },
+  {
+    "text": "{created} சேர்ந்தன, {updated} மாறின, {skipped} தவிர்க்கப்பட்டன, {failed} தோல்வி",
+    "valid": true
+  },
+  {
     "text": "{credential} என்பதைத் திரும்பப் பெறவா? பொதுச் சரிபார்ப்பில் இது திரும்பப் பெறப்பட்டதாகக் காட்டும். இதை மாற்ற முடியாது.",
     "valid": true
   },
@@ -28052,6 +28296,30 @@
     "valid": true
   },
   {
+    "text": "{entity}: brought in",
+    "valid": true
+  },
+  {
+    "text": "{entity}: sent out",
+    "valid": true
+  },
+  {
+    "text": "{entity}: अंदर लाया गया",
+    "valid": true
+  },
+  {
+    "text": "{entity}: बाहर भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "{entity}: உள்ளே கொண்டுவரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{entity}: வெளியே அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "{event} · {channel}",
     "valid": true
   },
@@ -28484,6 +28752,10 @@
     "valid": true
   },
   {
+    "text": "{last4} पर खत्म होने वाले सीक्रेट से हस्ताक्षरित। प्रयास: {attempts} तक।",
+    "valid": true
+  },
+  {
     "text": "{last4} पर समाप्त कार्ड (विद्यार्थी)",
     "valid": true
   },
@@ -28513,6 +28785,10 @@
   },
   {
     "text": "{last4} என முடியும் அட்டை",
+    "valid": true
+  },
+  {
+    "text": "{last4} என முடியும் ரகசியக் குறியீட்டால் கையொப்பமிடப்பட்டது. முயற்சிகள்: {attempts} வரை.",
     "valid": true
   },
   {
@@ -29372,6 +29648,14 @@
     "valid": true
   },
   {
+    "text": "{time} को रद्द किया गया",
+    "valid": true
+  },
+  {
+    "text": "{time} को शुरू",
+    "valid": true
+  },
+  {
     "text": "{time} को शुरू हुआ",
     "valid": true
   },
@@ -29397,6 +29681,10 @@
   },
   {
     "text": "{time} पर प्रस्थान दर्ज हुआ",
+    "valid": true
+  },
+  {
+    "text": "{time} से जुड़ा",
     "valid": true
   },
   {
@@ -29437,6 +29725,10 @@
   },
   {
     "text": "{time} மணிக்கு வெளியேற்றம் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} முதல் இணைந்துள்ளது",
     "valid": true
   },
   {
@@ -29520,11 +29812,19 @@
     "valid": true
   },
   {
+    "text": "{total} में से {shown} दिखाए गए।",
+    "valid": true
+  },
+  {
     "text": "{total} में से पहले {shown} दिखाए जा रहे हैं।",
     "valid": true
   },
   {
     "text": "{total} இல் {done} முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "{total} இல் {shown} காட்டப்படுகின்றன.",
     "valid": true
   },
   {
@@ -29880,6 +30180,10 @@
     "valid": true
   },
   {
+    "text": "अगला प्रयास {time}",
+    "valid": true
+  },
+  {
     "text": "अगला: {time}",
     "valid": true
   },
@@ -30173,6 +30477,10 @@
   },
   {
     "text": "अधिगम योजना",
+    "valid": true
+  },
+  {
+    "text": "अधूरा",
     "valid": true
   },
   {
@@ -33644,7 +33952,15 @@
     "valid": true
   },
   {
+    "text": "इस सेवा का साइन-इन समाप्त हो गया है।",
+    "valid": true
+  },
+  {
     "text": "इस सेवा केंद्र का रिकॉर्ड बदल गया है। फिर से लोड करके कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "इस सेवा में कुछ गड़बड़ हुई।",
     "valid": true
   },
   {
@@ -34480,6 +34796,10 @@
     "valid": true
   },
   {
+    "text": "एकीकरण",
+    "valid": true
+  },
+  {
     "text": "एकीकरण देखें",
     "valid": true
   },
@@ -35080,7 +35400,15 @@
     "valid": true
   },
   {
+    "text": "कक्षा सूचियाँ (OneRoster)",
+    "valid": true
+  },
+  {
     "text": "कक्षा स्तर",
+    "valid": true
+  },
+  {
+    "text": "कक्षाएँ",
     "valid": true
   },
   {
@@ -35113,6 +35441,10 @@
   },
   {
     "text": "कतार में है — ऑनलाइन होने पर भेजा जाएगा",
+    "valid": true
+  },
+  {
+    "text": "कनेक्शन",
     "valid": true
   },
   {
@@ -36368,6 +36700,10 @@
     "valid": true
   },
   {
+    "text": "कोई API क्लाइंट नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई CV अपलोड नहीं",
     "valid": true
   },
@@ -36752,6 +37088,10 @@
     "valid": true
   },
   {
+    "text": "कोई वेबहुक नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई वेरिएंट उपलब्ध नहीं है।",
     "valid": true
   },
@@ -36852,7 +37192,15 @@
     "valid": true
   },
   {
+    "text": "कोई सुझाव नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई सेवा चुनें",
+    "valid": true
+  },
+  {
+    "text": "कोई सेवा जुड़ी नहीं है।",
     "valid": true
   },
   {
@@ -37281,6 +37629,10 @@
   },
   {
     "text": "क्लाइंट ID",
+    "valid": true
+  },
+  {
+    "text": "क्लाइंट ID:",
     "valid": true
   },
   {
@@ -38780,6 +39132,14 @@
     "valid": true
   },
   {
+    "text": "जुड़ा हुआ",
+    "valid": true
+  },
+  {
+    "text": "जुड़ी सेवाएँ, API क्लाइंट और वेबहुक",
+    "valid": true
+  },
+  {
     "text": "जुर्माने",
     "valid": true
   },
@@ -39357,6 +39717,10 @@
   },
   {
     "text": "डिवाइस मिटाएँ और टकराव सुलझाएँ",
+    "valid": true
+  },
+  {
+    "text": "डिस्कनेक्ट",
     "valid": true
   },
   {
@@ -40188,6 +40552,10 @@
     "valid": true
   },
   {
+    "text": "देखें कि कौन सी बाहरी सेवाएँ जुड़ी हैं और डेटा सही चल रहा है या नहीं।",
+    "valid": true
+  },
+  {
     "text": "देखें कि स्टोर क्या बेचता है, उसके कूपन, ऑर्डर और सदस्यताएँ। भुगतान प्रदाता के पेज पर होता है; कार्ड विवरण कभी NexusCampus तक नहीं पहुँचते।",
     "valid": true
   },
@@ -40841,6 +41209,10 @@
   },
   {
     "text": "निर्णय की पुष्टि करें",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की प्रतीक्षा",
     "valid": true
   },
   {
@@ -42932,6 +43304,10 @@
     "valid": true
   },
   {
+    "text": "प्रति मिनट {limit} अनुरोध तक",
+    "valid": true
+  },
+  {
     "text": "प्रति वर्ष सीटें",
     "valid": true
   },
@@ -43328,7 +43704,15 @@
     "valid": true
   },
   {
+    "text": "प्रयास {attempt}, {time}",
+    "valid": true
+  },
+  {
     "text": "प्रयास {number}",
+    "valid": true
+  },
+  {
+    "text": "प्रयास बंद",
     "valid": true
   },
   {
@@ -43776,6 +44160,10 @@
     "valid": true
   },
   {
+    "text": "प्राप्तकर्ता ने कोड {code} से उत्तर दिया।",
+    "valid": true
+  },
+  {
     "text": "प्राप्ति",
     "valid": true
   },
@@ -44197,6 +44585,10 @@
   },
   {
     "text": "फ़ील्ड जांचें और फिर से प्रयास करें",
+    "valid": true
+  },
+  {
+    "text": "फ़ील्ड मेल नहीं खाते। मिलाए गए फ़ील्ड जाँचें।",
     "valid": true
   },
   {
@@ -45392,6 +45784,10 @@
     "valid": true
   },
   {
+    "text": "भेजता है:",
+    "valid": true
+  },
+  {
     "text": "भेजने की प्रतीक्षा",
     "valid": true
   },
@@ -46104,6 +46500,10 @@
     "valid": true
   },
   {
+    "text": "मिलाए गए फ़ील्ड",
+    "valid": true
+  },
+  {
     "text": "मिलान पंक्तियाँ",
     "valid": true
   },
@@ -46709,6 +47109,10 @@
   },
   {
     "text": "यह कूपन चालू नहीं हो सकता: इसकी अवधि समाप्त हो गई है या कोई उपयोग शेष नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह क्या कर सकता है:",
     "valid": true
   },
   {
@@ -48644,6 +49048,10 @@
     "valid": true
   },
   {
+    "text": "विफल, फिर प्रयास होगा",
+    "valid": true
+  },
+  {
     "text": "विभाग",
     "valid": true
   },
@@ -48860,6 +49268,10 @@
     "valid": true
   },
   {
+    "text": "वे प्रोग्राम जो API से डेटा पढ़ या बदल सकते हैं। हर एक केवल सूची में दिया काम कर सकता है।",
+    "valid": true
+  },
+  {
     "text": "वेतन",
     "valid": true
   },
@@ -48996,7 +49408,15 @@
     "valid": true
   },
   {
+    "text": "वेबहुक",
+    "valid": true
+  },
+  {
     "text": "वेबहुक प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वेबहुक यहाँ कुछ होने पर दूसरे सिस्टम को बताता है। केवल होस्ट दिखता है, क्योंकि पूरे पते में कुंजी हो सकती है।",
     "valid": true
   },
   {
@@ -49445,6 +49865,10 @@
   },
   {
     "text": "शिक्षण",
+    "valid": true
+  },
+  {
+    "text": "शिक्षण टूल (LTI)",
     "valid": true
   },
   {
@@ -51180,6 +51604,10 @@
     "valid": true
   },
   {
+    "text": "समस्या",
+    "valid": true
+  },
+  {
     "text": "समस्या की पुष्टि करें",
     "valid": true
   },
@@ -51581,6 +52009,10 @@
   },
   {
     "text": "सरकार",
+    "valid": true
+  },
+  {
+    "text": "सरकारी पोर्टल",
     "valid": true
   },
   {
@@ -52180,6 +52612,10 @@
     "valid": true
   },
   {
+    "text": "सीक्रेट के अंतिम अक्षर {last4}, बदला गया {time}",
+    "valid": true
+  },
+  {
     "text": "सीख",
     "valid": true
   },
@@ -52273,6 +52709,10 @@
   },
   {
     "text": "सुझाए गए दस्तावेज़",
+    "valid": true
+  },
+  {
+    "text": "सुझाए गए मिलान",
     "valid": true
   },
   {
@@ -53648,6 +54088,14 @@
     "valid": true
   },
   {
+    "text": "हाल की डिलीवरी",
+    "valid": true
+  },
+  {
+    "text": "हाल के सिंक",
+    "valid": true
+  },
+  {
     "text": "हिजरी (उम्म अल-क़ुरा)",
     "valid": true
   },
@@ -53849,6 +54297,10 @@
   },
   {
     "text": "அடுத்த மாதத் தொடக்கத்தில் வரவுகள் புதுப்பிக்கப்படும், அல்லது உங்கள் நிர்வாகி கூடுதலாகச் சேர்க்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த முயற்சி {time}",
     "valid": true
   },
   {
@@ -54116,7 +54568,19 @@
     "valid": true
   },
   {
+    "text": "அணைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அணைக்கப்பட்டால் Assist மறைக்கப்படும்; ஒவ்வொரு திரையும் வழக்கம்போல் இயங்கும்.",
+    "valid": true
+  },
+  {
+    "text": "அண்மை அனுப்பல்கள்",
+    "valid": true
+  },
+  {
+    "text": "அண்மை ஒத்திசைவுகள்",
     "valid": true
   },
   {
@@ -54309,6 +54773,10 @@
   },
   {
     "text": "அனுப்புவதற்கு முன் பதிலை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "அனுப்புவது:",
     "valid": true
   },
   {
@@ -54669,6 +55137,10 @@
   },
   {
     "text": "அரசு",
+    "valid": true
+  },
+  {
+    "text": "அரசு இணையதளம்",
     "valid": true
   },
   {
@@ -55904,6 +56376,10 @@
     "valid": true
   },
   {
+    "text": "இங்கே ஏதேனும் நடந்தால் வெப்ஹுக் வேறொரு கணினிக்குத் தெரிவிக்கும். முழு முகவரியில் சாவி இருக்கலாம் என்பதால் ஹோஸ்ட் மட்டும் காட்டப்படுகிறது.",
+    "valid": true
+  },
+  {
     "text": "இங்கே காட்டலாம்: {sites}",
     "valid": true
   },
@@ -56008,6 +56484,10 @@
     "valid": true
   },
   {
+    "text": "இடைநிறுத்தம்",
+    "valid": true
+  },
+  {
     "text": "இடைநிறுத்து",
     "valid": true
   },
@@ -56052,6 +56532,14 @@
     "valid": true
   },
   {
+    "text": "இணைந்த சேவைகள், API கிளையண்டுகள், வெப்ஹுக்குகள்",
+    "valid": true
+  },
+  {
+    "text": "இணைந்துள்ளது",
+    "valid": true
+  },
+  {
     "text": "இணைப்பாளர்கள்",
     "valid": true
   },
@@ -56077,6 +56565,10 @@
   },
   {
     "text": "இணைப்பு தேவை",
+    "valid": true
+  },
+  {
+    "text": "இணைப்புகள்",
     "valid": true
   },
   {
@@ -56197,6 +56689,10 @@
   },
   {
     "text": "இது ஏன் பரிந்துரைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இது செய்யக்கூடியவை:",
     "valid": true
   },
   {
@@ -57273,6 +57769,14 @@
   },
   {
     "text": "இந்தச் சேவை மையப் பதிவு மாறியுள்ளது. புதுப்பித்துப் பிறகு மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேவைக்கான உள்நுழைவு காலாவதியானது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேவையில் ஏதோ தவறு நேர்ந்தது.",
     "valid": true
   },
   {
@@ -59952,6 +60456,14 @@
     "valid": true
   },
   {
+    "text": "எந்த வெளிச் சேவைகள் இணைந்துள்ளன, தரவு சரியாகச் செல்கிறதா என்று பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "எந்தச் சேவையும் இணைக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "எந்தப் புத்தகமும் இரவலில் இல்லை.",
     "valid": true
   },
@@ -60753,6 +61265,10 @@
   },
   {
     "text": "ஒருங்கிணைப்புகளைப் பார்க்க",
+    "valid": true
+  },
+  {
+    "text": "ஒருங்கிணைப்புகள்",
     "valid": true
   },
   {
@@ -61776,6 +62292,10 @@
     "valid": true
   },
   {
+    "text": "கற்றல் கருவி (LTI)",
+    "valid": true
+  },
+  {
     "text": "கற்றல் திட்டம்",
     "valid": true
   },
@@ -62553,6 +63073,10 @@
   },
   {
     "text": "கிலோ",
+    "valid": true
+  },
+  {
+    "text": "கிளையண்ட் ID:",
     "valid": true
   },
   {
@@ -64361,6 +64885,10 @@
   },
   {
     "text": "சிக்கலைத் தெரிவிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சிக்கல்",
     "valid": true
   },
   {
@@ -66872,6 +67400,10 @@
     "valid": true
   },
   {
+    "text": "துண்டிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "துறை",
     "valid": true
   },
@@ -67692,6 +68224,10 @@
     "valid": true
   },
   {
+    "text": "தோல்வி, மீண்டும் முயலும்",
+    "valid": true
+  },
+  {
     "text": "தோல்வியடைந்தது",
     "valid": true
   },
@@ -67729,6 +68265,10 @@
   },
   {
     "text": "நகல் பதிவேற்றப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "நடக்கிறது",
     "valid": true
   },
   {
@@ -68321,6 +68861,10 @@
   },
   {
     "text": "நிமிடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிமிடத்துக்கு {limit} கோரிக்கைகள் வரை",
     "valid": true
   },
   {
@@ -71192,6 +71736,10 @@
     "valid": true
   },
   {
+    "text": "பரிந்துரைகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பரிந்துரைக்கப்பட்ட அளவு: {quantity}",
     "valid": true
   },
@@ -71241,6 +71789,10 @@
   },
   {
     "text": "பரிந்துரைக்கான காரணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைத்த பொருத்தங்கள்",
     "valid": true
   },
   {
@@ -72196,6 +72748,10 @@
     "valid": true
   },
   {
+    "text": "புலங்கள் பொருந்தவில்லை. பொருத்திய புலங்களைச் சரிபாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "புலத்தின் குறியீடு",
     "valid": true
   },
@@ -72368,6 +72924,10 @@
     "valid": true
   },
   {
+    "text": "பெறுநர் {code} குறியீட்டுடன் பதிலளித்தார்.",
+    "valid": true
+  },
+  {
     "text": "பெறும் பணியாளர்கள்: {count}",
     "valid": true
   },
@@ -72537,6 +73097,10 @@
   },
   {
     "text": "பொருத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பொருத்திய புலங்கள்",
     "valid": true
   },
   {
@@ -73980,6 +74544,10 @@
     "valid": true
   },
   {
+    "text": "முடிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "முடித்த பணிகளை உள்ளிடவும் (2000 எழுத்துக்கள் வரை)",
     "valid": true
   },
@@ -74177,6 +74745,10 @@
   },
   {
     "text": "முடிவுக் குறிப்பு: {text}",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்குக் காத்திருக்கிறது",
     "valid": true
   },
   {
@@ -74620,6 +75192,10 @@
     "valid": true
   },
   {
+    "text": "முயற்சி {attempt}, {time}",
+    "valid": true
+  },
+  {
     "text": "முயற்சி {number}",
     "valid": true
   },
@@ -75004,6 +75580,10 @@
     "valid": true
   },
   {
+    "text": "ரகசியக் குறியீட்டின் முடிவு {last4}, மாற்றியது {time}",
+    "valid": true
+  },
+  {
     "text": "ரகசியத்தன்மை ஒப்பந்தத்தின் கீழ் அறிக்கை பகிரப்படும்.",
     "valid": true
   },
@@ -75032,11 +75612,19 @@
     "valid": true
   },
   {
+    "text": "ரத்து",
+    "valid": true
+  },
+  {
     "text": "ரத்து செய்",
     "valid": true
   },
   {
     "text": "ரத்து செய்ததற்கான காரணம்: {reason}",
+    "valid": true
+  },
+  {
+    "text": "ரத்து செய்தது: {time}",
     "valid": true
   },
   {
@@ -75136,6 +75724,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "வகுப்புகள்: {grades}",
     "valid": true
   },
@@ -75177,6 +75769,10 @@
   },
   {
     "text": "வகுப்புக்குத் திரும்பினார்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புப் பட்டியல்கள் (OneRoster)",
     "valid": true
   },
   {
@@ -77521,6 +78117,14 @@
   },
   {
     "text": "வெப்ஹுக்குகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "வெப்ஹுக்குகள்",
+    "valid": true
+  },
+  {
+    "text": "வெப்ஹுக்குகள் இல்லை.",
     "valid": true
   },
   {

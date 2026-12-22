@@ -73,6 +73,7 @@ import {
   Video,
   Wallet,
   WalletCards,
+  Plug,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -920,6 +921,17 @@ export const MODULES: readonly ModuleEntry[] = [
     permission: "m74.reports.read",
     offlineLevel: "L0",
     load: () => import("../modules/m74/ReportsPage"),
+  },
+  {
+    moduleId: "M75",
+    path: "integrations",
+    navKey: "m75.nav.title",
+    summaryKey: "m75.nav.summary",
+    icon: Plug,
+    permission: "m75.integrations.read",
+    alsoPermissions: ["m75.integrations.manage", "m75.apiclients.manage", "m75.webhooks.manage"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m75/IntegrationsPage"),
   },
   {
     moduleId: "M82",
