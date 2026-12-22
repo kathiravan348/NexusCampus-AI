@@ -220,3 +220,5 @@ export * from "./ids-stage7-trust";
 export * from "./trust-centre";
 export * from "./ids-stage7-integrations";
 export * from "./integrations-hub";
+export * from "./ids-stage7-marketplace";
+export * from "./marketplace";
