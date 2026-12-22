@@ -56,7 +56,7 @@
 | NEX-766 | Integrations actions (M75): API clients and webhooks with a one-time secret, connections, mapping decisions (D252) — **SP** | C | draft | — | 676 |
 | NEX-677 | Screens (M76): marketplace, installs and reviews, read only (D253) — **SP** | C | done | Claude | 758 |
 | NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | draft | — | 677 |
-| NEX-678 | Screens (M78): website builder, read only (D254) — **SP** | C | ready-for-review | Claude | 759 |
+| NEX-678 | Screens (M78): website builder, read only (D254) — **SP** | C | done | Claude | 759 |
 | NEX-768 | Website editing (M78): edit pages, publish, decide on AI drafts, domain (D254) — **SP** | C | draft | — | 678 |
 | NEX-679 | Screens (M77): white-label app profiles and builds | C | draft | — | 760 |
 | NEX-680 | Screens (M79): Edge node console (L3) | C | draft | — | 672 |
