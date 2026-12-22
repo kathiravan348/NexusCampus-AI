@@ -3,13 +3,14 @@ import {
   RiskAssessmentSchema,
   TripAiDraftSchema,
   TripConsentSchema,
+  TripMedicalSummarySchema,
   TripPaymentSchema,
   TripRollCallSchema,
   TripSchema,
   TripVersionSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MOCK_HEADER, ofTenant } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { LEARNER, TENANT, USER, roleId } from "../fixtures";
@@ -54,12 +55,88 @@ function adminUser(tenantId: string) {
 
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
+  vi.useRealTimers();
   server.resetHandlers();
   resetMockDb();
 });
 afterAll(() => server.close());
 
 describe("M66 read handlers", () => {
+  it("shares medical summaries only with the leader and during current consented trip dates", async () => {
+    const trip = mockDb.trips.find((row) => row.id === museum)!;
+    const user = mockDb.users.find((row) => row.id === USER.rvTom)!;
+    const staff = mockDb.roleProfiles.find(
+      (row) => row.tenantId === rv && row.kind === "staff" && row.personId === user.personId,
+    )!;
+    trip.leaderStaffProfileId = staff.id;
+    trip.status = "confirmed";
+    const version = mockDb.tripVersions.find((row) => row.tripId === museum)!;
+    version.departsAt = "2026-12-10T10:00:00Z";
+    version.returnsAt = "2026-12-11T10:00:00Z";
+    const consent = mockDb.tripConsents.find((row) => row.tripId === museum)!;
+    for (const row of mockDb.tripConsents.filter((row) => row.tripId === museum))
+      row.medicalNoteShared = false;
+    consent.decision = "given";
+    consent.medicalNoteShared = true;
+    consent.tripVersion = trip.currentVersion;
+    const medication = ofTenant(mockDb.medicationOrders, rv)[0]!;
+    mockDb.medicationOrders.push(
+      {
+        ...medication,
+        id: "trip-active-medication",
+        learnerId: consent.learnerId,
+        startsOn: "2026-12-01",
+        endsOn: null,
+        name: "Active sample",
+      },
+      {
+        ...medication,
+        id: "trip-ended-medication",
+        learnerId: consent.learnerId,
+        startsOn: "2026-12-01",
+        endsOn: "2026-12-09",
+        name: "Ended sample",
+      },
+    );
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
+    const path = `/trip-medical-summaries?tripId=${museum}`;
+    const summary = pageSchema(TripMedicalSummarySchema);
+    const response = await get(path, user.id);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const summaries = summary.parse(await response.json()).items;
+    expect(summaries.map((row) => row.learnerId)).toEqual([consent.learnerId]);
+    expect(summaries[0]!.medications.map((row) => row.name)).toContain("Active sample");
+    expect(summaries[0]!.medications.map((row) => row.name)).not.toContain("Ended sample");
+    expect((await get("/trip-medical-summaries", user.id)).status).toBe(422);
+    expect((await get(`/trip-medical-summaries?tripId=${TRIP.ls.garden}`, user.id)).status).toBe(404);
+    expect((await get(path, USER.rvHelen)).status).toBe(403);
+    expect((await get(path, USER.rvGrace)).status).toBe(403);
+    for (const date of ["2026-12-09T12:00:00Z", "2026-12-12T12:00:00Z"]) {
+      vi.setSystemTime(new Date(date));
+      const denied = await get(path, user.id);
+      expect(denied.status).toBe(403);
+      expect((await denied.json()).error.details[0].path).toBe("outside_trip_dates");
+    }
+    vi.setSystemTime(new Date("2026-12-11T12:00:00Z"));
+    consent.medicalNoteShared = false;
+    expect(await read(get(path, user.id), summary)).toEqual([]);
+    consent.medicalNoteShared = true;
+    consent.tripVersion = trip.currentVersion + 1;
+    expect(await read(get(path, user.id), summary)).toEqual([]);
+    consent.tripVersion = trip.currentVersion;
+    mockDb.tripConsents.push({
+      ...consent,
+      id: "withdrawal",
+      decision: "withdrawn",
+      at: "2026-12-11T09:00:00Z",
+    });
+    expect(await read(get(path, user.id), summary)).toEqual([]);
+    trip.leaderStaffProfileId = "other-leader";
+    trip.staffStaffProfileIds = [staff.id];
+    expect((await get(path, user.id)).status).toBe(403);
+  });
   it.each([rv, TENANT.littleSteps])("returns ordered tenant records for %s", async (tenant) => {
     const load = <T>(path: string, schema: Parser<{ items: T[] }>) =>
       read(get(path, adminUser(tenant), tenant), schema);

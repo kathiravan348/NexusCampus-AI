@@ -705,6 +705,28 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["DonorSegment", C.DonorSegmentSchema, DONOR_SEGMENTS],
   ["AppealDraft", C.AppealDraftSchema, APPEAL_DRAFTS],
   [
+    "TripMedicalSummary",
+    C.TripMedicalSummarySchema,
+    [
+      {
+        tripId: "trip-sample",
+        learnerId: "lrn-sample",
+        availableFrom: "2026-11-01",
+        availableTo: "2026-11-02",
+        allergies: [{ allergen: "Pollen", severity: "mild", reaction: null }],
+        medications: [
+          {
+            name: "Sample medicine",
+            dose: "One tablet",
+            route: "oral",
+            schedule: "daily",
+            instructions: "With water",
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "TripConsentFile",
     C.TripConsentFileSchema,
     [

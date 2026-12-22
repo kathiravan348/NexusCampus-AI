@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import or_, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
@@ -12,7 +12,7 @@ from nexus.modules.m52.service import own_learners
 from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m60.service import invalid_query
-from nexus.modules.m66 import service
+from nexus.modules.m66 import medical, service
 from nexus.modules.m66.models import (
     RiskAssessment,
     Trip,
@@ -27,6 +27,7 @@ from nexus.modules.m66.schemas import (
     RiskAssessmentOut,
     TripAiDraftOut,
     TripConsentOut,
+    TripMedicalSummaryOut,
     TripOut,
     TripPaymentOut,
     TripRollCallOut,
@@ -66,6 +67,18 @@ async def versions(auth: Read, page: Paging, trip_id: TripId = None) -> Page[Tri
     trip_id = await trip_filter(auth, trip_id, required=True)
     stmt = select(TripVersion).where(TripVersion.trip_id == trip_id).order_by(TripVersion.version, TripVersion.id)
     return await read_page(auth, stmt, TripVersionOut, page)
+
+
+@router.get("/trip-medical-summaries")
+async def medical_summaries(
+    auth: Read, page: Paging, request: Request, response: Response, trip_id: TripId = None
+) -> Page[TripMedicalSummaryOut]:
+    trip_id = filter_value(trip_id, "tripId")
+    if trip_id is None:
+        raise invalid_query("tripId", "Invalid filter value")
+    result = await medical.summaries(auth, trip_id, page, request.app.state.field_cipher)
+    response.headers["Cache-Control"] = "no-store"
+    return result
 
 
 @router.get("/risk-assessments")
