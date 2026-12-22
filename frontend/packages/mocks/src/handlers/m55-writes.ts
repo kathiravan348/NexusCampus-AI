@@ -16,6 +16,7 @@ import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { orderResponseSchema, scopedOrders } from "./m55";
+import { checkSpendingLimit } from "./m56-limits";
 import { walletInput as input } from "./m56-writes";
 import { found } from "./route";
 import { newId } from "./write";
@@ -163,6 +164,7 @@ function placeOrder(ctx: Context) {
           w.tenantId === tenantId && w.holderKind === "learner" && w.holderRefId === profile.id,
       ),
     );
+    checkSpendingLimit(wallet.id, "store", total, ctx.now);
     posting = walletPosting(wallet, {
       id,
       amount: -total,

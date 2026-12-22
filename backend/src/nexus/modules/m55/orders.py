@@ -13,7 +13,7 @@ from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m55 import service
 from nexus.modules.m55.models import ShopOrder, ShopOrderLine, ShopProduct, ShopVariant
 from nexus.modules.m55.schemas import OrderIn, OrderOut
-from nexus.modules.m56.ledger import post_entry
+from nexus.modules.m56.ledger import check_limit, post_entry
 from nexus.modules.m56.models import Wallet, WalletEntry
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.writes import invalid_field
@@ -66,6 +66,7 @@ async def place(writer: Writer, body: OrderIn) -> OrderOut:
         )
         if wallet is None:
             raise not_found()
+        await check_limit(writer, wallet, "store", total, now)
         entry = await post_entry(
             writer,
             wallet,

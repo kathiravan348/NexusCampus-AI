@@ -13,7 +13,7 @@ from nexus.modules.m47.service import conflict
 from nexus.modules.m55 import service
 from nexus.modules.m55.models import ShopSale, ShopSaleLine, ShopVariant
 from nexus.modules.m55.schemas import SaleIn, SaleOut
-from nexus.modules.m56.ledger import post_entry
+from nexus.modules.m56.ledger import check_limit, post_entry
 from nexus.modules.m56.models import Wallet, WalletEntry
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.writes import _constraint_name
@@ -78,6 +78,8 @@ async def sell(writer: Writer, data: SaleIn) -> tuple[ShopSale, bool]:
             entry_id = None
             if data.wallet_id is not None:
                 wallet = await service.own_row(auth, Wallet, data.wallet_id, lock=True)
+                if data.kind == "sale":
+                    await check_limit(writer, wallet, "store", data.total, data.at)
                 entry = await post_entry(
                     writer,
                     wallet,
