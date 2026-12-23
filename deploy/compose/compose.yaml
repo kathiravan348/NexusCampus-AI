@@ -16,6 +16,8 @@ x-app-env: &app-env
   NEXUS_OIDC_CLIENT_SECRET: ${NEXUS_OIDC_CLIENT_SECRET}
   NEXUS_API_PUBLIC_URL: ${NEXUS_PUBLIC_URL}
   NEXUS_APP_PUBLIC_URL: ${NEXUS_PUBLIC_URL}
+  # Your own TLS proxy and the web container: how many add the caller to X-Forwarded-For.
+  NEXUS_TRUSTED_PROXIES: ${NEXUS_TRUSTED_PROXIES:-2}
   NEXUS_VAULT_URL: http://vault:8200
   NEXUS_VAULT_TOKEN: ${NEXUS_VAULT_TOKEN:-}
   NEXUS_S3_ENDPOINT_URL: http://storage:8333

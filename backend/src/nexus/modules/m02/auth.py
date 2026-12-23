@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core import db
 from nexus.core.audit import AuditInput, record_audit
+from nexus.core.client_address import client_address
 from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized, require
@@ -146,7 +147,7 @@ async def callback(
             device_label=device_label(request.headers.get("user-agent")),
             auth_method=method,
             mfa_verified=mfa,
-            ip_address=request.client.host if request.client else None,
+            ip_address=client_address(request),
         )
         await record_audit(
             session,

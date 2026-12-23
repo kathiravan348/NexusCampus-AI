@@ -146,6 +146,7 @@ class EdgeConflict(Row, Base):
             "resolution IS DISTINCT FROM 'keep_client' OR (NOT safety_record AND merge_rule <> 'append-only')",
             name="protected",
         ),
+        sa.CheckConstraint("held_write IS NULL OR m87_valid_ciphertext(held_write)", name="held_write_sealed"),
         sa.Index("ix_edge_sync_conflicts_node", "node_id", "created_at"),
     )
 

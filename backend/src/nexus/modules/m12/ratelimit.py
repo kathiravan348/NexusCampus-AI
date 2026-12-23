@@ -14,6 +14,7 @@ from typing import Protocol
 from fastapi import Request
 from redis.asyncio import Redis
 
+from nexus.core.client_address import client_address
 from nexus.core.redis import init_redis
 
 log = logging.getLogger("nexus.m12.ratelimit")
@@ -88,5 +89,4 @@ def limiter_of(request: Request) -> Limiter:
 
 
 def client_ip(request: Request) -> str:
-    # Socket address only, until a trusted-proxy setting exists (D81); never a forwarded header.
-    return request.client.host if request.client else ""
+    return client_address(request) or ""

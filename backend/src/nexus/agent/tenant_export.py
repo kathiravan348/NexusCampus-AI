@@ -33,9 +33,12 @@ FORMAT = "NXTE/1"
 IMPORT_KEY_NAME = "tenant-import"
 MIN_RSA_BITS = 3072
 TENANTS_TABLE = "tenants"
-#: Never exported (D58): sign-in sessions (token hashes, IP addresses), SCIM token hashes and cached API responses.
+#: Never exported (D58): sign-in sessions (token hashes, IP addresses; also those on a campus server), SCIM token hashes
+#: and cached API responses.
 #: Credentials and caches do not move between installs; people sign in again and SCIM tokens are issued anew there.
-NOT_EXPORTED = ("idempotency_keys", "scim_tokens", "sessions")
+NOT_EXPORTED = ("edge_passes", "idempotency_keys", "scim_tokens", "sessions")
+#: Left empty in an export: a device key nobody has fetched yet. The new install makes a new one.
+NOT_EXPORTED_COLUMNS = (("iot_device_identities", "private_key"),)
 _OAEP = padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
 
 
@@ -48,6 +51,7 @@ class EncryptedField:
 #: Columns encrypted with `FieldCipher`: `(table, column) -> EncryptedField(purpose, field_path)`.
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
+    ("edge_sync_conflicts", "held_write"): EncryptedField("tenant_data", "m79.syncConflict.heldWrite"),
     ("webhook_subscriptions", "signing_secret"): EncryptedField("tenant_data", "webhook_subscriptions.signing_secret"),
     ("pos_sales", "override_reason"): EncryptedField("field_health", "pos_sales.override_reason"),
     ("out_passes", "reason"): EncryptedField("field_health", "out_passes.reason"),
@@ -348,6 +352,9 @@ class _FieldDecryptor:
             if isinstance(val := row.get(col), str) and val.startswith(f"{FIELD_PREFIX}:"):
                 runner, cipher = self._ensure_cipher()
                 row[col] = runner.run(cipher.decrypt(key_name(self._tid, spec.purpose), spec.field, val))
+        for owner, col in NOT_EXPORTED_COLUMNS:
+            if owner == table:
+                row[col] = None
         return row
 
     def close(self) -> None:

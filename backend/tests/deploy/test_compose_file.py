@@ -37,3 +37,7 @@ def test_both_install_scripts_start_the_agent() -> None:
     for name in ("install.sh", "install.ps1"):
         script = (COMPOSE.parent / "scripts" / name).read_text(encoding="utf-8")
         assert re.search(r"up -d --wait .*\bagent\b", script), name
+
+
+def test_the_api_knows_how_many_proxies_stand_in_front() -> None:
+    assert "NEXUS_TRUSTED_PROXIES: ${NEXUS_TRUSTED_PROXIES:-2}" in FILE

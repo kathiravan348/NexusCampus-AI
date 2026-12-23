@@ -8,6 +8,9 @@ nameOverride: ""
 # Public addresses (TLS terminates at your Ingress or external reverse proxy).
 publicUrl: "https://campus.example.org"
 keycloakPublicUrl: "https://login.example.org"
+# How many proxies add the caller to X-Forwarded-For: your Ingress and the web pod. A load balancer that adds one: 3.
+# A number that is too high lets a visitor choose an address and avoid the limits against abuse.
+trustedProxies: 2
 # Data region of this install cell (D45): in | eu | us | me | apac
 region: "in"
 
