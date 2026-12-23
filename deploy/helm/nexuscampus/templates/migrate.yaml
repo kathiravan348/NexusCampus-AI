@@ -38,7 +38,7 @@ spec:
           command:
             - sh
             - -ec
-            - "alembic upgrade head && nexus-storage-init"
+            - "alembic upgrade head && nexus-sync-roles && nexus-storage-init"
           env:
             {{- include "nexuscampus.appEnv" . | nindent 12 }}
           securityContext:

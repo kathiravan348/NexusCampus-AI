@@ -54,8 +54,9 @@ helm upgrade --install nexuscampus deploy/helm/nexuscampus \
 ```
 
 For production, pin released `images.api` and `images.web` digests (`registry/nexuscampus-api@sha256:…`). Every
-install and upgrade runs the `migrate` pre-install / pre-upgrade Job (`alembic upgrade head`, forward-only, followed
-by `nexus-storage-init` to ensure the private bucket exists).
+install and upgrade runs the `migrate` pre-install / pre-upgrade Job (`alembic upgrade head`, forward-only, then
+`nexus-sync-roles` gives the built-in roles of every institution the rights of this release, then `nexus-storage-init`
+ensures the private bucket exists).
 
 ## 3. Initialise & unseal OpenBao (first install)
 

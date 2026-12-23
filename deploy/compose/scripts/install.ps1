@@ -94,7 +94,7 @@ if (-not $renewed -or $rootTok) {
   [System.IO.File]::WriteAllText((Join-Path (Get-Location) ".secrets/vault-init.json"), $slim + "`n")
 }
 
-# 5. Forward-only migrations, then nexus-storage-init in migrate; demo data when asked.
+# 5. Forward-only migrations, then nexus-sync-roles and nexus-storage-init in migrate; demo data when asked.
 Invoke-Dc run --rm migrate
 if ($env:NEXUS_SEED -eq "demo") {
   $demo = @("-e", "NEXUS_ENVIRONMENT=dev", "-e", "NEXUS_KEYCLOAK_ADMIN_PASSWORD", "-e", "NEXUS_DEMO_USER_PASSWORD", "-e", "NEXUS_VAULT_TOKEN")

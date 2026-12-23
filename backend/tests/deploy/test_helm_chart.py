@@ -215,6 +215,7 @@ def test_default_render_pod_security_network_policies_and_compose_image_parity()
     mig_cmd = " ".join(mig_pod["containers"][0]["command"])
     assert "alembic upgrade head" in mig_cmd and "nexus-storage-init" in mig_cmd
     assert mig_cmd.index("alembic upgrade head") < mig_cmd.index("nexus-storage-init")
+    assert mig_cmd.index("alembic upgrade head") < mig_cmd.index("nexus-sync-roles")
 
     _assert_storage_env(comps, "https://s3.example.org", "", "nexus-files", "us-east-1")
 

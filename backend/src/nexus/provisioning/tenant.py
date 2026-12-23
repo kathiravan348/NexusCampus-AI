@@ -24,12 +24,12 @@ from nexus.commands.format import CommandPayload
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
-from nexus.core.permissions import CODES
 from nexus.core.tenancy import TENANT_SETTING, TenantContext
 from nexus.core.vault import HttpVault, Vault
 from nexus.modules.m01.profiles import CORE, PROFILES
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin, KeycloakAdmin
 from nexus.modules.m83.keys import provision_key
+from nexus.provisioning.roles import apply_system_roles
 from nexus.settings import Settings
 
 log = logging.getLogger("nexus.provisioning")
@@ -39,20 +39,6 @@ _REGION_DEFAULTS: dict[str, tuple[str, list[str], str, str, str, list[int]]] = {
     "in": ("en-IN", ["en-IN", "hi-IN", "ta-IN"], "Asia/Kolkata", "INR", "IN", [0]),
     "eu": ("en-GB", ["en-GB"], "Europe/Berlin", "EUR", "DE", [0, 6]),
 }
-_ADMIN_PERMS = sorted(
-    c for c in CODES if not c.startswith("m83.") and c not in ("m02.person.read_restricted", "m06.request.manage")
-)
-_SYSTEM_ROLES: tuple[tuple[str, str, list[str], list[str]], ...] = (
-    ("owner", "Institution Owner", ["group", "institution", "campus"], sorted(CODES)),
-    ("admin", "Administrator", ["institution", "campus"], _ADMIN_PERMS),
-    (
-        "teacher",
-        "Teacher",
-        ["campus", "class", "own"],
-        ["m01.institution.read", "m02.user.read", "m07.preference.manage", "m10.device.read", "m11.assist.use"],
-    ),
-    ("learner", "Learner", ["own"], ["m01.institution.read", "m07.preference.manage", "m10.device.read"]),
-)
 
 EntityId = Annotated[str, StringConstraints(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9._:-]+$")]
 Email = Annotated[
@@ -219,23 +205,7 @@ async def _step_apply_profile(
 
 async def _step_seed(session: AsyncSession, ctx: TenantContext, args: ProvisionTenantArgs) -> None:
     now = datetime.now(UTC)
-    for slug, name, scopes, perms in _SYSTEM_ROLES:
-        rid = f"rol-{args.tenant_id}-{slug}"
-        await session.execute(
-            text(
-                "INSERT INTO roles (id, tenant_id, name, system, allowed_scope_kinds, created_at, updated_at) "
-                "VALUES (:id, :t, :name, true, :scopes, :now, :now) ON CONFLICT (id) DO NOTHING"
-            ),
-            {"id": rid, "t": args.tenant_id, "name": name, "scopes": scopes, "now": now},
-        )
-        for code in perms:
-            await session.execute(
-                text(
-                    "INSERT INTO role_permissions (role_id, permission_code, tenant_id) "
-                    "VALUES (:r, :c, :t) ON CONFLICT DO NOTHING"
-                ),
-                {"r": rid, "c": code, "t": args.tenant_id},
-            )
+    await apply_system_roles(session, args.tenant_id)
     await session.execute(
         text(
             "INSERT INTO ai_settings (tenant_id, enabled, modules, blocked_modules, safeguarding_enabled, "

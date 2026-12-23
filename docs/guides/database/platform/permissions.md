@@ -11,3 +11,10 @@
 Every endpoint is guarded by `nexus.core.permissions.require(permission, module)`: module switch first, then the
 permission in some scope; services narrow to the scopes with `Grants.allows` / `Grants.scopes`. A route-walk test
 fails any non-public endpoint without a guard.
+
+**Built-in roles (NEX-784, D285).** Owner, Administrator, Teacher, Guardian and Learner are part of the release:
+`provisioning/system_roles.json` lists their scopes and rights and is exported from the frozen mocks. Provisioning uses
+it for a new institution. `nexus-sync-roles` runs after the migrations of every install and upgrade and makes the
+built-in roles of every institution equal to that list: it adds missing roles and rights and removes rights that are not
+in the list, one transaction and at most one `m02.roles.synced` audit entry per institution. Custom roles, assignments
+and module switches are not touched. A migration that adds permissions therefore needs no role rows of its own.

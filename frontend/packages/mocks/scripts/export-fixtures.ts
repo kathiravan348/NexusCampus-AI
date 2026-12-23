@@ -14,6 +14,11 @@ export const EXPORT_PATH = path.resolve(
   here,
   "../../../../backend/src/nexus/seed/demo_fixtures.json",
 );
+/** Rights of the built-in roles for real institutions (NEX-784). */
+export const ROLES_PATH = path.resolve(
+  here,
+  "../../../../backend/src/nexus/provisioning/system_roles.json",
+);
 /** Theme tokens + contrast results for the backend guard (NEX-053). */
 export const TOKENS_PATH = path.resolve(
   here,
@@ -54,9 +59,11 @@ const server = await createServer({
 try {
   const mod = (await server.ssrLoadModule("/src/fixtures/export.ts")) as {
     demoFixturesJson: () => string;
+    systemRolesJson: () => string;
   };
   writeFileSync(EXPORT_PATH, mod.demoFixturesJson(), "utf8");
-  console.log(`wrote ${path.relative(process.cwd(), EXPORT_PATH)}`);
+  writeFileSync(ROLES_PATH, mod.systemRolesJson(), "utf8");
+  console.log(`wrote ${path.relative(process.cwd(), EXPORT_PATH)} and the built-in roles`);
   const tokens = (await server.ssrLoadModule("/src/fixtures/design-tokens.ts")) as {
     designTokensJson: () => string;
   };
