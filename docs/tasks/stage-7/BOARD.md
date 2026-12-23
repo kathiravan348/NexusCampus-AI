@@ -146,7 +146,7 @@
 | NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | done | Claude | 725, 727, 754 (message files) |
 | NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | done | Claude | 711 |
 | NEX-729 | Screens (M52): offline trip start / end, delay alert status — merged into NEX-728 (D279) | C | withdrawn | — | 728 |
-| NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |
+| NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | planned | → Claude | — |
 | NEX-731 | Screens (M60): photo capture / upload and badge print — merged into NEX-730 (D279) | C | withdrawn | — | 730 |
 | NEX-732 | Build (M67): enforce the drive's programme rule on apply (server-side refusal) + screen message; other rules shown as not checked by the system (D251) — **SP** | D | done | Claude | — |
 | NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | done | Claude | 727 (message files) |
