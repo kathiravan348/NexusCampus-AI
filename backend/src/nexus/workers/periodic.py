@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from nexus.modules.m53.overdue import sweep_all
 from nexus.modules.m73.figures import compute_all
+from nexus.modules.m74.jobs import work_all
 from nexus.settings import Settings
 
 log = logging.getLogger("nexus.worker")
@@ -18,6 +19,7 @@ Job = Callable[[async_sessionmaker[AsyncSession], Settings, datetime], Awaitable
 JOBS: tuple[tuple[str, float, Job], ...] = (
     ("overdue out-passes", 60, sweep_all),
     ("group figures", 3600, compute_all),
+    ("report files", 5, work_all),
 )
 
 

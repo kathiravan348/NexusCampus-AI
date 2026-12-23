@@ -30,6 +30,11 @@ export const KEYS_PATH = path.resolve(
   here,
   "../../../../backend/src/nexus/modules/m04/message_keys.json",
 );
+/** Column headings of report files (NEX-688). */
+export const LABELS_PATH = path.resolve(
+  here,
+  "../../../../backend/src/nexus/modules/m74/labels.json",
+);
 export const ICU_CASES_PATH = path.resolve(here, "../../../../backend/tests/m04/icu_cases.json");
 
 /** Staff and role permissions for the control backend seed (NEX-096). */
@@ -72,9 +77,11 @@ try {
   const catalogue = (await server.ssrLoadModule("/src/fixtures/catalogue.ts")) as {
     messageKeysJson: () => string;
     icuCasesJson: () => string;
+    reportLabelsJson: () => string;
   };
   writeFileSync(KEYS_PATH, catalogue.messageKeysJson(), "utf8");
   writeFileSync(ICU_CASES_PATH, catalogue.icuCasesJson(), "utf8");
+  writeFileSync(LABELS_PATH, catalogue.reportLabelsJson(), "utf8");
   console.log(`wrote ${path.relative(process.cwd(), KEYS_PATH)} and the ICU cases`);
   const parity = (await server.ssrLoadModule("/src/fixtures/parity.ts")) as {
     paritySamplesJson: () => string;

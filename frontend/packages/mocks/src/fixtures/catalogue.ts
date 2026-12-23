@@ -93,6 +93,18 @@ export function messageKeysJson(): string {
   return `${JSON.stringify([...backendMessageKeys].sort(), null, 2)}\n`;
 }
 
+/** Column headings of report files (`backend/src/nexus/modules/m74/labels.json`, NEX-688), per language. */
+export function reportLabelsJson(): string {
+  const keys = MESSAGE_KEYS.filter((key) => /^m74\.(field|fn)\./.test(key)).sort();
+  const labels = Object.fromEntries(
+    Object.entries({ en: SOURCE_MESSAGES, ...LOCALE_CATALOGS }).map(([language, texts]) => [
+      language,
+      Object.fromEntries(keys.map((key) => [key.slice("m74.".length), texts[key]])),
+    ]),
+  );
+  return `${JSON.stringify(labels, null, 2)}\n`;
+}
+
 /** formatjs verdicts for the backend ICU parity test (`backend/tests/m04/icu_cases.json`, NEX-054). */
 export function icuCasesJson(): string {
   const cases = [...ICU_EDGE_CASES, ...allCatalogueMessages()].map((text) => ({
