@@ -191,7 +191,11 @@ export const DelayAlertSchema = z.strictObject({
   message: trimmed(300),
   sentAt: UtcDateTimeSchema,
   sentByStaffProfileId: IdSchema,
+  /** Guardians the alert was meant for. */
   recipients: z.int().min(0),
+  /** Guardians reached, and not reached, so far; counted from the delivery log and never stored (D279). */
+  delivered: z.int().min(0),
+  failed: z.int().min(0),
 });
 export type DelayAlert = z.infer<typeof DelayAlertSchema>;
 
@@ -230,9 +234,20 @@ export type RouteSuggestion = z.infer<typeof RouteSuggestionSchema>;
 export const VehicleInputSchema = VehicleSchema.omit({ id: true, tenantId: true });
 export type VehicleInput = z.infer<typeof VehicleInputSchema>;
 
+/** The time of the tap and the replay identity: a trip may start or end without a signal (L3, D279). */
+const tap = {
+  at: UtcDateTimeSchema,
+  clientId: z.uuid(),
+  deviceId: IdSchema.nullable(),
+};
+
 export const TripStatusInputSchema = z.discriminatedUnion("action", [
-  z.strictObject({ action: z.literal("start") }),
-  z.strictObject({ action: z.literal("end"), delayMinutes: z.int().min(0).max(600).nullable() }),
+  z.strictObject({ action: z.literal("start"), ...tap }),
+  z.strictObject({
+    action: z.literal("end"),
+    delayMinutes: z.int().min(0).max(600).nullable(),
+    ...tap,
+  }),
   z.strictObject({ action: z.literal("cancel") }),
 ]);
 export type TripStatusInput = z.infer<typeof TripStatusInputSchema>;

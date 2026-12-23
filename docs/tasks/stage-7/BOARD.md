@@ -144,10 +144,10 @@
 | NEX-726 | Build (M66): share the M61 medical summary with the authorised trip leader for the trip's dates only (`medicalNoteShared` + consent, restricted fields, audited) — **SP** | D | done | Codex | 717 |
 | NEX-727 | Screens (M66): leader's medical summary view — split: the refund action is NEX-750 (D233) — **SP** | C | done | Gemini | 726 |
 | NEX-750 | Screens (M66): refund action — split from NEX-727 (D233) | C | done | Claude | 725, 727, 754 (message files) |
-| NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | draft | — | 711 |
-| NEX-729 | Screens (M52): offline trip start / end, delay alert status | C | draft | — | 728 |
+| NEX-728 | Build (M52): start and end trips offline (L3 outbox, replay) and delay alerts to guardians through M07 (count from the delivery log) — **SP** | D | done | Claude | 711 |
+| NEX-729 | Screens (M52): offline trip start / end, delay alert status — merged into NEX-728 (D279) | C | withdrawn | — | 728 |
 | NEX-730 | Build (M60): visitor photo upload (D126 flow, retention as the pass) and printable badge view data — **SP** | D | draft | — | — |
-| NEX-731 | Screens (M60): photo capture / upload and badge print | C | draft | — | 730 |
+| NEX-731 | Screens (M60): photo capture / upload and badge print — merged into NEX-730 (D279) | C | withdrawn | — | 730 |
 | NEX-732 | Build (M67): enforce the drive's programme rule on apply (server-side refusal) + screen message; other rules shown as not checked by the system (D251) — **SP** | D | done | Claude | — |
 | NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | done | Claude | 727 (message files) |
 | NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |

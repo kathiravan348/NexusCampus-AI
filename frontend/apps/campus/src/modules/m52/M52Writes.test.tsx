@@ -246,7 +246,6 @@ describe("M52 writes (Transport)", () => {
       nbStopAssign.validFrom,
       "running",
     );
-
     const db = freshDb();
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
     const fetchSpy = vi.spyOn(globalThis, "fetch");
@@ -256,30 +255,37 @@ describe("M52 writes (Transport)", () => {
       const tripList = await screen.findByRole("list", { name: "Trips" }, T);
       const runningCard = (await within(tripList).findByText("Running", {}, T)).closest("li")!;
       fireEvent.click(within(runningCard).getByRole("button", { name: "Show trip details" }));
-
       const { dialog: primeDialog } = await openScanSaveBtn(runningCard);
       fireEvent.click(within(primeDialog).getByRole("button", { name: "Cancel" }));
-
       const countScans = () =>
         mockDb.boardingScans.filter((s) => s.tenantId === TENANT.northbridge).length;
       const beforeOffline = countScans();
       fetchSpy.mockClear();
-
       setOnline(online, false);
-      expect(within(runningCard).getByRole("button", { name: "End" })).toBeDisabled();
       expect(within(runningCard).getByRole("button", { name: "Send delay alert" })).toBeDisabled();
 
       const { saveBtn: offSave } = await openScanSaveBtn(runningCard);
       fireEvent.click(offSave);
-      const queuedMsg = "Saved on this device — sends when back online";
-      const queued = await screen.findByText(queuedMsg, {}, T);
+      const queued = await screen.findByText(
+        "Saved on this device — sends when back online",
+        {},
+        T,
+      );
       expect(queued.textContent).not.toContain(nbLearnerName);
       expect(queued.textContent).not.toContain(nbStopName);
       expect(countScans()).toBe(beforeOffline);
-
       setOnline(online, true);
       await waitFor(() => expect(countScans()).toBe(beforeOffline + 1), T);
       expect(postsTo(fetchSpy.mock.calls, "/boarding-scans")).toHaveLength(1);
+      setOnline(online, false);
+      fireEvent.click(within(runningCard).getByRole("button", { name: "End" }));
+      fireEvent.click(await screen.findByRole("button", { name: "End trip" }, T));
+      expect(await within(runningCard).findByText("Completed", {}, T)).toBeVisible();
+      const stored = () => mockDb.transportTrips.at(-1)!.status;
+      expect(stored()).toBe("running");
+      setOnline(online, true);
+      await waitFor(() => expect(stored()).toBe("completed"), T);
+      expect(postsTo(fetchSpy.mock.calls, "/status")).toHaveLength(1);
 
       setOnline(online, false);
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Routes" }));

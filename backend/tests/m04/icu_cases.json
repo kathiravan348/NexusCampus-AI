@@ -11548,6 +11548,10 @@
     "valid": true
   },
   {
+    "text": "Guardians of the learners on this route get this notice, but not during their quiet hours.",
+    "valid": true
+  },
+  {
     "text": "Guest",
     "valid": true
   },
@@ -19976,6 +19980,10 @@
     "valid": true
   },
   {
+    "text": "Reached {delivered} of {recipients} guardians",
+    "valid": true
+  },
+  {
     "text": "Reaction",
     "valid": true
   },
@@ -20245,10 +20253,6 @@
   },
   {
     "text": "Record a counter sale or return. Entries save offline and send once when back online.",
-    "valid": true
-  },
-  {
-    "text": "Record a delay notice for guardians of learners assigned to this route.",
     "valid": true
   },
   {
@@ -32160,6 +32164,14 @@
     "valid": true
   },
   {
+    "text": "{recipients} में से {delivered} अभिभावकों तक पहुँचा",
+    "valid": true
+  },
+  {
+    "text": "{recipients} பாதுகாவலர்களில் {delivered} பேருக்குச் சென்றடைந்தது",
+    "valid": true
+  },
+  {
     "text": "{ref} — {vendor}",
     "valid": true
   },
@@ -36828,7 +36840,7 @@
     "valid": true
   },
   {
-    "text": "इस मार्ग पर असाइन शिक्षार्थियों के अभिभावकों के लिए देरी की सूचना दर्ज करें।",
+    "text": "इस मार्ग के शिक्षार्थियों के अभिभावकों को यह सूचना मिलती है, लेकिन उनके शांत समय में नहीं।",
     "valid": true
   },
   {
@@ -62912,7 +62924,7 @@
     "valid": true
   },
   {
-    "text": "இந்த வழித்தடத்தில் உள்ள மாணவர்களின் பாதுகாவலர்களுக்கான தாமத அறிவிப்பைப் பதிவுசெய்.",
+    "text": "இந்த வழித்தடத்தில் உள்ள மாணவர்களின் பாதுகாவலர்களுக்கு இந்த அறிவிப்பு செல்லும்; அவர்களின் அமைதி நேரத்தில் செல்லாது.",
     "valid": true
   },
   {

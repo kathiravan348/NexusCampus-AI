@@ -97,6 +97,30 @@ describe("useOutboxMutation", () => {
     expect(calls).toEqual([{ key: queued[0]?.idempotencyKey, body: { note: "offline" } }]);
   });
 
+  it("still replays after another part of the screen with the same operation has closed", async () => {
+    const calls = writeEndpoint();
+    setOnline(false);
+    const { result, db } = setup();
+    const dialog = renderHook(
+      () =>
+        useOutboxMutation({
+          moduleId: "M04",
+          operation: "test.save",
+          mergeRule: "lww-audited",
+          send,
+        }),
+      { wrapper: wrapper({ db }) },
+    );
+    await act(async () => {
+      await result.current.mutation.mutateAsync({ note: "kept" });
+    });
+    dialog.unmount();
+    setOnline(true);
+    act(() => void window.dispatchEvent(new Event("online")));
+    await waitFor(async () => expect(await listOutbox(db, scope)).toHaveLength(0));
+    expect(calls.map((call) => call.body)).toEqual([{ note: "kept" }]);
+  });
+
   it("queues when the network fails mid-send", async () => {
     const calls = writeEndpoint(() => HttpResponse.error());
     const { result, db } = setup();

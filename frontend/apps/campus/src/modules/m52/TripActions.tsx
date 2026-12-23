@@ -1,10 +1,15 @@
-import { TripStatusInputSchema, type TransportTrip } from "@nexus/contracts";
+import type { TransportTrip } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useSetTripStatus } from "@nexus/services";
+import { useCancelTrip, useTapTrip, useThisDeviceId } from "@nexus/services";
 import { Button, Input, Modal } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m52ErrorKey, useM52Permission } from "./actionError";
+
+/** When and where the tap happened, so that it is stored once and with its own time. */
+function stamp(deviceId: string | null) {
+  return { at: new Date().toISOString(), clientId: globalThis.crypto.randomUUID(), deviceId };
+}
 
 function EndTripForm({
   trip,
@@ -13,11 +18,11 @@ function EndTripForm({
 }: {
   readonly trip: TransportTrip;
   readonly onClose: () => void;
-  readonly onSuccess: () => void;
+  readonly onSuccess: (queued: boolean) => void;
 }) {
   const t = useText();
-  const online = useOnline();
-  const setStatus = useSetTripStatus();
+  const deviceId = useThisDeviceId();
+  const { tap, isPending } = useTapTrip();
   const [delayText, setDelayText] = useState(
     trip.delayMinutes === null ? "" : String(trip.delayMinutes),
   );
@@ -26,8 +31,6 @@ function EndTripForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!online) return setSubmitError("m52.action.offline");
-
     const trimmed = delayText.trim();
     let delayMinutes: number | null = null;
     if (trimmed !== "") {
@@ -39,17 +42,14 @@ function EndTripForm({
       delayMinutes = n;
     }
 
-    const parsed = TripStatusInputSchema.safeParse({ action: "end", delayMinutes });
-    if (!parsed.success) return setSubmitError("m52.action.invalid");
-
     setDelayError(null);
     setSubmitError(null);
     try {
-      await setStatus.mutateAsync({ tripId: trip.id, input: parsed.data });
+      const result = await tap(trip.id, { action: "end", delayMinutes, ...stamp(deviceId) });
       onClose();
-      onSuccess();
+      onSuccess(result.queued);
     } catch (err) {
-      setSubmitError(m52ErrorKey(err));
+      setSubmitError(m52ErrorKey(err, { allowOffline: true }));
     }
   }
 
@@ -65,35 +65,24 @@ function EndTripForm({
         onChange={(e) => (setDelayText(e.target.value), setDelayError(null), setSubmitError(null))}
         {...(delayError ? { error: t(delayError) } : {})}
       />
-      {!online && <p className="text-body-sm text-text-secondary">{t("m52.action.offline")}</p>}
       {submitError && (
         <p role="alert" className="text-body-sm text-danger-text">
           {t(submitError)}
         </p>
       )}
       <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-        <Button
-          variant="secondary"
-          className="min-h-11"
-          disabled={setStatus.isPending}
-          onClick={onClose}
-        >
+        <Button variant="secondary" className="min-h-11" disabled={isPending} onClick={onClose}>
           {t("common.cancel")}
         </Button>
-        <Button
-          type="submit"
-          variant="primary"
-          className="min-h-11"
-          disabled={!online || setStatus.isPending}
-        >
-          {setStatus.isPending ? t("m52.action.saving") : t("m52.trip.action.endConfirm")}
+        <Button type="submit" variant="primary" className="min-h-11" disabled={isPending}>
+          {isPending ? t("m52.action.saving") : t("m52.trip.action.endConfirm")}
         </Button>
       </div>
     </form>
   );
 }
 
-/** Online-only trip status controls (`m52.transport.manage`): Start / Cancel on scheduled, End on running. */
+/** Trip controls (`m52.transport.manage`): start and end work without a signal, cancel needs a connection (D279). */
 export function TripActions({
   trip,
   onNotice,
@@ -104,7 +93,10 @@ export function TripActions({
   const t = useText();
   const online = useOnline();
   const canManage = useM52Permission("m52.transport.manage");
-  const setStatus = useSetTripStatus();
+  const deviceId = useThisDeviceId();
+  const { tap, isPending: tapping } = useTapTrip();
+  const cancel = useCancelTrip();
+  const busy = tapping || cancel.isPending;
   const [endOpen, setEndOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
@@ -113,13 +105,12 @@ export function TripActions({
   if (trip.status !== "scheduled" && trip.status !== "running") return null;
 
   async function startTrip() {
-    if (!online) return setError("m52.action.offline");
     setError(null);
     try {
-      await setStatus.mutateAsync({ tripId: trip.id, input: { action: "start" } });
-      onNotice("m52.trip.action.started");
+      const { queued } = await tap(trip.id, { action: "start", ...stamp(deviceId) });
+      onNotice(queued ? "m52.scan.queued" : "m52.trip.action.started");
     } catch (err) {
-      setError(m52ErrorKey(err));
+      setError(m52ErrorKey(err, { allowOffline: true }));
     }
   }
 
@@ -127,7 +118,7 @@ export function TripActions({
     if (!online) return setError("m52.action.offline");
     setError(null);
     try {
-      await setStatus.mutateAsync({ tripId: trip.id, input: { action: "cancel" } });
+      await cancel.mutateAsync({ tripId: trip.id });
       setCancelOpen(false);
       onNotice("m52.trip.action.cancelled");
     } catch (err) {
@@ -143,7 +134,7 @@ export function TripActions({
             variant="primary"
             size="sm"
             className="min-h-11"
-            disabled={!online || setStatus.isPending}
+            disabled={busy}
             onClick={() => void startTrip()}
           >
             {t("m52.trip.action.start")}
@@ -152,12 +143,7 @@ export function TripActions({
             open={cancelOpen}
             onOpenChange={(next) => (setCancelOpen(next), setError(null))}
             trigger={
-              <Button
-                variant="danger"
-                size="sm"
-                className="min-h-11"
-                disabled={!online || setStatus.isPending}
-              >
+              <Button variant="danger" size="sm" className="min-h-11" disabled={!online || busy}>
                 {t("m52.trip.action.cancel")}
               </Button>
             }
@@ -177,7 +163,7 @@ export function TripActions({
                 <Button
                   variant="secondary"
                   className="min-h-11"
-                  disabled={setStatus.isPending}
+                  disabled={busy}
                   onClick={() => setCancelOpen(false)}
                 >
                   {t("common.cancel")}
@@ -185,12 +171,10 @@ export function TripActions({
                 <Button
                   variant="danger"
                   className="min-h-11"
-                  disabled={!online || setStatus.isPending}
+                  disabled={!online || busy}
                   onClick={() => void cancelTrip()}
                 >
-                  {setStatus.isPending
-                    ? t("m52.action.saving")
-                    : t("m52.trip.action.cancelConfirm")}
+                  {busy ? t("m52.action.saving") : t("m52.trip.action.cancelConfirm")}
                 </Button>
               </div>
             </div>
@@ -202,12 +186,7 @@ export function TripActions({
           open={endOpen}
           onOpenChange={setEndOpen}
           trigger={
-            <Button
-              variant="primary"
-              size="sm"
-              className="min-h-11"
-              disabled={!online || setStatus.isPending}
-            >
+            <Button variant="primary" size="sm" className="min-h-11" disabled={busy}>
               {t("m52.trip.action.end")}
             </Button>
           }
@@ -218,7 +197,7 @@ export function TripActions({
             <EndTripForm
               trip={trip}
               onClose={() => setEndOpen(false)}
-              onSuccess={() => onNotice("m52.trip.action.ended")}
+              onSuccess={(queued) => onNotice(queued ? "m52.scan.queued" : "m52.trip.action.ended")}
             />
           )}
         </Modal>

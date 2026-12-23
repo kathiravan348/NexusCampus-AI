@@ -39,8 +39,11 @@ export function idempotencyHeaders(idempotencyKey: string): Readonly<Record<stri
 }
 
 type Replay = (payload: unknown, idempotencyKey: string) => Promise<unknown>;
-/** Senders of mounted mutation hooks, by `moduleId:operation`; the transport replays through them. */
-const senders = new Map<string, Replay>();
+/**
+ * Senders of mounted mutation hooks, by `moduleId:operation`; the transport replays through the newest. Several parts
+ * of a screen may mount the same operation, so closing one of them must leave the others' sender in place.
+ */
+const senders = new Map<string, readonly Replay[]>();
 const senderKey = (moduleId: string, operation: string) => `${moduleId}:${operation}`;
 
 function toTransportResult(error: unknown): TransportResult {
@@ -58,7 +61,7 @@ function toTransportResult(error: unknown): TransportResult {
 
 /** Replays outbox entries through the registered senders; an unknown operation waits for its screen. */
 export const outboxTransport: OutboxTransport = async (entry: OutboxEntry) => {
-  const replay = senders.get(senderKey(entry.moduleId, entry.operation));
+  const replay = senders.get(senderKey(entry.moduleId, entry.operation))?.at(-1);
   if (!replay) return { kind: "retryable", message: "no_sender" };
   try {
     await replay(entry.payload, entry.idempotencyKey);
@@ -92,14 +95,16 @@ export function useOutboxMutation<TVars, TResult>(
     const key = senderKey(moduleId, operation);
     const replay: Replay = (payload, idempotencyKey) =>
       sendRef.current(client, payload as TVars, idempotencyKey);
-    senders.set(key, replay);
+    senders.set(key, [...(senders.get(key) ?? []), replay]);
     const active = { tenantId, userId };
     const onOnline = () => flush(db, active);
     window.addEventListener("online", onOnline);
     if (!isOffline()) onOnline();
     return () => {
       window.removeEventListener("online", onOnline);
-      if (senders.get(key) === replay) senders.delete(key);
+      const left = (senders.get(key) ?? []).filter((other) => other !== replay);
+      if (left.length > 0) senders.set(key, left);
+      else senders.delete(key);
     };
   }, [client, db, moduleId, operation, tenantId, userId]);
 

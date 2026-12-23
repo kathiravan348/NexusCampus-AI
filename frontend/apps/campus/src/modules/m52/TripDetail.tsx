@@ -24,6 +24,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
+import { useM52Permission } from "./actionError";
 import { BoardingScanForm } from "./BoardingScanForm";
 
 const SCAN_EVENT_TONE: Readonly<Record<BoardingEvent, "success" | "info" | "warning">> = {
@@ -76,6 +77,7 @@ export function TripDetail({
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const formatTime = (value: string) => formatDateTime(value, { locale: safeLocale, timeZone });
 
+  const canManage = useM52Permission("m52.transport.manage");
   const positions = useVehiclePositions(trip.id);
   const scans = useBoardingScans({ tripId: trip.id });
   const alerts = useDelayAlerts({ tripId: trip.id });
@@ -195,6 +197,14 @@ export function TripDetail({
                   <span className="text-text-secondary">{formatTime(alert.sentAt)}</span>
                 </div>
                 <p className="text-text-primary">{alert.message}</p>
+                {canManage && (
+                  <p className="text-text-secondary">
+                    {t("m52.alert.reached", {
+                      delivered: alert.delivered,
+                      recipients: alert.recipients,
+                    })}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

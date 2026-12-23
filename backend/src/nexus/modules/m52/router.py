@@ -3,11 +3,12 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import read_page
+from nexus.modules.m52 import alerts as delay_alerts
 from nexus.modules.m52 import service
 from nexus.modules.m52.models import (
     BoardingScan,
@@ -148,7 +149,10 @@ async def alerts(auth: Read, page: Paging, trip_id: TripId = None) -> Page[Delay
         stmt = stmt.where(DelayAlert.trip_id.in_(await service.scoped_trips(auth)))
     if trip_id is not None:
         stmt = stmt.where(DelayAlert.trip_id == trip_id)
-    return await read_page(auth, stmt, DelayAlertOut, page)
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
+    rows = list(await db.scalars(stmt.limit(page.page_size).offset(page.offset)))
+    return Page.of(await delay_alerts.with_counts(auth, rows), total, page)
 
 
 @router.get("/driver-assignments")

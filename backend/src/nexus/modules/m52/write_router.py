@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import service, trips, writes
+from nexus.modules.m52 import alerts, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -30,6 +30,7 @@ from nexus.modules.m52.schemas import (
     StopAssignmentOut,
     TransportRouteOut,
     TransportTripOut,
+    TripCancelIn,
     TripEndIn,
     TripStartIn,
     VehicleIn,
@@ -141,7 +142,7 @@ async def decide(writer: Manager, request: Request, row_id: str) -> RouteSuggest
     return RouteSuggestionOut.model_validate(row, from_attributes=True)
 
 
-def _trip_status(body: bytes) -> TripStartIn | TripEndIn:
+def _trip_status(body: bytes) -> TripStartIn | TripEndIn | TripCancelIn:
     try:
         raw = loads(body)
     except (JSONDecodeError, UnicodeDecodeError):
@@ -150,8 +151,10 @@ def _trip_status(body: bytes) -> TripStartIn | TripEndIn:
         raise invalid_field("body")
     if raw.get("action") == "end":
         return _parse(TripEndIn, body)
-    if raw.get("action") in ("start", "cancel"):
+    if raw.get("action") == "start":
         return _parse(TripStartIn, body)
+    if raw.get("action") == "cancel":
+        return _parse(TripCancelIn, body)
     raise invalid_field("action")
 
 
@@ -174,5 +177,4 @@ async def scan(writer: Recorder, request: Request, response: Response) -> Boardi
 @router.post("/delay-alerts", status_code=201)
 async def alert(writer: Manager, request: Request) -> DelayAlertOut:
     await _claim(writer, request)
-    row = await trips.alert(writer, _parse(DelayAlertIn, await request.body()))
-    return DelayAlertOut.model_validate(row, from_attributes=True)
+    return await alerts.alert(writer, _parse(DelayAlertIn, await request.body()))

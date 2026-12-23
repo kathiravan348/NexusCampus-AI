@@ -51133,7 +51133,9 @@
         "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
         "sentAt": "2026-12-18T07:50:00.000Z",
         "sentByStaffProfileId": "rp-rv-helen-staff",
-        "recipients": 3
+        "recipients": 3,
+        "delivered": 3,
+        "failed": 0
       }
     ],
     "routeSuggestions": [

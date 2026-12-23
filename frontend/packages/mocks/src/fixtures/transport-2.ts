@@ -183,6 +183,8 @@ export const DELAY_ALERTS: readonly DelayAlert[] = [
     sentAt: minutesIntoTrip(trips.rv.startedAt, 13),
     sentByStaffProfileId: GATE_STAFF.rvLead,
     recipients: 3,
+    delivered: 3,
+    failed: 0,
   },
 ];
 

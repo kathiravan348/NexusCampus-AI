@@ -1,6 +1,7 @@
 """Shared M52 database test data."""
 
 from collections.abc import Iterator, Mapping
+from datetime import UTC, datetime
 from uuid import uuid4
 
 import pytest
@@ -84,6 +85,9 @@ def transport_db(test_db: DbUrls) -> Iterator[Engine]:
             ):
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
             conn.execute(text("ALTER TABLE boarding_scans ENABLE TRIGGER boarding_scans_append_only"))
+            conn.execute(text("DELETE FROM notification_deliveries WHERE event_id LIKE 'delay-alert-%'"))
+            conn.execute(text("DELETE FROM domain_events_outbox WHERE event_type = 'm52.delayAlert.sent'"))
+            conn.execute(text("DELETE FROM notification_templates WHERE event_type = 'm52.delayAlert.sent'"))
             conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm52-trip-relationship'"))
             conn.execute(text("DELETE FROM learners WHERE id LIKE 'm60-lrn-%'"))
             conn.execute(text("DELETE FROM idempotency_keys WHERE tenant_id IN ('ten-nb', 'ten-rv')"))
@@ -98,6 +102,14 @@ def manager(client: TestClient, kc: FakeKeycloak) -> None:
 
 def key() -> dict[str, str]:
     return {"Idempotency-Key": str(uuid4())}
+
+
+def tap(
+    action: str, *, at: datetime | None = None, device: str | None = "bus-device", **more: object
+) -> dict[str, object]:
+    """A start or end as the bus device sends it."""
+    when = (at or datetime.now(UTC)).isoformat().replace("+00:00", "Z")
+    return {"action": action, "at": when, "clientId": str(uuid4()), "deviceId": device, **more}
 
 
 def post(client: TestClient, path: str, body: Mapping[str, object], expected: int) -> dict[str, object]:

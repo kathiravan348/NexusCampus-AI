@@ -33,6 +33,14 @@ function scheduled() {
   return row;
 }
 
+const tap = (action: string, more: object = {}) => ({
+  action,
+  at: new Date().toISOString(),
+  clientId: crypto.randomUUID(),
+  deviceId: "dev-1",
+  ...more,
+});
+
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   vi.useRealTimers();
@@ -47,21 +55,35 @@ it("starts and ends a trip once with a delay", async () => {
   vi.setSystemTime(new Date("2026-12-19T12:00:00Z"));
   const row = scheduled();
   const path = `/transport-trips/${row.id}/status`;
-  const started = await write(path, { action: "start" });
+  const start = tap("start", { at: "2026-12-19T11:20:00Z" });
+  const started = await write(path, start);
   expect(started.status).toBe(200);
-  expect(TransportTripSchema.parse(await started.json()).startedAt).toBeTruthy();
-  expect((await write(path, { action: "start" })).status).toBe(409);
-  const ended = await write(path, { action: "end", delayMinutes: 20 });
+  expect(TransportTripSchema.parse(await started.json()).startedAt).toBe("2026-12-19T11:20:00Z");
+  expect((await write(path, tap("start"))).status).toBe(409);
+  expect((await write(path, start)).status).toBe(200);
+  expect((await write(path, { ...start, deviceId: "dev-other" })).status).toBe(409);
+  const ended = await write(path, tap("end", { at: "2026-12-19T09:00:00Z", delayMinutes: 20 }));
   expect(ended.status).toBe(200);
   expect(TransportTripSchema.parse(await ended.json())).toMatchObject({
     status: "completed",
     delayMinutes: 20,
+    endedAt: "2026-12-19T11:20:00Z",
   });
   expect((await write(path, { action: "cancel" })).status).toBe(409);
   scheduled();
   const cancelled = await write(path, { action: "cancel" });
   expect(cancelled.status).toBe(200);
   expect(TransportTripSchema.parse(await cancelled.json()).status).toBe("cancelled");
+});
+
+it("keeps the clock of a device within reason", async () => {
+  const row = scheduled();
+  const path = `/transport-trips/${row.id}/status`;
+  const early = new Date(Date.parse(row.date) - 3 * 86_400_000).toISOString();
+  expect((await write(path, tap("start", { at: early }))).status).toBe(422);
+  const ahead = await write(path, tap("start", { at: "2999-01-01T00:00:00Z" }));
+  const { startedAt } = TransportTripSchema.parse(await ahead.json());
+  expect(Date.parse(startedAt!)).toBeLessThanOrEqual(Date.now());
 });
 
 it("appends one scan per client and device, with private errors and audit fields", async () => {
@@ -172,6 +194,7 @@ it("counts distinct linked guardians in a delay alert", async () => {
   });
   expect(repeated.status).toBe(201);
   expect(DelayAlertSchema.parse(await repeated.json()).recipients).toBe(alert.recipients);
+  expect([alert.delivered, alert.failed]).toEqual([alert.recipients, 0]);
   expect(alert).not.toHaveProperty("learnerId");
   expect(alert).not.toHaveProperty("guardianId");
 });

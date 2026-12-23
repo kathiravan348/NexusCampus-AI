@@ -109,6 +109,8 @@ class DelayAlertOut(Contract):
     sent_at: datetime
     sent_by_staff_profile_id: str
     recipients: int
+    delivered: int
+    failed: int
 
 
 class RouteSuggestionOut(Contract):
@@ -215,13 +217,23 @@ class DecisionIn(WriteInput):
     decision: Literal["accepted", "edited", "rejected"]
 
 
+class TripCancelIn(WriteInput):
+    action: Literal["cancel"]
+
+
 class TripStartIn(WriteInput):
-    action: Literal["start", "cancel"]
+    action: Literal["start"]
+    at: UtcInstant
+    client_id: ClientId
+    device_id: RecordId | None
 
 
 class TripEndIn(WriteInput):
     action: Literal["end"]
     delay_minutes: Delay | None
+    at: UtcInstant
+    client_id: ClientId
+    device_id: RecordId | None
 
 
 class BoardingScanIn(WriteInput):
