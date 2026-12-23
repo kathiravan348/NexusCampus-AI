@@ -214,3 +214,5 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-19 | NEX-534 | All 73 review-browser tests passed in 5m 11.2s with 12 workers and bundled Chromium, above the 3m soft budget (admin menus now open 70+ screens sequentially with Stage 6). |
 | 2026-12-21 | NEX-654 | Full backend-check passed 1,589 tests in 6m 12.5s against the 3m soft budget. The targeted security and DB suite passed 54 tests in 152.87s, seed regressions passed 14 in 69.86s, and task:check passed in 36.30s. |
 | 2026-12-21 | NEX-655 | `task:check` passed in 7m 03.8s against the 3m soft budget: affected tests 3m 11.7s (budget 2m), build 3m 15.1s (budget 3m), including Storybook 3m 14.5s (budget 2m). Focused NoticesTab tests passed 3/3 in 7.97s. |
+| 2026-12-23 | NEX-683 | The review-browser run with the Stage 7 menus took 8.0m for 73 tests (12 workers): 71 passed, 2 stopped on a blank first page (cause and fix: NEX-736, D282). |
+| 2026-12-23 | NEX-736 | The same screens now run as 119 shorter tests in 6.4m, all passed, against the 3m soft budget (10 repeated administrator tours removed, long tours in parts). |

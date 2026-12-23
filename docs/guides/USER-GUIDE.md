@@ -1138,6 +1138,7 @@ This screen requires an internet connection: when offline, **Needs a connection*
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
 - **Working offline:** after the first visit, a "Ready to work offline" message confirms the app itself is saved on this device, so it opens without a connection. What data you can read offline follows each module's offline level; private settings (L0) still need a connection.
+- **A blank page:** if your browser drops a part of the app while it starts, the page reloads once by itself. If it stays blank, check the connection and reload it.
 - **Updating:** when a new version has downloaded, a notice says "A new version of NexusCampus is ready." Choose **Reload** to switch now, or **Later** to keep working; the new version starts the next time all app tabs are closed.
 
 ## Installing NexusCampus on your own server
