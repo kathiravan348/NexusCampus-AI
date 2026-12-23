@@ -78,7 +78,7 @@ function identityOf(viewer: Viewer) {
   };
 }
 
-function scopeOf(viewer: Viewer) {
+export function scopeOf(viewer: Viewer) {
   const { staffIds, roleIds } = identityOf(viewer);
   const fields = new Map(
     visibleDatasets(viewer).map((row) => [row.code, new Set(row.fields.map((f) => f.key))]),

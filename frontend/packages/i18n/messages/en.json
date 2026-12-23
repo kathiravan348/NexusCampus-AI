@@ -35767,6 +35767,74 @@
     "message": "Why this draft",
     "description": "Heading above the reasons of an AI draft."
   },
+  "m74.schedule.pause": {
+    "message": "Pause",
+    "description": "Button that pauses a report schedule."
+  },
+  "m74.schedule.pauseTitle": {
+    "message": "Pause this schedule?",
+    "description": "Question before pausing a report schedule."
+  },
+  "m74.schedule.pauseBody": {
+    "message": "Nobody receives this report until somebody resumes it.",
+    "description": "Explains pausing a report schedule."
+  },
+  "m74.schedule.pausedDone": {
+    "message": "Paused.",
+    "description": "Shown after pausing a report schedule."
+  },
+  "m74.schedule.resume": {
+    "message": "Resume",
+    "description": "Button that resumes a report schedule."
+  },
+  "m74.schedule.resumeTitle": {
+    "message": "Resume this schedule?",
+    "description": "Question before resuming a report schedule."
+  },
+  "m74.schedule.resumeBody": {
+    "message": "The report is sent again from the next planned time.",
+    "description": "Explains resuming a report schedule."
+  },
+  "m74.schedule.resumedDone": {
+    "message": "Resumed.",
+    "description": "Shown after resuming a report schedule."
+  },
+  "m74.draft.save": {
+    "message": "Save as report",
+    "description": "Button that saves an AI draft as a report."
+  },
+  "m74.draft.saveTitle": {
+    "message": "Save this draft as a report?",
+    "description": "Question before saving an AI draft as a report."
+  },
+  "m74.draft.saveBody": {
+    "message": "Only you can see the report. It is not run now.",
+    "description": "Explains saving an AI draft as a report."
+  },
+  "m74.draft.name": {
+    "message": "Name of the report",
+    "description": "Field for the name of a new report."
+  },
+  "m74.draft.saved": {
+    "message": "Saved. You find it under Reports.",
+    "description": "Shown after saving an AI draft as a report."
+  },
+  "m74.draft.reject": {
+    "message": "Dismiss",
+    "description": "Button that turns an AI draft down."
+  },
+  "m74.draft.rejectTitle": {
+    "message": "Dismiss this draft?",
+    "description": "Question before turning an AI draft down."
+  },
+  "m74.draft.rejectBody": {
+    "message": "No report is made. This cannot be undone.",
+    "description": "Explains turning an AI draft down."
+  },
+  "m74.draft.rejected": {
+    "message": "Dismissed.",
+    "description": "Shown after turning an AI draft down."
+  },
   "m74.decision.pending": {
     "message": "Not decided",
     "description": "Decision on an AI draft."

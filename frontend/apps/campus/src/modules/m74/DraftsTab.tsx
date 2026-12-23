@@ -2,9 +2,10 @@ import { useText } from "@nexus/i18n";
 import { useReportDrafts } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { DraftDecision } from "./DraftDecision";
 import { card, MoreRows, ReportShape } from "./shared";
 
-/** Report drafts the AI suggested from a question. It never runs one (D216 rule 2); deciding comes in NEX-764. */
+/** Report drafts the AI suggested from a question. It never runs one (D216 rule 2). */
 export function DraftsTab() {
   const t = useText();
   const query = useReportDrafts();
@@ -33,6 +34,7 @@ export function DraftsTab() {
                     <li key={reason}>{reason}</li>
                   ))}
                 </ul>
+                <DraftDecision row={row} />
               </li>
             ))}
           </ul>

@@ -282,3 +282,13 @@ export const NlReportDraftSchema = z
     }
   });
 export type NlReportDraft = z.infer<typeof NlReportDraftSchema>;
+
+/** A person's answer to an AI draft. Accepting saves it as that person's own private report; nothing is run (D262). */
+export const ReportDraftDecisionInputSchema = z.discriminatedUnion("decision", [
+  z.strictObject({ decision: z.literal("accepted"), name: NameSchema }),
+  z.strictObject({ decision: z.literal("rejected") }),
+]);
+export type ReportDraftDecisionInput = z.infer<typeof ReportDraftDecisionInputSchema>;
+
+export const ReportScheduleStatusInputSchema = z.strictObject({ active: z.boolean() });
+export type ReportScheduleStatusInput = z.infer<typeof ReportScheduleStatusInputSchema>;
