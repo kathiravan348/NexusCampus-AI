@@ -1,4 +1,5 @@
 import type * as C from "@nexus/contracts";
+import * as T from "../fixtures/trust-centre";
 import * as F from "./fixtures";
 
 /** A mutable deep copy typed by its contract (not the fixture literals), so write handlers can add any valid row. */
@@ -48,6 +49,10 @@ function createControlDb() {
     subProcessors: clone<C.SubProcessor>(F.SUB_PROCESSORS),
     certifications: clone<C.Certification>(F.CERTIFICATIONS),
     incidents: clone<C.SecurityIncident>(F.SECURITY_INCIDENTS),
+    /** The public trust centre (D269). */
+    publicStatus: structuredClone(T.TRUST_STATUS) as C.Trust.ServiceStatus,
+    publicIncidents: clone<C.Trust.StatusIncident>(T.TRUST_INCIDENTS),
+    publicCertificates: clone<C.Trust.Certification>(T.TRUST_CERTIFICATIONS),
     dpas: clone<C.DpaRecord>(F.DPA_RECORDS),
     projects: clone<C.ImplementationProject>(F.IMPLEMENTATION_PROJECTS),
     metrics: clone<C.BusinessMetrics>(F.BUSINESS_METRICS),

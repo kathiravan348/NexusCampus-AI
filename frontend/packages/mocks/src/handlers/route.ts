@@ -82,10 +82,16 @@ export function get(
 /** A mock-only route that needs no tenant or user headers (e.g. the demo sign-in list). */
 export function getPublic(
   path: string,
-  resolve: (ctx: { url: URL; scenario: Scenario | null }) => Response,
+  resolve: (ctx: {
+    url: URL;
+    scenario: Scenario | null;
+    params: Readonly<Record<string, unknown>>;
+  }) => Response,
 ): HttpHandler {
-  return http.get(`*${API_BASE}${path}`, ({ request }) =>
-    run(request, () => resolve({ url: new URL(request.url), scenario: readScenario(request) })),
+  return http.get(`*${API_BASE}${path}`, ({ request, params }) =>
+    run(request, () =>
+      resolve({ url: new URL(request.url), scenario: readScenario(request), params }),
+    ),
   );
 }
 

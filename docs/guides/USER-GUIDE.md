@@ -1039,11 +1039,11 @@ Nothing can be changed here yet. This screen needs an internet connection.
 Anyone can read the public trust page at `/trust` without signing in. It holds nothing about any institution or person. Choose English, Hindi or Tamil under **Language**. In the app, open **Trust centre** to see the same information.
 
 - **Service status** shows which parts are **Working**, **Slow** or **Down**, and the **Incidents** with their updates.
-- **Certifications** shows which standards are **Certified**, **In progress**, **Planned** or **Expired**. Reports cannot be downloaded yet.
+- **Certifications** shows which standards are **Certified**, **In progress**, **Planned** or **Expired**. **Download the report** opens a public report. A report under a confidentiality agreement is asked for from Nexus.
 - **Who processes data** lists the outside companies, the kinds of data they process and the countries.
 - **Where our data is kept** appears only for owners and administrators. It shows your own institution's data and marks anything **Outside your home region**.
 
-Nothing can be changed here. This screen needs an internet connection.
+Only Nexus can change what is shown here. This screen needs an internet connection.
 
 ## Alumni & fundraising
 

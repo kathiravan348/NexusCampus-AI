@@ -60,6 +60,24 @@ describe("Trust centre (M82)", () => {
     expect(certificates.getAllByText("Certified")).toHaveLength(1);
   });
 
+  it("opens a public report, and offers none for a confidential one", async () => {
+    const opened = vi.spyOn(window, "open").mockReturnValue(null);
+    renderApp("/trust", { modules: MODULES });
+    const certificates = await list("Certifications");
+    expect(certificates.getAllByRole("button")).toHaveLength(1);
+    const button = certificates.getByRole("button", {
+      name: "Download the report: DPDP compliance assessment",
+    });
+    fireEvent.click(button);
+    await expect.poll(() => opened.mock.calls.length, T).toBe(1);
+    expect(opened.mock.calls[0]).toEqual([expect.stringMatching(/^https:/), "_blank", "noopener"]);
+    server.use(
+      http.get("*/trust/certifications/:id/report", () => new HttpResponse(null, { status: 404 })),
+    );
+    fireEvent.click(button);
+    expect(await certificates.findByRole("alert", {}, T)).toBeVisible();
+  });
+
   it("keeps the language that a visitor picks", async () => {
     const first = renderApp("/trust", { modules: MODULES });
     fireEvent.change(await screen.findByLabelText("Language", {}, T), {

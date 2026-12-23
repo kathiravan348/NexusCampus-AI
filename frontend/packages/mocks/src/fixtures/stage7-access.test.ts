@@ -32,7 +32,7 @@ const codes = STAGE7_PERMISSIONS.map(({ code }) => code);
 
 describe("Stage 7 access fixtures (D216)", () => {
   it("defines unique new permission codes for exactly the Stage 7 modules", () => {
-    expect(codes).toHaveLength(38);
+    expect(codes).toHaveLength(37);
     expect(codes).toEqual([
       "m73.group.read",
       "m73.catalogue.manage",
@@ -70,7 +70,6 @@ describe("Stage 7 access fixtures (D216)", () => {
       "m81.sustainability.manage",
       "m81.reports.approve",
       "m82.trust.read",
-      "m82.status.manage",
       "m82.residency.read",
     ]);
     expect(new Set(codes).size).toBe(codes.length);
@@ -116,6 +115,8 @@ describe("Stage 7 access fixtures (D216)", () => {
   });
 
   it("grants only the specified permissions to each system role", () => {
+    // The public trust centre belongs to platform staff (D250, D269).
+    expect(codes).not.toContain("m82.status.manage");
     expect(STAGE7_ROLE_PERMISSIONS.owner).toEqual(codes);
     expect(STAGE7_ROLE_PERMISSIONS.admin).toEqual(codes);
     expect(STAGE7_ROLE_PERMISSIONS.teacher).toEqual([

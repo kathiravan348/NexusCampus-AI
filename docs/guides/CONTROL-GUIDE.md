@@ -226,6 +226,13 @@ Menu **Staff** (super admin, security officer).
 
 Menu **Trust** (super admin, security officer).
 
+- **Public trust centre**: what everyone reads on the public trust page. Only a super admin or security officer can change
+  it. Never name an institution or a person there.
+  - **Service status**: choose **Change** next to a part. The overall state follows the worst part by itself.
+  - **Incidents**: **Report an incident**, then **Add an update** until it is **Solved**. An update cannot be changed or
+    taken back, and a solved incident is closed.
+  - **Certificates**: **Add a certificate** or **Change**. A certified or expired one needs both dates. A public report can
+    be downloaded by anyone while the certificate is valid. Adding the report file is not possible yet.
 - **Certifications**: ISO/IEC 27001, ISO/IEC 27701, SOC 2 Type II and CERT-In empanelment with **Planned**,
   **In audit**, **Certified** (and the expiry date) or **Lapsed**.
 - **Security incidents**: title, detection date and affected customers, severity, status and the **Breach

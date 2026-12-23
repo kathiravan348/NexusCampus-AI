@@ -3,6 +3,7 @@ import {
   CertificationSchema,
   DataResidencyReportSchema,
   ServiceStatusSchema,
+  overallState,
   StatusIncidentSchema,
   SubProcessorSchema,
 } from "./trust";
@@ -87,6 +88,14 @@ describe("public service status", () => {
     ]) {
       expect(ServiceStatusSchema.safeParse({ ...service, ...change }).success).toBe(false);
     }
+  });
+
+  it("takes the worst part's state as the overall state", () => {
+    const parts = (...states: Parameters<typeof overallState>[0][number]["status"][]) =>
+      overallState(states.map((status) => ({ status })));
+    expect(parts("operational", "operational")).toBe("operational");
+    expect(parts("maintenance", "degraded", "operational")).toBe("degraded");
+    expect(parts("partial_outage", "major_outage", "maintenance")).toBe("major_outage");
   });
 
   it("accepts resolved and open incidents, including simultaneous updates", () => {

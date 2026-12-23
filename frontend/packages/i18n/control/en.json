@@ -2491,6 +2491,238 @@
     "message": "Signed",
     "description": "Table column: date the agreement was signed."
   },
+  "p14.pub.title": {
+    "message": "Public trust centre",
+    "description": "Heading of the part that keeps the public trust page."
+  },
+  "p14.pub.intro": {
+    "message": "Everyone can read this on the public trust page. Never name an institution or a person here.",
+    "description": "Warns that these texts are public."
+  },
+  "p14.pub.status": {
+    "message": "Service status",
+    "description": "Heading of the state of each part of the service."
+  },
+  "p14.pub.overall": {
+    "message": "Overall",
+    "description": "Label before the overall state of the service."
+  },
+  "p14.pub.statusHint": {
+    "message": "The overall state follows the worst part by itself.",
+    "description": "Explains how the overall state is worked out."
+  },
+  "p14.pub.change": {
+    "message": "Change",
+    "description": "Button that changes a part or a certificate."
+  },
+  "p14.pub.changeOf": {
+    "message": "Change {name}",
+    "description": "Spoken name of the button that changes one part or certificate."
+  },
+  "p14.pub.save": {
+    "message": "Publish",
+    "description": "Button that publishes a change to the public trust page."
+  },
+  "p14.pub.saved": {
+    "message": "Published.",
+    "description": "Shown after a change was published."
+  },
+  "p14.pub.failed": {
+    "message": "That was not published. Try again.",
+    "description": "Shown when a change could not be published."
+  },
+  "p14.pub.state.operational": {
+    "message": "Working",
+    "description": "State of a part of the service."
+  },
+  "p14.pub.state.degraded": {
+    "message": "Slow",
+    "description": "State of a part of the service."
+  },
+  "p14.pub.state.partialOutage": {
+    "message": "Partly down",
+    "description": "State of a part of the service."
+  },
+  "p14.pub.state.majorOutage": {
+    "message": "Down",
+    "description": "State of a part of the service."
+  },
+  "p14.pub.state.maintenance": {
+    "message": "Maintenance",
+    "description": "State of a part of the service."
+  },
+  "p14.pub.part.api": {
+    "message": "Data service",
+    "description": "Part of the service."
+  },
+  "p14.pub.part.webApp": {
+    "message": "Website and app",
+    "description": "Part of the service."
+  },
+  "p14.pub.part.mobileSync": {
+    "message": "Mobile sync",
+    "description": "Part of the service."
+  },
+  "p14.pub.part.fileStorage": {
+    "message": "File storage",
+    "description": "Part of the service."
+  },
+  "p14.pub.part.aiGateway": {
+    "message": "AI assistant",
+    "description": "Part of the service."
+  },
+  "p14.pub.part.notifications": {
+    "message": "Notifications",
+    "description": "Part of the service."
+  },
+  "p14.pub.incidents": {
+    "message": "Public incidents",
+    "description": "Heading of the incidents on the public trust page."
+  },
+  "p14.pub.noIncidents": {
+    "message": "No incidents.",
+    "description": "Shown when there are no public incidents."
+  },
+  "p14.pub.newIncident": {
+    "message": "Report an incident",
+    "description": "Button and heading for a new public incident."
+  },
+  "p14.pub.publicHint": {
+    "message": "Everyone can read this. Do not name an institution or a person.",
+    "description": "Warns that the text is public."
+  },
+  "p14.pub.what": {
+    "message": "What is wrong",
+    "description": "Field for the title of an incident."
+  },
+  "p14.pub.impact": {
+    "message": "Impact",
+    "description": "Field for how serious an incident is."
+  },
+  "p14.pub.impact.minor": {
+    "message": "Small impact",
+    "description": "How serious an incident is."
+  },
+  "p14.pub.impact.major": {
+    "message": "Big impact",
+    "description": "How serious an incident is."
+  },
+  "p14.pub.impact.critical": {
+    "message": "Critical",
+    "description": "How serious an incident is."
+  },
+  "p14.pub.impact.maintenance": {
+    "message": "Planned maintenance",
+    "description": "How serious an incident is."
+  },
+  "p14.pub.affected": {
+    "message": "Affected parts",
+    "description": "Heading of the list of parts to tick."
+  },
+  "p14.pub.message": {
+    "message": "Message",
+    "description": "Field for the text of an incident update."
+  },
+  "p14.pub.addUpdate": {
+    "message": "Add an update",
+    "description": "Button that adds an update to an incident."
+  },
+  "p14.pub.updateOf": {
+    "message": "Add an update to {name}",
+    "description": "Spoken name of the button that adds an update to one incident."
+  },
+  "p14.pub.updateHint": {
+    "message": "Everyone can read this. A published update cannot be changed, and a solved incident is closed.",
+    "description": "Explains what publishing an update does."
+  },
+  "p14.pub.progress.investigating": {
+    "message": "Looking into it",
+    "description": "How far an incident is."
+  },
+  "p14.pub.progress.identified": {
+    "message": "Cause found",
+    "description": "How far an incident is."
+  },
+  "p14.pub.progress.monitoring": {
+    "message": "Keeping watch",
+    "description": "How far an incident is."
+  },
+  "p14.pub.progress.resolved": {
+    "message": "Solved",
+    "description": "How far an incident is."
+  },
+  "p14.pub.certificates": {
+    "message": "Public certificates",
+    "description": "Heading of the certificates on the public trust page."
+  },
+  "p14.pub.newCertificate": {
+    "message": "Add a certificate",
+    "description": "Button and heading for a new certificate."
+  },
+  "p14.pub.certificateHint": {
+    "message": "Say \"Certified\" only when the certificate has been issued.",
+    "description": "Warns against claiming a certificate too early."
+  },
+  "p14.pub.cert.inProgress": {
+    "message": "In progress",
+    "description": "State of a certificate."
+  },
+  "p14.pub.cert.expired": {
+    "message": "Expired",
+    "description": "State of a certificate."
+  },
+  "p14.pub.standard": {
+    "message": "Standard",
+    "description": "Field for the standard of a certificate."
+  },
+  "p14.pub.standard.gdpr": {
+    "message": "GDPR",
+    "description": "Name of a privacy law; keep it as it is."
+  },
+  "p14.pub.standard.dpdp": {
+    "message": "DPDP",
+    "description": "Name of a privacy law; keep it as it is."
+  },
+  "p14.pub.standard.other": {
+    "message": "Another standard",
+    "description": "Choice for a standard that is not in the list."
+  },
+  "p14.pub.name": {
+    "message": "Name",
+    "description": "Field for the name of a certificate."
+  },
+  "p14.pub.issuer": {
+    "message": "Issued by",
+    "description": "Field for who issued a certificate."
+  },
+  "p14.pub.from": {
+    "message": "Valid from",
+    "description": "Field for the first valid day."
+  },
+  "p14.pub.until": {
+    "message": "Valid until",
+    "description": "Field for the last valid day."
+  },
+  "p14.pub.report": {
+    "message": "Report",
+    "description": "Field for who may read the report of a certificate."
+  },
+  "p14.pub.report.none": {
+    "message": "No report shared",
+    "description": "Who may read the report of a certificate."
+  },
+  "p14.pub.report.nda": {
+    "message": "Report under a confidentiality agreement",
+    "description": "Who may read the report of a certificate."
+  },
+  "p14.pub.report.public": {
+    "message": "Report open to everyone",
+    "description": "Who may read the report of a certificate."
+  },
+  "p14.pub.reportGone": {
+    "message": "The report is taken off the certificate and cannot be shared again from here.",
+    "description": "Warns before a report is withdrawn."
+  },
   "p15.nav": {
     "message": "Projects",
     "description": "Menu item and page title of implementation projects (onboarding, data moves, installs, training)."

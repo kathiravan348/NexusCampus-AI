@@ -1,4 +1,4 @@
-import { Trust, pageSchema } from "@nexus/contracts";
+import { FileLinkSchema, Trust, pageSchema } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -28,6 +28,27 @@ afterEach(() => {
   resetMockDb();
 });
 afterAll(() => server.close());
+
+describe("M82 public reports", () => {
+  const report = (id: string) => open(`/trust/certifications/${id}/report`);
+
+  it("links only to a public report of a valid certificate, without naming the file", async () => {
+    const row = mockDb.trustCertifications.find(({ reportAccess }) => reportAccess === "public")!;
+    const link = FileLinkSchema.parse(await body(await report(row.id)));
+    expect(link.url).not.toContain(row.reportFileId);
+    expect(Date.parse(link.expiresAt) - Date.now()).toBeLessThanOrEqual(5 * 60_000);
+    row.validUntil = "2026-07-01";
+    expect((await report(row.id)).status).toBe(404);
+  });
+
+  it("answers the same for a confidential, a missing and an unknown report", async () => {
+    const others = mockDb.trustCertifications.filter((row) => row.reportAccess !== "public");
+    expect(others.some((row) => row.reportAccess === "nda")).toBe(true);
+    for (const id of [...others.map((row) => row.id), "nothing"]) {
+      expect((await report(id)).status, id).toBe(404);
+    }
+  });
+});
 
 describe("M82 public pages", () => {
   it("load without sign-in", async () => {

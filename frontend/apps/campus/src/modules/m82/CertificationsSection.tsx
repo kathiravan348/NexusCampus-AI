@@ -3,6 +3,7 @@ import { formatDate, useText } from "@nexus/i18n";
 import { useCertifications } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ReportButton } from "./ReportButton";
 import { card, todayUtc, type TrustFormat } from "./shared";
 
 const STATUS = {
@@ -56,6 +57,9 @@ export function CertificationsSection({ format }: { readonly format: TrustFormat
                   <p className="text-body-sm text-text-secondary">
                     {t(row.reportAccess === "nda" ? "m82.cert.reportNda" : "m82.cert.reportPublic")}
                   </p>
+                )}
+                {row.reportAccess === "public" && stateOf(row) === "certified" && (
+                  <ReportButton id={row.id} name={row.name} />
                 )}
               </li>
             );
