@@ -147,6 +147,11 @@
 /api/v1/meal-plans m54.menu.read
 /api/v1/media-items m91.media.read
 /api/v1/menu-items m54.menu.read
+/api/v1/mobile-app-builds m77.apps.read m77.apps.manage
+/api/v1/mobile-app-listings m77.apps.read m77.apps.manage
+/api/v1/mobile-app-profiles m77.apps.read m77.apps.manage
+/api/v1/mobile-app-releases m77.apps.read m77.apps.manage
+/api/v1/mobile-app-signing-keys m77.apps.manage
 /api/v1/notices m24.notices.read
 /api/v1/notification-deliveries m07.template.manage
 /api/v1/notification-preferences m07.preference.manage
