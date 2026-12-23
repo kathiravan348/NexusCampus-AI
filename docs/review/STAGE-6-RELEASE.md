@@ -20,7 +20,7 @@
 | AI evaluation (nexus-ai-eval, fake provider) | **Pass** — 5 / 5 |
 | Demo seed (two runs, compare counts and sealed values) | **Pass** — dev DB at `0116`; `nexus-seed --clear`, then `nexus-seed` twice gave identical counts; the 32 sealed Stage 6 columns hold 106 values, all `v1:` |
 | Guides | Both API and database indexes reference all 16 Stage 6 module guides in campus-life; all 32 files exist. |
-| Compose install / upgrade / backup (0099–0116) | Owner item; pending. |
+| Compose install / upgrade / backup | Done 2026-12-23 from the released Stage 6: [STAGE-6-COMPLETION.md](STAGE-6-COMPLETION.md) (Owner item 8). |
 
 ## 2. Stage 6 build tasks
 
@@ -52,7 +52,7 @@ The security report records plain personal notes, contextual text and verificati
 5. Proposed task: prove service-level permissions on the 107 module-only operations and ids-only audit/telemetry across all modules; the route walk found zero unguarded and zero wrong-module routes across 287 routes.
 6. Proposed task: verify live AI generation has the approved inputs, excludes M61/M62 sealed text and labels outputs, with source/reason retention and human decision gates. Keep outside-provider generation deferred until configured.
 7. Native-speaker review of Stage 6 Hindi and Tamil strings.
-8. Compose install/upgrade/backup test of 0099–0116 on a Stage 5 install.
+8. Compose install/upgrade/backup test of 0099–0116 on a Stage 5 install. *(2026-12-23: install, upgrade `0119` → `0133`, backup and restore done on a Stage 6 install with demo data, see [STAGE-6-COMPLETION.md](STAGE-6-COMPLETION.md) §4–5; the step from Stage 5 is not tested.)*
 9. Live proof of M68 in SSO-only ten-nb (us region); parity already passed, employer portal links remain deferred (D204).
 10. Release approval after reviewer results and disposition of findings.
-11. Mock e2e now takes 6 m 40 s against a 180 s budget and two persona screens hit the 10 s heading wait under load (pass alone). Proposed task: split the e2e run or raise the per-screen wait for the persona sweep.
+11. Mock e2e now takes 6 m 40 s against a 180 s budget and two persona screens hit the 10 s heading wait under load (pass alone). Proposed task: split the e2e run or raise the per-screen wait for the persona sweep. *(2026-12-23: the persona tour is split and a dropped start script reloads once (NEX-736); 119 of 119 pass in 6.4 minutes. The 180 s budget is still exceeded.)*
