@@ -117,6 +117,10 @@
 /api/v1/institutions/{institution_id}/profile m01.institution.read
 /api/v1/internships m68.internship.read
 /api/v1/internships/{row_id}/hours m68.internship.read
+/api/v1/iot-devices m80.devices.read m80.energy.decide
+/api/v1/iot-energy-meters m80.devices.read m80.energy.decide
+/api/v1/iot-energy-suggestions m80.energy.decide
+/api/v1/iot-readings m80.devices.read m80.energy.decide
 /api/v1/issued-credentials m45.credential.read
 /api/v1/issued-credentials/hidden m45.credential.read
 /api/v1/issued-credentials/{credential_id} m45.credential.read
