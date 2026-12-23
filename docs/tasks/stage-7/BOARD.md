@@ -153,5 +153,5 @@
 | NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | done | Claude | 711 |
 | NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | done | Gemini | — |
 | NEX-736 | E2E: run time and load waits (D213 item 11), the two 10 s heading waits | D | done | Claude | — |
-| NEX-737 | Stage 6 completion harden: parity for changed routes, guides, hi / ta texts, i18n, V-1…V-7 on the SP rows, Compose upgrade test through the new migrations | D | draft | — | 711–736 |
+| NEX-737 | Stage 6 completion harden: parity for changed routes, guides, hi / ta texts, i18n, V-1…V-7 on the SP rows, Compose upgrade test through the new migrations | D | planned | → Claude | 711–736 |
 | NEX-757 | Fix: hostel gate test leaves guardian links behind, which makes other database tests fail now and then | D | done | Claude | 713 |
