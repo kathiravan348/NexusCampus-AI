@@ -51,7 +51,10 @@
 | NEX-773 | Mock writes + screens (M73): group settings and overrides (D260) — **SP** | C | done | Claude | 763 |
 | NEX-774 | Mock writes + screens (M73): royalty statements, append-only (D261) — **SP** | C | done | Claude | 763 |
 | NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
-| NEX-764 | Result rows contract, mock writes + screens (M74): build, run, export, schedule, share, draft decisions — split (D249) — **SP** | C | draft | — | 674 |
+| NEX-764 | Mock writes + screens (M74): AI draft decisions, pause and resume schedules (D262) — **SP** | C | planned | → Claude | 674 |
+| NEX-775 | Result rows contract, run a report on screen, dashboard results (M74) — split (D262) — **SP** | C | draft | — | 764 |
+| NEX-776 | Export a report to a file, export right and audit (M74) — split (D262) — **SP** | C | draft | — | 775 |
+| NEX-777 | Make, edit and share reports, schedules and dashboards (M74) — split (D262) — **SP** | C | draft | — | 775 |
 | NEX-675 | Screens (M82): public trust page, in-app trust centre, residency report — **SP** | C | done | Claude | 756 |
 | NEX-765 | Trust centre upkeep (M82): status, incidents and certificates edited by platform staff in the control app; report downloads; take `m82.status.manage` from tenant roles (D250) — **SP** | C | draft | — | 675 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks, read only (D252) — **SP** | C | done | Claude | 671 |
@@ -68,7 +71,7 @@
 | NEX-771 | Smart campus actions (M80): add and retire devices, withdraw certificates, decide energy ideas (D257) — **SP** | C | draft | — | 681 |
 | NEX-682 | Screens (M81): sustainability and carbon reports, read only (D258) — **SP** | C | done | Claude | 762 |
 | NEX-772 | Sustainability actions (M81): enter usage, own factors, make, approve and withdraw reports, decide AI texts (D258) — **SP** | C | draft | — | 682 |
-| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682, 763–774 |
+| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | draft | — | 673–682, 763–777 |
 | NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | draft | — | 683 |
 | NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0120` | D | draft | — | 656–684 |
 | NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0121` | D | draft | — | 685 |

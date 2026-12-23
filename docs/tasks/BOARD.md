@@ -15,7 +15,7 @@
 | 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
 | 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
 | 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–655 | **done** — released 2026-12-21 (D215) |
-| 7 | Enterprise & ecosystem | [`stage-7/BOARD.md`](stage-7/BOARD.md) | NEX-656–774 (685–710 estimates, D217; 711–737 Stage 6 completion, D218; 738–756 splits; 757 test fix; 758–774 splits) | **current** — design (D216); module order approved (D224) |
+| 7 | Enterprise & ecosystem | [`stage-7/BOARD.md`](stage-7/BOARD.md) | NEX-656–777 (685–710 estimates, D217; 711–737 Stage 6 completion, D218; 738–756 splits; 757 test fix; 758–777 splits) | **current** — design (D216); module order approved (D224) |
 
 ## Rules
 - The planner opens the next stage's folder (`stage-N/BOARD.md` + task files) at the current stage's freeze, and
