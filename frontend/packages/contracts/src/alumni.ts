@@ -164,6 +164,8 @@ export const DonationSchema = z
     receiptNumber: trimmed(40).nullable(),
     receivedAt: UtcDateTimeSchema,
     refundedAt: UtcDateTimeSchema.nullable(),
+    /** The M19 journal entry that reverses a refunded gift; null until accounting posts it (D281). */
+    refundEntryId: IdSchema.nullable(),
   })
   .superRefine((d, ctx) => {
     if ((d.alumnusId === null) !== (d.donorName !== null)) {
@@ -174,6 +176,9 @@ export const DonationSchema = z
     }
     if (d.refundedAt !== null && at(d.refundedAt) < at(d.receivedAt)) {
       issue(ctx, "refundedAt", "refundedAt is before receivedAt");
+    }
+    if (d.refundEntryId !== null && d.refundedAt === null) {
+      issue(ctx, "refundEntryId", "Only a refunded gift has a refund entry");
     }
   });
 export type Donation = z.infer<typeof DonationSchema>;
@@ -207,6 +212,20 @@ export type DonorSegment = z.infer<typeof DonorSegmentSchema>;
 export const AppealDraftDecisionSchema = z.enum(["pending", "accepted", "edited", "rejected"]);
 export type AppealDraftDecision = z.infer<typeof AppealDraftDecisionSchema>;
 
+/** How an appeal went out: counts of people only, delivered and failed from the M07 delivery log (D281). */
+export const AppealSendingSchema = z.strictObject({
+  sentAt: UtcDateTimeSchema,
+  sentByStaffProfileId: IdSchema,
+  /** The accepted donor segment it went to; null = every alumnus who agreed to be contacted. */
+  segmentId: IdSchema.nullable(),
+  recipients: z.int().min(1),
+  /** Consenting alumni without a person record: they got nothing. */
+  notReachable: z.int().min(0),
+  delivered: z.int().min(0),
+  failed: z.int().min(0),
+});
+export type AppealSending = z.infer<typeof AppealSendingSchema>;
+
 /** AI appeal draft for a campaign. A person decides and sends it, never the AI. */
 export const AppealDraftSchema = z
   .strictObject({
@@ -222,6 +241,20 @@ export const AppealDraftSchema = z
     decidedByStaffProfileId: IdSchema.nullable(),
     decidedAt: UtcDateTimeSchema.nullable(),
     createdAt: UtcDateTimeSchema,
+    /** Set once a person sent it; only an accepted or edited draft can be sent. */
+    sending: AppealSendingSchema.nullable(),
   })
-  .superRefine((d, ctx) => checkDecided(ctx, d.decision !== "pending", d));
+  .superRefine((d, ctx) => {
+    checkDecided(ctx, d.decision !== "pending", d);
+    if (d.sending === null) return;
+    if (d.decision !== "accepted" && d.decision !== "edited") {
+      issue(ctx, "sending", "Only an approved draft can be sent");
+    }
+    if (d.decidedAt !== null && at(d.sending.sentAt) < at(d.decidedAt)) {
+      issue(ctx, "sending", "sentAt is before decidedAt");
+    }
+    if (d.sending.delivered + d.sending.failed > d.sending.recipients) {
+      issue(ctx, "sending", "delivered and failed exceed recipients");
+    }
+  });
 export type AppealDraft = z.infer<typeof AppealDraftSchema>;

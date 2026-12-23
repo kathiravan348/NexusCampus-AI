@@ -304174,7 +304174,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304194,7 +304195,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-002",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304214,7 +304216,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-003",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": "2026-12-10T10:00:00Z"
+            "refundedAt": "2026-12-10T10:00:00Z",
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304235,6 +304238,7 @@
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
             "refundedAt": null,
+            "refundEntryId": null,
             "unexpectedField": 1
           },
           "valid": false,
@@ -304254,7 +304258,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304274,7 +304279,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304294,7 +304300,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304313,7 +304320,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304333,7 +304341,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304353,7 +304362,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304372,7 +304382,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304392,7 +304403,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": true
@@ -304412,7 +304424,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304431,7 +304444,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304451,7 +304465,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304470,7 +304485,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304490,7 +304506,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304510,7 +304527,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304529,7 +304547,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304549,7 +304568,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304569,7 +304589,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304588,7 +304609,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304608,7 +304630,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304628,7 +304651,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304647,7 +304671,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304667,7 +304692,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304687,7 +304713,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304706,7 +304733,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304726,7 +304754,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304746,7 +304775,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304765,7 +304795,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304785,7 +304816,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": true
@@ -304805,7 +304837,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304824,7 +304857,8 @@
             "providerReference": "pay_demo_0001",
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304844,7 +304878,8 @@
             "anonymous": null,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304864,7 +304899,8 @@
             "anonymous": "yes",
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304883,7 +304919,8 @@
             "providerReference": "pay_demo_0001",
             "anonymous": false,
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304903,7 +304940,8 @@
             "anonymous": false,
             "receiptNumber": null,
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -304923,7 +304961,8 @@
             "anonymous": false,
             "receiptNumber": 12345,
             "receivedAt": "2026-12-05T09:00:00Z",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304942,7 +304981,8 @@
             "providerReference": "pay_demo_0001",
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304962,7 +305002,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": null,
-            "refundedAt": null
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -304982,26 +305023,8 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": 12345,
-            "refundedAt": null
-          },
-          "valid": false,
-          "shapeValid": false
-        },
-        {
-          "sample": {
-            "id": "aldn-nb-online",
-            "tenantId": "ten-nb",
-            "alumnusId": "alumn-nb-jordan",
-            "donorName": null,
-            "campaignId": "alcp-nb-library",
-            "fundId": "endf-nb-library",
-            "amount": 5000,
-            "currency": "USD",
-            "method": "online",
-            "providerReference": "pay_demo_0001",
-            "anonymous": false,
-            "receiptNumber": "AL-RC-NB-001",
-            "receivedAt": "2026-12-05T09:00:00Z"
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": false,
           "shapeValid": false
@@ -305021,7 +305044,69 @@
             "anonymous": false,
             "receiptNumber": "AL-RC-NB-001",
             "receivedAt": "2026-12-05T09:00:00Z",
+            "refundEntryId": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "aldn-nb-online",
+            "tenantId": "ten-nb",
+            "alumnusId": "alumn-nb-jordan",
+            "donorName": null,
+            "campaignId": "alcp-nb-library",
+            "fundId": "endf-nb-library",
+            "amount": 5000,
+            "currency": "USD",
+            "method": "online",
+            "providerReference": "pay_demo_0001",
+            "anonymous": false,
+            "receiptNumber": "AL-RC-NB-001",
+            "receivedAt": "2026-12-05T09:00:00Z",
+            "refundedAt": null,
+            "refundEntryId": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "aldn-nb-online",
+            "tenantId": "ten-nb",
+            "alumnusId": "alumn-nb-jordan",
+            "donorName": null,
+            "campaignId": "alcp-nb-library",
+            "fundId": "endf-nb-library",
+            "amount": 5000,
+            "currency": "USD",
+            "method": "online",
+            "providerReference": "pay_demo_0001",
+            "anonymous": false,
+            "receiptNumber": "AL-RC-NB-001",
+            "receivedAt": "2026-12-05T09:00:00Z",
             "refundedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "aldn-nb-online",
+            "tenantId": "ten-nb",
+            "alumnusId": "alumn-nb-jordan",
+            "donorName": null,
+            "campaignId": "alcp-nb-library",
+            "fundId": "endf-nb-library",
+            "amount": 5000,
+            "currency": "USD",
+            "method": "online",
+            "providerReference": "pay_demo_0001",
+            "anonymous": false,
+            "receiptNumber": "AL-RC-NB-001",
+            "receivedAt": "2026-12-05T09:00:00Z",
+            "refundedAt": null,
+            "refundEntryId": null
           },
           "valid": true,
           "shapeValid": true
@@ -305651,7 +305736,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": true,
           "shapeValid": true
@@ -305671,7 +305757,8 @@
             "decision": "edited",
             "decidedByStaffProfileId": "rp-nb-robert-staff",
             "decidedAt": "2026-12-10T10:00:00Z",
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": true,
           "shapeValid": true
@@ -305691,7 +305778,8 @@
             "decision": "rejected",
             "decidedByStaffProfileId": "rp-rv-tom-staff",
             "decidedAt": "2026-12-10T10:00:00Z",
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": true,
           "shapeValid": true
@@ -305712,6 +305800,7 @@
             "decidedByStaffProfileId": null,
             "decidedAt": null,
             "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null,
             "unexpectedField": 1
           },
           "valid": false,
@@ -305731,7 +305820,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305751,7 +305841,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305771,7 +305862,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305790,7 +305882,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305810,7 +305903,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305830,7 +305924,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305849,7 +305944,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305869,7 +305965,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305889,7 +305986,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305908,7 +306006,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305928,7 +306027,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305948,7 +306048,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305967,7 +306068,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -305987,7 +306089,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306007,7 +306110,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306026,7 +306130,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306046,7 +306151,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306066,7 +306172,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306085,7 +306192,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306105,7 +306213,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306125,7 +306234,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306142,7 +306252,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306160,7 +306271,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306178,7 +306290,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306197,7 +306310,8 @@
             ],
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306217,7 +306331,8 @@
             "decision": null,
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306237,7 +306352,8 @@
             "decision": 12345,
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306256,7 +306372,8 @@
             ],
             "decision": "pending",
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306276,7 +306393,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": true,
           "shapeValid": true
@@ -306295,7 +306413,8 @@
             ],
             "decision": "pending",
             "decidedByStaffProfileId": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306315,7 +306434,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": "2026-12-01T09:00:00Z"
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
           },
           "valid": true,
           "shapeValid": true
@@ -306334,7 +306454,8 @@
             ],
             "decision": "pending",
             "decidedByStaffProfileId": null,
-            "decidedAt": null
+            "decidedAt": null,
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306354,7 +306475,8 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": null
+            "createdAt": null,
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
@@ -306374,10 +306496,52 @@
             "decision": "pending",
             "decidedByStaffProfileId": null,
             "decidedAt": null,
-            "createdAt": 12345
+            "createdAt": 12345,
+            "sending": null
           },
           "valid": false,
           "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "alap-nb-library",
+            "tenantId": "ten-nb",
+            "campaignId": "alcp-nb-library",
+            "locale": "en-US",
+            "subject": "Support library renewal",
+            "body": "Help expand learning resources by contributing to the library renewal campaign.",
+            "aiGenerated": true,
+            "reasons": [
+              "Based on the library campaign purpose."
+            ],
+            "decision": "pending",
+            "decidedByStaffProfileId": null,
+            "decidedAt": null,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "alap-nb-library",
+            "tenantId": "ten-nb",
+            "campaignId": "alcp-nb-library",
+            "locale": "en-US",
+            "subject": "Support library renewal",
+            "body": "Help expand learning resources by contributing to the library renewal campaign.",
+            "aiGenerated": true,
+            "reasons": [
+              "Based on the library campaign purpose."
+            ],
+            "decision": "pending",
+            "decidedByStaffProfileId": null,
+            "decidedAt": null,
+            "createdAt": "2026-12-01T09:00:00Z",
+            "sending": null
+          },
+          "valid": true,
+          "shapeValid": true
         }
       ]
     },

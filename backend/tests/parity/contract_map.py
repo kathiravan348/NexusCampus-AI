@@ -368,11 +368,11 @@ from nexus.modules.m69.schemas import FileOut as InternationalFileOut
 from nexus.modules.m69.schemas import ProfileOut as InternationalProfileOut
 from nexus.modules.m69.schemas import TransferOut as CreditTransferOut
 from nexus.modules.m69.schemas import VisaOut as VisaRecordOut
+from nexus.modules.m70.outreach_schemas import DraftOut as AppealDraftOut
+from nexus.modules.m70.outreach_schemas import SegmentOut as DonorSegmentOut
 from nexus.modules.m70.schemas import AlumnusOut, CampaignOut, DonationOut
-from nexus.modules.m70.schemas import DraftOut as AppealDraftOut
 from nexus.modules.m70.schemas import EventOut as AlumniEventOut
 from nexus.modules.m70.schemas import FundOut as EndowmentFundOut
-from nexus.modules.m70.schemas import SegmentOut as DonorSegmentOut
 from nexus.modules.m71.schemas import (
     ResearchBudgetLineOut,
     ResearchEthicsApprovalOut,

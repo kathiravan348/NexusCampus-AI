@@ -9,6 +9,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
 import { DonationDialog, RefundDialog } from "./DonationDialogs";
 import { WriteNotice } from "./DialogFooter";
+import { RefundEntry } from "./RefundEntry";
 
 const METHOD_TONE: Readonly<Record<DonationMethod, "brand" | "info" | "neutral">> = {
   online: "brand",
@@ -176,6 +177,7 @@ function DonationCard({
         </span>
       </div>
       <RefundDialog donation={donation} />
+      <RefundEntry donation={donation} />
     </li>
   );
 }

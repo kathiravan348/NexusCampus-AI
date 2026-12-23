@@ -48,6 +48,7 @@ class JournalEntry(AccountingRow, Base):
     __tablename__ = "journal_entries"
     __table_args__ = (
         ForeignKeyConstraint(["institution_id", "tenant_id"], ["institutions.id", "institutions.tenant_id"]),
+        UniqueConstraint("id", "tenant_id", name="uq_journal_entries_ref_tenant"),
     )
 
     posted_on: Mapped[date] = mapped_column(Date())

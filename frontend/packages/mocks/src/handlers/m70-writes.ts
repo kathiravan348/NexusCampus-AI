@@ -19,6 +19,7 @@ const MANAGE = "m70.alumni.manage";
 export interface Context {
   tenantId: string;
   staffId: string;
+  permissions: ReadonlySet<string>;
   id: string | undefined;
   raw: unknown;
   now: string;
@@ -80,6 +81,7 @@ export function writeM70(
         const result = action({
           tenantId,
           staffId,
+          permissions: viewer.permissions,
           id: params["id"],
           raw,
           now: new Date().toISOString(),

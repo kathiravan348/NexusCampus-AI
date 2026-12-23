@@ -1868,6 +1868,14 @@
     "valid": true
   },
   {
+    "text": "Account the gift was booked to",
+    "valid": true
+  },
+  {
+    "text": "Account the refund was paid from",
+    "valid": true
+  },
+  {
     "text": "Account unavailable",
     "valid": true
   },
@@ -2601,6 +2609,10 @@
   },
   {
     "text": "All ages",
+    "valid": true
+  },
+  {
+    "text": "All alumni who agreed to be contacted",
     "valid": true
   },
   {
@@ -5645,6 +5657,10 @@
   },
   {
     "text": "Choose active accounts for all lines.",
+    "valid": true
+  },
+  {
+    "text": "Choose an account",
     "valid": true
   },
   {
@@ -17372,6 +17388,10 @@
     "valid": true
   },
   {
+    "text": "Nothing was sent. Nobody in this group can be reached, or the draft or campaign has changed.",
+    "valid": true
+  },
+  {
     "text": "Notices",
     "valid": true
   },
@@ -19328,6 +19348,10 @@
     "valid": true
   },
   {
+    "text": "Post refund to ledger",
+    "valid": true
+  },
+  {
     "text": "Post reply",
     "valid": true
   },
@@ -20713,6 +20737,14 @@
   },
   {
     "text": "Refund",
+    "valid": true
+  },
+  {
+    "text": "Refund is in the ledger",
+    "valid": true
+  },
+  {
+    "text": "Refund is not in the ledger yet",
     "valid": true
   },
   {
@@ -23184,6 +23216,10 @@
     "valid": true
   },
   {
+    "text": "Send appeal",
+    "valid": true
+  },
+  {
     "text": "Send broadcast",
     "valid": true
   },
@@ -23264,6 +23300,10 @@
     "valid": true
   },
   {
+    "text": "Sent by {name} on {time}",
+    "valid": true
+  },
+  {
     "text": "Sent home",
     "valid": true
   },
@@ -23277,6 +23317,10 @@
   },
   {
     "text": "Sent to the store.",
+    "valid": true
+  },
+  {
+    "text": "Sent to: {group}",
     "valid": true
   },
   {
@@ -25764,6 +25808,10 @@
     "valid": true
   },
   {
+    "text": "This adds one journal entry for the full refund. It cannot be changed afterwards.",
+    "valid": true
+  },
+  {
     "text": "This advice is already reviewed.",
     "valid": true
   },
@@ -26253,6 +26301,10 @@
   },
   {
     "text": "This test is not open yet.",
+    "valid": true
+  },
+  {
+    "text": "This text goes out by e-mail once, to alumni who agree to be contacted now. It cannot be called back.",
     "valid": true
   },
   {
@@ -28884,6 +28936,10 @@
     "valid": true
   },
   {
+    "text": "You can send this appeal once its campaign is live.",
+    "valid": true
+  },
+  {
     "text": "You can then ask for builds of it.",
     "valid": true
   },
@@ -29668,6 +29724,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# alumnus agreed to be contacted but is not linked to a person record, so nothing was sent to them.} other {# alumni agreed to be contacted but are not linked to a person record, so nothing was sent to them.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# bed} other {# beds}}",
     "valid": true
   },
@@ -29968,6 +30028,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# पूर्व छात्र संपर्क के लिए सहमत है, पर किसी व्यक्ति रिकॉर्ड से जुड़ा नहीं है, इसलिए उसे कुछ नहीं भेजा गया।} other {# पूर्व छात्र संपर्क के लिए सहमत हैं, पर किसी व्यक्ति रिकॉर्ड से जुड़े नहीं हैं, इसलिए उन्हें कुछ नहीं भेजा गया।}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# प्रतीक्षा में} other {# प्रतीक्षा में}}",
     "valid": true
   },
@@ -30245,6 +30309,10 @@
   },
   {
     "text": "{count, plural, one {# மாற்றம் ஒத்திசைக்கக் காத்திருக்கிறது} other {# மாற்றங்கள் ஒத்திசைக்கக் காத்திருக்கின்றன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# முன்னாள் மாணவர் ஒப்புக்கொண்டுள்ளார், ஆனால் நபர் பதிவுடன் இணைக்கப்படவில்லை. அதனால் அவருக்கு எதுவும் அனுப்பப்படவில்லை.} other {# முன்னாள் மாணவர்கள் ஒப்புக்கொண்டுள்ளனர், ஆனால் நபர் பதிவுடன் இணைக்கப்படவில்லை. அதனால் அவர்களுக்கு எதுவும் அனுப்பப்படவில்லை.}}",
     "valid": true
   },
   {
@@ -30833,6 +30901,10 @@
   },
   {
     "text": "{delivered} delivered · {queued} queued · {failed} failed",
+    "valid": true
+  },
+  {
+    "text": "{delivered} of {recipients} people reached",
     "valid": true
   },
   {
@@ -31696,6 +31768,10 @@
     "valid": true
   },
   {
+    "text": "{name} {time} அன்று அனுப்பினார்",
+    "valid": true
+  },
+  {
     "text": "{name} {version} जोड़ने का अनुरोध करें?",
     "valid": true
   },
@@ -31849,6 +31925,10 @@
   },
   {
     "text": "{name} ने {date} को समीक्षा की",
+    "valid": true
+  },
+  {
+    "text": "{name} ने {time} को भेजा",
     "valid": true
   },
   {
@@ -32276,7 +32356,15 @@
     "valid": true
   },
   {
+    "text": "{recipients} में से {delivered} लोगों तक पहुँचा",
+    "valid": true
+  },
+  {
     "text": "{recipients} பாதுகாவலர்களில் {delivered} பேருக்குச் சென்றடைந்தது",
+    "valid": true
+  },
+  {
+    "text": "{recipients} பேரில் {delivered} பேரைச் சென்றடைந்தது",
     "valid": true
   },
   {
@@ -33996,6 +34084,10 @@
     "valid": true
   },
   {
+    "text": "अपील भेजें",
+    "valid": true
+  },
+  {
     "text": "अपील मसौदे",
     "valid": true
   },
@@ -34125,6 +34217,10 @@
   },
   {
     "text": "अभियान",
+    "valid": true
+  },
+  {
+    "text": "अभियान चालू होने पर आप यह अपील भेज सकते हैं।",
     "valid": true
   },
   {
@@ -37324,6 +37420,10 @@
     "valid": true
   },
   {
+    "text": "इससे पूरे रिफ़ंड के लिए एक जर्नल प्रविष्टि जुड़ती है। बाद में इसे बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
     "text": "इससे रोलओवर से पहले के सभी नामांकन और शिक्षार्थी की स्थिति वापस आ जाएगी।",
     "valid": true
   },
@@ -39888,6 +39988,10 @@
     "valid": true
   },
   {
+    "text": "किसे भेजा गया: {group}",
+    "valid": true
+  },
+  {
     "text": "किसे भेजें",
     "valid": true
   },
@@ -39949,6 +40053,10 @@
   },
   {
     "text": "कुछ नहीं",
+    "valid": true
+  },
+  {
+    "text": "कुछ नहीं भेजा गया। इस समूह में किसी से संपर्क नहीं हो सकता, या ड्राफ़्ट या अभियान बदल गया है।",
     "valid": true
   },
   {
@@ -41537,6 +41645,10 @@
   },
   {
     "text": "खाता उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "खाता चुनें",
     "valid": true
   },
   {
@@ -51868,6 +51980,10 @@
     "valid": true
   },
   {
+    "text": "यह पाठ एक बार ई-मेल से उन पूर्व छात्रों को जाता है जो अभी संपर्क के लिए सहमत हैं। इसे वापस नहीं लिया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "यह पाठ न अपनाएँ?",
     "valid": true
   },
@@ -52940,7 +53056,19 @@
     "valid": true
   },
   {
+    "text": "रिफ़ंड अभी खाता-बही में नहीं है",
+    "valid": true
+  },
+  {
     "text": "रिफ़ंड के लिए बाकी: {count}",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड को खाता-बही में दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड खाता-बही में है",
     "valid": true
   },
   {
@@ -53633,6 +53761,14 @@
   },
   {
     "text": "वसूले गए शुल्क का {rate}",
+    "valid": true
+  },
+  {
+    "text": "वह खाता जिसमें दान दर्ज हुआ था",
+    "valid": true
+  },
+  {
+    "text": "वह खाता जिससे रिफ़ंड दिया गया",
     "valid": true
   },
   {
@@ -55533,6 +55669,10 @@
   },
   {
     "text": "संपर्क के लिए सहमत",
+    "valid": true
+  },
+  {
+    "text": "संपर्क के लिए सहमत सभी पूर्व छात्र",
     "valid": true
   },
   {
@@ -60016,6 +60156,10 @@
     "valid": true
   },
   {
+    "text": "அனுப்பப்பட்டது: {group}",
+    "valid": true
+  },
+  {
     "text": "அனுப்பப்பட்டது: {time}",
     "valid": true
   },
@@ -62272,6 +62416,10 @@
     "valid": true
   },
   {
+    "text": "இது முழுப் பணத்திரும்பலுக்கும் ஒரு பதிவேட்டுப் பதிவைச் சேர்க்கும். பிறகு அதை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இது மையப் பதிவை மாற்றிவிடும். இதை மீட்க முடியாது.",
     "valid": true
   },
@@ -62609,6 +62757,10 @@
   },
   {
     "text": "இந்த உருப்படியை அதன் தற்போதைய நிலையில் வெளியிட முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரை, இப்போது தொடர்புகொள்ள ஒப்புக்கொண்ட முன்னாள் மாணவர்களுக்கு மின்னஞ்சலில் ஒருமுறை மட்டும் செல்லும். இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
@@ -66508,6 +66660,10 @@
     "valid": true
   },
   {
+    "text": "எதுவும் அனுப்பப்படவில்லை. இந்தக் குழுவில் யாரையும் தொடர்புகொள்ள முடியவில்லை, அல்லது வரைவோ பிரச்சாரமோ மாறியுள்ளது.",
+    "valid": true
+  },
+  {
     "text": "எதுவும் இல்லை",
     "valid": true
   },
@@ -68265,6 +68421,10 @@
   },
   {
     "text": "கணக்குப் பதிவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கணக்கைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -74784,6 +74944,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்புகொள்ள ஒப்புக்கொண்ட அனைத்து முன்னாள் மாணவர்கள்",
+    "valid": true
+  },
+  {
     "text": "தொடர்புகொள்ள சம்மதிக்கிறேன் என்பதை உறுதிப்படுத்தவும்.",
     "valid": true
   },
@@ -75097,6 +75261,10 @@
   },
   {
     "text": "நடைமுறையில்",
+    "valid": true
+  },
+  {
+    "text": "நன்கொடை பதிவு செய்யப்பட்ட கணக்கு",
     "valid": true
   },
   {
@@ -77192,6 +77360,18 @@
     "valid": true
   },
   {
+    "text": "பணத்திரும்பலைப் பேரேட்டில் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "பணத்திரும்பல் இன்னும் பேரேட்டில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "பணத்திரும்பல் பேரேட்டில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "பணத்தைத் திருப்பு",
     "valid": true
   },
@@ -77293,6 +77473,10 @@
   },
   {
     "text": "பணம் திருப்புதல் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பணம் திரும்ப வழங்கப்பட்ட கணக்கு",
     "valid": true
   },
   {
@@ -79357,6 +79541,10 @@
   },
   {
     "text": "பிரசாரம்",
+    "valid": true
+  },
+  {
+    "text": "பிரச்சாரம் நேரலையானதும் இந்த வேண்டுகோளை அனுப்பலாம்.",
     "valid": true
   },
   {
@@ -85761,6 +85949,10 @@
   },
   {
     "text": "வேகமானது",
+    "valid": true
+  },
+  {
+    "text": "வேண்டுகோளை அனுப்பு",
     "valid": true
   },
   {

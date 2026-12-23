@@ -68,6 +68,7 @@ export const DONATIONS: readonly Donation[] = [
     receiptNumber: "AL-RC-NB-001",
     receivedAt: "2026-12-05T09:00:00Z",
     refundedAt: null,
+    refundEntryId: null,
   },
   {
     id: DONATION.nb.transfer,
@@ -84,6 +85,7 @@ export const DONATIONS: readonly Donation[] = [
     receiptNumber: "AL-RC-NB-002",
     receivedAt: "2026-12-05T09:00:00Z",
     refundedAt: null,
+    refundEntryId: null,
   },
   {
     id: DONATION.nb.cheque,
@@ -100,6 +102,7 @@ export const DONATIONS: readonly Donation[] = [
     receiptNumber: "AL-RC-NB-003",
     receivedAt: "2026-12-05T09:00:00Z",
     refundedAt: "2026-12-10T10:00:00Z",
+    refundEntryId: null,
   },
   {
     id: DONATION.rv.cash,
@@ -116,6 +119,7 @@ export const DONATIONS: readonly Donation[] = [
     receiptNumber: "AL-RC-RV-001",
     receivedAt: "2026-12-05T09:00:00Z",
     refundedAt: null,
+    refundEntryId: null,
   },
   {
     id: DONATION.rv.online,
@@ -132,6 +136,7 @@ export const DONATIONS: readonly Donation[] = [
     receiptNumber: null,
     receivedAt: "2026-12-05T09:00:00Z",
     refundedAt: null,
+    refundEntryId: null,
   },
 ];
 
@@ -176,6 +181,7 @@ export const APPEAL_DRAFTS: readonly AppealDraft[] = [
     decidedByStaffProfileId: null,
     decidedAt: null,
     createdAt: "2026-12-01T09:00:00Z",
+    sending: null,
   },
   {
     id: APPEAL_DRAFT.nb.general,
@@ -190,6 +196,7 @@ export const APPEAL_DRAFTS: readonly AppealDraft[] = [
     decidedByStaffProfileId: GATE_STAFF.nb,
     decidedAt: "2026-12-10T10:00:00Z",
     createdAt: "2026-12-01T09:00:00Z",
+    sending: null,
   },
   {
     id: APPEAL_DRAFT.rv.learning,
@@ -204,5 +211,6 @@ export const APPEAL_DRAFTS: readonly AppealDraft[] = [
     decidedByStaffProfileId: GATE_STAFF.rv,
     decidedAt: "2026-12-10T10:00:00Z",
     createdAt: "2026-12-01T09:00:00Z",
+    sending: null,
   },
 ];

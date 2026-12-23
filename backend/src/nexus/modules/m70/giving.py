@@ -9,6 +9,7 @@ from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m69.writes import fields, transition
 from nexus.modules.m70 import service
 from nexus.modules.m70.models import Alumnus, Campaign, Donation, Draft, Fund, Segment
+from nexus.modules.m70.outreach_schemas import DraftDecision, DraftOut, SegmentDecision, SegmentOut
 from nexus.modules.m70.schemas import (
     CampaignIn,
     CampaignOut,
@@ -16,13 +17,9 @@ from nexus.modules.m70.schemas import (
     CampaignStatusIn,
     DonationIn,
     DonationOut,
-    DraftDecision,
-    DraftOut,
     FundIn,
     FundOut,
     FundPatch,
-    SegmentDecision,
-    SegmentOut,
 )
 from nexus.modules.m70.writes import apply_patch, created, merged, updated_at
 
@@ -100,6 +97,7 @@ async def record_donation(writer: Writer, body: DonationIn) -> DonationOut:
         tenant_id=writer.auth.ctx.tenant.tenant_id,
         provider_reference=None,
         refunded_at=None,
+        refund_entry_id=None,
         **body.model_dump(),
     )
     writer.auth.ctx.db.add(row)
@@ -139,4 +137,4 @@ async def decide_draft(writer: Writer, row: Draft, body: DraftDecision) -> Draft
     row.decided_at = now
     row.decided_by_staff_profile_id = writer.staff_id
     await writer.audit("appealDraft", row.id, *fields(body), "decidedAt", "decidedByStaffProfileId")
-    return DraftOut.model_validate(row, from_attributes=True)
+    return DraftOut.of(row, (0, 0))

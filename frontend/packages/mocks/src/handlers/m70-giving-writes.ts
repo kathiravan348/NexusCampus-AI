@@ -8,10 +8,6 @@ import {
   CampaignSchema,
   OfflineDonationInputSchema,
   DonationSchema,
-  DonorSegmentDecisionInputSchema,
-  DonorSegmentSchema,
-  AppealDraftDecisionInputSchema,
-  AppealDraftSchema,
 } from "@nexus/contracts";
 import { z } from "zod";
 import { ApiFailure, apiError } from "../context";
@@ -95,6 +91,7 @@ function recordDonation(ctx: Context) {
     tenantId: ctx.tenantId,
     providerReference: null,
     refundedAt: null,
+    refundEntryId: null,
   });
   return create(mockDb.donations, row, "donation");
 }
@@ -107,50 +104,6 @@ function refund(ctx: Context) {
   return update(mockDb.donations, old, row, "donation", ["refundedAt"]);
 }
 
-function decideSegment(ctx: Context) {
-  const old = tenantRow(mockDb.donorSegments, ctx.tenantId, ctx.id);
-  if (old.decision !== "pending") throw new ApiFailure("conflict");
-  const body = input(DonorSegmentDecisionInputSchema, ctx.raw);
-  if (
-    body.decision === "accepted" &&
-    !old.alumnusIds.every((id) =>
-      mockDb.alumni.some(
-        (a) =>
-          a.id === id && a.tenantId === ctx.tenantId && a.status === "active" && a.consentToContact,
-      ),
-    )
-  )
-    throw new ApiFailure("conflict");
-  const row = input(DonorSegmentSchema, {
-    ...old,
-    ...body,
-    decidedAt: ctx.now,
-    decidedByStaffProfileId: ctx.staffId,
-  });
-  return update(mockDb.donorSegments, old, row, "donorSegment", [
-    "decision",
-    "decidedAt",
-    "decidedByStaffProfileId",
-  ]);
-}
-
-function decideDraft(ctx: Context) {
-  const old = tenantRow(mockDb.appealDrafts, ctx.tenantId, ctx.id);
-  if (old.decision !== "pending") throw new ApiFailure("conflict");
-  const body = input(AppealDraftDecisionInputSchema, ctx.raw);
-  const row = input(AppealDraftSchema, {
-    ...old,
-    ...body,
-    decidedAt: ctx.now,
-    decidedByStaffProfileId: ctx.staffId,
-  });
-  return update(mockDb.appealDrafts, old, row, "appealDraft", [
-    ...Object.keys(body),
-    "decidedAt",
-    "decidedByStaffProfileId",
-  ]);
-}
-
 export const m70GivingWriteHandlers = [
   writeM70("post", "/endowment-funds", MANAGE, addFund),
   writeM70("patch", "/endowment-funds/:id", MANAGE, patchFund),
@@ -159,6 +112,4 @@ export const m70GivingWriteHandlers = [
   writeM70("post", "/campaigns/:id/status", MANAGE, campaignStatus),
   writeM70("post", "/donations", MANAGE, recordDonation),
   writeM70("post", "/donations/:id/refund", MANAGE, refund),
-  writeM70("post", "/donor-segments/:id/decide", MANAGE, decideSegment),
-  writeM70("post", "/appeal-drafts/:id/decide", MANAGE, decideDraft),
 ];

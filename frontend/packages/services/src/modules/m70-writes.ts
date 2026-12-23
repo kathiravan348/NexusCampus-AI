@@ -21,6 +21,8 @@ import {
   type OfflineDonationInput,
   type DonorSegmentDecisionInput,
   type AppealDraftDecisionInput,
+  type AppealSendInput,
+  type RefundEntryInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Parser } from "../client";
@@ -208,4 +210,38 @@ export function useDecideAppealDraft() {
     }),
     AppealDraftSchema,
   );
+}
+
+/** Sends an approved draft once, to alumni who agree to be contacted. */
+export function useSendAppeal() {
+  return useOnlineWrite(
+    "POST",
+    ({ draftId, input }: { draftId: string; input: AppealSendInput }) => ({
+      path: `/appeal-drafts/${encodeURIComponent(draftId)}/send`,
+      body: input,
+    }),
+    AppealDraftSchema,
+  );
+}
+
+/** Posts the ledger entry of a refunded gift (also needs `m19.accounts.manage`). */
+export function usePostRefundEntry() {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+  const post = useOnlineWrite(
+    "POST",
+    ({ donationId, input }: { donationId: string; input: RefundEntryInput }) => ({
+      path: `/donations/${encodeURIComponent(donationId)}/refund-entry`,
+      body: input,
+    }),
+    DonationSchema,
+  );
+  return {
+    ...post,
+    mutateAsync: async (vars: { donationId: string; input: RefundEntryInput }) => {
+      const saved = await post.mutateAsync(vars);
+      if (scope) await qc.invalidateQueries({ queryKey: queryKeys.m19.journalEntries(scope) });
+      return saved;
+    },
+  };
 }

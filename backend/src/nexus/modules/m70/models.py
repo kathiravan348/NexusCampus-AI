@@ -151,6 +151,13 @@ class Donation(Base):
         sa.CheckConstraint("(method = 'online') = (provider_reference IS NOT NULL)", name="rule_7"),
         sa.CheckConstraint(_label("receipt_number", 40), name="rule_8"),
         sa.CheckConstraint("refunded_at >= received_at", name="rule_9"),
+        sa.CheckConstraint("refund_entry_id IS NULL OR refunded_at IS NOT NULL", name="rule_10"),
+        sa.ForeignKeyConstraint(
+            ["refund_entry_id", "tenant_id"],
+            ["journal_entries.id", "journal_entries.tenant_id"],
+            name="fk_donations_refund_entry",
+        ),
+        sa.UniqueConstraint("refund_entry_id", name="uq_donations_refund_entry"),
         sa.Index("ix_donations_tenant_received_at", "tenant_id", "received_at"),
         sa.Index("ix_donations_tenant_campaign_id", "tenant_id", "campaign_id"),
         sa.Index("ix_donations_tenant_fund_id", "tenant_id", "fund_id"),
@@ -170,6 +177,7 @@ class Donation(Base):
     receipt_number: Mapped[str | None] = mapped_column(sa.Text())
     received_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     refunded_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    refund_entry_id: Mapped[str | None] = mapped_column(sa.String(128))
 
 
 class Segment(Base):
@@ -222,6 +230,19 @@ class Draft(Base):
         sa.CheckConstraint("(decision <> 'pending') = (decided_by_staff_profile_id IS NOT NULL)", name="rule_6"),
         sa.CheckConstraint("(decision <> 'pending') = (decided_at IS NOT NULL)", name="rule_7"),
         sa.CheckConstraint("decided_at >= created_at", name="rule_8"),
+        sa.ForeignKeyConstraint(
+            ["sent_by_staff_profile_id", "tenant_id"],
+            ["role_profiles.id", "role_profiles.tenant_id"],
+        ),
+        sa.ForeignKeyConstraint(["sent_segment_id", "tenant_id"], ["donor_segments.id", "donor_segments.tenant_id"]),
+        sa.CheckConstraint(
+            "num_nonnulls(sent_at, sent_by_staff_profile_id, recipients, not_reachable) IN (0, 4)", name="rule_9"
+        ),
+        sa.CheckConstraint(
+            "sent_at IS NULL OR (decision IN ('accepted','edited') AND sent_at >= decided_at)", name="rule_10"
+        ),
+        sa.CheckConstraint("sent_segment_id IS NULL OR sent_at IS NOT NULL", name="rule_11"),
+        sa.CheckConstraint("recipients >= 1 AND not_reachable >= 0", name="rule_12"),
         sa.Index("ix_appeal_drafts_tenant_created_at", "tenant_id", "created_at"),
         sa.Index("ix_appeal_drafts_tenant_campaign_id", "tenant_id", "campaign_id"),
     )
@@ -237,3 +258,8 @@ class Draft(Base):
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    sent_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    sent_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
+    sent_segment_id: Mapped[str | None] = mapped_column(sa.String(128))
+    recipients: Mapped[int | None] = mapped_column(sa.Integer())
+    not_reachable: Mapped[int | None] = mapped_column(sa.Integer())

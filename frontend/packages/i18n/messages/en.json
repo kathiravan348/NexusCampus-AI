@@ -34371,6 +34371,74 @@
     "message": "Body",
     "description": "M70 field text for Body."
   },
+  "m70.appeal.send": {
+    "message": "Send appeal",
+    "description": "Button and dialog title: sends an approved appeal draft by e-mail."
+  },
+  "m70.appeal.note": {
+    "message": "This text goes out by e-mail once, to alumni who agree to be contacted now. It cannot be called back.",
+    "description": "Warning in the send appeal dialog."
+  },
+  "m70.appeal.to": {
+    "message": "Send to",
+    "description": "Label of the recipient choice in the send appeal dialog."
+  },
+  "m70.appeal.everyone": {
+    "message": "All alumni who agreed to be contacted",
+    "description": "Recipient choice: every consenting alumnus."
+  },
+  "m70.appeal.refused": {
+    "message": "Nothing was sent. Nobody in this group can be reached, or the draft or campaign has changed.",
+    "description": "Error when the server refuses to send an appeal."
+  },
+  "m70.appeal.needsLive": {
+    "message": "You can send this appeal once its campaign is live.",
+    "description": "Hint on an approved draft whose campaign is not live."
+  },
+  "m70.appeal.sentBy": {
+    "message": "Sent by {name} on {time}",
+    "description": "Line on a sent appeal: staff name and time."
+  },
+  "m70.appeal.sentTo": {
+    "message": "Sent to: {group}",
+    "description": "Line on a sent appeal: which group of alumni it went to."
+  },
+  "m70.appeal.reached": {
+    "message": "{delivered} of {recipients} people reached",
+    "description": "Delivery count on a sent appeal."
+  },
+  "m70.appeal.notReachable": {
+    "message": "{count, plural, one {# alumnus agreed to be contacted but is not linked to a person record, so nothing was sent to them.} other {# alumni agreed to be contacted but are not linked to a person record, so nothing was sent to them.}}",
+    "description": "Explains consenting alumni who got nothing."
+  },
+  "m70.refundEntry.post": {
+    "message": "Post refund to ledger",
+    "description": "Button and dialog title: posts the ledger entry of a refunded gift."
+  },
+  "m70.refundEntry.note": {
+    "message": "This adds one journal entry for the full refund. It cannot be changed afterwards.",
+    "description": "Explains the refund entry dialog."
+  },
+  "m70.refundEntry.bookedTo": {
+    "message": "Account the gift was booked to",
+    "description": "Label: income, equity or liability account that is debited."
+  },
+  "m70.refundEntry.paidFrom": {
+    "message": "Account the refund was paid from",
+    "description": "Label: bank or cash account that is credited."
+  },
+  "m70.refundEntry.choose": {
+    "message": "Choose an account",
+    "description": "Placeholder option in an account choice."
+  },
+  "m70.refundEntry.posted": {
+    "message": "Refund is in the ledger",
+    "description": "Badge on a refunded gift whose ledger entry was posted."
+  },
+  "m70.refundEntry.notPosted": {
+    "message": "Refund is not in the ledger yet",
+    "description": "Line on a refunded gift without a ledger entry."
+  },
   "m85.permission.emergencyRead": {
     "message": "View emergencies",
     "description": "Permission description: View drills, alerts and emergency plans."

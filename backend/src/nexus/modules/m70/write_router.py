@@ -17,8 +17,9 @@ from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m70 import giving, service, writes
+from nexus.modules.m70 import appeals, giving, ledger, service, writes
 from nexus.modules.m70.models import Alumnus, Campaign, Donation, Draft, Event, Fund, Segment
+from nexus.modules.m70.outreach_schemas import AppealSendIn, DraftDecision, DraftOut, SegmentDecision, SegmentOut
 from nexus.modules.m70.schemas import (
     AlumnusIn,
     AlumnusOut,
@@ -31,8 +32,6 @@ from nexus.modules.m70.schemas import (
     ConsentIn,
     DonationIn,
     DonationOut,
-    DraftDecision,
-    DraftOut,
     EventIn,
     EventOut,
     EventPatch,
@@ -40,9 +39,8 @@ from nexus.modules.m70.schemas import (
     FundIn,
     FundOut,
     FundPatch,
+    RefundEntryIn,
     RefundIn,
-    SegmentDecision,
-    SegmentOut,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["m70"])
@@ -219,6 +217,14 @@ async def refund(writer: Giving, request: Request, row_id: str) -> DonationOut:
     return await giving.refund(writer, row)
 
 
+@router.post("/donations/{row_id}/refund-entry")
+async def refund_entry(writer: Giving, request: Request, row_id: str) -> DonationOut:
+    ledger.may_post(writer)
+    await claim(writer, request)
+    row = await service.row_of(writer.auth, Donation, row_id)
+    return await ledger.post_refund(writer, row, _parse(RefundEntryIn, await request.body()))
+
+
 @router.post("/donor-segments/{row_id}/decide")
 async def decide_segment(writer: Giving, request: Request, row_id: str) -> SegmentOut:
     await claim(writer, request)
@@ -235,3 +241,10 @@ async def decide_draft(writer: Giving, request: Request, row_id: str) -> DraftOu
     if row.decision != "pending":
         raise conflict()
     return await giving.decide_draft(writer, row, _parse(DraftDecision, await request.body()))
+
+
+@router.post("/appeal-drafts/{row_id}/send")
+async def send_appeal(writer: Giving, request: Request, row_id: str) -> DraftOut:
+    await claim(writer, request)
+    row = await service.row_of(writer.auth, Draft, row_id)
+    return await appeals.send(writer, row, _parse(AppealSendIn, await request.body()))
