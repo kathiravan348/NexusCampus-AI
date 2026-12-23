@@ -408,3 +408,12 @@ export const DashboardInputSchema = z.strictObject({
     .max(24),
 });
 export type DashboardInput = z.infer<typeof DashboardInputSchema>;
+
+/** The websites that may show a dashboard; none turns embedding off (D268). */
+export const DashboardEmbedInputSchema = z.strictObject({
+  allowedOrigins: z
+    .array(HttpsOriginSchema.refine((origin) => !origin.includes("*"), "No wildcards"))
+    .max(5)
+    .refine(unique, "Addresses must be unique"),
+});
+export type DashboardEmbedInput = z.infer<typeof DashboardEmbedInputSchema>;

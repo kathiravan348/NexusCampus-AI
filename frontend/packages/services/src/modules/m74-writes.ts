@@ -7,6 +7,7 @@ import {
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
+  type DashboardEmbedInput,
   type DashboardInput,
   type ReportDraftDecisionInput,
   type ReportExportInput,
@@ -19,7 +20,7 @@ import { queryKeys, type KeyScope } from "../keys";
 import { NO_PERSIST, useServices } from "../query";
 import { useOnlineWrite } from "./online-write";
 
-/** M74 report writes (NEX-764, NEX-775, NEX-776–NEX-779; D262–D267): online only. Each list is refreshed for every filter. */
+/** M74 report writes (NEX-764, NEX-775, NEX-776–NEX-780; D262–D268): online only. Each list is refreshed for every filter. */
 const drafts = (s: KeyScope) => queryKeys.m74.drafts(s, null).slice(0, -1);
 const reports = (s: KeyScope) => queryKeys.m74.reports(s, null).slice(0, -1);
 const dashboards = (s: KeyScope) => queryKeys.m74.dashboards(s);
@@ -187,6 +188,19 @@ export function useShareDashboard() {
     "POST",
     ({ id, input }: { readonly id: string; readonly input: ReportSharingInput }) => ({
       path: `/report-dashboards/${encodeURIComponent(id)}/sharing`,
+      body: input,
+    }),
+    DashboardSchema,
+    [dashboards],
+  );
+}
+
+/** The websites that may show one's own dashboard; none turns embedding off. */
+export function useSetDashboardEmbed() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, input }: { readonly id: string; readonly input: DashboardEmbedInput }) => ({
+      path: `/report-dashboards/${encodeURIComponent(id)}/embed`,
       body: input,
     }),
     DashboardSchema,

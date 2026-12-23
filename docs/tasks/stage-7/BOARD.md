@@ -57,7 +57,7 @@
 | NEX-777 | Make, edit and delete one's own reports (M74) (D265) — **SP** | C | done | Claude | 776 |
 | NEX-778 | Share reports with roles; make and edit schedules (M74) — split (D265) — **SP** | C | done | Claude | 777 |
 | NEX-779 | Make and edit dashboards, share them, charts on tiles (M74) — split (D265, D267) — **SP** | C | done | Claude | 777 |
-| NEX-780 | Choose the websites that may embed a dashboard (M74) — split from NEX-779 (D267, D268) — **SP** | C | planned | → Claude | 779 |
+| NEX-780 | Choose the websites that may embed a dashboard (M74) — split from NEX-779 (D267, D268) — **SP** | C | ready-for-review | Claude | 779 |
 | NEX-675 | Screens (M82): public trust page, in-app trust centre, residency report — **SP** | C | done | Claude | 756 |
 | NEX-765 | Trust centre upkeep (M82): status, incidents and certificates edited by platform staff in the control app; report downloads; take `m82.status.manage` from tenant roles (D250) — **SP** | C | draft | — | 675 |
 | NEX-676 | Screens (M75): integrations hub, API clients, webhooks, read only (D252) — **SP** | C | done | Claude | 671 |

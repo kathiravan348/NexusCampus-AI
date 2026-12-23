@@ -36191,6 +36191,34 @@
     "message": "This cannot be undone. Its reports stay.",
     "description": "Explains deleting a dashboard."
   },
+  "m74.embed.open": {
+    "message": "Websites",
+    "description": "Button that opens the list of websites that may show a dashboard."
+  },
+  "m74.embed.title": {
+    "message": "Websites that may show this dashboard",
+    "description": "Heading of the dialog with the websites."
+  },
+  "m74.embed.body": {
+    "message": "People must still sign in, and fields about persons are never shown there.",
+    "description": "Explains what an embedded dashboard shows."
+  },
+  "m74.embed.addresses": {
+    "message": "Addresses",
+    "description": "Field for the addresses of the websites."
+  },
+  "m74.embed.hint": {
+    "message": "One address per line, up to 5, such as https://www.example.org. Leave it empty to show the dashboard nowhere else.",
+    "description": "Explains how to write the addresses."
+  },
+  "m74.embed.wrong": {
+    "message": "Write each address once, starting with https:// and without anything after the name of the website.",
+    "description": "Shown when an address cannot be used."
+  },
+  "m74.embed.off": {
+    "message": "Saved. No other website shows this dashboard.",
+    "description": "Shown after embedding was turned off."
+  },
   "m75.permission.integrationsRead": {
     "message": "View integrations",
     "description": "Permission description: View integrations."

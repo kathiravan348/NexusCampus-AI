@@ -2364,6 +2364,10 @@
     "valid": true
   },
   {
+    "text": "Addresses",
+    "valid": true
+  },
+  {
     "text": "Adds a correction entry; the earlier entry stays in the log.",
     "valid": true
   },
@@ -17104,6 +17108,10 @@
     "valid": true
   },
   {
+    "text": "One address per line, up to 5, such as https://www.example.org. Leave it empty to show the dashboard nowhere else.",
+    "valid": true
+  },
+  {
     "text": "One or more replies could not be sent.",
     "valid": true
   },
@@ -18277,6 +18285,10 @@
   },
   {
     "text": "People in the room: {value}",
+    "valid": true
+  },
+  {
+    "text": "People must still sign in, and fields about persons are never shown there.",
     "valid": true
   },
   {
@@ -21905,6 +21917,10 @@
   },
   {
     "text": "Saved.",
+    "valid": true
+  },
+  {
+    "text": "Saved. No other website shows this dashboard.",
     "valid": true
   },
   {
@@ -27304,6 +27320,10 @@
     "valid": true
   },
   {
+    "text": "Websites that may show this dashboard",
+    "valid": true
+  },
+  {
     "text": "Wednesday",
     "valid": true
   },
@@ -27673,6 +27693,10 @@
   },
   {
     "text": "Write an answer of up to 4000 characters.",
+    "valid": true
+  },
+  {
+    "text": "Write each address once, starting with https:// and without anything after the name of the website.",
     "valid": true
   },
   {
@@ -44060,6 +44084,10 @@
     "valid": true
   },
   {
+    "text": "पते",
+    "valid": true
+  },
+  {
     "text": "पत्र",
     "valid": true
   },
@@ -49840,6 +49868,10 @@
     "valid": true
   },
   {
+    "text": "यह डैशबोर्ड दिखा सकने वाली वेबसाइटें",
+    "valid": true
+  },
+  {
     "text": "यह डैशबोर्ड बदलें",
     "valid": true
   },
@@ -51389,6 +51421,10 @@
   },
   {
     "text": "लोगों को आमंत्रित करें, उन्हें भूमिकाएँ दें और देखें कि कौन साइन इन है।",
+    "valid": true
+  },
+  {
+    "text": "लोगों को फिर भी साइन इन करना होगा, और व्यक्तियों से जुड़े फ़ील्ड वहाँ कभी नहीं दिखते।",
     "valid": true
   },
   {
@@ -55164,6 +55200,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा गया। कोई और वेबसाइट यह डैशबोर्ड नहीं दिखाती।",
+    "valid": true
+  },
+  {
     "text": "सहेजा गया। यह \"रिपोर्ट\" में मिलेगा।",
     "valid": true
   },
@@ -56817,6 +56857,14 @@
   },
   {
     "text": "हर दिन सुरक्षित खाली पीरियड: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "हर पंक्ति में एक पता, अधिकतम 5, जैसे https://www.example.org। कहीं और न दिखाने के लिए खाली छोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "हर पता एक बार लिखें, https:// से शुरू करें और वेबसाइट के नाम के बाद कुछ न लिखें।",
     "valid": true
   },
   {
@@ -60337,6 +60385,10 @@
   },
   {
     "text": "இந்த டாஷ்போர்டை நீக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த டாஷ்போர்டைக் காட்டக்கூடிய இணையதளங்கள்",
     "valid": true
   },
   {
@@ -64872,6 +64924,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு வரியில் ஒரு முகவரி, அதிகபட்சம் 5, எடுத்துக்காட்டு: https://www.example.org. வேறெங்கும் காட்டாமல் இருக்க காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு வளாகத்தைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -65089,6 +65145,10 @@
   },
   {
     "text": "ஒவ்வொரு மாதமும் கட்டணம்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு முகவரியையும் ஒருமுறை, https:// என்று தொடங்கி, இணையதளப் பெயருக்குப் பின் எதுவும் இல்லாமல் எழுதவும்.",
     "valid": true
   },
   {
@@ -69569,6 +69629,10 @@
   },
   {
     "text": "சேமிக்கப்பட்டது. \"அறிக்கைகள்\" பகுதியில் காணலாம்.",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கப்பட்டது. வேறு எந்த இணையதளமும் இந்த டாஷ்போர்டைக் காட்டாது.",
     "valid": true
   },
   {
@@ -77424,6 +77488,10 @@
     "valid": true
   },
   {
+    "text": "மக்கள் உள்நுழைய வேண்டும்; நபர்களைப் பற்றிய புலங்கள் அங்கே ஒருபோதும் காட்டப்படாது.",
+    "valid": true
+  },
+  {
     "text": "மணி அட்டவணைகள்",
     "valid": true
   },
@@ -78669,6 +78737,10 @@
   },
   {
     "text": "முகவரி: {address}",
+    "valid": true
+  },
+  {
+    "text": "முகவரிகள்",
     "valid": true
   },
   {
