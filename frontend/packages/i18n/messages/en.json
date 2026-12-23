@@ -37491,6 +37491,170 @@
     "message": "Saved.",
     "description": "Shown after a website change was saved."
   },
+  "m78.blockType.heading": {
+    "message": "Heading",
+    "description": "Kind of page part: a heading."
+  },
+  "m78.blockType.text": {
+    "message": "Text",
+    "description": "Kind of page part: running text."
+  },
+  "m78.blockType.image": {
+    "message": "Picture",
+    "description": "Kind of page part: a picture."
+  },
+  "m78.blockType.link": {
+    "message": "Link",
+    "description": "Kind of page part: a link."
+  },
+  "m78.blockType.enquiryForm": {
+    "message": "Enquiry form",
+    "description": "Kind of page part: the admissions enquiry form."
+  },
+  "m78.blockType.contact": {
+    "message": "Contact",
+    "description": "Kind of page part: contact details."
+  },
+  "m78.edit.new": {
+    "message": "New page",
+    "description": "Button and heading for making a web page."
+  },
+  "m78.edit.newBody": {
+    "message": "It is saved as a draft. Its kind, language and path cannot be changed later.",
+    "description": "Explains making a web page."
+  },
+  "m78.edit.button": {
+    "message": "Edit",
+    "description": "Button that edits a web page."
+  },
+  "m78.edit.heading": {
+    "message": "Edit “{title}”",
+    "description": "Heading of the dialog that edits a web page."
+  },
+  "m78.edit.body": {
+    "message": "Your changes go into a draft. Visitors see them only after the draft is published.",
+    "description": "Explains editing a web page."
+  },
+  "m78.edit.save": {
+    "message": "Save draft",
+    "description": "Button that saves a web page as a draft."
+  },
+  "m78.edit.saved": {
+    "message": "Saved as a draft.",
+    "description": "Shown after a web page was saved."
+  },
+  "m78.edit.hasDraft": {
+    "message": "There is already a draft of this page. Edit that one.",
+    "description": "Shown on a page that has a newer draft."
+  },
+  "m78.edit.discard": {
+    "message": "Throw away draft",
+    "description": "Button that deletes a draft page."
+  },
+  "m78.edit.discardTitle": {
+    "message": "Throw away the draft “{title}”?",
+    "description": "Question before deleting a draft page."
+  },
+  "m78.edit.discardBody": {
+    "message": "What was written in it is lost. A page that is online stays.",
+    "description": "Explains deleting a draft page."
+  },
+  "m78.edit.kind": {
+    "message": "Kind of page",
+    "description": "Field for the kind of a new web page."
+  },
+  "m78.edit.formAdded": {
+    "message": "Your enquiry form is added to this page by itself.",
+    "description": "Shown when a new page is an admissions page."
+  },
+  "m78.edit.language": {
+    "message": "Language",
+    "description": "Field for the language of a new web page."
+  },
+  "m78.edit.title": {
+    "message": "Title",
+    "description": "Field for the title of a web page."
+  },
+  "m78.edit.part": {
+    "message": "{number}. {type}",
+    "description": "Heading of one part of a page: its place and its kind."
+  },
+  "m78.edit.up": {
+    "message": "Move up",
+    "description": "Button that moves a page part up."
+  },
+  "m78.edit.down": {
+    "message": "Move down",
+    "description": "Button that moves a page part down."
+  },
+  "m78.edit.remove": {
+    "message": "Remove",
+    "description": "Button that removes a page part."
+  },
+  "m78.edit.add": {
+    "message": "Add to the page",
+    "description": "Heading of the buttons that add a page part."
+  },
+  "m78.edit.headingText": {
+    "message": "Heading text",
+    "description": "Field for the words of a heading."
+  },
+  "m78.edit.headingSize": {
+    "message": "Size",
+    "description": "Field for the size of a heading."
+  },
+  "m78.edit.headingLarge": {
+    "message": "Large",
+    "description": "Size of a heading: large."
+  },
+  "m78.edit.headingSmall": {
+    "message": "Small",
+    "description": "Size of a heading: small."
+  },
+  "m78.edit.text": {
+    "message": "Text of this part",
+    "description": "Field for the running text of a page part."
+  },
+  "m78.edit.imageText": {
+    "message": "What the picture shows",
+    "description": "Field for the description of a picture."
+  },
+  "m78.edit.linkText": {
+    "message": "Words of the link",
+    "description": "Field for the words of a link."
+  },
+  "m78.edit.linkAddress": {
+    "message": "Goes to (https://… or /path)",
+    "description": "Field for the target of a link."
+  },
+  "m78.edit.formStays": {
+    "message": "The enquiry form of your institution. It stays on this page.",
+    "description": "Shown on the part that holds the enquiry form."
+  },
+  "m78.edit.email": {
+    "message": "Email",
+    "description": "Field for a public email address."
+  },
+  "m78.edit.phone": {
+    "message": "Phone with country code (+91…)",
+    "description": "Field for a public phone number."
+  },
+  "m78.edit.postal": {
+    "message": "Postal address",
+    "description": "Field for a public postal address."
+  },
+  "m78.edit.searchTitle": {
+    "message": "Title in search results",
+    "description": "Field for the title that search engines show."
+  },
+  "m78.edit.searchDescription": {
+    "message": "Description in search results",
+    "description": "Field for the description that search engines show."
+  },
+  "m78.edit.searchHide": {
+    "message": "Hide this page from search engines",
+    "description": "Checkbox that keeps a page out of search engines."
+  },
   "m79.permission.edgeRead": {
     "message": "View Edge nodes",
     "description": "Permission description: View Edge nodes."

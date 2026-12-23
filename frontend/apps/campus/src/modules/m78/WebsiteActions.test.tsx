@@ -41,7 +41,7 @@ describe("Website actions (M78)", () => {
     fireEvent.click(await news.findByRole("button", { name: "Take down" }, T));
     press(await dialog("Take down “Open day”?"), "Take down");
     expect(await news.findByText("Archived", {}, T)).toBeVisible();
-    expect(news.queryByRole("button")).not.toBeInTheDocument();
+    expect(news.queryByRole("button", { name: /Publish|Take down/ })).not.toBeInTheDocument();
   });
 
   it("takes the site offline, and online only with its start page", async () => {
@@ -91,9 +91,10 @@ describe("Website actions (M78)", () => {
   it("shows each button only with its right", async () => {
     giveTeacher("m78.website.manage");
     const sites = await start("Websites", "teacher");
-    expect(sites.getAllByRole("button").map((button) => button.textContent)).toEqual([
-      "Change address",
-    ]);
+    expect(sites.getByRole("button", { name: "Change address" })).toBeVisible();
+    expect(
+      sites.queryByRole("button", { name: /Publish|Take down|Take offline/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("gives a reader no buttons", async () => {

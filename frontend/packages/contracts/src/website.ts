@@ -233,3 +233,29 @@ export const PageDraftDecisionInputSchema = z.discriminatedUnion("decision", [
   z.strictObject({ decision: z.literal("dismissed") }),
 ]);
 export type PageDraftDecisionInput = z.infer<typeof PageDraftDecisionInputSchema>;
+
+const WrittenBlocksSchema = z
+  .array(BlockSchema)
+  .max(100)
+  .refine((blocks) => unique(blocks.map(({ id }) => id)), "Block ids must be unique");
+
+/** A new page, always a draft. The server adds the enquiry form of an admissions page (D274). */
+export const PageCreateInputSchema = z.strictObject({
+  siteId: IdSchema,
+  locale: LocaleSchema,
+  kind: PageSchema.shape.kind,
+  path: PagePathSchema,
+  title: trimmed(200),
+  blocks: WrittenBlocksSchema,
+  seo: SeoSchema,
+});
+export type PageCreateInput = z.infer<typeof PageCreateInputSchema>;
+
+/** A page's new content; `updatedAt` names the state it was written from. */
+export const PageChangeInputSchema = z.strictObject({
+  updatedAt: UtcDateTimeSchema,
+  title: trimmed(200),
+  blocks: WrittenBlocksSchema,
+  seo: SeoSchema,
+});
+export type PageChangeInput = z.infer<typeof PageChangeInputSchema>;
