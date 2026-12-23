@@ -37087,6 +37087,54 @@
     "message": "App ID:",
     "description": "Label before the technical id of the app in the stores."
   },
+  "m77.app.edit": {
+    "message": "Edit",
+    "description": "Button that edits the institution's app."
+  },
+  "m77.app.editTitle": {
+    "message": "Edit {name}",
+    "description": "Heading of the dialog that edits the institution's app."
+  },
+  "m77.app.editBody": {
+    "message": "The new name reaches phones with the next version.",
+    "description": "Explains editing the institution's app."
+  },
+  "m77.app.name": {
+    "message": "Name",
+    "description": "Field for the name of the institution's app."
+  },
+  "m77.app.shortName": {
+    "message": "Name under the icon",
+    "description": "Field for the short name under the app icon."
+  },
+  "m77.app.mainLanguage": {
+    "message": "Main language",
+    "description": "Field for the main language of the app."
+  },
+  "m77.app.start": {
+    "message": "Start using",
+    "description": "Button that puts a draft app into use."
+  },
+  "m77.app.startTitle": {
+    "message": "Start using {name}?",
+    "description": "Question before putting a draft app into use."
+  },
+  "m77.app.startBody": {
+    "message": "You can then ask for builds of it.",
+    "description": "Explains putting a draft app into use."
+  },
+  "m77.app.retire": {
+    "message": "Retire",
+    "description": "Button that ends the institution's app."
+  },
+  "m77.app.retireTitle": {
+    "message": "Retire {name}?",
+    "description": "Question before ending the institution's app."
+  },
+  "m77.app.retireBody": {
+    "message": "Builds under way stop, and no new version can be made. This cannot be undone. People who have the app keep it.",
+    "description": "Explains ending the institution's app."
+  },
   "m77.appStatus.draft": {
     "message": "Being set up",
     "description": "State of an app."
@@ -37122,6 +37170,38 @@
   "m77.build.failure.other": {
     "message": "The build did not work.",
     "description": "General reason why a build failed."
+  },
+  "m77.build.ask": {
+    "message": "Ask for a build",
+    "description": "Button and heading for asking for a build of the app."
+  },
+  "m77.build.askBody": {
+    "message": "The version must be higher than the last one, and only one build per platform runs at a time. Nothing goes to a store by itself.",
+    "description": "Explains asking for a build of the app."
+  },
+  "m77.build.asked": {
+    "message": "Asked. It is built in the background.",
+    "description": "Shown after asking for a build of the app."
+  },
+  "m77.build.platform": {
+    "message": "Platform",
+    "description": "Field for the platform of a build."
+  },
+  "m77.build.version": {
+    "message": "Version",
+    "description": "Field for the version of a build, such as 1.2.0."
+  },
+  "m77.build.stop": {
+    "message": "Stop",
+    "description": "Button that stops a build under way."
+  },
+  "m77.build.stopTitle": {
+    "message": "Stop the build {version}?",
+    "description": "Question before stopping a build."
+  },
+  "m77.build.stopBody": {
+    "message": "Its version number cannot be used again.",
+    "description": "Explains stopping a build."
   },
   "m77.buildStatus.queued": {
     "message": "Waiting",
@@ -37195,6 +37275,34 @@
     "message": "Pictures: {shots}. Changed {time}.",
     "description": "Number of screenshots and when the store page was changed."
   },
+  "m77.listing.edit": {
+    "message": "Edit",
+    "description": "Button and heading for editing a store page."
+  },
+  "m77.listing.editBody": {
+    "message": "People see the new texts with the next release.",
+    "description": "Explains editing a store page."
+  },
+  "m77.listing.title": {
+    "message": "Title",
+    "description": "Field for the title of a store page."
+  },
+  "m77.listing.short": {
+    "message": "Short description",
+    "description": "Field for the short description of a store page."
+  },
+  "m77.listing.long": {
+    "message": "Description",
+    "description": "Field for the description of a store page."
+  },
+  "m77.listing.privacyField": {
+    "message": "Address of the privacy policy",
+    "description": "Field for the address of the privacy policy."
+  },
+  "m77.listing.supportField": {
+    "message": "Address of the help page",
+    "description": "Field for the address of the help page."
+  },
   "m77.key.intro": {
     "message": "A key proves that an app comes from you. The key itself is never shown.",
     "description": "Introduction of the signing keys."
@@ -37215,6 +37323,26 @@
     "message": "Out of use since {time}",
     "description": "When a key was replaced or revoked."
   },
+  "m77.key.replace": {
+    "message": "Replace",
+    "description": "Button that replaces a signing key."
+  },
+  "m77.key.replaceTitle": {
+    "message": "Replace this key?",
+    "description": "Question before replacing a signing key."
+  },
+  "m77.key.replaceBody": {
+    "message": "The next builds are signed with a new key. A store may ask for proof before it accepts it. This cannot be undone.",
+    "description": "Explains replacing a signing key."
+  },
+  "m77.key.leaked": {
+    "message": "Someone else may have seen the key. Builds signed with it can no longer be sent.",
+    "description": "Checkbox that marks a signing key as leaked."
+  },
+  "m77.key.replaced": {
+    "message": "Replaced. The new key is in use.",
+    "description": "Shown after a signing key was replaced."
+  },
   "m77.keyStatus.active": {
     "message": "In use",
     "description": "State of a signing key."
@@ -37226,6 +37354,42 @@
   "m77.keyStatus.revoked": {
     "message": "Revoked",
     "description": "State of a signing key."
+  },
+  "m77.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a mobile app change was saved."
+  },
+  "m77.release.send": {
+    "message": "Send to the store",
+    "description": "Button that sends a build to an app store."
+  },
+  "m77.release.sendTitle": {
+    "message": "Send version {version} to the store?",
+    "description": "Question before sending a build to an app store."
+  },
+  "m77.release.sendBody": {
+    "message": "It is sent in your name. Everyone can get a build only after testers had it.",
+    "description": "Explains sending a build to an app store."
+  },
+  "m77.release.track": {
+    "message": "Who gets it",
+    "description": "Field for who gets a release of the app."
+  },
+  "m77.release.sent": {
+    "message": "Sent to the store.",
+    "description": "Shown after a build was sent to an app store."
+  },
+  "m77.release.takeBack": {
+    "message": "Take back",
+    "description": "Button that takes a release back from the store."
+  },
+  "m77.release.takeBackTitle": {
+    "message": "Take this release back?",
+    "description": "Question before taking a release back."
+  },
+  "m77.release.takeBackBody": {
+    "message": "The store does not make it available. You can send the build again.",
+    "description": "Explains taking a release back."
   },
   "m78.permission.websiteRead": {
     "message": "View website",

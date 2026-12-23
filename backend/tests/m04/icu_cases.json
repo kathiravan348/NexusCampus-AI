@@ -2396,6 +2396,14 @@
     "valid": true
   },
   {
+    "text": "Address of the help page",
+    "valid": true
+  },
+  {
+    "text": "Address of the privacy policy",
+    "valid": true
+  },
+  {
     "text": "Address: {address}",
     "valid": true
   },
@@ -3388,6 +3396,10 @@
     "valid": true
   },
   {
+    "text": "Ask for a build",
+    "valid": true
+  },
+  {
     "text": "Ask for a résumé review",
     "valid": true
   },
@@ -3413,6 +3425,10 @@
   },
   {
     "text": "Asked {time}",
+    "valid": true
+  },
+  {
+    "text": "Asked. It is built in the background.",
     "valid": true
   },
   {
@@ -4361,6 +4377,10 @@
   },
   {
     "text": "Builds of {name}",
+    "valid": true
+  },
+  {
+    "text": "Builds under way stop, and no new version can be made. This cannot be undone. People who have the app keep it.",
     "valid": true
   },
   {
@@ -8644,6 +8664,10 @@
     "valid": true
   },
   {
+    "text": "Edit {name}",
+    "valid": true
+  },
+  {
     "text": "Edit {title}",
     "valid": true
   },
@@ -12564,6 +12588,10 @@
     "valid": true
   },
   {
+    "text": "It is sent in your name. Everyone can get a build only after testers had it.",
+    "valid": true
+  },
+  {
     "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
     "valid": true
   },
@@ -12629,6 +12657,10 @@
   },
   {
     "text": "Its syncs stop at once. What it already brought in stays. Connecting it again needs a new sign-in.",
+    "valid": true
+  },
+  {
+    "text": "Its version number cannot be used again.",
     "valid": true
   },
   {
@@ -14885,6 +14917,10 @@
   },
   {
     "text": "Name of the report",
+    "valid": true
+  },
+  {
+    "text": "Name under the icon",
     "valid": true
   },
   {
@@ -18568,6 +18604,10 @@
     "valid": true
   },
   {
+    "text": "People see the new texts with the next release.",
+    "valid": true
+  },
+  {
     "text": "People with a chosen role can open this dashboard. They see only the reports on it that they may open: share those as well.",
     "valid": true
   },
@@ -20736,6 +20776,10 @@
     "valid": true
   },
   {
+    "text": "Replace",
+    "valid": true
+  },
+  {
     "text": "Replace card",
     "valid": true
   },
@@ -20744,11 +20788,19 @@
     "valid": true
   },
   {
+    "text": "Replace this key?",
+    "valid": true
+  },
+  {
     "text": "Replaced",
     "valid": true
   },
   {
     "text": "Replaced by a correction",
+    "valid": true
+  },
+  {
+    "text": "Replaced. The new key is in use.",
     "valid": true
   },
   {
@@ -22888,6 +22940,14 @@
     "valid": true
   },
   {
+    "text": "Send to the store",
+    "valid": true
+  },
+  {
+    "text": "Send version {version} to the store?",
+    "valid": true
+  },
+  {
     "text": "Sending",
     "valid": true
   },
@@ -22921,6 +22981,10 @@
   },
   {
     "text": "Sent to the store",
+    "valid": true
+  },
+  {
+    "text": "Sent to the store.",
     "valid": true
   },
   {
@@ -23141,6 +23205,10 @@
   },
   {
     "text": "Shifts, daily attendance, clock events, leave balances and requests.",
+    "valid": true
+  },
+  {
+    "text": "Short description",
     "valid": true
   },
   {
@@ -23492,6 +23560,10 @@
     "valid": true
   },
   {
+    "text": "Someone else may have seen the key. Builds signed with it can no longer be sent.",
+    "valid": true
+  },
+  {
     "text": "Someone has already reviewed this bundle. Close this and check the list.",
     "valid": true
   },
@@ -23808,6 +23880,14 @@
     "valid": true
   },
   {
+    "text": "Start using",
+    "valid": true
+  },
+  {
+    "text": "Start using {name}?",
+    "valid": true
+  },
+  {
     "text": "Start work",
     "valid": true
   },
@@ -23965,6 +24045,10 @@
   },
   {
     "text": "Stop place",
+    "valid": true
+  },
+  {
+    "text": "Stop the build {version}?",
     "valid": true
   },
   {
@@ -24488,6 +24572,10 @@
     "valid": true
   },
   {
+    "text": "Take back",
+    "valid": true
+  },
+  {
     "text": "Take down",
     "valid": true
   },
@@ -24525,6 +24613,10 @@
   },
   {
     "text": "Take this product off sale? Existing buyers keep their access.",
+    "valid": true
+  },
+  {
+    "text": "Take this release back?",
     "valid": true
   },
   {
@@ -25092,6 +25184,14 @@
     "valid": true
   },
   {
+    "text": "The new name reaches phones with the next version.",
+    "valid": true
+  },
+  {
+    "text": "The next builds are signed with a new key. A store may ask for proof before it accepts it. This cannot be undone.",
+    "valid": true
+  },
+  {
     "text": "The old one stops working at once. The other system needs the new one.",
     "valid": true
   },
@@ -25216,6 +25316,10 @@
     "valid": true
   },
   {
+    "text": "The store does not make it available. You can send the build again.",
+    "valid": true
+  },
+  {
     "text": "The store is checking it",
     "valid": true
   },
@@ -25229,6 +25333,10 @@
   },
   {
     "text": "The timetable slot could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The version must be higher than the last one, and only one build per platform runs at a time. Nothing goes to a store by itself.",
     "valid": true
   },
   {
@@ -27928,6 +28036,10 @@
     "valid": true
   },
   {
+    "text": "Who gets it",
+    "valid": true
+  },
+  {
     "text": "Who processes data",
     "valid": true
   },
@@ -28345,6 +28457,10 @@
   },
   {
     "text": "You can save this draft. Add captions before publishing.",
+    "valid": true
+  },
+  {
+    "text": "You can then ask for builds of it.",
     "valid": true
   },
   {
@@ -31140,6 +31256,10 @@
     "valid": true
   },
   {
+    "text": "{name} का इस्तेमाल शुरू करें?",
+    "valid": true
+  },
+  {
     "text": "{name} का उपयोग कौन करे?",
     "valid": true
   },
@@ -31177,6 +31297,10 @@
   },
   {
     "text": "{name} को डिस्कनेक्ट करें?",
+    "valid": true
+  },
+  {
+    "text": "{name} को बंद करें?",
     "valid": true
   },
   {
@@ -31252,6 +31376,10 @@
     "valid": true
   },
   {
+    "text": "{name} संपादित करें",
+    "valid": true
+  },
+  {
     "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
     "valid": true
   },
@@ -31285,6 +31413,18 @@
   },
   {
     "text": "{name} காலத்தை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{name} செயலியை ஓய்வுபெறச் செய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} செயலியைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "{name} செயலியைப் பயன்படுத்தத் தொடங்கவா?",
     "valid": true
   },
   {
@@ -32184,6 +32324,14 @@
     "valid": true
   },
   {
+    "text": "{version} உருவாக்கத்தை நிறுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "{version} பதிப்பைக் கடைக்கு அனுப்பவா?",
+    "valid": true
+  },
+  {
     "text": "{year} அணி",
     "valid": true
   },
@@ -32473,6 +32621,10 @@
   },
   {
     "text": "अगले तय समय से रिपोर्ट फिर भेजी जाएगी।",
+    "valid": true
+  },
+  {
+    "text": "अगले बिल्ड नई कुंजी से हस्ताक्षरित होंगे। स्टोर उसे मानने से पहले प्रमाण माँग सकता है। इसे वापस नहीं लाया जा सकता।",
     "valid": true
   },
   {
@@ -32997,6 +33149,10 @@
   },
   {
     "text": "अनुरोध भेजा गया। मंज़ूरी देने वाले को इसे अनुमति देनी होगी।",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध भेजा गया। यह पीछे से बनता रहेगा।",
     "valid": true
   },
   {
@@ -34385,6 +34541,10 @@
   },
   {
     "text": "आंशिक रूप से बंद",
+    "valid": true
+  },
+  {
+    "text": "आइकन के नीचे का नाम",
     "valid": true
   },
   {
@@ -36520,6 +36680,10 @@
     "valid": true
   },
   {
+    "text": "इसका संस्करण नंबर फिर इस्तेमाल नहीं हो सकेगा।",
+    "valid": true
+  },
+  {
     "text": "इसका सिंक इतिहास, मिलाए गए फ़ील्ड और सुझाव भी हट जाएँगे। इसे वापस नहीं लाया जा सकता।",
     "valid": true
   },
@@ -36537,6 +36701,10 @@
   },
   {
     "text": "इसके बाद {institution} फिर से समूह के मान का पालन करेगा।",
+    "valid": true
+  },
+  {
+    "text": "इसके बाद आप इसके बिल्ड का अनुरोध कर सकते हैं।",
     "valid": true
   },
   {
@@ -36609,6 +36777,10 @@
   },
   {
     "text": "इसे स्थापित नहीं किया जाएगा। इसका अनुरोध फिर किया जा सकता है।",
+    "valid": true
+  },
+  {
+    "text": "इस्तेमाल शुरू करें",
     "valid": true
   },
   {
@@ -39040,6 +39212,10 @@
     "valid": true
   },
   {
+    "text": "किसी और ने कुंजी देखी हो सकती है। इससे हस्ताक्षरित बिल्ड अब नहीं भेजे जा सकेंगे।",
+    "valid": true
+  },
+  {
     "text": "किसी कर्मचारी को चुनें",
     "valid": true
   },
@@ -41128,6 +41304,10 @@
     "valid": true
   },
   {
+    "text": "गोपनीयता नीति का पता",
+    "valid": true
+  },
+  {
     "text": "गोपनीयता नीति: {address}",
     "valid": true
   },
@@ -41345,6 +41525,10 @@
   },
   {
     "text": "चल रही है",
+    "valid": true
+  },
+  {
+    "text": "चल रहे बिल्ड रुक जाएँगे और नया संस्करण नहीं बन सकेगा। इसे वापस नहीं लाया जा सकता। जिनके पास ऐप है, उनके पास रहेगा।",
     "valid": true
   },
   {
@@ -41841,6 +42025,10 @@
   },
   {
     "text": "छोटा पाठ",
+    "valid": true
+  },
+  {
+    "text": "छोटा विवरण",
     "valid": true
   },
   {
@@ -43932,6 +44120,10 @@
     "valid": true
   },
   {
+    "text": "नए पाठ अगली रिलीज़ के साथ दिखेंगे।",
+    "valid": true
+  },
+  {
     "text": "नए पृष्ठ का पथ",
     "valid": true
   },
@@ -44013,6 +44205,10 @@
   },
   {
     "text": "नया दवा आदेश",
+    "valid": true
+  },
+  {
+    "text": "नया नाम अगले संस्करण के साथ फ़ोन पर पहुँचेगा।",
     "valid": true
   },
   {
@@ -48248,6 +48444,10 @@
     "valid": true
   },
   {
+    "text": "बदल दी गई। नई कुंजी इस्तेमाल में है।",
+    "valid": true
+  },
+  {
     "text": "बदलकर स्वीकार करें",
     "valid": true
   },
@@ -48517,6 +48717,14 @@
   },
   {
     "text": "बिल्ड",
+    "valid": true
+  },
+  {
+    "text": "बिल्ड {version} रोकें?",
+    "valid": true
+  },
+  {
+    "text": "बिल्ड का अनुरोध करें",
     "valid": true
   },
   {
@@ -50520,6 +50728,10 @@
     "valid": true
   },
   {
+    "text": "यह आपके नाम से भेजा जाएगा। बिल्ड सबको तभी मिल सकता है जब परीक्षक उसे पा चुके हों।",
+    "valid": true
+  },
+  {
     "text": "यह आयात कार्य मौजूद नहीं है या किसी अन्य संस्थान का है।",
     "valid": true
   },
@@ -50601,6 +50813,14 @@
   },
   {
     "text": "यह किसी अन्य अनुरोध से टकराता है या आपके शेष से अधिक है",
+    "valid": true
+  },
+  {
+    "text": "यह किसे मिलेगा",
+    "valid": true
+  },
+  {
+    "text": "यह कुंजी बदलें?",
     "valid": true
   },
   {
@@ -50969,6 +51189,10 @@
   },
   {
     "text": "यह रिपोर्ट हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "यह रिलीज़ वापस लें?",
     "valid": true
   },
   {
@@ -54596,6 +54820,10 @@
     "valid": true
   },
   {
+    "text": "संस्करण {version} स्टोर को भेजें?",
+    "valid": true
+  },
+  {
     "text": "संस्करण {version}, {date} को अपडेट किया गया",
     "valid": true
   },
@@ -54605,6 +54833,10 @@
   },
   {
     "text": "संस्करण {version}, बदला गया {time}",
+    "valid": true
+  },
+  {
+    "text": "संस्करण पिछले से ऊँचा होना चाहिए, और हर प्लेटफ़ॉर्म पर एक समय में एक ही बिल्ड चलता है। कुछ भी अपने आप स्टोर पर नहीं जाता।",
     "valid": true
   },
   {
@@ -56040,6 +56272,10 @@
     "valid": true
   },
   {
+    "text": "सहायता पृष्ठ का पता",
+    "valid": true
+  },
+  {
     "text": "सहायता भुगतान",
     "valid": true
   },
@@ -57192,6 +57428,10 @@
     "valid": true
   },
   {
+    "text": "स्टोर इसे उपलब्ध नहीं कराएगा। आप बिल्ड फिर भेज सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "स्टोर ऑर्डर दें",
     "valid": true
   },
@@ -57201,6 +57441,14 @@
   },
   {
     "text": "स्टोर को भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "स्टोर को भेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "स्टोर को भेजें",
     "valid": true
   },
   {
@@ -58272,6 +58520,10 @@
     "valid": true
   },
   {
+    "text": "அடுத்த உருவாக்கங்கள் புதிய சாவியால் கையொப்பமிடப்படும். கடை அதை ஏற்கும் முன் சான்று கேட்கலாம். இதை மீட்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "அடுத்த கல்வியாண்டின் ஒரு வகுப்பைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -58613,6 +58865,14 @@
   },
   {
     "text": "அதன் ஒத்திசைவுகள் உடனே நிற்கும். ஏற்கெனவே கொண்டுவரப்பட்டவை இருக்கும். மீண்டும் இணைக்கப் புதிய உள்நுழைவு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "அதன் பதிப்பு எண்ணை மீண்டும் பயன்படுத்த முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "அதன் பிறகு அதன் உருவாக்கங்களைக் கேட்கலாம்.",
     "valid": true
   },
   {
@@ -60972,6 +61232,10 @@
     "valid": true
   },
   {
+    "text": "இது உங்கள் பெயரில் அனுப்பப்படும். சோதனையாளர்கள் பெற்ற பிறகே அனைவரும் பெற முடியும்.",
+    "valid": true
+  },
+  {
     "text": "இது உடனே நிரந்தரமாக நின்றுவிடும். மீண்டும் இணைக்கப் புதியதை உருவாக்கவும்.",
     "valid": true
   },
@@ -61884,6 +62148,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வெளியீட்டைத் திரும்பப் பெறவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த வேலை வாய்ப்பு அறிவிப்பு AI ஆல் வரையப்பட்டது. எழுதப்பட்டவாறு வெளியிடவா?",
     "valid": true
   },
@@ -62209,6 +62477,10 @@
   },
   {
     "text": "இந்தச் சாவிக்கு இன்னும் மேலெழுதல் மாற்றங்கள் பதிவாகவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாவியை மாற்றவா?",
     "valid": true
   },
   {
@@ -64312,6 +64584,10 @@
     "valid": true
   },
   {
+    "text": "உதவிப் பக்கத்தின் முகவரி",
+    "valid": true
+  },
+  {
     "text": "உதவியாளரும் ஓட்டுநரும் ஒரே நபராக இருக்க முடியாது",
     "valid": true
   },
@@ -64429,6 +64705,10 @@
   },
   {
     "text": "உருவாக்கங்கள்",
+    "valid": true
+  },
+  {
+    "text": "உருவாக்கத்தைக் கேள்",
     "valid": true
   },
   {
@@ -66364,6 +66644,10 @@
     "valid": true
   },
   {
+    "text": "ஓய்வுபெறச் செய்",
+    "valid": true
+  },
+  {
     "text": "ஓய்வெடுத்தார்",
     "valid": true
   },
@@ -66432,6 +66716,10 @@
     "valid": true
   },
   {
+    "text": "கடை இதைக் கிடைக்கச் செய்யாது. உருவாக்கத்தை மீண்டும் அனுப்பலாம்.",
+    "valid": true
+  },
+  {
     "text": "கடை சரிபார்க்கிறது",
     "valid": true
   },
@@ -66457,6 +66745,14 @@
   },
   {
     "text": "கடைக்கு அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "கடைக்கு அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கடைக்கு அனுப்பு",
     "valid": true
   },
   {
@@ -68760,6 +69056,10 @@
     "valid": true
   },
   {
+    "text": "கேட்கப்பட்டது. பின்னணியில் உருவாகும்.",
+    "valid": true
+  },
+  {
     "text": "கேட்ட நேரம்: {time}",
     "valid": true
   },
@@ -69964,6 +70264,10 @@
     "valid": true
   },
   {
+    "text": "சின்னத்தின் கீழ் உள்ள பெயர்",
+    "valid": true
+  },
+  {
     "text": "சிறப்புத் தேர்ச்சி",
     "valid": true
   },
@@ -70165,6 +70469,10 @@
   },
   {
     "text": "சுருக்க முடிவு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சுருக்க விளக்கம்",
     "valid": true
   },
   {
@@ -71473,6 +71781,10 @@
   },
   {
     "text": "தனியுரிமைக் கொள்கை: {address}",
+    "valid": true
+  },
+  {
+    "text": "தனியுரிமைக் கொள்கையின் முகவரி",
     "valid": true
   },
   {
@@ -73537,6 +73849,10 @@
   },
   {
     "text": "நடந்ததை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "நடந்து கொண்டிருக்கும் உருவாக்கங்கள் நிற்கும்; புதிய பதிப்பை உருவாக்க முடியாது. இதை மீட்க முடியாது. செயலி வைத்திருப்பவர்களிடம் அது இருக்கும்.",
     "valid": true
   },
   {
@@ -76248,6 +76564,10 @@
     "valid": true
   },
   {
+    "text": "பதிப்பு முந்தையதை விட உயர்ந்ததாக இருக்க வேண்டும்; ஒரு தளத்துக்கு ஒரு நேரத்தில் ஓர் உருவாக்கம் மட்டுமே. எதுவும் தானாகக் கடைக்குச் செல்லாது.",
+    "valid": true
+  },
+  {
     "text": "பதிப்பு: {version}",
     "valid": true
   },
@@ -76837,6 +77157,10 @@
   },
   {
     "text": "பயன்படுத்தத் தடை",
+    "valid": true
+  },
+  {
+    "text": "பயன்படுத்தத் தொடங்கு",
     "valid": true
   },
   {
@@ -78076,6 +78400,10 @@
     "valid": true
   },
   {
+    "text": "புதிய உரைகள் அடுத்த வெளியீட்டுடன் தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய எதிர் பதிவைச் சேர்க்கவும். மூலப் பதிவு பதிவேட்டில் இருக்கும்.",
     "valid": true
   },
@@ -78137,6 +78465,10 @@
   },
   {
     "text": "புதிய பாடம்",
+    "valid": true
+  },
+  {
+    "text": "புதிய பெயர் அடுத்த பதிப்புடன் தொலைபேசிகளுக்கு வரும்.",
     "valid": true
   },
   {
@@ -79724,6 +80056,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றப்பட்டது. புதிய சாவி பயன்பாட்டில் உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "மாற்றமில்லை",
     "valid": true
   },
@@ -81197,6 +81533,10 @@
   },
   {
     "text": "யாருக்கு ஒதுக்க",
+    "valid": true
+  },
+  {
+    "text": "யாருக்குக் கிடைக்கும்",
     "valid": true
   },
   {
@@ -84121,6 +84461,10 @@
   },
   {
     "text": "வேறு பெயர் அல்லது கற்பவர் எண்ணை முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "வேறு யாராவது சாவியைப் பார்த்திருக்கலாம். அதனால் கையொப்பமிட்ட உருவாக்கங்களை இனி அனுப்ப முடியாது.",
     "valid": true
   },
   {

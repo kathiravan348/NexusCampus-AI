@@ -3,6 +3,8 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useMobileAppBuilds, useMobileAppProfiles, useMobileAppReleases } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AppActions } from "./AppActions";
+import { BuildActions, WithdrawRelease } from "./BuildActions";
 import { card, MoreRows, PLATFORM_KEY, useFormats, useLanguageName } from "./shared";
 
 const PROFILE = {
@@ -96,6 +98,7 @@ function AppCard({
       <p className="text-body-sm text-text-secondary">
         {t("m77.app.id")} <code className="break-all">{profile.bundleId}</code>
       </p>
+      <AppActions profile={profile} />
       <h4 className="font-semibold">{t("m77.build.title")}</h4>
       {newestFirst.length === 0 ? (
         <p>{t("m77.build.empty")}</p>
@@ -105,6 +108,7 @@ function AppCard({
             <BuildRow
               key={build.id}
               build={build}
+              inUse={profile.status === "active"}
               releases={releases.filter((release) => release.buildId === build.id)}
             />
           ))}
@@ -117,8 +121,10 @@ function AppCard({
 function BuildRow({
   build,
   releases,
+  inUse,
 }: {
   readonly build: MobileAppBuild;
+  readonly inUse: boolean;
   readonly releases: readonly MobileAppRelease[];
 }) {
   const t = useText();
@@ -145,10 +151,12 @@ function BuildRow({
                 <span className="min-w-0">{t(`m77.track.${release.track}`)}</span>
               </div>
               {release.rejectionReason !== null && <p>{release.rejectionReason}</p>}
+              <WithdrawRelease release={release} />
             </li>
           ))}
         </ul>
       )}
+      <BuildActions build={build} releases={releases} inUse={inUse} />
     </li>
   );
 }
