@@ -71,6 +71,7 @@
 /api/v1/equipment-calibrations m89.lab.read
 /api/v1/event-plan-drafts m64.events.manage
 /api/v1/event-registrations m64.events.read
+/api/v1/extension-versions m76.marketplace.read
 /api/v1/facility-bookings m59.booking.read
 /api/v1/forms m08.config.read
 /api/v1/goods-receipts m58.procurement.manage
@@ -141,6 +142,7 @@
 /api/v1/logbook-summaries m68.internship.read
 /api/v1/maintenance-ai-triages m59.facility.manage
 /api/v1/maintenance-plans m59.facility.manage
+/api/v1/marketplace-extensions m76.marketplace.read
 /api/v1/match-contributions m65.sports.read
 /api/v1/meal-plans m54.menu.read
 /api/v1/media-items m91.media.read
