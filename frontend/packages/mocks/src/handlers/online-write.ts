@@ -25,6 +25,8 @@ export interface OnlineWriteResult {
   readonly status?: 200 | 201;
   /** What to answer when it is more than the row itself. */
   readonly body?: unknown;
+  /** The answer holds a secret: it is never kept, and the same request again is refused with 409. */
+  readonly once?: boolean;
   readonly apply: () => void;
 }
 
@@ -77,6 +79,7 @@ export function onlineWrite(
     answers.set(mockDb.roleProfiles, known);
     const answerKey = JSON.stringify([viewer.tenantId, viewer.userId, method, url.pathname, key]);
     const before = known.get(answerKey);
+    if (before?.status === 409) throw new ApiFailure("conflict");
     if (before) return json(before.body, before.status);
     const result = action({
       viewer,
@@ -91,7 +94,7 @@ export function onlineWrite(
     });
     const status = result.status ?? 200;
     const body = result.body ?? result.row;
-    known.set(answerKey, { body, status });
+    known.set(answerKey, result.once ? { body: null, status: 409 } : { body, status });
     result.apply();
     await appendAudit(viewer, {
       module: options.module,

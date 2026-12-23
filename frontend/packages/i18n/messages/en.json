@@ -36463,6 +36463,62 @@
     "message": "Revoked {time}",
     "description": "When an API client was revoked."
   },
+  "m75.client.new": {
+    "message": "New API client",
+    "description": "Button and heading for making an API client."
+  },
+  "m75.client.newBody": {
+    "message": "It can do only what you tick here, and you can tick only what you may do yourself.",
+    "description": "Explains the rights of an API client."
+  },
+  "m75.client.made": {
+    "message": "The API client was made.",
+    "description": "Shown after an API client was made."
+  },
+  "m75.client.name": {
+    "message": "Name of the program",
+    "description": "Field for the name of an API client."
+  },
+  "m75.client.limitField": {
+    "message": "Requests per minute (10 to 6000)",
+    "description": "Field for the request limit of an API client."
+  },
+  "m75.client.scopesField": {
+    "message": "What it may do ({count} ticked)",
+    "description": "Heading of the list of rights to tick."
+  },
+  "m75.client.search": {
+    "message": "Find a right",
+    "description": "Field that narrows the list of rights."
+  },
+  "m75.client.pauseTitle": {
+    "message": "Pause this API client?",
+    "description": "Question before pausing an API client."
+  },
+  "m75.client.pauseBody": {
+    "message": "It gets no more answers until you resume it.",
+    "description": "Explains pausing an API client."
+  },
+  "m75.client.resumeTitle": {
+    "message": "Resume this API client?",
+    "description": "Question before resuming an API client."
+  },
+  "m75.client.resumeBody": {
+    "message": "It can use the API again with the same secret.",
+    "description": "Explains resuming an API client."
+  },
+  "m75.client.revoke": {
+    "message": "Revoke",
+    "description": "Button that ends an API client for good."
+  },
+  "m75.client.revokeTitle": {
+    "message": "Revoke this API client?",
+    "description": "Question before revoking an API client."
+  },
+  "m75.client.revokeBody": {
+    "message": "It stops at once and for good. To connect again, make a new one.",
+    "description": "Explains revoking an API client."
+  },
   "m75.clientStatus.active": {
     "message": "Active",
     "description": "State of an API client."
@@ -36490,6 +36546,62 @@
   "m75.webhook.signed": {
     "message": "Signed with a secret that ends in {last4}. Tries: up to {attempts}.",
     "description": "How a webhook is signed and how often it is tried."
+  },
+  "m75.webhook.new": {
+    "message": "New webhook",
+    "description": "Button and heading for making a webhook."
+  },
+  "m75.webhook.newBody": {
+    "message": "Nexus sends a signed message to this address each time one of the ticked things happens.",
+    "description": "Explains what a webhook does."
+  },
+  "m75.webhook.made": {
+    "message": "The webhook was made.",
+    "description": "Shown after a webhook was made."
+  },
+  "m75.webhook.address": {
+    "message": "Address",
+    "description": "Field for the address of a webhook."
+  },
+  "m75.webhook.addressHint": {
+    "message": "A public address that starts with https://. Later only the name of the website is shown.",
+    "description": "Explains how to write the address."
+  },
+  "m75.webhook.wrongAddress": {
+    "message": "Use a public https:// address with a website name, not a number or an internal name.",
+    "description": "Shown when the address cannot be used."
+  },
+  "m75.webhook.when": {
+    "message": "Send a message when",
+    "description": "Heading of the list of events to tick."
+  },
+  "m75.webhook.pauseTitle": {
+    "message": "Pause this webhook?",
+    "description": "Question before pausing a webhook."
+  },
+  "m75.webhook.pauseBody": {
+    "message": "Nothing is sent until you resume it.",
+    "description": "Explains pausing a webhook."
+  },
+  "m75.webhook.resumeTitle": {
+    "message": "Resume this webhook?",
+    "description": "Question before resuming a webhook."
+  },
+  "m75.webhook.resumeBody": {
+    "message": "Messages are sent again from now on.",
+    "description": "Explains resuming a webhook."
+  },
+  "m75.webhook.delete": {
+    "message": "Delete",
+    "description": "Button that deletes a webhook."
+  },
+  "m75.webhook.deleteTitle": {
+    "message": "Delete this webhook?",
+    "description": "Question before deleting a webhook."
+  },
+  "m75.webhook.deleteBody": {
+    "message": "Nothing more is sent, and its deliveries leave this list. This cannot be undone.",
+    "description": "Explains deleting a webhook."
   },
   "m75.webhookStatus.active": {
     "message": "Active",
@@ -36534,6 +36646,70 @@
   "m75.deliveryStatus.abandoned": {
     "message": "Gave up",
     "description": "State of a delivery that is not tried again."
+  },
+  "m75.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a change was saved."
+  },
+  "m75.action.pause": {
+    "message": "Pause",
+    "description": "Button that stops something for a while."
+  },
+  "m75.action.resume": {
+    "message": "Resume",
+    "description": "Button that starts something again."
+  },
+  "m75.secret.title": {
+    "message": "Copy this secret now",
+    "description": "Heading of the dialog that shows a secret once."
+  },
+  "m75.secret.body": {
+    "message": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
+    "description": "Warns that a secret is shown once."
+  },
+  "m75.secret.label": {
+    "message": "Secret",
+    "description": "Field that holds a new secret."
+  },
+  "m75.secret.copy": {
+    "message": "Copy",
+    "description": "Button that copies a secret."
+  },
+  "m75.secret.copied": {
+    "message": "Copied.",
+    "description": "Shown after a secret was copied."
+  },
+  "m75.secret.copyFailed": {
+    "message": "It could not be copied. Select it and copy it yourself.",
+    "description": "Shown when a secret could not be copied."
+  },
+  "m75.secret.done": {
+    "message": "I have saved it",
+    "description": "Button that closes the dialog with a secret."
+  },
+  "m75.secret.new": {
+    "message": "New secret",
+    "description": "Button that makes a new secret."
+  },
+  "m75.secret.newTitle": {
+    "message": "Make a new secret?",
+    "description": "Question before making a new secret."
+  },
+  "m75.secret.newBody": {
+    "message": "The old one stops working at once. The other system needs the new one.",
+    "description": "Explains what a new secret does."
+  },
+  "m75.secret.made": {
+    "message": "A new secret was made.",
+    "description": "Shown after a new secret was made."
+  },
+  "m75.event.userInvited": {
+    "message": "A person is invited",
+    "description": "Event a webhook can send."
+  },
+  "m75.event.rollMarked": {
+    "message": "Attendance is taken",
+    "description": "Event a webhook can send."
   },
   "m76.permission.marketplaceRead": {
     "message": "View marketplace",

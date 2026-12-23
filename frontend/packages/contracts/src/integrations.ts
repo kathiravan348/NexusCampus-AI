@@ -52,18 +52,20 @@ export const ApiClientSecretIssuedSchema = z.strictObject({
 });
 export type ApiClientSecretIssued = z.infer<typeof ApiClientSecretIssuedSchema>;
 
+const webhookUrl = z
+  .url()
+  .max(2048)
+  .refine((url) => URL.canParse(url) && new URL(url).protocol === "https:", "HTTPS required")
+  .refine(
+    (url) => !URL.canParse(url) || (!new URL(url).username && !new URL(url).password),
+    "No credentials in the URL",
+  );
+
 export const WebhookSubscriptionSchema = z
   .strictObject({
     id: IdSchema,
     tenantId: IdSchema,
-    url: z
-      .url()
-      .max(2048)
-      .refine((url) => URL.canParse(url) && new URL(url).protocol === "https:", "HTTPS required")
-      .refine(
-        (url) => !URL.canParse(url) || (!new URL(url).username && !new URL(url).password),
-        "No credentials in the URL",
-      ),
+    url: webhookUrl,
     eventTypes: z.array(EventTypeSchema).min(1).max(50),
     status: z.enum(["active", "paused", "disabled"]),
     signingSecretLast4: Last4Schema,
@@ -269,3 +271,52 @@ export const MappingSuggestionSchema = z
     }
   });
 export type MappingSuggestion = z.infer<typeof MappingSuggestionSchema>;
+
+/** Input to make an API client. The server refuses a right that its maker may not hand on (D270). */
+export const ApiClientInputSchema = z.strictObject({
+  name: NameSchema,
+  scopes: z.array(ApiScopeSchema).min(1).max(50).refine(unique, "Scopes must be unique"),
+  rateLimitPerMinute: z.int().min(10).max(6000),
+});
+export type ApiClientInput = z.infer<typeof ApiClientInputSchema>;
+
+export const ApiClientStatusInputSchema = z.strictObject({
+  status: z.enum(["active", "suspended", "revoked"]),
+});
+export type ApiClientStatusInput = z.infer<typeof ApiClientStatusInputSchema>;
+
+/** The events a webhook can ask for. They carry ids, never names or contact details. */
+export const WEBHOOK_EVENT_TYPES = ["m02.user.invited", "m17.roll.marked"] as const;
+export type WebhookEventType = (typeof WEBHOOK_EVENT_TYPES)[number];
+
+const INTERNAL = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|arpa)$/;
+
+/** A public host by name on the usual port, so a webhook is no way into an internal network (D270). */
+const isPublicHost = (value: string) => {
+  if (!URL.canParse(value)) return false;
+  const { hostname, port, hash } = new URL(value);
+  const byName = hostname.includes(".") && !/^[\d.]+$/.test(hostname) && !hostname.startsWith("[");
+  return (
+    byName && !hostname.endsWith(".") && port === "" && hash === "" && !INTERNAL.test(hostname)
+  );
+};
+
+export const WebhookInputSchema = z.strictObject({
+  url: webhookUrl.refine(isPublicHost, "A public host is required"),
+  eventTypes: z
+    .array(z.enum(WEBHOOK_EVENT_TYPES))
+    .min(1)
+    .refine(unique, "Event types must be unique"),
+});
+export type WebhookInput = z.infer<typeof WebhookInputSchema>;
+
+export const WebhookStatusInputSchema = z.strictObject({ status: z.enum(["active", "paused"]) });
+export type WebhookStatusInput = z.infer<typeof WebhookStatusInputSchema>;
+
+/** One-time create/rotate response only, like `ApiClientSecretIssuedSchema`. */
+export const WebhookSecretIssuedSchema = z.strictObject({
+  id: IdSchema,
+  secret: z.string().min(32).max(128),
+  issuedAt: UtcDateTimeSchema,
+});
+export type WebhookSecretIssued = z.infer<typeof WebhookSecretIssuedSchema>;

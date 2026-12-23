@@ -3,6 +3,7 @@ import { useText } from "@nexus/i18n";
 import { useWebhookDeliveries, useWebhookSubscriptions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { NewWebhook, WebhookActions } from "./WebhookActions";
 import { card, MoreRows, useFormats } from "./shared";
 
 const WEBHOOK = {
@@ -32,6 +33,7 @@ export function WebhooksTab() {
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m75.tab.webhooks")}</h2>
       <p className="text-text-secondary">{t("m75.webhook.intro")}</p>
+      <NewWebhook />
       {!rows ? (
         <TimeQueryState query={webhooks} />
       ) : !deliveries.data ? (
@@ -59,6 +61,7 @@ export function WebhooksTab() {
                       attempts: number(row.maxAttempts),
                     })}
                   </p>
+                  <WebhookActions row={row} />
                   {sent.length > 0 && (
                     <>
                       <h4 className="font-semibold">{t("m75.delivery.title")}</h4>

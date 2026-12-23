@@ -970,10 +970,10 @@ Open **Integrations** to see which outside services are connected. You see only 
 
 - **Connections** shows each service, its state, its **Latest syncs** with how many records were added, changed, skipped or failed, and the **Matched fields**.
 - **Suggested matches** shows field matches marked **Suggested by AI**. The AI compares field names only. A suggestion changes nothing by itself.
-- **API clients** lists the programs that may use the API, what each may do and its request limit. Only the last four characters of a secret are shown.
-- **Webhooks** shows where events are sent and whether they arrived. Only the host is shown, because the full address can hold a key.
+- **API clients** lists the programs that may use the API, what each may do and its request limit. Only the last four characters of a secret are shown. **New API client** makes one: tick what it may do, out of what you may do yourself. Its secret is shown once, so copy it before you close the box. **New secret** replaces it at once, **Pause** and **Resume** stop and start the program, and **Revoke** ends it for good.
+- **Webhooks** shows where events are sent and whether they arrived. Only the host is shown, because the full address can hold a key. **New webhook** asks for a public address that starts with https:// and for the events to send; its secret is also shown once.
 
-Nothing can be changed here yet. This screen needs an internet connection.
+Services and suggested matches cannot be changed here yet. This screen needs an internet connection.
 
 ## Marketplace
 

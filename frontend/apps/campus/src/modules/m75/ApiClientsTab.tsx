@@ -3,6 +3,7 @@ import { useText } from "@nexus/i18n";
 import { useApiClients } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ApiClientActions, NewApiClient } from "./ApiClientActions";
 import { card, MoreRows, useFormats } from "./shared";
 
 const CLIENT = {
@@ -21,6 +22,7 @@ export function ApiClientsTab() {
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m75.tab.apiClients")}</h2>
       <p className="text-text-secondary">{t("m75.client.intro")}</p>
+      <NewApiClient />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -57,6 +59,7 @@ export function ApiClientsTab() {
                 {row.revokedAt !== null && (
                   <p>{t("m75.client.revokedAt", { time: time(row.revokedAt) })}</p>
                 )}
+                <ApiClientActions row={row} />
               </li>
             ))}
           </ul>
