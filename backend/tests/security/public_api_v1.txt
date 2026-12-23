@@ -61,6 +61,8 @@
 /api/v1/doubts m40.series.read
 /api/v1/doubts/{doubt_id}/answers m40.series.read
 /api/v1/driver-assignments m52.transport.manage
+/api/v1/edge-node-health m79.edge.read
+/api/v1/edge-nodes m79.edge.read
 /api/v1/elective-registrations m42.registration.read
 /api/v1/emergency-broadcasts m85.emergency.read
 /api/v1/emergency-events m85.emergency.read
