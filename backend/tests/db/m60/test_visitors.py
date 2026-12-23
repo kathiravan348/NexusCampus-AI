@@ -282,13 +282,11 @@ def test_db_append_only_no_delete_rls_and_checks(visitors_db: dict[str, Any]) ->
             with pytest.raises(ProgrammingError), conn.begin():
                 conn.execute(text("TRUNCATE gate_log_entries"))
 
-            # nexus_app cannot DELETE visitor_passes or gate_restrictions
-            for stmt, param_id in (
-                (text("DELETE FROM visitor_passes WHERE id = :id"), rows_a["pass_pre"]),
-                (text("DELETE FROM gate_restrictions WHERE id = :id"), rows_a["restr_active"]),
-            ):
-                with pytest.raises(ProgrammingError), conn.begin():
-                    conn.execute(stmt, {"id": param_id})
+            # nexus_app cannot DELETE gate_restrictions, nor a visitor pass before its time (D305)
+            with pytest.raises(ProgrammingError), conn.begin():
+                conn.execute(text("DELETE FROM gate_restrictions WHERE id = :id"), {"id": rows_a["restr_active"]})
+            with conn.begin():
+                assert conn.execute(text("DELETE FROM visitor_passes")).rowcount == 0
     finally:
         app_engine.dispose()
 
