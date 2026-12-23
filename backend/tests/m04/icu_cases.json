@@ -10440,6 +10440,10 @@
     "valid": true
   },
   {
+    "text": "File type",
+    "valid": true
+  },
+  {
     "text": "Files",
     "valid": true
   },
@@ -13337,6 +13341,10 @@
   },
   {
     "text": "Maintenance tickets",
+    "valid": true
+  },
+  {
+    "text": "Make a file?",
     "valid": true
   },
   {
@@ -17205,6 +17213,10 @@
   },
   {
     "text": "Open service desk tickets",
+    "valid": true
+  },
+  {
+    "text": "Open the file",
     "valid": true
   },
   {
@@ -24420,6 +24432,14 @@
     "valid": true
   },
   {
+    "text": "The file holds everything this report shows you. Who makes and opens it is recorded. It is deleted after {days} days.",
+    "valid": true
+  },
+  {
+    "text": "The file opens in a new tab.",
+    "valid": true
+  },
+  {
     "text": "The full receipt history is needed to record another receipt.",
     "valid": true
   },
@@ -24824,7 +24844,15 @@
     "valid": true
   },
   {
+    "text": "This file has been deleted. Export the report again if you need it.",
+    "valid": true
+  },
+  {
     "text": "This file is empty",
+    "valid": true
+  },
+  {
+    "text": "This file names people. Store it safely and share it only with those who need it.",
     "valid": true
   },
   {
@@ -27673,6 +27701,10 @@
   },
   {
     "text": "You don’t have permission to make this change.",
+    "valid": true
+  },
+  {
+    "text": "You find the file under My runs.",
     "valid": true
   },
   {
@@ -35217,6 +35249,10 @@
   },
   {
     "text": "इस फ़ाइल की जाँच नहीं हो सकी — इसे फिर से चुनें",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ाइल में लोगों के नाम हैं। इसे सुरक्षित रखें और केवल ज़रूरी लोगों को दें।",
     "valid": true
   },
   {
@@ -46580,6 +46616,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल \"मेरे रन\" में मिलेगी।",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल 10 MB या उससे छोटी होनी चाहिए",
     "valid": true
   },
@@ -46604,6 +46644,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल का प्रकार",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल की श्रेणी",
     "valid": true
   },
@@ -46624,6 +46668,10 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल नए टैब में खुलती है।",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल नहीं बन सकी। कुछ भी निर्यात नहीं हुआ।",
     "valid": true
   },
@@ -46640,7 +46688,19 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल बनाएँ?",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल भंडारण",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल में वह सब होता है जो यह रिपोर्ट आपको दिखाती है। इसे कौन बनाता और खोलता है, यह दर्ज होता है। {days} दिन बाद यह हटा दी जाती है।",
     "valid": true
   },
   {
@@ -49497,6 +49557,10 @@
   },
   {
     "text": "यह फ़ाइल खोली नहीं जा सकती",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ाइल हटा दी गई है। ज़रूरत हो तो रिपोर्ट से फिर फ़ाइल बनाएँ।",
     "valid": true
   },
   {
@@ -59540,6 +59604,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அறிக்கை உங்களுக்குக் காட்டும் அனைத்தும் கோப்பில் இருக்கும். அதை யார் உருவாக்கித் திறக்கிறார் என்பது பதிவாகும். {days} நாட்களுக்குப் பிறகு அது நீக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
     "valid": true
   },
@@ -60340,7 +60408,15 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோப்பில் நபர்களின் பெயர்கள் உள்ளன. பாதுகாப்பாக வைத்து, தேவைப்படுவோருடன் மட்டும் பகிருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோப்பு காலியாக உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோப்பு நீக்கப்பட்டது. தேவைப்பட்டால் அறிக்கையை மீண்டும் கோப்பாக்குங்கள்.",
     "valid": true
   },
   {
@@ -67092,11 +67168,19 @@
     "valid": true
   },
   {
+    "text": "கோப்பாக்கு",
+    "valid": true
+  },
+  {
     "text": "கோப்பில் விசா பதிவுகள் இல்லை",
     "valid": true
   },
   {
     "text": "கோப்பு",
+    "valid": true
+  },
+  {
+    "text": "கோப்பு \"எனது இயக்கங்கள்\" பகுதியில் கிடைக்கும்.",
     "valid": true
   },
   {
@@ -67132,6 +67216,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பு புதிய தாவலில் திறக்கும்.",
+    "valid": true
+  },
+  {
     "text": "கோப்பு மாறிவிட்டது அல்லது வந்துசேரவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -67161,6 +67249,14 @@
   },
   {
     "text": "கோப்பை உருவாக்க முடியவில்லை. எதுவும் ஏற்றுமதி ஆகவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "கோப்பை உருவாக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "கோப்பைத் திற",
     "valid": true
   },
   {

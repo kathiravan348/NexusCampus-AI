@@ -330,3 +330,15 @@ export const ReportResultSchema = z
   });
 export type ReportResult = z.infer<typeof ReportResultSchema>;
 export type ReportCell = ReportResult["rows"][number][number];
+
+/** A report file can be opened for this many days; then it is deleted (D264). */
+export const REPORT_FILE_DAYS = 7;
+
+export const ReportExportInputSchema = z.strictObject({ format: ExportFormatSchema });
+export type ReportExportInput = z.infer<typeof ReportExportInputSchema>;
+
+/** True while the file of a finished export still exists. */
+export const hasReportFile = (run: ReportRun, now: number): boolean =>
+  run.fileId !== null &&
+  run.finishedAt !== null &&
+  now < Date.parse(run.finishedAt) + REPORT_FILE_DAYS * 86_400_000;

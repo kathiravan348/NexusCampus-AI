@@ -35699,6 +35699,42 @@
     "message": "The file could not be made. Nothing was exported.",
     "description": "Shown on a failed run."
   },
+  "m74.export.make": {
+    "message": "Export",
+    "description": "Button that makes a file of a report."
+  },
+  "m74.export.title": {
+    "message": "Make a file?",
+    "description": "Question before making a file of a report."
+  },
+  "m74.export.body": {
+    "message": "The file holds everything this report shows you. Who makes and opens it is recorded. It is deleted after {days} days.",
+    "description": "Explains making a file of a report."
+  },
+  "m74.export.format": {
+    "message": "File type",
+    "description": "Field for the type of the file."
+  },
+  "m74.export.personal": {
+    "message": "This file names people. Store it safely and share it only with those who need it.",
+    "description": "Warning before making a file with personal data."
+  },
+  "m74.export.done": {
+    "message": "You find the file under My runs.",
+    "description": "Shown after making a file of a report."
+  },
+  "m74.export.open": {
+    "message": "Open the file",
+    "description": "Button that opens the file of a report."
+  },
+  "m74.export.opened": {
+    "message": "The file opens in a new tab.",
+    "description": "Shown after opening the file of a report."
+  },
+  "m74.export.gone": {
+    "message": "This file has been deleted. Export the report again if you need it.",
+    "description": "Shown when the file of a report no longer exists."
+  },
   "m74.result.show": {
     "message": "Show results",
     "description": "Button that runs a report and shows its rows."

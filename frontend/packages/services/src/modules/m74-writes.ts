@@ -1,14 +1,19 @@
+import { useMutation } from "@tanstack/react-query";
 import {
+  FileLinkSchema,
   NlReportDraftSchema,
   ReportResultSchema,
+  ReportRunSchema,
   ReportScheduleSchema,
   type ReportDraftDecisionInput,
+  type ReportExportInput,
   type ReportScheduleStatusInput,
 } from "@nexus/contracts";
 import { queryKeys, type KeyScope } from "../keys";
+import { NO_PERSIST, useServices } from "../query";
 import { useOnlineWrite } from "./online-write";
 
-/** M74 report writes (NEX-764, NEX-775; D262, D263): online only. Each list is refreshed for every filter. */
+/** M74 report writes (NEX-764, NEX-775, NEX-776; D262–D264): online only. Each list is refreshed for every filter. */
 const drafts = (s: KeyScope) => queryKeys.m74.drafts(s, null).slice(0, -1);
 const reports = (s: KeyScope) => queryKeys.m74.reports(s, null).slice(0, -1);
 const schedules = (s: KeyScope) => queryKeys.m74.schedules(s, null).slice(0, -1);
@@ -46,4 +51,31 @@ export function useRunReport() {
     ReportResultSchema,
     [runs],
   );
+}
+
+export function useExportReport() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, input }: { readonly id: string; readonly input: ReportExportInput }) => ({
+      path: `/report-definitions/${encodeURIComponent(id)}/exports`,
+      body: input,
+    }),
+    ReportRunSchema,
+    [runs],
+  );
+}
+
+/** Asks for a short-lived link to the file of one's own export; never cached or saved (D126, D264). */
+export function useReportFileLink() {
+  const { client, scope } = useServices();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    meta: NO_PERSIST,
+    mutationFn: async (runId: string) => {
+      if (!scope) throw new Error("Sign in before reading");
+      return client.get(`/report-runs/${encodeURIComponent(runId)}/file`, FileLinkSchema);
+    },
+  });
 }

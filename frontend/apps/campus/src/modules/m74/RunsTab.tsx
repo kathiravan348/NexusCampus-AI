@@ -3,6 +3,7 @@ import { formatDateTime, formatNumber, useText } from "@nexus/i18n";
 import { useReportRuns } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ReportFileButton } from "./ReportFiles";
 import { card, MoreRows, useFormatLocale, useReportName } from "./shared";
 
 const STATUS = {
@@ -47,6 +48,7 @@ export function RunsTab() {
                   <p>{t("m74.run.rows", { count: formatNumber(run.rowCount, locale) })}</p>
                 )}
                 {run.status === "failed" && <p>{t("m74.run.failed")}</p>}
+                <ReportFileButton run={run} />
               </li>
             ))}
           </ul>

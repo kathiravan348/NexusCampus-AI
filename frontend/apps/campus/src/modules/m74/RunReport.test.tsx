@@ -55,6 +55,6 @@ describe("Running a report (M74)", () => {
     }));
     const list = await open("Reports");
     expect(list.getAllByRole("heading").length).toBeGreaterThan(0);
-    expect(list.queryByRole("button")).not.toBeInTheDocument();
+    expect(list.queryByRole("button", { name: "Show results" })).not.toBeInTheDocument();
   });
 });
