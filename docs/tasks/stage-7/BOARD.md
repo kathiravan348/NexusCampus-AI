@@ -83,7 +83,7 @@
 | NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0134` | D | done | Claude | 685 |
 | NEX-687 | Build: DB + API (reads, writes) for M74 datasets, report definitions, runs, schedules, dashboards, NL report drafts (AI) — migration `0135` | D | done | Claude | 686 |
 | NEX-688 | Build: M74 report engine — query runner under the viewer's permissions and row filters (no sealed columns), CSV / XLSX / PDF exports (D126 files), schedule worker, audited runs | D | done | Claude | 687 |
-| NEX-689 | Build: DB + API (reads, writes) for M82 status and incidents, certifications, sub-processors, per-tenant residency reports; public trust page without tenant data — migration `0136` | D | draft | — | 687 |
+| NEX-689 | Build: DB + API (reads, writes) for M82 status and incidents, certifications, sub-processors, per-tenant residency reports; public trust page without tenant data — migration `0136` | D | planned | → Claude | 687 |
 | NEX-690 | Build: DB + API (reads, writes) for M75 API clients and scopes, webhook subscriptions and deliveries, integration connections, sync jobs, mapping suggestions (AI) — migration `0137` | D | draft | — | 689 |
 | NEX-691 | Build: M75 public API gateway — OAuth client credentials per tenant (secrets in OpenBao, shown once), deny-by-default scopes, per-tenant rate limits, versioned OpenAPI and generated SDKs | D | draft | — | 690 |
 | NEX-692 | Build: M75 webhook delivery worker (signed payloads, retries, dead letters) and provider-neutral connector framework | D | draft | — | 691 |
