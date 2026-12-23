@@ -220,3 +220,49 @@ export const EsgReportDraftSuggestionSchema = z
     }
   });
 export type EsgReportDraftSuggestion = z.infer<typeof EsgReportDraftSuggestionSchema>;
+
+/** A typed total. The server gives unit, category and source (D278). */
+export const EsgRecordInputSchema = z
+  .strictObject({
+    institutionId: IdSchema,
+    activity: EsgActivitySchema,
+    quantity: z.number().nonnegative().max(1e12),
+    participantCount: z.int().min(5).max(1e6).nullable(),
+    periodStart: IsoDateSchema,
+    periodEnd: IsoDateSchema,
+  })
+  .superRefine((record, ctx) => {
+    const travel = ESG_ACTIVITY_CATEGORY[record.activity] === "travel";
+    if (travel !== (record.participantCount !== null)) {
+      issue(ctx, "participantCount", "Participant count is set iff the activity is travel");
+    }
+    checkPeriod(record.periodStart, record.periodEnd, ctx);
+  });
+export type EsgRecordInput = z.infer<typeof EsgRecordInputSchema>;
+
+/** An institution's own factor; it counts until a later one takes over. */
+export const EsgFactorInputSchema = z.strictObject({
+  activity: EsgActivitySchema,
+  kgCo2ePerUnit: z.number().nonnegative().max(10_000),
+  sourceLabel: trimmed(200),
+  validFrom: IsoDateSchema,
+});
+export type EsgFactorInput = z.infer<typeof EsgFactorInputSchema>;
+
+/** Which report to make. Its numbers are never sent: the server calculates them. */
+export const EsgReportInputSchema = z
+  .strictObject({
+    institutionId: IdSchema.nullable(),
+    periodStart: IsoDateSchema,
+    periodEnd: IsoDateSchema,
+  })
+  .superRefine((report, ctx) => checkPeriod(report.periodStart, report.periodEnd, ctx));
+export type EsgReportInput = z.infer<typeof EsgReportInputSchema>;
+
+export const EsgReportTextInputSchema = z.strictObject({ narrative: trimmed(4000).nullable() });
+export type EsgReportTextInput = z.infer<typeof EsgReportTextInputSchema>;
+
+export const EsgReportDraftDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "dismissed"]),
+});
+export type EsgReportDraftDecisionInput = z.infer<typeof EsgReportDraftDecisionInputSchema>;

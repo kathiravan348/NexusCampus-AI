@@ -1088,7 +1088,19 @@ Open **Sustainability** to see what your institution uses and what that means fo
 - **Carbon reports** shows approved reports. People who prepare or approve reports also see drafts, withdrawn reports and a **Text suggested by AI**. Do not quote a report that is not approved.
 - **Emission factors** shows what the reports calculate with. Your own factor is used before the general one.
 
-Nothing can be changed here yet. This screen needs an internet connection.
+**With the right to prepare reports**
+
+- **Enter usage** adds one total for a period that is over. The same activity cannot be entered twice for the same days. **Remove** takes a typed or imported entry away; what a meter sent stays.
+- **Add your own factor** counts from its first day on and ends your earlier one. A factor that a report uses cannot be removed.
+- **Make a report** calculates a draft. It counts only usage whose whole period lies inside the report's days.
+- **Write the text** yourself, or choose **Use this text** for one that the AI suggests. **Delete the draft** if the entries changed, and make it again.
+
+**With the right to approve reports**
+
+- **Approve** makes a report visible to everyone who may open this screen. It is refused if the entries changed since the draft was made.
+- **Withdraw** takes an approved report back for good. A new one can then be made.
+
+This screen needs an internet connection.
 
 ## Trust centre
 

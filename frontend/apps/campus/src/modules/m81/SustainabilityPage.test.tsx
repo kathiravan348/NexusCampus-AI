@@ -52,7 +52,6 @@ describe("Sustainability (M81)", () => {
     expect(reports.getByText("Total: 6,780 kg CO₂e")).toBeVisible();
     expect(await reports.findAllByText("Text suggested by AI", {}, T)).toHaveLength(2);
     expect(reports.getByText(/^अक्टूबर में/).closest("[lang]")).toHaveAttribute("lang", "hi-IN");
-    expect(reports.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("shows a reader approved reports only and asks for no AI texts", async () => {

@@ -38727,6 +38727,26 @@
     "message": "Total of {people} people",
     "description": "How many people a travel total covers."
   },
+  "m81.usage.add": {
+    "message": "Enter usage",
+    "description": "Button and heading for entering usage."
+  },
+  "m81.usage.addBody": {
+    "message": "One total for a period that is over. It cannot overlap an entry you already have for the same activity.",
+    "description": "Explains entering usage."
+  },
+  "m81.usage.remove": {
+    "message": "Remove",
+    "description": "Button that removes a usage entry."
+  },
+  "m81.usage.removeTitle": {
+    "message": "Remove this entry?",
+    "description": "Question before removing a usage entry."
+  },
+  "m81.usage.removeBody": {
+    "message": "Approved reports keep their numbers. A draft that counted it must be made again.",
+    "description": "Explains removing a usage entry."
+  },
   "m81.unit.kwh": {
     "message": "{value} kWh",
     "description": "An amount of energy."
@@ -38843,6 +38863,62 @@
     "message": "Approved {time}",
     "description": "When a report was approved."
   },
+  "m81.report.make": {
+    "message": "Make a report",
+    "description": "Button and heading for making a carbon report."
+  },
+  "m81.report.makeBody": {
+    "message": "It counts only usage whose whole period lies inside these days. Every activity needs a factor, and there can be one report for the same days.",
+    "description": "Explains making a carbon report."
+  },
+  "m81.report.made": {
+    "message": "The draft is made. Someone with the right must approve it.",
+    "description": "Shown after a carbon report was made."
+  },
+  "m81.report.write": {
+    "message": "Write the text",
+    "description": "Button and heading for writing the text of a carbon report."
+  },
+  "m81.report.writeBody": {
+    "message": "It stands with the numbers in the report. Name no person.",
+    "description": "Explains writing the text of a carbon report."
+  },
+  "m81.report.approve": {
+    "message": "Approve",
+    "description": "Button that approves a carbon report."
+  },
+  "m81.report.approveTitle": {
+    "message": "Approve this report?",
+    "description": "Question before approving a carbon report."
+  },
+  "m81.report.approveBody": {
+    "message": "Everyone who may read this page then sees it, and it can no longer be changed. If the entries changed since it was made, it must be made again.",
+    "description": "Explains approving a carbon report."
+  },
+  "m81.report.delete": {
+    "message": "Delete the draft",
+    "description": "Button that deletes an unapproved carbon report."
+  },
+  "m81.report.deleteTitle": {
+    "message": "Delete this draft?",
+    "description": "Question before deleting an unapproved carbon report."
+  },
+  "m81.report.deleteBody": {
+    "message": "Its text goes too. The usage entries stay, and you can make the report again.",
+    "description": "Explains deleting an unapproved carbon report."
+  },
+  "m81.report.withdraw": {
+    "message": "Withdraw",
+    "description": "Button that withdraws an approved carbon report."
+  },
+  "m81.report.withdrawTitle": {
+    "message": "Withdraw this report?",
+    "description": "Question before withdrawing a carbon report."
+  },
+  "m81.report.withdrawBody": {
+    "message": "Readers no longer see it, and nobody should quote its numbers. This cannot be undone, but a new report can be made.",
+    "description": "Explains withdrawing a carbon report."
+  },
   "m81.draft.title": {
     "message": "Text suggested by AI",
     "description": "Heading above a text that the AI wrote for a report."
@@ -38854,6 +38930,30 @@
   "m81.draft.why": {
     "message": "Why",
     "description": "Heading above the reasons for an AI text."
+  },
+  "m81.draft.accept": {
+    "message": "Use this text",
+    "description": "Button that puts an AI text into a draft report."
+  },
+  "m81.draft.acceptTitle": {
+    "message": "Use this text in the report?",
+    "description": "Question before using an AI text."
+  },
+  "m81.draft.acceptBody": {
+    "message": "It replaces the text of the draft. You can still change it, and the report is not approved by this.",
+    "description": "Explains using an AI text."
+  },
+  "m81.draft.dismiss": {
+    "message": "Do not use",
+    "description": "Button that turns an AI text down."
+  },
+  "m81.draft.dismissTitle": {
+    "message": "Turn this text down?",
+    "description": "Question before turning an AI text down."
+  },
+  "m81.draft.dismissBody": {
+    "message": "The report stays as it is. The decision cannot be changed later.",
+    "description": "Explains turning an AI text down."
   },
   "m81.decision.pending": {
     "message": "Waiting for a decision",
@@ -38902,6 +39002,102 @@
   "m81.factor.km": {
     "message": "Per km: {value} kg CO₂e",
     "description": "Emissions for one unit."
+  },
+  "m81.factor.add": {
+    "message": "Add your own factor",
+    "description": "Button and heading for adding an own emission factor."
+  },
+  "m81.factor.addBody": {
+    "message": "It counts from its first day on, and your earlier factor for the same activity ends the day before.",
+    "description": "Explains adding an own emission factor."
+  },
+  "m81.factor.remove": {
+    "message": "Remove",
+    "description": "Button that removes an own emission factor."
+  },
+  "m81.factor.removeTitle": {
+    "message": "Remove this factor?",
+    "description": "Question before removing an own emission factor."
+  },
+  "m81.factor.removeBody": {
+    "message": "The one before it counts again, or else the general one. A factor that a report uses cannot be removed.",
+    "description": "Explains removing an own emission factor."
+  },
+  "m81.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a sustainability change was saved."
+  },
+  "m81.field.activity": {
+    "message": "Activity",
+    "description": "Field for what was used, such as electricity."
+  },
+  "m81.field.institution": {
+    "message": "Institution",
+    "description": "Field for the institution that the numbers are about."
+  },
+  "m81.field.from": {
+    "message": "First day",
+    "description": "Field for the first day of a period."
+  },
+  "m81.field.to": {
+    "message": "Last day",
+    "description": "Field for the last day of a period."
+  },
+  "m81.field.people": {
+    "message": "Number of people",
+    "description": "Field for how many people a travel total comes from."
+  },
+  "m81.field.peopleHint": {
+    "message": "At least five, so that nobody's trips can be recognised.",
+    "description": "Hint below the number of people."
+  },
+  "m81.field.source": {
+    "message": "Source",
+    "description": "Field for where an emission factor comes from."
+  },
+  "m81.field.sourceHint": {
+    "message": "For example the contract or the table it comes from.",
+    "description": "Hint below the source of an emission factor."
+  },
+  "m81.field.validFrom": {
+    "message": "Valid from",
+    "description": "Field for the first day of an emission factor."
+  },
+  "m81.field.text": {
+    "message": "Text",
+    "description": "Field for the text of a carbon report."
+  },
+  "m81.amount.kwh": {
+    "message": "Amount in kWh",
+    "description": "Field for an amount of energy."
+  },
+  "m81.amount.litres": {
+    "message": "Amount in litres",
+    "description": "Field for an amount of water."
+  },
+  "m81.amount.kg": {
+    "message": "Amount in kg",
+    "description": "Field for an amount of waste."
+  },
+  "m81.amount.km": {
+    "message": "Distance in km",
+    "description": "Field for a travelled distance."
+  },
+  "m81.per.kwh": {
+    "message": "kg CO₂e per kWh",
+    "description": "Field for an emission factor per kWh."
+  },
+  "m81.per.litres": {
+    "message": "kg CO₂e per litre",
+    "description": "Field for an emission factor per litre."
+  },
+  "m81.per.kg": {
+    "message": "kg CO₂e per kg",
+    "description": "Field for an emission factor per kg."
+  },
+  "m81.per.km": {
+    "message": "kg CO₂e per km",
+    "description": "Field for an emission factor per km."
   },
   "m82.permission.trustRead": {
     "message": "View trust centre",

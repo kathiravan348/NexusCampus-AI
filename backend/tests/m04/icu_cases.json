@@ -2376,6 +2376,10 @@
     "valid": true
   },
   {
+    "text": "Add your own factor",
+    "valid": true
+  },
+  {
     "text": "Add-on",
     "valid": true
   },
@@ -2916,6 +2920,18 @@
     "valid": true
   },
   {
+    "text": "Amount in kWh",
+    "valid": true
+  },
+  {
+    "text": "Amount in kg",
+    "valid": true
+  },
+  {
+    "text": "Amount in litres",
+    "valid": true
+  },
+  {
     "text": "Amount: {amount}",
     "valid": true
   },
@@ -3260,6 +3276,10 @@
     "valid": true
   },
   {
+    "text": "Approve this report?",
+    "valid": true
+  },
+  {
     "text": "Approve this requisition?",
     "valid": true
   },
@@ -3301,6 +3321,10 @@
   },
   {
     "text": "Approved positions",
+    "valid": true
+  },
+  {
+    "text": "Approved reports keep their numbers. A draft that counted it must be made again.",
     "valid": true
   },
   {
@@ -3641,6 +3665,10 @@
   },
   {
     "text": "Assistive technology",
+    "valid": true
+  },
+  {
+    "text": "At least five, so that nobody's trips can be recognised.",
     "valid": true
   },
   {
@@ -7696,7 +7724,15 @@
     "valid": true
   },
   {
+    "text": "Delete the draft",
+    "valid": true
+  },
+  {
     "text": "Delete this dashboard?",
+    "valid": true
+  },
+  {
+    "text": "Delete this draft?",
     "valid": true
   },
   {
@@ -8076,11 +8112,19 @@
     "valid": true
   },
   {
+    "text": "Distance in km",
+    "valid": true
+  },
+  {
     "text": "Distinction",
     "valid": true
   },
   {
     "text": "Do not share",
+    "valid": true
+  },
+  {
+    "text": "Do not use",
     "valid": true
   },
   {
@@ -9944,6 +9988,10 @@
     "valid": true
   },
   {
+    "text": "Enter usage",
+    "valid": true
+  },
+  {
     "text": "Enter valid non-negative CTC values with minimum not above maximum",
     "valid": true
   },
@@ -10221,6 +10269,10 @@
   },
   {
     "text": "Everyone on the internet can then see its published pages.",
+    "valid": true
+  },
+  {
+    "text": "Everyone who may read this page then sees it, and it can no longer be changed. If the entries changed since it was made, it must be made again.",
     "valid": true
   },
   {
@@ -10925,6 +10977,10 @@
   },
   {
     "text": "For everyone",
+    "valid": true
+  },
+  {
+    "text": "For example the contract or the table it comes from.",
     "valid": true
   },
   {
@@ -12628,6 +12684,14 @@
     "valid": true
   },
   {
+    "text": "It counts from its first day on, and your earlier factor for the same activity ends the day before.",
+    "valid": true
+  },
+  {
+    "text": "It counts only usage whose whole period lies inside these days. Every activity needs a factor, and there can be one report for the same days.",
+    "valid": true
+  },
+  {
     "text": "It gets its first certificate, valid for a year, and may then connect.",
     "valid": true
   },
@@ -12677,6 +12741,14 @@
   },
   {
     "text": "It replaces the page that visitors see now at the same path, if there is one.",
+    "valid": true
+  },
+  {
+    "text": "It replaces the text of the draft. You can still change it, and the report is not approved by this.",
+    "valid": true
+  },
+  {
+    "text": "It stands with the numbers in the report. Name no person.",
     "valid": true
   },
   {
@@ -12745,6 +12817,10 @@
   },
   {
     "text": "Its syncs stop at once. What it already brought in stays. Connecting it again needs a new sign-in.",
+    "valid": true
+  },
+  {
+    "text": "Its text goes too. The usage entries stay, and you can make the report again.",
     "valid": true
   },
   {
@@ -13813,6 +13889,10 @@
   },
   {
     "text": "Make a new secret?",
+    "valid": true
+  },
+  {
+    "text": "Make a report",
     "valid": true
   },
   {
@@ -17280,6 +17360,10 @@
     "valid": true
   },
   {
+    "text": "Number of people",
+    "valid": true
+  },
+  {
     "text": "Number of people (optional)",
     "valid": true
   },
@@ -17549,6 +17633,10 @@
   },
   {
     "text": "One or more selected teachers are not valid for this institution.",
+    "valid": true
+  },
+  {
+    "text": "One total for a period that is over. It cannot overlap an entry you already have for the same activity.",
     "valid": true
   },
   {
@@ -19948,6 +20036,10 @@
     "valid": true
   },
   {
+    "text": "Readers no longer see it, and nobody should quote its numbers. This cannot be undone, but a new report can be made.",
+    "valid": true
+  },
+  {
     "text": "Reading suggestions",
     "valid": true
   },
@@ -20853,6 +20945,14 @@
   },
   {
     "text": "Remove this block from the lesson?",
+    "valid": true
+  },
+  {
+    "text": "Remove this entry?",
+    "valid": true
+  },
+  {
+    "text": "Remove this factor?",
     "valid": true
   },
   {
@@ -25220,6 +25320,10 @@
     "valid": true
   },
   {
+    "text": "The draft is made. Someone with the right must approve it.",
+    "valid": true
+  },
+  {
     "text": "The earlier one stops working. The new one is valid for a year.",
     "valid": true
   },
@@ -25356,6 +25460,10 @@
     "valid": true
   },
   {
+    "text": "The one before it counts again, or else the general one. A factor that a report uses cannot be removed.",
+    "valid": true
+  },
+  {
     "text": "The pack is recorded.",
     "valid": true
   },
@@ -25409,6 +25517,10 @@
   },
   {
     "text": "The report is shared under a confidentiality agreement. Ask Nexus for it.",
+    "valid": true
+  },
+  {
+    "text": "The report stays as it is. The decision cannot be changed later.",
     "valid": true
   },
   {
@@ -26512,6 +26624,10 @@
     "valid": true
   },
   {
+    "text": "Turn this text down?",
+    "valid": true
+  },
+  {
     "text": "Turn {module} on",
     "valid": true
   },
@@ -27005,6 +27121,14 @@
   },
   {
     "text": "Use this order",
+    "valid": true
+  },
+  {
+    "text": "Use this text",
+    "valid": true
+  },
+  {
+    "text": "Use this text in the report?",
     "valid": true
   },
   {
@@ -28368,6 +28492,10 @@
     "valid": true
   },
   {
+    "text": "Withdraw this report?",
+    "valid": true
+  },
+  {
     "text": "Withdraw this request? It will no longer be handled by the service desk.",
     "valid": true
   },
@@ -28465,6 +28593,10 @@
   },
   {
     "text": "Write self review",
+    "valid": true
+  },
+  {
+    "text": "Write the text",
     "valid": true
   },
   {
@@ -29033,6 +29165,22 @@
   },
   {
     "text": "kg",
+    "valid": true
+  },
+  {
+    "text": "kg CO₂e per kWh",
+    "valid": true
+  },
+  {
+    "text": "kg CO₂e per kg",
+    "valid": true
+  },
+  {
+    "text": "kg CO₂e per km",
+    "valid": true
+  },
+  {
+    "text": "kg CO₂e per litre",
     "valid": true
   },
   {
@@ -33524,6 +33672,10 @@
     "valid": true
   },
   {
+    "text": "अपना गुणांक जोड़ें",
+    "valid": true
+  },
+  {
     "text": "अपना चयन जाँचें और फिर से प्रयास करें।",
     "valid": true
   },
@@ -36464,6 +36616,10 @@
     "valid": true
   },
   {
+    "text": "इस दिन से मान्य",
+    "valid": true
+  },
+  {
     "text": "इस निर्णय से खरीद अनुरोध नहीं बनता।",
     "valid": true
   },
@@ -36964,6 +37120,10 @@
     "valid": true
   },
   {
+    "text": "इसका पाठ भी हट जाएगा। उपयोग की प्रविष्टियाँ रहेंगी, और आप रिपोर्ट फिर बना सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "इसका प्रमाणपत्र वापस ले लिया जाएगा और यह नहीं जुड़ सकेगा। दर्ज डेटा बना रहेगा। इसे वापस नहीं लाया जा सकता।",
     "valid": true
   },
@@ -37017,6 +37177,14 @@
   },
   {
     "text": "इसमें लिखा हुआ सब मिट जाएगा। जो पृष्ठ ऑनलाइन है, वह रहेगा।",
+    "valid": true
+  },
+  {
+    "text": "इसमें वही उपयोग गिना जाता है जिसकी पूरी अवधि इन दिनों के भीतर हो। हर गतिविधि के लिए गुणांक चाहिए, और इन दिनों की एक ही रिपोर्ट हो सकती है।",
+    "valid": true
+  },
+  {
+    "text": "इससे पहले वाला गुणांक फिर लागू होगा, नहीं तो सामान्य वाला। जिसका उपयोग किसी रिपोर्ट में है, उसे हटाया नहीं जा सकता।",
     "valid": true
   },
   {
@@ -37345,6 +37513,10 @@
   },
   {
     "text": "उपयोग के लिए मंज़ूर",
+    "valid": true
+  },
+  {
+    "text": "उपयोग दर्ज करें",
     "valid": true
   },
   {
@@ -38737,6 +38909,10 @@
   },
   {
     "text": "कम से कम दो स्टॉप जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "कम से कम पाँच, ताकि किसी की यात्रा पहचानी न जा सके।",
     "valid": true
   },
   {
@@ -42692,6 +42868,10 @@
     "valid": true
   },
   {
+    "text": "जैसे वह अनुबंध या तालिका जिससे यह लिया गया है।",
+    "valid": true
+  },
+  {
     "text": "जॉइनिंग: {date}",
     "valid": true
   },
@@ -44133,6 +44313,10 @@
   },
   {
     "text": "दूरस्थ रूप से उपस्थित",
+    "valid": true
+  },
+  {
+    "text": "दूरी (किमी)",
     "valid": true
   },
   {
@@ -46196,6 +46380,10 @@
     "valid": true
   },
   {
+    "text": "पाठ लिखें",
+    "valid": true
+  },
+  {
     "text": "पाठ संपादित करें",
     "valid": true
   },
@@ -46205,6 +46393,10 @@
   },
   {
     "text": "पाठक",
+    "valid": true
+  },
+  {
+    "text": "पाठक इसे अब नहीं देखेंगे, और इसके आँकड़े उद्धृत नहीं किए जाने चाहिए। इसे वापस नहीं लाया जा सकता, पर नई रिपोर्ट बन सकती है।",
     "valid": true
   },
   {
@@ -47128,6 +47320,10 @@
     "valid": true
   },
   {
+    "text": "प्रति kWh किग्रा CO₂e",
+    "valid": true
+  },
+  {
     "text": "प्रति kWh: {value} किग्रा CO₂e",
     "valid": true
   },
@@ -47140,7 +47336,15 @@
     "valid": true
   },
   {
+    "text": "प्रति किग्रा किग्रा CO₂e",
+    "valid": true
+  },
+  {
     "text": "प्रति किग्रा: {value} किग्रा CO₂e",
+    "valid": true
+  },
+  {
+    "text": "प्रति किमी किग्रा CO₂e",
     "valid": true
   },
   {
@@ -47169,6 +47373,10 @@
   },
   {
     "text": "प्रति मिनट अनुरोध (10 से 6000)",
+    "valid": true
+  },
+  {
+    "text": "प्रति लीटर किग्रा CO₂e",
     "valid": true
   },
   {
@@ -48628,6 +48836,10 @@
     "valid": true
   },
   {
+    "text": "फिर यह पृष्ठ पढ़ने वाले सभी लोग इसे देखेंगे और इसे बदला नहीं जा सकेगा। अगर इसे बनाने के बाद प्रविष्टियाँ बदली हैं, तो इसे फिर से बनाना होगा।",
+    "valid": true
+  },
+  {
     "text": "फिर शुरू करने तक इसे कोई उत्तर नहीं मिलेगा।",
     "valid": true
   },
@@ -49165,6 +49377,10 @@
   },
   {
     "text": "बीजक",
+    "valid": true
+  },
+  {
+    "text": "बीत चुकी अवधि का एक कुल। यह उसी गतिविधि की पहले से दर्ज अवधि से नहीं टकरा सकता।",
     "valid": true
   },
   {
@@ -49912,6 +50128,10 @@
     "valid": true
   },
   {
+    "text": "मंज़ूर रिपोर्ट के आँकड़े बने रहेंगे। जिस मसौदे में यह गिना गया था, उसे फिर से बनाना होगा।",
+    "valid": true
+  },
+  {
     "text": "मंज़ूर, अभी स्थापित नहीं",
     "valid": true
   },
@@ -50008,6 +50228,10 @@
     "valid": true
   },
   {
+    "text": "मसौदा बन गया। अधिकार वाले व्यक्ति को इसे मंज़ूर करना होगा।",
+    "valid": true
+  },
+  {
     "text": "मसौदा बनाएँ",
     "valid": true
   },
@@ -50093,6 +50317,18 @@
   },
   {
     "text": "मात्रा",
+    "valid": true
+  },
+  {
+    "text": "मात्रा (kWh)",
+    "valid": true
+  },
+  {
+    "text": "मात्रा (किग्रा)",
+    "valid": true
+  },
+  {
+    "text": "मात्रा (लीटर)",
     "valid": true
   },
   {
@@ -51112,6 +51348,10 @@
     "valid": true
   },
   {
+    "text": "यह अपने पहले दिन से लागू होगा, और उसी गतिविधि का आपका पिछला गुणांक एक दिन पहले समाप्त होगा।",
+    "valid": true
+  },
+  {
     "text": "यह अब मौजूद नहीं है।",
     "valid": true
   },
@@ -51324,6 +51564,10 @@
     "valid": true
   },
   {
+    "text": "यह गुणांक हटाएँ?",
+    "valid": true
+  },
+  {
     "text": "यह घटना पहले ही आगे बढ़ाई जा चुकी है",
     "valid": true
   },
@@ -51436,6 +51680,18 @@
     "valid": true
   },
   {
+    "text": "यह पाठ अपनाएँ",
+    "valid": true
+  },
+  {
+    "text": "यह पाठ न अपनाएँ?",
+    "valid": true
+  },
+  {
+    "text": "यह पाठ रिपोर्ट में अपनाएँ?",
+    "valid": true
+  },
+  {
     "text": "यह पूछताछ लिंक किसी सक्रिय प्रवेश फ़ॉर्म से मेल नहीं खाता। लिंक जाँचें और फिर से कोशिश करें।",
     "valid": true
   },
@@ -51453,6 +51709,10 @@
   },
   {
     "text": "यह प्रति अब शेल्फ़ पर नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह प्रविष्टि हटाएँ?",
     "valid": true
   },
   {
@@ -51552,6 +51812,14 @@
     "valid": true
   },
   {
+    "text": "यह मसौदा हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "यह मसौदे के पाठ की जगह लेगा। आप इसे बाद में बदल सकते हैं, और इससे रिपोर्ट मंज़ूर नहीं होती।",
+    "valid": true
+  },
+  {
     "text": "यह मसौदे के रूप में सहेजा जाएगा। इसका प्रकार, भाषा और पथ बाद में नहीं बदले जा सकते।",
     "valid": true
   },
@@ -51616,7 +51884,19 @@
     "valid": true
   },
   {
+    "text": "यह रिपोर्ट मंज़ूर करें?",
+    "valid": true
+  },
+  {
     "text": "यह रिपोर्ट मंज़ूर नहीं है। इसके आँकड़े उद्धृत न करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट में आँकड़ों के साथ रहेगा। किसी व्यक्ति का नाम न लिखें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट वापस लें?",
     "valid": true
   },
   {
@@ -52396,6 +52676,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट जैसी है वैसी रहेगी। यह निर्णय बाद में बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट जोड़ें",
     "valid": true
   },
@@ -52429,6 +52713,10 @@
   },
   {
     "text": "रिपोर्ट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट बनाएँ",
     "valid": true
   },
   {
@@ -52977,6 +53265,10 @@
   },
   {
     "text": "लोगों की गिनती का उपकरण",
+    "valid": true
+  },
+  {
+    "text": "लोगों की संख्या",
     "valid": true
   },
   {
@@ -59980,6 +60272,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை அப்படியே இருக்கும். முடிவைப் பிறகு மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை இனி யாருக்கும் அனுப்பப்படாது. அறிக்கை அப்படியே இருக்கும்.",
     "valid": true
   },
@@ -60097,6 +60393,10 @@
   },
   {
     "text": "அறிக்கையை இயக்க \"முடிவுகளைக் காட்டு\" என்பதைத் தேர்ந்தெடுங்கள். வரைபடத்தின் கீழே உள்ள அட்டவணையில் எல்லா எண்களும் இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையை உருவாக்கு",
     "valid": true
   },
   {
@@ -60376,7 +60676,19 @@
     "valid": true
   },
   {
+    "text": "அளவு (kWh)",
+    "valid": true
+  },
+  {
+    "text": "அளவு (கிகி)",
+    "valid": true
+  },
+  {
     "text": "அளவு (பைட்டுகள்): {bytes, number}",
+    "valid": true
+  },
+  {
+    "text": "அளவு (லிட்டர்)",
     "valid": true
   },
   {
@@ -61644,6 +61956,10 @@
     "valid": true
   },
   {
+    "text": "இதன் உரையும் நீங்கும். பயன்பாட்டுப் பதிவுகள் இருக்கும்; அறிக்கையை மீண்டும் உருவாக்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "இதன் பக்க உள்ளடக்கம் AI வரைந்தது; எழுதியபடியே வெளியிடப்படும். இப்போது வெளியிடவா?",
     "valid": true
   },
@@ -61677,6 +61993,10 @@
   },
   {
     "text": "இதில் எழுதியவை இழக்கப்படும். ஆன்லைனில் உள்ள பக்கம் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "இது அறிக்கையில் எண்களுடன் இருக்கும். யாருடைய பெயரையும் எழுத வேண்டாம்.",
     "valid": true
   },
   {
@@ -61760,11 +62080,19 @@
     "valid": true
   },
   {
+    "text": "இது முதல் நாளிலிருந்து பயன்படும்; அதே செயல்பாட்டுக்கான உங்கள் முந்தைய காரணி அதற்கு முந்தைய நாள் முடியும்.",
+    "valid": true
+  },
+  {
     "text": "இது மையப் பதிவை மாற்றிவிடும். இதை மீட்க முடியாது.",
     "valid": true
   },
   {
     "text": "இது வரைவாகச் சேமிக்கப்படும். இதன் வகை, மொழி, பாதை ஆகியவற்றைப் பின்னர் மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இது வரைவின் உரைக்குப் பதிலாக வரும். பிறகும் மாற்றலாம்; இதனால் அறிக்கைக்கு ஒப்புதல் கிடைக்காது.",
     "valid": true
   },
   {
@@ -61956,6 +62284,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அறிக்கைக்கு ஒப்புதல் அளிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
     "valid": true
   },
@@ -61977,6 +62309,10 @@
   },
   {
     "text": "இந்த அறிக்கையைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையைத் திரும்பப் பெறவா?",
     "valid": true
   },
   {
@@ -62101,6 +62437,18 @@
   },
   {
     "text": "இந்த உரையாடல் தனிப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரையை அறிக்கையில் பயன்படுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரையைத் தவிர்க்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரையைப் பயன்படுத்து",
     "valid": true
   },
   {
@@ -62548,6 +62896,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வரைவை நீக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த வரைவை வெளியிட ஒப்புதல் அளிக்கவா?",
     "valid": true
   },
@@ -62769,6 +63121,10 @@
   },
   {
     "text": "இந்தக் கல்வியாண்டுக்குப் பாட வழங்கல்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் காரணியை அகற்றவா?",
     "valid": true
   },
   {
@@ -63277,6 +63633,10 @@
   },
   {
     "text": "இந்தப் பதிவுக்கு AI பரிந்துரைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதிவை அகற்றவா?",
     "valid": true
   },
   {
@@ -65312,6 +65672,10 @@
     "valid": true
   },
   {
+    "text": "உரையை எழுது",
+    "valid": true
+  },
+  {
     "text": "உறுதிசெய்",
     "valid": true
   },
@@ -65745,6 +66109,10 @@
   },
   {
     "text": "எடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "எடுத்துக்காட்டாக, இது எடுக்கப்பட்ட ஒப்பந்தம் அல்லது அட்டவணை.",
     "valid": true
   },
   {
@@ -66636,6 +67004,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் பெற்ற அறிக்கைகளின் எண்கள் மாறாது. இதைக் கணக்கிட்ட வரைவை மீண்டும் உருவாக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் பெற்றது",
     "valid": true
   },
@@ -66657,6 +67029,10 @@
   },
   {
     "text": "ஒரு ZIP கோப்பிற்கு இந்தப் பணிக்கோப்பில் அதிகமான கோப்புகள் உள்ளன.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு kWh-க்கு கிகி CO₂e",
     "valid": true
   },
   {
@@ -66720,7 +67096,15 @@
     "valid": true
   },
   {
+    "text": "ஒரு கிகி-க்கு கிகி CO₂e",
+    "valid": true
+  },
+  {
     "text": "ஒரு கிகி-க்கு: {value} கிகி CO₂e",
+    "valid": true
+  },
+  {
+    "text": "ஒரு கிமீ-க்கு கிகி CO₂e",
     "valid": true
   },
   {
@@ -66857,6 +67241,10 @@
   },
   {
     "text": "ஒரு மாணவர் குழுவில் ஒருமுறை மட்டுமே இருக்க முடியும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு லிட்டருக்கு கிகி CO₂e",
     "valid": true
   },
   {
@@ -69181,6 +69569,10 @@
   },
   {
     "text": "குறைந்தது இரண்டு நிறுத்தங்களைச் சேர்க்கவும்",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தது ஐந்து; யாருடைய பயணமும் அடையாளம் காணப்படாது.",
     "valid": true
   },
   {
@@ -71552,6 +71944,10 @@
     "valid": true
   },
   {
+    "text": "செல்லும் முதல் நாள்",
+    "valid": true
+  },
+  {
     "text": "செவ்வாய்",
     "valid": true
   },
@@ -71949,6 +72345,10 @@
   },
   {
     "text": "சொந்த மைதானம்",
+    "valid": true
+  },
+  {
+    "text": "சொந்தக் காரணியைச் சேர்",
     "valid": true
   },
   {
@@ -73468,6 +73868,10 @@
     "valid": true
   },
   {
+    "text": "தூரம் (கிமீ)",
+    "valid": true
+  },
+  {
     "text": "தேசிய அடையாள அட்டை",
     "valid": true
   },
@@ -74553,6 +74957,10 @@
   },
   {
     "text": "நபர்",
+    "valid": true
+  },
+  {
+    "text": "நபர்களின் எண்ணிக்கை",
     "valid": true
   },
   {
@@ -77720,6 +78128,10 @@
     "valid": true
   },
   {
+    "text": "பயன்படுத்த வேண்டாம்",
+    "valid": true
+  },
+  {
     "text": "பயன்படுத்தக்கூடிய விலைப்பட்டியல் இல்லை — முதலில் கட்டணங்களில் உருவாக்கவும்",
     "valid": true
   },
@@ -77773,6 +78185,10 @@
   },
   {
     "text": "பயன்பாட்டை நிறுத்து",
+    "valid": true
+  },
+  {
+    "text": "பயன்பாட்டைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -78853,6 +79269,10 @@
   },
   {
     "text": "பிறகு இந்த நிறுவனம் குழுவின் மதிப்பைப் பின்பற்றாது.",
+    "valid": true
+  },
+  {
+    "text": "பிறகு இந்தப் பக்கத்தைப் படிக்கும் அனைவரும் இதைக் காண்பர்; இதை மாற்ற முடியாது. உருவாக்கிய பிறகு பதிவுகள் மாறியிருந்தால், மீண்டும் உருவாக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -81080,6 +81500,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த காலத்துக்கான ஒரு மொத்தம். அதே செயல்பாட்டுக்கு ஏற்கெனவே உள்ள பதிவுடன் காலம் ஒன்றிணையக் கூடாது.",
+    "valid": true
+  },
+  {
     "text": "முடிந்த தேதி: {date}",
     "valid": true
   },
@@ -81548,6 +81972,10 @@
     "valid": true
   },
   {
+    "text": "முந்தையது மீண்டும் பயன்படும், இல்லையெனில் பொதுக் காரணி. அறிக்கை பயன்படுத்தும் காரணியை அகற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "முந்தையவை",
     "valid": true
   },
@@ -81809,6 +82237,10 @@
   },
   {
     "text": "முழுக் கருத்தாய்வு",
+    "valid": true
+  },
+  {
+    "text": "முழுக் காலமும் இந்த நாட்களுக்குள் உள்ள பயன்பாடு மட்டுமே கணக்கிடப்படும். ஒவ்வொரு செயல்பாட்டுக்கும் காரணி தேவை; இதே நாட்களுக்கு ஓர் அறிக்கை மட்டுமே இருக்கலாம்.",
     "valid": true
   },
   {
@@ -83000,6 +83432,10 @@
     "valid": true
   },
   {
+    "text": "வரைவு உருவானது. உரிமை உள்ளவர் ஒப்புதல் அளிக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "வரைவு ஏற்கப்பட்டது",
     "valid": true
   },
@@ -83749,6 +84185,10 @@
   },
   {
     "text": "வாங்குபவர்: {email}",
+    "valid": true
+  },
+  {
+    "text": "வாசகர்கள் இதை இனி காணமாட்டார்கள்; இதன் எண்களை மேற்கோள் காட்டக் கூடாது. இதை மீட்க முடியாது, ஆனால் புதிய அறிக்கையை உருவாக்கலாம்.",
     "valid": true
   },
   {

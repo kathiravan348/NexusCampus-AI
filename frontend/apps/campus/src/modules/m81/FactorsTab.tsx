@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useEsgEmissionFactors } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AddFactor, RemoveFactor } from "./FactorActions";
 import { ACTIVITY_KEY, card, MoreRows, useFormats } from "./shared";
 
 const FACTOR_KEY = {
@@ -22,6 +23,7 @@ export function FactorsTab() {
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m81.tab.factors")}</h2>
       <p className="text-text-secondary">{t("m81.factor.intro")}</p>
+      <AddFactor />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -46,6 +48,7 @@ export function FactorsTab() {
                     ? t("m81.factor.from", { from: date(row.validFrom) })
                     : t("m81.period", { from: date(row.validFrom), to: date(row.validTo) })}
                 </p>
+                <RemoveFactor row={row} />
               </li>
             ))}
           </ul>

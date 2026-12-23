@@ -4,6 +4,7 @@ import { useEsgResourceRecords } from "@nexus/services";
 import { EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { ACTIVITY_KEY, card, MoreRows, UNIT_KEY, useFormats, useInstitutionName } from "./shared";
+import { AddUsage, RemoveUsage } from "./UsageActions";
 
 const CATEGORIES = [
   ["energy", "m81.category.energy"],
@@ -26,6 +27,7 @@ export function UsageTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m81.tab.usage")}</h2>
+      <AddUsage />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -70,6 +72,7 @@ function UsageCard({ row }: { readonly row: EsgResourceRecord }) {
       {row.participantCount !== null && (
         <p>{t("m81.usage.people", { people: number(row.participantCount) })}</p>
       )}
+      <RemoveUsage row={row} />
     </li>
   );
 }
