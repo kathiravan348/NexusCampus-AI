@@ -209,6 +209,8 @@ PUBLIC = {
     "/api/v1/extension-frames/{token}/",
     "/api/v1/extension-frames/{token}/app/{path:path}",
     # Websites of schools for visitors: published pages only, no sign-in (D297, NEX-697).
+    # Which apps belong to this address (D299, NEX-699): app ids and fingerprints only.
+    "/.well-known/assetlinks.json",
     "/site/{site_id}/{path:path}",
     "/own-site/{path:path}",
     # LTI tools (D293) hold no session: a tool signs in with its own key and then calls with its own token.

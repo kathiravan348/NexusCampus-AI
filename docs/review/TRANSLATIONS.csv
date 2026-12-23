@@ -9350,6 +9350,8 @@ app,m77.build.version,Version,"Field for the version of a build, such as 1.2.0."
 app,m77.build.stop,Stop,Button that stops a build under way.,रोकें,நிறுத்து,to check
 app,m77.build.stopTitle,Stop the build {version}?,Question before stopping a build.,बिल्ड {version} रोकें?,{version} உருவாக்கத்தை நிறுத்தவா?,to check
 app,m77.build.stopBody,Its version number cannot be used again.,Explains stopping a build.,इसका संस्करण नंबर फिर इस्तेमाल नहीं हो सकेगा।,அதன் பதிப்பு எண்ணை மீண்டும் பயன்படுத்த முடியாது.,to check
+app,m77.build.failure.compile,The app could not be put together.,Reason why a build failed: the build tools stopped with an error.,ऐप तैयार नहीं किया जा सका।,செயலியை உருவாக்க முடியவில்லை.,to check
+app,m77.build.failure.platform,Apps for iPhone and iPad cannot be built here yet.,Reason why a build for iOS failed.,iPhone और iPad के लिए ऐप अभी यहाँ नहीं बनाए जा सकते।,iPhone மற்றும் iPad செயலிகளை இங்கு இன்னும் உருவாக்க முடியாது.,to check
 app,m77.buildStatus.queued,Waiting,State of a build.,प्रतीक्षा में,காத்திருக்கிறது,to check
 app,m77.buildStatus.building,Being built,State of a build.,बन रहा है,உருவாகிறது,to check
 app,m77.buildStatus.succeeded,Built,State of a build.,बन गया,உருவானது,to check

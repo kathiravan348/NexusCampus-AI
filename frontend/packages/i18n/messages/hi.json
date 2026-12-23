@@ -9350,6 +9350,8 @@
   "m77.build.stop": "रोकें",
   "m77.build.stopTitle": "बिल्ड {version} रोकें?",
   "m77.build.stopBody": "इसका संस्करण नंबर फिर इस्तेमाल नहीं हो सकेगा।",
+  "m77.build.failure.compile": "ऐप तैयार नहीं किया जा सका।",
+  "m77.build.failure.platform": "iPhone और iPad के लिए ऐप अभी यहाँ नहीं बनाए जा सकते।",
   "m77.buildStatus.queued": "प्रतीक्षा में",
   "m77.buildStatus.building": "बन रहा है",
   "m77.buildStatus.succeeded": "बन गया",

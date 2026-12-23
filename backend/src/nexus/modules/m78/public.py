@@ -23,7 +23,7 @@ from nexus.core.errors import ApiError
 from nexus.core.request_context import app_settings
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m01.models import Institution
-from nexus.modules.m03.service import merge_themes, tenant_layers
+from nexus.modules.m03.service import merge_themes, site_theme
 from nexus.modules.m12.models import EnquiryForm
 from nexus.modules.m12.public import enquiry_options, store_enquiry
 from nexus.modules.m12.ratelimit import POST_LIMITS, Limited, client_ip, limiter_of
@@ -157,12 +157,6 @@ async def _view(visit: Visit, locale: str, path: str) -> tuple[render.View, WebP
     news = [row for row in rows if row.locale == locale and row.kind == "news"] if path == "/" else []
     news.sort(key=lambda row: row.published_at, reverse=True)
     same = [row.locale for row in rows if row.path == path and row.locale in visit.site.locales]
-    group, chosen = visit.institution.group_id, visit.site.theme_id
-    layers = [
-        layer
-        for layer in await tenant_layers(visit.session)
-        if layer.scope.kind == "platform" or layer.scope.target_id == group or layer.id == chosen
-    ]
     canonical = page.seo["canonicalUrl"] or visit.origin + visit.href(locale, path).removeprefix(visit.base)
     view = render.View(
         locale=locale,
@@ -170,7 +164,7 @@ async def _view(visit: Visit, locale: str, path: str) -> tuple[render.View, WebP
         home=visit.href(locale, "/"),
         title=page.title,
         blocks=page.blocks,
-        theme=merge_themes(layers)[0],
+        theme=await site_theme(visit.session, visit.institution.group_id, visit.site.theme_id),
         seo=page.seo,
         canonical=canonical,
         alternates=[

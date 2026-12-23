@@ -9350,6 +9350,8 @@
   "m77.build.stop": "நிறுத்து",
   "m77.build.stopTitle": "{version} உருவாக்கத்தை நிறுத்தவா?",
   "m77.build.stopBody": "அதன் பதிப்பு எண்ணை மீண்டும் பயன்படுத்த முடியாது.",
+  "m77.build.failure.compile": "செயலியை உருவாக்க முடியவில்லை.",
+  "m77.build.failure.platform": "iPhone மற்றும் iPad செயலிகளை இங்கு இன்னும் உருவாக்க முடியாது.",
   "m77.buildStatus.queued": "காத்திருக்கிறது",
   "m77.buildStatus.building": "உருவாகிறது",
   "m77.buildStatus.succeeded": "உருவானது",

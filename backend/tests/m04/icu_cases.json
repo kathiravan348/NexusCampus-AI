@@ -3392,6 +3392,10 @@
     "valid": true
   },
   {
+    "text": "Apps for iPhone and iPad cannot be built here yet.",
+    "valid": true
+  },
+  {
     "text": "Archive",
     "valid": true
   },
@@ -25368,6 +25372,10 @@
     "valid": true
   },
   {
+    "text": "The app could not be put together.",
+    "valid": true
+  },
+  {
     "text": "The app could not be signed.",
     "valid": true
   },
@@ -29356,6 +29364,10 @@
     "valid": true
   },
   {
+    "text": "iPhone और iPad के लिए ऐप अभी यहाँ नहीं बनाए जा सकते।",
+    "valid": true
+  },
+  {
     "text": "iPhone या iPad",
     "valid": true
   },
@@ -29365,6 +29377,10 @@
   },
   {
     "text": "iPhone மற்றும் iPad",
+    "valid": true
+  },
+  {
+    "text": "iPhone மற்றும் iPad செயலிகளை இங்கு இன்னும் உருவாக்க முடியாது.",
     "valid": true
   },
   {
@@ -38577,6 +38593,10 @@
   },
   {
     "text": "ऐप का कोई भी टेक्स्ट, हर भाषा में बदलें।",
+    "valid": true
+  },
+  {
+    "text": "ऐप तैयार नहीं किया जा सका।",
     "valid": true
   },
   {
@@ -72025,6 +72045,10 @@
   },
   {
     "text": "செயலியில் கையொப்பமிட முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "செயலியை உருவாக்க முடியவில்லை.",
     "valid": true
   },
   {

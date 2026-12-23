@@ -31,8 +31,13 @@ const RELEASE = {
 } as const satisfies Readonly<Record<MobileAppRelease["status"], object>>;
 
 /** Only a failure we have a text for is explained; any other key gets the general text. */
+const FAILURES = [
+  "m77.build.failure.signing",
+  "m77.build.failure.compile",
+  "m77.build.failure.platform",
+] as const satisfies readonly MessageKey[];
 const failureText = (key: string): MessageKey =>
-  key === "m77.build.failure.signing" ? key : "m77.build.failure.other";
+  FAILURES.find((known) => known === key) ?? "m77.build.failure.other";
 
 /** Each app with its builds, and where each build was released. */
 export function AppsTab() {

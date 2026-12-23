@@ -39,6 +39,12 @@ data:
             # Named here, so the server-wide "X-Frame-Options DENY" is not added.
             add_header X-Robots-Tag noindex always;
         }
+        # Phones ask which apps belong to this address (D299).
+        location = /.well-known/assetlinks.json {
+            proxy_pass http://{{ include "nexuscampus.fullname" . }}-api:8000;
+            proxy_set_header Host $http_host;
+            proxy_set_header Cookie "";
+        }
         # Websites of schools on the app's own address: made by the API, without scripts or cookies (D297).
         location /site/ {
             proxy_pass http://{{ include "nexuscampus.fullname" . }}-api:8000;

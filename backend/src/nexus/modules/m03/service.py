@@ -89,3 +89,13 @@ def contrast_failures(effective: EffectiveTheme) -> list[ApiErrorDetail]:
 
 def invalid(details: list[ApiErrorDetail]) -> ApiError:
     return ApiError(400, "invalid_request", "The request is not valid.", details)
+
+
+async def site_theme(db: AsyncSession, group_id: str | None, theme_id: str) -> EffectiveTheme:
+    """The look of something that belongs to an institution (website, app): the outer layers and the chosen theme."""
+    layers = [
+        layer
+        for layer in await tenant_layers(db)
+        if layer.scope.kind == "platform" or layer.scope.target_id == group_id or layer.id == theme_id
+    ]
+    return merge_themes(layers)[0]
