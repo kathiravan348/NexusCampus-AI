@@ -88,7 +88,7 @@
 | NEX-691 | Build: M75 public API gateway — OAuth client credentials per tenant (secrets in OpenBao, shown once), deny-by-default scopes, per-tenant rate limits, versioned OpenAPI and generated SDKs | D | done | Claude | 690 |
 | NEX-692 | Build: M75 webhook delivery worker (signed payloads, retries, dead letters) and provider-neutral connector framework | D | done | Claude | 691 |
 | NEX-693 | Build: M75 LTI 1.3 Advantage and OneRoster 1.2 endpoints (E-8), mapped to existing courses, rosters and grades | D | done | Claude | 692 |
-| NEX-694 | Build: DB + API (reads, writes) for M76 extensions and versions, declared permissions, approvals and installs, themes and language packs, reviews — migration `0138` | D | draft | — | 693 |
+| NEX-694 | Build: DB + API (reads, writes) for M76 extensions and versions, declared permissions, approvals and installs, themes and language packs, reviews — migration `0138` | D | planned | → Claude | 693 |
 | NEX-695 | Build: M76 extension signing (Stage 2 signing service), sandboxed runtime without sealed data or secrets, install and remove | D | draft | — | 694 |
 | NEX-696 | Build: DB + API (reads, writes) for M78 sites, pages and blocks, landing pages, SEO, languages, publishing, page and copy drafts (AI) — migration `0139` | D | draft | — | 694 |
 | NEX-697 | Build: M78 public site rendering (server-rendered, SEO, en / hi / ta), admissions landing forms into M08 enquiries | D | draft | — | 696 |
