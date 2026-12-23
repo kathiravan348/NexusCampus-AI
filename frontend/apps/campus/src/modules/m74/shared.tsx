@@ -52,6 +52,14 @@ export function useFormatLocale() {
   return { locale: isPseudoLocale(locale) ? SOURCE_LOCALE : locale, timeZone };
 }
 
+/** Name of a day of the week; 0 is Sunday. */
+export function weekdayName(weekday: number, locale: string): string {
+  // 4 January 2026 is a Sunday.
+  return new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2026, 0, 4 + weekday)),
+  );
+}
+
 /** Name of a report the viewer may open. */
 export function useReportName() {
   const t = useText();

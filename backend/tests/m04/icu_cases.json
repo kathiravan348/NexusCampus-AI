@@ -7332,6 +7332,14 @@
     "valid": true
   },
   {
+    "text": "Day of the month",
+    "valid": true
+  },
+  {
+    "text": "Day of the week",
+    "valid": true
+  },
+  {
     "text": "Day span",
     "valid": true
   },
@@ -7553,6 +7561,10 @@
   },
   {
     "text": "Delete this report?",
+    "valid": true
+  },
+  {
+    "text": "Delete this schedule?",
     "valid": true
   },
   {
@@ -8304,6 +8316,10 @@
     "valid": true
   },
   {
+    "text": "Each person is sent the report as their own rights show it. Somebody who may not open the report is sent nothing.",
+    "valid": true
+  },
+  {
     "text": "Earlier",
     "valid": true
   },
@@ -8489,6 +8505,10 @@
   },
   {
     "text": "Edit this report",
+    "valid": true
+  },
+  {
+    "text": "Edit this schedule",
     "valid": true
   },
   {
@@ -9976,7 +9996,15 @@
     "valid": true
   },
   {
+    "text": "Every month",
+    "valid": true
+  },
+  {
     "text": "Every month on day {day} at {time}",
+    "valid": true
+  },
+  {
+    "text": "Every week",
     "valid": true
   },
   {
@@ -11652,6 +11680,10 @@
     "valid": true
   },
   {
+    "text": "How often",
+    "valid": true
+  },
+  {
     "text": "How the service is running, which standards it meets and who processes data.",
     "valid": true
   },
@@ -12537,6 +12569,10 @@
   },
   {
     "text": "Kind",
+    "valid": true
+  },
+  {
+    "text": "Kind of file",
     "valid": true
   },
   {
@@ -14761,6 +14797,10 @@
   },
   {
     "text": "New role",
+    "valid": true
+  },
+  {
+    "text": "New schedule",
     "valid": true
   },
   {
@@ -17144,6 +17184,10 @@
     "valid": true
   },
   {
+    "text": "Only you can see this report now.",
+    "valid": true
+  },
+  {
     "text": "Open",
     "valid": true
   },
@@ -18193,6 +18237,10 @@
   },
   {
     "text": "People in the room: {value}",
+    "valid": true
+  },
+  {
+    "text": "People with a chosen role can open this report. Each of them sees only data that they may read themselves.",
     "valid": true
   },
   {
@@ -21204,6 +21252,10 @@
     "valid": true
   },
   {
+    "text": "Roles (none keeps it private)",
+    "valid": true
+  },
+  {
     "text": "Roles: {roles}",
     "valid": true
   },
@@ -22436,6 +22488,10 @@
     "valid": true
   },
   {
+    "text": "Send to",
+    "valid": true
+  },
+  {
     "text": "Sending",
     "valid": true
   },
@@ -22644,6 +22700,10 @@
     "valid": true
   },
   {
+    "text": "Share this report",
+    "valid": true
+  },
+  {
     "text": "Share with family",
     "valid": true
   },
@@ -22665,6 +22725,10 @@
   },
   {
     "text": "Shared with your role",
+    "valid": true
+  },
+  {
+    "text": "Shared.",
     "valid": true
   },
   {
@@ -24616,6 +24680,10 @@
     "valid": true
   },
   {
+    "text": "The report is no longer sent to anyone. The report itself stays.",
+    "valid": true
+  },
+  {
     "text": "The report is public. It cannot be downloaded here yet.",
     "valid": true
   },
@@ -25153,6 +25221,10 @@
   },
   {
     "text": "This report is not approved. Do not quote its numbers.",
+    "valid": true
+  },
+  {
+    "text": "This report is private, so it can be sent to its owner only. Share it first to send it to others.",
     "valid": true
   },
   {
@@ -32604,6 +32676,10 @@
     "valid": true
   },
   {
+    "text": "अब यह रिपोर्ट केवल आपको दिखेगी।",
+    "valid": true
+  },
+  {
     "text": "अभिभावक",
     "valid": true
   },
@@ -38144,6 +38220,10 @@
     "valid": true
   },
   {
+    "text": "कितनी बार",
+    "valid": true
+  },
+  {
     "text": "कितने मिनट बाद विद्यार्थी देर से माना जाए",
     "valid": true
   },
@@ -38253,6 +38333,10 @@
   },
   {
     "text": "किसी सक्रिय टीम के लिए मैच निर्धारित करें।",
+    "valid": true
+  },
+  {
+    "text": "किसे भेजें",
     "valid": true
   },
   {
@@ -40644,6 +40728,10 @@
     "valid": true
   },
   {
+    "text": "चुनी गई भूमिका वाले लोग यह रिपोर्ट खोल सकते हैं। हर व्यक्ति को वही डेटा दिखता है जो वह खुद पढ़ सकता है।",
+    "valid": true
+  },
+  {
     "text": "चुनी गई विषय पेशकश इस संस्थान के लिए मान्य नहीं है।",
     "valid": true
   },
@@ -43001,6 +43089,10 @@
   },
   {
     "text": "नई रिपोर्ट केवल आपको दिखेगी।",
+    "valid": true
+  },
+  {
+    "text": "नई समय-सारणी",
     "valid": true
   },
   {
@@ -48156,6 +48248,10 @@
     "valid": true
   },
   {
+    "text": "भूमिकाएँ (कोई न चुनें तो निजी रहेगी)",
+    "valid": true
+  },
+  {
     "text": "भूमिकाएँ और असाइनमेंट प्रबंधित करें",
     "valid": true
   },
@@ -48429,6 +48525,10 @@
   },
   {
     "text": "महिला",
+    "valid": true
+  },
+  {
+    "text": "महीने की तारीख",
     "valid": true
   },
   {
@@ -49828,11 +49928,19 @@
     "valid": true
   },
   {
+    "text": "यह रिपोर्ट निजी है, इसलिए केवल इसके मालिक को भेजी जा सकती है। दूसरों को भेजने के लिए पहले इसे साझा करें।",
+    "valid": true
+  },
+  {
     "text": "यह रिपोर्ट बदलें",
     "valid": true
   },
   {
     "text": "यह रिपोर्ट मंज़ूर नहीं है। इसके आँकड़े उद्धृत न करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट साझा करें",
     "valid": true
   },
   {
@@ -49904,7 +50012,15 @@
     "valid": true
   },
   {
+    "text": "यह समय-सारणी बदलें",
+    "valid": true
+  },
+  {
     "text": "यह समय-सारणी रोकें?",
+    "valid": true
+  },
+  {
+    "text": "यह समय-सारणी हटाएँ?",
     "valid": true
   },
   {
@@ -50497,6 +50613,10 @@
   },
   {
     "text": "रिपोर्ट {time}",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट अब किसी को नहीं भेजी जाएगी। रिपोर्ट बनी रहती है।",
     "valid": true
   },
   {
@@ -55060,6 +55180,10 @@
     "valid": true
   },
   {
+    "text": "साझा किया गया।",
+    "valid": true
+  },
+  {
     "text": "साझा कैटलॉग",
     "valid": true
   },
@@ -56568,6 +56692,10 @@
     "valid": true
   },
   {
+    "text": "हर महीने",
+    "valid": true
+  },
+  {
     "text": "हर महीने {rate}",
     "valid": true
   },
@@ -56588,7 +56716,15 @@
     "valid": true
   },
   {
+    "text": "हर व्यक्ति को रिपोर्ट उसके अपने अधिकारों के अनुसार मिलती है। जो रिपोर्ट नहीं खोल सकता, उसे कुछ नहीं भेजा जाता।",
+    "valid": true
+  },
+  {
     "text": "हर शिक्षार्थी के लिए अगले वर्ष की कक्षा तय करें। पुष्टि करने तक कुछ नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "हर सप्ताह",
     "valid": true
   },
   {
@@ -57957,6 +58093,10 @@
   },
   {
     "text": "அறிக்கை அட்டவணைகளை நிர்வகிக்க",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கை இனி யாருக்கும் அனுப்பப்படாது. அறிக்கை அப்படியே இருக்கும்.",
     "valid": true
   },
   {
@@ -59732,7 +59872,15 @@
     "valid": true
   },
   {
+    "text": "இந்த அட்டவணையை நீக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த அட்டவணையை மீண்டும் தொடங்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த அட்டவணையைத் திருத்தவும்",
     "valid": true
   },
   {
@@ -59792,6 +59940,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அறிக்கை தனிப்பட்டது, எனவே அதன் உரிமையாளருக்கு மட்டுமே அனுப்ப முடியும். மற்றவர்களுக்கு அனுப்ப முதலில் பகிரவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அறிக்கை பகிரப்பட்டது: பயன்படுத்தும் அனைவருக்கும் இது மாறும்.",
     "valid": true
   },
@@ -59817,6 +59969,10 @@
   },
   {
     "text": "இந்த அறிக்கையைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையைப் பகிரவும்",
     "valid": true
   },
   {
@@ -61665,6 +61821,10 @@
   },
   {
     "text": "இன்றைய வருகைப் பதிவு அமர்வுகள், நிலுவையிலுள்ள விடுப்புக் கோரிக்கைகள், புதிய செய்திகள் மற்றும் அறிவிப்புகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இப்போது இந்த அறிக்கை உங்களுக்கு மட்டுமே தெரியும்.",
     "valid": true
   },
   {
@@ -63832,6 +63992,10 @@
     "valid": true
   },
   {
+    "text": "எவ்வளவு அடிக்கடி",
+    "valid": true
+  },
+  {
     "text": "ஏஐ உதவி — மனிதரே முடிவு செய்கிறார். பரிந்துரைக்கப்பட்ட உருப்படிகள் மாற்றப்படாது.",
     "valid": true
   },
@@ -64736,6 +64900,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு மாதமும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு மாதமும் {day} ஆம் தேதி {time} மணிக்கு",
     "valid": true
   },
@@ -64752,7 +64920,15 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு வாரமும்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு விருப்பத்திற்கும் தனித்துவமான செல்லுபடியாகும் குறியீடும் குறைந்தது ஒரு பெயரும் தேவை. குறைந்தது ஒரு விருப்பத்தைச் சேருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொருவருக்கும் அவரது உரிமைகளுக்கு ஏற்ப அறிக்கை அனுப்பப்படும். அறிக்கையைத் திறக்க முடியாதவருக்கு எதுவும் அனுப்பப்படாது.",
     "valid": true
   },
   {
@@ -71172,6 +71348,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ந்தெடுத்த பொறுப்பில் உள்ளவர்கள் இந்த அறிக்கையைத் திறக்கலாம். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடிய தரவு மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுத்த மொழிக்கான செய்திச் சாவிகளும் பயன்படும் சொற்களும்",
     "valid": true
   },
@@ -73649,6 +73829,10 @@
   },
   {
     "text": "பகிரப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பகிரப்பட்டது.",
     "valid": true
   },
   {
@@ -76340,6 +76524,10 @@
     "valid": true
   },
   {
+    "text": "புதிய அட்டவணை",
+    "valid": true
+  },
+  {
     "text": "புதிய அமர்வுகளின் உரையாடல்களைப் பணியாளர்கள் படிக்க அனுமதிக்கவும்",
     "valid": true
   },
@@ -76981,6 +77169,10 @@
   },
   {
     "text": "பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்புகள் (எதுவும் இல்லையெனில் தனிப்பட்டது)",
     "valid": true
   },
   {
@@ -77777,6 +77969,10 @@
   },
   {
     "text": "மாணவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "மாதத்தின் தேதி",
     "valid": true
   },
   {
@@ -79429,6 +79625,10 @@
   },
   {
     "text": "மொழியைச் சேர்…",
+    "valid": true
+  },
+  {
+    "text": "யாருக்கு அனுப்ப வேண்டும்",
     "valid": true
   },
   {
@@ -81113,6 +81313,10 @@
   },
   {
     "text": "வார இறுதி நாட்கள்",
+    "valid": true
+  },
+  {
+    "text": "வாரத்தின் நாள்",
     "valid": true
   },
   {

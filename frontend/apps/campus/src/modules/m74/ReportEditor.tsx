@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ActionResult, ConfirmButton, useOnlineAction } from "../../app/OnlineAction";
 import { toForm, toInput, type FieldUse, type ReportForm } from "./reportForm";
 import { useFieldLabel } from "./shared";
+import { ShareReport } from "./ShareReport";
 
 const USE_KEY = {
   show: "m74.use.show",
@@ -125,6 +126,7 @@ export function OwnReportActions({
         <p className="text-body-sm text-text-secondary">{t("m74.edit.tooComplex")}</p>
       )}
       <ActionResult action={action} />
+      <ShareReport report={report} />
     </div>
   );
 }

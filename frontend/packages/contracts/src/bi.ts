@@ -175,6 +175,22 @@ export const ReportRunSchema = z
   });
 export type ReportRun = z.infer<typeof ReportRunSchema>;
 
+function checkDays(
+  schedule: {
+    frequency: "daily" | "weekly" | "monthly";
+    weekday: number | null;
+    dayOfMonth: number | null;
+  },
+  ctx: z.RefinementCtx,
+) {
+  if ((schedule.frequency === "weekly") !== (schedule.weekday !== null)) {
+    issue(ctx, "weekday", "Set iff weekly");
+  }
+  if ((schedule.frequency === "monthly") !== (schedule.dayOfMonth !== null)) {
+    issue(ctx, "dayOfMonth", "Set iff monthly");
+  }
+}
+
 /** Recipients are tenant staff only, never outside emails; each receives only what their own permissions allow. */
 export const ReportScheduleSchema = z
   .strictObject({
@@ -198,12 +214,7 @@ export const ReportScheduleSchema = z
     createdAt: UtcDateTimeSchema,
   })
   .superRefine((schedule, ctx) => {
-    if ((schedule.frequency === "weekly") !== (schedule.weekday !== null)) {
-      issue(ctx, "weekday", "Set iff weekly");
-    }
-    if ((schedule.frequency === "monthly") !== (schedule.dayOfMonth !== null)) {
-      issue(ctx, "dayOfMonth", "Set iff monthly");
-    }
+    checkDays(schedule, ctx);
     if (schedule.active !== (schedule.nextRunAt !== null))
       issue(ctx, "nextRunAt", "Set iff active");
   });
@@ -352,3 +363,33 @@ export type ReportInput = z.infer<typeof ReportInputSchema>;
 /** Only numbers can be added up or averaged. */
 export const canTotal = (type: DatasetFieldType, fn: ReportAggregate["fn"]): boolean =>
   (fn !== "sum" && fn !== "avg") || type === "integer" || type === "minor_units";
+
+/** Whom a report can be shared with or sent to: names and ids only (D266). */
+const NamedSchema = z.strictObject({ id: IdSchema, name: NameSchema });
+export const ReportAudienceSchema = z.strictObject({
+  roles: z.array(NamedSchema),
+  staff: z.array(NamedSchema),
+});
+export type ReportAudience = z.infer<typeof ReportAudienceSchema>;
+
+/** No roles makes the report private again. */
+export const ReportSharingInputSchema = z.strictObject({
+  sharedRoleIds: sharingFields.sharedRoleIds.refine(unique, "Roles must be unique"),
+});
+export type ReportSharingInput = z.infer<typeof ReportSharingInputSchema>;
+
+const ScheduleShape = ReportScheduleSchema.shape;
+/** What a person sends to make or change a schedule; the next time and whether it runs are the server's. */
+export const ReportScheduleInputSchema = z
+  .strictObject({
+    reportId: ScheduleShape.reportId,
+    frequency: ScheduleShape.frequency,
+    weekday: ScheduleShape.weekday,
+    dayOfMonth: ScheduleShape.dayOfMonth,
+    timeOfDay: ScheduleShape.timeOfDay,
+    timeZone: ScheduleShape.timeZone,
+    recipientStaffProfileIds: ScheduleShape.recipientStaffProfileIds,
+    format: ScheduleShape.format,
+  })
+  .superRefine(checkDays);
+export type ReportScheduleInput = z.infer<typeof ReportScheduleInputSchema>;

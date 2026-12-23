@@ -9,13 +9,15 @@ import {
   type ReportDraftDecisionInput,
   type ReportExportInput,
   type ReportInput,
+  type ReportScheduleInput,
   type ReportScheduleStatusInput,
+  type ReportSharingInput,
 } from "@nexus/contracts";
 import { queryKeys, type KeyScope } from "../keys";
 import { NO_PERSIST, useServices } from "../query";
 import { useOnlineWrite } from "./online-write";
 
-/** M74 report writes (NEX-764, NEX-775, NEX-776, NEX-777; D262–D265): online only. Each list is refreshed for every filter. */
+/** M74 report writes (NEX-764, NEX-775, NEX-776–NEX-778; D262–D266): online only. Each list is refreshed for every filter. */
 const drafts = (s: KeyScope) => queryKeys.m74.drafts(s, null).slice(0, -1);
 const reports = (s: KeyScope) => queryKeys.m74.reports(s, null).slice(0, -1);
 const schedules = (s: KeyScope) => queryKeys.m74.schedules(s, null).slice(0, -1);
@@ -109,5 +111,48 @@ export function useDeleteReport() {
     (id: string) => ({ path: `/report-definitions/${encodeURIComponent(id)}` }),
     ReportDefinitionSchema,
     [reports, runs],
+  );
+}
+
+/** Shares one's own report with roles; no roles makes it private again. */
+export function useShareReport() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, input }: { readonly id: string; readonly input: ReportSharingInput }) => ({
+      path: `/report-definitions/${encodeURIComponent(id)}/sharing`,
+      body: input,
+    }),
+    ReportDefinitionSchema,
+    [reports],
+  );
+}
+
+export function useCreateReportSchedule() {
+  return useOnlineWrite(
+    "POST",
+    (input: ReportScheduleInput) => ({ path: "/report-schedules", body: input }),
+    ReportScheduleSchema,
+    [schedules],
+  );
+}
+
+export function useChangeReportSchedule() {
+  return useOnlineWrite(
+    "PATCH",
+    ({ id, input }: { readonly id: string; readonly input: ReportScheduleInput }) => ({
+      path: `/report-schedules/${encodeURIComponent(id)}`,
+      body: input,
+    }),
+    ReportScheduleSchema,
+    [schedules],
+  );
+}
+
+export function useDeleteReportSchedule() {
+  return useOnlineWrite(
+    "DELETE",
+    (id: string) => ({ path: `/report-schedules/${encodeURIComponent(id)}` }),
+    ReportScheduleSchema,
+    [schedules],
   );
 }

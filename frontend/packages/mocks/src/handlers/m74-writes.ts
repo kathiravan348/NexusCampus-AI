@@ -47,7 +47,7 @@ function reportInputFor(viewer: Viewer) {
 }
 
 /** The viewer's own report. One they may open but do not own is 403; any other is 404. */
-function ownReport(viewer: Viewer, id: string) {
+export function ownReport(viewer: Viewer, id: string) {
   const { reports, staffIds } = scopeOf(viewer);
   const report = found(reports.find((row) => row.id === id));
   if (!staffIds.has(report.ownerStaffProfileId)) throw new ApiFailure("forbidden");
