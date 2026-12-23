@@ -14,6 +14,7 @@ from nexus.modules.m73.figures import compute_all
 from nexus.modules.m74.jobs import work_all
 from nexus.modules.m75.connectors import sync_all
 from nexus.modules.m75.deliveries import deliver_all
+from nexus.modules.m79.jobs import watch_all
 from nexus.modules.m82.refresh import refresh
 from nexus.settings import Settings
 
@@ -26,6 +27,7 @@ JOBS: tuple[tuple[str, float, Job], ...] = (
     ("trust centre", 60, refresh),
     ("webhooks", 5, deliver_all),
     ("service syncs", 30, sync_all),
+    ("campus servers", 60, watch_all),
 )
 
 

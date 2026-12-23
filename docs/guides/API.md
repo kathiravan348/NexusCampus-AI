@@ -122,3 +122,4 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M76 | Marketplace and extensions | [m76.md](api/enterprise/m76.md) |
 | M77 | White-label mobile apps | [m77.md](api/enterprise/m77.md) |
 | M78 | Website builder | [m78.md](api/enterprise/m78.md) |
+| M79 | Edge node (campus servers) | [m79.md](api/enterprise/m79.md) |
