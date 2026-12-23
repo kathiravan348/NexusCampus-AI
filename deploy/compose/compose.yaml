@@ -27,6 +27,17 @@ x-app-env: &app-env
   NEXUS_GRANT_SIGNING_KEY: ${NEXUS_GRANT_SIGNING_KEY}
   NEXUS_AI_PROVIDER: ${NEXUS_AI_PROVIDER:-fake}
   NEXUS_ANTHROPIC_API_KEY: ${NEXUS_ANTHROPIC_API_KEY:-}
+  # Install agent (M84). Without a Control token it makes no outbound request; signed commands stay off (D60).
+  NEXUS_INSTALL_MODE: ${NEXUS_INSTALL_MODE:-self_hosted}
+  NEXUS_INSTALL_ID: ${NEXUS_INSTALL_ID:-ins-local}
+  NEXUS_INSTALL_DIR: /install
+  NEXUS_AIR_GAPPED: ${NEXUS_AIR_GAPPED:-false}
+  NEXUS_TELEMETRY_ENABLED: ${NEXUS_TELEMETRY_ENABLED:-true}
+  NEXUS_CONTROL_URL: ${NEXUS_CONTROL_URL:-https://control.nexuscampus.example}
+  NEXUS_CONTROL_AGENT_TOKEN: ${NEXUS_CONTROL_AGENT_TOKEN:-}
+  NEXUS_DEPLOYMENT_ID: ${NEXUS_DEPLOYMENT_ID:-}
+  NEXUS_AGENT_COMMANDS: ${NEXUS_AGENT_COMMANDS:-off}
+  NEXUS_AGENT_PROBE_URL: http://api:8000/healthz
 
 services:
   db:
@@ -164,6 +175,8 @@ services:
         condition: service_healthy
       storage:
         condition: service_healthy
+    volumes:
+      - install-data:/install
     mem_limit: 512m
     restart: unless-stopped
 
@@ -180,6 +193,26 @@ services:
       test: ["CMD", "python", "-c", "import nexus.workers.outbox"]
       interval: 30s
       timeout: 5s
+      retries: 3
+    mem_limit: 256m
+    restart: unless-stopped
+
+  # Licence and update checks, counts for the licence, backups on request (M84, NEX-785).
+  agent:
+    image: ${NEXUS_IMAGE_API:-nexuscampus-api:dev}
+    command: ["nexus-agent", "loop"]
+    environment: *app-env
+    volumes:
+      - install-data:/install
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import nexus.agent.run"]
+      interval: 60s
+      timeout: 10s
       retries: 3
     mem_limit: 256m
     restart: unless-stopped
@@ -204,3 +237,4 @@ volumes:
   redis-data:
   vault-data:
   storage-data:
+  install-data:

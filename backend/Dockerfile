@@ -15,6 +15,8 @@ RUN uv sync --frozen --no-dev --no-editable
 
 FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin nexus
+# The install agent's folder: a new volume mounted here takes over this owner (NEX-785).
+RUN install -d -o nexus -g nexus /install
 WORKDIR /app
 COPY --from=build --chown=nexus:nexus /app/.venv /app/.venv
 COPY --chown=nexus:nexus alembic.ini ./

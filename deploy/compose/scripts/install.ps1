@@ -104,6 +104,6 @@ if ($env:NEXUS_SEED -eq "demo") {
 }
 
 # 6. Application.
-Invoke-Dc up -d --wait api worker web
+Invoke-Dc up -d --wait api worker agent web
 Write-Output ("[timing] compose:up: {0:N2}s" -f $watch.Elapsed.TotalSeconds)
 Write-Output "NexusCampus is running at $env:NEXUS_PUBLIC_URL"
