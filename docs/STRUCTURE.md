@@ -25,6 +25,7 @@
 │  │                    STAGE-4-WALKTHROUGH.md, STAGE-4-FEEDBACK.md (Stage 4 review build, NEX-245),
 │  │                    STAGE-5-WALKTHROUGH.md, STAGE-5-FEEDBACK.md (Stage 5 review build, NEX-386),
 │  │                    STAGE-6-WALKTHROUGH.md, STAGE-6-FEEDBACK.md (Stage 6 review build, NEX-534),
+│  │                    STAGE-7-WALKTHROUGH.md, STAGE-7-FEEDBACK.md (Stage 7 review build, NEX-683),
 │  │                    OWNER-AWAY-DECISIONS.md (decisions taken without the Owner, D49)
 │  ├─ tasks/            BOARD.md (index) + stage-N/ (BOARD.md + task files NEX-###.md per stage)
 │  └─ templates/        TASK.md, HANDOFF.md, REVIEW.md
