@@ -20,6 +20,12 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "mobile_app_releases",
+    "mobile_app_builds",
+    "mobile_app_listings",
+    "mobile_app_signing_keys",
+    "mobile_app_profiles",
+    "mobile_app_files",
     "website_page_drafts",
     "website_pages",
     "websites",
