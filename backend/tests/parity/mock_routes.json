@@ -2912,6 +2912,11 @@
   {
     "module": "M70",
     "method": "POST",
+    "path": "/appeal-drafts/{id}/send"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
     "path": "/campaigns"
   },
   {
@@ -2928,6 +2933,11 @@
     "module": "M70",
     "method": "POST",
     "path": "/donations/{id}/refund"
+  },
+  {
+    "module": "M70",
+    "method": "POST",
+    "path": "/donations/{id}/refund-entry"
   },
   {
     "module": "M70",

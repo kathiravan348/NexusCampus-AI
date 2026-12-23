@@ -165,6 +165,7 @@ import { m69Handlers } from "./m69";
 import { m70Handlers } from "./m70";
 import { m70WriteHandlers } from "./m70-writes";
 import { m70GivingWriteHandlers } from "./m70-giving-writes";
+import { m70OutreachWriteHandlers } from "./m70-outreach-writes";
 
 export { API_BASE } from "./route";
 export { DemoTenantEntrySchema, TenantResponseSchema } from "./m01";
@@ -320,6 +321,7 @@ export const handlers: HttpHandler[] = [
   ...m69Handlers,
   ...m70WriteHandlers,
   ...m70GivingWriteHandlers,
+  ...m70OutreachWriteHandlers,
   ...m70Handlers,
   ...m73Handlers,
   ...m73WriteHandlers,

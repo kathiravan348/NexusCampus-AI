@@ -10,6 +10,7 @@ import {
   DonationSchema,
   AppealDraftSchema,
 } from "./alumni";
+import { IdSchema } from "./common";
 
 const nonempty = (value: object) => Object.values(value).some((field) => field !== undefined);
 const a = AlumnusSchema.shape;
@@ -132,3 +133,14 @@ export const AppealDraftDecisionInputSchema = z.discriminatedUnion("decision", [
   }),
 ]);
 export type AppealDraftDecisionInput = z.infer<typeof AppealDraftDecisionInputSchema>;
+
+/** Null sends to every alumnus who agreed to be contacted; otherwise only to one accepted segment. */
+export const AppealSendInputSchema = z.strictObject({ segmentId: IdSchema.nullable() });
+export type AppealSendInput = z.infer<typeof AppealSendInputSchema>;
+
+/** Ledger entry of a refund: debit the account the gift was booked to, credit the account it was paid from. */
+export const RefundEntryInputSchema = z.strictObject({
+  incomeAccountId: IdSchema,
+  paidFromAccountId: IdSchema,
+});
+export type RefundEntryInput = z.infer<typeof RefundEntryInputSchema>;

@@ -16,6 +16,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./AlumniTab";
 import { DraftDecisions, SegmentDecisions } from "./OutreachDecisions";
 import { WriteNotice } from "./DialogFooter";
+import { AppealSending } from "./AppealSending";
 
 const SEGMENT_TONE: Readonly<Record<DonorSegmentDecision, "neutral" | "success" | "danger">> = {
   pending: "neutral",
@@ -42,8 +43,8 @@ function languageName(code: string, locale: string): string {
 
 /**
  * AI outreach (M70, `m70.alumni.read`; D192 rule 7, A-3…A-5, V-7).
- * Every segment and appeal draft carries "AI suggestion — a person decides"; read-only (no
- * decide controls). Segments show member count only; draft bodies render only when opened.
+ * Every segment and appeal draft carries "AI suggestion — a person decides", and a person sends
+ * an approved draft. Segments show member count only; draft bodies render only when opened.
  */
 export function AiOutreachTab() {
   const t = useText();
@@ -55,8 +56,8 @@ export function AiOutreachTab() {
   const campaigns = useCampaigns();
   const staffName = useStaffName();
 
-  const campaignTitles = useMemo(
-    () => new Map((campaigns.data?.items ?? []).map((row) => [row.id, row.title])),
+  const campaignRows = useMemo(
+    () => new Map((campaigns.data?.items ?? []).map((row) => [row.id, row])),
     [campaigns.data],
   );
 
@@ -115,11 +116,13 @@ export function AiOutreachTab() {
             <ul aria-label={t("m70.ai.draftsHeading")} className="space-y-3">
               {draftRows.map((draft) => {
                 const open = openDraftId === draft.id;
+                const campaign = campaignRows.get(draft.campaignId);
                 return (
                   <DraftCard
                     key={draft.id}
                     draft={draft}
-                    campaignTitle={campaignTitles.get(draft.campaignId) ?? t("m70.common.none")}
+                    campaignTitle={campaign?.title ?? t("m70.common.none")}
+                    campaignLive={campaign?.status === "live"}
                     deciderName={
                       draft.decidedByStaffProfileId !== null
                         ? staffName(draft.decidedByStaffProfileId)
@@ -187,12 +190,14 @@ function SegmentCard({
 function DraftCard({
   draft,
   campaignTitle,
+  campaignLive,
   deciderName,
   open,
   onToggle,
 }: {
   readonly draft: AppealDraft;
   readonly campaignTitle: string;
+  readonly campaignLive: boolean;
   readonly deciderName: string | null;
   readonly open: boolean;
   readonly onToggle: () => void;
@@ -250,6 +255,7 @@ function DraftCard({
           : t("m70.ai.notDecided")}
       </p>
       <DraftDecisions draft={draft} />
+      <AppealSending draft={draft} live={campaignLive} />
     </li>
   );
 }

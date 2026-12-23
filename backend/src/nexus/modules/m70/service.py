@@ -9,7 +9,8 @@ from nexus.modules.m47.service import not_found
 from nexus.modules.m54.service import values
 from nexus.modules.m67.service import staff_actor as staff_actor
 from nexus.modules.m70.models import Alumnus, Campaign, Donation, Draft, Event, Fund, Segment
-from nexus.modules.m70.schemas import AlumnusOut, SegmentOut
+from nexus.modules.m70.outreach_schemas import SegmentOut
+from nexus.modules.m70.schemas import AlumnusOut
 
 READ = "m70.alumni.read"
 MANAGE = "m70.alumni.manage"

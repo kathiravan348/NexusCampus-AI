@@ -1,24 +1,20 @@
 """M70 input and response contracts."""
 
 from datetime import date, datetime
-from typing import Annotated, Any, Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import BeforeValidator, Field, field_validator, model_validator
+from pydantic import BeforeValidator, Field, model_validator
 
 from nexus.core.schemas import Contract
-from nexus.core.validation import check, is_locale
 from nexus.modules.m60.write_router import Day, RecordId, UtcInstant, WriteInput, _trimmed
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m67.schemas import Currency, Email, Name, PatchInput
 from nexus.modules.m69.schemas import Country
-from nexus.modules.m70.models import Draft, Segment
 
 City = Annotated[str, BeforeValidator(_trimmed(80))]
 Employer = Annotated[str, BeforeValidator(_trimmed(120))]
 Venue = Annotated[str, BeforeValidator(_trimmed(200))]
 Purpose = Annotated[str, BeforeValidator(_trimmed(300))]
-Subject = Annotated[str, BeforeValidator(_trimmed(120))]
-Body = Annotated[str, BeforeValidator(_trimmed(5000))]
 Receipt = Annotated[str, BeforeValidator(_trimmed(40))]
 Phone = Annotated[str, Field(pattern=r"^\+[1-9][0-9]{6,14}$")]
 Year = Annotated[int, Field(ge=1900, le=2100)]
@@ -161,27 +157,9 @@ class RefundIn(WriteInput):
     pass
 
 
-class SegmentDecision(WriteInput):
-    decision: Literal["accepted", "dismissed"]
-
-
-class DraftDecision(WriteInput):
-    decision: Literal["accepted", "edited", "rejected"]
-    subject: Subject | None = None
-    body: Body | None = None
-
-    @model_validator(mode="after")
-    def rules(self) -> Self:
-        paths = []
-        for name in ("subject", "body"):
-            if self.decision == "edited":
-                if getattr(self, name) is None:
-                    paths.append(name)
-            elif name in self.model_fields_set:
-                paths.append(name)
-        if paths:
-            raise invalid_field(*paths)
-        return self
+class RefundEntryIn(WriteInput):
+    income_account_id: RecordId
+    paid_from_account_id: RecordId
 
 
 class AlumnusOut(Contract):
@@ -257,60 +235,4 @@ class DonationOut(Contract):
     receipt_number: str | None
     received_at: datetime
     refunded_at: datetime | None
-
-
-class SegmentOut(Contract):
-    id: str
-    tenant_id: str
-    name: str
-    alumnus_ids: list[str]
-    reasons: list[str]
-    decision: str
-    decided_by_staff_profile_id: str | None
-    decided_at: datetime | None
-    created_at: datetime
-    ai_generated: Literal[True]
-
-    @classmethod
-    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
-        # The AI marker is derived from the stored suggestion, but required on the wire.
-        if isinstance(obj, Segment):
-            obj = {
-                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
-                for name, field in cls.model_fields.items()
-            }
-        elif isinstance(obj, dict) and "aiGenerated" not in obj and "ai_generated" not in obj:
-            # The service maps the stored segment to a dict after filtering member consent.
-            obj = {**obj, "aiGenerated": True}
-        return super().model_validate(obj, **kwargs)
-
-
-class DraftOut(Contract):
-    id: str
-    tenant_id: str
-    campaign_id: str
-    locale: str
-    subject: str
-    body: str
-    reasons: list[str]
-    decision: str
-    decided_by_staff_profile_id: str | None
-    decided_at: datetime | None
-    created_at: datetime
-    ai_generated: Literal[True]
-
-    @classmethod
-    def model_validate(cls, obj: Any, **kwargs: Any) -> Self:
-        # The AI marker is derived from the stored suggestion, but required on the wire.
-        if isinstance(obj, Draft):
-            obj = {
-                field.alias or name: True if name == "ai_generated" else getattr(obj, name)
-                for name, field in cls.model_fields.items()
-            }
-        return super().model_validate(obj, **kwargs)
-
-    @field_validator("locale")
-    @classmethod
-    def valid_locale(cls, value: str) -> str:
-        check(is_locale(value), "Must be a canonical BCP 47 locale, e.g. en-IN")
-        return value
+    refund_entry_id: str | None

@@ -91,6 +91,7 @@ const online: Donation = {
   receiptNumber: "RCPT-2026-0001",
   receivedAt: "2026-12-05T06:00:00Z",
   refundedAt: null,
+  refundEntryId: null,
 };
 
 const segment: DonorSegment = {
@@ -119,6 +120,23 @@ const draft: AppealDraft = {
   decidedByStaffProfileId: null,
   decidedAt: null,
   createdAt: "2026-12-02T06:00:00Z",
+  sending: null,
+};
+
+const sent: AppealDraft = {
+  ...draft,
+  decision: "accepted",
+  decidedByStaffProfileId: "sp-1",
+  decidedAt: "2026-12-03T05:00:00Z",
+  sending: {
+    sentAt: "2026-12-03T06:00:00Z",
+    sentByStaffProfileId: "sp-1",
+    segmentId: null,
+    recipients: 3,
+    notReachable: 1,
+    delivered: 2,
+    failed: 1,
+  },
 };
 
 describe("alumni contracts accept the M70 records", () => {
@@ -148,6 +166,7 @@ describe("alumni contracts accept the M70 records", () => {
     ],
     ["an accepted segment", DonorSegmentSchema, segment],
     ["a pending appeal draft", AppealDraftSchema, draft],
+    ["a sent appeal", AppealDraftSchema, sent],
   ])("accepts %s", (_label, schema, value) => {
     expect(schema.parse(value)).toEqual(value);
   });
@@ -164,6 +183,13 @@ describe("alumni contracts reject unsafe records", () => {
       { ...event, mode: "in_person", venue: null },
     ],
     ["a campaign ending first", CampaignSchema, { ...campaign, endsOn: "2026-11-30" }],
+    ["a refund entry without a refund", DonationSchema, { ...online, refundEntryId: "je-1" }],
+    ["a sent draft nobody approved", AppealDraftSchema, { ...sent, decision: "rejected" }],
+    [
+      "more people reached than written to",
+      AppealDraftSchema,
+      { ...sent, sending: { ...sent.sending, delivered: 3 } },
+    ],
     ["a zero donation", DonationSchema, { ...online, amount: 0 }],
     ["online without reference", DonationSchema, { ...online, providerReference: null }],
     ["cash with a reference", DonationSchema, { ...online, method: "cash" }],

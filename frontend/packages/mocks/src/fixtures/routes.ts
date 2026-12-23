@@ -114,6 +114,7 @@ import { m69WriteHandlers } from "../handlers/m69-writes";
 import { m69Handlers } from "../handlers/m69";
 import { storageHandlers as m69StorageHandlers } from "../handlers/m69-file-store";
 import { m70GivingWriteHandlers } from "../handlers/m70-giving-writes";
+import { m70OutreachWriteHandlers } from "../handlers/m70-outreach-writes";
 import { m70WriteHandlers } from "../handlers/m70-writes";
 import { m70Handlers } from "../handlers/m70";
 import { API_BASE } from "../handlers/route";
@@ -194,7 +195,12 @@ const MODULE_HANDLERS = {
     ...m69WriteHandlers.filter((handler) => !m69StorageHandlers.includes(handler)),
     ...m69Handlers,
   ],
-  M70: [...m70GivingWriteHandlers, ...m70WriteHandlers, ...m70Handlers],
+  M70: [
+    ...m70GivingWriteHandlers,
+    ...m70OutreachWriteHandlers,
+    ...m70WriteHandlers,
+    ...m70Handlers,
+  ],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;

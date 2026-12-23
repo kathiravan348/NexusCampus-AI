@@ -13,9 +13,10 @@ from nexus.modules.m47.service import read_page
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m61.service import audit
 from nexus.modules.m69.router import filter_value
-from nexus.modules.m70 import service
+from nexus.modules.m70 import appeals, service
 from nexus.modules.m70.models import Alumnus, Campaign, Donation, Draft, Event, Fund, Segment
-from nexus.modules.m70.schemas import AlumnusOut, CampaignOut, DonationOut, DraftOut, EventOut, FundOut, SegmentOut
+from nexus.modules.m70.outreach_schemas import DraftOut, SegmentOut
+from nexus.modules.m70.schemas import AlumnusOut, CampaignOut, DonationOut, EventOut, FundOut
 
 router = APIRouter(prefix="/api/v1", tags=["m70"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M70"), scope="function")]
@@ -153,4 +154,7 @@ async def appeal_drafts(
     if campaign_id is not None:
         await service.row_of(auth, Campaign, campaign_id)
         stmt = stmt.where(Draft.campaign_id == campaign_id)
-    return await read_page(auth, stmt, DraftOut, page)
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
+    rows = list(await db.scalars(stmt.limit(page.page_size).offset(page.offset)))
+    return Page.of(await appeals.with_counts(auth, rows), total, page)

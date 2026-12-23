@@ -54804,7 +54804,8 @@
         "anonymous": false,
         "receiptNumber": "AL-RC-NB-001",
         "receivedAt": "2026-12-05T09:00:00Z",
-        "refundedAt": null
+        "refundedAt": null,
+        "refundEntryId": null
       },
       {
         "id": "aldn-nb-transfer",
@@ -54820,7 +54821,8 @@
         "anonymous": false,
         "receiptNumber": "AL-RC-NB-002",
         "receivedAt": "2026-12-05T09:00:00Z",
-        "refundedAt": null
+        "refundedAt": null,
+        "refundEntryId": null
       },
       {
         "id": "aldn-nb-cheque",
@@ -54836,7 +54838,8 @@
         "anonymous": false,
         "receiptNumber": "AL-RC-NB-003",
         "receivedAt": "2026-12-05T09:00:00Z",
-        "refundedAt": "2026-12-10T10:00:00Z"
+        "refundedAt": "2026-12-10T10:00:00Z",
+        "refundEntryId": null
       },
       {
         "id": "aldn-rv-cash",
@@ -54852,7 +54855,8 @@
         "anonymous": true,
         "receiptNumber": "AL-RC-RV-001",
         "receivedAt": "2026-12-05T09:00:00Z",
-        "refundedAt": null
+        "refundedAt": null,
+        "refundEntryId": null
       },
       {
         "id": "aldn-rv-online",
@@ -54868,7 +54872,8 @@
         "anonymous": false,
         "receiptNumber": null,
         "receivedAt": "2026-12-05T09:00:00Z",
-        "refundedAt": null
+        "refundedAt": null,
+        "refundEntryId": null
       }
     ],
     "donorSegments": [
@@ -54921,7 +54926,8 @@
         "decision": "pending",
         "decidedByStaffProfileId": null,
         "decidedAt": null,
-        "createdAt": "2026-12-01T09:00:00Z"
+        "createdAt": "2026-12-01T09:00:00Z",
+        "sending": null
       },
       {
         "id": "alap-nb-general",
@@ -54937,7 +54943,8 @@
         "decision": "edited",
         "decidedByStaffProfileId": "rp-nb-robert-staff",
         "decidedAt": "2026-12-10T10:00:00Z",
-        "createdAt": "2026-12-01T09:00:00Z"
+        "createdAt": "2026-12-01T09:00:00Z",
+        "sending": null
       },
       {
         "id": "alap-rv-learning",
@@ -54953,7 +54960,8 @@
         "decision": "rejected",
         "decidedByStaffProfileId": "rp-rv-tom-staff",
         "decidedAt": "2026-12-10T10:00:00Z",
-        "createdAt": "2026-12-01T09:00:00Z"
+        "createdAt": "2026-12-01T09:00:00Z",
+        "sending": null
       }
     ]
   }

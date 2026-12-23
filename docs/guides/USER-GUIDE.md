@@ -1132,6 +1132,8 @@ This screen requires an internet connection: when offline, **Needs a connection*
 - Donation managers use **Add fund**, **Add campaign**, **Edit**, **Make live** and **Close campaign**. Enter amounts in major currency units.
 - Donation managers use **Record gift** for bank transfer, cheque or cash gifts received offline, and **Refund** to confirm a reversal. Online payments cannot be recorded by hand.
 - Donation managers decide AI suggestions using **Accept**, **Dismiss**, **Edit and accept** or **Reject**. Accepting sends nothing.
+- To send an accepted or edited draft, choose **Send appeal** and who gets it: **All alumni who agreed to be contacted**, or one accepted segment. The campaign must be live. The text goes out by e-mail once and cannot be called back. It reaches only alumni who agree to be contacted at that moment, and notices they switched off stay off. Afterwards the draft shows who sent it, when, and how many people it reached. Alumni who agreed but are not linked to a person record get nothing; the draft says how many.
+- A refund and its ledger entry are two steps. Staff who may also post in **Accounting** see **Post refund to ledger** on a refunded gift. Choose the account the gift was booked to and the account the refund was paid from. One journal entry is added, dated the day of the refund; it cannot be changed. The gift then shows **Refund is in the ledger**. Recording a gift does not add a ledger entry by itself.
 
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.
