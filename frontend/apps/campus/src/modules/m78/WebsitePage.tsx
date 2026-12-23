@@ -11,7 +11,7 @@ import { SitesTab } from "./SitesTab";
 const EDIT = ["m78.website.manage", "m78.pages.publish"] as const;
 
 /**
- * M78 Website builder (NEX-678): read only (D243, D254). The API sends unpublished pages only to people who edit or
+ * M78 Website builder (NEX-678, NEX-768; D243, D254, D273). The API sends unpublished pages only to people who edit or
  * publish; the AI drafts tab exists, and is requested, only for them. L0: the route guard handles offline.
  */
 export function WebsitePage() {

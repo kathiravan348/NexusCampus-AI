@@ -37295,6 +37295,46 @@
     "message": "No pages yet.",
     "description": "Empty state of the pages of a website."
   },
+  "m78.site.takeOffline": {
+    "message": "Take offline",
+    "description": "Button that takes a website offline."
+  },
+  "m78.site.takeOfflineTitle": {
+    "message": "Take {name} offline?",
+    "description": "Question before taking a website offline."
+  },
+  "m78.site.takeOfflineBody": {
+    "message": "Visitors can no longer open any of its pages. The pages are kept.",
+    "description": "Explains taking a website offline."
+  },
+  "m78.site.putOnline": {
+    "message": "Put online",
+    "description": "Button that puts a website online."
+  },
+  "m78.site.putOnlineTitle": {
+    "message": "Put {name} online?",
+    "description": "Question before putting a website online."
+  },
+  "m78.site.putOnlineBody": {
+    "message": "Everyone on the internet can then see its published pages.",
+    "description": "Explains putting a website online."
+  },
+  "m78.site.needsStartPage": {
+    "message": "To go online, the site needs a published start page (/) in its main language.",
+    "description": "Shown when a website cannot go online yet."
+  },
+  "m78.site.changeAddress": {
+    "message": "Change address",
+    "description": "Button and heading for changing a website's own address."
+  },
+  "m78.site.changeAddressBody": {
+    "message": "Enter a name that your institution owns, such as www.example.org. Leave it empty to use none. It works after Nexus has checked that it is yours.",
+    "description": "Explains changing a website's own address."
+  },
+  "m78.site.addressField": {
+    "message": "Address",
+    "description": "Field for a website's own address."
+  },
   "m78.siteStatus.draft": {
     "message": "Not online yet",
     "description": "State of a website."
@@ -37335,6 +37375,30 @@
     "message": "Version {version}, changed {time}",
     "description": "Version of a page and when it was changed."
   },
+  "m78.pageRow.publish": {
+    "message": "Publish",
+    "description": "Button that publishes a page."
+  },
+  "m78.pageRow.publishTitle": {
+    "message": "Publish “{title}”?",
+    "description": "Question before publishing a page."
+  },
+  "m78.pageRow.publishBody": {
+    "message": "It replaces the page that visitors see now at the same path, if there is one.",
+    "description": "Explains publishing a page."
+  },
+  "m78.pageRow.takeDown": {
+    "message": "Take down",
+    "description": "Button that takes a page off the website."
+  },
+  "m78.pageRow.takeDownTitle": {
+    "message": "Take down “{title}”?",
+    "description": "Question before taking a page off the website."
+  },
+  "m78.pageRow.takeDownBody": {
+    "message": "Visitors no longer see it. It stays here as archived. The start page can go only while the site is offline.",
+    "description": "Explains taking a page off the website."
+  },
   "m78.block.image": {
     "message": "Picture: {text}",
     "description": "Stands for a picture on a page. {text} describes it."
@@ -37371,6 +37435,34 @@
     "message": "Why:",
     "description": "Label above the reasons for an AI draft."
   },
+  "m78.draft.accept": {
+    "message": "Accept",
+    "description": "Button that accepts an AI draft of a page."
+  },
+  "m78.draft.acceptTitle": {
+    "message": "Use this draft?",
+    "description": "Question before accepting an AI draft of a page."
+  },
+  "m78.draft.acceptBody": {
+    "message": "It goes into a draft page. Nothing is online until someone publishes that page.",
+    "description": "Explains accepting an AI draft of a page."
+  },
+  "m78.draft.path": {
+    "message": "Path of the new page",
+    "description": "Field for the path of a new web page, such as /library."
+  },
+  "m78.draft.dismiss": {
+    "message": "Dismiss",
+    "description": "Button that dismisses an AI draft of a page."
+  },
+  "m78.draft.dismissTitle": {
+    "message": "Dismiss this draft?",
+    "description": "Question before dismissing an AI draft of a page."
+  },
+  "m78.draft.dismissBody": {
+    "message": "No page changes. It cannot be accepted later.",
+    "description": "Explains dismissing an AI draft of a page."
+  },
   "m78.target.page": {
     "message": "A new page",
     "description": "What an AI draft is for."
@@ -37394,6 +37486,10 @@
   "m78.decision.dismissed": {
     "message": "Dismissed",
     "description": "State of an AI draft."
+  },
+  "m78.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a website change was saved."
   },
   "m79.permission.edgeRead": {
     "message": "View Edge nodes",

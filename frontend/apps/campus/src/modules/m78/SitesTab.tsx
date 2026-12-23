@@ -4,6 +4,8 @@ import { useWebsitePages, useWebsites } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { Blocks, SearchText } from "./Blocks";
+import { PageActions } from "./PageActions";
+import { SiteActions } from "./SiteActions";
 import { card, MoreRows, useFormats, useLanguageName } from "./shared";
 
 const SITE = {
@@ -82,6 +84,7 @@ function SiteCard({
           {t("m78.site.publishedAt", { time: time(site.publishedAt) })}
         </p>
       )}
+      <SiteActions site={site} pages={pages} />
       <h4 className="font-semibold">{t("m78.site.pages")}</h4>
       {pages.length === 0 ? (
         <p>{t("m78.site.noPages")}</p>
@@ -124,6 +127,7 @@ function PageRow({ page, language }: { readonly page: Website.Page; readonly lan
         </p>
         <Blocks blocks={page.blocks} locale={page.locale} />
         <SearchText seo={page.seo} locale={page.locale} />
+        <PageActions page={page} />
       </div>
     </details>
   );

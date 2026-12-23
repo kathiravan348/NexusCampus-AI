@@ -56,14 +56,14 @@ describe("Website builder (M78)", () => {
     expect(row.innerHTML).not.toContain("fil-m78");
   });
 
-  it("labels AI drafts and offers no way to publish them", async () => {
+  it("labels AI drafts and offers a decision only while one is open", async () => {
     show();
     fireEvent.mouseDown(await screen.findByRole("tab", { name: "AI drafts" }, T));
     const drafts = await list("AI drafts");
     expect(drafts.getAllByText("Written by AI")).toHaveLength(2);
     expect(drafts.getByText("The library is open on school days.")).toBeVisible();
     expect(drafts.getByText("Waiting for a decision")).toBeVisible();
-    expect(drafts.queryByRole("button")).not.toBeInTheDocument();
+    expect(drafts.getAllByRole("button")).toHaveLength(2);
   });
 
   it("shows a teacher published pages only, and asks for no AI drafts", async () => {
