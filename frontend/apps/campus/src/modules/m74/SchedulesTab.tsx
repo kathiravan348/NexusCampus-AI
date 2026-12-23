@@ -3,6 +3,7 @@ import { formatDateTime, formatNumber, useText } from "@nexus/i18n";
 import { useReportSchedules } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ScheduleSwitch } from "./ScheduleSwitch";
 import { card, MoreRows, useFormatLocale, useReportName } from "./shared";
 
 /** Schedules of the reports the viewer may open. Mounted only with `m74.schedules.manage`. */
@@ -64,6 +65,7 @@ export function SchedulesTab() {
                     })}
                   </p>
                 )}
+                <ScheduleSwitch row={row} />
               </li>
             ))}
           </ul>

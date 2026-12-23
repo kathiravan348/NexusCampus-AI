@@ -1,0 +1,125 @@
+import { NlReportDraftSchema, ReportScheduleSchema } from "@nexus/contracts";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { MOCK_HEADER } from "../context";
+import { mockDb, resetMockDb } from "../db";
+import { BI_NL_DRAFT, BI_SCHEDULE, TENANT, USER } from "../fixtures";
+import { server } from "../node";
+import { nextRunAt } from "./schedule-time";
+
+const rv = TENANT.riverside;
+const post = (path: string, body: unknown) =>
+  fetch(`http://localhost/api/v1${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      [MOCK_HEADER.tenant]: rv,
+      [MOCK_HEADER.user]: USER.rvHelen,
+      "Idempotency-Key": crypto.randomUUID(),
+    },
+    body: JSON.stringify(body),
+  });
+const decide = (id: string, body: unknown) => post(`/report-drafts/${id}/decision`, body);
+const setActive = (id: string, active: unknown) =>
+  post(`/report-schedules/${id}/status`, { active });
+const without = (permission: string) => {
+  for (const role of mockDb.roles.filter((r) => r.tenantId === rv)) {
+    role.permissions = role.permissions.filter((code) => code !== permission);
+  }
+};
+
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
+afterEach(() => {
+  server.resetHandlers();
+  resetMockDb();
+});
+afterAll(() => server.close());
+
+describe("M74 write handlers", () => {
+  it("accepts a draft once, as a private report of the person who decided", async () => {
+    for (const body of [
+      { decision: "accepted" },
+      { decision: "accepted", name: " " },
+      { decision: "rejected", name: "x" },
+      { decision: "edited", name: "x" },
+    ]) {
+      expect((await decide(BI_NL_DRAFT.pending, body)).status, JSON.stringify(body)).toBe(422);
+    }
+    const reports = mockDb.reportDefinitions.length;
+    const runs = mockDb.reportRuns.length;
+    const accept = { decision: "accepted", name: "Attendance" };
+    const answer = await decide(BI_NL_DRAFT.pending, accept);
+    expect(answer.status).toBe(200);
+    const row = NlReportDraftSchema.parse(await answer.json());
+    expect(mockDb.reportDefinitions).toHaveLength(reports + 1);
+    expect(mockDb.reportDefinitions.at(-1)).toMatchObject({
+      tenantId: rv,
+      name: "Attendance",
+      visibility: "private",
+      sharedRoleIds: [],
+      ownerStaffProfileId: row.decidedByStaffProfileId,
+    });
+    expect(mockDb.reportRuns).toHaveLength(runs);
+    expect((await decide(BI_NL_DRAFT.pending, accept)).status).toBe(409);
+    expect((await decide(BI_NL_DRAFT.rejected, accept)).status).toBe(409);
+  });
+
+  it("hides drafts and schedules on data the viewer may not read", async () => {
+    const draft = mockDb.nlReportDrafts.find((row) => row.id === BI_NL_DRAFT.pending)!;
+    const dataset = mockDb.biDatasets.find((row) => row.code === draft.datasetCode)!;
+    without(dataset.permission);
+    expect((await decide(draft.id, { decision: "rejected" })).status).toBe(404);
+    mockDb.reportDefinitions = [];
+    expect((await setActive(BI_SCHEDULE.rvWeekly, false)).status).toBe(404);
+    expect((await setActive(BI_SCHEDULE.nbMonthly, false)).status).toBe(404);
+  });
+
+  it("needs its right for each action", async () => {
+    without("m74.reports.manage");
+    without("m74.schedules.manage");
+    expect((await decide(BI_NL_DRAFT.pending, { decision: "rejected" })).status).toBe(403);
+    expect((await setActive(BI_SCHEDULE.rvWeekly, false)).status).toBe(403);
+  });
+
+  it("pauses and resumes a schedule and works out the next time itself", async () => {
+    expect((await setActive(BI_SCHEDULE.rvWeekly, "no")).status).toBe(422);
+    expect((await setActive(BI_SCHEDULE.rvWeekly, true)).status).toBe(409);
+    expect((await setActive(BI_SCHEDULE.rvWeekly, false)).status).toBe(200);
+    const answer = await setActive(BI_SCHEDULE.rvWeekly, true);
+    const row = ReportScheduleSchema.parse(await answer.json());
+    expect(Date.parse(row.nextRunAt!)).toBeGreaterThan(Date.now());
+  });
+});
+
+describe("nextRunAt", () => {
+  const base = { weekday: null, dayOfMonth: null, timeOfDay: "09:00", timeZone: "Europe/London" };
+  it.each([
+    ["later today", { ...base, frequency: "daily" }, "2026-12-23T08:59:00Z", "2026-12-23T09:00"],
+    [
+      "not the same minute",
+      { ...base, frequency: "daily" },
+      "2026-12-23T09:00:00Z",
+      "2026-12-24T09:00",
+    ],
+    ["in summer time", { ...base, frequency: "daily" }, "2027-03-28T00:30:00Z", "2027-03-28T08:00"],
+    [
+      "next Monday",
+      { ...base, frequency: "weekly", weekday: 1 },
+      "2026-12-23T08:00:00Z",
+      "2026-12-28T09:00",
+    ],
+    [
+      "next month, in India",
+      { ...base, frequency: "monthly", dayOfMonth: 1, timeZone: "Asia/Kolkata" },
+      "2026-12-01T04:00:00Z",
+      "2027-01-01T03:30",
+    ],
+    [
+      "by the local date, not the UTC one",
+      { ...base, frequency: "daily", timeOfDay: "01:00", timeZone: "Asia/Kolkata" },
+      "2026-12-23T19:00:00Z",
+      "2026-12-23T19:30",
+    ],
+  ] as const)("is %s", (_name, schedule, now, expected) => {
+    expect(nextRunAt(schedule, now)).toBe(`${expected}:00.000Z`);
+  });
+});

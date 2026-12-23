@@ -13,7 +13,7 @@ const CHART_KEY = {
   pie: "m74.chart.pie",
 } as const satisfies Readonly<Record<DashboardTile["chart"], MessageKey>>;
 
-/** The layout of each dashboard. Results need the row contract of NEX-764 (D249), so none are shown or made up. */
+/** The layout of each dashboard. Results need the row contract of NEX-775 (D249, D262), so none are shown or made up. */
 export function DashboardsTab() {
   const t = useText();
   const reportName = useReportName();

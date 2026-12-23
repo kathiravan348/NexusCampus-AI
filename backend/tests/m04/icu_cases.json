@@ -7844,11 +7844,19 @@
     "valid": true
   },
   {
+    "text": "Dismiss this draft?",
+    "valid": true
+  },
+  {
     "text": "Dismissed",
     "valid": true
   },
   {
     "text": "Dismissed by staff",
+    "valid": true
+  },
+  {
+    "text": "Dismissed.",
     "valid": true
   },
   {
@@ -14524,6 +14532,10 @@
     "valid": true
   },
   {
+    "text": "Name of the report",
+    "valid": true
+  },
+  {
     "text": "Named",
     "valid": true
   },
@@ -15996,6 +16008,10 @@
     "valid": true
   },
   {
+    "text": "No report is made. This cannot be undone.",
+    "valid": true
+  },
+  {
     "text": "No report yet.",
     "valid": true
   },
@@ -16353,6 +16369,10 @@
   },
   {
     "text": "No-show",
+    "valid": true
+  },
+  {
+    "text": "Nobody receives this report until somebody resumes it.",
     "valid": true
   },
   {
@@ -17045,6 +17065,10 @@
   },
   {
     "text": "Only you (HYOK)",
+    "valid": true
+  },
+  {
+    "text": "Only you can see the report. It is not run now.",
     "valid": true
   },
   {
@@ -17916,7 +17940,19 @@
     "valid": true
   },
   {
+    "text": "Pause",
+    "valid": true
+  },
+  {
+    "text": "Pause this schedule?",
+    "valid": true
+  },
+  {
     "text": "Paused",
+    "valid": true
+  },
+  {
+    "text": "Paused.",
     "valid": true
   },
   {
@@ -20628,6 +20664,14 @@
     "valid": true
   },
   {
+    "text": "Resume this schedule?",
+    "valid": true
+  },
+  {
+    "text": "Resumed.",
+    "valid": true
+  },
+  {
     "text": "Retain in current level",
     "valid": true
   },
@@ -21440,6 +21484,10 @@
     "valid": true
   },
   {
+    "text": "Save as report",
+    "valid": true
+  },
+  {
     "text": "Save assignment",
     "valid": true
   },
@@ -21612,6 +21660,10 @@
     "valid": true
   },
   {
+    "text": "Save this draft as a report?",
+    "valid": true
+  },
+  {
     "text": "Save trip",
     "valid": true
   },
@@ -21665,6 +21717,10 @@
   },
   {
     "text": "Saved.",
+    "valid": true
+  },
+  {
+    "text": "Saved. You find it under Reports.",
     "valid": true
   },
   {
@@ -24449,6 +24505,10 @@
   },
   {
     "text": "The report is public. It cannot be downloaded here yet.",
+    "valid": true
+  },
+  {
+    "text": "The report is sent again from the next planned time.",
     "valid": true
   },
   {
@@ -31552,6 +31612,10 @@
     "valid": true
   },
   {
+    "text": "अगले तय समय से रिपोर्ट फिर भेजी जाएगी।",
+    "valid": true
+  },
+  {
     "text": "अगले राउंड में आगे बढ़ाएँ",
     "valid": true
   },
@@ -35208,6 +35272,10 @@
     "valid": true
   },
   {
+    "text": "इस मसौदे को रिपोर्ट के रूप में सहेजें?",
+    "valid": true
+  },
+  {
     "text": "इस महीने के AI क्रेडिट",
     "valid": true
   },
@@ -38796,6 +38864,10 @@
     "valid": true
   },
   {
+    "text": "कोई रिपोर्ट नहीं बनेगी। इसे वापस नहीं लिया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "कोई रिफ़ंड दर्ज नहीं है।",
     "valid": true
   },
@@ -39625,6 +39697,10 @@
   },
   {
     "text": "खारिज करें",
+    "valid": true
+  },
+  {
+    "text": "खारिज किया गया।",
     "valid": true
   },
   {
@@ -40721,6 +40797,10 @@
   },
   {
     "text": "जन्म प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "जब तक कोई इसे फिर शुरू नहीं करता, यह रिपोर्ट किसी को नहीं मिलेगी।",
     "valid": true
   },
   {
@@ -46712,6 +46792,14 @@
     "valid": true
   },
   {
+    "text": "फिर शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "फिर शुरू हुआ।",
+    "valid": true
+  },
+  {
     "text": "फिर सक्रिय करें",
     "valid": true
   },
@@ -49440,6 +49528,10 @@
     "valid": true
   },
   {
+    "text": "यह मसौदा खारिज करें?",
+    "valid": true
+  },
+  {
     "text": "यह मूल्यांकन बंद है और अब इसमें बदलाव नहीं किया जा सकता।",
     "valid": true
   },
@@ -49477,6 +49569,10 @@
   },
   {
     "text": "यह रिकॉर्ड बदल गया है। रीफ़्रेश करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट केवल आपको दिखेगी। इसे अभी चलाया नहीं जाएगा।",
     "valid": true
   },
   {
@@ -49537,6 +49633,14 @@
   },
   {
     "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह समय-सारणी फिर शुरू करें?",
+    "valid": true
+  },
+  {
+    "text": "यह समय-सारणी रोकें?",
     "valid": true
   },
   {
@@ -50140,6 +50244,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट का नाम",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट कार्ड",
     "valid": true
   },
@@ -50169,6 +50277,10 @@
   },
   {
     "text": "रिपोर्ट की स्थिति अपडेट की गई।",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट के रूप में सहेजें",
     "valid": true
   },
   {
@@ -50353,6 +50465,14 @@
   },
   {
     "text": "रोक दें",
+    "valid": true
+  },
+  {
+    "text": "रोका गया।",
+    "valid": true
+  },
+  {
+    "text": "रोकें",
     "valid": true
   },
   {
@@ -54512,6 +54632,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा गया। यह \"रिपोर्ट\" में मिलेगा।",
+    "valid": true
+  },
+  {
     "text": "सहेजा जा रहा है…",
     "valid": true
   },
@@ -56608,6 +56732,10 @@
     "valid": true
   },
   {
+    "text": "அடுத்த திட்டமிட்ட நேரத்திலிருந்து அறிக்கை மீண்டும் அனுப்பப்படும்.",
+    "valid": true
+  },
+  {
     "text": "அடுத்த நிலைக்கு இன்னும் வகுப்பு இல்லை",
     "valid": true
   },
@@ -57544,6 +57672,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை எதுவும் உருவாகாது. இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை தயாரிக்கப்படுகிறது.",
     "valid": true
   },
@@ -57624,11 +57756,19 @@
     "valid": true
   },
   {
+    "text": "அறிக்கையாகச் சேமி",
+    "valid": true
+  },
+  {
     "text": "அறிக்கையின் நிலை புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
     "text": "அறிக்கையின் நிலை புதுப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையின் பெயர்",
     "valid": true
   },
   {
@@ -58924,6 +59064,10 @@
     "valid": true
   },
   {
+    "text": "இடைநிறுத்தப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "இடைநிறுத்தம்",
     "valid": true
   },
@@ -59284,6 +59428,14 @@
     "valid": true
   },
   {
+    "text": "இந்த அட்டவணையை இடைநிறுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த அட்டவணையை மீண்டும் தொடங்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த அட்டை சாதாரணமாகப் பயன்படுத்தப்படாமல் இருக்க தொலைந்ததாகக் குறிக்கவும்.",
     "valid": true
   },
@@ -59329,6 +59481,10 @@
   },
   {
     "text": "இந்த அமர்வைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கை உங்களுக்கு மட்டுமே தெரியும். இது இப்போது இயக்கப்படாது.",
     "valid": true
   },
   {
@@ -59857,6 +60013,14 @@
   },
   {
     "text": "இந்த வரைவுக்கு ஒப்புதல் அளித்தால், தற்போதைய ஒப்புதல் பெற்ற பதிப்பு மாற்றப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வரைவை அறிக்கையாகச் சேமிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வரைவை நிராகரிக்கவா?",
     "valid": true
   },
   {
@@ -68672,6 +68836,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கப்பட்டது. \"அறிக்கைகள்\" பகுதியில் காணலாம்.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கிறது…",
     "valid": true
   },
@@ -71953,6 +72121,10 @@
   },
   {
     "text": "நிராகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிராகரிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -77641,6 +77813,18 @@
   },
   {
     "text": "மீண்டும் திற",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் தொடங்கியது.",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் தொடங்கும் வரை இந்த அறிக்கை யாருக்கும் அனுப்பப்படாது.",
     "valid": true
   },
   {
