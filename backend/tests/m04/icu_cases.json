@@ -2000,6 +2000,10 @@
     "valid": true
   },
   {
+    "text": "Add a report",
+    "valid": true
+  },
+  {
     "text": "Add a role",
     "valid": true
   },
@@ -4900,6 +4904,10 @@
     "valid": true
   },
   {
+    "text": "Chart of {name}. The table below holds its numbers.",
+    "valid": true
+  },
+  {
     "text": "Charts",
     "valid": true
   },
@@ -5128,7 +5136,7 @@
     "valid": true
   },
   {
-    "text": "Choose Show results to run a report. Results are shown as tables for now, not as charts.",
+    "text": "Choose Show results to run a report. The table under a chart holds all its numbers.",
     "valid": true
   },
   {
@@ -7560,6 +7568,10 @@
     "valid": true
   },
   {
+    "text": "Delete this dashboard?",
+    "valid": true
+  },
+  {
     "text": "Delete this report?",
     "valid": true
   },
@@ -8501,6 +8513,10 @@
   },
   {
     "text": "Edit the sections before saving your decision. Nothing is created automatically.",
+    "valid": true
+  },
+  {
+    "text": "Edit this dashboard",
     "valid": true
   },
   {
@@ -10896,6 +10912,10 @@
     "valid": true
   },
   {
+    "text": "Full width",
+    "valid": true
+  },
+  {
     "text": "Fund",
     "valid": true
   },
@@ -12349,6 +12369,10 @@
   },
   {
     "text": "Issuer: {name}",
+    "valid": true
+  },
+  {
+    "text": "It changes for everyone who can see it. Reports that you may not open now stay on it.",
     "valid": true
   },
   {
@@ -14624,6 +14648,10 @@
     "valid": true
   },
   {
+    "text": "Name of the dashboard",
+    "valid": true
+  },
+  {
     "text": "Name of the report",
     "valid": true
   },
@@ -14753,6 +14781,10 @@
   },
   {
     "text": "New custom role",
+    "valid": true
+  },
+  {
+    "text": "New dashboard",
     "valid": true
   },
   {
@@ -17176,11 +17208,19 @@
     "valid": true
   },
   {
+    "text": "Only you can see a new dashboard.",
+    "valid": true
+  },
+  {
     "text": "Only you can see a new report.",
     "valid": true
   },
   {
     "text": "Only you can see the report. It is not run now.",
+    "valid": true
+  },
+  {
+    "text": "Only you can see this dashboard now.",
     "valid": true
   },
   {
@@ -18237,6 +18277,10 @@
   },
   {
     "text": "People in the room: {value}",
+    "valid": true
+  },
+  {
+    "text": "People with a chosen role can open this dashboard. They see only the reports on it that they may open: share those as well.",
     "valid": true
   },
   {
@@ -20476,6 +20520,10 @@
     "valid": true
   },
   {
+    "text": "Report {number}",
+    "valid": true
+  },
+  {
     "text": "Reported {date}",
     "valid": true
   },
@@ -22700,6 +22748,10 @@
     "valid": true
   },
   {
+    "text": "Share this dashboard",
+    "valid": true
+  },
+  {
     "text": "Share this report",
     "valid": true
   },
@@ -22761,6 +22813,10 @@
   },
   {
     "text": "Show answers",
+    "valid": true
+  },
+  {
+    "text": "Show as",
     "valid": true
   },
   {
@@ -24080,6 +24136,10 @@
     "valid": true
   },
   {
+    "text": "Take off",
+    "valid": true
+  },
+  {
     "text": "Take roll call",
     "valid": true
   },
@@ -24820,6 +24880,10 @@
     "valid": true
   },
   {
+    "text": "These numbers do not fit this chart, so they are shown as a table.",
+    "valid": true
+  },
+  {
     "text": "Theses",
     "valid": true
   },
@@ -24869,6 +24933,10 @@
   },
   {
     "text": "This cannot be undone, and its files can no longer be opened. A report that a schedule or dashboard uses cannot be deleted.",
+    "valid": true
+  },
+  {
+    "text": "This cannot be undone. Its reports stay.",
     "valid": true
   },
   {
@@ -30576,6 +30644,10 @@
     "valid": true
   },
   {
+    "text": "{name} का चार्ट। नीचे की तालिका में इसके आँकड़े हैं।",
+    "valid": true
+  },
+  {
     "text": "{name} की ओर से",
     "valid": true
   },
@@ -30713,6 +30785,10 @@
   },
   {
     "text": "{name} முடிவெடுத்தார் · {time}",
+    "valid": true
+  },
+  {
+    "text": "{name} வரைபடம். கீழே உள்ள அட்டவணையில் அதன் எண்கள் உள்ளன.",
     "valid": true
   },
   {
@@ -32673,6 +32749,10 @@
   },
   {
     "text": "अब उपलब्ध नहीं",
+    "valid": true
+  },
+  {
+    "text": "अब यह डैशबोर्ड केवल आपको दिखेगा।",
     "valid": true
   },
   {
@@ -35584,6 +35664,10 @@
     "valid": true
   },
   {
+    "text": "इस रूप में दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "इस रोजगार की स्थिति इस तरह नहीं बदली जा सकती। पृष्ठ ताज़ा कर वर्तमान स्थिति जाँचें।",
     "valid": true
   },
@@ -35857,6 +35941,10 @@
   },
   {
     "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
+    "text": "इसे वापस नहीं लाया जा सकता। इसकी रिपोर्ट बनी रहेंगी।",
     "valid": true
   },
   {
@@ -40728,6 +40816,10 @@
     "valid": true
   },
   {
+    "text": "चुनी गई भूमिका वाले लोग यह डैशबोर्ड खोल सकते हैं। उन्हें इसकी केवल वे रिपोर्ट दिखेंगी जिन्हें वे खोल सकते हैं: उन्हें भी साझा करें।",
+    "valid": true
+  },
+  {
     "text": "चुनी गई भूमिका वाले लोग यह रिपोर्ट खोल सकते हैं। हर व्यक्ति को वही डेटा दिखता है जो वह खुद पढ़ सकता है।",
     "valid": true
   },
@@ -42052,6 +42144,10 @@
     "valid": true
   },
   {
+    "text": "डैशबोर्ड का नाम",
+    "valid": true
+  },
+  {
     "text": "डैशबोर्ड प्रबंधित करें",
     "valid": true
   },
@@ -43165,6 +43261,14 @@
   },
   {
     "text": "नया क्लब बनाएँ और सक्रिय स्टाफ़ प्रमुख चुनें।",
+    "valid": true
+  },
+  {
+    "text": "नया डैशबोर्ड",
+    "valid": true
+  },
+  {
+    "text": "नया डैशबोर्ड केवल आपको दिखेगा।",
     "valid": true
   },
   {
@@ -45281,6 +45385,10 @@
   },
   {
     "text": "पूरी",
+    "valid": true
+  },
+  {
+    "text": "पूरी चौड़ाई",
     "valid": true
   },
   {
@@ -49604,6 +49712,10 @@
     "valid": true
   },
   {
+    "text": "यह उन सबके लिए बदलेगा जो इसे देख सकते हैं। जो रिपोर्ट आप अभी नहीं खोल सकते, वे इस पर बनी रहेंगी।",
+    "valid": true
+  },
+  {
     "text": "यह एक वास्तविक आपातकाल शुरू करेगा। पुष्टि करें कि यह अभ्यास नहीं है।",
     "valid": true
   },
@@ -49725,6 +49837,18 @@
   },
   {
     "text": "यह डिवाइस, ऑफ़लाइन बदलाव और सिंक टकराव।",
+    "valid": true
+  },
+  {
+    "text": "यह डैशबोर्ड बदलें",
+    "valid": true
+  },
+  {
+    "text": "यह डैशबोर्ड साझा करें",
+    "valid": true
+  },
+  {
+    "text": "यह डैशबोर्ड हटाएँ?",
     "valid": true
   },
   {
@@ -50260,6 +50384,10 @@
     "valid": true
   },
   {
+    "text": "ये आँकड़े इस चार्ट में ठीक से नहीं दिखेंगे, इसलिए तालिका में दिखाए गए हैं।",
+    "valid": true
+  },
+  {
     "text": "ये कंपनियाँ सेवा के लिए डेटा संसाधित करती हैं।",
     "valid": true
   },
@@ -50612,6 +50740,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट {number}",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट {time}",
     "valid": true
   },
@@ -50676,7 +50808,11 @@
     "valid": true
   },
   {
-    "text": "रिपोर्ट चलाने के लिए \"परिणाम दिखाएँ\" चुनें। अभी परिणाम चार्ट में नहीं, तालिका में दिखते हैं।",
+    "text": "रिपोर्ट चलाने के लिए \"परिणाम दिखाएँ\" चुनें। चार्ट के नीचे की तालिका में सभी आँकड़े होते हैं।",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट जोड़ें",
     "valid": true
   },
   {
@@ -56604,6 +56740,10 @@
     "valid": true
   },
   {
+    "text": "हटा दें",
+    "valid": true
+  },
+  {
     "text": "हटाई गई",
     "valid": true
   },
@@ -58088,6 +58228,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை {number}",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை {time}",
     "valid": true
   },
@@ -58208,11 +58352,15 @@
     "valid": true
   },
   {
-    "text": "அறிக்கையை இயக்க \"முடிவுகளைக் காட்டு\" என்பதைத் தேர்ந்தெடுங்கள். இப்போதைக்கு முடிவுகள் வரைபடமாக அல்ல, அட்டவணையாகக் காட்டப்படும்.",
+    "text": "அறிக்கையை இயக்க \"முடிவுகளைக் காட்டு\" என்பதைத் தேர்ந்தெடுங்கள். வரைபடத்தின் கீழே உள்ள அட்டவணையில் எல்லா எண்களும் இருக்கும்.",
     "valid": true
   },
   {
     "text": "அறிக்கையை உள் மதிப்பாய்வுக்கு அனுப்பவா?",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையைச் சேர்",
     "valid": true
   },
   {
@@ -59828,6 +59976,10 @@
     "valid": true
   },
   {
+    "text": "இதை மீட்க முடியாது. அதன் அறிக்கைகள் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "இதை யார் பார்க்கலாம்",
     "valid": true
   },
@@ -59845,6 +59997,10 @@
   },
   {
     "text": "இதைப் பார்க்க இணையத்துடன் இணைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "இதைப் பார்க்கக்கூடிய அனைவருக்கும் இது மாறும். நீங்கள் இப்போது திறக்க முடியாத அறிக்கைகள் இதில் அப்படியே இருக்கும்.",
     "valid": true
   },
   {
@@ -60112,6 +60268,10 @@
     "valid": true
   },
   {
+    "text": "இந்த எண்கள் இந்த வரைபடத்துக்குப் பொருந்தாததால் அட்டவணையாகக் காட்டப்படுகின்றன.",
+    "valid": true
+  },
+  {
     "text": "இந்த எண்ணிக்கையை அங்கீகரித்து அதன் சரக்குத் திருத்தங்களைப் பயன்படுத்தவா?",
     "valid": true
   },
@@ -60173,6 +60333,18 @@
   },
   {
     "text": "இந்த சொத்திற்கு தேய்மானம் எதுவும் பதிவு செய்யப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த டாஷ்போர்டை நீக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த டாஷ்போர்டைத் திருத்தவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த டாஷ்போர்டைப் பகிரவும்",
     "valid": true
   },
   {
@@ -61828,6 +62000,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது இந்த டாஷ்போர்டு உங்களுக்கு மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "இப்போது ஒத்திசை",
     "valid": true
   },
@@ -62269,6 +62445,10 @@
   },
   {
     "text": "இவை மட்டும்:",
+    "valid": true
+  },
+  {
+    "text": "இவ்வாறு காட்டு",
     "valid": true
   },
   {
@@ -69752,6 +69932,10 @@
     "valid": true
   },
   {
+    "text": "டாஷ்போர்டின் பெயர்",
+    "valid": true
+  },
+  {
     "text": "டிக்கெட் {ticket} க்கான கண்டறிதல்கள் · {date} · {size}",
     "valid": true
   },
@@ -71349,6 +71533,10 @@
   },
   {
     "text": "தேர்ந்தெடுத்த பொறுப்பில் உள்ளவர்கள் இந்த அறிக்கையைத் திறக்கலாம். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடிய தரவு மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுத்த பொறுப்பில் உள்ளவர்கள் இந்த டாஷ்போர்டைத் திறக்கலாம். அவர்கள் திறக்கக்கூடிய அறிக்கைகள் மட்டுமே தெரியும்: அவற்றையும் பகிரவும்.",
     "valid": true
   },
   {
@@ -76572,6 +76760,14 @@
     "valid": true
   },
   {
+    "text": "புதிய டாஷ்போர்டு",
+    "valid": true
+  },
+  {
+    "text": "புதிய டாஷ்போர்டு உங்களுக்கு மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய தனிப்பயன் பங்கு",
     "valid": true
   },
@@ -79277,6 +79473,10 @@
   },
   {
     "text": "முறையீடு",
+    "valid": true
+  },
+  {
+    "text": "முழு அகலம்",
     "valid": true
   },
   {

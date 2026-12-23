@@ -393,3 +393,18 @@ export const ReportScheduleInputSchema = z
   })
   .superRefine(checkDays);
 export type ReportScheduleInput = z.infer<typeof ReportScheduleInputSchema>;
+
+/** What a person sends to make or change their own dashboard; the server places the tiles in this order (D267). */
+export const DashboardInputSchema = z.strictObject({
+  name: NameSchema,
+  tiles: z
+    .array(
+      z.strictObject({
+        reportId: IdSchema,
+        chart: DashboardTileSchema.shape.chart,
+        wide: z.boolean(),
+      }),
+    )
+    .max(24),
+});
+export type DashboardInput = z.infer<typeof DashboardInputSchema>;
