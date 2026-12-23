@@ -8,7 +8,7 @@
 | Check | Result |
 |---|---|
 | Frontend on `main` (`f0bb2e8b`) | Pass: format, lint, types, 6,971 tests, build |
-| Backend on `main` (`f0bb2e8b`, database required) | Pass: 1,935 tests; ruff and mypy clean |
+| Backend on `main` (`34ca21c0`, database required) | Pass: 1,945 tests; ruff and mypy clean |
 | Browser tests: personas, access (WCAG 2.2 AA, light and dark), en / hi / ta, 360 px, offline | Pass: 119 of 119 in 6.9 minutes (target 3 minutes not met) |
 | Same answers from mock and real API | Pass: 55 answer types, every mock route of M73–M82 |
 | Screens on real data | Pass: Riverside 10 screens and 33 tabs; Little Steps and Apex 7 screens and 23 tabs; no server error |
@@ -19,7 +19,7 @@
 | Helm chart | Pass: lint, schema and rendering. Not tested on a live cluster |
 | Guides | API and database guides for M73–M82 |
 
-`main` after NEX-710 is checked once more; the result is in the task's review.
+NEX-710 (`34ca21c0`) changed no frontend file, so the frontend and browser results still hold.
 
 ## 2. Not in this release
 
