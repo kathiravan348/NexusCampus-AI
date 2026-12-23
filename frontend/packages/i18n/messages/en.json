@@ -1351,6 +1351,34 @@
     "message": "Everything you can do at {institution}, in one place. Pick a module to get started.",
     "description": "Intro line under the home page heading; institution = the institution's name."
   },
+  "common.action.saving": {
+    "message": "Saving…",
+    "description": "Button text while a change is being saved."
+  },
+  "common.action.offline": {
+    "message": "You are offline. Connect to the internet and try again.",
+    "description": "Shown when a change needs a connection."
+  },
+  "common.action.conflict": {
+    "message": "This was changed in the meantime. Check it and try again.",
+    "description": "Shown when a change no longer fits the current state."
+  },
+  "common.action.forbidden": {
+    "message": "You may not do this.",
+    "description": "Shown when the right for a change is missing."
+  },
+  "common.action.notFound": {
+    "message": "This no longer exists.",
+    "description": "Shown when the changed thing is gone."
+  },
+  "common.action.invalid": {
+    "message": "Check what you entered.",
+    "description": "Shown when the server refuses the entered values."
+  },
+  "common.action.failed": {
+    "message": "That did not work. Try again.",
+    "description": "Shown when a change failed for another reason."
+  },
   "m03.nav.title": {
     "message": "Theme studio",
     "description": "Sidebar menu item and page title for Theme studio (M03)."
@@ -35018,6 +35046,86 @@
   "m73.decision.dismissed": {
     "message": "Dismissed",
     "description": "Decision on an AI comparison."
+  },
+  "m73.catalogue.publish": {
+    "message": "Publish",
+    "description": "Button that shares a draft item with the institutions."
+  },
+  "m73.catalogue.publishTitle": {
+    "message": "Publish {name}?",
+    "description": "Question before publishing a shared item."
+  },
+  "m73.catalogue.publishBody": {
+    "message": "Your institutions can then use it. A published item cannot become a draft again.",
+    "description": "Explains publishing a shared item."
+  },
+  "m73.catalogue.published": {
+    "message": "Published.",
+    "description": "Shown after publishing a shared item."
+  },
+  "m73.catalogue.retire": {
+    "message": "Retire",
+    "description": "Button that stops new use of a shared item."
+  },
+  "m73.catalogue.retireTitle": {
+    "message": "Retire {name}?",
+    "description": "Question before retiring a shared item."
+  },
+  "m73.catalogue.retireBody": {
+    "message": "No other institution can start using it. Institutions that use it keep it. This cannot be undone.",
+    "description": "Explains retiring a shared item."
+  },
+  "m73.catalogue.retired": {
+    "message": "Retired.",
+    "description": "Shown after retiring a shared item."
+  },
+  "m73.catalogue.use": {
+    "message": "Let an institution use it",
+    "description": "Button that gives a shared item to an institution."
+  },
+  "m73.catalogue.useTitle": {
+    "message": "Who should use {name}?",
+    "description": "Question before giving a shared item to an institution."
+  },
+  "m73.catalogue.useBody": {
+    "message": "Choose the institution and what happens when the group changes the item.",
+    "description": "Explains giving a shared item to an institution."
+  },
+  "m73.catalogue.used": {
+    "message": "The institution can use it now.",
+    "description": "Shown after giving a shared item to an institution."
+  },
+  "m73.catalogue.institution": {
+    "message": "Institution",
+    "description": "Field to choose an institution."
+  },
+  "m73.catalogue.how": {
+    "message": "When the group changes it",
+    "description": "Field to choose whether changes are taken over."
+  },
+  "m73.catalogue.howInherit": {
+    "message": "Follow the changes",
+    "description": "The institution always gets the newest version."
+  },
+  "m73.catalogue.howCopy": {
+    "message": "Keep its own copy",
+    "description": "The institution keeps the version it has."
+  },
+  "m73.comparison.note": {
+    "message": "Your answer changes no figure and no setting.",
+    "description": "Shown above the answers to an AI comparison."
+  },
+  "m73.comparison.accept": {
+    "message": "Accept",
+    "description": "Button that accepts an AI comparison."
+  },
+  "m73.comparison.dismiss": {
+    "message": "Dismiss",
+    "description": "Button that sets an AI comparison aside."
+  },
+  "m73.comparison.saved": {
+    "message": "Your answer is saved.",
+    "description": "Shown after answering an AI comparison."
   },
   "m73.kind.feeHeads": {
     "message": "Fee heads",

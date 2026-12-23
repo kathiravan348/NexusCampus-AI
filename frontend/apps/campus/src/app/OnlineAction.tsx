@@ -1,0 +1,123 @@
+import { useText, type MessageKey } from "@nexus/i18n";
+import { ApiRequestError } from "@nexus/services";
+import { Button, Modal } from "@nexus/ui-core";
+import { useState, type ReactNode } from "react";
+import { useOnline } from "./RouteGuard";
+
+/** One fixed text per kind of failure; the server's own words are never shown (V-7). */
+function failureKey(error: unknown): MessageKey {
+  if (error instanceof ApiRequestError) {
+    if (error.status === 409) return "common.action.conflict";
+    if (error.status === 403) return "common.action.forbidden";
+    if (error.status === 404) return "common.action.notFound";
+    if (error.status === 400 || error.status === 422) return "common.action.invalid";
+  }
+  return "common.action.failed";
+}
+
+/** Runs one online write at a time and remembers how it ended. */
+export function useOnlineAction() {
+  const online = useOnline();
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ readonly ok: boolean; readonly key: MessageKey }>();
+  async function run(write: () => Promise<unknown>, done: MessageKey): Promise<boolean> {
+    if (busy) return false;
+    if (!online) {
+      setResult({ ok: false, key: "common.action.offline" });
+      return false;
+    }
+    setBusy(true);
+    setResult(undefined);
+    try {
+      await write();
+      setResult({ ok: true, key: done });
+      return true;
+    } catch (error) {
+      setResult({ ok: false, key: failureKey(error) });
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { run, busy, disabled: busy || !online, result };
+}
+
+export type OnlineAction = ReturnType<typeof useOnlineAction>;
+
+/** Says how the last action ended. */
+export function ActionResult({ action }: { readonly action: OnlineAction }) {
+  const t = useText();
+  if (!action.result) return null;
+  const { ok, key } = action.result;
+  return (
+    <p
+      role={ok ? "status" : "alert"}
+      className={ok ? "text-body-sm text-text-secondary" : "text-body-sm text-danger-text"}
+    >
+      {t(key)}
+    </p>
+  );
+}
+
+/** A button that asks before it acts, for steps that cannot be taken back. */
+export function ConfirmButton({
+  action,
+  label,
+  title,
+  description,
+  onConfirm,
+  danger = false,
+  children,
+}: {
+  readonly action: OnlineAction;
+  readonly label: string;
+  readonly title: string;
+  readonly description: string;
+  readonly onConfirm: () => Promise<boolean>;
+  readonly danger?: boolean;
+  readonly children?: ReactNode;
+}) {
+  const t = useText();
+  const [open, setOpen] = useState(false);
+  return (
+    <Modal
+      open={open}
+      onOpenChange={setOpen}
+      trigger={
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          className="min-h-11"
+          disabled={action.disabled}
+        >
+          {label}
+        </Button>
+      }
+      title={title}
+      description={description}
+    >
+      {children}
+      <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+        <Button
+          type="button"
+          variant="secondary"
+          className="min-h-11"
+          disabled={action.busy}
+          onClick={() => setOpen(false)}
+        >
+          {t("common.cancel")}
+        </Button>
+        <Button
+          type="button"
+          variant={danger ? "danger" : "primary"}
+          className="min-h-11"
+          disabled={action.disabled}
+          onClick={() => void onConfirm().then(() => setOpen(false))}
+        >
+          {action.busy ? t("common.action.saving") : label}
+        </Button>
+      </div>
+    </Modal>
+  );
+}

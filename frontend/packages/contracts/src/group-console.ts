@@ -269,3 +269,23 @@ export const ComparisonSuggestionSchema = z
     }
   });
 export type ComparisonSuggestion = z.infer<typeof ComparisonSuggestionSchema>;
+
+/** A person's answer to an AI comparison. It changes no figure and no setting (D216 rule 2). */
+export const ComparisonDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "dismissed"]),
+});
+export type ComparisonDecisionInput = z.infer<typeof ComparisonDecisionInputSchema>;
+
+/** Draft → published → retired; no step back (D259). */
+export const CatalogueStatusInputSchema = z.strictObject({
+  status: z.enum(["published", "retired"]),
+});
+export type CatalogueStatusInput = z.infer<typeof CatalogueStatusInputSchema>;
+
+/** The server fills in the version: always the item's current one. */
+export const CatalogueAdoptionInputSchema = z.strictObject({
+  itemId: IdSchema,
+  institutionId: IdSchema,
+  mode: CatalogueAdoptionModeSchema,
+});
+export type CatalogueAdoptionInput = z.infer<typeof CatalogueAdoptionInputSchema>;

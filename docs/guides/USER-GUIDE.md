@@ -945,12 +945,12 @@ When offline, this screen shows the records saved on this device with a notice; 
 
 Open **Group & franchise** if your organisation runs a group of institutions and your role may see the group. Only the group's owners and administrators have it by default; others see **No access**.
 
-- **Figures** shows totals for the group, each institution and each campus: learners, attendance, fees, staff and admissions. It never shows a person. A figure built from too few people says **Hidden: fewer than 5 people**. **AI comparisons** are labelled **AI suggestion — a person decides**.
-- **Shared catalogue** lists what the group shares, such as fee heads and grading schemes, and which institutions follow the group or keep their own copy. Use **Kind** to filter. Drafts appear only for people who manage the catalogue.
+- **Figures** shows totals for the group, each institution and each campus: learners, attendance, fees, staff and admissions. It never shows a person. A figure built from too few people says **Hidden: fewer than 5 people**. **AI comparisons** are labelled **AI suggestion — a person decides**. People with that right can **Accept** or **Dismiss** one; the answer changes no figure and no setting.
+- **Shared catalogue** lists what the group shares, such as fee heads and grading schemes, and which institutions follow the group or keep their own copy. Use **Kind** to filter. Drafts appear only for people who manage the catalogue. They can **Publish** a draft, **Let an institution use it** and **Retire** it. A published item cannot become a draft again, and a retired item stays with the institutions that use it.
 - **Group settings** shows the group's values, which ones are **Locked by the group**, and where an institution uses its own value.
 - **Franchise** shows agreements and royalty statements. It appears only for people who manage franchises. A wrong statement is never edited: it is marked **Replaced by a correction** and the new one **Correction**.
 
-This screen is read only for now and needs an internet connection.
+Settings and franchise are read only for now. This screen needs an internet connection.
 
 ## Reports & dashboards
 
