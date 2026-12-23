@@ -66,6 +66,6 @@ uses every demo row. The upgraded install was then backed up and restored: 442 t
 | Finding | Task |
 |---|---|
 | An institution that is not a demo gets its built-in roles once, with Stage 1 rights only for teachers and learners; an upgrade adds no new rights to them | NEX-784 |
-| The Compose install has no install agent service or folder, although its README says so: licence check, update check and scheduled backup do not run by themselves | NEX-785 |
+| The Compose install has no install agent service or folder, although its README says so: licence and update checks do not run | NEX-785 |
 
 Not tested: Helm on a live cluster, live payment, SMS and AI providers, native-speaker review (Owner).

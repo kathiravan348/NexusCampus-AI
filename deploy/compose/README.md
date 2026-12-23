@@ -76,10 +76,11 @@ for a while, then store it with your other backups.
 
 ### The install agent and your licence
 
-The install agent (`nexus-agent loop`, part of the install) checks your licence on this server — no internet needed —
-counts learners and campuses (numbers only), and looks for updates. Put these in the install folder
-(`NEXUS_INSTALL_DIR`): `licence.json` (from us), `licence-keys.json` and `release-keys.json` (our public keys, no
-secrets). An expired licence gives a grace period, then read-only — your data is never deleted or locked away.
+The install agent (service `agent`, `nexus-agent loop`) checks your licence on this server — no internet needed —
+counts learners and campuses (numbers only), and looks for updates. Its install folder is `/install`
+(`NEXUS_INSTALL_DIR`) in the volume `install-data`. Copy these into it, for example with
+`docker compose cp licence.json agent:/install/`: `licence.json` (from us), `licence-keys.json` and `release-keys.json` (our public keys, no
+secrets). Without a licence everything works and **Install & updates** says that it is missing. An expired licence gives a grace period, then read-only — your data is never deleted or locked away.
 Administrators see all of it in **Install & updates**.
 
 **Optional health reports and online update checks.** When paired with Nexus Control (`NEXUS_CONTROL_URL` — `https://`
@@ -118,8 +119,20 @@ that can upgrade straight to this one.
 encrypted with AES-256-GCM, with a new key from your own OpenBao for every backup (only the wrapped key is in the file;
 without your OpenBao it cannot be read). `nexus-agent verify-backup FILE` checks every byte without restoring;
 `nexus-agent restore FILE --into <URL of an empty database>` builds the schema and loads it; the URL needs the database
-owner, not `nexus_app`. Copy the `.nxbk` files
-and an OpenBao backup to another place — both are needed to restore. **Support diagnostics:** `nexus-agent
+owner, not `nexus_app`. From `deploy/compose`:
+
+```bash
+docker compose exec agent nexus-agent backup                       # writes /install/backups/<id>.nxbk
+docker compose exec agent nexus-agent verify-backup /install/backups/<id>.nxbk
+docker compose cp agent:/install/backups ./backups                 # then copy it off this machine
+# Restore into an empty database of this server; the owner's address is already in the container:
+docker compose exec db createdb -U nexus nexus_restored
+docker compose exec agent sh -c \
+  'nexus-agent restore /install/backups/<id>.nxbk --into "${NEXUS_MIGRATE_DATABASE_URL%/*}/nexus_restored"'
+```
+
+There is no schedule inside the agent: run the first command from the server's own scheduler (cron, Task Scheduler).
+Copy the `.nxbk` files and an OpenBao backup to another place — both are needed to restore. **Support diagnostics:** `nexus-agent
 diagnostics --ticket TCK-…` writes a bundle with e-mail addresses, phone numbers, IP addresses and secrets removed;
 an administrator reads it under **Install & updates** and approves or discards it. Nothing leaves without approval.
 
@@ -193,6 +206,7 @@ docker compose -f deploy/compose/compose.yaml down -v     # remove everything, i
 | `db` | pgvector/pgvector (pg16) | Application records, search and AI vectors (D47), and Keycloak's database |
 | `redis` | valkey/valkey (BSD-3, D48) | Sign-in state and short-lived caches (Redis protocol) |
 | `keycloak` | keycloak | Sign-in, SSO, MFA (D44); port 8089 |
+| `agent` | nexuscampus-api | Install agent: licence and update checks, backups (M84); its files are in `install-data` |
 | `vault` | openbao/openbao (MPL-2.0, D48) | Per-tenant encryption keys (D46), raft storage; never published |
 | `storage` | chrislusf/seaweedfs (Apache-2.0, D126) | Private S3-compatible file storage in `storage-data` |
 

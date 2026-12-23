@@ -97,7 +97,7 @@ if [ "${NEXUS_SEED:-}" = "demo" ]; then
 fi
 
 # 6. Application.
-dc up -d --wait api worker web
+dc up -d --wait api worker agent web
 elapsed=$(( $(date +%s%3N) - start_ms ))
 echo "[timing] compose:up: $((elapsed / 1000)).$(( (elapsed % 1000) / 10 ))s"
 echo "NexusCampus is running at ${NEXUS_PUBLIC_URL}"
