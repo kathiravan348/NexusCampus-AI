@@ -99,11 +99,11 @@
 | NEX-702 | Build: DB + API (reads, writes) for M80 devices, identities, readings, access events (L3), energy meters, energy suggestions (AI) | D | done | Claude | 700 |
 | NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device; M52 vehicle positions (the vehicle, never a person; D218, D284) | D | done | Claude | 702 |
 | NEX-704 | Build: DB + API (reads, writes) for M81 energy, water, waste and travel records, emission factors, carbon reports, report drafts (AI) — migration `0143` | D | done | Claude | 702 |
-| NEX-705 | Stage 7 demo seed (part 1): seed plumbing (`stage7`) + M73, M74, M82, M75, M76 rows | D | draft | — | 694 |
-| NEX-706 | Stage 7 demo seed (part 2): M78, M77, M79, M80, M81 rows | D | draft | — | 705, 704 |
-| NEX-707 | Stage 7 parity (part 1): routes and response models for M73, M74, M82, M75, M76, mock vs real | D | draft | — | 705 |
-| NEX-708 | Stage 7 parity (part 2): routes and response models for M78, M77, M79, M80, M81, mock vs real | D | draft | — | 707, 706 |
-| NEX-709 | Stage 7 screens on real data: real-mode spec | D | draft | — | 708 |
+| NEX-705 | Stage 7 demo seed (part 1): seed plumbing (`stage7`) + M73, M74, M82, M75, M76 rows | D | planned | → Claude | 694 |
+| NEX-706 | Stage 7 demo seed (part 2): M78, M77, M79, M80, M81 rows | D | withdrawn (D306: in NEX-705) | — | 705, 704 |
+| NEX-707 | Stage 7 parity (part 1): routes and response models for M73, M74, M82, M75, M76, mock vs real | D | withdrawn (D306: in NEX-705) | — | 705 |
+| NEX-708 | Stage 7 parity (part 2): routes and response models for M78, M77, M79, M80, M81, mock vs real | D | withdrawn (D306: in NEX-705) | — | 707, 706 |
+| NEX-709 | Stage 7 screens on real data: real-mode spec | D | draft | — | 705 |
 | NEX-783 | Build (M60): remove closed visitor passes and their photos after the retention time (from NEX-730, D284) — **SP** | D | done | Claude | 730 |
 | NEX-784 | Build (M02): built-in roles of real institutions — one exported list of rights, used by provisioning and brought up to date at every upgrade (found in NEX-685 / 737, D285) — **SP** | D | done | Claude | 685 |
 | NEX-785 | Compose install runs the install agent (`nexus-agent loop`) with its own folder: licence and update checks, backups on disk (found in NEX-737, D285) — **SP** | D | done | Claude | 737 |
