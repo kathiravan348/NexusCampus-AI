@@ -948,9 +948,9 @@ Open **Group & franchise** if your organisation runs a group of institutions and
 - **Figures** shows totals for the group, each institution and each campus: learners, attendance, fees, staff and admissions. It never shows a person. A figure built from too few people says **Hidden: fewer than 5 people**. **AI comparisons** are labelled **AI suggestion — a person decides**. People with that right can **Accept** or **Dismiss** one; the answer changes no figure and no setting.
 - **Shared catalogue** lists what the group shares, such as fee heads and grading schemes, and which institutions follow the group or keep their own copy. Use **Kind** to filter. Drafts appear only for people who manage the catalogue. They can **Publish** a draft, **Let an institution use it** and **Retire** it. A published item cannot become a draft again, and a retired item stays with the institutions that use it.
 - **Group settings** shows the group's values, which ones are **Locked by the group**, and where an institution uses its own value. People who manage settings can **Change** a value, lock it, **Set for one institution** and remove an own value. A value can be locked only when no institution has its own.
-- **Franchise** shows agreements and royalty statements. It appears only for people who manage franchises. A wrong statement is never edited: it is marked **Replaced by a correction** and the new one **Correction**.
+- **Franchise** shows agreements and royalty statements. It appears only for people who manage franchises. A wrong statement is never edited: it is marked **Replaced by a correction** and the new one **Correction**. **Issue** sends a draft; **Correct** takes the right fee total of the period, works out the royalty and issues the new statement at once. Paid statements and fixed monthly amounts cannot be corrected here.
 
-Franchise is read only for now. This screen needs an internet connection.
+This screen needs an internet connection.
 
 ## Reports & dashboards
 

@@ -319,3 +319,23 @@ export interface SettingOverrideInput {
 /** One institution's own value; sent again, it replaces the one before. */
 export const settingOverrideInputFor = (key: string): z.ZodType<SettingOverrideInput> =>
   z.strictObject({ institutionId: IdSchema, value: valueFor(key) });
+
+/** The corrected fee total of one period. The server works out the royalty; it is never sent (D261). */
+export const RoyaltyCorrectionInputSchema = z.strictObject({
+  baseMinor: MinorUnitsSchema.min(0).max(100_000_000_000),
+});
+export type RoyaltyCorrectionInput = z.infer<typeof RoyaltyCorrectionInputSchema>;
+
+/** A share of the fees, rounded down to whole minor units. */
+export const royaltyOf = (baseMinor: number, rateBps: number): number =>
+  Math.floor((baseMinor * rateBps) / 10_000);
+
+/** A sent statement that nothing has replaced yet and whose royalty follows the fees (D261). */
+export const canCorrectStatement = (
+  statement: RoyaltyStatement,
+  agreement: FranchiseAgreement,
+  statements: readonly RoyaltyStatement[],
+): boolean =>
+  agreement.rateBps !== null &&
+  (statement.status === "issued" || statement.status === "disputed") &&
+  !statements.some((row) => row.correctsStatementId === statement.id);

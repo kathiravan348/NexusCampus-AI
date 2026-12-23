@@ -756,6 +756,14 @@
     "valid": true
   },
   {
+    "text": "A new statement is issued at once. The old one stays and is marked as replaced.",
+    "valid": true
+  },
+  {
+    "text": "A new statement replaces this one.",
+    "valid": true
+  },
+  {
     "text": "A new version of NexusCampus is ready.",
     "valid": true
   },
@@ -6568,6 +6576,10 @@
     "valid": true
   },
   {
+    "text": "Correct this statement",
+    "valid": true
+  },
+  {
     "text": "Correction",
     "valid": true
   },
@@ -9392,6 +9404,10 @@
     "valid": true
   },
   {
+    "text": "Enter an amount in figures, such as 1250.50.",
+    "valid": true
+  },
+  {
     "text": "Enter an authority reference of at most 100 characters.",
     "valid": true
   },
@@ -10321,6 +10337,10 @@
   },
   {
     "text": "Fees collected",
+    "valid": true
+  },
+  {
+    "text": "Fees in this period ({currency})",
     "valid": true
   },
   {
@@ -12185,6 +12205,10 @@
   },
   {
     "text": "Issue order",
+    "valid": true
+  },
+  {
+    "text": "Issue this statement?",
     "valid": true
   },
   {
@@ -24448,6 +24472,10 @@
     "valid": true
   },
   {
+    "text": "The royalty is {amount}. An issued statement can no longer be changed.",
+    "valid": true
+  },
+  {
     "text": "The same record was changed on a campus server and centrally.",
     "valid": true
   },
@@ -24481,6 +24509,10 @@
   },
   {
     "text": "The sign-in to this service has expired.",
+    "valid": true
+  },
+  {
+    "text": "The statement is issued.",
     "valid": true
   },
   {
@@ -34760,6 +34792,10 @@
     "valid": true
   },
   {
+    "text": "इस अवधि का शुल्क ({currency})",
+    "valid": true
+  },
+  {
     "text": "इस अवधि के अंत में समाप्त होगी",
     "valid": true
   },
@@ -35461,6 +35497,10 @@
   },
   {
     "text": "इस स्रोत प्रकार के लिए कोई रिकॉर्ड नहीं है",
+    "valid": true
+  },
+  {
+    "text": "इसकी जगह नया विवरण आ गया है।",
     "valid": true
   },
   {
@@ -42760,6 +42800,10 @@
     "valid": true
   },
   {
+    "text": "नया विवरण तुरंत जारी होगा। पुराना बना रहेगा और बदला हुआ दिखेगा।",
+    "valid": true
+  },
+  {
     "text": "नया संदेश लिखें",
     "valid": true
   },
@@ -49448,6 +49492,14 @@
     "valid": true
   },
   {
+    "text": "यह विवरण जारी करें?",
+    "valid": true
+  },
+  {
+    "text": "यह विवरण सुधारें",
+    "valid": true
+  },
+  {
     "text": "यह वेतन-चक्र बदल गया है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
     "valid": true
   },
@@ -50008,6 +50060,10 @@
     "valid": true
   },
   {
+    "text": "राशि अंकों में लिखें, जैसे 1250.50।",
+    "valid": true
+  },
+  {
     "text": "राशि चुने गए चालानों के शेष से अधिक है।",
     "valid": true
   },
@@ -50281,6 +50337,10 @@
   },
   {
     "text": "रैंक",
+    "valid": true
+  },
+  {
+    "text": "रॉयल्टी {amount} है। जारी विवरण बदला नहीं जा सकता।",
     "valid": true
   },
   {
@@ -51241,6 +51301,10 @@
   },
   {
     "text": "विवरण जाँचें और फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "विवरण जारी हो गया।",
     "valid": true
   },
   {
@@ -57492,6 +57556,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை வெளியிடப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கைகளை இயக்க",
     "valid": true
   },
@@ -59080,6 +59148,10 @@
     "valid": true
   },
   {
+    "text": "இதற்குப் பதிலாகப் புதிய அறிக்கை வந்துள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இதழ்",
     "valid": true
   },
@@ -59261,6 +59333,14 @@
   },
   {
     "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையை வெளியிடவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையைத் திருத்து",
     "valid": true
   },
   {
@@ -59981,6 +60061,10 @@
   },
   {
     "text": "இந்தக் கல்வியாண்டுக்குப் பாட வழங்கல்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் காலத்தின் கட்டணங்கள் ({currency})",
     "valid": true
   },
   {
@@ -70832,6 +70916,10 @@
     "valid": true
   },
   {
+    "text": "தொகையை எண்களில் உள்ளிடுங்கள், எ.கா. 1250.50.",
+    "valid": true
+  },
+  {
     "text": "தொடக்க தேதி",
     "valid": true
   },
@@ -75700,6 +75788,10 @@
     "valid": true
   },
   {
+    "text": "புதிய அறிக்கை உடனே வெளியிடப்படும். பழையது அப்படியே இருக்கும்; மாற்றப்பட்டதாகக் குறிக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய அறிவிப்பு",
     "valid": true
   },
@@ -78865,6 +78957,10 @@
   },
   {
     "text": "ரயில்",
+    "valid": true
+  },
+  {
+    "text": "ராயல்டி {amount}. வெளியிட்ட அறிக்கையை மாற்ற முடியாது.",
     "valid": true
   },
   {

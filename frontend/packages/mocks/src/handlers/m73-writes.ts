@@ -5,9 +5,13 @@ import {
   ComparisonDecisionInputSchema,
   ComparisonSuggestionSchema,
   InheritedSettingSchema,
+  RoyaltyCorrectionInputSchema,
+  RoyaltyStatementSchema,
   SettingOverrideSchema,
   SharedCatalogueItemSchema,
+  canCorrectStatement,
   groupSettingInputFor,
+  royaltyOf,
   settingOverrideInputFor,
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
@@ -15,10 +19,11 @@ import { mockDb } from "../db";
 import { onlineWrite, ownRow, replaceRow } from "./online-write";
 import { newId } from "./write";
 
-/** M73 write handlers (NEX-763, NEX-773; D259, D260): AI comparisons, shared catalogue, settings. Every change is audited. */
+/** M73 write handlers (NEX-763, NEX-773, NEX-774; D259–D261): AI comparisons, catalogue, settings, royalties. Every change is audited. */
 const COMPARE = { module: "M73", permission: "m73.comparison.decide" } as const;
 const CATALOGUE = { module: "M73", permission: "m73.catalogue.manage" } as const;
 const SETTINGS = { module: "M73", permission: "m73.settings.manage" } as const;
+const FRANCHISE = { module: "M73", permission: "m73.franchise.manage" } as const;
 
 export const m73WriteHandlers = [
   onlineWrite("post", "/comparison-suggestions/:id/decision", COMPARE, (ctx) => {
@@ -144,6 +149,52 @@ export const m73WriteHandlers = [
       fields: ["removed"],
       apply: () => {
         mockDb.settingOverrides = mockDb.settingOverrides.filter((old) => old.id !== row.id);
+      },
+    };
+  }),
+  onlineWrite("post", "/royalty-statements/:id/issue", FRANCHISE, (ctx) => {
+    const old = ownRow(mockDb.royaltyStatements, ctx.viewer, ctx.id);
+    if (old.status !== "draft") throw new ApiFailure("conflict");
+    const row = RoyaltyStatementSchema.parse({ ...old, status: "issued", issuedAt: ctx.now });
+    return {
+      row,
+      targetType: "royaltyStatement",
+      fields: ["status", "issuedAt"],
+      apply: () => {
+        mockDb.royaltyStatements = replaceRow(mockDb.royaltyStatements, row);
+      },
+    };
+  }),
+  onlineWrite("post", "/royalty-statements/:id/corrections", FRANCHISE, (ctx) => {
+    const old = ownRow(mockDb.royaltyStatements, ctx.viewer, ctx.id);
+    const agreement = ownRow(mockDb.franchiseAgreements, ctx.viewer, old.agreementId);
+    const { baseMinor } = ctx.input(RoyaltyCorrectionInputSchema);
+    if (
+      agreement.rateBps === null ||
+      baseMinor === old.baseMinor ||
+      !canCorrectStatement(old, agreement, mockDb.royaltyStatements)
+    ) {
+      throw new ApiFailure("conflict");
+    }
+    // Append-only: the old statement stays as it was sent.
+    const row = RoyaltyStatementSchema.parse({
+      ...old,
+      id: newId("royalty-statement"),
+      baseMinor,
+      royaltyMinor: royaltyOf(baseMinor, agreement.rateBps),
+      status: "issued",
+      issuedAt: ctx.now,
+      createdAt: ctx.now,
+      providerReference: null,
+      correctsStatementId: old.id,
+    });
+    return {
+      row,
+      targetType: "royaltyStatement",
+      fields: Object.keys(row),
+      status: 201,
+      apply: () => {
+        mockDb.royaltyStatements = [...mockDb.royaltyStatements, row];
       },
     };
   }),

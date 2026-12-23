@@ -11,6 +11,7 @@ import {
   GROUP_CATALOGUE_ITEM,
   GROUP_SETTING,
   INSTITUTION,
+  ROYALTY_STATEMENT,
   SETTING_OVERRIDE,
   TENANT,
   USER,
@@ -168,5 +169,45 @@ describe("M73 write handlers", () => {
       role.permissions = role.permissions.filter((code) => code !== "m73.settings.manage");
     }
     expect((await own(GROUP_SETTING.fees, 4)).status).toBe(403);
+  });
+
+  it("issues a draft once and never changes a sent statement", async () => {
+    const issue = (id: string) => post(`/royalty-statements/${id}/issue`, undefined);
+    const correct = (id: string, body: unknown) =>
+      post(`/royalty-statements/${id}/corrections`, body);
+    const S = ROYALTY_STATEMENT;
+    expect((await issue(S.draft)).status).toBe(200);
+    expect((await issue(S.draft)).status).toBe(409);
+    const before = mockDb.royaltyStatements;
+    // Paid, already replaced, a fixed monthly amount, or the same fees again: nothing to correct.
+    for (const id of [S.paid, S.issued, S.draft]) {
+      expect((await correct(id, { baseMinor: 1 })).status, id).toBe(409);
+    }
+    expect((await correct(S.correction, { baseMinor: 605_005 })).status).toBe(409);
+    for (const body of [{ baseMinor: -1 }, { baseMinor: 1.5 }, { baseMinor: 1, royaltyMinor: 0 }]) {
+      expect((await correct(S.correction, body)).status, JSON.stringify(body)).toBe(422);
+    }
+    expect(mockDb.royaltyStatements).toEqual(before);
+    expect((await correct(S.correction, { baseMinor: 600_001 })).status).toBe(201);
+    expect(mockDb.royaltyStatements.slice(0, -1)).toEqual(before);
+    expect(mockDb.royaltyStatements.at(-1)).toMatchObject({
+      royaltyMinor: 21_000,
+      correctsStatementId: S.correction,
+      providerReference: null,
+    });
+    const audit = mockDb.auditEvents.at(-1);
+    expect(JSON.stringify(audit)).not.toMatch(/600001|21000/);
+  });
+
+  it("keeps royalty writes to franchise managers of the own tenant", async () => {
+    const path = `/royalty-statements/${ROYALTY_STATEMENT.draft}/issue`;
+    mockDb.royaltyStatements = mockDb.royaltyStatements.map((row) =>
+      row.id === ROYALTY_STATEMENT.draft ? { ...row, tenantId: TENANT.northbridge } : row,
+    );
+    expect((await post(path, undefined)).status).toBe(404);
+    for (const role of mockDb.roles.filter((r) => r.tenantId === rv)) {
+      role.permissions = role.permissions.filter((code) => code !== "m73.franchise.manage");
+    }
+    expect((await post(path, undefined)).status).toBe(403);
   });
 });

@@ -1,6 +1,6 @@
 import { EMERGENCY_AI_DRAFT, EMERGENCY_EVENT, mockDb, PERSON, TENANT } from "@nexus/mocks";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
 
@@ -13,6 +13,11 @@ function setOnline(spy: ReturnType<typeof vi.spyOn>, value: boolean) {
 }
 
 describe("M85 writes (Emergency & safety)", () => {
+  // The first load of the screen can take longer than one wait on a busy machine.
+  beforeAll(async () => {
+    await MODULES.find((m) => m.moduleId === "M85")?.load();
+  }, 20_000);
+
   it("starts and ends a fire drill, sends a broadcast from an approved draft only, edits a pending draft, and appends to crisis log", async () => {
     const db = freshDb();
     // Add a pending broadcast draft on Northbridge's active drill so we verify pending drafts are not offered
