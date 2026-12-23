@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { IdSchema, IsoDateSchema, NameSchema, PhoneE164Schema, UtcDateTimeSchema } from "./common";
+import { SignedUploadFormSchema } from "./portfolios";
 
 /**
  * M60 visitors & gate contracts (NEX-495, D192): visitor passes from pre-registration to check-out, an append-only
@@ -135,6 +136,38 @@ export const VisitorPassSchema = z
       issue("updatedAt", "updatedAt is before createdAt");
   });
 export type VisitorPass = z.infer<typeof VisitorPassSchema>;
+
+/** A visitor's photo (D280): one picture per pass, checked by the server before the pass shows it. */
+export const VISITOR_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
+export const VisitorPhotoUploadRequestSchema = z.strictObject({
+  contentType: z.enum(["image/jpeg", "image/png"]),
+  sizeBytes: z.int().min(1).max(VISITOR_PHOTO_MAX_BYTES),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export type VisitorPhotoUploadRequest = z.infer<typeof VisitorPhotoUploadRequestSchema>;
+
+export const VisitorPhotoUploadSchema = z.strictObject({
+  fileId: FileIdSchema,
+  upload: SignedUploadFormSchema,
+});
+export type VisitorPhotoUpload = z.infer<typeof VisitorPhotoUploadSchema>;
+
+/**
+ * What a gate needs to see on a printed badge (D280), only while the visitor is on site. It never holds the phone
+ * number, the identity document or the purpose of the visit.
+ */
+export const VisitorBadgeSchema = z.strictObject({
+  passId: IdSchema,
+  institutionName: z.string().min(1),
+  campusName: z.string().min(1),
+  visitorName: trimmed(200),
+  organisation: trimmed(100).nullable(),
+  kind: VisitorKindSchema,
+  hostName: z.string().min(1).nullable(),
+  badgeNumber: trimmed(20).nullable(),
+  validUntil: UtcDateTimeSchema,
+});
+export type VisitorBadge = z.infer<typeof VisitorBadgeSchema>;
 
 export const GateDirectionSchema = z.enum(["in", "out"]);
 export type GateDirection = z.infer<typeof GateDirectionSchema>;

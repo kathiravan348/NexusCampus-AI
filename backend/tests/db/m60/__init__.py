@@ -243,6 +243,7 @@ def cleanup_m60(conn: Connection) -> None:
     conn.execute(text("DELETE FROM gate_log_entries"))
     conn.execute(text("ALTER TABLE gate_log_entries ENABLE TRIGGER gate_log_entries_append_only"))
     conn.execute(text("DELETE FROM gate_restrictions"))
+    conn.execute(text("DELETE FROM visitor_photos"))
     conn.execute(text("DELETE FROM visitor_passes"))
     conn.execute(text("DELETE FROM learners WHERE id LIKE 'm60-lrn-%'"))
     conn.execute(text("DELETE FROM idempotency_keys WHERE tenant_id IN ('ten-nb', 'ten-rv')"))

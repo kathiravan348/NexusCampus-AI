@@ -570,6 +570,37 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["PolicyAcknowledgement", C.PolicyAcknowledgementSchema, F.POLICY_ACKNOWLEDGEMENTS],
   // Stage 6 part 1 (NEX-646)
   ["VisitorPass", C.VisitorPassSchema, stage6.visitorPasses],
+  [
+    "VisitorPhotoUpload",
+    C.VisitorPhotoUploadSchema,
+    [
+      {
+        fileId: "visitor-photo-sample",
+        upload: {
+          url: "https://files.example.test/uploads/sample",
+          fields: { "Content-Type": "image/jpeg" },
+          expiresAt: "2026-11-01T10:15:00Z",
+        },
+      },
+    ],
+  ],
+  [
+    "VisitorBadge",
+    C.VisitorBadgeSchema,
+    [
+      {
+        passId: "visitor-pass-sample",
+        institutionName: "Sample College",
+        campusName: "Main campus",
+        visitorName: "Sample Visitor",
+        organisation: null,
+        kind: "guest",
+        hostName: null,
+        badgeNumber: "V-1",
+        validUntil: "2026-11-01T12:00:00Z",
+      },
+    ],
+  ],
   ["GateLogEntry", C.GateLogEntrySchema, stage6.gateLogEntries],
   ["GateRestriction", C.GateRestrictionSchema, stage6.gateRestrictions],
   ["EmergencyEvent", C.EmergencyEventSchema, stage6.emergencyEvents],

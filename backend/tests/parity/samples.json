@@ -237141,6 +237141,506 @@
       ]
     },
     {
+      "contract": "VisitorPhotoUpload",
+      "samples": [
+        {
+          "sample": {
+            "fileId": "visitor-photo-sample",
+            "upload": {
+              "url": "https://files.example.test/uploads/sample",
+              "fields": {
+                "Content-Type": "image/jpeg"
+              },
+              "expiresAt": "2026-11-01T10:15:00Z"
+            }
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "fileId": "visitor-photo-sample",
+            "upload": {
+              "url": "https://files.example.test/uploads/sample",
+              "fields": {
+                "Content-Type": "image/jpeg"
+              },
+              "expiresAt": "2026-11-01T10:15:00Z"
+            },
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "upload": {
+              "url": "https://files.example.test/uploads/sample",
+              "fields": {
+                "Content-Type": "image/jpeg"
+              },
+              "expiresAt": "2026-11-01T10:15:00Z"
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "fileId": null,
+            "upload": {
+              "url": "https://files.example.test/uploads/sample",
+              "fields": {
+                "Content-Type": "image/jpeg"
+              },
+              "expiresAt": "2026-11-01T10:15:00Z"
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "fileId": 12345,
+            "upload": {
+              "url": "https://files.example.test/uploads/sample",
+              "fields": {
+                "Content-Type": "image/jpeg"
+              },
+              "expiresAt": "2026-11-01T10:15:00Z"
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "fileId": "visitor-photo-sample"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "fileId": "visitor-photo-sample",
+            "upload": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "fileId": "visitor-photo-sample",
+            "upload": []
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "VisitorBadge",
+      "samples": [
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": null,
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": 12345,
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": null,
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": 12345,
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": null,
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": 12345,
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": null,
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": 12345,
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": null,
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": 12345,
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": null,
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": 12345,
+            "validUntil": "2026-11-01T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "passId": "visitor-pass-sample",
+            "institutionName": "Sample College",
+            "campusName": "Main campus",
+            "visitorName": "Sample Visitor",
+            "organisation": null,
+            "kind": "guest",
+            "hostName": null,
+            "badgeNumber": "V-1",
+            "validUntil": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "GateLogEntry",
       "samples": [
         {
