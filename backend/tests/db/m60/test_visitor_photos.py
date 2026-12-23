@@ -159,11 +159,13 @@ def test_photo_rights_tenants_and_grants(
         for statement in (
             "UPDATE visitor_photos SET object_key = 'x'",
             "UPDATE visitor_photos SET pass_id = 'x'",
-            "DELETE FROM visitor_photos",
         ):
             with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as conn:
                 conn.execute(text(f"SET LOCAL app.tenant_id = '{TENANT_A}'"))
                 conn.execute(text(statement))
+        with engine.begin() as conn:
+            conn.execute(text(f"SET LOCAL app.tenant_id = '{TENANT_A}'"))
+            assert conn.execute(text("DELETE FROM visitor_photos")).rowcount == 0  # only a year later (D305)
         with engine.begin() as conn:
             conn.execute(text("SET LOCAL app.tenant_id = 'ten-rv'"))
             assert conn.scalar(text("SELECT count(*) FROM visitor_photos")) == 0
