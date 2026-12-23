@@ -1,6 +1,6 @@
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useSyncStatus } from "@nexus/offline";
-import { DATA_MODE, useSession } from "@nexus/services";
+import { DATA_MODE, useEdgeCopyTime, useSession } from "@nexus/services";
 import { IconButton, SyncStatus, useToast } from "@nexus/ui-core";
 import { LogOut, Moon, Sun } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -41,8 +41,11 @@ export function ShellHeader() {
   const toast = useToast();
   const navigate = useNavigate();
   const dark = mode === "dark";
-  const formattedLastSyncedAt = sync.lastSyncedAt
-    ? formatDateTime(sync.lastSyncedAt, {
+  // A campus server without internet shows kept data: say so, and how old it is (D301).
+  const copyAt = useEdgeCopyTime();
+  const syncedAt = copyAt ?? sync.lastSyncedAt;
+  const formattedLastSyncedAt = syncedAt
+    ? formatDateTime(syncedAt, {
         locale: isPseudoLocale(locale) ? SOURCE_LOCALE : locale,
         timeZone,
       })
@@ -51,7 +54,7 @@ export function ShellHeader() {
   return (
     <>
       <SyncStatus
-        state={sync.state}
+        state={copyAt === null ? sync.state : "offline"}
         pendingCount={sync.pendingCount}
         conflictCount={sync.conflictCount}
         lastSyncedAt={formattedLastSyncedAt}

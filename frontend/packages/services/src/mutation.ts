@@ -38,6 +38,9 @@ export function idempotencyHeaders(idempotencyKey: string): Readonly<Record<stri
   return { [HEADER.idempotencyKey]: idempotencyKey };
 }
 
+/** A campus server took the change over: nothing is left to do on this device (D301). */
+const isHeld = (error: unknown) => error instanceof ApiRequestError && error.status === 202;
+
 type Replay = (payload: unknown, idempotencyKey: string) => Promise<unknown>;
 /**
  * Senders of mounted mutation hooks, by `moduleId:operation`; the transport replays through the newest. Several parts
@@ -50,7 +53,8 @@ function toTransportResult(error: unknown): TransportResult {
   if (!(error instanceof ApiRequestError)) {
     return { kind: "retryable", message: error instanceof Error ? error.message : "Send failed" };
   }
-  if (error.status === 0 || error.status === 429 || error.status >= 500) {
+  if (isHeld(error)) return { kind: "ok" };
+  if (error.offline || error.status === 429 || error.status >= 500) {
     return { kind: "retryable", message: error.error.code };
   }
   if (error.status === 409) {
@@ -129,6 +133,7 @@ export function useOutboxMutation<TVars, TResult>(
       try {
         return { queued: false, data: await sendRef.current(client, vars, idempotencyKey) };
       } catch (error) {
+        if (isHeld(error)) return { queued: true, entryId: idempotencyKey };
         if (error instanceof ApiRequestError && error.offline) return queue();
         throw error;
       }
