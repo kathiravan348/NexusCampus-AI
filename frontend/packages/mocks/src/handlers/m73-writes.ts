@@ -1,0 +1,83 @@
+import {
+  CatalogueAdoptionInputSchema,
+  CatalogueAdoptionSchema,
+  CatalogueStatusInputSchema,
+  ComparisonDecisionInputSchema,
+  ComparisonSuggestionSchema,
+  SharedCatalogueItemSchema,
+} from "@nexus/contracts";
+import { ApiFailure } from "../context";
+import { mockDb } from "../db";
+import { onlineWrite, ownRow, replaceRow } from "./online-write";
+import { newId } from "./write";
+
+/** M73 write handlers (NEX-763, D259): AI comparison decisions and the shared catalogue. Every change is audited. */
+const COMPARE = { module: "M73", permission: "m73.comparison.decide" } as const;
+const CATALOGUE = { module: "M73", permission: "m73.catalogue.manage" } as const;
+
+export const m73WriteHandlers = [
+  onlineWrite("post", "/comparison-suggestions/:id/decision", COMPARE, (ctx) => {
+    const old = ownRow(mockDb.comparisonSuggestions, ctx.viewer, ctx.id);
+    const { decision } = ctx.input(ComparisonDecisionInputSchema);
+    if (old.decision !== "pending") throw new ApiFailure("conflict");
+    const row = ComparisonSuggestionSchema.parse({
+      ...old,
+      decision,
+      decidedByStaffProfileId: ctx.staffId,
+      decidedAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "comparisonSuggestion",
+      fields: ["decision", "decidedByStaffProfileId", "decidedAt"],
+      apply: () => {
+        mockDb.comparisonSuggestions = replaceRow(mockDb.comparisonSuggestions, row);
+      },
+    };
+  }),
+  onlineWrite("post", "/group-catalogue-items/:id/status", CATALOGUE, (ctx) => {
+    const old = ownRow(mockDb.groupCatalogueItems, ctx.viewer, ctx.id);
+    const { status } = ctx.input(CatalogueStatusInputSchema);
+    const needed = status === "published" ? "draft" : "published";
+    if (old.status !== needed) throw new ApiFailure("conflict");
+    const row = SharedCatalogueItemSchema.parse({
+      ...old,
+      status,
+      publishedAt: old.publishedAt ?? ctx.now,
+      updatedAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "sharedCatalogueItem",
+      fields: ["status", "publishedAt", "updatedAt"],
+      apply: () => {
+        mockDb.groupCatalogueItems = replaceRow(mockDb.groupCatalogueItems, row);
+      },
+    };
+  }),
+  onlineWrite("post", "/catalogue-adoptions", CATALOGUE, (ctx) => {
+    const input = ctx.input(CatalogueAdoptionInputSchema);
+    const item = ownRow(mockDb.groupCatalogueItems, ctx.viewer, input.itemId);
+    ownRow(mockDb.institutions, ctx.viewer, input.institutionId);
+    const used = mockDb.catalogueAdoptions.some(
+      (row) => row.itemId === item.id && row.institutionId === input.institutionId,
+    );
+    if (item.status !== "published" || used) throw new ApiFailure("conflict");
+    const row = CatalogueAdoptionSchema.parse({
+      ...input,
+      id: newId("catalogue-adoption"),
+      tenantId: ctx.viewer.tenantId,
+      adoptedVersion: item.version,
+      adoptedAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "catalogueAdoption",
+      fields: Object.keys(row),
+      status: 201,
+      apply: () => {
+        mockDb.catalogueAdoptions = [...mockDb.catalogueAdoptions, row];
+      },
+    };
+  }),
+];

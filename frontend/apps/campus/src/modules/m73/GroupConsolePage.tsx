@@ -11,7 +11,7 @@ import { FranchiseTab } from "./FranchiseTab";
 import { SettingsTab } from "./SettingsTab";
 
 /**
- * M73 Group & franchise console (NEX-673): read only (D216 rules 1 and 2, D248). A tab exists only for someone with
+ * M73 Group & franchise console (NEX-673, NEX-763; D216 rules 1 and 2, D259). A tab exists only for someone with
  * its right, so franchise money is never requested without `m73.franchise.manage`. L0: the route guard handles offline.
  */
 export function GroupConsolePage() {
@@ -30,13 +30,13 @@ export function GroupConsolePage() {
       value: "figures",
       label: t("m73.tab.figures"),
       show: may("m73.group.read"),
-      content: <FiguresTab />,
+      content: <FiguresTab canDecide={may("m73.comparison.decide")} />,
     },
     {
       value: "catalogue",
       label: t("m73.tab.catalogue"),
       show: may("m73.group.read", "m73.catalogue.manage"),
-      content: <CatalogueTab />,
+      content: <CatalogueTab canManage={may("m73.catalogue.manage")} />,
     },
     {
       value: "settings",

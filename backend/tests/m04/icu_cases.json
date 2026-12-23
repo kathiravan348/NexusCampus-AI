@@ -5000,6 +5000,10 @@
     "valid": true
   },
   {
+    "text": "Check what you entered.",
+    "valid": true
+  },
+  {
     "text": "Check your answers and try again.",
     "valid": true
   },
@@ -5577,6 +5581,10 @@
   },
   {
     "text": "Choose the campus, date, service and active items.",
+    "valid": true
+  },
+  {
+    "text": "Choose the institution and what happens when the group changes the item.",
     "valid": true
   },
   {
@@ -10568,6 +10576,10 @@
     "valid": true
   },
   {
+    "text": "Follow the changes",
+    "valid": true
+  },
+  {
     "text": "Follow up on {date}",
     "valid": true
   },
@@ -12348,6 +12360,10 @@
     "valid": true
   },
   {
+    "text": "Keep its own copy",
+    "valid": true
+  },
+  {
     "text": "Keep mine",
     "valid": true
   },
@@ -12913,6 +12929,10 @@
   },
   {
     "text": "Lessons, media and learning packages for your institution will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Let an institution use it",
     "valid": true
   },
   {
@@ -15721,6 +15741,10 @@
   },
   {
     "text": "No orders yet.",
+    "valid": true
+  },
+  {
+    "text": "No other institution can start using it. Institutions that use it keep it. This cannot be undone.",
     "valid": true
   },
   {
@@ -18888,6 +18912,10 @@
     "valid": true
   },
   {
+    "text": "Publish {name}?",
+    "valid": true
+  },
+  {
     "text": "Published",
     "valid": true
   },
@@ -18905,6 +18933,10 @@
   },
   {
     "text": "Published {date}",
+    "valid": true
+  },
+  {
+    "text": "Published.",
     "valid": true
   },
   {
@@ -20536,7 +20568,19 @@
     "valid": true
   },
   {
+    "text": "Retire",
+    "valid": true
+  },
+  {
+    "text": "Retire {name}?",
+    "valid": true
+  },
+  {
     "text": "Retired",
+    "valid": true
+  },
+  {
+    "text": "Retired.",
     "valid": true
   },
   {
@@ -24248,6 +24292,10 @@
     "valid": true
   },
   {
+    "text": "The institution can use it now.",
+    "valid": true
+  },
+  {
     "text": "The institution cancels",
     "valid": true
   },
@@ -24716,6 +24764,10 @@
     "valid": true
   },
   {
+    "text": "This no longer exists.",
+    "valid": true
+  },
+  {
     "text": "This offer letter could not be used — choose it again",
     "valid": true
   },
@@ -24945,6 +24997,10 @@
   },
   {
     "text": "This user has no roles yet.",
+    "valid": true
+  },
+  {
+    "text": "This was changed in the meantime. Check it and try again.",
     "valid": true
   },
   {
@@ -26960,6 +27016,10 @@
     "valid": true
   },
   {
+    "text": "When the group changes it",
+    "valid": true
+  },
+  {
     "text": "Where",
     "valid": true
   },
@@ -26985,6 +27045,10 @@
   },
   {
     "text": "Who processes data",
+    "valid": true
+  },
+  {
+    "text": "Who should use {name}?",
     "valid": true
   },
   {
@@ -27328,6 +27392,10 @@
     "valid": true
   },
   {
+    "text": "You are offline. Connect to the internet and try again.",
+    "valid": true
+  },
+  {
     "text": "You are offline. Posting will queue your reply to sync later.",
     "valid": true
   },
@@ -27452,6 +27520,10 @@
     "valid": true
   },
   {
+    "text": "You may not do this.",
+    "valid": true
+  },
+  {
     "text": "You see only reports on data that you may read.",
     "valid": true
   },
@@ -27468,7 +27540,15 @@
     "valid": true
   },
   {
+    "text": "Your answer changes no figure and no setting.",
+    "valid": true
+  },
+  {
     "text": "Your answer could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Your answer is saved.",
     "valid": true
   },
   {
@@ -27521,6 +27601,10 @@
   },
   {
     "text": "Your institution's plan does not include this module. Ask your administrator if you need it.",
+    "valid": true
+  },
+  {
+    "text": "Your institutions can then use it. A published item cannot become a draft again.",
     "valid": true
   },
   {
@@ -30120,6 +30204,14 @@
     "valid": true
   },
   {
+    "text": "{name} का उपयोग कौन करे?",
+    "valid": true
+  },
+  {
+    "text": "{name} का उपयोग बंद करें?",
+    "valid": true
+  },
+  {
     "text": "{name} की ओर से",
     "valid": true
   },
@@ -30188,6 +30280,10 @@
     "valid": true
   },
   {
+    "text": "{name} प्रकाशित करें?",
+    "valid": true
+  },
+  {
     "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
     "valid": true
   },
@@ -30216,6 +30312,10 @@
     "valid": true
   },
   {
+    "text": "{name} ஐ யார் பயன்படுத்த வேண்டும்?",
+    "valid": true
+  },
+  {
     "text": "{name} காலத்தை நீக்கு",
     "valid": true
   },
@@ -30236,6 +30336,10 @@
     "valid": true
   },
   {
+    "text": "{name} பயன்பாட்டை நிறுத்தவா?",
+    "valid": true
+  },
+  {
     "text": "{name} முடிவு செய்தது · {time}",
     "valid": true
   },
@@ -30249,6 +30353,10 @@
   },
   {
     "text": "{name} விடுமுறையை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{name} வெளியிடவா?",
     "valid": true
   },
   {
@@ -32000,6 +32108,10 @@
     "valid": true
   },
   {
+    "text": "अपनी प्रति रखें",
+    "valid": true
+  },
+  {
     "text": "अपनी प्रविष्टियाँ जाँचें और फिर से प्रयास करें।",
     "valid": true
   },
@@ -33568,6 +33680,10 @@
     "valid": true
   },
   {
+    "text": "आप ऑफ़लाइन हैं। इंटरनेट से जुड़कर फिर कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "आप ऑफ़लाइन हैं। कार्य इस डिवाइस पर कतार में रहेंगे और पुनः जुड़ने पर सिंक हो जाएँगे।",
     "valid": true
   },
@@ -33812,6 +33928,10 @@
     "valid": true
   },
   {
+    "text": "आपके उत्तर से कोई आँकड़ा या सेटिंग नहीं बदलती।",
+    "valid": true
+  },
+  {
     "text": "आपके देखने योग्य कोई पथ सलाह नहीं।",
     "valid": true
   },
@@ -33916,6 +34036,10 @@
     "valid": true
   },
   {
+    "text": "आपको इसकी अनुमति नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आपको केवल उस डेटा की रिपोर्ट दिखती हैं जिसे आप पढ़ सकते हैं।",
     "valid": true
   },
@@ -33937,6 +34061,10 @@
   },
   {
     "text": "आपने अभी कोई रिपोर्ट नहीं चलाई है।",
+    "valid": true
+  },
+  {
+    "text": "आपने जो भरा है उसे जाँचें।",
     "valid": true
   },
   {
@@ -34928,6 +35056,10 @@
     "valid": true
   },
   {
+    "text": "इस बीच इसमें बदलाव हुआ है। देखकर फिर कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "इस ब्लॉक के बोर्डर",
     "valid": true
   },
@@ -35268,6 +35400,10 @@
     "valid": true
   },
   {
+    "text": "इसके बाद आपके संस्थान इसका उपयोग कर सकेंगे। प्रकाशित आइटम फिर मसौदा नहीं बन सकता।",
+    "valid": true
+  },
+  {
     "text": "इसके लिए नीचे का सुरक्षा स्विच चाहिए।",
     "valid": true
   },
@@ -35569,6 +35705,14 @@
   },
   {
     "text": "उपयोग पर रोक",
+    "valid": true
+  },
+  {
+    "text": "उपयोग बंद करें",
+    "valid": true
+  },
+  {
+    "text": "उपयोग बंद हो गया।",
     "valid": true
   },
   {
@@ -37728,6 +37872,10 @@
     "valid": true
   },
   {
+    "text": "किसी संस्थान को उपयोग करने दें",
+    "valid": true
+  },
+  {
     "text": "किसी सक्रिय टीम के लिए मैच निर्धारित करें।",
     "valid": true
   },
@@ -38221,6 +38369,10 @@
   },
   {
     "text": "कोई ऑडिट घटना मेल नहीं खाती।",
+    "valid": true
+  },
+  {
+    "text": "कोई और संस्थान इसका उपयोग शुरू नहीं कर सकेगा। जो संस्थान इसका उपयोग करते हैं, उनके पास यह रहेगा। इसे वापस नहीं किया जा सकता।",
     "valid": true
   },
   {
@@ -44908,6 +45060,10 @@
     "valid": true
   },
   {
+    "text": "प्रकाशित हो गया।",
+    "valid": true
+  },
+  {
     "text": "प्रकाशित: {date}",
     "valid": true
   },
@@ -46625,6 +46781,10 @@
   },
   {
     "text": "बदलाव",
+    "valid": true
+  },
+  {
+    "text": "बदलाव अपनाएँ",
     "valid": true
   },
   {
@@ -48816,6 +48976,10 @@
     "valid": true
   },
   {
+    "text": "यह अब मौजूद नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह अभिलेख अब उपलब्ध नहीं है।",
     "valid": true
   },
@@ -48989,6 +49153,10 @@
   },
   {
     "text": "यह ड्राइव आपके कार्यक्रम के लिए खुली नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह नहीं हो पाया। फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -52740,6 +52908,10 @@
     "valid": true
   },
   {
+    "text": "संस्थान अब इसका उपयोग कर सकता है।",
+    "valid": true
+  },
+  {
     "text": "संस्थान इसे बदल सकते हैं",
     "valid": true
   },
@@ -52769,6 +52941,10 @@
   },
   {
     "text": "संस्थान की पहचान",
+    "valid": true
+  },
+  {
+    "text": "संस्थान चुनें और बताएँ कि समूह के बदलाव करने पर क्या हो।",
     "valid": true
   },
   {
@@ -53909,6 +54085,10 @@
   },
   {
     "text": "समूह की अभी कोई साझा सेटिंग नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "समूह के बदलने पर",
     "valid": true
   },
   {
@@ -56696,6 +56876,10 @@
     "valid": true
   },
   {
+    "text": "அது வேலை செய்யவில்லை. மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "அதே பாடத்தைக் கற்பிக்கிறார்",
     "valid": true
   },
@@ -58780,6 +58964,10 @@
     "valid": true
   },
   {
+    "text": "இதற்கிடையில் இது மாற்றப்பட்டுள்ளது. சரிபார்த்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இதற்குச் செலுத்தும் விலைப்பட்டியலைத் தேர்வுசெய்க",
     "valid": true
   },
@@ -58797,6 +58985,10 @@
   },
   {
     "text": "இது இடமாற்றம் செய்யப்படுகிறது அல்லது NexusCampus-ஐ விட்டு வெளியேறுகிறது. நீங்கள் தொடர்ந்து உள்நுழைந்து அனைத்தையும் படிக்கலாம், ஆனால் மாற்றங்கள் சேமிக்கப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "இது இப்போது இல்லை.",
     "valid": true
   },
   {
@@ -58877,6 +59069,10 @@
   },
   {
     "text": "இதை யார் பார்க்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "இதைச் செய்ய உங்களுக்கு அனுமதி இல்லை.",
     "valid": true
   },
   {
@@ -61524,6 +61720,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் பதில் எந்த எண்ணையும் அமைப்பையும் மாற்றாது.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பதில் சேமிக்கப்பட்டது.",
     "valid": true
   },
@@ -63501,6 +63701,10 @@
   },
   {
     "text": "ஒரு நிறுவனத்தையும் ஒரு பங்கையும் தேர்ந்தெடுக்கவும். இந்த முன்மாதிரி கற்பனையான டெமோ தரவைப் பயன்படுத்துகிறது; கடவுச்சொல் தேவையில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு நிறுவனம் பயன்படுத்த அனுமதி",
     "valid": true
   },
   {
@@ -66016,6 +66220,10 @@
     "valid": true
   },
   {
+    "text": "குழு இதை மாற்றும்போது",
+    "valid": true
+  },
+  {
     "text": "குழு உறுப்பினரைச் சேர்",
     "valid": true
   },
@@ -68513,6 +68721,10 @@
   },
   {
     "text": "சொந்த அறிவிப்பு விருப்பங்களை அமை",
+    "valid": true
+  },
+  {
+    "text": "சொந்த நகலை வைத்திரு",
     "valid": true
   },
   {
@@ -71880,6 +72092,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனத்தையும், குழு இதை மாற்றும்போது என்ன நடக்க வேண்டும் என்பதையும் தேர்ந்தெடுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனப் படிநிலை",
     "valid": true
   },
@@ -71897,6 +72113,10 @@
   },
   {
     "text": "நிறுவனம்",
+    "valid": true
+  },
+  {
+    "text": "நிறுவனம் இப்போது இதைப் பயன்படுத்தலாம்.",
     "valid": true
   },
   {
@@ -72180,6 +72400,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். இணையத்துடன் இணைந்து மீண்டும் முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். செயல்கள் இந்தச் சாதனத்தில் வரிசையில் சேமிக்கப்பட்டு மீண்டும் இணையும்போது ஒத்திசைக்கப்படும்.",
     "valid": true
   },
@@ -72245,6 +72469,10 @@
   },
   {
     "text": "நீங்கள் இன்னும் அறிக்கை எதையும் இயக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் உள்ளிட்டதைச் சரிபாருங்கள்.",
     "valid": true
   },
   {
@@ -74176,6 +74404,10 @@
     "valid": true
   },
   {
+    "text": "பயன்பாடு நிறுத்தப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பயன்பாட்டிலிருந்து நீக்கியது {time}",
     "valid": true
   },
@@ -74185,6 +74417,10 @@
   },
   {
     "text": "பயன்பாட்டில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "பயன்பாட்டை நிறுத்து",
     "valid": true
   },
   {
@@ -75241,6 +75477,10 @@
   },
   {
     "text": "பிறகு",
+    "valid": true
+  },
+  {
+    "text": "பிறகு உங்கள் நிறுவனங்கள் இதைப் பயன்படுத்தலாம். வெளியிட்டது மீண்டும் வரைவாக மாறாது.",
     "valid": true
   },
   {
@@ -76869,6 +77109,10 @@
   },
   {
     "text": "மாற்றங்களைச் சேமிக்க முடியவில்லை. குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "மாற்றங்களைப் பின்பற்று",
     "valid": true
   },
   {
@@ -81128,6 +81372,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிடப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "வெளியிடப்பட்டது: {date}",
     "valid": true
   },
@@ -81225,6 +81473,10 @@
   },
   {
     "text": "வேன்",
+    "valid": true
+  },
+  {
+    "text": "வேறு எந்த நிறுவனமும் இதைப் பயன்படுத்தத் தொடங்க முடியாது. ஏற்கனவே பயன்படுத்தும் நிறுவனங்களிடம் இது இருக்கும். இதை மாற்றியமைக்க முடியாது.",
     "valid": true
   },
   {

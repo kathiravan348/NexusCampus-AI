@@ -3,6 +3,7 @@ import { formatDate, formatMoney, formatNumber, useText } from "@nexus/i18n";
 import { useComparisonSuggestions, useGroupKpis } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ComparisonDecision } from "./ComparisonDecision";
 import { card, MoreRows, useFormatLocale, useGroupNames, usePercent } from "./shared";
 
 const CODE_KEY = {
@@ -17,7 +18,7 @@ const CODE_KEY = {
 } as const satisfies Readonly<Record<GroupKpiCode, string>>;
 
 /** Totals only, never a person (D216 rule 1). A cell built from fewer than five people arrives without a value. */
-export function FiguresTab() {
+export function FiguresTab({ canDecide }: { readonly canDecide: boolean }) {
   const t = useText();
   const figures = useGroupKpis();
   const rows = figures.data?.items;
@@ -43,7 +44,7 @@ export function FiguresTab() {
           </>
         )}
       </section>
-      <Comparisons />
+      <Comparisons canDecide={canDecide} />
     </div>
   );
 }
@@ -106,7 +107,7 @@ function FigureCard({
   );
 }
 
-function Comparisons() {
+function Comparisons({ canDecide }: { readonly canDecide: boolean }) {
   const t = useText();
   const { locale } = useFormatLocale();
   const names = useGroupNames();
@@ -145,6 +146,7 @@ function Comparisons() {
                   <li key={reason}>{reason}</li>
                 ))}
               </ul>
+              {canDecide && <ComparisonDecision row={row} />}
             </li>
           ))}
         </ul>

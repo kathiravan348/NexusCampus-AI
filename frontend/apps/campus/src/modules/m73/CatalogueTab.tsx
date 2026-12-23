@@ -9,6 +9,7 @@ import { useCatalogueAdoptions, useGroupCatalogueItems } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { CatalogueActions } from "./CatalogueActions";
 import { card, ITEM_STATUS, MoreRows, useFormatLocale, useGroupNames } from "./shared";
 
 const KIND_KEY = {
@@ -22,7 +23,7 @@ const KIND_KEY = {
 } as const satisfies Readonly<Record<SharedCatalogueKind, string>>;
 
 /** Items the group shares and which institutions use them. Drafts arrive only for catalogue managers. */
-export function CatalogueTab() {
+export function CatalogueTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
   const [kind, setKind] = useState<SharedCatalogueKind | "">("");
   const items = useGroupCatalogueItems(kind === "" ? {} : { kind });
@@ -58,6 +59,7 @@ export function CatalogueTab() {
               <ItemCard
                 key={item.id}
                 item={item}
+                canManage={canManage}
                 adoptions={adoptions.data.items.filter((row) => row.itemId === item.id)}
               />
             ))}
@@ -72,9 +74,11 @@ export function CatalogueTab() {
 
 function ItemCard({
   item,
+  canManage,
   adoptions,
 }: {
   readonly item: SharedCatalogueItem;
+  readonly canManage: boolean;
   readonly adoptions: readonly CatalogueAdoption[];
 }) {
   const t = useText();
@@ -108,6 +112,7 @@ function ItemCard({
           ))}
         </ul>
       )}
+      {canManage && <CatalogueActions item={item} adoptions={adoptions} />}
     </li>
   );
 }
