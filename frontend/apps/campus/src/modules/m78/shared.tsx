@@ -1,5 +1,12 @@
+import type { Website } from "@nexus/contracts";
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useRuntime } from "../../app/TenantRuntime";
+
+export const KIND_KEY = {
+  standard: "m78.pageKind.standard",
+  admissions_landing: "m78.pageKind.admissions",
+  news: "m78.pageKind.news",
+} as const satisfies Readonly<Record<Website.Page["kind"], string>>;
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-4";
 

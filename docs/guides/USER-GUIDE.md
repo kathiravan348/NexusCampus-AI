@@ -1006,7 +1006,13 @@ Open **Website** to see your institution's public website and its pages.
 
 **With the right to manage the website**, **Change address** sets the site's own name, such as `www.example.org`. It works after Nexus has checked that the name is yours.
 
-The text of a page cannot be edited here yet. This screen needs an internet connection.
+**To write a page**
+
+1. Choose **New page** on the site, or open a page and choose **Edit**.
+2. Give it a title and add headings, texts, links and contacts. **Move up**, **Move down** and **Remove** change the order. An admissions page gets your enquiry form by itself.
+3. Write the title and description for search results, then choose **Save draft**.
+
+A page that is online stays as it is until the draft is published. **Throw away draft** deletes only the draft. If someone else changed the page while you were writing, saving is refused and your text stays open, so you can copy it. Pictures cannot be added here yet. This screen needs an internet connection.
 
 ## Mobile apps
 

@@ -4,9 +4,11 @@ import { useWebsitePages, useWebsites } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { Blocks, SearchText } from "./Blocks";
+import { NewPage } from "./NewPage";
 import { PageActions } from "./PageActions";
+import { EditPage } from "./PageEditor";
 import { SiteActions } from "./SiteActions";
-import { card, MoreRows, useFormats, useLanguageName } from "./shared";
+import { card, KIND_KEY, MoreRows, useFormats, useLanguageName } from "./shared";
 
 const SITE = {
   draft: { key: "m78.siteStatus.draft", tone: "neutral" },
@@ -19,12 +21,6 @@ const PAGE = {
   published: { key: "m78.pageStatus.published", tone: "success" },
   archived: { key: "m78.pageStatus.archived", tone: "neutral" },
 } as const satisfies Readonly<Record<Website.Page["status"], object>>;
-
-const KIND_KEY = {
-  standard: "m78.pageKind.standard",
-  admissions_landing: "m78.pageKind.admissions",
-  news: "m78.pageKind.news",
-} as const satisfies Readonly<Record<Website.Page["kind"], string>>;
 
 /** Each website with its pages. The API leaves out what this person may not see yet (D243). */
 export function SitesTab() {
@@ -86,13 +82,24 @@ function SiteCard({
       )}
       <SiteActions site={site} pages={pages} />
       <h4 className="font-semibold">{t("m78.site.pages")}</h4>
+      <NewPage site={site} />
       {pages.length === 0 ? (
         <p>{t("m78.site.noPages")}</p>
       ) : (
         <ul aria-label={t("m78.site.pagesOf", { name: site.name })} className="space-y-2">
           {pages.map((page) => (
             <li key={page.id}>
-              <PageRow page={page} language={languageName(page.locale)} />
+              <PageRow
+                page={page}
+                language={languageName(page.locale)}
+                hasDraft={pages.some(
+                  (other) =>
+                    other.id !== page.id &&
+                    other.status === "draft" &&
+                    other.locale === page.locale &&
+                    other.path === page.path,
+                )}
+              />
             </li>
           ))}
         </ul>
@@ -101,7 +108,15 @@ function SiteCard({
   );
 }
 
-function PageRow({ page, language }: { readonly page: Website.Page; readonly language: string }) {
+function PageRow({
+  page,
+  language,
+  hasDraft,
+}: {
+  readonly page: Website.Page;
+  readonly language: string;
+  readonly hasDraft: boolean;
+}) {
   const t = useText();
   const { time, number } = useFormats();
   return (
@@ -127,6 +142,7 @@ function PageRow({ page, language }: { readonly page: Website.Page; readonly lan
         </p>
         <Blocks blocks={page.blocks} locale={page.locale} />
         <SearchText seo={page.seo} locale={page.locale} />
+        <EditPage page={page} hasDraft={hasDraft} />
         <PageActions page={page} />
       </div>
     </details>

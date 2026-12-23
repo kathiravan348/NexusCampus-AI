@@ -70,6 +70,7 @@ export function ConfirmButton({
   onOpen,
   ready = true,
   danger = false,
+  keepOnFailure = false,
   children,
 }: {
   readonly action: OnlineAction;
@@ -84,6 +85,8 @@ export function ConfirmButton({
   /** False while the fields hold something that cannot be saved. */
   readonly ready?: boolean;
   readonly danger?: boolean;
+  /** Keeps the dialog, and what was typed into it, when saving did not work. */
+  readonly keepOnFailure?: boolean;
   readonly children?: ReactNode;
 }) {
   const t = useText();
@@ -125,7 +128,7 @@ export function ConfirmButton({
           variant={danger ? "danger" : "primary"}
           className="min-h-11"
           disabled={action.disabled || !ready}
-          onClick={() => void onConfirm().then(() => setOpen(false))}
+          onClick={() => void onConfirm().then((ok) => setOpen(keepOnFailure && !ok))}
         >
           {action.busy ? t("common.action.saving") : confirmLabel}
         </Button>

@@ -2324,6 +2324,10 @@
     "valid": true
   },
   {
+    "text": "Add to the page",
+    "valid": true
+  },
+  {
     "text": "Add training session",
     "valid": true
   },
@@ -7756,6 +7760,10 @@
     "valid": true
   },
   {
+    "text": "Description in search results",
+    "valid": true
+  },
+  {
     "text": "Dessert",
     "valid": true
   },
@@ -8637,6 +8645,10 @@
   },
   {
     "text": "Edit {title}",
+    "valid": true
+  },
+  {
+    "text": "Edit “{title}”",
     "valid": true
   },
   {
@@ -11200,6 +11212,10 @@
     "valid": true
   },
   {
+    "text": "Goes to (https://… or /path)",
+    "valid": true
+  },
+  {
     "text": "Goods receipts",
     "valid": true
   },
@@ -11488,6 +11504,14 @@
     "valid": true
   },
   {
+    "text": "Heading",
+    "valid": true
+  },
+  {
+    "text": "Heading text",
+    "valid": true
+  },
+  {
     "text": "Health & safety",
     "valid": true
   },
@@ -11657,6 +11681,10 @@
   },
   {
     "text": "Hide stops",
+    "valid": true
+  },
+  {
+    "text": "Hide this page from search engines",
     "valid": true
   },
   {
@@ -12532,6 +12560,10 @@
     "valid": true
   },
   {
+    "text": "It is saved as a draft. Its kind, language and path cannot be changed later.",
+    "valid": true
+  },
+  {
     "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
     "valid": true
   },
@@ -12780,6 +12812,10 @@
     "valid": true
   },
   {
+    "text": "Kind of page",
+    "valid": true
+  },
+  {
     "text": "Kind of service",
     "valid": true
   },
@@ -12857,6 +12893,10 @@
   },
   {
     "text": "Languages: {languages}",
+    "valid": true
+  },
+  {
+    "text": "Large",
     "valid": true
   },
   {
@@ -15013,6 +15053,10 @@
   },
   {
     "text": "New order",
+    "valid": true
+  },
+  {
+    "text": "New page",
     "valid": true
   },
   {
@@ -18632,6 +18676,10 @@
     "valid": true
   },
   {
+    "text": "Phone with country code (+91…)",
+    "valid": true
+  },
+  {
     "text": "Phone: ",
     "valid": true
   },
@@ -18685,6 +18733,10 @@
   },
   {
     "text": "Pickup not allowed",
+    "valid": true
+  },
+  {
+    "text": "Picture",
     "valid": true
   },
   {
@@ -18965,6 +19017,10 @@
   },
   {
     "text": "Post reply",
+    "valid": true
+  },
+  {
+    "text": "Postal address",
     "valid": true
   },
   {
@@ -22152,6 +22208,10 @@
     "valid": true
   },
   {
+    "text": "Saved as a draft.",
+    "valid": true
+  },
+  {
     "text": "Saved on this device — sends when back online",
     "valid": true
   },
@@ -23340,6 +23400,10 @@
     "valid": true
   },
   {
+    "text": "Size",
+    "valid": true
+  },
+  {
     "text": "Size in bytes: {bytes, number}",
     "valid": true
   },
@@ -23377,6 +23441,10 @@
   },
   {
     "text": "Slow",
+    "valid": true
+  },
+  {
+    "text": "Small",
     "valid": true
   },
   {
@@ -24752,6 +24820,10 @@
     "valid": true
   },
   {
+    "text": "Text of this part",
+    "valid": true
+  },
+  {
     "text": "Text override removed.",
     "valid": true
   },
@@ -24905,6 +24977,10 @@
   },
   {
     "text": "The enquiry form could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "The enquiry form of your institution. It stays on this page.",
     "valid": true
   },
   {
@@ -25193,6 +25269,10 @@
   },
   {
     "text": "There is a problem we have no text for yet.",
+    "valid": true
+  },
+  {
+    "text": "There is already a draft of this page. Edit that one.",
     "valid": true
   },
   {
@@ -25756,6 +25836,14 @@
     "valid": true
   },
   {
+    "text": "Throw away draft",
+    "valid": true
+  },
+  {
+    "text": "Throw away the draft “{title}”?",
+    "valid": true
+  },
+  {
     "text": "Thursday",
     "valid": true
   },
@@ -25837,6 +25925,10 @@
   },
   {
     "text": "Title",
+    "valid": true
+  },
+  {
+    "text": "Title in search results",
     "valid": true
   },
   {
@@ -27772,6 +27864,10 @@
     "valid": true
   },
   {
+    "text": "What the picture shows",
+    "valid": true
+  },
+  {
     "text": "What the report shows",
     "valid": true
   },
@@ -27781,6 +27877,10 @@
   },
   {
     "text": "What was done",
+    "valid": true
+  },
+  {
+    "text": "What was written in it is lost. A page that is online stays.",
     "valid": true
   },
   {
@@ -27981,6 +28081,10 @@
   },
   {
     "text": "Withdrawn",
+    "valid": true
+  },
+  {
+    "text": "Words of the link",
     "valid": true
   },
   {
@@ -28368,6 +28472,10 @@
     "valid": true
   },
   {
+    "text": "Your changes go into a draft. Visitors see them only after the draft is published.",
+    "valid": true
+  },
+  {
     "text": "Your children's credentials",
     "valid": true
   },
@@ -28393,6 +28501,10 @@
   },
   {
     "text": "Your enquiry could not be sent. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Your enquiry form is added to this page by itself.",
     "valid": true
   },
   {
@@ -31281,6 +31393,10 @@
   },
   {
     "text": "{number}. {title}",
+    "valid": true
+  },
+  {
+    "text": "{number}. {type}",
     "valid": true
   },
   {
@@ -34364,6 +34480,10 @@
     "valid": true
   },
   {
+    "text": "आकार",
+    "valid": true
+  },
+  {
     "text": "आकार (बाइट): {bytes, number}",
     "valid": true
   },
@@ -34384,7 +34504,7 @@
     "valid": true
   },
   {
-    "text": "आगंतुक इसका कोई पेज नहीं खोल सकेंगे। पेज सुरक्षित रहेंगे।",
+    "text": "आगंतुक इसका कोई पृष्ठ नहीं खोल सकेंगे। पृष्ठ सुरक्षित रहेंगे।",
     "valid": true
   },
   {
@@ -34464,7 +34584,7 @@
     "valid": true
   },
   {
-    "text": "आगंतुकों को यह नहीं दिखेगा। यह यहाँ संग्रहित रहेगा। आरंभ पेज केवल तब हट सकता है जब साइट ऑफ़लाइन हो।",
+    "text": "आगंतुकों को यह नहीं दिखेगा। यह यहाँ संग्रहित रहेगा। आरंभ पृष्ठ केवल तब हट सकता है जब साइट ऑफ़लाइन हो।",
     "valid": true
   },
   {
@@ -34752,6 +34872,10 @@
     "valid": true
   },
   {
+    "text": "आपका पूछताछ फ़ॉर्म इस पृष्ठ में अपने आप जुड़ जाएगा।",
+    "valid": true
+  },
+  {
     "text": "आपका पोर्टल लोड नहीं हो सका।",
     "valid": true
   },
@@ -34912,6 +35036,10 @@
     "valid": true
   },
   {
+    "text": "आपके बदलाव मसौदे में जाएँगे। आगंतुक उन्हें मसौदा प्रकाशित होने के बाद ही देखेंगे।",
+    "valid": true
+  },
+  {
     "text": "आपके मूल क्षेत्र के बाहर",
     "valid": true
   },
@@ -34949,6 +35077,10 @@
   },
   {
     "text": "आपके व्यवस्थापक इसे AI सेटिंग में चालू कर सकते हैं। बाकी सब सामान्य रूप से काम करता है।",
+    "valid": true
+  },
+  {
+    "text": "आपके संस्थान का पूछताछ फ़ॉर्म। यह इस पृष्ठ पर बना रहता है।",
     "valid": true
   },
   {
@@ -35948,6 +36080,14 @@
     "valid": true
   },
   {
+    "text": "इस पृष्ठ का मसौदा पहले से है। उसी को संपादित करें।",
+    "valid": true
+  },
+  {
+    "text": "इस पृष्ठ को खोज इंजनों से छिपाएँ",
+    "valid": true
+  },
+  {
     "text": "इस पोर्टफ़ोलियो में एक ZIP के लिए बहुत अधिक फ़ाइलें हैं।",
     "valid": true
   },
@@ -36041,6 +36181,10 @@
   },
   {
     "text": "इस भंडार के लिए कोई स्टॉक स्तर नहीं मिला।",
+    "valid": true
+  },
+  {
+    "text": "इस भाग का पाठ",
     "valid": true
   },
   {
@@ -36400,7 +36544,7 @@
     "valid": true
   },
   {
-    "text": "इसके बाद इंटरनेट पर हर कोई इसके प्रकाशित पेज देख सकेगा।",
+    "text": "इसके बाद इंटरनेट पर हर कोई इसके प्रकाशित पृष्ठ देख सकेगा।",
     "valid": true
   },
   {
@@ -36413,6 +36557,10 @@
   },
   {
     "text": "इसके सिंक तुरंत रुक जाएँगे। जो पहले आ चुका है, वह रहेगा। फिर जोड़ने के लिए नया साइन-इन चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "इसमें लिखा हुआ सब मिट जाएगा। जो पृष्ठ ऑनलाइन है, वह रहेगा।",
     "valid": true
   },
   {
@@ -37592,7 +37740,7 @@
     "valid": true
   },
   {
-    "text": "ऑनलाइन होने के लिए साइट की मुख्य भाषा में प्रकाशित आरंभ पेज (/) चाहिए।",
+    "text": "ऑनलाइन होने के लिए साइट की मुख्य भाषा में प्रकाशित आरंभ पृष्ठ (/) चाहिए।",
     "valid": true
   },
   {
@@ -38365,6 +38513,10 @@
   },
   {
     "text": "कहाँ रखी है",
+    "valid": true
+  },
+  {
+    "text": "कहाँ ले जाता है (https://… या /path)",
     "valid": true
   },
   {
@@ -39648,7 +39800,7 @@
     "valid": true
   },
   {
-    "text": "कोई पेज नहीं बदलेगा। इसे बाद में स्वीकार नहीं किया जा सकेगा।",
+    "text": "कोई पृष्ठ नहीं बदलेगा। इसे बाद में स्वीकार नहीं किया जा सकेगा।",
     "valid": true
   },
   {
@@ -40708,6 +40860,14 @@
     "valid": true
   },
   {
+    "text": "खोज परिणामों में विवरण",
+    "valid": true
+  },
+  {
+    "text": "खोज परिणामों में शीर्षक",
+    "valid": true
+  },
+  {
     "text": "खोज परिणामों में:",
     "valid": true
   },
@@ -41292,6 +41452,10 @@
     "valid": true
   },
   {
+    "text": "चित्र में क्या है",
+    "valid": true
+  },
+  {
     "text": "चित्र: {shots}। बदला गया {time}।",
     "valid": true
   },
@@ -41669,6 +41833,10 @@
   },
   {
     "text": "छेड़छाड़-प्रकट ऑडिट लॉग, सहमति रिकॉर्ड, डेटा अनुरोध और लागू गोपनीयता नियम देखें।",
+    "valid": true
+  },
+  {
+    "text": "छोटा",
     "valid": true
   },
   {
@@ -42453,6 +42621,10 @@
   },
   {
     "text": "डाउनलोड किया गया: {date}",
+    "valid": true
+  },
+  {
+    "text": "डाक पता",
     "valid": true
   },
   {
@@ -43564,6 +43736,10 @@
     "valid": true
   },
   {
+    "text": "देश कोड के साथ फ़ोन (+91…)",
+    "valid": true
+  },
+  {
     "text": "देश कोड के साथ मान्य फ़ोन नंबर दर्ज करें।",
     "valid": true
   },
@@ -43756,7 +43932,7 @@
     "valid": true
   },
   {
-    "text": "नए पेज का पथ",
+    "text": "नए पृष्ठ का पथ",
     "valid": true
   },
   {
@@ -46144,6 +46320,10 @@
     "valid": true
   },
   {
+    "text": "पृष्ठ का प्रकार",
+    "valid": true
+  },
+  {
     "text": "पृष्ठ क्रमांकन",
     "valid": true
   },
@@ -46157,6 +46337,10 @@
   },
   {
     "text": "पृष्ठ नहीं मिला",
+    "valid": true
+  },
+  {
+    "text": "पृष्ठ में जोड़ें",
     "valid": true
   },
   {
@@ -48028,6 +48212,10 @@
     "valid": true
   },
   {
+    "text": "बड़ा",
+    "valid": true
+  },
+  {
     "text": "बड़ा प्रभाव",
     "valid": true
   },
@@ -49228,6 +49416,18 @@
     "valid": true
   },
   {
+    "text": "मसौदा हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "मसौदा “{title}” हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "मसौदे के रूप में सहेजा गया।",
+    "valid": true
+  },
+  {
     "text": "मसौदे पर लौटाएँ",
     "valid": true
   },
@@ -50248,7 +50448,7 @@
     "valid": true
   },
   {
-    "text": "यदि इसी पथ पर अभी कोई पेज दिखता है, तो यह उसकी जगह ले लेगा।",
+    "text": "यदि इसी पथ पर अभी कोई पृष्ठ दिखता है, तो यह उसकी जगह ले लेगा।",
     "valid": true
   },
   {
@@ -50356,7 +50556,7 @@
     "valid": true
   },
   {
-    "text": "यह एक मसौदा पेज में जाएगा। जब तक कोई उसे प्रकाशित नहीं करता, कुछ भी ऑनलाइन नहीं होगा।",
+    "text": "यह एक मसौदा पृष्ठ में जाएगा। जब तक कोई उसे प्रकाशित नहीं करता, कुछ भी ऑनलाइन नहीं होगा।",
     "valid": true
   },
   {
@@ -50689,6 +50889,10 @@
   },
   {
     "text": "यह मसौदा खारिज करें?",
+    "valid": true
+  },
+  {
+    "text": "यह मसौदे के रूप में सहेजा जाएगा। इसका प्रकार, भाषा और पथ बाद में नहीं बदले जा सकते।",
     "valid": true
   },
   {
@@ -51921,6 +52125,10 @@
   },
   {
     "text": "लिंक की समय सीमा समाप्त हो गई — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
+    "text": "लिंक के शब्द",
     "valid": true
   },
   {
@@ -53637,6 +53845,10 @@
   },
   {
     "text": "शीर्षक उपलब्ध नहीं",
+    "valid": true
+  },
+  {
+    "text": "शीर्षक का पाठ",
     "valid": true
   },
   {
@@ -58040,6 +58252,10 @@
     "valid": true
   },
   {
+    "text": "அஞ்சல் முகவரி",
+    "valid": true
+  },
+  {
     "text": "அடர்த்தி",
     "valid": true
   },
@@ -60548,6 +60764,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பின் சொற்கள்",
+    "valid": true
+  },
+  {
     "text": "இணைப்பில்லாதபோது ஏற்கெனவே ஏற்றிய தகவல்களைப் பார்க்கலாம்.",
     "valid": true
   },
@@ -60724,6 +60944,10 @@
     "valid": true
   },
   {
+    "text": "இதில் எழுதியவை இழக்கப்படும். ஆன்லைனில் உள்ள பக்கம் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "இது ஆண்டு மாற்றத்துக்கு முந்தைய அனைத்து சேர்க்கைகளையும் கற்பவர் நிலைகளையும் மீட்டெடுக்கும்.",
     "valid": true
   },
@@ -60781,6 +61005,10 @@
   },
   {
     "text": "இது பாதுகாப்புப் பதிவு. வளாகச் சேவையகம் இதை ஒருபோதும் மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இது வரைவாகச் சேமிக்கப்படும். இதன் வகை, மொழி, பாதை ஆகியவற்றைப் பின்னர் மாற்ற முடியாது.",
     "valid": true
   },
   {
@@ -62132,11 +62360,23 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பகுதியின் உரை",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பகுதியைப் பாடத்திலிருந்து அகற்ற வேண்டுமா?",
     "valid": true
   },
   {
+    "text": "இந்தப் பக்கத்துக்கு ஏற்கெனவே ஒரு வரைவு உள்ளது. அதைத் திருத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பக்கத்தைச் சரிபார்",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பக்கத்தைத் தேடுபொறிகளிலிருந்து மறை",
     "valid": true
   },
   {
@@ -63612,6 +63852,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனத்தின் விசாரணைப் படிவம். இது இந்தப் பக்கத்தில் இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனத்திற்காக இந்த அறிக்கைக்கு ஒப்புதல் அளிக்கவா?",
     "valid": true
   },
@@ -63756,6 +64000,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் மாற்றங்கள் வரைவில் சேரும். வரைவு வெளியிடப்பட்ட பிறகே பார்வையாளர்களுக்குத் தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -63801,6 +64049,10 @@
   },
   {
     "text": "உங்கள் விசாரணைக்கு நன்றி",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் விசாரணைப் படிவம் இந்தப் பக்கத்தில் தானாகச் சேர்க்கப்படும்.",
     "valid": true
   },
   {
@@ -64661,6 +64913,10 @@
   },
   {
     "text": "எங்கே",
+    "valid": true
+  },
+  {
+    "text": "எங்கே செல்லும் (https://… அல்லது /path)",
     "valid": true
   },
   {
@@ -71420,6 +71676,10 @@
     "valid": true
   },
   {
+    "text": "தலைப்பின் சொற்கள்",
+    "valid": true
+  },
+  {
     "text": "தலைப்பு",
     "valid": true
   },
@@ -72341,6 +72601,14 @@
   },
   {
     "text": "தேடல்",
+    "valid": true
+  },
+  {
+    "text": "தேடல் முடிவுகளில் தலைப்பு",
+    "valid": true
+  },
+  {
+    "text": "தேடல் முடிவுகளில் விளக்கம்",
     "valid": true
   },
   {
@@ -73489,6 +73757,10 @@
   },
   {
     "text": "நாட்டுக் குறியீட்டுடன் சரியான தொலைபேசி எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நாட்டுக் குறியீட்டுடன் தொலைபேசி (+91…)",
     "valid": true
   },
   {
@@ -75104,6 +75376,14 @@
     "valid": true
   },
   {
+    "text": "பக்கத்தின் வகை",
+    "valid": true
+  },
+  {
+    "text": "பக்கத்தில் சேர்",
+    "valid": true
+  },
+  {
     "text": "பக்கம்",
     "valid": true
   },
@@ -75237,6 +75517,10 @@
   },
   {
     "text": "படம் அமைக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "படம் காட்டுவது",
     "valid": true
   },
   {
@@ -78093,6 +78377,10 @@
   },
   {
     "text": "பெரிய பாதிப்பு",
+    "valid": true
+  },
+  {
+    "text": "பெரியது",
     "valid": true
   },
   {
@@ -81736,6 +82024,10 @@
     "valid": true
   },
   {
+    "text": "வரைவாகச் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "வரைவு",
     "valid": true
   },
@@ -81801,6 +82093,10 @@
   },
   {
     "text": "வரைவை உருவாக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வரைவை நீக்கு",
     "valid": true
   },
   {
@@ -84008,11 +84304,23 @@
     "valid": true
   },
   {
+    "text": "“{title}” संपादित करें",
+    "valid": true
+  },
+  {
     "text": "“{title}” பக்கத்தை இணையதளத்திலிருந்து அகற்றவா?",
     "valid": true
   },
   {
     "text": "“{title}” பக்கத்தை வெளியிடவா?",
+    "valid": true
+  },
+  {
+    "text": "“{title}” பக்கத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "“{title}” வரைவை நீக்கவா?",
     "valid": true
   },
   {
