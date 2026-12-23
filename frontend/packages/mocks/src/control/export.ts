@@ -44,9 +44,15 @@ import {
   TICKET_REPLIES,
   USAGE_RECORDS,
 } from "./fixtures";
+import {
+  TRUST_CERTIFICATIONS,
+  TRUST_INCIDENTS,
+  TRUST_STATUS,
+  TRUST_SUBPROCESSORS,
+} from "../fixtures/trust-centre";
 
 /** Bump when the exported shape changes; the control backend seed checks it (NEX-096). */
-export const CONTROL_FIXTURES_VERSION = 12;
+export const CONTROL_FIXTURES_VERSION = 13;
 
 /**
  * Staff, role permissions (NEX-096) and the account data P01 reads (NEX-101) for the control backend seed:
@@ -94,6 +100,10 @@ export function controlFixturesJson(): string {
       certifications: CERTIFICATIONS,
       incidents: SECURITY_INCIDENTS,
       dpas: DPA_RECORDS,
+      publicStatus: TRUST_STATUS,
+      publicIncidents: TRUST_INCIDENTS,
+      publicCertificates: TRUST_CERTIFICATIONS,
+      publicSubProcessors: TRUST_SUBPROCESSORS,
       provisioningJobs: PROVISIONING_JOBS,
       offboardingJobs: OFFBOARDING_JOBS,
       shredCertificates: SHRED_CERTIFICATES,

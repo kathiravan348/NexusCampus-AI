@@ -16,7 +16,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from nexus.control.staff import Permission, StaffRole, StaffUser, role_permissions, staff_users
 
 FIXTURES = Path(__file__).with_name("control_fixtures.json")
-FIXTURES_VERSION = 12
+FIXTURES_VERSION = 13
 
 
 class ControlFixtures(BaseModel):
@@ -69,6 +69,11 @@ class ControlFixtures(BaseModel):
     certifications: list[dict[str, Any]] = []
     incidents: list[dict[str, Any]] = []
     dpas: list[dict[str, Any]] = []
+    #: Public trust centre (NEX-689).
+    public_status: dict[str, Any] = {}
+    public_incidents: list[dict[str, Any]] = []
+    public_certificates: list[dict[str, Any]] = []
+    public_sub_processors: list[dict[str, Any]] = []
     #: P04, P18 (NEX-121).
     provisioning_jobs: list[dict[str, Any]] = []
     offboarding_jobs: list[dict[str, Any]] = []
@@ -143,6 +148,10 @@ def seed(conn: Connection, data: ControlFixtures | None = None) -> int:
     from nexus.control.trust import seed_rows as seed_trust
 
     seed_trust(conn, fixtures.model_dump(include={"sub_processors", "certifications", "incidents", "dpas"}))
+    from nexus.control.public_trust import seed_rows as seed_public_trust
+
+    public_keys = {"public_status", "public_incidents", "public_certificates", "public_sub_processors"}
+    seed_public_trust(conn, fixtures.model_dump(include=public_keys))
     from nexus.control.provisioning import seed_rows as seed_provisioning
 
     prov_keys = {"provisioning_jobs", "offboarding_jobs", "shred_certificates", "portability_jobs"}

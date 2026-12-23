@@ -98,6 +98,12 @@ Control's public keys in `NEXUS_INSTALL_DIR/command-keys.json`, and configure `N
 `NEXUS_CONTROL_AGENT_TOKEN`. Every command is verified offline with the pinned keys, matched to this deployment id,
 recorded so it can never run twice, and restricted to the agent's allow-list. Air-gapped installs never pull commands.
 
+**Trust centre.** A paired install copies our public trust centre (service state, incidents, certificates and
+sub-processors) once a minute. The request carries no token and says nothing about your install; the switches above stop
+it too. For the data residency report, state in `NEXUS_RESIDENCY_STORES` (`.env`) where your stores are and restart: name
+only stores that are encrypted at rest, with `kind` (`database`, `object_storage`, `backup`, `search`, `cache`, `logs`),
+`region` (`in`, `eu`, `us`, `me`, `apac`) and `country`. Without it there is no report — it is never guessed.
+
 ### Offline updates (no internet on the server)
 
 Every release comes with a signed manifest, and for servers without internet an offline bundle

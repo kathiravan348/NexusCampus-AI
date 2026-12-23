@@ -196,6 +196,12 @@ PUBLIC = {
     "/api/v1/public/enquiry-forms/{form_id}",
     "/api/v1/public/enquiry-forms/{form_id}/enquiries",
     "/api/v1/credential-verifications/{code:path}",
+    # Public trust centre (D240, NEX-689): platform content only, no tenant data.
+    "/api/v1/trust/status",
+    "/api/v1/trust/incidents",
+    "/api/v1/trust/certifications",
+    "/api/v1/trust/certifications/{row_id}/report",
+    "/api/v1/trust/sub-processors",
 }
 
 

@@ -121,6 +121,13 @@ see rows of the accounts their partner manages (others → `404`).
 | GET | `/account-health`, `/account-health/:accountId` | `ctl.analytics.read` | filter `churnRisk`; AI-estimated score + message-key reasons; partners see only their accounts' health |
 | GET | `/sub-processors`, `/certifications` | `ctl.trust.read` | list only (`control_app` SELECT only); not shown to partner users (NEX-126) |
 | GET | `/incidents`, `/incidents/:id` | `ctl.trust.read` | filters `status`, `severity`; newest detected first; not shown to partner users |
+| GET | `/public-trust/status`, `/public-trust/incidents`, `/public-trust/certificates` | `ctl.trust.read` | the public trust centre as staff see it; not shown to partner users (D269, NEX-689) |
+| PATCH | `/public-trust/components/:code` | `ctl.trust.manage` | body `{ status }` → `ServiceStatus`; the overall state follows the worst part |
+| POST | `/public-trust/incidents` | `ctl.trust.manage` | body `{ title, impact, componentCodes, message }` → `201`, state `investigating`; unknown part → `400` |
+| POST | `/public-trust/incidents/:id/updates` | `ctl.trust.manage` | body `{ status, message }` → `201`; a resolved incident is closed (`409`); published updates never change |
+| POST, PATCH | `/public-trust/certificates`, `/public-trust/certificates/:id` | `ctl.trust.manage` | dates only for `certified` / `expired`, a report only for `certified` (else `400`); `reportAccess: none` removes the report. `nexus-control-trust-report <id> <file.pdf> --access public\|nda` adds the file (PDF ≤ 10 MB) |
+| GET | `/public/trust` | public (no auth) | status, incidents (newest 200), certificates and sub-processors in one answer; what installations copy; no customer data |
+| GET | `/public/trust/reports/:fileId` | public (no auth) | PDF of a `public` report while its certificate is valid, else `404` |
 | GET | `/dpas` | `ctl.trust.read` | filter `accountId`; partners see only their accounts' DPAs |
 | GET | `/broker-requests`, `/broker-requests/:id` | `ctl.broker.read` | filters `accountId`, `status`, `ticketId`; partners see only their accounts' requests (NEX-125) |
 | POST | `/broker-requests` | `ctl.broker.request` | body `{ accountId, tenantId, ticketId?, reason, modules, mode, durationHours }`; M83 in modules → `422`, unknown account/tenant → `404`, no reachable deployment / self-hosted / air-gapped → `409`; inserts `pending` request (`acr-` + 16 hex) and queues signed `access_request.file` D60 command for the tenant's cell (24 h TTL) → `201 BrokerRequest` |

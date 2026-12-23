@@ -19,7 +19,7 @@ def rights(engine: Engine, tenant: str = TENANT) -> dict[str, set[str]]:
         rows = conn.execute(
             text(
                 "SELECT r.id, rp.permission_code FROM roles r LEFT JOIN role_permissions rp ON rp.role_id = r.id "
-                "WHERE r.tenant_id = :t"
+                "WHERE r.tenant_id = :t AND (r.system OR r.id = 'rol-custom')"  # not what another test file left
             ),
             {"t": tenant},
         ).all()
@@ -32,6 +32,12 @@ def rights(engine: Engine, tenant: str = TENANT) -> dict[str, set[str]]:
 def scalar(engine: Engine, sql: str) -> int:
     with engine.connect() as conn:
         return int(conn.execute(text(sql), {"t": TENANT}).scalar_one())
+
+
+@pytest.fixture
+async def others_current(test_db: DbUrls) -> None:
+    """Another test file may have changed the roles of a tenant."""
+    await sync_system_roles(test_db.owner_url)
 
 
 @pytest.fixture
@@ -68,7 +74,9 @@ def old_install(test_db: DbUrls) -> Iterator[Engine]:
 
 
 @pytest.mark.anyio
-async def test_an_upgrade_brings_built_in_roles_up_to_date(old_install: Engine, test_db: DbUrls) -> None:
+async def test_an_upgrade_brings_built_in_roles_up_to_date(
+    others_current: None, old_install: Engine, test_db: DbUrls
+) -> None:
     others = {t: rights(old_install, t) for t in ("ten-ls", "ten-rv")}
     assignments = scalar(old_install, "SELECT count(*) FROM role_assignments WHERE tenant_id = :t")
     events = "SELECT count(*) FROM audit_events WHERE tenant_id = :t AND action = 'm02.roles.synced'"

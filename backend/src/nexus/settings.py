@@ -8,6 +8,8 @@ from typing import Literal
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from nexus.core.public_trust import ResidencyStore
+
 Environment = Literal["dev", "test", "prod"]
 #: Data regions with a running cell (D45): IN = AWS ap-south-1, EU = AWS eu-central-1.
 CellRegion = Literal["in", "eu"]
@@ -99,6 +101,9 @@ class Settings(BaseSettings):
     import_dir: Path | None = None
     #: Log folder the diagnostic bundle reads (scrubbed); none = no log lines.
     log_dir: Path | None = None
+    #: Where the stores of this installation are, as its operator states it (M82, D289); empty = no residency report.
+    #: JSON: `[{"kind": "database", "region": "in", "country": "IN", "encryptedAtRest": true}, …]`.
+    residency_stores: list[ResidencyStore] = []
     #: Nexus Control base URL for outbound PII-free health reports (NEX-114).
     control_url: str = "https://control.nexuscampus.example"
     #: Per-deployment bearer token issued by `nexus-control-agent-token`; empty = not paired.
