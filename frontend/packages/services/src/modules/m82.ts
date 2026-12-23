@@ -10,6 +10,16 @@ const CertificationPage = pageSchema(Trust.CertificationSchema);
 const SubProcessorPage = pageSchema(Trust.SubProcessorSchema);
 const all = { pageSize: String(PAGE_SIZE_MAX) };
 
+function fetchPublicTrust(
+  path: string,
+  query: Readonly<Record<string, string>>,
+  signal: AbortSignal,
+) {
+  const url = new URL(`${API_BASE}/trust/${path}`, window.location.origin);
+  for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+  return fetch(url, { credentials: "omit", signal });
+}
+
 /** Public trust pages: no sign-in, and no cookie or identity is sent (D240). */
 function usePublicTrust<T>(
   queryKey: QueryKey,
@@ -20,17 +30,24 @@ function usePublicTrust<T>(
   return useQuery({
     queryKey,
     queryFn: async ({ signal }) => {
-      const url = new URL(`${API_BASE}/trust/${path}`, window.location.origin);
-      for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
-      const response = await fetch(url, { credentials: "omit", signal });
+      const response = await fetchPublicTrust(path, query, signal);
       if (!response.ok) throw new Error(`Trust centre request failed (${response.status})`);
       return schema.parse(await response.json());
     },
   });
 }
 
+/** `null`: this installation has not received a status from the platform yet. */
 export function useServiceStatus() {
-  return usePublicTrust(queryKeys.m82.status(), "status", Trust.ServiceStatusSchema);
+  return useQuery({
+    queryKey: queryKeys.m82.status(),
+    queryFn: async ({ signal }) => {
+      const response = await fetchPublicTrust("status", {}, signal);
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`Trust centre request failed (${response.status})`);
+      return Trust.ServiceStatusSchema.parse(await response.json());
+    },
+  });
 }
 
 export function useStatusIncidents(filters: { readonly status?: Trust.StatusIncidentState } = {}) {

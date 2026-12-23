@@ -114,4 +114,17 @@ describe("Trust centre (M82)", () => {
     renderApp("/trust", { modules: MODULES });
     expect(await screen.findByRole("button", { name: /try again|retry/i }, T)).toBeVisible();
   });
+
+  it("says so calmly when the installation has no status or location report yet", async () => {
+    const none = () => HttpResponse.json({ error: { code: "not_found" } }, { status: 404 });
+    server.use(
+      http.get("*/api/v1/trust/status", none),
+      http.get("*/api/v1/trust/residency-report", none),
+    );
+    renderApp("/trust-centre", { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    expect(await screen.findByText("No status yet", {}, T)).toBeVisible();
+    await open("Where our data is kept");
+    expect(await screen.findByText("No report yet", {}, T)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /try again|retry/i })).toBeNull();
+  });
 });
