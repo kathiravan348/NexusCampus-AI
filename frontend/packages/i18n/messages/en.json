@@ -35735,6 +35735,10 @@
     "message": "Staff",
     "description": "Report field: number of staff."
   },
+  "m74.field.feesOutstandingMinor": {
+    "message": "Amount still owed",
+    "description": "Report field: part of the invoices that is not paid yet. Only for people who manage fees."
+  },
   "m74.value.minorUnits": {
     "message": "{value} (smallest currency unit)",
     "description": "An amount in minor units whose currency is not known."

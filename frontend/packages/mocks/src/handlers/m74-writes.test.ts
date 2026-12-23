@@ -122,6 +122,7 @@ describe("running a report", () => {
         ? { ...row, columns: [...row.columns, "feesOutstandingMinor"] }
         : row,
     );
+    without("m18.fees.manage");
     expect((await run(BI_REPORT.rvFees)).status).toBe(404);
     without("m17.attendance.read");
     expect((await run(BI_REPORT.rvAttendance)).status).toBe(404);
@@ -191,6 +192,7 @@ describe("making reports", () => {
     ReportDefinitionSchema.parse(await (await post("/report-definitions", input)).json());
 
   it("takes only data open to the viewer, and sets owner and sharing itself", async () => {
+    without("m18.fees.manage");
     for (const change of [
       { columns: ["feeHead", "feesOutstandingMinor"], aggregates: [] },
       { columns: ["feeHead", "nothing"], aggregates: [] },

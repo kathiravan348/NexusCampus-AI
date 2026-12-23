@@ -8933,6 +8933,7 @@
   "m74.field.capacity": "क्षमता",
   "m74.field.department": "विभाग",
   "m74.field.staffCount": "कर्मचारी",
+  "m74.field.feesOutstandingMinor": "बकाया राशि",
   "m74.value.minorUnits": "{value} (मुद्रा की सबसे छोटी इकाई)",
   "m74.fn.count": "{field} की गिनती",
   "m74.fn.sum": "{field} का जोड़",

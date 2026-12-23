@@ -99,7 +99,12 @@ describe("M74 read handlers", () => {
     expect(await drafts(HELEN, "?decision=pending")).toEqual([BI_NL_DRAFT.pending]);
   });
 
-  it("never lists a restricted field, nor a report that uses one", async () => {
+  it("lists a restricted field only to people with its second right", async () => {
+    expect(JSON.stringify(await datasets(ROBERT))).toMatch(/feesOutstandingMinor.*restricted/);
+    mockDb.roles = mockDb.roles.map((role) => ({
+      ...role,
+      permissions: role.permissions.filter((code) => code !== "m18.fees.manage"),
+    }));
     for (const path of PATHS) {
       expect(JSON.stringify(await json(path, ROBERT)), path).not.toMatch(/Outstanding|restricted/);
     }

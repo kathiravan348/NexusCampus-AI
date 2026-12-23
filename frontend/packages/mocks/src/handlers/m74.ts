@@ -41,7 +41,12 @@ function oneOf<T extends string>(url: URL, key: string, options: readonly T[]): 
   return known;
 }
 
-/** Datasets the viewer may read, without `restricted` fields (no right opens those yet, D239). */
+/** The second right that opens a `restricted` field; without one it is hidden from everyone (D239, D284). */
+const RESTRICTED: Readonly<Record<string, string>> = {
+  "fee_collections.feesOutstandingMinor": "m18.fees.manage",
+};
+
+/** Datasets the viewer may read, without the `restricted` fields that are closed to them. */
 export function visibleDatasets(viewer: Viewer): Dataset[] {
   return mockDb.biDatasets
     .filter(
@@ -49,7 +54,12 @@ export function visibleDatasets(viewer: Viewer): Dataset[] {
     )
     .map((row) => ({
       ...row,
-      fields: row.fields.filter((field) => field.sensitivity !== "restricted"),
+      fields: row.fields.filter(({ key, sensitivity }) => {
+        const right = RESTRICTED[`${row.code}.${key}`];
+        return (
+          sensitivity !== "restricted" || (right !== undefined && viewer.permissions.has(right))
+        );
+      }),
     }));
 }
 

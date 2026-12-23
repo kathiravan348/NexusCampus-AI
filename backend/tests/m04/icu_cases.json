@@ -2948,6 +2948,10 @@
     "valid": true
   },
   {
+    "text": "Amount still owed",
+    "valid": true
+  },
+  {
     "text": "Amount: {amount}",
     "valid": true
   },
@@ -49256,6 +49260,10 @@
     "valid": true
   },
   {
+    "text": "बकाया राशि",
+    "valid": true
+  },
+  {
     "text": "बकाया शुल्क",
     "valid": true
   },
@@ -76325,6 +76333,10 @@
   },
   {
     "text": "நிலுவைக் கட்டணம்",
+    "valid": true
+  },
+  {
+    "text": "நிலுவைத் தொகை",
     "valid": true
   },
   {

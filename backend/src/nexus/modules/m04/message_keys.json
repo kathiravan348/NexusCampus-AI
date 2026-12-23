@@ -8062,6 +8062,7 @@
   "m74.field.date",
   "m74.field.department",
   "m74.field.feeHead",
+  "m74.field.feesOutstandingMinor",
   "m74.field.learnerCount",
   "m74.field.learnerDisplayName",
   "m74.field.staffCount",

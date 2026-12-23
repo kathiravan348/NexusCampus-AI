@@ -18,7 +18,7 @@ from nexus.core.vault import key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Learner
-from nexus.modules.m18.models import Concession, FeeInvoice, FeePayment, FeeRefund
+from nexus.modules.m18.models import Concession, FeeInvoice, FeePayment, FeePaymentAllocation, FeeRefund
 from nexus.modules.m18.schemas import FeeInvoiceOut, FeePaymentIn, FeePaymentOut
 
 READ, MANAGE = "m18.fees.read", "m18.fees.manage"
@@ -221,11 +221,13 @@ async def record_payment(auth: Authorized, data: FeePaymentIn) -> FeePaymentOut:
         raise _bad("invoiceIds", "Invoice learner not found")
 
     remaining = data.amount
+    split: dict[str, int] = {}
     for invoice in sorted(invoices, key=lambda row: (row.due_on, row.id)):  # oldest due first
         applied = min(invoice.total - invoice.paid, remaining)
         if applied <= 0:
             continue
         remaining -= applied
+        split[invoice.id] = applied
         paid = invoice.paid + applied
         await db.execute(
             update(FeeInvoice)
@@ -262,6 +264,10 @@ async def record_payment(auth: Authorized, data: FeePaymentIn) -> FeePaymentOut:
         payment = stored(FeePaymentOut, (await db.execute(statement)).scalar_one())
     except StatementError:
         raise ApiError(500, "internal", "Could not record the payment.") from None
+    db.add_all(
+        FeePaymentAllocation(payment_id=payment.id, invoice_id=invoice, tenant_id=payment.tenant_id, amount=amount)
+        for invoice, amount in split.items()
+    )
     await record_audit(
         db,
         auth.ctx.tenant,

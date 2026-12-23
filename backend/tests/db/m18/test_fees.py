@@ -134,6 +134,7 @@ def fees(test_db: DbUrls, m13_vault: Vault) -> Iterator[Engine]:
     finally:
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM fee_refunds WHERE id = 'm18-ref'"))
+            conn.execute(text("DELETE FROM fee_payment_allocations WHERE invoice_id LIKE 'm18-inv%'"))
             conn.execute(
                 text("DELETE FROM fee_payments WHERE invoice_ids && ARRAY['m18-inv1','m18-inv2','m18-inv3']::varchar[]")
             )
@@ -210,6 +211,10 @@ def test_payment_applies_oldest_first_and_replays(client: TestClient, kc: FakeKe
             text("SELECT changes FROM audit_events WHERE action = 'm18.feePayment.created' AND target_id = :id"),
             {"id": payment["id"]},
         ).all()
+        split = conn.execute(
+            text("SELECT invoice_id, amount FROM fee_payment_allocations WHERE payment_id = :id"), {"id": payment["id"]}
+        ).all()
+    assert {tuple(row) for row in split} == {("m18-inv2", 1500), ("m18-inv1", 500)}  # 500 was paid before
     assert len(events) == 1 and {c["field"] for c in events[0].changes} == set(PAY)
     second = client.post(
         API + "fee-payments", json={**PAY, "invoiceIds": ["m18-inv1"], "amount": 100}, headers=csrf(client)
