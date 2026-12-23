@@ -64,7 +64,7 @@
 | NEX-766 | Integrations actions (M75): make, rotate, pause and revoke API clients and webhooks with a one-time secret (D252, D270) — **SP** | C | done | Claude | 676 |
 | NEX-781 | Integrations actions (M75): add and disconnect services, decide on suggested matches — split from NEX-766 (D270, D271) — **SP** | C | done | Claude | 766 |
 | NEX-677 | Screens (M76): marketplace, installs and reviews, read only (D253) — **SP** | C | done | Claude | 758 |
-| NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | planned | → Claude | 677 |
+| NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | done | Claude | 677 |
 | NEX-678 | Screens (M78): website builder, read only (D254) — **SP** | C | done | Claude | 759 |
 | NEX-768 | Website editing (M78): edit pages, publish, decide on AI drafts, domain (D254) — **SP** | C | draft | — | 678 |
 | NEX-679 | Screens (M77): white-label app profiles, builds and store pages, read only (D255) — **SP** | C | done | Claude | 760 |
