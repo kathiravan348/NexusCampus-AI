@@ -46,6 +46,8 @@ export const HttpsUrlSchema = z
   );
 export type HttpsUrl = z.infer<typeof HttpsUrlSchema>;
 
+const HostNameSchema = z.string().regex(/^(?=.{4,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/);
+
 /** One institution site, with its M02 theme and supported languages. */
 export const SiteSchema = z
   .strictObject({
@@ -55,10 +57,7 @@ export const SiteSchema = z
     name: NameSchema,
     defaultLocale: LocaleSchema,
     locales: z.array(LocaleSchema).min(1).max(10),
-    customDomain: z
-      .string()
-      .regex(/^(?=.{4,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/)
-      .nullable(),
+    customDomain: HostNameSchema.nullable(),
     themeId: IdSchema,
     status: z.enum(["draft", "published", "offline"]),
     publishedAt: UtcDateTimeSchema.nullable(),
@@ -165,14 +164,16 @@ export const PageSchema = z
   });
 export type Page = z.infer<typeof PageSchema>;
 
+/** Per language and path at most one published page and one draft, which is its next version (D273). */
 export const SitePagesSchema = z
   .strictObject({
     siteId: IdSchema,
     pages: z.array(PageSchema).max(500),
   })
   .superRefine((list, ctx) => {
-    if (!unique(list.pages.map((page) => `${page.locale}:${page.path}`))) {
-      issue(ctx, "pages", "Page paths must be unique per locale");
+    const live = list.pages.filter((page) => page.status !== "archived");
+    if (!unique(live.map((page) => `${page.status}:${page.locale}:${page.path}`))) {
+      issue(ctx, "pages", "One published page and one draft per locale and path");
     }
   });
 export type SitePages = z.infer<typeof SitePagesSchema>;
@@ -217,3 +218,18 @@ export const PageDraftSuggestionSchema = z
     }
   });
 export type PageDraftSuggestion = z.infer<typeof PageDraftSuggestionSchema>;
+
+/** Puts a site online or takes it offline (D273). */
+export const SiteStatusInputSchema = z.strictObject({ status: z.enum(["published", "offline"]) });
+export type SiteStatusInput = z.infer<typeof SiteStatusInputSchema>;
+
+/** The site's own host name, or none; it works once its owner has proved it is theirs (build step). */
+export const SiteDomainInputSchema = z.strictObject({ customDomain: HostNameSchema.nullable() });
+export type SiteDomainInput = z.infer<typeof SiteDomainInputSchema>;
+
+/** A person's decision on an AI draft; a new page needs the path that person chose. */
+export const PageDraftDecisionInputSchema = z.discriminatedUnion("decision", [
+  z.strictObject({ decision: z.literal("accepted"), path: PagePathSchema.optional() }),
+  z.strictObject({ decision: z.literal("dismissed") }),
+]);
+export type PageDraftDecisionInput = z.infer<typeof PageDraftDecisionInputSchema>;

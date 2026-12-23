@@ -996,9 +996,17 @@ Open **Website** to see your institution's public website and its pages.
 
 - **Websites** shows whether the site is **Online**, its languages and its pages. Open a page to read its content and the text shown **In search results:**. Pictures, links and forms are shown as words.
 - Only people who edit or publish the website see pages that are not published. Everyone else sees published pages only.
-- **AI drafts** appears only for people who edit or publish. Each one is marked **Written by AI**. Nothing goes online until a person publishes it.
+- **AI drafts** appears only for people who edit or publish. Each one is marked **Written by AI**. **Accept** puts it into a draft page (a new page needs a path, such as `/library`), and **Dismiss** leaves everything as it is. You can decide only once. Nothing goes online until a person publishes it.
 
-Nothing can be changed here yet. This screen needs an internet connection.
+**With the right to publish**
+
+- Open a draft page and choose **Publish**. It takes the place of the page that visitors see now at the same path; the old one is archived.
+- **Take down** removes a page from the website and archives it. The start page can be taken down only while the site is offline.
+- **Take offline** hides the whole site, and **Put online** shows it again. A site needs a published start page in its main language.
+
+**With the right to manage the website**, **Change address** sets the site's own name, such as `www.example.org`. It works after Nexus has checked that the name is yours.
+
+The text of a page cannot be edited here yet. This screen needs an internet connection.
 
 ## Mobile apps
 

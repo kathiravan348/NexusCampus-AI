@@ -215,6 +215,15 @@ describe("Pages", () => {
     };
     expect(SitePagesSchema.parse(value)).toEqual(value);
   });
+  it("accepts a draft and older versions beside the published page", () => {
+    const quiet = { publishedAt: null, publishedByStaffProfileId: null };
+    const old = { ...page, ...quiet, status: "archived" };
+    const draft = { ...page, ...quiet, id: "page-3", status: "draft", version: 2 };
+    const pages = [page, draft, { ...old, id: "page-4" }, { ...old, id: "page-5" }];
+    expect(SitePagesSchema.safeParse({ siteId: site.id, pages }).success).toBe(true);
+    const twice = [...pages, { ...draft, id: "page-6" }];
+    expect(SitePagesSchema.safeParse({ siteId: site.id, pages: twice }).success).toBe(false);
+  });
   it("rejects duplicate locale and path", () => {
     expect(
       SitePagesSchema.safeParse({ siteId: site.id, pages: [page, { ...page, id: "page-3" }] })

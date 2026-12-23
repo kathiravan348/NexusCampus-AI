@@ -4,6 +4,7 @@ import { useWebsitePageDrafts, useWebsitePages } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { Blocks, SearchText } from "./Blocks";
+import { DraftActions } from "./DraftActions";
 import { card, MoreRows, useLanguageName } from "./shared";
 
 const TARGET_KEY = {
@@ -63,6 +64,7 @@ export function DraftsTab() {
                       <li key={reason}>{reason}</li>
                     ))}
                   </ul>
+                  <DraftActions row={row} />
                 </li>
               );
             })}
