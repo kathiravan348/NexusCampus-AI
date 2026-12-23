@@ -3,7 +3,7 @@
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
 `backend/tests/db/test_migrations.py` proves the SQLAlchemy models equal the migrated schema.
 
-Migrations: product `0149_edge_sync`, Nexus Control `c0022_public_trust`.
+Migrations: product `0150_smart_campus`, Nexus Control `c0022_public_trust`.
 
 ## Platform
 
@@ -131,3 +131,4 @@ Migrations: product `0149_edge_sync`, Nexus Control `c0022_public_trust`.
 | M77 | White-label mobile apps | [m77.md](database/enterprise/m77.md) |
 | M78 | Website builder | [m78.md](database/enterprise/m78.md) |
 | M79 | Edge node (campus servers) | [m79.md](database/enterprise/m79.md) |
+| M80 | Smart campus and devices | [m80.md](database/enterprise/m80.md) |
