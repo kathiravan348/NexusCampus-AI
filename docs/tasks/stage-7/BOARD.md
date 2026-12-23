@@ -47,7 +47,7 @@
 | NEX-761 | MSW read handlers + services (M80): smart campus devices — split (D245) — **SP** | B | done | Claude | 672 |
 | NEX-762 | MSW read handlers + services (M81): sustainability — split (D245) — **SP** | B | done | Claude | 761 |
 | NEX-673 | Screens (M73): group & franchise console, read only (D248) — **SP** | C | done | Claude | 670 |
-| NEX-763 | Mock writes + screens (M73): shared catalogue, AI comparison decisions (D259) — **SP** | C | ready-for-review | Claude | 673 |
+| NEX-763 | Mock writes + screens (M73): shared catalogue, AI comparison decisions (D259) — **SP** | C | done | Claude | 673 |
 | NEX-773 | Mock writes + screens (M73): group settings and overrides — split (D259) — **SP** | C | draft | — | 763 |
 | NEX-774 | Mock writes + screens (M73): royalty statements, append-only (D259) — **SP** | C | draft | — | 763 |
 | NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
