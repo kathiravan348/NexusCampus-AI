@@ -271,7 +271,8 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
         "storage:\n  endpointUrl: http://127.0.0.1:8333\n  publicUrl: https://campus.example.org\n"
         "  bucket: campus-media\n  region: ap-south-1\n"
         "control:\n  url: https://control.nexuscampus.example\n  airGapped: false\n"
-        "ingress:\n  enabled: true\n  tlsSecretName: campus-tls\n",
+        "ingress:\n  enabled: true\n  tlsSecretName: campus-tls\n"
+        "  siteHosts:\n    - { host: www.school.example, tlsSecretName: school-tls }\n",
         encoding="utf-8",
     )
     for extra in ((), ("--set", "control.airGapped=true")):
@@ -287,6 +288,9 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
     # Ingress uses the named TLS Secret.
     ing = next(d for d in docs if d.get("kind") == "Ingress")
     assert ing["spec"]["tls"][0]["secretName"] == "campus-tls"
+    # A school's own website name leads to the website port only (D297).
+    own = next(rule for rule in ing["spec"]["rules"] if rule["host"] == "www.school.example")
+    assert [path["backend"]["service"]["port"]["number"] for path in own["http"]["paths"]] == [8081]
 
     # Control URL enabled & not air-gapped -> outbound 443 allowed for api & worker.
     netpols = {d["metadata"]["name"]: d for d in docs if d.get("kind") == "NetworkPolicy"}

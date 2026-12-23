@@ -189,3 +189,6 @@ ingress:
   appHost: "campus.example.org"
   keycloakHost: "login.example.org"
   tlsSecretName: "nexuscampus-tls"
+  # Names of schools for their public websites (D297), each with its own TLS Secret:
+  # - { host: "www.school.example", tlsSecretName: "school-tls" }
+  siteHosts: []

@@ -39,6 +39,16 @@ data:
             # Named here, so the server-wide "X-Frame-Options DENY" is not added.
             add_header X-Robots-Tag noindex always;
         }
+        # Websites of schools on the app's own address: made by the API, without scripts or cookies (D297).
+        location /site/ {
+            proxy_pass http://{{ include "nexuscampus.fullname" . }}-api:8000;
+            proxy_set_header Host $http_host;
+            proxy_set_header Cookie "";
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            client_max_body_size 32k;
+            proxy_hide_header X-Frame-Options;
+            add_header X-Frame-Options DENY always;
+        }
         location = /sw.js {
             add_header Cache-Control "no-cache" always;
             add_header Service-Worker-Allowed "/" always;
@@ -53,6 +63,19 @@ data:
         location / {
             add_header Cache-Control "no-cache" always;
             try_files $uri $uri/ /index.html;
+        }
+    }
+    # Websites of schools on their own names (D297). Only the names in `ingress.siteHosts` lead to this port.
+    server {
+        listen 8081;
+        server_name _;
+        server_tokens off;
+        location / {
+            proxy_pass http://{{ include "nexuscampus.fullname" . }}-api:8000/own-site/;
+            proxy_set_header Host $http_host;
+            proxy_set_header Cookie "";
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            client_max_body_size 32k;
         }
     }
 ---
@@ -93,6 +116,9 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+              protocol: TCP
+            - name: sites
+              containerPort: 8081
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
@@ -150,4 +176,8 @@ spec:
     - name: http
       port: 8080
       targetPort: http
+      protocol: TCP
+    - name: sites
+      port: 8081
+      targetPort: sites
       protocol: TCP

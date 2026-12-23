@@ -100,6 +100,26 @@ async def _form_transaction(
         raise
 
 
+async def enquiry_options(
+    session: AsyncSession, institution_id: str
+) -> tuple[list[PublicEnquiryOption], list[PublicEnquiryOption]]:
+    """The programmes and campuses a family may choose from."""
+    programs = await session.execute(
+        select(Program.id, Program.name)
+        .where(Program.institution_id == institution_id, Program.active.is_(True))
+        .order_by(Program.created_at, Program.id)
+    )
+    campuses = await session.execute(
+        select(Campus.id, Campus.name)
+        .where(Campus.institution_id == institution_id)
+        .order_by(Campus.created_at, Campus.id)
+    )
+    return (
+        [PublicEnquiryOption(id=row.id, name=row.name) for row in programs],
+        [PublicEnquiryOption(id=row.id, name=row.name) for row in campuses],
+    )
+
+
 @router.get("/enquiry-forms/{form_id}", response_model=PublicEnquiryFormOut)
 async def public_form(form_id: str, request: Request) -> Response:
     limited = await _limit(request, GET_LIMITS, form_id)
@@ -107,24 +127,15 @@ async def public_form(form_id: str, request: Request) -> Response:
         return limited
     async with _form_transaction(request, form_id, write=False) as (session, form):
         institution = form.institution
-        programs = await session.execute(
-            select(Program.id, Program.name)
-            .where(Program.institution_id == institution.id, Program.active.is_(True))
-            .order_by(Program.created_at, Program.id)
-        )
-        campuses = await session.execute(
-            select(Campus.id, Campus.name)
-            .where(Campus.institution_id == institution.id)
-            .order_by(Campus.created_at, Campus.id)
-        )
+        programs, campuses = await enquiry_options(session, institution.id)
         body = PublicEnquiryFormOut(
             id=form.id,
             institution_name=institution.name,
             institution_type=institution.type,  # type: ignore[arg-type]
             default_locale=institution.default_locale,
             supported_locales=list(institution.supported_locales),
-            programs=[PublicEnquiryOption(id=row.id, name=row.name) for row in programs],
-            campuses=[PublicEnquiryOption(id=row.id, name=row.name) for row in campuses],
+            programs=programs,
+            campuses=campuses,
         )
     return JSONResponse(body.model_dump(by_alias=True, mode="json"))
 
@@ -138,6 +149,61 @@ def _honeypot_filled(raw: Any) -> bool:
         return False
     website = raw.get("website")
     return isinstance(website, str) and len(website) > 0
+
+
+async def store_enquiry(
+    session: AsyncSession, tenant: TenantContext, institution_id: str, data: PublicEnquiryIn
+) -> None:
+    """Saves one enquiry of a visitor (also from the school's website, M78) with an audit entry of field names."""
+    if data.program_id is not None:
+        program = await session.scalar(
+            select(Program.id).where(
+                Program.id == data.program_id, Program.institution_id == institution_id, Program.active.is_(True)
+            )
+        )
+        if program is None:
+            raise invalid("programId", "Invalid program")
+    if data.campus_id is not None:
+        campus = await session.scalar(
+            select(Campus.id).where(Campus.id == data.campus_id, Campus.institution_id == institution_id)
+        )
+        if campus is None:
+            raise invalid("campusId", "Invalid campus")
+    enquiry_id = new_id("enq").replace("_", "-", 1)
+    try:
+        await session.execute(
+            insert(Enquiry).values(
+                id=enquiry_id,
+                tenant_id=tenant.tenant_id,
+                institution_id=institution_id,
+                campus_id=data.campus_id,
+                program_id=data.program_id,
+                assigned_staff_profile_id=None,
+                source="public_form",
+                contact_name=data.contact_name,
+                contact_phone=data.contact_phone,
+                contact_email=data.contact_email,
+                learner_name=data.learner_name,
+                follow_up_on=None,
+                campaign_code=None,
+                status="new",
+                lost_reason=None,
+            )
+        )
+        await record_audit(
+            session,
+            tenant,
+            AuditInput(
+                action="m12.enquiry.publicReceived",
+                actor_kind="system",
+                target_type="enquiry",
+                target_id=enquiry_id,
+                changes=changes(*(key for key in data.model_dump(by_alias=True) if key != "website")),
+            ),
+        )
+    except StatementError:
+        # A failed insert can carry the whole enquiry in its parameters: never echo or log it.
+        raise ApiError(500, "internal", "Could not store the enquiry.") from None
 
 
 @router.post(
@@ -179,54 +245,5 @@ async def public_enquiry(form_id: str, request: Request) -> Response:
                 for issue in exc.errors(include_input=False)
             ]
             raise ApiError(400, "invalid_request", "The request is not valid.", details) from None
-        institution_id = form.institution.id
-        if data.program_id is not None:
-            program = await session.scalar(
-                select(Program.id).where(
-                    Program.id == data.program_id, Program.institution_id == institution_id, Program.active.is_(True)
-                )
-            )
-            if program is None:
-                raise invalid("programId", "Invalid program")
-        if data.campus_id is not None:
-            campus = await session.scalar(
-                select(Campus.id).where(Campus.id == data.campus_id, Campus.institution_id == institution_id)
-            )
-            if campus is None:
-                raise invalid("campusId", "Invalid campus")
-        enquiry_id = new_id("enq").replace("_", "-", 1)
-        try:
-            await session.execute(
-                insert(Enquiry).values(
-                    id=enquiry_id,
-                    tenant_id=form.tenant.tenant_id,
-                    institution_id=institution_id,
-                    campus_id=data.campus_id,
-                    program_id=data.program_id,
-                    assigned_staff_profile_id=None,
-                    source="public_form",
-                    contact_name=data.contact_name,
-                    contact_phone=data.contact_phone,
-                    contact_email=data.contact_email,
-                    learner_name=data.learner_name,
-                    follow_up_on=None,
-                    campaign_code=None,
-                    status="new",
-                    lost_reason=None,
-                )
-            )
-            await record_audit(
-                session,
-                form.tenant,
-                AuditInput(
-                    action="m12.enquiry.publicReceived",
-                    actor_kind="system",
-                    target_type="enquiry",
-                    target_id=enquiry_id,
-                    changes=changes(*(key for key in data.model_dump(by_alias=True) if key != "website")),
-                ),
-            )
-        except StatementError:
-            # A failed insert can carry the whole enquiry in its parameters: never echo or log it.
-            raise ApiError(500, "internal", "Could not store the enquiry.") from None
+        await store_enquiry(session, form.tenant, form.institution.id, data)
     return _receipt()

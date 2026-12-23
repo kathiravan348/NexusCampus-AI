@@ -15,5 +15,5 @@ RUN pnpm --filter campus exec vite build
 FROM nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
 COPY frontend/apps/campus/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/frontend/apps/campus/dist /usr/share/nginx/html
-EXPOSE 8080
+EXPOSE 8080 8081
 HEALTHCHECK --interval=10s --timeout=3s --retries=12 CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1

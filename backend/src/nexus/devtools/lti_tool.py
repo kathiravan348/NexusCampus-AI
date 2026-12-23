@@ -132,7 +132,7 @@ def main() -> None:
     parser.add_argument("--assessment", action="append", default=[], help="assessment the tool may send scores for")
     parser.add_argument("--share-names", action="store_true", help="tell the tool the names of its users")
     try:
-        asyncio.run(_run(parser.parse_args()))
+        asyncio.run(_run(parser.parse_args()), loop_factory=asyncio.SelectorEventLoop)
     except ValueError as exc:
         sys.exit(str(exc))
 

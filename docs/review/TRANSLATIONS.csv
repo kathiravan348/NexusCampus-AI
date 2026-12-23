@@ -9424,6 +9424,8 @@ app,m78.site.needsStartPage,"To go online, the site needs a published start page
 app,m78.site.changeAddress,Change address,Button and heading for changing a website's own address.,पता बदलें,முகவரியை மாற்று,to check
 app,m78.site.changeAddressBody,"Enter a name that your institution owns, such as www.example.org. Leave it empty to use none. It works after Nexus has checked that it is yours.",Explains changing a website's own address.,"वह नाम लिखें जो आपके संस्थान का है, जैसे www.example.org। कोई पता न रखने के लिए खाली छोड़ें। यह तब काम करेगा जब Nexus जाँच लेगा कि यह आपका है।","உங்கள் நிறுவனத்துக்குச் சொந்தமான பெயரை உள்ளிடுங்கள், எ.கா. www.example.org. எதுவும் வேண்டாம் என்றால் காலியாக விடுங்கள். அது உங்களுடையது என Nexus சரிபார்த்த பிறகு இயங்கும்.",to check
 app,m78.site.addressField,Address,Field for a website's own address.,पता,முகவரி,to check
+app,m78.site.visit,Open the website,"Link from the website builder to the public website, in a new tab.",वेबसाइट खोलें,வலைத்தளத்தைத் திற,to check
+app,m78.site.visitLabel,Open {name} in a new tab,Accessible name of the link to one public website.,{name} नए टैब में खोलें,{name} ஐப் புதிய தாவலில் திற,to check
 app,m78.siteStatus.draft,Not online yet,State of a website.,अभी ऑनलाइन नहीं,இன்னும் இணையத்தில் இல்லை,to check
 app,m78.siteStatus.published,Online,State of a website.,ऑनलाइन,இணையத்தில்,to check
 app,m78.siteStatus.offline,Taken offline,State of a website.,ऑफ़लाइन किया गया,இணையத்திலிருந்து நீக்கப்பட்டது,to check
@@ -9504,6 +9506,11 @@ app,m78.edit.postal,Postal address,Field for a public postal address.,डाक 
 app,m78.edit.searchTitle,Title in search results,Field for the title that search engines show.,खोज परिणामों में शीर्षक,தேடல் முடிவுகளில் தலைப்பு,to check
 app,m78.edit.searchDescription,Description in search results,Field for the description that search engines show.,खोज परिणामों में विवरण,தேடல் முடிவுகளில் விளக்கம்,to check
 app,m78.edit.searchHide,Hide this page from search engines,Checkbox that keeps a page out of search engines.,इस पृष्ठ को खोज इंजनों से छिपाएँ,இந்தப் பக்கத்தைத் தேடுபொறிகளிலிருந்து மறை,to check
+app,m78.public.menu,Pages,Name of the menu on a school's public website.,पृष्ठ,பக்கங்கள்,to check
+app,m78.public.news,News,Heading above the newest news pages on a public website's start page.,समाचार,செய்திகள்,to check
+app,m78.public.notFoundTitle,Page not found,Title shown to a visitor when a page of a public website does not exist or is offline.,पृष्ठ नहीं मिला,பக்கம் கிடைக்கவில்லை,to check
+app,m78.public.notFoundBody,"This page does not exist, or it is not online right now.",Text shown to a visitor below 'Page not found'.,"यह पृष्ठ मौजूद नहीं है, या अभी ऑनलाइन नहीं है।","இந்தப் பக்கம் இல்லை, அல்லது இப்போது இணையத்தில் இல்லை.",to check
+app,m78.public.tooMany,Too many enquiries were sent from here. Please try again later.,Shown above the enquiry form of a public website when a visitor sent too many.,यहाँ से बहुत अधिक पूछताछ भेजी गई हैं। कृपया बाद में फिर कोशिश करें।,இங்கிருந்து அதிக விசாரணைகள் அனுப்பப்பட்டுள்ளன. பிறகு மீண்டும் முயற்சிக்கவும்.,to check
 app,m79.permission.edgeRead,View Edge nodes,Permission description: View Edge nodes.,एज नोड देखें,எட்ஜ் முனைகளைப் பார்க்க,to check
 app,m79.permission.edgeManage,Manage Edge nodes,Permission description: Manage Edge nodes.,एज नोड प्रबंधित करें,எட்ஜ் முனைகளை நிர்வகிக்க,to check
 app,m79.permission.enrolmentDecide,Decide on Edge enrolment,Permission description: Decide on Edge enrolment.,एज पंजीकरण पर निर्णय लें,எட்ஜ் பதிவில் முடிவெடுக்க,to check

@@ -18,7 +18,7 @@ cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("/index.html"), {
-    denylist: [/^\/api\//, /^\/nexus-files\//],
+    denylist: [/^\/api\//, /^\/site\//, /^\/nexus-files\//],
   }),
 );
 

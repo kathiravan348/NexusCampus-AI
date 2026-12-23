@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { icuCasesJson, messageKeysJson, reportLabelsJson } from "./catalogue";
+import { icuCasesJson, messageKeysJson, reportLabelsJson, siteTextsJson } from "./catalogue";
 import { designTokensJson } from "./design-tokens";
 import { paritySamplesJson } from "./parity";
 import { demoFixtures, demoFixturesJson, systemRoles, systemRolesJson } from "./export";
@@ -479,6 +479,11 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
   it("matches the committed column headings of report files (NEX-688)", () => {
     const labels = path.resolve(EXPORTED, "../../modules/m74/labels.json");
     expect(readFileSync(labels, "utf8").replace(/\r\n/g, "\n")).toBe(reportLabelsJson());
+  });
+
+  it("matches the committed texts of the public websites (NEX-697)", () => {
+    const texts = path.resolve(EXPORTED, "../../modules/m78/site_texts.json");
+    expect(readFileSync(texts, "utf8").replace(/\r\n/g, "\n")).toBe(siteTextsJson());
   });
 
   it("matches the committed contract parity samples (Pydantic models, NEX-059)", () => {
