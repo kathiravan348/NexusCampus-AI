@@ -11,6 +11,7 @@ import {
   type VehicleInput,
   type DriverAssignmentInput,
   type StopAssignmentInput,
+  type TransportTrip,
   type TripStatusInput,
   type DelayAlertInput,
   type RouteSuggestionDecisionInput,
@@ -118,16 +119,70 @@ export function useEndStopAssignment() {
   );
 }
 
-export function useSetTripStatus() {
+const tripsPrefix = (scope: KeyScope) => queryKeys.m52.trips(scope, null).slice(0, -1);
+
+function tripRequest(tripId: string, input: TripStatusInput) {
+  return { path: `/transport-trips/${encodeURIComponent(tripId)}/status`, body: input };
+}
+
+/** Cancelling is an office decision and stays online. */
+export function useCancelTrip() {
   return useOnlineWrite(
     "POST",
-    ({ tripId, input }: { tripId: string; input: TripStatusInput }) => ({
-      path: `/transport-trips/${encodeURIComponent(tripId)}/status`,
-      body: input,
-    }),
+    ({ tripId }: { tripId: string }) => tripRequest(tripId, { action: "cancel" }),
     TransportTripSchema,
-    (scope) => queryKeys.m52.trips(scope, null).slice(0, -1),
+    tripsPrefix,
   );
+}
+
+export type TripTap = Exclude<TripStatusInput, { action: "cancel" }>;
+
+/** Shows a queued start or end in the lists already on this device, until the server answers. */
+function tapped(trip: TransportTrip, input: TripTap): TransportTrip {
+  if (input.action === "start") return { ...trip, status: "running", startedAt: input.at };
+  const started = trip.startedAt ?? input.at;
+  return {
+    ...trip,
+    status: "completed",
+    startedAt: started,
+    endedAt: input.at < started ? started : input.at,
+    delayMinutes: input.delayMinutes,
+  };
+}
+
+/** Starts or ends a trip, with or without a signal (L3, D279). One operation, so the end never overtakes the start. */
+export function useTapTrip() {
+  const { scope } = useServices();
+  const qc = useQueryClient();
+  const write = useOutboxMutation<{ tripId: string; input: TripTap }, TransportTrip>({
+    moduleId: "M52",
+    operation: "trip.status",
+    mergeRule: "append-only",
+    priority: "high",
+    send: async (client, { tripId, input }, key) => {
+      const { path, body } = tripRequest(tripId, input);
+      const result = await client.send("POST", path, body, TransportTripSchema, {
+        headers: idempotencyHeaders(key),
+      });
+      if (scope) await qc.invalidateQueries({ queryKey: tripsPrefix(scope) });
+      return result;
+    },
+  });
+  const tap = async (tripId: string, input: TripTap) => {
+    const result = await write.mutateAsync({ tripId, input });
+    if (result.queued && scope) {
+      qc.setQueriesData<{ items: TransportTrip[] }>(
+        { queryKey: tripsPrefix(scope) },
+        (page) =>
+          page && {
+            ...page,
+            items: page.items.map((trip) => (trip.id === tripId ? tapped(trip, input) : trip)),
+          },
+      );
+    }
+    return result;
+  };
+  return { tap, isPending: write.isPending };
 }
 
 export function useSendDelayAlert() {

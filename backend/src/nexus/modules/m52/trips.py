@@ -1,43 +1,59 @@
-"""Trip transitions, append-only scans and guardian counts."""
+"""Trip transitions and append-only scans, both safe to replay from a device."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
-from sqlalchemy import Select, func, or_, select
+from sqlalchemy import Select, or_, select
 from sqlalchemy.exc import IntegrityError
 
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
 from nexus.modules.m47.service import conflict
-from nexus.modules.m52.models import BoardingScan, DelayAlert, StopAssignment, TransportRoute, TransportTrip
-from nexus.modules.m52.schemas import (
-    BoardingScanIn,
-    BoardingScanOut,
-    DelayAlertIn,
-    DelayAlertOut,
-    TripEndIn,
-    TripStartIn,
-)
+from nexus.modules.m52.models import BoardingScan, StopAssignment, TransportRoute, TransportTrip
+from nexus.modules.m52.schemas import BoardingScanIn, BoardingScanOut, TripCancelIn, TripEndIn, TripStartIn
 from nexus.modules.m52.writes import Writer, require_stop
 from nexus.modules.m60.writes import _constraint_name, invalid_field
 
 
-async def status(writer: Writer, row: TransportTrip, data: TripStartIn | TripEndIn) -> TransportTrip:
+async def _replayed(writer: Writer, row: TransportTrip, data: TripStartIn | TripEndIn) -> bool:
+    """True when this very start or end is stored already; the client id of anything else is a conflict (D279)."""
+    await writer.serialize(f"trip:{data.action}:{data.client_id}")
+    ending = data.action == "end"
+    column = TransportTrip.ended_client_id if ending else TransportTrip.started_client_id
+    stored = await writer.auth.ctx.db.scalar(select(TransportTrip.id).where(column == data.client_id))
+    if stored is None:
+        return False
+    staff = row.ended_by_staff_profile_id if ending else row.started_by_staff_profile_id
+    device = row.ended_device_id if ending else row.started_device_id
+    if stored != row.id or staff != writer.staff_id or device != data.device_id:
+        raise conflict()
+    return True
+
+
+async def status(writer: Writer, row: TransportTrip, data: TripStartIn | TripEndIn | TripCancelIn) -> TransportTrip:
+    if not isinstance(data, TripCancelIn) and await _replayed(writer, row, data):
+        return row
     if row.status != ("running" if data.action == "end" else "scheduled"):
         raise conflict()
     fields: tuple[str, ...]
     if isinstance(data, TripEndIn):
-        now = datetime.now(UTC)
-        if row.started_at is not None and now < row.started_at:
-            raise invalid_field("endedAt")
+        # The device's own time of the tap, but never in the future or before the start.
+        ended = min(data.at, datetime.now(UTC))
+        row.ended_at = ended if row.started_at is None else max(ended, row.started_at)
         row.status = "completed"
-        row.ended_at = now
         row.delay_minutes = data.delay_minutes
-        fields = ("status", "endedAt", "delayMinutes")
-    elif data.action == "start":
+        row.ended_client_id = data.client_id
+        row.ended_device_id = data.device_id
+        row.ended_by_staff_profile_id = writer.staff_id
+        fields = ("status", "endedAt", "delayMinutes", "endedClientId", "endedByStaffProfileId")
+    elif isinstance(data, TripStartIn):
+        if data.at.date() < row.date - timedelta(days=1):
+            raise invalid_field("at")
+        row.started_at = min(data.at, datetime.now(UTC))
         row.status = "running"
-        row.started_at = datetime.now(UTC)
-        fields = ("status", "startedAt")
+        row.started_client_id = data.client_id
+        row.started_device_id = data.device_id
+        row.started_by_staff_profile_id = writer.staff_id
+        fields = ("status", "startedAt", "startedClientId", "startedByStaffProfileId")
     else:
         row.status = "cancelled"
         fields = ("status",)
@@ -51,6 +67,13 @@ def valid_learners(trip: TransportTrip) -> Select[str]:
         StopAssignment.valid_from <= trip.date,
         or_(StopAssignment.valid_to.is_(None), StopAssignment.valid_to >= trip.date),
     )
+
+
+def _takes_scan(trip: TransportTrip, at: datetime) -> bool:
+    """A scan taken during the trip is kept even when it arrives after the trip was ended (D279)."""
+    if trip.status == "running":
+        return True
+    return trip.started_at is not None and trip.ended_at is not None and trip.started_at <= at <= trip.ended_at
 
 
 async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool]:
@@ -71,7 +94,7 @@ async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool
     await writer.get(Learner, data.learner_id)
     await require_stop(writer, route.id, data.stop_id)
     assignment = valid_learners(trip).where(StopAssignment.learner_id == data.learner_id).limit(1)
-    if trip.status != "running" or await db.scalar(assignment) is None:
+    if not _takes_scan(trip, data.at) or await db.scalar(assignment) is None:
         raise conflict()
     row = BoardingScan(
         id=f"boarding-scan-{uuid4()}",
@@ -92,28 +115,3 @@ async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool
     fields = BoardingScanOut.model_validate(row, from_attributes=True).model_dump(by_alias=True)
     await writer.audit("boardingScan", row.id, *fields)
     return row, True
-
-
-async def alert(writer: Writer, data: DelayAlertIn) -> DelayAlert:
-    db = writer.auth.ctx.db
-    trip = await writer.get(TransportTrip, data.trip_id, lock=True)
-    if trip.status not in ("scheduled", "running"):
-        raise conflict()
-    persons = select(Learner.person_id).where(Learner.id.in_(valid_learners(trip)))
-    recipients = await db.scalar(
-        select(func.count(func.distinct(GuardianRelationship.guardian_person_id))).where(
-            GuardianRelationship.learner_person_id.in_(persons)
-        )
-    )
-    row = DelayAlert(
-        id=f"delay-alert-{uuid4()}",
-        tenant_id=writer.tenant_id,
-        sent_at=datetime.now(UTC),
-        sent_by_staff_profile_id=writer.staff_id,
-        recipients=recipients or 0,
-        **data.model_dump(),
-    )
-    db.add(row)
-    fields = DelayAlertOut.model_validate(row, from_attributes=True).model_dump(by_alias=True)
-    await writer.audit("delayAlert", row.id, *fields)
-    return row

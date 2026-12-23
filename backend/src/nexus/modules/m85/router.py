@@ -10,7 +10,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.schemas import Contract
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m07.models import NotificationDelivery
+from nexus.modules.m07.counts import reached
 from nexus.modules.m47.service import forbidden
 from nexus.modules.m60.service import invalid_query, parse_enum, parse_window, require_learner
 from nexus.modules.m85 import service
@@ -105,22 +105,7 @@ async def broadcasts(auth: Read, page: Paging, event_id: EventFilter = None) -> 
     db = auth.ctx.db
     total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
     rows = list(await db.scalars(stmt.limit(page.page_size).offset(page.offset)))
-    delivery = NotificationDelivery
-    successful = func.count().filter(delivery.status.in_(("sent", "delivered"))) > 0
-    recipients = (
-        select(delivery.event_id, delivery.recipient_person_id, successful.label("successful"))
-        .where(delivery.event_id.in_([row.id for row in rows]), delivery.tenant_id == auth.ctx.tenant.tenant_id)
-        .group_by(delivery.event_id, delivery.recipient_person_id)
-        .subquery()
-    )
-    counts = await db.execute(
-        select(
-            recipients.c.event_id,
-            func.count().filter(recipients.c.successful),
-            func.count().filter(~recipients.c.successful),
-        ).group_by(recipients.c.event_id)
-    )
-    by_id = {event: (delivered, failed) for event, delivered, failed in counts}
+    by_id = await reached(db, auth.ctx.tenant.tenant_id, [row.id for row in rows])
     items = []
     for row in rows:
         delivered, failed = by_id.get(row.id, (0, 0))

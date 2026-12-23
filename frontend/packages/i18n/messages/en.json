@@ -22888,7 +22888,7 @@
     "description": "Modal title for sending a trip delay alert."
   },
   "m52.alert.description": {
-    "message": "Record a delay notice for guardians of learners assigned to this route.",
+    "message": "Guardians of the learners on this route get this notice, but not during their quiet hours.",
     "description": "Modal description for sending a trip delay alert."
   },
   "m52.alert.delayMinutes": {
@@ -22914,6 +22914,10 @@
   "m52.alert.sent": {
     "message": "Alert sent to {count} guardians",
     "description": "Live status notice after sending a delay alert, showing only the recipient count."
+  },
+  "m52.alert.reached": {
+    "message": "Reached {delivered} of {recipients} guardians",
+    "description": "Below a delay alert, for transport managers: how many guardians got the notice so far."
   },
   "m52.scan.record.open": {
     "message": "Record boarding scan",

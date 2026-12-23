@@ -14,6 +14,8 @@ _WHITESPACE = (
     r"U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005"
     r"\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF'"
 )
+_TRIP_STEPS = ("started", "ended")
+_STAFF = ["role_profiles.id", "role_profiles.tenant_id"]
 
 
 def _label(column: str, limit: int) -> str:
@@ -97,14 +99,8 @@ class DriverAssignment(Base):
     __tablename__ = "driver_assignments"
     __table_args__ = (
         sa.ForeignKeyConstraint(["vehicle_id", "tenant_id"], ["vehicles.id", "vehicles.tenant_id"]),
-        sa.ForeignKeyConstraint(
-            ["driver_staff_profile_id", "tenant_id"],
-            ["role_profiles.id", "role_profiles.tenant_id"],
-        ),
-        sa.ForeignKeyConstraint(
-            ["attendant_staff_profile_id", "tenant_id"],
-            ["role_profiles.id", "role_profiles.tenant_id"],
-        ),
+        sa.ForeignKeyConstraint(["driver_staff_profile_id", "tenant_id"], _STAFF),
+        sa.ForeignKeyConstraint(["attendant_staff_profile_id", "tenant_id"], _STAFF),
         sa.UniqueConstraint("id", "tenant_id", name="uq_driver_assignments_ref_tenant"),
         sa.CheckConstraint("attendant_staff_profile_id <> driver_staff_profile_id", name="rule_1"),
         sa.CheckConstraint("valid_to >= valid_from", name="rule_2"),
@@ -150,7 +146,12 @@ class TransportTrip(Base):
     __table_args__ = (
         sa.ForeignKeyConstraint(["route_id", "tenant_id"], ["transport_routes.id", "transport_routes.tenant_id"]),
         sa.ForeignKeyConstraint(["vehicle_id", "tenant_id"], ["vehicles.id", "vehicles.tenant_id"]),
+        *(sa.ForeignKeyConstraint([f"{step}_by_staff_profile_id", "tenant_id"], _STAFF) for step in _TRIP_STEPS),
         sa.UniqueConstraint("id", "tenant_id", name="uq_transport_trips_ref_tenant"),
+        *(
+            sa.UniqueConstraint("tenant_id", f"{step}_client_id", name=f"uq_transport_trips_tenant_{step}_client_id")
+            for step in _TRIP_STEPS
+        ),
         sa.CheckConstraint("status IN ('scheduled','running','completed','cancelled')", name="rule_1"),
         sa.CheckConstraint("(status IN ('running','completed')) = (started_at IS NOT NULL)", name="rule_2"),
         sa.CheckConstraint("(status = 'completed') = (ended_at IS NOT NULL)", name="rule_3"),
@@ -169,6 +170,12 @@ class TransportTrip(Base):
     started_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     delay_minutes: Mapped[int | None] = mapped_column(sa.Integer())
+    started_client_id: Mapped[UUID | None] = mapped_column(sa.UUID(as_uuid=True))
+    started_device_id: Mapped[str | None] = mapped_column(sa.String(128))
+    started_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
+    ended_client_id: Mapped[UUID | None] = mapped_column(sa.UUID(as_uuid=True))
+    ended_device_id: Mapped[str | None] = mapped_column(sa.String(128))
+    ended_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
 
 
 class VehiclePosition(Base):
@@ -197,10 +204,7 @@ class BoardingScan(Base):
     __table_args__ = (
         sa.ForeignKeyConstraint(["trip_id", "tenant_id"], ["transport_trips.id", "transport_trips.tenant_id"]),
         sa.ForeignKeyConstraint(["learner_id", "tenant_id"], ["learners.id", "learners.tenant_id"]),
-        sa.ForeignKeyConstraint(
-            ["recorded_by_staff_profile_id", "tenant_id"],
-            ["role_profiles.id", "role_profiles.tenant_id"],
-        ),
+        sa.ForeignKeyConstraint(["recorded_by_staff_profile_id", "tenant_id"], _STAFF),
         sa.UniqueConstraint("id", "tenant_id", name="uq_boarding_scans_ref_tenant"),
         sa.UniqueConstraint("tenant_id", "client_id", name="uq_boarding_scans_tenant_client_id"),
         sa.CheckConstraint("event IN ('boarded','alighted','absent')", name="rule_1"),
@@ -226,10 +230,7 @@ class DelayAlert(Base):
     __tablename__ = "delay_alerts"
     __table_args__ = (
         sa.ForeignKeyConstraint(["trip_id", "tenant_id"], ["transport_trips.id", "transport_trips.tenant_id"]),
-        sa.ForeignKeyConstraint(
-            ["sent_by_staff_profile_id", "tenant_id"],
-            ["role_profiles.id", "role_profiles.tenant_id"],
-        ),
+        sa.ForeignKeyConstraint(["sent_by_staff_profile_id", "tenant_id"], _STAFF),
         sa.UniqueConstraint("id", "tenant_id", name="uq_delay_alerts_ref_tenant"),
         sa.CheckConstraint("delay_minutes BETWEEN 1 AND 600", name="rule_1"),
         sa.CheckConstraint(_label("message", 300), name="rule_2"),
@@ -252,10 +253,7 @@ class RouteSuggestion(Base):
     __tablename__ = "route_suggestions"
     __table_args__ = (
         sa.ForeignKeyConstraint(["route_id", "tenant_id"], ["transport_routes.id", "transport_routes.tenant_id"]),
-        sa.ForeignKeyConstraint(
-            ["decided_by_staff_profile_id", "tenant_id"],
-            ["role_profiles.id", "role_profiles.tenant_id"],
-        ),
+        sa.ForeignKeyConstraint(["decided_by_staff_profile_id", "tenant_id"], _STAFF),
         sa.UniqueConstraint("id", "tenant_id", name="uq_route_suggestions_ref_tenant"),
         sa.CheckConstraint("kind IN ('reorder_stops','delay_prediction')", name="rule_1"),
         sa.CheckConstraint(_label("summary", 500), name="rule_2"),

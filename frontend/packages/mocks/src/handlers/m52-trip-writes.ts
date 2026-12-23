@@ -3,8 +3,6 @@ import {
   BoardingScanSchema,
   DelayAlertInputSchema,
   DelayAlertSchema,
-  TransportTripSchema,
-  TripStatusInputSchema,
   type StopAssignment,
   type TransportTrip,
 } from "@nexus/contracts";
@@ -171,29 +169,17 @@ function validForTrip(row: StopAssignment, trip: TransportTrip) {
   );
 }
 
+/** A scan taken during the trip is kept even when it arrives after the trip was ended. */
+function takesScan(trip: TransportTrip, at: string): boolean {
+  if (trip.status === "running") return true;
+  return (
+    trip.status === "completed" &&
+    Date.parse(at) >= Date.parse(trip.startedAt!) &&
+    Date.parse(at) <= Date.parse(trip.endedAt!)
+  );
+}
+
 export const m52TripWriteHandlers = [
-  writeM52("post", "/transport-trips/:id/status", MANAGE, (ctx) => {
-    const old = tenantRow(mockDb.transportTrips, ctx.tenantId, ctx.id);
-    const body = input(TripStatusInputSchema, ctx.raw);
-    if (old.status !== (body.action === "end" ? "running" : "scheduled"))
-      throw new ApiFailure("conflict");
-    const changes =
-      body.action === "start"
-        ? { status: "running", startedAt: ctx.now }
-        : body.action === "end"
-          ? { status: "completed", endedAt: ctx.now, delayMinutes: body.delayMinutes }
-          : { status: "cancelled" };
-    return update(
-      mockDb.transportTrips,
-      old,
-      input(TransportTripSchema, {
-        ...old,
-        ...changes,
-      }),
-      "transportTrip",
-      Object.keys(changes),
-    );
-  }),
   writeM52(
     "post",
     "/boarding-scans",
@@ -212,7 +198,7 @@ export const m52TripWriteHandlers = [
       tenantRow(mockDb.learners, ctx.tenantId, body.learnerId);
       found(route.stops.find((stop) => stop.id === body.stopId));
       if (
-        trip.status !== "running" ||
+        !takesScan(trip, body.at) ||
         !mockDb.stopAssignments.some(
           (row) => validForTrip(row, trip) && row.learnerId === body.learnerId,
         )
@@ -257,6 +243,9 @@ export const m52TripWriteHandlers = [
         sentAt: ctx.now,
         sentByStaffProfileId: ctx.staffId,
         recipients: guardians.size,
+        // The demo has no delivery log: every guardian counts as reached.
+        delivered: guardians.size,
+        failed: 0,
       }),
       "delayAlert",
     );

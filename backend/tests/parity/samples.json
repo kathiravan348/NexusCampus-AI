@@ -267056,7 +267056,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": true,
           "shapeValid": true
@@ -267071,6 +267073,8 @@
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
             "recipients": 3,
+            "delivered": 3,
+            "failed": 0,
             "unexpectedField": 1
           },
           "valid": false,
@@ -267084,7 +267088,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267098,7 +267104,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267112,7 +267120,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267125,7 +267135,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267139,7 +267151,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267153,7 +267167,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267166,7 +267182,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267180,7 +267198,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267194,7 +267214,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267207,7 +267229,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267221,7 +267245,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267235,7 +267261,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267248,7 +267276,9 @@
             "delayMinutes": 12,
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267262,7 +267292,9 @@
             "message": null,
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267276,7 +267308,9 @@
             "message": 12345,
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267289,7 +267323,9 @@
             "delayMinutes": 12,
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267303,7 +267339,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": null,
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267317,7 +267355,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": 12345,
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267330,7 +267370,9 @@
             "delayMinutes": 12,
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267344,7 +267386,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": null,
-            "recipients": 3
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267358,34 +267402,9 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": 12345,
-            "recipients": 3
-          },
-          "valid": false,
-          "shapeValid": false
-        },
-        {
-          "sample": {
-            "id": "m52dl-rv-traffic",
-            "tenantId": "ten-rv",
-            "tripId": "m52tp-rv-daily",
-            "delayMinutes": 12,
-            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
-            "sentAt": "2026-12-18T07:50:00.000Z",
-            "sentByStaffProfileId": "rp-rv-helen-staff"
-          },
-          "valid": false,
-          "shapeValid": false
-        },
-        {
-          "sample": {
-            "id": "m52dl-rv-traffic",
-            "tenantId": "ten-rv",
-            "tripId": "m52tp-rv-daily",
-            "delayMinutes": 12,
-            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
-            "sentAt": "2026-12-18T07:50:00.000Z",
-            "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": null
+            "recipients": 3,
+            "delivered": 3,
+            "failed": 0
           },
           "valid": false,
           "shapeValid": false
@@ -267399,7 +267418,134 @@
             "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
             "sentAt": "2026-12-18T07:50:00.000Z",
             "sentByStaffProfileId": "rp-rv-helen-staff",
-            "recipients": "12345"
+            "delivered": 3,
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": null,
+            "delivered": 3,
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": "12345",
+            "delivered": 3,
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "delivered": null,
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "delivered": "12345",
+            "failed": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "delivered": 3
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "delivered": 3,
+            "failed": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "m52dl-rv-traffic",
+            "tenantId": "ten-rv",
+            "tripId": "m52tp-rv-daily",
+            "delayMinutes": 12,
+            "message": "The morning campus shuttle is running 12 minutes late due to traffic.",
+            "sentAt": "2026-12-18T07:50:00.000Z",
+            "sentByStaffProfileId": "rp-rv-helen-staff",
+            "recipients": 3,
+            "delivered": 3,
+            "failed": "12345"
           },
           "valid": false,
           "shapeValid": false

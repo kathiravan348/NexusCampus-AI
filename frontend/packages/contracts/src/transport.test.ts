@@ -172,6 +172,8 @@ describe("transport contracts accept the M52 records", () => {
         sentAt: "2026-12-18T01:40:00Z",
         sentByStaffProfileId: "sp-transport",
         recipients: 32,
+        delivered: 30,
+        failed: 2,
       },
     ],
     ["a pending reorder suggestion", RouteSuggestionSchema, suggestion],
@@ -275,16 +277,18 @@ describe("M52 strict write inputs", () => {
     ).toBe(false);
     expect(BoardingScanInputSchema.safeParse({ ...scan, deviceId: null }).success).toBe(false);
     expect(BoardingScanInputSchema.safeParse({ ...scan, latitude: 13 }).success).toBe(false);
-    expect(TripStatusInputSchema.parse({ action: "end", delayMinutes: null })).toEqual({
-      action: "end",
-      delayMinutes: null,
-    });
-    expect(TripStatusInputSchema.safeParse({ action: "start", delayMinutes: 0 }).success).toBe(
-      false,
-    );
-    expect(TripStatusInputSchema.safeParse({ action: "end", delayMinutes: 601 }).success).toBe(
-      false,
-    );
+    const tap = { at: "2026-12-18T01:40:00Z", clientId: crypto.randomUUID(), deviceId: null };
+    const end = { action: "end", delayMinutes: null, ...tap };
+    expect(TripStatusInputSchema.parse(end)).toEqual(end);
+    for (const wrong of [
+      { action: "start", ...tap, delayMinutes: 0 },
+      { ...end, delayMinutes: 601 },
+      { action: "start" },
+      { action: "start", ...tap, clientId: "1" },
+      { action: "cancel", ...tap },
+    ]) {
+      expect(TripStatusInputSchema.safeParse(wrong).success).toBe(false);
+    }
     expect(
       DelayAlertInputSchema.parse({ tripId: running.id, delayMinutes: 1, message: "Late" }),
     ).toBeTruthy();

@@ -9,7 +9,7 @@ from sqlalchemy import Engine, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from tests.db.auth_fixtures import sign_in
-from tests.db.m52 import manager, post
+from tests.db.m52 import manager, post, tap
 from tests.db.m52 import transport_db as transport_db
 from tests.db.m60 import API, GUARDIAN, TEACHER, TENANT_A, grant_role_permission, revoke_role_permission, tenant_ids
 from tests.fake_keycloak import FakeKeycloak
@@ -49,10 +49,10 @@ def test_trips(client: TestClient, kc: FakeKeycloak, transport_db: Engine) -> No
         "clientId": str(uuid4()),
         "deviceId": "bus-device",
     }
-    post(client, status, {"action": "end", "delayMinutes": None}, 409)
+    post(client, status, tap("end", delayMinutes=None), 409)
     assert client.post(API + "boarding-scans", json=scan).status_code == 409
-    post(client, status, {"action": "start"}, 200)
-    post(client, status, {"action": "start"}, 409)
+    post(client, status, tap("start"), 200)
+    post(client, status, tap("start"), 409)
     assert client.post(API + "boarding-scans", json=scan).status_code == 409
     post(
         client,
@@ -103,12 +103,12 @@ def test_trips(client: TestClient, kc: FakeKeycloak, transport_db: Engine) -> No
     assert expected and expected >= 1
     alert = {"tripId": trip, "delayMinutes": 10, "message": "Traffic"}
     assert post(client, "delay-alerts", alert, 201)["recipients"] == expected
-    post(client, status, {"action": "end", "delayMinutes": 10}, 200)
+    post(client, status, tap("end", delayMinutes=10), 200)
     post(client, "delay-alerts", alert, 409)
     assert client.post(API + "boarding-scans", json={**scan, "clientId": str(uuid4())}).status_code == 409
-    post(client, "transport-trips/trip-ten-rv/status", {"action": "start"}, 404)
+    post(client, "transport-trips/trip-ten-rv/status", tap("start"), 404)
     post(client, "transport-trips/trip-cancel/status", {"action": "cancel"}, 200)
-    post(client, "transport-trips/trip-cancel/status", {"action": "start"}, 409)
+    post(client, "transport-trips/trip-cancel/status", tap("start"), 409)
     for sql in (
         "UPDATE boarding_scans SET event = 'absent' WHERE trip_id = 'trip-ten-nb'",
         "DELETE FROM boarding_scans WHERE trip_id = 'trip-ten-nb'",

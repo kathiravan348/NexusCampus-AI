@@ -5,7 +5,12 @@ import {
   type TransportTripStatus,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useTransportRoutes, useTransportTrips, useVehicles } from "@nexus/services";
+import {
+  useRecordBoardingScan,
+  useTransportRoutes,
+  useTransportTrips,
+  useVehicles,
+} from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -46,6 +51,8 @@ export function TripsTab() {
     ...(status === "" ? {} : { status }),
   });
   const routes = useTransportRoutes();
+  // Keeps the sender of queued scans ready, so that they leave before the end of the trip does.
+  useRecordBoardingScan();
   const vehicles = useVehicles();
 
   const routeById = useMemo(
