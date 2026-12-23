@@ -14,6 +14,7 @@ import {
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AskedPermissions } from "./CatalogueTab";
+import { InstallActions } from "./InstallActions";
 import { card, MoreRows, useFormats } from "./shared";
 
 const INSTALL = {
@@ -88,11 +89,12 @@ function InstallCard({
   const t = useText();
   const { time } = useFormats();
   const status = INSTALL[install.status];
+  const name = extension?.name ?? t("m76.install.unknown");
   return (
     <li className={card}>
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-semibold text-text-primary">
-          {extension?.name ?? t("m76.install.unknown")} {version?.version}
+          {name} {version?.version}
         </h3>
         <Badge tone={status.tone}>{t(status.key)}</Badge>
         {extension && extension.status !== "listed" && (
@@ -114,7 +116,7 @@ function InstallCard({
       )}
       {install.rejectionReason !== null && <p>{install.rejectionReason}</p>}
       {version && <AskedPermissions version={version} />}
-      {install.status === "installed" && (
+      {(install.status === "installed" || install.status === "approved") && (
         <p>
           {t("m76.install.granted")}{" "}
           {install.grantedPermissions.length === 0 ? (
@@ -143,6 +145,7 @@ function InstallCard({
         </ul>
       )}
       {review?.notes && <p>{review.notes}</p>}
+      <InstallActions row={install} name={name} version={version} />
     </li>
   );
 }

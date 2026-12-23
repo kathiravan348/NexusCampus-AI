@@ -52,7 +52,7 @@ describe("Marketplace (M76)", () => {
     expect(widgets.getByText("Review passed")).toBeVisible();
     expect(widgets.getAllByText("Passed")).toHaveLength(4);
     expect(installs.getByText("Waiting for approval")).toBeVisible();
-    expect(installs.queryByRole("button")).not.toBeInTheDocument();
+    expect(widgets.getAllByRole("button")).toHaveLength(1);
   });
 
   it("warns about a withdrawn extension that did not pass its review", async () => {

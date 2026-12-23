@@ -164,3 +164,19 @@ export const ExtensionInstallSchema = z
     }
   });
 export type ExtensionInstall = z.infer<typeof ExtensionInstallSchema>;
+
+/** Asks for one reviewed version; who asks, and when, comes from the server (D272). */
+export const ExtensionRequestInputSchema = z.strictObject({ versionId: IdSchema });
+export type ExtensionRequestInput = z.infer<typeof ExtensionRequestInputSchema>;
+
+/** The rights the approver ticked. The server refuses one the version did not declare or the approver lacks. */
+export const ExtensionApprovalInputSchema = z.strictObject({
+  grantedPermissions: z
+    .array(PermissionCodeSchema.refine(allowedCode, "Sealed data and secrets are forbidden"))
+    .max(50)
+    .refine(unique, "Granted permissions must be unique"),
+});
+export type ExtensionApprovalInput = z.infer<typeof ExtensionApprovalInputSchema>;
+
+export const ExtensionRejectionInputSchema = z.strictObject({ reason: trimmed(300) });
+export type ExtensionRejectionInput = z.infer<typeof ExtensionRejectionInputSchema>;

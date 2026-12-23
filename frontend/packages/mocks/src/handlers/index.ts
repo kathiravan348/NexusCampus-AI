@@ -142,6 +142,7 @@ import { m75Handlers } from "./m75";
 import { m75HubWriteHandlers } from "./m75-hub-writes";
 import { m75WriteHandlers } from "./m75-writes";
 import { m76Handlers } from "./m76";
+import { m76WriteHandlers } from "./m76-writes";
 import { m77Handlers } from "./m77";
 import { m78Handlers } from "./m78";
 import { m79Handlers } from "./m79";
@@ -317,6 +318,7 @@ export const handlers: HttpHandler[] = [
   ...m75WriteHandlers,
   ...m75HubWriteHandlers,
   ...m76Handlers,
+  ...m76WriteHandlers,
   ...m77Handlers,
   ...m78Handlers,
   ...m79Handlers,

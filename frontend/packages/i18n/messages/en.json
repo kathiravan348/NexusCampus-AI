@@ -36947,6 +36947,86 @@
     "message": "Not passed",
     "description": "Result of one safety check."
   },
+  "m76.ask.button": {
+    "message": "Ask to add",
+    "description": "Button that asks for an extension."
+  },
+  "m76.ask.title": {
+    "message": "Ask to add {name} {version}?",
+    "description": "Question before asking for an extension."
+  },
+  "m76.ask.body": {
+    "message": "Someone who may approve decides what it is allowed to do.",
+    "description": "Explains asking for an extension."
+  },
+  "m76.ask.done": {
+    "message": "Asked. Someone who may approve has to allow it.",
+    "description": "Shown after asking for an extension."
+  },
+  "m76.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a marketplace change was saved."
+  },
+  "m76.action.approve": {
+    "message": "Approve",
+    "description": "Button that approves an extension."
+  },
+  "m76.action.approveTitle": {
+    "message": "Approve {name}?",
+    "description": "Question before approving an extension."
+  },
+  "m76.action.approveBody": {
+    "message": "It can do only what you tick here. Without a right it needs, a part of it may not work.",
+    "description": "Explains approving an extension."
+  },
+  "m76.action.approveRights": {
+    "message": "What it may do",
+    "description": "Heading of the rights to tick for an extension."
+  },
+  "m76.action.notYours": {
+    "message": "You do not have this right, so you cannot give it.",
+    "description": "Shown beside a right the approver does not hold."
+  },
+  "m76.action.refuse": {
+    "message": "Turn down",
+    "description": "Button that refuses an extension."
+  },
+  "m76.action.refuseTitle": {
+    "message": "Turn down {name}?",
+    "description": "Question before refusing an extension."
+  },
+  "m76.action.refuseBody": {
+    "message": "It is not installed. It can be asked for again.",
+    "description": "Explains refusing an extension."
+  },
+  "m76.action.refuseReason": {
+    "message": "Reason",
+    "description": "Field for the reason an extension was refused."
+  },
+  "m76.action.install": {
+    "message": "Install",
+    "description": "Button that installs an approved extension."
+  },
+  "m76.action.installTitle": {
+    "message": "Install {name}?",
+    "description": "Question before installing an extension."
+  },
+  "m76.action.installBody": {
+    "message": "It starts working for your institution at once, with the rights that were allowed.",
+    "description": "Explains installing an extension."
+  },
+  "m76.action.remove": {
+    "message": "Remove",
+    "description": "Button that removes an installed extension."
+  },
+  "m76.action.removeTitle": {
+    "message": "Remove {name}?",
+    "description": "Question before removing an extension."
+  },
+  "m76.action.removeBody": {
+    "message": "It stops at once and loses every right. To use it again, it must be asked for and approved again.",
+    "description": "Explains removing an extension."
+  },
   "m77.permission.appsRead": {
     "message": "View mobile apps",
     "description": "Permission description: View mobile apps."
