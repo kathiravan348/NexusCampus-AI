@@ -37403,6 +37403,14 @@
     "message": "Its version number cannot be used again.",
     "description": "Explains stopping a build."
   },
+  "m77.build.failure.compile": {
+    "message": "The app could not be put together.",
+    "description": "Reason why a build failed: the build tools stopped with an error."
+  },
+  "m77.build.failure.platform": {
+    "message": "Apps for iPhone and iPad cannot be built here yet.",
+    "description": "Reason why a build for iOS failed."
+  },
   "m77.buildStatus.queued": {
     "message": "Waiting",
     "description": "State of a build."

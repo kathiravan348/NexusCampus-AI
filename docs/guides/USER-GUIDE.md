@@ -1033,7 +1033,7 @@ Open **Mobile apps** to see your institution's own app.
 **With the right to manage apps**
 
 - **Edit** changes the app's name, the name under the icon and the main language, or the texts of a store page. People see the change with the next version.
-- **Ask for a build** makes a new version. It must be higher than the last one, and only one build per platform runs at a time. **Stop** ends a build that is under way.
+- **Ask for a build** makes a new version. It must be higher than the last one, and only one build per platform runs at a time. **Stop** ends a build that is under way. When a build fails, the app says why. Apps for iPhone and iPad cannot be built yet.
 - **Start using** puts a draft app into use. **Retire** ends an app for good; people who have it keep it.
 
 **With the right to send releases**
