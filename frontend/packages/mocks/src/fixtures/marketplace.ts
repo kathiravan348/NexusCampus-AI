@@ -267,7 +267,6 @@ export const MKT_INSTALLS: readonly ExtensionInstall[] = [
     extensionId: MKT_EXTENSION.library,
     versionId: MKT_VERSION.library,
     status: "removed",
-    grantedPermissions: ["m01.institution.read"],
     requestedByStaffProfileId: GATE_STAFF.hm,
     approvedByStaffProfileId: GATE_STAFF.hm,
     approvedAt,
