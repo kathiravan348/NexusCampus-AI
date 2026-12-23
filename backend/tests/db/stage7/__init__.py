@@ -20,6 +20,10 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "esg_report_drafts",
+    "esg_carbon_reports",
+    "esg_emission_factors",
+    "esg_resource_records",
     "vehicle_trackers",
     "iot_energy_suggestions",
     "iot_energy_meters",
