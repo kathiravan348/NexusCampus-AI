@@ -66,7 +66,7 @@
 | NEX-677 | Screens (M76): marketplace, installs and reviews, read only (D253) — **SP** | C | done | Claude | 758 |
 | NEX-767 | Marketplace actions (M76): ask for, approve with chosen rights, install and remove (D253) — **SP** | C | done | Claude | 677 |
 | NEX-678 | Screens (M78): website builder, read only (D254) — **SP** | C | done | Claude | 759 |
-| NEX-768 | Website publishing (M78): publish and take down pages, put the site online, its address, decide on AI drafts (D254, D273) — **SP** | C | planned | → Claude | 678 |
+| NEX-768 | Website publishing (M78): publish and take down pages, put the site online, its address, decide on AI drafts (D254, D273) — **SP** | C | done | Claude | 678 |
 | NEX-782 | Write web pages (M78): new page, edit its blocks and search text, throw a draft away; split from NEX-768 (D273) — **SP** | C | draft | — | 768 |
 | NEX-679 | Screens (M77): white-label app profiles, builds and store pages, read only (D255) — **SP** | C | done | Claude | 760 |
 | NEX-769 | Mobile app actions (M77): edit profiles and store pages, ask for builds, send releases, rotate keys (D255) — **SP** | C | draft | — | 679 |
