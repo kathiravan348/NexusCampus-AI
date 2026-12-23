@@ -81,7 +81,7 @@
 | NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | done | Claude | 683 |
 | NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0133` | D | done | Claude | 656–684 |
 | NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0134` | D | done | Claude | 685 |
-| NEX-687 | Build: DB + API (reads, writes) for M74 datasets, report definitions, runs, schedules, dashboards, NL report drafts (AI) — migration `0135` | D | planned | → Claude | 686 |
+| NEX-687 | Build: DB + API (reads, writes) for M74 datasets, report definitions, runs, schedules, dashboards, NL report drafts (AI) — migration `0135` | D | done | Claude | 686 |
 | NEX-688 | Build: M74 report engine — query runner under the viewer's permissions and row filters (no sealed columns), CSV / XLSX / PDF exports (D126 files), schedule worker, audited runs | D | draft | — | 687 |
 | NEX-689 | Build: DB + API (reads, writes) for M82 status and incidents, certifications, sub-processors, per-tenant residency reports; public trust page without tenant data — migration `0136` | D | draft | — | 687 |
 | NEX-690 | Build: DB + API (reads, writes) for M75 API clients and scopes, webhook subscriptions and deliveries, integration connections, sync jobs, mapping suggestions (AI) — migration `0137` | D | draft | — | 689 |
