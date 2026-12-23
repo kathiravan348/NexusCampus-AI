@@ -1032,6 +1032,10 @@
     "valid": true
   },
   {
+    "text": "AI का सुझाया पाठ",
+    "valid": true
+  },
+  {
     "text": "AI का सुझाव",
     "valid": true
   },
@@ -1481,6 +1485,10 @@
   },
   {
     "text": "AI பரிந்துரைகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "AI பரிந்துரைத்த உரை",
     "valid": true
   },
   {
@@ -2544,6 +2552,10 @@
     "valid": true
   },
   {
+    "text": "All institutions",
+    "valid": true
+  },
+  {
     "text": "All internships",
     "valid": true
   },
@@ -3193,6 +3205,10 @@
   },
   {
     "text": "Approved with conditions",
+    "valid": true
+  },
+  {
+    "text": "Approved {time}",
     "valid": true
   },
   {
@@ -4116,6 +4132,10 @@
     "valid": true
   },
   {
+    "text": "Borewell water",
+    "valid": true
+  },
+  {
     "text": "Borrowed {issued} · due {due}",
     "valid": true
   },
@@ -4613,6 +4633,10 @@
   },
   {
     "text": "Carbon dioxide: {value} ppm",
+    "valid": true
+  },
+  {
+    "text": "Carbon reports",
     "valid": true
   },
   {
@@ -6061,6 +6085,10 @@
   },
   {
     "text": "Compliance",
+    "valid": true
+  },
+  {
+    "text": "Composted waste",
     "valid": true
   },
   {
@@ -7640,6 +7668,10 @@
     "valid": true
   },
   {
+    "text": "Diesel",
+    "valid": true
+  },
+  {
     "text": "Diet tags",
     "valid": true
   },
@@ -8456,6 +8488,10 @@
     "valid": true
   },
   {
+    "text": "Electricity",
+    "valid": true
+  },
+  {
     "text": "Elevated",
     "valid": true
   },
@@ -8529,6 +8565,10 @@
   },
   {
     "text": "Emerging",
+    "valid": true
+  },
+  {
+    "text": "Emission factors",
     "valid": true
   },
   {
@@ -8728,7 +8768,15 @@
     "valid": true
   },
   {
+    "text": "Energy",
+    "valid": true
+  },
+  {
     "text": "Energy ideas",
+    "valid": true
+  },
+  {
+    "text": "Energy, water, waste and carbon reports",
     "valid": true
   },
   {
@@ -9641,6 +9689,10 @@
   },
   {
     "text": "Enter whole minutes between 1 and 600.",
+    "valid": true
+  },
+  {
+    "text": "Entered by hand",
     "valid": true
   },
   {
@@ -10564,6 +10616,10 @@
     "valid": true
   },
   {
+    "text": "For one room or building only",
+    "valid": true
+  },
+  {
     "text": "For our own testing",
     "valid": true
   },
@@ -10753,6 +10809,10 @@
   },
   {
     "text": "GPA {scale, number} இல் {gpa}",
+    "valid": true
+  },
+  {
+    "text": "Gas",
     "valid": true
   },
   {
@@ -11165,6 +11225,10 @@
   },
   {
     "text": "Hazard",
+    "valid": true
+  },
+  {
+    "text": "Hazardous waste",
     "valid": true
   },
   {
@@ -11605,6 +11669,10 @@
   },
   {
     "text": "Import overrides",
+    "valid": true
+  },
+  {
+    "text": "Imported",
     "valid": true
   },
   {
@@ -13161,6 +13229,10 @@
   },
   {
     "text": "Main navigation",
+    "valid": true
+  },
+  {
+    "text": "Mains water",
     "valid": true
   },
   {
@@ -14980,6 +15052,10 @@
     "valid": true
   },
   {
+    "text": "No carbon reports.",
+    "valid": true
+  },
+  {
     "text": "No certificate.",
     "valid": true
   },
@@ -15209,6 +15285,10 @@
   },
   {
     "text": "No emergency access has happened.",
+    "valid": true
+  },
+  {
+    "text": "No emission factors.",
     "valid": true
   },
   {
@@ -16132,6 +16212,10 @@
     "valid": true
   },
   {
+    "text": "No usage recorded.",
+    "valid": true
+  },
+  {
     "text": "No users match.",
     "valid": true
   },
@@ -16425,6 +16509,10 @@
   },
   {
     "text": "Not taken up",
+    "valid": true
+  },
+  {
+    "text": "Not used",
     "valid": true
   },
   {
@@ -17360,6 +17448,10 @@
     "valid": true
   },
   {
+    "text": "Own solar power",
+    "valid": true
+  },
+  {
     "text": "Owner: {name}",
     "valid": true
   },
@@ -17916,6 +18008,22 @@
     "valid": true
   },
   {
+    "text": "Per kWh: {value} kg CO₂e",
+    "valid": true
+  },
+  {
+    "text": "Per kg: {value} kg CO₂e",
+    "valid": true
+  },
+  {
+    "text": "Per km: {value} kg CO₂e",
+    "valid": true
+  },
+  {
+    "text": "Per litre: {value} kg CO₂e",
+    "valid": true
+  },
+  {
     "text": "Percent",
     "valid": true
   },
@@ -18165,6 +18273,10 @@
   },
   {
     "text": "Plan trip",
+    "valid": true
+  },
+  {
+    "text": "Plane",
     "valid": true
   },
   {
@@ -18940,6 +19052,10 @@
     "valid": true
   },
   {
+    "text": "Rainwater",
+    "valid": true
+  },
+  {
     "text": "Raise a request",
     "valid": true
   },
@@ -19009,6 +19125,10 @@
   },
   {
     "text": "Read and edit",
+    "valid": true
+  },
+  {
+    "text": "Read from a meter",
     "valid": true
   },
   {
@@ -19636,6 +19756,10 @@
     "valid": true
   },
   {
+    "text": "Recycled waste",
+    "valid": true
+  },
+  {
     "text": "Reference",
     "valid": true
   },
@@ -20109,6 +20233,10 @@
   },
   {
     "text": "Reports & dashboards",
+    "valid": true
+  },
+  {
+    "text": "Reports multiply what was used by these factors. Your own factor is used before the general one.",
     "valid": true
   },
   {
@@ -21709,6 +21837,10 @@
   },
   {
     "text": "See expected visitors, the gate log and gate restrictions.",
+    "valid": true
+  },
+  {
+    "text": "See how much your institution uses and what that means for the climate.",
     "valid": true
   },
   {
@@ -23476,6 +23608,10 @@
     "valid": true
   },
   {
+    "text": "Sustainability",
+    "valid": true
+  },
+  {
     "text": "Switch institution",
     "valid": true
   },
@@ -23917,6 +24053,10 @@
   },
   {
     "text": "Text override saved.",
+    "valid": true
+  },
+  {
+    "text": "Text suggested by AI",
     "valid": true
   },
   {
@@ -24688,6 +24828,10 @@
     "valid": true
   },
   {
+    "text": "This report is not approved. Do not quote its numbers.",
+    "valid": true
+  },
+  {
     "text": "This request changed or its window is not open. Refresh and try again.",
     "valid": true
   },
@@ -24988,6 +25132,10 @@
     "valid": true
   },
   {
+    "text": "Total of {people} people",
+    "valid": true
+  },
+  {
     "text": "Total open: {amount}",
     "valid": true
   },
@@ -24997,6 +25145,10 @@
   },
   {
     "text": "Total: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Total: {value} kg CO₂e",
     "valid": true
   },
   {
@@ -25017,6 +25169,10 @@
   },
   {
     "text": "Tracker: {provider}",
+    "valid": true
+  },
+  {
+    "text": "Train",
     "valid": true
   },
   {
@@ -25225,6 +25381,10 @@
   },
   {
     "text": "Tutoring",
+    "valid": true
+  },
+  {
+    "text": "Two-wheeler",
     "valid": true
   },
   {
@@ -26576,6 +26736,10 @@
     "valid": true
   },
   {
+    "text": "Walking or cycling",
+    "valid": true
+  },
+  {
     "text": "Wallet",
     "valid": true
   },
@@ -26616,11 +26780,23 @@
     "valid": true
   },
   {
+    "text": "Waste",
+    "valid": true
+  },
+  {
+    "text": "Waste sent to landfill",
+    "valid": true
+  },
+  {
     "text": "Watch",
     "valid": true
   },
   {
     "text": "Watching closely",
+    "valid": true
+  },
+  {
+    "text": "Water",
     "valid": true
   },
   {
@@ -27040,6 +27216,10 @@
     "valid": true
   },
   {
+    "text": "Written from the totals only. A person decides, and using it does not approve the report.",
+    "valid": true
+  },
+  {
     "text": "Written off",
     "valid": true
   },
@@ -27349,6 +27529,10 @@
   },
   {
     "text": "Your modules",
+    "valid": true
+  },
+  {
+    "text": "Your own",
     "valid": true
   },
   {
@@ -27665,6 +27849,18 @@
   },
   {
     "text": "xAPI",
+    "valid": true
+  },
+  {
+    "text": "{activity}: {quantity}, {value} kg CO₂e",
+    "valid": true
+  },
+  {
+    "text": "{activity}: {quantity}, {value} किग्रा CO₂e",
+    "valid": true
+  },
+  {
+    "text": "{activity}: {quantity}, {value} கிகி CO₂e",
     "valid": true
   },
   {
@@ -30140,6 +30336,14 @@
     "valid": true
   },
   {
+    "text": "{people} लोगों का कुल",
+    "valid": true
+  },
+  {
+    "text": "{people} பேரின் மொத்தம்",
+    "valid": true
+  },
+  {
     "text": "{percent}%",
     "valid": true
   },
@@ -30816,7 +31020,47 @@
     "valid": true
   },
   {
+    "text": "{value} kWh",
+    "valid": true
+  },
+  {
+    "text": "{value} kg",
+    "valid": true
+  },
+  {
+    "text": "{value} km",
+    "valid": true
+  },
+  {
+    "text": "{value} litres",
+    "valid": true
+  },
+  {
     "text": "{value} {unit}",
+    "valid": true
+  },
+  {
+    "text": "{value} किग्रा",
+    "valid": true
+  },
+  {
+    "text": "{value} किमी",
+    "valid": true
+  },
+  {
+    "text": "{value} लीटर",
+    "valid": true
+  },
+  {
+    "text": "{value} கிகி",
+    "valid": true
+  },
+  {
+    "text": "{value} கிமீ",
+    "valid": true
+  },
+  {
+    "text": "{value} லிட்டர்",
     "valid": true
   },
   {
@@ -31736,6 +31980,10 @@
     "valid": true
   },
   {
+    "text": "अपनाया गया",
+    "valid": true
+  },
+  {
     "text": "अपनी ऑनलाइन रसीद से भुगतान संदर्भ दर्ज करें।",
     "valid": true
   },
@@ -31773,6 +32021,10 @@
   },
   {
     "text": "अपनी सूचना प्राथमिकताएँ सेट करें",
+    "valid": true
+  },
+  {
+    "text": "अपनी सौर ऊर्जा",
     "valid": true
   },
   {
@@ -33396,6 +33648,10 @@
     "valid": true
   },
   {
+    "text": "आपका अपना",
+    "valid": true
+  },
+  {
     "text": "आपका अपना ऐप, उसके बिल्ड और स्टोर पृष्ठ",
     "valid": true
   },
@@ -33813,6 +34069,10 @@
   },
   {
     "text": "आयात किए गए ओवरराइड लागू नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "आयात किया गया",
     "valid": true
   },
   {
@@ -35216,6 +35476,10 @@
     "valid": true
   },
   {
+    "text": "उत्सर्जन गुणांक",
+    "valid": true
+  },
+  {
     "text": "उद्देश्य",
     "valid": true
   },
@@ -35484,11 +35748,19 @@
     "valid": true
   },
   {
+    "text": "ऊर्जा",
+    "valid": true
+  },
+  {
     "text": "ऊर्जा सुझाव",
     "valid": true
   },
   {
     "text": "ऊर्जा सुझावों पर निर्णय लें",
+    "valid": true
+  },
+  {
+    "text": "ऊर्जा, पानी, कचरा और कार्बन रिपोर्ट",
     "valid": true
   },
   {
@@ -36472,6 +36744,10 @@
     "valid": true
   },
   {
+    "text": "कचरा",
+    "valid": true
+  },
+  {
     "text": "कटौतियाँ",
     "valid": true
   },
@@ -37096,6 +37372,10 @@
     "valid": true
   },
   {
+    "text": "कार्बन रिपोर्ट",
+    "valid": true
+  },
+  {
     "text": "कार्य",
     "valid": true
   },
@@ -37564,6 +37844,10 @@
     "valid": true
   },
   {
+    "text": "कुल: {value} किग्रा CO₂e",
+    "valid": true
+  },
+  {
     "text": "कूपन",
     "valid": true
   },
@@ -37612,11 +37896,19 @@
     "valid": true
   },
   {
+    "text": "केवल एक कमरे या भवन के लिए",
+    "valid": true
+  },
+  {
     "text": "केवल ओवरराइड किए गए",
     "valid": true
   },
   {
     "text": "केवल कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "केवल कुल आँकड़ों से लिखा गया। निर्णय व्यक्ति लेता है, और इसे अपनाने से रिपोर्ट मंज़ूर नहीं होती।",
     "valid": true
   },
   {
@@ -37896,7 +38188,15 @@
     "valid": true
   },
   {
+    "text": "कोई उत्सर्जन गुणांक नहीं।",
+    "valid": true
+  },
+  {
     "text": "कोई उपकरण नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई उपयोग दर्ज नहीं।",
     "valid": true
   },
   {
@@ -37949,6 +38249,10 @@
   },
   {
     "text": "कोई कर्मचारी चुनें",
+    "valid": true
+  },
+  {
+    "text": "कोई कार्बन रिपोर्ट नहीं।",
     "valid": true
   },
   {
@@ -38892,6 +39196,10 @@
     "valid": true
   },
   {
+    "text": "खतरनाक कचरा",
+    "valid": true
+  },
+  {
     "text": "खराब",
     "valid": true
   },
@@ -39013,6 +39321,10 @@
   },
   {
     "text": "खाते देखें और जर्नल प्रविष्टियाँ दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "खाद बनाया गया कचरा",
     "valid": true
   },
   {
@@ -39385,6 +39697,10 @@
   },
   {
     "text": "गैर-सरकारी संगठन",
+    "valid": true
+  },
+  {
+    "text": "गैस",
     "valid": true
   },
   {
@@ -40960,6 +41276,10 @@
     "valid": true
   },
   {
+    "text": "डीज़ल",
+    "valid": true
+  },
+  {
     "text": "डेटा अनुरोध",
     "valid": true
   },
@@ -41820,6 +42140,10 @@
     "valid": true
   },
   {
+    "text": "देखें कि आपका संस्थान कितना उपयोग करता है और जलवायु पर उसका क्या असर है।",
+    "valid": true
+  },
+  {
     "text": "देखें कि आपकी सार्वजनिक वेबसाइट पर क्या है और कौन से पृष्ठ अभी प्रकाशित नहीं हैं।",
     "valid": true
   },
@@ -42024,6 +42348,10 @@
     "valid": true
   },
   {
+    "text": "दोपहिया",
+    "valid": true
+  },
+  {
     "text": "दोहरा भुगतान प्राप्तकर्ता",
     "valid": true
   },
@@ -42193,6 +42521,10 @@
   },
   {
     "text": "नया संस्करण सहेजा गया — अभिभावकों से फिर सहमति माँगी जाती है",
+    "valid": true
+  },
+  {
+    "text": "नल का पानी",
     "valid": true
   },
   {
@@ -43452,6 +43784,10 @@
     "valid": true
   },
   {
+    "text": "पर्यावरण और ऊर्जा",
+    "valid": true
+  },
+  {
     "text": "पर्सेंटाइल {percentile}",
     "valid": true
   },
@@ -43816,6 +44152,10 @@
     "valid": true
   },
   {
+    "text": "पानी",
+    "valid": true
+  },
+  {
     "text": "पाने वाले कर्मचारी: {count}",
     "valid": true
   },
@@ -44017,6 +44357,10 @@
   },
   {
     "text": "पुनः स्टॉक सुझाव स्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "पुनर्चक्रित कचरा",
     "valid": true
   },
   {
@@ -44456,6 +44800,10 @@
     "valid": true
   },
   {
+    "text": "पैदल या साइकिल",
+    "valid": true
+  },
+  {
     "text": "पैनल",
     "valid": true
   },
@@ -44604,11 +44952,23 @@
     "valid": true
   },
   {
+    "text": "प्रति kWh: {value} किग्रा CO₂e",
+    "valid": true
+  },
+  {
     "text": "प्रति इकाई मूल्य ({currency})",
     "valid": true
   },
   {
     "text": "प्रति कर्मचारी विद्यार्थी",
+    "valid": true
+  },
+  {
+    "text": "प्रति किग्रा: {value} किग्रा CO₂e",
+    "valid": true
+  },
+  {
+    "text": "प्रति किमी: {value} किग्रा CO₂e",
     "valid": true
   },
   {
@@ -44629,6 +44989,10 @@
   },
   {
     "text": "प्रति मिनट {limit} अनुरोध तक",
+    "valid": true
+  },
+  {
+    "text": "प्रति लीटर: {value} किग्रा CO₂e",
     "valid": true
   },
   {
@@ -46728,6 +47092,10 @@
     "valid": true
   },
   {
+    "text": "बोरवेल का पानी",
+    "valid": true
+  },
+  {
     "text": "बोर्डिंग दर्ज करें",
     "valid": true
   },
@@ -47293,6 +47661,10 @@
   },
   {
     "text": "मंज़ूर, अभी स्थापित नहीं",
+    "valid": true
+  },
+  {
+    "text": "मंज़ूरी {time}",
     "valid": true
   },
   {
@@ -47953,6 +48325,10 @@
   },
   {
     "text": "मीटर रीडिंग: {value} लीटर",
+    "valid": true
+  },
+  {
+    "text": "मीटर से लिया गया",
     "valid": true
   },
   {
@@ -48796,6 +49172,10 @@
     "valid": true
   },
   {
+    "text": "यह रिपोर्ट मंज़ूर नहीं है। इसके आँकड़े उद्धृत न करें।",
+    "valid": true
+  },
+  {
     "text": "यह वही डिवाइस है जिसका आप अभी उपयोग कर रहे हैं। आप साइन आउट हो जाएँगे और इसका डेटा हटा दिया जाएगा।",
     "valid": true
   },
@@ -49500,6 +49880,10 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट में उपयोग को इन गुणांकों से गुणा किया जाता है। आपका अपना गुणांक सामान्य गुणांक से पहले लागू होता है।",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट समय-सारणी प्रबंधित करें",
     "valid": true
   },
@@ -49621,6 +50005,10 @@
   },
   {
     "text": "रेफ़रल",
+    "valid": true
+  },
+  {
+    "text": "रेल",
     "valid": true
   },
   {
@@ -49948,6 +50336,10 @@
     "valid": true
   },
   {
+    "text": "लैंडफ़िल भेजा कचरा",
+    "valid": true
+  },
+  {
     "text": "लॉक",
     "valid": true
   },
@@ -50149,6 +50541,10 @@
   },
   {
     "text": "वर्ष स्तर",
+    "valid": true
+  },
+  {
+    "text": "वर्षा जल",
     "valid": true
   },
   {
@@ -52948,6 +53344,10 @@
     "valid": true
   },
   {
+    "text": "सभी संस्थान",
+    "valid": true
+  },
+  {
     "text": "सभी सत्र उपयोग हुए",
     "valid": true
   },
@@ -55452,6 +55852,10 @@
     "valid": true
   },
   {
+    "text": "हवाई जहाज़",
+    "valid": true
+  },
+  {
     "text": "हस्तक्षेप",
     "valid": true
   },
@@ -56820,6 +57224,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கைகள் பயன்பாட்டை இந்தக் காரணிகளால் பெருக்குகின்றன. பொதுக் காரணிக்கு முன் உங்கள் சொந்தக் காரணி பயன்படுத்தப்படும்.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கைகள், தகவல் பலகைகள், திட்டமிட்ட ஏற்றுமதிகள்",
     "valid": true
   },
@@ -57700,6 +58108,10 @@
     "valid": true
   },
   {
+    "text": "ஆபத்தான கழிவு",
+    "valid": true
+  },
+  {
     "text": "ஆபத்து",
     "valid": true
   },
@@ -57904,6 +58316,10 @@
     "valid": true
   },
   {
+    "text": "ஆற்றல்",
+    "valid": true
+  },
+  {
     "text": "ஆற்றல் பரிந்துரைகளில் முடிவெடுக்க",
     "valid": true
   },
@@ -57913,6 +58329,10 @@
   },
   {
     "text": "ஆற்றல் யோசனைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஆற்றல், நீர், கழிவு, கார்பன் அறிக்கைகள்",
     "valid": true
   },
   {
@@ -57945,6 +58365,10 @@
   },
   {
     "text": "ஆளும் மன்றம்",
+    "valid": true
+  },
+  {
+    "text": "ஆழ்துளைக் கிணற்று நீர்",
     "valid": true
   },
   {
@@ -58529,6 +58953,10 @@
   },
   {
     "text": "இந்த அமர்வைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
     "valid": true
   },
   {
@@ -60512,6 +60940,10 @@
     "valid": true
   },
   {
+    "text": "இருசக்கர வாகனம்",
+    "valid": true
+  },
+  {
     "text": "இருண்ட",
     "valid": true
   },
@@ -60565,6 +60997,10 @@
   },
   {
     "text": "இறக்குமதி செய்த மேலெழுதல்களைப் பயன்படுத்த முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இறக்குமதி செய்யப்பட்டது",
     "valid": true
   },
   {
@@ -60924,6 +61360,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் சொந்தம்",
+    "valid": true
+  },
+  {
     "text": "உங்கள் தரவு இந்தச் சாவிகளால் மறையாக்கம் செய்யப்பட்டுள்ளது. நீங்கள் விலகும்போது சாவிகள் அழிக்கப்படும்; தரவை மீண்டும் ஒருபோதும் படிக்க முடியாது.",
     "valid": true
   },
@@ -61037,6 +61477,10 @@
   },
   {
     "text": "உங்கள் நிறுவனம் உங்களை எப்படித் தொடர்புகொள்ள வேண்டும் எனத் தேர்ந்தெடுக்கவும். நிர்வாகிகள் செய்திகளைத் திருத்தி, அனுப்பியவற்றையும் பார்க்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் நிறுவனம் எவ்வளவு பயன்படுத்துகிறது, அது காலநிலையை எப்படிப் பாதிக்கிறது என்பதைப் பாருங்கள்.",
     "valid": true
   },
   {
@@ -61480,6 +61924,14 @@
     "valid": true
   },
   {
+    "text": "உமிழ்வு காரணிகள்",
+    "valid": true
+  },
+  {
+    "text": "உமிழ்வு காரணிகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "உயர்",
     "valid": true
   },
@@ -61493,6 +61945,10 @@
   },
   {
     "text": "உயர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "உரமாக்கிய கழிவு",
     "valid": true
   },
   {
@@ -62380,11 +62836,19 @@
     "valid": true
   },
   {
+    "text": "எரிவாயு",
+    "valid": true
+  },
+  {
     "text": "எல்லா அமர்வுகளும் பயன்படுத்தப்பட்டன",
     "valid": true
   },
   {
     "text": "எல்லா இடங்களிலும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா நிறுவனங்களும்",
     "valid": true
   },
   {
@@ -62892,6 +63356,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் அளித்தது {time}",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் கொடு",
     "valid": true
   },
@@ -62952,6 +63420,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு kWh-க்கு: {value} கிகி CO₂e",
+    "valid": true
+  },
+  {
     "text": "ஒரு அட்டையைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -62969,6 +63441,10 @@
   },
   {
     "text": "ஒரு அணியை உருவாக்கி குறைந்தது ஒரு செயலில் உள்ள பயிற்சியாளரை நியமிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு அறை அல்லது கட்டடத்திற்கு மட்டும்",
     "valid": true
   },
   {
@@ -63001,6 +63477,14 @@
   },
   {
     "text": "ஒரு காரணத்தைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு கிகி-க்கு: {value} கிகி CO₂e",
+    "valid": true
+  },
+  {
+    "text": "ஒரு கிமீ-க்கு: {value} கிகி CO₂e",
     "valid": true
   },
   {
@@ -63121,6 +63605,10 @@
   },
   {
     "text": "ஒரு மாணவர் குழுவில் ஒருமுறை மட்டுமே இருக்க முடியும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு லிட்டருக்கு: {value} கிகி CO₂e",
     "valid": true
   },
   {
@@ -64404,6 +64892,10 @@
     "valid": true
   },
   {
+    "text": "கழிவு",
+    "valid": true
+  },
+  {
     "text": "கவனமாகக் கையாள வேண்டியது",
     "valid": true
   },
@@ -64757,6 +65249,14 @@
   },
   {
     "text": "கார்",
+    "valid": true
+  },
+  {
+    "text": "கார்பன் அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "கார்பன் அறிக்கைகள் இல்லை.",
     "valid": true
   },
   {
@@ -65144,6 +65644,10 @@
     "valid": true
   },
   {
+    "text": "குப்பைக் கிடங்கிற்கு அனுப்பிய கழிவு",
+    "valid": true
+  },
+  {
     "text": "குறி",
     "valid": true
   },
@@ -65500,6 +66004,10 @@
     "valid": true
   },
   {
+    "text": "குழாய் நீர்",
+    "valid": true
+  },
+  {
     "text": "குழு",
     "valid": true
   },
@@ -65797,6 +66305,10 @@
   },
   {
     "text": "கையால் இட்ட கையொப்பம்",
+    "valid": true
+  },
+  {
+    "text": "கையால் உள்ளிடப்பட்டது",
     "valid": true
   },
   {
@@ -68008,6 +68520,10 @@
     "valid": true
   },
   {
+    "text": "சொந்தச் சூரிய மின்சாரம்",
+    "valid": true
+  },
+  {
     "text": "சொந்தப் பதிவுகள் மட்டும்",
     "valid": true
   },
@@ -68121,6 +68637,10 @@
   },
   {
     "text": "டிராக்கர்: {provider}",
+    "valid": true
+  },
+  {
+    "text": "டீசல்",
     "valid": true
   },
   {
@@ -70444,6 +70964,10 @@
     "valid": true
   },
   {
+    "text": "நடை அல்லது மிதிவண்டி",
+    "valid": true
+  },
+  {
     "text": "நடைபெறுகிறது",
     "valid": true
   },
@@ -71560,6 +72084,10 @@
     "valid": true
   },
   {
+    "text": "நிலைத்தன்மை",
+    "valid": true
+  },
+  {
     "text": "நிலைத்தன்மை அறிக்கைகளை அங்கீகரிக்க",
     "valid": true
   },
@@ -71789,6 +72317,10 @@
   },
   {
     "text": "நீதிமன்றக் கட்டுப்பாடு",
+    "valid": true
+  },
+  {
+    "text": "நீர்",
     "valid": true
   },
   {
@@ -73624,11 +74156,23 @@
     "valid": true
   },
   {
+    "text": "பயன்படுத்தப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பயன்படுத்தப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பயன்படுத்தியது",
     "valid": true
   },
   {
     "text": "பயன்பாடு",
+    "valid": true
+  },
+  {
+    "text": "பயன்பாடு எதுவும் பதிவாகவில்லை.",
     "valid": true
   },
   {
@@ -75984,6 +76528,10 @@
     "valid": true
   },
   {
+    "text": "மறுசுழற்சி செய்த கழிவு",
+    "valid": true
+  },
+  {
     "text": "மறுத்துவிடு",
     "valid": true
   },
@@ -76069,6 +76617,10 @@
   },
   {
     "text": "மற்றொரு பெறுதலைப் பதிவு செய்ய முழுப் பெறுதல் வரலாறு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "மழைநீர்",
     "valid": true
   },
   {
@@ -76549,6 +77101,10 @@
   },
   {
     "text": "மீ.",
+    "valid": true
+  },
+  {
+    "text": "மீட்டரிலிருந்து பெறப்பட்டது",
     "valid": true
   },
   {
@@ -77548,6 +78104,10 @@
     "valid": true
   },
   {
+    "text": "மூலம்: {source}",
+    "valid": true
+  },
+  {
     "text": "மூலை வளைவு",
     "valid": true
   },
@@ -77692,6 +78252,10 @@
     "valid": true
   },
   {
+    "text": "மொத்த எண்களிலிருந்து மட்டும் எழுதப்பட்டது. ஒருவரே முடிவெடுப்பார்; இதைப் பயன்படுத்துவது அறிக்கைக்கு ஒப்புதல் ஆகாது.",
+    "valid": true
+  },
+  {
     "text": "மொத்த எண்ணிக்கையையும் ஒவ்வொரு மாணவருக்கான முடிவையும் பார்க்க ஒரு செயலாக்கத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -77725,6 +78289,10 @@
   },
   {
     "text": "மொத்தம்: {amount}",
+    "valid": true
+  },
+  {
+    "text": "மொத்தம்: {value} கிகி CO₂e",
     "valid": true
   },
   {
@@ -77893,6 +78461,10 @@
   },
   {
     "text": "ரத்துப் பதிவு",
+    "valid": true
+  },
+  {
+    "text": "ரயில்",
     "valid": true
   },
   {
@@ -80001,6 +80573,10 @@
   },
   {
     "text": "விமானப் பயிற்சி",
+    "valid": true
+  },
+  {
+    "text": "விமானம்",
     "valid": true
   },
   {

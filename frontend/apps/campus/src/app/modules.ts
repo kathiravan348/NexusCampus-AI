@@ -79,6 +79,7 @@ import {
   Smartphone,
   Server,
   Radio,
+  Leaf,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -992,6 +993,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m80.devices.manage", "m80.access.read", "m80.energy.decide"],
     offlineLevel: "L0",
     load: () => import("../modules/m80/SmartCampusPage"),
+  },
+  {
+    moduleId: "M81",
+    path: "sustainability",
+    navKey: "m81.nav.title",
+    summaryKey: "m81.nav.summary",
+    icon: Leaf,
+    permission: "m81.sustainability.read",
+    alsoPermissions: ["m81.sustainability.manage", "m81.reports.approve"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m81/SustainabilityPage"),
   },
   {
     moduleId: "M82",

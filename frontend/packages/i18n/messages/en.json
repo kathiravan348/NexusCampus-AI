@@ -36959,6 +36959,262 @@
     "message": "Approve sustainability reports",
     "description": "Permission description: Approve sustainability reports."
   },
+  "m81.nav.title": {
+    "message": "Sustainability",
+    "description": "Menu entry and page title of the sustainability screen."
+  },
+  "m81.nav.summary": {
+    "message": "Energy, water, waste and carbon reports",
+    "description": "Home tile text of the sustainability screen."
+  },
+  "m81.page.intro": {
+    "message": "See how much your institution uses and what that means for the climate.",
+    "description": "Introduction of the sustainability screen."
+  },
+  "m81.tab.usage": {
+    "message": "Usage",
+    "description": "Tab and heading for what was used."
+  },
+  "m81.tab.reports": {
+    "message": "Carbon reports",
+    "description": "Tab and heading for the carbon reports."
+  },
+  "m81.tab.factors": {
+    "message": "Emission factors",
+    "description": "Tab and heading for the factors used in the reports."
+  },
+  "m81.list.truncated": {
+    "message": "Showing {shown} of {total}.",
+    "description": "Shown when a list is longer than what was loaded."
+  },
+  "m81.institution.all": {
+    "message": "All institutions",
+    "description": "Shown when a report covers every institution."
+  },
+  "m81.institution.unknown": {
+    "message": "Institution",
+    "description": "Shown when the name of an institution is not known."
+  },
+  "m81.period": {
+    "message": "{from} to {to}",
+    "description": "A period with its first and last day."
+  },
+  "m81.category.energy": {
+    "message": "Energy",
+    "description": "Heading above records of one kind."
+  },
+  "m81.category.water": {
+    "message": "Water",
+    "description": "Heading above records of one kind."
+  },
+  "m81.category.waste": {
+    "message": "Waste",
+    "description": "Heading above records of one kind."
+  },
+  "m81.category.travel": {
+    "message": "Travel",
+    "description": "Heading above records of one kind."
+  },
+  "m81.source.meter": {
+    "message": "Read from a meter",
+    "description": "Where a record comes from."
+  },
+  "m81.source.manual": {
+    "message": "Entered by hand",
+    "description": "Where a record comes from."
+  },
+  "m81.source.import": {
+    "message": "Imported",
+    "description": "Where a record comes from."
+  },
+  "m81.usage.empty": {
+    "message": "No usage recorded.",
+    "description": "Empty state of the usage records."
+  },
+  "m81.usage.oneFacility": {
+    "message": "For one room or building only",
+    "description": "Shown when a record does not cover the whole institution."
+  },
+  "m81.usage.people": {
+    "message": "Total of {people} people",
+    "description": "How many people a travel total covers."
+  },
+  "m81.unit.kwh": {
+    "message": "{value} kWh",
+    "description": "An amount of energy."
+  },
+  "m81.unit.litres": {
+    "message": "{value} litres",
+    "description": "An amount of water."
+  },
+  "m81.unit.kg": {
+    "message": "{value} kg",
+    "description": "An amount of waste."
+  },
+  "m81.unit.km": {
+    "message": "{value} km",
+    "description": "A travelled distance."
+  },
+  "m81.activity.electricity": {
+    "message": "Electricity",
+    "description": "What was used."
+  },
+  "m81.activity.gas": {
+    "message": "Gas",
+    "description": "What was used."
+  },
+  "m81.activity.diesel": {
+    "message": "Diesel",
+    "description": "What was used."
+  },
+  "m81.activity.solar": {
+    "message": "Own solar power",
+    "description": "Power that the institution made itself."
+  },
+  "m81.activity.mains": {
+    "message": "Mains water",
+    "description": "What was used."
+  },
+  "m81.activity.borewell": {
+    "message": "Borewell water",
+    "description": "What was used."
+  },
+  "m81.activity.rainwater": {
+    "message": "Rainwater",
+    "description": "What was used."
+  },
+  "m81.activity.landfill": {
+    "message": "Waste sent to landfill",
+    "description": "Kind of waste."
+  },
+  "m81.activity.recycled": {
+    "message": "Recycled waste",
+    "description": "Kind of waste."
+  },
+  "m81.activity.composted": {
+    "message": "Composted waste",
+    "description": "Kind of waste."
+  },
+  "m81.activity.hazardous": {
+    "message": "Hazardous waste",
+    "description": "Kind of waste."
+  },
+  "m81.activity.bus": {
+    "message": "Bus",
+    "description": "Way of travelling."
+  },
+  "m81.activity.car": {
+    "message": "Car",
+    "description": "Way of travelling."
+  },
+  "m81.activity.twoWheeler": {
+    "message": "Two-wheeler",
+    "description": "Way of travelling."
+  },
+  "m81.activity.rail": {
+    "message": "Train",
+    "description": "Way of travelling."
+  },
+  "m81.activity.air": {
+    "message": "Plane",
+    "description": "Way of travelling."
+  },
+  "m81.activity.walkCycle": {
+    "message": "Walking or cycling",
+    "description": "Way of travelling."
+  },
+  "m81.reportStatus.draft": {
+    "message": "Draft",
+    "description": "State of a carbon report."
+  },
+  "m81.reportStatus.approved": {
+    "message": "Approved",
+    "description": "State of a carbon report."
+  },
+  "m81.reportStatus.withdrawn": {
+    "message": "Withdrawn",
+    "description": "State of a carbon report."
+  },
+  "m81.report.empty": {
+    "message": "No carbon reports.",
+    "description": "Empty state of the carbon reports."
+  },
+  "m81.report.doNotQuote": {
+    "message": "This report is not approved. Do not quote its numbers.",
+    "description": "Shown on draft and withdrawn reports."
+  },
+  "m81.report.total": {
+    "message": "Total: {value} kg CO₂e",
+    "description": "Total emissions of a report."
+  },
+  "m81.report.line": {
+    "message": "{activity}: {quantity}, {value} kg CO₂e",
+    "description": "One line of a report: what, how much, and its emissions."
+  },
+  "m81.report.approved": {
+    "message": "Approved {time}",
+    "description": "When a report was approved."
+  },
+  "m81.draft.title": {
+    "message": "Text suggested by AI",
+    "description": "Heading above a text that the AI wrote for a report."
+  },
+  "m81.draft.intro": {
+    "message": "Written from the totals only. A person decides, and using it does not approve the report.",
+    "description": "Explains a text that the AI wrote for a report."
+  },
+  "m81.draft.why": {
+    "message": "Why",
+    "description": "Heading above the reasons for an AI text."
+  },
+  "m81.decision.pending": {
+    "message": "Waiting for a decision",
+    "description": "State of an AI text."
+  },
+  "m81.decision.accepted": {
+    "message": "Used",
+    "description": "State of an AI text."
+  },
+  "m81.decision.dismissed": {
+    "message": "Not used",
+    "description": "State of an AI text."
+  },
+  "m81.factor.intro": {
+    "message": "Reports multiply what was used by these factors. Your own factor is used before the general one.",
+    "description": "Introduction of the emission factors."
+  },
+  "m81.factor.empty": {
+    "message": "No emission factors.",
+    "description": "Empty state of the emission factors."
+  },
+  "m81.factor.own": {
+    "message": "Your own",
+    "description": "Marks a factor that the institution set itself."
+  },
+  "m81.factor.source": {
+    "message": "Source: {source}",
+    "description": "Where a factor comes from."
+  },
+  "m81.factor.from": {
+    "message": "Valid from {from}",
+    "description": "From when a factor is valid."
+  },
+  "m81.factor.kwh": {
+    "message": "Per kWh: {value} kg CO₂e",
+    "description": "Emissions for one unit."
+  },
+  "m81.factor.litres": {
+    "message": "Per litre: {value} kg CO₂e",
+    "description": "Emissions for one unit."
+  },
+  "m81.factor.kg": {
+    "message": "Per kg: {value} kg CO₂e",
+    "description": "Emissions for one unit."
+  },
+  "m81.factor.km": {
+    "message": "Per km: {value} kg CO₂e",
+    "description": "Emissions for one unit."
+  },
   "m82.permission.trustRead": {
     "message": "View trust centre",
     "description": "Permission description: View trust centre."
