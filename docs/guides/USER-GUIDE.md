@@ -1103,6 +1103,7 @@ Open **Sustainability** to see what your institution uses and what that means fo
 **With the right to prepare reports**
 
 - **Enter usage** adds one total for a period that is over. The same activity cannot be entered twice for the same days. **Remove** takes a typed or imported entry away; what a meter sent stays.
+- Meters under **Smart campus** add their usage by themselves a few days after each month. If a meter was replaced or silent, enter the month yourself.
 - **Add your own factor** counts from its first day on and ends your earlier one. A factor that a report uses cannot be removed.
 - **Make a report** calculates a draft. It counts only usage whose whole period lies inside the report's days.
 - **Write the text** yourself, or choose **Use this text** for one that the AI suggests. **Delete the draft** if the entries changed, and make it again.

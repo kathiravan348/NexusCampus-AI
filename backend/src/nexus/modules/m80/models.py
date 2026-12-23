@@ -146,6 +146,7 @@ class IotMeter(Row, Base):
         _of_device(ondelete="CASCADE"),
         _ref("facility_id", "rooms"),
         sa.UniqueConstraint("device_id", name="uq_iot_energy_meters_device"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_iot_energy_meters_ref_tenant"),
         sa.CheckConstraint(
             " OR ".join(f"(utility = '{utility}' AND unit = '{unit}')" for utility, unit in UNITS.items()), name="unit"
         ),

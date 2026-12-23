@@ -71,6 +71,10 @@
 /api/v1/enquiries m12.admissions.read
 /api/v1/enquiry-forms m12.admissions.manage
 /api/v1/equipment-calibrations m89.lab.read
+/api/v1/esg-carbon-reports m81.sustainability.read m81.sustainability.manage m81.reports.approve
+/api/v1/esg-emission-factors m81.sustainability.read m81.sustainability.manage m81.reports.approve
+/api/v1/esg-report-drafts m81.sustainability.manage m81.reports.approve
+/api/v1/esg-resource-records m81.sustainability.read m81.sustainability.manage m81.reports.approve
 /api/v1/event-plan-drafts m64.events.manage
 /api/v1/event-registrations m64.events.read
 /api/v1/extension-versions m76.marketplace.read
