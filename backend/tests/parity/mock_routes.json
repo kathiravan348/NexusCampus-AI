@@ -3060,6 +3060,701 @@
     "path": "/accreditation-self-study-reports/{id}/status"
   },
   {
+    "module": "M73",
+    "method": "DELETE",
+    "path": "/setting-overrides/{id}"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/catalogue-adoptions"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/comparison-suggestions"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/franchise-agreements"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/group-catalogue-items"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/group-kpis"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/group-settings"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/royalty-statements"
+  },
+  {
+    "module": "M73",
+    "method": "GET",
+    "path": "/setting-overrides"
+  },
+  {
+    "module": "M73",
+    "method": "PATCH",
+    "path": "/group-settings/{id}"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/catalogue-adoptions"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/comparison-suggestions/{id}/decision"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/group-catalogue-items/{id}/status"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/group-settings/{id}/overrides"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/royalty-statements/{id}/corrections"
+  },
+  {
+    "module": "M73",
+    "method": "POST",
+    "path": "/royalty-statements/{id}/issue"
+  },
+  {
+    "module": "M74",
+    "method": "DELETE",
+    "path": "/report-dashboards/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "DELETE",
+    "path": "/report-definitions/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "DELETE",
+    "path": "/report-schedules/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-audience"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-dashboards"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-datasets"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-definitions"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-drafts"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-runs"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-runs/{id}/file"
+  },
+  {
+    "module": "M74",
+    "method": "GET",
+    "path": "/report-schedules"
+  },
+  {
+    "module": "M74",
+    "method": "PATCH",
+    "path": "/report-dashboards/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "PATCH",
+    "path": "/report-definitions/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "PATCH",
+    "path": "/report-schedules/{id}"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-dashboards"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-dashboards/{id}/embed"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-dashboards/{id}/sharing"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-definitions"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-definitions/{id}/exports"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-definitions/{id}/runs"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-definitions/{id}/sharing"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-drafts/{id}/decision"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-schedules"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-schedules/{id}/status"
+  },
+  {
+    "module": "M75",
+    "method": "DELETE",
+    "path": "/integration-connections/{id}"
+  },
+  {
+    "module": "M75",
+    "method": "DELETE",
+    "path": "/webhook-subscriptions/{id}"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/api-client-scopes"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/api-clients"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/integration-connections"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/integration-mapping-sets"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/integration-mapping-suggestions"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/integration-sync-jobs"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/webhook-deliveries"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
+    "path": "/webhook-subscriptions"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/api-clients"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/api-clients/{id}/secret"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/api-clients/{id}/status"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections/{id}/disconnect"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-mapping-suggestions/{id}/decision"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/webhook-subscriptions"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/webhook-subscriptions/{id}/secret"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/webhook-subscriptions/{id}/status"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/extension-installs"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/extension-installs/{id}/frame"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/extension-reviews"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/extension-versions"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/installed-extensions"
+  },
+  {
+    "module": "M76",
+    "method": "GET",
+    "path": "/marketplace-extensions"
+  },
+  {
+    "module": "M76",
+    "method": "POST",
+    "path": "/extension-installs"
+  },
+  {
+    "module": "M76",
+    "method": "POST",
+    "path": "/extension-installs/{id}/approve"
+  },
+  {
+    "module": "M76",
+    "method": "POST",
+    "path": "/extension-installs/{id}/install"
+  },
+  {
+    "module": "M76",
+    "method": "POST",
+    "path": "/extension-installs/{id}/reject"
+  },
+  {
+    "module": "M76",
+    "method": "POST",
+    "path": "/extension-installs/{id}/remove"
+  },
+  {
+    "module": "M77",
+    "method": "GET",
+    "path": "/mobile-app-builds"
+  },
+  {
+    "module": "M77",
+    "method": "GET",
+    "path": "/mobile-app-listings"
+  },
+  {
+    "module": "M77",
+    "method": "GET",
+    "path": "/mobile-app-profiles"
+  },
+  {
+    "module": "M77",
+    "method": "GET",
+    "path": "/mobile-app-releases"
+  },
+  {
+    "module": "M77",
+    "method": "GET",
+    "path": "/mobile-app-signing-keys"
+  },
+  {
+    "module": "M77",
+    "method": "PATCH",
+    "path": "/mobile-app-listings/{id}"
+  },
+  {
+    "module": "M77",
+    "method": "PATCH",
+    "path": "/mobile-app-profiles/{id}"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-builds"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-builds/{id}/cancel"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-profiles/{id}/status"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-releases"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-releases/{id}/withdraw"
+  },
+  {
+    "module": "M77",
+    "method": "POST",
+    "path": "/mobile-app-signing-keys/{id}/replace"
+  },
+  {
+    "module": "M78",
+    "method": "DELETE",
+    "path": "/website-pages/{id}"
+  },
+  {
+    "module": "M78",
+    "method": "GET",
+    "path": "/website-page-drafts"
+  },
+  {
+    "module": "M78",
+    "method": "GET",
+    "path": "/website-pages"
+  },
+  {
+    "module": "M78",
+    "method": "GET",
+    "path": "/websites"
+  },
+  {
+    "module": "M78",
+    "method": "PATCH",
+    "path": "/website-pages/{id}"
+  },
+  {
+    "module": "M78",
+    "method": "PATCH",
+    "path": "/websites/{id}/domain"
+  },
+  {
+    "module": "M78",
+    "method": "POST",
+    "path": "/website-page-drafts/{id}/decision"
+  },
+  {
+    "module": "M78",
+    "method": "POST",
+    "path": "/website-pages"
+  },
+  {
+    "module": "M78",
+    "method": "POST",
+    "path": "/website-pages/{id}/archive"
+  },
+  {
+    "module": "M78",
+    "method": "POST",
+    "path": "/website-pages/{id}/publish"
+  },
+  {
+    "module": "M78",
+    "method": "POST",
+    "path": "/websites/{id}/status"
+  },
+  {
+    "module": "M79",
+    "method": "DELETE",
+    "path": "/edge-nodes/{id}"
+  },
+  {
+    "module": "M79",
+    "method": "GET",
+    "path": "/edge-enrolments"
+  },
+  {
+    "module": "M79",
+    "method": "GET",
+    "path": "/edge-node-health"
+  },
+  {
+    "module": "M79",
+    "method": "GET",
+    "path": "/edge-nodes"
+  },
+  {
+    "module": "M79",
+    "method": "GET",
+    "path": "/edge-sync-conflicts"
+  },
+  {
+    "module": "M79",
+    "method": "PATCH",
+    "path": "/edge-nodes/{id}"
+  },
+  {
+    "module": "M79",
+    "method": "POST",
+    "path": "/edge-enrolments/{id}/decision"
+  },
+  {
+    "module": "M79",
+    "method": "POST",
+    "path": "/edge-nodes"
+  },
+  {
+    "module": "M79",
+    "method": "POST",
+    "path": "/edge-nodes/{id}/code"
+  },
+  {
+    "module": "M79",
+    "method": "POST",
+    "path": "/edge-nodes/{id}/retire"
+  },
+  {
+    "module": "M79",
+    "method": "POST",
+    "path": "/edge-sync-conflicts/{id}/resolve"
+  },
+  {
+    "module": "M80",
+    "method": "DELETE",
+    "path": "/iot-devices/{id}"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-access-events"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-device-identities"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-devices"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-edge-nodes"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-energy-meters"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-energy-suggestions"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/iot-readings"
+  },
+  {
+    "module": "M80",
+    "method": "PATCH",
+    "path": "/iot-devices/{id}"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-devices"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-devices/{id}/certificate"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-devices/{id}/certificate/withdraw"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-devices/{id}/retire"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-energy-suggestions/{id}/decision"
+  },
+  {
+    "module": "M81",
+    "method": "DELETE",
+    "path": "/esg-carbon-reports/{id}"
+  },
+  {
+    "module": "M81",
+    "method": "DELETE",
+    "path": "/esg-emission-factors/{id}"
+  },
+  {
+    "module": "M81",
+    "method": "DELETE",
+    "path": "/esg-resource-records/{id}"
+  },
+  {
+    "module": "M81",
+    "method": "GET",
+    "path": "/esg-carbon-reports"
+  },
+  {
+    "module": "M81",
+    "method": "GET",
+    "path": "/esg-emission-factors"
+  },
+  {
+    "module": "M81",
+    "method": "GET",
+    "path": "/esg-report-drafts"
+  },
+  {
+    "module": "M81",
+    "method": "GET",
+    "path": "/esg-resource-records"
+  },
+  {
+    "module": "M81",
+    "method": "PATCH",
+    "path": "/esg-carbon-reports/{id}"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-carbon-reports"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-carbon-reports/{id}/approve"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-carbon-reports/{id}/withdraw"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-emission-factors"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-report-drafts/{id}/decision"
+  },
+  {
+    "module": "M81",
+    "method": "POST",
+    "path": "/esg-resource-records"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/certifications"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/certifications/{id}/report"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/incidents"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/residency-report"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/status"
+  },
+  {
+    "module": "M82",
+    "method": "GET",
+    "path": "/trust/sub-processors"
+  },
+  {
     "module": "M85",
     "method": "GET",
     "path": "/crisis-log"

@@ -50,6 +50,31 @@ import { m71Handlers } from "../handlers/m71";
 import { m71WriteHandlers } from "../handlers/m71-writes";
 import { m72Handlers } from "../handlers/m72";
 import { m72WriteHandlers } from "../handlers/m72-writes";
+import { m73Handlers } from "../handlers/m73";
+import { m73WriteHandlers } from "../handlers/m73-writes";
+import { m74Handlers } from "../handlers/m74";
+import { m74DashboardHandlers } from "../handlers/m74-dashboards";
+import { m74SharingHandlers } from "../handlers/m74-sharing";
+import { m74WriteHandlers } from "../handlers/m74-writes";
+import { m75Handlers } from "../handlers/m75";
+import { m75HubWriteHandlers } from "../handlers/m75-hub-writes";
+import { m75WriteHandlers } from "../handlers/m75-writes";
+import { m76Handlers } from "../handlers/m76";
+import { m76WriteHandlers } from "../handlers/m76-writes";
+import { m77Handlers } from "../handlers/m77";
+import { m77ReleaseHandlers } from "../handlers/m77-releases";
+import { m77WriteHandlers } from "../handlers/m77-writes";
+import { m78Handlers } from "../handlers/m78";
+import { m78PageHandlers } from "../handlers/m78-pages";
+import { m78WriteHandlers } from "../handlers/m78-writes";
+import { m79Handlers } from "../handlers/m79";
+import { m79WriteHandlers } from "../handlers/m79-writes";
+import { m80Handlers } from "../handlers/m80";
+import { m80WriteHandlers } from "../handlers/m80-writes";
+import { m81Handlers } from "../handlers/m81";
+import { m81ReportHandlers } from "../handlers/m81-reports";
+import { m81WriteHandlers } from "../handlers/m81-writes";
+import { m82Handlers } from "../handlers/m82";
 import { m87Handlers } from "../handlers/m87";
 import { m87WriteHandlers } from "../handlers/m87-writes";
 import { m88Handlers } from "../handlers/m88";
@@ -201,6 +226,16 @@ const MODULE_HANDLERS = {
     ...m70WriteHandlers,
     ...m70Handlers,
   ],
+  M73: [...m73WriteHandlers, ...m73Handlers],
+  M74: [...m74DashboardHandlers, ...m74SharingHandlers, ...m74WriteHandlers, ...m74Handlers],
+  M75: [...m75HubWriteHandlers, ...m75WriteHandlers, ...m75Handlers],
+  M76: [...m76WriteHandlers, ...m76Handlers],
+  M77: [...m77ReleaseHandlers, ...m77WriteHandlers, ...m77Handlers],
+  M78: [...m78PageHandlers, ...m78WriteHandlers, ...m78Handlers],
+  M79: [...m79WriteHandlers, ...m79Handlers],
+  M80: [...m80WriteHandlers, ...m80Handlers],
+  M81: [...m81ReportHandlers, ...m81WriteHandlers, ...m81Handlers],
+  M82: [...m82Handlers],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;

@@ -30,7 +30,7 @@ class NodeOut(Contract):
     status: NodeStatus
     software_version: str
     served_modules: list[ServedModule]
-    encryption_at_rest: Literal[True] = True
+    encryption_at_rest: Literal[True]
     last_seen_at: datetime | None
     enrolled_at: datetime | None
     retired_at: datetime | None

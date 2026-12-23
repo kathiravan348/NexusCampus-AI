@@ -441,6 +441,7 @@ from nexus.modules.m91.schemas import (
     PortfolioExportOut,
     PortfolioOut,
 )
+from tests.parity.stage7_contract_map import STAGE7_MODELS
 
 
 class _TutorMessageModel(RootModel[TutorMessageOut]):
@@ -875,6 +876,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Donation": DonationOut,
     "DonorSegment": DonorSegmentOut,
     "AppealDraft": AppealDraftOut,
+    **STAGE7_MODELS,
 }
 
 # Sealed fields that read as null when the value cannot be unsealed (D177); the frozen contract keeps them required.

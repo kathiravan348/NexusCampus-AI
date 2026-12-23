@@ -34,7 +34,7 @@ def test_stage6_seed_round_trips_and_matches_the_api(test_db: DbUrls, client: Te
     all_tables = (*earlier_tables, *STAGE6_TABLES)
     tenant_ids = [t["id"] for t in fixtures["tenants"]]
     try:
-        seed(test_db.owner_url, reset=True, data={**fixtures, "stage6": {}}, vault=vault)
+        seed(test_db.owner_url, reset=True, data={**fixtures, "stage6": {}, "stage7": {}}, vault=vault)
         with engine.connect() as conn:
             earlier_rows = _seeded_rows(conn, vault, earlier_tables)
         seed(test_db.owner_url, vault=vault)
@@ -147,7 +147,7 @@ def test_stage6_seed_rejects_a_cross_tenant_fixture_id(test_db: DbUrls, client: 
     sealer = Sealer(vault)
     engine = create_engine(test_db.owner_url)
     try:
-        seed(test_db.owner_url, reset=True, data={**fixtures, "stage6": {}}, vault=vault)
+        seed(test_db.owner_url, reset=True, data={**fixtures, "stage6": {}, "stage7": {}}, vault=vault)
         with engine.begin() as conn:
             demo._scope(conn, "ten-rv")
             seed_stage6(conn, {"visitorPasses": [{**original, "campusId": rv_campus}]}, "ten-rv", sealer)

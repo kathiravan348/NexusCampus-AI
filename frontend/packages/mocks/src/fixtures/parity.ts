@@ -38,6 +38,7 @@ import {
   NOTIFICATION_TEMPLATES,
 } from "./notifications";
 import { PEOPLE } from "./people";
+import { STAGE7_CONTRACTS } from "./parity-stage7";
 import { ENTITLEMENTS, PLANS, USAGE_METERS } from "./plans";
 import { INSTITUTION_TYPE_PROFILES } from "./profiles";
 import { PERMISSIONS, ROLE_ASSIGNMENTS, ROLES } from "./rbac";
@@ -897,6 +898,7 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
       },
     ],
   ],
+  ...STAGE7_CONTRACTS,
 ];
 
 /** Contracts with no backend response model of their own (`docs/CONTRACTS.md`: "frontend only"). */

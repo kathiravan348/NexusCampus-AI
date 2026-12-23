@@ -404,6 +404,21 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     }
   });
 
+  it("exports Stage 7 rows that belong to a demo tenant or to the platform", () => {
+    const { stage7, tenants } = demoFixtures();
+    const tenantIds = new Set<string>(tenants.map(({ id }) => id));
+    const collections: Record<string, readonly object[]> = stage7;
+    for (const [key, rows] of Object.entries(collections)) {
+      if (key !== "comparisonSuggestions") expect(rows.length, key).toBeGreaterThan(0);
+      for (const row of rows) {
+        if (!("tenantId" in row) || row.tenantId === null) continue;
+        expect(tenantIds.has(String(row.tenantId)), key).toBe(true);
+      }
+    }
+    const platform = stage7.esgFactors.filter(({ tenantId }) => tenantId === null);
+    for (const { sourceLabel } of platform) expect(sourceLabel).toContain("not for reporting");
+  });
+
   it.each([
     [6, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS, STAGE6_ENTITLEMENTS],
     [7, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS, STAGE7_ENTITLEMENTS],
