@@ -104,7 +104,7 @@
 | NEX-707 | Stage 7 parity (part 1): routes and response models for M73, M74, M82, M75, M76, mock vs real | D | draft | — | 705 |
 | NEX-708 | Stage 7 parity (part 2): routes and response models for M78, M77, M79, M80, M81, mock vs real | D | draft | — | 707, 706 |
 | NEX-709 | Stage 7 screens on real data: real-mode spec | D | draft | — | 708 |
-| NEX-783 | Build (M60): remove closed visitor passes and their photos after the retention time (from NEX-730, D284) — **SP** | D | draft | — | 730 |
+| NEX-783 | Build (M60): remove closed visitor passes and their photos after the retention time (from NEX-730, D284) — **SP** | D | planned | → Claude | 730 |
 | NEX-784 | Build (M02): built-in roles of real institutions — one exported list of rights, used by provisioning and brought up to date at every upgrade (found in NEX-685 / 737, D285) — **SP** | D | done | Claude | 685 |
 | NEX-785 | Compose install runs the install agent (`nexus-agent loop`) with its own folder: licence and update checks, backups on disk (found in NEX-737, D285) — **SP** | D | done | Claude | 737 |
 | NEX-710 | Stage 7 harden & release: offline (L3 Edge, devices), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (API scopes, extensions, BI exports), Compose / Helm install, guides | D | draft | — | 709, 783 |
