@@ -205,6 +205,14 @@ PUBLIC = {
     # Sign-in of an API client and the description of what one can read (D291, NEX-691): no tenant data.
     "/api/v1/oauth/token",
     "/api/v1/openapi.json",
+    # LTI tools (D293) hold no session: a tool signs in with its own key and then calls with its own token.
+    "/api/v1/lti/tenants/{tenant_id}/jwks",
+    "/api/v1/lti/token",
+    "/api/v1/lti/contexts/{offering_id}/memberships",
+    "/api/v1/lti/contexts/{offering_id}/lineitems",
+    "/api/v1/lti/contexts/{offering_id}/lineitems/{item_id}",
+    "/api/v1/lti/contexts/{offering_id}/lineitems/{item_id}/results",
+    "/api/v1/lti/contexts/{offering_id}/lineitems/{item_id}/scores",
 }
 
 

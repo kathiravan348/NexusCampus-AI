@@ -129,6 +129,8 @@ def test_V1_provider_without_a_grant_reaches_nothing(client: TestClient) -> None
     }
     # An API client signs in here (D291); the description names paths and shapes only.
     open_paths |= {"/api/v1/oauth/token", "/api/v1/openapi.json"}
+    # An LTI tool signs in with its own key (D293); its other routes refuse every token that is not theirs.
+    open_paths |= {"/api/v1/lti/tenants/{tenant_id}/jwks", "/api/v1/lti/token"}
     checked = 0
     for route in routes:
         if route.path in open_paths or route.path.startswith("/api/v1/scim/"):
@@ -334,7 +336,9 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
         # Public trust centre (D240, NEX-689): the same platform content for everyone.
         r"|/api/v1/trust/(status|incidents|certifications(/\{row_id\}/report)?|sub-processors)"
         # Sign-in of an API client and the description of the public API (D291, NEX-691).
-        r"|/api/v1/oauth/token|/api/v1/openapi\.json)$"
+        r"|/api/v1/oauth/token|/api/v1/openapi\.json"
+        # LTI tools (D293): public keys, their sign-in, and calls that check the tool's own token.
+        r"|/api/v1/lti/(token|tenants/\{tenant_id\}/jwks|contexts/\{offering_id\}/.*))$"
     )
     assert sorted(p for p in unguarded if not allowed.match(p)) == []
 

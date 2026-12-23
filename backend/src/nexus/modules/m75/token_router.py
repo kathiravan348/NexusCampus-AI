@@ -22,6 +22,7 @@ from nexus.core.request_context import app_settings
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m12.ratelimit import Limited, Window, client_ip
 from nexus.modules.m75 import tokens
+from nexus.modules.m75.oneroster import ONEROSTER_RIGHTS, ONEROSTER_SCOPES
 from nexus.modules.m75.openapi import public_document
 from nexus.modules.m83.grant_auth import signer_of
 
@@ -92,7 +93,8 @@ async def token(request: Request) -> JSONResponse:
         right = compare_digest(row.secret_hash, sha256(secret.encode()).hexdigest())
         if not right or row.status != "active" or not await module_enabled(session, found.tenant_id, "M75"):
             return unknown
-        if not set(form.get("scope", "").split()) <= set(row.scopes):
+        held = [*row.scopes, *(ONEROSTER_SCOPES if set(row.scopes) >= ONEROSTER_RIGHTS else ())]
+        if not set(form.get("scope", "").split()) <= set(held):
             return _failed(400, "invalid_scope")
         await record_audit(
             session,
@@ -107,7 +109,7 @@ async def token(request: Request) -> JSONResponse:
         )
     value = tokens.issue(signer_of(request), found.tenant_id, found.id, row.secret_hash, datetime.now(UTC))
     answer = {"access_token": value, "token_type": "Bearer", "expires_in": tokens.TOKEN_SECONDS}
-    return JSONResponse({**answer, "scope": " ".join(row.scopes)}, headers={"Cache-Control": "no-store"})
+    return JSONResponse({**answer, "scope": " ".join(held)}, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/openapi.json", include_in_schema=False)
