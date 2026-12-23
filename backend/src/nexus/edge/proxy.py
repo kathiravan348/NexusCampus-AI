@@ -22,11 +22,13 @@ from starlette.responses import JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE
+from nexus.edge import readers
 from nexus.edge.link import HUB, MARK, Link, items_in
 from nexus.edge.store import SHARED, Held, Person, moment
 from nexus.modules.m79.travel import API, Change, change_of, read_of
+from nexus.modules.m80.messages import PATH as DEVICE_PATH
 
-MAX_CHANGE = 64 * 1024
+MAX_CHANGE = 68 * 1024
 MAX_COPY = 8 * 1024 * 1024
 HOP = frozenset(
     [
@@ -75,13 +77,16 @@ class Proxy:
         target = path + (f"?{request.url.query}" if request.url.query else "")
         inner = path.removeprefix(API) if path.startswith(API + "/") else None
         change = change_of(request.method, inner) if inner is not None and not request.url.query else None
-        body = await self._small_body(request) if change else None
+        from_device = request.method == "POST" and path == DEVICE_PATH
+        body = await self._small_body(request) if change or from_device else None
         if self.link.up:
             answer = await self._pass_on(request, target, body)
             if answer is not None:
                 return answer
         if change and inner is not None and body is not None:
             return self._hold(request, inner, body, change)
+        if from_device and body is not None:
+            return readers.hold(self.store, body, MARK) or _no_line()
         if inner == "/auth/logout" and request.method == "POST":
             return self._sign_out(request)
         if request.method in ("GET", "HEAD"):

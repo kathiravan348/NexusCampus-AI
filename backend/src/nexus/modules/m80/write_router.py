@@ -94,7 +94,9 @@ async def certify(writer: Manager, request: Request, row_id: str) -> IdentityOut
     device = await own_row(writer.auth, IotDevice, row_id)
     if device.status == "retired":
         raise conflict()
-    at = now()
+    # A certificate counts in seconds. The old one ends in the very moment the new one starts: that is how the gateway
+    # tells a replaced certificate, whose last messages may still arrive, from a withdrawn one.
+    at = now().replace(microsecond=0)
     await _withdraw(writer, device, at)
     identity = await new_identity(cipher_of(request), device, at)
     writer.auth.ctx.db.add(identity)

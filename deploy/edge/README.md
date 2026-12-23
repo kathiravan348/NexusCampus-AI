@@ -32,11 +32,13 @@ that survives a short cut.
 
 - **With internet** it passes everything on and keeps the answers that the L3 screens need, for each person separately.
 - **Without internet** people who signed in through it during the last seven days see those copies, marked "Offline" with
-  their age. Gate, bus, canteen, card, headcount, handover and emergency entries are held on its disk and sent on, the most
+  their age. Gate, bus, canteen, card, headcount, handover and emergency entries, and what its door readers record, are held on its
+  disk and sent on, the most
   urgent first, when the line is back. Everyone on the same campus sees held gate, bus and headcount entries at once.
 - **Not without internet:** signing in, new visitor passes, and everything outside these screens. Health, counselling,
   fees and messages are never kept here.
-- A change that the main server refuses appears under **Conflicts**. Nothing is thrown away.
+- A person's change that the main server refuses appears under **Conflicts**; nothing is thrown away. Of a door reader's
+  message, entries that the main server refuses are only counted in this server's log.
 
 ## Look after it
 

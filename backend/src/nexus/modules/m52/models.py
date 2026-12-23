@@ -285,3 +285,29 @@ class RouteSuggestion(Base):
     decided_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+
+class VehicleTracker(Base):
+    """The certificate of a tracker fitted to a vehicle (M80 gateway, D303). Its key is only on the tracker."""
+
+    __tablename__ = "vehicle_trackers"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(["vehicle_id", "tenant_id"], ["vehicles.id", "vehicles.tenant_id"]),
+        sa.UniqueConstraint("certificate_fingerprint", name="uq_vehicle_trackers_fingerprint"),
+        sa.CheckConstraint("certificate_fingerprint ~ '^[a-f0-9]{64}$'", name="fingerprint"),
+        sa.CheckConstraint(
+            "expires_at > issued_at AND expires_at <= issued_at + interval '400 days'", name="expires_at"
+        ),
+        sa.CheckConstraint("revoked_at >= issued_at", name="revoked_at"),
+        sa.Index("ix_vehicle_trackers_tenant", "tenant_id", "vehicle_id"),
+        sa.Index("uq_vehicle_trackers_live", "vehicle_id", unique=True, postgresql_where=sa.text("revoked_at IS NULL")),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"))
+    vehicle_id: Mapped[str] = mapped_column(sa.String(128))
+    certificate_fingerprint: Mapped[str] = mapped_column(sa.String(64))
+    certificate: Mapped[str] = mapped_column(sa.Text())
+    issued_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

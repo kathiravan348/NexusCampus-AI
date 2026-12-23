@@ -346,7 +346,9 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
         r"|/\.well-known/assetlinks\.json"  # app ids and fingerprints, for phones (D299)
         r"|/(site/\{site_id\}|own-site)/\{path:path\}"
         # A campus server (D301): it shows its own secret; everything it asks for runs through the guarded routes.
-        r"|/api/v1/edge-hub/(join|state|report|passes|forward)"
+        r"|/api/v1/edge-hub/(join|state|report|readers|passes|forward)"
+        # Devices (D303): the signature of the message is their sign-in.
+        r"|/api/v1/device-gateway/messages"
         # LTI tools (D293): public keys, their sign-in, and calls that check the tool's own token.
         r"|/api/v1/lti/(token|tenants/\{tenant_id\}/jwks|contexts/\{offering_id\}/.*))$"
     )

@@ -1082,7 +1082,7 @@ Open **Smart campus** to see the door readers, sensors and meters on your campus
 **With the right to manage devices**
 
 - **Add a device** needs a name, its kind and its serial number. A door reader also needs a campus server to work through. Name devices after places, never after people.
-- **Start** gives a new device its first certificate, valid for a year. **New certificate** replaces it before it runs out.
+- **Start** gives a new device its first certificate, valid for a year. The technician then puts the key on the device. **New certificate** replaces it before it runs out.
 - **Withdraw certificate** cuts a device off at once, for example when a reader was stolen. It can connect again after a new certificate.
 - **Retire** ends a device for good, and what it recorded stays. **Remove** is for a device that never started.
 
