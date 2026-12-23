@@ -8052,6 +8052,14 @@
     "valid": true
   },
   {
+    "text": "Download the report",
+    "valid": true
+  },
+  {
+    "text": "Download the report: {name}",
+    "valid": true
+  },
+  {
     "text": "Download this institution's overrides for {locale} as a JSON file.",
     "valid": true
   },
@@ -13693,10 +13701,6 @@
   },
   {
     "text": "Manage staff records",
-    "valid": true
-  },
-  {
-    "text": "Manage status updates",
     "valid": true
   },
   {
@@ -24752,6 +24756,10 @@
     "valid": true
   },
   {
+    "text": "The report could not be opened. Try again.",
+    "valid": true
+  },
+  {
     "text": "The report is being prepared.",
     "valid": true
   },
@@ -24760,7 +24768,7 @@
     "valid": true
   },
   {
-    "text": "The report is public. It cannot be downloaded here yet.",
+    "text": "The report is public.",
     "valid": true
   },
   {
@@ -24768,7 +24776,7 @@
     "valid": true
   },
   {
-    "text": "The report is shared under a confidentiality agreement.",
+    "text": "The report is shared under a confidentiality agreement. Ask Nexus for it.",
     "valid": true
   },
   {
@@ -50832,7 +50840,7 @@
     "valid": true
   },
   {
-    "text": "रिपोर्ट गोपनीयता समझौते के तहत साझा की जाती है।",
+    "text": "रिपोर्ट गोपनीयता समझौते के तहत साझा की जाती है। इसके लिए Nexus से पूछें।",
     "valid": true
   },
   {
@@ -50848,11 +50856,23 @@
     "valid": true
   },
   {
+    "text": "रिपोर्ट डाउनलोड करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट डाउनलोड करें: {name}",
+    "valid": true
+  },
+  {
     "text": "रिपोर्ट तैयार की जा रही है।",
     "valid": true
   },
   {
     "text": "रिपोर्ट देखें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट नहीं खुल सकी। फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -50880,7 +50900,7 @@
     "valid": true
   },
   {
-    "text": "रिपोर्ट सार्वजनिक है। अभी यहाँ से डाउनलोड नहीं हो सकती।",
+    "text": "रिपोर्ट सार्वजनिक है।",
     "valid": true
   },
   {
@@ -56428,10 +56448,6 @@
     "valid": true
   },
   {
-    "text": "स्थिति अपडेट प्रबंधित करें",
-    "valid": true
-  },
-  {
     "text": "स्थिति के अनुसार छाँटें",
     "valid": true
   },
@@ -58292,6 +58308,10 @@
     "valid": true
   },
   {
+    "text": "அறிக்கை இரகசிய ஒப்பந்தத்தின் கீழ் பகிரப்படுகிறது. அதற்கு Nexus-ஐக் கேளுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கை எதுவும் உருவாகாது. இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
@@ -58304,7 +58324,7 @@
     "valid": true
   },
   {
-    "text": "அறிக்கை பொதுவானது. இங்கே இன்னும் பதிவிறக்க முடியாது.",
+    "text": "அறிக்கை பொதுவானது.",
     "valid": true
   },
   {
@@ -58412,7 +58432,19 @@
     "valid": true
   },
   {
+    "text": "அறிக்கையைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "அறிக்கையைப் படி",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையைப் பதிவிறக்கு",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையைப் பதிவிறக்கு: {name}",
     "valid": true
   },
   {
@@ -73532,10 +73564,6 @@
     "valid": true
   },
   {
-    "text": "நிலைப் புதுப்பிப்புகளை நிர்வகிக்க",
-    "valid": true
-  },
-  {
     "text": "நிலைப்படி வடிகட்டவும்",
     "valid": true
   },
@@ -79937,10 +79965,6 @@
   },
   {
     "text": "ரகசியக் குறியீட்டின் முடிவு {last4}, மாற்றியது {time}",
-    "valid": true
-  },
-  {
-    "text": "ரகசியத்தன்மை ஒப்பந்தத்தின் கீழ் அறிக்கை பகிரப்படும்.",
     "valid": true
   },
   {

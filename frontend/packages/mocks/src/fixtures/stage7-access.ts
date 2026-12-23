@@ -54,7 +54,6 @@ export const STAGE7_PERMISSIONS: readonly Permission[] = [
   perm("m81.sustainability.manage", "m81.permission.sustainabilityManage"),
   perm("m81.reports.approve", "m81.permission.reportsApprove"),
   perm("m82.trust.read", "m82.permission.trustRead"),
-  perm("m82.status.manage", "m82.permission.statusManage"),
   perm("m82.residency.read", "m82.permission.residencyRead", true),
 ];
 

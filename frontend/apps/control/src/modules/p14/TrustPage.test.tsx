@@ -23,8 +23,8 @@ function renderAt(staffId: string) {
 describe("P14 Trust", () => {
   it("shows certifications, the breach clock, sub-processors and customer agreements", async () => {
     renderAt(STAFF.okafor);
-    expect(await screen.findByText("ISO/IEC 27001")).toBeInTheDocument();
-    expect(screen.getByText("Certified")).toBeInTheDocument();
+    const iso = (await screen.findByText("ISO/IEC 27001")).closest("li")!;
+    expect(within(iso).getByText("Certified")).toBeInTheDocument();
 
     const incidents = await screen.findByRole("table", { name: "Security incidents" });
     expect(

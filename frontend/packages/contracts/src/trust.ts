@@ -60,19 +60,20 @@ export const StatusIncidentUpdateSchema = z.strictObject({
 });
 export type StatusIncidentUpdate = z.infer<typeof StatusIncidentUpdateSchema>;
 
+const incidentShape = z.strictObject({
+  id: IdSchema,
+  title: NameSchema,
+  impact: z.enum(["minor", "major", "critical", "maintenance"]),
+  componentCodes: z.array(ServiceComponentCodeSchema).min(1).max(50).refine(unique),
+  status: StatusIncidentStateSchema,
+  startedAt: UtcDateTimeSchema,
+  resolvedAt: UtcDateTimeSchema.nullable(),
+  updates: z.array(StatusIncidentUpdateSchema).min(1).max(100),
+});
+
 /** Platform-wide incidents carry no tenant data. */
-export const StatusIncidentSchema = z
-  .strictObject({
-    id: IdSchema,
-    title: NameSchema,
-    impact: z.enum(["minor", "major", "critical", "maintenance"]),
-    componentCodes: z.array(ServiceComponentCodeSchema).min(1).max(50).refine(unique),
-    status: StatusIncidentStateSchema,
-    startedAt: UtcDateTimeSchema,
-    resolvedAt: UtcDateTimeSchema.nullable(),
-    updates: z.array(StatusIncidentUpdateSchema).min(1).max(100),
-  })
-  .superRefine(({ status, startedAt, resolvedAt, updates }, ctx) => {
+export const StatusIncidentSchema = incidentShape.superRefine(
+  ({ status, startedAt, resolvedAt, updates }, ctx) => {
     if ((status === "resolved") !== (resolvedAt !== null)) {
       issue(ctx, "resolvedAt", "Only resolved incidents require a resolution time");
     }
@@ -91,23 +92,25 @@ export const StatusIncidentSchema = z
     if (updates.at(-1)?.status !== status) {
       issue(ctx, "updates", "Last update must match the incident status");
     }
-  });
+  },
+);
 export type StatusIncident = z.infer<typeof StatusIncidentSchema>;
 
+const certificationShape = z.strictObject({
+  id: IdSchema,
+  standard: z.enum(["iso_27001", "iso_27701", "soc2_type2", "gdpr", "dpdp", "other"]),
+  name: NameSchema,
+  issuer: NameSchema,
+  status: z.enum(["planned", "in_progress", "certified", "expired"]),
+  validFrom: IsoDateSchema.nullable(),
+  validUntil: IsoDateSchema.nullable(),
+  reportFileId: FileIdSchema.nullable(),
+  reportAccess: z.enum(["public", "nda", "none"]),
+});
+
 /** E-2 certifications are Owner items. This lists their state without claiming certification. */
-export const CertificationSchema = z
-  .strictObject({
-    id: IdSchema,
-    standard: z.enum(["iso_27001", "iso_27701", "soc2_type2", "gdpr", "dpdp", "other"]),
-    name: NameSchema,
-    issuer: NameSchema,
-    status: z.enum(["planned", "in_progress", "certified", "expired"]),
-    validFrom: IsoDateSchema.nullable(),
-    validUntil: IsoDateSchema.nullable(),
-    reportFileId: FileIdSchema.nullable(),
-    reportAccess: z.enum(["public", "nda", "none"]),
-  })
-  .superRefine(({ status, validFrom, validUntil, reportFileId, reportAccess }, ctx) => {
+export const CertificationSchema = certificationShape.superRefine(
+  ({ status, validFrom, validUntil, reportFileId, reportAccess }, ctx) => {
     const dated = status === "certified" || status === "expired";
     if (dated !== (validFrom !== null)) {
       issue(ctx, "validFrom", "Start date required only for certified or expired records");
@@ -121,7 +124,8 @@ export const CertificationSchema = z
     if ((reportAccess === "none") !== (reportFileId === null)) {
       issue(ctx, "reportAccess", "Access must match report availability");
     }
-  });
+  },
+);
 export type Certification = z.infer<typeof CertificationSchema>;
 
 /** Use provider-neutral descriptions (D216 rule 6). List learner_record only for providers storing learner records. */
@@ -178,3 +182,35 @@ export const DataResidencyReportSchema = z
     { path: ["outsideHomeRegion"], message: "Flag must match store regions" },
   );
 export type DataResidencyReport = z.infer<typeof DataResidencyReportSchema>;
+
+/** What platform staff may change on the public trust centre (D269). Never name an institution or a person. */
+export const ServiceStateInputSchema = z.strictObject({ status: ServiceStateSchema });
+export type ServiceStateInput = z.infer<typeof ServiceStateInputSchema>;
+
+export const StatusIncidentInputSchema = incidentShape
+  .pick({
+    title: true,
+    impact: true,
+    componentCodes: true,
+  })
+  .extend({ message: StatusIncidentUpdateSchema.shape.message });
+export type StatusIncidentInput = z.infer<typeof StatusIncidentInputSchema>;
+
+export const StatusIncidentUpdateInputSchema = StatusIncidentUpdateSchema.omit({ at: true });
+export type StatusIncidentUpdateInput = z.infer<typeof StatusIncidentUpdateInputSchema>;
+
+/** The report file is not named here: only whether an existing one is shared, and with whom. */
+export const CertificationInputSchema = certificationShape.omit({ id: true, reportFileId: true });
+export type CertificationInput = z.infer<typeof CertificationInputSchema>;
+
+const WORST_LAST: readonly ServiceState[] = [
+  "operational",
+  "maintenance",
+  "degraded",
+  "partial_outage",
+  "major_outage",
+];
+
+/** The overall state is always the worst part's. */
+export const overallState = (components: readonly Pick<ServiceComponent, "status">[]) =>
+  WORST_LAST[Math.max(0, ...components.map(({ status }) => WORST_LAST.indexOf(status)))]!;

@@ -37863,10 +37863,6 @@
     "message": "View trust centre",
     "description": "Permission description: View trust centre."
   },
-  "m82.permission.statusManage": {
-    "message": "Manage status updates",
-    "description": "Permission description: Manage status updates."
-  },
   "m82.permission.residencyRead": {
     "message": "View data residency",
     "description": "Permission description: View data residency."
@@ -38028,12 +38024,24 @@
     "description": "Period of a certificate or of a company's work."
   },
   "m82.cert.reportNda": {
-    "message": "The report is shared under a confidentiality agreement.",
+    "message": "The report is shared under a confidentiality agreement. Ask Nexus for it.",
     "description": "How the report of a certificate is shared."
   },
   "m82.cert.reportPublic": {
-    "message": "The report is public. It cannot be downloaded here yet.",
+    "message": "The report is public.",
     "description": "How the report of a certificate is shared."
+  },
+  "m82.cert.download": {
+    "message": "Download the report",
+    "description": "Button that opens the public report of a certificate."
+  },
+  "m82.cert.downloadOf": {
+    "message": "Download the report: {name}",
+    "description": "Spoken name of the button that opens the report of one certificate."
+  },
+  "m82.cert.downloadFailed": {
+    "message": "The report could not be opened. Try again.",
+    "description": "Shown when a report could not be opened."
   },
   "m82.certStatus.planned": {
     "message": "Planned",

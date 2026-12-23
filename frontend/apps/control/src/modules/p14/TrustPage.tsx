@@ -10,6 +10,7 @@ import { Badge, Card, DataTable, EmptyState, Skeleton, type DataTableProps } fro
 import { useMemo } from "react";
 import { useControlFormat } from "../../app/format";
 import { useAccountNames } from "../../app/names";
+import { PublicTrust } from "./PublicTrust";
 import { CERT_KEY, CERT_STATUS, INCIDENT_STATUS, SEVERITY } from "./labels";
 
 /** The breach-notification clock of one incident: not a breach, notify by, notified on time, or late. */
@@ -31,7 +32,7 @@ function BreachClock({ incident }: { readonly incident: SecurityIncident }) {
   );
 }
 
-/** P14 Compliance & trust operations (read-only): certifications, incidents, sub-processors, customer DPAs. */
+/** P14 Compliance & trust operations (own records read-only; the public trust centre is kept here): certifications, incidents, sub-processors, customer DPAs. */
 export default function TrustPage() {
   const t = useControlText();
   const fmt = useControlFormat();
@@ -165,6 +166,8 @@ export default function TrustPage() {
   return (
     <div className="space-y-4">
       <h1 className="font-sans text-page-title font-semibold text-text-primary">{t("p14.nav")}</h1>
+
+      <PublicTrust />
 
       <Card headingAs="h2" title={t("p14.certifications")}>
         {certifications.isPending ? (

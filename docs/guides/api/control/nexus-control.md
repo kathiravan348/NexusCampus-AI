@@ -31,6 +31,10 @@ accounts their partner manages (others → `404 not_found`). Everything is metad
 | GET | `/staff-directory` | any signed-in staff | — (id + display name only, NEX-072) |
 | POST | `/notes` | `ctl.account.manage` | body `{ accountId, body }` (1–2000 chars) → `201 AccountNote`; unknown or not-visible account → `404`; bad body → `400 invalid_request` (NEX-072) |
 | GET | `/sub-processors`, `/certifications`, `/incidents[/:id]`, `/dpas` | `ctl.trust.read` | status, severity / accountId |
+| GET | `/public-trust/status`, `/public-trust/incidents`, `/public-trust/certificates` | `ctl.trust.read` | mock only (NEX-765) |
+| PATCH | `/public-trust/components/:code` | `ctl.trust.manage` | `status`; the overall state is worked out |
+| POST | `/public-trust/incidents`, `/public-trust/incidents/:id/updates` | `ctl.trust.manage` | 409 once resolved |
+| POST, PATCH | `/public-trust/certificates[/:id]` | `ctl.trust.manage` | the report file is never named |
 | GET | `/projects[/:id]` | `ctl.project.read` | accountId, status, kind |
 | GET | `/metrics[/:month]`, `/account-health[/:accountId]` | `ctl.analytics.read` | churnRisk |
 

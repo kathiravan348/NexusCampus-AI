@@ -1,5 +1,5 @@
-import { Trust, PAGE_SIZE_MAX, pageSchema } from "@nexus/contracts";
-import { useQuery, type QueryKey } from "@tanstack/react-query";
+import { FileLinkSchema, Trust, PAGE_SIZE_MAX, pageSchema } from "@nexus/contracts";
+import { useMutation, useQuery, type QueryKey } from "@tanstack/react-query";
 import type { Parser } from "../client";
 import { API_BASE } from "../config";
 import { queryKeys } from "../keys";
@@ -46,6 +46,25 @@ export function useCertifications() {
 
 export function useSubProcessors() {
   return usePublicTrust(queryKeys.m82.subProcessors(), "sub-processors", SubProcessorPage, all);
+}
+
+/** A short-lived link to a public report; never kept (D269). */
+export function useTrustReportLink() {
+  return useMutation({
+    gcTime: 0,
+    meta: NO_PERSIST,
+    mutationFn: async (id: string) => {
+      const response = await fetch(
+        new URL(
+          `${API_BASE}/trust/certifications/${encodeURIComponent(id)}/report`,
+          window.location.origin,
+        ),
+        { credentials: "omit" },
+      );
+      if (!response.ok) throw new Error(`Trust centre request failed (${response.status})`);
+      return FileLinkSchema.parse(await response.json());
+    },
+  });
 }
 
 /** The signed-in admin's own tenant only; never kept on the device. */
