@@ -79,6 +79,22 @@ async def test_stage6_seeded_k12_owner_and_teacher_grants(app_sessions: async_se
 
 
 @pytest.mark.anyio
+async def test_stage7_seeded_owner_and_teacher_grants(app_sessions: async_sessionmaker[AsyncSession]) -> None:
+    stage7 = tuple(f"m{n}." for n in range(73, 83))
+    codes = {p.code for p in CATALOGUE if p.code.startswith(stage7)}
+    assert len(codes) == 37 and "m82.status.manage" not in codes  # platform staff only (D250)
+    helen = await grants_of(app_sessions, "usr-rv-helen", tenant=RV)
+    assert codes <= set(helen.permissions)
+    tom = await grants_of(app_sessions, "usr-rv-tom", tenant=RV)
+    assert {c for c in tom.permissions if c.startswith(stage7)} == {
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read",
+    }
+
+
+@pytest.mark.anyio
 async def test_teacher_reads_users_but_cannot_invite(app_sessions: async_sessionmaker[AsyncSession]) -> None:
     arjun = await grants_of(app_sessions, "usr-ls-arjun")
     assert arjun.has("m02.user.read") and not arjun.has("m02.user.invite")
