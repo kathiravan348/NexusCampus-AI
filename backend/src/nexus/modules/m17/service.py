@@ -21,6 +21,7 @@ from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
+from nexus.modules.m17.roll import roll_marked
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
     AttendanceMarkOut,
@@ -245,7 +246,8 @@ async def create_mark(
             409, "conflict", "Session is closed", [ApiErrorDetail(path="status", message="Session is closed")]
         )
     data = parse_mark(body)
-    if not any(entry.learner_id == data.learner_id for entry in await roster_of(auth, session)):
+    roster = {entry.learner_id for entry in await roster_of(auth, session)}
+    if data.learner_id not in roster:
         raise ApiError(
             400,
             "invalid_request",
@@ -288,4 +290,5 @@ async def create_mark(
             changes=changes("learnerId", "status", "minutesLate", "note", sensitive=("note",)),
         ),
     )
+    await roll_marked(auth, session, roster, mark)
     return mark

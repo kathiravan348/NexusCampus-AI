@@ -87,7 +87,7 @@ export const HUB_WEBHOOKS: readonly WebhookSubscription[] = [
     status: "disabled",
     signingSecretLast4: "sT9u",
     maxAttempts: 3,
-    disabledReason: "Retry limit reached",
+    disabledReason: "too_many_failures",
   },
   {
     ...webhookDefaults,

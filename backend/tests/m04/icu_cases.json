@@ -1636,6 +1636,10 @@
     "valid": true
   },
   {
+    "text": "API client",
+    "valid": true
+  },
+  {
     "text": "API clients",
     "valid": true
   },
@@ -1665,6 +1669,10 @@
   },
   {
     "text": "API கிளையண்டுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "API கிளையண்ட்",
     "valid": true
   },
   {
@@ -24833,6 +24841,18 @@
   },
   {
     "text": "Switch user",
+    "valid": true
+  },
+  {
+    "text": "Switched off by the system.",
+    "valid": true
+  },
+  {
+    "text": "Switched off: many events in a row could not be sent. Check the address, then turn it on again.",
+    "valid": true
+  },
+  {
+    "text": "Switched off: the receiver said this address no longer exists.",
     "valid": true
   },
   {
@@ -49228,6 +49248,14 @@
     "valid": true
   },
   {
+    "text": "बंद किया गया: प्राप्तकर्ता ने बताया कि यह पता अब मौजूद नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "बंद किया गया: लगातार कई घटनाएँ नहीं भेजी जा सकीं। पता जाँचें, फिर इसे चालू करें।",
+    "valid": true
+  },
+  {
     "text": "बंद हुई",
     "valid": true
   },
@@ -57817,6 +57845,10 @@
   },
   {
     "text": "सिस्टम",
+    "valid": true
+  },
+  {
+    "text": "सिस्टम ने बंद किया।",
     "valid": true
   },
   {
@@ -68448,6 +68480,10 @@
     "valid": true
   },
   {
+    "text": "கணினியால் நிறுத்தப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "கண்காணிக்கப்படும்",
     "valid": true
   },
@@ -75981,6 +76017,14 @@
   },
   {
     "text": "நிறுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தப்பட்டது: இந்த முகவரி இனி இல்லை என்று பெறுநர் தெரிவித்தார்.",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தப்பட்டது: தொடர்ந்து பல நிகழ்வுகளை அனுப்ப முடியவில்லை. முகவரியைச் சரிபார்த்து மீண்டும் இயக்கவும்.",
     "valid": true
   },
   {

@@ -1,5 +1,5 @@
 import type { WebhookDelivery, WebhookSubscription } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { type MessageKey, useText } from "@nexus/i18n";
 import { useWebhookDeliveries, useWebhookSubscriptions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -18,6 +18,14 @@ const DELIVERY = {
   failed: { key: "m75.deliveryStatus.failed", tone: "warning" },
   abandoned: { key: "m75.deliveryStatus.abandoned", tone: "danger" },
 } as const satisfies Readonly<Record<WebhookDelivery["status"], object>>;
+
+/** Why the server switched an address off (D292). */
+const REASON: Readonly<Record<string, MessageKey>> = {
+  gone: "m75.webhookReason.gone",
+  too_many_failures: "m75.webhookReason.tooManyFailures",
+};
+const reasonKey = (code: string): MessageKey =>
+  (Object.hasOwn(REASON, code) ? REASON[code] : undefined) ?? "m75.webhookReason.other";
 
 /** The host only: the rest of a webhook address can carry a key (D241). */
 const hostOf = (url: string) => (URL.canParse(url) ? new URL(url).host : "—");
@@ -51,7 +59,7 @@ export function WebhooksTab() {
                     <h3 className="font-semibold text-text-primary">{hostOf(row.url)}</h3>
                     <Badge tone={WEBHOOK[row.status].tone}>{t(WEBHOOK[row.status].key)}</Badge>
                   </div>
-                  {row.disabledReason !== null && <p>{row.disabledReason}</p>}
+                  {row.disabledReason !== null && <p>{t(reasonKey(row.disabledReason))}</p>}
                   <p>
                     {t("m75.webhook.events")} <code>{row.eventTypes.join(" · ")}</code>
                   </p>

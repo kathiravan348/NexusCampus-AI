@@ -36947,6 +36947,18 @@
     "message": "Attendance is taken",
     "description": "Event a webhook can send."
   },
+  "m75.webhookReason.gone": {
+    "message": "Switched off: the receiver said this address no longer exists.",
+    "description": "Why a webhook address was switched off by the system"
+  },
+  "m75.webhookReason.tooManyFailures": {
+    "message": "Switched off: many events in a row could not be sent. Check the address, then turn it on again.",
+    "description": "Why a webhook address was switched off by the system"
+  },
+  "m75.webhookReason.other": {
+    "message": "Switched off by the system.",
+    "description": "Why a webhook address was switched off when the reason has no text of its own"
+  },
   "m76.permission.marketplaceRead": {
     "message": "View marketplace",
     "description": "Permission description: View marketplace."

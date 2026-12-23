@@ -1,5 +1,5 @@
-"""Outbox worker (NEX-056, ARCHITECTURE §6): publishes committed domain events to their consumers (Stage 1:
-notifications). Run it with `nexus-worker` (`--once` processes what is due and exits).
+"""Outbox worker (NEX-056, ARCHITECTURE §6): publishes committed domain events to their consumers (notifications
+and webhooks). Run it with `nexus-worker` (`--once` processes what is due and exits).
 
 It runs as `nexus_app` under Row-Level Security: `nexus_outbox_tenants()` names the tenants with due events, then
 each tenant is processed in its own tenant transaction. Rows are claimed `FOR UPDATE SKIP LOCKED`, so several
@@ -29,6 +29,7 @@ from nexus.core.timing import utf8_console
 from nexus.core.vault import HttpVault
 from nexus.modules.m07.channels import Channel, dev_channels
 from nexus.modules.m07.dispatch import Event, dispatch
+from nexus.modules.m75.deliveries import enqueue
 from nexus.settings import Settings, get_settings
 from nexus.workers.periodic import Periodic
 
@@ -46,6 +47,16 @@ def backoff(attempts: int) -> timedelta:
 def notifications(channels: dict[str, Channel]) -> Handler:
     async def handle(session: AsyncSession, event: Event) -> int:
         return await dispatch(session, event, channels)
+
+    return handle
+
+
+def consumers(channels: dict[str, Channel]) -> Handler:
+    """Everything that listens to events: notifications and the institution's webhooks (M75)."""
+    notify = notifications(channels)
+
+    async def handle(session: AsyncSession, event: Event) -> int:
+        return await notify(session, event) + await enqueue(session, event)
 
     return handle
 
@@ -115,7 +126,7 @@ async def run_once(sessions: async_sessionmaker[AsyncSession], settings: Setting
 async def _main(once: bool, interval: float) -> None:
     settings = get_settings()
     db.init_engine(settings)
-    handler = notifications(dev_channels())
+    handler = consumers(dev_channels())
     signed_day = None
     periodic = Periodic()
     async with httpx2.AsyncClient(timeout=10.0) as http:

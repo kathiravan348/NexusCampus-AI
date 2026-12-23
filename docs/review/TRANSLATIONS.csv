@@ -9236,6 +9236,9 @@ app,m75.secret.newBody,The old one stops working at once. The other system needs
 app,m75.secret.made,A new secret was made.,Shown after a new secret was made.,नया सीक्रेट बन गया।,புதிய இரகசியக் குறியீடு உருவாக்கப்பட்டது.,to check
 app,m75.event.userInvited,A person is invited,Event a webhook can send.,किसी व्यक्ति को आमंत्रित किया जाए,ஒருவர் அழைக்கப்படும்போது,to check
 app,m75.event.rollMarked,Attendance is taken,Event a webhook can send.,उपस्थिति ली जाए,வருகை பதிவு செய்யப்படும்போது,to check
+app,m75.webhookReason.gone,Switched off: the receiver said this address no longer exists.,Why a webhook address was switched off by the system,बंद किया गया: प्राप्तकर्ता ने बताया कि यह पता अब मौजूद नहीं है।,நிறுத்தப்பட்டது: இந்த முகவரி இனி இல்லை என்று பெறுநர் தெரிவித்தார்.,to check
+app,m75.webhookReason.tooManyFailures,"Switched off: many events in a row could not be sent. Check the address, then turn it on again.",Why a webhook address was switched off by the system,"बंद किया गया: लगातार कई घटनाएँ नहीं भेजी जा सकीं। पता जाँचें, फिर इसे चालू करें।",நிறுத்தப்பட்டது: தொடர்ந்து பல நிகழ்வுகளை அனுப்ப முடியவில்லை. முகவரியைச் சரிபார்த்து மீண்டும் இயக்கவும்.,to check
+app,m75.webhookReason.other,Switched off by the system.,Why a webhook address was switched off when the reason has no text of its own,सिस्टम ने बंद किया।,கணினியால் நிறுத்தப்பட்டது.,to check
 app,m76.permission.marketplaceRead,View marketplace,Permission description: View marketplace.,मार्केटप्लेस देखें,சந்தையைப் பார்க்க,to check
 app,m76.permission.extensionsInstall,Install extensions,Permission description: Install extensions.,एक्सटेंशन स्थापित करें,நீட்சிகளை நிறுவ,to check
 app,m76.permission.extensionsApprove,Approve extensions,Permission description: Approve extensions.,एक्सटेंशन अनुमोदित करें,நீட்சிகளை அங்கீகரிக்க,to check
