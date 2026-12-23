@@ -1043,7 +1043,21 @@ A campus server keeps important work going when the internet is down, and sends 
 - **Joining requests** appears only for people who manage servers or decide who may join. A second person must approve a server, and a code runs out within a day. Only the last four characters of a code are shown.
 - **Sync conflicts** appears only for people who settle them. A campus server can never overwrite a safety record.
 
-Nothing can be changed here yet. This screen needs an internet connection, because an old copy of a server's state would mislead.
+**With the right to manage servers**
+
+- **Add a campus server** gives you a joining code. It is shown only once; type it on the server. **New code** makes another one and ends the first.
+- **Edit** changes the name and the place. **Remove** takes away a server that never joined.
+- **Retire** takes a server out of use for good. If changes are still waiting on it, let them sync first, or tick the box to accept that they may be lost.
+
+**With the right to decide who joins**
+
+- **Let in** or **Turn down** a joining request. Compare the end of the code with the one on the server first. The person who made the code cannot decide it. A server you let in shows **Not reachable** until it reports for the first time.
+
+**With the right to settle conflicts**
+
+- **Keep the central record**, or **Use the campus server's change** where that is allowed. For a safety record only the central one can be kept.
+
+This screen needs an internet connection, because an old copy of a server's state would mislead.
 
 ## Smart campus
 

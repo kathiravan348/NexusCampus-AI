@@ -1988,6 +1988,10 @@
     "valid": true
   },
   {
+    "text": "Add a campus server",
+    "valid": true
+  },
+  {
     "text": "Add a dish or drink to the canteen catalogue.",
     "valid": true
   },
@@ -2905,6 +2909,10 @@
   },
   {
     "text": "An anaphylaxis allergy needs its emergency plan",
+    "valid": true
+  },
+  {
+    "text": "An earlier code stops working.",
     "valid": true
   },
   {
@@ -4964,6 +4972,10 @@
     "valid": true
   },
   {
+    "text": "Changes still waiting on this server may be lost.",
+    "valid": true
+  },
+  {
     "text": "Changes waiting to sync",
     "valid": true
   },
@@ -5025,6 +5037,10 @@
   },
   {
     "text": "Check room bookings and track maintenance across your institution.",
+    "valid": true
+  },
+  {
+    "text": "Check that the code on the server ends in {hint}. If you asked for this code, someone else must decide.",
     "valid": true
   },
   {
@@ -11888,6 +11904,10 @@
     "valid": true
   },
   {
+    "text": "I have typed it",
+    "valid": true
+  },
+  {
     "text": "I understand Nexus support staff will see this data until {end}.",
     "valid": true
   },
@@ -12548,6 +12568,10 @@
     "valid": true
   },
   {
+    "text": "It can no longer sync, and the campus works without internet only through other servers. This cannot be undone.",
+    "valid": true
+  },
+  {
     "text": "It can use the API again with the same secret.",
     "valid": true
   },
@@ -12592,7 +12616,19 @@
     "valid": true
   },
   {
+    "text": "It is shown only now. Give it to no one else.",
+    "valid": true
+  },
+  {
     "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
+    "valid": true
+  },
+  {
+    "text": "It never joined. Its code stops working and its requests go too.",
+    "valid": true
+  },
+  {
+    "text": "It replaces the central record. This cannot be undone.",
     "valid": true
   },
   {
@@ -12728,6 +12764,10 @@
     "valid": true
   },
   {
+    "text": "Joining code",
+    "valid": true
+  },
+  {
     "text": "Joining date",
     "valid": true
   },
@@ -12797,6 +12837,14 @@
   },
   {
     "text": "Keep the booking",
+    "valid": true
+  },
+  {
+    "text": "Keep the central record",
+    "valid": true
+  },
+  {
+    "text": "Keep the central record?",
     "valid": true
   },
   {
@@ -13356,6 +13404,14 @@
     "valid": true
   },
   {
+    "text": "Let in",
+    "valid": true
+  },
+  {
+    "text": "Let {name} in?",
+    "valid": true
+  },
+  {
     "text": "Letter",
     "valid": true
   },
@@ -13697,6 +13753,10 @@
   },
   {
     "text": "Make a file?",
+    "valid": true
+  },
+  {
+    "text": "Make a new code for {name}?",
     "valid": true
   },
   {
@@ -15049,6 +15109,10 @@
   },
   {
     "text": "New announcement",
+    "valid": true
+  },
+  {
+    "text": "New code",
     "valid": true
   },
   {
@@ -17501,6 +17565,10 @@
   },
   {
     "text": "Only the kind of change is shown here, never its content.",
+    "valid": true
+  },
+  {
+    "text": "Only the name and the place change.",
     "valid": true
   },
   {
@@ -25020,6 +25088,10 @@
     "valid": true
   },
   {
+    "text": "The change from the campus server is not used. This cannot be undone.",
+    "valid": true
+  },
+  {
     "text": "The class group could not be created. Try again.",
     "valid": true
   },
@@ -25028,7 +25100,15 @@
     "valid": true
   },
   {
+    "text": "The code is made. A second person must now let the server in.",
+    "valid": true
+  },
+  {
     "text": "The code runs out {time}.",
+    "valid": true
+  },
+  {
+    "text": "The code stops working. If you asked for this code, someone else must decide.",
     "valid": true
   },
   {
@@ -26356,6 +26436,10 @@
     "valid": true
   },
   {
+    "text": "Turn {name} down?",
+    "valid": true
+  },
+  {
     "text": "Turned down",
     "valid": true
   },
@@ -26405,6 +26489,10 @@
   },
   {
     "text": "Type profile defaults",
+    "valid": true
+  },
+  {
+    "text": "Type this code on the server",
     "valid": true
   },
   {
@@ -26821,6 +26909,14 @@
   },
   {
     "text": "Use the account your institution gave you. You sign in on your institution's sign-in page and come back here.",
+    "valid": true
+  },
+  {
+    "text": "Use the campus server's change",
+    "valid": true
+  },
+  {
+    "text": "Use the campus server's change?",
     "valid": true
   },
   {
@@ -28020,6 +28116,10 @@
     "valid": true
   },
   {
+    "text": "Where it stands",
+    "valid": true
+  },
+  {
     "text": "Where our data is kept",
     "valid": true
   },
@@ -28521,6 +28621,10 @@
   },
   {
     "text": "You find the file under My runs.",
+    "valid": true
+  },
+  {
+    "text": "You get a joining code to type on the server. A second person must then let it in.",
     "valid": true
   },
   {
@@ -31284,7 +31388,15 @@
     "valid": true
   },
   {
+    "text": "{name} के लिए नया कोड बनाएँ?",
+    "valid": true
+  },
+  {
     "text": "{name} को अस्वीकार करें?",
+    "valid": true
+  },
+  {
+    "text": "{name} को उपयोग से हटाएँ?",
     "valid": true
   },
   {
@@ -31425,6 +31537,30 @@
   },
   {
     "text": "{name} செயலியைப் பயன்படுத்தத் தொடங்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்துக்குப் புதிய குறியீட்டை உருவாக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்தை அகற்றவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்தை அனுமதிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்தை ஓய்வுபெறச் செய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்தை மறுக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையகத்தைத் திருத்து",
     "valid": true
   },
   {
@@ -35296,6 +35432,10 @@
     "valid": true
   },
   {
+    "text": "आपको सर्वर पर लिखने के लिए जुड़ने का कोड मिलेगा। फिर दूसरे व्यक्ति को मंज़ूरी देनी होगी।",
+    "valid": true
+  },
+  {
     "text": "आपने अभी कोई रिपोर्ट नहीं चलाई है।",
     "valid": true
   },
@@ -36616,6 +36756,10 @@
     "valid": true
   },
   {
+    "text": "इस सर्वर पर रुके बदलाव खो सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "इस सलाह की समीक्षा पहले ही हो चुकी है।",
     "valid": true
   },
@@ -37073,6 +37217,10 @@
   },
   {
     "text": "उपयोग में नहीं",
+    "valid": true
+  },
+  {
+    "text": "उपयोग से हटाएँ",
     "valid": true
   },
   {
@@ -39412,6 +39560,14 @@
     "valid": true
   },
   {
+    "text": "केंद्रीय रिकॉर्ड रखें",
+    "valid": true
+  },
+  {
+    "text": "केंद्रीय रिकॉर्ड रखें?",
+    "valid": true
+  },
+  {
     "text": "केवल PDF",
     "valid": true
   },
@@ -39473,6 +39629,10 @@
   },
   {
     "text": "केवल दस्तावेज़ का प्रकार और उसके अंतिम चार अक्षर दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "केवल नाम और जगह बदलते हैं।",
     "valid": true
   },
   {
@@ -39608,7 +39768,23 @@
     "valid": true
   },
   {
+    "text": "कैंपस सर्वर का बदलाव इस्तेमाल नहीं होगा। इसे वापस नहीं लाया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "कैंपस सर्वर का बदलाव रखा गया।",
+    "valid": true
+  },
+  {
+    "text": "कैंपस सर्वर का बदलाव रखें",
+    "valid": true
+  },
+  {
+    "text": "कैंपस सर्वर का बदलाव रखें?",
+    "valid": true
+  },
+  {
+    "text": "कैंपस सर्वर जोड़ें",
     "valid": true
   },
   {
@@ -40304,6 +40480,10 @@
     "valid": true
   },
   {
+    "text": "कोड काम करना बंद कर देगा। अगर यह कोड आपने माँगा था, तो निर्णय किसी और को लेना होगा।",
+    "valid": true
+  },
+  {
     "text": "कोड के अंतिम अक्षर {hint}",
     "valid": true
   },
@@ -40317,6 +40497,10 @@
   },
   {
     "text": "कोड पहले से उपयोग में है या हटाया गया स्टॉप अभी भी असाइन है",
+    "valid": true
+  },
+  {
+    "text": "कोड बन गया। अब दूसरे व्यक्ति को सर्वर को मंज़ूरी देनी होगी।",
     "valid": true
   },
   {
@@ -42152,6 +42336,10 @@
     "valid": true
   },
   {
+    "text": "जाँच लें कि सर्वर पर कोड के अंतिम अक्षर {hint} हैं। अगर यह कोड आपने माँगा था, तो निर्णय किसी और को लेना होगा।",
+    "valid": true
+  },
+  {
     "text": "जाँच समय: {date}",
     "valid": true
   },
@@ -42313,6 +42501,10 @@
   },
   {
     "text": "जुड़ने का कोई अनुरोध नहीं।",
+    "valid": true
+  },
+  {
+    "text": "जुड़ने का कोड",
     "valid": true
   },
   {
@@ -44192,6 +44384,10 @@
     "valid": true
   },
   {
+    "text": "नया कोड",
+    "valid": true
+  },
+  {
     "text": "नया क्लब बनाएँ और सक्रिय स्टाफ़ प्रमुख चुनें।",
     "valid": true
   },
@@ -45997,6 +46193,10 @@
   },
   {
     "text": "पिछला",
+    "valid": true
+  },
+  {
+    "text": "पिछला कोड काम करना बंद कर देगा।",
     "valid": true
   },
   {
@@ -50548,6 +50748,10 @@
     "valid": true
   },
   {
+    "text": "मैंने लिख लिया",
+    "valid": true
+  },
+  {
     "text": "मैच अपडेट किया गया",
     "valid": true
   },
@@ -50708,6 +50912,10 @@
     "valid": true
   },
   {
+    "text": "यह अब सिंक नहीं कर सकेगा, और इंटरनेट न होने पर कैंपस केवल दूसरे सर्वरों से चलेगा। इसे वापस नहीं लाया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "यह अभिलेख अब उपलब्ध नहीं है।",
     "valid": true
   },
@@ -50792,7 +51000,15 @@
     "valid": true
   },
   {
+    "text": "यह कभी नहीं जुड़ा। इसका कोड काम नहीं करेगा और इसके अनुरोध भी हट जाएँगे।",
+    "valid": true
+  },
+  {
     "text": "यह कमरा उस समय पहले से बुक है या समय-सारिणी में है।",
+    "valid": true
+  },
+  {
+    "text": "यह कहाँ रखा है",
     "valid": true
   },
   {
@@ -50828,6 +51044,14 @@
     "valid": true
   },
   {
+    "text": "यह केंद्रीय रिकॉर्ड की जगह ले लेगा। इसे वापस नहीं लाया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "यह केवल अभी दिखेगा। इसे किसी और को न दें।",
+    "valid": true
+  },
+  {
     "text": "यह केवल एक बार दिखता है। इसे पासवर्ड की तरह सुरक्षित रखें: जिसके पास यह है, वह इसका उपयोग कर सकता है।",
     "valid": true
   },
@@ -50837,6 +51061,10 @@
   },
   {
     "text": "यह केवल वही कर सकेगा जो आप यहाँ चुनते हैं। ज़रूरी अनुमति के बिना इसका कोई भाग काम न करे, ऐसा हो सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह कोड सर्वर पर लिखें",
     "valid": true
   },
   {
@@ -59108,6 +59336,10 @@
     "valid": true
   },
   {
+    "text": "அனுமதி",
+    "valid": true
+  },
+  {
     "text": "அனுமதி இல்லை",
     "valid": true
   },
@@ -61060,6 +61292,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்புக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "இணைப்பை நகலெடுக்க முடியவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -61220,7 +61456,15 @@
     "valid": true
   },
   {
+    "text": "இது இனி ஒத்திசைக்க முடியாது; இணையம் இல்லாதபோது வளாகம் மற்ற சேவையகங்களால் மட்டுமே இயங்கும். இதை மீட்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இது இப்போது இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இது இப்போது மட்டுமே காட்டப்படும். வேறு யாருக்கும் கொடுக்க வேண்டாம்.",
     "valid": true
   },
   {
@@ -61256,6 +61500,10 @@
     "valid": true
   },
   {
+    "text": "இது ஒருபோதும் இணையவில்லை. குறியீடு செயலிழக்கும்; கோரிக்கைகளும் நீங்கும்.",
+    "valid": true
+  },
+  {
     "text": "இது கேட்கும் அனுமதிகள்:",
     "valid": true
   },
@@ -61269,6 +61517,10 @@
   },
   {
     "text": "இது பாதுகாப்புப் பதிவு. வளாகச் சேவையகம் இதை ஒருபோதும் மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இது மையப் பதிவை மாற்றிவிடும். இதை மீட்க முடியாது.",
     "valid": true
   },
   {
@@ -62292,6 +62544,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் குறியீட்டைச் சேவையகத்தில் தட்டச்சு செய்யவும்",
+    "valid": true
+  },
+  {
     "text": "இந்தக் குழந்தைக்காக நீங்கள் பதிலளிக்க முடியாது.",
     "valid": true
   },
@@ -62521,6 +62777,10 @@
   },
   {
     "text": "இந்தச் சேவைக்கான உள்நுழைவு காலாவதியானது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சேவையகத்தில் காத்திருக்கும் மாற்றங்கள் இழக்கப்படலாம்.",
     "valid": true
   },
   {
@@ -63581,6 +63841,10 @@
   },
   {
     "text": "இரு மாற்றங்களும் இணைக்கப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "இருக்கும் இடம்",
     "valid": true
   },
   {
@@ -68584,7 +68848,15 @@
     "valid": true
   },
   {
+    "text": "குறியீடு உருவானது. இனி இரண்டாவது நபர் சேவையகத்துக்கு ஒப்புதல் அளிக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "குறியீடு ஏற்கனவே பயன்பாட்டில் உள்ளது அல்லது நீக்கப்பட்ட நிறுத்தம் இன்னும் ஒதுக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
+    "text": "குறியீடு செயலிழக்கும். இந்தக் குறியீட்டை நீங்கள் கேட்டிருந்தால், வேறொருவர் முடிவெடுக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -71304,6 +71576,14 @@
     "valid": true
   },
   {
+    "text": "சேவையகத்தில் உள்ள குறியீடு {hint} என முடிவதைச் சரிபார்க்கவும். இந்தக் குறியீட்டை நீங்கள் கேட்டிருந்தால், வேறொருவர் முடிவெடுக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "சேவையகத்தில் தட்டச்சு செய்ய இணைப்புக் குறியீடு கிடைக்கும். பிறகு இரண்டாவது நபர் ஒப்புதல் அளிக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "சேவையகத்தை வை",
     "valid": true
   },
@@ -71677,6 +71957,10 @@
   },
   {
     "text": "தடையை முடி",
+    "valid": true
+  },
+  {
+    "text": "தட்டச்சு செய்துவிட்டேன்",
     "valid": true
   },
   {
@@ -78408,6 +78692,10 @@
     "valid": true
   },
   {
+    "text": "புதிய குறியீடு",
+    "valid": true
+  },
+  {
     "text": "புதிய கொள்முதல் கோரிக்கை",
     "valid": true
   },
@@ -78661,6 +78949,10 @@
   },
   {
     "text": "பெயருடன்",
+    "valid": true
+  },
+  {
+    "text": "பெயரும் இடமும் மட்டுமே மாறும்.",
     "valid": true
   },
   {
@@ -80904,6 +81196,10 @@
     "valid": true
   },
   {
+    "text": "முந்தைய குறியீடு செயலிழக்கும்.",
+    "valid": true
+  },
+  {
     "text": "முந்தைய பக்கம்",
     "valid": true
   },
@@ -81421,6 +81717,14 @@
   },
   {
     "text": "மையப் பதிவு வைக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "மையப் பதிவை வைத்திரு",
+    "valid": true
+  },
+  {
+    "text": "மையப் பதிவை வைத்திருக்கவா?",
     "valid": true
   },
   {
@@ -82568,7 +82872,23 @@
     "valid": true
   },
   {
+    "text": "வளாகச் சேவையகத்தின் மாற்றத்தைப் பயன்படுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "வளாகச் சேவையகத்தின் மாற்றத்தைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "வளாகச் சேவையகத்தின் மாற்றம் பயன்படுத்தப்படாது. இதை மீட்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "வளாகச் சேவையகத்தின் மாற்றம் வைக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "வளாகச் சேவையகத்தைச் சேர்",
     "valid": true
   },
   {

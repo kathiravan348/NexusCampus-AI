@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useEdgeNodes, useEdgeSyncConflicts } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { SettleConflict } from "./SettleConflict";
 import { card, MoreRows, useFormats, useModuleName } from "./shared";
 
 const RESOLUTION_KEY = {
@@ -61,6 +62,7 @@ export function ConflictsTab() {
                 </p>
                 {row.safetyRecord && <p>{t("m79.conflict.safety")}</p>}
                 {row.resolution !== null && <p>{t(RESOLUTION_KEY[row.resolution])}</p>}
+                <SettleConflict row={row} />
               </li>
             ))}
           </ul>

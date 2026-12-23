@@ -37891,6 +37891,66 @@
     "message": "Works without internet",
     "description": "Heading above the modules that a server keeps going."
   },
+  "m79.node.add": {
+    "message": "Add a campus server",
+    "description": "Button and heading for adding a campus server."
+  },
+  "m79.node.addBody": {
+    "message": "You get a joining code to type on the server. A second person must then let it in.",
+    "description": "Explains adding a campus server."
+  },
+  "m79.node.added": {
+    "message": "The code is made. A second person must now let the server in.",
+    "description": "Shown after a joining code was made."
+  },
+  "m79.node.name": {
+    "message": "Name",
+    "description": "Field for the name of a campus server."
+  },
+  "m79.node.place": {
+    "message": "Where it stands",
+    "description": "Field for the place of a campus server."
+  },
+  "m79.node.rename": {
+    "message": "Edit",
+    "description": "Button that edits the name and place of a campus server."
+  },
+  "m79.node.renameTitle": {
+    "message": "Edit {name}",
+    "description": "Heading of the dialog that edits a campus server."
+  },
+  "m79.node.renameBody": {
+    "message": "Only the name and the place change.",
+    "description": "Explains editing a campus server."
+  },
+  "m79.node.remove": {
+    "message": "Remove",
+    "description": "Button that removes a campus server that never joined."
+  },
+  "m79.node.removeTitle": {
+    "message": "Remove {name}?",
+    "description": "Question before removing a campus server that never joined."
+  },
+  "m79.node.removeBody": {
+    "message": "It never joined. Its code stops working and its requests go too.",
+    "description": "Explains removing a campus server that never joined."
+  },
+  "m79.node.retire": {
+    "message": "Retire",
+    "description": "Button that takes a campus server out of use for good."
+  },
+  "m79.node.retireTitle": {
+    "message": "Retire {name}?",
+    "description": "Question before taking a campus server out of use."
+  },
+  "m79.node.retireBody": {
+    "message": "It can no longer sync, and the campus works without internet only through other servers. This cannot be undone.",
+    "description": "Explains taking a campus server out of use."
+  },
+  "m79.node.loseWaiting": {
+    "message": "Changes still waiting on this server may be lost.",
+    "description": "Checkbox that accepts losing changes waiting on a campus server."
+  },
   "m79.nodeStatus.enrolling": {
     "message": "Joining",
     "description": "State of a campus server."
@@ -38070,6 +38130,90 @@
   "m79.resolution.merged": {
     "message": "Both changes were joined.",
     "description": "How a sync conflict was settled."
+  },
+  "m79.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a campus server change was saved."
+  },
+  "m79.code.new": {
+    "message": "New code",
+    "description": "Button that makes a new joining code."
+  },
+  "m79.code.newTitle": {
+    "message": "Make a new code for {name}?",
+    "description": "Question before making a new joining code."
+  },
+  "m79.code.newBody": {
+    "message": "An earlier code stops working.",
+    "description": "Explains making a new joining code."
+  },
+  "m79.code.title": {
+    "message": "Type this code on the server",
+    "description": "Heading of the dialog that shows a joining code once."
+  },
+  "m79.code.body": {
+    "message": "It is shown only now. Give it to no one else.",
+    "description": "Explains that a joining code is shown once."
+  },
+  "m79.code.label": {
+    "message": "Joining code",
+    "description": "Field that shows the joining code."
+  },
+  "m79.code.done": {
+    "message": "I have typed it",
+    "description": "Button that closes the dialog with the joining code."
+  },
+  "m79.decide.letIn": {
+    "message": "Let in",
+    "description": "Button that lets a campus server join."
+  },
+  "m79.decide.letInTitle": {
+    "message": "Let {name} in?",
+    "description": "Question before a campus server joins."
+  },
+  "m79.decide.letInBody": {
+    "message": "Check that the code on the server ends in {hint}. If you asked for this code, someone else must decide.",
+    "description": "Explains letting a campus server join."
+  },
+  "m79.decide.turnDown": {
+    "message": "Turn down",
+    "description": "Button that refuses a campus server."
+  },
+  "m79.decide.turnDownTitle": {
+    "message": "Turn {name} down?",
+    "description": "Question before refusing a campus server."
+  },
+  "m79.decide.turnDownBody": {
+    "message": "The code stops working. If you asked for this code, someone else must decide.",
+    "description": "Explains refusing a campus server."
+  },
+  "m79.decide.reason": {
+    "message": "Reason",
+    "description": "Field for why a campus server is refused."
+  },
+  "m79.settle.central": {
+    "message": "Keep the central record",
+    "description": "Button that keeps the central record in a sync conflict."
+  },
+  "m79.settle.centralTitle": {
+    "message": "Keep the central record?",
+    "description": "Question before keeping the central record."
+  },
+  "m79.settle.centralBody": {
+    "message": "The change from the campus server is not used. This cannot be undone.",
+    "description": "Explains keeping the central record."
+  },
+  "m79.settle.node": {
+    "message": "Use the campus server's change",
+    "description": "Button that keeps the campus server's change in a sync conflict."
+  },
+  "m79.settle.nodeTitle": {
+    "message": "Use the campus server's change?",
+    "description": "Question before keeping the campus server's change."
+  },
+  "m79.settle.nodeBody": {
+    "message": "It replaces the central record. This cannot be undone.",
+    "description": "Explains keeping the campus server's change."
   },
   "m80.permission.devicesRead": {
     "message": "View devices",
