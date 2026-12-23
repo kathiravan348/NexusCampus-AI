@@ -61,7 +61,7 @@ export function ownRow<T extends { readonly id: string; readonly tenantId: strin
 }
 
 export function onlineWrite(
-  method: "post" | "patch",
+  method: "post" | "patch" | "delete",
   path: string,
   options: { readonly module: ModuleId; readonly permission: string },
   action: (ctx: OnlineWrite) => OnlineWriteResult,

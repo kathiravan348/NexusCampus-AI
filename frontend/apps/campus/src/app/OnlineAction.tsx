@@ -66,6 +66,8 @@ export function ConfirmButton({
   title,
   description,
   onConfirm,
+  onOpen,
+  ready = true,
   danger = false,
   children,
 }: {
@@ -74,6 +76,10 @@ export function ConfirmButton({
   readonly title: string;
   readonly description: string;
   readonly onConfirm: () => Promise<boolean>;
+  /** Called when the dialog opens, to start its fields afresh. */
+  readonly onOpen?: () => void;
+  /** False while the fields hold something that cannot be saved. */
+  readonly ready?: boolean;
   readonly danger?: boolean;
   readonly children?: ReactNode;
 }) {
@@ -82,7 +88,10 @@ export function ConfirmButton({
   return (
     <Modal
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={(next) => {
+        if (next) onOpen?.();
+        setOpen(next);
+      }}
       trigger={
         <Button
           type="button"
@@ -112,7 +121,7 @@ export function ConfirmButton({
           type="button"
           variant={danger ? "danger" : "primary"}
           className="min-h-11"
-          disabled={action.disabled}
+          disabled={action.disabled || !ready}
           onClick={() => void onConfirm().then(() => setOpen(false))}
         >
           {action.busy ? t("common.action.saving") : label}

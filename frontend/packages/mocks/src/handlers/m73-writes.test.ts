@@ -6,7 +6,15 @@ import {
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
-import { GROUP, GROUP_CATALOGUE_ITEM, INSTITUTION, TENANT, USER } from "../fixtures";
+import {
+  GROUP,
+  GROUP_CATALOGUE_ITEM,
+  GROUP_SETTING,
+  INSTITUTION,
+  SETTING_OVERRIDE,
+  TENANT,
+  USER,
+} from "../fixtures";
 import { server } from "../node";
 
 const rv = TENANT.riverside;
@@ -17,13 +25,14 @@ function post(
   path: string,
   body: unknown,
   {
+    method = "POST",
     user = USER.rvHelen as string,
     tenant = rv as string,
     key = crypto.randomUUID() as string,
   } = {},
 ) {
   return fetch(`http://localhost/api/v1${path}`, {
-    method: "POST",
+    method,
     headers: {
       "Content-Type": "application/json",
       [MOCK_HEADER.tenant]: tenant,
@@ -127,5 +136,37 @@ describe("M73 write handlers", () => {
     expect((await post(path, publish)).status).toBe(403);
     expect((await post("/catalogue-adoptions", {})).status).toBe(403);
     expect(mockDb.groupCatalogueItems.find((r) => r.id === ITEM.curriculum)?.status).toBe("draft");
+  });
+
+  it("changes known settings within their limits and never locks over an own value", async () => {
+    const patch = (id: string, body: unknown) =>
+      post(`/group-settings/${id}`, body, { method: "PATCH" });
+    expect((await patch(GROUP_SETTING.fees, { value: 9, lock: "default" })).status).toBe(200);
+    expect((await patch(GROUP_SETTING.fees, { value: 9, lock: "locked" })).status).toBe(409);
+    for (const value of [61, -1, "9", 1.5, null]) {
+      const refused = await patch(GROUP_SETTING.fees, { value, lock: "default" });
+      expect(refused.status, String(value)).toBe(422);
+    }
+    mockDb.groupSettings = mockDb.groupSettings.map((row) =>
+      row.id === GROUP_SETTING.fees ? { ...row, key: "fees.unknown_thing" } : row,
+    );
+    expect((await patch(GROUP_SETTING.fees, { value: 9, lock: "default" })).status).toBe(422);
+  });
+
+  it("gives an institution its own value, replaces it and takes it away", async () => {
+    const own = (id: string, value: unknown, institutionId: string = INSTITUTION.riversideSchool) =>
+      post(`/group-settings/${id}/overrides`, { institutionId, value });
+    expect((await own(GROUP_SETTING.attendance, 5)).status).toBe(409);
+    expect((await own(GROUP_SETTING.fees, 5, INSTITUTION.northbridge)).status).toBe(404);
+    expect((await own(GROUP_SETTING.fees, 3)).status).toBe(200);
+    expect(mockDb.settingOverrides).toHaveLength(1);
+    expect((await own(GROUP_SETTING.locale, "hi-IN")).status).toBe(201);
+    const path = `/setting-overrides/${SETTING_OVERRIDE.fees}`;
+    expect((await post(path, undefined, { method: "DELETE" })).status).toBe(200);
+    expect((await post(path, undefined, { method: "DELETE" })).status).toBe(404);
+    for (const role of mockDb.roles.filter((r) => r.tenantId === rv)) {
+      role.permissions = role.permissions.filter((code) => code !== "m73.settings.manage");
+    }
+    expect((await own(GROUP_SETTING.fees, 4)).status).toBe(403);
   });
 });

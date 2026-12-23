@@ -35239,6 +35239,66 @@
     "message": "Main language",
     "description": "Setting name."
   },
+  "m73.setting.change": {
+    "message": "Change",
+    "description": "Button that changes a group setting."
+  },
+  "m73.setting.changeTitle": {
+    "message": "Change the group's value",
+    "description": "Heading of the dialog that changes a group setting."
+  },
+  "m73.setting.changeBody": {
+    "message": "It counts for every institution that has no value of its own.",
+    "description": "Explains whom a group setting affects."
+  },
+  "m73.setting.changed": {
+    "message": "Saved.",
+    "description": "Shown after changing a setting."
+  },
+  "m73.setting.newValue": {
+    "message": "New value",
+    "description": "Field for the new value of a setting."
+  },
+  "m73.setting.numberHint": {
+    "message": "Enter a whole number from 0 to {max}.",
+    "description": "Shown when a number does not fit."
+  },
+  "m73.setting.who": {
+    "message": "May an institution choose its own value?",
+    "description": "Field that locks a setting or leaves it open."
+  },
+  "m73.setting.lockHint": {
+    "message": "To lock this value, first remove the institutions' own values.",
+    "description": "Shown when a setting cannot be locked yet."
+  },
+  "m73.setting.own": {
+    "message": "Set for one institution",
+    "description": "Button that gives one institution its own value."
+  },
+  "m73.setting.ownTitle": {
+    "message": "A value for one institution",
+    "description": "Heading of the dialog for an institution's own value."
+  },
+  "m73.setting.ownBody": {
+    "message": "This institution then no longer follows the group's value.",
+    "description": "Explains an institution's own value."
+  },
+  "m73.setting.remove": {
+    "message": "Remove the own value: {institution}",
+    "description": "Button that removes an institution's own value."
+  },
+  "m73.setting.removeTitle": {
+    "message": "Remove the own value?",
+    "description": "Question before removing an institution's own value."
+  },
+  "m73.setting.removeBody": {
+    "message": "{institution} then follows the group's value again.",
+    "description": "Explains removing an institution's own value."
+  },
+  "m73.setting.removed": {
+    "message": "Removed. The group's value counts again.",
+    "description": "Shown after removing an institution's own value."
+  },
   "m73.franchise.empty": {
     "message": "No franchise agreements yet.",
     "description": "Empty state of the Franchise tab."

@@ -3,7 +3,8 @@ import { formatDate, formatNumber, useText } from "@nexus/i18n";
 import { useGroupSettings, useSettingOverrides } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { card, MoreRows, useFormatLocale, useGroupNames } from "./shared";
+import { SettingActions } from "./SettingActions";
+import { card, languageName, MoreRows, useFormatLocale, useGroupNames } from "./shared";
 
 /** Plain names for the settings we know; any other setting shows its key. */
 const NAME_KEY = {
@@ -13,18 +14,10 @@ const NAME_KEY = {
 } as const;
 const LANGUAGE_KEY = "brand.primary_locale";
 
-function languageName(code: string, locale: string): string {
-  try {
-    return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
-
 const isKnown = (key: string): key is keyof typeof NAME_KEY => Object.hasOwn(NAME_KEY, key);
 
 /** Values the group sets for all its institutions, and where an institution chose its own. */
-export function SettingsTab() {
+export function SettingsTab({ canManage }: { readonly canManage: boolean }) {
   const t = useText();
   const { locale, timeZone } = useFormatLocale();
   const names = useGroupNames();
@@ -77,6 +70,12 @@ export function SettingsTab() {
                       })}
                     </p>
                   ))}
+                {canManage && (
+                  <SettingActions
+                    row={row}
+                    overrides={overrides.data.items.filter((item) => item.key === row.key)}
+                  />
+                )}
               </li>
             ))}
           </ul>

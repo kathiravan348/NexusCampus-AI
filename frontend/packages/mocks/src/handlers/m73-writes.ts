@@ -4,16 +4,21 @@ import {
   CatalogueStatusInputSchema,
   ComparisonDecisionInputSchema,
   ComparisonSuggestionSchema,
+  InheritedSettingSchema,
+  SettingOverrideSchema,
   SharedCatalogueItemSchema,
+  groupSettingInputFor,
+  settingOverrideInputFor,
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { onlineWrite, ownRow, replaceRow } from "./online-write";
 import { newId } from "./write";
 
-/** M73 write handlers (NEX-763, D259): AI comparison decisions and the shared catalogue. Every change is audited. */
+/** M73 write handlers (NEX-763, NEX-773; D259, D260): AI comparisons, shared catalogue, settings. Every change is audited. */
 const COMPARE = { module: "M73", permission: "m73.comparison.decide" } as const;
 const CATALOGUE = { module: "M73", permission: "m73.catalogue.manage" } as const;
+const SETTINGS = { module: "M73", permission: "m73.settings.manage" } as const;
 
 export const m73WriteHandlers = [
   onlineWrite("post", "/comparison-suggestions/:id/decision", COMPARE, (ctx) => {
@@ -77,6 +82,68 @@ export const m73WriteHandlers = [
       status: 201,
       apply: () => {
         mockDb.catalogueAdoptions = [...mockDb.catalogueAdoptions, row];
+      },
+    };
+  }),
+  onlineWrite("patch", "/group-settings/:id", SETTINGS, (ctx) => {
+    const old = ownRow(mockDb.groupSettings, ctx.viewer, ctx.id);
+    const input = ctx.input(groupSettingInputFor(old.key));
+    const hasOwn = mockDb.settingOverrides.some(
+      (row) => row.tenantId === old.tenantId && row.key === old.key,
+    );
+    // A locked value beside an institution's own one would leave it open which counts.
+    if (input.lock === "locked" && hasOwn) throw new ApiFailure("conflict");
+    const row = InheritedSettingSchema.parse({
+      ...old,
+      ...input,
+      updatedByStaffProfileId: ctx.staffId,
+      updatedAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "groupSetting",
+      fields: ["value", "lock", "updatedByStaffProfileId", "updatedAt"],
+      apply: () => {
+        mockDb.groupSettings = replaceRow(mockDb.groupSettings, row);
+      },
+    };
+  }),
+  onlineWrite("post", "/group-settings/:id/overrides", SETTINGS, (ctx) => {
+    const setting = ownRow(mockDb.groupSettings, ctx.viewer, ctx.id);
+    const input = ctx.input(settingOverrideInputFor(setting.key));
+    ownRow(mockDb.institutions, ctx.viewer, input.institutionId);
+    if (setting.lock === "locked") throw new ApiFailure("conflict");
+    const old = mockDb.settingOverrides.find(
+      (row) => row.key === setting.key && row.institutionId === input.institutionId,
+    );
+    const row = SettingOverrideSchema.parse({
+      ...input,
+      id: old?.id ?? newId("setting-override"),
+      tenantId: ctx.viewer.tenantId,
+      key: setting.key,
+      setByStaffProfileId: ctx.staffId,
+      setAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "settingOverride",
+      fields: old ? ["value", "setByStaffProfileId", "setAt"] : Object.keys(row),
+      status: old ? 200 : 201,
+      apply: () => {
+        mockDb.settingOverrides = old
+          ? replaceRow(mockDb.settingOverrides, row)
+          : [...mockDb.settingOverrides, row];
+      },
+    };
+  }),
+  onlineWrite("delete", "/setting-overrides/:id", SETTINGS, (ctx) => {
+    const row = ownRow(mockDb.settingOverrides, ctx.viewer, ctx.id);
+    return {
+      row,
+      targetType: "settingOverride",
+      fields: ["removed"],
+      apply: () => {
+        mockDb.settingOverrides = mockDb.settingOverrides.filter((old) => old.id !== row.id);
       },
     };
   }),

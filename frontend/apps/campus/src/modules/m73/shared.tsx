@@ -23,6 +23,15 @@ export function useFormatLocale() {
   return { locale: isPseudoLocale(locale) ? SOURCE_LOCALE : locale, timeZone };
 }
 
+/** A language in the words of `locale`, or its code when the browser does not know it. */
+export function languageName(code: string, locale: string): string {
+  try {
+    return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 /** Basis points as a percentage, e.g. 9700 → "97%". */
 export function usePercent() {
   const t = useText();
