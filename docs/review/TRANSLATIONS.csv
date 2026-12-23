@@ -8933,6 +8933,7 @@ app,m74.field.academicYear,Academic year,Report field.,शैक्षणिक 
 app,m74.field.capacity,Capacity,Report field.,क्षमता,கொள்ளளவு,to check
 app,m74.field.department,Department,Report field.,विभाग,துறை,to check
 app,m74.field.staffCount,Staff,Report field: number of staff.,कर्मचारी,பணியாளர்கள்,to check
+app,m74.field.feesOutstandingMinor,Amount still owed,Report field: part of the invoices that is not paid yet. Only for people who manage fees.,बकाया राशि,நிலுவைத் தொகை,to check
 app,m74.value.minorUnits,{value} (smallest currency unit),An amount in minor units whose currency is not known.,{value} (मुद्रा की सबसे छोटी इकाई),{value} (நாணயத்தின் மிகச்சிறிய அலகு),to check
 app,m74.fn.count,Count of {field},Aggregate of a field.,{field} की गिनती,{field} எண்ணிக்கை,to check
 app,m74.fn.sum,Sum of {field},Aggregate of a field.,{field} का जोड़,{field} கூட்டுத்தொகை,to check

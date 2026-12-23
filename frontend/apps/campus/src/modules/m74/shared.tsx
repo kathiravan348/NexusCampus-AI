@@ -20,6 +20,7 @@ const FIELD_KEY: Readonly<Record<string, MessageKey>> = {
   learnerCount: "m74.field.learnerCount",
   learnerDisplayName: "m74.field.learnerDisplayName",
   feeHead: "m74.field.feeHead",
+  feesOutstandingMinor: "m74.field.feesOutstandingMinor",
   collectedMinor: "m74.field.collectedMinor",
   currency: "m74.field.currency",
   academicYear: "m74.field.academicYear",

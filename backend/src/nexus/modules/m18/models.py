@@ -6,11 +6,13 @@ from typing import Any
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Identity,
+    Index,
     Integer,
     String,
     Text,
@@ -136,6 +138,23 @@ class FeePayment(FeeRow, Base):
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(String(16))
     device_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
+
+
+class FeePaymentAllocation(Base):
+    """How much of a payment went to each invoice (NEX-687). Payments before `0135` have no rows here."""
+
+    __tablename__ = "fee_payment_allocations"
+    __table_args__ = (
+        ForeignKeyConstraint(["payment_id", "tenant_id"], ["fee_payments.id", "fee_payments.tenant_id"]),
+        ForeignKeyConstraint(["invoice_id", "tenant_id"], ["fee_invoices.id", "fee_invoices.tenant_id"]),
+        CheckConstraint("amount > 0", name="amount"),
+        Index("ix_fee_payment_allocations_invoice", "tenant_id", "invoice_id"),
+    )
+
+    payment_id: Mapped[str] = mapped_column(String(ID_LENGTH), primary_key=True)
+    invoice_id: Mapped[str] = mapped_column(String(ID_LENGTH), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(ID_LENGTH), ForeignKey("tenants.id"))
+    amount: Mapped[int] = mapped_column(BigInteger())
 
 
 class FeeRefund(FeeRow, Base):

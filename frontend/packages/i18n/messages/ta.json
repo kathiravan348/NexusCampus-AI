@@ -8933,6 +8933,7 @@
   "m74.field.capacity": "கொள்ளளவு",
   "m74.field.department": "துறை",
   "m74.field.staffCount": "பணியாளர்கள்",
+  "m74.field.feesOutstandingMinor": "நிலுவைத் தொகை",
   "m74.value.minorUnits": "{value} (நாணயத்தின் மிகச்சிறிய அலகு)",
   "m74.fn.count": "{field} எண்ணிக்கை",
   "m74.fn.sum": "{field} கூட்டுத்தொகை",
