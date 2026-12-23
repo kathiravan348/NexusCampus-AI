@@ -1,20 +1,10 @@
-import type { IntegrationConnection, IntegrationKind, MappingSet, SyncJob } from "@nexus/contracts";
+import type { IntegrationConnection, MappingSet, SyncJob } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useIntegrationConnections, useMappingSets, useSyncJobs } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { card, MoreRows, useFormats } from "./shared";
-
-const KIND_KEY = {
-  lti: "m75.kind.lti",
-  oneroster: "m75.kind.oneroster",
-  google_workspace: "m75.kind.googleWorkspace",
-  microsoft_365: "m75.kind.microsoft365",
-  payment_gateway: "m75.kind.paymentGateway",
-  messaging_gateway: "m75.kind.messagingGateway",
-  government_portal: "m75.kind.governmentPortal",
-  other: "m75.kind.other",
-} as const satisfies Readonly<Record<IntegrationKind, MessageKey>>;
+import { ConnectionActions, NewConnection } from "./ConnectionActions";
+import { card, KIND_KEY, MoreRows, useFormats } from "./shared";
 
 const CONNECTION = {
   draft: { key: "m75.connectionStatus.draft", tone: "neutral" },
@@ -50,6 +40,7 @@ export function ConnectionsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m75.tab.connections")}</h2>
+      <NewConnection />
       {waiting ? (
         <TimeQueryState query={waiting} />
       ) : rows.length === 0 ? (
@@ -99,6 +90,7 @@ function ConnectionCard({
           {t("m75.connection.since", { time: time(connection.connectedAt) })}
         </p>
       )}
+      <ConnectionActions row={connection} />
       {jobs.length > 0 && (
         <>
           <h4 className="font-semibold">{t("m75.job.title")}</h4>

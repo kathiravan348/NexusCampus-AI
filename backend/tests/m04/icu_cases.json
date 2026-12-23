@@ -1756,6 +1756,10 @@
     "valid": true
   },
   {
+    "text": "Accept this match?",
+    "valid": true
+  },
+  {
     "text": "Accepted",
     "valid": true
   },
@@ -2025,6 +2029,10 @@
   },
   {
     "text": "Add a role",
+    "valid": true
+  },
+  {
+    "text": "Add a service",
     "valid": true
   },
   {
@@ -7876,6 +7884,14 @@
     "valid": true
   },
   {
+    "text": "Disconnect",
+    "valid": true
+  },
+  {
+    "text": "Disconnect {name}?",
+    "valid": true
+  },
+  {
     "text": "Disconnected",
     "valid": true
   },
@@ -7937,6 +7953,10 @@
   },
   {
     "text": "Dismiss this draft?",
+    "valid": true
+  },
+  {
+    "text": "Dismiss this match?",
     "valid": true
   },
   {
@@ -12440,6 +12460,10 @@
     "valid": true
   },
   {
+    "text": "It cannot be accepted later.",
+    "valid": true
+  },
+  {
     "text": "It changes for everyone who can see it. Reports that you may not open now stay on it.",
     "valid": true
   },
@@ -12461,6 +12485,10 @@
   },
   {
     "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
+    "valid": true
+  },
+  {
+    "text": "It stays unfinished until Nexus has set up the sign-in to it.",
     "valid": true
   },
   {
@@ -12501,6 +12529,14 @@
   },
   {
     "text": "Its page copy was drafted by AI and will be published as written. Publish now?",
+    "valid": true
+  },
+  {
+    "text": "Its sync history, matched fields and suggestions are deleted too. This cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Its syncs stop at once. What it already brought in stays. Connecting it again needs a new sign-in.",
     "valid": true
   },
   {
@@ -12681,6 +12717,10 @@
   },
   {
     "text": "Kind of file",
+    "valid": true
+  },
+  {
+    "text": "Kind of service",
     "valid": true
   },
   {
@@ -15081,6 +15121,10 @@
   },
   {
     "text": "Nexus वॉल्ट",
+    "valid": true
+  },
+  {
+    "text": "Nexus அதற்கான உள்நுழைவை அமைக்கும் வரை அது முடிவடையாமல் இருக்கும்.",
     "valid": true
   },
   {
@@ -20509,6 +20553,10 @@
   },
   {
     "text": "Remove unavailable sources",
+    "valid": true
+  },
+  {
+    "text": "Remove {name}?",
     "valid": true
   },
   {
@@ -28192,6 +28240,10 @@
     "valid": true
   },
   {
+    "text": "Your choice is saved. The matched fields do not change by themselves.",
+    "valid": true
+  },
+  {
     "text": "Your colours, fonts and logo, with a live preview.",
     "valid": true
   },
@@ -30860,7 +30912,15 @@
     "valid": true
   },
   {
+    "text": "{name} को डिस्कनेक्ट करें?",
+    "valid": true
+  },
+  {
     "text": "{name} को सौंपा गया",
+    "valid": true
+  },
+  {
+    "text": "{name} को हटाएँ?",
     "valid": true
   },
   {
@@ -30953,6 +31013,14 @@
   },
   {
     "text": "{name} காலத்தை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையை அகற்றவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} சேவையைத் துண்டிக்கவா?",
     "valid": true
   },
   {
@@ -34472,6 +34540,10 @@
     "valid": true
   },
   {
+    "text": "आपका चुनाव सहेजा जाएगा। मिलाए गए फ़ील्ड अपने आप नहीं बदलते।",
+    "valid": true
+  },
+  {
     "text": "आपका जमा किया गया कार्य",
     "valid": true
   },
@@ -36108,6 +36180,10 @@
     "valid": true
   },
   {
+    "text": "इसका सिंक इतिहास, मिलाए गए फ़ील्ड और सुझाव भी हट जाएँगे। इसे वापस नहीं लाया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "इसकी जगह नया विवरण आ गया है।",
     "valid": true
   },
@@ -36136,6 +36212,10 @@
     "valid": true
   },
   {
+    "text": "इसके सिंक तुरंत रुक जाएँगे। जो पहले आ चुका है, वह रहेगा। फिर जोड़ने के लिए नया साइन-इन चाहिए।",
+    "valid": true
+  },
+  {
     "text": "इससे रोलओवर से पहले के सभी नामांकन और शिक्षार्थी की स्थिति वापस आ जाएगी।",
     "valid": true
   },
@@ -36153,6 +36233,10 @@
   },
   {
     "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
+    "text": "इसे बाद में स्वीकार नहीं किया जा सकेगा।",
     "valid": true
   },
   {
@@ -41408,6 +41492,10 @@
     "valid": true
   },
   {
+    "text": "जब तक Nexus इसका साइन-इन तैयार नहीं करता, यह अधूरी रहेगी।",
+    "valid": true
+  },
+  {
     "text": "जब तक कोई इसे फिर शुरू नहीं करता, यह रिपोर्ट किसी को नहीं मिलेगी।",
     "valid": true
   },
@@ -42253,6 +42341,10 @@
   },
   {
     "text": "डिस्कनेक्ट",
+    "valid": true
+  },
+  {
+    "text": "डिस्कनेक्ट करें",
     "valid": true
   },
   {
@@ -50332,6 +50424,14 @@
     "valid": true
   },
   {
+    "text": "यह मिलान खारिज करें?",
+    "valid": true
+  },
+  {
+    "text": "यह मिलान स्वीकार करें?",
+    "valid": true
+  },
+  {
     "text": "यह मूल्यांकन बंद है और अब इसमें बदलाव नहीं किया जा सकता।",
     "valid": true
   },
@@ -56312,6 +56412,10 @@
     "valid": true
   },
   {
+    "text": "सेवा का प्रकार",
+    "valid": true
+  },
+  {
     "text": "सेवा काम नहीं कर रही है।",
     "valid": true
   },
@@ -56333,6 +56437,10 @@
   },
   {
     "text": "सेवा कैसी चल रही है, किन मानकों को पूरा करती है और डेटा कौन संसाधित करता है।",
+    "valid": true
+  },
+  {
+    "text": "सेवा जोड़ें",
     "valid": true
   },
   {
@@ -58001,6 +58109,14 @@
   },
   {
     "text": "அண்மை ஒத்திசைவுகள்",
+    "valid": true
+  },
+  {
+    "text": "அதன் ஒத்திசைவு வரலாறு, பொருத்திய புலங்கள், பரிந்துரைகளும் நீக்கப்படும். இதை மீட்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "அதன் ஒத்திசைவுகள் உடனே நிற்கும். ஏற்கெனவே கொண்டுவரப்பட்டவை இருக்கும். மீண்டும் இணைக்கப் புதிய உள்நுழைவு தேவை.",
     "valid": true
   },
   {
@@ -61916,6 +62032,14 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பொருத்தத்தை ஏற்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பொருத்தத்தை நிராகரிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பொருள் ஏற்கெனவே எண்ணப்பட்டது அல்லது எண்ணிக்கையின் நிலை மாறிவிட்டது.",
     "valid": true
   },
@@ -63085,6 +63209,10 @@
   },
   {
     "text": "உங்கள் தேடலுக்குப் பொருந்தும் தலைப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் தேர்வு சேமிக்கப்படும். பொருத்திய புலங்கள் தானாக மாறாது.",
     "valid": true
   },
   {
@@ -70268,6 +70396,14 @@
     "valid": true
   },
   {
+    "text": "சேவையின் வகை",
+    "valid": true
+  },
+  {
+    "text": "சேவையைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "சைவம்",
     "valid": true
   },
@@ -71805,6 +71941,10 @@
   },
   {
     "text": "துணைக்குழு",
+    "valid": true
+  },
+  {
+    "text": "துண்டி",
     "valid": true
   },
   {
@@ -77049,6 +77189,10 @@
   },
   {
     "text": "பின்தங்கியுள்ளது",
+    "valid": true
+  },
+  {
+    "text": "பின்னர் இதை ஏற்க முடியாது.",
     "valid": true
   },
   {

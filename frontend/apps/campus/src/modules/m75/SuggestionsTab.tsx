@@ -2,12 +2,13 @@ import { useText } from "@nexus/i18n";
 import { useIntegrationConnections, useMappingSuggestions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { SuggestionActions } from "./SuggestionActions";
 import { card, MoreRows } from "./shared";
 
 /** Below this the AI is unsure, and the card says so. */
 const UNSURE_BELOW = 0.6;
 
-/** Field matches the AI suggests from field names only; it never changes a mapping (D216 rule 2). */
+/** Field matches the AI suggests from field names only; a person decides, and no mapping changes (D216 rule 2). */
 export function SuggestionsTab() {
   const t = useText();
   const query = useMappingSuggestions();
@@ -45,6 +46,7 @@ export function SuggestionsTab() {
                     <li key={reason}>{reason}</li>
                   ))}
                 </ul>
+                <SuggestionActions row={row} />
               </li>
             ))}
           </ul>

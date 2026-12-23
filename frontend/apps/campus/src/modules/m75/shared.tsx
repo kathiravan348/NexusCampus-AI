@@ -1,7 +1,26 @@
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import type { IntegrationKind } from "@nexus/contracts";
+import {
+  formatDateTime,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useRuntime } from "../../app/TenantRuntime";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-4";
+
+export const KIND_KEY = {
+  lti: "m75.kind.lti",
+  oneroster: "m75.kind.oneroster",
+  google_workspace: "m75.kind.googleWorkspace",
+  microsoft_365: "m75.kind.microsoft365",
+  payment_gateway: "m75.kind.paymentGateway",
+  messaging_gateway: "m75.kind.messagingGateway",
+  government_portal: "m75.kind.governmentPortal",
+  other: "m75.kind.other",
+} as const satisfies Readonly<Record<IntegrationKind, MessageKey>>;
 
 /** Times and numbers as the institution writes them; `Intl` does not know the pseudo-locale. */
 export function useFormats() {
