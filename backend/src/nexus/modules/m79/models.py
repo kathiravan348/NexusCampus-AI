@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, ClassVar
 
 import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
@@ -25,6 +25,8 @@ class EdgeNode(Row, Base):
     """One campus server. `served_modules`: which modules work from it, and how fresh its copies are."""
 
     __tablename__ = "edge_nodes"
+    #: Not a column: nobody may set up a server without it (`deploy/edge/README.md`).
+    encryption_at_rest: ClassVar[bool] = True
     __table_args__ = (
         sa.UniqueConstraint("id", "tenant_id", name="uq_edge_nodes_ref_tenant"),
         sa.CheckConstraint(_label("name", 200), name="name"),

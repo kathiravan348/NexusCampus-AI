@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "tenants": [
     {
       "id": "ten-ls",
@@ -55864,6 +55864,4862 @@
         "decidedAt": "2026-12-10T10:00:00Z",
         "createdAt": "2026-12-01T09:00:00Z",
         "sending": null
+      }
+    ]
+  },
+  "stage7": {
+    "groupKpiValues": [
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 200,
+        "code": "enrolment",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 200,
+        "code": "enrolment",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 120,
+        "code": "enrolment",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 80,
+        "code": "enrolment",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 9600,
+        "code": "attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 9600,
+        "code": "attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 9700,
+        "code": "attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 9450,
+        "code": "attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 9000,
+        "code": "fee_collection_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 9000,
+        "code": "fee_collection_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 9000,
+        "code": "fee_collection_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 9000,
+        "code": "fee_collection_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 200000,
+        "code": "fees_outstanding",
+        "unit": "minor_units",
+        "currency": "GBP",
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 200000,
+        "code": "fees_outstanding",
+        "unit": "minor_units",
+        "currency": "GBP",
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 120000,
+        "code": "fees_outstanding",
+        "unit": "minor_units",
+        "currency": "GBP",
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 80000,
+        "code": "fees_outstanding",
+        "unit": "minor_units",
+        "currency": "GBP",
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 20,
+        "code": "staff_count",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 20,
+        "code": "staff_count",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 12,
+        "code": "staff_count",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 8,
+        "code": "staff_count",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 9800,
+        "code": "staff_attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 9800,
+        "code": "staff_attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 9900,
+        "code": "staff_attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 9650,
+        "code": "staff_attendance_rate",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 7142,
+        "code": "admissions_conversion",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 7142,
+        "code": "admissions_conversion",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": null,
+        "code": "admissions_conversion",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": true,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": null,
+        "code": "admissions_conversion",
+        "unit": "bps",
+        "currency": null,
+        "suppressed": true,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": null,
+        "campusId": null,
+        "value": 10,
+        "code": "learner_staff_ratio",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": null,
+        "value": 10,
+        "code": "learner_staff_ratio",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "value": 10,
+        "code": "learner_staff_ratio",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "value": 10,
+        "code": "learner_staff_ratio",
+        "unit": "count",
+        "currency": null,
+        "suppressed": false,
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-11-30",
+        "computedAt": "2026-12-01T09:00:00Z"
+      }
+    ],
+    "groupCatalogueItems": [
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-fee-heads",
+        "kind": "fee_heads",
+        "name": "Tuition fee",
+        "sourceRefId": "fhd-rv-1",
+        "status": "published",
+        "version": 1,
+        "publishedAt": "2026-09-01T09:00:00Z",
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-grading-schemes",
+        "kind": "grading_schemes",
+        "name": "Standard grading scheme",
+        "sourceRefId": "group-source-rv-grading",
+        "status": "published",
+        "version": 1,
+        "publishedAt": "2026-09-01T09:00:00Z",
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-curriculum",
+        "kind": "curriculum",
+        "name": "Shared mathematics curriculum",
+        "sourceRefId": "group-source-rv-curriculum",
+        "status": "draft",
+        "version": 1,
+        "publishedAt": null,
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-content",
+        "kind": "content",
+        "name": "Science practice resources",
+        "sourceRefId": "group-source-rv-content",
+        "status": "published",
+        "version": 1,
+        "publishedAt": "2026-09-01T09:00:00Z",
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-policies",
+        "kind": "policies",
+        "name": "Previous attendance policy",
+        "sourceRefId": "group-source-rv-policy",
+        "status": "retired",
+        "version": 1,
+        "publishedAt": "2026-09-01T09:00:00Z",
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-message-templates",
+        "kind": "message_templates",
+        "name": "Term reminder",
+        "sourceRefId": "group-source-rv-message",
+        "status": "draft",
+        "version": 1,
+        "publishedAt": null,
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gci-rv-store-items",
+        "kind": "store_items",
+        "name": "Maths practice workbook",
+        "sourceRefId": "sp-rv-workbook",
+        "status": "published",
+        "version": 1,
+        "publishedAt": "2026-09-01T09:00:00Z",
+        "createdAt": "2026-09-01T09:00:00Z",
+        "updatedAt": "2026-12-01T09:00:00Z"
+      }
+    ],
+    "catalogueAdoptions": [
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "id": "gca-rv-fees",
+        "itemId": "gci-rv-fee-heads",
+        "adoptedVersion": 1,
+        "mode": "inherit",
+        "adoptedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "id": "gca-rv-grading",
+        "itemId": "gci-rv-grading-schemes",
+        "adoptedVersion": 1,
+        "mode": "copy",
+        "adoptedAt": "2026-12-01T09:00:00Z"
+      }
+    ],
+    "groupSettings": [
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gst-rv-attendance",
+        "key": "attendance.late_after_minutes",
+        "value": 10,
+        "lock": "locked",
+        "updatedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-09-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gst-rv-fees",
+        "key": "fees.reminder_days",
+        "value": 7,
+        "lock": "default",
+        "updatedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-09-01T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "groupId": "grp-rv",
+        "id": "gst-rv-locale",
+        "key": "brand.primary_locale",
+        "value": "en-GB",
+        "lock": "default",
+        "updatedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-09-01T09:00:00Z"
+      }
+    ],
+    "settingOverrides": [
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "id": "gso-rv-fees",
+        "key": "fees.reminder_days",
+        "value": 5,
+        "setByStaffProfileId": "rp-rv-tom-staff",
+        "setAt": "2026-12-01T09:00:00Z"
+      }
+    ],
+    "franchiseAgreements": [
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "groupId": "grp-rv",
+        "id": "fra-rv-percent",
+        "basis": "percent_of_fees",
+        "rateBps": 350,
+        "amountMinor": null,
+        "currency": "GBP",
+        "startsOn": "2026-09-01",
+        "endsOn": "2026-11-30",
+        "status": "ended",
+        "documentFileId": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "groupId": "grp-rv",
+        "id": "fra-rv-monthly",
+        "basis": "fixed_monthly",
+        "rateBps": null,
+        "amountMinor": 25000,
+        "currency": "GBP",
+        "startsOn": "2026-12-01",
+        "endsOn": null,
+        "status": "active",
+        "documentFileId": null
+      }
+    ],
+    "royaltyStatements": [
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "agreementId": "fra-rv-percent",
+        "currency": "GBP",
+        "providerReference": "pay_demo_rv_0001",
+        "correctsStatementId": null,
+        "id": "rys-rv-paid",
+        "periodFrom": "2026-09-01",
+        "periodTo": "2026-09-30",
+        "baseMinor": 600000,
+        "royaltyMinor": 21000,
+        "status": "paid",
+        "createdAt": "2026-10-01T09:00:00Z",
+        "issuedAt": "2026-10-01T09:00:00Z",
+        "paidAt": "2026-10-05T09:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "agreementId": "fra-rv-percent",
+        "currency": "GBP",
+        "providerReference": null,
+        "correctsStatementId": null,
+        "id": "rys-rv-issued",
+        "periodFrom": "2026-11-01",
+        "periodTo": "2026-11-30",
+        "baseMinor": 610000,
+        "royaltyMinor": 21350,
+        "status": "issued",
+        "createdAt": "2026-12-01T09:00:00Z",
+        "issuedAt": "2026-12-01T09:00:00Z",
+        "paidAt": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "agreementId": "fra-rv-percent",
+        "currency": "GBP",
+        "providerReference": null,
+        "correctsStatementId": "rys-rv-issued",
+        "id": "rys-rv-correction",
+        "periodFrom": "2026-11-01",
+        "periodTo": "2026-11-30",
+        "baseMinor": 605005,
+        "royaltyMinor": 21175,
+        "status": "issued",
+        "createdAt": "2026-12-02T09:00:00Z",
+        "issuedAt": "2026-12-02T09:00:00Z",
+        "paidAt": null
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "id": "rys-rv-draft",
+        "agreementId": "fra-rv-monthly",
+        "periodFrom": "2026-12-01",
+        "periodTo": "2026-12-31",
+        "baseMinor": 0,
+        "royaltyMinor": 25000,
+        "currency": "GBP",
+        "status": "draft",
+        "createdAt": "2026-12-21T09:00:00Z",
+        "issuedAt": null,
+        "paidAt": null,
+        "providerReference": null,
+        "correctsStatementId": null
+      }
+    ],
+    "comparisonSuggestions": [],
+    "reportDefinitions": [
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "columns": [
+          "date",
+          "attendedCount",
+          "learnerCount"
+        ],
+        "groupBy": [
+          "date"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "attendedCount",
+            "fn": "sum"
+          },
+          {
+            "field": "learnerCount",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "date",
+            "direction": "asc"
+          }
+        ],
+        "id": "bir-ls-attendance",
+        "tenantId": "ten-ls",
+        "ownerStaffProfileId": "rp-ls-arjun-staff",
+        "name": "Daily attendance totals",
+        "datasetCode": "attendance_daily",
+        "visibility": "private",
+        "sharedRoleIds": []
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bir-ls-fees",
+        "tenantId": "ten-ls",
+        "ownerStaffProfileId": "rp-ls-arjun-staff",
+        "name": "Collections by fee head",
+        "datasetCode": "fee_collections",
+        "columns": [
+          "feeHead",
+          "currency",
+          "collectedMinor"
+        ],
+        "groupBy": [
+          "feeHead",
+          "currency"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "collectedMinor",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "feeHead",
+            "direction": "asc"
+          }
+        ],
+        "visibility": "shared",
+        "sharedRoleIds": [
+          "role-ls-admin"
+        ]
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "columns": [
+          "date",
+          "attendedCount",
+          "learnerCount"
+        ],
+        "groupBy": [
+          "date"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "attendedCount",
+            "fn": "sum"
+          },
+          {
+            "field": "learnerCount",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "date",
+            "direction": "asc"
+          }
+        ],
+        "id": "bir-rv-attendance",
+        "tenantId": "ten-rv",
+        "ownerStaffProfileId": "rp-rv-tom-staff",
+        "name": "Daily attendance totals",
+        "datasetCode": "attendance_daily",
+        "visibility": "private",
+        "sharedRoleIds": []
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bir-rv-fees",
+        "tenantId": "ten-rv",
+        "ownerStaffProfileId": "rp-rv-tom-staff",
+        "name": "Collections by fee head",
+        "datasetCode": "fee_collections",
+        "columns": [
+          "feeHead",
+          "currency",
+          "collectedMinor"
+        ],
+        "groupBy": [
+          "feeHead",
+          "currency"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "collectedMinor",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "feeHead",
+            "direction": "asc"
+          }
+        ],
+        "visibility": "shared",
+        "sharedRoleIds": [
+          "role-rv-admin"
+        ]
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "columns": [
+          "date",
+          "attendedCount",
+          "learnerCount"
+        ],
+        "groupBy": [
+          "date"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "attendedCount",
+            "fn": "sum"
+          },
+          {
+            "field": "learnerCount",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "date",
+            "direction": "asc"
+          }
+        ],
+        "id": "bir-nb-attendance",
+        "tenantId": "ten-nb",
+        "ownerStaffProfileId": "rp-nb-robert-staff",
+        "name": "Daily attendance totals",
+        "datasetCode": "attendance_daily",
+        "visibility": "private",
+        "sharedRoleIds": []
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bir-nb-fees",
+        "tenantId": "ten-nb",
+        "ownerStaffProfileId": "rp-nb-robert-staff",
+        "name": "Collections by fee head",
+        "datasetCode": "fee_collections",
+        "columns": [
+          "feeHead",
+          "currency",
+          "collectedMinor"
+        ],
+        "groupBy": [
+          "feeHead",
+          "currency"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "collectedMinor",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "feeHead",
+            "direction": "asc"
+          }
+        ],
+        "visibility": "shared",
+        "sharedRoleIds": [
+          "role-nb-admin"
+        ]
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "columns": [
+          "date",
+          "attendedCount",
+          "learnerCount"
+        ],
+        "groupBy": [
+          "date"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "attendedCount",
+            "fn": "sum"
+          },
+          {
+            "field": "learnerCount",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "date",
+            "direction": "asc"
+          }
+        ],
+        "id": "bir-ax-attendance",
+        "tenantId": "ten-ax",
+        "ownerStaffProfileId": "rp-ax-karthik-staff",
+        "name": "Daily attendance totals",
+        "datasetCode": "attendance_daily",
+        "visibility": "private",
+        "sharedRoleIds": []
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bir-ax-fees",
+        "tenantId": "ten-ax",
+        "ownerStaffProfileId": "rp-ax-karthik-staff",
+        "name": "Collections by fee head",
+        "datasetCode": "fee_collections",
+        "columns": [
+          "feeHead",
+          "currency",
+          "collectedMinor"
+        ],
+        "groupBy": [
+          "feeHead",
+          "currency"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "collectedMinor",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "feeHead",
+            "direction": "asc"
+          }
+        ],
+        "visibility": "shared",
+        "sharedRoleIds": [
+          "role-ax-admin"
+        ]
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "columns": [
+          "date",
+          "attendedCount",
+          "learnerCount"
+        ],
+        "groupBy": [
+          "date"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "attendedCount",
+            "fn": "sum"
+          },
+          {
+            "field": "learnerCount",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "date",
+            "direction": "asc"
+          }
+        ],
+        "id": "bir-hm-attendance",
+        "tenantId": "ten-hm",
+        "ownerStaffProfileId": "rp-hm-weiling-staff",
+        "name": "Daily attendance totals",
+        "datasetCode": "attendance_daily",
+        "visibility": "private",
+        "sharedRoleIds": []
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bir-hm-fees",
+        "tenantId": "ten-hm",
+        "ownerStaffProfileId": "rp-hm-weiling-staff",
+        "name": "Collections by fee head",
+        "datasetCode": "fee_collections",
+        "columns": [
+          "feeHead",
+          "currency",
+          "collectedMinor"
+        ],
+        "groupBy": [
+          "feeHead",
+          "currency"
+        ],
+        "filters": [
+          {
+            "field": "date",
+            "op": "gte",
+            "value": "2026-12-01"
+          }
+        ],
+        "aggregates": [
+          {
+            "field": "collectedMinor",
+            "fn": "sum"
+          }
+        ],
+        "sort": [
+          {
+            "field": "feeHead",
+            "direction": "asc"
+          }
+        ],
+        "visibility": "shared",
+        "sharedRoleIds": [
+          "role-hm-admin"
+        ]
+      }
+    ],
+    "reportRuns": [
+      {
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "fileId": null,
+        "errorCode": null,
+        "id": "brn-ls-screen",
+        "tenantId": "ten-ls",
+        "reportId": "bir-ls-attendance",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "status": "succeeded",
+        "format": "screen",
+        "rowCount": 15
+      },
+      {
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "fileId": null,
+        "errorCode": null,
+        "id": "brn-rv-screen",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-attendance",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "status": "succeeded",
+        "format": "screen",
+        "rowCount": 15
+      },
+      {
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "fileId": null,
+        "errorCode": null,
+        "id": "brn-nb-screen",
+        "tenantId": "ten-nb",
+        "reportId": "bir-nb-attendance",
+        "requestedByStaffProfileId": "rp-nb-robert-staff",
+        "status": "succeeded",
+        "format": "screen",
+        "rowCount": 15
+      },
+      {
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "fileId": null,
+        "errorCode": null,
+        "id": "brn-ax-screen",
+        "tenantId": "ten-ax",
+        "reportId": "bir-ax-attendance",
+        "requestedByStaffProfileId": "rp-ax-karthik-staff",
+        "status": "succeeded",
+        "format": "screen",
+        "rowCount": 15
+      },
+      {
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "fileId": null,
+        "errorCode": null,
+        "id": "brn-hm-screen",
+        "tenantId": "ten-hm",
+        "reportId": "bir-hm-attendance",
+        "requestedByStaffProfileId": "rp-hm-weiling-staff",
+        "status": "succeeded",
+        "format": "screen",
+        "rowCount": 15
+      },
+      {
+        "id": "brn-rv-csv",
+        "status": "succeeded",
+        "format": "csv",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-fees",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "rowCount": 4,
+        "fileId": "fil-m74-rv-csv",
+        "errorCode": null
+      },
+      {
+        "id": "brn-rv-xlsx",
+        "status": "queued",
+        "format": "xlsx",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-fees",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": null,
+        "finishedAt": null,
+        "rowCount": null,
+        "fileId": null,
+        "errorCode": null
+      },
+      {
+        "id": "brn-rv-pdf",
+        "status": "failed",
+        "format": "pdf",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-fees",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": "2026-12-20T10:01:00Z",
+        "rowCount": null,
+        "fileId": null,
+        "errorCode": "EXPORT_FAILED"
+      },
+      {
+        "id": "brn-rv-running",
+        "status": "running",
+        "format": "screen",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-fees",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "startedAt": "2026-12-20T10:00:00Z",
+        "finishedAt": null,
+        "rowCount": null,
+        "fileId": null,
+        "errorCode": null
+      }
+    ],
+    "reportSchedules": [
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "timeOfDay": "09:00",
+        "weekday": 1,
+        "dayOfMonth": null,
+        "format": "csv",
+        "active": true,
+        "id": "bsc-rv-weekly",
+        "tenantId": "ten-rv",
+        "reportId": "bir-rv-fees",
+        "frequency": "weekly",
+        "timeZone": "Europe/London",
+        "recipientStaffProfileIds": [
+          "rp-rv-tom-staff",
+          "rp-rv-helen-staff"
+        ],
+        "nextRunAt": "2026-12-28T09:00:00Z",
+        "createdByStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "timeOfDay": "09:00",
+        "weekday": null,
+        "dayOfMonth": 1,
+        "format": "csv",
+        "active": true,
+        "id": "bsc-nb-monthly",
+        "tenantId": "ten-nb",
+        "reportId": "bir-nb-fees",
+        "frequency": "monthly",
+        "timeZone": "Asia/Kolkata",
+        "recipientStaffProfileIds": [
+          "rp-nb-robert-staff"
+        ],
+        "nextRunAt": "2027-01-01T03:30:00Z",
+        "createdByStaffProfileId": "rp-nb-robert-staff"
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "timeOfDay": "09:00",
+        "weekday": null,
+        "dayOfMonth": null,
+        "format": "csv",
+        "active": false,
+        "id": "bsc-ls-inactive",
+        "tenantId": "ten-ls",
+        "reportId": "bir-ls-fees",
+        "frequency": "daily",
+        "timeZone": "Asia/Kolkata",
+        "recipientStaffProfileIds": [
+          "rp-ls-arjun-staff"
+        ],
+        "nextRunAt": null,
+        "createdByStaffProfileId": "rp-ls-arjun-staff"
+      }
+    ],
+    "dashboards": [
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bdb-ls-overview",
+        "tenantId": "ten-ls",
+        "ownerStaffProfileId": "rp-ls-arjun-staff",
+        "name": "Operations overview",
+        "visibility": "private",
+        "sharedRoleIds": [],
+        "tiles": [
+          {
+            "id": "btl-ls-attendance",
+            "reportId": "bir-ls-attendance",
+            "chart": "line",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "btl-ls-fees",
+            "reportId": "bir-ls-fees",
+            "chart": "bar",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "embed": {
+          "enabled": false,
+          "allowedOrigins": []
+        }
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bdb-rv-overview",
+        "tenantId": "ten-rv",
+        "ownerStaffProfileId": "rp-rv-tom-staff",
+        "name": "Operations overview",
+        "visibility": "private",
+        "sharedRoleIds": [],
+        "tiles": [
+          {
+            "id": "btl-rv-attendance",
+            "reportId": "bir-rv-attendance",
+            "chart": "line",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "btl-rv-fees",
+            "reportId": "bir-rv-fees",
+            "chart": "bar",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "embed": {
+          "enabled": true,
+          "allowedOrigins": [
+            "https://riverside.example"
+          ]
+        }
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bdb-nb-overview",
+        "tenantId": "ten-nb",
+        "ownerStaffProfileId": "rp-nb-robert-staff",
+        "name": "Operations overview",
+        "visibility": "private",
+        "sharedRoleIds": [],
+        "tiles": [
+          {
+            "id": "btl-nb-attendance",
+            "reportId": "bir-nb-attendance",
+            "chart": "line",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "btl-nb-fees",
+            "reportId": "bir-nb-fees",
+            "chart": "bar",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "embed": {
+          "enabled": false,
+          "allowedOrigins": []
+        }
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bdb-ax-overview",
+        "tenantId": "ten-ax",
+        "ownerStaffProfileId": "rp-ax-karthik-staff",
+        "name": "Operations overview",
+        "visibility": "private",
+        "sharedRoleIds": [],
+        "tiles": [
+          {
+            "id": "btl-ax-attendance",
+            "reportId": "bir-ax-attendance",
+            "chart": "line",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "btl-ax-fees",
+            "reportId": "bir-ax-fees",
+            "chart": "bar",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "embed": {
+          "enabled": false,
+          "allowedOrigins": []
+        }
+      },
+      {
+        "createdAt": "2026-12-01T09:00:00Z",
+        "updatedAt": "2026-12-20T09:00:00Z",
+        "id": "bdb-hm-overview",
+        "tenantId": "ten-hm",
+        "ownerStaffProfileId": "rp-hm-weiling-staff",
+        "name": "Operations overview",
+        "visibility": "private",
+        "sharedRoleIds": [],
+        "tiles": [
+          {
+            "id": "btl-hm-attendance",
+            "reportId": "bir-hm-attendance",
+            "chart": "line",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "btl-hm-fees",
+            "reportId": "bir-hm-fees",
+            "chart": "bar",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "embed": {
+          "enabled": false,
+          "allowedOrigins": []
+        }
+      }
+    ],
+    "nlReportDrafts": [
+      {
+        "tenantId": "ten-rv",
+        "askedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-01T09:00:00Z",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "id": "bnl-rv-pending",
+        "question": "Show daily attendance totals for December.",
+        "datasetCode": "attendance_daily",
+        "draft": {
+          "columns": [
+            "date",
+            "attendedCount",
+            "learnerCount"
+          ],
+          "groupBy": [
+            "date"
+          ],
+          "filters": [
+            {
+              "field": "date",
+              "op": "gte",
+              "value": "2026-12-01"
+            }
+          ],
+          "aggregates": [
+            {
+              "field": "attendedCount",
+              "fn": "sum"
+            },
+            {
+              "field": "learnerCount",
+              "fn": "sum"
+            }
+          ],
+          "sort": [
+            {
+              "field": "date",
+              "direction": "asc"
+            }
+          ]
+        },
+        "reasons": [
+          "Daily grouping shows attendance changes over time."
+        ],
+        "decision": "pending"
+      },
+      {
+        "tenantId": "ten-rv",
+        "askedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-01T09:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-20T09:00:00Z",
+        "id": "bnl-rv-accepted",
+        "question": "Show enrolment totals by class group.",
+        "datasetCode": "enrolment_summary",
+        "draft": {
+          "columns": [
+            "classGroup",
+            "learnerCount"
+          ],
+          "groupBy": [
+            "classGroup"
+          ],
+          "filters": [],
+          "aggregates": [
+            {
+              "field": "learnerCount",
+              "fn": "sum"
+            }
+          ],
+          "sort": [
+            {
+              "field": "classGroup",
+              "direction": "asc"
+            }
+          ]
+        },
+        "reasons": [
+          "Class grouping summarizes enrolment across groups."
+        ],
+        "decision": "accepted"
+      },
+      {
+        "tenantId": "ten-rv",
+        "askedByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-01T09:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-20T09:00:00Z",
+        "id": "bnl-rv-rejected",
+        "question": "Summarize staff attendance by department.",
+        "datasetCode": "staff_attendance",
+        "draft": {
+          "columns": [
+            "department",
+            "attendedCount"
+          ],
+          "groupBy": [
+            "department"
+          ],
+          "filters": [],
+          "aggregates": [
+            {
+              "field": "attendedCount",
+              "fn": "sum"
+            }
+          ],
+          "sort": []
+        },
+        "reasons": [
+          "Department totals provide an aggregated view."
+        ],
+        "decision": "rejected"
+      }
+    ],
+    "apiClients": [
+      {
+        "id": "hac-rv-active",
+        "tenantId": "ten-rv",
+        "name": "Demo active reader",
+        "status": "active",
+        "rateLimitPerMinute": 600,
+        "secretLast4": "aB3c",
+        "scopes": [
+          "m01.institution.read",
+          "m02.user.read"
+        ],
+        "clientId": "nxc_democlienthacrvactive",
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "secretRotatedAt": "2026-12-18T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "id": "hac-rv-suspended",
+        "tenantId": "ten-rv",
+        "name": "Demo suspended reader",
+        "status": "suspended",
+        "rateLimitPerMinute": 120,
+        "secretLast4": "dE4f",
+        "scopes": [
+          "m05.plan.read"
+        ],
+        "clientId": "nxc_democlienthacrvsuspended",
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "secretRotatedAt": "2026-12-18T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "id": "hac-rv-revoked",
+        "tenantId": "ten-rv",
+        "name": "Demo revoked reader",
+        "status": "revoked",
+        "rateLimitPerMinute": 60,
+        "secretLast4": "gH5i",
+        "scopes": [
+          "m01.institution.read"
+        ],
+        "clientId": "nxc_democlienthacrvrevoked",
+        "createdByStaffProfileId": "rp-rv-tom-staff",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "secretRotatedAt": "2026-12-18T09:00:00Z",
+        "revokedAt": "2026-12-19T09:00:00Z"
+      },
+      {
+        "id": "hac-ls-active",
+        "tenantId": "ten-ls",
+        "name": "Demo active reader",
+        "status": "active",
+        "rateLimitPerMinute": 120,
+        "secretLast4": "jK6l",
+        "scopes": [
+          "m01.institution.read"
+        ],
+        "clientId": "nxc_democlienthaclsactive",
+        "createdByStaffProfileId": "rp-ls-arjun-staff",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "secretRotatedAt": "2026-12-18T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "id": "hac-nb-active",
+        "tenantId": "ten-nb",
+        "name": "Demo active reader",
+        "status": "active",
+        "rateLimitPerMinute": 240,
+        "secretLast4": "mN7o",
+        "scopes": [
+          "m05.plan.read"
+        ],
+        "clientId": "nxc_democlienthacnbactive",
+        "createdByStaffProfileId": "rp-nb-robert-staff",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "secretRotatedAt": "2026-12-18T09:00:00Z",
+        "revokedAt": null
+      }
+    ],
+    "webhookSubscriptions": [
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "signingAlgorithm": "hmac-sha256",
+        "disabledReason": null,
+        "id": "hwh-rv-active",
+        "tenantId": "ten-rv",
+        "url": "https://hooks.riverside.example/nexus",
+        "eventTypes": [
+          "m02.user.invited",
+          "m17.roll.marked"
+        ],
+        "status": "active",
+        "signingSecretLast4": "pQ8r",
+        "maxAttempts": 5
+      },
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "signingAlgorithm": "hmac-sha256",
+        "disabledReason": "too_many_failures",
+        "id": "hwh-rv-disabled",
+        "tenantId": "ten-rv",
+        "url": "https://hooks.riverside.example/nexus",
+        "eventTypes": [
+          "m02.user.invited"
+        ],
+        "status": "disabled",
+        "signingSecretLast4": "sT9u",
+        "maxAttempts": 3
+      },
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "signingAlgorithm": "hmac-sha256",
+        "disabledReason": null,
+        "id": "hwh-ls-paused",
+        "tenantId": "ten-ls",
+        "url": "https://hooks.littlesteps.example/nexus",
+        "eventTypes": [
+          "m17.roll.marked"
+        ],
+        "status": "paused",
+        "signingSecretLast4": "vW1x",
+        "maxAttempts": 8
+      }
+    ],
+    "webhookDeliveries": [
+      {
+        "id": "hwd-rv-delivered",
+        "subscriptionId": "hwh-rv-active",
+        "eventId": "hev-rv-delivered",
+        "eventType": "m02.user.invited",
+        "attempt": 1,
+        "status": "delivered",
+        "createdAt": "2026-12-22T09:00:00Z",
+        "responseStatus": 200,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-22T09:05:00Z"
+      },
+      {
+        "id": "hwd-rv-failed",
+        "subscriptionId": "hwh-rv-active",
+        "eventId": "hev-rv-failed",
+        "eventType": "m17.roll.marked",
+        "attempt": 2,
+        "status": "failed",
+        "createdAt": "2026-12-22T09:00:00Z",
+        "responseStatus": 503,
+        "nextAttemptAt": "2026-12-22T09:15:00Z",
+        "deliveredAt": null
+      },
+      {
+        "id": "hwd-rv-pending",
+        "subscriptionId": "hwh-rv-active",
+        "eventId": "hev-rv-pending",
+        "eventType": "m02.user.invited",
+        "attempt": 1,
+        "status": "pending",
+        "createdAt": "2026-12-22T09:00:00Z",
+        "responseStatus": null,
+        "nextAttemptAt": "2026-12-22T09:15:00Z",
+        "deliveredAt": null
+      },
+      {
+        "id": "hwd-rv-abandoned",
+        "subscriptionId": "hwh-rv-active",
+        "eventId": "hev-rv-abandoned",
+        "eventType": "m17.roll.marked",
+        "attempt": 5,
+        "status": "abandoned",
+        "createdAt": "2026-12-22T09:00:00Z",
+        "responseStatus": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null
+      }
+    ],
+    "integrationConnections": [
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "externalTenantId": "ext-rv-a",
+        "lastErrorCode": null,
+        "connectedAt": "2026-12-19T09:00:00Z",
+        "id": "hcn-rv-roster",
+        "tenantId": "ten-rv",
+        "kind": "oneroster",
+        "providerKey": "demo-sis",
+        "name": "Demo SIS",
+        "status": "connected"
+      },
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "externalTenantId": null,
+        "lastErrorCode": "token_expired",
+        "connectedAt": "2026-12-19T09:00:00Z",
+        "id": "hcn-rv-lti",
+        "tenantId": "ten-rv",
+        "kind": "lti",
+        "providerKey": "demo-learning",
+        "name": "Demo Learning",
+        "status": "error"
+      },
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "externalTenantId": null,
+        "lastErrorCode": null,
+        "connectedAt": null,
+        "id": "hcn-ls-workspace",
+        "tenantId": "ten-ls",
+        "kind": "google_workspace",
+        "providerKey": "demo-workspace",
+        "name": "Demo Workspace",
+        "status": "draft"
+      },
+      {
+        "createdAt": "2026-12-18T09:00:00Z",
+        "externalTenantId": null,
+        "lastErrorCode": null,
+        "connectedAt": null,
+        "id": "hcn-nb-payment",
+        "tenantId": "ten-nb",
+        "kind": "payment_gateway",
+        "providerKey": "demo-payments",
+        "name": "Demo Payments",
+        "status": "disconnected"
+      }
+    ],
+    "syncJobs": [
+      {
+        "id": "hsj-rv-succeeded",
+        "connectionId": "hcn-rv-roster",
+        "entity": "person",
+        "status": "succeeded",
+        "direction": "import",
+        "startedAt": "2026-12-22T09:00:00Z",
+        "finishedAt": "2026-12-22T09:05:00Z",
+        "errorCode": null,
+        "counts": {
+          "read": 40,
+          "created": 10,
+          "updated": 25,
+          "skipped": 5,
+          "failed": 0
+        }
+      },
+      {
+        "id": "hsj-rv-failed",
+        "connectionId": "hcn-rv-roster",
+        "entity": "enrolment",
+        "status": "failed",
+        "direction": "import",
+        "startedAt": "2026-12-22T09:00:00Z",
+        "finishedAt": "2026-12-22T09:05:00Z",
+        "errorCode": "mapping_invalid",
+        "counts": {
+          "read": 12,
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "failed": 12
+        }
+      },
+      {
+        "id": "hsj-rv-running",
+        "connectionId": "hcn-rv-roster",
+        "entity": "grade",
+        "status": "running",
+        "direction": "export",
+        "startedAt": "2026-12-22T09:00:00Z",
+        "finishedAt": null,
+        "errorCode": null,
+        "counts": {
+          "read": 8,
+          "created": 0,
+          "updated": 8,
+          "skipped": 0,
+          "failed": 0
+        }
+      },
+      {
+        "id": "hsj-rv-queued",
+        "connectionId": "hcn-rv-roster",
+        "entity": "class",
+        "status": "queued",
+        "direction": "import",
+        "startedAt": null,
+        "finishedAt": null,
+        "errorCode": null,
+        "counts": {
+          "read": 0,
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "failed": 0
+        }
+      }
+    ],
+    "mappingSets": [
+      {
+        "connectionId": "hcn-rv-roster",
+        "mappings": [
+          {
+            "id": "hfm-rv-first-name",
+            "entity": "person",
+            "externalField": "givenName",
+            "nexusField": "person.firstName",
+            "transform": "trim",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          },
+          {
+            "id": "hfm-rv-last-name",
+            "entity": "person",
+            "externalField": "familyName",
+            "nexusField": "person.lastName",
+            "transform": "trim",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          },
+          {
+            "id": "hfm-rv-person-id",
+            "entity": "person",
+            "externalField": "sourcedId",
+            "nexusField": "person.externalId",
+            "transform": "none",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          },
+          {
+            "id": "hfm-rv-class-id",
+            "entity": "class",
+            "externalField": "sourcedId",
+            "nexusField": "class.externalId",
+            "transform": "none",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          },
+          {
+            "id": "hfm-rv-class-title",
+            "entity": "class",
+            "externalField": "title",
+            "nexusField": "class.name",
+            "transform": "trim",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          },
+          {
+            "id": "hfm-rv-enrolment-role",
+            "entity": "enrolment",
+            "externalField": "role",
+            "nexusField": "enrolment.role",
+            "transform": "lowercase",
+            "connectionId": "hcn-rv-roster",
+            "standard": "oneroster_1_2",
+            "required": true,
+            "updatedAt": "2026-12-19T09:00:00Z"
+          }
+        ]
+      }
+    ],
+    "mappingSuggestions": [
+      {
+        "tenantId": "ten-rv",
+        "connectionId": "hcn-rv-roster",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "transform": "trim",
+        "decidedAt": null,
+        "decidedByStaffProfileId": null,
+        "id": "hms-rv-pending",
+        "entity": "person",
+        "externalField": "middleName",
+        "nexusField": "person.middleName",
+        "confidence": 0.91,
+        "reasons": [
+          "Matching field suffixes and string shapes"
+        ],
+        "decision": "pending"
+      },
+      {
+        "tenantId": "ten-rv",
+        "connectionId": "hcn-rv-roster",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "transform": "trim",
+        "decidedAt": "2026-12-19T09:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "hms-rv-accepted",
+        "entity": "class",
+        "externalField": "classCode",
+        "nexusField": "class.code",
+        "confidence": 0.96,
+        "reasons": [
+          "Both field names denote a class code"
+        ],
+        "decision": "accepted"
+      },
+      {
+        "tenantId": "ten-rv",
+        "connectionId": "hcn-rv-roster",
+        "createdAt": "2026-12-18T09:00:00Z",
+        "transform": "none",
+        "decidedAt": "2026-12-19T09:00:00Z",
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "id": "hms-rv-dismissed",
+        "entity": "class",
+        "externalField": "classType",
+        "nexusField": "class.name",
+        "confidence": 0.42,
+        "reasons": [
+          "Both fields have string shapes but different names"
+        ],
+        "decision": "dismissed"
+      }
+    ],
+    "marketplaceExtensions": [
+      {
+        "id": "mex-timetable",
+        "slug": "demo-timetable-widgets",
+        "kind": "module",
+        "name": "Demo Timetable Widgets",
+        "publisher": "Demo Studio",
+        "summary": "Widgets for displaying institution schedules.",
+        "status": "listed",
+        "createdAt": "2026-12-16T09:00:00Z"
+      },
+      {
+        "id": "mex-library",
+        "slug": "demo-library-labels",
+        "kind": "module",
+        "name": "Demo Library Labels",
+        "publisher": "Demo Studio",
+        "summary": "Templates for institution library labels.",
+        "status": "listed",
+        "createdAt": "2026-12-16T09:00:00Z"
+      },
+      {
+        "id": "mex-withdrawn",
+        "slug": "demo-notice-layouts",
+        "kind": "module",
+        "name": "Demo Notice Layouts",
+        "publisher": "Demo Studio",
+        "summary": "Layouts for institution notices.",
+        "status": "withdrawn",
+        "createdAt": "2026-12-16T09:00:00Z"
+      },
+      {
+        "id": "mex-theme",
+        "slug": "demo-calm-theme",
+        "kind": "theme",
+        "name": "Demo Calm Theme",
+        "publisher": "Demo Studio",
+        "summary": "A calm colour palette and layout theme.",
+        "status": "listed",
+        "createdAt": "2026-12-16T09:00:00Z"
+      },
+      {
+        "id": "mex-language",
+        "slug": "demo-marathi-pack",
+        "kind": "language_pack",
+        "name": "Demo Marathi Pack",
+        "publisher": "Demo Language Works",
+        "summary": "A sample Marathi interface language pack.",
+        "status": "listed",
+        "createdAt": "2026-12-16T09:00:00Z"
+      }
+    ],
+    "extensionVersions": [
+      {
+        "version": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-17T09:00:00Z",
+        "locales": [],
+        "id": "mev-timetable-v1",
+        "extensionId": "mex-timetable",
+        "packageFileId": "fil-m76-timetable-v1",
+        "kind": "module",
+        "permissions": [
+          {
+            "permission": "m01.institution.read",
+            "reason": "Use institution settings in the layout."
+          }
+        ],
+        "apiScopes": [
+          "m01.institution.read"
+        ]
+      },
+      {
+        "version": "1.1.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-19T09:00:00Z",
+        "locales": [],
+        "id": "mev-timetable-v2",
+        "extensionId": "mex-timetable",
+        "packageFileId": "fil-m76-timetable-v2",
+        "kind": "module",
+        "permissions": [
+          {
+            "permission": "m01.institution.read",
+            "reason": "Use institution settings in the layout."
+          },
+          {
+            "permission": "m05.plan.read",
+            "reason": "Show widgets available on the active plan."
+          }
+        ],
+        "apiScopes": [
+          "m01.institution.read",
+          "m05.plan.read"
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-17T09:00:00Z",
+        "locales": [],
+        "id": "mev-library-v1",
+        "extensionId": "mex-library",
+        "packageFileId": "fil-m76-library-v1",
+        "kind": "module",
+        "permissions": [
+          {
+            "permission": "m01.institution.read",
+            "reason": "Use institution settings in the layout."
+          }
+        ],
+        "apiScopes": []
+      },
+      {
+        "version": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-17T09:00:00Z",
+        "locales": [],
+        "id": "mev-withdrawn-v1",
+        "extensionId": "mex-withdrawn",
+        "packageFileId": "fil-m76-withdrawn-v1",
+        "kind": "module",
+        "permissions": [
+          {
+            "permission": "m01.institution.read",
+            "reason": "Use institution settings in the layout."
+          }
+        ],
+        "apiScopes": []
+      },
+      {
+        "version": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-17T09:00:00Z",
+        "locales": [],
+        "id": "mev-theme-v1",
+        "extensionId": "mex-theme",
+        "packageFileId": "fil-m76-theme-v1",
+        "kind": "theme",
+        "permissions": [],
+        "apiScopes": []
+      },
+      {
+        "version": "1.0.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyId": "demo-signing-key-1",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        },
+        "minPlatformVersion": "7.0.0",
+        "publishedAt": "2026-12-17T09:00:00Z",
+        "locales": [
+          "mr-IN"
+        ],
+        "id": "mev-language-v1",
+        "extensionId": "mex-language",
+        "packageFileId": "fil-m76-language-v1",
+        "kind": "language_pack",
+        "permissions": [],
+        "apiScopes": []
+      }
+    ],
+    "extensionReviews": [
+      {
+        "status": "approved",
+        "checks": {
+          "signatureValid": true,
+          "malwareScanClean": true,
+          "permissionsJustified": true,
+          "accessible": true
+        },
+        "reviewerId": "demo-reviewer-1",
+        "notes": null,
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "id": "mer-timetable-v1",
+        "versionId": "mev-timetable-v1"
+      },
+      {
+        "status": "pending",
+        "checks": {
+          "signatureValid": false,
+          "malwareScanClean": false,
+          "permissionsJustified": false,
+          "accessible": false
+        },
+        "reviewerId": null,
+        "notes": null,
+        "decidedAt": null,
+        "id": "mer-timetable-v2",
+        "versionId": "mev-timetable-v2"
+      },
+      {
+        "status": "approved",
+        "checks": {
+          "signatureValid": true,
+          "malwareScanClean": true,
+          "permissionsJustified": true,
+          "accessible": true
+        },
+        "reviewerId": "demo-reviewer-1",
+        "notes": null,
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "id": "mer-library-v1",
+        "versionId": "mev-library-v1"
+      },
+      {
+        "status": "changes_requested",
+        "checks": {
+          "signatureValid": true,
+          "malwareScanClean": true,
+          "permissionsJustified": false,
+          "accessible": true
+        },
+        "reviewerId": "demo-reviewer-1",
+        "notes": "Please clarify why institution settings are required.",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "id": "mer-withdrawn-v1",
+        "versionId": "mev-withdrawn-v1"
+      },
+      {
+        "status": "approved",
+        "checks": {
+          "signatureValid": true,
+          "malwareScanClean": true,
+          "permissionsJustified": true,
+          "accessible": true
+        },
+        "reviewerId": "demo-reviewer-1",
+        "notes": null,
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "id": "mer-theme-v1",
+        "versionId": "mev-theme-v1"
+      },
+      {
+        "status": "approved",
+        "checks": {
+          "signatureValid": true,
+          "malwareScanClean": true,
+          "permissionsJustified": true,
+          "accessible": true
+        },
+        "reviewerId": "demo-reviewer-1",
+        "notes": null,
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "id": "mer-language-v1",
+        "versionId": "mev-language-v1"
+      }
+    ],
+    "extensionInstalls": [
+      {
+        "grantedPermissions": [
+          "m01.institution.read"
+        ],
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-12-20T09:00:00Z",
+        "installedAt": "2026-12-21T09:00:00Z",
+        "removedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-rv-installed",
+        "tenantId": "ten-rv",
+        "extensionId": "mex-timetable",
+        "versionId": "mev-timetable-v1",
+        "status": "installed",
+        "requestedByStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "grantedPermissions": [],
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "installedAt": null,
+        "removedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-rv-requested",
+        "tenantId": "ten-rv",
+        "extensionId": "mex-library",
+        "versionId": "mev-library-v1",
+        "status": "requested",
+        "requestedByStaffProfileId": "rp-rv-tom-staff"
+      },
+      {
+        "grantedPermissions": [],
+        "approvedByStaffProfileId": "rp-ls-arjun-staff",
+        "approvedAt": "2026-12-20T09:00:00Z",
+        "installedAt": "2026-12-21T09:00:00Z",
+        "removedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-ls-installed",
+        "tenantId": "ten-ls",
+        "extensionId": "mex-language",
+        "versionId": "mev-language-v1",
+        "status": "installed",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff"
+      },
+      {
+        "grantedPermissions": [],
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "approvedAt": "2026-12-20T09:00:00Z",
+        "installedAt": null,
+        "removedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-nb-approved",
+        "tenantId": "ten-nb",
+        "extensionId": "mex-theme",
+        "versionId": "mev-theme-v1",
+        "status": "approved",
+        "requestedByStaffProfileId": "rp-nb-robert-staff"
+      },
+      {
+        "grantedPermissions": [],
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "installedAt": null,
+        "removedAt": null,
+        "rejectionReason": "The requested version has outstanding review changes.",
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-ax-rejected",
+        "tenantId": "ten-ax",
+        "extensionId": "mex-withdrawn",
+        "versionId": "mev-withdrawn-v1",
+        "status": "rejected",
+        "requestedByStaffProfileId": "rp-ax-karthik-staff"
+      },
+      {
+        "grantedPermissions": [],
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "approvedAt": "2026-12-20T09:00:00Z",
+        "installedAt": "2026-12-21T09:00:00Z",
+        "removedAt": "2026-12-22T09:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-19T09:00:00Z",
+        "id": "mei-hm-removed",
+        "tenantId": "ten-hm",
+        "extensionId": "mex-library",
+        "versionId": "mev-library-v1",
+        "status": "removed",
+        "requestedByStaffProfileId": "rp-hm-weiling-staff"
+      }
+    ],
+    "websites": [
+      {
+        "id": "wst-ls",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "name": "Little Steps website",
+        "defaultLocale": "en-IN",
+        "locales": [
+          "en-IN"
+        ],
+        "customDomain": null,
+        "themeId": "thm-ls",
+        "status": "published",
+        "publishedAt": "2026-12-15T09:00:00Z",
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "wst-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "name": "Riverside school website",
+        "defaultLocale": "hi-IN",
+        "locales": [
+          "hi-IN",
+          "en-IN"
+        ],
+        "customDomain": "www.riverside.example",
+        "themeId": "thm-rv-school",
+        "status": "published",
+        "publishedAt": "2026-12-15T09:00:00Z",
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "wst-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "name": "Northbridge website",
+        "defaultLocale": "en-US",
+        "locales": [
+          "en-US"
+        ],
+        "customDomain": null,
+        "themeId": "thm-nb",
+        "status": "draft",
+        "publishedAt": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "wst-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "name": "Apex website",
+        "defaultLocale": "ta-IN",
+        "locales": [
+          "ta-IN",
+          "en-IN"
+        ],
+        "customDomain": null,
+        "themeId": "thm-ax",
+        "status": "published",
+        "publishedAt": "2026-12-15T09:00:00Z",
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "wst-hm",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "name": "Harmony website",
+        "defaultLocale": "en-SG",
+        "locales": [
+          "en-SG"
+        ],
+        "customDomain": null,
+        "themeId": "thm-hm",
+        "status": "offline",
+        "publishedAt": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      }
+    ],
+    "websitePages": [
+      {
+        "id": "wpg-rv-home-hi",
+        "siteId": "wst-rv",
+        "locale": "hi-IN",
+        "kind": "standard",
+        "path": "/",
+        "title": "हमारे विद्यालय में आपका स्वागत है",
+        "blocks": [
+          {
+            "id": "wbl-rv-home-hi-heading",
+            "type": "heading",
+            "text": "साथ सीखें, साथ बढ़ें",
+            "level": 2
+          },
+          {
+            "id": "wbl-rv-home-hi-text",
+            "type": "text",
+            "markdown": "- पुस्तकालय\n- विज्ञान प्रयोगशाला\n- खेल का मैदान"
+          }
+        ],
+        "seo": {
+          "title": "हमारा विद्यालय",
+          "description": "विद्यालय और उसकी सुविधाओं का परिचय।",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 3,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-rv-home-en",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "kind": "standard",
+        "path": "/",
+        "title": "Welcome to our school",
+        "blocks": [
+          {
+            "id": "wbl-rv-home-en-heading",
+            "type": "heading",
+            "text": "Learn and grow together",
+            "level": 2
+          },
+          {
+            "id": "wbl-rv-home-en-text",
+            "type": "text",
+            "markdown": "- Library\n- Science laboratory\n- Playing field"
+          },
+          {
+            "id": "wbl-rv-home-en-image",
+            "type": "image",
+            "fileId": "fil-m78-rv-building",
+            "alt": "The main school building beside a lawn"
+          },
+          {
+            "id": "wbl-rv-home-en-link",
+            "type": "link",
+            "label": "Admissions",
+            "href": "/admissions"
+          }
+        ],
+        "seo": {
+          "title": "Our school",
+          "description": "An introduction to the school and its facilities.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-rv-admissions",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "kind": "admissions_landing",
+        "path": "/admissions",
+        "title": "Admissions",
+        "blocks": [
+          {
+            "id": "wbl-rv-admissions-heading",
+            "type": "heading",
+            "text": "Send us an enquiry",
+            "level": 2
+          },
+          {
+            "id": "wbl-rv-admissions-form",
+            "type": "enquiry_form",
+            "enquiryFormId": "pef-3p9w6c2r5t4h"
+          },
+          {
+            "id": "wbl-rv-admissions-contact",
+            "type": "contact",
+            "email": "admissions@example.org",
+            "phone": null,
+            "address": "Admissions office, 1 Example Road, Demo City"
+          }
+        ],
+        "seo": {
+          "title": "Admissions",
+          "description": "How to ask about a place at the school.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-rv-helen-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-rv-open-day",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "kind": "news",
+        "path": "/news/open-day",
+        "title": "Open day",
+        "blocks": [
+          {
+            "id": "wbl-rv-news-heading",
+            "type": "heading",
+            "text": "Visit the campus",
+            "level": 3
+          },
+          {
+            "id": "wbl-rv-news-text",
+            "type": "text",
+            "markdown": "The library and laboratories will be open."
+          }
+        ],
+        "seo": {
+          "title": "Open day",
+          "description": "Visit the campus on our open day.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 2,
+        "status": "draft",
+        "publishedAt": null,
+        "publishedByStaffProfileId": null,
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-rv-old-notice",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "kind": "standard",
+        "path": "/old-notice",
+        "title": "Last term's notice",
+        "blocks": [
+          {
+            "id": "wbl-rv-archived-text",
+            "type": "text",
+            "markdown": "This notice has ended."
+          }
+        ],
+        "seo": {
+          "title": "Past notice",
+          "description": "A notice from last term.",
+          "canonicalUrl": null,
+          "noIndex": true
+        },
+        "version": 1,
+        "status": "archived",
+        "publishedAt": null,
+        "publishedByStaffProfileId": null,
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-ls-home",
+        "siteId": "wst-ls",
+        "locale": "en-IN",
+        "kind": "standard",
+        "path": "/",
+        "title": "A bright place to begin",
+        "blocks": [
+          {
+            "id": "wbl-ls-home-heading",
+            "type": "heading",
+            "text": "Play, explore, discover",
+            "level": 2
+          },
+          {
+            "id": "wbl-ls-home-image",
+            "type": "image",
+            "fileId": "fil-m78-ls-garden",
+            "alt": "A garden with raised flower beds and a sandpit"
+          },
+          {
+            "id": "wbl-ls-home-link",
+            "type": "link",
+            "label": "Ask about a place",
+            "href": "/admissions"
+          }
+        ],
+        "seo": {
+          "title": "Early years centre",
+          "description": "An introduction to our early years centre.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-ls-arjun-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-ls-admissions",
+        "siteId": "wst-ls",
+        "locale": "en-IN",
+        "kind": "admissions_landing",
+        "path": "/admissions",
+        "title": "Ask about a place",
+        "blocks": [
+          {
+            "id": "wbl-ls-admissions-text",
+            "type": "text",
+            "markdown": "Send an enquiry and we will reply."
+          },
+          {
+            "id": "wbl-ls-admissions-form",
+            "type": "enquiry_form",
+            "enquiryFormId": "pef-7k4m2x9q1n8v"
+          }
+        ],
+        "seo": {
+          "title": "Admissions",
+          "description": "Ask about a place at our centre.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-ls-arjun-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-ax-home",
+        "siteId": "wst-ax",
+        "locale": "ta-IN",
+        "kind": "standard",
+        "path": "/",
+        "title": "எங்கள் பயிற்சி மையத்திற்கு வரவேற்கிறோம்",
+        "blocks": [
+          {
+            "id": "wbl-ax-home-heading",
+            "type": "heading",
+            "text": "தெளிவாகக் கற்போம்",
+            "level": 2
+          },
+          {
+            "id": "wbl-ax-home-text",
+            "type": "text",
+            "markdown": "வகுப்புகள், பயிற்சித் தேர்வுகள், நூலகம்."
+          },
+          {
+            "id": "wbl-ax-home-link",
+            "type": "link",
+            "label": "மேலும் அறிக",
+            "href": "https://www.example.org/apex"
+          }
+        ],
+        "seo": {
+          "title": "பயிற்சி மையம்",
+          "description": "எங்கள் பயிற்சி மையத்தின் அறிமுகம்.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "published",
+        "publishedAt": "2026-12-16T09:00:00Z",
+        "publishedByStaffProfileId": "rp-ax-karthik-staff",
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-ax-courses",
+        "siteId": "wst-ax",
+        "locale": "ta-IN",
+        "kind": "standard",
+        "path": "/courses",
+        "title": "பாடநெறிகள்",
+        "blocks": [
+          {
+            "id": "wbl-ax-courses-heading",
+            "type": "heading",
+            "text": "மாலை வகுப்புகள்",
+            "level": 3
+          },
+          {
+            "id": "wbl-ax-courses-text",
+            "type": "text",
+            "markdown": "- கணிதம்\n- இயற்பியல்"
+          }
+        ],
+        "seo": {
+          "title": "பாடநெறிகள்",
+          "description": "மையத்தில் வழங்கப்படும் பாடநெறிகள்.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "draft",
+        "publishedAt": null,
+        "publishedByStaffProfileId": null,
+        "updatedAt": "2026-12-17T09:00:00Z"
+      },
+      {
+        "id": "wpg-nb-home",
+        "siteId": "wst-nb",
+        "locale": "en-US",
+        "kind": "standard",
+        "path": "/",
+        "title": "Study at Northbridge",
+        "blocks": [
+          {
+            "id": "wbl-nb-home-heading",
+            "type": "heading",
+            "text": "A campus for ideas",
+            "level": 2
+          },
+          {
+            "id": "wbl-nb-home-text",
+            "type": "text",
+            "markdown": "Programs, research and campus life."
+          }
+        ],
+        "seo": {
+          "title": "Northbridge",
+          "description": "An introduction to the university.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "version": 1,
+        "status": "draft",
+        "publishedAt": null,
+        "publishedByStaffProfileId": null,
+        "updatedAt": "2026-12-17T09:00:00Z"
+      }
+    ],
+    "websitePageDrafts": [
+      {
+        "id": "wds-rv-page",
+        "tenantId": "ten-rv",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "pageId": null,
+        "target": "page",
+        "proposedTitle": "Our library",
+        "proposedBlocks": [
+          {
+            "id": "wbl-draft-page-heading",
+            "type": "heading",
+            "text": "A quiet place to read",
+            "level": 2
+          },
+          {
+            "id": "wbl-draft-page-text",
+            "type": "text",
+            "markdown": "The library is open on school days."
+          }
+        ],
+        "proposedSeo": {
+          "title": "Our library",
+          "description": "About the school library.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "reasons": [
+          "The home page mentions the library, but no page describes it."
+        ],
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "createdAt": "2026-12-18T09:00:00Z"
+      },
+      {
+        "id": "wds-rv-news",
+        "tenantId": "ten-rv",
+        "siteId": "wst-rv",
+        "locale": "en-IN",
+        "pageId": "wpg-rv-open-day",
+        "target": "block_copy",
+        "proposedTitle": null,
+        "proposedBlocks": [
+          {
+            "id": "wbl-draft-news-text",
+            "type": "text",
+            "markdown": "Come and see the library and laboratories."
+          }
+        ],
+        "proposedSeo": null,
+        "reasons": [
+          "A direct invitation is easier to read."
+        ],
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-19T09:00:00Z",
+        "createdAt": "2026-12-18T09:00:00Z"
+      },
+      {
+        "id": "wds-ls-seo",
+        "tenantId": "ten-ls",
+        "siteId": "wst-ls",
+        "locale": "en-IN",
+        "pageId": "wpg-ls-home",
+        "target": "seo",
+        "proposedTitle": null,
+        "proposedBlocks": [],
+        "proposedSeo": {
+          "title": "Early years centre and garden",
+          "description": "Play and discovery in a garden setting.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "reasons": [
+          "The page shows the garden, but its description does not mention it."
+        ],
+        "decision": "dismissed",
+        "decidedByStaffProfileId": "rp-ls-arjun-staff",
+        "decidedAt": "2026-12-19T09:00:00Z",
+        "createdAt": "2026-12-18T09:00:00Z"
+      },
+      {
+        "id": "wds-ax-seo",
+        "tenantId": "ten-ax",
+        "siteId": "wst-ax",
+        "locale": "ta-IN",
+        "pageId": "wpg-ax-courses",
+        "target": "seo",
+        "proposedTitle": null,
+        "proposedBlocks": [],
+        "proposedSeo": {
+          "title": "மாலை நேரப் பாடநெறிகள்",
+          "description": "கணிதம் மற்றும் இயற்பியல் மாலை வகுப்புகள்.",
+          "canonicalUrl": null,
+          "noIndex": false
+        },
+        "reasons": [
+          "The description can name the subjects listed on the page."
+        ],
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "createdAt": "2026-12-18T09:00:00Z"
+      }
+    ],
+    "mobileAppProfiles": [
+      {
+        "shortName": "Little Steps",
+        "appName": "Little Steps",
+        "siteId": "wst-ls",
+        "locales": [
+          "en-IN"
+        ],
+        "platforms": [
+          "android"
+        ],
+        "status": "active",
+        "id": "map-ls",
+        "tenantId": "ten-ls",
+        "institutionId": "ins-ls",
+        "bundleId": "org.example.littlesteps.app",
+        "themeId": "thm-ls",
+        "iconFileId": "fil-m77-icon-littlesteps",
+        "defaultLocale": "en-IN",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "shortName": "Riverside",
+        "appName": "Riverside School",
+        "siteId": "wst-rv",
+        "locales": [
+          "hi-IN",
+          "en-IN"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "status": "active",
+        "id": "map-rv",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "bundleId": "org.example.riverside.app",
+        "themeId": "thm-rv-school",
+        "iconFileId": "fil-m77-icon-riverside",
+        "defaultLocale": "hi-IN",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "shortName": "Northbridge",
+        "appName": "Northbridge",
+        "siteId": null,
+        "locales": [
+          "en-US"
+        ],
+        "platforms": [
+          "ios"
+        ],
+        "status": "draft",
+        "id": "map-nb",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "bundleId": "org.example.northbridge.app",
+        "themeId": "thm-nb",
+        "iconFileId": "fil-m77-icon-northbridge",
+        "defaultLocale": "en-US",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "shortName": "Apex",
+        "appName": "Apex",
+        "siteId": "wst-ax",
+        "locales": [
+          "ta-IN",
+          "en-IN"
+        ],
+        "platforms": [
+          "android"
+        ],
+        "status": "draft",
+        "id": "map-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "bundleId": "org.example.apex.app",
+        "themeId": "thm-ax",
+        "iconFileId": "fil-m77-icon-apex",
+        "defaultLocale": "ta-IN",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "shortName": "Harmony",
+        "appName": "Harmony",
+        "siteId": "wst-hm",
+        "locales": [
+          "en-SG"
+        ],
+        "platforms": [
+          "android"
+        ],
+        "status": "retired",
+        "id": "map-hm",
+        "tenantId": "ten-hm",
+        "institutionId": "ins-hm",
+        "bundleId": "org.example.harmony.app",
+        "themeId": "thm-hm",
+        "iconFileId": "fil-m77-icon-harmony",
+        "defaultLocale": "en-SG",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "mobileAppSigningKeys": [
+      {
+        "id": "mak-rv-ios",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "ios",
+        "keyId": "demo-app-key-1",
+        "fingerprintSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "status": "active",
+        "createdAt": "2026-12-14T10:00:00Z",
+        "rotatedAt": null
+      },
+      {
+        "id": "mak-rv-android",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "android",
+        "keyId": "demo-app-key-2",
+        "fingerprintSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "status": "active",
+        "createdAt": "2026-12-14T10:00:00Z",
+        "rotatedAt": null
+      },
+      {
+        "id": "mak-rv-android-old",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "android",
+        "keyId": "demo-app-key-3",
+        "fingerprintSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "status": "rotated",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "rotatedAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "mak-ls-android",
+        "tenantId": "ten-ls",
+        "profileId": "map-ls",
+        "platform": "android",
+        "keyId": "demo-app-key-4",
+        "fingerprintSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "status": "active",
+        "createdAt": "2026-12-14T10:00:00Z",
+        "rotatedAt": null
+      },
+      {
+        "id": "mak-hm-android",
+        "tenantId": "ten-hm",
+        "profileId": "map-hm",
+        "platform": "android",
+        "keyId": "demo-app-key-5",
+        "fingerprintSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "status": "revoked",
+        "createdAt": "2026-12-14T10:00:00Z",
+        "rotatedAt": "2026-12-17T09:00:00Z"
+      }
+    ],
+    "mobileAppBuilds": [
+      {
+        "id": "mab-rv-ios-1",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "ios",
+        "signingKeyId": "mak-rv-ios",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "version": "1.0.0",
+        "buildNumber": 1,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": "fil-m77-build-rv-ios-1",
+        "failureKey": null,
+        "requestedAt": "2026-12-16T09:00:00Z",
+        "finishedAt": "2026-12-16T09:20:00Z",
+        "status": "succeeded"
+      },
+      {
+        "id": "mab-rv-ios-2",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "ios",
+        "signingKeyId": "mak-rv-ios",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "version": "1.1.0",
+        "buildNumber": 2,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": null,
+        "failureKey": null,
+        "requestedAt": "2026-12-21T09:00:00Z",
+        "finishedAt": null,
+        "status": "building"
+      },
+      {
+        "id": "mab-rv-android-1",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "android",
+        "signingKeyId": "mak-rv-android",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "version": "1.0.0",
+        "buildNumber": 1,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": "fil-m77-build-rv-android-1",
+        "failureKey": null,
+        "requestedAt": "2026-12-16T09:00:00Z",
+        "finishedAt": "2026-12-16T09:20:00Z",
+        "status": "succeeded"
+      },
+      {
+        "id": "mab-rv-android-2",
+        "tenantId": "ten-rv",
+        "profileId": "map-rv",
+        "platform": "android",
+        "signingKeyId": "mak-rv-android",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "version": "1.1.0",
+        "buildNumber": 2,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": null,
+        "failureKey": null,
+        "requestedAt": "2026-12-21T09:00:00Z",
+        "finishedAt": null,
+        "status": "queued"
+      },
+      {
+        "id": "mab-ls-android-1",
+        "tenantId": "ten-ls",
+        "profileId": "map-ls",
+        "platform": "android",
+        "signingKeyId": "mak-ls-android",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "version": "1.0.0",
+        "buildNumber": 1,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": "fil-m77-build-ls-android-1",
+        "failureKey": null,
+        "requestedAt": "2026-12-16T09:00:00Z",
+        "finishedAt": "2026-12-16T09:20:00Z",
+        "status": "succeeded"
+      },
+      {
+        "id": "mab-ls-android-2",
+        "tenantId": "ten-ls",
+        "profileId": "map-ls",
+        "platform": "android",
+        "signingKeyId": "mak-ls-android",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "version": "1.0.1",
+        "buildNumber": 2,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": null,
+        "failureKey": "m77.build.failure.signing",
+        "requestedAt": "2026-12-21T09:00:00Z",
+        "finishedAt": "2026-12-21T09:12:00Z",
+        "status": "failed"
+      },
+      {
+        "id": "mab-hm-android-1",
+        "tenantId": "ten-hm",
+        "profileId": "map-hm",
+        "platform": "android",
+        "signingKeyId": "mak-hm-android",
+        "requestedByStaffProfileId": "rp-hm-weiling-staff",
+        "version": "1.0.0",
+        "buildNumber": 1,
+        "pwaVersion": "7.0.0",
+        "artifactFileId": null,
+        "failureKey": null,
+        "requestedAt": "2026-12-16T09:00:00Z",
+        "finishedAt": "2026-12-16T09:20:00Z",
+        "status": "cancelled"
+      }
+    ],
+    "mobileAppListings": [
+      {
+        "id": "mal-rv-ios-hi",
+        "platform": "ios",
+        "locale": "hi-IN",
+        "title": "रिवरसाइड विद्यालय",
+        "shortDescription": "समय-सारणी, सूचनाएँ और गृहकार्य एक ही जगह।",
+        "description": "समय-सारणी देखें, सूचनाएँ पढ़ें और गृहकार्य पर नज़र रखें।",
+        "profileId": "map-rv",
+        "privacyPolicyUrl": "https://www.example.org/rv/privacy",
+        "supportUrl": "https://www.example.org/rv/support",
+        "screenshotFileIds": [
+          "fil-m77-shot-rv-1",
+          "fil-m77-shot-rv-2",
+          "fil-m77-shot-rv-3"
+        ],
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "id": "mal-rv-ios-en",
+        "platform": "ios",
+        "locale": "en-IN",
+        "title": "Riverside School",
+        "shortDescription": "Timetable, notices and homework in one place.",
+        "description": "See the timetable, read notices and follow homework. Works offline for recent pages.",
+        "profileId": "map-rv",
+        "privacyPolicyUrl": "https://www.example.org/rv/privacy",
+        "supportUrl": "https://www.example.org/rv/support",
+        "screenshotFileIds": [
+          "fil-m77-shot-rv-1",
+          "fil-m77-shot-rv-2",
+          "fil-m77-shot-rv-3"
+        ],
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "id": "mal-rv-android-en",
+        "platform": "android",
+        "locale": "en-IN",
+        "title": "Riverside School",
+        "shortDescription": "Timetable, notices and homework in one place.",
+        "description": "See the timetable, read notices and follow homework. Works offline for recent pages.",
+        "profileId": "map-rv",
+        "privacyPolicyUrl": "https://www.example.org/rv/privacy",
+        "supportUrl": "https://www.example.org/rv/support",
+        "screenshotFileIds": [
+          "fil-m77-shot-rv-1",
+          "fil-m77-shot-rv-2"
+        ],
+        "updatedAt": "2026-12-15T09:00:00Z"
+      },
+      {
+        "id": "mal-ls-android-en",
+        "platform": "android",
+        "locale": "en-IN",
+        "title": "Little Steps",
+        "shortDescription": "Daily updates and notices from the centre.",
+        "description": "Read notices and daily updates from the early years centre.",
+        "profileId": "map-ls",
+        "privacyPolicyUrl": "https://www.example.org/ls/privacy",
+        "supportUrl": "https://www.example.org/ls/support",
+        "screenshotFileIds": [
+          "fil-m77-shot-ls-1",
+          "fil-m77-shot-ls-2"
+        ],
+        "updatedAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "mobileAppReleases": [
+      {
+        "id": "mar-rv-ios-internal",
+        "tenantId": "ten-rv",
+        "buildId": "mab-rv-ios-1",
+        "platform": "ios",
+        "track": "internal",
+        "storeProvider": "demo_store",
+        "externalReleaseId": "demo-release-1",
+        "status": "released",
+        "submittedByStaffProfileId": "rp-rv-helen-staff",
+        "submittedAt": "2026-12-18T09:00:00Z",
+        "releasedAt": "2026-12-19T09:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-17T10:00:00Z"
+      },
+      {
+        "id": "mar-rv-ios-beta",
+        "tenantId": "ten-rv",
+        "buildId": "mab-rv-ios-1",
+        "platform": "ios",
+        "track": "beta",
+        "storeProvider": "demo_store",
+        "externalReleaseId": "demo-release-2",
+        "status": "submitted",
+        "submittedByStaffProfileId": "rp-rv-helen-staff",
+        "submittedAt": "2026-12-18T09:00:00Z",
+        "releasedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-17T10:00:00Z"
+      },
+      {
+        "id": "mar-rv-ios-production",
+        "tenantId": "ten-rv",
+        "buildId": "mab-rv-ios-1",
+        "platform": "ios",
+        "track": "production",
+        "storeProvider": "demo_store",
+        "externalReleaseId": null,
+        "status": "ready",
+        "submittedByStaffProfileId": null,
+        "submittedAt": null,
+        "releasedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-17T10:00:00Z"
+      },
+      {
+        "id": "mar-rv-android-internal",
+        "tenantId": "ten-rv",
+        "buildId": "mab-rv-android-1",
+        "platform": "android",
+        "track": "internal",
+        "storeProvider": "demo_store",
+        "externalReleaseId": "demo-release-3",
+        "status": "withdrawn",
+        "submittedByStaffProfileId": "rp-rv-helen-staff",
+        "submittedAt": "2026-12-18T09:00:00Z",
+        "releasedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-17T10:00:00Z"
+      },
+      {
+        "id": "mar-rv-android-beta",
+        "tenantId": "ten-rv",
+        "buildId": "mab-rv-android-1",
+        "platform": "android",
+        "track": "beta",
+        "storeProvider": "demo_store",
+        "externalReleaseId": "demo-release-4",
+        "status": "rejected",
+        "submittedByStaffProfileId": "rp-rv-helen-staff",
+        "submittedAt": "2026-12-18T09:00:00Z",
+        "releasedAt": null,
+        "rejectionReason": "The screenshots do not match the current version.",
+        "createdAt": "2026-12-17T10:00:00Z"
+      },
+      {
+        "id": "mar-ls-android-production",
+        "tenantId": "ten-ls",
+        "buildId": "mab-ls-android-1",
+        "platform": "android",
+        "track": "production",
+        "storeProvider": "demo_store",
+        "externalReleaseId": "demo-release-5",
+        "status": "in_review",
+        "submittedByStaffProfileId": "rp-ls-arjun-staff",
+        "submittedAt": "2026-12-18T09:00:00Z",
+        "releasedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-17T10:00:00Z"
+      }
+    ],
+    "edgeNodes": [
+      {
+        "softwareVersion": "7.0.0",
+        "encryptionAtRest": true,
+        "lastSeenAt": "2026-12-22T06:00:00Z",
+        "enrolledAt": "2026-12-14T11:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "edn-rv-north",
+        "tenantId": "ten-rv",
+        "name": "North campus node",
+        "siteLabel": "North campus, server room",
+        "status": "active",
+        "servedModules": [
+          {
+            "moduleId": "M60",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-22T05:30:00Z",
+            "referenceDataItems": 340
+          },
+          {
+            "moduleId": "M56",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-22T05:30:00Z",
+            "referenceDataItems": 512
+          },
+          {
+            "moduleId": "M85",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": null,
+            "referenceDataItems": 0
+          }
+        ]
+      },
+      {
+        "softwareVersion": "7.0.0",
+        "encryptionAtRest": true,
+        "lastSeenAt": "2026-12-21T14:00:00Z",
+        "enrolledAt": "2026-12-14T11:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "edn-rv-south",
+        "tenantId": "ten-rv",
+        "name": "South campus node",
+        "siteLabel": "South campus, main gate",
+        "status": "offline",
+        "servedModules": [
+          {
+            "moduleId": "M60",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-21T14:00:00Z",
+            "referenceDataItems": 280
+          }
+        ]
+      },
+      {
+        "softwareVersion": "7.0.0",
+        "encryptionAtRest": true,
+        "lastSeenAt": "2026-12-22T06:00:00Z",
+        "enrolledAt": "2026-12-14T11:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "edn-nb",
+        "tenantId": "ten-nb",
+        "name": "Main campus node",
+        "siteLabel": "Library, ground floor",
+        "status": "degraded",
+        "servedModules": [
+          {
+            "moduleId": "M60",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-22T05:30:00Z",
+            "referenceDataItems": 910
+          },
+          {
+            "moduleId": "M56",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-22T05:30:00Z",
+            "referenceDataItems": 1460
+          }
+        ]
+      },
+      {
+        "softwareVersion": "7.0.0",
+        "encryptionAtRest": true,
+        "lastSeenAt": null,
+        "enrolledAt": null,
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "edn-ls",
+        "tenantId": "ten-ls",
+        "name": "Centre node",
+        "siteLabel": "Reception",
+        "status": "enrolling",
+        "servedModules": []
+      },
+      {
+        "softwareVersion": "6.4.2",
+        "encryptionAtRest": true,
+        "lastSeenAt": "2026-12-19T09:00:00Z",
+        "enrolledAt": "2026-12-14T11:00:00Z",
+        "retiredAt": "2026-12-19T09:00:00Z",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "edn-hm",
+        "tenantId": "ten-hm",
+        "name": "Studio node",
+        "siteLabel": "Front desk",
+        "status": "retired",
+        "servedModules": [
+          {
+            "moduleId": "M60",
+            "offlineLevel": "L3",
+            "referenceDataSyncedAt": "2026-12-19T09:00:00Z",
+            "referenceDataItems": 60
+          }
+        ]
+      }
+    ],
+    "edgeHealth": [
+      {
+        "reportedAt": "2026-12-22T06:00:00Z",
+        "cpuPercent": 18.5,
+        "diskFreePercent": 64,
+        "outboxPending": 0,
+        "oldestPendingAt": null,
+        "lastSyncAt": "2026-12-22T05:30:00Z",
+        "issueKeys": [],
+        "nodeId": "edn-rv-north",
+        "syncState": "in_sync"
+      },
+      {
+        "reportedAt": "2026-12-22T06:00:00Z",
+        "cpuPercent": 82,
+        "diskFreePercent": 6.5,
+        "outboxPending": 14,
+        "oldestPendingAt": "2026-12-22T02:15:00Z",
+        "lastSyncAt": "2026-12-22T02:10:00Z",
+        "issueKeys": [
+          "m79.health.issue.diskLow",
+          "m79.health.issue.syncFailing"
+        ],
+        "nodeId": "edn-nb",
+        "syncState": "failing"
+      },
+      {
+        "reportedAt": "2026-12-21T14:00:00Z",
+        "cpuPercent": 18.5,
+        "diskFreePercent": 64,
+        "outboxPending": 5,
+        "oldestPendingAt": "2026-12-21T13:20:00Z",
+        "lastSyncAt": "2026-12-21T13:15:00Z",
+        "issueKeys": [],
+        "nodeId": "edn-rv-south",
+        "syncState": "behind"
+      },
+      {
+        "reportedAt": "2026-12-19T09:00:00Z",
+        "cpuPercent": 18.5,
+        "diskFreePercent": 64,
+        "outboxPending": 0,
+        "oldestPendingAt": null,
+        "lastSyncAt": "2026-12-19T09:00:00Z",
+        "issueKeys": [],
+        "nodeId": "edn-hm",
+        "syncState": "paused"
+      }
+    ],
+    "edgeEnrolments": [
+      {
+        "id": "ede-rv-north",
+        "tenantId": "ten-rv",
+        "nodeId": "edn-rv-north",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "status": "approved",
+        "codeHint": "N7QK",
+        "expiresAt": "2026-12-15T09:00:00Z",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-14T11:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "ede-rv-south",
+        "tenantId": "ten-rv",
+        "nodeId": "edn-rv-south",
+        "requestedByStaffProfileId": "rp-rv-tom-staff",
+        "status": "approved",
+        "codeHint": "S4TW",
+        "expiresAt": "2026-12-15T09:00:00Z",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-14T11:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "ede-nb",
+        "tenantId": "ten-nb",
+        "nodeId": "edn-nb",
+        "requestedByStaffProfileId": "rp-nb-elena-staff",
+        "status": "approved",
+        "codeHint": "B9MX",
+        "expiresAt": "2026-12-15T09:00:00Z",
+        "approvedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-12-14T11:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "ede-hm",
+        "tenantId": "ten-hm",
+        "nodeId": "edn-hm",
+        "requestedByStaffProfileId": "rp-hm-daniel-staff",
+        "status": "approved",
+        "codeHint": "H3VC",
+        "expiresAt": "2026-12-15T09:00:00Z",
+        "approvedByStaffProfileId": "rp-hm-weiling-staff",
+        "decidedAt": "2026-12-14T11:00:00Z",
+        "rejectionReason": null,
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "ede-ls-rejected",
+        "tenantId": "ten-ls",
+        "nodeId": "edn-ls",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "status": "rejected",
+        "codeHint": "L2RJ",
+        "expiresAt": "2026-12-15T09:00:00Z",
+        "approvedByStaffProfileId": "rp-ls-priya-staff",
+        "decidedAt": "2026-12-14T11:00:00Z",
+        "rejectionReason": "The node was not in its agreed place.",
+        "createdAt": "2026-12-14T09:00:00Z"
+      },
+      {
+        "id": "ede-ls-expired",
+        "tenantId": "ten-ls",
+        "nodeId": "edn-ls",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "status": "expired",
+        "codeHint": "L5EX",
+        "expiresAt": "2026-12-17T09:00:00Z",
+        "approvedByStaffProfileId": null,
+        "decidedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-16T09:00:00Z"
+      },
+      {
+        "id": "ede-ls-pending",
+        "tenantId": "ten-ls",
+        "nodeId": "edn-ls",
+        "requestedByStaffProfileId": "rp-ls-arjun-staff",
+        "status": "pending",
+        "codeHint": "L8PD",
+        "expiresAt": "2026-12-23T05:00:00Z",
+        "approvedByStaffProfileId": null,
+        "decidedAt": null,
+        "rejectionReason": null,
+        "createdAt": "2026-12-22T05:00:00Z"
+      }
+    ],
+    "edgeConflicts": [
+      {
+        "id": "edc-rv-gate",
+        "tenantId": "ten-rv",
+        "nodeId": "edn-rv-north",
+        "deviceId": "dev-rv-north-tablet",
+        "clientVersion": 2,
+        "serverVersion": 3,
+        "createdAt": "2026-12-21T08:00:00Z",
+        "moduleId": "M60",
+        "operation": "gate.record",
+        "mergeRule": "append-only",
+        "summaryKey": "m79.conflict.gateRecorded",
+        "safetyRecord": true,
+        "status": "open",
+        "resolution": null,
+        "resolvedAt": null
+      },
+      {
+        "id": "edc-rv-wallet",
+        "tenantId": "ten-rv",
+        "nodeId": "edn-rv-north",
+        "deviceId": "dev-rv-north-tablet",
+        "clientVersion": 2,
+        "serverVersion": 3,
+        "createdAt": "2026-12-21T08:00:00Z",
+        "moduleId": "M56",
+        "operation": "wallet.debit",
+        "mergeRule": "manual-review-only",
+        "summaryKey": "m79.conflict.walletDebited",
+        "safetyRecord": false,
+        "status": "open",
+        "resolution": null,
+        "resolvedAt": null
+      },
+      {
+        "id": "edc-rv-muster",
+        "tenantId": "ten-rv",
+        "nodeId": "edn-rv-north",
+        "deviceId": "dev-rv-north-tablet",
+        "clientVersion": 2,
+        "serverVersion": 3,
+        "createdAt": "2026-12-21T08:00:00Z",
+        "moduleId": "M85",
+        "operation": "muster.mark",
+        "mergeRule": "append-only",
+        "summaryKey": "m79.conflict.musterMarked",
+        "safetyRecord": true,
+        "status": "resolved",
+        "resolution": "keep_server",
+        "resolvedAt": "2026-12-21T10:00:00Z"
+      },
+      {
+        "id": "edc-nb-pass",
+        "tenantId": "ten-nb",
+        "nodeId": "edn-nb",
+        "deviceId": "dev-nb-robert-mac",
+        "clientVersion": 2,
+        "serverVersion": 3,
+        "createdAt": "2026-12-21T08:00:00Z",
+        "moduleId": "M60",
+        "operation": "pass.update",
+        "mergeRule": "lww-audited",
+        "summaryKey": "m79.conflict.passChanged",
+        "safetyRecord": false,
+        "status": "resolved",
+        "resolution": "merged",
+        "resolvedAt": "2026-12-21T10:00:00Z"
+      },
+      {
+        "id": "edc-nb-card",
+        "tenantId": "ten-nb",
+        "nodeId": "edn-nb",
+        "deviceId": "dev-nb-robert-mac",
+        "clientVersion": 2,
+        "serverVersion": 3,
+        "createdAt": "2026-12-21T08:00:00Z",
+        "moduleId": "M56",
+        "operation": "card.update",
+        "mergeRule": "lww-audited",
+        "summaryKey": "m79.conflict.cardChanged",
+        "safetyRecord": false,
+        "status": "resolved",
+        "resolution": "keep_client",
+        "resolvedAt": "2026-12-21T10:00:00Z"
+      }
+    ],
+    "iotDevices": [
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": "edn-rv-north",
+        "facilityId": null,
+        "status": "active",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-gate-reader",
+        "name": "North gate reader",
+        "kind": "access_reader",
+        "externalId": "demo-reader-1"
+      },
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": "rom-rv-n1",
+        "status": "active",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-room-sensor",
+        "name": "Classroom air sensor",
+        "kind": "environment_sensor",
+        "externalId": "demo-sensor-1"
+      },
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": "rom-rv-n2",
+        "status": "faulty",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-hall-counter",
+        "name": "Hall occupancy counter",
+        "kind": "occupancy_counter",
+        "externalId": "demo-counter-1"
+      },
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": null,
+        "status": "active",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-electricity",
+        "name": "Main electricity meter",
+        "kind": "energy_meter",
+        "externalId": "demo-meter-1"
+      },
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": null,
+        "status": "active",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-water",
+        "name": "Main water meter",
+        "kind": "energy_meter",
+        "externalId": "demo-meter-2"
+      },
+      {
+        "tenantId": "ten-rv",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": null,
+        "status": "retired",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": "2026-12-20T09:00:00Z",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-rv-old-sensor",
+        "name": "Cold store sensor",
+        "kind": "environment_sensor",
+        "externalId": "demo-sensor-0"
+      },
+      {
+        "tenantId": "ten-nb",
+        "providerKey": "demo_iot",
+        "edgeNodeId": "edn-nb",
+        "facilityId": "rom-nb-1",
+        "status": "active",
+        "installedAt": "2026-12-15T09:00:00Z",
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-nb-gate-reader",
+        "name": "Library door reader",
+        "kind": "access_reader",
+        "externalId": "demo-reader-2"
+      },
+      {
+        "tenantId": "ten-nb",
+        "providerKey": "demo_iot",
+        "edgeNodeId": null,
+        "facilityId": "rom-nb-2",
+        "status": "pending",
+        "installedAt": null,
+        "retiredAt": null,
+        "createdAt": "2026-12-14T09:00:00Z",
+        "id": "iod-nb-lab-sensor",
+        "name": "Laboratory air sensor",
+        "kind": "environment_sensor",
+        "externalId": "demo-sensor-2"
+      }
+    ],
+    "iotIdentities": [
+      {
+        "deviceId": "iod-rv-gate-reader",
+        "certificateFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "deviceId": "iod-rv-room-sensor",
+        "certificateFingerprint": "2222222222222222222222222222222222222222222222222222222222222222",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "deviceId": "iod-rv-hall-counter",
+        "certificateFingerprint": "3333333333333333333333333333333333333333333333333333333333333333",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "deviceId": "iod-rv-electricity",
+        "certificateFingerprint": "4444444444444444444444444444444444444444444444444444444444444444",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "deviceId": "iod-rv-water",
+        "certificateFingerprint": "5555555555555555555555555555555555555555555555555555555555555555",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      },
+      {
+        "deviceId": "iod-rv-old-sensor",
+        "certificateFingerprint": "6666666666666666666666666666666666666666666666666666666666666666",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": "2026-12-20T09:00:00Z"
+      },
+      {
+        "deviceId": "iod-nb-gate-reader",
+        "certificateFingerprint": "7777777777777777777777777777777777777777777777777777777777777777",
+        "issuedAt": "2026-12-15T09:00:00Z",
+        "expiresAt": "2027-12-15T09:00:00Z",
+        "revokedAt": null
+      }
+    ],
+    "iotReadings": [
+      {
+        "id": "ior-rv-room-temperature",
+        "deviceId": "iod-rv-room-sensor",
+        "metric": "temperature_c",
+        "value": 21.4,
+        "recordedAt": "2026-12-21T04:00:00Z",
+        "receivedAt": "2026-12-21T04:00:05Z"
+      },
+      {
+        "id": "ior-rv-room-humidity",
+        "deviceId": "iod-rv-room-sensor",
+        "metric": "humidity_percent",
+        "value": 48,
+        "recordedAt": "2026-12-21T04:00:00Z",
+        "receivedAt": "2026-12-21T04:00:05Z"
+      },
+      {
+        "id": "ior-rv-room-co2",
+        "deviceId": "iod-rv-room-sensor",
+        "metric": "co2_ppm",
+        "value": 640,
+        "recordedAt": "2026-12-21T04:00:00Z",
+        "receivedAt": "2026-12-21T04:00:05Z"
+      },
+      {
+        "id": "ior-rv-room-co2-later",
+        "deviceId": "iod-rv-room-sensor",
+        "metric": "co2_ppm",
+        "value": 1180,
+        "recordedAt": "2026-12-21T06:00:00Z",
+        "receivedAt": "2026-12-21T06:00:05Z"
+      },
+      {
+        "id": "ior-rv-hall-morning",
+        "deviceId": "iod-rv-hall-counter",
+        "metric": "occupancy_count",
+        "value": 0,
+        "recordedAt": "2026-12-21T03:00:00Z",
+        "receivedAt": "2026-12-21T03:00:05Z"
+      },
+      {
+        "id": "ior-rv-hall-noon",
+        "deviceId": "iod-rv-hall-counter",
+        "metric": "occupancy_count",
+        "value": 86,
+        "recordedAt": "2026-12-21T06:00:00Z",
+        "receivedAt": "2026-12-21T06:00:05Z"
+      },
+      {
+        "id": "ior-rv-electricity-1",
+        "deviceId": "iod-rv-electricity",
+        "metric": "energy_kwh",
+        "value": 18240.5,
+        "recordedAt": "2026-12-19T18:00:00Z",
+        "receivedAt": "2026-12-19T18:00:05Z"
+      },
+      {
+        "id": "ior-rv-electricity-2",
+        "deviceId": "iod-rv-electricity",
+        "metric": "energy_kwh",
+        "value": 18512.25,
+        "recordedAt": "2026-12-20T18:00:00Z",
+        "receivedAt": "2026-12-20T18:00:05Z"
+      },
+      {
+        "id": "ior-rv-electricity-3",
+        "deviceId": "iod-rv-electricity",
+        "metric": "energy_kwh",
+        "value": 18598,
+        "recordedAt": "2026-12-21T18:00:00Z",
+        "receivedAt": "2026-12-21T18:00:05Z"
+      },
+      {
+        "id": "ior-rv-water-1",
+        "deviceId": "iod-rv-water",
+        "metric": "water_litres",
+        "value": 402100,
+        "recordedAt": "2026-12-20T18:00:00Z",
+        "receivedAt": "2026-12-20T18:00:05Z"
+      },
+      {
+        "id": "ior-rv-water-2",
+        "deviceId": "iod-rv-water",
+        "metric": "water_litres",
+        "value": 409850,
+        "recordedAt": "2026-12-21T18:00:00Z",
+        "receivedAt": "2026-12-21T18:00:05Z"
+      },
+      {
+        "id": "ior-rv-old-temperature",
+        "deviceId": "iod-rv-old-sensor",
+        "metric": "temperature_c",
+        "value": -2.5,
+        "recordedAt": "2026-12-19T18:00:00Z",
+        "receivedAt": "2026-12-19T18:00:05Z"
+      }
+    ],
+    "iotAccessEvents": [
+      {
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-gate-reader",
+        "direction": "in",
+        "outcome": "granted",
+        "deniedReason": null,
+        "id": "ioe-rv-staff-in",
+        "clientId": "demo-tap-1",
+        "subjectKind": "staff",
+        "subjectId": "rp-rv-tom-staff",
+        "credential": "biometric_match",
+        "occurredAt": "2026-12-21T02:30:00Z",
+        "recordedOffline": false,
+        "syncedAt": "2026-12-21T02:30:02Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-gate-reader",
+        "direction": "out",
+        "outcome": "granted",
+        "deniedReason": null,
+        "id": "ioe-rv-learner-out",
+        "clientId": "demo-tap-2",
+        "subjectKind": "learner",
+        "subjectId": "rp-rv-mia-learner",
+        "credential": "card",
+        "occurredAt": "2026-12-21T09:45:00Z",
+        "recordedOffline": false,
+        "syncedAt": "2026-12-21T09:45:02Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-gate-reader",
+        "direction": "in",
+        "outcome": "granted",
+        "deniedReason": null,
+        "id": "ioe-rv-visitor-in",
+        "clientId": "demo-tap-3",
+        "subjectKind": "visitor",
+        "subjectId": "vp-rv-contractor",
+        "credential": "qr",
+        "occurredAt": "2026-12-21T05:00:00Z",
+        "recordedOffline": false,
+        "syncedAt": "2026-12-21T05:00:02Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-gate-reader",
+        "direction": "in",
+        "outcome": "denied",
+        "deniedReason": "not_permitted",
+        "id": "ioe-rv-vehicle-denied",
+        "clientId": "demo-tap-4",
+        "subjectKind": "vehicle",
+        "subjectId": null,
+        "credential": "pin",
+        "occurredAt": "2026-12-22T05:40:00Z",
+        "recordedOffline": true,
+        "syncedAt": null
+      },
+      {
+        "tenantId": "ten-nb",
+        "deviceId": "iod-nb-gate-reader",
+        "direction": "in",
+        "credential": "card",
+        "outcome": "denied",
+        "id": "ioe-nb-late-denied",
+        "clientId": "demo-tap-1",
+        "subjectKind": "staff",
+        "subjectId": "rp-nb-robert-staff",
+        "deniedReason": "out_of_hours",
+        "occurredAt": "2026-12-21T04:10:00Z",
+        "recordedOffline": false,
+        "syncedAt": "2026-12-21T04:10:02Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "deviceId": "iod-nb-gate-reader",
+        "direction": "in",
+        "credential": "card",
+        "outcome": "denied",
+        "id": "ioe-nb-unknown-card",
+        "clientId": "demo-tap-2",
+        "subjectKind": "visitor",
+        "subjectId": null,
+        "deniedReason": "unknown_card",
+        "occurredAt": "2026-12-21T15:20:00Z",
+        "recordedOffline": false,
+        "syncedAt": "2026-12-21T15:20:02Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "deviceId": "iod-nb-gate-reader",
+        "direction": "in",
+        "credential": "card",
+        "outcome": "denied",
+        "id": "ioe-nb-blocked-card",
+        "clientId": "demo-tap-3",
+        "subjectKind": "visitor",
+        "subjectId": "vp-nb-official-inside",
+        "deniedReason": "card_blocked",
+        "occurredAt": "2026-12-21T16:00:00Z",
+        "recordedOffline": true,
+        "syncedAt": "2026-12-21T18:30:00Z"
+      }
+    ],
+    "iotMeters": [
+      {
+        "id": "iom-rv-electricity",
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-electricity",
+        "utility": "electricity",
+        "unit": "kwh",
+        "facilityId": null,
+        "lastReadingAt": "2026-12-21T18:00:00Z"
+      },
+      {
+        "id": "iom-rv-water",
+        "tenantId": "ten-rv",
+        "deviceId": "iod-rv-water",
+        "utility": "water",
+        "unit": "litres",
+        "facilityId": null,
+        "lastReadingAt": "2026-12-21T18:00:00Z"
+      }
+    ],
+    "iotSuggestions": [
+      {
+        "tenantId": "ten-rv",
+        "meterIds": [
+          "iom-rv-electricity"
+        ],
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "createdAt": "2026-12-21T20:00:00Z",
+        "id": "ios-rv-schedule",
+        "action": "schedule_change",
+        "summary": "Start the hall ventilation one hour later on days without a morning booking.",
+        "estimatedSavingKwh": 42,
+        "reasons": [
+          "The timetable shows no hall booking before 10:00 on three days a week."
+        ],
+        "decision": "pending"
+      },
+      {
+        "tenantId": "ten-rv",
+        "meterIds": [
+          "iom-rv-electricity"
+        ],
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-22T04:00:00Z",
+        "createdAt": "2026-12-21T20:00:00Z",
+        "id": "ios-rv-maintenance",
+        "action": "maintenance_check",
+        "summary": "Check the cooling unit on the main circuit.",
+        "estimatedSavingKwh": null,
+        "reasons": [
+          "Readings on 20 December were far higher than on the next day."
+        ],
+        "decision": "accepted"
+      },
+      {
+        "tenantId": "ten-rv",
+        "meterIds": [
+          "iom-rv-electricity"
+        ],
+        "decidedByStaffProfileId": "rp-rv-helen-staff",
+        "decidedAt": "2026-12-22T04:00:00Z",
+        "createdAt": "2026-12-21T20:00:00Z",
+        "id": "ios-rv-setpoint",
+        "action": "setpoint_change",
+        "summary": "Raise the cooling setpoint by one degree after classes.",
+        "estimatedSavingKwh": 18.5,
+        "reasons": [
+          "Readings stay high for two hours after the last class."
+        ],
+        "decision": "dismissed"
+      }
+    ],
+    "esgRecords": [
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": null,
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-electricity",
+        "facilityId": null,
+        "category": "energy",
+        "activity": "electricity",
+        "unit": "kwh",
+        "quantity": 12400,
+        "source": "meter",
+        "meterId": "iom-rv-electricity",
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": null,
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-mains",
+        "facilityId": null,
+        "category": "water",
+        "activity": "mains",
+        "unit": "litres",
+        "quantity": 186000,
+        "source": "meter",
+        "meterId": "iom-rv-water",
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-diesel",
+        "facilityId": null,
+        "category": "energy",
+        "activity": "diesel",
+        "unit": "kwh",
+        "quantity": 300,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-landfill",
+        "facilityId": null,
+        "category": "waste",
+        "activity": "landfill",
+        "unit": "kg",
+        "quantity": 420,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-recycled",
+        "facilityId": null,
+        "category": "waste",
+        "activity": "recycled",
+        "unit": "kg",
+        "quantity": 310,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-composted",
+        "facilityId": "rom-rv-n2",
+        "category": "waste",
+        "activity": "composted",
+        "unit": "kg",
+        "quantity": 260,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-bus",
+        "facilityId": null,
+        "category": "travel",
+        "activity": "bus",
+        "unit": "km",
+        "quantity": 9200,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": 184,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-car",
+        "facilityId": null,
+        "category": "travel",
+        "activity": "car",
+        "unit": "km",
+        "quantity": 3100,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": 62,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "recordedByStaffProfileId": "rp-rv-tom-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-rv-walk-cycle",
+        "facilityId": null,
+        "category": "travel",
+        "activity": "walk_cycle",
+        "unit": "km",
+        "quantity": 1450,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": 58,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-nb-electricity",
+        "facilityId": null,
+        "category": "energy",
+        "activity": "electricity",
+        "unit": "kwh",
+        "quantity": 48000,
+        "source": "import",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-nb-gas",
+        "facilityId": null,
+        "category": "energy",
+        "activity": "gas",
+        "unit": "kwh",
+        "quantity": 9000,
+        "source": "import",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-nb-rail",
+        "facilityId": null,
+        "category": "travel",
+        "activity": "rail",
+        "unit": "km",
+        "quantity": 5200,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": 26,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-nb-air",
+        "facilityId": null,
+        "category": "travel",
+        "activity": "air",
+        "unit": "km",
+        "quantity": 21000,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": 9,
+        "createdAt": "2026-11-02T06:00:00Z"
+      },
+      {
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "recordedByStaffProfileId": "rp-nb-robert-staff",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "id": "esr-nb-hazardous",
+        "facilityId": null,
+        "category": "waste",
+        "activity": "hazardous",
+        "unit": "kg",
+        "quantity": 35.5,
+        "source": "manual",
+        "meterId": null,
+        "participantCount": null,
+        "createdAt": "2026-11-02T06:00:00Z"
+      }
+    ],
+    "esgFactors": [
+      {
+        "id": "esf-electricity",
+        "tenantId": null,
+        "activity": "electricity",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0.7,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-gas",
+        "tenantId": null,
+        "activity": "gas",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0.2,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-diesel",
+        "tenantId": null,
+        "activity": "diesel",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0.3,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-solar-generated",
+        "tenantId": null,
+        "activity": "solar_generated",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-mains",
+        "tenantId": null,
+        "activity": "mains",
+        "unit": "litres",
+        "kgCo2ePerUnit": 0.0005,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-borewell",
+        "tenantId": null,
+        "activity": "borewell",
+        "unit": "litres",
+        "kgCo2ePerUnit": 0.0002,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-rainwater",
+        "tenantId": null,
+        "activity": "rainwater",
+        "unit": "litres",
+        "kgCo2ePerUnit": 0,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-landfill",
+        "tenantId": null,
+        "activity": "landfill",
+        "unit": "kg",
+        "kgCo2ePerUnit": 0.5,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-recycled",
+        "tenantId": null,
+        "activity": "recycled",
+        "unit": "kg",
+        "kgCo2ePerUnit": 0.1,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-composted",
+        "tenantId": null,
+        "activity": "composted",
+        "unit": "kg",
+        "kgCo2ePerUnit": 0.05,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-hazardous",
+        "tenantId": null,
+        "activity": "hazardous",
+        "unit": "kg",
+        "kgCo2ePerUnit": 1.5,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-bus",
+        "tenantId": null,
+        "activity": "bus",
+        "unit": "km",
+        "kgCo2ePerUnit": 0.1,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-car",
+        "tenantId": null,
+        "activity": "car",
+        "unit": "km",
+        "kgCo2ePerUnit": 0.2,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-two-wheeler",
+        "tenantId": null,
+        "activity": "two_wheeler",
+        "unit": "km",
+        "kgCo2ePerUnit": 0.1,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-rail",
+        "tenantId": null,
+        "activity": "rail",
+        "unit": "km",
+        "kgCo2ePerUnit": 0.05,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-air",
+        "tenantId": null,
+        "activity": "air",
+        "unit": "km",
+        "kgCo2ePerUnit": 0.3,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-walk-cycle",
+        "tenantId": null,
+        "activity": "walk_cycle",
+        "unit": "km",
+        "kgCo2ePerUnit": 0,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-rv-electricity",
+        "tenantId": "ten-rv",
+        "activity": "electricity",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0.5,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2026-04-01",
+        "validTo": null,
+        "createdAt": "2026-04-01T06:00:00Z"
+      },
+      {
+        "id": "esf-electricity-2025",
+        "tenantId": null,
+        "activity": "electricity",
+        "unit": "kwh",
+        "kgCo2ePerUnit": 0.8,
+        "sourceLabel": "Demo factor — not for reporting",
+        "validFrom": "2025-04-01",
+        "validTo": "2026-03-31",
+        "createdAt": "2025-04-01T06:00:00Z"
+      }
+    ],
+    "esgReports": [
+      {
+        "id": "esc-rv-2026-10",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "lines": [
+          {
+            "activity": "electricity",
+            "quantity": 12400,
+            "unit": "kwh",
+            "factorId": "esf-rv-electricity",
+            "kgCo2e": 6200
+          },
+          {
+            "activity": "mains",
+            "quantity": 186000,
+            "unit": "litres",
+            "factorId": "esf-mains",
+            "kgCo2e": 93
+          },
+          {
+            "activity": "diesel",
+            "quantity": 300,
+            "unit": "kwh",
+            "factorId": "esf-diesel",
+            "kgCo2e": 90
+          },
+          {
+            "activity": "landfill",
+            "quantity": 420,
+            "unit": "kg",
+            "factorId": "esf-landfill",
+            "kgCo2e": 210
+          },
+          {
+            "activity": "recycled",
+            "quantity": 310,
+            "unit": "kg",
+            "factorId": "esf-recycled",
+            "kgCo2e": 31
+          },
+          {
+            "activity": "composted",
+            "quantity": 260,
+            "unit": "kg",
+            "factorId": "esf-composted",
+            "kgCo2e": 13
+          },
+          {
+            "activity": "bus",
+            "quantity": 9200,
+            "unit": "km",
+            "factorId": "esf-bus",
+            "kgCo2e": 920
+          },
+          {
+            "activity": "car",
+            "quantity": 3100,
+            "unit": "km",
+            "factorId": "esf-car",
+            "kgCo2e": 620
+          },
+          {
+            "activity": "walk_cycle",
+            "quantity": 1450,
+            "unit": "km",
+            "factorId": "esf-walk-cycle",
+            "kgCo2e": 0
+          }
+        ],
+        "totalKgCo2e": 8177,
+        "status": "draft",
+        "narrative": null,
+        "approvedByStaffProfileId": null,
+        "approvedAt": null,
+        "createdAt": "2026-11-03T06:00:00Z"
+      },
+      {
+        "id": "esc-rv-2026-09",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "lines": [
+          {
+            "activity": "electricity",
+            "quantity": 11800,
+            "unit": "kwh",
+            "factorId": "esf-rv-electricity",
+            "kgCo2e": 5900
+          },
+          {
+            "activity": "bus",
+            "quantity": 8800,
+            "unit": "km",
+            "factorId": "esf-bus",
+            "kgCo2e": 880
+          }
+        ],
+        "totalKgCo2e": 6780,
+        "status": "approved",
+        "narrative": "In September the school recorded 6,780 kg CO₂e. Electricity made up most of it, followed by bus travel.",
+        "approvedByStaffProfileId": "rp-rv-helen-staff",
+        "approvedAt": "2026-10-09T06:00:00Z",
+        "createdAt": "2026-10-05T06:00:00Z"
+      },
+      {
+        "id": "esc-nb-2026-10",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "periodStart": "2026-10-01",
+        "periodEnd": "2026-10-31",
+        "lines": [
+          {
+            "activity": "electricity",
+            "quantity": 48000,
+            "unit": "kwh",
+            "factorId": "esf-electricity",
+            "kgCo2e": 33600
+          },
+          {
+            "activity": "gas",
+            "quantity": 9000,
+            "unit": "kwh",
+            "factorId": "esf-gas",
+            "kgCo2e": 1800
+          },
+          {
+            "activity": "rail",
+            "quantity": 5200,
+            "unit": "km",
+            "factorId": "esf-rail",
+            "kgCo2e": 260
+          },
+          {
+            "activity": "air",
+            "quantity": 21000,
+            "unit": "km",
+            "factorId": "esf-air",
+            "kgCo2e": 6300
+          },
+          {
+            "activity": "hazardous",
+            "quantity": 35.5,
+            "unit": "kg",
+            "factorId": "esf-hazardous",
+            "kgCo2e": 53.25
+          }
+        ],
+        "totalKgCo2e": 42013.25,
+        "status": "approved",
+        "narrative": null,
+        "approvedByStaffProfileId": "rp-nb-elena-staff",
+        "approvedAt": "2026-11-09T06:00:00Z",
+        "createdAt": "2026-11-03T06:00:00Z"
+      },
+      {
+        "id": "esc-nb-2026-09",
+        "tenantId": "ten-nb",
+        "institutionId": "ins-nb",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "lines": [
+          {
+            "activity": "electricity",
+            "quantity": 47000,
+            "unit": "kwh",
+            "factorId": "esf-electricity",
+            "kgCo2e": 32900
+          },
+          {
+            "activity": "gas",
+            "quantity": 8000,
+            "unit": "kwh",
+            "factorId": "esf-gas",
+            "kgCo2e": 1600
+          }
+        ],
+        "totalKgCo2e": 34500,
+        "status": "withdrawn",
+        "narrative": "Withdrawn: the September gas total was imported twice.",
+        "approvedByStaffProfileId": "rp-nb-elena-staff",
+        "approvedAt": "2026-10-09T06:00:00Z",
+        "createdAt": "2026-10-05T06:00:00Z"
+      }
+    ],
+    "esgReportDrafts": [
+      {
+        "id": "esd-rv-2026-10",
+        "tenantId": "ten-rv",
+        "reportId": "esc-rv-2026-10",
+        "locale": "hi-IN",
+        "proposedNarrative": "अक्टूबर में विद्यालय का कुल उत्सर्जन 8,177 किग्रा CO₂e रहा। इसका सबसे बड़ा हिस्सा बिजली से आया।",
+        "highlights": [
+          "बिजली से 6,200 किग्रा CO₂e",
+          "बस यात्रा से 920 किग्रा CO₂e"
+        ],
+        "reasons": [
+          "यह मसौदा केवल रिपोर्ट के कुल आँकड़ों से बना है।"
+        ],
+        "decision": "pending",
+        "decidedByStaffProfileId": null,
+        "decidedAt": null,
+        "createdAt": "2026-11-03T07:00:00Z"
+      },
+      {
+        "id": "esd-rv-2026-09",
+        "tenantId": "ten-rv",
+        "reportId": "esc-rv-2026-09",
+        "locale": "en-IN",
+        "proposedNarrative": "In September the school recorded 6,780 kg CO₂e. Electricity made up most of it, followed by bus travel.",
+        "highlights": [
+          "Electricity: 5,900 kg CO₂e",
+          "Bus travel: 880 kg CO₂e"
+        ],
+        "reasons": [
+          "Drafted from the report totals only."
+        ],
+        "decision": "accepted",
+        "decidedByStaffProfileId": "rp-rv-tom-staff",
+        "decidedAt": "2026-10-06T06:00:00Z",
+        "createdAt": "2026-10-05T07:00:00Z"
+      },
+      {
+        "id": "esd-nb-2026-10",
+        "tenantId": "ten-nb",
+        "reportId": "esc-nb-2026-10",
+        "locale": "en-US",
+        "proposedNarrative": "October emissions were 42,013.25 kg CO₂e, mostly from electricity.",
+        "highlights": [
+          "Air travel: 6,300 kg CO₂e"
+        ],
+        "reasons": [
+          "Drafted from the report totals only."
+        ],
+        "decision": "dismissed",
+        "decidedByStaffProfileId": "rp-nb-robert-staff",
+        "decidedAt": "2026-11-04T06:00:00Z",
+        "createdAt": "2026-11-03T07:00:00Z"
       }
     ]
   }

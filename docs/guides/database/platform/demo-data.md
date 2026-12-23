@@ -2,7 +2,7 @@
 
 The seed writes the Stage 3 mock fixtures for M08, M09, M12–M24 and M86 and the next academic year's calendar for
 each tenant (NEX-195, D85). It reads the M29–M46 and M91 fixtures from the `stage4` part of
-`demo_fixtures.json` version 23 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
+`demo_fixtures.json` version 24 (NEX-298, NEX-324, NEX-325, NEX-347, D122, D136, D138). Stage 4 tables are written after Stage 3 and cleared in child-first order on reset. The Stage 4 seed adds M91's guardian media-sharing grants to `consents`
 before loading its learner media consent rows. The core reset clears those grants from `consents` after the Stage 4
 rows are removed.
 
@@ -58,6 +58,15 @@ rows are removed.
 | M68 | `internships`, `logbook_entries`, `employer_reviews`, `logbook_summaries` |
 | M69 | `international_files`, `international_profiles`, `visa_records`, `exchange_agreements`, `exchange_enrolments`, `credit_transfers`, `mobility_checklists` |
 | M70 | `alumni`, `alumni_events`, `endowment_funds`, `campaigns`, `donations`, `donor_segments`, `appeal_drafts` |
+| M73 | `group_kpi_values`, `group_catalogue_items`, `catalogue_adoptions`, `group_settings`, `setting_overrides`, `franchise_agreements`, `royalty_statements` |
+| M74 | `report_definitions`, `report_schedules`, `report_runs`, `report_dashboards`, `report_drafts` |
+| M75 | `api_clients`, `webhook_subscriptions`, `webhook_deliveries`, `integration_connections`, `integration_sync_jobs`, `integration_field_mappings`, `integration_mapping_suggestions` |
+| M76 | `marketplace_extensions`, `extension_versions`, `extension_reviews`, `extension_installs` |
+| M77 | `mobile_app_files`, `mobile_app_profiles`, `mobile_app_signing_keys`, `mobile_app_builds`, `mobile_app_listings`, `mobile_app_releases` |
+| M78 | `websites`, `website_pages`, `website_page_drafts` |
+| M79 | `edge_nodes`, `edge_health`, `edge_enrolments`, `edge_sync_conflicts` |
+| M80 | `iot_devices`, `iot_device_identities`, `iot_readings`, `iot_access_events`, `iot_energy_meters`, `iot_energy_suggestions` |
+| M81 | `esg_resource_records`, `esg_emission_factors`, `esg_carbon_reports`, `esg_report_drafts` |
 
 Anonymous demo responses keep the submission day and have no respondent or device. Survey results are calculated
 from the answers when read. Demo credentials carry public proof references with a null stored signature. Harmony's
@@ -75,7 +84,7 @@ updates them, and only a dev reset deletes them, with the WORM trigger off insid
 references (`recordRef`, `subject`, `sourceRef`, acknowledgement subjects) are stored as their entity and id columns.
 Each tenant’s seed transaction rejects a fixture ID that already belongs to a different tenant.
 Global payroll rule packs are upserted once per run and remain available across tenant resets. Cover loads are calculated when read.
-The shared test database starts with empty Stage 3 through Stage 6 module tables.
+The shared test database starts with empty Stage 3 through Stage 7 module tables.
 Stage 6 (part 1, NEX-643) loads M60, M85, M61, M62, M56, M54, M55 and M52 rows from `stage6` after Stage 5, and
 clears all 56 tables after Stage 6 part 2 on reset in child-first order (`transport_routes` … `visitor_passes`). Nested contract
 arrays (`stops`, `itemIds`, `lines`, `learnerIds`) expand into their child tables, `pos_sales.allergyOverride` splits
@@ -97,6 +106,14 @@ empty. No file bytes are seeded.
 Roll calls, roll call marks, house points, match contributions, training attendance, trip consents, payments, roll calls
 and marks, employer reviews and donations insert only when absent with a tenant owner check. Dev reset temporarily disables their
 append-only or donation immutability triggers within its own transaction.
+
+Stage 7 (NEX-705, D306) loads the M73–M81 rows from `stage7` last and clears them first on reset. A row is written only when
+it is missing, so approved reports, published pages, door events and royalty statements keep their protection, and what
+somebody changed in the demo stays until a reset. The marketplace catalogue and the platform's emission factors are shared
+rows and stay on reset; the factors say in their source that they are not for reporting. Secrets of API clients, webhooks and
+joining codes are random and known to nobody, rights of API clients and extensions are empty, and certificates are
+placeholders: to try one, make a new one. App files, extension packages and report files have no bytes. The trust centre (M82)
+comes from the control seed (`nexus-control-db`).
 
 `uv run --project backend nexus-seed [--reset]` loads the five demo tenants (D16), their audit chains, identities, roles and module switches from
 `backend/src/nexus/seed/demo_fixtures.json`, exported from the frontend mocks with

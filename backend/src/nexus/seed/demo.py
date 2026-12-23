@@ -29,14 +29,17 @@ from nexus.seed.stage6 import RESET_SQL as STAGE6_RESET_SQL
 from nexus.seed.stage6 import STAGE6_TABLES_CHILD_FIRST, seed_stage6
 from nexus.seed.stage6b import RESET_SQL as STAGE6B_RESET_SQL
 from nexus.seed.stage6b import STAGE6B_TABLES_CHILD_FIRST, seed_stage6b
+from nexus.seed.stage7 import RESET_SQL as STAGE7_RESET_SQL
+from nexus.seed.stage7 import STAGE7_TABLES_CHILD_FIRST, seed_stage7, seed_stage7_globals
 from nexus.settings import get_settings
 
 FIXTURES = Path(__file__).with_name("demo_fixtures.json")
-FIXTURES_VERSION = 23
+FIXTURES_VERSION = 24
 RESET_SQL = {
     **STAGE5_RESET_SQL,
     **STAGE6_RESET_SQL,
     **STAGE6B_RESET_SQL,
+    **STAGE7_RESET_SQL,
     "pickup_checks": (
         "ALTER TABLE pickup_checks DISABLE TRIGGER pickup_checks_append_only",
         "DELETE FROM pickup_checks WHERE tenant_id = :t",
@@ -45,6 +48,7 @@ RESET_SQL = {
 }
 #: Delete order for `--reset` and `--clear` (children first).
 TABLES_CHILD_FIRST = (
+    *STAGE7_TABLES_CHILD_FIRST,
     # PIA files are uploaded through the API (NEX-738), never seeded; they reference staff role profiles.
     "wellbeing_files",
     *STAGE6B_TABLES_CHILD_FIRST,
@@ -282,19 +286,21 @@ def seed(
 ) -> dict[str, int]:
     """Loads every demo tenant (one transaction each). Returns row counts per table.
 
-    With a key service (`vault`) the Stage 3 through 5 demo rows are written too, sealing personal columns (D85).
+    With a key service (`vault`) the Stage 3 through 7 demo rows are written too, sealing personal columns (D85).
     The shared test database is seeded without these rows so module tests start from empty tables for those stages.
     """
     fixtures = data if data is not None else load_fixtures()
     engine = create_engine(url)
     sealer = Sealer(vault) if vault is not None else None
     stage5_data = fixtures.get("stage5", {})
+    stage7_data = fixtures.get("stage7", {})
     stage_counts: dict[str, int] = {}
     try:
         with engine.begin() as conn:
             seed_shared(conn, fixtures)
             if sealer is not None:
                 stage_counts.update(seed_stage5_globals(conn, stage5_data))
+                stage_counts.update(seed_stage7_globals(conn, stage7_data))
         for tenant in fixtures["tenants"]:
             with engine.begin() as conn:
                 if reset:
@@ -310,7 +316,8 @@ def seed(
                     stage5 = seed_stage5(conn, stage5_data, tenant["id"], sealer)
                     stage6 = seed_stage6(conn, fixtures.get("stage6", {}), tenant["id"], sealer)
                     stage6b = seed_stage6b(conn, fixtures.get("stage6b", {}), tenant["id"], sealer)
-                    for table, count in (stage3 | stage4 | stage5 | stage6 | stage6b).items():
+                    stage7 = seed_stage7(conn, stage7_data, tenant["id"], sealer)
+                    for table, count in (stage3 | stage4 | stage5 | stage6 | stage6b | stage7).items():
                         stage_counts[table] = stage_counts.get(table, 0) + count
     finally:
         if sealer is not None:
