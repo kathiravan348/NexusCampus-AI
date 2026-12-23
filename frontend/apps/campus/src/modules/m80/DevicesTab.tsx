@@ -3,7 +3,9 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useIotDeviceIdentities, useIotDevices, useIotReadings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
-import { card, MoreRows, useFormats } from "./shared";
+import { AddDevice } from "./AddDevice";
+import { DeviceActions } from "./DeviceActions";
+import { card, KIND_KEY, MoreRows, useFormats } from "./shared";
 
 const STATUS = {
   pending: { key: "m80.deviceStatus.pending", tone: "info" },
@@ -11,13 +13,6 @@ const STATUS = {
   faulty: { key: "m80.deviceStatus.faulty", tone: "danger" },
   retired: { key: "m80.deviceStatus.retired", tone: "neutral" },
 } as const satisfies Readonly<Record<IotDevice["status"], object>>;
-
-const KIND_KEY = {
-  access_reader: "m80.kind.accessReader",
-  environment_sensor: "m80.kind.environmentSensor",
-  occupancy_counter: "m80.kind.occupancyCounter",
-  energy_meter: "m80.kind.energyMeter",
-} as const satisfies Readonly<Record<IotDevice["kind"], MessageKey>>;
 
 const METRIC_KEY = {
   temperature_c: "m80.metric.temperature",
@@ -41,6 +36,7 @@ export function DevicesTab(rights: Rights) {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m80.tab.devices")}</h2>
+      {rights.showCertificates && <AddDevice />}
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -87,6 +83,7 @@ function DeviceCard({
         <Readings deviceId={device.id} />
       )}
       {showCertificates && device.status !== "pending" && <Certificate deviceId={device.id} />}
+      {showCertificates && <DeviceActions device={device} />}
     </li>
   );
 }

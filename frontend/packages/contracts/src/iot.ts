@@ -203,3 +203,37 @@ export const IotEnergySuggestionSchema = z
     { message: "decidedAt must be at or after createdAt", path: ["decidedAt"] },
   );
 export type IotEnergySuggestion = z.infer<typeof IotEnergySuggestionSchema>;
+
+/** A new device. The server gives its provider and state; a reader works through a campus server (D277). */
+export const IotDeviceInputSchema = z
+  .strictObject({
+    name: NameSchema.max(100),
+    kind: IotDeviceKindSchema,
+    externalId: trimmed(120),
+    edgeNodeId: IdSchema.nullable(),
+    utility: IotEnergyMeterSchema.shape.utility.nullable(),
+  })
+  .refine((device) => (device.kind === "access_reader") === (device.edgeNodeId !== null), {
+    message: "Exactly a door reader names a campus server",
+    path: ["edgeNodeId"],
+  })
+  .refine((device) => (device.kind === "energy_meter") === (device.utility !== null), {
+    message: "Exactly a meter says what it measures",
+    path: ["utility"],
+  });
+export type IotDeviceInput = z.infer<typeof IotDeviceInputSchema>;
+
+export const IotDeviceNameInputSchema = z.strictObject({ name: NameSchema.max(100) });
+export type IotDeviceNameInput = z.infer<typeof IotDeviceNameInputSchema>;
+
+/** A campus server that a door reader can work through. */
+export const IotEdgeNodeOptionSchema = z.strictObject({ id: IdSchema, name: NameSchema });
+export type IotEdgeNodeOption = z.infer<typeof IotEdgeNodeOptionSchema>;
+
+export const IotEnergyDecisionInputSchema = z.strictObject({
+  decision: z.enum(["accepted", "dismissed"]),
+});
+export type IotEnergyDecisionInput = z.infer<typeof IotEnergyDecisionInputSchema>;
+
+/** The unit that a meter counts in follows from what it measures. */
+export const iotUtilityUnit = (utility: IotEnergyMeter["utility"]) => utilityUnits[utility];

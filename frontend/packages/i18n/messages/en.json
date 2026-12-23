@@ -38271,6 +38271,94 @@
     "message": "Taken out of use {time}",
     "description": "When a device was taken out of use."
   },
+  "m80.device.add": {
+    "message": "Add a device",
+    "description": "Button and heading for adding a smart campus device."
+  },
+  "m80.device.addBody": {
+    "message": "It starts working only after you give it its first certificate.",
+    "description": "Explains adding a smart campus device."
+  },
+  "m80.device.added": {
+    "message": "Added. Give it a certificate to start it.",
+    "description": "Shown after a smart campus device was added."
+  },
+  "m80.device.name": {
+    "message": "Name",
+    "description": "Field for the name of a device."
+  },
+  "m80.device.nameHint": {
+    "message": "Name the place, never a person.",
+    "description": "Hint below the name of a device."
+  },
+  "m80.device.kind": {
+    "message": "Kind",
+    "description": "Field for the kind of device."
+  },
+  "m80.device.serial": {
+    "message": "Serial number",
+    "description": "Field for the serial number of a device."
+  },
+  "m80.device.server": {
+    "message": "Campus server",
+    "description": "Field for the campus server that a door reader works through."
+  },
+  "m80.device.chooseServer": {
+    "message": "Choose a server",
+    "description": "First option in the list of campus servers."
+  },
+  "m80.device.noServer": {
+    "message": "A door reader needs a campus server, and none is in use.",
+    "description": "Shown when no campus server can carry a door reader."
+  },
+  "m80.device.measures": {
+    "message": "What it measures",
+    "description": "Field for what a meter measures."
+  },
+  "m80.device.rename": {
+    "message": "Edit name",
+    "description": "Button that renames a device."
+  },
+  "m80.device.renameTitle": {
+    "message": "Edit the name of {name}",
+    "description": "Heading of the dialog that renames a device."
+  },
+  "m80.device.start": {
+    "message": "Start",
+    "description": "Button that gives a new device its first certificate."
+  },
+  "m80.device.startTitle": {
+    "message": "Start {name}?",
+    "description": "Question before a new device starts working."
+  },
+  "m80.device.startBody": {
+    "message": "It gets its first certificate, valid for a year, and may then connect.",
+    "description": "Explains starting a new device."
+  },
+  "m80.device.remove": {
+    "message": "Remove",
+    "description": "Button that removes a device that never started."
+  },
+  "m80.device.removeTitle": {
+    "message": "Remove {name}?",
+    "description": "Question before removing a device that never started."
+  },
+  "m80.device.removeBody": {
+    "message": "It never started, so nothing it measured is lost.",
+    "description": "Explains removing a device that never started."
+  },
+  "m80.device.retire": {
+    "message": "Retire",
+    "description": "Button that takes a device out of use for good."
+  },
+  "m80.device.retireTitle": {
+    "message": "Retire {name}?",
+    "description": "Question before taking a device out of use."
+  },
+  "m80.device.retireBody": {
+    "message": "Its certificate is withdrawn and it can no longer connect. What it recorded stays. This cannot be undone.",
+    "description": "Explains taking a device out of use."
+  },
   "m80.deviceStatus.pending": {
     "message": "Not installed yet",
     "description": "State of a device."
@@ -38346,6 +38434,30 @@
   "m80.certificate.revoked": {
     "message": "Certificate withdrawn {time}",
     "description": "When the certificate of a device was withdrawn."
+  },
+  "m80.certificate.renew": {
+    "message": "New certificate",
+    "description": "Button that gives a device a new certificate."
+  },
+  "m80.certificate.renewTitle": {
+    "message": "Give {name} a new certificate?",
+    "description": "Question before giving a device a new certificate."
+  },
+  "m80.certificate.renewBody": {
+    "message": "The earlier one stops working. The new one is valid for a year.",
+    "description": "Explains giving a device a new certificate."
+  },
+  "m80.certificate.withdraw": {
+    "message": "Withdraw certificate",
+    "description": "Button that withdraws a device's certificate."
+  },
+  "m80.certificate.withdrawTitle": {
+    "message": "Withdraw the certificate of {name}?",
+    "description": "Question before withdrawing a device's certificate."
+  },
+  "m80.certificate.withdrawBody": {
+    "message": "The device is cut off until you give it a new certificate. Do this if it was lost or stolen.",
+    "description": "Explains withdrawing a device's certificate."
   },
   "m80.access.intro": {
     "message": "This list does not say who passed, and you cannot look for a person in it.",
@@ -38467,6 +38579,10 @@
     "message": "Check the equipment",
     "description": "Kind of energy idea."
   },
+  "m80.action.saved": {
+    "message": "Saved.",
+    "description": "Shown after a smart campus change was saved."
+  },
   "m80.decision.pending": {
     "message": "Waiting for a decision",
     "description": "State of an energy idea."
@@ -38478,6 +38594,46 @@
   "m80.decision.dismissed": {
     "message": "Not taken up",
     "description": "State of an energy idea."
+  },
+  "m80.utility.electricity": {
+    "message": "Electricity",
+    "description": "A meter measures electricity."
+  },
+  "m80.utility.water": {
+    "message": "Water",
+    "description": "A meter measures water."
+  },
+  "m80.utility.gas": {
+    "message": "Gas",
+    "description": "A meter measures gas."
+  },
+  "m80.utility.solar": {
+    "message": "Solar power",
+    "description": "A meter measures solar power."
+  },
+  "m80.idea.accept": {
+    "message": "Accept",
+    "description": "Button that accepts an energy idea."
+  },
+  "m80.idea.acceptTitle": {
+    "message": "Accept this idea?",
+    "description": "Question before accepting an energy idea."
+  },
+  "m80.idea.acceptBody": {
+    "message": "Your name is kept with the decision. No device changes by itself: someone must still do the work.",
+    "description": "Explains accepting an energy idea."
+  },
+  "m80.idea.dismiss": {
+    "message": "Dismiss",
+    "description": "Button that dismisses an energy idea."
+  },
+  "m80.idea.dismissTitle": {
+    "message": "Dismiss this idea?",
+    "description": "Question before dismissing an energy idea."
+  },
+  "m80.idea.dismissBody": {
+    "message": "Your name is kept with the decision, which cannot be changed later.",
+    "description": "Explains dismissing an energy idea."
   },
   "m81.permission.sustainabilityRead": {
     "message": "View sustainability data",

@@ -66,7 +66,7 @@ describe("Smart campus (M80)", () => {
     expect(ideas.getByText(/^The timetable shows no hall booking/)).toBeVisible();
     expect(await ideas.findAllByText("Main electricity meter", {}, T)).toHaveLength(3);
     expect(screen.getByText(/AI suggests/)).toBeVisible();
-    expect(ideas.queryByRole("button")).not.toBeInTheDocument();
+    expect(ideas.getAllByRole("button")).toHaveLength(2);
   });
 
   it("asks a device reader for devices and readings only", async () => {

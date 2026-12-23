@@ -1067,7 +1067,18 @@ Open **Smart campus** to see the door readers, sensors and meters on your campus
 - **Door events** appears only for people who may see them. The list does not say who passed, and nobody can look for a person in it. A fingerprint or face is checked on the reader and never leaves it.
 - **Energy ideas** appears only for people who decide on them. The AI suggests, a person decides, and nothing changes by itself.
 
-Nothing can be changed here yet. This screen needs an internet connection and keeps nothing on your device.
+**With the right to manage devices**
+
+- **Add a device** needs a name, its kind and its serial number. A door reader also needs a campus server to work through. Name devices after places, never after people.
+- **Start** gives a new device its first certificate, valid for a year. **New certificate** replaces it before it runs out.
+- **Withdraw certificate** cuts a device off at once, for example when a reader was stolen. It can connect again after a new certificate.
+- **Retire** ends a device for good, and what it recorded stays. **Remove** is for a device that never started.
+
+**With the right to decide on energy ideas**
+
+- **Accept** or **Dismiss** an idea once. Your name is kept with the decision. Accepting changes no device; someone must still do the work.
+
+This screen needs an internet connection and keeps nothing on your device.
 
 ## Sustainability
 
