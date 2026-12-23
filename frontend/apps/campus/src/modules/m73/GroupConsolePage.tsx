@@ -11,7 +11,7 @@ import { FranchiseTab } from "./FranchiseTab";
 import { SettingsTab } from "./SettingsTab";
 
 /**
- * M73 Group & franchise console (NEX-673, NEX-763, NEX-773; D216 rules 1 and 2, D259). A tab exists only for someone with
+ * M73 Group & franchise console (NEX-673, NEX-763, NEX-773, NEX-774; D216 rules 1 and 2, D259). A tab exists only for someone with
  * its right, so franchise money is never requested without `m73.franchise.manage`. L0: the route guard handles offline.
  */
 export function GroupConsolePage() {

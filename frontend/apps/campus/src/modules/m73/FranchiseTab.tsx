@@ -7,6 +7,7 @@ import { formatDate, formatMoney, useText } from "@nexus/i18n";
 import { useFranchiseAgreements, useRoyaltyStatements } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { StatementActions } from "./StatementActions";
 import { BASIS_KEY, card, MoreRows, useFormatLocale, useGroupNames, usePercent } from "./shared";
 
 const STATEMENT = {
@@ -120,6 +121,7 @@ function AgreementCard({
                   })}
                 </p>
               )}
+              <StatementActions statement={row} agreement={agreement} statements={statements} />
             </li>
           ))}
         </ul>

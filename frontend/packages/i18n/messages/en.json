@@ -35343,6 +35343,46 @@
     "message": "Correction",
     "description": "A statement that corrects an earlier one."
   },
+  "m73.franchise.issue": {
+    "message": "Issue",
+    "description": "Button that sends a draft royalty statement."
+  },
+  "m73.franchise.issueTitle": {
+    "message": "Issue this statement?",
+    "description": "Question before issuing a royalty statement."
+  },
+  "m73.franchise.issueBody": {
+    "message": "The royalty is {amount}. An issued statement can no longer be changed.",
+    "description": "Explains issuing a royalty statement."
+  },
+  "m73.franchise.issued": {
+    "message": "The statement is issued.",
+    "description": "Shown after issuing a royalty statement."
+  },
+  "m73.franchise.correct": {
+    "message": "Correct",
+    "description": "Button that corrects an issued royalty statement."
+  },
+  "m73.franchise.correctTitle": {
+    "message": "Correct this statement",
+    "description": "Heading of the dialog that corrects a royalty statement."
+  },
+  "m73.franchise.correctBody": {
+    "message": "A new statement is issued at once. The old one stays and is marked as replaced.",
+    "description": "Explains correcting a royalty statement."
+  },
+  "m73.franchise.newBase": {
+    "message": "Fees in this period ({currency})",
+    "description": "Field for the corrected fee total."
+  },
+  "m73.franchise.amountHint": {
+    "message": "Enter an amount in figures, such as 1250.50.",
+    "description": "Shown when an amount cannot be read."
+  },
+  "m73.franchise.corrected": {
+    "message": "A new statement replaces this one.",
+    "description": "Shown after correcting a royalty statement."
+  },
   "m73.basis.percentOfFees": {
     "message": "{rate} of fees collected",
     "description": "Royalty basis."

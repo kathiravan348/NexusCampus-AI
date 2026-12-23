@@ -49,7 +49,7 @@
 | NEX-673 | Screens (M73): group & franchise console, read only (D248) — **SP** | C | done | Claude | 670 |
 | NEX-763 | Mock writes + screens (M73): shared catalogue, AI comparison decisions (D259) — **SP** | C | done | Claude | 673 |
 | NEX-773 | Mock writes + screens (M73): group settings and overrides (D260) — **SP** | C | done | Claude | 763 |
-| NEX-774 | Mock writes + screens (M73): royalty statements, append-only (D259) — **SP** | C | draft | — | 763 |
+| NEX-774 | Mock writes + screens (M73): royalty statements, append-only (D261) — **SP** | C | done | Claude | 763 |
 | NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
 | NEX-764 | Result rows contract, mock writes + screens (M74): build, run, export, schedule, share, draft decisions — split (D249) — **SP** | C | draft | — | 674 |
 | NEX-675 | Screens (M82): public trust page, in-app trust centre, residency report — **SP** | C | done | Claude | 756 |
