@@ -1,8 +1,14 @@
-import { NlReportDraftSchema, ReportResultSchema, ReportScheduleSchema } from "@nexus/contracts";
+import {
+  FileLinkSchema,
+  NlReportDraftSchema,
+  ReportResultSchema,
+  ReportRunSchema,
+  ReportScheduleSchema,
+} from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
-import { BI_NL_DRAFT, BI_REPORT, BI_SCHEDULE, TENANT, USER } from "../fixtures";
+import { BI_NL_DRAFT, BI_REPORT, BI_RUN, BI_SCHEDULE, TENANT, USER } from "../fixtures";
 import { server } from "../node";
 import { nextRunAt } from "./schedule-time";
 
@@ -121,6 +127,52 @@ describe("running a report", () => {
     without("m74.reports.run");
     expect((await run(BI_REPORT.rvFees)).status).toBe(403);
     expect(mockDb.reportRuns).toHaveLength(runs);
+  });
+});
+
+describe("report files", () => {
+  const make = (id: string, format: unknown = "csv") =>
+    post(`/report-definitions/${id}/exports`, { format });
+  const link = (id: string) =>
+    fetch(`http://localhost/api/v1/report-runs/${id}/file`, {
+      headers: { [MOCK_HEADER.tenant]: rv, [MOCK_HEADER.user]: USER.rvHelen },
+    });
+  const made = async () => ReportRunSchema.parse(await (await make(BI_REPORT.rvFees)).json());
+
+  it("makes a file and logs who made and who opened it", async () => {
+    expect((await make(BI_REPORT.rvFees, "screen")).status).toBe(422);
+    const run = await made();
+    expect(run).toMatchObject({ format: "csv", status: "succeeded", rowCount: 2 });
+    const events = mockDb.auditEvents.length;
+    const answer = await link(run.id);
+    const file = FileLinkSchema.parse(await answer.json());
+    expect(Date.parse(file.expiresAt) - Date.now()).toBeLessThanOrEqual(5 * 60 * 1000);
+    expect(mockDb.auditEvents).toHaveLength(events + 1);
+    expect(JSON.stringify(mockDb.auditEvents.at(-1))).not.toContain(file.url);
+  });
+
+  it("opens only one's own file, for seven days, with the rights of now", async () => {
+    // Made by another person.
+    expect((await link(BI_RUN.rvCsv)).status).toBe(404);
+    const run = await made();
+    const setFinished = (at: number) => {
+      const time = new Date(at).toISOString();
+      mockDb.reportRuns = mockDb.reportRuns.map((row) =>
+        row.id === run.id ? { ...row, createdAt: time, startedAt: time, finishedAt: time } : row,
+      );
+    };
+    const day = 86_400_000;
+    setFinished(Date.now() - 6.9 * day);
+    expect((await link(run.id)).status).toBe(200);
+    setFinished(Date.now() - 7 * day);
+    expect((await link(run.id)).status).toBe(404);
+    setFinished(Date.now());
+    without("m18.fees.read");
+    expect((await link(run.id)).status).toBe(404);
+    expect((await make(BI_REPORT.rvFees)).status).toBe(404);
+    without("m74.reports.export");
+    expect((await link(run.id)).status).toBe(403);
+    expect((await make(BI_REPORT.rvFees)).status).toBe(403);
   });
 });
 

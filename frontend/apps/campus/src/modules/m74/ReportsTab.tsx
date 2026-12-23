@@ -2,6 +2,7 @@ import { formatDate, useText } from "@nexus/i18n";
 import { useMe, useReportDatasets, useReportDefinitions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ExportReport } from "./ReportFiles";
 import { RunReport } from "./RunReport";
 import { card, MoreRows, ReportShape, useFormatLocale, usesPersonalData } from "./shared";
 
@@ -50,6 +51,10 @@ export function ReportsTab() {
                   })}
                 </p>
                 <RunReport id={report.id} name={report.name} />
+                <ExportReport
+                  id={report.id}
+                  personal={usesPersonalData(report, datasets.data.items)}
+                />
               </li>
             ))}
           </ul>

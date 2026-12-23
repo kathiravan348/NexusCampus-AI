@@ -1,26 +1,40 @@
 import {
+  FileLinkSchema,
+  hasReportFile,
   NlReportDraftSchema,
   ReportDefinitionSchema,
   ReportDraftDecisionInputSchema,
+  ReportExportInputSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
   ReportScheduleStatusInputSchema,
   REPORT_RESULT_ROWS,
 } from "@nexus/contracts";
-import { ApiFailure } from "../context";
+import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { biRows } from "../fixtures/bi-rows";
-import { newId } from "./write";
+import { found, get, ok } from "./route";
+import { appendAudit, newId } from "./write";
 import { scopeOf, visibleDatasets } from "./m74";
 import { onlineWrite, ownRow, replaceRow } from "./online-write";
 import { runReport } from "./report-engine";
 import { nextRunAt } from "./schedule-time";
 
-/** M74 writes (NEX-764, NEX-775; D262, D263): AI drafts, pausing schedules, running a report. What a viewer may not see is 404 here too. */
+/** M74 writes (NEX-764, NEX-775, NEX-776; D262–D264): AI drafts, schedules, runs and files. What a viewer may not see is 404 here too. */
 const DRAFTS = { module: "M74", permission: "m74.reports.manage" } as const;
 const SCHEDULES = { module: "M74", permission: "m74.schedules.manage" } as const;
 const RUN = { module: "M74", permission: "m74.reports.run" } as const;
+const EXPORT = { module: "M74", permission: "m74.reports.export" } as const;
+const STORAGE_ORIGIN = "https://storage.invalid";
+const LINK_TTL_MS = 5 * 60 * 1000;
+
+/** Runs a report the viewer may open now; anything else is 404, also a report of their own (D263). */
+function openAndRun(viewer: Viewer, id: string) {
+  const report = found(scopeOf(viewer).reports.find((row) => row.id === id));
+  const dataset = found(visibleDatasets(viewer).find((row) => row.code === report.datasetCode));
+  return { report, ...runReport(report, dataset, biRows(viewer.tenantId, dataset.code)) };
+}
 
 export const m74WriteHandlers = [
   onlineWrite("post", "/report-drafts/:id/decision", DRAFTS, (ctx) => {
@@ -81,10 +95,7 @@ export const m74WriteHandlers = [
     };
   }),
   onlineWrite("post", "/report-definitions/:id/runs", RUN, (ctx) => {
-    const report = scopeOf(ctx.viewer).reports.find((row) => row.id === ctx.id);
-    const dataset = visibleDatasets(ctx.viewer).find((row) => row.code === report?.datasetCode);
-    if (!report || !dataset) throw new ApiFailure("not_found");
-    const { columns, rows } = runReport(report, dataset, biRows(ctx.viewer.tenantId, dataset.code));
+    const { report, columns, rows } = openAndRun(ctx.viewer, ctx.id);
     const row = ReportRunSchema.parse({
       id: newId("report-run"),
       tenantId: ctx.viewer.tenantId,
@@ -113,5 +124,56 @@ export const m74WriteHandlers = [
         mockDb.reportRuns = [...mockDb.reportRuns, row];
       },
     };
+  }),
+  onlineWrite("post", "/report-definitions/:id/exports", EXPORT, (ctx) => {
+    const { report, rows } = openAndRun(ctx.viewer, ctx.id);
+    const { format } = ctx.input(ReportExportInputSchema);
+    // The server queues this; the mock is done at once and makes no real file.
+    const row = ReportRunSchema.parse({
+      id: newId("report-run"),
+      tenantId: ctx.viewer.tenantId,
+      reportId: report.id,
+      requestedByStaffProfileId: ctx.staffId,
+      status: "succeeded",
+      format,
+      rowCount: rows.length,
+      fileId: newId("fil"),
+      errorCode: null,
+      startedAt: ctx.now,
+      finishedAt: ctx.now,
+      createdAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "reportRun",
+      fields: ["reportId", "format", "rowCount"],
+      status: 201,
+      apply: () => {
+        mockDb.reportRuns = [...mockDb.reportRuns, row];
+      },
+    };
+  }),
+  get("/report-runs/:id/file", EXPORT, async ({ viewer, params }) => {
+    const { staffIds, reportIds } = scopeOf(viewer);
+    const run = found(
+      ofTenant(mockDb.reportRuns, viewer.tenantId).find(
+        (row) =>
+          row.id === params["id"] &&
+          staffIds.has(row.requestedByStaffProfileId) &&
+          reportIds.has(row.reportId) &&
+          hasReportFile(row, Date.now()),
+      ),
+    );
+    await appendAudit(viewer, {
+      module: EXPORT.module,
+      action: EXPORT.permission,
+      targetType: "reportFile",
+      targetId: run.id,
+      fields: ["opened"],
+    });
+    return ok(FileLinkSchema, {
+      url: `${STORAGE_ORIGIN}/files/${globalThis.crypto.randomUUID()}`,
+      expiresAt: new Date(Date.now() + LINK_TTL_MS).toISOString(),
+    });
   }),
 ];

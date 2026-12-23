@@ -2,11 +2,11 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import type { Parser } from "../client";
 import type { KeyScope } from "../keys";
 import { idempotencyHeaders } from "../mutation";
-import { useServices } from "../query";
+import { NO_PERSIST, useServices } from "../query";
 
 /**
  * A write that needs a connection (NEX-763): never queued, never repeated by itself, sent once with its own key.
- * After it, the lists in `refresh` are read again.
+ * After it, the lists in `refresh` are read again. The answer is never saved on the device and forgotten once unused.
  */
 export function useOnlineWrite<T, R>(
   method: "POST" | "PATCH" | "DELETE",
@@ -19,6 +19,8 @@ export function useOnlineWrite<T, R>(
   return useMutation({
     networkMode: "always",
     retry: false,
+    gcTime: 0,
+    meta: NO_PERSIST,
     mutationFn: async (vars: T) => {
       if (!scope) throw new Error("Sign in before writing");
       if (typeof navigator !== "undefined" && navigator.onLine === false) {
