@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useEdgeNodeHealth, useEdgeNodes } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AddNode, NodeActions } from "./NodeActions";
 import { card, MoreRows, useFormats, useModuleName } from "./shared";
 
 const NODE = {
@@ -36,6 +37,7 @@ export function NodesTab({ showHealth }: { readonly showHealth: boolean }) {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m79.tab.nodes")}</h2>
+      <AddNode />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -93,6 +95,7 @@ function NodeCard({ node, showHealth }: { readonly node: EdgeNode; readonly show
         </>
       )}
       {showHealth && node.status !== "enrolling" && <Health nodeId={node.id} />}
+      <NodeActions node={node} />
     </li>
   );
 }

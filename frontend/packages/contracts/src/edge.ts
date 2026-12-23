@@ -54,7 +54,7 @@ export const EdgeNodeSchema = z
   );
 export type EdgeNode = z.infer<typeof EdgeNodeSchema>;
 
-/** The full enrolment code and node keys never appear in any shape. Keys live in OpenBao. */
+/** Only the end of a code is kept; node keys never appear in any shape and live in OpenBao. */
 export const EdgeEnrolmentSchema = z
   .strictObject({
     id: IdSchema,
@@ -134,3 +134,33 @@ export const EdgeSyncConflictSchema = SyncConflictSchema.safeExtend({
   },
 );
 export type EdgeSyncConflict = z.infer<typeof EdgeSyncConflictSchema>;
+
+/** A server's name and place, when it is added or renamed (D276). */
+export const EdgeNodeInputSchema = z.strictObject({
+  name: NameSchema.max(100),
+  siteLabel: NameSchema.max(100),
+});
+export type EdgeNodeInput = z.infer<typeof EdgeNodeInputSchema>;
+
+/** One-time answer only: the joining code is never stored, listed or logged (D276). */
+export const EdgeCodeIssuedSchema = z.strictObject({
+  nodeId: IdSchema,
+  code: z.string().regex(/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/),
+  expiresAt: UtcDateTimeSchema,
+});
+export type EdgeCodeIssued = z.infer<typeof EdgeCodeIssuedSchema>;
+
+/** `loseWaiting` accepts that changes still waiting on the server are lost. */
+export const EdgeRetireInputSchema = z.strictObject({ loseWaiting: z.boolean() });
+export type EdgeRetireInput = z.infer<typeof EdgeRetireInputSchema>;
+
+export const EdgeEnrolmentDecisionSchema = z.discriminatedUnion("decision", [
+  z.strictObject({ decision: z.literal("approve") }),
+  z.strictObject({ decision: z.literal("reject"), reason: z.string().trim().min(1).max(300) }),
+]);
+export type EdgeEnrolmentDecision = z.infer<typeof EdgeEnrolmentDecisionSchema>;
+
+export const EdgeConflictResolveInputSchema = z.strictObject({
+  resolution: z.enum(["keep_server", "keep_client"]),
+});
+export type EdgeConflictResolveInput = z.infer<typeof EdgeConflictResolveInputSchema>;

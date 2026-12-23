@@ -56,11 +56,17 @@ describe("Edge node console (M79)", () => {
     expect(document.body).not.toHaveTextContent("unknownThing");
   });
 
-  it("shows joining requests with the end of the code only, and no action", async () => {
+  it("shows joining requests with the end of the code only; one that ran out cannot be decided", async () => {
+    const waits = mockDb.edgeEnrolments.find((row) => row.codeHint === "L8PD")!;
+    const now = Date.now();
+    Object.assign(waits, {
+      createdAt: new Date(now - 25 * 3_600_000).toISOString(),
+      expiresAt: new Date(now - 3_600_000).toISOString(),
+    });
     show(TENANT.littleSteps);
     await open("Joining requests");
     const requests = await list("Joining requests");
-    expect(requests.getByText("Waiting for approval")).toBeVisible();
+    expect(requests.queryByText("Waiting for approval")).not.toBeInTheDocument();
     expect(requests.getByText("Code ends in L8PD")).toBeVisible();
     expect(requests.getByText("The node was not in its agreed place.")).toBeVisible();
     expect(requests.queryByRole("button")).not.toBeInTheDocument();
