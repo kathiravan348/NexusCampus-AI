@@ -37699,6 +37699,14 @@
     "message": "Address",
     "description": "Field for a website's own address."
   },
+  "m78.site.visit": {
+    "message": "Open the website",
+    "description": "Link from the website builder to the public website, in a new tab."
+  },
+  "m78.site.visitLabel": {
+    "message": "Open {name} in a new tab",
+    "description": "Accessible name of the link to one public website."
+  },
   "m78.siteStatus.draft": {
     "message": "Not online yet",
     "description": "State of a website."
@@ -38018,6 +38026,26 @@
   "m78.edit.searchHide": {
     "message": "Hide this page from search engines",
     "description": "Checkbox that keeps a page out of search engines."
+  },
+  "m78.public.menu": {
+    "message": "Pages",
+    "description": "Name of the menu on a school's public website."
+  },
+  "m78.public.news": {
+    "message": "News",
+    "description": "Heading above the newest news pages on a public website's start page."
+  },
+  "m78.public.notFoundTitle": {
+    "message": "Page not found",
+    "description": "Title shown to a visitor when a page of a public website does not exist or is offline."
+  },
+  "m78.public.notFoundBody": {
+    "message": "This page does not exist, or it is not online right now.",
+    "description": "Text shown to a visitor below 'Page not found'."
+  },
+  "m78.public.tooMany": {
+    "message": "Too many enquiries were sent from here. Please try again later.",
+    "description": "Shown above the enquiry form of a public website when a visitor sent too many."
   },
   "m79.permission.edgeRead": {
     "message": "View Edge nodes",

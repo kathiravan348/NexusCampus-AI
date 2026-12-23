@@ -41,6 +41,10 @@ kubectl -n nexuscampus create secret generic nexuscampus-keycloak-secrets \
 
 If enabling Ingress (`ingress.enabled=true`), also create the TLS Secret named in `ingress.tlsSecretName`.
 
+**A school's own website name (M78):** point the name's DNS at your ingress, create a TLS Secret for it and add
+`{ host, tlsSecretName }` to `ingress.siteHosts`. These names lead only to the website port (8081), never to the app. The
+name works after `nexus-website names` has found its DNS record.
+
 ## 2. Install & upgrade
 
 ```bash

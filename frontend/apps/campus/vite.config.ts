@@ -85,6 +85,11 @@ export default defineConfig(({ mode }) => {
                 target: process.env["NEXUS_API_URL"] ?? "http://127.0.0.1:8000",
                 changeOrigin: false,
               },
+              // Websites of schools (NEX-697).
+              "/site": {
+                target: process.env["NEXUS_API_URL"] ?? "http://127.0.0.1:8000",
+                changeOrigin: false,
+              },
             },
           }
         : {}),

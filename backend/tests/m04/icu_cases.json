@@ -17960,6 +17960,10 @@
     "valid": true
   },
   {
+    "text": "Open the website",
+    "valid": true
+  },
+  {
     "text": "Open transcript",
     "valid": true
   },
@@ -17973,6 +17977,10 @@
   },
   {
     "text": "Open {name}",
+    "valid": true
+  },
+  {
+    "text": "Open {name} in a new tab",
     "valid": true
   },
   {
@@ -26144,6 +26152,10 @@
     "valid": true
   },
   {
+    "text": "This page does not exist, or it is not online right now.",
+    "valid": true
+  },
+  {
     "text": "This page works only online. Connect to the internet and try again.",
     "valid": true
   },
@@ -26533,6 +26545,10 @@
   },
   {
     "text": "Toilet",
+    "valid": true
+  },
+  {
+    "text": "Too many enquiries were sent from here. Please try again later.",
     "valid": true
   },
   {
@@ -31960,6 +31976,10 @@
     "valid": true
   },
   {
+    "text": "{name} नए टैब में खोलें",
+    "valid": true
+  },
+  {
     "text": "{name} ने {date} को मंज़ूरी दी",
     "valid": true
   },
@@ -32021,6 +32041,10 @@
   },
   {
     "text": "{name} ஐத் திற",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐப் புதிய தாவலில் திற",
     "valid": true
   },
   {
@@ -52068,6 +52092,10 @@
     "valid": true
   },
   {
+    "text": "यह पृष्ठ मौजूद नहीं है, या अभी ऑनलाइन नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह पैक इस शिक्षार्थी के लिए दर्ज नहीं हो सकता (बिक्री में नहीं, या दूसरा परीक्षण)।",
     "valid": true
   },
@@ -52457,6 +52485,10 @@
   },
   {
     "text": "यहाँ लिखें…",
+    "valid": true
+  },
+  {
+    "text": "यहाँ से बहुत अधिक पूछताछ भेजी गई हैं। कृपया बाद में फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -54541,6 +54573,10 @@
   },
   {
     "text": "वेबसाइट के नाम वाला सार्वजनिक https:// पता लिखें, कोई संख्या या आंतरिक नाम नहीं।",
+    "valid": true
+  },
+  {
+    "text": "वेबसाइट खोलें",
     "valid": true
   },
   {
@@ -61996,6 +62032,10 @@
     "valid": true
   },
   {
+    "text": "இங்கிருந்து அதிக விசாரணைகள் அனுப்பப்பட்டுள்ளன. பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இங்குள்ள பணியாளர்களுக்கு மட்டுமே அனுப்பப்படும். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடியது மட்டுமே கிடைக்கும்.",
     "valid": true
   },
@@ -63937,6 +63977,10 @@
   },
   {
     "text": "இந்தப் பக்கம் ஆன்லைனில் மட்டுமே இயங்கும். இணையத்துடன் இணைத்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பக்கம் இல்லை, அல்லது இப்போது இணையத்தில் இல்லை.",
     "valid": true
   },
   {
@@ -84065,6 +84109,10 @@
   },
   {
     "text": "வலுவானது",
+    "valid": true
+  },
+  {
+    "text": "வலைத்தளத்தைத் திற",
     "valid": true
   },
   {

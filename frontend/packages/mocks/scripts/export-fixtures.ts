@@ -31,6 +31,11 @@ export const KEYS_PATH = path.resolve(
   "../../../../backend/src/nexus/modules/m04/message_keys.json",
 );
 /** Column headings of report files (NEX-688). */
+/** Texts of the public websites (NEX-697). */
+export const SITE_TEXTS_PATH = path.resolve(
+  here,
+  "../../../../backend/src/nexus/modules/m78/site_texts.json",
+);
 export const LABELS_PATH = path.resolve(
   here,
   "../../../../backend/src/nexus/modules/m74/labels.json",
@@ -78,10 +83,12 @@ try {
     messageKeysJson: () => string;
     icuCasesJson: () => string;
     reportLabelsJson: () => string;
+    siteTextsJson: () => string;
   };
   writeFileSync(KEYS_PATH, catalogue.messageKeysJson(), "utf8");
   writeFileSync(ICU_CASES_PATH, catalogue.icuCasesJson(), "utf8");
   writeFileSync(LABELS_PATH, catalogue.reportLabelsJson(), "utf8");
+  writeFileSync(SITE_TEXTS_PATH, catalogue.siteTextsJson(), "utf8");
   console.log(`wrote ${path.relative(process.cwd(), KEYS_PATH)} and the ICU cases`);
   const parity = (await server.ssrLoadModule("/src/fixtures/parity.ts")) as {
     paritySamplesJson: () => string;

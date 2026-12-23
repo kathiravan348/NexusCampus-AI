@@ -1010,7 +1010,9 @@ Open **Website** to see your institution's public website and its pages.
 - **Take down** removes a page from the website and archives it. The start page can be taken down only while the site is offline.
 - **Take offline** hides the whole site, and **Put online** shows it again. A site needs a published start page in its main language.
 
-**With the right to manage the website**, **Change address** sets the site's own name, such as `www.example.org`. It works after Nexus has checked that the name is yours.
+**With the right to manage the website**, **Change address** sets the site's own name, such as `www.example.org`. It works after Nexus has checked that the name is yours: ask your provider to add the DNS record that Nexus gives you.
+
+**Open the website** shows the site as visitors see it, in the languages it has. Visitors need no account. Families send an enquiry with the form on an admissions page; it appears in **Admissions** like every other enquiry. Pictures are not shown to visitors yet.
 
 **To write a page**
 

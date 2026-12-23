@@ -1,6 +1,6 @@
 import type { Website } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useWebsitePages, useWebsites } from "@nexus/services";
+import { DATA_MODE, useWebsitePages, useWebsites } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { Blocks, SearchText } from "./Blocks";
@@ -79,6 +79,17 @@ function SiteCard({
         <p className="text-body-sm text-text-secondary">
           {t("m78.site.publishedAt", { time: time(site.publishedAt) })}
         </p>
+      )}
+      {DATA_MODE !== "mock" && site.status === "published" && (
+        <a
+          className="inline-flex min-h-11 items-center text-brand-primary-text underline"
+          href={`/site/${encodeURIComponent(site.id)}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("m78.site.visitLabel", { name: site.name })}
+        >
+          {t("m78.site.visit")}
+        </a>
       )}
       <SiteActions site={site} pages={pages} />
       <h4 className="font-semibold">{t("m78.site.pages")}</h4>

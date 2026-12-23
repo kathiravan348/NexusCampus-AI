@@ -105,6 +105,20 @@ export function reportLabelsJson(): string {
   return `${JSON.stringify(labels, null, 2)}\n`;
 }
 
+/** Texts of the public websites (`backend/src/nexus/modules/m78/site_texts.json`, NEX-697), per language. */
+export function siteTextsJson(): string {
+  const wanted =
+    /^(common\.skipToContent|m04\.localeSwitch\.label|m78\.public\..+|m12\.public\..+|m12\.add\.(learner|contact|phone|email|program|campus|contactRequired|invalid(Name|Phone|Email)))$/;
+  const keys = MESSAGE_KEYS.filter((key) => wanted.test(key)).sort();
+  const texts = Object.fromEntries(
+    Object.entries({ en: SOURCE_MESSAGES, ...LOCALE_CATALOGS }).map(([language, messages]) => [
+      language,
+      Object.fromEntries(keys.map((key) => [key, messages[key]])),
+    ]),
+  );
+  return `${JSON.stringify(texts, null, 2)}\n`;
+}
+
 /** formatjs verdicts for the backend ICU parity test (`backend/tests/m04/icu_cases.json`, NEX-054). */
 export function icuCasesJson(): string {
   const cases = [...ICU_EDGE_CASES, ...allCatalogueMessages()].map((text) => ({

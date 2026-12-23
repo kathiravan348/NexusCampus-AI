@@ -20,6 +20,11 @@ spec:
         {{- if and .Values.keycloak.enabled .Values.ingress.keycloakHost }}
         - {{ .Values.ingress.keycloakHost | quote }}
         {{- end }}
+    {{- range .Values.ingress.siteHosts }}
+    - secretName: {{ .tlsSecretName | quote }}
+      hosts:
+        - {{ .host | quote }}
+    {{- end }}
   rules:
     - host: {{ .Values.ingress.appHost | quote }}
       http:
@@ -42,5 +47,17 @@ spec:
                 name: {{ include "nexuscampus.fullname" . }}-keycloak
                 port:
                   number: 8080
+    {{- end }}
+    {{- range .Values.ingress.siteHosts }}
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "nexuscampus.fullname" $ }}-web
+                port:
+                  number: 8081
     {{- end }}
 {{- end }}

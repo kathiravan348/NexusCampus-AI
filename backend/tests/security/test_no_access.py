@@ -130,6 +130,7 @@ def test_V1_provider_without_a_grant_reaches_nothing(client: TestClient) -> None
     # An API client signs in here (D291); the description names paths and shapes only.
     open_paths |= {"/api/v1/oauth/token", "/api/v1/openapi.json"}
     # An LTI tool signs in with its own key (D293); its other routes refuse every token that is not theirs.
+    open_paths |= {"/site/{site_id}/{path:path}", "/own-site/{path:path}"}  # websites for visitors (D297)
     open_paths |= {"/api/v1/lti/tenants/{tenant_id}/jwks", "/api/v1/lti/token"}
     checked = 0
     for route in routes:
@@ -339,6 +340,8 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
         r"|/api/v1/oauth/token|/api/v1/openapi\.json"
         # The closed frame of an extension (D295): a signed token in the address.
         r"|/api/v1/extension-frames/\{token\}/(app/\{path:path\})?"
+        # Websites of schools for visitors (D297): published pages, found through an id-only function.
+        r"|/(site/\{site_id\}|own-site)/\{path:path\}"
         # LTI tools (D293): public keys, their sign-in, and calls that check the tool's own token.
         r"|/api/v1/lti/(token|tenants/\{tenant_id\}/jwks|contexts/\{offering_id\}/.*))$"
     )
