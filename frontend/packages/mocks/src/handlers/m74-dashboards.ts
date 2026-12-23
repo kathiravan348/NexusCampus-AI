@@ -1,4 +1,5 @@
 import {
+  DashboardEmbedInputSchema,
   DashboardInputSchema,
   DashboardSchema,
   type Dashboard,
@@ -12,7 +13,7 @@ import { sharingInputFor } from "./m74-sharing";
 import { onlineWrite, ownRow, replaceRow } from "./online-write";
 import { newId } from "./write";
 
-/** M74 dashboards (NEX-779, D267). Only the owner writes; an answer never names a report the viewer may not open. */
+/** M74 dashboards (NEX-779, NEX-780; D267, D268). Only the owner writes; an answer never names a report the viewer may not open. */
 const DASHBOARDS = { module: "M74", permission: "m74.dashboards.manage" } as const;
 const HEIGHT = 4;
 
@@ -131,6 +132,24 @@ export const m74DashboardHandlers = [
       body: seenBy(ctx.viewer, row),
       targetType: "dashboard",
       fields: ["visibility", "sharedRoleIds", "updatedAt"],
+      apply: () => {
+        mockDb.dashboards = replaceRow(mockDb.dashboards, row);
+      },
+    };
+  }),
+  onlineWrite("post", "/report-dashboards/:id/embed", DASHBOARDS, (ctx) => {
+    const old = ownDashboard(ctx.viewer, ctx.id);
+    const { allowedOrigins } = ctx.input(DashboardEmbedInputSchema);
+    const row = DashboardSchema.parse({
+      ...old,
+      embed: { enabled: allowedOrigins.length > 0, allowedOrigins },
+      updatedAt: ctx.now,
+    });
+    return {
+      row,
+      body: seenBy(ctx.viewer, row),
+      targetType: "dashboard",
+      fields: ["embed", "updatedAt"],
       apply: () => {
         mockDb.dashboards = replaceRow(mockDb.dashboards, row);
       },

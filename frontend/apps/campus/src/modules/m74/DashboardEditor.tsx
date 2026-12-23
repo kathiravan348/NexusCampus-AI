@@ -16,6 +16,7 @@ import {
 import { Button, Checkbox, Input, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { ActionResult, ConfirmButton, useOnlineAction } from "../../app/OnlineAction";
+import { EmbedSettings } from "./EmbedSettings";
 import { ShareButton } from "./ShareReport";
 
 type Tile = DashboardInput["tiles"][number];
@@ -116,6 +117,7 @@ export function OwnDashboardActions({ row }: { readonly row: Dashboard }) {
         privateKey="m74.board.private"
         onShare={(sharedRoleIds) => share.mutateAsync({ id: row.id, input: { sharedRoleIds } })}
       />
+      <EmbedSettings row={row} />
     </div>
   );
 }

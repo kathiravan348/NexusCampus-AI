@@ -113,6 +113,28 @@ describe("M74 dashboards", () => {
     expect((await send("PATCH", path, full)).status).toBe(422);
   });
 
+  it("lets the owner choose the websites, by full HTTPS address only", async () => {
+    const embed = (allowedOrigins: unknown) => send("POST", `${path}/embed`, { allowedOrigins });
+    expect((await embed([])).status).toBe(404);
+    own();
+    const good = "https://www.example.org";
+    for (const origins of [
+      ["http://www.example.org"],
+      ["https://*.example.org"],
+      ["https://www.example.org/page"],
+      ["*"],
+      [good, good],
+      Array.from({ length: 6 }, (_, index) => `https://s${index}.example.org`),
+      good,
+    ]) {
+      expect((await embed(origins)).status, JSON.stringify(origins)).toBe(422);
+    }
+    expect((await embed([good])).status).toBe(200);
+    expect(stored().embed).toEqual({ enabled: true, allowedOrigins: [good] });
+    expect((await embed([])).status).toBe(200);
+    expect(stored().embed).toEqual({ enabled: false, allowedOrigins: [] });
+  });
+
   it("needs the dashboard right", async () => {
     for (const role of mockDb.roles) {
       role.permissions = role.permissions.filter((code) => code !== "m74.dashboards.manage");
