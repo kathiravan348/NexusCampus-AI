@@ -85,7 +85,7 @@ function findBytes(haystack: Uint8Array, needle: Uint8Array, from: number): numb
 }
 
 /** Parses RFC 7578 multipart/form-data bytes directly (avoids jsdom/undici `request.formData()` mismatch). */
-async function parseMultipart(
+export async function parseMultipart(
   request: Request,
 ): Promise<{ fields: Map<string, string>; file: StoredObject | null } | null> {
   const match = /boundary=(?:"([^"]+)"|([^\s;]+))/i.exec(request.headers.get("content-type") ?? "");

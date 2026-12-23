@@ -1,2 +1,30 @@
 @import "@nexus/ui-core/styles.css";
 @source "./";
+
+/* A window that shows a [data-print-area], such as a visitor's badge, prints that part and nothing else. */
+@media print {
+  body:has([data-print-area]) > :not(:has([data-print-area])) {
+    display: none;
+  }
+
+  body:has([data-print-area]) * {
+    visibility: hidden;
+  }
+
+  body:has([data-print-area]) [role="dialog"] {
+    position: static;
+    translate: none;
+    transform: none;
+  }
+
+  body [data-print-area][data-print-area],
+  body [data-print-area][data-print-area] * {
+    visibility: visible;
+  }
+
+  body [data-print-area][data-print-area] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+}

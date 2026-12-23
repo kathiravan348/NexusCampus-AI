@@ -24,18 +24,18 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found } from "./route";
 
-const MANAGE = "m60.visitor.manage";
+export const MANAGE = "m60.visitor.manage";
 const RECORD = "m60.gate.record";
 const FIVE_MINUTES_MS = 5 * 60_000;
 
-interface WriteContext {
+export interface WriteContext {
   readonly tenantId: string;
   readonly staffProfileId: string;
   readonly now: Date;
   readonly raw: unknown;
 }
 
-interface WriteResult {
+export interface WriteResult {
   readonly status: 200 | 201;
   readonly body: JsonBodyType;
 }
@@ -44,14 +44,14 @@ interface WriteResult {
 const replayCache = new WeakMap<object, Map<string, WriteResult>>();
 
 const respond = ({ status, body }: WriteResult) => HttpResponse.json(body, { status });
-const invalid = (paths: string[]) =>
+export const invalid = (paths: string[]) =>
   apiError(
     422,
     "invalid_request",
     paths.map((path) => ({ path, message: "Invalid field" })),
   );
 
-function input<T>(schema: ZodType<T>, raw: unknown): T {
+export function input<T>(schema: ZodType<T>, raw: unknown): T {
   const result = schema.safeParse(raw);
   if (!result.success) {
     throw invalid(result.error.issues.map(({ path }) => path.join(".") || "body"));
@@ -61,14 +61,18 @@ function input<T>(schema: ZodType<T>, raw: unknown): T {
 
 type TenantRow = { readonly id: string; readonly tenantId: string };
 
-function own<T extends TenantRow>(rows: readonly T[], ctx: WriteContext, id: unknown) {
+export function own<T extends TenantRow>(
+  rows: readonly T[],
+  ctx: Pick<WriteContext, "tenantId">,
+  id: unknown,
+) {
   return rows.find((row) => row.tenantId === ctx.tenantId && row.id === id);
 }
 
-function post(
+export function post(
   path: string,
   permission: typeof MANAGE | typeof RECORD,
-  action: (ctx: WriteContext, id: unknown) => WriteResult,
+  action: (ctx: WriteContext, id: unknown, childId: unknown) => WriteResult | Promise<WriteResult>,
 ) {
   return http.post(`*${API_BASE}${path}`, async ({ request, params }) => {
     const early = await applyScenario(readScenario(request));
@@ -94,7 +98,7 @@ function post(
       if (!staff) throw new ApiFailure("forbidden");
 
       const ctx = { tenantId, staffProfileId: staff.id, now, raw };
-      if (permission === RECORD) return respond(action(ctx, params["id"]));
+      if (permission === RECORD) return respond(await action(ctx, params["id"], params["fileId"]));
 
       const key = request.headers.get("Idempotency-Key")?.trim();
       if (!key) {
@@ -108,7 +112,7 @@ function post(
       const scope = JSON.stringify([tenantId, userId, new URL(request.url).pathname, key]);
       const cached = replays.get(scope);
       if (cached) return respond(cached);
-      const result = action(ctx, params["id"]);
+      const result = await action(ctx, params["id"], params["fileId"]);
       replays.set(scope, result);
       return respond(result);
     } catch (error) {

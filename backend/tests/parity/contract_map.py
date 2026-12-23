@@ -293,6 +293,7 @@ from nexus.modules.m59.schemas import (
 from nexus.modules.m60.schemas import (
     GateLogEntryOut,
     GateRestrictionOut,
+    VisitorBadgeOut,
     VisitorPassOut,
 )
 from nexus.modules.m61.schemas import (
@@ -759,6 +760,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "PolicyAcknowledgement": PolicyAcknowledgementOut,
     # Stage 6 part 1 (NEX-646).
     "VisitorPass": VisitorPassOut,
+    "VisitorPhotoUpload": UploadOut,
+    "VisitorBadge": VisitorBadgeOut,
     "GateLogEntry": GateLogEntryOut,
     "GateRestriction": GateRestrictionOut,
     "EmergencyEvent": EmergencyEventOut,

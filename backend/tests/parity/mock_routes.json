@@ -1931,6 +1931,16 @@
   },
   {
     "module": "M60",
+    "method": "GET",
+    "path": "/visitor-passes/{id}/badge"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
+    "path": "/visitor-passes/{id}/photo"
+  },
+  {
+    "module": "M60",
     "method": "POST",
     "path": "/gate-log"
   },
@@ -1968,6 +1978,21 @@
     "module": "M60",
     "method": "POST",
     "path": "/visitor-passes/{id}/deny"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/photo/remove"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/photos/{fileId}/complete"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/visitor-passes/{id}/photos/uploads"
   },
   {
     "module": "M61",

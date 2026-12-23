@@ -17,6 +17,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { PassActions } from "./PassActions";
+import { PassBadge } from "./PassBadge";
+import { PassPhoto } from "./PassPhoto";
 import { PassCreateDialog } from "./PassCreateDialog";
 
 export const card = "min-w-0 space-y-1 break-words rounded-lg border border-border-default p-3";
@@ -240,6 +242,10 @@ function PassCard({
         <p className="text-body-sm">{t("m60.pass.deniedReason", { reason: pass.deniedReason })}</p>
       )}
       <PassActions pass={pass} onNotice={onNotice} />
+      <div className="flex flex-wrap items-center gap-2">
+        <PassPhoto pass={pass} onNotice={onNotice} />
+        <PassBadge pass={pass} />
+      </div>
     </li>
   );
 }

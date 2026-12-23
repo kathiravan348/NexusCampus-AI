@@ -788,6 +788,10 @@
     "valid": true
   },
   {
+    "text": "A photo is optional. Ask the visitor before you take one.",
+    "valid": true
+  },
+  {
     "text": "A public address that starts with https://. Later only the name of the website is shown.",
     "valid": true
   },
@@ -5092,6 +5096,10 @@
     "valid": true
   },
   {
+    "text": "Check the badge, then print it.",
+    "valid": true
+  },
+  {
     "text": "Check the copy, borrower and due date.",
     "valid": true
   },
@@ -5289,6 +5297,10 @@
   },
   {
     "text": "Choose a .csv or .xlsx file. The file is not read or uploaded in this prototype.",
+    "valid": true
+  },
+  {
+    "text": "Choose a JPEG or PNG photo.",
     "valid": true
   },
   {
@@ -12832,6 +12844,26 @@
     "valid": true
   },
   {
+    "text": "JPEG or PNG, up to 5 MB. A new photo replaces the old one.",
+    "valid": true
+  },
+  {
+    "text": "JPEG या PNG फ़ोटो चुनें।",
+    "valid": true
+  },
+  {
+    "text": "JPEG या PNG, अधिकतम 5 MB। नया फ़ोटो पुराने की जगह लेता है।",
+    "valid": true
+  },
+  {
+    "text": "JPEG அல்லது PNG புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "JPEG அல்லது PNG, 5 MB வரை. புதிய புகைப்படம் பழையதற்குப் பதிலாக வரும்.",
+    "valid": true
+  },
+  {
     "text": "JSON निर्यात करें",
     "valid": true
   },
@@ -13685,6 +13717,14 @@
   },
   {
     "text": "Load & rules",
+    "valid": true
+  },
+  {
+    "text": "Loading the badge…",
+    "valid": true
+  },
+  {
+    "text": "Loading the photo…",
     "valid": true
   },
   {
@@ -18956,7 +18996,19 @@
     "valid": true
   },
   {
+    "text": "Photo of {name}",
+    "valid": true
+  },
+  {
     "text": "Photo or video",
+    "valid": true
+  },
+  {
+    "text": "Photo removed",
+    "valid": true
+  },
+  {
+    "text": "Photo saved",
     "valid": true
   },
   {
@@ -19413,6 +19465,10 @@
   },
   {
     "text": "Principal investigator",
+    "valid": true
+  },
+  {
+    "text": "Print badge",
     "valid": true
   },
   {
@@ -20933,6 +20989,10 @@
   },
   {
     "text": "Remove period {name}",
+    "valid": true
+  },
+  {
+    "text": "Remove photo",
     "valid": true
   },
   {
@@ -24844,6 +24904,14 @@
     "valid": true
   },
   {
+    "text": "Take or choose a new photo",
+    "valid": true
+  },
+  {
+    "text": "Take or choose a photo",
+    "valid": true
+  },
+  {
     "text": "Take roll call",
     "valid": true
   },
@@ -25476,6 +25544,14 @@
     "valid": true
   },
   {
+    "text": "The photo could not be opened. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The photo must be 5 MB or smaller.",
+    "valid": true
+  },
+  {
     "text": "The post you replied to is no longer available.",
     "valid": true
   },
@@ -25997,6 +26073,10 @@
   },
   {
     "text": "This photo could not be prepared.",
+    "valid": true
+  },
+  {
+    "text": "This photo could not be used. Choose another one.",
     "valid": true
   },
   {
@@ -27240,6 +27320,10 @@
     "valid": true
   },
   {
+    "text": "Valid until {time}",
+    "valid": true
+  },
+  {
     "text": "Valid until: {date}",
     "valid": true
   },
@@ -27904,7 +27988,15 @@
     "valid": true
   },
   {
+    "text": "Visiting {name}",
+    "valid": true
+  },
+  {
     "text": "Visitor",
+    "valid": true
+  },
+  {
+    "text": "Visitor badge",
     "valid": true
   },
   {
@@ -27929,6 +28021,10 @@
   },
   {
     "text": "Visitor passes, who came and went at the gate, and who the gate must stop.",
+    "valid": true
+  },
+  {
+    "text": "Visitor photo",
     "valid": true
   },
   {
@@ -31636,6 +31732,10 @@
     "valid": true
   },
   {
+    "text": "{name} का फ़ोटो",
+    "valid": true
+  },
+  {
     "text": "{name} की ओर से",
     "valid": true
   },
@@ -31760,7 +31860,15 @@
     "valid": true
   },
   {
+    "text": "{name} से मिलने आए हैं",
+    "valid": true
+  },
+  {
     "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} அவர்களின் புகைப்படம்",
     "valid": true
   },
   {
@@ -32452,6 +32560,10 @@
     "valid": true
   },
   {
+    "text": "{time} तक मान्य",
+    "valid": true
+  },
+  {
     "text": "{time} तक ले लें",
     "valid": true
   },
@@ -32529,6 +32641,10 @@
   },
   {
     "text": "{time} வரை",
+    "valid": true
+  },
+  {
+    "text": "{time} வரை செல்லும்",
     "valid": true
   },
   {
@@ -35120,6 +35236,10 @@
     "valid": true
   },
   {
+    "text": "आगंतुक का फ़ोटो",
+    "valid": true
+  },
+  {
     "text": "आगंतुक के आने से पहले अपेक्षित मुलाकात जोड़ें।",
     "valid": true
   },
@@ -35173,6 +35293,10 @@
   },
   {
     "text": "आगंतुक प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक बैज",
     "valid": true
   },
   {
@@ -44792,6 +44916,10 @@
     "valid": true
   },
   {
+    "text": "नया फ़ोटो लें या चुनें",
+    "valid": true
+  },
+  {
     "text": "नया मान",
     "valid": true
   },
@@ -48780,11 +48908,23 @@
     "valid": true
   },
   {
+    "text": "फ़ोटो 5 MB या उससे छोटा होना चाहिए।",
+    "valid": true
+  },
+  {
     "text": "फ़ोटो और मीडिया",
     "valid": true
   },
   {
     "text": "फ़ोटो और मीडिया के लिए अभिभावक की सहमति",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो ज़रूरी नहीं है। फ़ोटो लेने से पहले आगंतुक से पूछें।",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो नहीं खुल सका। फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -48796,7 +48936,27 @@
     "valid": true
   },
   {
+    "text": "फ़ोटो लें या चुनें",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो लोड हो रहा है…",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो सहेजा गया",
+    "valid": true
+  },
+  {
     "text": "फ़ोटो से AI द्वारा सूचीबद्ध और पुस्तकालय कर्मचारियों द्वारा जाँचा गया।",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "फ़ोटो हटाया गया",
     "valid": true
   },
   {
@@ -49481,6 +49641,18 @@
   },
   {
     "text": "बैज {badge}",
+    "valid": true
+  },
+  {
+    "text": "बैज जाँचें, फिर प्रिंट करें।",
+    "valid": true
+  },
+  {
+    "text": "बैज प्रिंट करें",
+    "valid": true
+  },
+  {
+    "text": "बैज लोड हो रहा है…",
     "valid": true
   },
   {
@@ -51753,6 +51925,10 @@
   },
   {
     "text": "यह फ़ील्ड भरें",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ोटो इस्तेमाल नहीं हो सका। दूसरा चुनें।",
     "valid": true
   },
   {
@@ -63740,6 +63916,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் புகைப்படத்தைப் பயன்படுத்த முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் புலத்தில் சரியான மதிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -70505,6 +70685,10 @@
   },
   {
     "text": "சந்தாவைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "சந்திக்க வந்தவர்: {name}",
     "valid": true
   },
   {
@@ -79340,11 +79524,43 @@
     "valid": true
   },
   {
+    "text": "புகைப்படத்தை நீக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படத்தைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "புகைப்படம்",
     "valid": true
   },
   {
+    "text": "புகைப்படம் 5 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "புகைப்படம் அல்லது வீடியோ",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் எடுக்கவும் அல்லது தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் ஏற்றப்படுகிறது…",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் கட்டாயமில்லை. எடுப்பதற்கு முன் வருகையாளரிடம் கேளுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "புகைப்படம் நீக்கப்பட்டது",
     "valid": true
   },
   {
@@ -79481,6 +79697,10 @@
   },
   {
     "text": "புதிய பாடம்",
+    "valid": true
+  },
+  {
+    "text": "புதிய புகைப்படம் எடுக்கவும் அல்லது தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -79864,11 +80084,23 @@
     "valid": true
   },
   {
+    "text": "பேட்ஜை அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "பேட்ஜைச் சரிபார்த்து, பின்னர் அச்சிடவும்.",
+    "valid": true
+  },
+  {
     "text": "பேட்ஜ் எண்",
     "valid": true
   },
   {
     "text": "பேட்ஜ் எண் 20 எழுத்துகளுக்குள் இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "பேட்ஜ் ஏற்றப்படுகிறது…",
     "valid": true
   },
   {
@@ -83369,6 +83601,18 @@
   },
   {
     "text": "வருகைப் பதிவைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "வருகையாளர்",
+    "valid": true
+  },
+  {
+    "text": "வருகையாளர் புகைப்படம்",
+    "valid": true
+  },
+  {
+    "text": "வருகையாளர் பேட்ஜ்",
     "valid": true
   },
   {

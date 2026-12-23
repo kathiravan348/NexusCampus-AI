@@ -26831,6 +26831,98 @@
     "message": "Restriction ended",
     "description": "Status notice after ending a gate restriction (no personal data)"
   },
+  "m60.photo.open": {
+    "message": "Photo",
+    "description": "Button on a visitor pass that opens the photo window"
+  },
+  "m60.photo.title": {
+    "message": "Visitor photo",
+    "description": "Title of the window that shows, adds or removes a visitor's photo"
+  },
+  "m60.photo.description": {
+    "message": "A photo is optional. Ask the visitor before you take one.",
+    "description": "Help text in the visitor photo window"
+  },
+  "m60.photo.choose": {
+    "message": "Take or choose a photo",
+    "description": "Label of the file field that takes a photo on a phone or chooses one from the device"
+  },
+  "m60.photo.change": {
+    "message": "Take or choose a new photo",
+    "description": "Label of the file field when the pass already has a photo; the old one is deleted"
+  },
+  "m60.photo.hint": {
+    "message": "JPEG or PNG, up to 5 MB. A new photo replaces the old one.",
+    "description": "Hint under the photo field"
+  },
+  "m60.photo.alt": {
+    "message": "Photo of {name}",
+    "description": "Text alternative of a visitor's photo; {name} is the visitor's name"
+  },
+  "m60.photo.loading": {
+    "message": "Loading the photo…",
+    "description": "Status while a visitor's photo is loading"
+  },
+  "m60.photo.uploading": {
+    "message": "Uploading…",
+    "description": "Status while a visitor's photo is uploading"
+  },
+  "m60.photo.remove": {
+    "message": "Remove photo",
+    "description": "Button that deletes the visitor's photo"
+  },
+  "m60.photo.saved": {
+    "message": "Photo saved",
+    "description": "Notice after a visitor's photo was saved"
+  },
+  "m60.photo.removed": {
+    "message": "Photo removed",
+    "description": "Notice after a visitor's photo was deleted"
+  },
+  "m60.photo.cannotOpen": {
+    "message": "The photo could not be opened. Try again.",
+    "description": "Error when a visitor's photo cannot be shown"
+  },
+  "m60.photo.wrongType": {
+    "message": "Choose a JPEG or PNG photo.",
+    "description": "Error when the chosen file is not a JPEG or PNG picture"
+  },
+  "m60.photo.tooLarge": {
+    "message": "The photo must be 5 MB or smaller.",
+    "description": "Error when the chosen photo is too large"
+  },
+  "m60.photo.notRead": {
+    "message": "This photo could not be used. Choose another one.",
+    "description": "Error when the chosen photo is empty, damaged or did not pass the server's check"
+  },
+  "m60.badge.open": {
+    "message": "Print badge",
+    "description": "Button on a visitor's pass, and in the badge window, that prints the badge"
+  },
+  "m60.badge.title": {
+    "message": "Visitor badge",
+    "description": "Title of the window that shows the badge before printing"
+  },
+  "m60.badge.description": {
+    "message": "Check the badge, then print it.",
+    "description": "Help text in the badge window"
+  },
+  "m60.badge.visitor": {
+    "message": "Visitor",
+    "description": "Large word printed on a visitor's badge"
+  },
+  "m60.badge.host": {
+    "message": "Visiting {name}",
+    "description": "Line on a badge; {name} is the staff member the visitor came to see"
+  },
+  "m60.badge.validUntil": {
+    "message": "Valid until {time}",
+    "description": "Line on a badge; {time} is a date and time"
+  },
+  "m60.badge.loading": {
+    "message": "Loading the badge…",
+    "description": "Status while the badge is loading"
+  },
   "m61.nav.title": {
     "message": "Health centre",
     "description": "Navigation label for the M61 Health centre module"

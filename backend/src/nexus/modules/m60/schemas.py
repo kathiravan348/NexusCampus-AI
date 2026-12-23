@@ -40,6 +40,20 @@ class VisitorPassOut(Contract):
     updated_at: datetime
 
 
+class VisitorBadgeOut(Contract):
+    """What a gate needs to see (D280): never the phone number, the identity document or the purpose."""
+
+    pass_id: str
+    institution_name: str
+    campus_name: str
+    visitor_name: str
+    organisation: str | None
+    kind: VisitorKind
+    host_name: str | None
+    badge_number: str | None
+    valid_until: datetime
+
+
 class GateLogEntryOut(Contract):
     id: str
     tenant_id: str

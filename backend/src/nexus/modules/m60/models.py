@@ -102,6 +102,34 @@ class VisitorPass(Base):
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
 
 
+class VisitorPhoto(Base):
+    """One uploaded photo of a visitor (D126, D280). `visitor_passes.photo_file_id` names the current one."""
+
+    __tablename__ = "visitor_photos"
+    __table_args__ = (
+        _ref("pass_id", "visitor_passes"),
+        _ref("uploaded_by_staff_profile_id", "role_profiles"),
+        _CK("id ~ '^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}$'", name="file_id"),
+        _CK("size_bytes BETWEEN 1 AND 5242880", name="size"),
+        _CK("sha256 ~ '^[a-f0-9]{64}$'", name="sha256"),
+        _CK("content_type IN ('image/jpeg', 'image/png')", name="content_type"),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_visitor_photos_ref_tenant"),
+        sa.Index("ix_visitor_photos_tenant_pass_id", "tenant_id", "pass_id"),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(ID_LENGTH), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH), sa.ForeignKey("tenants.id"), index=True)
+    pass_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    content_type: Mapped[str] = mapped_column(sa.Text())
+    size_bytes: Mapped[int] = mapped_column(sa.Integer())
+    sha256: Mapped[str] = mapped_column(sa.Text())
+    object_key: Mapped[str] = mapped_column(sa.Text())
+    uploaded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
+    created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    removed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+
+
 class GateLogEntry(Base):
     __tablename__ = "gate_log_entries"
     __table_args__ = (
