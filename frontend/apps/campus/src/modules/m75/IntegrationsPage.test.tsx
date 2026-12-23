@@ -84,7 +84,9 @@ describe("Integrations hub (M75)", () => {
     expect(webhooks.getAllByRole("heading", { name: "hooks.riverside.example" })).toHaveLength(2);
     expect(webhooks.getByText("Gave up")).toBeVisible();
     expect(webhooks.getByText("The receiver answered with code 503.")).toBeVisible();
-    expect(webhooks.getByText("Retry limit reached")).toBeVisible();
+    expect(
+      webhooks.getByText(/^Switched off: many events in a row could not be sent/),
+    ).toBeVisible();
     expect(document.body.innerHTML).not.toMatch(/secret-path|key=abc|littlesteps/);
   });
 

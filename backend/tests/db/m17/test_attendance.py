@@ -219,6 +219,33 @@ def test_create_mark_and_replay(client: TestClient, kc: FakeKeycloak, attendance
     assert {"field": "note", "sensitive": True} in events[0].changes
 
 
+def test_a_complete_roll_is_told_once(client: TestClient, kc: FakeKeycloak, attendance: Engine) -> None:
+    """`m17.roll.marked` (D292): when the last learner without a mark gets one; a corrected mark says nothing new."""
+
+    def told() -> list[Any]:
+        query = "SELECT payload FROM domain_events_outbox WHERE event_type = 'm17.roll.marked' AND tenant_id = 'ten-ls'"
+        with attendance.connect() as conn:
+            return [row.payload for row in conn.execute(text(query))]
+
+    with attendance.begin() as conn:
+        conn.execute(text("DELETE FROM attendance_marks WHERE session_id = 'm17-s1'"))
+    sign_in(client, kc, **TEACHER)
+    url = API + "attendance-sessions/m17-s1/marks"
+    seen = []
+    try:
+        for learner in ("m17-a", "m17-a", "m17-b", "m17-b"):
+            made = client.post(url, json={**MARK, "learnerId": learner}, headers=csrf(client))
+            assert made.status_code == 201, made.text
+            seen.append(len(told()))
+        assert seen == [0, 0, 1, 1]
+        assert told() == [{"attendanceSessionId": "m17-s1", "classGroupId": "m17-cg"}]
+    finally:
+        with attendance.begin() as conn:
+            conn.execute(
+                text("DELETE FROM domain_events_outbox WHERE event_type = 'm17.roll.marked' AND tenant_id = 'ten-ls'")
+            )
+
+
 def test_mark_errors_and_guard_order(client: TestClient, kc: FakeKeycloak, attendance: Engine) -> None:
     sign_in(client, kc, **TEACHER)
     url = API + "attendance-sessions/m17-s1/marks"

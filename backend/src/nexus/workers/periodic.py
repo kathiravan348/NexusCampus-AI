@@ -12,6 +12,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from nexus.modules.m53.overdue import sweep_all
 from nexus.modules.m73.figures import compute_all
 from nexus.modules.m74.jobs import work_all
+from nexus.modules.m75.connectors import sync_all
+from nexus.modules.m75.deliveries import deliver_all
 from nexus.modules.m82.refresh import refresh
 from nexus.settings import Settings
 
@@ -22,6 +24,8 @@ JOBS: tuple[tuple[str, float, Job], ...] = (
     ("group figures", 3600, compute_all),
     ("report files", 5, work_all),
     ("trust centre", 60, refresh),
+    ("webhooks", 5, deliver_all),
+    ("service syncs", 30, sync_all),
 )
 
 

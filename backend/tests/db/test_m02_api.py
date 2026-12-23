@@ -9,6 +9,7 @@ from nexus.core.permissions import CATALOGUE
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
+from tests.db.m04.helpers import owner_sql
 from tests.fake_keycloak import FakeKeycloak
 
 ARJUN = {"email": "arjun.mehta@littlesteps.example.edu", "sub": "kc-arjun"}
@@ -52,6 +53,12 @@ def test_invite_creates_person_user_assignment_and_keycloak_account(
     assert user["status"] == "invited" and user["email"] == "meera.pillai@littlesteps.example.edu"
     assert ("ten-ls", "meera.pillai@littlesteps.example.edu") in kc_admin(client).invited
     assert audit_actions(test_db.owner_url, 1) == ["m02.user.invited"]
+    told = owner_sql(
+        test_db.owner_url,
+        "SELECT payload FROM domain_events_outbox WHERE event_type = 'm02.user.invited' AND correlation_id = :u",
+        {"u": user["id"]},
+    )
+    assert [row[0] for row in told] == [{"userId": user["id"]}]  # ids only
     assignments = client.get("/api/v1/role-assignments", params={"pageSize": 200}).json()["items"]
     assert any(a["userId"] == user["id"] and a["scope"]["kind"] == "campus" for a in assignments)
 

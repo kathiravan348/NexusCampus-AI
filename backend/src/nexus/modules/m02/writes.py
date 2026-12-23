@@ -12,6 +12,7 @@ from sqlalchemy import text
 
 from nexus.core.bodies import parse_body
 from nexus.core.errors import ApiError
+from nexus.core.events import emit_event
 from nexus.core.ids import new_id
 from nexus.core.permissions import CODES, Authorized, require
 from nexus.modules.m02.directory import assignment_out
@@ -101,6 +102,14 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
         },
     )
     await audit(auth, "m02.user.invited", "user", user_id, ["email", "roleId", "scope"])
+    await emit_event(
+        db,
+        auth.ctx.tenant,
+        event_type="m02.user.invited",
+        actor_id=auth.ctx.user_id,
+        correlation_id=user_id,
+        payload={"userId": user_id},
+    )
     await kc.invite(tenant_id=tenant, email=email, legal_name=data.legal_name.strip())
     user = await user_out(db, user_id)
     assert user is not None
