@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     api_public_url: str = "http://127.0.0.1:8000"
     #: The campus app; sign-in and sign-out return here.
     app_public_url: str = "http://127.0.0.1:3100"
+    #: How many proxies of this installation add the caller to `X-Forwarded-For` before the API; 0 ignores it.
+    trusted_proxies: int = Field(default=0, ge=0, le=5)
     session_idle_minutes: int = 30
     session_absolute_hours: int = 12
     # Keys and secrets (D46): HashiCorp Vault (or OpenBao) Transit engine.

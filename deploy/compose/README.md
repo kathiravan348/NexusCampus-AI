@@ -44,7 +44,10 @@ TLS there, and forward:
 - `https://login.example.org` → `127.0.0.1:8089` (Keycloak)
 
 Then set `NEXUS_PUBLIC_URL` and `NEXUS_KEYCLOAK_PUBLIC_URL` to those https addresses in `.env` and run the install
-script again. Pass `X-Forwarded-For` / `X-Forwarded-Proto` headers. File links use the app's public origin. Keep the
+script again. Pass `X-Forwarded-For` / `X-Forwarded-Proto` headers. Limits against abuse count
+per visitor address: the API trusts the last two entries of `X-Forwarded-For` (your proxy and the web container). With one more
+proxy in front, for example a load balancer, set `NEXUS_TRUSTED_PROXIES=3` in `.env`; a number that is too high lets a
+visitor choose an address. File links use the app's public origin. Keep the
 original `Host` header (including any port), path and query string on `/nexus-files/` requests so
 signatures remain valid. Allow bodies up to 2100 MiB on those requests and disable request buffering there. Exclude
 signed URLs from reverse-proxy logs.
