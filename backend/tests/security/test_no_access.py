@@ -337,6 +337,8 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
         r"|/api/v1/trust/(status|incidents|certifications(/\{row_id\}/report)?|sub-processors)"
         # Sign-in of an API client and the description of the public API (D291, NEX-691).
         r"|/api/v1/oauth/token|/api/v1/openapi\.json"
+        # The closed frame of an extension (D295): a signed token in the address.
+        r"|/api/v1/extension-frames/\{token\}/(app/\{path:path\})?"
         # LTI tools (D293): public keys, their sign-in, and calls that check the tool's own token.
         r"|/api/v1/lti/(token|tenants/\{tenant_id\}/jwks|contexts/\{offering_id\}/.*))$"
     )

@@ -180,3 +180,14 @@ export type ExtensionApprovalInput = z.infer<typeof ExtensionApprovalInputSchema
 
 export const ExtensionRejectionInputSchema = z.strictObject({ reason: trimmed(300) });
 export type ExtensionRejectionInput = z.infer<typeof ExtensionRejectionInputSchema>;
+
+/** An extension this institution may open: what everyone who may see the marketplace may know of an install (D295). */
+export const InstalledExtensionSchema = z.strictObject({ id: IdSchema, extensionId: IdSchema });
+export type InstalledExtension = z.infer<typeof InstalledExtensionSchema>;
+
+/** Where the closed frame of an installed extension is, until its address runs out. Only ever a path of our own API. */
+export const ExtensionFrameSchema = z.strictObject({
+  url: z.string().regex(/^\/api\/v1\/extension-frames\/[A-Za-z0-9._=-]+\/$/),
+  expiresAt: UtcDateTimeSchema,
+});
+export type ExtensionFrame = z.infer<typeof ExtensionFrameSchema>;

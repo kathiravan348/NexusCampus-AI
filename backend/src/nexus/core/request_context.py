@@ -56,9 +56,17 @@ def check_csrf(request: Request) -> None:
         raise ApiError(403, "forbidden", "The request could not be verified. Reload the page and try again.")
 
 
+#: Names the extension a page is asking for (M76, D295). It narrows the person's rights, never widens them.
+EXTENSION_HEADER = "X-Nexus-Extension"
+
+
 @asynccontextmanager
-async def session_context(request: Request) -> AsyncIterator[RequestContext]:
-    """The signed-in user's tenant transaction (cookie session); 401 when there is none."""
+async def session_context(request: Request, *, narrowed: bool = False) -> AsyncIterator[RequestContext]:
+    """The signed-in user's tenant transaction (cookie session); 401 when there is none.
+
+    `narrowed`: the caller applies `EXTENSION_HEADER`. Every other endpoint is closed to extensions."""
+    if EXTENSION_HEADER in request.headers and not narrowed:
+        raise ApiError(403, "forbidden", "This extension may not read this.")
     parts = parse_cookie(request.cookies.get(SESSION_COOKIE))
     if parts is None:
         raise ApiError(401, "unauthorized", "Please sign in.")

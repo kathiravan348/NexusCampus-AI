@@ -9302,6 +9302,10 @@ app,m76.action.installBody,"It starts working for your institution at once, with
 app,m76.action.remove,Remove,Button that removes an installed extension.,हटाएँ,அகற்று,to check
 app,m76.action.removeTitle,Remove {name}?,Question before removing an extension.,{name} को हटाएँ?,{name} நீட்டிப்பை அகற்றவா?,to check
 app,m76.action.removeBody,"It stops at once and loses every right. To use it again, it must be asked for and approved again.",Explains removing an extension.,यह तुरंत रुक जाएगा और इसकी सभी अनुमतियाँ हट जाएँगी। फिर इस्तेमाल के लिए दोबारा अनुरोध और मंज़ूरी चाहिए।,"அது உடனே நின்று எல்லா உரிமைகளையும் இழக்கும். மீண்டும் பயன்படுத்த, மறுபடியும் கேட்டு ஒப்புதல் பெற வேண்டும்.",to check
+app,m76.open.action,Open,Button that opens an installed extension inside the app.,खोलें,திற,to check
+app,m76.open.label,Open {name},Accessible name of the button that opens one installed extension.,{name} खोलें,{name} ஐத் திற,to check
+app,m76.open.failed,This extension can't be opened right now.,"Shown when an installed extension cannot be opened: not genuine, withdrawn, removed or no connection.",यह एक्सटेंशन अभी नहीं खोला जा सकता।,இந்த நீட்டிப்பை இப்போது திறக்க முடியவில்லை.,to check
+app,m76.open.note,Made by another publisher. It sees only what your institution allowed and what you may see yourself.,Note above an opened extension.,इसे किसी अन्य प्रकाशक ने बनाया है। यह केवल वही देखता है जिसकी आपके संस्थान ने अनुमति दी है और जो आप स्वयं देख सकते हैं।,இது வேறொரு வெளியீட்டாளரால் உருவாக்கப்பட்டது. உங்கள் நிறுவனம் அனுமதித்ததையும் நீங்களே பார்க்கக்கூடியதையும் மட்டுமே இது பார்க்கும்.,to check
 app,m77.permission.appsRead,View mobile apps,Permission description: View mobile apps.,मोबाइल ऐप देखें,மொபைல் செயலிகளைப் பார்க்க,to check
 app,m77.permission.appsManage,Manage mobile apps,Permission description: Manage mobile apps.,मोबाइल ऐप प्रबंधित करें,மொபைல் செயலிகளை நிர்வகிக்க,to check
 app,m77.permission.releasesSubmit,Submit app releases,Permission description: Submit app releases.,ऐप रिलीज़ सबमिट करें,செயலி வெளியீடுகளைச் சமர்ப்பிக்க,to check

@@ -1,10 +1,16 @@
 import type { ExtensionKind, ExtensionVersion, MarketplaceExtension } from "@nexus/contracts";
 import { isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useExtensionVersions, useMarketplaceExtensions } from "@nexus/services";
+import {
+  useExtensionVersions,
+  useInstalledExtensions,
+  useMarketplaceExtensions,
+  useMe,
+} from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AskButton } from "./AskButton";
+import { OpenExtension } from "./OpenExtension";
 import { card, MoreRows, useFormats } from "./shared";
 
 const KIND_KEY = {
@@ -26,6 +32,9 @@ export function CatalogueTab() {
   const t = useText();
   const extensions = useMarketplaceExtensions();
   const versions = useExtensionVersions();
+  const installed = useInstalledExtensions(
+    useMe().data?.permissions.includes("m76.marketplace.read") ?? false,
+  );
   const waiting = [extensions, versions].find((query) => !query.data);
   const rows = extensions.data?.items ?? [];
   return (
@@ -42,6 +51,7 @@ export function CatalogueTab() {
               <ExtensionCard
                 key={row.id}
                 extension={row}
+                installId={installed.data?.items.find((item) => item.extensionId === row.id)?.id}
                 versions={(versions.data?.items ?? [])
                   .filter((version) => version.extensionId === row.id)
                   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))}
@@ -57,9 +67,12 @@ export function CatalogueTab() {
 
 function ExtensionCard({
   extension,
+  installId,
   versions,
 }: {
   readonly extension: MarketplaceExtension;
+  /** The install a person may open; none when it is not installed here. */
+  readonly installId: string | undefined;
   /** Newest first. */
   readonly versions: readonly ExtensionVersion[];
 }) {
@@ -99,6 +112,7 @@ function ExtensionCard({
           <AskedPermissions version={version} />
         </>
       )}
+      {installId !== undefined && <OpenExtension installId={installId} name={extension.name} />}
       <AskButton extension={extension} versions={versions} />
     </li>
   );

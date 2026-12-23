@@ -37211,6 +37211,22 @@
     "message": "It stops at once and loses every right. To use it again, it must be asked for and approved again.",
     "description": "Explains removing an extension."
   },
+  "m76.open.action": {
+    "message": "Open",
+    "description": "Button that opens an installed extension inside the app."
+  },
+  "m76.open.label": {
+    "message": "Open {name}",
+    "description": "Accessible name of the button that opens one installed extension."
+  },
+  "m76.open.failed": {
+    "message": "This extension can't be opened right now.",
+    "description": "Shown when an installed extension cannot be opened: not genuine, withdrawn, removed or no connection."
+  },
+  "m76.open.note": {
+    "message": "Made by another publisher. It sees only what your institution allowed and what you may see yourself.",
+    "description": "Note above an opened extension."
+  },
   "m77.permission.appsRead": {
     "message": "View mobile apps",
     "description": "Permission description: View mobile apps."

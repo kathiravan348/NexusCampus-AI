@@ -24,8 +24,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from nexus.core import idempotency
 from nexus.core.entitlements import ensure_module_enabled
 from nexus.core.errors import ApiError
-from nexus.core.request_context import RequestContext, session_context
+from nexus.core.request_context import EXTENSION_HEADER, RequestContext, session_context
 from nexus.modules.m75.tokens import client_context, token_of
+from nexus.modules.m76.narrow import extension_places
 from nexus.modules.m83.grant_auth import credential_of, provider_context
 
 ScopeKind = Literal["group", "institution", "campus", "department", "class", "own"]
@@ -471,9 +472,19 @@ def require(
                     raise ApiError(403, "forbidden", "This API client does not have this right.")
                 yield Authorized(ctx=ctx, grants=grants)
             return
-        async with session_context(request) as ctx:
+        async with session_context(request, narrowed=True) as ctx:
             await ensure_module_enabled(ctx.db, ctx.tenant.tenant_id, module)
             grants = await load_grants(ctx.db, ctx.user_id)
+            if EXTENSION_HEADER in request.headers:
+                places = {code: tuple((s.kind, s.target_id) for s in own) for code, own in grants.by_permission.items()}
+                left = await extension_places(request, ctx.db, ctx.tenant.tenant_id, places, wanted)
+                grants = Grants(
+                    user_id=ctx.user_id,
+                    by_permission={
+                        code: tuple(s for s in grants.scopes(code) if (s.kind, s.target_id) in kept)
+                        for code, kept in left.items()
+                    },
+                )
             if permission is not None and not grants.has(permission):
                 raise ApiError(403, "forbidden", "Your role does not allow this.")
             await idempotency.claim(
