@@ -23,7 +23,7 @@ COPY --chown=nexus:nexus migrations ./migrations
 # without a second backend image (NEX-108).
 COPY --chown=nexus:nexus control_alembic.ini ./
 COPY --chown=nexus:nexus control_migrations ./control_migrations
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 NEXUS_HOST=0.0.0.0 NEXUS_PORT=8000
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 NEXUS_BACKEND_ROOT=/app NEXUS_HOST=0.0.0.0 NEXUS_PORT=8000
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --retries=12 \
