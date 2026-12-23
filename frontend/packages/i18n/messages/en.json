@@ -36307,6 +36307,46 @@
     "message": "Connected since {time}",
     "description": "When a service was connected."
   },
+  "m75.connection.new": {
+    "message": "Add a service",
+    "description": "Button and heading for adding an outside service."
+  },
+  "m75.connection.newBody": {
+    "message": "It stays unfinished until Nexus has set up the sign-in to it.",
+    "description": "Explains what happens after a service is added."
+  },
+  "m75.connection.kind": {
+    "message": "Kind of service",
+    "description": "Field for the kind of an outside service."
+  },
+  "m75.connection.name": {
+    "message": "Name",
+    "description": "Field for the name of an outside service."
+  },
+  "m75.connection.disconnect": {
+    "message": "Disconnect",
+    "description": "Button that disconnects a service."
+  },
+  "m75.connection.disconnectTitle": {
+    "message": "Disconnect {name}?",
+    "description": "Question before disconnecting a service."
+  },
+  "m75.connection.disconnectBody": {
+    "message": "Its syncs stop at once. What it already brought in stays. Connecting it again needs a new sign-in.",
+    "description": "Explains disconnecting a service."
+  },
+  "m75.connection.remove": {
+    "message": "Remove",
+    "description": "Button that removes a service from the list."
+  },
+  "m75.connection.removeTitle": {
+    "message": "Remove {name}?",
+    "description": "Question before removing a service."
+  },
+  "m75.connection.removeBody": {
+    "message": "Its sync history, matched fields and suggestions are deleted too. This cannot be undone.",
+    "description": "Explains removing a service."
+  },
   "m75.connectionStatus.draft": {
     "message": "Not finished",
     "description": "State of a connection that is still being set up."
@@ -36422,6 +36462,30 @@
   "m75.suggestion.unsure": {
     "message": "AI is not sure",
     "description": "Badge on a suggestion with low confidence."
+  },
+  "m75.suggestion.accept": {
+    "message": "Accept",
+    "description": "Button that accepts a suggested match."
+  },
+  "m75.suggestion.acceptTitle": {
+    "message": "Accept this match?",
+    "description": "Question before accepting a suggested match."
+  },
+  "m75.suggestion.acceptBody": {
+    "message": "Your choice is saved. The matched fields do not change by themselves.",
+    "description": "Explains accepting a suggested match."
+  },
+  "m75.suggestion.dismiss": {
+    "message": "Dismiss",
+    "description": "Button that dismisses a suggested match."
+  },
+  "m75.suggestion.dismissTitle": {
+    "message": "Dismiss this match?",
+    "description": "Question before dismissing a suggested match."
+  },
+  "m75.suggestion.dismissBody": {
+    "message": "It cannot be accepted later.",
+    "description": "Explains dismissing a suggested match."
   },
   "m75.decision.pending": {
     "message": "Waiting for a decision",

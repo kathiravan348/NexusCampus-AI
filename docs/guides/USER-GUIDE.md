@@ -968,12 +968,12 @@ This screen needs an internet connection.
 
 Open **Integrations** to see which outside services are connected. You see only the tabs you have the right for.
 
-- **Connections** shows each service, its state, its **Latest syncs** with how many records were added, changed, skipped or failed, and the **Matched fields**.
-- **Suggested matches** shows field matches marked **Suggested by AI**. The AI compares field names only. A suggestion changes nothing by itself.
+- **Connections** shows each service, its state, its **Latest syncs** with how many records were added, changed, skipped or failed, and the **Matched fields**. With the right to manage, **Add a service** starts a new one, which stays **Not finished** until Nexus has set up its sign-in. **Disconnect** stops its syncs at once and keeps what was brought in; after that, **Remove** takes it off the list.
+- **Suggested matches** shows field matches marked **Suggested by AI**. The AI compares field names only. **Accept** or **Dismiss** each one; you can decide only once, and the matched fields do not change by themselves.
 - **API clients** lists the programs that may use the API, what each may do and its request limit. Only the last four characters of a secret are shown. **New API client** makes one: tick what it may do, out of what you may do yourself. Its secret is shown once, so copy it before you close the box. **New secret** replaces it at once, **Pause** and **Resume** stop and start the program, and **Revoke** ends it for good.
 - **Webhooks** shows where events are sent and whether they arrived. Only the host is shown, because the full address can hold a key. **New webhook** asks for a public address that starts with https:// and for the events to send; its secret is also shown once.
 
-Services and suggested matches cannot be changed here yet. This screen needs an internet connection.
+Matched fields cannot be changed here yet. This screen needs an internet connection.
 
 ## Marketplace
 

@@ -320,3 +320,15 @@ export const WebhookSecretIssuedSchema = z.strictObject({
   issuedAt: UtcDateTimeSchema,
 });
 export type WebhookSecretIssued = z.infer<typeof WebhookSecretIssuedSchema>;
+
+/** Adds an unfinished service; signing in to it belongs to its connector (D271). */
+export const IntegrationConnectionInputSchema = z.strictObject({
+  kind: IntegrationKindSchema,
+  name: NameSchema,
+});
+export type IntegrationConnectionInput = z.infer<typeof IntegrationConnectionInputSchema>;
+
+export const MappingDecisionInputSchema = z.strictObject({
+  decision: MappingDecisionSchema.exclude(["pending"]),
+});
+export type MappingDecisionInput = z.infer<typeof MappingDecisionInputSchema>;

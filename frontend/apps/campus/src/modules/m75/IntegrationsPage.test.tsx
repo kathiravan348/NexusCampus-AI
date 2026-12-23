@@ -56,14 +56,14 @@ describe("Integrations hub (M75)", () => {
     expect(document.body).not.toHaveTextContent("constructor");
   });
 
-  it("labels AI suggestions, warns when the AI is unsure and offers no way to accept", async () => {
+  it("labels AI suggestions, warns when the AI is unsure and offers a decision only while it is open", async () => {
     show();
     await open("Suggested matches");
     const rows = await list("Suggested matches");
     expect(rows.getAllByText("Suggested by AI")).toHaveLength(3);
     expect(rows.getAllByText("AI is not sure")).toHaveLength(1);
     expect(rows.getByText("Waiting for a decision")).toBeVisible();
-    expect(rows.queryByRole("button")).not.toBeInTheDocument();
+    expect(rows.getAllByRole("button")).toHaveLength(2);
   });
 
   it("shows what each API client may do, and only the end of its secret", async () => {
