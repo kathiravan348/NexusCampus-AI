@@ -120,3 +120,4 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M82 | Trust centre | [m82.md](api/enterprise/m82.md) |
 | M75 | Integrations hub | [m75.md](api/enterprise/m75.md) |
 | M76 | Marketplace and extensions | [m76.md](api/enterprise/m76.md) |
+| M78 | Website builder | [m78.md](api/enterprise/m78.md) |

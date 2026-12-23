@@ -265,5 +265,8 @@
 /api/v1/visitor-passes/{pass_id}/photo m60.visitor.read
 /api/v1/waitlist m12.admissions.read
 /api/v1/weak-topic-plans m40.series.read
+/api/v1/website-page-drafts m78.website.manage
+/api/v1/website-pages m78.website.read m78.website.manage
+/api/v1/websites m78.website.read m78.website.manage
 /api/v1/workflows m08.config.read
 /api/v1/year-levels m15.structure.read

@@ -90,7 +90,7 @@
 | NEX-693 | Build: M75 LTI 1.3 Advantage and OneRoster 1.2 endpoints (E-8), mapped to existing courses, rosters and grades | D | done | Claude | 692 |
 | NEX-694 | Build: DB + API (reads, writes) for M76 extensions and versions, declared permissions, approvals and installs, themes and language packs, reviews — migration `0138` | D | done | Claude | 693 |
 | NEX-695 | Build: M76 extension signing (Stage 2 signing service), sandboxed runtime without sealed data or secrets, install and remove | D | done | Claude | 694 |
-| NEX-696 | Build: DB + API (reads, writes) for M78 sites, pages and blocks, landing pages, SEO, languages, publishing, page and copy drafts (AI) — migration `0139` | D | draft | — | 694 |
+| NEX-696 | Build: DB + API (reads, writes) for M78 sites, pages and blocks, landing pages, SEO, languages, publishing, page and copy drafts (AI) — migration `0139` | D | done | Claude | 694 |
 | NEX-697 | Build: M78 public site rendering (server-rendered, SEO, en / hi / ta), admissions landing forms into M08 enquiries | D | draft | — | 696 |
 | NEX-698 | Build: DB + API (reads, writes) for M77 app profiles, build requests and builds, store listings, signing-key references, release tracks — migration `0140` | D | draft | — | 696 |
 | NEX-699 | Build: M77 app build pipeline from the PWA (branded from M02 / M78, signing keys in OpenBao); store submission stays with a person | D | draft | — | 698 |

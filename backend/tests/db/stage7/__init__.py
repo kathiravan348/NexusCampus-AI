@@ -20,6 +20,9 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "website_page_drafts",
+    "website_pages",
+    "websites",
     "extension_installs",
     "extension_reviews",
     "extension_packages",

@@ -259,11 +259,13 @@ def test_forced_rls_function_and_model(test_db: DbUrls, forms: Engine) -> None:
         flags = conn.execute(
             text(
                 "SELECT relrowsecurity, relforcerowsecurity, has_table_privilege('nexus_app', oid, 'SELECT'), "
-                "has_table_privilege('nexus_app', oid, 'INSERT'), has_table_privilege('nexus_app', oid, 'UPDATE') "
+                "has_table_privilege('nexus_app', oid, 'INSERT'), has_table_privilege('nexus_app', oid, 'UPDATE'), "
+                "has_table_privilege('nexus_app', oid, 'DELETE') "
                 "FROM pg_class WHERE oid = to_regclass('enquiry_forms')"
             )
         ).one()
-        assert tuple(flags) == (True, True, True, False, False)
+        # Added with the first admissions page (0144); never changed or removed by the app.
+        assert tuple(flags) == (True, True, True, True, False, False)
         assert conn.scalar(text("SELECT policyname FROM pg_policies WHERE tablename = 'enquiry_forms'")) == (
             "tenant_isolation"
         )
