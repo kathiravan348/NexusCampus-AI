@@ -2,6 +2,7 @@ import { formatDate, useText } from "@nexus/i18n";
 import { useMe, useReportDatasets, useReportDefinitions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { RunReport } from "./RunReport";
 import { card, MoreRows, ReportShape, useFormatLocale, usesPersonalData } from "./shared";
 
 /** Reports the viewer owns or that are shared with their role, on data they may read (D239). */
@@ -48,6 +49,7 @@ export function ReportsTab() {
                     date: formatDate(report.updatedAt, { locale, timeZone }),
                   })}
                 </p>
+                <RunReport id={report.id} name={report.name} />
               </li>
             ))}
           </ul>

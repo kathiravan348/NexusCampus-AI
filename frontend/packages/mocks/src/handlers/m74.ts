@@ -42,7 +42,7 @@ function oneOf<T extends string>(url: URL, key: string, options: readonly T[]): 
 }
 
 /** Datasets the viewer may read, without `restricted` fields (no right opens those yet, D239). */
-function visibleDatasets(viewer: Viewer): Dataset[] {
+export function visibleDatasets(viewer: Viewer): Dataset[] {
   return mockDb.biDatasets
     .filter(
       (row) => viewer.permissions.has(row.permission) && entitled(viewer.tenantId, row.moduleId),

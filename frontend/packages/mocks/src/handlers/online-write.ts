@@ -23,6 +23,8 @@ export interface OnlineWriteResult {
   readonly targetType: string;
   readonly fields: readonly string[];
   readonly status?: 200 | 201;
+  /** What to answer when it is more than the row itself. */
+  readonly body?: unknown;
   readonly apply: () => void;
 }
 
@@ -88,7 +90,8 @@ export function onlineWrite(
       },
     });
     const status = result.status ?? 200;
-    known.set(answerKey, { body: result.row, status });
+    const body = result.body ?? result.row;
+    known.set(answerKey, { body, status });
     result.apply();
     await appendAudit(viewer, {
       module: options.module,
@@ -97,7 +100,7 @@ export function onlineWrite(
       targetId: result.row.id,
       fields: result.fields,
     });
-    return json(result.row, status);
+    return json(body, status);
   };
   return writeRoute(method, path, options, async (ctx) => {
     try {

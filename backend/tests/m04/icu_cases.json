@@ -5124,6 +5124,10 @@
     "valid": true
   },
   {
+    "text": "Choose Show results to run a report. Results are shown as tables for now, not as charts.",
+    "valid": true
+  },
+  {
     "text": "Choose a .csv or .xlsx file.",
     "valid": true
   },
@@ -7933,6 +7937,10 @@
   },
   {
     "text": "Done by provider staff under access grant {grant}.",
+    "valid": true
+  },
+  {
+    "text": "Done. These are the figures as of now.",
     "valid": true
   },
   {
@@ -11445,6 +11453,10 @@
   },
   {
     "text": "Hide project details",
+    "valid": true
+  },
+  {
+    "text": "Hide results",
     "valid": true
   },
   {
@@ -16676,6 +16688,10 @@
     "valid": true
   },
   {
+    "text": "Nothing matches this report.",
+    "valid": true
+  },
+  {
     "text": "Nothing was done under this grant.",
     "valid": true
   },
@@ -20660,6 +20676,10 @@
     "valid": true
   },
   {
+    "text": "Results: {name}",
+    "valid": true
+  },
+  {
     "text": "Resume",
     "valid": true
   },
@@ -21345,6 +21365,10 @@
   },
   {
     "text": "Running",
+    "valid": true
+  },
+  {
+    "text": "Running…",
     "valid": true
   },
   {
@@ -22669,6 +22693,10 @@
   },
   {
     "text": "Show overdue",
+    "valid": true
+  },
+  {
+    "text": "Show results",
     "valid": true
   },
   {
@@ -25089,10 +25117,6 @@
   },
   {
     "text": "This session is full, started or not open to this pack. Refresh and try again.",
-    "valid": true
-  },
-  {
-    "text": "This shows which reports are on each dashboard. Results are not shown yet.",
     "valid": true
   },
   {
@@ -35340,6 +35364,10 @@
     "valid": true
   },
   {
+    "text": "इस रिपोर्ट से मेल खाता कुछ नहीं मिला।",
+    "valid": true
+  },
+  {
     "text": "इस रोजगार की स्थिति इस तरह नहीं बदली जा सकती। पृष्ठ ताज़ा कर वर्तमान स्थिति जाँचें।",
     "valid": true
   },
@@ -40280,6 +40308,10 @@
     "valid": true
   },
   {
+    "text": "चल रहा है…",
+    "valid": true
+  },
+  {
     "text": "चल रही है",
     "valid": true
   },
@@ -43752,6 +43784,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम छिपाएँ",
+    "valid": true
+  },
+  {
     "text": "परिणाम दर्ज करें",
     "valid": true
   },
@@ -43760,11 +43796,19 @@
     "valid": true
   },
   {
+    "text": "परिणाम दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "परिणाम लंबित",
     "valid": true
   },
   {
     "text": "परिणाम सहेजें",
+    "valid": true
+  },
+  {
+    "text": "परिणाम: {name}",
     "valid": true
   },
   {
@@ -49716,10 +49760,6 @@
     "valid": true
   },
   {
-    "text": "यहाँ दिखता है कि हर डैशबोर्ड पर कौन-सी रिपोर्ट हैं। परिणाम अभी नहीं दिखते।",
-    "valid": true
-  },
-  {
     "text": "यहाँ दिखाया जा सकता है: {sites}",
     "valid": true
   },
@@ -50293,6 +50333,10 @@
   },
   {
     "text": "रिपोर्ट चलाएँ",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट चलाने के लिए \"परिणाम दिखाएँ\" चुनें। अभी परिणाम चार्ट में नहीं, तालिका में दिखते हैं।",
     "valid": true
   },
   {
@@ -56572,6 +56616,10 @@
     "valid": true
   },
   {
+    "text": "हो गया। ये इस समय के आँकड़े हैं।",
+    "valid": true
+  },
+  {
     "text": "होम",
     "valid": true
   },
@@ -57773,6 +57821,10 @@
   },
   {
     "text": "அறிக்கையை அதிகார அமைப்பிடம் சமர்ப்பித்ததை உறுதிப்படுத்தவும். செயலி அதிகார அமைப்புக்கு எதையும் அனுப்பாது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையை இயக்க \"முடிவுகளைக் காட்டு\" என்பதைத் தேர்ந்தெடுங்கள். இப்போதைக்கு முடிவுகள் வரைபடமாக அல்ல, அட்டவணையாகக் காட்டப்படும்.",
     "valid": true
   },
   {
@@ -59489,6 +59541,10 @@
   },
   {
     "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கைக்குப் பொருந்துவது எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -61385,6 +61441,10 @@
   },
   {
     "text": "இயங்குகிறது",
+    "valid": true
+  },
+  {
+    "text": "இயங்குகிறது…",
     "valid": true
   },
   {
@@ -64377,10 +64437,6 @@
   },
   {
     "text": "ஒவ்வொரு செயல்பாட்டிற்கும் தலைப்பும் சரியான நேர அளவும் உள்ளதா எனச் சரிபார்க்கவும்.",
-    "valid": true
-  },
-  {
-    "text": "ஒவ்வொரு தகவல் பலகையிலும் உள்ள அறிக்கைகளை இது காட்டுகிறது. முடிவுகள் இன்னும் காட்டப்படவில்லை.",
     "valid": true
   },
   {
@@ -78032,6 +78088,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்தது. இவை இப்போதைய எண்கள்.",
+    "valid": true
+  },
+  {
     "text": "முடிந்தது: {time}",
     "valid": true
   },
@@ -78152,6 +78212,14 @@
     "valid": true
   },
   {
+    "text": "முடிவுகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "முடிவுகளைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள்",
     "valid": true
   },
@@ -78165,6 +78233,10 @@
   },
   {
     "text": "முடிவுகள் நிலுவையில் உள்ளன",
+    "valid": true
+  },
+  {
+    "text": "முடிவுகள்: {name}",
     "valid": true
   },
   {

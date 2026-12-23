@@ -292,3 +292,41 @@ export type ReportDraftDecisionInput = z.infer<typeof ReportDraftDecisionInputSc
 
 export const ReportScheduleStatusInputSchema = z.strictObject({ active: z.boolean() });
 export type ReportScheduleStatusInput = z.infer<typeof ReportScheduleStatusInputSchema>;
+
+/** A result shows at most this many rows; `run.rowCount` says how many there are. */
+export const REPORT_RESULT_ROWS = 500;
+
+/**
+ * The answer to running a report on screen (D263). Rows are never stored: opening a report again runs it again with the
+ * rights the viewer has then. Columns are the grouped fields and totals, or the chosen columns of a plain list.
+ */
+export const ReportResultSchema = z
+  .strictObject({
+    run: ReportRunSchema,
+    columns: z
+      .array(
+        z.strictObject({
+          field: FieldKeySchema,
+          type: DatasetFieldTypeSchema,
+          fn: ReportAggregateSchema.shape.fn.nullable(),
+        }),
+      )
+      .min(1)
+      .max(40),
+    rows: z
+      .array(z.array(z.union([z.string(), z.number(), z.boolean(), z.null()])))
+      .max(REPORT_RESULT_ROWS),
+  })
+  .superRefine(({ run, columns, rows }, ctx) => {
+    if (run.status !== "succeeded" || run.format !== "screen") {
+      issue(ctx, "run", "Only a finished run on screen has rows");
+    }
+    if (rows.length !== Math.min(run.rowCount ?? 0, REPORT_RESULT_ROWS)) {
+      issue(ctx, "rows", "Rows do not match rowCount");
+    }
+    if (rows.some((row) => row.length !== columns.length)) {
+      issue(ctx, "rows", "Every row has one cell per column");
+    }
+  });
+export type ReportResult = z.infer<typeof ReportResultSchema>;
+export type ReportCell = ReportResult["rows"][number][number];

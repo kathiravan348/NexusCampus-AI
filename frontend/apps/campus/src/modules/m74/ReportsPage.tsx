@@ -12,7 +12,7 @@ import { RunsTab } from "./RunsTab";
 import { SchedulesTab } from "./SchedulesTab";
 
 /**
- * M74 Reports & dashboards (NEX-674): read only (D216 rule 3, D239, D249). The API returns only what the viewer's own
+ * M74 Reports & dashboards (NEX-674, NEX-764, NEX-775; D216 rule 3, D239, D263). The API returns only what the viewer's own
  * rights allow; schedules and AI drafts are requested only by someone with their right. L0: the route guard handles offline.
  */
 export function ReportsPage() {
