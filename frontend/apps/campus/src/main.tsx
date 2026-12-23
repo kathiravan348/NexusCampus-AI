@@ -33,4 +33,11 @@ async function start(): Promise<void> {
   }
 }
 
-void start();
+// `public/boot.js` reloads the page once when the start fails (D282).
+start().then(
+  () => dispatchEvent(new Event("nexus:boot-ready")),
+  (error: unknown) => {
+    dispatchEvent(new Event("nexus:boot-failed"));
+    throw error;
+  },
+);

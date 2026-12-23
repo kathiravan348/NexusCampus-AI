@@ -1,10 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ADMINS, TENANTS, expectScreenReady, menuPaths, setTheme, signInAs } from "./helpers";
+import { ADMINS, TENANTS, expectScreenReady, menuPaths, part, setTheme, signInAs } from "./helpers";
+
+const PARTS = 4;
+
+const RUNS = (["light", "dark"] as const).flatMap((theme) =>
+  Array.from({ length: PARTS }, (_, index) => ({ theme, index })),
+);
 
 /** axe on the home screen and every module screen, light and dark: no serious or critical violations. */
-for (const theme of ["light", "dark"] as const) {
-  test(`a11y: every screen in ${theme} has no serious or critical axe violations`, async ({
+for (const { theme, index } of RUNS) {
+  test(`a11y: every screen in ${theme} has no serious or critical axe violations (${index + 1} of ${PARTS})`, async ({
     page,
   }) => {
     // One axe run per menu page; Stage 4 roughly doubled the admin menu (NEX-245).
@@ -15,7 +21,7 @@ for (const theme of ["light", "dark"] as const) {
     const paths = ["/", ...(await menuPaths(page))];
 
     const found: string[] = [];
-    for (const path of paths) {
+    for (const path of part(paths, index, PARTS)) {
       await page.goto(path);
       await expectScreenReady(page);
       const result = await new AxeBuilder({ page }).analyze();

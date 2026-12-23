@@ -104,6 +104,11 @@ export async function menuPaths(page: Page): Promise<string[]> {
   return hrefs.filter((h) => h !== "/" && h !== "");
 }
 
+/** One of `parts` equal shares of a list; the shares together are the whole list. */
+export function part<T>(items: readonly T[], index: number, parts: number): T[] {
+  return items.filter((_, position) => position % parts === index);
+}
+
 /**
  * Text nodes that look like an untranslated message key, e.g. `m02.nav.title`. Monospace technical codes
  * (`code`, `.font-mono`, such as audit action codes `m02.user.invited`) are identifiers, not UI text.

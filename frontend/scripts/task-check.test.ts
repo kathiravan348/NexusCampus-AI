@@ -23,7 +23,7 @@ describe("testFilters (D194)", () => {
   });
 
   it("ignores e2e specs and frontend docs", () => {
-    expect(testFilters(["frontend/e2e/smoke.spec.ts", "frontend/README.md"])).toEqual([]);
+    expect(testFilters(["frontend/e2e/personas.spec.ts", "frontend/README.md"])).toEqual([]);
   });
 });
 
