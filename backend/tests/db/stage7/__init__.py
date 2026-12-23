@@ -22,6 +22,7 @@ SCHOOL = "ins-rv"
 TABLES = (
     "extension_installs",
     "extension_reviews",
+    "extension_packages",
     "extension_versions",
     "marketplace_extensions",
     "lti_scores",

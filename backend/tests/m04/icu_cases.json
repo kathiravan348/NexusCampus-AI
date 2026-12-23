@@ -13912,6 +13912,10 @@
     "valid": true
   },
   {
+    "text": "Made by another publisher. It sees only what your institution allowed and what you may see yourself.",
+    "valid": true
+  },
+  {
     "text": "Made to order",
     "valid": true
   },
@@ -17965,6 +17969,10 @@
   },
   {
     "text": "Open wallets",
+    "valid": true
+  },
+  {
+    "text": "Open {name}",
     "valid": true
   },
   {
@@ -25968,6 +25976,10 @@
     "valid": true
   },
   {
+    "text": "This extension can't be opened right now.",
+    "valid": true
+  },
+  {
     "text": "This field is required",
     "valid": true
   },
@@ -31900,6 +31912,10 @@
     "valid": true
   },
   {
+    "text": "{name} खोलें",
+    "valid": true
+  },
+  {
     "text": "{name} द्वारा {date} को निपटाया गया",
     "valid": true
   },
@@ -32001,6 +32017,10 @@
   },
   {
     "text": "{name} ஐ யார் பயன்படுத்த வேண்டும்?",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐத் திற",
     "valid": true
   },
   {
@@ -37453,6 +37473,10 @@
   },
   {
     "text": "इससे लक्ष्य हटाया गया के रूप में चिह्नित होगा।",
+    "valid": true
+  },
+  {
+    "text": "इसे किसी अन्य प्रकाशक ने बनाया है। यह केवल वही देखता है जिसकी आपके संस्थान ने अनुमति दी है और जो आप स्वयं देख सकते हैं।",
     "valid": true
   },
   {
@@ -51760,6 +51784,10 @@
     "valid": true
   },
   {
+    "text": "यह एक्सटेंशन अभी नहीं खोला जा सकता।",
+    "valid": true
+  },
+  {
     "text": "यह ऑनबोर्डिंग कार्य पहले ही पूर्ण चिह्नित किया जा चुका है। स्थिति देखने के लिए पृष्ठ ताज़ा करें।",
     "valid": true
   },
@@ -62472,6 +62500,10 @@
     "valid": true
   },
   {
+    "text": "இது வேறொரு வெளியீட்டாளரால் உருவாக்கப்பட்டது. உங்கள் நிறுவனம் அனுமதித்ததையும் நீங்களே பார்க்கக்கூடியதையும் மட்டுமே இது பார்க்கும்.",
+    "valid": true
+  },
+  {
     "text": "இதுவரை அறை முன்பதிவுகள் இல்லை.",
     "valid": true
   },
@@ -63037,6 +63069,10 @@
   },
   {
     "text": "இந்த நிலைக்குப் பொருந்தும் உள்ளடக்கம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்த நீட்டிப்பை இப்போது திறக்க முடியவில்லை.",
     "valid": true
   },
   {

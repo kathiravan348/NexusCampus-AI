@@ -3,6 +3,7 @@ import {
   ExtensionKindSchema,
   ExtensionReviewSchema,
   ExtensionVersionSchema,
+  InstalledExtensionSchema,
   MarketplaceExtensionSchema,
   pageSchema,
 } from "@nexus/contracts";
@@ -18,6 +19,7 @@ import { get, list, param, type RouteContext } from "./route";
 
 const DECIDE = ["m76.extensions.install", "m76.extensions.approve"] as const;
 const CATALOGUE = { module: "M76", permission: ["m76.marketplace.read", ...DECIDE] } as const;
+const OPEN = { module: "M76", permission: "m76.marketplace.read" } as const;
 const INSTALLS = { module: "M76", permission: DECIDE } as const;
 
 function oneOf<T extends string>(url: URL, key: string, options: readonly T[]): T | null {
@@ -75,6 +77,22 @@ export const m76Handlers = [
       (row) => ids.has(row.versionId) && (id === null || row.versionId === id),
     );
     return list(ctx, rows, pageSchema(ExtensionReviewSchema));
+  }),
+  get("/installed-extensions", OPEN, (ctx) => {
+    const usable = new Set(
+      mockDb.marketplaceExtensions
+        .filter((row) => row.kind === "module" && row.status !== "withdrawn")
+        .map((row) => row.id),
+    );
+    const rows = ownInstalls(ctx)
+      .filter((row) => row.status === "installed" && usable.has(row.extensionId))
+      .map(({ id, extensionId }) => ({ id, extensionId }));
+    return list(ctx, rows, pageSchema(InstalledExtensionSchema));
+  }),
+  // The demo extensions have no package, here and on a server with the demo data alike, so none can run (D295).
+  get("/extension-installs/:id/frame", OPEN, (ctx) => {
+    const known = ownInstalls(ctx).some((row) => row.id === ctx.params["id"]);
+    throw new ApiFailure(known ? "conflict" : "not_found");
   }),
   get("/extension-installs", INSTALLS, (ctx) => {
     const status = oneOf(ctx.url, "status", ExtensionInstallSchema.shape.status.options);

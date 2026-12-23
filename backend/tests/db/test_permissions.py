@@ -205,6 +205,9 @@ PUBLIC = {
     # Sign-in of an API client and the description of what one can read (D291, NEX-691): no tenant data.
     "/api/v1/oauth/token",
     "/api/v1/openapi.json",
+    # The closed frame of an extension sends no cookie: its address holds a signed token (D295, NEX-695).
+    "/api/v1/extension-frames/{token}/",
+    "/api/v1/extension-frames/{token}/app/{path:path}",
     # LTI tools (D293) hold no session: a tool signs in with its own key and then calls with its own token.
     "/api/v1/lti/tenants/{tenant_id}/jwks",
     "/api/v1/lti/token",

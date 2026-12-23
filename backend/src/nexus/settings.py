@@ -64,6 +64,8 @@ class Settings(BaseSettings):
     #: HMAC key for provider grant credentials (NEX-051). Empty in dev/test = a random key per process;
     #: required in prod.
     grant_signing_key: SecretStr = SecretStr("")
+    #: Extension packages run only when signed with one of these (M76): `{"nexus-extension:v1": "<base64 Ed25519>"}`.
+    extension_public_keys: dict[str, str] = {}
     # AI gateway (NEX-058, D24): `fake` (deterministic, dev/test), `anthropic` (direct API, key in `.env`) or
     # `bedrock` (Claude on Amazon Bedrock in this cell's own AWS region, SaaS).
     ai_provider: Literal["fake", "anthropic", "bedrock"] = "fake"

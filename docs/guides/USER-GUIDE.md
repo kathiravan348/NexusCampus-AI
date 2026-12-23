@@ -990,6 +990,10 @@ Open **Marketplace** to see extra modules, themes and language packs.
 2. Someone who may approve opens **Added here** and chooses **Approve**. Nothing is ticked at first: tick only what it should be allowed to do. A right you do not have yourself cannot be given. **Turn down** needs a reason, and also takes back an approval that is not installed yet.
 3. Someone who may install chooses **Install**.
 
+**To use an extension**, choose **Open** next to it in **Browse**. Everyone who may see the marketplace can open what is installed. It opens inside NexusCampus and sees only what your institution allowed and what you may see yourself. It can read, and never change anything. If it can't be opened right now, it was removed, taken out of the marketplace, or could not be checked.
+
+Themes and language packs cannot be opened, and new ones are not offered yet.
+
 **Remove** is always possible. The extension stops at once and loses every right. This screen needs an internet connection.
 
 ## Website

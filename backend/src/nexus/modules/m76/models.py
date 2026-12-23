@@ -81,6 +81,19 @@ class Version(Base):
     published_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 
 
+class PackageFile(Base):
+    """The signed ZIP itself (revision 0143). It never changes; its digest stands in the version."""
+
+    __tablename__ = "extension_packages"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(["version_id"], ["extension_versions.id"]),
+        sa.CheckConstraint("octet_length(content) BETWEEN 1 AND 5000000", name="content"),
+    )
+
+    version_id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    content: Mapped[bytes] = mapped_column(sa.LargeBinary())
+
+
 class Review(Base):
     __tablename__ = "extension_reviews"
     __table_args__ = (

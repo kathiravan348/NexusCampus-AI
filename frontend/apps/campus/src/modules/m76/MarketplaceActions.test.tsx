@@ -39,7 +39,7 @@ describe("Marketplace actions (M76)", () => {
     ).toBeVisible();
     expect(theme.queryByRole("button")).not.toBeInTheDocument();
     const widgets = await card(list, "Demo Timetable Widgets");
-    expect(widgets.queryByRole("button")).not.toBeInTheDocument();
+    expect(widgets.queryByRole("button", { name: "Ask to add" })).not.toBeInTheDocument();
   });
 
   it("approves with the ticked rights only, installs, and removes", async () => {
@@ -84,6 +84,6 @@ describe("Marketplace actions (M76)", () => {
   it("offers a reader no way to ask", async () => {
     giveTeacher("m76.marketplace.read");
     const list = await start("Browse", "teacher");
-    expect(list.queryByRole("button")).not.toBeInTheDocument();
+    expect(list.queryByRole("button", { name: "Ask to add" })).not.toBeInTheDocument();
   });
 });
