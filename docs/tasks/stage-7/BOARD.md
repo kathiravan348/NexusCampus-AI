@@ -51,7 +51,7 @@
 | NEX-773 | Mock writes + screens (M73): group settings and overrides (D260) — **SP** | C | done | Claude | 763 |
 | NEX-774 | Mock writes + screens (M73): royalty statements, append-only (D261) — **SP** | C | done | Claude | 763 |
 | NEX-674 | Screens (M74): reports, dashboards, runs, schedules, AI drafts, read only (D249) — **SP** | C | done | Claude | 755 |
-| NEX-764 | Mock writes + screens (M74): AI draft decisions, pause and resume schedules (D262) — **SP** | C | ready-for-review | Claude | 674 |
+| NEX-764 | Mock writes + screens (M74): AI draft decisions, pause and resume schedules (D262) — **SP** | C | done | Claude | 674 |
 | NEX-775 | Result rows contract, run a report on screen, dashboard results (M74) — split (D262) — **SP** | C | draft | — | 764 |
 | NEX-776 | Export a report to a file, export right and audit (M74) — split (D262) — **SP** | C | draft | — | 775 |
 | NEX-777 | Make, edit and share reports, schedules and dashboards (M74) — split (D262) — **SP** | C | draft | — | 775 |
