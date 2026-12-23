@@ -150,7 +150,7 @@
 | NEX-731 | Screens (M60): photo capture / upload and badge print — merged into NEX-730 (D279) | C | withdrawn | — | 730 |
 | NEX-732 | Build (M67): enforce the drive's programme rule on apply (server-side refusal) + screen message; other rules shown as not checked by the system (D251) — **SP** | D | done | Claude | — |
 | NEX-733 | Build (M68): logbook hour totals per internship (approved entries only) + screen total | D | done | Claude | 727 (message files) |
-| NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | draft | — | 711 |
+| NEX-734 | Build (M70): send appeals through M07 to consenting alumni only; M19 ledger reversal entry for a recorded refund — **SP** | D | planned | → Claude | 711 |
 | NEX-735 | Screens (M69, M70): M69 shows cached records offline (L1); M70 offline level matches the catalogue (L0) | C | done | Gemini | — |
 | NEX-736 | E2E: run time and load waits (D213 item 11), the two 10 s heading waits | D | draft | — | — |
 | NEX-737 | Stage 6 completion harden: parity for changed routes, guides, hi / ta texts, i18n, V-1…V-7 on the SP rows, Compose upgrade test through the new migrations | D | draft | — | 711–736 |
