@@ -308,6 +308,10 @@
     "valid": true
   },
   {
+    "text": "0 से {max} तक कोई पूर्ण संख्या लिखें।",
+    "valid": true
+  },
+  {
     "text": "0 से {max} तक, 0.5 के अंतर से",
     "valid": true
   },
@@ -337,6 +341,10 @@
   },
   {
     "text": "0 முதல் {max} வரை 0.5 படிகளில் சரியான மதிப்பெண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் {max} வரை ஒரு முழு எண்ணை உள்ளிடுங்கள்.",
     "valid": true
   },
   {
@@ -793,6 +801,10 @@
   },
   {
     "text": "A team can have only one captain",
+    "valid": true
+  },
+  {
+    "text": "A value for one institution",
     "valid": true
   },
   {
@@ -4805,6 +4817,10 @@
   },
   {
     "text": "Change summary",
+    "valid": true
+  },
+  {
+    "text": "Change the group's value",
     "valid": true
   },
   {
@@ -9344,6 +9360,10 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number from 0 to {max}.",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from 1 to 10",
     "valid": true
   },
@@ -12220,6 +12240,10 @@
     "valid": true
   },
   {
+    "text": "It counts for every institution that has no value of its own.",
+    "valid": true
+  },
+  {
     "text": "It is being moved or is leaving NexusCampus. You can still sign in and read everything, but changes are not saved.",
     "valid": true
   },
@@ -13864,6 +13888,10 @@
     "valid": true
   },
   {
+    "text": "May an institution choose its own value?",
+    "valid": true
+  },
+  {
     "text": "May be shown on: {sites}",
     "valid": true
   },
@@ -14649,6 +14677,10 @@
   },
   {
     "text": "New text for search results",
+    "valid": true
+  },
+  {
+    "text": "New value",
     "valid": true
   },
   {
@@ -20100,6 +20132,14 @@
     "valid": true
   },
   {
+    "text": "Remove the own value: {institution}",
+    "valid": true
+  },
+  {
+    "text": "Remove the own value?",
+    "valid": true
+  },
+  {
     "text": "Remove this block from the lesson?",
     "valid": true
   },
@@ -20117,6 +20157,10 @@
   },
   {
     "text": "Removed {time}",
+    "valid": true
+  },
+  {
+    "text": "Removed. The group's value counts again.",
     "valid": true
   },
   {
@@ -22369,6 +22413,10 @@
   },
   {
     "text": "Set daily and weekly spending limits or block spending categories.",
+    "valid": true
+  },
+  {
+    "text": "Set for one institution",
     "valid": true
   },
   {
@@ -24688,6 +24736,10 @@
     "valid": true
   },
   {
+    "text": "This institution then no longer follows the group's value.",
+    "valid": true
+  },
+  {
     "text": "This intervention is closed.",
     "valid": true
   },
@@ -25137,6 +25189,10 @@
   },
   {
     "text": "To give back: {amount}",
+    "valid": true
+  },
+  {
+    "text": "To lock this value, first remove the institutions' own values.",
     "valid": true
   },
   {
@@ -29744,6 +29800,10 @@
     "valid": true
   },
   {
+    "text": "{institution} then follows the group's value again.",
+    "valid": true
+  },
+  {
     "text": "{institution} uses its own value: {value}",
     "valid": true
   },
@@ -32081,6 +32141,14 @@
   },
   {
     "text": "अपना निर्णय सहेजने से पहले सुझाई गई मात्राएँ समायोजित करें।",
+    "valid": true
+  },
+  {
+    "text": "अपना मान हटाएँ: {institution}",
+    "valid": true
+  },
+  {
+    "text": "अपना मान हटाएँ?",
     "valid": true
   },
   {
@@ -35108,6 +35176,10 @@
     "valid": true
   },
   {
+    "text": "इस मान को लॉक करने के लिए पहले संस्थानों के अपने मान हटाएँ।",
+    "valid": true
+  },
+  {
     "text": "इस मानदंड का पाठ अपडेट करें।",
     "valid": true
   },
@@ -35400,7 +35472,15 @@
     "valid": true
   },
   {
+    "text": "इसके बाद {institution} फिर से समूह के मान का पालन करेगा।",
+    "valid": true
+  },
+  {
     "text": "इसके बाद आपके संस्थान इसका उपयोग कर सकेंगे। प्रकाशित आइटम फिर मसौदा नहीं बन सकता।",
+    "valid": true
+  },
+  {
+    "text": "इसके बाद यह संस्थान समूह के मान का पालन नहीं करेगा।",
     "valid": true
   },
   {
@@ -36185,6 +36265,14 @@
   },
   {
     "text": "एक संस्थान और एक भूमिका चुनें। यह प्रोटोटाइप काल्पनिक डेमो डेटा का उपयोग करता है और इसमें पासवर्ड नहीं चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "एक संस्थान के लिए तय करें",
+    "valid": true
+  },
+  {
+    "text": "एक संस्थान के लिए मान",
     "valid": true
   },
   {
@@ -39105,6 +39193,10 @@
   },
   {
     "text": "क्या यह स्टॉक गिनती रद्द करें?",
+    "valid": true
+  },
+  {
+    "text": "क्या संस्थान अपना मान चुन सकता है?",
     "valid": true
   },
   {
@@ -42661,6 +42753,10 @@
   },
   {
     "text": "नया पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "नया मान",
     "valid": true
   },
   {
@@ -49432,6 +49528,10 @@
     "valid": true
   },
   {
+    "text": "यह हर उस संस्थान पर लागू होता है जिसका अपना मान नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह हस्तक्षेप बंद है।",
     "valid": true
   },
@@ -54076,6 +54176,10 @@
     "valid": true
   },
   {
+    "text": "समूह का मान बदलें",
+    "valid": true
+  },
+  {
     "text": "समूह का मान: {value}",
     "valid": true
   },
@@ -55929,6 +56033,10 @@
   },
   {
     "text": "हटाया गया",
+    "valid": true
+  },
+  {
+    "text": "हटाया गया। अब फिर से समूह का मान लागू है।",
     "valid": true
   },
   {
@@ -59489,6 +59597,10 @@
   },
   {
     "text": "இந்த மதிப்பெண்ணை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மதிப்பைப் பூட்ட, முதலில் நிறுவனங்களின் சொந்த மதிப்புகளை நீக்குங்கள்.",
     "valid": true
   },
   {
@@ -63700,6 +63812,14 @@
     "valid": true
   },
   {
+    "text": "ஒரு நிறுவனத்திற்கான மதிப்பு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு நிறுவனத்திற்கு அமை",
+    "valid": true
+  },
+  {
     "text": "ஒரு நிறுவனத்தையும் ஒரு பங்கையும் தேர்ந்தெடுக்கவும். இந்த முன்மாதிரி கற்பனையான டெமோ தரவைப் பயன்படுத்துகிறது; கடவுச்சொல் தேவையில்லை.",
     "valid": true
   },
@@ -66304,6 +66424,10 @@
     "valid": true
   },
   {
+    "text": "குழுவின் மதிப்பை மாற்று",
+    "valid": true
+  },
+  {
     "text": "குழுவிலகியவர்",
     "valid": true
   },
@@ -68725,6 +68849,18 @@
   },
   {
     "text": "சொந்த நகலை வைத்திரு",
+    "valid": true
+  },
+  {
+    "text": "சொந்த மதிப்பு இல்லாத எல்லா நிறுவனங்களுக்கும் இது பொருந்தும்.",
+    "valid": true
+  },
+  {
+    "text": "சொந்த மதிப்பை நீக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "சொந்த மதிப்பை நீக்கு: {institution}",
     "valid": true
   },
   {
@@ -72132,6 +72268,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனம் தன் சொந்த மதிப்பைத் தேர்வுசெய்யலாமா?",
+    "valid": true
+  },
+  {
     "text": "நிறுவனம் நிதியளிக்கிறது",
     "valid": true
   },
@@ -72381,6 +72521,10 @@
   },
   {
     "text": "நீக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நீக்கப்பட்டது. குழுவின் மதிப்பு மீண்டும் பொருந்தும்.",
     "valid": true
   },
   {
@@ -75480,6 +75624,14 @@
     "valid": true
   },
   {
+    "text": "பிறகு {institution} மீண்டும் குழுவின் மதிப்பைப் பின்பற்றும்.",
+    "valid": true
+  },
+  {
+    "text": "பிறகு இந்த நிறுவனம் குழுவின் மதிப்பைப் பின்பற்றாது.",
+    "valid": true
+  },
+  {
     "text": "பிறகு உங்கள் நிறுவனங்கள் இதைப் பயன்படுத்தலாம். வெளியிட்டது மீண்டும் வரைவாக மாறாது.",
     "valid": true
   },
@@ -75613,6 +75765,10 @@
   },
   {
     "text": "புதிய பாடம்",
+    "valid": true
+  },
+  {
+    "text": "புதிய மதிப்பு",
     "valid": true
   },
   {

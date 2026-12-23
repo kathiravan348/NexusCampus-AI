@@ -3,6 +3,7 @@ import {
   CurrencyCodeSchema,
   IdSchema,
   IsoDateSchema,
+  LocaleSchema,
   MinorUnitsSchema,
   NameSchema,
   UtcDateTimeSchema,
@@ -289,3 +290,32 @@ export const CatalogueAdoptionInputSchema = z.strictObject({
   mode: CatalogueAdoptionModeSchema,
 });
 export type CatalogueAdoptionInput = z.infer<typeof CatalogueAdoptionInputSchema>;
+
+/** The settings people may change today, each with its own limits. Any other key is refused (D260). */
+export const GROUP_SETTING_VALUES = {
+  "attendance.late_after_minutes": z.int().min(0).max(120),
+  "fees.reminder_days": z.int().min(0).max(60),
+  "brand.primary_locale": LocaleSchema,
+} as const;
+export type EditableSettingKey = keyof typeof GROUP_SETTING_VALUES;
+
+export const isEditableSetting = (key: string): key is EditableSettingKey =>
+  Object.hasOwn(GROUP_SETTING_VALUES, key);
+
+const valueFor = (key: string) => (isEditableSetting(key) ? GROUP_SETTING_VALUES[key] : z.never());
+
+export interface GroupSettingInput {
+  readonly value: string | number;
+  readonly lock: SettingLock;
+}
+/** A change of one group value. */
+export const groupSettingInputFor = (key: string): z.ZodType<GroupSettingInput> =>
+  z.strictObject({ value: valueFor(key), lock: SettingLockSchema });
+
+export interface SettingOverrideInput {
+  readonly institutionId: string;
+  readonly value: string | number;
+}
+/** One institution's own value; sent again, it replaces the one before. */
+export const settingOverrideInputFor = (key: string): z.ZodType<SettingOverrideInput> =>
+  z.strictObject({ institutionId: IdSchema, value: valueFor(key) });

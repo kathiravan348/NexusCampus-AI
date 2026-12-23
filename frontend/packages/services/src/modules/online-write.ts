@@ -9,8 +9,8 @@ import { useServices } from "../query";
  * After it, the lists in `refresh` are read again.
  */
 export function useOnlineWrite<T, R>(
-  method: "POST" | "PATCH",
-  request: (vars: T) => { readonly path: string; readonly body: unknown },
+  method: "POST" | "PATCH" | "DELETE",
+  request: (vars: T) => { readonly path: string; readonly body?: unknown },
   schema: Parser<R>,
   refresh: readonly ((scope: KeyScope) => QueryKey)[],
 ) {
