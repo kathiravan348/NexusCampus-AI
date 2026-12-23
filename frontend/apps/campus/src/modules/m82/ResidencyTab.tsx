@@ -1,7 +1,7 @@
 import type { Trust } from "@nexus/contracts";
 import { formatDateTime, useText, type MessageKey } from "@nexus/i18n";
-import { useResidencyReport, useSubProcessors } from "@nexus/services";
-import { Badge } from "@nexus/ui-core";
+import { ApiRequestError, useResidencyReport, useSubProcessors } from "@nexus/services";
+import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, countryName, REGION_KEY, useTenantFormat } from "./shared";
 
@@ -27,7 +27,12 @@ export function ResidencyTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m82.tab.residency")}</h2>
-      {!report ? (
+      {query.error instanceof ApiRequestError && query.error.status === 404 ? (
+        <EmptyState
+          title={t("m82.residency.none.title")}
+          description={t("m82.residency.none.body")}
+        />
+      ) : !report ? (
         <TimeQueryState query={query} />
       ) : (
         <>

@@ -9855,6 +9855,8 @@ app,m82.state.partialOutage,Partly down,State of one part of the service.,आं
 app,m82.state.majorOutage,Down,State of one part of the service.,बंद,இயங்கவில்லை,to check
 app,m82.state.maintenance,Maintenance,"State of one part of the service, or the kind of an incident.",रखरखाव,பராமரிப்பு,to check
 app,m82.status.checked,Last checked {time}.,When the information was produced.,पिछली जाँच: {time}।,கடைசியாகச் சரிபார்த்தது: {time}.,to check
+app,m82.status.none.title,No status yet,Trust centre: shown when this installation has not received a service status from the platform yet,अभी कोई स्थिति नहीं,இன்னும் நிலைத் தகவல் இல்லை,to check
+app,m82.status.none.body,This installation has not received a service status yet. It appears here after the next contact with the platform.,Trust centre: explains why no service status is shown yet,इस इंस्टॉलेशन को अभी सेवा की स्थिति नहीं मिली है। प्लेटफ़ॉर्म से अगले संपर्क के बाद यह यहाँ दिखेगी।,இந்த நிறுவலுக்குச் சேவை நிலை இன்னும் கிடைக்கவில்லை. தளத்துடன் அடுத்த தொடர்புக்குப் பிறகு அது இங்கே தோன்றும்.,to check
 app,m82.component.api,Data service,Part of the service.,डेटा सेवा,தரவுச் சேவை,to check
 app,m82.component.webApp,Website and app,Part of the service.,वेबसाइट और ऐप,இணையதளமும் செயலியும்,to check
 app,m82.component.mobileSync,Mobile sync,Part of the service.,मोबाइल सिंक,மொபைல் ஒத்திசைவு,to check
@@ -9901,6 +9903,8 @@ app,m82.residency.someOutside,Some data is kept outside your home region.,Reside
 app,m82.residency.outside,Outside your home region,Badge on a place outside the home region.,आपके मूल क्षेत्र के बाहर,உங்கள் சொந்தப் பகுதிக்கு வெளியே,to check
 app,m82.residency.encrypted,Encrypted where it is stored,The stored data is encrypted.,संग्रहित स्थान पर एन्क्रिप्टेड,சேமிக்கும் இடத்தில் குறியாக்கப்பட்டது,to check
 app,m82.residency.companies,Companies involved: {names},Companies that process this institution's data.,शामिल कंपनियाँ: {names},தொடர்புடைய நிறுவனங்கள்: {names},to check
+app,m82.residency.none.title,No report yet,Trust centre: shown when the operator has not stated where data is kept,अभी कोई रिपोर्ट नहीं,இன்னும் அறிக்கை இல்லை,to check
+app,m82.residency.none.body,The operator of this installation has not stated yet where your data is kept. Please ask them.,Trust centre: explains why there is no data location report,इस इंस्टॉलेशन के संचालक ने अभी नहीं बताया है कि आपका डेटा कहाँ रखा जाता है। कृपया उनसे पूछें।,உங்கள் தரவு எங்கே வைக்கப்படுகிறது என்பதை இந்த நிறுவலை இயக்குபவர் இன்னும் தெரிவிக்கவில்லை. அவரிடம் கேளுங்கள்.,to check
 app,m82.store.database,Records,Kind of data store: the main database.,रिकॉर्ड,பதிவுகள்,to check
 app,m82.store.objectStorage,Files,Kind of data store.,फ़ाइलें,கோப்புகள்,to check
 app,m82.store.backup,Backups,Kind of data store.,बैकअप,காப்புப் பிரதிகள்,to check

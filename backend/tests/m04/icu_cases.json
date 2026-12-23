@@ -16728,6 +16728,10 @@
     "valid": true
   },
   {
+    "text": "No report yet",
+    "valid": true
+  },
+  {
     "text": "No report yet.",
     "valid": true
   },
@@ -16881,6 +16885,10 @@
   },
   {
     "text": "No statements yet.",
+    "valid": true
+  },
+  {
+    "text": "No status yet",
     "valid": true
   },
   {
@@ -25628,6 +25636,10 @@
     "valid": true
   },
   {
+    "text": "The operator of this installation has not stated yet where your data is kept. Please ask them.",
+    "valid": true
+  },
+  {
     "text": "The pack is recorded.",
     "valid": true
   },
@@ -26045,6 +26057,10 @@
   },
   {
     "text": "This install is air-gapped: it never connects to NexusCampus.",
+    "valid": true
+  },
+  {
+    "text": "This installation has not received a service status yet. It appears here after the next contact with the platform.",
     "valid": true
   },
   {
@@ -34696,6 +34712,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई रिपोर्ट नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई रिपोर्ट नहीं।",
     "valid": true
   },
@@ -34841,6 +34861,10 @@
   },
   {
     "text": "अभी कोई स्टोर पृष्ठ नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई स्थिति नहीं",
     "valid": true
   },
   {
@@ -36721,6 +36745,14 @@
   },
   {
     "text": "इस आवेदन को वापस लेने से यह सक्रिय राउंड से हट जाएगा।",
+    "valid": true
+  },
+  {
+    "text": "इस इंस्टॉलेशन के संचालक ने अभी नहीं बताया है कि आपका डेटा कहाँ रखा जाता है। कृपया उनसे पूछें।",
+    "valid": true
+  },
+  {
+    "text": "इस इंस्टॉलेशन को अभी सेवा की स्थिति नहीं मिली है। प्लेटफ़ॉर्म से अगले संपर्क के बाद यह यहाँ दिखेगी।",
     "valid": true
   },
   {
@@ -63120,6 +63152,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிறுவலுக்குச் சேவை நிலை இன்னும் கிடைக்கவில்லை. தளத்துடன் அடுத்த தொடர்புக்குப் பிறகு அது இங்கே தோன்றும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவல் தனிமைப்படுத்தப்பட்டது: NexusCampus உடன் ஒருபோதும் இணையாது.",
     "valid": true
   },
@@ -64276,6 +64312,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் அறிக்கை இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் அறிக்கை இல்லை.",
     "valid": true
   },
@@ -64549,6 +64589,10 @@
   },
   {
     "text": "இன்னும் நிறுவவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் நிலைத் தகவல் இல்லை",
     "valid": true
   },
   {
@@ -65393,6 +65437,10 @@
   },
   {
     "text": "உங்கள் தரவு இந்தச் சாவிகளால் மறையாக்கம் செய்யப்பட்டுள்ளது. நீங்கள் விலகும்போது சாவிகள் அழிக்கப்படும்; தரவை மீண்டும் ஒருபோதும் படிக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் தரவு எங்கே வைக்கப்படுகிறது என்பதை இந்த நிறுவலை இயக்குபவர் இன்னும் தெரிவிக்கவில்லை. அவரிடம் கேளுங்கள்.",
     "valid": true
   },
   {

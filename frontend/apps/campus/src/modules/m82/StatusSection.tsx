@@ -53,7 +53,9 @@ export function StatusSection({ format }: { readonly format: TrustFormat }) {
     <div className="space-y-6">
       <section className="space-y-4">
         <h2 className="text-section-title font-semibold">{t("m82.tab.status")}</h2>
-        {!status.data ? (
+        {status.data === null ? (
+          <EmptyState title={t("m82.status.none.title")} description={t("m82.status.none.body")} />
+        ) : !status.data ? (
           <TimeQueryState query={status} />
         ) : (
           <>

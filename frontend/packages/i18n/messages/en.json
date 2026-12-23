@@ -39423,6 +39423,14 @@
     "message": "Last checked {time}.",
     "description": "When the information was produced."
   },
+  "m82.status.none.title": {
+    "message": "No status yet",
+    "description": "Trust centre: shown when this installation has not received a service status from the platform yet"
+  },
+  "m82.status.none.body": {
+    "message": "This installation has not received a service status yet. It appears here after the next contact with the platform.",
+    "description": "Trust centre: explains why no service status is shown yet"
+  },
   "m82.component.api": {
     "message": "Data service",
     "description": "Part of the service."
@@ -39606,6 +39614,14 @@
   "m82.residency.companies": {
     "message": "Companies involved: {names}",
     "description": "Companies that process this institution's data."
+  },
+  "m82.residency.none.title": {
+    "message": "No report yet",
+    "description": "Trust centre: shown when the operator has not stated where data is kept"
+  },
+  "m82.residency.none.body": {
+    "message": "The operator of this installation has not stated yet where your data is kept. Please ask them.",
+    "description": "Trust centre: explains why there is no data location report"
   },
   "m82.store.database": {
     "message": "Records",
