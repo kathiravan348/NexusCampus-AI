@@ -6,6 +6,7 @@ import { designTokensJson } from "./design-tokens";
 import { paritySamplesJson } from "./parity";
 import { demoFixtures, demoFixturesJson } from "./export";
 import { STAGE6_ENTITLEMENTS, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS } from "./stage6-access";
+import { STAGE7_ENTITLEMENTS, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS } from "./stage7-access";
 import { roleId, SYSTEM_ROLE_KEYS } from "./ids";
 
 const EXPORTED = path.resolve(
@@ -403,33 +404,39 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
     }
   });
 
-  it("exports Stage 6 permissions, system-role grants and entitlements once", () => {
-    const { permissions, roles, entitlements, tenants } = demoFixtures();
-    const stage6Codes = STAGE6_PERMISSIONS.map(({ code }) => code);
-    const exportedCodes = permissions.map(({ code }) => code);
+  it.each([
+    [6, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS, STAGE6_ENTITLEMENTS],
+    [7, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS, STAGE7_ENTITLEMENTS],
+  ] as const)(
+    "exports Stage %i permissions, system-role grants and entitlements once",
+    (_, stagePermissions, stageGrants, stageEntitlements) => {
+      const { permissions, roles, entitlements, tenants } = demoFixtures();
+      const stageCodes = stagePermissions.map(({ code }) => code);
+      const exportedCodes = permissions.map(({ code }) => code);
 
-    expect(new Set(exportedCodes).size).toBe(exportedCodes.length);
-    for (const perm of STAGE6_PERMISSIONS) {
-      expect(permissions.filter(({ code }) => code === perm.code)).toEqual([perm]);
-    }
-
-    for (const { id: tenantId } of tenants) {
-      for (const key of SYSTEM_ROLE_KEYS) {
-        const role = roles.find(({ id }) => id === roleId(tenantId, key));
-        expect(role, `${tenantId}:${key}`).toBeDefined();
-        const roleStage6 = role!.permissions.filter((code) => stage6Codes.includes(code));
-        expect(roleStage6, `${tenantId}:${key}`).toEqual([...STAGE6_ROLE_PERMISSIONS[key]]);
+      expect(new Set(exportedCodes).size).toBe(exportedCodes.length);
+      for (const perm of stagePermissions) {
+        expect(permissions.filter(({ code }) => code === perm.code)).toEqual([perm]);
       }
-    }
 
-    for (const ent of STAGE6_ENTITLEMENTS) {
-      expect(
-        entitlements.filter(
-          ({ tenantId, moduleId }) => tenantId === ent.tenantId && moduleId === ent.moduleId,
-        ),
-      ).toEqual([ent]);
-    }
-  });
+      for (const { id: tenantId } of tenants) {
+        for (const key of SYSTEM_ROLE_KEYS) {
+          const role = roles.find(({ id }) => id === roleId(tenantId, key));
+          expect(role, `${tenantId}:${key}`).toBeDefined();
+          const roleCodes = role!.permissions.filter((code) => stageCodes.includes(code));
+          expect(roleCodes, `${tenantId}:${key}`).toEqual([...stageGrants[key]]);
+        }
+      }
+
+      for (const ent of stageEntitlements) {
+        expect(
+          entitlements.filter(
+            ({ tenantId, moduleId }) => tenantId === ent.tenantId && moduleId === ent.moduleId,
+          ),
+        ).toEqual([ent]);
+      }
+    },
+  );
 
   it("matches the committed backend seed file (run `pnpm --filter @nexus/mocks export:fixtures`)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(demoFixturesJson());

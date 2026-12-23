@@ -5416,6 +5416,228 @@
       "moduleId": "M85",
       "sensitive": false,
       "descriptionKey": "m85.permission.broadcastSend"
+    },
+    {
+      "code": "m73.group.read",
+      "moduleId": "M73",
+      "sensitive": false,
+      "descriptionKey": "m73.permission.groupRead"
+    },
+    {
+      "code": "m73.catalogue.manage",
+      "moduleId": "M73",
+      "sensitive": false,
+      "descriptionKey": "m73.permission.catalogueManage"
+    },
+    {
+      "code": "m73.settings.manage",
+      "moduleId": "M73",
+      "sensitive": false,
+      "descriptionKey": "m73.permission.settingsManage"
+    },
+    {
+      "code": "m73.franchise.manage",
+      "moduleId": "M73",
+      "sensitive": true,
+      "descriptionKey": "m73.permission.franchiseManage"
+    },
+    {
+      "code": "m73.comparison.decide",
+      "moduleId": "M73",
+      "sensitive": false,
+      "descriptionKey": "m73.permission.comparisonDecide"
+    },
+    {
+      "code": "m74.reports.read",
+      "moduleId": "M74",
+      "sensitive": false,
+      "descriptionKey": "m74.permission.reportsRead"
+    },
+    {
+      "code": "m74.reports.manage",
+      "moduleId": "M74",
+      "sensitive": false,
+      "descriptionKey": "m74.permission.reportsManage"
+    },
+    {
+      "code": "m74.reports.run",
+      "moduleId": "M74",
+      "sensitive": false,
+      "descriptionKey": "m74.permission.reportsRun"
+    },
+    {
+      "code": "m74.reports.export",
+      "moduleId": "M74",
+      "sensitive": true,
+      "descriptionKey": "m74.permission.reportsExport"
+    },
+    {
+      "code": "m74.schedules.manage",
+      "moduleId": "M74",
+      "sensitive": true,
+      "descriptionKey": "m74.permission.schedulesManage"
+    },
+    {
+      "code": "m74.dashboards.manage",
+      "moduleId": "M74",
+      "sensitive": false,
+      "descriptionKey": "m74.permission.dashboardsManage"
+    },
+    {
+      "code": "m75.integrations.read",
+      "moduleId": "M75",
+      "sensitive": false,
+      "descriptionKey": "m75.permission.integrationsRead"
+    },
+    {
+      "code": "m75.integrations.manage",
+      "moduleId": "M75",
+      "sensitive": true,
+      "descriptionKey": "m75.permission.integrationsManage"
+    },
+    {
+      "code": "m75.apiclients.manage",
+      "moduleId": "M75",
+      "sensitive": true,
+      "descriptionKey": "m75.permission.apiclientsManage"
+    },
+    {
+      "code": "m75.webhooks.manage",
+      "moduleId": "M75",
+      "sensitive": true,
+      "descriptionKey": "m75.permission.webhooksManage"
+    },
+    {
+      "code": "m76.marketplace.read",
+      "moduleId": "M76",
+      "sensitive": false,
+      "descriptionKey": "m76.permission.marketplaceRead"
+    },
+    {
+      "code": "m76.extensions.install",
+      "moduleId": "M76",
+      "sensitive": true,
+      "descriptionKey": "m76.permission.extensionsInstall"
+    },
+    {
+      "code": "m76.extensions.approve",
+      "moduleId": "M76",
+      "sensitive": true,
+      "descriptionKey": "m76.permission.extensionsApprove"
+    },
+    {
+      "code": "m77.apps.read",
+      "moduleId": "M77",
+      "sensitive": false,
+      "descriptionKey": "m77.permission.appsRead"
+    },
+    {
+      "code": "m77.apps.manage",
+      "moduleId": "M77",
+      "sensitive": false,
+      "descriptionKey": "m77.permission.appsManage"
+    },
+    {
+      "code": "m77.releases.submit",
+      "moduleId": "M77",
+      "sensitive": true,
+      "descriptionKey": "m77.permission.releasesSubmit"
+    },
+    {
+      "code": "m78.website.read",
+      "moduleId": "M78",
+      "sensitive": false,
+      "descriptionKey": "m78.permission.websiteRead"
+    },
+    {
+      "code": "m78.website.manage",
+      "moduleId": "M78",
+      "sensitive": false,
+      "descriptionKey": "m78.permission.websiteManage"
+    },
+    {
+      "code": "m78.pages.publish",
+      "moduleId": "M78",
+      "sensitive": true,
+      "descriptionKey": "m78.permission.pagesPublish"
+    },
+    {
+      "code": "m79.edge.read",
+      "moduleId": "M79",
+      "sensitive": false,
+      "descriptionKey": "m79.permission.edgeRead"
+    },
+    {
+      "code": "m79.edge.manage",
+      "moduleId": "M79",
+      "sensitive": true,
+      "descriptionKey": "m79.permission.edgeManage"
+    },
+    {
+      "code": "m79.enrolment.decide",
+      "moduleId": "M79",
+      "sensitive": true,
+      "descriptionKey": "m79.permission.enrolmentDecide"
+    },
+    {
+      "code": "m79.conflicts.resolve",
+      "moduleId": "M79",
+      "sensitive": true,
+      "descriptionKey": "m79.permission.conflictsResolve"
+    },
+    {
+      "code": "m80.devices.read",
+      "moduleId": "M80",
+      "sensitive": false,
+      "descriptionKey": "m80.permission.devicesRead"
+    },
+    {
+      "code": "m80.devices.manage",
+      "moduleId": "M80",
+      "sensitive": true,
+      "descriptionKey": "m80.permission.devicesManage"
+    },
+    {
+      "code": "m80.access.read",
+      "moduleId": "M80",
+      "sensitive": true,
+      "descriptionKey": "m80.permission.accessRead"
+    },
+    {
+      "code": "m80.energy.decide",
+      "moduleId": "M80",
+      "sensitive": false,
+      "descriptionKey": "m80.permission.energyDecide"
+    },
+    {
+      "code": "m81.sustainability.read",
+      "moduleId": "M81",
+      "sensitive": false,
+      "descriptionKey": "m81.permission.sustainabilityRead"
+    },
+    {
+      "code": "m81.sustainability.manage",
+      "moduleId": "M81",
+      "sensitive": false,
+      "descriptionKey": "m81.permission.sustainabilityManage"
+    },
+    {
+      "code": "m81.reports.approve",
+      "moduleId": "M81",
+      "sensitive": false,
+      "descriptionKey": "m81.permission.reportsApprove"
+    },
+    {
+      "code": "m82.trust.read",
+      "moduleId": "M82",
+      "sensitive": false,
+      "descriptionKey": "m82.permission.trustRead"
+    },
+    {
+      "code": "m82.residency.read",
+      "moduleId": "M82",
+      "sensitive": true,
+      "descriptionKey": "m82.permission.residencyRead"
     }
   ],
   "roles": [
@@ -5656,7 +5878,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -5901,7 +6160,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6015,7 +6311,11 @@
         "m67.placement.read",
         "m68.internship.read",
         "m85.emergency.read",
-        "m85.muster.record"
+        "m85.muster.record",
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -6064,7 +6364,8 @@
         "m65.sports.read",
         "m66.trips.read",
         "m66.consent.give",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6115,7 +6416,8 @@
         "m67.application.submit",
         "m68.internship.read",
         "m68.logbook.write",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6360,7 +6662,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6605,7 +6944,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6719,7 +7095,11 @@
         "m67.placement.read",
         "m68.internship.read",
         "m85.emergency.read",
-        "m85.muster.record"
+        "m85.muster.record",
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -6768,7 +7148,8 @@
         "m65.sports.read",
         "m66.trips.read",
         "m66.consent.give",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -6819,7 +7200,8 @@
         "m67.application.submit",
         "m68.internship.read",
         "m68.logbook.write",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -7064,7 +7446,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -7309,7 +7728,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -7423,7 +7879,11 @@
         "m67.placement.read",
         "m68.internship.read",
         "m85.emergency.read",
-        "m85.muster.record"
+        "m85.muster.record",
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -7472,7 +7932,8 @@
         "m65.sports.read",
         "m66.trips.read",
         "m66.consent.give",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -7523,7 +7984,8 @@
         "m67.application.submit",
         "m68.internship.read",
         "m68.logbook.write",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -7768,7 +8230,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8013,7 +8512,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8127,7 +8663,11 @@
         "m67.placement.read",
         "m68.internship.read",
         "m85.emergency.read",
-        "m85.muster.record"
+        "m85.muster.record",
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -8176,7 +8716,8 @@
         "m65.sports.read",
         "m66.trips.read",
         "m66.consent.give",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -8227,7 +8768,8 @@
         "m67.application.submit",
         "m68.internship.read",
         "m68.logbook.write",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -8472,7 +9014,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8717,7 +9296,44 @@
         "m85.emergency.read",
         "m85.emergency.manage",
         "m85.muster.record",
-        "m85.broadcast.send"
+        "m85.broadcast.send",
+        "m73.group.read",
+        "m73.catalogue.manage",
+        "m73.settings.manage",
+        "m73.franchise.manage",
+        "m73.comparison.decide",
+        "m74.reports.read",
+        "m74.reports.manage",
+        "m74.reports.run",
+        "m74.reports.export",
+        "m74.schedules.manage",
+        "m74.dashboards.manage",
+        "m75.integrations.read",
+        "m75.integrations.manage",
+        "m75.apiclients.manage",
+        "m75.webhooks.manage",
+        "m76.marketplace.read",
+        "m76.extensions.install",
+        "m76.extensions.approve",
+        "m77.apps.read",
+        "m77.apps.manage",
+        "m77.releases.submit",
+        "m78.website.read",
+        "m78.website.manage",
+        "m78.pages.publish",
+        "m79.edge.read",
+        "m79.edge.manage",
+        "m79.enrolment.decide",
+        "m79.conflicts.resolve",
+        "m80.devices.read",
+        "m80.devices.manage",
+        "m80.access.read",
+        "m80.energy.decide",
+        "m81.sustainability.read",
+        "m81.sustainability.manage",
+        "m81.reports.approve",
+        "m82.trust.read",
+        "m82.residency.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8831,7 +9447,11 @@
         "m67.placement.read",
         "m68.internship.read",
         "m85.emergency.read",
-        "m85.muster.record"
+        "m85.muster.record",
+        "m74.reports.read",
+        "m74.reports.run",
+        "m78.website.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "institution",
@@ -8880,7 +9500,8 @@
         "m65.sports.read",
         "m66.trips.read",
         "m66.consent.give",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -8931,7 +9552,8 @@
         "m67.application.submit",
         "m68.internship.read",
         "m68.logbook.write",
-        "m85.emergency.read"
+        "m85.emergency.read",
+        "m82.trust.read"
       ],
       "allowedScopeKinds": [
         "own"
@@ -11761,6 +12383,286 @@
     {
       "tenantId": "ten-hm",
       "moduleId": "M65",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M74",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M75",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M76",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M77",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M78",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M79",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M82",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M74",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M75",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M76",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M77",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M78",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M79",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M82",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M73",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M80",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M81",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M74",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M75",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M76",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M77",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M78",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M79",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M82",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M80",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M81",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M74",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M75",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M76",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M77",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M78",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M79",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M82",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M74",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M75",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M76",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M77",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M78",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M79",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M82",
       "enabled": true,
       "source": "plan",
       "expiresAt": null

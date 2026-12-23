@@ -3,7 +3,7 @@
 PostgreSQL 16 with pgvector (D47). Migrations are hand-written Alembic files in `backend/migrations/versions/`;
 `backend/tests/db/test_migrations.py` proves the SQLAlchemy models equal the migrated schema.
 
-Migrations: product `0116_roll_call_id`, Nexus Control `c0021_payment_links`.
+Migrations: product `0133_stage7_access`, Nexus Control `c0021_payment_links`.
 
 ## Platform
 
@@ -11,6 +11,7 @@ Migrations: product `0116_roll_call_id`, Nexus Control `c0021_payment_links`.
 |---|---|---|
 | — | Audit and events | [audit-events.md](database/platform/audit-events.md) |
 | — | Demo data | [demo-data.md](database/platform/demo-data.md) |
+| M73–M82 | Stage 7 access | [stage7-access.md](database/platform/stage7-access.md) |
 | M01 | Tables / Tenant freeze | [m01.md](database/platform/m01.md) |
 | M02 | Identity | [m02.md](database/platform/m02.md) |
 | M03 | Themes and fonts | [m03.md](database/platform/m03.md) |
