@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from nexus.agent.backup import libpq_url
 from nexus.agent.crypto import Header, read_header
+from nexus.agent.load_rules import advance_identities, lift_cross_table_checks, restore_cross_table_checks
 from nexus.agent.tenant_export import (
     ENCRYPTED_COLUMNS,
     FORMAT,
@@ -128,7 +129,7 @@ def _adapt_value(value: Any, udt_name: str) -> Any:
 
 def _insert_sql(table: str, cols: list[str], types: dict[str, tuple[str, str]]) -> sql.Composed:
     ph = [sql.SQL("%s::vector") if types[c][1] == "vector" else sql.SQL("%s") for c in cols]
-    return sql.SQL("INSERT INTO {} ({}) VALUES ({})").format(
+    return sql.SQL("INSERT INTO {} ({}) OVERRIDING SYSTEM VALUE VALUES ({})").format(
         sql.Identifier(table), sql.SQL(", ").join(sql.Identifier(c) for c in cols), sql.SQL(", ").join(ph)
     )
 
@@ -201,6 +202,7 @@ async def _run_import(
             for t_name, col, purpose, field in dec_specs:
                 dec_by_table.setdefault(t_name, []).append((col, purpose, field))
 
+            checks = lift_cross_table_checks(conn)
             for table, row in decrypt_export_rows(src, data_key, header):
                 if table not in expected:
                     raise TenantImportRefused(f"unexpected table {table} in stream")
@@ -237,6 +239,8 @@ async def _run_import(
 
             if seen != expected:
                 raise TenantImportRefused("imported row counts do not match export header")
+            restore_cross_table_checks(conn, checks)
+            advance_identities(conn)
             conn.execute("SET session_replication_role = origin")
 
     key_purposes.update(p for _, _, p, _ in dec_specs)

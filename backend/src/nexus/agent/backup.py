@@ -17,6 +17,7 @@ import psycopg
 from sqlalchemy.engine import make_url
 
 from nexus.agent.crypto import BackupCorrupt, Header, decrypt_stream, encrypt_stream, new_nonce_prefix, read_header
+from nexus.agent.load_rules import advance_identities, lift_cross_table_checks, restore_cross_table_checks
 
 FORMAT = "nexus-backup/1"
 SKIP_TABLES = {"alembic_version"}
@@ -128,6 +129,7 @@ def restore_backup(path: Path, key: bytes, target_owner_url: str) -> dict[str, i
             conn.execute("SET session_replication_role = replica")  # load in any order; constraints were valid
             # Migrations seed reference data (e.g. the permission catalogue); the backup's own rows replace it.
             conn.execute(f"TRUNCATE {', '.join(_ident(t) for t in target_tables)}")
+            checks = lift_cross_table_checks(conn)
             while (kind := reader.take(1)) != b"Z":
                 if kind != b"T":
                     raise BackupCorrupt("unexpected record")
@@ -140,6 +142,8 @@ def restore_backup(path: Path, key: bytes, target_owner_url: str) -> dict[str, i
                     if tag != b"E":
                         raise BackupCorrupt("unexpected record")
                 counts[table] = int(conn.execute(f"SELECT count(*) FROM {_ident(table)}").fetchone()[0])  # type: ignore[index]  # noqa: S608
+            restore_cross_table_checks(conn, checks)
+            advance_identities(conn)
             conn.execute("SET session_replication_role = origin")
     return counts
 
