@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMobileAppListings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { EditListing } from "./EditListing";
 import { card, MoreRows, PLATFORM_KEY, useFormats, useLanguageName } from "./shared";
 
 /** What people read in the app store, in its own language. Addresses are shown as text. */
@@ -46,6 +47,7 @@ export function ListingsTab() {
                     time: time(row.updatedAt),
                   })}
                 </p>
+                <EditListing row={row} />
               </li>
             ))}
           </ul>

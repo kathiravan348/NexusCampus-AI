@@ -173,3 +173,42 @@ export const MobileAppReleaseSchema = z
     }
   });
 export type MobileAppRelease = z.infer<typeof MobileAppReleaseSchema>;
+
+/** What an institution may change about its app; the app id and platforms are fixed (D275). */
+export const MobileAppProfileInputSchema = z.strictObject({
+  appName: NameSchema.max(30),
+  shortName: NameSchema.max(12),
+  defaultLocale: LocaleSchema,
+});
+export type MobileAppProfileInput = z.infer<typeof MobileAppProfileInputSchema>;
+
+export const MobileAppStatusInputSchema = z.strictObject({ status: z.enum(["active", "retired"]) });
+export type MobileAppStatusInput = z.infer<typeof MobileAppStatusInputSchema>;
+
+export const MobileAppStoreListingInputSchema = z.strictObject({
+  title: trimmed(30),
+  shortDescription: trimmed(80),
+  description: trimmed(4000),
+  privacyPolicyUrl: HttpsUrlSchema,
+  supportUrl: HttpsUrlSchema,
+});
+export type MobileAppStoreListingInput = z.infer<typeof MobileAppStoreListingInputSchema>;
+
+/** Asks for a build. The server gives its number, web version and signing key. */
+export const MobileAppBuildInputSchema = z.strictObject({
+  profileId: IdSchema,
+  platform: MobileAppPlatformSchema,
+  version: z.string().regex(/^\d{1,4}\.\d{1,4}\.\d{1,4}$/),
+});
+export type MobileAppBuildInput = z.infer<typeof MobileAppBuildInputSchema>;
+
+/** Sends a finished build to one track, in the sender's name. */
+export const MobileAppReleaseInputSchema = z.strictObject({
+  buildId: IdSchema,
+  track: MobileAppReleaseTrackSchema,
+});
+export type MobileAppReleaseInput = z.infer<typeof MobileAppReleaseInputSchema>;
+
+/** Replaces a key; a leaked one is withdrawn. No request or answer carries key material. */
+export const MobileAppKeyReplaceInputSchema = z.strictObject({ leaked: z.boolean() });
+export type MobileAppKeyReplaceInput = z.infer<typeof MobileAppKeyReplaceInputSchema>;

@@ -3,6 +3,7 @@ import { useText } from "@nexus/i18n";
 import { useMobileAppSigningKeys } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ReplaceKey } from "./ReplaceKey";
 import { card, MoreRows, PLATFORM_KEY, useFormats } from "./shared";
 
 const KEY = {
@@ -48,6 +49,7 @@ export function SigningKeysTab() {
                     {t("m77.key.ended", { time: time(row.rotatedAt) })}
                   </p>
                 )}
+                <ReplaceKey row={row} />
               </li>
             ))}
           </ul>

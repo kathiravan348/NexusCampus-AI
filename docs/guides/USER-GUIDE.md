@@ -1022,7 +1022,18 @@ Open **Mobile apps** to see your institution's own app.
 - **Store pages** shows the texts that people read in the app stores, in each language.
 - **Signing keys** appears only for people who manage apps or send releases. It shows which key signs which app. The key itself is never shown.
 
-Nothing can be changed here yet. This screen needs an internet connection.
+**With the right to manage apps**
+
+- **Edit** changes the app's name, the name under the icon and the main language, or the texts of a store page. People see the change with the next version.
+- **Ask for a build** makes a new version. It must be higher than the last one, and only one build per platform runs at a time. **Stop** ends a build that is under way.
+- **Start using** puts a draft app into use. **Retire** ends an app for good; people who have it keep it.
+
+**With the right to send releases**
+
+- **Send to the store** sends a finished build in your name. **For everyone** can be chosen only after testers had that build. **Take back** works until the store has made it available.
+- **Replace** gives an app a new signing key. Tick the box if someone else may have seen the old key: builds signed with it can then no longer be sent.
+
+This screen needs an internet connection.
 
 ## Campus servers
 
