@@ -48,6 +48,7 @@ class EncryptedField:
 #: Columns encrypted with `FieldCipher`: `(table, column) -> EncryptedField(purpose, field_path)`.
 #: Stage 1-2 tables have no `FieldCipher`-encrypted columns yet; Stage 3+ sensitive columns register here.
 ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
+    ("webhook_subscriptions", "signing_secret"): EncryptedField("tenant_data", "webhook_subscriptions.signing_secret"),
     ("pos_sales", "override_reason"): EncryptedField("field_health", "pos_sales.override_reason"),
     ("out_passes", "reason"): EncryptedField("field_health", "out_passes.reason"),
     ("bed_allocations", "ended_reason"): EncryptedField("tenant_data", "bed_allocations.ended_reason"),
