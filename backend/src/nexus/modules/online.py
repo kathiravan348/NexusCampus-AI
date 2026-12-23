@@ -70,9 +70,10 @@ async def _claim(auth: Authorized, request: Request, module: str, *, once: bool)
 
 
 def online_writer(
-    module: str, permission: str, *, once: bool = False, staff: bool = True
+    module: str, permission: str, *, once: bool = False, staff: bool = True, in_turn: bool = True
 ) -> Callable[..., AsyncIterator[Writer]]:
-    """Guard of one online write. `once`: the answer holds a secret, so the same key again is refused with 409."""
+    """Guard of one online write. `once`: the answer holds a secret, so the same key again is refused with 409.
+    `in_turn=False`: it changes nothing that another write checks, so it does not wait for them."""
     guard = require(permission, module)
     transaction = asynccontextmanager(guard)
 
@@ -85,7 +86,8 @@ def online_writer(
                 if staff and actor is None:
                     raise forbidden()
                 scope = f"{module}:{auth.ctx.tenant.tenant_id}"
-                await auth.ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
+                if in_turn:
+                    await auth.ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
                 await _claim(auth, request, module, once=once)
                 yield Writer(auth, permission, actor)
         except SQLAlchemyError:

@@ -1,9 +1,10 @@
 """M74 response and input contracts (`frontend/packages/contracts/src/bi.ts`)."""
 
+import json
 import re
 from collections.abc import Hashable, Sequence
 from datetime import datetime
-from typing import Annotated, Any, Literal, Self
+from typing import Annotated, Literal, Self
 from urllib.parse import urlsplit
 
 from pydantic import AfterValidator, BeforeValidator, Field, JsonValue, model_validator
@@ -55,6 +56,9 @@ class ReportFilter(WriteInput):
 
     @model_validator(mode="after")
     def shape(self) -> Self:
+        # Refused here: the database cannot keep a zero character or a number without end.
+        if "\\u0000" in json.dumps(self.value, allow_nan=False):
+            raise ValueError("The value cannot be stored")
         size = len(self.value) if isinstance(self.value, list) else None
         if (self.op == "is_null") != (self.value is None):
             raise ValueError("Null is required iff is_null")
@@ -282,26 +286,3 @@ class DraftDecisionIn(WriteInput):
         if (self.decision == "accepted") != ("name" in self.model_fields_set and self.name is not None):
             raise invalid_field("name")
         return self
-
-
-class ColumnOut(Contract):
-    field: str
-    type: FieldType
-    fn: Fn | None
-
-
-class ResultOut(Contract):
-    """Rows are only in this answer; the server never keeps them (D263)."""
-
-    run: RunOut
-    columns: list[ColumnOut]
-    rows: list[list[Any]]
-
-
-class ExportIn(WriteInput):
-    format: FileFormat
-
-
-class FileLinkOut(Contract):
-    url: str
-    expires_at: datetime

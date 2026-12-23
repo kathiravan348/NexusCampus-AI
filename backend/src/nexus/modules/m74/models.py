@@ -72,7 +72,7 @@ class Run(Row, Base):
         sa.CheckConstraint("format IN ('screen', 'csv', 'xlsx', 'pdf')", name="format"),
         sa.CheckConstraint("(status = 'succeeded') = (row_count IS NOT NULL) AND row_count >= 0", name="rows"),
         sa.CheckConstraint("(status = 'succeeded' AND format <> 'screen') = (file_id IS NOT NULL)", name="file"),
-        sa.CheckConstraint("storage_key IS NULL OR file_id IS NOT NULL", name="storage"),
+        sa.CheckConstraint("storage_key IS NULL OR (format <> 'screen' AND status <> 'queued')", name="storage"),
         sa.CheckConstraint("(status = 'failed') = (error_code IS NOT NULL)", name="error"),
         sa.CheckConstraint("(status <> 'queued') = (started_at IS NOT NULL)", name="started"),
         sa.CheckConstraint("(status IN ('succeeded', 'failed')) = (finished_at IS NOT NULL)", name="finished"),
@@ -87,11 +87,14 @@ class Run(Row, Base):
     )
 
     report_id: Mapped[str] = mapped_column(sa.String(128))
+    #: The schedule that asked for it, if any; kept after the schedule is removed.
+    schedule_id: Mapped[str | None] = mapped_column(sa.String(128))
     requested_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     status: Mapped[str] = mapped_column(sa.String(16))
     format: Mapped[str] = mapped_column(sa.String(8))
     row_count: Mapped[int | None] = mapped_column(sa.Integer())
     file_id: Mapped[str | None] = mapped_column(sa.String(128))
+    #: Set before the upload, so a file that was cut off is found and deleted too.
     storage_key: Mapped[str | None] = mapped_column(sa.Text())
     error_code: Mapped[str | None] = mapped_column(sa.String(60))
     started_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
