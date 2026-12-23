@@ -1,0 +1,74 @@
+import type { ReportDefinition } from "@nexus/contracts";
+import { useText } from "@nexus/i18n";
+import { useReportAudience, useShareReport } from "@nexus/services";
+import { Checkbox } from "@nexus/ui-core";
+import { useState } from "react";
+import { ActionResult, ConfirmButton, useOnlineAction } from "../../app/OnlineAction";
+import { TimeQueryState } from "../m49/StaffPicker";
+
+/** Shares the viewer's own report with staff roles, or makes it private again (D266). */
+export function ShareReport({ report }: { readonly report: ReportDefinition }) {
+  const t = useText();
+  const action = useOnlineAction();
+  const share = useShareReport();
+  const audience = useReportAudience();
+  const [chosen, setChosen] = useState<readonly string[]>(report.sharedRoleIds);
+  const roles = audience.data?.roles;
+  return (
+    <div className="space-y-2">
+      <ConfirmButton
+        action={action}
+        label={t("m74.share.open")}
+        confirmLabel={t("m74.edit.save")}
+        title={t("m74.share.title")}
+        description={t("m74.share.body")}
+        ready={roles !== undefined}
+        onOpen={() => setChosen(report.sharedRoleIds)}
+        onConfirm={() =>
+          action.run(
+            () => share.mutateAsync({ id: report.id, input: { sharedRoleIds: [...chosen] } }),
+            chosen.length > 0 ? "m74.share.done" : "m74.share.private",
+          )
+        }
+      >
+        {roles ? (
+          <Choices label={t("m74.share.roles")} rows={roles} chosen={chosen} onChange={setChosen} />
+        ) : (
+          <TimeQueryState query={audience} />
+        )}
+      </ConfirmButton>
+      <ActionResult action={action} />
+    </div>
+  );
+}
+
+/** A list of names to tick. */
+export function Choices({
+  label,
+  rows,
+  chosen,
+  onChange,
+}: {
+  readonly label: string;
+  readonly rows: readonly { readonly id: string; readonly name: string }[];
+  readonly chosen: readonly string[];
+  readonly onChange: (chosen: readonly string[]) => void;
+}) {
+  return (
+    <fieldset className="space-y-2">
+      <legend className="font-semibold">{label}</legend>
+      <div className="max-h-48 space-y-2 overflow-y-auto p-1">
+        {rows.map(({ id, name }) => (
+          <Checkbox
+            key={id}
+            label={name}
+            checked={chosen.includes(id)}
+            onCheckedChange={(on) =>
+              onChange(on === true ? [...chosen, id] : chosen.filter((other) => other !== id))
+            }
+          />
+        ))}
+      </div>
+    </fieldset>
+  );
+}

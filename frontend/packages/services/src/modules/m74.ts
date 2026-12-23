@@ -3,6 +3,7 @@ import {
   DatasetSchema,
   NlReportDraftSchema,
   PAGE_SIZE_MAX,
+  ReportAudienceSchema,
   ReportDefinitionSchema,
   ReportRunSchema,
   ReportScheduleSchema,
@@ -69,6 +70,16 @@ export function useReportDrafts(filters: { readonly decision?: NlReportDraft["de
     (s) => queryKeys.m74.drafts(s, filters),
     (c, signal) => c.get("/report-drafts", DraftPage, { ...all, ...filters }, { signal }),
     true,
+    NO_PERSIST,
+  );
+}
+
+/** Names of the roles and staff a report can be shared with or sent to (D266); never kept on the device. */
+export function useReportAudience(enabled = true) {
+  return useScopedQuery(
+    (s) => queryKeys.m74.audience(s),
+    (c, signal) => c.get("/report-audience", ReportAudienceSchema, {}, { signal }),
+    enabled,
     NO_PERSIST,
   );
 }

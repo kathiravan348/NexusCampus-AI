@@ -3,8 +3,9 @@ import { formatDateTime, formatNumber, useText } from "@nexus/i18n";
 import { useReportSchedules } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { NewSchedule, ScheduleActions } from "./ScheduleEditor";
 import { ScheduleSwitch } from "./ScheduleSwitch";
-import { card, MoreRows, useFormatLocale, useReportName } from "./shared";
+import { card, MoreRows, useFormatLocale, useReportName, weekdayName } from "./shared";
 
 /** Schedules of the reports the viewer may open. Mounted only with `m74.schedules.manage`. */
 export function SchedulesTab() {
@@ -17,10 +18,7 @@ export function SchedulesTab() {
   const when = (row: ReportSchedule) => {
     const time = row.timeOfDay;
     if (row.weekday !== null) {
-      // 4 January 2026 is a Sunday; weekday 0 is Sunday.
-      const day = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
-        new Date(Date.UTC(2026, 0, 4 + row.weekday)),
-      );
+      const day = weekdayName(row.weekday, locale);
       return t("m74.schedule.weekly", { day, time });
     }
     if (row.dayOfMonth !== null) {
@@ -33,6 +31,7 @@ export function SchedulesTab() {
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m74.tab.schedules")}</h2>
       <p className="text-text-secondary">{t("m74.schedule.intro")}</p>
+      <NewSchedule />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -66,6 +65,7 @@ export function SchedulesTab() {
                   </p>
                 )}
                 <ScheduleSwitch row={row} />
+                <ScheduleActions row={row} />
               </li>
             ))}
           </ul>

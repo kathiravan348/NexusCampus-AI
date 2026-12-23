@@ -35983,6 +35983,70 @@
     "message": "Resumed.",
     "description": "Shown after resuming a report schedule."
   },
+  "m74.schedule.new": {
+    "message": "New schedule",
+    "description": "Button and heading for making a schedule."
+  },
+  "m74.schedule.edit": {
+    "message": "Edit this schedule",
+    "description": "Heading of the dialog that changes a schedule."
+  },
+  "m74.schedule.formBody": {
+    "message": "Each person is sent the report as their own rights show it. Somebody who may not open the report is sent nothing.",
+    "description": "Explains what the receivers of a scheduled report get."
+  },
+  "m74.schedule.report": {
+    "message": "Report",
+    "description": "Field for the report that a schedule sends."
+  },
+  "m74.schedule.frequency": {
+    "message": "How often",
+    "description": "Field for how often a report is sent."
+  },
+  "m74.schedule.everyDay": {
+    "message": "Every day",
+    "description": "A report that is sent daily."
+  },
+  "m74.schedule.everyWeek": {
+    "message": "Every week",
+    "description": "A report that is sent weekly."
+  },
+  "m74.schedule.everyMonth": {
+    "message": "Every month",
+    "description": "A report that is sent monthly."
+  },
+  "m74.schedule.weekday": {
+    "message": "Day of the week",
+    "description": "Field for the day on which a report is sent."
+  },
+  "m74.schedule.dayOfMonth": {
+    "message": "Day of the month",
+    "description": "Field for the day on which a report is sent."
+  },
+  "m74.schedule.time": {
+    "message": "Time",
+    "description": "Field for the time at which a report is sent."
+  },
+  "m74.schedule.format": {
+    "message": "Kind of file",
+    "description": "Field for the kind of file that is sent."
+  },
+  "m74.schedule.sendTo": {
+    "message": "Send to",
+    "description": "Heading of the list of staff who are sent a report."
+  },
+  "m74.schedule.privateReport": {
+    "message": "This report is private, so it can be sent to its owner only. Share it first to send it to others.",
+    "description": "Explains why only one person can be chosen."
+  },
+  "m74.schedule.deleteTitle": {
+    "message": "Delete this schedule?",
+    "description": "Question before deleting a schedule."
+  },
+  "m74.schedule.deleteBody": {
+    "message": "The report is no longer sent to anyone. The report itself stays.",
+    "description": "Explains deleting a schedule."
+  },
   "m74.draft.save": {
     "message": "Save as report",
     "description": "Button that saves an AI draft as a report."
@@ -36034,6 +36098,30 @@
   "m74.decision.rejected": {
     "message": "Rejected",
     "description": "Decision on an AI draft."
+  },
+  "m74.share.open": {
+    "message": "Share",
+    "description": "Button that shares a report."
+  },
+  "m74.share.title": {
+    "message": "Share this report",
+    "description": "Heading of the dialog that shares a report."
+  },
+  "m74.share.body": {
+    "message": "People with a chosen role can open this report. Each of them sees only data that they may read themselves.",
+    "description": "Explains what sharing a report does."
+  },
+  "m74.share.roles": {
+    "message": "Roles (none keeps it private)",
+    "description": "Heading of the list of roles that can open a report."
+  },
+  "m74.share.done": {
+    "message": "Shared.",
+    "description": "Shown after sharing a report."
+  },
+  "m74.share.private": {
+    "message": "Only you can see this report now.",
+    "description": "Shown after a report became private."
   },
   "m75.permission.integrationsRead": {
     "message": "View integrations",

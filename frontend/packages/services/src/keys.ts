@@ -894,6 +894,7 @@ export const queryKeys = {
     runs: (s: KeyScope, filters: unknown) => scoped(s, "m74", "runs", filters),
     schedules: (s: KeyScope, filters: unknown) => scoped(s, "m74", "schedules", filters),
     drafts: (s: KeyScope, filters: unknown) => scoped(s, "m74", "drafts", filters),
+    audience: (s: KeyScope) => scoped(s, "m74", "audience"),
   },
   m75: {
     connections: (s: KeyScope, filters: unknown) => scoped(s, "m75", "connections", filters),
