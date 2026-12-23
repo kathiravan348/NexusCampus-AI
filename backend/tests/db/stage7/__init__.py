@@ -20,6 +20,7 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "edge_passes",
     "edge_sync_conflicts",
     "edge_health",
     "edge_enrolments",

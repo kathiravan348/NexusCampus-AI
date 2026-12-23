@@ -56,6 +56,7 @@ export {
   type OutboxMutationResult,
   type OutboxSend,
 } from "./mutation";
+export { useEdgeCopyTime } from "./edge";
 export { queryKeys, type KeyScope } from "./keys";
 export {
   HEARTBEAT_MS,

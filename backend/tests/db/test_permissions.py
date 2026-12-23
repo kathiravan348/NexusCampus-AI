@@ -211,6 +211,12 @@ PUBLIC = {
     # Websites of schools for visitors: published pages only, no sign-in (D297, NEX-697).
     # Which apps belong to this address (D299, NEX-699): app ids and fingerprints only.
     "/.well-known/assetlinks.json",
+    # A campus server shows its own secret, not a session (D301, NEX-701).
+    "/api/v1/edge-hub/join",
+    "/api/v1/edge-hub/state",
+    "/api/v1/edge-hub/report",
+    "/api/v1/edge-hub/passes",
+    "/api/v1/edge-hub/forward",
     "/site/{site_id}/{path:path}",
     "/own-site/{path:path}",
     # LTI tools (D293) hold no session: a tool signs in with its own key and then calls with its own token.

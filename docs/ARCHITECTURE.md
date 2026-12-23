@@ -65,7 +65,8 @@ apps/control          Nexus Control (provider platform, Stage 2) — same ui-cor
   server is the authority; each module declares its merge rule (`LWW-audited`, `append-only`, or `manual-review-only`
   — e.g. attendance: last mark per learner per session wins with audit; payments/grades/custody: flagged as conflict).
 - **L3:** the module's needed reference data is pre-synced to the device or Edge node; Edge node exposes the same API
-  locally and syncs to the region cell through the same outbox protocol. Priority sync sends safety/gate/attendance
+  locally and syncs to the region cell through the same outbox protocol (D301: every change runs as
+  the person who made it). Priority sync sends safety/gate/attendance
   before media uploads.
 - Device encryption uses WebCrypto (`AES-GCM`) with a per-user, non-extractable `CryptoKey` stored in IndexedDB, so
   offline data survives app and phone restarts; shared campus devices support quick user switching with idle lock/PIN.

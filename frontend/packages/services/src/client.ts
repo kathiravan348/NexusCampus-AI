@@ -1,5 +1,6 @@
 import { ApiErrorSchema, type ApiError } from "@nexus/contracts";
 import { API_BASE, type DataMode } from "./config";
+import { noteEdge } from "./edge";
 
 /** Any schema with `parse` — a Zod schema from `@nexus/contracts` or a response schema built from them. */
 export interface Parser<T> {
@@ -8,7 +9,10 @@ export interface Parser<T> {
 
 export type ApiErrorBody = ApiError["error"];
 
-/** Every failed call: `status` 0 + `offline` = the network was unreachable; else the HTTP status. */
+/**
+ * Every failed call: `offline` = no network, or a campus server without internet; else the HTTP status. Status 202 =
+ * a campus server holds the change and will send it on (D301).
+ */
 export class ApiRequestError extends Error {
   readonly status: number;
   readonly error: ApiErrorBody;
@@ -166,6 +170,11 @@ export class ApiClient {
       throw new ApiRequestError(0, { code: "internal", message: "Network unreachable" }, true);
     }
 
+    const edge = this.options.mode === "real" ? noteEdge(response.headers) : null;
+    if (edge === "held") {
+      throw new ApiRequestError(202, { code: "internal", message: "Held by the campus server" });
+    }
+
     let json: unknown;
     try {
       json = await readJson(response);
@@ -184,6 +193,7 @@ export class ApiClient {
         parsed.success
           ? parsed.data.error
           : { code: "internal", message: `HTTP ${response.status}` },
+        edge === "offline",
       );
     }
 

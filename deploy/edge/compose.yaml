@@ -1,0 +1,34 @@
+# Campus server (M79, D301): one container in front of the app on a campus. See README.md.
+name: nexuscampus-edge
+
+services:
+  edge:
+    image: ${NEXUS_IMAGE_API:?set it to the release image of your main server}
+    command: ["nexus-edge", "run", "--cert", "/edge/tls/tls.crt", "--cert-key", "/edge/tls/tls.key"]
+    ports:
+      - "${NEXUS_EDGE_PORT:-443}:8443"
+    volumes:
+      - edge-data:/edge/data
+      # On another disk than the data, so that neither disk alone can be read.
+      - ${NEXUS_EDGE_KEY_DIR:?a folder for the key, not on the data disk}:/edge/key
+      - ${NEXUS_EDGE_TLS_DIR:?a folder with tls.crt and tls.key}:/edge/tls:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import ssl, urllib.request as u;
+          u.urlopen('https://127.0.0.1:8443/edge/healthz', timeout=2, context=ssl._create_unverified_context())
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  edge-data:

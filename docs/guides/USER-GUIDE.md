@@ -1065,6 +1065,10 @@ A campus server keeps important work going when the internet is down, and sends 
 
 - **Keep the central record**, or **Use the campus server's change** where that is allowed. For a safety record only the central one can be kept.
 
+**While the internet is away** and a campus server is there, the top of the app shows **Offline** and how old the data is. Gate,
+bus, canteen, card, headcount, handover and emergency entries work as usual and are sent later. You need to have signed in
+on this network during the last seven days. Signing in and all other work wait for the internet.
+
 This screen needs an internet connection, because an old copy of a server's state would mislead.
 
 ## Smart campus
