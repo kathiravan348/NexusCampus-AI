@@ -3236,6 +3236,10 @@
     "valid": true
   },
   {
+    "text": "Approve {name}?",
+    "valid": true
+  },
+  {
     "text": "Approved",
     "valid": true
   },
@@ -3384,6 +3388,14 @@
     "valid": true
   },
   {
+    "text": "Ask to add",
+    "valid": true
+  },
+  {
+    "text": "Ask to add {name} {version}?",
+    "valid": true
+  },
+  {
     "text": "Ask your administrator about adding it to the institution's plan.",
     "valid": true
   },
@@ -3397,6 +3409,10 @@
   },
   {
     "text": "Asked {time}",
+    "valid": true
+  },
+  {
+    "text": "Asked. Someone who may approve has to allow it.",
     "valid": true
   },
   {
@@ -12088,6 +12104,10 @@
     "valid": true
   },
   {
+    "text": "Install",
+    "valid": true
+  },
+  {
     "text": "Install & updates",
     "valid": true
   },
@@ -12097,6 +12117,10 @@
   },
   {
     "text": "Install extensions",
+    "valid": true
+  },
+  {
+    "text": "Install {name}?",
     "valid": true
   },
   {
@@ -12456,6 +12480,10 @@
     "valid": true
   },
   {
+    "text": "It can do only what you tick here. Without a right it needs, a part of it may not work.",
+    "valid": true
+  },
+  {
     "text": "It can use the API again with the same secret.",
     "valid": true
   },
@@ -12484,7 +12512,15 @@
     "valid": true
   },
   {
+    "text": "It is not installed. It can be asked for again.",
+    "valid": true
+  },
+  {
     "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
+    "valid": true
+  },
+  {
+    "text": "It starts working for your institution at once, with the rights that were allowed.",
     "valid": true
   },
   {
@@ -12493,6 +12529,10 @@
   },
   {
     "text": "It stops at once and for good. To connect again, make a new one.",
+    "valid": true
+  },
+  {
+    "text": "It stops at once and loses every right. To use it again, it must be asked for and approved again.",
     "valid": true
   },
   {
@@ -23356,6 +23396,10 @@
     "valid": true
   },
   {
+    "text": "Someone who may approve decides what it is allowed to do.",
+    "valid": true
+  },
+  {
     "text": "Something went wrong",
     "valid": true
   },
@@ -26040,6 +26084,14 @@
     "valid": true
   },
   {
+    "text": "Turn down",
+    "valid": true
+  },
+  {
+    "text": "Turn down {name}?",
+    "valid": true
+  },
+  {
     "text": "Turn {module} on",
     "valid": true
   },
@@ -27636,6 +27688,10 @@
     "valid": true
   },
   {
+    "text": "What it may do",
+    "valid": true
+  },
+  {
     "text": "What it may do ({count} ticked)",
     "valid": true
   },
@@ -28157,6 +28213,10 @@
   },
   {
     "text": "You do not have permission to save this change.",
+    "valid": true
+  },
+  {
+    "text": "You do not have this right, so you cannot give it.",
     "valid": true
   },
   {
@@ -30884,6 +30944,14 @@
     "valid": true
   },
   {
+    "text": "{name} {version} जोड़ने का अनुरोध करें?",
+    "valid": true
+  },
+  {
+    "text": "{name} {version} சேர்க்கக் கேட்கவா?",
+    "valid": true
+  },
+  {
     "text": "{name} · {date} · {time}",
     "valid": true
   },
@@ -30912,11 +30980,23 @@
     "valid": true
   },
   {
+    "text": "{name} को अस्वीकार करें?",
+    "valid": true
+  },
+  {
     "text": "{name} को डिस्कनेक्ट करें?",
     "valid": true
   },
   {
+    "text": "{name} को मंज़ूरी दें?",
+    "valid": true
+  },
+  {
     "text": "{name} को सौंपा गया",
+    "valid": true
+  },
+  {
+    "text": "{name} को स्थापित करें?",
     "valid": true
   },
   {
@@ -31021,6 +31101,22 @@
   },
   {
     "text": "{name} சேவையைத் துண்டிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} நீட்டிப்புக்கு ஒப்புதல் அளிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} நீட்டிப்பை அகற்றவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} நீட்டிப்பை நிராகரிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} நீட்டிப்பை நிறுவவா?",
     "valid": true
   },
   {
@@ -32693,6 +32789,10 @@
   },
   {
     "text": "अनुरोध भेज दिया गया",
+    "valid": true
+  },
+  {
+    "text": "अनुरोध भेजा गया। मंज़ूरी देने वाले को इसे अनुमति देनी होगी।",
     "valid": true
   },
   {
@@ -36232,6 +36332,10 @@
     "valid": true
   },
   {
+    "text": "इसे क्या करने की अनुमति होगी, यह मंज़ूरी देने वाला तय करेगा।",
+    "valid": true
+  },
+  {
     "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
     "valid": true
   },
@@ -36253,6 +36357,10 @@
   },
   {
     "text": "इसे स्थानांतरित किया जा रहा है या यह NexusCampus छोड़ रहा है। आप अभी भी साइन इन कर सकते हैं और सब कुछ पढ़ सकते हैं, लेकिन बदलाव सहेजे नहीं जाते।",
+    "valid": true
+  },
+  {
+    "text": "इसे स्थापित नहीं किया जाएगा। इसका अनुरोध फिर किया जा सकता है।",
     "valid": true
   },
   {
@@ -41833,6 +41941,10 @@
   },
   {
     "text": "जोड़ या औसत के साथ अधिकतम 3 फ़ील्ड दिखाएँ।",
+    "valid": true
+  },
+  {
+    "text": "जोड़ने का अनुरोध करें",
     "valid": true
   },
   {
@@ -50028,6 +50140,10 @@
     "valid": true
   },
   {
+    "text": "यह अनुमति आपके पास नहीं है, इसलिए आप इसे दे नहीं सकते।",
+    "valid": true
+  },
+  {
     "text": "यह अनुमान क्यों",
     "valid": true
   },
@@ -50168,6 +50284,14 @@
     "valid": true
   },
   {
+    "text": "यह केवल वही कर सकेगा जो आप यहाँ चुनते हैं। ज़रूरी अनुमति के बिना इसका कोई भाग काम न करे, ऐसा हो सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह क्या कर सकता है",
+    "valid": true
+  },
+  {
     "text": "यह क्या कर सकता है ({count} चुने गए)",
     "valid": true
   },
@@ -50269,6 +50393,14 @@
   },
   {
     "text": "यह तुरंत और हमेशा के लिए बंद हो जाएगा। फिर जोड़ने के लिए नया बनाएँ।",
+    "valid": true
+  },
+  {
+    "text": "यह तुरंत रुक जाएगा और इसकी सभी अनुमतियाँ हट जाएँगी। फिर इस्तेमाल के लिए दोबारा अनुरोध और मंज़ूरी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "यह दी गई अनुमतियों के साथ आपके संस्थान के लिए तुरंत काम करने लगेगा।",
     "valid": true
   },
   {
@@ -56852,6 +56984,10 @@
     "valid": true
   },
   {
+    "text": "स्थापित करें",
+    "valid": true
+  },
+  {
     "text": "स्थायी",
     "valid": true
   },
@@ -58228,11 +58364,27 @@
     "valid": true
   },
   {
+    "text": "அது உடனே நின்று எல்லா உரிமைகளையும் இழக்கும். மீண்டும் பயன்படுத்த, மறுபடியும் கேட்டு ஒப்புதல் பெற வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "அது என்ன செய்யலாம்",
+    "valid": true
+  },
+  {
+    "text": "அது என்ன செய்யலாம் என்பதை ஒப்புதல் தருபவர் முடிவு செய்வார்.",
+    "valid": true
+  },
+  {
     "text": "அது செயல்படவில்லை. பக்கத்தை மீண்டும் ஏற்றி முயலவும்.",
     "valid": true
   },
   {
     "text": "அது செயல்படவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அது நிறுவப்படாது. மீண்டும் கேட்கலாம்.",
     "valid": true
   },
   {
@@ -58349,6 +58501,10 @@
   },
   {
     "text": "அனுமதிகள்",
+    "valid": true
+  },
+  {
+    "text": "அனுமதிக்கப்பட்ட உரிமைகளுடன் அது உங்கள் நிறுவனத்திற்கு உடனே இயங்கத் தொடங்கும்.",
     "valid": true
   },
   {
@@ -60761,6 +60917,10 @@
   },
   {
     "text": "இந்த இறக்குமதிப் பணி இல்லை அல்லது வேறொரு நிறுவனத்தைச் சேர்ந்தது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த உரிமை உங்களிடம் இல்லை, எனவே நீங்கள் அதை அளிக்க முடியாது.",
     "valid": true
   },
   {
@@ -68160,6 +68320,10 @@
     "valid": true
   },
   {
+    "text": "கேட்கப்பட்டது. ஒப்புதல் தருபவர் இதை அனுமதிக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "கேட்ட நேரம்: {time}",
     "valid": true
   },
@@ -70237,6 +70401,10 @@
   },
   {
     "text": "சேரும் தேதி",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கக் கேள்",
     "valid": true
   },
   {
@@ -73980,6 +74148,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவு",
+    "valid": true
+  },
+  {
     "text": "நிறைவடைந்த இந்த மதிப்பாய்வுக்கு இறுதி ஒப்புதல் அளிக்க விரும்புவதை உறுதிப்படுத்தவும்.",
     "valid": true
   },
@@ -74261,6 +74433,10 @@
   },
   {
     "text": "நீங்கள் இங்கே குறிப்பதை மட்டுமே இது செய்யும்; நீங்களே செய்யக்கூடியதை மட்டுமே குறிக்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் இங்கே குறியிடுவதை மட்டுமே அது செய்ய முடியும். தேவையான உரிமை இல்லாவிட்டால் அதன் ஒரு பகுதி இயங்காமல் போகலாம்.",
     "valid": true
   },
   {

@@ -4,6 +4,7 @@ import { useExtensionVersions, useMarketplaceExtensions } from "@nexus/services"
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { AskButton } from "./AskButton";
 import { card, MoreRows, useFormats } from "./shared";
 
 const KIND_KEY = {
@@ -41,10 +42,9 @@ export function CatalogueTab() {
               <ExtensionCard
                 key={row.id}
                 extension={row}
-                version={versions.data?.items
+                versions={(versions.data?.items ?? [])
                   .filter((version) => version.extensionId === row.id)
-                  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-                  .at(0)}
+                  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))}
               />
             ))}
           </ul>
@@ -57,12 +57,14 @@ export function CatalogueTab() {
 
 function ExtensionCard({
   extension,
-  version,
+  versions,
 }: {
   readonly extension: MarketplaceExtension;
-  readonly version: ExtensionVersion | undefined;
+  /** Newest first. */
+  readonly versions: readonly ExtensionVersion[];
 }) {
   const t = useText();
+  const version = versions[0];
   const { locale } = useRuntime();
   const { time } = useFormats();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -97,6 +99,7 @@ function ExtensionCard({
           <AskedPermissions version={version} />
         </>
       )}
+      <AskButton extension={extension} versions={versions} />
     </li>
   );
 }

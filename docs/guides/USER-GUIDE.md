@@ -979,10 +979,16 @@ Matched fields cannot be changed here yet. This screen needs an internet connect
 
 Open **Marketplace** to see extra modules, themes and language packs.
 
-- **Browse** shows the extensions that passed the review, who publishes them and **What it asks to do**, with the reason.
+- **Browse** shows the extensions that passed the review, who publishes them and **What it asks to do**, with the reason. People who may install see **Ask to add** on what is not here yet.
 - **Added here** appears only for people who may install or approve extensions. It shows what your institution installed or asked for, what is **Allowed here** and the **Safety review** with its four checks. **No longer offered** marks an extension that was taken out of the marketplace.
 
-Nothing can be added or removed here yet. This screen needs an internet connection.
+**To add an extension**
+
+1. Choose **Ask to add** in **Browse**.
+2. Someone who may approve opens **Added here** and chooses **Approve**. Nothing is ticked at first: tick only what it should be allowed to do. A right you do not have yourself cannot be given. **Turn down** needs a reason, and also takes back an approval that is not installed yet.
+3. Someone who may install chooses **Install**.
+
+**Remove** is always possible. The extension stops at once and loses every right. This screen needs an internet connection.
 
 ## Website
 
