@@ -3740,6 +3740,10 @@
     "valid": true
   },
   {
+    "text": "Average",
+    "valid": true
+  },
+  {
     "text": "Average of {field}",
     "valid": true
   },
@@ -5656,6 +5660,10 @@
     "valid": true
   },
   {
+    "text": "Choose what to do with each field. Columns appear in the order in which you choose them. If you add a sum or average, it is worked out for each shown field.",
+    "valid": true
+  },
+  {
     "text": "Choose when the drive opens",
     "valid": true
   },
@@ -7248,6 +7256,10 @@
     "valid": true
   },
   {
+    "text": "Data",
+    "valid": true
+  },
+  {
     "text": "Data processing",
     "valid": true
   },
@@ -7540,11 +7552,19 @@
     "valid": true
   },
   {
+    "text": "Delete this report?",
+    "valid": true
+  },
+  {
     "text": "Deleted",
     "valid": true
   },
   {
     "text": "Deleted on {date, date, long}",
+    "valid": true
+  },
+  {
+    "text": "Deleted.",
     "valid": true
   },
   {
@@ -8465,6 +8485,10 @@
   },
   {
     "text": "Edit the sections before saving your decision. Nothing is created automatically.",
+    "valid": true
+  },
+  {
+    "text": "Edit this report",
     "valid": true
   },
   {
@@ -10808,6 +10832,10 @@
     "valid": true
   },
   {
+    "text": "From date (optional)",
+    "valid": true
+  },
+  {
     "text": "From {date}",
     "valid": true
   },
@@ -11505,6 +11533,10 @@
   },
   {
     "text": "Higher education",
+    "valid": true
+  },
+  {
+    "text": "Highest",
     "valid": true
   },
   {
@@ -13288,6 +13320,10 @@
     "valid": true
   },
   {
+    "text": "Lowest",
+    "valid": true
+  },
+  {
     "text": "Lowest {field}",
     "valid": true
   },
@@ -14716,6 +14752,10 @@
     "valid": true
   },
   {
+    "text": "New report",
+    "valid": true
+  },
+  {
     "text": "New requisition",
     "valid": true
   },
@@ -15825,6 +15865,10 @@
   },
   {
     "text": "No open fines.",
+    "valid": true
+  },
+  {
+    "text": "No order",
     "valid": true
   },
   {
@@ -17092,6 +17136,10 @@
     "valid": true
   },
   {
+    "text": "Only you can see a new report.",
+    "valid": true
+  },
+  {
     "text": "Only you can see the report. It is not run now.",
     "valid": true
   },
@@ -17329,6 +17377,10 @@
   },
   {
     "text": "Oral",
+    "valid": true
+  },
+  {
+    "text": "Order",
     "valid": true
   },
   {
@@ -21832,6 +21884,10 @@
     "valid": true
   },
   {
+    "text": "Schedules and dashboards that use this report change too.",
+    "valid": true
+  },
+  {
     "text": "Schedules send to staff here only. Each person receives only what they may read.",
     "valid": true
   },
@@ -23728,6 +23784,10 @@
     "valid": true
   },
   {
+    "text": "Sum",
+    "valid": true
+  },
+  {
     "text": "Sum of {field}",
     "valid": true
   },
@@ -24480,6 +24540,10 @@
     "valid": true
   },
   {
+    "text": "The last date is before the first.",
+    "valid": true
+  },
+  {
     "text": "The last day is before the first day, or the first day is too far back",
     "valid": true
   },
@@ -24733,6 +24797,10 @@
   },
   {
     "text": "This booking changed or the session has started. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This cannot be undone, and its files can no longer be opened. A report that a schedule or dashboard uses cannot be deleted.",
     "valid": true
   },
   {
@@ -25080,7 +25148,15 @@
     "valid": true
   },
   {
+    "text": "This report has parts that cannot be edited here yet.",
+    "valid": true
+  },
+  {
     "text": "This report is not approved. Do not quote its numbers.",
+    "valid": true
+  },
+  {
+    "text": "This report is shared: it changes for everyone who uses it.",
     "valid": true
   },
   {
@@ -27192,6 +27268,10 @@
     "valid": true
   },
   {
+    "text": "What the report shows",
+    "valid": true
+  },
+  {
     "text": "What they did",
     "valid": true
   },
@@ -27321,6 +27401,10 @@
   },
   {
     "text": "Wipe requested for {device}.",
+    "valid": true
+  },
+  {
+    "text": "With a sum or average, show at most 3 fields.",
     "valid": true
   },
   {
@@ -31548,6 +31632,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम तारीख पहली से पहले है।",
+    "valid": true
+  },
+  {
     "text": "अंतिम तिथि {date}",
     "valid": true
   },
@@ -35148,7 +35236,15 @@
     "valid": true
   },
   {
+    "text": "इस तारीख तक (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "इस तारीख तक मान्य",
+    "valid": true
+  },
+  {
+    "text": "इस तारीख से (वैकल्पिक)",
     "valid": true
   },
   {
@@ -35392,11 +35488,19 @@
     "valid": true
   },
   {
+    "text": "इस रिपोर्ट का उपयोग करने वाली समय-सारणी और डैशबोर्ड भी बदलेंगे।",
+    "valid": true
+  },
+  {
     "text": "इस रिपोर्ट कार्ड को परिवार के दृश्य से हटाएँ? यह इसकी अंतिम स्थिति होगी।",
     "valid": true
   },
   {
     "text": "इस रिपोर्ट कार्ड को प्रकाशित करें ताकि शिक्षार्थी और उनके अभिभावक इसे देख सकें?",
+    "valid": true
+  },
+  {
+    "text": "इस रिपोर्ट के कुछ भाग अभी यहाँ बदले नहीं जा सकते।",
     "valid": true
   },
   {
@@ -35680,6 +35784,10 @@
     "valid": true
   },
   {
+    "text": "इसे वापस नहीं लिया जा सकता और इसकी फ़ाइलें फिर नहीं खुलेंगी। जिस रिपोर्ट का उपयोग कोई समय-सारणी या डैशबोर्ड करता है, वह हटाई नहीं जा सकती।",
+    "valid": true
+  },
+  {
     "text": "इसे संस्था की योजना में जोड़ने के बारे में अपने व्यवस्थापक से पूछें।",
     "valid": true
   },
@@ -35953,6 +36061,10 @@
   },
   {
     "text": "उपयोग के लिए मंज़ूर",
+    "valid": true
+  },
+  {
+    "text": "उपयोग नहीं",
     "valid": true
   },
   {
@@ -37005,6 +37117,10 @@
   },
   {
     "text": "और नवीनीकरण संभव नहीं, या कोई इस पुस्तक की प्रतीक्षा कर रहा है।",
+    "valid": true
+  },
+  {
+    "text": "औसत",
     "valid": true
   },
   {
@@ -38676,6 +38792,10 @@
     "valid": true
   },
   {
+    "text": "कोई क्रम नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई क्रमांकन प्रारूप नहीं है",
     "valid": true
   },
@@ -39389,6 +39509,10 @@
   },
   {
     "text": "क्यों: {reason}",
+    "valid": true
+  },
+  {
+    "text": "क्रम",
     "valid": true
   },
   {
@@ -41200,6 +41324,14 @@
     "valid": true
   },
   {
+    "text": "जोड़",
+    "valid": true
+  },
+  {
+    "text": "जोड़ या औसत के साथ अधिकतम 3 फ़ील्ड दिखाएँ।",
+    "valid": true
+  },
+  {
     "text": "जोड़े जाएँगे",
     "valid": true
   },
@@ -41709,6 +41841,10 @@
   },
   {
     "text": "डीज़ल",
+    "valid": true
+  },
+  {
+    "text": "डेटा",
     "valid": true
   },
   {
@@ -42857,6 +42993,14 @@
   },
   {
     "text": "नई भूमिका",
+    "valid": true
+  },
+  {
+    "text": "नई रिपोर्ट",
+    "valid": true
+  },
+  {
+    "text": "नई रिपोर्ट केवल आपको दिखेगी।",
     "valid": true
   },
   {
@@ -49684,7 +49828,19 @@
     "valid": true
   },
   {
+    "text": "यह रिपोर्ट बदलें",
+    "valid": true
+  },
+  {
     "text": "यह रिपोर्ट मंज़ूर नहीं है। इसके आँकड़े उद्धृत न करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट साझा है: यह सभी उपयोग करने वालों के लिए बदलेगी।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट हटाएँ?",
     "valid": true
   },
   {
@@ -50425,6 +50581,10 @@
   },
   {
     "text": "रिपोर्ट में उपयोग को इन गुणांकों से गुणा किया जाता है। आपका अपना गुणांक सामान्य गुणांक से पहले लागू होता है।",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट में क्या दिखे",
     "valid": true
   },
   {
@@ -53720,11 +53880,19 @@
     "valid": true
   },
   {
+    "text": "सबसे अधिक",
+    "valid": true
+  },
+  {
     "text": "सबसे अधिक {field}",
     "valid": true
   },
   {
     "text": "सबसे ऊपर की सेट परत लागू होती है। नीचे की परतें विकल्प के रूप में रहती हैं।",
+    "valid": true
+  },
+  {
+    "text": "सबसे कम",
     "valid": true
   },
   {
@@ -56332,6 +56500,10 @@
     "valid": true
   },
   {
+    "text": "हटाया गया।",
+    "valid": true
+  },
+  {
     "text": "हटाया गया। अब फिर से समूह का मान लागू है।",
     "valid": true
   },
@@ -56381,6 +56553,10 @@
   },
   {
     "text": "हर दिन सुरक्षित खाली पीरियड: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "हर फ़ील्ड के लिए चुनें कि क्या करना है। कॉलम उसी क्रम में दिखते हैं जिसमें आप उन्हें चुनते हैं। जोड़ या औसत चुनने पर वह हर दिखाए गए फ़ील्ड के लिए निकाला जाता है।",
     "valid": true
   },
   {
@@ -57785,6 +57961,10 @@
   },
   {
     "text": "அறிக்கை எதுவும் உருவாகாது. இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கை எதைக் காட்ட வேண்டும்",
     "valid": true
   },
   {
@@ -59520,6 +59700,10 @@
     "valid": true
   },
   {
+    "text": "இதைத் திரும்பப் பெற முடியாது; இதன் கோப்புகளை இனி திறக்க முடியாது. அட்டவணை அல்லது தகவல் பலகை பயன்படுத்தும் அறிக்கையை நீக்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இதைப் பார்க்க இணையத்துடன் இணைக்கவும்",
     "valid": true
   },
@@ -59608,6 +59792,10 @@
     "valid": true
   },
   {
+    "text": "இந்த அறிக்கை பகிரப்பட்டது: பயன்படுத்தும் அனைவருக்கும் இது மாறும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த அறிக்கைக்கு ஒப்புதல் இல்லை. இதன் எண்களை மேற்கோள் காட்ட வேண்டாம்.",
     "valid": true
   },
@@ -59616,11 +59804,23 @@
     "valid": true
   },
   {
+    "text": "இந்த அறிக்கையின் சில பகுதிகளை இங்கே இன்னும் திருத்த முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையை நீக்கவா?",
+    "valid": true
+  },
+  {
     "text": "இந்த அறிக்கையை வெளியிடவா?",
     "valid": true
   },
   {
     "text": "இந்த அறிக்கையைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையைப் பயன்படுத்தும் அட்டவணைகளும் தகவல் பலகைகளும் மாறும்.",
     "valid": true
   },
   {
@@ -60641,6 +60841,14 @@
   },
   {
     "text": "இந்தத் திட்டம் செயலில் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேதி முதல் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேதி வரை (விருப்பம்)",
     "valid": true
   },
   {
@@ -64520,6 +64728,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு புலத்திற்கும் என்ன செய்வது எனத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுக்கும் வரிசையில் நெடுவரிசைகள் தோன்றும். கூட்டுத்தொகை அல்லது சராசரி சேர்த்தால், காட்டப்படும் ஒவ்வொரு புலத்திற்கும் அது கணக்கிடப்படும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு மதிப்பீட்டுக்கும் 200 எழுத்துகளுக்குள் தனித்த அளவுகோலை உள்ளிட்டு மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -64721,6 +64933,10 @@
   },
   {
     "text": "கடைசித் தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசித் தேதி முதல் தேதிக்கு முன் உள்ளது.",
     "valid": true
   },
   {
@@ -66948,6 +67164,10 @@
     "valid": true
   },
   {
+    "text": "கூட்டுத்தொகை அல்லது சராசரியுடன் அதிகபட்சம் 3 புலங்களைக் காட்டுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "கூட்டுத்தொகை: {amount}",
     "valid": true
   },
@@ -67693,6 +67913,10 @@
   },
   {
     "text": "சரக்கைப் பெறும் பணியாளர்",
+    "valid": true
+  },
+  {
+    "text": "சராசரி",
     "valid": true
   },
   {
@@ -69709,6 +69933,10 @@
   },
   {
     "text": "தரவரிசைகள்",
+    "valid": true
+  },
+  {
+    "text": "தரவு",
     "valid": true
   },
   {
@@ -72936,6 +73164,10 @@
     "valid": true
   },
   {
+    "text": "நீக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "நீக்கப்பட்டது. குழுவின் மதிப்பு மீண்டும் பொருந்தும்.",
     "valid": true
   },
@@ -76109,6 +76341,14 @@
   },
   {
     "text": "புதிய அமர்வுகளின் உரையாடல்களைப் பணியாளர்கள் படிக்க அனுமதிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "புதிய அறிக்கை",
+    "valid": true
+  },
+  {
+    "text": "புதிய அறிக்கை உங்களுக்கு மட்டுமே தெரியும்.",
     "valid": true
   },
   {
@@ -79728,7 +79968,15 @@
     "valid": true
   },
   {
+    "text": "வரிசை",
+    "valid": true
+  },
+  {
     "text": "வரிசை {row}",
+    "valid": true
+  },
+  {
+    "text": "வரிசை இல்லை",
     "valid": true
   },
   {

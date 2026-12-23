@@ -2,18 +2,20 @@ import { useMutation } from "@tanstack/react-query";
 import {
   FileLinkSchema,
   NlReportDraftSchema,
+  ReportDefinitionSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
   type ReportDraftDecisionInput,
   type ReportExportInput,
+  type ReportInput,
   type ReportScheduleStatusInput,
 } from "@nexus/contracts";
 import { queryKeys, type KeyScope } from "../keys";
 import { NO_PERSIST, useServices } from "../query";
 import { useOnlineWrite } from "./online-write";
 
-/** M74 report writes (NEX-764, NEX-775, NEX-776; D262–D264): online only. Each list is refreshed for every filter. */
+/** M74 report writes (NEX-764, NEX-775, NEX-776, NEX-777; D262–D265): online only. Each list is refreshed for every filter. */
 const drafts = (s: KeyScope) => queryKeys.m74.drafts(s, null).slice(0, -1);
 const reports = (s: KeyScope) => queryKeys.m74.reports(s, null).slice(0, -1);
 const schedules = (s: KeyScope) => queryKeys.m74.schedules(s, null).slice(0, -1);
@@ -78,4 +80,34 @@ export function useReportFileLink() {
       return client.get(`/report-runs/${encodeURIComponent(runId)}/file`, FileLinkSchema);
     },
   });
+}
+
+export function useCreateReport() {
+  return useOnlineWrite(
+    "POST",
+    (input: ReportInput) => ({ path: "/report-definitions", body: input }),
+    ReportDefinitionSchema,
+    [reports],
+  );
+}
+
+export function useChangeReport() {
+  return useOnlineWrite(
+    "PATCH",
+    ({ id, input }: { readonly id: string; readonly input: ReportInput }) => ({
+      path: `/report-definitions/${encodeURIComponent(id)}`,
+      body: input,
+    }),
+    ReportDefinitionSchema,
+    [reports],
+  );
+}
+
+export function useDeleteReport() {
+  return useOnlineWrite(
+    "DELETE",
+    (id: string) => ({ path: `/report-definitions/${encodeURIComponent(id)}` }),
+    ReportDefinitionSchema,
+    [reports, runs],
+  );
 }

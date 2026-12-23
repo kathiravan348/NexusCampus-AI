@@ -63,6 +63,7 @@ export function ActionResult({ action }: { readonly action: OnlineAction }) {
 export function ConfirmButton({
   action,
   label,
+  confirmLabel = label,
   title,
   description,
   onConfirm,
@@ -73,6 +74,8 @@ export function ConfirmButton({
 }: {
   readonly action: OnlineAction;
   readonly label: string;
+  /** The button in the dialog, when it says something else than the one that opens it. */
+  readonly confirmLabel?: string;
   readonly title: string;
   readonly description: string;
   readonly onConfirm: () => Promise<boolean>;
@@ -124,7 +127,7 @@ export function ConfirmButton({
           disabled={action.disabled || !ready}
           onClick={() => void onConfirm().then(() => setOpen(false))}
         >
-          {action.busy ? t("common.action.saving") : label}
+          {action.busy ? t("common.action.saving") : confirmLabel}
         </Button>
       </div>
     </Modal>
