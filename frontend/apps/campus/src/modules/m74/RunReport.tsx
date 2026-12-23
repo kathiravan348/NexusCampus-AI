@@ -1,16 +1,26 @@
-import type { ReportCell, ReportResult } from "@nexus/contracts";
+import type { DashboardTile, ReportCell, ReportResult } from "@nexus/contracts";
 import { formatDate, formatDateTime, formatMoney, formatNumber, useText } from "@nexus/i18n";
 import { useMe, useRunReport } from "@nexus/services";
-import { Button } from "@nexus/ui-core";
+import { Button, SeriesChart } from "@nexus/ui-core";
 import { useState } from "react";
 import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
+import { resultChart } from "./resultChart";
 import { useFieldLabel, useFormatLocale } from "./shared";
 
 /**
  * Runs one report and shows its rows (D263). Nothing runs by itself: each run is recorded. The rows live in this
  * component only and are gone when it closes.
  */
-export function RunReport({ id, name }: { readonly id: string; readonly name: string }) {
+export function RunReport({
+  id,
+  name,
+  chart = "table",
+}: {
+  readonly id: string;
+  readonly name: string;
+  /** Drawn above the table when it shows the result rightly. */
+  readonly chart?: DashboardTile["chart"];
+}) {
   const t = useText();
   const me = useMe();
   const action = useOnlineAction();
@@ -48,18 +58,21 @@ export function RunReport({ id, name }: { readonly id: string; readonly name: st
         )}
       </div>
       <ActionResult action={action} />
-      {result && <ResultTable result={result} name={name} />}
+      {result && <ResultTable result={result} name={name} chart={chart} />}
     </div>
   );
 }
 
 function ResultTable({
-  result: { run, columns, rows },
+  result,
   name,
+  chart,
 }: {
   readonly result: ReportResult;
   readonly name: string;
+  readonly chart: DashboardTile["chart"];
 }) {
+  const { run, columns, rows } = result;
   const t = useText();
   const { locale, timeZone } = useFormatLocale();
   const label = useFieldLabel();
@@ -80,8 +93,25 @@ function ResultTable({
   if (rows.length === 0) return <p>{t("m74.result.empty")}</p>;
   const total = run.rowCount ?? rows.length;
   const isNumber = (type: string) => type === "integer" || type === "minor_units";
+  const drawn = resultChart(result, chart);
+  const cellAt = (row: readonly ReportCell[], at: number) =>
+    show(row[at] ?? null, columns[at]?.type ?? "string", row);
   return (
     <div className="space-y-2">
+      {drawn && (
+        <SeriesChart
+          kind={drawn.kind}
+          label={t("m74.chart.of", { name })}
+          points={rows.map((row) => ({
+            label: drawn.labelAt.map((at) => cellAt(row, at)).join(" · "),
+            value: Number(row[drawn.valueAt]),
+            valueText: cellAt(row, drawn.valueAt),
+          }))}
+        />
+      )}
+      {!drawn && chart !== "table" && (
+        <p className="text-body-sm text-text-secondary">{t("m74.chart.tableOnly")}</p>
+      )}
       <div
         role="region"
         aria-label={t("m74.result.of", { name })}

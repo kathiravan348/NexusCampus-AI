@@ -957,12 +957,12 @@ This screen needs an internet connection.
 Open **Reports & dashboards**. You see only reports on data that you may read in the rest of NexusCampus; a report that somebody shares with you never shows you more than that.
 
 - **Reports** lists your own reports and those marked **Shared with your role**. Each one says which data it uses, its columns, filters and totals. **Includes personal data** marks a report that names people. **Show results** runs the report with the rights you have now and shows its rows; **Hide results** closes them. Rows are not kept. **Export** appears if you may export: it makes a CSV, XLSX or PDF file after asking. If you may manage reports, **New report** makes one that only you see: choose the data, and for each field whether to show it or to work out a sum, average, lowest, highest or count. **Edit** and **Delete** appear on your own reports; a report that a schedule or dashboard uses cannot be deleted. **Share** opens your report to the staff roles you choose; without a role it is private again.
-- **Dashboards** shows which reports are on each dashboard and on which websites it may be shown. **Show results** runs one report. Results are tables for now, not charts.
+- **Dashboards** shows which reports are on each dashboard and on which websites it may be shown. **Show results** runs one report and draws it as bars, a line, a pie or one number, with a table of all its numbers below. Numbers that a chart would show wrongly, such as two currencies together, are a table only. If you may manage dashboards, **New dashboard** makes one that only you see: add reports and choose how each is shown. **Edit**, **Share** and **Delete** appear on your own dashboards. Sharing a dashboard does not share its reports.
 - **My runs** shows only the reports that you ran, and whether each one is **Waiting**, **Running**, **Done** or **Failed**. **Open the file** opens a file that you made, for seven days; then it is deleted.
 - **Schedules** appears if you may manage schedules. It shows when a report is sent, in the schedule's own time zone, and to how many staff. **Pause** stops it for everyone who receives it; **Resume** starts it again from the next planned time. **New schedule** sends a report every day, week or month to the staff you choose; **Edit** and **Delete** change or remove a schedule. Each person is sent what their own rights show. A private report can be sent to its owner only.
 - **AI drafts** appears if you may manage reports. Each draft is labelled **AI suggestion — a person decides** and gives its reasons. **Save as report** keeps it under **Reports**, where only you can see it; **Dismiss** turns it down. The AI never runs a report.
 
-Making dashboards is not possible yet. This screen needs an internet connection.
+Choosing the websites that may show a dashboard is not possible yet. This screen needs an internet connection.
 
 ## Integrations
 

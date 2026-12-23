@@ -35640,7 +35640,7 @@
     "description": "Sort order."
   },
   "m74.dashboard.intro": {
-    "message": "Choose Show results to run a report. Results are shown as tables for now, not as charts.",
+    "message": "Choose Show results to run a report. The table under a chart holds all its numbers.",
     "description": "Explains how to see results on a dashboard."
   },
   "m74.dashboard.empty": {
@@ -35678,6 +35678,14 @@
   "m74.chart.pie": {
     "message": "Pie chart",
     "description": "Chart type."
+  },
+  "m74.chart.of": {
+    "message": "Chart of {name}. The table below holds its numbers.",
+    "description": "Read to people who cannot see the chart."
+  },
+  "m74.chart.tableOnly": {
+    "message": "These numbers do not fit this chart, so they are shown as a table.",
+    "description": "Shown instead of a chart that would mislead."
   },
   "m74.format.screen": {
     "message": "On screen",
@@ -36122,6 +36130,66 @@
   "m74.share.private": {
     "message": "Only you can see this report now.",
     "description": "Shown after a report became private."
+  },
+  "m74.board.new": {
+    "message": "New dashboard",
+    "description": "Button and heading for making a dashboard."
+  },
+  "m74.board.newBody": {
+    "message": "Only you can see a new dashboard.",
+    "description": "Explains who sees a new dashboard."
+  },
+  "m74.board.edit": {
+    "message": "Edit this dashboard",
+    "description": "Heading of the dialog that changes a dashboard."
+  },
+  "m74.board.editBody": {
+    "message": "It changes for everyone who can see it. Reports that you may not open now stay on it.",
+    "description": "Explains changing a dashboard."
+  },
+  "m74.board.name": {
+    "message": "Name of the dashboard",
+    "description": "Field for the name of a dashboard."
+  },
+  "m74.board.tile": {
+    "message": "Report {number}",
+    "description": "Heading of one report on a dashboard."
+  },
+  "m74.board.chart": {
+    "message": "Show as",
+    "description": "Field for the kind of chart."
+  },
+  "m74.board.wide": {
+    "message": "Full width",
+    "description": "Choice that gives a report the full width of a dashboard."
+  },
+  "m74.board.addTile": {
+    "message": "Add a report",
+    "description": "Button that adds a report to a dashboard."
+  },
+  "m74.board.removeTile": {
+    "message": "Take off",
+    "description": "Button that takes a report off a dashboard."
+  },
+  "m74.board.share": {
+    "message": "Share this dashboard",
+    "description": "Heading of the dialog that shares a dashboard."
+  },
+  "m74.board.shareBody": {
+    "message": "People with a chosen role can open this dashboard. They see only the reports on it that they may open: share those as well.",
+    "description": "Explains what sharing a dashboard does."
+  },
+  "m74.board.private": {
+    "message": "Only you can see this dashboard now.",
+    "description": "Shown after a dashboard became private."
+  },
+  "m74.board.deleteTitle": {
+    "message": "Delete this dashboard?",
+    "description": "Question before deleting a dashboard."
+  },
+  "m74.board.deleteBody": {
+    "message": "This cannot be undone. Its reports stay.",
+    "description": "Explains deleting a dashboard."
   },
   "m75.permission.integrationsRead": {
     "message": "View integrations",

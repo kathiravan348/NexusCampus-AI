@@ -1,5 +1,5 @@
 import type { ReportDefinition } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { useText, type MessageKey } from "@nexus/i18n";
 import { useReportAudience, useShareReport } from "@nexus/services";
 import { Checkbox } from "@nexus/ui-core";
 import { useState } from "react";
@@ -9,10 +9,37 @@ import { TimeQueryState } from "../m49/StaffPicker";
 /** Shares the viewer's own report with staff roles, or makes it private again (D266). */
 export function ShareReport({ report }: { readonly report: ReportDefinition }) {
   const t = useText();
-  const action = useOnlineAction();
   const share = useShareReport();
+  return (
+    <ShareButton
+      sharedRoleIds={report.sharedRoleIds}
+      title={t("m74.share.title")}
+      description={t("m74.share.body")}
+      privateKey="m74.share.private"
+      onShare={(sharedRoleIds) => share.mutateAsync({ id: report.id, input: { sharedRoleIds } })}
+    />
+  );
+}
+
+/** Chooses the roles that something of the viewer's own is shared with. */
+export function ShareButton({
+  sharedRoleIds,
+  title,
+  description,
+  privateKey,
+  onShare,
+}: {
+  readonly sharedRoleIds: readonly string[];
+  readonly title: string;
+  readonly description: string;
+  /** Said after it became private. */
+  readonly privateKey: MessageKey;
+  readonly onShare: (sharedRoleIds: string[]) => Promise<unknown>;
+}) {
+  const t = useText();
+  const action = useOnlineAction();
   const audience = useReportAudience();
-  const [chosen, setChosen] = useState<readonly string[]>(report.sharedRoleIds);
+  const [chosen, setChosen] = useState(sharedRoleIds);
   const roles = audience.data?.roles;
   return (
     <div className="space-y-2">
@@ -20,15 +47,12 @@ export function ShareReport({ report }: { readonly report: ReportDefinition }) {
         action={action}
         label={t("m74.share.open")}
         confirmLabel={t("m74.edit.save")}
-        title={t("m74.share.title")}
-        description={t("m74.share.body")}
+        title={title}
+        description={description}
         ready={roles !== undefined}
-        onOpen={() => setChosen(report.sharedRoleIds)}
+        onOpen={() => setChosen(sharedRoleIds)}
         onConfirm={() =>
-          action.run(
-            () => share.mutateAsync({ id: report.id, input: { sharedRoleIds: [...chosen] } }),
-            chosen.length > 0 ? "m74.share.done" : "m74.share.private",
-          )
+          action.run(() => onShare([...chosen]), chosen.length > 0 ? "m74.share.done" : privateKey)
         }
       >
         {roles ? (

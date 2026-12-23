@@ -62,3 +62,10 @@ export {
   type DataTablePaginationProps,
   type DataTablePaginationState,
 } from "./components/DataTable/DataTablePagination";
+export {
+  SeriesChart,
+  type ChartKind,
+  PIE_PARTS,
+  type ChartPoint,
+  type SeriesChartProps,
+} from "./components/SeriesChart/SeriesChart";

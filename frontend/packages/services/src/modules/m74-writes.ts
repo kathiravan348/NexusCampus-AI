@@ -1,11 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import {
+  DashboardSchema,
   FileLinkSchema,
   NlReportDraftSchema,
   ReportDefinitionSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
+  type DashboardInput,
   type ReportDraftDecisionInput,
   type ReportExportInput,
   type ReportInput,
@@ -17,9 +19,10 @@ import { queryKeys, type KeyScope } from "../keys";
 import { NO_PERSIST, useServices } from "../query";
 import { useOnlineWrite } from "./online-write";
 
-/** M74 report writes (NEX-764, NEX-775, NEX-776–NEX-778; D262–D266): online only. Each list is refreshed for every filter. */
+/** M74 report writes (NEX-764, NEX-775, NEX-776–NEX-779; D262–D267): online only. Each list is refreshed for every filter. */
 const drafts = (s: KeyScope) => queryKeys.m74.drafts(s, null).slice(0, -1);
 const reports = (s: KeyScope) => queryKeys.m74.reports(s, null).slice(0, -1);
+const dashboards = (s: KeyScope) => queryKeys.m74.dashboards(s);
 const schedules = (s: KeyScope) => queryKeys.m74.schedules(s, null).slice(0, -1);
 const runs = (s: KeyScope) => queryKeys.m74.runs(s, null).slice(0, -1);
 
@@ -154,5 +157,48 @@ export function useDeleteReportSchedule() {
     (id: string) => ({ path: `/report-schedules/${encodeURIComponent(id)}` }),
     ReportScheduleSchema,
     [schedules],
+  );
+}
+
+export function useCreateDashboard() {
+  return useOnlineWrite(
+    "POST",
+    (input: DashboardInput) => ({ path: "/report-dashboards", body: input }),
+    DashboardSchema,
+    [dashboards],
+  );
+}
+
+export function useChangeDashboard() {
+  return useOnlineWrite(
+    "PATCH",
+    ({ id, input }: { readonly id: string; readonly input: DashboardInput }) => ({
+      path: `/report-dashboards/${encodeURIComponent(id)}`,
+      body: input,
+    }),
+    DashboardSchema,
+    [dashboards],
+  );
+}
+
+/** Shares one's own dashboard with roles; its reports are not shared with it. */
+export function useShareDashboard() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, input }: { readonly id: string; readonly input: ReportSharingInput }) => ({
+      path: `/report-dashboards/${encodeURIComponent(id)}/sharing`,
+      body: input,
+    }),
+    DashboardSchema,
+    [dashboards],
+  );
+}
+
+export function useDeleteDashboard() {
+  return useOnlineWrite(
+    "DELETE",
+    (id: string) => ({ path: `/report-dashboards/${encodeURIComponent(id)}` }),
+    DashboardSchema,
+    [dashboards],
   );
 }
