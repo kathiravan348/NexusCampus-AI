@@ -59,7 +59,7 @@ def counts(owner: str, tenant: str | None = None) -> dict[str, int]:
             if tenant is not None and table not in scoped:
                 continue
             where = "" if tenant is None else " WHERE tenant_id = %s"
-            row = conn.execute(f'SELECT count(*) FROM "{table}"{where}', (tenant,) if tenant else None).fetchone()  # type: ignore[arg-type]  # noqa: S608
+            row = conn.execute(f'SELECT count(*) FROM "{table}"{where}', (tenant,) if tenant else None).fetchone()  # noqa: S608
             assert row is not None
             out[table] = int(row[0])
     return out
@@ -104,7 +104,8 @@ def test_a_full_tenant_moves_to_another_install(full_db: tuple[str, str, FakeVau
     vault = FakeVault()
     kw: dict[str, Any] = {"install_mode": "self_hosted", "install_dir": tmp_path}
     with database() as (target, target_app):
-        settings = Settings(**kw, database_url=target_app, migrate_database_url=target)
+        kw |= {"database_url": target_app, "migrate_database_url": target}
+        settings = Settings(**kw)
         pem = ensure_import_key(settings, vault)
         made = write_tenant_export(owner, tmp_path, TENANT, pem, source_install_id="ins-src", vault=source_vault)
         before = rules(target)

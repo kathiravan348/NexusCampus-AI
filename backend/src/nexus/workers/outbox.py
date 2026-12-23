@@ -7,7 +7,8 @@ workers never take the same event. Each event runs in a savepoint: success sets 
 attempt and schedules a retry with exponential backoff (30 s · 2^n, capped at 1 h); after `MAX_ATTEMPTS` the event
 is parked (`next_attempt_at` far ahead) with its last error for an operator.
 
-Once a UTC day the worker also signs every tenant's audit chain head (`core/checkpoints.py`, NEX-065).
+Between passes it runs the jobs that go by the clock (`workers/periodic.py`).
+Once a UTC day it also signs every tenant's audit chain head (`core/checkpoints.py`, NEX-065).
 """
 
 import argparse
@@ -15,7 +16,6 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
-from time import monotonic
 
 import httpx2
 from sqlalchemy import text
@@ -29,8 +29,8 @@ from nexus.core.timing import utf8_console
 from nexus.core.vault import HttpVault
 from nexus.modules.m07.channels import Channel, dev_channels
 from nexus.modules.m07.dispatch import Event, dispatch
-from nexus.modules.m53.overdue import sweep_all
 from nexus.settings import Settings, get_settings
+from nexus.workers.periodic import Periodic
 
 log = logging.getLogger("nexus.worker")
 BATCH = 50
@@ -117,19 +117,12 @@ async def _main(once: bool, interval: float) -> None:
     db.init_engine(settings)
     handler = notifications(dev_channels())
     signed_day = None
-    last_sweep = float("-inf")
+    periodic = Periodic()
     async with httpx2.AsyncClient(timeout=10.0) as http:
         vault = HttpVault(settings, http)
         try:
             while True:
-                if monotonic() - last_sweep >= 60:
-                    last_sweep = monotonic()
-                    try:
-                        count = await sweep_all(db.sessionmaker(), settings, datetime.now(UTC))
-                        if count:
-                            log.info("overdue out-passes: %d", count)
-                    except Exception:
-                        log.exception("out-pass sweep failed")
+                await periodic.run_due(db.sessionmaker(), settings)
                 published = await run_once(db.sessionmaker(), settings, handler)
                 if published:
                     log.info("published %d events", published)
