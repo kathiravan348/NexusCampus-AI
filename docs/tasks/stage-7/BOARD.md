@@ -94,7 +94,7 @@
 | NEX-697 | Build: M78 public site rendering (server-rendered, SEO, en / hi / ta), admissions landing forms into M08 enquiries | D | done | Claude | 696 |
 | NEX-698 | Build: DB + API (reads, writes) for M77 app profiles, build requests and builds, store listings, signing-key references, release tracks — migration `0140` | D | done | Claude | 696 |
 | NEX-699 | Build: M77 app build pipeline from the PWA (branded from M02 / M78, signing keys in OpenBao); store submission stays with a person | D | done | Claude | 698 |
-| NEX-700 | Build: DB + API (reads, writes) for M79 Edge nodes, enrolment, health, sync state and conflicts — migration `0141` | D | draft | — | 698 |
+| NEX-700 | Build: DB + API (reads, writes) for M79 Edge nodes, enrolment, health, sync state and conflicts — migration `0141` | D | planned | → Claude | 698 |
 | NEX-701 | Build: M79 Edge node package (M84 install, Compose) and sync hub — L3 for days, encrypted at rest, append-only records kept through sync | D | draft | — | 700 |
 | NEX-702 | Build: DB + API (reads, writes) for M80 devices, identities, readings, access events (L3), energy meters, energy suggestions (AI) — migration `0142` | D | draft | — | 700 |
 | NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device; M52 vehicle positions (the vehicle, never a person; D218, D284) | D | draft | — | 702 |
