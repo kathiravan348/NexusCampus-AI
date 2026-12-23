@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useReportDashboards } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { RunReport } from "./RunReport";
 import { card, MoreRows, useReportName } from "./shared";
 
 const CHART_KEY = {
@@ -13,7 +14,7 @@ const CHART_KEY = {
   pie: "m74.chart.pie",
 } as const satisfies Readonly<Record<DashboardTile["chart"], MessageKey>>;
 
-/** The layout of each dashboard. Results need the row contract of NEX-775 (D249, D262), so none are shown or made up. */
+/** Each dashboard with its reports. A result is a table for now; it is fetched only when somebody asks (D263). */
 export function DashboardsTab() {
   const t = useText();
   const reportName = useReportName();
@@ -22,7 +23,7 @@ export function DashboardsTab() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m74.tab.dashboards")}</h2>
-      <p className="text-text-secondary">{t("m74.dashboard.layoutOnly")}</p>
+      <p className="text-text-secondary">{t("m74.dashboard.intro")}</p>
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -53,6 +54,7 @@ export function DashboardsTab() {
                           <p className="text-body-sm text-text-secondary">
                             {t(CHART_KEY[tile.chart])}
                           </p>
+                          <RunReport id={tile.reportId} name={reportName(tile.reportId)} />
                         </li>
                       ))}
                   </ul>

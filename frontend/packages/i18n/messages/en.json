@@ -35639,9 +35639,9 @@
     "message": "{field}, highest or latest first",
     "description": "Sort order."
   },
-  "m74.dashboard.layoutOnly": {
-    "message": "This shows which reports are on each dashboard. Results are not shown yet.",
-    "description": "Explains that dashboards have no results yet."
+  "m74.dashboard.intro": {
+    "message": "Choose Show results to run a report. Results are shown as tables for now, not as charts.",
+    "description": "Explains how to see results on a dashboard."
   },
   "m74.dashboard.empty": {
     "message": "No dashboards for you yet.",
@@ -35698,6 +35698,38 @@
   "m74.run.failed": {
     "message": "The file could not be made. Nothing was exported.",
     "description": "Shown on a failed run."
+  },
+  "m74.result.show": {
+    "message": "Show results",
+    "description": "Button that runs a report and shows its rows."
+  },
+  "m74.result.running": {
+    "message": "Running…",
+    "description": "Shown on the button while a report runs."
+  },
+  "m74.result.hide": {
+    "message": "Hide results",
+    "description": "Button that closes the rows of a report."
+  },
+  "m74.result.ready": {
+    "message": "Done. These are the figures as of now.",
+    "description": "Shown after running a report."
+  },
+  "m74.result.empty": {
+    "message": "Nothing matches this report.",
+    "description": "Shown when a report has no rows."
+  },
+  "m74.result.of": {
+    "message": "Results: {name}",
+    "description": "Name of the table with the rows of a report."
+  },
+  "m74.result.yes": {
+    "message": "Yes",
+    "description": "A true value in a report."
+  },
+  "m74.result.no": {
+    "message": "No",
+    "description": "A false value in a report."
   },
   "m74.runStatus.queued": {
     "message": "Waiting",

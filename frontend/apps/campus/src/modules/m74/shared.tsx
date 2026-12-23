@@ -64,6 +64,16 @@ type Shape = Pick<
   "datasetCode" | "columns" | "groupBy" | "filters" | "aggregates" | "sort"
 >;
 
+/** Name of a field, or of a total over it. */
+export function useFieldLabel() {
+  const t = useText();
+  return (key: string, fn: ReportAggregate["fn"] | null = null) => {
+    const known = Object.hasOwn(FIELD_KEY, key) ? FIELD_KEY[key] : undefined;
+    const field = known ? t(known) : key;
+    return fn === null ? field : t(FN_KEY[fn], { field });
+  };
+}
+
 /** What a report contains, in plain words. */
 export function ReportShape({ report }: { readonly report: Shape }) {
   const t = useText();
@@ -71,10 +81,7 @@ export function ReportShape({ report }: { readonly report: Shape }) {
   const { data } = useReportDatasets();
   const dataset = data?.items.find((row) => row.code === report.datasetCode);
   const typeOf = (key: string) => dataset?.fields.find((field) => field.key === key)?.type;
-  const label = (key: string) => {
-    const known = Object.hasOwn(FIELD_KEY, key) ? FIELD_KEY[key] : undefined;
-    return known ? t(known) : key;
-  };
+  const label = useFieldLabel();
   const one = (key: string, value: unknown): string => {
     const type = typeOf(key);
     if (typeof value === "number") {
@@ -102,13 +109,10 @@ export function ReportShape({ report }: { readonly report: Shape }) {
   };
   const rows: readonly (readonly [MessageKey, readonly string[]])[] = [
     ["m74.shape.source", [dataset?.name ?? report.datasetCode]],
-    ["m74.shape.columns", report.columns.map(label)],
-    ["m74.shape.groupBy", report.groupBy.map(label)],
+    ["m74.shape.columns", report.columns.map((key) => label(key))],
+    ["m74.shape.groupBy", report.groupBy.map((key) => label(key))],
     ["m74.shape.filters", report.filters.map(filter)],
-    [
-      "m74.shape.totals",
-      report.aggregates.map(({ field, fn }) => t(FN_KEY[fn], { field: label(field) })),
-    ],
+    ["m74.shape.totals", report.aggregates.map(({ field, fn }) => label(field, fn))],
     [
       "m74.shape.sort",
       report.sort.map(({ field, direction }) =>

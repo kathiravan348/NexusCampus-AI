@@ -1,8 +1,8 @@
-import { NlReportDraftSchema, ReportScheduleSchema } from "@nexus/contracts";
+import { NlReportDraftSchema, ReportResultSchema, ReportScheduleSchema } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
-import { BI_NL_DRAFT, BI_SCHEDULE, TENANT, USER } from "../fixtures";
+import { BI_NL_DRAFT, BI_REPORT, BI_SCHEDULE, TENANT, USER } from "../fixtures";
 import { server } from "../node";
 import { nextRunAt } from "./schedule-time";
 
@@ -87,6 +87,40 @@ describe("M74 write handlers", () => {
     const answer = await setActive(BI_SCHEDULE.rvWeekly, true);
     const row = ReportScheduleSchema.parse(await answer.json());
     expect(Date.parse(row.nextRunAt!)).toBeGreaterThan(Date.now());
+  });
+});
+
+describe("running a report", () => {
+  const run = (id: string) => post(`/report-definitions/${id}/runs`, undefined);
+
+  it("answers with rows, records who ran it, and logs no cell", async () => {
+    const answer = await run(BI_REPORT.rvFees);
+    expect(answer.status).toBe(201);
+    const result = ReportResultSchema.parse(await answer.json());
+    expect(result.columns.map((column) => column.field)).toEqual([
+      "feeHead",
+      "currency",
+      "collectedMinor",
+    ]);
+    expect(result.rows.map((row) => row[0])).toEqual(["Transport", "Tuition"]);
+    expect(mockDb.reportRuns.at(-1)).toEqual(result.run);
+    expect(JSON.stringify(mockDb.auditEvents.at(-1))).not.toMatch(/Tuition|60200/);
+  });
+
+  it("follows the rights the viewer has now, even for their own report", async () => {
+    const runs = mockDb.reportRuns.length;
+    expect((await run(BI_REPORT.nbFees)).status).toBe(404);
+    mockDb.reportDefinitions = mockDb.reportDefinitions.map((row) =>
+      row.id === BI_REPORT.rvFees
+        ? { ...row, columns: [...row.columns, "feesOutstandingMinor"] }
+        : row,
+    );
+    expect((await run(BI_REPORT.rvFees)).status).toBe(404);
+    without("m17.attendance.read");
+    expect((await run(BI_REPORT.rvAttendance)).status).toBe(404);
+    without("m74.reports.run");
+    expect((await run(BI_REPORT.rvFees)).status).toBe(403);
+    expect(mockDb.reportRuns).toHaveLength(runs);
   });
 });
 
