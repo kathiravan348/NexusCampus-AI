@@ -3,6 +3,8 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useEsgCarbonReports, useEsgReportDrafts } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { MakeReport, ReportActions } from "./ReportActions";
+import { DecideText } from "./ReportText";
 import { ACTIVITY_KEY, card, MoreRows, UNIT_KEY, useFormats, useInstitutionName } from "./shared";
 
 const STATUS = {
@@ -25,6 +27,7 @@ export function ReportsTab({ showDrafts }: { readonly showDrafts: boolean }) {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m81.tab.reports")}</h2>
+      <MakeReport />
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -87,17 +90,18 @@ function ReportCard({
           {t("m81.report.approved", { time: time(report.approvedAt) })}
         </p>
       )}
-      {showDrafts && <Drafts reportId={report.id} />}
+      <ReportActions report={report} />
+      {showDrafts && <Drafts report={report} />}
     </li>
   );
 }
 
 /** Texts the AI wrote from the totals; taking one over never approves the report (D216 rule 2). */
-function Drafts({ reportId }: { readonly reportId: string }) {
+function Drafts({ report }: { readonly report: EsgCarbonReport }) {
   const t = useText();
   const query = useEsgReportDrafts();
   if (!query.data) return <TimeQueryState query={query} />;
-  const rows = query.data.items.filter((row) => row.reportId === reportId);
+  const rows = query.data.items.filter((row) => row.reportId === report.id);
   if (rows.length === 0) return null;
   return (
     <div className="space-y-2 border-t border-border-default pt-2">
@@ -120,6 +124,7 @@ function Drafts({ reportId }: { readonly reportId: string }) {
               <li key={text}>{text}</li>
             ))}
           </ul>
+          <DecideText row={row} report={report} />
         </div>
       ))}
     </div>
