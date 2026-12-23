@@ -40,6 +40,9 @@ PUBLIC_CONTROL_ROUTES = frozenset(
         ("GET", f"{API}/auth/callback"),
         ("POST", f"{API}/auth/logout"),
         ("GET", f"{API}/shred-certificate-keys"),
+        # Public trust centre (D240, NEX-689): no customer data.
+        ("GET", f"{API}/public/trust"),
+        ("GET", f"{API}/public/trust/reports/{{file_id}}"),
     }
 )
 WEBHOOK_ROUTES = frozenset(

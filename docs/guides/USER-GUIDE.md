@@ -1111,7 +1111,7 @@ Anyone can read the public trust page at `/trust` without signing in. It holds n
 - **Service status** shows which parts are **Working**, **Slow** or **Down**, and the **Incidents** with their updates.
 - **Certifications** shows which standards are **Certified**, **In progress**, **Planned** or **Expired**. **Download the report** opens a public report. A report under a confidentiality agreement is asked for from Nexus.
 - **Who processes data** lists the outside companies, the kinds of data they process and the countries.
-- **Where our data is kept** appears only for owners and administrators. It shows your own institution's data and marks anything **Outside your home region**.
+- **Where our data is kept** appears only for owners and administrators. It shows your own institution's data and marks anything **Outside your home region**. On your own servers it appears once your administrator has stated where the data stores are.
 
 Only Nexus can change what is shown here. This screen needs an internet connection.
 

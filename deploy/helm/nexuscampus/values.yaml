@@ -15,6 +15,10 @@ region: "in"
 ai:
   provider: "fake"
 
+# Where the data stores of this installation are, for the residency report (M82); empty = no report. One entry per store:
+# { kind: database, region: in, country: IN, encryptedAtRest: true }
+residencyStores: []
+
 # Optional pairing with Nexus Control (outbound HTTPS only; disabled when airGapped is true or url is empty).
 control:
   url: ""

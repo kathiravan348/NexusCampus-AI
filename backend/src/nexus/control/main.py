@@ -28,6 +28,7 @@ from nexus.control import (
     moves,
     offboarding,
     provisioning,
+    public_trust,
     releases,
     support,
     trust,
@@ -180,6 +181,7 @@ def create_app(
     app.include_router(delivery_extras.router)
     app.include_router(analytics.router)
     app.include_router(trust.router)
+    app.include_router(public_trust.router)
     app.include_router(provisioning.router)
     app.include_router(offboarding.router)
     app.include_router(moves.router)

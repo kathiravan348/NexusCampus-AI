@@ -70,6 +70,20 @@
         "provider": { "type": "string", "enum": ["fake", "anthropic", "bedrock"] }
       }
     },
+    "residencyStores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "region", "country", "encryptedAtRest"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["database", "object_storage", "backup", "search", "cache", "logs"] },
+          "region": { "type": "string", "enum": ["in", "eu", "us", "me", "apac"] },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "encryptedAtRest": { "const": true }
+        }
+      }
+    },
     "control": {
       "type": "object",
       "additionalProperties": false,

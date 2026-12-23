@@ -82,6 +82,8 @@ app.kubernetes.io/component: {{ .component }}
   value: "prod"
 - name: NEXUS_REGION
   value: {{ .Values.region | quote }}
+- name: NEXUS_RESIDENCY_STORES
+  value: {{ .Values.residencyStores | default list | toJson | quote }}
 - name: NEXUS_DB_PASSWORD
   valueFrom:
     secretKeyRef:

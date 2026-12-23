@@ -1,6 +1,6 @@
 ## Nexus Control database (`nexus_control`, `backend/control_migrations/`, D55)
 
-Our own provider database, separate from every institution database (D22, V-1). Migrations `c0001`–`c0021`; the
+Our own provider database, separate from every institution database (D22, V-1). Migrations `c0001`–`c0022`; the
 owner role migrates and seeds (`uv run --project backend nexus-control-db`); the Control API runs as **`control_app`**,
 which gets `SELECT` on what it shows and only the `INSERT` / column `UPDATE` grants listed below. No table holds
 learner, family, health or ID data: the schema walk in `tests/security/test_control_no_access.py` fails on any such
@@ -17,6 +17,7 @@ column. The only personal data are staff, account contacts and the documented D6
 | Support (`c0010`; P09) | `tickets`, `ticket_replies`, `sla_policies`, `kb_articles` | replies `INSERT`; tickets `UPDATE (status, assignee_staff_id, resolved_at)` |
 | Extensions, projects, sandboxes (`c0011`; P08, P15, P17) | `extensions`, `extension_compatibility`, `implementation_projects`, `sandboxes` | read only |
 | Partners & analytics (`c0012`; P12, P16) | `partners`, `deal_registrations`, `commissions`, `business_metrics` | read only; partners see only their accounts' rows |
+| Public trust centre (`c0022`; P14, D269, D289) | `public_components`, `public_incidents`, `public_certificates`, `public_report_files`, `public_sub_processors` | components `UPDATE (status)`; incidents `INSERT` + `UPDATE (status, resolved_at, updates)`, a trigger refuses to change a published update or a resolved incident; certificates `INSERT` + `UPDATE`; report files `DELETE` only (`nexus-control-trust-report` adds them as the owner); no customer data |
 | Trust (`c0013`; P14) | `sub_processors`, `certifications`, `security_incidents`, `dpa_records` | read only; breach deadline set iff personal data affected (CHECK) |
 | Provisioning, offboarding, moves (`c0014`, `c0018`–`c0020`; P04, P18) | `provisioning_jobs`, `offboarding_jobs`, `shred_certificates`, `portability_jobs` | jobs `INSERT` + column `UPDATE` of steps, status and their command; step names, order and status checked by `control_job_steps_valid` (CHECK); two different approvers before key destruction (CHECK); shred certificates `INSERT` only, 88-character Ed25519 signature |
 | Commands (`c0015`, `c0017`; D60, D63) | `deployment_commands` | `INSERT` + `UPDATE (status, delivered_at, finished_at, result)` — never the signed `payload` or `signature`; lifetime ≤ 24 h (CHECK); `result` ≤ 4 KB; overdue rows become `expired` and fail the step that waited (NEX-139) |

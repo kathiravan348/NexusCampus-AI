@@ -232,7 +232,8 @@ Menu **Trust** (super admin, security officer).
   - **Incidents**: **Report an incident**, then **Add an update** until it is **Solved**. An update cannot be changed or
     taken back, and a solved incident is closed.
   - **Certificates**: **Add a certificate** or **Change**. A certified or expired one needs both dates. A public report can
-    be downloaded by anyone while the certificate is valid. Adding the report file is not possible yet.
+    be downloaded by anyone while the certificate is valid. An operator adds the report file with
+    `nexus-control-trust-report <certificate id> <file.pdf> --access public` (or `nda`); **None** removes it.
 - **Certifications**: ISO/IEC 27001, ISO/IEC 27701, SOC 2 Type II and CERT-In empanelment with **Planned**,
   **In audit**, **Certified** (and the expiry date) or **Lapsed**.
 - **Security incidents**: title, detection date and affected customers, severity, status and the **Breach

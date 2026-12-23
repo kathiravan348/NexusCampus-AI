@@ -117,3 +117,4 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 |---|---|---|
 | M73 | Group & franchise console | [m73.md](api/enterprise/m73.md) |
 | M74 | BI & reporting | [m74.md](api/enterprise/m74.md) |
+| M82 | Trust centre | [m82.md](api/enterprise/m82.md) |

@@ -119,6 +119,14 @@ def test_V1_provider_without_a_grant_reaches_nothing(client: TestClient) -> None
         "/api/v1/public/enquiry-forms/{form_id}/enquiries",
         "/api/v1/credential-verifications/{code:path}",
     }
+    # The public trust centre (D240) holds platform content only; its residency report stays guarded.
+    open_paths |= {
+        "/api/v1/trust/status",
+        "/api/v1/trust/incidents",
+        "/api/v1/trust/certifications",
+        "/api/v1/trust/certifications/{row_id}/report",
+        "/api/v1/trust/sub-processors",
+    }
     checked = 0
     for route in routes:
         if route.path in open_paths or route.path.startswith("/api/v1/scim/"):
@@ -320,7 +328,9 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
     allowed = re.compile(
         r"^(/healthz|/readyz|/api/v1/auth/.*|/api/v1/me|/api/v1/scim/.*|/api/v1/sessions.*"
         r"|/api/v1/public/enquiry-forms/\{form_id\}(/enquiries)?"
-        r"|/api/v1/credential-verifications/\{code:path\})$"
+        r"|/api/v1/credential-verifications/\{code:path\}"
+        # Public trust centre (D240, NEX-689): the same platform content for everyone.
+        r"|/api/v1/trust/(status|incidents|certifications(/\{row_id\}/report)?|sub-processors))$"
     )
     assert sorted(p for p in unguarded if not allowed.match(p)) == []
 

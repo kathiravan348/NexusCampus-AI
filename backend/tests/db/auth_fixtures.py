@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
 
 from nexus.core.vault import FakeVault, key_name
 from nexus.main import create_app
@@ -71,6 +72,11 @@ def client(test_db: "DbUrls", kc: FakeKeycloak) -> Iterator[TestClient]:
         backend_options={"loop_factory": asyncio.SelectorEventLoop},
     ) as c:
         yield c
+    # A user keeps the id of the first sign-in, and test files use different ones: forget it, so order never matters.
+    engine = create_engine(test_db.owner_url)
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE users SET idp_subject = NULL WHERE idp_subject IS NOT NULL"))
+    engine.dispose()
 
 
 def sign_in(client: TestClient, kc: FakeKeycloak, return_to: str = "/access", **claims: Any) -> Any:
