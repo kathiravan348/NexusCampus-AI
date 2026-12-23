@@ -7,11 +7,12 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). D168 sizes apply: one
 > module per task, ≤ 120 lines; a split is noted in the row.
 
-**Step:** design (D216; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
+**Step:** build (frozen 2026-12-23, D284; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
 **Module list and order:** approved by the Owner as proposed in D216 (D224, 2026-12-21): M73, M74, M82, M75, M76, M78, M77, M79, M80, M81. NEX-658–684 may now be planned.
 > D217 (2026-12-21): NEX-685–710 are **estimated** build-step rows for the Owner's count and planning; they are
 > re-planned at the freeze (NEX-684) and may be merged, split or withdrawn then (as D208 / D209). Total: 55 tasks.
 > D218 (2026-12-21): NEX-711–737 are the Stage 6 completion backlog (section at the end, 27 rows). Total: 82 tasks.
+> D284 (2026-12-23): Stage 7 is frozen. NEX-685–710 are the build step with migrations from `0133`; NEX-783 is added.
 
 | ID | Title | Lane | Status | Owner | Depends on |
 |---|---|---|---|---|---|
@@ -77,33 +78,34 @@
 | NEX-682 | Screens (M81): sustainability and carbon reports, read only (D258) — **SP** | C | done | Claude | 762 |
 | NEX-772 | Sustainability actions (M81): enter usage, own factors, make, approve and withdraw reports, decide AI texts (D258) — **SP** | C | done | Claude | 682 |
 | NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | done | Claude | 673–682, 763–782 |
-| NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | draft | — | 683 |
-| NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0120` | D | draft | — | 656–684 |
-| NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0121` | D | draft | — | 685 |
-| NEX-687 | Build: DB + API (reads, writes) for M74 datasets, report definitions, runs, schedules, dashboards, NL report drafts (AI) — migration `0122` | D | draft | — | 686 |
+| NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | done | Claude | 683 |
+| NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0133` | D | draft | — | 656–684 |
+| NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0134` | D | draft | — | 685 |
+| NEX-687 | Build: DB + API (reads, writes) for M74 datasets, report definitions, runs, schedules, dashboards, NL report drafts (AI) — migration `0135` | D | draft | — | 686 |
 | NEX-688 | Build: M74 report engine — query runner under the viewer's permissions and row filters (no sealed columns), CSV / XLSX / PDF exports (D126 files), schedule worker, audited runs | D | draft | — | 687 |
-| NEX-689 | Build: DB + API (reads, writes) for M82 status and incidents, certifications, sub-processors, per-tenant residency reports; public trust page without tenant data — migration `0123` | D | draft | — | 687 |
-| NEX-690 | Build: DB + API (reads, writes) for M75 API clients and scopes, webhook subscriptions and deliveries, integration connections, sync jobs, mapping suggestions (AI) — migration `0124` | D | draft | — | 689 |
+| NEX-689 | Build: DB + API (reads, writes) for M82 status and incidents, certifications, sub-processors, per-tenant residency reports; public trust page without tenant data — migration `0136` | D | draft | — | 687 |
+| NEX-690 | Build: DB + API (reads, writes) for M75 API clients and scopes, webhook subscriptions and deliveries, integration connections, sync jobs, mapping suggestions (AI) — migration `0137` | D | draft | — | 689 |
 | NEX-691 | Build: M75 public API gateway — OAuth client credentials per tenant (secrets in OpenBao, shown once), deny-by-default scopes, per-tenant rate limits, versioned OpenAPI and generated SDKs | D | draft | — | 690 |
 | NEX-692 | Build: M75 webhook delivery worker (signed payloads, retries, dead letters) and provider-neutral connector framework | D | draft | — | 691 |
 | NEX-693 | Build: M75 LTI 1.3 Advantage and OneRoster 1.2 endpoints (E-8), mapped to existing courses, rosters and grades | D | draft | — | 692 |
-| NEX-694 | Build: DB + API (reads, writes) for M76 extensions and versions, declared permissions, approvals and installs, themes and language packs, reviews — migration `0125` | D | draft | — | 693 |
+| NEX-694 | Build: DB + API (reads, writes) for M76 extensions and versions, declared permissions, approvals and installs, themes and language packs, reviews — migration `0138` | D | draft | — | 693 |
 | NEX-695 | Build: M76 extension signing (Stage 2 signing service), sandboxed runtime without sealed data or secrets, install and remove | D | draft | — | 694 |
-| NEX-696 | Build: DB + API (reads, writes) for M78 sites, pages and blocks, landing pages, SEO, languages, publishing, page and copy drafts (AI) — migration `0126` | D | draft | — | 694 |
+| NEX-696 | Build: DB + API (reads, writes) for M78 sites, pages and blocks, landing pages, SEO, languages, publishing, page and copy drafts (AI) — migration `0139` | D | draft | — | 694 |
 | NEX-697 | Build: M78 public site rendering (server-rendered, SEO, en / hi / ta), admissions landing forms into M08 enquiries | D | draft | — | 696 |
-| NEX-698 | Build: DB + API (reads, writes) for M77 app profiles, build requests and builds, store listings, signing-key references, release tracks — migration `0127` | D | draft | — | 696 |
+| NEX-698 | Build: DB + API (reads, writes) for M77 app profiles, build requests and builds, store listings, signing-key references, release tracks — migration `0140` | D | draft | — | 696 |
 | NEX-699 | Build: M77 app build pipeline from the PWA (branded from M02 / M78, signing keys in OpenBao); store submission stays with a person | D | draft | — | 698 |
-| NEX-700 | Build: DB + API (reads, writes) for M79 Edge nodes, enrolment, health, sync state and conflicts — migration `0128` | D | draft | — | 698 |
+| NEX-700 | Build: DB + API (reads, writes) for M79 Edge nodes, enrolment, health, sync state and conflicts — migration `0141` | D | draft | — | 698 |
 | NEX-701 | Build: M79 Edge node package (M84 install, Compose) and sync hub — L3 for days, encrypted at rest, append-only records kept through sync | D | draft | — | 700 |
-| NEX-702 | Build: DB + API (reads, writes) for M80 devices, identities, readings, access events (L3), energy meters, energy suggestions (AI) — migration `0129` | D | draft | — | 700 |
-| NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device | D | draft | — | 702 |
-| NEX-704 | Build: DB + API (reads, writes) for M81 energy, water, waste and travel records, emission factors, carbon reports, report drafts (AI) — migration `0130` | D | draft | — | 702 |
+| NEX-702 | Build: DB + API (reads, writes) for M80 devices, identities, readings, access events (L3), energy meters, energy suggestions (AI) — migration `0142` | D | draft | — | 700 |
+| NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device; M52 vehicle positions (the vehicle, never a person; D218, D284) | D | draft | — | 702 |
+| NEX-704 | Build: DB + API (reads, writes) for M81 energy, water, waste and travel records, emission factors, carbon reports, report drafts (AI) — migration `0143` | D | draft | — | 702 |
 | NEX-705 | Stage 7 demo seed (part 1): seed plumbing (`stage7`) + M73, M74, M82, M75, M76 rows | D | draft | — | 694 |
 | NEX-706 | Stage 7 demo seed (part 2): M78, M77, M79, M80, M81 rows | D | draft | — | 705, 704 |
 | NEX-707 | Stage 7 parity (part 1): routes and response models for M73, M74, M82, M75, M76, mock vs real | D | draft | — | 705 |
 | NEX-708 | Stage 7 parity (part 2): routes and response models for M78, M77, M79, M80, M81, mock vs real | D | draft | — | 707, 706 |
 | NEX-709 | Stage 7 screens on real data: real-mode spec | D | draft | — | 708 |
-| NEX-710 | Stage 7 harden & release: offline (L3 Edge, devices), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (API scopes, extensions, BI exports), Compose / Helm install, guides | D | draft | — | 709 |
+| NEX-783 | Build (M60): remove closed visitor passes and their photos after the retention time (from NEX-730, D284) — **SP** | D | draft | — | 730 |
+| NEX-710 | Stage 7 harden & release: offline (L3 Edge, devices), i18n, WCAG 2.2 AA, AI evaluations, security review V-1…V-7 (API scopes, extensions, BI exports), Compose / Helm install, guides | D | draft | — | 709, 783 |
 
 ## Stage 6 completion (D218)
 
