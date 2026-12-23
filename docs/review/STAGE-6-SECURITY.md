@@ -2,7 +2,7 @@
 
 > State as of: 2026-12-20. Covers M52–M56, M60–M62, M64–M70 and M85, migrations `0099`–`0116`.
 > Builder: Codex. The ORM `__tablename__` declarations count 118 tables; all are tenant tables.
-> Release evidence and outstanding checks are in [STAGE-6-RELEASE.md](STAGE-6-RELEASE.md). Findings require Owner decisions and separate tasks.
+> Release evidence and outstanding checks are in `STAGE-6-RELEASE.md` (git tag `docs-archive-stage7`). Findings require Owner decisions and separate tasks.
 
 ## Vault & boundary rules (V-1 – V-7)
 

@@ -10,7 +10,7 @@ fnm exec --using=24 -- pnpm --dir frontend review:start
 
 Open the local address printed by the command. Pick an institution and role on the sign-in page. Use **Switch user** in the top bar to try the next role and **Switch institution** to return to the picker. Stop the build with Ctrl+C.
 
-For each sign-in below, start at **Home**, open the menu and visit every entry. Check the page heading and the demo banner. Look for untranslated keys, text that runs off the screen, and records that belong to someone outside the role's scope. Repeat at 360 px using the menu button. Try the light and dark themes. Record findings on the [Stage 3 feedback sheet](STAGE-3-FEEDBACK.md).
+For each sign-in below, start at **Home**, open the menu and visit every entry. Check the page heading and the demo banner. Look for untranslated keys, text that runs off the screen, and records that belong to someone outside the role's scope. Repeat at 360 px using the menu button. Try the light and dark themes. Record findings as a request for a new task.
 
 On the review machine with Playwright's browser installed, run the automatic checks from the repository root.
 

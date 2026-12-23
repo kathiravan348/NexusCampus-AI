@@ -3,7 +3,7 @@
 > State as of: 2026-12-06 · Covers the Stage 4 build: M29–M46 and M91 (migrations `0040`–`0071`), Stage 4 access
 > (`0040`), object storage and signed file links (D126–D131), the demo seed (D122) and AI outputs (D87 rule 2).
 > **Reviewer:** Claude (planner / reviewer). Static review of the migrations, routes and contracts plus the runs
-> in `STAGE-4-RELEASE.md`. The V-2 gap this review found is closed (NEX-336–NEX-342, D132–D134). A second pass on
+> in `STAGE-4-RELEASE.md` (git tag `docs-archive-stage7`). The V-2 gap this review found is closed (NEX-336–NEX-342, D132–D134). A second pass on
 > 2026-12-05 found 13 more unsealed columns about learners; NEX-345 and NEX-346 sealed them on 2026-12-06 (D136):
 > **V-2 passes** ("V-2: second pass, closed").
 

@@ -10,7 +10,7 @@ fnm exec --using=24 -- pnpm --dir frontend review:start
 
 Open the local address shown in the terminal. Pick a demo institution and role. Use **Switch user** to try the next role and **Switch institution** to return to the institution picker. Stop the preview with Ctrl+C.
 
-For each role in the table below, open every Stage 5 menu item listed for that role and follow its row in **Screen walkthroughs**. Check the page heading, **Demo data. Nothing on this screen is real.**, and the actions expected for the role. Repeat at 360 px using the menu button, check light and dark, and try Hindi on Riverside and Tamil on Apex. Record any raw message keys, clipping or unexpected access in the [Stage 5 feedback sheet](STAGE-5-FEEDBACK.md).
+For each role in the table below, open every Stage 5 menu item listed for that role and follow its row in **Screen walkthroughs**. Check the page heading, **Demo data. Nothing on this screen is real.**, and the actions expected for the role. Repeat at 360 px using the menu button, check light and dark, and try Hindi on Riverside and Tamil on Apex. Ask for a new task for any raw message keys, clipping or unexpected access.
 
 Run the automatic checks from the repository root.
 

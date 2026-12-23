@@ -9,10 +9,9 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**None in build. Stage 7 — Enterprise & ecosystem released 2026-12-23 (D308): `docs/tasks/stage-7/BOARD.md`**
-(M73–M82; access real → one DB + API task per module → engines → seed → parity → real data → release, NEX-685 first).
-Stages 1 (D54), 2 (D70), 3 (D86), 4 (D139), 5 (D191) and 6 (D215, 2026-12-21) are released; their contracts and screens change only through a task with the Owner's OK. Full plan: `docs/PLAN.md`; modules: `docs/MODULES.md`. Never build a module from a
-later stage.
+**None in build.** Stages 1–7 are released; their contracts and screens change only through a task with the Owner's OK.
+Rules that stay in force: `docs/STANDARDS.md` (read the sections your task touches). Plan: `docs/PLAN.md`; modules:
+`docs/MODULES.md`. Never build a module or stage the Owner has not opened.
 v1 is archived at git tag `legacy-v1`: never read or copy it.
 
 ## 2. Roles (D4)
@@ -37,14 +36,13 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
   `Security pass: Claude` also gets Claude's security pass before the merge (`CLAUDE.md`). Claude (or Codex as
   backup lead) reviews in full instead only when the peer is out of quota or at its reserve, the peer's checks were
   not green, the diff changes files outside the task's `Files`, or the Owner says so.
-- **D172 (until the Owner says otherwise):** Codex builds every task and reviews its own tasks in a fresh harness
-  review run, including the security checks on the `Security pass` files; Claude only plans (no reviews, no
-  security passes); the tick merges `reviewed-done` branches whose diff stays inside `Files`. Gemini waits.
+- **D237 (until the Owner says otherwise):** Claude plans, builds, self-reviews (security pass included) and merges, one
+  task at a time. No Codex or Gemini work starts and the scheduled tick is paused.
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names
   another agent, it does not plan. Otherwise it sets `Planning lock: <agent>` before editing plan docs or task scope,
   and clears it when done.
 - Only the lead acting as planner or reviewer edits `AGENTS.md`, the agent files, `docs/REQUIREMENTS.md`,
-  `docs/MODULES.md`, `docs/PLAN.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` and task scope.
+  `docs/MODULES.md`, `docs/PLAN.md`, `docs/ARCHITECTURE.md`, `docs/STANDARDS.md`, `docs/DECISIONS.md` and task scope.
 - An implementer never changes a plan. If a task is unclear or wrong: stop, write it under `Questions` in the task file.
 - **Taking over:** set yourself as owner, read `Questions`, `Handoff` and branch commits, continue on the same branch.
   Never take over a task another agent is still working on unless the Owner says it has stopped.
