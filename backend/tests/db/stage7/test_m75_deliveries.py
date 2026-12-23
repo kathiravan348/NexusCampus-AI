@@ -42,7 +42,7 @@ class World:
         self.calls: list[httpx2.Request] = []
         self.status: int | None = 204
         self.address = "93.184.216.34"
-        self.at = datetime.now(UTC) + timedelta(seconds=1)
+        self.at = datetime.now(UTC) + timedelta(minutes=1)  # a slow machine must not overtake it
 
     def _run(self, work: Callable[[Sessions], Any]) -> Any:
         async def run() -> Any:

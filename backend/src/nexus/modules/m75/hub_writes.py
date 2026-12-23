@@ -8,6 +8,7 @@ from sqlalchemy import delete, or_, select, update
 
 from nexus.core.ids import new_id
 from nexus.modules.m75 import service
+from nexus.modules.m75.lti_models import LtiLineItem, LtiScore, LtiTool
 from nexus.modules.m75.models import Connection, Mapping, Suggestion, SyncJob
 from nexus.modules.m75.schemas import ConnectionIn, ConnectionOut, MappingDecisionIn, SuggestionOut
 from nexus.modules.online import Writer, conflict, online_writer, out, own_row, parse
@@ -62,6 +63,11 @@ async def remove_connection(writer: Manage, row_id: str) -> ConnectionOut:
         raise conflict()
     answer = out(ConnectionOut, row)
     db = writer.auth.ctx.db
+    tool = select(LtiTool.id).where(LtiTool.connection_id == row_id)
+    items = select(LtiLineItem.assessment_id).where(LtiLineItem.tool_id.in_(tool))
+    await db.execute(delete(LtiScore).where(LtiScore.assessment_id.in_(items)))  # marks themselves stay
+    await db.execute(delete(LtiLineItem).where(LtiLineItem.tool_id.in_(tool)))
+    await db.execute(delete(LtiTool).where(LtiTool.connection_id == row_id))
     for model in (SyncJob, Mapping, Suggestion):
         await db.execute(delete(model).where(model.connection_id == row_id))
     await db.delete(row)

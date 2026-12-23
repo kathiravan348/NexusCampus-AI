@@ -20,6 +20,9 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "lti_scores",
+    "lti_line_items",
+    "lti_tools",
     "webhook_deliveries",
     "webhook_subscriptions",
     "api_clients",

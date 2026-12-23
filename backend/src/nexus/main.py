@@ -125,6 +125,10 @@ from nexus.modules.m74 import router as m74
 from nexus.modules.m74 import runs as m74_runs
 from nexus.modules.m74 import write_router as m74_writes
 from nexus.modules.m75 import hub_writes as m75_hub
+from nexus.modules.m75 import lti_launch as m75_lti_launch
+from nexus.modules.m75 import lti_services as m75_lti_services
+from nexus.modules.m75 import lti_token as m75_lti_token
+from nexus.modules.m75 import oneroster as m75_oneroster
 from nexus.modules.m75 import router as m75
 from nexus.modules.m75 import token_router as m75_tokens
 from nexus.modules.m75 import write_router as m75_writes
@@ -293,6 +297,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m74_runs.router)
     app.include_router(m82.router)
     app.include_router(m75_tokens.router)
+    app.include_router(m75_oneroster.router)
+    app.include_router(m75_lti_launch.router)
+    app.include_router(m75_lti_token.router)
+    app.include_router(m75_lti_services.router)
     app.include_router(m75.router)
     app.include_router(m75_writes.router)
     app.include_router(m75_hub.router)

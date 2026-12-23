@@ -47,6 +47,10 @@ def operation_name(path: str) -> str:
     return words[0] + "".join(word.capitalize() for word in words[1:])
 
 
+def _written(path: str) -> str:
+    return re.sub(r":[a-z]+\}", "}", path)
+
+
 def _refs(node: Any) -> Iterator[str]:
     if isinstance(node, dict):
         if isinstance(ref := node.get("$ref"), str) and ref.startswith(_REF):
@@ -62,10 +66,12 @@ def public_document(app: FastAPI) -> dict[str, Any]:
     cached: dict[str, Any] | None = getattr(app.state, "public_openapi", None)
     if cached is not None:
         return cached
-    whole, open_paths = app.openapi(), public_routes(app)
+    whole = app.openapi()
+    # Standards of their own (OneRoster) are open to clients, but their shapes stand in the standard, not here.
+    open_paths = {path: rights for path, rights in public_routes(app).items() if _written(path) in whole["paths"]}
     paths: dict[str, Any] = {}
     for path, rights in open_paths.items():
-        source = whole["paths"][re.sub(r":[a-z]+\}", "}", path)]["get"]
+        source = whole["paths"][_written(path)]["get"]
         paths[path] = {
             "get": {
                 "operationId": operation_name(path),

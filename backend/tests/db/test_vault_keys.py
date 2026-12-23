@@ -1,8 +1,10 @@
 """Key status API and crypto-shred (NEX-050); real Vault smoke test when the dev container runs."""
 
 from collections.abc import AsyncIterator
+from uuid import uuid4
 
 import httpx2
+import jwt
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
@@ -10,7 +12,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.hashchain import verify_chain
 from nexus.core.tenancy import TenantContext, bind_tenant
-from nexus.core.vault import FakeVault, HttpVault, KeyDestroyed
+from nexus.core.vault import FakeVault, HttpVault, KeyDestroyed, key_name
+from nexus.modules.m75.lti import id_token, public_jwks
 from nexus.modules.m83.keys import destroy_tenant_keys, provision_key
 from nexus.settings import get_settings
 from tests.db.auth_fixtures import sign_in
@@ -86,3 +89,22 @@ async def test_real_vault_transit_round_trip() -> None:
         await vault.destroy(name)
         with pytest.raises(KeyDestroyed):
             await vault.data_key(name)
+
+
+@pytest.mark.anyio
+async def test_real_vault_signs_an_lti_identity() -> None:
+    """RS256 (D293): what OpenBao signs, any tool can check with the published key."""
+    if not _real_vault_ready():
+        pytest.skip("dev Vault not running (uv run --project backend nexus-compose-up)")
+    async with httpx2.AsyncClient(timeout=30) as http:
+        vault = HttpVault(get_settings(), http)
+        tenant = f"test-{uuid4().hex[:12]}"
+        name = key_name(tenant, "lti_signing")
+        await vault.create_import_key(name)
+        try:
+            token = await id_token(vault, tenant, {"aud": "tool", "sub": "someone"})
+            keys = jwt.PyJWKSet.from_dict(await public_jwks(vault, tenant))
+            key = keys[jwt.get_unverified_header(token)["kid"]]
+            assert jwt.decode(token, key.key, algorithms=["RS256"], audience="tool")["sub"] == "someone"
+        finally:
+            await vault.destroy(name)

@@ -60,6 +60,7 @@ class Vault(Protocol):
     async def public_key_pem(self, name: str) -> str: ...
     async def public_key_pems(self, name: str) -> list[str]: ...
     async def rsa_decrypt(self, name: str, blob: str) -> bytes: ...
+    async def rsa_sign(self, name: str, data: bytes) -> bytes: ...
 
 
 def key_name(tenant_id: str, purpose: str) -> str:
@@ -201,6 +202,16 @@ class HttpVault:
                 continue
         raise KeyDestroyed(name)
 
+    async def rsa_sign(self, name: str, data: bytes) -> bytes:
+        """RS256 (PKCS#1 v1.5 over SHA-256) with the newest version of an RSA key."""
+        payload: dict[str, object] = {
+            "input": base64.b64encode(data).decode(),
+            "signature_algorithm": "pkcs1v15",
+        }
+        body = (await self._ok("POST", f"{self._base}/sign/{name}/sha2-256", payload))["data"]
+        assert isinstance(body, dict)
+        return base64.b64decode(str(body["signature"]).rsplit(":", 1)[1])
+
 
 _RSA_OAEP = padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
 
@@ -312,3 +323,8 @@ class FakeVault:
             except ValueError:
                 continue
         raise KeyDestroyed(name)
+
+    async def rsa_sign(self, name: str, data: bytes) -> bytes:
+        if not (versions := self.rsa.get(name)):
+            raise KeyDestroyed(name)
+        return versions[-1].sign(data, padding.PKCS1v15(), hashes.SHA256())
