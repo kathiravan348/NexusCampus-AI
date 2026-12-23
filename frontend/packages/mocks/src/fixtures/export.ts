@@ -98,3 +98,21 @@ export function demoFixtures() {
 export function demoFixturesJson(): string {
   return `${JSON.stringify(demoFixtures(), null, 2)}\n`;
 }
+
+/** What each built-in role may do, the same in every institution: for provisioning and upgrades (NEX-784, D285). */
+export function systemRoles() {
+  const { roles, tenants } = demoFixtures();
+  const [first] = tenants;
+  return roles
+    .filter((role) => role.system && role.tenantId === first?.id)
+    .map(({ id, name, allowedScopeKinds, permissions }) => ({
+      key: id.slice(id.lastIndexOf("-") + 1),
+      name,
+      allowedScopeKinds,
+      permissions: [...permissions].sort(),
+    }));
+}
+
+export function systemRolesJson(): string {
+  return `${JSON.stringify(systemRoles(), null, 2)}\n`;
+}

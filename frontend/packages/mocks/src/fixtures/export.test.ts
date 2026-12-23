@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { icuCasesJson, messageKeysJson } from "./catalogue";
 import { designTokensJson } from "./design-tokens";
 import { paritySamplesJson } from "./parity";
-import { demoFixtures, demoFixturesJson } from "./export";
+import { demoFixtures, demoFixturesJson, systemRoles, systemRolesJson } from "./export";
 import { STAGE6_ENTITLEMENTS, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS } from "./stage6-access";
 import { STAGE7_ENTITLEMENTS, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS } from "./stage7-access";
 import { roleId, SYSTEM_ROLE_KEYS } from "./ids";
@@ -440,6 +440,28 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
 
   it("matches the committed backend seed file (run `pnpm --filter @nexus/mocks export:fixtures`)", () => {
     expect(readFileSync(EXPORTED, "utf8").replace(/\r\n/g, "\n")).toBe(demoFixturesJson());
+  });
+
+  it("exports one list of rights per built-in role, the same in every institution (NEX-784)", () => {
+    const { roles, tenants } = demoFixtures();
+    const list = systemRoles();
+    expect(list.map((role) => role.key)).toEqual([
+      "owner",
+      "admin",
+      "teacher",
+      "guardian",
+      "learner",
+    ]);
+    for (const role of roles) {
+      const same = list.find((row) => role.id.endsWith(`-${row.key}`));
+      expect(same?.permissions).toEqual([...role.permissions].sort());
+      expect(same?.allowedScopeKinds).toEqual(role.allowedScopeKinds);
+    }
+    expect(roles).toHaveLength(tenants.length * list.length);
+    const approvers = list.filter((role) => role.permissions.includes("m83.grant.approve"));
+    expect(approvers.map((role) => role.key)).toEqual(["owner"]);
+    const file = path.resolve(EXPORTED, "../../provisioning/system_roles.json");
+    expect(readFileSync(file, "utf8").replace(/\r\n/g, "\n")).toBe(systemRolesJson());
   });
 
   it("matches the committed backend design tokens (contrast guard parity, NEX-053)", () => {

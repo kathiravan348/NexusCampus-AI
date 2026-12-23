@@ -16,6 +16,7 @@ from nexus.commands.format import DEFAULT_KEY, CommandPayload, new_command_id, p
 from nexus.core.vault import FakeVault, key_name
 from nexus.modules.m02.keycloak_admin import FakeKeycloakAdmin
 from nexus.provisioning import tenant as prov_mod
+from nexus.provisioning.roles import system_roles
 from nexus.provisioning.tenant import (
     PROVISIONING_STEPS,
     ProvisionOwner,
@@ -110,7 +111,11 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
             }
             assert ents["M01"] == (True, "core") and ents["M10"] == (True, "trial") and ents["M11"] == (True, "trial")
             roles = conn.execute(text("SELECT count(*) FROM roles WHERE system = true")).scalar_one()
-            assert roles == 4
+            assert roles == 5
+            held: dict[str, set[str]] = {}
+            for role_id, code in conn.execute(text("SELECT role_id, permission_code FROM role_permissions")):
+                held.setdefault(role_id, set()).add(code)
+            assert held == {f"rol-ten-new-01-{role.key}": set(role.permissions) for role in system_roles()}
             users = conn.execute(text("SELECT count(*) FROM users")).scalar_one()
             assert users == 1
             audits = conn.execute(text("SELECT count(*) FROM audit_events")).scalar_one()
@@ -130,7 +135,7 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-new-01', true)"))
             assert conn.execute(text("SELECT count(*) FROM vault_keys")).scalar_one() == 2
             assert conn.execute(text("SELECT count(*) FROM users")).scalar_one() == 1
-            assert conn.execute(text("SELECT count(*) FROM roles")).scalar_one() == 4
+            assert conn.execute(text("SELECT count(*) FROM roles")).scalar_one() == 5
             assert conn.execute(text("SELECT count(*) FROM audit_events")).scalar_one() == 6
     finally:
         app_eng.dispose()

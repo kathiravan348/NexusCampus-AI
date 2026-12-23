@@ -87,7 +87,7 @@ if [ "$app_ok" = "0" ] || [ -n "$root_token" ]; then
   chmod 600 .secrets/vault-init.json.new && mv .secrets/vault-init.json.new .secrets/vault-init.json
 fi
 
-# 5. Forward-only migrations, then nexus-storage-init in migrate; demo data when asked.
+# 5. Forward-only migrations, then nexus-sync-roles and nexus-storage-init in migrate; demo data when asked.
 dc run --rm migrate
 if [ "${NEXUS_SEED:-}" = "demo" ]; then
   demo=(-e NEXUS_ENVIRONMENT=dev -e NEXUS_KEYCLOAK_ADMIN_PASSWORD -e NEXUS_DEMO_USER_PASSWORD -e NEXUS_VAULT_TOKEN)

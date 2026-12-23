@@ -140,7 +140,7 @@ services:
     image: ${NEXUS_IMAGE_API:-nexuscampus-api:dev}
     build:
       context: ../../backend
-    command: ["sh", "-c", "alembic upgrade head && nexus-storage-init"]
+    command: ["sh", "-c", "alembic upgrade head && nexus-sync-roles && nexus-storage-init"]
     environment: *app-env
     depends_on:
       db:

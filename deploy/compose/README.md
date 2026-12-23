@@ -52,8 +52,9 @@ signed URLs from reverse-proxy logs.
 ## Start after a reboot, upgrade
 
 Run the install script again. It is idempotent: it unseals OpenBao (sealed after every restart), renews the app's
-key-vault token, rebuilds or pulls the images, runs **forward-only** migrations, and restarts the app. Files stay in
-the `storage-data` volume. Upgrading an install without storage credentials adds them to its existing `.env` once.
+key-vault token, rebuilds or pulls the images, runs **forward-only** migrations, gives the built-in roles (Owner, Administrator,
+Teacher, Guardian, Learner) the rights of the new release, and restarts the app. Your own roles and who holds which
+role stay as they are. Files stay in the `storage-data` volume. Upgrading an install without storage credentials adds them to its existing `.env` once.
 To run released images, set `NEXUS_IMAGE_API` / `NEXUS_IMAGE_WEB` to their digests (`registry/image@sha256:…`).
 
 ### Upgrading an install made before NEX-066 (HashiCorp Vault + Redis → OpenBao + Valkey)
@@ -188,7 +189,7 @@ docker compose -f deploy/compose/compose.yaml down -v     # remove everything, i
 | `web` | nexuscampus-web | The app (PWA) and the API and file proxies; port 8088 |
 | `api` | nexuscampus-api | The backend API (FastAPI) |
 | `worker` | nexuscampus-api (`nexus-worker`) | Delivers notifications from the event outbox |
-| `migrate` | nexuscampus-api | One-shot migrations and private bucket setup, every install / upgrade |
+| `migrate` | nexuscampus-api | One-shot migrations, built-in roles and private bucket setup, every install / upgrade |
 | `db` | pgvector/pgvector (pg16) | Application records, search and AI vectors (D47), and Keycloak's database |
 | `redis` | valkey/valkey (BSD-3, D48) | Sign-in state and short-lived caches (Redis protocol) |
 | `keycloak` | keycloak | Sign-in, SSO, MFA (D44); port 8089 |
