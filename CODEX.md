@@ -14,7 +14,7 @@ Board name: `Codex`. **Default role: implementer.** **Backup lead (D68):** when 
    Owner says so in this session. Never `--force`, `reset --hard`, rebase or amend a commit that is on `main` or
    pushed, delete a branch, or switch branches with uncommitted work. Commit names only: `NEX-###: …`, `review: …`,
    `plan: …`, `Merge task/NEX-###: …`, `revert: …`.
-4. **Rule files** (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CODEX.md`, `docs/DECISIONS.md`, `docs/PLAN.md`) change only
+4. **Rule files** (`AGENTS.md`, the agent files, `docs/STANDARDS.md`, `docs/DECISIONS.md`, `docs/PLAN.md`) change only
    when the Owner asks for that change in this session, as one `plan:` commit that also records a decision.
 5. **Shared dev stack:** leave every database, container and server as you found it: stop dev servers you started,
    delete rows you added, drop leftover `nexus_test_*` databases your test run left, never re-create containers or

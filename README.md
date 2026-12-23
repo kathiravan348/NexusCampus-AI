@@ -4,14 +4,10 @@ A multi-tenant platform for every kind of learning institution, from play school
 institutes. It works offline, and AI features are optional. What it covers: [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
 Plan and stages: [`docs/PLAN.md`](docs/PLAN.md).
 
-> **Current state: Stage 3 — Core institution operations, design → prototype (contracts first).**
-> Stage 1 (M01–M07, M10, M11, M83) was released on 2026-11-21 and Stage 2 on 2026-11-23. Stage 2 added **Nexus Control**, our own provider app (P01–P18:
-> accounts, pricing, billing with Lago and Razorpay links for India, provisioning, licences, fleet, releases, support,
-> the access broker and more) on its own backend and database, and the **M84 install agent** for self-hosted installs,
-> with signed pull-only commands, offboarding with a signed key-destruction certificate, tenant moves, Compose and Helm
-> packaging ([`docs/review/STAGE-2-RELEASE.md`](docs/review/STAGE-2-RELEASE.md)). Stage 3 adds admissions, learner
-> and family records, timetable, attendance, fees, assessment, reports, communication, portals and year-end rollover
-> ([`docs/tasks/stage-3/BOARD.md`](docs/tasks/stage-3/BOARD.md)).
+> **Current state:** all seven planned stages are built and released (last: Stage 7, 2026-12-23): the campus app
+> (M01–M91), **Nexus Control**, our own provider app (P01–P18), and the **M84 install agent** for self-hosted installs.
+> What was tested and what is still open: [`docs/review/STAGE-7-RELEASE.md`](docs/review/STAGE-7-RELEASE.md) and
+> [`docs/review/OWNER-CHECKLIST.md`](docs/review/OWNER-CHECKLIST.md).
 
 ## What you need
 
@@ -158,7 +154,7 @@ This runs `ruff format --check`, `ruff check`, `mypy` (`--strict`), and `pytest`
 | `frontend/e2e` | Playwright smoke, language (`hi`, `ta`), pseudo-locale, offline, a11y and real-backend (`e2e:real`) suites |
 | `backend/` | FastAPI modular monolith, SQLAlchemy 2 + Alembic migrations, PostgreSQL RLS, Valkey, Keycloak OIDC + SCIM 2.0, OpenBao Transit encryption, hash-chained audit & outbox worker, pgvector + guarded AI gateway |
 | `brand.config.ts` | Platform names and logo asset paths (the only place they are written) |
-| `docs/` | Requirements, plan, architecture, decisions, maps ([`STRUCTURE.md`](docs/STRUCTURE.md), [`CONTRACTS.md`](docs/CONTRACTS.md), [`COMPONENTS.md`](docs/COMPONENTS.md), [`TIMINGS.md`](docs/TIMINGS.md)) |
+| `docs/` | Requirements, plan, architecture, [`STANDARDS.md`](docs/STANDARDS.md), decisions, maps ([`STRUCTURE.md`](docs/STRUCTURE.md), [`CONTRACTS.md`](docs/CONTRACTS.md), [`COMPONENTS.md`](docs/COMPONENTS.md), [`TIMINGS.md`](docs/TIMINGS.md)) |
 | `deploy/` | Production installs: `compose/` (product), `helm/` (product on Kubernetes), `control/` (Nexus Control) |
 | `docs/guides/` | Living guides: [`USER-GUIDE.md`](docs/guides/USER-GUIDE.md), [`CONTROL-GUIDE.md`](docs/guides/CONTROL-GUIDE.md), [`API.md`](docs/guides/API.md), [`DATABASE.md`](docs/guides/DATABASE.md); picture manual [`docs/manual/USER-MANUAL.md`](docs/manual/USER-MANUAL.md) |
 
@@ -175,4 +171,4 @@ University* (higher education, US, `en-US`), *Apex Coaching* (test prep, Chennai
 ## Working on the code
 
 Development is done by AI agents working through task files, with the Owner approving. Read
-[`AGENTS.md`](AGENTS.md) first, then [`START-HERE.md`](START-HERE.md) for the daily loop.
+[`AGENTS.md`](AGENTS.md) first, then [`docs/STANDARDS.md`](docs/STANDARDS.md).

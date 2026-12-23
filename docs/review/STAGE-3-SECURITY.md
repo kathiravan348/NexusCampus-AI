@@ -3,7 +3,7 @@
 > State as of: 2026-11-26 · Covers the Stage 3 build: M08, M09, M12–M28 and M86 (migrations `0029`–`0039`), the
 > public enquiry form (D79, D81), the demo seed (D85) and the rollover writes (D84).
 > **Reviewer:** Claude self-review under D83 (Codex and Gemini were offline). Codex re-checks this note and the D83
-> reviews when it is back (Owner item, `STAGE-3-RELEASE.md` §5).
+> reviews when it is back (Owner item, `STAGE-3-RELEASE.md` (git tag `docs-archive-stage7`) §5).
 
 ## Vault & boundary rules (V-1 – V-7)
 

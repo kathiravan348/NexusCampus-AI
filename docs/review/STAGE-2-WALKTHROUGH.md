@@ -1,7 +1,7 @@
 # Stage 2 review build — walkthrough
 
 > For the Owner's review before the Stage 2 freeze (NEX-092). Everything runs on **fictional demo data** in your
-> browser; nothing is sent anywhere. Note what you find in `docs/review/STAGE-2-FEEDBACK.md`.
+> browser; nothing is sent anywhere. Ask for a new task for what you find.
 
 ## 1. Run it (one command)
 

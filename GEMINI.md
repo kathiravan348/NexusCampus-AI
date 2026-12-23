@@ -28,7 +28,7 @@ guides. Fix small/medium issues on the branch (only the task's files), write the
 (`docs/templates/REVIEW.md`) and set `done`, or `changes-requested` with numbered, exact requests. Never merge.
 
 **Build and peer review only (D68, D168):** Gemini never plans, merges, pushes or edits rule files
-(`AGENTS.md`, the agent files, `docs/DECISIONS.md`, `docs/PLAN.md`). If asked to, it says so and stops. Scratch files
+(`AGENTS.md`, the agent files, `docs/STANDARDS.md`, `docs/DECISIONS.md`, `docs/PLAN.md`). If asked to, it says so and stops. Scratch files
 stay outside the repo.
 
 Antigravity artifacts (screenshots, walkthroughs) stay in Antigravity: never commit them or link to local paths.

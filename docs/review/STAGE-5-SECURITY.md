@@ -3,7 +3,7 @@
 > State as of: 2026-12-17 · Covers the Stage 5 build: M47–M51, M57–M59, M63, M71, M72 and M87–M90 (migrations
 > `0072`–`0098`; 96 tables), Stage 5 access (`0072`), the demo seed and the stored AI outputs (D140 rule 2).
 > **Reviewer:** Claude (planner / builder / reviewer, D188). Static review of the migrations, routes and contracts
-> plus the runs in `STAGE-5-RELEASE.md`. Every module was built with its sealing decided up front (D140 rule 3, D173
+> plus the runs in `STAGE-5-RELEASE.md` (git tag `docs-archive-stage7`). Every module was built with its sealing decided up front (D140 rule 3, D173
 > rule 3: D175, D177, D180, D181, D184, D185). This pass listed every free-text column of `0073`–`0096` against those
 > decisions and found five notes about a person that no decision covered; D190 sealed them (NEX-493 `0097`, NEX-494
 > `0098`). **All seven rules pass.**

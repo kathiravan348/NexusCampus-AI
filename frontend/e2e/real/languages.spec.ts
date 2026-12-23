@@ -7,7 +7,7 @@ test.skip(MISSING_CREDENTIALS, SKIP_REASON);
 /**
  * Default languages on real data (D42, NEX-065): Apex opens in Tamil from its institution settings; Little Steps
  * turns Hindi on, switches to it and back, and turns it off again. Every menu screen shows the script with no raw
- * keys. (A native speaker still reviews the wording: Owner item in docs/review/STAGE-1-RELEASE.md.)
+ * keys. (A native speaker still reviews the wording: Owner item in docs/review/OWNER-CHECKLIST.md.)
  */
 const picker = (page: Page, english: string) =>
   page.locator(`select:has(option[value="${english}"])`).filter({ visible: true }).first();

@@ -1,25 +1,28 @@
 # NexusCampus — Board index
 
-> Read this first, then **only the current stage's board**. Never read boards of done or future stages.
-> Task IDs `NEX-###` are global and never reused; each task file lives in its stage folder.
+> Read this first, then the current stage's board, when there is one. Task IDs `NEX-###` are global and never reused.
 
 **Planning lock:** —
-**Next builder:** Claude — plans, builds, self-reviews and merges, one task at a time (D237). No new Codex or Gemini work; the tick is paused
-**Current stage:** none in build. Stage 7 — Enterprise & ecosystem was released 2026-12-23 (D308): [`stage-7/BOARD.md`](stage-7/BOARD.md)
+**Next builder:** Claude — plans, builds, self-reviews and merges, one task at a time (D237, in git)
+**Current stage:** none. Stages 1–7 are released
+**Next free task ID:** NEX-786 · **Next decision:** D310
 
-| Stage | Name | Board | Tasks | Status |
-|---|---|---|---|---|
-| 1 | Platform foundation | [`stage-1/BOARD.md`](stage-1/BOARD.md) | NEX-001–065 (025–026 withdrawn) | **done** — released 2026-11-21 (D54) |
-| 2 | Nexus Control & delivery | [`stage-2/BOARD.md`](stage-2/BOARD.md) | NEX-066–145 (138 moved out, D64) | **done** — released 2026-11-23 (D70) |
-| 3 | Core institution operations | [`stage-3/BOARD.md`](stage-3/BOARD.md) | NEX-146–209 (198, 209 withdrawn) | **done** — released 2026-11-26 (D86) |
-| 4 | Teaching & learning | [`stage-4/BOARD.md`](stage-4/BOARD.md) | NEX-210–348 | **done** — released 2026-12-06 (D139) |
-| 5 | People, finance & operations | [`stage-5/BOARD.md`](stage-5/BOARD.md) | NEX-349–494 (487, 490 withdrawn) | **done** — released 2026-12-17 (D191) |
-| 6 | Campus life & services | [`stage-6/BOARD.md`](stage-6/BOARD.md) | NEX-495–655 | **done** — released 2026-12-21 (D215) |
-| 7 | Enterprise & ecosystem | [`stage-7/BOARD.md`](stage-7/BOARD.md) | NEX-656–783 (685–710, 783 build step, D284; 711–737 Stage 6 completion, D218; 738–756 splits; 757 test fix; 758–782 splits) | **done** — released 2026-12-23 (D308) |
+| Stage | Name | Tasks | Released |
+|---|---|---|---|
+| 1 | Platform foundation | NEX-001–065 | 2026-11-21 |
+| 2 | Nexus Control & delivery | NEX-066–145 | 2026-11-23 |
+| 3 | Core institution operations | NEX-146–209 | 2026-11-26 |
+| 4 | Teaching & learning | NEX-210–348 | 2026-12-06 |
+| 5 | People, finance & operations | NEX-349–494 | 2026-12-17 |
+| 6 | Campus life & services | NEX-495–655 | 2026-12-21 |
+| 7 | Enterprise & ecosystem | NEX-656–785 | 2026-12-23 |
+
+Finished boards and task files are in git, for example
+`git show docs-archive-stage7:docs/tasks/stage-7/BOARD.md`.
 
 ## Rules
-- The planner opens the next stage's folder (`stage-N/BOARD.md` + task files) at the current stage's freeze, and
-  updates this table (task range, status). Next free task ID is one above the highest ID in any stage board.
-- A stage is `done` when every task in its board is `done` or `withdrawn` and the Owner approved its release.
-- Cross-stage work (e.g. a fix to a done stage) is a new task in the **current** stage's board.
-- Two stages may be active at once only if the Owner says so; then both are marked **current** here.
+- To open a stage, the planner creates `docs/tasks/stage-N/BOARD.md` and its task files and adds a row here. A change to a
+  released stage is a task in the current stage's board; with none open, the planner opens one first.
+- A stage is `done` when every task is `done` or `withdrawn` and the Owner approved its release. Its lasting rules then
+  move to `docs/STANDARDS.md` and its files are removed (D309).
+- Two stages may be active at once only if the Owner says so.

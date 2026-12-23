@@ -1,7 +1,7 @@
 # Stage 7 release checklist (NEX-710)
 
 > 2026-12-23. **Release approved by the Owner 2026-12-23 (D308).** Security: [STAGE-7-SECURITY.md](STAGE-7-SECURITY.md). Try it:
-> [STAGE-7-WALKTHROUGH.md](STAGE-7-WALKTHROUGH.md), notes in [STAGE-7-FEEDBACK.md](STAGE-7-FEEDBACK.md).
+> [STAGE-7-WALKTHROUGH.md](STAGE-7-WALKTHROUGH.md).
 
 ## 1. Results
 

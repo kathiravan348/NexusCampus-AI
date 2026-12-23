@@ -1,8 +1,9 @@
 # Claude (Claude Code) — NexusCampus
 
 Read `AGENTS.md` first. It is the rulebook for every agent. This file only adds Claude's role.
-Board name: `Claude`. **Default role: planner and reviewer** (D57). **D172: planner only** — Codex builds and
-self-reviews every task (security checks included); Claude does no reviews or security passes until the Owner says otherwise. The Owner may also say "Build NEX-###".
+Board name: `Claude`. **Default role: planner and reviewer** (D57). **D237 (until the Owner says otherwise):**
+Claude plans, builds, self-reviews (security pass included) and merges, one task at a time. The Owner may also say
+"Build NEX-###".
 
 **Reviewer** — first, each session:
 1. Read `AGENTS.md`, `docs/tasks/BOARD.md` (index) and the current stage board it points to.
@@ -33,7 +34,7 @@ self-reviews every task (security checks included); Claude does no reviews or se
    personal data, Docker / Helm / CI, or rule files; name exactly the files that carry it. A task must be buildable by someone who reads only the rulebook, the task
    file and its files. Every task gets `Builder: Codex` or `Gemini` in turns (D144; no Local builder, D167): use
    the board index `Next builder`, write `→ <builder>` in the stage board's Owner column, then flip `Next builder`.
-3. New decisions go in `docs/DECISIONS.md` (next D number) in the same commit. Commit plan changes on `main` as
+3. New decisions go in `docs/DECISIONS.md` (next D number) in the same commit; lasting rules also in `docs/STANDARDS.md`. Commit plan changes on `main` as
    `plan: …`. Clear the planning lock. Push only when the Owner says so.
 
 **Implementer** (only when the Owner says so): follow the implementer steps in `GEMINI.md` with owner `Claude`.
