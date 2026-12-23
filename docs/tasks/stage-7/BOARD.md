@@ -76,7 +76,7 @@
 | NEX-771 | Smart campus actions (M80): add and retire devices, withdraw certificates, decide energy ideas (D257) — **SP** | C | done | Claude | 681 |
 | NEX-682 | Screens (M81): sustainability and carbon reports, read only (D258) — **SP** | C | done | Claude | 762 |
 | NEX-772 | Sustainability actions (M81): enter usage, own factors, make, approve and withdraw reports, decide AI texts (D258) — **SP** | C | done | Claude | 682 |
-| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | planned | → Claude | 673–682, 763–782 |
+| NEX-683 | Stage 7 review build + walkthrough (per persona × institution type, feedback sheet) | D | done | Claude | 673–682, 763–782 |
 | NEX-684 | Stage 7 freeze: contracts and screens frozen, build tasks planned | D | draft | — | 683 |
 | NEX-685 | Build: Stage 7 access real — permission catalogue, grants and entitlements for M73–M82 through the fixture export — migration `0120` | D | draft | — | 656–684 |
 | NEX-686 | Build: DB + API (reads, writes) for M73 group KPIs (aggregates, small cells suppressed), shared catalogues, inherited settings and overrides, franchise agreements, royalty statements, comparison suggestions (AI) — migration `0121` | D | draft | — | 685 |
