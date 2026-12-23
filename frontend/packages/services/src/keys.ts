@@ -903,6 +903,7 @@ export const queryKeys = {
     mappingSuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m75", "mapping-suggestions", filters),
     apiClients: (s: KeyScope, filters: unknown) => scoped(s, "m75", "api-clients", filters),
+    apiClientScopes: (s: KeyScope) => scoped(s, "m75", "api-client-scopes"),
     webhooks: (s: KeyScope, filters: unknown) => scoped(s, "m75", "webhooks", filters),
     webhookDeliveries: (s: KeyScope, filters: unknown) =>
       scoped(s, "m75", "webhook-deliveries", filters),

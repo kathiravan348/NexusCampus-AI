@@ -756,6 +756,10 @@
     "valid": true
   },
   {
+    "text": "A new secret was made.",
+    "valid": true
+  },
+  {
     "text": "A new statement is issued at once. The old one stays and is marked as replaced.",
     "valid": true
   },
@@ -773,6 +777,14 @@
   },
   {
     "text": "A person decides. Only the category and priority of the ticket change; nobody is assigned and nothing is closed.",
+    "valid": true
+  },
+  {
+    "text": "A person is invited",
+    "valid": true
+  },
+  {
+    "text": "A public address that starts with https://. Later only the name of the website is shown.",
     "valid": true
   },
   {
@@ -1632,6 +1644,10 @@
     "valid": true
   },
   {
+    "text": "API क्लाइंट बन गया।",
+    "valid": true
+  },
+  {
     "text": "API கிளையண்டுகளை நிர்வகிக்க",
     "valid": true
   },
@@ -1641,6 +1657,10 @@
   },
   {
     "text": "API கிளையண்டுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "API கிளையன்ட் உருவாக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -2349,6 +2369,10 @@
   },
   {
     "text": "Additional staff",
+    "valid": true
+  },
+  {
+    "text": "Address",
     "valid": true
   },
   {
@@ -3597,6 +3621,10 @@
   },
   {
     "text": "Attendance has dropped",
+    "valid": true
+  },
+  {
+    "text": "Attendance is taken",
     "valid": true
   },
   {
@@ -6548,6 +6576,10 @@
     "valid": true
   },
   {
+    "text": "Copied.",
+    "valid": true
+  },
+  {
     "text": "Copies",
     "valid": true
   },
@@ -6561,6 +6593,10 @@
   },
   {
     "text": "Copy public form link",
+    "valid": true
+  },
+  {
+    "text": "Copy this secret now",
     "valid": true
   },
   {
@@ -7581,6 +7617,10 @@
   },
   {
     "text": "Delete this schedule?",
+    "valid": true
+  },
+  {
+    "text": "Delete this webhook?",
     "valid": true
   },
   {
@@ -10560,6 +10600,10 @@
     "valid": true
   },
   {
+    "text": "Find a right",
+    "valid": true
+  },
+  {
     "text": "Find a title, see which copies are on the shelf and follow your own borrowing.",
     "valid": true
   },
@@ -11740,6 +11784,10 @@
     "valid": true
   },
   {
+    "text": "I have saved it",
+    "valid": true
+  },
+  {
     "text": "I understand Nexus support staff will see this data until {end}.",
     "valid": true
   },
@@ -12384,7 +12432,19 @@
     "valid": true
   },
   {
+    "text": "It can do only what you tick here, and you can tick only what you may do yourself.",
+    "valid": true
+  },
+  {
+    "text": "It can use the API again with the same secret.",
+    "valid": true
+  },
+  {
     "text": "It changes for everyone who can see it. Reports that you may not open now stay on it.",
+    "valid": true
+  },
+  {
+    "text": "It could not be copied. Select it and copy it yourself.",
     "valid": true
   },
   {
@@ -12392,7 +12452,19 @@
     "valid": true
   },
   {
+    "text": "It gets no more answers until you resume it.",
+    "valid": true
+  },
+  {
     "text": "It is being moved or is leaving NexusCampus. You can still sign in and read everything, but changes are not saved.",
+    "valid": true
+  },
+  {
+    "text": "It is shown only this once. Keep it like a password: anyone who has it can use it.",
+    "valid": true
+  },
+  {
+    "text": "It stops at once and for good. To connect again, make a new one.",
     "valid": true
   },
   {
@@ -13456,6 +13528,10 @@
     "valid": true
   },
   {
+    "text": "Make a new secret?",
+    "valid": true
+  },
+  {
     "text": "Make live",
     "valid": true
   },
@@ -14284,6 +14360,10 @@
     "valid": true
   },
   {
+    "text": "Messages are sent again from now on.",
+    "valid": true
+  },
+  {
     "text": "Messages could not be loaded.",
     "valid": true
   },
@@ -14660,6 +14740,10 @@
     "valid": true
   },
   {
+    "text": "Name of the program",
+    "valid": true
+  },
+  {
     "text": "Name of the report",
     "valid": true
   },
@@ -14784,6 +14868,10 @@
     "valid": true
   },
   {
+    "text": "New API client",
+    "valid": true
+  },
+  {
     "text": "New announcement",
     "valid": true
   },
@@ -14844,6 +14932,10 @@
     "valid": true
   },
   {
+    "text": "New secret",
+    "valid": true
+  },
+  {
     "text": "New status",
     "valid": true
   },
@@ -14865,6 +14957,10 @@
   },
   {
     "text": "New version saved — guardians are asked again",
+    "valid": true
+  },
+  {
+    "text": "New webhook",
     "valid": true
   },
   {
@@ -14965,6 +15061,10 @@
   },
   {
     "text": "Nexus Assist ஐப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "Nexus sends a signed message to this address each time one of the ticked things happens.",
     "valid": true
   },
   {
@@ -16816,11 +16916,19 @@
     "valid": true
   },
   {
+    "text": "Nothing is sent until you resume it.",
+    "valid": true
+  },
+  {
     "text": "Nothing is shared here yet.",
     "valid": true
   },
   {
     "text": "Nothing matches this report.",
+    "valid": true
+  },
+  {
+    "text": "Nothing more is sent, and its deliveries leave this list. This cannot be undone.",
     "valid": true
   },
   {
@@ -18120,7 +18228,15 @@
     "valid": true
   },
   {
+    "text": "Pause this API client?",
+    "valid": true
+  },
+  {
     "text": "Pause this schedule?",
+    "valid": true
+  },
+  {
+    "text": "Pause this webhook?",
     "valid": true
   },
   {
@@ -20636,6 +20752,10 @@
     "valid": true
   },
   {
+    "text": "Requests per minute (10 to 6000)",
+    "valid": true
+  },
+  {
     "text": "Required",
     "valid": true
   },
@@ -20860,7 +20980,15 @@
     "valid": true
   },
   {
+    "text": "Resume this API client?",
+    "valid": true
+  },
+  {
     "text": "Resume this schedule?",
+    "valid": true
+  },
+  {
+    "text": "Resume this webhook?",
     "valid": true
   },
   {
@@ -21217,6 +21345,10 @@
   },
   {
     "text": "Revoke offer",
+    "valid": true
+  },
+  {
+    "text": "Revoke this API client?",
     "valid": true
   },
   {
@@ -22148,6 +22280,10 @@
     "valid": true
   },
   {
+    "text": "Secret",
+    "valid": true
+  },
+  {
     "text": "Secret ends in {last4}, changed {time}",
     "valid": true
   },
@@ -22489,6 +22625,10 @@
   },
   {
     "text": "Semesters",
+    "valid": true
+  },
+  {
+    "text": "Send a message when",
     "valid": true
   },
   {
@@ -24516,6 +24656,10 @@
     "valid": true
   },
   {
+    "text": "The API client was made.",
+    "valid": true
+  },
+  {
     "text": "The app could not be signed.",
     "valid": true
   },
@@ -24724,6 +24868,10 @@
     "valid": true
   },
   {
+    "text": "The old one stops working at once. The other system needs the new one.",
+    "valid": true
+  },
+  {
     "text": "The pack is recorded.",
     "valid": true
   },
@@ -24861,6 +25009,10 @@
   },
   {
     "text": "The waitlist is empty",
+    "valid": true
+  },
+  {
+    "text": "The webhook was made.",
     "valid": true
   },
   {
@@ -26292,6 +26444,10 @@
     "valid": true
   },
   {
+    "text": "Use a public https:// address with a website name, not a number or an internal name.",
+    "valid": true
+  },
+  {
     "text": "Use at most 100 characters for the sponsor reference.",
     "valid": true
   },
@@ -27432,6 +27588,10 @@
     "valid": true
   },
   {
+    "text": "What it may do ({count} ticked)",
+    "valid": true
+  },
+  {
     "text": "What it may do:",
     "valid": true
   },
@@ -28217,6 +28377,14 @@
   },
   {
     "text": "https:// URL அல்லது / இல் தொடங்கும் பாதையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "https:// से शुरू होने वाला सार्वजनिक पता। बाद में केवल वेबसाइट का नाम दिखता है।",
+    "valid": true
+  },
+  {
+    "text": "https:// என்று தொடங்கும் பொது முகவரி. பின்னர் இணையதளத்தின் பெயர் மட்டுமே காட்டப்படும்.",
     "valid": true
   },
   {
@@ -32172,6 +32340,10 @@
     "valid": true
   },
   {
+    "text": "अधिकार खोजें",
+    "valid": true
+  },
+  {
     "text": "अधिकारी",
     "valid": true
   },
@@ -32789,6 +32961,10 @@
   },
   {
     "text": "अब यह रिपोर्ट केवल आपको दिखेगी।",
+    "valid": true
+  },
+  {
+    "text": "अब से संदेश फिर भेजे जाएँगे।",
     "valid": true
   },
   {
@@ -34061,6 +34237,10 @@
   },
   {
     "text": "आगे",
+    "valid": true
+  },
+  {
+    "text": "आगे कुछ नहीं भेजा जाएगा, और इसकी डिलीवरी इस सूची से हट जाएँगी। इसे वापस नहीं लाया जा सकता।",
     "valid": true
   },
   {
@@ -36408,6 +36588,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति ली जाए",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति सत्र",
     "valid": true
   },
@@ -38440,6 +38624,10 @@
     "valid": true
   },
   {
+    "text": "किसी व्यक्ति को आमंत्रित किया जाए",
+    "valid": true
+  },
+  {
     "text": "किसी व्यक्ति को गेट पर रोकें या शिक्षार्थी को लेने की अनुमति सीमित करें।",
     "valid": true
   },
@@ -38828,7 +39016,19 @@
     "valid": true
   },
   {
+    "text": "कॉपी करें",
+    "valid": true
+  },
+  {
+    "text": "कॉपी नहीं हो सका। इसे चुनकर स्वयं कॉपी करें।",
+    "valid": true
+  },
+  {
     "text": "कॉपी या पेस्ट",
+    "valid": true
+  },
+  {
+    "text": "कॉपी हो गया।",
     "valid": true
   },
   {
@@ -40841,6 +41041,10 @@
   },
   {
     "text": "चुना गया शैक्षणिक वर्ष इस संस्था के लिए मान्य नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "चुनी गई कोई बात होने पर Nexus हर बार इस पते पर हस्ताक्षरित संदेश भेजता है।",
     "valid": true
   },
   {
@@ -43284,6 +43488,10 @@
     "valid": true
   },
   {
+    "text": "नया API क्लाइंट",
+    "valid": true
+  },
+  {
     "text": "नया आदेश",
     "valid": true
   },
@@ -43324,6 +43532,10 @@
     "valid": true
   },
   {
+    "text": "नया वेबहुक",
+    "valid": true
+  },
+  {
     "text": "नया संदेश लिखें",
     "valid": true
   },
@@ -43333,6 +43545,18 @@
   },
   {
     "text": "नया संस्करण सहेजा गया — अभिभावकों से फिर सहमति माँगी जाती है",
+    "valid": true
+  },
+  {
+    "text": "नया सीक्रेट",
+    "valid": true
+  },
+  {
+    "text": "नया सीक्रेट बन गया।",
+    "valid": true
+  },
+  {
+    "text": "नया सीक्रेट बनाएँ?",
     "valid": true
   },
   {
@@ -44077,6 +44301,10 @@
   },
   {
     "text": "पढ़ाया गया चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "पता",
     "valid": true
   },
   {
@@ -45208,6 +45436,10 @@
     "valid": true
   },
   {
+    "text": "पुराना तुरंत काम करना बंद कर देगा। दूसरे सिस्टम को नया सीक्रेट चाहिए होगा।",
+    "valid": true
+  },
+  {
     "text": "पुरुष",
     "valid": true
   },
@@ -45825,6 +46057,10 @@
   },
   {
     "text": "प्रति मिनट {limit} अनुरोध तक",
+    "valid": true
+  },
+  {
+    "text": "प्रति मिनट अनुरोध (10 से 6000)",
     "valid": true
   },
   {
@@ -46880,6 +47116,10 @@
     "valid": true
   },
   {
+    "text": "प्रोग्राम का नाम",
+    "valid": true
+  },
+  {
     "text": "प्रोटोकॉल",
     "valid": true
   },
@@ -47273,6 +47513,14 @@
   },
   {
     "text": "फ़्रैंचाइज़ी",
+    "valid": true
+  },
+  {
+    "text": "फिर शुरू करने तक इसे कोई उत्तर नहीं मिलेगा।",
+    "valid": true
+  },
+  {
+    "text": "फिर शुरू करने तक कुछ नहीं भेजा जाएगा।",
     "valid": true
   },
   {
@@ -49560,6 +49808,10 @@
     "valid": true
   },
   {
+    "text": "मैंने इसे सहेज लिया",
+    "valid": true
+  },
+  {
     "text": "मैच अपडेट किया गया",
     "valid": true
   },
@@ -49668,6 +49920,18 @@
     "valid": true
   },
   {
+    "text": "यह API क्लाइंट फिर शुरू करें?",
+    "valid": true
+  },
+  {
+    "text": "यह API क्लाइंट रद्द करें?",
+    "valid": true
+  },
+  {
+    "text": "यह API क्लाइंट रोकें?",
+    "valid": true
+  },
+  {
     "text": "यह अंक लोड नहीं हो सका।",
     "valid": true
   },
@@ -49752,6 +50016,10 @@
     "valid": true
   },
   {
+    "text": "यह उसी सीक्रेट से फिर API का उपयोग कर सकेगा।",
+    "valid": true
+  },
+  {
     "text": "यह एक वास्तविक आपातकाल शुरू करेगा। पुष्टि करें कि यह अभ्यास नहीं है।",
     "valid": true
   },
@@ -49797,6 +50065,18 @@
   },
   {
     "text": "यह कूपन चालू नहीं हो सकता: इसकी अवधि समाप्त हो गई है या कोई उपयोग शेष नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह केवल एक बार दिखता है। इसे पासवर्ड की तरह सुरक्षित रखें: जिसके पास यह है, वह इसका उपयोग कर सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह केवल वही कर सकता है जो आप यहाँ चुनते हैं, और आप केवल वही चुन सकते हैं जो आप स्वयं कर सकते हैं।",
+    "valid": true
+  },
+  {
+    "text": "यह क्या कर सकता है ({count} चुने गए)",
     "valid": true
   },
   {
@@ -49893,6 +50173,10 @@
   },
   {
     "text": "यह ड्राइव आपके कार्यक्रम के लिए खुली नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "यह तुरंत और हमेशा के लिए बंद हो जाएगा। फिर जोड़ने के लिए नया बनाएँ।",
     "valid": true
   },
   {
@@ -50136,6 +50420,18 @@
     "valid": true
   },
   {
+    "text": "यह वेबहुक फिर शुरू करें?",
+    "valid": true
+  },
+  {
+    "text": "यह वेबहुक रोकें?",
+    "valid": true
+  },
+  {
+    "text": "यह वेबहुक हटाएँ?",
+    "valid": true
+  },
+  {
     "text": "यह व्यावहारिक प्रविष्टि उपलब्ध नहीं है।",
     "valid": true
   },
@@ -50209,6 +50505,10 @@
   },
   {
     "text": "यह सामग्री प्रकाशित है।",
+    "valid": true
+  },
+  {
+    "text": "यह सीक्रेट अभी कॉपी करें",
     "valid": true
   },
   {
@@ -52308,6 +52608,10 @@
     "valid": true
   },
   {
+    "text": "वेबसाइट के नाम वाला सार्वजनिक https:// पता लिखें, कोई संख्या या आंतरिक नाम नहीं।",
+    "valid": true
+  },
+  {
     "text": "वेबसाइट देखें",
     "valid": true
   },
@@ -52329,6 +52633,10 @@
   },
   {
     "text": "वेबहुक प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "वेबहुक बन गया।",
     "valid": true
   },
   {
@@ -53385,6 +53693,10 @@
   },
   {
     "text": "संदेश और सूचनाएँ",
+    "valid": true
+  },
+  {
+    "text": "संदेश कब भेजें",
     "valid": true
   },
   {
@@ -55616,6 +55928,10 @@
     "valid": true
   },
   {
+    "text": "सीक्रेट",
+    "valid": true
+  },
+  {
     "text": "सीक्रेट के अंतिम अक्षर {last4}, बदला गया {time}",
     "valid": true
   },
@@ -57808,6 +58124,10 @@
     "valid": true
   },
   {
+    "text": "அதே இரகசியக் குறியீட்டுடன் மீண்டும் API-ஐப் பயன்படுத்தலாம்.",
+    "valid": true
+  },
+  {
     "text": "அதே பாடத்தைக் கற்பிக்கிறார்",
     "valid": true
   },
@@ -59876,6 +60196,10 @@
     "valid": true
   },
   {
+    "text": "இணையதளப் பெயருடன் கூடிய பொது https:// முகவரியைப் பயன்படுத்தவும்; எண் அல்லது உள் பெயர் வேண்டாம்.",
+    "valid": true
+  },
+  {
     "text": "இணையதளமும் செயலியும்",
     "valid": true
   },
@@ -59976,6 +60300,10 @@
     "valid": true
   },
   {
+    "text": "இது இந்த ஒருமுறை மட்டுமே காட்டப்படும். கடவுச்சொல் போலப் பாதுகாக்கவும்: இதை வைத்திருக்கும் எவரும் பயன்படுத்தலாம்.",
+    "valid": true
+  },
+  {
     "text": "இது இப்போது இல்லை.",
     "valid": true
   },
@@ -59988,7 +60316,15 @@
     "valid": true
   },
   {
+    "text": "இது உடனே நிரந்தரமாக நின்றுவிடும். மீண்டும் இணைக்கப் புதியதை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இது உண்மையான அவசரநிலையைத் தொடங்கும். இது பயிற்சி அல்ல என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இது என்ன செய்யலாம் ({count} குறிக்கப்பட்டன)",
     "valid": true
   },
   {
@@ -60101,6 +60437,18 @@
   },
   {
     "text": "இந்த AI பரிந்துரையை ஏற்கலாமா, திருத்தி ஏற்கலாமா, அல்லது நிராகரிக்கலாமா என்பதைத் தேர்ந்தெடுக்கவும். நீங்கள் தேர்ந்தெடுக்கும் வரை எதுவும் ஏற்கப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த API கிளையன்டை இடைநிறுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த API கிளையன்டை இரத்து செய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த API கிளையன்டை மீண்டும் தொடங்கவா?",
     "valid": true
   },
   {
@@ -60289,6 +60637,10 @@
   },
   {
     "text": "இந்த இணையத் தேர்வு உங்கள் நிறுவனத்தில் இல்லை அல்லது அதைப் பார்க்க உங்களுக்கு அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இரகசியக் குறியீட்டை இப்போதே நகலெடுக்கவும்",
     "valid": true
   },
   {
@@ -60829,6 +61181,18 @@
   },
   {
     "text": "இந்த விலைப்பட்டியலுக்கு மூன்று வழிப் பொருத்தம் இன்னும் கணக்கிடப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வெப்ஹுக்கை இடைநிறுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வெப்ஹுக்கை நீக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வெப்ஹுக்கை மீண்டும் தொடங்கவா?",
     "valid": true
   },
   {
@@ -61572,6 +61936,14 @@
     "valid": true
   },
   {
+    "text": "இனி எதுவும் அனுப்பப்படாது; அதன் விநியோகங்கள் இந்தப் பட்டியலிலிருந்து நீங்கும். இதை மீட்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இனி செய்திகள் மீண்டும் அனுப்பப்படும்.",
+    "valid": true
+  },
+  {
     "text": "இனிப்பு",
     "valid": true
   },
@@ -62172,6 +62544,10 @@
     "valid": true
   },
   {
+    "text": "இரகசியக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "இரகசியம் — பதில்களைக் கருத்தாய்வு உரிமையாளர் மட்டுமே பார்ப்பார்",
     "valid": true
   },
@@ -62201,6 +62577,10 @@
   },
   {
     "text": "இரண்டு வெவ்வேறு கல்வியாண்டுகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இரத்து செய்",
     "valid": true
   },
   {
@@ -63304,6 +63684,10 @@
     "valid": true
   },
   {
+    "text": "உரிமையைத் தேடு",
+    "valid": true
+  },
+  {
     "text": "உரிய தேதி இல்லை",
     "valid": true
   },
@@ -64164,6 +64548,10 @@
     "valid": true
   },
   {
+    "text": "எப்போது செய்தி அனுப்ப வேண்டும்",
+    "valid": true
+  },
+  {
     "text": "எரிவாயு",
     "valid": true
   },
@@ -65005,6 +65393,10 @@
   },
   {
     "text": "ஒருவரை வாயிலில் நிறுத்தவும் அல்லது மாணவரை அழைத்துச் செல்பவர்களைக் கட்டுப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒருவர் அழைக்கப்படும்போது",
     "valid": true
   },
   {
@@ -67045,6 +67437,10 @@
   },
   {
     "text": "குறிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குறிக்கப்பட்டவற்றில் ஒன்று நடக்கும் ஒவ்வொரு முறையும் Nexus இந்த முகவரிக்குக் கையொப்பமிட்ட செய்தியை அனுப்பும்.",
     "valid": true
   },
   {
@@ -72296,6 +72692,18 @@
     "valid": true
   },
   {
+    "text": "நகலெடு",
+    "valid": true
+  },
+  {
+    "text": "நகலெடுக்க முடியவில்லை. அதைத் தேர்ந்தெடுத்து நீங்களே நகலெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "நகலெடுக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "நகலைத் திற",
     "valid": true
   },
@@ -72624,6 +73032,10 @@
     "valid": true
   },
   {
+    "text": "நான் சேமித்துவிட்டேன்",
+    "valid": true
+  },
+  {
     "text": "நாளுக்கு அதிகபட்ச மாற்றுப் பாடவேளைகள்: {count, number}",
     "valid": true
   },
@@ -72916,6 +73328,10 @@
     "valid": true
   },
   {
+    "text": "நிமிடத்துக்கான கோரிக்கைகள் (10 முதல் 6000)",
+    "valid": true
+  },
+  {
     "text": "நிமிடத்துக்கு {limit} கோரிக்கைகள் வரை",
     "valid": true
   },
@@ -72937,6 +73353,10 @@
   },
   {
     "text": "நிரந்தரப் பணி",
+    "valid": true
+  },
+  {
+    "text": "நிரலின் பெயர்",
     "valid": true
   },
   {
@@ -73697,6 +74117,10 @@
   },
   {
     "text": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். முன்பு ஏற்றிய பதிவுகள் கிடைக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் இங்கே குறிப்பதை மட்டுமே இது செய்யும்; நீங்களே செய்யக்கூடியதை மட்டுமே குறிக்கலாம்.",
     "valid": true
   },
   {
@@ -76084,6 +76508,10 @@
     "valid": true
   },
   {
+    "text": "பழையது உடனே செயலிழக்கும். மற்ற அமைப்புக்குப் புதியது தேவை.",
+    "valid": true
+  },
+  {
     "text": "பாட அமைப்பு",
     "valid": true
   },
@@ -76804,6 +77232,10 @@
     "valid": true
   },
   {
+    "text": "புதிய API கிளையன்ட்",
+    "valid": true
+  },
+  {
     "text": "புதிய அட்டவணை",
     "valid": true
   },
@@ -76829,6 +77261,18 @@
   },
   {
     "text": "புதிய ஆணை",
+    "valid": true
+  },
+  {
+    "text": "புதிய இரகசியக் குறியீடு",
+    "valid": true
+  },
+  {
+    "text": "புதிய இரகசியக் குறியீடு உருவாக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "புதிய இரகசியக் குறியீட்டை உருவாக்கவா?",
     "valid": true
   },
   {
@@ -76917,6 +77361,10 @@
   },
   {
     "text": "புதிய விண்ணப்பங்களை நிறுத்த இந்த வேலை வாய்ப்பு அறிவிப்பை மூடவா?",
+    "valid": true
+  },
+  {
+    "text": "புதிய வெப்ஹுக்",
     "valid": true
   },
   {
@@ -78704,7 +79152,15 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் தொடங்கும் வரை அதற்குப் பதில்கள் கிடைக்காது.",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் தொடங்கும் வரை இந்த அறிக்கை யாருக்கும் அனுப்பப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் தொடங்கும் வரை எதுவும் அனுப்பப்படாது.",
     "valid": true
   },
   {
@@ -78753,6 +79209,10 @@
   },
   {
     "text": "முகப்புக்குச் செல்",
+    "valid": true
+  },
+  {
+    "text": "முகவரி",
     "valid": true
   },
   {
@@ -80593,6 +81053,10 @@
   },
   {
     "text": "வருகை நிலை",
+    "valid": true
+  },
+  {
+    "text": "வருகை பதிவு செய்யப்படும்போது",
     "valid": true
   },
   {
@@ -82573,6 +83037,10 @@
   },
   {
     "text": "வெப்பமூட்டல், காற்றோட்டம் மற்றும் குளிரூட்டல்",
+    "valid": true
+  },
+  {
+    "text": "வெப்ஹுக் உருவாக்கப்பட்டது.",
     "valid": true
   },
   {

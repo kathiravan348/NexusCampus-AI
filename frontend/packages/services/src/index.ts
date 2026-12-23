@@ -171,6 +171,7 @@ export * from "./modules/m73-writes";
 export * from "./modules/m74-writes";
 export * from "./modules/m74";
 export * from "./modules/m75";
+export * from "./modules/m75-writes";
 export * from "./modules/m76";
 export * from "./modules/m77";
 export * from "./modules/m78";
