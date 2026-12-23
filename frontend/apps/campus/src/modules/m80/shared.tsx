@@ -1,7 +1,22 @@
-import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import type { IotDevice } from "@nexus/contracts";
+import {
+  formatDateTime,
+  formatNumber,
+  isPseudoLocale,
+  SOURCE_LOCALE,
+  useText,
+  type MessageKey,
+} from "@nexus/i18n";
 import { useRuntime } from "../../app/TenantRuntime";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-4";
+
+export const KIND_KEY = {
+  access_reader: "m80.kind.accessReader",
+  environment_sensor: "m80.kind.environmentSensor",
+  occupancy_counter: "m80.kind.occupancyCounter",
+  energy_meter: "m80.kind.energyMeter",
+} as const satisfies Readonly<Record<IotDevice["kind"], MessageKey>>;
 
 /** Times and numbers as the institution writes them; `Intl` does not know the pseudo-locale. */
 export function useFormats() {

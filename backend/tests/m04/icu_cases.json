@@ -712,6 +712,10 @@
     "valid": true
   },
   {
+    "text": "A door reader needs a campus server, and none is in use.",
+    "valid": true
+  },
+  {
     "text": "A field with this key already exists for this record type.",
     "valid": true
   },
@@ -1756,6 +1760,10 @@
     "valid": true
   },
   {
+    "text": "Accept this idea?",
+    "valid": true
+  },
+  {
     "text": "Accept this match?",
     "valid": true
   },
@@ -1989,6 +1997,10 @@
   },
   {
     "text": "Add a campus server",
+    "valid": true
+  },
+  {
+    "text": "Add a device",
     "valid": true
   },
   {
@@ -2377,6 +2389,10 @@
   },
   {
     "text": "Added to fees",
+    "valid": true
+  },
+  {
+    "text": "Added. Give it a certificate to start it.",
     "valid": true
   },
   {
@@ -5508,6 +5524,10 @@
     "valid": true
   },
   {
+    "text": "Choose a server",
+    "valid": true
+  },
+  {
     "text": "Choose a service",
     "valid": true
   },
@@ -8020,6 +8040,10 @@
     "valid": true
   },
   {
+    "text": "Dismiss this idea?",
+    "valid": true
+  },
+  {
     "text": "Dismiss this match?",
     "valid": true
   },
@@ -8604,6 +8628,10 @@
     "valid": true
   },
   {
+    "text": "Edit name",
+    "valid": true
+  },
+  {
     "text": "Edit placement drive",
     "valid": true
   },
@@ -8645,6 +8673,10 @@
   },
   {
     "text": "Edit text override",
+    "valid": true
+  },
+  {
+    "text": "Edit the name of {name}",
     "valid": true
   },
   {
@@ -11188,6 +11220,10 @@
     "valid": true
   },
   {
+    "text": "Give {name} a new certificate?",
+    "valid": true
+  },
+  {
     "text": "Given",
     "valid": true
   },
@@ -12592,6 +12628,10 @@
     "valid": true
   },
   {
+    "text": "It gets its first certificate, valid for a year, and may then connect.",
+    "valid": true
+  },
+  {
     "text": "It gets no more answers until you resume it.",
     "valid": true
   },
@@ -12628,6 +12668,10 @@
     "valid": true
   },
   {
+    "text": "It never started, so nothing it measured is lost.",
+    "valid": true
+  },
+  {
     "text": "It replaces the central record. This cannot be undone.",
     "valid": true
   },
@@ -12637,6 +12681,10 @@
   },
   {
     "text": "It starts working for your institution at once, with the rights that were allowed.",
+    "valid": true
+  },
+  {
+    "text": "It starts working only after you give it its first certificate.",
     "valid": true
   },
   {
@@ -12681,6 +12729,10 @@
   },
   {
     "text": "Itinerary",
+    "valid": true
+  },
+  {
+    "text": "Its certificate is withdrawn and it can no longer connect. What it recorded stays. This cannot be undone.",
     "valid": true
   },
   {
@@ -14980,6 +15032,10 @@
     "valid": true
   },
   {
+    "text": "Name the place, never a person.",
+    "valid": true
+  },
+  {
     "text": "Name under the icon",
     "valid": true
   },
@@ -15109,6 +15165,10 @@
   },
   {
     "text": "New announcement",
+    "valid": true
+  },
+  {
+    "text": "New certificate",
     "valid": true
   },
   {
@@ -23072,6 +23132,10 @@
     "valid": true
   },
   {
+    "text": "Serial number",
+    "valid": true
+  },
+  {
     "text": "Series not available",
     "valid": true
   },
@@ -23604,6 +23668,10 @@
     "valid": true
   },
   {
+    "text": "Solar power",
+    "valid": true
+  },
+  {
     "text": "Some",
     "valid": true
   },
@@ -23957,6 +24025,10 @@
   },
   {
     "text": "Start work",
+    "valid": true
+  },
+  {
+    "text": "Start {name}?",
     "valid": true
   },
   {
@@ -25128,6 +25200,10 @@
     "valid": true
   },
   {
+    "text": "The device is cut off until you give it a new certificate. Do this if it was lost or stolen.",
+    "valid": true
+  },
+  {
     "text": "The device is signed out and its offline data removed the next time it connects.",
     "valid": true
   },
@@ -25141,6 +25217,10 @@
   },
   {
     "text": "The document could not be revoked.",
+    "valid": true
+  },
+  {
+    "text": "The earlier one stops working. The new one is valid for a year.",
     "valid": true
   },
   {
@@ -28068,6 +28148,10 @@
     "valid": true
   },
   {
+    "text": "What it measures",
+    "valid": true
+  },
+  {
     "text": "What the picture shows",
     "valid": true
   },
@@ -28244,6 +28328,10 @@
     "valid": true
   },
   {
+    "text": "Withdraw certificate",
+    "valid": true
+  },
+  {
     "text": "Withdraw consent",
     "valid": true
   },
@@ -28261,6 +28349,10 @@
   },
   {
     "text": "Withdraw request",
+    "valid": true
+  },
+  {
+    "text": "Withdraw the certificate of {name}?",
     "valid": true
   },
   {
@@ -28749,6 +28841,14 @@
   },
   {
     "text": "Your modules",
+    "valid": true
+  },
+  {
+    "text": "Your name is kept with the decision, which cannot be changed later.",
+    "valid": true
+  },
+  {
+    "text": "Your name is kept with the decision. No device changes by itself: someone must still do the work.",
     "valid": true
   },
   {
@@ -31376,6 +31476,14 @@
     "valid": true
   },
   {
+    "text": "{name} का नाम बदलें",
+    "valid": true
+  },
+  {
+    "text": "{name} का प्रमाणपत्र वापस लें?",
+    "valid": true
+  },
+  {
     "text": "{name} की ओर से",
     "valid": true
   },
@@ -31412,11 +31520,19 @@
     "valid": true
   },
   {
+    "text": "{name} को नया प्रमाणपत्र दें?",
+    "valid": true
+  },
+  {
     "text": "{name} को बंद करें?",
     "valid": true
   },
   {
     "text": "{name} को मंज़ूरी दें?",
+    "valid": true
+  },
+  {
+    "text": "{name} को शुरू करें?",
     "valid": true
   },
   {
@@ -31521,6 +31637,30 @@
   },
   {
     "text": "{name} ஐ யார் பயன்படுத்த வேண்டும்?",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவிக்குப் புதிய சான்றிதழ் வழங்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவியின் சான்றிதழைத் திரும்பப் பெறவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவியின் பெயரைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவியை அகற்றவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவியை ஓய்வுபெறச் செய்யவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} கருவியைத் தொடங்கவா?",
     "valid": true
   },
   {
@@ -36824,6 +36964,10 @@
     "valid": true
   },
   {
+    "text": "इसका प्रमाणपत्र वापस ले लिया जाएगा और यह नहीं जुड़ सकेगा। दर्ज डेटा बना रहेगा। इसे वापस नहीं लाया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "इसका संस्करण नंबर फिर इस्तेमाल नहीं हो सकेगा।",
     "valid": true
   },
@@ -36897,6 +37041,10 @@
   },
   {
     "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
+    "text": "इसे पहला प्रमाणपत्र मिलेगा, जो एक साल मान्य है, और फिर यह जुड़ सकेगा।",
     "valid": true
   },
   {
@@ -37165,6 +37313,10 @@
   },
   {
     "text": "उपकरण की जाँच करें",
+    "valid": true
+  },
+  {
+    "text": "उपकरण जोड़ें",
     "valid": true
   },
   {
@@ -40744,6 +40896,10 @@
     "valid": true
   },
   {
+    "text": "क्रम संख्या",
+    "valid": true
+  },
+  {
     "text": "क्रम:",
     "valid": true
   },
@@ -42248,6 +42404,10 @@
     "valid": true
   },
   {
+    "text": "जगह का नाम लिखें, कभी किसी व्यक्ति का नहीं।",
+    "valid": true
+  },
+  {
     "text": "जन्म तिथि",
     "valid": true
   },
@@ -42609,6 +42769,10 @@
   },
   {
     "text": "जोड़ने का अनुरोध करें",
+    "valid": true
+  },
+  {
+    "text": "जोड़ा गया। शुरू करने के लिए इसे प्रमाणपत्र दें।",
     "valid": true
   },
   {
@@ -43596,6 +43760,10 @@
     "valid": true
   },
   {
+    "text": "दरवाज़ा रीडर को कैंपस सर्वर चाहिए, और अभी कोई उपयोग में नहीं है।",
+    "valid": true
+  },
+  {
     "text": "दरवाज़ा रीडर, सेंसर और मीटर",
     "valid": true
   },
@@ -44248,6 +44416,10 @@
     "valid": true
   },
   {
+    "text": "न अपनाएँ",
+    "valid": true
+  },
+  {
     "text": "नंबर देश के कोड के साथ लिखें, जैसे +91 98765 43210।",
     "valid": true
   },
@@ -44416,6 +44588,14 @@
     "valid": true
   },
   {
+    "text": "नया प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "नया प्रमाणपत्र देने तक उपकरण कटा रहेगा। अगर यह खो गया या चोरी हो गया हो तो ऐसा करें।",
+    "valid": true
+  },
+  {
     "text": "नया मान",
     "valid": true
   },
@@ -44505,6 +44685,10 @@
   },
   {
     "text": "नाम दोनों ओर बदला गया",
+    "valid": true
+  },
+  {
+    "text": "नाम बदलें",
     "valid": true
   },
   {
@@ -44773,6 +44957,14 @@
   },
   {
     "text": "निर्णय की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के साथ आपका नाम रहेगा, और इसे बाद में बदला नहीं जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के साथ आपका नाम रहेगा। कोई उपकरण अपने आप नहीं बदलेगा: काम किसी को करना होगा।",
     "valid": true
   },
   {
@@ -45784,6 +45976,10 @@
     "valid": true
   },
   {
+    "text": "पहला प्रमाणपत्र देने के बाद ही यह काम शुरू करेगा।",
+    "valid": true
+  },
+  {
     "text": "पहला भाग",
     "valid": true
   },
@@ -46193,6 +46389,10 @@
   },
   {
     "text": "पिछला",
+    "valid": true
+  },
+  {
+    "text": "पिछला काम करना बंद कर देगा। नया एक साल मान्य रहेगा।",
     "valid": true
   },
   {
@@ -47361,6 +47561,10 @@
   },
   {
     "text": "प्रमाणपत्र वापस लिया गया {time}",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र वापस लें",
     "valid": true
   },
   {
@@ -51004,6 +51208,10 @@
     "valid": true
   },
   {
+    "text": "यह कभी शुरू नहीं हुआ, इसलिए कोई माप नहीं खोएगा।",
+    "valid": true
+  },
+  {
     "text": "यह कमरा उस समय पहले से बुक है या समय-सारिणी में है।",
     "valid": true
   },
@@ -51081,6 +51289,10 @@
   },
   {
     "text": "यह क्या करने की अनुमति माँगता है:",
+    "valid": true
+  },
+  {
+    "text": "यह क्या मापता है",
     "valid": true
   },
   {
@@ -51537,6 +51749,14 @@
   },
   {
     "text": "यह सुझाव क्यों दिया गया",
+    "valid": true
+  },
+  {
+    "text": "यह सुझाव न अपनाएँ?",
+    "valid": true
+  },
+  {
+    "text": "यह सुझाव स्वीकार करें?",
     "valid": true
   },
   {
@@ -56372,6 +56592,10 @@
     "valid": true
   },
   {
+    "text": "सर्वर चुनें",
+    "valid": true
+  },
+  {
     "text": "सर्वर तभी जुड़ सकता है जब दूसरा व्यक्ति मंज़ूरी दे। कोड एक दिन में समाप्त हो जाते हैं।",
     "valid": true
   },
@@ -57445,6 +57669,10 @@
   },
   {
     "text": "सौतेले माता-पिता",
+    "valid": true
+  },
+  {
+    "text": "सौर ऊर्जा",
     "valid": true
   },
   {
@@ -61104,6 +61332,10 @@
     "valid": true
   },
   {
+    "text": "இடத்தின் பெயரை எழுதவும்; நபரின் பெயர் வேண்டாம்.",
+    "valid": true
+  },
+  {
     "text": "இடத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -61424,6 +61656,10 @@
     "valid": true
   },
   {
+    "text": "இதற்கு ஓராண்டு செல்லுபடியாகும் முதல் சான்றிதழ் கிடைக்கும்; பிறகு இணையலாம்.",
+    "valid": true
+  },
+  {
     "text": "இதற்குச் செலுத்தும் விலைப்பட்டியலைத் தேர்வுசெய்க",
     "valid": true
   },
@@ -61501,6 +61737,10 @@
   },
   {
     "text": "இது ஒருபோதும் இணையவில்லை. குறியீடு செயலிழக்கும்; கோரிக்கைகளும் நீங்கும்.",
+    "valid": true
+  },
+  {
+    "text": "இது ஒருபோதும் இயங்கவில்லை; எந்த அளவீடும் இழக்கப்படாது.",
     "valid": true
   },
   {
@@ -62233,6 +62473,14 @@
   },
   {
     "text": "இந்த மொழிக்கான தனிப்பயன் சொற்களை உள்ளிடவும்…",
+    "valid": true
+  },
+  {
+    "text": "இந்த யோசனையை ஏற்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த யோசனையைத் தவிர்க்கவா?",
     "valid": true
   },
   {
@@ -65704,6 +65952,10 @@
     "valid": true
   },
   {
+    "text": "எதை அளக்கிறது",
+    "valid": true
+  },
+  {
     "text": "எத்தனை நிமிடத்துக்குப் பின் தாமதம்",
     "valid": true
   },
@@ -67520,6 +67772,10 @@
     "valid": true
   },
   {
+    "text": "கதவு ரீடருக்கு வளாகச் சேவையகம் தேவை; எதுவும் பயன்பாட்டில் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கதவு ரீடர்",
     "valid": true
   },
@@ -67589,6 +67845,10 @@
   },
   {
     "text": "கருப்பொருள்கள்",
+    "valid": true
+  },
+  {
+    "text": "கருவியைச் சேர்",
     "valid": true
   },
   {
@@ -70388,6 +70648,10 @@
     "valid": true
   },
   {
+    "text": "சான்றிதழைத் திரும்பப் பெறு",
+    "valid": true
+  },
+  {
     "text": "சான்றிதழ்",
     "valid": true
   },
@@ -70401,6 +70665,10 @@
   },
   {
     "text": "சான்றிதழ் செல்லுபடியாகும் காலம் {time} வரை",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் திரும்பப் பெறப்படும்; இனி இணைய முடியாது. பதிவு செய்தவை இருக்கும். இதை மீட்க முடியாது.",
     "valid": true
   },
   {
@@ -70781,6 +71049,10 @@
   },
   {
     "text": "சுவாச வழி",
+    "valid": true
+  },
+  {
+    "text": "சூரிய ஆற்றல்",
     "valid": true
   },
   {
@@ -71428,6 +71700,10 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கப்பட்டது. தொடங்க இதற்குச் சான்றிதழ் வழங்கவும்.",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கப்பட்டார்",
     "valid": true
   },
@@ -71585,6 +71861,10 @@
   },
   {
     "text": "சேவையகத்தை வை",
+    "valid": true
+  },
+  {
+    "text": "சேவையகத்தைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -72008,6 +72288,10 @@
     "valid": true
   },
   {
+    "text": "தண்ணீர்",
+    "valid": true
+  },
+  {
     "text": "தந்தை",
     "valid": true
   },
@@ -72417,6 +72701,10 @@
   },
   {
     "text": "தவறியது",
+    "valid": true
+  },
+  {
+    "text": "தவிர்",
     "valid": true
   },
   {
@@ -78700,6 +78988,14 @@
     "valid": true
   },
   {
+    "text": "புதிய சான்றிதழ்",
+    "valid": true
+  },
+  {
+    "text": "புதிய சான்றிதழ் வழங்கும் வரை கருவி துண்டிக்கப்படும். தொலைந்தாலோ திருடப்பட்டாலோ இதைச் செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய செய்தியை எழுது",
     "valid": true
   },
@@ -78953,6 +79249,10 @@
   },
   {
     "text": "பெயரும் இடமும் மட்டுமே மாறும்.",
+    "valid": true
+  },
+  {
+    "text": "பெயரைத் திருத்து",
     "valid": true
   },
   {
@@ -80980,6 +81280,14 @@
     "valid": true
   },
   {
+    "text": "முடிவுடன் உங்கள் பெயர் பதிவாகும். எந்தக் கருவியும் தானாக மாறாது: ஒருவர் வேலையைச் செய்ய வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "முடிவுடன் உங்கள் பெயர் பதிவாகும்; பிறகு மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "முடிவுத் தேதி",
     "valid": true
   },
@@ -81164,6 +81472,10 @@
     "valid": true
   },
   {
+    "text": "முதல் சான்றிதழை வழங்கிய பிறகே இது இயங்கத் தொடங்கும்.",
+    "valid": true
+  },
+  {
     "text": "முதல் நாள்",
     "valid": true
   },
@@ -81229,6 +81541,10 @@
   },
   {
     "text": "முந்தையது",
+    "valid": true
+  },
+  {
+    "text": "முந்தையது செயலிழக்கும். புதியது ஓராண்டு செல்லுபடியாகும்.",
     "valid": true
   },
   {
@@ -82381,6 +82697,10 @@
   },
   {
     "text": "வரிசை இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வரிசை எண்",
     "valid": true
   },
   {

@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useIotDevices, useIotEnergyMeters, useIotEnergySuggestions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { DecideIdea } from "./DecideIdea";
 import { card, MoreRows, useFormats } from "./shared";
 
 const DECISION = {
@@ -67,6 +68,7 @@ export function EnergyTab() {
                     ? t("m80.energy.suggested", { time: time(row.createdAt) })
                     : t("m80.energy.decided", { time: time(row.decidedAt) })}
                 </p>
+                <DecideIdea row={row} />
               </li>
             ))}
           </ul>

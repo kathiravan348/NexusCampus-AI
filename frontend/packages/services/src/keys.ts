@@ -937,6 +937,7 @@ export const queryKeys = {
     identities: (s: KeyScope, filters: unknown) => scoped(s, "m80", "identities", filters),
     readings: (s: KeyScope, filters: unknown) => scoped(s, "m80", "readings", filters),
     meters: (s: KeyScope) => scoped(s, "m80", "meters"),
+    edgeNodes: (s: KeyScope) => scoped(s, "m80", "edge-nodes"),
     accessEvents: (s: KeyScope, filters: unknown) => scoped(s, "m80", "access-events", filters),
     energySuggestions: (s: KeyScope, filters: unknown) =>
       scoped(s, "m80", "energy-suggestions", filters),
