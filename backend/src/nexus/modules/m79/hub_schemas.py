@@ -44,6 +44,13 @@ class ReportIn(WriteInput):
     served_modules: Annotated[list[ServedIn], Field(max_length=6)]
 
 
+class ReaderOut(Contract):
+    """A door reader that works through this server: enough to check its signature, nothing to sign with."""
+
+    fingerprint: str
+    certificate: str
+
+
 class PassOut(Contract):
     secret: str
     expires_at: datetime

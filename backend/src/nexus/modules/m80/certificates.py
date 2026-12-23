@@ -19,28 +19,36 @@ YEAR = timedelta(days=365)
 FIELD = "m80.device.key"
 
 
-async def new_identity(cipher: FieldCipher, device: IotDevice, at: datetime) -> IotIdentity:
-    at = at.replace(microsecond=0)  # a certificate counts in seconds
+def self_signed(name: str, at: datetime) -> tuple[str, str, str]:
+    """Key and certificate (PEM) of something with this id, for a year, and the certificate's fingerprint."""
     key = ec.generate_private_key(ec.SECP256R1())
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, device.id[:64])])
+    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, name[:64])])
     certificate = (
         x509.CertificateBuilder()
-        .subject_name(name)
-        .issuer_name(name)
+        .subject_name(subject)
+        .issuer_name(subject)
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(at)
         .not_valid_after(at + YEAR)
         .sign(key, SHA256())
     )
-    pem = key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()).decode()
+    return (
+        key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()).decode(),
+        certificate.public_bytes(Encoding.PEM).decode(),
+        sha256(certificate.public_bytes(Encoding.DER)).hexdigest(),
+    )
+
+
+async def new_identity(cipher: FieldCipher, device: IotDevice, at: datetime) -> IotIdentity:
+    key, certificate, fingerprint = self_signed(device.id, at)
     return IotIdentity(
         id=new_id("ioc"),
         tenant_id=device.tenant_id,
         device_id=device.id,
-        certificate_fingerprint=sha256(certificate.public_bytes(Encoding.DER)).hexdigest(),
-        certificate=certificate.public_bytes(Encoding.PEM).decode(),
-        private_key=await cipher.encrypt(key_name(device.tenant_id, "tenant_data"), FIELD, pem),
+        certificate_fingerprint=fingerprint,
+        certificate=certificate,
+        private_key=await cipher.encrypt(key_name(device.tenant_id, "tenant_data"), FIELD, key),
         issued_at=at,
         expires_at=at + YEAR,
     )

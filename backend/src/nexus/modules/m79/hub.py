@@ -14,7 +14,7 @@ from typing import Any, Literal
 
 import httpx2
 from fastapi import APIRouter, Request
-from sqlalchemy import select, text
+from sqlalchemy import and_, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -35,6 +35,7 @@ from nexus.modules.m79.hub_schemas import (
     ItemOut,
     JoinIn,
     PassOut,
+    ReaderOut,
     ReportIn,
     State,
     StateOut,
@@ -42,6 +43,7 @@ from nexus.modules.m79.hub_schemas import (
 from nexus.modules.m79.models import EdgeConflict, EdgeHealth, EdgeNode
 from nexus.modules.m79.passes import EdgePass, make_pass, open_pass, rest, wake
 from nexus.modules.m79.travel import API, Change, change_of, read_of
+from nexus.modules.m80.models import IotDevice, IotIdentity
 from nexus.modules.m83.keys import cipher_of
 from nexus.modules.online import parse
 
@@ -129,6 +131,17 @@ async def report(request: Request) -> StateOut:
             {**served.model_dump(mode="json", by_alias=True), "offlineLevel": "L3"} for served in body.served_modules
         ]
         return StateOut(state="joined", name=node.name)
+
+
+@router.get("/readers")
+async def readers(request: Request) -> list[ReaderOut]:
+    """Whose messages this server may hold while the internet is away (D303)."""
+    hub = await _joined(request)
+    async with _open(request, hub, write=False) as (session, node):
+        of_device = and_(IotDevice.id == IotIdentity.device_id, IotDevice.edge_node_id == node.id)
+        live = (IotIdentity.revoked_at.is_(None), IotIdentity.expires_at > now(), IotDevice.status != "retired")
+        rows = await session.scalars(select(IotIdentity).join(IotDevice, of_device).where(*live))
+        return [ReaderOut(fingerprint=row.certificate_fingerprint, certificate=row.certificate) for row in rows]
 
 
 @router.post("/passes", status_code=201)

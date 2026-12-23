@@ -217,6 +217,9 @@ PUBLIC = {
     "/api/v1/edge-hub/report",
     "/api/v1/edge-hub/passes",
     "/api/v1/edge-hub/forward",
+    "/api/v1/edge-hub/readers",
+    # A device signs what it says (D303, NEX-703).
+    "/api/v1/device-gateway/messages",
     "/site/{site_id}/{path:path}",
     "/own-site/{path:path}",
     # LTI tools (D293) hold no session: a tool signs in with its own key and then calls with its own token.

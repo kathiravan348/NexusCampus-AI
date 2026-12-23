@@ -144,6 +144,7 @@ from nexus.modules.m78 import write_router as m78_writes
 from nexus.modules.m79 import hub as m79_hub
 from nexus.modules.m79 import router as m79
 from nexus.modules.m79 import write_router as m79_writes
+from nexus.modules.m80 import gateway as m80_gateway
 from nexus.modules.m80 import router as m80
 from nexus.modules.m80 import write_router as m80_writes
 from nexus.modules.m82 import router as m82
@@ -332,6 +333,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m79_hub.router)
     app.include_router(m80.router)
     app.include_router(m80_writes.router)
+    app.include_router(m80_gateway.router)
     app.include_router(m56.router)
     app.include_router(m56_writes.router)
     app.include_router(m57.router)

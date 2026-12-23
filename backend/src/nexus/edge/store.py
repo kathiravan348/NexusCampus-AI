@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS copies (owner TEXT NOT NULL, id TEXT NOT NULL, module
     items INTEGER NOT NULL, value BLOB NOT NULL, PRIMARY KEY (owner, id));
 CREATE TABLE IF NOT EXISTS waiting (id TEXT PRIMARY KEY, priority INTEGER NOT NULL, at TEXT NOT NULL,
     value BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, at TEXT NOT NULL, value BLOB NOT NULL);
 """
 #: Owner of the app's own files, which are the same for everybody.
 SHARED = ""
@@ -200,11 +201,25 @@ class Store:
 
     def count(self) -> tuple[int, str | None]:
         """How many changes wait, and since when."""
-        row: tuple[int, str | None] = self._db.execute("SELECT count(*), min(at) FROM waiting").fetchone()
+        both = "SELECT at FROM waiting UNION ALL SELECT at FROM messages"
+        row: tuple[int, str | None] = self._db.execute(f"SELECT count(*), min(at) FROM ({both})").fetchone()  # noqa: S608
         return row
+
+    # Signed messages of door readers.
+    def hold_message(self, token: str) -> None:
+        row_id = self.name("message", token)
+        sealed = self._seal(f"message|{row_id}", {"is": token})
+        self._db.execute("INSERT OR IGNORE INTO messages VALUES (?, ?, ?)", (row_id, moment(), sealed))
+
+    def messages(self, most: int = 500) -> list[tuple[str, str]]:
+        rows = self._db.execute("SELECT id, value FROM messages ORDER BY at, id LIMIT ?", (most,)).fetchall()
+        return [(row_id, str(self._open(f"message|{row_id}", value)["is"])) for row_id, value in rows]
+
+    def message_sent(self, row_id: str) -> None:
+        self._db.execute("DELETE FROM messages WHERE id = ?", (row_id,))
 
     def wipe(self) -> None:
         """Everything, the server's own secret too: it was retired or never let in."""
-        for table in ("facts", "people", "copies", "waiting"):
+        for table in ("facts", "people", "copies", "waiting", "messages"):
             self._db.execute(f"DELETE FROM {table}")  # noqa: S608  # fixed names
         self._db.execute("VACUUM")

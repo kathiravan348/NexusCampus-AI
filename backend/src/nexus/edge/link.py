@@ -13,8 +13,10 @@ from typing import Any
 import httpx2
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE
+from nexus.edge import readers
 from nexus.edge.store import Held, Person, Store, moment
 from nexus.modules.m79.travel import API, read_of
+from nexus.modules.m80.messages import PATH as DEVICE_PATH
 
 log = logging.getLogger("nexus.edge")
 HUB = f"{API}/edge-hub"
@@ -145,6 +147,24 @@ class Link:
         if stuck:
             raise Unreachable
 
+    async def send_messages(self) -> None:
+        """What door readers said while the internet was away, word for word."""
+        while found := self.store.messages():
+            for row_id, token in found:
+                try:
+                    answer = await self.http.post(DEVICE_PATH, json={"message": token}, headers={MARK: "sync"})
+                except httpx2.TransportError as error:
+                    self.lost()
+                    raise Unreachable from error
+                if not readers.settled(answer.status_code, answer.content):
+                    raise Unreachable  # busy or down: the rest waits for the next round
+                self.store.message_sent(row_id)
+
+    async def learn_readers(self) -> None:
+        answer = await self._call("GET", "/readers")
+        if answer.status_code == 200:
+            readers.remember(self.store, answer.json())
+
     async def refresh(self) -> None:
         for person in self.store.people():
             copies = [copy for copy in self.store.copies(person.owner) if read_of(copy.path.partition("?")[0])]
@@ -193,10 +213,12 @@ class Link:
                 return False
             try:
                 await self.send_waiting()
+                await self.send_messages()
                 self._failing = False
                 self.store.set_fact("synced", moment())
             except Unreachable:
                 self._failing = True
+            await self.learn_readers()
             if monotonic() - self._refreshed >= REFRESH_EVERY:
                 await self.refresh()
                 self._refreshed = monotonic()

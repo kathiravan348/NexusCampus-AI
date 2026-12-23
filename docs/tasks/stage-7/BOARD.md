@@ -97,7 +97,7 @@
 | NEX-700 | Build: DB + API (reads, writes) for M79 Edge nodes, enrolment, health, sync state and conflicts — migration `0141` | D | done | Claude | 698 |
 | NEX-701 | Build: M79 Edge node package (M84 install, Compose) and sync hub — L3 for days, encrypted at rest, append-only records kept through sync | D | done | Claude | 700 |
 | NEX-702 | Build: DB + API (reads, writes) for M80 devices, identities, readings, access events (L3), energy meters, energy suggestions (AI) | D | done | Claude | 700 |
-| NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device; M52 vehicle positions (the vehicle, never a person; D218, D284) | D | draft | — | 702 |
+| NEX-703 | Build: M80 device gateway — provider-neutral ingestion, device identity, access events under M60 gate rules; biometric templates never leave the device; M52 vehicle positions (the vehicle, never a person; D218, D284) | D | done | Claude | 702 |
 | NEX-704 | Build: DB + API (reads, writes) for M81 energy, water, waste and travel records, emission factors, carbon reports, report drafts (AI) — migration `0143` | D | draft | — | 702 |
 | NEX-705 | Stage 7 demo seed (part 1): seed plumbing (`stage7`) + M73, M74, M82, M75, M76 rows | D | draft | — | 694 |
 | NEX-706 | Stage 7 demo seed (part 2): M78, M77, M79, M80, M81 rows | D | draft | — | 705, 704 |

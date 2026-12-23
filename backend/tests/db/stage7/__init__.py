@@ -20,6 +20,7 @@ GROUP = "grp-rv"
 SCHOOL = "ins-rv"
 # Children first. Each Stage 7 module adds its tables.
 TABLES = (
+    "vehicle_trackers",
     "iot_energy_suggestions",
     "iot_energy_meters",
     "iot_access_events",
