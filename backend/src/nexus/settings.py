@@ -1,5 +1,6 @@
 """Runtime configuration from environment variables (prefix `NEXUS_`) or `backend/.env` (git-ignored)."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -12,7 +13,8 @@ Environment = Literal["dev", "test", "prod"]
 CellRegion = Literal["in", "eu"]
 OtelExporter = Literal["none", "console"]
 
-BACKEND_ROOT = Path(__file__).resolve().parents[2]
+#: Holds `alembic.ini` and `migrations/`. An installed package sits elsewhere, so the image sets `NEXUS_BACKEND_ROOT`.
+BACKEND_ROOT = Path(os.environ.get("NEXUS_BACKEND_ROOT") or Path(__file__).resolve().parents[2])
 
 
 class Settings(BaseSettings):

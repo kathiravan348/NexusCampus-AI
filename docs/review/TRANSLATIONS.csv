@@ -5721,13 +5721,14 @@ app,m52.trip.action.cancelConfirm,Cancel trip,Confirm button label in the cancel
 app,m52.trip.action.cancelled,Trip cancelled,Live status notice after cancelling a scheduled trip.,यात्रा रद्द हुई,பயணம் ரத்துசெய்யப்பட்டது,to check
 app,m52.alert.open,Send delay alert,Button on a scheduled or running trip to open the delay alert modal.,देरी की सूचना भेजें,தாமத அறிவிப்பு அனுப்பு,to check
 app,m52.alert.title,Send delay alert,Modal title for sending a trip delay alert.,देरी की सूचना भेजें,தாமத அறிவிப்பு அனுப்பு,to check
-app,m52.alert.description,Record a delay notice for guardians of learners assigned to this route.,Modal description for sending a trip delay alert.,इस मार्ग पर असाइन शिक्षार्थियों के अभिभावकों के लिए देरी की सूचना दर्ज करें।,இந்த வழித்தடத்தில் உள்ள மாணவர்களின் பாதுகாவலர்களுக்கான தாமத அறிவிப்பைப் பதிவுசெய்.,to check
+app,m52.alert.description,"Guardians of the learners on this route get this notice, but not during their quiet hours.",Modal description for sending a trip delay alert.,"इस मार्ग के शिक्षार्थियों के अभिभावकों को यह सूचना मिलती है, लेकिन उनके शांत समय में नहीं।",இந்த வழித்தடத்தில் உள்ள மாணவர்களின் பாதுகாவலர்களுக்கு இந்த அறிவிப்பு செல்லும்; அவர்களின் அமைதி நேரத்தில் செல்லாது.,to check
 app,m52.alert.delayMinutes,Delay minutes,Input label for the delay alert minutes (1–600).,देरी के मिनट,தாமத நிமிடங்கள்,to check
 app,m52.alert.delayInvalid,Enter a whole number between 1 and 600,Validation error when delay alert minutes is outside 1–600.,1 और 600 के बीच पूर्ण संख्या दर्ज करें,1 முதல் 600 வரையிலான முழு எண்ணை உள்ளிடவும்,to check
 app,m52.alert.message,Message,Textarea label for the delay alert message.,संदेश,செய்தி,to check
 app,m52.alert.messageRequired,Enter a message (up to 300 characters),Validation error when the delay alert message is empty or over 300 characters.,संदेश दर्ज करें (अधिकतम 300 अक्षर),செய்தியை உள்ளிடவும் (அதிகபட்சம் 300 எழுத்துகள்),to check
 app,m52.alert.submit,Send alert,Submit button label in the send delay alert modal.,सूचना भेजें,அறிவிப்பை அனுப்பு,to check
 app,m52.alert.sent,Alert sent to {count} guardians,"Live status notice after sending a delay alert, showing only the recipient count.",{count} अभिभावकों को सूचना भेजी गई,{count} பாதுகாவலர்களுக்கு அறிவிப்பு அனுப்பப்பட்டது,to check
+app,m52.alert.reached,Reached {delivered} of {recipients} guardians,"Below a delay alert, for transport managers: how many guardians got the notice so far.",{recipients} में से {delivered} अभिभावकों तक पहुँचा,{recipients} பாதுகாவலர்களில் {delivered} பேருக்குச் சென்றடைந்தது,to check
 app,m52.scan.record.open,Record boarding scan,Button on a running trip detail panel to open the boarding scan modal.,बोर्डिंग स्कैन दर्ज करें,ஏறுதல் ஸ்கேன் பதிவுசெய்,to check
 app,m52.scan.record.title,Record boarding scan,Modal title for recording a manual boarding scan.,बोर्डिंग स्कैन दर्ज करें,ஏறுதல் ஸ்கேன் பதிவுசெய்,to check
 app,m52.scan.record.description,"Record a learner boarding, alighting or absent at a stop on this running trip.",Modal description for recording a boarding scan on a running trip.,"इस चल रही यात्रा के किसी स्टॉप पर शिक्षार्थी के चढ़ने, उतरने या अनुपस्थित होने को दर्ज करें।","இந்தப் பயணத்தின் நிறுத்தத்தில் மாணவர் ஏறியது, இறங்கியது அல்லது வராததைப் பதிவுசெய்.",to check
@@ -6706,6 +6707,29 @@ app,m60.restriction.end.description,Choose the last date this restriction applie
 app,m60.restriction.end.date,End date,Field label: date the restriction ends,समाप्ति तिथि,முடிவுத் தேதி,to check
 app,m60.restriction.end.submit,End restriction,Submit button for ending a gate restriction,प्रतिबंध समाप्त करें,தடையை முடி,to check
 app,m60.restriction.endedNotice,Restriction ended,Status notice after ending a gate restriction (no personal data),प्रतिबंध समाप्त हो गया,தடை முடிந்தது,to check
+app,m60.photo.open,Photo,Button on a visitor pass that opens the photo window,फ़ोटो,புகைப்படம்,to check
+app,m60.photo.title,Visitor photo,"Title of the window that shows, adds or removes a visitor's photo",आगंतुक का फ़ोटो,வருகையாளர் புகைப்படம்,to check
+app,m60.photo.description,A photo is optional. Ask the visitor before you take one.,Help text in the visitor photo window,फ़ोटो ज़रूरी नहीं है। फ़ोटो लेने से पहले आगंतुक से पूछें।,புகைப்படம் கட்டாயமில்லை. எடுப்பதற்கு முன் வருகையாளரிடம் கேளுங்கள்.,to check
+app,m60.photo.choose,Take or choose a photo,Label of the file field that takes a photo on a phone or chooses one from the device,फ़ोटो लें या चुनें,புகைப்படம் எடுக்கவும் அல்லது தேர்ந்தெடுக்கவும்,to check
+app,m60.photo.change,Take or choose a new photo,Label of the file field when the pass already has a photo; the old one is deleted,नया फ़ोटो लें या चुनें,புதிய புகைப்படம் எடுக்கவும் அல்லது தேர்ந்தெடுக்கவும்,to check
+app,m60.photo.hint,"JPEG or PNG, up to 5 MB. A new photo replaces the old one.",Hint under the photo field,"JPEG या PNG, अधिकतम 5 MB। नया फ़ोटो पुराने की जगह लेता है।","JPEG அல்லது PNG, 5 MB வரை. புதிய புகைப்படம் பழையதற்குப் பதிலாக வரும்.",to check
+app,m60.photo.alt,Photo of {name},Text alternative of a visitor's photo; {name} is the visitor's name,{name} का फ़ोटो,{name} அவர்களின் புகைப்படம்,to check
+app,m60.photo.loading,Loading the photo…,Status while a visitor's photo is loading,फ़ोटो लोड हो रहा है…,புகைப்படம் ஏற்றப்படுகிறது…,to check
+app,m60.photo.uploading,Uploading…,Status while a visitor's photo is uploading,अपलोड हो रहा है…,பதிவேற்றப்படுகிறது…,to check
+app,m60.photo.remove,Remove photo,Button that deletes the visitor's photo,फ़ोटो हटाएँ,புகைப்படத்தை நீக்கவும்,to check
+app,m60.photo.saved,Photo saved,Notice after a visitor's photo was saved,फ़ोटो सहेजा गया,புகைப்படம் சேமிக்கப்பட்டது,to check
+app,m60.photo.removed,Photo removed,Notice after a visitor's photo was deleted,फ़ोटो हटाया गया,புகைப்படம் நீக்கப்பட்டது,to check
+app,m60.photo.cannotOpen,The photo could not be opened. Try again.,Error when a visitor's photo cannot be shown,फ़ोटो नहीं खुल सका। फिर कोशिश करें।,புகைப்படத்தைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.,to check
+app,m60.photo.wrongType,Choose a JPEG or PNG photo.,Error when the chosen file is not a JPEG or PNG picture,JPEG या PNG फ़ोटो चुनें।,JPEG அல்லது PNG புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.,to check
+app,m60.photo.tooLarge,The photo must be 5 MB or smaller.,Error when the chosen photo is too large,फ़ोटो 5 MB या उससे छोटा होना चाहिए।,புகைப்படம் 5 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.,to check
+app,m60.photo.notRead,This photo could not be used. Choose another one.,"Error when the chosen photo is empty, damaged or did not pass the server's check",यह फ़ोटो इस्तेमाल नहीं हो सका। दूसरा चुनें।,இந்தப் புகைப்படத்தைப் பயன்படுத்த முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.,to check
+app,m60.badge.open,Print badge,"Button on a visitor's pass, and in the badge window, that prints the badge",बैज प्रिंट करें,பேட்ஜை அச்சிடு,to check
+app,m60.badge.title,Visitor badge,Title of the window that shows the badge before printing,आगंतुक बैज,வருகையாளர் பேட்ஜ்,to check
+app,m60.badge.description,"Check the badge, then print it.",Help text in the badge window,"बैज जाँचें, फिर प्रिंट करें।","பேட்ஜைச் சரிபார்த்து, பின்னர் அச்சிடவும்.",to check
+app,m60.badge.visitor,Visitor,Large word printed on a visitor's badge,आगंतुक,வருகையாளர்,to check
+app,m60.badge.host,Visiting {name},Line on a badge; {name} is the staff member the visitor came to see,{name} से मिलने आए हैं,சந்திக்க வந்தவர்: {name},to check
+app,m60.badge.validUntil,Valid until {time},Line on a badge; {time} is a date and time,{time} तक मान्य,{time} வரை செல்லும்,to check
+app,m60.badge.loading,Loading the badge…,Status while the badge is loading,बैज लोड हो रहा है…,பேட்ஜ் ஏற்றப்படுகிறது…,to check
 app,m61.nav.title,Health centre,Navigation label for the M61 Health centre module,स्वास्थ्य केंद्र,சுகாதார மையம்,to check
 app,m61.nav.summary,"Clinic visits, allergies, immunisations, incidents and medication",Home tile summary for the M61 Health centre module,"क्लिनिक विज़िट, एलर्जी, टीकाकरण, घटनाएँ और दवाइयाँ","மருத்துவமனை வருகைகள், ஒவ்வாமைகள், தடுப்பூசிகள், நிகழ்வுகள் மற்றும் மருந்துகள்",to check
 app,m61.page.intro,"Restricted clinic visits, allergy plans, immunisations, health incidents and medication records.",Introductory text on the Health centre page,"प्रतिबंधित क्लिनिक विज़िट, एलर्जी योजनाएँ, टीकाकरण, स्वास्थ्य घटनाएँ और दवा अभिलेख।","கட்டுப்படுத்தப்பட்ட மருத்துவமனை வருகைகள், ஒவ்வாமைத் திட்டங்கள், தடுப்பூசிகள், சுகாதார நிகழ்வுகள் மற்றும் மருந்துப் பதிவுகள்.",to check
@@ -8568,6 +8592,23 @@ app,m70.field.receiptNumber,Receipt number,M70 field text for Receipt number.,�
 app,m70.field.receivedOn,Received date,M70 field text for Received date.,प्राप्ति तिथि,பெற்ற தேதி,to check
 app,m70.field.subject,Subject,M70 field text for Subject.,विषय,பொருள்,to check
 app,m70.field.body,Body,M70 field text for Body.,संदेश,உள்ளடக்கம்,to check
+app,m70.appeal.send,Send appeal,Button and dialog title: sends an approved appeal draft by e-mail.,अपील भेजें,வேண்டுகோளை அனுப்பு,to check
+app,m70.appeal.note,"This text goes out by e-mail once, to alumni who agree to be contacted now. It cannot be called back.",Warning in the send appeal dialog.,यह पाठ एक बार ई-मेल से उन पूर्व छात्रों को जाता है जो अभी संपर्क के लिए सहमत हैं। इसे वापस नहीं लिया जा सकता।,"இந்த உரை, இப்போது தொடர்புகொள்ள ஒப்புக்கொண்ட முன்னாள் மாணவர்களுக்கு மின்னஞ்சலில் ஒருமுறை மட்டும் செல்லும். இதைத் திரும்பப் பெற முடியாது.",to check
+app,m70.appeal.to,Send to,Label of the recipient choice in the send appeal dialog.,किसे भेजें,யாருக்கு அனுப்ப வேண்டும்,to check
+app,m70.appeal.everyone,All alumni who agreed to be contacted,Recipient choice: every consenting alumnus.,संपर्क के लिए सहमत सभी पूर्व छात्र,தொடர்புகொள்ள ஒப்புக்கொண்ட அனைத்து முன்னாள் மாணவர்கள்,to check
+app,m70.appeal.refused,"Nothing was sent. Nobody in this group can be reached, or the draft or campaign has changed.",Error when the server refuses to send an appeal.,"कुछ नहीं भेजा गया। इस समूह में किसी से संपर्क नहीं हो सकता, या ड्राफ़्ट या अभियान बदल गया है।","எதுவும் அனுப்பப்படவில்லை. இந்தக் குழுவில் யாரையும் தொடர்புகொள்ள முடியவில்லை, அல்லது வரைவோ பிரச்சாரமோ மாறியுள்ளது.",to check
+app,m70.appeal.needsLive,You can send this appeal once its campaign is live.,Hint on an approved draft whose campaign is not live.,अभियान चालू होने पर आप यह अपील भेज सकते हैं।,பிரச்சாரம் நேரலையானதும் இந்த வேண்டுகோளை அனுப்பலாம்.,to check
+app,m70.appeal.sentBy,Sent by {name} on {time},Line on a sent appeal: staff name and time.,{name} ने {time} को भेजा,{name} {time} அன்று அனுப்பினார்,to check
+app,m70.appeal.sentTo,Sent to: {group},Line on a sent appeal: which group of alumni it went to.,किसे भेजा गया: {group},அனுப்பப்பட்டது: {group},to check
+app,m70.appeal.reached,{delivered} of {recipients} people reached,Delivery count on a sent appeal.,{recipients} में से {delivered} लोगों तक पहुँचा,{recipients} பேரில் {delivered} பேரைச் சென்றடைந்தது,to check
+app,m70.appeal.notReachable,"{count, plural, one {# alumnus agreed to be contacted but is not linked to a person record, so nothing was sent to them.} other {# alumni agreed to be contacted but are not linked to a person record, so nothing was sent to them.}}",Explains consenting alumni who got nothing.,"{count, plural, one {# पूर्व छात्र संपर्क के लिए सहमत है, पर किसी व्यक्ति रिकॉर्ड से जुड़ा नहीं है, इसलिए उसे कुछ नहीं भेजा गया।} other {# पूर्व छात्र संपर्क के लिए सहमत हैं, पर किसी व्यक्ति रिकॉर्ड से जुड़े नहीं हैं, इसलिए उन्हें कुछ नहीं भेजा गया।}}","{count, plural, one {# முன்னாள் மாணவர் ஒப்புக்கொண்டுள்ளார், ஆனால் நபர் பதிவுடன் இணைக்கப்படவில்லை. அதனால் அவருக்கு எதுவும் அனுப்பப்படவில்லை.} other {# முன்னாள் மாணவர்கள் ஒப்புக்கொண்டுள்ளனர், ஆனால் நபர் பதிவுடன் இணைக்கப்படவில்லை. அதனால் அவர்களுக்கு எதுவும் அனுப்பப்படவில்லை.}}",to check
+app,m70.refundEntry.post,Post refund to ledger,Button and dialog title: posts the ledger entry of a refunded gift.,रिफ़ंड को खाता-बही में दर्ज करें,பணத்திரும்பலைப் பேரேட்டில் பதிவு செய்,to check
+app,m70.refundEntry.note,This adds one journal entry for the full refund. It cannot be changed afterwards.,Explains the refund entry dialog.,इससे पूरे रिफ़ंड के लिए एक जर्नल प्रविष्टि जुड़ती है। बाद में इसे बदला नहीं जा सकता।,இது முழுப் பணத்திரும்பலுக்கும் ஒரு பதிவேட்டுப் பதிவைச் சேர்க்கும். பிறகு அதை மாற்ற முடியாது.,to check
+app,m70.refundEntry.bookedTo,Account the gift was booked to,"Label: income, equity or liability account that is debited.",वह खाता जिसमें दान दर्ज हुआ था,நன்கொடை பதிவு செய்யப்பட்ட கணக்கு,to check
+app,m70.refundEntry.paidFrom,Account the refund was paid from,Label: bank or cash account that is credited.,वह खाता जिससे रिफ़ंड दिया गया,பணம் திரும்ப வழங்கப்பட்ட கணக்கு,to check
+app,m70.refundEntry.choose,Choose an account,Placeholder option in an account choice.,खाता चुनें,கணக்கைத் தேர்ந்தெடுக்கவும்,to check
+app,m70.refundEntry.posted,Refund is in the ledger,Badge on a refunded gift whose ledger entry was posted.,रिफ़ंड खाता-बही में है,பணத்திரும்பல் பேரேட்டில் உள்ளது,to check
+app,m70.refundEntry.notPosted,Refund is not in the ledger yet,Line on a refunded gift without a ledger entry.,रिफ़ंड अभी खाता-बही में नहीं है,பணத்திரும்பல் இன்னும் பேரேட்டில் இல்லை,to check
 app,m85.permission.emergencyRead,View emergencies,"Permission description: View drills, alerts and emergency plans.",आपात स्थितियाँ देखें,அவசரநிலைகளைப் பார்,to check
 app,m85.permission.emergencyManage,Manage emergencies,Permission description: Start drills and emergencies and manage plans.,आपात स्थितियाँ प्रबंधित करें,அவசரநிலைகளை நிர்வகி,to check
 app,m85.permission.musterRecord,Take muster roll,"Permission description: Mark who is safe at an assembly point, also offline.",मस्टर रोल लें,கூடுமிட வருகை எடு,to check
