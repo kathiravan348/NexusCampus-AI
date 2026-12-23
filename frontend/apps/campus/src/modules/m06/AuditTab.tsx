@@ -49,6 +49,7 @@ export function AuditTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
     (e: AuditEvent) => {
       if (e.actorKind === "system") return t("m06.audit.system");
       if (e.actorKind === "provider_grant") return t("m06.audit.providerStaff");
+      if (e.actorKind === "api_client") return t("m06.audit.apiClient");
       return names.user.get(e.actorId ?? "") ?? e.actorId ?? "";
     },
     [t, names],

@@ -27,6 +27,7 @@ from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m17 attendance"])
 Reader = Annotated[Authorized, Depends(require(READ, "M17"), scope="function")]
+StaffReader = Annotated[Authorized, Depends(require(READ, "M17", people_only=True), scope="function")]
 Member = Annotated[Authorized, Depends(require(None, "M17"), scope="function")]
 Marker = Annotated[Authorized, Depends(require("m17.attendance.mark", "M17"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
@@ -35,7 +36,7 @@ Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 
 @router.get("/attendance-sessions")
 async def attendance_sessions(
-    auth: Reader, page: Paging, class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None
+    auth: StaffReader, page: Paging, class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None
 ) -> Page[AttendanceSessionOut]:
     return await session_page(auth, page, (class_group_id or "").strip() or None)
 
@@ -46,7 +47,7 @@ async def marks(session_id: str, auth: Member, page: Paging, cipher: Cipher) -> 
 
 
 @router.get("/attendance-sessions/{session_id}/roster")
-async def roster(session_id: str, auth: Reader, page: Paging) -> Page[RosterEntryOut]:
+async def roster(session_id: str, auth: StaffReader, page: Paging) -> Page[RosterEntryOut]:
     return await roster_page(auth, page, session_id)
 
 

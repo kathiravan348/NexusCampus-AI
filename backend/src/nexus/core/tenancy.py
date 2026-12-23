@@ -34,6 +34,8 @@ class TenantContext:
     tenant_id: str
     #: Set when the request runs on a provider grant credential: every audit row then names the grant.
     provider: ProviderActor | None = None
+    #: Set when another system reads with an API client (M75): every audit row then names the client.
+    client: str | None = None
 
 
 async def bind_tenant(session: AsyncSession, ctx: TenantContext) -> None:

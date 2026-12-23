@@ -36,7 +36,7 @@ from nexus.modules.m01.schemas import (
 )
 
 router = APIRouter(prefix="/api/v1", tags=["m01 institution setup"])
-READ = require(None, "M01")
+READ = require(None, "M01", any_of=("m01.institution.read",))
 MANAGE = require("m01.institution.manage", "M01")
 Reader = Annotated[Authorized, Depends(READ, scope="function")]
 Manager = Annotated[Authorized, Depends(MANAGE, scope="function")]

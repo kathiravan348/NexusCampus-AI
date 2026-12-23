@@ -175,14 +175,7 @@ def test_shop_stock(client: TestClient, kc: FakeKeycloak, shop_db: Engine) -> No
             conn.execute(
                 text("UPDATE shop_variants SET stock_store_id=NULL, stock_item_id=NULL WHERE id='m55-ten-nb-variant'")
             )
-            conn.execute(text("ALTER TABLE audit_events DISABLE TRIGGER USER"))
-            conn.execute(
-                text("""
-                DELETE FROM audit_events WHERE tenant_id='ten-nb' AND action='m57.stockMovement.recorded'
-                AND target_id IN (SELECT id FROM stock_movements WHERE stock_item_id='m55-item-nb')
-                """)
-            )
-            conn.execute(text("ALTER TABLE audit_events ENABLE TRIGGER USER"))
+            # Audit entries stay: taking one out of the middle would break the tenant's chain for later tests.
             conn.execute(text("DELETE FROM stock_movements WHERE stock_item_id='m55-item-nb'"))
             conn.execute(text("DELETE FROM stock_levels WHERE stock_item_id IN ('m55-item-nb','m55-item-rv')"))
             conn.execute(text("DELETE FROM stock_items WHERE id IN ('m55-item-nb','m55-item-rv')"))

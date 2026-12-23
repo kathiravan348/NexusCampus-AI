@@ -542,6 +542,7 @@
   "m06.audit.noChanges": "कोई फ़ील्ड नहीं बदला।",
   "m06.audit.sensitive": "संवेदनशील",
   "m06.audit.empty": "कोई ऑडिट घटना मेल नहीं खाती।",
+  "m06.audit.apiClient": "API क्लाइंट",
   "m06.chain.check": "यह पृष्ठ जाँचें",
   "m06.chain.filtered": "श्रृंखला जाँचने के लिए फ़िल्टर हटाएँ।",
   "m06.chain.intact": "पृष्ठ जाँच: {count, plural, one {# घटना जुड़ी हुई और सुरक्षित है} other {# घटनाएँ जुड़ी हुई और सुरक्षित हैं}}।",

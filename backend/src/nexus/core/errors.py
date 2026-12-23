@@ -60,12 +60,14 @@ class ApiError(Exception):
         code: ApiErrorCode,
         message: str,
         details: Sequence[ApiErrorDetail] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.status = status
         self.code: ApiErrorCode = code
         self.message = message
         self.details = list(details) if details is not None else None
+        self.headers = headers or {}
 
 
 _STATUS_CODES: dict[int, ApiErrorCode] = {
@@ -114,7 +116,9 @@ def _dotted(loc: Sequence[int | str]) -> str:
 
 async def _on_api_error(request: Request, exc: Exception) -> Response:
     assert isinstance(exc, ApiError)
-    return error_response(request, exc.status, exc.code, exc.message, exc.details)
+    response = error_response(request, exc.status, exc.code, exc.message, exc.details)
+    response.headers.update(exc.headers)
+    return response
 
 
 async def _on_validation(request: Request, exc: Exception) -> Response:

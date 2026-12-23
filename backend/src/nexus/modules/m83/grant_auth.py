@@ -73,7 +73,7 @@ class GrantSigner:
             raise RuntimeError("NEXUS_GRANT_SIGNING_KEY must be set in prod")
         return cls(secrets.token_bytes(32))  # dev/test: credentials die with the process
 
-    def _sign(self, payload: str) -> str:
+    def sign(self, payload: str) -> str:
         digest = hmac.new(self._key, payload.encode("utf-8"), hashlib.sha256).digest()
         return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
 
@@ -81,14 +81,14 @@ class GrantSigner:
         if any("." in part for part in (tenant_id, grant_id, staff_ref)):
             raise ValueError("credential parts must not contain dots")
         payload = f"{PREFIX}.{tenant_id}.{grant_id}.{staff_ref}.{int(expires_at.timestamp())}"
-        return f"{payload}.{self._sign(payload)}"
+        return f"{payload}.{self.sign(payload)}"
 
     def verify(self, credential: str, now: datetime) -> GrantClaims | None:
         """The claims of a genuine, unexpired credential; None otherwise (the grant itself is checked later)."""
         parts = credential.split(".")
         if len(parts) != 6 or parts[0] != PREFIX or not all(parts):
             return None
-        if not hmac.compare_digest(parts[5], self._sign(".".join(parts[:5]))):
+        if not hmac.compare_digest(parts[5], self.sign(".".join(parts[:5]))):
             return None
         try:
             expires_at = int(parts[4])

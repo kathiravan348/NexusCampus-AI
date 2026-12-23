@@ -25,6 +25,7 @@ from nexus.core import idempotency
 from nexus.core.entitlements import ensure_module_enabled
 from nexus.core.errors import ApiError
 from nexus.core.request_context import RequestContext, session_context
+from nexus.modules.m75.tokens import client_context, token_of
 from nexus.modules.m83.grant_auth import credential_of, provider_context
 
 ScopeKind = Literal["group", "institution", "campus", "department", "class", "own"]
@@ -323,6 +324,14 @@ CATALOGUE: tuple[PermissionDef, ...] = (
 CODES = frozenset(p.code for p in CATALOGUE)
 
 
+def may_be_handed_on(item: PermissionDef) -> bool:
+    """What an API client may ever hold (D270): nothing sensitive, no power over integrations or access itself."""
+    return not item.sensitive and item.module_id != "M75" and (item.module_id != "M02" or item.code.endswith(".read"))
+
+
+CLIENT_CODES = frozenset(p.code for p in CATALOGUE if may_be_handed_on(p))
+
+
 @dataclass(frozen=True)
 class Scope:
     kind: ScopeKind
@@ -409,6 +418,15 @@ async def provider_grants(db: AsyncSession, staff_ref: str, modules: tuple[str, 
     return Grants(user_id=staff_ref, by_permission=allowed)
 
 
+def client_grants(client: str, held: list[dict[str, Any]]) -> Grants:
+    """The rights an API client was given, at the places its maker held them; one that is closed by now is dropped."""
+    collected: dict[str, list[Scope]] = {}
+    for item in held:
+        if item["code"] in CLIENT_CODES:
+            collected.setdefault(item["code"], []).append(Scope(item["kind"], item["targetId"]))
+    return Grants(user_id=client, by_permission={code: tuple(places) for code, places in collected.items()})
+
+
 @dataclass(frozen=True)
 class Authorized:
     """What a guarded endpoint receives: the request context plus the caller's grants."""
@@ -418,9 +436,19 @@ class Authorized:
 
 
 def require(
-    permission: str | None, module: str, *, replay_from_handler: bool = False
+    permission: str | None,
+    module: str,
+    *,
+    any_of: tuple[str, ...] = (),
+    people_only: bool = False,
+    replay_from_handler: bool = False,
 ) -> Callable[..., AsyncIterator[Authorized]]:
-    """Guard for an endpoint of `module`; `permission=None` = any signed-in user of an entitled tenant."""
+    """Guard for an endpoint of `module`; `permission=None` = any signed-in user of an entitled tenant.
+
+    An API client (M75) is refused unless it holds `permission`, or one of `any_of` where the endpoint itself decides
+    what a person sees. `any_of` changes nothing for people; `people_only` closes an endpoint to every client."""
+    named = (permission,) if permission is not None else any_of
+    wanted = () if people_only else tuple(code for code in named if code in CLIENT_CODES)
     if permission is not None and permission not in CODES:
         raise ValueError(f"unknown permission {permission!r}")
     if permission is not None and not permission.startswith(module.lower() + "."):
@@ -433,6 +461,14 @@ def require(
                 grants = await provider_grants(ctx.db, ctx.user_id, grant.modules)
                 if permission is not None and not grants.has(permission):
                     raise ApiError(403, "forbidden", "This access grant does not allow this.")
+                yield Authorized(ctx=ctx, grants=grants)
+            return
+        if token_of(request) is not None:
+            async with client_context(request) as (ctx, held):
+                await ensure_module_enabled(ctx.db, ctx.tenant.tenant_id, module)
+                grants = client_grants(ctx.user_id, held)
+                if not any(grants.has(code) for code in wanted):
+                    raise ApiError(403, "forbidden", "This API client does not have this right.")
                 yield Authorized(ctx=ctx, grants=grants)
             return
         async with session_context(request) as ctx:
@@ -451,7 +487,14 @@ def require(
             yield Authorized(ctx=ctx, grants=grants)
 
     guard.__nexus_guard__ = (permission, module)  # type: ignore[attr-defined]
+    guard.__nexus_clients__ = wanted  # type: ignore[attr-defined]
     return guard
+
+
+def client_rights_of(dependency: Any) -> tuple[str, ...]:
+    """The rights with which an API client may use an endpoint; none = closed to clients."""
+    value = getattr(dependency, "__nexus_clients__", ())
+    return value if isinstance(value, tuple) else ()
 
 
 def guard_of(dependency: Any) -> tuple[str | None, str] | None:

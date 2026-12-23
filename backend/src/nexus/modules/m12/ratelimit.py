@@ -68,7 +68,7 @@ class ValkeyLimiter:
             replies = await pipe.execute()
         except Exception:
             # Fail closed: without the limiter the form would be an open relay. No key or IP in the log.
-            log.warning("public enquiry limiter unavailable")
+            log.warning("limiter unavailable: %s", self._namespace)
             raise Limited(TEN_MINUTES) from None
         retry = 0
         for index, window in enumerate(windows):
