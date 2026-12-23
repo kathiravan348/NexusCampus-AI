@@ -7,7 +7,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). D168 sizes apply: one
 > module per task, ≤ 120 lines; a split is noted in the row.
 
-**Step:** build (frozen 2026-12-23, D284; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
+**Step:** released 2026-12-23 (D308; frozen D284; `docs/PLAN.md` → Stage 7) · **Modules:** M73–M82 ·
 **Module list and order:** approved by the Owner as proposed in D216 (D224, 2026-12-21): M73, M74, M82, M75, M76, M78, M77, M79, M80, M81. NEX-658–684 may now be planned.
 > D217 (2026-12-21): NEX-685–710 are **estimated** build-step rows for the Owner's count and planning; they are
 > re-planned at the freeze (NEX-684) and may be merged, split or withdrawn then (as D208 / D209). Total: 55 tasks.

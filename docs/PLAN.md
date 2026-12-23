@@ -14,7 +14,7 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: Stage 7 — build (frozen 2026-12-23, D284), `docs/tasks/stage-7/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139), Stage 5 released 2026-12-17 (D191), Stage 6 released 2026-12-21 (D215). Do not build modules of a later stage.
+**Current: no stage in build; Stage 7 released 2026-12-23 (D308), `docs/tasks/stage-7/BOARD.md`.** Stage 1 released 2026-11-21 (D54), Stage 2 released 2026-11-23 (D70), Stage 3 released 2026-11-26 (D86), Stage 4 released 2026-12-06 (D139), Stage 5 released 2026-12-17 (D191), Stage 6 released 2026-12-21 (D215). Do not build modules of a later stage.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
 updates and support before any school module ships to them.
 

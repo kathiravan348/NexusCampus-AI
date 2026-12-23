@@ -1,6 +1,6 @@
 # Stage 7 release checklist (NEX-710)
 
-> 2026-12-23. For the Owner's release decision. Security: [STAGE-7-SECURITY.md](STAGE-7-SECURITY.md). Try it:
+> 2026-12-23. **Release approved by the Owner 2026-12-23 (D308).** Security: [STAGE-7-SECURITY.md](STAGE-7-SECURITY.md). Try it:
 > [STAGE-7-WALKTHROUGH.md](STAGE-7-WALKTHROUGH.md), notes in [STAGE-7-FEEDBACK.md](STAGE-7-FEEDBACK.md).
 
 ## 1. Results
@@ -37,7 +37,7 @@ NEX-710 (`34ca21c0`) changed no frontend file, so the frontend and browser resul
 
 ## 3. For the Owner
 
-1. **Approve the release of Stage 7.**
+1. ~~Approve the release of Stage 7.~~ Approved 2026-12-23 (D308). The items below stay open.
 2. Decide how long bus positions, door events and gate restrictions are kept.
 3. Choose the source of the platform's emission factors.
 4. Native check of the Hindi and Tamil texts ([TRANSLATIONS.md](TRANSLATIONS.md)).

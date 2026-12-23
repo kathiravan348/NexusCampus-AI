@@ -9,7 +9,7 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**Stage 7 — Enterprise & ecosystem, build (frozen, D284): `docs/tasks/stage-7/BOARD.md`**
+**None in build. Stage 7 — Enterprise & ecosystem released 2026-12-23 (D308): `docs/tasks/stage-7/BOARD.md`**
 (M73–M82; access real → one DB + API task per module → engines → seed → parity → real data → release, NEX-685 first).
 Stages 1 (D54), 2 (D70), 3 (D86), 4 (D139), 5 (D191) and 6 (D215, 2026-12-21) are released; their contracts and screens change only through a task with the Owner's OK. Full plan: `docs/PLAN.md`; modules: `docs/MODULES.md`. Never build a module from a
 later stage.
