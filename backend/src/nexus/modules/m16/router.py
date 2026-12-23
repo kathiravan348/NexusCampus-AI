@@ -14,6 +14,7 @@ from nexus.modules.m16.service import create_slot, parse_slot, slot_page, teache
 
 router = APIRouter(prefix="/api/v1", tags=["m16 timetable"])
 Reader = Annotated[Authorized, Depends(require("m16.timetable.read", "M16"), scope="function")]
+StaffReader = Annotated[Authorized, Depends(require("m16.timetable.read", "M16", people_only=True), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m16.timetable.manage", "M16"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
@@ -61,6 +62,6 @@ async def post_timetable_slot(auth: Manager, request: Request) -> TimetableSlotO
 
 @router.get("/teacher-load")
 async def teacher_load(
-    auth: Reader, page: Paging, academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None
+    auth: StaffReader, page: Paging, academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None
 ) -> Page[TeacherLoadOut]:
     return await teacher_loads(auth, page, _param(academic_year_id))

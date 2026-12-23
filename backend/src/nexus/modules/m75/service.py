@@ -7,7 +7,7 @@ from fastapi import Request
 
 from nexus.core.entitlements import module_enabled
 from nexus.core.fieldcrypto import FieldCipher
-from nexus.core.permissions import CATALOGUE, Authorized, Scope
+from nexus.core.permissions import CATALOGUE, CLIENT_CODES, Authorized, Scope
 from nexus.core.vault import key_name
 
 READ = "m75.integrations.read"
@@ -32,7 +32,7 @@ async def grantable(auth: Authorized) -> list[Grantable]:
     for item in CATALOGUE:
         places = tuple(place for place in auth.grants.scopes(item.code) if place.kind != "own")
         module = item.module_id
-        if not places or item.sensitive or module == "M75" or (module == "M02" and not item.code.endswith(".read")):
+        if not places or item.code not in CLIENT_CODES:
             continue
         if module not in enabled:
             enabled[module] = await module_enabled(auth.ctx.db, auth.ctx.tenant.tenant_id, module)

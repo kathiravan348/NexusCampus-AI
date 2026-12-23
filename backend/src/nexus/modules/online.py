@@ -19,7 +19,7 @@ from starlette.types import Message
 from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.models import Base
-from nexus.core.permissions import Authorized, guard_of, require
+from nexus.core.permissions import Authorized, client_rights_of, guard_of, require
 from nexus.core.schemas import Contract
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
@@ -100,7 +100,7 @@ def online_writer(
 
 def read_any(module: str, *permissions: str) -> Callable[..., AsyncIterator[Authorized]]:
     """Guard of a read that any one of `permissions` opens."""
-    guard = require(None, module)
+    guard = require(None, module, any_of=permissions)
     transaction = asynccontextmanager(guard)
 
     async def reader(request: Request) -> AsyncIterator[Authorized]:
@@ -110,6 +110,7 @@ def read_any(module: str, *permissions: str) -> Callable[..., AsyncIterator[Auth
             yield auth
 
     reader.__nexus_guard__ = guard_of(guard)  # type: ignore[attr-defined]
+    reader.__nexus_clients__ = client_rights_of(guard)  # type: ignore[attr-defined]
     return reader
 
 

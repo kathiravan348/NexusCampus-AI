@@ -14,7 +14,7 @@ from nexus.modules.m14.service import FamilyScope, family_scope, relationship_vi
 from nexus.modules.m15.service import read_page
 from nexus.modules.m83.keys import cipher_of
 
-guard = Depends(require(None, "M14"), scope="function")
+guard = Depends(require(None, "M14", any_of=("m14.family.read",)), scope="function")
 router = APIRouter(prefix="/api/v1", tags=["m14 families"], dependencies=[guard])
 Viewer = Annotated[Authorized, guard]
 Paging = Annotated[PageQuery, Depends(page_query)]

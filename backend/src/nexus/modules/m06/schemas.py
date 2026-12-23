@@ -20,7 +20,7 @@ class AuditEventOut(Contract):
     id: str
     tenant_id: str
     occurred_at: datetime
-    actor_kind: Literal["user", "system", "provider_grant"]
+    actor_kind: Literal["user", "system", "provider_grant", "api_client"]
     actor_id: str | None
     grant_id: str | None
     action: str

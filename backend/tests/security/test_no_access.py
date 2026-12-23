@@ -127,6 +127,8 @@ def test_V1_provider_without_a_grant_reaches_nothing(client: TestClient) -> None
         "/api/v1/trust/certifications/{row_id}/report",
         "/api/v1/trust/sub-processors",
     }
+    # An API client signs in here (D291); the description names paths and shapes only.
+    open_paths |= {"/api/v1/oauth/token", "/api/v1/openapi.json"}
     checked = 0
     for route in routes:
         if route.path in open_paths or route.path.startswith("/api/v1/scim/"):
@@ -330,7 +332,9 @@ def test_V7_no_route_serves_tenant_records_without_a_tenant_guard(client: TestCl
         r"|/api/v1/public/enquiry-forms/\{form_id\}(/enquiries)?"
         r"|/api/v1/credential-verifications/\{code:path\}"
         # Public trust centre (D240, NEX-689): the same platform content for everyone.
-        r"|/api/v1/trust/(status|incidents|certifications(/\{row_id\}/report)?|sub-processors))$"
+        r"|/api/v1/trust/(status|incidents|certifications(/\{row_id\}/report)?|sub-processors)"
+        # Sign-in of an API client and the description of the public API (D291, NEX-691).
+        r"|/api/v1/oauth/token|/api/v1/openapi\.json)$"
     )
     assert sorted(p for p in unguarded if not allowed.match(p)) == []
 

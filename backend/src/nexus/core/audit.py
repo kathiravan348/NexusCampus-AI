@@ -2,7 +2,8 @@
 chain in the caller's transaction, so the change and its audit commit or roll back together.
 
 Only the **names** of changed fields are recorded, never values. Inside a provider grant request
-(`TenantContext.provider`), every event is recorded as `actorKind = provider_grant` with the grant's id.
+(`TenantContext.provider`), every event is recorded as `actorKind = provider_grant` with the grant's id; a request of
+an API client (`TenantContext.client`) as `actorKind = api_client`.
 The tenant's chain head is locked `FOR UPDATE`, so concurrent writers queue up and the chain never forks.
 """
 
@@ -20,7 +21,7 @@ from nexus.core.hashchain import audit_hash, format_instant, normalize_instant
 from nexus.core.ids import new_id
 from nexus.core.tenancy import TENANT_SETTING, TenantContext
 
-ActorKind = Literal["user", "system", "provider_grant"]
+ActorKind = Literal["user", "system", "provider_grant", "api_client"]
 ACTION = re.compile(r"^[mp]\d{2}(\.[a-z][a-zA-Z0-9]*){2,}$")
 MODULE_ID = re.compile(r"^[MP](0[1-9]|[1-9]\d)$")
 
@@ -96,6 +97,8 @@ async def record_audit(
                 "grant_id": ctx.provider.grant_id,
             }
         )
+    elif ctx.client is not None:
+        event = event.model_copy(update={"actor_kind": "api_client", "actor_id": ctx.client, "grant_id": None})
     when = normalize_instant(occurred_at or datetime.now(UTC))
     await session.execute(
         text(

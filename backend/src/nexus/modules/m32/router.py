@@ -21,6 +21,7 @@ from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m32 assignments"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M32"), scope="function")]
+StaffReader = Annotated[Authorized, Depends(require(service.READ, "M32", people_only=True), scope="function")]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Paging = Annotated[PageQuery, Depends(page_query)]
 SUBMISSION_BODY = {
@@ -74,10 +75,10 @@ async def peer_reviews(auth: Reader, submission_id: str, page: Paging, cipher: C
 
 
 @router.get("/submissions/{submission_id}/originality")
-async def originality(auth: Reader, submission_id: str, page: Paging) -> Page[OriginalitySignalOut]:
+async def originality(auth: StaffReader, submission_id: str, page: Paging) -> Page[OriginalitySignalOut]:
     return await service.originality(auth, submission_id, page)
 
 
 @router.get("/submissions/{submission_id}/ai-suggestions")
-async def ai_suggestions(auth: Reader, submission_id: str, page: Paging) -> Page[AiMarkingSuggestionOut]:
+async def ai_suggestions(auth: StaffReader, submission_id: str, page: Paging) -> Page[AiMarkingSuggestionOut]:
     return await service.ai_suggestions(auth, submission_id, page)

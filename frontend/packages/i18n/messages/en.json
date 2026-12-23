@@ -2171,6 +2171,10 @@
     "message": "No audit events match.",
     "description": "Empty state of the audit table."
   },
+  "m06.audit.apiClient": {
+    "message": "API client",
+    "description": "Shown as the actor of an audit entry when another system signed in with an API client"
+  },
   "m06.chain.check": {
     "message": "Check this page",
     "description": "Button: verify that the hash links of the events on this page are unbroken."

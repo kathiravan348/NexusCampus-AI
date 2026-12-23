@@ -542,6 +542,7 @@ app,m06.audit.namesOnly,"Only field names are recorded, never the values.",Expla
 app,m06.audit.noChanges,No fields changed.,Shown when an audit event changed no fields.,कोई फ़ील्ड नहीं बदला।,எந்தப் புலமும் மாறவில்லை.,to check
 app,m06.audit.sensitive,Sensitive,Badge on a changed field that holds restricted personal data.,संवेदनशील,உணர்திறன் மிக்கது,to check
 app,m06.audit.empty,No audit events match.,Empty state of the audit table.,कोई ऑडिट घटना मेल नहीं खाती।,பொருந்தும் தணிக்கை நிகழ்வுகள் இல்லை.,to check
+app,m06.audit.apiClient,API client,Shown as the actor of an audit entry when another system signed in with an API client,API क्लाइंट,API கிளையண்ட்,to check
 app,m06.chain.check,Check this page,Button: verify that the hash links of the events on this page are unbroken.,यह पृष्ठ जाँचें,இந்தப் பக்கத்தைச் சரிபார்,to check
 app,m06.chain.filtered,Clear the filters to check the chain.,Hint when the chain check is disabled because filters are on.,श्रृंखला जाँचने के लिए फ़िल्टर हटाएँ।,சங்கிலியைச் சரிபார்க்க வடிகட்டிகளை நீக்கவும்.,to check
 app,m06.chain.intact,"Page check: the {count, plural, one {# event is} other {# events are}} linked and intact.",Result of the page chain check when every link is intact.,"पृष्ठ जाँच: {count, plural, one {# घटना जुड़ी हुई और सुरक्षित है} other {# घटनाएँ जुड़ी हुई और सुरक्षित हैं}}।","பக்கச் சரிபார்ப்பு: {count, plural, one {# நிகழ்வு இணைக்கப்பட்டு முழுமையாக உள்ளது} other {# நிகழ்வுகள் இணைக்கப்பட்டு முழுமையாக உள்ளன}}.",to check

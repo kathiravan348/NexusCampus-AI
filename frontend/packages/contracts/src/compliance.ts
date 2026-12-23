@@ -6,8 +6,11 @@ const notBefore = (from: string, to: string) => Date.parse(to) >= Date.parse(fro
 /** `<module>.<entity>.<action>`, same shape as `DomainEvent.eventType` (e.g. `m02.user.invited`). */
 const ACTION = /^[mp]\d{2}(\.[a-z][a-zA-Z0-9]*){2,}$/;
 
-/** Who acted: a tenant user, the system, or provider staff under an approved access grant (V-3). */
-export const AuditActorKindSchema = z.enum(["user", "system", "provider_grant"]);
+/**
+ * Who acted: a tenant user, the system, provider staff under an approved access grant (V-3), or another system that
+ * signed in with an API client (M75, D291).
+ */
+export const AuditActorKindSchema = z.enum(["user", "system", "provider_grant", "api_client"]);
 export type AuditActorKind = z.infer<typeof AuditActorKindSchema>;
 
 /**
@@ -21,7 +24,7 @@ export const AuditEventSchema = z
     tenantId: IdSchema,
     occurredAt: UtcDateTimeSchema,
     actorKind: AuditActorKindSchema,
-    /** User id for `user`; provider staff reference for `provider_grant`; null for `system`. */
+    /** User id for `user`; provider staff reference for `provider_grant`; client id for `api_client`; null for `system`. */
     actorId: IdSchema.nullable(),
     grantId: IdSchema.nullable(),
     action: z.string().regex(ACTION, {

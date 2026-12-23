@@ -32,7 +32,7 @@ class AuditEventRow(Base):
         CheckConstraint("seq >= 1", name="seq_positive"),
         CheckConstraint("(grant_id IS NOT NULL) = (actor_kind = 'provider_grant')", name="grant_iff_provider"),
         CheckConstraint("(actor_id IS NULL) = (actor_kind = 'system')", name="actor_iff_not_system"),
-        CheckConstraint("actor_kind IN ('user', 'system', 'provider_grant')", name="actor_kind_known"),
+        CheckConstraint("actor_kind IN ('user', 'system', 'provider_grant', 'api_client')", name="actor_kind_known"),
         CheckConstraint("action LIKE lower(module_id) || '.%'", name="action_starts_with_module"),
         CheckConstraint("hash ~ '^[0-9a-f]{64}$'", name="hash_hex"),
         CheckConstraint("prev_hash IS NULL OR prev_hash ~ '^[0-9a-f]{64}$'", name="prev_hash_hex"),

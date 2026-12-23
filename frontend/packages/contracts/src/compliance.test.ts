@@ -84,6 +84,9 @@ describe("AuditEvent", () => {
         action: "m02.user.read",
       }).success,
     ).toBe(true);
+    expect(
+      AuditEventSchema.safeParse({ ...audit, actorKind: "api_client", actorId: "apc_1" }).success,
+    ).toBe(true);
   });
 
   it("carries field names only, never values", () => {
@@ -99,6 +102,7 @@ describe("AuditEvent", () => {
       { ...audit, actorKind: "provider_grant" },
       { ...audit, grantId: "grt_01" },
       { ...audit, actorKind: "system" },
+      { ...audit, actorKind: "api_client", actorId: null },
       { ...audit, actorId: null },
       { ...audit, action: "m03.theme.saved" },
       { ...audit, action: "userInvited" },

@@ -47,6 +47,7 @@ nexus-lago-dev = "nexus.devtools.lago_dev:main"
 nexus-release-bundle = "nexus.devtools.release_bundle:main"
 nexus-release-verify = "nexus.devtools.release_bundle:verify_main"
 nexus-agent = "nexus.agent.run:main"
+nexus-sdk = "nexus.devtools.sdk:main"
 
 [build-system]
 requires = ["hatchling==1.27.0"]

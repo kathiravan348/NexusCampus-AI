@@ -202,6 +202,9 @@ PUBLIC = {
     "/api/v1/trust/certifications",
     "/api/v1/trust/certifications/{row_id}/report",
     "/api/v1/trust/sub-processors",
+    # Sign-in of an API client and the description of what one can read (D291, NEX-691): no tenant data.
+    "/api/v1/oauth/token",
+    "/api/v1/openapi.json",
 }
 
 
