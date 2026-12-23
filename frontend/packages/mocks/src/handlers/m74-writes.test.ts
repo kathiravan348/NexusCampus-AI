@@ -1,6 +1,7 @@
 import {
   FileLinkSchema,
   NlReportDraftSchema,
+  ReportDefinitionSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
@@ -13,13 +14,13 @@ import { server } from "../node";
 import { nextRunAt } from "./schedule-time";
 
 const rv = TENANT.riverside;
-const post = (path: string, body: unknown) =>
+const post = (path: string, body: unknown, method = "POST", user: string = USER.rvHelen) =>
   fetch(`http://localhost/api/v1${path}`, {
-    method: "POST",
+    method,
     headers: {
       "Content-Type": "application/json",
       [MOCK_HEADER.tenant]: rv,
-      [MOCK_HEADER.user]: USER.rvHelen,
+      [MOCK_HEADER.user]: user,
       "Idempotency-Key": crypto.randomUUID(),
     },
     body: JSON.stringify(body),
@@ -173,6 +174,73 @@ describe("report files", () => {
     without("m74.reports.export");
     expect((await link(run.id)).status).toBe(403);
     expect((await make(BI_REPORT.rvFees)).status).toBe(403);
+  });
+});
+
+describe("making reports", () => {
+  const input = {
+    name: "Fees by head",
+    datasetCode: "fee_collections",
+    columns: ["feeHead", "collectedMinor"],
+    groupBy: ["feeHead"],
+    aggregates: [{ field: "collectedMinor", fn: "sum" }],
+    filters: [],
+    sort: [],
+  };
+  const make = async () =>
+    ReportDefinitionSchema.parse(await (await post("/report-definitions", input)).json());
+
+  it("takes only data open to the viewer, and sets owner and sharing itself", async () => {
+    for (const change of [
+      { columns: ["feeHead", "feesOutstandingMinor"], aggregates: [] },
+      { columns: ["feeHead", "nothing"], aggregates: [] },
+      { aggregates: [{ field: "feeHead", fn: "sum" }] },
+      { datasetCode: "no_such_data" },
+      { visibility: "shared" },
+      { ownerStaffProfileId: "somebody" },
+    ]) {
+      const answer = await post("/report-definitions", { ...input, ...change });
+      expect(answer.status, JSON.stringify(change)).toBe(422);
+      expect(await answer.text()).not.toMatch(/feesOutstandingMinor|no_such_data/);
+    }
+    expect(await make()).toMatchObject({ visibility: "private", sharedRoleIds: [], tenantId: rv });
+    without("m18.fees.read");
+    expect((await post("/report-definitions", input)).status).toBe(422);
+  });
+
+  it("lets only the owner change or delete a report", async () => {
+    const own = await make();
+    const path = `/report-definitions/${own.id}`;
+    expect((await post(path, { ...input, name: "Renamed" }, "PATCH")).status).toBe(200);
+    const other = {
+      ...input,
+      datasetCode: "enrolment_summary",
+      columns: ["classGroup"],
+      groupBy: [],
+      aggregates: [],
+    };
+    expect((await post(path, other, "PATCH")).status).toBe(422);
+    // Shared with this person's role, but not theirs.
+    const shared = `/report-definitions/${BI_REPORT.rvFees}`;
+    expect((await post(shared, input, "PATCH")).status).toBe(403);
+    expect((await post(shared, undefined, "DELETE")).status).toBe(403);
+    // Private to somebody else.
+    const hidden = `/report-definitions/${BI_REPORT.rvAttendance}`;
+    expect((await post(hidden, undefined, "DELETE")).status).toBe(404);
+    expect((await post(path, undefined, "DELETE")).status).toBe(200);
+    expect((await post(path, undefined, "DELETE")).status).toBe(404);
+  });
+
+  it("keeps a report that a schedule or dashboard uses", async () => {
+    const own = await make();
+    const path = `/report-definitions/${own.id}`;
+    const [schedule] = mockDb.reportSchedules.filter((row) => row.tenantId === rv);
+    mockDb.reportSchedules = [{ ...schedule!, id: "schedule-test", reportId: own.id }];
+    expect((await post(path, undefined, "DELETE")).status).toBe(409);
+    mockDb.reportSchedules = [];
+    expect((await post(path, undefined, "DELETE")).status).toBe(200);
+    without("m74.reports.manage");
+    expect((await post("/report-definitions", input)).status).toBe(403);
   });
 });
 

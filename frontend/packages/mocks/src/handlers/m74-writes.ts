@@ -1,10 +1,12 @@
 import {
+  canTotal,
   FileLinkSchema,
   hasReportFile,
   NlReportDraftSchema,
   ReportDefinitionSchema,
   ReportDraftDecisionInputSchema,
   ReportExportInputSchema,
+  ReportInputSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
@@ -21,13 +23,36 @@ import { onlineWrite, ownRow, replaceRow } from "./online-write";
 import { runReport } from "./report-engine";
 import { nextRunAt } from "./schedule-time";
 
-/** M74 writes (NEX-764, NEX-775, NEX-776; D262–D264): AI drafts, schedules, runs and files. What a viewer may not see is 404 here too. */
+/** M74 writes (NEX-764, NEX-775, NEX-776, NEX-777; D262–D265): reports, AI drafts, schedules, runs, files. What a viewer may not see is 404 here too. */
 const DRAFTS = { module: "M74", permission: "m74.reports.manage" } as const;
 const SCHEDULES = { module: "M74", permission: "m74.schedules.manage" } as const;
 const RUN = { module: "M74", permission: "m74.reports.run" } as const;
 const EXPORT = { module: "M74", permission: "m74.reports.export" } as const;
 const STORAGE_ORIGIN = "https://storage.invalid";
 const LINK_TTL_MS = 5 * 60 * 1000;
+
+/** Input for a report made only of data open to the viewer; which field is wrong is not said. */
+function reportInputFor(viewer: Viewer) {
+  const { mayQuery } = scopeOf(viewer);
+  const datasets = visibleDatasets(viewer);
+  return ReportInputSchema.refine(mayQuery, { path: ["columns"] }).refine(
+    ({ datasetCode, aggregates }) => {
+      const fields = datasets.find((row) => row.code === datasetCode)?.fields ?? [];
+      return aggregates.every(({ field, fn }) =>
+        fields.some((item) => item.key === field && canTotal(item.type, fn)),
+      );
+    },
+    { path: ["aggregates"] },
+  );
+}
+
+/** The viewer's own report. One they may open but do not own is 403; any other is 404. */
+function ownReport(viewer: Viewer, id: string) {
+  const { reports, staffIds } = scopeOf(viewer);
+  const report = found(reports.find((row) => row.id === id));
+  if (!staffIds.has(report.ownerStaffProfileId)) throw new ApiFailure("forbidden");
+  return report;
+}
 
 /** Runs a report the viewer may open now; anything else is 404, also a report of their own (D263). */
 function openAndRun(viewer: Viewer, id: string) {
@@ -175,5 +200,61 @@ export const m74WriteHandlers = [
       url: `${STORAGE_ORIGIN}/files/${globalThis.crypto.randomUUID()}`,
       expiresAt: new Date(Date.now() + LINK_TTL_MS).toISOString(),
     });
+  }),
+  onlineWrite("post", "/report-definitions", DRAFTS, (ctx) => {
+    const row = ReportDefinitionSchema.parse({
+      ...ctx.input(reportInputFor(ctx.viewer)),
+      id: newId("report"),
+      tenantId: ctx.viewer.tenantId,
+      ownerStaffProfileId: ctx.staffId,
+      visibility: "private",
+      sharedRoleIds: [],
+      createdAt: ctx.now,
+      updatedAt: ctx.now,
+    });
+    return {
+      row,
+      targetType: "report",
+      fields: Object.keys(row),
+      status: 201,
+      apply: () => {
+        mockDb.reportDefinitions = [...mockDb.reportDefinitions, row];
+      },
+    };
+  }),
+  onlineWrite("patch", "/report-definitions/:id", DRAFTS, (ctx) => {
+    const old = ownReport(ctx.viewer, ctx.id);
+    const input = ctx.input(
+      reportInputFor(ctx.viewer).refine((next) => next.datasetCode === old.datasetCode, {
+        path: ["datasetCode"],
+      }),
+    );
+    const row = ReportDefinitionSchema.parse({ ...old, ...input, updatedAt: ctx.now });
+    return {
+      row,
+      targetType: "report",
+      fields: [...Object.keys(input), "updatedAt"],
+      apply: () => {
+        mockDb.reportDefinitions = replaceRow(mockDb.reportDefinitions, row);
+      },
+    };
+  }),
+  onlineWrite("delete", "/report-definitions/:id", DRAFTS, (ctx) => {
+    const row = ownReport(ctx.viewer, ctx.id);
+    const { tenantId } = ctx.viewer;
+    const used =
+      ofTenant(mockDb.reportSchedules, tenantId).some((item) => item.reportId === row.id) ||
+      ofTenant(mockDb.dashboards, tenantId).some((item) =>
+        item.tiles.some((tile) => tile.reportId === row.id),
+      );
+    if (used) throw new ApiFailure("conflict");
+    return {
+      row,
+      targetType: "report",
+      fields: ["removed"],
+      apply: () => {
+        mockDb.reportDefinitions = mockDb.reportDefinitions.filter((old) => old.id !== row.id);
+      },
+    };
   }),
 ];

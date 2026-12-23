@@ -35735,6 +35735,122 @@
     "message": "This file has been deleted. Export the report again if you need it.",
     "description": "Shown when the file of a report no longer exists."
   },
+  "m74.edit.new": {
+    "message": "New report",
+    "description": "Button and heading for making a report."
+  },
+  "m74.edit.newBody": {
+    "message": "Only you can see a new report.",
+    "description": "Explains who sees a new report."
+  },
+  "m74.edit.save": {
+    "message": "Save",
+    "description": "Button that saves a report."
+  },
+  "m74.edit.saved": {
+    "message": "Saved.",
+    "description": "Shown after saving a report."
+  },
+  "m74.edit.source": {
+    "message": "Data",
+    "description": "Field for the data a report uses."
+  },
+  "m74.edit.fields": {
+    "message": "What the report shows",
+    "description": "Heading of the list of fields of a report."
+  },
+  "m74.edit.fieldsHint": {
+    "message": "Choose what to do with each field. Columns appear in the order in which you choose them. If you add a sum or average, it is worked out for each shown field.",
+    "description": "Explains the fields of a report."
+  },
+  "m74.edit.tooMany": {
+    "message": "With a sum or average, show at most 3 fields.",
+    "description": "Shown when a report is split by too many fields."
+  },
+  "m74.edit.from": {
+    "message": "From date (optional)",
+    "description": "Field for the first date of a report."
+  },
+  "m74.edit.to": {
+    "message": "To date (optional)",
+    "description": "Field for the last date of a report."
+  },
+  "m74.edit.order": {
+    "message": "The last date is before the first.",
+    "description": "Shown when the dates of a report are the wrong way round."
+  },
+  "m74.edit.sort": {
+    "message": "Order",
+    "description": "Field for the order of the rows of a report."
+  },
+  "m74.edit.noSort": {
+    "message": "No order",
+    "description": "Choice for a report without an order."
+  },
+  "m74.edit.change": {
+    "message": "Edit",
+    "description": "Button that changes a report."
+  },
+  "m74.edit.changeTitle": {
+    "message": "Edit this report",
+    "description": "Heading of the dialog that changes a report."
+  },
+  "m74.edit.changeBody": {
+    "message": "Schedules and dashboards that use this report change too.",
+    "description": "Explains changing a report."
+  },
+  "m74.edit.changeShared": {
+    "message": "This report is shared: it changes for everyone who uses it.",
+    "description": "Warning before changing a shared report."
+  },
+  "m74.edit.delete": {
+    "message": "Delete",
+    "description": "Button that deletes a report."
+  },
+  "m74.edit.deleteTitle": {
+    "message": "Delete this report?",
+    "description": "Question before deleting a report."
+  },
+  "m74.edit.deleteBody": {
+    "message": "This cannot be undone, and its files can no longer be opened. A report that a schedule or dashboard uses cannot be deleted.",
+    "description": "Explains deleting a report."
+  },
+  "m74.edit.deleted": {
+    "message": "Deleted.",
+    "description": "Shown after deleting a report."
+  },
+  "m74.edit.tooComplex": {
+    "message": "This report has parts that cannot be edited here yet.",
+    "description": "Shown when the editor cannot hold all of a report."
+  },
+  "m74.use.none": {
+    "message": "Not used",
+    "description": "A field that a report does not use."
+  },
+  "m74.use.show": {
+    "message": "Show",
+    "description": "A field that a report shows."
+  },
+  "m74.use.sum": {
+    "message": "Sum",
+    "description": "A field that a report adds up."
+  },
+  "m74.use.avg": {
+    "message": "Average",
+    "description": "A field of which a report shows the average."
+  },
+  "m74.use.min": {
+    "message": "Lowest",
+    "description": "A field of which a report shows the lowest value."
+  },
+  "m74.use.max": {
+    "message": "Highest",
+    "description": "A field of which a report shows the highest value."
+  },
+  "m74.use.count": {
+    "message": "Count",
+    "description": "A field of which a report counts the values."
+  },
   "m74.result.show": {
     "message": "Show results",
     "description": "Button that runs a report and shows its rows."

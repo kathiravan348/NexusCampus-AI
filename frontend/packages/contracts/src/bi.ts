@@ -342,3 +342,13 @@ export const hasReportFile = (run: ReportRun, now: number): boolean =>
   run.fileId !== null &&
   run.finishedAt !== null &&
   now < Date.parse(run.finishedAt) + REPORT_FILE_DAYS * 86_400_000;
+
+/** What a person sends to make or change their own report; owner, sharing and times are the server's (D265). */
+export const ReportInputSchema = z
+  .strictObject({ name: NameSchema, datasetCode: DatasetCodeSchema, ...reportFields })
+  .superRefine(checkGrouping);
+export type ReportInput = z.infer<typeof ReportInputSchema>;
+
+/** Only numbers can be added up or averaged. */
+export const canTotal = (type: DatasetFieldType, fn: ReportAggregate["fn"]): boolean =>
+  (fn !== "sum" && fn !== "avg") || type === "integer" || type === "minor_units";
