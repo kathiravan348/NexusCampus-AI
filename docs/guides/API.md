@@ -110,3 +110,9 @@ In prototype mode (`VITE_DATA_MODE=mock`), MSW serves `/api/v1/*` using request 
 | M69 | International & mobility | [m69.md](api/campus-life/m69.md) |
 | M70 | Alumni & fundraising | [m70.md](api/campus-life/m70.md) |
 | M85 | Emergency & safety | [m85.md](api/campus-life/m85.md) |
+
+## Enterprise & ecosystem
+
+| Module | Name | File |
+|---|---|---|
+| M73 | Group & franchise console | [m73.md](api/enterprise/m73.md) |
