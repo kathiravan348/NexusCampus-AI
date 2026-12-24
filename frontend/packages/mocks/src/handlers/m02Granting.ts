@@ -36,6 +36,19 @@ function placeOf(tenantId: string, { kind, targetId }: RoleScope): Place | null 
     : { ...around, campus: record.id };
 }
 
+/** The viewer holds `permission` at this institution, or at this campus of it. */
+export function allowedAt(
+  viewer: Viewer,
+  permission: string,
+  institutionId: string,
+  campusId: string | null,
+): boolean {
+  const row = ofTenant(mockDb.institutions, viewer.tenantId).find((i) => i.id === institutionId);
+  if (!row) return false;
+  const place = { group: row.groupId, institution: row.id };
+  return allows(viewer, permission, campusId === null ? place : { ...place, campus: campusId });
+}
+
 /** The viewer holds `permission` in a scope that contains `place`. */
 function allows(viewer: Viewer, permission: string, place: Place): boolean {
   return ofTenant(mockDb.roleAssignments, viewer.tenantId).some((a) => {

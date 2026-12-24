@@ -405,6 +405,7 @@ export const queryKeys = {
   },
   m47: {
     positions: (s: KeyScope) => scoped(s, "m47", "positions"),
+    staffMembers: (s: KeyScope) => scoped(s, "m47", "staff-members"),
     staffEmployments: (s: KeyScope) => scoped(s, "m47", "staff-employments", "list"),
     staffEmployment: (s: KeyScope, staffEmploymentId: string | null) =>
       scoped(s, "m47", "staff-employments", "detail", staffEmploymentId),

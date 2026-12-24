@@ -10,12 +10,12 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import Select, func, or_, select
+from sqlalchemy import Select, func, or_, select, update
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery
-from nexus.core.permissions import Authorized
+from nexus.core.permissions import Authorized, Resource
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
@@ -48,8 +48,9 @@ def not_found() -> ApiError:
     return ApiError(404, "not_found", "Not found.")
 
 
-def conflict() -> ApiError:
-    return ApiError(409, "conflict", "The record is not in a state that allows this.")
+def conflict(path: str | None = None) -> ApiError:
+    message = "The record is not in a state that allows this."
+    return ApiError(409, "conflict", message, [ApiErrorDetail(path=path, message=message)] if path else None)
 
 
 def invalid(*paths: str) -> ApiError:
@@ -71,6 +72,9 @@ def parse[In: BaseModel](schema: type[In], body: bytes) -> In:
         paths: list[str] = []
         for issue in exc.errors(include_input=False):
             loc = issue["loc"]
+            if path := issue.get("ctx", {}).get("path"):  # a rule over several fields names its own
+                paths.append(path)
+                continue
             if issue["type"] in {"extra_forbidden", "json_invalid", "model_type", "model_attributes_type"} or not loc:
                 paths.append("body")
             else:
@@ -145,11 +149,15 @@ async def _locked(auth: Authorized, model: Any, row_id: str) -> Any:
 
 
 async def _audit(auth: Authorized, action: str, target_type: str, target_id: str, fields: list[str]) -> None:
+    await audit_event(auth, f"m47.{target_type}.{action}", target_type, target_id, fields)
+
+
+async def audit_event(auth: Authorized, action: str, target_type: str, target_id: str, fields: list[str]) -> None:
     await record_audit(
         auth.ctx.db,
         auth.ctx.tenant,
         AuditInput(
-            action=f"m47.{target_type}.{action}",
+            action=action,
             actor_kind="user",
             actor_id=auth.ctx.user_id,
             target_type=target_type,
@@ -172,8 +180,42 @@ async def complete_task(auth: Authorized, task_id: str, key: str | None) -> Onbo
     return OnboardingTaskOut.model_validate(task, from_attributes=True)
 
 
+async def staff_place(auth: Authorized, permission: str, profile_id: str) -> RoleProfile | None:
+    """The staff profile, locked, if the caller holds `permission` where that person works; else `None`."""
+    profile: RoleProfile | None = await auth.ctx.db.scalar(
+        select(RoleProfile).where(RoleProfile.id == profile_id, RoleProfile.kind == "staff").with_for_update()
+    )
+    if profile is None or not await allowed_at(auth, permission, profile.institution_id, profile.campus_id):
+        return None
+    return profile
+
+
+async def allowed_at(auth: Authorized, permission: str, institution_id: str, campus_id: str | None) -> bool:
+    group = await auth.ctx.db.execute(select(Institution.group_id).where(Institution.id == institution_id))
+    row = group.first()
+    return row is not None and auth.grants.allows(
+        permission, Resource(group_id=row.group_id, institution_id=institution_id, campus_id=campus_id)
+    )
+
+
+async def refresh_filled(auth: Authorized, *position_ids: str | None) -> None:
+    """`filled_count` follows the records that are active or on notice."""
+    await auth.ctx.db.flush()
+    ids = [row_id for row_id in position_ids if row_id is not None]
+    filled = (
+        select(func.count())
+        .where(StaffEmployment.position_id == Position.id, StaffEmployment.status.in_(("active", "on_notice")))
+        .scalar_subquery()
+    )
+    await auth.ctx.db.execute(
+        update(Position).where(Position.id.in_(ids)).values(filled_count=func.least(filled, Position.headcount))
+    )
+
+
 async def set_position_status(auth: Authorized, position_id: str, key: str | None, body: bytes) -> PositionOut:
     position: Position = await _locked(auth, Position, position_id)
+    if not await allowed_at(auth, MANAGE, position.institution_id, position.campus_id):
+        raise not_found()
     require_key(key)
     data = parse(PositionStatusIn, body)
     if data.status not in POSITION_NEXT[position.status]:
@@ -189,6 +231,9 @@ async def set_employment_status(
     auth: Authorized, employment_id: str, key: str | None, body: bytes
 ) -> StaffEmploymentOut:
     row: StaffEmployment = await _locked(auth, StaffEmployment, employment_id)
+    profile = await staff_place(auth, MANAGE, row.staff_profile_id)
+    if profile is None:
+        raise not_found()
     require_key(key)
     data = parse(EmploymentStatusIn, body)
     left = data.status == "left"
@@ -213,7 +258,15 @@ async def set_employment_status(
     row.status = data.status
     row.left_reason = data.left_reason
     row.updated_at = _now()
-    await auth.ctx.db.flush()
+    await refresh_filled(auth, row.position_id)
+    if row.status == "left" and row.end_date is not None:
+        # The staff profile ends with the employment, so the person no longer acts as staff after that day.
+        last_day = max(row.end_date, profile.effective_from)
+        if profile.effective_to is None or profile.effective_to > last_day:
+            profile.effective_to = last_day
+            profile.updated_at = _now()
+            await auth.ctx.db.flush()
+            await audit_event(auth, "m02.staffProfile.ended", "roleProfile", profile.id, ["effectiveTo"])
     fields = ["status", "leftReason", "endDate"] if left else ["status"]
     await _audit(auth, "statusChanged", "staffEmployment", row.id, fields)
     return StaffEmploymentOut.model_validate(row, from_attributes=True)

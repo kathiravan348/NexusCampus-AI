@@ -1,3 +1,4 @@
+import type { StaffEmployment, StaffMember } from "@nexus/contracts";
 import {
   formatDateTime,
   isPseudoLocale,
@@ -5,16 +6,25 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useMe, useOnboardingTasks, usePositions, useStaffEmployments } from "@nexus/services";
+import {
+  useMe,
+  useOnboardingTasks,
+  usePositions,
+  useStaffEmployments,
+  useStaffMembers,
+} from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
-import { useStaffName } from "../m41/SessionSchedule";
+import { dayIn, useStaffName } from "../m41/SessionSchedule";
 import { EmploymentStatusDialog } from "./EmploymentStatusDialog";
+import { useM47Permission } from "./actionError";
 import { OnboardingTaskDone } from "./OnboardingTaskDone";
+import { StaffRecordDialog } from "./StaffRecordDialog";
 
 const STATUS_TONE = {
   onboarding: "info",
@@ -41,13 +51,17 @@ export function HrQueryState({ query }: HrQueryStateProps) {
   return <LoadState />;
 }
 
-/** Staff display name via `useStaffName`, with a numbered fallback when another person's name is unavailable. */
+/** Staff name from the HR staff list, else via `useStaffName`, with a numbered fallback when another person's name is unavailable. */
 export function useHrStaffName() {
   const t = useText();
   const me = useMe();
+  const members = useStaffMembers(useM47Permission("m47.staff.read"));
+  const names = new Map(members.data?.items.map((row) => [row.staffProfileId, row.name]));
   const staffName = useStaffName();
   const fallback = t("m41.sessions.staff");
   return (staffProfileId: string, index?: number) => {
+    const listed = names.get(staffProfileId);
+    if (listed !== undefined) return listed;
     const resolved = staffName(staffProfileId);
     if (resolved !== fallback) return resolved;
     if (
@@ -136,6 +150,14 @@ function StaffOnboardingTasks({
   );
 }
 
+/** Staff who work here now and have no employment record yet. */
+function withoutRecord(members: readonly StaffMember[], today: string) {
+  return members.filter(
+    (row) =>
+      row.staffEmploymentId === null && (row.effectiveTo === null || row.effectiveTo >= today),
+  );
+}
+
 export interface StaffListProps {
   readonly selectedId: string | null;
   readonly onSelect: (staffEmploymentId: string | null) => void;
@@ -148,11 +170,18 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
   const staff = useStaffEmployments();
   const positions = usePositions();
   const staffName = useHrStaffName();
+  const members = useStaffMembers();
+  const { timeZone } = useRuntime();
+  const online = useOnline();
+  const canManage = useM47Permission("m47.staff.manage");
+  /** The record in the dialog; `"new"` adds one. */
+  const [editing, setEditing] = useState<StaffEmployment | "new" | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   if (!staff.data || readFailed(staff)) return <HrQueryState query={staff} />;
 
   const items = staff.data.items;
+  const missing = withoutRecord(members.data?.items ?? [], dayIn(timeZone, new Date()));
   const positionTitle = (positionId: string | null) => {
     if (positionId === null) return t("m47.staff.positionUnassigned");
     return (
@@ -173,9 +202,36 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
           </p>
         )}
       </div>
-      <h2 id="m47-staff-title" className="text-section-title font-semibold text-text-primary">
-        {t("m47.staff.title")}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="m47-staff-title" className="text-section-title font-semibold text-text-primary">
+          {t("m47.staff.title")}
+        </h2>
+        {canManage && (
+          <Button
+            className="min-h-11"
+            disabled={!online || !members.data}
+            onClick={() => setEditing("new")}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m47.record.add")}
+          </Button>
+        )}
+      </div>
+      {canManage && missing.length > 0 && (
+        <p className="text-body-sm text-text-secondary">
+          {t("m47.record.missing", { count: missing.length })}
+        </p>
+      )}
+      {editing !== null && (
+        <StaffRecordDialog
+          record={editing === "new" ? null : editing}
+          members={members.data?.items ?? []}
+          candidates={missing}
+          positions={positions.data?.items ?? []}
+          onClose={() => setEditing(null)}
+          onSaved={() => setNotice("m47.record.saved")}
+        />
+      )}
       {items.length === 0 ? (
         <EmptyState title={t("m47.staff.empty")} />
       ) : (
@@ -232,6 +288,18 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
                     )}
                   </div>
                   <div className="flex flex-wrap items-start gap-2 shrink-0">
+                    {canManage && row.status !== "left" && (
+                      <Button
+                        variant="secondary"
+                        className="min-h-11 shrink-0"
+                        disabled={!online || !members.data}
+                        aria-describedby={headingId}
+                        onClick={() => setEditing(row)}
+                      >
+                        <Pencil className="h-4 w-4" aria-hidden="true" />
+                        {t("common.edit")}
+                      </Button>
+                    )}
                     <EmploymentStatusDialog
                       staffEmploymentId={row.id}
                       status={row.status}

@@ -61,6 +61,8 @@ def staff(test_db: DbUrls) -> Iterator[Engine]:
     finally:
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM onboarding_tasks WHERE id LIKE 'm47-%'"))
+            # Leaving ends the staff profile (NEX-790): the demo people work here again.
+            conn.execute(text("UPDATE role_profiles SET effective_to = NULL WHERE id LIKE 'rp-ls-%-staff'"))
             conn.execute(text("DELETE FROM staff_employments WHERE id LIKE 'm47-%'"))
             conn.execute(text("DELETE FROM positions WHERE id LIKE 'm47-%'"))
         engine.dispose()

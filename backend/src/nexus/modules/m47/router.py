@@ -7,14 +7,18 @@ from sqlalchemy import select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m47 import service
+from nexus.modules.m47 import records, service
 from nexus.modules.m47.models import Position, StaffEmployment
 from nexus.modules.m47.schemas import (
     EmploymentStatusIn,
     OnboardingTaskOut,
+    PositionIn,
     PositionOut,
     PositionStatusIn,
     StaffEmploymentOut,
+    StaffMemberOut,
+    StaffRecordIn,
+    StaffRecordUpdateIn,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["m47 staff records"])
@@ -65,3 +69,28 @@ async def position_status(auth: Manager, position_id: str, request: Request) -> 
 @router.post("/staff-employments/{employment_id}/status", openapi_extra=_body(EmploymentStatusIn))
 async def employment_status(auth: Manager, employment_id: str, request: Request) -> StaffEmploymentOut:
     return await service.set_employment_status(auth, employment_id, request.headers.get(KEY), await request.body())
+
+
+@router.get("/staff-members")
+async def staff_members(auth: Reader, page: Paging) -> Page[StaffMemberOut]:
+    return await records.member_page(auth, page)
+
+
+@router.post("/positions", status_code=201, openapi_extra=_body(PositionIn))
+async def create_position(auth: Manager, request: Request) -> PositionOut:
+    return await records.create_position(auth, request.headers.get(KEY), await request.body())
+
+
+@router.put("/positions/{position_id}", openapi_extra=_body(PositionIn))
+async def update_position(auth: Manager, position_id: str, request: Request) -> PositionOut:
+    return await records.update_position(auth, position_id, request.headers.get(KEY), await request.body())
+
+
+@router.post("/staff-employments", status_code=201, openapi_extra=_body(StaffRecordIn))
+async def create_record(auth: Manager, request: Request) -> StaffEmploymentOut:
+    return await records.create_record(auth, request.headers.get(KEY), await request.body())
+
+
+@router.put("/staff-employments/{employment_id}", openapi_extra=_body(StaffRecordUpdateIn))
+async def update_record(auth: Manager, employment_id: str, request: Request) -> StaffEmploymentOut:
+    return await records.update_record(auth, employment_id, request.headers.get(KEY), await request.body())

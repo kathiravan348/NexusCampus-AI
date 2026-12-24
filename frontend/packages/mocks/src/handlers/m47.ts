@@ -6,11 +6,13 @@ import {
   OfferSchema,
   OnboardingTaskSchema,
   PositionSchema,
+  StaffMemberSchema,
   StaffEmploymentSchema,
   pageSchema,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
+import { allowedAt } from "./m02Granting";
 import { found, get, list, ok, param } from "./route";
 
 const STAFF = { module: "M47", permission: "m47.staff.read" } as const;
@@ -33,6 +35,29 @@ export const m47Handlers = [
   get("/positions", STAFF, (ctx) =>
     list(ctx, ofTenant(mockDb.positions, ctx.viewer.tenantId), pageSchema(PositionSchema)),
   ),
+  get("/staff-members", STAFF, (ctx) => {
+    const { viewer } = ctx;
+    const nameOf = (id: string) => mockDb.people.find((row) => row.id === id)?.legalName ?? id;
+    const rows = ofTenant(mockDb.roleProfiles, viewer.tenantId)
+      .filter(
+        (row) =>
+          row.kind === "staff" &&
+          allowedAt(viewer, STAFF.permission, row.institutionId, row.campusId),
+      )
+      .map((row) => ({
+        staffProfileId: row.id,
+        name: nameOf(row.personId),
+        institutionId: row.institutionId,
+        campusId: row.campusId,
+        effectiveFrom: row.effectiveFrom,
+        effectiveTo: row.effectiveTo,
+        status: row.status,
+        staffEmploymentId:
+          mockDb.staffEmployments.find((item) => item.staffProfileId === row.id)?.id ?? null,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return list(ctx, rows, pageSchema(StaffMemberSchema));
+  }),
   get("/staff-employments", STAFF, (ctx) =>
     list(
       ctx,
