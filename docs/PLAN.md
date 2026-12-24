@@ -14,8 +14,8 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: no stage in build.** All seven stages are released: 1 on 2026-11-21, 2 on 2026-11-23, 3 on 2026-11-26,
-4 on 2026-12-06, 5 on 2026-12-17, 6 on 2026-12-21 and 7 on 2026-12-23. The Owner decides what comes next; open items
+**Current: Stage 8 in build** (below, "Next stage"). The first seven stages are released: 1 on 2026-11-21, 2 on 2026-11-23, 3 on 2026-11-26,
+4 on 2026-12-06, 5 on 2026-12-17, 6 on 2026-12-21 and 7 on 2026-12-23. Open items
 are in `docs/review/OWNER-CHECKLIST.md`.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
 updates and support before any school module ships to them.
@@ -33,7 +33,15 @@ AI features are built **inside** the stage of their module (behind the per-tenan
 Offline levels and the self-hosted install are part of each module's acceptance from Stage 3 on.
 
 ## Next stage
-How to add a module or a stage: `docs/STANDARDS.md` §14. Write the new stage's steps here when the Owner opens it.
+How to add a module or a stage: `docs/STANDARDS.md` §14. **Approved by the Owner on 2026-12-24 (D310).** The order follows the shortlist in `docs/ENHANCEMENTS.md`.
+
+| Stage | Name | Modules | Exit: what is true after it |
+|---|---|---|---|
+| 8 | Real records & papers | M01, M02, M09, M12–M23, M47, M54, M74, M86, P15 | A new institution starts empty, imports or enters its people, runs attendance, fees, marks and results, prints its papers and closes the year. Tasks: `docs/tasks/stage-8/BOARD.md` |
+| 9 | Connected campus | M17, M25, M52, M60, M64–M66, M75, M80 | Bus attendance by crew, teacher or student leader, long trips, gate attendance, plug-in connectors and a live bus map work with real learners. Tasks: `docs/tasks/stage-9/BOARD.md` |
+| 10 | Dashboards & cameras | M25–M28, M74, cameras (new, planned as M92) | Each role has a useful home page and trends; people chosen by the admin can view cameras. Tasks: `docs/tasks/stage-10/BOARD.md` |
+
+The Stage 9 and 10 lists are checked again when each stage opens, because Stage 8 may change what they need. Task files are written two ahead.
 
 ## Demo tenants (mock and seed)
 *Little Steps* (EY), *Riverside School* (K12, under the 2-campus *Riverside Education Group*, GRP), *Northbridge

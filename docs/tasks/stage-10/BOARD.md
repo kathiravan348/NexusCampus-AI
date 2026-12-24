@@ -1,0 +1,74 @@
+# Stage 10 — Dashboards & cameras · task board
+
+> Statuses: draft · planned · in-progress · ready-for-review · in-review · changes-requested · done · withdrawn
+> `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
+> Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
+
+**Step:** list and order approved by the Owner on 2026-12-24 (D310). Starts after Stage 9 is released.
+**Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
+**Builder:** Claude, one task at a time (D237) · **Tasks:** 23 (NEX-851–873), checked again when the stage opens
+
+## How this stage works
+- Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
+- A dashboard shows only what the viewer may already see. A figure says when it was last updated and when data is incomplete.
+- Cameras are a new module, planned as M92. Video stays on the school's own recorder and never reaches Nexus Control.
+- Parents, learners and support staff such as drivers and cleaners can never be chosen as camera viewers.
+- No face recognition and no automatic attendance from cameras.
+- The Owner tries the build after **Dashboards**, after **Cameras** and at NEX-872.
+
+## Needed from the Owner
+
+| What | Before |
+|---|---|
+| The three or four figures each role should see first | NEX-853 |
+| OK for the new camera module (M92) and its rights | NEX-865 |
+| A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
+| Which open-source video server is shipped to show camera video in the browser | NEX-869 |
+| A real camera and recorder to test with | NEX-871 |
+
+## Dashboards
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | draft | — | 850 | M28-001 |
+| NEX-852 | Needs-attention list (M27, M28): approvals, overdue work and unfinished registers in one place — **SP** | draft | — | 851 | SHARED-008 |
+| NEX-853 | Home for principals and administrators (M28) | draft | — | 852 | M28-001 |
+| NEX-854 | Home for teachers and class teachers (M27, M28) | draft | — | 852 | M28-001, M27-002 |
+| NEX-855 | Home for accountants (M28) | draft | — | 852 | M28-001 |
+| NEX-856 | Home for transport and gate staff (M28) | draft | — | 852 | M28-001 |
+| NEX-857 | Home for parents and learners (M25, M26) — **SP** | draft | — | 851 | M28-001, M25-003 |
+| NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | draft | — | 850 | M74-001 |
+| NEX-859 | Deeper reports (M74): trends, comparisons, and open a number to see its rows — **SP** | draft | — | 858 | M74-002 |
+
+## A dashboard in each module
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-860 | Core modules: admissions, learners, attendance, fees, marks, exams | draft | — | 851, 859 | M28-001 |
+| NEX-861 | Teaching modules: homework, tests, courses, library, early years | draft | — | 851, 859 | M28-001 |
+| NEX-862 | Staff and office modules: HR, leave, payroll, stock, purchasing, service desk — **SP** | draft | — | 851, 859 | M28-001 |
+| NEX-863 | Campus modules: transport, hostel, canteen, store, events, trips; health and safeguarding are left out | draft | — | 851, 859 | M28-001 |
+| NEX-864 | Saved views and a weekly summary (M28) — **SP** | draft | — | 853 | M28-002 |
+
+## Cameras
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | draft | — | 850 | CAM-001, CAM-003 |
+| NEX-866 | Camera and recorder list: building, gate, classroom, bus; private places refused — **SP** | draft | — | 865 | CAM-001 |
+| NEX-867 | Recorder health: offline, covered, wrong clock, gaps in recording | draft | — | 866 | CAM-002 |
+| NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | draft | — | 866 | CAM-003 |
+| NEX-869 | Live view on the school network: every view is logged and access can end at once — **SP** | draft | — | 868 | CAM-003 |
+| NEX-870 | From a bus or gate incident to the right moment on the recorder — **SP** | draft | — | 869 | CAM-004 |
+
+## Finish
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-871 | Camera privacy and security check, with a real camera and recorder — **SP** | draft | — | 867, 870 | CAM-001, CAM-002, CAM-003 |
+| NEX-872 | Owner review build: walkthrough and feedback | draft | — | 851–871 | — |
+| NEX-873 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 872 | — |
+
+## Not in this stage
+- Clip sharing with approval, anonymous alerts and the coverage test (CAM-005 to CAM-007); campus displays and bells; AI summaries.
+- Exception requests for M12, M17, M18, M20 and M21 (SHARED-002). They have no stage yet.

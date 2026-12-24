@@ -1,0 +1,90 @@
+# Stage 8 — Real records & papers · task board
+
+> Statuses: draft · planned · in-progress · ready-for-review · in-review · changes-requested · done · withdrawn
+> `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
+> Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
+
+**Step:** list and order approved by the Owner on 2026-12-24 (D310). In build.
+**Goal:** a new institution starts empty and completes one academic year, with no demo data and no developer help.
+**Builder:** Claude, one task at a time (D237) · **Tasks:** 35 (NEX-786–820) · **Migrations:** from `0155`, one at a time
+
+## How this stage works
+- The modules and their read screens already exist. Each task adds the missing writes for one module: input contract, mock, API, screen, texts in three languages, tests and guides.
+- Released read shapes stay as they are; new writes are added input shapes (D96). A task that needs more says so and asks the Owner.
+- Existing `manage` rights are used. A new right needs the Owner's OK.
+- The Owner tries the build after **People**, after **Daily work** and at NEX-819, instead of only at the end.
+- The daily-work and marks groups may run in either order once **People** and **Papers** are done.
+
+## Setup
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-786 | Staff sign-in (M02): a staff profile with each staff invite, and for accounts that have none — **SP** | planned | — | — | M02-005 |
+| NEX-787 | First academic year (M01): create a calendar, copy last year, check the first teaching week | planned | — | — | M01-001, M01-002 |
+| NEX-788 | Canteen allergy block (M54): no override for severe, anaphylaxis or unknown — **SP** | draft | — | — | M54-003 |
+| NEX-789 | Programmes, year levels and subjects (M15), with starter templates per institution type | draft | — | 787 | M15-001, M15-003 |
+| NEX-790 | Staff records (M47): create and edit, connected to the staff profile — **SP** | draft | — | 786 | M47-001 |
+| NEX-791 | Subject offerings and teachers (M15) | draft | — | 789, 790 | M15-002 |
+| NEX-792 | Go-live switch and readiness list (M01): no message or invoice reaches families before go-live — **SP** | draft | — | 787 | M01-003 |
+
+## People
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-793 | Learners (M13): create, edit and enrol, with a duplicate check — **SP** | draft | — | 789 | M13-001 |
+| NEX-794 | Families (M14): households, guardians and pickup people — **SP** | draft | — | 793 | M14-001 |
+| NEX-795 | Guardian and learner invites (M02), connected to the person on record — **SP** | draft | — | 794 | M02-003 |
+| NEX-796 | Admissions (M12): walk-in, application, offer and waitlist — **SP** | draft | — | 793 | M12-001, M12-002 |
+| NEX-797 | Admissions (M12): enrol from an offer, cancel a place — **SP** | draft | — | 794, 796 | M12-003, M12-004 |
+
+## Import
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-798 | Import (M09): upload Excel or CSV, match columns, check rows before saving — **SP** | draft | — | 793 | M09-001 |
+| NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | draft | — | 790, 794, 798 | M09-002, M09-007 |
+
+## Papers and exports
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-800 | Shared paper maker: letterhead, three languages, A4 and receipts, private files — **SP** | draft | — | — | SHARED-015 |
+| NEX-801 | **Export** action on lists (M74): Excel, CSV, PDF and print — **SP** | draft | — | 800 | M74-001 |
+
+## Daily work
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-802 | Rooms and bell times (M16) | draft | — | 787 | M16-001 |
+| NEX-803 | Timetable (M16): build, check clashes and publish | draft | — | 791, 802 | M16-003 |
+| NEX-804 | Attendance (M17): create, submit and lock sessions — **SP** | draft | — | 793, 803 | M17-001 |
+| NEX-805 | Attendance card, monthly register and shortage list (M17), Excel and PDF — **SP** | draft | — | 800, 804 | M17-003 |
+| NEX-806 | Fee setup (M18): fee heads, plans, instalments and concessions | draft | — | 789 | M18-001 |
+| NEX-807 | Fee work (M18): invoices, refunds and printed receipts — **SP** | draft | — | 793, 800, 806 | M18-001 |
+| NEX-808 | Financial year (M19): open, close, opening balances — **SP** | draft | — | 807 | M19-001 |
+| NEX-809 | Import (M09): opening balances, totals compared with the old system — **SP** | draft | — | 799, 808 | M09-005 |
+
+## Marks and results
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-810 | Assessments and grading schemes (M20) | draft | — | 791, 793 | M20-001 |
+| NEX-811 | Marksheets and class result sheets (M20), Excel and PDF — **SP** | draft | — | 800, 810 | M20-001 |
+| NEX-812 | Exams (M21): exams, papers, hall tickets and seating lists | draft | — | 800, 802, 810 | M21-001 |
+| NEX-813 | Report cards and transcripts (M22): make, approve, publish, replace — **SP** | draft | — | 811 | M22-001 |
+| NEX-814 | Certificates and ID cards (M23) — **SP** | draft | — | 793, 800 | M23-001 |
+
+## Year end and finish
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-815 | Year-end run on screen (M86): dry run, change, confirm, roll back | draft | — | 793 | M86-001 |
+| NEX-816 | Whole-year rehearsal (M86): placement, fees, staffing, promotion lists — **SP** | draft | — | 808, 813, 815 | M86-002 |
+| NEX-817 | Launch checklist (P15): counts and sign-off dates only reach Nexus Control — **SP** | draft | — | 792, 799 | P15-001 |
+| NEX-818 | First-year test: an empty installation runs one full year, for each institution type | draft | — | 786–817 | First acceptance test |
+| NEX-819 | Owner review build: walkthrough and feedback | draft | — | 818 | — |
+| NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 819 | — |
+
+## Not in this stage
+- Bus, gate, journeys, live map and connectors (Stage 9); dashboards and cameras (Stage 10).
+- Exception requests beyond the approvals each module already has; online payments; live AI; leave requests and notices from the P1 list.
