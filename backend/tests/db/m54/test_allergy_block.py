@@ -1,4 +1,4 @@
-"""Severe allergies block a till sale for everyone; mild and moderate ones need a confirmation (NEX-788, D315)."""
+"""Severe allergies block a till sale for everyone; mild and moderate ones need a confirmation (NEX-788, D316)."""
 
 import asyncio
 from collections.abc import Iterator

@@ -158,7 +158,7 @@ export function useRefundPosSale() {
 
 /**
  * A till sale. A learner's allergies are checked by the server only, so a sale to a learner of an item that lists
- * allergens, or that this device does not know, is never kept for later (D315).
+ * allergens, or that this device does not know, is never kept for later (D316).
  */
 export function useRecordPosSale() {
   const { scope } = useServices();

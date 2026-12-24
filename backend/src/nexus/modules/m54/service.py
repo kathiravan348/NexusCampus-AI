@@ -71,7 +71,7 @@ async def items(auth: Authorized, ids: list[str], *, active: bool = False) -> li
     return rows
 
 
-#: Only these may be sold after a person confirmed it. Every other severity blocks the sale (D315).
+#: Only these may be sold after a person confirmed it. Every other severity blocks the sale (D316).
 CONFIRMABLE = frozenset(["mild", "moderate"])
 
 
