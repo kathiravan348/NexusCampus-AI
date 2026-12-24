@@ -7,13 +7,14 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { m13WriteHandlers } from "./m13Writes";
 import { found, get, list, ok, type RouteContext } from "./route";
 
 const M = { module: "M13" } as const;
 const READ = "m13.learner.read";
 const READ_RESTRICTED = "m13.learner.read_restricted";
 
-function learnerAccess(viewer: Viewer) {
+export function learnerAccess(viewer: Viewer) {
   const learners = ofTenant(mockDb.learners, viewer.tenantId);
   const family = familyOf(viewer);
   if (viewer.permissions.has(READ)) return { learners, family };
@@ -23,7 +24,11 @@ function learnerAccess(viewer: Viewer) {
   return { learners: visible, family };
 }
 
-function maskLearner(learner: Learner, viewer: Viewer, family: ReadonlySet<string>): Learner {
+export function maskLearner(
+  learner: Learner,
+  viewer: Viewer,
+  family: ReadonlySet<string>,
+): Learner {
   if (viewer.permissions.has(READ_RESTRICTED) || family.has(learner.personId)) return learner;
 
   const sensitive = new Set(
@@ -45,6 +50,7 @@ function findLearner(ctx: RouteContext, learners: readonly Learner[]): Learner {
 }
 
 export const m13Handlers = [
+  ...m13WriteHandlers,
   get("/learners", M, (ctx) => {
     const { learners, family } = learnerAccess(ctx.viewer);
     return list(

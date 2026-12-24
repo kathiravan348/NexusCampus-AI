@@ -4371,6 +4371,142 @@
     "message": "Roll number {roll}",
     "description": "Roll number line on an enrolment. {roll} is the learner's roll number."
   },
+  "m13.write.add": {
+    "message": "Add learner",
+    "description": "Button and dialog title: create a learner."
+  },
+  "m13.write.edit": {
+    "message": "Edit learner",
+    "description": "Dialog title: change a learner's details."
+  },
+  "m13.write.name": {
+    "message": "Full legal name",
+    "description": "Label: the learner's name as on official papers."
+  },
+  "m13.write.preferred": {
+    "message": "Preferred name",
+    "description": "Label: the name the learner is called by."
+  },
+  "m13.write.campus": {
+    "message": "Campus",
+    "description": "Label: the campus of the learner."
+  },
+  "m13.write.noCampus": {
+    "message": "No single campus",
+    "description": "Option: the learner belongs to the whole institution."
+  },
+  "m13.write.phoneHint": {
+    "message": "With the country code, for example +91 98765 43210.",
+    "description": "Hint below the phone field."
+  },
+  "m13.write.hidden": {
+    "message": "Date of birth, email and phone are restricted for you. They stay as they are.",
+    "description": "Shown when the user may not see the private details of a child."
+  },
+  "m13.write.matches": {
+    "message": "This learner may already be on record. Open the record to check.",
+    "description": "Shown above learners with the same name and date of birth."
+  },
+  "m13.write.another": {
+    "message": "This is another person",
+    "description": "Checkbox: the learner is not one of the people shown."
+  },
+  "m13.write.nameInvalid": {
+    "message": "Enter a name of up to 200 characters.",
+    "description": "Error on a name field."
+  },
+  "m13.write.bornInvalid": {
+    "message": "Enter a date of birth that is not in the future.",
+    "description": "Error on the date of birth field."
+  },
+  "m13.write.emailInvalid": {
+    "message": "Enter a valid email address.",
+    "description": "Error on the email field."
+  },
+  "m13.write.phoneInvalid": {
+    "message": "Enter the phone number with + and the country code.",
+    "description": "Error on the phone field."
+  },
+  "m13.write.numberInvalid": {
+    "message": "Enter a number of up to 40 characters.",
+    "description": "Error on the learner number field."
+  },
+  "m13.write.numberTaken": {
+    "message": "Another learner has this number.",
+    "description": "Error when the learner number is in use."
+  },
+  "m13.write.admissionInvalid": {
+    "message": "Enter a day after the date of birth and not after the first day in a class.",
+    "description": "Error on the admission date field."
+  },
+  "m13.write.campusInvalid": {
+    "message": "You cannot add or change learners at this campus.",
+    "description": "Error on the campus field."
+  },
+  "m13.write.failed": {
+    "message": "Not saved. Try again.",
+    "description": "Error in the learner dialogs."
+  },
+  "m13.write.saved": {
+    "message": "Learner saved",
+    "description": "Notice after a learner was changed."
+  },
+  "m13.write.added": {
+    "message": "Learner added",
+    "description": "Notice after a learner was created."
+  },
+  "m13.enrol.open": {
+    "message": "Enrol in a class",
+    "description": "Button: put the learner in a class group."
+  },
+  "m13.enrol.title": {
+    "message": "Enrol {name} in a class",
+    "description": "Dialog title. {name} is the learner."
+  },
+  "m13.enrol.submit": {
+    "message": "Enrol",
+    "description": "Submit button of the enrolment dialog."
+  },
+  "m13.enrol.group": {
+    "message": "Class group",
+    "description": "Label: the class group the learner joins."
+  },
+  "m13.enrol.none": {
+    "message": "No class yet",
+    "description": "Option: the learner is added without a class group."
+  },
+  "m13.enrol.from": {
+    "message": "First day in the class",
+    "description": "Label: the day from which the learner is in the class group."
+  },
+  "m13.enrol.roll": {
+    "message": "Roll number",
+    "description": "Label: the learner's number in the class group."
+  },
+  "m13.enrol.full": {
+    "message": "This class group is full.",
+    "description": "Error on the class group field."
+  },
+  "m13.enrol.twice": {
+    "message": "The learner is already in a class of this program and year.",
+    "description": "Error on the class group field."
+  },
+  "m13.enrol.groupInvalid": {
+    "message": "You cannot enrol learners in this class group.",
+    "description": "Error on the class group field."
+  },
+  "m13.enrol.rollTaken": {
+    "message": "Another learner in this class group has this roll number.",
+    "description": "Error on the roll number field."
+  },
+  "m13.enrol.dayInvalid": {
+    "message": "Choose a day in the academic year, not before the admission date.",
+    "description": "Error on the first day field."
+  },
+  "m13.enrol.done": {
+    "message": "Learner enrolled",
+    "description": "Notice after a learner was enrolled."
+  },
   "m13.profile.effectiveFrom": {
     "message": "From {date}",
     "description": "Open-ended enrolment start date. {date} is a formatted calendar date."

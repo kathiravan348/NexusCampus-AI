@@ -83,3 +83,67 @@ class LearnerDocumentOut(Record):
         if name.strip() in {"", ".", ".."} or any(c in "/:\\" or ord(c) < 32 for c in name):
             raise ValueError("Expected a plain file name")
         return name
+
+
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Number = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+Roll = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20)]
+Email = Annotated[str, StringConstraints(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+Phone = Annotated[str, StringConstraints(pattern=r"^\+[1-9][0-9]{6,14}$")]
+
+
+class DuplicateCheckIn(Contract):
+    legal_name: Name
+    date_of_birth: date
+
+
+class LearnerMatchOut(Contract):
+    """A learner who may be the same person."""
+
+    learner_id: Id
+    name: str
+    learner_number: str
+    status: Literal["enrolled", "on_leave", "withdrawn", "transferred_out", "graduated", "alumni"]
+
+
+class LearnerMatchesOut(Contract):
+    matches: list[LearnerMatchOut]
+
+
+class EnrolmentIn(Contract):
+    class_group_id: Id
+    roll_number: Roll | None
+    effective_from: date
+
+
+class LearnerIn(Contract):
+    institution_id: Id
+    campus_id: Id | None
+    legal_name: Name
+    preferred_name: Name | None
+    date_of_birth: date
+    email: Email | None
+    phone: Phone | None
+    learner_number: Number
+    admission_date: date
+    enrolment: EnrolmentIn | None
+    #: Staff looked at the possible duplicates and this is somebody else.
+    is_another_person: bool
+
+
+class LearnerUpdateIn(Contract):
+    """A date of birth, email or phone that is left out stays: staff may not be allowed to see it (G-6)."""
+
+    campus_id: Id | None
+    legal_name: Name
+    preferred_name: Name | None
+    learner_number: Number
+    admission_date: date
+    date_of_birth: date | None = None
+    email: Email | None = None
+    phone: Phone | None = None
+
+
+class LearnerCreatedOut(Contract):
+    learner: LearnerOut
+    enrolment: EnrolmentOut | None

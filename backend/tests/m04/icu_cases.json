@@ -660,6 +660,10 @@
     "valid": true
   },
   {
+    "text": "200 अक्षरों तक का नाम दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "200 अक्षरों तक का शीर्षक दर्ज करें।",
     "valid": true
   },
@@ -673,6 +677,10 @@
   },
   {
     "text": "200 எழுத்துகள் வரையிலான தலைப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "200 எழுத்துகள் வரையிலான பெயரை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -717,6 +725,14 @@
   },
   {
     "text": "4 முதல் 90 வரையிலான இருக்கை எண்ணிக்கையை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "40 अक्षरों तक की संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "40 எழுத்துகள் வரையிலான எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -3129,6 +3145,14 @@
   },
   {
     "text": "Anonymous — no names are stored",
+    "valid": true
+  },
+  {
+    "text": "Another learner has this number.",
+    "valid": true
+  },
+  {
+    "text": "Another learner in this class group has this roll number.",
     "valid": true
   },
   {
@@ -5592,6 +5616,10 @@
     "valid": true
   },
   {
+    "text": "Choose a day in the academic year, not before the admission date.",
+    "valid": true
+  },
+  {
     "text": "Choose a due date from today up to 120 days ahead.",
     "valid": true
   },
@@ -7756,6 +7784,10 @@
     "valid": true
   },
   {
+    "text": "Date of birth, email and phone are restricted for you. They stay as they are.",
+    "valid": true
+  },
+  {
     "text": "Date taught",
     "valid": true
   },
@@ -8940,6 +8972,10 @@
     "valid": true
   },
   {
+    "text": "Edit learner",
+    "valid": true
+  },
+  {
     "text": "Edit lesson",
     "valid": true
   },
@@ -9452,6 +9488,18 @@
     "valid": true
   },
   {
+    "text": "Enrol",
+    "valid": true
+  },
+  {
+    "text": "Enrol in a class",
+    "valid": true
+  },
+  {
+    "text": "Enrol {name} in a class",
+    "valid": true
+  },
+  {
     "text": "Enrolled",
     "valid": true
   },
@@ -9520,6 +9568,14 @@
     "valid": true
   },
   {
+    "text": "Enter a date of birth that is not in the future.",
+    "valid": true
+  },
+  {
+    "text": "Enter a day after the date of birth and not after the first day in a class.",
+    "valid": true
+  },
+  {
     "text": "Enter a department up to 100 characters.",
     "valid": true
   },
@@ -9569,6 +9625,10 @@
   },
   {
     "text": "Enter a name and HH:MM time for every stop",
+    "valid": true
+  },
+  {
+    "text": "Enter a name of up to 200 characters.",
     "valid": true
   },
   {
@@ -9625,6 +9685,10 @@
   },
   {
     "text": "Enter a number of 0 or more",
+    "valid": true
+  },
+  {
+    "text": "Enter a number of up to 40 characters.",
     "valid": true
   },
   {
@@ -10261,6 +10325,10 @@
   },
   {
     "text": "Enter the person's name.",
+    "valid": true
+  },
+  {
+    "text": "Enter the phone number with + and the country code.",
     "valid": true
   },
   {
@@ -11156,6 +11224,10 @@
     "valid": true
   },
   {
+    "text": "First day in the class",
+    "valid": true
+  },
+  {
     "text": "First half",
     "valid": true
   },
@@ -11513,6 +11585,10 @@
   },
   {
     "text": "Full day",
+    "valid": true
+  },
+  {
+    "text": "Full legal name",
     "valid": true
   },
   {
@@ -13664,6 +13740,14 @@
     "valid": true
   },
   {
+    "text": "Learner added",
+    "valid": true
+  },
+  {
+    "text": "Learner enrolled",
+    "valid": true
+  },
+  {
     "text": "Learner has no bed in this block",
     "valid": true
   },
@@ -13693,6 +13777,10 @@
   },
   {
     "text": "Learner records you can view will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Learner saved",
     "valid": true
   },
   {
@@ -16312,6 +16400,10 @@
     "valid": true
   },
   {
+    "text": "No class yet",
+    "valid": true
+  },
+  {
     "text": "No clock events yet",
     "valid": true
   },
@@ -17272,6 +17364,10 @@
     "valid": true
   },
   {
+    "text": "No single campus",
+    "valid": true
+  },
+  {
     "text": "No single sign-on provider is set up yet.",
     "valid": true
   },
@@ -17721,6 +17817,10 @@
   },
   {
     "text": "Not saved, retry",
+    "valid": true
+  },
+  {
+    "text": "Not saved. Try again.",
     "valid": true
   },
   {
@@ -19973,6 +20073,10 @@
   },
   {
     "text": "Preferences saved.",
+    "valid": true
+  },
+  {
+    "text": "Preferred name",
     "valid": true
   },
   {
@@ -22613,6 +22717,10 @@
   },
   {
     "text": "Roll calls",
+    "valid": true
+  },
+  {
+    "text": "Roll number",
     "valid": true
   },
   {
@@ -26220,6 +26328,10 @@
     "valid": true
   },
   {
+    "text": "The learner is already in a class of this program and year.",
+    "valid": true
+  },
+  {
     "text": "The learner is booked.",
     "valid": true
   },
@@ -26576,6 +26688,10 @@
     "valid": true
   },
   {
+    "text": "This class group is full.",
+    "valid": true
+  },
+  {
     "text": "This clock event could not be recorded. Refresh and check your events.",
     "valid": true
   },
@@ -26756,6 +26872,10 @@
     "valid": true
   },
   {
+    "text": "This is another person",
+    "valid": true
+  },
+  {
     "text": "This is exactly what Nexus support receives if you approve it. Personal data has been removed. Nothing leaves your install until you approve, and neither choice can be undone.",
     "valid": true
   },
@@ -26793,6 +26913,10 @@
   },
   {
     "text": "This learner is already an alumnus",
+    "valid": true
+  },
+  {
+    "text": "This learner may already be on record. Open the record to check.",
     "valid": true
   },
   {
@@ -29392,6 +29516,10 @@
     "valid": true
   },
   {
+    "text": "With the country code, for example +91 98765 43210.",
+    "valid": true
+  },
+  {
     "text": "Withdraw",
     "valid": true
   },
@@ -29784,6 +29912,10 @@
     "valid": true
   },
   {
+    "text": "You cannot add or change learners at this campus.",
+    "valid": true
+  },
+  {
     "text": "You cannot add staff at this place. Choose a campus you manage.",
     "valid": true
   },
@@ -29797,6 +29929,10 @@
   },
   {
     "text": "You cannot do this.",
+    "valid": true
+  },
+  {
+    "text": "You cannot enrol learners in this class group.",
     "valid": true
   },
   {
@@ -32776,6 +32912,10 @@
     "valid": true
   },
   {
+    "text": "{name} को कक्षा में नामांकित करें",
+    "valid": true
+  },
+  {
     "text": "{name} को डिस्कनेक्ट करें?",
     "valid": true
   },
@@ -32941,6 +33081,10 @@
   },
   {
     "text": "{name} ஐ யார் பயன்படுத்த வேண்டும்?",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐ வகுப்பில் சேர்",
     "valid": true
   },
   {
@@ -35412,6 +35556,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई कक्षा नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई कर्मचारी अभिलेख नहीं",
     "valid": true
   },
@@ -36608,7 +36756,15 @@
     "valid": true
   },
   {
+    "text": "आप इस कक्षा समूह में शिक्षार्थियों को नामांकित नहीं कर सकते।",
+    "valid": true
+  },
+  {
     "text": "आप इस जगह कर्मचारी नहीं जोड़ सकते। अपने प्रबंधन वाला कैंपस चुनें।",
+    "valid": true
+  },
+  {
+    "text": "आप इस परिसर में शिक्षार्थी जोड़ या बदल नहीं सकते।",
     "valid": true
   },
   {
@@ -37785,6 +37941,10 @@
   },
   {
     "text": "इस कक्षा समूह में पहले से सभी विषय हैं।",
+    "valid": true
+  },
+  {
+    "text": "इस कक्षा समूह में यह रोल नंबर किसी दूसरे शिक्षार्थी का है।",
     "valid": true
   },
   {
@@ -39704,6 +39864,10 @@
     "valid": true
   },
   {
+    "text": "ऐसी जन्म तिथि दर्ज करें जो भविष्य की न हो।",
+    "valid": true
+  },
+  {
     "text": "ऐसी फ़ाइल चुनें जो खाली न हो।",
     "valid": true
   },
@@ -40121,6 +40285,14 @@
   },
   {
     "text": "कक्षा परिवर्तन प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षा में नामांकित करें",
+    "valid": true
+  },
+  {
+    "text": "कक्षा में पहला दिन",
     "valid": true
   },
   {
@@ -41829,6 +42001,10 @@
   },
   {
     "text": "कोई एआई सुझाव नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई एक परिसर नहीं",
     "valid": true
   },
   {
@@ -44172,6 +44348,14 @@
     "valid": true
   },
   {
+    "text": "जन्म तिथि के बाद का और कक्षा के पहले दिन तक का दिन दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "जन्म तिथि, ईमेल और फ़ोन आपके लिए प्रतिबंधित हैं। वे जैसे हैं वैसे ही रहेंगे।",
+    "valid": true
+  },
+  {
     "text": "जन्म प्रमाणपत्र",
     "valid": true
   },
@@ -46088,6 +46272,10 @@
     "valid": true
   },
   {
+    "text": "देश कोड सहित, उदाहरण के लिए +91 98765 43210।",
+    "valid": true
+  },
+  {
     "text": "देश: {countries}",
     "valid": true
   },
@@ -46545,6 +46733,10 @@
   },
   {
     "text": "नामांकित",
+    "valid": true
+  },
+  {
+    "text": "नामांकित करें",
     "valid": true
   },
   {
@@ -47788,6 +47980,10 @@
     "valid": true
   },
   {
+    "text": "पसंदीदा नाम",
+    "valid": true
+  },
+  {
     "text": "पहचान जाँच",
     "valid": true
   },
@@ -48593,6 +48789,10 @@
   },
   {
     "text": "पूरा करने के लिए देखें",
+    "valid": true
+  },
+  {
+    "text": "पूरा कानूनी नाम",
     "valid": true
   },
   {
@@ -50553,6 +50753,10 @@
   },
   {
     "text": "फ़ोन नंबर",
+    "valid": true
+  },
+  {
+    "text": "फ़ोन नंबर + और देश कोड के साथ दर्ज करें।",
     "valid": true
   },
   {
@@ -53256,6 +53460,10 @@
     "valid": true
   },
   {
+    "text": "यह कक्षा समूह भरा हुआ है।",
+    "valid": true
+  },
+  {
     "text": "यह कभी नहीं जुड़ा। इसका कोड काम नहीं करेगा और इसके अनुरोध भी हट जाएँगे।",
     "valid": true
   },
@@ -53325,6 +53533,10 @@
   },
   {
     "text": "यह केवल वही कर सकेगा जो आप यहाँ चुनते हैं। ज़रूरी अनुमति के बिना इसका कोई भाग काम न करे, ऐसा हो सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह कोई दूसरा व्यक्ति है",
     "valid": true
   },
   {
@@ -53800,11 +54012,19 @@
     "valid": true
   },
   {
+    "text": "यह शिक्षार्थी पहले से दर्ज हो सकता है। जाँचने के लिए रिकॉर्ड खोलें।",
+    "valid": true
+  },
+  {
     "text": "यह शिक्षार्थी रिकॉर्ड मौजूद नहीं है या आपकी पहुँच से बाहर है।",
     "valid": true
   },
   {
     "text": "यह संकेत खारिज करने का कारण टिप्पणी में लिखें।",
+    "valid": true
+  },
+  {
+    "text": "यह संख्या किसी दूसरे शिक्षार्थी की है।",
     "valid": true
   },
   {
@@ -54789,6 +55009,10 @@
   },
   {
     "text": "रोजगार स्थिति बदलें",
+    "valid": true
+  },
+  {
+    "text": "रोल नंबर",
     "valid": true
   },
   {
@@ -56744,6 +56968,10 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी जोड़ा गया",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी जोड़ें",
     "valid": true
   },
@@ -56756,7 +56984,15 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी नामांकित हुआ",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी ने रद्द करने को कहा",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी पहले से इस कार्यक्रम और वर्ष की कक्षा में है।",
     "valid": true
   },
   {
@@ -56773,6 +57009,14 @@
   },
   {
     "text": "शिक्षार्थी संख्या",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी सहेजा गया",
     "valid": true
   },
   {
@@ -57005,6 +57249,10 @@
   },
   {
     "text": "शैक्षणिक वर्ष",
+    "valid": true
+  },
+  {
+    "text": "शैक्षणिक वर्ष का ऐसा दिन चुनें जो प्रवेश तिथि से पहले न हो।",
     "valid": true
   },
   {
@@ -59133,6 +59381,10 @@
   },
   {
     "text": "सहेजा नहीं गया, फिर कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "सहेजा नहीं गया। फिर प्रयास करें।",
     "valid": true
   },
   {
@@ -64652,6 +64904,10 @@
     "valid": true
   },
   {
+    "text": "இந்த எண் வேறொரு மாணவருக்கு உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்த எண்கள் இந்த வரைபடத்துக்குப் பொருந்தாததால் அட்டவணையாகக் காட்டப்படுகின்றன.",
     "valid": true
   },
@@ -64912,6 +65168,10 @@
     "valid": true
   },
   {
+    "text": "இந்த மாணவர் ஏற்கனவே பதிவில் இருக்கலாம். சரிபார்க்கப் பதிவைத் திறக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த மாத AI வரவுகள்",
     "valid": true
   },
@@ -65024,6 +65284,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்புக் குழு நிரம்பியுள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்புக் குழுவில் இன்னும் பாடங்கள் இல்லை.",
     "valid": true
   },
@@ -65033,6 +65297,14 @@
   },
   {
     "text": "இந்த வகுப்புக் குழுவில் ஏற்கனவே மாணவர்கள் உள்ளதால், அதன் ஆண்டு நிலை மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புக் குழுவில் மாணவர்களைச் சேர்க்க உங்களால் முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புக் குழுவில் வேறொரு மாணவருக்கு இந்த வரிசை எண் உள்ளது.",
     "valid": true
   },
   {
@@ -65113,6 +65385,10 @@
   },
   {
     "text": "இந்த வளாக நிகழ்வின் விவரங்களைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வளாகத்தில் மாணவர்களைச் சேர்க்கவோ மாற்றவோ உங்களால் முடியாது.",
     "valid": true
   },
   {
@@ -66460,6 +66736,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் வகுப்பு இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வங்கிப் பணம் செலுத்தும் கோப்புகள் இல்லை",
     "valid": true
   },
@@ -67037,6 +67317,10 @@
   },
   {
     "text": "இவருக்கு ஏற்கனவே பணியாளர் பதிவு உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இவர் வேறொருவர்",
     "valid": true
   },
   {
@@ -68585,6 +68869,10 @@
   },
   {
     "text": "எதிர்காலத்தில் இல்லாத சரியான தேதி மற்றும் நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "எதிர்காலத்தில் இல்லாத பிறந்த தேதியை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -70985,6 +71273,10 @@
   },
   {
     "text": "கல்வித் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "கல்வியாண்டில், சேர்க்கை தேதிக்கு முந்தாத ஒரு நாளைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -74468,6 +74760,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கப்படவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கப்படுகிறது…",
     "valid": true
   },
@@ -74541,6 +74837,10 @@
   },
   {
     "text": "சேரும் தேதி",
+    "valid": true
+  },
+  {
+    "text": "சேர்",
     "valid": true
   },
   {
@@ -77152,6 +77452,10 @@
     "valid": true
   },
   {
+    "text": "தொலைபேசி எண்ணை + மற்றும் நாட்டுக் குறியீட்டுடன் உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "தொலைபேசி எண்ணையோ மின்னஞ்சல் முகவரியையோ உள்ளிடவும்.",
     "valid": true
   },
@@ -77557,6 +77861,10 @@
   },
   {
     "text": "நாட்டுக் குறியீட்டுடன் தொலைபேசி (+91…)",
+    "valid": true
+  },
+  {
+    "text": "நாட்டுக் குறியீட்டுடன், எடுத்துக்காட்டாக +91 98765 43210.",
     "valid": true
   },
   {
@@ -81940,6 +82248,14 @@
     "valid": true
   },
   {
+    "text": "பிறந்த தேதி, மின்னஞ்சல், தொலைபேசி ஆகியவை உங்களுக்குக் கட்டுப்படுத்தப்பட்டுள்ளன. அவை அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "பிறந்த தேதிக்குப் பிந்தைய, வகுப்பின் முதல் நாளுக்குப் பிந்தாத நாளை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "பிறப்புச் சான்றிதழ்",
     "valid": true
   },
@@ -83544,6 +83860,14 @@
     "valid": true
   },
   {
+    "text": "மாணவர் ஏற்கனவே இந்தத் திட்டம் மற்றும் ஆண்டின் வகுப்பில் உள்ளார்.",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் சேர்க்கப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் சேர்க்கை",
     "valid": true
   },
@@ -83564,7 +83888,19 @@
     "valid": true
   },
   {
+    "text": "மாணவர் வகுப்பில் சேர்க்கப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் வரம்பு",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் விவரங்களைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் விவரம் சேமிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -85012,6 +85348,10 @@
     "valid": true
   },
   {
+    "text": "முழுச் சட்டப்பூர்வ பெயர்",
+    "valid": true
+  },
+  {
     "text": "முழுத் தேர்ச்சி",
     "valid": true
   },
@@ -85540,7 +85880,15 @@
     "valid": true
   },
   {
+    "text": "வகுப்பில் சேர்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பில் பாடங்களைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பில் முதல் நாள்",
     "valid": true
   },
   {
@@ -87829,6 +88177,10 @@
   },
   {
     "text": "விருப்பப் பாடம்",
+    "valid": true
+  },
+  {
+    "text": "விருப்பப் பெயர்",
     "valid": true
   },
   {
