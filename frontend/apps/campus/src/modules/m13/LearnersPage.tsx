@@ -1,12 +1,14 @@
 import type { Person } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useLearners, usePeople } from "@nexus/services";
+import { ApiRequestError, useLearners, useMe, usePeople } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Skeleton } from "@nexus/ui-core";
-import { GraduationCap, Search, SearchX } from "lucide-react";
+import { GraduationCap, Plus, Search, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
+import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
+import { LearnerDialog } from "./LearnerDialog";
 import { LEARNER_STATUS, LearnerProfile } from "./LearnerProfile";
 
 function isForbidden(error: unknown): boolean {
@@ -27,6 +29,10 @@ export function LearnersPage() {
   const [search, setSearch] = useState("");
   const learners = useLearners();
   const people = usePeople();
+  const me = useMe();
+  const online = useOnline();
+  const canManage = me.data?.permissions.includes("m13.learner.manage") ?? false;
+  const [adding, setAdding] = useState(false);
 
   const rawSelected = searchParams.get("learner")?.trim() ?? "";
   const selectedLearnerId = rawSelected.length > 0 ? rawSelected : null;
@@ -83,12 +89,20 @@ export function LearnersPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="font-sans text-page-title font-semibold text-text-primary">
-          {t("m13.nav.title")}
-        </h1>
-        <p className="text-body text-text-secondary">{t("m13.learners.intro")}</p>
-        <LastSynced updatedAt={learners.dataUpdatedAt} />
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-sans text-page-title font-semibold text-text-primary">
+            {t("m13.nav.title")}
+          </h1>
+          <p className="text-body text-text-secondary">{t("m13.learners.intro")}</p>
+          <LastSynced updatedAt={learners.dataUpdatedAt} />
+        </div>
+        {canManage && (
+          <Button disabled={!online} onClick={() => setAdding(true)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m13.write.add")}
+          </Button>
+        )}
       </header>
 
       {loading ? (
@@ -160,6 +174,13 @@ export function LearnersPage() {
             </ul>
           )}
         </div>
+      )}
+      {adding && (
+        <LearnerDialog
+          online={online}
+          onClose={() => setAdding(false)}
+          onSaved={(id) => setSearchParams({ learner: id })}
+        />
       )}
     </div>
   );

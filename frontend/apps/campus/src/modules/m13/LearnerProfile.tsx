@@ -21,17 +21,21 @@ import {
   useLearner,
   useLearnerDocuments,
   useLearnerEnrolments,
+  useMe,
   usePeople,
   usePrograms,
   useYearLevels,
 } from "@nexus/services";
 import { Badge, Button, Card, cn, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { ArrowLeft, FileText, SearchX } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LastSynced } from "../../app/LastSynced";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { GuardianList } from "../m14/GuardianList";
+import { EnrolDialog } from "./EnrolDialog";
+import { LearnerDialog } from "./LearnerDialog";
 
 type Spec = readonly [MessageKey, NonNullable<BadgeProps["tone"]>];
 type FieldRow = readonly [label: string, value: string, mono?: boolean, ltr?: boolean];
@@ -93,6 +97,9 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
   const enrolments = useLearnerEnrolments(learnerId);
   const documents = useLearnerDocuments(learnerId);
   const people = usePeople();
+  const me = useMe();
+  const online = useOnline();
+  const [open, setOpen] = useState<"edit" | "enrol" | null>(null);
   const customFields = useCustomFields("learner");
   const programs = usePrograms();
   const yearLevels = useYearLevels();
@@ -145,6 +152,8 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
   const fullName = person?.preferredName
     ? `${person.preferredName} (${person.legalName})`
     : (person?.legalName ?? record.learnerNumber);
+  const permissions = me.data?.permissions ?? [];
+  const canManage = permissions.includes("m13.learner.manage");
   const [statusKey, statusTone] = LEARNER_STATUS[record.status];
   const fmtDate = (iso: string) => formatDate(iso, { locale: safe });
   const details: FieldRow[] = [
@@ -220,6 +229,23 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
           <Badge tone={statusTone}>{t(statusKey)}</Badge>
         </div>
         <LastSynced updatedAt={learner.dataUpdatedAt} />
+        {canManage && (
+          <div className={FLEX}>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={!online || !person}
+              onClick={() => setOpen("edit")}
+            >
+              {t("common.edit")}
+            </Button>
+            {record.leftOn === null && (
+              <Button size="sm" disabled={!online} onClick={() => setOpen("enrol")}>
+                {t("m13.enrol.open")}
+              </Button>
+            )}
+          </div>
+        )}
       </header>
       <Card title={t("m13.profile.detailsHeading")}>{dlGrid(details)}</Card>
       {record.healthFlags.length > 0 && (
@@ -292,6 +318,23 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
           showPickups={false}
         />
       </Card>
+      {open === "edit" && person && (
+        <LearnerDialog
+          learner={record}
+          person={person}
+          hidesContact={person.isMinor && !permissions.includes("m02.person.read_restricted")}
+          online={online}
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {open === "enrol" && (
+        <EnrolDialog
+          learner={record}
+          name={fullName}
+          online={online}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
   );
 }

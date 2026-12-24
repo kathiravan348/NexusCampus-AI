@@ -308,20 +308,23 @@ def test_storage_rls_and_export(records: Engine, m13_vault: Vault) -> None:
             flags = conn.execute(
                 text(
                     "SELECT relrowsecurity, relforcerowsecurity, has_table_privilege('nexus_app', oid, 'SELECT'), "
-                    "has_table_privilege('nexus_app', oid, 'INSERT,UPDATE,DELETE,TRUNCATE') FROM pg_class "
+                    "has_table_privilege('nexus_app', oid, 'INSERT'), "
+                    "has_table_privilege('nexus_app', oid, 'UPDATE,DELETE,TRUNCATE') FROM pg_class "
                     "WHERE oid = to_regclass(:t)"
                 ),
                 {"t": table},
             ).one()
-            # D84 (NEX-193): rollover may insert, delete and close enrolments; learners stay table-level read-only.
-            assert tuple(flags) == (True, True, True, table == "enrolments")
+            # D84 (NEX-193): rollover may insert, delete and close enrolments. NEX-793: staff add learners, but
+            # nobody deletes one, and only the columns below can change.
+            writes = {"learners": (True, False), "enrolments": (True, True), "learner_documents": (False, False)}
+            assert tuple(flags) == (True, True, True, *writes[table])
         updatable = conn.scalars(
             text(
                 "SELECT column_name FROM information_schema.column_privileges WHERE grantee = 'nexus_app' "
                 "AND privilege_type = 'UPDATE' AND table_name = 'learners' ORDER BY column_name"
             )
         ).all()
-        assert updatable == ["left_on", "status", "updated_at"]
+        assert updatable == ["admission_date", "campus_id", "learner_number", "left_on", "status", "updated_at"]
         row = dict(conn.execute(text("SELECT * FROM learners WHERE id = 'm13-a'")).mappings().one())
     assert row["custom_fields"] == PUBLIC
     for col in ("health_flags", "sensitive_custom_fields"):

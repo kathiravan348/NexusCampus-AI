@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { IdSchema, IsoDateSchema, RetentionStateSchema, UtcDateTimeSchema } from "./common";
+import {
+  EmailSchema,
+  IdSchema,
+  IsoDateSchema,
+  NameSchema,
+  PhoneE164Schema,
+  RetentionStateSchema,
+  UtcDateTimeSchema,
+} from "./common";
 import { CustomFieldValuesSchema } from "./forms";
 
 const validTimestampOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
@@ -160,3 +168,65 @@ export const LearnerDocumentSchema = z
     path: ["verifiedByStaffProfileId"],
   });
 export type LearnerDocument = z.infer<typeof LearnerDocumentSchema>;
+
+/** Looks for a learner who may be the same person (NEX-793). */
+export const DuplicateCheckInputSchema = z.strictObject({
+  legalName: NameSchema,
+  dateOfBirth: IsoDateSchema,
+});
+export type DuplicateCheckInput = z.infer<typeof DuplicateCheckInputSchema>;
+
+export const LearnerMatchesSchema = z.strictObject({
+  matches: z.array(
+    z.strictObject({
+      learnerId: IdSchema,
+      name: NameSchema,
+      learnerNumber: z.string().min(1),
+      status: LearnerStatusSchema,
+    }),
+  ),
+});
+export type LearnerMatches = z.infer<typeof LearnerMatchesSchema>;
+
+export const EnrolmentInputSchema = z.strictObject({
+  classGroupId: IdSchema,
+  rollNumber: z.string().trim().min(1).max(20).nullable(),
+  effectiveFrom: IsoDateSchema,
+});
+export type EnrolmentInput = z.infer<typeof EnrolmentInputSchema>;
+
+export const LearnerInputSchema = z.strictObject({
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+  legalName: NameSchema,
+  preferredName: NameSchema.nullable(),
+  dateOfBirth: IsoDateSchema,
+  email: EmailSchema.nullable(),
+  phone: PhoneE164Schema.nullable(),
+  learnerNumber: z.string().trim().min(1).max(40),
+  admissionDate: IsoDateSchema,
+  enrolment: EnrolmentInputSchema.nullable(),
+  /** Staff looked at the possible duplicates, and this is somebody else. */
+  isAnotherPerson: z.boolean(),
+});
+export type LearnerInput = z.infer<typeof LearnerInputSchema>;
+
+/** A date of birth, email or phone that is left out stays: staff may not be allowed to see it (G-6). */
+export const LearnerUpdateSchema = LearnerInputSchema.pick({
+  campusId: true,
+  legalName: true,
+  preferredName: true,
+  learnerNumber: true,
+  admissionDate: true,
+}).extend({
+  dateOfBirth: IsoDateSchema.optional(),
+  email: EmailSchema.nullable().optional(),
+  phone: PhoneE164Schema.nullable().optional(),
+});
+export type LearnerUpdate = z.infer<typeof LearnerUpdateSchema>;
+
+export const LearnerCreatedSchema = z.strictObject({
+  learner: LearnerSchema,
+  enrolment: EnrolmentSchema.nullable(),
+});
+export type LearnerCreated = z.infer<typeof LearnerCreatedSchema>;
