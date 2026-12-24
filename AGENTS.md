@@ -98,8 +98,8 @@ From `in-review` the reviewer may send a task back: `changes-requested` (impleme
 - Never scan or list the whole repo. Use the maps: `docs/STRUCTURE.md`, `docs/CONTRACTS.md`, `docs/COMPONENTS.md`.
 - One task per session. Handoff and review notes ≤ 20 lines (`docs/templates/`).
 - The reviewer reads `git diff main...task/NEX-###`, not whole files. Prove work with tests and a build.
-- While working, run only the checks for the packages you touch; `pnpm task:check` once before handing over (affected
-  tests only, build when needed); the full `pnpm review:check` and `backend-check` run on `main` after merge (D194).
+- While working, run only the checks for the packages you touch; then the touched modules' tests, lint and types before handing
+  over; the full `pnpm review:check` and `backend-check` run on `main` once per 5 to 10 tasks (D194, D313).
 - Replies report only: done / changed files / open questions.
 
 ## 5. Tech stack (do not add others without a task saying so)
@@ -198,8 +198,8 @@ when over budget (`docs/TIMINGS.md` holds the budgets and measured baselines):
 
 ## 9. Definition of done (every task)
 - [ ] Acceptance checks in the task file all pass
-- [ ] `pnpm task:check` passes (format, lint, typecheck, affected tests, build when needed); backend: `backend-check`
-      passes when `backend/` changed; the full `review:check` passes on `main` after merge (D194)
+- [ ] Format, lint, types and the tests of the touched modules pass, front and back; the full `review:check` and
+      `backend-check` pass on `main` at the end of the batch (D194, D313)
 - [ ] Stories checked at 360px and desktop, light and dark, pseudo-locale and RTL
 - [ ] No hardcoded text, hex values or font names; offline level met if the task touches a module screen
 - [ ] Maps updated (`STRUCTURE`, `CONTRACTS`, `COMPONENTS`) if touched; guides per §7a or `Guides: none`

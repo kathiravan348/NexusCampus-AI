@@ -1,4 +1,4 @@
-import { CAMPUS, TENANT, roleId } from "@nexus/mocks";
+import { CAMPUS, mockDb, TENANT, USER, roleId } from "@nexus/mocks";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -29,6 +29,26 @@ describe("UserDetail", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Suspend" }));
     expect(await within(dialog).findByRole("button", { name: "Reactivate" })).toBeInTheDocument();
     expect(within(dialog).getByText("Suspended")).toBeInTheDocument();
+  });
+
+  it("says why a campus administrator cannot give a role for the whole institution", async () => {
+    for (const a of mockDb.roleAssignments.filter((r) => r.userId === USER.lsPriya)) {
+      a.roleId = roleId(TENANT.littleSteps, "admin");
+      a.scope = { kind: "campus", targetId: CAMPUS.littleSteps };
+    }
+    const dialog = await openUser("Arjun Mehta");
+    await within(dialog).findByText("Teacher", { selector: "p" });
+    fireEvent.change(within(dialog).getByLabelText("Role"), {
+      target: { value: roleId(TENANT.littleSteps, "owner") },
+    });
+    fireEvent.change(within(dialog).getByLabelText("Applies to"), {
+      target: { value: "institution" },
+    });
+    fireEvent.change(within(dialog).getByLabelText("Where"), { target: { value: "ins-ls" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add role" }));
+    expect(
+      await screen.findByText(/You can only give or change rights that you have yourself/),
+    ).toBeInTheDocument();
   });
 
   it("finds a staff account without a staff profile and adds one", async () => {

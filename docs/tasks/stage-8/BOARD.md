@@ -6,7 +6,7 @@
 
 **Step:** list and order approved by the Owner on 2026-12-24 (D310). In build.
 **Goal:** a new institution starts empty and completes one academic year, with no demo data and no developer help.
-**Builder:** Claude, one task at a time (D237) · **Tasks:** 35 (NEX-786–820) · **Migrations:** from `0155`, one at a time
+**Builder:** Claude, one task at a time (D237) · **Tasks:** 36 (NEX-786–820, 874) · **Migrations:** from `0155`, one at a time
 
 ## How this stage works
 - The modules and their read screens already exist. Each task adds the missing writes for one module: input contract, mock, API, screen, texts in three languages, tests and guides.
@@ -20,6 +20,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-786 | Staff sign-in (M02): a staff profile with each staff invite, and for accounts that have none — **SP** | done | Claude | — | M02-005 |
+| NEX-874 | Nobody can give more rights than they hold (M02): roles, accounts, single sign-on — **SP** | done | Claude | 786 | — |
 | NEX-787 | First academic year (M01): create a calendar, copy last year, check the first teaching week | planned | — | — | M01-001, M01-002 |
 | NEX-788 | Canteen allergy block (M54): no override for severe, anaphylaxis or unknown — **SP** | draft | — | — | M54-003 |
 | NEX-789 | Programmes, year levels and subjects (M15), with starter templates per institution type | draft | — | 787 | M15-001, M15-003 |

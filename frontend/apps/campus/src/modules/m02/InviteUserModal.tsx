@@ -6,7 +6,14 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRuntime } from "../../app/TenantRuntime";
 import { applyServerErrors } from "../m01/formErrors";
-import { pickableKinds, SCOPE_KEY, scopeOf, scopeTargets, todayIn } from "./accessShared";
+import {
+  pickableKinds,
+  saveFailedKey,
+  SCOPE_KEY,
+  scopeOf,
+  scopeTargets,
+  todayIn,
+} from "./accessShared";
 import {
   isComplete,
   StaffPlaceFields,
@@ -86,7 +93,7 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
       ) {
         toast.show({ tone: "danger", title: t("m02.staff.placeRefused") });
       } else if (!applyServerErrors(error, setError)) {
-        toast.show({ tone: "danger", title: t("m02.access.saveFailed") });
+        toast.show({ tone: "danger", title: t(saveFailedKey(error)) });
       }
     }
   });

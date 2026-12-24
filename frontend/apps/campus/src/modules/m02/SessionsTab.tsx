@@ -12,7 +12,7 @@ import {
 import { MonitorSmartphone } from "lucide-react";
 import { useMemo } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
-import { formatWhen } from "./accessShared";
+import { formatWhen, saveFailedKey } from "./accessShared";
 
 const METHOD_KEY: Readonly<Record<AuthMethod, MessageKey>> = {
   password: "m02.sessions.method.password",
@@ -101,7 +101,9 @@ export function SessionsTab({ online, showUser, selfUserId }: SessionsTabProps) 
               void revoke
                 .mutateAsync(row.original.id)
                 .then(() => toast.show({ tone: "success", title: t("m02.sessions.revoked") }))
-                .catch(() => toast.show({ tone: "danger", title: t("m02.access.saveFailed") }))
+                .catch((error: unknown) =>
+                  toast.show({ tone: "danger", title: t(saveFailedKey(error)) }),
+                )
             }
           >
             {t(

@@ -18,6 +18,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.schemas import Contract
+from nexus.modules.m02.granting import manages_whole_tenant
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.service import audit, keycloak_admin, not_found
 
@@ -107,6 +108,7 @@ async def create_provider(
     auth: Manager, kc: Annotated[KeycloakAdmin, Depends(keycloak_admin)], body: Annotated[Any, Body()]
 ) -> SsoProviderOut:
     data = parse_body(SsoProviderIn, body)
+    await manages_whole_tenant(auth)
     await _institution_ok(auth, data.institution_id)
     provider_id = new_id("sso")
     await auth.ctx.db.execute(
@@ -132,6 +134,7 @@ async def update_provider(
 ) -> SsoProviderOut:
     await _get(auth, provider_id)
     data = parse_body(SsoProviderIn, body)
+    await manages_whole_tenant(auth)
     await _institution_ok(auth, data.institution_id)
     await auth.ctx.db.execute(
         text(

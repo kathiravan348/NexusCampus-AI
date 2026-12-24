@@ -188,8 +188,8 @@ export function assertScope(tenantId: string, allowed: readonly string[], scope:
   const target = scope.targetId;
   const exists =
     scope.kind === "own" ||
-    scope.kind === "department" ||
-    scope.kind === "class" ||
+    (scope.kind === "class" &&
+      mockDb.classGroups.some((g) => g.id === target && g.tenantId === tenantId)) ||
     (scope.kind === "group" &&
       mockDb.groups.some((g) => g.id === target && g.tenantId === tenantId)) ||
     (scope.kind === "institution" &&

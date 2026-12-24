@@ -3,7 +3,7 @@ import { isKnownMessageKey, useText } from "@nexus/i18n";
 import { ApiRequestError, useSaveRole } from "@nexus/services";
 import { Badge, Button, Checkbox, CheckboxMatrix, Input, Modal, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
-import { SCOPE_KEY } from "./accessShared";
+import { saveFailedKey, SCOPE_KEY } from "./accessShared";
 
 export interface RoleEditorModalProps {
   /** `null` = a new custom role. */
@@ -75,7 +75,7 @@ export function RoleEditorModal({
       const conflict = e instanceof ApiRequestError && e.error.code === "conflict";
       toast.show({
         tone: "danger",
-        title: t(conflict ? "m02.role.systemReadOnly" : "m02.access.saveFailed"),
+        title: t(conflict ? "m02.role.systemReadOnly" : saveFailedKey(e)),
       });
     }
   };

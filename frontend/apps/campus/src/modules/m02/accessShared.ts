@@ -1,6 +1,6 @@
 import type { RoleScope, ScopeKind, UserStatus } from "@nexus/contracts";
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, type MessageKey } from "@nexus/i18n";
-import type { TenantResponse } from "@nexus/services";
+import { ApiRequestError, type TenantResponse } from "@nexus/services";
 
 export const SCOPE_KEY: Readonly<Record<ScopeKind, MessageKey>> = {
   group: "m02.scope.group",
@@ -25,6 +25,13 @@ export const STATUS_TONE: Readonly<Record<UserStatus, "info" | "success" | "warn
     suspended: "warning",
     locked: "danger",
   };
+
+/** What to say when a save fails: refused because the viewer lacks the rights or the place, or anything else. */
+export function saveFailedKey(error: unknown): MessageKey {
+  return error instanceof ApiRequestError && error.error.code === "forbidden"
+    ? "m02.access.beyondYours"
+    : "m02.access.saveFailed";
+}
 
 /** Targets the scope picker can offer for a kind; department and class come with Stage 3. */
 export function scopeTargets(
