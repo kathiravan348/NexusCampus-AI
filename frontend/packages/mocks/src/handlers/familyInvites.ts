@@ -67,12 +67,18 @@ export function invitePerson(
         { path: "personId", message: "Institution is still in setup" },
       ]);
   }
-  if (
-    !active ||
-    (kind === "guardian" &&
-      (person.isMinor || familyOf({ ...viewer, personId: person.id }).size <= 1))
-  )
+  const family = familyOf({ ...viewer, personId: person.id });
+  if (!active || (kind === "guardian" && (person.isMinor || family.size <= 1)))
     throw new ApiFailure("not_found");
+  for (const child of ofTenant(mockDb.learners, tenantId)) {
+    if (child.personId === person.id || !family.has(child.personId)) continue;
+    if (!rights.every((right) => allowedAt(viewer, right, child.institutionId, child.campusId)))
+      throw new ApiFailure("not_found");
+    if (!mockDb.liveAt[child.institutionId])
+      throw new ApiFailure("conflict", [
+        { path: "personId", message: "Institution is still in setup" },
+      ]);
+  }
   if (
     !person.email ||
     person.email.trim().toLowerCase() !== email ||

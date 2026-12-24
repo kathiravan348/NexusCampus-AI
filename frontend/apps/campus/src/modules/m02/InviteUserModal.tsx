@@ -95,6 +95,7 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
       if (
         family &&
         error instanceof ApiRequestError &&
+        error.status < 500 &&
         error.error.details?.[0]?.path !== "email"
       ) {
         toast.show({ tone: "danger", title: t("m02.invite.recordRefused") });

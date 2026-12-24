@@ -12,6 +12,7 @@ from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import Person, RoleProfile, User
 from nexus.modules.m02.schemas import InviteUserIn, RoleOut
 from nexus.modules.m02.service import READ_RESTRICTED, conflict, invalid, not_found
+from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import current_guardians
 
 
@@ -35,10 +36,17 @@ async def invite_person(
     person = await db.get(Person, data.person_id, with_for_update=True)
     if not person or person.retention_state != "active" or person.id == auth.ctx.person_id:
         raise not_found()
+    links = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person.id)
+    if kind == "guardian" and (person.is_minor or not await db.scalar(links.limit(1))):
+        raise not_found()
+    # The resulting account can see every current child, including children at a different campus.
+    children = await db.execute(select(Learner.institution_id, Learner.campus_id).where(Learner.person_id.in_(links)))
+    places = {(institution_id, campus_id) for institution_id, campus_id in children}
     rows = await db.execute(
         select(RoleProfile, Institution)
         .join(Institution, Institution.id == RoleProfile.institution_id)
         .where(RoleProfile.person_id == person.id, RoleProfile.kind == kind, RoleProfile.status == "active")
+        .with_for_update(read=True, of=RoleProfile)
     )
     active = False
     for profile, institution in rows:
@@ -46,20 +54,18 @@ async def invite_person(
         if profile.effective_from > today or (profile.effective_to and profile.effective_to < today):
             continue
         active = True
+        places.add((institution.id, profile.campus_id))
+    if not active:
+        raise not_found()
+    for institution_id, campus_id in places:
         rights = {"m02.user.invite", "m02.user.read", *role.permissions}
         if person.is_minor:
             rights.add(READ_RESTRICTED)
         for right in rights:
-            if not await allowed_at(auth, right, institution.id, profile.campus_id):
+            if not await allowed_at(auth, right, institution_id, campus_id):
                 raise not_found()
-        if institution.live_at is None:
+        if not await db.scalar(select(Institution.live_at).where(Institution.id == institution_id)):
             raise conflict("personId", "Institution is still in setup")
-    if not active:
-        raise not_found()
-    if kind == "guardian":
-        links = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person.id)
-        if person.is_minor or not await db.scalar(links.limit(1)):
-            raise not_found()
     if not person.email or person.email.strip().lower() != email or person.legal_name != data.legal_name.strip():
         raise invalid("personId", "The selected record no longer matches")
     if await db.scalar(select(User.id).where(User.person_id == person.id).limit(1)):
