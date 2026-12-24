@@ -16,6 +16,7 @@ from nexus.core.events import emit_event
 from nexus.core.ids import new_id
 from nexus.core.permissions import CODES, Authorized, require
 from nexus.modules.m02.directory import assignment_out
+from nexus.modules.m02.granting import manages_account, may_define, may_give, may_redefine
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.schemas import (
     AssignmentIn,
@@ -57,7 +58,9 @@ Admin = Annotated[KeycloakAdmin, Depends(keycloak_admin)]
 JsonBody = Annotated[Any, Body()]
 
 
-async def _role(auth: Authorized, role_id: str) -> RoleOut:
+async def _role(auth: Authorized, role_id: str, *, lock: bool = False) -> RoleOut:
+    if lock:  # the role's rights must not change between the check and the assignment
+        await auth.ctx.db.execute(text("SELECT 1 FROM roles WHERE id = :r FOR SHARE"), {"r": role_id})
     role = await role_out(auth.ctx.db, role_id)
     if role is None:
         raise not_found()
@@ -71,8 +74,9 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
     email = data.email.strip().lower()
     if (await db.execute(text("SELECT 1 FROM users WHERE lower(email) = :e"), {"e": email})).first():
         raise conflict("email", "This email already has an account")
-    role = await _role(auth, data.role_id)
+    role = await _role(auth, data.role_id, lock=True)
     await assert_scope(db, list(role.allowed_scope_kinds), data.scope)
+    await may_give(auth, "m02.user.invite", role.permissions, data.scope.kind, data.scope.target_id)
     if data.staff_profile is not None:
         if not is_staff_role(role):
             raise invalid("staffProfile", "This role is not a staff role")
@@ -149,6 +153,7 @@ async def set_status(user_id: str, auth: UserManager, kc: Admin, body: JsonBody)
     data = parse_body(UserStatusIn, body)
     if user.id == auth.ctx.user_id:
         raise conflict("status", "You cannot change your own status")
+    await manages_account(auth, "m02.user.invite", user.id)
     await auth.ctx.db.execute(
         text("UPDATE users SET status = :s, updated_at = now() WHERE id = :id"),
         {"s": data.status, "id": user.id},
@@ -185,6 +190,7 @@ async def _write_permissions(auth: Authorized, role_id: str, codes: list[str]) -
 async def create_role(auth: RoleManager, body: JsonBody) -> RoleOut:
     data = parse_body(RoleIn, body, role_issues)
     _check_codes(data)
+    await may_define(auth, data.permissions)
     role_id = new_id("rol")
     await auth.ctx.db.execute(
         text("INSERT INTO roles (id, tenant_id, name, system, allowed_scope_kinds) VALUES (:id, :t, :n, false, :k)"),
@@ -207,6 +213,7 @@ async def update_role(role_id: str, auth: RoleManager, body: JsonBody) -> RoleOu
         raise conflict("", "System roles are read-only")
     data = parse_body(RoleIn, body, role_issues)
     _check_codes(data)
+    await may_redefine(auth, role_id, set(data.permissions) - set(existing.permissions))
     await auth.ctx.db.execute(
         text("UPDATE roles SET name = :n, allowed_scope_kinds = :k, updated_at = now() WHERE id = :id"),
         {"n": data.name.strip(), "k": list(data.allowed_scope_kinds), "id": role_id},
@@ -221,8 +228,9 @@ async def assign(auth: RoleManager, body: JsonBody) -> RoleAssignmentOut:
     data = parse_body(AssignmentIn, body, assignment_issues)
     if await user_out(auth.ctx.db, data.user_id) is None:
         raise not_found()
-    role = await _role(auth, data.role_id)
+    role = await _role(auth, data.role_id, lock=True)
     await assert_scope(auth.ctx.db, list(role.allowed_scope_kinds), data.scope)
+    await may_give(auth, ADMIN_PERMISSION, role.permissions, data.scope.kind, data.scope.target_id)
     row: dict[str, Any] = {
         "id": new_id("ra"),
         "tenant_id": auth.ctx.tenant.tenant_id,
@@ -254,7 +262,8 @@ async def unassign(assignment_id: str, auth: RoleManager) -> Response:
     row = (
         await auth.ctx.db.execute(
             text(
-                "SELECT ra.user_id, EXISTS (SELECT 1 FROM role_permissions rp WHERE rp.role_id = ra.role_id "
+                "SELECT ra.user_id, ra.scope_kind, ra.scope_target_id, "
+                "EXISTS (SELECT 1 FROM role_permissions rp WHERE rp.role_id = ra.role_id "
                 "AND rp.permission_code = :p) AS admin FROM role_assignments ra WHERE ra.id = :id"
             ),
             {"id": assignment_id, "p": ADMIN_PERMISSION},
@@ -262,6 +271,7 @@ async def unassign(assignment_id: str, auth: RoleManager) -> Response:
     ).first()
     if row is None:
         raise not_found()
+    await may_give(auth, ADMIN_PERMISSION, (), row.scope_kind, row.scope_target_id)
     own_last_admin = row.user_id == auth.ctx.user_id and row.admin
     if own_last_admin and not await keeps_admin(auth.ctx.db, auth.ctx.user_id, assignment_id):
         raise conflict("", "You cannot remove your own last admin role")
@@ -278,6 +288,8 @@ async def revoke(session_id: str, auth: Anyone) -> SessionOut:
         raise not_found()
     if session.user_id != auth.ctx.user_id and not auth.grants.has("m02.user.invite"):
         raise ApiError(403, "forbidden", "Your role does not allow this.")
+    if session.user_id != auth.ctx.user_id:
+        await manages_account(auth, "m02.user.invite", session.user_id)
     await auth.ctx.db.execute(
         text("UPDATE sessions SET revoked_at = COALESCE(revoked_at, now()) WHERE id = :id"),
         {"id": session_id},

@@ -112,6 +112,64 @@ describe("m02 write handlers", () => {
     expect((await call("DELETE", "/role-assignments/ra-ls-priya-admin")).status).toBe(409);
   });
 
+  it("never lets a campus administrator give or take more than they hold (403)", async () => {
+    const institutionScope = { kind: "institution", targetId: INSTITUTION.littleSteps };
+    const invite = (email: string, role: "owner" | "admin", scope: object, as?: As) =>
+      call(
+        "POST",
+        "/users/invite",
+        { legalName: "Test Person", email, roleId: roleId(TENANT.littleSteps, role), scope },
+        as,
+      );
+    const made = UserSchema.parse(
+      await (await invite("campus.admin@example.org", "admin", campusScope)).json(),
+    );
+    mockDb.users.find((u) => u.id === made.id)!.status = "active";
+    const me: As = { tenant: TENANT.littleSteps, user: made.id };
+    const assign = (role: "owner" | "admin", scope: object) =>
+      call(
+        "POST",
+        "/role-assignments",
+        {
+          userId: me.user,
+          roleId: roleId(TENANT.littleSteps, role),
+          scope,
+          effectiveFrom: "2026-09-01",
+          effectiveTo: null,
+        },
+        me,
+      );
+
+    expect((await invite("a@example.org", "owner", institutionScope, me)).status).toBe(403);
+    expect((await assign("owner", institutionScope)).status).toBe(403);
+    expect((await assign("admin", institutionScope)).status).toBe(403);
+    expect((await invite("b@example.org", "admin", campusScope, me)).status).toBe(201);
+    const role = (permissions: string[]) => ({
+      name: "Desk",
+      permissions,
+      allowedScopeKinds: ["campus"],
+    });
+    expect((await call("POST", "/roles", role(["m83.grant.approve"]), me)).status).toBe(403);
+    expect((await call("POST", "/roles", role(["m02.user.read"]), me)).status).toBe(201);
+    const status = { status: "suspended" };
+    expect((await call("PUT", `/users/${USER.lsPriya}/status`, status, me)).status).toBe(403);
+    expect((await call("PUT", `/users/${USER.lsArjun}/status`, status, me)).status).toBe(200);
+    const owner = "/role-assignments/ra-ls-priya-owner";
+    expect((await call("DELETE", owner, undefined, me)).status).toBe(403);
+    expect((await call("DELETE", "/sessions/ses-ls-priya-1", undefined, me)).status).toBe(403);
+    const sso = {
+      institutionId: null,
+      protocol: "oidc",
+      name: "Campus",
+      issuerUrl: "https://accounts.example.com",
+      clientId: "x",
+      domains: ["littlesteps.example.in"],
+      scimEnabled: false,
+      enabled: true,
+    };
+    expect((await call("POST", "/sso-providers", sso, me)).status).toBe(403);
+  });
+
   it("suspends and reactivates others but never yourself", async () => {
     const suspend = await call("PUT", `/users/${USER.lsArjun}/status`, { status: "suspended" });
     expect(UserSchema.parse(await suspend.json()).status).toBe("suspended");

@@ -29040,6 +29040,10 @@
     "valid": true
   },
   {
+    "text": "You can only give or change rights that you have yourself, at a place you manage.",
+    "valid": true
+  },
+  {
     "text": "You can only narrow what was requested.",
     "valid": true
   },
@@ -35781,6 +35785,10 @@
   },
   {
     "text": "आप केवल अपनी ही पाठ योजनाएँ संपादित कर सकते हैं।",
+    "valid": true
+  },
+  {
+    "text": "आप केवल वही अधिकार दे या बदल सकते हैं जो आपके पास हैं, और केवल अपने प्रबंधन वाली जगह पर।",
     "valid": true
   },
   {
@@ -65393,6 +65401,10 @@
   },
   {
     "text": "ஈரம்",
+    "valid": true
+  },
+  {
+    "text": "உங்களிடம் உள்ள உரிமைகளை மட்டுமே, நீங்கள் நிர்வகிக்கும் இடத்தில் மட்டுமே, வழங்கவோ மாற்றவோ முடியும்.",
     "valid": true
   },
   {

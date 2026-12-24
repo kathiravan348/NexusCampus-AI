@@ -13,6 +13,7 @@ import {
 } from "@nexus/ui-core";
 import { KeyRound, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
+import { saveFailedKey } from "./accessShared";
 
 interface Draft {
   protocol: "oidc" | "saml2";
@@ -105,8 +106,8 @@ export function SsoTab({ online }: { readonly online: boolean }) {
       });
       setSelected(saved.id);
       toast.show({ tone: "success", title: t("m02.sso.saved") });
-    } catch {
-      toast.show({ tone: "danger", title: t("m02.access.saveFailed") });
+    } catch (error) {
+      toast.show({ tone: "danger", title: t(saveFailedKey(error)) });
     }
   };
 

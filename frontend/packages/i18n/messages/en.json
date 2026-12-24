@@ -403,6 +403,10 @@
     "message": "Users and access could not be loaded.",
     "description": "Error heading when the users and access data fails to load."
   },
+  "m02.access.beyondYours": {
+    "message": "You can only give or change rights that you have yourself, at a place you manage.",
+    "description": "Message when a change to an account, role or sign-in setting goes beyond the viewer's own rights or places."
+  },
   "m02.access.saveFailed": {
     "message": "The change could not be saved. Try again.",
     "description": "Toast shown when a users or access change fails to save."

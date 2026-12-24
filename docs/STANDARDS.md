@@ -29,6 +29,7 @@
 
 ## 3. Identity, access and menus
 - Keycloak: one realm per cell, each tenant an organization; our backend issues its own HttpOnly session cookie and serves SCIM 2.0 (D44). Staff of Nexus Control use a separate realm with password and one-time code (D70).
+- Nobody gives, takes or defines more than they hold: a role is given only at a place the caller manages, with rights the caller holds there (D314).
 - Deny by default. A record the viewer may not see answers 404. Permission codes, system-role grants and module entitlements join the export, the backend catalogue and the database together (D80).
 - Built-in roles are part of the release: `nexus-sync-roles` makes them equal to `system_roles.json` after migrations; custom roles, assignments and module switches are never touched (D285).
 - A menu entry shows only screens the user can open, by permission or audience (D77). A module entry may list further permissions that open it (D202, D203).
@@ -139,7 +140,7 @@
 - The seed only adds missing rows; demo secrets are random and known to nobody (D306).
 
 ## 13. Checks
-- Per task: `pnpm --dir frontend task:check`, plus `backend-check` when `backend/` changed. After a merge to `main`: the full `review:check` and `backend-check`. A red `main` blocks the next merge. Frontend and backend checks do not run at the same time on one machine (D194).
+- Per task: format, lint, types and the tests of the touched modules. On `main`, after 5 to 10 tasks and before a push or release: the full `review:check` and `backend-check`; a red result blocks the next batch (D313). Frontend and backend checks do not run at the same time on one machine (D194).
 - Every start and test command prints its time and warns over budget (`docs/TIMINGS.md`, D37).
 - Mock and real API must give the same answers: route parity and contract parity for every module (D122, D125, D189). Tests for one module's screens are render tests; shared components need stories (D174).
 - Live proof uses the real stack with demo accounts; a blank first page reloads once by itself (D282).

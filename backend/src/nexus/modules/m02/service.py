@@ -58,6 +58,7 @@ EXISTS_BY_ID = {
     "groups": "SELECT 1 FROM groups WHERE id = :id",
     "institutions": "SELECT 1 FROM institutions WHERE id = :id",
     "campuses": "SELECT 1 FROM campuses WHERE id = :id",
+    "class_groups": "SELECT 1 FROM class_groups WHERE id = :id",
 }
 SESSIONS_SELECT = (
     "SELECT id, tenant_id, user_id, device_id, device_label, auth_method, mfa_verified, ip_address, "
@@ -135,7 +136,11 @@ async def assert_scope(db: AsyncSession, allowed: list[str], scope: ScopeIn) -> 
     """The scope kind must be allowed by the role and its target must exist in this tenant (RLS)."""
     if scope.kind not in allowed:
         raise invalid("scope.kind", f"This role cannot be given in a {scope.kind} scope")
-    table = {"group": "groups", "institution": "institutions", "campus": "campuses"}.get(scope.kind)
+    table = {"group": "groups", "institution": "institutions", "campus": "campuses", "class": "class_groups"}.get(
+        scope.kind
+    )
+    if scope.kind == "department":  # departments have no records yet, so none can be named
+        raise invalid("scope.targetId", "Unknown scope target")
     if table is not None:
         exists = (await db.execute(text(EXISTS_BY_ID[table]), {"id": scope.target_id})).first()
         if not exists:

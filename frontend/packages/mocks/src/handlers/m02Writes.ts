@@ -14,6 +14,12 @@ import {
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
 import {
+  assertManagesAccount,
+  assertManagesSignIn,
+  assertMayDefine,
+  assertMayGive,
+} from "./m02Granting";
+import {
   ADMIN_PERMISSION,
   AssignmentInputSchema,
   InviteUserInputSchema,
@@ -53,6 +59,7 @@ export const m02WriteHandlers = [
     }
     const role = found(ofTenant(mockDb.roles, tenantId).find((r) => r.id === input.roleId));
     assertScope(tenantId, role.allowedScopeKinds, input.scope);
+    assertMayGive(ctx.viewer, USER_MANAGE, role.permissions, input.scope);
     if (input.staffProfile) {
       if (!isStaffRole(role)) {
         throw new ApiFailure("invalid_request", [
@@ -136,6 +143,7 @@ export const m02WriteHandlers = [
         { path: "status", message: "You cannot change your own status" },
       ]);
     }
+    assertManagesAccount(ctx.viewer, USER_MANAGE, user.id);
     user.status = status;
     user.updatedAt = new Date().toISOString();
     await appendAudit(
@@ -150,6 +158,7 @@ export const m02WriteHandlers = [
 
   writeRoute("post", "/roles", ROLE_MANAGE, async (ctx) => {
     const input = await readBody(ctx.request, RoleInputSchema);
+    assertMayDefine(ctx.viewer, null, input.permissions);
     const now = new Date().toISOString();
     const role = RoleSchema.parse({
       ...input,
@@ -173,6 +182,8 @@ export const m02WriteHandlers = [
     if (existing.system)
       throw new ApiFailure("conflict", [{ path: "", message: "System roles are read-only" }]);
     const input = await readBody(ctx.request, RoleInputSchema);
+    const added = input.permissions.filter((code) => !existing.permissions.includes(code));
+    assertMayDefine(ctx.viewer, existing.id, added);
     const role = RoleSchema.parse({ ...existing, ...input, updatedAt: new Date().toISOString() });
     roles[roles.indexOf(existing)] = role;
     await appendAudit(ctx.viewer, "m02.role.updated", "role", role.id, [
@@ -189,6 +200,7 @@ export const m02WriteHandlers = [
     found(ofTenant(mockDb.users, tenantId).find((u) => u.id === input.userId));
     const role = found(ofTenant(mockDb.roles, tenantId).find((r) => r.id === input.roleId));
     assertScope(tenantId, role.allowedScopeKinds, input.scope);
+    assertMayGive(ctx.viewer, ROLE_MANAGE, role.permissions, input.scope);
     const assignment = RoleAssignmentSchema.parse({
       ...input,
       id: newId("ra"),
@@ -210,6 +222,7 @@ export const m02WriteHandlers = [
     const { tenantId, userId } = ctx.viewer;
     const assignments = mockDb.roleAssignments as RoleAssignment[];
     const existing = found(ofTenant(assignments, tenantId).find((a) => a.id === ctx.params["id"]));
+    assertMayGive(ctx.viewer, ROLE_MANAGE, [], existing.scope);
     const role = mockDb.roles.find((r) => r.id === existing.roleId);
     const isAdmin = role?.permissions.includes(ADMIN_PERMISSION) ?? false;
     if (existing.userId === userId && isAdmin && !keepsAdmin(tenantId, userId, existing.id)) {
@@ -230,6 +243,9 @@ export const m02WriteHandlers = [
     if (session.userId !== ctx.viewer.userId && !ctx.viewer.permissions.has(USER_MANAGE)) {
       throw new ApiFailure("forbidden");
     }
+    if (session.userId !== ctx.viewer.userId) {
+      assertManagesAccount(ctx.viewer, USER_MANAGE, session.userId);
+    }
     session.revokedAt = session.revokedAt ?? new Date().toISOString();
     await appendAudit(ctx.viewer, "m02.session.revoked", "session", session.id, ["revokedAt"]);
     return ok(SessionSchema, session);
@@ -237,6 +253,7 @@ export const m02WriteHandlers = [
 
   writeRoute("post", "/sso-providers", SSO_MANAGE, async (ctx) => {
     const input = await readBody(ctx.request, SsoProviderInputSchema);
+    assertManagesSignIn(ctx.viewer);
     const now = new Date().toISOString();
     const provider = SsoProviderSchema.parse({
       ...input,
@@ -262,6 +279,7 @@ export const m02WriteHandlers = [
       ofTenant(providers, ctx.viewer.tenantId).find((p) => p.id === ctx.params["id"]),
     );
     const input = await readBody(ctx.request, SsoProviderInputSchema);
+    assertManagesSignIn(ctx.viewer);
     const provider = SsoProviderSchema.parse({
       ...existing,
       ...input,

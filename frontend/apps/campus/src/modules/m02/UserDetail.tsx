@@ -13,6 +13,7 @@ import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import {
   pickableKinds,
+  saveFailedKey,
   SCOPE_KEY,
   scopeLabel,
   scopeOf,
@@ -62,7 +63,7 @@ export function UserDetail({ row, online, isSelf, needsStaffProfile, onClose }: 
   const targets = kind ? scopeTargets(kind, tenant.data) : [];
   const canAssign = Boolean(role && kind && (kind === "own" || targetId) && from && online);
 
-  const fail = () => toast.show({ tone: "danger", title: t("m02.access.saveFailed") });
+  const fail = (error: unknown) => toast.show({ tone: "danger", title: t(saveFailedKey(error)) });
 
   const onAssign = async () => {
     if (!role || !kind) return;
@@ -78,8 +79,8 @@ export function UserDetail({ row, online, isSelf, needsStaffProfile, onClose }: 
       setRoleId("");
       setKind("");
       setTargetId("");
-    } catch {
-      fail();
+    } catch (error) {
+      fail(error);
     }
   };
 
@@ -91,8 +92,8 @@ export function UserDetail({ row, online, isSelf, needsStaffProfile, onClose }: 
         tone: "success",
         title: t(next === "active" ? "m02.detail.reactivated" : "m02.detail.suspended"),
       });
-    } catch {
-      fail();
+    } catch (error) {
+      fail(error);
     }
   };
 
