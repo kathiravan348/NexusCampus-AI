@@ -64,7 +64,7 @@ async def scope(auth: Authorized, today: date | None = None) -> service.Scope:
                 text("""
                     SELECT p.id FROM role_profiles p
                     JOIN people child ON (child.id, child.tenant_id) = (p.person_id, p.tenant_id)
-                    JOIN guardian_links g
+                    JOIN current_guardians g
                       ON (g.learner_person_id, g.tenant_id) = (child.id, child.tenant_id)
                     WHERE p.kind = 'learner' AND child.is_minor AND g.guardian_person_id = :person
                 """),

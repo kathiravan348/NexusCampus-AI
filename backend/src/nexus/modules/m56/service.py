@@ -5,7 +5,7 @@ from sqlalchemy import Select, and_, or_, select
 from nexus.core.permissions import Authorized
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import not_found
 from nexus.modules.m56.models import CampusCard, Wallet, WalletEntry
 from nexus.modules.m56.schemas import WalletOut
@@ -22,7 +22,7 @@ def visible[Row: (CampusCard, Wallet)](auth: Authorized, model: type[Row]) -> Se
     if auth.grants.has(MANAGE):
         return stmt
     person = auth.ctx.person_id
-    linked = select(GuardianRelationship.learner_person_id).where(GuardianRelationship.guardian_person_id == person)
+    linked = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person)
     people = select(Learner.person_id).where(or_(Learner.person_id == person, Learner.person_id.in_(linked)))
     profiles = (
         select(RoleProfile.id)

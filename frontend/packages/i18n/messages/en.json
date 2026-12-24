@@ -4603,6 +4603,130 @@
     "message": "Households, guardians, pickup rights and authorised pickups.",
     "description": "Home tile description of the families and guardians module."
   },
+  "m14.write.add": {
+    "message": "Add family",
+    "description": "Family records form. Add family"
+  },
+  "m14.write.guardian": {
+    "message": "Add guardian",
+    "description": "Family records form. Add guardian"
+  },
+  "m14.write.pickup": {
+    "message": "Add pickup person",
+    "description": "Family records form. Add pickup person"
+  },
+  "m14.write.end": {
+    "message": "End",
+    "description": "Family records form. End"
+  },
+  "m14.write.lift": {
+    "message": "Lift restriction",
+    "description": "Family records form. Lift restriction"
+  },
+  "m14.write.missing": {
+    "message": "No emergency contact",
+    "description": "Family records form. No emergency contact"
+  },
+  "m14.write.house": {
+    "message": "Family name",
+    "description": "Family records form. Family name"
+  },
+  "m14.write.language": {
+    "message": "Primary language code",
+    "description": "Family records form. Primary language code"
+  },
+  "m14.write.line1": {
+    "message": "Street address",
+    "description": "Family records form. Street address"
+  },
+  "m14.write.line2": {
+    "message": "Address line 2",
+    "description": "Family records form. Address line 2"
+  },
+  "m14.write.city": {
+    "message": "City",
+    "description": "Family records form. City"
+  },
+  "m14.write.region": {
+    "message": "State or region",
+    "description": "Family records form. State or region"
+  },
+  "m14.write.postalCode": {
+    "message": "Postal code",
+    "description": "Family records form. Postal code"
+  },
+  "m14.write.countryCode": {
+    "message": "Two-letter country code",
+    "description": "Family records form. Two-letter country code"
+  },
+  "m14.write.person": {
+    "message": "Choose an adult",
+    "description": "Family records form. Choose an adult"
+  },
+  "m14.write.new": {
+    "message": "New adult",
+    "description": "Family records form. New adult"
+  },
+  "m14.write.phone": {
+    "message": "Phone with country code",
+    "description": "Family records form. Phone with country code"
+  },
+  "m14.write.email": {
+    "message": "Email",
+    "description": "Family records form. Email"
+  },
+  "m14.write.match": {
+    "message": "This phone or email is on record. Choose the person above or confirm this is a different adult.",
+    "description": "Family records form. This phone or email is on record. Choose the person above or confirm this is a different adult."
+  },
+  "m14.write.distinct": {
+    "message": "I verified this is a different adult",
+    "description": "Family records form. I verified this is a different adult"
+  },
+  "m14.write.relation": {
+    "message": "Relationship",
+    "description": "Family records form. Relationship"
+  },
+  "m14.write.priority": {
+    "message": "Contact order (1–10)",
+    "description": "Family records form. Contact order (1–10)"
+  },
+  "m14.write.right": {
+    "message": "Pickup right",
+    "description": "Family records form. Pickup right"
+  },
+  "m14.write.first": {
+    "message": "First day",
+    "description": "Family records form. First day"
+  },
+  "m14.write.last": {
+    "message": "Last day (inclusive)",
+    "description": "Family records form. Last day (inclusive)"
+  },
+  "m14.write.proof": {
+    "message": "Verified legal evidence",
+    "description": "Family records form. Verified legal evidence"
+  },
+  "m14.write.invalid": {
+    "message": "Check the required fields, dates and contact details.",
+    "description": "Family records form. Check the required fields, dates and contact details."
+  },
+  "m14.write.failed": {
+    "message": "Could not save. Check your access and try again.",
+    "description": "Family records form. Could not save. Check your access and try again."
+  },
+  "m14.write.conflict": {
+    "message": "Check existing dates, contacts and court restrictions before saving.",
+    "description": "Family records form. Check existing dates, contacts and court restrictions before saving."
+  },
+  "m14.write.ended": {
+    "message": "Ended",
+    "description": "Family records form. Ended"
+  },
+  "m14.write.future": {
+    "message": "Starts later",
+    "description": "Family records form. Starts later"
+  },
   "m14.families.intro": {
     "message": "View households, family members, guardian pickup rights and authorised pickups.",
     "description": "Intro text under the families page title."

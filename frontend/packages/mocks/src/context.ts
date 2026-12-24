@@ -139,7 +139,20 @@ export function familyOf(viewer: Viewer): Set<string> {
   const ids = new Set([viewer.personId]);
   for (const link of mockDb.guardianLinks) {
     if (link.tenantId === viewer.tenantId && link.guardianPersonId === viewer.personId) {
-      ids.add(link.learnerPersonId);
+      const dates = mockDb.guardianRelationships.filter(
+        (row) =>
+          row.tenantId === viewer.tenantId &&
+          row.guardianPersonId === viewer.personId &&
+          row.learnerPersonId === link.learnerPersonId,
+      );
+      const today = tenantDate(viewer.tenantId);
+      if (
+        !dates.length ||
+        dates.some(
+          (row) => row.effectiveFrom <= today && (!row.effectiveTo || row.effectiveTo >= today),
+        )
+      )
+        ids.add(link.learnerPersonId);
     }
   }
   return ids;

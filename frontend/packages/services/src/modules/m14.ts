@@ -2,11 +2,43 @@ import {
   AuthorisedPickupSchema,
   GuardianRelationshipViewSchema,
   HouseholdSchema,
+  FamilySavedSchema,
+  type FamilyWrite,
   PAGE_SIZE_MAX,
   pageSchema,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useScopedQuery, useServices } from "../query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSession } from "../session";
+
+export function useFamilyWrite() {
+  const { client } = useServices();
+  const qc = useQueryClient();
+  const { session } = useSession();
+  return useMutation({
+    networkMode: "always",
+    mutationFn: ({ kind, id, body }: FamilyWrite) => {
+      if (!navigator.onLine) throw new Error("Offline");
+      const suffix = id ? "/" + encodeURIComponent(id) : "";
+      return client.send(
+        id && kind !== "lift" ? "PUT" : "POST",
+        kind === "lift"
+          ? "/guardian-relationships" + suffix + "/lift-restriction"
+          : "/" + kind + suffix,
+        body,
+        FamilySavedSchema,
+      );
+    },
+    onSuccess: async () => {
+      if (!session) return;
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.m14.households(session).slice(0, -1) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m02.people(session) }),
+      ]);
+    },
+  });
+}
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const HouseholdPage = pageSchema(HouseholdSchema);
