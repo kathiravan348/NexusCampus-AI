@@ -1,16 +1,22 @@
 import {
+  ClassGroupCopyResultSchema,
   ClassGroupSchema,
   PAGE_SIZE_MAX,
   ProgramSchema,
   StructureResultSchema,
   SubjectOfferingSchema,
+  SubjectOfferingsResultSchema,
   SubjectSchema,
+  TeacherSchema,
   YearLevelSchema,
   pageSchema,
+  type ClassGroupCopyInput,
   type ClassGroupInput,
   type ProgramInput,
   type StructureInput,
   type SubjectInput,
+  type SubjectOfferingUpdate,
+  type SubjectOfferingsInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Parser } from "../client";
@@ -24,6 +30,8 @@ const YearLevelPage = pageSchema(YearLevelSchema);
 const ClassGroupPage = pageSchema(ClassGroupSchema);
 const SubjectPage = pageSchema(SubjectSchema);
 const SubjectOfferingPage = pageSchema(SubjectOfferingSchema);
+const TeacherPage = pageSchema(TeacherSchema);
+const NoContent = { parse: () => null };
 
 export function usePrograms() {
   return useScopedQuery(queryKeys.m15.programs, (c, signal) =>
@@ -49,17 +57,30 @@ export function useSubjects() {
   );
 }
 
-export function useSubjectOfferings(academicYearId: string | null = null) {
+export function useSubjectOfferings(
+  academicYearId: string | null = null,
+  classGroupId: string | null = null,
+) {
+  const filter = classGroupId === null ? { academicYearId } : { academicYearId, classGroupId };
   return useScopedQuery(
-    (s) => queryKeys.m15.subjectOfferings(s, academicYearId),
+    (s) => queryKeys.m15.subjectOfferings(s, academicYearId, classGroupId),
     (c, signal) =>
-      c.get("/subject-offerings", SubjectOfferingPage, { ...all, academicYearId }, { signal }),
+      c.get("/subject-offerings", SubjectOfferingPage, { ...all, ...filter }, { signal }),
+  );
+}
+
+/** Current staff who can be given a class; `enabled` = the viewer manages the structure. */
+export function useTeachers(enabled = true) {
+  return useScopedQuery(
+    queryKeys.m15.teachers,
+    (c, signal) => c.get("/teachers", TeacherPage, all, { signal }),
+    enabled,
   );
 }
 
 /** One online write (M15, L1) that refreshes everything of M15 for the session. */
 function useStructureWrite<Input, Output>(
-  request: (input: Input) => { method: "POST" | "PUT"; path: string; body: unknown },
+  request: (input: Input) => { method: "POST" | "PUT" | "DELETE"; path: string; body?: unknown },
   schema: Parser<Output>,
 ) {
   const { client } = useServices();
@@ -83,10 +104,40 @@ const saveAt = <T>(leaf: string, { id, input }: { id: string | null; input: T })
     ? ({ method: "POST", path: leaf, body: input } as const)
     : ({ method: "PUT", path: `${leaf}/${encodeURIComponent(id)}`, body: input } as const);
 
-export function useCreateClassGroup() {
+export function useSaveClassGroup() {
   return useStructureWrite(
-    (body: ClassGroupInput) => ({ method: "POST", path: "/class-groups", body }),
+    (save: { id: string | null; input: ClassGroupInput }) => saveAt("/class-groups", save),
     ClassGroupSchema,
+  );
+}
+
+/** Copies class groups into another year, all or none. */
+export function useCopyClassGroups() {
+  return useStructureWrite(
+    (body: ClassGroupCopyInput) => ({ method: "POST", path: "/class-groups/copy", body }),
+    ClassGroupCopyResultSchema,
+  );
+}
+
+/** Gives subjects to a class group, all or none. */
+export function useAddSubjectOfferings() {
+  return useStructureWrite(
+    (body: SubjectOfferingsInput) => ({ method: "POST", path: "/subject-offerings", body }),
+    SubjectOfferingsResultSchema,
+  );
+}
+
+export function useUpdateSubjectOffering() {
+  return useStructureWrite(
+    (save: { id: string; input: SubjectOfferingUpdate }) => saveAt("/subject-offerings", save),
+    SubjectOfferingSchema,
+  );
+}
+
+export function useRemoveSubjectOffering() {
+  return useStructureWrite(
+    (id: string) => ({ method: "DELETE", path: `/subject-offerings/${encodeURIComponent(id)}` }),
+    NoContent,
   );
 }
 

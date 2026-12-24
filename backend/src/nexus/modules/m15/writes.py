@@ -12,6 +12,7 @@ from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m15.models import Program, Subject, YearLevel
 from nexus.modules.m15.schemas import (
     NewSubjectIn,
@@ -22,16 +23,20 @@ from nexus.modules.m15.schemas import (
     SubjectIn,
     SubjectOut,
 )
-from nexus.modules.m15.service import invalid
+from nexus.modules.m15.service import MANAGE, invalid
 
 
-def _conflict(path: str, message: str) -> ApiError:
+def conflict(path: str, message: str) -> ApiError:
     return ApiError(409, "conflict", message, [ApiErrorDetail(path=path, message=message)])
 
 
-async def _lock_institution(db: AsyncSession, institution_id: str) -> None:
+async def _lock_institution(auth: Authorized, institution_id: str) -> None:
     """One structure write at a time per institution, so a code that was free is still free when it is saved."""
-    found = await db.execute(text("SELECT 1 FROM institutions WHERE id = :id FOR UPDATE"), {"id": institution_id})
+    if not await allowed_at(auth, MANAGE, institution_id, None):
+        raise invalid("institutionId", "Institution does not belong to your place")
+    found = await auth.ctx.db.execute(
+        text("SELECT 1 FROM institutions WHERE id = :id FOR UPDATE"), {"id": institution_id}
+    )
     if found.scalar_one_or_none() is None:
         raise invalid("institutionId", "Institution does not belong to this tenant")
 
@@ -48,10 +53,10 @@ async def _free_codes(
     taken = {code.lower() for code in rows}
     for path, code in codes:
         if code.lower() in taken:
-            raise _conflict(path, "This code already exists in the institution")
+            raise conflict(path, "This code already exists in the institution")
 
 
-async def _audit(auth: Authorized, action: str, target_type: str, target_id: str, fields: Sequence[str]) -> None:
+async def audit(auth: Authorized, action: str, target_type: str, target_id: str, fields: Sequence[str]) -> None:
     await record_audit(
         auth.ctx.db,
         auth.ctx.tenant,
@@ -77,14 +82,14 @@ async def _save_levels(auth: Authorized, program_id: str, data: ProgramIn) -> No
         if level.id is not None:
             kept.add(level.id)
     if known.keys() - kept - set(data.removed_level_ids):
-        raise _conflict("removedLevelIds", "The program has a year level that this list does not have")
+        raise conflict("removedLevelIds", "The program has a year level that this list does not have")
     try:
         async with db.begin_nested():
             for row_id in known.keys() - kept:
                 await db.delete(known[row_id])
             await db.flush()
     except IntegrityError:
-        raise _conflict("levels", "A year level that is in use cannot be removed") from None
+        raise conflict("levels", "A year level that is in use cannot be removed") from None
     # Codes and places are unique in a program: free them all first, so two levels can swap.
     for index, row_id in enumerate(sorted(kept)):
         known[row_id].order, known[row_id].code = 1000 + index, f"moving.{index}"
@@ -112,11 +117,11 @@ async def save_program(auth: Authorized, data: ProgramIn, program_id: str | None
     row = None
     if program_id is not None:
         row = await db.scalar(select(Program).where(Program.id == program_id))
-        if row is None:
+        if row is None or not await allowed_at(auth, MANAGE, row.institution_id, None):
             raise ApiError(404, "not_found", "Not found.")
         if row.institution_id != data.institution_id:
             raise invalid("institutionId", "A program stays in its institution")
-    await _lock_institution(db, data.institution_id)
+    await _lock_institution(auth, data.institution_id)
     await _free_codes(db, Program, data.institution_id, [("code", data.code)], program_id or "")
     fields = data.model_dump(exclude={"levels", "removed_level_ids", "institution_id"})
     if row is None:
@@ -137,7 +142,7 @@ async def save_program(auth: Authorized, data: ProgramIn, program_id: str | None
     await _save_levels(auth, row.id, data)
     action = "m15.program.created" if program_id is None else "m15.program.updated"
     hidden = {"institution_id", "removed_level_ids"}
-    await _audit(auth, action, "program", row.id, list(data.model_dump(by_alias=True, exclude=hidden)))
+    await audit(auth, action, "program", row.id, list(data.model_dump(by_alias=True, exclude=hidden)))
     return ProgramOut.model_validate(row, from_attributes=True)
 
 
@@ -150,11 +155,11 @@ async def save_subject(auth: Authorized, data: SubjectIn, subject_id: str | None
     row = None
     if subject_id is not None:
         row = await db.scalar(select(Subject).where(Subject.id == subject_id))
-        if row is None:
+        if row is None or not await allowed_at(auth, MANAGE, row.institution_id, None):
             raise ApiError(404, "not_found", "Not found.")
         if row.institution_id != data.institution_id:
             raise invalid("institutionId", "A subject stays in its institution")
-    await _lock_institution(db, data.institution_id)
+    await _lock_institution(auth, data.institution_id)
     await _free_codes(db, Subject, data.institution_id, [("code", data.code)], subject_id or "")
     fields = {**data.model_dump(exclude={"institution_id"}), "credits": _credits(data)}
     if row is None:
@@ -173,14 +178,14 @@ async def save_subject(auth: Authorized, data: SubjectIn, subject_id: str | None
         row.updated_at = max(now, row.created_at)
     await db.flush()
     action = "m15.subject.created" if subject_id is None else "m15.subject.updated"
-    await _audit(auth, action, "subject", row.id, list(data.model_dump(by_alias=True, exclude={"institution_id"})))
+    await audit(auth, action, "subject", row.id, list(data.model_dump(by_alias=True, exclude={"institution_id"})))
     return SubjectOut.model_validate(row, from_attributes=True)
 
 
 async def add_structure(auth: Authorized, data: StructureIn) -> StructureOut:
     """All programs and subjects, or none of them."""
     db, now, tenant = auth.ctx.db, datetime.now(UTC), auth.ctx.tenant.tenant_id
-    await _lock_institution(db, data.institution_id)
+    await _lock_institution(auth, data.institution_id)
     wanted = [(f"programs.{i}.code", program.code) for i, program in enumerate(data.programs)]
     await _free_codes(db, Program, data.institution_id, wanted)
     wanted = [(f"subjects.{i}.code", subject.code) for i, subject in enumerate(data.subjects)]
@@ -203,7 +208,7 @@ async def add_structure(auth: Authorized, data: StructureIn) -> StructureOut:
         for order, level in enumerate(program.levels, start=1)
     )
     await db.flush()
-    await _audit(auth, "m15.structure.created", "institution", data.institution_id, ["programs", "subjects"])
+    await audit(auth, "m15.structure.created", "institution", data.institution_id, ["programs", "subjects"])
     return StructureOut(
         programs=[ProgramOut.model_validate(row, from_attributes=True) for row in programs],
         subjects=[SubjectOut.model_validate(row, from_attributes=True) for row in subjects],

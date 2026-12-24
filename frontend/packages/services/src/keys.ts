@@ -110,8 +110,15 @@ export const queryKeys = {
     yearLevels: (s: KeyScope) => scoped(s, "m15", "year-levels"),
     classGroups: (s: KeyScope) => scoped(s, "m15", "class-groups"),
     subjects: (s: KeyScope) => scoped(s, "m15", "subjects"),
-    subjectOfferings: (s: KeyScope, academicYearId: string | null) =>
-      scoped(s, "m15", "subject-offerings", academicYearId),
+    subjectOfferings: (
+      s: KeyScope,
+      academicYearId: string | null,
+      classGroupId: string | null = null,
+    ) =>
+      classGroupId === null
+        ? scoped(s, "m15", "subject-offerings", academicYearId)
+        : scoped(s, "m15", "subject-offerings", academicYearId, classGroupId),
+    teachers: (s: KeyScope) => scoped(s, "m15", "teachers"),
   },
   m16: {
     rooms: (s: KeyScope) => scoped(s, "m16", "rooms"),

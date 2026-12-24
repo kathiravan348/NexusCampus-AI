@@ -7,13 +7,13 @@ person works. Audit rows carry field names only (V-7).
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import and_, false, func, or_, select, text
+from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.exc import IntegrityError
 
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
-from nexus.modules.m01.models import Institution
+from nexus.modules.m01.places import allowed_at, in_places
 from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m47 import service
 from nexus.modules.m47.models import Position, StaffEmployment
@@ -34,8 +34,6 @@ MAX_MANAGERS = 50
 
 async def member_page(auth: Authorized, page: PageQuery) -> Page[StaffMemberOut]:
     """Staff profiles with names, only for the places where the caller holds the read right."""
-    scopes = auth.grants.scopes(service.READ)
-    within = {kind: [s.target_id for s in scopes if s.kind == kind] for kind in ("group", "institution", "campus")}
     statement = (
         select(
             RoleProfile.id.label("staff_profile_id"),
@@ -48,16 +46,10 @@ async def member_page(auth: Authorized, page: PageQuery) -> Page[StaffMemberOut]
             StaffEmployment.id.label("staff_employment_id"),
         )
         .join(Person, Person.id == RoleProfile.person_id)
-        .join(Institution, Institution.id == RoleProfile.institution_id)
         .outerjoin(StaffEmployment, StaffEmployment.staff_profile_id == RoleProfile.id)
         .where(
             RoleProfile.kind == "staff",
-            or_(
-                false(),
-                Institution.group_id.in_(within["group"]),
-                RoleProfile.institution_id.in_(within["institution"]),
-                RoleProfile.campus_id.in_(within["campus"]),
-            ),
+            in_places(auth, service.READ, RoleProfile.institution_id, RoleProfile.campus_id),
         )
         .order_by(Person.legal_name, RoleProfile.id)
     )
@@ -78,7 +70,7 @@ async def _check_position(auth: Authorized, data: PositionIn, own_id: str = "") 
         )
         if campus.first() is None:
             raise service.invalid("campusId")
-    if not await service.allowed_at(auth, service.MANAGE, data.institution_id, data.campus_id):
+    if not await allowed_at(auth, service.MANAGE, data.institution_id, data.campus_id):
         raise service.invalid("institutionId")
     taken = await db.scalar(
         select(Position.id).where(
@@ -128,7 +120,7 @@ async def _occupied(auth: Authorized, position_id: str, own_id: str = "") -> int
 
 async def update_position(auth: Authorized, position_id: str, key: str | None, body: bytes) -> PositionOut:
     row: Position = await _locked(auth, Position, position_id)
-    if not await service.allowed_at(auth, service.MANAGE, row.institution_id, row.campus_id):
+    if not await allowed_at(auth, service.MANAGE, row.institution_id, row.campus_id):
         raise service.not_found()
     service.require_key(key)
     data = service.parse(PositionIn, body)
@@ -279,7 +271,7 @@ async def _move(auth: Authorized, profile: RoleProfile, campus_id: str | None) -
         )
         if campus.first() is None:
             raise service.invalid("campusId")
-    if not await service.allowed_at(auth, service.MANAGE, profile.institution_id, campus_id):
+    if not await allowed_at(auth, service.MANAGE, profile.institution_id, campus_id):
         raise service.invalid("campusId")
     profile.campus_id = campus_id
     profile.updated_at = _now()

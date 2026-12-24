@@ -14,15 +14,16 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { allowedAt } from "./m02Granting";
 import { found } from "./route";
 import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
 /* Programs, year levels, subjects and starter templates (NEX-789): the same answers as `m15/writes.py`. */
 
-const MANAGE = { module: "M15", permission: "m15.structure.manage" } as const;
+export const MANAGE = { module: "M15", permission: "m15.structure.manage" } as const;
 type Coded = { readonly id: string; readonly institutionId: string; readonly code: string };
 
-function invalid(path: string, message: string): never {
+export function invalid(path: string, message: string): never {
   throw new ApiFailure("invalid_request", [{ path, message }]);
 }
 
@@ -30,6 +31,10 @@ function checkInstitution(viewer: Viewer, id: string, row?: Coded) {
   if (row && row.institutionId !== id) invalid("institutionId", "It stays in its institution");
   if (!ofTenant(mockDb.institutions, viewer.tenantId).some((entry) => entry.id === id)) {
     invalid("institutionId", "Institution does not belong to this tenant");
+  }
+  if (!allowedAt(viewer, MANAGE.permission, id, null)) {
+    if (row) throw new ApiFailure("not_found");
+    invalid("institutionId", "Institution does not belong to your place");
   }
 }
 
@@ -107,7 +112,7 @@ function levelRows(
   );
 }
 
-const upsert = <T extends { readonly id: string }>(rows: readonly T[], row: T): T[] =>
+export const upsert = <T extends { readonly id: string }>(rows: readonly T[], row: T): T[] =>
   rows.some((entry) => entry.id === row.id)
     ? rows.map((entry) => (entry.id === row.id ? row : entry))
     : [...rows, row];
@@ -162,7 +167,7 @@ async function saveSubject(viewer: Viewer, input: SubjectInput, old?: Subject) {
   return row;
 }
 
-const own = <T extends { readonly id: string; readonly tenantId: string }>(
+export const own = <T extends { readonly id: string; readonly tenantId: string }>(
   rows: readonly T[],
   viewer: Viewer,
   id: string | undefined,

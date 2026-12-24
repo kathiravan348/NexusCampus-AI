@@ -4935,6 +4935,170 @@
     "message": "Somebody just added one of these. Check the list and try again.",
     "description": "Error when a code of the template was taken in the meantime."
   },
+  "m15.class.edit": {
+    "message": "Edit class group",
+    "description": "Dialog title: change a class group."
+  },
+  "m15.class.homeroom": {
+    "message": "Homeroom teacher",
+    "description": "Label: the staff member who looks after this class group."
+  },
+  "m15.class.homeroomNone": {
+    "message": "No homeroom teacher",
+    "description": "Option: the class group has no homeroom teacher."
+  },
+  "m15.class.homeroomInvalid": {
+    "message": "Choose somebody who works at this institution now.",
+    "description": "Error on the homeroom teacher field."
+  },
+  "m15.class.levelInUse": {
+    "message": "Learners are already in this class group, so its year level stays.",
+    "description": "Error when the year level of a class group with learners is changed."
+  },
+  "m15.copy.open": {
+    "message": "Copy to another year",
+    "description": "Button and dialog title: copy class groups into another academic year."
+  },
+  "m15.copy.intro": {
+    "message": "Learners and teachers are not copied.",
+    "description": "Text below the title of the copy dialog."
+  },
+  "m15.copy.from": {
+    "message": "From year",
+    "description": "Label: the academic year that is copied."
+  },
+  "m15.copy.to": {
+    "message": "To year",
+    "description": "Label: the academic year that gets the class groups."
+  },
+  "m15.copy.groups": {
+    "message": "Class groups",
+    "description": "Heading of the class groups to copy."
+  },
+  "m15.copy.exists": {
+    "message": "Already in that year",
+    "description": "Hint: the other year has a class group with this code."
+  },
+  "m15.copy.empty": {
+    "message": "This year has no class groups.",
+    "description": "Shown when the chosen year has nothing to copy."
+  },
+  "m15.copy.needsYear": {
+    "message": "Add the other academic year in Institution setup first.",
+    "description": "Shown when the institution has only one academic year."
+  },
+  "m15.copy.withSubjects": {
+    "message": "Copy the subjects too",
+    "description": "Checkbox: also copy which subjects the class groups learn."
+  },
+  "m15.copy.withSubjectsHint": {
+    "message": "A subject taught in one term is copied for the whole year.",
+    "description": "Hint below the checkbox that copies subjects."
+  },
+  "m15.copy.submit": {
+    "message": "{count, plural, one {Copy # class group} other {Copy # class groups}}",
+    "description": "Submit button of the copy dialog. {count} is the number of chosen class groups."
+  },
+  "m15.copy.done": {
+    "message": "Class groups copied",
+    "description": "Notice after class groups were copied."
+  },
+  "m15.offering.add": {
+    "message": "Add subjects to a class",
+    "description": "Button and dialog title: choose the subjects that a class group learns."
+  },
+  "m15.offering.addIntro": {
+    "message": "Choose the subjects, and for each one a teacher and the periods a week. You can do that later too.",
+    "description": "Text below the title of the dialog that gives subjects to a class."
+  },
+  "m15.offering.group": {
+    "message": "Class group",
+    "description": "Label of the class group field and filter."
+  },
+  "m15.offering.allGroups": {
+    "message": "All class groups",
+    "description": "Option of the class group filter."
+  },
+  "m15.offering.noneInGroup": {
+    "message": "This class group has no subjects yet.",
+    "description": "Empty state when a class group is chosen."
+  },
+  "m15.offering.more": {
+    "message": "Not every subject is shown. Choose a class group to see all of its subjects.",
+    "description": "Shown when the list is longer than one page."
+  },
+  "m15.offering.noTeacher": {
+    "message": "No teacher yet",
+    "description": "Badge and option: nobody teaches this subject in this class."
+  },
+  "m15.offering.formerStaff": {
+    "message": "Former staff member",
+    "description": "Shown in place of a name when the person no longer works here."
+  },
+  "m15.offering.teacherOf": {
+    "message": "Teacher of {subject}",
+    "description": "Label of the teacher field. {subject} is the subject name."
+  },
+  "m15.offering.weeklyOf": {
+    "message": "{subject}: periods a week",
+    "description": "Label of the number field. {subject} is the subject name."
+  },
+  "m15.offering.weekly": {
+    "message": "Periods a week",
+    "description": "Label: how many periods a week the subject is taught."
+  },
+  "m15.offering.weeklyInvalid": {
+    "message": "Enter a whole number from 0 to 60.",
+    "description": "Error on the periods a week field."
+  },
+  "m15.offering.submit": {
+    "message": "{count, plural, one {Add # subject} other {Add # subjects}}",
+    "description": "Submit button. {count} is the number of chosen subjects."
+  },
+  "m15.offering.nothingLeft": {
+    "message": "This class group already has every subject.",
+    "description": "Shown when no subject is left to add."
+  },
+  "m15.offering.period": {
+    "message": "Part of the year",
+    "description": "Label: the term or semester in which the subject is taught."
+  },
+  "m15.offering.wholeYear": {
+    "message": "Whole year",
+    "description": "Option: the subject is taught during the whole academic year."
+  },
+  "m15.offering.overlap": {
+    "message": "The class group already has this subject in that part of the year.",
+    "description": "Error on the part of the year field."
+  },
+  "m15.offering.teachers": {
+    "message": "Teachers",
+    "description": "Heading of the list of teachers."
+  },
+  "m15.offering.teachersHint": {
+    "message": "Up to 10. The number is what they already teach this year.",
+    "description": "Hint above the list of teachers."
+  },
+  "m15.offering.remove": {
+    "message": "Remove",
+    "description": "Button: take a subject from a class group."
+  },
+  "m15.offering.removeNamed": {
+    "message": "Remove {name}",
+    "description": "Dialog title and button name. {name} is the subject and the class group."
+  },
+  "m15.offering.removeBody": {
+    "message": "The class group no longer learns this subject.",
+    "description": "Text of the dialog before a subject is removed from a class."
+  },
+  "m15.offering.removed": {
+    "message": "Subject removed from the class group",
+    "description": "Notice after a subject was removed from a class."
+  },
+  "m15.offering.inUse": {
+    "message": "This subject is in use in the timetable, marks, courses or plans, so it stays.",
+    "description": "Error when a used subject is removed from a class."
+  },
   "m15.starter.earlyYears": {
     "message": "Early years",
     "description": "Starter template: name of a program for children before school."

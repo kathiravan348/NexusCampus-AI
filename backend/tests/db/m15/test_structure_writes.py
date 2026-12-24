@@ -57,6 +57,9 @@ class Structure:
     def refuse(self, method: str, path: str, body: Any, status: int) -> str:
         return str(self.send(method, path, body, status)["error"]["details"][0]["path"])
 
+    def remove(self, url: str) -> int:
+        return self.client.delete(url, headers=csrf(self.client)).status_code
+
     def levels(self, program_id: str) -> list[dict[str, Any]]:
         rows = self.client.get(API + "year-levels", params={"pageSize": 200}).json()["items"]
         return sorted((row for row in rows if row["programId"] == program_id), key=lambda row: row["order"])

@@ -3,7 +3,15 @@
 from datetime import datetime
 from typing import Annotated, Any, Literal, Self
 
-from pydantic import BeforeValidator, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import (
+    AfterValidator,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 from pydantic_core import PydanticCustomError
 
 from nexus.core.schemas import Contract
@@ -94,6 +102,58 @@ class SubjectOfferingOut(Record, Timestamps):
     subject_id: Id
     staff_profile_ids: Annotated[list[Id], Field(max_length=10)]
     weekly_periods: Annotated[int, Field(ge=0, le=60)] | None
+
+
+class TeacherOut(Contract):
+    staff_profile_id: Id
+    name: Name
+    institution_id: Id
+    campus_id: Id | None
+
+
+def _unique(ids: list[str]) -> list[str]:
+    if len(set(ids)) != len(ids):
+        raise PydanticCustomError("duplicate_id", "An ID is used twice")
+    return ids
+
+
+WeeklyPeriods = Annotated[int, BeforeValidator(_json_integer), Field(strict=True, ge=0, le=60)]
+
+
+class OfferingFields(Input):
+    period_id: Id | None
+    staff_profile_ids: Annotated[list[Id], Field(max_length=10), AfterValidator(_unique)]
+    weekly_periods: WeeklyPeriods | None
+
+
+class OfferingIn(OfferingFields):
+    subject_id: Id
+
+
+class OfferingsIn(Input):
+    class_group_id: Id
+    offerings: Annotated[list[OfferingIn], Field(min_length=1, max_length=40)]
+
+
+class OfferingUpdateIn(OfferingFields):
+    pass
+
+
+class OfferingsOut(Contract):
+    subject_offerings: list[SubjectOfferingOut]
+
+
+class GroupCopyIn(Input):
+    """Copies class groups into another academic year, without learners and teachers."""
+
+    academic_year_id: Id
+    class_group_ids: Annotated[list[Id], Field(min_length=1, max_length=200), AfterValidator(_unique)]
+    with_subjects: Annotated[bool, Field(strict=True)]
+
+
+class GroupCopyOut(Contract):
+    class_groups: list[ClassGroupOut]
+    subject_offerings: list[SubjectOfferingOut]
 
 
 def _unique_codes(rows: list[Any], path: str) -> None:

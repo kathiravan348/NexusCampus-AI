@@ -15,9 +15,10 @@ from sqlalchemy import Select, func, or_, select, update
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery
-from nexus.core.permissions import Authorized, Resource
+from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Institution
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.models import OnboardingTask, Position, StaffEmployment
 from nexus.modules.m47.schemas import (
@@ -188,14 +189,6 @@ async def staff_place(auth: Authorized, permission: str, profile_id: str) -> Rol
     if profile is None or not await allowed_at(auth, permission, profile.institution_id, profile.campus_id):
         return None
     return profile
-
-
-async def allowed_at(auth: Authorized, permission: str, institution_id: str, campus_id: str | None) -> bool:
-    group = await auth.ctx.db.execute(select(Institution.group_id).where(Institution.id == institution_id))
-    row = group.first()
-    return row is not None and auth.grants.allows(
-        permission, Resource(group_id=row.group_id, institution_id=institution_id, campus_id=campus_id)
-    )
 
 
 async def refresh_filled(auth: Authorized, *position_ids: str | None) -> None:
