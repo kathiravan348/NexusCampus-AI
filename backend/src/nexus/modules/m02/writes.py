@@ -16,6 +16,7 @@ from nexus.core.events import emit_event
 from nexus.core.ids import new_id
 from nexus.core.permissions import CODES, Authorized, require
 from nexus.modules.m02.directory import assignment_out
+from nexus.modules.m02.family_invites import invite_person
 from nexus.modules.m02.granting import manages_account, may_define, may_give, may_redefine
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.schemas import (
@@ -82,15 +83,8 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
             raise invalid("staffProfile", "This role is not a staff role")
         await staff_place(auth, data.staff_profile, "staffProfile.")
     now = datetime.now(UTC)
-    person_id, user_id = new_id("per"), new_id("usr")
-    await db.execute(
-        text(
-            "INSERT INTO people (id, tenant_id, legal_name, is_minor, email, retention_state, created_at, "
-            "updated_at) "
-            "VALUES (:id, :t, :name, false, :e, 'active', :now, :now)"
-        ),
-        {"id": person_id, "t": tenant, "name": data.legal_name.strip(), "e": email, "now": now},
-    )
+    user_id = new_id("usr")
+    person_id, name = await invite_person(auth, data, role, email, now)
     await db.execute(
         text(
             "INSERT INTO users (id, tenant_id, person_id, email, status, mfa_enabled, passkey_count, "
@@ -117,7 +111,8 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
     )
     if data.staff_profile is not None:
         await add_staff_profile(auth, person_id, data.staff_profile)
-    await audit(auth, "m02.user.invited", "user", user_id, ["email", "roleId", "scope"])
+    fields = ["email", "roleId", "scope"] + (["personId"] if data.person_id else [])
+    await audit(auth, "m02.user.invited", "user", user_id, fields)
     await emit_event(
         db,
         auth.ctx.tenant,
@@ -126,7 +121,7 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
         correlation_id=user_id,
         payload={"userId": user_id},
     )
-    await kc.invite(tenant_id=tenant, email=email, legal_name=data.legal_name.strip())
+    await kc.invite(tenant_id=tenant, email=email, legal_name=name)
     user = await user_out(db, user_id)
     assert user is not None
     return user

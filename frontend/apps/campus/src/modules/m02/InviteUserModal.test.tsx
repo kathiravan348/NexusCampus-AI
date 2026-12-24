@@ -1,4 +1,4 @@
-import { CAMPUS, TENANT, roleId } from "@nexus/mocks";
+import { CAMPUS, TENANT, PERSON, mockDb, roleId } from "@nexus/mocks";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -61,6 +61,23 @@ describe("InviteUserModal", () => {
     expect(within(dialog).queryByLabelText(/Works here/)).not.toBeInTheDocument();
   });
 
+  it("invites the selected learner without creating another person", async () => {
+    const learner = mockDb.people.find((p) => p.id === PERSON.lsRohan)!;
+    learner.email = "rohan795@example.edu";
+    const before = mockDb.people.length;
+    const dialog = await openInvite();
+    await choose(dialog, /Role/, roleId(TENANT.littleSteps, "learner"));
+    await choose(dialog, /Person on record/, learner.id);
+    await choose(dialog, /Applies to/, "own");
+    expect(within(dialog).getByLabelText(/Email/)).toHaveValue(learner.email);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
+    await waitFor(() =>
+      expect(mockDb.users.some((u) => u.personId === learner.id && u.status === "invited")).toBe(
+        true,
+      ),
+    );
+    expect(mockDb.people).toHaveLength(before);
+  });
   it("validates required fields and a duplicate email", async () => {
     const dialog = await openInvite();
     fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
@@ -73,6 +90,7 @@ describe("InviteUserModal", () => {
       target: { value: "priya.raman@littlesteps.example.edu" },
     });
     await choose(dialog, /Role/, roleId(TENANT.littleSteps, "guardian"));
+    await choose(dialog, /Person on record/, PERSON.lsSunita);
     await choose(dialog, /Applies to/, "own");
     fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
     expect(

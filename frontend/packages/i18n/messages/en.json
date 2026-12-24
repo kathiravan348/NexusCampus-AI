@@ -475,6 +475,18 @@
     "message": "No users match.",
     "description": "Empty state when no users match the search or filter."
   },
+  "m02.invite.record": {
+    "message": "Person on record",
+    "description": "Existing account invitation form. Person on record"
+  },
+  "m02.invite.recordHint": {
+    "message": "Choose a person with a recorded email and a current profile for this role. Invitations require a live institution.",
+    "description": "Existing account invitation form. Choose a person with a recorded email and a current profile for this role. Invitations require a live institution."
+  },
+  "m02.invite.recordRefused": {
+    "message": "Check the role, current links, email, account status and institution access.",
+    "description": "Existing account invitation form. Check the role, current links, email, account status and institution access."
+  },
   "m02.invite.title": {
     "message": "Invite user",
     "description": "Title of the invite user dialog."

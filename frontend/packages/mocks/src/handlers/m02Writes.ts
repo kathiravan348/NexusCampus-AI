@@ -1,5 +1,4 @@
 import {
-  PersonSchema,
   RoleAssignmentSchema,
   RoleSchema,
   SessionSchema,
@@ -40,6 +39,7 @@ import {
   writeRoute,
 } from "./m02Store";
 import { found, ok } from "./route";
+import { invitePerson } from "./familyInvites";
 
 const USER_MANAGE = "m02.user.invite";
 const ROLE_MANAGE = ADMIN_PERMISSION;
@@ -47,7 +47,7 @@ const SSO_MANAGE = "m02.sso.manage";
 
 /** M02 writes (NEX-016): invite, status, custom roles, assignments, session revoke, SSO settings. */
 export const m02WriteHandlers = [
-  /** Invite: a new person + `invited` user + first role assignment. Duplicate email → 409. */
+  /** Invite: an existing family member or a new person + `invited` user + first role assignment. Duplicate email → 409. */
   writeRoute("post", "/users/invite", USER_MANAGE, async (ctx) => {
     const { tenantId } = ctx.viewer;
     const input = await readBody(ctx.request, InviteUserInputSchema);
@@ -69,20 +69,7 @@ export const m02WriteHandlers = [
       assertStaffPlace(ctx.viewer, input.staffProfile, "staffProfile.");
     }
     const now = new Date().toISOString();
-    const person = PersonSchema.parse({
-      id: newId("per"),
-      tenantId,
-      legalName: input.legalName,
-      preferredName: null,
-      dateOfBirth: null,
-      isMinor: false,
-      email,
-      phone: null,
-      preferredLocale: null,
-      retentionState: "active",
-      createdAt: now,
-      updatedAt: now,
-    });
+    const person = invitePerson(ctx.viewer, input, role, email, now);
     const user = UserSchema.parse({
       id: newId("usr"),
       tenantId,
@@ -108,7 +95,7 @@ export const m02WriteHandlers = [
       grantedBy: ctx.viewer.userId,
       createdAt: now,
     });
-    (mockDb.people as Person[]).push(person);
+    if (!input.personId) (mockDb.people as Person[]).push(person);
     (mockDb.users as User[]).push(user);
     (mockDb.roleAssignments as RoleAssignment[]).push(assignment);
     if (input.staffProfile) await addStaffProfile(ctx.viewer, person.id, input.staffProfile);
@@ -116,6 +103,7 @@ export const m02WriteHandlers = [
       "email",
       "roleId",
       "scope",
+      ...(input.personId ? ["personId"] : []),
     ]);
     return created(user);
   }),
