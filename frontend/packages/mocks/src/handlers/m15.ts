@@ -12,6 +12,7 @@ import { HttpResponse, http, type JsonBodyType } from "msw";
 import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { m15WriteHandlers } from "./m15Writes";
 import { API_BASE, found, get, list, param } from "./route";
 
 const M = { module: "M15", permission: "m15.structure.read" } as const;
@@ -42,6 +43,7 @@ async function readClassGroupInput(request: Request): Promise<ClassGroupInput> {
 }
 
 export const m15Handlers = [
+  ...m15WriteHandlers,
   get("/programs", M, (ctx) =>
     list(ctx, ofTenant(mockDb.programs, ctx.viewer.tenantId), pageSchema(ProgramSchema)),
   ),

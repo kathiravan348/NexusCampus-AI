@@ -12,7 +12,7 @@ import { SubjectsTab } from "./SubjectsTab";
 
 /**
  * Academic structure (M15, L1): programs with year levels and class groups, subjects and
- * academic-year offerings. Cached lists stay readable offline; adding class groups needs a
+ * academic-year offerings. Cached lists stay readable offline; every change needs a
  * connection and `m15.structure.manage`.
  */
 export function StructurePage() {
@@ -86,7 +86,7 @@ export function StructurePage() {
           {
             value: "subjects",
             label: t("m15.structure.tabSubjects"),
-            content: <SubjectsTab />,
+            content: <SubjectsTab canManage={canManage} online={online} />,
           },
         ]}
       />

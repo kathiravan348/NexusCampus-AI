@@ -182,10 +182,13 @@ Available from **Learners** and **Families** in the menu. Administrators and tea
 - Guardian pickup rights appear as **Pickup allowed**, **Pickup not allowed**, or the **Court restricted** warning badge. The **Court order note** appears only for roles allowed to see restricted family details; teachers and guardians still see the **Court restricted** badge without the note.
 
 ## Academic structure
-Available from **Academic structure** in the menu to administrators, teachers, parents/guardians, and learners. Cached lists stay readable offline (showing **Last synced …** under the heading), while creating a class group requires an internet connection.
+Available from **Academic structure** in the menu to administrators, teachers, parents/guardians, and learners. Cached lists stay readable offline (showing **Last synced …** under the heading), while every change requires an internet connection.
 
 - **Programs & classes** lists each program (with its type and code), its year levels in order, and the class groups in each year level (code, type, and capacity). Batches not linked to a year level appear under **No year level**.
 - Administrators see **Add class group** to create a class group by picking **Program**, **Academic year**, optional **Year level** and **Campus**, **Type**, **Code**, **Name**, and optional **Capacity**, then choosing **Create class group**. A duplicate code in the same academic year is refused. While offline, **Add class group** is disabled with **You are offline**.
+- **Starting from empty:** administrators choose **Use a starter template** to add programs, year levels and subjects that suit the type of institution. Every row is ticked; clear those you do not need. Rows marked **Already there** are left alone. Names are saved in the language you are using, and you can change them later.
+- **Add program** creates a program with its **Name**, **Code**, **Type**, **Duration in years** and **Year levels, in order**. Use the arrows to change the order, which decides where learners move at year end. **Edit** on a program changes the same fields. A year level that classes, learners, applications or fees use cannot be removed. Clear **In use** to stop offering a program for new classes; its records stay.
+- On **Subjects**, **Add subject** and **Edit** set the **Name**, **Code**, **Type**, **Credits** and **In use**. A code can be used only once in an institution, for programs and for subjects.
 - **Subjects** lists the institution's subjects (name, code, type, and credits where used) and **Subject offerings**, which can be filtered by **Academic year** (or **All academic years**).
 - When Nexus Assist is switched on for your institution and you are online, **Ask Assist** opens **Nexus Assist** from the page header.
 

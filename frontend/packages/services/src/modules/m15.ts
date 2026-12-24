@@ -2,14 +2,18 @@ import {
   ClassGroupSchema,
   PAGE_SIZE_MAX,
   ProgramSchema,
+  StructureResultSchema,
   SubjectOfferingSchema,
   SubjectSchema,
   YearLevelSchema,
   pageSchema,
-  type ClassGroup,
   type ClassGroupInput,
+  type ProgramInput,
+  type StructureInput,
+  type SubjectInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Parser } from "../client";
 import { queryKeys } from "../keys";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
@@ -53,16 +57,58 @@ export function useSubjectOfferings(academicYearId: string | null = null) {
   );
 }
 
-/** Creates a class group (M15, L1: online save) and invalidates all M15 queries for the session. */
-export function useCreateClassGroup() {
+/** One online write (M15, L1) that refreshes everything of M15 for the session. */
+function useStructureWrite<Input, Output>(
+  request: (input: Input) => { method: "POST" | "PUT"; path: string; body: unknown },
+  schema: Parser<Output>,
+) {
   const { client } = useServices();
   const { session } = useSession();
   const qc = useQueryClient();
-  return useMutation<ClassGroup, Error, ClassGroupInput>({
-    mutationFn: (body) => client.send("POST", "/class-groups", body, ClassGroupSchema),
+  return useMutation<Output, Error, Input>({
+    mutationFn: (input) => {
+      const { method, path, body } = request(input);
+      return client.send(method, path, body, schema);
+    },
     onSuccess: async () => {
       if (!session) return;
       await qc.invalidateQueries({ queryKey: queryKeys.m15.programs(session).slice(0, -1) });
     },
   });
+}
+
+/** `id` null creates; else the row with that id is replaced. */
+const saveAt = <T>(leaf: string, { id, input }: { id: string | null; input: T }) =>
+  id === null
+    ? ({ method: "POST", path: leaf, body: input } as const)
+    : ({ method: "PUT", path: `${leaf}/${encodeURIComponent(id)}`, body: input } as const);
+
+export function useCreateClassGroup() {
+  return useStructureWrite(
+    (body: ClassGroupInput) => ({ method: "POST", path: "/class-groups", body }),
+    ClassGroupSchema,
+  );
+}
+
+/** Creates or replaces a program with all its year levels, in order. */
+export function useSaveProgram() {
+  return useStructureWrite(
+    (save: { id: string | null; input: ProgramInput }) => saveAt("/programs", save),
+    ProgramSchema,
+  );
+}
+
+export function useSaveSubject() {
+  return useStructureWrite(
+    (save: { id: string | null; input: SubjectInput }) => saveAt("/subjects", save),
+    SubjectSchema,
+  );
+}
+
+/** Adds the programs and subjects of a starter template, all or none. */
+export function useAddStructure() {
+  return useStructureWrite(
+    (body: StructureInput) => ({ method: "POST", path: "/academic-structure", body }),
+    StructureResultSchema,
+  );
 }

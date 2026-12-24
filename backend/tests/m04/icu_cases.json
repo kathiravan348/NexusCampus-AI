@@ -300,6 +300,10 @@
     "valid": true
   },
   {
+    "text": "0 से 60 के बीच, 0.5 के अंतर से संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "0 से 999 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
@@ -329,6 +333,10 @@
   },
   {
     "text": "0 முதல் 5000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 60 வரை, 0.5 இடைவெளியில் எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -376,6 +384,10 @@
     "valid": true
   },
   {
+    "text": "1 to 10. Leave empty for a course without a fixed length.",
+    "valid": true
+  },
+  {
     "text": "1 और 4000 के बीच पूर्ण घंटे दर्ज करें",
     "valid": true
   },
@@ -412,7 +424,15 @@
     "valid": true
   },
   {
+    "text": "1 से 10 के बीच पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 1000 वर्णों का अस्वीकृति कारण दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "1 से 10। निश्चित अवधि न हो तो खाली छोड़ें।",
     "valid": true
   },
   {
@@ -488,7 +508,15 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 10 வரை. நிலையான கால அளவு இல்லையெனில் காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 10 வரையிலான முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 10 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -857,6 +885,10 @@
   },
   {
     "text": "A webhook tells another system when something happens here. Only the host is shown, because the full address can hold a key.",
+    "valid": true
+  },
+  {
+    "text": "A year level that classes, learners, applications or fees use cannot be removed.",
     "valid": true
   },
   {
@@ -1896,6 +1928,10 @@
     "valid": true
   },
   {
+    "text": "Accountancy",
+    "valid": true
+  },
+  {
     "text": "Accounting",
     "valid": true
   },
@@ -2308,6 +2344,10 @@
     "valid": true
   },
   {
+    "text": "Add program",
+    "valid": true
+  },
+  {
     "text": "Add rating",
     "valid": true
   },
@@ -2360,6 +2400,10 @@
     "valid": true
   },
   {
+    "text": "Add subject",
+    "valid": true
+  },
+  {
     "text": "Add subscription",
     "valid": true
   },
@@ -2409,6 +2453,10 @@
   },
   {
     "text": "Add when the nap ended, after it started.",
+    "valid": true
+  },
+  {
+    "text": "Add year level",
     "valid": true
   },
   {
@@ -2529,6 +2577,10 @@
   },
   {
     "text": "Advance to next round",
+    "valid": true
+  },
+  {
+    "text": "Advanced",
     "valid": true
   },
   {
@@ -2905,6 +2957,10 @@
   },
   {
     "text": "Already revoked. Close this dialog and reload to see the latest status.",
+    "valid": true
+  },
+  {
+    "text": "Already there",
     "valid": true
   },
   {
@@ -3464,6 +3520,10 @@
     "valid": true
   },
   {
+    "text": "Art and craft",
+    "valid": true
+  },
+  {
     "text": "As needed",
     "valid": true
   },
@@ -4000,6 +4060,10 @@
     "valid": true
   },
   {
+    "text": "Bachelor's degree",
+    "valid": true
+  },
+  {
     "text": "Back",
     "valid": true
   },
@@ -4164,6 +4228,10 @@
     "valid": true
   },
   {
+    "text": "Beginner",
+    "valid": true
+  },
+  {
     "text": "Behaviour, counselling, safeguarding cases and risk signals.",
     "valid": true
   },
@@ -4205,6 +4273,10 @@
   },
   {
     "text": "Billed every year",
+    "valid": true
+  },
+  {
+    "text": "Biology",
     "valid": true
   },
   {
@@ -4964,6 +5036,10 @@
     "valid": true
   },
   {
+    "text": "Certificate course",
+    "valid": true
+  },
+  {
     "text": "Certificate valid until {time}",
     "valid": true
   },
@@ -5297,6 +5373,10 @@
   },
   {
     "text": "Chemical use",
+    "valid": true
+  },
+  {
+    "text": "Chemistry",
     "valid": true
   },
   {
@@ -5880,6 +5960,10 @@
     "valid": true
   },
   {
+    "text": "Choose what your institution offers. Names are saved in the language you use now, and you can change everything later.",
+    "valid": true
+  },
+  {
     "text": "Choose when the drive opens",
     "valid": true
   },
@@ -5973,6 +6057,10 @@
   },
   {
     "text": "Clear the filters to check the chain.",
+    "valid": true
+  },
+  {
+    "text": "Clear this to stop offering it for new classes. Old records stay.",
     "valid": true
   },
   {
@@ -6353,6 +6441,10 @@
   },
   {
     "text": "Composted waste",
+    "valid": true
+  },
+  {
+    "text": "Computer science",
     "valid": true
   },
   {
@@ -7264,6 +7356,10 @@
     "valid": true
   },
   {
+    "text": "Credits",
+    "valid": true
+  },
+  {
     "text": "Credits (optional)",
     "valid": true
   },
@@ -8040,6 +8136,10 @@
     "valid": true
   },
   {
+    "text": "Diploma course",
+    "valid": true
+  },
+  {
     "text": "Direct",
     "valid": true
   },
@@ -8564,6 +8664,10 @@
     "valid": true
   },
   {
+    "text": "Duration in years",
+    "valid": true
+  },
+  {
     "text": "During an emergency",
     "valid": true
   },
@@ -8645,6 +8749,10 @@
   },
   {
     "text": "Earnings",
+    "valid": true
+  },
+  {
+    "text": "Economics",
     "valid": true
   },
   {
@@ -8760,6 +8868,10 @@
     "valid": true
   },
   {
+    "text": "Edit program",
+    "valid": true
+  },
+  {
     "text": "Edit quantity",
     "valid": true
   },
@@ -8785,6 +8897,10 @@
   },
   {
     "text": "Edit sports team",
+    "valid": true
+  },
+  {
+    "text": "Edit subject",
     "valid": true
   },
   {
@@ -9188,6 +9304,10 @@
     "valid": true
   },
   {
+    "text": "English",
+    "valid": true
+  },
+  {
     "text": "Enquiries",
     "valid": true
   },
@@ -9373,6 +9493,10 @@
   },
   {
     "text": "Enter a note when the counted quantity differs from the expected quantity.",
+    "valid": true
+  },
+  {
+    "text": "Enter a number from 0 to 60, in steps of 0.5.",
     "valid": true
   },
   {
@@ -9749,6 +9873,10 @@
   },
   {
     "text": "Enter a whole number from 1 to 10",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 1 to 10.",
     "valid": true
   },
   {
@@ -10405,6 +10533,10 @@
   },
   {
     "text": "Exam papers",
+    "valid": true
+  },
+  {
+    "text": "Exam preparation",
     "valid": true
   },
   {
@@ -11136,6 +11268,10 @@
     "valid": true
   },
   {
+    "text": "Foundation",
+    "valid": true
+  },
+  {
     "text": "Framework: {name}",
     "valid": true
   },
@@ -11469,6 +11605,10 @@
   },
   {
     "text": "Grade levels",
+    "valid": true
+  },
+  {
+    "text": "Grade {number}",
     "valid": true
   },
   {
@@ -12476,6 +12616,10 @@
     "valid": true
   },
   {
+    "text": "Intermediate",
+    "valid": true
+  },
+  {
     "text": "Internal only",
     "valid": true
   },
@@ -13197,6 +13341,10 @@
   },
   {
     "text": "Language",
+    "valid": true
+  },
+  {
+    "text": "Language and early reading",
     "valid": true
   },
   {
@@ -13928,6 +14076,10 @@
     "valid": true
   },
   {
+    "text": "Lower kindergarten",
+    "valid": true
+  },
+  {
     "text": "Lower-middle income",
     "valid": true
   },
@@ -14540,6 +14692,10 @@
     "valid": true
   },
   {
+    "text": "Master's degree",
+    "valid": true
+  },
+  {
     "text": "Mastered",
     "valid": true
   },
@@ -14565,6 +14721,10 @@
   },
   {
     "text": "Matched fields",
+    "valid": true
+  },
+  {
+    "text": "Mathematics",
     "valid": true
   },
   {
@@ -14896,6 +15056,10 @@
     "valid": true
   },
   {
+    "text": "Middle school",
+    "valid": true
+  },
+  {
     "text": "Mild",
     "valid": true
   },
@@ -15116,6 +15280,14 @@
     "valid": true
   },
   {
+    "text": "Move year level {place, number} down",
+    "valid": true
+  },
+  {
+    "text": "Move year level {place, number} up",
+    "valid": true
+  },
+  {
     "text": "Move {option} down",
     "valid": true
   },
@@ -15141,6 +15313,10 @@
   },
   {
     "text": "Multiple choice",
+    "valid": true
+  },
+  {
+    "text": "Music and movement",
     "valid": true
   },
   {
@@ -17140,6 +17316,10 @@
     "valid": true
   },
   {
+    "text": "No year levels. A course or batch can run without them.",
+    "valid": true
+  },
+  {
     "text": "No-show",
     "valid": true
   },
@@ -17520,7 +17700,15 @@
     "valid": true
   },
   {
+    "text": "Numbers and shapes",
+    "valid": true
+  },
+  {
     "text": "Numeracy",
+    "valid": true
+  },
+  {
+    "text": "Nursery",
     "valid": true
   },
   {
@@ -17789,6 +17977,10 @@
   },
   {
     "text": "Online academy",
+    "valid": true
+  },
+  {
+    "text": "Online course",
     "valid": true
   },
   {
@@ -18132,6 +18324,10 @@
     "valid": true
   },
   {
+    "text": "Optional. 0 to 60, in steps of 0.5.",
+    "valid": true
+  },
+  {
     "text": "Optional. Whole number from 1 to 2,000.",
     "valid": true
   },
@@ -18301,6 +18497,10 @@
   },
   {
     "text": "Outcomes could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Outdoor play",
     "valid": true
   },
   {
@@ -19132,6 +19332,14 @@
     "valid": true
   },
   {
+    "text": "Physical education",
+    "valid": true
+  },
+  {
+    "text": "Physics",
+    "valid": true
+  },
+  {
     "text": "Pick a child and a day to see the diary.",
     "valid": true
   },
@@ -19480,11 +19688,19 @@
     "valid": true
   },
   {
+    "text": "Practical work",
+    "valid": true
+  },
+  {
     "text": "Practice",
     "valid": true
   },
   {
     "text": "Practice feedback",
+    "valid": true
+  },
+  {
+    "text": "Practice tests",
     "valid": true
   },
   {
@@ -19577,6 +19793,10 @@
   },
   {
     "text": "Primary action",
+    "valid": true
+  },
+  {
+    "text": "Primary school",
     "valid": true
   },
   {
@@ -19716,11 +19936,19 @@
     "valid": true
   },
   {
+    "text": "Programs",
+    "valid": true
+  },
+  {
     "text": "Programs & classes",
     "valid": true
   },
   {
     "text": "Programs and class groups for this institution will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Programs and subjects added",
     "valid": true
   },
   {
@@ -19761,6 +19989,10 @@
   },
   {
     "text": "Project title",
+    "valid": true
+  },
+  {
+    "text": "Project work",
     "valid": true
   },
   {
@@ -21148,6 +21380,10 @@
     "valid": true
   },
   {
+    "text": "Remove year level {place, number}",
+    "valid": true
+  },
+  {
     "text": "Remove {name}?",
     "valid": true
   },
@@ -21957,6 +22193,10 @@
   },
   {
     "text": "Revised marks: {marks}",
+    "valid": true
+  },
+  {
+    "text": "Revision",
     "valid": true
   },
   {
@@ -22820,6 +23060,10 @@
     "valid": true
   },
   {
+    "text": "Science",
+    "valid": true
+  },
+  {
     "text": "Score",
     "valid": true
   },
@@ -22924,6 +23168,10 @@
     "valid": true
   },
   {
+    "text": "Second language",
+    "valid": true
+  },
+  {
     "text": "Second nationality (optional)",
     "valid": true
   },
@@ -22933,6 +23181,10 @@
   },
   {
     "text": "Secondary",
+    "valid": true
+  },
+  {
+    "text": "Secondary school",
     "valid": true
   },
   {
@@ -23280,6 +23532,10 @@
     "valid": true
   },
   {
+    "text": "Semester {number}",
+    "valid": true
+  },
+  {
     "text": "Semesters",
     "valid": true
   },
@@ -23381,6 +23637,10 @@
   },
   {
     "text": "Sends:",
+    "valid": true
+  },
+  {
+    "text": "Senior secondary school",
     "valid": true
   },
   {
@@ -23924,6 +24184,10 @@
     "valid": true
   },
   {
+    "text": "Skills course",
+    "valid": true
+  },
+  {
     "text": "Skip",
     "valid": true
   },
@@ -23964,6 +24228,10 @@
     "valid": true
   },
   {
+    "text": "Social studies",
+    "valid": true
+  },
+  {
     "text": "Software version {version}",
     "valid": true
   },
@@ -23989,6 +24257,14 @@
   },
   {
     "text": "Some parts are slower than usual.",
+    "valid": true
+  },
+  {
+    "text": "Somebody changed the year levels while you were editing. Close this and open the program again.",
+    "valid": true
+  },
+  {
+    "text": "Somebody just added one of these. Check the list and try again.",
     "valid": true
   },
   {
@@ -25612,6 +25888,10 @@
     "valid": true
   },
   {
+    "text": "The first level comes first at year end. Use the arrows to change the order.",
+    "valid": true
+  },
+  {
     "text": "The first week of the year has only holidays and weekend days.",
     "valid": true
   },
@@ -25904,6 +26184,10 @@
     "valid": true
   },
   {
+    "text": "Theory",
+    "valid": true
+  },
+  {
     "text": "There are no open invoices available for payment.",
     "valid": true
   },
@@ -26013,6 +26297,14 @@
   },
   {
     "text": "This clock event could not be recorded. Refresh and check your events.",
+    "valid": true
+  },
+  {
+    "text": "This code already exists in the institution.",
+    "valid": true
+  },
+  {
+    "text": "This code is used twice.",
     "valid": true
   },
   {
@@ -27356,6 +27648,10 @@
     "valid": true
   },
   {
+    "text": "Upper kindergarten",
+    "valid": true
+  },
+  {
     "text": "Uppercase",
     "valid": true
   },
@@ -27393,6 +27689,10 @@
   },
   {
     "text": "Use a public https:// address with a website name, not a number or an internal name.",
+    "valid": true
+  },
+  {
+    "text": "Use a starter template",
     "valid": true
   },
   {
@@ -28856,6 +29156,10 @@
     "valid": true
   },
   {
+    "text": "Work placement",
+    "valid": true
+  },
+  {
     "text": "Worked: {duration}",
     "valid": true
   },
@@ -28865,6 +29169,10 @@
   },
   {
     "text": "Working",
+    "valid": true
+  },
+  {
+    "text": "Workplace skills",
     "valid": true
   },
   {
@@ -28981,6 +29289,10 @@
   },
   {
     "text": "Year level",
+    "valid": true
+  },
+  {
+    "text": "Year levels, in order",
     "valid": true
   },
   {
@@ -29848,6 +30160,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {Add} one {Add # item} other {Add # items}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {No captions} one {# caption track} other {# caption tracks}}",
     "valid": true
   },
@@ -29904,11 +30220,19 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {जोड़ें} one {# आइटम जोड़ें} other {# आइटम जोड़ें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {இந்தச் சாதனத்தில் எந்த மாற்றமும் காத்திருக்கவில்லை.} one {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றம் இழக்கப்படும்.} other {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றங்கள் இழக்கப்படும்.}}",
     "valid": true
   },
   {
     "text": "{count, plural, =0 {இன்னும் எந்தக் கற்பவரின் முன்னேற்றமும் பதிவாகவில்லை} one {# கற்பவரின் முன்னேற்றம் பதிவாகியுள்ளது} other {# கற்பவர்களின் முன்னேற்றம் பதிவாகியுள்ளது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {சேர்} one {# உருப்படியைச் சேர்} other {# உருப்படிகளைச் சேர்}}",
     "valid": true
   },
   {
@@ -32400,6 +32724,10 @@
     "valid": true
   },
   {
+    "text": "{name} — திருத்து",
+    "valid": true
+  },
+  {
     "text": "{number} · {total}",
     "valid": true
   },
@@ -33321,6 +33649,10 @@
   },
   {
     "text": "अंकित",
+    "valid": true
+  },
+  {
+    "text": "अंग्रेज़ी",
     "valid": true
   },
   {
@@ -34324,6 +34656,10 @@
     "valid": true
   },
   {
+    "text": "अपर किंडरगार्टन",
+    "valid": true
+  },
+  {
     "text": "अपलोड करें",
     "valid": true
   },
@@ -35144,6 +35480,10 @@
     "valid": true
   },
   {
+    "text": "अभ्यास परीक्षाएँ",
+    "valid": true
+  },
+  {
     "text": "अभ्यास प्रतिक्रिया",
     "valid": true
   },
@@ -35165,6 +35505,10 @@
   },
   {
     "text": "अमान्य मान",
+    "valid": true
+  },
+  {
+    "text": "अर्थशास्त्र",
     "valid": true
   },
   {
@@ -35201,6 +35545,10 @@
   },
   {
     "text": "अवधि (मिनट)",
+    "valid": true
+  },
+  {
+    "text": "अवधि (वर्ष)",
     "valid": true
   },
   {
@@ -35796,6 +36144,10 @@
     "valid": true
   },
   {
+    "text": "आधार",
+    "valid": true
+  },
+  {
     "text": "आने वाले",
     "valid": true
   },
@@ -36177,6 +36529,10 @@
   },
   {
     "text": "आपके व्यवस्थापक इसे AI सेटिंग में चालू कर सकते हैं। बाकी सब सामान्य रूप से काम करता है।",
+    "valid": true
+  },
+  {
+    "text": "आपके संपादन के दौरान किसी ने वर्ष स्तर बदल दिए। इसे बंद करके कार्यक्रम फिर से खोलें।",
     "valid": true
   },
   {
@@ -36841,6 +37197,10 @@
   },
   {
     "text": "इनकार किया",
+    "valid": true
+  },
+  {
+    "text": "इनमें से एक अभी किसी ने जोड़ दिया। सूची देखें और फिर से कोशिश करें।",
     "valid": true
   },
   {
@@ -37772,6 +38132,10 @@
     "valid": true
   },
   {
+    "text": "इसे सहेजा नहीं जा सका। फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "इसे स्थानांतरित किया जा रहा है या यह NexusCampus छोड़ रहा है। आप अभी भी साइन इन कर सकते हैं और सब कुछ पढ़ सकते हैं, लेकिन बदलाव सहेजे नहीं जाते।",
     "valid": true
   },
@@ -37817,6 +38181,10 @@
   },
   {
     "text": "उच्च प्राथमिकता",
+    "valid": true
+  },
+  {
+    "text": "उच्च माध्यमिक विद्यालय",
     "valid": true
   },
   {
@@ -37997,6 +38365,10 @@
   },
   {
     "text": "उधारकर्ता चुनें",
+    "valid": true
+  },
+  {
+    "text": "उन्नत",
     "valid": true
   },
   {
@@ -38936,6 +39308,10 @@
     "valid": true
   },
   {
+    "text": "ऑनलाइन पाठ्यक्रम",
+    "valid": true
+  },
+  {
     "text": "ऑनलाइन भुगतान संदर्भ दर्ज करें",
     "valid": true
   },
@@ -39168,6 +39544,10 @@
     "valid": true
   },
   {
+    "text": "कंप्यूटर विज्ञान",
+    "valid": true
+  },
+  {
     "text": "कई विकल्प",
     "valid": true
   },
@@ -39197,6 +39577,10 @@
   },
   {
     "text": "कक्षा",
+    "valid": true
+  },
+  {
+    "text": "कक्षा {number}",
     "valid": true
   },
   {
@@ -39712,6 +40096,10 @@
     "valid": true
   },
   {
+    "text": "कला और शिल्प",
+    "valid": true
+  },
+  {
     "text": "कल्याण और सुरक्षा",
     "valid": true
   },
@@ -39972,6 +40360,10 @@
     "valid": true
   },
   {
+    "text": "कार्य प्रशिक्षण",
+    "valid": true
+  },
+  {
     "text": "कार्य संस्थान",
     "valid": true
   },
@@ -40001,6 +40393,10 @@
   },
   {
     "text": "कार्यक्रम और क्लब",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम और विषय जोड़े गए",
     "valid": true
   },
   {
@@ -40149,6 +40545,10 @@
   },
   {
     "text": "कार्यसूची के विषय, हर पंक्ति में एक",
+    "valid": true
+  },
+  {
+    "text": "कार्यस्थल कौशल",
     "valid": true
   },
   {
@@ -41208,6 +41608,10 @@
     "valid": true
   },
   {
+    "text": "कोई वर्ष स्तर नहीं। पाठ्यक्रम या बैच इनके बिना भी चल सकता है।",
+    "valid": true
+  },
+  {
     "text": "कोई विशिष्ट परिसर नहीं",
     "valid": true
   },
@@ -41481,6 +41885,10 @@
   },
   {
     "text": "कौशल और शौक अकादमी",
+    "valid": true
+  },
+  {
+    "text": "कौशल पाठ्यक्रम",
     "valid": true
   },
   {
@@ -42236,6 +42644,10 @@
     "valid": true
   },
   {
+    "text": "गणित",
+    "valid": true
+  },
+  {
     "text": "गतिक कौशल",
     "valid": true
   },
@@ -42872,6 +43284,10 @@
     "valid": true
   },
   {
+    "text": "चुनें कि आपकी संस्था क्या पढ़ाती है। नाम अभी की भाषा में सहेजे जाते हैं, और बाद में सब कुछ बदला जा सकता है।",
+    "valid": true
+  },
+  {
     "text": "चुनें कि आपके बच्चे की फ़ोटो और वीडियो परिवारों के साथ साझा हो सकती हैं या नहीं। आप इसे कभी भी बदल सकते हैं।",
     "valid": true
   },
@@ -43428,11 +43844,19 @@
     "valid": true
   },
   {
+    "text": "जिस वर्ष स्तर का उपयोग कक्षाएँ, शिक्षार्थी, आवेदन या शुल्क करते हैं, उसे हटाया नहीं जा सकता।",
+    "valid": true
+  },
+  {
     "text": "जिस शुल्क पर आधारित: {amount}",
     "valid": true
   },
   {
     "text": "जीत",
+    "valid": true
+  },
+  {
+    "text": "जीव विज्ञान",
     "valid": true
   },
   {
@@ -44009,6 +44433,10 @@
   },
   {
     "text": "डिप्लोमा",
+    "valid": true
+  },
+  {
+    "text": "डिप्लोमा पाठ्यक्रम",
     "valid": true
   },
   {
@@ -44940,6 +45368,10 @@
     "valid": true
   },
   {
+    "text": "दूसरी भाषा",
+    "valid": true
+  },
+  {
     "text": "दूसरी राष्ट्रीयता (वैकल्पिक)",
     "valid": true
   },
@@ -45220,6 +45652,10 @@
     "valid": true
   },
   {
+    "text": "नई कक्षाओं में इसे न दिखाने के लिए यह चिह्न हटाएँ। पुराने रिकॉर्ड बने रहते हैं।",
+    "valid": true
+  },
+  {
     "text": "नई कस्टम भूमिका",
     "valid": true
   },
@@ -45429,6 +45865,10 @@
   },
   {
     "text": "नया सीक्रेट बनाएँ?",
+    "valid": true
+  },
+  {
+    "text": "नर्सरी",
     "valid": true
   },
   {
@@ -46356,6 +46796,10 @@
     "valid": true
   },
   {
+    "text": "परियोजना कार्य",
+    "valid": true
+  },
+  {
     "text": "परियोजना की नई स्थिति की पुष्टि करें।",
     "valid": true
   },
@@ -46668,6 +47112,10 @@
     "valid": true
   },
   {
+    "text": "परीक्षा की तैयारी",
+    "valid": true
+  },
+  {
     "text": "परीक्षा जमा करें",
     "valid": true
   },
@@ -46845,6 +47293,10 @@
   },
   {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
+    "valid": true
+  },
+  {
+    "text": "पहले से मौजूद",
     "valid": true
   },
   {
@@ -47337,6 +47789,10 @@
   },
   {
     "text": "पुनः स्टॉक सुझाव स्वीकार किया गया",
+    "valid": true
+  },
+  {
+    "text": "पुनरावृत्ति",
     "valid": true
   },
   {
@@ -48400,6 +48856,10 @@
     "valid": true
   },
   {
+    "text": "प्रमाणपत्र पाठ्यक्रम",
+    "valid": true
+  },
+  {
     "text": "प्रमाणपत्र वापस लिया गया {time}",
     "valid": true
   },
@@ -48816,6 +49276,10 @@
     "valid": true
   },
   {
+    "text": "प्राथमिक विद्यालय",
+    "valid": true
+  },
+  {
     "text": "प्राथमिकता",
     "valid": true
   },
@@ -48921,6 +49385,10 @@
   },
   {
     "text": "प्रायोगिक",
+    "valid": true
+  },
+  {
+    "text": "प्रायोगिक कार्य",
     "valid": true
   },
   {
@@ -49916,6 +50384,10 @@
     "valid": true
   },
   {
+    "text": "बाहरी खेल",
+    "valid": true
+  },
+  {
     "text": "बाहरी परीक्षक: {name}",
     "valid": true
   },
@@ -50472,6 +50944,10 @@
     "valid": true
   },
   {
+    "text": "भाषा और आरंभिक पठन",
+    "valid": true
+  },
+  {
     "text": "भाषा और क्षेत्रीय सेटिंग",
     "valid": true
   },
@@ -50796,6 +51272,10 @@
     "valid": true
   },
   {
+    "text": "भौतिक विज्ञान",
+    "valid": true
+  },
+  {
     "text": "मंगलवार",
     "valid": true
   },
@@ -50885,6 +51365,10 @@
   },
   {
     "text": "मध्यम आय",
+    "valid": true
+  },
+  {
+    "text": "मध्यवर्ती",
     "valid": true
   },
   {
@@ -51049,6 +51533,10 @@
   },
   {
     "text": "माध्यम: {channel}",
+    "valid": true
+  },
+  {
+    "text": "माध्यमिक विद्यालय",
     "valid": true
   },
   {
@@ -51456,6 +51944,10 @@
     "valid": true
   },
   {
+    "text": "मिडिल स्कूल",
+    "valid": true
+  },
+  {
     "text": "मिनट",
     "valid": true
   },
@@ -51553,6 +52045,10 @@
   },
   {
     "text": "मीडिया साझा करना",
+    "valid": true
+  },
+  {
+    "text": "मुक्त वैकल्पिक विषय",
     "valid": true
   },
   {
@@ -52201,6 +52697,14 @@
   },
   {
     "text": "यह केवल वही कर सकेगा जो आप यहाँ चुनते हैं। ज़रूरी अनुमति के बिना इसका कोई भाग काम न करे, ऐसा हो सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह कोड इस संस्था में पहले से मौजूद है।",
+    "valid": true
+  },
+  {
+    "text": "यह कोड दो बार उपयोग हुआ है।",
     "valid": true
   },
   {
@@ -53188,6 +53692,10 @@
     "valid": true
   },
   {
+    "text": "रसायन विज्ञान",
+    "valid": true
+  },
+  {
     "text": "रसीद",
     "valid": true
   },
@@ -53904,6 +54412,10 @@
     "valid": true
   },
   {
+    "text": "लेखाशास्त्र",
+    "valid": true
+  },
+  {
     "text": "लेन-देन",
     "valid": true
   },
@@ -53985,6 +54497,10 @@
   },
   {
     "text": "लॉन्च पथ: {path}",
+    "valid": true
+  },
+  {
+    "text": "लोअर किंडरगार्टन",
     "valid": true
   },
   {
@@ -54149,6 +54665,26 @@
   },
   {
     "text": "वर्ष स्तर",
+    "valid": true
+  },
+  {
+    "text": "वर्ष स्तर {place, number} ऊपर ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "वर्ष स्तर {place, number} नीचे ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "वर्ष स्तर {place, number} हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "वर्ष स्तर जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "वर्ष स्तर, क्रम से",
     "valid": true
   },
   {
@@ -54452,6 +54988,10 @@
     "valid": true
   },
   {
+    "text": "विज्ञान",
+    "valid": true
+  },
+  {
     "text": "विज्ञापन प्रकाशित करें",
     "valid": true
   },
@@ -54672,11 +55212,19 @@
     "valid": true
   },
   {
+    "text": "विषय जोड़ें",
+    "valid": true
+  },
+  {
     "text": "विषय पेशकश",
     "valid": true
   },
   {
     "text": "विषय पेशकश लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "विषय संपादित करें",
     "valid": true
   },
   {
@@ -55020,6 +55568,10 @@
     "valid": true
   },
   {
+    "text": "वैकल्पिक। 0 से 60, 0.5 के अंतर से।",
+    "valid": true
+  },
+  {
     "text": "वैकल्पिक। 1 से 2,000 के बीच पूर्ण संख्या।",
     "valid": true
   },
@@ -55324,6 +55876,10 @@
     "valid": true
   },
   {
+    "text": "शारीरिक शिक्षा",
+    "valid": true
+  },
+  {
     "text": "शासन और नीतियाँ",
     "valid": true
   },
@@ -55601,6 +56157,14 @@
   },
   {
     "text": "शुरुआत और समाप्ति का समय {timeZone} में दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "शुरुआती",
+    "valid": true
+  },
+  {
+    "text": "शुरुआती टेम्पलेट का उपयोग करें",
     "valid": true
   },
   {
@@ -55904,6 +56468,10 @@
     "valid": true
   },
   {
+    "text": "संख्याएँ और आकृतियाँ",
+    "valid": true
+  },
+  {
     "text": "संख्यात्मकता",
     "valid": true
   },
@@ -55925,6 +56493,10 @@
   },
   {
     "text": "संगठन पदानुक्रम",
+    "valid": true
+  },
+  {
+    "text": "संगीत और नृत्य",
     "valid": true
   },
   {
@@ -58108,6 +58680,10 @@
     "valid": true
   },
   {
+    "text": "सामाजिक अध्ययन",
+    "valid": true
+  },
+  {
     "text": "सामाजिक और भावनात्मक",
     "valid": true
   },
@@ -58184,6 +58760,10 @@
     "valid": true
   },
   {
+    "text": "साल के अंत में शिक्षार्थी इसी क्रम में आगे बढ़ते हैं। क्रम बदलने के लिए तीरों का उपयोग करें।",
+    "valid": true
+  },
+  {
     "text": "सिंक",
     "valid": true
   },
@@ -58241,6 +58821,10 @@
   },
   {
     "text": "सिंगल साइन-ऑन सेटिंग सहेजी गईं।",
+    "valid": true
+  },
+  {
+    "text": "सिद्धांत",
     "valid": true
   },
   {
@@ -58637,6 +59221,10 @@
   },
   {
     "text": "सेमेस्टर",
+    "valid": true
+  },
+  {
+    "text": "सेमेस्टर {number}",
     "valid": true
   },
   {
@@ -59160,6 +59748,10 @@
     "valid": true
   },
   {
+    "text": "स्नातक डिग्री",
+    "valid": true
+  },
+  {
     "text": "स्नातक वर्ष",
     "valid": true
   },
@@ -59169,6 +59761,10 @@
   },
   {
     "text": "स्नातक वर्ष: {years}",
+    "valid": true
+  },
+  {
+    "text": "स्नातकोत्तर डिग्री",
     "valid": true
   },
   {
@@ -60017,6 +60613,10 @@
   },
   {
     "text": "அடர்த்தி",
+    "valid": true
+  },
+  {
+    "text": "அடிப்படை",
     "valid": true
   },
   {
@@ -61308,6 +61908,10 @@
     "valid": true
   },
   {
+    "text": "அறிவியல்",
+    "valid": true
+  },
+  {
     "text": "அறிவுறுத்தல்கள்",
     "valid": true
   },
@@ -61720,6 +62324,10 @@
     "valid": true
   },
   {
+    "text": "ஆங்கிலம்",
+    "valid": true
+  },
+  {
     "text": "ஆசிய-பசிபிக் (APAC)",
     "valid": true
   },
@@ -61884,7 +62492,31 @@
     "valid": true
   },
   {
+    "text": "ஆண்டு நிலை {place, number}-ஐ கீழே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு நிலை {place, number}-ஐ நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு நிலை {place, number}-ஐ மேலே நகர்த்து",
+    "valid": true
+  },
+  {
     "text": "ஆண்டு நிலை இல்லை",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு நிலைகள் இல்லை. பாடநெறி அல்லது தொகுதி இவை இல்லாமலும் இயங்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு நிலைகள், வரிசையாக",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு நிலையைச் சேர்",
     "valid": true
   },
   {
@@ -61905,6 +62537,10 @@
   },
   {
     "text": "ஆண்டு முடியும் நாள்",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டு முடிவில் மாணவர்கள் இந்த வரிசையில் முன்னேறுவார்கள். வரிசையை மாற்ற அம்புக்குறிகளைப் பயன்படுத்தவும்.",
     "valid": true
   },
   {
@@ -62420,6 +63056,10 @@
     "valid": true
   },
   {
+    "text": "இசையும் அசைவும்",
+    "valid": true
+  },
+  {
     "text": "இடஒதுக்கிகள் மாதிரி மதிப்புகளால் நிரப்பப்பட்டுள்ளன.",
     "valid": true
   },
@@ -62725,6 +63365,10 @@
   },
   {
     "text": "இணையவழி",
+    "valid": true
+  },
+  {
+    "text": "இணையவழிப் பாடநெறி",
     "valid": true
   },
   {
@@ -63964,6 +64608,14 @@
     "valid": true
   },
   {
+    "text": "இந்தக் குறியீடு இருமுறை பயன்படுத்தப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் குறியீடு நிறுவனத்தில் ஏற்கனவே உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் குறியீட்டுக்குப் பொருந்தும் சான்று இல்லை",
     "valid": true
   },
@@ -65200,6 +65852,10 @@
     "valid": true
   },
   {
+    "text": "இயற்பியல்",
+    "valid": true
+  },
+  {
     "text": "இயல்புநிலை மதிப்பீட்டு முறை",
     "valid": true
   },
@@ -65237,6 +65893,10 @@
   },
   {
     "text": "இரண்டாம் பாதி",
+    "valid": true
+  },
+  {
+    "text": "இரண்டாம் மொழி",
     "valid": true
   },
   {
@@ -65588,6 +66248,18 @@
     "valid": true
   },
   {
+    "text": "இளநிலை மழலையர் வகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "இளநிலைப் பட்டம்",
+    "valid": true
+  },
+  {
+    "text": "இவற்றில் ஒன்றை யாரோ இப்போது சேர்த்துள்ளார். பட்டியலைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "இவை மட்டும்:",
     "valid": true
   },
@@ -65892,6 +66564,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனம் வழங்குவதைத் தேர்ந்தெடுக்கவும். பெயர்கள் இப்போது பயன்படுத்தும் மொழியில் சேமிக்கப்படும்; பின்னர் அனைத்தையும் மாற்றலாம்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பங்கு இந்தப் பக்கத்தைத் திறக்க அனுமதிக்கவில்லை. தேவைப்பட்டால் உங்கள் நிர்வாகியிடம் கேளுங்கள்.",
     "valid": true
   },
@@ -66061,6 +66737,10 @@
   },
   {
     "text": "உடன்பிறந்தவர்",
+    "valid": true
+  },
+  {
+    "text": "உடற்கல்வி",
     "valid": true
   },
   {
@@ -66364,7 +67044,19 @@
     "valid": true
   },
   {
+    "text": "உயர்நிலை",
+    "valid": true
+  },
+  {
+    "text": "உயர்நிலைப் பள்ளி",
+    "valid": true
+  },
+  {
     "text": "உயர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "உயிரியல்",
     "valid": true
   },
   {
@@ -67008,6 +67700,10 @@
     "valid": true
   },
   {
+    "text": "எண்களும் வடிவங்களும்",
+    "valid": true
+  },
+  {
     "text": "எண்கள் மற்றும் குறியீட்டு எழுத்துரு",
     "valid": true
   },
@@ -67457,6 +68153,10 @@
   },
   {
     "text": "ஏற்கனவே உறுப்பினராக உள்ளார் அல்லது மன்றம் நிரம்பிவிட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கனவே உள்ளது",
     "valid": true
   },
   {
@@ -68436,6 +69136,10 @@
     "valid": true
   },
   {
+    "text": "ஓவியமும் கைவினையும்",
+    "valid": true
+  },
+  {
     "text": "கடந்த 7 நாட்களுக்குள் உள்ள நேரத்தை உள்ளிடவும், எதிர்காலம் வேண்டாம்.",
     "valid": true
   },
@@ -68944,11 +69648,23 @@
     "valid": true
   },
   {
+    "text": "கணக்குப்பதிவியல்",
+    "valid": true
+  },
+  {
     "text": "கணக்கைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
+    "text": "கணிதம்",
+    "valid": true
+  },
+  {
     "text": "கணினி",
+    "valid": true
+  },
+  {
+    "text": "கணினி அறிவியல்",
     "valid": true
   },
   {
@@ -69897,6 +70613,10 @@
   },
   {
     "text": "கால அளவு",
+    "valid": true
+  },
+  {
+    "text": "கால அளவு (ஆண்டுகள்)",
     "valid": true
   },
   {
@@ -71080,6 +71800,10 @@
     "valid": true
   },
   {
+    "text": "கோட்பாடு",
+    "valid": true
+  },
+  {
     "text": "கோப்பாக்கு",
     "valid": true
   },
@@ -71544,6 +72268,10 @@
     "valid": true
   },
   {
+    "text": "சமூக அறிவியல்",
+    "valid": true
+  },
+  {
     "text": "சமூக மற்றும் உணர்வு",
     "valid": true
   },
@@ -71965,6 +72693,10 @@
   },
   {
     "text": "சான்றிதழ் திரும்பப் பெற்றது {time}",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் பாடநெறி",
     "valid": true
   },
   {
@@ -72693,6 +73425,10 @@
   },
   {
     "text": "செய்முறைப் பணிப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "செய்முறைப் பயிற்சி",
     "valid": true
   },
   {
@@ -74628,6 +75364,10 @@
     "valid": true
   },
   {
+    "text": "திறன் பாடநெறி",
+    "valid": true
+  },
+  {
     "text": "திறன் மற்றும் பொழுதுபோக்கு அகாடமி",
     "valid": true
   },
@@ -75080,6 +75820,10 @@
     "valid": true
   },
   {
+    "text": "தேர்வுப் பயிற்சி",
+    "valid": true
+  },
+  {
     "text": "தேர்வைச் சமர்ப்பி",
     "valid": true
   },
@@ -75284,11 +76028,19 @@
     "valid": true
   },
   {
+    "text": "தொடக்க நிலை",
+    "valid": true
+  },
+  {
     "text": "தொடக்க நேரம்",
     "valid": true
   },
   {
     "text": "தொடக்க நேரம், இடம் அல்லது நிலையைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க வார்ப்புருவைப் பயன்படுத்து",
     "valid": true
   },
   {
@@ -75317,6 +76069,10 @@
   },
   {
     "text": "தொடக்கப் பதிப்பு",
+    "valid": true
+  },
+  {
+    "text": "தொடக்கப் பள்ளி",
     "valid": true
   },
   {
@@ -75777,6 +76533,10 @@
   },
   {
     "text": "நடுநிலை",
+    "valid": true
+  },
+  {
+    "text": "நடுநிலைப் பள்ளி",
     "valid": true
   },
   {
@@ -77148,6 +77908,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் திருத்தும்போது யாரோ ஆண்டு நிலைகளை மாற்றியுள்ளார். இதை மூடி, பாடத்திட்டத்தை மீண்டும் திறக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் படிக்க அனுமதியுள்ள தரவின் அறிக்கைகள் மட்டுமே தெரியும்.",
     "valid": true
   },
@@ -77876,6 +78640,10 @@
     "valid": true
   },
   {
+    "text": "பட்டயப் பாடநெறி",
+    "valid": true
+  },
+  {
     "text": "பட்டயம்",
     "valid": true
   },
@@ -78200,6 +78968,10 @@
     "valid": true
   },
   {
+    "text": "பணிப் பயிற்சி",
+    "valid": true
+  },
+  {
     "text": "பணிப் பொறுப்பு",
     "valid": true
   },
@@ -78385,6 +79157,10 @@
   },
   {
     "text": "பணியிட மேற்பார்வையாளர் பெயரை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பணியிடத் திறன்கள்",
     "valid": true
   },
   {
@@ -79200,6 +79976,10 @@
     "valid": true
   },
   {
+    "text": "பயிற்சித் தேர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "பயிற்சிப் பணி",
     "valid": true
   },
@@ -79504,6 +80284,10 @@
     "valid": true
   },
   {
+    "text": "பருவம் {number}",
+    "valid": true
+  },
+  {
     "text": "பற்றி: {person}",
     "valid": true
   },
@@ -79668,6 +80452,14 @@
     "valid": true
   },
   {
+    "text": "பாடத்திட்டங்களும் பாடங்களும் சேர்க்கப்பட்டன",
+    "valid": true
+  },
+  {
+    "text": "பாடத்திட்டங்கள்",
+    "valid": true
+  },
+  {
     "text": "பாடத்திட்டங்கள் & வகுப்புகள்",
     "valid": true
   },
@@ -79685,6 +80477,14 @@
   },
   {
     "text": "பாடத்திட்டத்தை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பாடத்திட்டத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பாடத்திட்டத்தைத் திருத்து",
     "valid": true
   },
   {
@@ -79709,6 +80509,10 @@
   },
   {
     "text": "பாடத்தைச் சேமிக்க முடியவில்லை. அனுமதியைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "பாடத்தைச் சேர்",
     "valid": true
   },
   {
@@ -80492,6 +81296,10 @@
     "valid": true
   },
   {
+    "text": "புதிய வகுப்புகளுக்கு இதை வழங்காமல் இருக்க இந்தக் குறியை நீக்கவும். பழைய பதிவுகள் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய விண்ணப்பங்களை நிறுத்த இந்த வேலை வாய்ப்பு அறிவிப்பை மூடவா?",
     "valid": true
   },
@@ -81020,6 +81828,10 @@
     "valid": true
   },
   {
+    "text": "பொருளியல்",
+    "valid": true
+  },
+  {
     "text": "பொருளைச் சேமி",
     "valid": true
   },
@@ -81313,6 +82125,10 @@
   },
   {
     "text": "மதிப்பு ஒரு உரைச் சரமாக இருக்க வேண்டும்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்புப் புள்ளிகள்",
     "valid": true
   },
   {
@@ -81757,6 +82573,10 @@
   },
   {
     "text": "மற்றொரு பெறுதலைப் பதிவு செய்ய முழுப் பெறுதல் வரலாறு தேவை.",
+    "valid": true
+  },
+  {
+    "text": "மழலையர் வகுப்பு",
     "valid": true
   },
   {
@@ -82364,6 +83184,10 @@
     "valid": true
   },
   {
+    "text": "மீள்பார்வை",
+    "valid": true
+  },
+  {
     "text": "முகப்பு",
     "valid": true
   },
@@ -82940,6 +83764,10 @@
     "valid": true
   },
   {
+    "text": "முதுநிலைப் பட்டம்",
+    "valid": true
+  },
+  {
     "text": "முந்தைய அமர்வுகள் இல்லை.",
     "valid": true
   },
@@ -83480,7 +84308,15 @@
     "valid": true
   },
   {
+    "text": "மேல்நிலை மழலையர் வகுப்பு",
+    "valid": true
+  },
+  {
     "text": "மேல்நிலைக்கு அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "மேல்நிலைப் பள்ளி",
     "valid": true
   },
   {
@@ -83593,6 +84429,10 @@
   },
   {
     "text": "மொழித் தொகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "மொழியும் தொடக்க வாசிப்பும்",
     "valid": true
   },
   {
@@ -83780,6 +84620,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்பு {number}",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு அமர்வுகள்",
     "valid": true
   },
@@ -83801,6 +84645,10 @@
   },
   {
     "text": "வகுப்புகள், கட்டணங்கள், தேர்வுகள் அனைத்திற்கும் கல்வியாண்டு தேவை. இங்கிருந்து தொடங்குங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புகள், மாணவர்கள், விண்ணப்பங்கள் அல்லது கட்டணங்கள் பயன்படுத்தும் ஆண்டு நிலையை நீக்க முடியாது.",
     "valid": true
   },
   {
@@ -86000,6 +86848,10 @@
     "valid": true
   },
   {
+    "text": "விருப்பத்தேர்வு. 0 முதல் 60 வரை, 0.5 இடைவெளியில்.",
+    "valid": true
+  },
+  {
     "text": "விருப்பத்தேர்வு. 1 முதல் 2,000 வரையிலான முழு எண்.",
     "valid": true
   },
@@ -86380,6 +87232,10 @@
     "valid": true
   },
   {
+    "text": "வெளி விளையாட்டு",
+    "valid": true
+  },
+  {
     "text": "வெளிச்செல்லும்",
     "valid": true
   },
@@ -86581,6 +87437,10 @@
   },
   {
     "text": "வேதிப்பொருள் பயன்பாடு",
+    "valid": true
+  },
+  {
+    "text": "வேதியியல்",
     "valid": true
   },
   {
