@@ -84,6 +84,14 @@ function createDb() {
     people: clone(F.PEOPLE),
     roleProfiles: clone(F.ROLE_PROFILES),
     guardianLinks: clone(F.GUARDIAN_LINKS),
+    courtRestrictionEnds: [] as {
+      tenantId: string;
+      relationshipId: string;
+      proof: string;
+      oldNote: string;
+      staffPersonId: string;
+      endedOn: string;
+    }[],
     users: clone(F.USERS),
     sessions: clone(F.SESSIONS),
     ssoProviders: clone(F.SSO_PROVIDERS),

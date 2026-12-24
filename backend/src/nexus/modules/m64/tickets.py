@@ -7,7 +7,7 @@ from pydantic.alias_generators import to_camel
 from sqlalchemy import select
 
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.ledger import post_entry
 from nexus.modules.m56.models import Wallet, WalletEntry
@@ -39,7 +39,7 @@ async def register(writer: Writer, body: RegistrationIn) -> EventRegistrationOut
                 raise not_found()
     elif body.attendee_kind == "guardian":
         if (not manager and ref != auth.ctx.person_id) or await db.scalar(
-            select(GuardianRelationship.id).where(GuardianRelationship.guardian_person_id == ref).limit(1)
+            select(current_guardians.c.guardian_person_id).where(current_guardians.c.guardian_person_id == ref).limit(1)
         ) is None:
             raise not_found()
     elif not manager:

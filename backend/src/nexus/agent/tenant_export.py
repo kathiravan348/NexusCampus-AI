@@ -134,6 +134,8 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ("issued_documents", "revoked_reason"): EncryptedField("tenant_data", "issued_documents.revoked_reason"),
     ("thread_messages", "body"): EncryptedField("tenant_data", "thread_messages.body"),
     ("meeting_bookings", "note"): EncryptedField("tenant_data", "meeting_bookings.note"),
+    ("court_restriction_ends", "proof"): EncryptedField("tenant_data", "court_restriction_ends.proof"),
+    ("court_restriction_ends", "old_note"): EncryptedField("tenant_data", "guardian_relationships.court_order_note"),
     ("guardian_relationships", "court_order_note"): EncryptedField(
         "tenant_data", "guardian_relationships.court_order_note"
     ),

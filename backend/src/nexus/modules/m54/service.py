@@ -15,7 +15,7 @@ from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m54.models import (
     DailyMenu,
@@ -54,7 +54,7 @@ async def own_row[
 
 def own_learners(auth: Authorized) -> Select[str]:
     person = auth.ctx.person_id
-    linked = select(GuardianRelationship.learner_person_id).where(GuardianRelationship.guardian_person_id == person)
+    linked = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person)
     return select(Learner.id).where(or_(Learner.person_id == person, Learner.person_id.in_(linked)))
 
 

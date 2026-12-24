@@ -86,7 +86,7 @@ def conflict(path: str, message: str) -> ApiError:
 async def family_of(db: AsyncSession, person_id: str) -> set[str]:
     """The viewer and the learners they are guardian of."""
     rows = await db.execute(
-        text("SELECT learner_person_id FROM guardian_links WHERE guardian_person_id = :p"), {"p": person_id}
+        text("SELECT learner_person_id FROM current_guardians WHERE guardian_person_id = :p"), {"p": person_id}
     )
     return {person_id, *rows.scalars()}
 

@@ -124,28 +124,44 @@ async def request_scope(writer: Writer, learner_id: str) -> None:
     raise not_found()
 
 
+async def _may_collect(writer: Writer, data: OutPassIn) -> bool:
+    """Whether the guardian or pickup person named may collect this learner today (D318)."""
+    db = writer.auth.ctx.db
+    today = await tenant_today(writer.auth)
+    person = select(Learner.person_id).where(Learner.id == data.learner_id).scalar_subquery()
+    if data.collector_kind == "authorised_person":
+        pickup = select(AuthorisedPickup.id).where(
+            AuthorisedPickup.id == data.collector_ref_id,
+            AuthorisedPickup.learner_person_id == person,
+            AuthorisedPickup.valid_from <= today,
+            or_(AuthorisedPickup.valid_to.is_(None), AuthorisedPickup.valid_to >= today),
+        )
+        return await db.scalar(pickup) is not None
+    # The reference may be the relationship, the guardian's role profile or the person.
+    profile = select(RoleProfile.person_id).where(
+        RoleProfile.kind == "guardian", RoleProfile.id == data.collector_ref_id
+    )
+    links = select(GuardianRelationship.pickup_right).where(
+        GuardianRelationship.learner_person_id == person,
+        or_(
+            GuardianRelationship.id == data.collector_ref_id,
+            GuardianRelationship.guardian_person_id == data.collector_ref_id,
+            GuardianRelationship.guardian_person_id.in_(profile),
+        ),
+        GuardianRelationship.effective_from <= today,
+        or_(GuardianRelationship.effective_to.is_(None), GuardianRelationship.effective_to >= today),
+    )
+    rights = (await db.scalars(links)).all()
+    return bool(rights) and all(right == "allowed" for right in rights)
+
+
 async def request_pass(writer: Writer, data: OutPassIn, cipher: FieldCipher, row_id: str) -> OutPass:
     db = writer.auth.ctx.db
     await request_scope(writer, data.learner_id)
     if await db.scalar(select(OutPass.id).where(OutPass.id == row_id)) is not None:
         raise conflict()
-    if (
-        data.collector_kind == "authorised_person"
-        and await db.scalar(select(AuthorisedPickup.id).where(AuthorisedPickup.id == data.collector_ref_id)) is None
-    ):
+    if data.collector_kind in ("guardian", "authorised_person") and not await _may_collect(writer, data):
         raise not_found()
-    if data.collector_kind == "guardian":
-        role = (
-            select(RoleProfile.id)
-            .where(
-                RoleProfile.kind == "guardian",
-                or_(RoleProfile.id == data.collector_ref_id, RoleProfile.person_id == data.collector_ref_id),
-            )
-            .limit(1)
-        )
-        relationship = select(GuardianRelationship.id).where(GuardianRelationship.id == data.collector_ref_id)
-        if await db.scalar(role) is None and await db.scalar(relationship) is None:
-            raise not_found()
     try:
         sealed = await cipher.encrypt(key_name(writer.tenant_id, "field_health"), "out_passes.reason", data.reason)
     except KeyDestroyed:

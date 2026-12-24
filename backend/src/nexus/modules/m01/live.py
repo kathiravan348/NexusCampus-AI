@@ -22,7 +22,7 @@ _FAMILY = text(
     "SELECT i.id, i.live_at IS NOT NULL AS live FROM institutions i WHERE i.id IN ("
     "  SELECT institution_id FROM role_profiles WHERE person_id = :p AND kind IN ('guardian', 'learner')"
     "  UNION SELECT institution_id FROM learners WHERE person_id = :p"
-    "  UNION SELECT l.institution_id FROM learners l JOIN guardian_links g ON g.learner_person_id = l.person_id"
+    "  UNION SELECT l.institution_id FROM learners l JOIN current_guardians g ON g.learner_person_id = l.person_id"
     "    WHERE g.guardian_person_id = :p"
     ") AND NOT EXISTS (SELECT 1 FROM role_profiles s WHERE s.person_id = :p AND s.kind = 'staff'"
     "  AND s.status = 'active' AND s.effective_from <= current_date"

@@ -15,7 +15,7 @@ from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m53.models import BedAllocation, HostelBlockWarden, HostelRoom, OutPass
 from nexus.settings import Settings
 
@@ -59,8 +59,8 @@ async def sweep(session: AsyncSession, ctx: TenantContext, now: datetime) -> int
             .where(BedAllocation.learner_id == row.learner_id, BedAllocation.status == "active")
         )
         guardians = (
-            select(GuardianRelationship.guardian_person_id)
-            .join(Learner, Learner.person_id == GuardianRelationship.learner_person_id)
+            select(current_guardians.c.guardian_person_id)
+            .join(Learner, Learner.person_id == current_guardians.c.learner_person_id)
             .where(Learner.id == row.learner_id)
         )
         recipients = sorted(await session.scalars(wardens.union(guardians)))

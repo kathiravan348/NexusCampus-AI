@@ -7,7 +7,7 @@ from sqlalchemy import Select, func, or_, select
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import not_found
 from nexus.modules.m52.models import RouteStop, StopAssignment, TransportRoute, TransportTrip
 from nexus.modules.m52.schemas import RouteStopOut, TransportRouteOut
@@ -25,7 +25,7 @@ def crew(auth: Authorized) -> bool:
 
 def own_learners(auth: Authorized) -> Select[str]:
     person = auth.ctx.person_id
-    linked = select(GuardianRelationship.learner_person_id).where(GuardianRelationship.guardian_person_id == person)
+    linked = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person)
     return select(Learner.id).where(or_(Learner.person_id == person, Learner.person_id.in_(linked)))
 
 

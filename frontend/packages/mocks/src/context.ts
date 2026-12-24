@@ -137,10 +137,26 @@ export function paginate<T>(items: readonly T[], url: URL): Page<T> {
 /** People the viewer may see unmasked as family: themselves and the learners they are guardian of. */
 export function familyOf(viewer: Viewer): Set<string> {
   const ids = new Set([viewer.personId]);
-  for (const link of mockDb.guardianLinks) {
-    if (link.tenantId === viewer.tenantId && link.guardianPersonId === viewer.personId) {
+  const dates = ofTenant(mockDb.guardianRelationships, viewer.tenantId).filter(
+    (r) => r.guardianPersonId === viewer.personId,
+  );
+  for (const link of ofTenant(mockDb.guardianLinks, viewer.tenantId)) {
+    if (
+      link.guardianPersonId === viewer.personId &&
+      !dates.some((r) => r.learnerPersonId === link.learnerPersonId)
+    )
       ids.add(link.learnerPersonId);
-    }
+  }
+  for (const row of dates) {
+    const learner = ofTenant(mockDb.learners, viewer.tenantId).find(
+      (l) => l.personId === row.learnerPersonId,
+    );
+    const zone =
+      ofTenant(mockDb.institutions, viewer.tenantId).find((i) => i.id === learner?.institutionId)
+        ?.locale.timeZone ?? "UTC";
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date());
+    if (row.effectiveFrom <= today && (!row.effectiveTo || row.effectiveTo >= today))
+      ids.add(row.learnerPersonId);
   }
   return ids;
 }

@@ -6,6 +6,7 @@ import { HeartHandshake, MapPin } from "lucide-react";
 import { useMemo } from "react";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
+import { HouseholdDialog } from "./HouseholdDialog";
 import { GuardianList } from "./GuardianList";
 
 function isForbidden(error: unknown): boolean {
@@ -72,6 +73,7 @@ export function FamiliesPage() {
           {t("m14.nav.title")}
         </h1>
         <p className="text-body text-text-secondary">{t("m14.families.intro")}</p>
+        <HouseholdDialog people={peopleById} />
         <LastSynced updatedAt={households.dataUpdatedAt} />
       </header>
 
@@ -92,6 +94,7 @@ export function FamiliesPage() {
             <li key={household.id} className="min-w-0">
               <Card title={<span className="break-words">{household.name}</span>} headingAs="h2">
                 <div className="space-y-5">
+                  <HouseholdDialog people={peopleById} row={household} />
                   {household.address !== null && (
                     <div
                       aria-label={t("m14.families.addressLabel")}

@@ -12,6 +12,9 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
+    column,
+    table,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
@@ -46,6 +49,7 @@ class Household(AcademicRow, Timestamps, Base):
 class GuardianRelationship(AcademicRow, Timestamps, Base):
     __tablename__ = "guardian_relationships"
     __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_guardian_tenant"),
         ForeignKeyConstraint(["guardian_person_id", "tenant_id"], ["people.id", "people.tenant_id"]),
         ForeignKeyConstraint(["learner_person_id", "tenant_id"], ["people.id", "people.tenant_id"]),
         CheckConstraint("length(id) > 0", name="id_present"),
@@ -95,3 +99,28 @@ class AuthorisedPickup(AcademicRow, Base):
     valid_to: Mapped[date | None] = mapped_column(Date())
     added_by_person_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
+
+
+class CourtRestrictionEnd(AcademicRow, Base):
+    __tablename__ = "court_restriction_ends"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["relationship_id", "tenant_id"], ["guardian_relationships.id", "guardian_relationships.tenant_id"]
+        ),
+        ForeignKeyConstraint(["staff_person_id", "tenant_id"], ["people.id", "people.tenant_id"]),
+    )
+    relationship_id: Mapped[str] = mapped_column(String(ID_LENGTH))
+    staff_person_id: Mapped[str] = mapped_column(String(ID_LENGTH))
+    ended_on: Mapped[date] = mapped_column(Date())
+    proof: Mapped[str] = mapped_column(Text())
+    old_note: Mapped[str] = mapped_column(Text())
+
+
+#: The view of migration 0161: who is a guardian of whom today (D318). Access for a family is read here, never from
+#: `guardian_links` or `GuardianRelationship`, because those also hold links that ended or have not begun.
+current_guardians = table(
+    "current_guardians",
+    column("tenant_id", String),
+    column("guardian_person_id", String),
+    column("learner_person_id", String),
+)

@@ -192,7 +192,7 @@ async def _writer(auth: Authorized, survey_id: str) -> Writer:
                 WHERE l.tenant_id = :tenant AND e.status = 'active'
                   AND e.effective_from <= :today AND (e.effective_to IS NULL OR e.effective_to >= :today)
                   AND (l.person_id = :person AND :kind = 'learner' OR :kind = 'guardian' AND EXISTS (
-                      SELECT 1 FROM guardian_links g WHERE g.tenant_id = l.tenant_id
+                      SELECT 1 FROM current_guardians g WHERE g.tenant_id = l.tenant_id
                         AND g.learner_person_id = l.person_id AND g.guardian_person_id = :person
                   ))
                   AND (EXISTS (

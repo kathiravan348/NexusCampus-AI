@@ -5,7 +5,9 @@ from typing import Annotated, Literal, NotRequired, Self, TypedDict
 
 from pydantic import AfterValidator, ConfigDict, Field, StringConstraints, field_validator, model_validator, with_config
 
+from nexus.core.schemas import Contract
 from nexus.core.validation import COUNTRIES, check, is_locale
+from nexus.modules.m13.schemas import Email, Phone
 from nexus.modules.m15.schemas import Id, Name, Record, Timestamps
 
 # CountryCodeSchema uses the regions named by Intl.DisplayNames, excluding pseudo-regions.
@@ -60,7 +62,7 @@ class UpdatedRecord(Record, Timestamps):
         return self
 
 
-class HouseholdOut(UpdatedRecord):
+class HouseholdIn(Contract):
     name: Name
     address: Address | None
     learner_person_ids: Annotated[list[Id], Field(min_length=1, max_length=20)]
@@ -79,6 +81,10 @@ class HouseholdOut(UpdatedRecord):
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate person ID")
         return ids
+
+
+class HouseholdOut(HouseholdIn, UpdatedRecord):
+    pass
 
 
 class GuardianRelationshipOut(UpdatedRecord):
@@ -112,6 +118,77 @@ class GuardianRelationshipOut(UpdatedRecord):
         if self.court_order_note is not None and self.pickup_right != "court_restricted":
             raise ValueError("Court note requires a court restriction")
         return self
+
+
+class NewGuardian(Contract):
+    legal_name: Name
+    phone: Phone | None
+    email: Email | None
+    confirmed_distinct: bool = False
+
+
+class GuardianEdit(Contract):
+    kind: Literal[
+        "mother",
+        "father",
+        "parent",
+        "step_parent",
+        "grandparent",
+        "legal_guardian",
+        "foster_carer",
+        "adult_sibling",
+        "other",
+    ]
+    parental_responsibility: bool
+    lives_with_learner: bool
+    contact_priority: Annotated[int, Field(ge=1, le=10)]
+    pickup_right: Literal["allowed", "not_allowed", "court_restricted"]
+    court_order_note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)] | None
+    effective_from: date
+    effective_to: date | None
+
+    @model_validator(mode="after")
+    def valid(self) -> Self:
+        check(
+            (self.pickup_right == "court_restricted") == (self.court_order_note is not None),
+            "Restriction requires a note",
+        )
+        check(self.effective_to is None or self.effective_to >= self.effective_from, "End precedes start")
+        return self
+
+
+class GuardianIn(GuardianEdit):
+    learner_person_id: Id
+    guardian_person_id: Id | None
+    new_guardian: NewGuardian | None
+
+    @model_validator(mode="after")
+    def one_guardian(self) -> Self:
+        check((self.guardian_person_id is None) != (self.new_guardian is None), "Choose one guardian")
+        return self
+
+
+class LiftIn(Contract):
+    proof: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    pickup_right: Literal["allowed", "not_allowed"]
+
+
+class PickupIn(Contract):
+    learner_person_id: Id
+    name: Name
+    phone: Phone
+    relationship_label: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+    valid_from: date
+    valid_to: date | None
+
+    @model_validator(mode="after")
+    def ordered(self) -> Self:
+        check(self.valid_to is None or self.valid_to >= self.valid_from, "End precedes start")
+        return self
+
+
+class PickupEnd(Contract):
+    valid_to: date
 
 
 class AuthorisedPickupOut(Record):

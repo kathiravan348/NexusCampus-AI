@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 
 from nexus.core.permissions import Authorized
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m52.service import own_learners
 from nexus.modules.m53.service import profiles
@@ -33,9 +33,9 @@ from nexus.modules.m66.writes import own_row
 async def linked(auth: Authorized, learner_id: str, guardian_id: str) -> bool:
     return (
         await auth.ctx.db.scalar(
-            select(GuardianRelationship.id)
-            .join(Learner, Learner.person_id == GuardianRelationship.learner_person_id)
-            .where(Learner.id == learner_id, GuardianRelationship.guardian_person_id == guardian_id)
+            select(current_guardians.c.guardian_person_id)
+            .join(Learner, Learner.person_id == current_guardians.c.learner_person_id)
+            .where(Learner.id == learner_id, current_guardians.c.guardian_person_id == guardian_id)
             .limit(1)
         )
         is not None

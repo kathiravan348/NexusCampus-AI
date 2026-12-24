@@ -8,6 +8,8 @@ import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { found, get, list, param, type RouteContext } from "./route";
 
+import { m14WriteHandlers } from "./m14Writes";
+
 const M = { module: "M14" } as const;
 const READ = "m14.family.read";
 const READ_RESTRICTED = "m14.family.read_restricted";
@@ -35,6 +37,7 @@ function matchesLearner(ctx: RouteContext) {
 }
 
 export const m14Handlers = [
+  ...m14WriteHandlers,
   get("/households", M, (ctx) => {
     const { canReadAll, people } = familyScope(ctx.viewer);
     const households = ofTenant(mockDb.households, ctx.viewer.tenantId);

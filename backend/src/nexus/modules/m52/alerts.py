@@ -13,7 +13,7 @@ from nexus.core.permissions import Authorized
 from nexus.modules.m07.counts import reached
 from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import GuardianRelationship
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import conflict
 from nexus.modules.m52.models import DelayAlert, TransportTrip
 from nexus.modules.m52.schemas import DelayAlertIn, DelayAlertOut
@@ -62,8 +62,8 @@ async def alert(writer: Writer, data: DelayAlertIn) -> DelayAlertOut:
     persons = select(Learner.person_id).where(Learner.id.in_(valid_learners(trip)))
     guardians = sorted(
         await ctx.db.scalars(
-            select(GuardianRelationship.guardian_person_id)
-            .where(GuardianRelationship.learner_person_id.in_(persons))
+            select(current_guardians.c.guardian_person_id)
+            .where(current_guardians.c.learner_person_id.in_(persons))
             .distinct()
         )
     )

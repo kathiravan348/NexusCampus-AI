@@ -11,6 +11,10 @@ import {
 import { ApiRequestError, useAuthorisedPickups, useGuardianRelationships } from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { Phone, TriangleAlert } from "lucide-react";
+import { GuardianDialog } from "./GuardianDialog";
+import { LiftDialog } from "./LiftDialog";
+import { PickupDialog } from "./PickupDialog";
+import { todayIn } from "../m02/accessShared";
 import { useRuntime } from "../../app/TenantRuntime";
 
 type BadgeTone = NonNullable<BadgeProps["tone"]>;
@@ -69,6 +73,7 @@ function AuthorisedPickupsSection({
       <Heading className="font-sans text-body font-semibold text-text-primary">
         {t("m14.pickups.heading")}
       </Heading>
+      <PickupDialog learnerPersonId={learnerPersonId} />
       {pickups.isPending && !pickups.data ? (
         <div role="status" aria-label={t("common.loading")}>
           <Skeleton className="h-12 w-full" />
@@ -117,6 +122,7 @@ function AuthorisedPickupsSection({
                     <span dir="ltr">{formatPhone(pickup.phone)}</span>
                   </span>
                   <span>{validity}</span>
+                  <PickupDialog learnerPersonId={learnerPersonId} row={pickup} />
                 </div>
               </li>
             );
@@ -149,6 +155,13 @@ export function GuardianList({
   const t = useText();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const today = todayIn(useRuntime().timeZone);
+  const props = {
+    learnerPersonId,
+    people: peopleById,
+    kinds: RELATIONSHIP_KIND_KEY,
+    rights: PICKUP_RIGHT_KEY,
+  };
   const relationships = useGuardianRelationships(learnerPersonId);
   const Heading = headingAs;
 
@@ -165,6 +178,15 @@ export function GuardianList({
           </Heading>
         )}
 
+        {showPickups && <GuardianDialog {...props} />}
+        {showPickups &&
+          relationships.data &&
+          !sorted.some(
+            (r) =>
+              r.effectiveFrom <= today &&
+              (!r.effectiveTo || r.effectiveTo >= today) &&
+              peopleById.get(r.guardianPersonId)?.phone,
+          ) && <Badge tone="warning">{t("m14.write.missing")}</Badge>}
         {relationships.isPending && !relationships.data ? (
           <div role="status" aria-label={t("common.loading")}>
             <Skeleton className="h-14 w-full" />
@@ -229,6 +251,20 @@ export function GuardianList({
                     {guardian?.email && <span className="break-words">{guardian.email}</span>}
                   </div>
 
+                  <div className="flex flex-wrap items-center gap-2">
+                    {rel.effectiveTo && rel.effectiveTo < today ? (
+                      <Badge tone="neutral">{t("m14.write.ended")}</Badge>
+                    ) : rel.effectiveFrom > today ? (
+                      <Badge tone="neutral">{t("m14.write.future")}</Badge>
+                    ) : null}
+                    {showPickups && (
+                      <>
+                        <GuardianDialog {...props} row={rel} />
+                        <GuardianDialog {...props} row={rel} end />
+                        {isRestricted && <LiftDialog id={rel.id} />}
+                      </>
+                    )}
+                  </div>
                   {rel.courtOrderNote !== null && (
                     <div className="rounded-md border border-warning bg-warning-subtle px-3 py-2 text-body-sm text-warning-text break-words">
                       <p className="font-semibold">{t("m14.guardians.courtNoteLabel")}</p>
