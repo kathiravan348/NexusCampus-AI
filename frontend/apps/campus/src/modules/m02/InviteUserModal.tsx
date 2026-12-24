@@ -1,6 +1,6 @@
 import type { ScopeKind } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useInviteUser, useRoles, useTenant } from "@nexus/services";
+import { ApiRequestError, useInviteUser, usePeople, useRoles, useTenant } from "@nexus/services";
 import { Button, Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -47,6 +47,8 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
   const roles = useRoles();
   const tenant = useTenant();
   const invite = useInviteUser();
+  const people = usePeople();
+  const [selected, setSelected] = useState("");
   const { timeZone } = useRuntime();
   const [isStaff, setIsStaff] = useState(true);
   const [editedPlace, setEditedPlace] = useState<StaffPlace | null>(null);
@@ -57,11 +59,16 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
   useEffect(() => {
     if (!open) return;
     reset(EMPTY);
+    setSelected("");
     setIsStaff(true);
     setEditedPlace(null);
   }, [open, reset]);
 
   const role = roles.data?.items.find((r) => r.id === watch("roleId"));
+  const family = role?.system && ["guardian", "learner"].includes(role.name.toLowerCase());
+  const choices = (people.data?.items ?? []).filter(
+    (p) => p.email && p.retentionState === "active" && (!p.isMinor || role?.name === "Learner"),
+  );
   const kinds = role ? pickableKinds(role.allowedScopeKinds, tenant.data) : [];
   const kind = watch("scopeKind") as ScopeKind | "";
   const targets = kind ? scopeTargets(kind, tenant.data) : [];
@@ -72,8 +79,10 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
 
   const onSubmit = handleSubmit(async (values) => {
     if (staffRole && isStaff && !isComplete(place)) return;
+    if (family && !selected) return;
     try {
       await invite.mutateAsync({
+        ...(family ? { personId: selected } : {}),
         legalName: values.legalName,
         email: values.email,
         roleId: values.roleId,
@@ -83,7 +92,13 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
       toast.show({ tone: "success", title: t("m02.invite.sent") });
       onOpenChange(false);
     } catch (error) {
-      if (error instanceof ApiRequestError && error.error.code === "conflict") {
+      if (
+        family &&
+        error instanceof ApiRequestError &&
+        error.error.details?.[0]?.path !== "email"
+      ) {
+        toast.show({ tone: "danger", title: t("m02.invite.recordRefused") });
+      } else if (error instanceof ApiRequestError && error.error.code === "conflict") {
         setError("email", { type: "server", message: t("m02.invite.duplicate") });
       } else if (
         staffRole &&
@@ -108,14 +123,38 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
           <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" form="invite-form" loading={invite.isPending} disabled={!online}>
+          <Button
+            type="submit"
+            form="invite-form"
+            loading={invite.isPending}
+            disabled={!online || !!(family && !selected)}
+          >
             {t("m02.invite.submit")}
           </Button>
         </>
       }
     >
       <form id="invite-form" onSubmit={(e) => void onSubmit(e)} noValidate className="space-y-4">
+        {family && (
+          <>
+            <Select
+              required
+              label={t("m02.invite.record")}
+              placeholder={t("m02.invite.pick")}
+              options={choices.map((p) => ({ value: p.id, label: p.legalName + " · " + p.email }))}
+              value={selected}
+              onChange={(e) => {
+                const p = choices.find((r) => r.id === e.target.value);
+                setSelected(p?.id ?? "");
+                setValue("legalName", p?.legalName ?? "", { shouldValidate: true });
+                setValue("email", p?.email ?? "", { shouldValidate: true });
+              }}
+            />
+            <p className="text-body-sm text-text-secondary">{t("m02.invite.recordHint")}</p>
+          </>
+        )}
         <Input
+          readOnly={!!family}
           label={t("m02.invite.legalName")}
           required
           error={errors.legalName?.message}
@@ -126,6 +165,7 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
         />
         <Input
           type="email"
+          readOnly={!!family}
           label={t("m02.invite.email")}
           required
           error={errors.email?.message}
@@ -143,6 +183,11 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
           {...register("roleId", {
             ...required,
             onChange: () => {
+              setSelected("");
+              if (family) {
+                setValue("legalName", "");
+                setValue("email", "");
+              }
               setValue("scopeKind", "");
               setValue("targetId", "");
             },

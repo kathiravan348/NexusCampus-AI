@@ -136,6 +136,7 @@ class StaffProfileIn(Contract):
 
 
 class InviteUserIn(Contract):
+    person_id: str | None = Field(default=None, min_length=1, max_length=128)
     legal_name: str = Field(min_length=1, max_length=200)
     email: str = Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     role_id: str = Field(min_length=1, max_length=128)

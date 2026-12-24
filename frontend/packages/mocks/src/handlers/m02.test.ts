@@ -9,7 +9,7 @@ import {
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER, ofTenant } from "../context";
 import { mockDb, resetMockDb } from "../db";
-import { CAMPUS, INSTITUTION, TENANT, USER, roleId } from "../fixtures";
+import { CAMPUS, INSTITUTION, TENANT, USER, PERSON, roleId } from "../fixtures";
 import { server } from "../node";
 
 const BASE = "http://localhost/api/v1";
@@ -41,6 +41,26 @@ afterEach(() => {
 afterAll(() => server.close());
 
 describe("m02 write handlers", () => {
+  it("refuses misdirected or premature learner invitations", async () => {
+    const p = mockDb.people.find((row) => row.id === PERSON.lsRohan)!;
+    p.email = "student795@example.edu";
+    const data = {
+      personId: p.id,
+      email: p.email,
+      legalName: p.legalName,
+      roleId: roleId(TENANT.littleSteps, "learner"),
+      scope: { kind: "own", targetId: null },
+    };
+    const post = (body: unknown) => call("POST", "/users/invite", body);
+    expect((await post({ ...data, email: "other795@example.edu" })).status).toBe(400);
+    expect((await post({ ...data, roleId: roleId(TENANT.littleSteps, "guardian") })).status).toBe(
+      404,
+    );
+    const profile = mockDb.roleProfiles.find((row) => row.personId === p.id)!;
+    mockDb.liveAt[profile.institutionId] = null;
+    expect((await post(data)).status).toBe(409);
+    expect(mockDb.users.some((u) => u.personId === p.id)).toBe(false);
+  });
   it("invites a user as invited, with a role assignment and an audit event", async () => {
     const before = auditCount();
     const res = await call("POST", "/users/invite", {

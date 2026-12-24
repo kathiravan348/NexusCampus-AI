@@ -51,6 +51,7 @@ export const StaffProfileInputSchema = z.strictObject({
 export type StaffProfileInput = z.infer<typeof StaffProfileInputSchema>;
 
 export const InviteUserInputSchema = z.strictObject({
+  personId: IdSchema.optional(),
   legalName: NameSchema,
   email: EmailSchema,
   roleId: IdSchema,
