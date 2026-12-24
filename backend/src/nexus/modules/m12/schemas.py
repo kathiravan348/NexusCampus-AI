@@ -66,6 +66,34 @@ class EnquiryFields(Contract):
         return self
 
 
+class ApplyIn(Contract):
+    enquiry_id: Id
+    program_id: Id
+    academic_year_id: Id
+    form_id: Id | None = None
+    form_name: Name | None = None
+    date_of_birth: date
+    application_number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+
+
+class DecisionIn(Contract):
+    action: Literal["waitlist", "offer", "accept", "decline", "expire"]
+    class_group_id: Id | None = None
+    expires_on: date | None = None
+    offer_id: Id | None = None
+
+    @model_validator(mode="after")
+    def consistent(self) -> Self:
+        offer = self.action == "offer"
+        if (
+            (self.class_group_id is not None) != offer
+            or (self.expires_on is not None) != offer
+            or (self.offer_id is not None) != (self.action in {"accept", "decline", "expire"})
+        ):
+            raise ValueError("Invalid decision fields")
+        return self
+
+
 class EnquiryIn(EnquiryFields):
     model_config = ConfigDict(validate_by_alias=True, validate_by_name=False)
 

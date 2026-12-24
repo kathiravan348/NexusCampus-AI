@@ -9,6 +9,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { AssistPanel } from "../m11/AssistPanel";
 import { EnquiriesTab } from "./EnquiriesTab";
 import { OffersTab } from "./OffersTab";
+import { ApplicationDialog } from "./ApplicationDialog";
 import { ApplicationsTab } from "./ApplicationsTab";
 
 export function AdmissionsPage() {
@@ -61,6 +62,7 @@ export function AdmissionsPage() {
           <p className="text-body text-text-secondary">{t("m12.page.intro")}</p>
           <LastSynced updatedAt={enquiries.dataUpdatedAt} />
         </div>
+        {canManage && <ApplicationDialog online={online} />}
         {showAssist && (
           <Button variant="secondary" size="sm" onClick={() => setAssistOpen(true)}>
             <Sparkles className="h-4 w-4" aria-hidden="true" />

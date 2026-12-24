@@ -2,20 +2,24 @@
 
 from typing import Annotated, get_args
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Body, Depends, Request
 from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.exc import StatementError
 
+from nexus.core.bodies import parse_body
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m01.models import Institution
+from nexus.modules.m12 import writes
 from nexus.modules.m12.models import AdmissionOffer, Enquiry, EnquiryForm, WaitlistEntry
 from nexus.modules.m12.schemas import (
     AdmissionOfferOut,
     ApplicationOut,
+    ApplyIn,
+    DecisionIn,
     EnquiryFormSummaryOut,
     EnquiryIn,
     EnquiryOut,
@@ -31,6 +35,20 @@ Reader = Annotated[Authorized, Depends(require("m12.admissions.read", "M12"), sc
 Manager = Annotated[Authorized, Depends(require("m12.admissions.manage", "M12"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
+
+
+Officer = Annotated[Authorized, Depends(require("m12.admissions.manage", "M12", people_only=True), scope="function")]
+Raw = Annotated[object, Body()]
+
+
+@router.post("/applications", status_code=201)
+async def apply(auth: Officer, body: Raw) -> dict[str, str]:
+    return {"id": await writes.apply(auth, parse_body(ApplyIn, body))}
+
+
+@router.post("/applications/{application_id}/decision")
+async def decide(auth: Officer, application_id: str, body: Raw) -> dict[str, str]:
+    return {"id": await writes.decide(auth, application_id, parse_body(DecisionIn, body))}
 
 
 @router.get("/enquiries")

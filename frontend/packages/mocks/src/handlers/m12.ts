@@ -20,6 +20,8 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, get, list, param } from "./route";
 
+import { m12Writes } from "./m12Writes";
+
 const M = { module: "M12", permission: "m12.admissions.read" } as const;
 
 async function readEnquiryInput(request: Request): Promise<EnquiryInput> {
@@ -43,6 +45,7 @@ async function readEnquiryInput(request: Request): Promise<EnquiryInput> {
 }
 
 export const m12Handlers = [
+  ...m12Writes,
   get("/enquiries", M, (ctx) => {
     const status = param(ctx.url, "status");
     const enquiries = ofTenant(mockDb.enquiries, ctx.viewer.tenantId).filter(
