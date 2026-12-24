@@ -69,6 +69,45 @@ def staff(test_db: DbUrls) -> Iterator[Engine]:
 
 
 @pytest.mark.usefixtures("staff")
+def test_reader_places(client: TestClient, kc: FakeKeycloak, staff: Engine) -> None:
+    sign_in(client, kc)
+    with staff.begin() as conn:
+        assignments = conn.execute(
+            text(
+                "SELECT a.id,scope_kind,scope_target_id FROM role_assignments a "
+                "JOIN users u ON u.id=a.user_id WHERE u.person_id='per-ls-priya'"
+            )
+        ).all()
+        campus = conn.scalar(text("SELECT id FROM campuses WHERE institution_id='ins-ls' ORDER BY id LIMIT 1"))
+        conn.execute(text("UPDATE positions SET campus_id=:c WHERE id='m47-pos-2'"), {"c": campus})
+        original = conn.scalar(text("SELECT campus_id FROM role_profiles WHERE id='rp-ls-arjun-staff'"))
+        conn.execute(text("UPDATE role_profiles SET campus_id=NULL WHERE id='rp-ls-arjun-staff'"))
+        conn.execute(
+            text("UPDATE role_assignments SET scope_kind='campus',scope_target_id=:c WHERE id=ANY(:ids)"),
+            {"c": campus, "ids": [r.id for r in assignments]},
+        )
+    try:
+        page = client.get(API + "positions?pageSize=1").json()
+        assert page["total"] == 1 and page["items"][0]["id"] == "m47-pos-2"
+        for path in ("staff-employments", "onboarding-tasks"):
+            assert client.get(API + path).json()["total"] == 0
+        assert client.get(API + "staff-employments/m47-emp").status_code == 404
+        assert client.get(API + "onboarding-tasks?staffEmploymentId=m47-emp").status_code == 404
+        with staff.begin() as conn:
+            conn.execute(text("UPDATE role_profiles SET campus_id=:c WHERE id='rp-ls-arjun-staff'"), {"c": campus})
+        assert client.get(API + "staff-employments/m47-emp").status_code == 200
+        assert client.get(API + "onboarding-tasks?staffEmploymentId=m47-emp").json()["total"] == 1
+    finally:
+        with staff.begin() as conn:
+            conn.execute(text("UPDATE role_profiles SET campus_id=:c WHERE id='rp-ls-arjun-staff'"), {"c": original})
+            for row in assignments:
+                conn.execute(
+                    text("UPDATE role_assignments SET scope_kind=:k,scope_target_id=:t WHERE id=:id"),
+                    {"id": row.id, "k": row.scope_kind, "t": row.scope_target_id},
+                )
+
+
+@pytest.mark.usefixtures("staff")
 def test_reads_paging_filters_and_tenant_boundaries(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc)
     page = client.get(API + "positions", params={"pageSize": 1}).json()

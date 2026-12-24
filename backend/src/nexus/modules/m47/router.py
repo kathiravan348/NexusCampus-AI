@@ -7,8 +7,9 @@ from sqlalchemy import select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m01.places import in_places
 from nexus.modules.m47 import records, service
-from nexus.modules.m47.models import Position, StaffEmployment
+from nexus.modules.m47.models import Position
 from nexus.modules.m47.schemas import (
     EmploymentStatusIn,
     OnboardingTaskOut,
@@ -34,12 +35,13 @@ def _body(schema: Any) -> dict[str, Any]:
 
 @router.get("/positions")
 async def positions(auth: Reader, page: Paging) -> Page[PositionOut]:
-    return await service.read_page(auth, select(Position).order_by(Position.id), PositionOut, page)
+    visible = in_places(auth, service.READ, Position.institution_id, Position.campus_id)
+    return await service.read_page(auth, select(Position).where(visible).order_by(Position.id), PositionOut, page)
 
 
 @router.get("/staff-employments")
 async def employments(auth: Reader, page: Paging) -> Page[StaffEmploymentOut]:
-    statement = select(StaffEmployment).order_by(StaffEmployment.id)
+    statement = service.visible_employments(auth)
     return await service.read_page(auth, statement, StaffEmploymentOut, page)
 
 
