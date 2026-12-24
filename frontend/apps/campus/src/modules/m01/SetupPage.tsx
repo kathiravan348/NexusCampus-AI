@@ -102,7 +102,14 @@ export function SetupPage() {
           {
             value: "calendar",
             label: t("m01.setup.tabCalendar"),
-            content: <CalendarTab institution={institution} online={online} />,
+            content: (
+              <CalendarTab
+                key={institution.id}
+                institution={institution}
+                campuses={tenant.data.campuses.filter((c) => c.institutionId === institution.id)}
+                online={online}
+              />
+            ),
           },
         ]}
       />

@@ -155,6 +155,26 @@ function assertUniqueCampusCode(institutionId: string, code: string, ignoreId?: 
   }
 }
 
+/** One name per year and no overlapping years in an institution (409, NEX-787). */
+function assertFreeYear(year: AcademicCalendar): void {
+  for (const other of mockDb.calendars) {
+    if (other.institutionId !== year.institutionId || other.id === year.id) continue;
+    if (other.academicYear === year.academicYear) {
+      throw new ApiFailure("conflict", [
+        { path: "academicYear", message: "This academic year already exists" },
+      ]);
+    }
+    if (other.startsOn <= year.endsOn && year.startsOn <= other.endsOn) {
+      throw new ApiFailure("conflict", [
+        {
+          path: "startsOn",
+          message: `These dates overlap the academic year "${other.academicYear}"`,
+        },
+      ]);
+    }
+  }
+}
+
 export const m01Handlers = [
   getPublic("/demo-tenants", ({ scenario }) =>
     ok(
@@ -194,6 +214,7 @@ export const m01Handlers = [
     const calendars = ofTenant(mockDb.calendars, ctx.viewer.tenantId).filter(
       (c) => c.institutionId === institution.id,
     );
+    calendars.sort((a, b) => a.startsOn.localeCompare(b.startsOn));
     return list(ctx, calendars, pageSchema(AcademicCalendarSchema));
   }),
 
@@ -251,6 +272,29 @@ export const m01Handlers = [
     return ok(CampusSchema, updated);
   }),
 
+  writeRoute("post", "/institutions/:id/calendars", async (ctx) => {
+    const institution = institutionOf(ctx, ctx.params["id"] ?? "");
+    const raw = await readJson(ctx.request);
+    const year = parseBody(
+      {
+        ...(typeof raw === "object" && raw !== null ? raw : {}),
+        id: `cal-${globalThis.crypto.randomUUID().slice(0, 8)}`,
+        tenantId: ctx.viewer.tenantId,
+        institutionId: institution.id,
+      },
+      AcademicCalendarSchema,
+    );
+    assertFreeYear(year);
+    (mockDb.calendars as AcademicCalendar[]).push(year);
+    await appendAudit(ctx.viewer, "m01.calendar.created", "academicCalendar", year.id, [
+      "academicYear",
+      "periods",
+      "holidays",
+      "displayCalendar",
+    ]);
+    return HttpResponse.json(year as JsonBodyType, { status: 201 });
+  }),
+
   writeRoute("put", "/institutions/:id/calendars/:calendarId", async (ctx) => {
     const institution = institutionOf(ctx, ctx.params["id"] ?? "");
     const existing = found(
@@ -264,6 +308,7 @@ export const m01Handlers = [
       { ...body, id: existing.id, tenantId: existing.tenantId, institutionId: institution.id },
       AcademicCalendarSchema,
     );
+    assertFreeYear(updated);
     const calendars = mockDb.calendars as AcademicCalendar[];
     calendars[calendars.findIndex((c) => c.id === existing.id)] = updated;
     await appendAudit(ctx.viewer, "m01.calendar.updated", "academicCalendar", existing.id, [

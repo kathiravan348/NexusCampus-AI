@@ -171,4 +171,33 @@ describe("m01 write handlers", () => {
     const saved = AcademicCalendarSchema.parse(await okRes.json());
     expect(saved.holidays).toHaveLength(1);
   });
+
+  it("POST /institutions/:id/calendars creates a year; a repeated name or overlap → 409", async () => {
+    const path = `/institutions/${INSTITUTION.riversideSchool}/calendars`;
+    const year = {
+      academicYear: "2040-41",
+      startsOn: "2040-09-01",
+      endsOn: "2041-07-21",
+      periods: [],
+      holidays: [],
+      displayCalendar: "gregory",
+    };
+    const made = await send("POST", path, year);
+    expect(made.status).toBe(201);
+    expect(AcademicCalendarSchema.parse(await made.json()).academicYear).toBe("2040-41");
+    const conflictPath = async (body: object) => {
+      const res = await send("POST", path, body);
+      expect(res.status).toBe(409);
+      return ApiErrorSchema.parse(await res.json()).error.details?.[0]?.path;
+    };
+    expect(await conflictPath({ ...year, startsOn: "2042-09-01", endsOn: "2043-07-21" })).toBe(
+      "academicYear",
+    );
+    expect(await conflictPath({ ...year, academicYear: "2041" })).toBe("startsOn");
+    expect((await send("POST", path, { ...year, endsOn: "2040-08-01" })).status).toBe(400);
+    expect((await send("POST", path, year, RV_TEACHER)).status).toBe(403);
+    expect(
+      (await send("POST", `/institutions/${INSTITUTION.littleSteps}/calendars`, year)).status,
+    ).toBe(404);
+  });
 });

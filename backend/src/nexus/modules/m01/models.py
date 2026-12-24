@@ -94,6 +94,7 @@ class Campus(Timestamps, Base):
 class AcademicCalendar(Timestamps, Base):
     __tablename__ = "academic_calendars"
     __table_args__ = (
+        UniqueConstraint("institution_id", "academic_year"),
         ForeignKeyConstraint(["institution_id", "tenant_id"], ["institutions.id", "institutions.tenant_id"]),
         CheckConstraint("ends_on >= starts_on", name="year_not_reversed"),
     )

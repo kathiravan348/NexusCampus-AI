@@ -181,7 +181,7 @@ class Holiday(Contract):
 
 
 class CalendarInput(Contract):
-    """Body of `PUT …/calendars/:id`; `id`, `tenantId`, `institutionId` may be sent and are ignored."""
+    """Body of `POST …/calendars` and `PUT …/calendars/:id`; a sent `id`, `tenantId` or `institutionId` is ignored."""
 
     id: str | None = None
     tenant_id: str | None = None
@@ -192,6 +192,11 @@ class CalendarInput(Contract):
     periods: list[Period]
     holidays: list[Holiday]
     display_calendar: DisplayCalendar
+
+    @field_validator("academic_year", mode="before")
+    @classmethod
+    def _trim(cls, v: Any) -> Any:
+        return v.strip() if isinstance(v, str) else v
 
 
 class CalendarOut(Contract):

@@ -108,6 +108,20 @@ export type CampusInput = z.infer<typeof CampusInputSchema>;
 /** Editable academic calendar payload (id, tenantId and institutionId come from the route). */
 export type CalendarInput = Omit<AcademicCalendar, "id" | "tenantId" | "institutionId">;
 
+/** The first questions about a new academic year; its terms and holidays follow (NEX-787). */
+export const NewAcademicYearSchema = z
+  .object({
+    academicYear: AcademicCalendarSchema.shape.academicYear,
+    startsOn: AcademicCalendarSchema.shape.startsOn,
+    endsOn: AcademicCalendarSchema.shape.endsOn,
+    displayCalendar: AcademicCalendarSchema.shape.displayCalendar,
+  })
+  .refine((year) => year.endsOn >= year.startsOn, {
+    path: ["endsOn"],
+    message: "The year ends before it starts",
+  });
+export type NewAcademicYear = z.infer<typeof NewAcademicYearSchema>;
+
 /** Updates the institution's locale, time zone, currency and weekend days (M01, L0 online-only). */
 export function useUpdateLocaleSettings(institutionId: string | null = null) {
   const { client } = useServices();
@@ -155,24 +169,29 @@ export function useSaveCampus() {
 }
 
 export interface SaveCalendarVariables {
-  readonly calendarId: string;
+  /** `null` creates a new academic year. */
+  readonly calendarId: string | null;
   readonly data: CalendarInput;
 }
 
-/** Updates an institution's academic calendar (M01, L0 online-only). */
+/** Creates or updates an academic year of an institution (M01, L0 online-only). */
 export function useSaveCalendar(institutionId: string) {
   const { client } = useServices();
   const { session } = useSession();
   const qc = useQueryClient();
 
   return useMutation<AcademicCalendar, Error, SaveCalendarVariables>({
-    mutationFn: ({ calendarId, data }) =>
-      client.send(
-        "PUT",
-        `${institutionPath(institutionId, "calendars")}/${encodeURIComponent(calendarId)}`,
-        data,
-        AcademicCalendarSchema,
-      ),
+    mutationFn: ({ calendarId, data }) => {
+      const path = institutionPath(institutionId, "calendars");
+      return calendarId === null
+        ? client.send("POST", path, data, AcademicCalendarSchema)
+        : client.send(
+            "PUT",
+            `${path}/${encodeURIComponent(calendarId)}`,
+            data,
+            AcademicCalendarSchema,
+          );
+    },
     onSuccess: async () => {
       if (!session) return;
       await qc.invalidateQueries({ queryKey: queryKeys.m01.calendars(session, institutionId) });
