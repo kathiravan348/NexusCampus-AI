@@ -18,7 +18,7 @@ from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Institution
-from nexus.modules.m01.places import allowed_at
+from nexus.modules.m01.places import allowed_at, in_places
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.models import OnboardingTask, Position, StaffEmployment
 from nexus.modules.m47.schemas import (
@@ -92,20 +92,30 @@ async def read_page[Row, Out: Contract](
     return Page.of([schema.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 
+def visible_employments(auth: Authorized) -> Select[StaffEmployment]:
+    profiles = select(RoleProfile.id).where(
+        RoleProfile.kind == "staff",
+        in_places(auth, READ, RoleProfile.institution_id, RoleProfile.campus_id),
+    )
+    return select(StaffEmployment).where(StaffEmployment.staff_profile_id.in_(profiles)).order_by(StaffEmployment.id)
+
+
 async def employment(auth: Authorized, employment_id: str) -> StaffEmploymentOut:
-    row = await auth.ctx.db.scalar(select(StaffEmployment).where(StaffEmployment.id == employment_id))
+    row = await auth.ctx.db.scalar(visible_employments(auth).where(StaffEmployment.id == employment_id))
     if row is None:
         raise not_found()
     return StaffEmploymentOut.model_validate(row, from_attributes=True)
 
 
 async def task_page(auth: Authorized, page: PageQuery, employment_id: str | None) -> Page[OnboardingTaskOut]:
-    statement = select(OnboardingTask).order_by(OnboardingTask.id)
+    visible = visible_employments(auth).with_only_columns(StaffEmployment.id).order_by(None)
     if employment_id is not None:
-        found = await auth.ctx.db.scalar(select(StaffEmployment.id).where(StaffEmployment.id == employment_id))
-        if found is None:
+        visible = visible.where(StaffEmployment.id == employment_id)
+        if await auth.ctx.db.scalar(visible) is None:
             raise not_found()
-        statement = statement.where(OnboardingTask.staff_employment_id == employment_id)
+    statement = (
+        select(OnboardingTask).where(OnboardingTask.staff_employment_id.in_(visible)).order_by(OnboardingTask.id)
+    )
     return await read_page(auth, statement, OnboardingTaskOut, page)
 
 

@@ -49,6 +49,31 @@ async function parse<T>(response: Response, schema: Parser<T>): Promise<T> {
   return schema.parse(await response.json());
 }
 
+it("filters by profile place before counting and hides direct and filtered staff references", async () => {
+  const id = STAFF_EMPLOYMENT.rvHelen;
+  const profileId = mockDb.staffEmployments.find((r) => r.id === id)!.staffProfileId;
+  const campus = mockDb.campuses.find((r) => r.tenantId === rv)!.id;
+  mockDb.roleAssignments = mockDb.roleAssignments.map((r) =>
+    r.userId === USER.rvHelen ? { ...r, scope: { kind: "campus", targetId: campus } } : r,
+  );
+  mockDb.roleProfiles = mockDb.roleProfiles.map((r) =>
+    r.tenantId === rv ? { ...r, campusId: null } : r,
+  );
+  mockDb.positions = mockDb.positions.map((r) =>
+    r.tenantId === rv ? { ...r, campusId: null } : r,
+  );
+  for (const path of ["/positions", "/staff-employments", "/onboarding-tasks"]) {
+    expect((await (await get(path + "?pageSize=1")).json()).total).toBe(0);
+  }
+  expect((await get("/staff-employments/" + id)).status).toBe(404);
+  expect((await get("/onboarding-tasks?staffEmploymentId=" + id)).status).toBe(404);
+  mockDb.roleProfiles = mockDb.roleProfiles.map((r) =>
+    r.id === profileId ? { ...r, campusId: campus } : r,
+  );
+  expect((await get("/staff-employments/" + id)).status).toBe(200);
+  expect((await get("/onboarding-tasks?staffEmploymentId=" + id)).status).toBe(200);
+});
+
 function assertSafeBody(value: unknown, key = ""): void {
   if (value === null || value === undefined) return;
   if (typeof value === "string") {

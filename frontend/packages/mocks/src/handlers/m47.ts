@@ -10,7 +10,7 @@ import {
   StaffEmploymentSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant } from "../context";
+import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
 import { found, get, list, ok, param } from "./route";
@@ -31,19 +31,33 @@ function tenantFilter(
   return id;
 }
 
+function staffProfiles(viewer: Viewer) {
+  return ofTenant(mockDb.roleProfiles, viewer.tenantId).filter(
+    (row) =>
+      row.kind === "staff" && allowedAt(viewer, STAFF.permission, row.institutionId, row.campusId),
+  );
+}
+function employments(viewer: Viewer) {
+  const ids = new Set(staffProfiles(viewer).map((row) => row.id));
+  return ofTenant(mockDb.staffEmployments, viewer.tenantId).filter((row) =>
+    ids.has(row.staffProfileId),
+  );
+}
+
 export const m47Handlers = [
   get("/positions", STAFF, (ctx) =>
-    list(ctx, ofTenant(mockDb.positions, ctx.viewer.tenantId), pageSchema(PositionSchema)),
+    list(
+      ctx,
+      ofTenant(mockDb.positions, ctx.viewer.tenantId).filter((row) =>
+        allowedAt(ctx.viewer, STAFF.permission, row.institutionId, row.campusId),
+      ),
+      pageSchema(PositionSchema),
+    ),
   ),
   get("/staff-members", STAFF, (ctx) => {
     const { viewer } = ctx;
     const nameOf = (id: string) => mockDb.people.find((row) => row.id === id)?.legalName ?? id;
-    const rows = ofTenant(mockDb.roleProfiles, viewer.tenantId)
-      .filter(
-        (row) =>
-          row.kind === "staff" &&
-          allowedAt(viewer, STAFF.permission, row.institutionId, row.campusId),
-      )
+    const rows = staffProfiles(viewer)
       .map((row) => ({
         staffProfileId: row.id,
         name: nameOf(row.personId),
@@ -59,29 +73,25 @@ export const m47Handlers = [
     return list(ctx, rows, pageSchema(StaffMemberSchema));
   }),
   get("/staff-employments", STAFF, (ctx) =>
-    list(
-      ctx,
-      ofTenant(mockDb.staffEmployments, ctx.viewer.tenantId),
-      pageSchema(StaffEmploymentSchema),
-    ),
+    list(ctx, employments(ctx.viewer), pageSchema(StaffEmploymentSchema)),
   ),
   get("/staff-employments/:id", STAFF, (ctx) => {
-    const row = found(
-      ofTenant(mockDb.staffEmployments, ctx.viewer.tenantId).find(
-        (item) => item.id === ctx.params["id"],
-      ),
-    );
+    const row = found(employments(ctx.viewer).find((item) => item.id === ctx.params["id"]));
     return ok(StaffEmploymentSchema, row);
   }),
   get("/onboarding-tasks", STAFF, (ctx) => {
+    const visible = employments(ctx.viewer);
+    const ids = new Set(visible.map((row) => row.id));
     const staffEmploymentId = tenantFilter(
-      mockDb.staffEmployments,
+      visible,
       ctx.viewer.tenantId,
       ctx.url,
       "staffEmploymentId",
     );
     const rows = ofTenant(mockDb.onboardingTasks, ctx.viewer.tenantId).filter(
-      (row) => staffEmploymentId === null || row.staffEmploymentId === staffEmploymentId,
+      (row) =>
+        ids.has(row.staffEmploymentId) &&
+        (staffEmploymentId === null || row.staffEmploymentId === staffEmploymentId),
     );
     return list(ctx, rows, pageSchema(OnboardingTaskSchema));
   }),
