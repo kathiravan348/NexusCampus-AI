@@ -4,6 +4,7 @@ import {
   CampusSchema,
   GroupSchema,
   IdSchema,
+  InstitutionReadinessSchema,
   InstitutionSchema,
   InstitutionTypeProfileSchema,
   InstitutionTypeSchema,
@@ -14,6 +15,7 @@ import {
   type AcademicCalendar,
   type AuditEvent,
   type Campus,
+  type InstitutionReadiness,
 } from "@nexus/contracts";
 import { HttpResponse, http, type HttpHandler, type JsonBodyType } from "msw";
 import { z } from "zod";
@@ -28,6 +30,7 @@ import {
 import { mockDb } from "../db";
 import { auditHashInput } from "../fixtures/audit";
 import { applyScenario, readScenario } from "../scenarios";
+import { allowedAt } from "./m02Granting";
 import { API_BASE, found, get, getPublic, list, ok, param, type RouteContext } from "./route";
 
 const M = { module: "M01" } as const;
@@ -58,6 +61,42 @@ export type CampusInput = z.infer<typeof CampusInputSchema>;
 function institutionOf(ctx: RouteContext, id: string | null) {
   const own = ofTenant(mockDb.institutions, ctx.viewer.tenantId);
   return found(id === null ? own[0] : own.find((i) => i.id === id));
+}
+
+/** What is ready for going live, as `m01/live.py`; another place than the viewer's answers 404. */
+function readinessOf(ctx: RouteContext): InstitutionReadiness {
+  const { id } = institutionOf(ctx, ctx.params["id"] ?? "");
+  if (!allowedAt(ctx.viewer, MANAGE, id, null)) throw new ApiFailure("not_found");
+  const today = new Date().toISOString().slice(0, 10);
+  const here = (row: { institutionId: string }) => row.institutionId === id;
+  const templates = ofTenant(mockDb.notificationTemplates, ctx.viewer.tenantId);
+  const staff = mockDb.roleProfiles.some(
+    (row) =>
+      here(row) &&
+      row.kind === "staff" &&
+      row.status === "active" &&
+      (row.effectiveTo === null || row.effectiveTo >= today),
+  );
+  return {
+    institutionId: id,
+    liveAt: mockDb.liveAt[id] ?? null,
+    checks: [
+      { key: "campus", required: true, done: mockDb.campuses.some(here) },
+      {
+        key: "academicYear",
+        required: true,
+        done: mockDb.calendars.some((row) => here(row) && row.endsOn >= today),
+      },
+      { key: "classGroups", required: false, done: mockDb.classGroups.some(here) },
+      {
+        key: "subjects",
+        required: false,
+        done: mockDb.subjects.some((row) => here(row) && row.active),
+      },
+      { key: "staff", required: false, done: staff },
+      { key: "notifications", required: false, done: templates.some((row) => row.enabled) },
+    ],
+  };
 }
 
 async function readJson(request: Request): Promise<unknown> {
@@ -293,6 +332,28 @@ export const m01Handlers = [
       "displayCalendar",
     ]);
     return HttpResponse.json(year as JsonBodyType, { status: 201 });
+  }),
+
+  get("/institutions/:id/readiness", { ...M, permission: MANAGE }, (ctx) =>
+    ok(InstitutionReadinessSchema, readinessOf(ctx)),
+  ),
+
+  writeRoute("post", "/institutions/:id/go-live", async (ctx) => {
+    const state = readinessOf(ctx);
+    if (state.liveAt !== null) return ok(InstitutionReadinessSchema, state);
+    const missing = state.checks.filter((check) => check.required && !check.done);
+    if (missing.length > 0) {
+      throw new ApiFailure(
+        "conflict",
+        missing.map((check) => ({ path: check.key, message: "This is missing" })),
+      );
+    }
+    const liveAt = new Date().toISOString();
+    mockDb.liveAt[state.institutionId] = liveAt;
+    await appendAudit(ctx.viewer, "m01.institution.wentLive", "institution", state.institutionId, [
+      "liveAt",
+    ]);
+    return ok(InstitutionReadinessSchema, { ...state, liveAt });
   }),
 
   writeRoute("put", "/institutions/:id/calendars/:calendarId", async (ctx) => {

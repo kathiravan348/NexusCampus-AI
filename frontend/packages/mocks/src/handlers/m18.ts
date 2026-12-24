@@ -21,6 +21,7 @@ import {
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { hiddenFrom } from "./live";
 import { API_BASE, found, get, list, param, type RouteContext } from "./route";
 
 const M = { module: "M18" } as const;
@@ -58,6 +59,9 @@ function nextReceiptNumber(tenantId: string): string {
   return `R-${String(max + 1).padStart(6, "0")}`;
 }
 
+const learnerPlace = (id: string) =>
+  mockDb.learners.find((row) => row.id === id)?.institutionId ?? "";
+
 /** Family access applies to learner and guardian viewers, including learner self-access. */
 export function familyLearnerIds(viewer: Viewer): ReadonlySet<string> {
   if (isStaff(viewer)) throw new ApiFailure("forbidden");
@@ -68,7 +72,8 @@ export function familyLearnerIds(viewer: Viewer): ReadonlySet<string> {
       .map((row) => row.id),
   );
   if (ids.size === 0) throw new ApiFailure("forbidden");
-  return ids;
+  const hidden = hiddenFrom(viewer);
+  return new Set([...ids].filter((id) => !hidden.has(learnerPlace(id))));
 }
 
 export function readLearnerFilter(ctx: RouteContext, family: ReadonlySet<string> | null) {

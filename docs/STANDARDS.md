@@ -65,6 +65,7 @@
 - Offline writes carry `clientId`, and `deviceId` for L3. A replay by the same person and device returns the stored row; any other gets 409 (D192, D213, D279). A stored safety record may lack a device id; the input still requires it where the contract does (D212).
 - A safety record is never lost to the order of sending. The device sends the time of the action; the server refuses a future time (D279).
 - A safety check that only the server can make is never assumed: without a connection the action is refused (`onlineOnly` in `useOutboxMutation`), never queued (D316).
+- Nothing of an institution in setup reaches a guardian or learner (D317): a new list or message for families uses `hidden_from` / `is_held` in `m01/live.py` (mock: `hiddenFrom`).
 - Files, payments, approvals and administration are online only and never queued (D127, D259).
 - Sealed or salary data is never kept in the browser's saved cache (`NO_PERSIST`) (D165, D166, D233). Nexus Control keeps no saved cache at all (D53).
 

@@ -41,6 +41,8 @@ Developers: start Compose, migrate and seed, run `uv run --project backend nexus
 ## Institution setup
 Available to administrators from **Institution setup** in the menu (requires an internet connection).
 
+- A new institution starts **in setup**. Staff can enter and try everything, but families get no messages, notices or invoices, and they see no marks, report cards or documents. The card **This institution is in setup** lists what is ready. **Needed** parts (a campus and an academic year that has not ended) must be there first; **Advised** parts can follow later, and **Open** leads to them.
+- **Go live** asks once more, and then families start to get messages. Notices and invoices that you entered earlier become visible to them, so remove test data first. Messages that were held back are not sent later. You cannot go back to setup. Afterwards the page shows **Live since** with the date.
 - **Profile** shows the institution's name, type, status, read-only **Data region** (fixed after creation for data residency), and the read-only defaults for its institution type (academic structure, grading scheme, terminology pack, and default modules).
 - **Structure** displays the organisation tree from group to institution to campuses. Use **Add campus** or **Edit** beside a campus to add or update its code, name, optional time zone override, and address, then choose **Save**.
 - **Locale & formats** lets you choose the default language, supported languages, time zone, currency, country, and weekend days. **Live format preview** immediately shows today's date and time, a sample number, and a sample money amount in your chosen settings before you choose **Save**.

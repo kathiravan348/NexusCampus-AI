@@ -1411,6 +1411,82 @@
     "message": "First teaching day",
     "description": "Heading of the card that shows when teaching starts at each campus."
   },
+  "m01.goLive.title": {
+    "message": "This institution is in setup",
+    "description": "Heading of the card shown before an institution goes live."
+  },
+  "m01.goLive.intro": {
+    "message": "Until you go live, families get no messages, notices or invoices. Staff can try everything.",
+    "description": "Text of the card shown before an institution goes live."
+  },
+  "m01.goLive.action": {
+    "message": "Go live",
+    "description": "Button: switch the institution from setup to live."
+  },
+  "m01.goLive.campus": {
+    "message": "A campus",
+    "description": "Check: the institution has a campus."
+  },
+  "m01.goLive.academicYear": {
+    "message": "An academic year that has not ended",
+    "description": "Check: the institution has a current or future academic year."
+  },
+  "m01.goLive.classGroups": {
+    "message": "Class groups",
+    "description": "Check: the institution has class groups."
+  },
+  "m01.goLive.subjects": {
+    "message": "Subjects",
+    "description": "Check: the institution has subjects."
+  },
+  "m01.goLive.staff": {
+    "message": "Staff records",
+    "description": "Check: the institution has staff."
+  },
+  "m01.goLive.notifications": {
+    "message": "Message templates that are switched on",
+    "description": "Check: at least one notification template is enabled."
+  },
+  "m01.goLive.ready": {
+    "message": "Ready",
+    "description": "Badge: this part is done."
+  },
+  "m01.goLive.needed": {
+    "message": "Needed",
+    "description": "Badge: the institution cannot go live without this part."
+  },
+  "m01.goLive.advised": {
+    "message": "Advised",
+    "description": "Badge: this part is missing, but going live is possible."
+  },
+  "m01.goLive.open": {
+    "message": "Open",
+    "description": "Link to the page where the missing part is added."
+  },
+  "m01.goLive.confirmTitle": {
+    "message": "Go live with {name}?",
+    "description": "Dialog title. {name} is the institution."
+  },
+  "m01.goLive.confirmBody": {
+    "message": "From now on families get messages, notices and invoices. Earlier notices and invoices become visible to them too. You cannot go back to setup.",
+    "description": "Text of the dialog before an institution goes live."
+  },
+  "m01.goLive.done": {
+    "message": "{name} is live",
+    "description": "Notice after an institution went live. {name} is the institution."
+  },
+  "m01.goLive.liveSince": {
+    "message": "Live since {date}",
+    "description": "Badge on the setup page. {date} is the day the institution went live."
+  },
+  "m01.goLive.failed": {
+    "message": "The institution could not go live. Check the list and try again.",
+    "description": "Error in the dialog."
+  },
+  "m01.goLive.error": {
+    "message": "The go-live list could not be loaded.",
+    "description": "Error when the list of what is ready cannot be loaded."
+  },
   "m01.firstWeek.date": {
     "message": "Teaching starts on {date}.",
     "description": "The first day that is neither a weekend nor a holiday, inside a term."

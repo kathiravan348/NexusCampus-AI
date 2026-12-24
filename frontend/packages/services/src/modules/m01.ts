@@ -3,6 +3,7 @@ import {
   CampusSchema,
   GroupSchema,
   IdSchema,
+  InstitutionReadinessSchema,
   InstitutionSchema,
   InstitutionTypeProfileSchema,
   InstitutionTypeSchema,
@@ -13,6 +14,7 @@ import {
   pageSchema,
   type AcademicCalendar,
   type Campus,
+  type InstitutionReadiness,
   type LocaleSettings,
 } from "@nexus/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -163,7 +165,10 @@ export function useSaveCampus() {
         : client.send("POST", "/campuses", data, CampusSchema),
     onSuccess: async () => {
       if (!session) return;
-      await qc.invalidateQueries({ queryKey: queryKeys.m01.tenant(session) });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.m01.tenant(session) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m01.readiness(session) }),
+      ]);
     },
   });
 }
@@ -194,7 +199,43 @@ export function useSaveCalendar(institutionId: string) {
     },
     onSuccess: async () => {
       if (!session) return;
-      await qc.invalidateQueries({ queryKey: queryKeys.m01.calendars(session, institutionId) });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.m01.calendars(session, institutionId) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m01.readiness(session) }),
+      ]);
+    },
+  });
+}
+
+/** Whether an institution is live, and what is ready for it; asked anew on every visit (NEX-792). */
+export function useReadiness(institutionId: string, enabled: boolean) {
+  const { client, scope } = useServices();
+  return useQuery({
+    queryKey: scope ? [...queryKeys.m01.readiness(scope), institutionId] : ["signed-out"],
+    queryFn: ({ signal }) =>
+      client.get(
+        institutionPath(institutionId, "readiness"),
+        InstitutionReadinessSchema,
+        undefined,
+        { signal },
+      ),
+    enabled: scope !== null && enabled,
+    refetchOnMount: "always",
+  });
+}
+
+/** Switches an institution live; there is no way back (D317). Needs a connection. */
+export function useGoLive() {
+  const { client } = useServices();
+  const { session } = useSession();
+  const qc = useQueryClient();
+
+  return useMutation<InstitutionReadiness, Error, string>({
+    mutationFn: (id) =>
+      client.send("POST", institutionPath(id, "go-live"), {}, InstitutionReadinessSchema),
+    onSuccess: async () => {
+      if (!session) return;
+      await qc.invalidateQueries({ queryKey: queryKeys.m01.readiness(session) });
     },
   });
 }

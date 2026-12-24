@@ -9,6 +9,7 @@ import {
 import { ApiFailure, entitled, familyOf, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { MESSAGES_READ, NOTICES_READ, viewerNotices, viewerThreads } from "./m24";
+import { hiddenFrom } from "./live";
 import { found, get, ok } from "./route";
 
 const M = { module: "M28" } as const;
@@ -218,10 +219,11 @@ function roleHome(viewer: Viewer, now: Date): RoleHome {
     throw new ApiFailure("forbidden");
   }
   const people = isGuardian ? familyOf(viewer) : new Set([personId]);
+  const hidden = hiddenFrom(viewer);
   const learnerIds = [
     ...new Set(
       ofTenant(mockDb.learners, tenantId)
-        .filter((row) => people.has(row.personId))
+        .filter((row) => people.has(row.personId) && !hidden.has(row.institutionId))
         .map((row) => row.id),
     ),
   ];

@@ -143,6 +143,7 @@ def seed_tenant(conn: Connection, data: dict[str, Any], tenant: dict[str, Any]) 
                 "currency": loc["currency"],
                 "country": loc["country"],
                 "weekend_days": loc["weekendDays"],
+                "live_at": i["createdAt"],
                 "created_at": i["createdAt"],
                 "updated_at": i["updatedAt"],
             },

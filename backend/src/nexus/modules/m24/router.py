@@ -21,7 +21,7 @@ from nexus.modules.m24.schemas import (
     ThreadMessageIn,
     ThreadMessageOut,
 )
-from nexus.modules.m24.service import booking_page, message_page, notice_page, send_message
+from nexus.modules.m24.service import booking_page, message_page, my_threads, notice_page, send_message
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m24 communication"])
@@ -35,11 +35,7 @@ Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 
 @router.get("/message-threads")
 async def message_threads(auth: MessagesReader, page: Paging) -> Page[MessageThreadOut]:
-    query = (
-        select(MessageThread)
-        .where(MessageThread.participant_person_ids.any_() == auth.ctx.person_id)
-        .order_by(MessageThread.list_order, MessageThread.id)
-    )
+    query = (await my_threads(auth)).order_by(MessageThread.list_order, MessageThread.id)
     return await read_page(auth.ctx.db, query, MessageThreadOut, page)
 
 

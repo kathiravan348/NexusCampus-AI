@@ -27,7 +27,7 @@
 | NEX-790 | Staff records (M47): create and edit, connected to the staff profile — **SP** | done | Claude | 786 | M47-001 |
 | NEX-876 | HR lists (M47): positions, staff records and onboarding tasks only for the places of the reader — **SP** | draft | — | 790 | — |
 | NEX-791 | Class groups, their subjects and teachers (M15) — **SP** | done | Claude | 789, 790 | M15-002 |
-| NEX-792 | Go-live switch and readiness list (M01): no message or invoice reaches families before go-live — **SP** | draft | — | 787 | M01-003 |
+| NEX-792 | Go-live switch and readiness list (M01): no message or invoice reaches families before go-live — **SP** | done | Claude | 787 | M01-003 |
 
 ## People
 
