@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
-from sqlalchemy import func, insert, or_, select, update
+from sqlalchemy import Select, func, insert, or_, select, update
 from sqlalchemy.exc import StatementError
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -16,6 +16,7 @@ from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.rbac_models import Role, RoleAssignment
 from nexus.core.vault import key_name
+from nexus.modules.m01.live import hidden_from
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m16.service import family_class_groups
 from nexus.modules.m24.models import MeetingBooking, MeetingSlot, MessageThread, Notice, ThreadMessage
@@ -52,14 +53,15 @@ async def _audit(auth: Authorized, action: str, target_type: str, target_id: str
     )
 
 
-def _mine() -> Any:
-    return MessageThread.participant_person_ids.any_()
+async def my_threads(auth: Authorized) -> Select[MessageThread]:
+    """The viewer's threads; a family member sees none of an institution that is not live yet (NEX-792)."""
+    query = select(MessageThread).where(MessageThread.participant_person_ids.any_() == auth.ctx.person_id)
+    hidden = await hidden_from(auth.ctx.db, auth.ctx.person_id)
+    return query.where(MessageThread.institution_id.not_in(hidden)) if hidden else query
 
 
 async def thread_of(auth: Authorized, thread_id: str) -> MessageThread:
-    thread = await auth.ctx.db.scalar(
-        select(MessageThread).where(MessageThread.id == thread_id, auth.ctx.person_id == _mine())
-    )
+    thread = await auth.ctx.db.scalar((await my_threads(auth)).where(MessageThread.id == thread_id))
     if thread is None:  # unknown, another tenant's, or a thread the viewer is not part of
         raise not_found()
     return thread
@@ -161,8 +163,11 @@ async def visible_notices(auth: Authorized) -> list[Notice]:
         groups = await family_class_groups(auth)
         roles = await _role_keys(auth)
         person = auth.ctx.person_id
+        hidden = await hidden_from(db, person)
 
         def addressed(notice: Notice) -> bool:
+            if notice.institution_id in hidden:
+                return False
             if notice.status != "published" or notice.publish_at > now:
                 return False
             if notice.expires_at is not None and notice.expires_at <= now:

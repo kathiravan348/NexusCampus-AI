@@ -6,9 +6,10 @@ and channel with an enabled template (restricted to `payload.channels` when it i
 
 1. template locale: the person's preferred locale → the institution default → English (exact tag first,
    then the same language, so `en` finds `en-IN`);
-2. the recipient's preference for this event (else for all events) on that channel: off → `suppressed`;
-3. quiet hours (may cross midnight) in the preference's time zone → `suppressed`, unless urgent;
-4. render (ICU) and hand to the channel adapter → `sent` / `delivered` / `failed`.
+2. a family member of an institution that is not live yet (M01, NEX-792) → `suppressed`, urgent or not;
+3. the recipient's preference for this event (else for all events) on that channel: off → `suppressed`;
+4. quiet hours (may cross midnight) in the preference's time zone → `suppressed`, unless urgent;
+5. render (ICU) and hand to the channel adapter → `sent` / `delivered` / `failed`.
 
 Each event + person + channel is delivered at most once (unique key), so a replayed event changes nothing.
 """
@@ -22,6 +23,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core.ids import new_id
+from nexus.modules.m01.live import HELD, is_held
 from nexus.modules.m07.channels import Channel, OutgoingMessage, SendResult
 from nexus.modules.m07.render import render
 from nexus.modules.m07.service import TEMPLATE_SELECT
@@ -136,18 +138,22 @@ async def dispatch(db: AsyncSession, event: Event, channels: dict[str, Channel],
     ).scalar_one_or_none()
     values = event.payload.get("values") or {}
     urgent = event.payload.get("urgent") is True
+    place = event.payload.get("institutionId")
     written = 0
     for person_id in recipients:
         person = await _recipient(db, str(person_id))
         if person is None:
             continue
+        held = await is_held(db, person["id"], str(place) if place else None)
         wanted = [loc for loc in (person["preferred_locale"], default_locale) if loc]
         for channel, templates in by_channel.items():
             template = pick_template(templates, wanted)
             if template is None or await already_sent(db, event.event_id, person["id"], channel):
                 continue
             pref = await _preference(db, person["user_id"], channel, event.event_type)
-            if pref is not None and not pref["enabled"]:
+            if held:
+                result = SendResult("suppressed", HELD)
+            elif pref is not None and not pref["enabled"]:
                 result = SendResult("suppressed", OFF)
             elif (
                 pref

@@ -752,6 +752,10 @@
     "valid": true
   },
   {
+    "text": "A campus",
+    "valid": true
+  },
+  {
     "text": "A campus server keeps important work going when the internet is down, and sends the changes later.",
     "valid": true
   },
@@ -2632,6 +2636,10 @@
     "valid": true
   },
   {
+    "text": "Advised",
+    "valid": true
+  },
+  {
     "text": "Affects: {parts}",
     "valid": true
   },
@@ -3085,6 +3093,10 @@
   },
   {
     "text": "Amount: {amount}",
+    "valid": true
+  },
+  {
+    "text": "An academic year that has not ended",
     "valid": true
   },
   {
@@ -11468,6 +11480,10 @@
     "valid": true
   },
   {
+    "text": "From now on families get messages, notices and invoices. Earlier notices and invoices become visible to them too. You cannot go back to setup.",
+    "valid": true
+  },
+  {
     "text": "From year",
     "valid": true
   },
@@ -11653,6 +11669,14 @@
   },
   {
     "text": "Go back",
+    "valid": true
+  },
+  {
+    "text": "Go live",
+    "valid": true
+  },
+  {
+    "text": "Go live with {name}?",
     "valid": true
   },
   {
@@ -14088,6 +14112,10 @@
     "valid": true
   },
   {
+    "text": "Live since {date}",
+    "valid": true
+  },
+  {
     "text": "Lives with learner",
     "valid": true
   },
@@ -15140,6 +15168,10 @@
     "valid": true
   },
   {
+    "text": "Message templates that are switched on",
+    "valid": true
+  },
+  {
     "text": "Message templates, delivery log and your own preferences.",
     "valid": true
   },
@@ -15625,6 +15657,10 @@
   },
   {
     "text": "Need-based",
+    "valid": true
+  },
+  {
+    "text": "Needed",
     "valid": true
   },
   {
@@ -26128,6 +26164,10 @@
     "valid": true
   },
   {
+    "text": "The go-live list could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "The group has no shared settings yet.",
     "valid": true
   },
@@ -26157,6 +26197,10 @@
   },
   {
     "text": "The institution cancels",
+    "valid": true
+  },
+  {
+    "text": "The institution could not go live. Check the list and try again.",
     "valid": true
   },
   {
@@ -26685,6 +26729,10 @@
   },
   {
     "text": "This institution is frozen",
+    "valid": true
+  },
+  {
+    "text": "This institution is in setup",
     "valid": true
   },
   {
@@ -27705,6 +27753,10 @@
   },
   {
     "text": "Until",
+    "valid": true
+  },
+  {
+    "text": "Until you go live, families get no messages, notices or invoices. Staff can try everything.",
     "valid": true
   },
   {
@@ -31560,6 +31612,10 @@
     "valid": true
   },
   {
+    "text": "{date} से लाइव",
+    "valid": true
+  },
+  {
     "text": "{date} से लागू",
     "valid": true
   },
@@ -31709,6 +31765,10 @@
   },
   {
     "text": "{date} முதல் நடைமுறையில்",
+    "valid": true
+  },
+  {
+    "text": "{date} முதல் நேரலையில்",
     "valid": true
   },
   {
@@ -32624,6 +32684,10 @@
     "valid": true
   },
   {
+    "text": "{name} is live",
+    "valid": true
+  },
+  {
     "text": "{name} {date} அன்று அங்கீகரித்தார்",
     "valid": true
   },
@@ -32728,6 +32792,10 @@
     "valid": true
   },
   {
+    "text": "{name} को लाइव करें?",
+    "valid": true
+  },
+  {
     "text": "{name} को शुरू करें?",
     "valid": true
   },
@@ -32816,6 +32884,10 @@
     "valid": true
   },
   {
+    "text": "{name} लाइव है",
+    "valid": true
+  },
+  {
     "text": "{name} संपादित करें",
     "valid": true
   },
@@ -32861,6 +32933,10 @@
   },
   {
     "text": "{name} ஐ நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐ நேரலைக்கு மாற்றவா?",
     "valid": true
   },
   {
@@ -32969,6 +33045,10 @@
   },
   {
     "text": "{name} நீட்டிப்பை நிறுவவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} நேரலையில் உள்ளது",
     "valid": true
   },
   {
@@ -35093,6 +35173,10 @@
   },
   {
     "text": "अब यह रिपोर्ट केवल आपको दिखेगी।",
+    "valid": true
+  },
+  {
+    "text": "अब से परिवारों को संदेश, सूचनाएँ और चालान मिलेंगे। पहले की सूचनाएँ और चालान भी उन्हें दिखेंगे। आप सेटअप पर वापस नहीं जा सकते।",
     "valid": true
   },
   {
@@ -39204,6 +39288,10 @@
     "valid": true
   },
   {
+    "text": "एक परिसर",
+    "valid": true
+  },
+  {
     "text": "एक परिसर चुनें",
     "valid": true
   },
@@ -39321,6 +39409,10 @@
   },
   {
     "text": "एक शिक्षार्थी चुनें",
+    "valid": true
+  },
+  {
+    "text": "एक शैक्षणिक वर्ष जो समाप्त नहीं हुआ है",
     "valid": true
   },
   {
@@ -40505,6 +40597,10 @@
   },
   {
     "text": "कर्मचारी प्रोफ़ाइल जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी रिकॉर्ड",
     "valid": true
   },
   {
@@ -43581,6 +43677,10 @@
   },
   {
     "text": "चालू करें",
+    "valid": true
+  },
+  {
+    "text": "चालू किए गए संदेश टेम्पलेट",
     "valid": true
   },
   {
@@ -53724,6 +53824,10 @@
     "valid": true
   },
   {
+    "text": "यह संस्थान सेटअप में है",
+    "valid": true
+  },
+  {
     "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
     "valid": true
   },
@@ -54824,11 +54928,23 @@
     "valid": true
   },
   {
+    "text": "लाइव करें",
+    "valid": true
+  },
+  {
     "text": "लाइव पूर्वावलोकन",
     "valid": true
   },
   {
     "text": "लाइव सत्र",
+    "valid": true
+  },
+  {
+    "text": "लाइव होने की सूची लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "लाइव होने तक परिवारों को कोई संदेश, सूचना या चालान नहीं मिलता। कर्मचारी सब कुछ आज़मा सकते हैं।",
     "valid": true
   },
   {
@@ -57600,6 +57716,10 @@
     "valid": true
   },
   {
+    "text": "संस्थान लाइव नहीं हो सका। सूची जाँचें और फिर प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "संस्थान लोगो का पूर्वावलोकन",
     "valid": true
   },
@@ -59573,6 +59693,10 @@
   },
   {
     "text": "सुझाव स्वीकृत — आवंटन टैब में बिस्तर आवंटित करें",
+    "valid": true
+  },
+  {
+    "text": "सुझावित",
     "valid": true
   },
   {
@@ -64700,6 +64824,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிறுவனம் அமைப்பு நிலையில் உள்ளது",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவனம் முடக்கப்பட்டுள்ளது",
     "valid": true
   },
@@ -65892,6 +66020,10 @@
     "valid": true
   },
   {
+    "text": "இனி குடும்பங்களுக்குச் செய்திகள், அறிவிப்புகள் மற்றும் விலைப்பட்டியல்கள் கிடைக்கும். முந்தைய அறிவிப்புகளும் விலைப்பட்டியல்களும் அவர்களுக்குத் தெரியும். மீண்டும் அமைப்பு நிலைக்குச் செல்ல முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இனி செய்திகள் மீண்டும் அனுப்பப்படும்.",
     "valid": true
   },
@@ -66473,6 +66605,10 @@
   },
   {
     "text": "இயக்கத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "இயக்கப்பட்ட செய்தி வார்ப்புருக்கள்",
     "valid": true
   },
   {
@@ -69489,6 +69625,10 @@
   },
   {
     "text": "ஒரு வளாகத்தைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு வளாகம்",
     "valid": true
   },
   {
@@ -78156,6 +78296,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனத்தை நேரலைக்கு மாற்ற முடியவில்லை. பட்டியலைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனத்தை மாற்று",
     "valid": true
   },
@@ -78881,6 +79025,18 @@
   },
   {
     "text": "நேரலை வகுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "நேரலைக்கு மாறும் வரை குடும்பங்களுக்குச் செய்திகள், அறிவிப்புகள் அல்லது விலைப்பட்டியல்கள் எதுவும் கிடைக்காது. பணியாளர்கள் அனைத்தையும் முயன்று பார்க்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "நேரலைக்கு மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நேரலைப் பட்டியலை ஏற்ற முடியவில்லை.",
     "valid": true
   },
   {
@@ -80889,6 +81045,10 @@
   },
   {
     "text": "பரிந்துரைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பரிந்துரைக்கப்படுகிறது",
     "valid": true
   },
   {
@@ -84145,6 +84305,10 @@
   },
   {
     "text": "முடிவடைந்தது",
+    "valid": true
+  },
+  {
+    "text": "முடிவடையாத ஒரு கல்வியாண்டு",
     "valid": true
   },
   {

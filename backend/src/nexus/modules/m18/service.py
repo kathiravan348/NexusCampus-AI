@@ -15,6 +15,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
+from nexus.modules.m01.live import hidden_from
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Learner
@@ -63,6 +64,11 @@ async def family_learner_ids(auth: Authorized, read_permission: str = READ) -> s
     ids = set(await db.scalars(select(Learner.id).where(Learner.person_id.in_(family))))
     if not ids:
         raise forbidden()
+    hidden = await hidden_from(db, auth.ctx.person_id)
+    if hidden:  # an institution in setup shows its families nothing yet (NEX-792)
+        ids = set(
+            await db.scalars(select(Learner.id).where(Learner.id.in_(ids), Learner.institution_id.not_in(hidden)))
+        )
     return ids
 
 

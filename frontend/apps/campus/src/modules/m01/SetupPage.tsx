@@ -1,11 +1,12 @@
 import { getDirection, useText } from "@nexus/i18n";
-import { useTenant } from "@nexus/services";
+import { useMe, useTenant } from "@nexus/services";
 import { Button, EmptyState, Select, Skeleton, Tabs } from "@nexus/ui-core";
 import { Building2, WifiOff } from "lucide-react";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { CalendarTab } from "./CalendarTab";
+import { GoLiveCard } from "./GoLiveCard";
 import { LocaleTab } from "./LocaleTab";
 import { ProfileTab } from "./ProfileTab";
 import { StructureTab } from "./StructureTab";
@@ -16,6 +17,8 @@ export function SetupPage() {
   const { locale } = useRuntime();
   const online = useOnline();
   const tenant = useTenant();
+  const me = useMe();
+  const canManage = me.data?.permissions.includes("m01.institution.manage") ?? false;
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   if (tenant.isPending) {
@@ -78,6 +81,8 @@ export function SetupPage() {
           <span>{t("m01.setup.offlineNotice")}</span>
         </div>
       )}
+
+      {canManage && <GoLiveCard key={institution.id} institution={institution} online={online} />}
 
       <Tabs
         ariaLabel={t("m01.setup.tabsLabel")}

@@ -20,6 +20,7 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m01.live import go_live, readiness
 from nexus.modules.m01.profiles import PROFILES
 from nexus.modules.m01.schemas import (
     CalendarInput,
@@ -29,6 +30,7 @@ from nexus.modules.m01.schemas import (
     GroupOut,
     InstitutionOut,
     LocaleSettings,
+    ReadinessOut,
     TenantOut,
     TypeProfileOut,
     calendar_issues,
@@ -117,6 +119,16 @@ async def profile(institution_id: str, auth: Reader) -> TypeProfileOut:
     if found is None:
         raise ApiError(404, "not_found", "Not found.")
     return found
+
+
+@router.get("/institutions/{institution_id}/readiness", response_model=ReadinessOut, response_model_by_alias=True)
+async def institution_readiness(institution_id: str, auth: Manager) -> ReadinessOut:
+    return await readiness(auth, institution_id)
+
+
+@router.post("/institutions/{institution_id}/go-live", response_model=ReadinessOut, response_model_by_alias=True)
+async def institution_go_live(institution_id: str, auth: Manager) -> ReadinessOut:
+    return await go_live(auth, institution_id)
 
 
 @router.get("/institutions/{institution_id}/calendars", response_model=Page[CalendarOut], response_model_by_alias=True)

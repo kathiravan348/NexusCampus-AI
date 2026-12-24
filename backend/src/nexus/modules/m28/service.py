@@ -10,6 +10,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from nexus.core.entitlements import module_enabled
 from nexus.core.errors import ApiError
 from nexus.core.permissions import Authorized
+from nexus.modules.m01.live import hidden_from
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
@@ -20,7 +21,7 @@ from nexus.modules.m16.models import TimetableSlot
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
 from nexus.modules.m18.models import FeeInvoice
 from nexus.modules.m24.models import MessageThread, ThreadMessage
-from nexus.modules.m24.service import visible_notices
+from nexus.modules.m24.service import my_threads, visible_notices
 from nexus.modules.m28.schemas import HomeCard, KpiOut, RoleHomeOut
 
 DASHBOARDS_READ = "m28.dashboards.read"
@@ -68,9 +69,8 @@ async def communication_cards(auth: Authorized, now: datetime) -> list[HomeCard]
     person = auth.ctx.person_id
     cards = []
     if auth.grants.has(MESSAGES_READ):
-        threads = select(MessageThread.id).where(
-            MessageThread.archived.is_(False), MessageThread.participant_person_ids.any_() == person
-        )
+        mine = (await my_threads(auth)).where(MessageThread.archived.is_(False))
+        threads = mine.with_only_columns(MessageThread.id)
         unread = select(ThreadMessage.id).where(
             ThreadMessage.thread_id.in_(threads),
             ThreadMessage.sender_person_id != person,
@@ -185,9 +185,9 @@ async def role_home(auth: Authorized) -> RoleHomeOut:
     if not guardian and not any(row.kind == "learner" for row in profiles):
         raise ApiError(403, "forbidden", "You do not have permission to do this.")
     people = await family_of(db, person) if guardian else {person}
-    learner_ids = list(
-        dict.fromkeys(await db.scalars(select(Learner.id).where(Learner.person_id.in_(people)).order_by(Learner.id)))
-    )
+    hidden = await hidden_from(db, person)  # an institution in setup shows its families nothing yet (NEX-792)
+    learners = select(Learner.id).where(Learner.person_id.in_(people), Learner.institution_id.not_in(hidden))
+    learner_ids = list(dict.fromkeys(await db.scalars(learners.order_by(Learner.id))))
     cards = await learner_cards(auth, learner_ids, now)
     return RoleHomeOut(
         role="family" if guardian else "learner",

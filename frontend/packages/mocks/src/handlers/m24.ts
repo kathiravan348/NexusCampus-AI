@@ -20,6 +20,7 @@ import {
 import { mockDb } from "../db";
 import { SYSTEM_ROLE_KEYS, roleId } from "../fixtures";
 import { applyScenario, readScenario } from "../scenarios";
+import { hiddenFrom } from "./live";
 import { API_BASE, found, get, list, param } from "./route";
 
 const M = { module: "M24" } as const;
@@ -33,8 +34,10 @@ const MEETINGS_MANAGE = "m24.meetings.manage";
 const receipts = new Map<string, string>();
 
 export function viewerThreads(viewer: Viewer) {
-  return ofTenant(mockDb.messageThreads, viewer.tenantId).filter((thread) =>
-    thread.participantPersonIds.includes(viewer.personId),
+  const hidden = hiddenFrom(viewer);
+  return ofTenant(mockDb.messageThreads, viewer.tenantId).filter(
+    (thread) =>
+      thread.participantPersonIds.includes(viewer.personId) && !hidden.has(thread.institutionId),
   );
 }
 
@@ -72,8 +75,10 @@ export function viewerNotices(viewer: Viewer, now: Date) {
     if (role.system && systemKey) roleKeys.add(systemKey);
   }
   const classGroups = familyClassGroups(viewer);
-  return notices.filter(({ status, publishAt, expiresAt, audience }) => {
+  const hidden = hiddenFrom(viewer);
+  return notices.filter(({ institutionId, status, publishAt, expiresAt, audience }) => {
     if (
+      hidden.has(institutionId) ||
       status !== "published" ||
       Date.parse(publishAt) > now.getTime() ||
       (expiresAt !== null && Date.parse(expiresAt) <= now.getTime())

@@ -73,6 +73,11 @@ function createDb() {
   return {
     groups: clone(F.GROUPS),
     institutions: clone(F.INSTITUTIONS),
+    /** When each institution went live; `null` = in setup (NEX-792). The demo institutions are live. */
+    liveAt: Object.fromEntries(F.INSTITUTIONS.map((row) => [row.id, row.createdAt])) as Record<
+      string,
+      string | null
+    >,
     campuses: clone(F.CAMPUSES),
     typeProfiles: clone(F.INSTITUTION_TYPE_PROFILES),
     calendars: clone(F.ACADEMIC_CALENDARS),

@@ -96,8 +96,9 @@ async def test_provision_five_steps_rls_idempotency_and_no_pii_in_logs(
     try:
         with app_eng.begin() as conn:
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-new-01', true)"))
-            inst = conn.execute(text("SELECT id, name, type FROM institutions")).first()
+            inst = conn.execute(text("SELECT id, name, type, live_at FROM institutions")).first()
             assert inst is not None and inst.name == "Newbridge Academy" and inst.type == "k12"
+            assert inst.live_at is None  # nothing reaches families before go-live (NEX-792)
             key_rows = {
                 (r.purpose, r.custody, r.status)
                 for r in conn.execute(text("SELECT purpose, custody, status FROM vault_keys")).all()

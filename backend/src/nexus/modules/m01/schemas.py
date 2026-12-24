@@ -19,6 +19,20 @@ Region = Literal["in", "eu", "us", "me", "apac"]
 DisplayCalendar = Literal["gregory", "islamic-umalqura", "hebrew", "indian"]
 
 
+class ReadinessCheckOut(Contract):
+    key: Literal["campus", "academicYear", "classGroups", "subjects", "staff", "notifications"]
+    required: bool
+    done: bool
+
+
+class ReadinessOut(Contract):
+    """Whether the institution is live, and what is ready for it (NEX-792)."""
+
+    institution_id: str
+    live_at: datetime | None
+    checks: list[ReadinessCheckOut]
+
+
 class LocaleSettings(Contract):
     default_locale: str
     supported_locales: list[str] = Field(min_length=1)

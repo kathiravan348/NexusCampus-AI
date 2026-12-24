@@ -72,6 +72,8 @@ class Institution(Timestamps, Base):
     currency: Mapped[str] = mapped_column(String(3))
     country: Mapped[str] = mapped_column(String(2))
     weekend_days: Mapped[list[int]] = mapped_column(ARRAY(SmallInteger))
+    #: Empty while the institution is in setup: nothing of it reaches families (`m01/live.py`).
+    live_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Campus(Timestamps, Base):

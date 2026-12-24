@@ -132,3 +132,24 @@ export const InstitutionTypeProfileSchema = z
     path: ["terminologyPack"],
   });
 export type InstitutionTypeProfile = z.infer<typeof InstitutionTypeProfileSchema>;
+
+/** What an institution needs, or should have, before it goes live (M01, NEX-792). */
+export const ReadinessCheckKeySchema = z.enum([
+  "campus",
+  "academicYear",
+  "classGroups",
+  "subjects",
+  "staff",
+  "notifications",
+]);
+export type ReadinessCheckKey = z.infer<typeof ReadinessCheckKeySchema>;
+
+/** `liveAt` null = in setup: nothing of the institution reaches its families yet. */
+export const InstitutionReadinessSchema = z.strictObject({
+  institutionId: IdSchema,
+  liveAt: UtcDateTimeSchema.nullable(),
+  checks: z.array(
+    z.strictObject({ key: ReadinessCheckKeySchema, required: z.boolean(), done: z.boolean() }),
+  ),
+});
+export type InstitutionReadiness = z.infer<typeof InstitutionReadinessSchema>;
