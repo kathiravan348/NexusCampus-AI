@@ -84,6 +84,7 @@
 
 ## 9. Outside services
 - Payments, SMS, email, maps, filing portals, job boards, live classes, proctoring, app stores and devices are provider-neutral: a provider key and external ids, never secrets in a contract. A real adapter is built only when the Owner supplies an account. Without one the feature is hidden or degrades (D64, D87, D140, D192, D216).
+- The bus maps use MapLibre with OpenStreetMap data served from the installation, with the OpenStreetMap credit shown; no location goes to an outside map service (D315).
 - Files for a bank or portal are produced for a person to download and submit (D140, D173).
 - Payments run on the gateway's hosted page; card and bank details never reach us. Signed webhooks, deduplicated by event id, mark an invoice paid (D62).
 - Notices go through the M07 dispatch and delivery log. Only emergencies ignore quiet hours (D218, D279).
