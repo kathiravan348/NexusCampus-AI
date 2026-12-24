@@ -1,21 +1,20 @@
-import type { ClassGroup, ClassGroupKind, ProgramKind } from "@nexus/contracts";
+import type { ClassGroup, ClassGroupKind, Program } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useClassGroups, usePrograms, useYearLevels } from "@nexus/services";
+import {
+  useClassGroups,
+  usePrograms,
+  useSubjects,
+  useTenant,
+  useYearLevels,
+} from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
-import { Layers, Plus } from "lucide-react";
+import { Layers, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AddClassGroupDialog } from "./AddClassGroupDialog";
-
-const PROGRAM_KIND_KEY: Readonly<Record<ProgramKind, MessageKey>> = {
-  early_years: "m15.programKind.earlyYears",
-  school_stage: "m15.programKind.schoolStage",
-  degree: "m15.programKind.degree",
-  diploma: "m15.programKind.diploma",
-  certificate: "m15.programKind.certificate",
-  course: "m15.programKind.course",
-  batch_program: "m15.programKind.batchProgram",
-};
+import { PROGRAM_KIND_KEY } from "./kinds";
+import { ProgramDialog } from "./ProgramDialog";
+import { TemplateDialog, withTemplate } from "./TemplateDialog";
 
 const CLASS_GROUP_KIND_KEY: Readonly<Record<ClassGroupKind, MessageKey>> = {
   section: "m15.classGroupKind.section",
@@ -36,7 +35,12 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
   const programs = usePrograms();
   const yearLevels = useYearLevels();
   const classGroups = useClassGroups();
+  const tenant = useTenant();
+  const subjects = useSubjects();
   const [addOpen, setAddOpen] = useState(false);
+  const [templateOpen, setTemplateOpen] = useState(false);
+  /** The program in the dialog; `"new"` adds one. */
+  const [editing, setEditing] = useState<Program | "new" | null>(null);
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const loading =
@@ -81,6 +85,13 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
   const programList = programs.data?.items ?? [];
   const yearLevelList = yearLevels.data?.items ?? [];
   const classGroupList = classGroups.data?.items ?? [];
+  const institutions = tenant.data?.institutions ?? [];
+  const levelsOf = (programId: string) =>
+    yearLevelList
+      .filter((yl) => yl.programId === programId)
+      .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code));
+  // Without the subjects the template dialog could not tell what is already there.
+  const canUseTemplate = withTemplate(institutions).length > 0 && subjects.data !== undefined;
 
   const renderGroupCards = (groups: readonly ClassGroup[]) => (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -117,9 +128,22 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
               {t("common.offline")}
             </p>
           )}
+          {canUseTemplate && (
+            <Button variant="secondary" disabled={!online} onClick={() => setTemplateOpen(true)}>
+              {t("m15.template.open")}
+            </Button>
+          )}
+          <Button
+            variant="secondary"
+            disabled={!online || institutions.length === 0}
+            onClick={() => setEditing("new")}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m15.write.addProgram")}
+          </Button>
           <Button
             onClick={() => setAddOpen(true)}
-            disabled={!online}
+            disabled={!online || programList.length === 0}
             title={!online ? t("common.offline") : undefined}
             aria-describedby={!online ? "m15-add-offline-hint" : undefined}
           >
@@ -138,9 +162,7 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
       ) : (
         <div className="space-y-4">
           {programList.map((program) => {
-            const levels = yearLevelList
-              .filter((yl) => yl.programId === program.id)
-              .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code));
+            const levels = levelsOf(program.id);
             const groups = classGroupList.filter((cg) => cg.programId === program.id);
             const levelIds = new Set(levels.map((yl) => yl.id));
             const unassigned = groups.filter(
@@ -155,7 +177,22 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
                     <span className="break-words">{program.name}</span>
                     <Badge tone="brand">{t(PROGRAM_KIND_KEY[program.kind])}</Badge>
                     <Badge tone="neutral">{program.code}</Badge>
+                    {!program.active && <Badge tone="warning">{t("common.inactive")}</Badge>}
                   </span>
+                }
+                actions={
+                  canManage ? (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={!online}
+                      aria-label={t("m15.write.editNamed", { name: program.name })}
+                      onClick={() => setEditing(program)}
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                      {t("common.edit")}
+                    </Button>
+                  ) : undefined
                 }
               >
                 {levels.length === 0 && unassigned.length === 0 ? (
@@ -204,8 +241,26 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
           open={addOpen}
           onOpenChange={setAddOpen}
           online={online}
-          programs={programList}
+          programs={programList.filter((program) => program.active)}
           yearLevels={yearLevelList}
+        />
+      )}
+      {editing !== null && (
+        <ProgramDialog
+          program={editing === "new" ? null : editing}
+          levels={editing === "new" ? [] : levelsOf(editing.id)}
+          institutions={institutions}
+          online={online}
+          onClose={() => setEditing(null)}
+        />
+      )}
+      {templateOpen && (
+        <TemplateDialog
+          institutions={institutions}
+          programs={programList}
+          subjects={subjects.data?.items ?? []}
+          online={online}
+          onClose={() => setTemplateOpen(false)}
         />
       )}
     </div>

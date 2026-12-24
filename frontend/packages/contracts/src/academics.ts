@@ -54,6 +54,46 @@ export const YearLevelSchema = z.strictObject({
 });
 export type YearLevel = z.infer<typeof YearLevelSchema>;
 
+/** One year level as it is saved with its program; `id` is null for a new one. */
+export const YearLevelInputSchema = YearLevelSchema.pick({ code: true, name: true }).extend({
+  id: IdSchema.nullable(),
+});
+export type YearLevelInput = z.infer<typeof YearLevelInputSchema>;
+
+/** Reports each code that an earlier row already has; capital letters make no difference. */
+function uniqueCodes(rows: readonly { code: string }[], ctx: z.RefinementCtx, path: string) {
+  const seen = new Set<string>();
+  rows.forEach((row, index) => {
+    const code = row.code.toLowerCase();
+    if (seen.has(code)) {
+      ctx.addIssue({ code: "custom", path: [path, index, "code"], message: "Code is used twice" });
+    }
+    seen.add(code);
+  });
+}
+
+const programInputFields = {
+  code: AcademicCodeSchema,
+  name: NameSchema,
+  kind: ProgramKindSchema,
+  durationYears: ProgramSchema.shape.durationYears,
+  active: z.boolean(),
+};
+
+/**
+ * Creates or replaces a program with all its year levels, in their order (NEX-789). Each existing level is either in
+ * `levels` or named in `removedLevelIds`; otherwise the server refuses, so an outdated list never removes a level.
+ */
+export const ProgramInputSchema = z
+  .strictObject({
+    institutionId: IdSchema,
+    ...programInputFields,
+    levels: z.array(YearLevelInputSchema).max(30),
+    removedLevelIds: z.array(IdSchema).max(30),
+  })
+  .superRefine((input, ctx) => uniqueCodes(input.levels, ctx, "levels"));
+export type ProgramInput = z.infer<typeof ProgramInputSchema>;
+
 export const ClassGroupKindSchema = z.enum(["section", "batch", "cohort", "group"]);
 export type ClassGroupKind = z.infer<typeof ClassGroupKindSchema>;
 
@@ -111,6 +151,52 @@ export const SubjectSchema = z
   })
   .refine(validTimestampOrder, timestampOrderIssue);
 export type Subject = z.infer<typeof SubjectSchema>;
+
+export const SubjectInputSchema = z.strictObject({
+  institutionId: IdSchema,
+  code: AcademicCodeSchema,
+  name: NameSchema,
+  kind: SubjectKindSchema,
+  credits: SubjectSchema.shape.credits,
+  active: z.boolean(),
+});
+export type SubjectInput = z.infer<typeof SubjectInputSchema>;
+
+/** Programs and subjects added in one step, all or none, such as a starter template (NEX-789). */
+export const StructureInputSchema = z
+  .strictObject({
+    institutionId: IdSchema,
+    programs: z
+      .array(
+        z
+          .strictObject({
+            code: AcademicCodeSchema,
+            name: NameSchema,
+            kind: ProgramKindSchema,
+            durationYears: programInputFields.durationYears,
+            levels: z.array(YearLevelSchema.pick({ code: true, name: true })).max(30),
+          })
+          .superRefine((program, ctx) => uniqueCodes(program.levels, ctx, "levels")),
+      )
+      .max(20),
+    subjects: z
+      .array(SubjectInputSchema.pick({ code: true, name: true, kind: true, credits: true }))
+      .max(100),
+  })
+  .superRefine((input, ctx) => {
+    uniqueCodes(input.programs, ctx, "programs");
+    uniqueCodes(input.subjects, ctx, "subjects");
+    if (input.programs.length + input.subjects.length === 0) {
+      ctx.addIssue({ code: "custom", path: ["programs"], message: "Nothing to add" });
+    }
+  });
+export type StructureInput = z.infer<typeof StructureInputSchema>;
+
+export const StructureResultSchema = z.strictObject({
+  programs: z.array(ProgramSchema),
+  subjects: z.array(SubjectSchema),
+});
+export type StructureResult = z.infer<typeof StructureResultSchema>;
 
 /** A subject taught to one class group. The server checks that the period belongs to the academic year. */
 export const SubjectOfferingSchema = z

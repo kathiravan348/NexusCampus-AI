@@ -1,5 +1,5 @@
-import type { SubjectKind } from "@nexus/contracts";
-import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
+import type { Subject } from "@nexus/contracts";
+import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   useCalendars,
   useClassGroups,
@@ -8,21 +8,20 @@ import {
   useTenant,
 } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-core";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Pencil, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
-
-const SUBJECT_KIND_KEY: Readonly<Record<SubjectKind, MessageKey>> = {
-  core: "m15.subjectKind.core",
-  elective: "m15.subjectKind.elective",
-  language: "m15.subjectKind.language",
-  activity: "m15.subjectKind.activity",
-  lab: "m15.subjectKind.lab",
-  project: "m15.subjectKind.project",
-};
+import { SUBJECT_KIND_KEY } from "./kinds";
+import { SubjectDialog } from "./SubjectDialog";
 
 /** Subjects catalogue and academic-year filtered subject offerings (M15, L1). */
-export function SubjectsTab() {
+export function SubjectsTab({
+  canManage,
+  online,
+}: {
+  readonly canManage: boolean;
+  readonly online: boolean;
+}) {
   const t = useText();
   const { locale } = useRuntime();
   const tenant = useTenant();
@@ -31,6 +30,8 @@ export function SubjectsTab() {
   const subjects = useSubjects();
   const classGroups = useClassGroups();
   const [selectedYearId, setSelectedYearId] = useState("");
+  /** The subject in the dialog; `"new"` adds one. */
+  const [editing, setEditing] = useState<Subject | "new" | null>(null);
   const offerings = useSubjectOfferings(selectedYearId === "" ? null : selectedYearId);
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -82,7 +83,22 @@ export function SubjectsTab() {
 
   return (
     <div className="space-y-6">
-      <Card title={t("m15.subjects.listTitle")}>
+      <Card
+        title={t("m15.subjects.listTitle")}
+        actions={
+          canManage ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={!online || tenant.data === undefined}
+              onClick={() => setEditing("new")}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t("m15.write.addSubject")}
+            </Button>
+          ) : undefined
+        }
+      >
         {subjectList.length === 0 ? (
           <EmptyState icon={<BookOpen className="h-6 w-6" />} title={t("m15.subjects.empty")} />
         ) : (
@@ -106,6 +122,18 @@ export function SubjectsTab() {
                       credits: formatNumber(subject.credits, safeLocale),
                     })}
                   </p>
+                )}
+                {canManage && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    disabled={!online}
+                    aria-label={t("m15.write.editNamed", { name: subject.name })}
+                    onClick={() => setEditing(subject)}
+                  >
+                    <Pencil className="h-4 w-4" aria-hidden="true" />
+                    {t("common.edit")}
+                  </Button>
                 )}
               </li>
             ))}
@@ -175,6 +203,14 @@ export function SubjectsTab() {
           )}
         </div>
       </Card>
+      {editing !== null && (
+        <SubjectDialog
+          subject={editing === "new" ? null : editing}
+          institutions={tenant.data?.institutions ?? []}
+          online={online}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </div>
   );
 }

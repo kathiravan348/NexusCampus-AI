@@ -4799,6 +4799,326 @@
     "message": "The class group could not be created. Try again.",
     "description": "Error shown when creating a class group fails unexpectedly."
   },
+  "m15.write.addProgram": {
+    "message": "Add program",
+    "description": "Button and dialog title: create a program."
+  },
+  "m15.write.editProgram": {
+    "message": "Edit program",
+    "description": "Dialog title: change a program and its year levels."
+  },
+  "m15.write.addSubject": {
+    "message": "Add subject",
+    "description": "Button and dialog title: create a subject."
+  },
+  "m15.write.editSubject": {
+    "message": "Edit subject",
+    "description": "Dialog title: change a subject."
+  },
+  "m15.write.editNamed": {
+    "message": "Edit {name}",
+    "description": "Accessible label of the edit button of one program or subject. {name} is its name."
+  },
+  "m15.write.institution": {
+    "message": "Institution",
+    "description": "Label of the institution a program or subject belongs to."
+  },
+  "m15.write.duration": {
+    "message": "Duration in years",
+    "description": "Label of the program duration field."
+  },
+  "m15.write.durationHint": {
+    "message": "1 to 10. Leave empty for a course without a fixed length.",
+    "description": "Hint below the program duration field."
+  },
+  "m15.write.durationInvalid": {
+    "message": "Enter a whole number from 1 to 10.",
+    "description": "Error on the program duration field."
+  },
+  "m15.write.credits": {
+    "message": "Credits",
+    "description": "Label of the subject credits field."
+  },
+  "m15.write.creditsHint": {
+    "message": "Optional. 0 to 60, in steps of 0.5.",
+    "description": "Hint below the subject credits field."
+  },
+  "m15.write.creditsInvalid": {
+    "message": "Enter a number from 0 to 60, in steps of 0.5.",
+    "description": "Error on the subject credits field."
+  },
+  "m15.write.active": {
+    "message": "In use",
+    "description": "Checkbox: the program or subject can be chosen for new classes."
+  },
+  "m15.write.activeHint": {
+    "message": "Clear this to stop offering it for new classes. Old records stay.",
+    "description": "Hint below the In use checkbox."
+  },
+  "m15.write.codeTaken": {
+    "message": "This code already exists in the institution.",
+    "description": "Error on the code field of a program or subject."
+  },
+  "m15.write.saved": {
+    "message": "Saved",
+    "description": "Notice after a program or subject was saved."
+  },
+  "m15.write.saveFailed": {
+    "message": "This could not be saved. Try again.",
+    "description": "Error when a program, subject or template could not be saved."
+  },
+  "m15.level.heading": {
+    "message": "Year levels, in order",
+    "description": "Heading of the list of year levels in the program dialog."
+  },
+  "m15.level.hint": {
+    "message": "The first level comes first at year end. Use the arrows to change the order.",
+    "description": "Hint below the year level heading: the order decides where learners move next."
+  },
+  "m15.level.add": {
+    "message": "Add year level",
+    "description": "Button: add a row to the list of year levels."
+  },
+  "m15.level.none": {
+    "message": "No year levels. A course or batch can run without them.",
+    "description": "Shown when a program has no year levels in the dialog."
+  },
+  "m15.level.moveUp": {
+    "message": "Move year level {place, number} up",
+    "description": "Accessible label of the up arrow. {place} is the row number."
+  },
+  "m15.level.moveDown": {
+    "message": "Move year level {place, number} down",
+    "description": "Accessible label of the down arrow. {place} is the row number."
+  },
+  "m15.level.remove": {
+    "message": "Remove year level {place, number}",
+    "description": "Accessible label of the remove button. {place} is the row number."
+  },
+  "m15.level.codeTwice": {
+    "message": "This code is used twice.",
+    "description": "Error on a year level code that another row already has."
+  },
+  "m15.level.inUse": {
+    "message": "A year level that classes, learners, applications or fees use cannot be removed.",
+    "description": "Error when a removed year level is still in use."
+  },
+  "m15.level.changed": {
+    "message": "Somebody changed the year levels while you were editing. Close this and open the program again.",
+    "description": "Error when the saved year levels are not the ones the dialog was opened with."
+  },
+  "m15.template.open": {
+    "message": "Use a starter template",
+    "description": "Button and dialog title: add ready-made programs and subjects."
+  },
+  "m15.template.intro": {
+    "message": "Choose what your institution offers. Names are saved in the language you use now, and you can change everything later.",
+    "description": "Introduction of the starter template dialog."
+  },
+  "m15.template.programs": {
+    "message": "Programs",
+    "description": "Group heading in the starter template dialog."
+  },
+  "m15.template.exists": {
+    "message": "Already there",
+    "description": "Shown on a template row whose code the institution already has."
+  },
+  "m15.template.add": {
+    "message": "{count, plural, =0 {Add} one {Add # item} other {Add # items}}",
+    "description": "Submit button of the starter template dialog. {count} is how many rows are ticked."
+  },
+  "m15.template.added": {
+    "message": "Programs and subjects added",
+    "description": "Notice after a starter template was saved."
+  },
+  "m15.template.changed": {
+    "message": "Somebody just added one of these. Check the list and try again.",
+    "description": "Error when a code of the template was taken in the meantime."
+  },
+  "m15.starter.earlyYears": {
+    "message": "Early years",
+    "description": "Starter template: name of a program for children before school."
+  },
+  "m15.starter.primary": {
+    "message": "Primary school",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.middle": {
+    "message": "Middle school",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.secondary": {
+    "message": "Secondary school",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.seniorSecondary": {
+    "message": "Senior secondary school",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.bachelor": {
+    "message": "Bachelor's degree",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.master": {
+    "message": "Master's degree",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.certificate": {
+    "message": "Certificate course",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.diploma": {
+    "message": "Diploma course",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.examPreparation": {
+    "message": "Exam preparation",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.skillsCourse": {
+    "message": "Skills course",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.onlineCourse": {
+    "message": "Online course",
+    "description": "Starter template: name of a program."
+  },
+  "m15.starter.nursery": {
+    "message": "Nursery",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.lowerKindergarten": {
+    "message": "Lower kindergarten",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.upperKindergarten": {
+    "message": "Upper kindergarten",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.grade": {
+    "message": "Grade {number}",
+    "description": "Starter template: name of a year level. {number} is 1 to 12."
+  },
+  "m15.starter.semester": {
+    "message": "Semester {number}",
+    "description": "Starter template: name of a year level. {number} is 1 to 6."
+  },
+  "m15.starter.foundation": {
+    "message": "Foundation",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.revision": {
+    "message": "Revision",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.beginner": {
+    "message": "Beginner",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.intermediate": {
+    "message": "Intermediate",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.advanced": {
+    "message": "Advanced",
+    "description": "Starter template: name of a year level."
+  },
+  "m15.starter.english": {
+    "message": "English",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.secondLanguage": {
+    "message": "Second language",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.mathematics": {
+    "message": "Mathematics",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.science": {
+    "message": "Science",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.socialStudies": {
+    "message": "Social studies",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.computerScience": {
+    "message": "Computer science",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.art": {
+    "message": "Art and craft",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.music": {
+    "message": "Music and movement",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.physicalEducation": {
+    "message": "Physical education",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.physics": {
+    "message": "Physics",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.chemistry": {
+    "message": "Chemistry",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.biology": {
+    "message": "Biology",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.accountancy": {
+    "message": "Accountancy",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.economics": {
+    "message": "Economics",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.languageLiteracy": {
+    "message": "Language and early reading",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.numbers": {
+    "message": "Numbers and shapes",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.outdoorPlay": {
+    "message": "Outdoor play",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.openElective": {
+    "message": "Open elective",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.project": {
+    "message": "Project work",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.theory": {
+    "message": "Theory",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.practical": {
+    "message": "Practical work",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.workplaceSkills": {
+    "message": "Workplace skills",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.workPlacement": {
+    "message": "Work placement",
+    "description": "Starter template: name of a subject."
+  },
+  "m15.starter.practiceTests": {
+    "message": "Practice tests",
+    "description": "Starter template: name of a subject."
+  },
   "m15.permission.structureRead": {
     "message": "View academic structure",
     "description": "Permission description: View programmes, year levels, class groups, subjects and subject offerings."

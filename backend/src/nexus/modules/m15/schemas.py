@@ -1,9 +1,10 @@
 """Frozen M15 wire shapes from contracts/src/academics.ts."""
 
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal, Self
 
-from pydantic import ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BeforeValidator, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic_core import PydanticCustomError
 
 from nexus.core.schemas import Contract
 
@@ -11,6 +12,17 @@ Id = Annotated[str, StringConstraints(min_length=1, max_length=128)]
 Code = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 GroupKind = Literal["section", "batch", "cohort", "group"]
+ProgramKind = Literal["early_years", "school_stage", "degree", "diploma", "certificate", "course", "batch_program"]
+SubjectKind = Literal["core", "elective", "language", "activity", "lab", "project"]
+
+
+def _json_integer(value: Any) -> Any:
+    """JSON numbers such as 12.0 satisfy the contract's integer check."""
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+Years = Annotated[int, BeforeValidator(_json_integer), Field(strict=True, ge=1, le=10)]
+Credits = Annotated[float, Field(strict=True, ge=0, le=60, multiple_of=0.5)]
 
 
 class Record(Contract):
@@ -27,7 +39,7 @@ class ProgramOut(Record, Timestamps):
     institution_id: Id
     code: Code
     name: Name
-    kind: Literal["early_years", "school_stage", "degree", "diploma", "certificate", "course", "batch_program"]
+    kind: ProgramKind
     duration_years: Annotated[int, Field(ge=1, le=10)] | None
     active: bool
 
@@ -37,6 +49,10 @@ class YearLevelOut(Record):
     code: Code
     name: Name
     order: Annotated[int, Field(ge=1)]
+
+
+class Input(Contract):
+    model_config = ConfigDict(validate_by_alias=True, validate_by_name=False)
 
 
 class GroupFields(Contract):
@@ -51,14 +67,11 @@ class GroupFields(Contract):
     homeroom_staff_profile_id: Id | None
 
 
-class ClassGroupIn(GroupFields):
-    model_config = ConfigDict(validate_by_alias=True, validate_by_name=False)
-
+class ClassGroupIn(GroupFields, Input):
     @field_validator("capacity", mode="before")
     @classmethod
     def json_integer(cls, value: object) -> object:
-        # JSON numbers such as 12.0 satisfy the contract's integer check.
-        return int(value) if isinstance(value, float) and value.is_integer() else value
+        return _json_integer(value)
 
 
 class ClassGroupOut(GroupFields, Record, Timestamps):
@@ -69,7 +82,7 @@ class SubjectOut(Record, Timestamps):
     institution_id: Id
     code: Code
     name: Name
-    kind: Literal["core", "elective", "language", "activity", "lab", "project"]
+    kind: SubjectKind
     credits: Annotated[float, Field(ge=0, le=60, multiple_of=0.5)] | None
     active: bool
 
@@ -81,3 +94,83 @@ class SubjectOfferingOut(Record, Timestamps):
     subject_id: Id
     staff_profile_ids: Annotated[list[Id], Field(max_length=10)]
     weekly_periods: Annotated[int, Field(ge=0, le=60)] | None
+
+
+def _unique_codes(rows: list[Any], path: str) -> None:
+    """Refuses a code that an earlier row of the same list already has."""
+    seen: set[str] = set()
+    for index, row in enumerate(rows):
+        if row.code.lower() in seen:
+            raise PydanticCustomError("duplicate_code", "Code is used twice", {"path": f"{path}.{index}.code"})
+        seen.add(row.code.lower())
+
+
+class LevelIn(Input):
+    id: Id | None
+    code: Code
+    name: Name
+
+
+class NewLevelIn(Input):
+    code: Code
+    name: Name
+
+
+class NewProgramIn(Input):
+    code: Code
+    name: Name
+    kind: ProgramKind
+    duration_years: Years | None
+    levels: Annotated[list[NewLevelIn], Field(max_length=30)]
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        _unique_codes(self.levels, "levels")
+        return self
+
+
+class ProgramIn(Input):
+    institution_id: Id
+    code: Code
+    name: Name
+    kind: ProgramKind
+    duration_years: Years | None
+    active: Annotated[bool, Field(strict=True)]
+    levels: Annotated[list[LevelIn], Field(max_length=30)]
+    removed_level_ids: Annotated[list[Id], Field(max_length=30)]
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        _unique_codes(self.levels, "levels")
+        return self
+
+
+class NewSubjectIn(Input):
+    code: Code
+    name: Name
+    kind: SubjectKind
+    credits: Credits | None
+
+
+class SubjectIn(NewSubjectIn):
+    institution_id: Id
+    active: Annotated[bool, Field(strict=True)]
+
+
+class StructureIn(Input):
+    institution_id: Id
+    programs: Annotated[list[NewProgramIn], Field(max_length=20)]
+    subjects: Annotated[list[NewSubjectIn], Field(max_length=100)]
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        if not self.programs and not self.subjects:
+            raise PydanticCustomError("empty", "Nothing to add", {"path": "programs"})
+        _unique_codes(self.programs, "programs")
+        _unique_codes(self.subjects, "subjects")
+        return self
+
+
+class StructureOut(Contract):
+    programs: list[ProgramOut]
+    subjects: list[SubjectOut]
