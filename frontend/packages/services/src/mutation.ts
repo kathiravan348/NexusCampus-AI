@@ -27,6 +27,16 @@ export interface OutboxMutationOptions<TVars, TResult> {
   readonly mergeRule: MergeRule;
   readonly priority?: SyncPriority;
   readonly send: OutboxSend<TVars, TResult>;
+  /** True for a write that needs the main server's own answer: it is refused without a connection, never queued. */
+  readonly onlineOnly?: (vars: TVars) => boolean;
+}
+
+/** An `onlineOnly` write was tried without a connection; nothing was sent or kept. */
+export class NeedsConnectionError extends Error {
+  constructor() {
+    super("This needs a connection");
+    this.name = "NeedsConnectionError";
+  }
 }
 
 /** Sent now (`data`), or queued in the outbox to replay when back online (L2, O-2). */
@@ -90,6 +100,8 @@ export function useOutboxMutation<TVars, TResult>(
   const { client, scope, db } = useServices();
   const sendRef = useRef(options.send);
   sendRef.current = options.send;
+  const onlineOnlyRef = useRef(options.onlineOnly);
+  onlineOnlyRef.current = options.onlineOnly;
   const { moduleId, operation, mergeRule, priority } = options;
   const tenantId = scope?.tenantId ?? null;
   const userId = scope?.userId ?? null;
@@ -118,7 +130,9 @@ export function useOutboxMutation<TVars, TResult>(
     mutationFn: async (vars: TVars): Promise<OutboxMutationResult<TResult>> => {
       if (!scope) throw new Error("Sign in before writing");
       const idempotencyKey = globalThis.crypto.randomUUID();
+      const onlineOnly = onlineOnlyRef.current?.(vars) ?? false;
       const queue = async () => {
+        if (onlineOnly) throw new NeedsConnectionError();
         const entry = await enqueueWrite(db, scope, {
           idempotencyKey,
           moduleId,

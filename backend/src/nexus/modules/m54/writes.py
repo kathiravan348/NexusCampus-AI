@@ -117,7 +117,7 @@ async def place_order(writer: Writer, body: PreOrderIn) -> PreOrderOut:
     menu_items = await service.menu_ids(auth, menu.id)
     if any(item.id not in menu_items for item in items):
         raise conflict()
-    matched = await service.allergy_match(auth, body.learner_id, items)
+    matched = await service.allergy_matches(auth, body.learner_id, items)
     row = PreOrder(
         id=f"pre-order-{uuid4()}",
         tenant_id=auth.ctx.tenant.tenant_id,

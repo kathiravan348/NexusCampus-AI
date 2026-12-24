@@ -54,6 +54,8 @@ function setup() {
   const campusId = mockDb.campuses.find((row) => row.tenantId === tenantId)!.id;
   const menu = mockDb.dailyMenus.find((row) => row.tenantId === tenantId)!;
   menu.campusId = campusId;
+  // Offline, the till sells a learner only items without listed allergens (NEX-788).
+  for (const row of mockDb.menuItems) if (row.tenantId === tenantId) row.allergenTags = [];
   const item = mockDb.menuItems.find((row) => row.tenantId === tenantId && row.active)!;
   const order: PreOrder = {
     ...mockDb.preOrders.find((row) => row.tenantId === tenantId)!,
@@ -182,7 +184,7 @@ it("keeps the choice through the allergy prompt", async () => {
   change(dialog, /^Item/, item.id);
   const field = await choose(dialog, card.id);
   save(dialog);
-  const reason = await within(dialog).findByLabelText(/override reason/i, {}, T);
+  const reason = await within(dialog).findByLabelText(/Who agreed, and why/, {}, T);
   expect(field.value).toBe("order-to-collect");
   expect(field.textContent).not.toMatch(/gluten/i);
   fireEvent.change(reason, { target: { value: "Checked with the kitchen" } });

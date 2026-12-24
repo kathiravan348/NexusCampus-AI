@@ -1,5 +1,5 @@
 import type { MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useMe } from "@nexus/services";
+import { ApiRequestError, NeedsConnectionError, useMe } from "@nexus/services";
 
 /** Whether the signed-in viewer holds `permission` (deny by default). */
 export function useM54Permission(permission: string): boolean {
@@ -7,13 +7,14 @@ export function useM54Permission(permission: string): boolean {
   return me.data?.permissions.includes(permission) ?? false;
 }
 
-/** True when a till sale is refused with 409 and detail path `allergy_check`. */
+const isAllergyRefusal = (error: unknown, path: "allergy_check" | "allergy_block") =>
+  error instanceof ApiRequestError &&
+  error.status === 409 &&
+  (error.error.details ?? []).some((detail) => detail.path === path);
+
+/** True when a till sale matches an allergy that a person may still confirm. */
 export function isAllergyCheckConflict(error: unknown): boolean {
-  return (
-    error instanceof ApiRequestError &&
-    error.status === 409 &&
-    (error.error.details ?? []).some((detail) => detail.path === "allergy_check")
-  );
+  return isAllergyRefusal(error, "allergy_check");
 }
 
 /**
@@ -59,8 +60,10 @@ export function spendingLimitKey(reason: SpendingLimitReason): MessageKey {
   return SPENDING_LIMIT_KEYS[reason];
 }
 
-/** Error text of a till sale: the limit that stopped it, then the pre-order, then the generic text. */
+/** Error text of a till sale: the allergy block, the limit that stopped it, the pre-order, then the generic text. */
 export function saleErrorKey(error: unknown, withPreOrder: boolean): MessageKey {
+  if (error instanceof NeedsConnectionError) return "m54.sale.record.allergyOffline";
+  if (isAllergyRefusal(error, "allergy_block")) return "m54.sale.record.allergyBlocked";
   const reason = spendingLimitReason(error);
   if (reason) return spendingLimitKey(reason);
   if (withPreOrder && error instanceof ApiRequestError && error.status === 409)

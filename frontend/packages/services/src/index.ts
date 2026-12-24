@@ -50,6 +50,7 @@ export {
 } from "./query";
 export {
   idempotencyHeaders,
+  NeedsConnectionError,
   outboxTransport,
   useOutboxMutation,
   type OutboxMutationOptions,

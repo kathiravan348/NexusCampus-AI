@@ -8,7 +8,7 @@ import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { checkSpendingLimit } from "./m56-limits";
 import { found } from "./route";
-import { allergyMatch, input, tenantRow, writeM54 } from "./m54-writes";
+import { allergyMatches, input, tenantRow, writeM54 } from "./m54-writes";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
 import { json, newId } from "./write";
 
@@ -85,7 +85,11 @@ export const m54TillWriteHandlers = [
               ),
             )
           : null;
-      const matched = learner !== null && allergyMatch(tenantId, learner.id, items);
+      const matches = learner === null ? [] : allergyMatches(tenantId, learner.id, items);
+      if (matches.some(({ severity }) => severity !== "mild" && severity !== "moderate")) {
+        throw new ApiFailure("conflict", [{ path: "allergy_block", message: "Not allowed" }]);
+      }
+      const matched = matches.length > 0;
       if (matched && overrideReason === null) {
         throw new ApiFailure("conflict", [{ path: "allergy_check", message: "Override required" }]);
       }

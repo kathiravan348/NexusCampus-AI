@@ -14,7 +14,7 @@ import {
   type useRecordPosSale,
 } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -85,6 +85,9 @@ function TillSaleFields({
   const [reasonError, setReasonError] = useState<MessageKey | null>(null);
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
+  /** The same sale keeps its client id, so trying again after a lost answer cannot charge twice. */
+  const attempt = useRef({ sale: "", clientId: "" });
+
   const effectiveCampusId = campusId || campuses[0]?.id || "";
   const selectedCard =
     buyerChoice === "guest" ? null : (cards.find((c) => c.id === buyerChoice) ?? null);
@@ -126,10 +129,18 @@ function TillSaleFields({
     label: `${item.name} (${formatMoney(item.price, item.currency, safeLocale)})`,
   }));
 
+  /** A confirmation counts only for the buyer and the items it was given for. */
+  const clearConfirmation = () => {
+    setAllergyPrompt(false);
+    setOverrideReason("");
+    setReasonError(null);
+    setSubmitError(null);
+  };
+
   const updateLine = (key: number, patch: Partial<Pick<DraftLine, "itemId" | "quantity">>) => {
     setLines((prev) => prev.map((line) => (line.key === key ? { ...line, ...patch } : line)));
     setLineError(null);
-    setSubmitError(null);
+    clearConfirmation();
   };
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -153,7 +164,7 @@ function TillSaleFields({
       return setReasonError("m54.sale.record.overrideReasonRequired");
 
     const computedTotal = saleLines.reduce((sum, l) => sum + l.quantity * l.unitPrice, 0);
-    const parsed = PosSaleInputSchema.safeParse({
+    const sale = {
       campusId: effectiveCampusId,
       buyerKind: selectedCard ? selectedCard.holderKind : "guest",
       buyerRefId: selectedCard ? selectedCard.holderRefId : null,
@@ -161,11 +172,17 @@ function TillSaleFields({
       total: computedTotal,
       currency,
       payment: effectivePayment,
-      at: new Date().toISOString(),
-      clientId: globalThis.crypto.randomUUID(),
       deviceId,
-      overrideReason: allergyPrompt ? trimmedReason : null,
       ...(preOrderId ? { preOrderId } : {}),
+    };
+    const key = JSON.stringify(sale);
+    if (attempt.current.sale !== key)
+      attempt.current = { sale: key, clientId: globalThis.crypto.randomUUID() };
+    const parsed = PosSaleInputSchema.safeParse({
+      ...sale,
+      at: new Date().toISOString(),
+      clientId: attempt.current.clientId,
+      overrideReason: allergyPrompt ? trimmedReason : null,
     });
     if (!parsed.success) return setSubmitError("m54.action.invalid");
 
@@ -181,6 +198,7 @@ function TillSaleFields({
         setAllergyPrompt(true);
         setSubmitError(null);
       } else {
+        clearConfirmation();
         setSubmitError(saleErrorKey(err, preOrderId !== ""));
       }
     }
@@ -207,10 +225,7 @@ function TillSaleFields({
             const next = e.target.value;
             setBuyerChoice(next);
             if (next === "guest") setPayment("cash");
-            setAllergyPrompt(false);
-            setOverrideReason("");
-            setReasonError(null);
-            setSubmitError(null);
+            clearConfirmation();
           }}
         />
       </div>
@@ -256,7 +271,10 @@ function TillSaleFields({
               <Button
                 variant="secondary"
                 className="min-h-11 self-end"
-                onClick={() => setLines((prev) => prev.filter((row) => row.key !== line.key))}
+                onClick={() => {
+                  setLines((prev) => prev.filter((row) => row.key !== line.key));
+                  clearConfirmation();
+                }}
               >
                 {t("m54.sale.record.removeLine")}
               </Button>
@@ -270,6 +288,7 @@ function TillSaleFields({
             onClick={() => {
               setLines((prev) => [...prev, { key: nextKey, itemId: "", quantity: "1" }]);
               setNextKey((value) => value + 1);
+              clearConfirmation();
             }}
           >
             {t("m54.sale.record.addLine")}

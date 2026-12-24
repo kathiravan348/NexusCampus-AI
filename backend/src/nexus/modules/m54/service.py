@@ -71,10 +71,17 @@ async def items(auth: Authorized, ids: list[str], *, active: bool = False) -> li
     return rows
 
 
-async def allergy_match(auth: Authorized, learner_id: str, rows: list[MenuItem]) -> bool:
+#: Only these may be sold after a person confirmed it. Every other severity blocks the sale (D315).
+CONFIRMABLE = frozenset(["mild", "moderate"])
+
+
+async def allergy_matches(auth: Authorized, learner_id: str, rows: list[MenuItem]) -> set[str]:
+    """Severities of the learner's allergies that these items touch."""
     tags = {tag for row in rows for tag in row.allergen_tags}
-    allergies = await auth.ctx.db.scalars(select(Allergy.allergen_tags).where(Allergy.learner_id == learner_id))
-    return any(tags.intersection(allergens) for allergens in allergies)
+    allergies = await auth.ctx.db.execute(
+        select(Allergy.allergen_tags, Allergy.severity).where(Allergy.learner_id == learner_id)
+    )
+    return {severity for allergens, severity in allergies.all() if tags.intersection(allergens)}
 
 
 async def menu_ids(auth: Authorized, row_id: str) -> list[str]:

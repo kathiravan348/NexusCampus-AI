@@ -73,8 +73,9 @@ export function tenantRow<T extends { tenantId: string; id: string }>(
   return found(rows.find((row) => row.tenantId === tenantId && row.id === id));
 }
 
-export function allergyMatch(tenantId: string, learnerId: string, items: readonly MenuItem[]) {
-  return mockDb.allergies.some(
+/** The learner's allergies that these items touch. */
+export function allergyMatches(tenantId: string, learnerId: string, items: readonly MenuItem[]) {
+  return mockDb.allergies.filter(
     (row) =>
       row.tenantId === tenantId &&
       row.learnerId === learnerId &&
@@ -278,7 +279,8 @@ function placeOrder(ctx: Context) {
     ...body,
     id: newId("pre-order"),
     tenantId: ctx.tenantId,
-    status: allergyMatch(ctx.tenantId, body.learnerId, items) ? "refused_allergy" : "placed",
+    status:
+      allergyMatches(ctx.tenantId, body.learnerId, items).length > 0 ? "refused_allergy" : "placed",
     placedByPersonId: ctx.viewer.personId,
     createdAt: ctx.now,
     updatedAt: ctx.now,

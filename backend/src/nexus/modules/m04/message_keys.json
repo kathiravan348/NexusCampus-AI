@@ -4673,6 +4673,8 @@
   "m54.sale.payment.wallet",
   "m54.sale.queued",
   "m54.sale.record.addLine",
+  "m54.sale.record.allergyBlocked",
+  "m54.sale.record.allergyOffline",
   "m54.sale.record.allergyPrompt",
   "m54.sale.record.buyer",
   "m54.sale.record.campus",
