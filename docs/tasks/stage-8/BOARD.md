@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | NEX-793 | Learners (M13): create, edit and enrol, with a duplicate check — **SP** | done | Claude | 789 | M13-001 |
 | NEX-794 | Families (M14): households, guardians and pickup people — **SP** | done | Codex | 793 | M14-001 |
-| NEX-795 | Guardian and learner invites (M02), connected to the person on record — **SP** | draft | — | 794 | M02-003 |
+| NEX-795 | Guardian and learner invites (M02), connected to the person on record — **SP** | planned | — | 794 | M02-003 |
 | NEX-796 | Admissions (M12): walk-in, application, offer and waitlist — **SP** | draft | — | 793 | M12-001, M12-002 |
 | NEX-797 | Admissions (M12): enrol from an offer, cancel a place — **SP** | draft | — | 794, 796 | M12-003, M12-004 |
 | NEX-877 | Learners (M13): change class, go on leave, leave and come back — **SP** | draft | — | 793 | — |
