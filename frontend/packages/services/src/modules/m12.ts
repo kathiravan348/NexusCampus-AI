@@ -1,5 +1,8 @@
 import {
   AdmissionOfferSchema,
+  AdmissionSavedSchema,
+  type ApplyInput,
+  type DecisionInput,
   ApplicationSchema,
   EnquirySchema,
   PAGE_SIZE_MAX,
@@ -43,6 +46,30 @@ export function useWaitlist() {
   return useScopedQuery(queryKeys.m12.waitlist, (c, signal) =>
     c.get("/waitlist", WaitlistEntryPage, all, { signal }),
   );
+}
+
+export function useAdmissionWrite() {
+  const { client } = useServices();
+  const { session } = useSession();
+  const qc = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    mutationFn: (input: { id: string; body: DecisionInput } | { body: ApplyInput }) => {
+      if (!navigator.onLine) throw new Error("Offline");
+      const path =
+        "id" in input
+          ? "/applications/" + encodeURIComponent(input.id) + "/decision"
+          : "/applications";
+      return client.send("POST", path, input.body, AdmissionSavedSchema);
+    },
+    onSuccess: async () => {
+      if (!session) return;
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.m12.applications(session).slice(0, -1) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m02.people(session) }),
+      ]);
+    },
+  });
 }
 
 export function useCreateEnquiry() {

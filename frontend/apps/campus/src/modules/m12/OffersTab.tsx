@@ -8,6 +8,7 @@ import {
   useWaitlist,
 } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
+import { DecisionDialog } from "./DecisionDialog";
 import { useRuntime } from "../../app/TenantRuntime";
 
 export function OffersTab() {
@@ -41,7 +42,11 @@ export function OffersTab() {
   if (!offers.data || !waitlist.data || !applications.data)
     return <Skeleton className="h-32 w-full" />;
   const numbers = new Map(applications.data.items.map((row) => [row.id, row.applicationNumber]));
-  const ordered = [...waitlist.data.items].sort((a, b) => a.position - b.position);
+  const ordered = waitlist.data.items
+    .filter((w) =>
+      applications.data.items.some((a) => a.id === w.applicationId && a.status === "waitlisted"),
+    )
+    .sort((a, b) => a.position - b.position);
 
   return (
     <div className="space-y-6">
@@ -51,6 +56,7 @@ export function OffersTab() {
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {offers.data.items.map((row) => {
+              const application = applications.data.items.find((a) => a.id === row.applicationId);
               const group = groups.data?.items.find((item) => item.id === row.classGroupId);
               return (
                 <li
@@ -65,6 +71,7 @@ export function OffersTab() {
                       date: formatDate(row.expiresOn, { locale: displayLocale, timeZone: "UTC" }),
                     })}
                   </p>
+                  {application && <DecisionDialog row={application} offer={row} />}
                 </li>
               );
             })}

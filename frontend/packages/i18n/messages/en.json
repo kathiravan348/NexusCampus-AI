@@ -5955,6 +5955,86 @@
     "message": "Manage imports",
     "description": "Permission description: Manage import jobs and column mappings."
   },
+  "m12.write.firstForm": {
+    "message": "Name the first application form",
+    "description": "Admissions staff action or field. Name the first application form"
+  },
+  "m12.write.apply": {
+    "message": "Create application",
+    "description": "Admissions staff action or field. Create application"
+  },
+  "m12.write.enquiry": {
+    "message": "Enquiry",
+    "description": "Admissions staff action or field. Enquiry"
+  },
+  "m12.write.pick": {
+    "message": "Choose an enquiry",
+    "description": "Admissions staff action or field. Choose an enquiry"
+  },
+  "m12.write.start": {
+    "message": "Add an enquiry first. For visitors choose Walk-in.",
+    "description": "Admissions staff action or field. Add an enquiry first. For visitors choose Walk-in."
+  },
+  "m12.write.number": {
+    "message": "Application number",
+    "description": "Admissions staff action or field. Application number"
+  },
+  "m12.write.birth": {
+    "message": "Date of birth",
+    "description": "Admissions staff action or field. Date of birth"
+  },
+  "m12.write.year": {
+    "message": "Academic year",
+    "description": "Admissions staff action or field. Academic year"
+  },
+  "m12.write.form": {
+    "message": "Published application form",
+    "description": "Admissions staff action or field. Published application form"
+  },
+  "m12.write.offer": {
+    "message": "Make offer",
+    "description": "Admissions staff action or field. Make offer"
+  },
+  "m12.write.waitlist": {
+    "message": "Add to waitlist",
+    "description": "Admissions staff action or field. Add to waitlist"
+  },
+  "m12.write.accept": {
+    "message": "Record acceptance",
+    "description": "Admissions staff action or field. Record acceptance"
+  },
+  "m12.write.decline": {
+    "message": "Record refusal",
+    "description": "Admissions staff action or field. Record refusal"
+  },
+  "m12.write.expire": {
+    "message": "Close expired offer",
+    "description": "Admissions staff action or field. Close expired offer"
+  },
+  "m12.write.group": {
+    "message": "Class group",
+    "description": "Admissions staff action or field. Class group"
+  },
+  "m12.write.expiry": {
+    "message": "Offer valid through",
+    "description": "Admissions staff action or field. Offer valid through"
+  },
+  "m12.write.noGroup": {
+    "message": "No matching class for this programme and year.",
+    "description": "Admissions staff action or field. No matching class for this programme and year."
+  },
+  "m12.write.duplicate": {
+    "message": "A person with this name and birth date is already on record. Check the existing record.",
+    "description": "Admissions staff action or field. A person with this name and birth date is already on record. Check the existing record."
+  },
+  "m12.write.failed": {
+    "message": "Could not save. Check the application, dates and permissions.",
+    "description": "Admissions staff action or field. Could not save. Check the application, dates and permissions."
+  },
+  "m12.write.full": {
+    "message": "No seats remain after enrolments and current offers.",
+    "description": "Admissions staff action or field. No seats remain after enrolments and current offers."
+  },
   "m12.nav.title": {
     "message": "Admissions",
     "description": "Admissions navigation (title)."

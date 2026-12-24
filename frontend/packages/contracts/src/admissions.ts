@@ -185,3 +185,23 @@ export const WaitlistEntrySchema = z.strictObject({
   addedAt: UtcDateTimeSchema,
 });
 export type WaitlistEntry = z.infer<typeof WaitlistEntrySchema>;
+
+export const ApplyInputSchema = z
+  .strictObject({
+    enquiryId: IdSchema,
+    programId: IdSchema,
+    academicYearId: IdSchema,
+    formId: IdSchema.optional(),
+    formName: NameSchema.optional(),
+    dateOfBirth: IsoDateSchema,
+    applicationNumber: z.string().trim().min(1).max(40),
+  })
+  .refine((r) => !!r.formId !== !!r.formName);
+export const DecisionInputSchema = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("waitlist") }),
+  z.strictObject({ action: z.literal("offer"), classGroupId: IdSchema, expiresOn: IsoDateSchema }),
+  z.strictObject({ action: z.enum(["accept", "decline", "expire"]), offerId: IdSchema }),
+]);
+export const AdmissionSavedSchema = z.strictObject({ id: IdSchema });
+export type ApplyInput = z.infer<typeof ApplyInputSchema>;
+export type DecisionInput = z.infer<typeof DecisionInputSchema>;

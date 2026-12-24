@@ -3,11 +3,14 @@ import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } f
 import {
   ApiRequestError,
   useApplications,
+  useEnquiries,
   usePeople,
   usePrograms,
   useTenant,
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton } from "@nexus/ui-core";
+import { DecisionDialog } from "./DecisionDialog";
+import { ENQUIRY_SOURCE_KEYS } from "./AddEnquiryDialog";
 import { useRuntime } from "../../app/TenantRuntime";
 
 const APPLICATION_STATUS_KEYS: Readonly<Record<ApplicationStatus, MessageKey>> = {
@@ -29,6 +32,7 @@ export function ApplicationsTab() {
   const tenant = useTenant();
   const displayLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const applications = useApplications();
+  const enquiries = useEnquiries();
   const people = usePeople();
   const programs = usePrograms();
 
@@ -56,6 +60,7 @@ export function ApplicationsTab() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {applications.data.items.map((row) => {
+        const lead = enquiries.data?.items.find((r) => r.id === row.enquiryId);
         const applicant = people.data?.items.find((person) => person.id === row.applicantPersonId);
         const program = programs.data?.items.find((item) => item.id === row.programId);
         const institution = tenant.data?.institutions.find((item) => item.id === row.institutionId);
@@ -67,6 +72,8 @@ export function ApplicationsTab() {
             <h2 className="text-body font-semibold">{row.applicationNumber}</h2>
             {applicant && <p>{applicant.legalName}</p>}
             {program && <p>{program.name}</p>}
+            {lead && <p>{t(ENQUIRY_SOURCE_KEYS[lead.source])}</p>}
+            <DecisionDialog row={row} />
             <Badge tone="info">{t(APPLICATION_STATUS_KEYS[row.status])}</Badge>
             {row.submittedAt && institution && (
               <p>
