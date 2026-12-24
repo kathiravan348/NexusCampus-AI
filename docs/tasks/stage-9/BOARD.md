@@ -6,7 +6,7 @@
 
 **Step:** list and order approved by the Owner on 2026-12-24 (D310). Starts after Stage 8 is released.
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
-**Builder:** Claude, one task at a time (D237) · **Tasks:** 30 (NEX-821–850), checked again when the stage opens
+**Builder:** Claude, one task at a time (D237) · **Tasks:** 31 (NEX-821–850, 875), checked again when the stage opens
 
 ## How this stage works
 - A person releases a child, never a device. Scans, roll calls and handovers are only added, never changed.
@@ -21,7 +21,7 @@
 |---|---|
 | OK for the new rights in NEX-821: bus attendance taker, student bus leader, reader in-charge | NEX-821 |
 | How long bus positions and door events are kept (open since Stage 7) | NEX-842, NEX-846 |
-| The map for the live bus view: an open-source map or a paid provider. The product has no map today | NEX-847 |
+| The map for the live bus view: an open-source map or a paid provider. The product has no map today | NEX-875 |
 | A real attendance reader and a bus tracker to test with, and the GPS company's details if one is used | NEX-848 |
 
 ## Bus attendance
@@ -74,7 +74,8 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-846 | Bus position sources (M52, M80): tracker, GPS company, driver or staff phone, main and backup; changes D303 — **SP** | draft | — | 822, 841 | M52-002 |
-| NEX-847 | Live bus map (M52): arrival times, trip replay, delay and silent-tracker alerts; families see their own bus — **SP** | draft | — | 827, 846 | M52-002, M52-003 |
+| NEX-875 | Map and stop locations (M52): staff set each stop on the map; stops saved at 0, 0 are listed and left out until set — **SP** | draft | — | 821 | M52-014 |
+| NEX-847 | Live bus map (M52): arrival times, trip replay, delay and silent-tracker alerts; families see their own bus — **SP** | draft | — | 827, 846, 875 | M52-002, M52-003 |
 
 ## Finish
 

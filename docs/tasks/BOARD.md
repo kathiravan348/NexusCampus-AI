@@ -5,7 +5,7 @@
 **Planning lock:** —
 **Next builder:** Claude — plans, builds, self-reviews and merges, one task at a time (D237, in git)
 **Current stage:** 8 — [`stage-8/BOARD.md`](stage-8/BOARD.md) (D310). Next: [9](stage-9/BOARD.md), [10](stage-10/BOARD.md)
-**Next free task ID:** NEX-875 · **Next decision:** D315
+**Next free task ID:** NEX-876 · **Next decision:** D315
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | 6 | Campus life & services | NEX-495–655 | 2026-12-21 |
 | 7 | Enterprise & ecosystem | NEX-656–785 | 2026-12-23 |
 | 8 | Real records & papers | NEX-786–820, 874 | in build |
-| 9 | Connected campus | NEX-821–850 | approved, not started |
+| 9 | Connected campus | NEX-821–850, 875 | approved, not started |
 | 10 | Dashboards & cameras | NEX-851–873 | approved, not started |
 
 Finished boards and task files are in git, for example
