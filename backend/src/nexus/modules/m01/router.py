@@ -42,6 +42,8 @@ READ = require(None, "M01", any_of=("m01.institution.read",))
 MANAGE = require("m01.institution.manage", "M01")
 Reader = Annotated[Authorized, Depends(READ, scope="function")]
 Manager = Annotated[Authorized, Depends(MANAGE, scope="function")]
+#: Going live is for people in the app, not for API clients (D291).
+GoLive = Annotated[Authorized, Depends(require("m01.institution.manage", "M01", people_only=True), scope="function")]
 
 _INSTITUTION = (
     "SELECT id, tenant_id, group_id, name, type, region, status, default_locale, supported_locales, "
@@ -122,12 +124,12 @@ async def profile(institution_id: str, auth: Reader) -> TypeProfileOut:
 
 
 @router.get("/institutions/{institution_id}/readiness", response_model=ReadinessOut, response_model_by_alias=True)
-async def institution_readiness(institution_id: str, auth: Manager) -> ReadinessOut:
+async def institution_readiness(institution_id: str, auth: GoLive) -> ReadinessOut:
     return await readiness(auth, institution_id)
 
 
 @router.post("/institutions/{institution_id}/go-live", response_model=ReadinessOut, response_model_by_alias=True)
-async def institution_go_live(institution_id: str, auth: Manager) -> ReadinessOut:
+async def institution_go_live(institution_id: str, auth: GoLive) -> ReadinessOut:
     return await go_live(auth, institution_id)
 
 

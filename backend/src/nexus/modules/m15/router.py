@@ -36,6 +36,8 @@ from nexus.modules.m15.writes import add_structure, save_program, save_subject
 router = APIRouter(prefix="/api/v1", tags=["m15 academic structure"])
 Reader = Annotated[Authorized, Depends(require("m15.structure.read", "M15"), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m15.structure.manage", "M15"), scope="function")]
+#: Staff names are for people in the app, not for API clients (D291).
+Person = Annotated[Authorized, Depends(require("m15.structure.manage", "M15", people_only=True), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
@@ -142,7 +144,7 @@ async def copy_class_groups(auth: Manager, request: Request) -> GroupCopyOut:
 
 
 @router.get("/teachers")
-async def teachers(auth: Manager, page: Paging) -> Page[TeacherOut]:
+async def teachers(auth: Person, page: Paging) -> Page[TeacherOut]:
     return await classes.teacher_page(auth, page)
 
 
