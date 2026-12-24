@@ -1,9 +1,16 @@
 import type { Person, User, UserStatus } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { usePeople, useRoleAssignments, useRoles, useUsers } from "@nexus/services";
+import {
+  usePeople,
+  useRoleAssignments,
+  useRoles,
+  useUsers,
+  useUsersWithoutStaffProfile,
+} from "@nexus/services";
 import {
   Badge,
   Button,
+  Checkbox,
   DataTable,
   EmptyState,
   Input,
@@ -43,13 +50,16 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
   const assignments = useRoleAssignments(canManageRoles);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<UserStatus | "">("");
+  const missing = useUsersWithoutStaffProfile(canInvite);
+  const [onlyMissing, setOnlyMissing] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [openUserId, setOpenUserId] = useState<string | null>(null);
 
+  const listed = onlyMissing ? missing : users;
   const rows = useMemo<UserRow[]>(() => {
     const byPerson = new Map(people.data?.items.map((p) => [p.id, p]));
     const roleName = new Map(roles.data?.items.map((r) => [r.id, r.name]));
-    return (users.data?.items ?? []).map((user) => {
+    return (listed.data?.items ?? []).map((user) => {
       const person = byPerson.get(user.personId);
       const roleNames = (assignments.data?.items ?? [])
         .filter((a) => a.userId === user.id)
@@ -61,7 +71,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         roleNames: [...new Set(roleNames)],
       };
     });
-  }, [users.data, people.data, roles.data, assignments.data]);
+  }, [listed.data, people.data, roles.data, assignments.data]);
 
   const visible = rows.filter((row) => {
     const q = query.trim().toLowerCase();
@@ -139,7 +149,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
     [t, canManageRoles, locale, timeZone],
   );
 
-  const failed = users.isError || people.isError;
+  const failed = listed.isError || people.isError;
   const openRow = rows.find((r) => r.user.id === openUserId) ?? null;
 
   return (
@@ -164,6 +174,16 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
           containerClassName="w-full sm:w-48"
         />
         {canInvite && (
+          <Checkbox
+            label={t("m02.staff.filter")}
+            checked={onlyMissing}
+            onCheckedChange={(checked) => {
+              setOnlyMissing(checked === true);
+              setOpenUserId(null); // someone who just got a profile left this list, window included
+            }}
+          />
+        )}
+        {canInvite && (
           <Button className="sm:ms-auto" onClick={() => setInviteOpen(true)} disabled={!online}>
             <UserPlus className="h-4 w-4" aria-hidden="true" />
             {t("m02.users.invite")}
@@ -176,14 +196,14 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         columns={columns}
         data={visible}
         getRowId={(row) => row.user.id}
-        loading={users.isPending || people.isPending}
+        loading={listed.isPending || people.isPending}
         error={
           failed ? (
             <EmptyState
               tone="error"
               title={t("m02.access.error")}
               action={
-                <Button variant="secondary" onClick={() => void users.refetch()}>
+                <Button variant="secondary" onClick={() => void listed.refetch()}>
                   {t("common.retry")}
                 </Button>
               }
@@ -203,6 +223,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
           row={openRow}
           online={online}
           isSelf={openRow.user.id === selfUserId}
+          needsStaffProfile={missing.data?.items.some((u) => u.id === openRow.user.id) ?? false}
           onClose={() => setOpenUserId(null)}
         />
       )}

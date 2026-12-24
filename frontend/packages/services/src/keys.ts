@@ -35,6 +35,7 @@ export const queryKeys = {
     all: (s: KeyScope) => scoped(s, "m02"),
     people: (s: KeyScope) => scoped(s, "m02", "people"),
     users: (s: KeyScope) => scoped(s, "m02", "users"),
+    usersWithoutStaffProfile: (s: KeyScope) => scoped(s, "m02", "users-without-staff-profile"),
     roles: (s: KeyScope) => scoped(s, "m02", "roles"),
     permissions: (s: KeyScope) => scoped(s, "m02", "permissions"),
     assignments: (s: KeyScope) => scoped(s, "m02", "assignments"),

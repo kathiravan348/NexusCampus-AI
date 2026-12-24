@@ -29,11 +29,36 @@ describe("InviteUserModal", () => {
     await choose(dialog, /Role/, roleId(TENANT.littleSteps, "teacher"));
     await choose(dialog, /Applies to/, "campus");
     await choose(dialog, /Where/, CAMPUS.littleSteps);
+    // On by default for a staff role, at the place the role is given.
+    expect(within(dialog).getByLabelText(/Works here as staff/)).toBeChecked();
+    expect(within(dialog).getByLabelText(/Works at/)).toHaveValue("ins-ls");
+    expect(within(dialog).getByLabelText("Campus")).toHaveValue(CAMPUS.littleSteps);
     fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
 
     const table = await screen.findByRole("table", { name: "User accounts" });
     const row = (await within(table).findByText("Neha Kapoor")).closest("tr")!;
     expect(within(row).getByText("Invited")).toBeInTheDocument();
+    fireEvent.click(within(table).getByRole("button", { name: "Neha Kapoor" }));
+    const detail = await screen.findByRole("dialog", { name: "Neha Kapoor" });
+    await within(detail).findByText("Teacher", { selector: "p" });
+    expect(within(detail).queryByText("Staff profile")).not.toBeInTheDocument();
+  });
+
+  it("needs a start date for staff and hides the staff fields for a guardian", async () => {
+    const dialog = await openInvite();
+    await choose(dialog, /Role/, roleId(TENANT.littleSteps, "teacher"));
+    fireEvent.change(within(dialog).getByLabelText(/Works here from/), { target: { value: "" } });
+    fireEvent.change(within(dialog).getByLabelText(/Full name/), { target: { value: "No Date" } });
+    fireEvent.change(within(dialog).getByLabelText(/Email/), {
+      target: { value: "no.date@littlesteps.example.in" },
+    });
+    await choose(dialog, /Applies to/, "campus");
+    await choose(dialog, /Where/, CAMPUS.littleSteps);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
+    expect(await within(dialog).findByText("This field is required")).toBeInTheDocument();
+
+    await choose(dialog, /Role/, roleId(TENANT.littleSteps, "guardian"));
+    expect(within(dialog).queryByLabelText(/Works here/)).not.toBeInTheDocument();
   });
 
   it("validates required fields and a duplicate email", async () => {

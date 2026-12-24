@@ -1,5 +1,6 @@
 """M02 rules shared by the read and write routes, equal to the mock (`handlers/m02Store.ts`, `context.ts`)."""
 
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import Request
@@ -8,9 +9,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
-from nexus.core.permissions import Authorized
+from nexus.core.ids import new_id
+from nexus.core.permissions import Authorized, Resource
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
-from nexus.modules.m02.schemas import PersonOut, RoleOut, ScopeIn, SessionOut, UserOut
+from nexus.modules.m02.schemas import (
+    PersonOut,
+    RoleOut,
+    RoleProfileOut,
+    ScopeIn,
+    SessionOut,
+    StaffProfileIn,
+    UserOut,
+)
 
 READ_RESTRICTED = "m02.person.read_restricted"
 #: Admin-capable = may manage roles; nobody may drop their own last one (mock `ADMIN_PERMISSION`).
@@ -31,6 +41,18 @@ USER_BY_ID = (
 SESSION_BY_ID = (
     "SELECT id, tenant_id, user_id, device_id, device_label, auth_method, mfa_verified, ip_address, "
     "created_at, last_seen_at, expires_at, revoked_at FROM sessions WHERE id = :id"
+)
+#: For a query on `users`: the account holds, now or later, a role that staff hold (see `is_staff_role`).
+HOLDS_STAFF_ROLE = (
+    "EXISTS (SELECT 1 FROM role_assignments ra JOIN roles r ON r.id = ra.role_id WHERE ra.user_id = users.id "
+    "AND (ra.effective_to IS NULL OR ra.effective_to >= CURRENT_DATE) "
+    "AND r.allowed_scope_kinds <> ARRAY['own']::varchar[])"
+)
+#: For a query on `users`: no staff profile, now or later, on the date of its institution (D103).
+NO_STAFF_PROFILE = (
+    "NOT EXISTS (SELECT 1 FROM role_profiles p JOIN institutions i ON i.id = p.institution_id "
+    "WHERE p.person_id = users.person_id AND p.kind = 'staff' "
+    "AND (p.effective_to IS NULL OR p.effective_to >= (now() AT TIME ZONE i.time_zone)::date))"
 )
 EXISTS_BY_ID = {
     "groups": "SELECT 1 FROM groups WHERE id = :id",
@@ -118,6 +140,80 @@ async def assert_scope(db: AsyncSession, allowed: list[str], scope: ScopeIn) -> 
         exists = (await db.execute(text(EXISTS_BY_ID[table]), {"id": scope.target_id})).first()
         if not exists:
             raise invalid("scope.targetId", "Unknown scope target")
+
+
+def is_staff_role(role: RoleOut) -> bool:
+    """Staff roles are given at a place; a guardian's or learner's role covers only their own records."""
+    return any(kind != "own" for kind in role.allowed_scope_kinds)
+
+
+async def holds_staff_role(db: AsyncSession, user_id: str) -> bool:
+    sql = f"SELECT 1 FROM users WHERE id = :id AND {HOLDS_STAFF_ROLE}"  # noqa: S608
+    return (await db.execute(text(sql), {"id": user_id})).first() is not None
+
+
+async def staff_place(auth: Authorized, place: StaffProfileIn, path: str = "") -> None:
+    """404 unless the caller may invite people at this institution or campus; 400 for a campus of another one."""
+    db = auth.ctx.db
+    institution = (
+        await db.execute(text("SELECT id, group_id FROM institutions WHERE id = :id"), {"id": place.institution_id})
+    ).first()
+    if institution is None:
+        raise not_found()
+    at = Resource(group_id=institution.group_id, institution_id=institution.id, campus_id=place.campus_id)
+    if not auth.grants.allows("m02.user.invite", at):
+        raise not_found()
+    if place.campus_id is not None:
+        campus = (
+            await db.execute(text("SELECT institution_id FROM campuses WHERE id = :id"), {"id": place.campus_id})
+        ).first()
+        if campus is None:
+            raise not_found()
+        if campus.institution_id != institution.id:
+            raise invalid(f"{path}campusId", "This campus belongs to another institution")
+
+
+async def add_staff_profile(auth: Authorized, person_id: str, place: StaffProfileIn) -> RoleProfileOut:
+    """One staff profile per institution at a time; a suspended one still counts, so it cannot be replaced here."""
+    db = auth.ctx.db
+    # The person's row is locked first: two requests at once cannot both add a profile.
+    await db.execute(text("SELECT 1 FROM people WHERE id = :p FOR UPDATE"), {"p": person_id})
+    current = await db.execute(
+        text(
+            "SELECT 1 FROM role_profiles WHERE person_id = :p AND institution_id = :i AND kind = 'staff' "
+            "AND (effective_to IS NULL OR effective_to >= :from_)"
+        ),
+        {"p": person_id, "i": place.institution_id, "from_": place.effective_from},
+    )
+    if current.first():
+        raise conflict("institutionId", "This person already has a staff profile here")
+    now = datetime.now(UTC)
+    row: dict[str, Any] = {
+        "id": new_id("rp"),
+        "tenant_id": auth.ctx.tenant.tenant_id,
+        "person_id": person_id,
+        "institution_id": place.institution_id,
+        "campus_id": place.campus_id,
+        "kind": "staff",
+        "academic_year_id": None,
+        "effective_from": place.effective_from,
+        "effective_to": None,
+        "status": "active",
+        "created_at": now,
+        "updated_at": now,
+    }
+    await db.execute(
+        text(
+            "INSERT INTO role_profiles (id, tenant_id, person_id, institution_id, campus_id, kind, "
+            "academic_year_id, effective_from, effective_to, status, created_at, updated_at) VALUES (:id, "
+            ":tenant_id, :person_id, :institution_id, :campus_id, :kind, :academic_year_id, :effective_from, "
+            ":effective_to, :status, :created_at, :updated_at)"
+        ),
+        row,
+    )
+    fields = ["institutionId", "campusId", "effectiveFrom"]
+    await audit(auth, "m02.staffProfile.created", "roleProfile", row["id"], fields)
+    return RoleProfileOut.model_validate(row)
 
 
 async def keeps_admin(db: AsyncSession, user_id: str, except_assignment_id: str) -> bool:

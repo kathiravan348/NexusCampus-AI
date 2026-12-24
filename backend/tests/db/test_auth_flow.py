@@ -102,7 +102,8 @@ def test_a_state_can_only_be_used_once(client: TestClient, kc: FakeKeycloak) -> 
         ({"nonce": "wrong"}, 401),  # ID token not bound to this login
         ({"organization": []}, 403),  # no institution
         ({"email": "nobody@example.edu", "sub": "kc-nobody"}, 403),  # no NexusCampus account
-        ({"email": "deepak.iyer@family.test", "sub": "kc-deepak"}, 403),  # invited, not active
+        # Invited, but the email is not proven: only a verified one activates the account (D312).
+        ({"email": "deepak.iyer@family.test", "sub": "kc-deepak", "email_verified": False}, 403),
         ({"organization": ["ten-rv"], "email": "helen.carter@riverside.example.edu", "sub": "kc-helen"}, 503),
     ],
 )

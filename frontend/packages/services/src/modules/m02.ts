@@ -19,6 +19,7 @@ import {
   pageSchema,
   type Role,
   type RoleAssignment,
+  type RoleProfile,
   type Session,
   type SsoProvider,
   type User,
@@ -41,11 +42,20 @@ export type MeResponse = z.infer<typeof MeResponseSchema>;
 
 /* Write inputs (M02, L1: online saves). The mock server validates the same shapes. */
 
+/** Where and from when a person works as staff (NEX-786). It gives no right by itself: roles do. */
+export const StaffProfileInputSchema = z.strictObject({
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+  effectiveFrom: IsoDateSchema,
+});
+export type StaffProfileInput = z.infer<typeof StaffProfileInputSchema>;
+
 export const InviteUserInputSchema = z.strictObject({
   legalName: NameSchema,
   email: EmailSchema,
   roleId: IdSchema,
   scope: RoleScopeSchema,
+  staffProfile: StaffProfileInputSchema.nullable().optional(),
 });
 export type InviteUserInput = z.infer<typeof InviteUserInputSchema>;
 
@@ -114,6 +124,15 @@ export function useUsers(enabled = true) {
   );
 }
 
+/** Accounts with a role that staff hold and no staff profile: they cannot record anything yet. */
+export function useUsersWithoutStaffProfile(enabled = true) {
+  return useScopedQuery(
+    queryKeys.m02.usersWithoutStaffProfile,
+    (c, signal) => c.get("/users/without-staff-profile", UserPage, all, { signal }),
+    enabled,
+  );
+}
+
 export function useRoles(enabled = true) {
   return useScopedQuery(
     queryKeys.m02.roles,
@@ -168,6 +187,14 @@ export function useInviteUser() {
   const { client } = useServices();
   return useM02Mutation<InviteUserInput, User>((body) =>
     client.send("POST", "/users/invite", body, UserSchema),
+  );
+}
+
+export function useAddStaffProfile() {
+  const { client } = useServices();
+  return useM02Mutation<{ userId: string; data: StaffProfileInput }, RoleProfile>(
+    ({ userId, data }) =>
+      client.send("POST", `/users/${enc(userId)}/staff-profile`, data, RoleProfileSchema),
   );
 }
 

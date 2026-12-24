@@ -19,7 +19,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-786 | Staff sign-in (M02): a staff profile with each staff invite, and for accounts that have none — **SP** | planned | — | — | M02-005 |
+| NEX-786 | Staff sign-in (M02): a staff profile with each staff invite, and for accounts that have none — **SP** | done | Claude | — | M02-005 |
 | NEX-787 | First academic year (M01): create a calendar, copy last year, check the first teaching week | planned | — | — | M01-001, M01-002 |
 | NEX-788 | Canteen allergy block (M54): no override for severe, anaphylaxis or unknown — **SP** | draft | — | — | M54-003 |
 | NEX-789 | Programmes, year levels and subjects (M15), with starter templates per institution type | draft | — | 787 | M15-001, M15-003 |

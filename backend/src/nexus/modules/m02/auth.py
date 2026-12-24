@@ -1,7 +1,8 @@
 """Sign-in through Keycloak (D44): `/api/v1/auth/login` → Keycloak → `/api/v1/auth/callback` → app.
 
 The Keycloak *organization* (alias = tenant id) names the tenant; the user is matched inside that tenant by
-the pinned Keycloak subject, or on first sign-in by verified email (then pinned). Only `active` users sign in.
+the pinned Keycloak subject, or on first sign-in by verified email (then pinned). Only `active` users sign in; an
+`invited` account becomes active at its first sign-in with a verified email (D312).
 Every sign-in and sign-out is audited.
 """
 
@@ -16,7 +17,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core import db
-from nexus.core.audit import AuditInput, record_audit
+from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.client_address import client_address
 from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
@@ -83,7 +84,27 @@ def _tenant_of(claims: dict[str, Any]) -> str:
     return aliases[0]
 
 
-async def _find_user(session: AsyncSession, claims: dict[str, Any]) -> tuple[str, str]:
+async def _activate(session: AsyncSession, ctx: TenantContext, user_id: str) -> None:
+    """The person accepted the invitation: they proved the email address the administrator invited."""
+    await session.execute(
+        text("UPDATE users SET status = 'active', updated_at = now() WHERE id = :id AND status = 'invited'"),
+        {"id": user_id},
+    )
+    await record_audit(
+        session,
+        ctx,
+        AuditInput(
+            action="m02.user.activated",
+            actor_kind="user",
+            actor_id=user_id,
+            target_type="user",
+            target_id=user_id,
+            changes=changes("status"),
+        ),
+    )
+
+
+async def _find_user(session: AsyncSession, ctx: TenantContext, claims: dict[str, Any]) -> str:
     sub = str(claims["sub"])
     row = (
         await session.execute(text("SELECT id, status FROM users WHERE idp_subject = :sub"), {"sub": sub})
@@ -101,9 +122,11 @@ async def _find_user(session: AsyncSession, claims: dict[str, Any]) -> tuple[str
             )
     if row is None:
         raise ApiError(403, "forbidden", "No NexusCampus account matches this sign-in.")
-    if row.status != "active":
+    if row.status == "invited" and claims.get("email_verified") is True:
+        await _activate(session, ctx, str(row.id))
+    elif row.status != "active":
         raise ApiError(403, "forbidden", "This account cannot sign in. Ask your administrator.")
-    return str(row.id), str(row.status)
+    return str(row.id)
 
 
 def _auth_method(claims: dict[str, Any]) -> tuple[str, bool]:
@@ -133,7 +156,7 @@ async def callback(
     method, mfa = _auth_method(claims)
     device_id = request.cookies.get(DEVICE_COOKIE) or new_id("dev")
     async with tenant_transaction(db.sessionmaker(), ctx, settings) as session:
-        user_id, _ = await _find_user(session, claims)
+        user_id = await _find_user(session, ctx, claims)
         await session.execute(
             text("UPDATE users SET last_sign_in_at = :now WHERE id = :id"),
             {"now": datetime.now(UTC), "id": user_id},

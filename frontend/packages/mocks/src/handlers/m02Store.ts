@@ -8,7 +8,10 @@ import {
   RoleScopeSchema,
   ScopeKindSchema,
   SsoProtocolSchema,
+  RoleProfileSchema,
   type AuditEvent,
+  type Role,
+  type RoleProfile,
   type RoleScope,
 } from "@nexus/contracts";
 import { HttpResponse, http, type HttpHandler } from "msw";
@@ -24,15 +27,24 @@ import {
 import { mockDb } from "../db";
 import { auditHashInput } from "../fixtures/audit";
 import { applyScenario, readScenario } from "../scenarios";
-import { API_BASE, type RouteContext } from "./route";
+import { API_BASE, found, type RouteContext } from "./route";
 
 /* M02 write inputs and helpers (NEX-016). Inputs mirror `@nexus/services` m02. */
+
+/** Where and from when a person works as staff (NEX-786). It gives no right by itself: roles do. */
+export const StaffProfileInputSchema = z.strictObject({
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+  effectiveFrom: IsoDateSchema,
+});
+export type StaffProfileInput = z.infer<typeof StaffProfileInputSchema>;
 
 export const InviteUserInputSchema = z.strictObject({
   legalName: NameSchema,
   email: EmailSchema,
   roleId: IdSchema,
   scope: RoleScopeSchema,
+  staffProfile: StaffProfileInputSchema.nullable().optional(),
 });
 
 export const UserStatusInputSchema = z.strictObject({ status: z.enum(["active", "suspended"]) });
@@ -189,6 +201,100 @@ export function assertScope(tenantId: string, allowed: readonly string[], scope:
       { path: "scope.targetId", message: "Scope target is not part of this tenant" },
     ]);
   }
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Staff roles are given at a place; a guardian's or learner's role covers only their own records. */
+export function isStaffRole(role: Role): boolean {
+  return role.allowedScopeKinds.some((kind) => kind !== "own");
+}
+
+/** The account holds, now or later, a role that staff hold. */
+export function holdsStaffRole(tenantId: string, userId: string): boolean {
+  return ofTenant(mockDb.roleAssignments, tenantId).some((a) => {
+    if (a.userId !== userId || (a.effectiveTo !== null && a.effectiveTo < today())) return false;
+    const role = mockDb.roles.find((r) => r.id === a.roleId && r.tenantId === tenantId);
+    return role !== undefined && isStaffRole(role);
+  });
+}
+
+/** A staff profile of the person that has not ended before `from`, in any institution or in one. */
+export function hasStaffProfile(
+  tenantId: string,
+  personId: string,
+  from: string = today(),
+  institutionId?: string,
+): boolean {
+  return ofTenant(mockDb.roleProfiles, tenantId).some(
+    (p) =>
+      p.personId === personId &&
+      p.kind === "staff" &&
+      (institutionId === undefined || p.institutionId === institutionId) &&
+      (p.effectiveTo === null || p.effectiveTo >= from),
+  );
+}
+
+/** 404 unless the viewer may invite people at this place; 400 for a campus of another institution. */
+export function assertStaffPlace(viewer: Viewer, place: StaffProfileInput, path = ""): void {
+  const { tenantId } = viewer;
+  const institution = ofTenant(mockDb.institutions, tenantId).find(
+    (i) => i.id === place.institutionId,
+  );
+  if (!institution) throw new ApiFailure("not_found");
+  const allowed = ofTenant(mockDb.roleAssignments, tenantId).some((a) => {
+    if (a.userId !== viewer.userId) return false;
+    const role = mockDb.roles.find((r) => r.id === a.roleId && r.tenantId === tenantId);
+    if (!role?.permissions.includes("m02.user.invite")) return false;
+    const { kind, targetId } = a.scope;
+    if (targetId === null) return false;
+    return (
+      (kind === "group" && targetId === institution.groupId) ||
+      (kind === "institution" && targetId === institution.id) ||
+      (kind === "campus" && targetId === place.campusId)
+    );
+  });
+  if (!allowed) throw new ApiFailure("not_found");
+  if (place.campusId === null) return;
+  const campus = found(ofTenant(mockDb.campuses, tenantId).find((c) => c.id === place.campusId));
+  if (campus.institutionId !== institution.id) {
+    throw new ApiFailure("invalid_request", [
+      { path: `${path}campusId`, message: "This campus belongs to another institution" },
+    ]);
+  }
+}
+
+/** One staff profile per institution at a time (409); a suspended one still counts. */
+export async function addStaffProfile(
+  viewer: Viewer,
+  personId: string,
+  place: StaffProfileInput,
+): Promise<RoleProfile> {
+  if (hasStaffProfile(viewer.tenantId, personId, place.effectiveFrom, place.institutionId)) {
+    throw new ApiFailure("conflict", [
+      { path: "institutionId", message: "This person already has a staff profile here" },
+    ]);
+  }
+  const now = new Date().toISOString();
+  const profile = RoleProfileSchema.parse({
+    ...place,
+    id: newId("rp"),
+    tenantId: viewer.tenantId,
+    personId,
+    kind: "staff",
+    academicYearId: null,
+    effectiveTo: null,
+    status: "active",
+    createdAt: now,
+    updatedAt: now,
+  });
+  (mockDb.roleProfiles as RoleProfile[]).push(profile);
+  await appendAudit(viewer, "m02.staffProfile.created", "roleProfile", profile.id, [
+    "institutionId",
+    "campusId",
+    "effectiveFrom",
+  ]);
+  return profile;
 }
 
 /** True when `userId` keeps an admin-capable assignment other than `exceptAssignmentId`. */

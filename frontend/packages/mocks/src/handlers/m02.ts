@@ -14,6 +14,7 @@ import { z } from "zod";
 import { familyOf, maskPerson, ofTenant } from "../context";
 import { mockDb } from "../db";
 import { found, get, list, ok } from "./route";
+import { hasStaffProfile, holdsStaffRole } from "./m02Store";
 import { m02WriteHandlers } from "./m02Writes";
 
 const M = "M02";
@@ -62,6 +63,15 @@ export const m02Handlers = [
   get("/users", { module: M, permission: USER_READ }, (ctx) =>
     list(ctx, ofTenant(mockDb.users, ctx.viewer.tenantId), pageSchema(UserSchema)),
   ),
+
+  /** Accounts with a role that staff hold and no staff profile (NEX-786). */
+  get("/users/without-staff-profile", { module: M, permission: USER_MANAGE }, (ctx) => {
+    const { tenantId } = ctx.viewer;
+    const missing = ofTenant(mockDb.users, tenantId).filter(
+      (u) => holdsStaffRole(tenantId, u.id) && !hasStaffProfile(tenantId, u.personId),
+    );
+    return list(ctx, missing, pageSchema(UserSchema));
+  }),
 
   get("/roles", { module: M, permission: "m02.role.manage" }, (ctx) =>
     list(ctx, ofTenant(mockDb.roles, ctx.viewer.tenantId), pageSchema(RoleSchema)),

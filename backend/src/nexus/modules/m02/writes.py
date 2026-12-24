@@ -1,4 +1,4 @@
-"""M02 write routes (NEX-048): invite, user status, custom roles, role assignments, session revoke.
+"""M02 write routes (NEX-048): invite, staff profile, user status, custom roles, role assignments, session revoke.
 
 Same bodies, errors and audit actions as the mock (`handlers/m02Writes.ts`). Keycloak is called last inside
 the transaction, so a Keycloak failure rolls the database change back (`503`).
@@ -23,7 +23,9 @@ from nexus.modules.m02.schemas import (
     RoleAssignmentOut,
     RoleIn,
     RoleOut,
+    RoleProfileOut,
     SessionOut,
+    StaffProfileIn,
     UserOut,
     UserStatusIn,
     assignment_issues,
@@ -31,15 +33,19 @@ from nexus.modules.m02.schemas import (
 )
 from nexus.modules.m02.service import (
     ADMIN_PERMISSION,
+    add_staff_profile,
     assert_scope,
     audit,
     conflict,
+    holds_staff_role,
     invalid,
+    is_staff_role,
     keeps_admin,
     keycloak_admin,
     not_found,
     role_out,
     session_out,
+    staff_place,
     user_out,
 )
 
@@ -67,6 +73,10 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
         raise conflict("email", "This email already has an account")
     role = await _role(auth, data.role_id)
     await assert_scope(db, list(role.allowed_scope_kinds), data.scope)
+    if data.staff_profile is not None:
+        if not is_staff_role(role):
+            raise invalid("staffProfile", "This role is not a staff role")
+        await staff_place(auth, data.staff_profile, "staffProfile.")
     now = datetime.now(UTC)
     person_id, user_id = new_id("per"), new_id("usr")
     await db.execute(
@@ -101,6 +111,8 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
             "by": auth.ctx.user_id,
         },
     )
+    if data.staff_profile is not None:
+        await add_staff_profile(auth, person_id, data.staff_profile)
     await audit(auth, "m02.user.invited", "user", user_id, ["email", "roleId", "scope"])
     await emit_event(
         db,
@@ -114,6 +126,19 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
     user = await user_out(db, user_id)
     assert user is not None
     return user
+
+
+@router.post("/users/{user_id}/staff-profile", status_code=201, response_model=RoleProfileOut)
+async def create_staff_profile(user_id: str, auth: UserManager, body: JsonBody) -> RoleProfileOut:
+    """For an account made without one, such as the first administrator of an installation (NEX-786)."""
+    user = await user_out(auth.ctx.db, user_id)
+    if user is None:
+        raise not_found()
+    data = parse_body(StaffProfileIn, body)
+    await staff_place(auth, data)
+    if not await holds_staff_role(auth.ctx.db, user.id):
+        raise conflict("", "This account has no staff role")
+    return await add_staff_profile(auth, user.person_id, data)
 
 
 @router.put("/users/{user_id}/status", response_model=UserOut)

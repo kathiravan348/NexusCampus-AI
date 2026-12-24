@@ -21,19 +21,22 @@ import {
   STATUS_TONE,
   today,
 } from "./accessShared";
+import { AddStaffProfile } from "./AddStaffProfile";
 import type { UserRow } from "./UsersTab";
 
 export interface UserDetailProps {
   readonly row: UserRow;
   readonly online: boolean;
   readonly isSelf: boolean;
+  /** A staff account without a staff profile, and the viewer may add one. */
+  readonly needsStaffProfile: boolean;
   readonly onClose: () => void;
 }
 
 const ADMIN_PERMISSION = "m02.role.manage";
 
 /** One user: role assignments with scope and dates (add / remove) and suspend / reactivate. */
-export function UserDetail({ row, online, isSelf, onClose }: UserDetailProps) {
+export function UserDetail({ row, online, isSelf, needsStaffProfile, onClose }: UserDetailProps) {
   const t = useText();
   const toast = useToast();
   const tenant = useTenant();
@@ -125,6 +128,8 @@ export function UserDetail({ row, online, isSelf, onClose }: UserDetailProps) {
             )
           )}
         </div>
+
+        {needsStaffProfile && <AddStaffProfile userId={user.id} online={online} />}
 
         <section className="space-y-3" aria-labelledby="user-assignments">
           <h3 id="user-assignments" className="text-card-title font-semibold text-text-primary">

@@ -515,6 +515,54 @@
     "message": "Invitation sent.",
     "description": "Toast after an invitation is sent."
   },
+  "m02.staff.worksHere": {
+    "message": "Works here as staff",
+    "description": "Invite form: checkbox that also creates a staff profile."
+  },
+  "m02.staff.worksHereHint": {
+    "message": "Needed to take attendance, record fees and do other staff work.",
+    "description": "Invite form: why the staff checkbox matters."
+  },
+  "m02.staff.institution": {
+    "message": "Works at",
+    "description": "Staff profile: the institution."
+  },
+  "m02.staff.campus": {
+    "message": "Campus",
+    "description": "Staff profile: the campus, or all campuses."
+  },
+  "m02.staff.allCampuses": {
+    "message": "All campuses",
+    "description": "Staff profile: not limited to one campus."
+  },
+  "m02.staff.from": {
+    "message": "Works here from",
+    "description": "Staff profile: first working day."
+  },
+  "m02.staff.title": {
+    "message": "Staff profile",
+    "description": "User page: heading of the staff profile section."
+  },
+  "m02.staff.missing": {
+    "message": "This account has no staff profile, so this person cannot record anything yet.",
+    "description": "User page: warning for a staff account without a staff profile."
+  },
+  "m02.staff.add": {
+    "message": "Add staff profile",
+    "description": "User page: button that adds the staff profile."
+  },
+  "m02.staff.added": {
+    "message": "Staff profile added.",
+    "description": "Message after a staff profile was added."
+  },
+  "m02.staff.placeRefused": {
+    "message": "You cannot add staff at this place. Choose a campus you manage.",
+    "description": "Message when the chosen institution or campus is outside what the viewer manages."
+  },
+  "m02.staff.filter": {
+    "message": "Only staff without a staff profile",
+    "description": "Users list: filter checkbox."
+  },
   "m02.scope.group": {
     "message": "Group",
     "description": "Scope kind: the whole group of institutions."
