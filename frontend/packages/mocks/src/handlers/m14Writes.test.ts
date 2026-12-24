@@ -28,6 +28,24 @@ function send(path: string, body: unknown, user: string = USER.rvHelen, method =
   });
 }
 const child = PERSON.rvElla;
+it("hides a child outside the relationship window even with a legacy link", async () => {
+  const row = mockDb.guardianRelationships.find(
+    (r) => r.learnerPersonId === child && r.guardianPersonId === PERSON.rvDaniel,
+  )!;
+  mockDb.users = mockDb.users.map((row) =>
+    row.id === USER.rvDaniel ? { ...row, status: "active" } : row,
+  );
+  const read = () =>
+    fetch("http://localhost/api/v1/households", {
+      headers: { [MOCK_HEADER.tenant]: TENANT.riverside, [MOCK_HEADER.user]: USER.rvDaniel },
+    });
+  expect((await read()).status).toBe(200);
+  row.effectiveFrom = "2099-01-01";
+  expect((await read()).status).toBe(403);
+  row.effectiveFrom = "2000-01-01";
+  row.effectiveTo = "2001-01-01";
+  expect((await read()).status).toBe(403);
+});
 const phone = "+441234567898";
 it("checks tenant and permission before saving household membership", async () => {
   const data = HouseholdInputSchema.parse({

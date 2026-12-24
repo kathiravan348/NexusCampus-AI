@@ -131,8 +131,10 @@ async def link(auth: Authorized, learner: Learner, person: Person, start: date) 
 
 
 async def restricted(auth: Authorized, learner: Learner) -> None:
-    if not await allowed_at(auth, RESTRICTED, learner.institution_id, learner.campus_id):
-        raise ApiError(403, "forbidden", "Restricted family permission required.")
+    rows = await auth.ctx.db.scalars(select(Learner).where(Learner.person_id == learner.person_id))
+    for row in rows:
+        if not await allowed_at(auth, RESTRICTED, row.institution_id, row.campus_id):
+            raise ApiError(403, "forbidden", "Restricted family permission required.")
 
 
 async def check_pair(

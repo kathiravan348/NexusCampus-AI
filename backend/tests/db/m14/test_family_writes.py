@@ -8,6 +8,7 @@ from sqlalchemy import Engine, text
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
+from tests.db.m13.test_learner_records import guardian
 from tests.db.m14 import test_families as base
 from tests.fake_keycloak import FakeKeycloak
 
@@ -117,11 +118,11 @@ def test_create(client: TestClient, kc: FakeKeycloak, clean: Engine) -> None:
     }
     assert client.post(PICK, json=pickup, headers=headers).status_code == 409
     with clean.connect() as conn:
-        guardian = conn.scalar(text("SELECT id FROM people WHERE phone=:phone"), {"phone": PHONE})
+        guardian_id = conn.scalar(text("SELECT id FROM people WHERE phone=:phone"), {"phone": PHONE})
     assert (
         client.post(
             REL,
-            json={**FIELDS, "guardianPersonId": guardian, "learnerPersonId": child, "newGuardian": None},
+            json={**FIELDS, "guardianPersonId": guardian_id, "learnerPersonId": child, "newGuardian": None},
             headers=headers,
         ).status_code
         == 409
@@ -179,7 +180,7 @@ def test_family_visibility(client: TestClient, kc: FakeKeycloak, clean: Engine, 
                 "(SELECT person_id FROM role_profiles WHERE id='rp-ls-sunita-guardian') WHERE id='m13-a'"
             )
         )
-    base.m13.guardian(client, kc, clean)
+    guardian(client, kc, clean)
     assert client.get(HOUSE).json()["total"] == 1
     assert client.get("/api/v1/learners/m13-a").status_code == 200
     with clean.begin() as conn:

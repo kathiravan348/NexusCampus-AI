@@ -30,9 +30,14 @@ function place(v: Viewer, id: string) {
   return rows[0];
 }
 function restrict(v: Viewer, id: string) {
-  const l = place(v, id);
-  if (!allowedAt(v, "m14.family.read_restricted", l.institutionId, l.campusId))
-    throw new ApiFailure("forbidden");
+  place(v, id);
+  for (const l of ofTenant(db.learners, v.tenantId)) {
+    if (
+      l.personId === id &&
+      !allowedAt(v, "m14.family.read_restricted", l.institutionId, l.campusId)
+    )
+      throw new ApiFailure("forbidden");
+  }
 }
 function adult(v: Viewer, id: string) {
   other(v, id);
