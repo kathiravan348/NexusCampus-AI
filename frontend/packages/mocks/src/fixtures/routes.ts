@@ -27,6 +27,7 @@ import { m45WriteHandlers } from "../handlers/m45-writes";
 import { m46Handlers } from "../handlers/m46";
 import { m47Handlers } from "../handlers/m47";
 import { m47WriteHandlers } from "../handlers/m47-writes";
+import { m47RecordHandlers } from "../handlers/m47-records";
 import { m47StaffWriteHandlers } from "../handlers/m47-staff-writes";
 import { m48Handlers } from "../handlers/m48";
 import { m48WriteHandlers } from "../handlers/m48-writes";
@@ -165,7 +166,7 @@ const MODULE_HANDLERS = {
   M45: [...m45WriteHandlers, ...m45Handlers],
   M46: m46Handlers,
   M91: m91Handlers,
-  M47: [...m47Handlers, ...m47WriteHandlers, ...m47StaffWriteHandlers],
+  M47: [...m47Handlers, ...m47WriteHandlers, ...m47StaffWriteHandlers, ...m47RecordHandlers],
   M48: [...m48Handlers, ...m48WriteHandlers],
   M49: [...m49Handlers, ...m49WriteHandlers],
   M50: [...m50Handlers, ...m50WriteHandlers, ...m50ReviewWriteHandlers],

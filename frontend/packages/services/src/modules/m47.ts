@@ -8,13 +8,17 @@ import {
   PAGE_SIZE_MAX,
   PositionSchema,
   StaffEmploymentSchema,
+  StaffMemberSchema,
   pageSchema,
   type ApplicantStageMoveInput,
   type CvScreeningDecisionInput,
   type EmploymentStatusInput,
   type InterviewOutcomeInput,
   type OfferResponseInput,
+  type PositionInput,
   type PositionStatusInput,
+  type StaffRecordInput,
+  type StaffRecordUpdate,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { Parser } from "../client";
@@ -24,6 +28,7 @@ import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const PositionPage = pageSchema(PositionSchema);
+const StaffMemberPage = pageSchema(StaffMemberSchema);
 const StaffEmploymentPage = pageSchema(StaffEmploymentSchema);
 const OnboardingTaskPage = pageSchema(OnboardingTaskSchema);
 const JobPostPage = pageSchema(JobPostSchema);
@@ -36,6 +41,15 @@ export function usePositions() {
   return useScopedQuery(
     (s) => queryKeys.m47.positions(s),
     (c, signal) => c.get("/positions", PositionPage, all, { signal }),
+  );
+}
+
+/** Staff profiles with names, where the viewer may read staff records; `enabled` = the viewer holds that right. */
+export function useStaffMembers(enabled = true) {
+  return useScopedQuery(
+    (s) => queryKeys.m47.staffMembers(s),
+    (c, signal) => c.get("/staff-members", StaffMemberPage, all, { signal }),
+    enabled,
   );
 }
 
@@ -128,6 +142,7 @@ function useM47Write<Input, Result>(
   body: (input: Input) => unknown,
   schema: Parser<Result>,
   invalidateKeys: (scope: KeyScope) => readonly QueryKey[],
+  method: (input: Input) => "POST" | "PUT" = () => "POST",
 ) {
   const { client, scope } = useServices();
   const qc = useQueryClient();
@@ -139,7 +154,7 @@ function useM47Write<Input, Result>(
       if (typeof navigator !== "undefined" && navigator.onLine === false) {
         throw new Error("Connect to save");
       }
-      const result = await client.send("POST", path(input), body(input), schema, {
+      const result = await client.send(method(input), path(input), body(input), schema, {
         headers: idempotencyHeaders(globalThis.crypto.randomUUID()),
       });
       await Promise.all(
@@ -159,6 +174,12 @@ const offerPrefix = (s: KeyScope) => [queryKeys.m47.offers(s, null).slice(0, -1)
 const positionPrefix = (s: KeyScope) => [queryKeys.m47.positions(s)];
 const employmentPrefix = (s: KeyScope) => [queryKeys.m47.staffEmployments(s).slice(0, -1)];
 const onboardingPrefix = (s: KeyScope) => [queryKeys.m47.onboardingTasks(s, null).slice(0, -1)];
+/** A record also changes how many people fill a position, and the staff profile it belongs to. */
+const staffPrefixes = (s: KeyScope) => [
+  ...employmentPrefix(s),
+  ...positionPrefix(s),
+  queryKeys.m47.staffMembers(s),
+];
 const jobPostPrefix = (s: KeyScope) => [queryKeys.m47.jobPosts(s).slice(0, -1)];
 const interviewPrefix = (s: KeyScope) => [queryKeys.m47.interviews(s, null).slice(0, -1)];
 
@@ -235,7 +256,7 @@ export function useSetEmploymentStatus() {
       `/staff-employments/${enc(staffEmploymentId)}/status`,
     ({ input }) => input,
     StaffEmploymentSchema,
-    employmentPrefix,
+    staffPrefixes,
   );
 }
 
@@ -264,5 +285,36 @@ export function useRecordInterviewOutcome() {
     ({ input }) => input,
     InterviewSchema,
     interviewPrefix,
+  );
+}
+
+/** Creates a position (`id` null) or changes one that is not closed. */
+export function useSavePosition() {
+  return useM47Write(
+    ({ id }: { id: string | null; input: PositionInput }) =>
+      id === null ? "/positions" : `/positions/${enc(id)}`,
+    ({ input }) => input,
+    PositionSchema,
+    positionPrefix,
+    ({ id }) => (id === null ? "POST" : "PUT"),
+  );
+}
+
+export function useCreateStaffRecord() {
+  return useM47Write(
+    () => "/staff-employments",
+    (input: StaffRecordInput) => input,
+    StaffEmploymentSchema,
+    staffPrefixes,
+  );
+}
+
+export function useUpdateStaffRecord() {
+  return useM47Write(
+    ({ id }: { id: string; input: StaffRecordUpdate }) => `/staff-employments/${enc(id)}`,
+    ({ input }) => input,
+    StaffEmploymentSchema,
+    staffPrefixes,
+    () => "PUT",
   );
 }

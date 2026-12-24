@@ -9,6 +9,7 @@ import {
   StaffEmploymentSchema,
   type EmploymentStatus,
   type PositionStatus,
+  type RoleProfile,
 } from "@nexus/contracts";
 import { HttpResponse, http, type JsonBodyType } from "msw";
 import {
@@ -23,6 +24,7 @@ import {
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { allowedAt } from "./m02Granting";
 import { API_BASE, found } from "./route";
 
 /**
@@ -31,9 +33,9 @@ import { API_BASE, found } from "./route";
  * Online only (L1); every write requires an `Idempotency-Key`.
  */
 
-const STAFF_MANAGE = "m47.staff.manage";
+export const STAFF_MANAGE = "m47.staff.manage";
 const RECRUITMENT_MANAGE = "m47.recruitment.manage";
-const INVALID_FIELD = "Invalid HR or recruitment field";
+export const INVALID_FIELD = "Invalid HR or recruitment field";
 
 const POSITION_NEXT: Readonly<Record<PositionStatus, readonly PositionStatus[]>> = {
   open: ["frozen", "closed"],
@@ -51,14 +53,14 @@ const EMPLOYMENT_NEXT: Readonly<Record<EmploymentStatus, readonly EmploymentStat
 /** Idempotency replay map keyed per mockDb table so `resetMockDb()` clears replays too. */
 const replayCache = new WeakMap<object, Map<string, JsonBodyType>>();
 
-interface WriteContext {
+export interface WriteContext {
   readonly viewer: Viewer;
   readonly now: Date;
   readonly raw: unknown;
   readonly key: () => string;
 }
 
-function replaysFor(table: object): Map<string, JsonBodyType> {
+export function replaysFor(table: object): Map<string, JsonBodyType> {
   let map = replayCache.get(table);
   if (!map) {
     map = new Map<string, JsonBodyType>();
@@ -67,7 +69,9 @@ function replaysFor(table: object): Map<string, JsonBodyType> {
   return map;
 }
 
-function invalidBody(error: { issues: readonly { path: readonly PropertyKey[] }[] }): Response {
+export function invalidBody(error: {
+  issues: readonly { path: readonly PropertyKey[] }[];
+}): Response {
   const details = error.issues.map((issue) => ({
     path: issue.path.join(".") || "body",
     message: INVALID_FIELD,
@@ -95,7 +99,7 @@ function saveRow<T extends JsonBodyType>(table: T[], previous: T, next: T, key: 
   return HttpResponse.json(next);
 }
 
-async function writeM47(
+export async function writeM47(
   request: Request,
   permission: string,
   action: (ctx: WriteContext) => Response,
@@ -147,7 +151,11 @@ function completeOnboardingTask(ctx: WriteContext, taskId: unknown): Response {
 
 function setPositionStatus(ctx: WriteContext, positionId: unknown): Response {
   const position = found(
-    ofTenant(mockDb.positions, ctx.viewer.tenantId).find((row) => row.id === positionId),
+    ofTenant(mockDb.positions, ctx.viewer.tenantId).find(
+      (row) =>
+        row.id === positionId &&
+        allowedAt(ctx.viewer, STAFF_MANAGE, row.institutionId, row.campusId),
+    ),
   );
   const key = ctx.key();
   const cached = replaysFor(mockDb.positions).get(key);
@@ -167,10 +175,44 @@ function setPositionStatus(ctx: WriteContext, positionId: unknown): Response {
   return saveRow(mockDb.positions, position, next, key);
 }
 
+/** The staff profile, if the viewer may manage staff where that person works. */
+export function managedStaff(viewer: Viewer, profileId: string): RoleProfile | undefined {
+  return ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
+    (row) =>
+      row.id === profileId &&
+      row.kind === "staff" &&
+      allowedAt(viewer, STAFF_MANAGE, row.institutionId, row.campusId),
+  );
+}
+
+/** Changes the row in place: the table keeps its identity, which the replays are kept by. */
+export function replaceRow<T extends { readonly id: string }>(table: T[], row: T) {
+  table[table.findIndex((item) => item.id === row.id)] = row;
+}
+
+/** `filledCount` follows the records that are active or on notice. */
+export function refreshFilled(...positionIds: readonly (string | null)[]) {
+  mockDb.positions.forEach((row, index) => {
+    if (!positionIds.includes(row.id)) return;
+    const filled = mockDb.staffEmployments.filter(
+      (item) => item.positionId === row.id && ["active", "on_notice"].includes(item.status),
+    ).length;
+    mockDb.positions[index] = { ...row, filledCount: Math.min(filled, row.headcount) };
+  });
+}
+
+/** The staff profile ends with the employment, so the person no longer acts as staff after that day. */
+function endProfile(profile: RoleProfile, endDate: string) {
+  const lastDay = endDate > profile.effectiveFrom ? endDate : profile.effectiveFrom;
+  if (profile.effectiveTo !== null && profile.effectiveTo <= lastDay) return;
+  replaceRow(mockDb.roleProfiles, { ...profile, effectiveTo: lastDay });
+}
+
 function setEmploymentStatus(ctx: WriteContext, employmentId: unknown): Response {
   const employment = found(
     ofTenant(mockDb.staffEmployments, ctx.viewer.tenantId).find((row) => row.id === employmentId),
   );
+  const profile = found(managedStaff(ctx.viewer, employment.staffProfileId));
   const key = ctx.key();
   const cached = replaysFor(mockDb.staffEmployments).get(key);
   if (cached !== undefined) return HttpResponse.json(cached);
@@ -198,7 +240,10 @@ function setEmploymentStatus(ctx: WriteContext, employmentId: unknown): Response
     probationEndsOn,
     updatedAt: ctx.now.toISOString(),
   });
-  return saveRow(mockDb.staffEmployments, employment, next, key);
+  const saved = saveRow(mockDb.staffEmployments, employment, next, key);
+  refreshFilled(next.positionId);
+  if (status === "left" && endDate !== null) endProfile(profile, endDate);
+  return saved;
 }
 
 function publishJobPost(ctx: WriteContext, jobPostId: unknown): Response {

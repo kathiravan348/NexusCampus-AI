@@ -480,6 +480,10 @@
     "valid": true
   },
   {
+    "text": "1 से 500 के बीच पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 500 वर्णों का नोट लिखें।",
     "valid": true
   },
@@ -580,6 +584,10 @@
     "valid": true
   },
   {
+    "text": "1 முதல் 500 வரையிலான முழு எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "1 முதல் 5000 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
@@ -601,6 +609,10 @@
   },
   {
     "text": "10 எம்பி வரை PDF, JPEG அல்லது PNG",
+    "valid": true
+  },
+  {
+    "text": "100 எழுத்துகளுக்குள் துறையை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -737,6 +749,10 @@
   },
   {
     "text": "A class group with this code already exists for this academic year.",
+    "valid": true
+  },
+  {
+    "text": "A closed position cannot be changed. Refresh to see its current status.",
     "valid": true
   },
   {
@@ -2336,6 +2352,10 @@
     "valid": true
   },
   {
+    "text": "Add position",
+    "valid": true
+  },
+  {
     "text": "Add product",
     "valid": true
   },
@@ -2393,6 +2413,10 @@
   },
   {
     "text": "Add staff profile",
+    "valid": true
+  },
+  {
+    "text": "Add staff record",
     "valid": true
   },
   {
@@ -5624,6 +5648,10 @@
     "valid": true
   },
   {
+    "text": "Choose a person",
+    "valid": true
+  },
+  {
     "text": "Choose a photo, video, audio file or PDF.",
     "valid": true
   },
@@ -5901,6 +5929,10 @@
   },
   {
     "text": "Choose settings to set up this tutor.",
+    "valid": true
+  },
+  {
+    "text": "Choose somebody who works here now and does not report to this person.",
     "valid": true
   },
   {
@@ -6813,6 +6845,10 @@
   },
   {
     "text": "Contract",
+    "valid": true
+  },
+  {
+    "text": "Contract end date",
     "valid": true
   },
   {
@@ -8864,6 +8900,10 @@
     "valid": true
   },
   {
+    "text": "Edit position",
+    "valid": true
+  },
+  {
     "text": "Edit product",
     "valid": true
   },
@@ -8897,6 +8937,10 @@
   },
   {
     "text": "Edit sports team",
+    "valid": true
+  },
+  {
+    "text": "Edit staff record: {name}",
     "valid": true
   },
   {
@@ -9100,6 +9144,10 @@
     "valid": true
   },
   {
+    "text": "Employee number",
+    "valid": true
+  },
+  {
     "text": "Employee {number}",
     "valid": true
   },
@@ -9121,6 +9169,10 @@
   },
   {
     "text": "Employment status updated.",
+    "valid": true
+  },
+  {
+    "text": "Employment type",
     "valid": true
   },
   {
@@ -9397,6 +9449,10 @@
   },
   {
     "text": "Enter a comment (up to 500 characters)",
+    "valid": true
+  },
+  {
+    "text": "Enter a department up to 100 characters.",
     "valid": true
   },
   {
@@ -9889,6 +9945,10 @@
   },
   {
     "text": "Enter a whole number from 1 to 500",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 1 to 500.",
     "valid": true
   },
   {
@@ -10473,6 +10533,10 @@
   },
   {
     "text": "Everyone who may read this page then sees it, and it can no longer be changed. If the entries changed since it was made, it must be made again.",
+    "valid": true
+  },
+  {
+    "text": "Everyone who works here as staff has a record. Invite a new person as staff in Users & access first.",
     "valid": true
   },
   {
@@ -11857,6 +11921,10 @@
   },
   {
     "text": "Hazards",
+    "valid": true
+  },
+  {
+    "text": "Headcount",
     "valid": true
   },
   {
@@ -13804,6 +13872,10 @@
     "valid": true
   },
   {
+    "text": "Letters, digits and hyphens (up to 32 characters).",
+    "valid": true
+  },
+  {
     "text": "Letters, numbers, dots, hyphens or underscores (up to 32 characters).",
     "valid": true
   },
@@ -13853,6 +13925,10 @@
   },
   {
     "text": "Line chart",
+    "valid": true
+  },
+  {
+    "text": "Line manager",
     "valid": true
   },
   {
@@ -15229,6 +15305,10 @@
   },
   {
     "text": "Monthly withholding",
+    "valid": true
+  },
+  {
+    "text": "More people already hold this position.",
     "valid": true
   },
   {
@@ -18032,6 +18112,10 @@
     "valid": true
   },
   {
+    "text": "Only for a contract with a fixed end.",
+    "valid": true
+  },
+  {
     "text": "Only learners whose guardians agreed to share are listed. Each view is recorded.",
     "valid": true
   },
@@ -19180,6 +19264,10 @@
     "valid": true
   },
   {
+    "text": "People who work here as staff and have no record yet.",
+    "valid": true
+  },
+  {
     "text": "People with a chosen role can open this dashboard. They see only the reports on it that they may open: share those as well.",
     "valid": true
   },
@@ -19600,6 +19688,10 @@
     "valid": true
   },
   {
+    "text": "Position",
+    "valid": true
+  },
+  {
     "text": "Position closed.",
     "valid": true
   },
@@ -19617,6 +19709,10 @@
   },
   {
     "text": "Position reopened.",
+    "valid": true
+  },
+  {
+    "text": "Position saved.",
     "valid": true
   },
   {
@@ -19824,7 +19920,15 @@
     "valid": true
   },
   {
+    "text": "Probation ends",
+    "valid": true
+  },
+  {
     "text": "Probation ends {date}",
+    "valid": true
+  },
+  {
+    "text": "Probation must end between the start and the end of the employment.",
     "valid": true
   },
   {
@@ -24500,6 +24604,10 @@
     "valid": true
   },
   {
+    "text": "Staff record saved.",
+    "valid": true
+  },
+  {
     "text": "Staff records",
     "valid": true
   },
@@ -26368,6 +26476,10 @@
     "valid": true
   },
   {
+    "text": "This employee number is already in use.",
+    "valid": true
+  },
+  {
     "text": "This employment status cannot be changed that way. Refresh and check the current status.",
     "valid": true
   },
@@ -26572,6 +26684,10 @@
     "valid": true
   },
   {
+    "text": "This person already has a staff record.",
+    "valid": true
+  },
+  {
     "text": "This photo could not be prepared.",
     "valid": true
   },
@@ -26593,6 +26709,10 @@
   },
   {
     "text": "This portfolio has too many files for one ZIP.",
+    "valid": true
+  },
+  {
+    "text": "This position is full or not open. Raise its headcount or choose another.",
     "valid": true
   },
   {
@@ -27701,6 +27821,10 @@
   },
   {
     "text": "Use at most {max, number} characters.",
+    "valid": true
+  },
+  {
+    "text": "Use only letters, digits and hyphens, starting with a letter or digit.",
     "valid": true
   },
   {
@@ -28981,6 +29105,10 @@
   },
   {
     "text": "Whole group",
+    "valid": true
+  },
+  {
+    "text": "Whole institution",
     "valid": true
   },
   {
@@ -30396,6 +30524,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# staff member has no staff record yet.} other {# staff members have no staff record yet.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# step} other {# steps}}",
     "valid": true
   },
@@ -30493,6 +30625,10 @@
   },
   {
     "text": "{count, plural, one {# कंट्रास्ट समस्या सहेजने से रोकती है} other {# कंट्रास्ट समस्याएँ सहेजने से रोकती हैं}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# कर्मचारी का अभी कोई अभिलेख नहीं है।} other {# कर्मचारियों का अभी कोई अभिलेख नहीं है।}}",
     "valid": true
   },
   {
@@ -30781,6 +30917,10 @@
   },
   {
     "text": "{count, plural, one {# பணப்பைக் கட்டணம் முழுமையாகத் திருப்பப்படும்} other {# பணப்பைக் கட்டணங்கள் முழுமையாகத் திருப்பப்படும்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பணியாளருக்கு இன்னும் பதிவு இல்லை.} other {# பணியாளர்களுக்கு இன்னும் பதிவு இல்லை.}}",
     "valid": true
   },
   {
@@ -33812,6 +33952,10 @@
     "valid": true
   },
   {
+    "text": "अक्षर, अंक और हाइफ़न (अधिकतम 32 अक्षर)।",
+    "valid": true
+  },
+  {
     "text": "अक्षर, अंक, बिंदु, हाइफ़न या अंडरस्कोर (अधिकतम 32 अक्षर)।",
     "valid": true
   },
@@ -34020,6 +34164,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 100 अक्षरों का विभाग दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम 100 वर्णों का प्राधिकरण संदर्भ दर्ज करें।",
     "valid": true
   },
@@ -34217,6 +34365,10 @@
   },
   {
     "text": "अनुबंध",
+    "valid": true
+  },
+  {
+    "text": "अनुबंध समाप्ति तिथि",
     "valid": true
   },
   {
@@ -37524,6 +37676,10 @@
     "valid": true
   },
   {
+    "text": "इस पद पर पहले से अधिक लोग हैं।",
+    "valid": true
+  },
+  {
     "text": "इस पर रखा डेटा एन्क्रिप्टेड है।",
     "valid": true
   },
@@ -37825,6 +37981,10 @@
   },
   {
     "text": "इस वेतन-चक्र के लिए कोई विसंगति संकेत नहीं",
+    "valid": true
+  },
+  {
+    "text": "इस व्यक्ति का कर्मचारी अभिलेख पहले से है।",
     "valid": true
   },
   {
@@ -39220,6 +39380,10 @@
     "valid": true
   },
   {
+    "text": "ऐसे व्यक्ति को चुनें जो अभी यहाँ काम करता हो और इस व्यक्ति के अधीन न हो।",
+    "valid": true
+  },
+  {
     "text": "ऑडिट और गोपनीयता",
     "valid": true
   },
@@ -40008,11 +40172,23 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी अभिलेख जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी अभिलेख देखें",
     "valid": true
   },
   {
     "text": "कर्मचारी अभिलेख प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी अभिलेख संपादित करें: {name}",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी अभिलेख सहेजा गया।",
     "valid": true
   },
   {
@@ -40073,6 +40249,10 @@
   },
   {
     "text": "कर्मचारी रोजगार अभिलेख, ऑनबोर्डिंग कार्य-सूची, स्वीकृत पद और भर्ती देखें।",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी संख्या",
     "valid": true
   },
   {
@@ -40908,6 +41088,10 @@
     "valid": true
   },
   {
+    "text": "केवल अक्षर, अंक और हाइफ़न का उपयोग करें, और अक्षर या अंक से शुरू करें।",
+    "valid": true
+  },
+  {
     "text": "केवल अपने रिकॉर्ड",
     "valid": true
   },
@@ -40953,6 +41137,10 @@
   },
   {
     "text": "केवल नाम और जगह बदलते हैं।",
+    "valid": true
+  },
+  {
+    "text": "केवल निश्चित समाप्ति वाले अनुबंध के लिए।",
     "valid": true
   },
   {
@@ -43904,6 +44092,10 @@
     "valid": true
   },
   {
+    "text": "जो यहाँ कर्मचारी के रूप में काम करते हैं और जिनका अभी अभिलेख नहीं है।",
+    "valid": true
+  },
+  {
     "text": "जोखिम",
     "valid": true
   },
@@ -46676,6 +46868,10 @@
     "valid": true
   },
   {
+    "text": "पद जोड़ें",
+    "valid": true
+  },
+  {
     "text": "पद फिर से खोला गया।",
     "valid": true
   },
@@ -46692,7 +46888,19 @@
     "valid": true
   },
   {
+    "text": "पद संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "पद सहेजा गया।",
+    "valid": true
+  },
+  {
     "text": "पद स्थगित किया गया।",
+    "valid": true
+  },
+  {
+    "text": "पदनाम",
     "valid": true
   },
   {
@@ -46969,6 +47177,14 @@
   },
   {
     "text": "परिवारों के साथ साझा करने के लिए कम से कम एक विद्यार्थी को टैग करें।",
+    "valid": true
+  },
+  {
+    "text": "परिवीक्षा रोजगार के प्रारंभ और समाप्ति के बीच समाप्त होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "परिवीक्षा समाप्ति",
     "valid": true
   },
   {
@@ -48052,6 +48268,10 @@
     "valid": true
   },
   {
+    "text": "पूरी संस्था",
+    "valid": true
+  },
+  {
     "text": "पूरी हुई",
     "valid": true
   },
@@ -48749,6 +48969,10 @@
   },
   {
     "text": "प्रधान अन्वेषक",
+    "valid": true
+  },
+  {
+    "text": "प्रबंधक",
     "valid": true
   },
   {
@@ -50077,6 +50301,10 @@
   },
   {
     "text": "बंद किया गया: लगातार कई घटनाएँ नहीं भेजी जा सकीं। पता जाँचें, फिर इसे चालू करें।",
+    "valid": true
+  },
+  {
+    "text": "बंद पद बदला नहीं जा सकता। वर्तमान स्थिति देखने के लिए पृष्ठ ताज़ा करें।",
     "valid": true
   },
   {
@@ -52644,6 +52872,10 @@
     "valid": true
   },
   {
+    "text": "यह कर्मचारी संख्या पहले से उपयोग में है।",
+    "valid": true
+  },
+  {
     "text": "यह कहाँ रखा है",
     "valid": true
   },
@@ -52861,6 +53093,10 @@
   },
   {
     "text": "यह पता किसी पृष्ठ से मेल नहीं खाता। लिंक जाँचें या होम पर वापस जाएँ।",
+    "valid": true
+  },
+  {
+    "text": "यह पद भरा हुआ है या खुला नहीं है। इसकी संख्या बढ़ाएँ या दूसरा पद चुनें।",
     "valid": true
   },
   {
@@ -53281,6 +53517,10 @@
   },
   {
     "text": "यहाँ कर्मचारी के रूप में काम करते हैं",
+    "valid": true
+  },
+  {
+    "text": "यहाँ काम करने वाले सभी कर्मचारियों का अभिलेख है। नए व्यक्ति को पहले उपयोगकर्ता और पहुँच में कर्मचारी के रूप में आमंत्रित करें।",
     "valid": true
   },
   {
@@ -54133,6 +54373,10 @@
   },
   {
     "text": "रोगी चुनें",
+    "valid": true
+  },
+  {
+    "text": "रोजगार का प्रकार",
     "valid": true
   },
   {
@@ -60020,6 +60264,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत संख्या",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत सहायता",
     "valid": true
   },
@@ -61249,6 +61497,10 @@
   },
   {
     "text": "அனுமதிக்கப்பட்ட உரிமைகளுடன் அது உங்கள் நிறுவனத்திற்கு உடனே இயங்கத் தொடங்கும்.",
+    "valid": true
+  },
+  {
+    "text": "அனுமதிக்கப்பட்ட எண்ணிக்கை",
     "valid": true
   },
   {
@@ -63005,6 +63257,14 @@
   },
   {
     "text": "இங்கிருந்து அதிக விசாரணைகள் அனுப்பப்பட்டுள்ளன. பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இங்கு பணிபுரியும் அனைவருக்கும் பதிவு உள்ளது. புதியவரை முதலில் பயனர்கள் மற்றும் அணுகல் பக்கத்தில் பணியாளராக அழைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இங்கு பணியாளராகப் பணிபுரிந்து, இன்னும் பதிவு இல்லாதவர்கள்.",
     "valid": true
   },
   {
@@ -65044,6 +65304,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பணியாளர் எண் ஏற்கனவே பயன்பாட்டில் உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பணியாளர் பதிவிற்கான அடுத்த பணி நிலையைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -65052,11 +65316,19 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதவி நிரம்பியுள்ளது அல்லது திறந்த நிலையில் இல்லை. எண்ணிக்கையை உயர்த்தவும் அல்லது வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதவியின் நிலையை இவ்வாறு மாற்ற முடியாது. புதுப்பித்து நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
     "text": "இந்தப் பதவியிலிருந்து விண்ணப்பதாரர் திரும்பப் பெற்றதாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பதவியில் ஏற்கனவே அதிகமானோர் உள்ளனர்.",
     "valid": true
   },
   {
@@ -65780,6 +66052,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது இங்கு பணிபுரியும், இவருக்குக் கீழ் இல்லாத ஒருவரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இப்போது இந்த அறிக்கை உங்களுக்கு மட்டுமே தெரியும்.",
     "valid": true
   },
@@ -66253,6 +66529,10 @@
   },
   {
     "text": "இளநிலைப் பட்டம்",
+    "valid": true
+  },
+  {
+    "text": "இவருக்கு ஏற்கனவே பணியாளர் பதிவு உள்ளது.",
     "valid": true
   },
   {
@@ -68072,6 +68352,14 @@
     "valid": true
   },
   {
+    "text": "எழுத்துகள், எண்கள், இணைப்புக்குறிகளை மட்டும் பயன்படுத்தி, எழுத்து அல்லது எண்ணில் தொடங்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "எழுத்துகள், எண்கள், இணைப்புக்குறிகள் (32 எழுத்துகள் வரை).",
+    "valid": true
+  },
+  {
     "text": "எழுத்துகள், எண்கள், புள்ளிகள், கோடுகள் அல்லது அடிக்கோடுகள் (அதிகபட்சம் 32 எழுத்துகள்).",
     "valid": true
   },
@@ -68441,6 +68729,10 @@
   },
   {
     "text": "ஒப்படைப்பைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்பந்த முடிவுத் தேதி",
     "valid": true
   },
   {
@@ -68861,6 +69153,10 @@
   },
   {
     "text": "ஒருவரை வாயிலில் நிறுத்தவும் அல்லது மாணவரை அழைத்துச் செல்பவர்களைக் கட்டுப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒருவரைத் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -74188,6 +74484,14 @@
     "valid": true
   },
   {
+    "text": "தகுதிகாண் காலம் பணியின் தொடக்கத்திற்கும் முடிவிற்கும் இடையில் முடிய வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "தகுதிகாண் காலம் முடிவு",
+    "valid": true
+  },
+  {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
     "valid": true
   },
@@ -77756,6 +78060,10 @@
     "valid": true
   },
   {
+    "text": "நிலையான முடிவுள்ள ஒப்பந்தத்திற்கு மட்டும்.",
+    "valid": true
+  },
+  {
     "text": "நிலையானது",
     "valid": true
   },
@@ -78872,6 +79180,10 @@
     "valid": true
   },
   {
+    "text": "பணி வகை",
+    "valid": true
+  },
+  {
     "text": "பணி வாய்ப்பு",
     "valid": true
   },
@@ -79008,6 +79320,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் எண்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் எண் {number}",
     "valid": true
   },
@@ -79076,6 +79392,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் பதிவு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் பதிவுகளை நிர்வகி",
     "valid": true
   },
@@ -79089,6 +79409,14 @@
   },
   {
     "text": "பணியாளர் பதிவுகள், பணியேற்பு, பதவிகள் மற்றும் ஆட்சேர்ப்பு.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் பதிவைத் திருத்து: {name}",
     "valid": true
   },
   {
@@ -79200,6 +79528,10 @@
     "valid": true
   },
   {
+    "text": "பதவி சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பதவி நிரப்பப்பட்டது",
     "valid": true
   },
@@ -79232,7 +79564,19 @@
     "valid": true
   },
   {
+    "text": "பதவிப் பெயர்",
+    "valid": true
+  },
+  {
     "text": "பதவியை மூடு",
+    "valid": true
+  },
+  {
+    "text": "பதவியைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பதவியைத் திருத்து",
     "valid": true
   },
   {
@@ -84076,6 +84420,10 @@
     "valid": true
   },
   {
+    "text": "முழு நிறுவனம்",
+    "valid": true
+  },
+  {
     "text": "முழு வரிசை",
     "valid": true
   },
@@ -84113,6 +84461,10 @@
   },
   {
     "text": "முழுவதும்",
+    "valid": true
+  },
+  {
+    "text": "மூடப்பட்ட பதவியை மாற்ற முடியாது. தற்போதைய நிலையைக் காணப் புதுப்பிக்கவும்.",
     "valid": true
   },
   {
@@ -84237,6 +84589,10 @@
   },
   {
     "text": "மேலாளரின் கருத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "மேலாளர்",
     "valid": true
   },
   {

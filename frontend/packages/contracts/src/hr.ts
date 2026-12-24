@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AcademicCodeSchema } from "./academics";
 import { IdSchema, IsoDateSchema, NameSchema, UtcDateTimeSchema } from "./common";
+import { RoleProfileStatusSchema } from "./person";
 
 const notBefore = (from: string, to: string) => Date.parse(to) >= Date.parse(from);
 const withinEndDate = (date: string | null, endDate: string | null) =>
@@ -59,6 +60,18 @@ export type Position = z.infer<typeof PositionSchema>;
 /** Change a position's status (NEX-416). */
 export const PositionStatusInputSchema = PositionFields.pick({ status: true });
 export type PositionStatusInput = z.infer<typeof PositionStatusInputSchema>;
+
+/** Create a position, or change one that is not closed (NEX-790). */
+export const PositionInputSchema = PositionFields.pick({
+  institutionId: true,
+  campusId: true,
+  code: true,
+  title: true,
+  department: true,
+  employmentType: true,
+  headcount: true,
+});
+export type PositionInput = z.infer<typeof PositionInputSchema>;
 
 export const EmploymentStatusSchema = z.enum(["onboarding", "active", "on_notice", "left"]);
 export type EmploymentStatus = z.infer<typeof EmploymentStatusSchema>;
@@ -126,6 +139,61 @@ export const StaffEmploymentSchema = StaffEmploymentFields.refine(
   })
   .refine(validTimestampOrder, timestampOrderIssue);
 export type StaffEmployment = z.infer<typeof StaffEmploymentSchema>;
+
+const RecordFields = StaffEmploymentFields.pick({
+  positionId: true,
+  employeeNumber: true,
+  employmentType: true,
+  startDate: true,
+  endDate: true,
+  probationEndsOn: true,
+  lineManagerStaffProfileId: true,
+});
+
+function recordDates(
+  record: { startDate: string; endDate: string | null; probationEndsOn: string | null },
+  ctx: z.RefinementCtx,
+) {
+  const { startDate, endDate, probationEndsOn } = record;
+  if (endDate !== null && !notBefore(startDate, endDate)) {
+    ctx.addIssue({ code: "custom", path: ["endDate"], message: "endDate is before startDate" });
+  } else if (
+    probationEndsOn !== null &&
+    !(notBefore(startDate, probationEndsOn) && withinEndDate(probationEndsOn, endDate))
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["probationEndsOn"],
+      message: "probationEndsOn is outside the employment",
+    });
+  }
+}
+
+/** Create the employment record of a staff profile (NEX-790). */
+export const StaffRecordInputSchema = RecordFields.extend({
+  staffProfileId: IdSchema,
+  status: z.enum(["onboarding", "active"]),
+}).superRefine(recordDates);
+export type StaffRecordInput = z.infer<typeof StaffRecordInputSchema>;
+
+/** Change a record; `campusId` moves the staff profile within its institution (NEX-790). */
+export const StaffRecordUpdateSchema = RecordFields.extend({
+  campusId: IdSchema.nullable(),
+}).superRefine(recordDates);
+export type StaffRecordUpdate = z.infer<typeof StaffRecordUpdateSchema>;
+
+/** A staff profile with the person's name, for choosing and naming staff in HR (NEX-790). */
+export const StaffMemberSchema = z.strictObject({
+  staffProfileId: IdSchema,
+  name: NameSchema,
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+  effectiveFrom: IsoDateSchema,
+  effectiveTo: IsoDateSchema.nullable(),
+  status: RoleProfileStatusSchema,
+  staffEmploymentId: IdSchema.nullable(),
+});
+export type StaffMember = z.infer<typeof StaffMemberSchema>;
 
 /** Change a staff employment's status (NEX-416): reason and endDate required iff `left`. */
 export const EmploymentStatusInputSchema = StaffEmploymentFields.pick({

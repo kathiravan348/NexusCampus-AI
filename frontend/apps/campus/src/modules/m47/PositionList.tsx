@@ -1,11 +1,16 @@
+import type { Position } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { usePositions } from "@nexus/services";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
+import { useM47Permission } from "./actionError";
 import { PositionActions } from "./PositionActions";
+import { PositionDialog } from "./PositionDialog";
 import { HrQueryState } from "./StaffList";
 
 const STATUS_TONE = { open: "success", frozen: "warning", closed: "neutral" } as const;
@@ -16,6 +21,10 @@ export function PositionList() {
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const positions = usePositions();
+  const online = useOnline();
+  const canManage = useM47Permission("m47.staff.manage");
+  /** The position in the dialog; `"new"` adds one. */
+  const [editing, setEditing] = useState<Position | "new" | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   if (!positions.data || readFailed(positions)) return <HrQueryState query={positions} />;
@@ -32,9 +41,24 @@ export function PositionList() {
           </p>
         )}
       </div>
-      <h2 id="m47-positions-title" className="text-section-title font-semibold text-text-primary">
-        {t("m47.positions.title")}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="m47-positions-title" className="text-section-title font-semibold text-text-primary">
+          {t("m47.positions.title")}
+        </h2>
+        {canManage && (
+          <Button className="min-h-11" disabled={!online} onClick={() => setEditing("new")}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m47.position.add")}
+          </Button>
+        )}
+      </div>
+      {editing !== null && (
+        <PositionDialog
+          position={editing === "new" ? null : editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => setNotice("m47.position.saved")}
+        />
+      )}
       {positions.data.items.length === 0 ? (
         <EmptyState title={t("m47.positions.empty")} />
       ) : (
@@ -66,12 +90,26 @@ export function PositionList() {
                     })}
                   </p>
                 </div>
-                <PositionActions
-                  positionId={row.id}
-                  status={row.status}
-                  describedBy={headingId}
-                  onNotice={setNotice}
-                />
+                <div className="flex flex-wrap items-start gap-2">
+                  {canManage && row.status !== "closed" && (
+                    <Button
+                      variant="secondary"
+                      className="min-h-11"
+                      disabled={!online}
+                      aria-describedby={headingId}
+                      onClick={() => setEditing(row)}
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                      {t("common.edit")}
+                    </Button>
+                  )}
+                  <PositionActions
+                    positionId={row.id}
+                    status={row.status}
+                    describedBy={headingId}
+                    onNotice={setNotice}
+                  />
+                </div>
               </li>
             );
           })}

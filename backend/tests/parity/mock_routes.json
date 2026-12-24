@@ -836,6 +836,11 @@
   },
   {
     "module": "M47",
+    "method": "GET",
+    "path": "/staff-members"
+  },
+  {
+    "module": "M47",
     "method": "POST",
     "path": "/applicants/{id}/stage"
   },
@@ -882,12 +887,32 @@
   {
     "module": "M47",
     "method": "POST",
+    "path": "/positions"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
     "path": "/positions/{id}/status"
   },
   {
     "module": "M47",
     "method": "POST",
+    "path": "/staff-employments"
+  },
+  {
+    "module": "M47",
+    "method": "POST",
     "path": "/staff-employments/{id}/status"
+  },
+  {
+    "module": "M47",
+    "method": "PUT",
+    "path": "/positions/{id}"
+  },
+  {
+    "module": "M47",
+    "method": "PUT",
+    "path": "/staff-employments/{id}"
   },
   {
     "module": "M48",

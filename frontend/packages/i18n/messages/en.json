@@ -15567,6 +15567,154 @@
     "message": "This employment status cannot be changed that way. Refresh and check the current status.",
     "description": "Error shown when changing an employment status returns 409 conflict."
   },
+  "m47.record.add": {
+    "message": "Add staff record",
+    "description": "Button and dialog title: create the employment record of a staff member."
+  },
+  "m47.record.edit": {
+    "message": "Edit staff record: {name}",
+    "description": "Dialog title: change a staff member's employment record. {name} is the person."
+  },
+  "m47.record.missing": {
+    "message": "{count, plural, one {# staff member has no staff record yet.} other {# staff members have no staff record yet.}}",
+    "description": "Line above the staff list. {count} is the number of staff without a record."
+  },
+  "m47.record.saved": {
+    "message": "Staff record saved.",
+    "description": "Notice after a staff record was saved."
+  },
+  "m47.record.person": {
+    "message": "Staff member",
+    "description": "Label of the person field in the staff record dialog."
+  },
+  "m47.record.personHint": {
+    "message": "People who work here as staff and have no record yet.",
+    "description": "Hint below the staff member field."
+  },
+  "m47.record.pick": {
+    "message": "Choose a person",
+    "description": "Placeholder of the staff member field."
+  },
+  "m47.record.nobody": {
+    "message": "Everyone who works here as staff has a record. Invite a new person as staff in Users & access first.",
+    "description": "Shown in the dialog when nobody is left without a staff record."
+  },
+  "m47.record.personTaken": {
+    "message": "This person already has a staff record.",
+    "description": "Error on the staff member field."
+  },
+  "m47.record.status": {
+    "message": "Status",
+    "description": "Label of the first employment status."
+  },
+  "m47.record.number": {
+    "message": "Employee number",
+    "description": "Label of the employee number field."
+  },
+  "m47.record.numberHint": {
+    "message": "Letters, digits and hyphens (up to 32 characters).",
+    "description": "Hint below the employee number field."
+  },
+  "m47.record.numberInvalid": {
+    "message": "Use only letters, digits and hyphens, starting with a letter or digit.",
+    "description": "Error on the employee number field."
+  },
+  "m47.record.numberTaken": {
+    "message": "This employee number is already in use.",
+    "description": "Error on the employee number field."
+  },
+  "m47.record.type": {
+    "message": "Employment type",
+    "description": "Label of the employment type field."
+  },
+  "m47.record.position": {
+    "message": "Position",
+    "description": "Label of the position field."
+  },
+  "m47.record.positionFull": {
+    "message": "This position is full or not open. Raise its headcount or choose another.",
+    "description": "Error on the position field."
+  },
+  "m47.record.manager": {
+    "message": "Line manager",
+    "description": "Label of the line manager field."
+  },
+  "m47.record.managerInvalid": {
+    "message": "Choose somebody who works here now and does not report to this person.",
+    "description": "Error on the line manager field."
+  },
+  "m47.record.none": {
+    "message": "None",
+    "description": "Option: no position or no line manager."
+  },
+  "m47.record.campus": {
+    "message": "Campus",
+    "description": "Label of the campus field."
+  },
+  "m47.record.allCampuses": {
+    "message": "Whole institution",
+    "description": "Option: not bound to one campus."
+  },
+  "m47.record.start": {
+    "message": "Start date",
+    "description": "Label of the employment start date."
+  },
+  "m47.record.probation": {
+    "message": "Probation ends",
+    "description": "Label of the probation end date."
+  },
+  "m47.record.probationInvalid": {
+    "message": "Probation must end between the start and the end of the employment.",
+    "description": "Error on the probation end date."
+  },
+  "m47.record.end": {
+    "message": "Contract end date",
+    "description": "Label of the employment end date."
+  },
+  "m47.record.endHint": {
+    "message": "Only for a contract with a fixed end.",
+    "description": "Hint below the contract end date."
+  },
+  "m47.position.add": {
+    "message": "Add position",
+    "description": "Button and dialog title: create an approved position."
+  },
+  "m47.position.edit": {
+    "message": "Edit position",
+    "description": "Dialog title: change a position."
+  },
+  "m47.position.saved": {
+    "message": "Position saved.",
+    "description": "Notice after a position was saved."
+  },
+  "m47.position.title": {
+    "message": "Title",
+    "description": "Label of the position title field."
+  },
+  "m47.position.department": {
+    "message": "Department",
+    "description": "Label of the department field."
+  },
+  "m47.position.departmentInvalid": {
+    "message": "Enter a department up to 100 characters.",
+    "description": "Error on the department field."
+  },
+  "m47.position.headcount": {
+    "message": "Headcount",
+    "description": "Label: how many people may hold this position."
+  },
+  "m47.position.headcountInvalid": {
+    "message": "Enter a whole number from 1 to 500.",
+    "description": "Error on the headcount field."
+  },
+  "m47.position.headcountTooLow": {
+    "message": "More people already hold this position.",
+    "description": "Error when the headcount is below the number of people in the position."
+  },
+  "m47.position.isClosed": {
+    "message": "A closed position cannot be changed. Refresh to see its current status.",
+    "description": "Error when a closed position is edited."
+  },
   "m48.permission.payrollRead": {
     "message": "View payroll",
     "description": "Permission description: View payroll runs and salary details."

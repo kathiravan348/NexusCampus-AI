@@ -31,7 +31,7 @@ describe("HrPage (M47)", () => {
     const staffList = await screen.findByRole("list", { name: "Staff employment records" });
     expect(within(staffList).getAllByRole("listitem")).toHaveLength(3);
     expect(within(staffList).getByText(/Employee RV-001/)).toBeInTheDocument();
-    expect(within(staffList).getByText("Staff member 2")).toBeInTheDocument();
+    expect(within(staffList).getByText("Thomas Walsh")).toBeInTheDocument();
     expect(within(staffList).getByText(/Employee RV-003/)).toBeInTheDocument();
 
     // Selecting a staff row shows onboarding section (empty for Riverside)
@@ -209,7 +209,7 @@ describe("HrPage (M47)", () => {
       // Uncached onboarding tasks show "Connect to load more"
       const staffList = screen.getByRole("list", { name: "Staff employment records" });
       fireEvent.click(within(staffList).getAllByRole("button", { name: "Onboarding tasks" })[0]!);
-      expect(await within(staffList).findByText("Connect to load more")).toBeInTheDocument();
+      expect(within(staffList).getByText("Connect to load more")).toBeInTheDocument();
 
       // Uncached Recruitment tab shows "Connect to load more"
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Recruitment" }));
