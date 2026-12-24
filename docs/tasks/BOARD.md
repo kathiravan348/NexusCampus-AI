@@ -5,7 +5,7 @@
 **Planning lock:** —
 **Next builder:** Claude — plans, builds, self-reviews and merges, one task at a time (D237, in git)
 **Current stage:** 8 — [`stage-8/BOARD.md`](stage-8/BOARD.md) (D310). Next: [9](stage-9/BOARD.md), [10](stage-10/BOARD.md)
-**Next free task ID:** NEX-876 · **Next decision:** D316
+**Next free task ID:** NEX-876 · **Next decision:** D317
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|

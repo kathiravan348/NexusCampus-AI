@@ -92,6 +92,37 @@ it("rejects blocked categories and daily or weekly limits", async () => {
   expect(mockDb.walletEntries).toHaveLength(entries);
 });
 
+function learnerOf(sale: PosSaleInput) {
+  const profile = mockDb.roleProfiles.find((row) => row.id === sale.buyerRefId)!;
+  return mockDb.learners.find(
+    (row) => row.tenantId === tenantId && row.personId === profile.personId,
+  )!;
+}
+
+it.each(["severe", "anaphylaxis"] as const)("lets nobody confirm a %s match", async (severity) => {
+  const { sale, item, wallet } = setup();
+  const before = { sales: mockDb.posSales.length, balance: wallet.balance };
+  mockDb.allergies.push(
+    ...[
+      { id: "test-mild", severity: "mild" as const },
+      { id: "test-serious", severity },
+    ].map((row) => ({
+      ...mockDb.allergies[0]!,
+      ...row,
+      tenantId,
+      learnerId: learnerOf(sale).id,
+      allergenTags: ["eggs" as const],
+    })),
+  );
+  item.allergenTags = ["eggs"];
+  const refused = await post({ ...sale, overrideReason: "Nurse agreed" });
+  expect(refused.status).toBe(409);
+  const body = await refused.text();
+  expect(JSON.parse(body)).toMatchObject({ error: { details: [{ path: "allergy_block" }] } });
+  expect(body).not.toMatch(/egg|severe|anaphylaxis/i);
+  expect({ sales: mockDb.posSales.length, balance: wallet.balance }).toEqual(before);
+});
+
 it("requires an audited allergy override", async () => {
   const { wallet, sale, item } = setup();
   const profile = mockDb.roleProfiles.find((row) => row.id === wallet.holderRefId)!;

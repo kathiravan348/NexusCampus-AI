@@ -171,12 +171,12 @@ describe("M54 writes (Canteen & meal plans)", () => {
 
       expect(
         await within(walletDialog).findByText(
-          "Allergy check: a staff override with a reason is needed",
+          "Allergy check: ask the nurse or a guardian first, then write who agreed and why",
           {},
           T,
         ),
       ).toBeVisible();
-      fireEvent.change(within(walletDialog).getByLabelText(/Staff override reason/), {
+      fireEvent.change(within(walletDialog).getByLabelText(/Who agreed, and why/), {
         target: { value: "Guardian approved gluten-free bun substitute" },
       });
       fireEvent.click(within(walletDialog).getByRole("button", { name: "Override and save sale" }));

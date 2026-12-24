@@ -23,7 +23,7 @@ from starlette.routing import Route
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE
 from nexus.edge import readers
-from nexus.edge.link import HUB, MARK, Link, items_in
+from nexus.edge.link import HUB, MARK, ONLINE_ONLY, Link, items_in
 from nexus.edge.store import SHARED, Held, Person, moment
 from nexus.modules.m79.travel import API, Change, change_of, read_of
 from nexus.modules.m80.messages import PATH as DEVICE_PATH
@@ -83,7 +83,7 @@ class Proxy:
             answer = await self._pass_on(request, target, body)
             if answer is not None:
                 return answer
-        if change and inner is not None and body is not None:
+        if change and inner is not None and body is not None and ONLINE_ONLY not in request.headers:
             return self._hold(request, inner, body, change)
         if from_device and body is not None:
             return readers.hold(self.store, body, MARK) or _no_line()

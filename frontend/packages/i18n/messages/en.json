@@ -24756,15 +24756,23 @@
     "description": "Notice shown when the till sale button is disabled because this browser has no registered device id."
   },
   "m54.sale.record.allergyPrompt": {
-    "message": "Allergy check: a staff override with a reason is needed",
+    "message": "Allergy check: ask the nurse or a guardian first, then write who agreed and why",
     "description": "Prompt shown inside the till sale form when the server refuses a sale with allergy_check and requires a staff override reason."
   },
+  "m54.sale.record.allergyBlocked": {
+    "message": "The allergy check blocks this sale and nobody can override it. Choose another item.",
+    "description": "Error on the till sale form when an item matches an allergy that may never be confirmed. Never names the allergy, its severity or the item."
+  },
+  "m54.sale.record.allergyOffline": {
+    "message": "The allergy check needs a connection. Without one, sell a learner only items that list no allergens.",
+    "description": "Error on the till sale form when a learner buys an item with listed allergens while the device or the campus server is offline."
+  },
   "m54.sale.record.overrideReason": {
-    "message": "Staff override reason",
+    "message": "Who agreed, and why",
     "description": "Label for the required staff override reason textarea on the till sale form."
   },
   "m54.sale.record.overrideReasonRequired": {
-    "message": "Enter a staff override reason.",
+    "message": "Write who agreed, and why.",
     "description": "Validation error when the staff override reason is empty."
   },
   "m54.sale.record.submit": {

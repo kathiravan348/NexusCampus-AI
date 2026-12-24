@@ -13,11 +13,12 @@
   type PreOrderInput,
   type ForecastDecisionInput,
   type PosSaleInput,
+  type MenuItem,
   type PosSale,
   type PosSaleRefundInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
-import type { Parser } from "../client";
+import { HEADER, type Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useServices } from "../query";
@@ -155,17 +156,34 @@ export function useRefundPosSale() {
   );
 }
 
+/**
+ * A till sale. A learner's allergies are checked by the server only, so a sale to a learner of an item that lists
+ * allergens, or that this device does not know, is never kept for later (D316).
+ */
 export function useRecordPosSale() {
   const { scope } = useServices();
   const qc = useQueryClient();
+  const needsCheck = (sale: PosSaleInput) => {
+    if (sale.buyerKind !== "learner") return false;
+    const known = new Map(
+      (scope ? qc.getQueriesData<{ items: readonly MenuItem[] }>({ queryKey: items(scope) }) : [])
+        .flatMap(([, page]) => page?.items ?? [])
+        .map((item) => [item.id, item.allergenTags.length]),
+    );
+    return sale.lines.some((line) => known.get(line.itemId) !== 0);
+  };
   return useOutboxMutation<PosSaleInput, PosSale>({
     moduleId: "M54",
     operation: "pos.sale",
     mergeRule: "append-only",
     priority: "high",
+    onlineOnly: needsCheck,
     send: async (client, body, key) => {
       const result = await client.send("POST", "/pos-sales", body, PosSaleSchema, {
-        headers: idempotencyHeaders(key),
+        headers: {
+          ...idempotencyHeaders(key),
+          ...(needsCheck(body) ? { [HEADER.onlineOnly]: "1" } : {}),
+        },
       });
       if (scope) {
         await qc.invalidateQueries({ queryKey: queryKeys.m54.posSales(scope, null).slice(0, -1) });

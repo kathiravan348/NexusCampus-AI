@@ -26,6 +26,8 @@ AT_ONCE = 20
 LOW_DISK = 10.0
 #: Tells the main server's proxy, and another campus server, where a request came from; stops a request from circling.
 MARK = "X-Nexus-Edge"
+#: A device sends this with a change that needs an answer of the main server: it is never held here.
+ONLINE_ONLY = "X-Nexus-Online-Only"
 
 
 class Unreachable(Exception):

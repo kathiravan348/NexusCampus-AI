@@ -65,6 +65,7 @@ export const HEADER = {
   idempotencyKey: "Idempotency-Key",
   csrf: "X-CSRF-Token",
   device: "X-Device-Id",
+  onlineOnly: "X-Nexus-Online-Only",
 } as const;
 
 /** The backend's double-submit CSRF cookie (readable by the page, D44). */

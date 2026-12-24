@@ -159,3 +159,13 @@ def test_a_stuck_change_does_not_hold_up_the_others(
     assert campus.link.health()["syncState"] == "failing"
     monkeypatch.undo()
     assert run(campus.link.once()) is True and stored(stage7_db) == 2
+
+
+def test_a_change_that_needs_an_answer_is_never_held(campus: Campus) -> None:
+    """A till sale that needs the allergy check (NEX-788): nobody here can answer it."""
+    assert campus.device.get(API + "me").status_code == 200
+    campus.cut()
+    headers = {"Idempotency-Key": str(uuid4()), "X-Nexus-Online-Only": "1"}
+    refused = campus.device.post(API + "pos-sales", json={"buyerKind": "learner"}, headers=headers)
+    assert refused.status_code == 503 and refused.headers["x-nexus-edge"] == "offline"
+    assert campus.store.count()[0] == 0

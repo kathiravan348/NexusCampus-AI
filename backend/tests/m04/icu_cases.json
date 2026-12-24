@@ -2828,7 +2828,7 @@
     "valid": true
   },
   {
-    "text": "Allergy check: a staff override with a reason is needed",
+    "text": "Allergy check: ask the nurse or a guardian first, then write who agreed and why",
     "valid": true
   },
   {
@@ -9493,10 +9493,6 @@
   },
   {
     "text": "Enter a sport (up to 40 characters)",
-    "valid": true
-  },
-  {
-    "text": "Enter a staff override reason.",
     "valid": true
   },
   {
@@ -24204,10 +24200,6 @@
     "valid": true
   },
   {
-    "text": "Staff override reason",
-    "valid": true
-  },
-  {
     "text": "Staff portal",
     "valid": true
   },
@@ -25449,6 +25441,14 @@
   },
   {
     "text": "The API client was made.",
+    "valid": true
+  },
+  {
+    "text": "The allergy check blocks this sale and nobody can override it. Choose another item.",
+    "valid": true
+  },
+  {
+    "text": "The allergy check needs a connection. Without one, sell a learner only items that list no allergens.",
     "valid": true
   },
   {
@@ -28656,6 +28656,10 @@
     "valid": true
   },
   {
+    "text": "Who agreed, and why",
+    "valid": true
+  },
+  {
     "text": "Who can see this",
     "valid": true
   },
@@ -28933,6 +28937,10 @@
   },
   {
     "text": "Write week",
+    "valid": true
+  },
+  {
+    "text": "Write who agreed, and why.",
     "valid": true
   },
   {
@@ -38740,11 +38748,19 @@
     "valid": true
   },
   {
+    "text": "एलर्जी जाँच इस बिक्री को रोकती है और इसे कोई नहीं बदल सकता। कोई दूसरा आइटम चुनें।",
+    "valid": true
+  },
+  {
     "text": "एलर्जी जाँच ओवरराइड की गई",
     "valid": true
   },
   {
-    "text": "एलर्जी जाँच: कारण सहित स्टाफ़ ओवरराइड आवश्यक है",
+    "text": "एलर्जी जाँच के लिए कनेक्शन चाहिए। इसके बिना शिक्षार्थी को केवल वे आइटम बेचें जिनमें कोई एलर्जन सूचीबद्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "एलर्जी जाँच: पहले नर्स या अभिभावक से पूछें, फिर लिखें कि किसने और क्यों सहमति दी",
     "valid": true
   },
   {
@@ -40245,6 +40261,10 @@
   },
   {
     "text": "किसने दी",
+    "valid": true
+  },
+  {
+    "text": "किसने सहमति दी, और क्यों",
     "valid": true
   },
   {
@@ -53824,6 +53844,10 @@
     "valid": true
   },
   {
+    "text": "लिखें कि किसने और क्यों सहमति दी।",
+    "valid": true
+  },
+  {
     "text": "ली गई",
     "valid": true
   },
@@ -58793,14 +58817,6 @@
   },
   {
     "text": "स्टाफ़ ऑर्डर",
-    "valid": true
-  },
-  {
-    "text": "स्टाफ़ ओवरराइड कारण",
-    "valid": true
-  },
-  {
-    "text": "स्टाफ़ ओवरराइड कारण दर्ज करें।",
     "valid": true
   },
   {
@@ -68228,11 +68244,19 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வாமைச் சரிபார்ப்பு இந்த விற்பனையைத் தடுக்கிறது; இதை யாரும் மீற முடியாது. வேறு பொருளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வாமைச் சரிபார்ப்பு மீறப்பட்டது",
     "valid": true
   },
   {
-    "text": "ஒவ்வாமைச் சரிபார்ப்பு: காரணத்துடன் பணியாளர் மீறல் தேவை",
+    "text": "ஒவ்வாமைச் சரிபார்ப்பு: முதலில் செவிலியர் அல்லது பாதுகாவலரிடம் கேட்கவும்; பிறகு யார், ஏன் ஒப்புக்கொண்டார் என்று எழுதவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வாமைச் சரிபார்ப்புக்கு இணைப்பு தேவை. இணைப்பு இல்லாதபோது, ஒவ்வாமைப் பொருள் எதுவும் பட்டியலிடப்படாத உணவுகளை மட்டும் மாணவருக்கு விற்கவும்.",
     "valid": true
   },
   {
@@ -78304,14 +78328,6 @@
     "valid": true
   },
   {
-    "text": "பணியாளர் மீறல் காரணத்தை உள்ளிடவும்.",
-    "valid": true
-  },
-  {
-    "text": "பணியாளர் மீறல் காரணம்",
-    "valid": true
-  },
-  {
     "text": "பணியாளர் முகப்பு",
     "valid": true
   },
@@ -83612,11 +83628,19 @@
     "valid": true
   },
   {
+    "text": "யார் ஒப்புக்கொண்டார், ஏன்",
+    "valid": true
+  },
+  {
     "text": "யார் கடந்தார் என்பதை இந்தப் பட்டியல் காட்டாது; இதில் ஒருவரைத் தேடவும் முடியாது.",
     "valid": true
   },
   {
     "text": "யார் ரத்துசெய்கிறார்?",
+    "valid": true
+  },
+  {
+    "text": "யார், ஏன் ஒப்புக்கொண்டார் என்று எழுதவும்.",
     "valid": true
   },
   {

@@ -67,6 +67,16 @@ async def placed_order(writer: Writer, data: PosSaleIn, learner: Learner | None)
     return order
 
 
+def _allergy_refusal(path: str, message: str) -> ApiError:
+    """Says only whether a person may confirm the sale, never which allergy or item it is."""
+    return ApiError(
+        409,
+        "conflict",
+        "The record is not in a state that allows this.",
+        [ApiErrorDetail(path=path, message=message)],
+    )
+
+
 async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[PosSale, bool]:
     auth = writer.auth
     ctx = auth.ctx
@@ -93,14 +103,12 @@ async def sell(writer: Writer, data: PosSaleIn, cipher: FieldCipher) -> tuple[Po
             learner = await ctx.db.scalar(select(Learner).where(Learner.person_id == profile.person_id))
             if learner is None:
                 raise not_found()
-    matched = learner is not None and await service.allergy_match(auth, learner.id, items)
+    severities = await service.allergy_matches(auth, learner.id, items) if learner is not None else set()
+    if severities - service.CONFIRMABLE:
+        raise _allergy_refusal("allergy_block", "Not allowed")
+    matched = bool(severities)
     if matched and data.override_reason is None:
-        raise ApiError(
-            409,
-            "conflict",
-            "The record is not in a state that allows this.",
-            [ApiErrorDetail(path="allergy_check", message="Override required")],
-        )
+        raise _allergy_refusal("allergy_check", "Override required")
     if data.payment == "meal_plan":
         day = await tenant_date(auth, data.at)
         if learner is None:
